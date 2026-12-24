@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: teatro-amadeo-roldan
+ids: {wikidata: Q3825763}
+statements:
+  name: Teatro Amadeo Roldán
+  alias: [Teatro Auditorium Amadeo Roldán, Teatro Auditorium]
+  shape: point
+  location: {lat: 23.1411, lon: -82.3968}
+  placed_in: Cuba > Havana
+  within: {value: vedado, source: "https://www.ecured.cu/Teatro_Amadeo_Roldán"}
+  construction:
+    - {until: "1928-12-02", source: "https://www.ecured.cu/Teatro_Amadeo_Roldán"}
+    - {until: "1999-04-10", source: "https://www.ecured.cu/Teatro_Amadeo_Roldán", note: "rebuilt after the fire of 30 June 1977"}
+  maker:
+    - {value: Miguel Ángel Moenck, role: architect, source: "https://www.ecured.cu/Teatro_Amadeo_Roldán"}
+    - {value: Nicolás Quintana, role: architect, source: "https://www.ecured.cu/Teatro_Amadeo_Roldán"}
+    - {value: Eduardo Albarrán, role: builder, source: "https://www.ecured.cu/Teatro_Amadeo_Roldán"}
+    - {value: Gregorio Bibal, role: builder, source: "https://www.ecured.cu/Teatro_Amadeo_Roldán"}
+  stood: {from: "1928-12-02", source: "https://www.ecured.cu/Teatro_Amadeo_Roldán", note: "1929 in the Spanish and the English article"}
+  use:
+    - {value: concert hall and theatre, from: "1928-12-02", until: "1977-06-30", source: "https://www.ecured.cu/Teatro_Amadeo_Roldán", note: "as the Teatro Auditorium of the Sociedad Pro-Arte Musical until after 1959"}
+    - {value: concert hall, from: "1999-04-10", until: "2010", source: "https://oncubanews.com/cuba/incendio-en-el-teatro-amadeo-roldan-no-deja-danos-significativos/", note: "home of the Orquesta Sinfónica Nacional"}
+  closure:
+    - {from: "1977-06-30", until: "1999-04-10", source: "https://www.ecured.cu/Teatro_Amadeo_Roldán"}
+    - {from: "2010", source: "https://oncubanews.com/cuba/incendio-en-el-teatro-amadeo-roldan-no-deja-danos-significativos/", note: "for grave troubles of the structure, leaks and a risk of collapse, by a page of 15 March 2025; in 2020 a reopening was promised for 2022 and did not come"}
+  access: {value: none, source: "https://en.cibercuba.com/noticias/2026-04-07-u1-e199370-s27061-nid325150-cubanos-nostalgicos-carmelo-amadeo-roldan-habana", note: "shut since 2010 by OnCuba of 15 March 2025; by this page of 7 April 2026 plants have overgrown it and its state had not improved"}
+  visible: something
+  address: "Calzada 512, esquina a D"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Amadeo_Roldán_Theatre"
+  picture: "Teatro Amadeo Roldan.jpg"
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+sources:
+  - "https://www.ecured.cu/Teatro_Amadeo_Roldán"
+  - "https://www.ecured.cu/Vedado"
+  - "https://en.wikipedia.org/wiki/Amadeo_Roldán_Theatre"
+  - "https://es.wikipedia.org/wiki/Teatro_Amadeo_Roldán"
+  - "https://oncubanews.com/cuba/incendio-en-el-teatro-amadeo-roldan-no-deja-danos-significativos/"
+  - "https://en.cibercuba.com/noticias/2026-04-07-u1-e199370-s27061-nid325150-cubanos-nostalgicos-carmelo-amadeo-roldan-habana"
+unmodelled: []
+notes: |
+  The concert hall of the Sociedad Pro-Arte Musical, whose director María Teresa García Montes de Giberga had it
+  built. After the revolution it was named after the composer Amadeo Roldán.
+  EcuRed's page on Vedado has it opened on 28 December 1928, its page on the theatre on 2 December.
+  Fire gutted it in 1977. EcuRed calls it sabotage, OnCuba and both Wikipedia articles the work of a fire-raiser. It
+  came back in 1999 as the home of the National Symphony Orchestra, with a hall of 886 seats, or 889 by EcuRed, and a
+  small one of 276.
+  It has been shut again since 2010. In March 2025 people who had no business there set another fire inside, which the
+  firemen soon put out.

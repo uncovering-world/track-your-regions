@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-del-habano
+ids: {}
+statements:
+  name: La Casa del Habano, 5ta y 16
+  alias: [Casa del Habano de 5ta y 16]
+  shape: point
+  location: {value: {lat: 23.12384, lon: -82.41838}, source: "https://www.openstreetmap.org/node/259548175", note: "the shop on the map"}
+  placed_in: Cuba > Havana
+  within: {value: quinta-avenida, source: "https://cubadecentel.com/havanaENG/casa_del_habano/casa_del_habanoENG1.htm"}
+  stood: true
+  use: {value: "cigar shop with a smoking lounge and a bar", from: "1990", source: "https://cubadecentel.com/havanaENG/casa_del_habano/casa_del_habanoENG1.htm"}
+  visible: something
+  address: "Quinta Avenida 1407, entre 14 y 16"
+  picture: {rule: "The villa of the cigar shop on the Quinta Avenida at the corner of Calle 16", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  shops: {}
+sources:
+  - "https://www.openstreetmap.org/node/259548175"
+  - "https://cubadecentel.com/havanaENG/casa_del_habano/casa_del_habanoENG1.htm"
+  - "https://oncubanews.com/cuba/elegancia-y-confort-para-recibir-un-habano"
+  - "https://en.wikipedia.org/wiki/Miramar,_Havana"
+unmodelled: []
+notes: |
+  A shop for Cuban cigars in a villa on the Quinta Avenida, with a humidor, a lounge to smoke in and a bar. It was the
+  first high-end cigar shop in Cuba, by the site cubadecentel.
+  Casa del Habano is the name of a chain, and Havana has others, among them one in the Hotel Meliá Habana and one in
+  the Club Habana.
+  In February 2014 OnCuba told of a dinner with live music that the shop gave for the guests of the Festival del
+  Habano.
+  Cubadecentel gives the hours as Monday to Saturday from 10 to 18, and 12:30 to 23:30 daily for the restaurant beside
+  it, on a page without a date. The age of the house was not found. Whether the shop is open in December 2026 is not
+  known; no page of 2025 or 2026 on it was found.

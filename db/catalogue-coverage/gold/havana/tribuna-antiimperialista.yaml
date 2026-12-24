@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tribuna-antiimperialista
+ids: {wikidata: Q16892952}
+statements:
+  name: Tribuna Antiimperialista José Martí
+  alias: [José Martí Anti-Imperialist Platform]
+  shape: area
+  location: {lat: 23.146, lon: -82.387}
+  placed_in: Cuba > Havana
+  within: {value: vedado, source: "https://en.wikipedia.org/wiki/José_Martí_Anti-Imperialist_Platform"}
+  construction:
+    - {from: "2000-01-15", until: "2000-04-03", source: "https://es.wikipedia.org/wiki/Tribuna_Antiimperialista_José_Martí", note: "in 80 days, on the park 4 de Julio"}
+    - {until: "2006-02-06", source: "https://en.wikipedia.org/wiki/José_Martí_Anti-Imperialist_Platform", note: "138 black flags with a white star, on poles 20 metres high; they are gone"}
+    - {from: "2019", source: "https://en.wikipedia.org/wiki/José_Martí_Anti-Imperialist_Platform", note: "a concrete sculpture of the Cuban flag where the flags had been; no page read gives the end of the works"}
+  maker:
+    - {value: Annia Martínez, role: designer, source: "https://www.ecured.cu/Tribuna_Antiimperialista_José_Martí", note: "the engineer whose team drew the project"}
+    - {value: Andrés González, role: artist, source: "https://www.ecured.cu/Tribuna_Antiimperialista_José_Martí", note: "the statue Martí Antiimperialista"}
+  stood: {from: "2000-04-03", source: "https://es.wikipedia.org/wiki/Tribuna_Antiimperialista_José_Martí"}
+  use: {value: "rallies, state acts and concerts", from: "2000", source: "https://en.wikipedia.org/wiki/José_Martí_Anti-Imperialist_Platform"}
+  access: {value: open, source: "https://en.cibercuba.com/noticias/2026-10-28-u1-e197721-s27061-nid344074-embajada-eeuu-habana-suspende-atencion-presencial", note: "a square, where a rally was called for 28 October 2026; the streets around it are shut on such days"}
+  visible: something
+  address: "Malecón, frente a la Embajada de los Estados Unidos"
+  wikipedia_url: "https://en.wikipedia.org/wiki/José_Martí_Anti-Imperialist_Platform"
+  picture: "Tribuna antiimperialista en La Habana.JPG"
+  outline: {osm: way/23905430}
+kinds:
+  monuments-and-memorials: {}
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/José_Martí_Anti-Imperialist_Platform"
+  - "https://es.wikipedia.org/wiki/Tribuna_Antiimperialista_José_Martí"
+  - "https://www.ecured.cu/Tribuna_Antiimperialista_José_Martí"
+  - "https://de.wikipedia.org/wiki/Botschaft_der_Vereinigten_Staaten_in_Havanna"
+  - "https://www.14ymedio.com/cuba/volvera-aguila_1_1069595.html"
+  - "https://www.prensa-latina.cu/2026/05/01/raul-castro-preside-acto-frente-a-embajada-de-ee-uu-en-cuba/"
+  - "https://en.cibercuba.com/noticias/2026-05-21-u1-e135253-s27061-nid329962-embajada-eeuu-alerta-manifestacion-organizada"
+  - "https://en.cibercuba.com/noticias/2026-10-28-u1-e197721-s27061-nid344074-embajada-eeuu-habana-suspende-atencion-presencial"
+unmodelled: []
+notes: |
+  The rally ground in front of the United States embassy, with a stage and a statue of José Martí carrying the boy
+  Elián González. Fidel Castro had it built during the dispute over the boy, whom Cuba wanted back from the United
+  States in 2000; he was returned in June of that year, by the English article. EcuRed gives room for 10,500 people
+  seated and 30,000 standing. A park named after the Fourth of July, the feast of the United States, lay here before.
+  The flags of 2006 answered the electronic ticker that the United States had started on its building the month
+  before, and hid it from the square. By the English article they stood for Cubans killed by terrorism, the 73 dead of
+  the airliner bombed in 1976 above all. The place was called Monte de las Banderas, the hill of flags. By the German
+  article on the embassy Cuba took them down after the ticker had been switched off.
+  Steel arches spanned the ground, four by EcuRed and five by the English article. They were pulled down in the works
+  that began in 2019, after the damage of Hurricane Irma in 2017.
+  The American band Audioslave played here in May 2005 and Calle 13 of Puerto Rico in March 2010.
+  In 2026 the central act of the First of May was held here, with Raúl Castro and Miguel Díaz-Canel.

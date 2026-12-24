@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vedado
+ids: {wikidata: Q1748851}
+statements:
+  name: Vedado
+  alias: [El Vedado]
+  shape: area
+  location: {lat: 23.13111, lon: -82.39417}
+  placed_in: Cuba > Havana
+  founded: {from: "1859", source: "https://www.ecured.cu/Vedado", note: "the year the city council approved the parcelling of 29 blocks for Francisco de Frías, Count of Pozos Dulces; El Carmelo, today part of the quarter, was parcelled from 1858 by https://es.wikipedia.org/wiki/El_Vedado, and the estate El Vedado itself in 1860 by https://en.wikipedia.org/wiki/Vedado"}
+  maker: {value: Luis Iboleón Bosque, role: designer, source: "https://es.wikipedia.org/wiki/El_Vedado", note: "the engineer who drew the plan; Yboleón too in EcuRed"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Vedado", note: "a quarter of public streets"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Vedado"
+  picture: "Vedado (36191218335).jpg"
+  outline: [{osm: relation/15743035}, {osm: relation/15745438}, {osm: relation/15745753}, {osm: relation/15742826}, {osm: relation/15745666}]
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Vedado"
+  - "https://es.wikipedia.org/wiki/El_Vedado"
+  - "https://de.wikipedia.org/wiki/Vedado"
+  - "https://www.ecured.cu/Vedado"
+unmodelled: []
+notes: |
+  The modern centre of Havana, a quarter of offices, hotels and villas on a grid west of the old town. Its sea front
+  is the Malecón; the Calzada de Infanta parts it from Centro Habana on the east and the river Almendares from Miramar
+  on the west. It is part of the municipality Plaza de la Revolución.
+  The name means "forbidden": building was not allowed here, so that the ground stayed open for the defence against
+  pirates.
+  By EcuRed the ban followed about ten years after the raid of Jacques de Sores in July 1555.
+  The engineer Luis Iboleón Bosque drew the plan: blocks of 100 metres, and streets named by letters and numbers for
+  the first time, by EcuRed. By the English article the streets were 16 metres wide and the main ones 25, for a tram.
+  The Spanish article counts 20 houses in 1870. An electric tram took the place of the steam one in 1900, by EcuRed.
+  After 1959 the houses of people who left the country were taken by the state and became schools and offices, by the
+  Spanish article.

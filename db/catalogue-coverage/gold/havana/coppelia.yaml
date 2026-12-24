@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coppelia
+ids: {wikidata: Q5168667}
+statements:
+  name: Coppelia
+  alias: [Heladería Coppelia]
+  shape: area
+  location: {lat: 23.14006, lon: -82.38434}
+  placed_in: Cuba > Havana
+  within: {value: vedado, source: "https://en.wikipedia.org/wiki/Coppelia_(ice_cream_parlor)"}
+  maker:
+    - {value: Mario Girona, role: architect, source: "https://www.ecured.cu/Heladería_Coppelia"}
+    - {value: Rita María Grau, role: architect, source: "https://www.ecured.cu/Heladería_Coppelia"}
+    - {value: Candelario Ajuria, role: architect, source: "https://www.ecured.cu/Heladería_Coppelia", note: "written Aura in the German article"}
+    - {value: Maximiliano Isoba, role: designer, source: "https://www.ecured.cu/Heladería_Coppelia", note: "the structure"}
+    - {value: Gonzalo Paz, role: designer, source: "https://www.ecured.cu/Heladería_Coppelia", note: "the structure"}
+  construction: {from: "1966", until: "1966-06-04", source: "https://www.ecured.cu/Heladería_Coppelia", note: "six months of work by day and by night, thought of in 1966 by EcuRed"}
+  stood: {from: "1966-06-04", source: "https://www.ecured.cu/Heladería_Coppelia", note: "opened without a ceremony"}
+  use: {value: ice-cream parlour, from: "1966-06-04", source: "https://www.ecured.cu/Heladería_Coppelia"}
+  closure:
+    - {from: "2023-11", until: "", source: "https://de.wikipedia.org/wiki/Coppelia_(Havanna)", note: "for want of what ice cream is made of"}
+    - {from: "2024", until: "2025-02", source: "https://de.wikipedia.org/wiki/Coppelia_(Havanna)", note: "for three months from the end of 2024: pipes and wiring renewed, the fronts painted; the English article names economic difficulties"}
+    - {from: "2026-03", until: "", source: "https://www.14ymedio.com/cuba/coppelia-vuelve-servir-helado-precios_1_1133086.html", note: "for want of ice cream"}
+  access: {value: open, source: "https://www.14ymedio.com/cuba/coppelia-vuelve-servir-helado-precios_1_1133086.html", note: "on 11 November 2026, in one part of the hall La Torre and at a stand outside: three flavours of a private firm, 175 Cuban pesos a scoop, 150 pesos a cone, 240 pesos a bottle of water. CiberCuba of 28 November 2026 tells the same. Opening depends on the supply, so ask before going"}
+  visible: something
+  address: "Calle 23, entre K y L"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Coppelia_(ice_cream_parlor)"
+  picture: "Coppelia Havanna 2022-12-15.jpg"
+  outline: {osm: relation/19895834}
+kinds:
+  historic-hotels-and-restaurants: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Coppelia_(ice_cream_parlor)"
+  - "https://es.wikipedia.org/wiki/Coppelia_(empresa)"
+  - "https://de.wikipedia.org/wiki/Coppelia_(Havanna)"
+  - "https://www.ecured.cu/Heladería_Coppelia"
+  - "https://www.14ymedio.com/cuba/coppelia-vuelve-servir-helado-precios_1_1133086.html"
+  - "https://en.cibercuba.com/noticias/2026-11-28-u1-e199894-s27061-nid346872-gloria-al-abandono-asi-languidece-coppelia-habana"
+unmodelled:
+  - fact: "In November 2026 only a part of the hall La Torre and a stand outside served ice cream at Coppelia; the rest of the house was shut"
+    class: part-state
+    missing: "the state of a part of a place, shut while the rest is open"
+notes: |
+  The ice-cream house of the revolution, a round pavilion of concrete in a park of a whole block. A dome of 40 metres'
+  span has its halls below, with light from above and tables under the trees round it. Fidel Castro wanted it, and
+  Celia Sánchez named it after the ballet Coppélia. It opened with 26 flavours. EcuRed gives 1,000 seats; the English
+  article has both 1,000 and 547.
+  The hospital Reina Mercedes stood on the ground from 1886 to 1954. Then came a pavilion for tourists, the Parque
+  INIT, for a year, and a night spot, the Centro Recreativo Nocturnal, by EcuRed.
+  Scenes of the film Fresa y chocolate of 1993 were shot here.
+  A scoop cost seven pesos in 2021, nine in May 2023 and 30 to 40 in February 2025, by 14ymedio.

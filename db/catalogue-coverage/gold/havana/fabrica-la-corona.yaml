@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fabrica-la-corona
+ids: {}
+statements:
+  name: Fábrica de Tabacos La Corona
+  alias: [La Corona, Real Fábrica de Tabaco Torcido La Corona]
+  shape: point
+  location: {value: {lat: 23.12103, lon: -82.3782}, source: "https://www.openstreetmap.org/way/290030953", note: "the factory on the map"}
+  placed_in: Cuba > Havana
+  stood: true
+  use: {value: cigar factory, from: "2005-02", source: "https://www.prensa-latina.cu/2025/02/27/historicas-fabricas-de-habanos-en-cuba-punto-de-atencion/"}
+  visible: something
+  address: "Avenida 20 de Mayo 520"
+  picture: {rule: "The front of the factory on the Avenida 20 de Mayo in Cerro, or its rollers at their tables", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  farms-and-workshops: {}
+sources:
+  - "https://www.openstreetmap.org/way/290030953"
+  - "https://www.prensa-latina.cu/2025/02/27/historicas-fabricas-de-habanos-en-cuba-punto-de-atencion/"
+  - "https://www.prensa-latina.cu/2024/02/29/el-misterioso-epicentro-de-las-fabricas-de-tabaco-de-cuba/"
+  - "https://www.excelenciascuba.com/eventos/participantes-en-el-festival-del-habano-visitan-la-fabrica-la-corona"
+unmodelled: []
+notes: |
+  A cigar factory in Cerro where every cigar is rolled by hand, with room for 515 rollers. By Excelencias Cuba it
+  makes Montecristo, Bolívar, Hoyo de Monterrey, Romeo y Julieta, Punch and other brands.
+  The firm has moved more than once. From 1903, or 1904 by another page of Prensa Latina, it was in the big house
+  called the Casa de Hierro at Zulueta 106, across from what is now the Museo de la Revolución. It has been in the
+  present, more modern house since February 2005.
+  H. Upmann is another factory with a history of its own: Calle Amistad from 1944 and now Calle Belascoaín at the
+  corner of Peñalver, since 2003 by one page of Prensa Latina and after some years on Calle 23 by the other. The
+  Partagás and Carlos Baliño factories are others again.
+  Guests of the Festival del Habano toured La Corona in 2023 and 2024; in February 2025 the programme named Partagás,
+  H. Upmann and Carlos Baliño. No page read says how other visitors get in, so whether it can be visited in December
+  2026 is not known. The age of the house was not found.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tropicana
+ids: {wikidata: Q1783672}
+statements:
+  name: Tropicana
+  alias: [Cabaret Tropicana, Tropicana Club]
+  shape: area
+  location: {lat: 23.09417, lon: -82.41889}
+  placed_in: Cuba > Havana
+  construction: {from: "1951", until: "1952-03-15", source: "https://de.wikipedia.org/wiki/Tropicana_(Club)", note: "the hall Arcos de Cristal"}
+  maker: {value: Max Borges Recio, role: architect, source: "https://de.wikipedia.org/wiki/Tropicana_(Club)", note: "of the hall; Max Borges Jr. in the English article"}
+  stood: true
+  use:
+    - {value: "cabaret with a casino, in the villa and its garden", from: "1939-12-30", until: "1959~", source: "https://en.wikipedia.org/wiki/Tropicana_Club", note: "the state took it after the revolution, in no year the page gives"}
+    - {value: cabaret, from: "1959~", source: "https://de.wikipedia.org/wiki/Tropicana_(Club)"}
+  access: {value: open, source: "https://oncubanews.com/cartelera/fiesta-infantil-en-tropicana/", note: "a children's party on 21 June 2026. Tickets for the show were on sale from 100.80 US dollars at https://www.civitatis.com/en/havana/cabaret-tropicana-entrance-ticket/ on 24 December 2026; the last review there is of 23 December 2025"}
+  visible: something
+  address: "Calle 72, entre 45 y Línea del Ferrocarril"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tropicana_Club"
+  picture: {value: "Dancers of Tropicana Club in Havana, Cuba in 2014.jpg", note: "the show in 2014"}
+  outline: {osm: way/264852498}
+kinds:
+  shows-and-performances: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tropicana_Club"
+  - "https://de.wikipedia.org/wiki/Tropicana_(Club)"
+  - "https://oncubanews.com/cartelera/fiesta-infantil-en-tropicana/"
+  - "https://www.civitatis.com/en/havana/cabaret-tropicana-entrance-ticket/"
+unmodelled: []
+notes: |
+  A cabaret under the open sky with a large company of dancers and a live band, in a tropical garden in Marianao.
+  The garden came first: it belonged to the Villa Mina, a mansion whose owner let it to the impresario Victor de
+  Correa. He opened on 30 December 1939, with the food and the show in his hands and a casino in the villa's dining
+  room. Martin Fox, a gambler, took over in 1950.
+  No page read says when the villa was built. The hall, opened on 15 March 1952, is the famous building: five thin
+  arches of concrete with glass between them, called Arcos de Cristal, and palms growing through openings in the roof.
+  It won the Cuban architects' prize of 1953, and the Museum of Modern Art in New York showed it in 1954.
+  The show is given in the garden, and in the hall when it rains. A visitor's review at Civitatis has it start at
+  22:00 and last an hour and a half; the page itself gives two and a half hours. Nobody under 18 is let in. Nat King
+  Cole, Josephine Baker and Carmen Miranda were among its stars.
+  By the German article it has been a national monument since 2002 and on Cuba's tentative list for World Heritage
+  since 2024.

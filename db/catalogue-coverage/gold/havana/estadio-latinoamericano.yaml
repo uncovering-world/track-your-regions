@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: estadio-latinoamericano
+ids: {wikidata: Q1369326}
+statements:
+  name: Estadio Latinoamericano
+  alias: [El Coloso del Cerro, El Latino, Gran Stadium de La Habana, Estadio del Cerro]
+  shape: area
+  location: {lat: 23.11833, lon: -82.37611}
+  placed_in: Cuba > Havana
+  construction:
+    - {until: "1946-10-26", source: "https://en.wikipedia.org/wiki/Estadio_Latinoamericano"}
+    - {until: "1971", source: "https://en.wikipedia.org/wiki/Estadio_Latinoamericano", note: "enlarged to 55,000 seats"}
+    - {until: "2004", source: "https://www.ecured.cu/Estadio_Latinoamericano", note: "the statue of the fan Armandito el Tintorero in the stand at third base"}
+  maker: {value: José Villa Soberón, role: artist, source: "https://www.ecured.cu/Estadio_Latinoamericano", note: "the statue of Armandito el Tintorero"}
+  stood: {from: "1946-10-26", source: "https://en.wikipedia.org/wiki/Estadio_Latinoamericano"}
+  use: {value: baseball stadium, from: "1946-10-26", source: "https://en.wikipedia.org/wiki/Estadio_Latinoamericano"}
+  access: {value: open, source: "https://www.prensa-latina.cu/2026/12/19/industriales-buscara-reivindicarse-ante-su-publico-en-final-cubana/", note: "on the days of a game; the last was the fifth game of the final of the 65th Serie Nacional, on 19 December 2026 at 13:30"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Estadio_Latinoamericano"
+  picture: "La Habana - Estadio Latinoamericano.jpg"
+  outline: {osm: way/665673095}
+kinds:
+  sports-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Estadio_Latinoamericano"
+  - "https://es.wikipedia.org/wiki/Estadio_Latinoamericano"
+  - "https://www.ecured.cu/Estadio_Latinoamericano"
+  - "https://www.prensa-latina.cu/2026/12/19/industriales-buscara-reivindicarse-ante-su-publico-en-final-cubana/"
+  - "https://oncubanews.com/deportes/beisbol/industriales-a-un-paso-del-titulo-en-la-serie-nacional/"
+  - "https://en.cibercuba.com/noticias/2026-12-23-u1-e129488-s27066-nid349003-dan-conocer-cual-sera-recorrido-equipo-industriales"
+  - "https://www.granma.cu/deportes/2026-12-01/los-finalistas-de-las-zonas-en-la-serie-nacional-iran-a-la-liga-elite"
+unmodelled: []
+notes: |
+  Cuba's main ball park, in the quarter El Cerro, with room for some 55,000 people. It is the home of Industriales,
+  Havana's team, who won the Cuban championship in December 2026; the last game was played at Las Tunas.
+  The first game, Almendares against Cienfuegos, drew 31,000. The park was called Gran Stadium until professional
+  baseball ended in Cuba in 1961.
+  The Baltimore Orioles played Cuba here on 28 March 1999, for which the park was thoroughly repaired, and the Tampa
+  Bay Rays on 22 March 2016, before Barack Obama and Raúl Castro. Among the seats sits a statue of the late fan
+  Armandito el Tintorero by José Villa Soberón, in the place where he used to shout for his team.
+  The next league, the fifth Liga Élite, runs from 3 May to 1 July 2027 at the latest, by Granma. Which games come to
+  this park was not given.

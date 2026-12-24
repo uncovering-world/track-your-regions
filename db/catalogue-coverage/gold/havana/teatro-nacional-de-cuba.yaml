@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: teatro-nacional-de-cuba
+ids: {wikidata: Q6978918}
+statements:
+  name: National Theatre of Cuba
+  alias: [Teatro Nacional de Cuba]
+  shape: point
+  location: {lat: 23.12552, lon: -82.38819}
+  placed_in: Cuba > Havana
+  within: {value: plaza-de-la-revolucion, source: "https://en.wikipedia.org/wiki/National_Theatre_of_Cuba"}
+  construction:
+    - {from: "1952", until: "1979-09-03", source: "https://www.ecured.cu/Teatro_Nacional_de_Cuba", note: "with long breaks; the first stone was laid on 29 June 1952, or on 29 July by the Spanish article"}
+    - {from: "1959", until: "1960", source: "https://www.ecured.cu/Teatro_Nacional_de_Cuba", note: "the sculptures in the garden"}
+  maker:
+    - {value: Julio Conesa, role: architect, source: "https://www.ecured.cu/Teatro_Nacional_de_Cuba", note: "winner of the competition of 1951"}
+    - {value: Arroyo y Menéndez, role: architect, source: "https://es.wikipedia.org/wiki/Teatro_Nacional_de_Cuba", note: "the firm in technical charge of the works"}
+    - {value: Purdy and Henderson, role: builder, source: "https://es.wikipedia.org/wiki/Teatro_Nacional_de_Cuba", note: "by the contract of 1952"}
+    - {value: Rita Longa, role: artist, source: "https://www.ecured.cu/Teatro_Nacional_de_Cuba", note: "sculpture in the garden"}
+    - {value: Roberto Estopiñán, role: artist, source: "https://www.ecured.cu/Teatro_Nacional_de_Cuba", note: "sculpture in the garden"}
+    - {value: Alfredo Lozano, role: artist, source: "https://www.ecured.cu/Teatro_Nacional_de_Cuba", note: "sculpture in the garden"}
+    - {value: Tomás Oliva, role: artist, source: "https://www.ecured.cu/Teatro_Nacional_de_Cuba", note: "sculpture in the garden"}
+    - {value: Raúl Martínez, role: artist, source: "https://www.ecured.cu/Teatro_Nacional_de_Cuba", note: "a mural in the garden"}
+    - {value: René Portocarrero, role: artist, source: "https://www.ecured.cu/Teatro_Nacional_de_Cuba", note: "a mural in the foyer of the Sala Covarrubias"}
+  stood: {from: "1960-02-20", source: "https://www.ecured.cu/Teatro_Nacional_de_Cuba", note: "the smaller hall opened; the whole was finished on 3 September 1979"}
+  founded: {from: "1959-06-12", source: "https://www.ecured.cu/Teatro_Nacional_de_Cuba", note: "by law; the page's table has 16 June"}
+  use:
+    - {value: theatre, from: "1960-02-20", until: "1961-03", source: "https://www.ecured.cu/Teatro_Nacional_de_Cuba", note: "the Sala Covarrubias only; the end is by https://es.wikipedia.org/wiki/Teatro_Nacional_de_Cuba"}
+    - {value: rehearsal room and store, from: "1961-03", until: "", source: "https://es.wikipedia.org/wiki/Teatro_Nacional_de_Cuba"}
+    - {value: theatre, from: "1979-09-03", source: "https://www.ecured.cu/Teatro_Nacional_de_Cuba"}
+  access: {value: open, source: "https://www.radiorebelde.cu/ballet-nacional-de-cuba-presentara-la-magia-de-la-danza-en-el-teatro-nacional-20122026/", note: "by a page of 20 December 2026 the Ballet Nacional de Cuba dances here on 30 December 2026 at 19:00 and on 1 and 3 January 2027 at 17:00; the box office sells from 13:00 to 18:00"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Theatre_of_Cuba"
+  picture: "TeatroNacional de Cuba.JPG"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://www.ecured.cu/Teatro_Nacional_de_Cuba"
+  - "https://es.wikipedia.org/wiki/Teatro_Nacional_de_Cuba"
+  - "https://en.wikipedia.org/wiki/National_Theatre_of_Cuba"
+  - "https://de.wikipedia.org/wiki/Teatro_Nacional_de_Cuba"
+  - "https://www.radiorebelde.cu/ballet-nacional-de-cuba-presentara-la-magia-de-la-danza-en-el-teatro-nacional-20122026/"
+unmodelled: []
+notes: |
+  The modern theatre on the Plaza de la Revolución, for ballet, plays, music and variety. The large hall is named
+  after the writer Gertrudis Gómez de Avellaneda and the small one after the actor Francisco Covarrubias. EcuRed gives
+  them 2,254 and 850 seats, the German article 2,500 and 800. There are also the Café Cantante and the piano bar
+  Delirio Habanero, and gardens with ponds and sculptures lie round the house.
+  It was meant to open in 1954, but the work went slowly and the money ran out. The whole was opened on 3 September
+  1979 with a gala for the summit of the Non-Aligned countries.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: iglesia-de-jesus-de-miramar
+ids: {wikidata: Q5991783}
+statements:
+  name: Iglesia de Jesús de Miramar
+  alias: [Church of Jesus of Miramar]
+  shape: point
+  location: {lat: 23.10571, lon: -82.44106}
+  placed_in: Cuba > Havana
+  within: {value: miramar, source: "https://en.wikipedia.org/wiki/Iglesia_de_Jesús_de_Miramar"}
+  construction:
+    - {from: "1948", until: "1953-05-28", source: "https://en.wikipedia.org/wiki/Iglesia_de_Jesús_de_Miramar"}
+    - {from: "1952", until: "1959", source: "https://en.wikipedia.org/wiki/Iglesia_de_Jesús_de_Miramar", note: "the murals"}
+    - {until: "1956-11-22", source: "https://en.wikipedia.org/wiki/Iglesia_de_Jesús_de_Miramar", note: "the organ"}
+    - {until: "1958-05-13", source: "https://en.wikipedia.org/wiki/Iglesia_de_Jesús_de_Miramar", note: "the grotto of Lourdes in the garden"}
+  maker:
+    - {value: Eugenio Cosculluela, role: architect, source: "https://en.wikipedia.org/wiki/Iglesia_de_Jesús_de_Miramar"}
+    - {value: Guido Sutter, role: architect, source: "https://en.wikipedia.org/wiki/Iglesia_de_Jesús_de_Miramar"}
+    - {value: Cesáreo Marciano Hombrados, role: artist, source: "https://en.wikipedia.org/wiki/Iglesia_de_Jesús_de_Miramar", note: "the murals"}
+    - {value: Guillermo de Aizpuru Egiguren, role: builder, source: "https://en.wikipedia.org/wiki/Iglesia_de_Jesús_de_Miramar", note: "the organ"}
+    - {value: Max Borges Recio, role: architect, source: "https://en.wikipedia.org/wiki/Iglesia_de_Jesús_de_Miramar", note: "the grotto; Max Borges Jr. on the page"}
+  stood: {from: "1953-05-28", source: "https://en.wikipedia.org/wiki/Iglesia_de_Jesús_de_Miramar"}
+  use: {value: church, from: "1953-05-28", source: "https://en.wikipedia.org/wiki/Iglesia_de_Jesús_de_Miramar"}
+  visible: something
+  address: "Quinta Avenida, esquina a 82"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Iglesia_de_Jesús_de_Miramar"
+  picture: "Jesus de Miramar, La Habana.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Iglesia_de_Jesús_de_Miramar"
+  - "https://es.wikipedia.org/wiki/Iglesia_de_Jesús_(Miramar)"
+  - "https://es.wikipedia.org/wiki/Quinta_Avenida_(La_Habana)"
+  - "https://en.wikipedia.org/wiki/Miramar,_Havana"
+unmodelled: []
+notes: |
+  A big Catholic church in the Romanesque and Byzantine manner on the Quinta Avenida, the second largest in Cuba by
+  its English article; the Spanish article on the avenue calls it the country's largest.
+  Fourteen huge murals of the Way of the Cross fill its walls, with more than 266 figures; the painter's wife sat for
+  the Virgin Mary. The organ of 5,000 pipes is the largest in Cuba and was first played on 22 November 1956. In the
+  garden is a copy of the grotto of Lourdes by the architect Max Borges, of 1958.
+  No page read gives the hours of the church or of its masses, or says how to dress, so whether one can go in during
+  December 2026 is not known.

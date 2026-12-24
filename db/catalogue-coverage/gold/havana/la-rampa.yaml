@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-rampa
+ids: {wikidata: Q6464760}
+statements:
+  name: La Rampa
+  shape: line
+  location: {value: {lat: 23.1412, lon: -82.3813}, source: "https://www.openstreetmap.org/way/288838304", note: "the middle of the slope on the map"}
+  placed_in: Cuba > Havana
+  within: {value: vedado, source: "https://en.wikipedia.org/wiki/La_Rampa"}
+  construction:
+    - {until: "1930", source: "https://en.wikipedia.org/wiki/La_Rampa"}
+    - {from: "196X", until: "196X", source: "https://www.ecured.cu/La_Rampa", note: "the granite pavements with works of Cuban artists"}
+  stood: {from: "1930", source: "https://en.wikipedia.org/wiki/La_Rampa", note: "the year the slope was built as a street; the Spanish article has the same year"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/La_Rampa", note: "a public street"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/La_Rampa"
+  picture: "La Rampa (l'Havana).JPG"
+  line: [{osm: way/731925779}, {osm: way/291964055}, {osm: way/288838304}, {osm: way/291961307}, {osm: way/320498738}, {osm: way/380014412}, {osm: way/384774984}]
+kinds:
+  squares-and-streets: {type: street}
+  public-art: {}
+sources:
+  - "https://www.openstreetmap.org/way/288838304"
+  - "https://en.wikipedia.org/wiki/La_Rampa"
+  - "https://es.wikipedia.org/wiki/La_Rampa"
+  - "https://www.ecured.cu/La_Rampa"
+  - "https://oncubanews.com/cultura/musica/club-la-zorra-cuervo-bajando-las-escaleras-esta-la-eternidad/"
+unmodelled: []
+notes: |
+  "The ramp": the five blocks of Calle 23 that climb from the Malecón to Calle L, with cinemas, clubs, airline offices
+  and ministries. Calle 23 itself runs on through Vedado.
+  Its pavements are a gallery to walk on. Granite mosaics let into them reproduce works of Wifredo Lam, René
+  Portocarrero, Luis Martínez Pedro, Cundo Bermúdez and Amelia Peláez, by OnCuba in 2018. By EcuRed the pavements with
+  works of Cuban artists were laid in the 1960s.
+  By EcuRed there were quarries on the slope before, and the street was at its height in the 1940s and 1950s. At the
+  corner of 23 and L stand the building of the broadcaster Radiocentro CMQ with the Cine Yara, the hotel Habana Libre
+  and the ice-cream house Coppelia.

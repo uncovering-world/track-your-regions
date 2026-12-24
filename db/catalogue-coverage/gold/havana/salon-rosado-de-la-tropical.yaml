@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: salon-rosado-de-la-tropical
+ids: {}
+statements:
+  name: Salón Rosado de La Tropical
+  alias: [Salón Rosado Benny Moré, La Tropical]
+  shape: point
+  location: {value: {lat: 23.10823, lon: -82.41351}, source: "https://www.openstreetmap.org/way/358439401", note: "the hall on the map"}
+  placed_in: Cuba > Havana
+  stood: {from: "1954", source: "https://diariodecuba.com/cultura/1683457176_46972.html"}
+  use: {value: dance hall and concert ground, from: "1954", source: "https://diariodecuba.com/cultura/1683457176_46972.html"}
+  closure: {until: "2019", source: "https://en.cibercuba.com/noticias/2026-10-05-u1-e208512-s27061-nid342004-avalancha-tropical-deja-fallecida-varios-heridos", note: "for a restoration; no page read says when it shut"}
+  visible: something
+  picture: {rule: "The dance floor of the Salón Rosado, or its gate", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://www.openstreetmap.org/way/358439401"
+  - "https://diariodecuba.com/cultura/1683457176_46972.html"
+  - "https://en.cibercuba.com/noticias/2026-10-05-u1-e208512-s27061-nid342004-avalancha-tropical-deja-fallecida-varios-heridos"
+  - "https://en.cibercuba.com/noticias/2026-06-29-u65722-e65722-s27065-nid333693-paso-concierto-manolito-simonet-guanabo"
+unmodelled: []
+notes: |
+  Havana's big dance floor for salsa, timba and other Cuban popular music, for about 3,000 to 3,500 people by
+  CiberCuba. The state firm Artex runs it.
+  It was added in 1954 to the ball ground that the brewery La Tropical had opened in 1929, now the Estadio Pedro
+  Marrero, and bears the name of the singer Benny Moré today.
+  The brewery's gardens, the Jardines de La Tropical of 1904, are another place, across the Almendares from the
+  brewery.
+  Manolito Simonet's band and the Orquesta Aragón played here on 28 June 2026. On Sunday 4 October 2026 a crush at a
+  concert killed a young woman and hurt several people, by independent reports that CiberCuba gave the next day; no
+  authority had spoken by then. No page read says whether concerts have gone on since, so whether it is open in
+  December 2026 is not known.

@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: universidad-de-la-habana
+ids: {wikidata: Q837320}
+statements:
+  name: University of Havana
+  alias: [Universidad de La Habana, Colina Universitaria]
+  shape: area
+  location: {value: {lat: 23.1362, lon: -82.38209}, source: "https://www.openstreetmap.org/way/369948122", note: "the middle of the hill on the map"}
+  placed_in: Cuba > Havana
+  within: {value: vedado, source: "https://es.wikipedia.org/wiki/Universidad_de_La_Habana"}
+  construction:
+    - {until: "1911", source: "https://es.wikipedia.org/wiki/Universidad_de_La_Habana", note: "the Aula Magna"}
+    - {until: "1919", source: "https://en.wikipedia.org/wiki/University_of_Havana", note: "the bronze Alma Mater"}
+    - {until: "1928", source: "https://www.ecured.cu/Universidad_de_La_Habana", note: "the great stairway, opened by President Machado for the Pan-American Conference of January 1928"}
+    - {until: "1941", source: "https://es.wikipedia.org/wiki/Universidad_de_La_Habana", note: "the last buildings of the central group, about 1940 or 1941"}
+  maker:
+    - {value: Mario Korbel, role: artist, source: "https://en.wikipedia.org/wiki/University_of_Havana", note: "the bronze Alma Mater of 1919; Karbel in EcuRed"}
+    - {value: Armando Menocal, role: artist, source: "https://es.wikipedia.org/wiki/Universidad_de_La_Habana", note: "the murals of the Aula Magna"}
+  stood: {from: "1911", source: "https://es.wikipedia.org/wiki/Universidad_de_La_Habana", note: "the Aula Magna, one of the oldest buildings left on the hill"}
+  founded: {from: "1728-01-05", source: "https://es.wikipedia.org/wiki/Universidad_de_La_Habana", note: "by the Dominicans, in their convent of San Juan de Letrán in Old Havana"}
+  use: {value: university, from: "1902-05", source: "https://es.wikipedia.org/wiki/Universidad_de_La_Habana", note: "the university moved here from the convent between 1 and 7 May 1902"}
+  closure:
+    - {from: "1930-12-15", until: "1933-08", source: "https://es.wikipedia.org/wiki/Universidad_de_La_Habana", note: "by a decree of President Machado, who faced the students' movement"}
+    - {from: "1956-11", until: "1959-05-11", source: "https://es.wikipedia.org/wiki/Universidad_de_La_Habana", note: "the University Council stopped the teaching during the conflict with Batista's government"}
+  visible: something
+  address: "San Lázaro y L"
+  website: {value: "https://www.uh.cu", source: "https://es.wikipedia.org/wiki/Universidad_de_La_Habana", note: "not opened: no page of it was read"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/University_of_Havana"
+  picture: "Front view of Universidad de La Habana.jpg"
+  outline: {osm: way/369948122}
+kinds:
+  universities-and-libraries: {}
+  historic-colleges: {}
+  architecture: {}
+sources:
+  - "https://www.openstreetmap.org/way/369948122"
+  - "https://es.wikipedia.org/wiki/Universidad_de_La_Habana"
+  - "https://en.wikipedia.org/wiki/University_of_Havana"
+  - "https://www.ecured.cu/Universidad_de_La_Habana"
+  - "https://www.acn.cu/cuba/preciso-universidad-de-la-habana-organizacion-del-curso-2026-2027"
+unmodelled: []
+notes: |
+  Cuba's oldest university, on the hill of Aróstegui, where a military fireworks factory stood before it. A broad
+  stairway climbs from the street San Lázaro to the bronze Alma Mater, and behind her lie the rectorate, a square and
+  the Aula Magna.
+  The buildings are neoclassical and eclectic, by many architects.
+  The Dominicans founded it as the Royal and Pontifical University of San Gerónimo; in 1842 it was taken from the
+  friars and became a secular one, by the Spanish article. EcuRed has its new name, Real y Literaria, in 1850.
+  For the Alma Mater two women sat: a girl of 16 for the head and a mature Havana woman for the body, by EcuRed.
+  The campus is a National Monument since 10 October 1978.
+  The academic year 2026-2027 was to open with an act on the stairway on 7 September 2026, by a page of the news
+  agency ACN of 1 September.
+  Whether a visitor may walk into the courts and the Aula Magna in December 2026 is not known.

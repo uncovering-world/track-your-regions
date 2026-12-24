@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-lennon
+ids: {wikidata: Q1144587}
+statements:
+  name: John Lennon Park
+  alias: [Parque John Lennon, Parque Lennon, Parque Menocal]
+  shape: area
+  location: {lat: 23.13194, lon: -82.40028}
+  placed_in: Cuba > Havana
+  within: {value: vedado, source: "https://es.wikipedia.org/wiki/Parque_John_Lennon"}
+  construction:
+    - {until: "2000-12-08", source: "https://oncubanews.com/cuba/con-john-lennon-en-el-vedado/", note: "the bronze statue of John Lennon"}
+    - {until: "2003", source: "https://es.wikipedia.org/wiki/Parque_John_Lennon", note: "the sculpture Éxtasis de Amor"}
+  maker:
+    - {value: José Villa Soberón, role: artist, source: "https://oncubanews.com/cuba/con-john-lennon-en-el-vedado/", note: "the statue of John Lennon"}
+    - {value: Setsuko Ono, role: artist, source: "https://es.wikipedia.org/wiki/Parque_John_Lennon", note: "Éxtasis de Amor"}
+  stood: {from: "19XX~", source: "https://es.wikipedia.org/wiki/Parque_John_Lennon", note: "laid out in the first half of the 20th century by the article's text; its table has about 1954"}
+  commemorates: {value: Q1203, source: "https://es.wikipedia.org/wiki/Parque_John_Lennon", note: "John Lennon; before that the president Mario García Menocal"}
+  access: {value: open, source: "https://www.14ymedio.com/cuba/oscuridad-robos-espantan-visitantes-parque_1_1132458.html", note: "a public park. By this page of October 2026 there were many thefts in it, by day too, and in the evening it lay in the dark"}
+  visible: something
+  address: "Calle 17, entre 6 y 8"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Parque_John_Lennon"
+  picture: "John Lennon Statue in Cuba.png"
+  outline: {osm: way/23919819}
+kinds:
+  parks-and-gardens: {}
+  public-art: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Parque_John_Lennon"
+  - "https://oncubanews.com/cuba/con-john-lennon-en-el-vedado/"
+  - "https://havanatimes.org/features/the-true-forgotten-story-of-havanas-john-lennon-park/"
+  - "https://www.14ymedio.com/cuba/oscuridad-robos-espantan-visitantes-parque_1_1132458.html"
+unmodelled: []
+notes: |
+  A shady park, a whole block of Vedado, where John Lennon sits in bronze at the end of a bench with his legs crossed,
+  and people sit down beside him. At his feet a line of his is written in Spanish: they will say that I am a dreamer,
+  but I am not the only one.
+  Cuba's broadcasters had banned the Beatles' music in his time, by OnCuba. In December 1990 musicians gave a concert
+  for Lennon here, and the singer Carlos Varela proposed his name for the park, by Havana Times. Fidel Castro
+  was there when the statue was unveiled on 8 December 2000.
+  The round glasses have been stolen again and again, and the town hired a keeper to look after them, by the Spanish
+  article. In October 2026 the statue had neither keeper nor glasses, by 14ymedio; OnCuba had missed the glasses
+  already in 2023.
+  The park also has a stone bust of 1954 of Fernando Suárez Núñez, founder of a young people's lodge of the
+  freemasons, and a sculpture by the Japanese artist Setsuko Ono, Yoko Ono's sister, Éxtasis de Amor, of 2003.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: avenida-de-los-presidentes
+ids: {wikidata: Q138589783}
+statements:
+  name: Avenida de los Presidentes
+  alias: [Calle G]
+  shape: line
+  location: {lat: 23.14278, lon: -82.39333}
+  placed_in: Cuba > Havana
+  within: {value: vedado, source: "https://www.ecured.cu/Avenida_de_los_Presidentes"}
+  construction:
+    - {from: "192X", until: "192X", source: "https://es.wikipedia.org/wiki/Avenida_de_los_Presidentes", note: "the street made into a promenade with a garden down the middle"}
+    - {until: "1921", source: "https://www.ecured.cu/Avenida_de_los_Presidentes", note: "the monument to Tomás Estrada Palma, of which the pedestal and the shoes are left"}
+  maker: {value: Giovanni Nicolini, role: artist, source: "https://www.ecured.cu/Avenida_de_los_Presidentes", note: "the monument to Tomás Estrada Palma"}
+  stood: true
+  access: {value: open, source: "https://es.wikipedia.org/wiki/Avenida_de_los_Presidentes", note: "a public street"}
+  visible: something
+  length_km: {value: 2, source: "https://es.wikipedia.org/wiki/Avenida_de_los_Presidentes", note: "about"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Avenida_de_los_Presidentes"
+  picture: "Avenida de los presidentes.JPG"
+  line: [{osm: way/4321350}, {osm: way/23859036}, {osm: way/23897795}, {osm: way/23906308}, {osm: way/231843556}, {osm: way/259750765}, {osm: way/259753099}, {osm: way/288559569}, {osm: way/288559571}, {osm: way/288837658}, {osm: way/288841344}, {osm: way/289468661}, {osm: way/289468663}, {osm: way/289468665}, {osm: way/289468666}, {osm: way/289468667}, {osm: way/289468670}, {osm: way/318640345}, {osm: way/319905718}, {osm: way/319905719}, {osm: way/319905720}, {osm: way/320099076}, {osm: way/320099077}, {osm: way/324100419}, {osm: way/351914412}, {osm: way/360412672}, {osm: way/360412673}, {osm: way/360412674}, {osm: way/369783384}, {osm: way/373846862}, {osm: way/414877506}, {osm: way/414877535}, {osm: way/414877551}, {osm: way/415656259}, {osm: way/430230388}, {osm: way/430230390}, {osm: way/450281346}, {osm: way/456241201}, {osm: way/484303677}, {osm: way/668246991}, {osm: way/756355155}, {osm: way/969871889}, {osm: way/1004809080}, {osm: way/1075966864}]
+kinds:
+  squares-and-streets: {type: street}
+  public-art: {}
+sources:
+  - "https://www.ecured.cu/Avenida_de_los_Presidentes"
+  - "https://es.wikipedia.org/wiki/Avenida_de_los_Presidentes"
+unmodelled: []
+notes: |
+  The garden promenade of Vedado, Calle G by its number in the grid, from the Malecón up to the Avenida Salvador
+  Allende. The engineer Luis Iboleón Bosque drew it in his plan of the quarter of 1860, by EcuRed; no page read tells
+  when it was laid out. Until the 1920s the hill of the Castillo del Príncipe barred the way, and it was cut through.
+  The name came with the monument to the first president, Tomás Estrada Palma, of 1921, by the Italian Giovanni
+  Nicolini. In January 1959 the statue was pulled down for his part in calling in the United States, by EcuRed; the
+  shoes are still on the pedestal. The monument to the general and president José Miguel Gómez is at the top of the
+  street.
+  Since 1999 statues of Latin Americans have been added: Simón Bolívar, a copy of the one in Caracas given by
+  Venezuela, Eloy Alfaro, Benito Juárez, Omar Torrijos and, since 2003, Salvador Allende, given by the Spanish
+  province of Badajoz. The monument to General Calixto García by the Malecón was battered by a hurricane and moved to
+  a safer place in 2018.

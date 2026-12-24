@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: us-embassy
+ids: {wikidata: Q18156867}
+statements:
+  name: Embassy of the United States, Havana
+  alias: [Embajada de los Estados Unidos, "United States Interests Section in Havana"]
+  shape: point
+  location: {value: {lat: 23.14587, lon: -82.38765}, source: "https://en.wikipedia.org/wiki/Embassy_of_the_United_States,_Havana"}
+  placed_in: Cuba > Havana
+  within: {value: vedado, source: "https://en.wikipedia.org/wiki/José_Martí_Anti-Imperialist_Platform", note: "it has the square across the street in Vedado"}
+  construction:
+    - {until: "1953", source: "https://en.wikipedia.org/wiki/Embassy_of_the_United_States,_Havana", note: "built from 1950 to 1952 by https://de.wikipedia.org/wiki/Botschaft_der_Vereinigten_Staaten_in_Havanna"}
+    - {until: "1997", source: "https://de.wikipedia.org/wiki/Botschaft_der_Vereinigten_Staaten_in_Havanna", note: "a new part at the back, with lifts and toilets"}
+  maker:
+    - {value: "Harrison & Abramovitz", role: architect, source: "https://en.wikipedia.org/wiki/Embassy_of_the_United_States,_Havana"}
+    - {value: Thomas Dolliver Church, role: designer, source: "https://en.wikipedia.org/wiki/Embassy_of_the_United_States,_Havana", note: "the gardens"}
+    - {value: Jaime Alberto Mitrani, role: builder, source: "https://en.wikipedia.org/wiki/Embassy_of_the_United_States,_Havana"}
+  stood: {from: "1953", source: "https://en.wikipedia.org/wiki/Embassy_of_the_United_States,_Havana"}
+  use:
+    - {value: embassy, from: "1953", until: "1961-01-03", source: "https://en.wikipedia.org/wiki/Embassy_of_the_United_States,_Havana", note: "President Eisenhower broke off relations that day"}
+    - {value: interests section, from: "1977-09-01", until: "2015-07-20", source: "https://en.wikipedia.org/wiki/Embassy_of_the_United_States,_Havana", note: "under the auspices of the Swiss embassy"}
+    - {value: embassy, from: "2015-07-20", source: "https://en.wikipedia.org/wiki/Embassy_of_the_United_States,_Havana", note: "reopened officially, with the flag, on 14 August 2015"}
+  access: {value: restricted, source: "https://en.cibercuba.com/noticias/2026-10-28-u1-e197721-s27061-nid344074-embajada-eeuu-habana-suspende-atencion-presencial", note: "a working embassy, for those with business there; on 28 October 2026 it shut its in-person services at 11:00 because of a demonstration on the square in front"}
+  visible: something
+  address: "Calzada 55, entre L y M"
+  website: {value: "https://cu.usembassy.gov", source: "https://en.wikipedia.org/wiki/Embassy_of_the_United_States,_Havana", note: "not opened: its site refuses programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Embassy_of_the_United_States,_Havana"
+  picture: "U.S. Flag Flaps Outside U.S. Embassy in Havana, Cuba (25998479275).jpg"
+kinds:
+  architecture: {}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Embassy_of_the_United_States,_Havana"
+  - "https://en.wikipedia.org/wiki/José_Martí_Anti-Imperialist_Platform"
+  - "https://es.wikipedia.org/wiki/Embajada_de_Estados_Unidos_en_Cuba"
+  - "https://de.wikipedia.org/wiki/Botschaft_der_Vereinigten_Staaten_in_Havanna"
+  - "https://en.cibercuba.com/noticias/2026-10-28-u1-e197721-s27061-nid344074-embajada-eeuu-habana-suspende-atencion-presencial"
+  - "https://en.cibercuba.com/noticias/2026-05-21-u1-e135253-s27061-nid329962-embajada-eeuu-alerta-manifestacion-organizada"
+unmodelled: []
+notes: |
+  A tall block of concrete and glass on the Malecón, seven storeys by the English article and six by the Spanish and
+  the German one. The square before it is the Tribuna Antiimperialista. A renovation for 28 million US dollars began
+  in May 2022 and was held up by visas, supplies and fuel; no page read gives its end.
+  Between January 1961 and September 1977 no Americans worked in the house. In 1963 Fidel Castro ordered it
+  confiscated, but the state did not carry that out, though it still claimed the property in 2012, by the English
+  article; the German one has it confiscated.
+  From January 2006 an electronic ticker ran along the fifth floor with news and messages from the American side, and
+  in February Cuba raised a wall of 138 flags in front of it. By the German article the ticker was switched off and
+  the flags were taken down when the two countries drew closer from 2014 on.
+  Staff reported health troubles from late 2016 on, since then called the Havana syndrome, and most of them were
+  withdrawn in 2017. What caused them is disputed: the English article tells of an attack or a device that was
+  suspected, and of doctors who thought of mass hysteria.
+  The embassy warns citizens of the United States to keep away from demonstrations on the square, as in May and in
+  October 2026: more police, streets shut. No page read says whether the building may be photographed.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-la-alfabetizacion
+ids: {}
+statements:
+  name: Museo de la Alfabetización
+  alias: [Literacy Museum, "Museo Nacional de la Campaña de Alfabetización"]
+  shape: point
+  location: {value: {lat: 23.09201, lon: -82.42833}, source: "https://www.openstreetmap.org/node/4542113741", note: "the museum on the map"}
+  placed_in: Cuba > Havana
+  stood: true
+  founded: {from: "1964-12-29", source: "https://www.ecured.cu/Museo_de_la_Alfabetización"}
+  use:
+    - {value: "part of the military headquarters Cuartel Columbia", until: "", source: "https://www.ecured.cu/Museo_de_la_Alfabetización"}
+    - {value: seat of the national literacy commission, until: "", source: "https://www.ecured.cu/Museo_de_la_Alfabetización"}
+    - {value: museum, from: "1964-12-29", source: "https://www.ecured.cu/Museo_de_la_Alfabetización"}
+  visible: something
+  address: "Calle 29E No. 8610, Ciudad Libertad"
+  picture: {rule: "The front of the museum in Ciudad Libertad, or the lamps and primers of the campaign in its hall", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  history-museums: {}
+sources:
+  - "https://www.openstreetmap.org/node/4542113741"
+  - "https://www.ecured.cu/Museo_de_la_Alfabetización"
+  - "https://www.granma.cu/cuba/2015-02-04/perpetuar-la-memoria"
+  - "https://www.radioreloj.cu/noticias-radio-reloj/educacion/museo-la-alfabetizacion-despierta-interes-historico/"
+  - "https://cubaplusmagazine.com/en/news/learning-at-the-literacy-museum.html"
+unmodelled: []
+notes: |
+  The museum of the campaign of 1961, when young volunteers went into the country and taught more than 700,000 people
+  to read and write, by CubaPLUS. It stands on the ground of Batista's old headquarters, the Cuartel Columbia, where
+  the brigades of teachers set out; the place is a school town now, Ciudad Libertad.
+  It keeps the files of 100,000 volunteers, lamps, primers, uniforms, photographs and things that belonged to teachers
+  killed during the campaign.
+  It had more than 8,000 visitors a year on average in 2016, by Radio Reloj.
+  The age of the house was not found. Whether it is open in December 2026 is not known; the last dated page read is of
+  December 2016.

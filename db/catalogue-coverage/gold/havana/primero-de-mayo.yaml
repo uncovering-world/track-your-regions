@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: primero-de-mayo
+ids: {}
+statements:
+  name: May Day in Havana
+  alias: [Primero de Mayo, Día Internacional de los Trabajadores]
+  shape: none
+  placed_in: {value: Cuba > Havana, source: "https://www.prensa-latina.cu/2026/05/01/raul-castro-preside-acto-frente-a-embajada-de-ee-uu-en-cuba/"}
+  held_at:
+    - {value: tribuna-antiimperialista, from: "2026", until: "2026", source: "https://www.prensa-latina.cu/2026/05/01/raul-castro-preside-acto-frente-a-embajada-de-ee-uu-en-cuba/", note: "the central act of 2026"}
+    - {value: plaza-de-la-revolucion, source: "https://www.14ymedio.com/cuba/medio-millon-gobierno-cansancio-desinteres_1_1126258.html", note: "the usual place; last in 2025, by https://oncubanews.com/cuba/vuelve-a-llenarse-la-plaza-de-la-revolucion-este-1-de-mayo/"}
+  season: {value: "held:05-01/05-01", source: "https://oncubanews.com/cuba/vuelve-a-llenarse-la-plaza-de-la-revolucion-este-1-de-mayo/"}
+  occurrence: {from: "2026-05-01", until: "2026-05-01", source: "https://www.14ymedio.com/cuba/medio-millon-gobierno-cansancio-desinteres_1_1126258.html"}
+  access: {value: open, source: "https://www.14ymedio.com/cuba/medio-millon-gobierno-cansancio-desinteres_1_1126258.html", note: "a march through the streets, from before dawn"}
+  picture: {rule: "The May Day march with flags in Havana", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.prensa-latina.cu/2026/05/01/raul-castro-preside-acto-frente-a-embajada-de-ee-uu-en-cuba/"
+  - "https://www.prensa-latina.cu/2026/05/01/preside-diaz-canel-primero-de-mayo-en-marcha-antimperialista-en-cuba/"
+  - "https://www.14ymedio.com/cuba/medio-millon-gobierno-cansancio-desinteres_1_1126258.html"
+  - "https://oncubanews.com/cuba/vuelve-a-llenarse-la-plaza-de-la-revolucion-este-1-de-mayo/"
+  - "https://en.cibercuba.com/noticias/2026-04-14-u1-e207888-s27061-nid325870-golpe-simbolico-regimen-cubano-vuelve-sacar-primero"
+unmodelled: []
+notes: |
+  The workers' day, when marchers with flags and banners pass in front of the country's leaders. By custom they cross
+  the Plaza de la Revolución.
+  In 2026 the act was held in front of the United States embassy instead, for which the authorities named the energy
+  crisis, by 14ymedio. President Miguel Díaz-Canel walked there from the Plaza de la Revolución, and Raúl Castro
+  presided. State media gave 500,000 people in the capital; 14ymedio holds that the pictures do not bear that out.
+  In 2025 the march was on the Plaza de la Revolución. The parade of 2023 on the square was called off, also for want
+  of means, by CiberCuba.

@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: necropolis-de-colon
+ids: {wikidata: Q1053319}
+statements:
+  name: Colon Cemetery
+  alias: [Necrópolis de Cristóbal Colón, Cementerio de Colón]
+  shape: area
+  location: {lat: 23.12306, lon: -82.39861}
+  placed_in: Cuba > Havana
+  within: {value: vedado, source: "https://www.ecured.cu/Cementerio_de_Colón"}
+  construction:
+    - {from: "1871-10-30", until: "1886-11", source: "https://www.ecured.cu/Cementerio_de_Colón", note: "from the first stone to the end of the main works"}
+    - {from: "1871", until: "1874", source: "https://www.ecured.cu/Cementerio_de_Colón", note: "the main gate"}
+    - {from: "1892-12-19", until: "1897-07-22", source: "https://de.wikipedia.org/wiki/Cementerio_Cristóbal_Colón", note: "the monument to the firemen"}
+    - {until: "1901", source: "https://de.wikipedia.org/wiki/Cementerio_Cristóbal_Colón", note: "the three marble statues on the gate"}
+    - {from: "1922", until: "1924-07-01", source: "https://www.ecured.cu/Cementerio_de_Colón", note: "the enlargement on the east side, planned in 1922; the English article ends it in 1934"}
+  maker:
+    - {value: Calixto de Loira, role: architect, source: "https://www.ecured.cu/Cementerio_de_Colón", note: "he won the competition in 1871; Francisco Marcotegui altered his chapel, by the English article"}
+    - {value: Eugenio Rayneri Sorrentino, role: architect, source: "https://en.wikipedia.org/wiki/Colon_Cemetery,_Havana", note: "the main gate, after Loira's design"}
+    - {value: José Vilalta de Saavedra, role: artist, source: "https://en.wikipedia.org/wiki/Colon_Cemetery,_Havana", note: "Faith, Hope and Charity on the gate"}
+    - {value: Agustín Querol, role: artist, source: "https://en.wikipedia.org/wiki/Colon_Cemetery,_Havana", note: "the monument to the firemen"}
+    - {value: Julio M. Zapata, role: architect, source: "https://en.wikipedia.org/wiki/Colon_Cemetery,_Havana", note: "the monument to the firemen"}
+  stood: {from: "1868", source: "https://en.wikipedia.org/wiki/Colon_Cemetery,_Havana", note: "the first burials, three years before the first stone of the gate and the walls; the main works ended in November 1886, by https://www.ecured.cu/Cementerio_de_Colón"}
+  use: {value: cemetery, from: "1868", source: "https://en.wikipedia.org/wiki/Colon_Cemetery,_Havana"}
+  access: {value: open, source: "https://www.prensa-latina.cu/2026/07/24/los-cementerios-mas-conocidos-de-cuba/", note: "by a page of 24 July 2026 visitors go round it, many from Germany, France and Spain, and the programme Rutas y Andares of the City Historian's Office has a walk in it"}
+  visible: something
+  address: "Zapata y 12"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Colon_Cemetery,_Havana"
+  picture: "Porton de entrada Cementerio de Colon.jpg"
+  outline: {osm: relation/3531562}
+kinds:
+  cemeteries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Colon_Cemetery,_Havana"
+  - "https://de.wikipedia.org/wiki/Cementerio_Cristóbal_Colón"
+  - "https://www.ecured.cu/Cementerio_de_Colón"
+  - "https://www.cubaplusmagazine.com/en/culture/heritage-traditions/necropolis-cristobal-colon-outdoor-art-gallery.html"
+  - "https://www.prensa-latina.cu/2026/07/24/los-cementerios-mas-conocidos-de-cuba/"
+unmodelled: []
+notes: |
+  A city of the dead with streets by number and letter, 57 hectares by EcuRed, 56 by the German article and 50 by the
+  English one. The richest tombs line the avenue from the gate to the chapel.
+  The gate, 34.40 metres wide and 21.66 high, has three round arches and the Latin words Janua sum pacis, I am the
+  gate of peace. The Capilla Central, an eight-sided chapel with a gallery round it, opened in 1886. The highest
+  monument is that of the 28 firemen who died in a fire on 17 May 1890.
+  The grave most visited is La Milagrosa, the miraculous one, at the streets 3 and F. Amelia Goyri died in childbirth
+  in 1901, and her child was buried at her feet. Legend has it that when the grave was opened, the child lay in her
+  arms.
+  People knock three times with a ring of the tombstone and ask for a favour.
+  Máximo Gómez, the chess champion José Raúl Capablanca and the writer Alejo Carpentier are buried here.
+  It is a National Monument since 18 February 1987.
+  A page of CubaPLUS without a date has it open every day from 8 to 17, at 1 CUC, or 5 CUC with a guide and a camera,
+  a currency that is no longer used.
+  No price of 2026 for visitors was found.

@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hotel-nacional
+ids: {wikidata: Q2915936}
+statements:
+  name: Hotel Nacional de Cuba
+  alias: [Hotel Nacional, National Hotel of Cuba]
+  shape: area
+  location: {lat: 23.14306, lon: -82.38056}
+  placed_in: Cuba > Havana
+  within: {value: vedado, source: "https://en.wikipedia.org/wiki/Hotel_Nacional_de_Cuba"}
+  construction: {until: "1930", source: "https://en.wikipedia.org/wiki/Hotel_Nacional_de_Cuba", note: "in fourteen months"}
+  maker:
+    - {value: "McKim, Mead & White", role: architect, source: "https://en.wikipedia.org/wiki/Hotel_Nacional_de_Cuba"}
+    - {value: Purdy and Henderson, role: builder, source: "https://en.wikipedia.org/wiki/Hotel_Nacional_de_Cuba"}
+  stood: {from: "1930-12-30", source: "https://en.wikipedia.org/wiki/Hotel_Nacional_de_Cuba", note: "the opening"}
+  use:
+    - {value: hotel, from: "1930-12-30", source: "https://en.wikipedia.org/wiki/Hotel_Nacional_de_Cuba", note: "as The National Hotel of Cuba; under its Spanish name since 1939"}
+    - {value: casino, from: "1956", until: "1960-10", source: "https://en.wikipedia.org/wiki/Hotel_Nacional_de_Cuba", note: "in a wing of its own, beside the night club Casino Parisién"}
+  access: {value: open, source: "https://www.directoriocubano.info/panorama/cuanto-cuesta-cenar-en-nochebuena-en-el-hotel-nacional-de-cuba-estos-son-los-precios/", note: "by a page of 16 December 2026 the hotel sold three dinners for Christmas Eve, booked in person: 25 US dollars in the Cabaret Parisién, 35 in the Comedor de Aguiar, 39 in the Salón 1930"}
+  visible: something
+  address: "Calle 21, esquina a O"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hotel_Nacional_de_Cuba"
+  picture: "Hotelnacionale.jpg"
+  outline: {osm: way/1497720993}
+kinds:
+  historic-hotels-and-restaurants: {}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hotel_Nacional_de_Cuba"
+  - "https://es.wikipedia.org/wiki/Hotel_Nacional_de_Cuba"
+  - "https://de.wikipedia.org/wiki/Hotel_Nacional_de_Cuba"
+  - "https://www.ecured.cu/Hotel_Nacional_de_Cuba"
+  - "https://www.directoriocubano.info/panorama/cuanto-cuesta-cenar-en-nochebuena-en-el-hotel-nacional-de-cuba-estos-son-los-precios/"
+  - "https://www.prensa-latina.cu/2025/12/30/hotel-nacional-de-cuba-cumple-95-anos/"
+unmodelled:
+  - fact: "Baron Thyssen lived with his family in the Hotel Nacional de Cuba from 1947 to 1957, by EcuRed, and Sumner Welles, the envoy of the United States, lived there in 1933"
+    class: person-tie
+    missing: "the person who lived in a house and the years, on a place that is in the catalogue for another reason"
+notes: |
+  The grand hotel on the hill of Taganana above the Malecón, with gardens round it. Its style mixes Sevillian, Roman,
+  Moorish and Art Deco forms.
+  The battery of Santa Clara stood here before, and two of its guns, a Krupp and a great Ordóñez, are still in the
+  garden, by EcuRed. During
+  the Cuban Missile Crisis anti-aircraft guns were set up on the site of the battery and tunnels were dug under the
+  grounds. Guided tours go into them, by the English article.
+  On 2 October 1933 some 400 officers of the army who had shut themselves up in the hotel fought here with the troops
+  of Fulgencio Batista. In December 1946 the heads of the American Mafia met here, Lucky Luciano and Meyer Lansky
+  among them.
+  Batista backed Lansky's plan to turn a wing over to gambling, by the Spanish article.
+  The state took the hotel in June 1960. By the Spanish article it then lodged mostly diplomats and guests of the
+  government, until Cuba opened to tourists again in the 1990s.
+  It was put in order between 1990 and 1992, by EcuRed. It has been a National Monument since 1988 by the Spanish and
+  the German article, since 4 May 1998 by EcuRed.

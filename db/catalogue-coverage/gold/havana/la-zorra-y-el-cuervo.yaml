@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-zorra-y-el-cuervo
+ids: {}
+statements:
+  name: La Zorra y el Cuervo
+  shape: point
+  location: {value: {lat: 23.14129, lon: -82.38093}, source: "https://www.openstreetmap.org/node/259548693", note: "the club on the map"}
+  placed_in: Cuba > Havana
+  within: {value: la-rampa, source: "https://www.ecured.cu/La_Zorra_y_el_Cuervo"}
+  stood: true
+  use: {value: "night club, later given over to jazz", from: "1957", until: "", source: "https://oncubanews.com/cultura/musica/club-la-zorra-cuervo-bajando-las-escaleras-esta-la-eternidad/", note: "a jazz club for more than twenty years by 2018; that it is over is the word of the pianist Dayramir González, of 1 February 2026"}
+  closure: {source: "https://oncubanews.com/cultura/musica/dayramir-gonzalez-segun-la-forma-que-cuides-tu-musica-ella-te-cuidara-a-ti/", note: "the pianist Dayramir González, in an interview of 1 February 2026: neither La Zorra y el Cuervo nor the Jazz Café exist any more. No page read gives the day or the reason"}
+  access: {value: none, source: "https://oncubanews.com/cultura/musica/dayramir-gonzalez-segun-la-forma-que-cuides-tu-musica-ella-te-cuidara-a-ti/", note: "gone by the pianist's word of 1 February 2026"}
+  visible: something
+  address: "Calle 23, entre N y O"
+  picture: "Entrada al club de jazz La Zorra y el Cuervo 20160311.jpg"
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://www.openstreetmap.org/node/259548693"
+  - "https://www.ecured.cu/La_Zorra_y_el_Cuervo"
+  - "https://oncubanews.com/cultura/musica/club-la-zorra-cuervo-bajando-las-escaleras-esta-la-eternidad/"
+  - "https://oncubanews.com/cultura/musica/dayramir-gonzalez-segun-la-forma-que-cuides-tu-musica-ella-te-cuidara-a-ti/"
+unmodelled: []
+notes: |
+  "The vixen and the crow": the jazz cellar of La Rampa. One went in through a red English telephone box and down to a
+  room under a block of flats. Towards ten at night people from many countries stood in line
+  for it, by OnCuba in 2018.
+  EcuRed names Chucho Valdés and George Benson among those who played here. The contest for young jazz players,
+  JoJazz, was started here in 1997.
+  That it is gone rests on one voice: the pianist Dayramir González told OnCuba on 1 February 2026 that the club no
+  longer exists. No page read has the day, the reason, or a word of the club itself.
+  The cellar's house is of an age no page read gives.

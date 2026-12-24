@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: che-and-camilo-steel-portraits
+ids: {}
+statements:
+  name: Steel portraits of Che Guevara and Camilo Cienfuegos
+  alias: [Relieve escultórico del Che, Relieve escultórico de Camilo Cienfuegos]
+  shape: point
+  location: {value: {lat: 23.12551, lon: -82.38619}, source: "https://www.openstreetmap.org/node/4056768227", note: "Che's portrait on the map; Camilo's is at 23.12516, -82.38456"}
+  placed_in: Cuba > Havana
+  within: {value: plaza-de-la-revolucion, source: "https://www.ecured.cu/Relieve_escultórico_del_Che"}
+  construction:
+    - {until: "1993-10-08", source: "https://www.ecured.cu/Relieve_escultórico_del_Che", note: "Che Guevara, on the Ministry of the Interior, in four and a half months"}
+    - {until: "2009-10-26", source: "https://www.ecured.cu/Relieve_escultórico_de_Camilo_Cienfuegos", note: "Camilo Cienfuegos, on the Ministry of Informatics and Communications, in 44 days"}
+  maker:
+    - {value: Enrique Ávila González, role: artist, source: "https://www.ecured.cu/Relieve_escultórico_del_Che", note: "both portraits"}
+    - {value: Juan Tosca Sotolongo, role: architect, source: "https://www.ecured.cu/Relieve_escultórico_de_Camilo_Cienfuegos", note: "Camilo Cienfuegos"}
+  stood: {from: "1993-10-08", source: "https://www.ecured.cu/Relieve_escultórico_del_Che", note: "the portrait of Che Guevara"}
+  depicts:
+    - {value: Q5809, source: "https://www.ecured.cu/Relieve_escultórico_del_Che", note: "Che Guevara"}
+    - {value: Q26853, source: "https://www.ecured.cu/Relieve_escultórico_de_Camilo_Cienfuegos", note: "Camilo Cienfuegos"}
+  access: {value: open, source: "https://www.ecured.cu/Relieve_escultórico_del_Che", note: "seen from the square; the ministries behind them are offices"}
+  visible: something
+  address: "Plaza de la Revolución"
+  picture: "Camilo y Che.jpg"
+kinds:
+  public-art: {}
+  monuments-and-memorials: {}
+sources:
+  - "https://www.openstreetmap.org/node/4056768227"
+  - "https://www.ecured.cu/Relieve_escultórico_del_Che"
+  - "https://www.ecured.cu/Relieve_escultórico_de_Camilo_Cienfuegos"
+  - "https://www.juventudrebelde.cu/cultura/2010-06-29/enrique-avila-escultura-y-pintura-a-trasluz"
+unmodelled:
+  - fact: "Che Guevara had his office in the building that carries his portrait in Havana when he was minister of industry"
+    class: person-tie
+    missing: "the person who worked in a house and the years, on a place that is in the catalogue for another reason"
+notes: |
+  Two faces drawn in lines of steel on the fronts of two ministries, looking across the square to José Martí. They are
+  by one artist, sixteen years apart, and are lit after dark.
+  Che Guevara is made after the photograph that Alberto Korda took in 1960, with his words Hasta la victoria siempre
+  in his own hand. It is 40 metres high by EcuRed and 36 by the artist, and weighs 16 tonnes. The artist told Juventud
+  Rebelde in 2010 that he finished it in 1994; EcuRed has it put up on 8 October 1993.
+  Camilo Cienfuegos, 36 metres high and of more than a thousand pieces, was raised for the fifty years since his
+  disappearance on 28 October 1959. The words Vas bien, Fidel, you are doing well, are his answer to a question of
+  Fidel Castro on 8 January 1959.

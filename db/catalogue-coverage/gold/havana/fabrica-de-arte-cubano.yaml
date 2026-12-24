@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fabrica-de-arte-cubano
+ids: {wikidata: Q43081073}
+statements:
+  name: Fábrica de Arte Cubano
+  alias: [La Fábrica de Arte, FAC]
+  shape: point
+  location: {lat: 23.12748, lon: -82.40988}
+  placed_in: Cuba > Havana
+  within: {value: vedado, source: "https://oncubanews.com/cartelera/oferta-musical/bryan-sanchez-en-fabrica-de-arte-cubano/"}
+  construction: {until: "1910", source: "https://en.wikipedia.org/wiki/Fábrica_de_Arte_Cubano"}
+  stood: {from: "1910", source: "https://oncubanews.com/cuba/crisis-y-bloqueo-obligan-al-cierre-temporal-de-la-fabrica-de-arte-cubano/"}
+  founded: {from: "2014-02-13", source: "https://www.ecured.cu/Fábrica_de_Arte_Cubano", note: "opened in this house; the project had been at the Pabexpo fair ground since 2010"}
+  use:
+    - {value: cooking oil factory, from: "1910", until: "", source: "https://en.wikipedia.org/wiki/Fábrica_de_Arte_Cubano"}
+    - {value: "art gallery, concert hall and club", from: "2014-02-13", source: "https://www.ecured.cu/Fábrica_de_Arte_Cubano"}
+  closure: {from: "2026-06-06", source: "https://oncubanews.com/cuba/crisis-y-bloqueo-obligan-al-cierre-temporal-de-la-fabrica-de-arte-cubano/", note: "the regular programme, for want of means in the crisis; no day was given for its return"}
+  access: {value: restricted, source: "https://oncubanews.com/cartelera/oferta-musical/bryan-sanchez-en-fabrica-de-arte-cubano/", note: "only for single events since June 2026, as this concert on 30 October 2026, from 20:00 to 2:00, for 1,000 Cuban pesos, from the age of 16"}
+  visible: something
+  address: "Calle 26, esquina a 11"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fábrica_de_Arte_Cubano"
+  picture: "Fabrica de Arte Cubano. La Habana. Cuba. Agosto de 2016 05.jpg"
+kinds:
+  art-museums: {}
+  live-music-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Fábrica_de_Arte_Cubano"
+  - "https://es.wikipedia.org/wiki/Fábrica_de_Arte_Cubano"
+  - "https://www.ecured.cu/Fábrica_de_Arte_Cubano"
+  - "https://oncubanews.com/cuba/crisis-y-bloqueo-obligan-al-cierre-temporal-de-la-fabrica-de-arte-cubano/"
+  - "https://oncubanews.com/cuba/cerrada-por-la-crisis-la-fabrica-de-arte-cubano-se-suma-al-mundial-de-futbol/"
+  - "https://oncubanews.com/cartelera/oferta-musical/bryan-sanchez-en-fabrica-de-arte-cubano/"
+unmodelled: []
+notes: |
+  An old factory for cooking oil where one walks in the evening from room to room through concerts, exhibitions, film,
+  dance, fashion and theatre, with food and drink. The musician X Alfonso founded it with his family and friends.
+  On Saturday 6 June 2026 it announced that it had to pause its regular programme and would come back as soon as it
+  could. OnCuba names the economic crisis, the embargo and the fall of tourism. It opens now and then for something
+  special: a football match of the World Cup on 13 June, a concert on 30 October.

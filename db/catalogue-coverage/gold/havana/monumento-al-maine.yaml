@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: monumento-al-maine
+ids: {wikidata: Q6906908}
+statements:
+  name: Monument to the Victims of the USS Maine
+  alias: ["Monumento a las víctimas del Maine", Monumento al Maine]
+  shape: point
+  location: {lat: 23.145, lon: -82.38167}
+  placed_in: Cuba > Havana
+  within: {value: vedado, source: "https://en.wikipedia.org/wiki/Monument_to_the_Victims_of_the_USS_Maine"}
+  construction:
+    - {from: "1924", until: "1925-03-08", source: "https://en.wikipedia.org/wiki/Monument_to_the_Victims_of_the_USS_Maine", note: "ordered by a decree of President Mario García Menocal of 6 December 1913, by https://es.wikipedia.org/wiki/Monumento_a_las_víctimas_del_Maine"}
+    - {from: "1926", until: "1926", source: "https://en.wikipedia.org/wiki/Monument_to_the_Victims_of_the_USS_Maine", note: "a second eagle, with level wings, after the hurricane of October 1926 had thrown down the first"}
+  maker:
+    - {value: Félix Cabarrocas, role: architect, source: "https://es.wikipedia.org/wiki/Monumento_a_las_víctimas_del_Maine"}
+    - {value: Moisés de Huerta, role: artist, source: "https://es.wikipedia.org/wiki/Monumento_a_las_víctimas_del_Maine", note: "the bronzes, cast by the Codina brothers in Madrid; the English article gives the eagle to Cabarrocas"}
+  stood: {from: "1925-03-08", source: "https://en.wikipedia.org/wiki/Monument_to_the_Victims_of_the_USS_Maine"}
+  commemorates: {value: Q671602, source: "https://en.wikipedia.org/wiki/Monument_to_the_Victims_of_the_USS_Maine", note: "the men lost with the battleship USS Maine"}
+  access: {value: open, source: "https://es.wikipedia.org/wiki/Monumento_a_las_víctimas_del_Maine", note: "it stands in the open by the Malecón"}
+  visible: something
+  address: "Malecón y Línea"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Monument_to_the_Victims_of_the_USS_Maine"
+  picture: "Malecon 18.jpg"
+kinds:
+  monuments-and-memorials: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Monument_to_the_Victims_of_the_USS_Maine"
+  - "https://es.wikipedia.org/wiki/Monumento_a_las_víctimas_del_Maine"
+  - "https://www.ecured.cu/Monumento_al_Maine"
+  - "https://www.14ymedio.com/cuba/volvera-aguila_1_1069595.html"
+  - "https://www.14ymedio.com/cuba/limpian-monumento-maine_1_1062825.html"
+unmodelled: []
+notes: |
+  Two tall Ionic columns on a long base by the sea, with nothing on top. They remember the crew of the battleship USS
+  Maine of the United States, which blew up in Havana harbour on 15 February 1898; 266 men died, by the English
+  article. Two guns and the anchor chain of the ship, raised in 1911, lie at the foot. Figures of Cuba and the United
+  States look inland; the group on the sea side, called Naturaleza by the sculptor, shows a figure sheltering two
+  others that stand for victims of the wreck.
+  Why the ship blew up is told in different ways. A board of inquiry of the United States laid it to a mine outside
+  the hull; many blamed Spain, and war followed. Later studies, published in 1976 and again in 1995, have it destroyed
+  from the inside. EcuRed and the Spanish article call the explosion the pretext on which the United States went to
+  war with Spain.
+  The inscription of 1961 reads, in Spanish, "To the victims of the Maine, who were sacrificed by imperialist voracity
+  in its eagerness to seize the island of Cuba. February 1898 - February 1961". The older plaque read "To the victims
+  of the Maine, the people of Cuba".
+  A bronze eagle crowned the columns, and there were busts of William McKinley, Leonard Wood, Theodore Roosevelt and,
+  since 1943, by the English article, Andrew Summers Rowan. On 18 January 1961 the revolutionary government's Junta de
+  Monumentos decided to take them off, by EcuRed. The English article has them gone that day, the Spanish one has the
+  eagle down on 1 May, and 14ymedio has it pulled down at a rally in the days after the Bay of Pigs in April. It
+  broke. By the Spanish article the body, wings and tail are in the stores of the City Museum and the head is in the
+  United States embassy; the English one says that Swiss diplomats were given the head. The first eagle was repaired
+  too: since 1954 it has been in the garden of the ambassador's residence in Cubanacán, wrote 14ymedio in 2014; the
+  Spanish article puts its pieces in the garden of the embassy.
+  In March 2016 the marble was cleaned and the guns painted for the visit of Barack Obama.

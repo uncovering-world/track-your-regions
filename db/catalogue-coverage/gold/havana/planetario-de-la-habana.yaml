@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: planetario-de-la-habana
+ids: {wikidata: Q2890651}
+statements:
+  name: Planetario de La Habana
+  alias: [Havana Planetarium, Planetario Rosa Elena Simeón]
+  shape: point
+  location: {value: {lat: 23.1361, lon: -82.34975}, source: "https://www.openstreetmap.org/way/23872249", note: "the block of its address, on Mercaderes between Teniente Rey and Muralla, on the map"}
+  placed_in: Cuba > Havana
+  within: {value: plaza-vieja, source: "https://es.wikipedia.org/wiki/Planetario_de_La_Habana"}
+  construction: {from: "2008", until: "2009-12-21", source: "https://www.ecured.cu/Planetario_de_La_Habana", note: "all but the front built anew; the beginning is by https://es.wikipedia.org/wiki/Planetario_de_La_Habana, which has the works finished on 22 December"}
+  stood: {from: "18XX", source: "https://www.ecured.cu/Planetario_de_La_Habana", note: "the front, of a town house; all behind it is of 2009"}
+  founded: {from: "2009-12-21", source: "https://www.ecured.cu/Planetario_de_La_Habana"}
+  use:
+    - {value: cinema Habana, until: "", source: "https://es.wikipedia.org/wiki/Planetario_de_La_Habana", note: "in the early 20th century"}
+    - {value: planetarium, from: "2009-12-21", source: "https://www.ecured.cu/Planetario_de_La_Habana"}
+  access: {value: open, source: "https://habanacultural.ohc.cu/cartelera/rutas-y-andares-2026/", note: "the summer walks of the Office of the City Historian went there on 28 July 2026 and set out from it on 14 August. Its directory gives Wednesday to Saturday from 9:30 to 17:30 and Sunday from 9:30 to 13:00, to be booked on Monday or Tuesday, with shows at 10:00, 11:00, 14:30 and 15:30 from Wednesday to Saturday, by a page of November 2025, https://habanacultural.ohc.cu/directorio/planetario/"}
+  visible: something
+  address: "Mercaderes, entre Muralla y Teniente Rey"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Planetario_de_La_Habana"
+  picture: "La Havane-Le Planétarium.jpg"
+kinds:
+  observatories-and-planetariums: {}
+sources:
+  - "https://www.openstreetmap.org/way/23872249"
+  - "https://es.wikipedia.org/wiki/Planetario_de_La_Habana"
+  - "https://www.ecured.cu/Planetario_de_La_Habana"
+  - "https://habanacultural.ohc.cu/directorio/planetario/"
+  - "https://habanacultural.ohc.cu/cartelera/rutas-y-andares-2026/"
+unmodelled: []
+notes: |
+  A planetarium and science museum on several floors behind the front of an old cinema on the Plaza Vieja. Models of
+  the planets move at scale, a show tells of the Big Bang and there is a small observatory. Japan gave the equipment,
+  and the Office of the City Historian and the ministry of science built it with specialists from several countries.
+  Children under five are not let in, and those from five to twelve go free, by the Office's directory, which gives no
+  price for others.
+  The hours of December 2026 are not known.

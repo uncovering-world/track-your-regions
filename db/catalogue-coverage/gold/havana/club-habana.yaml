@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: club-habana
+ids: {}
+statements:
+  name: Club Habana
+  alias: [Havana Biltmore Yacht and Country Club]
+  shape: area
+  location: {value: {lat: 23.09097, lon: -82.47649}, source: "https://www.openstreetmap.org/node/259547906", note: "the club on the map"}
+  placed_in: Cuba > Havana
+  construction: {until: "1928", source: "https://www.juventudrebelde.cu/columnas/lecturas/2015-07-18/nos-vamos-a-la-playa"}
+  stood: {from: "1928", source: "https://www.juventudrebelde.cu/columnas/lecturas/2015-07-18/nos-vamos-a-la-playa"}
+  use:
+    - {value: "yacht and country club, as the Havana Biltmore", from: "1928", until: "", source: "https://www.juventudrebelde.cu/columnas/lecturas/2015-07-18/nos-vamos-a-la-playa"}
+    - {value: sports school ESPA, until: "1999", source: "https://www.juventudrebelde.cu/columnas/lecturas/2015-07-18/nos-vamos-a-la-playa", note: "after the revolution"}
+    - {value: "club for sport, sailing and business", from: "1999", source: "https://www.juventudrebelde.cu/columnas/lecturas/2015-07-18/nos-vamos-a-la-playa"}
+  visible: something
+  address: {value: "Quinta Avenida, entre 188 y 192", source: "https://diariodecuba.com/cuba/1423831468_12868.html"}
+  picture: {value: "Havana - Habana Biltmore Yacht and Country Club.jpg", note: "a postcard of about 1935, when it was the Biltmore"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.openstreetmap.org/node/259547906"
+  - "https://www.juventudrebelde.cu/columnas/lecturas/2015-07-18/nos-vamos-a-la-playa"
+  - "https://www.cubaplusmagazine.com/en/culture/heritage-traditions/club-habana-perfect-leisure-place.html"
+  - "https://diariodecuba.com/cuba/1423831468_12868.html"
+  - "https://www.excelenciascuba.com/noticia/la-habana-invita-marina-y-museo-hemingway"
+unmodelled: []
+notes: |
+  A seaside club in the west of Havana, with a main house of 1928 in classical style. The young people of Cuba's upper
+  class met here as members of the Biltmore, and photographs in the house still show them.
+  By an undated page of CubaPLUS it is run by the state firm of the Palacio de las Convenciones for diplomats and
+  business people, and has a restaurant, a piano bar and halls for weddings and dinners. In 2015 Excelencias Cuba named
+  a beach, a pool and tennis courts, and Diario de Cuba called it a club mainly for foreigners, for its high prices.
+  No page read says who may use the beach today and at what price, nor whether the club is open in December 2026.

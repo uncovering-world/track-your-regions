@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hotel-habana-libre
+ids: {wikidata: Q1420792}
+statements:
+  name: Hotel Habana Libre
+  alias: [Habana Hilton, Tryp Habana Libre]
+  shape: area
+  location: {lat: 23.13917, lon: -82.38278}
+  placed_in: Cuba > Havana
+  within: {value: vedado, source: "https://en.wikipedia.org/wiki/Hotel_Habana_Libre"}
+  construction: {from: "1955-03", until: "1958", source: "https://www.ecured.cu/Hotel_Habana_Libre"}
+  maker:
+    - {value: Welton Becket, role: architect, source: "https://en.wikipedia.org/wiki/Hotel_Habana_Libre"}
+    - {value: Nicolás Arroyo, role: architect, source: "https://en.wikipedia.org/wiki/Hotel_Habana_Libre"}
+    - {value: Gabriela Menéndez, role: architect, source: "https://en.wikipedia.org/wiki/Hotel_Habana_Libre"}
+    - {value: Amelia Peláez, role: artist, source: "https://en.wikipedia.org/wiki/Hotel_Habana_Libre", note: "the mosaic over the entrance"}
+    - {value: René Portocarrero, role: artist, source: "https://en.wikipedia.org/wiki/Hotel_Habana_Libre", note: "a mural of tiles inside"}
+    - {value: Rita Longa, role: artist, source: "https://www.ecured.cu/Hotel_Habana_Libre", note: "the Clepsidra, a water clock ten metres high in the lobby"}
+    - {value: Frederick Snare Corporation, role: builder, source: "https://en.wikipedia.org/wiki/Hotel_Habana_Libre"}
+  stood: {from: "1958-03-19", source: "https://en.wikipedia.org/wiki/Hotel_Habana_Libre", note: "the opening; 22 March in the Spanish article"}
+  use:
+    - {value: hotel, from: "1958-03-19", source: "https://en.wikipedia.org/wiki/Hotel_Habana_Libre", note: "the Habana Hilton; the Hotel Habana Libre since 15 June 1960"}
+    - {value: headquarters of Fidel Castro, from: "1959-01-08", until: "1959", source: "https://en.wikipedia.org/wiki/Hotel_Habana_Libre", note: "he lived for three months in the suite 2324"}
+    - {value: "embassy of the Soviet Union, on two floors", until: "", source: "https://en.wikipedia.org/wiki/Hotel_Habana_Libre", note: "the first one in Havana, for a time soon after 1960"}
+  closure: {until: "1997-12-22", source: "https://en.wikipedia.org/wiki/Hotel_Habana_Libre", note: "for the renovation of 1996 and 1997; it reopened that day. No page read says when it shut"}
+  access: {value: open, source: "https://www.directoriocubano.info/panorama/hoteles-en-cuba-cambian-de-nombre-que-pasara-con-las-reservas-ya-pagadas/", note: "by the state agency Cubatur, on 28 July 2026: the hotels that Meliá ran go on working under new names, this one as Hotel Habana Libre. No later page read tells of it"}
+  visible: something
+  address: "Calle L, entre 23 y 25"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hotel_Habana_Libre"
+  picture: "Hotel Habana Libre.jpg"
+  outline: {osm: way/289803271}
+kinds:
+  historic-hotels-and-restaurants: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hotel_Habana_Libre"
+  - "https://es.wikipedia.org/wiki/Hotel_Tryp_Habana_Libre"
+  - "https://de.wikipedia.org/wiki/Hotel_Habana_Libre"
+  - "https://www.ecured.cu/Hotel_Habana_Libre"
+  - "https://www.directoriocubano.info/panorama/hoteles-en-cuba-cambian-de-nombre-que-pasara-con-las-reservas-ya-pagadas/"
+  - "https://www.14ymedio.com/cuba/cierre-hotel-riviera-muerte-progresiva_1_1111185.html"
+  - "https://en.cibercuba.com/noticias/2026-06-07-u1-e209395-s27061-nid331526-ni-habana-libre-salva-chapuceria-cuba-fotografo"
+unmodelled:
+  - fact: "Fidel Castro lived for three months of 1959 in the suite 2324 of the Hotel Habana Libre, then the Habana Hilton, which was his headquarters"
+    class: person-tie
+    missing: "the person who lived in a house and the years, on a place that is in the catalogue for another reason"
+notes: |
+  The tower at the top of La Rampa, with 25 floors and 572 rooms. When it was finished it was the tallest and the
+  largest hotel of Latin America. It was built with the pension fund of the catering workers' union, at a cost of 24
+  million dollars, and Hilton ran it.
+  When Fidel Castro entered Havana on 8 January 1959 the hotel became his headquarters. The state took the hotel on 11
+  June 1960 by the English article and EcuRed; the Spanish one has July and the German one October.
+  The Tricontinental conference met here in January 1966, and so did the Chess Olympiad of that year.
+  Fidel Castro stayed in its Castellana suite, room 2224, during that conference, and the suite is kept as a museum,
+  by the English article.
+  Spanish chains ran it from 1993, Meliá from 1996 under its name Tryp, until Meliá left Cuba on 24 July 2026.
+  Its state is told in two ways. In February 2025 14ymedio was told that the hotel hardly worked, with many rooms shut
+  and fire extinguishers missing. In June 2026 CiberCuba showed a window patched with boards.

@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hotel-habana-riviera
+ids: {wikidata: Q4886470}
+statements:
+  name: Hotel Habana Riviera
+  alias: [Havana Riviera, Hotel Riviera]
+  shape: point
+  location: {lat: 23.1397, lon: -82.404}
+  placed_in: Cuba > Havana
+  within: {value: vedado, source: "https://en.wikipedia.org/wiki/Hotel_Habana_Riviera"}
+  construction:
+    - {from: "1956-12", until: "1957-12-10", source: "https://en.wikipedia.org/wiki/Hotel_Habana_Riviera"}
+    - {until: "1983", source: "https://www.ecured.cu/Hotel_Habana_Riviera", note: "the lobby enlarged and shut against the waves and the wind"}
+  maker:
+    - {value: Igor Polevitzky, role: architect, source: "https://en.wikipedia.org/wiki/Hotel_Habana_Riviera"}
+    - {value: Manuel Carrerá, role: architect, source: "https://diariodecuba.com/cultura/1725189031_56906.html", note: "Manuel Carrera Machado in the English article"}
+    - {value: Miguel Gastón, role: architect, source: "https://diariodecuba.com/cultura/1725189031_56906.html"}
+    - {value: Irving Feldman, role: builder, source: "https://en.wikipedia.org/wiki/Hotel_Habana_Riviera"}
+    - {value: Andrés Garrudo, role: architect, source: "https://www.ecured.cu/Hotel_Habana_Riviera", note: "the lobby of 1983"}
+    - {value: Albert B. Parvin, role: designer, source: "https://en.wikipedia.org/wiki/Hotel_Habana_Riviera", note: "the rooms and halls"}
+    - {value: Florencio Gelabert, role: artist, source: "https://en.wikipedia.org/wiki/Hotel_Habana_Riviera", note: "the marble mermaid and swordfish at the entrance and the Ritmo Cubano"}
+    - {value: Rolando López Dirube, role: artist, source: "https://en.wikipedia.org/wiki/Hotel_Habana_Riviera", note: "murals, and the sculpture of the stairs"}
+    - {value: Cundo Bermúdez, role: artist, source: "https://www.ecured.cu/Hotel_Habana_Riviera", note: "Los músicos, in the bar of the casino"}
+    - {value: Hipólito Hidalgo de Caviedes, role: artist, source: "https://www.ecured.cu/Hotel_Habana_Riviera", note: "the mural Escenas, in the restaurant"}
+    - {value: Enzo Gallo, role: artist, source: "https://diariodecuba.com/cultura/1725189031_56906.html", note: "the relief Sirena"}
+  stood: {from: "1957-12-10", source: "https://en.wikipedia.org/wiki/Hotel_Habana_Riviera"}
+  use:
+    - {value: hotel, from: "1957-12-10", until: "", source: "https://www.14ymedio.com/cuba/cierre-hotel-riviera-muerte-progresiva_1_1111185.html", note: "no page read gives the day the hotel shut"}
+    - {value: casino, from: "1957-12-10", until: "1960-10", source: "https://en.wikipedia.org/wiki/Hotel_Habana_Riviera", note: "that month the state took the hotels with casinos and forbade gambling"}
+  closure: {source: "https://www.14ymedio.com/cuba/cierre-hotel-riviera-muerte-progresiva_1_1111185.html", note: "shut by 1 September 2024, by https://diariodecuba.com/cultura/1725189031_56906.html; on 16 February 2025 only a guard was at the door, and the scaffolds inside stood still"}
+  access: {value: none, source: "https://en.cibercuba.com/noticias/2026-08-09-u1-e209395-s27061-nid337401-denuncia-fotoperiodista-cubano-estado-ruinoso", note: "by this page of 9 August 2026 shut for years for repairs that show no progress"}
+  visible: something
+  address: "Paseo y Malecón"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hotel_Habana_Riviera"
+  picture: "Hotel Riviera (525406392).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hotel_Habana_Riviera"
+  - "https://es.wikipedia.org/wiki/Hotel_Habana_Riviera"
+  - "https://www.ecured.cu/Hotel_Habana_Riviera"
+  - "https://diariodecuba.com/cultura/1725189031_56906.html"
+  - "https://www.14ymedio.com/cuba/cierre-hotel-riviera-muerte-progresiva_1_1111185.html"
+  - "https://en.cibercuba.com/noticias/2026-08-09-u1-e209395-s27061-nid337401-denuncia-fotoperiodista-cubano-estado-ruinoso"
+unmodelled:
+  - fact: "Meyer Lansky, who built the Hotel Habana Riviera, lived and worked in its Presidential Suite on the top floor from the opening of December 1957 until he left Cuba at the revolution"
+    class: person-tie
+    missing: "the person who lived in a house and the years, on a place that is in the catalogue for another reason"
+notes: |
+  The hotel and casino that the American gangster Meyer Lansky built on the Malecón to rival those of Las Vegas: a
+  tower of 21 floors and 352 rooms, all with a view of the sea, and beside it the low dome of the casino, faced with
+  green and blue tiles. Ginger Rogers opened its cabaret Copa.
+  The state took the hotel in October 1960, in 1959 by the Spanish article. It is a National Monument since 18 April
+  2012. The Spanish chain Iberostar ran it from 2017, and left Cuba in 2026, by the English article.
+  In September 2024 Diario de Cuba wrote that the hotel had kept its furniture and fittings of the 1950s; a guide told
+  14ymedio in February 2025 that they had been lost bit by bit. The diving board of the pool fell in March 2024.
+  In August 2026 the sculptures outside were in a very poor state, by the photojournalist's word on CiberCuba.

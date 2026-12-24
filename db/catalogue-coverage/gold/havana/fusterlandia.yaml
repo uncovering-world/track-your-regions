@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fusterlandia
+ids: {wikidata: Q125166030}
+statements:
+  name: Fusterlandia
+  shape: area
+  location: {lat: 23.08982, lon: -82.48331}
+  placed_in: Cuba > Havana
+  construction: {from: "1994", source: "https://es.wikipedia.org/wiki/Fusterlandia"}
+  maker: {value: José Rodríguez Fuster, role: artist, source: "https://es.wikipedia.org/wiki/Fusterlandia"}
+  stood: {from: "1994", source: "https://es.wikipedia.org/wiki/Fusterlandia", note: "the first mosaics, on his own house"}
+  access: {value: open, source: "https://www.cubaplusmagazine.com/es/noticias/fusterlandia-una-tierra-arte-comunidad.html", note: "public streets; the artist's workshop is free to enter, by this page, which has no date"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Fusterlandia"
+  picture: "Fusterlandia 2019 november.jpg"
+  outline: {osm: way/404324827}
+kinds:
+  public-art: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Fusterlandia"
+  - "https://oncubanews.com/luces-sombras/jaimanitas-la-casa-abierta-de-fuster"
+  - "https://www.cubaplusmagazine.com/es/noticias/fusterlandia-una-tierra-arte-comunidad.html"
+unmodelled: []
+notes: |
+  A part of the fishing village of Jaimanitas, in the west of Havana, covered with mosaics and ceramics by the artist
+  José Rodríguez Fuster and his neighbours. He began with his own house, which is also his workshop and the centre of
+  it all.
+  By 2012 he had worked on 150 houses, OnCuba wrote, and on parks, a doctor's surgery and corners of streets. A mural
+  about sixty metres long at Calle 226 and Calle Tercera, begun during the eighth Havana Biennial, has work by other
+  artists too.
+  People compare it with Gaudí's Park Güell; Fuster himself names the sculptor Constantin Brâncuși, whose ensemble at
+  Târgu Jiu in Romania he saw in 1976.
+  OnCuba has him at work in the village since 1975; the Spanish article dates the beginning of Fusterlandia to 1994,
+  which is taken here.
