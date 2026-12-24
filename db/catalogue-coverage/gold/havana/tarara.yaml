@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tarara
+ids: {wikidata: Q7685517}
+statements:
+  name: Tarará
+  alias: [Playa Tarará]
+  shape: area
+  location: {lat: 23.17694, lon: -82.20389}
+  placed_in: Cuba > Havana
+  part_of: {value: playas-del-este, role: section, source: "https://cubadecentel.com/havanaENG/playas_del_este/playas_del_esteENG1.htm", note: "the second from Havana"}
+  construction:
+    - {from: "1927", until: "1927", source: "https://www.ecured.cu/Tarará", note: "the Tarará Yacht Club and four bungalows"}
+    - {from: "194X", until: "195X", source: "https://www.ecured.cu/Tarará", note: "525 houses for the members of the club, on land sold from 1943; the English article has 400 residences"}
+    - {from: "1953", until: "1953", source: "https://www.ecured.cu/Tarará", note: "the church of Santa Elena"}
+  use:
+    - {value: seaside estate, from: "1927", until: "1959", source: "https://www.ecured.cu/Tarará", note: "private, of the members of its club"}
+    - {value: school town, from: "1959", until: "1975", source: "https://www.ecured.cu/Tarará", note: "the Ciudad de los Estudiantes"}
+    - {value: "holiday camp and school of the pioneers", from: "1975", until: "", source: "https://www.ecured.cu/Tarará", note: "the Ciudad de los Pioneros José Martí; the pioneers gave it up to the children of Chernobyl, in a year the page does not state"}
+    - {value: "clinic for children hurt by the Chernobyl accident", from: "1990-03-29", until: "", source: "https://www.ecured.cu/Tarará", note: "for some twenty years, by https://cubadecentel.com/havanaENG/playas_del_este/playas_del_esteENG1.htm"}
+    - {value: eye clinic, from: "2005-10", until: "", source: "https://www.ecured.cu/Tarará", note: "the Misión Milagro, for more than two years"}
+    - {value: language school for Chinese students, from: "2007-10-15", until: "", source: "https://www.ecured.cu/Tarará", note: "no page read gives its end"}
+    - {value: resort with villas to rent, source: "https://www.roughguides.com/articles/best-beaches-havana-cuba/", note: "private homes and rental villas (page of January 2025)"}
+  access: {value: open, source: "https://www.roughguides.com/articles/best-beaches-havana-cuba/", note: "25 minutes by taxi (page of January 2025). A gated town by the English article, https://en.wikipedia.org/wiki/Tarará. The Habana Bus Tour's beach route named a stop here in April 2026, by https://www.directoriocubano.info/panorama/transtur-reactiva-el-hop-on-hop-off-a-playas-del-este-5-usd-por-viaje-y-una-tasa-de-cambio-que-genera-polemica/, but not in October"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tarará"
+  picture: "Tarara-beach.JPG"
+  outline: {osm: way/324100457}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tarará"
+  - "https://www.ecured.cu/Tarará"
+  - "https://cubadecentel.com/havanaENG/playas_del_este/playas_del_esteENG1.htm"
+  - "https://www.roughguides.com/articles/best-beaches-havana-cuba/"
+  - "https://www.cuba.travel/en/destinations/havana-cuba/nautical-activities"
+  - "https://www.directoriocubano.info/panorama/transtur-reactiva-el-hop-on-hop-off-a-playas-del-este-5-usd-por-viaje-y-una-tasa-de-cambio-que-genera-polemica/"
+  - "https://www.directoriocubano.info/actualidad/habana-bus-tour-playas-este-precio/"
+unmodelled:
+  - fact: "Ernesto Che Guevara lived at Tarará for three months from late January 1959, to get over his asthma, and began to write Guerrilla Warfare there"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A planned seaside town, in Art Deco by the English article, on a hill some 20 km east of the centre, with 850 metres of beach; EcuRed has it at 27 km. Royal Sylvester
+  Webster, an American railway engineer, and two others founded the Tarará Land Company on 3 August 1912; a members' club, the church of
+  Santa Elena, named after his wife, shops, a cinema and a marina followed. After 1959 most owners left and the state took the houses.
+  The first 139 children from Chernobyl came on 29 March 1990. In all 25,170 people were treated, children and adults by EcuRed.
+  Che Guevara came back in June 1959 for his honeymoon with Aleida March. The Tarará Group, which met here round him, drew up plans for the new state.
+  The Museo Mártires de Tarará keeps the memory of four men killed on 9 January 1992 when a group tried to steal a boat.
+  Rough Guides finds the beach calmer than Santa María's, with a small reef to snorkel on and gear for windsurfing and kayaks to rent.
+  The tourist portal has a Marlin marina here with fishing, diving and snorkelling (undated page).

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: soroa
+ids: {wikidata: Q2303484}
+statements:
+  name: Soroa
+  shape: area
+  location: {lat: 22.8, lon: -83.01667}
+  placed_in: {value: Cuba > Artemisa Province > Candelaria, source: "https://www.ecured.cu/Soroa"}
+  construction: {from: "194X", until: "194X", source: "https://www.ecured.cu/Soroa", note: "the Castillo de las Nubes, a mock medieval castle on the hill El Fuerte, for Pedro Rodríguez; now a hotel"}
+  access: {value: open, source: "https://www.civitatis.com/en/havana/las-terrazas-private-trip/", note: "a village. The waterfall costs 3 euros by the page of a day trip from Havana, whose last review is of 4 March 2025. No page of 2026 read says what is open"}
+  visible: something
+  wikipedia_url: "https://de.wikipedia.org/wiki/Soroa"
+  picture: {value: "Mirador de Soroa.jpg", note: "the view from the lookout, in June 2016"}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Soroa"
+  - "https://www.ecured.cu/Soroa"
+  - "https://www.civitatis.com/en/havana/las-terrazas-private-trip/"
+  - "https://en.wikivoyage.org/wiki/Soroa"
+  - "https://www.cuba.travel/en/wheretogo/artemisa/whattodo/nature"
+unmodelled: []
+notes: |
+  A village strung for 8 km along one road, from the motorway up into the Sierra del Rosario, some 76 km west of Havana. People come for the waterfall, the
+  orchid garden and the lookout.
+  The Salto de Soroa, called the rainbow of Cuba, falls 22 metres by EcuRed and the German article, 35 by Wikivoyage. A paved path and steps go down to the pool at its foot, where one can swim; in the dry months little
+  water comes down. The Mirador, 250 metres above the sea, takes a walk of two kilometres and a last flight of steps.
+  The name is that of two Spanish brothers, Lorenzo and Antonio Soroa Muñagorri, who came in 1856 and bought coffee estates here.
+  It lies in the Biosphere Reserve Sierra del Rosario. In 2015 no Viazul bus had a stop here, by Wikivoyage.

@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hershey-train
+ids: {wikidata: Q1614573}
+statements:
+  name: The Hershey train
+  alias: [Hershey Electric Railway, Hershey electric train, Tren de Hershey, Tren eléctrico de Hershey]
+  shape: line
+  placed_in:
+    - {value: Cuba > Havana, source: "https://en.wikipedia.org/wiki/Hershey_Electric_Railway", note: "from the station of Casablanca, across the harbour"}
+    - {value: Cuba > Mayabeque Province > Santa Cruz del Norte, source: "https://en.cibercuba.com/noticias/2026-05-21-u1-e199370-s27061-nid329890-colmo-regimen-prometen-recuperar-tren-electrico", note: "by the town of Hershey, now Camilo Cienfuegos"}
+    - {value: Cuba > Matanzas Province > Matanzas, source: "https://en.wikipedia.org/wiki/Hershey_Electric_Railway"}
+  length_km: {value: 98, source: "https://en.cibercuba.com/noticias/2026-05-21-u1-e199370-s27061-nid329890-colmo-regimen-prometen-recuperar-tren-electrico", note: "Casablanca to Matanzas; the English article has 92 km. The German one has a net of 135 km"}
+  construction:
+    - {from: "1916", until: "1918", source: "https://en.wikipedia.org/wiki/Hershey_Electric_Railway", note: "open from Hershey to Casablanca in 1917 and from Hershey to Matanzas in 1918"}
+    - {from: "1919", until: "", source: "https://de.wikipedia.org/wiki/Hershey-Bahn", note: "electrified from that year"}
+  maker:
+    - {value: The Hershey Company, role: builder, source: "https://en.wikipedia.org/wiki/Hershey_Electric_Railway", note: "for its own mill"}
+    - {value: J. G. Brill Company, role: builder, source: "https://en.wikipedia.org/wiki/Hershey_Electric_Railway", note: "the first electric cars"}
+  stood: {from: "1917", source: "https://oncubanews.com/sociedad/hershey-el-poblado-que-fundo-un-visionario-norteamericano", note: "the first steam engine ran; the public electric trains came with the sugar harvest of 1919–1920"}
+  use:
+    - {value: sugar railway, from: "1917", until: "2002", source: "https://en.cibercuba.com/noticias/2026-05-21-u1-e199370-s27061-nid329890-colmo-regimen-prometen-recuperar-tren-electrico", note: "for the mill of Hershey, taken down in 2002; its last milling was in 2003, by https://oncubanews.com/sociedad/hershey-el-poblado-que-fundo-un-visionario-norteamericano, which has the first engine run in 1917"}
+    - {value: freight railway, source: "https://en.cibercuba.com/noticias/2026-05-21-u1-e199370-s27061-nid329890-colmo-regimen-prometen-recuperar-tren-electrico", note: "a freight train ran on it in September 2025"}
+    - {value: passenger railway, from: "1920", until: "2017", source: "https://en.cibercuba.com/noticias/2026-05-21-u1-e199370-s27061-nid329890-colmo-regimen-prometen-recuperar-tren-electrico", note: "with the harvest of 1919-1920 by OnCuba; between Matanzas and the mill since January 1922, by the German article"}
+  closure:
+    - {from: "2010-10", until: "2011-01", source: "https://www.ecured.cu/Tren_de_Hershey", note: "after a train came off the rails near Jústiz early in October; several people were hurt, and it ran again at the end of January"}
+    - {from: "2017-05-01", source: "https://en.cibercuba.com/noticias/2026-05-21-u1-e199370-s27061-nid329890-colmo-regimen-prometen-recuperar-tren-electrico", note: "the last full trip between Casablanca and Matanzas. The English article has it stopped after Hurricane Irma in September 2017, and some trains again between Hershey and Jaruco since spring 2018"}
+  access: {value: none, source: "https://en.cibercuba.com/noticias/2026-05-21-u1-e199370-s27061-nid329890-colmo-regimen-prometen-recuperar-tren-electrico", note: "no passenger train as of 21 May 2026, the last word read, and no date for one"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hershey_Electric_Railway"
+  picture: {value: "Hershey Electric Railway.JPG", note: "at Hershey station, in March 2013"}
+  line: {osm: relation/4442388}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hershey_Electric_Railway"
+  - "https://de.wikipedia.org/wiki/Hershey-Bahn"
+  - "https://en.cibercuba.com/noticias/2026-05-21-u1-e199370-s27061-nid329890-colmo-regimen-prometen-recuperar-tren-electrico"
+  - "https://diariodecuba.com/cuba/1749821793_61571.html"
+  - "https://oncubanews.com/sociedad/hershey-el-poblado-que-fundo-un-visionario-norteamericano"
+  - "https://www.ecured.cu/Tren_de_Hershey"
+unmodelled: []
+notes: |
+  The only electric railway in Cuba, laid by the American chocolate maker to bring sugar to the port and workers to his mill. United Railways would not let its trains
+  on their tracks, and so it began at Casablanca, a ferry ride from Old Havana. Its winding track follows the lie of the land. The trip took some three and a half hours, with stops at
+  Guanabo, Hershey, San Mateo, Jibacoa, Canasí and San Antonio.
+  The cars of the last years, built in 1944, came from Barcelona in 1997.
+  Until the tunnel under the bay opened, in 1957 by OnCuba, people also rode it to Cojímar.
+  After the Second World War the company sold mill and railway, by EcuRed, and after the Revolution of 1959 both were nationalised and the town was named after Camilo Cienfuegos.
+  Its end cut off 46 villages. In June 2025 a railbus was to take its place but was not yet fit to run, and in May 2026 an official
+  promised to restore the terminal in Matanzas, with no date. A freight train came off the rails at kilometre 53.8 in September 2025.
+  The town of Hershey, by CiberCuba, is full of ruins and empty places; OnCuba, in 2016, found more than half of the workers' town whole.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: torneo-hemingway
+ids: {wikidata: Q30686800}
+statements:
+  name: Ernest Hemingway International Billfishing Tournament
+  alias: ["Torneo Internacional de la Pesca de la Aguja Ernest Hemingway"]
+  shape: none
+  placed_in: Cuba > Havana
+  held_at: {value: marina-hemingway, from: "1960", source: "https://oncubanews.com/deportes/vuelve-al-litoral-cubano-el-torneo-hemingway-de-pesca-de-la-aguja", note: "then the Barlovento marina; before that at the old Club Náutico Internacional"}
+  season: {value: "held:05/06~", source: "https://en.wikipedia.org/wiki/Ernest_Hemingway_International_Billfishing_Tournament", note: "in May or June"}
+  occurrence: {from: "2025-06-09", until: "2025-06-14", source: "https://www.acn.cu/cuba/torneo-ernest-hemingway-pesca-hermandad-y-tradicion", note: "the 73rd, by a page of 18 June 2025, after its end; ten teams from eleven countries, Cuba among them. No page read tells of an edition of 2026"}
+  access: {value: restricted, source: "https://www.excelenciascuba.com/eventos/en-plena-jornada-el-torneo-hemingway", note: "for the teams that enter it, of four to eight people in June 2025; the boats come in at about 16:30 to the quay by Papa's, where the staff and followers of the contest cheer the catches"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ernest_Hemingway_International_Billfishing_Tournament"
+  picture: {rule: "Boats of the tournament on their way out of the Marina Hemingway", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ernest_Hemingway_International_Billfishing_Tournament"
+  - "https://oncubanews.com/deportes/vuelve-al-litoral-cubano-el-torneo-hemingway-de-pesca-de-la-aguja"
+  - "https://www.acn.cu/cuba/torneo-ernest-hemingway-pesca-hermandad-y-tradicion"
+  - "https://www.excelenciascuba.com/eventos/en-plena-jornada-el-torneo-hemingway"
+  - "https://oncubanews.com/cultura/literatura/torneo-de-pesca-ernest-hemingway"
+  - "https://oncubanews.com/deportes/cubanos-y-norteamericanos-ganan-el-torneo-de-pesca-ernest-hemingway"
+  - "https://oncubanews.com/deportes/el-torneo-hemingway-mas-grande-de-la-historia"
+unmodelled:
+  - fact: "The Hemingway fishing tournament of Havana was first held on 26 May 1950"
+    class: first-date
+    missing: "the date of the first edition of an event"
+  - fact: "Ernest Hemingway fished in the first tournament of 1950 from his boat Pilar, let it take his name, and gave the cup of the first three"
+    class: person-tie
+    missing: "a person's tie to an event, and its years"
+notes: |
+  Four days of fishing for marlin off Havana, with a free day between. In 2025 there were prizes for the first three teams, the first catch and the largest
+  dorado, wahoo and tuna. 36 yachts sailed out past El Morro in 1950, among them Hemingway's Pilar.
+  OnCuba has only two older ones on the continent, the tuna cup of Nova Scotia and a tarpon tournament in Mexico.
+  By the English article Hemingway won the first three, and in 1960 he handed the trophy to Fidel Castro, the only time the two met.
+  The fish are let go again: tagged and released since 1997, by the same article. In 2024 each catch had to be shown on two videos. The boats fished between Santa Cruz del Norte and Mariel, up to 10
+  nautical miles out, until 17:00; 15 boats with crews from eight countries took part, from 27 May to 1 June.
+  Crews from the United States came back in 2014, after more than ten years away, and took second and third place behind the brothers of
+  the restaurant Santy Pescador. That year 21 teams of ten countries fished.

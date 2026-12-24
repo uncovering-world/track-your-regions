@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: orquideario-de-soroa
+statements:
+  name: Orquideario de Soroa
+  alias: [Jardín Botánico Orquideario de Soroa, Soroa Orchidarium, Soroa Orchid Garden]
+  shape: area
+  location: {value: {lat: 22.79433, lon: -83.00967}, source: "https://en.wikivoyage.org/wiki/Soroa"}
+  placed_in: {value: Cuba > Artemisa Province > Candelaria, source: "https://cubaplusmagazine.com/en/news/the-soroa-orchidarium-a-legacy-of-natural-beauty.html"}
+  within: {value: soroa, source: "https://www.ecured.cu/Orquideario_de_Soroa"}
+  founded: {from: "1943", source: "https://cubaplusmagazine.com/en/news/the-soroa-orchidarium-a-legacy-of-natural-beauty.html"}
+  construction: {from: "1943", until: "1952~", source: "https://cubaplusmagazine.com/en/news/the-soroa-orchidarium-a-legacy-of-natural-beauty.html", note: "nine years of work"}
+  stood: {from: "1943", source: "https://cubaplusmagazine.com/en/news/the-soroa-orchidarium-a-legacy-of-natural-beauty.html"}
+  maker:
+    - {value: Tomás Felipe Camacho, role: creator, source: "https://cubaplusmagazine.com/en/news/the-soroa-orchidarium-a-legacy-of-natural-beauty.html", note: "a lawyer from the Canary Islands, who made it on his own land"}
+    - {value: Jorge Gardó, role: builder, source: "https://www.ecured.cu/Orquideario_de_Soroa", note: "the engineer of the house in the garden"}
+  season_rule: {value: "Most orchids flower from November to May", source: "https://de.wikipedia.org/wiki/Soroa"}
+  access: {value: open, source: "https://www.civitatis.com/en/havana/las-terrazas-private-trip/", note: "3 euros by the page of a day trip from Havana, whose last review, of 4 March 2025, praises the orchid gardens. No page of 2026 read gives its hours"}
+  visible: something
+  picture: {value: "Soroa orchidearium centre.JPG", note: "in February 2015"}
+  outline: {osm: way/368236623}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://cubaplusmagazine.com/en/news/the-soroa-orchidarium-a-legacy-of-natural-beauty.html"
+  - "https://www.ecured.cu/Orquideario_de_Soroa"
+  - "https://www.ecured.cu/Soroa"
+  - "https://de.wikipedia.org/wiki/Soroa"
+  - "https://www.civitatis.com/en/havana/las-terrazas-private-trip/"
+  - "https://en.wikivoyage.org/wiki/Soroa"
+unmodelled: []
+notes: |
+  A hillside garden of 35,000 square metres with the largest collection of orchids in Cuba. Camacho made it in memory of his daughter, who died young, and named it Rancho Pilila after her;
+  EcuRed writes Rancho Pinilla, and adds his wife, whose favourite flowers these were. CubaPLUS has him die in 1961 and the garden become national heritage after it; EcuRed has him die in Spain in 1960 and the title follow in 1961.
+  The count of kinds differs: CubaPLUS has some 400 species, varieties and hybrids, nearly 130 of them found only in Cuba; EcuRed has 700 species and 20,000 plants. Nine shade houses raise them, and in a tenth, the
+  Orquideograma, those in flower are shown.
+  It belongs to a university, that of Artemisa by CubaPLUS (undated page) and that of Pinar del Río by EcuRed, and does research and teaching. In 2015 it was open until about 17:00, by Wikivoyage.

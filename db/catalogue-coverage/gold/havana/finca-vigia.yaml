@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: finca-vigia
+ids: {wikidata: Q5449801}
+statements:
+  name: Finca Vigía
+  alias: [Finca La Vigía, La Vigía, Museo Ernest Hemingway, Ernest Hemingway Museum, Lookout Farm]
+  shape: area
+  location: {lat: 23.067742, lon: -82.296417}
+  placed_in: Cuba > Havana
+  part_of: {value: hemingway-trail, role: member, source: "https://www.prensa-latina.cu/2026/07/24/la-ruta-hemingway-en-cuba-siempre-latente/"}
+  construction:
+    - {from: "1886~", until: "1887~", source: "https://en.wikipedia.org/wiki/Finca_Vigía", note: "the house, in 1886 by this article; https://www.ecured.cu/Finca_Vigía has the land bought in 1887 and the house built after"}
+    - {from: "1947", until: "1947", source: "https://oncubanews.com/en/?p=122316", note: "the tower, 12 metres, for Hemingway to write in; ordered by Mary Welsh, who moved in in 1946"}
+  maker: {value: Miguel Pascual y Baguer, role: architect, source: "https://en.wikipedia.org/wiki/Finca_Vigía", note: "Catalan; he built it for his own family"}
+  stood: {from: "1886~", source: "https://en.wikipedia.org/wiki/Finca_Vigía"}
+  use:
+    - {value: army lookout post, until: "18XX", source: "https://oncubanews.com/en/?p=122316", note: "of the Spanish army, on the hill before the house"}
+    - {value: residence, from: "1886~", until: "1903", source: "https://www.ecured.cu/Finca_Vigía", note: "of the family of Miguel Pascual y Baguer"}
+    - {value: country house let to tenants, from: "19XX", until: "1940-12-28", source: "https://www.ecured.cu/Finca_Vigía", note: "of other owners, the last of them Joseph D'Orn Duchamp; Hemingway was his tenant from 1939"}
+    - {value: residence, from: "1939", until: "1960-07-25", source: "https://en.wikipedia.org/wiki/Finca_Vigía", note: "of Ernest Hemingway, who rented it from the middle of 1939, bought it on 28 December 1940 and left it for good on the last day"}
+    - {value: museum, from: "1962-07-21", source: "https://www.ecured.cu/Finca_Vigía"}
+  closure:
+    - {until: "2007", source: "https://en.wikipedia.org/wiki/Finca_Vigía", note: "for repair; no page read says since when it was shut"}
+    - {from: "2017-09", until: "2017-11~", source: "https://oncubanews.com/en/?p=122316", note: "after Hurricane Irma; opened again in two months"}
+  access: {value: restricted, source: "https://www.prensa-latina.cu/2025/06/28/de-la-mano-de-hemingway-romance-en-cuba-entre-arte-e-historia/", note: "tourists were at the museum by this page of 28 June 2025. Visitors are kept out of the house and look into its rooms at the windows and doors, Monday to Saturday 10:00-16:00 by https://cubadecentel.com/havanaENG/finca_vigia/finca_vigiaENG1.htm, to 15:00 by https://www.ecured.cu/Finca_Vigía, both undated. Guides name it on the Hemingway route on 24 July 2026, by https://www.prensa-latina.cu/2026/07/24/la-ruta-hemingway-en-cuba-siempre-latente/; no page read gives hours or a price of 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Finca_Vigía"
+  picture: {value: "Finca La Vigía.jpg", note: "the living room"}
+  outline: {osm: way/210728245}
+kinds:
+  famous-peoples-places: {type: residence}
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Finca_Vigía"
+  - "https://es.wikipedia.org/wiki/Finca_La_Vigía"
+  - "https://www.ecured.cu/Finca_Vigía"
+  - "https://oncubanews.com/en/?p=122316"
+  - "https://cubadecentel.com/havanaENG/finca_vigia/finca_vigiaENG1.htm"
+  - "https://www.prensa-latina.cu/2025/06/28/de-la-mano-de-hemingway-romance-en-cuba-entre-arte-e-historia/"
+  - "https://www.prensa-latina.cu/2026/07/24/la-ruta-hemingway-en-cuba-siempre-latente/"
+  - "https://www.prensa-latina.cu/?p=1590314"
+  - "https://en.cibercuba.com/noticias/2023-12-12-u1-e129488-s27061-estados-unidos-aprueba-fondo-economico-restaurar-casa"
+  - "https://oncubanews.com/en/?p=293224"
+  - "https://www.plenglish.com/?p=243089"
+unmodelled:
+  - fact: "Ernest Hemingway lived at Finca Vigía from 1939 to 25 July 1960"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Martha Gellhorn found Finca Vigía in a newspaper advertisement and lived there with Hemingway from 1939; they divorced in 1945"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Mary Welsh, Hemingway's last wife, lived at Finca Vigía from 1946 to 1960"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The house on a hill at San Francisco de Paula, some 13 to 15 km south-east of the centre, was the steadiest home Hemingway had.
+  He finished For Whom the Bell Tolls here and wrote The Old Man and the Sea. By the pages the rooms are kept as he left them: more than
+  9,000 books and magazines, hunting trophies, bullfight pictures by Roberto Domingo, 900 records, and the typewriter at which he
+  wrote standing up.
+  In the grounds of about four hectares are the tower, which he did not use to write in and which now has changing exhibitions and a room on his fishing, the pool, empty in 2018, the graves of four of
+  his dogs, and his boat, the Pilar, on what was the tennis court: 38 feet of American black oak, ordered in 1934 from the Wheeler Shipyard. He kept it at
+  Cojímar while he lived. The guest bungalow was waiting for repair in 2018.
+  He paid 18,500 pesos, or 12,500 US dollars. How the house came to the state is told in two ways: by the Cuban account his widow gave it
+  after his death as he wished; she herself said that the government had told her it would be taken. The English article has it taken already in the autumn of 1960.
+  EcuRed and Prensa Latina call it the first institution in the world made to tell of his life and work. In December 2023 the US
+  government gave 25,000 dollars, by the foundation that helps to look after the house, for repairs and for saving its papers.
+  An international colloquium on him is held every two years; the twentieth was in June 2025 and the next is called for 2027.
+  Cubadecentel puts the house 24 km east of Old Havana, which no other page does.

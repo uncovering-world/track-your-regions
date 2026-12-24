@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jardin-botanico-nacional
+ids: {wikidata: Q5926782}
+statements:
+  name: Jardín Botánico Nacional
+  alias: [Jardín Botánico Nacional de Cuba, National Botanical Garden of Cuba]
+  shape: area
+  location: {lat: 22.99153, lon: -82.33963}
+  address: {value: "Carretera del Rocío, km 3.5, Calabazar", source: "https://cubadecentel.com/havanaENG/jardin_botanica_nacional_de_cuba/jardin_botanica_nacional_de_cubaENG1.htm"}
+  placed_in: Cuba > Havana
+  founded: {from: "1968-01-06", source: "https://www.ecured.cu/Jardín_Botánico_Nacional", note: "announced by Fidel Castro that day; the idea was of 1967"}
+  construction:
+    - {from: "1969", until: "1984", source: "https://www.ecured.cu/Jardín_Botánico_Nacional", note: "from the first great planting, 22,000 trees, to the opening"}
+    - {from: "1985", until: "1987-03-08", source: "https://www.ecured.cu/Jardín_Botánico_Nacional", note: "the exhibition pavilions, ordered in 1985 and opened on the last day"}
+    - {from: "1989-01", until: "1989-10-26", source: "https://cubadecentel.com/havanaENG/jardin_botanica_nacional_de_cuba/jardin_botanica_nacional_de_cubaENG1.htm", note: "the Japanese Garden, a gift from Japan"}
+  stood: {from: "1984-03-24", source: "https://cubadecentel.com/havanaENG/jardin_botanica_nacional_de_cuba/jardin_botanica_nacional_de_cubaENG1.htm", note: "the day it opened to the public, by https://www.ecured.cu/Jardín_Botánico_Nacional too, which also has Fidel Castro open it on 4 January 1989, together with ExpoCuba"}
+  maker:
+    - {value: Johannes Bisse, role: creator, source: "https://www.ecured.cu/Jardín_Botánico_Nacional", note: "the German botanist who guided the work; the idea came of his friendship with Fidel Castro"}
+    - {value: Yoshikuni Araki, role: architect, source: "https://cubadecentel.com/havanaENG/jardin_botanica_nacional_de_cuba/jardin_botanica_nacional_de_cubaENG1.htm", note: "the Japanese Garden"}
+  closure: {from: "2026-04-12", source: "https://en.cibercuba.com/noticias/2026-04-12-u1-e135253-s27061-nid325723-cierra-jardin-botanico-nacional-cuba-falta", note: "for want of diesel. The garden announced on 6 December that it would open again on 22 December 2026, by https://en.cibercuba.com/noticias/2026-12-07-u1-e209395-s27061-nid347558-tras-ocho-meses-cerrado-reabrira-jardin-botanico; no page read tells that it did"}
+  access: {value: none, source: "https://www.directoriocubano.info/la-habana/jardin-botanico-nacional-reapertura-diciembre/", note: "shut, by this page of 14 December 2026, with the opening announced for 22 December. An undated page has Wednesday to Sunday, 9:00 to 16:00, by https://cubadecentel.com/havanaENG/jardin_botanica_nacional_de_cuba/jardin_botanica_nacional_de_cubaENG1.htm"}
+  visible: something
+  website: "https://jbn.uh.cu/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Jardín_botánico_Nacional_de_Cuba"
+  picture: {value: "La Habana, plantas (1983) 05.jpg", note: "a Monstera in the garden, in December 1983"}
+  outline: {osm: relation/19660719}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://es.wikipedia.org/wiki/Jardín_botánico_Nacional_de_Cuba"
+  - "https://www.ecured.cu/Jardín_Botánico_Nacional"
+  - "https://cubadecentel.com/havanaENG/jardin_botanica_nacional_de_cuba/jardin_botanica_nacional_de_cubaENG1.htm"
+  - "https://en.cibercuba.com/noticias/2026-04-12-u1-e135253-s27061-nid325723-cierra-jardin-botanico-nacional-cuba-falta"
+  - "https://en.cibercuba.com/node/293102"
+  - "https://en.cibercuba.com/noticias/2026-12-07-u1-e209395-s27061-nid347558-tras-ocho-meses-cerrado-reabrira-jardin-botanico"
+  - "https://www.directoriocubano.info/la-habana/jardin-botanico-nacional-reapertura-diciembre/"
+  - "https://www.ecured.cu/ExpoCuba"
+unmodelled: []
+notes: |
+  The garden of the University of Havana, some 25 km south of the centre and across the road from ExpoCuba: some 4,000 kinds of plants over 500 to 600 hectares. The land is laid
+  out by where the plants come from. Cuba's own woods and coasts have a part, among them one of the vegetation that grows on serpentine rock, for which 14,000 cubic metres of that stone were brought in; then come Africa, Asia,
+  the Americas and Oceania.
+  In the Japanese Garden, five hectares made for strolling, no spot lets one see the whole. It has a waterfall, a lake and a pavilion over the water. Three glass and shade houses, nine metres high, hold desert and rainforest plants. The herbarium
+  counts 100,000 specimens.
+  Hurricane Rafael, in November 2024, hit more than 500 trees and tore out 150.
+  For want of diesel there was no mowing or pruning since February 2026, and the garden shut its gates on 12 April. During the closure pumps, machines and 50 hectares of soil were
+  put right; the work on the buildings goes on. The garden announced that it would open again on 22 December 2026, the Day of the Educator, eight months after it shut.
+  Its size is told in other ways too: 478 hectares by CiberCuba in December 2024.

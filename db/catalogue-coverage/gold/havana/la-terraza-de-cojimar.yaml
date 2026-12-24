@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-terraza-de-cojimar
+statements:
+  name: La Terraza de Cojímar
+  alias: [La Terraza, Las Terrazas de Cojímar, Las Arecas]
+  shape: point
+  location: {value: {lat: 23.16409, lon: -82.29411}, source: "https://www.openstreetmap.org/node/1025758150", note: "the restaurant on the map"}
+  placed_in: Cuba > Havana
+  within: {value: cojimar, source: "https://www.radio26.cu/?p=58987"}
+  part_of: {value: hemingway-trail, role: member, source: "https://www.prensa-latina.cu/2026/07/24/la-ruta-hemingway-en-cuba-siempre-latente/", note: "named as Las Terrazas de Cojímar"}
+  stood: true
+  use: {value: restaurant, from: "1925-05-20", source: "https://www.radio26.cu/?p=58987", note: "opened as Las Arecas, an inn for fishermen and passers-by; the name La Terraza is of 1940"}
+  access: {value: open, source: "https://www.radio26.cu/?p=58987", note: "at work when it kept its hundredth birthday on 20 May 2025; the Hemingway colloquium of June 2025 had a visit to it in its programme, by https://www.prensa-latina.cu/?p=1590314. Bar every day 10:30-23:00, restaurant 12:00-23:00, by https://alamesacuba.com/en/la-habana/restaurant/la-terraza-de-cojimar (undated page). No page of 2026 read says that it is open"}
+  visible: something
+  address: "Calle Martí Real 161, esquina a Candelaria"
+  picture: "La Terraza.JPG"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.openstreetmap.org/node/1025758150"
+  - "https://www.radio26.cu/?p=58987"
+  - "https://www.prensa-latina.cu/?p=1590314"
+  - "https://alamesacuba.com/en/la-habana/restaurant/la-terraza-de-cojimar"
+  - "https://cubaplusmagazine.com/en/news/cojimar-a-hemingway-place-cuba.html"
+  - "https://www.ecured.cu/Cojímar"
+  - "https://de.wikipedia.org/wiki/Cojímar"
+  - "https://oncubanews.com/en/?p=323404"
+  - "https://www.prensa-latina.cu/2026/07/24/la-ruta-hemingway-en-cuba-siempre-latente/"
+unmodelled:
+  - fact: "Ernest Hemingway was a regular of La Terraza at Cojímar, where he sat with Gregorio Fuentes, the captain of his boat"
+    class: person-tie
+    missing: "a person's tie to a place he used to visit"
+notes: |
+  The seafood restaurant on the Calle Martí Real of Cojímar, with a view of the water, where Hemingway used to sit with a drink. It is known for paella,
+  a fisherman's soup and the cocktails Don Gregorio and Daiquiri. No page read says when the house was built. The state's firm Palmares runs it and
+  unveiled a plaque for its hundred years.
+  The article on Cojímar in German has him write two of his novels here; no other page read says so.
+  The Prensa Latina page on the Hemingway route calls it Las Terrazas de Cojímar. No Wikidata item, and no page read gives a point.

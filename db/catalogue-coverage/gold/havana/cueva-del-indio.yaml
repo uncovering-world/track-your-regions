@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cueva-del-indio
+ids: {wikidata: Q1143239}
+statements:
+  name: Cueva del Indio
+  alias: [Indian Cave]
+  shape: point
+  location: {lat: 22.6703, lon: -83.7058}
+  placed_in: {value: Cuba > Pinar del Río Province > Viñales, source: "https://es.wikipedia.org/wiki/Cueva_del_Indio"}
+  within: {value: vinales-valley, source: "https://es.wikipedia.org/wiki/Cueva_del_Indio"}
+  use: {value: burial place, until: "", source: "https://cubadecentel.com/pinar_del_rioENG/cueva_del_indio/cueva_del_indioENG1.htm", note: "of the Guanahatabey, before the Spanish came"}
+  access: {value: open, source: "https://www.civitatis.com/en/havana/vinales-valley-day-trip/", note: "the boat ride is part of a day trip from Havana, whose last review is of 9 November 2026. Daily from 9:00 to 17:00, by https://cubadecentel.com/pinar_del_rioENG/cueva_del_indio/cueva_del_indioENG1.htm (undated page). The path has steps; 5 convertible pesos in 2020, by https://showcaves.com/english/cu/showcaves/Indio.html"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Cueva_del_Indio"
+  picture: {value: "Cueva del Indio.JPG", note: "the exit, in 2006"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Cueva_del_Indio"
+  - "https://de.wikipedia.org/wiki/Cueva_del_Indio"
+  - "https://cubadecentel.com/pinar_del_rioENG/cueva_del_indio/cueva_del_indioENG1.htm"
+  - "https://showcaves.com/english/cu/showcaves/Indio.html"
+  - "https://www.ecured.cu/Valle_de_Viñales"
+  - "https://www.civitatis.com/en/havana/vinales-valley-day-trip/"
+  - "https://en.wikivoyage.org/wiki/Viñales"
+unmodelled: []
+notes: |
+  A limestone cave in the north of the valley, 5.5 to 8 km from the town of Viñales. A lit path leads some 300 metres through a tall passage to an underground river. From there a motor boat takes the visitors on for about ten
+  minutes, while the guide points out figures in the rock, and out into daylight some 150 metres from the entrance. The river is dammed so that the boats can float.
+  Cubadecentel has some 800 metres open to visitors, the Spanish article a kilometre.
+  A farmer, Juan Díaz, came upon it in 1920. Human bones were found in it. The pages differ on paintings: Show Caves has some found, Cubadecentel sees none.
+  Show Caves finds the boat loud, the scene with players dressed as Indians dull and the souvenir stalls at the exit many, and advises coming early and not at a weekend. Thousands of bats fly out
+  every night.

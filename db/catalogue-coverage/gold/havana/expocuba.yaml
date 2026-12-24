@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: expocuba
+statements:
+  name: ExpoCuba
+  alias: [Expocuba]
+  shape: area
+  address: {value: "Carretera del Rocío, km 3.5, Calabazar", source: "https://www.prensa-latina.cu/?p=1670150"}
+  placed_in: Cuba > Havana
+  construction: {from: "1987", until: "1989-01-04", source: "https://www.prensa-latina.cu/?p=1670150", note: "25 pavilions in 22 months, on a system of rods and nodes; the idea was of January 1987"}
+  stood: {from: "1989-01-04", source: "https://www.prensa-latina.cu/?p=1670150", note: "opened by Fidel Castro"}
+  use: {value: exhibition and fair ground, from: "1989-01-04", source: "https://www.prensa-latina.cu/?p=1670150", note: "a permanent show of the country's achievements, with an amusement park, and the seat of the trade fair FIHAV"}
+  access: {value: open, source: "https://www.prensa-latina.cu/?p=1670150", note: "a place of recreation through the year (page of 25 November 2025); by ticket, by https://diariodecuba.com/cuba/1752922843_62032.html. In July 2025 from Wednesday to Sunday two trains a day went there from the Central Station, for 20 Cuban pesos, by https://en.cibercuba.com/node/305859. No page of 2026 read says whether it is open"}
+  visible: something
+  picture: {rule: "The pavilions of ExpoCuba seen from the lookout bar", note: "no picture of it but its logo was found on Commons in December 2026"}
+  outline: {osm: way/135169740}
+kinds: {}
+sources:
+  - "https://www.prensa-latina.cu/?p=1670150"
+  - "https://www.ecured.cu/ExpoCuba"
+  - "https://diariodecuba.com/cuba/1752922843_62032.html"
+  - "https://en.cibercuba.com/node/305859"
+  - "https://translatingcuba.com/when-the-train-arrived-at-expocuba-the-passengers-discovered-a-field-of-ruins/"
+  - "https://www.directoriocubano.info/noticias/fihav-2026-formato-digital-cuba/"
+  - "https://www.cubaheadlines.com/articles/339575"
+unmodelled:
+  - fact: "ExpoCuba is a permanent exhibition and fair ground with an amusement park"
+    class: no-kind
+    missing: "a kind for a fairground or an exhibition ground"
+  - fact: "In July 2025 nearly all the rides and pavilions of ExpoCuba were closed, while the ground was open"
+    class: part-state
+    missing: "a closure of parts of a place that is itself open"
+notes: |
+  Cuba's largest exhibition ground, 60 hectares, some 25 km from the centre, opposite the Botanical Garden and near Parque Lenin. It was made to show what the country had achieved in its economy, society and science. It has
+  a lookout bar that turns high above the ground, a lake with boats and an aeroplane turned into a café.
+  Diario de Cuba went in July 2025: rust, a few boats, a zip line, an inflatable park and the bars working, and, by a worker, more staff than visitors each day for three years. A visitor called it an old woman with rouge, and
+  was thankful for the open space and the safety. 14ymedio, on 4 July 2025, met next to nobody, on a day when the workers' bus had broken down; the animals had been taken away because
+  they were being stolen.
+  FIHAV 2025 was held here from 24 to 29 November 2025. The fair of November 2026 was announced as an online one, with a single day in person for investors.

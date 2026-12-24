@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mural-de-la-prehistoria
+statements:
+  name: Mural de la Prehistoria
+  alias: [Mural of Prehistory]
+  shape: point
+  location: {value: {lat: 22.61953, lon: -83.74269}, source: "https://en.wikivoyage.org/wiki/Viñales"}
+  placed_in: {value: Cuba > Pinar del Río Province > Viñales, source: "https://es.wikipedia.org/wiki/Valle_de_Viñales"}
+  within: {value: vinales-valley, source: "https://es.wikipedia.org/wiki/Valle_de_Viñales"}
+  stood: {from: "1964~", source: "https://www.hmdb.org/m.asp?m=219863", note: "the painting lasted four years from March 1960. EcuRed dates the work 1959, the German article on the valley 1961"}
+  construction: {from: "1959-09-06", until: "1964~", source: "https://www.hmdb.org/m.asp?m=219863", note: "first the cleaning of the rock, then from March 1960 the painting"}
+  maker:
+    - {value: Leovigildo González Morillo, role: artist, source: "https://cubadecentel.com/pinar_del_rioENG/mural_de_la_prehistoria/mural_de_la_prehistoriaENG1.htm", note: "a pupil of Diego Rivera, by https://oncubanews.com/tendencias/la-historia-tallada-en-piedra; the marker at the site writes Murillo"}
+  access: {value: open, source: "https://www.civitatis.com/en/havana/vinales-valley-day-trip/", note: "a stop of a day trip from Havana, whose last review is of 9 November 2026. Daily from 9:00 to 18:00, by https://cubadecentel.com/pinar_del_rioENG/mural_de_la_prehistoria/mural_de_la_prehistoriaENG1.htm (undated page). It can be seen from the road without a ticket, by https://en.wikivoyage.org/wiki/Viñales (January 2026)"}
+  visible: something
+  picture: {value: "Mural de la Prehistoria 20240409 160924.jpg", note: "in April 2024"}
+kinds:
+  public-art: {type: street-art}
+sources:
+  - "https://cubadecentel.com/pinar_del_rioENG/mural_de_la_prehistoria/mural_de_la_prehistoriaENG1.htm"
+  - "https://www.hmdb.org/m.asp?m=219863"
+  - "https://oncubanews.com/cuba/mural-de-la-prehistoria-retoman-restauracion-pospuesta-por-falta-de-recursos"
+  - "https://oncubanews.com/tendencias/la-historia-tallada-en-piedra"
+  - "https://www.ecured.cu/Mural_de_la_Prehistoria"
+  - "https://es.wikipedia.org/wiki/Valle_de_Viñales"
+  - "https://de.wikipedia.org/wiki/Valle_de_Viñales"
+  - "https://en.wikivoyage.org/wiki/Viñales"
+  - "https://www.civitatis.com/en/havana/vinales-valley-day-trip/"
+unmodelled: []
+notes: |
+  A painting on the bare cliff of the mogote Pita, in the valley of Dos Hermanas 3 to 5 km west of Viñales by the pages: ammonites, sea reptiles, a giant sloth and red human figures, in bands of
+  bright colour. It tells how life grew in this land. Most pages have it 120 metres high and 160 wide, the marker 80 by 120.
+  Some twenty farmers of the place painted it, hanging from the top on parachute harness, while the painter below told them what to do through a microphone.
+  Whose idea it was is told in three ways: a talk of Antonio Núñez Jiménez with Fidel Castro in 1959, by the marker; Celia Sánchez, Alicia Alonso and Núñez Jiménez, by Cubadecentel; an order of Castro on a visit in 1961, by Wikivoyage.
+  The same men, and later their children, kept it up. In December 2023 a team of climbers had begun a restoration, to be done by March 2024; no page read says that it was finished.
+  On its worth people differ. Wikivoyage: "Perhaps the worst tourist attraction in Cuba". Atlas Obscura, quoted by the marker database: "Both lauded as brilliant in its
+  simplicity, and decried as an eyesore". OnCuba, in 2012, was dazzled by it.

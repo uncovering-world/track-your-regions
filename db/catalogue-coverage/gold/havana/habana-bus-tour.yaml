@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: habana-bus-tour
+statements:
+  name: Habana Bus Tour
+  alias: [HabanaBusTour]
+  shape: none
+  placed_in: {value: Cuba > Havana, source: "https://www.directoriocubano.info/panorama/transtur-anuncia-nuevos-precios-para-el-bus-de-dos-pisos-en-la-habana-5-usd-o-2750-cup/"}
+  held_at:
+    - {value: parque-central, source: "https://www.directoriocubano.info/panorama/transtur-anuncia-nuevos-precios-para-el-bus-de-dos-pisos-en-la-habana-5-usd-o-2750-cup/", note: "where both routes start"}
+    - {value: hotel-nacional, source: "https://www.directoriocubano.info/panorama/transtur-anuncia-nuevos-precios-para-el-bus-de-dos-pisos-en-la-habana-5-usd-o-2750-cup/"}
+    - {value: la-rampa, source: "https://www.directoriocubano.info/panorama/transtur-anuncia-nuevos-precios-para-el-bus-de-dos-pisos-en-la-habana-5-usd-o-2750-cup/"}
+    - {value: plaza-de-la-revolucion, source: "https://www.directoriocubano.info/panorama/transtur-anuncia-nuevos-precios-para-el-bus-de-dos-pisos-en-la-habana-5-usd-o-2750-cup/"}
+    - {value: necropolis-de-colon, source: "https://www.directoriocubano.info/panorama/transtur-anuncia-nuevos-precios-para-el-bus-de-dos-pisos-en-la-habana-5-usd-o-2750-cup/"}
+    - {value: acuario-nacional, source: "https://www.directoriocubano.info/panorama/transtur-anuncia-nuevos-precios-para-el-bus-de-dos-pisos-en-la-habana-5-usd-o-2750-cup/"}
+    - {value: miramar, source: "https://www.directoriocubano.info/panorama/transtur-anuncia-nuevos-precios-para-el-bus-de-dos-pisos-en-la-habana-5-usd-o-2750-cup/", note: "at several of its hotels"}
+    - {value: marina-hemingway, source: "https://www.directoriocubano.info/panorama/transtur-anuncia-nuevos-precios-para-el-bus-de-dos-pisos-en-la-habana-5-usd-o-2750-cup/", note: "the end of Route 1"}
+    - {value: tarara, source: "https://www.directoriocubano.info/panorama/transtur-reactiva-el-hop-on-hop-off-a-playas-del-este-5-usd-por-viaje-y-una-tasa-de-cambio-que-genera-polemica/", note: "in April 2026; the word of October does not name it"}
+    - {value: el-megano, source: "https://www.directoriocubano.info/actualidad/habana-bus-tour-playas-este-precio/", note: "on the route to the beaches"}
+    - {value: santa-maria-del-mar, source: "https://www.directoriocubano.info/panorama/transtur-reactiva-el-hop-on-hop-off-a-playas-del-este-5-usd-por-viaje-y-una-tasa-de-cambio-que-genera-polemica/", note: "at the hotels Tropicoco and Atlántico"}
+  access: {value: open, source: "https://www.directoriocubano.info/actualidad/habana-bus-tour-playas-este-precio/", note: "from 9:00 to 17:00, a bus about every 45 minutes, by one ticket for the day. The beach route cost 5 US dollars, free under six, on 19 October 2026, the last word read; Route 1 ran daily and cost 5 dollars or 2,750 Cuban pesos from 30 July 2026, by https://www.directoriocubano.info/panorama/transtur-anuncia-nuevos-precios-para-el-bus-de-dos-pisos-en-la-habana-5-usd-o-2750-cup/"}
+  picture: {value: "Transturhavana.jpg", note: "in March 2020"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.directoriocubano.info/panorama/transtur-anuncia-nuevos-precios-para-el-bus-de-dos-pisos-en-la-habana-5-usd-o-2750-cup/"
+  - "https://www.directoriocubano.info/actualidad/habana-bus-tour-playas-este-precio/"
+  - "https://www.directoriocubano.info/panorama/transtur-reactiva-el-hop-on-hop-off-a-playas-del-este-5-usd-por-viaje-y-una-tasa-de-cambio-que-genera-polemica/"
+  - "https://en.cibercuba.com/noticias/2026-06-18-u1-e208933-s27061-nid332607-buses-vacios-turistas-transtur-ofrece-rutas"
+  - "https://en.cibercuba.com/node/306412"
+  - "https://www.cubaheadlines.com/articles/319525"
+unmodelled:
+  - fact: "Route 1 of the Habana Bus Tour has 29 stops, counted both ways, where one may get on and off"
+    class: one-of-many-places
+    missing: "a tour's stops, where it may be joined or left; held_at states the venues of an activity whole"
+notes: |
+  The hop-on hop-off bus of the state firm Transtur, with two decks on Route 1. That route goes from the Parque Central through Vedado, by the Plaza de la Revolución and Miramar to the Marina
+  Hemingway. The other goes to the Playas del Este; it was started again in April 2026, with stops at Tarará and Villa Mégano among others, and in October Mégano, Tropicoco and Mar Azul were named.
+  The fares moved much. The beach route cost 10 dollars or 1,200 pesos in July 2025, and 5 dollars or 2,500 pesos in April 2026; Route 1 cost 10 dollars or 5,500 pesos in June 2026, and
+  half of that from 30 July.
+  In January 2026 only four buses ran, where there had been eight, and they were often nearly empty.
+  Directorio Cubano advises asking Transtur before one goes whether fare and hours still hold, and how the beach ticket is paid for, since the firm did not say.

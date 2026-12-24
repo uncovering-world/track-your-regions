@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: el-megano
+statements:
+  name: Playa Mégano
+  alias: [El Mégano]
+  shape: area
+  location: {value: {lat: 23.17775, lon: -82.19722}, source: "https://www.openstreetmap.org/node/5873640111", note: "the beach on the map"}
+  placed_in: Cuba > Havana
+  part_of: {value: playas-del-este, role: section, source: "https://cubadecentel.com/havanaENG/playas_del_este/playas_del_esteENG1.htm", note: "the third from Havana"}
+  access: {value: open, source: "https://www.directoriocubano.info/actualidad/habana-bus-tour-playas-este-precio/", note: "a stop of the Habana Bus Tour's beach route from Parque Central, last announced on 19 October 2026. A lounger or an umbrella is hard to find on Sundays, by https://cubadecentel.com/havanaENG/playas_del_este/playas_del_esteENG1.htm (undated page)"}
+  visible: something
+  picture: {rule: "Playa Mégano with its sunshades", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.openstreetmap.org/node/5873640111"
+  - "https://cubadecentel.com/havanaENG/playas_del_este/playas_del_esteENG1.htm"
+  - "https://www.ecured.cu/Playas_del_Este"
+  - "https://www.ecured.cu/Playa_Santa_María_del_Mar"
+  - "https://cubaplusmagazine.com/en/news/playas-del-este-the-coastal-jewels-of-havana.html"
+  - "https://www.directoriocubano.info/actualidad/habana-bus-tour-playas-este-precio/"
+  - "https://www.directoriocubano.info/panorama/transtur-reactiva-el-hop-on-hop-off-a-playas-del-este-5-usd-por-viaje-y-una-tasa-de-cambio-que-genera-polemica/"
+unmodelled: []
+notes: |
+  The beach between Tarará and Santa María del Mar, which goes on from it as one stretch of sand. By Cubadecentel it was until
+  recently quiet and mostly of foreign tourists; now that it is easier to reach, hundreds of people come out from Havana, most of all on
+  Sundays. The Hotel Villa Mégano is its main building, and the Beach Club restaurant serves lobster and fish.
+  No Wikidata item was found, and no page read gives a point.

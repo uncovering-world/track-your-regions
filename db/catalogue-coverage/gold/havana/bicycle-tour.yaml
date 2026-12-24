@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bicycle-tour
+statements:
+  name: Bicycle tour of Havana
+  alias: [Havana by bike]
+  shape: none
+  is_class: true
+  placed_in: {value: Cuba > Havana, source: "https://www.civitatis.com/en/havana/free-bike-tour/"}
+  held_at:
+    - {value: old-havana, source: "https://www.civitatis.com/en/havana/free-bike-tour/", note: "along the harbour, in the south of the quarter"}
+    - {value: plaza-de-la-revolucion, source: "https://www.civitatis.com/en/havana/free-bike-tour/"}
+    - {value: vedado, source: "https://www.civitatis.com/en/havana/free-bike-tour/"}
+    - {value: malecon, source: "https://www.civitatis.com/en/havana/free-bike-tour/"}
+    - {value: centro-habana, source: "https://www.civitatis.com/en/havana/free-bike-tour/", note: "along the coast, on the way back"}
+  access: {value: open, source: "https://www.civitatis.com/en/havana/free-bike-tour/", note: "to be booked up to a day ahead; the tour is free, and a bicycle costs 10 euros unless one brings one's own. Not for children under 4. The last review is of 17 February 2026"}
+  website: "https://www.civitatis.com/en/havana/free-bike-tour/"
+  picture: {rule: "A group on bicycles with a guide in the streets of Havana", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.civitatis.com/en/havana/free-bike-tour/"
+  - "https://en.wikivoyage.org/wiki/Havana"
+unmodelled:
+  - fact: "Bicycle tours of Havana also go through the quarters Jesús María and El Cerro"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and not all have files"
+notes: |
+  Two hours by bicycle with a guide: from the Calle Oficios along the harbour, through the quarters Jesús María and El Cerro to the Plaza de la
+  Revolución, then by the mansions and trees of Vedado to the Malecón and back along the sea.
+  Wikivoyage names another firm, Citykleta, with shared and private tours and rides out of town, from a house at San Francisco 117 in Centro Habana, for some 28 US dollars in 2019. No page read says whether it still runs.

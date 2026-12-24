@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santuario-de-san-lazaro
+ids: {wikidata: Q113111716}
+statements:
+  name: Santuario Nacional de San Lázaro
+  alias: [Sanctuary of San Lázaro, El Rincón]
+  shape: point
+  location: {lat: 22.95106, lon: -82.42219}
+  address: {value: "El Rincón, Boyeros", source: "https://www.ecured.cu/El_Rincón"}
+  placed_in: Cuba > Havana
+  stood: {from: "1917", source: "https://fr.wikipedia.org/wiki/Sanctuaire_Saint-Lazare_de_Santiago_de_las_Vegas", note: "moved to this place that year with the lepers' hospital, on 26 February by https://en.cibercuba.com/noticias/2026-12-17-u1-e199291-s27061-nid348382-comienzan-celebraciones-rincon-san-lazaro-ruega"}
+  construction:
+    - {until: "1917", source: "https://www.ecured.cu/El_Rincón", note: "a plain church of wood and tiles with one nave, at the entrance of the hospital"}
+    - {from: "192X", until: "192X", source: "https://www.ecured.cu/El_Rincón", note: "the bell tower, early in the decade"}
+    - {from: "1936", until: "", source: "https://www.ecured.cu/El_Rincón", note: "the first rebuilding, from alms that the Daughters of Charity collected"}
+    - {from: "195X", until: "1960", source: "https://www.ecured.cu/El_Rincón", note: "the dome over the high altar, and a first enlargement"}
+    - {from: "1990", until: "", source: "https://www.ecured.cu/El_Rincón", note: "the two side naves"}
+  dedicated_to: {value: Q539890, source: "https://en.cibercuba.com/noticias/2024-12-16-u1-e208933-s27061-nid293906-santuario-nacional-detalla-medidas-celebracion-san", note: "Lazarus of Bethany, whom Jesus raised; the people pray to the beggar Lazarus of the parable, with his crutches and dogs, and many to the orisha Babalú Ayé"}
+  use: {value: church, from: "1917", source: "https://en.cibercuba.com/noticias/2026-12-17-u1-e199291-s27061-nid348382-comienzan-celebraciones-rincon-san-lazaro-ruega", note: "of the lepers' hospital beside it; National Sanctuary since the 1990s"}
+  access: {value: open, source: "https://en.cibercuba.com/noticias/2026-12-17-u1-e74-s27061-nid348415-crisis-detiene-fe-miles-cubanos-peregrinan-al-rincon-san", note: "on 16 and 17 December 2026 with the image set up in the atrium. In 2024 pilgrims were kept out of the church itself from 14 to 17 December, with weapons, glass bottles, drunkenness, music and rites not of the Catholic faith forbidden, by https://en.cibercuba.com/noticias/2024-12-16-u1-e208933-s27061-nid293906-santuario-nacional-detalla-medidas-celebracion-san. No page read gives the hours of other days"}
+  visible: something
+  picture: {value: "Rincon-altar.jpg", note: "an altar of the church"}
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://fr.wikipedia.org/wiki/Sanctuaire_Saint-Lazare_de_Santiago_de_las_Vegas"
+  - "https://www.ecured.cu/El_Rincón"
+  - "https://www.ecured.cu/San_Lázaro"
+  - "https://en.cibercuba.com/noticias/2026-12-17-u1-e199291-s27061-nid348382-comienzan-celebraciones-rincon-san-lazaro-ruega"
+  - "https://en.cibercuba.com/noticias/2026-12-17-u1-e74-s27061-nid348415-crisis-detiene-fe-miles-cubanos-peregrinan-al-rincon-san"
+  - "https://en.cibercuba.com/noticias/2026-12-17-u65722-e65722-s27065-nid348411-hoy-dia-san-lazaro-cubanos-le-tienen-tanta-fe"
+  - "https://en.cibercuba.com/noticias/2026-12-18-u65722-e65722-s27065-nid348538-asi-fue-salida-san-lazaro-rincon-inesperado"
+  - "https://en.cibercuba.com/noticias/2024-12-16-u1-e208933-s27061-nid293906-santuario-nacional-detalla-medidas-celebracion-san"
+unmodelled: []
+notes: |
+  The church in the village of El Rincón, south of Havana, beside a hospital for people with leprosy. The hospital goes back to the 17th century; from 1781 it had
+  a house in the city with a church in its middle, and it was moved to Mariel for a time and then here.
+  The oldest image, the Lázaro milagroso, stands behind glass in the chapel on the left; the bishop Lazarus has the high altar. Outside a fountain runs whose water people take home
+  as blessed.
+  In Santería, the Regla de Ocha, the saint is one with Babalú Ayé, the Yoruba orisha of sickness and healing. EcuRed has the devotees of the one and of the other come here. No page read gives a rule of dress. In December the image is set up outside. EcuRed says
+  this is because the Church does not recognise the San Lázaro of the devotees; the sanctuary, in its notice of 2024, says it is so that all the faithful in the square can take part.
+  By EcuRed the building follows no one style, though it takes after the colonial baroque. It won the National Restoration Prize in 2014. John Paul II came here in January 1998.
+  The pilgrimage of December has a file of its own.

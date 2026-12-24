@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: las-terrazas
+ids: {wikidata: Q5970767}
+statements:
+  name: Las Terrazas
+  alias: [Comunidad Las Terrazas, Complejo Turístico Las Terrazas]
+  shape: area
+  location: {lat: 22.845, lon: -82.94306}
+  placed_in: {value: Cuba > Artemisa Province > Candelaria, source: "https://www.ecured.cu/Complejo_Turístico_Las_Terrazas"}
+  founded: {from: "1971-02-28", source: "https://www.cuba.travel/en/wheretogo/artemisa/whattodo/nature", note: "the village, for people who had lived scattered in the hills: the second stage of a project to plant 5,000 hectares with trees, begun in 1968, by https://www.ecured.cu/Complejo_Turístico_Las_Terrazas"}
+  use: {value: tourist complex, from: "1994", source: "https://www.ecured.cu/Complejo_Turístico_Las_Terrazas", note: "the 5,000 hectares round the village"}
+  access: {value: open, source: "https://www.civitatis.com/en/havana/las-terrazas-private-trip/", note: "a village one walks about in. As a day trip from Havana with Soroa, by Civitatis, where the last review is of 4 March 2025 and which sites are open is only known on the day. No page of 2026 read says how much of it is open"}
+  visible: something
+  website: "http://www.lasterrazas.cu/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Las_Terrazas"
+  picture: {value: "LasTerrazas.jpg", note: "in 2008"}
+kinds:
+  towns-and-villages: {}
+  cultural-landscapes: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Las_Terrazas"
+  - "https://es.wikipedia.org/wiki/Las_Terrazas"
+  - "https://www.ecured.cu/Las_Terrazas"
+  - "https://www.ecured.cu/Complejo_Turístico_Las_Terrazas"
+  - "https://www.cuba.travel/en/wheretogo/artemisa/whattodo/nature"
+  - "https://www.cuba.travel/en/wheretogo/artemisa/whattodo/culture"
+  - "https://cubadecentel.com/othersENG/las_terrazas_complex/Las%20Terrazas%20belo.docx"
+  - "https://www.cubaplusmagazine.com/en/news/sierra-del-rosario-an-unparalleled-natural-paradise.html"
+  - "https://www.ecured.cu/Reserva_de_la_Biosfera_Sierra_del_Rosario"
+  - "https://www.civitatis.com/en/havana/las-terrazas-private-trip/"
+  - "https://en.wikivoyage.org/wiki/Las_Terrazas"
+unmodelled:
+  - fact: "The singer Polo Montañez lived at Las Terrazas, and his house there is kept in his memory"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A village of about 1,000 people, 253 households, on a hill above a lake, in the Sierra del Rosario, some 65 km west of Havana by the motorway to Pinar del Río. The hills had been
+  stripped bare. On 1,500 km of terraces six million trees were planted, and the terraces gave the place its name.
+  Three things go by the name. The village is one, and the pages that give 1971 mean it. The complex of 5,000 hectares, run for visitors since 1994, is another: it holds the
+  Hotel Moka, the pools of the San Juan river, the old coffee estates and a 1,600-metre zip line. Round both lies the
+  Biosphere Reserve Sierra del Rosario, of 25,000 to 26,000 hectares, which UNESCO named on 15 February 1985, the first in Cuba; the English article gives 1984, and EcuRed both years. Soroa lies in it too.
+  The complex was made a National Monument on 28 February 2020.
+  The house of Polo Montañez, born in 1955 and dead in 2002, shows his photographs and prizes, daily from 9:00 to 17:00 by an undated page of the tourist portal. Painters have their
+  studios here, Lester Campa among them.
+  Wikivoyage, in 2015, found it calm, but crowded and loud at weekends and on holidays, and the Viazul bus stopping a kilometre away. A zip-line
+  ride cost 3 US dollars by the Civitatis page.
