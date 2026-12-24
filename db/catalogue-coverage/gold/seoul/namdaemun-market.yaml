@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: namdaemun-market
+ids: {wikidata: Q494687}
+statements:
+  name: Namdaemun Market
+  alias: [남대문시장, 南大門市場]
+  shape: area
+  location: {lat: 37.55944, lon: 126.97742}
+  placed_in: South Korea > Seoul
+  founded: {from: "1414", source: "https://en.wikipedia.org/wiki/Namdaemun_Market", note: "under King Taejong, when the state built shops by the south gate and let them to traders. The market of today goes back to January 1897, when the traders of the streets around moved into an old state granary; the Korean article has a market of merchants of their own grow up from 1608, when the office Seonhyecheong was set up there"}
+  construction:
+    - {until: "1969", source: "https://en.wikipedia.org/wiki/Namdaemun_Market", note: "three market houses, after the great fire of 25 November 1968"}
+    - {until: "1970", source: "https://en.wikipedia.org/wiki/Namdaemun_Market", note: "two more"}
+    - {until: "1971", source: "https://en.wikipedia.org/wiki/Namdaemun_Market", note: "one more"}
+    - {until: "2025-11-17", source: "https://www.koreatimes.co.kr/amp/southkorea/society/20251117/major-innovation-plan-unveiled-for-namdaemun-market", note: "the Design Arcade, a roof of membrane in the form of a hanok's eaves over 135 m of the main street"}
+  use: {value: market, from: "1897-01", source: "https://en.wikipedia.org/wiki/Namdaemun_Market"}
+  access: {value: open, source: "https://english.visitseoul.net/shopping/Namdaemun-Market/ENP000085", note: "on weekdays at any hour but from 23:00 to 24:00, each stall with its own times (page of November 2026); the national tourist office's page, last changed in December 2023, has 9:00-17:30 (https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=249970)"}
+  season_rule: {value: "Closed on Sundays", source: "https://english.visitseoul.net/shopping/Namdaemun-Market/ENP000085"}
+  visible: something
+  address: "21 Namdaemunsijang 4-gil, Jung-gu, Seoul"
+  website: "http://www.namdaemunmarket.co.kr"
+  wikipedia_url: https://en.wikipedia.org/wiki/Namdaemun_Market
+  picture: "Namdaemun Market Alley.jpg"
+  outline: {osm: way/78503350}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Namdaemun_Market"
+  - "https://ko.wikipedia.org/wiki/남대문시장"
+  - "https://english.visitseoul.net/shopping/Namdaemun-Market/ENP000085"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=249970"
+  - "https://www.koreatimes.co.kr/amp/southkorea/society/20251117/major-innovation-plan-unveiled-for-namdaemun-market"
+  - "https://mediahub.seoul.go.kr/archives/2016212"
+  - "https://mediahub.seoul.go.kr/archives/2016771"
+  - "https://mediahub.seoul.go.kr/archives/2020068"
+unmodelled: []
+notes: |
+  The largest traditional market of the country, in the lanes beside Sungnyemun, the great south gate from which it has its name: clothes for children and women, trinkets, spectacles, kitchenware, flowers, and alleys of eating houses known for braised cutlassfish, noodles and filled pancakes. The city counts some 20,000 shops.
+  It burnt in 1911, 1921, 1953 or 1954, 1968, 1975 and 1977 and was laid waste in the Korean War. A Japanese company ran it from 1922, after 1945 its merchants' association.
+  The roof of November 2025 is the first of a set of works. An open square in place of a yard for refuse, a raised walk with a view of Sungnyemun and a lift towards Namsan are to follow one after the other; in January 2026 the city's news page still had them ahead. No page read tells of the market shut for them. Under the new roof a food fair of the evening, from 18:00 to 21:00, opened on 14 November 2026 for eight days (https://mediahub.seoul.go.kr/archives/2020068).

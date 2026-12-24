@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gwangjang-market
+ids: {wikidata: Q12585067}
+statements:
+  name: Gwangjang Market
+  alias: [Kwangjang Market, 광장시장, 廣藏市場]
+  shape: area
+  location: {lat: 37.57, lon: 126.999}
+  placed_in: South Korea > Seoul
+  founded: {from: "1905-07-05", source: "https://en.wikipedia.org/wiki/Gwangjang_Market", note: "the day its Korean merchants made the company Gwangjang, after Japanese traders had taken over Namdaemun Market. The city gave the licence in 1907, under the name Dongdaemun Market (the Korean article)"}
+  stood:
+    - {until: "1950~", reason: destroyed, source: "https://ko.wikipedia.org/wiki/광장시장", note: "the wooden market, burnt in the Korean War"}
+    - {from: "1954", source: "https://ko.wikipedia.org/wiki/광장시장", note: "rebuilt in concrete; the English article has a building of 1957 to 1959. Fires burnt 157 shops in it in May 1966 and over 100 cloth shops in 1998"}
+  construction:
+    - {until: "1954", source: "https://ko.wikipedia.org/wiki/광장시장", note: "the concrete house after the war"}
+    - {from: "1957", until: "1959", source: "https://en.wikipedia.org/wiki/Gwangjang_Market", note: "the shopping centre in its middle, of some 9,900 m², first alone called Gwangjang; the whole market took the name in 1960"}
+  use: {value: market, from: "1905", source: "https://ko.wikipedia.org/wiki/광장시장"}
+  access: {value: open, source: "https://english.visitseoul.net/area/Gwangjang-Market/ENP000286", note: "the food alley every day of the year 9:00-23:00; the shops 9:00-18:00 and the second-hand clothes on the upper floor 10:00-19:00, both not on Sundays. Page of November 2026"}
+  season_rule: {value: "Shops closed on Sundays; the food alley open every day", source: "https://english.visitseoul.net/area/Gwangjang-Market/ENP000286"}
+  visible: something
+  address: "88 Changgyeonggung-ro, Jongno-gu, Seoul"
+  website: {value: "http://www.kwangjangmarket.co.kr/en/", source: "https://en.wikipedia.org/wiki/Gwangjang_Market", note: "not opened: its certificate fails"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Gwangjang_Market
+  picture: "Gwangjang Market, Seoul 01.jpg"
+  outline: {osm: way/607083156}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gwangjang_Market"
+  - "https://ko.wikipedia.org/wiki/광장시장"
+  - "https://english.visitseoul.net/area/Gwangjang-Market/ENP000286"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=106345"
+  - "https://www.koreatimes.co.kr/southkorea/20260520/seoul-deploys-mystery-shoppers-to-guard-against-price-gouging-at-gwangjang-market"
+  - "https://mediahub.seoul.go.kr/archives/2013368"
+unmodelled: []
+notes: |
+  The first permanent market of Korea, by the Korean article. It is most famous for its food: mung bean pancakes, small rolls of rice called mayak gimbap, which began here, raw beef and blood sausage.
+  It sold food from the country and firewood at first, and in the 1960s and 1970s became a market of cloth, clothes and wedding goods; hanbok and second-hand clothes are still sold on the second floor. Since Cheonggyecheon was restored in 2005 it has lived mostly by its food.
+  After scandals over prices and dirty food the city said on 20 May 2026 that inspectors posing as customers, foreigners among them, would go round until the end of June, and that 159 restaurants and 109 food carts would be looked at; a place that does not show its prices clearly faces a stop or a fine. From June the district was to register the street vendors by name, with points for each offence that lead to a ban.
+  No page read tells of building works here in 2026.

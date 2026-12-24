@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-museum-of-korea
+ids: {wikidata: Q494407}
+statements:
+  name: National Museum of Korea
+  alias: [NMK, 국립중앙박물관, 國立中央博物館]
+  shape: area
+  location: {lat: 37.52389, lon: 126.98028}
+  placed_in: South Korea > Seoul
+  founded: {from: "1945-12-03", source: "https://en.wikipedia.org/wiki/National_Museum_of_Korea", note: "as the National Museum, with the things of the government-general's museum of 1915; it goes back to the Imperial Museum of 1909 in Changgyeonggung, and has had its Korean name of today since July 1972"}
+  stood: {from: "2005-10", source: "https://ko.wikipedia.org/wiki/국립중앙박물관", note: "the house in Yongsan, finished that month after some eight years of works"}
+  construction: {until: "2005-10", source: "https://ko.wikipedia.org/wiki/국립중앙박물관", note: "some eight years of works"}
+  maker: {value: Park Seung-hong, role: architect, source: "https://ko.wikipedia.org/wiki/국립중앙박물관", note: "the page writes his name in Hangul"}
+  use: {value: national museum, from: "2005-10-28", source: "https://ko.wikipedia.org/wiki/국립중앙박물관", note: "the day it opened here"}
+  access: {value: open, source: "https://www.museum.go.kr/ENG/contents/E0101010000.do", note: "as of December 2026: 9:30-17:30, on Wednesdays and Saturdays to 21:00, last entry half an hour before the end; free but for special exhibitions. The garden of pagodas 7:00-22:00"}
+  season_rule: {value: "Closed on 1 January, on the day of the Lunar New Year and at Chuseok; the galleries also on the first Monday of March, June, September and December", source: "https://www.museum.go.kr/ENG/contents/E0101010000.do", note: "but not in March 2026"}
+  visible: something
+  address: "137 Seobinggo-ro, Yongsan-gu, Seoul"
+  website: https://www.museum.go.kr/
+  wikipedia_url: https://en.wikipedia.org/wiki/National_Museum_of_Korea
+  picture: "Front view of national museum of korea.jpg"
+  outline: {osm: way/168364800}
+kinds:
+  art-museums: {}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Museum_of_Korea"
+  - "https://ko.wikipedia.org/wiki/국립중앙박물관"
+  - "https://www.museum.go.kr/ENG/contents/E0101010000.do"
+  - "https://english.visitseoul.net/attractions/NationalMuseumofKorea_/456"
+  - "https://www.koreatimes.co.kr/lifestyle/arts-theater/20260112/should-national-museum-of-korea-start-charging-admission-again"
+unmodelled:
+  - fact: "In December 2026 several rooms of the Calligraphy and Painting and the Sculpture and Crafts galleries of the National Museum of Korea are shut for renewal, until 29 January 2027 (https://en.wikipedia.org/wiki/National_Museum_of_Korea)"
+    class: part-state
+    missing: "the closing of a part of a place, with its dates"
+notes: |
+  The chief museum of the country's history and art, on ground that was a golf course of the American garrison: stone tools, the gold crown of Silla from the northern tomb of Hwangnamdaechong, green celadon of Goryeo, paintings by Kim Hong-do, and rooms for the cultures of other lands. More than 6.5 million people came in 2025.
+  Two Pensive Bodhisattvas, seated in thought with fingers at the cheek, have had a room of their own since 12 November 2021, drawn by the architect Choi Wook with tilted walls, floor and ceiling. In the main passage stands the ten-storey pagoda of 1348 from the monastery Gyeongcheonsa, which a Japanese official carried off in 1907 and which came back in 1918.
+  The museum has moved often: to Busan in the Korean War, then to Deoksugung, to Gyeongbokgung, in 1986 into the old government-general building, and out of it when that was pulled down in 1995.
+  The entry has been free since 1 May 2008; before, it cost 2,000 won. In January 2026 the government was thinking of a charge again, of about 5,000 won, from 2027 at the earliest. No page read, to December 2026, tells of a decision.

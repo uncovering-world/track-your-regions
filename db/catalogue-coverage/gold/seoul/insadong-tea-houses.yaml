@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: insadong-tea-houses
+statements:
+  name: Traditional tea houses of Insadong
+  alias: [Korean tea houses, 전통찻집]
+  shape: none
+  placed_in: {value: South Korea > Seoul, source: "https://english.visitseoul.net/shopping/Insa-dong/ENP000080"}
+  held_at: {value: insadong, source: "https://english.visitseoul.net/shopping/Insa-dong/ENP000080", note: "its wooden tea houses"}
+  picture: "Seoul-Insadong-Tea.house-01.jpg"
+kinds:
+  local-customs: {}
+sources:
+  - "https://english.visitseoul.net/shopping/Insa-dong/ENP000080"
+  - "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=186687"
+  - "https://en.wikipedia.org/wiki/Insa-dong"
+  - "https://en.wikipedia.org/wiki/Korean_tea"
+  - "https://en.wikipedia.org/wiki/Korean_tea_ceremony"
+unmodelled:
+  - fact: "Tea is drunk in many tea houses of Insadong, among them the Kyung-in gallery's (https://en.wikipedia.org/wiki/Insa-dong)"
+    class: one-of-many-places
+    missing: "a custom kept at an open set of houses; held_at names the quarter, and no source closes the list of the houses"
+notes: |
+  To sit down in one of the wooden tea houses of Insadong over Korean tea. That may be made of leaves, roots, flowers, fruit or grain, often with no tea leaf in it, and it is drunk without a ceremony of the Japanese kind. The English article on the quarter calls the Kyung-in gallery its oldest tea house.

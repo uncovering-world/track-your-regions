@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: samcheong-dong
+ids: {wikidata: Q2681229}
+statements:
+  name: Samcheong-dong
+  alias: [Samcheongdong, 삼청동, 三淸洞]
+  shape: area
+  location: {lat: 37.58509, lon: 126.98035}
+  placed_in: South Korea > Seoul
+  access: {value: open, source: "https://english.visitseoul.net/attractions/Samcheong-dong/ENP002121", note: "streets; the page, of September 2026, names no hours"}
+  visible: something
+  address: "Round 107 Samcheong-ro, Jongno-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Samcheong-dong
+  picture: "Samcheong-dong.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Samcheong-dong"
+  - "https://ko.wikipedia.org/wiki/삼청동"
+  - "https://english.visitseoul.net/attractions/Samcheong-dong/ENP002121"
+unmodelled: []
+notes: |
+  A hilly quarter north of Jongno, along the east wall of Gyeongbokgung up to Samcheong Park, with small galleries, shops, cafes and restaurants, some of them in restored hanok. The prime minister's residence is in it.
+  The name comes from Samcheongjeon, a shrine to the three highest gods of Daoism. An old book reads it otherwise: clear hills, clear water and clear hearts of the people.
+  Visitors mean a wider ground than the legal ward: the city's page counts Anguk-dong, Sogyeok-dong, Hwa-dong and Sagan-dong to it, as the administrative ward does. The National Museum of Modern and Contemporary Art lies in that ward. The file is of the wider ground.

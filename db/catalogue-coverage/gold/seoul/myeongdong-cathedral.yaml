@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: myeongdong-cathedral
+ids: {wikidata: Q487036}
+statements:
+  name: Myeongdong Cathedral
+  alias: [Cathedral Church of the Virgin Mary of the Immaculate Conception, 명동성당, 명동대성당]
+  shape: point
+  location: {lat: 37.56333, lon: 126.98722}
+  placed_in: South Korea > Seoul
+  within: {value: myeongdong, source: "https://en.wikipedia.org/wiki/Myeong-dong", note: "a landmark of the quarter"}
+  stood: {from: "1898-05-29", source: "https://en.wikipedia.org/wiki/Myeongdong_Cathedral", note: "the day it was consecrated"}
+  construction: {from: "1892-08-05", until: "1898-05-29", source: "https://en.wikipedia.org/wiki/Myeongdong_Cathedral", note: "from the laying of the cornerstone; the hill had been cut level since the winter of 1887 (the Korean article)"}
+  maker:
+    - {value: Eugène Coste, role: architect, source: "https://ko.wikipedia.org/wiki/명동성당", note: "French priest; he died in 1896, before it was finished"}
+    - {value: Victor Louis Poisnel, role: architect, source: "https://ko.wikipedia.org/wiki/명동성당", note: "French priest, who finished the work; the page writes his name in Hangul"}
+  dedicated_to: {value: Q345, source: "https://en.wikipedia.org/wiki/Myeongdong_Cathedral", note: "Mary, as the Immaculate Conception"}
+  use: {value: cathedral, from: "1898-05-29", source: "https://en.wikipedia.org/wiki/Myeongdong_Cathedral"}
+  access: {value: open, source: "https://english.visitseoul.net/attractions/Myeongdong-Cathedral/ENP004036", note: "Tuesday to Saturday 9:00-19:00, Sunday 7:00-21:00; page of September 2026. The national tourist office's page, of July 2026, has Monday to Saturday 9:00-19:00 and Sunday 7:00-20:00; it says that visitors of all faiths are welcome, and asks them to be quiet and take no photographs inside during Mass (https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1592525). On Sunday mornings there is a Mass for foreigners, by the English article"}
+  season_rule: {value: "Closed on Mondays", source: "https://english.visitseoul.net/attractions/Myeongdong-Cathedral/ENP004036", note: "the national tourist office's page has it open on Mondays too"}
+  visible: something
+  address: "74 Myeongdong-gil, Jung-gu, Seoul"
+  website: {value: "https://www.mdsd.or.kr", source: "https://ko.wikipedia.org/wiki/명동성당", note: "not opened: it answered no request (503)"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Myeongdong_Cathedral
+  picture: "Myeongdong Cathedral 6.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/Myeongdong_Cathedral"
+  - "https://ko.wikipedia.org/wiki/명동성당"
+  - "https://en.wikipedia.org/wiki/Myeong-dong"
+  - "https://english.visitseoul.net/attractions/Myeongdong-Cathedral/ENP004036"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1592525"
+unmodelled: []
+notes: |
+  The first great church of Gothic form in Korea, of red and grey brick on what was called Bell Hill, by the shopping streets of Myeong-dong, with a tower of 45 m. It is the seat of the archbishop of Seoul. The ground was bought round the place where the interpreter Kim Beom-u had his house, in which the first Catholics of the city met from 1784.
+  In the crypt lie remains of nine saints and martyrs, relics of the persecution of 1866 were brought to it in 1900.
+  In the 1970s and 1980s it was a refuge for those who opposed the military rulers. In June 1987 protesters fled into it, and Cardinal Kim Sou-hwan told the police that if they came in they would meet him first.
+  Pope Francis said Mass here on 18 August 2014. In winter thousands of roses made of small lights shine on its ground.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: namsan
+ids: {wikidata: Q484448}
+statements:
+  name: Namsan
+  alias: [Mongmyeoksan, Namsan Park, 남산, 남산공원, 南山, 木覓山]
+  shape: area
+  location: {lat: 37.54968, lon: 126.99191}
+  placed_in: South Korea > Seoul
+  construction:
+    - {until: "1968-05-11", source: "https://ko.wikipedia.org/wiki/남산_(서울)", note: "the statue of the monk Samyeong at Jangchung, unveiled that day"}
+    - {until: "1968", source: "https://en.wikipedia.org/wiki/Namsan_Seoul_Tower", note: "the eight-sided pavilion on the top, built again; the first, of 1959, was pulled down by protesters in 1960"}
+    - {until: "1993", source: "https://en.wikipedia.org/wiki/Namsan_Seoul_Tower", note: "the beacons, built again"}
+    - {until: "2025-07", source: "https://en.wikipedia.org/wiki/Namsan_Seoul_Tower", note: "most of the Northern Forest Trail, a stair of wood with 954 steps; the month it opened"}
+    - {until: "2025-10", source: "https://en.wikipedia.org/wiki/Namsan_Seoul_Tower", note: "the Sky Forest Trail, a deck of 1.4 km without steps; the month it opened"}
+  maker: {value: Song Yeong-su, role: artist, source: "https://ko.wikipedia.org/wiki/남산_(서울)", note: "of the statue of the monk Samyeong; the page writes his name in Hangul"}
+  use: {value: public park, from: "1968-09-02", source: "https://ko.wikipedia.org/wiki/남산_(서울)", note: "Namsan Park, set aside as one on 12 March 1940. A first park, Hanyang Park, had been open on its slope since 1910"}
+  access: {value: open, source: "https://english.visitseoul.net/area/NamsanPark/ENP003631", note: "free; page of October 2026. On foot, by the circular city bus or by the cable car from Hoehyeon-dong, every day 10:00-23:00, 15,000 won there and back and 12,000 won one way in 2026, for children 11,500 and 9,000 won (https://english.visitseoul.net/attractions/Namsan-Seoul-Tower/ENP000036), and for people of 65 and older 11,500 won there and back"}
+  visible: something
+  address: "231 Samil-daero, Jung-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Namsan
+  picture: "S7300388.JPG"
+  outline: {osm: way/244397333}
+kinds:
+  parks-and-gardens: {type: park}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Namsan"
+  - "https://ko.wikipedia.org/wiki/남산_(서울)"
+  - "https://de.wikipedia.org/wiki/Namsan_(Seoul)"
+  - "https://english.visitseoul.net/area/NamsanPark/ENP003631"
+  - "https://english.visitseoul.net/attractions/Namsan-Seoul-Tower/ENP000036"
+  - "https://english.visitseoul.net/area/Namsan-Cable-Car/ENP035015"
+  - "https://ko.wikipedia.org/wiki/남산_케이블카"
+  - "https://en.wikipedia.org/wiki/Namsan_Cable_Car"
+  - "https://en.wikipedia.org/wiki/Namsan_Seoul_Tower"
+  - "https://mediahub.seoul.go.kr/archives/2016383"
+unmodelled: []
+notes: |
+  The hill south of the old capital, 270.85 m high by the Korean article and 262 m by the city's page, one of the four on whose ridges the city wall was built. Its park is the largest in Seoul, with four parts: Jangchung, Yejang, Hoehyeon and Hannam. On the top stand Namsan Seoul Tower and the beacons, the end of the chain of fires that carried news from the whole country, rebuilt in 1993.
+  In Joseon times prayers for the peace of the land were said here to the spirit of the hill, called Mongmyeok. Under Japan the great shrine Chōsen Jingū stood on its slope until 1945. From 1991 the city moved 89 buildings off the hill and restored the ground.
+  The cable car is Korea's first for passengers, running since 12 May 1962: two cabins for 48 people each, 605 m, three minutes. No page read tells of its closing in December 2026. The city began a gondola lift from Myeongdong Station in 2024; the cable car's owner went to court against it, and it stood still at 15 % in January 2026, by the English article on the tower.
+  Two walks on decks and stairs through the woods, the Sky Forest Trail and the Northern Forest Trail, opened in 2025.

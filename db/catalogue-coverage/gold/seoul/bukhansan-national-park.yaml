@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bukhansan-national-park
+ids: {wikidata: Q707067}
+statements:
+  name: Bukhansan National Park
+  alias: [Bukhansan, Samgaksan, 북한산국립공원, 北漢山國立公園]
+  shape: area
+  location: {lat: 37.675, lon: 126.982}
+  placed_in: [South Korea > Seoul, South Korea > Gyeonggi Province > Goyang, South Korea > Gyeonggi Province > Yangju, South Korea > Gyeonggi Province > Uijeongbu]
+  founded: {from: "1983-04-02", source: "https://ko.wikipedia.org/wiki/북한산", note: "as the fifteenth national park of Korea"}
+  use: {value: national park, from: "1983-04-02", source: "https://ko.wikipedia.org/wiki/북한산"}
+  access: {value: open, source: "https://english.visitseoul.net/nature/BukhansanNationalPark/ENP000369", note: "every day, free: one may set out 4:00-16:00 in December to February and 4:00-17:00 in March to November; page of October 2026. The Uiryeong path must be booked: by a trial of March 2024 to December 2025 every day in September to November and at weekends in the other months, entry 9:00-16:00 (https://mediahub.seoul.go.kr/archives/2012584); the park's own page still has it by booking, by telephone for foreigners, for the disabled and for people of 65 and older. The park may be shut at short notice in bad weather (https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=81546)"}
+  visible: something
+  address: "262 Bogungmun-ro, Seongbuk-gu, Seoul"
+  website: {value: "https://www.knps.or.kr", source: "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=81546"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Bukhansan_National_Park
+  picture: "북한산 백운대.jpg"
+  outline: {osm: relation/17336247}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bukhansan_National_Park"
+  - "https://en.wikipedia.org/wiki/Bukhansan"
+  - "https://ko.wikipedia.org/wiki/북한산"
+  - "https://de.wikipedia.org/wiki/Bukhansan-Nationalpark"
+  - "https://en.wikipedia.org/wiki/Bukhansanseong"
+  - "https://ko.wikipedia.org/wiki/북한산성"
+  - "https://english.visitseoul.net/nature/BukhansanNationalPark/ENP000369"
+  - "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=81546"
+  - "https://www.knps.or.kr/front/portal/visit/visitCourseMain.do?parkId=121500&menuNo=7020092"
+  - "https://www.knps.or.kr/portal/dulegil/bukhansan/course21.do"
+  - "https://mediahub.seoul.go.kr/archives/2012584"
+  - "https://www.korea.kr/news/policyNewsView.do?newsId=148922449"
+unmodelled:
+  - fact: "The Uiryeong path in Bukhansan National Park may be walked only by booking ahead (https://www.knps.or.kr/portal/dulegil/bukhansan/course21.do)"
+    class: part-state
+    missing: "a rule of access for a part of a place"
+  - fact: "By a notice of 16 December 2026 the ground round the peak Bohyeonbong and between Harujae and Kkalttakgogae in Bukhansan National Park is shut (https://www.knps.or.kr/front/portal/visit/visitCourseMain.do?parkId=121500&menuNo=7020092)"
+    class: part-state
+    missing: "the closing of a part of a place, with its dates"
+notes: |
+  Granite peaks and wooded valleys on the northern edge of the city, 77 km² by the park's own page, reached by underground train. The pass Uiryeong parts it into Bukhansan in the south and Dobongsan in the north. Its highest top is Baegundae, 836.5 m, the highest in Seoul; Insubong beside it, 810.5 m, is a wall for climbers. With Mangyeongdae the two make the "three-horned mountain", the old name Samgaksan.
+  In it stands the fortress Bukhansanseong, begun on 3 April 1711 under King Sukjong as a refuge for the court and done in six months: 12.7 km of wall, with a palace of 1712 of which the ground is left. It is Historic Site 162.
+  The Bukhansan Dulle-gil, a level path round its foot, was opened in the city's part in August 2010.
+  The Uiryeong path, 6.8 km, was shut for 41 years after the raid of North Korean soldiers on the president's house in January 1968. Trails are also shut in the seasons of forest fires; in the autumn of 2023, from 15 November to 15 December, a path from Darakwon was among them. The park's list of notices has one of 16 December 2026 on the closing of the ground round Bohyeonbong and between Harujae and Kkalttakgogae; its text was not read.

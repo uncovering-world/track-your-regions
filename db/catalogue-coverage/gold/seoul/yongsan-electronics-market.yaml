@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yongsan-electronics-market
+ids: {wikidata: Q490517}
+statements:
+  name: Yongsan Electronics Market
+  alias: [Yongsan Electronics Mall, 용산전자상가, 龍山電子商街]
+  shape: area
+  location: {lat: 37.533, lon: 126.963}
+  placed_in: South Korea > Seoul
+  founded: {from: "1987-07-01", source: "https://ko.wikipedia.org/wiki/용산전자상가", note: "on the ground of a market for vegetables and fruit, for the electronics dealers of Seun Sangga by Cheonggyecheon"}
+  use: {value: market, from: "1987-07-01", source: "https://ko.wikipedia.org/wiki/용산전자상가"}
+  access: {value: open, source: "https://english.visitseoul.net/shopping/Yongsan-Electronics-Market-EN/ENP009672", note: "Monday to Friday 10:00-19:30, Saturday and Sunday 10:00-20:00; each shop has its own days. Page of November 2026"}
+  visible: something
+  address: "134 Cheongpa-ro, Yongsan-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Yongsan_Electronics_Market
+  picture: "나진전자월드상가 2025.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Yongsan_Electronics_Market"
+  - "https://ko.wikipedia.org/wiki/용산전자상가"
+  - "https://english.visitseoul.net/shopping/Yongsan-Electronics-Market-EN/ENP009672"
+  - "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=467887"
+unmodelled:
+  - fact: "The plot of buildings 12 and 13 of the Najin arcade in Yongsan Electronics Market was to become a building site in October 2026, the first of eight (https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=467887)"
+    class: part-state
+    missing: "the state of a part of a place"
+notes: |
+  Several large arcades of small shops west of Yongsan Station, among them Najin, Sunin, Wonhyo and ET Land, for computers and their parts, lamps, game consoles and telephones. In the 1990s it was the largest market for electronics in the country.
+  Buying on the internet took its trade, and a name for rough sellers did the rest: the city says that at one time more than 60 % of the shops stood empty.
+  It is being rebuilt piece by piece into offices for computing and artificial intelligence, with shops and homes. Of its eleven plots eight are being planned or built, and four had their building permits in October 2026. The first works, on the plot of the Najin buildings 12 and 13, were to start that month. The arcade between the market and the station had been pulled down in May 2014.
+  The city's guide of November 2026 has the market open. A park and a raised walk of 570 m that joins the plots and the station are planned.

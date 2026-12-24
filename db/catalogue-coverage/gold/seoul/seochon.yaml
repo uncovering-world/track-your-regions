@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seochon
+ids: {wikidata: Q13902883}
+statements:
+  name: Seochon
+  alias: [Seochon Hanok Village, West Village, Sejong Village, 서촌, 세종마을, 西村]
+  shape: area
+  location: {value: {lat: 37.58019, lon: 126.96851}, source: "https://english.visitseoul.net/attractions/SeochonHanokVillage/ENPhyd9ee"}
+  placed_in: {value: South Korea > Seoul, source: "https://ko.wikipedia.org/wiki/서촌"}
+  access: {value: open, source: "https://english.visitseoul.net/attractions/SeochonHanokVillage/ENPhyd9ee", note: "streets where people live; the page, of October 2026, names no hours"}
+  visible: something
+  address: "Round 45 Pilun-daero, Jongno-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Seochon
+  picture: "Seochon Dae-o Bookstore.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Seochon"
+  - "https://ko.wikipedia.org/wiki/서촌"
+  - "https://english.visitseoul.net/attractions/SeochonHanokVillage/ENPhyd9ee"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=222532"
+unmodelled:
+  - fact: "King Sejong was born in Seochon (https://en.wikipedia.org/wiki/Seochon)"
+    class: person-tie
+    missing: "where a person was born"
+  - fact: "The poets Yi Sang and Yun Dong-ju lived in Seochon (https://en.wikipedia.org/wiki/Seochon)"
+    class: person-tie
+    missing: "where a person lived"
+notes: |
+  The west village, between the west wall of Gyeongbokgung and Inwangsan: lanes of low houses, over 600 hanok among them, with bakeries, bookshops, small galleries and Tongin Market, which goes back to 1941. Dae-o, an old bookshop, is in the picture.
+  In Joseon times princes, high officials and, later, clerks of the palace lived here, and in the last century writers and painters: the houses of Yi Sang and of the painter Yi Sang-beom are kept.
+  Rules made for the safety of the president next door held the quarter back from 1963. In 2010 it was listed as an area of hanok, and visitors came.
+  The old records mostly call it Jangui-dong or Jang-dong. The name Seochon was taken up again in 2007; the district named it Sejong Village in 2013, which few use, by the Korean article. The file is of the quarter, which has fifteen legal wards.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: leeum
+ids: {wikidata: Q487498}
+statements:
+  name: Leeum Museum of Art
+  alias: [Leeum, "Leeum, Samsung Museum of Art", 리움미술관]
+  shape: point
+  location: {lat: 37.53797, lon: 126.99949}
+  placed_in: South Korea > Seoul
+  founded: {from: "2004-10-19", source: "https://ko.wikipedia.org/wiki/리움미술관", note: "the day it opened"}
+  stood: {from: "2004", source: "https://ko.wikipedia.org/wiki/리움미술관", note: "the page gives the opening of 19 October 2004 and no year of building"}
+  maker:
+    - {value: Mario Botta, role: architect, source: "https://en.wikipedia.org/wiki/Leeum_Museum_of_Art", note: "of Museum 1, for the old art of Korea"}
+    - {value: Jean Nouvel, role: architect, source: "https://en.wikipedia.org/wiki/Leeum_Museum_of_Art", note: "of Museum 2, for modern art, with Koolhaas by that page"}
+    - {value: Rem Koolhaas, role: architect, source: "https://en.wikipedia.org/wiki/Leeum_Museum_of_Art"}
+  use: {value: art museum, from: "2004-10-19", source: "https://ko.wikipedia.org/wiki/리움미술관"}
+  access: {value: open, source: "https://www.leeumhoam.org/leeum/info/visit", note: "as of December 2026: Tuesday to Sunday 10:00-18:00, tickets until 17:30. The rooms of old Korean art and the Gabriel Orozco Garden are free; the show of the season, now Koo Jeong A: Ousmos, has a price, half of it on the last Wednesday of the month. The city's page of September 2026 has a combined ticket at 25,000 won (https://english.visitseoul.net/attractions/Leeum-Samsung-Museum-of-Art/ENP001232). Booking opens 14 days ahead, four tickets a person; tickets are sold at the door too, with a wait when it is full"}
+  season_rule: {value: "Closed on Mondays, on 1 January, on the day of the Lunar New Year and at Chuseok", source: "https://www.leeumhoam.org/leeum/info/visit"}
+  visible: something
+  address: "60-16 Itaewon-ro 55-gil, Yongsan-gu, Seoul"
+  website: https://www.leeumhoam.org/leeum
+  wikipedia_url: https://en.wikipedia.org/wiki/Leeum_Museum_of_Art
+  picture: "Leeum, Samsung Museum of Art.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Leeum_Museum_of_Art"
+  - "https://ko.wikipedia.org/wiki/리움미술관"
+  - "https://www.leeumhoam.org/leeum/info/visit"
+  - "https://english.visitseoul.net/attractions/Leeum-Samsung-Museum-of-Art/ENP001232"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=104050"
+unmodelled: []
+notes: |
+  The museum of the Samsung Foundation of Culture, in three houses by three architects joined into one, on the slope of Hannam-dong. It began with what Lee Byung-chul, founder of Samsung, had collected; the name joins Lee and the end of the word museum.
+  Museum 1 shows the old art of Korea: calligraphy, paintings, ceramics and metal work. Museum 2 shows modern art from Korea and abroad; the English article names Rothko, Warhol, Judd, Klein and Hirst. Below it, behind glass, lies a sunken garden with a wall of stones in steel cages, broken from the rock dug out for the house.
+  The museum opened anew in 2021. In December 2026 it is open, with a show of Koo Jeong A.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: itaewon
+ids: {wikidata: Q495646}
+statements:
+  name: Itaewon
+  alias: [Itaewon-dong, 이태원, 梨泰院]
+  shape: area
+  location: {lat: 37.54, lon: 126.99194}
+  placed_in: South Korea > Seoul
+  access: {value: open, source: "https://english.visitseoul.net/shopping/Itaewon/ENP002077", note: "streets, at any hour; page of November 2026"}
+  visible: something
+  address: "Round Itaewon-ro, Yongsan-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Itaewon
+  picture: "20231103 - Itaewon - 3.jpg"
+  outline: {osm: relation/3884161}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Itaewon"
+  - "https://ko.wikipedia.org/wiki/이태원"
+  - "https://english.visitseoul.net/shopping/Itaewon/ENP002077"
+  - "https://ko.wikipedia.org/wiki/이태원_참사"
+  - "https://www.koreatimes.co.kr/southkorea/20251101/seouls-halloween-stirs-itaewon-tragedy-memories-as-police-tighten-safety-controls"
+  - "https://www.koreatimes.co.kr/southkorea/globalcommunity/20261027/4-years-on-itaewon-businesses-face-halloween-with-mixed-expectations"
+unmodelled: []
+notes: |
+  The quarter where foreigners in Seoul have lived, eaten and gone out since the American garrison of Yongsan was set up beside it in 1945: food from all over the world, bars and clubs, tailors, clothes in large sizes, and a street of some 100 shops of old furniture. The Seoul Central Mosque of 1976 is counted to it, though it lies in the next ward, Hannam-dong. The name is that of an inn for travellers of the Joseon time.
+  On the evening of 29 October 2022, before Halloween, 159 people were killed in a crush in a sloping alley beside the Hamilton Hotel, 45 m long and 3.2 m wide at its narrowest.
+  A memorial stands in that alley, the Path of Memory and Safety, made in October 2023: three boards, a line set in the ground and a marker stone. At Halloween of 2025 people laid flowers there.
+  Since the American command moved to Pyeongtaek fewer of its soldiers come and more young Koreans, by the Korean article on the crush. By a newspaper of October 2026 many old restaurants closed or left in the years of the pandemic and after the crush, and new clubs and restaurants with a younger crowd have come. Every October the Itaewon Global Village Festival is held in its streets, by the city's page.
+  The file is of the legal ward Itaewon-dong; the shops and bars that visitors mean lie in it along Itaewon-ro.

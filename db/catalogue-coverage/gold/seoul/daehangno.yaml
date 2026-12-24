@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: daehangno
+ids: {wikidata: Q483351}
+statements:
+  name: Daehangno
+  alias: [Daehak-ro, 대학로, 大學路]
+  shape: area
+  location: {lat: 37.57694, lon: 127.00194}
+  placed_in: South Korea > Seoul
+  access: {value: open, source: "https://english.visitseoul.net/area/Daehak-ro/ENP002107", note: "streets, at any hour; the theatres have their own times and tickets. Page of October 2026"}
+  visible: something
+  address: "Round 104 Daehak-ro, Jongno-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Daehangno
+  picture: "Daehangno.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Daehangno"
+  - "https://ko.wikipedia.org/wiki/대학로_(서울)"
+  - "https://english.visitseoul.net/area/Daehak-ro/ENP002107"
+  - "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=110644"
+unmodelled: []
+notes: |
+  Seoul's quarter of theatres, large and small, with plays every day, round Marronnier Park at Hyehwa station. The name means university road and is that of the street too, from Jongno 5-ga to Hyehwa Rotary, 1.1 km by the national tourist office and 1.6 km by the Korean article; it was given on 26 November 1966.
+  Seoul National University had its college of arts and sciences beside the road until it moved away from January 1975; the park was made on its ground. On 4 May 1985 the government began a street of culture and arts here, theatres came from all over the city, and in 2004 it became Seoul's second cultural district after Insadong.
+  The Wikidata item is of the road; the file is of the quarter.

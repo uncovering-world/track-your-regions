@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hooker-hill
+statements:
+  name: Hooker Hill
+  shape: line
+  placed_in: {value: "South Korea > Seoul", source: "https://www.koreatimes.co.kr/www/opinion/2024/06/137_221077.html"}
+  within: {value: itaewon, source: "https://www.koreatimes.co.kr/www/opinion/2024/06/137_221077.html"}
+  access: {value: open, source: "https://www.koreatimes.co.kr/www/opinion/2024/06/137_221077.html", note: "a lane open to all, in December 2016. The American forces had put it off limits to their soldiers"}
+  visible: something
+  picture: "Korea-Itaewon-A foreigner on a motorcycle on a hill-01.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.koreatimes.co.kr/www/opinion/2024/06/137_221077.html"
+  - "https://www.koreatimes.co.kr/amp/southkorea/globalcommunity/20250301/morning-calm-tales-itaewons-evolving-soul-from-military-camptown-to-urban-rhythms"
+  - "https://en.wikipedia.org/wiki/Itaewon"
+  - "https://en.wikipedia.org/wiki/Homo_Hill"
+unmodelled: []
+notes: |
+  A short, steep lane of Itaewon that foreigners gave this name for its hostess bars, small rooms with dark windows and blind doors where women sold sex. They came with the American garrison: brothels opened in Itaewon after soldiers were given leave there from 1957, and women and minors were forced to work in such places into the 1980s, by the English article on Itaewon. Prostitution is against the law in Korea.
+  A visitor of December 1990 remembers neon and bars named Rocky Top, Grand Ole Opry and Dallas. At Christmas 2016 a writer found the bars there and almost no guests.
+  A shop front photographed empty in 2018 was in the same state in 2025. No page read tells what is open on it in 2026.

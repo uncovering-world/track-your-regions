@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cheonggyecheon
+ids: {wikidata: Q495437}
+statements:
+  name: Cheonggyecheon
+  alias: [Cheonggyecheon Stream, Cheonggye Stream, Gaecheon, 청계천, 淸溪川]
+  shape: line
+  location: {lat: 37.56902, lon: 126.97771}
+  length_km: {value: 5.84, source: "https://ko.wikipedia.org/wiki/청계천", note: "the open stretch with its paths, from the front of the Dong-A Ilbo building at Gwanghwamun to the Sindap railway bridge; the whole stream is 10.92 km"}
+  placed_in: South Korea > Seoul
+  stood: {from: "2005-10-01", source: "https://ko.wikipedia.org/wiki/청계고가도로", note: "the walk along the stream, whose works ended that day; the article on the stream has 30 September. The stream itself is a natural one"}
+  construction:
+    - {from: "1412", until: "1412", source: "https://ko.wikipedia.org/wiki/청계천", note: "banks and bed, under King Taejong, by an office set up at the end of 1411; the page gives the days of the works by the old calendar"}
+    - {from: "1773", until: "1773", source: "https://ko.wikipedia.org/wiki/청계천", note: "stone banks, under King Yeongjo, who had had the bed dug out in 1760"}
+    - {from: "1958-05", until: "1977", source: "https://ko.wikipedia.org/wiki/청계천", note: "the stream covered with concrete, in three stretches from Gwanggyo eastwards: to December 1961, 1965-1967 and 1970-1977"}
+    - {from: "1967-08-15", until: "1976-08-15", source: "https://ko.wikipedia.org/wiki/청계고가도로", note: "the elevated motorway over the covered stream, 16 m wide and 5.8 km long; the first stretch opened on 22 March 1969. It was closed on 30 June 2003 and pulled down"}
+    - {from: "2003-07-01", until: "2005-10-01", source: "https://ko.wikipedia.org/wiki/청계고가도로", note: "the motorway and the cover taken away and the stream opened, for 386.7 billion won by the article on the stream"}
+    - {until: "2025", source: "https://english.visitseoul.net/nature/CheonggyecheonStream/ENP000034", note: "You Were There_Cheonggyecheon 2025, a rock in the shape of a toad covered with gold leaf, set up at the start of the walk for the twentieth year"}
+  maker:
+    - {value: Claes Oldenburg, role: artist, source: "https://ko.wikipedia.org/wiki/청계천", note: "of Spring, the shell on Cheonggye Plaza where the walk begins"}
+    - {value: Yeesookyung, role: artist, source: "https://english.visitseoul.net/nature/CheonggyecheonStream/ENP000034", note: "of the gilded rock of 2025"}
+  use: {value: public park, from: "2005-10-01", source: "https://ko.wikipedia.org/wiki/청계고가도로", note: "a stream with paths on both banks"}
+  access: {value: open, source: "https://english.visitseoul.net/nature/CheonggyecheonStream/ENP000034", note: "free, every day of the year; with lifts and ways for wheelchairs. Page of November 2026. Until 31 January 2027 the lantern festival fills the stretch from Cheonggye Plaza to Samilgyo from 18:00 to 23:00"}
+  visible: something
+  address: "From Cheonggye Plaza, 37 Mugyo-ro, Jongno-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Cheonggyecheon
+  picture: "Cheonggyecheon evening 2.jpg"
+  line: [{osm: way/368276771}, {osm: way/769631455}]
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Cheonggyecheon"
+  - "https://ko.wikipedia.org/wiki/청계천"
+  - "https://ko.wikipedia.org/wiki/청계고가도로"
+  - "https://english.visitseoul.net/nature/CheonggyecheonStream/ENP000034"
+  - "https://mediahub.seoul.go.kr/archives/2020382"
+unmodelled: []
+notes: |
+  A stream through the middle of the city, with paths on both sides and 22 bridges on the way east from Cheonggye Plaza. The water is pumped: 40,000 m³ a day.
+  The old capital drained into it. After the Korean War refugees lived in huts along it, and it was covered and a motorway set on top. Mayor Lee Myung-bak had both removed; three of its piers were left standing in the stream.
+  Of the old bridges Gwangtonggyo, set in stone in 1410, lay under the road and was put together again, a little off its place, with the old stones that were left; Supyogyo of 1420 stands in Jangchungdan Park, where it went in 1959.
+  On the wall by Jangtonggyo a picture in tiles shows King Jeongjo's journey to Hwaseong in 1795. Beodeul Bridge also bears the name of Jeon Tae-il, who set fire to himself near by for the rights of workers.
+  Not all praise it: it is dear to run, and in a newspaper's poll of 2011 it came third among the worst buildings, as made in haste and without an architect.

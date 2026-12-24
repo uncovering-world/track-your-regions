@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seoul-lantern-festival
+ids: {wikidata: Q12859650}
+statements:
+  name: Seoul Lantern Festival
+  alias: [Seoul Bitchorong Festival, 서울빛초롱축제]
+  shape: none
+  placed_in: {value: South Korea > Seoul, source: "https://ko.wikipedia.org/wiki/서울빛초롱축제"}
+  held_at:
+    - {value: cheonggyecheon, source: "https://mediahub.seoul.go.kr/archives/2020382", note: "from Cheonggye Plaza to Samilgyo, some 1.2 km"}
+  season: {value: "held:12/01", source: "https://mediahub.seoul.go.kr/archives/2020382", note: "in the winter since 2022, before that in November (https://en.wikipedia.org/wiki/Seoul_Lantern_Festival)"}
+  occurrence: {from: "2026-12-11", until: "2027-01-31", source: "https://mediahub.seoul.go.kr/archives/2020382", note: "the 18th, 52 days, daily 18:00-23:00; its theme is Romance of Seoul: Symphony of Light"}
+  access: {value: open, source: "https://mediahub.seoul.go.kr/archives/2020382", note: "free (https://mediahub.seoul.go.kr/archives/2020342). From Monday to Thursday by any of 11 ways down to the stream, from Friday to Sunday and on holidays by four of them and in one direction. There is a ramp at Mojeongyo and a lift between Samilgyo and Supyogyo"}
+  website: "https://stolantern.com"
+  wikipedia_url: https://en.wikipedia.org/wiki/Seoul_Lantern_Festival
+  picture: "2025 서울빛초롱축제 1구역(움직이는 빛).jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Seoul_Lantern_Festival"
+  - "https://ko.wikipedia.org/wiki/서울빛초롱축제"
+  - "https://mediahub.seoul.go.kr/archives/2020382"
+  - "https://mediahub.seoul.go.kr/archives/2020342"
+  - "https://stolantern.com"
+unmodelled:
+  - fact: "The Seoul Lantern Festival was first held in 2009 (https://en.wikipedia.org/wiki/Seoul_Lantern_Festival)"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Large figures of paper and light, set in the water of Cheonggyecheon and along its banks after dark: this winter the court and the streets of old Seoul, a tunnel of light of 100 m, trees full of Pokémon.
+  The festival uses two names. Its own site says Seoul Lantern Festival in English; in Korean it has been the Bitchorong festival, of light and lanterns, since 2014.
+  It used to run for some two weeks in November; since 2022 it has been a feast of the winter, and it was held on Gwanghwamun Square too. The one before ended on 18 January 2026, two weeks later than planned.
+  The town of Jinju, whose own lantern festival began in 2000, has called it a copy. Last winter weekend evenings from 19:00 to 21:00 were the fullest, by the city's magazine.
