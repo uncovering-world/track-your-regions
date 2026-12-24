@@ -130,7 +130,7 @@ export function rowColumnsSql(
       ${readerPositionSql('e')},
         -- As of a past date, where it stood then if it has moved since (#2893); NULL today.
         ${days === TODAY ? 'NULL::jsonb' : stoodAtOnDaysSql('e', days)} AS stood_at,
-        ${dangerSelectSql('e')},
+        ${dangerSelectSql('e', days)},
         -- The places a reader finds it at: its own pin and its offered
         -- leaves' (ADR-0232 decision 3). With no curator relaxation, unlike
         -- the place's own read (ADR-0025): this number answers what the

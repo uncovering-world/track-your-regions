@@ -3,11 +3,11 @@
  *
  * It is held on the site's World Heritage membership, in the tables of
  * `db/init/10-world-heritage.sql`, never on the place. A reader is shown it
- * while that membership is offered and listed: a site a curator confirms UNESCO
- * delisted (`former`, which the schema derives from its listings) shows neither
- * a danger badge nor an inscription year, since Liverpool was on the danger
- * list when it was delisted in 2021 and a badge then would claim a stay that
- * ended. A membership a run merely did not see (`missing_since`, not yet
+ * while that membership is offered and listed, today or on the days of a past
+ * read: a site a curator confirms UNESCO delisted (`former`, which the schema
+ * derives from its listings) shows neither a danger badge nor an inscription
+ * year today, since Liverpool was on the danger list when it was delisted in
+ * 2021 and a badge now would claim a stay that ended. A membership a run merely did not see (`missing_since`, not yet
  * judged) keeps both, since a source outage must not change what a reader sees
  * (`readerPredicates.ts`). Placement reads the inscribed area whatever the
  * membership's state: how far a site reaches is a fact about the ground.
@@ -19,32 +19,48 @@
  */
 
 import { componentRecordSql, MEMBERSHIPS, membershipOfferedSql } from './membership.js';
-import { TODAY, listedSql } from './readDays.js';
+import { TODAY, listedSql, type ReadDays } from './readDays.js';
 
 /** World Heritage Sites, the kind whose membership holds a site's inscription. */
 export const WORLD_HERITAGE_KIND_ID = 1;
 /** UNESCO, the source whose record of a site holds what the List says of it. */
 export const UNESCO_SOURCE_ID = 1;
 
-/** The place's World Heritage membership a reader is shown, as `wh`, for a subquery's FROM and WHERE. */
-const shownRecord = (experience: string): { from: string; where: string } => ({
+/** The place's World Heritage membership a reader is shown on the days, as `wh`, for a subquery's FROM and WHERE. */
+const shownRecord = (experience: string, days: ReadDays): { from: string; where: string } => ({
   from: `${MEMBERSHIPS} wh`,
   where: `wh.experience_id = ${experience}.id AND wh.kind_id = ${WORLD_HERITAGE_KIND_ID}
-              AND ${membershipOfferedSql('wh')} AND ${listedSql('wh', TODAY)}`,
+              AND ${membershipOfferedSql('wh')} AND ${listedSql('wh', days)}`,
 });
 
-/** Whether the site stands on the List of World Heritage in Danger today, as a `boolean`: a stay is open. */
-export function inDangerSql(experience = 'e'): string {
-  const { from, where } = shownRecord(experience);
-  return `EXISTS (SELECT 1 FROM ${from} JOIN record_danger_periods d ON d.record_id = wh.id
-                   WHERE ${where} AND NOT d.ended)`;
+/**
+ * The stays on the Danger List a read of the days shows, as `d`: today the open
+ * one, and as of a past span one that meets it by its outer days, as a ruin's
+ * mark is read (`conditionMarksSql`). The Old City of Dubrovnik was on the list
+ * from 1991 to 1998: badged as of 1995 and not today, while Aleppo, on it since
+ * 2013, is not as of 1995. An end whose day is not known keeps the stay on
+ * every later past list, since `period_meets()` reads it as reaching for ever.
+ */
+const dangerStays = (experience: string, days: ReadDays): string => {
+  const { from, where } = shownRecord(experience, days);
+  const onDays = days === TODAY ? 'NOT d.ended' : `period_meets(d.from_first, d.ended, d.until_last, ${days.first}, ${days.last})`;
+  return `FROM ${from} JOIN record_danger_periods d ON d.record_id = wh.id
+            WHERE ${where} AND ${onDays}`;
+};
+
+/** Whether the site is on the List of World Heritage in Danger on the days, as a `boolean`. */
+export function inDangerSql(experience: string, days: ReadDays): string {
+  return `EXISTS (SELECT 1 ${dangerStays(experience, days)})`;
 }
 
-/** The year the open stay began, as an `integer`, or NULL where no stay is open or its year is not known. */
-export function dangerSinceSql(experience = 'e'): string {
-  const { from, where } = shownRecord(experience);
-  return `(SELECT d.from_year FROM ${from} JOIN record_danger_periods d ON d.record_id = wh.id
-            WHERE ${where} AND NOT d.ended)`;
+/**
+ * The year the stay of `inDangerSql` began, as an `integer`, or NULL where there
+ * is none or its year is not known. A past year may meet two stays: the one begun
+ * last is said.
+ */
+export function dangerSinceSql(experience: string, days: ReadDays): string {
+  return `(SELECT d.from_year ${dangerStays(experience, days)}
+            ORDER BY d.from_first DESC NULLS LAST LIMIT 1)`;
 }
 
 /**
@@ -53,7 +69,7 @@ export function dangerSinceSql(experience = 'e'): string {
  * Heritage membership or the list gives no year.
  */
 export function inscribedYearSql(experience = 'e'): string {
-  const { from, where } = shownRecord(experience);
+  const { from, where } = shownRecord(experience, TODAY);
   return `(SELECT l.from_year::text FROM ${from} JOIN record_listings l ON l.record_id = wh.id
             WHERE ${where} AND NOT l.ended)`;
 }

@@ -8,11 +8,12 @@
  */
 
 import { describe, it, expect } from 'vitest';
+import { TODAY } from '../../db/readDays.js';
 import { dangerSelectSql, withDangerFields } from './experienceDanger.js';
 
 describe('dangerSelectSql', () => {
   it('reads the open stay of the World Heritage membership a reader is shown', () => {
-    const sql = dangerSelectSql();
+    const sql = dangerSelectSql('e', TODAY);
 
     expect(sql).toContain('wh.experience_id = e.id AND wh.kind_id = 1');
     expect(sql).toContain("wh.admission <> 'refused'");
@@ -26,7 +27,7 @@ describe('dangerSelectSql', () => {
   });
 
   it('takes an alias like the select fragments beside it', () => {
-    expect(dangerSelectSql('exp')).toContain('wh.experience_id = exp.id');
+    expect(dangerSelectSql('exp', TODAY)).toContain('wh.experience_id = exp.id');
   });
 });
 
