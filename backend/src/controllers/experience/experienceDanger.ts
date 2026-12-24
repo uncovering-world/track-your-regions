@@ -1,20 +1,21 @@
 /**
  * What a list read says about a site being in danger: whether a stay on the
- * List of World Heritage in Danger is open, and since what year
- * (`db/inscription.ts`, #2648). The badge needs both. One place, because more
+ * List of World Heritage in Danger covers the days the list is read on, and
+ * since what year (`db/inscription.ts`, #2648, #3352). The badge needs both. One place, because more
  * than one select list asks it: the by-region list and its `includeChildren`
  * twin, and the review queue's object context.
  */
 
 import { dangerSinceSql, inDangerSql } from '../../db/inscription.js';
+import type { ReadDays } from '../../db/readDays.js';
 
 /**
  * The columns the fields below are read from, for a select list: NULL and
- * false where the place holds no World Heritage membership a reader is shown,
- * so a site judged former (delisted) or refused draws no badge.
+ * false where the place holds no World Heritage membership a reader is shown
+ * on the days, so a refused site, or one not listed on them, draws no badge.
  */
-export function dangerSelectSql(alias = 'e'): string {
-  return `${inDangerSql(alias)} AS in_danger, ${dangerSinceSql(alias)} AS danger_since`;
+export function dangerSelectSql(alias: string, days: ReadDays): string {
+  return `${inDangerSql(alias, days)} AS in_danger, ${dangerSinceSql(alias, days)} AS danger_since`;
 }
 
 /** A row as `pg` hands it back, carrying whatever else the select list asked for. */

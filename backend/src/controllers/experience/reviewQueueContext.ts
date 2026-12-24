@@ -15,6 +15,7 @@ import {
 } from '../../db/membership.js';
 import { dangerSelectSql } from './experienceDanger.js';
 import { partOfFactsSql } from '../../db/placeWholes.js';
+import { TODAY } from '../../db/readDays.js';
 import { viewStandsSql } from '../../db/sourceViews.js';
 import { claimedSql } from '../../db/claims.js';
 import { madeJsonSql } from '../../db/workColumns.js';
@@ -73,7 +74,7 @@ export function objectContextSelectSql(alias = 'e'): string {
           -- "since 2003" exactly as the badge does. A card proposing a stay on
           -- Bamiyan is about a site listed since 2003; without the year it
           -- reads as this year's news (#570).
-          ${dangerSelectSql(alias)},
+          ${dangerSelectSql(alias, TODAY)},
           -- With the picture rather than after it: a curator's screen is where the
           -- catalogue is being worked on rather than published, and a licence
           -- naming its photographer does not stop asking because the audience is

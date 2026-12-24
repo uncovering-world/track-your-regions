@@ -3,6 +3,7 @@ import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
 import { PLACE_SECULAR } from '@tyr/shared/lifetime';
 import { inTransaction, pool } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
+import { writeDangerStays } from '../../db/heritageWriter.js';
 import { writeListings, type StoredListing } from '../../db/listingWriter.js';
 import { writeConditions, writePlacePeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
 import { placeStandsSql, type PastDays } from '../../db/readDays.js';
@@ -340,6 +341,53 @@ describe("a place's marks on a list as of a past year (#3254, ADR-0274 decision 
     const today = await rowOf();
     expect(today).toBeDefined();
     expect(today?.secular).toBeUndefined();
+  });
+
+  /** What the danger badge of a site on the fixture's list is drawn from, as of `year` or today, after its stays are written. */
+  async function badgesOf(id: number, stays: Array<{ from: SourcedDate; until: SourcedDate | null }>) {
+    const heritage = await sourceOf('UNESCO World Heritage Sites');
+    const record = (await pool.query<{ id: number }>(
+      'SELECT id FROM source_records WHERE experience_id = $1 AND kind_id = $2', [id, heritage.kindId])).rows[0].id;
+    await inTransaction(async (client) => {
+      const locked = await lockExperience(client, id);
+      await writeDangerStays(client, locked!.lock, record, stays.map(({ from, until }) =>
+        ({ from, ended: until !== null, until, sourceId: heritage.id, decidedBy: null })));
+    });
+    return async (year?: number) => {
+      const { list } = await readRegionList({
+        regionId: region.id, includeChildren: false, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year,
+      });
+      const row = [...list.experiences, ...list.noLonger].find(one => one.id === id);
+      expect(row).toBeDefined();
+      return { in_danger: row!.in_danger, danger_since: row!.danger_since };
+    };
+  }
+  const NO_BADGE = { in_danger: false, danger_since: null };
+
+  it('badges a site in danger from 2013, as Aleppo is, today and as of 2013, and not as of 1995', async () => {
+    const badge = await badgesOf(MACHU_PICCHU, [{ from: on(2013), until: null }]);
+    expect(await badge()).toEqual({ in_danger: true, danger_since: 2013 });
+    expect(await badge(2013)).toEqual({ in_danger: true, danger_since: 2013 });
+    expect(await badge(1995)).toEqual(NO_BADGE);
+  });
+
+  it('badges a site in danger from 1991 to 1998, as Dubrovnik was, as of 1995, and not as of 2005 or today', async () => {
+    const badge = await badgesOf(MACHU_PICCHU, [{ from: on(1991), until: on(1998) }]);
+    expect(await badge(1995)).toEqual({ in_danger: true, danger_since: 1991 });
+    expect(await badge(2005)).toEqual(NO_BADGE);
+    expect(await badge()).toEqual(NO_BADGE);
+  });
+
+  it('dates the badge by the stay begun last, where a year meets two', async () => {
+    const badge = await badgesOf(MACHU_PICCHU, [{ from: on(1992), until: on(2004) }, { from: on(2004), until: on(2011) }]);
+    expect(await badge(2004)).toEqual({ in_danger: true, danger_since: 2004 });
+    expect(await badge(2000)).toEqual({ in_danger: true, danger_since: 1992 });
+  });
+
+  it('badges Liverpool, in danger from 2012 until its delisting in 2021, as of 2015, and not once it had left the list', async () => {
+    const badge = await badgesOf(LIVERPOOL, [{ from: on(2012), until: on(2021) }]);
+    expect(await badge(2015)).toEqual({ in_danger: true, danger_since: 2012 });
+    expect(await badge(2022)).toEqual(NO_BADGE);
   });
 });
 

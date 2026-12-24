@@ -6,6 +6,7 @@ import { heritageOf, writeDangerStays, writeInscription, type StoredStay } from 
 import { writeListings, type StoredListing } from './listingWriter.js';
 import type { SourcedDate } from './placePeriodsWriter.js';
 import { dangerSinceSql, inDangerSql, inscribedYearSql } from './inscription.js';
+import { TODAY } from './readDays.js';
 
 /**
  * What the List says of a World Heritage Site, held on its World Heritage
@@ -211,7 +212,7 @@ describe('the area, which a pairing reads', () => {
 
 describe('what a reader is shown of a site today', () => {
   const shown = async () => (await pool.query<{ in_danger: boolean; since: number | null; inscribed: string | null }>(
-    `SELECT ${inDangerSql()} AS in_danger, ${dangerSinceSql()} AS since, ${inscribedYearSql()} AS inscribed
+    `SELECT ${inDangerSql('e', TODAY)} AS in_danger, ${dangerSinceSql('e', TODAY)} AS since, ${inscribedYearSql()} AS inscribed
        FROM experiences e WHERE e.id = $1`, [LIVERPOOL],
   )).rows[0];
 
