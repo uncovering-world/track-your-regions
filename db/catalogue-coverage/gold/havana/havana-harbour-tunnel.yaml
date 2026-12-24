@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: havana-harbour-tunnel
+ids: {wikidata: Q6154706}
+statements:
+  name: Túnel de La Habana
+  alias: [Havana Tunnel, Túnel de la bahía de La Habana]
+  shape: point
+  location: {lat: 23.14757, lon: -82.35604}
+  length_km: {value: 0.733, source: "https://es.wikipedia.org/wiki/Túnel_de_La_Habana"}
+  placed_in: Cuba > Havana
+  construction: {from: "1955-06", until: "1958-05-31", source: "https://www.ecured.cu/Túnel_de_La_Habana", note: "the contract was signed on 6 June 1955 and the work began at once; the Spanish article has the dredging from April 1956 and the building in 1957 and 1958; the day of the inauguration is by https://es.wikipedia.org/wiki/Túnel_de_La_Habana"}
+  maker:
+    - {value: Société des Grands Travaux de Marseille, role: builder, source: "https://es.wikipedia.org/wiki/Túnel_de_La_Habana"}
+    - {value: José Menéndez Menéndez, role: designer, source: "https://es.wikipedia.org/wiki/Túnel_de_La_Habana", note: "the engineer who directed the project"}
+  stood: {from: "1958-05-31", source: "https://es.wikipedia.org/wiki/Túnel_de_La_Habana"}
+  access: {value: open, source: "https://www.directoriocubano.info/?p=151044", note: "for vehicles; one direction at a time was shut for cleaning on 14 and 15 September 2026, from 9:00 to 17:00"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Túnel_de_La_Habana"
+  picture: {value: "Túnel de La Habana 2025.jpg", note: "in August 2025"}
+kinds:
+  bridges-and-engineering: {type: tunnel}
+sources:
+  - "https://es.wikipedia.org/wiki/Túnel_de_La_Habana"
+  - "https://www.ecured.cu/Túnel_de_La_Habana"
+  - "https://www.directoriocubano.info/?p=151044"
+unmodelled: []
+notes: |
+  The road tunnel under the entrance of the harbour, between the old city and the forts, the eastern beaches and the road to
+  Varadero. It spared drivers a way of more than 20 kilometres round the bay.
+  Five boxes of concrete, four of them 107.5 metres long, were cast in a dry dock, floated out, sunk into a trench in the sea bed and joined, 12 to 14 metres
+  down. It has four lanes. Batista came to the opening.
+  A new city for 200,000 people was to rise on the other side; the revolution came first.
+  Cubans count it among the seven wonders of their civil engineering.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {}
+statements:
+  name: Casa de la Música Habana
+  alias: [Casa de la Música de Galiano]
+  shape: point
+  location: {value: {lat: 23.1382, lon: -82.36332}, source: "https://www.openstreetmap.org/node/1020616270", note: "the house on the map"}
+  placed_in: {value: Cuba > Havana, source: "https://oncubanews.com/cartelera/oferta-musical/finde-en-la-casa-de-la-musica-de-galiano/"}
+  within: {value: centro-habana, source: "https://oncubanews.com/cartelera/oferta-musical/finde-en-la-casa-de-la-musica-de-galiano/"}
+  stood: true
+  use: {value: music hall, source: "https://www.lajiribilla.cu/casa-de-la-musica-de-galiano-un-espacio-para-disfrutar-el-arte/"}
+  closure:
+    - {from: "2016~", until: "", source: "https://www.lajiribilla.cu/casa-de-la-musica-de-galiano-un-espacio-para-disfrutar-el-arte/", note: "the great hall, for a refit told of in 2019 as three years long and to be done that year; the piano bar went on. No page read gives the day it opened again"}
+    - {from: "2024-05-02", until: "", source: "https://www.cibercuba.com/noticias/2024-05-03-u1-e43231-s27061-nid281382-incidente-registro-electrico-obliga-suspender", note: "the shows put off until further notice after smoke from an electrical box"}
+  access: {value: open, source: "https://oncubanews.com/cartelera/ruta-de-finde-trova-timba-jazz-y-mas/", note: "OnCuba announced Maykel Blanco y Salsa Mayor for 24 and 25 April 2026 at 23:00, at 3,000 pesos"}
+  visible: something
+  address: "Galiano 255, entre Concordia y Neptuno"
+  picture: {rule: "The Casa de la Música in the Calle Galiano, the house or its stage", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://www.openstreetmap.org/node/1020616270"
+  - "https://www.lajiribilla.cu/casa-de-la-musica-de-galiano-un-espacio-para-disfrutar-el-arte/"
+  - "https://oncubanews.com/cartelera/oferta-musical/finde-en-la-casa-de-la-musica-de-galiano/"
+  - "https://oncubanews.com/cartelera/ruta-de-finde-trova-timba-jazz-y-mas/"
+  - "https://www.cibercuba.com/noticias/2024-05-03-u1-e43231-s27061-nid281382-incidente-registro-electrico-obliga-suspender"
+unmodelled: []
+notes: |
+  The second Casa de la Música in Havana, in the middle of town, also of the state's record company Egrem: a great hall for dance bands, a
+  piano bar called Habaneciendo and a café, Álbum Café Mi Habana.
+  On 3 May 2024 CiberCuba wrote that an electrical fault had stopped the shows; no page read says when they began again, but
+  in April 2026 bands played here. No page read dates the house.
+  The first house, in Miramar, is casa-de-la-musica. No Wikidata item.

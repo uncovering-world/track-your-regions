@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: gitana-tropical
+ids: {}
+statements:
+  name: Gitana tropical
+  alias: [Tropical Gypsy]
+  made: {from: "1929", until: "1929", source: "https://www.ecured.cu/Gitana_tropical", note: "in Paris"}
+  maker: {value: Víctor Manuel, role: artist, source: "https://www.ecured.cu/Gitana_tropical", note: "Víctor Manuel García, born in Havana in 1897"}
+  held_at: {value: museo-nacional-de-bellas-artes, source: "https://www.ecured.cu/Gitana_tropical", note: "EcuRed's page on the museum has it among the Cuban art"}
+  iconic: true
+  work_type: painting
+  picture: {rule: "The painting of a brown-skinned woman with large slanting eyes, a tree trunk at the left", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  notable-works: {}
+sources:
+  - "https://www.ecured.cu/Gitana_tropical"
+  - "https://www.ecured.cu/Museo_Nacional_de_Bellas_Artes"
+unmodelled: []
+notes: |
+  A small portrait of a woman, in oil on wood, 46.5 by 38 centimetres, painted on the artist's second stay in Paris.
+  EcuRed calls it the high point of his work and the first classic of modern painting in Cuba, a kind of American Gioconda.
+  The painter said of her: "She is a mestiza, a mulata, but I gave her the slanting eyes of an Indian woman of Peru, of
+  Mexico".
+  No Wikidata item.

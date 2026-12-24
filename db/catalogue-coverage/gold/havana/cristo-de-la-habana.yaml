@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cristo-de-la-habana
+ids: {wikidata: Q869807}
+statements:
+  name: Cristo de La Habana
+  alias: [Christ of Havana]
+  shape: point
+  location: {lat: 23.14389, lon: -82.345}
+  placed_in: Cuba > Havana
+  within: {value: casablanca, source: "https://es.wikipedia.org/wiki/Cristo_de_La_Habana"}
+  construction: {until: "1958-12-24", source: "https://es.wikipedia.org/wiki/Cristo_de_La_Habana", note: "carved in Italy and put together here from September 1958. EcuRed's page on Casablanca has it unveiled on the 25th, https://www.ecured.cu/Casablanca_(La_Habana)"}
+  maker: {value: Jilma Madera, role: artist, source: "https://es.wikipedia.org/wiki/Cristo_de_La_Habana"}
+  stood: {from: "1958-12-24", source: "https://es.wikipedia.org/wiki/Cristo_de_La_Habana"}
+  depicts: {value: Q408284, source: "https://es.wikipedia.org/wiki/Cristo_de_La_Habana", note: "Christ as the Sacred Heart"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Cristo_de_La_Habana"
+  picture: {value: "CristoHavana.jpg", note: "in March 2002"}
+kinds:
+  public-art: {type: religious-statue}
+sources:
+  - "https://es.wikipedia.org/wiki/Cristo_de_La_Habana"
+  - "https://www.ecured.cu/Cristo_de_La_Habana"
+  - "https://cubadecentel.com/havanaENG/el_cristo_de_la_habana/el_cristo_de_la_habanaENG1.htm"
+  - "https://www.ecured.cu/Casablanca_(La_Habana)"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/en-el-muelle-del-carbon-en-casablanca/"
+unmodelled: []
+notes: |
+  Christ in white Carrara marble, 20 metres tall on a base of three, on the hill over the harbour. One hand blesses, the other is on
+  his breast. The eyes are empty, so that he seems to look at you wherever you stand. From his feet all Havana is seen.
+  Batista's wife, Marta Fernández, promised it when students stormed the palace on 13 March 1957, if her husband came out alive;
+  200,000 pesos were collected. Jilma Madera, a Cuban, won the competition. She held out against those who wanted 35 metres, and went to Italy to see
+  to the carving. The 67 pieces weigh some 320 tons.
+  It was set up two weeks before Fidel Castro entered Havana. By the Spanish article it was then hidden behind trees in a military
+  zone, a claim it gives no source for, and young Catholics prayed the Way of the Cross here at Easter 1996.
+  Lightning struck it in 1961, 1962 and 1986. The team that restored it had the national prize for restoration in 2013, and it has been a National Monument since 6 November 2017.
+  No page of 2025 or 2026 read says when and at what price one gets to the foot of the statue, so whether it is open in December 2026 is not known. OnCuba, on 25 May 2025, tells of the road that goes up to it.

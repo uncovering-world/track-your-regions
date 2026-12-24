@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: el-floridita
+ids: {wikidata: Q1324135}
+statements:
+  name: El Floridita
+  alias: [Floridita]
+  shape: point
+  location: {lat: 23.13732, lon: -82.35732}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://en.wikipedia.org/wiki/Floridita"}
+  part_of: {value: hemingway-trail, role: member, source: "https://www.prensa-latina.cu/2026/07/24/la-ruta-hemingway-en-cuba-siempre-latente/"}
+  founded: {from: "1817", source: "https://es.wikipedia.org/wiki/Floridita", note: "as La Piña de Plata, later La Florida"}
+  stood: true
+  use:
+    - {value: bar, from: "1817", source: "https://es.wikipedia.org/wiki/Floridita"}
+    - {value: restaurant, from: "1910", source: "https://es.wikipedia.org/wiki/Floridita", note: "beside the bar, on the side of the Calle Monserrate"}
+  access: {value: open, source: "https://www.barfloridita.com/", note: "daily from noon to 1 am; a daiquiri costs 6.25 US dollars. The bar's own pages, of 2026 by their foot, opened on 24 December 2026. On 8 May 2026 CiberCuba told of its musicians playing in a nearly empty bar"}
+  visible: something
+  address: "Obispo 557, esquina a Monserrate"
+  website: "https://www.barfloridita.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Floridita"
+  picture: {value: "Floridita bar, Havana, Cuba 1.jpg", note: "the bar inside, in January 2009"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1324135"
+  - "https://en.wikipedia.org/wiki/Floridita"
+  - "https://es.wikipedia.org/wiki/Floridita"
+  - "https://de.wikipedia.org/wiki/El_Floridita"
+  - "https://www.ecured.cu/El_Floridita"
+  - "https://www.barfloridita.com/"
+  - "https://www.barfloridita.com/drinks-and-food"
+  - "https://en.cibercuba.com/noticias/2026-05-09-u1-e209363-s27061-nid328643-musicos-titanic-video-iconico-bar-floridita-resume"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/"
+  - "https://www.prensa-latina.cu/2026/07/24/la-ruta-hemingway-en-cuba-siempre-latente/"
+unmodelled: []
+notes: |
+  The bar that calls itself the cradle of the daiquiri, at the end of the Calle Obispo. Constantino Ribalaigua, a
+  Catalan known as Constante, came to work here in 1914 and owned it from 1918. The English article credits him with the frozen
+  daiquiri, in the early 1930s. The German article calls the tale that the drink itself was
+  invented here disputed: it is named after a place near Santiago de Cuba.
+  Ernest Hemingway came nearly every day while he lived at the Hotel Ambos Mundos, by the Spanish article, and went on coming from Finca Vigía. The double daiquiri without sugar,
+  the Papa Doble, was named for him. He leans on the end of the bar in bronze, life-size, a work by José Villa Soberón of 2003; a bust of him is of 1954.
+  Esquire counted the bar among the seven most famous in the world in 1953.
+  The Regency decoration is of the 1950s. The bar was renovated in 1991. No page read dates the house.

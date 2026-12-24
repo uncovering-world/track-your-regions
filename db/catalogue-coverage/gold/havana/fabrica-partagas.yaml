@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fabrica-partagas
+ids: {wikidata: Q7300912}
+statements:
+  name: Real Fábrica de Tabacos Partagás
+  alias: [Fábrica de Tabacos Partagás, Royal Partagás Cigar Factory, Partagás factory]
+  shape: point
+  location: {lat: 23.13425, lon: -82.36063}
+  placed_in: Cuba > Havana
+  within: {value: centro-habana, source: "https://www.ecured.cu/Fábrica_de_Tabacos_Partagás", note: "in the municipality of that name, by EcuRed; the Spanish article on Centro Habana has it on the border with La Habana Vieja"}
+  stood: true
+  use: {value: cigar factory of Partagás, from: "190X", until: "2011", source: "https://www.ecured.cu/Fábrica_de_Tabacos_Partagás", note: "EcuRed has the brand settle here at the beginning of the 20th century; L'Amateur de Cigare has the factory move out in 2011, https://cigars-connect.com/en/reopening-of-la-casa-del-habano-partagas-in-havana"}
+  closure: {from: "2020-07", source: "https://cigars-connect.com/en/reopening-of-la-casa-del-habano-partagas-in-havana", note: "the shop on the ground floor, the last thing open in the house, given up because the building was dangerous"}
+  visible: something
+  address: "Industria 520, entre Dragones y Barcelona"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Real_Fabrica_de_Tabacos_Partagás"
+  picture: {value: "PB286051 (31203039242).jpg", note: "in November 2016"}
+kinds:
+  farms-and-workshops: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Real_Fabrica_de_Tabacos_Partagás"
+  - "https://www.ecured.cu/Fábrica_de_Tabacos_Partagás"
+  - "https://es.wikipedia.org/wiki/Centro_Habana"
+  - "https://translatingcuba.com/roof-of-the-partagas-tobacco-factory-in-havana-collapses-14ymedio/"
+  - "https://cigars-connect.com/en/reopening-of-la-casa-del-habano-partagas-in-havana"
+unmodelled: []
+notes: |
+  The old cigar factory behind the Capitolio, with its maroon and cream front and the wavy gables over the roof. Three
+  things carry the name: this house, the brand, and the factory that rolls its cigars elsewhere today.
+  The house is of the second half of the 19th century by EcuRed, which gives no year; an upper floor and an annexe were
+  added at the beginning of the 20th, when the brand settled in it. The brand was founded in 1845 by the Catalan Jaime
+  Partagás, and that is the year written on the house.
+  In this house, by 14ymedio, a reader first read aloud to the cigar makers from newspapers and novels, and tourists used to
+  be led through the rolling, pressing and packing. The state took the factory over in 1960 and renamed it Francisco Pérez
+  Germán.
+  The factory left the house in 2011, when a restoration began. The roof fell in at the turn of June and July 2020, and the
+  whole house was closed. L'Amateur de Cigare called it decrepit and dangerous in 2022; no page of 2025 or 2026 on the house
+  was found, so whether anything of it is open in December 2026 is not known.
+  The factory at work today was on the programme of the Festival del Habano in February 2025, by Excelencias Cuba. No page
+  we may read says at which address it is, or whether it takes other visitors.
+  The shop, La Casa del Habano Partagás, opened again in April 2022 at Bernaza 1, near El Floridita, laid out nearly as it
+  was here. L'Amateur de Cigare, on a page of 27 April, writes Monday 25 May.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: canonazo-de-las-nueve
+ids: {}
+statements:
+  name: Cañonazo de las nueve
+  alias: [Nine o'clock cannon shot]
+  shape: none
+  placed_in: {value: Cuba > Havana, source: "https://www.ecured.cu/Cañonazo_de_las_nueve"}
+  held_at: {value: fortaleza-de-la-cabana, source: "https://www.ecured.cu/Cañonazo_de_las_nueve"}
+  season_rule: {value: "Every evening at nine", source: "https://www.ecured.cu/Cañonazo_de_las_nueve", note: "EcuRed's undated page; no page of 2025 or 2026 read tells whether it is kept"}
+  closure: {from: "1942-06-24", until: "1945-12-01", source: "https://www.ecured.cu/Cañonazo_de_las_nueve", note: "silenced in the war, to save powder and not to show the enemy the place"}
+  picture: {value: "Cannon Shot Ceremony in Havana.jpg", note: "in August 2022"}
+kinds:
+  on-site-activities: {}
+  intangible-heritage: {}
+sources:
+  - "https://www.ecured.cu/Cañonazo_de_las_nueve"
+  - "https://oncubanews.com/cuba/sociedad-cuba/tradiciones/y-nos-dieron-las-nueve-240-anos-de-canonazos/"
+  - "https://www.cibercuba.com/lecturas/el-canonazo-de-las-nueve"
+  - "https://www.juventudrebelde.cu/cuba/2014-12-06/canonazo-de-las-nueve-es-declarado-patrimonio-cultural-de-cuba"
+  - "https://cubaplusmagazine.com/en/news/the-photographic-appeal-of-cubas-colonial-cannons.html"
+unmodelled:
+  - fact: "The shot has been fired from La Cabaña since the fortress was opened in 1774"
+    class: first-date
+    missing: "the date a custom was first kept at its place"
+notes: |
+  By old custom a gun is fired from La Cabaña at nine in the evening, and Havana checks its watches. In the 18th century the shot told people that the gates
+  of the city wall were being shut. The wall has been pulled down since 1863, and the custom stayed.
+  Since 1986 it has been a small pageant, by OnCuba in 2014. A lamplighter walks out in the dark and calls that the gates are closing. Then soldiers doing
+  their military service march in to a drum, in uniforms like those of Charles III's time by CiberCuba, load the gun with torches lit, and fire on their officer's word.
+  It takes 9.7 seconds to be heard at the Hotel Nacional, by EcuRed.
+  On 18 September 1902 it came half an hour late, and nobody knows why. It was declared cultural heritage of the nation in
+  December 2014.
+  EcuRed has it fired on every day of the year. CubaPLUS too writes that it is fired every night before crowds of tourists, on a page without a date. No dated page of 2025 or 2026 read
+  tells of the ceremony, so whether it is held each evening in December 2026, and what it costs, is not known. No Wikidata item.

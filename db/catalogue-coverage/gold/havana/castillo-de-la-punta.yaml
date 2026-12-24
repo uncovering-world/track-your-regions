@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: castillo-de-la-punta
+ids: {wikidata: Q2920340}
+statements:
+  name: Castillo de San Salvador de la Punta
+  alias: [Castillo de la Punta, La Punta, Museo San Salvador de la Punta]
+  shape: point
+  location: {lat: 23.14625, lon: -82.35772}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://en.wikipedia.org/wiki/Old_Havana", note: "at the northern end of the Prado, the edge of the historic centre; among this article's sights of Old Havana"}
+  founded: {from: "2002-04", source: "https://es.wikipedia.org/wiki/Castillo_de_San_Salvador_de_la_Punta", note: "the museum of today; the fort is of 1589"}
+  construction:
+    - {from: "1589", until: "1593-02~", source: "https://es.wikipedia.org/wiki/Castillo_de_San_Salvador_de_la_Punta", note: "nearly finished in February 1593; a storm on 29 August 1595 destroyed most of it"}
+    - {from: "1595~", until: "1609", source: "https://es.wikipedia.org/wiki/Castillo_de_San_Salvador_de_la_Punta", note: "rebuilt on an altered plan, the shape it has kept"}
+    - {from: "1868", until: "1868~", source: "https://es.wikipedia.org/wiki/Castillo_de_San_Salvador_de_la_Punta", note: "platforms for guns of longer range and a battery under vaults"}
+  maker:
+    - {value: Juan Bautista Antonelli, role: architect, source: "https://es.wikipedia.org/wiki/Castillo_de_San_Salvador_de_la_Punta", note: "the military engineer who designed it"}
+    - {value: Cristóbal de Roda, role: architect, source: "https://es.wikipedia.org/wiki/Castillo_de_San_Salvador_de_la_Punta", note: "the rebuilding after 1595"}
+  stood: {from: "1593", source: "https://es.wikipedia.org/wiki/Castillo_de_San_Salvador_de_la_Punta"}
+  use:
+    - {value: fortress, from: "1593", until: "", source: "https://es.wikipedia.org/wiki/Castillo_de_San_Salvador_de_la_Punta"}
+    - {value: headquarters of the navy, from: "1915", until: "1953", source: "https://www.ecured.cu/Castillo_de_San_Salvador_de_la_Punta", note: "and a naval post from then to 1959"}
+    - {value: museum, from: "1960~", until: "", source: "https://es.wikipedia.org/wiki/Castillo_de_San_Salvador_de_la_Punta", note: "for a short time; the first home of the Museo de la Revolución"}
+    - {value: militia school and state offices, until: "", source: "https://es.wikipedia.org/wiki/Castillo_de_San_Salvador_de_la_Punta", note: "after the first museum; EcuRed has the institute of hydrography here in the 1970s"}
+    - {value: restaurant for tourists, from: "1970~", until: "", source: "https://es.wikipedia.org/wiki/Castillo_de_San_Salvador_de_la_Punta"}
+    - {value: museum, from: "2002-04", source: "https://es.wikipedia.org/wiki/Castillo_de_San_Salvador_de_la_Punta"}
+  closure: {from: "2005-10", until: "", source: "https://es.wikipedia.org/wiki/Castillo_de_San_Salvador_de_la_Punta", note: "flooded by the hurricane Wilma, up to two metres deep; the works were still going on in 2012, and no page read gives the day it opened again"}
+  access: {value: open, source: "https://habanacultural.ohc.cu/directorio/museo-san-salvador-de-la-punta", note: "Tuesday to Saturday 9:30-17:00, Sunday 9:30-13:00 (the Office's directory page, last changed on 25 November 2025). The Office's programme for December 2026 lists it among its houses. No page read gives a price"}
+  visible: something
+  address: "Prado y Avenida del Puerto"
+  website: "https://habanacultural.ohc.cu/directorio/museo-san-salvador-de-la-punta"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Castillo_San_Salvador_de_la_Punta"
+  picture: {value: "San Salvador de la Punta Fortress.JPG", note: "in May 2009"}
+kinds:
+  castles-and-fortresses: {}
+  history-museums: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Castillo_de_San_Salvador_de_la_Punta"
+  - "https://en.wikipedia.org/wiki/Castillo_San_Salvador_de_la_Punta"
+  - "https://en.wikipedia.org/wiki/Old_Havana"
+  - "https://www.ecured.cu/Castillo_de_San_Salvador_de_la_Punta"
+  - "https://habanacultural.ohc.cu/directorio/museo-san-salvador-de-la-punta"
+  - "https://habanacultural.ohc.cu/storage/2026/12/Agenda-Cultural-Diciembre.pdf"
+  - "https://www.ecured.cu/Museo_de_la_Revolución"
+unmodelled:
+  - fact: "Narciso López was garrotted on the ground before the Castillo de la Punta on 1 September 1851, and eight students of medicine were shot opposite it on 27 November 1871"
+    class: person-tie
+    missing: "a death at the place, and its day"
+notes: |
+  The low fort at the mouth of the harbour, where the Prado meets the Malecón. It and the Morro opposite could fire on a
+  ship from both sides, and the entrance could be shut between them with a chain. Philip II sent the engineer Juan Bautista
+  Antonelli and the officer Juan de Tejeda to plan both. Most of those who built it were enslaved, by EcuRed, with some
+  soldiers and convicts.
+  Its walls and bastions were wrecked in the British attack of 1762, by the English article. EcuRed thinks that it was a
+  prison too, perhaps until the city's jail was built in the 1830s.
+  The ground before it was the colonial government's place of execution. Narciso López, who had led an armed landing meant
+  to join Cuba to the United States, was garrotted here on 1 September 1851, and eight students of medicine were shot by the
+  barracks opposite on 27 November 1871.
+  The museum tells of military building and of guns down to the 19th century. When it opened, it also showed models of ships
+  and finds from wrecks.
+  The Office of the City Historian (Oficina del Historiador) began to restore it in 1997, digging for its lost rooms and
+  cisterns.
+  It belongs to the fortifications of the World Heritage property of Havana, by the Spanish article, and has no record of
+  its own in it.

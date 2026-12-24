@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ballet-nacional-de-cuba
+ids: {wikidata: Q2881282}
+statements:
+  name: Ballet Nacional de Cuba
+  alias: [Cuban National Ballet]
+  shape: none
+  placed_in: Cuba > Havana
+  founded: {from: "1948-10-28", source: "https://es.wikipedia.org/wiki/Ballet_Nacional_de_Cuba", note: "as the Ballet Alicia Alonso"}
+  held_at:
+    - {value: gran-teatro-de-la-habana, source: "https://www.ecured.cu/Gran_Teatro_de_La_Habana", note: "its home since 1965, shut since February 2023"}
+    - {value: teatro-nacional-de-cuba, source: "https://www.prensa-latina.cu/2026/12/22/ballet-nacional-de-cuba-honra-a-la-patria-desde-la-magia-de-la-danza/", note: "La magia de la danza in its Sala Avellaneda, announced for 30 December 2026"}
+  access: {value: open, source: "https://www.prensa-latina.cu/2026/12/22/ballet-nacional-de-cuba-honra-a-la-patria-desde-la-magia-de-la-danza/", note: "by the programme. La magia de la danza was announced for 30 December 2026, 1 and 3 January 2027 at the Teatro Nacional; no page read gives the price of a ticket"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cuban_National_Ballet"
+  picture: {value: "Cuban National Ballet in rehearsal at ROHM in 2015 - Photo by- Khalid Al-Busaidi.jpg", note: "in rehearsal on tour, in October 2015"}
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2881282"
+  - "https://es.wikipedia.org/wiki/Ballet_Nacional_de_Cuba"
+  - "https://en.wikipedia.org/wiki/Cuban_National_Ballet"
+  - "https://www.ecured.cu/Ballet_Nacional_de_Cuba"
+  - "https://www.ecured.cu/Gran_Teatro_de_La_Habana"
+  - "https://www.prensa-latina.cu/2026/12/22/ballet-nacional-de-cuba-honra-a-la-patria-desde-la-magia-de-la-danza/"
+  - "https://en.cibercuba.com/noticias/2026-10-19-u1-e208512-s27061-nid343289-crisis-tumba-festival-internacional-ballet-habana"
+unmodelled: []
+notes: |
+  Cuba's classical ballet company, founded by Alicia Alonso, her husband Fernando and his brother Alberto. It was called Ballet
+  de Cuba from 1955, and has had its present name since it was set up anew in 1959. The dancer Viengsay Valdés has led it since January 2020.
+  Giselle, Swan Lake, Coppélia and Don Quixote are among what it dances.
+  It keeps the turn of the year with a gala on 1 January, for the anniversary of the revolution.
+  Its festival, the Festival Internacional de Ballet de La Habana, was not held in 2026, the company said, because of "the
+  difficulties the country is facing"; it announced galas at the Teatro Nacional from 20 to 28 October instead.
+  It is named as Cultural Heritage of the Nation.

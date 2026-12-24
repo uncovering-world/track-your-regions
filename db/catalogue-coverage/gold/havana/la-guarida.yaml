@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-guarida
+ids: {wikidata: Q105981336}
+statements:
+  name: La Guarida
+  shape: point
+  location: {lat: 23.13839, lon: -82.36847}
+  placed_in: Cuba > Havana
+  within: {value: centro-habana, source: "https://oncubanews.com/cartelera/oferta-musical/oliver-valdes-en-la-guarida/"}
+  stood: {from: "19XX", source: "https://www.alamesacuba.com/en/la-habana/restaurant/la-guarida", note: "a mansion of the early 20th century"}
+  use:
+    - {value: dwelling, source: "https://oncubanews.com/tendencias/cocina/la-guarida-veinte-anos-despues/", note: "the flat was the home of the owner's parents, and families live on in the house, by https://www.alamesacuba.com/en/la-habana/restaurant/la-guarida"}
+    - {value: restaurant, from: "1996-07-14", source: "https://www.alamesacuba.com/en/la-habana/restaurant/la-guarida", note: "on the third floor"}
+  visible: something
+  address: "Concordia 418, entre Gervasio y Escobar"
+  website: "https://www.laguarida.com"
+  picture: {value: "La Guarida Building (3208146670).jpg", note: "the hall and staircase, in January 2009"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://oncubanews.com/tendencias/cocina/la-guarida-veinte-anos-despues/"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/la-guarida"
+  - "https://www.laguarida.com"
+  - "https://oncubanews.com/cartelera/oferta-musical/oliver-valdes-en-la-guarida/"
+unmodelled: []
+notes: |
+  A private restaurant, a paladar, up the stairs of a run-down mansion where people live. The film Fresa y chocolate, nominated for an Oscar, was shot here three
+  years before it opened: this was the home of its hero Diego, and the restaurant has its name, the den, from it.
+  Enrique Núñez, an engineer, and Odeysis Baullosa, an actress, opened it with 12 chairs when private trade was only beginning to be
+  allowed in Cuba. Queen Sofía of Spain dined here one night in 1999, and after that it was famous.
+  Whether it is open in December 2026 is not known. The last dated word is OnCuba's, which announced a concert on its terrace for 20 May 2023. The
+  restaurant's own page, of 2025 by its foot, names a prize of 2023 and gives no hours; A la Mesa, undated, has it open daily from 10 to 16.

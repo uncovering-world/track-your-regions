@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fuente-de-la-india
+ids: {wikidata: Q3305291}
+statements:
+  name: Fuente de la India
+  alias: [Fuente de la Noble Habana, La Noble Habana]
+  shape: point
+  location: {lat: 23.13327, lon: -82.35836}
+  placed_in: Cuba > Havana
+  within: {value: paseo-del-prado, source: "https://es.wikipedia.org/wiki/Fuente_de_la_India", note: "at its southern end"}
+  construction: {until: "1837-02-15", source: "https://www.ecured.cu/Fuente_de_la_India", note: "carved in Italy; the day is its inauguration"}
+  maker:
+    - {value: Giuseppe Gaggini, role: artist, source: "https://www.ecured.cu/Fuente_de_la_India"}
+    - {value: Manuel Pastor, role: designer, source: "https://www.ecured.cu/Fuente_de_la_India"}
+    - {value: Tagliafichi, role: designer, source: "https://www.ecured.cu/Fuente_de_la_India", note: "altered Pastor's design"}
+  stood: {from: "1837-02-15", source: "https://www.ecured.cu/Fuente_de_la_India"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Fuente_de_la_India", note: "in the street, between Monte and Dragones"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fuente_de_la_India"
+  picture: {value: "Fuente La Noble Habana.JPG", note: "in 2007"}
+kinds:
+  public-art: {type: fountain}
+sources:
+  - "https://en.wikipedia.org/wiki/Fuente_de_la_India"
+  - "https://es.wikipedia.org/wiki/Fuente_de_la_India"
+  - "https://www.ecured.cu/Fuente_de_la_India"
+unmodelled: []
+notes: |
+  A fountain of white Carrara marble, some three metres high: a seated Indian woman with a crown of feathers and a
+  quiver, a hand on the city's shield and a horn full of the fruits of Cuba, over four dolphins that pour water into shells. She
+  is Habana, in the legend the wife of the chief Habaguanex, from whom the city is thought to have its name. Critics have said
+  that her profile is a Greek one. The box of the English article says that the fountain does not run.
+  The Conde de Villanueva had it ordered from Italy, like the Fuente de los Leones.
+  It took the place of a statue of Charles III. From 1863 to 1875 it stood in the Parque Central; back here, it looked on the
+  Campo de Marte, and in 1928 it was turned by 90 degrees to face the Capitolio.

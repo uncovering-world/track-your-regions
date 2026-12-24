@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: edificio-bacardi
+ids: {wikidata: Q4838596}
+statements:
+  name: Edificio Bacardí
+  alias: [Bacardi Building]
+  shape: point
+  location: {lat: 23.1389, lon: -82.3571}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://en.wikipedia.org/wiki/Bacardi_Building_(Havana)"}
+  construction: {from: "1930-01-06", until: "1930-12", source: "https://www.ecured.cu/Edificio_Bacardí_(La_Habana)"}
+  maker:
+    - {value: Esteban Rodríguez Castells, role: architect, source: "https://www.ecured.cu/Edificio_Bacardí_(La_Habana)"}
+    - {value: Rafael Fernández Ruenes, role: architect, source: "https://www.ecured.cu/Edificio_Bacardí_(La_Habana)"}
+    - {value: José Menéndez Menéndez, role: architect, source: "https://www.ecured.cu/Edificio_Bacardí_(La_Habana)", note: "architect and engineer"}
+    - {value: Arellano y Mendoza, role: builder, source: "https://www.ecured.cu/Edificio_Bacardí_(La_Habana)"}
+    - {value: Grasyma, role: builder, source: "https://www.ecured.cu/Edificio_Bacardí_(La_Habana)", note: "of Bavaria; the English article has it do the work too, in granite and marble"}
+  stood: {from: "1930-12", source: "https://www.ecured.cu/Edificio_Bacardí_(La_Habana)"}
+  use:
+    - {value: head office of the Bacardí company in Havana, from: "1930", until: "196X", source: "https://en.wikipedia.org/wiki/Bacardi_Building_(Havana)", note: "nationalised in the early 1960s; other firms had rooms in it too"}
+    - {value: offices, source: "https://es.wikipedia.org/wiki/Edificio_Bacardí_(La_Habana)", note: "of the Office of the City Historian (Oficina del Historiador) by the Spanish article, of Cuban and foreign firms by EcuRed"}
+  visible: something
+  address: "Avenida de Bélgica (Monserrate) 261, entre Empedrado y San Juan de Dios"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bacardi_Building_(Havana)"
+  picture: {value: "Baradi Building, Havana.jpg", note: "in March 2013"}
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bacardi_Building_(Havana)"
+  - "https://es.wikipedia.org/wiki/Edificio_Bacardí_(La_Habana)"
+  - "https://www.ecured.cu/Edificio_Bacardí_(La_Habana)"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/una-avenida-de-belgica-en-la-habana/"
+unmodelled: []
+notes: |
+  A tower stepped like a pyramid, faced with red granite of Bavaria and coloured glazed tiles, and topped by the bronze bat of the rum
+  makers Bacardí. OnCuba says that for many it is the height of Art Deco in Havana; EcuRed calls it the first building of that
+  style in the city, and at its completion the tallest in Cuba.
+  Its design won a competition among architects whom the firm had invited, with 1,000 pesos for the winner. The builders were given 300
+  days and kept to them.
+  It was restored in the late 1990s by the Spanish article, in 2001 with an Italian firm by the two others.
+  It is seen from the street. EcuRed, on a page without a date, tells of a bar and restaurant in the mezzanine, open to the
+  public; whether it is open in December 2026 is not known.

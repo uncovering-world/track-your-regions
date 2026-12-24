@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: legendarios-del-guajirito
+ids: {}
+statements:
+  name: Legendarios del Guajirito
+  shape: none
+  placed_in: {value: Cuba > Havana, source: "https://www.civitatis.com/es/la-habana/buena-vista-social-club/"}
+  access: {value: open, source: "https://www.civitatis.com/es/la-habana/buena-vista-social-club/", note: "for those aged 18 and over; not for wheelchairs. Civitatis sold it in December 2026 at 55 euros with dinner and three drinks, from 20:00 for two and a half hours; the newest review on its page is of 1 December 2025"}
+  website: "https://www.legendariosdelguajirito.com/"
+  picture: {rule: "The band and singers of the show on the stage of El Guajirito", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://www.civitatis.com/es/la-habana/buena-vista-social-club/"
+  - "https://www.legendariosdelguajirito.com/"
+unmodelled: []
+notes: |
+  A dinner show in tribute to the Buena Vista Social Club: musicians, singers and dancers perform salsa, bolero, rumba and
+  guaguancó in a restaurant hall, and draw the public in.
+  Those who went and wrote on Civitatis's page praise the musicians; some found the tables too close to dance and the supper ordinary for the
+  price. One tells of a tout at the door who said that the place was shut and led them to another bar.
+  No page read gives the address of the hall or the year of the first show. No Wikidata item.

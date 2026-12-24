@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: paladar-san-cristobal
+ids: {}
+statements:
+  name: Paladar San Cristóbal
+  alias: [San Cristóbal]
+  shape: point
+  location: {value: {lat: 23.13624, lon: -82.36637}, source: "https://www.openstreetmap.org/node/3182584935", note: "the restaurant on the map"}
+  placed_in: {value: Cuba > Havana, source: "https://oncubanews.com/cuba/san-cristobal-de-obama-a-trump/"}
+  within: {value: centro-habana, source: "https://oncubanews.com/cuba/san-cristobal-de-obama-a-trump/"}
+  stood: {from: "19XX", source: "https://cubadecentel.com/havanaENG/social_life/san_cristobal/san_cristobalENG1.htm", note: "a mansion of the early 20th century"}
+  use: {value: restaurant, from: "2010-12", source: "https://oncubanews.com/informe/mi-cocina-es-mi-laboratorio/", note: "on the ground floor"}
+  visible: something
+  address: "San Rafael 469, entre Lealtad y Campanario"
+  picture: {value: "Paladar San Cristobal - Habana (31690097280).jpg", note: "a glass panel inside, in June 2015"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.openstreetmap.org/node/3182584935"
+  - "https://oncubanews.com/cuba/san-cristobal-de-obama-a-trump/"
+  - "https://oncubanews.com/informe/mi-cocina-es-mi-laboratorio/"
+  - "https://cubadecentel.com/havanaENG/social_life/san_cristobal/san_cristobalENG1.htm"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/san-cristobal"
+unmodelled: []
+notes: |
+  The private restaurant where Barack Obama dined with his family in March 2016, on the first evening of his visit to Cuba. They sat in the second room; the chair, the bill and the bottle of wine are kept, by the guide Cuba
+  de Centel.
+  It is named after its owner and chef, Carlos Cristóbal Márquez, who had cooked at the hotels Riviera, Capri and Nacional. The rooms are made up like the Havana
+  of the 1950s, by A la Mesa.
+  Whether it is open in December 2026 is not known. The last dated word is OnCuba's of 14 June 2019, when the guests from the United States were staying
+  away. A la Mesa, undated, has it open from Monday to Saturday, 12 to 24. No Wikidata item.

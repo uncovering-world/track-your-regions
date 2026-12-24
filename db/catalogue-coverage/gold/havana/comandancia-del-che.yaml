@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: comandancia-del-che
+ids: {}
+statements:
+  name: Comandancia del Che
+  alias: [Museo de la Comandancia del Che]
+  shape: point
+  location: {value: {lat: 23.14684, lon: -82.35031}, source: "https://www.openstreetmap.org/way/279647376", note: "the museum on the map"}
+  placed_in: Cuba > Havana
+  within: {value: fortaleza-de-la-cabana, source: "https://cubadecentel.com/havanaENG/centro_cultural_casa_del_che/centro_cultural_casa_del_cheENG1.htm", note: "in its western barracks"}
+  founded: {from: "1992", source: "https://www.ecured.cu/Fortaleza_de_San_Carlos_de_la_Cabaña"}
+  stood: true
+  use:
+    - {value: Che Guevara's office as commander of the fortress, from: "1959-01", until: "1959-06", source: "https://en.wikipedia.org/wiki/La_Cabaña"}
+    - {value: museum, from: "1992", source: "https://www.ecured.cu/Fortaleza_de_San_Carlos_de_la_Cabaña"}
+  visible: something
+  picture: {value: "Che Guevara's Office - Fortaleza de San Carlos de la Cabaña - Havana - Cuba (5289040321).jpg", note: "the office, in December 2010"}
+kinds:
+  history-museums: {}
+sources:
+  - "https://www.openstreetmap.org/way/279647376"
+  - "https://cubadecentel.com/havanaENG/centro_cultural_casa_del_che/centro_cultural_casa_del_cheENG1.htm"
+  - "https://www.ecured.cu/Fortaleza_de_San_Carlos_de_la_Cabaña"
+  - "https://en.wikipedia.org/wiki/La_Cabaña"
+  - "https://es.wikipedia.org/wiki/Fortaleza_de_San_Carlos_de_La_Cabaña"
+  - "https://de.wikipedia.org/wiki/La_Cabaña"
+  - "https://www.ecured.cu/Casa_del_Che_en_La_Cabaña"
+  - "https://en.cibercuba.com/noticias/2026-05-07-u1-e208574-s27061-nid328373-parque-morro-cabana-busca-inversores-privados"
+  - "https://en.wikivoyage.org/wiki/Havana"
+unmodelled:
+  - fact: "Che Guevara worked here as commander of La Cabaña from January to June 1959"
+    class: person-tie
+    missing: "a person's work at a place, and its dates"
+notes: |
+  The office from which Che Guevara commanded La Cabaña in the first months after the revolution, kept as a museum in one
+  room, by Wikivoyage in 2015. The German article puts it in the former residence of the Spanish military governor. No page
+  read dates the building.
+  While he sat here, revolutionary courts in the fortress sentenced men of Batista's forces, some of them to death, and he
+  took part in reviewing the sentences. The pages by Cuba's state on the museums leave this out; the numbers are in the file
+  of the fortress.
+  Whether it is open in December 2026 is not known: the park round it was at work on 7 May 2026, and no dated page read
+  tells of this room.
+  The house in which he lived, near the statue of Christ, is another museum, the Casa del Che. No Wikidata item.

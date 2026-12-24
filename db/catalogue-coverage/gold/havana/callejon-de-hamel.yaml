@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: callejon-de-hamel
+ids: {wikidata: Q18695846}
+statements:
+  name: Callejón de Hamel
+  shape: line
+  location: {lat: 23.13833, lon: -82.37583}
+  placed_in: Cuba > Havana
+  within: {value: centro-habana, source: "https://www.ecured.cu/Callejón_de_Hamel", note: "in the ward of Cayo Hueso"}
+  construction: {from: "1990-04-21", source: "https://www.ecured.cu/Callejón_de_Hamel", note: "the murals and sculptures, added to since; Diario de Cuba gives April 1990"}
+  maker: {value: Salvador González Escalona, role: artist, source: "https://diariodecuba.com/cultura/1618591768_30426.html", note: "born in 1948; other artists have worked here too"}
+  stood: {from: "1990-04-21", source: "https://www.ecured.cu/Callejón_de_Hamel", note: "the painted alley; no page read dates the alley itself"}
+  access: {value: open, source: "https://oncubanews.com/canaldigital/galerias/enfoco/de-rumba-en-el-callejon-de-hamel/", note: "a public alley; on 16 February 2025 OnCuba told of rumba sessions on Sundays, with tourists still coming. They begin at noon, by OnCuba in 2020, https://oncubanews.com/canaldigital/galerias/miradas/el-callejon-de-hamel-autentico-a-pesar-de-todo/"}
+  visible: something
+  address: "entre Aramburu y Hospital"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Callejón_de_Hamel"
+  picture: {value: "Callejón de Hamel 1.jpg", note: "in January 2024"}
+  line: [{osm: way/76368558}, {osm: way/76368560}]
+kinds:
+  public-art: {type: street-art}
+sources:
+  - "https://es.wikipedia.org/wiki/Callejón_de_Hamel"
+  - "https://www.ecured.cu/Callejón_de_Hamel"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/de-rumba-en-el-callejon-de-hamel/"
+  - "https://oncubanews.com/canaldigital/galerias/miradas/el-callejon-de-hamel-autentico-a-pesar-de-todo/"
+  - "https://diariodecuba.com/cultura/1618591768_30426.html"
+  - "https://havanatimes.org/other-galleries/callejon-de-hamel-open-air-gallery/"
+unmodelled: []
+notes: |
+  An alley of less than 200 metres painted from end to end with the gods and signs of the religions Cubans brought from Africa, among verses and
+  sayings, with sculptures made of scrap such as old bicycles and bathtubs. EcuRed calls it the first mural in a public street given to
+  Afro-Cuban culture; there is a nganga here too, a sacred place of Palo Monte.
+  Salvador González, a painter and sculptor who taught himself, came in 1990 to paint a mural at a friend's house and stayed. The neighbours
+  took part, and classes for children and musicians' gatherings followed. He died in April 2021, aged 72, and the project goes on.
+  On Sundays the rumba fills the alley. OnCuba's writer, who loves the place, disliked the touts who press rum, cigars and
+  restaurants on visitors.
+  It is named after Fernando Belleau Hamel, an American of French and German descent who had a foundry here and built houses for his workers.

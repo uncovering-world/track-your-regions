@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: regla
+ids: {wikidata: Q2066278}
+statements:
+  name: Regla
+  alias: [Nuestra Señora de Regla]
+  shape: area
+  location: {lat: 23.13167, lon: -82.33639}
+  placed_in: Cuba > Havana
+  founded: {from: "1687-03-03", source: "https://www.ecured.cu/Regla", note: "the day the land for the Virgin's hermitage was given; the town grew round it"}
+  access: {value: open, source: "https://havanatimes.org/news/cubans-pray-to-our-lady-of-regla-and-our-lady-of-charity/", note: "a town of public streets; Havana Times told of the procession of 7 September 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Regla"
+  picture: {value: "Parque Guaicanamar.jpg", note: "in 2010"}
+  outline: {osm: relation/5489829}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.ecured.cu/Regla"
+  - "https://en.wikipedia.org/wiki/Regla"
+  - "https://es.wikipedia.org/wiki/Regla_(Cuba)"
+  - "https://de.wikipedia.org/wiki/Regla_(Kuba)"
+  - "https://havanatimes.org/news/cubans-pray-to-our-lady-of-regla-and-our-lady-of-charity/"
+  - "https://www.prensa-latina.cu/2026/11/06/tambores-de-gabon-y-uganda-aterrizan-en-la-habana/"
+  - "https://en.cibercuba.com/noticias/2026-07-22-u65722-e65722-s27065-nid335832-asi-ve-actualmente-viajar-lanchita-regla-habana"
+unmodelled: []
+notes: |
+  A port town across the harbour, reached by the ferry from old Havana. The Indians called the place Guaicanamar, facing the sea.
+  It lives by its Virgin: a pilgrim from Lima, Manuel Antonio, was given the land for her hermitage, and the devotion drew the
+  sellers from whom the town grew. Santería is strong here; the festival of African roots Wemilere was announced for the
+  streets of Guanabacoa and Regla from 6 to 14 November 2026.
+  On 24 January 1924 the socialist mayor Antonio Bosch had an olive tree planted on a hill in memory of Lenin, by the Spanish article the first
+  monument to him outside Russia. The hill has been the Colina Lenin since.
+  The first 200 Chinese contract labourers of Cuba landed here in June 1847, and a plaque at the harbour recalls them, by the German article.
+  In the 1950s Batista's opponents called the town the Sierra Chiquita, the little Sierra Maestra.
+  This file is of the town. The municipality of the same name holds Casablanca too.

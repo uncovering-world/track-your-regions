@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: castillo-del-morro
+ids: {wikidata: Q635199}
+statements:
+  name: Castillo de los Tres Reyes del Morro
+  alias: [El Morro, Castillo del Morro, Morro Castle]
+  shape: area
+  location: {lat: 23.15042, lon: -82.35667}
+  placed_in: Cuba > Havana
+  part_of: {value: old-havana-and-its-fortification-system, role: component, source: "https://es.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_del_Morro", note: "the component 204-002, of 1.4 hectares"}
+  construction:
+    - {from: "1589", until: "1640~", source: "https://es.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_del_Morro", note: "until 1630 by https://de.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_del_Morro"}
+    - {from: "1763", until: "1767-09", source: "https://es.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_del_Morro", note: "rebuilt and made stronger after the British siege"}
+    - {from: "1844-08-19", until: "1845-07-24", source: "https://es.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_del_Morro", note: "the lighthouse of today; the last day is its first night at work"}
+  maker:
+    - {value: Juan Bautista Antonelli, role: architect, source: "https://es.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_del_Morro", note: "the military engineer who designed it"}
+    - {value: Cristóbal de Roda, role: builder, source: "https://es.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_del_Morro", note: "Antonelli's nephew, who led the work until 1608"}
+    - {value: Silvestre Abarca, role: architect, source: "https://es.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_del_Morro", note: "the rebuilding"}
+    - {value: Agustín Cramer, role: architect, source: "https://es.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_del_Morro", note: "the rebuilding"}
+    - {value: Antonio Fernández Trebejo, role: architect, source: "https://es.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_del_Morro", note: "the rebuilding"}
+    - {value: José Benítez, role: designer, source: "https://es.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_del_Morro", note: "the lighthouse"}
+  stood: {from: "1640~", source: "https://es.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_del_Morro"}
+  use:
+    - {value: fortress, from: "1594~", until: "", source: "https://www.ecured.cu/Castillo_de_los_Tres_Reyes_del_Morro", note: "when its platform took the first twelve guns; coast artillery stood here after 1902 too, by https://es.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_del_Morro"}
+    - {value: lighthouse, from: "1845-07-24", source: "https://es.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_del_Morro", note: "with a light on the hill since the tower of 1563"}
+    - {value: officers' school, from: "1911", until: "1945", source: "https://es.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_del_Morro"}
+    - {value: training base of the navy, from: "1960", until: "1966", source: "https://es.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_del_Morro"}
+    - {value: prison, from: "1967", until: "1977", source: "https://es.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_del_Morro", note: "military until the end of 1971; parts had held prisoners in the 19th century too"}
+    - {value: museum and historical park, from: "199X", source: "https://es.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_del_Morro", note: "the Parque Histórico Militar Morro-Cabaña"}
+  access: {value: open, source: "https://www.directoriocubano.info/?p=129707", note: "new entrance prices from 1 January 2026, posted at the ticket offices; the notice of 30 December 2025 gave no figures. On 7 May 2026 the park offered its grounds for private events, https://en.cibercuba.com/noticias/2026-05-07-u1-e208574-s27061-nid328373-parque-morro-cabana-busca-inversores-privados"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_Del_Morro"
+  picture: {value: "Castell dels Tres Reis del Morro.JPG", note: "in March 2012"}
+  outline: {osm: way/23918434}
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_del_Morro"
+  - "https://en.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_Del_Morro"
+  - "https://de.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_del_Morro"
+  - "https://www.ecured.cu/Castillo_de_los_Tres_Reyes_del_Morro"
+  - "https://en.cibercuba.com/noticias/2026-05-07-u1-e208574-s27061-nid328373-parque-morro-cabana-busca-inversores-privados"
+  - "https://www.directoriocubano.info/?p=129707"
+unmodelled:
+  - fact: "Julio Sanguily and Juan Gualberto Gómez, of the wars of independence, were held prisoner in the vaults of the Morro"
+    class: person-tie
+    missing: "a person's stay at a place"
+notes: |
+  The fort on the rock at the entrance of the harbour, with its lighthouse the sign by which Havana is known. It is named
+  after the Three Kings; the morro is the rocky headland on which it stands.
+  It was built slowly by paid masons, enslaved people and convicts; EcuRed says that most of the work was done by enslaved
+  Africans.
+  In 1762 the British shelled it for weeks from the hill of La Cabaña, blew a breach with a mine and stormed it on 30 July.
+  Its commander, Luis Vicente de Velasco, was wounded to death. Havana surrendered on 13 August.
+  In the 19th century its vaults held prisoners of the wars of independence, and in 1961, during the invasion at the Bay of
+  Pigs, people held for political reasons, by the Spanish article.
+  The battery by the water is named after the Twelve Apostles, for its twelve guns. The lighthouse is some 25 metres tall.
+  Inside the fort is the Museo Marítimo, on the history of navigation and of the castle.
+  It was restored from 1986 together with La Cabaña. The armed forces run the park. In February 2026 events here were put
+  off for want of power, by CiberCuba. No page of 2025 or 2026 read gives hours.

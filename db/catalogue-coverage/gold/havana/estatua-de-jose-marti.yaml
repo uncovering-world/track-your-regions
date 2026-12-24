@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: estatua-de-jose-marti
+ids: {wikidata: Q108340707}
+statements:
+  name: Estatua de José Martí
+  alias: [Statue of José Martí]
+  shape: point
+  location: {lat: 23.13738, lon: -82.35872}
+  placed_in: Cuba > Havana
+  within: {value: parque-central, source: "https://www.ecured.cu/Estatua_de_José_Martí_(Parque_Central_de_La_Habana)", note: "in the middle of the square"}
+  construction: {from: "1904-11-06", until: "1905-02-24", source: "https://www.ecured.cu/Parque_Central_de_La_Habana", note: "from the first stone, laid by Máximo Gómez, to the unveiling"}
+  maker: {value: José Vilalta de Saavedra, role: artist, source: "https://www.ecured.cu/Estatua_de_José_Martí_(Parque_Central_de_La_Habana)", note: "José Villalta de Saavedra in the Spanish article on the square"}
+  stood: {from: "1905-02-24", source: "https://www.ecured.cu/Estatua_de_José_Martí_(Parque_Central_de_La_Habana)"}
+  commemorates: {value: Q103285, source: "https://www.ecured.cu/Estatua_de_José_Martí_(Parque_Central_de_La_Habana)", note: "José Martí"}
+  access: {value: open, source: "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/", note: "in a public square, which OnCuba pictured on 27 September 2026; no page of 2025 or 2026 read tells of the statue itself"}
+  visible: something
+  picture: {value: "Parque Central. José Martí - panoramio.jpg", note: "in January 2011"}
+kinds:
+  monuments-and-memorials: {}
+  public-art: {type: sculpture}
+sources:
+  - "https://www.ecured.cu/Estatua_de_José_Martí_(Parque_Central_de_La_Habana)"
+  - "https://www.ecured.cu/Parque_Central_de_La_Habana"
+  - "https://es.wikipedia.org/wiki/Parque_Central_de_La_Habana"
+  - "https://es.wikipedia.org/wiki/Monumento_a_José_Martí"
+  - "https://www.wikidata.org/wiki/Q108340707"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/"
+unmodelled: []
+notes: |
+  The first statue of José Martí in Cuba, of white Carrara marble. The president Tomás Estrada Palma unveiled it, and Máximo
+  Gómez raised the flag.
+  The magazine El Fígaro asked 105 people of standing in 1899 what should replace the statue of Isabel II, which had been
+  taken down in March. Martí came first with 16 votes, before Carlos Manuel de Céspedes with 13. The money was gathered by a
+  collection in which nobody might give more than 25 centavos, and the city added 800 pesos.
+  In 1946, by the Spanish article on the square, drunken marines of the United States climbed the statue, and one of them
+  urinated on it. People threw stones at them.

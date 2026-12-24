@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: statue-of-the-republic
+ids: {}
+statements:
+  name: Statue of the Republic
+  alias: [Estatua de la República, La República]
+  made: {from: "1927", until: "1929", source: "https://www.ecured.cu/Estatua_de_la_República", note: "two years in the sculptor's studio in Rome; it was shipped from Naples on 17 April 1929"}
+  maker: {value: Angelo Zanelli, role: artist, source: "https://www.ecured.cu/Estatua_de_la_República"}
+  held_at: {value: el-capitolio, from: "1929-05-19", source: "https://www.ecured.cu/Estatua_de_la_República", note: "in the Salón de los Pasos Perdidos, put up a day before the inauguration of 20 May 1929"}
+  iconic: true
+  work_type: sculpture
+  picture: "Photo of The Statue of The Republic in Dec. 2019.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://www.ecured.cu/Estatua_de_la_República"
+  - "https://www.ecured.cu/Capitolio_de_La_Habana"
+  - "https://es.wikipedia.org/wiki/Capitolio_de_La_Habana"
+  - "https://en.wikipedia.org/wiki/National_Capitol_of_Cuba"
+  - "https://diariodecuba.com/cultura/1753009476_62083.html"
+  - "https://www.civitatis.com/en/havana/national-capitol-cuba-guided-tour"
+unmodelled: []
+notes: |
+  A gilded bronze of a young woman in a tunic, with spear and shield and a helmet or Phrygian cap, by the dome of the
+  Capitolio. Zanelli called it La Virtud Republicana. He took Athena as his model, and two women sat for him in Cuba: Lily
+  Valty for the body and Elena de Cárdenas for the face, by EcuRed.
+  It stands 14.60 metres high to the tip of the spear, on a pedestal of 2.50 metres, and weighs 30 tonnes, by EcuRed. Diario
+  de Cuba gives 17.45 metres to the tip; the English article on the Capitolio gives its weight once as 30 tons and once as
+  49.
+  EcuRed calls it the third largest statue under a roof in the world, Diario de Cuba the second tallest of its time.
+  It came in three crates, carried up the stairway on men's shoulders. It is seen on the guided tour of the Capitolio.
+  No Wikidata item.

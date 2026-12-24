@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-central
+ids: {wikidata: Q28225576}
+statements:
+  name: Parque Central
+  alias: [Parque Central de La Habana, Central Park]
+  shape: area
+  location: {lat: 23.1375, lon: -82.3587}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://www.ecured.cu/Parque_Central_de_La_Habana", note: "on the edge of the historic centre; the Spanish article has it on the line between La Habana Vieja and Centro Habana"}
+  construction:
+    - {until: "1877", source: "https://es.wikipedia.org/wiki/Parque_Central_de_La_Habana"}
+    - {from: "1904-11-06", until: "1905-02-24", source: "https://www.ecured.cu/Parque_Central_de_La_Habana", note: "the statue of José Martí, from its first stone to its unveiling"}
+  maker: {value: José Vilalta de Saavedra, role: artist, source: "https://www.ecured.cu/Parque_Central_de_La_Habana", note: "the statue of José Martí"}
+  stood: {from: "1877", source: "https://es.wikipedia.org/wiki/Parque_Central_de_La_Habana"}
+  access: {value: open, source: "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/", note: "a public square; OnCuba pictured it, nearly without tourists, on 27 September 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Parque_Central,_Havana"
+  picture: {value: "Havana - Cuba - 3953.jpg", note: "from above, in January 2011"}
+  outline: {osm: way/23872622}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://es.wikipedia.org/wiki/Parque_Central_de_La_Habana"
+  - "https://en.wikipedia.org/wiki/Parque_Central,_Havana"
+  - "https://de.wikipedia.org/wiki/Parque_Central_(Havanna)"
+  - "https://www.ecured.cu/Parque_Central_de_La_Habana"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/"
+unmodelled: []
+notes: |
+  The shaded square between the old town and Centro Habana, laid out where the city wall had come down. The Gran Teatro and the
+  Hotel Inglaterra stand on its west side, along the Prado.
+  In the middle is the statue of José Martí, which has a file of its own. Its 28 royal palms stand for the day he was born, 28 January, and eight
+  beds in the shape of coffins for the medical students shot on 27 November 1871.
+  A statue of the queen Isabel II stood here from 1875 to 1899, and then one of Liberty, which a cyclone threw down.
+  Followers of baseball meet every day near the statue to argue, at what is called the Esquina Caliente, the hot corner.

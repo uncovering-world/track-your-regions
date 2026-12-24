@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fortaleza-de-la-cabana
+ids: {wikidata: Q1757628}
+statements:
+  name: Fortaleza de San Carlos de la Cabaña
+  alias: [La Cabaña]
+  shape: area
+  location: {lat: 23.14722, lon: -82.35}
+  placed_in: Cuba > Havana
+  part_of: {value: old-havana-and-its-fortification-system, role: component, source: "https://es.wikipedia.org/wiki/Fortaleza_de_San_Carlos_de_La_Cabaña", note: "the component 204-003, of 9.2 hectares"}
+  construction: {from: "1763-07", until: "1774", source: "https://es.wikipedia.org/wiki/Fortaleza_de_San_Carlos_de_La_Cabaña", note: "from 4 November 1763 by https://de.wikipedia.org/wiki/La_Cabaña"}
+  maker:
+    - {value: Silvestre Abarca, role: architect, source: "https://es.wikipedia.org/wiki/Fortaleza_de_San_Carlos_de_La_Cabaña", note: "the military engineer who planned it and led the work"}
+    - {value: Agustín Cramer, role: architect, source: "https://es.wikipedia.org/wiki/Fortaleza_de_San_Carlos_de_La_Cabaña", note: "altered the plan with Abarca"}
+  stood: {from: "1774", source: "https://es.wikipedia.org/wiki/Fortaleza_de_San_Carlos_de_La_Cabaña"}
+  use:
+    - {value: fortress, from: "1774", until: "", source: "https://es.wikipedia.org/wiki/Fortaleza_de_San_Carlos_de_La_Cabaña", note: "it lost its part in the defence in the 20th century"}
+    - {value: barracks and storehouse, from: "1906", until: "1958", source: "https://es.wikipedia.org/wiki/Fortaleza_de_San_Carlos_de_La_Cabaña", note: "the armed forces still have a base here, by https://de.wikipedia.org/wiki/La_Cabaña"}
+    - {value: prison, from: "1868", until: "", source: "https://es.wikipedia.org/wiki/Fortaleza_de_San_Carlos_de_La_Cabaña", note: "from the Ten Years' War on, with breaks no page dates"}
+    - {value: Che Guevara's headquarters, from: "1959-01", until: "1959-06", source: "https://en.wikipedia.org/wiki/La_Cabaña", note: "from 2 January to 12 June"}
+    - {value: museum and historical park, from: "1992", source: "https://www.ecured.cu/Fortaleza_de_San_Carlos_de_la_Cabaña", note: "the Parque Histórico Militar Morro-Cabaña, founded on 2 June 1991 by https://es.wikipedia.org/wiki/Fortaleza_de_San_Carlos_de_La_Cabaña, in 1993 by https://en.cibercuba.com/noticias/2026-05-07-u1-e208574-s27061-nid328373-parque-morro-cabana-busca-inversores-privados"}
+  access: {value: open, source: "https://www.directoriocubano.info/?p=129707", note: "new entrance prices from 1 January 2026, posted at the ticket offices; the notice of 30 December 2025 gave no figures. On 7 May 2026 the park offered its vaults and grounds for private events, https://en.cibercuba.com/noticias/2026-05-07-u1-e208574-s27061-nid328373-parque-morro-cabana-busca-inversores-privados"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/La_Cabaña"
+  picture: {value: "Cuba Havana La Cabaña entrance sRGB.jpg", note: "in March 2016"}
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Fortaleza_de_San_Carlos_de_La_Cabaña"
+  - "https://en.wikipedia.org/wiki/La_Cabaña"
+  - "https://de.wikipedia.org/wiki/La_Cabaña"
+  - "https://www.ecured.cu/Fortaleza_de_San_Carlos_de_la_Cabaña"
+  - "https://en.cibercuba.com/noticias/2026-05-07-u1-e208574-s27061-nid328373-parque-morro-cabana-busca-inversores-privados"
+  - "https://www.directoriocubano.info/?p=129707"
+unmodelled:
+  - fact: "The poet Juan Clemente Zenea was held in La Cabaña and shot there in 1871"
+    class: person-tie
+    missing: "a person's death at a place, and its year"
+notes: |
+  The long fortress on the hill across the harbour, over 700 metres from end to end on some ten hectares; among the largest
+  the Spaniards built in America. Charles III ordered it after the British had taken the Morro and Havana from this hill in
+  1762. There is a tale that he asked for a spyglass, since a work so dear must be seen from Madrid.
+  Free workers, enslaved people and convicts built it. In February 1774 the lists name 450 convicts, 271 enslaved people and
+  26 free Africans; the German article speaks of 4,000 enslaved Mexicans from Yucatán.
+  Under Spain it was a prison and a place of execution, and the poet Juan Clemente Zenea was shot here in 1871. Machado's
+  opponents were held here too. In 1959 Che Guevara commanded it; revolutionary courts tried officers, policemen and others
+  of Batista's rule here, and some were sentenced to death and shot. He took part in reviewing the sentences.
+  The English article gives one count of 176 executions while he was in command, and says that estimates run from 55 to 105;
+  the German one speaks of hundreds in 1959 and 1960. The Spanish one says that the trials and executions are disputed for
+  want of fair process. EcuRed's page on the fort passes over them.
+  Its streets, barracks and vaults hold a museum of arms, one on the fort's own history and the Comandancia del Che; Soviet
+  missiles of the crisis of 1962 stand outdoors. The cannon shot of nine o'clock is fired from here.
+  The art biennial and the book fair have used the fort since 1992, by EcuRed; in August 2026 the book fair was held in El
+  Vedado instead, for want of transport. The fort was restored from 1986 to 1992.
