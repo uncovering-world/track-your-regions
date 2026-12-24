@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: garni-temple
+ids: {wikidata: Q684072}
+statements:
+  name: Garni Temple
+  alias: [Գառնու տաճար, Գառնու հեթանոսական տաճար]
+  shape: point
+  location: {value: {lat: 40.112421, lon: 44.730277}, source: "https://en.wikipedia.org/wiki/Garni_Temple", note: "the Russian article agrees; Wikidata's point, 40.112, 44.729, is some 120 m to the west"}
+  placed_in: {value: Armenia > Kotayk > Garni, source: "https://en.wikipedia.org/wiki/Garni_Temple"}
+  part_of:
+    - {value: garni-and-geghard-day-trip, role: member, source: "https://hyurservice.com/en/private-tours-armenia/private-tour-garni-geghard"}
+  stood:
+    - {from: "0077~", until: "1679-06-04", reason: collapsed, source: "https://en.wikipedia.org/wiki/Garni_Temple", note: "the year of a Greek inscription of King Tiridates found in 1945, taken by most scholars for that of the temple; Kamilla Trever suggested 115 to 117 and R. D. Wilkinson a tomb of about 175. An earthquake threw it down; the podium, the bases of the columns and the foot of the walls stayed"}
+    - {from: "1975", source: "https://hy.wikipedia.org/wiki/Գառնու_հեթանոսական_տաճար", note: "put up again from its own stones"}
+  construction:
+    - {until: "0077~", source: "https://en.wikipedia.org/wiki/Garni_Temple", note: "the first building, by the usual dating, under King Tiridates I"}
+    - {from: "1969-01", until: "1975", source: "https://hy.wikipedia.org/wiki/Գառնու_հեթանոսական_տաճար", note: "the rebuilding, approved on 10 December 1968. The Russian article has 1966 to 1976"}
+  maker: {value: Alexander Sahinian, role: architect, source: "https://en.wikipedia.org/wiki/Garni_Temple", note: "of the rebuilding; who built the first is not known"}
+  use: {value: museum, source: "https://armeniahiddengems.aua.am/monument/garni/", note: "the historical and cultural museum reserve of Garni"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/garni-temple", note: "every day 10:00-22:00, 4 euros, by Hyur Service's page read on 24 December 2026. In October 2025 Absolute Armenia gave 1,500 dram (AMD) for a visitor from abroad and 750 for a local"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Garni_Temple
+  picture: "Ancient temple in Garni.jpg"
+kinds:
+  archaeology: {type: site}
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Garni_Temple"
+  - "https://hy.wikipedia.org/wiki/Գառնու_հեթանոսական_տաճար"
+  - "https://ru.wikipedia.org/wiki/Гарни_(храм)"
+  - "https://armeniahiddengems.aua.am/monument/garni/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/garni-temple"
+  - "https://hyurservice.com/en/private-tours-armenia/private-tour-garni-geghard"
+  - "https://absolutearmenia.com/yerevan-to-garni/"
+  - "https://hetq.am/en/article/168718"
+unmodelled: []
+notes: |
+  A small building of Greek and Roman form, with 24 Ionic columns on a high podium, on a spur over the gorge of the Azat. The usual view, above all among Armenian scholars, is that of a temple of the sun god Mihr, built by King Tiridates I in the 1st century.
+  Not all agree. James R. Russell holds that the king's inscription need not speak of this building. R. D. Wilkinson argued in 1982 that nothing proves a temple and that it may be a tomb of the late 2nd century; others name the client king Sohaemus, who died in 180.
+  Kamilla Trever, from whom the view of Mihr's temple comes, had also suggested, in 1947, a temple for the statue of an emperor, and gave it up.
+  After Armenia became Christian it was, some scholars believe, a summer house of the king's sister Khosrovidukht. Armenuhi Magarditchian takes an inscription found inside in 2014 to show that it was made a baptistery between the 5th and the 7th century, and the Arabic ones of the 9th or 10th may
+  point to a mosque.
+  Nikoghayos Buniatian and Konstantine Hovhannisyan put up its lower parts in 1933 and 1934, with mistakes that were undone. About a third of the stones of the rebuilding are the old ones; the new were left without ornament, so that they can be told apart.
+  The old fortress round it, 3.5 ha, is one museum reserve with the temple: the fortress wall with its towers, the ruin of the palace, that of the round church of Saint Sion, of the 7th century or later, a stone with the name of King Argishti I of Urartu, and a Roman bath of the 3rd century.
+  The bath's floor of mosaic, kept in part, has the Greek words "We worked and got nothing"; Hetq wrote in 2022 that water leaking through the roof and walls had harmed it for twenty years.
+  Followers of the old Armenian faith have held it their central shrine since 1990 and keep yearly rites here, above all on 21 March and at Vardavar, so it is filed as a place of worship too. A fountain of 1978 near the temple honours Sahinian's rebuilding.
+  Armenia proposed Garni and the basalt columns under it for its tentative list in March 2025, where they have stood since July 2025; it is not inscribed.

@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khor-virap
+ids: {wikidata: Q1144626}
+statements:
+  name: Khor Virap
+  alias: [Խոր Վիրապ, Khor Virap Monastery]
+  shape: point
+  location: {lat: 39.87833, lon: 44.57611}
+  placed_in: {value: Armenia > Ararat > Lusarat, source: "https://armeniahiddengems.aua.am/monument/khor-virap/"}
+  stood:
+    - {from: "1662", source: "https://hy.wikipedia.org/wiki/Խոր_Վիրապ", note: "the chapel over the pit, the oldest dated building that stands"}
+    - {from: "0642~", until: "", reason: destroyed, source: "https://hy.wikipedia.org/wiki/Խոր_Վիրապ", note: "the first chapel over the pit, by Catholicos Nerses III the Builder. The chapel of 1662 took the place of its ruin; no page read says when it fell"}
+  construction:
+    - {from: "0642~", until: "", source: "https://hy.wikipedia.org/wiki/Խոր_Վիրապ", note: "the first chapel, by Catholicos Nerses III the Builder. The Russian article gives 642 in one place and the 5th century in another, and Absolute Armenia the 5th century"}
+    - {from: "1662", until: "1662", source: "https://hy.wikipedia.org/wiki/Խոր_Վիրապ", note: "the vaulted chapel over the pit, in the place of the ruined one; it stands today. The Russian article has 1661"}
+    - {from: "1666", until: "1669", source: "https://hy.wikipedia.org/wiki/Խոր_Վիրապ", note: "the walls and the buildings inside them, by the monk Davit of Virap"}
+    - {until: "1703", source: "https://hy.wikipedia.org/wiki/Խոր_Վիրապ", note: "the main church, of the Holy Mother of God, rebuilt from the ground. The English article gives this church to 1662"}
+    - {from: "18XX", until: "18XX", source: "https://hy.wikipedia.org/wiki/Խոր_Վիրապ", note: "the belfry at its west front, at the end of the century"}
+  use: {value: monastery, source: "https://en.wikipedia.org/wiki/Khor_Virap", note: "with services in the church; before the first chapel a royal prison"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/khor-virap-monastery", note: "every day 08:30-18:00 and free, by Hyur Service's page read on 24 December 2026; the pit is free too, and the hours are 08:00-18:00 in winter and 08:00-20:00 in summer, by Absolute Armenia in November 2025"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Khor_Virap
+  picture: "Monasterio Khor Virap, Armenia, 2016-10-01, DD 25.jpg"
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Khor_Virap"
+  - "https://hy.wikipedia.org/wiki/Խոր_Վիրապ"
+  - "https://ru.wikipedia.org/wiki/Хор_Вирап"
+  - "https://armeniahiddengems.aua.am/monument/khor-virap/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/khor-virap-monastery"
+  - "https://absolutearmenia.com/khor-virap-monastery/"
+  - "https://barevarmenia.com/things_to_do/khor-virap/"
+  - "https://en.wikivoyage.org/wiki/Artashat"
+  - "https://civilnet.am/en/news/1015850"
+unmodelled:
+  - fact: "By tradition King Tiridates III held Gregory the Illuminator in the pit of Khor Virap for 13 years, until about 301"
+    class: person-tie
+    missing: "a person's tie to a place he was held in, told by tradition"
+notes: |
+  A walled monastery on a low hill in the plain of the Araxes, on the ground of the old capital Artashat. Its name means the deep pit. The king let Gregory out to be healed by him, and then took the Christian faith for the whole land.
+  The pit is under the small chapel, not under the large church: a hole beside the altar and an upright metal ladder lead 6 m down to a round room 4.4 m wide. It is damp and close in summer.
+  Mount Ararat, which stands in Turkey, rises behind it. Wikivoyage sends people early in the morning, for later haze usually sets in. The border is about 100 m away by the English article. It has been shut since 1993, by CivilNet on 8 December 2026,
+  and an agreement of 2022 to open it to people of third countries has not been carried out.
+  Vardan Areveltsi opened a high school here in 1255. The walls and other buildings were repaired in the 1970s and 1980s under Catholicos Vazgen I.
+  Its feast is on the Sunday after Easter, by Barev Armenia. Women cover their heads and dress modestly; men dress modestly too and need not cover theirs, by Absolute Armenia. No page read says whether people of another faith may come to a service.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: garni-gorge
+ids: {wikidata: Q4133851}
+statements:
+  name: Garni Gorge
+  alias: [Գառնու ձոր, Symphony of Stones, Symphony of the Stones, Քարերի սիմֆոնիա, Basalt Organ]
+  shape: area
+  location: {value: {lat: 40.115861, lon: 44.741417}, source: "https://www.wikidata.org/wiki/Q125578794", note: "the point of the item of the columns, some 130 m from the old bridge. The gorge's own item and its English and Armenian articles give 40.11944, 44.72306, about 1 km north-west of the temple, while the gorge lies below the temple and south of the village"}
+  placed_in: {value: Armenia > Kotayk > Garni, source: "https://en.wikipedia.org/wiki/Garni_Gorge"}
+  part_of:
+    - {value: garni-and-geghard-day-trip, role: member, source: "https://hyurservice.com/en/group-tours-armenia/group-tour-garni-geghard-lavash-baking"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/garni-canyon-symphony-stones", note: "1 euro, by Hyur Service's page read on 24 December 2026; 300 dram (AMD), 09:00-18:00, and 200 dram for a car, by Absolute Armenia in June 2025. The ticket is apart from that of the temple"}
+  season_rule: {value: "in winter the road down into the gorge may be closed, and the tours then leave the columns out", source: "https://hyurservice.com/en/group-tours-armenia/group-tour-garni-geghard-lavash-baking"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Garni_Gorge
+  picture: "Sinfonía de las Piedras, valle de Garni, Armenia, 2016-10-02, DD 33.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Garni_Gorge"
+  - "https://hy.wikipedia.org/wiki/Գառնու_ձոր_(Ազատ_գետի_կիրճ)"
+  - "https://ru.wikipedia.org/wiki/Гарни_(ущелье)"
+  - "https://en.wikipedia.org/wiki/Garni_Temple"
+  - "https://hyurservice.com/en/attractions-activities-armenia/garni-canyon-symphony-stones"
+  - "https://hyurservice.com/en/group-tours-armenia/group-tour-garni-geghard-lavash-baking"
+  - "https://absolutearmenia.com/visit-symphony-of-stones-in-garni/"
+  - "https://findarmenia.com/attractions/stone-symphony/"
+  - "https://www.wikidata.org/wiki/Q125578794"
+unmodelled: []
+notes: |
+  The gorge of the river Azat right under the village and the temple of Garni. Its walls are of basalt columns, five- and six-sided and up to nearly 50 m high, left by cooled lava; the stretch where they stand like the pipes of an organ is called the Symphony of Stones.
+  It is protected by law as a monument of nature.
+  From the temple it is about 2 km down to the columns, 35 minutes on foot by Absolute Armenia, and a small car takes people back up for 300 dram. A right turn at the bottom leads to the columns and the old bridge; the left one goes past a fish farm to the Khosrov reserve
+  and Havuts Tar. The bridge, the temple and the reserve have files of their own.
+  Rocks fall in some places, and signs tell people not to stand there for long. Absolute Armenia calls the way along the columns fit for wheelchairs.
+  Armenia proposed the columns with the temple for its tentative list in March 2025, and they have stood on it since July 2025. They are not in the World Heritage property of Geghard, which is higher up the river.

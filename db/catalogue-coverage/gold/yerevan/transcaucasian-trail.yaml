@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: transcaucasian-trail
+ids: {wikidata: Q55636112}
+statements:
+  name: Transcaucasian Trail
+  alias: [TCT]
+  shape: line
+  placed_in:
+    - {value: Armenia > Tavush, source: "https://transcaucasiantrail.org/en/hike/dilijan-national-park-armenia/", note: "the stretch through Dilijan National Park"}
+    - {value: Armenia > Vayots Dzor, source: "https://transcaucasiantrail.org/en/explore-the-trail/"}
+    - {value: Armenia > Syunik, source: "https://transcaucasiantrail.org/en/explore-the-trail/"}
+    - {value: Armenia > Lori, source: "https://transcaucasiantrail.org/en/group-hikes/lori-and-tavush-2026/", note: "sections walked on the association's trek of September 2026"}
+    - {value: Armenia > Gegharkunik, source: "https://transcaucasiantrail.org/en/explore-the-trail/", note: "the stretch over the Geghama mountains"}
+    - {value: Georgia, source: "https://transcaucasiantrail.org/en/explore-the-trail/"}
+    - {value: Azerbaijan, source: "https://transcaucasiantrail.org/en/explore-the-trail/"}
+  length_km: {value: 1750, source: "https://en.wikipedia.org/wiki/Transcaucasian_Trail", note: "the paths finished by 2025; the trail's own page, last changed in April 2025, says more than 1,500 km can be walked. The way across Armenia is 816 km and its stretch at Dilijan 80 km, by the trail's own page, which plans 3,000 km in all"}
+  access: {value: open, source: "https://transcaucasiantrail.org/en/hike/thru-hike-armenia/frequently-asked-questions/", note: "most of it needs no permit; one reports to the rangers in some reserves, and some parks ask a small fee; for Arevik National Park and the border of the Shikahogh reserve one registers. By the trail's own page, last changed in December 2022"}
+  season: {value: "open:06/10~", source: "https://transcaucasiantrail.org/en/hike/thru-hike-armenia/frequently-asked-questions/", note: "for the whole way across Armenia, early June to mid-October; the high Geghama mountains lie under snow from October to June"}
+  season_rule: {value: "early June to mid-October; earlier or later there may be snow in the higher mountains", source: "https://transcaucasiantrail.org/en/hike/thru-hike-armenia/frequently-asked-questions/"}
+  visible: something
+  website: https://transcaucasiantrail.org/
+  wikipedia_url: https://en.wikipedia.org/wiki/Transcaucasian_Trail
+  picture: "Transcaucasian Trail Blaze.jpg"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Transcaucasian_Trail"
+  - "https://transcaucasiantrail.org/en/explore-the-trail/"
+  - "https://transcaucasiantrail.org/en/hike/dilijan-national-park-armenia/"
+  - "https://transcaucasiantrail.org/en/hike/thru-hike-armenia/frequently-asked-questions/"
+  - "https://transcaucasiantrail.org/en/group-hikes/lori-and-tavush-2026/"
+unmodelled:
+  - fact: "The Transcaucasian Trail was begun in 2015 and 2016 by Paul Stephens, Jeff Haack and Tom Allen"
+    class: first-date
+    missing: "the year a route was first laid out"
+notes: |
+  A long walking route in the making through Armenia, Georgia and Azerbaijan, built with volunteers. It is not marked all the way.
+  One stretch near Yerevan goes through Dilijan National Park: 80 km, 4 to 5 days, built in 2017, with red and white blazes, from Khachardzan to Hovk, by way of forest and close to Haghartsin and Goshavank. The association warns of dogs that guard the herds, of lightning in summer and of rivers in high water.
+  The way across Armenia takes 25 to 45 days. The association leads groups too, in 2026 through Lori and Tavush, and has walks on snowshoes in January 2027.

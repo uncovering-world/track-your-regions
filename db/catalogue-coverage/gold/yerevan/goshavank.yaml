@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: goshavank
+ids: {wikidata: Q429012}
+statements:
+  name: Goshavank
+  alias: [Գոշավանք, Nor Getik, Նոր Գետիկ, Goshavank Monastery]
+  shape: point
+  location: {lat: 40.72988, lon: 44.99773}
+  placed_in: {value: Armenia > Tavush > Gosh, source: "https://en.wikipedia.org/wiki/Goshavank"}
+  within: {value: dilijan-national-park, source: "https://en.wikipedia.org/wiki/Dilijan_National_Park"}
+  part_of:
+    - {value: lake-sevan-and-dilijan-day-trip, role: member, source: "https://hyurservice.com/en/group-tours-armenia/group-tour-lake-sevan-dilijan-haghartsin-goshavank"}
+    - {value: transcaucasian-trail, role: member, source: "https://transcaucasiantrail.org/en/hike/dilijan-national-park-armenia/", note: "the trail passes close by it"}
+  founded: {from: "1188", source: "https://hy.wikipedia.org/wiki/Գոշավանք", note: "by Mkhitar Gosh with the help of Prince Ivane, for the monks of Getik, which an earthquake had destroyed"}
+  stood: {from: "1196", source: "https://armeniahiddengems.aua.am/monument/goshavank-monastery-complex/", note: "the first of the churches that stand"}
+  construction:
+    - {from: "1191", until: "1196", source: "https://armeniahiddengems.aua.am/monument/goshavank-monastery-complex/", note: "the Church of the Holy Mother of God"}
+    - {from: "1197", until: "1203", source: "https://armeniahiddengems.aua.am/monument/goshavank-monastery-complex/", note: "its gavit"}
+    - {from: "1208", until: "1241", source: "https://ru.wikipedia.org/wiki/Гошаванк", note: "the Church of Saint Gregory"}
+    - {from: "1237", until: "1241", source: "https://hy.wikipedia.org/wiki/Գոշավանք", note: "the small Church of Saint Gregory the Illuminator, by Prince Grigor Tgha"}
+    - {until: "1241", source: "https://hy.wikipedia.org/wiki/Գոշավանք", note: "the house of books, first with a wooden roof"}
+    - {until: "1254", source: "https://en.wikipedia.org/wiki/Goshavank", note: "the chapel of Saint Hripsime on the slope across; the Armenian and Russian articles have 1208. The Armenian one also has a church of Saint George of 1254 by the tomb of Mkhitar Gosh"}
+    - {until: "1291", source: "https://hy.wikipedia.org/wiki/Գոշավանք", note: "the house of books vaulted in stone, with a church and a belfry above it"}
+  maker:
+    - {value: Mkhitar Hyusn, role: architect, source: "https://armeniahiddengems.aua.am/monument/goshavank-monastery-complex/", note: "the Holy Mother of God; its gavit too, by the Armenian article. Hyusn means the Carpenter"}
+    - {value: Zakios, role: architect, source: "https://hy.wikipedia.org/wiki/Գոշավանք", note: "the vault and the belfry of 1291"}
+    - {value: Grigor, role: architect, source: "https://hy.wikipedia.org/wiki/Գոշավանք", note: "the same, with Zakios"}
+  use:
+    - {value: monastery, from: "1188", until: "18XX", source: "https://hy.wikipedia.org/wiki/Գոշավանք", note: "until the end of the century"}
+    - {value: museum, from: "1972", source: "https://hy.wikipedia.org/wiki/Գոշավանք", note: "the year its museum opened; the American University of Armenia's page has it a reserve since 1974"}
+    - {value: church, from: "2001", source: "https://armeniahiddengems.aua.am/monument/goshavank-monastery-complex/", note: "the year the state gave it back to the Mother See of Holy Etchmiadzin"}
+  not_in_worship: {from: "18XX", until: "2001", source: "https://hy.wikipedia.org/wiki/Գոշավանք", note: "monastic life ended at the end of the 19th century; the year it was given back to the Church is the American University of Armenia's"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/goshavank-monastery", note: "every day 09:00-19:00 and free, by Hyur Service's page read on 24 December 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Goshavank
+  picture: "Goshavank general view.jpg"
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Goshavank"
+  - "https://hy.wikipedia.org/wiki/Գոշավանք"
+  - "https://ru.wikipedia.org/wiki/Гошаванк"
+  - "https://armeniahiddengems.aua.am/monument/goshavank-monastery-complex/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/goshavank-monastery"
+  - "https://hyurservice.com/en/group-tours-armenia/group-tour-lake-sevan-dilijan-haghartsin-goshavank"
+  - "https://en.wikipedia.org/wiki/Dilijan_National_Park"
+  - "https://en.wikipedia.org/wiki/Dilijan"
+  - "https://transcaucasiantrail.org/en/hike/dilijan-national-park-armenia/"
+unmodelled:
+  - fact: "Mkhitar Gosh, writer of fables and of the first criminal code, led the monastery until he died in 1213, and a chapel across the gorge from it is held to be his tomb"
+    class: person-tie
+    missing: "a person's tie to a place he lived and worked in, and to the place of his grave"
+notes: |
+  A monastery on the edge of the village of Gosh, once a great school: the historian Kirakos of Gandzak was taught here. It was called Nor Getik, New Getik, and took the name of its founder after his death.
+  Beside the door of the small Church of the Illuminator stands a khachkar of 1291 by Poghos, cut as fine as lace and held to be one of the best there are. Its twin was moved to the History Museum of Armenia in 1935, or in 1936 by the American University of Armenia's page.
+  The bell tower over the house of books has a church of two altars on its upper floor; its belfry on columns is gone, by the Armenian article.
+  The churches were restored in 1957 to 1966 and again in 2014 to 2017.
+  By the English article on Dilijan a keeper opens the main church, and one room asks a fee; it names no sum and no year.
+  Women are asked to dress modestly, with nothing too open, by Hyur Service's page of its tour. No page read says whether people of another faith may come to a service.

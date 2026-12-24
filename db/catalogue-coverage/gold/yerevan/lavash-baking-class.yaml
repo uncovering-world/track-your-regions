@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lavash-baking-class
+statements:
+  name: Lavash baking class
+  shape: none
+  is_class: true
+  placed_in: {value: Armenia > Kotayk > Garni, source: "https://hyurservice.com/en/group-tours-armenia/group-tour-garni-geghard-lavash-baking"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/lavash-baking-masterclass", note: "by booking: 26 euros for a group of 1 to 10, by Hyur Service's page read on 24 December 2026; also a part of its tours to Garni and Geghard, 29 euros a person in a group"}
+  picture: "Garni - Armenia (2912082636).jpg"
+kinds:
+  food-experiences: {}
+sources:
+  - "https://hyurservice.com/en/attractions-activities-armenia/lavash-baking-masterclass"
+  - "https://hyurservice.com/en/group-tours-armenia/group-tour-garni-geghard-lavash-baking"
+  - "https://hyurservice.com/en/private-tours-armenia/private-tour-garni-geghard-lavash"
+unmodelled:
+  - fact: "Classes in baking lavash have no single place: the firms name the tour and not the house"
+    class: one-of-many-places
+    missing: "an open set of hosts; held_at would have to state it whole, and the hosts have no file"
+notes: |
+  Guests roll out the dough, bake their own sheet of thin bread in the heat of the tonir, the Armenian oven, and eat it with greens and cheese. In a tour it takes 15 to 20 minutes; in the group tour it is mainly a showing with a taste, and who wants to bake tells the guide early.
+  A larger group pays more: 39 euros for 11 to 15 people, 118 for 41 to 50.
+  The bread itself has a file of its own, lavash.
+  No Wikidata item: it is a class of activity.

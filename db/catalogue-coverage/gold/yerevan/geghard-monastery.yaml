@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: geghard-monastery
+ids: {wikidata: Q499285, whc: "960"}
+statements:
+  name: Geghard Monastery
+  alias: [Գեղարդի վանք, Geghard, Geghardavank, Ayrivank, Այրիվանք]
+  shape: area
+  location: {lat: 40.14047, lon: 44.81859}
+  outline: {osm: way/405284197}
+  placed_in: {value: Armenia > Kotayk > Goght, source: "https://hy.wikipedia.org/wiki/Գեղարդի_վանք"}
+  part_of:
+    - {value: garni-and-geghard-day-trip, role: member, source: "https://hyurservice.com/en/private-tours-armenia/private-tour-garni-geghard"}
+  stood:
+    - {from: "11XX", source: "https://en.wikipedia.org/wiki/Geghard", note: "the chapel of Gregory the Illuminator was built before 1177, and inscriptions begin in the 1160s. The Armenian article has the monastery rebuilt and walled after the 920s, with no year"}
+    - {from: "03XX?", until: "0923", reason: destroyed, source: "https://en.wikipedia.org/wiki/Geghard", note: "the first monastery, Ayrivank, by tradition of Gregory the Illuminator; burnt by the Arabs under Nasr, and nothing of its buildings is left. The Armenian article has 926"}
+  construction:
+    - {until: "1177", source: "https://en.wikipedia.org/wiki/Geghard", note: "the chapel of Gregory the Illuminator, once of the Mother of God, partly cut in the rock 100 m before the gate"}
+    - {from: "1215", until: "1215", source: "https://en.wikipedia.org/wiki/Geghard", note: "the main church, the Katoghike, under the brothers Zakare and Ivane"}
+    - {from: "1215", until: "1225", source: "https://hy.wikipedia.org/wiki/Գեղարդի_վանք", note: "the porch hall, the gavit, at its west side"}
+    - {from: "124X", until: "124X", source: "https://en.wikipedia.org/wiki/Geghard", note: "the first church cut whole in the rock, Avazan, with the spring in it. The Armenian article has it built by Prince Prosh Khaghbakian in the 1230s to the 1250s"}
+    - {from: "1260", until: "1260", source: "https://hy.wikipedia.org/wiki/Գեղարդի_վանք", note: "two rock-cut chambers of the main church"}
+    - {from: "1283", until: "1283", source: "https://en.wikipedia.org/wiki/Geghard", note: "the second rock-cut church, of the Mother of God, and the tomb hall of the Proshyan princes before it"}
+    - {from: "1288", until: "1288", source: "https://hy.wikipedia.org/wiki/Գեղարդի_վանք", note: "the upper tomb hall, for Papak Proshyan and his wife Ruzukan"}
+    - {from: "1684", until: "1684", source: "https://hy.wikipedia.org/wiki/Գեղարդի_վանք", note: "the wall with its towers and the houses and stores along it, after the earthquake of 1679. The English article gives the ramparts to the 12th or 13th century"}
+    - {from: "1708", until: "1708", source: "https://hy.wikipedia.org/wiki/Գեղարդի_վանք", note: "the arched west gate, by the monk Daniel Proshyan"}
+    - {from: "187X", until: "187X", source: "https://hy.wikipedia.org/wiki/Գեղարդի_վանք", note: "the school, by the abbot Rafayel Shirakatsi"}
+    - {from: "1968", until: "1971", source: "https://en.wikipedia.org/wiki/Geghard", note: "the houses of one and two floors round the yard, built anew, as they had been in the 17th century"}
+  maker: {value: Galdzak, role: architect, source: "https://en.wikipedia.org/wiki/Geghard", note: "his name is cut in the first rock church; the later rock-cut rooms are given to him as probable"}
+  use: {value: monastery, source: "https://armeniahiddengems.aua.am/monument/geghard-monastery/", note: "standing and working"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/geghard-monastery", note: "every day 08:00-19:30 and free, by Hyur Service's page read on 24 December 2026; 09:00-20:00 by Absolute Armenia in August 2025, with 200 dram (AMD) for a car"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Geghard
+  picture: "Monasterio de Geghard, Armenia, 2016-10-02, DD 63.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2000", source: "https://de.wikipedia.org/wiki/Kloster_Geghard"}
+    criterion: [ii]
+    area_ha: {value: 2.7, source: "https://de.wikipedia.org/wiki/Kloster_Geghard"}
+    buffer_ha: {value: 40, source: "https://de.wikipedia.org/wiki/Kloster_Geghard"}
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Geghard"
+  - "https://hy.wikipedia.org/wiki/Գեղարդի_վանք"
+  - "https://ru.wikipedia.org/wiki/Гегард"
+  - "https://de.wikipedia.org/wiki/Kloster_Geghard"
+  - "https://armeniahiddengems.aua.am/monument/geghard-monastery/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/geghard-monastery"
+  - "https://hyurservice.com/en/private-tours-armenia/private-tour-garni-geghard"
+  - "https://hyurservice.com/en/group-tours-armenia/group-tour-garni-geghard-lavash-baking"
+  - "https://absolutearmenia.com/geghard-monastery/"
+  - "https://en.wikipedia.org/wiki/Holy_Lance"
+unmodelled:
+  - fact: "The second rock-cut church and the tomb halls of Geghard are probably the work of the same Galdzak whose name stands in the first"
+    class: attributed-maker
+    missing: "a maker held by attribution, apart from one a source gives as known"
+  - fact: "The historians Mkhitar and Simeon of Ayrivank lived and wrote in Geghard Monastery, Mkhitar in the 13th century in one of its cave cells"
+    class: person-tie
+    missing: "a person's tie to a place they lived and worked in"
+notes: |
+  A monastery in the upper gorge of the Azat, partly built and partly cut into the cliff; by the Russian article the river under it is the Goght, a tributary. Behind the church of 1215 and its gavit lie two churches and two tomb halls hewn out of the rock.
+  The gavit, the two churches and the upper hall are lit through openings in their vaults. A spring rises in the first church. The acoustics of the upper hall are extraordinary. On the wall of the lower one are two lions on a chain and an eagle with a lamb, taken for the arms of the Proshyans.
+  The World Heritage property is called Monastery of Geghard and the Upper Azat Valley, number 960. By the German article it is the ground of the monastery down to the river, with a buffer
+  on both banks: Garni, its temple and the columns under it are not in it. Since 7 December 2018 it has the enhanced protection of a protocol to the Hague Convention of 1954.
+  The name means the monastery of the spear. The lance the church holds to be that of the Passion was kept here, for 500 years by the Armenian article, and is now in the treasury at Etchmiadzin. The name is first
+  recorded in 1250; the older one, Ayrivank, means the monastery of the caves. The lance's silver case was made in 1687.
+  Prince Prosh Khaghbakian bought the monastery in the 1240s for his family's burials. Earthquakes struck in 1127, 1679 and 1840. By the German article the monastery stood empty from 1679 until monks of Etchmiadzin came back after the Russian conquest; the Armenian one
+  has it mended in 1684 and buying land in the 1730s. A large rock hall of the 13th century on the west side of the monastery, by one Mkrtich, was dug out in 1932 under Toros Toramanian and fell in 1967. The whole was restored in 1958 to 1987 under Catholicos Vazgen I.
+  Khachkars stand and are cut all about, one of 1213 by Timot and Mkhitar. Those on the wall by the road up are copies, set up in the 21st century, of the stones of the graveyard of Jugha in Nakhchivan, which Azerbaijan destroyed. People throw pebbles at ledges by the entrance for a wish, and a table by the east gate serves the offering of animals. The great days of pilgrimage are Vardavar and the
+  Assumption. Hyur Service asks women who join its tour to avoid revealing clothing in churches and monasteries. No page read sets a rule for people of other faiths.

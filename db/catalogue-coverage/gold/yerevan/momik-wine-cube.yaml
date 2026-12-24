@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: momik-wine-cube
+statements:
+  name: Momik WineCube
+  alias: [Momik Wines, Momik Winery]
+  shape: point
+  location: {value: {lat: 39.71873253, lon: 45.16273197}, source: "https://en.wikivoyage.org/wiki/Areni"}
+  placed_in: {value: Armenia > Vayots Dzor > Areni, source: "https://absolutearmenia.com/?p=8103"}
+  use: {value: winery, source: "https://absolutearmenia.com/?p=8103"}
+  access: {value: open, source: "https://absolutearmenia.com/?p=8103", note: "tastings of 1 to 2 hours, Tuesday to Sunday 11:00-18:00, booked 24 hours ahead, by Absolute Armenia's page last changed on 11 September 2025; no price is given"}
+  season: {value: "open:03/11", source: "https://absolutearmenia.com/?p=8103"}
+  season_rule: {value: "from March to November", source: "https://absolutearmenia.com/?p=8103"}
+  visible: something
+  website: {value: "https://www.facebook.com/MomikWines", source: "https://en.wikivoyage.org/wiki/Areni", note: "not opened"}
+  picture: {rule: "the tasting room called WineCube over the vines at Areni", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://absolutearmenia.com/?p=8103"
+  - "https://en.wikivoyage.org/wiki/Areni"
+unmodelled:
+  - fact: "Momik Wines has sold its wine under this name since 2018"
+    class: first-date
+    missing: "the year a brand was first sold"
+notes: |
+  A small family winery at Areni: a tasting room above the vines of Nver Ghazaryan and his wife Narine. The family has had the vineyard for more than 40 years, of the Areni grape. The wine is kept in clay jars, called karas, or in barrels.
+  It is named after Momik, the medieval architect and sculptor. Narine carves limestone and shows the craft to guests.
+  They won a prize for the best home-made wine at the Areni festival in 2011. When the tasting room was built no page read says.
+  No Wikidata item was found.

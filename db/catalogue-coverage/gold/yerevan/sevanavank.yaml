@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sevanavank
+ids: {wikidata: Q766455}
+statements:
+  name: Sevanavank
+  alias: [Սևանավանք, Sevan Monastery]
+  shape: point
+  location: {lat: 40.56392, lon: 45.01081}
+  placed_in: {value: Armenia > Gegharkunik > Sevan, source: "https://armeniahiddengems.aua.am/monument/sevanavank/"}
+  part_of:
+    - {value: lake-sevan-and-dilijan-day-trip, role: member, source: "https://hyurservice.com/en/group-tours-armenia/group-tour-lake-sevan-dilijan-haghartsin-goshavank"}
+  stood: {from: "0874", source: "https://en.wikipedia.org/wiki/Sevanavank", note: "the two churches that stand, by an inscription. By tradition Gregory the Illuminator built the first church here in 305; it is a ruin"}
+  use:
+    - {value: monastery, from: "0874", until: "1930", source: "https://ru.wikipedia.org/wiki/Севанаванк", note: "the year the last monk left"}
+    - {value: church, from: "1990", source: "https://hy.wikipedia.org/wiki/Սևանավանք", note: "the year it was given back to the Armenian Church, after a time as a museum; both churches are in use today by the American University of Armenia's page"}
+  not_in_worship: {from: "1930", until: "1990", source: "https://hy.wikipedia.org/wiki/Սևանավանք", note: "a museum for a part of this time; that the last monk left in 1930 is the Russian article's"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/sevanavank-monastery", note: "Monday to Friday 09:00-18:00, Saturday and Sunday 09:00-19:00, free, by Hyur Service's page read on 24 December 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Sevanavank
+  picture: "Սևանի վանական համալիր ՄԲ 29.jpg"
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Sevanavank"
+  - "https://hy.wikipedia.org/wiki/Սևանավանք"
+  - "https://ru.wikipedia.org/wiki/Севанаванк"
+  - "https://armeniahiddengems.aua.am/monument/sevanavank/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/sevanavank-monastery"
+  - "https://hyurservice.com/en/group-tours-armenia/group-tour-lake-sevan-dilijan-haghartsin-goshavank"
+  - "https://armenpress.am/en/article/1265596"
+unmodelled:
+  - fact: "King Ashot II lived for a time in the monastery of Sevan and fought an Arab army on the shore beside it"
+    class: person-tie
+    missing: "a person's tie to a place he lived in"
+notes: |
+  Two small churches of the 9th century, of basalt and grey tuff, on a hill over Lake Sevan. Princess Mariam, daughter of Ashot Bagratuni, had them built with the monk Mashtots, later catholicos.
+  They stood on an island. When the lake was let out for power and fields the island became a peninsula, in the 1950s by the American University of Armenia's page, and one walks there.
+  One church is that of the Holy Apostles; the other is called Surb Karapet by the Armenian article and the Holy Mother of God by the English and the Russian and by the University, which has Karapet as a later name of the first.
+  A gavit with carved wooden capitals stood until the 1930s: the capitals are in the History Museum of Armenia and the Hermitage. Two carved doors, of 1176 and 1522, are in the History Museum too. A khachkar of 1653 by Trdat stands by the wall.
+  The monks were sent here from Etchmiadzin for their sins, by the English article, and lived without meat and wine. The churches were restored in 1956 and 1957. A seminary, the Vazgenian, founded in 1990, works on the peninsula.
+  Women are asked to dress modestly, with nothing too open, by Hyur Service's page of its tour. No page read says whether people of another faith may come to a service.

@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: haghartsin
+ids: {wikidata: Q2606479}
+statements:
+  name: Haghartsin Monastery
+  alias: [Հաղարծին, Հաղարծնի վանք, Haghartsin]
+  shape: point
+  location: {lat: 40.80178, lon: 44.89075}
+  placed_in: {value: Armenia > Tavush > Haghartsin, source: "https://en.wikipedia.org/wiki/Haghartsin_Monastery", note: "near Dilijan"}
+  within: {value: dilijan-national-park, source: "https://en.wikipedia.org/wiki/Dilijan_National_Park"}
+  part_of:
+    - {value: lake-sevan-and-dilijan-day-trip, role: member, source: "https://hyurservice.com/en/group-tours-armenia/group-tour-lake-sevan-dilijan-haghartsin-goshavank"}
+    - {value: transcaucasian-trail, role: member, source: "https://en.wikipedia.org/wiki/Haghartsin_Monastery", note: "since 2017"}
+  stood: {from: "09XX~", source: "https://hy.wikipedia.org/wiki/Հաղարծնի_վանք", note: "the Church of Saint Gregory; the American University of Armenia's page has the 10th or 11th century. The Seljuks all but destroyed the monastery, and it was renewed by 1184"}
+  construction:
+    - {from: "11XX", until: "11XX", source: "https://hy.wikipedia.org/wiki/Հաղարծնի_վանք", note: "the gavit of Saint Gregory, of the end of the century"}
+    - {from: "1194", until: "1194", source: "https://armeniahiddengems.aua.am/monument/haghartsin-monastery-complex/", note: "the small Katoghike chapel beside Saint Gregory"}
+    - {until: "1244", source: "https://en.wikipedia.org/wiki/Haghartsin_Monastery", note: "the small Church of Saint Stephen"}
+    - {until: "1248", source: "https://hy.wikipedia.org/wiki/Հաղարծնի_վանք", note: "the refectory"}
+    - {until: "1281", source: "https://hy.wikipedia.org/wiki/Հաղարծնի_վանք", note: "the main church, of the Holy Mother of God, perhaps on an older one"}
+  maker: {value: Minas, role: architect, source: "https://hy.wikipedia.org/wiki/Հաղարծնի_վանք", note: "the refectory; his name is cut inside it"}
+  use: {value: monastery, source: "https://en.wikipedia.org/wiki/Haghartsin_Monastery"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/haghartsin-monastery", note: "every day 09:00-18:00 and free, by Hyur Service's page read on 24 December 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Haghartsin_Monastery
+  picture: "Haghartsin Monastery 2022.jpg"
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Haghartsin_Monastery"
+  - "https://hy.wikipedia.org/wiki/Հաղարծնի_վանք"
+  - "https://ru.wikipedia.org/wiki/Агарцин_(монастырь)"
+  - "https://armeniahiddengems.aua.am/monument/haghartsin-monastery-complex/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/haghartsin-monastery"
+  - "https://hyurservice.com/en/group-tours-armenia/group-tour-lake-sevan-dilijan-haghartsin-goshavank"
+  - "https://armenpress.am/en/article/741409"
+  - "https://en.wikipedia.org/wiki/Dilijan_National_Park"
+  - "https://en.wikipedia.org/wiki/Dilijan"
+unmodelled:
+  - fact: "The musician Khachatur of Taron was abbot of Haghartsin at the end of the 12th century"
+    class: person-tie
+    missing: "a person's tie to a place he lived and worked in"
+notes: |
+  A monastery in a forest valley above Dilijan: three churches, a gavit, chapels and a refectory of 1248 whose stone roof rests on crossed arches. The only other hall of that kind in Armenia is at Haghpat.
+  A school of church music worked here. By the south wall are graves with the names of kings, held to be of the Kiurikian house, a branch of the Bagratuni; by another view they are the Bagratuni kings Smbat II and Gagik I, by the English article.
+  A bronze cauldron of 1232 found here, with lions for handles, is in the History Museum of Armenia. The khachkar by the south door is by Poghos.
+  The Persian shah Agha Mohammad had the monastery destroyed at the end of the 18th century; it was in use again in 1862.
+  The whole was restored with money of the ruler of Sharjah, Sheikh Sultan bin Mohammed al-Qasimi, and opened again in October 2013 with a new road, by Armenpress; the English article has the work in 2011.
+  A priest lives at the monastery, and weddings and baptisms are kept in it. Women are asked to dress modestly, with nothing too open, by Hyur Service's page of its tour. No page read says whether people of another faith may come to a service.

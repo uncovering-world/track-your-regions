@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: garni-gorge-bridge
+ids: {wikidata: Q42956308}
+statements:
+  name: Garni Gorge Bridge
+  alias: [Azat Bridge, Ազատ կամուրջ]
+  shape: point
+  location: {lat: 40.11639, lon: 44.74273}
+  placed_in: {value: Armenia > Kotayk > Garni, source: "https://hy.wikipedia.org/wiki/Ազատ_(կամուրջ)"}
+  within: {value: garni-gorge, source: "https://absolutearmenia.com/visit-symphony-of-stones-in-garni/"}
+  stood: {from: "10XX~", source: "https://hy.wikipedia.org/wiki/Ազատ_(կամուրջ)", note: "of the 11th to 12th century; the article on the gorge says the 11th, Barev Armenia the 13th"}
+  construction: {from: "10XX", until: "11XX", source: "https://hy.wikipedia.org/wiki/Ազատ_(կամուրջ)", note: "the two centuries are bounds: the page gives no year"}
+  access: {value: open, source: "https://absolutearmenia.com/visit-symphony-of-stones-in-garni/", note: "\"the bridge has free access\", in June 2025; it stands in the ground of the Symphony of Stones, whose ticket was then 300 dram (AMD)"}
+  visible: something
+  wikipedia_url: "https://hy.wikipedia.org/wiki/Ազատ_(կամուրջ)"
+  picture: "Bridge on Azat River.JPG"
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - "https://hy.wikipedia.org/wiki/Ազատ_(կամուրջ)"
+  - "https://en.wikipedia.org/wiki/Garni_Gorge"
+  - "https://absolutearmenia.com/visit-symphony-of-stones-in-garni/"
+  - "https://barevarmenia.com/things_to_do/garni-gorge/"
+  - "https://www.wikidata.org/wiki/Q42956308"
+unmodelled: []
+notes: |
+  A stone bridge of one arch over the Azat, south-east of the village of Garni, with a span of about 10 m. It is of basalt laid in mortar, its vault and the arches of its faces of red and black tuff.
+  It joins the village with Havuts Tar and the other monasteries on the left bank.
+  It was mended several times in the 17th and 18th centuries, faced with tuff in part in 2009, when a part of it was left in a dangerous state, and restored in 2012. No page read names its builder.

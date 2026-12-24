@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: garni-and-geghard-day-trip
+statements:
+  name: Garni and Geghard day trip
+  shape: line
+  placed_in:
+    - {value: Armenia > Yerevan, source: "https://hyurservice.com/en/group-tours-armenia/group-tour-garni-geghard-lavash-baking", note: "where it starts"}
+    - {value: Armenia > Kotayk > Garni, source: "https://hyurservice.com/en/private-tours-armenia/private-tour-garni-geghard"}
+    - {value: Armenia > Kotayk > Goght, source: "https://hyurservice.com/en/private-tours-armenia/private-tour-garni-geghard"}
+  access: {value: open, source: "https://hyurservice.com/en/group-tours-armenia/group-tour-garni-geghard-lavash-baking", note: "on one's own, or with a guide: Hyur Service sells a group tour of Garni, the Symphony of Stones, Geghard and a baking of lavash, 5 to 6 hours, 29 euros a person, half for a child of 3 to 8 and free under 3, by its page read on 24 December 2026; a car with a driver for two, 4 to 5 hours, is 77 euros, with a guide and the tickets apart"}
+  season_rule: {value: "in winter the road down into the gorge may be closed, and Hyur Service's tour then puts a class in making sweet sujukh in the place of the Symphony of Stones", source: "https://hyurservice.com/en/group-tours-armenia/group-tour-garni-geghard-lavash-baking"}
+  visible: something
+  picture: "Garni Canyon, Azat River Valley, Armenia.jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://hyurservice.com/en/private-tours-armenia/private-tour-garni-geghard"
+  - "https://hyurservice.com/en/group-tours-armenia/group-tour-garni-geghard-lavash-baking"
+  - "https://findarmenia.com/excursions/garni-geghard-stone-symphony/"
+  - "https://absolutearmenia.com/yerevan-to-garni/"
+  - "https://absolutearmenia.com/geghard-monastery/"
+  - "https://en.wikivoyage.org/wiki/Garni"
+unmodelled: []
+notes: |
+  Half a day east of Yerevan: the temple of Garni, the basalt columns in the gorge under it, and the rock-cut monastery of Geghard up the valley. It is 90 km there and back by Hyur Service, whose tours stop first at the Arch of Charents for its view of Mount Ararat.
+  The group tours leave from 96 Nalbandyan Street at 10:00, on Mondays and Saturdays, and on Thursdays too in winter. Find Armenia sells the same way in 5.5 hours, the tickets not included.
+  Buses go to Garni from the Gai Bus Station for 300 to 500 dram (AMD), by Absolute Armenia in October 2025; its page on Geghard, of August 2025, has a minibus from the same station to the monastery about every 40 minutes, when it is full, for 250 dram.
+  Wikivoyage, with no date, has it go only as far as Goght, and to Geghard for more money.
+  The stops have files of their own, and their membership is theirs to state. The line is not drawn. No Wikidata item.

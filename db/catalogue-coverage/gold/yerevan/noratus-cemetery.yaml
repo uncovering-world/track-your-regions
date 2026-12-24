@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: noratus-cemetery
+ids: {wikidata: Q2705445}
+statements:
+  name: Noratus Cemetery
+  alias: [Նորատուսի գերեզմանատուն, Noraduz, Noraduz Cemetery]
+  shape: area
+  location: {lat: 40.3739, lon: 45.1812}
+  outline: {osm: way/184489916}
+  placed_in: {value: Armenia > Gegharkunik > Noratus, source: "https://en.wikipedia.org/wiki/Noratus_Cemetery"}
+  stood: {from: "09XX", source: "https://en.wikipedia.org/wiki/Noratus_Cemetery", note: "the oldest khachkars, of the end of the century; the American University of Armenia's page begins with the 9th"}
+  use: {value: cemetery, from: "09XX", source: "https://en.wikipedia.org/wiki/Noratus_Cemetery"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/noratus-crosstones", note: "free, by Hyur Service's page read on 24 December 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Noratus_Cemetery
+  picture: "Noratus cemetery, Armenia.jpg"
+kinds:
+  cemeteries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Noratus_Cemetery"
+  - "https://hy.wikipedia.org/wiki/Նորատուսի_գերեզմանատուն"
+  - "https://ru.wikipedia.org/wiki/Норатус_(кладбище)"
+  - "https://armeniahiddengems.aua.am/monument/noratus/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/noratus-crosstones"
+  - "https://hyurservice.com/en/attractions-activities-armenia/khachkar-carving-masterclass-noratus"
+  - "https://absolutearmenia.com/yerevan-to-noratus-cemetery/"
+  - "https://en.wikipedia.org/wiki/Khachkar"
+unmodelled: []
+notes: |
+  The largest field of old khachkars, the carved cross-stones of Armenia, that is left: that of Old Julfa, once larger, was destroyed.
+  How many there are the pages do not agree. The English article says almost a thousand, on 7 ha; that on khachkars says around 900. The American University of Armenia's page counts more than 400 khachkars and gravestones on the state's list, on about 1 ha, of the 9th to the 18th century,
+  most of the 13th to the 17th.
+  The best known carver is Kiram Kazmogh, who lived from 1551 to 1610; Arakel and Meliset worked in his time. Some gravestones show people at feasts and at their crafts.
+  Two chapels stand among them, one of the 13th century and one of 1714.
+  A legend has the villagers put helmets and swords on the stones, so that an army of Timur took them for soldiers and withdrew. The monk Ter Karapet, buried here by his own wish, is said to take away fear.
+  No bus goes straight there from Yerevan: minibus 326 goes from the north bus station to Gavar for about 1,100 dram (AMD), and another from Gavar to the village until about 14:30, by Absolute Armenia in June 2025.
+  A lesson in carving khachkars is sold in the village, by booking: 26 euros for 1 to 6 people, by Hyur Service, read on 24 December 2026.

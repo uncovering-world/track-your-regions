@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dilijan-national-park
+ids: {wikidata: Q1984244}
+statements:
+  name: Dilijan National Park
+  alias: [Դիլիջան ազգային պարկ]
+  shape: area
+  location: {lat: 40.65639, lon: 45.02139}
+  outline: {osm: relation/7594000}
+  placed_in: {value: Armenia > Tavush, source: "https://en.wikipedia.org/wiki/Dilijan_National_Park"}
+  founded: {from: "1958", source: "https://en.wikipedia.org/wiki/Dilijan_National_Park", note: "as a state reserve; a national park since 2002"}
+  access: {value: open, source: "https://transcaucasiantrail.org/en/hike/dilijan-national-park-armenia/", note: "walked on marked paths. Barev Armenia, by its page read on 24 December 2026, calls the entrance paid, Monday to Friday 09:00-18:00, and names no sum"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Dilijan_National_Park
+  picture: "\"Dilijan\" national park.jpg"
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dilijan_National_Park"
+  - "https://hy.wikipedia.org/wiki/Դիլիջան_ազգային_պարկ"
+  - "https://ru.wikipedia.org/wiki/Дилижанский_национальный_парк"
+  - "https://barevarmenia.com/things_to_do/dilijan-national-park/"
+  - "https://transcaucasiantrail.org/en/hike/dilijan-national-park-armenia/"
+unmodelled: []
+notes: |
+  Forest of oak, beech and hornbeam on the slopes round Dilijan, 240 square kilometres from 1,070 to 2,300 m, with mineral springs and small lakes: Parz Lich, the Clear Lake, and the lake of Gosh. It is one of the four national parks of Armenia.
+  A yew wood on the river Polad is a relic of an older climate. The article counts 902 kinds of plants and 150 of birds.
+  The old monasteries of Haghartsin, Goshavank, Jukhtak Vank and Matosavank stand in it. The paths were put in order in 2017 and 2018, and 80 km of the Transcaucasian Trail go through.
+  In 2017 a firm dug at the lake of Gosh with heavy machines and harmed it; in July and August of that year it was cleaned and brought back to its former look, by the Armenian article.
