@@ -480,9 +480,10 @@ Coverage-aware simplification for **sibling regions** (same parent). Uses `ST_Co
 | `trg_region_members_insert_invalidates_region` / `…_delete_…` / `…_update_…` | `region_members` | `INSERT`, `DELETE`, or an `UPDATE` of `region_id`, `division_id` or `custom_geom` (statement-level, transition tables) | Clears the stored geometry of each region whose union the statement changed, the hand-drawn ones excepted; that clearing is a `geom` write, so `invalidate_parent_region_geometry` takes it to the ancestors (ADR-0068, #718). A renamed part clears nothing. |
 | `trg_regions_geom_pieces` / `trg_regions_geom_insert_pieces` | `regions` | `geom` change, or `INSERT` with a geometry | Replaces the region's rows in `region_geom_pieces` with the cut of its current geometry when it is a leaf (`cut_region_geom_pieces()`); a cut that fails leaves none and warns. Not on `is_leaf`, deliberately — see [the table](#region_geom_pieces-table). |
 | `trg_regions_tile_version_rows` / `…_geometry` / `…_attributes` | `regions` | `INSERT` or `DELETE`; an `UPDATE` that sets a geometry column; an `UPDATE` of a drawn attribute whose value differs (deferred to the commit) | Bumps the world view's `tile_version` once per transaction (`bump_region_tile_version()`, ADR-0075). See [Tile cache busting](#tile-cache-busting). |
+| `trg_regions_made_mark` / `trg_regions_changed_mark` / `trg_regions_gone_mark` | `regions` | `INSERT`; an `UPDATE` in which an outline or a `parent_region_id` is another than before; `DELETE` (statement-level, transition tables) | Adds one row for each world view to `region_change_marks`: its places are placed again once its outlines stand (ADR-0323). A write of derived columns alone, a name or a colour adds none. An outline the statement did not write is told by its stored value (`pg_column_toast_chunk_id`) and not read. |
 
-**What a geometry change is.** `trg_regions_geom_invalidates_parent` and `trg_regions_geom_pieces`
-fire on an `UPDATE` whose geometry appeared, went, or is no longer `public.ST_OrderingEquals` to the
+**What a geometry change is.** `trg_regions_geom_invalidates_parent`, `trg_regions_geom_pieces` and
+`regions_changed_mark()` act on an `UPDATE` whose geometry appeared, went, or is no longer `public.ST_OrderingEquals` to the
 old one: the same coordinates in the same order and the same SRID, exact rather than a bounding-box
 test, so a collinear redraw is a change and a write of the geometry the row holds is not.
 `crowding_follows_place_change` tests `experiences.pin` the same way. The condition names its
@@ -653,8 +654,10 @@ trigger of the commit derives for everything marked, once, however often the tra
   functions that take those keys, so a writer and a region edit never wait for each other in a cycle
   (`backend/src/db/locks.ts`). The key of the crowding recount comes after the region keys:
   `recount_crowding()` places what the transaction moved before it takes its own.
-- A change of a region's own outline, or of the region above it, marks no place by its ground: Region
-  Assignment places every place of the view.
+- A change of a region's own outline, or of the region above it, places nothing at its commit, since the
+  outlines a placement reads may be cleared for hours: it marks the world view (`region_change_marks`,
+  `db/init/22-region-changes.sql`), whose places the backend places again once its outlines stand
+  (ADR-0323, `experiences.md` § Region assignment).
 
 ## Tile cache busting
 

@@ -1671,6 +1671,13 @@ export interface RefreshTokensRow {
   revoked_at: Date | null;
 }
 
+/** The table `region_change_marks`. */
+export interface RegionChangeMarksRow {
+  id: string;
+  world_view_id: number;
+  marked_at: Date;
+}
+
 /** The table `region_changes`. */
 export interface RegionChangesRow {
   id: number;
@@ -2407,6 +2414,7 @@ export const RELATION_SCHEMAS = {
   record_periods: "public",
   record_rule_reads: "public",
   refresh_tokens: "public",
+  region_change_marks: "public",
   region_changes: "public",
   region_geom_pieces: "public",
   region_image_overlays: "public",
