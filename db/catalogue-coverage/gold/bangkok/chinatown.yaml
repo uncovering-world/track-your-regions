@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chinatown
+ids: {wikidata: Q34053037}
+statements:
+  name: Chinatown
+  alias: [Yaowarat, เยาวราช, ไชนาทาวน์]
+  shape: area
+  location: {lat: 13.74167, lon: 100.50833}
+  placed_in: Thailand > Bangkok
+  use:
+    - {value: red-light district, until: "", source: "https://en.wikipedia.org/wiki/Chinatown,_Bangkok", note: "about 1900, with opium dens, theatres and gambling houses, while it was also the city's main place of trade"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/chinatown-bangkok-yaowarat", note: "streets, free at any hour: the lanes and shrines by day, the food street of Yaowarat Road after dark. Wat Mangkon station of the underground is two minutes from Yaowarat Road, and Ratchawong pier of the express boat near Sampheng Lane (October 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chinatown,_Bangkok"
+  founded: {from: "1782", source: "https://en.wikipedia.org/wiki/Chinatown,_Bangkok", note: "when Rama I moved the Teochew out of the ground of his new palace to Sampheng, downstream of the city"}
+  picture: "Yaowarat at night (32455695783).jpg"
+  outline: {osm: relation/20441840}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chinatown,_Bangkok"
+  - "https://th.wikipedia.org/wiki/ไชนาทาวน์_(กรุงเทพมหานคร)"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/chinatown-bangkok-yaowarat"
+unmodelled: []
+notes: |
+  The Chinese quarter, one of the largest in the world by the English article, and the home of the city's Chinese, most of them Teochew. It began round Sampheng Lane, between the temples now called Wat Chakkrawat and Wat Pathum Khongkha, on swampy ground outside the walls;
+  its heart is now Yaowarat Road, which often lends the whole its name. The article has it roughly equal to Samphanthawong District, with Song Wat and Talat Noi by the river
+  and Charoen Chai, Khlong Thom and Woeng Nakhon Kasem along Charoen Krung Road.
+  Trade grew after the Bowring Treaty of 1855. Many fires in the second half of the 19th century cleared the way for new roads, Yaowarat among them, and about 1900 this was the main place of business in Bangkok.
+  Shops and rich families moved away in the 20th century. The underground reached Wat Mangkon in the 2010s, and there are calls to save the old communities from new building.
+  Quarter, road, street food and walk are four things here, each with its file.

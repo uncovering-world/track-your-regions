@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: golden-buddha
+ids: {wikidata: Q2529957}
+statements:
+  name: Golden Buddha
+  alias: [Phra Phuttha Maha Suwanna Patimakon, Phra Sukhothai Traimit, พระพุทธมหาสุวรรณปฏิมากร]
+  held_at: {value: wat-traimit, from: "1935", source: "https://en.wikipedia.org/wiki/Golden_Buddha_(statue)", note: "at first under a tin roof for twenty years, from 25 May 1955 in a hall of its own, and since 14 February 2010 on the top floor of the Mondop"}
+  iconic: true
+  wikipedia_url: "https://en.wikipedia.org/wiki/Golden_Buddha_(statue)"
+  picture: "Golden buddha.jpg"
+  work_type: sculpture
+  depicts: [Q9441]
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Golden_Buddha_(statue)"
+  - "https://th.wikipedia.org/wiki/พระพุทธมหาสุวรรณปฏิมากร"
+  - "https://en.wikipedia.org/wiki/Wat_Traimit"
+  - "https://th.wikipedia.org/wiki/วัดไตรมิตรวิทยารามวรวิหาร"
+  - "https://de.wikipedia.org/wiki/Wat_Traimit"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/golden-buddha-wat-trai-mit"
+unmodelled: []
+notes: |
+  A seated Buddha of gold weighing 5.5 tonnes, touching the earth with his right hand. It is 3 m high by the English article, or 3.91 m from the base to the tip of the flame and 3.10 m across the lap by other measures it gives;
+  the Thai article has 3.94 m. By the Thai article on the temple the gold is 40 per cent pure in the body and 80 in the face, and the topknot, of 45 kg, is 99.99 per cent pure; the German one has 4 per cent in the base and 40 to 80 in the body. It was cast in nine pieces that come apart with a key found in the plaster; the English article also says ten.
+  It is in the Sukhothai style of the 13th and 14th centuries, though it may be later; who made it, and where, is not known. At some time it was covered in stucco and coloured glass, it is believed before Ayutthaya fell in 1767, to save it from thieves.
+  Under Rama III it was set up, still in plaster, as the chief Buddha of Wat Chotanaram, or Wat Phraya Krai, on the ground of today's Asiatique. That temple was abandoned, and in 1935 the statue came to Wat Traimit, a minor temple with no hall large enough.
+  On 25 May 1955, as it was being lifted into its new hall, the ropes broke, it fell, and the plaster cracked and showed the gold. Pieces of the plaster are on show in the temple.
+  Guinness called it in 1991 the sacred object with the highest intrinsic value, 21.1 million pounds; the figure was 109 million in 2008 (the English article).
+  How it came to Bangkok is not known: a story that Rama I's brother brought it with over a hundred others from Sukhothai is doubted by the Thai article, since a gold statue so large would have gone to a royal temple.

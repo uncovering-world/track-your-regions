@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yaowarat-road
+ids: {wikidata: Q1518029}
+statements:
+  name: Yaowarat Road
+  alias: [Thanon Yaowarat, ถนนเยาวราช, 耀華力路]
+  shape: line
+  length_km: {value: 1.532, source: "https://en.wikipedia.org/wiki/Yaowarat_Road", note: "1,532 m; about 1,510 m by the Thai article"}
+  location: {lat: 13.74114, lon: 100.50831}
+  placed_in: Thailand > Bangkok
+  within: {value: chinatown, source: "https://en.wikipedia.org/wiki/Yaowarat_Road", note: "\"the main artery of Bangkok's Chinatown\"; its last stretch, over Khlong Ong Ang, is in Phra Nakhon District"}
+  part_of: {value: yaowarat-phahurat-walk, role: member, ordinal: 6, source: "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"}
+  construction: {from: "1892", until: "1900", source: "https://en.wikipedia.org/wiki/Yaowarat_Road", note: "eight years; the Thai article has 2434 to 2443 in the Buddhist era, when the year ran from April to March, and an announcement of 28 February 2434, which is 1892; the German article ends the work in 1899"}
+  use:
+    - {value: street, source: "https://en.wikipedia.org/wiki/Yaowarat_Road", note: "one-way for cars, against the direction of Charoen Krung Road"}
+    - {value: tramway, from: "1894", until: "1968", source: "https://en.wikipedia.org/wiki/Yaowarat_Road", note: "electric trams"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/chinatown-bangkok-yaowarat", note: "free at any hour: gold shops by day, the food street after dark; two minutes from Wat Mangkon station (October 2026)"}
+  visible: something
+  address: "From Odeon Circle to Wang Burapha intersection, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yaowarat_Road"
+  stood: {from: "1900", source: "https://en.wikipedia.org/wiki/Yaowarat_Road", note: "the year the works ended"}
+  picture: "2016 Bangkok, Dystrykt Samphanthawong, Ulica Yaowarat (05).jpg"
+  line: [{osm: way/24680968}, {osm: way/157319681}, {osm: way/242165655}, {osm: way/242165656}, {osm: way/242165657}, {osm: way/462532630}, {osm: way/463791871}, {osm: way/463791872}, {osm: way/526448691}, {osm: way/526448692}, {osm: way/754824716}, {osm: way/832948770}, {osm: way/872380813}, {osm: way/1051323383}, {osm: way/1241296570}, {osm: way/1305800722}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Yaowarat_Road"
+  - "https://th.wikipedia.org/wiki/ถนนเยาวราช"
+  - "https://de.wikipedia.org/wiki/Thanon_Yaowarat"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/chinatown-bangkok-yaowarat"
+unmodelled: []
+notes: |
+  The main street of Chinatown, 20 m wide, laid over rice fields and canals under Rama V. Prince Naris proposed it as one of 18 roads (the Thai article). First called Yuppharat Road, it was renamed Yaowarat, "young king",
+  after Prince Vajirunhis, the first crown prince. Owners who would not give up their land held the work back: in 1898 the king had to order that it go on (the Thai article). It bends to spare the houses in its way, and is likened to a dragon, with the head at Odeon Circle.
+  The English article counts 40 gold shops on the road in 2002, and 132 in all of Chinatown. Before the Second World War the country's tallest buildings stood here, of seven and of nine storeys.
+  On 3 June 1946 the young King Ananda Mahidol and his brother, later King Bhumibol, walked here and in Sampheng from morning to noon, a visit held to have ended the strife between Thais and Chinese.
+  A fire on 6 July 2024 burnt houses in Trok Pho, a lane beside the road. At the Chinese New Year the road is shut to cars for the feast.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: silom-soi-4
+ids: {wikidata: Q141894973}
+statements:
+  name: Silom Soi 4
+  alias: [Soi Jaruwan, Patpong 3, ซอยสีลม 4]
+  shape: line
+  location: {lat: 13.72865, lon: 100.53282}
+  placed_in: Thailand > Bangkok
+  within: {value: silom, source: "https://en.wikipedia.org/wiki/Patpong", note: "a side street of Silom Road, beside Patpong"}
+  use: {value: nightlife street, source: "https://en.wikipedia.org/wiki/Patpong", note: "\"it has long catered to gay men\""}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Silom", note: "a street, free to walk; its bars live from the evening, The Balcony 17:30-2:00 and Telephone Pub 19:00-2:00 daily"}
+  visible: something
+  address: "Off Silom Road near Sala Daeng station, Bang Rak, Bangkok"
+  stood: true
+  picture: "Bangkok nightlife at Soi Si Lom 4 (2026) 02.jpg"
+  line: {osm: way/48854168}
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Patpong"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+  - "https://nomadicboys.com/gay-bars-in-bangkok/"
+unmodelled: []
+notes: |
+  The gay street of Bangkok, a short lane of bars and restaurants whose tables stand outside, face to face, for watching who passes. No page read says when it was laid out.
+  Among its bars a guide of August 2026 names Balcony, with cabaret and go-go dancers on most evenings, the Pride Bar across from it, and the Stranger Bar, with drag shows every night, played indoors.

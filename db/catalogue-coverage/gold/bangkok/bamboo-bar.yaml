@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bamboo-bar
+statements:
+  name: The Bamboo Bar
+  alias: [Bamboo Bar]
+  shape: point
+  location: {value: {lat: 13.72377, lon: 100.51424}, source: "https://en.wikivoyage.org/wiki/Bangkok/Silom"}
+  placed_in: Thailand > Bangkok
+  within: {value: mandarin-oriental, source: "https://www.mandarinoriental.com/en/bangkok/chao-phraya-river/dine/the-bamboo-bar"}
+  use: {value: bar, from: "1947", source: "https://www.mandarinoriental.com/en/bangkok/chao-phraya-river/dine/the-bamboo-bar", note: "with live jazz"}
+  access: {value: open, source: "https://www.mandarinoriental.com/en/bangkok/chao-phraya-river/dine/the-bamboo-bar", note: "17:00-1:00, on Fridays and Saturdays to 2:00. A band with a singer plays Monday to Thursday 20:00-23:45, Friday and Saturday 20:00-0:45, a pianist on Sundays 21:00-23:45. No tables are booked. From 18:30 elegant dress, for men long trousers and closed shoes; men in sleeveless shirts are never let in. Those under 20 may be inside only before 19:30, and after that with an adult outside (December 2026)"}
+  visible: something
+  address: "Mandarin Oriental, 48 Oriental Avenue, Bang Rak, Bangkok"
+  website: "https://www.mandarinoriental.com/en/bangkok/chao-phraya-river/dine/the-bamboo-bar"
+  founded: {from: "1947", source: "https://www.mandarinoriental.com/en/bangkok/chao-phraya-river/dine/the-bamboo-bar"}
+  stood: true
+  picture: {rule: "the small room with the band and the singer before the bar", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://www.mandarinoriental.com/en/bangkok/chao-phraya-river/dine/the-bamboo-bar"
+  - "https://en.wikipedia.org/wiki/Mandarin_Oriental,_Bangkok"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+  - "https://www.visitthailandtoday.com/nightlife/bangkok/the-bamboo-bar"
+unmodelled: []
+notes: |
+  The hotel bar that calls itself Bangkok's first jazz venue, small and close, in the manner of the 1950s. Germaine Krull, who ran the Oriental after the war, set it up to compete with the clubs of the day (the article on the hotel).
+  No page read says when its present room was made.

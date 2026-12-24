@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: assumption-cathedral
+ids: {wikidata: Q2495658}
+statements:
+  name: Assumption Cathedral
+  alias: [อาสนวิหารอัสสัมชัญ, โบสถ์อัสสัมชัญ]
+  shape: point
+  location: {lat: 13.72306, lon: 100.51492}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {from: "1820", until: "1821", source: "https://www.assumption-cathedral.com/2012/05/23/ประวัติอาสนวิหารอัสสัม/", note: "the first church on this ground"}
+    - {from: "1909", until: "1918", source: "https://www.assumption-cathedral.com/2012/05/23/ประวัติอาสนวิหารอัสสัม/", note: "the present church: the raft of logs it stands on was begun in 1909, and the foundation stone was blessed on 31 January 1910"}
+  use: {value: cathedral, source: "https://www.assumption-cathedral.com/2012/05/23/ประวัติอาสนวิหารอัสสัม/", note: "the first church on this ground was consecrated in 1822, and the present one has been in use since 1918"}
+  access: {value: open, source: "https://theo-courant.com/en/assumption-cathedral-bangkok/", note: "8:30-17:00 daily, free, shoulders and knees covered; masses at 7:30 on weekdays, 7:30 and 10:00 on Sundays, the last usually in English (a guide read in December 2026). The English article has it open on Saturdays and Sundays only, with Sunday masses at 8:30, 10:00 and 17:00"}
+  visible: something
+  address: "23 Oriental Avenue, Charoen Krung Road, Bang Rak, Bangkok"
+  website: {value: "https://www.assumption-cathedral.com/", source: "https://www.assumption-cathedral.com/2012/05/23/"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Assumption_Cathedral,_Bangkok"
+  founded: {from: "1820", source: "https://www.assumption-cathedral.com/2012/05/23/ประวัติอาสนวิหารอัสสัม/", note: "work on the first church began in 1820 and ended in 1821; Father Pascal had gathered the money for it in 1809, and the parish dates from 1864"}
+  stood: {from: "1821", source: "https://www.assumption-cathedral.com/2012/05/23/ประวัติอาสนวิหารอัสสัม/", note: "the first church; the present one was finished and opened for worship in 1918, and given over to the Virgin with a mass on 15 August 1919"}
+  picture: "Assumption Cathedral Bangkok 2023-10 อาสนวิหารอัสสัมชัญ.jpg"
+  dedicated_to: [Q345]
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://www.assumption-cathedral.com/2012/05/23/ประวัติอาสนวิหารอัสสัม/"
+  - "https://www.assumption-cathedral.com/2012/05/30/สถาปัตยกรรม/"
+  - "https://www.assumption-cathedral.com/2012/05/23/"
+  - "https://en.wikipedia.org/wiki/Assumption_Cathedral,_Bangkok"
+  - "https://th.wikipedia.org/wiki/อาสนวิหารอัสสัมชัญ"
+  - "https://theo-courant.com/en/assumption-cathedral-bangkok/"
+unmodelled: []
+notes: |
+  The chief Catholic church of Thailand, seat of the archbishop of Bangkok, of red brick with two square towers 32 m high, in a court of church schools behind the Oriental Hotel.
+  A French architect, whom no page read names, designed it for Father Colombet; a merchant of the parish, Low Khiok Chiang, paid much of the cost (the English article). Marble and stained glass came from France, Singapore and Italy, and walls and ceiling are painted in fresco. The style is Renaissance by the Thai text of the cathedral's own page, and Romanesque by its English text and by the English article.
+  Bombs fell round it in the Second World War, from 1942, and cracked its walls; an iron tie across the nave dates from the repair.
+  Pope John Paul II came on 10 May 1984 and Pope Francis on 22 November 2019.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: charoen-krung-road
+ids: {wikidata: Q983708}
+statements:
+  name: Charoen Krung Road
+  alias: [New Road, Thanon Charoen Krung, ถนนเจริญกรุง]
+  shape: line
+  length_km: {value: 8.575, source: "https://th.wikipedia.org/wiki/ถนนเจริญกรุง", note: "8,575 m from Sanam Chai Road to Dao Khanong; the infobox of the same page has 7.8651 km, the English article 8.6"}
+  location: {lat: 13.74714, lon: 100.49817}
+  placed_in: Thailand > Bangkok
+  within:
+    - {value: rattanakosin-island, source: "https://en.wikipedia.org/wiki/Charoen_Krung_Road", note: "\"from the old city centre in Rattanakosin Island\""}
+    - {value: chinatown, source: "https://en.wikipedia.org/wiki/Charoen_Krung_Road", note: "\"passes through Bangkok's Chinatown\""}
+  construction: {from: "1862", until: "1864-03-16", source: "https://en.wikipedia.org/wiki/Charoen_Krung_Road", note: "ordered by Rama IV on 5 February 1862 by the Thai article; opened to traffic on 16 March 1864, or 17 March by the Thai infobox"}
+  maker: {value: Henry Alabaster, role: designer, source: "https://th.wikipedia.org/wiki/ถนนเจริญกรุง", note: "surveyed the line of the southern part and drew the plan of the road"}
+  use:
+    - {value: street, from: "1864-03-16", source: "https://en.wikipedia.org/wiki/Charoen_Krung_Road", note: "the city's main road up to the early 20th century"}
+    - {value: tramway, from: "1888", until: "1963", source: "https://en.wikipedia.org/wiki/Charoen_Krung_Road", note: "Bangkok's first, drawn by horses until 1894"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Charoen_Krung_Road", note: "a street, free at any hour"}
+  visible: something
+  address: "From Wat Pho through Chinatown and Bang Rak to Bang Kho Laem, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Charoen_Krung_Road"
+  stood: {from: "1864-03-16", source: "https://en.wikipedia.org/wiki/Charoen_Krung_Road"}
+  picture: "Charoen Krung Road April2021 ถนนเจริญกรุง.jpg"
+  line: [{osm: way/23609995}, {osm: way/154774019}, {osm: way/154774029}, {osm: way/156420646}, {osm: way/157319686}, {osm: way/157690693}, {osm: way/157690711}, {osm: way/157800026}, {osm: way/162665314}, {osm: way/175257878}, {osm: way/178329972}, {osm: way/198975485}, {osm: way/198975486}, {osm: way/198975487}, {osm: way/236824700}, {osm: way/367488693}, {osm: way/367488694}, {osm: way/391100065}, {osm: way/406005633}, {osm: way/406005638}, {osm: way/463790325}, {osm: way/494624940}, {osm: way/494624951}, {osm: way/630081348}, {osm: way/650537964}, {osm: way/650537965}, {osm: way/666224137}, {osm: way/680475729}, {osm: way/680475730}, {osm: way/680476474}, {osm: way/680476478}, {osm: way/707628055}, {osm: way/714066119}, {osm: way/730920873}, {osm: way/730920874}, {osm: way/747482683}, {osm: way/832948764}, {osm: way/835280917}, {osm: way/835280918}, {osm: way/872380784}, {osm: way/874481874}, {osm: way/874481875}, {osm: way/911126529}, {osm: way/1010499614}, {osm: way/1040116329}, {osm: way/1041412593}, {osm: way/1041412596}, {osm: way/1046912343}, {osm: way/1051234630}, {osm: way/1051323385}, {osm: way/1055970223}, {osm: way/1055970224}, {osm: way/1136754384}, {osm: way/1137026505}, {osm: way/1137026506}, {osm: way/1137026510}, {osm: way/1155213477}, {osm: way/1161152035}, {osm: way/1161152038}, {osm: way/1185646421}, {osm: way/1185646422}, {osm: way/1186763950}, {osm: way/1186763951}, {osm: way/1203047950}, {osm: way/1203047952}, {osm: way/1203047956}, {osm: way/1204349484}, {osm: way/1204349485}, {osm: way/1204349487}, {osm: way/1204349488}, {osm: way/1204349489}, {osm: way/1210996969}, {osm: way/1210997004}, {osm: way/1210997005}, {osm: way/1210997006}, {osm: way/1210997007}, {osm: way/1227028433}, {osm: way/1234946492}, {osm: way/1235099304}, {osm: way/1236165380}, {osm: way/1236781882}, {osm: way/1236781884}, {osm: way/1241296571}, {osm: way/1241451354}, {osm: way/1246127300}, {osm: way/1246127301}, {osm: way/1265987436}, {osm: way/1274813464}, {osm: way/1274813465}, {osm: way/1284584428}, {osm: way/1284584429}, {osm: way/1284585773}, {osm: way/1284652265}, {osm: way/1302716057}, {osm: way/1302716059}, {osm: way/1302716066}, {osm: way/1374218983}, {osm: way/1374218984}, {osm: way/1374218985}, {osm: way/1416420046}, {osm: way/1457379794}, {osm: way/1457379795}, {osm: way/1462474256}, {osm: way/1462474257}, {osm: way/1462474258}, {osm: way/1497639252}, {osm: way/1497675824}, {osm: way/1497675825}, {osm: way/1497675838}, {osm: way/1497848583}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Charoen_Krung_Road"
+  - "https://th.wikipedia.org/wiki/ถนนเจริญกรุง"
+  - "https://de.wikipedia.org/wiki/Thanon_Charoen_Krung"
+unmodelled: []
+notes: |
+  The first road in Thailand built in the modern way, called New Road before King Mongkut named it the prosperous city. The foreign consuls had asked in August 1861 for a road to ride and drive on for their health.
+  It runs beside the river from Wat Pho through Chinatown to Bang Rak, the quarter of the Europeans, and Bang Kho Laem, so no one quarter holds it. It was paved with asphalt in 1922.
+  Trade left it for newer streets; about its southern part, with the Customs House and the General Post Office, there are now efforts to make a creative district.

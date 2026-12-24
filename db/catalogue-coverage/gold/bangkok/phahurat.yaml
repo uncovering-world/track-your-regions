@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: phahurat
+ids: {wikidata: Q1122226}
+statements:
+  name: Phahurat
+  alias: [Pahurat, Little India, พาหุรัด]
+  shape: area
+  location: {lat: 13.74485, lon: 100.50062}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "in Wang Burapha Phirom subdistrict, which the page counts to the outer island"}
+  part_of: {value: yaowarat-phahurat-walk, role: member, ordinal: 14, source: "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"}
+  use:
+    - {value: market, source: "https://en.wikipedia.org/wiki/Phahurat", note: "of textiles, wholesale and retail"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/phahurat-market", note: "streets, free at any hour; the market 6:30-18:30 daily (October 2026), or 9:00-18:00 by Wikivoyage"}
+  visible: something
+  address: "Around Phahurat Road, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Phahurat"
+  founded: {from: "1898~", source: "https://en.wikipedia.org/wiki/Phahurat", note: "the fire of 1898 cleared the ground and the road was laid over it; the Thai article on the road has 2441 in the Buddhist era, 1898 or 1899"}
+  picture: "Phahurat Road.JPG"
+kinds:
+  neighbourhoods: {}
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Phahurat"
+  - "https://th.wikipedia.org/wiki/ถนนพาหุรัด"
+  - "https://de.wikipedia.org/wiki/Phahurat"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/phahurat-market"
+unmodelled: []
+notes: |
+  Bangkok's Little India, a quarter of cloth merchants round Phahurat Road, next to Chinatown, settled by South Asians, many of them Sikhs from Punjab, since the late 19th and early 20th centuries.
+  Before it this was Ban Yuan, a Vietnamese settlement on land given in the time of Thonburi, which the fire of 1898 destroyed. The road is named in memory of Princess Bahurada Manimaya, a daughter of Rama V who died young.
+  Saris, fabrics, buttons and wedding things are sold in the narrow lanes of Phahurat Market and on the floors of the India Emporium; the Old Siam Plaza, at the quarter's edge, has silk and Thai sweets.
+  Behind the Sikh temple is Indian street food. The first stretch of the road, from Ban Mo to Tri Phet Road, sells gold, jewellery and loudspeakers.
+  The file is of the quarter; its item at Wikidata is described by the road that names it.

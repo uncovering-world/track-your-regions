@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yaowarat-phahurat-walk
+ids: {wikidata: Q14928186}
+statements:
+  name: Yaowarat and Phahurat Tour
+  shape: line
+  placed_in: Thailand > Bangkok
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour", note: "through the streets, free; the temples and shrines on the way have hours of their own"}
+  visible: something
+  picture: {rule: "a picture of the walk's lanes and shrines, as Sampheng Lane or Trok Issaranuphap full of shoppers", note: "no picture of the walk itself was found on Commons in December 2026"}
+kinds:
+  day-trips-and-itineraries: {}
+  hiking-trails-and-walks: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"
+unmodelled: []
+notes: |
+  Wikivoyage's day and evening on foot through the Chinese and the Indian quarter. It starts at Si Phraya pier and passes, in order, River City, the market of Soi Wanit 2, the Holy Rosary Church, the old Siam Commercial Bank,
+  Talat Noi, the Sieng Kong Zone, Wat Pathum Khongkha, the Chinese Arch at Odeon Circle, Wat Traimit, Yaowarat Road, the Kuan Yin Shrine of the Thian Fa Foundation, Soi Phadung Dao, Plaeng Nam Road, the shrine Li Thi Miew, Wat Kanikaphon,
+  Trok Issaranuphap with Talat Mai, Wat Mangkon Kamalawat, Leng Buai Ia Shrine, Talat Kao, Sampheng Lane, the gold shop Tang To Kang, the old Bangkok Bank, the India Emporium, the Sikh temple, Phahurat Market
+  and the Old Siam Plaza. The evening goes back to Yaowarat Road for dinner, or late to the flowers of Pak Khlong Talat. The page gives no length.

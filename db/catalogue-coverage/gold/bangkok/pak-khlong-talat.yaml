@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pak-khlong-talat
+ids: {wikidata: Q4924395}
+statements:
+  name: Pak Khlong Talat
+  alias: [Bangkok Flower Market, Pak Klong Talad, ปากคลองตลาด]
+  shape: area
+  location: {lat: 13.74221, lon: 100.49657}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "in Wang Burapha Phirom subdistrict, which the page counts to the outer island"}
+  part_of: {value: yaowarat-phahurat-walk, role: member, ordinal: 15, source: "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"}
+  construction: {until: "2016", source: "https://en.wikipedia.org/wiki/Pak_Khlong_Talat", note: "Yodpiman River Walk, a mall of three storeys on the river where a warehouse and a port had been"}
+  use:
+    - {value: floating market, until: "", source: "https://en.wikipedia.org/wiki/Pak_Khlong_Talat", note: "in the reign of Rama I, 1782 to 1809"}
+    - {value: fish market, until: "", source: "https://en.wikipedia.org/wiki/Pak_Khlong_Talat", note: "by the reign of Rama V, 1868 to 1910"}
+    - {value: market, source: "https://en.wikipedia.org/wiki/Pak_Khlong_Talat", note: "of flowers, fruit and vegetables, \"for over 60 years\" by an undated line; more and more of flowers"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/pak-khlong-talat-flower-market", note: "free, at any hour of day or night; the trade is at its height before dawn, when the boats and trucks come in (October 2026)"}
+  visible: something
+  address: "Chak Phet Road, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pak_Khlong_Talat"
+  stood: true
+  picture: "Pakklongtalad.JPG"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pak_Khlong_Talat"
+  - "https://th.wikipedia.org/wiki/ปากคลองตลาด"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/pak-khlong-talat-flower-market"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-best-markets"
+  - "https://www.bangkokpost.com/life/travel/1293467/uprooted"
+unmodelled: []
+notes: |
+  The flower market of Bangkok, by the river near the Memorial Bridge. Its name means the market at the mouth of the canal. Orchids, roses, marigolds and jasmine come in bulk from Nakhon Pathom, Samut Sakhon and Samut Songkhram,
+  cooler flowers from Chiang Mai and Chiang Rai, and garlands are strung by hand.
+  In 2016 the sellers on the pavements were made to go indoors (the English article). In July 2017 the Bangkok Post told of the market "getting a fresh start in a new location" after it.
+  A market has been on this ground since the reign of Rama I; no page read dates the halls of today, but for the mall of 2016.
+  The guide of October 2026 finds flower stalls on the pavement outside.

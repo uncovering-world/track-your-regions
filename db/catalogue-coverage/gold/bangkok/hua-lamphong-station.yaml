@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hua-lamphong-station
+ids: {wikidata: Q125929}
+statements:
+  name: Hua Lamphong Station
+  alias: [Bangkok (Hua Lamphong) railway station, Bangkok railway station, สถานีกรุงเทพ, หัวลำโพง]
+  shape: point
+  location: {lat: 13.73889, lon: 100.51667}
+  placed_in: Thailand > Bangkok
+  construction: {from: "1910", until: "1916-06-25", source: "https://en.wikipedia.org/wiki/Hua_Lamphong_railway_station", note: "begun under Rama V, opened under Rama VI; the German article has 16 August 1916"}
+  maker:
+    - {value: Mario Tamagno, role: architect, source: "https://en.wikipedia.org/wiki/Hua_Lamphong_railway_station", note: "the front"}
+    - {value: Annibale Rigotti, role: architect, source: "https://th.wikipedia.org/wiki/สถานีกรุงเทพ_(หัวลำโพง)"}
+  use:
+    - {value: railway station, from: "1916-06-25", source: "https://en.wikipedia.org/wiki/Hua_Lamphong_railway_station", note: "the chief station of the country until 19 January 2023, when 52 long-distance trains moved to Krung Thep Aphiwat; the Thai article counts 62 ordinary, commuter and excursion trains that still start here"}
+    - {value: goods yard, from: "1916-06-25", until: "1960", source: "https://en.wikipedia.org/wiki/Hua_Lamphong_railway_station"}
+    - {value: hotel, from: "1927", until: "1969", source: "https://en.wikipedia.org/wiki/Hua_Lamphong_railway_station", note: "the Rajdhani, ten rooms in the right-hand part of the building"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Hua_Lamphong_railway_station", note: "a working station: every train of the Eastern line ends here, and ordinary and commuter trains of the other lines. The underground's station is joined to it by a passage. No page read gives the hours of the hall"}
+  visible: something
+  address: "Rama IV Road, Pathum Wan, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hua_Lamphong_railway_station"
+  stood: {from: "1916-06-25", source: "https://en.wikipedia.org/wiki/Hua_Lamphong_railway_station"}
+  picture: "Gare Hua Lamphong.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hua_Lamphong_railway_station"
+  - "https://th.wikipedia.org/wiki/สถานีกรุงเทพ_(หัวลำโพง)"
+  - "https://de.wikipedia.org/wiki/Bahnhof_Hua_Lamphong"
+  - "https://en.thairath.co.th/news/governmentpolicy/2933873"
+unmodelled: []
+notes: |
+  The old central station of Bangkok, a great arched hall in the style of the Italian Renaissance with stained glass, by two Italians who also designed the Ananta Samakhom Throne Hall. The articles weigh Frankfurt's and Turin's stations as its model.
+  It stands on 120 rai; the railway's own name for it was long simply Bangkok station, and has been Bangkok (Hua Lamphong) since 19 January 2023.
+  A plan of 2021 to shut it to trains and make a museum of it was put off after protests.
+  What is to come was open in 2026. From 15 March 2027 the ordinary trains 351 and 352 to Ratchaburi are to start here instead of at Thonburi (the Thai article). The State Railway said in May 2026 that it means to bring
+  to the Cabinet in 2028 the missing link, a line for city trains between here and Krung Thep Aphiwat, and passengers were worried at a plan to end the Southern and Eastern trains short of the station (Thairath).
+  On 8 November 1986 six locomotives without drivers ran into the station and killed four people and hurt four by the English article, five and seven by the German one.

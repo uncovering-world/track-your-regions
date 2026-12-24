@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sala-chalermkrung
+ids: {wikidata: Q4921773}
+statements:
+  name: Sala Chalermkrung Royal Theatre
+  alias: [Sala Chaloem Krung, ศาลาเฉลิมกรุง]
+  shape: point
+  location: {lat: 13.74667, lon: 100.5}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "in Wang Burapha Phirom subdistrict, which the page counts to the outer island"}
+  construction: {from: "1930-07-01", until: "1933-07-02", source: "https://th.wikipedia.org/wiki/ศาลาเฉลิมกรุง", note: "from the foundation stone, laid by Rama VII, to the first film"}
+  maker:
+    - {value: Mom Chao Samaichaloem Kridakorn, role: architect, source: "https://en.wikipedia.org/wiki/Sala_Chalermkrung_Royal_Theatre"}
+    - {value: Bangkok Dock Company, role: builder, source: "https://en.wikipedia.org/wiki/Sala_Chalermkrung_Royal_Theatre"}
+  use:
+    - {value: cinema, from: "1933-07-02", until: "1942~", source: "https://th.wikipedia.org/wiki/ศาลาเฉลิมกรุง"}
+    - {value: theatre, from: "1942~", until: "1945~", source: "https://th.wikipedia.org/wiki/ศาลาเฉลิมกรุง", note: "plays and music in the war, 2485 to 2488 of the Buddhist era, when there were no films"}
+    - {value: cinema, from: "1949-06", until: "", source: "https://th.wikipedia.org/wiki/ศาลาเฉลิมกรุง", note: "films again, the first of them Suphap Burut Suea Thai at the end of June 2492 of the Buddhist era"}
+    - {value: theatre, from: "1993", source: "https://th.wikipedia.org/wiki/ศาลาเฉลิมกรุง", note: "as the Chalermkrung Royal Theatre, after the works of 1992; it can show films too"}
+  access: {value: open, source: "https://www.salachalermkrung.com/?c=events&m=hanuman", note: "khon for visitors, \"Hanuman\", 25 minutes, Monday to Friday at 13:00, 14:30 and 16:00: included in the foreigners' ticket of 500 baht to the Grand Palace, 100 baht for Thais (read in December 2026). Other shows have tickets of their own"}
+  season_rule: {value: "The khon for visitors is given Monday to Friday, all the year", source: "https://www.salachalermkrung.com/?c=events&m=hanuman"}
+  visible: something
+  address: "66 Charoen Krung Road, Wang Burapha Phirom, Phra Nakhon, Bangkok"
+  website: "https://www.salachalermkrung.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sala_Chalermkrung_Royal_Theatre"
+  stood: {from: "1933-07-02", source: "https://th.wikipedia.org/wiki/ศาลาเฉลิมกรุง", note: "the first film; the English article has both 2 and 3 July"}
+  picture: "ศาลาเฉลิมกรุง April2021 Sala Chaloem Krung Theatre Bangkok.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sala_Chalermkrung_Royal_Theatre"
+  - "https://th.wikipedia.org/wiki/ศาลาเฉลิมกรุง"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://www.salachalermkrung.com/?c=events&m=hanuman"
+  - "https://www.salachalermkrung.com/?c=aboutus&m=history"
+  - "https://www.salachalermkrung.com/?c=tickets"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/sala-chalermkrung-royal-theatre"
+unmodelled: []
+notes: |
+  The picture palace Rama VII paid for to mark the 150th anniversary of Bangkok in 1932, in the modern style, with cooled air and, on its front, a neon name that was the largest in Asia by the English article.
+  Nat Phothiprasat was the engineer, and Phraya Prakopyantrakit designed the sound and the lights. It opened with the film Below the Sea, to crowds that stopped the trams.
+  The works of 1992 widened the stage, put in a hydraulic lift and brought the seats down from 1,500 to 600. Khon, the masked dance drama, is given here; a bus takes visitors from the way out of the Grand Palace.

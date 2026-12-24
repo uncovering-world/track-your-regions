@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nakhon-kasem
+ids: {wikidata: Q7784094}
+statements:
+  name: Woeng Nakhon Kasem
+  alias: [Nakhon Kasem, Thieves' Market, Woeng Nakhon Khasem, เวิ้งนาครเขษม, เวิ้งนครเกษม]
+  shape: area
+  location: {lat: 13.7453, lon: 100.505}
+  placed_in: Thailand > Bangkok
+  within: {value: chinatown, source: "https://en.wikipedia.org/wiki/Chinatown,_Bangkok", note: "one of the neighbourhoods along Charoen Krung Road that the page counts to it"}
+  construction: {from: "1965~", until: "", source: "https://th.wikipedia.org/wiki/เวิ้งนาครเขษม", note: "rows of shophouses in concrete, of two and three storeys, after a great fire in 2508 of the Buddhist era burnt the wooden ones"}
+  use: {value: market, until: "2025~", source: "https://th.wikipedia.org/wiki/เวิ้งนาครเขษม", note: "of second-hand goods and antiques at first, later of musical instruments, brassware and old books. The new building began in 2568 of the Buddhist era; the 440 tenants had to leave, many before then (the English article); no page read says when the last went"}
+  access: {value: none, source: "https://www.assetworldcorp-th.com/en/newsroom/news-activities/882/awc-commences-first-piling-for-woeng-nakornkasem-yaowaraj-chinatown-s-largest-mixed-use-development-with-a-thb-16000-million-investment-to-transform-the-historic-site-into-a-world-class-landmark-opening-2029", note: "a building site"}
+  closure: {from: "2025-01-23~", source: "https://www.assetworldcorp-th.com/en/newsroom/news-activities/882/awc-commences-first-piling-for-woeng-nakornkasem-yaowaraj-chinatown-s-largest-mixed-use-development-with-a-thb-16000-million-investment-to-transform-the-historic-site-into-a-world-class-landmark-opening-2029", note: "the day of the first piling; the owner announces two hotels, shops and a Chinese pavilion, to open in 2029"}
+  visible: unknown
+  address: "Between Charoen Krung, Yaowarat and Chakkrawat roads, Samphanthawong, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Thieves'_Market"
+  stood: true
+  picture: "2016 Bangkok, Dystrykt Samphanthawong, Wejście na ulicę Charoen Krung 10 (03).jpg"
+  outline: {osm: way/305105797}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Thieves'_Market"
+  - "https://th.wikipedia.org/wiki/เวิ้งนาครเขษม"
+  - "https://en.wikipedia.org/wiki/Chinatown,_Bangkok"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://www.assetworldcorp-th.com/en/newsroom/news-activities/882/awc-commences-first-piling-for-woeng-nakornkasem-yaowaraj-chinatown-s-largest-mixed-use-development-with-a-thb-16000-million-investment-to-transform-the-historic-site-into-a-world-class-landmark-opening-2029"
+unmodelled: []
+notes: |
+  The Thieves' Market of old guides, on a plot of 14 rai between Charoen Krung, Yaowarat and Chakkrawat roads. By the Thai article people freed from slavery sold here what they had been given in their masters' palaces, or had stolen.
+  Rama V gave the land to Prince Paribatra, who named it. In 1905 the first cinema of Siam opened on it, run by Japanese under a roof of zinc (the English article). Later it had one in the art deco style, and after the Second World War the quarter became the place to buy Western instruments.
+  The land was sold on 29 June 2012, for about 4,800 million baht, by the Thai article, and Asset World Corporation is building a hotel and shopping quarter, Woeng Nakornkasem Yaowaraj, there. It says that a historic building is kept and another made into suites; how much of the rows of 1965 stands no page read tells.

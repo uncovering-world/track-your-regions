@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: saphan-phut-night-market
+statements:
+  name: Saphan Phut Night Market
+  alias: [Memorial Bridge Night Market, Saphan Phut Market, ตลาดสะพานพุทธ]
+  shape: area
+  location: {value: {lat: 13.74004, lon: 100.49841}, source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "in Wang Burapha Phirom subdistrict, which the page counts to the outer island"}
+  use: {value: market, source: "https://th.wikipedia.org/wiki/สะพานพระพุทธยอดฟ้า", note: "of cheap clothes, phone cases and second-hand things, by night"}
+  access: {value: open, source: "https://www.lovethailand.org/travel/en/17-Bangkok/831-Saphan-Phut-Night-Market.html", note: "free; about 17:00-2:00 daily by a page last changed about January 2026, which warns that the days may change. About 18:00-1:00 by the Thai article on the bridge, Tuesday to Sunday 20:00-24:00 by Wikivoyage; the Thai article on Pak Khlong Talat too has it closed on Mondays"}
+  visible: something
+  address: "Under and between the Memorial Bridge and Phra Pok Klao Bridge, Phra Nakhon, Bangkok"
+  stood: true
+  picture: {rule: "the stalls under the Memorial Bridge at night", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  markets: {}
+sources:
+  - "https://th.wikipedia.org/wiki/สะพานพระพุทธยอดฟ้า"
+  - "https://th.wikipedia.org/wiki/ปากคลองตลาด"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://en.wikipedia.org/wiki/Markets_in_Bangkok"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://www.lovethailand.org/travel/en/17-Bangkok/831-Saphan-Phut-Night-Market.html"
+unmodelled: []
+notes: |
+  A night market of the young by the Memorial Bridge: clothes, shoes, accessories and second-hand jeans, with art students who draw portraits.
+  Whether it still trades here is not certain. The English article on the city's markets says that it has moved to Somdet Chaopraya Road, across the river; the Thai article on the bridge and the other pages have it at the bridge.
+  The one page with a date, lovethailand.org, last changed about January 2026, has it at the bridge every night. No news of 2025 or 2026 on it was found in the searches of December 2026. No page read says since when the stalls have been set up.

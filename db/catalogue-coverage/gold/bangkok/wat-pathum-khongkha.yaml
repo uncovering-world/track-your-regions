@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-pathum-khongkha
+ids: {wikidata: Q16004200}
+statements:
+  name: Wat Pathum Khongkha
+  alias: [Wat Sampheng, Wat Pathum Khongkha Ratchaworawihan, วัดปทุมคงคา, วัดปทุมคงคาราชวรวิหาร]
+  shape: area
+  location: {lat: 13.73614, lon: 100.51079}
+  placed_in: Thailand > Bangkok
+  within: {value: chinatown, source: "https://en.wikipedia.org/wiki/Wat_Pathum_Khongkha", note: "\"in the Talat Noi area of Bangkok's Chinatown\"; the Thai article places it in Samphanthawong subdistrict"}
+  part_of: {value: yaowarat-phahurat-walk, role: member, ordinal: 3, source: "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"}
+  use: {value: temple, source: "https://en.wikipedia.org/wiki/Wat_Pathum_Khongkha", note: "a royal temple of the second class"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat", note: "7:00-18:00 daily, free, by an undated listing; no page of 2026 was found. Covered shoulders and knees are asked for at every temple of Bangkok, and shoes off before a temple building (https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide). No page read says that visitors of other faiths are kept out"}
+  visible: something
+  address: "1620 Song Wat Road, Samphanthawong, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Pathum_Khongkha"
+  stood: true
+  picture: "Stupas at Wat Pathumkongka (6491913971).jpg"
+  outline: {osm: relation/17551859}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Pathum_Khongkha"
+  - "https://th.wikipedia.org/wiki/วัดปทุมคงคาราชวรวิหาร"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+unmodelled:
+  - fact: "Prince Rak Ronnaret, stripped of his rank as Mom Kraison, was put to death at Wat Pathum Khongkha on 13 December 1848"
+    class: person-tie
+    missing: "the death of a person at a place, with its date"
+notes: |
+  An old temple by the river at the end of Sampheng, older than Bangkok and once called Wat Sampheng. Prince Maha Sura Singhanat, the brother of Rama I, found it in ruins and had it restored whole; the king gave it its present name. It was restored again under Rama III and Rama IV; no page read dates a building.
+  In 1782 it marked the lower end of the ground on which the Chinese were settled.
+  On a stone behind it Prince Rak Ronnaret, stripped of his rank as Mom Kraison, was beaten to death with a sandalwood club on 13 December 1848, the last of the royal house to die so (the Thai article). The ashes of royal funerals were scattered in the canal before it (Wikivoyage).
+  The temple's ground has been a registered ancient monument since 17 July 2017.

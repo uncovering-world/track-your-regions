@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bang-rak-market
+statements:
+  name: Bang Rak Market
+  alias: [ตลาดบางรัก]
+  shape: point
+  location: {value: {lat: 13.72055, lon: 100.51525}, source: "https://en.wikivoyage.org/wiki/Bangkok/Silom"}
+  placed_in: Thailand > Bangkok
+  use: {value: market, source: "https://i-discoverasia.com/walks/bang-rak/locations/bang-rak-market/", note: "of fresh food; flowers and clothes too by Wikivoyage"}
+  access: {value: open, source: "https://i-discoverasia.com/walks/bang-rak/locations/bang-rak-market/", note: "free; the food market from early morning to midday, with breakfast stalls in the yard (a page of 2022-2023). Wikivoyage has 6:00-21:00 daily for the whole. No page of 2026 was found"}
+  visible: something
+  address: "Soi Charoen Krung 46, Bang Rak, Bangkok"
+  stood: true
+  picture: "Bangrak Market Bangkok.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://i-discoverasia.com/walks/bang-rak/locations/bang-rak-market/"
+  - "https://en.wikipedia.org/wiki/Markets_in_Bangkok"
+  - "https://th.wikipedia.org/wiki/ถนนเจริญกรุง"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+unmodelled: []
+notes: |
+  The neighbourhood's market off Charoen Krung Road, near Saphan Taksin station, where people buy meat, fish and vegetables early and breakfast on noodles and rice porridge; monks pass with their alms bowls.
+  It was "built in the 1800s during the reign of King Rama IV", 1851 to 1868, by the walk of i-Discover; no page read dates the halls of today.
+  About a hundred years ago it served the foreigners of Bang Rak, with salted beef and mutton and with iced snipe and rabbit from abroad (the Thai article on the road).
+  The English article on the city's markets knows it as a flea market with food trucks and beer bars beside the Robinson store.

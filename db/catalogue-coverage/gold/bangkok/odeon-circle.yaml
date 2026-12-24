@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: odeon-circle
+ids: {wikidata: Q13020513}
+statements:
+  name: Odeon Circle
+  alias: [Chinatown Gate, King's Birthday Celebration Arch, Wongwian Odian, วงเวียนโอเดียน]
+  shape: point
+  location: {lat: 13.73716, lon: 100.513}
+  placed_in: Thailand > Bangkok
+  within: {value: chinatown, source: "https://en.wikipedia.org/wiki/Chinatown,_Bangkok", note: "one of the areas the page counts to it"}
+  part_of: {value: yaowarat-phahurat-walk, role: member, ordinal: 4, source: "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"}
+  construction: {until: "1999-12-05", source: "https://en.wikipedia.org/wiki/Odeon_Circle", note: "the gate, opened that day by Princess Sirindhorn; it took the place of a fountain"}
+  use: {value: road junction, source: "https://en.wikipedia.org/wiki/Odeon_Circle", note: "where Yaowarat, Charoen Krung and Tri Mit roads meet"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/bangkok/chinatown-gate", note: "free, at any hour; the gate stands in the middle of the traffic and is lit after dark (September 2026)"}
+  visible: something
+  address: "Yaowarat, Charoen Krung and Tri Mit roads, Samphanthawong, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Odeon_Circle"
+  stood: {from: "1999-12-05", source: "https://en.wikipedia.org/wiki/Odeon_Circle", note: "the gate; the roundabout is older, and no page read gives its year"}
+  picture: "2016 Bangkok, Dystrykt Samphanthawong, Brama Chinatown (05).jpg"
+  commemorates: [Q855252]
+kinds:
+  monuments-and-memorials: {type: arch}
+sources:
+  - "https://en.wikipedia.org/wiki/Odeon_Circle"
+  - "https://th.wikipedia.org/wiki/วงเวียนโอเดียน"
+  - "https://en.wikipedia.org/wiki/Chinatown,_Bangkok"
+  - "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/chinatown-gate"
+unmodelled: []
+notes: |
+  The roundabout at the head of Yaowarat Road with a red Chinese gate, raised by Thais of Chinese descent for King Bhumibol's 72nd birthday. The great characters wish the king a long life, in Princess Sirindhorn's hand (Wikivoyage). The gate was designed by Chinese craftsmen and carries 99 baht weight of pure gold over the king's cipher (the Thai article).
+  The government of China gave the two lions of white jade beside it in 2007, and a jade rabbit in 2011, the king having been born in a year of the rabbit. Those who stand on the brass plate below are held to receive the energy of heaven and earth.
+  The circle is named after the Odeon cinema, which closed in the late 1980s and is now a car park. The fountain that stood here before the gate was opened by Field Marshal Praphas Charusathien (the Thai article).

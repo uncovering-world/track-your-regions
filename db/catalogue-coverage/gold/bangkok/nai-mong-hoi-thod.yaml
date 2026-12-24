@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nai-mong-hoi-thod
+statements:
+  name: Nai Mong Hoi Thod
+  shape: point
+  location: {value: {lat: 13.74204, lon: 100.51065}, source: "https://www.openstreetmap.org/node/4148053090", note: "by the map"}
+  placed_in: Thailand > Bangkok
+  within: {value: chinatown, source: "https://www.visitthailandtoday.com/restaurants/bangkok/nai-mong-hoi-thod", note: "\"a small shop on Phlap Phla Chai Road in Chinatown\""}
+  use: {value: restaurant, source: "https://www.visitthailandtoday.com/restaurants/bangkok/nai-mong-hoi-thod", note: "of oyster omelettes"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/restaurants/bangkok/nai-mong-hoi-thod", note: "Wednesday to Friday 10:00-16:00, Saturday and Sunday 10:00-19:00; bring cash, and expect a queue at weekends (October 2026)"}
+  season_rule: {value: "Closed on Mondays and Tuesdays", source: "https://www.visitthailandtoday.com/restaurants/bangkok/nai-mong-hoi-thod"}
+  visible: something
+  address: "539 Phlap Phla Chai Road, Pom Prap Sattru Phai, Bangkok"
+  stood: true
+  picture: {rule: "the shop's open front on Phlap Phla Chai Road, with the cook at the flat pan", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.openstreetmap.org/node/4148053090"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/nai-mong-hoi-thod"
+unmodelled: []
+notes: |
+  A small shop with plastic stools at the edge of the street and fans for cooling, known for hoi thod: oysters on a batter fried crisp in lard, also made with mussels or as a softer omelette. Guests also praise the crab fried rice and the smoked duck.
+  It trades in October 2026; no page read says since when, nor dates its house.

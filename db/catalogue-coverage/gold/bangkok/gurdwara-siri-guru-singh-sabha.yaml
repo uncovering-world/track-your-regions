@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gurdwara-siri-guru-singh-sabha
+ids: {wikidata: Q97368877}
+statements:
+  name: Gurdwara Siri Guru Singh Sabha
+  alias: [Guru Tawan Sikh Temple, Gurdwara Sri Guru Singh Sabha, คุรุดวาราศรีคุรุสิงห์สภา]
+  shape: point
+  location: {lat: 13.74417, lon: 100.50109}
+  placed_in: Thailand > Bangkok
+  within:
+    - {value: phahurat, source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat", note: "\"the most iconic landmark of Phahurat\""}
+    - {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "in Wang Burapha Phirom subdistrict, which the page counts to the outer island"}
+  part_of: {value: yaowarat-phahurat-walk, role: member, ordinal: 13, source: "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"}
+  construction:
+    - {from: "1932", until: "1933", source: "https://fr.wikipedia.org/wiki/Gurdwara_Sri_Guru_Singh_Sabha", note: "the first house of its own, on ground bought in 1932"}
+    - {from: "1979~", until: "1981", source: "https://fr.wikipedia.org/wiki/Gurdwara_Sri_Guru_Singh_Sabha", note: "the temple of today, on the same spot; decided on in 1979"}
+  use: {value: Sikh temple, source: "https://en.wikipedia.org/wiki/Sikhism_in_Thailand", note: "with a free kitchen"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat", note: "10:00-18:00 daily, free. Those who are not Sikhs may enter: shoes off, and the head covered with an orange cloth. The main room is on the fourth floor (the page of December 2026)"}
+  visible: something
+  wikipedia_url: "https://th.wikipedia.org/wiki/สมาคมศรีคุรุสิงห์สภา"
+  address: "565 Chakphet Road, Phra Nakhon, Bangkok"
+  founded: {from: "1912", source: "https://en.wikipedia.org/wiki/Sikhism_in_Thailand", note: "a rented wooden house at Ban Mo, then from 1913 a larger one on the corner of Phahurat and Chakphet roads; the Thai article and Wikivoyage have it established in 1932"}
+  stood: {from: "1933", source: "https://fr.wikipedia.org/wiki/Gurdwara_Sri_Guru_Singh_Sabha", note: "the first house of its own; built anew on the same spot by 1981"}
+  picture: "Gurudwara Siri Guru Singh Sabha.JPG"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Sikhism_in_Thailand"
+  - "https://fr.wikipedia.org/wiki/Gurdwara_Sri_Guru_Singh_Sabha"
+  - "https://th.wikipedia.org/wiki/สมาคมศรีคุรุสิงห์สภา"
+  - "https://en.wikipedia.org/wiki/Phahurat"
+  - "https://th.wikipedia.org/wiki/ถนนพาหุรัด"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"
+unmodelled: []
+notes: |
+  The chief Sikh temple of Bangkok, white, six storeys high, with a large golden dome that shows above the shophouses of Phahurat. Wikivoyage calls it the second largest Sikh temple outside India.
+  In the Second World War two bombs of 1,000 pounds, meant for the power station near by, went through the middle of the building and did not explode (the Thai article). On the ground floor is a clinic free to all (the French article). Sikhs gather on Sundays and at their feasts, when Indian vegetarian food is served free in the kitchen.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sri-maha-mariamman-temple
+ids: {wikidata: Q6761807}
+statements:
+  name: Sri Maha Mariamman Temple
+  alias: [Wat Khaek, Maha Uma Devi Temple, วัดแขกสีลม, วัดพระศรีมหาอุมาเทวี]
+  shape: point
+  location: {lat: 13.72425, lon: 100.52292}
+  placed_in: Thailand > Bangkok
+  within: {value: silom, source: "https://en.wikipedia.org/wiki/Sri_Maha_Mariamman_Temple,_Bangkok", note: "at the corner of Silom Road and Pan Road"}
+  use: {value: Hindu temple, source: "https://en.wikipedia.org/wiki/Sri_Maha_Mariamman_Temple,_Bangkok", note: "of the Tamils, visited by as many Thai Buddhists and Chinese"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/bangkok/sri-maha-mariamman-temple-wat-khaek", note: "Monday to Thursday 6:00-20:00, Friday to 21:00, Saturday and Sunday to 20:30, free. No photographs inside; shoulders and knees covered, and shoes off before a temple building. Many Thai Buddhists and Chinese worship here daily. No page read says that visitors of other faiths are kept out of the temple"}
+  visible: something
+  address: "2 Pan Road, on the corner of Silom Road, Bang Rak, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sri_Maha_Mariamman_Temple,_Bangkok"
+  founded: {from: "1879", source: "https://en.wikipedia.org/wiki/Sri_Maha_Mariamman_Temple,_Bangkok", note: "the Thai article finds the first evidence of it about 2453 or 2454 of the Buddhist era, about 1910 or 1911"}
+  stood: {from: "1879~", source: "https://en.wikipedia.org/wiki/Sri_Maha_Mariamman_Temple,_Bangkok", note: "\"built in 1879\"; by the Thai article a wooden shrine under a neem tree came first and the temple was set up here later, on ground got by exchange, in a year it does not give"}
+  picture: "Sri Maha Mariamman Koyil Bangkok (Wat Khaek Silom) 2019 03.jpg"
+  dedicated_to: [Q1200549]
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Sri_Maha_Mariamman_Temple,_Bangkok"
+  - "https://th.wikipedia.org/wiki/วัดพระศรีมหาอุมาเทวี"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/sri-maha-mariamman-temple-wat-khaek"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+unmodelled:
+  - fact: "The three inner shrines of the Sri Maha Mariamman Temple, of Ganesh, Mariamman and Kartik, may be entered by the priests only"
+    class: part-state
+    missing: "which part of a place is shut while the rest is open"
+notes: |
+  The chief Tamil Hindu temple of Thailand, founded by Vaithi Padayatchi, a leader of the Tamils who came to Bangkok to trade in gems and cattle. It has a tower of painted gods and goddesses over its gate, 6 m high by the English article. Ganesh, Kartik and Mariamman have the three shrines inside; worshippers go to them in that order.
+  Many Thais come, holding the Hindu gods to be of help in business and in having children. Garlands of marigolds are sold in Pan Road, which is named after Mrs Pan, whose vegetable garden the founders got by exchange for this ground (the Thai article).
+  Its great feast is Navaratri, ten days in September or October: on the last night the image of the goddess is carried through the streets and part of Silom Road is shut to cars.

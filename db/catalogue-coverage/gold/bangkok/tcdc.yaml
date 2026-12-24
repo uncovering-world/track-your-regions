@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tcdc
+ids: {wikidata: Q6632289}
+statements:
+  name: Thailand Creative & Design Center
+  alias: [TCDC, TCDC Bangkok, ศูนย์สร้างสรรค์งานออกแบบ, ศูนย์สร้างสรรค์การออกแบบ]
+  shape: point
+  location: {lat: 13.72699, lon: 100.51542}
+  placed_in: Thailand > Bangkok
+  construction: {until: "1940-06-24", source: "https://en.wikipedia.org/wiki/General_Post_Office_(Bangkok)", note: "the General Post Office, or Grand Postal Building, the day it opened"}
+  maker:
+    - {value: Sarot Sukkhayang, role: architect, source: "https://en.wikipedia.org/wiki/General_Post_Office_(Bangkok)"}
+    - {value: Mew Aphaiwong, role: architect, source: "https://en.wikipedia.org/wiki/General_Post_Office_(Bangkok)"}
+  use:
+    - {value: post office, from: "1940-06-24", source: "https://en.wikipedia.org/wiki/General_Post_Office_(Bangkok)", note: "a branch office remains in the building"}
+    - {value: design centre, from: "2017-05", source: "https://www.khaosodenglish.com/life/arts/2017/05/04/take-a-sneak-peek-inside-the-new-tcdc-photos/", note: "library, materials room, workshop and exhibitions; in 2008 it was on the sixth floor of the Emporium mall (the Thai article)"}
+  access: {value: open, source: "https://yourthaiguide.com/thailand-creative-design-center-tourist-faq/", note: "10:30-19:00, Tuesday to Sunday. The public parts and many exhibitions are free, a day in the resource centre is 100 baht (a guide of 2025). In the resource centre only the pages of books may be photographed"}
+  season_rule: {value: "Closed on Mondays", source: "https://yourthaiguide.com/thailand-creative-design-center-tourist-faq/"}
+  visible: something
+  address: "Grand Postal Building, 1160 Charoen Krung Road, Bang Rak, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Thailand_Creative_&_Design_Center"
+  founded: {from: "2003-09", source: "https://en.wikipedia.org/wiki/Thailand_Creative_&_Design_Center", note: "\"established in September 2003\"; elsewhere the article has 2004. It opened on 14 November 2005"}
+  stood: {from: "1940-06-24", source: "https://en.wikipedia.org/wiki/General_Post_Office_(Bangkok)", note: "the building"}
+  picture: "Thailand Creative and Design Centre tcdc front.jpg"
+kinds:
+  architecture: {}
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Thailand_Creative_&_Design_Center"
+  - "https://th.wikipedia.org/wiki/ศูนย์สร้างสรรค์งานออกแบบ"
+  - "https://en.wikipedia.org/wiki/General_Post_Office_(Bangkok)"
+  - "https://www.khaosodenglish.com/life/arts/2017/05/04/take-a-sneak-peek-inside-the-new-tcdc-photos/"
+  - "https://yourthaiguide.com/thailand-creative-design-center-tourist-faq/"
+unmodelled: []
+notes: |
+  The state's design centre in the old General Post Office, a block between art deco and the International Style that the People's Party raised in 1940 on the ground of the British Legation to show a modern, strong state.
+  It has about 10,000 square metres on five storeys, with a library of design, a materials room, a workshop and a roof terrace. The conversion had an award of the Association of Siamese Architects for 2020-2021.
+  Since 2018 the centre has belonged to the Creative Economy Agency; it has branches at the Emporium, at Sam Yan, in Chiang Mai and in Khon Kaen.
