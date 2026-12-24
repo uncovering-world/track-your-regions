@@ -71,6 +71,23 @@ describe("useVisitedRegions — a region's tick beside how it reads (#2653)", ()
     expect(result.current.waits(ITALY)).toBe(false);
   });
 
+  it('names the visited regions directly under one, in name order, and none of a closed one', async () => {
+    const row = { how: 'counted', tick: null, parts: 0 };
+    mockFetchStates.mockResolvedValue([
+      { ...row, region_id: EUROPE, name: 'Europe', parent_region_id: null, parts: 48 },
+      { ...row, region_id: ITALY, name: 'Italy', parent_region_id: EUROPE, parts: 20 },
+      { ...row, region_id: 6980, name: 'Umbria', parent_region_id: ITALY },
+      { ...row, region_id: TOSCANA, name: 'Toscana', parent_region_id: ITALY },
+      { ...row, region_id: 9999, how: 'closed', name: 'Czechoslovakia', parent_region_id: EUROPE },
+    ]);
+
+    const { result } = renderHook(() => useVisitedRegions(5), { wrapper });
+
+    await waitFor(() => expect(result.current.insideOf(ITALY)).toEqual({ names: ['Toscana', 'Umbria'], of: 20 }));
+    expect(result.current.insideOf(EUROPE)).toEqual({ names: ['Italy'], of: 48 });
+    expect(result.current.insideOf(TOSCANA)).toBeNull();
+  });
+
   it('ticks at once, and leaves how a region reads to the server until the refetch', async () => {
     // Nothing visited: Toscana ticked shows its tick and no guessed reading,
     // never "somewhere in Toscana" asking where in it.

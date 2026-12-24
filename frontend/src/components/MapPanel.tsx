@@ -4,6 +4,7 @@ import { useNavigation } from '../hooks/useNavigation';
 import { useAppAddress } from '../hooks/useAppAddress';
 import { useAuth } from '../hooks/useAuth';
 import { useVisitedExperiences } from '../hooks/useVisitedExperiences';
+import { useVisitedRegions } from '../hooks/useVisitedRegions';
 import { useExperienceContext } from '../hooks/useExperienceContext';
 import { usePlacesHere, usePlacesUnderOthers } from '../hooks/usePlacesUnderOthers';
 import { BreadcrumbNavigation } from './BreadcrumbNavigation';
@@ -107,15 +108,26 @@ const FILL = { flex: '1 1 0', minHeight: 0, minWidth: 0, display: 'flex', flexDi
 
 /** Where the traveller is, whether they have been, and what its author says of it and whose work it is. */
 function PanelTitle() {
-  const { selectedRegion, selectedDivision, selectedWorldView } = useNavigation();
+  const { selectedRegion, selectedDivision, selectedWorldView, isCustomWorldView, isLoading: whoIsUnknown } = useNavigation();
+  const { visitStates, isLoading: visitsOnTheirWay, canToggle: signedIn } = useVisitedRegions(isCustomWorldView ? selectedWorldView?.id : undefined);
+  const world = !selectedRegion && !selectedDivision;
   return (
     <Box sx={{ pb: 1 }}>
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
-        <Typography variant="h4" component="h2" sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>
-          {selectedRegion?.name ?? selectedDivision?.name ?? 'Select a region'}
-        </Typography>
+        {/* Whose map it is waits for the session: a traveller's own must not open as a stranger's. */}
+        {world && whoIsUnknown ? <Typography variant="h4" component="div" aria-hidden><Skeleton width="8em" /></Typography> : (
+          <Typography variant="h4" component="h2" sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>
+            {selectedRegion?.name ?? selectedDivision?.name ?? (signedIn ? 'My map' : 'Track Your Regions')}
+          </Typography>
+        )}
         {selectedRegion && <RegionVisitButton region={selectedRegion} />}
       </Box>
+      {/* A person who has marked nothing may not know what this is: said once, where the list starts. */}
+      {world && !whoIsUnknown && !visitsOnTheirWay && visitStates.size === 0 && (
+        <Typography color="text.secondary">
+          Mark where you have been, and find what is worth seeing next. Start with a region.
+        </Typography>
+      )}
       {selectedRegion && <SeenHere />}
       {/* When they were there, asked after the tick above (#2120). */}
       {selectedRegion && <LazyVisitDateLine at={regionRowKey(selectedRegion.id)} />}

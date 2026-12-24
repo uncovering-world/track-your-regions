@@ -11,7 +11,7 @@
  */
 
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { render, screen, act, fireEvent } from '@testing-library/react';
+import { cleanup, render, screen, act, fireEvent } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, useLocation, useNavigate } from 'react-router';
@@ -179,6 +179,27 @@ describe("the panel's two lists", () => {
     expect(listed()).toBe('places');
   });
 
+  it('heads the whole world with the product and what it is for, and with My map once signed in', () => {
+    openAt('/wv/5');
+    expect(screen.getByRole('heading', { name: 'Track Your Regions' })).toBeInTheDocument();
+    expect(screen.getByText(/^Mark where you have been/)).toBeInTheDocument();
+    cleanup();
+    reader.isAuthenticated = true;
+    openAt('/wv/5');
+    expect(screen.getByRole('heading', { name: 'My map' })).toBeInTheDocument();
+    reader.isAuthenticated = false;
+  });
+
+  it('names nobody while the session is on its way, so a traveller\'s map never opens as a stranger\'s', () => {
+    navState.isLoading = true;
+    const { show } = openAt('/wv/5');
+    expect(screen.queryByRole('heading', { level: 2 })).toBeNull();
+    expect(screen.queryByText(/^Mark where you have been/)).toBeNull();
+    navState.isLoading = false;
+    show();
+    expect(screen.getByRole('heading', { name: 'Track Your Regions' })).toBeInTheDocument();
+  });
+
   it("offers the whole world when a link's region never arrives and the address drops it (#1639)", async () => {
     function Degrade() {
       const navigate = useNavigate();
@@ -187,7 +208,7 @@ describe("the panel's two lists", () => {
     const { show } = openAt('/wv/5/r/9001-testland/e/1-somewhere', <Degrade />);
     await act(async () => { screen.getByRole('button', { name: 'degrade' }).click(); });
     expect(listed()).toBe('regions');
-    expect(screen.getByRole('heading', { name: 'Select a region' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Track Your Regions' })).toBeInTheDocument();
     // The card went with the region: the next one opens on its regions, as from the world's page.
     navState.selectedRegion = ELSEWHERE;
     show();

@@ -21,7 +21,7 @@ test.describe('Shell Navigation @smoke', () => {
     await page.goto('/');
     await expectPath(page, `/wv/${FIXTURE_WORLD_VIEW}`);
 
-    await expect(page.getByRole('heading', { name: 'Track Your Regions' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Track Your Regions' })).toBeVisible();
     await page.getByRole('button', { name: 'Menu', exact: true }).click();
     await page.getByRole('menuitem', { name: 'Discover' }).click();
     await expectPath(page, `/discover/wv/${FIXTURE_WORLD_VIEW}`);
@@ -31,7 +31,7 @@ test.describe('Shell Navigation @smoke', () => {
     // "Drag to rotate map, click to reset north" (#849).
     await page.getByRole('button', { name: 'Map', exact: true }).click();
     await expectPath(page, `/wv/${FIXTURE_WORLD_VIEW}`);
-    await expect(page.getByText('Select a region')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Track Your Regions' })).toBeVisible();
   });
 
   test('can open and close sign in dialog', async ({ page }) => {
