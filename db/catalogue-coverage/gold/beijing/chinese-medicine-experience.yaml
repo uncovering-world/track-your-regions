@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chinese-medicine-experience
+ids: {wikidata: Q200253}
+statements:
+  name: Traditional Chinese medicine experience
+  alias: [TCM, Chinese medicine, 中医, 中医体验]
+  shape: none
+  is_class: true
+  placed_in: {value: China, source: "https://en.wikipedia.org/wiki/Traditional_Chinese_medicine", note: "practised in all China and beyond"}
+  held_at: {value: dashilar, source: "https://xinwen.bjd.com.cn/content/s65e931c0e4b0641781565dda.html", note: "the old pharmacy Tongrentang"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Traditional_Chinese_medicine"
+  picture: {value: "Beijing Qianmen Tongrentang.JPG", note: "the pharmacy near Qianmen in 2008"}
+kinds:
+  intangible-heritage: {}
+  wellness: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Traditional_Chinese_medicine"
+  - "https://zh.wikipedia.org/wiki/中医学"
+  - "https://en.wikipedia.org/wiki/Acupuncture"
+  - "https://english.beijing.gov.cn/latest/news/202610/t20261021_4912423.html"
+  - "https://english.beijing.gov.cn/latest/news/202602/t20260212_4511467.html"
+  - "https://xinwen.bjd.com.cn/content/s65e931c0e4b0641781565dda.html"
+unmodelled:
+  - fact: "Hospitals, clinics and pharmacies all over Beijing give treatments of Chinese medicine"
+    class: one-of-many-places
+    missing: "the open set of places that offer a treatment; held_at would have to state it whole"
+  - fact: "Chinese medicine is a practice of the whole of China that a traveller in Beijing expects to meet there"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in China it is not listed in Beijing, and placing it in Beijing too would claim it as Beijing's"
+notes: |
+  A pulse taken at the wrist, a few needles, glass cups on the back, a massage called tuina, or a look into an old pharmacy.
+  Tongrentang in Dashilar, counted among the four great pharmacies of China, was opened in 1702 by what the man who opened it wrote; an old sign bears the year 1669. Its new house Zhima Health No. 0, in the Daxing district, lets visitors make scent bags and herb pillows; it was open 9:30-19:00 in February 2026.
+  Who wants treatment can go to a hospital: in October 2026 the city told of 40 packages for foreign patients at 21 houses, with acupuncture, massage and herbs, the papers looked at from afar beforehand and lessons in telling herbs apart.
+  The English article says that most of the treatments have no robust evidence behind them and that some of the substances are poisonous.
+  UNESCO put acupuncture and moxibustion on its list of living heritage in 2010; the medicine as a whole is not on it by any page read.

@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: peking-opera
+ids: {wikidata: Q335101}
+statements:
+  name: Peking opera
+  alias: [Beijing opera, Jingju, 京剧, 京戏, Jīngjù]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/京剧", note: "formed in Beijing from the operas of Anhui and Hubei; played in all China"}
+  held_at:
+    - {value: liyuan-theatre, source: "https://xinwen.bjd.com.cn/content/s6ab5d52de4b039a8e2f18f24.html", note: "short scenes for visitors at 19:30, on more than half of the evenings of October 2026"}
+    - {value: changan-grand-theatre, source: "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html", note: "whole plays; on 24-27 December 2026 every evening at 19:30"}
+    - {value: mei-lanfang-grand-theatre, source: "https://news.bjd.com.cn/2026/03/23/11646729.shtml", note: "the house of the national company; other kinds of opera play there too"}
+    - {value: ncpa, source: "https://news.bjd.com.cn/2025/12/31/11497235.shtml", note: "in the plans of the Beijing company for 2026; in October on the 9th and 10th and from the 23rd to the 25th (https://xinwen.bjd.com.cn/content/s6ab5d52de4b039a8e2f18f24.html)"}
+    - {value: huguang-guild-hall, source: "https://peking.bjd.com.cn/content/s699f9790e4b0cd719e9e2cc7.html", note: "played there still, by a page of February 2026; the Beijing company came on 11 October 2026"}
+  season_rule: {value: "All year; at the Liyuan Theatre every evening but New Year's Eve of the Chinese calendar", source: "https://www.travelchinaguide.com/cityguides/beijing/opera-theaters.htm", note: "by the guide's page of January 2026; the company's own programme for October 2026 has it there on a little more than half of the evenings"}
+  access: {value: open, source: "https://www.travelchinaguide.com/cityguides/beijing/opera-theaters.htm", note: "with a ticket; at the Liyuan Theatre 380, 480 and 580 yuan by the guide's page of January 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Peking_opera"
+  picture: {value: "Peking opera 01.JPG", note: "a performance in Beijing"}
+kinds:
+  shows-and-performances: {}
+  intangible-heritage:
+    listed: {from: "2010", source: "https://zh.wikipedia.org/wiki/京剧", note: "UNESCO's Representative List"}
+sources:
+  - "https://en.wikipedia.org/wiki/Peking_opera"
+  - "https://zh.wikipedia.org/wiki/京剧"
+  - "https://de.wikipedia.org/wiki/Peking-Oper"
+  - "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html"
+  - "https://xinwen.bjd.com.cn/content/s6ab5d52de4b039a8e2f18f24.html"
+  - "https://www.travelchinaguide.com/cityguides/beijing/opera-theaters.htm"
+  - "https://news.bjd.com.cn/2026/03/23/11646729.shtml"
+  - "https://news.bjd.com.cn/2025/12/31/11497235.shtml"
+  - "https://peking.bjd.com.cn/content/s699f9790e4b0cd719e9e2cc7.html"
+  - "https://whlyj.beijing.gov.cn/zwgk/tzgg/202511/P020251120359564354436.pdf"
+unmodelled:
+  - fact: "Peking opera began when four troupes from Anhui came to Beijing in 1790 and is held to have been complete by 1845"
+    class: first-date
+    missing: "the date an art or a custom first appeared in a place; a subject that is no building has no period of its own"
+  - fact: "Peking opera is played in theatres, teahouses and halls all over Beijing"
+    class: one-of-many-places
+    missing: "an art shown at an open set of places, of which held_at names only those with a file"
+notes: |
+  Song, speech, mime, dance and acrobatics on an almost empty stage: a table, two chairs, a whip for a horse, two flags with wheels for a carriage. The painted faces tell the character: red for the loyal, white for the sly, black for the upright and rough. Fiddle, gongs and drums play.
+  The Liyuan Theatre is the easy way in, an hour of short scenes. The Chang'an Grand Theatre plays for those who know it.
+  The four troupes came for the eightieth birthday of the Qianlong Emperor; other singers joined them about 1828, from Hubei by the English article, from the south of Shaanxi by the Chinese one. The name Jingju is first in a Shanghai paper of 1876. The German article has the art made in Anhui, Hubei and Shaanxi rather than in Beijing.
+  Women were forbidden the stage until 1912, so men played the women's parts. The greatest of them was Mei Lanfang (1894-1961).
+  In the Cultural Revolution the old plays were banned, and model operas of the revolution were played in their place.
+  China's own list of living heritage has held it since 2006.
+  From 22 December 2026 Tianleyuan, a theatre in Xianyukou, had it every day of that week. It has no file, and neither has the Jixiang Theatre in Wangfujing.

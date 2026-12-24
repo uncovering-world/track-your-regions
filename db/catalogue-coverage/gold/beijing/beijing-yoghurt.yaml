@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beijing-yoghurt
+ids: {wikidata: Q6959497}
+statements:
+  name: Beijing yoghurt
+  alias: [Beijing yogurt, Nailao, 奶酪, nǎilào, 北京酸奶, Běijīng suānnǎi]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://xinwen.bjd.com.cn/content/s61c65304e4b0b9f572b5d287.html", note: "it went from the Qing court to the people of Beijing. The English article has it drunk throughout China"}
+  held_at:
+    - {value: niujie, source: "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202508/t20250803_4165167.html", note: "at the shop of Wei's, in August 2025"}
+    - {value: nanluoguxiang, source: "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm", note: "the yoghurt of Ziguangyuan"}
+    - {value: forbidden-city, source: "https://www.theworldofchinese.com/2025/06/history-of-yogurts-rise-in-china/", note: "in yellow cups at 8 yuan, in June 2025"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beijing_yogurt"
+  picture: {value: "Imperial Court Cheese.jpg", note: "a bowl of nailao in Beijing in April 2019"}
+kinds:
+  regional-food: {}
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beijing_yogurt"
+  - "https://xinwen.bjd.com.cn/content/s61c65304e4b0b9f572b5d287.html"
+  - "https://www.theworldofchinese.com/2025/06/history-of-yogurts-rise-in-china/"
+  - "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202508/t20250803_4165167.html"
+  - "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm"
+unmodelled:
+  - fact: "The nailao of Beijing came from the palace to the people; early in the reign of Guangxu the founder of the house of Wei learnt it from a cook of the palace"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+  - fact: "Corner shops all over Beijing sell yoghurt in jars"
+    class: one-of-many-places
+    missing: "a food sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  Two things go by the name. Nailao is cow's milk set with rice wine and sugar and baked in small bowls until it holds so firmly that the bowl can be turned over. Suannai, sour milk, is the drink sold in the small shops of the lanes: a fat white jar closed with blue and white waxed paper and a rubber band, a straw pushed through, and the empty jar given back.
+  Milk was the taste of the Manchu court: under Kangxi the emperor and the empress had a hundred cows between them. From the palace the bowl of nailao came down to the people.
+  By the story told of the best-known house, Wei Hongchen learnt the craft from a cook of the palace early in the reign of Guangxu, sold his bowls at the doors of the playhouses of Dashilar, and in 1888 rented a shop there.
+  The jars were those of the state dairy Sanyuan. Many other towns now sell their yoghurt in the same white jars.
+  Since 2021 Ziguangyuan, a house of 1912, has a thick yoghurt with a skin of milk that many visitors carry home; in the Forbidden City a cup cost 8 yuan in June 2025.

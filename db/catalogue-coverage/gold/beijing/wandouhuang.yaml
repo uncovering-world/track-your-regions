@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wandouhuang
+ids: {wikidata: Q107451809}
+statements:
+  name: Wandouhuang
+  alias: [Pea flour cake, Yellow pea cake, 豌豆黄, 豌豆黄儿]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/豌豆黄"}
+  held_at:
+    - {value: fangshan-restaurant, source: "https://news.bjd.com.cn/2025/08/13/70001606.shtml", note: "one of its four palace sweets that guests like best"}
+    - {value: niujie, source: "https://www.chinahighlights.com/beijing/food-restaurant.htm", note: "at Baiji"}
+    - {value: shichahai, source: "https://english.beijing.gov.cn/consuminginbeijing/mostpopular/202509/t20250930_4215008.html", note: "at Kaorouji by the Yinding Bridge"}
+  season_rule: {value: "By custom a sweet of spring, eaten on the third day of the third month of the Chinese calendar, and cooling in summer", source: "https://zh.wikipedia.org/wiki/豌豆黄"}
+  wikipedia_url: "https://zh.wikipedia.org/wiki/豌豆黄"
+  picture: "Pea flour cakes (20210215172834).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/豌豆黄"
+  - "https://xinwen.bjd.com.cn/content/s625cd552e4b01d2ae395aa22.html"
+  - "https://news.bjd.com.cn/2025/08/13/70001606.shtml"
+  - "https://www.chinahighlights.com/beijing/food-restaurant.htm"
+  - "https://english.beijing.gov.cn/consuminginbeijing/mostpopular/202509/t20250930_4215008.html"
+unmodelled:
+  - fact: "Several snack houses and pastry shops of Beijing sell wandouhuang"
+    class: one-of-many-places
+    missing: "a food sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  Small pale-yellow squares of peas, cooked soft, sieved, stirred with sugar and left to set. Cool and fine, they melt in the mouth.
+  There were two of them. The people's one, coarse and sometimes with small dates in it, came from the Hui and was sold at the fairs of spring, above all at the Pantao Palace by Dongbianmen on the third day of the third month. The palace made it finer, with white peas and osmanthus, and it is known because the Empress Dowager Cixi was fond of it.
+  The Chinese article says that ever fewer places in the city sell it; a paper of April 2022 has it on sale in all four seasons now.

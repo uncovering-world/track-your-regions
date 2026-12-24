@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zhajiangmian
+ids: {wikidata: Q44737}
+statements:
+  name: Zhajiangmian
+  alias: [Noodles with soybean paste, Beijing zhajiangmian, 炸酱面, 北京炸酱面, zhájiàngmiàn]
+  shape: none
+  placed_in:
+    - {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/炸醬麵", note: "brought by the Shandong restaurants of old, and cooked in a way of its own"}
+    - {value: China > Shandong, source: "https://zh.wikipedia.org/wiki/炸醬麵", note: "where it began"}
+  held_at:
+    - {value: fangzhuanchang-zhajiangmian, source: "https://www.chinahighlights.com/beijing/food-restaurant.htm", note: "with 13 toppings to choose from"}
+  season_rule: {value: "Eaten all year; the toppings change: Chinese toon in spring, cucumber in summer, green soybeans in autumn, shredded cabbage in winter", source: "https://www.chinahighlights.com/beijing/food-restaurant.htm"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zhajiangmian"
+  picture: "Zhajiangmian before stirring at Fangzhuanchang (20210115130756).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Zhajiangmian"
+  - "https://zh.wikipedia.org/wiki/炸醬麵"
+  - "https://www.chinahighlights.com/beijing/food-restaurant.htm"
+unmodelled:
+  - fact: "Noodle houses all over Beijing serve zhajiangmian"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Thick wheat noodles under a dark, salty paste of soybeans fried with small cubes of pork, with cucumber, radish, bean sprouts and other vegetables on top, and one stirs it all together. Raw garlic goes with it.
+  It is what Beijing cooks at home, every family with a sauce of its own. The city also calls it "dry-fried in a small bowl", and it is counted among the ten great noodles of China.
+  Tales lay the dish to the Manchu leader Nurhaci, or to the flight of the Empress Dowager Cixi to Xi'an in 1900. The English article trusts neither.
+  Korea's jajangmyeon and Japan's jajamen come from it.
+  A guide counts 15 to 30 yuan a bowl.

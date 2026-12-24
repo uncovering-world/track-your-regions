@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: skiing-near-beijing
+statements:
+  name: Skiing at Nanshan
+  alias: [南山滑雪, 南山滑雪场]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://www.nanshanski.com/nsjj", note: "in the Miyun district"}
+  season: {value: "open:11/03~", source: "https://news.bjd.com.cn/2026/11/29/12047849.shtml", note: "the season of 2026-27 began on 28 November"}
+  season_rule: {value: "From the end of November to the middle of March, as the cold allows, with more runs opened as snow is made; the season before ended on 8 March 2026. No night skiing on New Year's Eve and New Year's Day of the Chinese calendar", source: "https://www.nanshanski.com/hxpjyd", note: "the days without night skiing by https://www.nanshanski.com/nsjj, the end of the last season by https://english.beijing.gov.cn/latest/news/202603/t20260303_4547112.html"}
+  access: {value: open, source: "https://www.nanshanski.com/nsjj", note: "in the season of 2026-27 from 9:00 to 17:00 and from 18:30 to 22:00. At the desk a day costs 400 yuan on working days and 580 at weekends and on holidays, four hours 300 and 480, an evening 260, on Saturdays and holidays 290, with skis and lifts; 30 percent less with skis of one's own; to look on 30 yuan (the price card of https://www.nanshanski.com/hxpjyd). Booked ahead it is cheaper: to 6 December a day was 120 and 210 yuan (https://news.bjd.com.cn/2026/11/29/12047849.shtml)"}
+  website: "https://www.nanshanski.com"
+  picture: {value: "Nanshan Ski Village 20-JAN-2008.JPG", note: "in January 2008"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.nanshanski.com/nsjj"
+  - "https://www.nanshanski.com/hzns"
+  - "https://www.nanshanski.com/hxpjyd"
+  - "https://www.nanshanski.com/nsxw"
+  - "https://news.bjd.com.cn/2026/11/29/12047849.shtml"
+  - "https://www.bjnews.com.cn/detail/1795173006129117.html"
+  - "https://english.beijing.gov.cn/latest/news/202603/t20260303_4547112.html"
+  - "https://www.travelchinaguide.com/attraction/beijing/nanshan-ski-resort.htm"
+  - "https://www.travelchinaguide.com/attraction/beijing/ski-resorts.htm"
+  - "https://www.chinahighlights.com/beijing/attraction/nanshan-ski-resort.htm"
+unmodelled:
+  - fact: "There is skiing at ten resorts and more near Beijing, of which Nanshan is the one the guides name first"
+    class: one-of-many-places
+    missing: "the open set of places that offer a sport, none of which has a file for held_at to name"
+notes: |
+  A day in the snow for beginners and children above all: 30 runs, half of them easy, with gear for hire and about 220 teachers. In mid-December 2026 over 20 runs were open. A toboggan on rails, 1,318 metres long, runs down from the hilltop, at 100 yuan a ride.
+  Weekends are dear and full. Buses go daily at 8:15 from Sanyuanqiao and at 8:30 from Wudaokou and come back at 17:30, 58 yuan there and back, 33 on Mondays and Tuesdays; book a day ahead. A fast train takes about 30 minutes from Beijing Chaoyang to Miyun, 3 km from the slopes.
+  Other resorts lie in the same hills. The National Alpine Ski Centre in Yanqing, on the slopes of the Winter Olympics, opens first, on 20 November in 2026, and starts from a summit of 2,198 metres. Jundushan is the nearest to the city, Huaibei has the Great Wall on three sides, and there are Badaling, Shijinglong and Yuyang.
+  Q1575304 is the item of the resort, a place and another thing than the skiing; the file carries no item for that reason.

@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spring-festival-temple-fairs
+ids: {wikidata: Q699387}
+statements:
+  name: Spring Festival temple fairs
+  alias: [Temple fairs, Miaohui, 庙会, 春节庙会, miàohuì]
+  shape: none
+  is_class: true
+  placed_in: {value: China > Beijing, source: "https://news.bjd.com.cn/2026/01/31/11557834.shtml", note: "a custom of all China, as Beijing keeps it at the Chinese New Year"}
+  held_at:
+    - {value: ditan-park, source: "https://news.bjd.com.cn/2026/01/31/11557834.shtml", note: "17-23 February 2026"}
+    - {value: longtan-park, source: "https://news.bjd.com.cn/2026/01/31/11557834.shtml", note: "17-23 February 2026"}
+    - {value: liulichang, source: "https://news.bjd.com.cn/2026/01/31/11557834.shtml", note: "the Changdian fair, 17-23 February 2026"}
+    - {value: dongyue-temple, source: "https://news.bjd.com.cn/2026/01/31/11557834.shtml", note: "17-21 February 2026"}
+    - {value: grand-view-garden, source: "https://xinwen.bjd.com.cn/content/s698ff637d5de6b42d6d46c6e.html", note: "17-23 February 2026"}
+    - {value: hongluo-temple, source: "https://news.bjd.com.cn/2026/01/31/11557834.shtml", note: "17-23 February 2026"}
+    - {value: badachu, source: "https://news.bjd.com.cn/2026/01/31/11557834.shtml", note: "15-23 February 2026"}
+    - {value: old-summer-palace, source: "https://news.bjd.com.cn/2026/01/31/11557834.shtml", note: "a New Year garden party, 7 February to 3 March 2026"}
+    - {value: gubei-water-town, source: "https://news.bjd.com.cn/2026/01/31/11557834.shtml", note: "16-23 February 2026; a guide has its fair from 10 February to 3 March"}
+    - {value: wanping-fortress, source: "https://news.bjd.com.cn/2026/01/31/11557834.shtml", note: "15 February to 3 March 2026"}
+    - {value: white-cloud-temple, source: "https://www.bjnews.com.cn/detail/1707438115129478.html", note: "customs of the New Year in the temple, with no stalls"}
+  season: {value: "held:01/02~", source: "https://www.travelchinaguide.com/cityguides/beijing/temple-fairs.htm", note: "it goes with the Chinese New Year"}
+  season_rule: {value: "Most from the first to the seventh day of the first month of the Chinese calendar", source: "https://news.bjd.com.cn/2026/01/31/11557834.shtml"}
+  occurrence: {from: "2026-02-17", until: "2026-02-23", source: "https://news.bjd.com.cn/2026/01/31/11557834.shtml", note: "the week of most of them; some began earlier or went on to 8 March"}
+  access: {value: open, source: "https://www.travelchinaguide.com/cityguides/beijing/temple-fairs.htm", note: "in 2026 10 yuan at Badachu and the Dongyue Temple, 30 at Ditan and Longtan (15 reduced, for students and people over 60), 40 in the Grand View Garden, 54 at the Hongluo Temple, 90 in Gubei Water Town; the guide names no price for Changdian, which has no gate"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Miaohui"
+  picture: {value: "Temple of Earth performer 2.jpg", note: "at the fair of Ditan on 31 January 2009"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Miaohui"
+  - "https://news.bjd.com.cn/2026/01/31/11557834.shtml"
+  - "https://www.travelchinaguide.com/cityguides/beijing/temple-fairs.htm"
+  - "https://xinwen.bjd.com.cn/content/s698ff637d5de6b42d6d46c6e.html"
+  - "https://www.bjnews.com.cn/detail/1707438115129478.html"
+  - "https://www.bjnews.com.cn/detail/1797966244189304.html"
+  - "https://www.bjdch.gov.cn/zwgk/zcwj2024/202501/t20250117_3992053.html"
+unmodelled:
+  - fact: "The city's list for 2026 names 20 New Year fairs and garden parties in Beijing, and over 40 were announced for 2027"
+    class: one-of-many-places
+    missing: "a feast kept in many places, of which held_at names only those with a file"
+notes: |
+  A week of stalls, snacks, lion dances, stilt walkers, acrobats and crafts in the parks and temples, with red lanterns in the bare trees. Some fairs still grow out of a real temple; more are held by the city's parks.
+  Ditan shows an emperor's sacrifice in Qing dress. Changdian, in the old book street, is the one for calligraphy and books. The Dongyue fair is among the oldest, by the city's list. The Grand View Garden plays scenes from the novel Dream of the Red Chamber.
+  They are crowded; dress for frost. Ditan and Longtan sell their tickets online ahead.
+  The fairs began as gatherings at a temple on its god's birthday, and trade and theatre grew up around the rites. In the last years of the Qing the Longfu Temple had one on several days of every month.
+  On 22 December 2026 the city announced over 40 fairs, lantern shows and garden parties for the New Year of 2027, those of Ditan, Longtan, Changdian and the Grand View Garden among them.
+  The great fair of Miaofeng Mountain is no New Year fair: it is held in the fourth month of the Chinese calendar.

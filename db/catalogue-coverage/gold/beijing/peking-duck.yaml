@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: peking-duck
+ids: {wikidata: Q404973}
+statements:
+  name: Peking duck
+  alias: [Beijing roast duck, Beijing duck, 北京烤鸭, Běijīng kǎoyā]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://en.wikipedia.org/wiki/Peking_duck", note: "\"a dish from Beijing\""}
+  held_at:
+    - {value: quanjude, source: "https://xinwen.bjd.com.cn/content/s6b0ec5e6d5de4aef0111459f.html", note: "hung in an open oven over the wood of fruit trees"}
+    - {value: bianyifang, source: "https://xinwen.bjd.com.cn/content/s6b0ec5e6d5de4aef0111459f.html", note: "in a closed oven, where no flame touches the duck"}
+    - {value: liqun, source: "https://news.bjd.com.cn/2022/03/29/10061671.shtml"}
+    - {value: da-dong, source: "https://www.travelchinaguide.com/cityguides/beijing/dinning/roastduck/bianyifang.htm"}
+    - {value: siji-minfu, source: "https://www.chinahighlights.com/beijing/best-roast-duck.htm", note: "the page names the house by the Forbidden City among those of the firm"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Peking_duck"
+  picture: "Beijing Duck set.jpeg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Peking_duck"
+  - "https://zh.wikipedia.org/wiki/北京烤鸭"
+  - "https://de.wikipedia.org/wiki/Pekingente_(Gericht)"
+  - "https://xinwen.bjd.com.cn/content/s6b0ec5e6d5de4aef0111459f.html"
+  - "https://news.bjd.com.cn/2022/03/29/10061671.shtml"
+  - "https://www.chinahighlights.com/beijing/best-roast-duck.htm"
+  - "https://www.travelchinaguide.com/cityguides/beijing/dinning/roastduck/bianyifang.htm"
+  - "https://www.chinahighlights.com/beijing/food-restaurant.htm"
+unmodelled:
+  - fact: "Roast duck is in a cookery book of 1330 by Hu Sihui, an inspector of the imperial kitchen; the English article has the Peking duck of today fully developed in the later Ming dynasty"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "The open oven for hanging ducks is laid to Yang Quanren, who founded Quanjude in 1864, and also to the kitchens of the Qing court, from which his cook came"
+    class: attributed-maker
+    missing: "rival makers of a way of cooking, none of them certain"
+  - fact: "Roast duck is served in many restaurants of Beijing"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+  - fact: "The duck of the open oven of Quanjude and that of the closed oven of Bianyifang were put on China's national list of living heritage in 2008"
+    class: product-label
+    missing: "a state's list of protected crafts, and when a dish was put on it"
+notes: |
+  The dish of Beijing. A cook carves the whole bird in front of the guests: first the crisp skin, dipped in sugar or sweet bean sauce, then the meat, which one rolls in thin pancakes with cucumber and spring onion. A broth is made of the bones.
+  There are two schools. In the closed oven, heated beforehand with sorghum straw, the duck sees no flame and stays juicy. In the open oven it hangs over a fire of fruit wood for 30 to 40 minutes, and the skin turns out crisp.
+  A guide counts 250 to 700 yuan a table and tells its readers to book.
+  The Chinese article passes on that the dish came from Nanjing when the Ming moved the capital, and that the way of eating it with sugar and cucumber began with the opera singer Mei Lanfang.
+  The ducks used to be force-fed; the Chinese article says that by 2021 more than 95 percent of those sold in Beijing were not.
+  Bianyifang claims the year 1416 for its beginning; the house in Xianyukou dates from 1855.
+  Henry Kissinger was given Peking duck at lunch in the Great Hall of the People on 10 July 1971, on his secret visit.
