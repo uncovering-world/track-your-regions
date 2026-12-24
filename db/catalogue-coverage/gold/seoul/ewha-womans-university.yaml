@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ewha-womans-university
+ids: {wikidata: Q41114}
+statements:
+  name: Ewha Womans University
+  alias: [Ewha, Ewha Haktang, 이화여자대학교, 이화여대, 梨花女子大學校]
+  shape: area
+  location: {lat: 37.5625, lon: 126.945}
+  placed_in: South Korea > Seoul
+  within: {value: sinchon, source: "https://www.ewha.ac.kr/ewha/intro/history-campus.do", note: "its page calls this the Sinchon campus"}
+  founded: {from: "1886-05-31", source: "https://www.ewha.ac.kr/ewha/intro/history01-1.do", note: "as a school for girls with one pupil, in the house of Mary F. Scranton at Jeong-dong; a university since 1945"}
+  stood: {from: "1935", source: "https://www.ewha.ac.kr/ewha/intro/history-campus.do", note: "when the school moved to this campus; its ground was bought in 1924"}
+  construction:
+    - {until: "1935", source: "https://www.ewha.ac.kr/ewha/intro/history-campus.do", note: "the main hall, the music hall, a hall and the gymnasium"}
+    - {until: "1936", source: "https://www.ewha.ac.kr/ewha/intro/history-campus.do", note: "four more houses"}
+    - {until: "2008", source: "https://www.archdaily.com/227874/ewha-womans-university-dominique-perrault-architecture", note: "the Ewha Campus Complex, 70,000 m², sunk into the ground"}
+  maker: {value: Dominique Perrault, role: architect, source: "https://english.visitseoul.net/attractions/ECC-Ewha-Campus-Complex/ENP028338", note: "of the Ewha Campus Complex"}
+  use: {value: university, from: "1935", source: "https://www.ewha.ac.kr/ewha/intro/history-campus.do"}
+  access: {value: restricted, source: "https://www.ewha.ac.kr/ewha/intro/campus-tour.do", note: "the grounds may be walked by day; the houses of teaching and research are closed to outsiders, nobody from outside may come in after 22:00, and groups need leave. No tours for the public. As of December 2026"}
+  visible: something
+  address: "52 Ewhayeodae-gil, Seodaemun-gu, Seoul"
+  website: https://www.ewha.ac.kr
+  wikipedia_url: https://en.wikipedia.org/wiki/Ewha_Womans_University
+  picture: "이화여자대학교 대강당.jpg"
+  outline: {osm: relation/6384813}
+kinds:
+  universities-and-libraries: {}
+sources:
+  - "https://www.ewha.ac.kr/ewha/intro/history-campus.do"
+  - "https://www.ewha.ac.kr/ewha/intro/history01-1.do"
+  - "https://www.archdaily.com/227874/ewha-womans-university-dominique-perrault-architecture"
+  - "https://english.visitseoul.net/attractions/ECC-Ewha-Campus-Complex/ENP028338"
+  - "https://www.ewha.ac.kr/ewha/intro/campus-tour.do"
+  - "https://ko.wikipedia.org/wiki/이화여자대학교"
+  - "https://de.wikipedia.org/wiki/Ewha_Womans_University"
+  - "https://en.wikipedia.org/wiki/Ewha_Womans_University"
+unmodelled: []
+notes: |
+  The oldest school for girls in Korea and its great university for women. King Gojong gave it its name, "pear blossom", in February 1887.
+  Its white granite houses of 1935 and 1936 stand among trees. In 2008 Dominique Perrault cut a street down into the old running track before them, and laid study halls, a bookshop and exhibition rooms on both sides of it; it won the city's prize for architecture that year.
+  In the war the school taught in Busan, from 1951. Its museum, open since April 1935, keeps a white jar with grapes painted in iron, National Treasure 107.

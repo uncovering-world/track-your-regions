@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sinchon
+ids: {wikidata: Q17448177}
+statements:
+  name: Sinchon
+  alias: [Shinchon, 신촌, 新村]
+  shape: area
+  location: {lat: 37.5553, lon: 126.937}
+  placed_in: South Korea > Seoul
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Sinchon", note: "streets, at any hour"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Sinchon
+  picture: "Seoul-Sinchon-01.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sinchon"
+  - "https://ko.wikipedia.org/wiki/신촌"
+  - "https://news.seoul.go.kr/traffic/archives/513420"
+  - "https://mediahub.seoul.go.kr/archives/2013301"
+  - "https://www.koreatimes.co.kr/business/20250421/tourism-hot-spots-see-stores-shutter-amid-slumping-consumer-sentiment-rental-costs"
+unmodelled: []
+notes: |
+  "New village": the students' quarter between Yonsei, Ewha and Sogang universities, known for its nights out, round Sinchon station and its main street, Yonsei-ro. It takes in the wards Sinchon-dong, Changcheon-dong and Daehyeon-dong of Seodaemun-gu and Nogosan-dong and Daeheung-dong of Mapo-gu.
+  It was one of the great shopping quarters of the city from the 1970s to the 1990s. From about 2000 rents rose, shops emptied and the crowd went over to Hongdae.
+  In January 2014 Yonsei-ro, some 500 m, was closed to all but buses and walkers, the first street of the city to be so. The traders blamed this for their losses, and since 1 January 2025 cars may use it again; the city said in December 2024 that it would close it to them every Sunday.
+  The streets round Ewha have lost many of their shops of clothes and trinkets, by a paper of April 2025.

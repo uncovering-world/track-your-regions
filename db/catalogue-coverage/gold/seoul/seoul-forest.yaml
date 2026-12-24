@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seoul-forest
+ids: {wikidata: Q483014}
+statements:
+  name: Seoul Forest
+  alias: [Seoul Forest Park, 서울숲, 서울숲공원]
+  shape: area
+  location: {lat: 37.54463, lon: 127.03984}
+  placed_in: South Korea > Seoul
+  within: {value: seongsu-dong, source: "https://en.wikipedia.org/wiki/Seongsu-dong"}
+  stood: {from: "2005-06-18", source: "https://ko.wikipedia.org/wiki/서울숲"}
+  construction: {from: "2003-12-18", until: "2005-06-18", source: "https://ko.wikipedia.org/wiki/서울숲"}
+  maker: {value: Dongsimwon Landscape Design & Construction, role: designer, source: "https://de.wikipedia.org/wiki/Seoul_Forest"}
+  use:
+    - {value: racecourse, from: "1954", until: "1989", source: "https://ko.wikipedia.org/wiki/서울숲"}
+    - {value: public park, from: "2005-06-18", source: "https://ko.wikipedia.org/wiki/서울숲"}
+  access: {value: open, source: "https://english.visitseoul.net/nature/Seoul-Forest/ENP001838", note: "day and night, free. The Eco-Forest 5:30-21:30; the insect garden Tuesday-Sunday 10:00-17:00, November-February to 16:00; the butterfly garden May-October 10:00-17:00, not on Mondays. Page of November 2026"}
+  visible: something
+  address: "273 Ttukseom-ro, Seongdong-gu, Seoul"
+  website: https://parks.seoul.go.kr/template/sub/seoulforest.do
+  wikipedia_url: https://en.wikipedia.org/wiki/Seoul_Forest
+  picture: "Seoulforest path01.jpg"
+  outline: {osm: relation/17338887}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Seongsu-dong"
+  - "https://ko.wikipedia.org/wiki/서울숲"
+  - "https://de.wikipedia.org/wiki/Seoul_Forest"
+  - "https://english.visitseoul.net/nature/Seoul-Forest/ENP001838"
+  - "https://mediahub.seoul.go.kr/archives/2018002"
+  - "https://mediahub.seoul.go.kr/archives/2017917"
+  - "https://en.wikipedia.org/wiki/Seoul_Forest"
+unmodelled: []
+notes: |
+  A wide park of woods, lawns and ponds where the Jungnangcheon joins the Han, the third largest of the city by the articles. Its size is given as 1,156,498 m² by the Korean one and 495,868.5 m² by the city's tourist guide.
+  Kings hunted here. The city's first waterworks was built in 1908, a racecourse in 1954, which moved to Gwacheon in 1989; the ground was a golf course too.
+  Sika deer live in a fenced wood that a footbridge crosses. A pavilion by the architect Cho Nam-ho, Breathing Net, stands on the outdoor stage.
+  In 2026 the Seoul International Garden Show was held here from 1 May to 27 October and made 167 gardens, 131 of them in the park.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: garosu-gil
+ids: {wikidata: Q12604308}
+statements:
+  name: Garosu-gil
+  alias: [Sinsa-dong Garosu-gil, 가로수길, 신사동 가로수길]
+  shape: line
+  location: {value: {lat: 37.52357, lon: 127.02192}, source: "https://english.visitseoul.net/shopping/Garosu-gil-in-Sinsadong/ENP000291"}
+  placed_in: South Korea > Seoul
+  within: {value: gangnam, source: "https://visitgangnam.net/en/about"}
+  use: {value: shopping street, source: "https://en.wikipedia.org/wiki/Garosu-gil"}
+  access: {value: open, source: "https://english.visitseoul.net/shopping/Garosu-gil-in-Sinsadong/ENP000291", note: "a street, at any hour; page of November 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Garosu-gil
+  picture: "Garosu-gil.jpg"
+  line: {osm: way/529594105}
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://english.visitseoul.net/shopping/Garosu-gil-in-Sinsadong/ENP000291"
+  - "https://visitgangnam.net/en/about"
+  - "https://en.wikipedia.org/wiki/Garosu-gil"
+  - "https://ko.wikipedia.org/wiki/신사동_가로수길"
+  - "https://www.koreatimes.co.kr/business/20250421/tourism-hot-spots-see-stores-shutter-amid-slumping-consumer-sentiment-rental-costs"
+  - "https://www.koreajoongangdaily.com/korea/garosu-gil-a-ghost-town-as-small-businesses-wither-with-fewer-passersby/12401586"
+  - "https://www.koreatimes.co.kr/lifestyle/travel-food/20261010/in-seouls-trendiest-district-local-leaders-push-back-against-corporate-chain-stores"
+  - "https://www.koreatimes.co.kr/southkorea/20261207/moonlight-night-markets-to-expand-to-25-neighborhoods-by-2028"
+  - "https://visitgangnam.net/en/events/garosugil-design-week-2026"
+unmodelled: []
+notes: |
+  "Tree-lined street": a two-lane street in Sinsa-dong with some 160 ginkgo trees, from the crossing before Hyundai High School to Dosan-daero; many come in autumn to see the leaves fall. Galleries came in the 1980s, young designers in the 1990s, then the great brands; Korea's first Apple Store opened on it on 27 January 2018.
+  Rents drove the small shops out, chains and brands took their place, and in the end the crowd stayed away. By the estate firm Cushman & Wakefield 4.5% of its shops stood empty in 2019, 41.2% at the end of 2024 and 41.6% in the first quarter of 2025, the most of the great shopping quarters of the city;
+  by the city's count 186 businesses closed in 2024. No page read gives a share for 2026.
+  A paper of October 2026 still names it as a warning to others. The district and the city try to bring people back: a design week in June 2026, with the street closed to cars on the 13th, and a night market, on trial by December 2026.

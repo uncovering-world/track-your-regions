@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yeouido-cherry-blossoms
+ids: {wikidata: Q12622666}
+statements:
+  name: Yeouido Cherry Blossoms
+  alias: [Yeouido Spring Flower Festival, Yeongdeungpo Yeouido Spring Flower Festival, 영등포 여의도 봄꽃축제, 여의도 벚꽃축제]
+  shape: none
+  placed_in: South Korea > Seoul
+  held_at: {value: yeouido, source: "https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=383&mid=538", note: "Yeouiseo-ro, the road behind parliament, and the bank of the Han below it"}
+  season: {value: "held:04/04~", source: "https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=383&mid=538", note: "from the beginning of April each year"}
+  season_rule: {value: "The days follow the blossom and are set anew each year", source: "https://ko.wikipedia.org/wiki/한강_여의도_봄꽃_축제"}
+  occurrence: {from: "2026-04-03", until: "2026-04-07", source: "https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=383&mid=538", note: "the 22nd, by the Korean article; the road was closed to cars from 1 April, 12:00, to 8 April, 14:00"}
+  access: {value: open, source: "https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=383&mid=538", note: "a public road and the river bank; the page read tells of no ticket"}
+  wikipedia_url: https://ko.wikipedia.org/wiki/한강_여의도_봄꽃_축제
+  picture: "2015 Yeongdeungpo Yeouido Spring Flower Festival 01.JPG"
+kinds:
+  seasonal-phenomena: {}
+sources:
+  - "https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=383&mid=538"
+  - "https://ko.wikipedia.org/wiki/한강_여의도_봄꽃_축제"
+unmodelled:
+  - fact: "The festival of the cherry blossom at Yeouido has been held since 2005 (https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=383&mid=538)"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  1,886 cherry trees flower at Yeouido, most of them along the road behind parliament, with forsythia, azaleas and other shrubs, and the ward of Yeongdeungpo holds a festival below them, with music, gardens, food and, in 2026, an air show.
+  It was the festival of the cherry blossom in its first years, and of the spring flowers since 2007. In 2020 and 2021 it was called off for the pandemic. In 2010 it was put back and cut down, for the cold spring and the sinking of the warship Cheonan.

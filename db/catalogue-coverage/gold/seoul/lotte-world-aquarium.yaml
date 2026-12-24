@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lotte-world-aquarium
+statements:
+  name: Lotte World Aquarium
+  alias: [롯데월드 아쿠아리움]
+  shape: point
+  location: {value: {lat: 37.51353, lon: 127.10502}, source: "https://en.wikivoyage.org/wiki/Seoul/Songpa"}
+  placed_in: {value: South Korea > Seoul, source: "https://english.visitseoul.net/entertainment/LotteWorldAquarium/ENP037367"}
+  within: {value: lotte-world-tower, source: "https://ko.wikipedia.org/wiki/롯데월드타워", note: "in the basement of Lotte World Mall, one of the four houses the article counts to the tower"}
+  founded: {from: "2014-10", source: "https://en.wikipedia.org/wiki/Lotte_World", note: "the Korean article on Lotte World has the 14th, the one on the tower the 16th"}
+  stood: {from: "2014-10", source: "https://en.wikipedia.org/wiki/Lotte_World"}
+  closure: {from: "2014-12", until: "2015-05-12", source: "https://ko.wikipedia.org/wiki/롯데월드타워", note: "by order of the city, after water leaked from a tank"}
+  use: {value: aquarium, from: "2014-10", source: "https://en.wikipedia.org/wiki/Lotte_World"}
+  access: {value: open, source: "https://english.visitseoul.net/entertainment/LotteWorldAquarium/ENP037367", note: "Monday-Thursday 10:00-20:00, Friday-Sunday to 22:00, last entry an hour before; 37,000 won, children of 3 to 12 33,000, under 3 free. Page of October 2026"}
+  visible: something
+  address: "300 Olympic-ro, Songpa-gu, Seoul"
+  picture: "Beluga in Lotte World Aquarium.jpg"
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Seoul/Songpa"
+  - "https://english.visitseoul.net/entertainment/LotteWorldAquarium/ENP037367"
+  - "https://ko.wikipedia.org/wiki/롯데월드타워"
+  - "https://en.wikipedia.org/wiki/Lotte_World"
+  - "https://ko.wikipedia.org/wiki/롯데월드"
+  - "https://en.wikipedia.org/wiki/Lotte_World_Tower"
+unmodelled: []
+notes: |
+  An aquarium under the shopping mall at the foot of Lotte World Tower: thirteen zones that lead from the rivers to the sea, by the city's guide with 55,000 animals of over 650 species.
+  Keepers talk about the otters, penguins and sea lions every day.
+  It stands across the road from the theme park Lotte World and sells tickets of its own.

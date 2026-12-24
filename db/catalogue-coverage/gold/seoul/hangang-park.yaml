@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hangang-park
+ids: {wikidata: Q12622668}
+statements:
+  name: Hangang Park
+  alias: [Hangang River Park, 한강공원, 漢江公園]
+  shape: area
+  placed_in: South Korea > Seoul
+  stood: {from: "1986", source: "https://ko.wikipedia.org/wiki/한강공원"}
+  construction: {from: "1982-09", until: "1986", source: "https://ko.wikipedia.org/wiki/한강공원", note: "the works on the Han, over 41.5 km of its banks"}
+  use: {value: public park, from: "1986", source: "https://ko.wikipedia.org/wiki/한강공원"}
+  access: {value: open, source: "https://english.visitseoul.net/nature/HangangRiver/ENP015060", note: "day and night, all year, free; page of October 2026. Pools, boats and the snow slides have their own seasons and prices"}
+  visible: something
+  website: https://hangang.seoul.go.kr
+  wikipedia_url: https://en.wikipedia.org/wiki/Hangang_Park
+  picture: "Hangang Park Overview 201604.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://ko.wikipedia.org/wiki/한강공원"
+  - "https://english.visitseoul.net/nature/HangangRiver/ENP015060"
+  - "https://hangang.seoul.go.kr/www/contents/775.do?mid=510"
+  - "https://en.wikipedia.org/wiki/Hangang_Park"
+unmodelled: []
+notes: |
+  A string of parks on both banks of the Han through the whole city: lawns, cycle paths, ball fields, pools and boats, where people walk, cycle and sit by the water.
+  The city's own list has eleven: Gwangnaru, Jamsil, Ttukseom, Jamwon, Ichon, Banpo, Mangwon, Yeouido, Nanji, Gangseo and Yanghwa. The articles add Seonyudo as the twelfth.
+  They were made with the works of 1982 to 1986, which gave the river an average depth of 2.5 m and a width of 1 km. A second plan, the Hangang Renaissance of 2007, remade Banpo first, and others after it.
+  In summer there are pools at Nanji, Mangwon, Yeouido, Jamwon, Jamsil, Ttukseom and Gwangnaru, by the English article.

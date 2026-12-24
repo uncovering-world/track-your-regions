@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seoul-arts-center
+ids: {wikidata: Q490606}
+statements:
+  name: Seoul Arts Center
+  alias: [SAC, 예술의전당, 예술의 전당, 藝術의殿堂]
+  shape: area
+  location: {lat: 37.48043, lon: 127.01119}
+  placed_in: South Korea > Seoul
+  stood: {from: "1988-02", source: "https://ko.wikipedia.org/wiki/예술의전당", note: "when the music hall and the calligraphy hall opened; the whole was open on 15 February 1993"}
+  construction:
+    - {from: "1984-11-14", until: "1988-02", source: "https://ko.wikipedia.org/wiki/예술의전당", note: "the music hall and the calligraphy hall"}
+    - {from: "1988", until: "1993-02-15", source: "https://ko.wikipedia.org/wiki/예술의전당", note: "the Hangaram Art Museum and the archive, open in October 1990, and last the opera house"}
+    - {until: "1999-11", source: "https://www.sac.or.kr/site/main/content/history1990", note: "the Hangaram Design Museum; the month it opened"}
+    - {until: "2011-10-05", source: "https://ko.wikipedia.org/wiki/예술의전당", note: "the IBK Chamber Hall, in the music hall; the day it opened"}
+    - {from: "2011-08", until: "2013-02", source: "https://ko.wikipedia.org/wiki/예술의전당", note: "the theatre for plays in the opera house made over, as CJ Towol Theatre"}
+    - {until: "2016-03", source: "https://www.sac.or.kr/site/main/content/history2010", note: "the calligraphy museum made over; the month it opened again"}
+  maker: {value: Kim Seok-chul, role: architect, source: "https://ko.wikipedia.org/wiki/예술의전당"}
+  use: {value: arts centre, from: "1988-02", source: "https://ko.wikipedia.org/wiki/예술의전당", note: "opera, ballet, plays, concerts and exhibitions"}
+  access: {value: open, source: "https://www.sac.or.kr/site/main/board/sacnews/314166", note: "each performance and exhibition has its own hours and ticket; the service desk for visitors is open Tuesday-Sunday 9:00-20:00, not on the days of the Lunar New Year and Chuseok. As of December 2026"}
+  visible: something
+  address: "2406 Nambusunhwan-ro, Seocho-gu, Seoul"
+  website: https://www.sac.or.kr
+  wikipedia_url: https://en.wikipedia.org/wiki/Seoul_Arts_Center
+  picture: "Seoul Arts Center 20.JPG"
+  outline: {osm: way/606624825}
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/예술의전당"
+  - "https://www.sac.or.kr/site/main/board/sacnews/314166"
+  - "https://english.visitseoul.net/entertainment/Seoul-Arts-Center/ENP003986"
+  - "https://www.sac.or.kr/site/main/content/history1990"
+  - "https://www.sac.or.kr/site/main/content/history2010"
+  - "https://de.wikipedia.org/wiki/Seoul_Arts_Center"
+  - "https://en.wikipedia.org/wiki/Seoul_Arts_Center"
+unmodelled:
+  - fact: "The main halls of the Hangaram Art Museum, floors 1 to 3, are shut for works from 2 October 2025 to 31 December 2026, by the plan; its hall 7, the design museum and the calligraphy museum are open (https://www.sac.or.kr/site/main/board/sacnews/314166)"
+    class: part-state
+    missing: "a closure of a part of a place, with its dates"
+notes: |
+  South Korea's great house of the arts, five buildings on 231,000 m² at the foot of the hill Umyeonsan: the opera house, the music hall, two museums of art and design and one of calligraphy.
+  The round opera house has a roof in the shape of the gat, the old horsehair hat; it holds an opera theatre of 2,305 seats, a theatre for plays and a small stage. The concert hall seats 2,523 by the Korean article and 2,505 by the English one.
+  A tenor's match set the opera stage alight during La Bohème on 12 December 2007; the theatre opened again on 15 December 2008.
+  A fountain of 2002 in the yard plays to music. The national opera, ballet and chorus are at home here.

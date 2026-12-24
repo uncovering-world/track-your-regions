@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yeouido-hangang-park
+statements:
+  name: Yeouido Hangang Park
+  alias: [여의도한강공원, 여의도 한강공원]
+  shape: area
+  location: {value: {lat: 37.525066, lon: 126.925526}, source: "https://en.wikivoyage.org/wiki/Seoul/Seodaemun-Mapo"}
+  placed_in: {value: South Korea > Seoul, source: "https://en.wikipedia.org/wiki/Hangang_Park"}
+  within: {value: yeouido, source: "https://en.wikipedia.org/wiki/Hangang_Park"}
+  part_of: {value: hangang-park, role: component, source: "https://en.wikipedia.org/wiki/Hangang_Park"}
+  stood: {from: "1986", source: "https://ko.wikipedia.org/wiki/한강공원", note: "with the whole string of parks along the Han"}
+  use: {value: public park, from: "1986", source: "https://ko.wikipedia.org/wiki/한강공원"}
+  access: {value: open, source: "https://english.visitseoul.net/nature/HangangRiver/ENP015060", note: "day and night, all year, free; page of October 2026, on the parks of the river as a whole, with Yeouinaru station as its way in"}
+  visible: something
+  address: "330 Yeouido-ro, Yeongdeungpo-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Hangang_Park
+  picture: "Yeouido Hangang Park from Mapo Bridge 1.jpg"
+  outline: {osm: relation/7550666}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikivoyage.org/wiki/Seoul/Seodaemun-Mapo"
+  - "https://en.wikipedia.org/wiki/Hangang_Park"
+  - "https://english.visitseoul.net/nature/HangangRiver/ENP015060"
+  - "https://hangang.seoul.go.kr/www/contents/775.do?mid=510"
+  - "https://ko.wikipedia.org/wiki/여의도"
+  - "https://ko.wikipedia.org/wiki/한강공원"
+unmodelled: []
+notes: |
+  One of the parks along the Han, 8.4 km of the bank of Yeouido and 1,487,374 m²: lawns below the towers, by Yeouinaru station, where people sit in the evening and at weekends, or cycle.
+  The fountains of Mulbit Square run from April to October. The Seoul International Fireworks Festival is held here every autumn; marathons are run here too.

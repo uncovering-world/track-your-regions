@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seoul-botanic-park
+ids: {wikidata: Q47524353}
+statements:
+  name: Seoul Botanic Park
+  alias: [Seoul Botanical Garden, 서울식물원, 서울植物園]
+  shape: area
+  location: {lat: 37.57234, lon: 126.83448}
+  placed_in: South Korea > Seoul
+  founded: {from: "2019-05-01", source: "https://ko.wikipedia.org/wiki/서울식물원"}
+  stood: {from: "2019-05-01", source: "https://ko.wikipedia.org/wiki/서울식물원"}
+  use: {value: botanical garden, from: "2019-05-01", source: "https://ko.wikipedia.org/wiki/서울식물원"}
+  access: {value: open, source: "https://botanicpark.seoul.go.kr/front/introduce/useInfo.do", note: "greenhouse and theme gardens: March-October 9:30-18:00, last entry 17:00; November-February 9:30-17:00, last entry 16:00; 5,000 won, ages 13 to 18 3,000, 6 to 12 2,000, free under 6 and from 65. The lake garden, the wetland and the open forest are free, all year. As of December 2026; the winter hours by the notice of October 2026 (https://botanicpark.seoul.go.kr/front/board/newsView.do?sn=20761)"}
+  season_rule: {value: "Greenhouse and theme gardens closed on Mondays, but open on a Monday that is a public holiday", source: "https://botanicpark.seoul.go.kr/front/board/newsView.do?sn=20761", note: "by the page of the hours the day after such a Monday is closed instead (https://botanicpark.seoul.go.kr/front/introduce/useInfo.do)"}
+  visible: something
+  address: "161 Magokdong-ro, Gangseo-gu, Seoul"
+  website: https://botanicpark.seoul.go.kr
+  wikipedia_url: https://ko.wikipedia.org/wiki/서울식물원
+  picture: "Seoul botanic park 05.jpg"
+  outline: {osm: way/465318366}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://ko.wikipedia.org/wiki/서울식물원"
+  - "https://botanicpark.seoul.go.kr/front/introduce/useInfo.do"
+  - "https://botanicpark.seoul.go.kr/front/board/newsView.do?sn=20761"
+  - "https://english.visitseoul.net/nature/Seoul-Botanic-Park/ENP027397"
+  - "https://botanicpark.seoul.go.kr/front/introduce/greetings.do"
+unmodelled: []
+notes: |
+  A garden and a park in one, 50.4 ha among the new blocks of Magok, near Gimpo airport. Its heart is a greenhouse with a roof sunk like a dish, which shows the plants of twelve cities of the tropics and the Mediterranean lands,
+  with eight theme gardens beside it. Round these lie a lake, a wetland and the open forest.

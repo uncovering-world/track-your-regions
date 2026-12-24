@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: 63-building
+ids: {wikidata: Q22968}
+statements:
+  name: 63 Building
+  alias: [63 Square, Hanwha 63 City, DLI 63 Building, 63빌딩, 63스퀘어]
+  shape: point
+  location: {lat: 37.51972, lon: 126.94}
+  placed_in: South Korea > Seoul
+  within: {value: yeouido, source: "https://en.wikipedia.org/wiki/63_Building", note: "at the eastern end of the island"}
+  stood: {from: "1985-05-30", source: "https://ko.wikipedia.org/wiki/63빌딩", note: "the day it was finished; part of it opened on 5 July, all of it on 27 July 1985"}
+  construction:
+    - {from: "1980-02", until: "1985-05-30", source: "https://ko.wikipedia.org/wiki/63빌딩"}
+    - {from: "2024-10-02", until: "2026-02-28", source: "https://www.centrepompidou-hanwha.kr/about-us/architecture", note: "the annex made into the Centre Pompidou Hanwha"}
+    - {until: "2026-05", source: "https://www.63building.co.kr/garden", note: "the garden before the house, 2,447 m², where cars were parked"}
+  maker:
+    - {value: Park Chun-myeong, role: architect, source: "https://ko.wikipedia.org/wiki/63빌딩"}
+    - {value: "Skidmore, Owings & Merrill", role: architect, source: "https://ko.wikipedia.org/wiki/63빌딩"}
+    - {value: Wilmotte & Associés, role: architect, source: "https://www.centrepompidou-hanwha.kr/about-us/architecture", note: "of the museum"}
+    - {value: Gansam, role: architect, source: "https://www.centrepompidou-hanwha.kr/about-us/architecture", note: "of the museum, with Wilmotte & Associés"}
+    - {value: SsangYong Engineering & Construction, role: builder, source: "https://www.centrepompidou-hanwha.kr/about-us/architecture", note: "of the museum"}
+    - {value: Office ParkKim, role: designer, source: "https://www.63building.co.kr/garden", note: "of the ground of the garden; the page writes the name in Hangul"}
+    - {value: Piet Oudolf, role: designer, source: "https://www.63building.co.kr/garden", note: "of the planting of the garden"}
+  use:
+    - {value: offices, from: "1985-07", source: "https://en.wikipedia.org/wiki/63_Building", note: "of an insurance company, Hanwha Life today"}
+    - {value: aquarium, from: "1985-07", until: "2024-06-30", source: "https://english.visitseoul.net/attractions/63-Square/ENP000210", note: "Aqua Planet 63 at the end; the beginning by the Korean article (https://ko.wikipedia.org/wiki/63빌딩)"}
+    - {value: art museum, from: "2026-06-04", source: "https://www.centrepompidou.fr/en/the-centre-pompidou/international/centre-pompidou-hanwha", note: "the Centre Pompidou Hanwha"}
+  access: {value: open, source: "https://www.63skypicnic.com/", note: "the observatory 63 SkyPicnic on the 60th floor, with the roof above it when the weather allows: daily 10:00-22:00, tickets 9:50-21:30; 27,000 won, 23,000 for children of 3 to 12 and from 65, free under 36 months. The Centre Pompidou Hanwha: October-March 10:00-18:00, April-September 10:00-19:00, Wednesdays and Saturdays to 21:00, last entry half an hour before; 25,000 or 20,000 won for one hall, 35,000 for both, less to 18 years and from 65, free under 48 months (https://www.centrepompidou-hanwha.kr/visit/info). Pages of December 2026"}
+  season_rule: {value: "The museum is closed on the second and fourth Monday of the month, on 1 January, at the Lunar New Year and at Chuseok", source: "https://www.centrepompidou-hanwha.kr/visit/info"}
+  visible: something
+  address: "50, 63-ro, Yeongdeungpo-gu, Seoul"
+  website: https://www.63building.co.kr
+  wikipedia_url: https://en.wikipedia.org/wiki/63_Building
+  picture: "Seoul Building63.jpg"
+kinds:
+  skyscrapers: {type: skyscraper}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/63_Building"
+  - "https://ko.wikipedia.org/wiki/63빌딩"
+  - "https://www.centrepompidou-hanwha.kr/about-us/architecture"
+  - "https://www.63building.co.kr/garden"
+  - "https://english.visitseoul.net/attractions/63-Square/ENP000210"
+  - "https://www.centrepompidou.fr/en/the-centre-pompidou/international/centre-pompidou-hanwha"
+  - "https://www.63skypicnic.com/"
+  - "https://www.centrepompidou-hanwha.kr/visit/info"
+  - "https://de.wikipedia.org/wiki/63_Building"
+  - "https://www.63building.co.kr/about"
+  - "https://www.centrepompidou-hanwha.kr/about-us/museum"
+  - "https://www.koreajoongangdaily.com/opinion/from-the-top-floor-to-the-fourth-how-the-63-building-found-new-life/12810209"
+unmodelled: []
+notes: |
+  A slender tower of gold glass by the Han, 249 m high and 274 m with its aerial, with 60 floors above the ground and three below. The 63 of its name counts them together.
+  When it opened it was the highest building outside North America, and it was the highest of South Korea until 2003. An insurance company built it in the years before the Olympic Games of 1988. Its architects are given as Park Chun-myeong and Skidmore, Owings & Merrill;
+  the English article makes two persons of the second, "Harry D. Som and Helen W. Som".
+  The aquarium of 1985 and the old observatory, 63 Art, both shut for good on 30 June 2024. In their place came in 2026 a branch of the Centre Pompidou of Paris, which is to give two shows a year for four years, on the first four floors of the low annex, and on 4 June 2026 a new observatory on the 60th floor, 63 SkyPicnic, which was open in December.
+  The panes, some 14,000, have a thin film of gold; all of them were renewed in the works of 2010 to 2013.

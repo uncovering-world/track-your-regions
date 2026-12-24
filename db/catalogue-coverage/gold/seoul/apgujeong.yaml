@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: apgujeong
+ids: {wikidata: Q490602}
+statements:
+  name: Apgujeong
+  alias: [Apgujeong-dong, 압구정, 압구정동, 狎鷗亭洞]
+  shape: area
+  location: {lat: 37.531, lon: 127.031}
+  placed_in: South Korea > Seoul
+  within: {value: gangnam, source: "https://visitgangnam.net/en/about"}
+  access: {value: open, source: "https://visitgangnam.net/en/places/hallyu-star-street", note: "streets, at any hour"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Apgujeong-dong
+  picture: "Apgujeong 20180602 094459.jpg"
+  outline: {osm: relation/5598057}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://visitgangnam.net/en/about"
+  - "https://visitgangnam.net/en/places/hallyu-star-street"
+  - "https://en.wikipedia.org/wiki/Apgujeong-dong"
+  - "https://ko.wikipedia.org/wiki/압구정동"
+  - "https://visitgangnam.net/en/places/the-galleria-masterpieces-among-masterpieces"
+  - "https://www.koreatimes.co.kr/lifestyle/travel-food/20261023/apgujeong-rodeo-street-to-host-world-food-music-festival-sunday"
+unmodelled: []
+notes: |
+  One of the richest quarters of the country, of fashion, plastic surgeons and dear flats, on the south bank of the Han. The Galleria, of 1979, and the Hyundai Department Store, of 1985, are its great shops, and Apgujeong Rodeo Street lies across from the first. The file is of the legal ward, Apgujeong-dong, whose western third is run by the office of Sinsa-dong.
+  It is named after a pavilion of the 15th century, Apgujeong, which the minister Han Myeong-hoe called after his own pen name; the English article puts it as "Seagull Pavilion". Under Japanese rule there were pear orchards; the ground came to Seoul on 1 January 1963 and was built up in the 1970s.
+  A street of 1 km from Apgujeong Rodeo station to the Cheongdam crossing was made into Hallyu Star Street in 2014, with toy figures of K-pop groups. A street festival of food and music, held every year, was announced for Rodeo Street on 25 October 2026.

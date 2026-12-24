@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cheongdam-dong
+ids: {wikidata: Q2647706}
+statements:
+  name: Cheongdam-dong
+  alias: [Cheongdam, 청담동, 淸潭洞]
+  shape: area
+  location: {lat: 37.525, lon: 127.049}
+  placed_in: South Korea > Seoul
+  within: {value: gangnam, source: "https://visitgangnam.net/en/about"}
+  access: {value: open, source: "https://english.visitseoul.net/shopping/Cheongdam-dong-Fashion-Celebrity-Street-Gangnam/ENP001307", note: "streets, at any hour; page of November 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Cheongdam-dong
+  picture: "Cheongdam Intersection.jpg"
+  outline: {osm: relation/3880711}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://visitgangnam.net/en/about"
+  - "https://english.visitseoul.net/shopping/Cheongdam-dong-Fashion-Celebrity-Street-Gangnam/ENP001307"
+  - "https://en.wikipedia.org/wiki/Cheongdam-dong"
+  - "https://ko.wikipedia.org/wiki/청담동"
+  - "https://www.koreatimes.co.kr/business/20250421/tourism-hot-spots-see-stores-shutter-amid-slumping-consumer-sentiment-rental-costs"
+  - "https://www.koreajoongangdaily.com/korea/garosu-gil-a-ghost-town-as-small-businesses-wither-with-fewer-passersby/12401586"
+unmodelled: []
+notes: |
+  The quarter of the great fashion houses, with galleries, beauty salons and dear restaurants. Its show street is 760 m of Apgujeong-ro from the Galleria to the Cheongdam crossing, Cheongdam Fashion Street,
+  where Cartier opened its first flagship store in the country in September 2008, with a front after a Korean wrapping cloth. The file is of the ward, Cheongdam-dong.
+  The ward is named after a pond of clear water that once was here. It belonged to Gyeonggi Province until 1 January 1963, when it came to Seoul; by the English article it was little built up until 2011, about when the galleries moved here.
+  Of the shops 18% stood empty at the end of 2024 and 15.7% in the first quarter of 2025, by the estate firm Cushman & Wakefield; no page read gives a later share.

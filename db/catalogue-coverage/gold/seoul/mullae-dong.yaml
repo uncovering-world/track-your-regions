@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mullae-dong
+ids: {wikidata: Q6934078}
+statements:
+  name: Mullae-dong
+  alias: [Mullae, Mullae Art Village, Mullae Creative Village, 문래동, 文來洞]
+  shape: area
+  location: {lat: 37.51358, lon: 126.89064}
+  placed_in: South Korea > Seoul
+  access: {value: open, source: "https://english.visitseoul.net/entertainment/Mullae-Art-Village/ENP002789", note: "streets, at any hour; most workshops and studios are shut at the weekend, when the paintings on their shutters show. Page of October 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Mullae-dong
+  picture: "Mullae-dong cityscape.jpg"
+  outline: {osm: relation/3879663}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://english.visitseoul.net/entertainment/Mullae-Art-Village/ENP002789"
+  - "https://en.wikipedia.org/wiki/Mullae-dong"
+  - "https://ko.wikipedia.org/wiki/문래동"
+  - "https://www.koreatimes.co.kr/southkorea/society/20190306/machinists-artists-cafe-owners-in-mullae-question-co-existence"
+  - "https://www.koreatimes.co.kr/lifestyle/travel-food/20260901/5-photo-spots-for-perfectly-timed-september-snaps-in-seoul"
+  - "https://www.koreajoongangdaily.com/lifestyle/beyond-jongno-3ga-six-seoul-neighborhoods-where-old-industry-local-life-and-new-culture-meet/12882492"
+unmodelled: []
+notes: |
+  Lanes of small metal shops, with studios, cafes and bars among them; the name is that of a ward of Yeongdeungpo-gu, Mullae-dong 1-ga to 6-ga. Spinning mills made the quarter under Japanese rule, and houses for Korean labourers were built in 1941. In the 1970s it was the city's place for machine parts and did well, until Chinese goods took the trade from the end of the 1990s and many works shut.
+  Artists rented the empty shops in the 2000s, and the city opened the Seoul Art Space Mullae for them in 2010. Some 50 murals and figures of scrap metal stand in the lanes.
+  By a paper of 2019 the works held on in Mullae 4-ga, while in 2-ga and 3-ga rents had nearly doubled in three years and bars had come. No page read counts the shops left in 2026.

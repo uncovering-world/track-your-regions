@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hongdae
+ids: {wikidata: Q5895772}
+statements:
+  name: Hongdae
+  alias: [Hongdae Street, 홍대, 홍대거리, 홍대입구, 弘大]
+  shape: area
+  location: {lat: 37.55528, lon: 126.92333}
+  placed_in: South Korea > Seoul
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Hongdae_(area)", note: "streets, at any hour; many clubs let in anyone over 19 years of age, some keep rules of dress or turn foreigners away"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Hongdae_(area)
+  picture: "Eoulmadangro z.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hongdae_(area)"
+  - "https://ko.wikipedia.org/wiki/홍대_(지역)"
+  - "https://english.visitseoul.net/attractions/HONGDAE-R1/ENPidz0r2"
+  - "https://www.koreajoongangdaily.com/korea/garosu-gil-a-ghost-town-as-small-businesses-wither-with-fewer-passersby/12401586"
+unmodelled: []
+notes: |
+  The streets round Hongik University, known for its school of fine arts, in the wards Seogyo-dong and Sangsu-dong of Mapo-gu: clubs, small music houses, cafes, clothes stalls and street food, with dancers and singers performing in the open air. One of its main streets, Eoulmadang-ro, runs on the bed of an old railway.
+  Before the station Hongik University opened in 1984 the place was called Jandari. In the 1990s artists took cheap studios here, cafes and clubs followed, and Korean indie rock began with bands such as Crying Nut in the middle of that decade.
+  Rents rose in the 2010s and sent artists and small shops on to Hapjeong, Yeonnam-dong and Mangwon-dong, and the name is used of these too. A tenth of the shops stood empty in the first quarter of 2025, by a count of the firm Cushman & Wakefield.
+  A lane of painted walls is called Picasso's Street, and a walk of some 2 km laid out by the ward the Red Road.

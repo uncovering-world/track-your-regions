@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lotte-world
+ids: {wikidata: Q494668}
+statements:
+  name: Lotte World
+  alias: [Lotte World Adventure, 롯데월드, 롯데월드 어드벤처]
+  shape: area
+  location: {lat: 37.51119, lon: 127.09811}
+  placed_in: South Korea > Seoul
+  founded: {from: "1989-07-12", source: "https://ko.wikipedia.org/wiki/롯데월드"}
+  stood: {from: "1989-07-12", source: "https://ko.wikipedia.org/wiki/롯데월드", note: "the indoor park; Magic Island opened on 24 March 1990"}
+  construction:
+    - {from: "1984-06", until: "1989-07-12", source: "https://ko.wikipedia.org/wiki/롯데월드", note: "the indoor park Adventure; the English article has the start in 1985"}
+    - {until: "1990-03-24", source: "https://ko.wikipedia.org/wiki/롯데월드", note: "Magic Island, the outdoor park in Seokchon Lake"}
+    - {until: "1995-01-27", source: "https://ko.wikipedia.org/wiki/롯데월드", note: "the coaster Comet Express"}
+    - {until: "1998-04-11", source: "https://ko.wikipedia.org/wiki/롯데월드", note: "the Gyro Drop"}
+    - {until: "2001-12-15", source: "https://ko.wikipedia.org/wiki/롯데월드", note: "the Gyro Swing"}
+    - {until: "2003-10-26", source: "https://ko.wikipedia.org/wiki/롯데월드", note: "Atlantis"}
+    - {until: "2005-12-16", source: "https://ko.wikipedia.org/wiki/롯데월드", note: "Pharaoh's Fury"}
+    - {until: "2013-05", source: "https://ko.wikipedia.org/wiki/롯데월드", note: "Underland, a goblins' village below the ground"}
+    - {until: "2013-08-17", source: "https://ko.wikipedia.org/wiki/롯데월드", note: "the Gyro Spin"}
+    - {until: "2026-04-03", source: "https://ko.wikipedia.org/wiki/롯데월드", note: "Stone Express, Eos Tower and Arcana Ride"}
+  closure: {from: "2007-01", until: "2007-06", source: "https://de.wikipedia.org/wiki/Lotte_World", note: "for repairs; the page says the first half of the year and gives no day"}
+  maker: {value: Hyundai Heavy Industries, role: builder, source: "https://ko.wikipedia.org/wiki/롯데월드"}
+  use: {value: theme park, from: "1989-07-12", source: "https://ko.wikipedia.org/wiki/롯데월드"}
+  access: {value: open, source: "https://english.visitseoul.net/entertainment/Lotte-World-Adventure/ENP002192", note: "Sunday-Thursday 10:00-21:00, Friday and Saturday to 22:00, last entry an hour before; page of October 2026. A day pass is 64,000 won, 56,000 from 13 to 18 years, 48,000 from 3 to 12 and 16,000 for the smallest from one year, by the Korean article as read in December 2026 (https://ko.wikipedia.org/wiki/롯데월드)"}
+  visible: something
+  address: "240 Olympic-ro, Songpa-gu, Seoul"
+  website: {value: "https://adventure.lotteworld.com", source: "https://ko.wikipedia.org/wiki/롯데월드", note: "not opened: its terms could not be read"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Lotte_World
+  picture: "Lotte World.jpg"
+  outline: [{osm: way/26281660}, {osm: relation/9932996}]
+kinds:
+  theme-parks: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/롯데월드"
+  - "https://english.visitseoul.net/entertainment/Lotte-World-Adventure/ENP002192"
+  - "https://de.wikipedia.org/wiki/Lotte_World"
+  - "https://en.wikipedia.org/wiki/Lotte_World"
+unmodelled: []
+notes: |
+  A theme park with its first half, Adventure, indoors, over an ice rink on the third floor below the ground, and its second, Magic Island, on an island in Seokchon Lake. A folk museum,
+  a hotel and a department store belong to the same house. 5.1 million people came in 2023.
+  In rain, hard frost or a strong wind most of the rides on the island stand still. A parade is held twice a day, at 14:00 and 19:00, but not on Mondays, by the Korean article.
+  In August 1992 a visitor who had got onto the track to take pictures was killed by the train of the French Revolution coaster.

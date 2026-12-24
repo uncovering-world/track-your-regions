@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seongsu-dong
+ids: {wikidata: Q2681469}
+statements:
+  name: Seongsu-dong
+  alias: [Seongsu, 성수동, 聖水洞]
+  shape: area
+  location: {lat: 37.54417, lon: 127.04944}
+  placed_in: South Korea > Seoul
+  access: {value: open, source: "https://english.visitseoul.net/shopping/Seongsu-Handmade-Shoes-Street/ENP027649", note: "streets, at any hour; page of November 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Seongsu-dong
+  picture: "Seoul, Seongdong District, Seongsu (Yeonmujang-gil).jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://english.visitseoul.net/shopping/Seongsu-Handmade-Shoes-Street/ENP027649"
+  - "https://en.wikipedia.org/wiki/Seongsu-dong"
+  - "https://ko.wikipedia.org/wiki/성수동"
+  - "https://www.koreatimes.co.kr/southkorea/society/20181017/the-last-shoemakers-of-seongsu"
+  - "https://www.koreatimes.co.kr/opinion/20260625/seongsus-success-comes-at-a-cost-for-startups"
+  - "https://www.koreatimes.co.kr/lifestyle/travel-food/20261010/in-seouls-trendiest-district-local-leaders-push-back-against-corporate-chain-stores"
+  - "https://www.koreajoongangdaily.com/lifestyle/beyond-jongno-3ga-six-seoul-neighborhoods-where-old-industry-local-life-and-new-culture-meet/12882492"
+unmodelled: []
+notes: |
+  A quarter of red-brick workshops where the city's young go now, "the Brooklyn of Seoul"; the name is that of the wards Seongsu-dong 1-ga and 2-ga of Seongdong-gu, part of Seoul since 1949.
+  Works for shoes, car parts and print came from the late 1960s, and the shoemakers of Seoul Station and Myeong-dong followed them in the 1980s and 1990s for the cheap rent;
+  at one time over 80% of the country's handmade shoes were sewn here. Cheap goods from China hurt the trade from 2000, and about 2010 artists moved into the empty works and opened galleries and cafes in them.
+  In October 2018 some 300 shoe workshops were left, with 2,500 workers where there had been 6,000 five years before. The city's guide still has 70% of the country's makers of handmade shoes in the street by Seongsu station, where one can order a pair.
+  Since then great brands have filled the old halls with shops that stay for a short time. By a paper of September 2026 this trade fills the south of the quarter, while north of the station printers, machine shops and car repairers are still at work.
+  Rents rose, and a paper of 2026 finds the young firms pushed out in their turn. The district keeps the large chains of restaurants, cafes and bakeries out of Seoul Forest Road,
+  and by a paper of October 2026 does so from December on Bangsongdae Street and parts of Yeonmujang Street too, 232 plots, with red-brick fronts required on 82 of them.

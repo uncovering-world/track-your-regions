@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yeonnam-dong
+ids: {wikidata: Q2681353}
+statements:
+  name: Yeonnam-dong
+  alias: [Yeonnam, 연남동, 延南洞]
+  shape: area
+  location: {lat: 37.5602, lon: 126.92076}
+  placed_in: South Korea > Seoul
+  founded: {from: "1975", source: "https://ko.wikipedia.org/wiki/연남동", note: "when it was cut out of Yeonhui-dong"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Yeonnam-dong", note: "streets, at any hour"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Yeonnam-dong
+  picture: "연남동 (20240803) 2.jpg"
+  outline: {osm: relation/3884283}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/연남동"
+  - "https://en.wikipedia.org/wiki/Yeonnam-dong"
+  - "https://ko.wikipedia.org/wiki/홍대_(지역)"
+  - "https://english.visitseoul.net/nature/Gyeongui-Line-Forest-Park/ENP037160"
+unmodelled: []
+notes: |
+  Streets and alleys next to Hongdae, a ward of Mapo-gu. It was a place to live and no more until artists and designers came and small shops and cafes filled it; students and tourists followed. The name means "south of Yeonhui".
+  Its green middle is the Gyeongui Line Forest Park, on the bed of a railway now below ground; this part of it, where the young lay out mats and drink beer, is nicknamed Yeontral Park.

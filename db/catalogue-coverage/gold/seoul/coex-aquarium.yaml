@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coex-aquarium
+ids: {wikidata: Q485236}
+statements:
+  name: COEX Aquarium
+  alias: [SEA LIFE COEX Seoul Aquarium, 씨라이프 코엑스 아쿠아리움, 코엑스 아쿠아리움]
+  shape: point
+  location: {lat: 37.51262, lon: 127.05881}
+  placed_in: South Korea > Seoul
+  within: {value: coex-mall, source: "https://en.wikipedia.org/wiki/COEX_Aquarium"}
+  founded: {from: "2000-05-03", source: "https://ko.wikipedia.org/wiki/코엑스_아쿠아리움", note: "the day it opened"}
+  stood: {from: "2000-04", source: "https://ko.wikipedia.org/wiki/코엑스_아쿠아리움", note: "the month the building work was done; it opened on 3 May 2000"}
+  construction:
+    - {from: "1999-09", until: "2000-04", source: "https://ko.wikipedia.org/wiki/코엑스_아쿠아리움"}
+    - {until: "2001-08-06", source: "https://ko.wikipedia.org/wiki/코엑스_아쿠아리움", note: "the hall of freshwater life"}
+  use: {value: aquarium, from: "2000-05-03", source: "https://ko.wikipedia.org/wiki/코엑스_아쿠아리움", note: "run by Merlin Entertainments, under the name SEA LIFE since July 2025"}
+  access: {value: open, source: "https://english.visitseoul.net/entertainment/COEX-Aquarium/ENP000374", note: "daily 10:00-20:00, last entry 19:00; 35,000 won, children of 3 to 12 31,000. Under 3 free (https://ko.wikipedia.org/wiki/코엑스_아쿠아리움). Page of October 2026; the owner's page gave the same hours on 24 December 2026 (https://www.visitsealife.com/coex-seoul/)"}
+  visible: something
+  address: "513 Yeongdong-daero, Gangnam-gu, Seoul"
+  website: https://www.visitsealife.com/coex-seoul/
+  wikipedia_url: https://en.wikipedia.org/wiki/COEX_Aquarium
+  picture: "COEX Aqurium 2016.jpg"
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/COEX_Aquarium"
+  - "https://ko.wikipedia.org/wiki/코엑스_아쿠아리움"
+  - "https://english.visitseoul.net/entertainment/COEX-Aquarium/ENP000374"
+  - "https://de.wikipedia.org/wiki/COEX_Aquarium"
+  - "https://www.visitsealife.com/coex-seoul/"
+unmodelled: []
+notes: |
+  An aquarium inside the mall, walked on one set path of fourteen zones to a clear tunnel under sharks and turtles. By the city's guide it holds
+  3,500 tons of water and over 20,000 animals of 650 species, with sharks of 17 kinds; the older German article has 40,000 animals.
+  It was made over and opened again on 4 January 2010, and once more in July 2025. In 2016 a large shark ate a smaller one before the visitors.

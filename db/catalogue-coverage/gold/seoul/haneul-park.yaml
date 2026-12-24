@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: haneul-park
+statements:
+  name: Haneul Park
+  alias: [Sky Park, Haneul Sky Park, 하늘공원]
+  shape: area
+  location: {value: {lat: 37.56766, lon: 126.88571}, source: "https://www.openstreetmap.org/way/474196879", note: "the middle of the park on the map"}
+  placed_in: {value: South Korea > Seoul, source: "https://english.visitseoul.net/nature/Haneul-Park/ENP003830"}
+  part_of: {value: world-cup-park, role: component, source: "https://en.wikipedia.org/wiki/World_Cup_Park"}
+  stood: {from: "2002", source: "https://english.visitseoul.net/nature/Haneul-Park/ENP003830"}
+  use: {value: public park, from: "2002", source: "https://english.visitseoul.net/nature/Haneul-Park/ENP003830"}
+  access: {value: open, source: "https://english.visitseoul.net/nature/Haneul-Park/ENP003830", note: "daily 6:00-21:00, other hours by the month and the sun, to 22:00 during the festival of the silver grass; shut at night for the animals. Free as the whole of World Cup Park is (https://english.visitseoul.net/entertainment/World-Cup-Park/ENP002116). Page of October 2026"}
+  visible: something
+  address: "95 Haneulgongwon-ro, Mapo-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/World_Cup_Park
+  picture: "하늘공원 억새축제.jpg"
+  outline: {osm: way/474196879}
+kinds:
+  parks-and-gardens: {type: park}
+  viewpoints: {}
+sources:
+  - "https://www.openstreetmap.org/way/474196879"
+  - "https://english.visitseoul.net/nature/Haneul-Park/ENP003830"
+  - "https://en.wikipedia.org/wiki/World_Cup_Park"
+  - "https://english.visitseoul.net/entertainment/World-Cup-Park/ENP002116"
+  - "https://ko.wikipedia.org/wiki/월드컵공원"
+  - "https://parks.seoul.go.kr/story/news/detailView.do?key=2604070028&bIdx=3852"
+  - "https://parks.seoul.go.kr/story/news/detailView.do?key=2604070028&bIdx=3838"
+  - "https://news.seoul.go.kr/env/archives/570795"
+unmodelled: []
+notes: |
+  The higher of the two rubbish hills of World Cup Park, 98 m above the sea, with fields of silver grass on its top, an observatory and a wide view over the Han. A stair of 291 steps leads up, and an electric cart runs from the car park of Nanjicheon Park.
+  The grass is at its best in October, when the Seoul Silver Grass Festival is held here: the 25th was from 17 to 23 October 2026, 10:00 to 21:00, with music and lights in the evening. Rain stopped much of the programme on the 18th.

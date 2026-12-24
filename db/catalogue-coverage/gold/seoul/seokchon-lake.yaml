@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seokchon-lake
+ids: {wikidata: Q16172386}
+statements:
+  name: Seokchon Lake Park
+  alias: [Seokchon Lake, Seokchonhosu, Songpanaru Park, 석촌호수, 석촌호수공원, 송파나루공원, 石村湖水公園]
+  shape: area
+  location: {lat: 37.51, lon: 127.103}
+  placed_in: South Korea > Seoul
+  stood: {from: "1981-11-26", source: "https://ko.wikipedia.org/wiki/석촌호수공원", note: "the day the park opened, by the infobox. The lake is a cut-off arm of the Han, closed in the works that began in April 1971 (https://en.wikipedia.org/wiki/Seokchon_Lake_Park)"}
+  construction: {until: "1984", source: "https://en.wikipedia.org/wiki/Seokchon_Lake_Park", note: "Seoul Norimadang, an open stage for folk plays on the west lake"}
+  use: {value: public park, from: "1981-11-26", source: "https://ko.wikipedia.org/wiki/석촌호수공원"}
+  access: {value: open, source: "https://english.visitseoul.net/nature/Seokchon-Lake-Park/ENP001136", note: "day and night, all year; page of November 2026"}
+  visible: something
+  address: "136 Samhaksa-ro, Songpa-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Seokchon_Lake_Park
+  picture: "20250409 석촌호수공원 1.jpg"
+  outline: {osm: way/73533846}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://ko.wikipedia.org/wiki/석촌호수공원"
+  - "https://en.wikipedia.org/wiki/Seokchon_Lake_Park"
+  - "https://english.visitseoul.net/nature/Seokchon-Lake-Park/ENP001136"
+unmodelled: []
+notes: |
+  Two lakes with a path of 2.5 km round them, east and west of the road Songpa-daero, 217,850 m² of water and some 4.5 m deep. Before the works of the 1970s the
+  Han ran here on both sides of an island; its southern arm was closed and this piece of it left.
+  Magic Island of Lotte World stands in the west lake. By its entrance is the Samjeondo stele, set up for the emperor of the Qing after Korea gave in to him, in Manchu, Mongolian and Chinese.
+  Cherry trees line the banks, and a festival is held when they bloom. A giant duck of rubber floated here for a month from 14 October 2014.
+  Folk plays are given on the stage of Seoul Norimadang at weekends from April to October, by the English article.
+  In the underpass between the two lakes is a small gallery with a screen of 33 m.
