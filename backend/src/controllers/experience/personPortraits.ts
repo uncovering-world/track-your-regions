@@ -3,22 +3,23 @@
  * list, once a person whatever the number of their places, and a place's own
  * read, with each person. They are held by the person
  * (`db/init/21-person-portraits.sql`) and written by the runs of Famous
- * people's places.
+ * people's places and by a curator (ADR-0316), whose "no portrait" is read
+ * here as every absence is: the person's initials stand in its place.
  */
 
 import type { ImageCredit } from '../../api/responses/imageCredit.js';
-import type { CommemoratedSubject, ListedPersonPortrait, PersonPortrait } from '../../api/responses/placePeople.js';
+import type { CommemoratedSubject, ListedPersonPortrait, PersonPortrait, PortraitChoice } from '../../api/responses/placePeople.js';
 import { pool } from '../../db/index.js';
 import type { PersonPortraitsRow } from '../../db/schema.generated.js';
 import { creditOf, listedCreditOf } from './experienceAnswerRows.js';
 
-type PortraitRow = Pick<PersonPortraitsRow, 'item' | 'image_url'> & { image_credit: ImageCredit };
+type PortraitRow = Pick<PersonPortraitsRow, 'item'> & { image_url: string; image_credit: ImageCredit };
 
 /** The portrait of each of `people` who has one, by their item; nothing is asked where nobody is named. */
 async function portraitsOf(people: readonly string[]): Promise<Map<string, PersonPortrait>> {
   if (people.length === 0) return new Map();
   const { rows } = await pool.query<PortraitRow>(
-    'SELECT item, image_url, image_credit FROM person_portraits WHERE item = ANY($1::text[])', [[...new Set(people)]],
+    'SELECT item, image_url, image_credit FROM person_portraits WHERE item = ANY($1::text[]) AND image_url IS NOT NULL', [[...new Set(people)]],
   );
   return new Map(rows.map(({ item, image_url, image_credit }) => [item, { image_url, image_credit: creditOf(image_credit)! }]));
 }
@@ -36,11 +37,44 @@ export async function listedPortraits(
   };
 }
 
-/** The people a card says did something there (`acts`), each with their portrait where they have one. */
-export async function withPortraits<S extends CommemoratedSubject>(subjects: readonly S[]): Promise<(S & { portrait?: PersonPortrait })[]> {
-  const portraits = await portraitsOf(subjects.filter(({ acts }) => acts).map(({ qid }) => qid));
+/**
+ * Which of `people` have a portrait a curator chose, or none by a curator's
+ * word, and the place it was chosen from (ADR-0316): the act is in that place's
+ * history alone, so a curator at another of the person's places is told where
+ * to read it. A place merged since is the one that stayed, down a chain of
+ * merges, whose history holds the act.
+ */
+async function portraitChoicesOf(people: readonly string[]): Promise<Map<string, PortraitChoice>> {
+  if (people.length === 0) return new Map();
+  const { rows } = await pool.query<{ item: string; id: number | null; name: string | null }>(
+    `WITH RECURSIVE chosen AS (
+       SELECT p.item, e.id, e.name, e.merged_into_id, 0 AS depth
+         FROM person_portraits p LEFT JOIN experiences e ON e.id = p.chosen_at_id
+        WHERE p.item = ANY($1::text[]) AND p.chosen_by_curator
+       UNION ALL
+       SELECT chosen.item, e.id, e.name, e.merged_into_id, chosen.depth + 1
+         FROM chosen JOIN experiences e ON e.id = chosen.merged_into_id
+        WHERE chosen.depth < 16
+     )
+     SELECT item, id, name FROM chosen WHERE merged_into_id IS NULL`, [people],
+  );
+  return new Map(rows.map(({ item, id, name }) => [item, { place: id === null || name === null ? null : { id, name } }]));
+}
+
+/**
+ * The people a card says did something there (`acts`), each with their portrait
+ * where they have one and, for a curator, whether a curator chose it.
+ */
+export async function withPortraits<S extends CommemoratedSubject>(
+  subjects: readonly S[], { forCurator }: { forCurator: boolean },
+): Promise<(S & { portrait?: PersonPortrait; portrait_choice?: PortraitChoice })[]> {
+  const people = subjects.filter(({ acts }) => acts).map(({ qid }) => qid);
+  const portraits = await portraitsOf(people);
+  const choices = forCurator ? await portraitChoicesOf(people) : new Map<string, PortraitChoice>();
   return subjects.map((subject) => {
-    const portrait = subject.acts && portraits.get(subject.qid);
-    return portrait ? { ...subject, portrait } : subject;
+    if (!subject.acts) return subject;
+    const portrait = portraits.get(subject.qid);
+    const choice = choices.get(subject.qid);
+    return { ...subject, ...(portrait ? { portrait } : {}), ...(choice ? { portrait_choice: choice } : {}) };
   });
 }

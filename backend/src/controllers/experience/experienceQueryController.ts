@@ -269,7 +269,7 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
     result.rows[0], regionsResult.rows, await marksOfPlace(id), await placeSubjectLines(pool, id), await placeMakers(pool, id),
     await notWithinAnswerable(caller, id, result.rows[0].lies_within.map(outer => outer.id)),
   );
-  return { ...detail, commemorates: await withPortraits(detail.commemorates) };
+  return { ...detail, commemorates: await withPortraits(detail.commemorates, { forCurator: maySeeUnread }) };
 }
 
 /**

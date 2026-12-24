@@ -63,7 +63,7 @@ export const MarkedLife = z.strictObject({
 export type MarkedLife = z.infer<typeof MarkedLife>;
 
 export const PersonPortrait = z.strictObject({
-  image_url: z.string().describe('A file on Wikimedia Commons, which the person\'s Wikidata item states as their image.'),
+  image_url: z.string().describe('A file on Wikimedia Commons: the image the person\'s Wikidata item states, or another a curator chose (ADR-0316).'),
   image_credit: ImageCredit,
 }).describe('A famous person\'s portrait (ADR-0313): the person\'s own picture and not a place\'s, so the same one at each of their places.');
 export type PersonPortrait = z.infer<typeof PersonPortrait>;
@@ -71,6 +71,23 @@ export type PersonPortrait = z.infer<typeof PersonPortrait>;
 export const ListedPersonPortrait = PersonPortrait.extend({ image_credit: ListedImageCredit })
   .describe('A famous person\'s portrait as a region\'s list sends it: its credit without the file page a reader derives (#657).');
 export type ListedPersonPortrait = z.infer<typeof ListedPersonPortrait>;
+
+export const PortraitChoice = z.strictObject({
+  place: z.strictObject({ id: z.number().int(), name: z.string() }).nullable().describe(
+    'The place it was chosen from, by the name it has now: the one that stayed, where that place was merged into another. Null where it was deleted since.',
+  ),
+}).describe('A curator chose the person\'s portrait, or that they are shown with none (ADR-0316). No run changes it.');
+export type PortraitChoice = z.infer<typeof PortraitChoice>;
+
+export const PersonPortraitResult = z.strictObject({
+  success: z.literal(true),
+  item: z.string().describe('The person\'s Wikidata item.'),
+  portrait: PersonPortrait.nullable().describe(
+    'What readers see of the person now, at each of their places. Null where they are shown with their initials: a curator said'
+    + ' so, or the portrait is Wikidata\'s again and the copy held of it states none.',
+  ),
+}).describe('What a curator\'s choice of a famous person\'s portrait did (ADR-0316).');
+export type PersonPortraitResult = z.infer<typeof PersonPortraitResult>;
 
 export const PersonKnownWorldwide = z.literal(true).describe(
   'Only on a place of a famous person\'s life, whichever of its kinds the row is under, that names one of the world list\'s people (ADR-0277 decision 2): Ada'

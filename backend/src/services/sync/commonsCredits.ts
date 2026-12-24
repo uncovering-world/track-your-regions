@@ -17,7 +17,8 @@
 // ADR-0064: raw parameterized SQL on the pool, typed by the generated rows.
 import { pool } from '../../db/index.js';
 import type { CommonsCreditsRow } from '../../db/schema.generated.js';
-import { askCommonsCredits, commonsFileName, resent, type ImageCredit } from './imageCredit.js';
+import { userAgent } from '../../config/userAgent.js';
+import { askCommonsCredits, commonsFileName, creditForOneImage, creditToWrite, resent, type ImageCredit } from './imageCredit.js';
 import type { SourceWait } from './sourceRetry.js';
 import type { SyncProgress } from './types.js';
 import { delay, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, WaitBudget, waitMessage, WIKIDATA_USER_AGENT } from './wikidataUtils.js';
@@ -87,4 +88,17 @@ export async function creditsForRun(
   console.log(`[Image Credit] ${wanted.length} pictures: ${known.size} read before, ${readNow} read now, `
     + `${renewedNow} renewed, ${unread.length - readNow} still unread`);
   return new Map([...known, ...answers].filter((entry): entry is [string, ImageCredit] => entry[1] !== null));
+}
+
+/**
+ * The credit of one Commons picture for a curator who waits on a save: the one
+ * read before, else Commons asked once and briefly (`creditForOneImage`), else
+ * the file's own page. There is always one to store.
+ */
+export async function creditForSave(imageUrl: string): Promise<ImageCredit> {
+  const [held] = await readHeld([imageUrl]);
+  const read = held?.credit ? resent(held.credit) : await creditForOneImage(imageUrl, userAgent());
+  if (read && !held?.credit) await keep(new Map([[imageUrl, read]]));
+  // A Commons picture always has a credit to write.
+  return creditToWrite(read ?? undefined, undefined, imageUrl).imageCredit!;
 }
