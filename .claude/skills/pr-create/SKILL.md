@@ -21,7 +21,7 @@ If no argument, analyze all local branches that don't have an open PR:
 
 ```bash
 # List local branches with unmerged commits (excluding main)
-git branch --no-merged main --format='%(refname:short)'
+git branch --no-merged origin/main --format='%(refname:short)'
 
 # List branches that already have open PRs
 gh pr list --state open --json headRefName --jq '.[].headRefName'
@@ -46,38 +46,33 @@ Ask the user to confirm which branches to create PRs for.
 
 ### 2. Rebase branches on top of main
 
-Before creating PRs, ensure each branch is rebased with fast-forward on top of the latest main:
+Before creating PRs, ensure each branch is rebased with fast-forward on top of the latest main. Compare with `origin/main` throughout, never the local `main`, which the main checkout holds and which may be behind:
 
 ```bash
-git fetch origin main:main  # fast-forward local main — and nothing else: a refspec-less
-                            # `git fetch origin` would refresh origin/<branch> too, making
-                            # the per-branch lease below vacuous
+git fetch origin main   # main by name, and nothing else: a refspec-less `git fetch origin`
+                        # would refresh origin/<branch> too, making the per-branch
+                        # lease below vacuous
 ```
 
-If the working tree is dirty, stash before switching branches:
-```bash
-git stash --include-untracked  # if needed
-```
+Look at each branch's worktree first (`git status`). If it is dirty, commit what belongs to the branch (`/commit`), name the rest to the user and stop. Never `git stash` here: every worktree shares one stash, so another session can take the entry, and `--include-untracked` would also move hundreds of gigabytes of local data into git.
 
-For each branch:
+Rebase each branch in its own worktree, the one `git worktree list` shows. Where it shows none, open one, never switching the checkout you stand in:
 ```bash
-git checkout <branch>
-git rebase main
-git push --force-with-lease    # first push of a new branch: git push -u origin <branch>
+git worktree add ~/.cache/wt-<branch> <branch>    # only when no worktree holds the branch
+cd <its worktree> && git rebase origin/main
+cd <its worktree> && git push --force-with-lease  # first push of a new branch: git push -u origin <branch>
 ```
 
 Rewriting your own branch's history and force-pushing it is this repo's normal flow — `--force-with-lease` is all the protection needed here, *because* the fetch above touched only `main`: the lease compares against your remote-tracking ref, which still holds the last state of the branch you actually saw. A refused push means someone else pushed to the branch — fetch it, read what arrived, fold it in, push again.
 
 After rebase, check if the branch still has commits ahead of main:
 ```bash
-git log main..<branch> --oneline
+git log origin/main..<branch> --oneline
 ```
 
 If empty (all commits were already in main), **skip this branch** — report it as "already merged" and do not attempt to create a PR.
 
 If rebase has conflicts, stop and report them to the user — do not force through.
-
-After all rebases, restore the stash if one was created and return to the original branch.
 
 ### 2.5 Verify clean branch history (mandatory gate)
 
@@ -104,7 +99,7 @@ review. Measure that **before** the PR exists — after it, splitting means movi
 reviewed code between histories and reopening threads that were already answered:
 
 ```bash
-npm run review:surface -- --base main --rev <branch>
+npm run review:surface -- --base origin/main --rev <branch>
 ```
 
 The scorecard reports the surface in counted lines against the budget, what
@@ -138,11 +133,11 @@ budget buys one decision made early, not a refusal.
 
 Also confirm the gates this branch asks for ran on it. **A gate runs when, and only when, the inputs it checks have changed.** `scripts/gates.mjs` is the map from each gate to its inputs; `npm run gates` prints which gates the current change asks for and why the rest are skipped; `docs/tech/gates.md` has the map and the reasoning. Before every commit: `npm run check` (the fast gates the change asks for; `npm run check:all` forces every one), `TEST_REPORT_LOCAL=1 npm run gates -- run test --affected` (the unit lanes it asks for, narrowed to the specs the change reaches; without `--affected` they run whole), and `/security-check`. A review wave runs the same two against the pull request's pushed head (`--base <head>`), which CI has already answered for. The slow lanes — the Semgrep and Trivy scans, the smoke, database and API lanes, Lighthouse — are CI's: it runs every one the change asks for on every pushed head, and a pull request is merged only when every check that ran on its head is green, not only the required ones (one exemption, the `review` check on a PR that changes `claude-review.yml`: `docs/tech/gates.md` § Before merging). `npm run gates -- run stack` marks what is still owed by hand, the measurements CI cannot hold — `perf:local` (Lighthouse on the real catalogue) on a change to what the browser loads, `perf:api` (the latency probe) on a change to what answers the hot reads — run from the checkout the dev stack serves; a lane CI reports red is reproduced locally on its own (`/commit` § 8 holds the rule, #1379). A gate the map skips was not run and did not need to be; a gate the host cannot run (the Python tooling guard) is a failure to report, not a skip. CI reads the same map per job, so a skipped job is a job whose inputs the pull request does not touch. A gate that already passed on the same inputs — after a fold, a clean rebase or a Markdown-only wave — is not run again and is printed as reused, never as a fresh pass; `--no-cache` runs it anyway, and CI never reuses one (ADR-0091).
 
-Run `npm run gates -- --base main` on the branch, on a clean tree, to get that list as the reviewer's CI will compute it, and say in the PR what ran. (`--rev HEAD`, the default, reads the working tree and the untracked files too, which CI never sees; on a clean tree the two agree.) A job reported green because its inputs were untouched is not a job that found nothing wrong — it is a job that had nothing to read.
+Run `npm run gates -- --base origin/main` on the branch, on a clean tree, to get that list as the reviewer's CI will compute it, and say in the PR what ran. (`--rev HEAD`, the default, reads the working tree and the untracked files too, which CI never sees; on a clean tree the two agree.) A job reported green because its inputs were untouched is not a job that found nothing wrong — it is a job that had nothing to read.
 
 ### 2.7 A branch that touches an ADR compares it with its issues (mandatory gate)
 
-Skip this when `git diff --name-only main...<branch> -- docs/decisions/` prints no ADR file. Otherwise the branch adds, amends or accepts a decision, and that is the moment an ADR and an issue come apart (`docs/decisions/README.md` § An ADR names the issues built to it). For each ADR the branch touches:
+Skip this when `git diff --name-only origin/main...<branch> -- docs/decisions/` prints no ADR file. Otherwise the branch adds, amends or accepts a decision, and that is the moment an ADR and an issue come apart (`docs/decisions/README.md` § An ADR names the issues built to it). For each ADR the branch touches:
 
 1. List the issues built to it: `scripts/adr-issues.sh show ADR-NNNN`. A new ADR adds to that the issues it is written for, which may not carry their line yet. The ADR itself keeps no list.
 2. Read each open issue of that list against the ADR's decisions. Neither outranks the other.
@@ -164,12 +159,12 @@ Switch context to the branch (without checking it out) and gather info:
 
 ```bash
 # Commits on this branch since diverging from main
-git log main..<branch> --oneline
-git log main..<branch> --format='%s%n%n%b---'
+git log origin/main..<branch> --oneline
+git log origin/main..<branch> --format='%s%n%n%b---'
 
 # Full diff against main
-git diff main...<branch> --stat
-git diff main...<branch>
+git diff origin/main...<branch> --stat
+git diff origin/main...<branch>
 ```
 
 From this, determine:
@@ -355,4 +350,4 @@ A **stacked chain** (dependents' PR bases are their dependency branches, per `/v
 - **A PR that serves an item of the queue this session works** (ADR-0114): the session merges it itself (`scripts/pr-enqueue.sh <number> <the recorded sha>`), with the maintainer's sanction (`/queue` § The rules, #1596). The exception is an item whose issue is *Human-led*: the maintainer tests it by hand, so its PR is merged only after the maintainer says the test passed. Either way, the session then reports the final state, with what the `Touched:` lines said and what ran.
 - **Any other PR:** the maintainer presses the button. Report the final state, with what the `Touched:` lines said and what ran, rather than merging.
 
-When an issue the PR closes has a local plan (`docs/local/plans/<N>-*.md`), the report also retires it: what the plan holds and the branch did not build is filed as issues (`/issue-create`) and named in the report, and once the PR has merged the plan is deleted or moved to `docs/local/archive/`; a plan left behind is `/docs-sweep`'s to find (`docs/README.md` § Where things live).
+When an issue the PR closes has a local plan (`docs/local/plans/<N>-*.md` in the main checkout), the report also retires it: what the plan holds and the branch did not build is filed as issues (`/issue-create`) and named in the report, and once the PR has merged the plan is deleted or moved to `docs/local/archive/`; a plan left behind is `/docs-sweep`'s to find (`docs/README.md` § Where things live).
