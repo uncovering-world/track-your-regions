@@ -361,6 +361,8 @@ describe('the catalogue lint rules', () => {
     ['the crowding, by Region Assignment', "export const q = 'SELECT recount_crowding(1, 2)';\n", 'src/services/sync/regionAssignmentService.ts'],
     ['lying within, by Region Assignment', "export const q = 'SELECT refresh_lies_within(NULL)';\n", 'src/services/sync/regionAssignmentService.ts'],
     ['a mark for the drain, by the drain', "export const q = 'SELECT mark_pairing_due(ARRAY[1])';\n", 'src/services/sync/mergeProposalFinder.ts'],
+    ['a group\'s count, by its certification', "export const q = 'SELECT refresh_whole_counted(ARRAY[$1::int])';\n", 'src/db/groupCertificationWriter.ts'],
+    ['one added to the schema later', "export const q = 'SELECT refresh_something_new(NULL)';\n", 'src/db/partWriter.ts'],
     ['a placement, by the drain', "export const q = 'SELECT refresh_place_regions(NULL)';\n", 'src/services/sync/mergeProposalFinder.ts'],
   ])('refuses a derivation asked by hand (#3351): %s', async (_, code, file) => {
     expect((await reported(code, file)).some(m => DERIVATION_CALL.test(m))).toBe(true);
@@ -368,6 +370,8 @@ describe('the catalogue lint rules', () => {
 
   it.each([
     ['the commit\'s work asked early', "export const q = 'SELECT settle_place_ground()';\n", 'src/controllers/experience/borderAskAnswers.ts'],
+    ['a day that came', "export const q = 'SELECT refresh_standing_due()';\n", 'src/services/standingSweep.ts'],
+    ['the scores\' pass', "export const q = 'SELECT refresh_crowding() AS crowded';\n", 'src/services/sync/crowding.ts'],
     ['Region Assignment', "export const q = 'SELECT refresh_place_regions(NULL, $1)';\n", 'src/services/sync/regionAssignmentService.ts'],
     ['the drain', "export const q = 'SELECT refresh_lies_within($1::int[])';\n", 'src/services/sync/mergeProposalFinder.ts'],
     ['a comment naming one', '// refresh_place_regions() writes them\nexport const x = 1;\n', 'src/db/regionWriter.ts'],

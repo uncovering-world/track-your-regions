@@ -220,17 +220,20 @@ describe('a part holds its record in its whole (ADR-0198)', () => {
     }
   });
 
-  it('marks no place for pairing when what the record says changes, and marks both when the part it makes goes', async () => {
+  it("marks a part for pairing when its line names it otherwise, no place for another change of what the line says, and both when the part goes", async () => {
     const [part] = await partsOf(BELFRIES);
     const due = async () => (await pool.query(
       'SELECT 1 FROM experience_pairing_due WHERE experience_id = ANY($1::int[])', [[part.part_id, BELFRIES]],
     )).rowCount;
     await pool.query('DELETE FROM experience_pairing_due WHERE experience_id = ANY($1::int[])', [[part.part_id, BELFRIES]]);
-    await pool.query(
-      'UPDATE source_records SET reported_name = $3 WHERE experience_id = $1 AND whole_id = $2',
-      [part.part_id, BELFRIES, 'Belfry of Bruges (as the list names it)'],
-    );
+    const say = (column: 'reported_subtitle' | 'reported_name', value: string) => pool.query(
+      `UPDATE source_records SET ${column} = $3 WHERE experience_id = $1 AND whole_id = $2`, [part.part_id, BELFRIES, value]);
+    await say('reported_subtitle', 'A bell tower');
     expect(await due()).toBe(0);
+    // A place is compared by each name a record gives it, its line's in the site among them.
+    await say('reported_name', 'Belfry of Bruges (as the list names it)');
+    expect(await due()).toBe(1);
+    await pool.query('DELETE FROM experience_pairing_due WHERE experience_id = $1', [part.part_id]);
     // The relation the record made goes with it, which the pairing reads, as it did when a relation was written.
     await pool.query('DELETE FROM source_records WHERE experience_id = $1 AND whole_id = $2', [part.part_id, BELFRIES]);
     expect(await due()).toBe(2);

@@ -77,6 +77,7 @@ const placeIdentifiersOutOfStep: CatalogueAssertion = {
     'The registry of place identifiers is derived from the places\' memberships, points and parts, and '
     + 'this row disagrees with them: a write skipped the triggers that keep it current. A run looking a '
     + 'place up by this identifier would follow the stale row. Refreshing the value '
+    // eslint-disable-next-line no-restricted-syntax -- told to an operator as the repair, never sent by the code
     + '(SELECT refresh_place_identifiers(scheme, ARRAY[value])) brings it back in step.',
   sql: `WITH vals AS (
           SELECT v.scheme, array_agg(DISTINCT v.value) AS values

@@ -18,7 +18,6 @@ export async function writeGroupCertification(
   if (!changed.rowCount) {
     throw createError('Review the current parts. Progress needs a complete group of visible, individual places outside World Heritage.', 409);
   }
-  await client.query('SELECT refresh_whole_counted(ARRAY[$1::int])', [whole.id]);
   await logCurationAct(client, {
     experienceId: whole.id, curatorId, regionId, action: 'edited',
     details: { groupCertification: { certified, members: ids } },
