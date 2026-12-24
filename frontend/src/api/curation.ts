@@ -15,7 +15,7 @@ import type {
   ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeProposalTakenBack, LiesWithinRefused, MergeUndone, NearbyPictures, AdmissionPinHandedBack, AdmissionPins, PinQuestionAnswered, PointHintSuggestions, PointItemTakenBack, CatalogueRefusalTakenBack, PublishResult,
   ViewsChosen, ViewSuggestions, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswered, RefuseArrivalResult, RefuseContentsResult, RegionMembershipResult, UnrefuseContentsResult, WorkEditResult,
   WebsiteChecks, PointNamesakesAnswer, KeptOutOfKind, KindAddedToPlace, ArrivalAnsweredWithKind, PlaceKindStandings, PictureClasses,
-  CommemorationCandidate, ExperienceStandingResult, HeldPeriodAnswered, HandPlacementAnswered,
+  CommemorationCandidate, PersonPortraitResult, ExperienceStandingResult, HeldPeriodAnswered, HandPlacementAnswered,
   SeriesQuestionAnswered, SeriesAnswerTakenBack, BorderAnswered,
 } from './client.generated';
 import {
@@ -48,6 +48,7 @@ import {
   getExperiencesByIdWebsiteChecks, getExperiencesCommemoratesSearch,
   postExperiencesByIdPointNamesakesByRecordId,
   getExperiencesByIdPictureClasses,
+  putExperiencesByIdPeopleByItemPortrait, type PersonPortraitBody,
   postExperiencesByIdMergeProposalsByProposalIdTakeBack, postExperiencesByIdLiesWithinByOuterIdRefuse,
   type CreateManualExperienceBody, type DeclineHeldBody, type EditExperienceBody, type CorrectPlaceBody,
   type EditWorkBody, type ExperienceAdmissionBody, type LifecycleStateBody, type PlaceStateBody, type RefuseArrivalBody,
@@ -70,7 +71,7 @@ export type {
   RegionMembershipResult, UnrefuseContentsResult, WorkEditResult,
   KeepOutOfKindBody, KeptOutOfKind, PlaceKindStanding, PlaceKindStandings,
   AddableKind, AddToKindBody, KindAddedToPlace, ArrivalKindBody, ArrivalAnsweredWithKind,
-  CommemorationCandidate, EditExperienceBodyCommemoratesItem, EditExperienceBodyMakersItem,
+  CommemorationCandidate, PersonPortraitBody, PersonPortraitResult, EditExperienceBodyCommemoratesItem, EditExperienceBodyMakersItem,
   ExperienceStandingResult, HeldPeriod, HeldPeriodAnswerBody, HeldPeriodAnswered,
   PlaceStandingBody,
   HandPlacement, HandPlacementAnswerBody, HandPlacementAnswered, HandPlacementChangeAct, HandPlacementOffersItem,
@@ -218,6 +219,22 @@ export async function editWork(
   correction: EditWorkBody,
 ): Promise<WorkEditResult> {
   return patchExperiencesByIdWorksByTreasureIdEdit(experienceId, treasureId, correction);
+}
+
+/**
+ * Say which portrait a famous person has: a picture on Wikimedia Commons, by
+ * its address or its page's, none, or Wikidata's again (ADR-0316).
+ *
+ * The place is the one the curator is at, whose people name the person `item`
+ * and whose history keeps the act. The portrait changes at every place of the
+ * person. The server reads whose picture it is, as it does for a work's.
+ */
+export async function setPersonPortrait(
+  experienceId: number,
+  item: string,
+  body: PersonPortraitBody,
+): Promise<PersonPortraitResult> {
+  return putExperiencesByIdPeopleByItemPortrait(experienceId, item, body);
 }
 
 /**

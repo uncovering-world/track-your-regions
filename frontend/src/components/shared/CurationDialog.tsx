@@ -518,6 +518,7 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
             onChange={(line, subjects) => form.set(line, subjects)}
             showsDepicts={showsDepicts}
             marker={marker ? {
+              place: { id: experience.id, regionId, people: detailQuery.data?.commemorates ?? [] },
               house: isHouseOfALife(experience.kinds, detailQuery.data),
               inscription: form.field('inscription'),
               cut: isCutInscription(metadata?.inscription, detailQuery.data?.inscription_typed),

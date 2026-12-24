@@ -9,18 +9,18 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-vi.mock('../../api/curation', () => ({ searchCommemorationSubjects: vi.fn(async () => []) }));
+vi.mock('../../api/curation', () => ({ searchCommemorationSubjects: vi.fn(async () => []), setPersonPortrait: vi.fn() }));
 
 import type { ExperienceDetail } from '../../api/experiences';
 import type { CommemoratedSubjectValue } from './CommemoratesField';
-import { isHouseOfALife, marksALife, withLives } from './LifeMarkerFields';
+import { isHouseOfALife, marksALife, withLives, type PlaceOfLives } from './LifeMarkerFields';
 import { SubjectLinesFields } from './SubjectLinesFields';
 
 const LEOPARDI: CommemoratedSubjectValue = { item: 'Q172599', label: 'Giacomo Leopardi', articleUrl: null };
 const READ: CommemoratedSubjectValue = { ...LEOPARDI, acts: ['lived'], near: false };
 
 /** The fields with their lists held as the dialog's form holds them, and the lists as they stand. */
-function show({ cut = false, marker = true, house = false, subject = READ } = {}) {
+function show({ cut = false, marker = true, house = false, subject = READ, people = [] as PlaceOfLives['people'] } = {}) {
   const held: { lines: Record<'commemorates' | 'depicts', CommemoratedSubjectValue[]> } = { lines: { commemorates: [subject], depicts: [] } };
   function Form() {
     const [lines, setLines] = useState(held.lines);
@@ -31,7 +31,7 @@ function show({ cut = false, marker = true, house = false, subject = READ } = {}
         errors={{}}
         onChange={(line, subjects) => setLines(prev => ({ ...prev, [line]: subjects }))}
         showsDepicts
-        marker={marker ? { house, inscription: { value: 'Qui morì', onChange: vi.fn(), error: false, helperText: undefined }, cut } : undefined}
+        marker={marker ? { place: { id: 126, regionId: null, people }, house, inscription: { value: 'Qui morì', onChange: vi.fn(), error: false, helperText: undefined }, cut } : undefined}
         disabled={false}
       />
     );
@@ -117,6 +117,21 @@ describe('the fields of a famous person\'s marker', () => {
     fireEvent.click(screen.getByLabelText('Was born'));
     fireEvent.click(screen.getByLabelText('Near the house, not at it'));
     expect(held.lines.commemorates).toEqual([{ ...LEOPARDI, acts: ['born', 'lived'], near: true }]);
+  });
+
+  it('shows the portrait of each person whose life the place was part of, and of nobody only listed or just added', () => {
+    const people = [
+      { qid: LEOPARDI.item, label: LEOPARDI.label, acts: ['lived'], near: false }, { qid: 'Q361', label: 'World War I' },
+    ] as unknown as PlaceOfLives['people'];
+    show({ people });
+    expect(screen.getByRole('group', { name: 'Portrait of Giacomo Leopardi' })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Change portrait' })).toHaveLength(1);
+  });
+
+  it('asks for no portrait of a person the place does not hold yet', () => {
+    show();
+    expect(screen.getByRole('group', { name: 'What Giacomo Leopardi did here' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Change portrait' })).toBeNull();
   });
 
   it('is not asked on any other place', () => {

@@ -13,6 +13,10 @@
  * Christian Andersen's in Vienna stops inside his name. The curator types the
  * rest from a photo of the marker. A house has no inscription: its people and
  * their acts are read off its Wikipedia article and the people's own data.
+ *
+ * Above what each did stands their portrait (`PersonPortraitField`), which is
+ * saved apart from the form: of the people the place holds, since one just
+ * added to the list is not yet a person of it.
  */
 
 import { useState } from 'react';
@@ -22,6 +26,7 @@ import type { ExperienceDetail } from '../../api/experiences';
 import type { FieldProps } from '../../hooks/useEditForm';
 import type { CommemoratedSubjectValue } from './CommemoratesField';
 import { lifeLine } from './lifeWords';
+import { PersonPortraitField } from './PersonPortraitField';
 
 const ACT_LABELS: Record<LifeAct, string> = {
   born: 'Was born', lived: 'Lived', studied: 'Studied', worked: 'Worked', died: 'Died',
@@ -50,6 +55,13 @@ export function isHouseOfALife(
 export function withLives(before: readonly CommemoratedSubjectValue[], after: readonly CommemoratedSubjectValue[]): CommemoratedSubjectValue[] {
   const listed = new Set(before.map(subject => subject.item));
   return after.map(subject => (listed.has(subject.item) || subject.acts ? subject : { ...subject, acts: [], near: false }));
+}
+
+/** The place as its own read has it: whose life it was part of, and where the curator opened it. */
+export interface PlaceOfLives {
+  id: number;
+  regionId: number | null;
+  people: ExperienceDetail['commemorates'];
 }
 
 /** Whether the first year is after the last, which the line cannot say and the server refuses. */
@@ -138,8 +150,9 @@ function LifeActs({ subject, place, onChange, disabled }: {
   );
 }
 
-export function LifeMarkerFields({ subjects, onChange, house = false, inscription, cut, disabled }: {
+export function LifeMarkerFields({ subjects, place, onChange, house = false, inscription, cut, disabled }: {
   subjects: readonly CommemoratedSubjectValue[];
+  place: PlaceOfLives;
   onChange: (subjects: CommemoratedSubjectValue[]) => void;
   /** The house itself, which has no inscription to correct. */
   house?: boolean;
@@ -151,15 +164,20 @@ export function LifeMarkerFields({ subjects, onChange, house = false, inscriptio
 }) {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-      {subjects.map(subject => (
-        <LifeActs
-          key={subject.item}
-          subject={subject}
-          place={house ? 'house' : 'marker'}
-          onChange={changed => onChange(subjects.map(listed => (listed.item === changed.item ? changed : listed)))}
-          disabled={disabled}
-        />
-      ))}
+      {subjects.map(subject => {
+        const person = place.people.find(({ qid, acts }) => qid === subject.item && acts);
+        return (
+          <Box key={subject.item} sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+            {person && <PersonPortraitField person={person} placeId={place.id} regionId={place.regionId} disabled={disabled} />}
+            <LifeActs
+              subject={subject}
+              place={house ? 'house' : 'marker'}
+              onChange={changed => onChange(subjects.map(listed => (listed.item === changed.item ? changed : listed)))}
+              disabled={disabled}
+            />
+          </Box>
+        );
+      })}
       {!house && <TextField
         label="Inscription"
         {...inscription}

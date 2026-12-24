@@ -50,6 +50,7 @@ import type { CurationLogEntry } from '../../api/curation';
 import { formatClosureChanged, formatSeasonChanged, formatTimeProposalAnswered } from './closureLogWords';
 import { formatPastPositionChanged } from './pastPositionLogWords';
 import { formatConditionChanged } from './conditionLogWords';
+import { formatPortraitChanged } from './portraitLogWords';
 import { markedLineParts } from './lifeWords';
 import { listingWords, type LoggedListing } from '../curation/parts/partListingWords';
 
@@ -169,6 +170,8 @@ export const ACTION_LABELS: Record<CurationLogAction, { label: string; color: st
   ruin_changed: { label: 'Ruins changed', color: BLUE },
   // A span not in worship set, dated, ended or taken back in the Dates section (#3254).
   worship_changed: { label: 'Not in worship changed', color: BLUE },
+  // The portrait of a person whose life the place was part of, which changes at each of their places (ADR-0316).
+  portrait_changed: { label: 'Portrait changed', color: BLUE },
   // A run that refuses a place it had let in, which asks the curator again (#2650).
   admission_changed: { label: 'Taken out by a run', color: AMBER },
   // A published place taken out of one kind from its own card, with no
@@ -695,6 +698,7 @@ const PLACE_ACT_DETAILS: Record<string, (d: Record<string, unknown>, entry: Cura
   past_position_changed: d => formatPastPositionChanged(d),
   ruin_changed: d => formatConditionChanged('Ruin', d),
   worship_changed: d => formatConditionChanged('Span not in worship', d),
+  portrait_changed: d => formatPortraitChanged(d),
   kept_out: d => formatKeptOut(d),
   kind_added: (d, entry) => formatKindAdded(d, entry.kind_id ?? null),
   find_site_answered: d => formatFindSiteAnswered(d),
