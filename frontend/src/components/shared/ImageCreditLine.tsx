@@ -127,7 +127,8 @@ function CreditWords({ credit }: { credit: ImageCredit }) {
  * reaches a button. The popover holds the credit with its links and the file
  * page, and Escape or a click outside closes it. Its clicks stop at the badge,
  * because the rows it sits on answer a click of their own (a crowded-city row
- * brings its dot into view, a tile marks a work seen).
+ * brings its dot into view, a tile marks a work seen). It is pressed over 24 px,
+ * WCAG's least, and drawn over 16, so it hides little of a small picture.
  */
 function CreditBadge({ credit }: { credit: ImageCredit }) {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
@@ -142,12 +143,19 @@ function CreditBadge({ credit }: { credit: ImageCredit }) {
           setAnchor(event.currentTarget);
         }}
         sx={{
-          position: 'absolute', right: 2, bottom: 2, zIndex: 1, width: 16, height: 16, borderRadius: '50%',
-          fontSize: 11, lineHeight: 1, color: 'common.white', bgcolor: 'rgba(0, 0, 0, 0.55)',
-          '&:hover': { bgcolor: 'rgba(0, 0, 0, 0.75)' },
+          position: 'absolute', right: 0, bottom: 0, zIndex: 1, width: 24, height: 24, borderRadius: '50%',
+          '&:hover > span': { bgcolor: 'rgba(0, 0, 0, 0.75)' },
         }}
       >
-        ©
+        <Box
+          component="span"
+          sx={{
+            display: 'grid', placeItems: 'center', width: 16, height: 16, borderRadius: '50%',
+            fontSize: 11, lineHeight: 1, color: 'common.white', bgcolor: 'rgba(0, 0, 0, 0.55)',
+          }}
+        >
+          ©
+        </Box>
       </ButtonBase>
       <Popover
         open={!!anchor}

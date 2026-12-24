@@ -33,14 +33,16 @@ interface PersonHeaderProps {
   worldwideOnly: boolean;
 }
 
-/** `rowEstimate` sums the head's height from this, the portrait and the two lines below. The words begin past the portrait. */
+/** Where the words begin: past the portrait. The person's places begin there too, so the eye reads one group. */
+export const PAST_PORTRAIT = `${PORTRAIT_SIZE + 12}px`;
+/** `rowHeight` sums the head's height from this, the portrait and the two lines below. The line is over the head, so nothing parts a person from their places. */
 const HEAD = {
-  pl: `${16 + PORTRAIT_SIZE + 12}px`, pr: 2, py: 1, gap: 1, minHeight: 8 + PORTRAIT_SIZE + 8 + 1,
-  display: 'flex', alignItems: 'center', borderBottom: '1px solid', borderColor: 'divider',
+  pl: PAST_PORTRAIT, pr: 0, py: 1, gap: 1, minHeight: 8 + PORTRAIT_SIZE + 8 + 1,
+  display: 'flex', alignItems: 'center', borderTop: '1px solid', borderColor: 'divider',
 } as const;
 /** The portrait over the head's left end: it takes no click but on its credit. */
 const OVER_HEAD = {
-  position: 'absolute', left: 16, top: 0, bottom: 0, display: 'flex', alignItems: 'center', pointerEvents: 'none', '& button': { pointerEvents: 'auto' },
+  position: 'absolute', left: 0, top: 0, bottom: 0, display: 'flex', alignItems: 'center', pointerEvents: 'none', '& button': { pointerEvents: 'auto' },
 } as const;
 
 export function PersonHeader({ person, portrait, expanded, onToggle, worldwideOnly }: PersonHeaderProps) {

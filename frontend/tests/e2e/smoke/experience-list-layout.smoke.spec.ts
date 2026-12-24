@@ -7,8 +7,8 @@ const FIXTURE_REGION = 'Testland';
 
 /**
  * The windowed list positions every row absolutely, so a row whose height the virtualiser has not
- * learned is drawn on top of its neighbour. The place opens over the list (ADR-0314), and Back
- * lands on the row that was left, wherever the map's move to the place has put it.
+ * learned is drawn on top of its neighbour. The place opens over the list (ADR-0314), and the list
+ * under it keeps its rows and its scroll: Back lands on the tile that was left.
  */
 async function worstOverlap(page: import('@playwright/test').Page): Promise<number> {
   return page.evaluate(() => {
@@ -28,6 +28,7 @@ test.describe('Experience list layout @smoke', () => {
     const place = page.locator('[data-place="9001"]');
     await expect(place).toBeVisible();
     expect(await worstOverlap(page)).toBeLessThanOrEqual(1);
+    const stood = await place.boundingBox();
 
     await place.click();
     await expect(page.getByRole('heading', { level: 2 })).toHaveText('Testland Old Town');
@@ -35,7 +36,7 @@ test.describe('Experience list layout @smoke', () => {
 
     await page.getByRole('button', { name: FIXTURE_REGION, exact: true }).click();
     await expect(place).toBeFocused();
-    await expect(place).toBeInViewport();
+    expect(await place.boundingBox()).toEqual(stood);
     expect(await worstOverlap(page)).toBeLessThanOrEqual(1);
   });
 });

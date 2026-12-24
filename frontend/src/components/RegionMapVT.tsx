@@ -273,7 +273,7 @@ export function RegionMapVT() {
             gap: 1.5,
           }}
         >
-          <CircularProgress size={32} color="inherit" />
+          <CircularProgress size={32} color="inherit" aria-label="Loading the map" />
           <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500 }}>
             Loading map...
           </Typography>
@@ -328,7 +328,7 @@ export function RegionMapVT() {
             gap: 1.5,
           }}
         >
-          <CircularProgress size={16} color="inherit" />
+          <CircularProgress size={16} color="inherit" aria-label="Loading the map" />
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             Loading regions...
           </Typography>

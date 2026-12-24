@@ -101,6 +101,8 @@ export function useVisitedExperiences(kindId?: number) {
     countedFromOf,
     visitedCount: data?.total || 0,
     isLoading,
+    /** The visits have been read, so nothing ticked means nothing visited. */
+    isRead: data !== undefined,
     refetch,
     markVisited: markVisitedMutation.mutate,
     unmarkVisited: unmarkVisitedMutation.mutate,

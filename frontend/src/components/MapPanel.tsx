@@ -2,15 +2,20 @@ import { useId, type ReactNode } from 'react';
 import { Box, Skeleton, Typography } from '@mui/material';
 import { useNavigation } from '../hooks/useNavigation';
 import { useAppAddress } from '../hooks/useAppAddress';
+import { useAuth } from '../hooks/useAuth';
+import { useVisitedExperiences } from '../hooks/useVisitedExperiences';
 import { useExperienceContext } from '../hooks/useExperienceContext';
 import { BreadcrumbNavigation } from './BreadcrumbNavigation';
 import { HierarchySwitcher } from './HierarchySwitcher';
 import { ListTabs } from './ListTabs';
 import { PlacesTab } from './PlacesTab';
 import { PlaceView } from './place/PlaceView';
+import { RegionVisitButton } from './RegionVisitButton';
 import { RegionList } from './RegionList';
 import { Search } from './Search';
 import { SiteFooter } from './shared/SiteFooter';
+import { LazyVisitDateLine } from './shared/lazyVisitTrips';
+import { regionRowKey } from './shared/visitRemovals';
 import { RegionCreditLine } from './shared/ViewCreditLine';
 
 /** What the panel lists: the regions of the level on screen, or the places of the selected one. */
@@ -29,7 +34,8 @@ interface MapPanelProps {
 export function MapPanel({ tab, onTab }: MapPanelProps) {
   const { selectedRegion } = useNavigation();
   const { address } = useAppAddress();
-  const { totalExperiences, selectedExperienceId } = useExperienceContext();
+  const { selectedExperienceId } = useExperienceContext();
+  const placesHere = usePlacesHere();
   const id = useId();
   // The address names a region that has not arrived: its place is held, not the whole world's list shown.
   const awaited = !selectedRegion && address?.regionId != null;
@@ -39,7 +45,7 @@ export function MapPanel({ tab, onTab }: MapPanelProps) {
   return (
     <Box component="section" aria-label="Regions and places" data-map-panel="" sx={{ ...FILL, position: 'relative', height: '100%', bgcolor: 'background.paper' }}>
       {/* Under an open place the region keeps its scroll, and nothing in it can be reached. */}
-      <Box inert={placeIsOpen} sx={{ ...FILL, visibility: placeIsOpen ? 'hidden' : 'visible' }}>
+      <Box inert={placeIsOpen} sx={{ ...FILL, overflowY: 'auto', visibility: placeIsOpen ? 'hidden' : 'visible' }}>
       <Box sx={{ px: 2, pt: { xs: 1, sm: 2 }, flexShrink: 0 }}>
         <Search />
         {!awaited && <BreadcrumbNavigation />}
@@ -52,13 +58,13 @@ export function MapPanel({ tab, onTab }: MapPanelProps) {
             label={`What to list of ${selectedRegion.name}`}
             tabs={[
               { value: 'regions', label: 'Regions' },
-              { value: 'places', label: totalExperiences > 0 ? `Places (${totalExperiences.toLocaleString()})` : 'Places' },
+              { value: 'places', label: placesHere > 0 ? `Places (${placesHere.toLocaleString()})` : 'Places' },
             ]}
             value={tab}
             onChange={onTab}
             id={id}
           />
-          <Box role="tabpanel" id={`${id}-list`} aria-labelledby={`${id}-${tab}`} sx={FILL}>{list}</Box>
+          <Box role="tabpanel" id={`${id}-list`} aria-labelledby={`${id}-${tab}`} sx={{ ...FILL, minHeight: LIST_AT_LEAST }}>{list}</Box>
         </>
       ) : list)}
       <PanelFoot>
@@ -71,17 +77,26 @@ export function MapPanel({ tab, onTab }: MapPanelProps) {
   );
 }
 
+/** The list's height in a window too low for it, as one read at 200 %: the panel scrolls then. */
+const LIST_AT_LEAST = 260;
+
 /** A column that takes the height its parent leaves and lets a child of it scroll. */
 const FILL = { flex: '1 1 0', minHeight: 0, minWidth: 0, display: 'flex', flexDirection: 'column' } as const;
 
-/** Where the traveller is: the region, what its author says of it and whose work it is. */
+/** Where the traveller is, whether they have been, and what its author says of it and whose work it is. */
 function PanelTitle() {
   const { selectedRegion, selectedDivision, selectedWorldView } = useNavigation();
   return (
     <Box sx={{ pb: 1 }}>
-      <Typography variant="h5" component="h2" sx={{ overflowWrap: 'anywhere' }}>
-        {selectedRegion?.name ?? selectedDivision?.name ?? 'Select a region'}
-      </Typography>
+      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
+        <Typography variant="h4" component="h2" sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>
+          {selectedRegion?.name ?? selectedDivision?.name ?? 'Select a region'}
+        </Typography>
+        {selectedRegion && <RegionVisitButton region={selectedRegion} />}
+      </Box>
+      {selectedRegion && <SeenHere />}
+      {/* When they were there, asked after the tick above (#2120). */}
+      {selectedRegion && <LazyVisitDateLine at={regionRowKey(selectedRegion.id)} />}
       {selectedRegion?.description && (
         // A long one scrolls, so on a phone it leaves the tabs and the list their room.
         <Typography variant="body2" color="text.secondary" sx={{ maxHeight: '6em', overflowY: 'auto' }}>{selectedRegion.description}</Typography>
@@ -89,6 +104,30 @@ function PanelTitle() {
       {/* Whose work the region is, its own article where it has one (#2086, ADR-0248). */}
       {selectedRegion && <RegionCreditLine credit={selectedWorldView?.credit} sourceUrl={selectedRegion.sourceUrl} />}
     </Box>
+  );
+}
+
+/** How many places the region has: a curator's answer also carries those a curator refused, which are none of them. */
+function usePlacesHere(): number {
+  const { experiences, totalExperiences } = useExperienceContext();
+  return totalExperiences - experiences.filter(place => place.is_rejected).length;
+}
+
+/**
+ * How much of the region the traveller has seen: "You saw 3 of 130 places". Counted over the list,
+ * so a region whose list is cut (`WHOLE_REGION_LIMIT`), as Europe's is, says nothing rather than too little.
+ */
+function SeenHere() {
+  const { isAuthenticated } = useAuth();
+  const { experiences, totalExperiences } = useExperienceContext();
+  const { visitedStatusOf, isRead } = useVisitedExperiences();
+  const placesHere = usePlacesHere();
+  if (!isAuthenticated || !isRead || placesHere === 0 || experiences.length < totalExperiences) return null;
+  const seen = experiences.filter(place => !place.is_rejected && visitedStatusOf(place.id) === 'visited').length;
+  return (
+    <Typography color="text.secondary">
+      {`You saw ${seen.toLocaleString()} of ${placesHere.toLocaleString()} ${placesHere === 1 ? 'place' : 'places'}`}
+    </Typography>
   );
 }
 

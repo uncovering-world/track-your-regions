@@ -14,10 +14,10 @@ test.describe('Explore Workflows @smoke', () => {
     await page.getByRole('tab', { name: /Places/ }).click();
 
     await expect(page.getByRole('tab', { name: /Places/ })).toHaveAttribute('aria-selected', 'true');
-    await expect(page.getByText(/World Heritage Sites \(\d+\)/)).toBeVisible();
+    await expect(page.getByRole('button', { name: 'All kinds' })).toBeVisible();
 
     await page.getByRole('tab', { name: 'Regions' }).click();
-    await expect(page.getByText(/World Heritage Sites \(\d+\)/)).not.toBeVisible();
+    await expect(page.getByRole('button', { name: 'All kinds' })).not.toBeVisible();
   });
 
   test('discover mode opens a kind list from a region kind tag', async ({ page }) => {

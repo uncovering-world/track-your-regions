@@ -1,14 +1,11 @@
 /**
  * Map mode's frame is read in the dark theme (#2774).
  *
- * The experience panel's header and its kinds' headers stood on `grey.100`,
- * which is the same light grey in both modes, under the dark theme's light
- * text; the map's attribution and the outline credit stood on a fixed white,
- * and the outline credit is one ADR-0059 decision 3 asks to be read without a
- * click. Each surface here is rendered in both themes and its words are held to
+ * The list's folded rows, the map's attribution and the outline's credit, which
+ * ADR-0059 decision 3 asks to be read without a click. Each surface here is rendered in both themes and its words are held to
  * the contrast WCAG asks of body text, against the ground the page computes
- * for them. A box over the map is read over a white basemap, the light tiles
- * OpenStreetMap draws in either theme, with MapLibre's own stylesheet loaded.
+ * for them. A box over the map is read over a white ground, the worst a light
+ * tile gives it, with MapLibre's own stylesheet loaded.
  */
 
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -25,7 +22,7 @@ vi.mock('../hooks/useExperienceContext', () => ({ useExperienceContext: () => ({
 vi.mock('../components/ExperienceList', () => ({ ExperienceList: () => null }));
 vi.mock('../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: false }) }));
 
-import { GroupHeader } from '../components/ExperienceList/GroupHeader';
+import { FoldRow } from '../components/ExperienceList/FoldRow';
 import { GroundCredit } from '../components/experienceMarkers/GroundCredit';
 import { LAYER_GROUND_FILL } from '../components/experienceMarkers/groundLayers';
 
@@ -127,12 +124,11 @@ function fakeMap(): maplibregl.Map {
 }
 
 describe.each(MODES)('in the %s theme', (mode) => {
-  it("a kind's header reads on its band", () => {
-    const group = { kindName: 'Towers', experiences: new Array(4).fill({}) } as never;
-    const { unmount } = inTheme(mode, (
-      <GroupHeader group={group} expanded={false} onToggle={() => {}} regionTotal={null} canAdd={false} onAdd={() => {}} />
-    ));
-    expect(contrastOf(screen.getByText('Towers (4)'))).toBeGreaterThanOrEqual(4.5);
+  it('what a list keeps folded reads on the panel', () => {
+    const fold = { key: 'tail:4', label: '37 shadowed churches', note: 'Lesser known.', open: true, onToggle: () => {}, places: [] };
+    const { unmount } = inTheme(mode, <FoldRow fold={fold} />);
+    expect(contrastOf(screen.getByText('37 shadowed churches'))).toBeGreaterThanOrEqual(4.5);
+    expect(contrastOf(screen.getByText('Lesser known.'))).toBeGreaterThanOrEqual(4.5);
     unmount();
   });
 

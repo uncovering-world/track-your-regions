@@ -1,19 +1,14 @@
 /**
- * Where a kind's section sits in a region's list (ADR-0217 decision 7, #2649):
- * a folded row at the very end of the kind's group, "No longer there · 1"
- * (and, as of a past year, "Not yet listed · 11" after it),
- * which opens the places under it — never mixed into the group's rows, and
- * counted by none of them.
- *
- * Pure: the section's state is `useNoLonger`'s, the rows are `flattenGroups`'.
+ * A kind's sections of a region's list (ADR-0217 decision 7, #2649): what no longer stands there
+ * and, as of a past year, what was not yet listed. Each is folded, and none of the kind's counts
+ * holds it. The section's state is `useNoLonger`'s.
  */
 
 import { noLongerSectionWords } from '../shared/noLongerWords';
 import { sectionKey, sectionOf, type SectionExperience, type SectionKind } from '../shared/sectionMarks';
 import { inNameOrder } from '../../utils/placeKinds';
-import type { KindGroup } from './kindRows';
 
-/** One of a kind's sections, as the list draws it at the end of the kind's group. */
+/** One of a kind's sections, as a list draws it folded. */
 export interface NoLongerSection {
   kindId: number;
   /** The section's key (`sectionKey`): what it is opened and folded by. */
@@ -54,24 +49,4 @@ export function noLongerSections(
   }
   for (const section of [...sections.values()].flat()) section.places = inNameOrder(section.places);
   return sections;
-}
-
-/**
- * The groups with one added for each kind only a section holds — a Dublin
- * whose Monuments today list nothing but Nelson's Pillar was there — so the
- * section has a group to end. The rows have already been filtered to the view:
- * a section in view needs its group even when today's places are off screen.
- */
-export function withNoLongerGroups(
-  groups: KindGroup[], rows: readonly SectionExperience[],
-): KindGroup[] {
-  const names = new Set(groups.map(group => group.kindName));
-  const added: KindGroup[] = [];
-  for (const row of rows) {
-    if (names.has(row.kind_name)) continue;
-    names.add(row.kind_name);
-    added.push({ kindName: row.kind_name, kindPriority: row.kind_priority, experiences: [] });
-  }
-  if (added.length === 0) return groups;
-  return [...groups, ...added].sort((a, b) => a.kindPriority - b.kindPriority);
 }
