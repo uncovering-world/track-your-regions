@@ -509,6 +509,9 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   The Sistine Chapel and the Pinacoteca are shown alike. So are St Peter's dome and the Vatican Necropolis,
   the Colosseum's underground, Topkapı's Harem, the Kremlin's Armoury and cathedrals, and the Alhambra's
   Nasrid Palaces, even where a feature has a ticket of its own. A city's view checks hold this.
+
+  Two rounds or shows of one house with two tickets are two files, though a guide names them together: the Crown Treasury
+  and the Armoury of Wawel Castle.
 - **A part of one whole can be a feature of another place**, and it carries both `part_of`s. Cologne's
   Praetorium is a `component` of the Lower German Limes and a `feature` of the Archaeological Zone of
   Cologne, whose underground route is the only way to it. The Zone gets a file of its own whatever the
@@ -524,7 +527,9 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
 - **A work is a work while it is a thing a venue holds and could lend or move.** A painting, a statue in a
   hall, the Pergamon Altar: each is a `work`, `held_at` its venue. A thing that is the room itself is a
   place: the Sistine Chapel, a `feature` of the Vatican Museums. Its ceiling, painted on the vault, is a
-  work `held_at` the chapel, because a traveller goes to see it as one work of Michelangelo's.
+  work `held_at` the chapel, because a traveller goes to see it as one work of Michelangelo's. So with any chapel
+  that is a room of its own, walked into or looked into through a grille, whatever it is carved of: the Chapel
+  of St Kinga in Wieliczka's salt mine, Sigismund's Chapel in the cathedral on Wawel.
 - **A work is `iconic` when travellers go to its venue to see it**: it is among the few works a guide to the
   venue names first, and a visit that missed it would be missing the point. Examples are Michelangelo's
   Pietà in St Peter's, the Capitoline Wolf, and Caravaggio's St Matthew paintings in San Luigi dei
@@ -755,6 +760,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   rebuilt on the Heijō Palace site are written in its file. The file's note says so, so a
   reader can tell a deliberate absence from a forgotten one. A catacomb is one structure: its digging is
   its construction.
+  A quarter, a park or a planned town is no such site: a single building in it that has no file is told in the notes
+  and is no phase. Kraków's Nowa Huta has the phases of the town as it was laid out, not its cinema.
 - **A phase known only by its bounds is written as those bounds.** "Under Paschal I" says no more than its
   years, so the statement takes them as its `from` and `until`, and its note says what they are: the chapel
   is written `0817`–`0824`. That is what the source gives, and no gap.
@@ -850,7 +857,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     `season`, which the comparison holds to one row of the catalogue: months only one city's guide gives go to
     the note of `season_rule`.
   - A dish, a custom, a class or a festival is `held_at` each place with a file where a page says it is sold, kept or given
-    today: a house, a market, a quarter. Those with no file are a gap of the class `one-of-many-places`,
+    today: a house, a market, a quarter. A square where it is sold only in the weeks of a yearly market is told in the notes:
+    oscypek on Kraków's Main Market Square before Christmas. Those with no file are a gap of the class `one-of-many-places`,
     one ground as much as many: the Manukau Sports Bowl of Auckland's Lantern Festival. A market that moves from ground to
     ground in the week, and a shop with several houses, are the same gap.
     A house from a guide with no date is looked for first: Şampiyon Kokoreç left its corner of Istanbul's Fish Market in
