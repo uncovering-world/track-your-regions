@@ -362,7 +362,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0280](0280-a-famous-persons-marker-says-when-they-were-there-in-a-list-too.md) | A famous person's marker says when they were there, in a list too | Accepted — decision 4 narrowed by [0281](0281-famous-peoples-places-are-a-kind-named-by-what-happened-there.md) and [0290](0290-a-famous-persons-place-says-who-they-were-in-wikidatas-words.md) | 2026-12-22 |
 | [0281](0281-famous-peoples-places-are-a-kind-named-by-what-happened-there.md) | Famous people's places are a kind, named by what happened there | Accepted — decision 1 narrowed by [0293](0293-a-famous-persons-place-is-found-by-their-life-or-by-the-house-that-keeps-it.md) and [0294](0294-a-photo-says-what-a-marker-without-words-marks-and-a-place-of-study-alone-is-out.md); decisions 3 and 6 narrowed by [0289](0289-a-famous-persons-place-is-titled-by-the-person-then-what-they-did-there.md) | 2026-12-22 |
 | [0282](0282-a-sign-in-while-an-account-waits-to-be-erased-only-cancels-that-or-erases-it-now.md) | A sign-in while an account waits to be erased only cancels that or erases it now | Accepted — decisions 5 and 7 narrowed by [0310](0310-an-account-exists-only-once-its-address-is-proven.md) | 2026-12-22 |
-| [0283](0283-the-target-models-ideas-are-taken-where-one-thing-has-several-writers-and-its-storage-is-not.md) | The target model's ideas are taken where one thing has several writers, and its storage is not | Accepted | 2026-12-22 |
+| [0283](0283-the-target-models-ideas-are-taken-where-one-thing-has-several-writers-and-its-storage-is-not.md) | The target model's ideas are taken where one thing has several writers, and its storage is not | Accepted — decision 2.3 narrowed by [0323](0323-a-world-view-whose-regions-changed-is-placed-again-once-its-outlines-stand.md) | 2026-12-22 |
 | [0284](0284-a-month-of-readership-is-a-partition-swapped-in-whole.md) | A month of readership is a partition, folded into a table of its own and swapped in whole | Accepted | 2026-12-22 |
 | [0285](0285-the-database-runs-on-debians-postgresql-18-and-orders-text-by-code-point.md) | The database runs on Debian's PostgreSQL 18 and PostGIS 3.7, and orders text by code point | Accepted | 2026-12-22 |
 | [0286](0286-an-area-with-the-sites-number-and-the-parts-own-item-is-the-parts-at-any-distance.md) | An area with the site's number and the part's own item is the part's, at any distance | Accepted | 2026-12-22 |
@@ -397,6 +397,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0319](0319-the-register-names-the-kinds-the-product-will-not-have.md) | The register names the kinds the product will not have | Accepted | 2026-12-24 |
 | [0320](0320-a-maker-held-by-attribution-is-marked-and-the-mark-asks-no-curator.md) | A maker held by attribution is marked, and the mark asks no curator | Accepted | 2026-12-24 |
 | [0322](0322-when-a-part-of-an-extended-site-joined-is-worked-out-by-the-run.md) | When a part of an extended World Heritage site joined is worked out by the run | Accepted | 2026-12-24 |
+| [0323](0323-a-world-view-whose-regions-changed-is-placed-again-once-its-outlines-stand.md) | A world view whose regions changed is placed again once its outlines stand | Accepted | 2026-12-24 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR

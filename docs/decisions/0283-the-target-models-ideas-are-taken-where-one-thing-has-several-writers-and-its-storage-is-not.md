@@ -1,7 +1,7 @@
 # ADR-0283: The target model's ideas are taken where one thing has several writers, and its storage is not
 
 **Date:** 2026-12-22
-**Status:** Accepted
+**Status:** Accepted — decision 2.3 narrowed by [ADR-0323](0323-a-world-view-whose-regions-changed-is-placed-again-once-its-outlines-stand.md) (a change of the regions places at a later moment than its commit)
 **Issue:** queue [#2458](https://github.com/uncovering-world/track-your-regions/issues/2458)
 **Built on:** [ADR-0226](0226-the-catalogues-target-model-is-a-reference-map-adopted-area-by-area.md)
 
