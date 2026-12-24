@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cathedrale-du-souvenir-africain
+ids: {wikidata: Q1670193}
+statements:
+  name: Our Lady of Victories Cathedral
+  alias: [Cathédrale du Souvenir africain, Cathédrale Notre-Dame-des-Victoires, Dakar Cathedral]
+  shape: point
+  location: {lat: 14.66528, lon: -17.43778}
+  placed_in: Senegal > Dakar
+  within: {value: plateau, source: "https://fr.wikipedia.org/wiki/Cathédrale_du_Souvenir_africain_de_Dakar"}
+  stood: {from: "1929-03-31", source: "https://fr.wikipedia.org/wiki/Cathédrale_du_Souvenir_africain_de_Dakar", note: "the day of its inauguration, Easter; consecrated on 2 February 1936"}
+  construction:
+    - {from: "1922-11-11", until: "1929", source: "https://www.au-senegal.com/cathedrale-de-dakar,2846.html?lang=fr", note: "from the first stone; the English article has the building begin in 1924"}
+    - {until: "1936", source: "https://fr.wikipedia.org/wiki/Cathédrale_du_Souvenir_africain_de_Dakar", note: "the four angels over the entrance portico"}
+  maker:
+    - {value: "Charles-Albert Wulffleff", role: architect, source: "https://fr.wikipedia.org/wiki/Cathédrale_du_Souvenir_africain_de_Dakar"}
+    - {value: "Anna Quinquaud", role: artist, source: "https://fr.wikipedia.org/wiki/Cathédrale_du_Souvenir_africain_de_Dakar", note: "the four angels, after Fula models"}
+  dedicated_to: {value: Q54875, source: "https://fr.wikipedia.org/wiki/Cathédrale_du_Souvenir_africain_de_Dakar"}
+  use: {value: Catholic cathedral, from: "1929", source: "https://fr.wikipedia.org/wiki/Cathédrale_du_Souvenir_africain_de_Dakar"}
+  access: {value: open, source: "https://www.au-senegal.com/cathedrale-de-dakar,2846.html?lang=fr", note: "a sung mass on Sundays; no page read gives the hours of its doors or a rule of dress"}
+  visible: something
+  address: "Boulevard de la République"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Our_Lady_of_Victories_Cathedral,_Dakar"
+  picture: "Dakar-cathedrale.JPG"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://fr.wikipedia.org/wiki/Cathédrale_du_Souvenir_africain_de_Dakar"
+  - "https://en.wikipedia.org/wiki/Our_Lady_of_Victories_Cathedral,_Dakar"
+  - "https://de.wikipedia.org/wiki/Kathedrale_von_Dakar"
+  - "https://www.au-senegal.com/cathedrale-de-dakar,2846.html?lang=fr"
+  - "https://www.dakaractu.com/89e-anniversaire-de-la-consecration-de-la-Cathedrale-de-Dakar-Barthelemy-Dias-honore-par-l-Eglise-catholique_a258272.html"
+unmodelled:
+  - fact: "Cardinal Hyacinthe Thiandoum, who died in 2004, is buried behind the altar of the cathedral of Dakar"
+    class: person-tie
+    missing: "a person's grave inside a church"
+notes: |
+  The largest church of Dakar and the seat of its archbishop: a dome 20 metres across over a plan like a Greek cross, two towers in the neo-Sudanese style, and over the entrance four angels after Fula models. It holds 2,000 people. The marble is from Tunisia,
+  the wood from Gabon.
+  It was planned in 1910 to honour the dead of Africa, and stands on an old Lebou cemetery. Father Daniel Brottier had the project in hand first; a third of the money was raised before the First World War. The front once read "À ses morts d'Afrique, la France reconnaissante"; in 1964 the words were
+  changed for a dedication to the Virgin Mary.
+  The funeral of Léopold Sédar Senghor was held here in 2001. The gardens and the crypt, which water had weakened, have been renewed (February 2025).

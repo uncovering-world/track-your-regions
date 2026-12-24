@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: marche-kermel
+statements:
+  name: Marché Kermel
+  alias: [Kermel Market]
+  shape: point
+  location: {value: {lat: 14.67029, lon: -17.42866}, source: "https://en.wikivoyage.org/wiki/Dakar"}
+  placed_in: Senegal > Dakar
+  within: {value: plateau, source: "https://fr.wikipedia.org/wiki/Dakar-Plateau"}
+  stood:
+    - {from: "1910", until: "1993-09-23", reason: destroyed, source: "https://lesoleil.sn/actualites/economie/entre-mysteres-coloniaux-et-memoire-collective-les-origines-de-kermel-2-5/", note: "burnt down in the night; the guide Au Sénégal has 1860 for the building on one page and 1910 on another, and 1994 for the fire"}
+    - {from: "1997", source: "https://lesoleil.sn/actualites/economie/entre-mysteres-coloniaux-et-memoire-collective-les-origines-de-kermel-2-5/", note: "rebuilt to the same design"}
+  construction:
+    - {from: "1908", until: "1910", source: "https://lesoleil.sn/actualites/economie/entre-mysteres-coloniaux-et-memoire-collective-les-origines-de-kermel-2-5/"}
+    - {until: "1997", source: "https://lesoleil.sn/actualites/economie/entre-mysteres-coloniaux-et-memoire-collective-les-origines-de-kermel-2-5/"}
+  maker: {value: "Fougerolle", role: builder, source: "https://lesoleil.sn/actualites/economie/entre-mysteres-coloniaux-et-memoire-collective-les-origines-de-kermel-2-5/", note: "the firm that rebuilt it after the fire"}
+  access: {value: open, source: "https://fr.allafrica.com/stories/202606290157.html", note: "trading in June 2026, with few customers; no page read gives its hours"}
+  visible: something
+  picture: "Marché Kermel.jpg"
+kinds:
+  markets: {}
+  architecture: {}
+sources:
+  - "https://lesoleil.sn/actualites/economie/entre-mysteres-coloniaux-et-memoire-collective-les-origines-de-kermel-2-5/"
+  - "https://fr.allafrica.com/stories/202606290155.html"
+  - "https://fr.allafrica.com/stories/202606290156.html"
+  - "https://fr.allafrica.com/stories/202606290157.html"
+  - "https://www.au-senegal.com/marche-kermel,2795.html"
+  - "https://www.au-senegal.com/les-marches-du-senegal,064.html"
+  - "https://fr.wikipedia.org/wiki/Dakar-Plateau"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+unmodelled: []
+notes: |
+  A round market hall near the port, with a pointed dome on an iron frame and wrought-iron gates; Le Soleil compares it to a pagoda and a circus tent. Inside are vegetables, meat and poultry; flower sellers go about round it, and it is known for crafts and basketwork.
+  It was built for the European quarter of the colonial town and is still nicknamed the market of the "toubabs", the white people. The rebuilding after the fire was paid for by the European Union and Luxembourg.
+  Some derive the name from the governor Quernel, in office in 1833 and 1834; a trader there says that nobody knows. Traders have fewer customers since the French troops left and supermarkets opened (June 2026). The hall is on the national list of historic monuments.

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dak-art
+ids: {wikidata: Q30460}
+statements:
+  name: "Dak'Art"
+  alias: [Dakar Biennale, Biennale de Dakar, "Biennale de l'Art africain contemporain"]
+  shape: none
+  placed_in: {value: Senegal > Dakar, source: "https://biennaledakar.org/visiter/"}
+  held_at:
+    - {value: galerie-nationale-d-art, from: "2026-11-22", until: "2026-12-19", source: "https://biennaledakar.org/visiter/", note: "the second site in 2026; the main one was the old Palace of Justice at Cap Manuel"}
+    - {value: institut-francais-de-dakar, from: "2026-11-20", until: "2026-12-19", source: "https://partcours.art/lieu/institut-francais-du-senegal-galerie-le-manege/", note: "its gallery Le Manège, in the OFF; the show stays until 27 February 2027"}
+    - {value: galerie-arte, from: "2026-11-19", until: "2026-12-19", source: "https://partcours.art/lieu/galerie-arte/", note: "in the OFF; the show stays until 31 January 2027"}
+    - {value: african-renaissance-monument, source: "https://www.au-senegal.com/biennale-de-dakar-2026-plus-de-20-000-visiteurs-en-onze-jours,18630.html?lang=fr", note: "an exhibition of the OFF of 2026; the page gives no days"}
+    - {value: musee-theodore-monod, source: "https://fr.wikipedia.org/wiki/Biennale_de_Dakar", note: "in earlier years: the main site until 2016, and shows of the curators in that year"}
+    - {value: gare-de-dakar, source: "https://fr.wikipedia.org/wiki/Biennale_de_Dakar", note: "in earlier years, for the Village of the biennale"}
+  season: {value: "held:11/12", source: "https://biennaledakar.org/visiter/", note: "every second year; in 2022 it was in May and June (https://fr.wikipedia.org/wiki/Biennale_de_Dakar), and in 2024 it was moved from there to November and December (https://contemporaryand.com/magazines/dakar-biennale-2024-postponed-due-to-political-unrest)"}
+  occurrence: {from: "2026-11-19", until: "2026-12-19", source: "https://lepetitjournal.com/dakar/clap-de-fin-et-bilan-du-dakart-2026-463270", note: "the 16th"}
+  access: {value: open, source: "https://biennaledakar.org/visiter/", note: "free, daily 10:00-19:00 in 2026"}
+  website: "https://biennaledakar.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dakar_Biennale"
+  picture: "Dakar Biennale 2016 32.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://biennaledakar.org/"
+  - "https://biennaledakar.org/visiter/"
+  - "https://biennaledakar.org/histoire-2/"
+  - "https://lepetitjournal.com/dakar/clap-de-fin-et-bilan-du-dakart-2026-463270"
+  - "https://www.au-senegal.com/biennale-de-dakar-2026-plus-de-20-000-visiteurs-en-onze-jours,18630.html?lang=fr"
+  - "https://contemporaryand.com/magazines/dakar-biennale-2024-postponed-due-to-political-unrest"
+  - "https://senego.com/dakart-2026-plus-de-300-expositions-annoncees-dans-le-programme-off_2036818.html"
+  - "https://partcours.art/lieu/institut-francais-du-senegal-galerie-le-manege/"
+  - "https://partcours.art/lieu/galerie-arte/"
+  - "https://fr.wikipedia.org/wiki/Biennale_de_Dakar"
+  - "https://en.wikipedia.org/wiki/Dakar_Biennale"
+unmodelled:
+  - fact: "The biennale of Dakar was first held in 1990, for literature, and in 1992 for the visual arts"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The exhibitions of the OFF of Dak'Art are held in galleries, workshops and houses over the whole city and in other towns"
+    class: one-of-many-places
+    missing: "an event held at an open set of places; held_at can name only some of them"
+notes: |
+  The great exhibition of contemporary African art, by the state of Senegal. Since 1996 it has been devoted to the art of Africa and its diaspora. Next to the official shows runs the OFF, for which more than 300 exhibitions were announced in 2026.
+  The edition of 2026, led by Morad Montazami, had the theme of (anti)fragility: 79 artists, 54 of them in the international exhibition. The Congolese artist Beau Disundi won the grand prize. The old Palace of Justice had 20,330 visits from 20 to 30 November;
+  a report after the close has several observers say that fewer of the general public came than in 2024.
+  The edition of 2020 was cancelled for Covid-19, and that of 2024 was moved from May to November.

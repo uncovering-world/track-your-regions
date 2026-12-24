@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: institut-francais-de-dakar
+ids: {wikidata: Q3152250}
+statements:
+  name: Institut français de Dakar
+  alias: [Institut français du Sénégal à Dakar, Institut français Léopold Sédar Senghor, Centre culturel français]
+  shape: point
+  location: {value: {lat: 14.66822, lon: -17.43542}, source: "https://en.wikivoyage.org/wiki/Dakar"}
+  placed_in: Senegal > Dakar
+  within: {value: plateau, source: "https://fr.wikipedia.org/wiki/Dakar-Plateau"}
+  stood: {source: "https://fr.wikipedia.org/wiki/Institut_français_du_Sénégal", note: "the old buildings of the Intendance; no page read dates them"}
+  founded: {from: "1959-07-02", source: "https://fr.wikipedia.org/wiki/Institut_français_du_Sénégal", note: "as the centre of cultural exchange in French, in a building on the Place de l'Indépendance"}
+  use:
+    - {value: offices of the Intendance, until: "", source: "https://fr.wikipedia.org/wiki/Institut_français_du_Sénégal"}
+    - {value: French cultural centre, from: "1964-09-01", source: "https://fr.wikipedia.org/wiki/Institut_français_du_Sénégal"}
+  access: {value: open, source: "https://ifs.sn/", note: "concerts, films and talks in November and December 2026; a concert cost 8,000 or 5,000 CFA francs. Wikivoyage has the house open daily 9:00-20:00 (2020). The gallery Le Manège, 3 rue Parchappe, is open Tuesday to Sunday 11:00-19:00 (2026, https://partcours.art/lieu/institut-francais-du-senegal-galerie-le-manege/); the institute's own page, changed in May 2024, has it daily 10:00-18:00 (https://ifs.sn/le-manege/)"}
+  visible: something
+  address: "89, rue Joseph Gomis"
+  website: "https://ifs.sn/"
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Institut_français_du_Sénégal"
+  picture: "Façade extérieur du mur de l'Institut français du Sénégal à Dakar.jpg"
+kinds:
+  entertainment-venues: {}
+  art-museums: {}
+sources:
+  - "https://ifs.sn/"
+  - "https://ifs.sn/le-manege/"
+  - "https://partcours.art/lieu/institut-francais-du-senegal-galerie-le-manege/"
+  - "https://fr.wikipedia.org/wiki/Institut_français_du_Sénégal"
+  - "https://fr.wikipedia.org/wiki/Dakar-Plateau"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+unmodelled: []
+notes: |
+  France's cultural centre: an open-air theatre with 450 seats, up to 800 places at concerts, a cinema of 120, a library and language courses, in a garden with a hundred-year-old kapok tree. A concert of Omar Pène was on its programme for 5 December 2026.
+  Its gallery, Le Manège, is on the other side of the Place de l'Indépendance in old stables: 350 square metres for contemporary art, opened on 3 May 2005.
+  The centre took its present name in 2004, when it merged with the Alliance française. A fire struck it on 16 January 1971. The French article calls the building listed.

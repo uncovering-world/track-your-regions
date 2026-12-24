@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maison-des-esclaves
+ids: {wikidata: Q691908}
+statements:
+  name: House of Slaves
+  alias: [Maison des Esclaves, Slave House]
+  shape: point
+  location: {lat: 14.66778, lon: -17.39722}
+  placed_in: Senegal > Dakar
+  within: {value: ile-de-goree, source: "https://fr.wikipedia.org/wiki/Maison_des_Esclaves"}
+  stood: {from: "1784?", source: "https://www.sitesofconscience.org/2023/06/revitalization-of-la-maison-des-esclaves/", note: "built 1780-1784 by the coalition that renewed the museum, and by the English article on Gorée. The French article on the house has 1776, and 1783 as the date of the historians Abdoulaye Camara and Joseph-Roger de Benoist; the guide Au Sénégal has 1776, the German article on Gorée 1776-1778, and Wikivoyage 1796. The English article on the house has about 1776"}
+  construction: {from: "1780?", until: "1784?", source: "https://www.sitesofconscience.org/2023/06/revitalization-of-la-maison-des-esclaves/"}
+  use:
+    - {value: "house of the Pépin family, traders", until: "", source: "https://en.wikipedia.org/wiki/House_of_Slaves", note: "Anna Colas Pépin lived in it in the early 19th century"}
+    - {value: place of Catholic worship, from: "1799~", until: "1830", source: "https://fr.wikipedia.org/wiki/Église_Saint-Charles-Borromée_de_Gorée", note: "the house of Anna Colas Pépin served between the fire of the old church at Christmas 1799 and the new church"}
+    - {value: museum and memorial, from: "1962", source: "https://en.wikipedia.org/wiki/House_of_Slaves", note: "the article has the house reconstructed in that year"}
+  access: {value: open, source: "https://www.au-senegal.com/maison-des-esclaves,2782.html?lang=fr", note: "every day but Monday. 1,500 CFA francs, 500 for residents of Senegal, 250 for students with a card, 1,000 for groups of ten or more, a guided tour 1,000 (page changed in December 2025). A guide's page read in December 2026 has it open generally 10:30-12:00 and 15:00-18:00 (https://www.routard.com/fr/guide/afrique/senegal/dakar/ile-de-goree/maison-des-esclaves). Members of African parliaments visited on 20 May 2026. A report of 27 September 2026 found it shut, and quotes a guide that it shuts on Mondays (https://lesoleil.sn/actualites/traversee-dakar-goree-une-parenthese-hors-du-temps/)"}
+  visible: something
+  address: "Rue Saint-Germain, Gorée"
+  wikipedia_url: "https://en.wikipedia.org/wiki/House_of_Slaves"
+  picture: "La Maison des Esclaves.jpg"
+kinds:
+  history-museums: {}
+  historical-sites: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Maison_des_Esclaves"
+  - "https://en.wikipedia.org/wiki/House_of_Slaves"
+  - "https://en.wikipedia.org/wiki/Gorée"
+  - "https://fr.wikipedia.org/wiki/Île_de_Gorée"
+  - "https://de.wikipedia.org/wiki/Gorée"
+  - "https://fr.wikipedia.org/wiki/Église_Saint-Charles-Borromée_de_Gorée"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+  - "https://www.sitesofconscience.org/2023/06/revitalization-of-la-maison-des-esclaves/"
+  - "https://www.au-senegal.com/maison-des-esclaves,2782.html?lang=fr"
+  - "https://www.dakaractu.com/Maison-des-esclaves-de-Goree-La-revitalisation-de-l-espace-memoriel-en-voie-d-achevement_a176667.html"
+  - "https://www.routard.com/fr/guide/afrique/senegal/dakar/ile-de-goree/maison-des-esclaves"
+  - "https://lesoleil.sn/actualites/traversee-dakar-goree-une-parenthese-hors-du-temps/"
+  - "https://fr.allafrica.com/stories/202605210314.html"
+  - "https://fr.allafrica.com/stories/202605070242.html"
+unmodelled:
+  - fact: "The House of Slaves was built by the Dutch as the guide Au Sénégal tells it, by the French for Anna Colas Pépin as the historians Camara and de Benoist do, and by her father Nicolas Pépin as the English article does"
+    class: attributed-maker
+    missing: "rival builders of one house, none of them certain"
+  - fact: "Boubacar Joseph Ndiaye was the keeper of the House of Slaves and guided visitors through it until his death in February 2009"
+    class: person-tie
+    missing: "a person's work at a place, and its years"
+  - fact: "The signare Anna Colas Pépin lived in the House of Slaves in the early 19th century"
+    class: person-tie
+    missing: "a person's stay at a place, and its years"
+notes: |
+  A red house with a double curved stair, dark rooms on the ground floor and, at the end of the passage between them, a door that opens on the rocks and the sea: the "door of no return". People come from all over the world, among them descendants of
+  enslaved Africans, to remember those who were taken.
+  What the keeper told. Boubacar Joseph Ndiaye said that this was the last slave house in use on the island, that 150 to 200 people were held in it at a time, 15 to 20 men chained in a cell of 2.60 metres by 2.60,
+  that some waited nearly three months, that parents and children were parted, and that they went to the ships through the door. He claimed more than a million people for the house; the English article has him and his supporters say as many as 15 million.
+  What historians answer. In 1996 the French newspaper Le Monde set out the work of Abdoulaye Camara and Joseph-Roger de Benoist, researchers of the institute IFAN: the French built the house, for the signare Anna Colas Pépin; the ground floor
+  was probably servants' rooms, themselves likely slaves, and stores; the island's slave prison stood near today's historical museum. Others add that ships could not come up to the rocks before the door. Philip Curtin put Gorée's trade
+  at 200 to 300 people in important years, and the English article has some historians count 26,000 recorded people in all through the island. A colloquium of 1997 was devoted to myths and realities of the island. Against this, the English article also says that the Pépin family owned ships, took part in the slave trade
+  and used the house to hold people for export, and two Senegalese authors, Moussa Diop and Momar Mbaye, wrote in 2013 against playing down Gorée's part: Camara and de Benoist themselves count about 500 people a year between 1726 and 1755.
+  What the museum's side says today. The International Coalition of Sites of Conscience, which renewed it with the state and the Ford Foundation, writes that researchers estimate about 33,000 people passed through the site. No page of the ministry of culture could be read.
+  The guide Routard writes that recent studies suggest a part in the trade perhaps more symbolic than central.
+  The house was repaired in 1990 with help of UNESCO and others. It was strengthened again and the building next to it fitted out for exhibitions; the minister of culture opened them on 2 June 2023. Routard has a centre of interpretation near by, opened not long ago. The statue "Kunta Kinté" by the Ivorian artist Ibrahim Touré, called Massa Chula, made in 2023, was given to Senegal in March 2025 and stands at the house.
+  The house over the street, of the signare Victoria Albis, was to take the offices and the new exhibitions (2019).

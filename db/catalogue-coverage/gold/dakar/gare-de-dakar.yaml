@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gare-de-dakar
+ids: {wikidata: Q3096341}
+statements:
+  name: Dakar Railway Station
+  alias: [Gare de Dakar, Dakar Station]
+  shape: point
+  location: {lat: 14.67544, lon: -17.43325}
+  placed_in: Senegal > Dakar
+  within: {value: plateau, source: "https://fr.wikipedia.org/wiki/Dakar-Plateau"}
+  stood: {from: "1914-06", source: "https://fr.wikipedia.org/wiki/Gare_de_Dakar"}
+  construction:
+    - {from: "1913", until: "1914", source: "https://fr.wikipedia.org/wiki/Gare_de_Dakar"}
+    - {until: "2019", source: "https://the.akdn/en/how-we-work/our-agencies/aga-khan-trust-culture/akaa/rehabilitation-and-extension-of-dakar-railway-station", note: "the old house renewed and a new building added beside it"}
+  maker: {value: "GA2D", role: architect, source: "https://the.akdn/en/how-we-work/our-agencies/aga-khan-trust-culture/akaa/rehabilitation-and-extension-of-dakar-railway-station", note: "the renewal and the extension; the page names Eric Mulot and Caroline Geffriaud with the firm"}
+  use:
+    - {value: railway station, from: "1914-06", until: "2009?", source: "https://fr.wikipedia.org/wiki/Gare_de_Dakar", note: "the line closed in 2006 by the page of the Aga Khan award"}
+    - {value: railway station, from: "2021-12-28", source: "https://fr.wikipedia.org/wiki/Gare_de_Dakar", note: "of the regional express TER"}
+  access: {value: open, source: "https://afrique.le360.ma/societe/senegal-entre-histoire-et-modernite-les-gares-centenaires-de-dakar-et-rufisque-resistent-au-temps_EAFXS5TQBNEFRNYVKL55KQXWZ4/", note: "a working station, where some people come only to take photographs (11 May 2026)"}
+  visible: something
+  address: "Place du Tirailleur"
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Gare_de_Dakar"
+  picture: "Gare de Dakar - Soir.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Gare_de_Dakar"
+  - "https://de.wikipedia.org/wiki/Bahnhof_Dakar"
+  - "https://fr.wikipedia.org/wiki/Dakar-Plateau"
+  - "https://the.akdn/en/how-we-work/our-agencies/aga-khan-trust-culture/akaa/rehabilitation-and-extension-of-dakar-railway-station"
+  - "https://afrique.le360.ma/societe/senegal-entre-histoire-et-modernite-les-gares-centenaires-de-dakar-et-rufisque-resistent-au-temps_EAFXS5TQBNEFRNYVKL55KQXWZ4/"
+unmodelled: []
+notes: |
+  The colonial station from which trains ran to Bamako. The first station, of 1885, stood 700 metres away, north-east of the Place Kermel (the German article). After the line closed the house was threatened with demolition; the new train, the TER, saved it. The first stage of its line goes to Diamniadio.
+  The failing iron frame was kept, and each iron post now has one of rough concrete beside it. The colours of the front were found again by research. A gap parts the old house from the new one, and before them is a square with trees and benches.
+  On the square stands the monument to Demba and Dupont, an African and a French soldier, by the French sculptor Paul Ducuing, inaugurated in 1923 and here since August 2004.
+  The station is on the national list of historic monuments.

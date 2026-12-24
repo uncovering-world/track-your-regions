@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: musee-theodore-monod
+ids: {wikidata: Q2629758}
+statements:
+  name: Théodore Monod African Art Museum
+  alias: ["Musée Théodore-Monod d'art africain", IFAN Museum of African Arts, "Musée de l'IFAN", Musée de Dakar]
+  shape: point
+  location: {lat: 14.66331, lon: -17.43807}
+  placed_in: Senegal > Dakar
+  within: {value: plateau, source: "https://fr.wikipedia.org/wiki/Dakar-Plateau"}
+  stood: {from: "1931?", source: "https://fr.wikipedia.org/wiki/Musée_Théodore-Monod_d'Art_africain", note: "the old building; the guide Au Sénégal has 1931-1932 on one page and 1930 on another"}
+  construction:
+    - {from: "1931?", until: "1932?", source: "https://www.au-senegal.com/musee-theodore-monod-d-art-africain-ex-ifan,1918.html", note: "the old building; the French article has it built in 1931"}
+    - {from: "1991", until: "1992", source: "https://www.au-senegal.com/musee-theodore-monod-d-art-africain-ex-ifan,1918.html", note: "the second building, with the gallery of 620 square metres"}
+  use:
+    - {value: seat of the administration of French West Africa, from: "1931?", until: "", source: "https://fr.wikipedia.org/wiki/Musée_Théodore-Monod_d'Art_africain"}
+    - {value: museum, from: "196X", source: "https://fr.wikipedia.org/wiki/Musée_Théodore-Monod_d'Art_africain", note: "the collections were first truly open to the public in the 1960s; the first object was entered in 1941"}
+  access: {value: open, source: "https://musee-monod.sn/venir-au-musee", note: "Tuesday to Sunday 9:00-17:00, closed on Mondays and public holidays; another page of its site has 18:00. 5,000 CFA francs for visitors from abroad, 2,000 for residents, 1,000 for children (its page read in December 2026). The exhibition TOPPATO is on, on some days, until 19 November 2028"}
+  visible: something
+  address: "1 Place Soweto"
+  website: "https://musee-monod.sn/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Théodore_Monod_African_Art_Museum"
+  picture: "DakarMusée.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://musee-monod.sn/"
+  - "https://musee-monod.sn/presentation"
+  - "https://musee-monod.sn/venir-au-musee"
+  - "https://fr.wikipedia.org/wiki/Musée_Théodore-Monod_d'Art_africain"
+  - "https://en.wikipedia.org/wiki/Théodore_Monod_African_Art_Museum"
+  - "https://fr.wikipedia.org/wiki/Dakar-Plateau"
+  - "https://www.au-senegal.com/musee-theodore-monod-d-art-africain-ex-ifan,1918.html"
+  - "https://www.au-senegal.com/dakar-ville-cosmopolite,022.html?lang=fr"
+unmodelled: []
+notes: |
+  Masks, statues, textiles, baskets, pottery and metalwork, more than 9,000 pieces, most of them from West Africa; about 300 are on show. Scenes show a Senufo mask outing and a Yoruba rite. There is a garden of tropical trees with benches.
+  It belongs to IFAN, the research institute Théodore Monod created in 1936. The old building is in the neo-Sudanese style. The museum was renovated in 1995 and took Monod's name by a decree of 13 December 2007.
+  It has been one of the official places of the biennale Dak'Art.

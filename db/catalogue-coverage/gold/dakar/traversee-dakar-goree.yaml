@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: traversee-dakar-goree
+ids: {wikidata: Q105273975}
+statements:
+  name: Dakar-Gorée Swim
+  alias: [Traversée Dakar-Gorée, Dakar-Gorée Crossing]
+  shape: none
+  placed_in: {value: Senegal > Dakar, source: "https://en.wikipedia.org/wiki/Dakar–Gorée_Swim"}
+  held_at:
+    - {value: ile-de-goree, source: "https://lesoleil.sn/actualites/sports/natation-la-traversee-dakar-goree-fete-sa-37e-edition-ce-27-septembre/", note: "the finish"}
+    - {value: plage-de-la-voile-d-or, source: "https://lesoleil.sn/actualites/sports/37e-traversee-dakar-goree-ousseynou-diop-regne-aicha-diop-surprend/", note: "the start"}
+  season: {value: "held:09/09~", source: "https://lesoleil.sn/actualites/sports/37e-traversee-dakar-goree-ousseynou-diop-regne-aicha-diop-surprend/", note: "by the day of 2026; the first was in October"}
+  occurrence: {from: "2026-09-27", until: "2026-09-27", source: "https://lesoleil.sn/actualites/sports/37e-traversee-dakar-goree-ousseynou-diop-regne-aicha-diop-surprend/", note: "the 37th"}
+  length_km: {value: 5.2, source: "https://lesoleil.sn/actualites/sports/natation-la-traversee-dakar-goree-fete-sa-37e-edition-ce-27-septembre/", note: "the race of the licensed swimmers, round a buoy; the amateurs swim 4.5"}
+  access: {value: open, source: "https://lesoleil.sn/actualites/sports/37e-traversee-dakar-goree-ousseynou-diop-regne-aicha-diop-surprend/", note: "amateurs swim too: by the federation half of the field of 2026 were no licensed swimmers; no page read gives the entry fee or the rules"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dakar–Gorée_Swim"
+  picture: {rule: "swimmers in the water or at the start of the race", note: "no such picture was found on Commons in December 2026; the one there shows two men in the race's shirts"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dakar–Gorée_Swim"
+  - "https://lesoleil.sn/actualites/sports/37e-traversee-dakar-goree-ousseynou-diop-regne-aicha-diop-surprend/"
+  - "https://lesoleil.sn/actualites/sports/natation-la-traversee-dakar-goree-fete-sa-37e-edition-ce-27-septembre/"
+unmodelled:
+  - fact: "The Dakar-Gorée Swim was first held on 15 October 1985"
+    class: first-date
+    missing: "the year a recurring event was first held; occurrence holds the days of one edition"
+notes: |
+  A yearly race through open water from the mainland to Gorée, begun in memory of the enslaved people who tried to swim to freedom. Young swimmers, most of them of Gorée, had the idea, to keep the feast of Saint Charles, the island's patron.
+  In 2026 a record 1,024 were at the start, where some twenty had been in 1985 (Le Soleil; the English article has about thirty). Ousseynou Diop won for the fifth time in a row, and Aïcha Diop among the women. The start was at 12:23.
+  The Senegalese swimming and lifesaving federation runs it. The first course was of 3,500 metres from the port. There was no race in 2020 and 2021, for the pandemic.

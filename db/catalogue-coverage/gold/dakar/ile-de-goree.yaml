@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ile-de-goree
+ids: {wikidata: Q244347, whc: "26"}
+statements:
+  name: Gorée Island
+  alias: [Île de Gorée, Gorée, Goree, Beer Dun, Goeree]
+  shape: area
+  location: {lat: 14.66694, lon: -17.39833}
+  placed_in: Senegal > Dakar
+  construction:
+    - {until: "1770", source: "https://en.wikipedia.org/wiki/Gorée", note: "the house that was later the William Ponty school"}
+    - {from: "1854?", until: "1864", source: "https://lesoleil.sn/actualites/arts-et-culture/ile-de-goree-une-memoire-en-danger/", note: "the governor's palace; the first year is of a notice at its gate"}
+  use:
+    - {value: "European trading post, for slaves, hides, beeswax and grain", from: "1444", until: "", source: "https://en.wikipedia.org/wiki/Gorée", note: "Portuguese, then Dutch, French and at times British; the French article has the Dutch from 1588 and the French from 1 November 1677"}
+    - {value: teachers' college of French West Africa, from: "1913", until: "1937", source: "https://fr.wikipedia.org/wiki/Île_de_Gorée", note: "the École William Ponty; the English article has 1938"}
+    - {value: residence of the governor-general of French West Africa, from: "1902", until: "1907", source: "https://lesoleil.sn/actualites/arts-et-culture/ile-de-goree-une-memoire-en-danger/", note: "Ernest Roume in the governor's palace, until the one in Dakar was finished; before him the head of the naval division of the coasts of Africa lived there"}
+    - {value: "hotel and restaurant, Le Relais de l'Espadon", until: "197X", source: "https://lesoleil.sn/actualites/arts-et-culture/ile-de-goree-une-memoire-en-danger/", note: "in the governor's palace, until the end of the 1970s; it had been a school, the government's printing house and a rest home of the French navy"}
+  access: {value: open, source: "https://lesoleil.sn/actualites/traversee-dakar-goree-une-parenthese-hors-du-temps/", note: "by ferry from Dakar's port, about 20 minutes, an identity card or passport shown at the gate. Return ticket 6,000 CFA francs for foreigners and 1,500 for Senegalese, and 500 for the island's commune (27 September 2026). By a page changed in November 2025: 6,000, children 3,000, for those who live outside Africa; 3,500 and 2,000 for residents of Africa; 1,500 and 500 for nationals; 100 and 50 for islanders (https://www.au-senegal.com/chaloupe-de-goree,322.html?lang=fr). Tickets are sold on dakargoree.sn too since 29 October 2026 (https://www.au-senegal.com/goree-reservez-desormais-votre-billet-de-chaloupe-en-ligne,18591.html?lang=fr)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gorée"
+  picture: "Senegal Gorée island harbor.jpg"
+  outline: {osm: way/30683778}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1978", source: "https://fr.wikipedia.org/wiki/Île_de_Gorée"}
+    criterion: [vi]
+    area_ha: {value: 18.2, source: "https://fr.wikipedia.org/wiki/Île_de_Gorée", note: "the infobox of the listing; the owner of the island's museums gives the island 28 hectares, and the German article 36"}
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gorée"
+  - "https://fr.wikipedia.org/wiki/Île_de_Gorée"
+  - "https://de.wikipedia.org/wiki/Gorée"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+  - "https://lesoleil.sn/actualites/arts-et-culture/ile-de-goree-une-memoire-en-danger/"
+  - "https://lesoleil.sn/actualites/environnement/goree-face-au-defi-du-changement-climatique/"
+  - "https://lesoleil.sn/actualites/traversee-dakar-goree-une-parenthese-hors-du-temps/"
+  - "https://www.au-senegal.com/chaloupe-de-goree,322.html?lang=fr"
+  - "https://www.au-senegal.com/goree-reservez-desormais-votre-billet-de-chaloupe-en-ligne,18591.html?lang=fr"
+  - "https://www.au-senegal.com/goree-une-nouvelle-taxe-pour-les-visiteurs-qui-ne-fait-pas-l-unanimite,16395.html?lang=fr"
+  - "https://www.au-senegal.com/goree-patrimoine-historique-universel,042?lang=fr"
+  - "https://www.au-senegal.com/plage-et-esplanade-de-goree,2907.html"
+  - "https://musee-historiquedusenegal.sn/actualite/ile-de-goree"
+  - "https://musee-delamer.sn/presentation-du-musee-de-la-mer"
+unmodelled:
+  - fact: "The old governor's palace, the William Ponty school, the military hospital, the Université des Mutants and other old buildings of Gorée stand abandoned and decaying in March 2025; a UNESCO mission of June 2023 called all the buildings on its map an imminent danger to the people in them and to tourists"
+    class: part-state
+    missing: "the state of a part of a place that has no file of its own"
+  - fact: "Blaise Diagne, the first Black African elected to the French National Assembly, was born on Gorée in 1872"
+    class: person-tie
+    missing: "a person's birth at a place"
+  - fact: "The Chevalier de Boufflers, governor of the French posts on the African coast, made Gorée his residence in 1785"
+    class: person-tie
+    missing: "a person's stay at a place, and its years"
+  - fact: "Félix Houphouët-Boigny took his teacher's diploma at the William Ponty school, then on Gorée"
+    class: person-tie
+    missing: "a person's studies at a place"
+notes: |
+  A small island in the bay of Dakar with no cars: lanes between old houses in pastel colours, a beach by the pier, a round fort, the old guns of the Castel and the slave house. It is a commune of the city, with 1,691 people at the census of 2023, and it
+  was among the first twelve places on the World Heritage List.
+  People were held and sold here. How many is disputed. The museums' owner writes that from the 15th to the 19th century Gorée was the largest slave-trading centre on the African coast, words the English article gives as UNESCO's. The French
+  article gives about 500 people a year shipped between 1726 and 1755 and 15,476 between 1761 and 1848, names Philip Curtin's estimate of 900 to 1,500 a year, and elsewhere has 500,000 over the whole time; it calls
+  Saint-Louis, the Slave Coast and the coast of Angola greater in the trade. The English one says that free and enslaved Africans made up half of the island's people, and that by the counts of the 18th century most of the enslaved were servants there, not people held for export.
+  Portuguese traders came in 1444 and named it Palma. The Dutch held it, then the French from 1677, with British occupations between 1758 and 1817. It was a commune from 1872, lost its trade to Dakar, and was joined to the city in 1929.
+  The Portuguese are said to have built a chapel here, which Vasco da Gama visited in 1502.
+  There are many second homes. The mayor told in April 2025 of walls fallen to the sea by the town hall and the historical museum, and of a belt of stones to be laid against it; no page read says that the work was done.
+  The beach by the pier has calm, shallow water. The tax of 500 francs was voted in 2005 and has been taken since 15 September 2022; the mayor said that it pays for cleaning and lifeguards.
+  Its slave house, Castel, church, mosque and museums have files of their own.

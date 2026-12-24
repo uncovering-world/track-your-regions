@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: theatre-national-daniel-sorano
+ids: {wikidata: Q3527875}
+statements:
+  name: Daniel Sorano National Theatre
+  alias: [Théâtre national Daniel-Sorano, Sorano, TNDS]
+  shape: point
+  location: {lat: 14.66639, lon: -17.43972}
+  placed_in: Senegal > Dakar
+  within: {value: plateau, source: "https://fr.wikipedia.org/wiki/Dakar-Plateau"}
+  stood: {from: "1965-07-17", source: "https://www.soranotheatre.com/", note: "the day of its inauguration"}
+  use: {value: national theatre, from: "1965", source: "https://www.soranotheatre.com/"}
+  access: {value: open, source: "https://fr.allafrica.com/stories/202612170725.html", note: "for its shows; the hip-hop dance show Résonance was given on 13 December 2026. No page read gives prices"}
+  visible: something
+  address: "45 Boulevard de la République"
+  website: "https://www.soranotheatre.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Daniel_Sorano_National_Theater"
+  picture: "Théâtre Daniel Sorano.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://www.soranotheatre.com/"
+  - "https://fr.wikipedia.org/wiki/Théâtre_national_Daniel-Sorano"
+  - "https://en.wikipedia.org/wiki/Daniel_Sorano_National_Theater"
+  - "https://fr.wikipedia.org/wiki/Dakar-Plateau"
+  - "https://aps.sn/mandarga-un-ballet-entre-tradition-et-modernite/"
+  - "https://fr.allafrica.com/stories/202612170725.html"
+unmodelled: []
+notes: |
+  Senegal's national theatre, a hall of 1,128 seats, home of three companies: the national ballet La Linguère, the drama troupe and the traditional lyric ensemble. It bears the name of the French-Senegalese actor Daniel Sorano (1920-1962).
+  President Léopold Sédar Senghor inaugurated it, and in 1966 it hosted the first World Festival of Black Arts. The house was renovated in 1999.

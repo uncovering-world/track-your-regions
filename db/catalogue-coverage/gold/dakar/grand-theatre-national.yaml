@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grand-theatre-national
+statements:
+  name: Grand National Theatre
+  alias: [Grand Théâtre national, Grand Théâtre national Doudou Ndiaye Coumba Rose, Grand Théâtre de Dakar]
+  shape: point
+  location: {value: {lat: 14.6793, lon: -17.4362}, source: "https://en.wikivoyage.org/wiki/Dakar"}
+  placed_in: Senegal > Dakar
+  within: {value: plateau, source: "https://de.wikipedia.org/wiki/Musée_des_civilisations_noires", note: "in the culture park, which that article puts in the commune"}
+  stood: {from: "2011-04-15", source: "https://www.au-senegal.com/le-grand-theatre-national-une-des-7-merveilles-du-senegal,3120?lang=fr", note: "the day of its inauguration"}
+  use: {value: theatre, from: "2011-04-15", source: "https://www.au-senegal.com/le-grand-theatre-national-une-des-7-merveilles-du-senegal,3120?lang=fr"}
+  access: {value: open, source: "https://fr.allafrica.com/stories/202612020478.html", note: "for its shows; the ballet Kirikou et Karaba was given at the end of November 2026. No page read gives prices"}
+  visible: something
+  address: "Carrefour Cyrnos, Boulevard de l'Arsenal"
+  picture: {rule: "the front of the theatre", note: "no picture that shows it was found on Commons in December 2026"}
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://www.au-senegal.com/le-grand-theatre-national-une-des-7-merveilles-du-senegal,3120?lang=fr"
+  - "https://www.au-senegal.com/grand-theatre-national-doudou-ndiaye-rose,3330.html"
+  - "https://www.au-senegal.com/le-grand-theatre-rebaptise-un-hommage-controverse,15835.html"
+  - "https://fr.allafrica.com/stories/202612020478.html"
+  - "https://lesoleil.sn/actualites/arts-et-culture/culture-le-musee-des-civilisations-noires-un-portrait-de-la-negritude/"
+  - "https://de.wikipedia.org/wiki/Musée_des_civilisations_noires"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+unmodelled: []
+notes: |
+  A hall of 1,800 seats opposite the Museum of Black Civilisations, 110 metres long, 70 wide and six floors high; a guide calls it the largest theatre of West Africa. More than 400 Senegalese and Chinese workers built it in over 27 months. No page read names its architect.
+  It was one of the "seven wonders" President Abdoulaye Wade planned for a park of culture. On 2 January 2020 the council of ministers welcomed a draft decree that names it after the drummer Doudou Ndiaye Coumba Rose; some of his family said that he had wanted no honour after his death.

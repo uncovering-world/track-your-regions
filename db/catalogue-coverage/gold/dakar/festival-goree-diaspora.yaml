@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: festival-goree-diaspora
+statements:
+  name: Gorée Diaspora Festival
+  alias: [Festival Gorée Diaspora, GDF]
+  shape: none
+  placed_in: {value: Senegal > Dakar, source: "https://www.afrik.com/1ere-edition-de-goree-diaspora-festival"}
+  held_at: {value: ile-de-goree, source: "https://www.afrik.com/1ere-edition-de-goree-diaspora-festival"}
+  season: {value: "held:11/11", source: "https://www.au-senegal.com/8e-edition-du-goree-diaspora-festival,13272.html?lang=fr", note: "by the editions of 2005, 2006 and 2016"}
+  occurrence: {from: "2016-11-25", until: "2016-11-27", source: "https://www.au-senegal.com/8e-edition-du-goree-diaspora-festival,13272.html?lang=fr", note: "announced, the eighth, a month before; no page read was written after it. The latest edition a page reports as going on is the second, of 9-12 November 2006 (https://fr.allafrica.com/stories/200611130249.html)"}
+  access: {value: open, source: "https://www.afrik.com/1ere-edition-de-goree-diaspora-festival", note: "no page read gives a price or says that it is still held"}
+  picture: {rule: "dancers, musicians or a parade of the festival on Gorée", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.afrik.com/1ere-edition-de-goree-diaspora-festival"
+  - "https://fr.allafrica.com/stories/200611130249.html"
+  - "https://www.au-senegal.com/Goree-Diaspora-Festival-promenade.html?lang=fr"
+  - "https://www.au-senegal.com/8e-edition-du-goree-diaspora-festival,13272.html?lang=fr"
+  - "https://www.au-senegal.com/goree-diaspora-festival-un-evenement-pas-comme-les-autres,13304.html"
+  - "https://www.au-senegal.com/les-grands-festivals-au-senegal-en-2026-ce-qu-il-ne-fallait-pas-manquer-et-les-rendez-vous-a-venir,18117.html"
+  - "https://fr.wikipedia.org/wiki/Île_de_Gorée"
+unmodelled:
+  - fact: "The Gorée Diaspora Festival was first held from 15 to 20 November 2005"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  A festival of the island's town hall and associations that calls the African diaspora back to Gorée: concerts, talks, exhibitions, sport and dance. Groups came from Martinique, the Gambia and South Africa to the first. Its makers want to open the "door of
+  no return" the other way.
+  The guide Au Sénégal has it created in 2004, the news agency its first edition in 2005. It was not held every year: the second was in 2006 and the eighth was set for 2016, with the United States, Ivory Coast and South Africa as guests. Whether it lives is not known: no page after 2016 could be read, and a list of the country's festivals of 2026
+  names the Gorée Island Music Days, on 27 and 28 June, and not this one.

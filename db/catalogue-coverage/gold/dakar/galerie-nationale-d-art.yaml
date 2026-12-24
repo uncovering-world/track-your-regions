@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: galerie-nationale-d-art
+ids: {wikidata: Q3757766}
+statements:
+  name: National Art Gallery
+  alias: ["Galerie nationale d'art", Galerie nationale de Dakar, National Gallery of Dakar]
+  shape: point
+  location: {lat: 14.66963, lon: -17.42897}
+  placed_in: Senegal > Dakar
+  within: {value: plateau, source: "https://biennaledakar.org/visiter/"}
+  stood: {source: "https://biennaledakar.org/visiter/", note: "in use in December 2026; no page read dates the house or the gallery"}
+  use: {value: gallery for temporary exhibitions, source: "https://biennaledakar.org/visiter/"}
+  access: {value: open, source: "https://biennaledakar.org/visiter/", note: "free, daily 10:00-19:00 from 22 November to 19 December 2026, for an exhibition of the biennale. No page read gives what is shown after it, or the usual hours"}
+  visible: something
+  address: "Avenue Hassan II"
+  picture: {rule: "the front of the gallery or a room with an exhibition", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  art-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3757766"
+  - "https://biennaledakar.org/visiter/"
+  - "https://biennaledakar.org/"
+  - "https://biennaledakar.org/histoire-2/"
+  - "https://lepetitjournal.com/dakar/clap-de-fin-et-bilan-du-dakart-2026-463270"
+unmodelled: []
+notes: |
+  A gallery for exhibitions, on the avenue once called Albert-Sarraut. The office of the biennale Dak'Art is at 19 of the same avenue.
+  From 22 November to 19 December 2026 it was the second site of Dak'Art, with a show of the painter and sculptor Abdoulaye Niokhor Bob, called Ngoor (1973-2017).

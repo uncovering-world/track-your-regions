@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: castel-de-goree
+statements:
+  name: Castel
+  alias: [Le Castel, Castel de Gorée]
+  shape: area
+  placed_in: Senegal > Dakar
+  within: {value: ile-de-goree, source: "https://www.au-senegal.com/castel-de-goree,3195.html"}
+  construction: {from: "1892", until: "1892", source: "https://fr.wikipedia.org/wiki/Île_de_Gorée", note: "the fort Saint-Michel on its west side"}
+  use:
+    - {value: gun battery and lookout, until: "1960~", source: "https://fr.wikipedia.org/wiki/Île_de_Gorée", note: "the French put the gun out of order about the time of independence, and it was not used again"}
+    - {value: "place where artists show their work", source: "https://www.au-senegal.com/castel-de-goree,3195.html", note: "since when, no page read says"}
+  access: {value: open, source: "https://lesoleil.sn/actualites/traversee-dakar-goree-une-parenthese-hors-du-temps/", note: "up a paved lane from the village; no page read gives hours or a ticket. A reporter's companion was led into the rooms under the gun by a man who came out of them (27 September 2026)"}
+  visible: something
+  picture: "Gorée - Batterie du Castel.JPG"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Île_de_Gorée"
+  - "https://www.au-senegal.com/castel-de-goree,3195.html"
+  - "https://www.au-senegal.com/goree-patrimoine-historique-universel,042?lang=fr"
+  - "https://lesoleil.sn/actualites/traversee-dakar-goree-une-parenthese-hors-du-temps/"
+  - "https://lesoleil.sn/actualites/arts-et-culture/ile-de-goree-une-memoire-en-danger/"
+unmodelled: []
+notes: |
+  The rocky height at the southern end of Gorée, covered with old fortifications, with a wide view over the island, Dakar and the ocean. Many artists show their work there, and an old double gun stands on top, with names and signatures written on it. A range finder for the guns was set up in 1907.
+  Vichy France sank an English ship with a gun of the Castel, of 14 kilometres' range, on 23 September 1940 (the French article). The man who showed the gun in the report of Le Soleil named the ship as the Tacoma, whose wreck the ferry goes round.
+  The guide Au Sénégal says that guns came from the battleship Vergniaud, and that another is called the Gun of Navarone.
+  The Gorée memorial stands on the same height and has a file of its own. The architect Xavier Ricou wants the quarter of the Castel restored and joined again to the centre of the island (Le Soleil, March 2025).

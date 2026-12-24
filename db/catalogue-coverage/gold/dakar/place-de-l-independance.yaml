@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: place-de-l-independance
+ids: {wikidata: Q49543726}
+statements:
+  name: "Place de l'Indépendance"
+  alias: [Independence Square, Place Protet]
+  shape: area
+  location: {lat: 14.66923, lon: -17.43198}
+  placed_in: Senegal > Dakar
+  within: {value: plateau, source: "https://fr.wikipedia.org/wiki/Dakar-Plateau"}
+  stood: {from: "1862?", source: "https://www.au-senegal.com/dakar-ville-cosmopolite,022.html?lang=fr", note: "the year of the plan that set the streets on both sides of it; no page read says when the square itself was laid out"}
+  construction: {until: "2026-10-12", source: "https://africa24tv.com/senegal-joj-2026-la-place-de-lindependance-officiellement-inauguree/", note: "laid out anew by the city; the day of its inauguration"}
+  access: {value: open, source: "https://africa24tv.com/senegal-joj-2026-la-place-de-lindependance-officiellement-inauguree/", note: "inaugurated after its renovation on 12 October 2026"}
+  visible: something
+  picture: {value: "Dakar-Indépendance.jpg", note: "the square before the works, 2006 or earlier"}
+  outline: {osm: way/27811247}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://fr.wikipedia.org/wiki/Dakar-Plateau"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+  - "https://www.au-senegal.com/dakar-ville-cosmopolite,022.html?lang=fr"
+  - "https://senego.com/joj-2026-place-de-lindependance-la-ville-de-dakar-apporte-des-precisions-sur-les-travaux_2001316.html"
+  - "https://africa24tv.com/senegal-joj-2026-la-place-de-lindependance-officiellement-inauguree/"
+unmodelled: []
+notes: |
+  The large square that is the hub of the city, where the avenue Léopold Senghor begins. The city hall, of 1914, is by it. It was called place Protet before, after the captain who brought the French troops over from Gorée in 1857: they settled here.
+  The city renewed it for the Youth Olympic Games of 2026, for about 744 million CFA francs, and the mayor, Abass Fall, opened it on 12 October 2026. He wants it to be a place of memory, culture and tourism.
+  Wikivoyage warns that crimes against tourists are common even round this square.

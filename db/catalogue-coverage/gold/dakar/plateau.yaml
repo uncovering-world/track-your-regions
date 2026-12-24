@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plateau
+ids: {wikidata: Q2723940}
+statements:
+  name: Plateau
+  alias: [Dakar-Plateau, Le Plateau]
+  shape: area
+  location: {lat: 14.675, lon: -17.43611}
+  placed_in: Senegal > Dakar
+  founded: {from: "1857", source: "https://www.au-senegal.com/dakar-ville-cosmopolite,022.html?lang=fr", note: "the French town, when the troops of Gorée under Captain Protet settled on today's Place de l'Indépendance; its first land plan is of 1858. A Lebou village stood there long before"}
+  access: open
+  visible: something
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Dakar-Plateau"
+  picture: "Dakar - Panorama urbain.jpg"
+  outline: {osm: relation/12989256}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Dakar-Plateau"
+  - "https://en.wikipedia.org/wiki/Dakar-Plateau"
+  - "https://de.wikipedia.org/wiki/Dakar_Plateau"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+  - "https://www.au-senegal.com/dakar-ville-cosmopolite,022.html?lang=fr"
+unmodelled: []
+notes: |
+  The centre of Dakar, on a cliff 20 to 30 metres high at the southern end of the peninsula: the presidential palace, most ministries, the port, the ferry to Gorée, the markets Kermel and Sandaga, the cathedral and the Théodore Monod museum. Many streets
+  have French names, Carnot, Victor Hugo, Jules Ferry.
+  Lebou people settled here between the 15th and the 16th century. The colonel of engineers Émile Pinet-Laprade drew in 1862 the grid of streets that cross at right angles, and in 1902 the capital of French West Africa moved here from Saint-Louis.
+  The avenue El-Hadj-Malick-Sy was laid out to part the colonial town from the African quarters. As a commune it has 5.354 square kilometres and 34,951 people (2023).

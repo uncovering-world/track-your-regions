@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: medina
+ids: {wikidata: Q3332660}
+statements:
+  name: Médina
+  alias: [La Médina, Ponty-Ville]
+  shape: area
+  location: {lat: 14.68239, lon: -17.45117}
+  placed_in: Senegal > Dakar
+  founded: {from: "1914-08", source: "https://fr.wikipedia.org/wiki/Médina_(Dakar)"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Médina,_Dakar"
+  picture: "Atelier de couture, Medina, Dakar, Sénégal.jpg"
+  outline: {osm: relation/12989255}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Médina_(Dakar)"
+  - "https://en.wikipedia.org/wiki/Médina,_Dakar"
+  - "https://de.wikipedia.org/wiki/Médina_(Dakar)"
+  - "https://www.au-senegal.com/dakar-ville-cosmopolite,022.html?lang=fr"
+unmodelled: []
+notes: |
+  The popular heart of Dakar, next to the Plateau: a grid of streets with houses whose rooms open on a yard with a tree. It has many mosques, and the market of Soumbédioune is in it.
+  The French made it in August 1914, when plague came to the city, and moved the African people of the Plateau there, apart from the Europeans. It was first called Ponty-Ville after the governor William Ponty; the imam El Hadji Malick Sy named it after the holy city Medina.
+  The singers Youssou N'Dour and Omar Pène come from here. As a commune it has 2.339 square kilometres and 82,544 people (2023).

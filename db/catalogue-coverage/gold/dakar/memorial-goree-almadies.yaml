@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: memorial-goree-almadies
+ids: {wikidata: Q117481706}
+statements:
+  name: Gorée Memorial
+  alias: [Mémorial de Gorée, Mémorial Gorée-Almadies]
+  shape: point
+  location: {lat: 14.66478, lon: -17.398}
+  placed_in: Senegal > Dakar
+  within:
+    - {value: ile-de-goree, source: "https://fr.wikipedia.org/wiki/Île_de_Gorée"}
+    - {value: castel-de-goree, source: "https://fr.wikipedia.org/wiki/Île_de_Gorée"}
+  stood: {from: "1999", source: "https://lesoleil.sn/actualites/arts-et-culture/ile-de-goree-une-memoire-en-danger/"}
+  maker: {value: Ottavio Di Blasi, role: architect, source: "https://fr.wikipedia.org/wiki/Île_de_Gorée", note: "of Milan"}
+  commemorates: {value: Q10701282, source: "https://lesoleil.sn/actualites/arts-et-culture/ile-de-goree-une-memoire-en-danger/", note: "\"the deportation of Black people\""}
+  access: {value: open, source: "https://lesoleil.sn/actualites/arts-et-culture/ile-de-goree-une-memoire-en-danger/", note: "on the open plateau of the Castel; no page read gives hours or a ticket"}
+  visible: something
+  picture: "Mémorial de Gorée 01.jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://www.wikidata.org/wiki/Q117481706"
+  - "https://fr.wikipedia.org/wiki/Île_de_Gorée"
+  - "https://lesoleil.sn/actualites/arts-et-culture/ile-de-goree-une-memoire-en-danger/"
+unmodelled: []
+notes: |
+  A monument on the height of the Castel, for the Africans taken into slavery. It is a small model of a great memorial chosen in 1997 in an international competition that UNESCO held, and meant for the mainland: at the Almadies by its name,
+  on the Corniche Ouest by the French article. No page read says that the great one was built.
+  The architect Xavier Ricou told Le Soleil in March 2025 that the model is an unfitting building that spoils the look of the island, and that a way must be found to deal with it.
