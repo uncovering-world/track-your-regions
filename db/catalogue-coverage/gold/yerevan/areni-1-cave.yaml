@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: areni-1-cave
+ids: {wikidata: Q1007510}
+statements:
+  name: Areni-1 Cave
+  alias: [Արենի-1, Արենիի քարանձավ, Թռչունների քարանձավ, "Birds' Cave", Areni-1]
+  shape: point
+  location: {lat: 39.73139, lon: 45.20361}
+  placed_in: {value: Armenia > Vayots Dzor > Areni, source: "https://en.wikipedia.org/wiki/Areni-1_cave"}
+  use: {value: museum, from: "2018", source: "https://www.arenicave.am/en/history", note: "the year its research foundation began to open it to visitors; earlier an owner of a restaurant was turning the west hall into a dining room"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/areni-1-birds-cave", note: "every day 10:00-19:00, 3 euros, by Hyur Service's page read on 24 December 2026. By the cave's own page of tickets, read the same day: 1,000 dram (AMD) without a guide, 1,500 with one, 200 for children and students, 5,000 with the hall of winemaking, 10,000 with a tasting"}
+  visible: something
+  website: https://www.arenicave.am/en
+  wikipedia_url: https://en.wikipedia.org/wiki/Areni-1_cave
+  picture: "Areni-1 cave entrance.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Areni-1_cave"
+  - "https://hy.wikipedia.org/wiki/Արենի_1_քարանձավ"
+  - "https://ru.wikipedia.org/wiki/Арени_(пещера)"
+  - "https://en.wikipedia.org/wiki/Areni-1_shoe"
+  - "https://en.wikipedia.org/wiki/Areni-1_winery"
+  - "https://armeniahiddengems.aua.am/monument/areni-1-cave/"
+  - "https://www.arenicave.am/en/orders"
+  - "https://www.arenicave.am/en/history"
+  - "https://www.arenicave.am/en/news/changing-hours-of-visiting-areni-1-cave/5/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/areni-1-birds-cave"
+  - "https://armenpress.am/en/article/1256358"
+unmodelled: []
+notes: |
+  A cave of three halls in the cliff over the left bank of the Arpa, by the turning to Noravank. From the road one climbs 30 to 35 m up a steep slope, by the Russian article. Digs of 2007 to 2014, led by Boris Gasparyan, Gregory Areshian and Ron Pinhasi, found layers from the Stone Age to the Middle Ages, kept very well by the cool and dry air. Most of the cave has not been dug.
+  Here was found in September 2008, by Diana Zardaryan, a leather shoe of about 3500 BC, the oldest known. It is in the History Museum of Armenia in Yerevan and not in the cave.
+  The winery of 4100 to 4000 BC, held to be the oldest known, was found in the first hall: a clay basin where the grapes were trodden, a vat 60 cm deep, and large jars. A straw skirt of 3900 BC and a human brain were found too.
+  The hours the cave gave in March 2023 were for March to October; what it keeps in winter no page of its own says.
+  It has been on the state's list of monuments since 14 August 2025 and on Armenia's tentative list for World Heritage since July 2026.

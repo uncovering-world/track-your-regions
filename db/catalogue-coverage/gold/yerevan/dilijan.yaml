@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dilijan
+ids: {wikidata: Q39569}
+statements:
+  name: Dilijan
+  alias: [Դիլիջան]
+  shape: area
+  location: {lat: 40.74083, lon: 44.86306}
+  outline: {osm: way/177131875}
+  placed_in: {value: Armenia > Tavush > Dilijan, source: "https://en.wikipedia.org/wiki/Dilijan"}
+  part_of:
+    - {value: lake-sevan-and-dilijan-day-trip, role: member, source: "https://hyurservice.com/en/group-tours-armenia/group-tour-lake-sevan-dilijan-haghartsin-goshavank"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/dilijan", note: "free, by Hyur Service's page read on 24 December 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Dilijan
+  picture: "Dilijan town lake, April 2026, no. 3.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dilijan"
+  - "https://hy.wikipedia.org/wiki/Դիլիջան"
+  - "https://ru.wikipedia.org/wiki/Дилижан"
+  - "https://hyurservice.com/en/attractions-activities-armenia/dilijan"
+  - "https://hyurservice.com/en/group-tours-armenia/group-tour-lake-sevan-dilijan-haghartsin-goshavank"
+  - "https://absolutearmenia.com/yerevan-to-dilijan/"
+unmodelled: []
+notes: |
+  A spa town in the wooded valley of the Aghstev, 1,100 to 1,510 m up, with 15,914 people in 2022.
+  Its old quarter is Sharambeyan Street, with workshops, a gallery and a small museum, and wooden balconies on its houses. The town's open-air theatre, the Rotunda, was built in 1900.
+  The French traveller Jean Chardin is the first to name Dilijan, in the 17th century. It grew as a mountain resort from the second half of the 19th.
+  An international school and a centre of the Central Bank opened here in the 2010s. A church was being built, from 2016 by the English article and from 2019 by the Russian; no page read says whether it is finished. Services are held in a building of the Old Dilijan complex, by the English article.
+  A minibus from Yerevan costs 1,000 dram (AMD), by Absolute Armenia in October 2025.
+  The national park round the town, the trail through it, Haghartsin and Goshavank have files of their own.

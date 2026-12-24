@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hayravank
+ids: {wikidata: Q1775328}
+statements:
+  name: Hayravank Monastery
+  alias: [Հայրավանք, Hayravank]
+  shape: point
+  location: {lat: 40.43273, lon: 45.10787}
+  placed_in: {value: Armenia > Gegharkunik > Hayravank, source: "https://en.wikipedia.org/wiki/Hayravank_Monastery"}
+  stood: {from: "08XX", source: "https://en.wikipedia.org/wiki/Hayravank_Monastery", note: "the church, of the end of the century"}
+  construction:
+    - {from: "08XX", until: "08XX", source: "https://en.wikipedia.org/wiki/Hayravank_Monastery", note: "the church"}
+    - {from: "09XX", until: "09XX", source: "https://en.wikipedia.org/wiki/Hayravank_Monastery", note: "the small chapel at its south-east corner"}
+    - {from: "1211", until: "1211", source: "https://hy.wikipedia.org/wiki/Հայրավանք", note: "the gavit, with the church mended, by the brothers Hovhannes and Nerses, learned monks. The English article has the 12th century"}
+    - {from: "198X", until: "198X", source: "https://hy.wikipedia.org/wiki/Հայրավանք", note: "the dome of the church put up anew"}
+  use: {value: monastery, until: "18XX", source: "https://hy.wikipedia.org/wiki/Հայրավանք", note: "it worked until the 19th century"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/hayravank-monastery", note: "every day 09:00-18:00 and free, by Hyur Service's page read on 24 December 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Hayravank_Monastery
+  picture: "Hayravank Monastery.jpg"
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Hayravank_Monastery"
+  - "https://hy.wikipedia.org/wiki/Հայրավանք"
+  - "https://ru.wikipedia.org/wiki/Монастырь_Айраванк"
+  - "https://armeniahiddengems.aua.am/monument/hayravanq/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/hayravank-monastery"
+  - "https://barevarmenia.com/faq/clothing-rules-in-armenia/"
+  - "https://www.armenianchurch.org/en/videos/the-relic-of-the-holy-cross-was-taken-from-holy-etchmiadzin-to-hayravank-for-the-pilgrimage-service/4626"
+unmodelled: []
+notes: |
+  A small monastery on a rock over the south-west shore of Lake Sevan: a church with four rounded arms, a chapel and a gavit, of basalt and grey-brown tuff. Khachkars and gravestones lie round it.
+  It is also called the Monastery of the Man-doves. By the legend its abbot Hovhan, in the campaign of Timur of 1381, turned thousands of captive Armenians into doves by the power of a relic of the Cross and set them free.
+  Outside its wall are the ruins of cells and farm buildings. In churches and monasteries of Armenia women are expected to cover their knees and their hair, by Barev Armenia. A liturgy is offered here on the fifth Sunday after the Ascension, the day of its pilgrimage, by the Mother See; no page read tells of other services.

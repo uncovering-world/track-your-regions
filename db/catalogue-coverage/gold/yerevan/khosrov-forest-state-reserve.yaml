@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khosrov-forest-state-reserve
+ids: {wikidata: Q1076666}
+statements:
+  name: Khosrov Forest State Reserve
+  alias: ["Խոսրովի անտառ պետական արգելոց", Խոսրովի անտառ, Khosrov Forest]
+  shape: area
+  location: {value: {lat: 40.04580556, lon: 44.89825}, source: "https://en.wikipedia.org/wiki/Khosrov_Forest_State_Reserve"}
+  outline: {osm: relation/7849370}
+  placed_in:
+    - {value: Armenia > Ararat, source: "https://en.wikipedia.org/wiki/Khosrov_Forest_State_Reserve"}
+    - {value: Armenia > Kotayk, source: "https://en.wikipedia.org/wiki/Havuts_Tar", note: "the end by Garni, with Havuts Tar"}
+  founded: {from: "1958-09-13", source: "https://en.wikipedia.org/wiki/Khosrov_Forest_State_Reserve", note: "as a state reserve. A forest was planted here by King Khosrov III in the 330s"}
+  access: {value: restricted, source: "https://www.armgeo.am/en/hiking-to-khosrov-forest-reserve-armgeo/", note: "with a permit, which the hiking firm ArmGeo takes out for its groups, by its page read on 24 December 2026; 10 euros for the way to Havuts Tar, 09:00-18:00, by Hyur Service, the same day. Barev Armenia's page, which has no date, gives the same hours, every day, with \"no booking needed\". On 2 June 2021 the acting minister of the environment spoke of nine routes at 2,000 dram (AMD) a person, for at most 12 groups, each led by the reserve's inspectors, by EcoLur, and of a limit on the number let in on each"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Khosrov_Forest_State_Reserve
+  picture: "Տեսարան Խոսրովի անտառ պետական արգելոցից.jpg"
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Khosrov_Forest_State_Reserve"
+  - "https://hy.wikipedia.org/wiki/Խոսրովի_անտառ_պետական_արգելոց"
+  - "https://ru.wikipedia.org/wiki/Хосровский_заповедник"
+  - "https://en.wikipedia.org/wiki/Havuts_Tar"
+  - "https://www.armgeo.am/en/hiking-to-khosrov-forest-reserve-armgeo/"
+  - "https://www.ecolur.org/en/news/dialog-with-officials/13219/"
+  - "https://www.1lurer.am/hy/2021/06/03/%C2%AB%D4%BD%D5%B8%D5%BD%D6%80%D5%B8%D5%BE%D5%AB-%D5%A1%D5%B6%D5%BF%D5%A1%D5%BC%C2%BB-%D5%BA%D5%A5%D5%BF%D5%A1%D5%AF%D5%A1%D5%B6-%D5%A1%D6%80%D5%A3%D5%A5%D5%AC%D5%B8%D6%81%D5%B8%D6%82%D5%B4-%D5%B4%D5%A5%D5%AF%D5%B6%D5%A1%D6%80%D5%AF%D5%A5%D5%AC-%D5%A7-%D5%A7%D5%AF%D5%B8%D5%BF%D5%B8%D6%82%D6%80%D5%AB%D5%A6%D5%B4%D5%AB-%D5%B6%D5%B8%D6%80-%D5%AE%D6%80%D5%A1%D5%A3%D5%AB%D6%80/488088"
+  - "https://barevarmenia.com/things_to_do/khosrov-forest-state-reserve/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/havuts-tar-monastery"
+  - "https://absolutearmenia.com/places-to-visit-ararat-province/"
+unmodelled: []
+notes: |
+  A reserve of 23,213.5 ha on the south-west slopes of the Geghama mountains, from 700 to 2,800 m, in four parts: Garni, Kaqavaberd, Khosrov and Khachadzor. Juniper and oak woods, half-desert and
+  deep valleys of the Azat and the Vedi.
+  King Khosrov III, called Kotak, had woods planted for hunting between Garni and Dvin in the 330s, and the reserve is named after him.
+  The Persian leopard, the bezoar goat and the cinereous vulture live here. The Council of Europe gave it the European Diploma for protected areas in 2013.
+  One way in is from the gorge of Garni; the reserve's Garni part has had a visitor centre since 9 September 2008. Cars are not let in on the way to Havuts Tar.
+  In it lie Havuts Tar, the 13th-century monastery of Aghjots, the fortress of Kakavaberd and the waterfalls of Vahagn and Astghik. In June 2021 a visitor chose a route and paid at an EasyPay terminal, under the Ministry of Environment, showed the ticket at the visitor centre and set out with an inspector; tour firms applied to the ministry, by the minister's words on 1lurer.am. No page of 2025 or 2026 that was read says whether this still holds.
+  The address khosrovreserve.am, which older pages name, has passed to strangers, and khosrov.am showed an empty page in December 2026.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-sevan
+ids: {wikidata: Q181932}
+statements:
+  name: Lake Sevan
+  alias: [Սևանա լիճ, Sevan, Gokcha]
+  shape: area
+  location: {lat: 40.31056, lon: 45.34917}
+  outline: {osm: relation/36956}
+  placed_in: {value: Armenia > Gegharkunik, source: "https://en.wikipedia.org/wiki/Lake_Sevan"}
+  part_of:
+    - {value: lake-sevan-and-dilijan-day-trip, role: member, source: "https://hyurservice.com/en/group-tours-armenia/group-tour-lake-sevan-dilijan-haghartsin-goshavank"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/lake-sevan", note: "free, by Hyur Service's page read on 24 December 2026; some of the beaches are private, by Absolute Armenia"}
+  season_rule: {value: "swimming from the middle of June to September; the lake is there all the year", source: "https://findarmenia.com/excursions/sevan-dilijan/"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Lake_Sevan
+  picture: "\" The Jewel of Armenia” or the “Geghama Sea” - Sevan Lake.jpg"
+kinds:
+  natural-landmarks: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lake_Sevan"
+  - "https://hy.wikipedia.org/wiki/Սևանա_լիճ"
+  - "https://ru.wikipedia.org/wiki/Севан"
+  - "https://www.ecolur.org/en/news/sevan/16663/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/lake-sevan"
+  - "https://hyurservice.com/en/group-tours-armenia/group-tour-lake-sevan-dilijan-haghartsin-goshavank"
+  - "https://findarmenia.com/excursions/sevan-dilijan/"
+  - "https://absolutearmenia.com/lake-sevan-things-to-do/"
+unmodelled: []
+notes: |
+  The largest lake of Armenia and of the Caucasus, sweet water among mountains at 1,900 m. Twenty-eight rivers run in and one, the Hrazdan, runs out.
+  Its level was 1,900.54 m on 14 December 2026, 30 cm above that of a year before, by EcoLur. Its area is 1,242 square kilometres by the English article, 1,260 by the Armenian, and the 1,400 of Hyur Service is near that of old. It is 83 m deep at most by the Armenian article.
+  From the 1930s water was let out for fields and power, and the lake fell by about 20 m: it had been at 1,916 m, 1,416 square kilometres wide and 95 m deep. An island became the peninsula on which Sevanavank stands. Tunnels from the Arpa, of 1981, and
+  from the Vorotan, of 2004, bring water back.
+  Beaches lie along the whole shore. Those by the hotels are mostly private; the state opened free ones from 2011, 11 of them by 2014, by the English article. In summer the water is about 24 degrees by Absolute Armenia. In winter few people come.
+  The lake and its shore have been a national park since 1978. The trout of the lake, ishkhan, has a file of its own, as have Sevanavank, Hayravank and Noratus.

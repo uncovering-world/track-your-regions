@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: areni-wine-festival
+ids: {wikidata: Q16272148}
+statements:
+  name: Areni Wine Festival
+  alias: [Արենի գինու փառատոն]
+  shape: none
+  placed_in: {value: Armenia > Vayots Dzor > Areni, source: "https://hy.wikipedia.org/wiki/Արենի_գինու_փառատոն"}
+  held_at: {value: areni, source: "https://armenpress.am/en/article/1261466"}
+  season: {value: "held:10/10", source: "https://hy.wikipedia.org/wiki/Արենի_գինու_փառատոն"}
+  season_rule: {value: "the first Saturday of October", source: "https://hy.wikipedia.org/wiki/Արենի_գինու_փառատոն"}
+  occurrence: {from: "2025-10-04", until: "2025-10-04", source: "https://armenpress.am/en/article/1230840", note: "the day by the notice of 29 September 2025; that it was held, with about 30,000 visitors, by its founder's words of September 2026. The next was announced for 3 October 2026, and no page written after that day was found"}
+  access: {value: open, source: "https://absolutearmenia.com/areni-wine-festival/", note: "free to enter, 11:00-20:00 in 2026; a glass for tastings was 3,500 dram (AMD) and a set 7,000, by Absolute Armenia's page of 26 August 2026"}
+  picture: "Areni Wine Festival 3.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://hy.wikipedia.org/wiki/Արենի_գինու_փառատոն"
+  - "https://ru.wikipedia.org/wiki/Винный_фестиваль_в_Арени"
+  - "https://en.wikipedia.org/wiki/Areni"
+  - "https://armenpress.am/en/article/1230840"
+  - "https://armenpress.am/en/article/1261466"
+  - "https://civilnet.am/en/news/800253/areni-wine-festival-celebrates-its-16th-year"
+  - "https://absolutearmenia.com/areni-wine-festival/"
+  - "https://armenpress.am/en/article/1267172"
+unmodelled:
+  - fact: "The Areni Wine Festival was first held in 2002, by the Armenian article; the English one on Areni has 2004 and the Russian 2009"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  One day in autumn when the makers of the valley, firms and homes alike, pour their wine in Areni. That of 2025 was to open with the treading of grapes and go on with a concert; there are dances, food and shows. In 2026 25 companies and 160 home winemakers were to take part.
+  The count of the festivals does not agree with a first one in 2002: that of 2024 was called the 16th by CivilNet, and that of 2026 the 19th by Armenpress.
+  Two months later, on 2 December 2026, UNESCO put the winemaking of the community of Areni on its Representative List, by Armenpress.

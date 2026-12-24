@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: havuts-tar
+ids: {wikidata: Q3128737}
+statements:
+  name: Havuts Tar
+  alias: [Հավուց Թառ, Հավուց Թառի վանք, Havuts Tar Monastery, Amenaprkich]
+  shape: point
+  location: {lat: 40.12306, lon: 44.76939}
+  placed_in: {value: Armenia > Kotayk, source: "https://en.wikipedia.org/wiki/Havuts_Tar", note: "across the gorge from Garni and Goght"}
+  within: {value: khosrov-forest-state-reserve, source: "https://en.wikipedia.org/wiki/Havuts_Tar"}
+  stood: {from: "1013", source: "https://hy.wikipedia.org/wiki/Հավուց_Թառի_վանք", note: "the Church of the Holy Saviour, by Grigor Magistros Pahlavuni; Mkhitar of Ayrivank has a prince Gevorg build here between 1001 and 1011"}
+  construction:
+    - {until: "1213", source: "https://hy.wikipedia.org/wiki/Հավուց_Թառի_վանք", note: "a chapel in the wood 250 m to the east, by its inscription"}
+    - {from: "12XX", until: "12XX", source: "https://hy.wikipedia.org/wiki/Հավուց_Թառի_վանք", note: "the main church of the west group, as it stands"}
+    - {from: "17XX", until: "17XX", source: "https://hy.wikipedia.org/wiki/Հավուց_Թառի_վանք", note: "the east group rebuilt from the ground in the first half of the century, with stones of the old church"}
+    - {from: "1721", until: "", source: "https://hy.wikipedia.org/wiki/Հավուց_Թառի_վանք", note: "the Church of Saint Karapet, begun by Catholicos Astvatsatur of Hamadan and never finished; the English article has 1772"}
+  not_in_worship: {source: "https://en.wikipedia.org/wiki/Havuts_Tar", note: "\"inactive, ruins\"; no page gives the year of the last service"}
+  use: {value: monastery, until: "", source: "https://en.wikipedia.org/wiki/Havuts_Tar", note: "all but left after the earthquake of 1679, partly renewed early in the 18th century"}
+  ruined: {from: "1840", source: "https://hy.wikipedia.org/wiki/Հավուց_Թառի_վանք", note: "by an earthquake; that of 1679 had harmed it badly"}
+  access: {value: restricted, source: "https://hyurservice.com/en/attractions-activities-armenia/havuts-tar-monastery", note: "with the ticket of the Khosrov reserve: every day 09:00-18:00, 10 euros, by Hyur Service's page read on 24 December 2026. Cars are not let in; it is 30 minutes on foot"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Havuts_Tar
+  picture: "Havuts Tar Monastery 38.jpg"
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Havuts_Tar"
+  - "https://hy.wikipedia.org/wiki/Հավուց_Թառի_վանք"
+  - "https://ru.wikipedia.org/wiki/Авуц_Тар"
+  - "https://hyurservice.com/en/attractions-activities-armenia/havuts-tar-monastery"
+  - "https://www.armgeo.am/en/hiking-to-khosrov-forest-reserve-armgeo/"
+unmodelled: []
+notes: |
+  The ruin of a walled monastery on a rise over the left bank of the Azat, facing Garni. By the tradition the Russian article gives, Sahak Partev and Mesrop Mashtots founded it in the 5th century. It is in two groups: on the west a church of red and dark tuff laid like a chessboard, its dome fallen; on the east,
+  within a wall, two churches side by side, cells and a vaulted guest house.
+  Which church is that of the Holy Saviour is not agreed: by the English article it is often the west one, and some sources have it be the main church on the east.
+  Birds are carved over the west door and on the walls of the main church of the east group. Khachkars stand by the path. On a pedestal before the west church stood three more, one set up by the priest Sargis in 1211; one of the three lies broken. Gravestones round it are of 1246 and 1282.
+  A school and a place where books were copied worked here from the 13th century; the oldest manuscript from it is of 1214.
+  The Armenian article lists many names, the Red Monastery among them. ArmGeo leads a walk of 8 km here from the gorge of Garni through the reserve and names September to May as the best time. Hyur Service files the monastery under Ararat province.

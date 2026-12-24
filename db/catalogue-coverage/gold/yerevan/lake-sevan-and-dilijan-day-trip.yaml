@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-sevan-and-dilijan-day-trip
+statements:
+  name: Lake Sevan and Dilijan day trip
+  shape: line
+  placed_in:
+    - {value: Armenia > Yerevan, source: "https://hyurservice.com/en/group-tours-armenia/group-tour-lake-sevan-dilijan-haghartsin-goshavank", note: "where it starts"}
+    - {value: Armenia > Gegharkunik > Sevan, source: "https://hyurservice.com/en/group-tours-armenia/group-tour-lake-sevan-dilijan-haghartsin-goshavank"}
+    - {value: Armenia > Tavush > Dilijan, source: "https://hyurservice.com/en/group-tours-armenia/group-tour-lake-sevan-dilijan-haghartsin-goshavank"}
+    - {value: Armenia > Tavush > Haghartsin, source: "https://hyurservice.com/en/group-tours-armenia/group-tour-lake-sevan-dilijan-haghartsin-goshavank"}
+    - {value: Armenia > Tavush > Gosh, source: "https://hyurservice.com/en/group-tours-armenia/group-tour-lake-sevan-dilijan-haghartsin-goshavank"}
+  access: {value: open, source: "https://hyurservice.com/en/group-tours-armenia/group-tour-lake-sevan-dilijan-haghartsin-goshavank", note: "on one's own, or with a guide: Hyur Service sells a group tour of the lake, Sevanavank, Dilijan, Goshavank and Haghartsin, 9 to 10 hours, 31 euros a person without lunch, half for a child of 3 to 8 and free under 3, by its page read on 24 December 2026"}
+  visible: something
+  picture: "\"Sevan\" National Park, Armenia 01.jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://hyurservice.com/en/group-tours-armenia/group-tour-lake-sevan-dilijan-haghartsin-goshavank"
+  - "https://findarmenia.com/excursions/sevan-dilijan/"
+  - "https://absolutearmenia.com/yerevan-to-dilijan/"
+unmodelled: []
+notes: |
+  A full day north of Yerevan: the lake and the two churches on its peninsula, then over to the wooded side of the mountains, to the old street of Dilijan and one or two of the monasteries near it.
+  Hyur Service's group leaves at 10:00 on Tuesdays and Saturdays, and in some months on Thursdays; it gives Dilijan 20 to 30 minutes. Find Armenia does the lake and Dilijan in 8 hours.
+  A minibus goes from Yerevan to Dilijan for 1,000 dram (AMD), by Absolute Armenia in October 2025.
+  The stops have files of their own, and their membership is theirs to state. The line is not drawn. No Wikidata item.

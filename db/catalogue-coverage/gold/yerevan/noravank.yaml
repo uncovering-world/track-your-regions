@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: noravank
+ids: {wikidata: Q1474586}
+statements:
+  name: Noravank
+  alias: [Նորավանք, Noravank Monastery, Amaghu Noravank]
+  shape: point
+  location: {lat: 39.68486, lon: 45.23287}
+  placed_in: {value: Armenia > Vayots Dzor > Amaghu, source: "https://en.wikipedia.org/wiki/Noravank"}
+  founded: {from: "1105", source: "https://en.wikipedia.org/wiki/Noravank", note: "by Bishop Hovhannes, who had been abbot of Vahanavank; the Russian article has 1205"}
+  stood: {from: "1227", source: "https://en.wikipedia.org/wiki/Noravank", note: "the main church; the older one beside it, in ruin, was thrown down by an earthquake"}
+  construction:
+    - {from: "1216", until: "1227", source: "https://en.wikipedia.org/wiki/Noravank", note: "the main church, for Prince Liparit Orbelian. The Armenian article has 1216 to 1223, the American University of Armenia's page 1216 to 1221"}
+    - {from: "1261", until: "1261", source: "https://hy.wikipedia.org/wiki/Նորավանք", note: "its gavit, built anew for Smbat Orbelian"}
+    - {from: "1275", until: "1275", source: "https://en.wikipedia.org/wiki/Noravank", note: "the chapel of Saint Gregory, with tombs of the Orbelian princes; for Prince Tarsayich, over the grave of his brother Smbat, by the American University of Armenia"}
+    - {from: "1321", until: "", source: "https://hy.wikipedia.org/wiki/Նորավանք", note: "the gavit rebuilt after an earthquake, with its tent-like stone roof"}
+    - {until: "1339", source: "https://en.wikipedia.org/wiki/Noravank", note: "the two-storey church of the Holy Mother of God, called Burtelashen after Prince Burtel Orbelian, who paid for it"}
+    - {from: "16XX", until: "17XX", source: "https://en.wikipedia.org/wiki/Noravank", note: "the walls"}
+    - {from: "1997", until: "1997", source: "https://en.wikipedia.org/wiki/Noravank", note: "the drum and the cone over Burtelashen, put up anew by what was left of them"}
+    - {from: "1998", until: "1998", source: "https://en.wikipedia.org/wiki/Noravank", note: "the drum and the dome of the main church, paid for by an Armenian family of Canada"}
+  maker:
+    - {value: Siranes, role: architect, source: "https://hy.wikipedia.org/wiki/Նորավանք", note: "the gavit of 1261 and the chapel of 1275"}
+    - {value: Momik, role: architect, source: "https://en.wikipedia.org/wiki/Noravank", note: "Burtelashen, his last work"}
+  use: {value: monastery, source: "https://en.wikipedia.org/wiki/Noravank"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/noravank-monastery", note: "every day 09:00-18:00 and free, by Hyur Service's page read on 24 December 2026; until 20:00 by Absolute Armenia in October 2025, which asks for covered knees and no open top, and usually a covered head of women and a bare one of men"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Noravank
+  picture: "Noravank.JPG"
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Noravank"
+  - "https://hy.wikipedia.org/wiki/Նորավանք"
+  - "https://ru.wikipedia.org/wiki/Нораванк"
+  - "https://armeniahiddengems.aua.am/monument/noravank/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/noravank-monastery"
+  - "https://absolutearmenia.com/noravank-monastery/"
+unmodelled:
+  - fact: "Momik probably rebuilt the gavit of Noravank after the earthquake of 1321"
+    class: attributed-maker
+    missing: "a maker held by attribution, apart from one a source gives as known"
+  - fact: "Momik worked at Noravank to his last work, and his tomb khachkar of 1339 stands beside it"
+    class: person-tie
+    missing: "a person's tie to the place of his work and his grave"
+notes: |
+  A monastery on a ledge of a narrow gorge with sheer brick-red cliffs. The princes of the house of Orbelian were buried here and the bishops of Syunik lived here; Stepanos Orbelian, bishop and historian, was among them.
+  Burtelashen has a tomb hall below and a church above it, reached by narrow steps that stick out of the west front.
+  The main church is Saint Stephen the Protomartyr in the Armenian article and on the American University of Armenia's page, which keep the name Surb Karapet for the older ruin beside it; the English and Russian articles call the main church Surb Karapet.
+  Two reliefs are on the west front of the gavit: over the door the Virgin seated on a rug, and over the window above it God the Father with a beard and almond-shaped eyes. In the chapel lies the gravestone of Elikum Orbelian of 1300, half lion and half man.
+  A khachkar by Momik is of 1308. By the Armenian article he lived from 1259 to 1333, and the reliefs of Burtelashen are of 1333, while the church bears the year 1339.
+  Burtelashen is given to Momik as its architect by every page read. The rebuilding of the gavit after 1321 is only "probably" his in the Armenian article, the relief of God the Father "presumably" his, and one of the two large khachkars in the tomb hall is ascribed to him.
+  When the dome of the main church fell the pages do not agree: in 1340, with a rebuilding by Siranes in 1361 (the English article), in 1240, with one in 1261 (the Russian), or in 1840 (the Armenian). The American University of Armenia also has an earthquake of 1840 harm the monastery, which was then left empty. An earthquake of 1931 harmed the dome again.
+  The new top of Burtelashen has been called a "fantasy reconstruction", by the English article. Mongols plundered the monastery in 1238. Repairs were made in 1948 and 1949, and from the early 1980s to 2001.
+  It was proposed for the World Heritage List in 1996 by the Russian article; Absolute Armenia has it on Armenia's tentative list since 2002.
+  No bus goes to the monastery: one takes a bus to Yeghegnadzor and a taxi from there, by Absolute Armenia. No page read says whether people of another faith may come to a service.

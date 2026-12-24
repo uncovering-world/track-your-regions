@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: areni-church
+ids: {wikidata: Q2507439}
+statements:
+  name: Areni Church
+  alias: [Surb Astvatsatsin of Areni, Արենիի Սուրբ Աստվածածին եկեղեցի, Holy Mother of God Church]
+  shape: point
+  location: {lat: 39.72407, lon: 45.18951}
+  placed_in: {value: Armenia > Vayots Dzor > Areni, source: "https://en.wikipedia.org/wiki/Areni_Church"}
+  stood: {from: "1321", source: "https://hy.wikipedia.org/wiki/Սուրբ_Աստվածածին_եկեղեցի_(Արենի)", note: "by the inscription over the west door"}
+  construction:
+    - {until: "1321", source: "https://en.wikipedia.org/wiki/Areni_Church"}
+    - {from: "1998", until: "1998", source: "https://hy.wikipedia.org/wiki/Սուրբ_Աստվածածին_եկեղեցի_(Արենի)", note: "the dome, which an earthquake had thrown down in 1840, put up again at the cost of Artashes Tyuzmechyan of Istanbul"}
+  maker: {value: Momik, role: architect, source: "https://en.wikipedia.org/wiki/Areni_Church", note: "named in the inscription; the reliefs are his too"}
+  not_in_worship: {source: "https://hy.wikipedia.org/wiki/Սուրբ_Աստվածածին_եկեղեցի_(Արենի)", note: "\"not working\" and \"desolate\" in the table of the Armenian article; no page gives the year of the last service"}
+  dedicated_to: {value: Q345, source: "https://en.wikipedia.org/wiki/Areni_Church"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Areni_Church
+  picture: "Areni S. Astvatsatsin Church.JPG"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Areni_Church"
+  - "https://hy.wikipedia.org/wiki/Սուրբ_Աստվածածին_եկեղեցի_(Արենի)"
+  - "https://ru.wikipedia.org/wiki/Церковь_Святой_Богородицы_(Арени)"
+unmodelled: []
+notes: |
+  A domed church of the 14th century on a rise above the village and the left bank of the river Arpa, built for Archbishop Hovhannes Orbelian; the Russian article names Prince Tarsayich Orbelian.
+  Over the west door is a relief of the Virgin with the Child among vines, held to be one of Momik's masterpieces. Inside, under the dome, are the signs of the four evangelists: angel, winged bull, eagle and winged lion.
+  The walls and the roof were repaired in 1967 to 1972. Carved gravestones and khachkars stand round it, some as old as the church and some older.
+  When the dome fell in 1840 a part of the carvings was lost with it. By the church are the ruins of the palace of Prince Tarsayich Orbelian.
+  No page read gives hours or a price. Whether it is unlocked in December 2026 is not known; the yard and the outer reliefs are seen from outside.

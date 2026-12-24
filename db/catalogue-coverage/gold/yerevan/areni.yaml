@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: areni
+ids: {wikidata: Q207291}
+statements:
+  name: Areni
+  alias: [Արենի, Arpa]
+  shape: area
+  location: {lat: 39.72083, lon: 45.18389}
+  outline: {osm: way/455660532}
+  placed_in: {value: Armenia > Vayots Dzor > Areni, source: "https://en.wikipedia.org/wiki/Areni"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/hin-areni-wine-factory", note: "the village is open; the Hin Areni winery shows visitors round for 4 euros, by Hyur Service's page read on 24 December 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Areni
+  picture: "Areni village.jpg"
+kinds:
+  towns-and-villages: {}
+  wineries-and-vineyards: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Areni"
+  - "https://hy.wikipedia.org/wiki/Արենի"
+  - "https://ru.wikipedia.org/wiki/Арени"
+  - "https://hyurservice.com/en/attractions-activities-armenia/hin-areni-wine-factory"
+  - "https://en.wikivoyage.org/wiki/Areni"
+  - "https://armenpress.am/en/article/1267172"
+  - "https://armenpress.am/en/article/1257605"
+  - "https://absolutearmenia.com/?p=8103"
+unmodelled: []
+notes: |
+  A village on both banks of the lower Arpa, 110 km from Yerevan, known first of all for its wine. It was called Arpa until 1946. The grape Areni Noir has its name. By the English article most of the wine is made at Getap, near by.
+  Two wine factories work in the village; the small Momik winery has a file of its own.
+  UNESCO put the tradition of winemaking in the community of Areni on its Representative List on 2 December 2026, by Armenpress. In August 2026 a museum of wine was planned.
+  In the 13th century Prince Tarsayich Orbelian moved the seat of Syunik here; the ruin of his palace is by the church on the hill, and a kilometre north-east of the church are the remains of a bridge of three arches, put up by Bishop Sarkis between 1265 and 1287.
+  The old village lay round the church, half a kilometre north of the present one. The church, the cave and the October festival have files of their own.

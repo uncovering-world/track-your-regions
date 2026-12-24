@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khachkars
+ids: {wikidata: Q654476}
+statements:
+  name: Khachkars
+  alias: [Խաչքար, khachkar, Armenian cross-stones]
+  shape: none
+  placed_in: {value: Armenia, source: "https://en.wikipedia.org/wiki/Khachkar"}
+  held_at:
+    - {value: noratus-cemetery, source: "https://en.wikipedia.org/wiki/Khachkar", note: "the largest field of them that is left"}
+    - {value: geghard-monastery, source: "https://en.wikipedia.org/wiki/Khachkar", note: "one of 1213"}
+    - {value: goshavank, source: "https://en.wikipedia.org/wiki/Khachkar", note: "one of 1291 by Poghos"}
+    - {value: history-museum-of-armenia, source: "https://absolutearmenia.com/armenian-khachkar/", note: "the oldest with a year, of 879, from Garni"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Khachkar
+  picture: "Stone carver Khachkar.jpg"
+kinds:
+  intangible-heritage:
+    listed: {from: "2010", source: "https://en.wikipedia.org/wiki/Khachkar", note: "UNESCO's Representative List, for the symbolism and the craft of khachkars"}
+sources:
+  - "https://en.wikipedia.org/wiki/Khachkar"
+  - "https://hy.wikipedia.org/wiki/Խաչքար"
+  - "https://ru.wikipedia.org/wiki/Хачкар"
+  - "https://absolutearmenia.com/armenian-khachkar/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/khachkar-carving-masterclass-noratus"
+unmodelled:
+  - fact: "The first true khachkars were cut in the 9th century; the oldest with a year is of 879"
+    class: first-date
+    missing: "when a custom, a drink or a craft was first recorded"
+  - fact: "Khachkars are cut and set up all over Armenia, and Yerevan's travellers meet them in many places"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect, and where in the city it is met"
+notes: |
+  Upright stones carved with a cross, most often over a sun or a rosette and in a net of leaves and knots. They were set up for the soul of a living or a dead person, for a victory or for a church built.
+  About 40,000 are left. The art was at its height from the 12th to the 14th century and rose again in the 16th and 17th. Three are held to be the finest: one of 1213 at Geghard, that of 1273 at Haghpat by Vahram, and that of 1291 at Goshavank.
+  Masters cut them today too, in some parts of Yerevan among other places, and a visitor can try it at Noratus: 26 euros for 1 to 6 people, by booking, by Hyur Service, read on 24 December 2026.
+  The greatest field of all, at Julfa in Nakhchivan, with thousands of stones, was levelled by Azerbaijan between 1998 and 2006, by the Armenian article; Azerbaijan denies it.

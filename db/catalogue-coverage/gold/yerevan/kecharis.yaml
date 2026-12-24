@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kecharis
+ids: {wikidata: Q533496}
+statements:
+  name: Kecharis Monastery
+  alias: [Կեչառիս, Կեչառիսի վանական համալիր, Kecharis]
+  shape: point
+  location: {lat: 40.53393, lon: 44.71626}
+  placed_in: {value: Armenia > Kotayk > Tsaghkadzor, source: "https://en.wikipedia.org/wiki/Kecharis_Monastery"}
+  within: {value: tsaghkadzor, source: "https://en.wikipedia.org/wiki/Kecharis_Monastery"}
+  stood: {from: "1033", source: "https://hy.wikipedia.org/wiki/Կեչառիսի_վանական_համալիր", note: "the Church of Saint Gregory the Illuminator, by the inscription over its south door. Other pages have 1003, 1013 and 1044"}
+  construction:
+    - {until: "1033", source: "https://hy.wikipedia.org/wiki/Կեչառիսի_վանական_համալիր", note: "Saint Gregory, for Prince Grigor Magistros Pahlavuni. The American University of Armenia's page has it built in 1003 for the great prince Grigor Apirat"}
+    - {from: "10XX", until: "10XX", source: "https://en.wikipedia.org/wiki/Kecharis_Monastery", note: "the small Church of the Holy Sign, Surb Nshan, perhaps that of 1051; mended in 1223"}
+    - {from: "11XX", until: "11XX", source: "https://en.wikipedia.org/wiki/Kecharis_Monastery", note: "the gavit before Saint Gregory, of the second half of the century"}
+    - {from: "1203", until: "1214", source: "https://hy.wikipedia.org/wiki/Կեչառիսի_վանական_համալիր", note: "the Katoghike, for Prince Vasak Khaghbakyan"}
+    - {until: "1220", source: "https://hy.wikipedia.org/wiki/Կեչառիսի_վանական_համալիր", note: "the Church of the Resurrection, Surb Harutyun, 120 m to the west"}
+    - {from: "1998", until: "2000", source: "https://en.wikipedia.org/wiki/Kecharis_Monastery", note: "the fallen domes put up again; until 2001 by the Armenian article"}
+  maker: {value: Vetsik, role: architect, source: "https://hy.wikipedia.org/wiki/Կեչառիսի_վանական_համալիր", note: "the Katoghike, by its inscription"}
+  use: {value: monastery, source: "https://en.wikipedia.org/wiki/Kecharis_Monastery", note: "today the seat of the Kotayk diocese of the Armenian Church, by the Armenian article"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/kecharis-monastery", note: "every day 09:00-18:30 and free, by Hyur Service's page read on 24 December 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Kecharis_Monastery
+  picture: "Kecharis Monastery 24.03.2018.jpg"
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Kecharis_Monastery"
+  - "https://hy.wikipedia.org/wiki/Կեչառիսի_վանական_համալիր"
+  - "https://ru.wikipedia.org/wiki/Кечарис"
+  - "https://armeniahiddengems.aua.am/monument/kecharis-monastery-complex/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/kecharis-monastery"
+  - "https://barevarmenia.com/faq/clothing-rules-in-armenia/"
+unmodelled:
+  - fact: "Prince Prosh was buried at Kecharis in 1284, and Prince Grigor Apiratyan, who fell against the Seljuks, in 1099"
+    class: person-tie
+    missing: "a person's tie to the place of his grave"
+notes: |
+  A monastery in the ski town of Tsaghkadzor: three churches in a row with a gavit and the remains of two tomb chapels, in one of which its founder Grigor Magistros lies, and a fourth church apart, on the edge of the wood. It had a school in the 12th and 13th centuries.
+  The dome of Saint Gregory fell in an earthquake of 1828 by the Armenian and the Russian articles; the English one gives 1927. Many gravestones and khachkars stand about.
+  Mongols harmed it, and it was mended by 1248. The works of 1998 to 2000 were paid for by Vladimir Harutyunyan of Vienna, and it was hallowed again on 9 July 2000.
+  In churches and monasteries of Armenia women are expected to cover their knees and their hair, by Barev Armenia. No page read says whether people of another faith may come to a service.

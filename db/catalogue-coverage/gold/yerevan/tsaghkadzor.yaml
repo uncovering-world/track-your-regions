@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tsaghkadzor
+ids: {wikidata: Q140342}
+statements:
+  name: Tsaghkadzor
+  alias: [Ծաղկաձոր, Darachichak]
+  shape: area
+  location: {lat: 40.53333, lon: 44.72056}
+  outline: {osm: relation/7843731}
+  placed_in: {value: Armenia > Kotayk > Tsaghkadzor, source: "https://en.wikipedia.org/wiki/Tsaghkadzor"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/tsaghkadzor", note: "the town is free to enter. The ropeway runs every day 09:30-17:00, 8 euros, by Hyur Service's page read on 24 December 2026; its own page has 3,000 dram (AMD) for one ride and 11,000 for a day, and 09:30-17:30 since 1 December"}
+  season_rule: {value: "the ropeway opens the ski season on 12 December, by a notice with no year; it lasts from the middle of November to the middle of April by Hyur Service", source: "https://ropeway.am/index-en.html"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Tsaghkadzor
+  picture: "Ծաղկաձոր.JPG"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tsaghkadzor"
+  - "https://hy.wikipedia.org/wiki/Ծաղկաձոր"
+  - "https://ru.wikipedia.org/wiki/Цахкадзор"
+  - "https://ropeway.am/index-en.html"
+  - "https://ropeway.am/product-catalog.html"
+  - "https://hyurservice.com/en/attractions-activities-armenia/tsaghkadzor"
+  - "https://hyurservice.com/en/attractions-activities-armenia/tsaghkadzor-ropeway"
+  - "https://absolutearmenia.com/skiing-in-armenia/"
+unmodelled:
+  - fact: "The physiologist Leon Orbeli was born at Tsaghkadzor in 1882, and he and his brothers Ruben and Joseph have a house museum there"
+    class: person-tie
+    missing: "a person's tie to the place of his birth"
+notes: |
+  A small town and ski resort 58 km north-east of Yerevan, 1,841 m up on the slope of Mount Teghenis, with 1,010 people in 2022. The name means valley of flowers; until 1947 it was called Darachichak.
+  A chair lift of several stations, first built in 1967, goes from 1,966 to 2,819 m in 32 minutes; from the top Mount Ararat is seen on a clear day.
+  Absolute Armenia counts 30 km of pistes and gives about 13,000 dram (AMD) for a day in September 2026. The ropeway lends skis for 5,000 dram and snowboards for 7,000, and has a day for a child under 10 at 8,000; its pages have no year printed.
+  The Soviet Union built a sports centre here in 1967 to train for the Olympic Games of Mexico, which lies as high. The place has been a town since 1984.
+  The monastery of Kecharis in the town has a file of its own.
