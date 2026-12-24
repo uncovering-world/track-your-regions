@@ -8,7 +8,6 @@ statements:
   held_at: {value: victoria-and-alfred-waterfront, source: "https://www.yacoobyachts.co.za/jolly-roger-pirate-boat", note: "from Quay 5"}
   season_rule: {value: "Every day from 10:00 to the sunset cruise, which leaves at 19:00 in high summer and at 17:00 on the shortest winter days, if the weather lets it", source: "https://www.yacoobyachts.co.za/jolly-roger-pirate-boat"}
   access: {value: open, source: "https://www.yacoobyachts.co.za/jolly-roger-pirate-boat", note: "by ticket, sold on the quay; children under 12 pay too. The page gives no price; an undated one, https://www.capetownmagazine.com/jolly-roger, has the sunset cruise from R380"}
-  visible: something
   website: "https://www.yacoobyachts.co.za/jolly-roger-pirate-boat"
   picture: "Jolly Roger Pirate Boat 3.jpg"
 kinds:

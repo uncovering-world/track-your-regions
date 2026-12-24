@@ -7,7 +7,6 @@ statements:
   is_class: true
   placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://skydivecapetown.co.za/directions/"}
   access: {value: open, source: "https://skydivecapetown.co.za/prices", note: "by booking, every day if the weather allows; R3,950 from 10,000 feet and R5,000 from 12,000 (page of December 2026). Up to 100 kg for men and 90 kg for women"}
-  visible: something
   website: "https://skydivecapetown.co.za/"
   picture: {rule: "a tandem jump over the coast north of Cape Town, with Table Mountain far off", note: "no picture of it was found on Commons in December 2026"}
 kinds:

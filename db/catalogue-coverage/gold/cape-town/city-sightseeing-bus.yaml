@@ -21,7 +21,6 @@ statements:
     - {value: mariners-wharf, source: "https://citysightseeing.co.za/en/cape-town/cape-town-mini-peninsula-tour", note: "stop 24, by the harbour of Hout Bay"}
     - {value: groot-constantia, source: "https://citysightseeing.co.za/en/cape-town/constantia-wine-valley-bus", note: "stop 26"}
   access: {value: open, source: "https://citysightseeing.co.za/en/cape-town/", note: "by ticket; one day on all routes R375 online and R225 for a child (page of December 2026)"}
-  visible: something
   website: "https://citysightseeing.co.za/en/cape-town/"
   picture: {value: "City Sightseeing bus in Sea Point June 2026.jpg", note: "on Queens Road in Sea Point"}
 kinds:

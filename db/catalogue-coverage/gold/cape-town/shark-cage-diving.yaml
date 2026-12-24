@@ -9,7 +9,6 @@ statements:
     - {value: South Africa > Western Cape > Cape Town, source: "https://www.dailymaverick.co.za/article/2026-09-23-great-white-shark-spotted-in-false-bay-after-eight-year-absence/"}
   held_at: {value: false-bay, source: "https://www.dailymaverick.co.za/article/2026-09-23-great-white-shark-spotted-in-false-bay-after-eight-year-absence/", note: "by boat from Simon's Town to the waters round Seal Island"}
   access: {value: open, source: "https://sharkwatchsa.com/", note: "by booking; the company lends the wetsuit and gear, and one can also watch from the deck"}
-  visible: something
   website: "https://sharkwatchsa.com/"
   wikipedia_url: "https://en.wikipedia.org/wiki/Shark_cage_diving"
   picture: "White shark cage diving, Gansbaai.jpg"

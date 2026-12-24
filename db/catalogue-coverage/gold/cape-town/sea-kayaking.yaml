@@ -11,7 +11,6 @@ statements:
     - {value: boulders-beach, source: "https://kayakcapetown.co.za/", note: "the turning point, to see the penguins from the water"}
   season_rule: {value: "Every day unless it is too windy; from Simon's Town at 08:30 from September to April and at 09:00 from May to August, at weekends a second time", source: "https://kayakcapetown.co.za/"}
   access: {value: open, source: "https://kayakcapetown.co.za/", note: "by booking, two hours with a guide; children over 8"}
-  visible: something
   website: "https://kayakcapetown.co.za/"
   picture: {rule: "people in sea kayaks off Simon's Town or Sea Point", note: "no picture of it was found on Commons in December 2026"}
 kinds:

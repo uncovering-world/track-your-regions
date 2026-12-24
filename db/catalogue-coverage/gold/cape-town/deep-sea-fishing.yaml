@@ -12,7 +12,6 @@ statements:
     - {value: simons-town, source: "https://outrageousfishing.co.za/"}
   season_rule: {value: "Tuna from the middle of October to June, best at the beginning and the end; yellowtail best in winter by one line of the page, though another has only snoek then, from May to September", source: "https://www.hookedonafrica.co.za/fishing-options/"}
   access: {value: open, source: "https://www.hookedonafrica.co.za/fishing-options/", note: "by hiring a boat with its crew, when the weather allows (page of December 2026)"}
-  visible: something
   website: "https://www.hookedonafrica.co.za/"
   picture: {rule: "anglers on a charter boat off the Cape Peninsula", note: "no picture of it was found on Commons in December 2026"}
 kinds:

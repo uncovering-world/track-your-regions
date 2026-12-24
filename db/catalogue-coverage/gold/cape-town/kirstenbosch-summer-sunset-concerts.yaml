@@ -11,7 +11,6 @@ statements:
   season_rule: {value: "Every Sunday evening from late November to the end of March or early April, and on New Year's Eve", source: "https://en.wikivoyage.org/wiki/Cape_Town"}
   occurrence: {from: "2026-11-22", until: "2027-03-28", source: "https://www.sanbi.org/event/kirstenbosch-summer-sunset-concerts-2026/"}
   access: {value: open, source: "https://www.sanbi.org/event/kirstenbosch-summer-sunset-concerts-2026/", note: "by ticket; gates at 16:00 and music from 17:15 or 17:30 to 19:00, on 31 December gates at 19:00 and music from 20:30 until after midnight"}
-  visible: something
   website: "https://www.sanbi.org/event/kirstenbosch-summer-sunset-concerts-2026/"
   picture: "Kirstenbosch Gardens Concert Stage-33.jpg"
 kinds:

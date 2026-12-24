@@ -8,7 +8,6 @@ statements:
   held_at: {value: wenchi-crater-lake, source: "https://gowithguide.com/ethiopia/tour/addis-ababa-wonchi-crater-lake-excursion-hiking-horseback-riding-island-monastery-23938", note: "from the rim down to the shore and over to the island"}
   season_rule: {value: "Best from October to March; the rains of June to September can make the road and the paths hard to use", source: "https://www.routard.com/fr/guide/afrique/ethiopie/oromia/wonchi"}
   access: {value: open, source: "https://www.routard.com/fr/guide/afrique/ethiopie/oromia/wonchi", note: "with a guide of the community's association, found at its office on the rim, which also hires out the horses and boats; paid in birr, and no page read gives the prices there. A guide from Addis Ababa took a group of up to four for 150 dollars in 2026, with the car, the entrance, the horses and the boat. The guidebook warns that Oromia is unsafe in early 2026. The British government's advice of 23 December 2026 does not name South West Shewa, but it is against all but essential travel on the A4, the way in by Ambo"}
-  visible: something
   picture: {value: "Wonchi Lake of Ethiopia.jpg", note: "the lake from the rim, with the path in"}
 kinds:
   outdoor-activities: {}

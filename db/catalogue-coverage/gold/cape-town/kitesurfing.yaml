@@ -12,7 +12,6 @@ statements:
     - {value: muizenberg-beach, source: "https://en.wikivoyage.org/wiki/Muizenberg", note: "at Sunrise Beach, the east end"}
   season_rule: {value: "All year when it blows; the best wind comes between October and March", source: "https://www.southafrica.net/gl/en/travel/article/kitesurfing-in-south-africa"}
   access: {value: open, source: "https://www.capetownmagazine.com/kitesurf-lessons", note: "schools beside Kite Beach teach beginners and lend the gear; a group lesson of two hours costs around R500 and a private one R1000, by an undated page, https://www.southafrica.net/gl/en/travel/article/kitesurfing-in-south-africa"}
-  visible: something
   website: "https://www.southafrica.net/gl/en/travel/article/kitesurfing-in-south-africa"
   picture: {value: "Kitesurfing in Capetown.jpg", note: "off Bloubergstrand, with Lion's Head behind"}
 kinds:
