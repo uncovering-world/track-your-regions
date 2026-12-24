@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: haejang-guk
+ids: {wikidata: Q705375}
+statements:
+  name: Haejangguk
+  alias: [Haejang-guk, Hangover soup, 해장국]
+  shape: none
+  placed_in:
+    - {value: South Korea > Seoul, source: "https://en.wikipedia.org/wiki/Haejang-guk", note: "in a way of its own, a soup of soybean paste, for which Cheongjin-dong is famous"}
+    - {value: South Korea, source: "https://en.wikipedia.org/wiki/Haejang-guk", note: "each region has a way of its own"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Haejang-guk"
+  picture: {value: "Korean soup-Seonjiguk-01.jpg", note: "the kind with ox blood"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Haejang-guk"
+  - "https://ko.wikipedia.org/wiki/해장국"
+unmodelled:
+  - fact: "A soup against drunkenness, seongjutang, stands in a language primer of the late Goryeo years; the Korean article lets the soup of today begin after the port of Incheon was opened in 1883"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Many restaurants of Seoul serve haejangguk, an old one, Cheongjinok, among them"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, none of which has a file that a page ties to it"
+notes: |
+  "Soup to chase a hangover", eaten on the morning after. The Seoul one is of ox bones simmered for hours, with soybean paste, cabbage, radish, bean sprouts, green onion and clots of ox blood.
+  Elsewhere it is made of bean sprouts, as in Jeonju, of dried pollock, or of pork backbone with chilli.
+  A collection of poems, Haedong jukji, tells of a dear forerunner, the "dawn bell soup": it was cooked for a day inside the fortress of Namhansanseong, wrapped in cotton in its crock and sent to Seoul by night, so that it stood warm at the houses of high officials when the bell rang at dawn.
+  Cheongjinok is one of the oldest restaurants of Seoul still open, and this soup is its trade.

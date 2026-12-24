@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pc-bang
+ids: {wikidata: Q497378}
+statements:
+  name: PC bang
+  alias: [Korean gaming café, PC room, PC방, 피시방]
+  shape: none
+  is_class: true
+  placed_in: {value: South Korea, source: "https://en.wikipedia.org/wiki/PC_bang"}
+  held_at:
+    - {value: hongdae, source: "https://ko.wikipedia.org/wiki/PC방", note: "T1, named among the newest in 2025"}
+  access: {value: open, source: "https://www.koreatimes.co.kr/video/howdykorea/20260813/video-inside-a-seoul-pc-bang-where-the-coffee-is-cheap-and-the-rigs-are-not", note: "less than 2 dollars an hour at Red Force in Jongno (August 2026). A foreigner buys a guest ticket, as joining asks for a Korean identity number; minors must leave at 22:00 (https://ko.wikipedia.org/wiki/PC방)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/PC_bang"
+  picture: {value: "Korean.culture-PC.bang-01.jpg", note: "in Seoul in May 2006"}
+kinds:
+  local-customs: {}
+sources:
+  - "https://en.wikipedia.org/wiki/PC_bang"
+  - "https://ko.wikipedia.org/wiki/PC방"
+  - "https://www.koreatimes.co.kr/video/howdykorea/20260813/video-inside-a-seoul-pc-bang-where-the-coffee-is-cheap-and-the-rigs-are-not"
+unmodelled:
+  - fact: "A café with two computers on a telephone line was open beside Hongik University from March 1988 to 1991; BNC in Seocho-dong, of April 1994, is called the first internet café of the world by the Korean article, which sees the first PC bang of today's kind in the one opened before the same university in March 1995"
+    class: first-date
+    missing: "the first record of a custom; construction is a building's period, and a custom has no field for when it began"
+  - fact: "The PC bang is a custom of all South Korea, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "PC bangs are found all over Seoul; Red Force in Jongno has no file"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  A hall of strong computers rented by the hour, mostly for playing with friends side by side. Most are open round the clock.
+  The food is half of it: noodles, rice dishes and drinks are ordered at the screen and brought to the seat. Red Force has some 100 things on its list.
+  They spread at the end of the 1990s, with the fast lines laid after the crisis of 1997 and with one game, StarCraft. At the peak there were some 20,000 in the country, by the Korea Times.
+  In most 1,000 won buys 40 to 80 minutes, by the Korean article, which gives the price no date. Houses differ widely: new ones have the best machines, others are run down.
+  A class object: a tick on it is "I played in one".

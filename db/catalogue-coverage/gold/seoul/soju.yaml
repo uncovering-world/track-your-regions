@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: soju
+ids: {wikidata: Q696105}
+statements:
+  name: Soju
+  alias: [소주]
+  shape: none
+  placed_in:
+    - {value: South Korea, source: "https://en.wikipedia.org/wiki/Soju", note: "Andong is its old home"}
+    - {value: North Korea, source: "https://en.wikipedia.org/wiki/Soju", note: "round Kaesong it is still called arak-ju"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Soju"
+  picture: "Soju.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Soju"
+  - "https://ko.wikipedia.org/wiki/한국의_소주"
+unmodelled:
+  - fact: "Soju has been distilled in Korea since the 13th century; the Goryeosa, telling of the reign of King Gongmin, has the first Korean record"
+    class: first-date
+    missing: "a drink's first recorded date; construction is a building's period, and a drink has no field for when it was first made or named"
+  - fact: "Soju is drunk all over South Korea, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Soju is poured in restaurants and bars all over Seoul"
+    class: one-of-many-places
+    missing: "a drink served at an open set of places, none of which has a file that a page ties to it"
+notes: |
+  A clear spirit, drunk neat, from about 12.5 to 53 per cent of alcohol; most of it is now under 20.
+  There are two kinds. The old one is distilled from fermented rice. The common one is alcohol from cheaper starch, cassava among them, thinned with water; it took over when the state forbade brewing with rice in 1965. The ban was lifted in 1999.
+  The Mongols brought the craft in the 13th century, and it grew where their troops lay, at Kaesong, at Andong and on Jeju. For long it was a dear drink for the rich.
+  The Korean article has it as the best-selling spirit of the world for twenty years running.

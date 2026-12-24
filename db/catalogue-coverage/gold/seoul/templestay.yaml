@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: templestay
+ids: {wikidata: Q12621139}
+statements:
+  name: Templestay
+  alias: [Temple stay, 템플스테이]
+  shape: none
+  is_class: true
+  placed_in: {value: South Korea, source: "https://en.wikipedia.org/wiki/Templestay"}
+  held_at:
+    - {value: jogyesa, source: "https://www.templestay.com/en/MI000000000000000063/board/BO00000071/list.do"}
+    - {value: bongeunsa, source: "https://www.templestay.com/en/MI000000000000000063/board/BO00000071/list.do"}
+    - {value: gilsangsa, source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=81446", note: "at weekends"}
+  access: {value: open, source: "https://www.koreatimes.co.kr/lifestyle/travel-food/20250811/discounted-temple-stay-program-for-foreigners-returns", note: "by booking at templestay.com; a night from 50,000 won, at times less for foreigners (August 2025)"}
+  website: "https://www.templestay.com"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Templestay"
+  picture: {value: "Templestay House at Bongeunsa.jpg", note: "taken on 8 November 2019"}
+kinds:
+  traditional-stays: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Templestay"
+  - "https://www.templestay.com/en/MI000000000000000063/board/BO00000071/list.do"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=81446"
+  - "https://www.koreatimes.co.kr/lifestyle/travel-food/20250811/discounted-temple-stay-program-for-foreigners-returns"
+  - "https://www.templestay.com/en/MI000000000000000020/html/view.do"
+  - "https://english.visitseoul.net/attractions/Templestay-Information-Center/ENP019558"
+  - "https://english.visitseoul.net/editorspicks/SeoulTemplestay/ENN3bp780"
+unmodelled:
+  - fact: "The temples first took in guests in this way for the football World Cup of May and June 2002"
+    class: first-date
+    missing: "the first record of a custom; construction is a building's period, and a custom has no field for when it began"
+  - fact: "The templestay is offered in temples all over South Korea, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Geumsunsa, Hwagyesa, Jinkwansa, Myogaksa and the International Seon Center offer it in Seoul too, and have no files"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  A stay in a Buddhist temple among its monks. The usual one is of a night at the weekend: the chanting before dawn, 108 bows, a meal from monks' bowls of which nothing is left, meditation and tea. One can also stay only to rest, or come for two or three hours in the day; the International Seon Center, near Omokgyo station, has a half day of meditation (page of August 2026).
+  A centre at 56 Ujeongguk-ro, by Anguk station, tells of the temples, and has short classes in lantern making, prayer beads and the like; admission is free, 9:00-19:00, at weekends to 18:00, shut on 1 January and at Seollal and Chuseok (page of October 2026).
+  The Jogye Order began it. Some 78,000 foreigners took part in 2024.
+  A class object: a tick on it is "I stayed at one".

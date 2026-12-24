@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: naengmyeon
+ids: {wikidata: Q715084}
+statements:
+  name: Naengmyeon
+  alias: [Raengmyon, Cold noodles, 냉면]
+  shape: none
+  placed_in:
+    - {value: North Korea, source: "https://en.wikipedia.org/wiki/Naengmyeon", note: "where it comes from, from Pyongyang and Hamhung above all"}
+    - {value: South Korea, source: "https://en.wikipedia.org/wiki/Naengmyeon", note: "all over the country since the Korean War"}
+  held_at:
+    - {value: myeongdong, source: "https://english.visitseoul.net/shopping/Myeong-dong/ENP000067", note: "the Hamhung kind, at Myeongdong Hamheung Myeonok (page of November 2026)"}
+    - {value: namdaemun-market, source: "https://english.visitseoul.net/shopping/NamdaemunKalguksuAlley/ENP041950", note: "the Pyongyang kind, at Buwonmyeonok, which has been there for around 50 years (page of May 2026)"}
+  season_rule: {value: "in summer above all; once a dish of the winter", source: "https://en.wikipedia.org/wiki/Naengmyeon"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Naengmyeon"
+  picture: "Naengmyeon (cold noodles).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Naengmyeon"
+  - "https://english.visitseoul.net/shopping/Myeong-dong/ENP000067"
+  - "https://english.visitseoul.net/shopping/NamdaemunKalguksuAlley/ENP041950"
+  - "https://ko.wikipedia.org/wiki/냉면"
+  - "https://ko.wikipedia.org/wiki/평양냉면"
+  - "https://ko.wikipedia.org/wiki/함흥냉면"
+  - "https://english.visitseoul.net/editorspicks/korean-summer-food/ENN041339"
+  - "https://english.visitseoul.net/editorspicks/Heartwarming-Food-of-Peace-North-Korean-Food-in-Seoul-Special/ENN027117"
+unmodelled:
+  - fact: "The word naengmyeon stands in a book of 1643, and Dongguksesigi of 1849 has the dish as a food of the eleventh lunar month"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Naengmyeon is of the north and is eaten all over Korea, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Restaurants all over Seoul serve naengmyeon"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Long thin noodles eaten cold, with slices of pear, radish and cucumber, and boiled beef or a boiled egg or both.
+  The Pyongyang kind is of buckwheat in an iced, mild broth of meat or of radish kimchi; one adds mustard and vinegar. The Hamhung kind is of starch, thin and tough, mixed with a hot chilli sauce and often with raw fish.
+  It was a dish of the winter and is now one of the summer. A long noodle stood for a long life, so it used not to be cut; today the staff come with scissors.
+  People who fled from the north in the Korean War keep old houses in Seoul. Their Pyongyang noodles are mostly four parts of buckwheat to one of starch, softer and paler than those served in Pyongyang now.
+  A Korean legend gives the dish to Dalse, a son-in-law at an inn of Pyongyang in the Goryeo years. King Gojong is said to have had his brought from a noodle house outside the gate of Deoksugung.
+  Pyongyang naengmyeon has been on UNESCO's list of intangible heritage since 30 November 2022. After the summit of the two Koreas in April 2018, where it was on the table, people queued for it in Seoul.

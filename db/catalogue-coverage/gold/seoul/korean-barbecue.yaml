@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: korean-barbecue
+ids: {wikidata: Q3308306}
+statements:
+  name: Korean barbecue
+  alias: [Gogi-gui, Korean BBQ, 고기구이]
+  shape: none
+  placed_in: {value: South Korea, source: "https://en.wikipedia.org/wiki/Korean_barbecue"}
+  held_at:
+    - {value: myeongdong, source: "https://english.visitseoul.net/shopping/Myeong-dong/ENP000067", note: "in a charcoal grill restaurant, which serves aged pork belly and pork neck (page of November 2026)"}
+    - {value: seochon, source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=222532", note: "pork ribs and pork belly, on Sejong Village Food Street (page of April 2025)"}
+    - {value: seongsu-dong, source: "https://english.visitseoul.net/editorspicks/seoul-food-market/ENN041924", note: "ribs over charcoal, in the galbi alley (page of August 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Korean_barbecue"
+  picture: {value: "Korean BBQ Seoul.jpg", note: "taken in December 2022"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Korean_barbecue"
+  - "https://english.visitseoul.net/shopping/Myeong-dong/ENP000067"
+  - "https://ko.wikipedia.org/wiki/고기구이"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=222532"
+  - "https://english.visitseoul.net/editorspicks/seoul-food-market/ENN041924"
+unmodelled:
+  - fact: "Maekjeok, a roast meat of the Goguryeo era (37 BC to 668), is by the English article the oldest record related to Korean barbecue"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Korean barbecue is eaten all over South Korea, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Restaurants all over Seoul grill meat at the table"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Beef, pork or chicken grilled over gas or charcoal, mostly on a grill built into the table. The staff do the cooking or the guests do it themselves.
+  Some of the meat is marinated: bulgogi, thin slices of beef, and galbi, short ribs, which have files of their own here. Some is not: pork belly, samgyeopsal, and chadolbagi, brisket cut so thin that it is done as soon as it touches the pan.
+  With it come rice, kimchi, a salad of green onions, lettuce, cucumbers and peppers. The meat is wrapped in a leaf of lettuce with green onion and ssamjang, a paste of fermented soybean and chilli.
+  Under the Joseon dynasty a roasted beef called neobiani was a favourite of the royal family of Joseon.
+  It came to Japan in the colonial years of 1910 to 1945 and lives on there as yakiniku.

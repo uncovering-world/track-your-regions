@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hi-seoul-festival
+ids: {wikidata: Q626732}
+statements:
+  name: Seoul Street Arts Festival
+  alias: [Hi Seoul Festival, Hi! Seoul Festival, Seoul Street Art Festival, 서울거리예술축제, 하이서울페스티벌]
+  shape: none
+  placed_in: {value: South Korea > Seoul, source: "https://mediahub.seoul.go.kr/archives/2019406"}
+  held_at:
+    - {value: seoul-forest, source: "https://mediahub.seoul.go.kr/archives/2019406"}
+    - {value: hangang-park, source: "https://mediahub.seoul.go.kr/archives/2019406", note: "its part at Ttukseom"}
+  season: {value: "held:09/10", source: "https://ko.wikipedia.org/wiki/서울거리예술축제", note: "in May at first, in October from 2015, now in September or October. The days of 2027 were not found"}
+  occurrence: {from: "2026-09-19", until: "2026-09-20", source: "https://mediahub.seoul.go.kr/archives/2019406", note: "20 works, some from five countries abroad, in 62 shows; the page is of two days before it, and none written after it was found"}
+  access: {value: open, source: "https://mediahub.seoul.go.kr/archives/2019406", note: "free; a few parts are to be booked ahead"}
+  website: "https://www.ssaf.or.kr/index"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Seoul_Street_Art_Festival"
+  picture: {value: "Korea-Hi Seoul Festival-2006-01.jpg", note: "a concert on the square before City Hall on 7 May 2006, under the old name"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://mediahub.seoul.go.kr/archives/2019406"
+  - "https://mediahub.seoul.go.kr/archives/2018655"
+  - "https://ko.wikipedia.org/wiki/서울거리예술축제"
+  - "https://en.wikipedia.org/wiki/Seoul_Street_Art_Festival"
+unmodelled:
+  - fact: "The festival was first held in 2003, as the Hi Seoul Festival"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Two days of circus, dance and old Korean plays in the open. In 2026 red giraffes 8 m high paraded at Ttukseom on both evenings, and there were tightrope walkers, jugglers and kites to make.
+  It began in 2003 and was held in May. Since 2013 it has been one of street arts, and in 2016 it took its present name; guides that still speak of the Hi Seoul Festival mean this one.
+  In 2023 it was still held in the centre, on Seoul Plaza, Cheonggye Plaza and the street Mugyo-ro, and in 2025 it spread along Cheonggyecheon. For 2026 it went to the river: the two grounds are an hour apart on foot, 30 minutes by bicycle or 18 by the river bus.
+  The Seoul Foundation for Arts and Culture runs it.

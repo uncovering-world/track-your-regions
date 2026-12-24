@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: samgyeopsal
+ids: {wikidata: Q1338822}
+statements:
+  name: Samgyeopsal
+  alias: [Samgyeopsal-gui, Grilled pork belly, 삼겹살, 삼겹살구이]
+  shape: none
+  placed_in: {value: South Korea, source: "https://en.wikipedia.org/wiki/Samgyeopsal"}
+  held_at:
+    - {value: myeongdong, source: "https://english.visitseoul.net/shopping/Myeong-dong/ENP000067", note: "aged pork belly in a charcoal grill restaurant (page of November 2026)"}
+    - {value: seochon, source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=222532", note: "on Sejong Village Food Street (page of April 2025)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Samgyeopsal"
+  picture: "Samgyeopsal-gui.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Samgyeopsal"
+  - "https://english.visitseoul.net/shopping/Myeong-dong/ENP000067"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=222532"
+  - "https://ko.wikipedia.org/wiki/삼겹살구이"
+unmodelled:
+  - fact: "Koreans have grilled pork belly without a marinade, as today, since 1978, when the export of pork to Japan was stopped"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Samgyeopsal is eaten all over South Korea, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Restaurants all over Seoul grill samgyeopsal"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  "Three-layer meat": thick slices of pork belly, neither marinated nor seasoned as a rule, which the guests grill at the table, turn with tongs and cut with scissors. Garlic, onions and kimchi fry beside it in the fat, and it is eaten wrapped in leaves.
+  It is a young dish. Pork used to be boiled or strongly seasoned against its smell. From 1980 the portable gas burner put it on the menus, in the 1990s it became the first choice for a dinner with colleagues, and after the financial crisis of 1997 it was, with soju, a comfort food.
+  The two articles tell the word's first mention apart: the English one has it in the Dong-A Ilbo of 3 November 1984, the Korean one in a cookbook of 1931 and in that paper on 3 November 1934, both as segyeopsal, and samgyeopsal in another paper in 1959.
+  3 March, with its two threes, is kept as Samgyeopsal Day.

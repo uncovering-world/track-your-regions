@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bindaetteok
+ids: {wikidata: Q709554}
+statements:
+  name: Bindaetteok
+  alias: [Mung bean pancake, Nokdujeon, 빈대떡, 녹두전]
+  shape: none
+  placed_in:
+    - {value: South Korea, source: "https://ko.wikipedia.org/wiki/빈대떡"}
+    - {value: North Korea, source: "https://ko.wikipedia.org/wiki/빈대떡", note: "eaten a lot in Hwanghae and Pyongan; the pancake of Pyongan is three times the size of Seoul's. The English article has the dish begin in Pyongan"}
+  held_at:
+    - {value: gwangjang-market, source: "https://english.visitseoul.net/area/Gwangjang-Market/ENP000286", note: "among the favourites of the market (page of November 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bindae-tteok"
+  picture: {value: "Korea GwangjangMarket Eats 11 Bindaetteok.jpg", note: "at Gwangjang Market"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/빈대떡"
+  - "https://english.visitseoul.net/area/Gwangjang-Market/ENP000286"
+  - "https://en.wikipedia.org/wiki/Bindae-tteok"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=194106"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1595642"
+unmodelled:
+  - fact: "Ground mung beans fried in sesame oil were served to envoys of the Ming in 1634; a cookbook of about 1670 has them as binjabeop"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Bindaetteok is eaten in both Koreas, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Many stalls and restaurants of Seoul sell bindaetteok"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  A pancake of ground mung beans fried in oil, in some recipes with vegetables or meat. At Gwangjang Market the stall Soonheenae grinds its beans on a millstone and is open from 9:00 to 21:00, by an undated page of the Korea Tourism Organization.
+  Several stories explain the name. By one the pancake lay under the roast meat of a feast and then became the food of the poor, binja; by another it was sold in Jeong-dong, a quarter called Bindaegol for its bedbugs.
+  Under the Joseon dynasty rich houses gave such pancakes to the poor who gathered outside Namdaemun, the south gate of Seoul, in hard times.
+  Right after the liberation of 1945 it was the most common food of the street. A song of 1943, Bindaetteok Gentleman, tells the shabby state of a gentleman by way of the pancake.

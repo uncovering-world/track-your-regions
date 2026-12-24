@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: royal-court-cuisine
+ids: {wikidata: Q910026}
+statements:
+  name: Korean royal court cuisine
+  alias: [Gungjung eumsik, Joseon royal court cuisine, 조선왕조 궁중음식, 궁중음식]
+  shape: none
+  placed_in: {value: South Korea > Seoul, source: "https://ko.wikipedia.org/wiki/조선왕조_궁중음식", note: "the food of the palaces of Joseon, handed on in Seoul"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Korean_royal_court_cuisine"
+  picture: {value: "Korea-Gyeongbokgung-07.jpg", note: "a royal table set in Gyeongbokgung, November 2007"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/조선왕조_궁중음식"
+  - "https://en.wikipedia.org/wiki/Korean_royal_court_cuisine"
+  - "https://english.visitseoul.net/entertainment/Institute-of-Korean-Royal-Cuisine/ENP001994"
+unmodelled:
+  - fact: "The Institute of Korean Royal Cuisine near Changdeokgung teaches the court's cooking"
+    class: one-of-many-places
+    missing: "a cuisine served at an open set of places, none of which has a file that a page ties to it"
+  - fact: "Han Hui-sun, once a kitchen lady of the court, was the first holder of the craft, Hwang Hye-seong the second, and her daughter Han Bok-ryeo holds it now"
+    class: person-tie
+    missing: "the keepers of a tradition, one after another"
+notes: |
+  The food of the kings of Joseon. In the morning and in the evening the king sat down to the surasang, laid on three tables: white rice and rice with red beans, soup, stews, kimchi and twelve side dishes, most of them in bowls of bronze. Women of the court tasted the food before him.
+  With the end of the empire the food went out into the town. An Sun-hwan, an official who had made the king's food and that of the banquets, had opened the restaurant Myeongwolgwan in Sejong-ro in 1909, when it was near its fall.
+  Four women of the palace were still alive in the 1960s, and one of them, Han Hui-sun, had worked in the kitchen from her childhood. What she knew was listed as heritage of the state, no. 38, on 30 December 1970.
+  The Institute of Korean Royal Cuisine, at 16 Changdeokgung 5-gil, gives courses and an experience of the food for foreigners (page of October 2026).

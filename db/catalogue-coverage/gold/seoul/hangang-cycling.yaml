@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hangang-cycling
+statements:
+  name: Hangang Bicycle Path
+  alias: [Cycling along the Han, Hangang River Cycling Trail, Hangang bike path, 한강자전거길, 한강 자전거길]
+  shape: line
+  length_km: {value: 240, source: "https://english.visitseoul.net/entertainment/Hangang-River-Cycling-Trail/ENP002871", note: "all of it, out to the towns beyond Seoul"}
+  placed_in: {value: South Korea > Seoul, source: "https://english.visitseoul.net/entertainment/Hangang-River-Cycling-Trail/ENP002871", note: "it goes on beyond the city, to Paldang Bridge in the east (https://ko.wikipedia.org/wiki/한강_자전거길)"}
+  stood: {source: "https://ko.wikipedia.org/wiki/한강_자전거길", note: "no page read gives a year"}
+  access: {value: open, source: "https://english.visitseoul.net/entertainment/Hangang-River-Cycling-Trail/ENP002871", note: "in the city it lies in Hangang Park, which is open day and night and free (https://english.visitseoul.net/nature/HangangRiver/ENP015060, page of October 2026). A Ttareungi, the city's own bicycle, costs 1,000 won for an hour and 2,000 for two, from 13 years of age, by an app that has English (https://english.visitseoul.net/editorspicks/Explore-Seoul-on-a-Seoul-Bike/ENN018249, page of June 2026)"}
+  visible: something
+  picture: {value: "Bicycle path of Han River, Seoul.JPG", note: "near Yeongdong Bridge on 27 July 2012"}
+  line: {osm: relation/8280682}
+kinds:
+  cycling-routes: {}
+sources:
+  - "https://english.visitseoul.net/entertainment/Hangang-River-Cycling-Trail/ENP002871"
+  - "https://ko.wikipedia.org/wiki/한강_자전거길"
+  - "https://english.visitseoul.net/nature/HangangRiver/ENP015060"
+  - "https://english.visitseoul.net/editorspicks/Explore-Seoul-on-a-Seoul-Bike/ENN018249"
+  - "https://mediahub.seoul.go.kr/archives/2016177"
+  - "https://english.visitseoul.net/editorspicks/Best-Cycling-Route-in-Seoul/ENN037744"
+unmodelled: []
+notes: |
+  A path for bicycles on both banks of the Han, with a lane each way. In the city it is part of Hangang Park. On the south bank it runs by Yanghwa, Yeouido, Banpo, Jamsil and Gwangnaru, and there are climbs between Banpo and Yeouido.
+  Paths along the streams join it: Bulgwangcheon, Hongjecheon and Jungnangcheon in the north, Anyangcheon and Tancheon in the south.
+  Yeouinaru and Ttukseom stations are each five minutes' walk from it. One way to begin, by the city's guide, is from Boramae Park by Nodeul Island to the floating islands at Banpo, an hour of riding.
+  The city's bicycles, 45,000 at some 2,800 stands in November 2025, must be given back within the time paid for; a pass for three hours has been sold since that month.
+  There is no English article, and no Wikidata item was found.

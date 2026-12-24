@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sundae
+ids: {wikidata: Q115251}
+statements:
+  name: Sundae
+  alias: [Soondae, Korean blood sausage, 순대]
+  shape: none
+  placed_in:
+    - {value: South Korea, source: "https://ko.wikipedia.org/wiki/순대"}
+    - {value: North Korea, source: "https://ko.wikipedia.org/wiki/순대", note: "popular in the South and in the North"}
+  held_at:
+    - {value: gwangjang-market, source: "https://english.visitseoul.net/area/Gwangjang-Market/ENP000286", note: "with head meat, among the favourites of the market (page of November 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sundae_(sausage)"
+  picture: "Sundae.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/순대"
+  - "https://english.visitseoul.net/area/Gwangjang-Market/ENP000286"
+  - "https://en.wikipedia.org/wiki/Sundae_(sausage)"
+  - "https://english.visitseoul.net/entertainment/Bongil-Spa-Land/ENP028036"
+unmodelled:
+  - fact: "The word sundae first stands in Siuijeonseo, a cookbook of the late 19th century; a farming book of 1830 has pig's gut filled with blood, sesame oil and bean sprouts"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Sundae is eaten in both Koreas, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Sundae is sold at snack bars, street stalls and markets all over Seoul, and Sillim-dong has a Sundae Town"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  A sausage of pig's gut filled with blood, vegetables and glutinous rice or glass noodles, and steamed. It is sliced and served with liver and lung.
+  What it is dipped in tells the region: salt and pepper in Seoul, a paste of soybean in the south-east, vinegar and chilli paste in Honam, soy sauce on Jeju.
+  It used to be food for feasts. After the Korean War, when meat was scarce, glass noodles took its place and the sausage became a cheap snack, by the English article; the Korean one has the kind with glass noodles spread from the early 1970s, when pig's gut had grown cheap.
+  The English article dates it to the Goryeo period. Two stories tell how it came to Korea, from China in the time of the Three Kingdoms or with the Mongols at the end of Goryeo. The word is from Manchu, "blood gut".
+  Baegam and Byeongcheon have sundae of their own; Abai sundae is of Hamgyong and Pyongan, and in Gangwon a squid is the casing.

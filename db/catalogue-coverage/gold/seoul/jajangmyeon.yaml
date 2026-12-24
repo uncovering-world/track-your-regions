@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jajangmyeon
+ids: {wikidata: Q1141033}
+statements:
+  name: Jajangmyeon
+  alias: [Jjajangmyeon, Black bean noodles, 짜장면, 자장면]
+  shape: none
+  placed_in: {value: South Korea, source: "https://ko.wikipedia.org/wiki/짜장면", note: "it began at Incheon"}
+  held_at:
+    - {value: incheon-chinatown, source: "https://en.wikipedia.org/wiki/Incheon_Chinatown", note: "in its restaurants; the house of the first of them, Gonghwachun, is the Jajangmyeon Museum since April 2012 (https://en.wikipedia.org/wiki/Jjajangmyeon)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jjajangmyeon"
+  picture: "Jajangmyeon.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/짜장면"
+  - "https://en.wikipedia.org/wiki/Jjajangmyeon"
+  - "https://english.visitseoul.net/mvp/SeoulLocalLifeCourse/ENN034904"
+  - "https://de.wikipedia.org/wiki/Jjajangmyeon"
+  - "https://en.wikipedia.org/wiki/Incheon_Chinatown"
+unmodelled:
+  - fact: "Workers from Shandong ate noodles with bean paste on the quays of Incheon in the 1890s; the restaurant Gonghwachun opened in 1905"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Jajangmyeon is often laid to the restaurant Gonghwachun of Incheon, though dockers ate it before; the sweet black paste of today is laid to Wang Songsan of the firm Yeonghwa Jangyu"
+    class: attributed-maker
+    missing: "makers of a dish, by a story"
+  - fact: "Jajangmyeon comes from the Chinese of Incheon and is eaten all over South Korea, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Korean Chinese restaurants all over Seoul serve and deliver jajangmyeon"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Thick wheat noodles under a black, slightly sweet sauce of chunjang, a bean paste fried in oil, with pork, onion and cabbage. One mixes it well before eating; yellow pickled radish and raw onion come beside it.
+  It comes of the zhajiangmian of Shandong. In the mid-1950s Wang Songsan put caramel in his bean paste, and the dish turned sweet, black and Korean.
+  It is also the classic of the delivered meal: the city's guide names it, beside fried chicken, among the food to order to one's door or to a park by the Han (page of December 2026).
+  The state wanted it spelled jajangmyeon, the people said and wrote jjajangmyeon; since 31 August 2011 both are right.
+  On 14 April, Black Day, those who had no gift on Valentine's Day and White Day eat it for comfort.

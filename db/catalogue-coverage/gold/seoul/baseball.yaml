@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baseball
+ids: {wikidata: Q625168}
+statements:
+  name: A KBO baseball game
+  alias: [KBO League, Korean baseball, KBO 리그, 한국프로야구, 프로야구]
+  shape: none
+  is_class: true
+  placed_in: {value: South Korea > Seoul, source: "https://english.visitseoul.net/editorspicks/Autumn--Season-of-Baseball/ENN026414", note: "a game in Seoul; the league is of the whole country"}
+  held_at:
+    - {value: gocheok-sky-dome, source: "https://english.visitseoul.net/editorspicks/Autumn--Season-of-Baseball/ENN026414", note: "home of the Heroes"}
+    - {value: jamsil-baseball-stadium, from: "1982", until: "2026-11-14", source: "https://mediahub.seoul.go.kr/archives/2020312", note: "home of the Twins and the Bears; the last day is that of the farewell game"}
+  season_rule: {value: "April to November, any day but Monday", source: "https://english.visitseoul.net/editorspicks/Autumn--Season-of-Baseball/ENN026414"}
+  access: {value: open, source: "https://english.visitseoul.net/editorspicks/Autumn--Season-of-Baseball/ENN026414", note: "by ticket; booths at the ground open two hours before the game, and booking on the web is in Korean only (page of July 2026, which gives no price)"}
+  website: "http://eng.koreabaseball.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/KBO_League"
+  picture: {value: "Cheer Nexen Heroes in Gocheok Dome 2018.jpg", note: "in Gocheok on 7 June 2018"}
+kinds:
+  regional-sports-and-games: {}
+sources:
+  - "https://english.visitseoul.net/editorspicks/Autumn--Season-of-Baseball/ENN026414"
+  - "https://mediahub.seoul.go.kr/archives/2020312"
+  - "https://en.wikipedia.org/wiki/KBO_League"
+  - "https://ko.wikipedia.org/wiki/KBO_리그"
+  - "https://www.koreatimes.co.kr/sports/20261021/ugly-loss-by-kbo-champions-closes-book-on-iconic-stadium"
+  - "https://www.koreatimes.co.kr/sports/20261005/kbo-breaks-single-season-attendance-record"
+  - "https://www.koreatimes.co.kr/sports/20261108/lions-captain-koo-ja-wook-voted-korean-series-mvp-after-playing-through-injury"
+unmodelled:
+  - fact: "The league was founded in 1982, and its first game was played at Dongdaemun, in Seoul, on 27 March of that year"
+    class: first-date
+    missing: "the first game of a sport's league; construction is a building's period, and an activity has no field for when it began"
+  - fact: "From 2027 two of Seoul's three clubs play in the main stadium of the Jamsil sports complex, which has no file"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  The cheering sets it apart. Each team and each player has a song, led by a cheer master with drums and cheerleaders, and the crowd beats inflated sticks. In the breaks people of the crowd are drawn into games such as "Kiss Time" and a dance battle. Fried chicken and beer go with it.
+  Ten clubs play 144 games each. Seoul has three: the LG Twins, the Doosan Bears and the Kiwoom Heroes. The crowds of 2026 were the largest ever, 12,770,551 in the regular season, and many games sold out.
+  Jamsil, the home of the Twins and the Bears for forty years, saw its last game of the league on 20 October 2026 and its farewell game on 14 November, and is to be pulled down from the end of the year; a dome is to open there in 2032. For five seasons from 2027 they play in the Olympic stadium beside it.
+  The seats by the cheer stage go first. No bottle or can over one litre may be brought in.
+  A class object: a tick on it is "I went to one".
