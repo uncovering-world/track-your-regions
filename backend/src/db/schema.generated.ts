@@ -1314,6 +1314,14 @@ export interface OsmObjectsRow {
   site_relations: string[] | null;
 }
 
+/** The table `password_reset_links`. */
+export interface PasswordResetLinksRow {
+  token_hash: string;
+  user_id: number;
+  expires_at: Date;
+  created_at: Date;
+}
+
 /** The table `place_ground_marks`. */
 export interface PlaceGroundMarksRow {
   id: string;
@@ -2292,6 +2300,7 @@ export const RELATION_SCHEMAS = {
   membership_fame: "public",
   osm_layer_builds: "workbench",
   osm_objects: "workbench",
+  password_reset_links: "public",
   place_ground_marks: "public",
   place_identifier_verdicts: "public",
   place_identifiers: "public",

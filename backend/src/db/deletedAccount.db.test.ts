@@ -96,6 +96,7 @@ beforeEach(async () => {
   await pool.query('INSERT INTO user_new_badge_views (user_id, experience_id) VALUES ($1, $2)', [leaver, ART]);
   await pool.query(`INSERT INTO user_auth_providers (user_id, provider, provider_id) VALUES ($1, 'google', $2)`, [leaver, LEAVER]);
   await pool.query(`INSERT INTO refresh_tokens (user_id, token_hash, expires_at) VALUES ($1, $2, NOW())`, [leaver, LEAVER]);
+  await pool.query(`INSERT INTO password_reset_links (user_id, token_hash, expires_at) VALUES ($1, $2, NOW())`, [leaver, LEAVER]);
   await pool.query('INSERT INTO curator_queue_set_aside (user_id, sync_log_id) VALUES ($1, $2)', [leaver, run]);
   await pool.query(`INSERT INTO curator_assignments (user_id, scope_type, assigned_by) VALUES ($1, 'global', $2), ($2, 'global', $1)`, [leaver, stays]);
 

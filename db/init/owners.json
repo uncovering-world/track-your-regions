@@ -855,6 +855,12 @@
    "when": "somebody asks to sign up with an address no account holds; deleted with every link of its address when one makes the account, and by the token cleanup once expired"
   },
   {
+   "table": "password_reset_links",
+   "writer": "services/accountPassword.ts",
+   "reader": "services/accountPassword.ts",
+   "when": "somebody asks for a new password for an account that has one; deleted with every link of the account when its password is changed, by a link or in the account area, and by the token cleanup once expired"
+  },
+  {
    "table": "group_certifications",
    "writer": "db/groupCertificationWriter.ts",
    "reader": "whole_counted_expected()",
