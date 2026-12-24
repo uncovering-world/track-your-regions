@@ -28,11 +28,10 @@ import {
   verifyRefreshToken,
   getPasswordHash,
   updatePasswordHash,
-  checkBreachedPassword,
   blacklistAccessToken,
 } from '../../services/authService.js';
 import type { changePasswordSchema, exchangeCodeSchema, loginSchema } from '../../types/auth.js';
-import { breachedPassword } from './breachedPassword.js';
+import { refuseBreached } from './refusals.js';
 import { authCodes, clearRefreshCookie, getRefreshToken, setRefreshCookie } from './sessionTokens.js';
 import { answerSignIn } from './signIn.js';
 import { loggedError } from '../../middleware/loggedError.js';
@@ -192,8 +191,7 @@ export async function changePassword(
     throw badRequest('New password must be different from current password');
   }
 
-  const breachCount = await checkBreachedPassword(newPassword).catch(changeFailed);
-  if (breachCount > 0) throw breachedPassword(breachCount);
+  await refuseBreached(newPassword);
 
   try {
     const newHash = await hashPassword(newPassword);

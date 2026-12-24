@@ -5,17 +5,15 @@ vi.mock('../../services/emailService.js', () => ({ sendSignUpEmail: vi.fn(async 
 // The first account of an empty database becomes its admin, whom no spec could then delete.
 vi.mock('../../services/adminBootstrap.js', () => ({ maybePromoteToAdmin: vi.fn(async () => false) }));
 
-import type { Route } from '../../api/route.js';
-import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { initializePassport } from '../../auth/passport.js';
 import { pool } from '../../db/index.js';
 import { whileHeld } from '../../db/lockTesting.js';
-import { authRoutes } from '../../routes/authRoutes.js';
 import { requestDeletion } from '../../services/accountDeletion.js';
 import { maybePromoteToAdmin } from '../../services/adminBootstrap.js';
 import { createUser, hashToken, verifyAccessToken, verifyRefreshToken } from '../../services/authService.js';
 import { sendAccountExistsEmail, sendSignUpEmail } from '../../services/emailService.js';
 import { deleteExpiredSignUpLinks, finishSignUp } from '../../services/signUpLinks.js';
+import { post } from './authFlowTesting.js';
 
 /**
  * Signing up with an address (#3408, ADR-0310), through the declared routes
@@ -26,23 +24,6 @@ import { deleteExpiredSignUpLinks, finishSignUp } from '../../services/signUpLin
 const EMAIL = 'owner-3408@example.org';
 const OWNERS = 'a password of the owner 3408';
 const STRANGERS = 'a password of a stranger 3408';
-
-interface Answer { status: number; body: Record<string, unknown>; cookies: Record<string, string> }
-
-async function post(path: string, body: unknown): Promise<Answer> {
-  const given: Answer = { status: 200, body: {}, cookies: {} };
-  const res = {
-    status(code: number) { given.status = code; return res; },
-    json(value: Record<string, unknown>) { given.body = value; return res; },
-    cookie(name: string, value: string) { given.cookies[name] = value; return res; },
-    clearCookie() { return res; },
-  };
-  const route: Route = routeAt(authRoutes, path, 'post');
-  // The login reads the body from the request, as passport's strategy does.
-  const direct = path === '/login' ? { ...route, handler: (input: never) => route.handler(input, { req: { body } as never, res: res as never }) } : route;
-  await answerRoute(direct as Route, { body }, res);
-  return given;
-}
 
 /** Asks for a letter, and answers the token of the link it carries. */
 async function linkFor(email = EMAIL): Promise<string> {
