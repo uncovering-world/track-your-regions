@@ -17,7 +17,7 @@ import GoogleIcon from '@mui/icons-material/Google';
 import AppleIcon from '@mui/icons-material/Apple';
 import { useAuth } from '../../hooks/useAuth';
 import {
-  AuthError, getGoogleAuthUrl, getAppleAuthUrl, getLastGoogleEmail, clearLastGoogleEmail, resendVerification, type DeletionPending,
+  getGoogleAuthUrl, getAppleAuthUrl, getLastGoogleEmail, clearLastGoogleEmail, type DeletionPending,
 } from '../../api/auth';
 import { ChunkBoundary } from '../shared/ChunkBoundary';
 import { PasswordField } from '../shared/PasswordField';
@@ -41,9 +41,6 @@ export function LoginDialog({ open, onClose, onSwitchToRegister, waiting: arrive
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [lastGoogleEmail, setLastGoogleEmail] = useState<string | null>(null);
-  const [needsVerification, setNeedsVerification] = useState(false);
-  const [resendLoading, setResendLoading] = useState(false);
-  const [resendMessage, setResendMessage] = useState<string | null>(null);
   // The account signed in to waits to be erased (#1176). Its one-time token is held here alone, in memory.
   const [waiting, setWaiting] = useState<DeletionPending | null>(arrivedWaiting ?? null);
   // Which sending of the form this is: closing the dialog ends it, and its answer then says nothing here.
@@ -76,27 +73,9 @@ export function LoginDialog({ open, onClose, onSwitchToRegister, waiting: arrive
       setEmail('');
     } catch (err) {
       if (attempt.current !== mine) return;
-      if (err instanceof AuthError && err.code === 'EMAIL_NOT_VERIFIED') {
-        setNeedsVerification(true);
-        setError(err.message);
-      } else {
-        setError(err instanceof Error ? err.message : 'Login failed');
-      }
+      setError(err instanceof Error ? err.message : 'Login failed');
     } finally {
       setIsLoading(false);
-    }
-  };
-
-  const handleResendVerification = async () => {
-    setResendLoading(true);
-    setResendMessage(null);
-    try {
-      const result = await resendVerification(email);
-      setResendMessage(result.message);
-    } catch {
-      setResendMessage('Failed to resend. Please try again later.');
-    } finally {
-      setResendLoading(false);
     }
   };
 
@@ -122,8 +101,6 @@ export function LoginDialog({ open, onClose, onSwitchToRegister, waiting: arrive
     setError(null);
     setEmail('');
     setPassword('');
-    setNeedsVerification(false);
-    setResendMessage(null);
     setWaiting(null);
     onClose();
   };
@@ -146,27 +123,8 @@ export function LoginDialog({ open, onClose, onSwitchToRegister, waiting: arrive
       <form onSubmit={handleSubmit}>
         <DialogContent>
           {error && (
-            <Alert severity={needsVerification ? 'warning' : 'error'} sx={{ mb: 2 }}>
+            <Alert severity="error" sx={{ mb: 2 }}>
               {error}
-              {needsVerification && (
-                <Box sx={{ mt: 1 }}>
-                  <Button
-                    size="small"
-                    variant="text"
-                    onClick={handleResendVerification}
-                    disabled={resendLoading}
-                    sx={{ p: 0, minWidth: 'auto', textTransform: 'none' }}
-                  >
-                    {resendLoading ? 'Sending...' : 'Resend verification email'}
-                  </Button>
-                </Box>
-              )}
-            </Alert>
-          )}
-
-          {resendMessage && (
-            <Alert severity="info" sx={{ mb: 2 }}>
-              {resendMessage}
             </Alert>
           )}
 

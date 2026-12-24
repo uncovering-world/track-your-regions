@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { API_URL, apiFetch, setAccessToken } from './fetchUtils';
-import { AuthError, login } from './auth';
+import { API_URL, ApiError, apiFetch, setAccessToken } from './fetchUtils';
+import { readSignUpLink } from './auth';
 import { fetchImageViaProxy } from './admin';
 import {
   getExperiencesReviewQueue, getUsersMeExportCsv, postExperiencesReviewAnswer, putExperiencesReviewSetAsideBySyncLogId,
@@ -146,14 +146,14 @@ describe('apiFetch token policies', () => {
     expect(authOf(0)).toBe('Bearer the-new-token');
   });
 
-  it('carries the server’s code with its sentence, which login turns into an AuthError', async () => {
+  it('carries the server’s code with its sentence', async () => {
     fetchSpy.mockResolvedValue({
-      ok: false, status: 403, json: async () => ({ error: 'Please verify your email first', code: 'EMAIL_NOT_VERIFIED' }),
+      ok: false, status: 400, json: async () => ({ error: 'This link has expired', code: 'SIGN_UP_LINK_DEAD' }),
     });
 
-    const refused = await login({ email: 'a@b.test', password: 'x' }).catch((error: unknown) => error);
-    expect(refused).toBeInstanceOf(AuthError);
-    expect(refused).toMatchObject({ message: 'Please verify your email first', code: 'EMAIL_NOT_VERIFIED' });
+    const refused = await readSignUpLink('t').catch((error: unknown) => error);
+    expect(refused).toBeInstanceOf(ApiError);
+    expect(refused).toMatchObject({ message: 'This link has expired', status: 400, code: 'SIGN_UP_LINK_DEAD' });
   });
 });
 

@@ -12,7 +12,6 @@ import { authServer, holdAnswer, renderTab, sessionOf, tokenOf, traveller, type 
 import { AuthCallbackHandler } from './AuthCallbackHandler';
 import { noteDeletionReturn } from './deletionReturn';
 import { UserMenu } from './UserMenu';
-import { VerifyEmailPage } from './VerifyEmailPage';
 
 const WAITING = { deletionToken: 'f'.repeat(64), erasedAfter: '2031-01-05T12:00:00.000Z' };
 const marta = traveller({ authProvider: 'google' });
@@ -60,7 +59,6 @@ describe('a person who follows the link to the privacy page before the redirect'
       <Link to="/privacy">Privacy</Link>
       <Routes>
         <Route path="/auth/callback" element={<AuthCallbackHandler />} />
-        <Route path="/verify-email" element={<VerifyEmailPage />} />
         <Route path="*" element={null} />
       </Routes>
     </>
@@ -76,20 +74,6 @@ describe('a person who follows the link to the privacy page before the redirect'
     await waitFor(() => expect(getAccessToken()).toBe(tokenOf(41, 'fresh')));
     await act(async () => { await new Promise(resolve => { setTimeout(resolve, 20); }); });
     expect(address()).toBe('/privacy null');
-  });
-
-  it.each([[true, '/privacy null'], [false, '/ null']])('is not taken home after the email is verified (left: %s)', async (left, at) => {
-    vi.useFakeTimers({ shouldAdvanceTime: true });
-    try {
-      authServer({ 'GET /me': [200, marta], 'POST /verify-email': [200, sessionOf(marta)] });
-      renderTab(landings, '/verify-email?token=t');
-      await screen.findByText('Email verified!');
-      if (left) fireEvent.click(screen.getByRole('link', { name: 'Privacy' }));
-      await act(async () => { await vi.advanceTimersByTimeAsync(2500); });
-      expect(address()).toBe(at);
-    } finally {
-      vi.useRealTimers();
-    }
   });
 });
 

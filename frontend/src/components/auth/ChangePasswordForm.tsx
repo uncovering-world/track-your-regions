@@ -7,13 +7,9 @@ import {
   Typography,
 } from '@mui/material';
 import { useAuth } from '../../hooks/useAuth';
-import {
-  MIN_PASSWORD_LENGTH,
-  MAX_PASSWORD_LENGTH,
-  PASSWORD_TOO_SHORT,
-  PASSWORD_TOO_LONG,
-} from '../../constants/passwordRules';
+import { newPasswordProblem } from '../../constants/passwordRules';
 import { PasswordField } from '../shared/PasswordField';
+import { NewPasswordFields } from './NewPasswordFields';
 
 /**
  * The change-password form of a local account.
@@ -26,9 +22,7 @@ import { PasswordField } from '../shared/PasswordField';
  *
  * What the form *does* own is the checks a round trip should not be spent on:
  * the two new fields disagreeing, and a password outside the schema's bounds
- * (`changePasswordSchema`, backend `types/auth.ts`) — both of them, because
- * past the ceiling the body is rejected by Zod and every ZodError renders as
- * the bare string "Validation error".
+ * (`newPasswordProblem`).
  */
 export function ChangePasswordForm() {
   const { changePassword } = useAuth();
@@ -39,28 +33,14 @@ export function ChangePasswordForm() {
   const [success, setSuccess] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const mismatch = confirmPassword !== '' && newPassword !== confirmPassword;
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     setSuccess(null);
 
-    if (mismatch) {
-      setError('The new passwords do not match');
-      return;
-    }
-
-    if (newPassword.length < MIN_PASSWORD_LENGTH) {
-      setError(PASSWORD_TOO_SHORT);
-      return;
-    }
-
-    // Both bounds, not only the floor: past the ceiling the schema rejects the
-    // body and the error handler renders every ZodError as "Validation error",
-    // which tells the user nothing about what to change.
-    if (newPassword.length > MAX_PASSWORD_LENGTH) {
-      setError(PASSWORD_TOO_LONG);
+    const problem = newPasswordProblem(newPassword, confirmPassword);
+    if (problem) {
+      setError(problem);
       return;
     }
 
@@ -107,30 +87,13 @@ export function ChangePasswordForm() {
         onChange={(e) => setCurrentPassword(e.target.value)}
         disabled={isSubmitting}
       />
-      <PasswordField
-        margin="dense"
+      <NewPasswordFields
         label="New password"
-        name="new-password"
-        autoComplete="new-password"
-        fullWidth
-        required
-        value={newPassword}
-        onChange={(e) => setNewPassword(e.target.value)}
+        password={newPassword}
+        confirmation={confirmPassword}
+        onPassword={setNewPassword}
+        onConfirmation={setConfirmPassword}
         disabled={isSubmitting}
-        helperText={`Between ${MIN_PASSWORD_LENGTH} and ${MAX_PASSWORD_LENGTH} characters`}
-      />
-      <PasswordField
-        margin="dense"
-        label="Confirm new password"
-        name="confirm-new-password"
-        autoComplete="new-password"
-        fullWidth
-        required
-        value={confirmPassword}
-        onChange={(e) => setConfirmPassword(e.target.value)}
-        disabled={isSubmitting}
-        error={mismatch}
-        helperText={mismatch ? 'The new passwords do not match' : ''}
       />
 
       <Box sx={{ mt: 2, display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>

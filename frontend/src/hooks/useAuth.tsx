@@ -9,20 +9,21 @@ import {
 } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { jwtDecode } from 'jwt-decode';
-import type { AuthState, LoginCredentials, RegisterCredentials } from '../types/auth';
+import type { AuthState, LoginCredentials } from '../types/auth';
 import type { DeletionPending, PublicUser, SessionStarted } from '../api/auth';
 import {
   login as apiLogin,
   register as apiRegister,
   logout as apiLogout,
   getCurrentUser,
-  verifyEmail as apiVerifyEmail,
+  finishSignUp as apiFinishSignUp,
   changePassword as apiChangePassword,
   deleteAccount as apiDeleteAccount,
   cancelDeletion as apiCancelDeletion,
   setLastGoogleEmail,
   clearLastGoogleEmail,
   type ChangePasswordInput,
+  type FinishSignUpInput,
 } from '../api/auth';
 import {
   getAccessToken as getGlobalAccessToken, getHeldAccount, setAccessToken as setGlobalAccessToken, refreshSession, renewed,
@@ -50,8 +51,10 @@ interface JWTPayload {
 interface AuthContextType extends AuthState {
   /** Null once signed in, or what is answered for an account that waits to be erased (#1176): the tab changes nothing. */
   login: (credentials: LoginCredentials) => Promise<DeletionPending | null>;
-  register: (credentials: RegisterCredentials) => Promise<{ message: string }>;
-  verifyEmail: (token: string) => Promise<void>;
+  /** Asks for a sign-up letter to the address; there is no account yet, and nobody is signed in (ADR-0310). */
+  register: (email: string) => Promise<void>;
+  /** Makes the account behind a sign-up letter's link, and signs in to it. */
+  finishSignUp: (input: FinishSignUpInput) => Promise<void>;
   changePassword: (input: ChangePasswordInput) => Promise<string>;
   logout: () => Promise<void>;
   /** Asks for the account to be deleted and signs this tab out; answers the moment it is erased after (#1176). */
@@ -252,14 +255,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return null;
   }, [adoptSession]);
 
-  const register = useCallback(async (credentials: RegisterCredentials): Promise<{ message: string }> => {
-    const response = await apiRegister(credentials);
-    // No auto-login — user must verify email first
-    return response;
-  }, []);
-
-  const verifyEmail = useCallback(async (token: string): Promise<void> => {
-    adoptSession(await apiVerifyEmail(token));
+  const finishSignUp = useCallback(async (input: FinishSignUpInput): Promise<void> => {
+    adoptSession(await apiFinishSignUp(input));
   }, [adoptSession]);
 
   const changePassword = useCallback(async (input: ChangePasswordInput): Promise<string> => {
@@ -420,8 +417,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     isAdmin,
     isCurator,
     login,
-    register,
-    verifyEmail,
+    register: apiRegister,
+    finishSignUp,
     changePassword,
     logout,
     deleteAccount,

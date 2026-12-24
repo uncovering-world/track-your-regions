@@ -8,7 +8,7 @@ import { Header } from './components/Header';
 import { NavigationPane } from './components/NavigationPane';
 import { MainDisplay, setExplorationModeListener } from './components/MainDisplay';
 import { DiscoverPage } from './components/discover/DiscoverPage';
-import { AuthCallbackHandler, VerifyEmailPage } from './components/auth';
+import { AuthCallbackHandler, FinishSignUpPage } from './components/auth';
 import { useSignedInAgain } from './components/auth/useSignedInAgain';
 import { LoadingSpinner } from './components/shared/LoadingSpinner';
 import { ChunkBoundary } from './components/shared/ChunkBoundary';
@@ -240,7 +240,7 @@ function ThemedApp() {
           <NavigationProvider>
             <Routes>
               <Route path="/auth/callback" element={<Landing><AuthCallbackHandler /></Landing>} />
-              <Route path="/verify-email" element={<Landing><VerifyEmailPage /></Landing>} />
+              <Route path="/verify-email" element={<Landing><FinishSignUpPage /></Landing>} />
               <Route path="/account" element={<AccountContent />} />
               <Route path="/privacy" element={<TextPage><PrivacyPage PageLink={Link} /></TextPage>} />
               <Route path="/legal-notice" element={<TextPage><LegalNoticePage PageLink={Link} /></TextPage>} />

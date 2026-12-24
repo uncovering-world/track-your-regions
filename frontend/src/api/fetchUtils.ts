@@ -273,7 +273,7 @@ function refusalMessage(sentence: string | undefined, status: number, issues: Fi
 /**
  * A refused request: its message is the server's sentence where it sent one,
  * with the first field a validation refusal names; `code` is the
- * machine-readable reason some answers carry (`EMAIL_NOT_VERIFIED`),
+ * machine-readable reason some answers carry (`SIGN_UP_LINK_DEAD`),
  * `fieldIssues` every field the refusal names, and `answer` the whole body,
  * for a refusal that carries more than its sentence (the regions a world view
  * cannot be made visible without).
