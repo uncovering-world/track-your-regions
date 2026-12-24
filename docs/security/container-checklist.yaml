@@ -12,7 +12,7 @@ meta:
   edition: "the sheets as of 2026-12-20 and 2026-11-08"
   url: "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
   last_audit: "2026-12-22"
-  result: "67 rows: 20 pass, 34 partial, 10 fail, 2 n/a, 1 not-checked. Every partial and fail names its issue: #3386, which this audit filed, #1324, #1693, #512 or #1321."
+  result: "67 rows: 45 pass, 18 partial, 1 fail, 2 n/a, 1 not-checked. Every partial and fail names its issue: #1324, #1693, #512 or #1321. The audit also filed #3386, which is closed."
 
 # The images, with the paths that decide their rows.
 images:
@@ -81,74 +81,59 @@ items:
       status: pass
       notes: "USER appuser, whose shell is nologin."
     I3_db_loader:
-      status: fail
-      issue: "#3386"
-      notes: "The Dockerfile names no user, so a load runs as root. It lasts for one load, serves no port and mounts db/ read-only."
+      status: pass
+      notes: "USER ubuntu, the base's own unprivileged user. A load reads db/ and the GeoPackage, and writes to the database and its own folder under data/."
     I4_database:
       status: pass
       notes: "The image starts as root to own its volume and hands over to postgres; every process of the running server is postgres's (read 2026-12-23, on PostgreSQL 18)."
     I5_martin:
-      status: fail
-      issue: "#3386"
-      notes: "The image names no user and the service sets none, so the tile server runs as root, and it is the one container an anonymous request reaches directly. It listens on 3000 and reads one file, so it needs no root."
+      status: pass
+      notes: "The image names no user, so the service does: `nobody` (65534). It listens on 3000 and reads one file."
     I6_test:
-      status: partial
-      issue: "#3386"
-      notes: "Playwright's base runs the browser as root, for the length of a test run, on pages the test stack serves. The SQL gate's image is PostGIS's own, as I4."
+      status: pass
+      notes: "The browser runs as the image's pwuser. The SQL gate's image is PostGIS's own, as I4."
 
   D03_capabilities:
     desc: "A container holds only the kernel capabilities it needs, and none runs privileged"
     I1_node:
-      status: partial
-      issue: "#3386"
-      notes: "No service is privileged and none adds a capability. None drops Docker's default set either, which a process that is not root can still reach through a setuid binary."
+      status: pass
+      notes: "Every service drops them all (`x-least-privilege` in docker-compose.yml), and these add none back."
     I2_cv_python:
-      status: partial
-      issue: "#3386"
+      status: pass
       notes: "As I1."
     I3_db_loader:
-      status: partial
-      issue: "#3386"
-      notes: "As I1, and it runs as root (D02), so it holds the default set outright."
-    I4_database:
-      status: partial
-      issue: "#3386"
-      notes: "As I1. The entrypoint needs CHOWN, DAC_OVERRIDE, FOWNER, SETGID and SETUID to own the volume and change user, and nothing beyond them."
-    I5_martin:
-      status: partial
-      issue: "#3386"
-      notes: "As I1, and it runs as root (D02), so it holds the default set outright."
-    I6_test:
-      status: partial
-      issue: "#3386"
+      status: pass
       notes: "As I1."
+    I4_database:
+      status: pass
+      notes: "Drops them all and adds back CHOWN, DAC_OVERRIDE, SETGID and SETUID for the entrypoint, which owns the volume and becomes postgres. Without any one of the four a first or a second start fails (tried 2026-12-24). The server's own processes hold none."
+    I5_martin:
+      status: pass
+      notes: "As I1."
+    I6_test:
+      status: pass
+      notes: "The browser as I1, the SQL gate's database as I4."
 
   D04_no_new_privileges:
     desc: "A process in a container cannot gain privileges through a setuid or setgid binary (no-new-privileges)"
     I1_node:
-      status: fail
-      issue: "#3386"
-      notes: "No service in docker-compose.yml sets security_opt."
+      status: pass
+      notes: "Set on every service by `x-least-privilege` in docker-compose.yml."
     I2_cv_python:
-      status: fail
-      issue: "#3386"
+      status: pass
       notes: "As I1."
     I3_db_loader:
-      status: fail
-      issue: "#3386"
+      status: pass
       notes: "As I1."
     I4_database:
-      status: fail
-      issue: "#3386"
+      status: pass
       notes: "As I1."
     I5_martin:
-      status: fail
-      issue: "#3386"
+      status: pass
       notes: "As I1."
     I6_test:
-      status: fail
-      issue: "#3386"
-      notes: "As I1."
+      status: pass
+      notes: "The browser sets it in docker-compose.test.yml, the SQL gate's database in scripts/sql-db-check.mjs."
 
   D05_networks:
     desc: "Containers that have no need of each other are on separate networks"
@@ -188,29 +173,23 @@ items:
   D07_resource_limits:
     desc: "Memory, processes and restarts are limited, so that one container cannot starve the host"
     I1_node:
-      status: partial
-      issue: "#3386"
-      notes: "Memory and swap are limited (#3285, ADR-0276) and the dump worker restarts at most five times. The number of processes is not limited."
+      status: pass
+      notes: "Memory and swap are limited (#3285, ADR-0276), processes and threads to 2048, and the dump worker restarts at most five times."
     I2_cv_python:
-      status: partial
-      issue: "#3386"
-      notes: "Memory is limited, and uvicorn takes at most 8 requests at once. The number of processes is not limited."
+      status: pass
+      notes: "Memory is limited, processes and threads to 1024, and uvicorn takes at most 8 requests at once."
     I3_db_loader:
-      status: fail
-      issue: "#3386"
-      notes: "No limit of any kind: it is started by hand and was left out when the services got theirs."
+      status: pass
+      notes: "Memory is limited to 4 GB, and processes to 512."
     I4_database:
-      status: partial
-      issue: "#3386"
-      notes: "Memory is limited, max_connections bounds the backends. The number of processes is not limited."
+      status: pass
+      notes: "Memory is limited, processes to 512, and max_connections bounds the backends."
     I5_martin:
-      status: partial
-      issue: "#3386"
-      notes: "Memory is limited. The number of processes is not limited."
+      status: pass
+      notes: "Memory is limited, and processes and threads to 512."
     I6_test:
-      status: partial
-      issue: "#3386"
-      notes: "The test stack's services take the limits above; the browser's container has none."
+      status: pass
+      notes: "The test stack's services take the limits above. The browser's container is held to 2048 processes and threads, the SQL gate's to 512 with 1 GB of memory."
 
   D08_read_only:
     desc: "The root filesystem is read-only where the service allows it, and a volume only read is mounted read-only"
@@ -219,21 +198,17 @@ items:
       issue: "#1324"
       notes: "Every source mount is read-only, the database's volume too, and only data/ is written. The root filesystem is writable, since Vite and tsx write their caches beside the code; the host's images run neither."
     I2_cv_python:
-      status: partial
-      issue: "#3386"
-      notes: "The source mount is read-only. The root filesystem is writable, and the service writes only under data/."
+      status: pass
+      notes: "The root filesystem and the source mount are read-only. The service writes under data/, an upload in /tmp, and EasyOCR's models in a volume of their own."
     I3_db_loader:
-      status: partial
-      issue: "#3386"
-      notes: "Its one mount is read-only. The root filesystem is writable, and the loader writes only to the database."
+      status: pass
+      notes: "The root filesystem and the db/ mount are read-only. It writes to the database, /tmp, and the folder under data/ it extracts the GeoPackage into."
     I4_database:
-      status: partial
-      issue: "#3386"
-      notes: "The init scripts are mounted read-only. The root filesystem is writable; the server writes its volume, its socket's folder and /tmp."
+      status: pass
+      notes: "The root filesystem and the init scripts are read-only. The server writes its volume, its socket's folder and /tmp."
     I5_martin:
-      status: partial
-      issue: "#3386"
-      notes: "The configuration is mounted read-only. The root filesystem is writable, and Martin writes nothing."
+      status: pass
+      notes: "The root filesystem and the configuration are read-only, and Martin writes nothing."
     I6_test:
       status: n/a
       notes: "Lives for one test run, whose reports are what it writes."

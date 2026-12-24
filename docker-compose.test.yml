@@ -31,6 +31,10 @@ services:
       additional_contexts:
         shared: ./packages/shared
     container_name: ${STACK_NAME:-tyr-ng}-e2e
+    # As every service of docker-compose.yml (#3386).
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    pids_limit: 2048
     environment:
       E2E_BASE_URL: http://frontend:5173
       CI: "1"
@@ -40,7 +44,7 @@ services:
       # WORKDIR) survive `docker compose down` in scripts/test-stack.sh,
       # instead of disappearing with the container. Both are gitignored;
       # scripts/test-stack.sh pre-creates and opens up permissions on both
-      # host paths before this service starts (its base image runs as root).
+      # host paths before this service starts (it runs as the image's pwuser).
       - ./frontend/playwright-report:/app/playwright-report:z
       - ./frontend/test-results:/app/test-results:z
       # Lighthouse's HTML/JSON reports, manifest and assertion results (the
