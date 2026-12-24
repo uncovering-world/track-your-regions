@@ -6996,7 +6996,10 @@ panel, reads places from the local Wikidata subset, and is outside the place pas
 - a listed person's own statement names the building as where they were born, died, lived or worked
   (`P19`, `P20`, `P551`, `P937`, `statements.ts`). The local subset keeps every listed person its dump
   holds. One it was built without is asked of the live query service, 400 people a question, since they
-  would read as somebody with no statements. A place of study is not asked: a university is no home;
+  would read as somebody with no statements. A place of study is not asked: a university is no home. Wikidata
+  puts seaside resorts, ports and railway stations among buildings, so a place that is a building by such a class
+  alone is none (`buildingsAmong`): Eastbourne, Saint-Tropez, the station of Torre del Lago Puccini. A resort's
+  hotel is one, and so is a monastery, though Wikidata counts it among settlements;
 - English Wikipedia files the article under biographical, literary or historic house museums, or under
   somebody's birthplaces or homes (`candidates.ts`);
 - the item is of a house museum's class, or is a museum described in words for a home, and three or more

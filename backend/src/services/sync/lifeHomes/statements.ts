@@ -22,6 +22,15 @@ type LifeProperty = keyof typeof ACT_OF;
 
 /** Of the class of buildings: a house, a palace, a hospital, a castle. */
 const BUILDING = 'Q41176';
+/**
+ * What Wikidata's classes put among buildings and nobody stands in front of as
+ * a person's house: a resort, which is a whole town (Eastbourne, Sochi), and a
+ * station, by which it means airports and ports too, Saint-Tropez being one. A
+ * settlement cannot be the test: Wikidata counts monasteries among settlements.
+ */
+const NO_HOUSE = ['Q875157', 'Q12819564'];
+/** Of the class of resorts and a building all the same: a hotel, a sanatorium. */
+const HOUSE_ALL_THE_SAME = ['Q27686', 'Q7415541'];
 
 const PEOPLE_AN_ASK = 400;
 
@@ -40,15 +49,17 @@ const STATEMENTS = (people: readonly string[]): string => `SELECT ?person ?prope
   FILTER(?rank != wikibase:DeprecatedRank)
 }`;
 
-/** Which of the items are buildings with a point on earth. */
+/** Which of the items are buildings with a point on earth: one class of a building is enough, whatever the others are. */
 async function buildingsAmong(items: readonly string[]): Promise<Set<string>> {
   const { rows } = await pool.query<{ item: string }>(
     `SELECT asked.item FROM unnest($1::text[]) AS asked(item)
       WHERE EXISTS (SELECT 1 FROM wikidata_claims c JOIN wikidata_class_closure k ON k.class = c.value_item
-                     WHERE c.subject = asked.item AND c.property = 'P31' AND c.rank >= 0 AND k.ancestor = $2)
+                     WHERE c.subject = asked.item AND c.property = 'P31' AND c.rank >= 0 AND k.ancestor = $2
+                       AND (NOT EXISTS (SELECT 1 FROM wikidata_class_closure n WHERE n.class = k.class AND n.ancestor = ANY($3::text[]))
+                         OR EXISTS (SELECT 1 FROM wikidata_class_closure h WHERE h.class = k.class AND h.ancestor = ANY($4::text[]))))
         AND EXISTS (SELECT 1 FROM wikidata_claims p
                      WHERE p.subject = asked.item AND p.property = 'P625' AND p.rank >= 0 AND ${onEarthSql('p')})`,
-    [items, BUILDING],
+    [items, BUILDING, NO_HOUSE, HOUSE_ALL_THE_SAME],
   );
   return new Set(rows.map(({ item }) => item));
 }
