@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-mahathat-ayutthaya
+ids: {wikidata: Q660585}
+statements:
+  name: Wat Mahathat, Ayutthaya
+  alias: [Wat Maha That, Wat Phra Mahathat, Temple of the Great Relic, วัดมหาธาตุ, "วัดมหาธาตุ พระนครศรีอยุธยา"]
+  shape: area
+  location: {lat: 14.35694, lon: 100.5675}
+  placed_in: Thailand > Ayutthaya > Ayutthaya
+  part_of:
+    - {value: ayutthaya, role: component, source: "https://th.wikipedia.org/wiki/อุทยานประวัติศาสตร์พระนครศรีอยุธยา", note: "in the zone of 1976, the listed one; it has its own gate and ticket"}
+    - {value: ayutthaya-day-trip-by-train, role: member, ordinal: 1, source: "https://www.visitthailandtoday.com/guides/ayutthaya-day-trip-from-bangkok"}
+  founded: {from: "1374", source: "https://en.wikipedia.org/wiki/Wat_Mahathat_(Ayutthaya)", note: "by King Borommaracha I, as the oldest chronicle has it. The merchant Van Vliet, writing in 1640, gives it to Ramathibodi I, the city's founder"}
+  stood: {from: "1384~", source: "https://th.wikipedia.org/wiki/วัดมหาธาตุ_(จังหวัดพระนครศรีอยุธยา)", note: "1927 of the Buddhist era: the relic laid under the great prang, finished under King Ramesuan"}
+  construction:
+    - {from: "1374", until: "1384~", source: "https://th.wikipedia.org/wiki/วัดมหาธาตุ_(จังหวัดพระนครศรีอยุธยา)", note: "the temple with its great prang, of laterite, begun under Borommaracha I and finished under Ramesuan"}
+    - {from: "1631", until: "1633", source: "https://en.wikipedia.org/wiki/Wat_Mahathat_(Ayutthaya)", note: "the great prang, which had fallen, built anew and higher, about 50 m, by King Prasat Thong"}
+    - {from: "1637~", until: "1637~", source: "https://en.wikipedia.org/wiki/Wat_Mahathat_(Ayutthaya)", note: "the temple enlarged for the year 1000 of the Siamese era"}
+    - {from: "1750", until: "1767", source: "https://en.wikipedia.org/wiki/Wat_Mahathat_(Ayutthaya)", note: "the four arms of the great prang with their small prangs, the eight prangs outside the gallery, the low platform with its chedis and the four prangs of the upper one, which an embassy from Ceylon did not yet see in 1750"}
+  use: {value: temple, from: "1374", until: "1767", source: "https://en.wikipedia.org/wiki/Wat_Mahathat_(Ayutthaya)", note: "the seat of the Supreme Patriarch"}
+  not_in_worship: {from: "1767", source: "https://th.wikipedia.org/wiki/วัดมหาธาตุ_(จังหวัดพระนครศรีอยุธยา)", note: "burnt and left empty after the fall of the city"}
+  ruined: {from: "1767", source: "https://th.wikipedia.org/wiki/วัดมหาธาตุ_(จังหวัดพระนครศรีอยุธยา)", note: "the top of the great prang came down later still, in 1911 by the English article; ayutthaya-history.com has its fall on 25 May 1904 and a second one in 1911"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Ayutthaya", note: "80 baht for foreigners (August 2026), or the 300-baht ticket for seven ruins; 10 for Thais at two sister ruins. Daily 8:30-18:30 (https://www.visitthailandtoday.com/temples-culture/ayutthaya/wat-mahathat, October 2026), from 8:00 by the Thai article. Shoulders and knees covered; for a picture with the Buddha head one kneels or sits lower than it"}
+  visible: something
+  address: "Naresuan Road and Chikun Road, Tha Wasukri, Phra Nakhon Si Ayutthaya"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Mahathat_(Ayutthaya)"
+  picture: "เศียรพระพุทธรูปในรากโพธิ์.jpg"
+  outline: {osm: way/197512482}
+kinds:
+  archaeology: {type: site}
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Mahathat_(Ayutthaya)"
+  - "https://th.wikipedia.org/wiki/วัดมหาธาตุ_(จังหวัดพระนครศรีอยุธยา)"
+  - "https://de.wikipedia.org/wiki/Wat_Mahathat_Ayutthaya"
+  - "https://th.wikipedia.org/wiki/อุทยานประวัติศาสตร์พระนครศรีอยุธยา"
+  - "https://en.wikivoyage.org/wiki/Ayutthaya"
+  - "https://www.ayutthaya-history.com/wat-maha-that.html"
+  - "https://www.visitthailandtoday.com/temples-culture/ayutthaya/wat-mahathat"
+  - "https://www.visitthailandtoday.com/guides/ayutthaya-day-trip-from-bangkok"
+unmodelled:
+  - fact: "King Ramesuan lived at Wat Mahathat as a monk between his two reigns, and enlarged it in 1384"
+    class: person-tie
+    missing: "who lived at a place and in which years"
+notes: |
+  The temple of the city's great relic, in the middle of the island: the stump of the prang, leaning towers, rows of Buddhas without heads, and by a small hall the stone head that the roots of a tree have closed round. The head is of sandstone. By ayutthaya-history.com a worker put it under the tree in the restoration of about 1968 to 1970, and the roots did not yet hold it in the early 1990s; others tell that a thief left it there, or that it has lain there since the fall of the city.
+  The prang fell in 1631, "without storm, thunder, or lightning"; the Thai article has it break already under King Songtham. King Borommakot, who reigned from 1733 to 1758, had the temple repaired and porches put on the prang. Most of the ruins are of the late 17th to the late 18th century by the English article.
+  In 1956 the Fine Arts Department found the relic 17 m down in the shaft of the prang, in seven caskets one within the other, with gold and votive tablets. They are in the Chao Sam Phraya museum.
+  A green stone Buddha that stood here was moved to Wat Na Phra Men under Rama III. It was registered as a monument on 8 March 1936, in the year 2478 of the Buddhist era; ayutthaya-history.com prints 1935.

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khao-yai-national-park
+ids: {wikidata: Q386420}
+statements:
+  name: Khao Yai National Park
+  alias: [Khao Yai, Nationalpark Khao Yai, อุทยานแห่งชาติเขาใหญ่]
+  shape: area
+  location: {lat: 14.35, lon: 101.44}
+  placed_in: [Thailand > Nakhon Ratchasima, Thailand > Prachin Buri, Thailand > Nakhon Nayok, Thailand > Saraburi]
+  part_of: {value: dong-phayayen-khao-yai, role: component, source: "https://www.khaoyainationalpark.com/en/about/heritage-site", note: "the first of the five protected areas of the World Heritage property"}
+  founded: {from: "1962-09-18", source: "https://en.wikipedia.org/wiki/Khao_Yai_National_Park", note: "the first national park of Thailand"}
+  access: {value: open, source: "https://www.khaoyainationalpark.com/en/plan-your-visit/getting-here/park-entry-fees", note: "400 baht for foreigners, the old and the disabled among them, 200 for their children under 14; for Thais 40 and 20, free for the disabled and those over 60. A car 30 baht, a motorcycle 20. Daily 6:00-18:00, by the gates of Pak Chong and Noen Hom"}
+  closure: {from: "2026-09-26~", until: "2026-10-06", source: "https://www.visitthailandtoday.com/guides/khao-yai-national-park-guide", note: "flash floods. That the park shut on 26 September, and with no end named on the 27th, is also in the news of that day (https://deeparrival.com/news/khao-yai-national-park-closed-bridge-september-2026/), which has a first notice for 25 to 27 September by one report. The day it opened again is the guide's alone"}
+  visible: something
+  address: "Mu Si, Pak Chong, Nakhon Ratchasima 30130"
+  website: "https://www.khaoyainationalpark.com"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khao_Yai_National_Park"
+  picture: "KHAOYAI.JPG"
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Khao_Yai_National_Park"
+  - "https://th.wikipedia.org/wiki/อุทยานแห่งชาติเขาใหญ่"
+  - "https://de.wikipedia.org/wiki/Nationalpark_Khao_Yai"
+  - "https://en.wikipedia.org/wiki/Dong_Phayayen–Khao_Yai_Forest_Complex"
+  - "https://www.khaoyainationalpark.com/en/about/heritage-site"
+  - "https://www.khaoyainationalpark.com/en/plan-your-visit/getting-here/park-entry-fees"
+  - "https://www.khaoyainationalpark.com/en/plan-your-visit/thing-to-do/night-safari"
+  - "https://www.khaoyainationalpark.com/alerts/opening-viewpoints-and-nature-trails-pha-deo-dai-2"
+  - "https://www.thainationalparks.com/khao-yai-national-park"
+  - "https://deeparrival.com/news/khao-yai-national-park-closed-bridge-september-2026/"
+  - "https://www.visitthailandtoday.com/guides/khao-yai-national-park-guide"
+unmodelled:
+  - fact: "The cliff viewpoint and nature trail Pha Diao Dai in Khao Yai is open from 15 December 2026 to 31 May 2027, 9:00-16:30, and shut from June to September"
+    class: part-state
+    missing: "the season of one part of a park that is open all year"
+notes: |
+  Forest and grassland about three hours northeast of Bangkok, 2,166 km² by the English article and 2,215 by the Thai one, where wild elephants walk on the roads and hornbills fly over the visitor centre. One sees deer, gibbons and macaques too; bears and gaur seldom. The highest hill, Khao Rom, has 1,351 m.
+  People go for the waterfalls Haew Suwat, about 20 to 25 m, where no swimming is allowed, and Haew Narok, 80 m high by thainationalparks.com and the German article; the Thai one gives its first step 50 m and the two below it, which one does not see, 150 together. They go too for the wildlife tower of Nong Phak Chi and for the night safari, 600 baht for a truck of up to eight, at 19:00 and 20:00, booked by 18:00 of the day. One needs a car or a tour.
+  **After the floods.** In the night of 26 September 2026 or the next morning the water took the bridge to the viewpoint of Haew Narok. Most of the park opened again on 6 October, the road to Khao Khiao on 15 December. Whether Haew Narok is open is told in two ways: a guide of 23 December knew of no notice, and thainationalparks.com says, without a date, that the bridge is mended.
+  An ASEAN Heritage Park since 1984. The World Heritage listing of 2005 is of the whole forest range and stands in its own file, dong-phayayen-khao-yai.

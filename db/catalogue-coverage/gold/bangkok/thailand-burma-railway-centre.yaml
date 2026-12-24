@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: thailand-burma-railway-centre
+ids: {wikidata: Q7709272}
+statements:
+  name: Thailand–Burma Railway Centre
+  alias: [Death Railway Museum, Death Railway Museum and Research Centre, TBRC, พิพิธภัณฑ์ทางรถไฟไทย-พม่า]
+  shape: point
+  location: {lat: 14.03228, lon: 99.52484}
+  placed_in: Thailand > Kanchanaburi > Kanchanaburi
+  within: {value: kanchanaburi, source: "https://en.wikipedia.org/wiki/Kanchanaburi", note: "beside the war cemetery"}
+  founded: {from: "2003-01", source: "https://en.wikipedia.org/wiki/Burma_Railway", note: "March 2003 by https://en.wikipedia.org/wiki/Kanchanaburi. By the Australian Rod Beattie, who ran it (https://th.wikipedia.org/wiki/พิพิธภัณฑ์ทางรถไฟไทย-พม่า)"}
+  stood: true
+  use: {value: museum, from: "2003-01", source: "https://en.wikipedia.org/wiki/Burma_Railway"}
+  access: {value: open, source: "https://www.tbrconline.com/visitor.htm", note: "160 baht, children of 7 to 12 80 baht, daily 9:00-16:00 (the centre's page of October 2022); to 16:30 by https://www.visitthailandtoday.com/temples-culture/kanchanaburi/death-railway-museum-and-research-centre, October 2026"}
+  visible: something
+  address: "73 Jaokannun Road, Ban Nuea, Mueang Kanchanaburi 71000"
+  website: "https://www.tbrconline.com"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Thailand–Burma_Railway_Centre"
+  picture: "Exterior of the Centre.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Thailand–Burma_Railway_Centre"
+  - "https://th.wikipedia.org/wiki/พิพิธภัณฑ์ทางรถไฟไทย-พม่า"
+  - "https://en.wikipedia.org/wiki/Burma_Railway"
+  - "https://en.wikipedia.org/wiki/Kanchanaburi"
+  - "https://www.tbrconline.com/visitor.htm"
+  - "https://www.tbrconline.com/facilities.htm"
+  - "https://www.tbrconline.com/mission.htm"
+  - "https://en.wikivoyage.org/wiki/Kanchanaburi"
+  - "https://www.visitthailandtoday.com/temples-culture/kanchanaburi/death-railway-museum-and-research-centre"
+unmodelled: []
+notes: |
+  The museum to see first: how the railway was planned and built, how prisoners and labourers lived, fell ill and died, told in eight galleries without taking sides. A relief model 9 m long shows the line and its camps; a chart made of old sleepers has one spike for every five hundred dead. The window of the café looks over the graves of the war cemetery.
+  It is private, and also a place of research: it keeps a list of the Allied prisoners who died in the war in Asia and the Pacific, and looks for the lost stretches of the line.
+  The house: by the English and the Thai article it was a headquarters of the Japanese army, built by prisoners and labourers. The centre's own pages do not say so, and no page read dates it.

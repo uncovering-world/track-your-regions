@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-niwet-thammaprawat
+ids: {wikidata: Q13020706}
+statements:
+  name: Wat Niwet Thammaprawat
+  alias: [Gothic temple of Bang Pa-In, Wat Niwet Thammaprawat Ratchaworawihan, Wat Niwet Thamprawat, วัดนิเวศธรรมประวัติราชวรวิหาร, วัดนิเวศธรรมประวัติ]
+  shape: area
+  location: {lat: 14.23109, lon: 100.576}
+  placed_in: {value: "Thailand > Ayutthaya > Bang Pa-in", source: "https://en.wikipedia.org/wiki/Wat_Niwet_Thammaprawat"}
+  founded: {from: "1876", source: "https://en.wikipedia.org/wiki/Wat_Niwet_Thammaprawat", note: "ordered by King Chulalongkorn; the lead of the article has it founded in 1878, the year it was finished"}
+  construction: {from: "1876", until: "1878", source: "https://en.wikipedia.org/wiki/Wat_Niwet_Thammaprawat"}
+  stood: {from: "1878", source: "https://en.wikipedia.org/wiki/Wat_Niwet_Thammaprawat"}
+  maker: {value: Joachim Grassi, role: architect, source: "https://en.wikipedia.org/wiki/Wat_Niwet_Thammaprawat"}
+  use: {value: temple, from: "1878", source: "https://en.wikipedia.org/wiki/Wat_Niwet_Thammaprawat", note: "the royal temple of the palace"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bang_Pa-In", note: "free, a gift welcome. A small cable car crosses the river from behind the car park of the palace. No page read gives the hours. Shoulders and knees covered, shoes off in the hall. No page read keeps out visitors of other faiths"}
+  visible: something
+  address: "Ban Len, Bang Pa-in, Phra Nakhon Si Ayutthaya"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Niwet_Thammaprawat"
+  picture: "Bang Pa-in - Wat Nivesh Dharma Pravati วัดนิเวศฯ south facade (2025) - img 05.jpg"
+  outline: {osm: way/759868447}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Niwet_Thammaprawat"
+  - "https://th.wikipedia.org/wiki/วัดนิเวศธรรมประวัติราชวรวิหาร"
+  - "https://en.wikipedia.org/wiki/Bang_Pa-In_Royal_Palace"
+  - "https://en.wikivoyage.org/wiki/Bang_Pa-In"
+unmodelled:
+  - fact: "Princess Srivilailaksana, who died on 26 October 1904, was cremated at Wat Niwet Thammaprawat"
+    class: person-tie
+    missing: "the cremation of a person at a place, with its date"
+  - fact: "Prince Damrong Rajanubhab, his mother Chum and the family Diskul lie in the stone garden of Wat Niwet Thammaprawat"
+    class: person-tie
+    missing: "the burial of a person at a place, with its date"
+notes: |
+  A Buddhist temple that looks like a church: spire, pointed windows, stained glass and an altar in the Gothic manner, with a Buddha where the cross would be, and the king himself in coloured glass on the wall opposite. King Chulalongkorn built it on an island across from his summer palace.
+  The Buddha, Phra Phuttha Naruemon Thammophat, was designed by Prince Pradit Worakan, with the face of a common man. Two small shrines keep an image that calls the rain and a stone Buddha of the Lopburi age under the serpent's hood.
+  A royal temple of the first class, of the Dhammayut order, and a registered monument; the Thai architects' association gave it a prize for its care in 1989. Monks live here.

@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bang-pa-in-palace
+ids: {wikidata: Q2522114}
+statements:
+  name: Bang Pa-In Royal Palace
+  alias: [Bang Pa-In Palace, Summer Palace, พระราชวังบางปะอิน, พระราชวังฤดูร้อน]
+  shape: area
+  location: {lat: 14.2325, lon: 100.57917}
+  placed_in: {value: "Thailand > Ayutthaya > Bang Pa-in", source: "https://en.wikipedia.org/wiki/Bang_Pa-In_Royal_Palace"}
+  founded: {from: "1632", source: "https://en.wikipedia.org/wiki/Bang_Pa-In_Royal_Palace", note: "by King Prasat Thong"}
+  construction:
+    - {from: "1632", until: "", source: "https://en.wikipedia.org/wiki/Bang_Pa-In_Royal_Palace", note: "the first palace, of which no page read says anything is left"}
+    - {from: "1851", until: "1868", source: "https://th.wikipedia.org/wiki/พระราชวังบางปะอิน", note: "a throne hall, a row of rooms for the royal ladies and two pavilions of King Mongkut, whose reign https://en.wikipedia.org/wiki/Mongkut dates"}
+    - {from: "1872", until: "1889", source: "https://en.wikipedia.org/wiki/Bang_Pa-In_Royal_Palace", note: "most of today's buildings, by King Chulalongkorn: the throne hall Warophat Phiman, begun in 1872; the shrine Ho Hem Monthian Thewarat, about 1872-1876; the princes' house Saphakhan Ratchaprayun, 1876; the pavilion Aisawan Thiphya-At in the lake; the lookout Ho Withun Thasana; the Chinese Wehat Chamrun, the last (https://th.wikipedia.org/wiki/พระราชวังบางปะอิน)"}
+    - {from: "1910", until: "1925", source: "https://th.wikipedia.org/wiki/พระราชวังบางปะอิน", note: "the bandstand, under King Vajiravudh, whose reign https://en.wikipedia.org/wiki/Vajiravudh dates"}
+  stood: {from: "1872~", source: "https://en.wikipedia.org/wiki/Bang_Pa-In_Royal_Palace", note: "the palace as it is seen"}
+  use:
+    - {value: royal palace, from: "1632", until: "1767", source: "https://th.wikipedia.org/wiki/พระราชวังบางปะอิน", note: "a summer house of the kings, deserted when Ayutthaya fell"}
+    - {value: royal palace, from: "1851~", source: "https://th.wikipedia.org/wiki/พระราชวังบางปะอิน", note: "taken up again under King Mongkut; still used for a stay of the court, for receptions and for a yearly rite"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/ayutthaya/bang-pa-in-palace", note: "100 baht for foreigners, daily 8:00-16:00 (October 2026); it may close for a royal occasion. The dress is watched: no sleeveless tops, no skirts above the knee, no leggings, no backless slippers; wraps are lent at the gate"}
+  closure: {from: "2022-10-12", until: "2022-10-31", source: "https://th.wikipedia.org/wiki/พระราชวังบางปะอิน", note: "flood"}
+  visible: something
+  address: "Ban Len, Bang Pa-in, Phra Nakhon Si Ayutthaya 13160"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bang_Pa-In_Royal_Palace"
+  picture: "Bang Pa-in - Ishavaraya Divya Asna Hall พระที่นั่งไอศวรรย์ทิพยอาสน์ (2025) - img 02.jpg"
+  outline: {osm: way/218136534}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bang_Pa-In_Royal_Palace"
+  - "https://th.wikipedia.org/wiki/พระราชวังบางปะอิน"
+  - "https://en.wikipedia.org/wiki/Mongkut"
+  - "https://en.wikipedia.org/wiki/Vajiravudh"
+  - "https://en.wikivoyage.org/wiki/Bang_Pa-In"
+  - "https://www.visitthailandtoday.com/temples-culture/ayutthaya/bang-pa-in-palace"
+unmodelled:
+  - fact: "The residence Uthayan Phumisathian is shut to visitors, while the rest of Bang Pa-In palace is open"
+    class: part-state
+    missing: "a building never shown inside a palace that is open"
+  - fact: "The royal family lived at Bang Pa-In during the Second World War, sent out of the bombed capital by the regent Pridi Banomyong, until the war ended"
+    class: person-tie
+    missing: "who lived at a place and in which years"
+  - fact: "King Prasat Thong was born on the island where he later built Bang Pa-In palace, by the Thai article"
+    class: person-tie
+    missing: "the birth of a person at a place, with its date"
+  - fact: "Prince Prajadhipok, later king, and Rambai Barni were married at Bang Pa-In palace on 26 August 1918"
+    class: person-tie
+    missing: "the wedding of two people at a place, with its date"
+  - fact: "The funeral of Princess Srivilailaksana, who died on 26 October 1904, was held in the lake pavilion of Bang Pa-In palace"
+    class: person-tie
+    missing: "the funeral of a person at a place, with its date"
+notes: |
+  The kings' summer house on the Chao Phraya, 18 km south of old Ayutthaya, in the styles of half the world: a Thai pavilion that seems to float on the lake, European halls, a red and yellow lookout, a Chinese throne hall given by Siam's Chinese. Wikivoyage names the Chinese Chamber of Commerce and the year 1889 for it, the Thai article the Hakka. No page read names an architect.
+  The king's residence Uthayan Phumisathian, of wood, burnt down during works in 1938. The one that stands was built at the wish of Queen Sirikit; no page read names the year.
+  The pavilion in the lake follows one of the Grand Palace in Bangkok; the bronze of King Chulalongkorn in it was set there by his son.
+  Two marble memorials stand in the garden. One is for Queen Sunanda, who drowned with her daughter on the way here on 31 May 1880, when the royal barge was struck; the king put up the other for a consort and three of his children who died within one year.
+  Inside Warophat Phiman and Wehat Chamrun no photographs are allowed. A golf cart costs about 400 baht for the first hour. The palace's own site refuses programs and was not opened. Wat Niwet Thammaprawat is across the water and has its own file.

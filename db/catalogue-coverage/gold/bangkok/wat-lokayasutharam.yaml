@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-lokayasutharam
+ids: {wikidata: Q663107}
+statements:
+  name: Wat Lokayasutharam
+  alias: [Wat Lokaya Sutha, Wat Lokkayasutha, Wat Phra Non, วัดโลกยสุธาราม, วัดพระนอน]
+  shape: area
+  location: {lat: 14.35556, lon: 100.5525}
+  placed_in: Thailand > Ayutthaya > Ayutthaya
+  part_of: {value: ayutthaya, role: component, source: "https://www.ayutthaya-history.com/historical-park.html", note: "named among the temples inside the listed bounds, as in the English article on the park; the Thai one has it in the ground added in 1997, which is not listed"}
+  stood: {from: "1452%", source: "https://th.wikipedia.org/wiki/วัดโลกยสุธาราม", note: "about 1995 of the Buddhist era, a supposition, which the article puts under King Intharacha, dead since 1424: no chronicle names its founding. https://www.ayutthaya-history.com/wat-lokaya-sutha.html leans to 1593 or 1594, from a legend with a year in it"}
+  use: {value: temple, until: "1767", source: "https://www.ayutthaya-history.com/wat-lokaya-sutha.html", note: "likely deserted since the fall of the city"}
+  not_in_worship: {from: "1767", source: "https://www.ayutthaya-history.com/wat-lokaya-sutha.html", note: "no monks live here; people still bring incense and offerings to the great Buddha"}
+  ruined: {from: "1767", source: "https://www.ayutthaya-history.com/wat-lokaya-sutha.html", note: "the image lies in the open among the stumps of 24 pillars of its hall; of the prang, once 30 m high, and the gallery only foundations are left"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/ayutthaya/wat-lokaya-sutha", note: "free, daily 8:00-18:30 (September 2026). Shoulders and knees covered"}
+  visible: something
+  address: "Pratu Chai, Phra Nakhon Si Ayutthaya"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Lokayasutharam"
+  picture: "Wat Lokaya Suttha.jpg"
+  outline: {osm: way/242227119}
+kinds:
+  archaeology: {type: site}
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Lokayasutharam"
+  - "https://th.wikipedia.org/wiki/วัดโลกยสุธาราม"
+  - "https://de.wikipedia.org/wiki/Wat_Lokayasutharam"
+  - "https://en.wikipedia.org/wiki/Ayutthaya_Historical_Park"
+  - "https://th.wikipedia.org/wiki/อุทยานประวัติศาสตร์พระนครศรีอยุธยา"
+  - "https://www.ayutthaya-history.com/wat-lokaya-sutha.html"
+  - "https://www.ayutthaya-history.com/historical-park.html"
+  - "https://www.visitthailandtoday.com/temples-culture/ayutthaya/wat-lokaya-sutha"
+unmodelled: []
+notes: |
+  One goes for the reclining Buddha, of brick and plaster, under the open sky west of the old palace: 42 m long and 8 m high by the Thai article, 37 m long by the English one, 40 by the German one. Its head rests on lotus buds and points north.
+  The Fine Arts Department and a state distillery dug it out of its mound in 1954; it was repaired in 1956, when the head was likely changed, and in 1989 by the family of a former prime minister.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jeath-war-museum
+ids: {wikidata: Q677379}
+statements:
+  name: JEATH War Museum
+  alias: [Wat Tai War Museum, JEATH-Kriegsmuseum, พิพิธภัณฑ์อักษะเชลยศึก, พิพิธภัณฑ์สงครามวัดใต้]
+  shape: point
+  location: {value: {lat: 14.01627, lon: 99.53049}, source: "https://en.wikivoyage.org/wiki/Kanchanaburi", note: "beside Wat Chai Chumphon; Wikidata's own point is of another museum, by the bridge, some 3 km north"}
+  placed_in: Thailand > Kanchanaburi > Kanchanaburi
+  within: {value: kanchanaburi, source: "https://en.wikivoyage.org/wiki/Kanchanaburi", note: "1 km south of the middle of the town"}
+  founded: {from: "1977-07-24", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์อักษะเชลยศึก", note: "2520 of the Buddhist era, by the abbot of Wat Chai Chumphon, Phra Theppanyasuthee (https://en.wikipedia.org/wiki/JEATH_War_Museum)"}
+  stood: {from: "1977-07-24", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์อักษะเชลยศึก"}
+  use: {value: museum, from: "1977-07-24", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์อักษะเชลยศึก"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/kanchanaburi/the-jeath-war-museum-kanchanaburi", note: "daily 8:00-17:00 (October 2026), 8:30-18:00 by Wikivoyage, which has 40 baht. No photographs in the first of its two sections"}
+  visible: something
+  address: "Pak Phraek Road, Ban Tai, Mueang Kanchanaburi 71000"
+  wikipedia_url: "https://en.wikipedia.org/wiki/JEATH_War_Museum"
+  picture: "JEATH War Museum.JPG"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/JEATH_War_Museum"
+  - "https://th.wikipedia.org/wiki/พิพิธภัณฑ์อักษะเชลยศึก"
+  - "https://de.wikipedia.org/wiki/JEATH-Kriegsmuseum"
+  - "https://en.wikivoyage.org/wiki/Kanchanaburi"
+  - "https://www.visitthailandtoday.com/temples-culture/kanchanaburi/the-jeath-war-museum-kanchanaburi"
+unmodelled: []
+notes: |
+  A museum in the grounds of a riverside temple, in huts of bamboo and palm leaf like those the prisoners of the Death Railway slept in. It keeps paintings, drawings and photographs by and of them, their spoons and helmets, tools and weapons, and a piece of the first wooden bridge.
+  The name is made of the first letters of Japan, England, Australia and America, Thailand and Holland. The labourers of Asia have no letter in it.
+  Wikivoyage finds it worn and prefers the Thailand–Burma Railway Centre.
+  **Two museums use the name.** The other one, by the bridge, is the World War II Museum and Art Gallery, a private house of odd collections.

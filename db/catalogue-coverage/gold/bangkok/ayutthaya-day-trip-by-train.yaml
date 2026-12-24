@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ayutthaya-day-trip-by-train
+statements:
+  name: Day trip to Ayutthaya by train
+  alias: [Ayutthaya day trip from Bangkok, เที่ยวอยุธยาวันเดียวด้วยรถไฟ]
+  shape: line
+  placed_in: [Thailand > Bangkok, Thailand > Ayutthaya > Ayutthaya]
+  access: {value: open, source: "https://www.visitthailandtoday.com/guides/ayutthaya-day-trip-from-bangkok", note: "about 500 baht a head: the Bangkok Connex 50 each way, the ferry to the island 10 each way, a bicycle 60-100, the ticket for seven ruins 300; about 440 by third class (23 December 2026)"}
+  picture: "SRT KiHa 40 at Ayutthaya Station.jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://www.visitthailandtoday.com/guides/ayutthaya-day-trip-from-bangkok"
+  - "https://www.visitthailandtoday.com/guides/bangkok-to-ayutthaya"
+  - "https://en.wikivoyage.org/wiki/Ayutthaya"
+unmodelled: []
+notes: |
+  Out in the morning from Krung Thep Aphiwat, Bangkok's main station, and back for dinner. The Bangkok Connex, a small train of second-hand Japanese cars, leaves at 9:05 and is there at 10:20; its tickets are sold at the station only and seats are not reserved. Then across the road to the ferry, a bicycle on the far bank, and the temples in this order: Wat Mahathat, Wat Ratchaburana, after lunch Wat Phra Si Sanphet, and Wat Chaiwatthanaram over the bridge.
+  Back by the 16:50 from Chiang Mai, in at 17:40, or later by the Connex at 17:55 and 19:50; the last ferry goes at about 17:30. These are the hours of a guide of 23 December 2026; Wikivoyage has other ones for the Connex, 14:40 and 19:45, so look at the board.
+  From March to May go by an earlier train, 6:10 or 7:30, before the heat. The line is not drawn.

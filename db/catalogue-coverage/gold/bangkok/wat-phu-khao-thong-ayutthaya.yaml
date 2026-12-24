@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-phu-khao-thong-ayutthaya
+ids: {wikidata: Q1471396}
+statements:
+  name: Wat Phu Khao Thong, Ayutthaya
+  alias: [Wat Phukhao Thong, วัดภูเขาทอง]
+  shape: area
+  location: {lat: 14.36889, lon: 100.53972}
+  placed_in: Thailand > Ayutthaya > Ayutthaya
+  founded: {from: "1387?", source: "https://de.wikipedia.org/wiki/Wat_Phu_Khao_Thong_(Ayutthaya)", note: "by King Ramesuan; the Thai article calls it a supposition"}
+  construction:
+    - {from: "1569", until: "1569~", source: "https://th.wikipedia.org/wiki/เจดีย์ภูเขาทอง", note: "the base of the chedi, in the Mon manner, left unfinished by the Burmese king Bayinnaung, who had taken the city"}
+    - {from: "1587", until: "1587~", source: "https://th.wikipedia.org/wiki/เจดีย์ภูเขาทอง", note: "2130 of the Buddhist era: a Thai chedi put on that base by Naresuan; the German article has him go on with it after 1584"}
+    - {from: "1744", until: "1745", source: "https://de.wikipedia.org/wiki/Wat_Phu_Khao_Thong_(Ayutthaya)", note: "under King Borommakot. The Thai articles make it a new chedi with cut-in corners on the old base, the German one a repair with changes of style"}
+  stood: {from: "1745", source: "https://de.wikipedia.org/wiki/Wat_Phu_Khao_Thong_(Ayutthaya)", note: "the chedi as it is seen; the German article has the temple almost wholly destroyed in 1767"}
+  use: {value: temple, from: "1387?", source: "https://th.wikipedia.org/wiki/เจดีย์ภูเขาทอง", note: "the temple beside the chedi goes on to this day"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Ayutthaya", note: "20 baht for foreigners, Thais free; the infobox of the Thai article has it free, 9:00-14:00. One climbs the chedi, to the top by Wikivoyage, halfway by the Thai article. Shoulders and knees covered, shoes off in the halls. No page read keeps out visitors of other faiths"}
+  visible: something
+  address: "153 Mu 2, Phu Khao Thong, Phra Nakhon Si Ayutthaya"
+  wikipedia_url: "https://th.wikipedia.org/wiki/วัดภูเขาทอง_(จังหวัดพระนครศรีอยุธยา)"
+  picture: "Wat Phu Khao Thong-016.jpg"
+  outline: {osm: way/743359279}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://th.wikipedia.org/wiki/วัดภูเขาทอง_(จังหวัดพระนครศรีอยุธยา)"
+  - "https://th.wikipedia.org/wiki/เจดีย์ภูเขาทอง"
+  - "https://de.wikipedia.org/wiki/Wat_Phu_Khao_Thong_(Ayutthaya)"
+  - "https://en.wikipedia.org/wiki/Ayutthaya_Historical_Park"
+  - "https://en.wikivoyage.org/wiki/Ayutthaya"
+unmodelled: []
+notes: |
+  A great white chedi alone in the fields northwest of the island, with the temple's halls beside it. The pages give its height as 90, 80 and 50 m. From the stairs one looks over rice fields to the city.
+  It has two peoples in one body: a Mon base, from the Burmese king's victory in 1569, and a Thai tower on it. A golden ball of 2.5 kg was put on the top in 1956, for the year 2500 of the Buddhist era. In front rides a bronze King Naresuan.
+  It lies outside the listed city, in the wider park. It is not the Golden Mount of Bangkok, which has the same name in Thai.

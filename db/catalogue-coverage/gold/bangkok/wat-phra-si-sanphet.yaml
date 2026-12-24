@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-phra-si-sanphet
+ids: {wikidata: Q781931}
+statements:
+  name: Wat Phra Si Sanphet
+  alias: [Wat Phra Sri Sanphet, วัดพระศรีสรรเพชญ์, วัดพระศรีสรรเพชญ]
+  shape: area
+  location: {lat: 14.35583, lon: 100.55833}
+  placed_in: Thailand > Ayutthaya > Ayutthaya
+  part_of:
+    - {value: ayutthaya, role: component, source: "https://th.wikipedia.org/wiki/อุทยานประวัติศาสตร์พระนครศรีอยุธยา", note: "in the zone of 1976, the listed one; it has its own gate and ticket"}
+    - {value: ayutthaya-day-trip-by-train, role: member, ordinal: 3, source: "https://www.visitthailandtoday.com/guides/ayutthaya-day-trip-from-bangkok"}
+  founded: {from: "1448", source: "https://en.wikipedia.org/wiki/Wat_Phra_Si_Sanphet", note: "King Borommatrailokkanat gave the ground of the old palace to religion; the Thai article dates the temple from its first chedi, 1492"}
+  stood: {from: "1492", source: "https://en.wikipedia.org/wiki/Wat_Phra_Si_Sanphet", note: "the oldest of what stands, the first of the three chedis"}
+  construction:
+    - {from: "1492", until: "1492", source: "https://en.wikipedia.org/wiki/Wat_Phra_Si_Sanphet", note: "two chedis for the ashes of Borommatrailokkanat and Borommaracha III, built by Ramathibodi II; the Thai article puts the second in 1499 in one place"}
+    - {from: "1499", until: "1499", source: "https://en.wikipedia.org/wiki/Wat_Phra_Si_Sanphet", note: "the royal hall, whose foundations are left; the German article gives 1479, and 1499 by other chronicles"}
+    - {from: "1529", until: "1529", source: "https://en.wikipedia.org/wiki/Wat_Phra_Si_Sanphet", note: "the third chedi, for Ramathibodi II, by his son Borommaracha IV; the German article prints 1592"}
+    - {from: "1610", until: "1628", source: "https://th.wikipedia.org/wiki/วัดพระศรีสรรเพชญ์", note: "the Chom Thong hall, under King Songtham, whose years https://www.ayutthaya-history.com/wat-maha-that.html gives, the first as 1610 or 1611"}
+    - {from: "1656", until: "1688", source: "https://www.ayutthaya-history.com/wat-phra-si-sanphet-1.html", note: "the hall in the shape of a cross west of the chedis, under King Narai; the English article has 1630, before his reign"}
+  use:
+    - {value: palace, from: "1351", until: "1448", source: "https://en.wikipedia.org/wiki/Wat_Phra_Si_Sanphet", note: "the first palace of the kings of Ayutthaya, of wood"}
+    - {value: "royal temple, with no monks", from: "1448", until: "1767", source: "https://de.wikipedia.org/wiki/Wat_Phra_Si_Sanphet"}
+  not_in_worship: {from: "1767", source: "https://en.wikipedia.org/wiki/Wat_Phra_Si_Sanphet", note: "burnt by the Burmese"}
+  ruined: {from: "1767", source: "https://en.wikipedia.org/wiki/Wat_Phra_Si_Sanphet", note: "of the halls only pillars, walls and foundations are left; the chedis were set up again in 1956"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/ayutthaya/wat-phra-si-sanphet", note: "80 baht for foreigners, 10 for Thais, or the 300-baht ticket for seven ruins (October 2026). Daily from 8:00, to 18:30 by the Thai article, 18:00 by the tourism office and 19:00 by Wikivoyage; on some evenings of the cool season it opens again, last from 26 December 2025 to 1 February 2026. The ground of the old palace, through the same entrance, is free. Shoulders and knees covered"}
+  visible: something
+  address: "Si Sanphet Road, Pratu Chai, Phra Nakhon Si Ayutthaya"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Phra_Si_Sanphet"
+  picture: "Ayutthaya Wat Phra Si Sanphet (Site of Royal Palace) (31538948627).jpg"
+  outline: {osm: way/37447698}
+kinds:
+  archaeology: {type: site}
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Phra_Si_Sanphet"
+  - "https://th.wikipedia.org/wiki/วัดพระศรีสรรเพชญ์"
+  - "https://de.wikipedia.org/wiki/Wat_Phra_Si_Sanphet"
+  - "https://th.wikipedia.org/wiki/อุทยานประวัติศาสตร์พระนครศรีอยุธยา"
+  - "https://en.wikivoyage.org/wiki/Ayutthaya"
+  - "https://www.ayutthaya-history.com/wat-phra-si-sanphet-1.html"
+  - "https://www.ayutthaya-history.com/wat-maha-that.html"
+  - "https://www.visitthailandtoday.com/temples-culture/ayutthaya/wat-phra-si-sanphet"
+  - "https://www.visitthailandtoday.com/guides/ayutthaya-day-trip-from-bangkok"
+unmodelled:
+  - fact: "The ashes of the kings Borommatrailokkanat, Borommaracha III and Ramathibodi II were laid in the three chedis of Wat Phra Si Sanphet"
+    class: person-tie
+    missing: "the burial of a person at a place, with its date"
+notes: |
+  The temple of the palace, kept for the king's own rites, where no monk lived; the Temple of the Emerald Buddha in Bangkok follows its example. Three bell-shaped chedis in a row are what the city is known by.
+  In the royal hall stood Phra Si Sanphetdayan, a bronze Buddha 16 m high, cast from 1500 and covered with gold: 343 kg by the English article, 171 by the Thai one, from the same old weight. The Burmese melted the gold off in 1767. Rama I took what was left to Bangkok and walled it up in a chedi of Wat Pho; the smaller Phra Lokanat from the hall beside it stands in that temple.
+  King Prasat Thong repaired the temple about 1631 and King Borommakot in 1742, 1741 by the German article. By the scholar Piriya Krairiksh the great image may be no older than Prasat Thong.
+  Only the eastern chedi stood through the fire; the Fine Arts Department restored all three in 1956.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: phetchaburi
+ids: {wikidata: Q641383}
+statements:
+  name: Phetchaburi
+  alias: [Phet Buri, Petchaburi, Phrip Phri, เพชรบุรี, เทศบาลเมืองเพชรบุรี]
+  shape: area
+  location: {lat: 13.11194, lon: 99.94583}
+  placed_in: Thailand > Phetchaburi > Phetchaburi
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Phetchaburi", note: "by train from Bangkok in about four hours, by car in about two; free, the sights have their own tickets"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Phetchaburi"
+  picture: "Khao Wang 002.JPG"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Phetchaburi"
+  - "https://th.wikipedia.org/wiki/เทศบาลเมืองเพชรบุรี"
+  - "https://de.wikipedia.org/wiki/Phetchaburi"
+  - "https://en.wikipedia.org/wiki/Phra_Nakhon_Khiri_Historical_Park"
+  - "https://th.wikipedia.org/wiki/อุทยานประวัติศาสตร์พระนครคีรี"
+  - "https://de.wikipedia.org/wiki/Geschichtspark_Phra_Nakhon_Khiri"
+  - "https://th.wikipedia.org/wiki/วัดถ้ำเขาหลวง"
+  - "https://th.wikipedia.org/wiki/วัดมหาธาตุวรวิหาร_(จังหวัดเพชรบุรี)"
+  - "https://en.wikivoyage.org/wiki/Phetchaburi"
+  - "https://www.visitthailandtoday.com/temples-culture/hua-hin/tham-khao-luang"
+unmodelled: []
+notes: |
+  An old town on its river, about 120 km south of Bangkok by the Thai article, 160 by the English one, with temples of many ages, a palace on a hill over the roofs, and sweets known all over Thailand, the custard khanom mo kaeng first of them. UNESCO made it a creative city of gastronomy in 2021. Its 5.4 km² held 20,827 people in 2021.
+  **No page read dates its founding.** A legend has it founded, or founded anew, in 1157 or 1158; the German article has a settlement of the Mon here in the 8th century, and the English one a port that was given up about the 11th.
+  None of its sights has a file here:
+  **Phra Nakhon Khiri**, called Khao Wang, the summer palace of King Mongkut on three hilltops, with a white chedi and a temple: first stone of its first hall on 7 July 1859, finished in 1862 by the Thai article, 1860 by the English and the German one. A historical park since 1979 and partly a museum; 150 baht by Wikivoyage.
+  **Khao Luang cave**, just north of the town, its Buddhas lit by shafts of daylight through openings in the roof; daily 8:00-16:00 (September 2026); many monkeys live there.
+  **Wat Mahathat Worawihan**, with five prangs, 55 m high by the Thai article, over the town, and a hall of King Borommakot's reign; **Wat Yai Suwannaram**, with wall paintings of the Ayutthaya age and a library on stilts in a pond; **Wat Kamphaeng Laeng**, a Khmer temple of laterite of the time of Jayavarman VII.
+  **Phra Ram Ratchaniwet**, or Ban Puen, a palace King Chulalongkorn ordered shortly before his death in 1910 from the German architect Karl Döhring, finished about 1916.
+  The Phra Nakhon Khiri Fair, with parades and lights on the hill, is held in February.

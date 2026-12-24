@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: erawan-falls
+ids: {wikidata: Q10825651}
+statements:
+  name: Erawan Falls
+  alias: [Erawan Waterfall, Erawan-Wasserfall, น้ำตกเอราวัณ, น้ำตกสะด่องม่องล่าย]
+  shape: point
+  location: {value: {lat: 14.37563, lon: 99.14467}, source: "https://th.wikipedia.org/wiki/น้ำตกเอราวัณ"}
+  placed_in: {value: "Thailand > Kanchanaburi > Si Sawat", source: "https://th.wikipedia.org/wiki/น้ำตกเอราวัณ"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/guides/erawan-falls-guide", note: "300 baht for foreigners, 150 for their children of 3 to 14, 60 for Thais, a car 30, a motorbike 20. Daily, holidays too, 8:00 to about 16:30, last entry 15:30; the upper tiers are cleared from about 15:00 (October 2026); the same prices in June 2026 at https://www.thainationalparks.com/erawan-national-park, which has it open all the year round. No food past the second tier, and 20 baht of deposit on a bottle"}
+  visible: something
+  address: "Tha Kradan, Si Sawat, Kanchanaburi"
+  wikipedia_url: "https://th.wikipedia.org/wiki/น้ำตกเอราวัณ"
+  picture: "Erawan waterfall.JPG"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://th.wikipedia.org/wiki/น้ำตกเอราวัณ"
+  - "https://en.wikipedia.org/wiki/Erawan_National_Park"
+  - "https://th.wikipedia.org/wiki/อุทยานแห่งชาติเอราวัณ"
+  - "https://de.wikipedia.org/wiki/Erawan-Nationalpark"
+  - "https://en.wikivoyage.org/wiki/Kanchanaburi"
+  - "https://www.thainationalparks.com/erawan-national-park"
+  - "https://www.visitthailandtoday.com/guides/erawan-falls-guide"
+unmodelled: []
+notes: |
+  Water over limestone in seven tiers, with blue-green pools between them to swim in. The path climbs 1.5 km. The first four tiers lie close together; past the fifth it grows harder, and near the top one wades. Wikivoyage counts two hours for the walk, and the swimming besides. Small fish nibble the feet of bathers.
+  The name is that of the three-headed elephant of Hindu myth, whose heads people see in the highest tier; villagers called the falls Sadong Mong Lai, after the stream.
+  They lie in Erawan National Park, declared on 19 June 1975, which takes its name from them and has no file; it has caves too. The Thai article has the falls run all year and grow thin from December to April; most rain falls in September and October. No page read tells of a yearly closing.
+  From Kanchanaburi, some 65 km away, bus 8170 goes in an hour and a half for 60 baht, the first at 8:00; the last one back leaves at 16:30 (October 2026).

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mueang-sing
+ids: {wikidata: Q1025956}
+statements:
+  name: Mueang Sing Historical Park
+  alias: [Prasat Mueang Sing, Prasat Muang Sing, Geschichtspark Mueang Sing, อุทยานประวัติศาสตร์เมืองสิงห์, ปราสาทเมืองสิงห์]
+  shape: area
+  location: {lat: 14.04028, lon: 99.24139}
+  placed_in: {value: "Thailand > Kanchanaburi > Sai Yok", source: "https://en.wikipedia.org/wiki/Mueang_Sing_Historical_Park"}
+  construction: {from: "1180~", until: "1219~", source: "https://en.wikipedia.org/wiki/Mueang_Sing_Historical_Park", note: "the reign of the Khmer king Jayavarman VII, whose Bayon manner the temples have. The Fine Arts Department says the 18th century of the Buddhist era, or about his reign (https://www.finearts.go.th/muangsinghistoricalpark/categorie/history)"}
+  stood: {from: "1219~", source: "https://en.wikipedia.org/wiki/Mueang_Sing_Historical_Park", note: "the end of that reign"}
+  use:
+    - {value: temple in a walled town, until: "", source: "https://www.finearts.go.th/muangsinghistoricalpark/categorie/history", note: "a shrine of Mahayana Buddhism; no page read says when it was given up. The town was an outpost against Burma again from Rama I until Rama V made it a mere subdistrict"}
+    - {value: historical park, from: "1987-04-03", source: "https://www.finearts.go.th/muangsinghistoricalpark/categorie/history", note: "2530 of the Buddhist era, opened by Princess Sirindhorn, the first of the country by this page. The English article has 1987 in its first lines and 1997 further down"}
+  not_in_worship: true
+  ruined: true
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/kanchanaburi/mueang-sing-historical-park", note: "daily 8:30-16:30; for foreigners \"quoted at 100 to 120 baht\", and a little more for a car (October 2026); from 120 baht is what the government set for historical parks in 2023, in place of 100 (https://www.khaosodenglish.com/featured/2023/07/26/thailand-charges-foreigners-higher-fees-to-enter-historical-sites/)"}
+  visible: something
+  address: "Sing, Sai Yok, Kanchanaburi 71150"
+  website: "https://www.finearts.go.th/muangsinghistoricalpark"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mueang_Sing_Historical_Park"
+  picture: "Mueang Sing.jpg"
+  outline: {osm: way/415442666}
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Mueang_Sing_Historical_Park"
+  - "https://th.wikipedia.org/wiki/อุทยานประวัติศาสตร์เมืองสิงห์"
+  - "https://de.wikipedia.org/wiki/Geschichtspark_Mueang_Sing"
+  - "https://www.finearts.go.th/muangsinghistoricalpark"
+  - "https://www.finearts.go.th/muangsinghistoricalpark/categorie/history"
+  - "https://en.wikivoyage.org/wiki/Kanchanaburi"
+  - "https://www.khaosodenglish.com/featured/2023/07/26/thailand-charges-foreigners-higher-fees-to-enter-historical-sites/"
+  - "https://www.visitthailandtoday.com/temples-culture/kanchanaburi/mueang-sing-historical-park"
+unmodelled: []
+notes: |
+  A Khmer town by the Khwae Noi, far to the west of the Khmer lands: earth banks, moats and a wall of laterite round a square of about a kilometre, and in the middle a temple with one tower and a gallery round it. A second temple is down to its foundations, and what the two smaller ruins were is not known.
+  In the temple stood the Bodhisattva Avalokiteshvara and Prajnaparamita, the goddess of wisdom. The originals are in the National Museum in Bangkok; copies stand here. An inscription of Angkor names a town Srichaya Singhaburi, which many take for this one, and others do not.
+  By the river outside the wall lie people buried some 2,000 years ago with bronze, pots and beads.
+  Registered as a monument on 8 March 1936, in the year 2478 of the Buddhist era, which the English article prints as 1935, and bounded in 1960; digging and repair began in 1974.

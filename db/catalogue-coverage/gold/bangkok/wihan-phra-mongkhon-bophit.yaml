@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wihan-phra-mongkhon-bophit
+ids: {wikidata: Q13021260}
+statements:
+  name: Wihan Phra Mongkhon Bophit
+  alias: [Viharn Phra Mongkol Bopit, Wihan Mongkhon Bophit, วิหารพระมงคลบพิตร]
+  shape: point
+  location: {lat: 14.35468, lon: 100.55773}
+  placed_in: Thailand > Ayutthaya > Ayutthaya
+  part_of: {value: ayutthaya, role: component, source: "https://th.wikipedia.org/wiki/อุทยานประวัติศาสตร์พระนครศรีอยุธยา", note: "in the zone of 1976, the listed one"}
+  construction:
+    - {from: "1637~", until: "1637~", source: "https://www.ayutthaya-history.com/wihan-mongkhon-bophit.html", note: "a square tower-roofed shrine built over the image when it was moved here, by Van Vliet's account of 1640; the chronicles put the move under King Songtham, in a year before his reign"}
+    - {from: "1703", until: "1709", source: "https://th.wikipedia.org/wiki/วิหารพระมงคลบพิตร", note: "after lightning had burnt the shrine, 2246 of the Buddhist era, King Sua had it made into a long hall; his years by https://www.ayutthaya-history.com/wihan-mongkhon-bophit.html, whose writer thinks this and the works of 1742 under King Borommakot are one and the same"}
+    - {from: "1956", until: "1957", source: "https://www.ayutthaya-history.com/wihan-mongkhon-bophit.html", note: "the hall of today, built by the state under Field Marshal Phibun, with money from the prime minister of Burma too"}
+  stood: {from: "1637~", source: "https://www.ayutthaya-history.com/wihan-mongkhon-bophit.html", note: "burnt when the city fell in 1767, a ruin with the image under the open sky until the hall was built up again in 1956 and 1957"}
+  ruined: {from: "1767", until: "1956", source: "https://th.wikipedia.org/wiki/วิหารพระมงคลบพิตร"}
+  use:
+    - {value: temple hall, from: "1637~", until: "1767", source: "https://th.wikipedia.org/wiki/วิหารพระมงคลบพิตร"}
+    - {value: temple hall, from: "1957", source: "https://www.ayutthaya-history.com/wihan-mongkhon-bophit.html"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/ayutthaya/wiharn-phra-mongkhon-bophit", note: "free (https://www.visitthailandtoday.com/temples-culture/ayutthaya/wat-phra-si-sanphet), daily 7:30-17:00, to 16:30 on weekdays by the second page (both October 2026). Shoulders and knees covered. No page read keeps out visitors of other faiths"}
+  visible: something
+  address: "Si Sanphet Road, Pratu Chai, Phra Nakhon Si Ayutthaya"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wihan_Phra_Mongkhon_Bophit"
+  picture: "Wihan Phra Mongkhon Bophit 20231230.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wihan_Phra_Mongkhon_Bophit"
+  - "https://th.wikipedia.org/wiki/วิหารพระมงคลบพิตร"
+  - "https://th.wikipedia.org/wiki/อุทยานประวัติศาสตร์พระนครศรีอยุธยา"
+  - "https://www.ayutthaya-history.com/wihan-mongkhon-bophit.html"
+  - "https://www.visitthailandtoday.com/temples-culture/ayutthaya/wiharn-phra-mongkhon-bophit"
+  - "https://www.visitthailandtoday.com/temples-culture/ayutthaya/wat-phra-si-sanphet"
+unmodelled:
+  - fact: "The great Buddha of Wihan Phra Mongkhon Bophit was covered for repairs when visitors came in January and in October 2026, while the hall was open"
+    class: part-state
+    missing: "the covering of the one thing a hall is visited for, while the hall is open"
+  - fact: "King Ekathat, the last king of Ayutthaya, was buried in 1767 on the royal cremation ground before the hall, and King Taksin had him taken up and cremated there some months later"
+    class: person-tie
+    missing: "the burial of a person at a place, with its date"
+notes: |
+  A hall in use among the ruins, next to Wat Phra Si Sanphet, for one great bronze Buddha about 12.5 m high without its base, 13 by the English article; a core of brick with plates of bronze over it, gilded.
+  By the oldest chronicle the image was made about 1538 under King Chairacha, for the temple Wat Chi Chiang to the east. The fall of the roof in 1767 broke its topknot and right arm. In 1931 a group asked to rebuild the hall and the state refused, wishing the image to stay in the open like the Daibutsu of Japan, by the Thai article; ayutthaya-history.com has the head and the arm mended in 1920 and a repair paid for by Lady Amares Sombat in 1931.
+  In 1955, or 1957 by the Thai article, small Buddhas were found inside its shoulder or chest; the two national museums of Ayutthaya keep them. It was gilded anew in 1992.
+  By visitthailandtoday.com, October 2026, recent visitors have found the image covered for repairs.
