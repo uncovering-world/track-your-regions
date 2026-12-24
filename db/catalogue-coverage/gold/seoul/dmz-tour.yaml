@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dmz-tour
+ids: {wikidata: Q331990}
+statements:
+  name: Day trip to the Korean Demilitarized Zone
+  alias: [DMZ tour, DMZ Peace Tour, DMZ 평화관광]
+  shape: line
+  placed_in: {value: South Korea > Gyeonggi Province > Paju, source: "https://dmz.paju.go.kr:8443/Home/H20000/H20300/html", note: "all the stops of the city's own round; the drive there is from Seoul"}
+  access: {value: open, source: "https://dmz.paju.go.kr:8443/Home/H20000/H20100/html", note: "as of December 2026. By the city of Paju's shuttle bus from Imjingak: a round of some three hours to the Third Tunnel, Dora Observatory and the village of Tongilchon, ten buses from 9:20 to 14:40 from Tuesday to Friday and up to fourteen at the weekend (https://dmz.paju.go.kr:8443/Home/H20000/H20300/html). The passport itself is asked for, no copy, and all of a party must be there to buy; tickets from 9:00 to 14:30, often sold out sooner. No photographs or films on the way, and no guide. Until 31 December 2026 a ticket with the bus is 9,200 won on foot into the tunnel and 12,200 with its lift, for schoolchildren and youths 7,000 and 9,500, from 65 6,200 and 7,700; children of up to six with a guardian pay no fee for the sights; foreigners get no reduction. In a coach of one's own, from 30 people, 4,000 (https://dmz.paju.go.kr:8443/Home/H20000/H20200/html). From 1 January 2027 it is 12,000 on foot and 15,000 with the lift, for children and youths 9,600 and 12,100, from 65 6,000 and 9,000; January's tickets are sold on the spot alone, and booking is taken up again on 3 January for February (https://dmz.paju.go.kr:8443/Home/H30000/H30100/boardContentsViewIframe?board_key=520). Or by a firm's coach from Seoul with a guide, from 50 dollars for half a day of 7 hours and 65 for a full day with a suspension bridge (https://dmzinsidertour.com/dmz-vs-jsa-access/, prices of December 2026). The Joint Security Area is on neither"}
+  season_rule: {value: "Closed on Mondays, on public holidays that fall on a weekday, and on the days of Seollal and Chuseok", source: "https://dmz.paju.go.kr:8443/Home/H20000/H20100/html", note: "a threat at the border or the weather can stop it at any time"}
+  website: "https://dmz.paju.go.kr:8443/Home/H20000/H20100/html"
+  wikipedia_url: https://en.wikipedia.org/wiki/Korean_Demilitarized_Zone
+  picture: {value: "North Korea from the Dora Observatory, December 2018.jpg", note: "the view of the North from one of the stops"}
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://dmz.paju.go.kr:8443/Home/H20000/H20100/html"
+  - "https://dmz.paju.go.kr:8443/Home/H20000/H20200/html"
+  - "https://dmz.paju.go.kr:8443/Home/H20000/H20300/html"
+  - "https://dmz.paju.go.kr:8443/Home/H10000/H10100/html"
+  - "https://dmz.paju.go.kr:8443/Home/H30000/H30100/boardContentsViewIframe?board_key=520"
+  - "https://dmzinsidertour.com/dmz-vs-jsa-access/"
+  - "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261020/key-govt-led-dmz-projects-remain-stalled-as-unc-denies-clearance-over-safety-risks"
+  - "https://www.dvidshub.net/news/556440/unc-escorts-rok-minister-unification-during-dmz-education-and-peace-trail-visit"
+  - "https://en.wikipedia.org/wiki/Korean_Demilitarized_Zone"
+  - "https://ko.wikipedia.org/wiki/한반도_비무장_지대"
+  - "https://en.wikivoyage.org/wiki/Korean_Demilitarized_Zone"
+unmodelled:
+  - fact: "The city of Paju has run its round of the border, to the Third Tunnel and Dora Observatory, since 2002"
+    class: first-date
+    missing: "the year a tour was first run"
+notes: |
+  A day from Seoul to the edge of the strip, some 250 km long and 4 km wide, that has parted the two Koreas since the armistice of
+  27 July 1953. The item is of the zone itself, which crosses the whole peninsula; the file is of the outing.
+  The city of Paju counts some ten million visitors on its round. The firms' tours from Seoul stop at the
+  Third Tunnel, Dora Observatory and Imjingak, some at a suspension bridge too; on Mondays, when the two first are shut, one of
+  them goes to the Second Tunnel instead.
+  Walks inside the zone itself are another matter: the United Nations Command, which decides who enters its southern half, has let
+  no civilian tour programme into it in three border regions since May 2024, as officials in Seoul said in October 2026. Most of the
+  Peace Trail, from Ganghwa to Goseong, runs south of the zone and is open, the Command said in January 2026; three paths inside it are not.
+  Wikivoyage has a train from Seoul to Dorasan running again since 1 April 2026.

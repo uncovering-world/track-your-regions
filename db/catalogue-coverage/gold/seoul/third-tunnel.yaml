@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: third-tunnel
+ids: {wikidata: Q7784991}
+statements:
+  name: Third Tunnel of Aggression
+  alias: [Third Infiltration Tunnel, 3rd Tunnel, The Third Tunnel, 제3땅굴]
+  shape: point
+  location: {lat: 37.9164, lon: 126.699}
+  placed_in: South Korea > Gyeonggi Province > Paju
+  part_of: {value: dmz-tour, role: member, ordinal: 2, source: "https://dmz.paju.go.kr:8443/Home/H20000/H20300/html"}
+  stood: {from: "1978", source: "https://en.wikipedia.org/wiki/Third_Tunnel_of_Aggression", note: "found in October 1978, unfinished; no page says when the digging began"}
+  construction:
+    - {until: "1978", source: "https://en.wikipedia.org/wiki/Third_Tunnel_of_Aggression", note: "dug from the North and never finished, apparently for a surprise attack on Seoul"}
+    - {from: "1978-06", until: "1978-10", source: "https://en.wikipedia.org/wiki/Third_Tunnel_of_Aggression", note: "the shaft dug from the South to meet it, in four months"}
+  use: {value: show tunnel, source: "https://en.wikipedia.org/wiki/Third_Tunnel_of_Aggression", note: "no page says since when visitors are let in; the city of Paju has run its tours since 2002"}
+  access: {value: restricted, source: "https://dmz.paju.go.kr:8443/Home/H20000/H20100/html", note: "as of December 2026: inside the Civilian Control Zone, so only with the city's bus from Imjingak or a firm's coach, with one's passport. In the round's ticket, until 31 December 2026 9,200 won on foot and 12,200 with the lift on rails, schoolchildren and youths 7,000 and 9,500, from 65 6,200 and 7,700 (https://dmz.paju.go.kr:8443/Home/H20000/H20200/html); from 1 January 2027 12,000 and 15,000, 9,600 and 12,100, 6,000 and 9,000 (https://dmz.paju.go.kr:8443/Home/H30000/H30100/boardContentsViewIframe?board_key=520). The lift runs at 9:20, 10:30, 11:30, 13:00 and 14:00. A steep slope and a low roof: the frail, people with high or low blood pressure or trouble breathing, the pregnant and the drunk may be kept out, and a wheelchair may not get in. No photographs. On 23 December 2026 the way on foot was shut for one day of works (https://dmz.paju.go.kr:8443/Home/H30000/H30100/boardContentsViewIframe?board_key=519)"}
+  season_rule: {value: "Closed on Mondays, on public holidays that fall on a weekday, and on the days of Seollal and Chuseok", source: "https://dmz.paju.go.kr:8443/Home/H20000/H20100/html"}
+  visible: something
+  address: "210-358 Je3ttanggul-ro, Gunnae-myeon, Paju"
+  website: "https://tour.paju.go.kr/user/tour/place/BD_tourPlaceInfoView.do?q_gubun=thema4&menuCode=1&cntntsSn=9"
+  wikipedia_url: https://en.wikipedia.org/wiki/Third_Tunnel_of_Aggression
+  picture: "Third Tunnel of Aggression 01.JPG"
+kinds:
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Third_Tunnel_of_Aggression"
+  - "https://ko.wikipedia.org/wiki/제3땅굴"
+  - "https://de.wikipedia.org/wiki/Dritter_Angriffstunnel"
+  - "https://dmz.paju.go.kr:8443/Home/H20000/H20100/html"
+  - "https://dmz.paju.go.kr:8443/Home/H20000/H20200/html"
+  - "https://dmz.paju.go.kr:8443/Home/H20000/H20300/html"
+  - "https://dmz.paju.go.kr:8443/Home/H10000/H10100/html"
+  - "https://dmz.paju.go.kr:8443/Home/H30000/H30100/boardContentsViewIframe?board_key=516"
+  - "https://dmz.paju.go.kr:8443/Home/H30000/H30100/boardContentsViewIframe?board_key=519"
+  - "https://dmz.paju.go.kr:8443/Home/H30000/H30100/boardContentsViewIframe?board_key=520"
+  - "https://tour.paju.go.kr/user/tour/place/BD_tourPlaceInfoView.do?q_gubun=thema4&menuCode=1&cntntsSn=9"
+unmodelled: []
+notes: |
+  One of four tunnels found under the border, 1,635 m long and some 2 m high and wide, about 73 m under the ground. The diggers had come
+  435 m under the southern side of the zone by the English article; the Korean one has the tunnel run on 400 m south of the zone. Paju's
+  page puts it 52 km from Seoul, the English and the German article 44 km.
+  Kim Bu-seong, who had come over from the North on 5 September 1974, said that he had surveyed a tunnel there. Bores were drilled
+  from 1975, and on 10 June 1978 one of them threw up water with the sound of a blast.
+  South Korea gave it its name. North Korea first denied it, then called it a coal mine; the walls are granite, blackened.
+  An older page of the city's has the tunnel open on Seollal and Chuseok; the page of the tours, followed here, does not.
+  Visitors walk down the southern shaft or ride, and go as far as the last of three concrete walls set at the line.

@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: everland
+ids: {wikidata: Q494673}
+statements:
+  name: Everland
+  alias:
+    - Everland Resort
+    - 에버랜드
+    - {value: Yongin Farmland, from: "1976-04", until: "1996-03", source: "https://en.wikipedia.org/wiki/Everland", note: "also Yongin Natural Farm, 용인자연농원; the months are the Korean article's"}
+  shape: area
+  location: {lat: 37.29518, lon: 127.20445}
+  placed_in: South Korea > Gyeonggi Province > Yongin
+  founded: {from: "1976-04-17", source: "https://ko.wikipedia.org/wiki/에버랜드", note: "the English article has 18 April"}
+  stood: {from: "1976-04-17", source: "https://ko.wikipedia.org/wiki/에버랜드", note: "the English article has 18 April"}
+  construction:
+    - {from: "1968", until: "1976", source: "https://en.wikipedia.org/wiki/Everland", note: "the park; the Korean article has the plan made in 1972"}
+    - {until: "1981", source: "https://en.wikipedia.org/wiki/Everland", note: "the log flume"}
+    - {until: "1982", source: "https://en.wikipedia.org/wiki/Everland", note: "the Space Ferris Wheel, which ran until 2010 by the Korean article, 2011 by the English one"}
+    - {until: "1983", source: "https://en.wikipedia.org/wiki/Everland", note: "the Viking ship"}
+    - {until: "1985-08", source: "https://en.wikipedia.org/wiki/Everland", note: "Global Village, a boat ride past dolls; shut in 2015 and torn down in 2016"}
+    - {until: "1986", source: "https://en.wikipedia.org/wiki/Everland", note: "the Flying Dragon Train"}
+    - {until: "1988", source: "https://en.wikipedia.org/wiki/Everland", note: "the coaster Fantasy Express and, in January, the sledding slope, today Snow Buster"}
+    - {until: "1992", source: "https://en.wikipedia.org/wiki/Everland", note: "the coaster Eagle's Fortress"}
+    - {until: "1994", source: "https://en.wikipedia.org/wiki/Everland", note: "Amazon Express, a ride on rafts"}
+    - {until: "1996-07", source: "https://en.wikipedia.org/wiki/Everland", note: "the water park Caribbean Bay"}
+    - {until: "2008-03", source: "https://en.wikipedia.org/wiki/Everland", note: "T Express, the first wooden coaster of South Korea"}
+    - {until: "2016", source: "https://ko.wikipedia.org/wiki/에버랜드", note: "Panda World"}
+    - {until: "2019", source: "https://ko.wikipedia.org/wiki/에버랜드", note: "the garden on the hill, Haneul Jeongwongil"}
+  use:
+    - {value: theme park, from: "1976-04-17", source: "https://ko.wikipedia.org/wiki/에버랜드"}
+    - {value: zoo, from: "1976-04", source: "https://en.wikipedia.org/wiki/Everland", note: "some 200 species at the opening; today the zone Zootopia"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Yongin", note: "in December 2026 a day ticket is 55,000 won for adults and teenagers and 45,000 for children and the old, ten thousand less than in other months. The zoo is one of the park's zones; the water park Caribbean Bay beside it is another park. This winter's hours stand on the owner's site alone, which shows nothing to a program: not read"}
+  visible: something
+  address: "199 Everland-ro, Pogok-eup, Cheoin-gu, Yongin"
+  website: http://www.everland.com
+  wikipedia_url: https://en.wikipedia.org/wiki/Everland
+  picture: "T Express Everland Resort.jpg"
+  outline: {osm: way/1583862065}
+kinds:
+  theme-parks: {}
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Everland"
+  - "https://ko.wikipedia.org/wiki/에버랜드"
+  - "https://en.wikivoyage.org/wiki/Yongin"
+unmodelled: []
+notes: |
+  South Korea's largest theme park, run by Samsung C&T, in five zones; 5.85 million people came in 2018.
+  It began with an orchard and a safari among lions, and the Korean article counts a pig farm of 1973 to its first pieces. The giant
+  pandas live in Panda World. The coaster T Express drops at 77 degrees; Wikivoyage lists the park's wooden coaster as Monimo Rush.
+  The rose festival is as old as 1985 by the Korean article and 1986 by the English one; tulips come in spring, and lit trees and parades at Christmas.
+  A free shuttle bus runs from the station Jeondae-Everland of the light railway.

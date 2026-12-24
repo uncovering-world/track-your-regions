@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: korean-folk-village
+ids: {wikidata: Q494649}
+statements:
+  name: Korean Folk Village
+  alias: [Hanguk Minsokchon, Minsokchon, 한국민속촌, 韓國民俗村]
+  shape: area
+  location: {lat: 37.25892, lon: 127.1181}
+  placed_in: South Korea > Gyeonggi Province > Yongin
+  founded: {from: "1974-10-03", source: "https://www.koreanfolk.co.kr/about/history"}
+  stood: {from: "1974-10-03", source: "https://www.koreanfolk.co.kr/about/history", note: "opened as a village; the houses are older and were brought from all over the country, or are copies"}
+  construction:
+    - {from: "1973", until: "1974", source: "https://www.koreanfolk.co.kr/about", note: "the village"}
+    - {from: "1979", until: "1990", source: "https://www.koreanfolk.co.kr/about/history", note: "more old houses moved here from other provinces"}
+    - {until: "1995-12", source: "https://www.koreanfolk.co.kr/about/history", note: "the museum of Korean folk life"}
+    - {until: "1997-05", source: "https://www.koreanfolk.co.kr/about/history", note: "the amusement park"}
+    - {until: "1999-05", source: "https://www.koreanfolk.co.kr/about/history", note: "a youth hostel and a convention centre"}
+    - {until: "2001-08", source: "https://www.koreanfolk.co.kr/about/history", note: "the museum of the world's folk life"}
+    - {until: "2002-09", source: "https://www.koreanfolk.co.kr/about/history", note: "the art museum and the sculpture garden"}
+    - {until: "2004-05", source: "https://www.koreanfolk.co.kr/about/history", note: "a hall about the historical series filmed here"}
+    - {until: "2005-08", source: "https://www.koreanfolk.co.kr/about/history", note: "the hall of pottery"}
+    - {until: "2011-05", source: "https://www.koreanfolk.co.kr/about/history", note: "the hall of mask dances"}
+  use:
+    - {value: open-air museum, from: "1974-10-03", source: "https://en.wikipedia.org/wiki/Korean_Folk_Village"}
+    - {value: amusement park, from: "1997-05", source: "https://www.koreanfolk.co.kr/about/history", note: "one part of the grounds"}
+  access: {value: open, source: "https://www.koreanfolk.co.kr/ticket/admission-fees", note: "as of December 2026: a day ticket is 37,000 won on weekdays and 39,000 at weekends, for children from 36 months to primary school 30,000 and 32,000; from 15:00 at weekends in December-March 25,000 and 23,000. Foreigners with their passport pay 22,000 until the end of 2026. Children under 36 months and conscripts on leave are free, with papers to show it. The ticket office shuts an hour before the village. No pets, and no way back in. The hours change with the season and the owner's page did not show them; Wikivoyage has 10:00-19:00"}
+  visible: something
+  address: "90 Minsokchon-ro, Giheung-gu, Yongin"
+  website: https://www.koreanfolk.co.kr/
+  wikipedia_url: https://en.wikipedia.org/wiki/Korean_Folk_Village
+  picture: "Korean Folk House2.jpg"
+  outline: {osm: way/392288060}
+kinds:
+  theme-parks: {}
+  history-museums: {}
+sources:
+  - "https://www.koreanfolk.co.kr/about"
+  - "https://www.koreanfolk.co.kr/about/history"
+  - "https://www.koreanfolk.co.kr/ticket/admission-fees"
+  - "https://www.koreanfolk.co.kr/entertainment/special-events"
+  - "https://en.wikipedia.org/wiki/Korean_Folk_Village"
+  - "https://ko.wikipedia.org/wiki/한국민속촌"
+  - "https://en.wikivoyage.org/wiki/Yongin"
+unmodelled: []
+notes: |
+  A village of the late Joseon time put together from some 270 houses of farmers, landowners and gentry of every province, with nine workshops and people in
+  costume. The English article calls it the first open-air museum built in South Korea; it is a firm's, and calls itself a theme park.
+  Farmers' music, tightrope walking, riding tricks and a wedding are shown twice a day. In the winter of 2026-27 there are two programmes from 28 November to
+  24 January, and rites of the winter solstice from 21 December to 10 January.
+  Historical series such as Moon Embracing the Sun (2012) and Kingdom were filmed here. By the Korean article a ghost event was ended on 15 November 2026 after complaints that it terrified
+  children, and the police looked into it.

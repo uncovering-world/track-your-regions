@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: incheon-chinatown
+ids: {wikidata: Q6014440}
+statements:
+  name: Incheon Chinatown
+  alias: [Chinatown, 인천 차이나타운, 차이나타운, 仁川唐人街]
+  shape: area
+  location: {lat: 37.47636, lon: 126.61819}
+  placed_in: South Korea > Incheon
+  founded: {from: "1884", source: "https://ko.wikipedia.org/wiki/인천_차이나타운", note: "by the treaty on a Chinese concession of 7 March 1884; the port had been opened in 1883"}
+  construction:
+    - {until: "1884~", source: "https://ko.wikipedia.org/wiki/인천_차이나타운", note: "Uiseondang, the shrine of the Chinese merchants, mended and opened again in 2005"}
+    - {until: "1934", source: "https://en.wikipedia.org/wiki/Incheon_Chinatown", note: "the Chinese school, whose lessons began in 1901 by the Korean article"}
+    - {until: "2005", source: "https://en.wikipedia.org/wiki/Incheon_Chinatown", note: "the Korea-China Cultural Center"}
+  use:
+    - {value: Chinese concession, from: "1884", until: "", source: "https://en.wikipedia.org/wiki/Incheon_Chinatown", note: "no page read says when it ended"}
+    - {value: special tourist zone, from: "2001", source: "https://ko.wikipedia.org/wiki/인천_차이나타운"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Incheon", note: "streets, open day and night, free; restaurants and the Jajangmyeon Museum keep hours of their own, which no page read gives"}
+  visible: something
+  address: "by Incheon Station, Jung-gu, today Jemulpo-gu, Incheon"
+  wikipedia_url: https://en.wikipedia.org/wiki/Incheon_Chinatown
+  picture: "Chinatown, incheon 20230430 002.jpg"
+  outline: {osm: way/307656684}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Incheon_Chinatown"
+  - "https://ko.wikipedia.org/wiki/인천_차이나타운"
+  - "https://en.wikivoyage.org/wiki/Incheon"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=74182"
+unmodelled: []
+notes: |
+  The hillside opposite Incheon Station where merchants of Qing China settled when the port was opened, most of them from Shandong. The
+  English article calls it the only official Chinatown of the peninsula. A Chinese gateway 11 m high stands at the way in, a street of murals tells the Three
+  Kingdoms, and a Chinese school founded in 1901 still has some 400 pupils.
+  Jajangmyeon, noodles in a black bean sauce, was sold here from about 1905. The old restaurant Gonghwachun, held to be the first to serve it, is a
+  museum of the dish. The quarter keeps a festival of China in September and one of the dish in October, by the Korean article.
+  A law of 1971 allowed a foreign household one small house and one small shop; big restaurants shut, many Chinese left the country, and the quarter lay poor until
+  the late 1990s, after South Korea and China had taken up relations.
+  About 500 Chinese live in it.

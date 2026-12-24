@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: imjingak
+ids: {wikidata: Q489493}
+statements:
+  name: Imjingak
+  alias: [Imjingak Resort, Imjingak Park, 임진각, 임진각국민관광지, 臨津閣]
+  shape: area
+  location: {lat: 37.88958, lon: 126.74011}
+  placed_in: South Korea > Gyeonggi Province > Paju
+  part_of: {value: dmz-tour, role: member, ordinal: 1, source: "https://dmz.paju.go.kr:8443/Home/H20000/H20300/html", note: "the start and the end of the round"}
+  stood: {from: "1972", source: "https://en.wikipedia.org/wiki/Imjingak"}
+  construction:
+    - {until: "1953", source: "https://tour.paju.go.kr/user/tour/place/BD_tourPlaceInfoView.do?q_gubunCode=1008&areaSe=1001&cntntsSn=2", note: "the Freedom Bridge, 83 m of timber and iron put up for the return of the prisoners, before there was a park"}
+    - {until: "1972", source: "https://en.wikipedia.org/wiki/Imjingak", note: "the park, for those whom the border keeps from their home towns"}
+    - {until: "1975-10-03", source: "https://en.wikipedia.org/wiki/Imjingak", note: "the monument to the American forces in the war"}
+    - {until: "1979-12-30", source: "https://tour.paju.go.kr/user/tour/place/BD_tourPlaceInfoView.do?q_gubunCode=1008&areaSe=1001&cntntsSn=2", note: "the monument of the battles on the Imjin"}
+    - {until: "1981-11-24", source: "https://tour.paju.go.kr/user/tour/place/BD_tourPlaceInfoView.do?q_gubunCode=1008&areaSe=1001&cntntsSn=2", note: "the memorial of the American 2nd Infantry Division"}
+    - {until: "1984-10-05", source: "https://tour.paju.go.kr/user/tour/place/BD_tourPlaceInfoView.do?q_gubunCode=1008&areaSe=1001&cntntsSn=2", note: "the tower for the 17 killed by a North Korean bomb at the Aung San national cemetery in Burma on 9 October 1983"}
+    - {until: "1997-05-24", source: "https://en.wikipedia.org/wiki/Imjingak", note: "the memorial of the Japanese American veterans, dedicated in 2001"}
+    - {until: "2000-01-01", source: "https://tour.paju.go.kr/user/tour/place/BD_tourPlaceInfoView.do?q_gubunCode=1008&areaSe=1001&cntntsSn=2", note: "the Peace Bell of 21 tons in its wooden pavilion, first rung that day"}
+  commemorates: {value: Q8663, source: "https://en.wikipedia.org/wiki/Imjingak", note: "the Korean War and those it divided"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Korean_Demilitarized_Zone", note: "9:00-18:00 daily by Wikivoyage, for the house with the lookout; no pass is needed, unlike for the zone further north. No page read names an entrance fee for the grounds; a car pays 2,000 won to park, a small one 1,000 and a coach 5,000, by the city's undated page (https://tour.paju.go.kr/user/tour/place/BD_tourPlaceInfoView.do?q_gubunCode=1008&areaSe=1001&cntntsSn=2, read in December 2026). The tickets of the DMZ tour are sold here from 9:00 to 14:30, not on Mondays (https://dmz.paju.go.kr:8443/Home/H20000/H20100/html)"}
+  visible: something
+  address: "148-53 Imjingak-ro, Munsan-eup, Paju"
+  website: "https://tour.paju.go.kr/user/tour/place/BD_tourPlaceInfoView.do?q_gubunCode=1008&areaSe=1001&cntntsSn=2"
+  wikipedia_url: https://en.wikipedia.org/wiki/Imjingak
+  picture: "Imjingak 001.jpg"
+  outline: {osm: way/499779122}
+kinds:
+  monuments-and-memorials: {type: memorial}
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Imjingak"
+  - "https://ko.wikipedia.org/wiki/임진각국민관광지"
+  - "https://en.wikivoyage.org/wiki/Korean_Demilitarized_Zone"
+  - "https://en.wikivoyage.org/wiki/Paju"
+  - "https://dmz.paju.go.kr:8443/Home/H20000/H20100/html"
+  - "https://dmz.paju.go.kr:8443/Home/H20000/H20300/html"
+  - "https://dmz.paju.go.kr:8443/Home/H10000/H10400/html"
+  - "https://tour.paju.go.kr/user/tour/place/BD_tourPlaceInfoView.do?q_gubunCode=1008&areaSe=1001&cntntsSn=2"
+unmodelled: []
+notes: |
+  A park on the Imjin River by the old railway to the North, with many monuments of the war, among them those of two American
+  units and of the men of Guam, a deck for the view, a restaurant and a small amusement park. Some 1.2 million people a year come by
+  the English article.
+  Over the Freedom Bridge 12,773 prisoners came home in 1953; until 1998 the railway bridge it led to and the army's Liberty Bridge
+  were the only ways to the zone.
+  Here stands the engine of the last train of the war to cross the border, stranded on 31 December 1950 and destroyed at Jangdan station
+  on American orders. It lay in the zone for over half a century, with some 1,020 bullet marks, was registered as heritage in 2004 and then
+  moved here.
+  At the altar Mangbaedan families from the North bow to their forebears at New Year and at Chuseok.
+  The name takes in the park Pyeonghwa Nuri and the Peace Bell too. A cable car of 850 m crosses the river from here into the Civilian
+  Control Zone, to two lookouts; no page read gives its price. Wikivoyage has the festival of Paju's Jangdan beans on its square, in
+  2026 on 27-29 November.

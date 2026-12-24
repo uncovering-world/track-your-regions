@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hwaseong-fortress
+ids: {wikidata: Q482423, whc: "817"}
+statements:
+  name: Hwaseong Fortress
+  alias: [Suwon Hwaseong, Suwon Hwaseong Fortress, 수원 화성, 화성, 水原 華城]
+  shape: area
+  location: {lat: 37.28073, lon: 127.0102}
+  placed_in: South Korea > Gyeonggi Province > Suwon
+  stood: {from: "1796-10-10", source: "https://ko.wikipedia.org/wiki/수원_화성", note: "the day as the article itself converts it, from the 10th of the 9th month by the old calendar; parts were damaged or lost under Japanese rule and in the Korean War, and most was mended or rebuilt in 1975-1979 after the record of its building (https://www.swcf.or.kr/?p=4)"}
+  construction:
+    - {from: "1789", until: "1796", source: "https://www.swcf.or.kr/?p=62", note: "the temporary palace, Haenggung, begun as an office and enlarged to some 600 bays"}
+    - {from: "1794", until: "1796-10-10", source: "https://ko.wikipedia.org/wiki/수원_화성", note: "the wall, begun in the 1st month of the old calendar (https://www.swcf.or.kr/?p=4)"}
+    - {from: "1794", until: "1794", source: "https://ko.wikipedia.org/wiki/수원_화성", note: "Seojangdae, the western command post"}
+    - {from: "1794", until: "1794", source: "https://ko.wikipedia.org/wiki/수원_화성", note: "Banghwasuryujeong, the pavilion on the north-east corner"}
+    - {from: "1794", until: "1795", source: "https://ko.wikipedia.org/wiki/수원_화성", note: "Hwahongmun, the northern water gate with seven arches"}
+    - {from: "1795", until: "1795", source: "https://ko.wikipedia.org/wiki/수원_화성", note: "Dongjangdae, the eastern command post"}
+    - {from: "1794", until: "1796", source: "https://ko.wikipedia.org/wiki/수원_화성", note: "Namsumun, the southern water gate; swept away by the floods of 1846 and 1922 (https://en.wikipedia.org/wiki/Hwaseong_Fortress)"}
+    - {until: "1796", source: "https://ko.wikipedia.org/wiki/수원_화성", note: "Seobuk Gongsimdon, the north-western watchtower"}
+    - {until: "1796", source: "https://ko.wikipedia.org/wiki/수원_화성", note: "Bongdon, the beacon tower with five chimneys"}
+    - {from: "1975", until: "1979", source: "https://www.swcf.or.kr/?p=4", note: "the wall and most of its works rebuilt or mended"}
+    - {until: "1978", source: "https://ko.wikipedia.org/wiki/수원_화성", note: "Changnyongmun, the east gate, rebuilt after the Korean War"}
+    - {from: "1996", until: "2002", source: "https://www.swcf.or.kr/?p=62", note: "the middle of the temporary palace rebuilt; the English article has it opened in October 2003"}
+    - {until: "2007", source: "https://en.wikipedia.org/wiki/Hwaseong_Fortress", note: "Seojangdae rebuilt after an arsonist's fire on 1 May 2006"}
+    - {until: "2008", source: "https://ko.wikipedia.org/wiki/수원_화성", note: "Yeomingak, the bell pavilion, rebuilt"}
+    - {from: "2010-06", until: "2012-06", source: "https://en.wikipedia.org/wiki/Hwaseong_Fortress", note: "Namsumun rebuilt"}
+    - {from: "2016", until: "2024-04-23", source: "https://ko.wikipedia.org/wiki/수원_화성", note: "the rest of the temporary palace rebuilt; the start is the owner's (https://www.swcf.or.kr/?p=62)"}
+  maker:
+    - {value: Jeong Yak-yong, role: designer, source: "https://www.swcf.or.kr/?p=4", note: "his plan of 1793 was the guide to the work"}
+  use:
+    - {value: fortress and walled town, from: "1796", until: "", source: "https://www.swcf.or.kr/?p=4", note: "no page read says when it was given up as a fortress"}
+    - {value: residence of the kings on their journeys, from: "1789", until: "", source: "https://www.swcf.or.kr/?p=62", note: "the temporary palace, also the office of the town; King Jeongjo stayed here on his visits to his father's tomb until 1800, and later kings after him"}
+    - {value: hospital and police station, from: "1911", until: "", source: "https://www.swcf.or.kr/?p=62", note: "in the temporary palace, most of which was pulled down for a new hospital in the 1920s; no page read gives the end"}
+  length_km: {value: 5.744, source: "https://www.swcf.or.kr/?p=4", note: "round the wall"}
+  access: {value: open, source: "https://www.swcf.or.kr/?p=65", note: "as of December 2026: the wall is free and open day and night all year. The temporary palace 9:00-18:00 every day, last entry an hour before; 2,000 won, youths and soldiers 1,500, children 1,000, in groups of 20 1,500, 1,200 and 800; with two museums of the city 4,000, 2,500 and 1,000. Free under 7, from 65, in hanbok and on the last Wednesday of the month. The evening opening of 2026, Friday to Sunday and on public holidays, 18:00-21:30, ended on 1 November. The tourist train is 6,000, 3,500 and 2,000, ten arrows at the archery ground 3,000"}
+  visible: something
+  address: "Jangan-dong, Paldal-gu, Suwon"
+  website: "https://www.swcf.or.kr/?p=58"
+  wikipedia_url: https://en.wikipedia.org/wiki/Hwaseong_Fortress
+  picture: "Bukseoporu 20081008.JPG"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1997", source: "https://en.wikipedia.org/wiki/Hwaseong_Fortress"}
+    criterion: [ii, iii]
+  castles-and-fortresses: {}
+  city-gates-and-walls: {}
+sources:
+  - "https://www.swcf.or.kr/?p=4"
+  - "https://www.swcf.or.kr/?p=58"
+  - "https://www.swcf.or.kr/?p=62"
+  - "https://www.swcf.or.kr/?p=65"
+  - "https://www.swcf.or.kr/?p=66"
+  - "https://en.wikipedia.org/wiki/Hwaseong_Fortress"
+  - "https://ko.wikipedia.org/wiki/수원_화성"
+  - "https://de.wikipedia.org/wiki/Festung_Hwaseong"
+  - "https://en.wikivoyage.org/wiki/Suwon"
+unmodelled: []
+notes: |
+  King Jeongjo had the town of Suwon moved to make room for the tomb of his father, Prince Sado, and walled the new one. The minister Chae Je-gong
+  had charge of the work and Jo Sim-tae led it. Its record, printed in 1801 with drawings, costs and wages, let the wall be rebuilt as it was, and
+  by the English article it is on the World Heritage list for that, though much of it is new.
+  Of the 49 works on the wall six are gone and were not rebuilt: a watchtower, a hidden gate, two towers beside a gate and two culverts.
+  The whole round of the wall can be walked, in two to three hours by Wikivoyage; it is broken at Paldalmun in the south, where the gate
+  stands alone in the traffic. Bridges carry the walk over three roads. The western part climbs the hill Paldalsan to Seojangdae.
+  Janganmun in the north is the main gate, the one that met the king first. Of the temporary palace only Nangnamheon and Noraedang are old.
+  The Korean article gives the single works of 1794-1796 days of the old calendar without converting them, so their years alone are stated.

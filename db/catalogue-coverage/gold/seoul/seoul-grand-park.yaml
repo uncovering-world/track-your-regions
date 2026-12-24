@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seoul-grand-park
+ids: {wikidata: Q495391}
+statements:
+  name: Seoul Grand Park
+  alias: [Gwacheon Seoul Grand Park, Seoul Daegongwon, 서울대공원, 서울大公園]
+  shape: area
+  location: {lat: 37.43056, lon: 127.01722}
+  placed_in: {value: South Korea > Gyeonggi Province > Gwacheon, source: "https://ko.wikipedia.org/wiki/서울대공원", note: "outside Seoul, though the city of Seoul runs it"}
+  founded: {from: "1984-05-01", source: "https://grandpark.seoul.go.kr/conts/contsView/ko/S001002001002.do", note: "the zoo is the heir of Korea's first, opened on 1 November 1909 in the palace Changgyeonggung"}
+  stood: {from: "1984-05-01", source: "https://grandpark.seoul.go.kr/conts/contsView/ko/S001002001002.do"}
+  construction:
+    - {from: "1978-10-30", until: "1984-05-01", source: "https://ko.wikipedia.org/wiki/서울대공원", note: "the park and its zoo; the English article has the work begun in 1979"}
+    - {until: "1985-05-01", source: "https://ko.wikipedia.org/wiki/서울대공원", note: "the botanical garden"}
+    - {until: "1986-08-25", source: "https://ko.wikipedia.org/wiki/서울대공원", note: "the National Museum of Modern and Contemporary Art, today its Gwacheon branch"}
+    - {until: "1988-05-11", source: "https://ko.wikipedia.org/wiki/서울대공원", note: "the amusement park Seoul Land; the English article has 1987 in one place"}
+    - {until: "1991-07-12", source: "https://ko.wikipedia.org/wiki/서울대공원", note: "the chairlift"}
+    - {until: "1992-12-01", source: "https://ko.wikipedia.org/wiki/서울대공원", note: "the hall of animal and plant specimens"}
+    - {until: "1994-07-09", source: "https://ko.wikipedia.org/wiki/서울대공원", note: "the forest walk"}
+  use: {value: public park and zoo, from: "1984-05-01", source: "https://grandpark.seoul.go.kr/conts/contsView/ko/S001002001002.do"}
+  access: {value: open, source: "https://grandpark.seoul.go.kr/conts/contsView/ko/S001001001001.do", note: "as of December 2026: open every day of the year. The fee page names no price for the park itself, only for its parts. Zoo with botanical garden 5,000 won, at 13-18 3,000, at 6-12 2,000; the Theme Garden with roses and a children's zoo 2,000, 1,500 and 1,000; both free to 5 and from 65, and up to 30 per cent less in groups of 30. In November-February 9:00-17:00, in March-April and September-October 9:00-18:00, in May-August 9:00-19:00, last entry an hour before; the greenhouse 10:00-17:00, last entry 16:30. The museum of modern art has a door of its own, 3,000 won, free to 24, from 65 and for undergraduates, 10:00-18:00, closed on Mondays and 1 January. So has Seoul Land, a firm's park, 52,000 won for a day, at 13-18 46,000, for children 43,000, from 16:00 45,000, 39,000 and 36,000, with hours that change by the day (https://en.wikivoyage.org/wiki/Gwacheon)"}
+  visible: something
+  address: "102 Daegongwongwangjang-ro, Gwacheon"
+  website: https://grandpark.seoul.go.kr/main/en.do
+  wikipedia_url: https://en.wikipedia.org/wiki/Seoul_Grand_Park
+  picture: "Seoul Grand Park.jpg"
+kinds:
+  zoos-and-aquariums: {}
+  parks-and-gardens: {type: park}
+sources:
+  - "https://grandpark.seoul.go.kr/conts/contsView/ko/S001001001001.do"
+  - "https://grandpark.seoul.go.kr/conts/contsView/ko/S001002001002.do"
+  - "https://grandpark.seoul.go.kr/conts/contsView/ko/S001002001001.do"
+  - "https://grandpark.seoul.go.kr/conts/contsView/ko/S001003001002.do"
+  - "https://grandpark.seoul.go.kr/board/view/ko/S001001003007/B030.do?&bbs_type=DF&bbs_no=107230&cate_cd="
+  - "https://en.wikipedia.org/wiki/Seoul_Grand_Park"
+  - "https://ko.wikipedia.org/wiki/서울대공원"
+  - "https://en.wikivoyage.org/wiki/Gwacheon"
+unmodelled:
+  - fact: "At Seoul Grand Park the chairlift is planned to stop for good on 27 December 2026, by a notice of 3 April 2026 that says the day may change, and a cable car is to take its place; more road trains are planned from January 2027"
+    class: part-state
+    missing: "the end of a lift inside a park that stays open"
+notes: |
+  A park in the hills south of Seoul with the country's largest zoo, a botanical garden, a rose garden, a campsite and walks round a lake and
+  through the forest. Seoul Zoo, a name the zoo has borne since 1 May 2009, is a part of it;
+  the museum and Seoul Land lie in it too, each with a door and a ticket of its own.
+  The animals came from the zoo the Japanese had put into Changgyeonggung, when that palace was to be restored; the plan was made known in
+  February 1977. About 1.35 million people a year visit the zoo.
+  A tiger killed a keeper on 24 November 2013. In the same year the zoo let a dolphin that had been caught unlawfully go free off Jeju.

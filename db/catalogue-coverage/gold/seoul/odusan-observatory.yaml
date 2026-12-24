@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: odusan-observatory
+ids: {wikidata: Q625886}
+statements:
+  name: Odusan Unification Observatory
+  alias: [Odusan Observatory, Odusan Unification Tower, 오두산 통일전망대, 오두산통일전망대, 烏頭山 統一展望臺]
+  shape: point
+  location: {lat: 37.77314, lon: 126.67725}
+  placed_in: South Korea > Gyeonggi Province > Paju
+  stood: {from: "1992-09-08", source: "https://www.jmd.co.kr/introduce/introduce02.asp"}
+  founded: {from: "1992-09-08", source: "https://www.jmd.co.kr/introduce/introduce02.asp"}
+  construction:
+    - {from: "1991-06-04", until: "1992-09-08", source: "https://www.jmd.co.kr/introduce/introduce02.asp"}
+    - {until: "1992-10-20", source: "https://www.jmd.co.kr/introduce/introduce02.asp", note: "the statue of Cho Man-sik"}
+    - {until: "1995-08-15", source: "https://www.jmd.co.kr/introduce/introduce02.asp", note: "a stone with a wish for unification"}
+    - {until: "2010-01-01", source: "https://www.jmd.co.kr/introduce/introduce02.asp", note: "a flagpole of 35 m"}
+    - {until: "2024-08-01", source: "https://www.jmd.co.kr/introduce/introduce02.asp", note: "the monument of the day of the refugees from the North"}
+  use: {value: lookout and exhibition on the division of Korea, from: "1992-09-08", source: "https://www.jmd.co.kr/introduce/introduce02.asp"}
+  access: {value: open, source: "https://www.jmd.co.kr/information/info01.asp", note: "free for all since 1 January 2024. In November-February 10:00-17:00, last entry 16:30; in March-October 9:30-17:30, last entry 17:00. Inside the Civilian Control Zone, so the hours are strict, but no pass is asked for on the owner's page (read in December 2026). At weekends and on public holidays the owner advises the morning: in the afternoon one waits an hour or more for a parking place. No pets but guide dogs"}
+  season_rule: {value: "Closed on Mondays; when a public holiday falls on one, on the next day", source: "https://www.jmd.co.kr/information/info01.asp"}
+  visible: something
+  address: "369 Pilseung-ro, Tanhyeon-myeon, Paju"
+  website: https://www.jmd.co.kr/
+  wikipedia_url: https://ko.wikipedia.org/wiki/오두산_통일전망대
+  picture: {value: "Odusan Mt. Unification Observatory.jpg", note: "the view north from it; no picture of the house was found on Commons in December 2026"}
+kinds:
+  viewpoints: {}
+sources:
+  - "https://www.jmd.co.kr/introduce/introduce02.asp"
+  - "https://www.jmd.co.kr/information/info01.asp"
+  - "https://www.jmd.co.kr/boad/bd_news/1/egoread.asp?bd=1&seq=5897"
+  - "https://www.jmd.co.kr/boad/bd_news/1/egoread.asp?bd=1&seq=5868"
+  - "https://ko.wikipedia.org/wiki/오두산_통일전망대"
+  - "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=107341"
+  - "https://en.wikivoyage.org/wiki/Paju"
+  - "https://en.wikivoyage.org/wiki/Korean_Demilitarized_Zone"
+unmodelled: []
+notes: |
+  A round lookout on a hill where the Han and the Imjin meet; North Korea lies over the water, with Mount Songak by Kaesong to be seen
+  on a clear day. The floors below show life in the North and the history of the division. The house has four storeys and a cellar.
+  A free shuttle bus climbs from the car park; the owner put up its winter timetable on 29 November 2026.
+  The Korean article still says that it has shut on no day since 1 May 2005, the tourist office gives 9:00-17:00, and
+  Wikivoyage has it shut in December and January; the owner's page is followed. President Roh Tae-woo came to the opening. The owner counted the 500,000th visitor of 2026 by 8 November.
+  Around it lie remains of an old fortress, Odusanseong.

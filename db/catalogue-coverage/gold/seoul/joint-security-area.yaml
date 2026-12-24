@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: joint-security-area
+ids: {wikidata: Q493835}
+statements:
+  name: Joint Security Area
+  alias: [JSA, Joint Security Area at Panmunjom, Panmunjom, Panmunjeom, Truce Village, 공동경비구역, 판문점, 共同警備區域, 板門店]
+  shape: area
+  location: {lat: 37.95583, lon: 126.67667}
+  placed_in:
+    - {value: South Korea > Gyeonggi Province > Paju, source: "https://ko.wikipedia.org/wiki/판문점", note: "Jinseo-myeon by South Korea's division; the page says that the administration of neither state reaches in"}
+    - {value: North Korea > Kaesong, source: "https://ko.wikipedia.org/wiki/판문점", note: "Panmun district by North Korea's division; the demarcation line runs through the middle"}
+  stood: {from: "1953-10", source: "https://ko.wikipedia.org/wiki/공동경비구역", note: "agreed on by the Military Armistice Commission at its 25th meeting; the English article counts from the armistice of 27 July 1953"}
+  construction:
+    - {until: "1964", source: "https://ko.wikipedia.org/wiki/공동경비구역", note: "a hexagonal pavilion on the northern side, put up when the North began to show the place to the public and pulled down in 1969"}
+    - {until: "1965", source: "https://de.wikipedia.org/wiki/Panmunjeom", note: "the first Freedom House on the southern side, a pavilion with two wings; the pavilion was moved aside for the new house"}
+    - {until: "1969", source: "https://ko.wikipedia.org/wiki/공동경비구역", note: "Panmungak, the main building of the North"}
+    - {until: "1976", source: "https://ko.wikipedia.org/wiki/공동경비구역", note: "the 72-Hour Bridge, by which the North comes in since the area was divided"}
+    - {until: "1985", source: "https://ko.wikipedia.org/wiki/공동경비구역", note: "Tongilgak, the North's house for talks"}
+    - {until: "1989", source: "https://ko.wikipedia.org/wiki/공동경비구역", note: "the Peace House, the South's house for talks"}
+    - {from: "1994", until: "1994-12", source: "https://ko.wikipedia.org/wiki/공동경비구역", note: "Panmungak made deeper and raised to three storeys"}
+    - {until: "1998", source: "https://ko.wikipedia.org/wiki/공동경비구역", note: "the Freedom House of today, of four storeys"}
+  use:
+    - {value: seat of the Military Armistice Commission, from: "1953", until: "1991-03", source: "https://en.wikipedia.org/wiki/Joint_Security_Area", note: "the North has come to no meeting since"}
+    - {value: meeting place of the two Koreas, source: "https://en.wikipedia.org/wiki/Joint_Security_Area"}
+  closure: {from: "2023-07", source: "https://www.koreatimes.co.kr/lifestyle/travel-food/20250515/tour-program-to-panmunjom-to-be-resumed-this-week", note: "to the tours anybody could book, after the American soldier Travis King ran across the line from one on 18 July 2023. A programme for chosen groups ran from 22 November 2023 for about a week, and from 16 May 2025 for visitors tied to the ministry's policy; foreigners, veterans among them, came by an irregular programme in between. No page read says that the general public of South Korea is let in again; for foreigners Wikivoyage has a few tours again in November 2025 (see access)"}
+  access: {value: none, source: "https://dmzinsidertour.com/dmz-vs-jsa-access/", note: "closed to visitors as of 10 November 2026, by a travel guide's page, the newest found. It is not settled: the guide earns by sending people to other tours, and rests on the listings of one firm, VIP Travel, whose tour with the letters JSA goes to an indoor museum and does not enter. It does not name the firm Koridoor, which Wikivoyage has as the only one let in, as of November 2025: one tour every two weeks, the conference rooms left out, 160 dollars, booked at least 4 days ahead (https://en.wikivoyage.org/wiki/Panmunjom). Koridoor's own site bars programs and was not read, and no page of 2026 from the United Nations Command or the ministry was found that says who is let in. By Wikivoyage a South Korean needs at least two months' notice, and citizens of many states, China, India and Russia among them, a copy of the passport four days ahead; of the way from the North it tells with no date. Before the stop the tours ran on Tuesday, Wednesday, Friday and Saturday, six times a day (https://www.koreatimes.co.kr/southkorea/society/20231121/tours-to-panmunjom-to-partially-resume-after-4-month-hiatus)"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Joint_Security_Area
+  picture: "070401 Panmunjeom3.jpg"
+  outline: {osm: way/409906022}
+kinds:
+  historical-sites: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/공동경비구역"
+  - "https://ko.wikipedia.org/wiki/판문점"
+  - "https://en.wikipedia.org/wiki/Joint_Security_Area"
+  - "https://en.wikipedia.org/wiki/Panmunjom"
+  - "https://de.wikipedia.org/wiki/Panmunjeom"
+  - "https://dmzinsidertour.com/dmz-vs-jsa-access/"
+  - "https://www.koreatimes.co.kr/southkorea/society/20231121/tours-to-panmunjom-to-partially-resume-after-4-month-hiatus"
+  - "https://www.koreatimes.co.kr/lifestyle/travel-food/20250515/tour-program-to-panmunjom-to-be-resumed-this-week"
+  - "https://www.koreatimes.co.kr/southkorea/defense/20260128/unc-asserts-authority-in-dmz-as-ruling-party-pushes-for-civilian-access"
+  - "https://www.dvidshub.net/news/556440/unc-escorts-rok-minister-unification-during-dmz-education-and-peace-trail-visit"
+  - "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20250318/unification-ministry-expected-to-resume-panmunjom-tour-next-month"
+  - "https://en.wikivoyage.org/wiki/Panmunjom"
+unmodelled: []
+notes: |
+  The one piece of the Demilitarized Zone where soldiers of the two Koreas stand face to face: some 800 m across, with seven
+  temporary huts put up on the demarcation line itself after the armistice, four grey ones kept by the North and three blue ones by the
+  United Nations Command. The Korean article gives 800 m from east to west and 400 m from north to south, the
+  English and the German one 800 m and a round shape. The United Nations Command runs it.
+  At first both sides moved freely in all of it. On 18 August 1976 North Korean guards killed two American officers, Bonifas and
+  Barrett, who were having a tree pruned, and since then the line divides the area too. Prisoners of the war had gone home in
+  1953 over the Bridge of No Return, at its edge.
+  Kim Jong Un and Moon Jae-in met here on 27 April and 26 May 2018, and in October 2018 mines, weapons and guard posts were
+  taken away, with 35 unarmed guards left on each side. At the end of November 2023 the North's soldiers began to carry heavy firearms
+  here again. Donald Trump met Kim here on 30 June 2019 and stepped over the line.
+  The village of Panmunjom, where the talks were held and the armistice signed, lay some 800 m further north (the Korean article on
+  it has 1.5 km) and is gone; the house of the signing is North Korea's Peace Museum.
+  The United Nations Command said in January 2026 that nobody enters the southern half of the zone without its leave, against a
+  bill of the ruling party in Seoul.

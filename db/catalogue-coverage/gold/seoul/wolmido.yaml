@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wolmido
+ids: {wikidata: Q623728}
+statements:
+  name: Wolmido
+  alias: [Wolmi Island, Wolmido Island, Roze Island, 월미도, 月尾島]
+  shape: area
+  location: {value: {lat: 37.472311, lon: 126.602314}, source: "https://en.wikipedia.org/wiki/Wolmido", note: "Wikidata's point lies some 11 km to the west"}
+  placed_in: South Korea > Incheon
+  construction:
+    - {until: "1656", source: "https://ko.wikipedia.org/wiki/월미도", note: "Wolmi Haenggung, a palace for the king's flight to Ganghwa, renewed in 1695 and gone; its site is not known"}
+    - {until: "1906", source: "https://ko.wikipedia.org/wiki/월미도", note: "the railway to Incheon Station, the first link with the land, taken away in 1911"}
+    - {until: "1917", source: "https://ko.wikipedia.org/wiki/월미도", note: "the breakwater to the land in its place"}
+    - {until: "1923-07-10", source: "https://ko.wikipedia.org/wiki/월미도", note: "the sea-water baths, Wolmi Jotang, gone"}
+    - {until: "1989-07-02", source: "https://ko.wikipedia.org/wiki/월미도", note: "Culture Street, the promenade on the sea"}
+    - {until: "1992", source: "https://ko.wikipedia.org/wiki/월미도", note: "the amusement park MyLand, one half of which has been Wolmi Theme Park since 2009"}
+    - {until: "2001", source: "https://ko.wikipedia.org/wiki/월미도", note: "Wolmi Park, on the hill the navy had left"}
+    - {until: "2008", source: "https://ko.wikipedia.org/wiki/월미도", note: "the Museum of Korea Emigration History"}
+    - {until: "2019", source: "https://en.wikipedia.org/wiki/Wolmido", note: "the monorail from the land"}
+  use:
+    - {value: military base, from: "1904-08", until: "", source: "https://ko.wikipedia.org/wiki/월미도", note: "of the Japanese army, which moved the village out of its way; no page read gives the end"}
+    - {value: pleasure ground, from: "1918", until: "", source: "https://ko.wikipedia.org/wiki/월미도", note: "of the Japanese colony, for those who could pay; no page read gives the end"}
+    - {value: military base, from: "1950-09", until: "2001", source: "https://ko.wikipedia.org/wiki/월미도", note: "American until 20 July 1971, then of the Korean navy"}
+    - {value: public park and promenade, from: "2001", source: "https://ko.wikipedia.org/wiki/월미도", note: "the promenade since 1989"}
+  access: {value: open, source: "https://ko.wikipedia.org/wiki/월미도", note: "part of the town: the promenade is a street without cars, the hill a public park, and the amusement parks take no entrance fee, each ride being paid. No page of 2026 read gives hours or the prices of the rides, the monorail or the museum"}
+  visible: something
+  address: "81 Wolmimunhwa-ro, Jemulpo-gu, Incheon"
+  wikipedia_url: https://en.wikipedia.org/wiki/Wolmido
+  picture: "Walmido promenade.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wolmido"
+  - "https://ko.wikipedia.org/wiki/월미도"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=74182"
+  - "https://en.wikivoyage.org/wiki/Incheon"
+unmodelled: []
+notes: |
+  Once an island of 0.7 square km before the harbour of Incheon, today joined to the land by fill: a wooded hill with a promenade, fish restaurants, amusement
+  parks known for a wild ship swing, and a cruise boat.
+  Whoever came to Seoul by sea passed it: French warships anchored by it in 1866, and the war of Japan and Russia
+  began in its waters on 9 February 1904. The island is called Roze after the French admiral.
+  On 10 September 1950 American planes dropped 95 tanks of napalm on its village, and by the finding of the state's Truth Commission of 2008 about a hundred of its
+  people died; the landing of Incheon began on this shore on 15 September. The survivors were never let back to their land, and since 2004 they have
+  held a protest before the park.
+  The English article has 93 bombs and several hundred dead, and a road to the land built in 1989; the Korean one has the first link in 1906.

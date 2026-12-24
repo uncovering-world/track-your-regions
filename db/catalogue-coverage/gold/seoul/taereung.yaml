@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taereung
+ids: {wikidata: Q108762158}
+statements:
+  name: Taereung and Gangneung Royal Tombs
+  alias: [Taereung, Taegangneung, Taereung Royal Tomb, Gangneung Royal Tomb, 태릉, 태강릉, 서울 태릉과 강릉, 泰康陵]
+  shape: area
+  location: {lat: 37.635, lon: 127.10333}
+  placed_in: South Korea > Seoul
+  part_of: {value: royal-tombs-of-the-joseon-dynasty, role: component, source: "https://en.wikipedia.org/wiki/Royal_Tombs_of_the_Joseon_Dynasty"}
+  stood: {from: "1565", source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026045247008270"}
+  construction:
+    - {until: "1565", source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026045247008270", note: "Taereung, the single mound of Queen Munjeong"}
+    - {until: "1567", source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026045201330406", note: "Gangneung, the mound of King Myeongjong, on the hill east of his mother's"}
+    - {until: "1575", source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026045201330406", note: "Gangneung, the mound of Queen Insun beside his"}
+    - {until: "1994", source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026045247008270", note: "Taereung, the hall for the rites, rebuilt; the old one was lost in the Korean War"}
+  use: {value: royal tomb, from: "1565", source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026045247008270"}
+  commemorates:
+    - {value: Q486286, source: "https://royal.khs.go.kr/ROYAL/contents/R106010000.do", note: "Queen Munjeong, third wife of King Jungjong; Taereung, 1565"}
+    - {value: Q483641, source: "https://royal.khs.go.kr/ROYAL/contents/R106010000.do", note: "King Myeongjong, the 13th king, her son; Gangneung, the western mound, 1567"}
+    - {value: Q484749, source: "https://royal.khs.go.kr/ROYAL/contents/R106010000.do", note: "Queen Insun, his wife; Gangneung, the eastern mound, 1575"}
+  access: {value: open, source: "https://royal.khs.go.kr/ROYAL/contents/R703000000.do", note: "as of December 2026: 1,000 won with the museum, in groups of ten 800; free for Koreans to 24, foreigners to 18, all from 65, anyone in hanbok, and everybody on Wednesdays. In November-January 9:00-17:30, in February-May and September-October to 18:00, in June-August to 18:30, last entry an hour before (https://royal.khs.go.kr/ROYAL/contents/R702000000.do). The museum of the royal tombs at the entrance shuts at 17:20 in winter, with tours at 11:00 and 15:00 from Tuesday to Sunday (https://royal.khs.go.kr/ROYAL/contents/R106040000.do?groupCode=rtm). At Taereung alone, walks with a guide in Korean on Saturdays at 10:00 and 14:00 from March to December, and on Sundays at 14:00 in March-June and September-November; the mound itself is seen only on them (https://royal.khs.go.kr/ROYAL/contents/R706060000.do)"}
+  season_rule: {value: "Closed on Mondays; when a public holiday falls on one, on the next day that is none", source: "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"}
+  visible: something
+  address: "681 Hwarang-ro, Nowon-gu, Seoul"
+  website: "https://royal.khs.go.kr/ROYAL/contents/R106020000.do?schBdcode=rtm&pageType=story&bdProgramCode=storyCtg7&returnPage=subMain&schBdIdx=20231026045247008270&schIdx=8"
+  wikipedia_url: https://ko.wikipedia.org/wiki/태강릉
+  picture: "태강릉.jpg"
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026045247008270"
+  - "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026045201330406"
+  - "https://royal.khs.go.kr/ROYAL/contents/R106010000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R106040000.do?groupCode=rtm"
+  - "https://royal.khs.go.kr/ROYAL/contents/R703000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R706060000.do"
+  - "https://ko.wikipedia.org/wiki/태강릉"
+  - "https://en.wikipedia.org/wiki/Royal_Tombs_of_the_Joseon_Dynasty"
+unmodelled: []
+notes: |
+  Two royal tombs in the north-east of Seoul: a queen who ruled for her son, and beside her that son, King Myeongjong, with his wife.
+  The stone officers of Taereung are larger than at most of the dynasty's tombs, and have holes for earrings in their ears.
+  Queen Munjeong had had her husband's tomb, Jeongneung, moved to the south of the river, to lie there beside him; but that ground was
+  flooded in heavy rain, and her son laid her here. Neither of these tombs was ever moved. Japanese soldiers tried to rob both
+  in the war of 1592 and failed.
+  Gangneung was shut to the public until 1 January 2014, by the Korean article. The whole is a Historic Site, no. 201, since 26 May 1970.
