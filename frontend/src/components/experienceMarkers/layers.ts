@@ -100,6 +100,29 @@ export function buildExtentData(
 
 // ── Layer style definitions ──
 
+/** The heat's ramp from the density's edge to its thickest, one stop at 0, 0.15, 0.35, 0.55, 0.75 and 1. */
+const heat = (...stops: string[]) => ['interpolate', ['linear'], ['heatmap-density'],
+  ...stops.flatMap((colour, i) => [[0, 0.15, 0.35, 0.55, 0.75, 1][i], colour])] as unknown as ExpressionSpecification;
+
+/**
+ * One blue, faint to strong (ADR-0314): its lightness runs the whole way, so the
+ * ramp says "much more here than there" and the green of a visited region still
+ * reads beside it. On the dark ground it runs the other way, since there the
+ * strong end is the light one. Zero stays fully transparent; lifting it would
+ * tint the ocean.
+ */
+const HEAT = {
+  light: heat('rgba(143, 176, 192, 0)', 'rgba(143, 176, 192, 0.55)', 'rgba(111, 152, 173, 0.72)',
+    'rgba(79, 127, 153, 0.82)', 'rgba(49, 97, 125, 0.88)', 'rgba(31, 74, 99, 0.94)'),
+  dark: heat('rgba(51, 80, 95, 0)', 'rgba(51, 80, 95, 0.55)', 'rgba(74, 112, 132, 0.72)',
+    'rgba(108, 156, 181, 0.8)', 'rgba(156, 197, 216, 0.86)', 'rgba(230, 243, 248, 0.92)'),
+};
+
+/** A layer as the theme draws it: the heat takes its ramp for the ground, and every other layer reads on both. */
+export function onGround<T extends LayerProps>(layer: T, mode: keyof typeof HEAT): T {
+  return layer.type === 'heatmap' ? { ...layer, paint: { ...layer.paint, 'heatmap-color': HEAT[mode] } } : layer;
+}
+
 /**
  * Density instead of counts at overview zoom.
  *
@@ -144,19 +167,7 @@ export const heatmapLayer: HeatmapLayerProps = {
     // loss does, past zoom 3, rather than on the overview where it only floods.
     'heatmap-intensity': ['interpolate', ['linear'], ['zoom'],
       0, 0.22, 3, 0.4, HEATMAP_MAX_ZOOM, 3],
-    // Inferno, cold to hot. Replaces a single teal at varying alpha, which could
-    // say "something is here" but not "much more here than there" — one hue
-    // separates presence from absence and nothing else. Zero stays fully
-    // transparent; lifting it would tint the ocean.
-    'heatmap-color': [
-      'interpolate', ['linear'], ['heatmap-density'],
-      0, 'rgba(59, 15, 112, 0)',
-      0.15, 'rgba(59, 15, 112, 0.5)',
-      0.35, 'rgba(140, 41, 129, 0.68)',
-      0.55, 'rgba(222, 73, 104, 0.78)',
-      0.75, 'rgba(254, 159, 109, 0.85)',
-      1, 'rgba(254, 207, 146, 0.92)',
-    ],
+    'heatmap-color': HEAT.light,
     // Fades out across the same band the markers fade in over, so the two cross
     // rather than hand over at a line. Held at full strength until that band
     // starts: spread across a whole level, the fade itself read as the layer

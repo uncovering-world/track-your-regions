@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
-  EOX_ATTRIBUTION, MAP_STYLE, MAPLIBRE_ATTRIBUTION, MUTED_MAP_STYLE, OSM_ATTRIBUTION, OSM_ATTRIBUTION_CONTROL, OSM_RASTER_SOURCE, SATELLITE_MAP_STYLE,
+  CALM_MAP_STYLES, EOX_ATTRIBUTION, MAP_STYLE, MAPLIBRE_ATTRIBUTION, MUTED_MAP_STYLE, OSM_ATTRIBUTION, OSM_ATTRIBUTION_CONTROL, OSM_RASTER_SOURCE, SATELLITE_MAP_STYLE,
 } from './mapStyles';
 
 // The tiles' URL as a pattern, since a host matched as a substring reads like a URL check, which this is not.
@@ -25,7 +25,7 @@ describe('the OpenStreetMap credit', () => {
   });
 
   it('is carried by every shared style that draws the tiles', () => {
-    for (const style of [MAP_STYLE, MUTED_MAP_STYLE]) {
+    for (const style of [MAP_STYLE, MUTED_MAP_STYLE, CALM_MAP_STYLES.light, CALM_MAP_STYLES.dark]) {
       expect(style.sources.osm).toBe(OSM_RASTER_SOURCE);
       expect(style.sources.osm.attribution).toBe(OSM_ATTRIBUTION);
     }
@@ -46,13 +46,13 @@ describe('the OpenStreetMap credit', () => {
     // A map that left it to the source's load would widen its corner under the
     // reader. A map draws the tiles through a shared style, or through the
     // shared source in a style of its own (the location picker's).
-    const drawsTheTiles = (text: string) => /import \{[^}]*\b(MAP_STYLE|MUTED_MAP_STYLE|OSM_RASTER_SOURCE)\b[^}]*\} from '[./]*constants\/mapStyles'/.test(text);
+    const drawsTheTiles = (text: string) => /import \{[^}]*\b(CALM_MAP_STYLES|MAP_STYLE|MUTED_MAP_STYLE|OSM_RASTER_SOURCE)\b[^}]*\} from '[./]*constants\/mapStyles'/.test(text);
     const drawing = filesWhere(drawsTheTiles);
     expect(drawing.length).toBeGreaterThan(5);
     expect(drawing.filter((path) => !SOURCES[path].includes('OSM_ATTRIBUTION_CONTROL'))).toEqual([]);
     for (const path of drawing) {
       // A map that swaps its style counts once: the point dialog's satellite switch (#2204).
-      const maps = (SOURCES[path].match(/mapStyle=\{[^}]*\b(?:MAP_STYLE|MUTED_MAP_STYLE)\}|style: (?:MAP_STYLE|MUTED_MAP_STYLE),/g) ?? []).length;
+      const maps = (SOURCES[path].match(/mapStyle=\{[^}]*\b(?:MAP_STYLE|MUTED_MAP_STYLE|CALM_MAP_STYLES\[mode\])\}|style: (?:MAP_STYLE|MUTED_MAP_STYLE),/g) ?? []).length;
       const credited = (SOURCES[path].match(/attributionControl(?:=\{|: \{ \.\.\.)OSM_ATTRIBUTION_CONTROL/g) ?? []).length;
       expect([path, credited]).toEqual([path, maps]);
     }

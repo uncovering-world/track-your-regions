@@ -16,7 +16,7 @@ import {
 } from './worldPointLayers';
 import {
   MARKER_FADE_START,
-  heatmapLayer, markerLayer, markerSplitLayer,
+  heatmapLayer, markerLayer, markerSplitLayer, onGround,
 } from './layers';
 import { splitPinIcon } from './scene';
 import { experienceColor } from '../../utils/kindColors';
@@ -56,6 +56,17 @@ describe('the world layer borrows the region layer\'s paint', () => {
     expect(world['circle-color']).not.toEqual(shared['circle-color']);
     // The ring of a point placed only roughly, in the kind's colour (#1912).
     expect(JSON.stringify(world['circle-stroke-color'])).toContain('"approximate"');
+  });
+
+  it('turns the heat over on the dark ground, where its strong end is the light one', () => {
+    const strongest = (mode: 'light' | 'dark') => {
+      const ramp = asRecord(asRecord(onGround(worldHeatmapLayer, mode)).paint)['heatmap-color'] as string[];
+      return Number(/rgba\((\d+)/.exec(ramp[ramp.length - 1])![1]);
+    };
+    expect(strongest('dark')).toBeGreaterThan(200);
+    expect(strongest('light')).toBeLessThan(60);
+    // Every other layer reads on both grounds, and is handed back as it is.
+    expect(onGround(worldMarkerLayer, 'dark')).toBe(worldMarkerLayer);
   });
 
   it('keeps the cross-fade zooms, so the heat and the pins hand over together', () => {

@@ -38,6 +38,7 @@
 import { useEffect, useMemo, useRef, useCallback } from 'react';
 import { useMap, Source, Layer } from 'react-map-gl/maplibre';
 import * as maplibregl from 'maplibre-gl';
+import { useTheme } from '@mui/material/styles';
 import { buildExperienceMarkers, buildGroundedPlaces, representablePlaces } from './experienceMarkers/buildMarkers';
 import { buildGroundFeatures, GROUND_ORDER, GROUND_PROMOTE_ID, SOURCE_GROUND } from './experienceMarkers/groundLayers';
 import { markHoveredGround } from './experienceMarkers/groundPointer';
@@ -50,7 +51,7 @@ import {
   EMPTY_FC, buildPointHoverData, buildPointsHoverData,
   heatmapLayer, markerLayer, markerSplitLayer,
   hoverGlowLayer, hoverRingLayer, highlightRingLayer, highlightPointLayer,
-  extentFillLayer, extentLineLayer,
+  extentFillLayer, extentLineLayer, onGround,
 } from './experienceMarkers/layers';
 import { addSplitPinImages, buildHighlightData, buildMarkerFeatures, groundPinPlace } from './experienceMarkers/scene';
 import { useMarkerInteractions } from './experienceMarkers/useMarkerInteractions';
@@ -114,6 +115,7 @@ interface ExperienceMarkersProps {
 
 export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
   const { current: mapRef } = useMap();
+  const { mode } = useTheme().palette;
 
   // The split disc of a place that shows several kinds is drawn when the map
   // first asks for it (#1262).
@@ -546,7 +548,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
         type="geojson"
         data={markersGeoJson}
       >
-        <Layer {...heatmapLayer} />
+        <Layer {...onGround(heatmapLayer, mode)} />
         <Layer {...markerLayer} />
         <Layer {...markerSplitLayer} />
       </Source>
@@ -569,7 +571,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
           color: rgba(0,0,0,0.87);
           padding: 6px 10px;
           font-size: 12px;
-          font-family: "Figtree", sans-serif;
+          font-family: "Overpass", sans-serif;
           border-radius: 6px;
           box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         }

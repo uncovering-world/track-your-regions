@@ -10,15 +10,19 @@
  *
  * A region the traveller has been to reads by its `visited` feature state
  * (`useMapFeatureState`, ADR-0219 decisions 3 to 5 and 9): `counted`, a strong
- * emerald fill (Toscana, and Italy and Europe above it), or `somewhere`, a
- * light one with the same emerald outline (France ticked as a whole, or
+ * green fill (Toscana, and Italy and Europe above it), or `somewhere`, a
+ * light one with the same green outline (France ticked as a whole, or
  * Europe holding the Øresund Bridge, whose side is not said). Light rather
  * than hatched: MapLibre cannot drive `fill-pattern` or `line-dasharray` from
  * a feature state. The list's row and the hover box say the same in words, so
  * no legend is needed.
+ *
+ * No region wears the colour its world view gave it in the editor: on this map a
+ * colour says "I was here" (ADR-0314), and the rest is ink and a quiet border.
  */
 
 import type { ExpressionSpecification, FillLayerSpecification, LineLayerSpecification } from 'maplibre-gl';
+import { MAP, type MapTokens } from '../../theme/tokens';
 
 type FillPaint = FillLayerSpecification['paint'];
 type LinePaint = LineLayerSpecification['paint'];
@@ -38,17 +42,15 @@ export interface ExploringParams {
 /**
  * Hull fill paint (for regions using hull geometries)
  */
-export function hullFillPaint(selectedId: number | undefined): FillPaint {
+export function hullFillPaint(selectedId: number | undefined, c: MapTokens = MAP.light): FillPaint {
   return {
     'fill-color': [
       'case',
       ['==', ['id'], selectedId ?? -1],
-      '#6366f1', // Indigo for selected
+      c.ink,
       VISITED,
-      '#10b981', // Emerald for visited
-      ['has', 'color'],
-      ['coalesce', ['get', 'color'], '#6366f1'],
-      '#6366f1',
+      c.been,
+      c.border,
     ],
     'fill-opacity': [
       'case',
@@ -70,17 +72,15 @@ export function hullFillPaint(selectedId: number | undefined): FillPaint {
 /**
  * Regular region fill paint
  */
-export function regionFillPaint(selectedId: number | undefined): FillPaint {
+export function regionFillPaint(selectedId: number | undefined, c: MapTokens = MAP.light): FillPaint {
   return {
     'fill-color': [
       'case',
       ['==', ['id'], selectedId ?? -1],
-      '#6366f1', // Indigo for selected
+      c.ink,
       VISITED,
-      '#10b981', // Emerald for visited
-      ['has', 'color'],
-      ['coalesce', ['get', 'color'], '#6366f1'],
-      '#6366f1',
+      c.been,
+      c.border,
     ],
     'fill-opacity': [
       'case',
@@ -93,7 +93,7 @@ export function regionFillPaint(selectedId: number | undefined): FillPaint {
       // Hover on non-selected — noticeably below selected
       ['boolean', ['feature-state', 'hovered'], false],
       0.16,
-      // Somewhere in it: light, its emerald outline saying "been here"
+      // Somewhere in it: light, its green outline saying "been here"
       SOMEWHERE,
       0.14,
       0.08,
@@ -108,20 +108,21 @@ export function regionFillPaint(selectedId: number | undefined): FillPaint {
 function outlinePaint(
   selectedId: number | undefined,
   exploring?: ExploringParams,
+  c: MapTokens = MAP.light,
 ): LinePaint {
   if (exploring?.active) {
     const isSelected = ['==', ['id'], selectedId ?? -1] as ExpressionSpecification;
     if (exploring.hasSubregions) {
       // Non-leaf: children collectively form parent border — show all
       return {
-        'line-color': '#475569',
+        'line-color': c.ink,
         'line-width': 1.5,
         'line-opacity': 0.6,
       };
     }
     // Leaf: only the selected region outline is visible
     return {
-      'line-color': '#475569',
+      'line-color': c.ink,
       'line-width': ['case', isSelected, 2.5, 0] as ExpressionSpecification,
       'line-opacity': ['case', isSelected, 0.85, 0] as ExpressionSpecification,
     };
@@ -132,14 +133,12 @@ function outlinePaint(
       'case',
       // Selected checked first — always prominent
       ['==', ['id'], selectedId ?? -1],
-      '#4f46e5', // Darker indigo for selected outline
+      c.ink,
       ['boolean', ['feature-state', 'hovered'], false],
-      '#0ea5e9', // Sky blue for hover
+      c.ink,
       VISITED,
-      '#059669', // Darker emerald for visited, counted or somewhere
-      ['has', 'color'],
-      ['coalesce', ['get', 'color'], '#6366f1'],
-      '#6366f1',
+      c.been,
+      c.border,
     ],
     'line-width': [
       'case',
@@ -150,7 +149,7 @@ function outlinePaint(
       1.5,
       VISITED,
       1.2,
-      0.75,
+      0.6,
     ],
     'line-opacity': [
       'case',
@@ -160,7 +159,7 @@ function outlinePaint(
       0.6,
       VISITED,
       0.6,
-      0.35,
+      0.28,
     ],
   };
 }
@@ -172,8 +171,9 @@ function outlinePaint(
 export function regionOutlinePaint(
   selectedId: number | undefined,
   exploring?: ExploringParams,
+  c: MapTokens = MAP.light,
 ): LinePaint {
-  return outlinePaint(selectedId, exploring);
+  return outlinePaint(selectedId, exploring, c);
 }
 
 /**
@@ -183,22 +183,21 @@ export function regionOutlinePaint(
 export function hullOutlinePaint(
   selectedId: number | undefined,
   exploring?: ExploringParams,
+  c: MapTokens = MAP.light,
 ): LinePaint {
-  return outlinePaint(selectedId, exploring);
+  return outlinePaint(selectedId, exploring, c);
 }
 
 /**
  * Sibling context fill paint (dimmed background behind children tiles)
  */
-export function contextFillPaint(selectedId: number | undefined): FillPaint {
+export function contextFillPaint(selectedId: number | undefined, c: MapTokens = MAP.light): FillPaint {
   return {
     'fill-color': [
       'case',
       ['==', ['id'], selectedId ?? -1],
-      '#6366f1', // Indigo for the selected region
-      ['has', 'color'],
-      ['coalesce', ['get', 'color'], '#94a3b8'],
-      '#94a3b8', // Slate for siblings
+      c.ink,
+      c.border,
     ],
     'fill-opacity': [
       'case',
@@ -217,15 +216,15 @@ export function contextFillPaint(selectedId: number | undefined): FillPaint {
 /**
  * Sibling context outline paint (thin border behind children tiles)
  */
-export function contextOutlinePaint(selectedId: number | undefined): LinePaint {
+export function contextOutlinePaint(selectedId: number | undefined, c: MapTokens = MAP.light): LinePaint {
   return {
     'line-color': [
       'case',
       ['==', ['id'], selectedId ?? -1],
-      '#6366f1', // Indigo for selected
+      c.ink,
       ['boolean', ['feature-state', 'hovered'], false],
-      '#0ea5e9', // Sky blue for hovered
-      '#94a3b8', // Slate for siblings
+      c.ink,
+      c.border,
     ],
     'line-width': [
       'case',
@@ -249,38 +248,28 @@ export function contextOutlinePaint(selectedId: number | undefined): LinePaint {
 /**
  * Island fill paint (hull region detail boundaries)
  */
-export const islandFillPaint: FillPaint = {
-  'fill-color': [
-    'case',
-    ['has', 'color'],
-    ['coalesce', ['get', 'color'], '#6366f1'],
-    '#6366f1',
-  ],
+export const islandFillPaint = (c: MapTokens = MAP.light): FillPaint => ({
+  'fill-color': c.border,
   'fill-opacity': 0.06,
-};
+});
 
 /**
  * Island outline paint
  */
-export const islandOutlinePaint: LinePaint = {
-  'line-color': [
-    'case',
-    ['has', 'color'],
-    ['coalesce', ['get', 'color'], '#6366f1'],
-    '#6366f1',
-  ],
+export const islandOutlinePaint = (c: MapTokens = MAP.light): LinePaint => ({
+  'line-color': c.border,
   'line-width': 0.5,
   'line-opacity': 0.5,
-};
+});
 
 /**
  * Root region border paint (hover-only overlay at root level)
  */
-export const rootRegionBorderPaint: LinePaint = {
+export const rootRegionBorderPaint = (c: MapTokens = MAP.light): LinePaint => ({
   'line-color': [
     'case',
     ['boolean', ['feature-state', 'hovered'], false],
-    '#0ea5e9',  // Sky blue on hover
+    c.ink,
     'transparent',  // Invisible when not hovered
   ],
   'line-width': [
@@ -295,4 +284,4 @@ export const rootRegionBorderPaint: LinePaint = {
     1,
     0,
   ],
-};
+});
