@@ -11,8 +11,6 @@ import {
   alpha,
   type Theme,
 } from '@mui/material';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import EventNoteIcon from '@mui/icons-material/EventNote';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { useQuery } from '@tanstack/react-query';
@@ -21,6 +19,7 @@ import { useNavigation } from '../hooks/useNavigation';
 import { useRegionHoverActions, useRegionHoverSelector } from '../hooks/useRegionHover';
 import { useVisitedRegions } from '../hooks/useVisitedRegions';
 import { fetchRootDivisions, fetchSubdivisions, fetchSubregions } from '../api';
+import { TickButton } from './ExperienceList/PlaceTick';
 import { LoadingSpinner } from './shared/LoadingSpinner';
 import { LazyTripsSection, LazyVisitDateLine } from './shared/lazyVisitTrips';
 import { regionRowKey } from './shared/visitRemovals';
@@ -83,40 +82,37 @@ interface DivisionRowProps {
 function DivisionRow({ division, placement, onClick, onHoverChange }: DivisionRowProps) {
   const isHovered = useRegionHoverSelector(id => id === division.id);
   return (
-    <ListItemButton
-      onClick={() => onClick(division)}
-      onMouseEnter={() => onHoverChange(division.id)}
-      onMouseLeave={() => onHoverChange(null)}
-      selected={isHovered}
-      sx={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: `${placement.size}px`,
-        transform: `translateY(${placement.start}px)`,
-        backgroundColor: isHovered ? 'action.hover' : 'transparent',
-        transition: 'none',
-      }}
-    >
-      <ListItemIcon sx={{ minWidth: 28 }}>
-        <Box
-          sx={{
-            width: division.hasChildren ? 10 : 8,
-            height: division.hasChildren ? 10 : 8,
-            borderRadius: '50%',
-            bgcolor: division.hasChildren ? 'primary.main' : 'grey.400',
+    <Box component="li" sx={{ position: 'absolute', top: 0, left: 0, width: '100%', transform: `translateY(${placement.start}px)` }}>
+      <ListItemButton
+        onClick={() => onClick(division)}
+        onMouseEnter={() => onHoverChange(division.id)}
+        onMouseLeave={() => onHoverChange(null)}
+        selected={isHovered}
+        sx={{
+          height: `${placement.size}px`,
+          backgroundColor: isHovered ? 'action.hover' : 'transparent',
+          transition: 'none', // In step with the region on the map, which lights up at once.
+        }}
+      >
+        <ListItemIcon sx={{ minWidth: 28 }}>
+          <Box
+            sx={{
+              width: division.hasChildren ? 10 : 8,
+              height: division.hasChildren ? 10 : 8,
+              borderRadius: '50%',
+              bgcolor: division.hasChildren ? 'primary.main' : 'grey.400',
+            }}
+          />
+        </ListItemIcon>
+        <ListItemText
+          primary={division.name}
+          primaryTypographyProps={{
+            noWrap: true,
+            sx: { fontSize: '0.9rem' },
           }}
         />
-      </ListItemIcon>
-      <ListItemText
-        primary={division.name}
-        primaryTypographyProps={{
-          noWrap: true,
-          sx: { fontSize: '0.9rem' },
-        }}
-      />
-    </ListItemButton>
+      </ListItemButton>
+    </Box>
   );
 }
 
@@ -168,52 +164,49 @@ function RegionRow({
   const isHovered = useRegionHoverSelector(id => id === region.id);
   return (
     <Box
+      component="li"
       ref={measure}
       // The list's own index attribute: `data-index` is the experience list's,
       // which a page holding both would otherwise read as one list.
       data-region-index={placement.index}
       sx={{ position: 'absolute', top: 0, left: 0, width: '100%', transform: `translateY(${placement.start}px)` }}
     >
-      <ListItemButton
-        onClick={() => onClick(region)}
+      {/* The row opens the region, and what is done to it stands beside: a control inside another cannot be told from it by a screen reader. */}
+      <Box
         onMouseEnter={() => onHoverChange(region.id)}
         onMouseLeave={() => onHoverChange(null)}
-        selected={isHovered}
-        sx={{
-          height: `${ROW_HEIGHT}px`,
-          backgroundColor: regionRowBackground(how, isHovered),
-          transition: 'none', // In step with the region on the map, which lights up at once.
-          // A line at the row's start, as the open place's row has: the ground is the visit's.
-        }}
+        sx={{ display: 'flex', alignItems: 'center', pr: 1, height: `${ROW_HEIGHT}px`, borderRadius: 'inherit', bgcolor: regionRowBackground(how, isHovered) }}
       >
-        <ListItemText
-          primary={region.name}
-          // Where the traveller was, in words, so the tint needs no legend:
-          // "Visited", or "Somewhere in France" while they have not said where;
-          // on a closed region, when it ended (#2891). Where parts of it were visited, their names:
-          // "Toscana, Umbria" under Italy.
-          secondary={region.closed && region.period?.until
-            ? closedRegionWords(region.period.until, visited)
-            : inside?.names.join(', ') ?? regionVisitWords(how, region.name)}
-          primaryTypographyProps={{
-            noWrap: true,
-            sx: { fontSize: '1rem', fontWeight: 500 },
-          }}
-          secondaryTypographyProps={{ noWrap: true, variant: 'caption', sx: { display: 'block', lineHeight: 1.3 } }}
-          sx={{ my: 0 }}
-        />
-        {holds && (
-          <Typography component="span" sx={{ ml: 2, color: holds.count > 0 ? 'text.primary' : 'text.secondary', fontVariantNumeric: 'tabular-nums' }}>
-            {holds.count.toLocaleString()}
-            <Box component="span" sx={SCREEN_READER_ONLY}>{` ${holds.kindName}`}</Box>
-          </Typography>
-        )}
-        {inside && !holds && (
-          <Typography component="span" variant="body2" color="text.secondary" sx={{ ml: 2, flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>
-            {`${inside.names.length.toLocaleString()} of ${inside.of.toLocaleString()}`}
-            <Box component="span" sx={SCREEN_READER_ONLY}> visited</Box>
-          </Typography>
-        )}
+        <ListItemButton onClick={() => onClick(region)} sx={{ minWidth: 0, height: '100%', pr: 1, '&:hover': { bgcolor: 'transparent' } }}>
+          <ListItemText
+            primary={region.name}
+            // Where the traveller was, in words, so the tint needs no legend:
+            // "Visited", or "Somewhere in France" while they have not said where;
+            // on a closed region, when it ended (#2891). Where parts of it were visited, their names:
+            // "Toscana, Umbria" under Italy.
+            secondary={region.closed && region.period?.until
+              ? closedRegionWords(region.period.until, visited)
+              : inside?.names.join(', ') ?? regionVisitWords(how, region.name)}
+            primaryTypographyProps={{
+              noWrap: true,
+              sx: { fontSize: '1rem', fontWeight: 500 },
+            }}
+            secondaryTypographyProps={{ noWrap: true, variant: 'caption', sx: { display: 'block', lineHeight: 1.3 } }}
+            sx={{ my: 0 }}
+          />
+          {holds && (
+            <Typography component="span" sx={{ ml: 2, color: holds.count > 0 ? 'text.primary' : 'text.secondary', fontVariantNumeric: 'tabular-nums' }}>
+              {holds.count.toLocaleString()}
+              <Box component="span" sx={SCREEN_READER_ONLY}>{` ${holds.kindName}`}</Box>
+            </Typography>
+          )}
+          {inside && !holds && (
+            <Typography component="span" variant="body2" color="text.secondary" sx={{ ml: 2, flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>
+              {`${inside.names.length.toLocaleString()} of ${inside.of.toLocaleString()}`}
+              <Box component="span" sx={SCREEN_READER_ONLY}> visited</Box>
+            </Typography>
+          )}
+        </ListItemButton>
         {visited && region.closed && (
           <Tooltip title="This visit counts toward no region of today.">
             <InfoOutlinedIcon fontSize="small" sx={{ ml: 1, color: 'action.active' }} aria-label="Counts toward no region" />
@@ -222,14 +215,10 @@ function RegionRow({
         {visited && (
           <Tooltip title="Your trips">
             <IconButton
-              size="small"
               aria-label={`Your trips in ${region.name}`}
               aria-expanded={tripsOpen}
-              onClick={(e) => {
-                e.stopPropagation();
-                onToggleTrips(region.id);
-              }}
-              sx={{ ml: 1, color: tripsOpen ? 'primary.main' : 'action.active' }}
+              onClick={() => onToggleTrips(region.id)}
+              sx={{ width: 40, height: 40, color: tripsOpen ? 'primary.main' : 'action.active' }}
             >
               <EventNoteIcon fontSize="small" />
             </IconButton>
@@ -237,25 +226,9 @@ function RegionRow({
         )}
         {/* A region already visited through its parts asks for no tick of its own: it would say less than they do. */}
         {(visited || (region.tickable && !inside)) && (
-          <Tooltip title={visited ? 'Mark as not visited' : 'Mark as visited'}>
-            <IconButton
-              size="small"
-              onClick={(e) => {
-                e.stopPropagation();
-                onToggleVisited(region.id);
-              }}
-              sx={{
-                ml: 1,
-                color: visited ? 'success.main' : 'action.disabled',
-              }}
-            >
-              {visited
-                ? <CheckCircleIcon fontSize="small" />
-                : <CheckCircleOutlineIcon fontSize="small" />}
-            </IconButton>
-          </Tooltip>
+          <TickButton name={region.name} visited={visited} onClick={() => onToggleVisited(region.id)} />
         )}
-      </ListItemButton>
+      </Box>
       <Box sx={{ px: 2 }}>
         {narrow}
         <LazyVisitDateLine at={regionRowKey(region.id)} />
@@ -397,6 +370,7 @@ export function RegionList() {
               if ('heading' in line) {
                 return (
                   <Box
+                    component="li"
                     key="heading"
                     ref={virtualizer.measureElement}
                     data-region-index={virtualRow.index}

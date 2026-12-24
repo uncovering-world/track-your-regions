@@ -1,4 +1,4 @@
-import { Box, ButtonBase, Tooltip } from '@mui/material';
+import { alpha, Box, ButtonBase, Tooltip, type Theme } from '@mui/material';
 import CheckIcon from '@mui/icons-material/Check';
 import type { ListedPlace } from '../../utils/personRows';
 import { useAuth } from '../../hooks/useAuth';
@@ -43,7 +43,7 @@ export function PlaceTick({ place, name, onTicked, onPhoto = false }: PlaceTickP
 
 /** The ring or the green circle, as a button. */
 export function TickButton({ name, visited, disabled, onClick, onPhoto = false }: {
-  name: string; visited: boolean; disabled: boolean; onClick: () => void; onPhoto?: boolean;
+  name: string; visited: boolean; disabled?: boolean; onClick: () => void; onPhoto?: boolean;
 }) {
   return (
     <Tooltip title={visited ? 'Been here' : 'I was here'}>
@@ -52,7 +52,7 @@ export function TickButton({ name, visited, disabled, onClick, onPhoto = false }
         aria-pressed={visited}
         disabled={disabled}
         onClick={onClick}
-        sx={{ width: 44, height: 44, borderRadius: '50%', '&:hover > span': { transform: 'scale(1.08)' } }}
+        sx={{ flexShrink: 0, width: 44, height: 44, borderRadius: '50%', '&:hover > span': { transform: 'scale(1.08)' } }}
       >
         <TickCircle visited={visited} onPhoto={onPhoto} />
       </ButtonBase>
@@ -60,15 +60,18 @@ export function TickButton({ name, visited, disabled, onClick, onPhoto = false }
   );
 }
 
+/** Over 3:1 on the page in either theme (WCAG 1.4.11), and light enough for twenty in a column. */
+const EMPTY_RING = ({ palette }: Theme) => alpha(palette.text.primary, 0.55);
+
 export function TickCircle({ visited, onPhoto }: { visited: boolean; onPhoto: boolean }) {
   const { bgcolor, borderColor } = visited
     ? { bgcolor: 'success.main', borderColor: onPhoto ? 'common.white' : 'success.main' }
-    : { bgcolor: onPhoto ? PHOTO_SCRIM : 'transparent', borderColor: onPhoto ? 'common.white' : 'text.disabled' };
+    : { bgcolor: onPhoto ? PHOTO_SCRIM : 'transparent', borderColor: onPhoto ? 'common.white' : EMPTY_RING };
   return (
     <Box
       component="span"
       sx={{
-        display: 'grid', placeItems: 'center', boxSizing: 'border-box', width: 26, height: 26, borderRadius: '50%', border: '2px solid', bgcolor, borderColor, color: 'success.contrastText',
+        display: 'grid', placeItems: 'center', boxSizing: 'border-box', width: 26, height: 26, borderRadius: '50%', border: onPhoto ? '2px solid' : '1.5px solid', bgcolor, borderColor, color: 'success.contrastText',
         transition: 'transform 120ms', '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
       }}
     >

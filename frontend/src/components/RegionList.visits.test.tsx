@@ -154,8 +154,11 @@ describe('the region list reads the visit state (#2653)', () => {
     const italy = (await screen.findByText('Italy')).closest<HTMLElement>('[data-region-index]')!;
     expect(within(italy).getByText('Toscana, Umbria')).toBeInTheDocument();
     expect(italy).toHaveTextContent('2 of 20 visited');
-    expect(within(italy).queryByRole('button', { name: 'Mark as visited' })).toBeNull();
-    expect(screen.getAllByRole('button', { name: 'Mark as visited' })).not.toHaveLength(0);
+    expect(within(italy).queryByRole('button', { name: /^I was here/ })).toBeNull();
+    // Each tick names its region, and stands beside the button that opens the region, not in it.
+    const tick = screen.getByRole('button', { name: 'I was here: France' });
+    expect(tick).toHaveAttribute('aria-pressed', 'true');
+    expect(tick.parentElement!.closest('button, [role="button"]')).toBeNull();
   });
 
   it('asks where in France, offers the regions under it, and ticks the one picked under France', async () => {

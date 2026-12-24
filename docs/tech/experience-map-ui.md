@@ -524,6 +524,10 @@ The page is one panel and the map in all the height of the window ([ADR-0314](..
 said only where the list holds the whole region and once their visits are read), 
 its two tabs, the list, and a foot with the site's own pages. At the top of the world the foot holds the *World View* select too (`HierarchySwitcher`); a region's way up leads there.
 
+**A region is ticked by the ring its places are ticked by** (`TickButton`, `ExperienceList/PlaceTick.tsx`), 44 px to press and named for the region, "I was here: Lazio". The row of `RegionList` opens the region, and the tick and the trips stand beside that button rather than in it, since a screen reader cannot tell a control inside another from it.
+
+**A map that could not be read says so.** Where the world views do not arrive, `MainDisplay` draws `RegionsFailedNote` under the header; the setup steps are for a server that answered with none.
+
 **The site's bar is the panel's** (`PanelBar`): a menu, the search and the traveller's account. The menu goes to the review page, for a curator, and changes the theme. The bar stays over an open place. The other pages, and the map screen of a catalogue with no world view (`SetupInstructions`), have `Header` across the window.
 
 **The two tabs are the region's two lists**, *Regions* (`RegionList`) and *Places* (`PlacesTab`), in one place. A card in the address opens on *Places*, and so does a link that names a kind. With one kind chosen, each row of *Regions* says how many places of it the region holds (`useKindCounts`); with every kind there is no number, since a place of two kinds is counted in each. The tab is the reader's: it stays as they go from Italy to Toscana, and the whole world lists its regions only. The map draws the regions under *Regions* and the places under *Places* (`isExploring`).

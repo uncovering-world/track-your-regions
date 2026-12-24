@@ -60,7 +60,7 @@ function MapFrame({ panel, map }: { panel: ReactNode; map: (covered: number) => 
   const covered = isPhone ? mapCovered(stop, height) : 0;
   return (
     // The panel first in the document, so the keyboard meets the list before the map.
-    <Box ref={frame} sx={{ position: 'relative', display: 'flex', flex: 1, minHeight: 0 }}>
+    <Box component="main" ref={frame} sx={{ position: 'relative', display: 'flex', flex: 1, minHeight: 0 }}>
       <PanelSheet stop={stop} onStop={setStop}>{panel}</PanelSheet>
       <Box
         data-map-area=""
@@ -132,7 +132,7 @@ export function MainDisplay() {
     return (
       <>
         <Header />
-        <Box sx={{ overflow: 'auto', flex: 1 }}><RegionsFailedNote /></Box>
+        <Box component="main" sx={{ overflow: 'auto', flex: 1 }}><RegionsFailedNote /></Box>
         <SiteFooter />
       </>
     );
@@ -143,7 +143,7 @@ export function MainDisplay() {
     return (
       <>
         <Header />
-        <Box sx={{ overflow: 'auto', p: 3 }}><ChunkBoundary><SetupInstructions isAuthenticated={isAuthenticated} /></ChunkBoundary></Box>
+        <Box component="main" sx={{ overflow: 'auto', p: 3 }}><ChunkBoundary><SetupInstructions isAuthenticated={isAuthenticated} /></ChunkBoundary></Box>
         <SiteFooter />
       </>
     );
