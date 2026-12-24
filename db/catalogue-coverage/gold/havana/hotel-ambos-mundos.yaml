@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hotel-ambos-mundos
+ids: {wikidata: Q4884594}
+statements:
+  name: Hotel Ambos Mundos
+  shape: point
+  location: {lat: 23.13944, lon: -82.35056}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/Hotel_Ambos_Mundos_(La_Habana)"}
+  part_of: {value: hemingway-trail, role: member, source: "https://www.prensa-latina.cu/2026/07/24/la-ruta-hemingway-en-cuba-siempre-latente/"}
+  construction:
+    - {from: "1924", until: "1925-01-06", source: "https://en.wikipedia.org/wiki/Hotel_Ambos_Mundos_(Havana)", note: "planned with three storeys, raised to five the same year; the last day is that it was declared habitable"}
+    - {until: "1930~", source: "https://es.wikipedia.org/wiki/Hotel_Ambos_Mundos_(La_Habana)", note: "a hall on the roof, five years after it was declared habitable"}
+  maker: {value: Luis Wise Hernández, role: architect, source: "https://en.wikipedia.org/wiki/Hotel_Ambos_Mundos_(Havana)", note: "Luis Hernández Savio in the Spanish article"}
+  stood: {from: "1924", source: "https://en.wikipedia.org/wiki/Hotel_Ambos_Mundos_(Havana)"}
+  use: {value: hotel, from: "1925", source: "https://en.wikipedia.org/wiki/Hotel_Ambos_Mundos_(Havana)", note: "the Spanish article's table gives 1923"}
+  closure: {until: "2023-08-01", source: "https://oncubanews.com/cuba/reabre-el-hotel-ambos-mundos-uno-de-los-sitios-mas-vinculados-a-hemingway-en-cuba", note: "found shut by https://www.14ymedio.com/cuba/melancolico-recorrido-clausurados-habana-turistas_1_1003416.html in August 2022; no page read says since when"}
+  visible: something
+  address: "Calle Obispo 153, esquina a Mercaderes"
+  website: "https://www.gaviotahotels.com/en/hotels-in-cuba/havana/hotel-ambos-mundos"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hotel_Ambos_Mundos_(Havana)"
+  picture: "Ambos-mundos.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://en.wikipedia.org/wiki/Hotel_Ambos_Mundos_(Havana)"
+  - "https://es.wikipedia.org/wiki/Hotel_Ambos_Mundos_(La_Habana)"
+  - "https://www.gaviotahotels.com/en/hotels-in-cuba/havana/hotel-ambos-mundos"
+  - "https://oncubanews.com/cuba/reabre-el-hotel-ambos-mundos-uno-de-los-sitios-mas-vinculados-a-hemingway-en-cuba"
+  - "https://diariodecuba.com/cuba/1691162142_48964.html"
+  - "https://www.14ymedio.com/cuba/melancolico-recorrido-clausurados-habana-turistas_1_1003416.html"
+  - "https://diariodecuba.com/economia/1791737675_69348.html"
+  - "https://www.prensa-latina.cu/2026/07/24/la-ruta-hemingway-en-cuba-siempre-latente/"
+unmodelled:
+  - fact: "Ernest Hemingway lived in room 511 of the Hotel Ambos Mundos from 1932 to 1939"
+    class: person-tie
+    missing: "the person who lived in a house and the years, on a place that is in the catalogue for another reason"
+notes: |
+  The hotel where Ernest Hemingway had his first home in Cuba, from 1932 until mid-1939, when he moved to Finca Vigía. His
+  room, 511, is kept as a small museum of his belongings. The hotel says he finished Death in the Afternoon here and began
+  Green Hills of Africa and To Have and Have Not; by the English article he also began For Whom the Bell Tolls here.
+  Five storeys of steel and concrete in a mixed style, put up for the Spanish merchant Antolín Blanco Arias where an old
+  family house had stood. The roof has a grill with a wide view over the old town.
+  It was repaired in 1987 and, more thoroughly, by 1997. It is a hotel of the state chain Gaviota, with 52 rooms.
+  Whether it is open in December 2026 is not known. The last dated word is its reopening on 1 August 2023. The chain's
+  page still offers its rooms and bears no date; in October 2026 Gaviota said that 3,470 of its rooms were working, in
+  Havana and three other places, and named no hotel.

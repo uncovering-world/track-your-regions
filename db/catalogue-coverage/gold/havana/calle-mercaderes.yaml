@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: calle-mercaderes
+ids: {}
+statements:
+  name: Calle Mercaderes
+  alias: [Mercaderes]
+  shape: line
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://www.ecured.cu/Calle_Mercaderes"}
+  stood: true
+  access: {value: open, source: "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/", note: "a public street; OnCuba showed it without tourists on 27 September 2026"}
+  visible: something
+  picture: "Calle Mercaderes, Habana Vieja, La Habana, Cuba. agosto de 2016.jpg"
+  line: {osm: way/23872249}
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://www.ecured.cu/Calle_Mercaderes"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/"
+  - "https://habanacultural.ohc.cu/storage/2026/12/Agenda-Cultural-Diciembre.pdf"
+unmodelled: []
+notes: |
+  A narrow street of the oldest part of Havana whose houses the Office of the City Historian (Oficina del Historiador)
+  has restored. The historian Arrate wrote in 1761 that it was named after its many shops of cloth, silver and gold.
+  Small museums and shops of the Office fill it: by EcuRed the Casa de Asia, in a house begun in 1688, the Museo del
+  Tabaco, opened in 1993, the Casa Simón Bolívar, in a palace of 1806-1817, a model of the old town, and the perfumery
+  Habana 1791, opened in 2000. That page has no date. The Office's programme for December 2026 lists the Casa de Asia and
+  the Casa Simón Bolívar among its houses, and announces a concert in the Museo del Tabaco and a book in the Museo de la
+  Cerámica, at the corner of Amargura.
+  At the corner of Obrapía stands a copy of the Bolívar by Pietro Tenerani in Bogotá, in a park opened on 24 July 1993.
+  At the corner of Lamparilla is the Ecuadorian Oswaldo Guayasamín's metal figure of Rumiñahui.
+  No page read says when the street was laid out. No Wikidata item, and no page read gives a point.

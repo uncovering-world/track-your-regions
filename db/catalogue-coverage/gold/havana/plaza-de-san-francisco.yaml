@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-de-san-francisco
+ids: {wikidata: Q11942020}
+statements:
+  name: Plaza de San Francisco de Asís
+  alias: [Plaza de San Francisco, Saint Francis of Assisi Square]
+  shape: area
+  location: {lat: 23.13758, lon: -82.34859}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/Plaza_de_San_Francisco_de_Asís_(La_Habana)"}
+  construction:
+    - {until: "1628", source: "https://es.wikipedia.org/wiki/Plaza_de_San_Francisco_de_Asís_(La_Habana)", note: "made by filling in a cove of the bay; the English article has it founded on 2 June 1628"}
+    - {until: "1836", source: "https://es.wikipedia.org/wiki/Plaza_de_San_Francisco_de_Asís_(La_Habana)", note: "the Fuente de los Leones"}
+    - {until: "2010", source: "https://www.excelenciascuba.com/habana-500-culturales/las-esculturas-andantes-de-la-habana-vieja", note: "the seated Chopin, for the 200 years of his birth"}
+  maker:
+    - {value: Giuseppe Gaggini, role: artist, source: "https://es.wikipedia.org/wiki/Plaza_de_San_Francisco_de_Asís_(La_Habana)", note: "the Fuente de los Leones"}
+    - {value: Manuel Pastor, role: designer, source: "https://es.wikipedia.org/wiki/Plaza_de_San_Francisco_de_Asís_(La_Habana)", note: "the Fuente de los Leones"}
+    - {value: Tagliafichi, role: designer, source: "https://es.wikipedia.org/wiki/Plaza_de_San_Francisco_de_Asís_(La_Habana)", note: "the architect who changed Pastor's design of the fountain; the page gives no first name"}
+    - {value: Adam Myjak, role: artist, source: "https://www.excelenciascuba.com/habana-500-culturales/las-esculturas-andantes-de-la-habana-vieja", note: "the seated Chopin, put here in 2010"}
+  stood: {from: "1628", source: "https://es.wikipedia.org/wiki/Plaza_de_San_Francisco_de_Asís_(La_Habana)"}
+  access: {value: open, source: "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/", note: "a public square; mostly empty when OnCuba pictured it on 27 September 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Plaza_de_San_Francisco_de_Asís"
+  picture: "Plaza de San Francisco, La Habana.jpg"
+  outline: {osm: way/34965972}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://es.wikipedia.org/wiki/Plaza_de_San_Francisco_de_Asís_(La_Habana)"
+  - "https://en.wikipedia.org/wiki/Plaza_de_San_Francisco_de_Asís"
+  - "https://www.excelenciascuba.com/habana-500-culturales/las-esculturas-andantes-de-la-habana-vieja"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/"
+unmodelled: []
+notes: |
+  The square of the harbour, named after the Franciscans, whose church closes one side of it. Goods and water for the
+  fleets were kept here, and the cruise terminal is close by.
+  It is the third square of the city, after the Plaza de Armas and what is now the Plaza Vieja. In the middle is the
+  Fuente de los Leones, a fountain of Carrara marble with four lions, given by the Count of Villanueva; it was moved
+  several times before it came back. The Lonja del Comercio, on the north side, opened in 1909.
+  A market was held here until the friars complained of the noise, and it moved to the Plaza Vieja.
+  In 1947 the square was renamed Plaza de Key West, and the name did not take. It was restored in the 1990s.
+  The bronze La Conversación, two people talking, is by the Frenchman Étienne Pirot; no page read says when it was put
+  here. The statue of the Caballero de París on the pavement before the church has a file of its own.

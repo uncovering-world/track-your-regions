@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dona-eutimia
+ids: {}
+statements:
+  name: Doña Eutimia
+  shape: point
+  location: {value: {lat: 23.14055, lon: -82.3521}, source: "https://www.openstreetmap.org/node/2616354813", note: "the restaurant on the map"}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://www.alamesacuba.com/en/la-habana/restaurant/dona-eutimia"}
+  stood: true
+  use: {value: restaurant, source: "https://www.alamesacuba.com/en/la-habana/restaurant/dona-eutimia", note: "no page read gives the year it opened"}
+  visible: something
+  address: "Callejón del Chorro 60 C, Plaza de la Catedral"
+  picture: {rule: "The tables of Doña Eutimia in the Callejón del Chorro", note: "Commons had only its printed menu in December 2026, Doña eutimia (16673836045).jpg"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.openstreetmap.org/node/2616354813"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/dona-eutimia"
+unmodelled: []
+notes: |
+  A private restaurant, a paladar, in the Callejón del Chorro, by the Plaza de la Catedral, the alley of the Taller
+  Experimental de Gráfica. It is named after Eutimia, a woman who lived across the square and used to cook for the artists
+  of that workshop, Roberto Fabelo and Choco among them.
+  On its card is the ropa vieja del Chorro, of shredded lamb in a red sauce.
+  Whether it is open in December 2026 is not known. By the guide A la Mesa, whose page bears no date, it is open daily
+  12:00-22:00, a meal is 8 to 14 US dollars, and one pays in cash, in pesos, euros or US dollars.
+  No page read says when the house was built. No Wikidata item.

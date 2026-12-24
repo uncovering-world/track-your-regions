@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: catedral-ortodoxa-de-kazan
+ids: {wikidata: Q2035783}
+statements:
+  name: Our Lady of Kazan Orthodox Cathedral
+  alias: [Catedral Ortodoxa Nuestra Señora de Kazán, Catedral Ortodoxa Rusa]
+  shape: point
+  location: {lat: 23.13494, lon: -82.34719}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://www.granma.cu/cuba/2018-11-06/templo-a-la-amistad-entre-cuba-y-rusia-06-11-2018-20-11-00"}
+  construction: {from: "2006", until: "2008", source: "https://diariodecuba.com/cultura/1757847639_62879.html", note: "the first stone was laid on 14 November 2004 (https://www.ecured.cu/Iglesia_Ortodoxa_Rusa_en_Cuba); Granma and the Spanish article have it laid on 14 February 2006"}
+  maker:
+    - {value: Alexey Vorontsov, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_ortodoxa_Nuestra_Señora_de_Kazán_(La_Habana)"}
+    - {value: Jaime Rodríguez, role: architect, source: "https://diariodecuba.com/cultura/1757847639_62879.html"}
+    - {value: Pedro Rodríguez, role: designer, source: "https://es.wikipedia.org/wiki/Catedral_ortodoxa_Nuestra_Señora_de_Kazán_(La_Habana)", note: "the structural engineer"}
+  stood: {from: "2008", source: "https://diariodecuba.com/cultura/1757847639_62879.html"}
+  use: {value: Russian Orthodox cathedral, from: "2008-10-19", source: "https://www.granma.cu/cuba/2018-11-06/templo-a-la-amistad-entre-cuba-y-rusia-06-11-2018-20-11-00", note: "consecrated by Metropolitan Kirill, later Patriarch of Moscow"}
+  dedicated_to: {value: Q540173, source: "https://www.ecured.cu/Iglesia_Ortodoxa_Rusa_en_Cuba", note: "the icon of Our Lady of Kazan"}
+  access: {value: open, source: "https://diariodecuba.com/cultura/1757847639_62879.html", note: "a church in use on 14 September 2025, where people stand at Mass. Visitors and the curious came to the Sunday Mass as well as believers, by Granma of 6 November 2018. No page read gives hours, a price or a rule of dress"}
+  visible: something
+  address: "San Pedro, esquina a Santa Clara"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Our_Lady_of_Kazan_Orthodox_Cathedral"
+  picture: "Gavana rus cathedral.JPG"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://es.wikipedia.org/wiki/Catedral_ortodoxa_Nuestra_Señora_de_Kazán_(La_Habana)"
+  - "https://en.wikipedia.org/wiki/Our_Lady_of_Kazan_Orthodox_Cathedral"
+  - "https://www.ecured.cu/Iglesia_Ortodoxa_Rusa_en_Cuba"
+  - "https://www.granma.cu/cuba/2018-11-06/templo-a-la-amistad-entre-cuba-y-rusia-06-11-2018-20-11-00"
+  - "https://diariodecuba.com/cultura/1757847639_62879.html"
+unmodelled: []
+notes: |
+  A Russian church on the harbour front, white inside, with five onion domes and a sixth, small one on the bell tower. Only
+  the great dome and the smallest are gilded; the other four were meant to be, and had not been by September 2025.
+  Since the altar has to face east, the church turns its back to the harbour street, and a wide granite stair leads to
+  the door on the other side. The church floor is four metres above the street and holds about 500 people, who stand.
+  It was built by the Office of the City Historian (Oficina del Historiador), of brick, as a monument to the friendship of
+  Cuba and Russia, and is directly under the Patriarch of Moscow. The icon screen was made in the monastery of the
+  Trinity and Saint Sergius at Sergiyev Posad; in September 2025 only its middle part was in place.

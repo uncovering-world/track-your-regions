@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: basilica-de-san-francisco-de-asis
+ids: {wikidata: Q4703397}
+statements:
+  name: Basílica Menor de San Francisco de Asís
+  alias: [Convento de San Francisco de Asís, Museo de Arte Sacro, Museum of Sacred Art]
+  shape: point
+  location: {lat: 23.13694, lon: -82.34833}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/Convento_de_San_Francisco_de_Asís_(La_Habana)", note: "on the Plaza de San Francisco de Asís"}
+  construction:
+    - {from: "1575", until: "1591", source: "https://es.wikipedia.org/wiki/Convento_de_San_Francisco_de_Asís_(La_Habana)", note: "the first convent, allowed by the town council in 1575; the English article has it begun in 1548"}
+    - {from: "1719", until: "1738", source: "https://es.wikipedia.org/wiki/Convento_de_San_Francisco_de_Asís_(La_Habana)", note: "rebuilt and enlarged into the present one; the English article has it begun in 1716"}
+  stood: {from: "1738", source: "https://es.wikipedia.org/wiki/Convento_de_San_Francisco_de_Asís_(La_Habana)", note: "the present church; one stood here from 1591"}
+  use:
+    - {value: church and convent of the Franciscans, from: "1591", until: "1841", source: "https://es.wikipedia.org/wiki/Convento_de_San_Francisco_de_Asís_(La_Habana)"}
+    - {value: warehouses and offices of the customs, from: "1841", until: "", source: "https://es.wikipedia.org/wiki/Convento_de_San_Francisco_de_Asís_(La_Habana)"}
+    - {value: head office of the post and telegraphs, from: "1907", until: "195X", source: "https://es.wikipedia.org/wiki/Convento_de_San_Francisco_de_Asís_(La_Habana)", note: "a ministry of communications later; the English article has the General Post Office here from 1842"}
+    - {value: warehouse and offices of the firm Cubalse, from: "1960", until: "1991", source: "https://es.wikipedia.org/wiki/Convento_de_San_Francisco_de_Asís_(La_Habana)"}
+    - {value: concert hall, source: "https://es.wikipedia.org/wiki/Convento_de_San_Francisco_de_Asís_(La_Habana)", note: "the church, since the restoration that began in 1991"}
+    - {value: museum of sacred art, source: "https://es.wikipedia.org/wiki/Convento_de_San_Francisco_de_Asís_(La_Habana)", note: "the cloisters, since the same restoration"}
+  not_in_worship: {from: "1841", source: "https://es.wikipedia.org/wiki/Convento_de_San_Francisco_de_Asís_(La_Habana)"}
+  dedicated_to: {value: Q676555, source: "https://es.wikipedia.org/wiki/Convento_de_San_Francisco_de_Asís_(La_Habana)", note: "Saint Francis of Assisi"}
+  access: {value: open, source: "https://habanacultural.ohc.cu/directorio/convento-de-san-francisco-de-asis-basilica-menor/", note: "50 Cuban pesos for Cubans, 200 for foreigners; for the hours the page says only from Thursday 6 p.m. (the Office's directory page, last changed on 30 October 2025). Concerts were announced for 5, 12 and 19 December 2026 at 3 p.m. On Tuesdays of August 2026 the bell tower was offered in a tour by carriage, 5,000 Cuban pesos for a group of five"}
+  visible: something
+  address: "Oficios, entre Amargura y Churruca"
+  website: "https://habanacultural.ohc.cu/directorio/convento-de-san-francisco-de-asis-basilica-menor/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Basilica_of_San_Francisco_de_Asís,_Havana"
+  picture: "Basilica Menor de San Francisco de Asis in Havana 2016.jpg"
+kinds:
+  architecture: {}
+  entertainment-venues: {}
+  art-museums: {}
+  places-of-worship: {type: church}
+sources:
+  - "https://es.wikipedia.org/wiki/Convento_de_San_Francisco_de_Asís_(La_Habana)"
+  - "https://en.wikipedia.org/wiki/Basilica_of_San_Francisco_de_Asís,_Havana"
+  - "https://es.wikipedia.org/wiki/Plaza_de_San_Francisco_de_Asís_(La_Habana)"
+  - "https://habanacultural.ohc.cu/directorio/convento-de-san-francisco-de-asis-basilica-menor/"
+  - "https://habanacultural.ohc.cu/storage/2026/12/Agenda-Cultural-Diciembre.pdf"
+  - "https://habanacultural.ohc.cu/storage/2026/07/Agosto-2026.-Programa-Cultural.pdf"
+unmodelled:
+  - fact: "The rebuilding of the Basílica Menor de San Francisco de Asís in 1719-1738 is attributed to Fray Juan Romero, and the design of its tower is linked to José Arcés"
+    class: attributed-maker
+    missing: "a maker who is only attributed"
+notes: |
+  The Franciscans' baroque church and convent, a concert hall for choirs and chamber music and a museum of sacred art
+  today. Its bell tower, 42 metres high, was the tallest of the city in its time.
+  The church lost its dome and the end behind the altar in the 19th century, which is linked to a hurricane in 1846.
+  A wall closes that end now, painted in the 1990s to show the lost dome and chancel. It has been a minor basilica since
+  1739, by the English article.
+  The British held their own services in it when they ruled Havana in 1762 and 1763.
+  The Caballero de París, whose statue is on the pavement in front, is buried inside. Beside the church stands a statue of
+  Fray Junípero Serra with a boy, and in the garden behind it one of Mother Teresa.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-de-la-catedral
+ids: {wikidata: Q7203695}
+statements:
+  name: Plaza de la Catedral
+  alias: [Cathedral Square, Plaza de la Ciénaga]
+  shape: area
+  location: {lat: 23.14089, lon: -82.35163}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/Plaza_de_la_Catedral_(La_Habana)"}
+  stood: {from: "15XX", source: "https://es.wikipedia.org/wiki/Plaza_de_la_Catedral_(La_Habana)", note: "an open space among the first houses of the town, then a swamp"}
+  access: {value: open, source: "https://www.14ymedio.com/cartelera/catedral-habana-celebra-restauracion-arte_1_1131648.html", note: "a public square; a concert was announced on it for 13 October 2026. OnCuba wrote on 12 July 2026 of its fortune-teller, 37 years at work here, and of few visitors"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Plaza_de_la_Catedral"
+  picture: "Plaza de la Catedral of Havana (Jan 2014).jpg"
+  outline: {osm: way/36978157}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://es.wikipedia.org/wiki/Plaza_de_la_Catedral_(La_Habana)"
+  - "https://en.wikipedia.org/wiki/Plaza_de_la_Catedral"
+  - "https://es.wikipedia.org/wiki/Catedral_de_La_Habana"
+  - "https://en.wikipedia.org/wiki/Havana_Cathedral"
+  - "https://oncubanews.com/cuba/economia/la-habana-vieja-calles-fantasmas-sitios-cerrados-turismo-inexistente-y-un-verano-apagado/"
+  - "https://www.14ymedio.com/cartelera/catedral-habana-celebra-restauracion-arte_1_1131648.html"
+unmodelled: []
+notes: |
+  The square before the cathedral, with town palaces round it: the house of the Counts of
+  Casa Bayona, now the Museo de Arte Colonial, opposite the church, that of the Marqueses de Aguas Claras, and that of
+  the Conde de Lombillo.
+  It was the Plaza de la Ciénaga, the square of the swamp, since the water of the Zanja Real, the town's channel, ran
+  out here. It was drained and used as a naval dockyard, and took its present name once the church the Jesuits had left
+  unfinished was completed. Their first chapel here, of Saint Ignatius, was ordered by Bishop Compostela in 1700.
+  Before the Palacio del Conde de Lombillo stands a statue of the Spanish flamenco dancer Antonio Gades, by José Villa
+  Soberón; no page read gives its year.
+  Both articles date the cathedral to 1727, which is when the Jesuits' plans were approved; the article on the church
+  has its first stone in 1748.

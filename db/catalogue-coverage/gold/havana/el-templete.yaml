@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: el-templete
+ids: {wikidata: Q8773463}
+statements:
+  name: El Templete
+  shape: point
+  location: {lat: 23.14049, lon: -82.34903}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/El_Templete_(La_Habana)", note: "on the Plaza de Armas"}
+  construction:
+    - {until: "1754", source: "https://es.wikipedia.org/wiki/El_Templete_(La_Habana)", note: "the column of the governor Francisco Cajigal de la Vega"}
+    - {from: "1827", until: "1828", source: "https://es.wikipedia.org/wiki/El_Templete_(La_Habana)", note: "the building"}
+  maker:
+    - {value: Antonio María de la Torre, role: architect, source: "https://es.wikipedia.org/wiki/El_Templete_(La_Habana)", note: "de la Torre y Cárdenas, secretary of the government and once a military engineer"}
+    - {value: Jean-Baptiste Vermay, role: artist, source: "https://es.wikipedia.org/wiki/El_Templete_(La_Habana)", note: "the three paintings inside"}
+  stood: {from: "1828-03-19", source: "https://es.wikipedia.org/wiki/El_Templete_(La_Habana)", note: "inaugurated"}
+  visible: something
+  address: "Baratillo, entre O'Reilly y Enna"
+  wikipedia_url: "https://en.wikipedia.org/wiki/El_Templete"
+  picture: "El Templete.jpg"
+kinds:
+  monuments-and-memorials: {}
+  historical-sites: {}
+sources:
+  - "https://es.wikipedia.org/wiki/El_Templete_(La_Habana)"
+  - "https://en.wikipedia.org/wiki/El_Templete"
+  - "https://www.ecured.cu/El_Templete"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/"
+unmodelled: []
+notes: |
+  A small Doric temple on the Plaza de Armas, on the spot where by tradition the first mass and the first town council
+  of Havana were held under a ceiba in 1519. Historians have argued over the place. EcuRed calls it the first civil
+  building of Havana in a marked Neoclassical style.
+  Inside hang three large oils by Vermay: the first mass, the first council, and the inauguration of the Templete
+  itself. A marble urn holds the ashes of the painter and his wife.
+  Behind the iron railing stand the column of 1754 with a Virgin of the Pillar on top, a marble bust and a ceiba. The
+  Spanish article has the bust as Columbus, EcuRed as Hernando de Soto, of 1827 by an unknown hand; both have it given
+  by Bishop Espada.
+  On the eve of 16 November people of Havana walk three times round the ceiba, leave a coin at its roots and make a wish.
+  The tree is replaced when it dies: that of 1960 was taken out in February 2016, the one planted after it did not live,
+  and the next was planted in 2017, when the monument was restored.
+  Whether one may go in in December 2026 is not known, and no page read gives hours or a price. The Spanish article has
+  it open to visitors; on 27 September 2026 OnCuba pictured it without any.

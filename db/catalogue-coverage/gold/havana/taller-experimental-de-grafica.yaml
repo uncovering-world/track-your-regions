@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taller-experimental-de-grafica
+ids: {wikidata: Q115770515}
+statements:
+  name: Taller Experimental de Gráfica
+  alias: [Experimental Graphic Workshop, Taller Experimental de Gráfica de La Habana]
+  shape: point
+  location: {value: {lat: 23.14047, lon: -82.35213}, source: "https://www.openstreetmap.org/node/3164315479", note: "the workshop on the map"}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://oncubanews.com/cartelera/cartelera-artes-visuales/muestra-homenaje-a-choco/"}
+  founded: {from: "1962-07-30", source: "https://oncubanews.com/cultura/artes-visuales/taller-experimental-de-grafica-de-la-habana-hacer-de-la-necesidad-virtud", note: "in a small room on the Plaza de la Catedral that shared a portico with the Palacio del Conde de Lombillo"}
+  stood: true
+  use:
+    - {value: warehouse, until: "", source: "https://oncubanews.com/cultura/artes-visuales/taller-experimental-de-grafica-de-la-habana-hacer-de-la-necesidad-virtud"}
+    - {value: print workshop and gallery, from: "199X", source: "https://oncubanews.com/cultura/artes-visuales/taller-experimental-de-grafica-de-la-habana-hacer-de-la-necesidad-virtud", note: "in this house"}
+  access: {value: open, source: "https://www.acn.cu/cultura/taller-de-la-grafica-entre-la-hora-de-lola-y-un-entranable-maullido", note: "Monday to Friday 10:00-17:00 (10 March 2026). The last word is of 26 May 2026, when a show was announced to open here on the 29th; no page read gives a price"}
+  visible: something
+  address: "Callejón del Chorro 62, Plaza de la Catedral"
+  picture: "La Havane-Taller experimental de gráfica.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://www.openstreetmap.org/node/3164315479"
+  - "https://oncubanews.com/cultura/artes-visuales/taller-experimental-de-grafica-de-la-habana-hacer-de-la-necesidad-virtud"
+  - "https://www.acn.cu/cultura/taller-de-la-grafica-entre-la-hora-de-lola-y-un-entranable-maullido"
+  - "https://oncubanews.com/cartelera/cartelera-artes-visuales/muestra-homenaje-a-choco/"
+unmodelled: []
+notes: |
+  A working print shop in the Callejón del Chorro, beside the Plaza de la Catedral, where artists pull lithographs,
+  woodcuts, linocuts and engravings, with shows of their prints in its rooms, the small one called Rhino.
+  The presses and the stones came from the Compañía Litográfica Cubana, which had printed the labels of the cigar trade.
+  A gallery shows the members' work and a shop sells what is printed here; the workshop also teaches (OnCuba, December 2022).
+  The muralist Orlando Suárez was its first director; Yamilys Brito Jorge was in March 2026. Belkis Ayón, Eduardo Roca,
+  called Choco, and Roberto Fabelo are among those who have printed here.
+  The house is a former goods warehouse; no page read says when it was built.

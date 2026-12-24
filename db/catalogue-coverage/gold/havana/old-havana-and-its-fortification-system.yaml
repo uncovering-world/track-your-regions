@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {whc: "204", wikidata: Q65121255}
+statements:
+  name: Old Havana and its Fortification System
+  alias: [Old Havana and its Fortifications, Ciudad vieja de La Habana y su sistema de fortificaciones]
+  shape: none
+  placed_in: Cuba > Havana
+  wikipedia_url: "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Cuba"
+  picture: "Old Square, Havana.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1982-12-14", source: "https://www.excelenciascuba.com/generales/la-habana-vieja-44-anos-como-patrimonio-de-la-humanidad", note: "at the committee's sixth session"}
+    criterion: [iv, v]
+sources:
+  - "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Cuba"
+  - "https://es.wikipedia.org/wiki/La_Habana_Vieja"
+  - "https://en.wikipedia.org/wiki/Old_Havana"
+  - "https://www.excelenciascuba.com/generales/la-habana-vieja-44-anos-como-patrimonio-de-la-humanidad"
+unmodelled: []
+notes: |
+  The World Heritage property 204: the old city and ten works of its defence round the harbour and along the shore. By
+  its component records they are Old Havana (204-001), the Castillo de los Tres Reyes del Morro (002), San Carlos de la
+  Cabaña (003), the Hornabeque de San Diego or Fuerte No 4 (004), Fuerte No 1 (005), the Torreón de San Lázaro (006),
+  Santa Dorotea de Luna de La Chorrera (007), the Castillo de Cojímar (008), the Polvorín de San Antonio (009), the
+  Castillo de Atarés (010) and the Castillo del Príncipe (011). La Real Fuerza and La Punta have no record of their own;
+  Excelencias names both among the forts the listing was made for. By the same page the property takes in the town
+  inside its 18th-century walls, a part of what was built outside them in the 19th century, and the forts of the 16th to the
+  19th century.
+  A traveller meets it at its parts, which lie on both sides of the harbour, so its shape is none and it has no point.
+  The quarter, old-havana, has a file of its own, and so have the forts a guide sends people to.
+  It was the first Cuban place on the list. A campaign to safeguard the old city was launched a year later.
+  The criteria are those of the infobox of the Spanish article on the quarter and of the English list. No page read
+  gives the area of the property or of a buffer zone.

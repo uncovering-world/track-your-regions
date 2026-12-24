@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palacio-cueto
+ids: {}
+statements:
+  name: Palacio Cueto
+  alias: [Hotel Palacio Cueto, Hotel Cueto, Palacio Viena Hotel]
+  shape: point
+  location: {value: {lat: 23.13558, lon: -82.34968}, source: "https://www.openstreetmap.org/way/314335700", note: "the middle of the building on the map"}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://oncubanews.com/cuba-ee-uu/cayo-guillermo-resort-kempinski-y-hotel-palacio-cueto-a-la-lista-negra-de-eeuu/", note: "on the Plaza Vieja"}
+  construction: {from: "1905", until: "1908", source: "https://www.ecured.cu/Plaza_Vieja_(Habana_Vieja)"}
+  maker: {value: Arturo Marqués, role: architect, source: "https://oncubanews.com/cuba-ee-uu/cayo-guillermo-resort-kempinski-y-hotel-palacio-cueto-a-la-lista-negra-de-eeuu/", note: "a master builder, by EcuRed"}
+  stood: {from: "1908", source: "https://www.ecured.cu/Plaza_Vieja_(Habana_Vieja)"}
+  use:
+    - {value: warehouse and hat factory, from: "1908", until: "192X", source: "https://www.gaviotahotels.com/en/hotels-in-cuba/havana/hotel-palacio-cueto", note: "of the Spaniard Ramón López; EcuRed has it made a hotel soon after 1908"}
+    - {value: hotel, from: "192X", until: "", source: "https://www.gaviotahotels.com/en/hotels-in-cuba/havana/hotel-palacio-cueto", note: "leased by José Cueto, who gave it its name"}
+    - {value: hotel, from: "2019-04", source: "https://oncubanews.com/cuba-ee-uu/cayo-guillermo-resort-kempinski-y-hotel-palacio-cueto-a-la-lista-negra-de-eeuu/", note: "after decades in ruin"}
+  visible: something
+  address: "Inquisidor, esquina a Muralla"
+  website: "https://www.gaviotahotels.com/en/hotels-in-cuba/havana/hotel-palacio-cueto"
+  picture: "Palacio Cueto La Habana.jpg"
+kinds:
+  architecture: {}
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.openstreetmap.org/way/314335700"
+  - "https://www.ecured.cu/Plaza_Vieja_(Habana_Vieja)"
+  - "https://oncubanews.com/cuba-ee-uu/cayo-guillermo-resort-kempinski-y-hotel-palacio-cueto-a-la-lista-negra-de-eeuu/"
+  - "https://diariodecuba.com/cultura/1674995626_44889.html"
+  - "https://www.gaviotahotels.com/en/hotels-in-cuba/havana/hotel-palacio-cueto"
+  - "https://diariodecuba.com/economia/1791737675_69348.html"
+unmodelled: []
+notes: |
+  The Art Nouveau house of the Plaza Vieja, one of the first three works of that style in Cuba and the best kept of them.
+  Its front, of carved stone and moulded cement, has balconies that swell like waves, and figures of men frame the door.
+  It was begun in another style and changed to Art Nouveau while it was being built.
+  The Office of the City Historian (Oficina del Historiador) restored the front. The hotel, of the state chain Gaviota,
+  had 60 rooms when it opened in 2019, and was put on the United States' list of restricted Cuban firms that July.
+  Whether it is open in December 2026 is not known. The chain's page offers the rooms and bears no date; in October 2026
+  Gaviota said that 3,470 of its rooms were working, in Havana and three other places, and named no hotel.
+  No Wikidata item, and no page read gives a point.

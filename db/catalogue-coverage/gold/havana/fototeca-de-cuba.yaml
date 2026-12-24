@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fototeca-de-cuba
+ids: {wikidata: Q121335368}
+statements:
+  name: Fototeca de Cuba
+  alias: [Photo Library of Cuba]
+  shape: point
+  placed_in: Cuba > Havana
+  within: {value: miramar, source: "https://www.14ymedio.com/cartelera/fototeca-cuba-inaugura-nueva-sede_1_1133202.html"}
+  founded: {from: "1986-11-16", source: "https://www.ecured.cu/Fototeca_de_Cuba"}
+  stood: true
+  use: {value: archive and gallery of photography, from: "2026-11", source: "https://www.14ymedio.com/cartelera/fototeca-cuba-inaugura-nueva-sede_1_1133202.html", note: "in Miramar, by the announcement of 14 November 2026; before that at Mercaderes 307, on the Plaza Vieja"}
+  visible: something
+  address: "7ma y 18, Miramar, Playa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fototeca_de_Cuba"
+  picture: {rule: "The new seat of the Fototeca de Cuba in Miramar, or a room of a show in it", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Fototeca_de_Cuba"
+  - "https://www.ecured.cu/Fototeca_de_Cuba"
+  - "https://www.14ymedio.com/cartelera/fototeca-cuba-inaugura-nueva-sede_1_1133202.html"
+  - "https://cubadecentel.com/havanaENG/fototeca_de_cuba/fototeca_de_cubaENG1.htm"
+  - "https://www.ecured.cu/Plaza_Vieja_(Habana_Vieja)"
+unmodelled: []
+notes: |
+  Cuba's national archive of photography, which holds exhibitions, talks and workshops. The
+  English article counts more than 700,000 photographs, another page more than 14,000.
+  It has left the old town. Its house on the Plaza Vieja, at Mercaderes 307, was found propped up with timber at the
+  end of October 2026, as it had been for more than five years, and the new seat is in Miramar.
+  Whether it is open in December 2026 is not known. On 14 November 14ymedio announced the opening there for the 16th at
+  3 p.m., with the show La realidad es otra cosa, of Cuban photographers of several generations, part of NovFoto 2026.
+  No later page was read, and none gives hours or a price.
+  No page read gives a point for the new seat.

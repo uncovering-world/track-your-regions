@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palacio-de-los-capitanes-generales
+ids: {wikidata: Q3844986}
+statements:
+  name: Palacio de los Capitanes Generales
+  alias: [Museo de la Ciudad, Museum of the City of Havana, Palace of the Captains General]
+  shape: point
+  location: {lat: 23.13996, lon: -82.35026}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales_(Cuba)", note: "on the west side of the Plaza de Armas"}
+  construction:
+    - {from: "1776", until: "1792", source: "https://en.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales", note: "the Spanish article has it inaugurated in 1791 and not held to be finished until 1834"}
+    - {until: "1834", source: "https://es.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales_(Cuba)", note: "a reform that added the great portal on the Calle Tacón"}
+    - {until: "1862", source: "https://es.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales_(Cuba)", note: "the marble statue of Christopher Columbus in the courtyard"}
+  maker:
+    - {value: Antonio Fernández de Trebejos, role: architect, source: "https://es.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales_(Cuba)", note: "the design; the article spells him Trevejos"}
+    - {value: Pedro de Medina, role: builder, source: "https://es.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales_(Cuba)", note: "the architect who carried it out"}
+    - {value: Manuel Pastor, role: designer, source: "https://es.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales_(Cuba)", note: "the engineer who led the reform of 1834"}
+    - {value: J. Cucchiari, role: artist, source: "https://es.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales_(Cuba)", note: "the marble statue of Christopher Columbus in the courtyard, set up in 1862"}
+  stood: {from: "1792", source: "https://en.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales", note: "in use from 1791"}
+  founded: {from: "1942", source: "https://es.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales_(Cuba)", note: "the city's museum, with a single room"}
+  use:
+    - {value: residence of the captains general of Cuba, from: "1791", until: "1898", source: "https://en.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales", note: "by the Spanish article Luis de las Casas lived in it unfinished about 1790"}
+    - {value: city hall, from: "1791", until: "1967", source: "https://es.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales_(Cuba)"}
+    - {value: prison, until: "1834", source: "https://en.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales", note: "in the west wing; the Spanish article has it moved out in the 1830s"}
+    - {value: seat of the United States' military government, from: "1899", until: "1902", source: "https://es.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales_(Cuba)"}
+    - {value: presidential palace, from: "1902", until: "1920", source: "https://es.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales_(Cuba)"}
+    - {value: Office of the City Historian, from: "1938", until: "1947", source: "https://es.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales_(Cuba)"}
+    - {value: museum, from: "1968", source: "https://es.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales_(Cuba)", note: "the Museo de la Ciudad; its first rooms opened in that year, and one room of a city museum had been here from 1942"}
+  access: {value: open, source: "https://habanacultural.ohc.cu/directorio/museo-de-la-ciudad/", note: "Tuesday to Sunday 9:30-17:00 (the Office's directory page, last changed on 25 November 2025). The Office announced a show here in August and a ceremony on 11 September 2026, and lists the museum in its programme for December 2026. No page read gives the price"}
+  website: "https://habanacultural.ohc.cu/directorio/museo-de-la-ciudad/"
+  visible: something
+  address: "Tacón, entre Obispo y O'Reilly"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales"
+  picture: "Palacio de los Capitanes Generales La Habana 20240420 124431.jpg"
+kinds:
+  history-museums: {}
+  palaces-and-residences: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales_(Cuba)"
+  - "https://en.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales"
+  - "https://de.wikipedia.org/wiki/La_Habana_Vieja"
+  - "https://habanacultural.ohc.cu/directorio/museo-de-la-ciudad/"
+  - "https://habanacultural.ohc.cu/storage/2026/07/Agosto-2026.-Programa-Cultural.pdf"
+  - "https://habanacultural.ohc.cu/storage/2026/08/Agenda-Cultural-de-septiembre-2026.pdf"
+  - "https://habanacultural.ohc.cu/storage/2026/12/Agenda-Cultural-Diciembre.pdf"
+unmodelled: []
+notes: |
+  The palace of Spain's governors in Cuba, in a sober Cuban Baroque, now the museum of the city. An arcade faces the
+  Plaza de Armas, and galleries run round a leafy courtyard with a marble Columbus.
+  Upstairs are the governors' rooms with their furniture and the Salón de los Espejos, the hall of mirrors. The Sala de
+  las Banderas, opened in 1970, keeps flags of Narciso López and Carlos Manuel de Céspedes and relics of the wars of
+  independence. The first president, Tomás Estrada Palma, took office here on 20 May 1902.
+  The parish church of the 16th century stood on this ground. An exploding ship badly damaged it in 1741, and an order
+  of 1772 let it be pulled down; its remains were found in digs between 1968 and 1974. The English article says that
+  slaves did the building.
+  Evelio Govantes and Félix Cabarrocas restored the palace in 1927-1930, and Eusebio Leal from 1967 to 1979.
+  The stretch of the Calle Tacón before it is paved with blocks of wood, laid in 1841 as a trial.
+  The English article still has the statue La Giraldilla at the foot of the stairs; later pages have it in the castle
+  next door. The Spanish article's infobox gives other hours, daily 9:00-18:00.

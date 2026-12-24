@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: almacenes-san-jose
+ids: {}
+statements:
+  name: Almacenes San José craft market
+  alias: [Almacenes San José, Centro Cultural Antiguos Almacenes de Depósito San José, San José Warehouses]
+  shape: point
+  location: {value: {lat: 23.12993, lon: -82.34897}, source: "https://www.openstreetmap.org/way/230119250", note: "the middle of the building on the map"}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://www.ecured.cu/Almacenes_de_San_José"}
+  founded: {from: "2009-11-01", source: "https://en.cibercuba.com/noticias/2026-06-28-u1-e135253-s27061-nid333654-ve-turista-artista-cubano-teme-posible-cierre", note: "the craft market; the warehouses were founded in 1847"}
+  construction:
+    - {from: "1849", until: "1850", source: "https://www.ecured.cu/Almacenes_de_San_José", note: "the first warehouses, enlarged towards 1854"}
+    - {until: "1887", source: "https://www.ecured.cu/Almacenes_de_San_José", note: "the present building; CubaPLUS has it built in 1885"}
+  maker:
+    - {value: Julio Sagebien, role: builder, source: "https://www.ecured.cu/Almacenes_de_San_José", note: "the engineer of the first warehouses"}
+    - {value: Adolfo Sáenz Yáñez, role: architect, source: "https://www.ecured.cu/Almacenes_de_San_José", note: "the present building"}
+  stood: {from: "1887", source: "https://www.ecured.cu/Almacenes_de_San_José"}
+  use:
+    - {value: warehouses of the port, from: "1850", until: "", source: "https://www.ecured.cu/Almacenes_de_San_José", note: "taken over by the state in 1959"}
+    - {value: market of crafts and paintings, from: "2009-11-01", source: "https://en.cibercuba.com/noticias/2026-06-28-u1-e135253-s27061-nid333654-ve-turista-artista-cubano-teme-posible-cierre"}
+  access: {value: open, source: "https://en.cibercuba.com/noticias/2026-06-28-u1-e135253-s27061-nid333654-ve-turista-artista-cubano-teme-posible-cierre", note: "open in June 2026 with dozens of stalls shut, when a painter who sells there feared it would close. The Office's programme for December 2026 lists it among its houses. No page read gives hours"}
+  visible: something
+  address: "Desamparados, esquina a Cuba"
+  picture: "Feria Artesanal de San José. Habana Vieja, La Habana, Cuba. Agosto de 2016 08.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.openstreetmap.org/way/230119250"
+  - "https://www.ecured.cu/Almacenes_de_San_José"
+  - "https://www.cubaplusmagazine.com/en/travel/destinations/almacenes-san-jose-journey-through-time.html"
+  - "https://en.cibercuba.com/noticias/2026-06-28-u1-e135253-s27061-nid333654-ve-turista-artista-cubano-teme-posible-cierre"
+  - "https://habanacultural.ohc.cu/storage/2026/12/Agenda-Cultural-Diciembre.pdf"
+unmodelled: []
+notes: |
+  Havana's craft market, in an old warehouse on the harbour: just over 100 stands with shoes, clothes, jewellery, bags,
+  humidors for cigars and other handwork, and paintings upstairs.
+  The warehouse kept sugar in boxes, rum, coffee, rice and tobacco. It is of stone on the side of the town and of iron on
+  the side of the water, with 3,000 tons of ironwork cast in Belgium by Cockerill. The Office of the City Historian
+  (Oficina del Historiador) restored it.
+  No Wikidata item, and no page read gives a point.

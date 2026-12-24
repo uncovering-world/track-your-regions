@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: iglesia-de-la-merced
+ids: {wikidata: Q107620391}
+statements:
+  name: Iglesia de Nuestra Señora de la Merced
+  alias: [Iglesia de la Merced, Church of Our Lady of Mercy]
+  shape: point
+  location: {lat: 23.13149, lon: -82.34936}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://www.ecured.cu/Iglesia_Nuestra_Señora_de_la_Merced_(La_Habana)"}
+  construction:
+    - {from: "1630", until: "", source: "https://es.wikipedia.org/wiki/Iglesia_Nuestra_Señora_de_la_Merced_(La_Habana)", note: "the friars' first church, from the front to the present pulpit"}
+    - {from: "1865", until: "1867-01-31", source: "https://www.ecured.cu/Iglesia_Nuestra_Señora_de_la_Merced_(La_Habana)", note: "rebuilt and enlarged into the present church; the last day is its opening"}
+  maker:
+    - {value: Gerónimo Alfaro, role: builder, source: "https://es.wikipedia.org/wiki/Iglesia_Nuestra_Señora_de_la_Merced_(La_Habana)", note: "a friar, who led the work on the first church"}
+    - {value: Gerónimo Valdés, role: builder, source: "https://es.wikipedia.org/wiki/Iglesia_Nuestra_Señora_de_la_Merced_(La_Habana)", note: "a priest of the Paúles, who led the rebuilding"}
+  stood: {from: "1867", source: "https://www.ecured.cu/Iglesia_Nuestra_Señora_de_la_Merced_(La_Habana)", note: "the present church"}
+  use:
+    - {value: church and convent of the Mercedarian friars, from: "1630", until: "1820", source: "https://es.wikipedia.org/wiki/Iglesia_Nuestra_Señora_de_la_Merced_(La_Habana)"}
+    - {value: warehouse of the customs, from: "1834", until: "1863", source: "https://www.ecured.cu/Iglesia_Nuestra_Señora_de_la_Merced_(La_Habana)", note: "until the government gave it to the Paúles"}
+    - {value: church, from: "1867", source: "https://www.ecured.cu/Iglesia_Nuestra_Señora_de_la_Merced_(La_Habana)", note: "of the Paúles, the Congregation of the Mission of Saint Vincent de Paul"}
+  dedicated_to: {value: Q3878637, source: "https://es.wikipedia.org/wiki/Iglesia_Nuestra_Señora_de_la_Merced_(La_Habana)", note: "Our Lady of Mercy"}
+  access: {value: open, source: "https://oncubanews.com/cuba/devotos-volvieron-a-honrar-a-la-virgen-de-las-mercedes-en-la-habana/", note: "a church in use: believers from the whole city came on its feast of 24 September 2025, and Directorio Cubano expected them again on 23 September 2026. No page read gives hours, a price or a rule of dress, or says whether visitors of other faiths may enter"}
+  visible: something
+  address: "Cuba 806, entre Merced y Paula"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Iglesia_Nuestra_Señora_de_la_Merced_(La_Habana)"
+  picture: "Havana - Iglesia La Merced front.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://es.wikipedia.org/wiki/Iglesia_Nuestra_Señora_de_la_Merced_(La_Habana)"
+  - "https://www.ecured.cu/Iglesia_Nuestra_Señora_de_la_Merced_(La_Habana)"
+  - "https://oncubanews.com/cuba/devotos-volvieron-a-honrar-a-la-virgen-de-las-mercedes-en-la-habana/"
+  - "https://www.directoriocubano.info/cuba/todo-listo-cuba-obatala-virgen-mercedes-24-septiembre/"
+unmodelled: []
+notes: |
+  Held to be one of the most sumptuous churches of Havana. The front is baroque and has no tower; what people come for is
+  the inside, with wall paintings by Cuban artists of the 19th century, three aisles, a dome and two decorated chapels.
+  On 24 September, the feast of Our Lady of Mercy, believers come from all over the city, most of them in white, the colour
+  of the Virgin and of Obatalá, the orisha whom Santería sees in her. In 2025 her image was carried through the streets
+  round the church. People ask here for those in prison, whose patron she is.

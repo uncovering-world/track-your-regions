@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-del-ron-havana-club
+ids: {}
+statements:
+  name: Museo del Ron Havana Club
+  alias: [Havana Club Rum Museum, Museo del Ron]
+  shape: point
+  location: {value: {lat: 23.135577, lon: -82.347702}, source: "https://en.wikivoyage.org/wiki/Havana"}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://www.ecured.cu/Museo_del_Ron"}
+  founded: {from: "2000-03-31", source: "https://oncubanews.com/en/cuba/society-cuba/cuban-traditions/great-museum-for-great-rum/"}
+  construction:
+    - {from: "1772", until: "1780", source: "https://www.ecured.cu/Museo_del_Ron"}
+    - {until: "18XX", source: "https://www.ecured.cu/Museo_del_Ron", note: "a flat roof in place of the tiles, and iron balconies in place of wooden ones"}
+  stood: {from: "1780", source: "https://www.ecured.cu/Museo_del_Ron"}
+  use:
+    - {value: residence of the Fajardo family, from: "1780", until: "", source: "https://www.ecured.cu/Museo_del_Ron"}
+    - {value: "bishop's palace", from: "18XX", until: "", source: "https://www.ecured.cu/Museo_del_Ron", note: "let to Bishop Espada for almost two decades early in the century"}
+    - {value: offices, from: "1892", until: "196X", source: "https://www.ecured.cu/Museo_del_Ron", note: "of the shipping company of Ramón de Herrera, Count of la Mortera, then of other firms, and in 1961 of the Empresa de Navegación Mambisa"}
+    - {value: offices of the Academy of Sciences, from: "1965", until: "1968", source: "https://www.ecured.cu/Museo_del_Ron"}
+    - {value: offices of the national council of culture, from: "1968", until: "", source: "https://www.ecured.cu/Museo_del_Ron"}
+    - {value: "young artists' centre", from: "1990", until: "", source: "https://www.ecured.cu/Museo_del_Ron", note: "the Casa del Joven Creador"}
+    - {value: museum of rum, from: "2000-03-31", source: "https://oncubanews.com/en/cuba/society-cuba/cuban-traditions/great-museum-for-great-rum/"}
+  access: {value: open, source: "https://www.acn.cu/cultura/se-alza-museo-del-ron-havana-club-con-su-quinto-world-travel-awards", note: "at work on 13 December 2026, with rum afternoons announced for Wednesdays and Fridays from 3 p.m. to the end of the month. Seen on a guided tour in Spanish, English, French, Italian or German. Hours: 9:00-17:00 by EcuRed, and 9:00-16:00 every day for its bar by alamesacuba.com, neither with a date. No page read gives the price of the tour"}
+  visible: something
+  address: "San Pedro (Avenida del Puerto) 262, esquina a Sol"
+  picture: "Museo Havana Club - panoramio.jpg"
+kinds:
+  farms-and-workshops: {}
+  specialty-museums: {}
+sources:
+  - "https://www.ecured.cu/Museo_del_Ron"
+  - "https://oncubanews.com/en/cuba/society-cuba/cuban-traditions/great-museum-for-great-rum/"
+  - "https://www.acn.cu/cultura/se-alza-museo-del-ron-havana-club-con-su-quinto-world-travel-awards"
+  - "https://www.excelenciascuba.com/generales/museo-del-ron-havana-club-internacional-una-singular-institucion-en-la-habana"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/museo-del-ron-havana-club"
+  - "https://en.wikivoyage.org/wiki/Havana"
+unmodelled: []
+notes: |
+  The house of the brand Havana Club, in a mansion of the 18th century on the harbour, built round a courtyard. The tour
+  goes from the sugar cane and its mill to fermenting, distilling and ageing in barrels, and ends with a tasting. Cocktail
+  classes and tastings of older rums can be had besides. There are a bar with live music, a shop and a gallery.
+  It has won the World Travel Awards' prize for a tour of a rum distillery every year from 2022 to 2026.
+  No Wikidata item.

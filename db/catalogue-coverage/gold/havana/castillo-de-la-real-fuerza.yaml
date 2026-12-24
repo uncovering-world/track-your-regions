@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: castillo-de-la-real-fuerza
+ids: {wikidata: Q1049302}
+statements:
+  name: Castillo de la Real Fuerza
+  alias: [La Fuerza, Museo Castillo de la Real Fuerza, Castle of the Royal Force]
+  shape: point
+  location: {lat: 23.141, lon: -82.3498}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana", note: "beside the Plaza de Armas"}
+  construction:
+    - {from: "1558-12-01", until: "1577-04-27", source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana", note: "the first stones were laid only in 1562, by https://en.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza"}
+    - {until: "1630~", source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana", note: "the tower on the north-west bastion; the English article has it added in 1634"}
+  maker:
+    - {value: Jerónimo Bustamante de Herrera, role: designer, source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana", note: "the first project; he never came to Cuba"}
+    - {value: Bartolomé Sánchez, role: architect, source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana", note: "the engineer who began the work"}
+    - {value: Francisco de Calona, role: builder, source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana", note: "the master mason who led it after him"}
+  stood: {from: "1577", source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana"}
+  founded: {from: "2008-06-06", source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana", note: "the museum of today; the fort is of 1558-1577"}
+  use:
+    - {value: fortress, from: "1577", until: "", source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana"}
+    - {value: residence of the governors, from: "1589", until: "1762", source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana", note: "the governor Juan de Tejeda was ordered to live here in 1589; of the captains general from 1717"}
+    - {value: storehouse, from: "1601", until: "", source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana", note: "ordered by the king in that year"}
+    - {value: barracks, from: "1763", until: "", source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana", note: "of the Voluntarios during the wars of independence"}
+    - {value: national archive, from: "1899", until: "1906", source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana"}
+    - {value: headquarters of the Rural Guard and the army, until: "1934", source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana", note: "after the archive; the army's staff from 1916"}
+    - {value: national library, from: "1938", until: "1957", source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana"}
+    - {value: offices of the national commission of monuments, from: "1965", until: "", source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana"}
+    - {value: museum of arms, from: "1977", until: "", source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana", note: "it moved to La Cabaña; the English article has shows of contemporary art here from 1977"}
+    - {value: museum of Cuban ceramics, from: "1990", until: "", source: "https://en.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza"}
+    - {value: museum of navigation, from: "2008-06-06", source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana", note: "the English article gives 2010"}
+  access: {value: open, source: "https://habanacultural.ohc.cu/directorio/castillo-de-la-real-fuerza/", note: "Tuesday to Sunday 9:30-15:30; 50 Cuban pesos for Cubans, 600 for foreigners (the Office's directory page, last changed on 24 November 2025). The Office's programme for December 2026 lists it among its houses"}
+  visible: something
+  address: "O'Reilly, entre Avenida del Puerto y Tacón"
+  website: "https://habanacultural.ohc.cu/directorio/castillo-de-la-real-fuerza/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza"
+  picture: "Parte lateral del Castillo de la Real Fuerza.jpg"
+kinds:
+  castles-and-fortresses: {}
+  history-museums: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana"
+  - "https://en.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza"
+  - "https://de.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza"
+  - "https://habanacultural.ohc.cu/directorio/castillo-de-la-real-fuerza/"
+  - "https://habanacultural.ohc.cu/storage/2026/12/Agenda-Cultural-Diciembre.pdf"
+  - "https://oncubanews.com/cuba/la-fuerza-de-la-habana"
+unmodelled: []
+notes: |
+  The moated fort of four pointed bastions beside the Plaza de Armas, begun after the corsair Jacques de Sores sacked
+  Havana in 1555. The English article reports it as held to be the oldest stone fort of the Americas; the Spanish one
+  says one of the oldest. Its walls are about six metres thick.
+  It stands too far inside the bay to guard the entrance, so El Morro and La Punta were built, and this fort became the
+  governors' house. Slaves, prisoners and hired men built it.
+  The museum shows the history of the fort, of navigation and of the ships built in Havana, with finds from
+  the sea bed and a large model of the Santísima Trinidad, launched here in 1769.
+  On the tower turns a copy of the weathervane La Giraldilla; the first one is inside. It has a file of its own.
+  British guns on the heights of La Cabaña damaged it in the siege of 1762. Parts added in the 18th century were taken
+  off in the restoration begun in 1958; the Office of the City Historian (Oficina del Historiador) restored it again from
+  2003 to 2008. The front was pulled down in 1851 to
+  carry the Calle O'Reilly to the docks, by the English article.

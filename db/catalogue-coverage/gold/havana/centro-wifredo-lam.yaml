@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: centro-wifredo-lam
+ids: {wikidata: Q120967127}
+statements:
+  name: Centro de Arte Contemporáneo Wifredo Lam
+  alias: [Centro Wifredo Lam, Wifredo Lam Center of Contemporary Art]
+  shape: point
+  location: {value: {lat: 23.1412, lon: -82.35206}, source: "https://www.openstreetmap.org/node/10808668705", note: "the centre on the map"}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://www.ecured.cu/Centro_de_Arte_Contemporáneo_Wifredo_Lam"}
+  stood: {from: "17XX", source: "https://www.ecured.cu/Centro_de_Arte_Contemporáneo_Wifredo_Lam", note: "a town house of the Counts of Peñalver in that century; no page read gives the year it was built"}
+  founded: {from: "1983-02-28", source: "https://www.ecured.cu/Centro_de_Arte_Contemporáneo_Wifredo_Lam", note: "the centre; it was given this house in 1993"}
+  construction: {from: "193X", until: "193X", source: "https://www.ecured.cu/Centro_de_Arte_Contemporáneo_Wifredo_Lam", note: "the front made over, the mezzanine taken out and a roofed hall built in what is the courtyard today"}
+  use:
+    - {value: residence of the Peñalver family, until: "", source: "https://www.ecured.cu/Centro_de_Arte_Contemporáneo_Wifredo_Lam", note: "from the 18th century; by 1855 the family had moved to other quarters"}
+    - {value: rented apartments, until: "", source: "https://www.ecured.cu/Centro_de_Arte_Contemporáneo_Wifredo_Lam", note: "six of them in 1855; the house was the Peñalvers' until 1900"}
+    - {value: warehouse and offices of the merchants Mestre & Machado, from: "192X", until: "", source: "https://www.ecured.cu/Centro_de_Arte_Contemporáneo_Wifredo_Lam"}
+    - {value: bank, from: "193X", until: "", source: "https://www.ecured.cu/Centro_de_Arte_Contemporáneo_Wifredo_Lam", note: "in the corner, with firms and flats in the rest"}
+    - {value: printing works and primary school, from: "1959", until: "", source: "https://www.ecured.cu/Centro_de_Arte_Contemporáneo_Wifredo_Lam", note: "until decay made the house unfit for use"}
+    - {value: centre of contemporary art, from: "1993", source: "https://www.ecured.cu/Centro_de_Arte_Contemporáneo_Wifredo_Lam"}
+  closure:
+    - {from: "2003", until: "2005", source: "https://www.ecured.cu/Centro_de_Arte_Contemporáneo_Wifredo_Lam", note: "until a small refit began, made for the Ninth Biennial of March 2006"}
+    - {from: "2006", until: "2009", source: "https://www.ecured.cu/Centro_de_Arte_Contemporáneo_Wifredo_Lam", note: "shut after the Ninth Biennial, in March 2006, for a full repair; open again for the Tenth"}
+  access: {value: open, source: "https://oncubanews.com/cartelera/cartelera-artes-visuales/baba-exposicion-colectiva-en-homenaje-a-wifredo-lam/", note: "a show of 16 artists in homage to Lam was announced to open here on 10 December 2026. No page read gives hours or a price"}
+  visible: something
+  address: "San Ignacio 22, esquina a Empedrado"
+  picture: "Lost - Lost at Wifredo Lam Havana by Richter and Bielicky 01.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://www.openstreetmap.org/node/10808668705"
+  - "https://www.ecured.cu/Centro_de_Arte_Contemporáneo_Wifredo_Lam"
+  - "https://www.acn.cu/cultura/expondran-reinterpretaciones-contemporaneas-de-la-obra-de-wifredo-lam"
+  - "https://oncubanews.com/cartelera/cartelera-artes-visuales/baba-exposicion-colectiva-en-homenaje-a-wifredo-lam/"
+unmodelled:
+  - fact: "The Austrian dancer Fanny Elssler stayed in 1841 and 1842 in the house in Havana that is now the Centro Wifredo Lam"
+    class: person-tie
+    missing: "a person's stay in a house that is in the catalogue for another reason"
+notes: |
+  Changing shows of contemporary art, in a town house of the 18th century by the Plaza de la Catedral. The centre is named after
+  Wifredo Lam (1902-1982), and studies and shows the art of Africa, Asia, Latin America and the Caribbean.
+  It organises the Havana Biennial, held since 1984. EcuRed counts some 1,250 works in its collection.
+  The house was restored after 1984 by the architects Antonio Quintana Simonetti and Daniel Taboada Espiniella.

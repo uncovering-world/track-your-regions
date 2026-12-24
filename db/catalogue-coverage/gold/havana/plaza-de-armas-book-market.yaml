@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-de-armas-book-market
+ids: {}
+statements:
+  name: Second-hand book market of Plaza de Armas
+  alias: [Feria de antigüedades de La Habana Vieja, Libreros de la Plaza de Armas]
+  shape: point
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://oncubanews.com/canaldigital/galerias/enfoco/la-feria-de-antiguedades-de-la-habana-vieja", note: "in the Calle Baratillo since 2017, no longer on the square"}
+  founded: {from: "1993~", source: "https://oncubanews.com/cultura/plaza-de-armas-tomada-por-los-libros", note: "begun informally at the end of 1993 and made legal in 1994, by one of the booksellers"}
+  stood: true
+  use:
+    - {value: theatre, from: "198X", until: "", source: "https://oncubanews.com/canaldigital/galerias/enfoco/la-feria-de-antiguedades-de-la-habana-vieja", note: "the Casa de la Comedia, in this house"}
+    - {value: market of old books and antiques, from: "2017", source: "https://oncubanews.com/canaldigital/galerias/enfoco/la-feria-de-antiguedades-de-la-habana-vieja", note: "in this house; the sellers had to leave the square on 1 March 2017, by https://diariodecuba.com/cuba/1514116515_36170.html"}
+  access: {value: open, source: "https://oncubanews.com/canaldigital/galerias/enfoco/la-feria-de-antiguedades-de-la-habana-vieja", note: "trading on 30 March 2025, the last word read; no page of 2026 says whether it is, and none gives hours"}
+  visible: something
+  address: "Baratillo, esquina al callejón de Jústiz"
+  picture: "Libros en la Plaza de Armas de La Habana 01.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/la-feria-de-antiguedades-de-la-habana-vieja"
+  - "https://diariodecuba.com/cuba/1514116515_36170.html"
+  - "https://oncubanews.com/cultura/plaza-de-armas-tomada-por-los-libros"
+  - "https://es.wikipedia.org/wiki/Plaza_de_Armas_(La_Habana)"
+unmodelled: []
+notes: |
+  The booksellers whose shelves stood round the garden of the Plaza de Armas for more than twenty years. Since 2017 they
+  trade a short way off, in a restored house in the Calle Baratillo where the house of the Marqués de Jústiz de Santa
+  Ana once was. The picture shows them on the square in 2007.
+  Used and old books on history, the Revolution and faith are still the heart of it. Magazines, records, stamps,
+  banknotes, bronze figures and old cameras lie beside them.
+  Diario de Cuba wrote in December 2017 of too little room, two shifts and few buyers in the new place, and that the
+  move was ordered by the Office of the City Historian. By people of the Office it quotes, the historian Eusebio Leal told
+  the sellers that State Security and the Instituto Cubano del Libro had pressed for it.
+  No page read says when the house was built. No Wikidata item.

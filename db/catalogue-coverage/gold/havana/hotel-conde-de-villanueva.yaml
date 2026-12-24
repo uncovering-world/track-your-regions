@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hotel-conde-de-villanueva
+ids: {}
+statements:
+  name: Hotel Conde de Villanueva
+  alias: [Hostal Conde de Villanueva]
+  shape: point
+  location: {value: {lat: 23.1379863, lon: -82.349821}, source: "https://en.wikivoyage.org/wiki/Havana"}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://www.ecured.cu/Hotel_Conde_de_Villanueva"}
+  stood: {from: "17XX", source: "https://www.ecured.cu/Hotel_Conde_de_Villanueva", note: "it dates back to 1712, by https://www.cubaplusmagazine.com/en/travel/attractions-excursions/conde-villanueva-hostal-haven-cigar-lovers.html"}
+  use:
+    - {value: "residence of Claudio Martínez de Pinillos, Count of Villanueva", until: "", source: "https://www.gaviotahotels.com/en/hotels-in-cuba/havana/hotel-conde-de-villanueva", note: "a man of the 19th century; no years are given"}
+    - {value: hotel, from: "1999-02", source: "https://www.cubaplusmagazine.com/en/travel/attractions-excursions/conde-villanueva-hostal-haven-cigar-lovers.html"}
+  visible: something
+  address: "Mercaderes 202, esquina a Lamparilla"
+  website: "https://www.gaviotahotels.com/en/hotels-in-cuba/havana/hotel-conde-de-villanueva"
+  picture: {rule: "The courtyard of the Hotel Conde de Villanueva", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.ecured.cu/Hotel_Conde_de_Villanueva"
+  - "https://www.cubaplusmagazine.com/en/travel/attractions-excursions/conde-villanueva-hostal-haven-cigar-lovers.html"
+  - "https://www.gaviotahotels.com/en/hotels-in-cuba/havana/hotel-conde-de-villanueva"
+  - "https://en.wikivoyage.org/wiki/Havana"
+  - "https://diariodecuba.com/economia/1791737675_69348.html"
+unmodelled: []
+notes: |
+  A small hotel for lovers of cigars: nine rooms on two floors round a courtyard, each named after a tobacco district
+  or plantation, with a cigar shop, the Casa del Habano, where clients can keep their cigars and smoke them.
+  It has the restaurant Vuelta Abajo, the café El Corojo and the gallery of the photographer Julio Larramendi.
+  It is named after the Count who once owned the mansion, who had a part in Cuba's early railway and the aqueduct of
+  Fernando VII, built towards 1831. Wikivoyage puts it at the corner of Amargura, and the hotel's own page at Lamparilla.
+  Whether it is open in December 2026 is not known. The page of its chain, Gaviota, offers the rooms and bears no date;
+  in October 2026 Gaviota said that 3,470 of its rooms were working, in Havana and three other places, and named no hotel.
+  No Wikidata item.
