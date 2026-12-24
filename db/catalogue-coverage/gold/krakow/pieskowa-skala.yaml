@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pieskowa-skala
+ids: {wikidata: Q1780430}
+statements:
+  name: Pieskowa Skała Castle
+  alias: [Zamek Pieskowa Skała, Pieskowa Skała]
+  shape: point
+  location: {lat: 50.24417, lon: 19.78}
+  placed_in: Poland > Lesser Poland Voivodeship > Sułoszowa
+  within: {value: ojcow-national-park, source: "https://en.wikipedia.org/wiki/Pieskowa_Skała"}
+  stood: {from: "13XX", source: "https://wawel.krakow.pl/blog/zapytajkustosza/zapytajkustosza-pieskowa-skala", note: "about the middle of the century, under Casimir III the Great; the castle named in 1315 was an older one on the next hill, by the keepers of Wawel"}
+  construction:
+    - {until: "13XX", source: "https://wawel.krakow.pl/blog/zapytajkustosza/zapytajkustosza-pieskowa-skala", note: "the Gothic castle; its upper part, on the rock called Dorotka, fell in 1853"}
+    - {from: "1542", until: "1544", source: "https://en.wikipedia.org/wiki/Pieskowa_Skała", note: "the first rebuilding in Renaissance style"}
+    - {from: "1557", until: "1578", source: "https://en.wikipedia.org/wiki/Pieskowa_Skała", note: "the courtyard's arcades and the loggia, for Stanisław Szafraniec"}
+    - {from: "1640", until: "", source: "https://en.wikipedia.org/wiki/Pieskowa_Skała", note: "two bastions, the gate between them and a chapel, for Michał Zebrzydowski; the Polish article has the chapel added by the Wielopolskis in the rebuilding of 1768"}
+  maker:
+    - {value: Niccolò Castiglione, role: architect, source: "https://en.wikipedia.org/wiki/Pieskowa_Skała", note: "the works of 1542-1544"}
+    - {value: Gabriel Słoński, role: architect, source: "https://en.wikipedia.org/wiki/Pieskowa_Skała", note: "had a part in the works of 1542-1544"}
+  use:
+    - {value: residence, from: "1377", until: "1902", source: "https://opn.gov.pl/zamek-w-pieskowej-skale", note: "of the Szafraniec family to 1608, then of the Zebrzydowski, Wielopolski and Mieroszewski families"}
+    - {value: guest house, from: "1903", until: "1939", source: "https://opn.gov.pl/zamek-w-pieskowej-skale", note: "for summer visitors, by a company formed to save the castle"}
+    - {value: orphanage, from: "1939~", until: "1945~", source: "https://opn.gov.pl/zamek-w-pieskowej-skale", note: "during the German occupation, for children from Volhynia and the Zamość region"}
+    - {value: museum, from: "1970", source: "https://opn.gov.pl/zamek-w-pieskowej-skale", note: "a branch of Wawel Royal Castle, to which the castle belongs since 1958"}
+  access: {value: open, source: "https://wawel.krakow.pl/en/zwiedzanie", note: "Wawel sells a combined ticket for its own castle, this one and the manor at Stryszów, 199 złoty (PLN), 149 reduced, on sale for 27, 29 and 30 December 2026: only that tells that it is open then. The castle's own site could not be read and its hours are not known; an undated page of In Your Pocket opens it from November to April on Saturdays and Sundays only, from May to October every day but Monday"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pieskowa_Skała"
+  picture: "Zamek Pieskowa Skała (widok o świcie).jpg"
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://wawel.krakow.pl/en/zwiedzanie"
+  - "https://wawel.krakow.pl/blog/zapytajkustosza/zapytajkustosza-pieskowa-skala"
+  - "https://opn.gov.pl/zamek-w-pieskowej-skale"
+  - "https://dzieje.pl/node/149928"
+  - "https://www.inyourpocket.com/pieskowa-skala-castle_113245v"
+  - "https://en.wikipedia.org/wiki/Pieskowa_Skała"
+  - "https://pl.wikipedia.org/wiki/Zamek_Pieskowa_Skała"
+  - "https://de.wikipedia.org/wiki/Pieskowa_Skała"
+unmodelled: []
+notes: |
+  The best kept castle of the Trail of the Eagles' Nests, on a cliff over the Prądnik valley, 27 km from Kraków: a courtyard of arcades with 21 stone masks, a
+  double loggia with sgraffito, a gate of the 17th century, and Hercules' Club at its foot. The name comes from one Piotr, Peszko for short; a legend tells of a dog that fed the
+  lady Dorotka in the dungeon.
+  Krzysztof Szafraniec robbed merchants from here and was beheaded at Wawel in 1484. Swedes held the castle in 1655-1657, fires burnt it in 1718 and 1850, and the
+  Mieroszewskis rebuilt it in 1863-1877. In March 1863 insurgents under Marian Langiewicz fought the Russians here.
+  Alfred Majewski directed the works that brought the Renaissance back to light from 1949 to 1970 by the park, to 1963 by the articles. The rooms show European art; the library of the Sapiehas from Krasiczyn, some 28,000
+  volumes, is kept here, and in the crypt the tin coffins of the Sieniawski family by Jan Pfister, brought from Berezhany in 1920. It is in the register
+  of monuments since 25 April 1983 (A-478).

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chapel-of-st-kinga
+statements:
+  name: Chapel of St Kinga
+  alias: [Kaplica św. Kingi, St. Kinga's Chapel, St Kinga's Chapel]
+  shape: point
+  placed_in: Poland > Lesser Poland Voivodeship > Wieliczka
+  part_of: {value: wieliczka-salt-mine, role: feature, source: "https://muzeum.wieliczka.pl/kaplica-sw-kingi-101-m-pod-ziemia"}
+  stood: {from: "1896", source: "https://muzeum.wieliczka.pl/kaplica-sw-kingi-101-m-pod-ziemia", note: "the chamber; its carving went on for almost 70 years, and the last pieces are of 1999-2003"}
+  construction:
+    - {until: "1896", source: "https://muzeum.wieliczka.pl/kaplica-sw-kingi-101-m-pod-ziemia", note: "the chamber, where a huge block of green salt had been dug out"}
+    - {until: "1914", source: "https://muzeum.wieliczka.pl/kaplica-sw-kingi-101-m-pod-ziemia", note: "the figure of St Kinga in the high altar, in the place of an oil painting by Ferdynand Olesiński"}
+    - {from: "1920", until: "1927", source: "https://muzeum.wieliczka.pl/kaplica-sw-kingi-101-m-pod-ziemia", note: "the reliefs of the Massacre of the Innocents and Herod's Sentence"}
+    - {until: "1999", source: "https://muzeum.wieliczka.pl/kaplica-sw-kingi-101-m-pod-ziemia", note: "the salt statue of John Paul II"}
+    - {from: "2002", until: "2003", source: "https://muzeum.wieliczka.pl/kaplica-sw-kingi-101-m-pod-ziemia", note: "the altar table of salt, in the place of a wooden one"}
+  maker:
+    - {value: Józef Markowski, role: artist, source: "https://muzeum.wieliczka.pl/kaplica-sw-kingi-101-m-pod-ziemia", note: "a miner: the high altar with the figure of St Kinga, the pulpit and the two side altars"}
+    - {value: Tomasz Markowski, role: artist, source: "https://muzeum.wieliczka.pl/kaplica-sw-kingi-101-m-pod-ziemia", note: "a miner, Józef's younger brother: the reliefs of 1920-1927"}
+    - {value: Antoni Wyrodek, role: artist, source: "https://muzeum.wieliczka.pl/kaplica-sw-kingi-101-m-pod-ziemia", note: "a miner: the Last Supper after Leonardo da Vinci, and most of the other reliefs"}
+    - {value: Mieczysław Kluzek, role: artist, source: "https://muzeum.wieliczka.pl/kaplica-sw-kingi-101-m-pod-ziemia", note: "the Nativity scene; its figures of salt are later than the Second World War"}
+    - {value: Stanisław Anioł, role: artist, source: "https://muzeum.wieliczka.pl/kaplica-sw-kingi-101-m-pod-ziemia", note: "a miner: the statue of John Paul II, and the altar table with others"}
+    - {value: Paweł Janowski, role: artist, source: "https://muzeum.wieliczka.pl/kaplica-sw-kingi-101-m-pod-ziemia", note: "helped with the statue of John Paul II"}
+    - {value: Piotr Starowicz, role: artist, source: "https://muzeum.wieliczka.pl/kaplica-sw-kingi-101-m-pod-ziemia", note: "helped with the statue of John Paul II"}
+    - {value: Czesław Dźwigaj, role: designer, source: "https://muzeum.wieliczka.pl/kaplica-sw-kingi-101-m-pod-ziemia", note: "the statue of John Paul II"}
+  use: {value: chapel, from: "1896", source: "https://muzeum.wieliczka.pl/kaplica-sw-kingi-101-m-pod-ziemia"}
+  dedicated_to: [Q233012]
+  access: {value: open, source: "https://muzeum.wieliczka.pl/kaplica-sw-kingi-101-m-pod-ziemia", note: "on the Tourist Route of the Wieliczka Salt Mine, with the mine's ticket, guide and hours (December 2026). Mass is said on Sundays, and at midnight at Christmas"}
+  visible: something
+  website: "https://www.wieliczka-saltmine.com/events/chambers-and-halls-available/st-kingas-chapel"
+  picture: "Αλατωρυχεία Βιελίτσκα 5021.jpg"
+kinds:
+  places-of-worship: {type: chapel}
+sources:
+  - "https://muzeum.wieliczka.pl/kaplica-sw-kingi-101-m-pod-ziemia"
+  - "https://www.wieliczka-saltmine.com/events/chambers-and-halls-available/st-kingas-chapel"
+  - "https://www.wieliczka-saltmine.com/individual-tourist/tourist-route"
+  - "https://pl.wikipedia.org/wiki/Kopalnia_Soli_„Wieliczka”"
+unmodelled: []
+notes: |
+  A church cut out of rock salt 101 m under the ground, on the Tourist Route of the Wieliczka Salt Mine: the floor is carved in one block of salt, and the
+  altars, the pulpit, the reliefs and the crystals of the chandeliers are salt too. It is about 54 m long, 18 m wide and 12 m high; the mine gives 31 by 15 m
+  of floor and 11 m of height. Relics of St Kinga, the patron of salt miners, have been in the altar since 1994.
+  One walks into it and Mass is said in it, so it is a place and a part of the mine, not a work kept there. Weddings and baptisms are held here, and concerts of
+  classical music when the mine is closed to visitors. The Miners' Route does not pass it. No page read says how those who come for Mass alone get in, nor how to dress.
+  It has no Wikidata item and no article of its own, so it states no point. The mine at Bochnia has a chapel of St Kinga too.

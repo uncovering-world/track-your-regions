@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lokietek-cave
+ids: {wikidata: Q11721307}
+statements:
+  name: Łokietek's Cave
+  alias: [Jaskinia Łokietka, Grota Łokietka, King Łokietek Cave, Royal Cave]
+  shape: point
+  location: {lat: 50.2017, lon: 19.8186}
+  placed_in: Poland > Lesser Poland Voivodeship > Skała
+  within: {value: ojcow-national-park, source: "https://opn.gov.pl/jaskinia-lokietka"}
+  use: {value: show cave, from: "17XX", source: "https://opn.gov.pl/jaskinia-lokietka", note: "visited since long ago, regularly probably since the 18th century"}
+  access: {value: open, source: "https://opn.gov.pl/wstep-do-parku", note: "shut for the winter in December 2026, for the bats. In season every day from 9:00, last entry 18:30 from April to August, 17:30 in September, 16:30 in October, 15:00 in November; with a guide every 30 minutes, 2 to 60 people, no booking; 30 złoty (PLN), 21 reduced"}
+  season: {value: "open:04-20/11-11", source: "https://opn.gov.pl/wstep-do-parku"}
+  season_rule: {value: "Open from 20 April to 11 November, closed on 1 November", source: "https://opn.gov.pl/wstep-do-parku"}
+  visible: something
+  website: "https://opn.gov.pl/jaskinia-lokietka"
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Jaskinia_Łokietka"
+  picture: "Jaskinia Lokietka Sala Rycerska.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://opn.gov.pl/jaskinia-lokietka"
+  - "https://opn.gov.pl/wstep-do-parku"
+  - "https://opn.gov.pl/obiekty-turystyczne"
+  - "https://opn.gov.pl/aktualnosci/godziny-otwarcia-obiektow-turystycznych-w-grudniu-2026-r"
+  - "https://pl.wikipedia.org/wiki/Jaskinia_Łokietka"
+  - "https://de.wikipedia.org/wiki/Jaskinia_Łokietka"
+unmodelled: []
+notes: |
+  The longest cave of the park, 320 m (about 270 m in the text of the Polish article), 125 m above the floor of the valley of the Sąspówka: a passage without a roof, the main corridor, and the halls called the Knights' Hall, the Kitchen and the Bedroom.
+  It is 7 to 8 degrees warm all year. Few stalactites are left in it; a pillar of dripstone is called the Eagle.
+  Legend says that Władysław I Łokietek, not yet king, hid here for some six weeks from the soldiers of Wenceslaus II of Bohemia at the turn of the 14th century, and that a spider's web over the mouth misled them:
+  the iron gate is made like a web.
+  Jan Zawisza dug here in 1871 and Stanisław Jan Czarnowski in 1886 and 1899; they found bones of cave bears and flint points. Villagers sheltered in the cave
+  in the First World War. It has had electric light since 1987. More than 90,000 people come in a year.

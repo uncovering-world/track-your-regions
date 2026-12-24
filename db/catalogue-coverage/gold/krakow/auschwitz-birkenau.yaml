@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auschwitz-birkenau
+ids: {wikidata: [Q7341, Q819729], whc: "31"}
+statements:
+  name: Auschwitz-Birkenau
+  alias: ["Auschwitz Birkenau German Nazi Concentration and Extermination Camp (1940-1945)", Auschwitz-Birkenau State Museum, Auschwitz-Birkenau Memorial and Museum, Państwowe Muzeum Auschwitz-Birkenau w Oświęcimiu]
+  shape: none
+  placed_in: {value: Poland > Lesser Poland Voivodeship > Oświęcim, source: "https://www.auschwitz.org/en/visiting/basic-information/", note: "Auschwitz I in the town, Birkenau in the village of Brzezinka beside it"}
+  founded: {from: "1947-07-02", source: "https://www.auschwitz.org/en/museum/history-of-the-memorial/memorial-timeline/", note: "the museum, by an act of the Polish parliament; former prisoners led by Tadeusz Wąsowicz had begun it in 1946"}
+  use:
+    - {value: memorial and museum, from: "1947-06-14", source: "https://www.auschwitz.org/en/museum/history-of-the-memorial/", note: "the day it was opened"}
+    - {value: concentration camp, from: "1940-06-14", until: "1945-01-27", source: "https://www.auschwitz.org/en/history/auschwitz-i/", note: "a German Nazi camp in occupied Poland; the day of the first transport of Polish political prisoners, and the day the Red Army freed those who were left"}
+    - {value: extermination camp, from: "1942", until: "1944-10", source: "https://www.auschwitz.org/en/history/auschwitz-i/", note: "the mass killing of Jews in gas chambers, from the first months of 1942 to the closing of the gas chambers"}
+  access: {value: open, source: "https://www.auschwitz.org/en/visiting/opening-hours/", note: "every day, entrance 7:30-14:00 in December, to 15:00 in January and November, 16:00 in February, 17:00 in March and October, 18:00 in April, May and September, 19:00 from June to August; one may stay 90 minutes after the last entrance. Entry with a pass in one's own name and an identity document, booked only online at visit.auschwitz.org. The pass without a guide is free, is booked no later than 7 days before, and lets in from 13:00 in December, 14:00 in January and November, 15:00 in February, 16:00 in March and October and 17:00 from April to September; before that hour one enters only with the museum's guide. Tours with a guide are paid, last about 3.5 hours and start at Auschwitz I, in English at 8:30, 9:30, 10:30 and 11:30 in December; 140 złoty (PLN) in Polish and 150 in another language, 130 and 140 reduced (pupils and students to 26, those over 75, disabled people); the study tour of 6 hours 180 and 190, 160 and 170 reduced. Recommended from the age of 14 (December 2026)"}
+  season_rule: {value: "Closed on 1 January, 25 December and Easter Sunday", source: "https://www.auschwitz.org/en/visiting/opening-hours/"}
+  visible: something
+  website: "https://www.auschwitz.org/en/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Auschwitz_concentration_camp"
+  picture: "Birkenau múzeum - panoramio (cropped).jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1979", source: "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Poland", note: "as Auschwitz Concentration Camp; the name of today since June 2007, at Poland's request"}
+    criterion: [vi]
+    area_ha: {value: 191.97, source: "https://en.wikipedia.org/wiki/Auschwitz-Birkenau_State_Museum", note: "the infobox"}
+  historical-sites: {}
+sources:
+  - "https://www.auschwitz.org/gfx/auschwitz/userfiles/_public/visit/62_en.pdf"
+  - "https://www.auschwitz.org/gfx/auschwitz/userfiles/_public/visit/65_en.pdf"
+  - "https://www.auschwitz.org/en/visiting/basic-information/"
+  - "https://www.auschwitz.org/en/visiting/opening-hours/"
+  - "https://www.auschwitz.org/en/visiting/guided-tours-for-individual-visitors"
+  - "https://www.auschwitz.org/en/visiting/plan-your-visit/"
+  - "https://visit.auschwitz.org/?lang=en"
+  - "https://www.auschwitz.org/en/history/auschwitz-i/"
+  - "https://www.auschwitz.org/en/history/the-number-of-victims/overall-numbers-by-ethnicity-or-category-of-deportee"
+  - "https://www.auschwitz.org/en/museum/history-of-the-memorial/"
+  - "https://www.auschwitz.org/en/museum/history-of-the-memorial/memorial-timeline/"
+  - "https://en.wikipedia.org/wiki/Auschwitz_concentration_camp"
+  - "https://en.wikipedia.org/wiki/Auschwitz-Birkenau_State_Museum"
+  - "https://pl.wikipedia.org/wiki/Auschwitz-Birkenau"
+  - "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Poland"
+unmodelled: []
+notes: |
+  The largest of the camps that Nazi Germany set up in occupied Poland, and the place where most of its victims were murdered because they
+  were Jews. By the memorial's own pages about 1.1 million people were killed or died here between 1940 and 1945: about 1 million Jews, 70,000
+  to 75,000 Poles, 21,000 Roma and Sinti, 15,000 Soviet prisoners of war and 10,000 to 15,000 others. Most of the Jews were murdered in the
+  gas chambers of Birkenau. From 17 to 21 January 1945 the SS drove about 58,000 prisoners away into Germany, about 56,000 by the Polish article; soldiers of the Red Army found
+  about 7,000 on 27 January.
+  Its shape is none: a site of two listed parts met at each, Auschwitz I (31-001) and Auschwitz II-Birkenau (31-002). The parts name it with the
+  role component. One museum keeps both and one pass admits to both; those on a tour ride between them in the museum's bus. The museum holds it
+  essential to see both, and at least an hour at each. It asks for "the appropriate solemnity and respect"; its rules of 1 July 2026 forbid drones without
+  leave and in winter keep visitors to the marked paths. Bags may be no
+  larger than 35 x 25 x 15 cm. Pictures for one's own use are allowed without flash or stand, but not in the room with the victims' hair in
+  Block 4 nor in the cellars of Block 11. One is asked to come 30 minutes before a tour. The prices are of the list valid
+  from 2 January 2026, headphones included.
+  The third camp, Monowitz, and the more than 40 sub-camps are outside the property and the museum. Q7341 is the camp and Q819729 the museum on its
+  ground: one place.

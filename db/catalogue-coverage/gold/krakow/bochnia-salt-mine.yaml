@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bochnia-salt-mine
+ids: {wikidata: Q4936252, whc: "32ter-002"}
+statements:
+  name: Bochnia Salt Mine
+  alias: [Kopalnia Soli Bochnia]
+  shape: point
+  location: {lat: 49.96917, lon: 20.4175}
+  placed_in: Poland > Lesser Poland Voivodeship > Bochnia
+  part_of: {value: wieliczka-bochnia-salt-mines, role: component, source: "https://en.wikipedia.org/wiki/Bochnia_Salt_Mine"}
+  stood: {from: "1251", source: "https://pl.wikipedia.org/wiki/Kopalnia_soli_Bochnia", note: "the year rock salt was first dug, three years after it was found; the oldest salt mine in Poland"}
+  construction:
+    - {from: "1251", until: "1990", source: "https://pl.wikipedia.org/wiki/Kopalnia_soli_Bochnia", note: "dug down to 468 m"}
+    - {from: "1556", until: "1568", source: "https://pl.wikipedia.org/wiki/Kopalnia_soli_Bochnia", note: "the Campi shaft, by which visitors go down"}
+    - {from: "1909", until: "1912", source: "https://pl.wikipedia.org/wiki/Kopalnia_soli_Bochnia", note: "new buildings over the Campi shaft, rebuilt again after the fire of 19 July 1930"}
+    - {from: "1723", until: "1743", source: "https://en.wikipedia.org/wiki/Bochnia_Salt_Mine", note: "the first part of the August Passage, the main way through the mine"}
+    - {until: "1747", source: "https://de.wikipedia.org/wiki/Kopalnia_Soli_w_Bochni", note: "the chapel, now of St Kinga"}
+    - {from: "1905", until: "1906", source: "https://pl.wikipedia.org/wiki/Kopalnia_soli_Bochnia", note: "the buildings over the Sutoris shaft"}
+  maker:
+    - {value: Jan Faigl, role: builder, source: "https://pl.wikipedia.org/wiki/Kopalnia_soli_Bochnia", note: "the Campi shaft"}
+    - {value: Johann Gottfried Borlach, role: architect, source: "https://en.wikipedia.org/wiki/Bochnia_Salt_Mine", note: "the August Passage; Jan Gottfried Borlach in Polish"}
+    - {value: Ferdynand Liebling, role: architect, source: "https://pl.wikipedia.org/wiki/Kopalnia_soli_Bochnia", note: "the buildings over the Sutoris shaft"}
+  use:
+    - {value: sight open to visitors, from: "199X", source: "https://kopalnia-bochnia.pl/o-kopalni/historia/"}
+    - {value: salt mine, from: "1251", until: "1990", source: "https://pl.wikipedia.org/wiki/Kopalnia_soli_Bochnia"}
+  access: {value: open, source: "https://kopalnia-bochnia.pl/en/wycieczki/tourist-route-with-a-multimedia-exhibition-3/", note: "every day by the hour on the ticket, with a guide in Polish and a free audio guide in English and six other languages; under 3 free. The price changes with the day and is lower online the earlier one buys, until 60 minutes before; the price list is not served outside Poland and was not read (December 2026). Closed from 24 to 26 December 2026, but for the masses at 8:30 and 11:00 on the 24th"}
+  season_rule: {value: "Closed on 1 January, Easter Sunday and Monday, Corpus Christi, 1 November, 25 and 26 December", source: "https://kopalnia-bochnia.pl/"}
+  visible: something
+  address: "ul. Campi 15, Bochnia"
+  website: "https://kopalnia-bochnia.pl/en/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bochnia_Salt_Mine"
+  picture: "Kopalnia soli Bochnia - szyb Sutoris.jpg"
+kinds:
+  mines-and-industrial-heritage: {}
+sources:
+  - "https://kopalnia-bochnia.pl/"
+  - "https://kopalnia-bochnia.pl/en/"
+  - "https://kopalnia-bochnia.pl/o-kopalni/historia/"
+  - "https://kopalnia-bochnia.pl/en/wycieczki/tourist-route-with-a-multimedia-exhibition-3/"
+  - "https://kopalnia-bochnia.pl/wycieczki/trasa-turystyczna-z-ekspozycja-multimedialna-3/"
+  - "https://kopalnia-bochnia.pl/wycieczki/solny-swiadek-multisensoryczna-trasa-turystyczna-3/"
+  - "https://kopalnia-bochnia.pl/aktualnosci/zaproszenie-na-pasterke-do-kopalni-soli-bochnia-2/"
+  - "https://en.wikipedia.org/wiki/Bochnia_Salt_Mine"
+  - "https://pl.wikipedia.org/wiki/Kopalnia_soli_Bochnia"
+  - "https://de.wikipedia.org/wiki/Kopalnia_Soli_w_Bochni"
+unmodelled: []
+notes: |
+  The oldest mine of rock salt in Poland, in the middle of the town of Bochnia. The salt was found in 1248 and first dug in 1251. The mine belonged to the crown and
+  was run together with Wieliczka until 1772.
+  The tourist route takes about 3 hours: down by lift at the Campi shaft, Campi 15, on by an underground train, past a multimedia show of the mine's
+  history, to the Ważyn Chamber, 255 m long and 248 m down, with a restaurant and a sports field. Two longer rounds add a boat over a flooded chamber
+  and the Horse Road; the second starts at the Sutoris shaft, Solna 2, on weekdays. It is 15 to 17 °C. A round of its own, Solny Świadek, open since September 2023, goes down the
+  Sutoris shaft on foot, about 1,500 stairs, and is for people over 13. One can sleep a night in the Ważyn Chamber. Mass is said in the underground chapel of St Kinga
+  at times, as at 18:00 on 27 December 2026. Children go in the boat from 3, on the Horse Road from 7 and down the slide from 9. A steam engine still drives the lift now and then.
+  It is a Historic Monument of Poland since 6 October 2000 and in the register of monuments since 11 December 1981 (A-238).

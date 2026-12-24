@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nowa-huta
+ids: {wikidata: [Q1433149, Q9248441]}
+statements:
+  name: Nowa Huta
+  shape: area
+  location: {lat: 50.07222, lon: 20.0375}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  founded: {from: "1949-06-23", source: "https://pl.wikipedia.org/wiki/Nowa_Huta_(Kraków)", note: "the day the first blocks were begun; the place was chosen on 1 February 1949"}
+  construction:
+    - {from: "1949-06-23", until: "1956", source: "https://en.wikipedia.org/wiki/Nowa_Huta", note: "the old town of Socialist Realism, built in sectors A, B and C round the Central Square; 1956 is the year the style ended by the English article, and the Polish one has the full plan given up about 1955"}
+    - {from: "1956-10", until: "", source: "https://pl.wikipedia.org/wiki/Nowa_Huta_(Kraków)", note: "sector D, the last, in free-standing modern blocks; its end is not told"}
+    - {from: "1988", until: "1995", source: "https://pl.wikipedia.org/wiki/Nowa_Huta_(Kraków)", note: "the estate Centrum E; the English article has 1985"}
+  maker:
+    - {value: Tadeusz Ptaszycki, role: architect, source: "https://pl.wikipedia.org/wiki/Nowa_Huta_(Kraków)", note: "the plan of the town"}
+    - {value: Janusz Ingarden, role: architect, source: "https://en.wikipedia.org/wiki/Nowa_Huta", note: "the houses of the Central Square"}
+    - {value: Marta Ingarden, role: architect, source: "https://en.wikipedia.org/wiki/Nowa_Huta", note: "with Janusz Ingarden"}
+    - {value: Franciszek Adamski, role: architect, source: "https://pl.wikipedia.org/wiki/Nowa_Huta_(Kraków)", note: "the first blocks of flats"}
+    - {value: B. Skrzybalski, role: architect, source: "https://pl.wikipedia.org/wiki/Nowa_Huta_(Kraków)", note: "sector D; the article gives the initial only"}
+    - {value: T. Rembiesa, role: architect, source: "https://pl.wikipedia.org/wiki/Nowa_Huta_(Kraków)", note: "sector D; the article gives the initial only"}
+    - {value: Romuald Loegler, role: architect, source: "https://pl.wikipedia.org/wiki/Nowa_Huta_(Kraków)", note: "the estate Centrum E"}
+  access: {value: open, source: judgement, note: "streets, open at any time"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nowa_Huta"
+  picture: "Plac Centralny w rytmie symetrii.jpg"
+  outline: {osm: relation/14476554}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Nowa_Huta"
+  - "https://pl.wikipedia.org/wiki/Nowa_Huta_(Kraków)"
+  - "https://de.wikipedia.org/wiki/Nowa_Huta"
+  - "https://pl.wikipedia.org/wiki/Dzielnica_XVIII_Nowa_Huta"
+  - "https://pl.wikipedia.org/wiki/Muzeum_Nowej_Huty"
+  - "https://muzeumkrakowa.pl/en/opening-hours-and-ticket-prices"
+  - "https://muzeumkrakowa.pl/oddzialy/muzeum-nowej-huty"
+unmodelled:
+  - fact: "The Nowa Huta Museum in the former cinema Światowid is closed for rebuilding in December 2026; the two shelters of Nowa Huta Underground, os. Szkolne 22 and 37, are open and free"
+    class: part-state
+    missing: "the state of one part of a place"
+notes: |
+  A whole town of Socialist Realism, planned in 1949 for the workers of a great steelworks and joined to Kraków on 1 January 1951. Five avenues
+  leave the Central Square; the flats stand in estates with greens, shops and schools of their own, with arcades and attics after the Renaissance. The
+  Lenin Steelworks opened on 22 July 1954; they were named after Tadeusz Sendzimir in 1990 and have belonged to ArcelorMittal Poland since 2007.
+  It was to have no church. People defended a cross on the site of one against the police on 27 April 1960, and the Lord's Ark was built in the end. In the
+  1980s it was a stronghold of Solidarity, and the strike of 26 April 1988 began in the steelworks. A statue of Lenin stood in Aleja Róż from
+  28 April 1973 to December 1989; it is in Sweden now.
+  Under the houses are shelters of the Cold War; the Museum of Kraków shows two, at os. Szkolne 22 from Wednesday to Sunday and at os. Szkolne 37 from
+  Tuesday to Sunday, 10:00-17:00 (December 2026); both are closed on 24, 25, 26 and 31 December, 1 and 6 January.
+  Buildings of their own in it, by the articles: the steelworks' offices (1951-1955, Janusz Ballenstedt with Janusz and Marta Ingarden), the cinemas
+  Świt (1951-1953) and Światowid (1953-1957) by Andrzej Uniejewski, the Ludowy Theatre (1954-1955) and the Swedish Block (1957-1959), its first
+  modernist house, both by the Ingardens, and the churches of Our Lady of Częstochowa (1982-1995) and the Sacred Heart (1996-2001).
+  This file is the planned town and the district round it. Q9248441 is the district of the city, which since 1990 is one of five made out of the older and larger one. The planned town is in the
+  register of monuments since 30 December 2004 and a Historic Monument of Poland since January 2023.

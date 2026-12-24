@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: auschwitz-i
+ids: {wikidata: Q662563, whc: "31-001"}
+statements:
+  name: Auschwitz I
+  alias: [Auschwitz I main camp, Stammlager]
+  shape: area
+  location: {value: {lat: 50.02639, lon: 19.20389}, source: "https://de.wikipedia.org/wiki/KZ_Auschwitz_I_(Stammlager)", note: "inside the camp; the item's point is beside it"}
+  placed_in: Poland > Lesser Poland Voivodeship > Oświęcim
+  part_of: {value: auschwitz-birkenau, role: component, source: "https://www.auschwitz.org/en/museum/history-of-the-memorial/memorial-timeline/"}
+  stood: {from: "1940", source: "https://www.auschwitz.org/en/history/auschwitz-i/", note: "the camp; the prewar buildings it was set up in are older: 22 by the memorial, 20 by the Polish article, 18 by the German one. The brick blocks still stand"}
+  construction: {from: "1940", until: "1942", source: "https://pl.wikipedia.org/wiki/Auschwitz-Birkenau", note: "a storey added to the low buildings from the end of 1940 and eight new blocks from May 1941, the work of prisoners, done by the first half of 1942"}
+  use:
+    - {value: memorial and museum, from: "1947-06-14", source: "https://www.auschwitz.org/en/museum/history-of-the-memorial/", note: "the main exhibition since 1955 in Blocks 4, 5, 8, 9 and 11, and national exhibitions since 1960 in other blocks"}
+    - {value: Soviet prisoner-of-war camp, from: "1945", until: "1945", source: "https://pl.wikipedia.org/wiki/Auschwitz-Birkenau", note: "for German prisoners, from spring to autumn"}
+    - {value: concentration camp, from: "1940-06-14", until: "1945-01-27", source: "https://www.auschwitz.org/en/history/auschwitz-i/", note: "a German Nazi camp in occupied Poland, the main camp of the complex"}
+    - {value: prisoner-of-war camp, from: "1939", until: "", source: "https://pl.wikipedia.org/wiki/Auschwitz-Birkenau", note: "a transit camp of the Wehrmacht, from the autumn of 1939"}
+    - {value: barracks, until: "1939", source: "https://pl.wikipedia.org/wiki/Auschwitz-Birkenau", note: "of the Polish army"}
+  access: {value: open, source: "https://www.auschwitz.org/en/visiting/guided-tours-for-individual-visitors", note: "with the pass and the hours of the whole, auschwitz-birkenau; every tour starts here (December 2026)"}
+  season_rule: {value: "Closed on 1 January, 25 December and Easter Sunday", source: "https://www.auschwitz.org/en/visiting/opening-hours/"}
+  visible: something
+  address: "ul. Więźniów Oświęcimia 55, Oświęcim"
+  website: "https://www.auschwitz.org/en/history/auschwitz-i/"
+  wikipedia_url: "https://de.wikipedia.org/wiki/KZ_Auschwitz_I_(Stammlager)"
+  picture: "Eingangstor des KZ Auschwitz, Arbeit macht frei (2007).jpg"
+  outline: {osm: way/29572443}
+kinds:
+  historical-sites: {}
+  history-museums: {}
+sources:
+  - "https://www.auschwitz.org/en/history/auschwitz-i/"
+  - "https://www.auschwitz.org/en/museum/history-of-the-memorial/"
+  - "https://www.auschwitz.org/en/museum/history-of-the-memorial/memorial-timeline/"
+  - "https://www.auschwitz.org/en/visiting/permanent-exhibition/"
+  - "https://www.auschwitz.org/en/visiting/permanent-exhibition/gas-chamber-i"
+  - "https://www.auschwitz.org/en/visiting/permanent-exhibition/death-wall"
+  - "https://www.auschwitz.org/en/visiting/plan-your-visit/"
+  - "https://www.auschwitz.org/en/visiting/basic-information/"
+  - "https://www.auschwitz.org/en/visiting/guided-tours-for-individual-visitors"
+  - "https://www.auschwitz.org/en/visiting/opening-hours/"
+  - "https://www.auschwitz.org/en/visiting/temporarily-closed-for-visitors/"
+  - "https://en.wikipedia.org/wiki/Auschwitz_concentration_camp"
+  - "https://en.wikipedia.org/wiki/Auschwitz-Birkenau_State_Museum"
+  - "https://de.wikipedia.org/wiki/KZ_Auschwitz_I_(Stammlager)"
+  - "https://pl.wikipedia.org/wiki/Auschwitz-Birkenau"
+unmodelled:
+  - fact: "Parts of the exhibitions in Block 4 and Block 5 and the Russian exhibition in Block 14 at Auschwitz I are closed to visitors in December 2026"
+    class: part-state
+    missing: "the state of one part of a place"
+notes: |
+  The first camp, set up by the SS in 1940 in prewar barracks on the edge of Oświęcim, first for Polish political prisoners; the first
+  transport of them, 728 people from the prison in Tarnów by the Polish article, came on 14 June 1940. It was the seat of the commandant and of the whole complex, and held about 16,000 prisoners in August
+  1944. By the memorial's pages the first trials of killing people with Zyklon B, most of the executions by shooting and the first
+  experiments on prisoners were done here, and the first mass transports of Jews were murdered here. The Polish article counts about 600 Soviet prisoners of war
+  and 250 Poles killed in the first mass trial of the gas in Block 11, in September 1941. Block 11 was the camp's prison. In the
+  yard beside it SS men shot several thousand people, most of them Polish political prisoners.
+  What is original and what is not, by the memorial's pages: the wall in that yard was taken down in 1944, and the one seen today is a
+  reconstruction. Crematorium I with the first gas chamber worked from August 1940 to July 1943 in a prewar store; two furnaces and the chimney were
+  rebuilt after the war from original parts. The sign over the gate, "Arbeit macht frei" (work makes you free), was stolen on 18 December 2009 and
+  found; the one that hangs there is a copy, by the English article.
+  Entrance is from 55 Więźniów Oświęcimia Street. Rudolf Höss, the first commandant, was hanged here on 16 April 1947.

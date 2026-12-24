@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mogila-abbey
+ids: {wikidata: Q1775664}
+statements:
+  name: Mogiła Abbey
+  alias: [Cistercian Abbey in Mogiła, Opactwo Cystersów w Mogile, Clara Tumba, Sanctuary of the Holy Cross]
+  shape: area
+  location: {lat: 50.0645, lon: 20.05328}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: nowa-huta, source: "https://en.wikipedia.org/wiki/Mogiła_Abbey"}
+  founded: {from: "1222", source: "https://en.wikipedia.org/wiki/Mogiła_Abbey", note: "by Iwo Odrowąż, bishop of Kraków, for monks from Lubiąż in Silesia, first at Kacice; it was moved here about 1225"}
+  stood: {from: "1266", source: "https://www.mogila.cystersi.pl/index.php?option=com_content&view=article&id=102&Itemid=170", note: "the church, consecrated that year by Bishop Jan Prandota"}
+  construction:
+    - {from: "1225", until: "1266", source: "https://pl.wikipedia.org/wiki/Kościół_Wniebowzięcia_Najświętszej_Maryi_Panny_i_św._Wacława_w_Krakowie", note: "the church; the Mongols sacked the abbey in 1241"}
+    - {from: "1536", until: "1538", source: "https://pl.wikipedia.org/wiki/Kościół_Wniebowzięcia_Najświętszej_Maryi_Panny_i_św._Wacława_w_Krakowie", note: "the wall paintings"}
+    - {until: "1569~", source: "https://en.wikipedia.org/wiki/Mogiła_Abbey", note: "the abbot's palace"}
+    - {from: "1588", until: "1597-10-28", source: "https://pl.wikipedia.org/wiki/Kościół_Wniebowzięcia_Najświętszej_Maryi_Panny_i_św._Wacława_w_Krakowie", note: "the chapel of the Holy Cross: the crucifix was moved there in 1588 and its altar consecrated on that day"}
+    - {until: "1720", source: "https://pl.wikipedia.org/wiki/Kościół_Wniebowzięcia_Najświętszej_Maryi_Panny_i_św._Wacława_w_Krakowie", note: "the vault of the nave, after the fire of 1708; the German article puts it in the second half of the 18th century"}
+    - {from: "1779", until: "1780", source: "https://en.wikipedia.org/wiki/Mogiła_Abbey", note: "the Baroque front"}
+    - {until: "1919", source: "https://www.mogila.cystersi.pl/index.php?option=com_content&view=article&id=102&Itemid=170", note: "the paintings of the nave and the aisles; those of the south aisle were taken off at the turn of the 21st century"}
+    - {until: "1947", source: "https://pl.wikipedia.org/wiki/Kościół_Wniebowzięcia_Najświętszej_Maryi_Panny_i_św._Wacława_w_Krakowie", note: "the stained glass"}
+  maker:
+    - {value: Stanisław Samostrzelnik, role: artist, source: "https://www.mogila.cystersi.pl/index.php?option=com_content&view=article&id=102&Itemid=170", note: "a monk of the abbey: the wall paintings in the chancel, the transept, the cloister and the library"}
+    - {value: Franz Moser, role: architect, source: "https://en.wikipedia.org/wiki/Mogiła_Abbey", note: "the front of 1779-1780; Franciszek Mosler of Opava in the Polish article"}
+    - {value: Jan Bukowski, role: artist, source: "https://www.mogila.cystersi.pl/index.php?option=com_content&view=article&id=102&Itemid=170", note: "the paintings of 1919 in the nave and the left aisle"}
+    - {value: Tadeusz Wojciechowski, role: designer, source: "https://pl.wikipedia.org/wiki/Kościół_Wniebowzięcia_Najświętszej_Maryi_Panny_i_św._Wacława_w_Krakowie", note: "the stained glass"}
+  use:
+    - {value: monastery, from: "1222", source: "https://pl.wikipedia.org/wiki/Opactwo_Cystersów_w_Mogile", note: "of the Cistercians"}
+    - {value: parish church, from: "1851", source: "https://pl.wikipedia.org/wiki/Kościół_Wniebowzięcia_Najświętszej_Maryi_Panny_i_św._Wacława_w_Krakowie", note: "before that the people were let in only on a few feast days"}
+    - {value: museum, from: "2021-10-23", source: "https://www.mogila.cystersi.pl/index.php?option=com_content&view=category&layout=blog&id=108&Itemid=98", note: "of Cistercian spirituality and culture"}
+  dedicated_to: [Q345, Q196527]
+  access: {value: open, source: "https://www.mogila.cystersi.pl/index.php?option=com_content&view=article&id=1610:godziny-mszy-w-i-naboestw-odprawianych-w-bazylice-krzya-witego&catid=52:ogoszenia-parafialne&Itemid=153", note: "the basilica 5:30-19:15, with mass on Sundays from 6:30 to 18:00 (December 2026). Visitors are invited to the cloister, the chapter house and the garden too; groups say so beforehand and wait for a guide at the gate"}
+  visible: something
+  address: "ul. Klasztorna 11, Kraków"
+  website: "https://www.mogila.cystersi.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mogiła_Abbey"
+  picture: "Church of Our Lady Assumed into Heaven and St Vaclav & cistercian abbey, 11 Klasztorna street, Mogiła, Nowa Huta, Krakow, Poland.jpg"
+  outline: {osm: relation/18222496}
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://www.mogila.cystersi.pl/index.php?option=com_content&view=article&id=102&Itemid=170"
+  - "https://www.mogila.cystersi.pl/index.php?option=com_content&view=category&layout=blog&id=108&Itemid=98"
+  - "https://www.mogila.cystersi.pl/index.php?option=com_content&view=article&id=1610:godziny-mszy-w-i-naboestw-odprawianych-w-bazylice-krzya-witego&catid=52:ogoszenia-parafialne&Itemid=153"
+  - "https://muzeumcystersow.pl/zwiedzanie/"
+  - "https://muzeumcystersow.pl/en/visiting-museum/"
+  - "https://en.wikipedia.org/wiki/Mogiła_Abbey"
+  - "https://pl.wikipedia.org/wiki/Opactwo_Cystersów_w_Mogile"
+  - "https://pl.wikipedia.org/wiki/Kościół_Wniebowzięcia_Najświętszej_Maryi_Panny_i_św._Wacława_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Kloster_Mogiła"
+unmodelled:
+  - fact: "The painter Stanisław Samostrzelnik, a monk of Mogiła Abbey, spent his last years at work in it and died there in 1541"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A living Cistercian abbey in the old village of Mogiła, now ringed by Nowa Huta: a church of brick and stone between Romanesque and Gothic behind a
+  Baroque front, a cloister and a garden, Klasztorna 11. Pilgrims come for the crucifix of Mogiła, 192 cm tall and with natural hair,
+  whose wooden cross alone came through the fire of 1447, while nobody knows when the figure was added; its feast lasts from 14 to 21 September. The carved altarpiece of 1514 was brought from Szczodrowo in 1950. Jan Michałowicz of Urzędów made the tomb of Bishop Marcin
+  Białobrzeski about 1586, Stefan Zbigniewicz the pulpit of 1938. The Odrowąż family were buried here until the 16th century.
+  The Swedes sacked the abbey in the 17th century; by the English article they killed all but two of its people. The church is a minor basilica since 1970. John Paul II prayed here on 9 June 1979
+  and said mass for 200,000 people in a field near by; the Lord's Ark had been forbidden him, by the German article. The abbey is a Historic Monument of Poland since 14 September 2023. Restorers have
+  taken Baroque altars out of the church and bared Samostrzelnik's paintings, up to 2021.
+  The wooden church of St Bartholomew belonged to the abbey too and can be seen. The museum is open 10:00-15:00, from May to September on Wednesday to Sunday, from
+  October to April on Wednesday, Saturday and Sunday; 15 złoty (PLN), 8 for children, students, people over 65 and disabled people with their carers, 30 a family (December 2026).
+  Its guided tours are in Polish, booked 7 days before, and do not enter the church; the library that Samostrzelnik painted is not shown. No page read says how visitors
+  should dress.

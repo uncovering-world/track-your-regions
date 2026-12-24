@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: niepolomice-castle
+ids: {wikidata: [Q9386532, Q112011955]}
+statements:
+  name: Niepołomice Royal Castle
+  alias: [Zamek Królewski w Niepołomicach, Niepołomice Castle]
+  shape: point
+  location: {lat: 50.03417, lon: 20.2175}
+  placed_in: Poland > Lesser Poland Voivodeship > Niepołomice
+  stood: {from: "134X", source: "https://www.muzeum.niepolomice.pl/zamek", note: "for King Casimir III the Great; the Polish article has the middle of the century"}
+  construction:
+    - {until: "134X", source: "https://www.muzeum.niepolomice.pl/zamek", note: "two towers and a house joined by a wall by the museum, three towers and two wings by the Polish article"}
+    - {until: "1550", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_w_Niepołomicach", note: "made a square round an inner courtyard under Sigismund I the Old, before the fire of 1550"}
+    - {from: "1551", until: "1568", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_w_Niepołomicach", note: "rebuilt under Sigismund II Augustus after the fire"}
+    - {from: "1635", until: "1637", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_w_Niepołomicach", note: "the arcades of the courtyard, early Baroque"}
+  maker:
+    - {value: Tomasz Grzymała, role: builder, source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_w_Niepołomicach", note: "the works of 1551-1568"}
+    - {value: Santi Gucci, role: artist, source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_w_Niepołomicach", note: "a sculptor: the works of 1551-1568"}
+  use:
+    - {value: royal residence, from: "13XX", until: "15XX", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_w_Niepołomicach", note: "for the kings' hunts in the forest; noble families held it from the end of the 16th century"}
+    - {value: storehouse, from: "1655", until: "", source: "https://en.wikipedia.org/wiki/Niepołomice_Castle", note: "of food, for the Swedish army"}
+    - {value: barracks, from: "1772", until: "18XX", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_w_Niepołomicach", note: "of the Austrian army, after the partition of 1772; flats and stores in the second half of the 19th century"}
+    - {value: museum, from: "2001", source: "https://www.muzeum.niepolomice.pl/muzeum", note: "on the first floor"}
+    - {value: hotel, source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_w_Niepołomicach", note: "with a restaurant and a conference centre"}
+  access: {value: open, source: "https://www.muzeum.niepolomice.pl/", note: "the museum Tuesday to Sunday 10:00-17:00 from October to April (December 2026), to 18:00 from May to September; all the shows 20 złoty (PLN), 14 reduced, 40 a family, the gallery of paintings alone 10 and 6, each of the smaller shows 5 and 3, half price with a Large Family Card or a blood donor's card. The museum's hours at Christmas are not told"}
+  season_rule: {value: "Closed on Mondays", source: "https://www.muzeum.niepolomice.pl/"}
+  visible: something
+  address: "ul. Zamkowa 2, Niepołomice"
+  website: "https://www.muzeum.niepolomice.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Niepołomice_Castle"
+  picture: "Niepołomice - zamek - dziedziniec.jpg"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://www.muzeum.niepolomice.pl/"
+  - "https://www.muzeum.niepolomice.pl/zamek"
+  - "https://www.muzeum.niepolomice.pl/zaplanuj-wizyte/bilety"
+  - "https://www.muzeum.niepolomice.pl/muzeum"
+  - "https://www.muzeum.niepolomice.pl/wystawy"
+  - "https://www.muzeum.niepolomice.pl/wydarzenia"
+  - "https://en.wikipedia.org/wiki/Niepołomice_Castle"
+  - "https://pl.wikipedia.org/wiki/Zamek_Królewski_w_Niepołomicach"
+  - "https://de.wikipedia.org/wiki/Königsschloss_Niepołomice"
+unmodelled: []
+notes: |
+  The hunting castle of the Polish kings at the edge of the Niepołomice Forest, called the second Wawel for its arcaded courtyard. Sigismund I the Old moved the court here in the plague of 1527;
+  Queen Bona had Italian gardens on the south side.
+  After the Swedes sacked it in 1655 it was never a residence of kings again. The Austrians took down its second floor. Between the wars and after them it held public offices
+  and decayed. In 1945 German soldiers blew up the munitions that they kept in its Gothic
+  cellars. The town owns it since 1991 and restored it until 2007. It is in the register of monuments since 15 September 1986 (A-549).
+  The museum was founded on the archive of Włodzimierz Puchalski, who photographed and filmed wild animals. It shows more than 130 Polish paintings and 25 sculptures of the
+  19th century lent by the National Museum in Kraków, and a new exhibition of old art, "Niepospolita". The courtyard can be walked.

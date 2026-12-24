@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ojcow-national-park
+ids: {wikidata: Q619007}
+statements:
+  name: Ojców National Park
+  alias: [Ojcowski Park Narodowy, Ojcow National Park]
+  shape: area
+  location: {lat: 50.20667, lon: 19.82917}
+  placed_in:
+    - {value: Poland > Lesser Poland Voivodeship > Skała, source: "https://opn.gov.pl/powierzchnia-i-uzytkowanie", note: "57% of the park, with Ojców"}
+    - {value: Poland > Lesser Poland Voivodeship > Sułoszowa, source: "https://opn.gov.pl/powierzchnia-i-uzytkowanie", note: "24%, with Pieskowa Skała"}
+    - {value: Poland > Lesser Poland Voivodeship > Jerzmanowice-Przeginia, source: "https://opn.gov.pl/powierzchnia-i-uzytkowanie", note: "14%"}
+    - {value: Poland > Lesser Poland Voivodeship > Wielka Wieś, source: "https://opn.gov.pl/powierzchnia-i-uzytkowanie", note: "5%"}
+  founded: {from: "1956-01-14", source: "https://pl.wikipedia.org/wiki/Ojcowski_Park_Narodowy", note: "Poland's sixth national park"}
+  access: {value: open, source: "https://opn.gov.pl/komunikat-turystyczny", note: "free, with no gate, all year; ice on the paths, small crampons advised on the steep ones (December 2026). Keep to the marked paths; dogs on a lead and muzzled; groups with a licensed guide. Only the caves, the castle and the exhibitions have tickets, sold on the spot"}
+  visible: something
+  address: "Ojców 9, Ojców"
+  website: "https://opn.gov.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ojców_National_Park"
+  picture: "Dolina Prądnika, widok z okolic źr. Miłości.jpg"
+  outline: {osm: relation/6247785}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://opn.gov.pl/komunikat-turystyczny"
+  - "https://opn.gov.pl/wstep-do-parku"
+  - "https://opn.gov.pl/zasady-udostepniania"
+  - "https://opn.gov.pl/aktualnosci/godziny-otwarcia-obiektow-turystycznych-w-grudniu-2026-r"
+  - "https://opn.gov.pl/powierzchnia-i-uzytkowanie"
+  - "https://opn.gov.pl/ojcow-national-park"
+  - "https://opn.gov.pl/jaskinia-ciemna"
+  - "https://opn.gov.pl/kaplica-na-wodzie"
+  - "https://opn.gov.pl/legendy"
+  - "https://en.wikipedia.org/wiki/Ojców_National_Park"
+  - "https://pl.wikipedia.org/wiki/Ojcowski_Park_Narodowy"
+  - "https://de.wikipedia.org/wiki/Nationalpark_Ojców"
+unmodelled:
+  - fact: "In December 2026 both show caves of Ojców National Park are shut for the bats' sake, the ruined castle at Ojców opens at weekends only, from 10:00 to 14:30, and the Heritage Centre of the Prądnik Valley is closed"
+    class: part-state
+    missing: "the state of one part of a place"
+notes: |
+  Poland's smallest national park, 21.46 square kilometres, 16 km north of Kraków: the winding valley of the Prądnik and its side valley of the Sąspówka, cut into white limestone, with
+  cliffs, needles and nearly 700 caves. The bat is its emblem; 19 species live here.
+  In the valley stand the ruin of Casimir III the Great's castle at Ojców, named by legend for his father, the Chapel on the Water, and farther up Hercules' Club and Pieskowa Skała. The wooden chapel over the stream was made in 1901 out of the old baths of the spa. A tale says
+  that the tsar had forbidden churches on the land of Ojców; the park says that no record confirms it.
+  Neanderthals camped in the Dark Cave (Jaskinia Ciemna), open from 20 April to 14 September. A nature exhibition at Ojców takes groups of 10 and more in December 2026.
+  A reserve was planned here in 1924 under Władysław Szafer and not made before the war.

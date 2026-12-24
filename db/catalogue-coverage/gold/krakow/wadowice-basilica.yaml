@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wadowice-basilica
+ids: {wikidata: Q9167733}
+statements:
+  name: Basilica of the Presentation of the Blessed Virgin Mary, Wadowice
+  alias: [Bazylika Ofiarowania Najświętszej Maryi Panny w Wadowicach, Wadowice Basilica]
+  shape: point
+  location: {lat: 49.8836, lon: 19.49374}
+  placed_in: Poland > Lesser Poland Voivodeship > Wadowice
+  stood:
+    - {from: "13XX", until: "1440", reason: destroyed, source: "https://www.wadowicejp2.pl/historia-bazyliki/", note: "a small church of wood, first named in 1325, burnt with the town"}
+    - {from: "14XX", until: "1726-05-18", reason: destroyed, source: "https://www.wadowicejp2.pl/historia-bazyliki/", note: "the brick church of the middle of the century, burnt; its chancel is left"}
+    - {from: "1798", source: "https://www.wadowicejp2.pl/historia-bazyliki/", note: "the church of today"}
+  construction:
+    - {from: "14XX", source: "https://www.wadowicejp2.pl/historia-bazyliki/", note: "the brick church of the middle of the century, of which the chancel is left"}
+    - {from: "1792", until: "1798", source: "https://www.wadowicejp2.pl/historia-bazyliki/", note: "the church of today, after the fire of 18 May 1726"}
+    - {from: "1857", source: "https://www.wadowicejp2.pl/historia-bazyliki/", note: "the sacristy with the treasury over it"}
+    - {until: "18XX", source: "https://www.wadowicejp2.pl/historia-bazyliki/", note: "the Neo-Baroque front with its balcony and the cap of the tower, late in the century"}
+    - {from: "1945", until: "1947", source: "https://www.wadowicejp2.pl/historia-bazyliki/", note: "the porches at the sides and two annexes"}
+    - {until: "1986", source: "https://www.wadowicejp2.pl/historia-bazyliki/", note: "wide passages cut from the side chapels into the chancel"}
+    - {from: "2002", until: "2003", source: "https://www.wadowicejp2.pl/historia-bazyliki/", note: "the wall paintings"}
+  maker:
+    - {value: Franciszek Sosna, role: builder, source: "https://www.wadowicejp2.pl/historia-bazyliki/", note: "a master mason: the church of 1792-1798"}
+    - {value: Tomasz Pryliński, role: architect, source: "https://www.wadowicejp2.pl/historia-bazyliki/", note: "the front"}
+    - {value: Zygmunt Langman, role: artist, source: "https://www.wadowicejp2.pl/historia-bazyliki/", note: "the statues of the front"}
+    - {value: Jan Nepomucen Bizański, role: artist, source: "https://www.wadowicejp2.pl/historia-bazyliki/", note: "the Stations of the Cross"}
+    - {value: Aleksandra Grochal, role: artist, source: "https://www.wadowicejp2.pl/historia-bazyliki/", note: "the paintings of 2002-2003"}
+    - {value: Katarzyna Dobrzyńska, role: artist, source: "https://www.wadowicejp2.pl/historia-bazyliki/", note: "the paintings of 2002-2003; Dobrzańska in the articles"}
+  use: {value: church, from: "1798", source: "https://www.wadowicejp2.pl/historia-bazyliki/", note: "consecrated on 29 September 1808; shut through 1945 after a bomb"}
+  dedicated_to: [Q345]
+  access: {value: open, source: "https://www.wadowicejp2.pl/porzadek-mszy-sw/", note: "a parish church with mass on weekdays at 6:00, 7:00, 8:00, 12:00 and 18:00 and on Sundays at 6:00, 7:30, 9:00, 10:30, 12:00 and 18:00 (December 2026); no hours for visitors are given. Pilgrims may join any mass"}
+  visible: something
+  address: "pl. Jana Pawła II 1, Wadowice"
+  website: "https://www.wadowicejp2.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Basilica_of_the_Presentation_of_Mary"
+  picture: "Wadowice - Bazylika MS017.JPG"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://www.wadowicejp2.pl/historia-bazyliki/"
+  - "https://www.wadowicejp2.pl/kaplice-i-oltarze/"
+  - "https://www.wadowicejp2.pl/przewodnik-pielgrzyma/"
+  - "https://www.wadowicejp2.pl/porzadek-mszy-sw/"
+  - "https://pl.wikipedia.org/wiki/Bazylika_Ofiarowania_Najświętszej_Maryi_Panny_w_Wadowicach"
+  - "https://de.wikipedia.org/wiki/Basilika_Darstellung_Mariens_(Wadowice)"
+unmodelled:
+  - fact: "Karol Wojtyła, later Pope John Paul II, was baptised in this church on 20 June 1920"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The parish church on the main square, plac Jana Pawła II, next door to the house where John Paul II was born. The stone font at which he was baptised stands in the chapel of
+  the Holy Family; he kissed it when he came back as archbishop, cardinal and pope. A chapel of its own keeps his relics, with painted Swiss Guards at
+  its door. The paintings on the vaults illustrate what he wrote.
+  The picture of Our Lady of Perpetual Help was crowned by him on 16 June 1999. A church is told of here since 1325; it was dedicated to All Saints until 1836.
+  A sundial on its south wall says that time flies and eternity waits. It is in the
+  register of monuments since 9 June 1999 (A-737). A Soviet bomb damaged it in January 1945. It is a minor basilica since 25 March 1992. The organ is by Zdzisław Mollin, blessed on 13 October 2010. No page read
+  says how visitors should dress.

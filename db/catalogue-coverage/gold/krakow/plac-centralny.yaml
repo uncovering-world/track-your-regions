@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plac-centralny
+ids: {wikidata: Q11819028}
+statements:
+  name: Central Square, Nowa Huta
+  alias: [Plac Centralny, Central Square, Ronald Reagan Central Square, Plac Centralny im. Ronalda Reagana]
+  shape: area
+  location: {lat: 50.0717, lon: 20.0371}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: nowa-huta, source: "https://pl.wikipedia.org/wiki/Plac_Centralny_im._Ronalda_Reagana_w_Krakowie"}
+  stood: {from: "1956", source: "https://www.krakow.pl/instcbi/297737/inst/125500/2736/Plac-Centralny-i-Aleja-Roz.html"}
+  construction: {from: "1952", until: "1956", source: "https://www.krakow.pl/instcbi/297737/inst/125500/2736/Plac-Centralny-i-Aleja-Roz.html", note: "the Polish article begins it in 1949, the English article on Nowa Huta has 1952-1953"}
+  maker:
+    - {value: Tadeusz Ptaszycki, role: architect, source: "https://www.krakow.pl/instcbi/297737/inst/125500/2736/Plac-Centralny-i-Aleja-Roz.html"}
+    - {value: Janusz Ingarden, role: architect, source: "https://www.krakow.pl/instcbi/297737/inst/125500/2736/Plac-Centralny-i-Aleja-Roz.html"}
+    - {value: Marta Ingarden, role: architect, source: "https://pl.wikipedia.org/wiki/Plac_Centralny_im._Ronalda_Reagana_w_Krakowie"}
+    - {value: Marian Sigmund, role: designer, source: "https://www.krakow.pl/instcbi/297737/inst/125500/2736/Plac-Centralny-i-Aleja-Roz.html", note: "the insides of the shops, with others"}
+  access: open
+  visible: something
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Plac_Centralny_im._Ronalda_Reagana_w_Krakowie"
+  picture: "DJI 0242 Plac Centralny, Nowa Huta.jpg"
+  outline: {osm: way/533862787}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://www.krakow.pl/instcbi/297737/inst/125500/2736/Plac-Centralny-i-Aleja-Roz.html"
+  - "https://pl.wikipedia.org/wiki/Plac_Centralny_im._Ronalda_Reagana_w_Krakowie"
+  - "https://en.wikipedia.org/wiki/Nowa_Huta"
+  - "https://de.wikipedia.org/wiki/Nowa_Huta"
+  - "https://radiokrakow.pl/aktualnosci/krakow/neon-markiza-wrocil-na-plac-centralny"
+unmodelled: []
+notes: |
+  A five-sided square at the edge of the Vistula's old bank, from which five avenues leave. Blocks of flats with high arcades, loggias and
+  balustrades in the manner of the Renaissance and of French classicism close it on three sides. The south side stayed open: a theatre and an obelisk planned for it were
+  never built, and one looks from there over the Nowa Huta Meadows. A monument to Solidarity stands on that side.
+  North of it runs Aleja Róż, a stretch of which was given back its look of the 1950s by 2023; Marian Konieczny's statue of Lenin stood there from 1973 to December 1989.
+  The neon sign of the confectioner's Markiza was made again in June 2014 to a design by the artist Paulina Ołowska. The square has borne Ronald Reagan's name beside its own since 8
+  September 2004, against the wish of many who live there. Trams meet on it. It is in the register of monuments since 27 April 2015 (A-1431/M).

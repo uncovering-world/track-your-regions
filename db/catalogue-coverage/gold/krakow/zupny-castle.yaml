@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zupny-castle
+ids: {wikidata: [Q9386781, Q11787335], whc: "32ter-003"}
+statements:
+  name: Saltworks Castle
+  alias: [Żupny Castle, Zamek Żupny, Wieliczka Salt Works Museum, Kraków Saltworks Museum, Muzeum Żup Krakowskich Wieliczka]
+  shape: point
+  location: {lat: 49.9839, lon: 20.0597}
+  placed_in: Poland > Lesser Poland Voivodeship > Wieliczka
+  part_of: {value: wieliczka-bochnia-salt-mines, role: component, source: "https://en.wikipedia.org/wiki/Żupny_Castle"}
+  stood: {from: "12XX", source: "https://muzeum.wieliczka.pl/zamek-dziedziniec", note: "a tower of 16 by 10 m, with an oval wall round it by the end of the 13th century"}
+  construction:
+    - {from: "13XX", until: "13XX", source: "https://muzeum.wieliczka.pl/zamek-dziedziniec", note: "the middle castle made much larger under Casimir III the Great; its Gothic hall is of the second half of the century. The tower of the town wall is of the 14th century too"}
+    - {from: "14XX", until: "14XX", source: "https://muzeum.wieliczka.pl/zamek-dziedziniec", note: "the north castle, the Saltworks House; the Polish article has the 14th and 15th centuries"}
+    - {from: "18XX", until: "18XX", source: "https://pl.wikipedia.org/wiki/Zamek_Żupny", note: "the south castle, in the middle of the century"}
+  use:
+    - {value: seat of the saltworks, from: "12XX", until: "1945", source: "https://pl.wikipedia.org/wiki/Muzeum_Żup_Krakowskich_Wieliczka", note: "of the mines of Wieliczka and Bochnia, since the end of the 13th century"}
+    - {value: museum, source: "https://pl.wikipedia.org/wiki/Muzeum_Żup_Krakowskich_Wieliczka", note: "the part above ground of the museum founded in 1951"}
+  founded: {from: "1951", source: "https://pl.wikipedia.org/wiki/Muzeum_Żup_Krakowskich_Wieliczka", note: "the museum, by Alfons Długosz, a teacher and painter of Wieliczka"}
+  access: {value: none, source: "https://muzeum.wieliczka.pl/zamek-godziny-i-ceny", note: "castle and courtyard closed for works to the end of 2028 (December 2026). The contract for them was signed on 4 December 2025; the museum hopes to open in the second half of 2028 or at the turn of 2029"}
+  visible: something
+  address: "ul. Zamkowa 8, Wieliczka"
+  website: "https://muzeum.wieliczka.pl/zamek-zupny"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Żupny_Castle"
+  picture: "Wieliczka, věž a zeď.JPG"
+kinds:
+  history-museums: {}
+  castles-and-fortresses: {}
+sources:
+  - "https://muzeum.wieliczka.pl/zamek-godziny-i-ceny"
+  - "https://muzeum.wieliczka.pl/zamek-dziedziniec"
+  - "https://muzeum.wieliczka.pl/zamek-wnetrza"
+  - "https://muzeum.wieliczka.pl/zamek-zupny"
+  - "https://muzeum.wieliczka.pl/zamek-solniczki"
+  - "https://muzeum.wieliczka.pl/aktualnosci/zamek-zupny-remont-i-modernizacja-w-ramach-programu-feniks"
+  - "https://en.wikipedia.org/wiki/Żupny_Castle"
+  - "https://pl.wikipedia.org/wiki/Zamek_Żupny"
+  - "https://de.wikipedia.org/wiki/Zamek_Żupny"
+  - "https://pl.wikipedia.org/wiki/Muzeum_Żup_Krakowskich_Wieliczka"
+unmodelled: []
+notes: |
+  The castle from which the king's salt mines of Wieliczka and Bochnia were run for some 650 years: three buildings round a court, with a
+  tower of the 14th century, the only one left of the town's walls. In the court are what remains of the saltworks' kitchen of the 15th
+  century, which fed the workers for nothing, and a trial shaft of the middle of the 13th.
+  It is one museum with the rounds on the third level of the Wieliczka Salt Mine, which are open. Its best-known show here is the saltcellars, nearly
+  1,000 of them by the museum, over 1,000 by the Polish article, 330 on view until the works; the oldest is of agate and of about 1500. Five rooms of the north castle have wall
+  paintings of the 16th to the early 20th century. When the castle closed the museum's pages do not say.
+  The English article has the castle built in the 14th century under Casimir III the Great and finished in the 16th. Bombs of 1945 ruined it; it was put up again for
+  the museum in 1976-1996 by the Polish article on the museum, by 1992 by those on the castle.

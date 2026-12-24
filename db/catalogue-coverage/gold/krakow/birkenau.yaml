@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: birkenau
+ids: {wikidata: Q663764, whc: "31-002"}
+statements:
+  name: Auschwitz II-Birkenau
+  alias: [Birkenau, "Auschwitz II – Birkenau"]
+  shape: area
+  location: {lat: 50.0371, lon: 19.1752}
+  placed_in: {value: Poland > Lesser Poland Voivodeship > Oświęcim, source: "https://www.auschwitz.org/en/history/auschwitz-ii/the-construction-of-the-camp", note: "the village of Brzezinka, beside the town"}
+  part_of: {value: auschwitz-birkenau, role: component, source: "https://www.auschwitz.org/en/museum/history-of-the-memorial/memorial-timeline/"}
+  construction:
+    - {from: "1941-10", until: "1944", source: "https://www.auschwitz.org/en/history/auschwitz-ii/the-construction-of-the-camp", note: "about 300 barracks and other buildings; the third segment was never finished"}
+    - {until: "1967-04-16", source: "https://radiokrakow.pl/aktualnosci/malopolskazachodnia/53-lata-temu-odslonieto-pomnik-ofiar-obozu-auschwitz", note: "the International Monument to the Victims of Fascism, unveiled that day; the design was chosen in February 1962"}
+  maker:
+    - {value: Pietro Cascella, role: artist, source: "https://radiokrakow.pl/aktualnosci/malopolskazachodnia/53-lata-temu-odslonieto-pomnik-ofiar-obozu-auschwitz", note: "the monument of 1967; the English article on it names Andrea Cascella and Julio Lafuente too"}
+    - {value: Giorgio Simoncini, role: architect, source: "https://radiokrakow.pl/aktualnosci/malopolskazachodnia/53-lata-temu-odslonieto-pomnik-ofiar-obozu-auschwitz", note: "the monument of 1967"}
+    - {value: Jerzy Jarnuszkiewicz, role: artist, source: "https://radiokrakow.pl/aktualnosci/malopolskazachodnia/53-lata-temu-odslonieto-pomnik-ofiar-obozu-auschwitz", note: "the monument of 1967"}
+    - {value: Julian Pałka, role: artist, source: "https://radiokrakow.pl/aktualnosci/malopolskazachodnia/53-lata-temu-odslonieto-pomnik-ofiar-obozu-auschwitz", note: "the monument of 1967"}
+  stood: {from: "1942-03", source: "https://www.auschwitz.org/en/history/auschwitz-ii/", note: "the camp. The SS blew up the gas chambers and crematoria II, III and V in January 1945; their ruins lie as they were left. Of most wooden barracks only traces and chimneys remain"}
+  use:
+    - {value: memorial and museum, from: "1947", source: "https://www.auschwitz.org/en/museum/history-of-the-memorial/memorial-timeline/", note: "kept in its ruined state"}
+    - {value: Soviet prisoner-of-war camp, from: "1945", until: "1946", source: "https://pl.wikipedia.org/wiki/Auschwitz-Birkenau", note: "in the former women's camp, from spring to spring, for civilians of Upper Silesia and the Beskid foothills too"}
+    - {value: concentration camp, from: "1942-03", until: "1945-01-27", source: "https://www.auschwitz.org/en/history/auschwitz-ii/", note: "a German Nazi camp in occupied Poland"}
+    - {value: extermination camp, from: "1942", until: "1944-10", source: "https://www.auschwitz.org/en/history/auschwitz-ii/the-construction-of-the-camp", note: "the first provisional gas chamber began early in 1942, probably in March; the gas chambers were closed in October 1944 by the memorial, in November by the Polish article on the whole camp"}
+  access: {value: open, source: "https://www.auschwitz.org/en/visiting/guided-tours-for-individual-visitors", note: "with the pass and the hours of the whole, auschwitz-birkenau; a visitor on his own enters from 13:00 in December, those on a tour come from Auschwitz I in the museum's bus (December 2026)"}
+  season_rule: {value: "Closed on 1 January, 25 December and Easter Sunday", source: "https://www.auschwitz.org/en/visiting/opening-hours/"}
+  visible: something
+  website: "https://www.auschwitz.org/en/history/auschwitz-ii/"
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Auschwitz_II_–_Birkenau"
+  picture: "Auschwitz.Birkenau.Fence.jpg"
+  outline: {osm: way/53908378}
+kinds:
+  historical-sites: {}
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://www.auschwitz.org/en/history/auschwitz-ii/"
+  - "https://www.auschwitz.org/en/history/auschwitz-ii/the-construction-of-the-camp"
+  - "https://www.auschwitz.org/en/history/auschwitz-i/"
+  - "https://www.auschwitz.org/en/history/liberation/"
+  - "https://www.auschwitz.org/en/museum/history-of-the-memorial/memorial-timeline/"
+  - "https://www.auschwitz.org/en/museum/history-of-the-memorial/memorial-timeline/years-1960-1969"
+  - "https://www.auschwitz.org/en/visiting/permanent-exhibition/commemoration-signs"
+  - "https://www.auschwitz.org/en/visiting/permanent-exhibition/central-camp-baths"
+  - "https://www.auschwitz.org/en/visiting/plan-your-visit/"
+  - "https://www.auschwitz.org/en/visiting/guided-tours-for-individual-visitors"
+  - "https://www.auschwitz.org/en/visiting/opening-hours/"
+  - "https://www.auschwitz.org/en/visiting/temporarily-closed-for-visitors/"
+  - "https://radiokrakow.pl/aktualnosci/malopolskazachodnia/53-lata-temu-odslonieto-pomnik-ofiar-obozu-auschwitz"
+  - "https://en.wikipedia.org/wiki/International_Monument_to_the_Victims_of_Fascism"
+  - "https://en.wikipedia.org/wiki/Auschwitz_concentration_camp"
+  - "https://pl.wikipedia.org/wiki/Auschwitz-Birkenau"
+  - "https://pl.wikipedia.org/wiki/Auschwitz_II_–_Birkenau"
+  - "https://de.wikipedia.org/wiki/KZ_Auschwitz-Birkenau"
+unmodelled:
+  - fact: "Parts of the grounds of Auschwitz II-Birkenau are closed to visitors in December 2026; the museum does not say which"
+    class: part-state
+    missing: "the state of one part of a place"
+notes: |
+  The largest camp of the complex, built from October 1941 in the village of Brzezinka, whose Polish people the Germans had driven out in April
+  1941 and whose homes were pulled down. By the memorial's pages about 90 per cent of the victims of Auschwitz died here, about a million
+  people, and more than nine in ten of them were Jews, brought from all over occupied Europe and murdered in the gas chambers. About 20,000 Roma
+  and Sinti died here too, and Poles and Soviet prisoners of war. From May 1944 the trains came to a ramp inside the camp.
+  The prisoners made to work at the crematoria, the Sonderkommando, rose on 7 October 1944; crematorium IV was damaged
+  in the rising and then pulled down. The SS set fire to the stores of stolen goods on 23
+  January 1945 and blew up the last crematorium on 26 January, a day before the Red Army came.
+  A visitor walks an open ground of 171 hectares: the gate, the ramp, the brick and wooden barracks, the ruins of the gas chambers and
+  crematoria, and the central camp baths with the only permanent exhibition here. The memorial calls its ground filled with human ashes; stones
+  mark places where the ashes lie. The monument stands between the ruins of the two largest crematoria.
+  How one is asked to behave, and the rest of the rules, are in the file of the whole.
