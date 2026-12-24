@@ -13,7 +13,7 @@ function renderHeader(expanded: boolean, type: string | null = null, worldwide: 
   const onNarrow = vi.fn();
   render(
     <GroupHeader group={italy} expanded={expanded} onToggle={() => {}} regionTotal={null} canAdd={false}
-      onAdd={() => {}} offer={{ types, size: 61, worldwide, active: { type, worldwide: only } }} onNarrow={onNarrow} kindId={1} />,
+      onAdd={() => {}} offer={{ types, size: 61, worldwide, total: 61, active: { type, worldwide: only } }} onNarrow={onNarrow} kindId={1} />,
   );
   return { onNarrow };
 }
@@ -35,7 +35,7 @@ describe('GroupHeader', () => {
 
   it('leaves only people known worldwide on a tick, and everybody again on the next', () => {
     const { onNarrow } = renderHeader(true, null, 13);
-    const box = screen.getByRole('checkbox', { name: 'Only places of people known worldwide (13)' });
+    const box = screen.getByRole('checkbox', { name: 'Only places of people known worldwide (13 of 61)' });
     expect(box).not.toBeChecked();
     fireEvent.click(box);
     expect(onNarrow).toHaveBeenCalledWith({ type: null, worldwide: true });
@@ -49,7 +49,7 @@ describe('GroupHeader', () => {
 
   it('takes the tick back', () => {
     const { onNarrow } = renderHeader(true, null, 13, true);
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Only places of people known worldwide (13)' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Only places of people known worldwide (13 of 61)' }));
     expect(onNarrow).toHaveBeenCalledWith({ type: null, worldwide: false });
   });
 

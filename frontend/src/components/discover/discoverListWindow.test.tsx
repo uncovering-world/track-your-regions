@@ -113,7 +113,7 @@ function renderList(
         tail={tailed.tail ?? null}
         onTailToggle={tailed.onTailToggle ?? noop}
         offer={{
-          types: typed.types ?? [], size: count, worldwide: typed.worldwide ?? null,
+          types: typed.types ?? [], size: count, worldwide: typed.worldwide ?? null, total: count,
           active: { type: typed.typeFilter ?? null, worldwide: typed.only ?? false },
         }}
         onNarrow={typed.onNarrow ?? noop}
@@ -168,10 +168,21 @@ describe("the list's types (#589)", () => {
     renderList(12, {}, { worldwide: 5, only: true, kept: 5, onNarrow });
 
     expect(screen.getByText(/^5 of 12 experiences/)).toBeInTheDocument();
-    const box = screen.getByRole('checkbox', { name: 'Only places of people known worldwide (5)' });
+    const box = screen.getByRole('checkbox', { name: 'Only places of people known worldwide (5 of 12)' });
     expect(box).toBeChecked();
     fireEvent.click(box);
     expect(onNarrow).toHaveBeenCalledWith({ type: null, worldwide: false });
+  });
+
+  it('says that somebody the box leaves out has the name typed (#3487)', () => {
+    const name = experienceOf(9).name;
+    renderList(12, {}, { worldwide: 5, only: true, kept: 0 }, {}, name);
+    expect(screen.getByText('Nobody known worldwide matches. Untick the box above to see who else does.')).toBeInTheDocument();
+  });
+
+  it('says nothing of the box where nobody at all has the name typed', () => {
+    renderList(12, {}, { worldwide: 5, only: true, kept: 0 }, {}, 'Zanzibar');
+    expect(screen.getByText('No experiences match your filter.')).toBeInTheDocument();
   });
 
   it('offers no types where the kind has none to choose between', () => {

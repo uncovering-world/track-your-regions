@@ -38,7 +38,8 @@ import { NoLongerPlace, NoLongerRow, type NoLongerRowSection } from '../shared/N
 import { ExperienceCard } from './ExperienceCard';
 import { TailPlace, TailRow } from '../ExperienceList/TailRow';
 import type { TailSection } from '../ExperienceList/tailRows';
-import type { Narrowing, NarrowingOffer } from '../../utils/typeChoices';
+import { nameHolds } from '../../utils/placeKinds';
+import { narrowed, type Narrowing, type NarrowingOffer } from '../../utils/typeChoices';
 import { KnownWorldwideSwitch } from '../shared/KnownWorldwideSwitch';
 import { typeLabelFor } from '../../utils/experienceTypes';
 import { LazyVisitDateLine, LazyVisitRemovedLine } from '../shared/lazyVisitTrips';
@@ -216,7 +217,7 @@ export function DiscoverExperienceList({
   listYear,
   search,
   setSearch,
-  offer: { types, size, worldwide, active },
+  offer: { types, size, worldwide, total, active },
   onNarrow,
   shortKindName,
   rejectedCount,
@@ -236,6 +237,12 @@ export function DiscoverExperienceList({
 }: DiscoverExperienceListProps) {
   const { type: typeFilter } = active;
   const narrowedNow = typeFilter !== null || active.worldwide;
+  // A name typed while only people known worldwide are listed may be of somebody the box leaves out (#3487).
+  const emptyMessage = () => {
+    if (!search && !narrowedNow) return 'No experiences found.';
+    const leftOut = active.worldwide && narrowed(experiences, { ...active, worldwide: false }).some(exp => nameHolds(exp, search));
+    return leftOut ? 'Nobody known worldwide matches. Untick the box above to see who else does.' : 'No experiences match your filter.';
+  };
   const { user } = useAuth();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
@@ -400,7 +407,7 @@ export function DiscoverExperienceList({
               aria-label="Narrow the list"
               sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, px: 1.5, py: 0.75, borderBottom: '1px solid', borderColor: 'divider', flexShrink: 0 }}
             >
-              <KnownWorldwideSwitch count={worldwide} checked={active.worldwide} onChange={only => onNarrow({ ...active, worldwide: only })} />
+              <KnownWorldwideSwitch count={worldwide} total={total} checked={active.worldwide} onChange={only => onNarrow({ ...active, worldwide: only })} />
               {types.length > 0 && <Chip
                 size="small"
                 label={`All ${size}`}
@@ -462,7 +469,7 @@ export function DiscoverExperienceList({
                 folded or opened without it, shows no place it matches: its row counts the
                 type, never the name. */}
             {!isLoading && filteredExperiences.length === 0 && sections.length === 0 && emptyBesideTail(tail, search) && (
-              <EmptyState message={search || narrowedNow ? 'No experiences match your filter.' : 'No experiences found.'} />
+              <EmptyState message={emptyMessage()} />
             )}
             {!isLoading && rows.length > 0 && (
               <List

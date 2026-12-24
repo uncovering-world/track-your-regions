@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  NOT_NARROWED, narrowed, narrowingOffer, offeredType, typeChoices, typesOf, typeWordsOf, worldwideCount,
+  AS_OPENED, narrowed, narrowingOffer, offeredType, typeChoices, typesOf, typeWordsOf, worldwideCount,
 } from './typeChoices';
 import { typeLabelFor } from './experienceTypes';
 
@@ -75,14 +75,23 @@ describe('the places of people known worldwide (#3361)', () => {
   });
 
   it('are the only ones left when asked for, and the types and their counts follow', () => {
-    const all = narrowingOffer(berlin, NOT_NARROWED);
-    expect(all).toMatchObject({ size: 4, worldwide: 2, active: NOT_NARROWED });
+    const everybody = { type: null, worldwide: false };
+    const all = narrowingOffer(berlin, everybody);
+    expect(all).toMatchObject({ size: 4, worldwide: 2, total: 4, active: everybody });
     expect(narrowed(berlin, all.active)).toBe(berlin);
 
     const known = narrowingOffer(berlin, { type: null, worldwide: true });
-    expect(known).toMatchObject({ size: 2, worldwide: 2 });
+    expect(known).toMatchObject({ size: 2, worldwide: 2, total: 4 });
     expect(known.types).toEqual([{ type: 'residence', count: 1 }, { type: 'workplace', count: 1 }]);
     expect(narrowed(berlin, known.active)).toEqual([home, work]);
+  });
+
+  it('are what a list opens with, and a town with nobody known worldwide opens with its own people (#3487)', () => {
+    expect(narrowed(berlin, narrowingOffer(berlin, AS_OPENED).active)).toEqual([home, work]);
+    const town = [local, localDeath];
+    expect(narrowed(town, narrowingOffer(town, AS_OPENED).active)).toBe(town);
+    const heritage = [{ kind_id: 1, type: 'cultural' }, { kind_id: 1, type: 'natural' }];
+    expect(narrowed(heritage, narrowingOffer(heritage, AS_OPENED).active)).toBe(heritage);
   });
 
   it('take back a type none of them is of, so the list is not left empty with no chip to press', () => {
