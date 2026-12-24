@@ -6830,7 +6830,7 @@ only where one of them has no description. The line takes two lines and is cut a
 "1828" under "Franz Schubert: died here", "From 1945", "Until 1903". A year of one of several acts says
 which: "Died in 1929". A place with no year read has no line. It
 stands where a place's subtitle does, on the list's row, Discover's card and both hover cards (`subtitleOf`
-in `lifeWords.ts`), and gives way to a subtitle of the place's own. The row carries the people, who they were (`who`), their acts and
+in `lifeWords.ts`), and gives way to a subtitle of the place's own. The row carries the people, each by their Wikidata item (`qid`) and name, who they were (`who`), their acts and
 their years as `marked_lives` (`markedLivesSql`), and the words are made from them, so a curator's
 correction moves the row and the card alike. Two people whose years differ are named, each with theirs.
 

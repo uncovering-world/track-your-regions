@@ -39795,6 +39795,10 @@
       "MarkedLife": {
         "type": "object",
         "properties": {
+          "qid": {
+            "type": "string",
+            "description": "The person's Wikidata item, as `CommemoratedSubject` names it: what a list puts one person's places together by, since two people may share a name. Franz Schubert: Q7312."
+          },
           "label": {
             "type": "string",
             "description": "The person."
@@ -39834,6 +39838,7 @@
           }
         },
         "required": [
+          "qid",
           "label",
           "acts",
           "near"
