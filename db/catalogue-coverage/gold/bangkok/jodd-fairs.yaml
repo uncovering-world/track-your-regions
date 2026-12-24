@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jodd-fairs
+statements:
+  name: Jodd Fairs Ratchada
+  alias: [Jodd Fairs, จ๊อดแฟร์, จ๊อดแฟร์ รัชดา]
+  shape: area
+  location: {value: {lat: 13.76797, lon: 100.57029}, source: "https://www.openstreetmap.org/way/1331925616", note: "the ground at Ratchada, by the map"}
+  placed_in: Thailand > Bangkok
+  use: {value: night market, from: "2024-11~", source: "https://www.brandbuffet.in.th/2024/01/jodd-fairs-central-rama-9-still-open-till-december-31-2024/", note: "at this place; announced in January 2024 for that month, and trading by the end of January 2025 (Matichon)"}
+  access: {value: open, source: "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-best-markets", note: "every evening from 17:00 (3 December 2026), to 1:00 by a guide of October 2026; free"}
+  visible: something
+  address: "129 Ratchadaphisek Road, Din Daeng, Bangkok"
+  founded: {from: "2021", source: "https://www.brandbuffet.in.th/2024/01/jodd-fairs-central-rama-9-still-open-till-december-31-2024/", note: "at the end of that year: the first market of the name, behind the Central Rama 9 mall"}
+  stood: {from: "2024", source: "https://www.brandbuffet.in.th/2024/01/jodd-fairs-central-rama-9-still-open-till-december-31-2024/", note: "the market at Ratchada, announced for November of that year"}
+  picture: {rule: "the stalls of Jodd Fairs on Ratchadaphisek Road at night, not those once behind Central Rama 9", note: "no picture of it was found on Commons in December 2026; the one there shows the market of 2023 at Dan Neramit"}
+  outline: {osm: way/1331925616}
+kinds:
+  markets: {}
+sources:
+  - "https://www.openstreetmap.org/way/1331925616"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/jodd-fairs-ratchada"
+  - "https://www.visitthailandtoday.com/top-lists/best-night-markets-bangkok"
+  - "https://www.brandbuffet.in.th/2024/01/jodd-fairs-central-rama-9-still-open-till-december-31-2024/"
+  - "https://www.matichon.co.th/economy/news_3804088"
+  - "https://www.matichon.co.th/economy/news_4233327"
+  - "https://www.matichon.co.th/economy/news_5025829"
+  - "https://www.thairath.co.th/lifestyle/travel/2650266"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-best-markets"
+unmodelled: []
+notes: |
+  The night market tourists are sent to first: rows of food stalls, pork ribs piled up like a volcano, grilled meat, seafood, then clothes and small things, three minutes from Thailand Cultural Centre station.
+  It is the only Jodd Fairs left. The first, behind Central Rama 9, had a lease to the end of 2023 that was drawn out to 31 December 2024; it closed in January 2025 by In Your Pocket, though Matichon still names it as trading in May 2025. Jodd Fairs DanNeramit, on Phahonyothin Road, opened on 28 April 2023, took the name of Train Night Market in April 2024 and had shut by the end of January 2025.
+  Phairot Roikaeo runs it, who made the Train Night Markets. The one of Ratchada, behind the Esplanade mall, opened again in March 2026 after almost five years; the large one on Srinagarindra Road trades from Thursday to Sunday.

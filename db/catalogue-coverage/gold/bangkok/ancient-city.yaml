@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ancient-city
+ids: {wikidata: Q257554}
+statements:
+  name: Ancient City
+  alias: [Muang Boran, Mueang Boran, Ancient Siam, เมืองโบราณ]
+  shape: area
+  location: {lat: 13.5393, lon: 100.62292}
+  placed_in: Thailand > Samut Prakan > Samut Prakan
+  maker: {value: Lek Viriyaphan, role: creator, source: "https://www.muangboranmuseum.com/en/about/", note: "founded it with his wife Praphai and planned its buildings with scholars; also of the Erawan Museum and of the Sanctuary of Truth in Pattaya"}
+  construction: {from: "1963", until: "1972", source: "https://th.wikipedia.org/wiki/เมืองโบราณ", note: "the first grounds, opened on 11 February 1972; building went on in the founder's lifetime, last on the land at the far end, with halls of his own fancy"}
+  use: {value: open-air museum, from: "1972-02-11", source: "https://th.wikipedia.org/wiki/เมืองโบราณ"}
+  access: {value: open, source: "https://www.muangboranmuseum.com/en/ticket/", note: "9:00-19:00 daily, tickets to 18:00. Foreigners 800 baht, children of 6 to 14 400; Thais 400 and 250, and foreigners with a Thai work permit or driving licence pay as Thais; a car 400 more (read in December 2026). Modest dress is asked"}
+  visible: something
+  address: "296/1 Moo 7, Sukhumvit Road, Bang Pu Mai, Mueang Samut Prakan, Samut Prakan"
+  website: "https://www.muangboranmuseum.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ancient_Siam"
+  founded: {from: "1972-02-11", source: "https://en.wikipedia.org/wiki/Ancient_Siam", note: "the opening, with King Bhumibol, Queen Sirikit, Queen Elizabeth II and the Duke of Edinburgh"}
+  stood: {from: "1972", source: "https://en.wikipedia.org/wiki/Ancient_Siam"}
+  picture: "Ancient-City-1.jpg"
+  outline: {osm: way/166114555}
+kinds:
+  theme-parks: {}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ancient_Siam"
+  - "https://th.wikipedia.org/wiki/เมืองโบราณ"
+  - "https://de.wikipedia.org/wiki/Mueang_Boran"
+  - "https://en.wikivoyage.org/wiki/Samut_Prakan"
+  - "https://www.muangboranmuseum.com/en/about/"
+  - "https://www.muangboranmuseum.com/en/ticket/"
+  - "https://www.muangboranmuseum.com/ticket/"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/the-ancient-city"
+unmodelled: []
+notes: |
+  Thailand's monuments set out on 128 hectares in the shape of the country, each about where it stands in truth: 116 of them, some copied at full size, some smaller, some real old houses brought here. The palace hall Sanphet Prasat of Ayutthaya, of which only ruins are left, was drawn anew from what evidence there was; Preah Vihear stands on a hill made for it. The buildings at the far end have no model and came from the founder's fancy.
+  One goes round by bicycle, golf cart or in one's own car, and half a day passes easily.
+  Lek Viriyaphan, a businessman, died on 17 November 2000.

@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mambo-cabaret
+statements:
+  name: Mambo Cabaret
+  alias: [แมมโบ้ คาบาเร่ต์ โชว์]
+  shape: none
+  placed_in: Thailand > Bangkok
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Silom", note: "daily shows at 19:15, 20:30 and 22:00, 1,000 baht, by an undated entry. No page of 2025 or 2026 was found that says that it still plays; ask before the ride"}
+  address: "59/28 Rama III Road, Yan Nawa, Bangkok"
+  picture: {rule: "the performers of Mambo Cabaret on their own stage", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+  - "https://en.wikivoyage.org/wiki/Bangkok"
+  - "https://en.wikipedia.org/wiki/Calypso_Cabaret"
+unmodelled: []
+notes: |
+  A cabaret of transgender performers, in glitter and to songs, for an hour. It was the rival of Calypso, first at Washington Square off Sukhumvit Road, then far from the usual paths on Rama III Road between the side roads 57 and 59, by the Wat Dan stop of the bus line BRT. Pictures with the performers afterwards cost extra.
+  No page read dates the show or its move.

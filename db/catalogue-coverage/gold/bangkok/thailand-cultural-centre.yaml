@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: thailand-cultural-centre
+ids: {wikidata: Q556105}
+statements:
+  name: Thailand Cultural Centre
+  alias: [ศูนย์วัฒนธรรมแห่งประเทศไทย]
+  shape: point
+  location: {lat: 13.76667, lon: 100.57389}
+  placed_in: Thailand > Bangkok
+  construction: {from: "1985-04-01", until: "1987-03-11", source: "https://th.wikipedia.org/wiki/ศูนย์วัฒนธรรมแห่งประเทศไทย", note: "from the first stone to the handing over"}
+  maker:
+    - {value: Kume Architects-Engineers, role: architect, source: "https://th.wikipedia.org/wiki/ศูนย์วัฒนธรรมแห่งประเทศไทย", note: "a Japanese firm, with the Fine Arts Department"}
+    - {value: Obayashi, role: builder, source: "https://th.wikipedia.org/wiki/ศูนย์วัฒนธรรมแห่งประเทศไทย"}
+  use: {value: theatre and concert hall, from: "1987-10-09", source: "https://en.wikipedia.org/wiki/Thailand_Cultural_Centre"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Thailand_Cultural_Centre", note: "by the programme; the price is each event's own"}
+  visible: something
+  address: "14 Thiam Ruam Mit Road, Huai Khwang, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Thailand_Cultural_Centre"
+  founded: {from: "1987-10-09", source: "https://en.wikipedia.org/wiki/Thailand_Cultural_Centre", note: "opened that day; the cabinet had resolved on it on 19 July 1983 (Thai article)"}
+  stood: {from: "1987", source: "https://th.wikipedia.org/wiki/ศูนย์วัฒนธรรมแห่งประเทศไทย", note: "the year it was handed over and opened"}
+  picture: "Thailand Cultural Centre 1.JPG"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Thailand_Cultural_Centre"
+  - "https://th.wikipedia.org/wiki/ศูนย์วัฒนธรรมแห่งประเทศไทย"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Ratchadaphisek"
+unmodelled: []
+notes: |
+  The state's concert hall and theatre: orchestras, plays and traditional Thai shows in a main hall of 2,000 seats, a small hall of 500 and an open-air theatre of 1,000. There are also a library of culture and an exhibition on Thai life.
+  It was a gift of Japan, some 638 million baht, for the sixtieth birthday of King Bhumibol.
+  The metro station of the same name lies on Ratchadaphisek Road, some 600 metres away.
+  No page of 2026 was found that says whether the halls are open or under repair.

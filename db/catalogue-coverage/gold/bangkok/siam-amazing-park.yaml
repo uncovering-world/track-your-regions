@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: siam-amazing-park
+ids: {wikidata: Q1016030}
+statements:
+  name: Siam Amazing Park
+  alias: [Siam Park City, Suan Siam, สยามอะเมซิ่งพาร์ค, สวนสยาม]
+  shape: area
+  location: {lat: 13.80524, lon: 100.69723}
+  placed_in: Thailand > Bangkok
+  use: {value: water park and amusement park, from: "1980-11-19", source: "https://en.wikipedia.org/wiki/Siam_Amazing_Park"}
+  closure: {from: "2026-09-30", until: "2026-11-19", source: "https://th.wikipedia.org/wiki/สยามอะเมซิ่งพาร์ค", note: "after a flood; the day of the reopening is in https://mgronline.com/onlinesection/detail/9690000110747"}
+  access: {value: open, source: "https://mgronline.com/onlinesection/detail/9690000119684", note: "daily 10:00-18:00, the water park to 17:00 (21 December 2026). Foreigners 1,000 baht, children of 101 to 130 cm 850 (a guide of October 2026). Thais 1,000 for everything, the water park alone 500, the rides alone 700, entry alone 150; children under 101 cm, those from 60 and the disabled free (the park's list)"}
+  visible: something
+  address: "203 Suan Siam Road, Khan Na Yao, Bangkok"
+  website: "https://www.siamamazingpark.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Siam_Amazing_Park"
+  founded: {from: "1980-11-19", source: "https://th.wikipedia.org/wiki/สยามอะเมซิ่งพาร์ค", note: "opened that day, in 2523 of the Buddhist era, by Chaiwat Luangamornlert"}
+  stood: {from: "1980", source: "https://en.wikipedia.org/wiki/Siam_Amazing_Park"}
+  picture: "Original siam3.jpg"
+  outline: {osm: way/832285306}
+kinds:
+  theme-parks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Siam_Amazing_Park"
+  - "https://th.wikipedia.org/wiki/สยามอะเมซิ่งพาร์ค"
+  - "https://de.wikipedia.org/wiki/Siam_Park_City"
+  - "https://www.siamamazingpark.com/promotion-price"
+  - "https://www.visitthailandtoday.com/activities-tours/bangkok/siam-amazing-park"
+  - "https://mgronline.com/onlinesection/detail/9690000110747"
+  - "https://mgronline.com/onlinesection/detail/9690000119684"
+  - "https://www.bangkokpost.com/video/thailand/3359255/siam-amazing-park-reopens-after-major-flood-damage"
+  - "https://www.thaipbsworld.com/around-thailand/572142"
+  - "https://www.thaipbsworld.com/around-thailand/571258"
+unmodelled:
+  - fact: "Since Siam Amazing Park opened again on 19 November 2026 the water park and some of the rides run; the other rides are under repair after the flood or wait for inspectors from abroad"
+    class: part-state
+    missing: "which part of a park runs, from when to when, where the parts have no files of their own"
+notes: |
+  Bangkok's old water park and fairground, which many still call Suan Siam. Its wave pool of 13,600 square metres was entered by Guinness World Records in 2009 as the largest in the world. Beside it are tall slides and some thirty rides, among them the hanging roller coaster Vortex and the free-fall tower Giant Drop, and a dinosaur world.
+  It opened as the country's first water park, by the English article, soon had the rides of the closed Happyland too, and took its present name in 2019.
+  Two accidents came close together. In October 2007 the water of the Indiana Log ride failed in a power cut and two boats fell down the dry channel: a woman of 35 died and others, children among them, were hurt; the ride was taken away. On 12 January 2008, Children's Day, the Super Spiral slide gave way and 28 children were hurt. The English article has March 2008 and 24.
+  In late September 2026 the worst flood of its 46 years covered it. The owners first spoke of six months, then opened a part again on 19 November. They are looking for a buyer. The rest is to run again by March 2027.
+  From 22 December 2026 to 3 January 2027 two Thais pay 300 baht together.

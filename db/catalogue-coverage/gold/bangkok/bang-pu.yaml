@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bang-pu
+ids: {wikidata: Q13016329}
+statements:
+  name: Bang Pu
+  alias: [Bang Pu Recreation Centre, Bang Pu Seaside, บางปู, สถานตากอากาศบางปู]
+  shape: area
+  location: {value: {lat: 13.52099, lon: 100.65597}, source: "https://th.wikipedia.org/wiki/บางปู", note: "13.5173, 100.6548 by Wikivoyage"}
+  placed_in: Thailand > Samut Prakan > Samut Prakan
+  use: {value: "seaside recreation ground with a pier and a nature centre", from: "1937", source: "https://en.wikipedia.org/wiki/Bang_Pu"}
+  season_rule: {value: "The gulls are there from October to April", source: "https://mgronline.com/travel/detail/9690000113299", note: "from the beginning of November by the English article"}
+  access: {value: open, source: "https://mgronline.com/travel/detail/9690000113299", note: "daily from early morning to 22:00, free; the restaurant at the end of the pier 10:00-22:00 (November 2026)"}
+  visible: something
+  address: "Kilometre 37, Sukhumvit Road, Bang Pu Mai, Mueang Samut Prakan, Samut Prakan"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bang_Pu"
+  founded: {from: "1937", source: "https://th.wikipedia.org/wiki/บางปู", note: "2480 of the Buddhist era, at the wish of the prime minister Plaek Phibunsongkhram"}
+  stood: {from: "1937", source: "https://th.wikipedia.org/wiki/บางปู", note: "the grounds; the pier and the hall at its end came later, and no page read dates them"}
+  picture: "สถานตากอากาศบางปู Bangpu Recreation Center (310).jpg"
+  outline: {osm: way/543819719}
+kinds:
+  wildlife-encounters: {}
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bang_Pu"
+  - "https://th.wikipedia.org/wiki/บางปู"
+  - "https://en.wikivoyage.org/wiki/Samut_Prakan"
+  - "https://mgronline.com/travel/detail/9690000113299"
+unmodelled: []
+notes: |
+  Bangkok's old seaside, on a mangrove shore. One comes for the gulls: thousands arrive each winter and circle round the concrete pier Saphan Suk Ta, in the early morning and again from about four in the afternoon. Visitors feed them bits of chicken skin sold on the spot.
+  At the end of the pier stands Sala Sukjai, a restaurant where elderly couples dance ballroom dances on Saturdays from 16:00. In the 1950s and 1960s young Bangkok drove out here.
+  The army's quartermasters keep the place. Its nature study centre in the mangroves is an ASEAN Heritage Park and the sixteenth Ramsar wetland of Thailand.

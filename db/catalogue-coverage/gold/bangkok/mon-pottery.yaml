@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mon-pottery
+statements:
+  name: Mon pottery of Ko Kret
+  alias: [Ko Kret pottery, Koh Kret pottery, เครื่องปั้นดินเผาเกาะเกร็ด]
+  shape: none
+  placed_in: Thailand > Nonthaburi > Pak Kret
+  held_at: {value: ko-kret, source: "https://www.thaipbs.or.th/news/content/501616"}
+  access: {value: open, source: "https://mgronline.com/politics/detail/9690000041355", note: "in the shops and workshops of the island. Making a pot oneself and having it fired cost 100 baht in one shop in 2026, and 30 for sending it on"}
+  picture: "Pottery Sale.JPG"
+kinds:
+  regional-crafts: {}
+sources:
+  - "https://www.thaipbs.or.th/news/content/501616"
+  - "https://so05.tci-thaijo.org/index.php/stouj/article/download/206858/143778"
+  - "https://mgronline.com/travel/detail/9580000023577"
+  - "https://mgronline.com/politics/detail/9690000041355"
+  - "https://en.wikipedia.org/wiki/Ko_Kret"
+  - "https://th.wikipedia.org/wiki/เกาะเกร็ด"
+unmodelled:
+  - fact: "The Mon brought their pottery to Ko Kret when they settled there under King Taksin, in 1774"
+    class: first-date
+    missing: "the date an activity or a craft began at a place; what is no building states no stood"
+  - fact: "The pottery of Ko Kret has been a product with a protected geographical indication in Thailand since 2010"
+    class: product-label
+    missing: "a protected name of a product or craft, with the date of its registration"
+notes: |
+  Unglazed ware of the island's fine clay, which holds a little iron and burns to an orange red. The best pieces are water jars carved all over with fine patterns; one of them is on the seal of the province.
+  Everyday jars and basins were once fired in long brick kilns shaped like a turtle's back. A study of 2019 found that these had not been used for more than twenty years and that two still stood whole; the potters fire with gas and make ornaments. Fewer young people take the craft up.
+  In 2026 the consumer office looked into a shop that had not sent visitors the pots they had paid to have fired.

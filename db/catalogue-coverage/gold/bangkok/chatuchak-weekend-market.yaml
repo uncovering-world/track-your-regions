@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chatuchak-weekend-market
+ids: {wikidata: Q1068311}
+statements:
+  name: Chatuchak Weekend Market
+  alias: [Chatuchak Market, JJ Market, Jatujak Market, ตลาดนัดจตุจักร, ตลาดนัดสวนจตุจักร]
+  shape: area
+  location: {lat: 13.80083, lon: 100.55139}
+  placed_in: Thailand > Bangkok
+  use: {value: weekend market, from: "1982", source: "https://th.wikipedia.org/wiki/ตลาดนัดจตุจักร", note: "2525 of the Buddhist era, when the move of the traders from Sanam Luang was done; by the English article all had moved by 1983"}
+  season_rule: {value: "The whole market on Saturdays and Sundays; only the plant section on Wednesdays and Thursdays; wholesale on Friday evenings; shut on Mondays and Tuesdays", source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/chatuchak-weekend-market"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/chatuchak-weekend-market", note: "Saturday and Sunday 9:00-18:00, plants Wednesday and Thursday 7:00-18:00, wholesale Friday 18:00-24:00 (updated October 2026); entry free"}
+  visible: something
+  address: "587/10 Kamphaeng Phet 2 Road, Chatuchak, Bangkok"
+  website: {value: "https://www.chatuchakmarket.org/", note: "a guide's page, which the English article gives as the market's; the city, which runs the market, has only a page on Facebook"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chatuchak_Weekend_Market"
+  founded: {from: "1948", source: "https://th.wikipedia.org/wiki/ตลาดนัดจตุจักร", note: "2491 of the Buddhist era, when the city's weekly market was set up on Sanam Luang; the English article opens with 1942 and then tells the same beginning in 1948"}
+  stood: {from: "1982", source: "https://th.wikipedia.org/wiki/ตลาดนัดจตุจักร", note: "at this place, when the last traders had come; the same article opens with the market made in 1978, the year Wikivoyage has too"}
+  construction: {from: "1987", source: "https://th.wikipedia.org/wiki/ตลาดนัดจตุจักร", note: "clock tower, 2530 of the Buddhist era, for the sixtieth birthday of King Bhumibol"}
+  picture: "Chatuchak Market (8270018927).jpg"
+  outline: {osm: way/37911198}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chatuchak_Weekend_Market"
+  - "https://th.wikipedia.org/wiki/ตลาดนัดจตุจักร"
+  - "https://www.chatuchakmarket.org/"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/chatuchak-weekend-market"
+  - "https://www.prachachat.net/real-estate/news-2106808"
+  - "https://www.thaipbs.or.th/news/content/509839"
+unmodelled: []
+notes: |
+  The largest market in Thailand: 27 sections of narrow lanes with clothes, ceramics, furniture, art, antiques, plants, pets and food. How many stalls there are depends on who counts: more than 15,000 in the English article, 9,505 in the Thai infobox, over 13,000 in 31 sections by Thai PBS in August 2026, some 10,334 by the head of the State Railway in December 2026.
+  The government had a weekly market set up on Sanam Luang in 1948. It wandered to Saranrom Park and Sanam Chai Road and came back in 1958. When Sanam Luang was to become a place of rest and ceremony, the railway gave land south of Chatuchak Park, raised with rubbish from the Din Daeng tip. It was first called the Phahonyothin market and has had its present name since 1987.
+  The land is the State Railway's. The railway ran the market from 2 January 2012 and the city runs it again since 1 December 2018, under an agreement that ends on 30 November 2028. In December 2026 the two were discussing its return to the railway, which speaks of rebuilding it; nothing was settled. In August 2026 Thai PBS told of some 150,000 visitors a day, down from 300,000, most of them walking the outer lanes only. The city has a plan to rebuild it section by section, which seven in ten of the traders are against.
+  Animals are sold here, and studies have called the market a centre of illegal trade in wildlife: a count in March 2015 found 1,271 birds of 117 species in 45 shops and stalls. In June 2024 a fire in the ornamental fish zone of the Srisomrat market next door killed some 1,000 animals.
+  The clock tower in the middle is where people arrange to meet. Kamphaeng Phet and Chatuchak Park stations of the Blue Line and Mo Chit of the Skytrain are at its ends.

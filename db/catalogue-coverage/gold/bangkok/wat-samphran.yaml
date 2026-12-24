@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-samphran
+ids: {wikidata: Q23296514}
+statements:
+  name: Wat Samphran
+  alias: [Wat Sam Phran, Dragon Temple, วัดสามพราน, วัดมังกร]
+  shape: point
+  location: {lat: 13.735, lon: 100.215}
+  placed_in: Thailand > Nakhon Pathom > Sam Phran
+  use: {value: Buddhist temple, from: "1985", source: "https://en.wikipedia.org/wiki/Wat_Sam_Phran", note: "officially registered that year"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Wat_Sam_Phran", note: "6:00-18:00 daily, a gift of 80 baht suggested. No page of 2025 or 2026 was found that says whether the way up is open. Bangkok's temples ask for covered shoulders and knees and for shoes to be taken off (https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide); no page read keeps out visitors of other faiths"}
+  visible: something
+  address: "Sam Phran, Nakhon Pathom"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Sam_Phran"
+  founded: {from: "1985", source: "https://en.wikipedia.org/wiki/Wat_Sam_Phran"}
+  stood: true
+  picture: "มังกรวัดสามพราน.jpg"
+kinds:
+  places-of-worship: {type: temple}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Sam_Phran"
+  - "https://th.wikipedia.org/wiki/วัดสามพราน"
+  - "https://de.wikipedia.org/wiki/Wat_Samphran"
+  - "https://en.wikivoyage.org/wiki/Nakhon_Pathom"
+  - "https://www.thairath.co.th/lifestyle/travel/thaitravel/1929083"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+unmodelled: []
+notes: |
+  A round pink tower 80 metres high with a green and red dragon wound about it from the ground to the roof. It stands for the Buddha's 80 years. The English article counts 17 storeys, the Thai 16. The temple has a huge gilded Buddha too, and many Chinese visitors at the New Year.
+  The dragon is hollow. A newspaper of 2020 tells of a tunnel some 350 metres long inside it, leading up to a view on all sides at the head. Wikipedia says that the stairs in it have decayed in places.
+  A former abbot was convicted of raping girls who lived in the temple and in 2004 had a sentence of 160 years, of which the law allows 50; several nuns were jailed for helping him.
+  No page read dates the tower.

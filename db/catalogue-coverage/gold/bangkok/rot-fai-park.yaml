@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rot-fai-park
+ids: {wikidata: Q13022361}
+statements:
+  name: Wachirabenchathat Park
+  alias: [Rot Fai Park, Suan Rot Fai, Railway Park, Vachirabenjatas Park, สวนวชิรเบญจทัศ, สวนรถไฟ]
+  shape: area
+  location: {lat: 13.812, lon: 100.554}
+  placed_in: Thailand > Bangkok
+  use: {value: public park, from: "2002-07-28", source: "https://th.wikipedia.org/wiki/สวนวชิรเบญจทัศ"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Phahonyothin", note: "5:00-21:00 daily, free. Bicycles are hired at 20 to 150 baht, for as long as one likes that day, and boats on the lake at 50 baht the half hour; the sports centre asks 40 baht a year and a parked car 20 baht (Thai article)"}
+  visible: something
+  address: "Kamphaeng Phet 3 Road, Chatuchak, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wachirabenchathat_Park"
+  stood: {from: "2002-07-28", source: "https://th.wikipedia.org/wiki/สวนวชิรเบญจทัศ", note: "the day its infobox opens it, in 2545 of the Buddhist era"}
+  construction:
+    - {until: "2006-05-09", source: "https://th.wikipedia.org/wiki/สวนวชิรเบญจทัศ", note: "Wachirabenchathat sports centre, opened that day, in 2549 of the Buddhist era"}
+    - {from: "2005", until: "2010-08-01", source: "https://th.wikipedia.org/wiki/สวนวชิรเบญจทัศ", note: "Buddhadasa Indapanno Archives, opened that day, in 2553 of the Buddhist era"}
+    - {until: "2015", source: "https://en.wikipedia.org/wiki/Wachirabenchathat_Park", note: "Bang Sue Environmental Education and Conservation Center"}
+  picture: "สวนวชิรเบญจทัศ (สวนรถไฟ) IMG 7315.jpg"
+  outline: {osm: way/23487550}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Wachirabenchathat_Park"
+  - "https://th.wikipedia.org/wiki/สวนวชิรเบญจทัศ"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Phahonyothin"
+unmodelled: []
+notes: |
+  The largest of the four parks of Chatuchak, 375 rai or 60 ha, once the golf course of the State Railway; people still call it Suan Rot Fai, the Railway Park. The government of Chatichai Choonhavan had decided on it. Its official name was granted on 9 August 2002 for the fiftieth birthday of the crown prince, now King Vajiralongkorn, and means "Vajira's fifty".
+  People come to cycle: a track of three kilometres winds round the park, and bicycles are hired at its start. There are boats on the lake, a small town of model streets and landmarks where children learn the rules of the road, a children's pool with fountains, and a camping ground for schools.
+  The butterfly garden is inside the park. The Buddhadasa Archives in the south-east, called Suan Mokkh Bangkok, are named after the monk Buddhadasa: a place to study and practise the Dharma, and a branch of his monastery, Suan Mokkhaphalaram.

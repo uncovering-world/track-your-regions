@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ko-kret
+ids: {wikidata: Q4921050}
+statements:
+  name: Ko Kret
+  alias: [Koh Kret, Koh Kred, เกาะเกร็ด, เกาะศาลากุน]
+  shape: area
+  location: {lat: 13.90694, lon: 100.47332}
+  placed_in: Thailand > Nonthaburi > Pak Kret
+  construction: {from: "1722", until: "1722", source: "https://en.wikipedia.org/wiki/Ko_Kret", note: "the canal Khlong Lat Kret across the neck of a bend of the river, dug by some 10,000 men in a month or so under King Thai Sa; the river widened it and made the land an island. The Thai article on the temple has 1721"}
+  access: {value: open, source: "https://mgronline.com/travel/detail/9580000023577", note: "by ferry from Wat Sanam Nuea in Pak Kret. The market is there every day but full only on Saturdays, Sundays and holidays, to about 16:00 (2015); 9:00-17:30 on those days by the English article"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ko_Kret"
+  picture: "Kho-kret-Thailand.JPG"
+  outline: {osm: way/881076715}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ko_Kret"
+  - "https://th.wikipedia.org/wiki/เกาะเกร็ด"
+  - "https://en.wikivoyage.org/wiki/Nonthaburi"
+  - "https://mgronline.com/travel/detail/9580000023577"
+  - "https://so05.tci-thaijo.org/index.php/stouj/article/download/206858/143778"
+unmodelled: []
+notes: |
+  An island in the Chao Phraya north of Bangkok known for its Mon villages, whose people came from Burma, for their pottery and for its weekend market. One walks or cycles round it, past the leaning white chedi at its corner, workshops, orchards and stalls. The dish to try is fish cakes with no kala, the plant Alpinia nigra, which are found nowhere else.
+  It measures some 4.2 square kilometres and has seven villages. By the Thai article about a third of the people are Mon, half Thai or Thai-Chinese, and the rest Muslims.
+  The island lay empty when the Burmese had taken the land. King Taksin settled Mon families there in 1774, and more came in 1815.
+  The ground by the water is low, and the river floods it every year between September and November.

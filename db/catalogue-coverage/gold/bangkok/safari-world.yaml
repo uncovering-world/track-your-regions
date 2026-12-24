@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: safari-world
+ids: {wikidata: Q2033070}
+statements:
+  name: Safari World
+  alias: [ซาฟารีเวิลด์]
+  shape: area
+  location: {lat: 13.865, lon: 100.70278}
+  placed_in: Thailand > Bangkok
+  use: {value: zoo and animal shows, from: "1988-02-17", source: "https://en.wikipedia.org/wiki/Safari_World"}
+  season_rule: {value: "Tuesday to Sunday", source: "https://www.visitthailandtoday.com/activities-tours/bangkok/safari-world"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/activities-tours/bangkok/safari-world", note: "Tuesday to Friday 9:00-16:00, Saturday and Sunday 9:00-17:00 (updated October 2026). A Thai child's day ticket is 700 baht and children under 100 cm go free (January 2026, https://mgronline.com/onlinesection/detail/9690000001730); 900 a head in a list for foreign visitors of May 2026 (https://yourthaiguide.com/bangkok-big-list-of-entry-fees/); Wikivoyage has 900 and, for a child, 550"}
+  visible: something
+  address: "99 Panya Inthra Road, Khlong Sam Wa, Bangkok"
+  website: "https://www.safariworld.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Safari_World"
+  founded: {from: "1988-02-17", source: "https://en.wikipedia.org/wiki/Safari_World"}
+  stood: {from: "1988", source: "https://en.wikipedia.org/wiki/Safari_World"}
+  picture: "Giraffes- safari- bangkok.JPG"
+  outline: {osm: way/706259602}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Safari_World"
+  - "https://th.wikipedia.org/wiki/ซาฟารีเวิลด์"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Ramkhamhaeng"
+  - "https://www.visitthailandtoday.com/activities-tours/bangkok/safari-world"
+  - "https://mgronline.com/onlinesection/detail/9690000001730"
+  - "https://mgronline.com/uptodate/detail/9680000098124"
+  - "https://www.matichon.co.th/local/news_5409156"
+  - "https://www.khaosodenglish.com/news/2025/09/12/safari-worlds-predator-zone-closed-after-fatal-lion-attack/"
+  - "https://www.worldanimalprotection.org/latest/news/bangkok-zookeeper-killed-by-lions-highlights-risks-of-wildlife-tourism/"
+  - "https://yourthaiguide.com/bangkok-big-list-of-entry-fees/"
+unmodelled:
+  - fact: "At Safari World the lion zone may only be driven through and holds no lions, since 13 October 2025, until experts find the animals fit to be let out; no page of 2026 says that they are back"
+    class: part-state
+    missing: "the closing of one part of a zoo, from when to when, where it has no file of its own"
+notes: |
+  Two parks, sold together or apart: the Safari Park, a drive of eight kilometres past giraffes, zebras, rhinoceroses and big cats, and the Marine Park, where animals perform and visitors feed giraffes from a terrace.
+  The shows are the matter of dispute. Orangutans box, elephants, dolphins and sea lions do tricks, and tigers and orangutans pose for paid photographs. PETA, the founders of the ape sanctuary Monkey World and others have campaigned against it, and the cramped cages of lion and tiger cubs drew criticism abroad.
+  On 10 September 2025 lions killed a keeper of 58 who had left his car in their zone, before the eyes of visitors. The national parks department shut the predators' zone and found safety and welfare below the standard. The tigers' part opened again on 13 October 2025. The department counted 23 faults to be mended. World Animal Protection asked for an end to the commercial use of lions and other wild animals.
+  The licence of the zoo ran out in October 2024, by the English article; no page read says whether it was renewed. The company left the stock exchange in May 2025.

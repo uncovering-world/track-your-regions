@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-sothon
+ids: {wikidata: Q6630551}
+statements:
+  name: Wat Sothonwararam
+  alias: [Wat Sothon, Wat Sothon Wararam Worawihan, Wat Hong, Wat Luang Pho Sothon, วัดโสธรวรารามวรวิหาร]
+  shape: point
+  location: {lat: 13.67373, lon: 101.06731}
+  placed_in: Thailand > Chachoengsao > Chachoengsao
+  maker: {value: Prawet Limparangsi, role: architect, source: "https://th.wikipedia.org/wiki/วัดโสธรวรารามวรวิหาร", note: "of the new ordination hall"}
+  construction:
+    - {from: "1656", until: "1688", source: "https://th.wikipedia.org/wiki/วัดโสธรวรารามวรวิหาร", note: "the first temple, Wat Hong, of late Ayutthaya, in the reign of King Narai; the years of the reign by https://en.wikipedia.org/wiki/Narai"}
+    - {from: "1873", until: "1873", source: "https://th.wikipedia.org/wiki/หลวงพ่อโสธร", note: "an ordination hall by the governor Phraya Wiset Ruechai"}
+    - {from: "1910", until: "1925", source: "https://th.wikipedia.org/wiki/หลวงพ่อโสธร", note: "the small ordination hall that the present one replaced, built anew under Rama VI; the years are those of his reign, by https://en.wikipedia.org/wiki/Vajiravudh"}
+    - {from: "1988", until: "2006-08-30", source: "https://th.wikipedia.org/wiki/วัดโสธรวรารามวรวิหาร", note: "the new ordination hall, built over the old one without moving the images; from the first stone to the rite of the boundary stones. Its golden spire was raised on 5 September 1996"}
+  use: {value: Buddhist temple, source: "https://th.wikipedia.org/wiki/วัดโสธรวรารามวรวิหาร"}
+  access: {value: open, source: "https://mgronline.com/travel/detail/9480000054050", note: "the hall with the copy of the image, where one lays gold leaf, 7:00-16:30, Saturdays and Sundays to 17:00; the true image in the great hall only on Saturdays, Sundays and holidays, 9:00-15:00, without incense or gold leaf (both of 2005); no page of 2026 read gives hours. No price is named. Bangkok's temples ask for covered shoulders and knees and for shoes to be taken off (https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide); no page read keeps out visitors of other faiths"}
+  visible: something
+  address: "Thep Khunakon Road, Na Mueang, Mueang Chachoengsao, Chachoengsao"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Sothonwararam"
+  founded: {from: "1656", until: "1688", source: "https://th.wikipedia.org/wiki/วัดโสธรวรารามวรวิหาร", note: "in the reign of King Narai"}
+  stood: {from: "1672~", source: "https://th.wikipedia.org/wiki/วัดโสธรวรารามวรวิหาร", note: "in the reign of King Narai, 1656 to 1688; no page read gives a nearer year. What one sees is of 1988 and after"}
+  picture: "View of Wat Sothonwararam.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Sothonwararam"
+  - "https://th.wikipedia.org/wiki/วัดโสธรวรารามวรวิหาร"
+  - "https://th.wikipedia.org/wiki/หลวงพ่อโสธร"
+  - "https://en.wikipedia.org/wiki/Narai"
+  - "https://mgronline.com/travel/detail/9480000054050"
+  - "https://mgronline.com/travel/detail/9630000045682"
+  - "https://mgronline.com/local/detail/9690000110996"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+  - "https://en.wikipedia.org/wiki/Vajiravudh"
+unmodelled:
+  - fact: "The fair of Luang Pho Sothon is held for ten days from the eleventh day of the waxing moon of the twelfth lunar month; the 136th was from 20 to 29 November 2026"
+    class: moving-season
+    missing: "a yearly event whose days follow the lunar calendar"
+notes: |
+  The temple on the Bang Pakong river that crowds of Thais come to for its image, Luang Pho Sothon. The great white hall with a gilded spire is new; its floor, walls and ceiling show the sea, the heavens and the stars as they stood on 5 September 1996.
+  Arun Chaiseri's office engineered the hall, and Princess Sirindhorn watched over the work. The older hall it replaced held the image among eighteen others.
+  The article on the image doubts the tale of a first temple under King Narai: it takes the image and the temple for some 500 to 600 years old, and Wat Sothon for the old name, after the canal.
+  Those whose wish has been granted bring boiled eggs by the basket or pay for a dance. On Saturdays, Sundays and holidays it is crowded all day.
+  It is a royal temple of the third class since 1958. The fair of 2026 was a quiet one, after nearly two months of floods in the province.

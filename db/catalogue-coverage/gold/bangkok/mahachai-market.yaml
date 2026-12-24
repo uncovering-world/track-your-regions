@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mahachai-market
+statements:
+  name: Mahachai Market
+  alias: [Mahachai seafood market, ตลาดมหาชัย, ตลาดสดมหาชัย]
+  shape: area
+  location: {value: {lat: 13.54539, lon: 100.27629}, source: "https://www.openstreetmap.org/node/1102897666", note: "by the map"}
+  placed_in: Thailand > Samut Sakhon > Samut Sakhon
+  use: {value: seafood and fresh market, source: "https://th.wikipedia.org/wiki/ตลาดมหาชัย"}
+  access: {value: open, source: "https://mgronline.com/travel/detail/9560000059046", note: "every day from early morning into the evening (2013); trading in the morning in December 2026 (https://www.thairath.co.th/news/local/2976330)"}
+  visible: something
+  address: "Sukhaphiban Road, Mahachai, Mueang Samut Sakhon, Samut Sakhon"
+  wikipedia_url: "https://th.wikipedia.org/wiki/ตลาดมหาชัย"
+  stood: true
+  picture: "ตลาดมหาชัย.jpg"
+  outline: {osm: way/1529509899}
+kinds:
+  markets: {}
+  harbours-and-marinas: {}
+sources:
+  - "https://www.openstreetmap.org/node/1102897666"
+  - "https://th.wikipedia.org/wiki/ตลาดมหาชัย"
+  - "https://en.wikipedia.org/wiki/Samut_Sakhon"
+  - "https://en.wikipedia.org/wiki/Maeklong_Railway"
+  - "https://mgronline.com/travel/detail/9560000059046"
+  - "https://www.naewna.com/local/958510"
+  - "https://www.thairath.co.th/news/local/2976330"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/maeklong-railway-market"
+unmodelled: []
+notes: |
+  The seafood market of a port at the mouth of the Tha Chin, where the slow train from Wongwian Yai in Bangkok ends after an hour, right among the stalls. Fish, prawns, crabs and squid, fresh and dried, fill it from the morning. A few steps on is the pier with its clock tower, from which a ferry crosses to Tha Chalom and to the second half of the railway, that to Maeklong.
+  The town grew at the end of the Mahachai canal, dug in 1704. Many of the traders are of Chinese descent, and Chinese junks once landed here. The railway came in 1904 by the English article, on 4 January 1905 by the Thai.
+  In December 2026 the market was quiet after reports of chemicals in the water and of mullet with black slime; the traders said that their fish had been tested and was safe.
+  No page read dates the market.

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sanam-chandra-palace
+ids: {wikidata: Q1506670}
+statements:
+  name: Sanam Chandra Palace
+  alias: [Sanam Chan Palace, Phra Ratchawang Sanam Chan, พระราชวังสนามจันทร์]
+  shape: area
+  location: {lat: 13.81896, lon: 100.04608}
+  placed_in: Thailand > Nakhon Pathom > Nakhon Pathom
+  maker:
+    - {value: Noi Silapi, role: architect, source: "https://en.wikipedia.org/wiki/Sanam_Chandra_Palace", note: "Luang Phitak Manop, later Phraya Wisukam; he designed the palace and led the work"}
+    - {value: Prince Itthithepsan Kritakara, role: architect, source: "https://th.wikipedia.org/wiki/พระราชวังสนามจันทร์", note: "of the two houses joined by a bridge, Chali Mongkhon At and Mari Ratcharat Banlang"}
+  construction:
+    - {from: "1902", until: "1911", source: "https://en.wikipedia.org/wiki/Sanam_Chandra_Palace", note: "the palace; by the Thai article it took four years and was finished in 1907, with the first hall, Phiman Pathom"}
+    - {from: "1908~", until: "1908~", source: "https://th.wikipedia.org/wiki/พระราชวังสนามจันทร์", note: "Chali Mongkhon At, the small castle"}
+    - {from: "1916~", until: "1916~", source: "https://th.wikipedia.org/wiki/พระราชวังสนามจันทร์", note: "Mari Ratcharat Banlang, the red house of teak"}
+    - {from: "1917", until: "1917", source: "https://th.wikipedia.org/wiki/พระราชวังสนามจันทร์", note: "the hall Watchari Romaya, in the pure Thai manner"}
+  use:
+    - {value: royal residence, until: "1925", source: "https://en.wikipedia.org/wiki/Sanam_Chandra_Palace", note: "of Vajiravudh, crown prince and then Rama VI, to the end of his reign; the year by https://en.wikipedia.org/wiki/Vajiravudh"}
+    - {value: offices of the province, source: "https://th.wikipedia.org/wiki/พระราชวังสนามจันทร์", note: "after the king's death"}
+    - {value: museum and public grounds, source: "https://en.wikipedia.org/wiki/Sanam_Chandra_Palace", note: "part of the land has been the campus of Silpakorn University since 1965"}
+  access: {value: restricted, source: "https://en.wikivoyage.org/wiki/Nakhon_Pathom", note: "the houses closed for renovation, with no day given for their opening (August 2026). The grounds are open for exercise 5:00-9:00 and 16:00-20:00, by the Thai article, since April 2018"}
+  visible: something
+  address: "Mueang Nakhon Pathom, Nakhon Pathom"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sanam_Chandra_Palace"
+  founded: {from: "1902", source: "https://en.wikipedia.org/wiki/Sanam_Chandra_Palace", note: "the beginning of the building; the same article has the land bought in 1907"}
+  stood: {from: "1907", source: "https://th.wikipedia.org/wiki/พระราชวังสนามจันทร์", note: "2450 of the Buddhist era"}
+  picture: "Chali Mongkol Asana, Sanam Chan palace, Thailand.jpg"
+  outline: {osm: way/96936815}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sanam_Chandra_Palace"
+  - "https://th.wikipedia.org/wiki/พระราชวังสนามจันทร์"
+  - "https://en.wikipedia.org/wiki/Vajiravudh"
+  - "https://en.wikivoyage.org/wiki/Nakhon_Pathom"
+  - "https://mgronline.com/travel/detail/9600000098110"
+  - "https://mgronline.com/local/detail/9610000063777"
+unmodelled:
+  - fact: "The houses of Sanam Chandra Palace are shut for renovation, since the early 2020s by Wikivoyage, while its grounds are open morning and evening"
+    class: part-state
+    missing: "the closing of the houses of a palace, from when to when, where they have no files of their own"
+notes: |
+  The country palace of King Vajiravudh, a kilometre or two from the great chedi, where he stayed on pilgrimage, drilled his Wild Tiger corps and put on plays. In a park with ponds stand houses of every manner he liked: Chali Mongkhon At, a small red-roofed castle half French, half English, joined by a covered bridge to a red teak house, a group of old Thai houses, Thap Khwan, and halls of the Thai court.
+  Before the castle is the statue of Ya Le, the king's dog, whose name the house first bore. A shrine of Ganesha stands in the middle.
+  The whole palace shut on 1 October 2017 and opened again to visitors on 1 July 2018, after it had passed to the province. Later its houses closed once more.
+  It has been a registered monument since 27 October 1981.

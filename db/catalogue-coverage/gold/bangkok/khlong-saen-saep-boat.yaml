@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khlong-saen-saep-boat
+ids: {wikidata: Q1053430}
+statements:
+  name: Khlong Saen Saep boat
+  alias: [Saen Saep Express Boat, Khlong Saen Saep boat service, เรือโดยสารคลองแสนแสบ, เรือคลองแสนแสบ]
+  shape: line
+  length_km: {value: 18, source: "https://th.wikipedia.org/wiki/เรือโดยสารคลองแสนแสบ", note: "from Phan Fa Lilat to Wat Sriboonruang; an extension of 10.5 km to Min Buri was opened in 2022"}
+  placed_in: Thailand > Bangkok
+  access: {value: open, source: "https://www.khaosod.co.th/economics/news_10285003", note: "15 to 25 baht by distance from 17 June 2026, in cash on board; the fare follows the price of diesel and had been 11 to 21 until the end of March and 17 to 27 in April. Weekdays 5:30-20:30, weekends to 19:00, by the English article"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khlong_Saen_Saep_boat_service"
+  picture: "Bangkok river boat taxi, Khlong Saen Saep, Bangkok, Thailand.jpg"
+  line: [{osm: relation/3826826}, {osm: relation/3805732}]
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Khlong_Saen_Saep_boat_service"
+  - "https://th.wikipedia.org/wiki/เรือโดยสารคลองแสนแสบ"
+  - "https://en.wikipedia.org/wiki/Khlong_Saen_Saep"
+  - "https://th.wikipedia.org/wiki/คลองแสนแสบ"
+  - "https://en.wikivoyage.org/wiki/Bangkok"
+  - "https://mgronline.com/business/detail/9690000036438"
+  - "https://www.khaosod.co.th/economics/news_10285003"
+  - "https://www.matichon.co.th/local/news_5904467"
+  - "https://www.naewna.com/business/642391"
+unmodelled:
+  - fact: "The boats on Khlong Saen Saep have run since 1 October 1990"
+    class: first-date
+    missing: "the date an activity or a line began; a line that is no building states no stood"
+notes: |
+  Long, fast commuter boats on a narrow canal through the middle of Bangkok, with little curtains that passengers pull up against the spray. They pass the jams of Phetchaburi Road and stop near the Golden Mount, the BACC and MBK Center, Pratunam, Thonglor and Ramkhamhaeng University. The water is dirty and one jumps aboard quickly.
+  There are two lines, and one changes at Pratunam: the Golden Mount line west to Phan Fa Lilat, the NIDA line east to Wat Sriboonruang, 28 piers in all. Beyond it the city opened a line of twelve electric boats to Min Buri in February 2022; no page read of 2026 speaks of it.
+  A family company, Khrop Khrua Khonsong, runs the service and carries over 40,000 people a day by the Thai article, 60,000 by the English. The boats stop at Songkran and when the water stands too high, as on 25 September 2026.
+  The canal was dug from 1837 to 1840 under Rama III, to carry soldiers towards Cambodia.

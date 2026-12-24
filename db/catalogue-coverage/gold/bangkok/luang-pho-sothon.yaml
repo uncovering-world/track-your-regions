@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: null
+ids: {wikidata: Q16305248}
+statements:
+  name: Luang Pho Sothon
+  alias: [Phra Phuttha Sothon, Luangpho Phuttha Sothon, Buddha Sodhara, พระพุทธโสธร, หลวงพ่อโสธร]
+  held_at: {value: wat-sothon, source: "https://th.wikipedia.org/wiki/หลวงพ่อโสธร"}
+  wikipedia_url: "https://th.wikipedia.org/wiki/หลวงพ่อโสธร"
+  picture: "Phra Phuttha Sothon 2024 (5).jpg"
+  work_type: sculpture
+  depicts: [Q9441]
+kinds:
+  notable-works: {}
+sources:
+  - "https://th.wikipedia.org/wiki/หลวงพ่อโสธร"
+  - "https://th.wikipedia.org/wiki/วัดโสธรวรารามวรวิหาร"
+  - "https://en.wikipedia.org/wiki/Wat_Sothonwararam"
+  - "https://mgronline.com/travel/detail/9630000045682"
+unmodelled: []
+notes: |
+  A Buddha seated in meditation, 1.98 metres high and 1.65 across the lap, one of the images Thais pray to most. The English article on the temple gives 1.48 metres for the height.
+  Three brothers, it is told, turned themselves into Buddha images and floated down the rivers. This one let itself be drawn ashore here with a sacred thread, when ropes had failed; the others went to Samut Songkhram and to Bang Phli. The monks are said to have covered a small bronze image in plaster for fear of thieves.
+  When the new hall was built the Fine Arts Department opened the plaster and found no bronze but pieces of sandstone, eight or eleven of them, in the manner of early Ayutthaya, some 500 to 600 years old by the Thai article. The plaster that gives the image its present look, in the manner of Lan Xang, may be of 1873. Who made it is not known.

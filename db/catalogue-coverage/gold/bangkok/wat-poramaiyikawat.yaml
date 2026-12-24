@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-poramaiyikawat
+ids: {wikidata: Q2552310}
+statements:
+  name: Wat Poramaiyikawat
+  alias: [Wat Paramaiyikawat, Wat Poramaiyikawat Worawihan, Wat Pak Ao, Wat Mon, วัดปรมัยยิกาวาสวรวิหาร, วัดปากอ่าว]
+  shape: point
+  location: {lat: 13.91265, lon: 100.48969}
+  placed_in: Thailand > Nonthaburi > Pak Kret
+  within: ko-kret
+  construction:
+    - {from: "1722~", until: "1764~", source: "https://en.wikipedia.org/wiki/Wat_Paramaiyikawat", note: "the first temple, Wat Pak Ao, of the last decades of Ayutthaya, after the canal was dug; it stood empty from 1764"}
+    - {from: "1874", until: "1884~", source: "https://en.wikipedia.org/wiki/Wat_Paramaiyikawat", note: "rebuilt whole by Rama V in the Mon manner for the merit of Princess Sudarat Ratchaprayun, who had brought him up; the name means the temple of the grandmother; he laid relics of the Buddha in the chedi in 1884"}
+  use:
+    - {value: Buddhist temple, source: "https://en.wikipedia.org/wiki/Wat_Paramaiyikawat"}
+    - {value: museum, source: "https://mgronline.com/travel/detail/9580000023577", note: "a two-storey house: old pottery below, gifts of Rama V and the temple's treasures above"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Wat_Paramaiyikawat", note: "beside the pier of the ferry from Pak Kret. Bangkok's temples ask for covered shoulders and knees and for shoes to be taken off (https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide). No page read gives hours or a price, or keeps out visitors of other faiths"}
+  visible: something
+  address: "51 Moo 7, Ko Kret, Pak Kret, Nonthaburi"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Paramaiyikawat"
+  founded: {from: "1722~", until: "1764~", source: "https://th.wikipedia.org/wiki/วัดปรมัยยิกาวาส", note: "probably after the canal, which this article puts in 1721"}
+  stood: {from: "1764~", source: "https://en.wikipedia.org/wiki/Wat_Paramaiyikawat", note: "built at some time after 1721 and standing empty by 1764; what one sees is mostly of the works of Rama V, 1874 and after"}
+  picture: "0000226 - Wat Poramaiyikawas Worawihan 001.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Paramaiyikawat"
+  - "https://th.wikipedia.org/wiki/วัดปรมัยยิกาวาส"
+  - "https://de.wikipedia.org/wiki/Wat_Paramai_Yikawat"
+  - "https://mgronline.com/travel/detail/9580000023577"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+unmodelled: []
+notes: |
+  The Mon temple at the corner of Ko Kret where the arms of the river meet. Its white chedi, Phra Chedi Mutao, leans towards the water: the bank gave way about 1891, and an attempt to put it right in 1992 failed. It copies the Shwemawdaw at Bago. The old people of the island say that a crocodile under the river moved.
+  Mon settlers repaired the empty temple in 1774, under King Taksin, a hundred years before Rama V built it anew. The leaning chedi has since been braced.
+  The relics of 1884 lie in this chedi by the English article, in another in the Mon manner behind the ordination hall by the Thai pages.
+  In the ordination hall are wall paintings, on its doors coloured stucco. A hall beside it holds a reclining Buddha twelve metres long, with a marble Buddha in front given to Rama V by its sculptor.
+  The temple and the chedi were registered as monuments in 1935.

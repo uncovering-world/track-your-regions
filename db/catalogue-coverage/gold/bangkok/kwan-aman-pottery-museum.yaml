@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kwan-aman-pottery-museum
+statements:
+  name: Kwan Aman Pottery Museum
+  alias: [พิพิธภัณฑ์เครื่องปั้นดินเผากวานอาม่าน, พิพิธภัณฑ์บ้านกวานอาม่าน]
+  shape: point
+  placed_in: Thailand > Nonthaburi > Pak Kret
+  within: ko-kret
+  use: {value: museum}
+  picture: {rule: "the museum's house or a carved jar shown in it", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://so05.tci-thaijo.org/index.php/stouj/article/download/206858/143778"
+unmodelled: []
+notes: |
+  A small museum of the island's Mon pottery. Kwan Aman is the village by Mawlamyine in Burma from which the potters of Ko Kret are thought to have come; the name means the potters' village.
+  No page we may read describes the museum. Its founding, hours, price and place on the island are not stated here for that reason.
+  The temple by the ferry has a pottery museum of its own on the ground floor of a two-storey house, a different one.

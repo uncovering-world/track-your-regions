@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: phra-pathommachedi
+ids: {wikidata: Q1150964}
+statements:
+  name: Phra Pathommachedi
+  alias: [Phra Pathom Chedi, Wat Phra Pathommachedi Ratcha Wora Maha Wihan, Wat Yai, พระปฐมเจดีย์, วัดพระปฐมเจดีย์ราชวรมหาวิหาร]
+  shape: area
+  location: {lat: 13.81972, lon: 100.06028}
+  placed_in: Thailand > Nakhon Pathom > Nakhon Pathom
+  maker: {value: Prince Narisara Nuwattiwong, role: architect, source: "https://en.wikipedia.org/wiki/Phra_Pathommachedi", note: "of the northern vihara as it is now and of the ordination hall; no page read names the architect of the chedi"}
+  construction:
+    - {from: "05XX~", until: "07XX~", source: "https://en.wikipedia.org/wiki/Phra_Pathommachedi", note: "the first great stupa, of the Dvaravati kingdom, as historians now think; finds go back to the 4th century by the German article. King Mongkut held it to be of the time of Ashoka, and the article gives 193 BC as well. A tower in the Khmer manner was put on it later"}
+    - {from: "1853", until: "1870", source: "https://de.wikipedia.org/wiki/Phra_Pathom_Chedi", note: "the present chedi, in the manner of Sri Lanka, built over the old one by order of Rama IV and finished under Rama V, who later had it covered with tiles"}
+    - {from: "1861", until: "1861", source: "https://en.wikipedia.org/wiki/Phra_Pathommachedi", note: "the four viharas round it; 18 December 1861 for three of them"}
+    - {from: "1913", until: "1915", source: "https://en.wikipedia.org/wiki/Phra_Pathommachedi", note: "the northern vihara built anew for the standing Buddha Phra Ruang Rojanarit"}
+    - {from: "1932", until: "1932", source: "https://en.wikipedia.org/wiki/Phra_Pathommachedi", note: "the present ordination hall"}
+  use: {value: Buddhist temple and place of pilgrimage, source: "https://th.wikipedia.org/wiki/วัดพระปฐมเจดีย์ราชวรมหาวิหาร"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Nakhon_Pathom", note: "60 baht for visitors (August 2026); one walks round the chedi and cannot go into it. No page read gives hours, or keeps out visitors of other faiths. Bangkok's temples ask for covered shoulders and knees and for shoes to be taken off (https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide)"}
+  visible: something
+  address: "Phra Pathom Chedi, Mueang Nakhon Pathom, Nakhon Pathom"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Phra_Pathommachedi"
+  founded: {from: "05XX~", until: "07XX~", source: "https://en.wikipedia.org/wiki/Phra_Pathommachedi", note: "no record of the founding exists"}
+  stood: {from: "07XX~", source: "https://en.wikipedia.org/wiki/Phra_Pathommachedi", note: "the old stupa inside, of the 6th to the 8th century; what one sees was finished in 1870"}
+  picture: "Phra Pathom Chedi2.jpg"
+  outline: {osm: relation/19449669}
+kinds:
+  places-of-worship: {type: temple}
+  towers: {type: pagoda}
+sources:
+  - "https://en.wikipedia.org/wiki/Phra_Pathommachedi"
+  - "https://th.wikipedia.org/wiki/วัดพระปฐมเจดีย์ราชวรมหาวิหาร"
+  - "https://de.wikipedia.org/wiki/Phra_Pathom_Chedi"
+  - "https://en.wikivoyage.org/wiki/Nakhon_Pathom"
+  - "https://www.thairath.co.th/lifestyle/travel/2889775"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+unmodelled:
+  - fact: "The fair of Phra Pathommachedi is held every year from the 12th day of the waxing moon to the 5th of the waning moon of the twelfth lunar month, nine days and nights; in 2025 it was 2 to 10 November"
+    class: moving-season
+    missing: "a yearly event whose days follow the lunar calendar"
+  - fact: "The ashes of Rama VI lie in the wall behind the standing Buddha of the northern vihara, since 1926"
+    class: person-tie
+    missing: "the burial of a person at a place, with its date"
+notes: |
+  The tallest stupa of Thailand, a bell of glazed orange tiles 120.45 metres high and 235.5 round the foot, in the middle of the town of Nakhon Pathom. The German article has 127 metres. Beneath it, unseen, are the older stupa and its tower, of which a model stands on the south side.
+  The prince who became Rama IV came on the ruin in the jungle in 1831 as a monk. His brother the king would not restore it, and he did so himself once on the throne. The name he gave means the first chedi.
+  At the head of the northern stairs stands Phra Ruang Rojanarit, cast in 1913 round an old head, hands and feet and set up on 2 November 1915. In the ordination hall and on the south side are white stone Buddhas of the Dvaravati time, seated as on a chair. A reclining Buddha of 17 metres lies in the western vihara. The temple has a museum of its own, and a National Museum is in the grounds.
+  It is not World Heritage. The Fine Arts Department announced in 2009 that it would seek the listing; the neighbours feared for their market, and at a hearing in 2011 three of 200 were for it. No page read of 2025 or 2026 has it on Thailand's tentative list.
+  In November 1998 three giant sticks of incense fell and killed five people.

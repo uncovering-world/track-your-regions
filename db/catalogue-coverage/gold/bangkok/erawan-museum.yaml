@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: erawan-museum
+ids: {wikidata: Q660598}
+statements:
+  name: Erawan Museum
+  alias: [Erawan Elephant Museum, พิพิธภัณฑ์ช้างเอราวัณ]
+  shape: point
+  location: {lat: 13.62833, lon: 100.58889}
+  placed_in: Thailand > Samut Prakan > Samut Prakan
+  maker:
+    - {value: Lek Viriyaphan, role: creator, source: "https://en.wikipedia.org/wiki/Erawan_Museum", note: "also of the Ancient City and of the Sanctuary of Truth in Pattaya"}
+    - {value: Jakob Schwarzkopf, role: artist, source: "https://de.wikipedia.org/wiki/Erawan-Museum", note: "the painted glass roof and the picture of the universe in the elephant's belly"}
+  construction: {from: "1994-07-13", until: "2003", source: "https://de.wikipedia.org/wiki/Erawan-Museum", note: "from the first stone; the end by the English and Thai articles"}
+  use: {value: museum and shrine, from: "2003", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์ช้างเอราวัณ"}
+  access: {value: open, source: "https://www.erawanmuseum.com/rate/", note: "9:00-18:00 daily, tickets to 17:00. Foreigners 500 baht, children 250; Thais 250 and 125, with flowers and incense to offer (read in December 2026); the museum's own page of terms still has 400 and 200 for foreigners. No sleeveless tops and nothing shorter than the knee (https://www.erawanmuseum.com/terms-of-service)"}
+  visible: something
+  address: "99/9 Moo 1, Bang Mueang Mai, Mueang Samut Prakan, Samut Prakan"
+  website: "https://www.erawanmuseum.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Erawan_Museum"
+  founded: {from: "2003", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์ช้างเอราวัณ"}
+  stood: {from: "2003", source: "https://en.wikipedia.org/wiki/Erawan_Museum"}
+  picture: "Erawan museum-001.jpg"
+kinds:
+  specialty-museums: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Erawan_Museum"
+  - "https://th.wikipedia.org/wiki/พิพิธภัณฑ์ช้างเอราวัณ"
+  - "https://de.wikipedia.org/wiki/Erawan-Museum"
+  - "https://en.wikivoyage.org/wiki/Samut_Prakan"
+  - "https://www.erawanmuseum.com/rate/"
+  - "https://www.erawanmuseum.com/terms-of-service"
+  - "https://www.muangboranmuseum.com/en/about/"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/erawan-museum"
+unmodelled: []
+notes: |
+  A three-headed elephant of beaten copper on a round building, 43.6 metres high in all. The elephant alone is 29 metres high and 39 long; it weighs 250 tons by the English article, 150 by the German. It is Erawan, who has 33 heads in Thai literature; three were what could be built.
+  Inside, three levels follow the Buddhist order of the world: the underworld with the founder's porcelain, the world of men with stucco, tin-clad columns and coloured glass, and heaven in the elephant's belly, with old Buddha images. People come to pray as well as to look.
+  Lek Viriyaphan built it to keep his collection in the country. He died in 2000, before it opened.

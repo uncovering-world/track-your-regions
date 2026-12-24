@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: or-tor-kor-market
+ids: {wikidata: Q130417115}
+statements:
+  name: Or Tor Kor Market
+  alias: [Aw Taw Kaw Market, Marketing Organization for Farmers Market, ตลาด อ.ต.ก.]
+  shape: point
+  location: {lat: 13.7971, lon: 100.5475}
+  placed_in: Thailand > Bangkok
+  use: {value: fresh food market, from: "1977-05-25", source: "https://www.mof.or.th/contents?m_id=2&sub_id=9", note: "the day its keeper has the central market of Phahonyothin finished, in 2520 of the Buddhist era; both articles open the market in 1974"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/or-tor-kor-market", note: "daily about 6:00-18:00, some stalls by hours of their own (updated October 2026). No page read names a price for walking in"}
+  visible: something
+  address: "Kamphaeng Phet Road, by Kamphaeng Phet station, Chatuchak, Bangkok"
+  website: "https://www.mof.or.th/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Or_Tor_Kor_Market"
+  founded: {from: "1974", source: "https://en.wikipedia.org/wiki/Or_Tor_Kor_Market", note: "2517 of the Buddhist era; by its own history the organization, not yet the market, began late in that year"}
+  construction:
+    - {until: "1977-05-25", source: "https://www.mof.or.th/contents?m_id=2&sub_id=9", note: "the central market and four storehouses; the keeper's first office was done on 29 April of the same year"}
+    - {until: "1986-12-26", source: "https://www.mof.or.th/contents?m_id=2&sub_id=9", note: "the keeper's office of six floors, in 2529 of the Buddhist era"}
+  stood: {from: "1977-05-25", source: "https://www.mof.or.th/contents?m_id=2&sub_id=9", note: "the market on this ground, which was leased from the State Railway in 1975"}
+  picture: {value: "Garlic for sale.jpg", note: "one stall; no picture of the hall was found"}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Or_Tor_Kor_Market"
+  - "https://th.wikipedia.org/wiki/ตลาด_อ.ต.ก."
+  - "https://en.wikivoyage.org/wiki/Bangkok/Phahonyothin"
+  - "https://www.mof.or.th/contents?m_id=2&sub_id=9"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/or-tor-kor-market"
+unmodelled: []
+notes: |
+  A clean, covered market for the best of the country's farm produce, across the road from the weekend market: fruit above all, durian and mango, then vegetables, seafood and a hall of cooked food. It is dearer than other markets. CNN counted it among the ten best fresh markets of the world in 2017. The halls are cooled by fans.
+  The name is the Thai short form of its keeper, the Marketing Organization for Farmers, a state body.
+  On 28 July 2025 a man shot dead four guards and a trader near the first gate and then himself; two women were hurt.
