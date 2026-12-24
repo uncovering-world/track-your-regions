@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bouye
+statements:
+  name: Bouye
+  alias: [Jus de bouye, Bouy, Baobab juice]
+  shape: none
+  placed_in: {value: Senegal, source: "https://www.afrik.com/le-pain-de-singe-un-fruit-magique-des-savanes-d-afrique", note: "sold all day in streets, markets and supermarkets"}
+  picture: {value: "Baobab juice - color.jpg", note: "in April 2015"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://www.afrik.com/le-pain-de-singe-un-fruit-magique-des-savanes-d-afrique"
+  - "https://www.afrik.com/le-jus-de-bouye"
+  - "https://www.visitezlesenegal.com/quoi-faire/gastronomie/bouye/"
+  - "https://fr.wikipedia.org/wiki/Baobab_africain"
+  - "https://fr.wikivoyage.org/wiki/Sénégal"
+unmodelled:
+  - fact: "Bouye is a drink of all Senegal, which a traveller in Dakar expects to be offered"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in it it is not listed in Dakar"
+  - fact: "Bouye is sold all day in streets, markets and supermarkets"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places, none of which a page read names"
+notes: |
+  The juice of the baobab fruit, which is called pain de singe, monkey bread. The dry pulp is steeped in water and strained, and sugar and milk are stirred in: a smooth, thick drink. The French Wikivoyage finds it odd but good.
+  It is served at baptisms, weddings and communions. A royal one has pieces of pineapple, grated coconut and banana nectar in it. A healer and a seller in Dakar said in January 2022 that people also take it against diarrhoea.
+  Q3360594 is the fruit; no item of the drink was found.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lakh
+ids: {wikidata: Q135448417}
+statements:
+  name: Lakh
+  alias: [Laax, Sanglé]
+  shape: none
+  placed_in:
+    - {value: Senegal, source: "https://fr.wikipedia.org/wiki/Lakh_(gastronomie)"}
+    - {value: Mali, source: "https://fr.wikipedia.org/wiki/Lakh_(gastronomie)", note: "as sanglé"}
+    - {value: Mauritania, source: "https://fr.wikipedia.org/wiki/Lakh_(gastronomie)", note: "as sanglé"}
+  picture: {value: "Lakh - araw millet porridge 4. platter.jpg", note: "in November 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q135448417"
+  - "https://fr.wikipedia.org/wiki/Lakh_(gastronomie)"
+  - "https://www.au-senegal.com/le-lakh-le-petit-dejeuner-traditionnel-pour-l-aid,12884.html"
+  - "https://www.au-senegal.com/les-cereales-base-de-l-alimentation,9550.html"
+unmodelled:
+  - fact: "Lakh is eaten in all of Senegal, and a traveller in Dakar may be offered it at Korité"
+    class: belongs-elsewhere
+    missing: "a dish of whole countries that a city's travellers expect: placed in them it is not listed in Dakar"
+notes: |
+  A thick millet porridge with sweetened curdled milk, or with neuteri, a mixture of groundnut paste and baobab fruit. The millet is rolled into small grains, araw, or only cracked, sankhal; raisins, coconut, nutmeg or orange blossom may go on top.
+  It is the breakfast of Korité, the end of Ramadan, best served when people come back from the mosque, and is eaten at baptisms too. The grains used to be rolled by hand in a calabash; shops now sell them in bags.
+  Under the name of sanglé the porridge has been described since the 17th century.

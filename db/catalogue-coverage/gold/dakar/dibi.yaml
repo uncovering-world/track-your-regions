@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dibi
+ids: {wikidata: Q3026484}
+statements:
+  name: Dibi
+  shape: none
+  placed_in:
+    - {value: Mali, source: "https://en.wikipedia.org/wiki/Dibi_(food)", note: "often named as its home"}
+    - {value: Senegal, source: "https://fr.wikipedia.org/wiki/Dibi", note: "in Dakar above all"}
+    - {value: Guinea, source: "https://fr.wikipedia.org/wiki/Dibi", note: "meat grilled this way"}
+    - {value: Mauritania, source: "https://fr.wikipedia.org/wiki/Dibi", note: "meat grilled this way"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dibi_(food)"
+  picture: {value: "Dibiterie haoussa à Sandaga Dakar au Sénégal 02.jpg", note: "a Hausa grill at Sandaga, in July 2025"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dibi_(food)"
+  - "https://fr.wikipedia.org/wiki/Dibi"
+  - "https://www.visitezlesenegal.com/quoi-faire/gastronomie/dibi/"
+  - "https://fr.allafrica.com/stories/202606100301.html"
+unmodelled:
+  - fact: "Dibi is a dish of the Sahel that a traveller in Dakar expects to eat there, where the grills are a part of the life of the street and the night"
+    class: belongs-elsewhere
+    missing: "a dish of whole countries that a city's travellers expect: placed in them it is not listed in Dakar"
+  - fact: "Dibi is grilled in dibiteries all over Dakar"
+    class: one-of-many-places
+    missing: "a dish served in an open set of places, none of which has a file"
+notes: |
+  Mutton or lamb grilled over a wood fire and cut into pieces, with onions, mustard and hot chilli. It is made to order in a dibiterie, a small plain place with a grill where people like to sit with friends. Two anthropologists writing in June 2026 still found a great many of them in Dakar.
+  The word is Bambara by the French article and Soninke by the English one. Many of the grills in Dakar are run by foreigners, Hausa from Nigeria above all. Their own dish, dibi haoussa, is thin meat with a mixture of spices, and another thing.

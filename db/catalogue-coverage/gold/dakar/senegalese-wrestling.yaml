@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: senegalese-wrestling
+ids: {wikidata: Q644522}
+statements:
+  name: Senegalese wrestling
+  alias: [Laamb, Lutte sénégalaise, Lutte avec frappe, Njom]
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: Senegal, source: "https://en.wikipedia.org/wiki/Senegalese_wrestling"}
+    - {value: Gambia, source: "https://en.wikipedia.org/wiki/Senegalese_wrestling", note: "in parts of the country"}
+  held_at: {value: arene-nationale-de-lutte, source: "https://senego.com/lutte-zarko-prend-le-dessus-sur-bebe-diene-a-larene-nationale_2036881.html", note: "Zarko beat Bébé Diène there on Sunday 20 December 2026"}
+  season_rule: {value: "Mostly on Saturdays and Sundays, all year; the season of the big fights with blows was to open on 11 October in 2026", source: "https://fr.wikipedia.org/wiki/Lutte_sénégalaise", note: "the opening day is from https://www.seneweb.com/fr/news/Sport/arene-nationale-fini-les-longues-files-dattente-aux-guichets-lacces-au-stade-se-fera-desormais-par_n_505549.html"}
+  access: {value: open, source: "https://www.seneweb.com/fr/news/Sport/balla-gaye-2-ada-fass-voici-le-dispositif-prevu_n_999004791.html", note: "by ticket bought beforehand: for the fight of 29 November 2026 none was sold at the arena, and the gates were to open by noon. No page read gives a price"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Senegalese_wrestling"
+  picture: {value: "SenegaleseWrestling2.JPG", note: "at the Demba Diop stadium in Dakar in July 2007"}
+kinds:
+  regional-sports-and-games: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Senegalese_wrestling"
+  - "https://fr.wikipedia.org/wiki/Lutte_sénégalaise"
+  - "https://de.wikipedia.org/wiki/Senegalesisches_Wrestling"
+  - "https://senego.com/lutte-zarko-prend-le-dessus-sur-bebe-diene-a-larene-nationale_2036881.html"
+  - "https://lesoleil.sn/actualites/sports/lutte-zarko-domine-bebe-diene-et-peut-desormais-regarder-vers-eumeu-sene/"
+  - "https://lesoleil.sn/actualites/sports/lutte-senegalaise-des-mesures-fortes-pour-un-retour-securise-des-combats/"
+  - "https://www.afrik.com/balla-gaye-2-ada-fass-deux-anciens-rois-en-sept-mois-le-pari-d-ada-fass-pour-approcher-sa-thies"
+  - "https://www.seneweb.com/fr/news/Sport/arene-nationale-fini-les-longues-files-dattente-aux-guichets-lacces-au-stade-se-fera-desormais-par_n_505549.html"
+  - "https://www.seneweb.com/fr/news/Sport/balla-gaye-2-ada-fass-voici-le-dispositif-prevu_n_999004791.html"
+unmodelled:
+  - fact: "Wrestling is the national sport of Senegal, which a visitor to Dakar goes to see there"
+    class: belongs-elsewhere
+    missing: "a custom of whole countries that a city's travellers expect: placed in them it is not listed in Dakar"
+notes: |
+  Two men try to throw each other. Unlike the other wrestling of West Africa this one lets them hit with bare hands. A bout lasts twice ten minutes at most, with extra time if need be, and is over when a man's head, back or buttocks touch the ground, or both his hands and both his knees.
+  The rites are half of the show. The wrestlers come in with their marabouts, hung with amulets, and wash in water meant to keep bad luck off; they dance to the drums and sing the bàkk, a boast of their own deeds, while griots sing their praise.
+  It was the sport of Serer warriors and of villages after the rains. Now its champions are stars, paid tens of millions of CFA francs. The best is called king of the arenas: Sa Thiès, who beat Modou Lô on 5 April 2026 and is to meet Siteu on 3 January 2027. The first of January and the fourth of April draw the biggest crowds.
+  A day at the arena is long. Since March 2025 the main bout is to start at 18:30, so that all is over by nightfall, and no more than 20,000 tickets are printed. One promoter, Albourakh, said in September 2026 that he would sell only electronic tickets, read at the gate.
+  A big fight may be put off: that of Zarko and Bébé Diène, set for August 2024, was held in December 2026 after several delays.

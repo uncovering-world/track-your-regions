@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mafe
+ids: {wikidata: Q56320644}
+statements:
+  name: Mafé
+  alias: [Maafe, Maffé]
+  shape: none
+  placed_in:
+    - {value: Mali, source: "https://www.au-senegal.com/le-mafe,3446.html", note: "where it comes from, from the Mandinka and the Bambara, by this page"}
+    - {value: Senegal, source: "https://en.wikipedia.org/wiki/Peanut_stew", note: "where it comes from, by this page"}
+    - {value: Gambia, source: "https://en.wikipedia.org/wiki/Peanut_stew", note: "as domodah"}
+    - {value: Mauritania, source: "https://en.wikipedia.org/wiki/Peanut_stew", note: "over white rice"}
+    - {value: Guinea-Bissau, source: "https://en.wikipedia.org/wiki/Peanut_stew", note: "over white rice"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Peanut_stew"
+  picture: {value: "Mafé senegal.jpg", note: "in February 2022"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Peanut_stew"
+  - "https://fr.wikipedia.org/wiki/Sauce_arachide"
+  - "https://www.au-senegal.com/le-mafe,3446.html"
+  - "https://www.visitezlesenegal.com/quoi-faire/gastronomie/mafe/"
+  - "https://en.wikivoyage.org/wiki/Senegal"
+unmodelled:
+  - fact: "Mafé is a dish of Mali, Senegal and the countries round them, which a traveller in Dakar expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of whole countries that a city's travellers expect: placed in them it is not listed in Dakar"
+notes: |
+  Meat, or fish, in a thick sauce of groundnut paste with tomato and vegetables, over white rice. It can lie heavy.
+  Whose it is, is disputed. Au-senegal.com gives it to the Mandinka and Bambara peoples of Mali, and the tourist agency to Mali and Senegal alike. The English article has it come from Senegal, and Mali's tigadèguèna be another stew.
+  Domoda in Senegal is not this dish: there it is a stew thickened with flour.

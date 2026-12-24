@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yassa
+ids: {wikidata: Q742186}
+statements:
+  name: Yassa
+  alias: [Poulet yassa, Yassa au poulet, Yassa au poisson, Yassa guinar]
+  shape: none
+  placed_in:
+    - {value: Senegal > Casamance, source: "https://www.visitezlesenegal.com/quoi-faire/gastronomie/yassa/", note: "where it comes from"}
+    - {value: Senegal, source: "https://en.wikipedia.org/wiki/Yassa_(food)"}
+    - {value: Mali, source: "https://fr.wikipedia.org/wiki/Yassa_(plat)"}
+    - {value: Mauritania, source: "https://de.wikipedia.org/wiki/Yassa"}
+    - {value: Gambia, source: "https://de.wikipedia.org/wiki/Yassa"}
+    - {value: Guinea, source: "https://de.wikipedia.org/wiki/Yassa"}
+    - {value: "Côte d'Ivoire", source: "https://de.wikipedia.org/wiki/Yassa"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yassa_(food)"
+  picture: {value: "Le yassa au poisson 01.jpg", note: "with fish, in April 2025"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Yassa_(food)"
+  - "https://fr.wikipedia.org/wiki/Yassa_(plat)"
+  - "https://de.wikipedia.org/wiki/Yassa"
+  - "https://www.visitezlesenegal.com/quoi-faire/gastronomie/yassa/"
+  - "https://www.au-senegal.com/poulet-au-yassa,3445.html"
+  - "https://www.au-senegal.com/senegal-une-cuisine-plurielle,099.html"
+  - "https://fr.wikivoyage.org/wiki/Dakar"
+unmodelled:
+  - fact: "Yassa is a dish of the Casamance and of all Senegal, which a traveller in Dakar expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of a region and of whole countries that a city's travellers expect: placed in them it is not listed in Dakar"
+  - fact: "Yassa is served in Dakar's tangana, its cheap eating places"
+    class: one-of-many-places
+    missing: "a dish served in an open set of places, none of which has a file"
+notes: |
+  Chicken or fish steeped in lemon juice with a great many onions, grilled over charcoal or fried, then stewed in its own marinade and served with white rice. Beef, mutton and pork are made this way too.
+  It comes from the Casamance, in the south of the country, and the French article has it be a dish of the Diola there; the word means to fry in the creole of that region. The rice for it is Diola rice, where one can get it.
+  Au-senegal.com calls the chicken a luxury that families do not cook every day (page changed in March 2024).

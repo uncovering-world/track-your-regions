@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chawarma
+ids: {wikidata: Q3412448}
+statements:
+  name: Chawarma
+  alias: [Shawarma]
+  shape: none
+  placed_in:
+    - {value: Senegal > Dakar, source: "https://fr.allafrica.com/stories/202606100301.html", note: "as the city's own fast food"}
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Shawarma", note: "with tahini"}
+    - {value: Syria, source: "https://en.wikipedia.org/wiki/Shawarma", note: "with garlic sauce"}
+    - {value: Turkey, source: "https://ar.wikipedia.org/wiki/شاورما", note: "where the upright spit began, as döner"}
+    - {value: Lebanon, source: "https://en.wikipedia.org/wiki/Shawarma", note: "prepared there, in a picture of 1950"}
+    - {value: Palestine, source: "https://en.wikipedia.org/wiki/Shawarma", note: "with sumac, onions and tahini"}
+    - {value: Israel, source: "https://en.wikipedia.org/wiki/Shawarma", note: "mostly of turkey"}
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Shawarma"}
+    - {value: Georgia, source: "https://en.wikipedia.org/wiki/Shawarma"}
+    - {value: Nigeria, source: "https://en.wikipedia.org/wiki/Shawarma", note: "a street food of Lagos"}
+    - {value: Canada, source: "https://en.wikipedia.org/wiki/Shawarma", note: "in Ottawa above all"}
+    - {value: United Arab Emirates, source: "https://ar.wikipedia.org/wiki/شاورما", note: "on a level spit over coals"}
+  held_at:
+    - {value: plateau, source: "https://fr.allafrica.com/stories/202606100301.html", note: "where the first restaurants for it were"}
+    - {value: les-almadies, source: "https://fr.allafrica.com/stories/202606100301.html", note: "one of the newer quarters for it"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shawarma"
+  picture: {rule: "a chawarma from one of Dakar's fast-food places", note: "no picture of one was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://fr.allafrica.com/stories/202606100301.html"
+  - "https://www.au-senegal.com/senegal-une-cuisine-plurielle,099.html"
+  - "https://en.wikipedia.org/wiki/Shawarma"
+  - "https://ar.wikipedia.org/wiki/شاورما"
+  - "https://fr.wikipedia.org/wiki/Chawarma"
+  - "https://en.wikipedia.org/wiki/Lebanese_people_in_Senegal"
+unmodelled:
+  - fact: "Haïdar Farouk, a Lebanese of 30, brought a spit to Dakar in 1964 and opened the restaurant Adonis with it"
+    class: first-date
+    missing: "when a dish first came to a city; construction is a building's period, and a dish has no field for it"
+  - fact: "Chawarma is sold by fast-food places in every commune of Dakar and in its suburbs"
+    class: one-of-many-places
+    missing: "a dish sold at an open set of places, of which held_at names only the quarters with a file"
+notes: |
+  Meat from a turning spit in bread, with chips, tomato, onion and a sesame sauce: the Lebanese sandwich that Dakar has made its own fast food.
+  Two anthropologists, Jean-Pierre Hassoun and Chantal Crenn, told its story in June 2026. Lebanese had been in the city since the 19th century. Some ten restaurants of the Plateau soon copied Farouk's, L'Oriental and Pam Pam among them, for Lebanese guests and Senegalese officials. Hamburgers joined it on the menus in the early 1980s.
+  From the early 2000s Senegalese owners with no tie to the Lebanese opened fast-foods in every commune, and in Pikine, Guédiawaye and Keur Massar.
+  The dish itself comes from the Levant of Ottoman times; people in Dakar, the two write, have forgotten that and know only how long it has been in the city.

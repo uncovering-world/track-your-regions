@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pastels
+ids: {wikidata: Q135395863}
+statements:
+  name: Pastels and fataya
+  alias: [Pastels, Fataya, Fatayas]
+  shape: none
+  placed_in: {value: Senegal, source: "https://www.au-senegal.com/fatayas-ou-pastels-a-la-senegalaise,15831.html", note: "a street food of the whole country"}
+  picture: {value: "Fataya.jpg", note: "in April 2025"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q135395863"
+  - "https://www.au-senegal.com/fatayas-ou-pastels-a-la-senegalaise,15831.html"
+  - "https://www.au-senegal.com/senegal-une-cuisine-plurielle,099.html"
+  - "https://www.visitezlesenegal.com/quoi-faire/gastronomie/fataya/"
+  - "https://en.wikipedia.org/wiki/Fatayer"
+unmodelled:
+  - fact: "Pastels are a street food of all Senegal, which a traveller in Dakar expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in it it is not listed in Dakar"
+  - fact: "Pastels are sold in eating houses, markets and restaurants everywhere"
+    class: one-of-many-places
+    missing: "a food sold at an open set of places, none of which a page read names"
+notes: |
+  Small fried turnovers. A pastel is filled with fish, mostly sardinella or tuna, and nearly always comes with a sauce of tomato, onion and chilli; a fataya is filled with minced meat, mostly beef. Many people use the two words for either. They are cheap and often sold by threes or fours (au-senegal.com, July 2026).
+  The Lebanese snack bars sell meat turnovers as fatayers, the name of the filled pies of Lebanon and Syria.
+  No page that could be used says where pastels came to Senegal from.

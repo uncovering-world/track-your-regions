@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wax-and-bazin-cloth
+ids: {wikidata: Q15276542}
+statements:
+  name: Wax and bazin cloth
+  alias: [African wax print, Bazin riche]
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: Senegal, source: "https://fr.wikipedia.org/wiki/Wax_(tissu)", note: "wax is worn in Ghana, Nigeria and most of West Africa too; bazin is liked above all in Senegal and Mali"}
+    - {value: Mali, source: "https://fr.wikipedia.org/wiki/Wax_(tissu)"}
+  held_at:
+    - {value: marche-hlm, source: "https://www.au-senegal.com/les-marches-du-senegal,064.html", note: "the cloth market: wax, bazin, voile, embroidery and batik"}
+    - {value: marche-tilene, source: "https://fr.allafrica.com/stories/202605140417.html", note: "bazin, getzner, voile and lace, in May 2026"}
+  access: {value: open, source: "https://fr.allafrica.com/stories/202605140417.html", note: "bought by the metre: bazin at 2,500 to 3,000 CFA francs at Tilène, and the dearer getzner at 11,000 at the HLM market (https://fr.allafrica.com/stories/202605270584.html), both in May 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/African_wax_prints"
+  picture: {value: "Boutique de pagnes.jpg", note: "in May 2015"}
+kinds:
+  regional-crafts: {}
+sources:
+  - "https://en.wikipedia.org/wiki/African_wax_prints"
+  - "https://fr.wikipedia.org/wiki/Wax_(tissu)"
+  - "https://de.wikipedia.org/wiki/Afrikanische_Waxprints"
+  - "https://fr.wikipedia.org/wiki/Bazin_(tissu)"
+  - "https://www.au-senegal.com/les-marches-du-senegal,064.html"
+  - "https://fr.allafrica.com/stories/202605140417.html"
+  - "https://fr.allafrica.com/stories/202605270584.html"
+unmodelled:
+  - fact: "Wax and bazin are worn and sold all over West Africa, and a traveller in Dakar expects to buy them there"
+    class: belongs-elsewhere
+    missing: "a craft of many countries that a city's travellers expect: placed in them it is not listed in Dakar"
+  - fact: "Cloth is sold at markets and shops all over Dakar"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Two cloths, bought by the metre or the piece and taken to a tailor. Wax is cotton printed on both sides in strong colours; Dutch mills made it in the 1850s to copy the batik of Java by machine, and from the 1880s it sold in West Africa instead. A coupon of six yards makes three pagnes. In Senegal two firms, Sotiba and Simpafric, have made it.
+  Bazin is cotton damask, dyed by hand, starched until it is stiff and shines, and often embroidered.
+  Before Tabaski in May 2026 Tilène was full of buyers, many of whom found the cloth cheap and the tailors dear. At that time many women at the HLM market were leaving getzner, long the cloth of Tabaski, for glittering guipure.
+  Some young designers of Dakar look askance at wax and bazin riche, since both are imported, and work with denim and batiks of their own.

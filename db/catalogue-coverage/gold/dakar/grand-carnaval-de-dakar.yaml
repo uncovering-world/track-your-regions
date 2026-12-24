@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grand-carnaval-de-dakar
+statements:
+  name: Grand Carnaval de Dakar
+  alias: [Carnaval de Dakar, Dakar Carnival]
+  shape: none
+  placed_in: {value: Senegal > Dakar, source: "https://en.grandcarnavaldedakar.com/carnavaldedakarapropos"}
+  held_at: {value: medina, source: "https://lesoleil.sn/actualites/arts-et-culture/sixieme-edition-du-carnaval-de-dakar-la-riche-unite-culturelle-noire-au-chapitre/", note: "the way announced for the Grande Parade of 2025, from the Maison de la Culture Douta Seck"}
+  season: {value: "held:11/12-01~", source: "https://en.grandcarnavaldedakar.com/", note: "the last weekend of November; in 2024 it was set for 28 November to 1 December (https://www.au-senegal.com/carnaval-de-dakar-2024,17143.html)"}
+  occurrence: {from: "2025-11-26", until: "", source: "https://lesoleil.sn/actualites/arts-et-culture/sixieme-edition-du-carnaval-de-dakar-la-riche-unite-culturelle-noire-au-chapitre/", note: "the sixth edition; the page, written on Saturday the 29th before the parade of that day, tells of the days from the 26th to the 28th and gives no last day"}
+  access: {value: open, source: "https://en.grandcarnavaldedakar.com/carnavaldedakarapropos", note: "for everyone, free or cheap, by its organisers' words"}
+  website: "https://en.grandcarnavaldedakar.com/"
+  picture: {rule: "dancers or masks in its parade", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.grandcarnavaldedakar.com/"
+  - "https://en.grandcarnavaldedakar.com/carnavaldedakarapropos"
+  - "https://lesoleil.sn/actualites/arts-et-culture/sixieme-edition-du-carnaval-de-dakar-la-riche-unite-culturelle-noire-au-chapitre/"
+  - "https://lesoleil.sn/le-decodeur/chronique/dakar-avril-1966-et-maintenant-par-fatou-kasse-sarr/"
+  - "https://www.au-senegal.com/les-grands-festivals-au-senegal-en-2026-ce-qu-il-ne-fallait-pas-manquer-et-les-rendez-vous-a-venir,18117.html"
+  - "https://www.au-senegal.com/carnaval-de-dakar-2024,17143.html"
+  - "https://www.africanews.com/2021/11/29/celebrating-senegal-the-second-annual-dakar-carnival/"
+  - "https://www.africanews.com/2022/11/28/senegal-celebrates-cultural-richness-during-3rd-dakar-carnival/"
+unmodelled:
+  - fact: "The Grand Carnaval de Dakar was first held in 2019"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "Beside its parade the carnival uses halls and squares: the Maison de la Culture Douta Seck and the Centre culturel Blaise Senghor in 2025"
+    class: one-of-many-places
+    missing: "the other places of a festival, which held_at would have to name whole and which have no file"
+notes: |
+  The peoples of Senegal parade together, each in its own dress, with its dances and drums and with masks such as the Kumpo of the Diola and the Kankourang of the Mandinka. A king and a queen, the Buur and the Linguère, are elected; there are concerts, talks, crafts to buy, and a great thieboudienne on the Sunday.
+  It began in 2019, and the pandemic stopped it in 2020. In 2022 hundreds of dancers and musicians went through the streets over three days. The sixth edition, in 2025, had drummers from Guadeloupe beside those of Senegal, and tannebéer, public evenings of dance.
+  Ask for the date before counting on it. Its creator, Fatou Kassé-Sarr, writing in Le Soleil in April 2026, and the guide Au Sénégal gave the seventh edition for November 2026; no page read shows that it was held, and the carnival's own site, read in December 2026, says November 2027.

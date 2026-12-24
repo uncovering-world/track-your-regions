@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: soupou-kandja
+ids: {wikidata: Q25383130}
+statements:
+  name: Soupou kandja
+  alias: [Soupe kandia, Supukanj, Kandia soup]
+  shape: none
+  placed_in:
+    - {value: Senegal > Casamance, source: "https://www.au-senegal.com/supukanj-soupe-kandia,3447.html", note: "a dish of the Casamance, by this page"}
+    - {value: Senegal, source: "https://en.wikipedia.org/wiki/Soupe_kandia"}
+    - {value: Mali, source: "https://en.wikipedia.org/wiki/Soupe_kandia"}
+    - {value: Guinea, source: "https://en.wikipedia.org/wiki/Soupe_kandia"}
+    - {value: "Côte d'Ivoire", source: "https://en.wikipedia.org/wiki/Soupe_kandia"}
+    - {value: Gambia, source: "https://fr.wikipedia.org/wiki/Soupe_kandia"}
+    - {value: Guinea-Bissau, source: "https://fr.wikipedia.org/wiki/Soupe_kandia"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Soupe_kandia"
+  picture: {value: "Soupou Kandja.jpg", note: "in November 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Soupe_kandia"
+  - "https://fr.wikipedia.org/wiki/Soupe_kandia"
+  - "https://www.au-senegal.com/supukanj-soupe-kandia,3447.html"
+  - "https://www.visitezlesenegal.com/quoi-faire/gastronomie/"
+unmodelled:
+  - fact: "Soupou kandja is a dish of all Senegal and the countries round it, which a traveller in Dakar expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of whole countries that a city's travellers expect: placed in them it is not listed in Dakar"
+notes: |
+  A stew of okra and palm oil over rice, with meat, fresh, dried and smoked fish, prawns and crab. The okra makes it slippery: the Senegalese love it, and foreigners find it harder, au-senegal.com warns.

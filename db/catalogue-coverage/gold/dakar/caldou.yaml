@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: caldou
+ids: {wikidata: Q130601295}
+statements:
+  name: Caldou
+  alias: [Kaldou, Kaldu]
+  shape: none
+  placed_in:
+    - {value: Senegal > Casamance, source: "https://www.visitezlesenegal.com/quoi-faire/gastronomie/caldou/", note: "where it comes from"}
+    - {value: Senegal, source: "https://en.wikipedia.org/wiki/Caldou"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Caldou"
+  picture: {value: "Caldou, a Senegalese culinary specialty.jpg", note: "in June 2024"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Caldou"
+  - "https://www.visitezlesenegal.com/quoi-faire/gastronomie/caldou/"
+  - "https://www.au-senegal.com/la-cuisine-casamancaise-un-atout-incontournable-pour-le-tourisme-de-la-region,17327.html"
+unmodelled:
+  - fact: "Caldou is a dish of the Casamance that a traveller in Dakar expects to find there too"
+    class: belongs-elsewhere
+    missing: "a dish of a region that a city's travellers expect: placed in it it is not listed in Dakar"
+notes: |
+  Fresh fish simmered with vegetables in a light, sour broth, with white rice and a sauce of lime. The tourist agency has palm oil in it. It is lighter and less sharp than yassa.
+  No page read names a place in Dakar that serves it.

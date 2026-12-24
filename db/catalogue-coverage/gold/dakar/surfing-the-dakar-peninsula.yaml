@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: surfing-the-dakar-peninsula
+statements:
+  name: Surfing the Dakar peninsula
+  alias: [Surfing in Dakar]
+  shape: none
+  is_class: true
+  placed_in: {value: Senegal > Dakar, source: "https://www.au-senegal.com/surf-au-senegal-pourquoi-dakar-est-devenue-l-une-des-destinations-les-plus-prisees-d-afrique-de-l,18412.html"}
+  held_at:
+    - {value: ile-de-ngor, source: "https://www.au-senegal.com/surf-au-senegal-pourquoi-dakar-est-devenue-l-une-des-destinations-les-plus-prisees-d-afrique-de-l,18412.html", note: "Ngor Right, probably the best known wave of Senegal, reached by pirogue or by paddling out"}
+    - {value: les-almadies, source: "https://www.au-senegal.com/surf-au-senegal-pourquoi-dakar-est-devenue-l-une-des-destinations-les-plus-prisees-d-afrique-de-l,18412.html", note: "Secret Spot, where the surfers of the city meet"}
+    - {value: ouakam, source: "https://www.au-senegal.com/surf-au-senegal-pourquoi-dakar-est-devenue-l-une-des-destinations-les-plus-prisees-d-afrique-de-l,18412.html", note: "below the Mosque of the Divinity: strong waves, for the experienced"}
+    - {value: plage-des-mamelles, source: "https://www.au-senegal.com/surf-au-senegal-pourquoi-dakar-est-devenue-l-une-des-destinations-les-plus-prisees-d-afrique-de-l,18412.html"}
+    - {value: plage-de-yoff, source: "https://www.au-senegal.com/surf-au-senegal-pourquoi-dakar-est-devenue-l-une-des-destinations-les-plus-prisees-d-afrique-de-l,18412.html", note: "a sandy bottom, for beginners"}
+    - {value: plage-du-virage, source: "https://fr.wikivoyage.org/wiki/Dakar", note: "for all levels (entry of June 2026)"}
+  season_rule: {value: "All year; November to March is held to be the best time", source: "https://www.au-senegal.com/surf-au-senegal-pourquoi-dakar-est-devenue-l-une-des-destinations-les-plus-prisees-d-afrique-de-l,18412.html"}
+  access: {value: open, source: "https://www.au-senegal.com/ecole-surf-attitude,2362.html", note: "a lesson of two hours with the gear is 15,000 CFA francs at Surf Attitude (page of June 2026), a session 12,000 at Malika Surf Camp in Yoff (https://www.au-senegal.com/malika-surf-camp,2475.html, July 2026). A board is hired for 10,000 a day on the island of Ngor (https://www.au-senegal.com/ngor-island-surf-camp,1619.html, June 2026)"}
+  picture: {value: "SurfDakar, Senegal (2).jpg", note: "in February 2019"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.au-senegal.com/surf-au-senegal-pourquoi-dakar-est-devenue-l-une-des-destinations-les-plus-prisees-d-afrique-de-l,18412.html"
+  - "https://www.au-senegal.com/le-surf-au-senegal,1104.html"
+  - "https://www.au-senegal.com/ecole-surf-attitude,2362.html"
+  - "https://www.au-senegal.com/malika-surf-camp,2475.html"
+  - "https://www.au-senegal.com/ngor-island-surf-camp,1619.html"
+  - "https://www.au-senegal.com/senegal-surf-trip,1191.html"
+  - "https://fr.allafrica.com/stories/202604240629.html"
+  - "https://fr.wikivoyage.org/wiki/Dakar"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+unmodelled:
+  - fact: "More than ten breaks lie around the peninsula of Dakar and along the coast of Senegal"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  The peninsula stands out into the Atlantic and lies open to its swell, with waves for beginners and for the skilled a few kilometres apart. The film The Endless Summer showed the waves of Ngor in the 1960s and made them known.
+  Surf Attitude, a school at work since 2000, takes its pupils to Ngor, Les Almadies or Les Mamelles, as the sea allows. On the island of Ngor there are houses where one sleeps and eats among surfers in front of the wave; the pirogue over costs about 1,000 CFA francs there and back.
+  The French Wikivoyage thinks less of Yoff for surfing, warns of its currents, and gives it to the kite surfers from December to March.
+  The sea is foul in places. The Surfrider Foundation had it tested at six bathing and surf spots from October 2023 to March 2026: Ouakam was the cleanest, the Virage and Secret Spot were mostly sound, while Yoff and Ngor were often polluted with sewage and judged unfit for bathing.

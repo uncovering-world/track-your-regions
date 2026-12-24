@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gazelle
+ids: {wikidata: Q3099735}
+statements:
+  name: La Gazelle
+  alias: [Gazelle, Bière La Gazelle]
+  shape: none
+  placed_in:
+    - {value: Senegal > Dakar, source: "https://www.au-senegal.com/la-biere-la-gazelle-patrimoine-du-senegal,10399.html", note: "where it is brewed, in the industrial zone of Bel-Air"}
+    - {value: Senegal, source: "https://www.au-senegal.com/la-biere-la-gazelle-patrimoine-du-senegal,10399.html", note: "sold in the whole country"}
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Gazelle_(bière)"
+  picture: {value: "La Gazelle.jpg", note: "in April 2024"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Gazelle_(bière)"
+  - "https://www.au-senegal.com/la-biere-la-gazelle-patrimoine-du-senegal,10399.html"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+unmodelled:
+  - fact: "La Gazelle has been brewed in Dakar since 1928"
+    class: first-date
+    missing: "when a drink was first made; construction is a building's period, and a brand has no field for its beginning"
+  - fact: "La Gazelle is sold in shops and bars all over Senegal"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places, none of which a page read names"
+notes: |
+  The beer of Senegal: a light blond lager of 4.2 per cent, cheaper than the others, best known in the big bottle of 63 centilitres. Smaller ones, of 50 and 33, came in April 2013 and January 2014.
+  The brewery opened at Bel-Air in 1928 as a branch of a French company and later took the name SOBOA. It now belongs to the Castel group. In December 2014 au-senegal.com called it the only brewery in the country, and wrote that a Gazelle is found everywhere for those who look, also in small shops and unlicensed bars.
+  No page of 2025 or 2026 about it was found.

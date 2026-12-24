@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: accara
+ids: {wikidata: Q392935}
+statements:
+  name: Accara
+  alias: [Akara, Accras de niébé, Beignets de niébé]
+  shape: none
+  placed_in:
+    - {value: Nigeria, source: "https://en.wikipedia.org/wiki/Akara", note: "where it comes from, among the Yoruba"}
+    - {value: Benin, source: "https://en.wikipedia.org/wiki/Akara", note: "in the land of the Yoruba"}
+    - {value: Togo, source: "https://en.wikipedia.org/wiki/Akara", note: "in the land of the Yoruba"}
+    - {value: Senegal, source: "https://www.au-senegal.com/senegal-une-cuisine-plurielle,099.html", note: "sold everywhere as a snack"}
+    - {value: Mali, source: "https://www.afrik.com/decouverte-des-beignets-de-niebe"}
+    - {value: Ghana, source: "https://en.wikipedia.org/wiki/Akara", note: "as koose"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Akara"
+  picture: {rule: "bean fritters from a street seller in Dakar, with their sauce", note: "no picture of them from Senegal was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Akara"
+  - "https://www.au-senegal.com/accras-de-niebe,3449.html"
+  - "https://www.au-senegal.com/senegal-une-cuisine-plurielle,099.html"
+  - "https://www.afrik.com/decouverte-des-beignets-de-niebe"
+  - "https://www.africanews.com/2023/08/25/fati-niang-the-chef-who-is-decolonizing-senegalese-street-food/"
+unmodelled:
+  - fact: "Accara is a street food of all Senegal and of West Africa, which a traveller in Dakar expects to find there"
+    class: belongs-elsewhere
+    missing: "a dish of whole countries that a city's travellers expect: placed in them it is not listed in Dakar"
+  - fact: "Fritters of bean flour are among the snacks sold everywhere in Senegal, on the corner of a street or in front of a shop"
+    class: one-of-many-places
+    missing: "a food sold at an open set of places, none of which has a file"
+notes: |
+  Small fritters of niébé, the black-eyed pea: the beans are skinned, ground to a paste and fried in balls, and come with a hot sauce of onion, tomato and chilli. Africanews found in Dakar in August 2023 that niébé was still hard to come by on the streets, and met the cook Fati Niang, who sells them at Black Spoon, a tiny restaurant in a petrol station on the motorway by the city. In Senegal the word acra is also used for fritters of millet or wheat.
+  The dish and its name are Yoruba, from Nigeria, Benin and Togo; enslaved people took it to Brazil, where it is acarajé.

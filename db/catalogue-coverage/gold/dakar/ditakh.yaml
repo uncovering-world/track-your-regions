@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ditakh
+ids: {wikidata: Q135448483}
+statements:
+  name: Ditakh juice
+  alias: [Ditakh, Ditax, Jus de ditakh]
+  shape: none
+  placed_in: {value: Senegal, source: "https://www.au-senegal.com/fruits-et-boissons,9551.html"}
+  picture: {value: "Ditakh.JPG", note: "the fruit the juice is made of, in October 2012"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q135448483"
+  - "https://www.au-senegal.com/fruits-et-boissons,9551.html"
+  - "https://en.wikipedia.org/wiki/Detarium_senegalense"
+  - "https://fr.wikivoyage.org/wiki/Sénégal"
+unmodelled:
+  - fact: "Ditakh juice is a drink of all Senegal, which a traveller in Dakar may look for"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in it it is not listed in Dakar"
+notes: |
+  The juice of the ditakh, a round, dark green fruit with a sweet and sour pulp, from a tree that is native to Senegal and the countries round it. The word is said "ditar".
+  It is one of the less common juices: women selling in the street and restaurants have it, but it is harder to find than bissap or tamarind. Some of the trees bear poisonous fruit, and there is no way yet to tell those trees from the others.

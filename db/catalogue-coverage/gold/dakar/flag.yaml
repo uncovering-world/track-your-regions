@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: flag
+ids: {wikidata: Q3073208}
+statements:
+  name: Flag
+  alias: [Flag Spéciale, Flag beer]
+  shape: none
+  placed_in:
+    - {value: Senegal > Dakar, source: "https://www.au-senegal.com/la-biere-la-gazelle-patrimoine-du-senegal,10399.html", note: "brewed by SOBOA, the only brewery of the country in December 2014, at Bel-Air"}
+    - {value: Senegal, source: "https://www.au-senegal.com/societe-des-brasseries-de-l-ouest-africain-soboa,3638.html", note: "made and sold by the brewery SOBOA"}
+    - {value: Morocco, source: "https://fr.wikipedia.org/wiki/Flag_(bière)", note: "where the name was thought up"}
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Flag_(bière)"
+  picture: {value: "Bouteille de bière FLAG (Sénégal).jpeg", note: "in May 2013"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Flag_(bière)"
+  - "https://www.au-senegal.com/societe-des-brasseries-de-l-ouest-africain-soboa,3638.html"
+  - "https://www.au-senegal.com/la-biere-la-gazelle-patrimoine-du-senegal,10399.html"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+  - "https://fr.wikivoyage.org/wiki/Sénégal"
+unmodelled:
+  - fact: "The name Flag was thought up in Morocco on 4 October 1960, and the recipe of the Flag Spéciale is of 1973"
+    class: first-date
+    missing: "when a drink was first made; construction is a building's period, and a brand has no field for its beginning"
+notes: |
+  A beer of the French Castel group, sold in most of West Africa. In Senegal it is the other local beer beside Gazelle, stronger and dearer than it (the English Wikivoyage), and more amber (the French one). Its name was first used for a pilsner.
+  No page of 2025 or 2026 about it was found.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tabaski
+statements:
+  name: Tabaski
+  alias: [Aïd el-Kébir, Eid al-Adha]
+  shape: none
+  placed_in: {value: Senegal, source: "https://www.au-senegal.com/les-fetes-et-jours-feries,056.html", note: "a holiday of the whole country, and of Muslims everywhere"}
+  held_at:
+    - {value: grande-mosquee-de-dakar, source: "https://senego.com/tabaski-2026-le-president-bassirou-diomaye-faye-prie-a-la-grande-mosquee-de-dakar_1966178.html", note: "the prayer of the morning of 28 May 2026, with the president and a large crowd"}
+    - {value: mosquee-de-goree, source: "https://fr.wikipedia.org/wiki/Île_de_Gorée", note: "by custom the priest of Gorée prays there on the day"}
+  season_rule: {value: "The tenth day of the twelfth month of the Islamic calendar, some eleven days earlier each year; the day hangs on the sighting of the moon", source: "https://en.wikipedia.org/wiki/Eid_al-Adha"}
+  occurrence: {from: "2026-05-28", until: "2026-05-28", source: "https://senego.com/tabaski-2026-le-president-bassirou-diomaye-faye-prie-a-la-grande-mosquee-de-dakar_1966178.html", note: "a Thursday; some of the faithful had kept it on Wednesday 27 May (https://senego.com/tabaski-au-senegal-une-partie-des-fideles-celebre-laid-el-kebir-ce-mercredi_1965819.html)"}
+  access: {value: open, source: judgement, note: "a feast of the mosque and the home; the streets are for anyone"}
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Aïd_al-Adha"
+  picture: {value: "Des moutons pour la Tabaski sur la plage de Ngor à Dakar.jpg", note: "on 17 May 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Aïd_al-Adha"
+  - "https://en.wikipedia.org/wiki/Eid_al-Adha"
+  - "https://www.au-senegal.com/les-fetes-et-jours-feries,056.html"
+  - "https://www.au-senegal.com/tabaski-nous-y-sommes,13112.html"
+  - "https://senego.com/tabaski-2026-le-president-bassirou-diomaye-faye-prie-a-la-grande-mosquee-de-dakar_1966178.html"
+  - "https://fr.wikipedia.org/wiki/Île_de_Gorée"
+  - "https://fr.allafrica.com/stories/202605270588.html"
+  - "https://fr.allafrica.com/stories/202605090048.html"
+  - "https://senego.com/tabaski-au-senegal-une-partie-des-fideles-celebre-laid-el-kebir-ce-mercredi_1965819.html"
+unmodelled:
+  - fact: "Tabaski moves through the solar year by the moon: it was kept on 28 May in 2026"
+    class: moving-season
+    missing: "the season of a feast of the lunar calendar, which wanders through all the months; season holds days of the solar year, and only season_rule can say it"
+  - fact: "Tabaski is a feast of all Senegal, which a visitor to Dakar meets there"
+    class: belongs-elsewhere
+    missing: "a feast of a whole country that a city's travellers expect: placed in the country it is not listed in Dakar"
+  - fact: "On the morning of Tabaski thousands pray at the great mosques of the country and in squares laid out for it"
+    class: one-of-many-places
+    missing: "a feast kept in many places, of which held_at names only those with a file"
+notes: |
+  The feast of the sacrifice: Abraham, told by God to kill his son, was given a sheep to kill in his place. An imam, writing in Le Soleil in May 2026, gives the order of the day: a bath, clean clothes, new and white if one can, the walk to the prayer and the sermon after it. Only then is the animal
+  slaughtered, a ram by preference, at least a year old and sound; it is laid on its left side towards Mecca and its throat is cut quickly, out of sight of the other animals.
+  The guide Au Sénégal told of the day in 2024. By eleven every Muslim family is at work on its sheep. The first meat is grilled and eaten with an onion sauce, and pieces go to the neighbours, Catholic ones too. In the late afternoon people call on their families and friends to ask for pardon, and children go from
+  house to house for their presents, the ndeweneul.
+  As it comes near tailors sew day and night. The head of the livestock service put the need of the country at some 900,000 sheep in May 2026; many are bought from Mauritania and Mali. Many people leave Dakar for the far corners of the country. The day after is a holiday too, where it falls on a working day.

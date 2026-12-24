@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: car-rapide-ride
+statements:
+  name: A ride in a car rapide
+  alias: [Cars rapides]
+  shape: none
+  is_class: true
+  placed_in: {value: Senegal, source: "https://fr.wikipedia.org/wiki/Transports_au_Sénégal", note: "in Dakar above all"}
+  access: {value: open, source: "https://senego.com/services/prix-billets-transport", note: "100 to 400 CFA francs by the distance, paid to the apprentice (a page of 2026 with no day). The price of fuel rose on 15 August 2026, and fares could follow (https://senego.com/apres-la-hausse-du-carburant-le-transport-urbain-expose-et-des-repercussions-economiques-attendues-via-la-logistique_1994051.html)"}
+  picture: {value: "Blessed Journey.jpg", note: "in April 2015"}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Transport_in_Senegal"
+  - "https://fr.wikipedia.org/wiki/Transports_au_Sénégal"
+  - "https://afrique.le360.ma/societe/dakar-en-jaune-bleu-rouge-sans-age-le-car-rapide-transporte-les-voyageurs-sur-la-route-de-lhistoire_77DURKK3PZHEZHMYE5OV7BLN3E/"
+  - "https://senego.com/apres-la-hausse-du-carburant-le-transport-urbain-expose-et-des-repercussions-economiques-attendues-via-la-logistique_1994051.html"
+  - "https://senego.com/services/prix-billets-transport"
+  - "https://fr.allafrica.com/stories/202607160526.html"
+  - "https://www.seneplus.com/article/le-car-rapide-un-seigneur-des-routes-qui-resiste-au-temps"
+  - "https://www.seneplus.com/article/dakar-et-ses-cars-rapides-une-longue-histoire"
+  - "https://www.au-senegal.com/mobilite-urbaine-des-cars-rapides-au-brt,17063.html"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+  - "https://fr.wikivoyage.org/wiki/Sénégal"
+unmodelled:
+  - fact: "The first cars rapides ran in Dakar in 1947 by some accounts, in the middle of the 1950s by others; the English article has their use begin in 1976, when the Saviem vans came"
+    class: first-date
+    missing: "when a means of transport first came to a place"
+  - fact: "Cars rapides run in other cities of Senegal too, Saint-Louis among them"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in it, it is not listed in Dakar"
+  - fact: "Cars rapides are flagged down in streets all over Dakar"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  An old Renault van made into a minibus for some fifteen people, painted blue, yellow and white by sign painters, with eyes on the front, flowers and animals, and pious words: "Alhamdoulilahi", "Talibé Cheikh", "Beug Bamba". The paint tells the faith of the owner or the driver. One of them stands in the Musée de l'Homme in Paris.
+  One waves it down and calls out where one is going. The apprentice, a boy who hangs out at the back, shouts whether it goes there and takes the fare; to get off, one bangs on the side or the roof. A driver said in September 2026 that those who have 50, 25 or 10 francs, or nothing, may ride free.
+  It still runs: in September 2026 Le360 Afrique could not picture Dakar without it. The state has long meant to retire it, and announced a plan in 2016. The head of the city's transport council said in July 2026 that the newer minibuses of the operators' association AFTU had replaced it step by step, and that a new
+  renewal of the fleet was being thought over. The rapid bus line opened in May 2024 and the TER train run beside it.

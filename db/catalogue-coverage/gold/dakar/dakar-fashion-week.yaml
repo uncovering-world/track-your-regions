@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dakar-fashion-week
+statements:
+  name: Dakar Fashion Week
+  shape: none
+  placed_in: {value: Senegal > Dakar, source: "https://www.au-senegal.com/dakar-fashion-week-2026-25-ans-de-creation-pour-faire-rayonner-la-mode-africaine,18626.html", note: "the closing show of 2026 was at the airport, in Diass"}
+  held_at: {value: musee-theodore-monod, source: "https://www.au-senegal.com/dakar-fashion-week-2026-25-ans-de-creation-pour-faire-rayonner-la-mode-africaine,18626.html", note: "the exhibition of its 25 years, to be opened on 3 December 2026"}
+  season: {value: "held:12/12~", source: "https://www.africanews.com/2026/12/07/dakar-fashion-week-brings-the-runway-to-the-airport-to-mark-25th-edition/", note: "so in 2026 and in 2021"}
+  occurrence: {from: "2026-12-01", until: "2026-12-05", source: "https://www.africanews.com/2026/12/07/dakar-fashion-week-brings-the-runway-to-the-airport-to-mark-25th-edition/", note: "the 25th edition, five days that closed on a Saturday; the programme had a brunch on the 6th too"}
+  access: {value: open, source: "https://www.au-senegal.com/dakar-fashion-week-2026-25-ans-de-creation-pour-faire-rayonner-la-mode-africaine,18626.html", note: "by ticket to the shows: 35,000 CFA francs for the new designers and 50,000 for the closing one, as announced for December 2026"}
+  website: {value: "https://www.dakarfashionweek.com", source: "https://www.au-senegal.com/dakar-fashion-week-2026-25-ans-de-creation-pour-faire-rayonner-la-mode-africaine,18626.html", note: "as the guide gives it; not read"}
+  picture: {rule: "models in one of its shows", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.au-senegal.com/dakar-fashion-week-2026-25-ans-de-creation-pour-faire-rayonner-la-mode-africaine,18626.html"
+  - "https://www.au-senegal.com/dakar-fashion-week-2026-25-ans-de-mode-africaine-celebres-a-l-aibd,18609.html"
+  - "https://www.africanews.com/2026/12/07/dakar-fashion-week-brings-the-runway-to-the-airport-to-mark-25th-edition/"
+unmodelled:
+  - fact: "Dakar Fashion Week was first held in 2002"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The shows and talks of 2026 were set for a cinema, a hotel, a museum and the airport"
+    class: one-of-many-places
+    missing: "the other places of a festival, which held_at would have to name whole and which have no file"
+notes: |
+  Shows by designers of Senegal, other African countries and the diaspora. Adama Ndiaye, known as Adama Paris, founded it in 2002 and still runs it.
+  It is known for unusual stages. In 2025 the models walked on fishing boats off the island of Ngor; in 2026 they came down the steps of an aeroplane at Blaise Diagne airport, 47 km from Dakar. The programme of 2026 also had a film on its 25 years at the Pathé cinema, a show of new designers at the Pullman hotel, talks and
+  a last day with a brunch and a swap of clothes.
