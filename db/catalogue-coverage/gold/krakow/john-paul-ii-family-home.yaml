@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: john-paul-ii-family-home
+ids: {wikidata: Q5885537}
+statements:
+  name: John Paul II Family Home, Wadowice
+  alias: [Muzeum Dom Rodzinny Ojca Świętego Jana Pawła II w Wadowicach, Dom Rodzinny Jana Pawła II, "Holy Father John Paul II Family Home, Wadowice"]
+  shape: point
+  location: {lat: 49.88327, lon: 19.49378}
+  placed_in: Poland > Lesser Poland Voivodeship > Wadowice
+  founded: {from: "1984-05-18", source: "https://domjp2.pl/historia-muzeum", note: "on the Pope's 64th birthday, by the parish priest Edward Zacher"}
+  stood: {from: "18XX", source: "https://domjp2.pl/historia-muzeum", note: "in the second half of the century"}
+  construction: {from: "2010", until: "2014", source: "https://pl.wikipedia.org/wiki/Dom_Rodzinny_Ojca_Świętego_Jana_Pawła_II_w_Wadowicach", note: "the whole house rebuilt as a museum on four floors, opened on 9 April 2014; the works ran from 6 September 2010 to 27 March 2013"}
+  maker:
+    - {value: Barbara Kłaput, role: architect, source: "https://domjp2.pl/historia-muzeum", note: "of the studio Kłaput Project: the museum of 2014"}
+    - {value: Jarosław Kłaput, role: architect, source: "https://domjp2.pl/historia-muzeum", note: "of the studio Kłaput Project: the museum of 2014"}
+    - {value: Marek Rostworowski, role: designer, source: "https://domjp2.pl/historia-muzeum", note: "the first exhibition, of 1984"}
+  use:
+    - {value: museum, from: "1984-05-18", until: "2010", source: "https://domjp2.pl/historia-muzeum", note: "kept by nuns of the Holy Family of Nazareth"}
+    - {value: museum, from: "2014-04-09", source: "https://domjp2.pl/historia-muzeum"}
+    - {value: residence, until: "1980", source: "https://domjp2.pl/historia-muzeum", note: "a house of rented flats, with a shop and a bookbinder on the ground floor"}
+  access: {value: open, source: "https://domjp2.pl/informacje-praktyczne", note: "Monday and Wednesday to Sunday 9:00-16:00, last entry 14:45, Tuesday 12:00-16:00; 34 złoty (PLN), 27 reduced (pupils, students, retired people, pensioners, those over 65, disabled people), 85 a family with up to 3 children to 16, under 7 free, with an audio guide 44 and 37, with a guide 49 and 42; Tuesdays free, booked online only, two weeks before (December 2026). 9:00-12:00 on 21 December 2026, 9:00-13:00 on the 23rd. To 18:00 from April to October, to 19:00 on Fridays, Saturdays and Sundays from May to September"}
+  season_rule: {value: "Closed from 24 to 26 December, on 1 and 6 January, Easter Sunday, 1 November and the last Tuesday of the month", source: "https://domjp2.pl/informacje-praktyczne", note: "9:00-12:00 on 31 December"}
+  visible: something
+  address: "ul. Kościelna 7, Wadowice"
+  website: "https://domjp2.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Holy_Father_John_Paul_II_Family_Home,_Wadowice"
+  picture: "2015-12 Wadowice (6).jpg"
+kinds:
+  famous-peoples-places: {type: birthplace}
+  historic-houses: {}
+sources:
+  - "https://domjp2.pl/informacje-praktyczne"
+  - "https://domjp2.pl/aktualnosc/organizacja-muzeum-w-okresie-swiatecznym"
+  - "https://domjp2.pl/cennik-biletow"
+  - "https://domjp2.pl/historia-muzeum"
+  - "https://domjp2.pl/rodzina-wojtylow"
+  - "https://en.wikipedia.org/wiki/Holy_Father_John_Paul_II_Family_Home,_Wadowice"
+  - "https://pl.wikipedia.org/wiki/Dom_Rodzinny_Ojca_Świętego_Jana_Pawła_II_w_Wadowicach"
+unmodelled:
+  - fact: "Karol Wojtyła, later Pope John Paul II, was born in this house on 18 May 1920 and lived in it until 1938"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  Two rooms and a kitchen on the first floor of a house beside the church, Kościelna 7, that the Wojtyłas rented from 1919 from Chiel Bałamuth (Chaim in the Polish article), a merchant and
+  head of the Jewish community of Wadowice. The pope's mother Emilia died in 1929. In 1938 he moved to Kraków with his father to study.
+  The flat is shown as people remembered it, with the family's tiled kitchen stove and some of its things. Round it an exhibition of 1,200 square metres
+  on four floors follows his life, with films and sound; about an hour and a half. Pictures may be taken without
+  flash, filming is forbidden, and backpacks go to the cloakroom.
+  Reporters and pilgrims rang at the door from the day of his election in 1978, while other tenants still lived here. The heir of the Bałamuths put the house up for sale; Ryszard
+  Krauze's foundation bought it in March 2006 and gave it to the archdiocese. About 250,000 people come in a year. Tickets are sold at Kościelna 2.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wanda-mound
+ids: {wikidata: Q421819}
+statements:
+  name: Wanda Mound
+  alias: [Kopiec Wandy, Wanda's Mound]
+  shape: point
+  location: {lat: 50.07028, lon: 20.06806}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: nowa-huta, source: "https://en.wikipedia.org/wiki/Wanda's_Mound"}
+  stood: {from: "06XX?", source: "https://pl.wikipedia.org/wiki/Kopiec_Wandy", note: "probably of the 7th or 8th century by the Polish article; the digs of 1913 and the 1960s, which the English article tells of, proved neither its age nor its purpose"}
+  construction:
+    - {from: "06XX?", until: "07XX?", source: "https://pl.wikipedia.org/wiki/Kopiec_Wandy", note: "the mound; the German article has the 7th century, In Your Pocket the 6th to 10th"}
+    - {until: "1890", source: "https://pl.wikipedia.org/wiki/Kopiec_Wandy", note: "the marble monument with an eagle on the top, paid for by Kornel Kozerski"}
+  maker: {value: Jan Matejko, role: designer, source: "https://pl.wikipedia.org/wiki/Kopiec_Wandy", note: "the monument on the top"}
+  use: {value: fortress, from: "1860", until: "", source: "https://pl.wikipedia.org/wiki/Kopiec_Wandy", note: "a rampart round it, then a fort of brick and stone of 1888-1890, part of Fortress Kraków; no page says when the army left it, and it was pulled down in 1968-1970"}
+  access: {value: open, source: judgement, note: "a grassy mound beside the street Ujastek Mogilski, no gate on any page read; a councillor called its state tragic on a page of 23 April 2026, and the city has money to plan its repair"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wanda's_Mound"
+  picture: "KopiecWandy-WidokZPółnocy-POL, Kraków.jpg"
+kinds:
+  viewpoints: {}
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Wanda's_Mound"
+  - "https://pl.wikipedia.org/wiki/Kopiec_Wandy"
+  - "https://de.wikipedia.org/wiki/Wanda-Hügel"
+  - "https://www.inyourpocket.com/poland/krakow/venues/wandas-mound"
+  - "https://radiokrakow.pl/aktualnosci/krakow/swiatelko-w-tunelu-dla-kopca-wandy-pieniadze-na-ratunek-coraz-blizej/"
+unmodelled: []
+notes: |
+  A mound of earth raised by hand, 14 m high and 45 to 50 m across, nobody knows by whom. Legend makes it the grave of Wanda, daughter of Krakus who founded
+  Kraków: she drowned herself in the Vistula rather than marry a German, and was found near here. The name of the village of Mogiła, "the grave", is linked to it. Jan
+  Długosz tied it to her in the 15th century. A path leads to the top; the eagle's plinth bears a sword crossed with a distaff and her
+  name. The fence of the steelworks is beside it, and the mound of Krakus can be seen to the south-west. The sun sets behind that mound, seen from here, in early February by the German article and at the summer solstice by In Your Pocket.
+  Austria's army ringed it with a fort. A search of the ground by radar in December 2016 found something unexplained inside.

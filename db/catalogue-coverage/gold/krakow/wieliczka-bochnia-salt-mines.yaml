@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wieliczka-bochnia-salt-mines
+ids: {wikidata: Q15240748, whc: "32"}
+statements:
+  name: Wieliczka and Bochnia Royal Salt Mines
+  alias: [Królewskie Kopalnie Soli w Wieliczce i Bochni]
+  shape: none
+  placed_in:
+    - {value: Poland > Lesser Poland Voivodeship > Wieliczka, source: "https://de.wikipedia.org/wiki/Königliche_Salzbergwerke_Wieliczka_und_Bochnia", note: "the mine and the Saltworks Castle"}
+    - {value: Poland > Lesser Poland Voivodeship > Bochnia, source: "https://de.wikipedia.org/wiki/Königliche_Salzbergwerke_Wieliczka_und_Bochnia", note: "the older mine"}
+  access: {value: open, source: judgement, note: "met at its parts: both mines are open, the castle is closed for works; the hours are in their files"}
+  visible: something
+  wikipedia_url: "https://de.wikipedia.org/wiki/Königliche_Salzbergwerke_Wieliczka_und_Bochnia"
+  picture: "Αλατωρυχεία Βιελίτσκα 4950.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1978", source: "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Poland", note: "the mine at Wieliczka alone, one of Poland's first two; Bochnia and the castle joined in 2013"}
+    criterion: [iv]
+    area_ha: {value: 1104.947, source: "https://de.wikipedia.org/wiki/Königliche_Salzbergwerke_Wieliczka_und_Bochnia", note: "the infobox"}
+    buffer_ha: {value: 580.6, source: "https://de.wikipedia.org/wiki/Königliche_Salzbergwerke_Wieliczka_und_Bochnia", note: "the infobox"}
+    danger: {from: "1989", until: "1998", source: "https://en.wikipedia.org/wiki/Wieliczka_Salt_Mine"}
+sources:
+  - "https://de.wikipedia.org/wiki/Königliche_Salzbergwerke_Wieliczka_und_Bochnia"
+  - "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Poland"
+  - "https://en.wikipedia.org/wiki/Wieliczka_Salt_Mine"
+  - "https://pl.wikipedia.org/wiki/Zamek_Żupny"
+unmodelled: []
+notes: |
+  The two mines of rock salt that were run together as the Kraków Saltworks, a company of the crown, until 1772, and the castle from which they were
+  managed. Its shape is none: a site of three listed parts met at each. The parts name it with the role component: the Wieliczka Salt Mine (32bis-001),
+  the Bochnia Salt Mine (32ter-002) and the Saltworks Castle in Wieliczka (32ter-003).
+  It was in danger from 1989 because damp air was eating away the salt sculptures: from the artificial ventilation by the English article, from the
+  breath of the visitors by the German one.

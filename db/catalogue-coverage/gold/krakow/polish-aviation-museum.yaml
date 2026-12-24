@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: polish-aviation-museum
+ids: {wikidata: Q377904}
+statements:
+  name: Polish Aviation Museum
+  alias: [Muzeum Lotnictwa Polskiego w Krakowie, Muzeum Lotnictwa Polskiego]
+  shape: area
+  location: {lat: 50.07767, lon: 19.99242}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  founded: {from: "1964", source: "https://en.wikipedia.org/wiki/Polish_Aviation_Museum", note: "the exhibition opened on 23 August; it is called a museum since 1 January 1967, and the infobox of the Polish article has 1963, when it was decided on"}
+  stood: {from: "1929?", source: "https://muzeumlotnictwa.pl/zwiedzanie/historia-muzeum/", note: "the regiment's hangars; the page does not say whether the old hangar in use now is of 1929 or 1925. The main building is of 2010"}
+  construction:
+    - {until: "1925", source: "https://muzeumlotnictwa.pl/zwiedzanie/historia-muzeum/", note: "a concrete hangar of two naves"}
+    - {until: "1929", source: "https://muzeumlotnictwa.pl/zwiedzanie/historia-muzeum/", note: "the hangars of steel and concrete of the 2nd Air Regiment; the Germans blew up the hangars in January 1945 and two were rebuilt"}
+    - {until: "1992", source: "https://muzeumlotnictwa.pl/zwiedzanie/historia-muzeum/", note: "the Small Hangar"}
+    - {until: "2005", source: "https://muzeumlotnictwa.pl/zwiedzanie/historia-muzeum/", note: "two arched hangars"}
+    - {from: "2008", until: "2010", source: "https://muzeumlotnictwa.pl/zwiedzanie/historia-muzeum/", note: "the main building, opened on 10 September 2010, by the articles on the 18th"}
+    - {from: "2023", until: "2024-10-24", source: "https://muzeumlotnictwa.pl/zwiedzanie/historia-muzeum/", note: "Hangar 5, where one of the regiment's hangars stood"}
+  maker:
+    - {value: Justus Pysall, role: architect, source: "https://pl.wikipedia.org/wiki/Muzeum_Lotnictwa_Polskiego_w_Krakowie", note: "the main building"}
+    - {value: Peter Ruge, role: architect, source: "https://pl.wikipedia.org/wiki/Muzeum_Lotnictwa_Polskiego_w_Krakowie", note: "the main building"}
+    - {value: Bartłomiej Kisielewski, role: architect, source: "https://pl.wikipedia.org/wiki/Muzeum_Lotnictwa_Polskiego_w_Krakowie", note: "the main building"}
+  use:
+    - {value: museum, from: "1964-08-23", source: "https://muzeumlotnictwa.pl/zwiedzanie/historia-muzeum/"}
+    - {value: military airfield, from: "1912", until: "1963-03-23", source: "https://muzeumlotnictwa.pl/zwiedzanie/historia-muzeum/", note: "of Austria-Hungary, taken by Polish soldiers on 31 October 1918, German from 6 September 1939 to January 1945; 1912 by the articles"}
+    - {value: airport, from: "1923-07-18", until: "1963-10-15", source: "https://muzeumlotnictwa.pl/zwiedzanie/historia-muzeum/", note: "of Kraków; not during the German occupation"}
+  access: {value: open, source: "https://muzeumlotnictwa.pl/en/visit/", note: "Tuesday to Sunday 9:00-16:00 from November to February, last entry 45 minutes before; 35 złoty (PLN), 21 for children, young people, students, teachers, retired people, pensioners and disabled people, 18 with a Large Family Card, 92 a family, under 7 free, 13 with a senior card at weekends, free for all on Tuesdays (December 2026). To 17:00 in March, April, May and October, to 18:00 from June to September"}
+  season_rule: {value: "Closed on Mondays, from 24 to 26 December, on 1 and 6 January, at Easter, on 3 May, Corpus Christi, 15 August, 1 and 11 November", source: "https://muzeumlotnictwa.pl/en/visit/", note: "9:00-14:00 on 31 December"}
+  visible: something
+  address: "al. Jana Pawła II 39, Kraków"
+  website: "https://muzeumlotnictwa.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Polish_Aviation_Museum"
+  picture: "20180919-DJI 0726.jpg"
+  outline: {osm: way/307773166}
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://muzeumlotnictwa.pl/en/visit/"
+  - "https://muzeumlotnictwa.pl/zwiedzanie/historia-muzeum/"
+  - "https://en.wikipedia.org/wiki/Polish_Aviation_Museum"
+  - "https://pl.wikipedia.org/wiki/Muzeum_Lotnictwa_Polskiego_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Polnisches_Luftfahrtmuseum"
+unmodelled: []
+notes: |
+  More than 280 aircraft by the museum's front page, over 250 by its history: aeroplanes, gliders and helicopters and more than 140 engines, in the hangars and on the grass of the old airfield of Rakowice-Czyżyny, one of the oldest in
+  the world; al. Jana Pawła II 39, entered from ul. Markowskiego. The main building looks like a propeller from the air. The only PZL P.11 left anywhere is here: Wacław Król shot
+  down German aircraft in it in September 1939.
+  22 machines by the English article, 25 by the Polish one, come from the German aviation collection of Berlin, moved out of the bombing and found at Kuźnica Czarnkowska in 1945; the
+  German Museum of Technology in Berlin regards them as its own.
+  Shows opened of late: Wings and People of the 20th century in the main hangar (16 March 2021) and civil aviation (23 August 2025). The airfield is in the register of monuments since 2006 (A-1106).

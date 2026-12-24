@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maczuga-herkulesa
+ids: {wikidata: Q6725877}
+statements:
+  name: Hercules' Club
+  alias: [Maczuga Herkulesa, Cudgel of Hercules, Maczuga Kraka, Sokola Skała]
+  shape: point
+  location: {lat: 50.24291, lon: 19.78295}
+  placed_in: Poland > Lesser Poland Voivodeship > Sułoszowa
+  within: {value: ojcow-national-park, source: "https://en.wikipedia.org/wiki/Maczuga_Herkulesa"}
+  access: {value: open, source: "https://opn.gov.pl/komunikat-turystyczny", note: "below Pieskowa Skała Castle, free; the park's paths and its car park at Pieskowa Skała are open (December 2026). Climbing it is forbidden"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Maczuga_Herkulesa"
+  picture: "Maczuga Herkulesa a1.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://opn.gov.pl/komunikat-turystyczny"
+  - "https://opn.gov.pl/legendy"
+  - "https://en.wikipedia.org/wiki/Maczuga_Herkulesa"
+  - "https://pl.wikipedia.org/wiki/Maczuga_Herkulesa"
+unmodelled: []
+notes: |
+  A pillar of hard white limestone, about 25 m tall (30 in the English article), thicker at the top than at the foot, standing on a ledge of rock 8 to 12 m high in the Prądnik
+  valley. Water and weather wore away the softer stone round it. It is the best known rock of the park and one of the best known in Poland.
+  Legend has the devil set it here upside down for the sorcerer Twardowski, as one of three tasks. Older names are Krak's Club and Falcon Rock.
+  Ludwik Ziemblic made the first ascent that is confirmed, with Franciszek Żurek, in 1913.

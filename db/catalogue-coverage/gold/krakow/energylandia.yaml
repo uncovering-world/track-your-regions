@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: energylandia
+ids: {wikidata: Q23805582}
+statements:
+  name: Energylandia
+  shape: area
+  location: {lat: 50.0, lon: 19.409}
+  placed_in: Poland > Lesser Poland Voivodeship > Zator
+  founded: {from: "2014-07-14", source: "https://pl.wikipedia.org/wiki/Energylandia"}
+  stood: {from: "2014-07-14", source: "https://pl.wikipedia.org/wiki/Energylandia"}
+  construction:
+    - {until: "2016", source: "https://pl.wikipedia.org/wiki/Energylandia", note: "the water park"}
+    - {until: "2018-06", source: "https://pl.wikipedia.org/wiki/Energylandia", note: "Tropical Fun, a new part of the water park with ten slides"}
+    - {until: "2018-07-14", source: "https://pl.wikipedia.org/wiki/Energylandia", note: "the coaster Hyperion"}
+    - {until: "2019-08-22", source: "https://en.wikipedia.org/wiki/Energylandia", note: "the coaster Zadra, in the Dragon Zone opened on 20 July"}
+    - {until: "2021-07-14", source: "https://en.wikipedia.org/wiki/Energylandia", note: "the zone Aqualantis"}
+    - {until: "2022-06-28", source: "https://pl.wikipedia.org/wiki/Energylandia", note: "the big wheel, 53 m tall"}
+    - {until: "2024-04-27", source: "https://en.wikipedia.org/wiki/Energylandia", note: "the zone Sweet Valley"}
+  maker:
+    - {value: Intamin, role: builder, source: "https://en.wikipedia.org/wiki/Energylandia", note: "the coaster Hyperion"}
+    - {value: Rocky Mountain Construction, role: builder, source: "https://pl.wikipedia.org/wiki/Energylandia", note: "the coaster Zadra"}
+    - {value: Alan Schilke, role: designer, source: "https://pl.wikipedia.org/wiki/Energylandia", note: "the coaster Zadra"}
+  use: {value: amusement park, from: "2014-07-14", source: "https://en.wikipedia.org/wiki/Energylandia"}
+  access: {value: open, source: "https://energylandia.pl/cennik/bilety-indywidualne/bilety-elektroniczne/", note: "in winter 11:30-18:30 on the days of its calendar; 149 złoty (PLN), 129 reduced (under 140 cm, from 65, pregnant, disabled), 84 and 74 from 15:00, to the age of 3 for 1 (December 2026). In the season of 2027 from 10:00 to 18:00, later in summer; 209 and 169, from 26 June to 31 August 229 and 189. Each ride has its limits of height"}
+  season:
+    - {value: "open:04-03/10-31", source: "https://energylandia.pl/cennik/bilety-indywidualne/bilety-elektroniczne/", note: "of 2027"}
+    - {value: "open:11-28/01-31", source: "https://energylandia.pl/cennik/bilety-indywidualne/bilety-elektroniczne/", note: "Winter Kingdom, of 2026-2027"}
+  season_rule: {value: "Open from 3 April to 31 October 2027 and, as Winter Kingdom, from 28 November 2026 to 31 January 2027, on the days of its calendar", source: "https://energylandia.pl/cennik/bilety-indywidualne/bilety-elektroniczne/"}
+  visible: something
+  address: "al. 3 Maja 2, Zator"
+  website: "https://energylandia.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Energylandia"
+  picture: "Energylandia - Entrance (2018).jpg"
+  outline: {osm: relation/17608943}
+kinds:
+  theme-parks: {}
+sources:
+  - "https://energylandia.pl/cennik/bilety-indywidualne/bilety-elektroniczne/"
+  - "https://energylandia.pl/kalendarz/"
+  - "https://energylandia.pl/atrakcje/winter-kingdom/"
+  - "https://energylandia.pl/faq/"
+  - "https://energylandia.pl/o-nas/"
+  - "https://en.wikipedia.org/wiki/Energylandia"
+  - "https://pl.wikipedia.org/wiki/Energylandia"
+  - "https://de.wikipedia.org/wiki/Energylandia"
+unmodelled: []
+notes: |
+  Poland's largest amusement park, some 50 km from Kraków, with nineteen roller coasters, more than any other park in the world by the English article, and a water park in
+  summer. The two that riders travel for are Hyperion, 77 m tall, and Zadra, 62.8 m, of wood and steel. There are rides for children from the age of 2.
+  In winter only some of the zones and rides run, with lights and a Christmas market. Parking costs 30 złoty a day.
+  A new zone, Volana, with the coaster Rokan is being built; the park gives no day for its opening, the Polish article plans it for 2027. Dogs are not let in.

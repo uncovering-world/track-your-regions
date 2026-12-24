@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: matejko-manor
+ids: {wikidata: [Q5318318, Q30161604]}
+statements:
+  name: Jan Matejko Manor House in Krzesławice
+  alias: [Dworek Jana Matejki w Krzesławicach, Jan Matejko Manor House]
+  shape: point
+  location: {lat: 50.08184, lon: 20.05529}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: nowa-huta, source: "https://pl.wikipedia.org/wiki/Nowa_Huta_(Kraków)", note: "the older and larger Nowa Huta, which took in the village of Krzesławice in 1951"}
+  stood: {from: "1826", source: "https://pl.wikipedia.org/wiki/Dworek_Jana_Matejki_w_Krzesławicach"}
+  construction:
+    - {until: "1826", source: "https://pl.wikipedia.org/wiki/Dworek_Jana_Matejki_w_Krzesławicach", note: "for the Kirchmayer family; Hugo Kołłątaj's older house stood beside it until 1918"}
+    - {from: "1876", until: "", source: "https://pl.wikipedia.org/wiki/Dworek_Jana_Matejki_w_Krzesławicach", note: "the porch and the studio, after Matejko bought the house"}
+  maker: {value: Jan Matejko, role: designer, source: "https://pl.wikipedia.org/wiki/Dworek_Jana_Matejki_w_Krzesławicach", note: "the porch and the studio"}
+  use:
+    - {value: museum, from: "1966-01-17", source: "https://pl.wikipedia.org/wiki/Dworek_Jana_Matejki_w_Krzesławicach", note: "of Jan Matejko and Hugo Kołłątaj, kept by the Society of Friends of Fine Arts"}
+    - {value: residence, from: "1826", until: "1960", source: "https://pl.wikipedia.org/wiki/Dworek_Jana_Matejki_w_Krzesławicach", note: "the country house of the Kirchmayers, then of Matejko, then of the Cybulskis, whose daughter Maria Burzyńska gave it to the Society in 1960"}
+  founded: {from: "1966", source: "https://pl.wikipedia.org/wiki/Dworek_Jana_Matejki_w_Krzesławicach", note: "the museum; the English article has 1965"}
+  visible: something
+  address: "ul. Wańkowicza 25, Kraków"
+  website: {value: "http://palac-sztuki.krakow.pl/muzea/dworek-jana-matejki/", source: "https://www.inyourpocket.com/krakow/jan-matejko-manor-house_55733v", note: "not opened: its site refuses programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jan_Matejko_Manor_House"
+  picture: "Krzesławice Dworek Jana Matejki1.JPG"
+kinds:
+  famous-peoples-places: {type: residence}
+  historic-houses: {}
+sources:
+  - "https://pl.wikipedia.org/wiki/Dworek_Jana_Matejki_w_Krzesławicach"
+  - "https://en.wikipedia.org/wiki/Jan_Matejko_Manor_House"
+  - "https://pl.wikipedia.org/wiki/Nowa_Huta_(Kraków)"
+  - "https://www.inyourpocket.com/krakow/jan-matejko-manor-house_55733v"
+unmodelled:
+  - fact: "The painter Jan Matejko owned the manor in Krzesławice from 1876 to his death, and rested, received guests and painted there"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A one-storey manor with a shingle roof in a park of 4 hectares, Wańkowicza 25, that the history painter Jan Matejko bought with what his "Stephen Báthory at Pskov" brought him.
+  He drew and painted here, among others the cycle on the history of civilisation in Poland, and part of "Kościuszko at Racławice", for which
+  peasants of the village sat. Little is left of his time: the porch, the front door, a bench, a bell, by the Polish article his wife's piano and his chest for
+  drawings too. The rest of the furniture came mostly from the Pusłowski palace, lent by the Jagiellonian University's museum. One room is given to
+  Hugo Kołłątaj, an author of the constitution of 3 May, who held the estate from 1788.
+  Whether it is open in December 2026 is not known. An undated page of In Your Pocket opens it on Friday and Sunday 11:00-19:00 and on Saturday
+  11:00-17:00, on Monday by arrangement, and warns that the hours are erratic.

@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kalwaria-zebrzydowska
+ids: {wikidata: Q1280433, whc: "905"}
+statements:
+  name: Kalwaria Zebrzydowska
+  alias: ["Kalwaria Zebrzydowska: the Mannerist Architectural and Park Landscape Complex and Pilgrimage Park", Kalwaria Zebrzydowska Park, Sanktuarium pasyjno-maryjne w Kalwarii Zebrzydowskiej]
+  shape: area
+  location: {lat: 49.86032, lon: 19.67072}
+  placed_in: Poland > Lesser Poland Voivodeship > Kalwaria Zebrzydowska
+  founded: {from: "1602-12-01", source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "the deed of Mikołaj Zebrzydowski, voivode of Kraków, to the Bernardine friars"}
+  stood: {from: "1601", source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "the chapel of the Crucifixion, the first of all, consecrated on 4 October"}
+  construction:
+    - {from: "1600", until: "1601", source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "the chapel of the Crucifixion"}
+    - {from: "1604", until: "1609", source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "the church, now the basilica, and the monastery"}
+    - {from: "1605", until: "1617", source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "the first chapels of the paths, among them Pilate's town hall and the Tomb of Christ"}
+    - {from: "1623", until: "1641", source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "more chapels, under Jan Zebrzydowski"}
+    - {from: "1658", until: "1667", source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "the chapel of the miraculous picture"}
+    - {from: "1680", until: "1702", source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "the long nave of the church"}
+    - {from: "1702", until: "1720", source: "https://pl.wikipedia.org/wiki/Sanktuarium_pasyjno-maryjne_w_Kalwarii_Zebrzydowskiej", note: "the front and its two towers"}
+    - {from: "1754", until: "", source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "the church of the Third Fall, paid for by Franciszek Rusocki"}
+    - {until: "1836", source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "the brick chapel of the Angel, called Betsaida, in the place of a wooden one"}
+    - {from: "1886", until: "1887", source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "the chapel called Żydowin, in the place of one of the 17th century"}
+    - {until: "1902", source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "the chapel of the Weeping Women, new from the ground, in the place of one of 1782"}
+    - {from: "1903", until: "1910", source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "the Bridge of the Angels"}
+    - {from: "1911", until: "1915", source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "the wall paintings of the church"}
+    - {until: "1926", source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "the chapel of St Veronica, in the place of one of 1632-1641"}
+    - {from: "1927", until: "1932", source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "the great stairs on the Paradise Square"}
+    - {until: "1936", source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "the new chapel of the Anointing"}
+    - {from: "1984", until: "1993", source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "the seminary, in the place of the Czartoryski palace"}
+  maker:
+    - {value: Giovanni Maria Bernardoni, role: architect, source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "a Jesuit: the church and the monastery; Jan Maria Bernardoni in Polish"}
+    - {value: Paul Baudarth, role: architect, source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "a goldsmith of Antwerp: the church and nearly all the chapels"}
+    - {value: Feliks Żebrowski, role: designer, source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "a mathematician and surveyor: where the chapels stand"}
+    - {value: Włodzimierz Tetmajer, role: artist, source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "the paintings of 1911-1915"}
+    - {value: Karol Polityński, role: artist, source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "finished the paintings of 1911-1915"}
+    - {value: Kamil Żarnowski, role: designer, source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "a friar: the chapel of the Weeping Women; the same page has the Bridge of the Angels by the friar Kamil Żebrowski, perhaps the same man"}
+    - {value: Aleksander Böhm, role: architect, source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "the seminary"}
+  use:
+    - {value: pilgrimage site, from: "1608", source: "https://pl.wikipedia.org/wiki/Sanktuarium_pasyjno-maryjne_w_Kalwarii_Zebrzydowskiej", note: "the first Passion services at the crosses"}
+    - {value: monastery, from: "1604", source: "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/", note: "of the Bernardines, the Franciscans' branch in Poland"}
+  dedicated_to: [Q345]
+  access: {value: open, source: "https://kalwaria.eu/informacje-dla-pielgrzymow/", note: "the basilica 6:00-17:30 from October to Palm Sunday, free; mass on weekdays from 6:00, on Sundays also at 11:00 and later (December 2026). To 21:00 from Palm Sunday to the end of September. The paths over the hills have no gate. Audio guides at Bernardyńska 38 in seven languages and Polish sign language, asked for beforehand; guides for groups of 15 and more, booked a day before in Polish, 4 days in English, German or Italian. Drones are banned but with the monastery's leave"}
+  visible: something
+  address: "ul. Bernardyńska 46, Kalwaria Zebrzydowska"
+  website: "https://kalwaria.eu/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kalwaria_Zebrzydowska_Park"
+  picture: "20200429 Bazylika Matki Bożej Anielskiej w Kalwarii Zebrzydowskiej 0934 9914.jpg"
+  outline: {osm: relation/20131477}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1999", source: "https://kalwaria.eu/kalwaria-w-unesco/", note: "on 1 December"}
+    criterion: [ii, iv]
+    area_ha: {value: 380, source: "https://en.wikipedia.org/wiki/Kalwaria_Zebrzydowska_Park", note: "the infobox"}
+    buffer_ha: {value: 2600, source: "https://en.wikipedia.org/wiki/Kalwaria_Zebrzydowska_Park", note: "the infobox"}
+  places-of-worship: {type: holy site}
+sources:
+  - "https://kalwaria.eu/informacje-dla-pielgrzymow/"
+  - "https://kalwaria.eu/historia-sanktuarium/kalendarium-wazniejszych-wydarzen/"
+  - "https://kalwaria.eu/historia-sanktuarium/powstanie-i-rozwoj-misteriow-kalwaryjskich/"
+  - "https://kalwaria.eu/kalwaria-w-unesco/"
+  - "https://kalwaria.eu/faq/"
+  - "https://en.wikipedia.org/wiki/Kalwaria_Zebrzydowska_Park"
+  - "https://pl.wikipedia.org/wiki/Sanktuarium_pasyjno-maryjne_w_Kalwarii_Zebrzydowskiej"
+  - "https://de.wikipedia.org/wiki/Kalwaria-Zebrzydowska-Park"
+unmodelled: []
+notes: |
+  Jerusalem laid out on Polish hills: a basilica and monastery on the slope of Mount Żar, and 42 churches and chapels scattered over woods and fields along some 7 km of paths.
+  One set of stations follows Christ to the Cross (28), the other his Mother (24). Mikołaj Zebrzydowski had
+  the first chapel built after plaster models brought from Jerusalem in 1599. The town grew after it and took its name.
+  The Passion plays of Holy Week draw great crowds: from the supper at Simon's house on Wednesday to the Way of the Cross on Good Friday,
+  with friars and lay people in the parts. Services at the crosses began in 1608; the plays have their present shape from Augustyn Chadam, after 1947.
+  The other great feast is that of the Dormition and the Assumption in August. In some years as many as 1.5 million pilgrims come.
+  The picture of Our Lady of Kalwaria was given in 1641 and crowned on 15 August 1887. Karol Wojtyła came here from his boyhood; as pope he made
+  the church a basilica on 7 June 1979. A museum, "Faith and art", opened in the buildings before the church on 2 December 2024: Tuesday, Wednesday
+  and Friday 8:00-15:00, Thursday 10:00-18:00, Saturday and Sunday 9:00-16:00. The Polish article counts 5 km of paths. The place is a Historic Monument of Poland since 17 November 2000. No page read says how visitors should dress.

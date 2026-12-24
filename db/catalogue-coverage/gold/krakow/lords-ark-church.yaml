@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lords-ark-church
+ids: {wikidata: Q1742796}
+statements:
+  name: Lord's Ark Church
+  alias: [Arka Pana, Lord's Ark, The Ark of the Lord Church, "Church of Our Lady Queen of Poland", Kościół Matki Bożej Królowej Polski]
+  shape: point
+  location: {lat: 50.085, lon: 20.02911}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: nowa-huta, source: "https://en.wikipedia.org/wiki/Church_of_Our_Lady_Queen_of_Poland,_Kraków", note: "the older and larger Nowa Huta; the district is Bieńczyce now"}
+  stood: {from: "1977", source: "https://arkapana.pl/index.php/kosciol/dla-pielgrzymow/folder-en.html", note: "consecrated on 15 May"}
+  construction:
+    - {from: "1967", until: "1977", source: "https://arkapana.pl/index.php/kosciol/dla-pielgrzymow/folder-en.html", note: "the first ground was broken on 14 October 1967; the foundation stone was laid on 18 May 1969. Rudolf Kolbitsch's Way of the Cross is of 1976, Bronisław Chromy's Christ of 1977"}
+    - {until: "1973-12", source: "https://arkapana.pl/index.php/kosciol/dla-pielgrzymow/folder-en.html", note: "the lower Chapel of Reconciliation, the first part opened to the faithful"}
+    - {from: "1980", until: "1983", source: "https://arkapana.pl/index.php/kosciol/dla-pielgrzymow/folder-en.html", note: "the painted Way of the Cross"}
+    - {until: "1981", source: "https://arkapana.pl/index.php/kosciol/dla-pielgrzymow/folder-en.html", note: "Bogusław Langman's bronze plate to the church and its builders"}
+    - {until: "2009-10-16", source: "https://arkapana.pl/index.php/kosciol/dla-pielgrzymow/folder-en.html", note: "the monument to John Paul II on the steps"}
+    - {until: "2016-10-13", source: "https://arkapana.pl/index.php/kosciol/dla-pielgrzymow/folder-en.html", note: "the stained glass, blessed that day, designed in the 1970s"}
+  maker:
+    - {value: Wojciech Pietrzyk, role: architect, source: "https://arkapana.pl/index.php/kosciol/dla-pielgrzymow/folder-en.html"}
+    - {value: Jan Grabacki, role: designer, source: "https://arkapana.pl/index.php/kosciol/historia-kosciola.html", note: "the structure"}
+    - {value: Bronisław Chromy, role: artist, source: "https://arkapana.pl/index.php/kosciol/dla-pielgrzymow/folder-en.html", note: "the figure of Christ, From Life to Life, 1977, and the tabernacle"}
+    - {value: Antoni Rząsa, role: artist, source: "https://arkapana.pl/index.php/kosciol/dla-pielgrzymow/folder-en.html", note: "the Polish Pietàs and other wooden figures in the lower chapel"}
+    - {value: Mariusz Lipiński, role: artist, source: "https://arkapana.pl/index.php/kosciol/dla-pielgrzymow/folder-en.html", note: "the Way of the Cross, 1980-1983"}
+    - {value: Rudolf Kolbitsch, role: artist, source: "https://arkapana.pl/index.php/kosciol/dla-pielgrzymow/folder-en.html", note: "of Linz: the Way of the Cross in metal, 1976"}
+    - {value: Bogusław Langman, role: artist, source: "https://arkapana.pl/index.php/kosciol/dla-pielgrzymow/folder-en.html", note: "the bronze plate to the builders, 1981"}
+    - {value: Carlo Balljana, role: artist, source: "https://arkapana.pl/index.php/kosciol/dla-pielgrzymow/folder-en.html", note: "the monument to John Paul II, The Wind of Hope"}
+    - {value: Jerzy Skąpski, role: designer, source: "https://arkapana.pl/index.php/kosciol/dla-pielgrzymow/folder-en.html", note: "the stained glass, made by Maciej Szwagierczyk"}
+  use: {value: church, from: "1977-05-15", source: "https://arkapana.pl/index.php/kosciol/dla-pielgrzymow/folder-en.html"}
+  dedicated_to: [Q345]
+  access: {value: open, source: "https://arkapana.pl/index.php/kosciol/dla-pielgrzymow.html", note: "open to visitors on working days from 8:30 to 18:00 (December 2026); parts may be shut for cleaning, mostly on Fridays from 8:30 to 12:30. Mass on Sundays at 6:30, 8:00, 9:30, 11:00, 12:30, 16:00, 17:30 and 19:00, on weekdays from 6:00 to 8:00, at 11:00 and 18:00"}
+  visible: something
+  address: "ul. Obrońców Krzyża 1, Kraków"
+  website: "https://arkapana.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Church_of_Our_Lady_Queen_of_Poland,_Kraków"
+  picture: "Krakau - Arka Pana7.jpg"
+kinds:
+  places-of-worship: {type: church}
+  architecture: {}
+sources:
+  - "https://arkapana.pl/index.php/kosciol/dla-pielgrzymow.html"
+  - "https://arkapana.pl/index.php/kosciol/dla-pielgrzymow/folder-en.html"
+  - "https://arkapana.pl/index.php/kosciol/historia-kosciola.html"
+  - "https://arkapana.pl/index.php/parafia/msze-swiete-i-nabozenstwa.html"
+  - "https://en.wikipedia.org/wiki/Church_of_Our_Lady_Queen_of_Poland,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Kościół_Matki_Bożej_Królowej_Polski_w_Krakowie_(Arka_Pana)"
+  - "https://de.wikipedia.org/wiki/Kirche_der_Mutter_Gottes,_der_Königin_von_Polen_(Krakau)"
+unmodelled: []
+notes: |
+  The church that the people of Nowa Huta built with their own hands in a town that was planned without one. It is shaped like Noah's ark run aground: slanting walls of
+  concrete 30 m tall set with river pebbles, a roof like a boat covered with larch shingles, and a steel cross for a mast, 68 m tall by the
+  parish and 70 m by the articles. Le Corbusier's chapel at Ronchamp was a model by the articles.
+  A permit for another place, in the estate Teatralne, was taken back in 1959. When workmen came for the cross there on 27 April 1960, people fought the
+  police for it. The new place was granted in 1965. Archbishop Karol Wojtyła, later John Paul II, broke the ground and consecrated the church.
+  In the 1980s protests set out from its masses; Bogdan Włosik, shot in 1982, has a monument here since 1992.
+  About 6,000 people find room. The parish shows a stone from the Moon in the tabernacle, brought by Apollo 11 and given by Paul VI; the Polish article tells of
+  a test that found pyrite. No page read says how visitors should dress. The parish's own history once names the architect Władysław.
