@@ -9,6 +9,8 @@ import {
   Box,
   IconButton,
   Tooltip,
+  alpha,
+  type Theme,
 } from '@mui/material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
@@ -165,10 +167,12 @@ interface RegionRowProps {
 }
 
 /** A counted region's row is tinted as its fill is on the map, one visited somewhere in lighter. */
-function regionRowBackground(how: RegionVisitHow | null, isHovered: boolean): string {
-  if (how === 'counted') return 'rgba(76, 175, 80, 0.14)';
-  if (how === 'somewhere') return 'rgba(76, 175, 80, 0.05)';
-  return isHovered ? 'action.hover' : 'transparent';
+function regionRowBackground(how: RegionVisitHow | null, isHovered: boolean) {
+  return ({ palette }: Theme) => {
+    if (how === 'counted') return alpha(palette.success.main, 0.16);
+    if (how === 'somewhere') return alpha(palette.success.main, 0.06);
+    return isHovered ? palette.action.hover : 'transparent';
+  };
 }
 
 /**
@@ -197,12 +201,8 @@ function RegionRow({
         sx={{
           height: `${ROW_HEIGHT}px`,
           backgroundColor: regionRowBackground(how, isHovered),
-          borderLeft: `4px solid ${region.color || '#3388ff'}`,
         }}
       >
-        <ListItemIcon sx={{ minWidth: 28 }}>
-          <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: region.color || '#3388ff' }} />
-        </ListItemIcon>
         <ListItemText
           primary={region.name}
           // Where the traveller was, in words, so the tint needs no legend:
@@ -431,7 +431,7 @@ export function RegionList() {
           height: 400,
           overflow: 'auto',
           border: 1,
-          borderColor: 'grey.300',
+          borderColor: 'divider',
         }}
       >
         <List

@@ -132,7 +132,7 @@ export function MapImagePickerDialog({
                         top: 4,
                         right: 4,
                         bgcolor: 'primary.main',
-                        color: 'white',
+                        color: 'primary.contrastText',
                         borderRadius: '50%',
                         width: 28,
                         height: 28,
