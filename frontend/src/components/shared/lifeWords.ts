@@ -5,9 +5,10 @@
  * marker. On a card it is written round the name, so the name can be a link:
  * `before` it and `after` it. In a list the place's name says what happened
  * (`lifePlaceName`), and the line under it says who they were and when (`subtitleOf`).
+ * In a list by the person a row says neither the name nor who they were (`wordsUnderPerson`).
  */
 
-import { actWords, LIFE_ACTS, subjectLineParts, type LifeAct, type SubjectLinePart } from '@tyr/shared/commemorates';
+import { actWords, isMadeOfLives, LIFE_ACTS, SPENT_TIME, subjectLineParts, type LifeAct, type SubjectLinePart } from '@tyr/shared/commemorates';
 import type { Experience } from '../../api/experiences';
 
 /** What a marker says of one person: the acts, whether near it, and the years. */
@@ -117,6 +118,29 @@ export function subtitleOf(place: Pick<Experience, 'subtitle' | 'marked_lives'>)
   const lives = (place.marked_lives ?? []).map(({ label, who, acts, near, from_year: from, until_year: until }) =>
     ({ label, who, said: { acts, near, from, until } }));
   return lives.some(({ who }) => who) ? { subtitle: whoAndWhen(lives), saysWho: true } : { subtitle: whenAlone(lives), saysWho: false };
+}
+
+/** A place's row under a person: what it opens with, and a second line where there is more to say. */
+interface WordsUnderPerson {
+  title: string;
+  line: string | null;
+  /** The row by itself, where nobody sees whom it stands under: "Vladimir Lenin: lived here, 1893–1894". */
+  name: string;
+}
+
+/**
+ * What a place's row says under the person whose list of places it is in
+ * (#3462): what they did there and when, "Lived here, 1893–1894", and with no
+ * act read "Spent time here". The person is named above it and never again. The
+ * second line is the place's own name and its subtitle, where it has them:
+ * "Born here in 1642" at "Woolsthorpe Manor, manor house in Lincolnshire".
+ */
+export function wordsUnderPerson(qid: string, place: Pick<Experience, 'name' | 'subtitle' | 'marked_lives'>): WordsUnderPerson {
+  const life = place.marked_lives?.find(person => person.qid === qid);
+  const said = { acts: life?.acts, near: life?.near, from: life?.from_year, until: life?.until_year };
+  const did = deeds(said)?.replace(/^was /, '') ?? `${SPENT_TIME} here${when(said)}`;
+  const own = [isMadeOfLives(place.name) ? null : place.name, place.subtitle?.trim()].filter(Boolean);
+  return { title: did.charAt(0).toUpperCase() + did.slice(1), line: own.join(', ') || null, name: `${life?.label ?? place.name}: ${did}` };
 }
 
 interface ListedLife {

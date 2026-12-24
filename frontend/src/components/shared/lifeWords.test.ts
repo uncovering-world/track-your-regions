@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { LifeAct } from '@tyr/shared/commemorates';
-import { lifeLine, markedLineParts, subtitleOf } from './lifeWords';
+import { lifeLine, markedLineParts, subtitleOf, wordsUnderPerson } from './lifeWords';
 
 const said = (name: string, acts: LifeAct[], near?: boolean) => lifeLine(name, { acts, near });
 
@@ -47,7 +47,7 @@ describe('the years of a life at a marker (ADR-0280)', () => {
 
 describe('subtitleOf', () => {
   const line = (place: Parameters<typeof subtitleOf>[0]) => subtitleOf(place).subtitle;
-  const life = (label: string, acts: LifeAct[], from_year?: number, until_year?: number) => ({ label, acts, near: false, from_year, until_year });
+  const life = (label: string, acts: LifeAct[], from_year?: number, until_year?: number) => ({ qid: 'Q7312', label, acts, near: false, from_year, until_year });
 
   it.each<[string | null, LifeAct[], number | undefined, number | undefined]>([
     ['1904–1908', ['lived'], 1904, 1908],
@@ -102,6 +102,52 @@ describe('subtitleOf', () => {
     expect(line({ subtitle: null, marked_lives: [grillparzer, { ...eichendorff, who: undefined }] }))
       .toBe('Franz Grillparzer: Austrian dramatist and poet, here 1812–1813; Joseph Freiherr von Eichendorff: here 1810–1812');
     expect(line({ subtitle: null, marked_lives: [grillparzer, life('Somebody', [])] })).toBe('Franz Grillparzer: Austrian dramatist and poet, here 1812–1813');
+  });
+});
+
+describe('a place\'s row under its person (#3462)', () => {
+  const at = (acts: LifeAct[], from?: number, until?: number, over: { name?: string; subtitle?: string; near?: boolean } = {}) =>
+    wordsUnderPerson('Q1394', {
+      name: over.name ?? 'Vladimir Lenin: lived here', subtitle: over.subtitle ?? null,
+      marked_lives: [{ qid: 'Q1394', label: 'Vladimir Lenin', acts, near: over.near ?? false, from_year: from, until_year: until }],
+    });
+
+  it.each<[string, LifeAct[], number | undefined, number | undefined]>([
+    ['Lived here, 1893–1894', ['lived'], 1893, 1894],
+    ['Lived here', ['lived'], undefined, undefined],
+    ['Born here in 1870', ['born'], 1870, undefined],
+    ['Born and lived here', ['born', 'lived'], undefined, undefined],
+    ['Died here in 1924', ['died'], undefined, 1924],
+    ['Lived here and died here in 1924', ['lived', 'died'], undefined, 1924],
+    ['Spent time here', [], undefined, undefined],
+    ['Spent time here, 1893–1895', [], 1893, 1895],
+  ])('opens with what they did there and when: "%s"', (title, acts, from, until) => {
+    expect(at(acts, from, until)).toMatchObject({ title, line: null });
+  });
+
+  it('names the person to whoever meets the row by itself', () => {
+    expect(at(['lived'], 1893, 1894).name).toBe('Vladimir Lenin: lived here, 1893–1894');
+  });
+
+  it('says near here where the marker does', () => {
+    expect(at(['lived'], 1893, 1894, { near: true }).title).toBe('Lived near here, 1893–1894');
+  });
+
+  it('has a second line only for the place\'s own name and what it is', () => {
+    expect(at(['lived'], 1922, 1924, { name: 'Gorki Leninskiye', subtitle: 'museum near Moscow' }))
+      .toMatchObject({ title: 'Lived here, 1922–1924', line: 'Gorki Leninskiye, museum near Moscow' });
+    expect(at(['lived'], undefined, undefined, { name: 'Smolny Institute' }).line).toBe('Smolny Institute');
+  });
+
+  it('says of each of two people what that one did', () => {
+    const house = {
+      name: 'Franz Grillparzer: lived here; Joseph Freiherr von Eichendorff: worked here', subtitle: null,
+      marked_lives: [
+        { qid: 'Q154438', label: 'Franz Grillparzer', acts: ['lived' as const], near: false, from_year: 1812, until_year: 1813 },
+        { qid: 'Q77204', label: 'Joseph Freiherr von Eichendorff', acts: ['worked' as const], near: false, from_year: 1810 },
+      ],
+    };
+    expect(['Q154438', 'Q77204'].map(qid => wordsUnderPerson(qid, house).title)).toEqual(['Lived here, 1812–1813', 'Worked here from 1810']);
   });
 });
 
