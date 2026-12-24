@@ -4,7 +4,7 @@
  * Such an item reports that day as a founding beside the standing it bounds;
  * an item that names a place of its own keeps its building's beginning only.
  * The items are read from the development subset (read on 2026-12-19), cut to
- * their classes (P31) and inceptions (P571). The class roots are the subset's
+ * their classes (P31), inceptions (P571) and openings (P1619). The class roots are the subset's
  * answers for the classes these items carry.
  */
 
@@ -59,6 +59,12 @@ const STATEMENTS: Record<string, Record<string, unknown>> = {
   Q201469: { P31: P31('Q201469', 'Q207694', 'Q24699794'), P571: year('Q201469$A5E510B6-1886-43FC-BDFB-96FB779701D9', 1937) },
   // Tretyakov Gallery: an art museum, a museum building, a museum and an architectural landmark, from 1856.
   Q183334: { P31: P31('Q183334', 'Q207694', 'Q24699794', 'Q33506', 'Q2319498'), P571: year('Q183334$4AA270A9-1E8E-4D0A-8C62-030E62D54D5A', 1856) },
+  // Albertinum, Dresden: the arsenal of 1563 on its site stands as an opening, and the museum was founded in 1887 (#3355).
+  Q699780: { P31: P31('Q699780', 'Q207694'), P571: year('Q699780$p571', 1887), P1619: year('Q699780$p1619', 1563) },
+  // Galleria Borghese: an art museum and a museum, opened in 1902, with an inception of 1903.
+  Q841506: { P31: P31('Q841506', 'Q207694', 'Q33506'), P571: year('Q841506$p571', 1903), P1619: year('Q841506$p1619', 1902) },
+  // Not an item: the Albertinum's dates on a palace.
+  Q100000023: { P31: P31('Q100000023', 'Q16560'), P571: year('Q100000023$p571', 1887), P1619: year('Q100000023$p1619', 1563) },
   // Uffizi: a palace, a museum building and an art museum, from 1560, when the palace was begun.
   Q51252: { P31: P31('Q51252', 'Q16560', 'Q24699794', 'Q207694'), P571: year('Q51252$8E384E27-2E06-4C3B-AF40-9BB7F13504B0', 1560) },
   // Park Güell: a sculpture garden and a park.
@@ -82,7 +88,7 @@ describe('a museum\'s item reports its founding, and a building keeps its own be
     const facts = await subsetStandingFacts(Object.keys(STATEMENTS));
     const institutions = await institutionsOf(subsetOnlyDoor(), facts);
     // Museum building and architectural landmark name no place of their own; a palace, a garden and a park do.
-    expect([...institutions].sort()).toEqual(['Q100000021', 'Q100000022', 'Q165631', 'Q183334', 'Q201469']);
+    expect([...institutions].sort()).toEqual(['Q100000021', 'Q100000022', 'Q165631', 'Q183334', 'Q201469', 'Q699780', 'Q841506']);
   });
 
   it('reads the Gemäldegalerie as founded in 1830, and keeps that year as the start of its standing', async () => {
@@ -97,6 +103,15 @@ describe('a museum\'s item reports its founding, and a building keeps its own be
     const founded = on(2000, { property: 'P571' });
     // A listing's day is no museum's beginning: not offered as of 1990.
     expect(read.get('Q100000022')?.place).toEqual({ stood: [open(founded)], founded: [open(founded)] });
+  });
+
+  it('leaves out an opening from before anything opened, and keeps one that comes shortly before the inception (#3355)', async () => {
+    const read = await readLifetimes(subsetOnlyDoor(), keyed(['Q699780', 'Q841506', 'Q100000023']));
+    const [founded, opened] = [on(1887, { property: 'P571' }), on(1902, { property: 'P1619' })];
+    expect(read.get('Q699780')?.place).toEqual({ stood: [open(founded)], founded: [open(founded)] });
+    expect(read.get('Q841506')?.place).toEqual({ stood: [open(opened)], founded: [open(opened)] });
+    // A building keeps the earlier of the two.
+    expect(read.get('Q100000023')?.place).toEqual({ stood: [open(on(1563, { property: 'P1619' }))] });
   });
 
   it('reads the Uffizi from its palace\'s 1560, with no founding', async () => {

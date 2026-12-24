@@ -619,7 +619,12 @@ its start and a day ahead are refused (400), and so is a use already held with t
   sees, and asked on a place a reader sees under a gated one.
 - An institution's beginning is its founding (#3105, `institutionsOf` in
   `places/institutions.ts`). A museum's item most often describes the museum, and its inception
-  or opening is the day the collection was founded, wherever it was kept then. The Gemäldegalerie
+  or opening, the earlier of the two, is the day the collection was founded, wherever it was kept
+  then. An opening no card would call one (`couldOpen`), beside a later inception, is the building's
+  and no date of the museum (`withoutBuildingsOpening` in `places/lifetime.ts`, #3355): the Albertinum in Dresden
+  states an inception of 1887 and an opening of 1563, the arsenal's, and reads "Founded in 1887.".
+  An opening shortly before the inception stays, as it is as often the better date: the Belvedere
+  opened as a gallery in 1903 and states an inception of 1907. The Gemäldegalerie
   states 1830, when it opened in the Altes Museum, and has stood at the Kulturforum since 1998.
   Such an item reports its beginning a second time, as a founding (`founded`, `PLACE_FOUNDED` in
   `@tyr/shared/lifetime`): one open period from that date, which the card's dates line names
@@ -10895,8 +10900,8 @@ an opening of the tomb of Tughrul in 1140. Every answer that gives a start says 
 (`opening`, `withOpening`), so no screen compares a property. Beside a founding, a
 standing that starts on the same date says nothing more, and neither does one whose opening is the
 founding's to another precision (1902 and 5 May 1902); one that starts before the founding is
-the building's, "Built" whatever its property says, since no museum opens before it is founded
-(`besideFounding`). The refusal of a visit dated too early uses the same words, a start
+the building's, "Built", or "Rebuilt" for a later one, whatever its property says, since no museum
+opens before it is founded (`besideFounding`). The refusal of a visit dated too early uses the same words, a start
 before the founding included: "The Shard opened on 5 July 2012. When were you there?" (`tripMisfit.ts`).
 
 A ruin is one sentence of its own (`ruinSentence`, #3135): "In ruins since 22 November 1943.", "In ruins from

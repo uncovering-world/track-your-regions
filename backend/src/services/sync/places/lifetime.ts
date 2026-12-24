@@ -38,6 +38,9 @@
  *   as that founding (`founded`) beside the standing it bounds. The
  *   Gemäldegalerie was founded in 1830 and stands at the Kulturforum since
  *   1998; the Uffizi, a palace, keeps its building's 1560 as a beginning only.
+ *   An opening before anything opened (`couldOpen`) is its building's where it
+ *   states an inception too (`withoutBuildingsOpening`, #3355): the Albertinum
+ *   in Dresden states 1887, and 1563, the arsenal's.
  * - **A beginning on the day of a listing** is the listing's (#2855): where
  *   an item that is no built structure states its beginning on the day one of
  *   its designations started (`designatedSince`), as the Danube Delta's
@@ -146,7 +149,7 @@
  */
 
 import {
-  comparePlaceDates, conditionsFault, FURTHEST_YEARS_AHEAD, latestDayOnEarth, MEMBERSHIP_ENDING, periodOf,
+  comparePlaceDates, conditionsFault, couldOpen, FURTHEST_YEARS_AHEAD, latestDayOnEarth, MEMBERSHIP_ENDING, periodOf,
   periodsFault, PLACE_FOUNDED, PLACE_SECULAR, startOrder, statedAfter,
   type CalendarDay, type PlaceEnding,
 } from '@tyr/shared/lifetime';
@@ -383,6 +386,25 @@ function reported(lists: Record<'stood' | 'used', SourcedPeriod[]>, today: Calen
     if (lists[says].length > 0 && periodsFault(says, lists[says], today) === null) out[says] = lists[says];
   }
   return out;
+}
+
+/**
+ * An institution's facts without an opening from before anything opened
+ * (`couldOpen`), which is its building's, where the item states an inception
+ * after it (#3355): none of its dates starts from the Albertinum's 1563. A
+ * later opening before the inception stays: the Belvedere opened as a gallery
+ * in 1903, and its item's 1907 is another beginning of the same museum.
+ */
+function withoutBuildingsOpening(facts: StandingFacts, today: CalendarDay): StandingFacts {
+  const inception = earliest(readDated(facts, today).reads.filter((read) => read.property === 'P571'));
+  if (!inception) return facts;
+  return {
+    ...facts,
+    dated: facts.dated.filter((statement) => {
+      const opening = statement.property === 'P1619' ? readStatement(statement, today.year) : null;
+      return !opening || couldOpen(opening.date) || compare(opening, inception) >= 0;
+    }),
+  };
 }
 
 /** The item's dates as a lifetime reads them. */
@@ -915,14 +937,15 @@ export async function readLifetimes(
   reading: LifetimeReading = {},
   ruinsTagged: RuinsTaggedReader | null = null,
 ): Promise<Map<string, LifetimeView>> {
-  const facts = await fetchStandingFacts(sparql, items.map((item) => item.qid));
+  const stated = await fetchStandingFacts(sparql, items.map((item) => item.qid));
   const classes = reading.end ? await goneClassesOf(sparql) : null;
   const tagged = reading.end && ruinsTagged ? await ruinsTagged(items.map((item) => item.qid)) : null;
   const today = latestDayOnEarth(new Date());
   const houses = reading.membership ? await classesUnder(sparql, reading.membership.houses, 'houses of a membership') : null;
   const designated = await designationClassesOf(sparql);
-  const designations = await designationsOf(sparql, facts, latestDayOnEarth(new Date()), designated);
-  const institutions = await institutionsOf(sparql, facts);
+  const institutions = await institutionsOf(sparql, stated);
+  const facts = new Map([...stated].map(([qid, known]) => [qid, institutions.has(qid) ? withoutBuildingsOpening(known, today) : known]));
+  const designations = await designationsOf(sparql, facts, today, designated);
   const beginsOn = await beginsReader(sparql, reading.begins, facts, designated, institutions);
   const uses = reading.uses
     ? await usesReader(sparql, facts, { designations: Object.keys(DESIGNATION_ROOTS), remains: [RUINS_CLASS_ROOT, DESTROYED_CLASS_ROOT] }, reading.uses)
