@@ -109,7 +109,7 @@ thread can be given it without a copy; `lineCount` says how many lines it has
 taken. Every other consumer gets one call per line.
 
 gzip is decoded in-process (`createGunzip`), in 1 MB pieces (`GUNZIP_CHUNK`):
-at zlib's default 16 KB the image's Node 22 decoded the entities dump at
+at zlib's default 16 KB Node 22 decoded the entities dump at
 207 MB/s, at 1 MB at 392 MB/s, both with the build's consumer attached. The decoder
 does not bound a subset build's passes: alone it gives 892 MB/s in the image, against
 938 to 1,039 MB/s for `pigz` on zlib-ng (#2597), so a pass is bound by what follows it
@@ -781,8 +781,7 @@ are read in shared memory (`IdSet.toShared`). The main thread only merges. Pass
 chain walk follows its edges in the order they arrived; pass 2's in any order.
 How many pieces are in flight is bounded, waiting on the database included, so
 a slow insert slows the read instead of filling memory. A worker under tsx is
-started from a line that registers tsx in it, since a loader passed in
-`execArgv` does not reach a worker on the image's Node 22.
+given tsx's loader in `execArgv`, which reaches a worker from Node 24 on.
 
 On 4 GB of the 2026-10-05 dump's JSON, on this repository's development
 machine (two cores, four threads), with no database: from its start, pass 1
