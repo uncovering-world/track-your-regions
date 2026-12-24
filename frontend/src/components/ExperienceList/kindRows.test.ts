@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Experience } from '../../api/experiences';
 import { nameInKind } from '../../utils/placeKinds';
-import { cardAboveGroups, echoRows, groupByEveryKind, homeKindOf, rowsByKindName } from './kindRows';
+import { cardAboveGroups, echoRows, groupByEveryKind, homeGroupsOf, homeKindOf, rowsByKindName, rowsOf, withPeople } from './kindRows';
 
 /** The Capitoline Museums once merged, beside a museum in one kind. */
 const CAPITOLINE = {
@@ -131,5 +131,61 @@ describe('a group\'s places, the best known first', () => {
   it('keeps the list\'s name order in a kind that measures no fame', () => {
     expect(names(groupByEveryKind([DORIA, CAPITOLINE])[0].experiences))
       .toEqual(['Galleria Doria Pamphilj:2', 'Capitoline Museums:2']);
+  });
+});
+
+describe('a place of two people, a row under each (#3462)', () => {
+  const FAMOUS = "Famous people's places";
+  const famous = { kind_id: 11, kind_name: FAMOUS, kind_priority: 14, type: 'residence', source_id: 14 };
+  const life = (qid: string, label: string) => ({ qid, label, acts: ['lived'], near: false });
+  const [GRILLPARZER, EICHENDORFF] = ['Q154438', 'Q77204'];
+  /** The house in Herrengasse in Vienna where Franz Grillparzer lived after Joseph von Eichendorff. */
+  const HERRENGASSE = {
+    id: 500, name: 'Franz Grillparzer and Joseph Freiherr von Eichendorff: lived here', ...famous, kinds: [famous],
+    marked_lives: [life(GRILLPARZER, 'Franz Grillparzer'), life(EICHENDORFF, 'Joseph Freiherr von Eichendorff')],
+  } as unknown as Experience;
+  const GRUENANGERGASSE = {
+    id: 501, name: 'Franz Grillparzer: lived here', ...famous, kinds: [famous], marked_lives: [life(GRILLPARZER, 'Franz Grillparzer')],
+  } as unknown as Experience;
+
+  const groups = withPeople(groupByEveryKind([HERRENGASSE, GRUENANGERGASSE, DORIA]));
+  const famousGroup = groups.find(group => group.kindName === FAMOUS)!;
+  const homes = (echoes: Set<Experience>) => rowsOf(famousGroup).filter(row => !echoes.has(row)).map(row => `${row.id}:${row.under_person}`);
+
+  it('counts the place once and draws it under each', () => {
+    expect(famousGroup.experiences.map(({ id }) => id)).toEqual([500, 501]);
+    expect(rowsOf(famousGroup).map(row => `${row.id}:${row.under_person}`))
+      .toEqual([`500:${GRILLPARZER}`, `501:${GRILLPARZER}`, `500:${EICHENDORFF}`]);
+  });
+
+  it('leaves every other kind as it was', () => {
+    expect(groups.find(group => group.kindName === 'Art Museums')?.byPerson).toBeUndefined();
+  });
+
+  it('opens the card under the first person, and under the one it was opened from', () => {
+    expect(homes(echoRows(groups, null, null))).toEqual([`500:${GRILLPARZER}`, `501:${GRILLPARZER}`]);
+    expect(homes(echoRows(groups, 500, null))).toEqual([`500:${GRILLPARZER}`, `501:${GRILLPARZER}`]);
+    expect(homes(echoRows(groups, 500, 11, false, EICHENDORFF))).toEqual([`501:${GRILLPARZER}`, `500:${EICHENDORFF}`]);
+    // Another place is open: this one keeps its home.
+    expect(homes(echoRows(groups, 501, 11, false, EICHENDORFF))).toEqual([`500:${GRILLPARZER}`, `501:${GRILLPARZER}`]);
+    // The place no longer names the person it was opened under.
+    expect(homes(echoRows(groups, 500, 11, false, 'Q41390'))).toEqual([`500:${GRILLPARZER}`, `501:${GRILLPARZER}`]);
+  });
+
+  it('finds the group of a card opened under the second person', () => {
+    const home = homeGroupsOf(groups, echoRows(groups, 500, 11, false, EICHENDORFF));
+    expect(home.find(group => group.experiences.some(({ id }) => id === 500))?.kindName).toBe(FAMOUS);
+  });
+
+  it('has every row an echo while the place\'s card stands above the groups', () => {
+    const both = { ...HERRENGASSE, kinds: [{ ...famous, kind_id: 6, kind_name: 'Monuments & memorials', kind_priority: 6 }, famous] } as unknown as Experience;
+    const inBoth = withPeople(groupByEveryKind([both]));
+    expect(inBoth.flatMap(rowsOf)).toHaveLength(3);
+    const above = echoRows(inBoth, 500, null, true);
+    expect(above.size).toBe(3);
+    // So no group holds the card, and none is unfolded for it.
+    expect(homeGroupsOf(inBoth, above).flatMap(group => group.experiences)).toEqual([]);
+    // Its card's home is its first kind, so no person's row is one until it is opened there.
+    expect(echoRows(inBoth, null, null).size).toBe(2);
   });
 });

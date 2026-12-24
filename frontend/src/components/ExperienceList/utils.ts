@@ -3,6 +3,7 @@
  */
 
 import type { Experience } from '../../api/experiences';
+import type { ListedPlace, PersonGroup, PlacesByPerson } from '../../utils/personRows';
 import type { SectionExperience } from '../shared/sectionMarks';
 import type { NoLongerSection } from './noLongerRows';
 import type { TailSection } from './tailRows';
@@ -61,14 +62,16 @@ export function outsideViewLabel(count: number): string {
 }
 
 /**
- * One entry of the windowed list: a kind heading, or one experience under it.
+ * One entry of the windowed list: a kind heading, a person's, or one experience under it.
  *
  * The list reads as groups and renders as a sequence, because a virtualiser counts
  * rows and a group is not a row.
  */
 export type FlatRow =
   | { kind: 'header'; group: ExperienceGroupLike }
-  | { kind: 'experience'; exp: Experience }
+  | { kind: 'experience'; exp: ListedPlace }
+  /** A person of Famous people's places, over the rows of theirs (`utils/personRows.ts`, #3462). */
+  | { kind: 'person'; group: ExperienceGroupLike; person: PersonGroup }
   /** The selected place's card, above the groups (`kindRows.ts` `cardAboveGroups`). */
   | { kind: 'card'; exp: Experience }
   /** The folded row that ends a group whose kind leaves places out (`tailRows.ts`, #2201). */
@@ -92,7 +95,8 @@ export function rowKey(row: FlatRow): string {
     case 'tail-place': return `p:${row.exp.id}:${row.exp.kind_id}`;
     case 'gone': return `g:${row.group.kindName}:${row.section.key}`;
     case 'gone-place': return `n:${row.exp.id}:${row.exp.kind_id}`;
-    default: return `e:${row.exp.id}:${row.exp.kind_id}`;
+    case 'person': return `w:${row.person.qid}`;
+    default: return `e:${row.exp.id}:${row.exp.kind_id}:${row.exp.under_person ?? ''}`;
   }
 }
 
@@ -108,12 +112,15 @@ export function rowKey(row: FlatRow): string {
  *
  * Measured live on Europe: a header is 46 px, a collapsed row 59 px (65 or 85
  * where the title wraps to two or three lines); a tail's folded row is one line
- * of caption. `measureElement` still corrects each row as it renders, and an
+ * of caption. A person's head is summed from its style (`PersonHeader`): 16 px
+ * of padding, a name of 20 px, a line of 16 px for who they were, and its
+ * border. `measureElement` still corrects each row as it renders, and an
  * expanded row is five to fifteen times taller — no estimate could cover both,
  * which is what the measuring is for.
  */
 export function rowEstimate(row: FlatRow | undefined): number {
   if (row?.kind === 'header') return 46;
+  if (row?.kind === 'person') return row.person.who === null ? 37 : 53;
   if (row?.kind === 'tail' || row?.kind === 'gone') return 40;
   return 62;
 }
@@ -122,6 +129,8 @@ export function rowEstimate(row: FlatRow | undefined): number {
 export interface ExperienceGroupLike {
   kindName: string;
   experiences: Experience[];
+  /** The places by the person, where the kind is listed so (`withPeople` in `kindRows.ts`). */
+  byPerson?: PlacesByPerson;
 }
 
 /** The groups the list keeps folded once a card is answered, and which card that is. */
@@ -194,15 +203,31 @@ export function flattenGroups(
   year: number | null = null,
   /** Each group's places in the whole region by its name, before the view and the type chips narrow it: what "none listed" is asked of. */
   listedByKind: ReadonlyMap<string, number> = new Map(),
+  /** The people whose heads are open, by their item; every one where none is said. */
+  openPeople: ReadonlySet<string> | null = null,
 ): FlatRow[] {
   const rows: FlatRow[] = cardAbove ? [{ kind: 'card', exp: cardAbove }] : [];
   for (const group of groups) {
     rows.push({ kind: 'header', group });
     if (!expandedGroups.has(group.kindName)) continue;
-    for (const exp of group.experiences) rows.push({ kind: 'experience', exp });
+    rows.push(...placeRows(group, openPeople));
     rows.push(...tailRows(group, tails.get(group.kindName)), ...goneRows(group, gone.get(group.kindName), year, listedByKind.get(group.kindName)));
   }
   return rows;
+}
+
+/** Whether a person's head folds: only one with several places. */
+export const foldsPlaces = (person: PersonGroup): boolean => person.places.length > 1;
+
+/** A group's own places: a row each, or by the person their head and, while it is open, the places of theirs, then the places that name nobody. */
+function placeRows(group: ExperienceGroupLike, openPeople: ReadonlySet<string> | null): FlatRow[] {
+  const placeRow = (exp: ListedPlace) => ({ kind: 'experience' as const, exp });
+  if (!group.byPerson) return group.experiences.map(placeRow);
+  const people = group.byPerson.people.flatMap((person): FlatRow[] => {
+    const open = !foldsPlaces(person) || !openPeople || openPeople.has(person.qid);
+    return [{ kind: 'person', group, person }, ...(open ? person.places.map(placeRow) : [])];
+  });
+  return [...people, ...group.byPerson.unnamed.map(placeRow)];
 }
 
 /** A group's tail row, and its places while open; nothing where the kind leaves none out. */

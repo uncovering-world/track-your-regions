@@ -46,4 +46,14 @@ describe('the kind a card was opened from', () => {
 
     expect(result.current.openedKindId).toBeNull();
   });
+
+  it('keeps the person it was opened under, and forgets them with it (#3462)', () => {
+    const { result, rerender } = renderHook(({ selected }) => useOpenedKind(selected), {
+      initialProps: { selected: 500 as number | null },
+    });
+    act(() => result.current.openFrom(500, 11, 'Q77204'));
+    expect(result.current.openedPerson).toBe('Q77204');
+    rerender({ selected: null });
+    expect(result.current.openedPerson).toBeNull();
+  });
 });

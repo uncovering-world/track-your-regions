@@ -15,13 +15,16 @@ import {
   flattenGroups, rowIndexByExperienceId, experienceIdsInVisibleRange,
   type ExperienceGroupLike,
 } from './ExperienceList/utils';
+import type { ListedPlace } from '../utils/personRows';
 import { useListInView } from './ExperienceList/useListInView';
 import { useListScrollAnchor } from './ExperienceList/useListScrollAnchor';
 import { useListStart } from './ExperienceList/useListStart';
-import { cardAboveGroups, echoRows, groupByEveryKind } from './ExperienceList/kindRows';
+import { cardAboveGroups, echoRows, groupByEveryKind, homeGroupsOf, withPeople } from './ExperienceList/kindRows';
 import { useOpenedKind } from './ExperienceList/useOpenedKind';
 import { useFoldedGroups } from './ExperienceList/useFoldedGroups';
+import { useFoldedPeople } from './ExperienceList/useFoldedPeople';
 import { GroupHeader } from './ExperienceList/GroupHeader';
+import { PersonHeader } from './ExperienceList/PersonHeader';
 import { narrowGroups } from './ExperienceList/kindTypes';
 import { NoticeLink } from './shared/NoticeLink';
 import { NoLongerPlace, NoLongerRow } from './shared/NoLongerRow';
@@ -234,8 +237,9 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   const locationRefs = useRef<Map<number, HTMLElement>>(new Map());
 
   // The kind the selected card was opened from, for a place in several kinds:
-  // its card opens in that kind's row (#1245, `useOpenedKind`).
-  const { openedKindId, openFrom } = useOpenedKind(selectedExperienceId);
+  // its card opens in that kind's row (#1245, `useOpenedKind`), and under the
+  // person it was opened under for a place of two (#3462).
+  const { openedKindId, openedPerson, openFrom } = useOpenedKind(selectedExperienceId);
 
   // Every place under each of its kinds, sorted by the kinds' display order, the
   // rows rebuilt only when the listed places change; one of a place's rows is the
@@ -260,9 +264,10 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
       ? null : noLonger.find(selectedExperienceId) ?? null),
     [selectedExperienceId, experiences, noLonger],
   );
-  // A kind's group narrowed to what the reader chose under its header, the pins with it (#589).
+  // A kind's group narrowed to what the reader chose under its header, the pins with it (#589),
+  // and Famous people's places as narrowed by the person (#3462).
   const groups = useMemo(
-    () => narrowGroups(allGroups, kindNarrowings, selectedExperienceId),
+    () => withPeople(narrowGroups(allGroups, kindNarrowings, selectedExperienceId)),
     [allGroups, kindNarrowings, selectedExperienceId],
   );
   // A place in several kinds opened from its pin or an address has its card
@@ -274,16 +279,13 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   );
   const cardAbove = useMemo(() => (placeAbove ? { ...placeAbove } : null), [placeAbove]);
   const echoes = useMemo(
-    () => echoRows(groups, selectedExperienceId, openedKindId, cardAbove !== null),
-    [groups, selectedExperienceId, openedKindId, cardAbove],
+    () => echoRows(groups, selectedExperienceId, openedKindId, cardAbove !== null, openedPerson),
+    [groups, selectedExperienceId, openedKindId, cardAbove, openedPerson],
   );
   const echoesRef = useRef(echoes);
   echoesRef.current = echoes;
   // What the list opens by itself and scrolls to is a place's home row, never an echo.
-  const homeGroups = useMemo(
-    () => groups.map(group => ({ ...group, experiences: group.experiences.filter(exp => !echoes.has(exp)) })),
-    [groups, echoes],
-  );
+  const homeGroups = useMemo(() => homeGroupsOf(groups, echoes), [groups, echoes]);
 
   // Every group is open but those the reader folded, and the selected card's
   // group opens for it once (`useFoldedGroups`, #2777).
@@ -294,6 +296,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   const { expandedGroups, toggleGroup } = useFoldedGroups({
     regionId, groups, cardGroups, selectedExperienceId, setFoldedKindNames,
   });
+  const { openPeople, togglePerson } = useFoldedPeople({ regionId, groups, echoes, selectedExperienceId });
 
   // ── One flat list, so the rows can be windowed ──
   //
@@ -306,8 +309,8 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   // blocked the main thread for 2.5 s in one task, and 2.9 s of the 3.8 s that
   // opening a region cost was these rows (#552).
   const flatRows = useMemo(
-    () => flattenGroups(groups, expandedGroups, cardAbove, tails, gone, listYear, totalByKind),
-    [groups, expandedGroups, cardAbove, tails, gone, listYear, totalByKind],
+    () => flattenGroups(groups, expandedGroups, cardAbove, tails, gone, listYear, totalByKind, openPeople),
+    [groups, expandedGroups, cardAbove, tails, gone, listYear, totalByKind, openPeople],
   );
 
   // Where each experience sits, so the scroll hook can ask the virtualiser for a
@@ -374,16 +377,17 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   const selectedIdRef = useRef(selectedExperienceId);
   selectedIdRef.current = selectedExperienceId;
 
-  const handleClick = useCallback((exp: Experience) => {
-    // A click on an echo of the open card moves the card to that kind's row,
-    // rather than closing it (#1245), and the list aims at it there.
+  const handleClick = useCallback((exp: ListedPlace) => {
+    // A click on an echo of the open card moves the card to that row, another
+    // kind's or another person's, rather than closing it (#1245), and the list
+    // aims at it there.
     if (selectedIdRef.current === exp.id && echoesRef.current.has(exp)) {
       expectCardMove(exp.id);
-      openFrom(exp.id, exp.kind_id);
+      openFrom(exp.id, exp.kind_id, exp.under_person);
       return;
     }
     const isClosing = selectedIdRef.current === exp.id;
-    if (!isClosing) openFrom(exp.id, exp.kind_id);
+    if (!isClosing) openFrom(exp.id, exp.kind_id, exp.under_person);
     toggleSelectedExperience(exp.id);
     // Closing a card moves no camera. Flying back to the whole region would
     // throw away the pan or zoom the reader has usually made by then, which is
@@ -560,8 +564,11 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
       : { echo, locations: locationsByExperience[exp.id], resolved: locationsResolved };
   };
 
+  /** Whether a kind's list holds people known worldwide alone, which its ticked box says. */
+  const worldwideOnly = (kindName: string): boolean => kindNarrowings.get(kindName)?.worldwide === true;
+
   const renderExperienceItem = (
-    exp: Experience, rejected = false, aboveGroups = false, inTail = false, mark?: SectionMark,
+    exp: ListedPlace, rejected = false, aboveGroups = false, inTail = false, mark?: SectionMark,
   ) => {
     const points = rowPoints(exp, inTail);
     // A section's row of a place today's list shows elsewhere is an echo of it.
@@ -613,6 +620,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
       // so there is nothing for it to measure them against.
       onCardLayout={rejected ? undefined : measureRow}
       mark={mark}
+      worldwideOnly={worldwideOnly(exp.kind_name)}
     />
     );
   };
@@ -674,6 +682,14 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
               start={virtualRow.start - virtualizer.options.scrollMargin}
             >
               {row.kind === 'header' && renderGroupHeader(row.group)}
+              {row.kind === 'person' && (
+                <PersonHeader
+                  person={row.person}
+                  expanded={openPeople.has(row.person.qid)}
+                  onToggle={togglePerson}
+                  worldwideOnly={worldwideOnly(row.group.kindName)}
+                />
+              )}
               {row.kind === 'tail' && <TailRow section={row.section} onToggle={tail.toggle} />}
               {row.kind === 'tail-place' && <TailPlace>{renderExperienceItem(row.exp, false, false, true)}</TailPlace>}
               {row.kind === 'gone' && <NoLongerRow section={row.section} onToggle={noLonger.toggle} lead={row.lead} />}

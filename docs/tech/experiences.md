@@ -6764,7 +6764,7 @@ one it keeps. Source 14 has no curation gate, so no review card opens. An addres
 link with the old words in it opens the same place and takes the new ones.
 
 **The person is in bold** wherever a screen shows the name as a title (`PlaceTitle`,
-`components/shared/`): the list's row, Discover's card and panel, both hover cards, the line of a visit
+`components/shared/`): a list's row, Discover's card and panel, both hover cards, the line of a visit
 and the review page. `titleParts` (`@tyr/shared/commemorates`) reads the people off the name itself, since
 most answers carry the name alone; any other name has no such part. Search results, the
 page's title, a picture's alternative text and a control's label hold the same words as plain text. Where a
@@ -6802,8 +6802,8 @@ a line in place of *Commemorates*: "Elin Pelin lived, worked and died here", "Ad
 here", "George Frideric Handel lived and died here, 1723–1759", or, with no act read, "A place in the life of J. R. R. Tolkien". Under it the inscription is
 quoted in its own language. The person's name is a link to their article, and under their line, smaller,
 stands who they were: "Austrian dramatist and poet (1791–1872)". Nothing stands there where Wikidata has no words. A marker that names anyone of the world list carries the badge *Person known
-worldwide* (`KnownWorldwideChip`) on its row in the list, on its open card, on Discover's card and in
-its panel. A region list's row carries it as `person_known_worldwide`, read off the admission evidence of the
+worldwide* (`KnownWorldwideChip`) on its open card, on Discover's card and in its panel, and in Map
+mode's list on the person's head (below). A region list's row carries it as `person_known_worldwide`, read off the admission evidence of the
 membership the row is shown under while that membership admits the place (`knownWorldwideSql`), and
 absent everywhere else. A marker a curator let back in holds no evidence, so it shows no badge until a
 run admits it again.
@@ -6816,10 +6816,34 @@ only where one of them has no description. The line takes two lines and is cut a
 `PlaceSubtitle`). With no description at all it says when alone: "1924–1927" under one "Kurt Gödel: lived here" and "1939–1940" under another,
 "1828" under "Franz Schubert: died here", "From 1945", "Until 1903". A year of one of several acts says
 which: "Died in 1929". A place with no year read has no line. It
-stands where a place's subtitle does, on the list's row, Discover's card and both hover cards (`subtitleOf`
+stands where a place's subtitle does, on Discover's card, both hover cards and a row of Map mode's list that is under no person (`subtitleOf`
 in `lifeWords.ts`), and gives way to a subtitle of the place's own. The row carries the people, each by their Wikidata item (`qid`) and name, who they were (`who`), their acts and
 their years as `marked_lives` (`markedLivesSql`), and the words are made from them, so a curator's
 correction moves the row and the card alike. Two people whose years differ are named, each with theirs.
+
+**Map mode's list is by the person** (#3462). In this kind's group each person stands once, their name in
+bold and who they were under it, over the places of theirs the list shows. `groupByPerson`
+(`frontend/src/utils/personRows.ts`) makes the groups from the rows the group holds once narrowed, and draws
+nothing, so another list can take it. Discover's list is still by the place.
+
+- **People** are told apart by their item, since two may share a name: the poet and the president Theodor
+  Körner both lived in Vienna. They stand in the order the places had, the best known first where the kind
+  measures fame (`byFame`), then by name. A person's places go by the first year they were there, those with
+  no year last, then by name.
+- **A row says what they did there and when** (`wordsUnderPerson` in `lifeWords.ts`): "Lived here,
+  1893–1894", "Spent time here" where no act was read. The person's name is not repeated. A second line holds the place's
+  own name and its subtitle, where it has them.
+- **The head** (`PersonHeader`) of a person with several places says how many the list shows and folds
+  them. A fold is the reader's and works as a kind's does (`useFoldedPeople` over `useFoldedGroups`), but
+  leaves the pins on the map. With one place the head is a heading and folds nothing.
+- **A place of two people is a row under each** and one place: one tick, once in the kind's count. Its card
+  opens in the row clicked, or under the first person it names, and the other row is an echo
+  (`docs/tech/experience-map-ui.md` § The list renders the rows in view).
+- ***Person known worldwide*** stands on the person's head, and only while the list is not narrowed to such
+  people. The badge is a fact of the place, which does not say which of its two people it means, so a head carries
+  it only from a place that names the person alone, and the card says the rest.
+- **A place with no `marked_lives`** stands after the people as a row of its own, titled as everywhere. One
+  whose row is shown under another kind is among them, since the lives are read off that membership.
 
 **Who a person was is not corrected here** (ADR-0290 decision 5). A wrong person is corrected by naming another,
 and the search that finds them brings their description and English article with no extra step. The words themselves are
