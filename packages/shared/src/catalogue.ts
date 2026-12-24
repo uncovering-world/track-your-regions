@@ -3,10 +3,10 @@
  *
  * Neither surface that reads a region is paginated — there is no "load more"
  * in the map sidebar and none in Discover — so a `limit` below the region's
- * size is not a page, it is silent truncation. The backend orders by `e.name`,
- * so the cut lands mid-alphabet: Europe at 200 ended after "G", which dropped
- * `Museo del Prado` and `Museumsinsel` along with 456 others, and the map builds
- * its markers from the same array, so their pins went too.
+ * size is not a page, it is silent truncation, and the map builds its markers
+ * from the same array, so a dropped row's pin goes too. The backend takes the
+ * best known of each kind in turn, so what a cut drops is the least known of
+ * the fullest kinds.
  *
  * The route's ceiling and what the client asks for are the same number,
  * declared once so the two sides cannot disagree about it (#789). It does not

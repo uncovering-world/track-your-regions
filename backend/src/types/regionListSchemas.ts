@@ -16,8 +16,8 @@ export const experiencesByRegionQuerySchema = z.object({
     .describe('One kind\'s places, their count and its section; every kind\'s where absent.'),
   // The whole region, at most: neither surface that reads a region paginates,
   // so a ceiling below the largest region truncated the list instead of paging
-  // it — and because the rows are ordered by name, the loss was a tail of the
-  // alphabet.
+  // it. The best known are taken first, so what a lower limit leaves out is
+  // the least known.
   limit: z.coerce.number().int().min(1).max(WHOLE_REGION_LIMIT).default(100),
   offset: z.coerce.number().int().min(0).default(0),
 });

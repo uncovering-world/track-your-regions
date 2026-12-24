@@ -52,6 +52,14 @@ export const KINDS = 'experience_kinds';
 export const CROWDING = 'membership_crowding';
 /** How well known each membership's place is, for a kind that declares the crowding rule (ADR-0172). */
 export const FAME = 'membership_fame';
+/**
+ * How well known a place is, for a list that opens on the best known: its readers, guide editions and
+ * Wikipedia editions multiplied. `score` is a percentile within a type, which is what crowding compares
+ * (ADR-0172), so in a list of a whole kind it would put the first of every type at the top: a television
+ * mast beside the Eiffel Tower.
+ */
+export const knownSql = (fame: string): string =>
+  `((1 + COALESCE(${fame}.readers, 0))::float8 * (1 + COALESCE(${fame}.guide_editions, 0)) * (1 + COALESCE(${fame}.wikipedia_editions, 0)))`;
 
 /**
  * World Heritage components, the source of a serial site's part's record in
@@ -803,8 +811,8 @@ export function rowKindSelectSql(membership = 'm', kind = 'k'): string {
  * row of a kind's section, whose place may be shown in no kind. A list or a map
  * that groups by kind names those that show it (`placeShownKindsSql`).
  *
- * `withFame` adds each kind's `fame`, the membership's blended fame
- * (`membership_fame.score`, ADR-0172), null where the kind measures none or the
+ * `withFame` adds each kind's `fame`, how well known the place is
+ * (`knownSql`), null where the kind measures none or the
  * place has not been measured yet: what
  * a region's list orders each kind's group by, the best known first. Only the
  * list asks for it, so the world's points carry no bytes they do not read.
@@ -834,7 +842,7 @@ function kindsWhereSql(experience: string, which: string, withFame: boolean): st
 
 /** A place's kinds as `placeKindsSql` aggregates them over `pk` and `pkk`: one entry per membership, in the kinds' order. */
 function kindsAggregateSql(withFame: boolean): string {
-  const fame = withFame ? `, 'fame', (SELECT pf.score FROM ${FAME} pf WHERE pf.membership_id = pk.id)` : '';
+  const fame = withFame ? `, 'fame', (SELECT ${knownSql('pf')} FROM ${FAME} pf WHERE pf.membership_id = pk.id)` : '';
   return `json_agg(json_build_object(
              'kind_id', pk.kind_id, 'kind_name', pkk.name, 'kind_priority', pkk.display_priority,
              'type', pk.type, 'source_id', pk.source_id, 'external_id', pk.external_id,

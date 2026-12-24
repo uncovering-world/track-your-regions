@@ -22,7 +22,8 @@ import {
 import { countedPlacesSql } from './experienceCounts.js';
 import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import {
-  MEMBERSHIPS, membershipAdmittedSql, placeKindsSql, placeShownInKindSql, placeShownKindsSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
+  FAME, knownSql, MEMBERSHIPS, membershipAdmittedSql, placeKindsSql, placeShownInKindSql, placeShownKindsSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
+  shownSql,
 } from '../../db/membership.js';
 import { TODAY, type ReadDays } from '../../db/readDays.js';
 import { isNewSql, type NewBadgeReaderParam } from './experienceNewBadge.js';
@@ -37,7 +38,7 @@ import { placedOnDaysInReaderRegionsSql, placementsOnDaysSql, stoodAtOnDaysSql }
 
 /**
  * Not rejected by a curator from any of the regions `regionsSql` selects
- * (`SELECT id FROM descendant_regions`). `experience` is the `experiences`
+ * (`SELECT id FROM read_regions`). `experience` is the `experiences`
  * alias.
  *
  * An anti-join rather than `LEFT JOIN experience_rejections ... WHERE rej.id
@@ -207,7 +208,7 @@ function placementsSql(listDays: ReadDays, membershipFilter: string): { cte: str
   // A place that moved is where it stood then (#2893, `placementsOnDaysSql`).
   return {
     cte: `region_rows AS MATERIALIZED (
-        SELECT er.* FROM ${placementsOnDaysSql('SELECT id FROM descendant_regions', REGION_WORLD_VIEW, listDays)} er
+        SELECT er.* FROM ${placementsOnDaysSql('SELECT id FROM read_regions', REGION_WORLD_VIEW, listDays)} er
         WHERE TRUE ${membershipFilter}
       ),`,
     from: 'region_rows er JOIN experiences e ON e.id = er.experience_id',
@@ -217,9 +218,41 @@ function placementsSql(listDays: ReadDays, membershipFilter: string): { cte: str
 /** The world view of the region bound as `$1`, which every region read binds first. */
 const REGION_WORLD_VIEW = '(SELECT world_view_id FROM regions WHERE id = $1)';
 
-/** The placements a one-region read joins: today's, or those of the past `days` (`placementsOnDaysSql`). */
-const regionPlacementsSql = (days: ReadDays): string =>
-  (days === TODAY ? 'experience_regions' : placementsOnDaysSql('$1', REGION_WORLD_VIEW, days));
+/** The regions a read is over, as `read_regions`: the region itself, or it and every region under it. */
+const readRegionsSql = (includeChildren: boolean): string => (includeChildren
+  ? `read_regions AS (
+        SELECT id FROM regions WHERE id = $1
+        UNION ALL
+        SELECT r.id FROM regions r JOIN read_regions rr ON r.parent_region_id = rr.id
+      )`
+  : 'read_regions AS (SELECT $1::int AS id)');
+
+/**
+ * The `places` with how each stands, as `standing (id, rank)`: its place in the
+ * order of its kind, best known first, and in the kind it stands highest in
+ * where it has several. A list taken by it has the first of each kind, then
+ * the second of each, so one that ends before its last place
+ * (`WHOLE_REGION_LIMIT`) leaves out the least known of the fullest kinds:
+ * Europe's keeps the Prado and the Rijksmuseum and leaves out village churches.
+ * Two kinds are never compared (`knownSql`): a cathedral has more
+ * readers than any bridge. A kind that measures none goes by name. The client orders
+ * what it draws (`byFame`).
+ *
+ * It holds every place of `places`, each being there for a membership it ranks, and what a curator
+ * is told of a rejection. The list reads it alone: joined back to `places`, whose size PostgreSQL
+ * cannot know, the two were compared row by row, 7 s for Europe's 9,818.
+ */
+const standingSql = (days: ReadDays, showRejected: boolean, kind?: string): string => `standing AS (
+        SELECT ranked.id, MIN(ranked.rank) AS rank${showRejected ? ', bool_or(ranked.is_rejected) AS is_rejected, MAX(ranked.rejection_reason) AS rejection_reason' : ''}
+          FROM (SELECT sp.*,
+                       row_number() OVER (PARTITION BY sm.kind_id ORDER BY ${knownSql('sf')} DESC, se.name, se.id) AS rank
+                  FROM places sp
+                  JOIN experiences se ON se.id = sp.id
+                  JOIN ${MEMBERSHIPS} sm ON sm.experience_id = sp.id
+                  LEFT JOIN ${FAME} sf ON sf.membership_id = sm.id
+                 WHERE ${shownSql('sm', days)}${kind === undefined ? '' : ` AND sm.kind_id = ${kind}`}) ranked
+         GROUP BY ranked.id
+      )`;
 
 /**
  * The two statements a region read needs, and their parameters.
@@ -228,7 +261,7 @@ const regionPlacementsSql = (days: ReadDays): string =>
  * curator scope, descendant rejections, the reader's id —
  * and the branching was the part that grew, not the work.
  *
- * Both branches bind `regionId, limit, offset` in that order, and the reader's
+ * Both statements' reads bind `regionId, limit, offset` in that order, and the reader's
  * id fourth when there is one; the `is_new` fragment is written against `$4`
  * for that reason. A read as of a past `year` (ADR-0217 decision 6) and a read
  * of one kind bind theirs after those (`regionQueryParams`).
@@ -255,11 +288,6 @@ export function buildRegionQueries(opts: {
   if (curateAs === 'admin') canCurateSelect = ', TRUE AS can_curate';
   else if (curateAs === 'curator' && userId) canCurateSelect = `, ${canCurateExperienceSql('$4')} AS can_curate`;
 
-  // Rejection fields: include for curators, filter for others
-  // For includeChildren, check rejections against all descendant regions (not just $1)
-  const simpleRejectionJoin = `LEFT JOIN experience_rejections rej ON rej.experience_id = e.id AND rej.region_id = $1`;
-  const descendantRejectionJoin = `LEFT JOIN experience_rejections rej ON rej.experience_id = e.id AND rej.region_id IN (SELECT id FROM descendant_regions)`;
-  const rejectionFilter = showRejected ? '' : ' AND rej.id IS NULL';
   // What stands and is listed on the list's days (ADR-0217 decision 6). What
   // no longer stands, or a list kept outside the catalogue no longer names, is
   // in its kind's section, read beside the list (`noLongerSection.ts`), so
@@ -282,8 +310,8 @@ export function buildRegionQueries(opts: {
   // count after the region.
   //
   // One kind's list asks the kind here, before the limit: the limit then cuts
-  // that kind alone, and Europe's World Heritage Sites end at their own last
-  // name rather than where 5,000 places of every kind end (#3410).
+  // that kind alone, and all of Europe's World Heritage Sites are in their list
+  // rather than those among 5,000 places of every kind (#3410).
   const {
     params, countParams, listDays, countDays, listKind, countKind,
   } = regionQueryParams({ regionId, limit, offset, userId, year, kindId });
@@ -299,98 +327,58 @@ export function buildRegionQueries(opts: {
   const membershipFilter = ` AND ${readerRegionMembershipSql()}`;
   // The chip's personal half needs to know who is asking. Anonymous readers
   // bind nothing and fall back to the source's window, which is the whole rule
-  // for them — there is nobody to have shown it to. Both branches bind
+  // for them — there is nobody to have shown it to. Every read binds
   // regionId, limit and offset in that order, so the reader lands on $4.
   const readerParam = userId ? '$4' : 'NULL';
 
-  let query: string;
-  let countQuery: string;
-
-  if (includeChildren) {
-    const { rejectionAggregate, rejectionSelect } = groupedRejectionColumns(showRejected);
-    // A place joins once per descendant region it is assigned to and once per
-    // rejection, so the set is deduplicated by id first and the wide columns
-    // are read once per place after it. Grouping the joined rows with every
-    // selected column in the sort sorted 4.8 MB for Europe, past the default
-    // work_mem, and the sort went to disk (#1766).
-    //
-    const placements = placementsSql(listDays, membershipFilter);
-    query = `
-      WITH RECURSIVE descendant_regions AS (
-        SELECT id FROM regions WHERE id = $1
-        UNION ALL
-        SELECT r.id FROM regions r
-        JOIN descendant_regions dr ON r.parent_region_id = dr.id
-      ),
+  const { rejectionAggregate, rejectionSelect } = groupedRejectionColumns(showRejected);
+  const regions = 'SELECT id FROM read_regions';
+  // A place joins once per region of the read it is assigned to and once per
+  // rejection, so the set is deduplicated by id first and the wide columns
+  // are read once per place after it. Grouping the joined rows with every
+  // selected column in the sort sorted 4.8 MB for Europe, past the default
+  // work_mem, and the sort went to disk (#1766).
+  const placements = placementsSql(listDays, membershipFilter);
+  const query = `
+      WITH RECURSIVE ${readRegionsSql(includeChildren)},
       ${placements.cte}
       places AS (
         SELECT e.id${rejectionAggregate}
         FROM ${placements.from}
-        ${descendantRejectionJoin}
-        WHERE er.region_id IN (SELECT id FROM descendant_regions)
-        ${rejectionFilter}
+        -- Against every region of the read, not the open one alone.
+        LEFT JOIN experience_rejections rej ON rej.experience_id = e.id AND rej.region_id IN (${regions})
+        WHERE er.region_id IN (${regions})
+        ${showRejected ? '' : 'AND rej.id IS NULL'}
         ${membershipFilter}
         ${lifecycleFilter}
         GROUP BY e.id
-      )
+      ),
+      ${standingSql(listDays, showRejected, listKind)}
+      SELECT listed.* FROM (
       ${rowColumnsSql(readerParam, rejectionSelect, canCurateSelect, false, listDays)}
-      FROM places p
+      FROM standing p
       JOIN experiences e ON e.id = p.id
       ${rowKindJoinSql('e', 'm', 'k', listDays)}
-      -- The id breaks a tie between two places of one name (two Alexander Nevsky
-      -- Cathedrals under Europe), so a page boundary never repeats or drops one.
-      ORDER BY e.name, e.id
+      -- The id breaks a tie between places standing alike in two kinds, so a
+      -- page boundary never repeats or drops one.
+      ORDER BY p.rank, k.display_priority, e.id
       LIMIT $2 OFFSET $3
+      ) listed
+      -- What was taken is sent by name, which gzips 18 kB smaller for Europe.
+      ORDER BY listed.name, listed.id
     `;
-    // One row per place rather than one per region row that holds it, so each
-    // place's lifecycle is asked once: a large region's rows are mostly places
-    // waiting for a curator (#2283). `placedInReaderRegionsSql` is the
-    // membership the list joins, asked of the place.
-    const regions = 'SELECT id FROM descendant_regions';
-    countQuery = `
-      WITH RECURSIVE descendant_regions AS (
-        SELECT id FROM regions WHERE id = $1
-        UNION ALL
-        SELECT r.id FROM regions r
-        JOIN descendant_regions dr ON r.parent_region_id = dr.id
-      )
+  // One row per place rather than one per region row that holds it, so each
+  // place's lifecycle is asked once: a large region's rows are mostly places
+  // waiting for a curator (#2283). `placedInReaderRegionsSql` is the
+  // membership the list joins, asked of the place.
+  const countQuery = `
+      WITH RECURSIVE ${readRegionsSql(includeChildren)}
       SELECT
         ${countedPlacesSql('e')} FILTER (WHERE ${countedPredicate})::int AS total
       FROM experiences e
       WHERE ${countDays === TODAY ? placedInReaderRegionsSql(regions) : placedOnDaysInReaderRegionsSql(regions, REGION_WORLD_VIEW, countDays)}
       ${showRejected ? '' : `AND ${notRejectedInSql(regions)}`}
     `;
-  } else {
-    const rejectionSelect = showRejected
-      ? `, rej.id IS NOT NULL as is_rejected, rej.reason as rejection_reason`
-      : '';
-    query = `
-      ${rowColumnsSql(readerParam, rejectionSelect, canCurateSelect, false, listDays)}
-      FROM experiences e
-      JOIN ${regionPlacementsSql(listDays)} er ON e.id = er.experience_id
-      ${rowKindJoinSql('e', 'm', 'k', listDays)}
-      ${simpleRejectionJoin}
-      WHERE er.region_id = $1
-      ${rejectionFilter}
-      ${membershipFilter}
-      ${lifecycleFilter}
-      -- The id breaks a tie between two places of one name (two Alexander Nevsky
-      -- Cathedrals under Europe), so a page boundary never repeats or drops one.
-      ORDER BY e.name, e.id
-      LIMIT $2 OFFSET $3
-    `;
-    countQuery = `
-      SELECT
-        ${countedPlacesSql('e')} FILTER (WHERE ${countedPredicate})::int AS total
-      FROM experiences e
-      JOIN ${regionPlacementsSql(countDays)} er ON e.id = er.experience_id
-      ${simpleRejectionJoin}
-      WHERE er.region_id = $1
-      ${rejectionFilter}
-      ${membershipFilter}
-    `;
-  }
-
 
   return { query, countQuery, params, countParams };
 }

@@ -1522,6 +1522,31 @@ refused for the reason recorded on `DECIMALS`.
 The overview cost more on `main` too: 37.2 kB at 8 782 points in November 2026. The page
 total-size budget is the one this read weighs on, and `perf:local` on the merge head reads it.
 
+### The list cut to the best known — 2026-12-26
+
+Europe's list held the first 5 000 of its 9 818 places by name, so it ended
+after "María Cristina Bridge" and left out the Prado, Stonehenge, the Parthenon
+and the Tower of London. It now takes the best known of each kind in turn
+(`standingSql`) and sends what it took by name. The two statements were run in
+turn, three times each, through `psql` on the development catalogue; execution
+time without per-node timing:
+
+| Region | by name | best known of each kind |
+|---|---|---|
+| Europe, 5 000 of 9 818 | 334 / 317 / 347 ms | 332 / 348 / 331 ms |
+| Asia | 259 / 242 / 249 ms | 224 / 251 / 211 ms |
+| Italy | 55 / 66 / 60 ms | 78 / 69 / 63 ms |
+| Wien | 15 / 20 / 14 ms | 24 / 15 / 18 ms |
+
+The rank is read off one derived table. With the ranks joined back to the
+places, PostgreSQL expected one row, compared the two row by row and took 7.1 s
+for Europe. Europe's rows gzip to 694 kB where they were 700; sent in the order
+they are taken, they gzip to 711.
+
+2 256 places changed: 1 657 places of worship, 402 famous people's places, 121
+archaeological sites and 76 squares and streets left, and as many places of ten
+kinds came in.
+
 ## Budgets and the ratchet rule
 
 | Budget | Level | Value | Set from |
@@ -1571,9 +1596,9 @@ startup set lost 0.7 kB at best while the entry row grew. What the visitor
 gets for the bytes is the tail: a crowded city's lesser places a click away
 and a shadowed search answer that opens, which the root page's own code
 carries because the region list has no lazy boundary) and a request count of
-60 as errors, the region and card pages' own byte lines (1 220 000 B and 58
-requests for Europe, 1 930 000 B and 104 for the Prado's card: their
-heaviest runs + ~5 %, and the shells' quarter of headroom on the counts;
+60 as errors, the region and card pages' own byte lines (1 300 000 B and 58
+requests for Europe, 2 040 000 B and 104 for the Prado's card: their
+heaviest runs + 3 %, and the shells' quarter of headroom on the counts;
 1 140 000 B and 1 585 000 B until 2026-10-25, when the run after #2010
 measured 1 161 038 B and 1 604 673 B — Europe's list had grown to 1 977
 places as the new kinds filled, and #2010 added about 3 kB to it, each
@@ -1585,7 +1610,13 @@ what draws them as pins; and 1 780 000 B until 2026-12-24, when the run on the
 wide place page measured 1 863 105 B: the Prado's photograph is asked for at
 960 px rather than 330, 189 kB instead of 34, because the panel that shows it
 is up to 640 px wide. The line is 5 % over that run less the 23 kB of tiles of
-the whole world, which the map no longer asks for on its way to a region),
+the whole world, which the map no longer asks for on its way to a region;
+and 1 220 000 B and 1 930 000 B until 2026-12-26, when `main` measured
+1 267 595 B on Europe and the list cut to the best known 1 259 936 B, and
+1 981 509 B on the Prado's card: a run had brought houses of famous people,
+and what each person did there takes 42 kB of Europe's list and their
+portraits 35 kB. Both lines are 3 % over that run and come down with #3658,
+which takes the 68 kB of coordinates out of the list's rows),
 and every timing at `warn` set wide for a laptop (LCP 2.5 s,
 TBT 1.2 s, CLS 0.02, TTI 3.5 s, score 0.5): the local run's bytes gate, its
 timings inform. Every one of these lines was set on the database the dev stack
@@ -1736,10 +1767,11 @@ Filed, and linked here so the baseline is read with them in mind:
   page of the picture, which the web derives, sends coordinates to six
   decimals, and leaves out of an object's own pin what its row says. The
   region holds 7 944 places a list shows, so a 5 000-row ceiling still cuts
-  it by name. Read whole, the list would put Europe's page past its byte
-  budget, so the ceiling stays where it is until the list is paged. It cuts
-  Map mode's list alone, which says so above its rows (`CutListLine`), and a
-  link to a card past the cut is dropped there. Discover reads one kind at a
+  it, to the best known of each kind. Read whole, the list would put Europe's
+  page past its byte budget, so the ceiling stays where it is until the list is
+  paged. It cuts Map mode's list alone, which says so above its rows
+  (`CutListLine`); a link to a card past the cut opens it from its own kind's
+  list (`useCardPastTheCut`). Discover reads one kind at a
   time, and the largest of Europe's, 4,190 places of worship on 2026-12-23,
   fits under the ceiling (#3410).
 

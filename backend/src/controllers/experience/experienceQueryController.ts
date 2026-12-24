@@ -307,7 +307,7 @@ export async function getExperiencesByRegion(
 ): Promise<ExperiencesByRegionResponse> {
   // The number the client asks for, up to the whole region
   // (`WHOLE_REGION_LIMIT`, the schema's ceiling): a region is read whole or
-  // truncated mid-alphabet, never paged. The default is 100.
+  // truncated after its best known, never paged. The default is 100.
   const { limit, offset } = q;
   // Today's read has no section of what is not yet listed: what a list will
   // name after today is not known.

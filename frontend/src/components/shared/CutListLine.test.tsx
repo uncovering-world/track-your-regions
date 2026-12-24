@@ -5,7 +5,7 @@ import { CutListLine } from './CutListLine';
 describe('CutListLine', () => {
   it('says how much of the region the list holds where the read was cut', () => {
     render(<CutListLine shown={5000} total={8625} />);
-    expect(screen.getByText(/ends at 5.000 of 8.625 places, in name order/)).toBeInTheDocument();
+    expect(screen.getByText(/the best known 5.000 of 8.625 places/)).toBeInTheDocument();
   });
 
   it('draws nothing under a whole list, and none while nothing has arrived', () => {
