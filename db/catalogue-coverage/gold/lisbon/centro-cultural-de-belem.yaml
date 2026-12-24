@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: centro-cultural-de-belem
+ids: {wikidata: Q1054277}
+statements:
+  name: Centro Cultural de Belém
+  alias: [CCB, Belém Cultural Center]
+  shape: area
+  location: {lat: 38.69556, lon: -9.20778}
+  placed_in: Portugal > Lisbon
+  within: {value: belem, source: "https://pt.wikipedia.org/wiki/Centro_Cultural_de_Belém"}
+  construction: {from: "1988-09", until: "1993-09", source: "https://pt.wikipedia.org/wiki/Centro_Cultural_de_Belém", note: "three of the five modules drawn were built; the English and German articles have it finished in 1992"}
+  maker:
+    - {value: Vittorio Gregotti, role: architect, source: "https://pt.wikipedia.org/wiki/Centro_Cultural_de_Belém"}
+    - {value: Manuel Salgado, role: architect, source: "https://pt.wikipedia.org/wiki/Centro_Cultural_de_Belém"}
+    - {value: Daciano da Costa, role: designer, source: "https://www.ccb.pt/visitar/", note: "of the interior and the furniture"}
+  use:
+    - {value: seat of Portugal's presidency of the European Union, from: "1992", until: "1992", source: "https://pt.wikipedia.org/wiki/Centro_Cultural_de_Belém"}
+    - {value: arts centre, from: "1993", source: "https://pt.wikipedia.org/wiki/Centro_Cultural_de_Belém", note: "with concert halls, a congress centre and an exhibition centre"}
+  access: {value: open, source: "https://www.ccb.pt/equipa-e-informacoes/", note: "the squares and gardens are free to walk in; the halls by the programme's tickets, sold daily 12:00-19:00"}
+  season_rule: {value: "the ticket office is shut on 24, 25 and 31 December", source: "https://www.ccb.pt/bilheteira-ccb/"}
+  visible: something
+  address: "Praça do Império, 1449-003 Lisboa"
+  website: "https://www.ccb.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Belém_Cultural_Center"
+  stood: {from: "1992", source: "https://pt.wikipedia.org/wiki/Centro_Cultural_de_Belém", note: "in use for the presidency of the European Union, a year before it was finished"}
+  picture: "View from Padrão dos Descobrimentos - Centro Cultural de Belém (2) - Jul 2008.jpg"
+  outline: {osm: relation/10093261}
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Belém_Cultural_Center"
+  - "https://pt.wikipedia.org/wiki/Centro_Cultural_de_Belém"
+  - "https://de.wikipedia.org/wiki/Centro_Cultural_de_Belém"
+  - "https://www.ccb.pt/sobreoccb/"
+  - "https://www.ccb.pt/visitar/"
+  - "https://www.ccb.pt/bilheteira-ccb/"
+  - "https://www.ccb.pt/equipa-e-informacoes/"
+unmodelled: []
+notes: |
+  A concert hall of 1,429 seats, a smaller one of 348 (310 in the Portuguese article) and a congress and an exhibition centre, faced in pale limestone, on six hectares between the monastery and the river. Its place, before the Jerónimos, was disputed.
+  Where it stands was a part of the Portuguese World Exhibition of 1940. The exhibition centre held a design museum from 1999 to 2006, the Berardo Collection Museum from 2007 to 2022, and the MAC/CCB since.

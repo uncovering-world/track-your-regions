@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museu-do-oriente
+ids: {wikidata: Q104067085}
+statements:
+  name: Museu do Oriente
+  alias: [Museum of the Orient, Orient Museum]
+  shape: point
+  location: {lat: 38.70304, lon: -9.17063}
+  placed_in: Portugal > Lisbon
+  within: {value: alcantara, source: "https://pt.wikipedia.org/wiki/Museu_do_Oriente", note: "on the Alcântara waterfront; the parish today is Estrela"}
+  founded: {from: "2008-05-08", source: "https://pt.wikipedia.org/wiki/Museu_do_Oriente", note: "by the Fundação Oriente"}
+  construction: {from: "194X", until: "", source: "https://pt.wikipedia.org/wiki/Museu_do_Oriente", note: "early in the 1940s, as a store for salted cod"}
+  maker:
+    - {value: João Simões Antunes, role: architect, source: "https://pt.wikipedia.org/wiki/Museu_do_Oriente"}
+    - {value: Salvador Barata Feyo, role: artist, source: "https://pt.wikipedia.org/wiki/Museu_do_Oriente", note: "the two reliefs on the north front"}
+  use:
+    - {value: warehouse, from: "194X", until: "", source: "https://pt.wikipedia.org/wiki/Museu_do_Oriente", note: "for salted cod, of the commission that ruled its trade"}
+    - {value: art museum, from: "2008-05-08", source: "https://pt.wikipedia.org/wiki/Museu_do_Oriente"}
+  access: {value: open, source: "https://www.foriente.pt/static.php?id=EFB8B47F-CEAE-4934-881E-C78955702508&area=info-uteis", note: "Tuesday to Sunday 10:00-18:00, on Fridays until 20:00 and free from 18:00; 10 EUR, 4.50 EUR over 65, 3.50 EUR for students, 3 EUR from 6 to 12, free up to 5 (page read in December 2026)"}
+  season_rule: {value: "shut on Mondays, 1 January and 25 December", source: "https://www.foriente.pt/static.php?id=EFB8B47F-CEAE-4934-881E-C78955702508&area=info-uteis"}
+  visible: something
+  address: "Avenida Brasília, Doca de Alcântara (Norte), 1350-352 Lisboa"
+  website: "https://www.foriente.pt/o-museu"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_of_the_Orient"
+  stood: {from: "194X", source: "https://pt.wikipedia.org/wiki/Museu_do_Oriente"}
+  picture: "Exterior of Museu do Oriente 99.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_of_the_Orient"
+  - "https://pt.wikipedia.org/wiki/Museu_do_Oriente"
+  - "https://www.foriente.pt/o-museu"
+  - "https://www.foriente.pt/static.php?id=EFB8B47F-CEAE-4934-881E-C78955702508&area=info-uteis"
+unmodelled: []
+notes: |
+  A museum of the Portuguese in Asia and of the arts and faiths of Asia, in the former cod store Edifício Pedro Álvares Cabral, a block of six floors with hardly a window.
+  Its two collections are the one on the Portuguese presence, with Chinese and Japanese folding screens and Namban art, and the Kwok On collection of over 15,000 pieces of the performing arts, given by the Musée Kwok On in Paris:
+  masks, puppets, costumes and instruments.

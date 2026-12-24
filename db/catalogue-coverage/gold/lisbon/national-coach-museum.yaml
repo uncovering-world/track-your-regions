@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-coach-museum
+ids: {wikidata: Q1659559}
+statements:
+  name: National Coach Museum
+  alias: [Museu Nacional dos Coches, Museu dos Coches Reaes]
+  shape: area
+  location: {lat: 38.69669, lon: -9.19817}
+  placed_in: Portugal > Lisbon
+  within: {value: belem, source: "https://en.wikipedia.org/wiki/National_Coach_Museum"}
+  founded: {from: "1905-05-23", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_dos_Coches", note: "by Queen Amélia, as the Museu dos Coches Reaes, in the old royal riding school across the street"}
+  construction:
+    - {from: "1904", until: "1905", source: "https://en.wikipedia.org/wiki/National_Coach_Museum", note: "the riding school made into a museum"}
+    - {from: "1940", until: "1944", source: "https://en.wikipedia.org/wiki/National_Coach_Museum", note: "a side hall for the riding school; the works began in 1940 and it was opened in 1944"}
+    - {from: "2010-02-01", until: "2013", source: "https://de.wikipedia.org/wiki/Museu_Nacional_dos_Coches", note: "the main building; finished in 2013 and shown, it could not open until 2015 for want of money"}
+  maker:
+    - {value: Paulo Mendes da Rocha, role: architect, source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/museu-nacional-dos-coches"}
+    - {value: Ricardo Bak Gordon, role: architect, source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/museu-nacional-dos-coches"}
+    - {value: Rui Furtado, role: builder, source: "https://pt.wikipedia.org/wiki/Museu_Nacional_dos_Coches", note: "engineer"}
+    - {value: Rosendo Carvalheira, role: architect, source: "https://en.wikipedia.org/wiki/National_Coach_Museum", note: "the riding school made into a museum"}
+    - {value: Raul Lino, role: architect, source: "https://en.wikipedia.org/wiki/National_Coach_Museum", note: "the side hall of the riding school, opened in 1944"}
+  use: {value: coach museum, from: "1905-05-23", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_dos_Coches", note: "in the riding school; at this address since 23 May 2015"}
+  access: {value: open, source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/museu-nacional-dos-coches", note: "Tuesday to Sunday 10:00-18:00; 15 EUR (page of December 2026)"}
+  season_rule: {value: "shut on 1 January, Easter Sunday, 1 May, 13 June and 25 December", source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/museu-nacional-dos-coches"}
+  visible: something
+  address: "Avenida da Índia 136, 1300-300 Lisboa"
+  website: {value: "https://www.mncoches.gov.pt/", source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/museu-nacional-dos-coches", note: "as the page gives it"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Coach_Museum"
+  stood: {from: "2015-05-23", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_dos_Coches", note: "the main building, opened that day and finished in 2013; the old riding school is of 1787, as the English article dates it"}
+  picture: "Museu Nacional dos Coches (Novo).tif"
+  outline: {osm: relation/5363219}
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Coach_Museum"
+  - "https://pt.wikipedia.org/wiki/Museu_Nacional_dos_Coches"
+  - "https://de.wikipedia.org/wiki/Museu_Nacional_dos_Coches"
+  - "https://www.museusemonumentos.pt/pt/museus-e-monumentos/museu-nacional-dos-coches"
+  - "https://www.dn.pt/cultura/tesouros-nacionais-coches-e-berlindas-saem-do-picadeiro-real-e-todo-o-cuidado-pouco"
+unmodelled:
+  - fact: "The old riding school, the Picadeiro Real, is shut for works since October 2025; its eight coaches were taken across the street"
+    class: part-state
+    missing: "a closure of one of a place's two houses, where that house has no file"
+  - fact: "The riding school of 1787 is attributed to Giacomo Azzolini"
+    class: attributed-maker
+    missing: "a maker held by attribution only"
+notes: |
+  Coaches, berlins and sedan chairs of the royal house, of the 16th to the 19th century, about 9,000 objects with harness and livery. Seventy vehicles are on show, the Coach of the Oceans among them,
+  from the embassy that King João V sent to Pope Clement XI in 1716.
+  The museum has two houses. The first is the riding school of Belém Palace, made into a museum by Rosendo Carvalheira with the painters José Malhoa and Conceição Silva; Raul Lino's hall there was opened in 1944.
+  Most coaches moved to the new one in 2015. A third part of the collection is shown in the ducal palace of Vila Viçosa.

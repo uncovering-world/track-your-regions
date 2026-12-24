@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: climbing-belem-tower
+statements:
+  name: Climbing Belém Tower
+  shape: none
+  placed_in: Portugal > Lisbon
+  held_at: {value: belem-tower, source: "https://mosteirojeronimos.torrebelem.gov.pt/regulamento-interno"}
+  season_rule: {value: "in the tower's hours, 9:30 to 17:30 from Tuesday to Sunday", source: "https://mosteirojeronimos.torrebelem.gov.pt/en/visitar"}
+  access: {value: open, source: "https://mosteirojeronimos.torrebelem.gov.pt/en/visitar", note: "on the tower's ticket, 15 EUR, for a half-hour slot; last entry 17:00. The stair has 93 steps and is not for wheelchairs. It was shut with the tower from April 2025 to 27 May 2026 (RTP, Diário de Notícias)"}
+  picture: "Lisboa, Torre de Belém, terraço do bastião (6).jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://mosteirojeronimos.torrebelem.gov.pt/en/visitar"
+  - "https://mosteirojeronimos.torrebelem.gov.pt/en/torre-de-belem"
+  - "https://mosteirojeronimos.torrebelem.gov.pt/regulamento-interno"
+  - "https://www.rtp.pt/noticias/pais/a-torre-de-belem-como-nunca-a-viu-reabre-apos-obras-de-um-milhao-de-euros_n1743350"
+  - "https://www.dn.pt/cultura/torre-de-belm-reabre-com-acesso-limitado-a-900-visitantes-por-dia"
+unmodelled: []
+notes: |
+  One narrow spiral stair leads from the bastion up through the governor's room, the kings' room, the audience room and the chapel to the terrace at the top.

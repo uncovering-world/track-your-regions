@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: tomb-of-luis-de-camoes
+statements:
+  name: Tomb of Luís de Camões
+  alias: [Túmulo de Luís de Camões]
+  maker: {value: António Augusto da Costa Mota, role: artist, source: "https://pt.wikipedia.org/wiki/Mosteiro_dos_Jerónimos", note: "called the uncle, to tell him from a nephew of the same trade"}
+  held_at: {value: jeronimos-monastery, from: "1894", source: "https://en.wikipedia.org/wiki/Jerónimos_Monastery", note: "first in a side chapel on the south, and since about 1940 under the upper choir, on the right as one comes in. The monastery's own page has it installed in 1880, for the three hundred years of his death"}
+  commemorates: Q590
+  work_type: tomb
+  iconic: true
+  picture: "Lisboa, Igreja de Santa Maria de Belém, túmulo Luís de Camões (1).jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jerónimos_Monastery"
+  - "https://pt.wikipedia.org/wiki/Mosteiro_dos_Jerónimos"
+  - "https://mosteirojeronimos.torrebelem.gov.pt/en/mosteiro-dos-jeronimos"
+  - "https://www.dn.pt/arquivo/diario-de-noticias/os-ossos-de-camoes-e-o-10-de-junho.html"
+  - "https://observador.pt/2015/06/10/camoes-historia-cinco-duvidas/"
+unmodelled:
+  - fact: "Made by 1894, when it was set up with Vasco da Gama's"
+    class: work-date
+    missing: "when a work was made"
+notes: |
+  The poet of Os Lusíadas. The monastery's own page says that the tomb holds his remains. That is "more than doubtful" that his remains lie here, Diário de Notícias wrote on 15 June 2011: the earthquake of 1755 destroyed his grave at the
+  church of Sant'Ana, and commissions of 1835, 1854 and 1880 looked for the bones. The priest Sebastião Viegas warned that those taken here could not be his.
+  The church is free to enter, so the tomb is seen without a ticket.

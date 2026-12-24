@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: docas-de-santo-amaro
+ids: {wikidata: Q123536703}
+statements:
+  name: Docas de Santo Amaro
+  alias: [Docas, Doca de Santo Amaro, Santo Amaro Dock]
+  shape: area
+  location: {lat: 38.69966, lon: -9.17758}
+  placed_in: Portugal > Lisbon
+  within: {value: alcantara, source: "https://de.wikipedia.org/wiki/Alcântara_(Lissabon)"}
+  use:
+    - {value: marina, source: "https://www.portodelisboa.pt/en/-/santo-amaro-dock-renews-blue-flag-for-the-sixth-consecutive-year", note: "a part of the Marina de Lisboa, run by the port"}
+    - {value: restaurants and bars, from: "199X", source: "https://www.visitlisboa.com/pt-pt/locais/doca-de-santo", note: "in the old warehouses of the quay; the first, Doca de Santo, opened in 1996 by this page and in 1995 by Observador"}
+  access: {value: open, source: "https://www.visitlisboa.com/pt-pt/locais/doca-de-santo", note: "the quay is open to walk on; each house keeps its own hours, Doca de Santo until midnight (page read in December 2026)"}
+  visible: something
+  address: "Doca de Santo Amaro, 1350-353 Lisboa"
+  stood: true
+  picture: "Docas (2231587104).jpg"
+  outline: {osm: way/450048114}
+kinds:
+  harbours-and-marinas: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Alcântara_(Lissabon)"
+  - "https://www.visitlisboa.com/pt-pt/locais/doca-de-santo"
+  - "https://www.visitlisboa.com/en/lisbon-stories/15-tagus-route/pois"
+  - "https://www.portodelisboa.pt/en/-/santo-amaro-dock-renews-blue-flag-for-the-sixth-consecutive-year"
+  - "https://observador.pt/2025/04/07/doca-de-santo-otimo-servico-otima-comida-e-fingir-que-e-maravilhoso-passar-o-domingo-em-familia/"
+  - "https://observador.pt/2018/08/28/izanagi-revitalizar-as-docas-um-okonomiyaki-de-cada-vez/"
+unmodelled: []
+notes: |
+  A dock for pleasure boats under the 25 de Abril Bridge, with a row of brick warehouses that became restaurants with terraces. It has flown the Blue Flag since 2015.
+  Observador wrote in 2018 that the place had lost favour to Cais do Sodré and was coming back. No page read says when the dock was built, so it is stated as standing with no year.

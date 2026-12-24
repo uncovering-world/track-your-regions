@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: monument-to-the-discoveries
+ids: {wikidata: Q1133712}
+statements:
+  name: Monument to the Discoveries
+  alias: [Padrão dos Descobrimentos, Monument of the Discoveries, Monumento aos Navegantes]
+  shape: point
+  location: {lat: 38.69368, lon: -9.20569}
+  placed_in: Portugal > Lisbon
+  within: {value: belem, source: "https://pt.wikipedia.org/wiki/Padrão_dos_Descobrimentos"}
+  construction:
+    - {until: "1940", source: "https://pt.wikipedia.org/wiki/Padrão_dos_Descobrimentos", note: "the first one, in materials not meant to last, put up in eight months for the Portuguese World Exhibition"}
+    - {from: "1958-11", until: "1960-10-10", source: "https://en.wikipedia.org/wiki/Monument_of_the_Discoveries", note: "the present one, larger, of concrete and stone"}
+    - {until: "1960-08-05", source: "https://padraodosdescobrimentos.pt/rosa-dos-ventos/", note: "the compass rose on the square, opened that day"}
+    - {until: "1985", source: "https://pt.wikipedia.org/wiki/Padrão_dos_Descobrimentos", note: "the inside made over, with a viewpoint, a hall and exhibition rooms"}
+  maker:
+    - {value: José Ângelo Cottinelli Telmo, role: architect, source: "https://en.wikipedia.org/wiki/Monument_of_the_Discoveries"}
+    - {value: Leopoldo de Almeida, role: artist, source: "https://en.wikipedia.org/wiki/Monument_of_the_Discoveries", note: "the figures"}
+    - {value: António Pardal Monteiro, role: architect, source: "https://en.wikipedia.org/wiki/Monument_of_the_Discoveries", note: "of the building of 1958-1960, after Telmo's death"}
+    - {value: Luís Cristino da Silva, role: architect, source: "https://pt.wikipedia.org/wiki/Padrão_dos_Descobrimentos", note: "the compass rose on the square"}
+    - {value: Edgar Cardoso, role: builder, source: "https://en.wikipedia.org/wiki/Monument_of_the_Discoveries", note: "engineer"}
+    - {value: Ruy Correia, role: builder, source: "https://en.wikipedia.org/wiki/Monument_of_the_Discoveries", note: "engineer"}
+    - {value: António Franco e Abreu, role: builder, source: "https://en.wikipedia.org/wiki/Monument_of_the_Discoveries", note: "engineer"}
+    - {value: Domingos Soares Branco, role: artist, source: "https://en.wikipedia.org/wiki/Monument_of_the_Discoveries", note: "helped Leopoldo de Almeida with the figures; the page writes Soares Branco"}
+    - {value: António Santos, role: artist, source: "https://en.wikipedia.org/wiki/Monument_of_the_Discoveries", note: "helped Leopoldo de Almeida with the figures"}
+  use: {value: exhibition centre and viewpoint, from: "1985", source: "https://pt.wikipedia.org/wiki/Padrão_dos_Descobrimentos"}
+  commemorates: Q133641
+  access: {value: open, source: "https://padraodosdescobrimentos.pt/bilheteira/", note: "daily 10:00-18:00 from October to February, last entry 17:30, and 10:00-19:00 from March to September, last entry 18:30; 10 EUR with the viewpoint, 8.50 EUR over 65, 5 EUR from 13 to 25; the exhibition alone 5 EUR. The square is free to walk on (page of December 2026)"}
+  season_rule: {value: "shut on 1 January, 1 May, 24, 25 and 31 December", source: "https://padraodosdescobrimentos.pt/informacoes/"}
+  visible: something
+  address: "Avenida Brasília, 1400-038 Lisboa"
+  website: "https://padraodosdescobrimentos.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Monument_of_the_Discoveries"
+  stood:
+    - {from: "1940", until: "1943-06", reason: demolished, source: "https://en.wikipedia.org/wiki/Monument_of_the_Discoveries", note: "the first one; the Portuguese article has it taken down in 1958"}
+    - {from: "1960-08-09", source: "https://en.wikipedia.org/wiki/Monument_of_the_Discoveries", note: "the day the present one was opened"}
+  picture: "Lisbonne - Padrão dos Descobrimentos - Closeup.jpg"
+kinds:
+  monuments-and-memorials: {type: monument}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Monument_of_the_Discoveries"
+  - "https://pt.wikipedia.org/wiki/Padrão_dos_Descobrimentos"
+  - "https://de.wikipedia.org/wiki/Padrão_dos_Descobrimentos"
+  - "https://padraodosdescobrimentos.pt/"
+  - "https://padraodosdescobrimentos.pt/bilheteira/"
+  - "https://padraodosdescobrimentos.pt/informacoes/"
+  - "https://padraodosdescobrimentos.pt/rosa-dos-ventos/"
+  - "https://padraodosdescobrimentos.pt/evento/monumento-encerrado/"
+unmodelled: []
+notes: |
+  A slab 56 metres high in the shape of a ship's prow, with Henry the Navigator at the front and 16 figures on the ramp at each side of him. The present one was built for the five hundred years since his death.
+  The English article calls it "a romanticized idealization of the Portuguese exploration that was typical of the Estado Novo regime" of Salazar. The Portuguese one says that the house now holds debates
+  on the colonial themes it calls up. The figures are of kings, seafarers, mapmakers, writers and missionaries.
+  On the square before it lies a compass rose 50 metres across, a gift of South Africa in 1960, with a map of the voyages.
+  In June 2023 the state began the procedure to make monument and rose a National Monument. On 11 November 2026 it was shut for a storm.

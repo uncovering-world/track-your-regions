@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: elevador-da-boca-do-vento
+ids: {wikidata: Q10271772}
+statements:
+  name: Boca do Vento Elevator
+  alias: [Elevador da Boca do Vento, Elevador Panorâmico da Boca do Vento]
+  shape: point
+  location: {lat: 38.68472, lon: -9.15889}
+  placed_in: Portugal > Lisbon > Almada
+  construction: {from: "1999", until: "2000", source: "https://en.wikipedia.org/wiki/Boca_do_Vento_Elevator"}
+  maker:
+    - {value: José Aurélio, role: designer, source: "https://en.wikipedia.org/wiki/Boca_do_Vento_Elevator", note: "sculptor"}
+    - {value: Fidalgo Mineiro, role: architect, source: "https://en.wikipedia.org/wiki/Boca_do_Vento_Elevator"}
+    - {value: Helena Moreira, role: architect, source: "https://en.wikipedia.org/wiki/Boca_do_Vento_Elevator"}
+    - {value: Anabela Felícia, role: architect, source: "https://en.wikipedia.org/wiki/Boca_do_Vento_Elevator"}
+  use: {value: public lift, from: "2000", source: "https://www.cm-almada.pt/conhecer/natureza/elevador-panoramico-da-boca-do-vento"}
+  closure:
+    - {from: "2026-02-02", until: "2026-02-16", source: "https://observador.pt/2026/02/16/mau-tempo-elevador-da-boca-do-vento-em-almada-voltou-esta-segunda-feira-a-funcionar/", note: "for works"}
+    - {from: "2026-03-10", until: "2026-05", source: "https://www.cm-almada.pt/elevador-panoramico-encerrado-temporariamente", note: "for works; it opened again early in May (Elevator World)"}
+  access: {value: open, source: "https://www.cm-almada.pt/conhecer/natureza/elevador-panoramico-da-boca-do-vento", note: "daily 9:30-23:30, last ride 23:15, and free (RFM, May 2026)"}
+  visible: something
+  website: "https://www.cm-almada.pt/conhecer/natureza/elevador-panoramico-da-boca-do-vento"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Boca_do_Vento_Elevator"
+  stood: {from: "2000", source: "https://www.cm-almada.pt/conhecer/natureza/elevador-panoramico-da-boca-do-vento"}
+  picture: "Elevador Panorâmico da Boca do Vento, Almada 06.jpg"
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Boca_do_Vento_Elevator"
+  - "https://pt.wikipedia.org/wiki/Elevador_da_Boca_do_Vento"
+  - "https://www.cm-almada.pt/conhecer/natureza/elevador-panoramico-da-boca-do-vento"
+  - "https://www.cm-almada.pt/elevador-panoramico-encerrado-temporariamente"
+  - "https://observador.pt/2026/02/16/mau-tempo-elevador-da-boca-do-vento-em-almada-voltou-esta-segunda-feira-a-funcionar/"
+  - "https://rfm.pt/atualidade/22952/um-dos-elevadores-mais-iconicos-da-margem-sul-voltou-a-abrir-portas"
+  - "https://elevatorworld.com/news/daily-news/popular-panoramic-elevator-reopens-in-portugal/"
+unmodelled: []
+notes: |
+  A lift with a glass cabin between the old town of Almada and the garden Jardim do Rio at the water, 50 metres below, with a view over the river to Lisbon.
+  The town's own notice of the works of March 2026 was still on its site in December.

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: monastery-of-the-hieronymites-and-tower-of-belem
+ids: {wikidata: Q15229898, whc: "263"}
+statements:
+  name: Monastery of the Hieronymites and Tower of Belém in Lisbon
+  alias: [Hieronymuskloster und Turm von Belém in Lissabon]
+  shape: none
+  placed_in: Portugal > Lisbon
+  wikipedia_url: "https://de.wikipedia.org/wiki/Hieronymuskloster_und_Turm_von_Belém_in_Lissabon"
+  picture: "Jerónimos April 2009-4.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1983", source: "https://de.wikipedia.org/wiki/Hieronymuskloster_und_Turm_von_Belém_in_Lissabon", note: "by the committee's seventh session, in Florence in December 1983"}
+    criterion: [iii, vi]
+    area_ha: {value: 2.66, source: "https://de.wikipedia.org/wiki/Hieronymuskloster_und_Turm_von_Belém_in_Lissabon", note: "the monastery 2.57 ha and the tower 0.09 ha"}
+    buffer_ha: {value: 103, source: "https://de.wikipedia.org/wiki/Hieronymuskloster_und_Turm_von_Belém_in_Lissabon", note: "one zone round both parts; the tower's 44.62 ha were added to the monastery's 58.70 ha in 2008"}
+sources:
+  - "https://de.wikipedia.org/wiki/Hieronymuskloster_und_Turm_von_Belém_in_Lissabon"
+  - "https://mosteirojeronimos.torrebelem.gov.pt/post/1983-patrimonio-da-humanidade"
+  - "https://en.wikipedia.org/wiki/Jerónimos_Monastery"
+  - "https://en.wikipedia.org/wiki/Belém_Tower"
+unmodelled: []
+notes: |
+  The World Heritage property 263 has two parts, which its component records name apart: the monastery (263bis-001) and the tower (263bis-002).
+  A traveller meets it at them, each with its own door and ticket, so its shape is none, and each is written as its component.

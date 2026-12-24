@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: panoramico-de-monsanto
+ids: {wikidata: Q56347206}
+statements:
+  name: Panorâmico de Monsanto
+  alias: [Restaurante Panorâmico de Monsanto, Miradouro Panorâmico de Monsanto]
+  shape: point
+  location: {value: {lat: 38.72862, lon: -9.18484}, source: "https://www.openstreetmap.org/way/171140206", note: "by the map"}
+  placed_in: Portugal > Lisbon
+  within: {value: monsanto-forest-park, source: "https://observador.pt/2024/01/16/cm-lisboa-quer-converter-edificio-panoramico-de-monsanto-em-equipamento-municipal/"}
+  construction: {from: "1964", until: "1967", source: "https://pt.wikipedia.org/wiki/Restaurante_Panorâmico_de_Monsanto"}
+  maker:
+    - {value: Chaves Costa, role: architect, source: "https://pt.wikipedia.org/wiki/Restaurante_Panorâmico_de_Monsanto"}
+    - {value: Manuela Madureira, role: artist, source: "https://pt.wikipedia.org/wiki/Restaurante_Panorâmico_de_Monsanto", note: "a ceramic panel of 1965"}
+    - {value: Luís Dourdil, role: artist, source: "https://pt.wikipedia.org/wiki/Restaurante_Panorâmico_de_Monsanto", note: "a wall painting"}
+    - {value: Manuela Ribeiro Soares, role: artist, source: "https://pt.wikipedia.org/wiki/Restaurante_Panorâmico_de_Monsanto", note: "tiles with Lisbon before 1755"}
+    - {value: Maria Teresa Quirino da Fonseca, role: artist, source: "https://pt.wikipedia.org/wiki/Restaurante_Panorâmico_de_Monsanto", note: "a relief in granite"}
+  use:
+    - {value: restaurant, from: "1968", until: "2001", source: "https://www.dn.pt/sociedade/atividades-municipais-no-panoramico-de-monsanto", note: "with breaks, and later a discotheque, a bingo hall, an office and a store; the Portuguese article has the restaurant opened in 1970"}
+    - {value: viewpoint, from: "2017-09", until: "2023-07", source: "https://www.dn.pt/sociedade/interior/antigo-restaurante-panoramico-de-monsanto-e-agora-miradouro-oficial-de-lisboa-8782911.html", note: "opened by the city; shut again in 2023, as Observador tells"}
+  closure: {from: "2023-07", source: "https://observador.pt/2024/01/16/cm-lisboa-quer-converter-edificio-panoramico-de-monsanto-em-equipamento-municipal/", note: "for safety. No page read tells of a reopening up to December 2026, and none of 2026 speaks of the building"}
+  access: {value: none, source: "https://observador.pt/2024/01/16/cm-lisboa-quer-converter-edificio-panoramico-de-monsanto-em-equipamento-municipal/", note: "shut by the city, by a page of January 2024, the latest found"}
+  visible: something
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Restaurante_Panorâmico_de_Monsanto"
+  stood: {from: "1967", source: "https://pt.wikipedia.org/wiki/Restaurante_Panorâmico_de_Monsanto", note: "the year its frame was finished; the newspapers say 1968"}
+  picture: "Panorâmico Monsanto.jpg"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://www.openstreetmap.org/way/171140206"
+  - "https://pt.wikipedia.org/wiki/Restaurante_Panorâmico_de_Monsanto"
+  - "https://observador.pt/2024/01/16/cm-lisboa-quer-converter-edificio-panoramico-de-monsanto-em-equipamento-municipal/"
+  - "https://www.dn.pt/sociedade/atividades-municipais-no-panoramico-de-monsanto"
+  - "https://www.dn.pt/sociedade/interior/antigo-restaurante-panoramico-de-monsanto-e-agora-miradouro-oficial-de-lisboa-8782911.html"
+  - "https://eco.sapo.pt/2024/01/17/lisboa-quer-converter-edificio-panoramico-de-monsanto/"
+unmodelled: []
+notes: |
+  A round building of concrete on the hill of Montes Claros, put up for the city as a restaurant of luxury with a view all round, by the newspapers; the Portuguese article speaks of 270 degrees. It was left to itself in 2001 and written over by vandals.
+  In January 2024 the city was studying how to turn it into offices and a public building for the environment, and to keep the viewpoint on its top open. Making it sound was put at about 10 million euros, and the architecture at 13 million.

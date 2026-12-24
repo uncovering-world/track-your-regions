@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: big-raccoon-bordalo-ii
+statements:
+  name: Big Raccoon
+  alias: [Big Racoon, Guaxinão]
+  shape: point
+  placed_in: Portugal > Lisbon
+  within: {value: belem, source: "https://streetartnews.net/2015/04/bordalo-ii-creates-big-racoon-stunning.html"}
+  construction: {until: "2015-04", source: "https://streetartnews.net/2015/04/bordalo-ii-creates-big-racoon-stunning.html"}
+  maker: {value: Bordalo II, role: artist, source: "https://www.bordaloii.com/news/re-raccoon"}
+  access: {value: none, source: "https://www.bordaloii.com/news/re-raccoon", note: "no longer at this wall"}
+  visible: nothing
+  stood: {from: "2015-04", until: "2025", reason: removed, source: "https://www.bordaloii.com/news/re-raccoon", note: "taken away by the artist, since the building was to be demolished"}
+  picture: "Bordalo II (2015) - Guaxinão - Big Racoon (22921672160).jpg"
+kinds:
+  public-art: {type: street-art}
+sources:
+  - "https://www.bordaloii.com/news/re-raccoon"
+  - "https://www.bordaloii.com/bigtrashanimals"
+  - "https://streetartnews.net/2015/04/bordalo-ii-creates-big-racoon-stunning.html"
+unmodelled: []
+notes: |
+  One of the first of the artist's Big Trash Animals in Lisbon, made of rubbish for his show at the gallery Arte Periférica in the Centro Cultural de Belém. He calls it probably the work that made him best known at the time.
+  In 2025 he adapted the piece and put it up again in Chelas, in the east of the city, as Re-Raccoon, with the festival Cor de Chelas. Guides that send a reader to Belém for it are out of date.

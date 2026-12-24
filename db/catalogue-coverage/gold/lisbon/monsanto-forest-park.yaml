@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: monsanto-forest-park
+ids: {wikidata: Q14040866}
+statements:
+  name: Monsanto Forest Park
+  alias: [Parque Florestal de Monsanto]
+  shape: area
+  location: {lat: 38.72975, lon: -9.19406}
+  placed_in: Portugal > Lisbon
+  founded: {from: "1934", source: "https://en.wikipedia.org/wiki/Monsanto_Forest_Park", note: "the year of its regulation, under the minister Duarte Pacheco"}
+  maker:
+    - {value: Francisco Keil do Amaral, role: architect, source: "https://en.wikipedia.org/wiki/Monsanto_Forest_Park", note: "the first complete plan of the park"}
+    - {value: Joaquim Rodrigo, role: designer, source: "https://pt.wikipedia.org/wiki/Parque_Florestal_de_Monsanto", note: "forester; the planting"}
+  use: {value: motor-racing circuit, from: "1953", until: "1959", source: "https://pt.wikipedia.org/wiki/Parque_Florestal_de_Monsanto", note: "on its roads, with the Grand Prix of 1959; the German article has the races begin in 1954"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Monsanto_Forest_Park"
+  stood: {from: "193X", source: "https://en.wikipedia.org/wiki/Monsanto_Forest_Park", note: "planted from the 1930s on; no page read gives a day it was opened"}
+  picture: "Monsanto 6.JPG"
+  outline: {osm: relation/12883714}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Monsanto_Forest_Park"
+  - "https://pt.wikipedia.org/wiki/Parque_Florestal_de_Monsanto"
+  - "https://de.wikipedia.org/wiki/Parque_Florestal_de_Monsanto"
+unmodelled: []
+notes: |
+  The largest green space of the city, a planted wood on hills that farming had left almost bare. The idea of planting them was of 1868. The work was done by the youth corps Mocidade Portuguesa, farm workers and prisoners of the fort of Monsanto.
+  The Portuguese article gives it 1000 hectares over seven parishes, the English one over 900 and the German one 800. Within it lies the Ecological Park, of fifty hectares, with an information centre.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tejo-power-station
+ids: {wikidata: [Q968458, Q1054039]}
+statements:
+  name: Tejo Power Station
+  alias: [Central Tejo, Museu da Electricidade, Electricity Museum]
+  shape: point
+  location: {lat: 38.69582, lon: -9.19498}
+  placed_in: Portugal > Lisbon
+  part_of: {value: maat, role: component, source: "https://pt.wikipedia.org/wiki/Museu_de_Arte,_Arquitetura_e_Tecnologia", note: "one of the museum's two houses, on one ticket"}
+  construction:
+    - {from: "1914", until: "1921", source: "https://pt.wikipedia.org/wiki/Central_Tejo", note: "the low pressure buildings, the first phase"}
+    - {from: "1924", until: "1928", source: "https://pt.wikipedia.org/wiki/Central_Tejo", note: "the boiler room enlarged"}
+    - {from: "1928", until: "1930", source: "https://pt.wikipedia.org/wiki/Central_Tejo", note: "a larger nave of the boiler room, the machine room and the substation"}
+    - {from: "1938", until: "1941", source: "https://pt.wikipedia.org/wiki/Central_Tejo", note: "the high pressure building, where the first station had stood"}
+    - {from: "1950", until: "1951", source: "https://pt.wikipedia.org/wiki/Central_Tejo", note: "the high pressure building enlarged for one more boiler"}
+  use:
+    - {value: power station, from: "1909", until: "1975", source: "https://en.wikipedia.org/wiki/Tejo_Power_Station", note: "until 1921 in the first station, now gone; a reserve from 1951, it last ran in 1972 and was shut down officially in 1975"}
+    - {value: electricity museum, from: "1990", source: "https://pt.wikipedia.org/wiki/Central_Tejo", note: "opened again in 2006 after works, and a part of MAAT since 2016"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Lisbon/Belém", note: "on MAAT's ticket; MAAT is open from Wednesday to Monday 10:00-19:00 (Visit Lisboa, December 2026)"}
+  season_rule: {value: "shut on Tuesdays, 1 January, 1 May and 25 December; until 15:00 on 24 and 31 December", source: "https://www.visitlisboa.com/pt-pt/eventos/venus", note: "MAAT's days"}
+  visible: something
+  address: "Avenida Brasília, 1300-598 Lisboa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tejo_Power_Station"
+  stood: {from: "1921", source: "https://en.wikipedia.org/wiki/Tejo_Power_Station", note: "the end of the first phase of the present buildings; the station of 1909 beside them was pulled down in 1938"}
+  picture: "Exterior of Museu da Electricidade 66.jpg"
+kinds:
+  science-and-nature-museums: {}
+  mines-and-industrial-heritage: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tejo_Power_Station"
+  - "https://pt.wikipedia.org/wiki/Central_Tejo"
+  - "https://de.wikipedia.org/wiki/Central_Tejo"
+  - "https://pt.wikipedia.org/wiki/Museu_de_Arte,_Arquitetura_e_Tecnologia"
+  - "https://en.wikivoyage.org/wiki/Lisbon/Belém"
+  - "https://www.visitlisboa.com/pt-pt/eventos/venus"
+unmodelled: []
+notes: |
+  A coal-fired station that lit Lisbon and its region, kept with its boilers and machines. The first station on the ground, of 1909, was drawn by the engineer Lucien Neu and built by Vieillard & Touzet;
+  it ran until 1921 and is gone, so neither is named as a maker of what stands. No architect of the present buildings is named here.

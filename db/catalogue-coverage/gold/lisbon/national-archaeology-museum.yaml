@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-archaeology-museum
+ids: {wikidata: Q1954384}
+statements:
+  name: National Archaeology Museum
+  alias: [Museu Nacional de Arqueologia, Museu Nacional de Arqueologia do Dr. Leite de Vasconcelos]
+  shape: point
+  location: {lat: 38.69728, lon: -9.20706}
+  placed_in: Portugal > Lisbon
+  within: {value: belem, source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/museu-nacional-de-arqueologia", note: "in the western wing of the Jerónimos Monastery, with a door and a ticket of its own"}
+  founded: {from: "1893-12-20", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arqueologia", note: "by royal decree, as the Museu Ethnographico Português, at the wish of José Leite de Vasconcelos"}
+  use:
+    - {value: archaeology museum, from: "1906-04-22", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arqueologia", note: "in this wing; until 1903 in a room of the Academy of Sciences, by the English article. The wing was granted to it on 20 November 1900 and the move began in 1903"}
+  closure: {from: "2022-04-18", source: "https://observador.pt/2026/12/21/museu-nacional-de-arqueologia-celebra-133-anos-com-espectaculo-corpo-instante/", note: "for works on the whole building; still shut on 21 December 2026, with the full reopening estimated for 2030"}
+  access: {value: none, source: "https://observador.pt/2026/12/21/museu-nacional-de-arqueologia-celebra-133-anos-com-espectaculo-corpo-instante/", note: "shut with its permanent displays. One gallery, the Galeria Nascente, was announced to open for a single show on 22 December 2026"}
+  visible: something
+  address: "Praça do Império, 1400-206 Lisboa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Museum_of_Archaeology,_Lisbon"
+  stood: {from: "18XX", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arqueologia", note: "the present wing, neo-Manueline, of the 19th century, where the monks' dormitory was"}
+  picture: "Museo Nacional de Arqueología. Lisboa.jpg"
+kinds:
+  archaeology: {type: museum}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Museum_of_Archaeology,_Lisbon"
+  - "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arqueologia"
+  - "https://de.wikipedia.org/wiki/Museu_Nacional_de_Arqueologia"
+  - "https://www.museusemonumentos.pt/pt/museus-e-monumentos/museu-nacional-de-arqueologia"
+  - "https://mosteirojeronimos.torrebelem.gov.pt/en/mosteiro-dos-jeronimos"
+  - "https://observador.pt/2026/12/21/museu-nacional-de-arqueologia-celebra-133-anos-com-espectaculo-corpo-instante/"
+unmodelled: []
+notes: |
+  The national museum of archaeology, with finds from about 3,200 sites of the country, Roman mosaics and a treasury of ancient gold.
+  The building works of the wing are told in the monastery's file. During the closure the museum shows its finds with other institutions and at times leads visits to the works.
+  A visitor of December 2026 sees the front of the wing alone.

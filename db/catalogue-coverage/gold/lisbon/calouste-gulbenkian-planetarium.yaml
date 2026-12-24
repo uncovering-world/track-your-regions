@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: calouste-gulbenkian-planetarium
+ids: {wikidata: Q10350266}
+statements:
+  name: Navy Planetarium
+  alias: [Calouste Gulbenkian Planetarium, Planetário Calouste Gulbenkian, Planetário de Marinha]
+  shape: point
+  location: {lat: 38.69778, lon: -9.20889}
+  placed_in: Portugal > Lisbon
+  within: {value: belem, source: "https://pt.wikipedia.org/wiki/Planetário_de_Marinha", note: "beside the Jerónimos Monastery"}
+  construction: {from: "1963-09", until: "1965", source: "https://pt.wikipedia.org/wiki/Planetário_de_Marinha"}
+  maker: {value: Frederico George, role: architect, source: "https://pt.wikipedia.org/wiki/Planetário_de_Marinha"}
+  use: {value: planetarium, from: "1965-07-20", source: "https://pt.wikipedia.org/wiki/Planetário_de_Marinha"}
+  access: {value: open, source: "https://cultura.marinha.pt/pt/planetario/planearvisita/horarios", note: "by session, on days other than Monday; the ticket is bought at the Maritime Museum's desk. 7 EUR a session, 3.50 EUR for those of 4 to 12 and over 65; with that museum 12 and 6 EUR. Children under 3 are not let in (price list of 2026)"}
+  season_rule: {value: "shut on Mondays, 1 January, Easter Sunday, 1 May and 25 December", source: "https://cultura.marinha.pt/pt/planetario/planearvisita/horarios"}
+  visible: something
+  address: "Praça do Império, 1400-206 Lisboa"
+  website: "https://cultura.marinha.pt/pt/planetario"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Planetário_de_Marinha"
+  stood: {from: "1965-07-20", source: "https://pt.wikipedia.org/wiki/Planetário_de_Marinha", note: "the day it was opened"}
+  picture: "Planetario gulbenkian 4.jpg"
+kinds:
+  observatories-and-planetariums: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Planetário_de_Marinha"
+  - "https://cultura.marinha.pt/pt/planetario"
+  - "https://cultura.marinha.pt/pt/planetario/planearvisita/horarios"
+  - "https://cultura.marinha.pt/pt/planetario/planearvisita/comochegar"
+  - "https://cultura.marinha.pt/pt/planetario/sobrenos/universariumzeiss"
+  - "https://cultura.marinha.pt/pt/Documents/precarios_2026.pdf"
+unmodelled: []
+notes: |
+  Opened on the tenth anniversary of Calouste Gulbenkian's death; his foundation paid for the first projector, a Zeiss UPP 23/4. The naval officer Eugénio Conceição Silva had the idea.
+  A Zeiss Universarium IX took over in 2004, and a digital picture over the whole dome was added in 2021. The Navy runs it as a part of its museum, and calls it Planetário de Marinha today.

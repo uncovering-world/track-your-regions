@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ajuda-botanical-garden
+ids: {wikidata: Q107183486}
+statements:
+  name: Ajuda Botanical Garden
+  alias: [Jardim Botânico da Ajuda]
+  shape: area
+  location: {lat: 38.70621, lon: -9.20081}
+  placed_in: Portugal > Lisbon
+  within: {value: ajuda, source: "https://pt.wikipedia.org/wiki/Jardim_Botânico_da_Ajuda"}
+  founded: {from: "1768", source: "https://pt.wikipedia.org/wiki/Jardim_Botânico_da_Ajuda", note: "as the Real Jardim Botânico"}
+  maker:
+    - {value: Domingos Vandelli, role: designer, source: "https://pt.wikipedia.org/wiki/Jardim_Botânico_da_Ajuda"}
+    - {value: Júlio Mattiazi, role: designer, source: "https://pt.wikipedia.org/wiki/Jardim_Botânico_da_Ajuda", note: "gardener from Padua, who helped Vandelli"}
+  use: {value: botanical garden, from: "1768", source: "https://pt.wikipedia.org/wiki/Jardim_Botânico_da_Ajuda", note: "of the royal family until the republic, when it was opened to the public"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Lisbon/Belém", note: "daily 9:00-18:00 in winter and 9:00-20:00 in summer, 2 EUR (the guide's words, with no date on them; no page of 2026 read gives hours or a price)"}
+  season_rule: {value: "shut on 1 January and 25 December", source: "https://en.wikipedia.org/wiki/Ajuda"}
+  visible: something
+  address: "Calçada da Ajuda, 1300-010 Lisboa"
+  website: {value: "https://jba.isa.ulisboa.pt/", source: "https://www.isa.ulisboa.pt/site/24", note: "the address the university's own page leads to; not opened, since no terms of it were found"}
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Jardim_Botânico_da_Ajuda"
+  stood: {from: "1768", source: "https://www.visitlisboa.com/en/places/jardim-botanico-da-ajuda"}
+  picture: "Topiary in Jardim Botânico da Ajuda 73.jpg"
+  outline: {osm: relation/8800175}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://pt.wikipedia.org/wiki/Jardim_Botânico_da_Ajuda"
+  - "https://en.wikipedia.org/wiki/Ajuda"
+  - "https://www.isa.ulisboa.pt/site/24"
+  - "https://www.visitlisboa.com/en/places/jardim-botanico-da-ajuda"
+  - "https://en.wikivoyage.org/wiki/Lisbon/Belém"
+unmodelled: []
+notes: |
+  The oldest botanical garden of Portugal, laid out for the royal family beside its palace at Ajuda, to teach the princes and to hold plants from Angola, Brazil and Cape Verde. At the end of the 18th century it had about 5000 species.
+  The French troops ruined most of the collections in 1808. The Escola Politécnica took it over in 1838 and 1839. The architect Cristina Castel-Branco led its recovery from 1996 to 2002. The university's school of agronomy keeps it today.
+  An older web address of the garden now belongs to a site of another trade.
