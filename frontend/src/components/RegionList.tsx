@@ -306,6 +306,7 @@ export function RegionList() {
     setSelectedRegion,
     rootRegions,
     rootRegionsLoading,
+    worldViewsFailed,
   } = useNavigation();
   // The setter alone: this component renders none of the hover, so a mouse
   // move across its rows — or across the map, which writes the same store —
@@ -391,6 +392,9 @@ export function RegionList() {
     // selectedRegion-driven navigation effect.
     setSelectedRegion(region);
   }, [setSelectedRegion]);
+
+  // An empty list here is one nobody read. The page beside it says so (`RegionsFailedNote`).
+  if (worldViewsFailed) return null;
 
   if (isLoading) {
     return <LoadingSpinner />;

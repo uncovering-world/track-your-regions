@@ -17,7 +17,7 @@ export function ReadFailedNote({ children, onRetry, sx }: {
     <Alert
       severity="error"
       sx={sx ?? { mb: 1.5 }}
-      action={<Button color="inherit" size="small" onClick={onRetry}>Try again</Button>}
+      action={<Button color="inherit" size="small" onClick={onRetry} sx={{ whiteSpace: 'nowrap' }}>Try again</Button>}
     >
       {children}
     </Alert>

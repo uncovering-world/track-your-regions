@@ -86,6 +86,8 @@ interface DiscoverExperienceViewProps {
   /** Whether the caller may curate the region itself (#613); each row says whether its place is curated. */
   curatesRegion: boolean;
   isLoading: boolean;
+  /** The tree beside the map never loaded, so nothing in it can be picked. */
+  treeFailed: boolean;
   /** The open kind's rows: a change here is a new set to frame, opening the section is not. */
   experienceSet: Experience[] | undefined;
   /** The open kind's section (ADR-0217 decision 7, `useNoLonger`): its places are drawn while it is open. */
@@ -116,6 +118,7 @@ export function DiscoverExperienceView({
   placeRowOf,
   curatesRegion,
   isLoading,
+  treeFailed,
   experienceSet,
   noLonger,
   onBack,
@@ -671,7 +674,7 @@ export function DiscoverExperienceView({
             opens in, so without it gated the first thing a WebGL-less visitor
             reads is "…to see experiences on the map" sitting on top of the
             explanation of why there is no map. */}
-        {!activeView && isWebGLAvailable() && (
+        {!activeView && !treeFailed && isWebGLAvailable() && (
           <Box
             sx={{
               position: 'absolute',

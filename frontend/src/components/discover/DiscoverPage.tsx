@@ -33,6 +33,7 @@ import { ExperienceDetailPanel } from './ExperienceDetailPanel';
 import { DiscoverPointCard } from './DiscoverPointCard';
 import { locationLabel, pointOfRow } from '../../utils/locationLabel';
 import { partOfPin } from '../experienceMarkers/partOfPin';
+import { RegionsFailedNote } from '../shared/RegionsFailedNote';
 import { kindColor, shortKindName } from '../../utils/kindColors';
 import { nameInKind } from '../../utils/placeKinds';
 import { queryKeys } from '../../api/queryKeys';
@@ -81,7 +82,9 @@ export function DiscoverPage() {
   const { isCurator, isAdmin, isAuthenticated } = useAuth();
   // How the reader's visits paint this view's regions, as Map mode reads them (#2653).
   const { howOf } = useVisitedRegions(selectedWorldView?.id);
-  const { isLoading: worldViewsLoading } = useNavigation();
+  const { isLoading: worldViewsLoading, worldViewsFailed } = useNavigation();
+  // A link that names its world view reads the tree without the list of views, so a tree that came is drawn.
+  const treeFailed = worldViewsFailed && !countsLoading && regionCounts.length === 0;
 
   // Fetch curator scopes (for determining which regions show "+" button)
   const { data: curatorScopes } = useQuery({
@@ -265,16 +268,18 @@ export function DiscoverPage() {
         )}
 
         {/* Region tree list */}
-        <DiscoverRegionList
-          regions={regionCounts}
-          kinds={kinds}
-          isLoading={countsLoading}
-          onNavigate={navigateToRegion}
-          onKindClick={openExperienceView}
-          onAddExperience={canAddToRegion ? handleAddExperience : undefined}
-          canAddToRegion={canAddToRegion}
-          howOf={isAuthenticated ? howOf : undefined}
-        />
+        {treeFailed ? <RegionsFailedNote /> : (
+          <DiscoverRegionList
+            regions={regionCounts}
+            kinds={kinds}
+            isLoading={countsLoading}
+            onNavigate={navigateToRegion}
+            onKindClick={openExperienceView}
+            onAddExperience={canAddToRegion ? handleAddExperience : undefined}
+            canAddToRegion={canAddToRegion}
+            howOf={isAuthenticated ? howOf : undefined}
+          />
+        )}
       </Box>
 
       {/* ── Center Panel: Map + Experience List (always visible, shrinks when detail opens) ── */}
@@ -295,6 +300,7 @@ export function DiscoverPage() {
           placeRowOf={placeRowOf}
           curatesRegion={curatesRegion}
           isLoading={experiencesLoading}
+          treeFailed={treeFailed}
           experienceSet={experienceSet}
           noLonger={noLonger}
           onBack={closeExperienceView}

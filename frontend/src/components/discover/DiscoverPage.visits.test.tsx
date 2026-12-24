@@ -10,8 +10,8 @@
  * visits through (`useVisitedRegions`) over the read's answer, so the spec
  * holds the page's wiring: the panels beside the list are left out.
  */
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { RegionExperienceCount } from '../../api/experiences';
@@ -34,11 +34,13 @@ const TOSCANA = 6975;
 const country = (region_id: number, region_name: string): RegionExperienceCount =>
   ({ region_id, region_name, region_color: null, has_subregions: true, kind_counts: { 1: 3 } });
 
+const COUNTRIES = [country(DENMARK, 'Denmark'), country(FRANCE, 'France'), country(ITALY, 'Italy')];
+let tree = COUNTRIES;
 vi.mock('../../hooks/useDiscoverExperiences', () => ({
   useDiscoverExperiences: () => ({
     worldViewsHere: [], selectedWorldView: { id: ADMINISTRATIVE, name: 'Administrative' }, changeWorldView: () => {},
     breadcrumbs: [], navigateToRegion: () => {}, navigateToBreadcrumb: () => {},
-    regionCounts: [country(DENMARK, 'Denmark'), country(FRANCE, 'France'), country(ITALY, 'Italy')], countsLoading: false,
+    regionCounts: tree, countsLoading: false,
     kinds: [{ id: 1, name: 'UNESCO World Heritage Sites', display_priority: 1, experience_count: '3' }],
     activeKinds: [], levelTotals: {}, activeView: null, openExperienceView: () => {}, closeExperienceView: () => {},
     experiences: [], experiencesLoading: false, placeRowOf: (row: unknown) => row, curatesRegion: false,
@@ -48,7 +50,8 @@ vi.mock('../../hooks/useDiscoverExperiences', () => ({
     selectedLocationsResolved: true, findExperience: () => undefined, tail: null,
   }),
 }));
-vi.mock('../../hooks/useNavigation', () => ({ useNavigation: () => ({ isLoading: false }) }));
+const nav = { isLoading: false, worldViewsFailed: false, retryWorldViews: vi.fn() };
+vi.mock('../../hooks/useNavigation', () => ({ useNavigation: () => nav }));
 // The panels beside the region list have specs of their own.
 vi.mock('./DiscoverExperienceView', () => ({ DiscoverExperienceView: () => null }));
 vi.mock('./ExperienceDetailPanel', () => ({ ExperienceDetailPanel: () => null }));
@@ -107,5 +110,28 @@ describe("Discover's region rows read the visit state (#2653)", () => {
     await waitFor(() => expect(screen.getByText('France')).toBeInTheDocument());
     expect(screen.queryByText(/Visited|Somewhere/)).toBeNull();
     expect(mockFetchStates).not.toHaveBeenCalled();
+  });
+});
+
+describe('Discover where the list of world views never came (#3548)', () => {
+  afterEach(() => { nav.worldViewsFailed = false; tree = COUNTRIES; });
+
+  it('says so in place of the regions, and asks again', () => {
+    nav.worldViewsFailed = true;
+    tree = [];
+    render(<DiscoverPage />, { wrapper });
+
+    expect(screen.getByRole('alert')).toHaveTextContent('The regions did not load');
+    expect(screen.queryByText('France')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(nav.retryWorldViews).toHaveBeenCalledTimes(1);
+  });
+
+  it('draws the tree a link to its world view read without the list', () => {
+    nav.worldViewsFailed = true;
+    render(<DiscoverPage />, { wrapper });
+
+    expect(screen.getByText('France')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 });

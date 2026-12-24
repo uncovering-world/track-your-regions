@@ -9,6 +9,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useAppAddress } from '../hooks/useAppAddress';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { ExperienceProvider, useExperienceContext } from '../hooks/useExperienceContext';
+import { RegionsFailedNote } from './shared/RegionsFailedNote';
 import { RegionCreditLine } from './shared/ViewCreditLine';
 
 // Notify App.tsx about exploration mode changes
@@ -27,7 +28,7 @@ function MapPageTitle() {
 }
 
 export function MainDisplay() {
-  const { selectedRegion, selectedWorldView, worldViews, isLoading } = useNavigation();
+  const { selectedRegion, selectedWorldView, worldViews, isLoading, worldViewsFailed } = useNavigation();
   const { isAuthenticated } = useAuth();
   const { address, go } = useAppAddress();
   const [exploring, setExploring] = useState(false);
@@ -84,6 +85,8 @@ export function MainDisplay() {
   useEffect(() => {
     onExplorationModeChange?.(isExploring);
   }, [isExploring]);
+
+  if (worldViewsFailed) return <RegionsFailedNote />;
 
   // Fresh installation: no custom world views — show setup steps
   if (!isLoading && worldViews.length === 0) {
