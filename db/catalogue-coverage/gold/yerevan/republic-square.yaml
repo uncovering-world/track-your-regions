@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: republic-square
+ids: {wikidata: Q2584192}
+statements:
+  name: Republic Square
+  alias: [Հանրապետության հրապարակ, Hanrapetutyan Hraparak, Hraparak, Lenin Square]
+  shape: area
+  location: {lat: 40.17753, lon: 44.51257}
+  placed_in: Armenia > Yerevan
+  stood: {from: "1940", source: "https://visityerevan.am/places/details/80/en/", note: "the page dates the square 1926-1940; its last house was finished in 1977 by the article, in 1980 by this page"}
+  construction:
+    - {from: "1926", until: "1929", source: "https://hy.wikipedia.org/wiki/Հանրապետության_հրապարակ_(Երևան)", note: "the People's Commissariat of Agriculture, the first part of the Government House"}
+    - {from: "1938", until: "1941", source: "https://hy.wikipedia.org/wiki/Հանրապետության_հրապարակ_(Երևան)", note: "the rest of the Government House; Visit Yerevan has 1935 to 1940"}
+    - {from: "1936", until: "1938", source: "https://visityerevan.am/places/details/531/en/", note: "the third storey on the house of 1929"}
+    - {until: "1940-11-24", source: "https://en.wikipedia.org/wiki/Republic_Square,_Yerevan", note: "the statue of Lenin, taken down on 13 April 1991"}
+    - {from: "1944", until: "1955", source: "https://visityerevan.am/places/details/80/en/", note: "the Second Government House"}
+    - {until: "1953", source: "https://visityerevan.am/places/details/80/en/", note: "the pool with fountains before the museums"}
+    - {from: "1954", until: "1954", source: "https://visityerevan.am/places/details/80/en/", note: "the third storey and the colonnade by which the old boys' gymnasium became the Museums Building"}
+    - {from: "1954", until: "1958", source: "https://visityerevan.am/places/details/80/en/", note: "the Armenia Hotel, now the Marriott, open since 1958; its wings went on into the 1980s"}
+    - {from: "1957", until: "1959", source: "https://visityerevan.am/places/details/80/en/", note: "the wing of the Government House on Melik-Adamyan Street, designed in 1957"}
+    - {from: "1956", until: "1978", source: "https://visityerevan.am/places/details/80/en/", note: "the building of the Trade Unions and the Ministry of Communications, with the Communications House of 1935 behind its front; the English article has 1933 to 1956"}
+    - {until: "1965", source: "https://visityerevan.am/places/details/80/en/", note: "the drinking fountain Seven Springs"}
+    - {until: "1977", source: "https://en.wikipedia.org/wiki/Republic_Square,_Yerevan", note: "the tall block of the National Gallery; 1980 by Visit Yerevan"}
+    - {until: "1981", source: "https://visityerevan.am/places/details/80/en/", note: "the metro station Republic Square"}
+    - {until: "2003", source: "https://visityerevan.am/places/details/80/en/", note: "the stone pattern in the middle, like a carpet"}
+  maker:
+    - {value: Alexander Tamanyan, role: architect, source: "https://en.wikipedia.org/wiki/Republic_Square,_Yerevan", note: "the square, in his plan of 1924, and the first part of the Government House"}
+    - {value: Gevorg Tamanyan, role: architect, source: "https://visityerevan.am/places/details/80/en/", note: "the Government House after his father's death in 1936, and its wing of 1959"}
+    - {value: Mark Grigoryan, role: architect, source: "https://visityerevan.am/places/details/80/en/", note: "the Museums Building, the gallery's block, the hotel, the Trade Unions and Communications building and the pool"}
+    - {value: Eduard Sarapyan, role: architect, source: "https://visityerevan.am/places/details/80/en/", note: "the same, with Mark Grigoryan"}
+    - {value: Eduard Altunyan, role: architect, source: "https://visityerevan.am/places/details/80/en/", note: "took part in the hotel; the page writes Altounyan"}
+    - {value: Levon Melkonyan, role: architect, source: "https://visityerevan.am/places/details/80/en/", note: "took part in the hotel"}
+    - {value: Ashot Ghazaryan, role: architect, source: "https://visityerevan.am/places/details/80/en/", note: "the gallery's block, with the two"}
+    - {value: Samvel Safaryan, role: architect, source: "https://visityerevan.am/places/details/80/en/", note: "the Second Government House"}
+    - {value: Varazdat Arevshatyan, role: architect, source: "https://visityerevan.am/places/details/80/en/", note: "the Second Government House"}
+    - {value: Rafael Israelyan, role: architect, source: "https://visityerevan.am/places/details/80/en/", note: "the Second Government House"}
+    - {value: Nikoghayos Buniatyan, role: architect, source: "https://visityerevan.am/places/details/80/en/", note: "the Communications House of 1935"}
+    - {value: Sergey Merkurov, role: artist, source: "https://en.wikipedia.org/wiki/Republic_Square,_Yerevan", note: "the statue of Lenin"}
+    - {value: Natalia Paremuzova, role: architect, source: "https://en.wikipedia.org/wiki/Republic_Square,_Yerevan", note: "the pedestal of Lenin's statue"}
+    - {value: Levon Vartanov, role: architect, source: "https://en.wikipedia.org/wiki/Republic_Square,_Yerevan", note: "the pedestal, with her; Visit Yerevan writes Vardanov (Vardanyan)"}
+    - {value: Spartak Kntekhtsyan, role: architect, source: "https://visityerevan.am/places/details/80/en/", note: "Seven Springs"}
+    - {value: Jim Torosyan, role: architect, source: "https://visityerevan.am/places/details/80/en/", note: "the metro station"}
+    - {value: Mkrtich Minasyan, role: architect, source: "https://visityerevan.am/places/details/80/en/", note: "the metro station"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Republic_Square,_Yerevan"
+  picture: "Yerevan, Republic Square of Yerevan, Armenia.jpg"
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Republic_Square,_Yerevan"
+  - "https://hy.wikipedia.org/wiki/Հանրապետության_հրապարակ_(Երևան)"
+  - "https://ru.wikipedia.org/wiki/Площадь_Республики_(Ереван)"
+  - "https://visityerevan.am/places/details/80/en/"
+  - "https://visityerevan.am/places/details/531/en/"
+  - "https://mediamax.am/ru/specialprojects/yerevan-XX-century/6339/"
+  - "https://www.yerevan.am/hy/news/handisavorowt-yamb-varhvets-in-glkhavor-tonatsarhi-lowysere/"
+  - "https://armenpress.am/en/article/1268161"
+unmodelled:
+  - fact: "The statue of Lenin from Republic Square lies without its head in the yard behind the Museums Building, and the head is kept in a store"
+    class: part-state
+    missing: "the state of a part of a place that differs from the whole: taken away, or shut to visitors"
+notes: |
+  The main square of Yerevan, an oval and, north of it, a trapezium with the fountains' pool, 3.5 ha together by Visit Yerevan
+  and 3 ha by the English article. Five buildings of pink and yellow tuff on basalt stand round it: the Government House with
+  the clock tower, the Second Government House, the hotel, the building of the Trade Unions and Communications, and the
+  museums.
+  Capitals and cornices take motifs from Armenia's old churches.
+  It was Lenin Square from 1940; the city council voted for the present name on 1 November 1990.
+  Lenin, seven metres of copper, stood on a tall granite pedestal on the south side. The council voted on 28 March 1991 to
+  remove him.
+  On 13 April he was put on a lorry and driven round the square while people cheered. The pedestal stayed until 1996 and was
+  defended as a work of art. A cross of 24 metres with 1700 lamps stood in its place from 31 December 2000 to the end of 2001,
+  and a television screen from 2004 to 2006; since June 2019 there are big clay wine jars.
+  Work on the paving in 2003 laid open cellars of the 18th to 20th centuries, which were covered with sand and asphalt again.
+  Pope Francis and Karekin II prayed here on 25 June 2016 before some 50,000 people, and in April 2018 it was the main place of
+  the rallies of the Velvet Revolution.
+  The city's main Christmas tree stands here: its lights were lit on 12 December 2026.

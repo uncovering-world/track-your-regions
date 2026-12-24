@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: freedom-square
+ids: {wikidata: Q5500627}
+statements:
+  name: Freedom Square
+  alias: [Ազատության հրապարակ, Azatutyan Hraparak, Opera Square, Theatre Square, Theatrical Square, Liberty Square]
+  shape: area
+  location: {lat: 40.18536, lon: 44.51522}
+  placed_in: Armenia > Yerevan
+  outline: {osm: relation/15968635}
+  stood: {from: "193X", source: "https://hy.wikipedia.org/wiki/Ա._Սպենդիարյանի_անվան_օպերայի_և_բալետի_ազգային_ակադեմիական_թատրոն", note: "built together with the opera house, by the square's article; the house was begun in 1930 and its southern hall finished in 1939"}
+  construction:
+    - {until: "1957-11-17", source: "https://visityerevan.am/places/details/101/en/", note: "the statue of Hovhannes Tumanyan"}
+    - {until: "1957-11-17", source: "https://visityerevan.am/places/details/102/en/", note: "the statue of Alexander Spendiaryan"}
+    - {from: "2008", until: "2010-05-24", source: "https://en.wikipedia.org/wiki/Freedom_Square,_Yerevan", note: "the car park of three storeys beneath it; decided on 28 August 2008"}
+    - {until: "2022-11-04", source: "https://en.wikipedia.org/wiki/Freedom_Square,_Yerevan", note: "the monument to the conductor Ohan Duryan, by the square's park"}
+  maker:
+    - {value: Ara Sargsyan, role: artist, source: "https://visityerevan.am/places/details/101/en/", note: "the statue of Tumanyan, and that of Spendiaryan with Ghukas Chubaryan"}
+    - {value: Ghukas Chubaryan, role: artist, source: "https://visityerevan.am/places/details/102/en/", note: "the statue of Spendiaryan"}
+    - {value: Grigor Aghababyan, role: architect, source: "https://visityerevan.am/places/details/101/en/", note: "the statue of Tumanyan, and that of Spendiaryan with Feniks Darbinyan"}
+    - {value: Feniks Darbinyan, role: architect, source: "https://visityerevan.am/places/details/102/en/", note: "the statue of Spendiaryan; the page writes Fenix"}
+    - {value: Getik Baghdasaryan, role: artist, source: "https://en.wikipedia.org/wiki/Freedom_Square,_Yerevan", note: "the monument to Ohan Duryan"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Freedom_Square,_Yerevan"
+  picture: "Freedom Square, Yerevan 01.jpg"
+kinds:
+  squares-and-streets: {type: square}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Freedom_Square,_Yerevan"
+  - "https://hy.wikipedia.org/wiki/Ազատության_հրապարակ_(Երևան)"
+  - "https://ru.wikipedia.org/wiki/Площадь_Свободы_(Ереван)"
+  - "https://hy.wikipedia.org/wiki/Ա._Սպենդիարյանի_անվան_օպերայի_և_բալետի_ազգային_ակադեմիական_թատրոն"
+  - "https://visityerevan.am/places/details/101/en/"
+  - "https://visityerevan.am/places/details/102/en/"
+unmodelled:
+  - fact: "The composer Alexander Spendiaryan is buried in the park round Freedom Square"
+    class: person-tie
+    missing: "a person's tie to the place of burial"
+notes: |
+  The square on the south side of the opera house, between Tumanyan, Teryan, Sayat-Nova and Mashtots, with the two seated
+  bronzes of the poet Tumanyan and the composer Spendiaryan before the theatre's front. It was Theatre Square until 1991. Swan
+  Lake and the park round the opera are beside it.
+  It is where Yerevan protests, and has been called a symbol of democracy. The Karabakh movement filled it from February 1988,
+  and the Soviet police and army shut it several times that year. After the presidential elections of 1996, 2003, 2008 and 2013
+  the opposition gathered here. In the early morning of 1 March 2008 the police broke up a sit-in by force; police and army
+  held the square for some 20 days, and no rally was let in until 17 March 2011. It holds up to 50,000 people.
+  The city had a number of cafes in the green round it taken down in March 2019.

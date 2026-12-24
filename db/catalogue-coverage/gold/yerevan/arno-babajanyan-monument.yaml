@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arno-babajanyan-monument
+ids: {wikidata: Q20513673}
+statements:
+  name: Arno Babajanyan Monument
+  alias: [Առնո Բաբաջանյանի հուշարձան, Statue of Arno Babajanyan]
+  shape: point
+  location: {lat: 40.18395, lon: 44.51553}
+  placed_in: Armenia > Yerevan
+  within: {value: freedom-square, source: "https://en.wikipedia.org/wiki/Freedom_Square,_Yerevan", note: "on the shore of Swan Lake"}
+  stood: {from: "2003-07-04", source: "https://visityerevan.am/places/details/104/en/", note: "the unveiling"}
+  maker:
+    - {value: Davit Bejanyan, role: artist, source: "https://visityerevan.am/places/details/104/en/"}
+    - {value: Levon Igityan, role: architect, source: "https://visityerevan.am/places/details/104/en/"}
+  commemorates: {value: Q694123, source: "https://visityerevan.am/places/details/104/en/", note: "the composer and pianist Arno Babajanyan"}
+  access: open
+  visible: something
+  wikipedia_url: "https://ru.wikipedia.org/wiki/Памятник_Арно_Бабаджаняну"
+  picture: "Arno Babajanyan.JPG"
+kinds:
+  monuments-and-memorials: {type: monument}
+  public-art: {type: sculpture}
+sources:
+  - "https://ru.wikipedia.org/wiki/Памятник_Арно_Бабаджаняну"
+  - "https://visityerevan.am/places/details/104/en/"
+  - "https://en.wikipedia.org/wiki/Freedom_Square,_Yerevan"
+unmodelled: []
+notes: |
+  The composer leans far back at his grand piano, his arms thrown up over it, in bronze on granite, 2.8 m high, at the corner of
+  Teryan and Tumanyan streets.
+  It was put up twice. The first form, of a year before, was soon taken away when people found fault with its huge hands and
+  nose.

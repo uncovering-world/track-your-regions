@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: saint-gregory-the-illuminator-cathedral
+ids: {wikidata: Q2942349}
+statements:
+  name: Saint Gregory the Illuminator Cathedral
+  alias: [Սուրբ Գրիգոր Լուսավորիչ մայր եկեղեցի, Surp Grigor Lusavorich Cathedral, Yerevan Cathedral]
+  shape: point
+  location: {lat: 40.17194, lon: 44.51667}
+  placed_in: Armenia > Yerevan
+  within: {value: circular-park, source: "https://visityerevan.am/places/details/45/en/", note: "in its south-eastern part"}
+  stood: {from: "2001-09-23", source: "https://en.wikipedia.org/wiki/Saint_Gregory_the_Illuminator_Cathedral,_Yerevan", note: "the consecration"}
+  construction: {from: "1997-04-07", until: "2001", source: "https://en.wikipedia.org/wiki/Saint_Gregory_the_Illuminator_Cathedral,_Yerevan", note: "the day is the blessing of the foundation; the ground was made ready from 29 February 1996, by the Armenian article"}
+  maker: {value: Stepan Kyurkchyan, role: architect, source: "https://en.wikipedia.org/wiki/Saint_Gregory_the_Illuminator_Cathedral,_Yerevan"}
+  dedicated_to: {value: Q309953, source: "https://en.wikipedia.org/wiki/Saint_Gregory_the_Illuminator_Cathedral,_Yerevan"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/gregory-illuminator-cathedral", note: "free, daily 09:00-19:00, read on 24 December 2026. Women are expected to cover their knees and hair in Armenian churches, by Barev Armenia"}
+  visible: something
+  website: {value: "http://lusavorich.am/", source: "https://en.wikivoyage.org/wiki/Yerevan", note: "not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Saint_Gregory_the_Illuminator_Cathedral,_Yerevan"
+  picture: "Saint Gregory the Illuminator Cathedral, Yerevan (2026).jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/Saint_Gregory_the_Illuminator_Cathedral,_Yerevan"
+  - "https://hy.wikipedia.org/wiki/Սուրբ_Գրիգոր_Լուսավորիչ_մայր_եկեղեցի_(Երևան)"
+  - "https://ru.wikipedia.org/wiki/Собор_Святого_Григория_Просветителя_(Ереван)"
+  - "https://visityerevan.am/places/details/45/en/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/gregory-illuminator-cathedral"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://barevarmenia.com/faq/clothing-rules-in-armenia/"
+unmodelled: []
+notes: |
+  The largest church of Armenia, with 1,700 places, built for the 1,700 years since the country took Christianity as its faith.
+  It stands on a rise in the south-east of the Circular Park.
+  Two chapels with 150 places each are joined to it, of King Tiridates III and Queen Ashkhen, who helped Gregory the
+  Illuminator to turn the country to Christianity. The top of the cross is 54 m above the ground; the Armenian
+  article has 56 m up to the foot of the cross.
+  In it are relics of Saint Gregory from a church in Naples, which Pope John Paul II gave to Catholicos Karekin II in the
+  Vatican on 11 November 2000.
+  The church was paid for by the Manoogian family, the chapels by the Nazarian and Gevorgian families and the bell tower by
+  Eduardo Eurnekian.

@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yerevan-cascade
+ids: {wikidata: Q2940844}
+statements:
+  name: Yerevan Cascade
+  alias: [Կասկադ, Կասկադ համալիր, Cascade Complex, Kaskad]
+  shape: area
+  location: {lat: 40.19138, lon: 44.51552}
+  placed_in: Armenia > Yerevan
+  outline: {osm: way/83688503}
+  stood: {from: "198X", source: "https://cmf.am/en/cafesjian-center-for-the-arts", note: "the lower stair, built in the 1980s and left off with the earthquake of 1988 and the end of the Soviet Union in 1991; there was never an opening, by the English article"}
+  construction:
+    - {from: "1980", until: "1991", source: "https://en.wikipedia.org/wiki/Yerevan_Cascade", note: "the stair and the halls beneath it; the ground was made ready from 1971. Visit Yerevan and the Armenian article have the work begin in 1976"}
+    - {from: "2002", until: "2009", source: "https://cmf.am/en/cafesjian-center-for-the-arts", note: "nearly every part renewed, and the halls fitted out for the Cafesjian Center"}
+    - {until: "2011", source: "https://visityerevan.am/places/details/700/en/", note: "the monument Armenia is the First Christian State, on the top platform"}
+  maker:
+    - {value: Jim Torosyan, role: architect, source: "https://cmf.am/en/cafesjian-center-for-the-arts"}
+    - {value: Sargis Gurzadyan, role: architect, source: "https://cmf.am/en/cafesjian-center-for-the-arts"}
+    - {value: Aslan Mkhitaryan, role: architect, source: "https://cmf.am/en/cafesjian-center-for-the-arts"}
+    - {value: Alexander Tamanyan, role: architect, source: "https://cmf.am/en/cafesjian-center-for-the-arts", note: "the idea, in his city plan of 1924"}
+  access: {value: open, source: "https://absolutearmenia.com/yerevan-attractions/", note: "the outer stair at all hours, free; the escalators inside every day 8:00-20:00 by the Cafesjian Center, free; the center is closed on state holidays and shuts at 19:00 on their eves (December 2026)"}
+  visible: something
+  address: "10 Tamanyan Street, Yerevan"
+  website: "https://cmf.am/en/cafesjian-center-for-the-arts"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yerevan_Cascade"
+  picture: "Cascade, Yerevan, July 2023 17 27 24 039000.jpeg"
+kinds:
+  squares-and-streets: {type: stairway}
+  architecture: {}
+  viewpoints: {}
+sources:
+  - "https://cmf.am/en/cafesjian-center-for-the-arts"
+  - "https://cmf.am/en/visit-cca"
+  - "https://en.wikipedia.org/wiki/Yerevan_Cascade"
+  - "https://hy.wikipedia.org/wiki/Կասկադ_համալիր"
+  - "https://visityerevan.am/places/details/51/en/"
+  - "https://visityerevan.am/places/details/700/en/"
+  - "https://absolutearmenia.com/yerevan-attractions/"
+  - "https://armenpress.am/en/article/1232943"
+unmodelled:
+  - fact: "The upper part of the Cascade was never built, and its ground is a building site"
+    class: part-state
+    missing: "the state of a part of a place that differs from the whole: unfinished, or shut to visitors"
+notes: |
+  A stair of white travertine up the hillside from Tamanyan's garden towards the Kanaker heights: 572 steps, 50 m wide, on a
+  slope of 15 degrees, with terraces, pools, reliefs and sculptures. Under it run escalators, past the halls of the Cafesjian
+  Center for the Arts. From the top one looks over the opera and the city to Mount Ararat.
+  Between the top platform and the obelisk of 1967 above it lies the unfinished part, 78 m high. A pit was dug there for a
+  museum in the 2000s and left in the crisis of 2008. The government approved a new project on 23 October 2025, and the city
+  signed the contract with the firm GTB Development on 5 December 2025: a concert hall of 1,000 seats, a museum of modern art
+  and open terraces, after a design of the French architect Jean-Michel Wilmotte.
+  An older, small cascade of the 1960s, with a mosaic of leaping fish by Derenik Danielyan, stood at the foot and was taken
+  down for this one in the 1980s.

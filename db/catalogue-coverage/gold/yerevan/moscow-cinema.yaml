@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moscow-cinema
+ids: {wikidata: Q4303720}
+statements:
+  name: Moscow Cinema
+  alias: [Մոսկվա կինոթատրոն, Kino Moscow, Kino Moskva]
+  shape: point
+  location: {value: {lat: 40.18184, lon: 44.51726}, source: "https://hy.wikipedia.org/wiki/Մոսկվա_կինոթատրոն"}
+  placed_in: Armenia > Yerevan
+  within: {value: charles-aznavour-square, source: "https://en.wikipedia.org/wiki/Charles_Aznavour_Square,_Yerevan"}
+  stood: {from: "1936-12-12", source: "https://hy.wikipedia.org/wiki/Մոսկվա_կինոթատրոն", note: "the opening"}
+  construction:
+    - {from: "1935", until: "1936", source: "https://hy.wikipedia.org/wiki/Մոսկվա_կինոթատրոն"}
+    - {from: "1960", until: "1960", source: "https://hy.wikipedia.org/wiki/Մոսկվա_կինոթատրոն", note: "a rebuilding"}
+    - {until: "1966", source: "https://mediamax.am/am/news/yerevan/60855/", note: "the open-air hall behind"}
+    - {from: "1983", until: "1983", source: "https://en.wikipedia.org/wiki/Moscow_Cinema", note: "a rebuilding, with the reliefs of films on the front"}
+  maker:
+    - {value: Tiran Yerkanyan, role: architect, source: "https://hy.wikipedia.org/wiki/Մոսկվա_կինոթատրոն"}
+    - {value: Gevorg Kochar, role: architect, source: "https://hy.wikipedia.org/wiki/Մոսկվա_կինոթատրոն", note: "the first building and that of 1960"}
+    - {value: Telman Gevorgyan, role: architect, source: "https://visityerevan.am/places/details/545/en/", note: "the open-air hall, and the rebuilding of 1960 by the Armenian article"}
+    - {value: Spartak Kntekhtsyan, role: architect, source: "https://visityerevan.am/places/details/545/en/", note: "the open-air hall"}
+    - {value: Baghdasar Arzumanyan, role: architect, source: "https://hy.wikipedia.org/wiki/Մոսկվա_կինոթատրոն", note: "1983"}
+    - {value: Z. Zakaryan, role: architect, source: "https://hy.wikipedia.org/wiki/Մոսկվա_կինոթատրոն", note: "1983"}
+    - {value: Areg Israelyan, role: architect, source: "https://hy.wikipedia.org/wiki/Մոսկվա_կինոթատրոն", note: "1983"}
+    - {value: Arsen Melikyan, role: architect, source: "https://hy.wikipedia.org/wiki/Մոսկվա_կինոթատրոն", note: "1983"}
+    - {value: Hovhannes Minasyan, role: artist, source: "https://visityerevan.am/places/details/545/en/", note: "the mosaic of the pool in the open-air hall"}
+  use: {value: cinema, from: "1936-12-12", source: "https://hy.wikipedia.org/wiki/Մոսկվա_կինոթատրոն", note: "shut for about a year after it was sold in 1999, and open again on 3 September 2000 by Visit Yerevan"}
+  access: {value: open, source: "https://kinomoscow.am/", note: "every day, the ticket office 10:00-22:00; tickets are sold online too, for 1,000 to 5,000 dram (AMD) by the hall and the hour on 24 December 2026, with a special price marked for Monday to Wednesday, 28 to 30 December; one child under 5 goes in free, and of two one pays"}
+  visible: something
+  address: "18 Abovyan Street, Yerevan"
+  website: "https://kinomoscow.am/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moscow_Cinema"
+  picture: "Moscow cinema in Yerevan.jpg"
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+sources:
+  - "https://kinomoscow.am/"
+  - "https://kinomoscow.am/am/terms-and-conditions"
+  - "https://en.wikipedia.org/wiki/Moscow_Cinema"
+  - "https://hy.wikipedia.org/wiki/Մոսկվա_կինոթատրոն"
+  - "https://ru.wikipedia.org/wiki/Москва_(кинотеатр,_Ереван)"
+  - "https://en.wikipedia.org/wiki/Charles_Aznavour_Square,_Yerevan"
+  - "https://visityerevan.am/places/details/545/en/"
+  - "https://visityerevan.am/places/details/756/en/"
+  - "https://mediamax.am/am/news/yerevan/60855/"
+  - "https://mediamax.am/ru/news/yerevan-XX-century/5055"
+  - "https://mediamax.am/en/news/yerevan/1029/"
+  - "https://armenpress.am/hy/article/1258612"
+  - "https://eurasianet.org/armenia-yerevan-architectural-debate-pits-church-against-preservationists"
+unmodelled:
+  - fact: "The open-air hall of the Moscow Cinema is shut and waits for its restoration"
+    class: part-state
+    missing: "the state of a part of a place that differs from the whole: shut, or under repair"
+notes: |
+  The first cinema of Armenia with two halls, of grey basalt and pale stone, with scenes of Soviet and Armenian films on its
+  front: Pepo, Davit Bek, Sayat-Nova, Chapaev. It opened with Pepo, the first Armenian film with sound. It has halls of 491,
+  350, 49 and 35 seats. The All-Union Film Festival of 1978 was held in it, and the Golden Apricot has been since 2004.
+  The church of Saints Paul and Peter, put up after the earthquake of 1679, was pulled down in the 1930s and the cinema stands
+  in its place.
+  The open-air hall, on the east side, was made for some 850 people in a small space. The architect Sarhat Petrosyan has
+  called the cinema one of the best examples of Yerevan's modern architecture.
+  In February 2010 a decree of the government was to have it pulled down and Saints Paul and Peter built again; thousands
+  signed against it and the plan was frozen.
+  In August 2026 the city began a project to restore it: the ground was cleared of later sheds and the structure was being
+  examined. The architect Aghasi Kntekhtsyan hoped that the work itself could begin in 2027. Its terrace was taken down in the
+  late 1980s.

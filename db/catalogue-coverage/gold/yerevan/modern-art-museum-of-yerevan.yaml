@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: modern-art-museum-of-yerevan
+ids: {wikidata: Q16381622}
+statements:
+  name: Modern Art Museum of Yerevan
+  alias: [Երևանի ժամանակակից արվեստի թանգարան, Yerevan Modern Art Museum, Yerevan Museum of Modern Art]
+  shape: point
+  location: {lat: 40.17972, lon: 44.50528}
+  placed_in: Armenia > Yerevan
+  founded: {from: "1972", source: "https://mamy.am/en"}
+  use: {value: museum, from: "1972", source: "https://mamy.am/en", note: "no page read says whether it has been in this house from the first; since 2007 young artists have been shown in its new building, by Visit Yerevan"}
+  access: {value: open, source: "https://mamy.am/contact", note: "Tuesday to Sunday 11:00-18:00, the ticket desk to 17:30; closed on Mondays, on national holidays and on days of remembrance, and shut an hour earlier on their eves. 1,500 dram (AMD), students 1,000, pupils 500, pensioners and children under school age free; free for all on the last Saturday of the month; a guide 2,000 in Armenian, 4,000 in English or Russian (December 2026)"}
+  visible: something
+  address: "7 Mashtots Avenue, Yerevan"
+  website: "https://mamy.am/en"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Modern_Art_Museum_of_Yerevan"
+  picture: "Modern Art Museum, Yerevan0561.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://mamy.am/en"
+  - "https://mamy.am/contact"
+  - "https://visityerevan.am/places/details/58/en/"
+  - "https://en.wikipedia.org/wiki/Modern_Art_Museum_of_Yerevan"
+  - "https://ru.wikipedia.org/wiki/Музей_современного_искусства_(Ереван)"
+  - "https://visityerevan.am/uinfo/details/15/en/"
+unmodelled: []
+notes: |
+  The first museum of modern art in the Soviet Union, made by the critic Henrik Igityan, who led it for 37 years, with the help
+  of the mayor Grigor Hasratyan. It opened with works that the Armenian artists of the 1960s gave themselves: Minas Avetisyan,
+  Ashot Hovhannisyan, Hakob Hakobyan, Harutyun Galentz, the brothers Elibekyan and others. Later came the painters of the 1980s
+  and sculptures by Emil Kazaz.
+  No page read says when the house was built. Visit Yerevan has the museum closed on Sundays too.
+  The holidays of this winter are 31 December and 1, 2, 6 and 7 January.

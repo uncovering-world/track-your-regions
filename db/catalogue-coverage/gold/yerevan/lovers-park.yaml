@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lovers-park
+ids: {wikidata: Q13054738}
+statements:
+  name: Lovers' Park
+  alias: [Սիրահարների այգի, Siraharneri aygi, Lovers' Park Yerevan, Pushkin Park]
+  shape: area
+  location: {lat: 40.19139, lon: 44.50611}
+  placed_in: Armenia > Yerevan
+  outline: {osm: way/32401461}
+  stood: {from: "17XX", source: "https://visityerevan.am/places/details/268/en/", note: "by the English and Armenian articles as the gardens of Kozern; a public park since 1949 at the latest"}
+  construction:
+    - {until: "1949", source: "https://en.wikipedia.org/wiki/Lovers'_Park_(Yerevan)", note: "laid out anew as Pushkin Park"}
+    - {from: "2006", until: "2008-10-17", source: "https://visityerevan.am/places/details/268/en/", note: "the garden of today; the day is the opening, November 2008 by the English article"}
+    - {until: "2010", source: "https://en.wikipedia.org/wiki/Lovers'_Park_(Yerevan)", note: "the statue of the poet Gevorg Emin"}
+    - {until: "2014", source: "https://en.wikipedia.org/wiki/Lovers'_Park_(Yerevan)", note: "the Obsidian Heart"}
+  maker:
+    - {value: Pierre Rambach, role: designer, source: "https://visityerevan.am/places/details/268/en/", note: "the garden of today"}
+    - {value: Ashot Aramyan, role: artist, source: "https://en.wikipedia.org/wiki/Lovers'_Park_(Yerevan)", note: "Gevorg Emin"}
+    - {value: Jean-Michel Othoniel, role: artist, source: "https://en.wikipedia.org/wiki/Lovers'_Park_(Yerevan)", note: "the Obsidian Heart; the page writes Othonie"}
+    - {value: Hripsime Simonyan, role: artist, source: "https://www.bg.am/en/history/", note: "the statue Armenuhi"}
+    - {value: Nadim Karam, role: artist, source: "https://www.bg.am/en/history/", note: "Trio Elephants"}
+  access: {value: open, source: "https://www.bg.am/hy/garden-rules-am/", note: "free, every day: the main gate and that by the metro 06:00-02:00, from 1 December to 31 March 07:00-01:00; the gates on Demirchyan Street and Proshyan Lane 07:00-19:00. No dogs, and no walking on the grass (December 2026)"}
+  visible: something
+  address: "21 Marshal Baghramyan Avenue, Yerevan"
+  website: "https://www.bg.am/en"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lovers'_Park_(Yerevan)"
+  picture: "Lovers Park Yerevan Armenia.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://www.bg.am/en"
+  - "https://www.bg.am/en/history/"
+  - "https://www.bg.am/hy/garden-rules-am/"
+  - "https://www.bg.am/hy/faq-am/"
+  - "https://visityerevan.am/places/details/268/en/"
+  - "https://en.wikipedia.org/wiki/Lovers'_Park_(Yerevan)"
+  - "https://hy.wikipedia.org/wiki/Սիրահարների_այգի"
+unmodelled: []
+notes: |
+  A small park on Baghramyan Avenue, 1.6 ha, made over in the Japanese manner by the garden designer Pierre Rambach at the cost
+  of the Boghossian Foundation, which looks after it. It has four waterfalls, two by the owner's page, a pond with two
+  islets, bridges, stones set in groups, a small open-air theatre and a cafe, and no steps, so that wheelchairs get everywhere.
+  The ground was the gardens of Kozern, a suburb with a graveyard and a chapel; the map of 1906 to 1911 shows it without a
+  name. It was Pushkin Park from 1949 and Friendship Park from 1970. It has had the present name since 1995, because couples
+  had long met here.
+  The metro station Marshal Baghramyan, of 1981, opens at its north-west corner. The parliament and the president's house are
+  close by.

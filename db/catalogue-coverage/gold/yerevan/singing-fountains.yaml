@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: singing-fountains
+statements:
+  name: Singing Fountains
+  alias: [Dancing Fountains]
+  shape: point
+  location: {value: {lat: 40.178247, lon: 44.513475}, source: "https://en.wikivoyage.org/wiki/Yerevan"}
+  placed_in: Armenia > Yerevan
+  within: {value: republic-square, source: "https://visityerevan.am/places/details/736/en/", note: "in the pool before the History Museum and the National Gallery"}
+  stood: {from: "1953", source: "https://visityerevan.am/places/details/736/en/", note: "the pool with its fountains; they sing since 1970"}
+  construction:
+    - {until: "1953", source: "https://visityerevan.am/places/details/736/en/", note: "the pool"}
+    - {until: "1970", source: "https://visityerevan.am/places/details/736/en/", note: "the fountains with music and coloured light"}
+  maker:
+    - {value: Mark Grigoryan, role: architect, source: "https://visityerevan.am/places/details/736/en/", note: "the pool"}
+    - {value: Eduard Sarapyan, role: architect, source: "https://visityerevan.am/places/details/736/en/", note: "the pool"}
+    - {value: Abraham Abrahamyan, role: designer, source: "https://visityerevan.am/places/details/736/en/", note: "the play of music, light and water"}
+  season: {value: "open:04/11", source: "https://visityerevan.am/places/details/736/en/", note: "from April to early November by this page; from May to October by Absolute Armenia"}
+  season_rule: {value: "Most evenings in the season", source: "https://en.wikivoyage.org/wiki/Yerevan", note: "21:00-22:00 daily by the listing; no page of the hours of 2026 was found"}
+  access: {value: open, source: "https://absolutearmenia.com/yerevan-attractions/", note: "free, from the square; the page's hours are of 2026"}
+  visible: something
+  picture: "Republic Square of Yerevan, the singing fountains.jpg"
+kinds:
+  public-art: {type: fountain}
+sources:
+  - "https://visityerevan.am/places/details/736/en/"
+  - "https://visityerevan.am/places/details/80/en/"
+  - "https://en.wikipedia.org/wiki/Republic_Square,_Yerevan"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://absolutearmenia.com/yerevan-attractions/"
+  - "https://mediamax.am/ru/specialprojects/yerevan-XX-century/7169/"
+unmodelled: []
+notes: |
+  Jets of water that rise, fall and change colour to music on summer evenings, classical and modern. In winter they are still.
+  The radio engineer Abraham Abrahamyan, who had come from Kharkov in 1969, and his group made them for the 50th anniversary of
+  Soviet rule in Armenia, and had the republic's State Prize for them in 1978. They were the first of the kind in the USSR, by
+  Visit Yerevan; the group then built others in Moscow, Batumi, Sochi and Kharkov.
+  After years in which they did not run, the French firm Aquatique Show International renewed them for some 1.4 million euros,
+  and they played again in September 2007. The firm added to them in 2011.

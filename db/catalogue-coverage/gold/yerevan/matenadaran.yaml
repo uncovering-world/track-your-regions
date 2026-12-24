@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: matenadaran
+ids: {wikidata: Q1322278}
+statements:
+  name: Matenadaran
+  alias: [Մատենադարան, Mesrop Mashtots Institute of Ancient Manuscripts]
+  shape: point
+  location: {lat: 40.19207, lon: 44.52113}
+  placed_in: Armenia > Yerevan
+  founded: {from: "1921-02-05", source: "https://en.wikipedia.org/wiki/Matenadaran", note: "as an institute at Etchmiadzin, on the library of the catholicosate that the state had taken on 17 December 1920; made the institute of manuscripts on 3 March 1959"}
+  stood: {from: "1957", source: "https://visityerevan.am/places/details/52/en/", note: "1957-58 by the English article, which has the inside finished between 1957 and 1959"}
+  construction:
+    - {from: "1945", until: "1957", source: "https://visityerevan.am/places/details/52/en/", note: "the main house; the work stood still from 1947 to 1953 by the English article"}
+    - {until: "1962", source: "https://visityerevan.am/places/details/52/en/", note: "the group of Mesrop Mashtots and his pupil Koryun"}
+    - {from: "1963", until: "1967", source: "https://visityerevan.am/places/details/52/en/", note: "the six statues of scholars before the front"}
+    - {until: "1978", source: "https://visityerevan.am/places/details/52/en/", note: "the book stores on the northern slope; in the 1980s by the Armenian article"}
+    - {until: "1989", source: "https://hy.wikipedia.org/wiki/Մատենադարան", note: "the wing for the scholars' work"}
+    - {from: "2009-05-14", until: "2011-09-20", source: "https://hy.wikipedia.org/wiki/Մատենադարան", note: "the new building behind; first begun in 1987, or in 1988 by Visit Yerevan, and stopped by the earthquake of December 1988"}
+  maker:
+    - {value: Mark Grigoryan, role: architect, source: "https://visityerevan.am/places/details/52/en/"}
+    - {value: Arthur Meschian, role: architect, source: "https://visityerevan.am/places/details/52/en/", note: "the new building"}
+    - {value: Van Khachatur, role: artist, source: "https://visityerevan.am/places/details/52/en/", note: "the mosaic of the Battle of Avarayr and the frescoes over the stair"}
+    - {value: Hmayak Bdeyan, role: artist, source: "https://visityerevan.am/places/details/52/en/", note: "forty works of ceramics inside, of 1961, and the sculptures Pen and Flowering, of 1977"}
+    - {value: Ghukas Chubaryan, role: artist, source: "https://visityerevan.am/places/details/52/en/", note: "Mashtots with Koryun, and Mkhitar Gosh"}
+    - {value: Grigor Badalyan, role: artist, source: "https://visityerevan.am/places/details/52/en/", note: "Anania Shirakatsi"}
+    - {value: Yerem Vardanyan, role: artist, source: "https://visityerevan.am/places/details/52/en/", note: "Movses Khorenatsi"}
+    - {value: Arsham Shahinyan, role: artist, source: "https://visityerevan.am/places/details/52/en/", note: "Toros Roslin"}
+    - {value: Suren Nazaryan, role: artist, source: "https://visityerevan.am/places/details/52/en/", note: "Frik"}
+    - {value: Arsham Grigoryan, role: artist, source: "https://visityerevan.am/places/details/52/en/", note: "Grigor Tatevatsi"}
+  use:
+    - {value: library, from: "1959", source: "https://visityerevan.am/places/details/52/en/", note: "the store of manuscripts and its institute"}
+    - {value: museum, source: "https://visityerevan.am/places/details/52/en/", note: "the main house has been given over to it since the new building was made"}
+  access: {value: open, source: "https://absolutearmenia.com/yerevan-attractions/", note: "Tuesday to Saturday from 10:00, by that page to 17:00 in one place and 17:30 in another, by Hyur Service to 16:30; closed on Sundays and Mondays; 3,000 dram (AMD), students free on Fridays (2026)"}
+  visible: something
+  address: "53 Mashtots Avenue, Yerevan"
+  website: {value: "http://www.matenadaran.am/", source: "https://en.wikivoyage.org/wiki/Yerevan", note: "not opened: the site refuses programs that read it"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Matenadaran"
+  picture: "2014 Erywań, Matenadaran (18).jpg"
+kinds:
+  history-museums: {}
+  universities-and-libraries: {}
+sources:
+  - "https://visityerevan.am/places/details/52/en/"
+  - "https://en.wikipedia.org/wiki/Matenadaran"
+  - "https://hy.wikipedia.org/wiki/Մատենադարան"
+  - "https://absolutearmenia.com/yerevan-attractions/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/matenadaran-museum-ancient-manuscripts"
+  - "https://hyurservice.com/en/armenia-travel-blog/museums-of-yerevan"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+unmodelled: []
+notes: |
+  The store of Armenia's old manuscripts, some 23,000 of them, in Armenian, Greek, Arabic, Persian, Latin and other tongues,
+  and 300,000 papers by Visit Yerevan, over 500,000 by the English article.
+  The collection has been on UNESCO's Memory of the World register since 1997. The name means a store of manuscripts.
+  It goes back to the library of the catholicosate at Etchmiadzin, which was brought to Yerevan in 1939 and kept in the Public
+  Library until this house was ready.
+  Among what is shown are the largest of the books, the Msho Charentir, nearly 30 kg in weight, and the smallest, under 20 g.
+  The house is a block of grey basalt on a slope at the head of Mashtots Avenue, 22.4 m high, its front drawn after a church
+  porch at Ani. Below it sits Mashtots with the letters he made. A dragon stone, cross-stones and other old stones from all
+  over the country are in the open halls at its sides. It has had the name of Mashtots since 1962. The statues before the front
+  were restored in 2025.
+  No page read gives the hours of the holidays.

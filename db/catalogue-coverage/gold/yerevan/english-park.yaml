@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: english-park
+ids: {wikidata: Q15216664}
+statements:
+  name: English Park
+  alias: [Անգլիական այգի, Angliakan aygi, Komaygi, Theatre Park]
+  shape: area
+  location: {lat: 40.17417, lon: 44.50806}
+  placed_in: Armenia > Yerevan
+  outline: {osm: relation/15708613}
+  stood: {from: "1850", source: "https://visityerevan.am/places/details/267/en/", note: "founded; in the 1860s by the English article. It was opened after its rebuilding on 3 October 1910"}
+  construction:
+    - {from: "1898", until: "1910-10-03", source: "https://visityerevan.am/places/details/267/en/", note: "laid out anew under the mayors Isahak and Hovhannes Melik-Aghamalyan"}
+    - {until: "1938", source: "https://hy.wikipedia.org/wiki/Անգլիական_այգի_(Երևան)", note: "the house of the Sundukyan theatre in the park"}
+    - {until: "1976", source: "https://en.wikipedia.org/wiki/English_Park,_Yerevan", note: "the statue of Pepo"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/English_Park,_Yerevan"
+  picture: "English Park of Yerevan 05.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://visityerevan.am/places/details/267/en/"
+  - "https://en.wikipedia.org/wiki/English_Park,_Yerevan"
+  - "https://hy.wikipedia.org/wiki/Անգլիական_այգի_(Երևան)"
+  - "https://ru.wikipedia.org/wiki/Английский_парк_(Ереван)"
+unmodelled:
+  - fact: "The leaders of the Bolshevik rising of May 1920 and the commissar Liparit Mkhchyan were buried in the English Park"
+    class: person-tie
+    missing: "a person's tie to the place of burial"
+notes: |
+  The oldest public park of Yerevan, 5.5 ha, and the only one until 1920, south of Republic Square round the Sundukyan theatre.
+  By the story told most often it is called English because its paths, seen from above, make the flag of England; others
+  say after the foreigners who worked on it.
+  It was a swampy place full of springs, and a doctor blamed it for the town's malaria in 1879. Oaks were brought from Russia
+  and Poland. In 1920 the first football match in the modern history of Armenia was played here, between Yerevan and
+  Alexandropol, now Gyumri.
+  In Soviet years it bore the name of the 26 Commissars of Baku, shortened to Komaygi. Pepo, whose statue is in it, is the hero
+  of a play by Gabriel Sundukyan.
+  In the early 2000s Italy Street was cut through its northern side; the part beyond became the park of Yerevan's 2,800th
+  anniversary, and embassies and a hotel were built along the street.

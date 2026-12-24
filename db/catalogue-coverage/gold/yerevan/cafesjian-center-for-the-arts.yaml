@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cafesjian-center-for-the-arts
+ids: {wikidata: Q4503989}
+statements:
+  name: Cafesjian Center for the Arts
+  alias: [Գաֆէսճեան արվեստի կենտրոն, Cafesjian Museum of Art, CCA]
+  shape: point
+  location: {lat: 40.19035, lon: 44.51544}
+  placed_in: Armenia > Yerevan
+  within: {value: yerevan-cascade, source: "https://cmf.am/en/cafesjian-center-for-the-arts", note: "in the halls under the stair, and in the garden before it"}
+  founded: {from: "2002-04", source: "https://en.wikipedia.org/wiki/Cafesjian_Museum_of_Art", note: "the foundation"}
+  stood: {from: "2009-11", source: "https://en.wikipedia.org/wiki/Cafesjian_Museum_of_Art", note: "the halls as the center; the shell is older, of the Cascade in the 1980s"}
+  construction: {from: "2005-04", until: "2009-11", source: "https://en.wikipedia.org/wiki/Cafesjian_Museum_of_Art"}
+  maker: {value: David Hotson, role: architect, source: "https://en.wikipedia.org/wiki/Cafesjian_Museum_of_Art", note: "the project of the center; the shell is Jim Torosyan's"}
+  use: {value: museum, from: "2009-11", source: "https://en.wikipedia.org/wiki/Cafesjian_Museum_of_Art", note: "opened on 8 November by Visit Yerevan, on 17 November by the English article"}
+  access: {value: open, source: "https://cmf.am/en/visit-cca", note: "free. The galleries on Friday, Saturday and Sunday 10:00-20:00; the escalator hall, itself a gallery, every day 8:00-20:00; the garden always. Closed on state holidays, and shut at 19:00 on their eves (December 2026)"}
+  visible: something
+  address: "10 Tamanyan Street, Yerevan"
+  website: "https://cmf.am/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cafesjian_Museum_of_Art"
+  picture: "Cafesjian Center for the Arts (CCA 1).jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://cmf.am/"
+  - "https://cmf.am/en/cafesjian-center-for-the-arts"
+  - "https://cmf.am/en/visit-cca"
+  - "https://en.wikipedia.org/wiki/Cafesjian_Museum_of_Art"
+  - "https://en.wikipedia.org/wiki/Yerevan_Cascade"
+  - "https://visityerevan.am/places/details/700/en/"
+  - "https://visityerevan.am/uinfo/details/15/en/"
+unmodelled: []
+notes: |
+  The art collection of the Armenian American businessman Gerard Cafesjian, more than 5,000 works, shown in turn in the halls
+  of the Cascade and in the garden at its foot.
+  Two great works made for the Cascade before the center are inside: the three wall paintings of Grigor Khanjyan, The
+  Creation of the Armenian Alphabet, The Battle of Vardanank and Reborn Armenia, the last not finished, and the relief of the
+  epic Daredevils of Sassoun by Artashes Hovsepyan, 7 by 20 m, cut in the 1980s, long covered by a show wall and unveiled on
+  21 May 2016.
+  The garden, on Tamanyan Street before the stair, is open to all: three bronzes of Fernando Botero, a cat, a Roman warrior and
+  a woman smoking; Lynn Chadwick's figures, Barry Flanagan's hares, works by Jaume Plensa, Subodh Gupta's Blue Tree and Joana
+  Vasconcelos's Teapot.
+  The state holidays of this winter are 31 December and 1, 2, 6 and 7 January.

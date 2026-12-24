@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-gallery-of-armenia
+ids: {wikidata: Q2087788}
+statements:
+  name: National Gallery of Armenia
+  alias: [Հայաստանի ազգային պատկերասրահ, Hayastani azgayin patkerasrah, State Gallery of Armenia]
+  shape: point
+  location: {lat: 40.17875, lon: 44.51417}
+  placed_in: Armenia > Yerevan
+  within: {value: republic-square, source: "https://visityerevan.am/places/details/80/en/", note: "the Museums Building on its north side; the gallery's address is in Aram Street"}
+  founded: {from: "1921", source: "https://visityerevan.am/places/details/699/en/", note: "as the art department of the State Museum; a museum of its own since 1935"}
+  stood: {from: "1915", source: "https://visityerevan.am/places/details/562/en/", note: "the house, put up for the boys' gymnasium"}
+  construction:
+    - {from: "1911", until: "1915", source: "https://visityerevan.am/places/details/562/en/", note: "the gymnasium, of two storeys"}
+    - {from: "194X", until: "194X", source: "https://visityerevan.am/places/details/80/en/", note: "made over as the House of Culture; all its fronts but that on Abovyan Street were faced with white stone"}
+    - {from: "1954", until: "1954", source: "https://visityerevan.am/places/details/80/en/", note: "the third storey, and the open colonnade to the square"}
+    - {from: "1965", until: "1977", source: "https://hy.wikipedia.org/wiki/Հայաստանի_ազգային_պատկերասրահ", note: "the gallery's tall block behind; finished in 1980 by Visit Yerevan"}
+  maker:
+    - {value: V. Simonson, role: architect, source: "https://hy.wikipedia.org/wiki/Հայաստանի_ազգային_պատկերասրահ", note: "the gymnasium"}
+    - {value: Mark Grigoryan, role: architect, source: "https://visityerevan.am/places/details/80/en/", note: "the rebuilding for the square and the tall block"}
+    - {value: Eduard Sarapyan, role: architect, source: "https://visityerevan.am/places/details/80/en/", note: "the rebuilding for the square and the tall block"}
+    - {value: Ashot Ghazaryan, role: architect, source: "https://visityerevan.am/places/details/80/en/", note: "the tall block"}
+  use:
+    - {value: art museum, from: "1921-08-14", source: "https://visityerevan.am/places/details/699/en/", note: "the day it opened to visitors"}
+    - {value: school, from: "1914", until: "1921", source: "https://visityerevan.am/places/details/562/en/", note: "the boys' gymnasium, which used the finished parts from 1914"}
+  access: {value: open, source: "https://gallery.am/en/visit", note: "11:00-18:00, on Sundays to 17:00, the ticket desk shuts 45 minutes before; 2,500 dram (AMD), 1,250 for Armenia's pupils, students and pensioners, free under 12; a guide 4,000 in Armenian, 5,000 in another language, booked ahead (December 2026)"}
+  season_rule: {value: "Closed on Mondays", source: "https://gallery.am/en/visit"}
+  visible: something
+  address: "1 Aram Street, Yerevan"
+  website: "https://gallery.am/en"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Gallery_of_Armenia"
+  picture: "National Gallery of Armenia, NGA.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://gallery.am/en/visit"
+  - "https://gallery.am/en/about"
+  - "https://visityerevan.am/places/details/699/en/"
+  - "https://visityerevan.am/places/details/562/en/"
+  - "https://visityerevan.am/places/details/80/en/"
+  - "https://en.wikipedia.org/wiki/National_Gallery_of_Armenia"
+  - "https://hy.wikipedia.org/wiki/Հայաստանի_ազգային_պատկերասրահ"
+  - "https://hyurservice.com/en/armenia-travel-blog/museums-of-yerevan"
+  - "https://absolutearmenia.com/museums-in-yerevan-armenia/"
+  - "https://www.aravot.am/2026/12/24/1602565/"
+unmodelled: []
+notes: |
+  The largest museum of Armenian art, with more than 42,000 works in all and 56 halls, on floors 3 to 8 of the house
+  it shares with the History Museum, which has its own ticket and file. Armenian painters come first: Aivazovsky, Surenyants,
+  Saryan, Kochar. Beside them hang Russian and western European pictures, Tintoretto, Rubens, Fragonard, Chagall and
+  Kandinsky, and there is a hall of copies of frescoes.
+  The painter Martiros Saryan was made director of the State Museum, by Visit Yerevan; the History Museum, which grew out of
+  the same one, names Yervand Lalayan as its first. The painter Vrtanes Akhikyan led the art department. It became
+  the State Gallery of Armenia in 1947 and the National Gallery in 1991. In its first years orphans from Western Armenia were
+  sheltered in the house, beside the library and the concert hall.
+  More than 130,000 people came in 2026, by its director on 24 December 2026; a workshop where visitors watch pictures being
+  restored was shown to the press that day. It has twelve branches in Yerevan and the regions of Armenia.

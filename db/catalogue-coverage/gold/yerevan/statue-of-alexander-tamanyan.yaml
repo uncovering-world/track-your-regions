@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: statue-of-alexander-tamanyan
+ids: {wikidata: Q16366507}
+statements:
+  name: Statue of Alexander Tamanyan
+  alias: [Ալեքսանդր Թամանյանի հուշարձան, Alexander Tamanyan Monument]
+  shape: point
+  location: {lat: 40.1886, lon: 44.5153}
+  placed_in: Armenia > Yerevan
+  stood: {from: "1974-06-26", source: "https://visityerevan.am/places/details/87/en/", note: "the unveiling"}
+  maker:
+    - {value: Artashes Hovsepyan, role: artist, source: "https://visityerevan.am/places/details/87/en/"}
+    - {value: Seda Petrosyan, role: architect, source: "https://visityerevan.am/places/details/87/en/"}
+  commemorates: {value: Q533947, source: "https://visityerevan.am/places/details/87/en/", note: "the architect Alexander Tamanyan"}
+  access: open
+  visible: something
+  wikipedia_url: "https://hy.wikipedia.org/wiki/Ալեքսանդր_Թամանյանի_հուշարձան_(Երևան)"
+  picture: "Monument of Alexander Tamanyan (4).JPG"
+kinds:
+  monuments-and-memorials: {type: monument}
+  public-art: {type: sculpture}
+sources:
+  - "https://visityerevan.am/places/details/87/en/"
+  - "https://hy.wikipedia.org/wiki/Ալեքսանդր_Թամանյանի_հուշարձան_(Երևան)"
+  - "https://ru.wikipedia.org/wiki/Памятник_Александру_Таманяну"
+unmodelled: []
+notes: |
+  The architect of the modern city bends over a table of stone, his weight on his hands, at the lower end of the garden before
+  the Cascade. The stones under his left stand for the old building of Armenia and those under his right for the new, and he is
+  the bridge between them.
+  The figure is 3 m high, cut from two whole blocks of basalt. On the granite before it is his city plan of 1924, with a line of
+  the poet Yeghishe Charents: he saw, probably, a sunny city.

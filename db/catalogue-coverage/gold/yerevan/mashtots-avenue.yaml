@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mashtots-avenue
+ids: {wikidata: Q2873785}
+statements:
+  name: Mashtots Avenue
+  alias: [Մաշտոցի պողոտա, Mashtotsi Poghota, Mesrop Mashtots Avenue, Lenin Avenue]
+  shape: line
+  location: {lat: 40.1825, lon: 44.50972}
+  placed_in: Armenia > Yerevan
+  length_km: {value: 2.6, source: "https://en.wikipedia.org/wiki/Mashtots_Avenue", note: "2 km by the Russian article"}
+  line: [{osm: way/132952125}, {osm: way/133000078}, {osm: way/133126040}, {osm: way/135473432}, {osm: way/135473433}, {osm: way/135473434}, {osm: way/137406408}, {osm: way/138001051}, {osm: way/186129416}, {osm: way/219905748}, {osm: way/288103367}, {osm: way/291974040}, {osm: way/291974042}, {osm: way/291974727}, {osm: way/291974729}, {osm: way/291974733}, {osm: way/291974734}, {osm: way/307787275}, {osm: way/379557734}, {osm: way/379558359}, {osm: way/379698350}, {osm: way/379701520}, {osm: way/379706687}, {osm: way/379712933}, {osm: way/379716400}, {osm: way/379716401}, {osm: way/425752272}, {osm: way/482992222}, {osm: way/1053917662}, {osm: way/1164558546}, {osm: way/1164558547}, {osm: way/1164558549}, {osm: way/1164558550}, {osm: way/1164558551}, {osm: way/1164558555}, {osm: way/1164558556}, {osm: way/1164558557}, {osm: way/1172039238}, {osm: way/1192694533}, {osm: way/1253189632}, {osm: way/1253209813}, {osm: way/1285232023}, {osm: way/1293796777}, {osm: way/1293796779}, {osm: way/1318793173}, {osm: way/1318793174}, {osm: way/1318793175}, {osm: way/1318793176}, {osm: way/1318893695}, {osm: way/1393459538}, {osm: way/1444772129}, {osm: way/1449440593}, {osm: way/1449440594}, {osm: way/1449440596}, {osm: way/1449440597}, {osm: way/1449440598}, {osm: way/1449440606}, {osm: way/1449440607}]
+  stood: {from: "18XX", source: "https://hy.wikipedia.org/wiki/Մաշտոցի_պողոտա_(Երևան)", note: "the street of the 19th-century New Quarter; it was widened and straightened by Tamanyan's plan of 1924, and the English article has 1924 as the year of its opening, the year of the plan"}
+  maker: {value: Alexander Tamanyan, role: architect, source: "https://hy.wikipedia.org/wiki/Մաշտոցի_պողոտա_(Երևան)", note: "the avenue of today, in his plan of 1924"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mashtots_Avenue"
+  picture: "Mashtots Avenue from Matenadaran.jpg"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Mashtots_Avenue"
+  - "https://hy.wikipedia.org/wiki/Մաշտոցի_պողոտա_(Երևան)"
+  - "https://ru.wikipedia.org/wiki/Проспект_Месропа_Маштоца_(Ереван)"
+unmodelled: []
+notes: |
+  The avenue that crosses the centre from the Victory Bridge over the Hrazdan up to the Matenadaran, which closes the view.
+  The gardens of the khan of Yerevan lay here. In the 19th century Armenians who came from Persia settled the place, and the
+  street was called Armyanskaya. In Soviet years it had the names of the playwright Gabriel Sundukyan, Stalin and Lenin in
+  turn; since 1990 it has that of Mesrop Mashtots, who made the Armenian alphabet.
+  On it, from the bridge up: the covered market of Grigor Aghababyan, of 1952, at no. 3, now a shopping centre; the Modern Art
+  Museum at no. 7; the Blue Mosque at no. 12; the Actors' House, at no. 31 by the Armenian article and no. 13
+  by the Russian; the museum of Charents at no. 17; that of Yervand Kochar at no. 39/12; the opera; the Nairi cinema
+  of Gevorg Tamanyan, of 1952 to 1954, at no. 50, and the Matenadaran at no. 53, or 59 by the Russian article. The bridge was
+  opened in 1945.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vernissage
+ids: {wikidata: Q15982040}
+statements:
+  name: Vernissage
+  alias: [Վերնիսաժ, Yerevan Vernissage, Vernissage Market]
+  shape: area
+  outline: {osm: way/31662730}
+  location: {lat: 40.17579, lon: 44.51846}
+  placed_in: Armenia > Yerevan
+  founded: {from: "198X", source: "https://en.wikipedia.org/wiki/Yerevan_Vernissage", note: "begun by artists elsewhere in the centre; no page gives the year when it came to this place"}
+  season_rule: {value: "Daily 10:00-18:00, all year; most stalls on Saturday and Sunday", source: "https://visityerevan.am/places/details/325/en/"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/yerevan-vernissage", note: "free, every day 10:00-18:00, read on 24 December 2026; Absolute Armenia, of 2026, gives those hours for Saturday and Sunday. No page read tells of the holidays"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yerevan_Vernissage"
+  picture: "Vernissage, Yerevan, July 2023.jpeg"
+kinds:
+  markets: {}
+sources:
+  - "https://visityerevan.am/places/details/325/en/"
+  - "https://visityerevan.am/places/details/278/en/"
+  - "https://en.wikipedia.org/wiki/Yerevan_Vernissage"
+  - "https://hy.wikipedia.org/wiki/Վերնիսաժ_(Երևան)"
+  - "https://ru.wikipedia.org/wiki/Вернисаж_(Ереван)"
+  - "https://absolutearmenia.com/yerevan-attractions/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/yerevan-vernissage"
+unmodelled: []
+notes: |
+  The open-air market of crafts and souvenirs near Republic Square, 350 m of stalls between Aram and Buzand streets, from the
+  metro station to Khanjyan Street: carpets, carved wood, silver, obsidian, ceramics, chess and backgammon boards, dolls,
+  duduks, and old Soviet things. One bargains.
+  It grew from the shows that artists held in the 1980s by the Artists' Union, on what is now Charles Aznavour Square, and by
+  the Conservatory; it then moved to the garden with Martiros Saryan's statue near the opera and at last to this place. The
+  Armenian article has it begin in that garden, in the middle of the 1980s. Painters still sell their pictures in that garden
+  at weekends; it is another market, called the Painters' or the Saryan Vernissage.
+  The city repaired the place in 2016.

@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: saint-sarkis-cathedral
+ids: {wikidata: Q3849046}
+statements:
+  name: Saint Sarkis Cathedral
+  alias: [Սուրբ Սարգիս եկեղեցի, Surp Sarkis Mayr Yekeghetsi, Saint Sargis Vicarial Church]
+  shape: point
+  location: {lat: 40.17698, lon: 44.50215}
+  placed_in: Armenia > Yerevan
+  stood:
+    - {from: "1842", source: "https://visityerevan.am/places/details/44/en/", note: "the present church"}
+    - {from: "1691~", until: "1835~", reason: demolished, source: "https://visityerevan.am/places/details/44/en/", note: "the church put up in the time of Catholicos Nahapet I, between 1691 and 1705, and pulled down because it was failing. An older one of unknown age fell in the earthquake of 1679"}
+  construction:
+    - {from: "1835", until: "1842", source: "https://visityerevan.am/places/details/44/en/"}
+    - {from: "1971", until: "1976", source: "https://visityerevan.am/places/details/44/en/", note: "a new, higher dome, new faces of orange tuff and a gallery for the choir; consecrated on 3 November 1976 by the Armenian article"}
+    - {until: "2000", source: "https://visityerevan.am/places/details/44/en/", note: "the bell tower"}
+  maker:
+    - {value: Rafael Israelyan, role: architect, source: "https://visityerevan.am/places/details/44/en/", note: "the rebuilding of 1971 to 1976"}
+    - {value: Artsrun Galikyan, role: architect, source: "https://hy.wikipedia.org/wiki/Սուրբ_Սարգիս_եկեղեցի_(Կենտրոն)", note: "the rebuilding, after Israelyan's death"}
+    - {value: Artashes Hovsepyan, role: artist, source: "https://visityerevan.am/places/details/44/en/", note: "the reliefs of the west front"}
+    - {value: S. Dadoyan, role: artist, source: "https://qahana.am/churche/256963643", note: "the carved pendentives under the dome, after those of the church at Areni"}
+    - {value: M. Harutyunyan, role: artist, source: "https://qahana.am/churche/256963643", note: "the pendentives, with S. Dadoyan"}
+    - {value: Romeo Julhakyan, role: architect, source: "https://visityerevan.am/places/details/44/en/", note: "the bell tower"}
+  dedicated_to: {value: Q4408627, source: "https://en.wikivoyage.org/wiki/Yerevan", note: "Saint Sarkis, the patron of the young and of lovers"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Yerevan", note: "free; Wikivoyage has the churches of the city open from early morning till late in the evening. Women are expected to cover their knees and hair in Armenian churches, by Barev Armenia. No page read gives this church's own hours"}
+  visible: something
+  address: "19 Israelyan Street, Yerevan"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Saint_Sarkis_Cathedral,_Yerevan"
+  picture: "St.Sarqis.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://visityerevan.am/places/details/44/en/"
+  - "https://en.wikipedia.org/wiki/Saint_Sarkis_Cathedral,_Yerevan"
+  - "https://hy.wikipedia.org/wiki/Սուրբ_Սարգիս_եկեղեցի_(Կենտրոն)"
+  - "https://ru.wikipedia.org/wiki/Церковь_Сурб_Саркис_(Ереван)"
+  - "https://qahana.am/churche/256963643"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://barevarmenia.com/faq/clothing-rules-in-armenia/"
+unmodelled: []
+notes: |
+  The seat of the Araratian diocese, a church of orange tuff with a tall fan-shaped dome on the edge of the Hrazdan gorge,
+  across from the old fortress. One sees it best from the Victory Bridge.
+  A walled monastery with three churches, Saint Sarkis, Saint Gevorg and Saint Hakob, stood here, where the catholicoi stayed
+  when they were in town.
+  The rebuilding was paid for by Sarkis Kurkjian of London and his sons. The diocese's house beside the church is of 1980-81 and
+  the fountain, by Baghdasar Arzumanyan, of 1996.
+  The church is always crowded, with many young people among those who come.

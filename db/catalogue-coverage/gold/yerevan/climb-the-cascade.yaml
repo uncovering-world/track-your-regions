@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: climb-the-cascade
+statements:
+  name: Climb the Cascade
+  shape: none
+  placed_in: {value: Armenia > Yerevan, source: judgement, note: "the Cascade's"}
+  held_at: {value: yerevan-cascade, source: "https://absolutearmenia.com/yerevan-attractions/"}
+  season_rule: {value: "The outer stair all year at all hours; the escalators inside daily 8:00-20:00", source: "https://cmf.am/en/visit-cca", note: "the center with the escalators is closed on state holidays and shuts at 19:00 on their eves"}
+  access: {value: open, source: "https://absolutearmenia.com/yerevan-attractions/", note: "free, on foot or by the escalators (December 2026)"}
+  website: "https://cmf.am/en/visit-cca"
+  picture: "Mount Ararat and the Yerevan skyline in spring from the Cascade.jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://absolutearmenia.com/yerevan-attractions/"
+  - "https://cmf.am/en/visit-cca"
+  - "https://en.wikipedia.org/wiki/Yerevan_Cascade"
+  - "https://visityerevan.am/places/details/324/en/"
+  - "https://visityerevan.am/places/details/700/en/"
+unmodelled: []
+notes: |
+  Up 572 steps from the garden with the sculptures to the top platform, from terrace to terrace, for the view of the city with
+  Mount Ararat behind it. A guide of the city sends its readers at sunset. Whoever does not want to climb rides up inside, past
+  works of art, on the escalators; their door is on the left side.
+  The stair ends below the unfinished part of the Cascade. Beyond that stands the obelisk of 1967, at the beginning of
+  Azatutyan Avenue, another place with a wide view.
