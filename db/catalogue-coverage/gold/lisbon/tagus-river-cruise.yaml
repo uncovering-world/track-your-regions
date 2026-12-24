@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tagus-river-cruise
+statements:
+  name: Tagus river cruise
+  shape: none
+  is_class: true
+  placed_in: {value: Portugal > Lisbon, source: "https://yellowexperiences.com/en/lisbon/river-cruise"}
+  held_at:
+    - {value: alcantara, source: "https://yellowexperiences.com/en/lisbon/lisbon-sunset-catamaran-experience", note: "the catamaran leaves from Doca de Alcântara"}
+  season_rule: {value: "Every day of the year; the sunset sail starts at 16:00 in midwinter and at 19:00 from 14 April to 24 August", source: "https://yellowexperiences.com/en/lisbon/lisbon-sunset-catamaran-experience"}
+  access: {value: open, source: "https://yellowexperiences.com/en/lisbon/river-cruise", note: "by ticket: 24 EUR for the hop-on hop-off boat, 30.70 EUR for a sunset cruise with drinks and snacks, 85 EUR for a small catamaran at sunset; two hours each (pages of December 2026)"}
+  website: "https://yellowexperiences.com/en/lisbon/river-cruise"
+  picture: {value: "25th April bridge and sailboat (6083515690).jpg", note: "a sailing boat under the bridge in October 2009, not a tour"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://yellowexperiences.com/en/lisbon/river-cruise"
+  - "https://yellowexperiences.com/en/lisbon/lisbon-sunset-catamaran-experience"
+  - "https://en.wikivoyage.org/wiki/Lisbon/Belém"
+unmodelled:
+  - fact: "Several firms take people out on the Tagus, on boats of many kinds"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Two hours on the wide mouth of the Tagus, best when the sun goes down behind the bridge. From the water one sees the old quarters on their hills, the 25 de Abril bridge and Cristo Rei.
+  The boats go from big ones with a bar and music to small sailing boats. Wikivoyage names one at Doca de Alcântara with a shared sunset sail for 34 EUR a person, and the whole boat for up to ten people from 350 EUR.

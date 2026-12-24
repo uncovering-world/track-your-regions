@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rock-in-rio-lisboa
+ids: {wikidata: Q52771807}
+statements:
+  name: Rock in Rio Lisboa
+  shape: none
+  placed_in: Portugal > Lisbon
+  season: {value: "held:06/06", source: "https://www.dn.pt/cultura/rock-in-rio-regressa-daqui-a-dois-anos-depois-de-uma-edio-que-contou-com-330-mil-pessoas", note: "in June in 2026 and 2028"}
+  season_rule: {value: "Every second year, in the even years, on two weekends", source: "https://en.wikivoyage.org/wiki/Lisbon", note: "the two weekends by Diário de Notícias, for 2026"}
+  occurrence: {from: "2028-06-17", until: "2028-06-25", source: "https://www.rockinriolisboa.pt/en", note: "announced, for 17, 18, 24 and 25 June. The last was held on 20, 21, 27 and 28 June 2026, by https://www.dn.pt/cultura/rock-in-rio-regressa-daqui-a-dois-anos-depois-de-uma-edio-que-contou-com-330-mil-pessoas"}
+  access: {value: open, source: "https://www.dn.pt/cultura/rock-in-rio-regressa-daqui-a-dois-anos-depois-de-uma-edio-que-contou-com-330-mil-pessoas", note: "by ticket, 89 EUR for a day in 2026"}
+  website: "https://www.rockinriolisboa.pt/en"
+  picture: {value: "Camila Cabello at Rock in Rio in Lisboa Portugal 01.jpg", note: "the stage and its crowd in June 2024"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q52771807"
+  - "https://www.dn.pt/cultura/rock-in-rio-regressa-daqui-a-dois-anos-depois-de-uma-edio-que-contou-com-330-mil-pessoas"
+  - "https://www.rockinriolisboa.pt/en"
+  - "https://en.wikivoyage.org/wiki/Lisbon"
+  - "https://pt.wikipedia.org/wiki/Rock_in_Rio"
+unmodelled:
+  - fact: "It was first held in 2004, in the Parque da Bela Vista"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Four days of rock and pop on several stages by the Tagus, the Lisbon branch of the festival of Rio de Janeiro.
+  In 2026 it was held in the Parque Papa Francisco, beside the Vasco da Gama bridge, which has no file. By the organisers 330,000 people came, from 127 countries. Rod Stewart and Cyndi Lauper were among those who played, and a day had 16 concerts.

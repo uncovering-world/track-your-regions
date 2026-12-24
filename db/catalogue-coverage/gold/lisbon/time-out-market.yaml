@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: time-out-market
+ids: {wikidata: Q1517035}
+statements:
+  name: Time Out Market Lisboa
+  alias: [Mercado da Ribeira]
+  shape: point
+  location: {lat: 38.70709, lon: -9.14572}
+  placed_in: Portugal > Lisbon
+  within: {value: cais-do-sodre, source: "https://pt.wikipedia.org/wiki/Mercado_da_Ribeira"}
+  founded: {from: "1882-01-01", source: "https://pt.wikipedia.org/wiki/Mercado_da_Ribeira", note: "as the market; the food hall of Time Out opened on 18 May 2014"}
+  construction:
+    - {from: "1876", until: "1882", source: "https://de.wikipedia.org/wiki/Mercado_da_Ribeira"}
+    - {from: "1902", until: "", source: "https://de.wikipedia.org/wiki/Mercado_da_Ribeira", note: "made larger, after a fire of 7 June 1893 had destroyed parts of the east side"}
+    - {from: "2014", until: "2014", source: "https://de.wikipedia.org/wiki/Mercado_da_Ribeira", note: "the west wing made into the food hall"}
+  maker:
+    - {value: Frederico Ressano Garcia, role: designer, source: "https://de.wikipedia.org/wiki/Mercado_da_Ribeira", note: "engineer"}
+    - {value: João Piloto, role: architect, source: "https://de.wikipedia.org/wiki/Mercado_da_Ribeira", note: "of the enlargement from 1902"}
+  use:
+    - {value: food market, from: "1882-01-01", source: "https://pt.wikipedia.org/wiki/Mercado_da_Ribeira", note: "wholesale too until 2000; fruit, vegetables, meat and fish are still sold in the east hall, by the German article"}
+    - {value: cultural centre, from: "2001", source: "https://pt.wikipedia.org/wiki/Mercado_da_Ribeira", note: "on the upper floor, with dances and concerts; from the early 1990s by the German article"}
+    - {value: food hall, from: "2014-05-18", source: "https://pt.wikipedia.org/wiki/Mercado_da_Ribeira", note: "the city gave the lease to Time Out in 2010"}
+  closure: {from: "2020-03~", until: "2020-07-01", source: "https://www.noticiasaominuto.com/lifestyle/1520643/e-oficial-o-time-out-market-lisboa-reabre-esta-quarta-feira", note: "the food hall, in the pandemic, for more than three months"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto", note: "the food hall Sunday to Wednesday 10:00-00:00, Thursday to Saturday 10:00-02:00, by an entry last edited in May 2022; one of its stalls, Marisqueira Azul, opens 11:00-00:00 by https://www.visitlisboa.com/en/places/marisqueira-azul-time-out-market (page of December 2026). No page read has the hours of the market beside it"}
+  visible: something
+  address: "Avenida 24 de Julho 49, Lisboa"
+  website: "https://www.visitlisboa.com/en/places/time-out-market-lisboa"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Mercado_da_Ribeira"
+  stood: {from: "1882-01-01", source: "https://pt.wikipedia.org/wiki/Mercado_da_Ribeira"}
+  picture: "Mercado Ribeira Lisbon.JPG"
+kinds:
+  markets: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Mercado_da_Ribeira"
+  - "https://de.wikipedia.org/wiki/Mercado_da_Ribeira"
+  - "https://www.visitlisboa.com/en/places/time-out-market-lisboa"
+  - "https://www.visitlisboa.com/en/places/marisqueira-azul-time-out-market"
+  - "https://www.visitlisboa.com/en/places/sabados-da-ribeira-saturdays-at-the-ribeira"
+  - "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto"
+  - "https://www.noticiasaominuto.com/lifestyle/1520643/e-oficial-o-time-out-market-lisboa-reabre-esta-quarta-feira"
+unmodelled: []
+notes: |
+  A market hall of the age of iron, and two lives under one roof. In the west wing a crowd eats at long wooden tables, from some 35 stalls under the name of the magazine Time Out. In the east hall the old market goes on.
+  On Saturdays from 10:00 to 19:00 there is a market of handicrafts, books and antiques, and the Time Out Studio in it has shows.
+  The food hall seats 500 inside and 250 outside, by the Portuguese article, which counts 30 restaurants. It was the first of the Time Out markets; others followed in other cities.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pink-street
+ids: {wikidata: Q94677028}
+statements:
+  name: Pink Street
+  alias: [Rua Nova do Carvalho, Rua Cor de Rosa]
+  shape: line
+  location: {lat: 38.70723, lon: -9.1438}
+  placed_in: Portugal > Lisbon
+  within: {value: cais-do-sodre, source: "https://pt.wikipedia.org/wiki/Rua_Nova_do_Carvalho", note: "from Travessa do Corpo Santo to Praça de São Paulo"}
+  construction: {from: "2013", until: "2013", source: "https://pt.wikipedia.org/wiki/Rua_Nova_do_Carvalho", note: "the roadway made level with the pavements, for tables outside"}
+  maker: {value: José Adrião, role: architect, source: "https://pt.wikipedia.org/wiki/Rua_Nova_do_Carvalho", note: "of the works of 2013"}
+  access: open
+  visible: something
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Rua_Nova_do_Carvalho"
+  stood: {from: "17XX", source: "https://toponimialisboa.wordpress.com/2013/11/14/a-pombalina-rua-nova-do-carvalho-ao-cais-do-sodre/", note: "a street of the rebuilding after the earthquake of 1755; the page gives no year of its own"}
+  picture: "Portugal - Lisbon - 2020 (50374953333).jpg"
+  line: [{osm: way/146283133}, {osm: way/396485586}, {osm: way/708571904}, {osm: way/708571905}, {osm: way/708571906}, {osm: way/708571907}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://pt.wikipedia.org/wiki/Rua_Nova_do_Carvalho"
+  - "https://en.wikipedia.org/wiki/Cais_do_Sodré"
+  - "https://pt.wikipedia.org/wiki/Cais_do_Sodré"
+  - "https://toponimialisboa.wordpress.com/2013/11/14/a-pombalina-rua-nova-do-carvalho-ao-cais-do-sodre/"
+  - "https://observador.pt/especiais/malas-de-droga-segurancas-privados-e-turistas-em-grupo-como-esta-a-noite-na-rua-cor-de-rosa-do-cais-do-sodre/"
+unmodelled: []
+notes: |
+  A short street of bars with its roadway painted pink, and coloured umbrellas hung over it in front of the old restaurant Rio Grande. By day people come for the photograph, by night for the bars.
+  Sailors and dock workers came here for the night from the 1920s on. The first discos, Jamaica and Europa among them, opened between 1930 and 1980. The paint of December 2011 was the start of a new life for the quarter, and gave the street the name it goes by.
+  A report of Observador of 2 May 2026 found it left almost wholly to young tourists, led round in groups from bar to bar, with many men selling drugs at night.
+  Its real name recalls the family of the Marquis of Pombal, Carvalho. It belongs to the plan of his rebuilding, and Rua do Alecrim crosses over it on an arch.

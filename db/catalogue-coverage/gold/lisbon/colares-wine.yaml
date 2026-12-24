@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: colares-wine
+ids: {wikidata: Q2982350}
+statements:
+  name: Colares wine
+  alias: [Colares DOC]
+  shape: none
+  placed_in: {value: Portugal > Lisbon > Sintra, source: "https://en.wikipedia.org/wiki/Colares_DOC", note: "from Colares, by the sea in the municipality of Sintra"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Colares_DOC"
+  picture: {value: "Colares Regional Wine Cellars (13974751629).jpg", note: "a tower of the cooperative cellar at Colares in May 2014"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Colares_DOC"
+  - "https://pt.wikipedia.org/wiki/Colares_DOC"
+  - "https://de.wikipedia.org/wiki/Colares_(Weinbaugebiet)"
+  - "https://arcolares.com/adega-de-colares/"
+  - "https://arcolares.com/a-regiao/"
+  - "https://arcolares.com/tours-vinicos/"
+  - "https://www.visitlisboa.com/en/p/lisbon-flavours/wine/colares"
+unmodelled:
+  - fact: "Colares has been a demarcated region since 1908 and has the classification DOC, controlled designation of origin"
+    class: product-label
+    missing: "a protected designation of a product's origin, and when it was granted"
+  - fact: "It is tasted at the Adega Regional de Colares, the cooperative cellar, by booking; a guided tasting cost 27 to 67 EUR in December 2026"
+    class: one-of-many-places
+    missing: "a drink served at an open set of places, of which held_at names only those with a file"
+notes: |
+  A rare wine from vines rooted in the sand behind the dunes, screened from the Atlantic wind by fences of cane. The reds are of the grape Ramisco, hard when young and at their best after about ten years; the whites are of Malvasia, fresh and a little salty.
+  The louse phylloxera, which ruined most vineyards of Europe, cannot live in sand. So these vines stand on their own roots and are among the oldest in Portugal.
+  Houses have eaten up most of the land: of more than 1500 hectares in the 1930s fewer than 20 were left, by the German article. The cooperative, founded in 1931, makes more than half of the wine.

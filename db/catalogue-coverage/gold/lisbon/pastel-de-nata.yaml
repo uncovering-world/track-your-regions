@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pastel-de-nata
+ids: {wikidata: Q1421401}
+statements:
+  name: Pastel de nata
+  alias: [Pastéis de nata]
+  shape: none
+  placed_in: {value: Portugal, source: "https://pt.wikipedia.org/wiki/Pastel_de_nata", note: "first made at Belém in Lisbon"}
+  held_at:
+    - {value: manteigaria, source: "https://manteigaria.com/en/", note: "the one thing it makes, baked in sight of the guests"}
+    - {value: pasteis-de-belem, source: "https://pasteisdebelem.pt/en/", note: "under the name of pastel de Belém, by the house's own secret recipe"}
+    - {value: a-brasileira, source: "https://lojascomhistoria.pt/lojas/a-brasileira", note: "by the recipe of a prize-winning chef"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pastel_de_nata"
+  picture: {value: "Pasteis de nata (Lissabon 2016) (26069956686).jpg", note: "in Lisbon in March 2016"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pastel_de_nata"
+  - "https://pt.wikipedia.org/wiki/Pastel_de_nata"
+  - "https://de.wikipedia.org/wiki/Pastel_de_Nata"
+  - "https://pasteisdebelem.pt/en/"
+  - "https://manteigaria.com/en/"
+  - "https://manteigaria.com/en/sobre/"
+  - "https://en.wikivoyage.org/wiki/Lisbon"
+  - "https://lojascomhistoria.pt/lojas/a-brasileira"
+unmodelled:
+  - fact: "The shop at Belém has sold the tarts since 1837; the monks of the Jerónimos made them before that"
+    class: first-date
+    missing: "the time a dish was first made"
+  - fact: "The pastel de nata is eaten all over Portugal, and a traveller in Lisbon expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Portugal it is not listed in Lisbon"
+  - fact: "Pastry shops all over Lisbon sell it"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  A small tart of flaky pastry filled with egg custard and baked very hot, so that the top goes black in spots. It is eaten warm, with cinnamon and powdered sugar if one likes.
+  Pastel de nata is the name of the tart wherever it is made. Pastel de Belém is that of one house, the Fábrica dos Pastéis de Belém, which keeps its recipe secret.
+  The monks of the monastery of the Jerónimos sold such tarts. After it was closed in 1834, the story goes, the recipe came to the sugar refinery next door, which began to sell them in 1837. The first paper that speaks of the recipe is a deed of sale of 1879. João Pedro Gomes, a historian at Coimbra, says the pastry came from France.
+  A vote made the tart of Belém one of Portugal's Seven Wonders of Gastronomy in 2011. Since 2009 a contest has chosen the best pastel de nata of greater Lisbon.

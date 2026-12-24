@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: elevador-da-bica
+ids: {wikidata: Q99630}
+statements:
+  name: Bica Funicular
+  alias: [Elevador da Bica, Ascensor da Bica]
+  shape: line
+  location: {lat: 38.7087, lon: -9.14678}
+  length_km: {value: 0.283, source: "https://pt.wikipedia.org/wiki/Elevador_da_Bica", note: "from Rua de São Paulo to Largo do Calhariz; 245 m by the English article"}
+  placed_in: Portugal > Lisbon
+  maker: {value: Raoul Mesnier du Ponsard, role: designer, source: "https://pt.wikipedia.org/wiki/Elevador_da_Bica", note: "engineer"}
+  use: {value: funicular, from: "1892-06-28", source: "https://pt.wikipedia.org/wiki/Elevador_da_Bica", note: "worked by a weight of water at first, by steam since 1896 and later by electricity"}
+  closure:
+    - {from: "1914~", until: "1923", source: "https://pt.wikipedia.org/wiki/Elevador_da_Bica", note: "a car ran away and wrecked the lower station while the line was being electrified; in 1916 by the German article, and running again only in 1927 by the English one"}
+    - {from: "2012-06", until: "2012-07", source: "https://pt.wikipedia.org/wiki/Elevador_da_Bica", note: "for works in the street"}
+    - {from: "2025-09-03", source: "https://rfm.pt/atualidade/23708/gloria-bica-lavra-e-santa-justa-um-ano-depois-do-acidente-o-que-aconteceu-aos-elevadores-historicos-de-lisboa", note: "stopped with the other old lifts on the day the Glória funicular crashed"}
+  access: {value: none, source: "https://observador.pt/especiais/elevador-do-lavra-nao-tinha-condicoes-para-operar-em-seguranca-quando-parou-inspecoes-confirmam-falha-sistemica-na-manutencao-da-carris/", note: "still stopped on 19 November 2026; the inspection of 31 October 2025 asked for works both large and urgent. In September 2026 no date was known for its return, by https://rfm.pt/atualidade/23708/gloria-bica-lavra-e-santa-justa-um-ano-depois-do-acidente-o-que-aconteceu-aos-elevadores-historicos-de-lisboa"}
+  season_rule: {value: "Stopped for about a month each year for upkeep, mostly in winter", source: "https://pt.wikipedia.org/wiki/Elevador_da_Bica", note: "when the line runs"}
+  visible: something
+  website: "https://www.carris.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ascensor_da_Bica"
+  picture: "Ascensor da Bica 01.JPG"
+  line: {osm: relation/19013669}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ascensor_da_Bica"
+  - "https://pt.wikipedia.org/wiki/Elevador_da_Bica"
+  - "https://de.wikipedia.org/wiki/Ascensor_da_Bica"
+  - "https://www.carris.pt/en/carris/history/"
+  - "https://observador.pt/especiais/elevador-do-lavra-nao-tinha-condicoes-para-operar-em-seguranca-quando-parou-inspecoes-confirmam-falha-sistemica-na-manutencao-da-carris/"
+  - "https://rfm.pt/atualidade/23708/gloria-bica-lavra-e-santa-justa-um-ano-depois-do-acidente-o-que-aconteceu-aos-elevadores-historicos-de-lisboa"
+  - "https://www.rtp.pt/noticias/pais/inspecao-aos-ascensores-da-bica-e-do-lavra-e-ao-elevador-de-santa-justa-ainda-decorre_n1762644"
+unmodelled:
+  - fact: "It opened on 28 June 1892"
+    class: first-date
+    missing: "the date a line began; a line that is no building states no stood"
+notes: |
+  Two cars on one cable in the steep Rua da Bica de Duarte Belo, one going up as the other comes down, with the river at the end of the street. At the foot the car starts inside a house on Rua de São Paulo and comes out through its back. It climbs 45 metres.
+  While it is stopped one can still walk up the street. Carris counts it as line 53E.
+  It has been a National Monument since 2002.
+  Bica is the name of the quarter and of its street. The small coffee called bica has a file of its own.

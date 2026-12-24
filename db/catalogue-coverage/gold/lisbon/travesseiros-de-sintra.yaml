@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: travesseiros-de-sintra
+ids: {wikidata: Q124332236}
+statements:
+  name: Travesseiros de Sintra
+  alias: [Travesseiro de Sintra]
+  shape: none
+  placed_in: {value: Portugal > Lisbon > Sintra, source: "https://pt.wikipedia.org/wiki/Travesseiro_de_Sintra", note: "a pastry of Sintra, west of Lisbon"}
+  held_at:
+    - {value: casa-piriquita, source: "https://piriquita.pt/", note: "the house that made it known"}
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Travesseiro_de_Sintra"
+  picture: {value: "Piriquita (14401986732).jpg", note: "from Casa Piriquita, in June 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Travesseiro_de_Sintra"
+  - "https://piriquita.pt/"
+  - "https://arcolares.com/tours-vinicos/"
+unmodelled:
+  - fact: "Casa Piriquita has made it since the 1940s"
+    class: first-date
+    missing: "the time a dish was first made"
+  - fact: "Other houses of Sintra serve them too, the cooperative cellar at Colares among them"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  A pillow, as its name says: a long parcel of flaky pastry with a cream of egg and almond in it, dusted with sugar and best warm.
+  During the Second World War Constância Luísa Cunha of Casa Piriquita found the recipe in an old book. The house says that one thing in it is a secret. Its page calls her the daughter of the founder in one place and the granddaughter in another.
+  The article also tells of nuns of the Capuchos convent, who gave the pastry to pilgrims in the 18th century and kept back a part of the recipe.

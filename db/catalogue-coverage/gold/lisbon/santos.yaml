@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santos
+ids: {wikidata: Q1890230}
+statements:
+  name: Santos
+  alias: [Santos-o-Velho]
+  shape: area
+  location: {lat: 38.70694, lon: -9.15639}
+  placed_in: Portugal > Lisbon
+  within: {value: estrela, source: "https://pt.wikipedia.org/wiki/Santos-o-Velho", note: "since the reform of the parishes of 2012 and 2013"}
+  founded: {from: "1566", source: "https://pt.wikipedia.org/wiki/Santos-o-Velho", note: "as a parish"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Santos-o-Velho,_Lisbon"
+  picture: "Igreja Santos.JPG"
+  outline: {osm: relation/6520068}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Santos-o-Velho,_Lisbon"
+  - "https://pt.wikipedia.org/wiki/Santos-o-Velho"
+  - "https://de.wikipedia.org/wiki/Santos-o-Velho"
+  - "https://en.wikivoyage.org/wiki/Lisbon"
+unmodelled:
+  - fact: "António Guterres was born here"
+    class: person-tie
+    missing: "a person's tie to a quarter"
+notes: |
+  A riverside quarter west of the centre with old convents and palaces, one of the best preserved parts of the city by the English article. On weekends the young of Lisbon come here for the night.
+  It takes in Madragoa and the National Museum of Ancient Art. The French Embassy is in one of the palaces.
+  It was a parish of its own from 1566 until it was joined to Estrela. The church in the picture is the one it is named after, Santos-o-Velho.

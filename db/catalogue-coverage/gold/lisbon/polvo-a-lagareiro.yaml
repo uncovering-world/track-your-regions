@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: polvo-a-lagareiro
+ids: {wikidata: Q10350921}
+statements:
+  name: Polvo à lagareiro
+  shape: none
+  placed_in: {value: Portugal, source: "https://en.wikipedia.org/wiki/Polvo_à_lagareiro", note: "common in Trás-os-Montes, in the north-east"}
+  held_at:
+    - {value: senhor-vinho, source: "https://www.srvinho.com/menu-especial/", note: "on its set dinner, page of December 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Polvo_à_lagareiro"
+  picture: {value: "Polvo a lagareiro.jpg", note: "where it was taken is not said"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Polvo_à_lagareiro"
+  - "https://pt.wikipedia.org/wiki/Polvo_à_lagareiro"
+  - "https://www.srvinho.com/menu-especial/"
+unmodelled:
+  - fact: "The dish is eaten all over Portugal, and a traveller in Lisbon expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Portugal it is not listed in Lisbon"
+  - fact: "Restaurants all over Lisbon serve it"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Octopus boiled soft, then grilled or put in the oven, under hot olive oil with garlic and onion. With it come small potatoes baked in their skins and cracked with a blow of the fist.
+  A lagareiro is a man who works at an olive press; the dish is named after all the oil that goes over it. Many eat it on Christmas Eve. Its origin is uncertain.

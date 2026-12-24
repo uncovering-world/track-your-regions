@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bica
+ids: {wikidata: Q856712}
+statements:
+  name: Bica
+  shape: none
+  placed_in: {value: Portugal, source: "https://en.wikipedia.org/wiki/Bica_(coffee)", note: "the word is that of Lisbon and some other parts; elsewhere one asks for um café"}
+  held_at:
+    - {value: a-brasileira, source: "https://lojascomhistoria.pt/lojas/a-brasileira", note: "the coffee house to which the word is most often traced"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bica_(coffee)"
+  picture: {value: "A BRASILEIRA DO CHIADO 44.jpg", note: "at A Brasileira in Lisbon, with a pastel de nata"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bica_(coffee)"
+  - "https://de.wikipedia.org/wiki/Bica_(Kaffee)"
+  - "https://lojascomhistoria.pt/lojas/a-brasileira"
+unmodelled:
+  - fact: "The short black coffee is drunk all over Portugal, and a traveller in Lisbon expects it under this name"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in Portugal it is not listed in Lisbon"
+  - fact: "Every café in Lisbon serves it"
+    class: one-of-many-places
+    missing: "a drink served at an open set of places, of which held_at names only those with a file"
+notes: |
+  What Lisbon calls a small strong black coffee: like an espresso, a little longer and softer, from beans roasted somewhat lighter than in Italy. It comes in a tiny cup.
+  Where the name is from is disputed. A bica is a spout, and the coffee runs from one. Another story has it from the first letters of a poster at A Brasileira, Beba Isto Com Açúcar: drink this with sugar.
+  The Bica funicular is named after the quarter it climbs, not after the coffee.

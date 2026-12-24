@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arroz-de-marisco
+ids: {wikidata: Q703832}
+statements:
+  name: Arroz de marisco
+  shape: none
+  placed_in: {value: Portugal, source: "https://pt.wikipedia.org/wiki/Arroz_de_marisco", note: "first of Vieira de Leiria, on the coast north of Lisbon"}
+  held_at:
+    - {value: solar-dos-presuntos, source: "https://postal.pt/nacional/agora-ao-servico-da-selecao-nacional-jorge-jesus-pode-ter-menos-tempo-para-comer-cabeca-de-garoupa-cozida-num-dos-seus-restaurantes-favoritos/", note: "arroz de lavagante, the kind with lobster"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Arroz_de_marisco"
+  picture: {value: "Arroz de marisco - Tavira.jpg", note: "at Tavira, in the Algarve, in May 2008"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Arroz_de_marisco"
+  - "https://pt.wikipedia.org/wiki/Arroz_de_marisco"
+  - "https://de.wikipedia.org/wiki/Arroz_de_marisco"
+  - "https://postal.pt/nacional/agora-ao-servico-da-selecao-nacional-jorge-jesus-pode-ter-menos-tempo-para-comer-cabeca-de-garoupa-cozida-num-dos-seus-restaurantes-favoritos/"
+unmodelled:
+  - fact: "Seafood rice is eaten all along the Portuguese coast, and a traveller in Lisbon expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Portugal it is not listed in Lisbon"
+  - fact: "Seafood restaurants all over Lisbon serve it"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Rice cooked wet in the broth of the shellfish, with prawns, clams, mussels, crab or lobster, tomato and fresh coriander, and brought to the table in its pot.
+  What goes in changes with the place and with the price of the day. The best known is that of the beach of Vieira de Leiria, always in an earthenware pot. It is one of the Seven Wonders of Portuguese Gastronomy.

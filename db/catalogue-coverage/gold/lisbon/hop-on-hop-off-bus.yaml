@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hop-on-hop-off-bus
+statements:
+  name: Hop-on hop-off bus tour
+  shape: none
+  is_class: true
+  placed_in: {value: Portugal > Lisbon, source: "https://en.wikivoyage.org/wiki/Lisbon"}
+  held_at:
+    - {value: praca-dos-restauradores, source: "https://yellowexperiences.com/en/lisbon/belem-and-nations-park-hop-on-hop-off-bus-tour", note: "where both lines of the Yellow Bus start and end"}
+  season_rule: {value: "Every day but 25 December", source: "https://yellowexperiences.com/en/lisbon/belem-and-nations-park-hop-on-hop-off-bus-tour"}
+  access: {value: open, source: "https://yellowexperiences.com/en/bus-tours", note: "by ticket at the Yellow Bus: 22 EUR for one line for 24 hours, 28 EUR for both for 48. A bus every 40 minutes, 9:20-17:20 on the line to Belém and 9:40-17:00 on the other, by https://yellowexperiences.com/en/lisbon/belem-and-nations-park-hop-on-hop-off-bus-tour (pages of December 2026)"}
+  website: "https://yellowexperiences.com/en/bus-tours"
+  picture: {value: "149 Carristur - Flickr - antoniovera1.jpg", note: "a bus of the Yellow Bus in April 2017"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://yellowexperiences.com/en/bus-tours"
+  - "https://yellowexperiences.com/en/lisbon/belem-and-nations-park-hop-on-hop-off-bus-tour"
+  - "https://en.wikivoyage.org/wiki/Lisbon"
+unmodelled:
+  - fact: "One may get on and off at any stop, among them Rossio, Parque Eduardo VII, Jerónimos, the Tower of Belém, Graça, the National Pantheon and the Oceanarium"
+    class: one-of-many-places
+    missing: "a tour's stops, where it may be joined or left; held_at states the venues of an activity whole"
+notes: |
+  Buses with an open view that go round the sights with a recorded guide in twelve languages; one ticket lets a traveller get off, look round and take the next.
+  The Yellow Bus runs two lines, of 1 hour 50 minutes each. One goes west to Belém, the other by Graça and the Tile Museum to Parque das Nações. The ticket also lets one ride the public trams of Carris.

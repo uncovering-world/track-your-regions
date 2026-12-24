@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: madragoa
+ids: {wikidata: Q10322951}
+statements:
+  name: Madragoa
+  shape: area
+  placed_in: Portugal > Lisbon
+  within: {value: santos, source: "https://en.wikipedia.org/wiki/Santos-o-Velho,_Lisbon"}
+  founded: {from: "15XX", source: "https://pt.wikipedia.org/wiki/Madragoa", note: "it grew from the second half of the century on"}
+  access: open
+  visible: something
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Madragoa"
+  picture: "Rua Vicente Borga, Madragoa, Lisboa 01.jpg"
+  outline: {osm: way/571349060}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Madragoa"
+  - "https://en.wikipedia.org/wiki/Santos-o-Velho,_Lisbon"
+  - "https://amensagem.pt/2021/09/17/mocambo-o-bairro-mais-africano-na-europa-foi-a-inspiracao-para-o-restaurante-de-mafalda/"
+  - "https://www.dn.pt/sociedade/alfama-vence-as-marchas-populares-de-lisboa"
+  - "https://toponimialisboa.wordpress.com/2015/07/17/o-borga-que-substituiu-a-rua-da-madragoa/"
+unmodelled:
+  - fact: "The poet Filinto Elísio is said to have been born here, the son of a couple from Ílhavo"
+    class: person-tie
+    missing: "a person's tie to a quarter"
+notes: |
+  A quarter of fishing people and fishwives, in narrow streets above the river between old convents.
+  It grew from the second half of the 16th century on, when the royal palace of Santos drew nobles and religious orders. In the 18th and 19th centuries people came from the coast near Aveiro, from Ovar, Ílhavo and Murtosa, to sell fish and vegetables, and many stayed.
+  The name is that of a street, Rua das Madres de Goa in the 16th century and later Rua da Madragoa, which has been Rua Vicente Borga since 1859.
+  Between it and Bairro Alto was Mocambo, the first African quarter of Lisbon, by the paper Mensagem.
+  Its march came third in the contest of June 2026. Wikidata gives the item no point, and no page read gives one.

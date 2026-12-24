@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: estoril-open
+ids: {wikidata: Q13221816}
+statements:
+  name: Estoril Open
+  alias: [Millennium Estoril Open]
+  shape: none
+  placed_in: {value: Portugal > Lisbon > Cascais, source: "https://www.dn.pt/desporto/e-depois-de-2027-ir-o-estoril-open-mudar-de-casa", note: "on the courts of the Clube de Ténis do Estoril"}
+  season: {value: "held:07/07", source: "https://rfm.pt/atualidade/22965/millennium-estoril-open-2026-tudo-sobre-os-jogadores-bilhetes-horarios-e-acessos", note: "in July since 2026"}
+  occurrence: {from: "2026-07-18", until: "2026-07-26", source: "https://rfm.pt/atualidade/22965/millennium-estoril-open-2026-tudo-sobre-os-jogadores-bilhetes-horarios-e-acessos", note: "that of 2027 is sure to be at the same club, with no dates on the pages read; the council of Cascais wants to move it after that"}
+  access: {value: open, source: "https://rfm.pt/atualidade/22965/millennium-estoril-open-2026-tudo-sobre-os-jogadores-bilhetes-horarios-e-acessos", note: "by ticket; the last days of 2026 were sold out. By train to Estoril, and from there by the tournament's free bus"}
+  website: {value: "https://www.millenniumestorilopen.com/", source: "https://en.wikipedia.org/wiki/Estoril_Open_(tennis)", note: "not opened, since no terms of it were found"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Estoril_Open_(tennis)"
+  picture: {value: "Elias Ymer (26015836113).jpg", note: "a match of April 2016"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Estoril_Open_(tennis)"
+  - "https://pt.wikipedia.org/wiki/ATP_de_Estoril"
+  - "https://de.wikipedia.org/wiki/ATP_Estoril"
+  - "https://rfm.pt/atualidade/22965/millennium-estoril-open-2026-tudo-sobre-os-jogadores-bilhetes-horarios-e-acessos"
+  - "https://www.dn.pt/desporto/e-depois-de-2027-ir-o-estoril-open-mudar-de-casa"
+unmodelled:
+  - fact: "The tournament of today was founded in 2015; the Portuguese article counts it on from the one of 1990, by the same name"
+    class: first-date
+    missing: "the year a recurring event was first held; occurrence holds the days of one edition"
+notes: |
+  The biggest tennis tournament of Portugal, for men, on clay, at a club in Estoril. Casper Ruud, Stan Wawrinka and Andrey Rublev were on the list of 2026; Luca Van Assche of France won it.
+  In 2025 it was put down to the second rank of tournaments, the Challengers, and in 2026 it came back to the first. The most people it ever drew were 43,480, in 2024.
+  In 2013 and 2014 the older tournament was the Portugal Open, played at Jamor in Oeiras.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: indielisboa
+ids: {wikidata: Q1661355}
+statements:
+  name: IndieLisboa
+  alias: [IndieLisboa – Festival Internacional de Cinema]
+  shape: none
+  placed_in: Portugal > Lisbon
+  season: {value: "held:04/05", source: "https://indielisboa.com/", note: "from the end of April"}
+  occurrence: {from: "2027-04-29", until: "2027-05-09", source: "https://indielisboa.com/", note: "announced. The last, the 23rd, was held from 30 April to 10 May 2026, by https://pt.wikipedia.org/wiki/IndieLisboa"}
+  website: "https://indielisboa.com/"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/IndieLisboa"
+  picture: {value: "Cinema São Jorge.jpg", note: "one of its cinemas, with the festival's banner on it, in May 2009"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/IndieLisboa"
+  - "https://de.wikipedia.org/wiki/IndieLisboa"
+  - "https://indielisboa.com/"
+  - "https://indielisboa.com/sobre/"
+unmodelled:
+  - fact: "It was first held in 2004, from 24 September, at the Cinema São Jorge"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The edition of 2026 was shown at eight places, among them the Cinema São Jorge, Culturgest, the Cinemateca and the public pool of Penha de França"
+    class: one-of-many-places
+    missing: "a venue of a festival that has no file"
+notes: |
+  A festival of independent film, long and short, from Portugal and abroad, with an eye for directors at the start of their careers. It shows more than 200 films a year.
+  It has a part for children, IndieJúnior, and nights of concerts, IndieByNight. At the swimming pool of Penha de França people watch the film from the water.
+  More than 36,000 people saw its films in 2026, by the festival's own count.
+  No page read gives the price of a ticket.
