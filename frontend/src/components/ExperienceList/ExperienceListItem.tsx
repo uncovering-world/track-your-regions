@@ -159,14 +159,15 @@ export interface ExperienceListItemProps {
 
 /**
  * What the row says of its place, which a list calls `shownName`: under a
- * person what they did there, whose head above it says who they were (#3462),
- * and otherwise the place's name with its line. `name` is the row's name for
- * its controls, which say whose place it is.
+ * person its address and what they did there, whose head above it says who they
+ * were (#3462), and otherwise the place's name with its line. Under an address
+ * the line may take two, since a place's own name comes before what they did.
+ * `name` is the row's name for its controls, which say whose place it is.
  */
 function rowWords(place: ListedPlace, shownName: string): { name: string; underPerson: string | null; line: PlaceLine } {
   if (place.under_person === undefined) return { name: shownName, underPerson: null, line: subtitleOf(place) };
   const { title, line, name } = wordsUnderPerson(place.under_person, place);
-  return { name, underPerson: title, line: { subtitle: line, saysWho: false } };
+  return { name, underPerson: title, line: { subtitle: line, saysWho: place.address !== undefined } };
 }
 
 /**
@@ -556,6 +557,7 @@ function ExperienceListItemComponent({
         <ExperienceExpandedDetails
           experience={experience}
           everyKind={isAboveGroups}
+          addressInRow={underPerson !== null && experience.address !== undefined}
           locations={locations}
           locationsResolved={locationsResolved}
           isLocationVisited={isLocationVisited}

@@ -6869,6 +6869,9 @@ place's record in this kind while that record admits the place (`knownWorldwideS
 kinds the row is under; a row says it in this kind alone, and a place not in this kind carries none. A marker a curator let back in holds no evidence, so it shows no badge until a
 run admits it again.
 
+The address stands on a line of its own after the chips (`AddressLine`, ADR-0312), but for Map mode's card in a row
+that has it for its title (`addressInRow`). `PlaceMapCredit` lower on the card carries the map's credit, once.
+
 **What a list says** (ADR-0280, narrowed by ADR-0281 and ADR-0290). The name says whose place it is and what happened, so
 the line under it says who they were and when: "Austrian dramatist and poet, here 1812–1813". The years in
 brackets at the end of the description are left out there (`withoutLastYears`), since two pairs of years
@@ -6891,9 +6894,13 @@ nothing, so another list can take it. Discover's list is still by the place.
   Körner both lived in Vienna. They stand in the order the places had, the best known first where the kind
   measures fame (`byFame`), then by name. A person's places go by the first year they were there, those with
   no year last, then by name.
-- **A row says what they did there and when** (`wordsUnderPerson` in `lifeWords.ts`): "Lived here,
-  1893–1894", "Spent time here" where no act was read. The person's name is not repeated. A second line holds the place's
-  own name and its subtitle, where it has them.
+- **A row opens with the address** (`wordsUnderPerson` in `lifeWords.ts`, `address` of the row), in English where there is
+  an English line and with a capital first letter, and under it says what they did there and when: "Dreimarksteingasse 8" over "Worked here, 1821",
+  "Spent time here" where no act was read. The place's own name comes before what they did, unless the address says it,
+  and its subtitle after, parted by a middle dot. The person's name is not repeated. A row of a place with no address
+  opens with what they did, and a second line holds its own name and its subtitle, where it has them.
+- **The map is credited once** under the kind's name, "© OpenStreetMap contributors", while the group is open and
+  a row under a person has an address of the map's (`showsMapAddress`, ADR-0059).
 - **The head** (`PersonHeader`) of a person with several places says how many the list shows and folds
   them. A fold is the reader's and works as a kind's does (`useFoldedPeople` over `useFoldedGroups`), but
   leaves the pins on the map. With one place the head is a heading and folds nothing.

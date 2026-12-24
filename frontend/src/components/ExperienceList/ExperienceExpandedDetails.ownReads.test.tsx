@@ -60,7 +60,7 @@ const written = (location: ExperienceLocation, regionPath: string): ExperienceLo
   wikidata_item: null, is_part: true, unread: false, refused: false,
 });
 
-function card(client: QueryClient, onCurate?: () => void) {
+function card(client: QueryClient, onCurate?: () => void, addressInRow?: boolean) {
   render(
     <MemoryRouter>
       <QueryClientProvider client={client}>
@@ -78,6 +78,7 @@ function card(client: QueryClient, onCurate?: () => void) {
             onLocationVisitedToggle={() => {}}
             onLocationHover={() => {}}
             onCurate={onCurate}
+            addressInRow={addressInRow}
           />
         </HoverProvider>
       </QueryClientProvider>
@@ -123,6 +124,24 @@ describe("an open card's own reads (#657)", () => {
     card(answeredClient());
     expect(screen.getByText('1 outside region')).toBeInTheDocument();
     expect(screen.getByText(/Lombardia/)).toBeInTheDocument();
+  });
+});
+
+describe('the address on the open card (ADR-0312)', () => {
+  const addressed = (addressInRow?: boolean) => {
+    const client = answeredClient();
+    client.setQueryData(queryKeys.experience.one(SITE), { ...DETAILS, address: { text: 'Säulengasse 3', from_map: true } });
+    card(client, undefined, addressInRow);
+    return screen.queryByText('Säulengasse 3');
+  };
+
+  it('is a line of its own under a row titled otherwise', () => {
+    expect(addressed()).toBeInTheDocument();
+  });
+
+  it('is not said again under a row that has it for its title', () => {
+    expect(addressed(true)).not.toBeInTheDocument();
+    expect(screen.getByText(PARAGRAPH)).toBeInTheDocument();
   });
 });
 

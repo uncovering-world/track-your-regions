@@ -5,12 +5,13 @@
  * marker. On a card it is written round the name, so the name can be a link:
  * `before` it and `after` it. In a list the place's name says what happened
  * (`lifePlaceName`), and the line under it says who they were and when (`subtitleOf`).
- * In a list by the person a row says neither the name nor who they were (`wordsUnderPerson`).
+ * In a list by the person a row opens with the address and says neither the name nor who they were (`wordsUnderPerson`).
  */
 
 import { actWords, isMadeOfLives, LIFE_ACTS, SPENT_TIME, subjectLineParts, type LifeAct, type SubjectLinePart } from '@tyr/shared/commemorates';
 import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import type { Experience } from '../../api/experiences';
+import { addressText } from '../../utils/placeAddress';
 
 /** What a marker says of one person: the acts, whether near it, and the years. */
 export interface LifeSaid {
@@ -127,23 +128,31 @@ export function subtitleOf(place: Pick<Experience, 'kind_id' | 'subtitle' | 'mar
 interface WordsUnderPerson {
   title: string;
   line: string | null;
-  /** The row by itself, where nobody sees whom it stands under: "Vladimir Lenin: lived here, 1893–1894". */
+  /** The row by itself, where nobody sees whom it stands under: "Vladimir Lenin: lived here, 1893–1894, Herrengasse 5". */
   name: string;
 }
 
 /**
  * What a place's row says under the person whose list of places it is in
- * (#3462): what they did there and when, "Lived here, 1893–1894", and with no
- * act read "Spent time here". The person is named above it and never again. The
- * second line is the place's own name and its subtitle, where it has them:
- * "Born here in 1642" at "Woolsthorpe Manor, manor house in Lincolnshire".
+ * (#3462). It opens with the address, which tells one of their places from
+ * another, and the second line says what they did there and when, "Lived here,
+ * 1893–1894", and with no act read "Spent time here". A place with no address
+ * opens with that. The person is named above it and never again. The second line
+ * holds the place's own name and its subtitle too, where it has them: "Smolny
+ * Institute · Lived here, 1917–1918". A name the address says already is not repeated.
  */
-export function wordsUnderPerson(qid: string, place: Pick<Experience, 'name' | 'subtitle' | 'marked_lives'>): WordsUnderPerson {
+export function wordsUnderPerson(qid: string, place: Pick<Experience, 'name' | 'subtitle' | 'marked_lives' | 'address'>): WordsUnderPerson {
   const life = place.marked_lives?.find(person => person.qid === qid);
   const said = { acts: life?.acts, near: life?.near, from: life?.from_year, until: life?.until_year };
   const did = deeds(said)?.replace(/^was /, '') ?? `${SPENT_TIME} here${when(said)}`;
-  const own = [isMadeOfLives(place.name) ? null : place.name, place.subtitle?.trim()].filter(Boolean);
-  return { title: did.charAt(0).toUpperCase() + did.slice(1), line: own.join(', ') || null, name: `${life?.label ?? place.name}: ${did}` };
+  const deed = did.charAt(0).toUpperCase() + did.slice(1);
+  const name = `${life?.label ?? place.name}: ${did}`;
+  const ownName = isMadeOfLives(place.name) ? null : place.name;
+  const subtitle = place.subtitle?.trim();
+  const address = addressText(place.address);
+  if (address === null) return { title: deed, line: [ownName, subtitle].filter(Boolean).join(', ') || null, name };
+  const repeated = ownName !== null && address.toLowerCase().includes(ownName.toLowerCase());
+  return { title: address, line: [repeated ? null : ownName, deed, subtitle].filter(Boolean).join(' · '), name: `${name}, ${address}` };
 }
 
 interface ListedLife {

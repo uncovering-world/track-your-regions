@@ -42,6 +42,7 @@ import {
 import { ImageCreditLine } from '../shared/ImageCreditLine';
 import { ReadFailedNote } from '../shared/ReadFailedNote';
 import { PlaceMapCredit } from '../shared/PlaceMapCredit';
+import { AddressLine } from '../shared/AddressLine';
 import { CommemoratesLine } from '../shared/CommemoratesLine';
 import { MarkedLives } from '../shared/MarkedLives';
 import { KnownWorldwideChip } from '../shared/KnownWorldwideChip';
@@ -90,6 +91,8 @@ export interface ExperienceExpandedDetailsProps {
    * rather than the one kind a row shows (#1262).
    */
   everyKind?: boolean;
+  /** The row the card is open in has the address for its title, so the card does not say it again (ADR-0312). */
+  addressInRow?: boolean;
   locations?: ExperienceLocation[];
   /** The batch settled — an in-region count derived from `locations` is meaningful. */
   locationsResolved: boolean;
@@ -132,6 +135,7 @@ export interface ExperienceExpandedDetailsProps {
 function ExperienceExpandedDetailsComponent({
   experience,
   everyKind = false,
+  addressInRow = false,
   locations,
   locationsResolved,
   isLocationVisited,
@@ -407,6 +411,8 @@ function ExperienceExpandedDetailsComponent({
           />
         )}
       </Box>
+
+      {!addressInRow && <AddressLine place={experience} details={details} />}
 
       {/* A failed read is said, never drawn as a place with nothing to say (#657). */}
       {detailsFailed && (

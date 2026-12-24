@@ -111,8 +111,9 @@ describe('subtitleOf', () => {
 });
 
 describe('a place\'s row under its person (#3462)', () => {
-  const at = (acts: LifeAct[], from?: number, until?: number, over: { name?: string; subtitle?: string; near?: boolean } = {}) =>
+  const at = (acts: LifeAct[], from?: number, until?: number, over: { name?: string; subtitle?: string; near?: boolean; address?: { text: string; text_en?: string } } = {}) =>
     wordsUnderPerson('Q1394', {
+      address: over.address,
       name: over.name ?? 'Vladimir Lenin: lived here', subtitle: over.subtitle ?? null,
       marked_lives: [{ qid: 'Q1394', label: 'Vladimir Lenin', acts, near: over.near ?? false, from_year: from, until_year: until }],
     });
@@ -142,6 +143,21 @@ describe('a place\'s row under its person (#3462)', () => {
     expect(at(['lived'], 1922, 1924, { name: 'Gorki Leninskiye', subtitle: 'museum near Moscow' }))
       .toMatchObject({ title: 'Lived here, 1922–1924', line: 'Gorki Leninskiye, museum near Moscow' });
     expect(at(['lived'], undefined, undefined, { name: 'Smolny Institute' }).line).toBe('Smolny Institute');
+  });
+
+  it('opens with the address, in English where there is one, and says what they did under it (ADR-0312)', () => {
+    expect(at(['lived'], 1893, 1894, { address: { text: 'улица Достоевского 4' } })).toEqual({
+      title: 'Улица Достоевского 4', line: 'Lived here, 1893–1894', name: 'Vladimir Lenin: lived here, 1893–1894, Улица Достоевского 4',
+    });
+    expect(at(['lived'], undefined, undefined, { address: { text: 'Невский проспект', text_en: 'Nevsky Avenue' } }))
+      .toMatchObject({ title: 'Nevsky Avenue', line: 'Lived here', name: 'Vladimir Lenin: lived here, Nevsky Avenue' });
+  });
+
+  it('says the place\'s own name before what they did there, unless the address says it', () => {
+    expect(at(['lived'], 1917, 1918, { name: 'Smolny Institute', address: { text: 'Smolny Drive 1' } }).line).toBe('Smolny Institute · Lived here, 1917–1918');
+    expect(at(['lived'], 1922, 1924, { name: 'Gorki Leninskiye', subtitle: 'museum near Moscow', address: { text: 'Tsentralnaya Street 1' } }).line)
+      .toBe('Gorki Leninskiye · Lived here, 1922–1924 · museum near Moscow');
+    expect(at(['lived'], 1917, 1918, { name: 'Smolny Institute', address: { text: 'Smolny institute, Smolny Drive 1' } }).line).toBe('Lived here, 1917–1918');
   });
 
   it('says of each of two people what that one did', () => {

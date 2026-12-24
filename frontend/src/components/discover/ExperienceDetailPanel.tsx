@@ -51,6 +51,7 @@ import { NoPlaceShownNote } from '../shared/NoPlaceShownNote';
 import { ImageCreditLine } from '../shared/ImageCreditLine';
 import { ReadFailedNote } from '../shared/ReadFailedNote';
 import { PlaceMapCredit } from '../shared/PlaceMapCredit';
+import { AddressLine } from '../shared/AddressLine';
 import { CommemoratesLine } from '../shared/CommemoratesLine';
 import { MarkedLives } from '../shared/MarkedLives';
 import { KnownWorldwideChip } from '../shared/KnownWorldwideChip';
@@ -267,6 +268,8 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
           )}
           <KnownWorldwideChip place={experience} on="card" />
         </Box>
+
+        <AddressLine place={experience} details={details} />
 
         {/* A work cast more than once says where it stands, to every reader (ADR-0232 decision 4). */}
         {experience.cast_group && <CastGroupLine details={details} places={experience.leaf_count} />}
