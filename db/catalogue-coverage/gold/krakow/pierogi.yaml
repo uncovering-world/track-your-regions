@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pierogi
+ids: {wikidata: Q697800}
+statements:
+  name: Pierogi
+  alias: [Pierogi gotowane, Perogies, Pirohy, Pyrohy]
+  shape: none
+  placed_in:
+    - {value: Poland, source: "https://pl.wikipedia.org/wiki/Pierogi_gotowane", note: "made and eaten in almost all of it, but no traditional dish of Silesia and Kashubia; in Greater Poland, Pomerania and Podlasie only since the years between the wars"}
+    - {value: Slovakia, source: "https://en.wikipedia.org/wiki/Pierogi", note: "as bryndzové pirohy, with sheep's cheese and potatoes, one of its national dishes"}
+    - {value: Ukraine, source: "https://en.wikipedia.org/wiki/Pierogi", note: "in Galicia and Carpathian Ruthenia pyrohy and varenyky are two names of one dish; elsewhere the article calls varenyky a related but distinct dumpling"}
+    - {value: Canada, source: "https://en.wikipedia.org/wiki/Pierogi", note: "as perogies, brought by immigrants and common throughout the country"}
+    - {value: United States, source: "https://en.wikipedia.org/wiki/Pierogi", note: "brought by immigrants; first sold, as far as documents tell, in Cleveland in 1928"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pierogi"
+  picture: {value: "Pierogi at Mirror Bistro in Krakow.jpg", note: "in Kraków on 12 October 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pierogi"
+  - "https://pl.wikipedia.org/wiki/Pierogi_gotowane"
+  - "https://culture.pl/en/article/the-pierogi-renaissance-how-polands-most-famous-dish-is-reinventing-itself"
+  - "https://lovekrakow.pl/pierogowy-raj-w-krakowie-tylko-przez-piec-dni"
+  - "https://lovekrakow.pl/jarmark-bozonarodzeniowy-w-krakowie-2026-trwa-pyszne-jadlo-kramy-z-rekodzielem-wystepy-i"
+  - "https://www.inyourpocket.com/poland/krakow/articles/polish-food-14-essential-dishes-to-try-in-krakow"
+unmodelled:
+  - fact: "The recipe of pierogi goes back to at least 1682, when Poland's first cookbook, Compendium ferculorum, was printed"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+  - fact: "Pierogi are a dish of almost all Poland, and a traveller in Kraków expects them"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Poland it is not listed in Kraków"
+  - fact: "Pierogi are served almost everywhere in Kraków, and some houses serve little else"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Half-moons of thin dough round a filling, boiled and sometimes fried afterwards. Pierogi ruskie hold curd cheese, potatoes and fried onion; the name means Ruthenian, not Russian. Others hold meat, or sauerkraut and mushrooms, and in summer strawberries, bilberries or cherries, with sour cream and sugar.
+  On Christmas Eve they are filled with sauerkraut and dried mushrooms. The small ones, uszka, "little ears", swim in clear beetroot soup.
+  Nobody knows where they come from; culture.pl thinks China, by way of Russia, the likelier road. The legend belongs to Kraków: Saint Jacek (Hyacinth) fed the poor there with them after the Tatar invasion of the 13th century.
+  A festival of pierogi has been held in Kraków since 2003, on the square Mały Rynek. The 24th opened on 12 August 2026 and was to last to the 16th; no page written after it was read.
+  On the Main Market Square pierogi are sold in the weeks of the Christmas market, this winter to 1 January 2027.

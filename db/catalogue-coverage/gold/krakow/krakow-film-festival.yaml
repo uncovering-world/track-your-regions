@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: krakow-film-festival
+ids: {wikidata: Q1188723}
+statements:
+  name: Kraków Film Festival
+  alias: [Krakow Film Festival, Krakowski Festiwal Filmowy, KFF]
+  shape: none
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  season: {value: "held:05/06", source: "https://pl.wikipedia.org/wiki/Krakowski_Festiwal_Filmowy", note: "at the turn of the two months: 26 May to 1 June in 2013, 31 May to 7 June in 2026"}
+  occurrence: {from: "2026-05-31", until: "2026-06-07", source: "https://karnet.krakowculture.pl/63614-krakow-66-krakowski-festiwal-filmowy", note: "the 66th, in the cinemas; the festival's own report of its closing gala, on 6 June, is https://www.krakowfilmfestival.pl/en/winners-of-the-66th-kff/. Films were shown online from 5 to 19 June. The 67th is announced for 30 May to 6 June 2027"}
+  access: {value: open, source: "https://www.krakowfilmfestival.pl/en/67-kff/tickets-and-passes-66th-kff/", note: "a ticket for a film 20 złoty (PLN), 15 for groups; passes from 129 (prices for 2027, read in December 2026)"}
+  website: "https://www.krakowfilmfestival.pl/en/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kraków_Film_Festival"
+  picture: {value: "Krakow Film Festival 2011, banners, Main Market Square, Krakow, Poland.jpg", note: "its banners on the Main Market Square on 20 May 2011"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kraków_Film_Festival"
+  - "https://pl.wikipedia.org/wiki/Krakowski_Festiwal_Filmowy"
+  - "https://www.krakowfilmfestival.pl/en/winners-of-the-66th-kff/"
+  - "https://karnet.krakowculture.pl/63614-krakow-66-krakowski-festiwal-filmowy"
+  - "https://www.krakowfilmfestival.pl/66kff-dzien-szosty/"
+  - "https://www.krakowfilmfestival.pl/festiwalowe-miejsca-mapa/"
+  - "https://www.krakowfilmfestival.pl/en/67-kff/"
+  - "https://www.krakowfilmfestival.pl/en/67-kff/tickets-and-passes-66th-kff/"
+unmodelled:
+  - fact: "The Kraków Film Festival was first held in 1961"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The films of the Kraków Film Festival are shown in a changing set of cinemas and halls"
+    class: one-of-many-places
+    missing: "a festival held in an open set of halls, of which held_at names only those with a file"
+notes: |
+  A week of documentary, animated and short films, one of the oldest festivals of its sort in Europe. There are four contests; the prizes are the Golden Horn, the Golden Dragon, the Golden Lajkonik and the Golden Hejnał, and the Dragon of Dragons, given since 1998, is for a life's work. Its winners can be entered for the Oscars.
+  It began as a festival of Polish short films and took in films from abroad three years later. Krzysztof Kieślowski, Marcel Łoziński and Zbigniew Rybczyński began here, by the English article.
+  In 2026 the opening and the closing gala were at the Kijów cinema, 34 Krasińskiego Avenue, and the festival's centre at the Małopolski Ogród Sztuki, 12 Rajska Street. Other halls were Pod Baranami at 27 on the Main Market Square, Agrafka, Mikro, Paradox, Sfinks and the Academy of Fine Arts; films in virtual reality were shown at the Bunkier Sztuki.

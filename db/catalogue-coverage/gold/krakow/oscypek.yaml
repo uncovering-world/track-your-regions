@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: oscypek
+ids: {wikidata: Q72447}
+statements:
+  name: Oscypek
+  alias: [Oszczypek]
+  shape: none
+  placed_in:
+    - {value: "Poland > Lesser Poland Voivodeship > Tatra County", source: "https://pl.wikipedia.org/wiki/Oscypek", note: "all of it"}
+    - {value: "Poland > Lesser Poland Voivodeship > Nowy Targ County", source: "https://pl.wikipedia.org/wiki/Oscypek", note: "all of it"}
+    - {value: "Poland > Lesser Poland Voivodeship > Sucha County", source: "https://pl.wikipedia.org/wiki/Oscypek", note: "the communes of Zawoja and Bystra-Sidzina"}
+    - {value: "Poland > Lesser Poland Voivodeship > Limanowa County", source: "https://pl.wikipedia.org/wiki/Oscypek", note: "Niedźwiedź, part of Kamienica, Mszana Dolna, Raba Niżna, Olszówka, Lubomierz, Łostówka and Łętowe"}
+    - {value: "Poland > Lesser Poland Voivodeship > Nowy Sącz County", source: "https://pl.wikipedia.org/wiki/Oscypek", note: "the communes of Piwniczna, Muszyna and Krynica-Zdrój"}
+    - {value: "Poland > Silesian Voivodeship > Żywiec County", source: "https://pl.wikipedia.org/wiki/Oscypek", note: "Milówka, Węgierska Górka, Rajcza, Ujsoły, Jeleśnia and Koszarawa"}
+    - {value: "Poland > Silesian Voivodeship > Cieszyn County", source: "https://pl.wikipedia.org/wiki/Oscypek", note: "the commune of Istebna"}
+  season: {value: "open:05/10", source: "https://pl.wikipedia.org/wiki/Oscypek", note: "the months in which it is made or sold"}
+  season_rule: {value: "made from May to September and sold until the end of October", source: "https://pl.wikipedia.org/wiki/Oscypek", note: "by the rules of the protected name; the English article has it made from late April to early October"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Oscypek"
+  picture: "Oscypki.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Oscypek"
+  - "https://pl.wikipedia.org/wiki/Oscypek"
+  - "https://kiermasze.com.pl/kiermasz-bozonarodzeniowy/"
+  - "https://www.inyourpocket.com/poland/krakow/articles/krakow-culinary-heritage-regional-foods-products"
+  - "https://www.inyourpocket.com/poland/krakow/articles/7-essential-eating-experiences-in-krakow"
+  - "https://culture.pl/en/article/guilty-pleasures-regional-fast-foods-from-poland"
+unmodelled:
+  - fact: "Oscypek has been a protected designation of origin of the European Union since 14 February 2008"
+    class: product-label
+    missing: "a protected name of a food and when it was granted"
+  - fact: "Cheese was made in the Tatras by 1416, in a document of Ochotnica, and the first recipe of oscypek is of 1748, from the land of Żywiec"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+  - fact: "Oscypek is made in the mountains, not in Kraków, and a traveller in Kraków expects it"
+    class: belongs-elsewhere
+    missing: "a food of another region that a city's travellers expect: placed where it is made it is not listed in Kraków"
+  - fact: "Oscypek is sold at markets and food fairs, by women near the railway station and in restaurants all over Kraków"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  A hard, salted and smoked cheese of the highland shepherds, in the shape of a spindle with a pattern pressed on by the wooden mould. The head shepherd, the baca, makes it in a hut on the pasture: the curd is scalded and pressed, lies in brine and then hangs in the smoke for up to 14 days.
+  At least 60 per cent of the milk is of sheep. A cheese weighs 600-800 grams and is 17-23 centimetres long. In Kraków it is mostly met in slices, grilled, with cranberry sauce.
+  Much of what is sold is not oscypek. Cheese of cow's milk in the same shape goes by the names gołka or scypek, and sellers without the certificate write "ser góralski", highland cheese. On the Main Market Square highland cheese is grilled and served with cranberries in the weeks of the Christmas market, this winter to 1 January 2027. Its organiser calls it oscypek; no page read tells which of the stalls have the certificate.
+  Slovakia objected to the protected name, and it was settled that its oštiepok is a cheese of its own. Bryndza of Podhale was protected before oscypek.

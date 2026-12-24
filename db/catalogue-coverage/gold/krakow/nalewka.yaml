@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nalewka
+ids: {wikidata: Q2655726}
+statements:
+  name: Nalewka
+  alias: [Nalewki]
+  shape: none
+  placed_in: {value: Poland, source: "https://en.wikipedia.org/wiki/Nalewka", note: "the nalivka of Ukraine and Russia is another, weaker drink by the article"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nalewka"
+  picture: {value: "Nalewka porzeczkowa.jpg", note: "home-made, of currants, in 2013"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Nalewka"
+  - "https://pl.wikipedia.org/wiki/Nalewka_(napój_alkoholowy)"
+  - "https://de.wikipedia.org/wiki/Nalewka"
+  - "https://www.local-life.com/krakow/articles/what-to-eat-in-poland"
+unmodelled:
+  - fact: "The oldest known Polish book that tells of nalewka, by Stefan Falimierz, was printed in Kraków in 1534"
+    class: first-date
+    missing: "a drink's first recorded date; a drink has no field for when it was first made or named"
+  - fact: "Nalewka is a drink of all Poland, and a traveller in Kraków expects it"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in Poland it is not listed in Kraków"
+  - fact: "Nalewki are made in homes, and some restaurants in Poland offer their own"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Fruit, herbs, spices or honey steeped in strong spirit for weeks, sweetened with sugar or honey and left to age, mostly 40-45 per cent strong. It is named after what is in it: wiśniówka of cherries, pigwówka of quince, orzechówka of walnuts, porzeczkówka of blackcurrants. It is drunk from small glasses.
+  Sweet ones came into fashion in the 16th century, perhaps with the French court of King Henry of Valois. Manor houses kept their own recipes in the family and gave them only to the eldest children, often not before the last will.
+  The word itself is in common use only since about the middle of the 19th century; before, such drinks were called likwor or ratafia.
+  Much that is sold in shops as nalewka is spirit mixed with essences, by the Polish article.

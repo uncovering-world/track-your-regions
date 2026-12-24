@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: christmas-market
+ids: {wikidata: Q141613418}
+statements:
+  name: Christmas market
+  alias: [Kraków Christmas Market, Jarmark Bożonarodzeniowy w Krakowie, Kraków Christmas Fair]
+  shape: none
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  held_at: {value: main-market-square, source: "https://kiermasze.com.pl/program-jarmark-bozonarodzeniowy-27-11-2026-01-01-2027-krakow-rynek-glowny/", note: "from 27 November 2026 to 1 January 2027"}
+  season: {value: "held:11/01", source: "https://kiermasze.com.pl/kiermasz-bozonarodzeniowy/", note: "from the end of November; the organiser's page has it end on 26 December as a rule, but this winter's goes on to 1 January, as that of 2024-25 did by the city's page"}
+  occurrence: {from: "2026-11-27", until: "2027-01-01", source: "https://kiermasze.com.pl/program-jarmark-bozonarodzeniowy-27-11-2026-01-01-2027-krakow-rynek-glowny/", note: "on in December 2026, by LoveKraków of 16 December; opened with a ceremony on 28 November. In Your Pocket has it end on 3 January, which is the last day of the other fair, on Mały Rynek"}
+  access: {value: open, source: "https://lovekrakow.pl/jarmark-bozonarodzeniowy-w-krakowie-2026-trwa-pyszne-jadlo-kramy-z-rekodzielem-wystepy-i", note: "Sunday to Thursday 9:00-22:00, Friday and Saturday 9:00-23:00 (December 2026); 10:00-20:00 by In Your Pocket. Free, and open on 24, 25 and 26 December and 1 January too, by In Your Pocket"}
+  website: "https://kiermasze.com.pl/kiermasz-bozonarodzeniowy/"
+  picture: {value: "00601 Krakauer Weihnachtsmarkt 2012.JPG", note: "on 12 December 2012"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://kiermasze.com.pl/kiermasz-bozonarodzeniowy/"
+  - "https://kiermasze.com.pl/program-jarmark-bozonarodzeniowy-27-11-2026-01-01-2027-krakow-rynek-glowny/"
+  - "https://lovekrakow.pl/jarmark-bozonarodzeniowy-w-krakowie-2026-trwa-pyszne-jadlo-kramy-z-rekodzielem-wystepy-i"
+  - "https://lovekrakow.pl/swiateczne-serce-krakowa-juz-bije-jarmark-na-rynku-glownym-oficjalnie-otwarty"
+  - "https://lovekrakow.pl/swiateczny-klimat-wraca-na-rynek-to-moze-byc-ostatni-jarmark-w-tej-formule"
+  - "https://radiokrakow.pl/wiadomosci/krakow/jarmark-bozonarodzeniowy-na-rynku-glownym-szczegolne-srodki-bezpieczenstwa/188304"
+  - "https://www.krakow.pl/aktualnosci/277468,31,komunikat,swiateczny_jarmark_oficjalnie_otwarty_.html"
+  - "https://www.krakow.pl/aktualnosci/289228,31,komunikat,jarmark_bozonarodzeniowy_przyblizy_nas_do_swiat.html"
+  - "https://www.inyourpocket.com/poland/krakow/events/krakow-christmas-fair-on-the-market-square"
+  - "https://www.inyourpocket.com/poland/krakow/articles/krakow-culinary-heritage-regional-foods-products"
+unmodelled:
+  - fact: "The Christmas market of Kraków had been held for more than 30 years by 2023; it was begun before the Second World War and taken up again after communism"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  About 100 wooden stalls on the Main Market Square. They sell hand-painted baubles, nativity cribs, ceramics, wooden toys, wool and leather. To eat there are pierogi, grilled highland cheese with cranberries, sausages and maczanka, pork in caraway gravy with bread; to drink, mulled wine out of barrels, called Grzaniec Galicyjski. A smith forges horseshoes with one's name on them.
+  In 2026 the traders came from Poland, Lithuania, Ukraine, Slovakia, Great Britain and Hungary. Choirs, brass bands and the communes of Lesser Poland appear on a stage beside the Town Hall Tower, and carol singers were to walk there from the Barbican on 19 December.
+  In 2026 there are more guards, cameras and police than before, concrete barriers on the roads to the square and a first-aid post in the Cloth Hall.
+  The merchants' guild of Kraków and the firm Artim organise it. Their contract with the city ends with this season, and what comes after was not settled in November 2026.
+  A smaller fair with crafts is on Mały Rynek, from 30 November 2026 to 3 January 2027.

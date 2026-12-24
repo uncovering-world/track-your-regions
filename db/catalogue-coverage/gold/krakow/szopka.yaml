@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: szopka
+ids: {wikidata: Q1544331}
+statements:
+  name: Kraków nativity cribs (szopka)
+  alias: [Kraków szopka, Szopka krakowska, Szopki krakowskie, Nativity scene (szopka) tradition in Krakow]
+  shape: none
+  is_class: true
+  placed_in: {value: Poland > Lesser Poland Voivodeship > Kraków, source: "https://en.wikipedia.org/wiki/Kraków_szopka"}
+  held_at:
+    - {value: main-market-square, source: "https://dzieje.pl/wiadomosci/szopkarze-zaprezentowali-swoje-prace-na-rynku-glownym-w-krakowie", note: "the contest: the cribs stand at the monument to Adam Mickiewicz and are carried round the square on the first Thursday of December; the 84th was on 3 December 2026"}
+    - {value: krzysztofory-palace, source: "https://karnet.krakowculture.pl/65685-krakow-szopki-w-krzysztoforach-2026", note: "the show of all the cribs entered, from 9 December 2026 to 28 February 2027"}
+    - {value: ethnographic-museum, source: "https://pl.wikipedia.org/wiki/Szopki_krakowskie", note: "a large collection; no page read says how much of it is on show"}
+  season: {value: "held:12/02", source: "https://karnet.krakowculture.pl/65685-krakow-szopki-w-krzysztoforach-2026", note: "the contest and the show"}
+  season_rule: {value: "the contest on the first Thursday of December, the show from the week after it until the end of February", source: "https://karnet.krakowculture.pl/65685-krakow-szopki-w-krzysztoforach-2026", note: "the days of the winter of 2026-27; the contest has had this day since the 1960s. The Polish article on it has the show end in the middle of February as a rule"}
+  access: {value: open, source: "https://muzeumkrakowa.pl/en/opening-hours-and-ticket-prices", note: "anyone may watch on the square, and anyone may enter up to three cribs by the Polish article on the contest. The show: 10:00-18:00, last entry 17:00, closed on 24 and 25 December and 1 January, to 15:00 on 31 December; 45 złoty (PLN), 35 reduced, 90 a family, with the palace's own exhibition, which is closed on Mondays and free on Tuesdays (December 2026)"}
+  website: "https://muzeumkrakowa.pl/szopka-krakowska-dostepna-dla-wszystkich"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kraków_szopka"
+  picture: {value: "Szopka krakowska, Bronisław Pięcik, MHK, 1998.jpg", note: "a crib made by Bronisław Pięcik in 1998, in the city's museum"}
+kinds:
+  intangible-heritage:
+    listed: {from: "2018", source: "https://en.wikipedia.org/wiki/Kraków_szopka", note: "UNESCO's Representative List, the first entry of Poland; on Poland's own list since 2014"}
+sources:
+  - "https://en.wikipedia.org/wiki/Kraków_szopka"
+  - "https://pl.wikipedia.org/wiki/Szopki_krakowskie"
+  - "https://pl.wikipedia.org/wiki/Konkurs_szopek_krakowskich"
+  - "https://dzieje.pl/wiadomosci/szopkarze-zaprezentowali-swoje-prace-na-rynku-glownym-w-krakowie"
+  - "https://dzieje.pl/wiadomosci/rozstrzygnieto-84-konkurs-szopek-krakowskich"
+  - "https://www.rmf24.pl/regiony/krakow/news-84-konkurs-szopek-krakowskich-rekordowa-liczba-uczestnikow,nIdn,1028870"
+  - "https://karnet.krakowculture.pl/65685-krakow-szopki-w-krzysztoforach-2026"
+  - "https://muzeumkrakowa.pl/en/opening-hours-and-ticket-prices"
+  - "https://muzeumkrakowa.pl/szopka-krakowska-dostepna-dla-wszystkich"
+unmodelled:
+  - fact: "The nativity cribs of Kraków took their own form in the second half of the 19th century, and the first contest was held on 21 December 1937"
+    class: first-date
+    missing: "the first record of a custom; construction is a building's period, and a custom has no field for when it began"
+  - fact: "Some dozens of nativity cribs stand in the streets of Kraków in the winter of 2026-27"
+    class: one-of-many-places
+    missing: "a craft shown at an open set of places; held_at names those with a file that a page ties to it"
+notes: |
+  A nativity scene set not in a stable but in a slender, glittering building of towers, put together from the churches and walls of Kraków: the spires of St Mary's, the domes of Wawel, the arcades of the Cloth Hall, the Barbican. It is made of cardboard, wood and coloured foil. The Holy Family has the upper floor; below stand figures from the city's legends and from the news.
+  Masons and other builders of the suburbs made them in the winter, when there was no work. The small ones were sold; the large were puppet theatres, carried from house to house by carol singers. Michał Ezenekier, a mason and tiler of Krowodrza, went round with his from 1864, and one of his is still the pattern.
+  The contest was begun in 1937 by Jerzy Dobrzycki to save the craft. None was held under the German occupation. In December 1945 the makers came again, to the monument that the Germans had pulled down. The Museum of Kraków has run it since 1946.
+  In 2026 a record 289 cribs were entered by the museum's count; the report on the prizes says that 256 took part. A band from Bronowice led the procession. The first prizes were announced on 6 December; those of schools, children and families were due on the 13th.
+  At the show there is a crib to be touched, and a board with Braille on which visitors put one together.
+  A class object: a tick on it is "I saw the cribs of Kraków".

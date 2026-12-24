@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zurek
+ids: {wikidata: Q703313}
+statements:
+  name: Żurek
+  alias: [Żur, Sour rye soup]
+  shape: none
+  placed_in:
+    - {value: Poland, source: "https://pl.wikipedia.org/wiki/Żur", note: "eaten every day and by custom at Easter"}
+    - {value: Poland > Lesser Poland Voivodeship > Kraków, source: "https://pl.wikipedia.org/wiki/Żur", note: "żurek po krakowsku, in the Kraków way, is on the state's list of traditional products, as of 10 April 2024"}
+    - {value: Belarus, source: "https://en.wikipedia.org/wiki/Sour_cereal_soup", note: "as žur or kisialica, of oatmeal or rye"}
+    - {value: Czech Republic, source: "https://en.wikipedia.org/wiki/Sour_cereal_soup", note: "as kyselo, with mushrooms, in the Giant Mountains; the article calls it a close relative"}
+    - {value: Slovakia, source: "https://pl.wikipedia.org/wiki/Żur", note: "a dish of its cooking too, by the article, which tells no more of it"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sour_cereal_soup"
+  picture: "Zur.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sour_cereal_soup"
+  - "https://pl.wikipedia.org/wiki/Żur"
+  - "https://de.wikipedia.org/wiki/Żur"
+  - "https://www.inyourpocket.com/poland/krakow/articles/polish-food-14-essential-dishes-to-try-in-krakow"
+unmodelled:
+  - fact: "Soups of soured flour were known in Poland in the 13th century, and the name żur took hold there in the 15th"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+  - fact: "Restaurants of Polish cooking all over Kraków serve żurek"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  A thick, greyish soup, sour from rye flour that has fermented for some days, with white sausage, potatoes and often a hard-boiled egg, seasoned with marjoram and garlic. It is sometimes served in a hollowed loaf of bread.
+  It was the thin soup of Lent. On Good Friday villages held a burial of żur and herring: the soup was poured into a hole in the ground or buried in its pot, and the herring nailed to a tree. Now it is the rich soup of Easter. On Christmas Eve it is cooked without meat.
+  In Silesia it comes over mashed potatoes, in the Podhale it was made of oats. Whether żurek and barszcz biały, white borscht, are one soup is disputed: dictionaries say yes, some cooks make the second of wheat flour.
+  The name is from the old German sūr, sour. The German article has the soup come from Silesia. The English one finds such soup in Lithuania and Ukraine too, without a dish to tell of. Other parts of Poland have their own on the state's list: Silesia, Kuyavia, Rzeszów, Kashubia.
