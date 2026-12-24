@@ -1034,7 +1034,7 @@ ALTER TABLE experience_lies_within DROP CONSTRAINT IF EXISTS experience_lies_wit
 ALTER TABLE experience_lies_within ADD CONSTRAINT experience_lies_within_basis_check
     CHECK (basis IN ('point', 'outline', 'line'));
 CREATE INDEX IF NOT EXISTS idx_experience_lies_within_outer ON experience_lies_within (outer_id);
-COMMENT ON TABLE experience_lies_within IS 'What lies within what (#2125, ADR-0232 decision 6): a place whose pin, outline or line is inside another place''s own outline. Derived, and written by refresh_lies_within() alone, which the near-places drain calls (drainPairing).';
+COMMENT ON TABLE experience_lies_within IS 'What lies within what (#2125, ADR-0232 decision 6): a place whose pin, outline or line is inside another place''s own outline. Derived, and written by refresh_lies_within() alone, which the near-places drain calls (drainPairing) and, for the two places of a pair a curator answered or took back, the commit (pair_answer_derives()).';
 
 -- Class (c): geometry. How the ground of an inner place lies in an outer place's outline: point,
 -- outline or line; mutual, where two outlines hold each other (99.5 % of each, the Roman Forum's

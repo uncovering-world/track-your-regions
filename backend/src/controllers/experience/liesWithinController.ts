@@ -8,9 +8,9 @@
  * pair's answers, *two places* on the question of lying within (ADR-0225
  * decision 22), so the pass never derives the pair again until a curator
  * takes the answer back from the history, as any *two places* is
- * (`mergeProposalTakeBackController.ts`). The pair is derived again at once,
- * in the same transaction, so the card the curator stands on no longer says
- * it.
+ * (`mergeProposalTakeBackController.ts`). The pair is derived again at the
+ * answer's commit (`pair_answer_derives()`), so the card the curator stands on
+ * no longer says it.
  *
  * Scoped to both places: the no changes the inner place's card and the outer
  * one's list, so the caller's scope reaches each as a place (`notWithinScope`,
@@ -90,7 +90,6 @@ export async function refuseLiesWithinAnswer(
     const refused = await refuseLiesWithin(client, { inner: inner.lock, outer: outer.lock }, caller.id);
     if (refused === null) return await refuse(409, `This pair is answered already.${RELOAD}`);
     const proposalId = refused.id;
-    await client.query('SELECT refresh_lies_within(ARRAY[$1::int, $2::int])', [innerId, outerId]);
     const placeB = Math.max(innerId, outerId);
     await logCurationAct(client, {
       experienceId: placeA, curatorId: caller.id, action: 'merge_proposal_answered', regionId: logRegionId,

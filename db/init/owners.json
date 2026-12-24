@@ -724,6 +724,27 @@
    "adr": "ADR-0283 d2"
   },
   {
+   "trigger": "trg_pair_answer_derives_new",
+   "table": "experience_merge_proposals",
+   "function": "pair_answer_derives",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0283 d2"
+  },
+  {
+   "trigger": "trg_pair_answer_derives",
+   "table": "experience_merge_proposals",
+   "function": "pair_answer_derives",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0283 d2"
+  },
+  {
+   "trigger": "trg_pair_answer_derives_gone",
+   "table": "experience_merge_proposals",
+   "function": "pair_answer_derives",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0283 d2"
+  },
+  {
    "trigger": "trg_place_ground_settles",
    "table": "place_ground_marks",
    "function": "place_ground_settles",
@@ -924,7 +945,7 @@
    "does": "derives what lies within what for the places a drain pairs again (every place under a new pairing rule): a pin, an outline or a line inside another place's own outline, less the pairs a part relation links, the near-places pass holds or a curator answered two places on",
    "called_by": [
     "backend/src/services/sync/mergeProposalFinder.ts (drainPairing, after the proposals it writes)",
-    "backend/src/controllers/experience/liesWithinController.ts (a curator's no to a place lying within another, at once)"
+    "db/init/19-derived-at-commit.sql (pair_answer_derives: the two places of a pair a curator answered or took back, at its commit)"
    ]
   },
   {
@@ -1183,7 +1204,7 @@
   {
    "table": "experience_lies_within",
    "writer": "refresh_lies_within()",
-   "when": "the near-places drain, over the places it pairs again"
+   "when": "the near-places drain, over the places it pairs again; the commit of a curator's answer to a pair or of its taking back, over the two places (pair_answer_derives)"
   },
   {
    "table": "user_visits",

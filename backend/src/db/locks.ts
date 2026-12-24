@@ -305,6 +305,12 @@ export const VIEW_TREE_LOCK = 2833;
  * across two transactions, so a take-back that held the shared key while it
  * waited on the pair could stall behind a drain that waits on the take-back.
  *
+ * A curator's answer derives what lies within what for its two places at its
+ * commit (`pair_answer_derives()`), under the key its writer took shared: it
+ * writes rows of `experience_lies_within` alone, takes no region key and no
+ * tree, and `settle_place_ground()` writes none of those rows, so the two run
+ * at one commit in either order.
+ *
  * A run's upsert takes it too, one item's transaction at a time: its triggers
  * mark the place and take its region keys, and a run that lost an item to a
  * deadlock would leave the place as it was until its next run, a month on.

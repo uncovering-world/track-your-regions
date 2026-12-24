@@ -15,7 +15,9 @@
  * statement's for the pass's answer and the curator's admission for a
  * curator's, so the part leaves the whole unless another record claims it;
  * since that changes both places, the caller's scope reaches each as a place,
- * as the answer's did.
+ * as the answer's did. What lies within what is derived again for the two at
+ * the commit (`pair_answer_derives()`): an open pair lies within nothing, and
+ * a no or a part taken back keeps the two apart no longer.
  *
  * Behind the pair's advisory lock, as an answer is (`answerMergeProposalsOneByOne`), then
  * both places' locks; scoped by the sources of both places' memberships, as
@@ -98,7 +100,10 @@ export async function takeBackMergeProposalAnswer(
     if (!taken) {
       return await refuse(409, `This pair is not answered part of or two places — a merge is undone from its own row${RELOAD}`);
     }
-    await undoWhatItMade(client, pair, locks, taken);
+    if (taken.answer === 'part_of' && taken.partId !== null) {
+      const [part, whole] = taken.partId === pair.place_a ? [locks.a, locks.b] : [locks.b, locks.a];
+      await takePartOut(client, whole, part, taken.catalogue, pair.id);
+    }
     await logCurationAct(client, {
       experienceId: id, curatorId: caller.id, action: 'merge_proposal_taken_back', regionId: logRegionId,
       details: takenBackDetails(pair, taken, taken.catalogue ? await catalogueWord(client, pair.id) : null),
@@ -136,23 +141,6 @@ async function takeBackScope(pair: AnsweredPair, caller: Express.User, id: numbe
     }
   }
   return logRegionId;
-}
-
-/**
- * Undo what the answer made: a *part of* takes its part out; and the pair,
- * open again or given back the answer a no replaced, is derived again at
- * once, since an open pair lies within nothing and a taken-back no or part
- * keeps the two apart no longer.
- */
-async function undoWhatItMade(
-  client: PoolClient, pair: AnsweredPair, locks: { a: LockedExperience; b: LockedExperience }, taken: TakenBackPair,
-): Promise<void> {
-  if (taken.answer === 'part_of' && taken.partId !== null) {
-    const part = taken.partId === pair.place_a ? locks.a : locks.b;
-    const whole = taken.partId === pair.place_a ? locks.b : locks.a;
-    await takePartOut(client, whole, part, taken.catalogue, pair.id);
-  }
-  await client.query('SELECT refresh_lies_within(ARRAY[$1::int, $2::int])', [pair.place_a, pair.place_b]);
 }
 
 /** What the catalogue answered the pair from, as its history row named it (`catalogueWordSql`). */
