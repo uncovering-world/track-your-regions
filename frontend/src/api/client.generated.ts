@@ -53,6 +53,37 @@ export interface RegisterBody {
      * @pattern ^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$
      */
   email: string;
+}
+
+/**
+ * What asking to sign up answers, the same whether or not the address has an account.
+ */
+export interface AuthMessage {
+  message: string;
+}
+
+export interface SignUpLinkBody {
+  /**
+     * @minLength 1
+     * @maxLength 128
+     */
+  token: string;
+}
+
+/**
+ * A sign-up letter's link that still works. Asking uses nothing up.
+ */
+export interface SignUpLink {
+  /** The address the letter was sent to, which the account will have. */
+  email: string;
+}
+
+export interface FinishSignUpBody {
+  /**
+     * @minLength 1
+     * @maxLength 128
+     */
+  token: string;
   /**
      * @minLength 8
      * @maxLength 128
@@ -63,20 +94,6 @@ export interface RegisterBody {
      * @maxLength 255
      */
   displayName: string;
-}
-
-/**
- * What registration and a resent verification answer, the same whether or not the address has an account.
- */
-export interface AuthMessage {
-  message: string;
-}
-
-export interface LoginBody {
-  /** @pattern ^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$ */
-  email: string;
-  /** @minLength 1 */
-  password: string;
 }
 
 /**
@@ -128,12 +145,19 @@ export interface PublicUser {
 }
 
 /**
- * A session started by signing in or verifying an email, or renewed from the refresh cookie.
+ * A session started by signing in or finishing a sign-up, or renewed from the refresh cookie.
  */
 export interface SessionStarted {
   /** The short-lived access token, held in memory and sent as a Bearer token. The refresh token is not in the body: it is set as an httpOnly cookie. */
   accessToken: string;
   user: PublicUser;
+}
+
+export interface LoginBody {
+  /** @pattern ^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$ */
+  email: string;
+  /** @minLength 1 */
+  password: string;
 }
 
 /**
@@ -153,16 +177,6 @@ export interface DeletionPending {
  * What a sign-in answers: a session, or that the account waits to be erased.
  */
 export type SignInAnswer = SessionStarted | DeletionPending;
-
-export interface VerifyEmailBody {
-  /** @minLength 1 */
-  token: string;
-}
-
-export interface ResendVerificationBody {
-  /** @pattern ^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$ */
-  email: string;
-}
 
 /**
  * A session ended: the refresh token revoked and its cookie cleared.
@@ -15705,7 +15719,7 @@ export const getPostAuthRegisterUrl = () => {
 }
 
 /**
- * @summary Create an email/password account and send its verification email
+ * @summary Ask to sign up: send the address a letter with a link, or one saying that it has an account
  */
 export const postAuthRegister = async (registerBody: RegisterBody, options?: Parameters<typeof apiFetch>[1]): Promise<AuthMessage> => {
 
@@ -15729,6 +15743,82 @@ return apiFetch<AuthMessage>(getPostAuthRegisterUrl(),
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(registerBody)
+  }
+);}
+
+
+
+export const getPostAuthSignUpLinkUrl = () => {
+
+
+
+
+  return `/api/auth/sign-up-link`
+}
+
+/**
+ * @summary Read which address a sign-up letter's link was sent to, without using it
+ */
+export const postAuthSignUpLink = async (signUpLinkBody: SignUpLinkBody, options?: Parameters<typeof apiFetch>[1]): Promise<SignUpLink> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<SignUpLink>(getPostAuthSignUpLinkUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(signUpLinkBody)
+  }
+);}
+
+
+
+export const getPostAuthFinishSignUpUrl = () => {
+
+
+
+
+  return `/api/auth/finish-sign-up`
+}
+
+/**
+ * @summary Make the account with the name and password its link's holder chose, and sign them in
+ */
+export const postAuthFinishSignUp = async (finishSignUpBody: FinishSignUpBody, options?: Parameters<typeof apiFetch>[1]): Promise<SessionStarted> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<SessionStarted>(getPostAuthFinishSignUpUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(finishSignUpBody)
   }
 );}
 
@@ -15767,82 +15857,6 @@ return apiFetch<SignInAnswer>(getPostAuthLoginUrl(),
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(loginBody)
-  }
-);}
-
-
-
-export const getPostAuthVerifyEmailUrl = () => {
-
-
-
-
-  return `/api/auth/verify-email`
-}
-
-/**
- * @summary Verify an email address from its link token and sign the user in
- */
-export const postAuthVerifyEmail = async (verifyEmailBody: VerifyEmailBody, options?: Parameters<typeof apiFetch>[1]): Promise<SessionStarted> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return apiFetch<SessionStarted>(getPostAuthVerifyEmailUrl(),
-  {
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(verifyEmailBody)
-  }
-);}
-
-
-
-export const getPostAuthResendVerificationUrl = () => {
-
-
-
-
-  return `/api/auth/resend-verification`
-}
-
-/**
- * @summary Send a fresh verification email to an unverified account
- */
-export const postAuthResendVerification = async (resendVerificationBody: ResendVerificationBody, options?: Parameters<typeof apiFetch>[1]): Promise<AuthMessage> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return apiFetch<AuthMessage>(getPostAuthResendVerificationUrl(),
-  {
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(resendVerificationBody)
   }
 );}
 

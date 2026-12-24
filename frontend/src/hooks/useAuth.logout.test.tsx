@@ -21,7 +21,7 @@ vi.mock('../api/auth', () => ({
   register: vi.fn(),
   logout: (token: string | null) => apiLogout(token),
   getCurrentUser: vi.fn(),
-  verifyEmail: vi.fn(),
+  finishSignUp: vi.fn(),
   changePassword: vi.fn(),
   setLastGoogleEmail: vi.fn(),
   clearLastGoogleEmail: () => clearHint(),

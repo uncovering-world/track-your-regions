@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   Dialog,
   DialogTitle,
@@ -12,19 +12,13 @@ import {
   Alert,
   CircularProgress,
   Link,
+  Stack,
 } from '@mui/material';
-import MarkEmailReadIcon from '@mui/icons-material/MarkEmailRead';
+import { SIGN_UP_LINK_HOURS } from '@tyr/shared/auth';
 import GoogleIcon from '@mui/icons-material/Google';
 import AppleIcon from '@mui/icons-material/Apple';
 import { useAuth } from '../../hooks/useAuth';
-import { getGoogleAuthUrl, getAppleAuthUrl, resendVerification } from '../../api/auth';
-import {
-  MIN_PASSWORD_LENGTH,
-  MAX_PASSWORD_LENGTH,
-  PASSWORD_TOO_SHORT,
-  PASSWORD_TOO_LONG,
-} from '../../constants/passwordRules';
-import { PasswordField } from '../shared/PasswordField';
+import { getGoogleAuthUrl, getAppleAuthUrl, signUpFailure } from '../../api/auth';
 
 interface RegisterDialogProps {
   open: boolean;
@@ -32,63 +26,38 @@ interface RegisterDialogProps {
   onSwitchToLogin: () => void;
 }
 
+/**
+ * Signing up with an email address asks for the address alone: the letter's
+ * link leads to the name and the password (`FinishSignUpPage`, ADR-0310). The
+ * server answers the same whether or not the address has an account, and so
+ * does this.
+ */
 export function RegisterDialog({ open, onClose, onSwitchToLogin }: RegisterDialogProps) {
   const { register } = useAuth();
-  const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  const [resendLoading, setResendLoading] = useState(false);
-  const [resendMessage, setResendMessage] = useState<string | null>(null);
+  const [sent, setSent] = useState<'no' | 'once' | 'again'>('no');
+  // Which sending this is: closing the dialog ends it, and its answer then says nothing here.
+  const attempt = useRef(0);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const send = async () => {
+    const mine = ++attempt.current;
     setError(null);
-
-    // Validation
-    if (password !== confirmPassword) { // eslint-disable-line security/detect-possible-timing-attacks -- client-side UI validation, not secret comparison
-      setError('Passwords do not match');
-      return;
-    }
-
-    if (password.length < MIN_PASSWORD_LENGTH) {
-      setError(PASSWORD_TOO_SHORT);
-      return;
-    }
-
-    // The ceiling matters as much as the floor: past it the schema rejects the
-    // body and every ZodError renders as the bare string "Validation error".
-    if (password.length > MAX_PASSWORD_LENGTH) {
-      setError(PASSWORD_TOO_LONG);
-      return;
-    }
-
     setIsLoading(true);
-
     try {
-      const result = await register({ email, password, displayName });
-      setSuccessMessage(result.message);
+      await register(email);
+      if (attempt.current === mine) setSent(before => (before === 'no' ? 'once' : 'again'));
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Registration failed');
+      if (attempt.current === mine) setError(signUpFailure(err));
     } finally {
-      setIsLoading(false);
+      if (attempt.current === mine) setIsLoading(false);
     }
   };
 
-  const handleResend = async () => {
-    setResendLoading(true);
-    setResendMessage(null);
-    try {
-      const result = await resendVerification(email);
-      setResendMessage(result.message);
-    } catch {
-      setResendMessage('Failed to resend. Please try again later.');
-    } finally {
-      setResendLoading(false);
-    }
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    void send();
   };
 
   const handleGoogleLogin = () => {
@@ -101,51 +70,34 @@ export function RegisterDialog({ open, onClose, onSwitchToLogin }: RegisterDialo
   };
 
   const handleClose = () => {
+    attempt.current += 1;
     setError(null);
-    setDisplayName('');
     setEmail('');
-    setPassword('');
-    setConfirmPassword('');
-    setSuccessMessage(null);
-    setResendMessage(null);
+    setIsLoading(false);
+    setSent('no');
     onClose();
   };
 
-  // Success state: email sent, waiting for verification
-  if (successMessage) {
+  if (sent !== 'no') {
     return (
       <Dialog open={open} onClose={handleClose} maxWidth="xs" fullWidth>
-        <DialogTitle>Check Your Email</DialogTitle>
+        <DialogTitle>Check your email</DialogTitle>
         <DialogContent>
-          <Box sx={{ textAlign: 'center', py: 2 }}>
-            <MarkEmailReadIcon sx={{ fontSize: 64, color: 'success.main', mb: 2 }} />
-            <Typography variant="body1" sx={{ mb: 2 }}>
-              {successMessage}
+          <Stack spacing={2}>
+            <Typography>
+              We sent a letter to <strong>{email}</strong>. Open its link to choose your name and password.
+              The link works for {SIGN_UP_LINK_HOURS} hours.
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-              We sent a verification link to <strong>{email}</strong>.
-              Click the link in the email to activate your account.
+            <Typography variant="body2" color="text.secondary">
+              If it does not come in a few minutes, look in the spam folder or send it again.
             </Typography>
-
-            {resendMessage && (
-              <Alert severity="info" sx={{ mb: 2, textAlign: 'left' }}>
-                {resendMessage}
-              </Alert>
-            )}
-
-            <Button
-              variant="outlined"
-              onClick={handleResend}
-              disabled={resendLoading}
-              size="small"
-            >
-              {resendLoading ? <CircularProgress size={20} sx={{ mr: 1 }} /> : null}
-              Resend verification email
-            </Button>
-          </Box>
+            {error && <Alert severity="error">{error}</Alert>}
+            {!error && sent === 'again' && <Alert severity="success">We sent another letter.</Alert>}
+          </Stack>
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleClose}>Close</Button>
+          <Button onClick={() => void send()} loading={isLoading}>Send again</Button>
+          <Button variant="contained" onClick={handleClose}>Close</Button>
         </DialogActions>
       </Dialog>
     );
@@ -153,7 +105,7 @@ export function RegisterDialog({ open, onClose, onSwitchToLogin }: RegisterDialo
 
   return (
     <Dialog open={open} onClose={handleClose} maxWidth="xs" fullWidth>
-      <DialogTitle>Create Account</DialogTitle>
+      <DialogTitle>Sign up</DialogTitle>
       <form onSubmit={handleSubmit}>
         <DialogContent>
           {error && (
@@ -165,50 +117,17 @@ export function RegisterDialog({ open, onClose, onSwitchToLogin }: RegisterDialo
           <TextField
             autoFocus
             margin="dense"
-            label="Display Name"
-            type="text"
-            fullWidth
-            required
-            value={displayName}
-            onChange={(e) => setDisplayName(e.target.value)}
-            disabled={isLoading}
-          />
-          <TextField
-            margin="dense"
             label="Email"
             type="email"
+            name="email"
+            autoComplete="email"
             fullWidth
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             disabled={isLoading}
-          />
-          <PasswordField
-            margin="dense"
-            label="Password"
-            autoComplete="new-password"
-            fullWidth
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            disabled={isLoading}
-            helperText={`Between ${MIN_PASSWORD_LENGTH} and ${MAX_PASSWORD_LENGTH} characters`}
-          />
-          <PasswordField
-            margin="dense"
-            label="Confirm Password"
-            autoComplete="new-password"
-            fullWidth
-            required
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            disabled={isLoading}
-            error={confirmPassword !== '' && password !== confirmPassword}
-            helperText={
-              confirmPassword !== '' && password !== confirmPassword
-                ? 'Passwords do not match'
-                : ''
-            }
+            helperText="We send you a link to finish signing up"
+            slotProps={{ htmlInput: { maxLength: 254 } }}
           />
 
           <Box sx={{ mt: 3, mb: 2 }}>
@@ -270,9 +189,9 @@ export function RegisterDialog({ open, onClose, onSwitchToLogin }: RegisterDialo
           <Button
             type="submit"
             variant="contained"
-            disabled={isLoading || !displayName || !email || !password || !confirmPassword}
+            disabled={isLoading || !email}
           >
-            {isLoading ? <CircularProgress size={24} /> : 'Create Account'}
+            {isLoading ? <CircularProgress size={24} /> : 'Send the link'}
           </Button>
         </DialogActions>
       </form>

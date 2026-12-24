@@ -3,34 +3,29 @@
  */
 
 import type {
-  AuthMessage, CodeExchangeAnswer, DeletionRequested, MyAccount, PasswordChanged, PublicUser, SessionStarted, SignInAnswer,
+  CodeExchangeAnswer, DeletionRequested, MyAccount, PasswordChanged, PublicUser, SessionStarted, SignInAnswer, SignUpLink,
 } from './client.generated';
 import { accountMadeAs, API_URL, ApiError, refuseAnotherAccount } from './fetchUtils';
 import {
   getAuthMe, getGetAuthAppleUrl, getGetAuthGoogleUrl, getUsersMe, postAuthCancelDeletion, postAuthChangePassword,
-  postAuthDeleteAccount, postAuthEraseAccount, postAuthExchangeCode, postAuthLogin, postAuthLogout, postAuthRegister, postAuthResendVerification, postAuthVerifyEmail,
-  type ChangePasswordBody,
+  postAuthDeleteAccount, postAuthEraseAccount, postAuthExchangeCode, postAuthFinishSignUp, postAuthLogin, postAuthLogout, postAuthRegister,
+  postAuthSignUpLink, type ChangePasswordBody, type FinishSignUpBody,
 } from './client.generated';
-import type { LoginCredentials, RegisterCredentials } from '../types/auth';
+import type { LoginCredentials } from '../types/auth';
 
 // What every call here answers is declared once, as a backend schema (ADR-0066),
 // and generated into `client.generated.ts`. Passed on from here, so a component
 // imports a call's answer from the module of the call. None of them carries a
 // refresh token: that travels only in its httpOnly cookie.
 export type {
-  AuthMessage, CodeExchangeAnswer, CuratorScope, DeletionPending, MyAccount, PasswordChanged, PublicUser, SessionStarted, SignInAnswer,
+  CodeExchangeAnswer, CuratorScope, DeletionPending, MyAccount, PasswordChanged, PublicUser, SessionStarted, SignInAnswer,
 } from './client.generated';
 
 /** What the change-password form sends */
 export type ChangePasswordInput = ChangePasswordBody;
 
-export class AuthError extends Error {
-  code?: string;
-  constructor(message: string, code?: string) {
-    super(message);
-    this.code = code;
-  }
-}
+/** What the form behind a sign-up letter's link sends: the link's token, a name and a password. */
+export type FinishSignUpInput = FinishSignUpBody;
 
 /**
  * The calls that need no session go with the token in hand, never freshened or
@@ -44,12 +39,24 @@ function refusal(error: unknown, fallback: string): Error {
   return error instanceof Error ? error : new Error(fallback);
 }
 
-export async function register(credentials: RegisterCredentials): Promise<AuthMessage> {
-  try {
-    return await postAuthRegister(credentials, AS_HELD);
-  } catch (error) {
-    throw refusal(error, 'Registration failed');
-  }
+/** What a sign-up's failed call says: what is wrong with what was typed, the server's own sentence, or that it could not be asked. */
+export function signUpFailure(error: unknown): string {
+  return (error instanceof ApiError && (error.fieldIssues[0]?.message || error.sentence)) || 'The server could not be reached. Check your connection and try again.';
+}
+
+/** Ask for a sign-up letter, the first or another. The answer is the same whether or not the address has an account. */
+export async function register(email: string): Promise<void> {
+  await postAuthRegister({ email }, AS_HELD);
+}
+
+/** Which address a sign-up letter's link was sent to. It uses nothing up, and a dead link is refused with 400. */
+export async function readSignUpLink(token: string): Promise<SignUpLink> {
+  return postAuthSignUpLink({ token }, AS_HELD);
+}
+
+/** Make the account and start its session. A refusal goes on as the `ApiError` it is: the page tells a dead link from a refused password. */
+export async function finishSignUp(input: FinishSignUpInput): Promise<SessionStarted> {
+  return postAuthFinishSignUp(input, AS_HELD);
 }
 
 /** A session, or for an account its owner asked to delete, that it waits to be erased (#1176). */
@@ -57,25 +64,7 @@ export async function login(credentials: LoginCredentials): Promise<SignInAnswer
   try {
     return await postAuthLogin(credentials, AS_HELD);
   } catch (error) {
-    // The code says why (`EMAIL_NOT_VERIFIED`), which the sign-in form answers.
-    if (error instanceof ApiError) throw new AuthError(error.sentence ?? 'Login failed', error.code);
-    throw error;
-  }
-}
-
-export async function verifyEmail(token: string): Promise<SessionStarted> {
-  try {
-    return await postAuthVerifyEmail({ token }, AS_HELD);
-  } catch (error) {
-    throw refusal(error, 'Email verification failed');
-  }
-}
-
-export async function resendVerification(email: string): Promise<AuthMessage> {
-  try {
-    return await postAuthResendVerification({ email }, AS_HELD);
-  } catch (error) {
-    throw refusal(error, 'Failed to resend verification');
+    throw refusal(error, 'Login failed');
   }
 }
 

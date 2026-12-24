@@ -46,6 +46,14 @@ export const everybodyFacts = (hostLogDays: number | null | undefined): Fact[] =
       'As long as the operator keeps it',
     ],
   },
+  {
+    name: 'Asking to sign up',
+    cells: [
+      'The email the sign-up form was given, and a hash of the link sent to it. No name and no password',
+      'To make the account once the link shows that the email is yours',
+      'Until the account is made, or about a day',
+    ],
+  },
 ];
 
 /** What is recorded of a person with an account. */
@@ -112,14 +120,6 @@ export const ACCOUNT_FACTS: readonly Fact[] = [
       'A record for each browser, with its times. It holds no IP address and no browser name',
       'To keep you signed in',
       'About 7 days after you last used that browser',
-    ],
-  },
-  {
-    name: 'Confirmation link',
-    cells: [
-      'A hash of the link sent to your email',
-      'To confirm that the email is yours',
-      'Until you use it, or about a day',
     ],
   },
 ];
