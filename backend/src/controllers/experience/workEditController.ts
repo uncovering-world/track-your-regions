@@ -28,9 +28,10 @@ import { resolveExperienceScope } from './experienceScope.js';
 import { placedLinkSql } from '../../db/readerPredicates.js';
 import { creditForOneImage, type ImageCredit } from '../../services/sync/imageCredit.js';
 import { userAgent } from '../../config/userAgent.js';
+import type { FieldChange } from '../../services/sync/changeSet.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
-import { correctWork, lockWork } from './workWriter.js';
+import { correctWork, lockWork, type HeldMakers, type StoredWork } from './workWriter.js';
 
 /**
  * What a curator may claim on a work — the whole `treasures.curated_fields`
@@ -62,6 +63,14 @@ function claimsOf(sent: { name?: unknown; artists?: unknown; made?: unknown; pic
   return claims;
 }
 
+/** The makers' entry of the trail, none where the edit left them: the lists before and after, with who of each was held by attribution where anybody was. */
+function makersEdit(before: StoredWork, sent: HeldMakers | undefined): { artists?: Pick<FieldChange, 'old' | 'new' | 'attributed'> } {
+  if (!sent) return {};
+  const { artists, attributed } = sent;
+  const marks = { old: before.attributed_artists, new: attributed };
+  return { artists: { old: before.artists, new: artists, ...(marks.old.length > 0 || marks.new.length > 0 ? { attributed: marks } : {}) } };
+}
+
 /** The claims this edit adds, kept in the order the column already holds. */
 function withClaims(stored: string[], added: Claim[]): string[] {
   const next = new Set(stored);
@@ -70,7 +79,7 @@ function withClaims(stored: string[], added: Claim[]): string[] {
 }
 
 export async function editWork(
-  { params: { id: experienceId, treasureId }, body: { name, artists, made: madeDay, imageUrl }, caller }: {
+  { params: { id: experienceId, treasureId }, body: { name, artists, attributedArtists = [], made: madeDay, imageUrl }, caller }: {
     params: z.output<typeof workEditParamsSchema>; body: z.output<typeof editWorkBodySchema>; caller: Express.User;
   },
 ): Promise<WorkEditResult> {
@@ -130,6 +139,7 @@ export async function editWork(
     // A curator's save, not a run: no bot marker on this one (#864).
     : await creditForOneImage(picture, userAgent());
 
+  const makers = artists && { artists, attributed: attributedArtists };
   const client = await pool.connect();
   let unusable: Error | undefined;
   try {
@@ -159,7 +169,7 @@ export async function editWork(
     if (madeDay && !made) throw createError('The last date is before the first', 400);
 
     await correctWork(client, locked.lock, treasureId, {
-      name, artists, made, picture, credit,
+      name, makers, made, picture, credit,
       curatedFields: withClaims(before.curated_fields ?? [], claims),
     });
 
@@ -172,9 +182,7 @@ export async function editWork(
       details: {
         treasureId,
         ...(name === undefined ? {} : { name: { old: before.name, new: name } }),
-        ...(artists === undefined
-          ? {}
-          : { artists: { old: before.artists ?? [], new: artists } }),
+        ...makersEdit(before, makers),
         ...(made === undefined ? {} : { made: { old: before.made, new: made } }),
         // Under the column's name, as its three neighbours are: the trail is
         // read by asking whether it names a column. The credit is not a second

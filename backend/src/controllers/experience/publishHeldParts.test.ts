@@ -208,7 +208,8 @@ describe('publishing the held fields of an object\'s parts', () => {
         item: { name: 'St. John  on Patmos', ref: 'Q2390197' },
         fields: [
           { field: 'name', old: 'St. John  on Patmos', new: ' St. John  on  Patmos (Berlin) ', held: true },
-          { field: 'artists', old: ['Hieronymus Bosch'], new: [' Hieronymus  Bosch ', 'Workshop  of Bosch'], held: true },
+          { field: 'artists', old: ['Hieronymus Bosch'], new: [' Hieronymus  Bosch ', 'Workshop  of Bosch'], held: true,
+            attributed: { old: [], new: ['Workshop  of Bosch'] } },
           { field: 'made', old: { year: 1489, month: null, day: null, span: null, circa: false },
             new: { year: 1505, month: null, day: null, span: null, circa: false }, held: true },
         ],
@@ -221,7 +222,7 @@ describe('publishing the held fields of an object\'s parts', () => {
     const write = only(queries, 'UPDATE treasures SET name');
     // The work, then the venue whose token the write spends (experience 5).
     expect(write.params).toEqual([
-      3122, 5, 'St. John on Patmos (Berlin)', ['Hieronymus Bosch', 'Workshop of Bosch'], 1505, null, null, null, false, null, null, null, null, false,
+      3122, 5, 'St. John on Patmos (Berlin)', ['Hieronymus Bosch', 'Workshop of Bosch'], ['Workshop of Bosch'], 1505, null, null, null, false, null, null, null, null, false,
     ]);
   });
 
@@ -256,7 +257,7 @@ describe('publishing the held fields of an object\'s parts', () => {
     expect(write.sql).toContain('updated_at = NOW()');
     // And only through a link of the venue whose lock this transaction holds.
     expect(write.sql).toContain('et.experience_id = $2');
-    expect(write.params).toEqual([3102, 5, ['Jan Vermeer van Haarlem the Elder'], NEW_FILE, JSON.stringify(NEW_CREDIT)]);
+    expect(write.params).toEqual([3102, 5, ['Jan Vermeer van Haarlem the Elder'], [], NEW_FILE, JSON.stringify(NEW_CREDIT)]);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       appliedParts: [{
         kind: 'treasures', name: 'The Wine Glass',

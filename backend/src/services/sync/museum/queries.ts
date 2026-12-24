@@ -12,7 +12,7 @@
  *     cold and half a second warm;
  *   - the label service needs `mul` in its fallback chain, or the National Gallery of Art comes
  *     back as the bare string `Q214867`;
- *   - `wdt:P170` (creator) needs the same blank-node filter the venue bindings get: 51 works in
+ *   - `P170` (creator) needs the same blank-node filter the venue bindings get: 51 works in
  *     the pool carry a `.well-known/genid/…` creator today, and every creator is
  *     collected rather than whichever won a race (#720), so the filter is load-bearing.
  *
@@ -25,7 +25,7 @@ import {
   applyPreferred, extractQid, foldPreferred, isQid, parseWktPoint, preferredPicture, LABEL_LANGS,
   type PreferredValues, type SparqlBinding,
 } from '../wikidataUtils.js';
-import { foldLabel } from '@tyr/shared/labels';
+import { ATTRIBUTION_QUALIFIER_PROPERTIES } from '@tyr/shared/makers';
 import {
   ENTITY_PREFIX,
   HINT_PREFIX,
@@ -52,6 +52,7 @@ import {
   subsetEntityDetails, subsetEntityEdges, subsetMuseumParts, subsetVenueStatements, subsetWorkPool,
 } from '../subset/museum.js';
 import { MUSEUM_CLASS_ROOTS } from './venueTest.js';
+import { creatorsOfStatements, type CreatorStatement } from './workCreators.js';
 
 export { LABEL_LANGS, isQid };
 
@@ -110,6 +111,8 @@ export interface PoolWork {
    * edit endpoint and counted by a Catalogue Checks watch until it is made.
    */
   creators: string[];
+  /** The names of `creators` held by attribution alone (ADR-0320); absent where nobody is in doubt. */
+  attributedCreators?: string[];
   /** When it was made, as precisely as its best-rank inception states it (`madeDateOf`, #2651). */
   made: MadeDate | null;
   /** The class the work was collected under, as a reader sees it: `painting`, `fresco`, `icon`. */
@@ -193,6 +196,9 @@ const INCEPTION_BOUNDS = { P1319: 'inceptionEarliest', P1326: 'inceptionLatest',
 export const INCEPTION_COLUMNS = ['?inception ?inceptionPrecision ?inceptionCirca',
   ...Object.values(INCEPTION_BOUNDS).map((name) => `?${name} ?${name}Precision`)].join(' ');
 
+/** What a pool query selects of a creator: `POOL_DETAILS` binds each. */
+export const CREATOR_COLUMNS = '?creatorStatement ?creator ?creatorLabel ?creatorNature';
+
 /**
  * Everything about a work that is not why it was collected.
  *
@@ -202,7 +208,10 @@ export const INCEPTION_COLUMNS = ['?inception ?inceptionPrecision ?inceptionCirc
  */
 export const POOL_DETAILS = `
       OPTIONAL { ?w wdt:P18 ?img }
-      OPTIONAL { ?w wdt:P170 ?creator . FILTER(STRSTARTS(STR(?creator), "${ENTITY_PREFIX}Q")) }
+      # The best-ranked creators, each with what says how sure the statement is (ADR-0320).
+      OPTIONAL { ?w p:P170 ?creatorStatement . ?creatorStatement a wikibase:BestRank ; ps:P170 ?creator .
+                 FILTER(STRSTARTS(STR(?creator), "${ENTITY_PREFIX}Q"))
+                 OPTIONAL { ?creatorStatement ${ATTRIBUTION_QUALIFIER_PROPERTIES.map((property) => `pq:${property}`).join('|')} ?creatorNature } }
       # The best-ranked inception with its precision, so a BC year comes back in the item's own numbering (#2564),
       # and whether it is circa: the made date as precisely as it is stated (#2651), and the dates that bound it,
       # its earliest and latest and its start and end, which the range it reads is made of (ADR-0306).
@@ -254,7 +263,7 @@ function addInceptionRow(inception: (StatedDate & InceptionBounds) | null, row: 
  */
 function bandedPoolQuery(rootQid: string, band: Band, limit: number): string {
   return `${HINT_PREFIX}
-    SELECT ?w ?wLabel ?sl ?img ?creator ?creatorLabel ${INCEPTION_COLUMNS} WHERE {
+    SELECT ?w ?wLabel ?sl ?img ${CREATOR_COLUMNS} ${INCEPTION_COLUMNS} WHERE {
       hint:Query hint:optimizer "None" .
       ?w wikibase:sitelinks ?sl .
       hint:Prior hint:rangeSafe true .
@@ -274,7 +283,7 @@ function bandedPoolQuery(rootQid: string, band: Band, limit: number): string {
  */
 function classPoolQuery(classQids: string[], limit: number): string {
   return `
-    SELECT ?w ?wLabel ?sl ?img ?creator ?creatorLabel ${INCEPTION_COLUMNS} ?cls ?clsLabel WHERE {
+    SELECT ?w ?wLabel ?sl ?img ${CREATOR_COLUMNS} ${INCEPTION_COLUMNS} ?cls ?clsLabel WHERE {
       VALUES ?cls { ${values(classQids)} }
       ?w wdt:P31 ?cls ; wikibase:sitelinks ?sl .
       FILTER(?sl >= ${POOL_MIN_SITELINKS})${POOL_DETAILS}
@@ -308,31 +317,27 @@ function typeQidOf(row: SparqlBinding, fallbackQid: string | null): string | nul
   return isQid(qid) ? qid : fallbackQid;
 }
 
+/** The creator statements of one work's rows, in the order they arrived. */
+type CreatorRows = Map<string, CreatorStatement & { nature: string[] }>;
+
 /**
- * Add one row's creator to a work, if it says anything new.
- *
- * Deduped twice over, because the query answers with a row per combination of
- * creator, image and inception and a work with two of each arrives four times.
- * By QID first: that is the statement's own identity. By folded label as well,
- * for the shape a QID cannot catch — Q2415079 (*The Washington Family*) names
- * "Edward Savage" twice under two entities, and a card reading "Edward Savage
- * and Edward Savage" is the source's duplicate made ours.
+ * Add one row's creator statement, what it says of itself gathered across the
+ * rows that repeat it: the query answers with a row per combination of creator,
+ * image and inception, and a row per value that says how sure a statement is.
  *
  * A row whose `?creator` is unbound still counts if it carries a label: the
  * blank-node filter lives in the query, and a shape that binds only the label
  * has said a name.
  */
-function addCreator(into: PoolWork, seen: Set<string>, row: SparqlBinding): void {
+function addCreatorRow(into: CreatorRows, row: SparqlBinding): void {
   const label = row.creatorLabel?.value;
   if (!label) return;
-  const qid = row.creator ? extractQid(row.creator.value) : '';
-  // A label that *is* a QID is the label service answering with the bare entity
-  // id, which names nobody. `typeOf` drops the same shape for the same reason.
-  if (isQid(label)) return;
-  const keys = [`label:${foldLabel(label)}`, ...(isQid(qid) ? [`qid:${qid}`] : [])];
-  if (keys.some(key => seen.has(key))) return;
-  for (const key of keys) seen.add(key);
-  into.creators.push(label);
+  const qid = extractQid(row.creator?.value ?? '');
+  const key = row.creatorStatement?.value ?? `${qid} ${label}`;
+  const statement = into.get(key) ?? { item: isQid(qid) ? qid : null, label, nature: [] };
+  into.set(key, statement);
+  const nature = extractQid(row.creatorNature?.value ?? '');
+  if (isQid(nature)) statement.nature.push(nature);
 }
 
 /** The class a pool row named, once per work, in row order (`PoolWork.classes`). */
@@ -350,7 +355,7 @@ function addRowClass(work: PoolWork, row: SparqlBinding, fallbackQid: string | n
  *
  * The first row of a work fixes everything single-valued about it but its picture,
  * which every row may offer and `preferredPicture` chooses (#1246), and every row
- * contributes its creator, which is the asymmetry worth naming: the other
+ * contributes its creator statement, which is the asymmetry worth naming: the other
  * OPTIONALs cross-multiply and any of their rows answers the question asked,
  * while `P170` is the one column where a second row is a second fact rather
  * than a repetition (#720).
@@ -360,7 +365,7 @@ function addRowClass(work: PoolWork, row: SparqlBinding, fallbackQid: string | n
  */
 export function parsePool(rows: SparqlBinding[], fallbackType: string, fallbackQid: string | null = null): PoolWork[] {
   const works = new Map<string, PoolWork>();
-  const seenCreators = new Map<string, Set<string>>();
+  const creatorRows = new Map<string, CreatorRows>();
   // The first inception a work's rows state, its made date read once all its bounds are in (`madeDateOf`).
   const inceptions = new Map<string, (StatedDate & InceptionBounds) | null>();
   for (const row of rows) {
@@ -381,19 +386,20 @@ export function parsePool(rows: SparqlBinding[], fallbackType: string, fallbackQ
         typeQid: typeQidOf(row, fallbackQid),
       };
       works.set(qid, work);
-      seenCreators.set(qid, new Set());
+      creatorRows.set(qid, new Map());
       inceptions.set(qid, liveInceptionOf(row));
     } else {
       // One picture per work whichever query asked (#1246).
       work.imageUrl = preferredPicture(work.imageUrl, row.img?.value || null);
       addInceptionRow(inceptions.get(qid) ?? null, row);
     }
-    addCreator(work, seenCreators.get(qid)!, row);
+    addCreatorRow(creatorRows.get(qid)!, row);
     addRowClass(work, row, fallbackQid);
   }
   for (const work of works.values()) {
     const inception = inceptions.get(work.qid);
     work.made = inception ? madeDateOf([inception]) : null;
+    Object.assign(work, creatorsOfStatements([...creatorRows.get(work.qid)!.values()]));
   }
   return [...works.values()];
 }

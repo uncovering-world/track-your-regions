@@ -105,6 +105,29 @@ describe('the pool parse', () => {
     expect(pool[0].creators).toEqual(['Edward Savage']);
   });
 
+  it('gathers what a statement says of itself across the rows that repeat it (ADR-0320)', async () => {
+    const goya = (nature?: string): SparqlBinding => ({
+      ...row('Q2413468', 'The Colossus', { qid: 'Q5432', label: 'Francisco Goya' }),
+      creatorStatement: { value: 's1' }, ...(nature ? { creatorNature: { value: `${ENTITY}${nature}` } } : {}),
+    });
+    const [attributed] = await fetchClassPool(answering([goya('Q230768')]), ['Q3305213']);
+    expect(attributed).toMatchObject({ creators: ['Francisco Goya'], attributedCreators: ['Francisco Goya'] });
+    // A doubt in one row and its withdrawal in the next are one statement's.
+    const [takenBack] = await fetchClassPool(answering([goya('Q230768'), goya('Q70918737')]), ['Q3305213']);
+    expect(takenBack.creators).toEqual([]);
+    const [certain] = await fetchClassPool(answering([goya()]), ['Q3305213']);
+    expect(certain).toMatchObject({ creators: ['Francisco Goya'] });
+    expect(certain.attributedCreators).toBeUndefined();
+  });
+
+  it('asks for the best-ranked creator statements with what says how sure they are', async () => {
+    let sent = '';
+    await fetchClassPool(async (query) => { sent = query; return []; }, ['Q3305213']);
+    expect(sent).toMatch(/SELECT[^{]*\?creatorStatement \?creator \?creatorLabel \?creatorNature/);
+    expect(sent).toContain('?w p:P170 ?creatorStatement . ?creatorStatement a wikibase:BestRank ; ps:P170 ?creator .');
+    expect(sent).toContain('OPTIONAL { ?creatorStatement pq:P5102|pq:P1480 ?creatorNature }');
+  });
+
   it('names nobody where the label service answered with a bare entity id', async () => {
     // The same shape `typeOf` drops for a class: a QID is not a name, and it
     // would read as one on a card.

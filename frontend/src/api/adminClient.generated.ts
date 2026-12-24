@@ -1579,7 +1579,7 @@ export const ChangedFieldSignificance = {
 } as const;
 
 /**
- * On a row the gate holds, a rewrite it let through unasked, and why (#1353): a qualifier added to a name, a credit re-read for the same picture or arriving for it where the place holds none (ADR-0151), an area re-measured by under a tenth, a Wikidata item arriving where the place held none (ADR-0129), a subtitle arriving where the place held none (ADR-0133), a type its kind has no word for, replaced by one it has (ADR-0135), a type moved to another word of its kind (ADR-0193), a field no reader is shown, a text rewritten in its typesetting alone (ADR-0139), or a coordinate moved under 250 m, in the same division and no nearer another place (ADR-0140).
+ * On a row the gate holds, a rewrite it let through unasked, and why (#1353): a qualifier added to a name, a credit re-read for the same picture or arriving for it where the place holds none (ADR-0151), an area re-measured by under a tenth, a Wikidata item arriving where the place held none (ADR-0129), a subtitle arriving where the place held none (ADR-0133), a type its kind has no word for, replaced by one it has (ADR-0135), a type moved to another word of its kind (ADR-0193), a field no reader is shown, a text rewritten in its typesetting alone (ADR-0139), a coordinate moved under 250 m, in the same division and no nearer another place (ADR-0140), or how sure the same makers are (ADR-0320).
  */
 export type ChangedFieldPassedTheGate = typeof ChangedFieldPassedTheGate[keyof typeof ChangedFieldPassedTheGate];
 
@@ -1603,6 +1603,7 @@ export const ChangedFieldPassedTheGate = {
   'unstated-maker': 'unstated-maker',
   'first-commemorates': 'first-commemorates',
   'commemorates-checked': 'commemorates-checked',
+  'maker-attribution': 'maker-attribution',
 } as const;
 
 /**
@@ -1673,6 +1674,14 @@ export interface PlaceNear {
 }
 
 /**
+ * On a work's `artists`: the names of `old` and of `new` held by attribution (ADR-0320). Absent where nobody is in doubt.
+ */
+export type ChangedFieldAttributed = {
+  old: string[];
+  new: string[];
+};
+
+/**
  * One field a run proposed to change.
  */
 export interface ChangedField {
@@ -1686,7 +1695,9 @@ export interface ChangedField {
   curatedConflict?: boolean;
   /** The source's gate kept the write out of a row readers see, so a verdict is waiting (ADR-0025). */
   held?: boolean;
-  /** On a row the gate holds, a rewrite it let through unasked, and why (#1353): a qualifier added to a name, a credit re-read for the same picture or arriving for it where the place holds none (ADR-0151), an area re-measured by under a tenth, a Wikidata item arriving where the place held none (ADR-0129), a subtitle arriving where the place held none (ADR-0133), a type its kind has no word for, replaced by one it has (ADR-0135), a type moved to another word of its kind (ADR-0193), a field no reader is shown, a text rewritten in its typesetting alone (ADR-0139), or a coordinate moved under 250 m, in the same division and no nearer another place (ADR-0140). */
+  /** On a work's `artists`: the names of `old` and of `new` held by attribution (ADR-0320). Absent where nobody is in doubt. */
+  attributed?: ChangedFieldAttributed;
+  /** On a row the gate holds, a rewrite it let through unasked, and why (#1353): a qualifier added to a name, a credit re-read for the same picture or arriving for it where the place holds none (ADR-0151), an area re-measured by under a tenth, a Wikidata item arriving where the place held none (ADR-0129), a subtitle arriving where the place held none (ADR-0133), a type its kind has no word for, replaced by one it has (ADR-0135), a type moved to another word of its kind (ADR-0193), a field no reader is shown, a text rewritten in its typesetting alone (ADR-0139), a coordinate moved under 250 m, in the same division and no nearer another place (ADR-0140), or how sure the same makers are (ADR-0320). */
   passedTheGate?: ChangedFieldPassedTheGate;
   /** On a `location` field of a card: every hierarchy where the move places the place in other regions. Empty where it keeps them. */
   regionCrossings?: RegionCrossing[];

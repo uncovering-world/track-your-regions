@@ -42,6 +42,12 @@
  *   item's English article that arrived, moved or went (#2712): it is the
  *   item's, not a claim about the place. A reading in another order with the
  *   same names writes nothing.
+ * - **How sure a name is asks no curator** (ADR-0320): where the same makers
+ *   are read and no curator claimed the list, the run marks the ones Wikidata
+ *   holds by attribution, and takes the mark off the ones it does not. The
+ *   card then says something else, so the change is filed, as passed
+ *   (`maker-attribution`). A claimed list keeps the curator's marks, and a list
+ *   of other makers carries its own marks to the curator who is asked about it.
  */
 
 import type { PoolClient } from 'pg';
@@ -80,7 +86,7 @@ const makerKey = (maker: Maker): string => [maker.role, maker.item ?? 'name', ma
 /**
  * Whether two lists name the same makers in the same roles, whatever their
  * order and however their names are spelled: a name Wikidata re-words asks
- * nobody anything.
+ * nobody anything, and so does how sure a name is (ADR-0320).
  */
 export function sameMakers(a: readonly Maker[], b: readonly Maker[]): boolean {
   const left = new Set(a.map(makerKey));
@@ -103,8 +109,8 @@ function onlyCreatorsMoved(stored: readonly Maker[], reading: readonly Maker[]):
 const shown = (makers: readonly Maker[]): Maker[] | null => (makers.length > 0 ? [...makers] : null);
 
 /**
- * The stored list, each maker the reading names by its item under the label
- * and with the article the reading gives it, in the stored order: a name
+ * The stored list, each maker the reading names by its item under the label,
+ * the article and the mark the reading gives it, in the stored order: a name
  * Wikidata corrected arrives in the row it was in, and so does Bernini's
  * article.
  */
@@ -112,12 +118,15 @@ function withReadLabels(stored: readonly Maker[], reading: readonly Maker[]): Ma
   return stored.map((maker) => {
     const read = maker.item ? reading.find((other) => other.item === maker.item && other.role === maker.role) : undefined;
     if (!read) return maker;
-    return { ...(maker.item ? { item: maker.item } : {}), label: read.label, role: maker.role, ...(read.article ? { article: read.article } : {}) };
+    return {
+      item: read.item, label: read.label, role: maker.role,
+      ...(read.article ? { article: read.article } : {}), ...(read.attributed ? { attributed: true } : {}),
+    };
   });
 }
 
 /**
- * The stored list as it stands, wording and roles included, with each maker
+ * The stored list as it stands, wording, roles and marks included, with each maker
  * the reading names by its item carrying the article the reading gives it. An
  * article is the item's and no claim about the place, so it reaches a list a
  * curator claimed, or one another source contradicts, as well, and a maker a
@@ -127,13 +136,18 @@ function withReadArticles(stored: readonly Maker[], reading: readonly Maker[]): 
   return stored.map((maker) => {
     const read = maker.item ? reading.find((other) => other.item === maker.item) : undefined;
     if (!read) return maker;
-    return { ...(maker.item ? { item: maker.item } : {}), label: maker.label, role: maker.role, ...(read.article ? { article: read.article } : {}) };
+    const { item, label, role, attributed } = maker;
+    return { item, label, role, ...(read.article ? { article: read.article } : {}), ...(attributed ? { attributed } : {}) };
   });
 }
 
+/** Whether another maker is held by attribution than in the stored list, of the same makers in the same order. */
+const marksMoved = (next: readonly Maker[], stored: readonly Maker[]): boolean =>
+  next.some((maker, i) => maker.attributed !== stored[i].attributed);
+
 /** The list to write where it differs from the stored one in any row, or null. */
 const changedRows = (next: Maker[], stored: readonly Maker[]): Maker[] | null =>
-  (next.some((maker, i) => maker.label !== stored[i].label || maker.article !== stored[i].article) ? next : null);
+  (next.some((maker, i) => maker.label !== stored[i].label || maker.article !== stored[i].article) || marksMoved(next, stored) ? next : null);
 
 /**
  * Why a list passes the gate, or null where a curator is asked: a first list
@@ -153,9 +167,12 @@ export function decideMakers(stored: readonly Maker[], reading: readonly Maker[]
   const decision: MakerDecision = { write: null, ...nothingFiled() };
   const claimed = gate.claimed.includes(MAKERS_FIELD);
   const same = sameMakers(stored, reading);
-  // An unchanged set is no change: the order stored stays put, and only a re-worded name or a moved article is written.
+  // An unchanged set is no change: the order stored stays put, and only a re-worded name, a moved article or a mark is written.
   const refreshed = same && !claimed && !gate.contradicted ? withReadLabels(stored, reading) : withReadArticles(stored, reading);
   if (same || claimed || gate.contradicted) decision.write = changedRows(refreshed, stored);
+  if (same && marksMoved(refreshed, stored)) {
+    fileChange(decision, 'passed', { field: MAKERS_FIELD, old: shown(stored), new: shown(refreshed), significance: 'minor' }, 'maker-attribution');
+  }
   if (same || (gate.contradicted && !claimed)) return decision;
   const pass = gate.held && !gate.refused ? passOfList(stored, reading, gate.sourceId) : null;
   const verdict = gateVerdict({ claimed, held: gate.held, pass });

@@ -25,11 +25,12 @@ export async function writeMakers(client: PoolClient, lock: LockedExperience, ma
   await client.query('DELETE FROM experience_makers WHERE experience_id = $1', [lock.id]);
   if (makers.length === 0) return;
   await client.query(
-    `INSERT INTO experience_makers (experience_id, ordinal, maker_item, maker_label, role, maker_article_url)
-     SELECT $1, m.ordinal, m.item, m.label, m.role, m.article
-       FROM jsonb_to_recordset($2::jsonb) AS m(ordinal smallint, item text, label text, role text, article text)`,
+    `INSERT INTO experience_makers (experience_id, ordinal, maker_item, maker_label, role, maker_article_url, attributed)
+     SELECT $1, m.ordinal, m.item, m.label, m.role, m.article, m.attributed
+       FROM jsonb_to_recordset($2::jsonb) AS m(ordinal smallint, item text, label text, role text, article text, attributed boolean)`,
     [lock.id, JSON.stringify(makers.map((maker, ordinal) => ({
       ordinal, item: maker.item ?? null, label: maker.label, role: maker.role, article: (maker.item && maker.article) || null,
+      attributed: maker.attributed === true,
     })))],
   );
 }
@@ -40,6 +41,7 @@ interface MakerRow {
   maker_label: string;
   role: string;
   maker_article_url: string | null;
+  attributed: boolean;
 }
 
 /**
@@ -51,7 +53,7 @@ async function makersOfPlaces(client: Pick<PoolClient, 'query'>, placeIds: reado
   const out = new Map<number, Maker[]>();
   if (placeIds.length === 0) return out;
   const result = await client.query<MakerRow>(
-    `SELECT experience_id, maker_item, maker_label, role, maker_article_url FROM experience_makers
+    `SELECT experience_id, maker_item, maker_label, role, maker_article_url, attributed FROM experience_makers
       WHERE experience_id = ANY($1::int[]) ORDER BY experience_id, ordinal`,
     [placeIds],
   );
@@ -60,6 +62,7 @@ async function makersOfPlaces(client: Pick<PoolClient, 'query'>, placeIds: reado
     const maker: Maker = {
       ...(row.maker_item ? { item: row.maker_item } : {}), label: row.maker_label, role: row.role,
       ...(row.maker_item && row.maker_article_url ? { article: row.maker_article_url } : {}),
+      ...(row.attributed ? { attributed: true } : {}),
     };
     out.set(row.experience_id, [...out.get(row.experience_id) ?? [], maker]);
   }
@@ -98,8 +101,8 @@ export async function withHeldArticles(client: Pick<PoolClient, 'query'>, placeI
     );
     for (const row of rows) if (isMakerArticle(row.article)) articles.set(row.item, row.article);
   }
-  return makers.map((maker) => {
+  return makers.map(({ article: _sent, ...maker }) => {
     const article = maker.item ? articles.get(maker.item) : undefined;
-    return { ...(maker.item ? { item: maker.item } : {}), label: maker.label, role: maker.role, ...(article ? { article } : {}) };
+    return { ...maker, ...(article ? { article } : {}) };
   });
 }

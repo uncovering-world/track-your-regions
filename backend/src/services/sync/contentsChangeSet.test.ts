@@ -9,7 +9,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { lineChanges, workChanges, type LineSnapshot } from './contentsChangeSet.js';
+import { lineChanges, makersToWrite, type LineSnapshot, workChanges } from './contentsChangeSet.js';
 
 /** A line's changes, with the writer holding both fields or neither. */
 function changesOf(before: LineSnapshot, after: LineSnapshot, claims: readonly string[] = [], held = false) {
@@ -173,6 +173,30 @@ describe('workChanges', () => {
       .toMatchObject({ field: 'artists', old: [], new: ['Leonardo da Vinci'] });
     expect(workChanges(MONA, unattributed)[0])
       .toMatchObject({ field: 'artists', old: ['Leonardo da Vinci'], new: [] });
+  });
+
+  it('files how sure the same makers are as passed, held work or not, in the stored order (ADR-0320)', () => {
+    const ghent = { ...MONA, name: 'Ghent Altarpiece', artists: ['Jan van Eyck', 'Hubert van Eyck'] };
+    const read = { ...ghent, artists: ['Hubert  van Eyck', 'Jan van Eyck'], attributedArtists: ['Hubert  van Eyck'] };
+    for (const held of [false, true]) {
+      expect(workChanges(ghent, read, [], held)).toEqual([{
+        field: 'artists', old: ghent.artists, new: ghent.artists, attributed: { old: [], new: ['Hubert van Eyck'] },
+        significance: 'minor', curatedConflict: false, held: false, passedTheGate: 'maker-attribution',
+      }]);
+    }
+    expect(makersToWrite(ghent, read)).toEqual({ artists: ghent.artists, attributedArtists: ['Hubert van Eyck'] });
+    // The same mark is no change, and neither is any mark on a list a curator claimed.
+    expect(workChanges({ ...ghent, attributedArtists: ['Hubert van Eyck'] }, read)).toEqual([]);
+    expect(workChanges(ghent, read, ['artists'], true)).toEqual([]);
+  });
+
+  it('carries the marks of another list of makers, and says nothing of them where nobody is in doubt', () => {
+    const colossus = { ...MONA, name: 'The Colossus', artists: ['Francisco Goya'], attributedArtists: ['Francisco Goya'] };
+    const follower = { ...colossus, artists: ['Asensio Juliá'], attributedArtists: undefined };
+    expect(workChanges(colossus, follower, [], true)).toMatchObject([
+      { field: 'artists', new: ['Asensio Juliá'], attributed: { old: ['Francisco Goya'], new: [] }, held: true, significance: 'major' },
+    ]);
+    expect(workChanges(follower, { ...follower, artists: ['Francisco Goya'] })[0]).not.toHaveProperty('attributed');
   });
 
   it('treats an absent made date the same whichever way it is absent', () => {

@@ -19,10 +19,13 @@
  * basilica in Annecy. So a building's creator is kept only where the person's
  * trade says what they did (`buildingRole`): Libon, an architect, designed the
  * Temple of Olympian Zeus, and André Coyne, a civil engineer, the Kariba Dam.
+ *
+ * A statement that says its maker is an attribution marks them, and one that
+ * takes the attribution back names nobody (`makerStanding`, ADR-0320).
  */
 
 import { foldLabel } from '@tyr/shared/labels';
-import { ROLE_QUALIFIER_ITEMS, type Maker, type MakerRole } from '@tyr/shared/makers';
+import { ROLE_QUALIFIER_ITEMS, makerStanding, type Maker, type MakerRole } from '@tyr/shared/makers';
 import { isQid } from '../wikidataUtils.js';
 
 /** The role of a creator statement whose role qualifiers name `roles`. */
@@ -40,20 +43,26 @@ export interface MakerStatement {
   role: MakerRole;
   /** The statement's start time (`P580`) as the door spells it, where it states one. */
   start: string | undefined;
+  /** The values of the statement's `ATTRIBUTION_QUALIFIER_PROPERTIES`. */
+  nature: readonly string[];
 }
 
 /**
  * Add one maker to `into` where it says anything new: one maker holds a role
  * once, by its item and by its folded name, and a label that *is* an item id
  * (the label service answering for an item with no name in the languages
- * asked) names nobody.
+ * asked) names nobody. A maker named again for certain is in doubt no longer.
  */
-function addMaker(into: Maker[], maker: MakerStatement): void {
+function addMaker(into: Maker[], maker: Pick<MakerStatement, 'item' | 'label' | 'role'>, attributed: boolean): void {
   const label = maker.label?.trim();
   if (!label || isQid(label) || !isQid(maker.item)) return;
   const folded = foldLabel(label);
-  if (into.some((held) => held.role === maker.role && (held.item === maker.item || foldLabel(held.label) === folded))) return;
-  into.push({ item: maker.item, label, role: maker.role });
+  const at = into.findIndex((held) => held.role === maker.role && (held.item === maker.item || foldLabel(held.label) === folded));
+  if (at === -1) {
+    into.push({ item: maker.item, label, role: maker.role, ...(attributed ? { attributed } : {}) });
+  } else if (!attributed && into[at].attributed) {
+    delete into[at].attributed;
+  }
 }
 
 /**
@@ -89,7 +98,10 @@ export function makersOfStatements(statements: readonly MakerStatement[]): Maker
         if ((a.start === null) !== (b.start === null)) return a.start === null ? 1 : -1;
         return a.read - b.read;
       });
-    for (const { statement } of ofRole) addMaker(makers, statement);
+    for (const { statement } of ofRole) {
+      const standing = makerStanding(statement.nature);
+      if (standing !== 'none') addMaker(makers, statement, standing === 'attributed');
+    }
   }
   return makers;
 }
@@ -116,7 +128,7 @@ export function makersOfBuilding(makers: readonly Maker[], tradesOf: ReadonlyMap
   const kept = makers.filter((maker) => maker.role !== 'creator');
   for (const maker of makers) {
     const role = maker.role === 'creator' && maker.item ? buildingRole(tradesOf.get(maker.item) ?? []) : null;
-    if (role) addMaker(kept, { item: maker.item!, label: maker.label, role, start: undefined });
+    if (role) addMaker(kept, { item: maker.item!, label: maker.label, role }, maker.attributed === true);
   }
   return kept;
 }

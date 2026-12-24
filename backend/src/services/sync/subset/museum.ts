@@ -12,7 +12,6 @@
  * nowhere. #1460 measures how many such works the live pool holds.
  */
 
-import { foldLabel } from '@tyr/shared/labels';
 import { pool } from '../../../db/index.js';
 import type { CompactStatement, CompactValue } from '../../dumps/wikidata/compactEntity.js';
 import type { EntityDetails, EntityEdges, MuseumPart, PoolWork, RawStatement } from '../museum/queries.js';
@@ -24,12 +23,13 @@ import { namedTermsOf } from './names.js';
 import { subsetClassTree } from './kit.js';
 import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
 import {
-  articleUrl, bestStatements, hasEnded, isNoValue, itemOf, itemsOf, pictureOf, picturesOf, standingStatements, textOf,
-  wktOf,
+  articleUrl, bestStatements, hasEnded, isNoValue, itemOf, itemsOf, natureOf, pictureOf, picturesOf, standingStatements,
+  textOf, wktOf,
 } from './values.js';
 import { JULIAN_CALENDAR, statedDateOf, statedTime } from './standing.js';
 import { madeDateOf, type StatedDate } from '../statedDate.js';
 import { statementTimeOf } from '../museum/linkPeriods.js';
+import { creatorsOfStatements, type WorkCreators } from '../museum/workCreators.js';
 
 /** Wikidata's *unknown value*, which WDQS writes as a skolem node. */
 const isUnknown = (value: CompactValue): boolean =>
@@ -41,19 +41,12 @@ function pointOf(statements: CompactStatement[] | undefined): string | null {
     .filter((w): w is string => w !== null && parseWktPoint(w) !== null));
 }
 
-/** The makers a work names, labelled, deduped by item and by folded label, never a label that is an id. */
-function creatorsOf(statements: CompactStatement[] | undefined, terms: Map<string, Terms>): string[] {
-  const seen = new Set<string>();
-  const out: string[] = [];
-  for (const maker of itemsOf(bestStatements(statements))) {
-    const label = terms.get(maker)?.label;
-    if (!label || isQid(label)) continue;
-    const keys = [`label:${foldLabel(label)}`, `qid:${maker}`];
-    if (keys.some(key => seen.has(key))) continue;
-    for (const key of keys) seen.add(key);
-    out.push(label);
-  }
-  return out;
+/** The makers a work names, labelled (`creatorsOfStatements`). */
+function creatorsOf(statements: CompactStatement[] | undefined, terms: Map<string, Terms>): WorkCreators {
+  return creatorsOfStatements(bestStatements(statements).map((statement) => {
+    const item = itemOf(statement.value);
+    return { item, label: item && terms.get(item)?.label, nature: natureOf(statement) };
+  }));
 }
 
 /**
@@ -70,7 +63,7 @@ function poolWork(id: string, kept: Kept, terms: Map<string, Terms>, type: { lab
     label,
     sitelinks: kept.sitelinks,
     imageUrl: pictureOf(claims.P18),
-    creators: creatorsOf(claims.P170, terms),
+    ...creatorsOf(claims.P170, terms),
     made: madeDateOf(bestStatements(claims.P571).map(statedDateOf)),
     type: type.label,
     typeQid: type.qid,

@@ -374,6 +374,7 @@ export function toContent(work: PoolWork): ProcessedContent {
     // with it. A clipped display string is the cheaper failure.
     treasureType: work.type.slice(0, TREASURE_TYPE_MAX),
     artists: work.creators,
+    ...(work.attributedCreators ? { attributedArtists: work.attributedCreators } : {}),
     made: work.made,
     imageUrl: work.imageUrl,
     sitelinksCount: work.sitelinks,

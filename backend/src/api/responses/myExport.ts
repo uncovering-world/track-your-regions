@@ -46,6 +46,7 @@ export const ExportedVisit = z.discriminatedUnion('on', [
     on: z.literal('work'),
     name: z.string(),
     makers: z.array(z.string()),
+    makersByAttribution: z.array(z.string()).describe('Those of the makers who are named by attribution alone.'),
     wikidata: z.string(),
     ...visit,
     trips: z.array(z.strictObject({

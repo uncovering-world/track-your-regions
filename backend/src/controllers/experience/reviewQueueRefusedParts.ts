@@ -196,6 +196,7 @@ export async function queryRefusedParts(
                'id', id,
                'name', name,
                'artists', artists,
+               'attributedArtists', attributed_artists,
                'artistsCurated', artists_curated,
                'made', made,
                'curatedFields', curated_fields,
@@ -217,7 +218,7 @@ export async function queryRefusedParts(
         -- and a correction belongs on the contents card the work returns to. The
         -- venue count in particular is a correlated COUNT(*) per link, paid for
         -- every row including the ones the cap then discards.
-        SELECT t.id, t.name, t.artists, ${claimedSql('t', 'artists')} AS artists_curated,
+        SELECT t.id, t.name, t.artists, t.attributed_artists, ${claimedSql('t', 'artists')} AS artists_curated,
                ${madeJsonSql('t')} AS made, t.sitelinks_count, t.external_id, t.wikipedia_url, t.curated_fields,
                et.refused_at, et.missing_since, ${linkMembershipSql('et')} AS membership_id,
                ${decidedBy('et.refused_at')} AS refused_by,

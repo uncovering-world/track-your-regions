@@ -1,7 +1,8 @@
 /**
  * The people a place's card names (#2144, #2651): whom or what it
  * commemorates or depicts, and who made it, each with the item and the
- * article the card links the name to, and a famous person's portrait.
+ * article the card links the name to, and a famous person's portrait; and
+ * which of a work's makers are named by attribution alone.
  */
 
 import { z } from 'zod/v4';
@@ -102,8 +103,13 @@ export const PlaceMaker = z.strictObject({
     'The maker\'s English Wikipedia article, which the card links the name to (#2712): Gian Lorenzo Bernini\'s on Saint Peter\'s'
     + ' Square. Null for a maker with no item, or whose item has no English article.',
   ),
+  attributed: z.boolean().describe('Named by attribution alone (ADR-0320): Sōami at Shōren-in.'),
 }).describe('One person or firm who made a place, in the role they had (#2651).');
 export type PlaceMaker = z.infer<typeof PlaceMaker>;
+
+/** A work's makers in doubt, beside its `artists`. */
+export const AttributedArtists = z.array(z.string())
+  .describe('Those of the makers the source or a curator holds by attribution alone (ADR-0320): Francisco Goya for The Colossus.');
 
 export const InscriptionTyped = z.boolean().describe(
   'Only where a curator typed what a famous person\'s marker says (`metadata.inscription`, ADR-0279): their text is shown'

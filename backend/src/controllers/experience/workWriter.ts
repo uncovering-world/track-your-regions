@@ -231,6 +231,7 @@ export async function restoreRefusedLinks(
 export interface StoredWork {
   name: string;
   artists: string[];
+  attributed_artists: string[];
   /** When it was made, as `madeJsonSql` builds it. */
   made: MadeDate | null;
   image_url: string | null;
@@ -252,7 +253,7 @@ export async function lockWork(
   client: PoolClient, lock: LockedExperience, treasureId: number,
 ): Promise<StoredWork | null> {
   const locked = await client.query(
-    `SELECT name, artists, ${madeJsonSql('t')} AS made, image_url, curated_fields FROM treasures t
+    `SELECT name, artists, attributed_artists, ${madeJsonSql('t')} AS made, image_url, curated_fields FROM treasures t
       WHERE t.id = $1
         AND EXISTS (
           SELECT 1 FROM experience_treasures et
@@ -264,10 +265,14 @@ export async function lockWork(
   return (locked.rows[0] as StoredWork | undefined) ?? null;
 }
 
+/** A work's makers as they are written: the whole list, and the names of it held by attribution (ADR-0320). */
+export interface HeldMakers { artists: string[]; attributed: string[] }
+
 /** What a curator's correction changes: each field absent where the request left it alone. */
 export interface WorkCorrection {
   name?: string;
-  artists?: string[];
+  /** The makers, and the names among them held by attribution (ADR-0320). */
+  makers?: HeldMakers;
   /** When it was made, as precisely as the curator knows it; `null` for unknown. */
   made?: MadeDate | null;
   /** The new picture, `null` for removing it. */
@@ -291,6 +296,7 @@ export async function correctWork(
             -- COALESCE cannot tell it from "leave this alone". The boolean says
             -- which of the two the request was.
             artists = CASE WHEN $3::boolean THEN $4::varchar(500)[] ELSE artists END,
+            attributed_artists = CASE WHEN $3::boolean THEN $21::varchar(500)[] ELSE attributed_artists END,
             -- When it was made: its first date and its last move together, as one claim.
             ${MADE_COLUMNS.map((column, i) => `${column} = CASE WHEN $5::boolean THEN ${binds[i]} ELSE ${column} END`).join(',\n            ')},
             image_url = CASE WHEN $8::boolean THEN $9::varchar(1000) ELSE image_url END,
@@ -310,12 +316,12 @@ export async function correctWork(
       WHERE id = $1
         AND EXISTS (SELECT 1 FROM experience_treasures et WHERE et.treasure_id = $1 AND et.experience_id = $6)`,
     [treasureId, change.name ?? null,
-      change.artists !== undefined, change.artists ?? [],
+      change.makers !== undefined, change.makers?.artists ?? [],
       change.made !== undefined, lock.id,
       change.curatedFields,
       change.picture !== undefined, change.picture ?? null,
       JSON.stringify({ imageCredit: change.credit }),
-      ...madeParams(change.made ?? null)],
+      ...madeParams(change.made ?? null), change.makers?.attributed ?? []],
   );
 }
 
@@ -365,6 +371,11 @@ export async function writeHeldWorkFields(
     if (field === 'made') {
       const made = madeParams(value as MadeDate | null);
       return MADE_COLUMNS.map((column, i) => `${column} = ${bind(made[i])}`).join(', ');
+    }
+    // The makers and the marks on them are one answer (ADR-0320).
+    if (field === 'artists') {
+      const { artists, attributed } = value as HeldMakers;
+      return `artists = ${bind(artists)}, attributed_artists = ${bind(attributed)}`;
     }
     // The column is the field's own name, and Postgres infers each parameter's
     // type from the column it is assigned to.

@@ -71,7 +71,7 @@ export const nothingFiled = (): FiledChanges => ({ written: [], held: [], claime
 export type ListAction = 'keep' | Exclude<GateVerdict, 'claimed'>;
 
 /** A difference as the field's caller states it. */
-export type StatedChange = Pick<FieldChange, 'field' | 'old' | 'new' | 'significance'>;
+export type StatedChange = Pick<FieldChange, 'field' | 'old' | 'new' | 'significance' | 'attributed'>;
 
 /**
  * One difference as its verdict files it. The flags follow from the verdict,

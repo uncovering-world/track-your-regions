@@ -85,7 +85,7 @@ describe("the downloads of a traveller's own data", () => {
     const row = {
       experience_id: 1, treasure_id: null, region_id: null, marked_at: new Date('2026-11-02T09:00:00Z'), notes: null, rating: null,
       former_region_name: null, source_credit: null, source_licence: null, source_adapted: false, name: 'Angkor Wat', part_of: null, kinds: [],
-      longitude: 103.867, latitude: 13.4125, pin_from: 'outline', wikidata: null, whc: null, makers: null, world_view: null, how: null, trips: [],
+      longitude: 103.867, latitude: 13.4125, pin_from: 'outline', wikidata: null, whc: null, makers: null, makers_by_attribution: null, world_view: null, how: null, trips: [],
     } satisfies ExportVisitRow;
     const artsakh: ExportVisitRow = {
       ...row, experience_id: null, region_id: 5, name: 'Artsakh', longitude: null, latitude: null, pin_from: null, world_view: 'Our own', how: 'closed',
@@ -105,6 +105,18 @@ describe("the downloads of a traveller's own data", () => {
     ]);
     expect(body.visits[2]).toMatchObject({ how: 'closed', within: ['Asia'] });
     expect(body.regionsVisited).toEqual([]);
+  });
+
+  it('say which makers of a work are held by attribution (ADR-0320)', async () => {
+    const colossus = {
+      experience_id: null, treasure_id: 3, region_id: null, marked_at: new Date('2026-11-02T09:00:00Z'), notes: null, rating: null,
+      former_region_name: null, source_credit: null, source_licence: null, source_adapted: false, name: 'The Colossus', part_of: null, kinds: [],
+      longitude: null, latitude: null, pin_from: null, wikidata: 'Q2413468', whc: null, makers: ['Francisco Goya'],
+      makers_by_attribution: ['Francisco Goya'], world_view: null, how: null, trips: [],
+    } satisfies ExportVisitRow;
+    mockedRows.mockResolvedValue({ ...await travellerExportRows(7, false), visits: [colossus] });
+    const body = await (await get('/me/export', 't')).json() as MyExport;
+    expect(body.visits).toMatchObject([{ on: 'work', makers: ['Francisco Goya'], makersByAttribution: ['Francisco Goya'] }]);
   });
 
   it.each(PATHS)('say in words that %s failed, and log the failure without the row the database quotes', async (path) => {

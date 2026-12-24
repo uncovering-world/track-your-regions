@@ -404,7 +404,7 @@ export function experienceDetailOf(
     commemorates: servedSubjects(lines.commemorates?.value),
     depicts: servedSubjects(lines.depicts?.value),
     // Who made it, in what role, read from its rows (#2651).
-    makers: makers.map(maker => ({ qid: maker.item ?? null, label: maker.label, role: maker.role, article_url: maker.article ?? null })),
+    makers: makers.map(maker => ({ qid: maker.item ?? null, label: maker.label, role: maker.role, article_url: maker.article ?? null, attributed: maker.attributed ?? false })),
     created_at: iso(row.created_at),
     updated_at: iso(row.updated_at),
     source_membership: row.source_membership,
@@ -511,6 +511,7 @@ export interface TreasureRow {
   name: string;
   treasure_type: string;
   artists: string[];
+  attributed_artists: string[];
   artists_curated: boolean;
   /** When it was made, as `madeJsonSql` builds it. */
   made: MadeDate | null;
@@ -542,6 +543,7 @@ export function treasureOf(row: TreasureRow): ExperienceTreasure {
     name: row.name,
     treasure_type: row.treasure_type,
     artists: row.artists,
+    attributed_artists: row.attributed_artists,
     artists_curated: row.artists_curated,
     curated_fields: row.curated_fields,
     venue_count: row.venue_count,

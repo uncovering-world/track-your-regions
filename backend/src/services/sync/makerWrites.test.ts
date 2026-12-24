@@ -104,6 +104,28 @@ describe('decideMakers', () => {
     expect(decideMakers([BACON, linked], [linked, BACON], open)).toEqual({ write: null, written: [], held: [], claimed: [] });
   });
 
+  it('marks a maker held by attribution in its row, unasked and filed as passed, held or not (ADR-0320)', () => {
+    const doubted: Maker = { ...FRENCH, attributed: true };
+    for (const gate of [open, { ...open, held: true }]) {
+      expect(decideMakers([BACON, FRENCH], [doubted, BACON], gate)).toEqual({
+        write: [BACON, doubted], held: [], claimed: [],
+        written: [expect.objectContaining({ field: 'makers', old: [BACON, FRENCH], new: [BACON, doubted], held: false, passedTheGate: 'maker-attribution' })],
+      });
+      expect(decideMakers([BACON, doubted], [FRENCH, BACON], gate)).toMatchObject({ write: [BACON, FRENCH], written: [{ passedTheGate: 'maker-attribution' }] });
+    }
+    expect(decideMakers([doubted], [doubted], open)).toEqual({ write: null, written: [], held: [], claimed: [] });
+  });
+
+  it('leaves the marks of a claimed list and of a contradicted one, and carries those of another list to its curator (ADR-0320)', () => {
+    const doubted: Maker = { ...FRENCH, attributed: true };
+    const nothing = { write: null, written: [], held: [], claimed: [] };
+    expect(decideMakers([doubted], [FRENCH], { ...open, claimed: ['makers'] })).toEqual(nothing);
+    expect(decideMakers([FRENCH], [doubted], { ...open, claimed: ['makers'] })).toEqual(nothing);
+    expect(decideMakers([FRENCH], [doubted], { ...open, contradicted: true })).toEqual(nothing);
+    expect(decideMakers([BACON], [doubted, BACON], { ...open, held: true }).held).toEqual([expect.objectContaining({ new: [doubted, BACON] })]);
+    expect(decideMakers([FRENCH], [doubted, BACON], { ...open, claimed: ['makers'] }).claimed).toEqual([expect.objectContaining({ new: [doubted, BACON] })]);
+  });
+
   it('holds another list on a place a reader sees, for a curator', () => {
     const decision = decideMakers([CHALGRIN], [CHALGRIN, BLOUET], { ...open, held: true });
     expect(decision.write).toBeNull();

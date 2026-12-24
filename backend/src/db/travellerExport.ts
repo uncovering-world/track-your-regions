@@ -41,6 +41,7 @@ export type ExportVisitRow =
     wikidata: string | null;
     whc: string | null;
     makers: TreasuresRow['artists'] | null;
+    makers_by_attribution: TreasuresRow['attributed_artists'] | null;
     world_view: string | null;
     how: RegionVisitHow | null;
     trips: (TripDate & { seen_at: string | null })[];
@@ -92,7 +93,7 @@ const VISITS_SQL = `
          ${pinGroundSql('place')} AS pin_from,
          COALESCE(${identifierSql('wikidata')}, work.external_id) AS wikidata,
          ${identifierSql('whc')} AS whc,
-         work.artists AS makers,
+         work.artists AS makers, work.attributed_artists AS makers_by_attribution,
          view.name AS world_view, view.source_credit, view.source_licence, COALESCE(view.source_adapted, false) AS source_adapted,
          CASE WHEN region.id IS NULL THEN NULL WHEN region.ended THEN 'closed'
               WHEN ${countedRegionSql('region')} THEN 'counted' ELSE 'somewhere' END AS how,

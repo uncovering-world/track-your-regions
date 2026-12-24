@@ -36,7 +36,7 @@ import type { AppliedPart, PartNotFound } from '../../api/responses/curation.js'
 import {
   HELD_LINE_FIELDS, isHeldLineField, writeHeldLineFields, type HeldLineField,
 } from '../../db/partFieldsWriter.js';
-import { HELD_WORK_FIELDS, isHeldWorkField, writeHeldWorkFields, type HeldWorkField } from './workWriter.js';
+import { HELD_WORK_FIELDS, isHeldWorkField, writeHeldWorkFields, type HeldMakers, type HeldWorkField } from './workWriter.js';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { LINK_PERIODS_FIELD } from '@tyr/shared/lifetime';
 import { linkPeriodsOfValue, writeLinkPeriods, type LinkPeriod } from '../../db/linkPeriodsWriter.js';
@@ -157,6 +157,18 @@ async function lockPart(
   return { id: row.id, curated_fields: row.curated_fields ?? [] };
 }
 
+/** A held list of a work's makers as its writer takes it: the names and the marks the run read on them, tidied alike. */
+function heldMakersOf(field: ContentItemChange['fields'][number]): HeldMakers {
+  const names = (list: unknown) => (Array.isArray(list) ? (tidyNameValue('artists', list) as string[]) : []);
+  return { artists: names(field.new), attributed: names(field.attributed?.new) };
+}
+
+/** The value a held field of a work is written from. */
+function workValueOf(field: ContentItemChange['fields'][number]): unknown {
+  if (field.field === 'artists') return heldMakersOf(field);
+  return field.field === 'metadata.imageCredit' ? field.new ?? null : tidyNameValue(field.field, field.new ?? null);
+}
+
 /**
  * The write of the held fields of one part, or null where every one of them was
  * claimed since — nothing to write, and the part is reported with its skipped
@@ -193,10 +205,7 @@ function writeFor(
       // Every field here passed `WRITABLE`, which is the writer's own list; the
       // guard is what tells the compiler so.
       fields: writable.flatMap(field => (isHeldWorkField(field.field)
-        ? [{
-          field: field.field,
-          value: field.field === 'metadata.imageCredit' ? field.new ?? null : tidyNameValue(field.field, field.new ?? null),
-        }]
+        ? [{ field: field.field, value: workValueOf(field) }]
         : [])),
     },
   };

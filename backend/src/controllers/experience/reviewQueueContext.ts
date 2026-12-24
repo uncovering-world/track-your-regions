@@ -203,6 +203,7 @@ export function countedWorksSelectSql(alias = 'e'): string {
   return `(SELECT jsonb_agg(w ORDER BY fame)
              FROM (SELECT jsonb_build_object(
                             'name', t.name, 'type', t.treasure_type, 'artists', t.artists,
+                            'attributedArtists', t.attributed_artists,
                             'artistsCurated', ${claimedSql('t', 'artists')},
                             'imageUrl', t.image_url, 'made', ${madeJsonSql('t')},
                             -- The works preview draws these at 48 px inside a tooltip,
