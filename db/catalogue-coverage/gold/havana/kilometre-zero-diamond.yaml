@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: kilometre-zero-diamond
+ids: {}
+statements:
+  name: Diamante del Capitolio
+  alias: [Kilometre zero diamond, Brillante del Capitolio]
+  held_at:
+    - {value: el-capitolio, from: "1929", until: "1946-03-25", source: "https://www.juventudrebelde.cu/columnas/lecturas/2007-11-25/el-brillante-del-capitolio", note: "in the floor of the Salón de los Pasos Perdidos until it was stolen; Diario de Cuba has it placed there in 1931"}
+    - {value: el-capitolio, from: "1947~", until: "1973", source: "https://www.cibercuba.com/lecturas/2021-07-08-u199370-e13-s27315-curiosa-historia-diamante-capitolio-habana", note: "put back after it was returned on 2 June 1947, and replaced by a copy in 1973; Diario de Cuba has it back in 1948"}
+  iconic: true
+  work_type: jewel
+  picture: {rule: "The stone in the floor under the dome of the Capitolio", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  notable-works: {}
+sources:
+  - "https://www.juventudrebelde.cu/columnas/lecturas/2007-11-25/el-brillante-del-capitolio"
+  - "https://www.cibercuba.com/lecturas/2021-07-08-u199370-e13-s27315-curiosa-historia-diamante-capitolio-habana"
+  - "https://diariodecuba.com/cuba/1509614029_35055.html"
+  - "https://diariodecuba.com/cultura/1753009476_62083.html"
+  - "https://en.wikipedia.org/wiki/National_Capitol_of_Cuba"
+  - "https://es.wikipedia.org/wiki/Capitolio_de_La_Habana"
+unmodelled: []
+notes: |
+  The diamond that lay in the floor under the dome of the Capitolio, at the point from which the distances of Cuba's main
+  road, the Carretera Central, are counted. The file is of this first stone, not of what lies there now. It was yellowish,
+  of 25 carats by Juventud Rebelde and 23 by Diario de Cuba.
+  It is told to have been in the crown of Nicholas II, the last tsar. The jeweller Isaac Estéfano bought it in Paris and
+  sold it for the building for 12,000 pesos: 9,000 were given by those who worked on it, 3,000 by the minister of public
+  works, by Juventud Rebelde.
+  In the night to 25 March 1946 it was stolen. On 2 June 1947 the president Ramón Grau San Martín showed it to senators,
+  ministers and the judge of the case, and said that it had been sent to him by an unknown hand. Who took it and who gave it
+  back was never cleared up.
+  What a visitor sees is not this stone. A copy has lain there since 1973, by CiberCuba (2021), the English and the Spanish
+  article: the first one was taken to a safe of the Central Bank for fear of another theft, and CiberCuba says that nobody
+  has seen it since. In October 2017 the newspaper Granma, as Diario de Cuba tells it, said that its place was kept and that
+  it would come back after the repairs.
+  A Russian diamond factory was asked in 2017 for a stone called El Fiel. CiberCuba has it in the old one's place; the
+  Spanish article says that no source settles whether it was ever put in for good.
+  No Wikidata item.

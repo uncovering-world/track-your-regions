@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: iglesia-de-nuestra-senora-de-regla
+ids: {}
+statements:
+  name: Iglesia de Nuestra Señora de Regla
+  alias: [Santuario Nacional de Nuestra Señora de Regla, Santuario de la Virgen de Regla]
+  shape: point
+  location: {value: {lat: 23.13142, lon: -82.33598}, source: "https://www.openstreetmap.org/way/39075952", note: "the church on the map"}
+  placed_in: {value: Cuba > Havana, source: "https://www.ecured.cu/Regla"}
+  within: {value: regla, source: "https://oncubanews.com/cuba/devotos-veneran-a-la-virgen-de-regla-en-visperas-del-dia-de-la-patrona-de-cuba"}
+  construction:
+    - {until: "1688-12-16", source: "https://cubadecentel.com/havanaENG/iglesia_de%20nuestra_senora_regla/iglesia_de%20nuestra_senora_reglaENG1.htm", note: "the first hermitage, thatched, on land given on 3 March 1687; a storm destroyed it on 24 October 1692"}
+    - {from: "1693", until: "1694~", source: "https://cubadecentel.com/havanaENG/iglesia_de%20nuestra_senora_regla/iglesia_de%20nuestra_senora_reglaENG1.htm", note: "the second, more solid"}
+    - {until: "1811-09", source: "https://www.ecured.cu/Regla", note: "the church of today"}
+    - {until: "1818", source: "https://www.ecured.cu/Regla", note: "its tower and front"}
+  maker:
+    - {value: Pedro Abad Villarreal, role: designer, source: "https://www.ecured.cu/Regla", note: "a mathematician; the tower and front"}
+    - {value: Pedro Justiniani, role: builder, source: "https://www.ecured.cu/Regla", note: "a master mason; the tower and front"}
+  stood: {from: "1811", source: "https://www.ecured.cu/Regla"}
+  dedicated_to: {value: Q108801990, source: "https://oncubanews.com/cuba/devotos-veneran-a-la-virgen-de-regla-en-visperas-del-dia-de-la-patrona-de-cuba", note: "Our Lady of Regla"}
+  access: {value: open, source: "https://havanatimes.org/news/cubans-pray-to-our-lady-of-regla-and-our-lady-of-charity/", note: "the procession set out from the church on the afternoon of 7 September 2026. Daily 8:00-16:00 by the guide Cuba de Centel, undated"}
+  visible: something
+  picture: {value: "Parroquia Nuestra Señora de Regla. 2015.jpg", note: "in August 2015"}
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://www.openstreetmap.org/way/39075952"
+  - "https://www.ecured.cu/Regla"
+  - "https://cubadecentel.com/havanaENG/iglesia_de%20nuestra_senora_regla/iglesia_de%20nuestra_senora_reglaENG1.htm"
+  - "https://oncubanews.com/cuba/devotos-veneran-a-la-virgen-de-regla-en-visperas-del-dia-de-la-patrona-de-cuba"
+  - "https://www.prensa-latina.cu/?p=1627468"
+  - "https://havanatimes.org/news/cubans-pray-to-our-lady-of-regla-and-our-lady-of-charity/"
+unmodelled:
+  - fact: "The Virgin has been worshipped on this spot since the hermitage of 1687"
+    class: first-date
+    missing: "the date a cult or custom began at its place"
+notes: |
+  The small church by the water in Regla, home of the black Virgin in a blue robe who guards the harbour and those who live by the sea. In 1708 she was
+  sworn patroness of the bay, on 14 December by EcuRed, with a silver key to Havana at her feet; Cuba de Centel dates that ceremony 26 December 1714.
+  A picture of her hung in the first hermitage. The statue was brought from Spain by Pedro de Aranda in the 1690s; the pages give 8 September of 1694 or of 1696, and EcuRed's page gives both years.
+  In the Yoruba religion she is identified with Yemayá, the orisha of the sea, and many come to her in both faiths. On 7
+  September each year people in blue, some with black dolls in their arms, go to mass and walk behind her through the town. In 2026 the statue went out
+  among Catholic hymns, Afro-Cuban dancing and blue balloons; in the morning people had gone to the shore to
+  make their requests to the sea in silence, by 14ymedio's report in Havana Times.
+  In 1762 the priest carried her away on horseback before the British, who then took over the church.
+  Cuba de Centel has it a National Monument since 11 August 1965 and a National Shrine since 30 November 1987; OnCuba gives 1987 for the monument.
+  No page read says how visitors of other faiths should behave or dress inside. No Wikidata item.

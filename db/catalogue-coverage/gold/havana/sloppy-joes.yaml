@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sloppy-joes
+ids: {wikidata: Q7541375}
+statements:
+  name: Sloppy Joe's Bar
+  shape: point
+  location: {lat: 23.1395, lon: -82.35803}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://en.wikipedia.org/wiki/Sloppy_Joe's_Bar,_Havana"}
+  founded: {from: "1917", source: "https://www.ecured.cu/Sloppy_Joe's_Bar"}
+  stood: true
+  use:
+    - {value: bar, from: "1917", until: "1965", source: "https://www.ecured.cu/Sloppy_Joe's_Bar"}
+    - {value: bar, from: "2013-04-12", source: "https://en.wikipedia.org/wiki/Sloppy_Joe's_Bar,_Havana", note: "after the restoration begun in 2007"}
+  closure: {from: "1965", until: "2013-04-12", source: "https://en.wikipedia.org/wiki/Sloppy_Joe's_Bar,_Havana", note: "after a fire"}
+  visible: something
+  address: "Zulueta 252, entre Ánimas y Virtudes"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sloppy_Joe's_Bar,_Havana"
+  picture: {value: "Sloppy Joe's calles Zulueta y Animas, Havana, Cuba.jpg", note: "in about 1948"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sloppy_Joe's_Bar,_Havana"
+  - "https://es.wikipedia.org/wiki/Sloppy_Joe's_Bar_(La_Habana)"
+  - "https://www.ecured.cu/Sloppy_Joe's_Bar"
+  - "https://www.14ymedio.com/cuba/famoso-sloppy-joe-s-bar_1_1103944.html"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/sloppy-joes-bar"
+unmodelled: []
+notes: |
+  The bar where Americans drank through the years of Prohibition. Its founder, a Spaniard, is José García
+  by EcuRed and 14ymedio, and José Abeal Otero by the two Wikipedias. It offered over 80 cocktails, a rum of its own, and the sandwich
+  of chopped meat called sloppy joe. Nine customers of ten were American, and trade fell away after 1959; the state took the bar over.
+  The Office of the City Historian (Oficina del Historiador) had it restored to its look of the 1950s, with the long bar of dark mahogany,
+  60 feet by A la Mesa. A scene of the film Our Man in Havana, of 1959, was set in the old one.
+  The Sloppy Joe's of Key West took its name from this one, by the Spanish article.
+  Whether it is open in December 2026 is not known. The last dated word is 14ymedio's of 6 July 2024: served, but short of bread, with termites in the bar
+  and a hole in the ceiling of the toilets; sandwiches cost 350 to 500 pesos then. A la
+  Mesa, undated, has it open from noon to 1 am, on Fridays and Saturdays to 3 am. No page read dates the house.

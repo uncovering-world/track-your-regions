@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-la-revolucion
+ids: {wikidata: Q1781364}
+statements:
+  name: Museo de la Revolución
+  alias: [Museum of the Revolution, Palacio Presidencial, Presidential Palace]
+  shape: point
+  location: {lat: 23.14167, lon: -82.35667}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://www.prensa-latina.cu/?p=1703514"}
+  founded: {from: "1959-12-12", source: "https://www.ecured.cu/Museo_de_la_Revolución", note: "by decree; it was first at the Castillo de la Punta and the monument to José Martí"}
+  construction:
+    - {from: "1909", until: "1920-03-12", source: "https://www.ecured.cu/Museo_de_la_Revolución", note: "in use from 31 January 1920; Prensa Latina gives 1913 for the beginning, https://www.prensa-latina.cu/?p=1703514"}
+    - {until: "1976-12-01", source: "https://www.ecured.cu/Memorial_Granma", note: "the Memorial Granma, outside the palace; the day is its inauguration"}
+  maker:
+    - {value: Rodolfo Maruri, role: architect, source: "https://www.ecured.cu/Museo_de_la_Revolución"}
+    - {value: Paul Belau, role: architect, source: "https://www.ecured.cu/Museo_de_la_Revolución"}
+    - {value: General Contracting Company, role: builder, source: "https://www.ecured.cu/Museo_de_la_Revolución"}
+    - {value: Tiffany Studios, role: designer, source: "https://www.ecured.cu/Museo_de_la_Revolución", note: "the decoration inside"}
+  stood: {from: "1920-03-12", source: "https://www.ecured.cu/Museo_de_la_Revolución"}
+  use:
+    - {value: presidential palace, from: "1920-01-31", until: "1959", source: "https://en.wikipedia.org/wiki/Museum_of_the_Revolution_(Cuba)", note: "of every president from Mario García Menocal to Fulgencio Batista"}
+    - {value: seat of the presidency and the Council of Ministers, from: "1959", until: "1965", source: "https://www.ecured.cu/Museo_de_la_Revolución", note: "after the revolution"}
+    - {value: museum, from: "1974-01-04", source: "https://www.ecured.cu/Museo_de_la_Revolución"}
+  visible: something
+  address: "Refugio 1, entre Monserrate y Zulueta"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_of_the_Revolution_(Cuba)"
+  picture: {value: "Museum of Revolution Cuba.jpg", note: "in August 1999"}
+kinds:
+  history-museums: {}
+sources:
+  - "https://www.ecured.cu/Museo_de_la_Revolución"
+  - "https://es.wikipedia.org/wiki/Museo_de_la_Revolución"
+  - "https://en.wikipedia.org/wiki/Museum_of_the_Revolution_(Cuba)"
+  - "https://de.wikipedia.org/wiki/Revolutionsmuseum_(Havanna)"
+  - "https://www.ecured.cu/Memorial_Granma"
+  - "https://www.prensa-latina.cu/?p=1703514"
+  - "https://www.prensa-latina.cu/2024/12/12/museo-de-la-revolucion-de-cuba-cumple-65-anos/"
+  - "https://www.juventudrebelde.cu/cuba/2021-05-18/museo-de-la-revolucion-comprometido-con-la-formacion-de-valores"
+unmodelled: []
+notes: |
+  The palace of Cuba's presidents, now the museum in which the state tells the story of its revolution. It was begun for the
+  government of the province; the president's wife, Mariana Seva, saw it in 1917, and the president took it.
+  On 13 March 1957 students of the Directorio Revolucionario stormed it to kill Fulgencio Batista, and failed. The marks of
+  the bullets are kept on the stairway. The museum holds some 9,000 pieces, of which about 700 are on show, by EcuRed, in
+  more than 30 rooms.
+  Outside is the Memorial Granma, a case of glass round the yacht in which 82 men, Fidel Castro at their head, came from
+  Mexico in 1956. Round it stand planes, vehicles and a tank that EcuRed says Castro used at the Bay of Pigs, the turbine of
+  the American U-2 shot down in October 1962, and a flame lit in 1989.
+  The words of the pages on it are the state's own.
+  Whether it is open in December 2026 is not known. In May 2021 its director told Juventud Rebelde of works on the whole
+  house and its exhibition, and of a reopening to come. Prensa Latina wrote on 5 February 2026 that it is among the places
+  visitors go to most, and says nothing of the works. EcuRed, undated, has it open daily from 10 to 17.

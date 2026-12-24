@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hotel-sevilla
+ids: {wikidata: Q16892452}
+statements:
+  name: Hotel Sevilla
+  alias: [Gran Hotel Sevilla, Sevilla-Biltmore, Hotel Mercure Sevilla]
+  shape: point
+  location: {lat: 23.1404, lon: -82.3583}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/La_Habana_Vieja", note: "between the Prado and Zulueta"}
+  construction:
+    - {from: "1880", until: "1908-03-22", source: "https://www.ecured.cu/Hotel_Sevilla", note: "the house of four storeys; the last day is its inauguration"}
+    - {from: "1924", until: "1924", source: "https://en.wikipedia.org/wiki/Hotel_Sevilla", note: "the tower of ten storeys, with a ballroom on its roof"}
+  maker:
+    - {value: Arellano y Mendoza, role: architect, source: "https://en.wikipedia.org/wiki/Hotel_Sevilla", note: "the house of 1908; the box of the same article names others"}
+    - {value: Schultze & Weaver, role: architect, source: "https://en.wikipedia.org/wiki/Hotel_Sevilla", note: "the tower"}
+  stood: {from: "1908", source: "https://en.wikipedia.org/wiki/Hotel_Sevilla"}
+  use: {value: hotel, from: "1908-03-22", source: "https://en.wikipedia.org/wiki/Hotel_Sevilla"}
+  closure:
+    - {until: "1993", source: "https://www.ecured.cu/Hotel_Sevilla", note: "for repairs, some years after 1959"}
+    - {until: "", source: "https://translatingcuba.com/?p=85376", note: "its doors barred on 20 August 2022, after the pandemic; no page read gives the days it shut and opened"}
+  visible: something
+  address: "Trocadero 55, entre Prado y Zulueta"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hotel_Sevilla"
+  picture: {value: "Hotel Sevilla 1 (3215646714).jpg", note: "in January 2009"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q16892452"
+  - "https://en.wikipedia.org/wiki/Hotel_Sevilla"
+  - "https://es.wikipedia.org/wiki/Hotel_Sevilla"
+  - "https://www.ecured.cu/Hotel_Sevilla"
+  - "https://es.wikipedia.org/wiki/La_Habana_Vieja"
+  - "https://translatingcuba.com/?p=116934"
+  - "https://translatingcuba.com/?p=85376"
+  - "https://diariodecuba.com/economia/1793731426_69685.html"
+  - "https://newsinamerica.com/pdcc/turismo/2026/que-hoteles-mantienen-operaciones-en-la-habana-y-varadero/"
+unmodelled:
+  - fact: "The boxes of the English and Spanish articles name José Troya, Antonio Rodríguez and José Rodríguez as architects of the Hotel Sevilla, their texts Arellano y Mendoza"
+    class: attributed-maker
+    missing: "two rival makers of one phase"
+notes: |
+  A hotel in the Moorish style by the Prado, whose courtyard, by EcuRed, copies the Court of the Lions in the Alhambra. The
+  American John Bowman and his partner bought it in 1919 and called it Sevilla-Biltmore.
+  Graham Greene set in it the scene of Our Man in Havana where the hero is taken into the secret service. Al Capone took the
+  whole sixth floor in the 1920s. Amleto Battisti, who bought it in 1939 (in 1930 by EcuRed), ran its casino with the
+  American mafia. A crowd wrecked the casino on 1 January 1959.
+  It belongs to the state chain Gran Caribe. The French Accor ran it from 1996 to the end of 2018, and Meliá from 2023.
+  Whether it is open in December 2026 is not known. 14ymedio found it open and without a single foreigner on 3 June 2026, a
+  few Cubans at its pool for 8,000 pesos a day. The Ministry of Tourism's list of that month does not name it. In November
+  2026 Diario de Cuba counted it, with 60 rooms, among the 34 hotels Meliá had left.

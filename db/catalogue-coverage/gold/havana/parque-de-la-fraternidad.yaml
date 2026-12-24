@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-de-la-fraternidad
+ids: {wikidata: Q6062740}
+statements:
+  name: Parque de la Fraternidad
+  alias: [Parque de la Fraternidad Americana, Plaza de la Fraternidad Americana, Campo de Marte, Fraternity Park]
+  shape: area
+  location: {lat: 23.13328, lon: -82.35939}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/Parque_de_la_Fraternidad_Americana", note: "at the end of the Prado, the edge of the historic centre; the Spanish article on the Parque Central counts it to Centro Habana"}
+  construction:
+    - {from: "1790~", until: "1793", source: "https://www.ecured.cu/Parque_de_la_Fraternidad", note: "the drill ground, the Campo de Marte, enlarged in 1793"}
+    - {from: "1834", until: "1838", source: "https://www.ecured.cu/Parque_de_la_Fraternidad", note: "an iron railing round it and four gates, under the governor Miguel Tacón"}
+    - {until: "1892", source: "https://en.wikipedia.org/wiki/Parque_de_la_Fraternidad", note: "the first park, for the fourth centenary of Columbus's voyage"}
+    - {until: "1928-02-24", source: "https://www.ecured.cu/Parque_de_la_Fraternidad", note: "the park of today, opened during the Sixth Pan-American Conference"}
+  maker:
+    - {value: Agustín Cramer, role: designer, source: "https://www.ecured.cu/Parque_de_la_Fraternidad", note: "the enlargement of 1793"}
+    - {value: Jean-Claude Nicolas Forestier, role: designer, source: "https://www.ecured.cu/Parque_de_la_Fraternidad", note: "the park of today"}
+  stood: {from: "1892", source: "https://en.wikipedia.org/wiki/Parque_de_la_Fraternidad", note: "as a park"}
+  use:
+    - {value: military drill ground, from: "1790~", until: "1892", source: "https://www.ecured.cu/Parque_de_la_Fraternidad"}
+    - {value: public park, from: "1892", source: "https://en.wikipedia.org/wiki/Parque_de_la_Fraternidad"}
+  access: {value: open, source: "https://es.wikipedia.org/wiki/Parque_de_la_Fraternidad_Americana", note: "a group of public gardens cut by streets, from which many buses and shared taxis leave"}
+  visible: something
+  address: "entre Monte, Dragones, Prado y Amistad"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Parque_de_la_Fraternidad"
+  picture: {value: "Parque de la Fraternidad Havana 2.JPG", note: "in April 2013"}
+  outline: [{osm: way/312325266}, {osm: way/245349429}, {osm: way/23872638}]
+kinds:
+  parks-and-gardens: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Parque_de_la_Fraternidad_Americana"
+  - "https://en.wikipedia.org/wiki/Parque_de_la_Fraternidad"
+  - "https://www.ecured.cu/Parque_de_la_Fraternidad"
+unmodelled: []
+notes: |
+  A group of small and large gardens south of the Capitolio. In the middle of the largest stands a ceiba, the Tree of
+  American Fraternity, put here on 24 February 1928 in earth from the countries of the Americas, 28 of them by EcuRed and
+  the English article. EcuRed and the Spanish article have the tree grow in the Cerro district from 1902 and be moved here.
+  Round it are busts of men of the Americas, Simón Bolívar and Benito Juárez among them.
+  The Portuguese balloonist Matías Pérez rose from here on 29 June 1856 and was not seen again. The workers of Havana kept
+  the first of May here for the first time in 1890.
+  American troops camped on the ground during the first occupation, and the hurricane of 1926 laid the gardens waste.

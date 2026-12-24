@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: harbour-ferry
+ids: {}
+statements:
+  name: Lanchita de Regla
+  alias: [Regla ferry]
+  shape: none
+  placed_in: {value: Cuba > Havana, source: "https://en.cibercuba.com/noticias/2026-07-22-u65722-e65722-s27065-nid335832-asi-ve-actualmente-viajar-lanchita-regla-habana"}
+  held_at:
+    - {value: regla, source: "https://en.cibercuba.com/noticias/2026-07-22-u65722-e65722-s27065-nid335832-asi-ve-actualmente-viajar-lanchita-regla-habana"}
+    - {value: casablanca, source: "https://en.cibercuba.com/noticias/2026-07-22-u65722-e65722-s27065-nid335832-asi-ve-actualmente-viajar-lanchita-regla-habana"}
+    - {value: old-havana, source: "https://en.cibercuba.com/noticias/2026-07-22-u65722-e65722-s27065-nid335832-asi-ve-actualmente-viajar-lanchita-regla-habana", note: "from the Muelle de Luz"}
+  closure:
+    - {from: "2023-07", until: "2023-07", source: "https://en.cibercuba.com/noticias/2026-07-22-u65722-e65722-s27065-nid335832-asi-ve-actualmente-viajar-lanchita-regla-habana", note: "stopped for the whole month"}
+    - {from: "2026-02", until: "2026-03", source: "https://en.cibercuba.com/noticias/2026-07-22-u65722-e65722-s27065-nid335832-asi-ve-actualmente-viajar-lanchita-regla-habana", note: "the shaft of the only boat at work, the Giraldilla, had broken"}
+  access: {value: open, source: "https://en.cibercuba.com/noticias/2026-07-22-u65722-e65722-s27065-nid335832-asi-ve-actualmente-viajar-lanchita-regla-habana", note: "1 peso, 3 with a bicycle, about 100 people to a boat (CiberCuba, 22 July 2026). It stops often: ask before going; buses take its place then"}
+  picture: {value: "Embarcadero de la Lancha de Regla 2015.jpg", note: "the landing at Regla, in September 2015"}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.cibercuba.com/noticias/2026-07-22-u65722-e65722-s27065-nid335832-asi-ve-actualmente-viajar-lanchita-regla-habana"
+  - "https://en.cibercuba.com/noticias/2026-03-12-u1-e129488-s27061-nid322904-lanchita-regla-queda-varada-bahia-habana"
+  - "https://oncubanews.com/canaldigital/galerias/miradas/casablanca-cuba-fotografia/"
+unmodelled: []
+notes: |
+  The boat on which people of Havana cross the harbour, in seven minutes, from the Muelle de Luz to Regla or Casablanca. One stands or
+  sits in the heat, close to the others, with a view over the bay.
+  Since February 2024 at least, one boat of six had been at work, with some 30 crossings a day, by CiberCuba. After the stop at the end of February 2026 the boat was stranded in the bay on 11 March and was towed
+  to the Muelle de Luz. The service had also broken off in September 2024, for the hurricane Helene, and in February and March 2025.
+  A policeman travels on board since boats were hijacked, or nearly, at the beginning of the century, to make for Miami, by OnCuba.
+  People crossed the bay in rowing and sailing boats from the 17th century, and the service was set up in the 19th. No Wikidata item.

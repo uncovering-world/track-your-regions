@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gran-teatro-de-la-habana
+ids: {wikidata: Q1461939}
+statements:
+  name: Gran Teatro de La Habana Alicia Alonso
+  alias: [Gran Teatro de La Habana, Gran Teatro, Centro Gallego, Teatro García Lorca, Great Theatre of Havana]
+  shape: point
+  location: {lat: 23.13683, lon: -82.3596}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/La_Habana_Vieja", note: "on the Prado, the edge of the historic centre; the Spanish article on the theatre has Centro Habana in its text and La Habana Vieja in its box"}
+  founded: {from: "1838-04-15", source: "https://es.wikipedia.org/wiki/Gran_Teatro_de_La_Habana", note: "the Teatro Tacón, the first theatre on this ground, inaugurated that day; a carnival ball had been held in it on 28 February 1838"}
+  construction:
+    - {from: "1834", until: "1838", source: "https://es.wikipedia.org/wiki/Gran_Teatro_de_La_Habana", note: "the Teatro Tacón, ordered in 1834"}
+    - {from: "1907", until: "1915", source: "https://es.wikipedia.org/wiki/Gran_Teatro_de_La_Habana", note: "the present building, for the Centro Gallego; the same article has it inaugurated in 1914"}
+  maker:
+    - {value: Antonio Mayo, role: architect, source: "https://es.wikipedia.org/wiki/Gran_Teatro_de_La_Habana", note: "the Teatro Tacón"}
+    - {value: Paul Belau, role: architect, source: "https://es.wikipedia.org/wiki/Gran_Teatro_de_La_Habana", note: "the present building, chosen in a competition; EcuRed writes Beleu"}
+    - {value: Purdy and Henderson, role: builder, source: "https://es.wikipedia.org/wiki/Gran_Teatro_de_La_Habana"}
+    - {value: Giuseppe Moretti, role: artist, source: "https://es.wikipedia.org/wiki/Gran_Teatro_de_La_Habana", note: "the four groups of white marble on the front: Charity, Education, Music and Theatre"}
+    - {value: Geneva Mercer, role: artist, source: "https://en.wikipedia.org/wiki/Gran_Teatro_de_La_Habana", note: "the same groups, with Moretti"}
+  stood: {from: "1915", source: "https://www.ecured.cu/Gran_Teatro_de_La_Habana", note: "the present building; EcuRed too gives both 1914 and 1915"}
+  use:
+    - {value: theatre, from: "1838-04-15", source: "https://es.wikipedia.org/wiki/Gran_Teatro_de_La_Habana", note: "of the Teatro Tacón, and in the present building since it was finished"}
+    - {value: "clubhouse of the Galicians of Havana, the Centro Gallego", from: "1915", until: "", source: "https://es.wikipedia.org/wiki/Gran_Teatro_de_La_Habana", note: "with ballrooms, a casino, a savings bank and restaurants"}
+    - {value: home of the Ballet Nacional de Cuba, from: "1965", source: "https://www.ecured.cu/Gran_Teatro_de_La_Habana"}
+  closure:
+    - {from: "2013", until: "2016-01-01", source: "https://es.wikipedia.org/wiki/Gran_Teatro_de_La_Habana", note: "for a thorough repair"}
+    - {from: "2023-02", source: "https://en.cibercuba.com/noticias/2025-10-12-u1-e209363-s27061-nid312823-reparan-nuevamente-gran-teatro-habana-tras", note: "termites in the main hall and pieces falling from the slab above it"}
+  access: {value: none, source: "https://en.cibercuba.com/noticias/2025-10-12-u1-e209363-s27061-nid312823-reparan-nuevamente-gran-teatro-habana-tras", note: "shut since February 2023 and under works in October 2025, with no day given for the reopening. On 29 November 2026 CubaHeadlines wrote that its porticoes were littered with rubbish"}
+  visible: something
+  address: "Paseo del Prado, esquina a San Rafael"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gran_Teatro_de_La_Habana"
+  picture: "The Great Theatre of Havana (Gran Teatro de La Habana).jpg"
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Gran_Teatro_de_La_Habana"
+  - "https://es.wikipedia.org/wiki/La_Habana_Vieja"
+  - "https://en.wikipedia.org/wiki/Gran_Teatro_de_La_Habana"
+  - "https://de.wikipedia.org/wiki/Gran_Teatro_de_La_Habana"
+  - "https://www.ecured.cu/Gran_Teatro_de_La_Habana"
+  - "https://en.cibercuba.com/noticias/2025-10-12-u1-e209363-s27061-nid312823-reparan-nuevamente-gran-teatro-habana-tras"
+  - "https://www.cubaheadlines.com/articles/346893"
+unmodelled: []
+notes: |
+  The palace beside the Capitolio, on the Parque Central, its front rich in carving and sculpture in stone, with a theatre
+  inside. The palace was built as the clubhouse of the immigrants from Galicia, who had bought the older theatre, the Teatro
+  Tacón, in 1906 with its whole block. By the English article the hall of the Tacón was kept and built round; the Spanish
+  article says that it was to be pulled down.
+  The palace's main hall, named after Federico García Lorca, seats 1,500. The ballet and the opera play here when it is
+  open.
+  The Teatro Tacón of 1838 seated some 2,000, and the Spanish article calls it the largest and most sumptuous theatre of the
+  Americas in its day. The march that is the Galician anthem was first played in it, by the same article.
+  The German article has the house called Gran Teatro Nacional from 1902 and Teatro Federico García Lorca from 1961. The
+  whole of it has been called Gran Teatro de La Habana since 1985, and the name of the dancer Alicia Alonso was added in
+  September 2015. A bronze of her as Giselle, by José Villa Soberón, was unveiled in the lobby in 2018.
+  Barack Obama spoke to the Cubans from its stage in 2016.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-guanabacoa
+ids: {}
+statements:
+  name: Museo Municipal de Guanabacoa
+  alias: [Museo Histórico de Guanabacoa, Municipal Museum of Guanabacoa]
+  shape: point
+  location: {value: {lat: 23.12539, lon: -82.30627}, source: "https://www.openstreetmap.org/way/432951254", note: "the museum on the map"}
+  placed_in: {value: Cuba > Havana, source: "https://www.ecured.cu/Museo_Municipal_de_Guanabacoa"}
+  within: {value: guanabacoa, source: "https://www.ecured.cu/Museo_Municipal_de_Guanabacoa"}
+  founded: {from: "1964-07-26", source: "https://www.ecured.cu/Museo_Municipal_de_Guanabacoa"}
+  stood: {from: "18XX", source: "https://www.ecured.cu/Museo_Municipal_de_Guanabacoa", note: "a town house of the 19th century"}
+  use:
+    - {value: dwelling, until: "", source: "https://www.ecured.cu/Museo_Municipal_de_Guanabacoa", note: "of the women who had the care of the Virgin of the town's church; the house was known by them, by https://www.slaveryandremembrance.org/partners/partner/?id=P0079"}
+    - {value: museum, from: "1964-07-26", source: "https://www.ecured.cu/Museo_Municipal_de_Guanabacoa"}
+  access: {value: open, source: "https://www.prensa-latina.cu/2026/11/06/tambores-de-gabon-y-uganda-aterrizan-en-la-habana/", note: "performances of the festival Wemilere were announced here for 6 to 14 November 2026. No page read gives hours or a price"}
+  visible: something
+  address: "Martí 108, entre Versalles y San Antonio"
+  picture: {value: "Nganga Museo de Guanabacoa.jpg", note: "a nganga in its collection, in January 2017"}
+kinds:
+  history-museums: {}
+sources:
+  - "https://www.openstreetmap.org/way/432951254"
+  - "https://www.ecured.cu/Museo_Municipal_de_Guanabacoa"
+  - "https://www.slaveryandremembrance.org/partners/partner/?id=P0079"
+  - "https://www.prensa-latina.cu/2026/11/06/tambores-de-gabon-y-uganda-aterrizan-en-la-habana/"
+unmodelled: []
+notes: |
+  The town's museum, which draws visitors above all by its collection on the religions of African descent: Santería, Palo Monte and the Abakuá society. It was the
+  first museum of its sort in Cuba, by its own page at Slavery and Remembrance.
+  It also has the platform from which José Martí made his first speech in Cuba in 1879, at the town's Liceo, the machete used by Pepe Antonio in 1762, and things that belonged to
+  Rita Montaner, Bola de Nieve and Ernesto Lecuona.
+  Two more houses belong to it: the Museo de los Mártires, opened on 19 April 1992, and a house-museum of the artists, of 2011.
+  No Wikidata item.

@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-nacional-de-bellas-artes
+ids: {wikidata: Q1779837}
+statements:
+  name: Museo Nacional de Bellas Artes
+  alias: [National Museum of Fine Arts of Havana, Palacio de Bellas Artes]
+  shape: point
+  location: {lat: 23.14022, lon: -82.35719}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Bellas_Artes_(Cuba)", note: "in the historic centre"}
+  founded: {from: "1913-02-23", source: "https://www.ecured.cu/Museo_Nacional_de_Bellas_Artes", note: "by decree; it opened on 28 April 1913"}
+  construction:
+    - {from: "1952", until: "1954-06-18", source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Bellas_Artes_(Cuba)", note: "the Palacio de Bellas Artes; the last day is its inauguration"}
+    - {from: "1924", until: "1927", source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Bellas_Artes_(Cuba)", note: "the palace of the Centro Asturiano, the museum's second house"}
+  maker:
+    - {value: Alfonso Rodríguez Pichardo, role: architect, source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Bellas_Artes_(Cuba)", note: "the Palacio de Bellas Artes"}
+    - {value: Manuel del Busto, role: architect, source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Bellas_Artes_(Cuba)", note: "the palace of the Centro Asturiano"}
+    - {value: Rita Longa, role: artist, source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Bellas_Artes_(Cuba)", note: "Forma, espacio y luz, the marble on the front"}
+    - {value: Mateo Torriente, role: artist, source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Bellas_Artes_(Cuba)", note: "the composition of cement over the entrance"}
+    - {value: Ernesto Navarro, role: artist, source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Bellas_Artes_(Cuba)", note: "the reliefs in the courtyard"}
+    - {value: Juan José Sicre, role: artist, source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Bellas_Artes_(Cuba)", note: "sculpture on the side fronts of the Palacio de Bellas Artes"}
+    - {value: Teodoro Ramos Blanco, role: artist, source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Bellas_Artes_(Cuba)", note: "sculpture on the same fronts"}
+    - {value: Alfredo Lozano, role: artist, source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Bellas_Artes_(Cuba)", note: "sculpture on the same fronts"}
+    - {value: Ernesto González, role: artist, source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Bellas_Artes_(Cuba)", note: "sculpture on the same fronts"}
+    - {value: Enrique Caravia, role: artist, source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Bellas_Artes_(Cuba)", note: "the ceramic mosaic of its entrance hall"}
+    - {value: Mariano Miguel, role: artist, source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Bellas_Artes_(Cuba)", note: "led the making of the great stained glass of the Centro Asturiano"}
+  stood: {from: "1954-06-18", source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Bellas_Artes_(Cuba)", note: "the Palacio de Bellas Artes"}
+  use: {value: museum, from: "1955-12-14", source: "https://es.wikipedia.org/wiki/Museo_Nacional_de_Bellas_Artes_(Cuba)", note: "of art alone since 1964, and in this house of Cuban art alone since July 2001"}
+  access: {value: open, source: "https://oncubanews.com/cartelera/ruta-de-finde-fiart-2026-trae-arte-creatividad-y-tradiciones/", note: "the building of Cuban art: two exhibitions announced as open, free of charge, on 18 December 2026. No page read gives the hours or the price of the collection. In April 2026 OnCuba had an exhibition in the building of world art too, on Fridays and Saturdays from 10 to 16 and Sundays from 10 to 14, until 1 August (https://oncubanews.com/cartelera/ruta-de-finde-trova-timba-jazz-y-mas/)"}
+  visible: something
+  address: "Trocadero, entre Zulueta y Monserrate"
+  website: {value: "https://www.bellasartes.co.cu/", source: "https://www.wikidata.org/wiki/Q1779837", note: "it answered with an error on 24 December 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museo_Nacional_de_Bellas_Artes_de_La_Habana"
+  picture: {value: "Museo Nacional de Bellas Artes (La Havana) 20250829 001.jpg", note: "in August 2025"}
+kinds:
+  art-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1779837"
+  - "https://es.wikipedia.org/wiki/Museo_Nacional_de_Bellas_Artes_(Cuba)"
+  - "https://en.wikipedia.org/wiki/Museo_Nacional_de_Bellas_Artes_de_La_Habana"
+  - "https://de.wikipedia.org/wiki/Museo_Nacional_de_Bellas_Artes_(Kuba)"
+  - "https://www.ecured.cu/Museo_Nacional_de_Bellas_Artes"
+  - "https://oncubanews.com/cartelera/ruta-de-finde-fiart-2026-trae-arte-creatividad-y-tradiciones/"
+  - "https://oncubanews.com/cartelera/ruta-de-finde-trova-timba-jazz-y-mas/"
+  - "https://oncubanews.com/cartelera/cartelera-artes-visuales/tomas-lara-inaugura-su-exposicion-soliloquio/"
+  - "https://oncubanews.com/cartelera/cartelera-artes-visuales/glenda-salazar-inaugura-la-isla-siempre-dialogos-botanicos/"
+unmodelled: []
+notes: |
+  Cuba's museum of art, in two houses. The Palacio de Bellas Artes, of the 1950s, shows Cuban art, by the Spanish article the largest
+  collection of it in the world. The palace of the Centro Asturiano, by the Parque Central, once the club of the immigrants from Asturias, holds
+  the art of other countries: European painting and pieces from Egypt, Greece and Rome.
+  This file's point and address are those of the house of Cuban art. The other one stands on the Calle San Rafael, between Zulueta and
+  Monserrate.
+  In the house of Cuban art hangs Víctor Manuel's Gitana tropical, which has a file of its own; Wifredo Lam and René Portocarrero are
+  among the names the English article gives.
+  The museum began as one of everything, history and natural science too, and moved several times before it had a house of its
+  own: the old market of Colón was pulled down for it in 1951. It has kept to art since 1964. Both houses were opened as they
+  are now on 18 and 19 July 2001, after five years of work.

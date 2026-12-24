@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-de-la-musica
+ids: {}
+statements:
+  name: Casa de la Música de Miramar
+  shape: point
+  location: {value: {lat: 23.11833, lon: -82.41479}, source: "https://www.openstreetmap.org/node/6129509487", note: "the house on the map"}
+  placed_in: {value: Cuba > Havana, source: "https://oncubanews.com/cartelera/oferta-musical/maykel-blanco-y-su-salsa-mayor-en-la-casa-de-la-musica-de-miramar/"}
+  within: {value: miramar, source: "https://oncubanews.com/cartelera/oferta-musical/maykel-blanco-y-su-salsa-mayor-en-la-casa-de-la-musica-de-miramar/"}
+  founded: {from: "1995", source: "https://oncubanews.com/cultura/musica/casa-de-la-musica-bailando-hasta-que-amanezca/", note: "the first of the Casas de la Música"}
+  stood: true
+  use: {value: music hall, from: "1995", source: "https://oncubanews.com/cultura/musica/casa-de-la-musica-bailando-hasta-que-amanezca/"}
+  access: {value: open, source: "https://oncubanews.com/cartelera/oferta-musical/maykel-blanco-y-su-salsa-mayor-en-la-casa-de-la-musica-de-miramar/", note: "a concert of Maykel Blanco y su Salsa Mayor was announced for 23 October 2026, doors at 21:00, with booking by telephone; no page read gives the price of entry"}
+  visible: something
+  address: "Calle 20, entre 33 y 35, Miramar"
+  picture: {rule: "The Casa de la Música in Miramar, the house or its stage", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://www.openstreetmap.org/node/6129509487"
+  - "https://oncubanews.com/cartelera/oferta-musical/maykel-blanco-y-su-salsa-mayor-en-la-casa-de-la-musica-de-miramar/"
+  - "https://oncubanews.com/cultura/musica/casa-de-la-musica-bailando-hasta-que-amanezca/"
+  - "https://oncubanews.com/cartelera/ruta-de-finde-trova-timba-jazz-y-mas/"
+unmodelled: []
+notes: |
+  The hall for dancing to salsa and timba of the state's record company Egrem, opened in the boom of Cuban salsa. Chucho Valdés
+  played at its opening, with the Brazilian Ivan Lins; NG La Banda was among the first bands. For its twentieth year, on 7 and 8 May 2015, bands
+  played from six in the evening to seven in the morning. A
+  second, smaller room of the house is El Diablo Tun Tun. No page read dates the house.
+  Two houses of this name are in Havana. This file is of the first, in Miramar; the other, in the Calle Galiano, is
+  casa-de-la-musica-de-galiano.
+  No Wikidata item.

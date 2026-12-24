@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: malecon
+ids: {wikidata: Q12597}
+statements:
+  name: Malecón
+  alias: [El Malecón, Malecón habanero, Avenida de Maceo, Avenida del Golfo]
+  shape: line
+  location: {lat: 23.14167, lon: -82.36806}
+  length_km: {value: 8, source: "https://en.wikipedia.org/wiki/Malecón,_Havana"}
+  placed_in: Cuba > Havana
+  construction:
+    - {from: "1901-05-06", until: "1902-05-20", source: "https://www.ecured.cu/Malecón_de_La_Habana", note: "the first 500 metres, from the Prado to the Calle Crespo"}
+    - {from: "1902", until: "1921", source: "https://en.wikipedia.org/wiki/Malecón,_Havana", note: "as far as the monument to the Maine, where EcuRed has it only in 1923; at Belascoaín in 1909 and at the Torreón de San Lázaro in 1916, by https://www.ecured.cu/Malecón_de_La_Habana"}
+    - {from: "1926-03", until: "1929", source: "https://www.ecured.cu/Malecón_de_La_Habana", note: "from La Punta along the entrance of the harbour; from 1927 to 1930 by https://en.wikipedia.org/wiki/Malecón,_Havana"}
+    - {until: "1930", source: "https://www.ecured.cu/Malecón_de_La_Habana", note: "to the Avenida de los Presidentes"}
+    - {from: "1948", until: "1958", source: "https://es.wikipedia.org/wiki/Malecón_habanero", note: "to the mouth of the Almendares; until 1952 by https://en.wikipedia.org/wiki/Malecón,_Havana, 1959 by https://www.ecured.cu/Malecón_de_La_Habana"}
+  maker:
+    - {value: Mead, role: builder, source: "https://www.ecured.cu/Malecón_de_La_Habana", note: "engineer of the first stretch, with his assistant Whitney"}
+    - {value: Whitney, role: builder, source: "https://www.ecured.cu/Malecón_de_La_Habana"}
+    - {value: Arellano y Mendoza, role: builder, source: "https://www.ecured.cu/Malecón_de_La_Habana", note: "the stretch along the entrance of the harbour"}
+    - {value: Jean-Claude Nicolas Forestier, role: designer, source: "https://es.wikipedia.org/wiki/Malecón_habanero", note: "had a leading part in the extensions under the president Machado"}
+  stood: {from: "1902-05-20", source: "https://www.ecured.cu/Malecón_de_La_Habana", note: "its first stretch"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Malecón,_Havana", note: "a public avenue and promenade"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Malecón,_Havana"
+  picture: {value: "Havana malecon (cropped).jpg", note: "in April 2007"}
+  line: [{osm: way/4336787}, {osm: way/23860184}, {osm: way/23861665}, {osm: way/23866808}, {osm: way/23888517}, {osm: way/216267986}, {osm: way/216267988}, {osm: way/235085272}, {osm: way/235916078}, {osm: way/260057822}, {osm: way/288523223}, {osm: way/288523224}, {osm: way/288523225}, {osm: way/288523226}, {osm: way/288523227}, {osm: way/288523229}, {osm: way/288523230}, {osm: way/288523231}, {osm: way/288523233}, {osm: way/288523234}, {osm: way/288523236}, {osm: way/288523237}, {osm: way/288523238}, {osm: way/288523239}, {osm: way/288523243}, {osm: way/288523245}, {osm: way/288523246}, {osm: way/288523247}, {osm: way/288523248}, {osm: way/288523249}, {osm: way/288523250}, {osm: way/288523251}, {osm: way/288523253}, {osm: way/288523257}, {osm: way/288523258}, {osm: way/288523259}, {osm: way/288523570}, {osm: way/288523571}, {osm: way/288523572}, {osm: way/288523573}, {osm: way/288523574}, {osm: way/288523575}, {osm: way/288523576}, {osm: way/288523577}, {osm: way/288523578}, {osm: way/288523813}, {osm: way/288523814}, {osm: way/288523815}, {osm: way/288523816}, {osm: way/288523817}, {osm: way/289467445}, {osm: way/290066790}, {osm: way/319905711}, {osm: way/319905713}, {osm: way/319905714}, {osm: way/323325335}, {osm: way/324251121}, {osm: way/369783372}, {osm: way/369783374}, {osm: way/369947883}, {osm: way/369947888}, {osm: way/369947906}, {osm: way/369947907}, {osm: way/373846936}, {osm: way/373846937}, {osm: way/373846938}, {osm: way/378919039}, {osm: way/378919040}, {osm: way/414294052}, {osm: way/416475793}, {osm: way/419131446}, {osm: way/575132795}, {osm: way/621768022}, {osm: way/700229015}, {osm: way/702438618}, {osm: way/702438619}, {osm: way/702438620}, {osm: way/702438621}, {osm: way/702438622}, {osm: way/744664638}, {osm: way/906964161}, {osm: way/906964162}, {osm: way/1049736692}, {osm: way/1067182005}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Malecón,_Havana"
+  - "https://es.wikipedia.org/wiki/Malecón_habanero"
+  - "https://de.wikipedia.org/wiki/Malecón_(Havanna)"
+  - "https://www.ecured.cu/Malecón_de_La_Habana"
+unmodelled: []
+notes: |
+  The avenue, pavement and sea wall along the Florida Strait, from the mouth of the harbour past Centro Habana and Vedado to the river
+  Almendares. The wall serves as a bench for the whole city: people come in the evening to talk, drink, play the guitar, fish and see
+  the sun go down. A joker called it the longest bench in the world, EcuRed recalls.
+  It was built against the sea, above all against the waves that the cold fronts drove on the houses. The hurricane of September 1919 tore up a stretch and threw blocks of concrete inland.
+  The engineer Francisco de Albear had designed a sea front in the 19th century, on 250 vaults; Spain did not pay for it. The work
+  began under the American occupation. It went on by stages for more than fifty years.
+  Along it stand the monuments to Máximo Gómez, Antonio Maceo and Calixto García and to the victims of the USS Maine, the Hotel Nacional and the
+  embassy of the United States. Most of the houses on it are in ruins, by the English article, which gives no date for that.

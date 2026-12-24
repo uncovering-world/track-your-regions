@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: el-capitolio
+ids: {wikidata: Q1352908}
+statements:
+  name: El Capitolio
+  alias: [Capitolio Nacional, National Capitol of Cuba, National Capitol Building]
+  shape: area
+  location: {lat: 23.13528, lon: -82.35944}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/Centro_Habana", note: "on the Prado, the edge of the historic centre. This article says that the ground of the Capitolio passed from Centro Habana to La Habana Vieja after 1976; the English article on the building puts it in Centro Habana, and OnCuba on the border of the historic centre"}
+  construction: {from: "1926-04-01", until: "1929-05-20", source: "https://es.wikipedia.org/wiki/Capitolio_de_La_Habana", note: "the last day is the inauguration. The first of these days is EcuRed's (https://www.ecured.cu/Capitolio_de_La_Habana); Diario de Cuba has the work resumed in May 1926"}
+  maker:
+    - {value: Raúl Otero, role: architect, source: "https://es.wikipedia.org/wiki/Capitolio_de_La_Habana", note: "artistic director of the work"}
+    - {value: Eugenio Rayneri Piedra, role: architect, source: "https://es.wikipedia.org/wiki/Capitolio_de_La_Habana", note: "technical director, and at the end artistic director too"}
+    - {value: Evelio Govantes, role: designer, source: "https://es.wikipedia.org/wiki/Capitolio_de_La_Habana", note: "of the firm Govantes y Cabarrocas, given the study of the new project"}
+    - {value: Félix Cabarrocas, role: designer, source: "https://es.wikipedia.org/wiki/Capitolio_de_La_Habana", note: "of the same firm; with Mario Romañach he had drawn the earlier project of 1914, by https://diariodecuba.com/cultura/1752404509_61955.html"}
+    - {value: José María Bens Arrate, role: architect, source: "https://es.wikipedia.org/wiki/Capitolio_de_La_Habana", note: "changed the wings, the loggias and the outline of the dome"}
+    - {value: Jean-Claude Nicolas Forestier, role: designer, source: "https://diariodecuba.com/cultura/1752404509_61955.html", note: "the gardens; by the Spanish article his team also gave the great stairway"}
+    - {value: Purdy and Henderson, role: builder, source: "https://en.wikipedia.org/wiki/National_Capitol_of_Cuba"}
+    - {value: Angelo Zanelli, role: artist, source: "https://diariodecuba.com/cultura/1753009476_62083.html", note: "the two bronze groups at the head of the stairway and the reliefs over the three doors"}
+    - {value: Enrique García Cabrera, role: artist, source: "https://diariodecuba.com/cultura/1753009476_62083.html", note: "the bas-reliefs of the three bronze doors, ten on each"}
+  stood: {from: "1929-05-20", source: "https://es.wikipedia.org/wiki/Capitolio_de_La_Habana"}
+  use:
+    - {value: seat of the Congress, from: "1929", until: "1959", source: "https://oncubanews.com/noticia/capitolio-la-habana-reabre-al-publico/", note: "both chambers"}
+    - {value: seat of the Academy of Sciences, from: "1962", until: "", source: "https://diariodecuba.com/cultura/1753009476_62083.html", note: "with a museum of natural history from 1964"}
+    - {value: offices of the ministry of science, from: "1983~", until: "", source: "https://diariodecuba.com/cultura/1753009476_62083.html", note: "after a restoration in 1983; the house was shut for the works begun in 2010"}
+    - {value: seat of the National Assembly, from: "2015", source: "https://es.wikipedia.org/wiki/Capitolio_de_La_Habana", note: "OnCuba has some of the Assembly's offices at work here from November 2016, https://oncubanews.com/noticia/capitolio-la-habana-reabre-al-publico/"}
+  closure: {until: "2018-03-01", source: "https://oncubanews.com/noticia/capitolio-la-habana-reabre-al-publico/", note: "for the restoration begun in 2010; no page read gives the day it shut"}
+  access: {value: restricted, source: "https://www.civitatis.com/en/havana/national-capitol-cuba-guided-tour", note: "seen on a guided tour. Civitatis sells one of about 3 hours that meets at the steps, with a guide in English and other languages, booked up to 5 days ahead, from 28.59 euros (page read on 24 December 2026, its newest date 26 May 2026). The Office's directory gives no hours and no price; its December 2026 programme has the house in its list of addresses, with nothing on that month"}
+  visible: something
+  address: "Prado, entre San José y Dragones"
+  website: "https://habanacultural.ohc.cu/directorio/capitolio-nacional/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Capitol_of_Cuba"
+  picture: "Capitolio full.jpg"
+  outline: {osm: relation/12639209}
+kinds:
+  architecture: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Centro_Habana"
+  - "https://es.wikipedia.org/wiki/Capitolio_de_La_Habana"
+  - "https://en.wikipedia.org/wiki/National_Capitol_of_Cuba"
+  - "https://www.ecured.cu/Capitolio_de_La_Habana"
+  - "https://diariodecuba.com/cultura/1753009476_62083.html"
+  - "https://diariodecuba.com/cultura/1752404509_61955.html"
+  - "https://oncubanews.com/noticia/capitolio-la-habana-reabre-al-publico/"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/cerca-del-capitolio/"
+  - "https://www.civitatis.com/en/havana/national-capitol-cuba-guided-tour"
+  - "https://habanacultural.ohc.cu/directorio/capitolio-nacional/"
+  - "https://habanacultural.ohc.cu/storage/2026/12/Agenda-Cultural-Diciembre.pdf"
+unmodelled: []
+notes: |
+  The domed house of Cuba's parliament, on the Prado, built for the Congress under the president Gerardo Machado. The dome
+  is 91.73 metres high. The articles compare it with the Capitol of the United States, and the English one says that it is
+  not a replica; its architect Rayneri named the Panthéon in Paris as the inspiration for the dome.
+  A stairway of 55 steps leads to the portico, by EcuRed; the Spanish article counts 56. Thirty reliefs between the columns
+  of the front are by Juan José Sicre, Esteban Betancourt, Alberto Sabas and others, by Diario de Cuba. On the bronze doors,
+  which tell the history of the country, the faces of the presidents Machado and Coolidge were scratched out after the
+  revolution.
+  Behind them is the Salón de los Pasos Perdidos, a hall of 120 metres, with the statue of the Republic and the stone of
+  kilometre zero under the dome; both have files of their own. The tour also goes to the tomb of the Unknown Mambí, a
+  fighter for independence.
+  An earlier building was begun on this ground, first as a presidential palace and from 1914 as a house of congress. The
+  work stopped in 1921, and an amusement park, the Havana Park, was set up on the site. Before that the railway station of
+  Villanueva stood here. By EcuRed eight thousand men worked on the Capitolio. A poll of the newspaper Excelsior chose its
+  name.
+  It was made a National Monument in 2010. The restoration was finished with the dome in August 2019.

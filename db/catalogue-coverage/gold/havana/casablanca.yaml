@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casablanca
+ids: {wikidata: Q3710098}
+statements:
+  name: Casablanca
+  alias: [Casa Blanca]
+  shape: area
+  location: {lat: 23.1425, lon: -82.34089}
+  placed_in: Cuba > Havana
+  founded: {from: "1589", source: "https://www.ecured.cu/Regla", note: "when the Crown built a storehouse here; the pages know a hamlet of this name in 1762"}
+  access: {value: open, source: "https://oncubanews.com/canaldigital/galerias/enfoco/en-el-muelle-del-carbon-en-casablanca/", note: "a village of public streets, told of by OnCuba on 25 May 2025"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Casablanca,_Havana"
+  picture: {value: "Havana, Cuba - panoramio (60).jpg", note: "the hill with the Christ, in April 2015"}
+  outline: {osm: relation/15768272}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Casablanca,_Havana"
+  - "https://www.ecured.cu/Casablanca_(La_Habana)"
+  - "https://www.ecured.cu/Regla"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/en-el-muelle-del-carbon-en-casablanca/"
+  - "https://oncubanews.com/canaldigital/galerias/miradas/casablanca-cuba-fotografia/"
+  - "https://en.cibercuba.com/noticias/2026-07-22-u65722-e65722-s27065-nid335832-asi-ve-actualmente-viajar-lanchita-regla-habana"
+unmodelled: []
+notes: |
+  A fishermen's village across the harbour, under the hill of La Cabaña and the statue of Christ. It is told that the storehouse was always painted white, and
+  people told the boatmen to take them to the white house, the casa blanca.
+  Coasting sailors and ship's carpenters settled here after 1763. A fire burnt it down in 1785, and it grew again round its slipways and yards:
+  1,061 people in 1858.
+  The harbour ferry comes here, and the electric railway to Hershey sets out from here; each has a file of its own.
+  The writer of OnCuba's piece of 9 May 2024, who came here as a boy, found much of what he remembered gone and most houses falling down. Young people dive into the harbour from the old
+  coal pier to cool off.
+  It belongs to the municipality of Regla.

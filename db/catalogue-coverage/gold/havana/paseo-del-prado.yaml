@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: paseo-del-prado
+ids: {wikidata: Q3279672}
+statements:
+  name: Paseo del Prado
+  alias: [Prado, El Prado, Paseo de Martí]
+  shape: line
+  location: {lat: 23.14022, lon: -82.35902}
+  length_km: {value: 2, source: "https://www.ecured.cu/Paseo_del_Prado", note: "approximately, from the Fuente de la India to the Malecón; the box of the Spanish article gives about 1.5 km"}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/Paseo_del_Prado_(La_Habana)", note: "its western edge: the English and German articles have the street divide Old Havana from Centro Habana"}
+  construction:
+    - {from: "1772", until: "", source: "https://es.wikipedia.org/wiki/Paseo_del_Prado_(La_Habana)", note: "the Alameda de Extramuros, outside the city wall"}
+    - {from: "1834", until: "1838~", source: "https://en.wikipedia.org/wiki/Paseo_del_Prado,_Havana", note: "the work completed under the governor Miguel Tacón, and the promenade taken on to the sea"}
+    - {until: "1920", source: "https://es.wikipedia.org/wiki/Paseo_del_Prado_(La_Habana)", note: "the monument to the poet Juan Clemente Zenea at the northern end"}
+    - {from: "1928", until: "1929-05-20", source: "https://es.wikipedia.org/wiki/Paseo_del_Prado_(La_Habana)", note: "the promenade of today, with its paving, benches, lamps and eight bronze lions"}
+  maker:
+    - {value: Jean-Claude Nicolas Forestier, role: designer, source: "https://es.wikipedia.org/wiki/Paseo_del_Prado_(La_Habana)", note: "the promenade of today"}
+    - {value: Ramón Mateu Montesinos, role: artist, source: "https://es.wikipedia.org/wiki/Paseo_del_Prado_(La_Habana)", note: "the monument to Zenea"}
+    - {value: Jean Puiforcat, role: artist, source: "https://en.wikipedia.org/wiki/Paseo_del_Prado,_Havana", note: "the lions"}
+    - {value: Juan Comas Masique, role: artist, source: "https://en.wikipedia.org/wiki/Paseo_del_Prado,_Havana", note: "cast the lions, from the metal of old cannons"}
+  stood: {from: "1772", source: "https://www.ecured.cu/Paseo_del_Prado", note: "the pages give the year the work began or was done, and the present promenade is of 1929"}
+  access: {value: open, source: "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/", note: "a public street; almost without people when OnCuba pictured it on 27 September 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Paseo_del_Prado,_Havana"
+  picture: {value: "La Havane-Paseo del Prado (4).jpg", note: "in January 2015"}
+  line: [{osm: way/23860204}, {osm: way/23860209}, {osm: way/210004009}, {osm: way/231875834}, {osm: way/231875836}, {osm: way/291225826}, {osm: way/317398291}, {osm: way/317399058}, {osm: way/319987957}, {osm: way/319987959}, {osm: way/319987961}, {osm: way/324100426}, {osm: way/360772384}, {osm: way/364810648}, {osm: way/369783838}, {osm: way/370522957}, {osm: way/370522958}, {osm: way/373846942}, {osm: way/373846943}, {osm: way/413770993}, {osm: way/413770994}, {osm: way/415392131}, {osm: way/418393439}, {osm: way/419131448}, {osm: way/419131449}, {osm: way/421579065}, {osm: way/421579069}, {osm: way/421579070}, {osm: way/527427848}, {osm: way/621767226}, {osm: way/621767815}, {osm: way/756798335}, {osm: way/756798336}, {osm: way/792150245}, {osm: way/792150246}, {osm: way/996283989}, {osm: way/996283991}, {osm: way/1069902489}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://es.wikipedia.org/wiki/Paseo_del_Prado_(La_Habana)"
+  - "https://en.wikipedia.org/wiki/Paseo_del_Prado,_Havana"
+  - "https://de.wikipedia.org/wiki/Paseo_del_Prado_(Havanna)"
+  - "https://www.ecured.cu/Paseo_del_Prado"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/"
+unmodelled: []
+notes: |
+  The tree-lined promenade between old Havana and Centro Habana. From the Malecón to the Calle Neptuno one walks in the middle, on a
+  terrazzo floor between stone and marble benches, with the traffic on both sides. Further south the avenue runs by the Parque
+  Central and the Capitolio to the Fuente de la India; the walk before the Capitolio was given up when that was built.
+  The marqués de la Torre began it as the first promenade outside the wall. It was then called after the queen Isabel II, and officially
+  after José Martí from 1904; people go on calling it the Prado.
+  Eight bronze lions seem to guard it. The street was the first in Havana to be asphalted, by EcuRed. In February 2022 the Office of the City Historian was repairing its floor, walls, benches and lamps.
+  Families of means built their houses along it and were moving to Miramar and Vedado by the 1950s. Many of the houses have since
+  fallen or stand in ruins, by the English article.

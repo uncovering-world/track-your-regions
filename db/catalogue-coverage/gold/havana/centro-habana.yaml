@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: centro-habana
+ids: {wikidata: Q1054312}
+statements:
+  name: Centro Habana
+  shape: area
+  location: {lat: 23.13481, lon: -82.37008}
+  placed_in: Cuba > Havana
+  founded: {from: "1963", source: "https://en.wikipedia.org/wiki/Centro_Habana", note: "as a division of the city; a municipality since 1976. The quarter grew from the 18th century"}
+  access: {value: open, source: "https://es.wikipedia.org/wiki/Centro_Habana", note: "a quarter of public streets"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Centro_Habana"
+  picture: {value: "Centro Habana & Vedado.jpg", note: "in October 2014"}
+  outline: {osm: relation/5489819}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Centro_Habana"
+  - "https://en.wikipedia.org/wiki/Centro_Habana"
+  - "https://www.ecured.cu/Centro_Habana"
+unmodelled: []
+notes: |
+  The dense quarter between old Havana and Vedado, from the Malecón in the north to the Calle Máximo Gómez in the south and
+  from the Prado to the Calzada de Infanta. It grew outside the city wall, fastest in the 19th century. It is the smallest municipality of Havana, 3.4 square
+  kilometres, and the most crowded: 126,105 people in 2023, by the English article.
+  Its five wards are Cayo Hueso, Colón, Dragones, Los Sitios and Pueblo Nuevo. The Barrio Chino and the
+  Callejón de Hamel are in it. The Torreón de San Lázaro, a small watchtower of 1665, is its emblem.
+  Many of its houses fell into decay in the 1990s, after the trade with the Soviet Union ended; repairs began in Cayo Hueso in 1996.

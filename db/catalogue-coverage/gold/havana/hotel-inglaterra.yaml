@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hotel-inglaterra
+ids: {wikidata: Q4135130}
+statements:
+  name: Hotel Inglaterra
+  alias: [Gran Hotel de Inglaterra]
+  shape: point
+  location: {lat: 23.1375, lon: -82.35944}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://www.ecured.cu/Hotel_Inglaterra", note: "in the municipality of that name, by EcuRed"}
+  construction:
+    - {until: "1875-12-23", source: "https://en.wikipedia.org/wiki/Hotel_Inglaterra", note: "the hotel of two storeys; the last day is its opening"}
+    - {from: "1886", until: "1886", source: "https://en.wikipedia.org/wiki/Hotel_Inglaterra", note: "a third storey"}
+    - {from: "1914", until: "1914", source: "https://en.wikipedia.org/wiki/Hotel_Inglaterra", note: "a fourth storey and the glass canopy; EcuRed gives March 1914"}
+  stood: {from: "1875", source: "https://en.wikipedia.org/wiki/Hotel_Inglaterra"}
+  use: {value: hotel, from: "1875-12-23", source: "https://en.wikipedia.org/wiki/Hotel_Inglaterra"}
+  closure: {from: "1931", until: "1939", source: "https://en.wikipedia.org/wiki/Hotel_Inglaterra", note: "in the depression"}
+  access: {value: open, source: "https://en.cibercuba.com/noticias/2026-10-27-u199370-e199370-s27315-nid343943-amantes-furtivos-generales-otros-huespedes", note: "CiberCuba called it the oldest active hotel in Cuba on 27 October 2026; OnCuba saw it with few guests on 27 September 2026, https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/. No page read gives its prices"}
+  visible: something
+  address: "Paseo del Prado 416, esquina a San Rafael"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hotel_Inglaterra"
+  picture: {value: "Hotel Inglaterra - Havana 2009.JPG", note: "in May 2009"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hotel_Inglaterra"
+  - "https://es.wikipedia.org/wiki/Hotel_Inglaterra"
+  - "https://www.ecured.cu/Hotel_Inglaterra"
+  - "https://en.cibercuba.com/noticias/2026-10-27-u199370-e199370-s27315-nid343943-amantes-furtivos-generales-otros-huespedes"
+  - "https://newsinamerica.com/pdcc/turismo/2025/celebran-en-cuba-los-150-anos-del-hotel-inglaterra/"
+  - "https://newsinamerica.com/pdcc/turismo/2026/que-hoteles-mantienen-operaciones-en-la-habana-y-varadero/"
+  - "https://diariodecuba.com/economia/1780097771_67216.html"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/"
+unmodelled:
+  - fact: "The general Antonio Maceo lived at the Hotel Inglaterra from 5 February to 24 July 1890"
+    class: person-tie
+    missing: "a person's stay of months in a hotel, and its days"
+notes: |
+  The oldest hotel in Cuba, by the Spanish article, on the west side of the Parque Central. The Café Escauriza, of 1844, stood here first; from 1863 it was called El
+  Louvre, and the pavement before it, the Acera del Louvre, was where young Cubans who wanted independence met.
+  José Martí spoke at the café on 21 April 1879. Winston Churchill stayed at the hotel in December 1895, as a
+  war reporter, and among the guests CiberCuba names are Rubén Darío, Anna Pavlova and Sarah Bernhardt.
+  It belongs to the state chain Gran Caribe. The Canadian firm Blue Diamond ran it at its 150th anniversary, in
+  December 2025, and gave up all its hotels in Cuba at the end of May 2026. In June 2026 the Ministry of Tourism still named
+  it among the hotels at work in Havana.
+  It was renovated in 1901, 1973, 1981 and 1989, and made a National Monument in 1981. By EcuRed it was in such a state in 1973 that it lit its lamps again only in 1981.
