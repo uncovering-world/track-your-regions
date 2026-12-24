@@ -669,12 +669,16 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     or an itinerary, a hill, a lake, an island or a natural park, a town or a neighbourhood. Nor is it
     written for a place met only at its parts (`none`), whose parts state their own. A work states no
     `stood` either: its days are its `held_at` periods.
+    An activity, an event, a dish or a drink of the shape `none` states no `visible` either, since nothing of it stands to
+    be seen: a dive, a tasting, a flight.
 - **An institution, a quarter or a town states when it was founded (`founded`)**, where a page dates that
   apart from the start of what stands today: a museum older than its house, a temple moved from elsewhere,
   Cairo's Heliopolis, laid out in 1905.
   - A quarter is founded when it is laid out, or first subdivided under its name: Sydney's Paddington in October
     1839.
   - A nature reserve is founded in the year the ground was protected, and states no `stood`: Delhi's Ridge in 1914.
+    A park laid out for the public states its `stood` from its opening, as the Auckland Domain does from 1844. A zoo and a
+    botanic garden state both.
   - It is one date with no end. A first mention, a first settlement, a land grant and a change of rank are no
     founding, and go to the notes.
   - A founding told by tradition carries `?`, and its note says so. A legend with no year is prose.
@@ -801,7 +805,9 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     `season`, which the comparison holds to one row of the catalogue: months only one city's guide gives go to
     the note of `season_rule`.
   - A dish, a custom, a class or a festival is `held_at` each place with a file where a page says it is sold, kept or given
-    today: a house, a market, a quarter. Those with no file are a gap of the class `one-of-many-places`.
+    today: a house, a market, a quarter. Those with no file are a gap of the class `one-of-many-places`,
+    one ground as much as many: the Manukau Sports Bowl of Auckland's Lantern Festival. A market that moves from ground to
+    ground in the week, and a shop with several houses, are the same gap.
     A house from a guide with no date is looked for first: Şampiyon Kokoreç left its corner of Istanbul's Fish Market in
     2020, and guides of 2026 still send readers there.
     A festival names the venues of its latest edition with that edition's days, and those its pages name for some years
@@ -809,6 +815,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - A festival has the shape `none` and a `season` of `held:` wide enough for every year: the Infiorata
     of Genzano, at Corpus Domini, is `held:05/06~`. When its date moves, `occurrence` holds the latest
     edition a primary page gives, one edition and no more.
+    It may still be to come. Its note then says "announced", and which edition a page shows to have been held last:
+    Auckland's Lantern Festival of 18 to 21 February 2027, and before it the one of 26 February to 1 March 2026.
     A feast by a calendar of sun and moon keeps to a month or two, so it has its season: Diwali is `held:10/11`. One by
     a calendar of the moon alone goes round the whole year, and is a gap of the class `moving-season`: the Eid at
     Delhi's Jama Masjid.
@@ -824,6 +832,9 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     `length_km` says in its note what was measured: one way, or a loop. A walk shut along a stretch is
     `restricted` where one has to turn back, as the National Pass at Wentworth Falls, and `open` where most of it
     can be walked, the shut stretch a gap of the class `part-state`.
+    The length is what can be walked today, where the track's keeper measures it: 1.8 km of the Te Henga Walkway, whose
+    cliffs further south collapsed in 2023. Where nobody has measured the rest, it is the whole trail's as it was opened, and
+    the note says so: 77 km of the Hillary Trail.
 - **A person or a book gets no file.** The model holds neither as a record: a place's statement names them
   (`concepts.md`, the row of #1676). A survey line of the form `person` or `title` is skipped in `city.yaml` with that
   reason: Nelson Mandela and his Long Walk to Freedom in Cape Town. What ties the person to a place stands in the
