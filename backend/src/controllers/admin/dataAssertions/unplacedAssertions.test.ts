@@ -61,8 +61,31 @@ describe("a place's region row its ground no longer gives", () => {
   const sql = collapse(assertion.sql);
 
   it("compares the rows with the refresh's own, over every place it covers (ADR-0197)", () => {
-    expect(sql).toContain('FROM place_regions_expected(places_with_regions()) x');
+    // The list in a subquery, made once: as the call itself, a plan makes it again for every row.
+    expect(sql).toContain('FROM place_regions_expected((SELECT places_with_regions())) x');
     expect(sql).toContain('FULL JOIN experience_regions er');
+  });
+
+  it('starts from the ground: where every place lies in each world view, and the borders near it (#3351)', () => {
+    expect(sql).toContain('CROSS JOIN LATERAL place_shape_regions_expected(NULL, v.id) x');
+    expect(sql).toContain('FROM place_border_leaves_expected(NULL, border_ask_world_view()) x');
+  });
+
+  it.each([
+    [{ about: 'ground', expected_ground: 'line,point', held_ground: null },
+      'Glienicke Bridge in Berlin is not placed there, but where it lies puts it there by its line and by its coordinate (experience 7)'],
+    [{ about: 'ground', expected_ground: null, held_ground: 'nearest' },
+      'Glienicke Bridge in Berlin is placed there as the nearest region, but where it lies does not put it there (experience 7)'],
+    [{ about: 'ground', expected_ground: 'area', held_ground: 'point' },
+      'Glienicke Bridge in Berlin is placed there by its coordinate, but where it lies puts it there by its outline (experience 7)'],
+    [{ about: 'border', expected_metres: 61, held_metres: null },
+      'Glienicke Bridge and Berlin: is 61 m from the region, and is not kept as near its border (experience 7)'],
+    [{ about: 'border', expected_metres: null, held_metres: 61 },
+      'Glienicke Bridge and Berlin: is kept as 61 m from the region, but is not near its border (experience 7)'],
+    [{ about: 'border', expected_metres: 61, held_metres: 90 },
+      'Glienicke Bridge and Berlin: is kept as 90 m from the region, but is 61 m from it (experience 7)'],
+  ])('says in words what is kept of where a place lies, and what is so: %o', (row, words) => {
+    expect(assertion.describe({ experience_id: 7, experience_name: 'Glienicke Bridge', region_name: 'Berlin', ...row })).toBe(words);
   });
 
   it("never reports a curator's manual row", () => {

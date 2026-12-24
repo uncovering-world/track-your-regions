@@ -3,7 +3,7 @@ import type { PoolClient } from 'pg';
 import {
   rejectExperience, removeExperienceFromRegion, unassignExperienceFromRegion, unrejectExperience,
 } from '../controllers/experience/curationRegionController.js';
-import { pool } from './index.js';
+import { inTransaction, pool } from './index.js';
 import { MEMBERSHIPS } from './membership.js';
 import { recordIds, setListed } from '../testSupport/listings.js';
 import { assignExperiencesToRegions } from '../services/sync/regionAssignmentService.js';
@@ -626,6 +626,31 @@ describe("a place's regions (ADR-0197)", () => {
     expect(await fixtureRows()).toEqual([expect.objectContaining({
       experience_id: MUSEUM, region_name: 'Leaf A', expected_listing: 'offered', held_listing: 'scope',
     })]);
+  });
+
+  it('is reported where it lies, not where the rows kept of it agree it lay (#3351)', async () => {
+    const check = unplacedAssertions.find(a => a.id === 'place-regions-out-of-step')!;
+    const told = async () => (await pool.query(check.sql)).rows
+      .filter(row => row.experience_id === MUSEUM && [ROOT, LEAF_A, LEAF_B].includes(row.region_id)).map(row => check.describe(row));
+    // Moved into B with every trigger off, as a bulk load leaves it: both tables kept of its ground still say A.
+    await inTransaction(async client => {
+      await client.query('SET LOCAL session_replication_role = replica');
+      await client.query(
+        `UPDATE experiences SET location = p.at, pin = p.at
+           FROM (SELECT ST_PointOnSurface(geom) AS at FROM regions WHERE id = $2) p WHERE id = $1`, [MUSEUM, LEAF_B],
+      );
+    });
+    expect(await told()).toEqual([
+      expect.stringContaining('in Leaf A is placed there by its coordinate, but where it lies does not put it there'),
+      expect.stringContaining('in Leaf B is not placed there, but where it lies puts it there by its coordinate'),
+    ]);
+    await assignExperiencesToRegions(WORLD_VIEW);
+    expect(await told()).toEqual([]);
+    // A region moved out from under another leaves its places listed above it until Region Assignment.
+    await pool.query('UPDATE regions SET parent_region_id = NULL WHERE id = $1', [LEAF_B]);
+    expect(await told()).toEqual([
+      expect.stringMatching(/ is placed there by its coordinate, but where it lies does not put it there/),
+    ]);
   });
 });
 

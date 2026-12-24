@@ -393,12 +393,25 @@ automatic rows of `experience_regions` but `refresh_place_regions()`, which
 placement and the triggers on a record's gate and on a whole's leaves call; a write
 that skipped them (a trigger disabled for a bulk load) leaves a place listed where its
 ground does not lie, missing from a region where it does, or offered to readers where only
-a record no reader is shown puts it. The check compares every held automatic row, and every row the function
-expects (`place_regions_expected()` over `places_with_regions()`), and
-names each difference, saying in words who finds the place there now and who
-where it lies says should; a curator's manual row is never out of step. Region Assignment for
-the world view settles every row, and `SELECT refresh_place_regions(ARRAY[id])`
-one place.
+a record no reader is shown puts it. Each table is derived from the one before it, so two that are
+both stale agree, and the check starts from the ground. It names a difference in any of three readings:
+
+- **where the place lies**: its coordinate, outline or line in every world view with geometry, read
+  again (`place_shape_regions_expected()`), against `experience_shape_regions`, the `named` rows of a
+  hand placement aside. A place moved with the triggers off shows here. So does every place of a region
+  whose outline was redrawn, or that was moved under another region, until Region Assignment runs, since
+  those writes place nothing again (`geometry-columns.md` § A place's ground);
+- **the borders near its point**: the regions the border ask offers
+  (`place_border_leaves_expected()`) against `experience_border_leaves`. They are derived from the
+  point rows the first reading checks, at the same moment, and settled by the same run, and a stale one
+  asks a curator about a border the place is not at;
+- **the regions it is listed in**: every held automatic row, and every row the function expects
+  (`place_regions_expected()` over `places_with_regions()`), saying in words who finds the place there
+  now and who where it lies says should; a curator's manual row is never out of step.
+
+Region Assignment for the world view settles them all. The first reading is the check's cost: the
+ground of every place against every leaf, once for each world view, as long as Region Assignment
+itself takes: about 20 s for the 23,499 places of a copy of the development catalogue (2026-12-24).
 
 The third (`whole-leaves-out-of-step`, `unplacedAssertions.ts`) holds a whole's
 leaves to its parts (ADR-0206). Nothing writes `whole_leaves` but

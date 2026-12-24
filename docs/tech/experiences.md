@@ -9911,7 +9911,8 @@ region it was created in, and placement places its coordinate. A point's own `in
 region's points batch says whether the point's own place is placed in the region asked about. A
 part's own read names its regions; no list offers a part without a kind of its own, since every
 reader's set composes a record in a kind (ADR-0100 decision 2, ADR-0198). The catalogue check
-`place-regions-out-of-step` compares the rows with what the function makes.
+`place-regions-out-of-step` compares the rows with what the function makes, from the place's ground
+on (`data-assertions.md`).
 
 **A hand placement moves with its region** ([ADR-0219](../decisions/0219-a-visit-is-one-row-on-what-the-traveller-met-and-a-tick-on-a-region-moves-or-asks-when-the-region-goes.md)
 decisions 4, 6 and 7, #2652). A curator's `manual` row names a region of one world view; every
