@@ -28,7 +28,7 @@ Run `git fetch origin main && git diff origin/main --stat` to get all changed an
 For each area touched, read the corresponding docs. Use the "Required Reading by Area" table in `CLAUDE.md` to determine which docs apply. **Always** read:
 - `docs/tech/development-guide.md` (universal code conventions)
 - `docs/security/SECURITY.md` (security rules)
-- `CLAUDE.md` (Skill Integration Rules, Security Standards)
+- `CLAUDE.md` (§ Structure notes, § Shared Components, § Refactoring Hygiene, § Security Standards, § Documentation Workflow)
 
 Read **all** area-specific docs that apply — most changes touch 2-3 areas.
 
