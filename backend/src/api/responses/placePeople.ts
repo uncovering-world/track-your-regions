@@ -62,7 +62,7 @@ export const MarkedLife = z.strictObject({
 export type MarkedLife = z.infer<typeof MarkedLife>;
 
 export const PersonKnownWorldwide = z.literal(true).describe(
-  'Only on a marker of a famous person\'s life that names one of the world list\'s people (ADR-0277 decision 2): Ada'
+  'Only on a place of a famous person\'s life, whichever of its kinds the row is under, that names one of the world list\'s people (ADR-0277 decision 2): Ada'
   + ' Lovelace\'s plaque in London. It says how widely the person is known, not the plaque.',
 );
 

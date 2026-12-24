@@ -276,7 +276,19 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
       expect(experiences).toMatchObject([
         { subtitle: null, marked_lives: [{ qid: 'Q905', label: 'Franz Kafka', acts: ['lived'], near: false, from_year: 1916, until_year: 1917 }] },
       ]);
+      // The same with the row under another kind of the place, as Casa Azul's is under Art Museums (#3498).
+      await pool.query(
+        `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curation_state)
+         SELECT m.experience_id, s.kind_id, s.id, 'Q990018841', 'admitted', 'auto'
+           FROM source_records m, experience_sources s WHERE m.source_id = $1 AND m.external_id = $2 AND s.name = 'Archaeology'`,
+        [LIFE_MARKERS, refOf(KAFKA_HOME)],
+      );
+      const { experiences: [museum] } = await getExperiencesByRegion({
+        params: { regionId: region.id }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
+      });
+      expect(museum).toMatchObject({ kind_name: 'Archaeology', marked_lives: [{ qid: 'Q905', acts: ['lived'] }], person_known_worldwide: true });
     } finally {
+      await pool.query("DELETE FROM source_records WHERE external_id = 'Q990018841'");
       await pool.query('DELETE FROM regions WHERE id = $1', [region.id]);
     }
   });

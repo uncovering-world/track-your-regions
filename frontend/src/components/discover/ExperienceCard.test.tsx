@@ -69,7 +69,7 @@ describe("a Discover card's count (ADR-0206)", () => {
 describe("a famous person's marker on a Discover card (ADR-0277)", () => {
   it('says that the person is known worldwide', () => {
     const plaque = {
-      ...arc, id: 90, name: 'Ada Lovelace plaque', kind_id: 6, type: 'memorial', has_parts: false, location_count: 1, person_known_worldwide: true,
+      ...arc, id: 90, name: 'Ada Lovelace: lived here', kind_id: 11, type: 'residence', has_parts: false, location_count: 1, person_known_worldwide: true,
     } as unknown as Experience;
     render(<ExperienceCard experience={plaque} isVisited={false} onClick={() => {}} showCheckbox />);
     expect(screen.getByText('Person known worldwide')).toBeTruthy();

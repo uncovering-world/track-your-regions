@@ -8,7 +8,6 @@
  * measuring the same thing.
  */
 
-import { LIFE_SOURCE_IDS } from '@tyr/shared/commemorates';
 import { canCurateExperienceSql } from '../../middleware/auth.js';
 import {
   lifecycleSelectSql,
@@ -21,8 +20,9 @@ import {
 // A region's count is of places (ADR-0046 decision 8, #822): the cards it
 // offers, each once, whatever kinds they belong to.
 import { countedPlacesSql } from './experienceCounts.js';
+import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import {
-  membershipAdmittedSql, placeKindsSql, placeShownInKindSql, placeShownKindsSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
+  MEMBERSHIPS, membershipAdmittedSql, placeKindsSql, placeShownInKindSql, placeShownKindsSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
 } from '../../db/membership.js';
 import { TODAY, type ReadDays } from '../../db/readDays.js';
 import { isNewSql, type NewBadgeReaderParam } from './experienceNewBadge.js';
@@ -49,25 +49,28 @@ export function notRejectedInSql(regionsSql: string, experience = 'e'): string {
 }
 
 /**
- * Whether the membership `m` admits a marker of one of the world list's people
- * (ADR-0277 decision 2), off the evidence it was admitted on. A curator's own
- * yes carries no evidence, so a marker they let back in shows no badge until a
- * run admits it again.
+ * Whether Famous people's places admits the place for one of the world list's
+ * people (ADR-0277 decision 2), off the evidence it was admitted on, whatever
+ * kind the row is under: Casa Azul is an art museum too. A curator's own yes
+ * carries no evidence, so a marker they let back in shows no badge until a run
+ * admits it again.
  */
-const knownWorldwideSql = (m: string): string =>
-  `(${membershipAdmittedSql(m)} AND ${m}.admission_code = 'famous-life' AND ${m}.admission_evidence->>'list' = 'world')`;
+const knownWorldwideSql = (experience: string): string =>
+  `EXISTS (SELECT 1 FROM ${MEMBERSHIPS} lm
+            WHERE lm.experience_id = ${experience}.id AND lm.kind_id = ${FAMOUS_PEOPLES_PLACES_KIND_ID} AND ${membershipAdmittedSql('lm')}
+              AND lm.admission_code = 'famous-life' AND lm.admission_evidence->>'list' = 'world')`;
 
 /**
  * Who each person of a place of a famous person's life was, what they did there
- * and when, for the line under its name (ADR-0280, #3363); NULL on every other
- * row, whose subjects are not read.
+ * and when, for the line under its name (ADR-0280, #3363); NULL where nobody's
+ * life is held. The answer carries it where the row's kinds hold Famous
+ * people's places (`experienceOf`).
  */
-const markedLivesSql = (experience: string, m: string): string =>
-  `CASE WHEN ${m}.source_id IN (${LIFE_SOURCE_IDS.join(', ')}) THEN (
-          SELECT jsonb_agg(jsonb_build_object('qid', s.item, 'label', s.label, 'description', s.description, 'acts', s.acts, 'near', s.near,
-                                              'from_year', s.from_year, 'until_year', s.until_year) ORDER BY s.ordinal)
-            FROM experience_subjects s
-           WHERE s.experience_id = ${experience}.id AND s.line = 'commemorates' AND s.acts IS NOT NULL) END`;
+const markedLivesSql = (experience: string): string =>
+  `(SELECT jsonb_agg(jsonb_build_object('qid', s.item, 'label', s.label, 'description', s.description, 'acts', s.acts, 'near', s.near,
+                                      'from_year', s.from_year, 'until_year', s.until_year) ORDER BY s.ordinal)
+      FROM experience_subjects s
+     WHERE s.experience_id = ${experience}.id AND s.line = 'commemorates' AND s.acts IS NOT NULL)`;
 
 /**
  * The rejection columns of a read that includes children: aggregated where the
@@ -148,10 +151,10 @@ export function rowColumnsSql(
         -- finds reads with, so the row and the card cannot disagree; the card
         -- reads the list wherever this count is above zero (cardAsksFinds).
         ${findsOnViewCountSql('e')} AS finds_count,
-        -- Whether it marks the life of one of the world list's people, off the
-        -- row's own membership (ADR-0277).
-        ${knownWorldwideSql('m')} AS person_known_worldwide,
-        ${markedLivesSql('e', 'm')} AS marked_lives,
+        -- Whether it marks the life of one of the world list's people (ADR-0277),
+        -- whatever kind the row is under.
+        ${knownWorldwideSql('e')} AS person_known_worldwide,
+        ${markedLivesSql('e')} AS marked_lives,
         -- The lives Famous people's places names it by (ADR-0281), whatever
         -- kind the row is under.
         ${namingLivesSql('e')} AS naming_lives,

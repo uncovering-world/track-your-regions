@@ -168,7 +168,7 @@ describe("Discover's panel on a famous person's marker (ADR-0277)", () => {
       ...DETAILS, description: null, external_id: 'node/12853567920', metadata: { inscription: 'Pioneer of Computing' },
       commemorates: [{ qid: 'Q7259', label: 'Ada Lovelace', article_url: null, role: null, acts: ['lived'] }],
     });
-    panel(client, { experience: { ...SITE_ROW, name: 'Ada Lovelace plaque', has_parts: false, location_count: 1, person_known_worldwide: true } as Experience });
+    panel(client, { experience: { ...SITE_ROW, kind_id: 11, name: 'Ada Lovelace: lived here', has_parts: false, location_count: 1, person_known_worldwide: true } as Experience });
     expect(screen.getByText('Person known worldwide')).toBeInTheDocument();
     expect(screen.getByText('Ada Lovelace lived here')).toBeInTheDocument();
     expect(screen.getByText('Pioneer of Computing').tagName).toBe('BLOCKQUOTE');

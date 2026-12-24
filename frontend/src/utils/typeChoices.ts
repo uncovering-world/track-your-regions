@@ -74,7 +74,7 @@ export function offeredType(choices: ReadonlyArray<TypeChoice>, type: string | n
  * kind shows it: Casa Azul is, among Famous people's places, and nothing of the
  * sort among art museums.
  */
-const ofKnownWorldwide = (row: TypedRow): boolean =>
+export const ofKnownWorldwide = (row: Pick<TypedRow, 'kind_id' | 'person_known_worldwide'>): boolean =>
   row.kind_id === FAMOUS_PEOPLES_PLACES_KIND_ID && row.person_known_worldwide === true;
 
 /** How many rows are of people known worldwide, or null where that is none of them or all: a switch that changes nothing is no choice. */

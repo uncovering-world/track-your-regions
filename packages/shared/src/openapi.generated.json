@@ -32027,7 +32027,7 @@
             "$ref": "#/components/schemas/PersonKnownWorldwide"
           },
           "marked_lives": {
-            "description": "Only on a marker of a famous person's life: whose, in the marker's order.",
+            "description": "Only on a place of a famous person's life, whichever of its kinds the row is under: whose, in the marker's order.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/MarkedLife"
@@ -41843,7 +41843,7 @@
             "$ref": "#/components/schemas/PersonKnownWorldwide"
           },
           "marked_lives": {
-            "description": "Only on a marker of a famous person's life: whose, in the marker's order.",
+            "description": "Only on a place of a famous person's life, whichever of its kinds the row is under: whose, in the marker's order.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/MarkedLife"
@@ -42398,7 +42398,7 @@
             "$ref": "#/components/schemas/PersonKnownWorldwide"
           },
           "marked_lives": {
-            "description": "Only on a marker of a famous person's life: whose, in the marker's order.",
+            "description": "Only on a place of a famous person's life, whichever of its kinds the row is under: whose, in the marker's order.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/MarkedLife"
@@ -44748,7 +44748,7 @@
       "PersonKnownWorldwide": {
         "type": "boolean",
         "const": true,
-        "description": "Only on a marker of a famous person's life that names one of the world list's people (ADR-0277 decision 2): Ada Lovelace's plaque in London. It says how widely the person is known, not the plaque."
+        "description": "Only on a place of a famous person's life, whichever of its kinds the row is under, that names one of the world list's people (ADR-0277 decision 2): Ada Lovelace's plaque in London. It says how widely the person is known, not the plaque."
       },
       "PictureClassResult": {
         "type": "object",

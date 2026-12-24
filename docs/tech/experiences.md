@@ -6817,8 +6817,8 @@ quoted in its own language. The person's name is a link to their article, and un
 stands who they were: "Austrian dramatist and poet (1791–1872)". Nothing stands there where Wikidata has no words. A marker that names anyone of the world list carries the badge *Person known
 worldwide* (`KnownWorldwideChip`) on its open card, on Discover's card and in its panel, and in Map
 mode's list on the person's head (below). A region list's row carries it as `person_known_worldwide`, read off the admission evidence of the
-membership the row is shown under while that membership admits the place (`knownWorldwideSql`), and
-absent everywhere else. A marker a curator let back in holds no evidence, so it shows no badge until a
+place's record in this kind while that record admits the place (`knownWorldwideSql`), whichever of its
+kinds the row is under; a row says it in this kind alone, and a place not in this kind carries none. A marker a curator let back in holds no evidence, so it shows no badge until a
 run admits it again.
 
 **What a list says** (ADR-0280, narrowed by ADR-0281 and ADR-0290). The name says whose place it is and what happened, so
@@ -6831,8 +6831,8 @@ only where one of them has no description. The line takes two lines and is cut a
 which: "Died in 1929". A place with no year read has no line. It
 stands where a place's subtitle does, on Discover's card, both hover cards and a row of Map mode's list that is under no person (`subtitleOf`
 in `lifeWords.ts`), and gives way to a subtitle of the place's own. The row carries the people, each by their Wikidata item (`qid`) and name, who they were (`who`), their acts and
-their years as `marked_lives` (`markedLivesSql`), and the words are made from them, so a curator's
-correction moves the row and the card alike. Two people whose years differ are named, each with theirs.
+their years as `marked_lives` (`markedLivesSql`), whichever of its kinds the row is under. A row says them in this kind alone: Casa Azul's
+among the art museums is of a museum (#3498). The words are made from them, so a curator's correction moves the row and the card alike. Two people whose years differ are named, each with theirs.
 
 **Map mode's list is by the person** (#3462). In this kind's group each person stands once, their name in
 bold and who they were under it, over the places of theirs the list shows. `groupByPerson`
@@ -6855,8 +6855,7 @@ nothing, so another list can take it. Discover's list is still by the place.
 - ***Person known worldwide*** stands on the person's head, and only while the list is not narrowed to such
   people. The badge is a fact of the place, which does not say which of its two people it means, so a head carries
   it only from a place that names the person alone, and the card says the rest.
-- **A place with no `marked_lives`** stands after the people as a row of its own, titled as everywhere. One
-  whose row is shown under another kind is among them, since the lives are read off that membership.
+- **A place with no `marked_lives`** stands after the people as a row of its own, titled as everywhere.
 
 **Who a person was is not corrected here** (ADR-0290 decision 5). A wrong person is corrected by naming another,
 and the search that finds them brings their description and English article with no extra step. The words themselves are

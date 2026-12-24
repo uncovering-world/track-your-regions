@@ -24,7 +24,7 @@ vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: false
 const ID = 90;
 const BADGE = 'Person known worldwide';
 const PLAQUE = {
-  id: ID, name: 'Ada Lovelace plaque', subtitle: null, kind_id: 6, type: 'memorial', location_count: 1, kinds: [],
+  id: ID, name: 'Ada Lovelace plaque', subtitle: null, kind_id: 11, type: 'memorial', location_count: 1, kinds: [],
   has_parts: false, cast_group: false, image_url: null, image_credit: null, person_known_worldwide: true,
 } as unknown as Experience;
 

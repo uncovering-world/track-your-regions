@@ -46,7 +46,8 @@ describe('the years of a life at a marker (ADR-0280)', () => {
 });
 
 describe('subtitleOf', () => {
-  const line = (place: Parameters<typeof subtitleOf>[0]) => subtitleOf(place).subtitle;
+  /** The line in Famous people's places. */
+  const line = (place: Omit<Parameters<typeof subtitleOf>[0], 'kind_id'>) => subtitleOf({ kind_id: 11, ...place }).subtitle;
   const life = (label: string, acts: LifeAct[], from_year?: number, until_year?: number) => ({ qid: 'Q7312', label, acts, near: false, from_year, until_year });
 
   it.each<[string | null, LifeAct[], number | undefined, number | undefined]>([
@@ -93,7 +94,11 @@ describe('subtitleOf', () => {
     ['Austrian dramatist and poet', { from_year: undefined, until_year: undefined }],
     ['Leader of the resistance of Tirol, here 1812–1813', { who: 'leader of the resistance of Tirol' }],
   ])('says who they were and when: "%s" (#3363)', (says, over) => {
-    expect(subtitleOf({ subtitle: null, marked_lives: [{ ...grillparzer, ...over }] })).toEqual({ subtitle: says, saysWho: true });
+    expect(subtitleOf({ kind_id: 11, subtitle: null, marked_lives: [{ ...grillparzer, ...over }] })).toEqual({ subtitle: says, saysWho: true });
+  });
+
+  it('says nothing of the person on the row of the place\'s other kind', () => {
+    expect(subtitleOf({ kind_id: 1, subtitle: null, marked_lives: [grillparzer] })).toEqual({ subtitle: null, saysWho: false });
   });
 
   it('says it of each of several people in the title’s order, by name only where one is not described', () => {

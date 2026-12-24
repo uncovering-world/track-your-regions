@@ -2602,7 +2602,7 @@ export interface ListedKind {
 }
 
 /**
- * Only on a marker of a famous person's life that names one of the world list's people (ADR-0277 decision 2): Ada Lovelace's plaque in London. It says how widely the person is known, not the plaque.
+ * Only on a place of a famous person's life, whichever of its kinds the row is under, that names one of the world list's people (ADR-0277 decision 2): Ada Lovelace's plaque in London. It says how widely the person is known, not the plaque.
  */
 export type PersonKnownWorldwide = true;
 
@@ -2830,7 +2830,7 @@ export interface Experience {
      */
   finds_count: number;
   person_known_worldwide?: PersonKnownWorldwide;
-  /** Only on a marker of a famous person's life: whose, in the marker's order. */
+  /** Only on a place of a famous person's life, whichever of its kinds the row is under: whose, in the marker's order. */
   marked_lives?: MarkedLife[];
   /** Only for a curator whose scope reaches the region. */
   is_rejected?: boolean;
@@ -3020,7 +3020,7 @@ export interface NoLongerExperience {
      */
   finds_count: number;
   person_known_worldwide?: PersonKnownWorldwide;
-  /** Only on a marker of a famous person's life: whose, in the marker's order. */
+  /** Only on a place of a famous person's life, whichever of its kinds the row is under: whose, in the marker's order. */
   marked_lives?: MarkedLife[];
   /** Only for a curator whose scope reaches the region. */
   is_rejected?: boolean;
@@ -3174,7 +3174,7 @@ export interface NotYetExperience {
      */
   finds_count: number;
   person_known_worldwide?: PersonKnownWorldwide;
-  /** Only on a marker of a famous person's life: whose, in the marker's order. */
+  /** Only on a place of a famous person's life, whichever of its kinds the row is under: whose, in the marker's order. */
   marked_lives?: MarkedLife[];
   /** Only for a curator whose scope reaches the region. */
   is_rejected?: boolean;
