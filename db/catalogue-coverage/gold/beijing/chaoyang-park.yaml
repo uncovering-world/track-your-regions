@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chaoyang-park
+ids: {wikidata: Q1062603}
+statements:
+  name: Chaoyang Park
+  alias: [朝阳公园, Chaoyang Gongyuan, 水碓子公园]
+  shape: area
+  location: {lat: 39.94556, lon: 116.47944}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1984", until: "1999-09", source: "https://zh.wikipedia.org/wiki/朝阳公园_(北京)", note: "the southern part"}
+    - {from: "2000", until: "2004-09-15", source: "https://zh.wikipedia.org/wiki/朝阳公园_(北京)", note: "the northern part, for which more than 3,900 households moved away"}
+    - {from: "2005-12-28", until: "2008", source: "https://zh.wikipedia.org/wiki/朝阳公园_(北京)", note: "the ground of the Olympic beach volleyball"}
+    - {from: "2022-04", until: "2025", source: "https://zh.wikipedia.org/wiki/朝阳公园_(北京)", note: "its main court closed in and made a house of shops, games and electronic sports; the hall for electronic sports opened in March 2025"}
+  use:
+    - {value: public park, from: "1984", source: "https://zh.wikipedia.org/wiki/朝阳公园_(北京)", note: "a park without walls at first, Shuiduizi Park until 1992"}
+  access: {value: open, source: "https://english.beijing.gov.cn/latest/news/202602/t20260216_4521442.html", note: "free since 11 February 2021 (https://zh.wikipedia.org/wiki/朝阳公园_(北京)), 6:00-22:00 as of February 2026; boats, rides and the park Pop Land, 10:00-20:00, have their own tickets"}
+  visible: something
+  address: "1 Chaoyang Park South Road, Chaoyang District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chaoyang_Park"
+  stood: {from: "1984", source: "https://zh.wikipedia.org/wiki/朝阳公园_(北京)"}
+  picture: "South gate of Chaoyang Park 20240818154413.jpg"
+  outline: {osm: way/233205070}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Chaoyang_Park"
+  - "https://zh.wikipedia.org/wiki/朝阳公园_(北京)"
+  - "https://de.wikipedia.org/wiki/Chaoyang-Park"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://www.travelchinaguide.com/attraction/beijing/chaoyang-park.htm"
+  - "https://english.beijing.gov.cn/latest/news/202602/t20260216_4521442.html"
+  - "https://english.beijing.gov.cn/travellinginbeijing/events/202608/t20260805_4809806.html"
+unmodelled: []
+notes: |
+  The largest park inside the Fourth Ring Road, 2.8 km from north to south: 288.7 ha as planned, of which flats, hotels and the shops of Solana have taken a part, with 68.2 ha of water: lawns for tents and picnics, boats, bicycles, a running path of 6 km, a fairground and open-air concerts.
+  Families come above all for Pop Land, the park of the toy firm Pop Mart with Labubu and its friends, which was enlarged and has been wholly open since 30 July 2026.
+  The beach volleyball of the Olympic Games of 2008 was played here. Its main court is now a house of shops and electronic sports; the sand of the training courts has been a beach for bathers since August 2009. The Beijing Pop Festival was held here from 2005 to 2007.
+  Sony's science museum ExploraScience, which older guides send children to, left the park on 15 June 2025 for a house near Longfusi. A great wheel of 208 m was planned and never finished.

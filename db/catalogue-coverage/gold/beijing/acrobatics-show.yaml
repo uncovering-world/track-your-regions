@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: acrobatics-show
+ids: {wikidata: Q5100959}
+statements:
+  name: Chinese acrobatics show
+  alias: [Chinese acrobatics, Chinese variety art, Zaji, 杂技, 杂技艺术]
+  shape: none
+  is_class: true
+  placed_in: {value: China, source: "https://en.wikipedia.org/wiki/Chinese_variety_art", note: "an art of the whole country"}
+  held_at:
+    - {value: chaoyang-theatre, source: "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html", note: "every day at 16:00 and 17:30, December 2026"}
+    - {value: red-theatre, source: "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html", note: "two or three times a day, December 2026"}
+  access: {value: open, source: "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html", note: "by ticket, every afternoon as of December 2026. By a guide's pages without a date seats cost 280-880 yuan at the Chaoyang Theatre (https://www.travelchinaguide.com/acrobatic-shows-in-beijing.htm) and 180-880 at the Red Theatre (https://www.travelchinaguide.com/cityguides/beijing/red-theater.htm)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chinese_variety_art"
+  picture: "Plate Spinning at Acrobatics show in Beijing (5399920080).jpg"
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chinese_variety_art"
+  - "https://zh.wikipedia.org/wiki/雜技"
+  - "https://zh.wikipedia.org/wiki/中国杂技团"
+  - "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html"
+  - "https://www.beijing.gov.cn/fwcj/calendar/whyc/69afe5636af271571526d359.html"
+  - "https://www.travelchinaguide.com/acrobatic-shows-in-beijing.htm"
+  - "https://www.travelchinaguide.com/cityguides/beijing/red-theater.htm"
+  - "https://www.cncircus.com/newsd/2110319615777136640.html"
+  - "https://news.bjd.com.cn/2026/10/03/11982720.shtml"
+unmodelled:
+  - fact: "In December 2026 acrobatics are also played daily at the Qinlegong Theatre, and on one evening at the Huguang Guild Hall; in October the China National Acrobatic Troupe played in Shougang Park"
+    class: one-of-many-places
+    missing: "the open set of stages an art is played on, which changes with the season; held_at would have to state it whole"
+  - fact: "Acrobatics are an art of the whole of China that a traveller in Beijing expects to see there"
+    class: belongs-elsewhere
+    missing: "an art of a whole country that a city's travellers expect: placed in China it is not listed in Beijing, and placing it in Beijing too would claim it as Beijing's"
+notes: |
+  An hour or so of balancing, juggling, plate spinning, contortion and leaps through hoops, told as a story with music and light since the 1990s. It needs no Chinese, so it is what groups are taken to in the late afternoon.
+  Such shows are known in China from the Qin and Han, when they went by the name of the Hundred Games. They came to the court of the Tang, went back to the street, and returned to the stage towards the end of the Ming.
+  The China National Acrobatic Troupe was founded in 1950 and has its present name since 1953. In 2026 its show Jinghe Wujie ran in a hall of the old steelworks in Shougang Park, and went on there after the National Day holiday in October. A house of its own is due in 2027.

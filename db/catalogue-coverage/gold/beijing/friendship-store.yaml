@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: friendship-store
+ids: {wikidata: Q136413210}
+statements:
+  name: Beijing Friendship Store
+  alias: [Friendship Store, 北京友谊商店, Beijing Youyi Shangdian, 友谊花园]
+  shape: point
+  location: {lat: 39.90763, lon: 116.43714}
+  placed_in: China > Beijing
+  construction:
+    - {until: "1973", source: "https://zh.wikipedia.org/wiki/北京友谊商店", note: "15,482 square metres, one of three buildings for foreigners put up at Jianguomenwai then"}
+  maker:
+    - {value: Wu Guanzhang, role: architect, source: "https://zh.wikipedia.org/wiki/北京友谊商店"}
+  use:
+    - {value: shop for foreigners, from: "1973-04-01", until: "1992-09-15", source: "https://zh.wikipedia.org/wiki/北京友谊商店", note: "Chinese buyers were let in fully on the last day"}
+    - {value: department store, from: "1992-09-15", until: "2022", source: "https://zh.wikipedia.org/wiki/北京友谊商店"}
+    - {value: shopping centre, from: "2025-05", source: "https://news.bjd.com.cn/2025/08/19/11276554.shtml", note: "cafés, shops of chosen labels, a youth hostel, bars and shows; opened in full on 23 September 2025"}
+  closure:
+    - {from: "2022-09~", until: "2025-05", source: "https://zh.wikipedia.org/wiki/北京友谊商店", note: "emptied of its shops, used for exhibitions, then rebuilt from 2024"}
+  access: {value: open, source: "https://news.bjd.com.cn/2026/01/05/11505772.shtml", note: "as of January 2026; free, by day and into the night. Wikivoyage has 10:00-21:00 daily (https://en.wikivoyage.org/wiki/Beijing/Chaoyang), from before the rebuilding"}
+  visible: something
+  address: "17 Jianguomenwai Avenue, Chaoyang District, Beijing"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/北京友谊商店"
+  founded: {from: "1964-12-01", source: "https://zh.wikipedia.org/wiki/北京友谊商店", note: "in Donghuamen Street, near the Forbidden City"}
+  stood: {from: "1973", source: "https://zh.wikipedia.org/wiki/北京友谊商店"}
+  picture: "Beijing Friendship Store 20251001145745.jpg"
+kinds:
+  shops: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/北京友谊商店"
+  - "https://en.wikipedia.org/wiki/Friendship_store"
+  - "https://zh.wikipedia.org/wiki/友谊商店"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://news.bjd.com.cn/2025/08/19/11276554.shtml"
+  - "https://news.bjd.com.cn/2025/12/29/11491397.shtml"
+  - "https://news.bjd.com.cn/2026/01/05/11505772.shtml"
+unmodelled: []
+notes: |
+  For three decades the one shop in Beijing with silk, Maotai, whisky, chocolate and foreign newspapers, for foreigners only, who paid in exchange certificates. Chinese people looked in through the windows, until from June 1984 some were let in on certain evenings with a coupon. Its rude service was well known: in 1986 the People's Daily printed Anna Chennault's letter that it was the least friendly shop of all.
+  On 29 April 1966 a student wounded two foreign guests with a knife in the old shop in Donghuamen Street. When the certificates went out of use the shop lost its point. More than 400 of the staff sat down before the door on 1 July 2003 against its closing, and it opened again nine days later. Plans to put towers in its place, in 2006 and 2016, came to nothing.
+  Travel guides still describe the old store. What stands today is a garden with cafés, small shops and a stage around the old building, where the porter's lodge, the canteen, the patterned tiles and the safes were kept. It belongs to the Wangfujing Group.

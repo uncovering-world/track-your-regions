@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: happy-valley-beijing
+ids: {wikidata: Q3127206}
+statements:
+  name: Happy Valley Beijing
+  alias: [Beijing Happy Valley, 北京欢乐谷, Beijing Huanlegu, Happy Valley]
+  shape: area
+  location: {lat: 39.86642, lon: 116.48863}
+  placed_in: China > Beijing
+  construction:
+    - {until: "2006-07", source: "https://en.wikipedia.org/wiki/Happy_Valley_Beijing", note: "the first six lands"}
+    - {until: "2010-06-27", source: "https://en.wikipedia.org/wiki/Happy_Valley_Beijing", note: "Happy Time"}
+    - {until: "2014-05-31", source: "https://en.wikipedia.org/wiki/Happy_Valley_Beijing", note: "an indoor land of the sea"}
+    - {until: "2018-05-01", source: "https://en.wikipedia.org/wiki/Happy_Valley_Beijing", note: "the Dessert Kingdom"}
+    - {until: "2019-06-28", source: "https://en.wikipedia.org/wiki/Happy_Valley_Beijing", note: "Shangri-La made anew"}
+    - {until: "2026-06-27", source: "https://news.bjd.com.cn/2026/06/27/11831587.shtml", note: "a Ferris wheel 99 m high, called Dayanjing"}
+  maker:
+    - {value: Creative Kingdom China, role: designer, source: "https://en.wikipedia.org/wiki/Happy_Valley_Beijing", note: "the plan of the park"}
+    - {value: Leisure Quest International, role: designer, source: "https://en.wikipedia.org/wiki/Happy_Valley_Beijing", note: "the plan of the park"}
+  use:
+    - {value: amusement park, from: "2006-07", source: "https://en.wikipedia.org/wiki/Happy_Valley_Beijing"}
+  access: {value: open, source: "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260323_4563861.html", note: "as of March 2026: 9:00-22:00; adults 299 yuan, children from 1.2 to 1.5 m, those over 60 and other reduced tickets 195, on peak days 260; under 1.2 m or 5 years free. Adults paid 339 yuan on peak days of 2025, by the park's own list (https://bj.happyvalley.cn/buy/huan.shtml)"}
+  visible: something
+  address: "Xiaowuji North Road, East Fourth Ring Road South, Chaoyang District, Beijing"
+  website: "https://bj.happyvalley.cn/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Happy_Valley_Beijing"
+  founded: {from: "2006-07", source: "https://en.wikipedia.org/wiki/Happy_Valley_Beijing", note: "opened on the 29th by the Chinese article and the text of the English one, on the 9th by the German one and the English box"}
+  stood: {from: "2006", source: "https://en.wikipedia.org/wiki/Happy_Valley_Beijing"}
+  picture: "Happy Valley Beijing - 29372010596.jpg"
+  outline: {osm: way/29171402}
+kinds:
+  theme-parks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Happy_Valley_Beijing"
+  - "https://zh.wikipedia.org/wiki/北京欢乐谷"
+  - "https://de.wikipedia.org/wiki/Happy_Valley_(Peking)"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260323_4563861.html"
+  - "https://bj.happyvalley.cn/buy/huan.shtml"
+  - "https://bj.happyvalley.cn/about/Aindex.shtml"
+  - "https://news.bjd.com.cn/2026/06/27/11831587.shtml"
+unmodelled: []
+notes: |
+  A big fairground of roller coasters and water rides in the south-east of the city, 56 ha, with a metro station of its own on line 7. Its seven lands are called after Atlantis, the Aegean, the lost Maya, a forest of fjords, Shangri-La, sweets and happy time. It is the second park of a chain that has others in several Chinese cities.
+  The day ticket bought from the park includes the show Golden Mask Dynasty, a spectacle of dance played since August 2007.
+  A Ferris wheel 99 m high, the highest in Beijing, opened on 27 June 2026.
+  Come in the morning: many rides stop about 17:00, by Wikivoyage, though the park stays open until late.

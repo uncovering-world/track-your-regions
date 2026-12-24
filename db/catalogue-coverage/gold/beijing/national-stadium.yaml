@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-stadium
+ids: {wikidata: Q133525}
+statements:
+  name: Beijing National Stadium
+  alias: [Bird's Nest, National Stadium, 国家体育场, Guojia Tiyuchang, 鸟巢, Niaochao]
+  shape: area
+  location: {lat: 39.99154, lon: 116.39048}
+  placed_in: China > Beijing
+  part_of: {value: olympic-green, role: component, source: "https://en.wikipedia.org/wiki/Olympic_Green", note: "one of the main sports halls of the park"}
+  construction: {from: "2003-12-24", until: "2008-06-28", source: "https://en.wikipedia.org/wiki/Beijing_National_Stadium", note: "the works proper from March 2004; they stood still from 30 July to 28 December 2004, while the roof that was to open was struck out"}
+  maker:
+    - {value: Herzog & de Meuron, role: architect, source: "https://en.wikipedia.org/wiki/Beijing_National_Stadium", note: "won the competition in April 2003; Stefan Marbach was the project architect"}
+    - {value: China Architecture Design and Research Group, role: architect, source: "https://en.wikipedia.org/wiki/Beijing_National_Stadium", note: "led by Li Xinggang"}
+    - {value: Arup, role: designer, source: "https://en.wikipedia.org/wiki/Beijing_National_Stadium", note: "the engineer"}
+    - {value: Ai Weiwei, role: designer, source: "https://en.wikipedia.org/wiki/Beijing_National_Stadium", note: "the artistic consultant, in the words of the article"}
+  use:
+    - {value: stadium, from: "2008-06-28", source: "https://en.wikipedia.org/wiki/Beijing_National_Stadium"}
+  access: {value: open, source: "https://www.n-s.cn/newsInfo_bb680a1d670e43ac9955207f9d40577c.html", note: "since 7 December 2026, for the low season: 10:00-18:00, last entry 17:00. The plain ticket is 50 yuan (https://en.wikivoyage.org/wiki/Beijing/Chaoyang); the walk over the roof is sold beside it. The hours change on days of matches and concerts"}
+  visible: something
+  address: "1 National Stadium South Road, Chaoyang District, Beijing"
+  website: "https://www.n-s.cn/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beijing_National_Stadium"
+  stood: {from: "2008", source: "https://en.wikipedia.org/wiki/Beijing_National_Stadium"}
+  picture: "Beijing National Stadium from the Central Axis (20220905140702).jpg"
+  outline: {osm: way/152301551}
+kinds:
+  sports-venues: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beijing_National_Stadium"
+  - "https://zh.wikipedia.org/wiki/国家体育场_(北京市)"
+  - "https://de.wikipedia.org/wiki/Nationalstadion_Peking"
+  - "https://en.wikipedia.org/wiki/Olympic_Green"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://www.travelchinaguide.com/attraction/beijing/national-stadium.htm"
+  - "https://www.n-s.cn/newsInfo_bb680a1d670e43ac9955207f9d40577c.html"
+  - "https://www.n-s.cn/article_ea12c2f5ab3540f0a26fa903a2119a4a.html"
+  - "https://news.bjd.com.cn/2025/12/28/11490204.shtml"
+unmodelled: []
+notes: |
+  The stadium of the Games of 2008, a bowl of red concrete inside a tangle of steel, 332 m long, 296 m wide and 69 m high, that everyone calls the Bird's Nest. The two stand apart and do not touch. The steel began as a way to hide the beams of a roof that was to slide; the roof was given up to save money and weight, and the beams stayed. Ai Weiwei later turned his back on the work and on the Games.
+  It has seen the ceremonies of the Summer Games of 2008 and of the Winter Games of 2022, the world championships in athletics of 2015, football, opera and concerts. The championships come back in 2027. It had 91,000 seats at the Games and has 80,000 now.
+  A visitor walks through the stands and some of the state rooms. The best part is the path on the roof, some 1,000 m long, with a view along the axis of the city at sunset.
+  In winter the ground before it becomes a field of snow with slides; the last season ran from 27 December 2025 to late February 2026, for 120 yuan, or 160 at weekends and on holidays.
+  It is lit in the evening, and the outside is seen free from the park.

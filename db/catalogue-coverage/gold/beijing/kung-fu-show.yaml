@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kung-fu-show
+statements:
+  name: The Legend of Kung Fu
+  alias: [The Legend of Kung Fu show, 功夫传奇, Gongfu Chuanqi, Red Theatre Kungfu Show]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://news.bjd.com.cn/2023/03/20/10370594.shtml"}
+  held_at: {value: red-theatre, source: "https://news.bjd.com.cn/2023/03/20/10370594.shtml", note: "every evening from 2004 to 2019"}
+  occurrence:
+    - {from: "2004-07-15", until: "2019", source: "https://news.bjd.com.cn/2023/03/20/10370594.shtml", note: "the day is a tour agency's (https://www.tour-beijing.com/tickets/beijing/kung_fu_show.php)"}
+  closure:
+    - {from: "2019", source: "https://news.bjd.com.cn/2023/03/20/10370594.shtml", note: "over 9,000 shows in sixteen years without a break until then; the entertainment site BroadwayWorld had the show playing in March 2021 (https://www.broadwayworld.com/china/article/THE-LEGEND-OF-KUNG-FU-Plays-in-Beijing-20210311), and no later page with a date tells of a return"}
+  access: {value: none, source: "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html", note: "the city's lists of all shows of 9-15 March 2026 (https://www.beijing.gov.cn/fwcj/calendar/whyc/69afe5636af271571526d359.html) and of 21-27 December 2026 have acrobatics in the Red Theatre and no kung fu show anywhere"}
+  picture: {rule: "a scene of the show on the stage of the Red Theatre", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://news.bjd.com.cn/2023/03/20/10370594.shtml"
+  - "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html"
+  - "https://www.beijing.gov.cn/fwcj/calendar/whyc/69afe5636af271571526d359.html"
+  - "https://www.broadwayworld.com/china/article/THE-LEGEND-OF-KUNG-FU-Plays-in-Beijing-20210311"
+  - "https://www.tour-beijing.com/tickets/beijing/kung_fu_show.php"
+  - "https://www.travelchinaguide.com/cityguides/beijing/red-theater.htm"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chongwen"
+unmodelled: []
+notes: |
+  A show for foreign visitors: a boy comes to a monastery, is tempted, and grows up to be a master, told with fights, breaking of iron and stone, acrobatics and dance. For sixteen years it was one of the evenings every group in Beijing was taken to.
+  Guides and agencies still name it, but the Red Theatre plays the acrobatic show Heroes of Shu now, in the late afternoon. Kung fu in a show today means a number or two between acrobats.

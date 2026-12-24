@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: strawberry-music-festival
+statements:
+  name: Strawberry Music Festival
+  alias: [Strawberry Festival, Super Strawberry Music Festival, 草莓音乐节, 北京超级草莓音乐节, Caomei Yinyuejie]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://english.beijing.gov.cn/whatson/events/performance/202604/t20260417_4589271.html", note: "the edition of Beijing; other cities have theirs"}
+  season: {value: "held:05/05~", source: "https://news.bjd.com.cn/2025/05/06/11154130.shtml", note: "in the Labour Day holiday at the beginning of May"}
+  occurrence:
+    - {from: "2026-05-02", until: "2026-05-04", source: "https://english.beijing.gov.cn/whatson/events/performance/202604/t20260417_4589271.html", note: "in the Expo Park of Yanqing, 13:30-21:30, on the last day 13:00-21:00"}
+  access: {value: open, source: "https://english.beijing.gov.cn/whatson/events/performance/202604/t20260417_4589271.html", note: "with a ticket. The city's guide to 2026 names no price; in 2025 a day cost 469 yuan before the festival and 569 in full, 369 for students (https://english.beijing.gov.cn/latest/news/202503/t20250324_4042450.html)"}
+  picture: "2026年北京超级草莓音乐节现场.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/摩登天空"
+  - "https://en.wikipedia.org/wiki/Modern_Sky_Festival"
+  - "https://en.wikivoyage.org/wiki/Beijing/Tongzhou"
+  - "https://english.beijing.gov.cn/whatson/events/performance/202604/t20260417_4589271.html"
+  - "https://news.bjd.com.cn/2025/05/06/11154130.shtml"
+  - "https://news.bjd.com.cn/2025/05/07/11155686.shtml"
+  - "https://www.bjnews.com.cn/detail/1746278321129559.html"
+  - "https://english.beijing.gov.cn/latest/news/202503/t20250324_4042450.html"
+  - "https://www.chinanews.com.cn/cul/2023/07-22/10047862.shtml"
+  - "https://www.jiemian.com/article/1294829.html"
+  - "https://www.beijing.gov.cn/fwcj/calendar/yyhd/67bfe06cac70d5104ccc58de.html"
+unmodelled:
+  - fact: "The Strawberry Music Festival was first held in 2009"
+    class: first-date
+    missing: "the date a repeated event was first held; occurrence holds the days of one edition"
+notes: |
+  One of the best-known music festivals of China, for rock, folk, hip-hop and pop in the open air, made by the record company Modern Sky for a young crowd. In 2025 it ran from 2 to 4 May with four stages and 72 sets, some of them by bands from abroad, and 70,000 visits.
+  It is far out: since 2021 the Beijing edition has been held on the ground of the world garden exhibition at Yanqing, in the hills north-west of the city. One takes the fast train to Yanqing station and a taxi for five minutes. Its second edition, in 2010, was in Tongzhou, and Wikivoyage still has it in the Canal Park there. In 2017 Beijing had none.
+  It is not the Modern Sky Festival, which the same firm began in 2007.

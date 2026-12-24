@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: songzhuang
+ids: {wikidata: Q10947511}
+statements:
+  name: Songzhuang
+  alias: [Songzhuang Art Town, Songzhuang Artists' Village, 宋庄, 宋庄镇, 宋庄画家村, 宋庄艺术小镇, Songzhuang Town]
+  shape: area
+  location: {lat: 39.93956, lon: 116.72145}
+  placed_in: China > Beijing
+  use:
+    - {value: town, source: "https://en.wikipedia.org/wiki/Songzhuang,_Beijing", note: "farming villages, settled under the Yuan by a family named Song; a town by rank since 1990"}
+    - {value: artists' colony, from: "1993", source: "https://www.chinanews.com.cn/cul/news/2008/12-25/1501835.shtml", note: "Wikivoyage has artists here in the 1980s already"}
+  access: {value: open, source: judgement, note: "streets, open at any time; the museums and galleries keep their own hours, and a studio is seen by appointment"}
+  visible: something
+  address: "around Xiaopu village, Songzhuang Town, Tongzhou District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Songzhuang,_Beijing"
+  founded: {from: "1993", source: "https://www.chinanews.com.cn/cul/news/2008/12-25/1501835.shtml", note: "as a colony of artists; the village is of the Yuan (https://en.wikipedia.org/wiki/Songzhuang,_Beijing)"}
+  picture: "Entrance to Songzhuang Art District (20240313115413).jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Songzhuang,_Beijing"
+  - "https://zh.wikipedia.org/wiki/宋庄镇_(北京市)"
+  - "https://en.wikipedia.org/wiki/Old_Summer_Palace"
+  - "https://en.wikivoyage.org/wiki/Beijing/Tongzhou"
+  - "https://www.chinanews.com.cn/cul/news/2008/12-25/1501835.shtml"
+  - "https://www.chinanews.com.cn/cul/2011/12-28/3564127.shtml"
+  - "https://www.thepaper.cn/newsDetail_forward_10386892"
+  - "https://news.bjd.com.cn/2024/03/12/10718712.shtml"
+  - "https://news.bjd.com.cn/2026/01/08/11511455.shtml"
+  - "https://news.bjd.com.cn/2026/01/22/11539944.shtml"
+  - "https://news.bjd.com.cn/2026/06/09/11795809.shtml"
+  - "https://news.bjd.com.cn/2026/10/01/11980945.shtml"
+unmodelled:
+  - fact: "Fang Lijun, painter, had a studio in Songzhuang by early 1995 and a second one there in 2000"
+    class: person-tie
+    missing: "that a person worked in a place, with the years"
+notes: |
+  A country town in the far east of the city that has become the largest colony of artists in China. In 2026 the town counts 69 art museums, more than 5,000 studios and over 10,000 artists. Most of it lies in and about the village of Xiaopu.
+  It began in 1993, when painters from the colony by the ruins of the Old Summer Palace bought empty farmhouses here. More came when that colony was cleared in the autumn of 1995. There were about 500 in 1995 and over 3,000 in 2008.
+  Its places lie up to three kilometres apart. The easiest part for a visitor is Long Street, a rebuilt street of shops, cafés and works of art with 26 brands that opened in the autumn of 2026.
+  Wikidata's item is that of the whole town, 47 villages, not of the colony; its point lies some 250 m from a gate of the art district.

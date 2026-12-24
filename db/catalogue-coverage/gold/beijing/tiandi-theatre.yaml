@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tiandi-theatre
+statements:
+  name: Tiandi Theatre
+  alias: [Universal Theatre, Universal Theater, 天地剧场, Tiandi Juchang]
+  shape: point
+  location: {value: {lat: 39.93470, lon: 116.42872}, source: "https://en.wikivoyage.org/wiki/Beijing/Dongzhimen_and_Ditan"}
+  placed_in: {value: China > Beijing, source: "https://en.wikivoyage.org/wiki/Beijing/Dongzhimen_and_Ditan"}
+  use:
+    - {value: theatre, source: "https://en.wikivoyage.org/wiki/Beijing/Dongzhimen_and_Ditan", note: "for the China National Acrobatic Troupe; no page read says since when, nor whether it still plays"}
+  visible: something
+  address: "10 Dongzhimen South Street, Dongcheng District, Beijing"
+  stood: true
+  picture: {rule: "a view of the house on Dongzhimen South Street or of its stage", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Beijing/Dongzhimen_and_Ditan"
+  - "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html"
+  - "https://www.beijing.gov.cn/fwcj/calendar/whyc/69afe5636af271571526d359.html"
+  - "https://www.cncircus.com/newsd/2110319615777136640.html"
+  - "https://www.travelchinaguide.com/acrobatic-shows-in-beijing.htm"
+unmodelled: []
+notes: |
+  A theatre on the eastern Second Ring Road, next to the Poly Theatre, where the China National Acrobatic Troupe played for visitors in the evening.
+  Do not count on it. Wikivoyage still has a show here at 19:15 for 180-480 yuan, but it dates that to no year and marks the address where the tickets were sold as dead. The city's lists of all shows of 9-15 March and of 21-27 December 2026 have nothing here, though they have acrobatics at other theatres every day; the troupe itself played in Shougang Park in the autumn of 2026, and a guide's list of the places for acrobatics leaves it out.
+  No page read says that it has shut, and none with a date shows it open.

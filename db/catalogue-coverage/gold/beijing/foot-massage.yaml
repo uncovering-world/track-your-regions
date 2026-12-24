@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: foot-massage
+statements:
+  name: Foot massage
+  alias: [Chinese foot massage, Foot reflexology, 足疗, Zuliao, 足底按摩]
+  shape: none
+  is_class: true
+  placed_in: {value: China, source: "https://www.travelchinaguide.com/intro/medicine/massage.htm", note: "a treatment given all over the country"}
+  picture: {value: "Fussmassage in Shanghai (2016).jpg", note: "taken in Shanghai; none from Beijing was found on Commons in December 2026"}
+kinds:
+  wellness: {}
+sources:
+  - "https://uk.trip.com/guide/china/massages-in-beijing.html"
+  - "https://www.globaltimes.cn/content/937672.shtml"
+  - "https://www.travelchinaguide.com/intro/medicine/massage.htm"
+  - "https://www.travelchinaguide.com/cityguides/beijing/shopping/xiushui-street/"
+  - "https://english.beijing.gov.cn/consuminginbeijing/wheretobuy/airports/202103/t20210323_2317628.html"
+  - "https://en.wikipedia.org/wiki/Massage"
+unmodelled:
+  - fact: "Foot massage is given in parlours, hotels, markets and airport lounges all over Beijing"
+    class: one-of-many-places
+    missing: "the open set of places that offer a treatment; held_at would have to state it whole"
+  - fact: "Foot massage is a treatment of the whole of China that a traveller in Beijing expects to try there"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in China it is not listed in Beijing, and placing it in Beijing too would claim it as Beijing's"
+notes: |
+  Someone kneads your feet after a day of walking. It lasts 45 to 60 minutes and costs 100 to 300 yuan in Beijing, by a guide of December 2026; hotels ask more. Chinese medicine calls the feet the second heart and holds that points on them answer to the parts of the body; the article on massage finds the proof of such effects thin, but better for easing pain and strain.
+  Parlours stand on almost every street corner, and there are some in the house of the Silk Street and in the lounges of the airport. Many masseurs are blind: the trade has been open to them in Beijing since the early 1990s, and some learn it at a university or at the Beijing Massage Hospital.
+  An article of 2015 warns against houses with pink lights outside and women waving from the window: they sell something else.

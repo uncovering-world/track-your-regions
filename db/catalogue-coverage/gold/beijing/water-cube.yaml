@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: water-cube
+ids: {wikidata: Q244877}
+statements:
+  name: National Aquatics Center
+  alias: [Water Cube, Beijing National Aquatics Center, National Aquatics Centre, Ice Cube, 国家游泳中心, 水立方, Shuilifang, 冰立方]
+  shape: area
+  location: {lat: 39.99167, lon: 116.38417}
+  placed_in: China > Beijing
+  part_of: {value: olympic-green, role: component, source: "https://en.wikipedia.org/wiki/Olympic_Green", note: "one of the main sports halls of the park"}
+  construction:
+    - {from: "2003-12-24", until: "2008-01-29", source: "https://zh.wikipedia.org/wiki/国家游泳中心", note: "the article on the park has it done on the 28th"}
+    - {from: "2009-10-19", until: "2010-07-28", source: "https://en.wikipedia.org/wiki/Water_Cube", note: "half the inside made over into a water park, by the Canadian firm Forrec"}
+    - {until: "2019-12", source: "https://en.wikipedia.org/wiki/Water_Cube", note: "fitted out so that the pool can be turned into sheets of ice"}
+  maker:
+    - {value: PTW Architects, role: architect, source: "https://en.wikipedia.org/wiki/Water_Cube", note: "an Australian firm"}
+    - {value: China State Construction Engineering Corporation, role: architect, source: "https://en.wikipedia.org/wiki/Water_Cube", note: "a designer and the builder"}
+    - {value: China Construction Design International, role: architect, source: "https://en.wikipedia.org/wiki/Water_Cube"}
+    - {value: Arup, role: designer, source: "https://en.wikipedia.org/wiki/Water_Cube", note: "the engineer"}
+  use:
+    - {value: swimming pool, from: "2008", source: "https://en.wikipedia.org/wiki/Water_Cube"}
+    - {value: water park, from: "2010-08-08", source: "https://en.wikipedia.org/wiki/Water_Cube", note: "a part of the house"}
+    - {value: ice rink, from: "2019-12", source: "https://en.wikipedia.org/wiki/Water_Cube", note: "for curling, when the pool is covered; the Winter Games of 2022 used it so"}
+  closure:
+    - {from: "2009-10-19", until: "2010-07-28", source: "https://en.wikipedia.org/wiki/Water_Cube", note: "while the water park was built"}
+  access: {value: open, source: "https://www.water-cube.com/newsInfo_eb045c8840c74b6689a9a4033eef7e4c.html", note: "hours of the low season, by a notice of September 2026: 10:30-21:00, tickets until 19:50, last entry 20:00. 30 yuan (https://news.bjd.com.cn/2023/04/25/10411595.shtml, a page of 2023)"}
+  visible: something
+  address: "11 Tianchen East Road, Chaoyang District, Beijing"
+  website: "https://www.water-cube.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Water_Cube"
+  stood: {from: "2008", source: "https://en.wikipedia.org/wiki/Water_Cube"}
+  picture: "Watercube night.jpg"
+  outline: {osm: way/29201257}
+kinds:
+  sports-venues: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Water_Cube"
+  - "https://zh.wikipedia.org/wiki/国家游泳中心"
+  - "https://zh.wikipedia.org/wiki/奥林匹克公园_(北京)"
+  - "https://en.wikipedia.org/wiki/Olympic_Green"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://www.water-cube.com/newsInfo_eb045c8840c74b6689a9a4033eef7e4c.html"
+  - "https://www.water-cube.com/newsInfo_ec541e142b7b449aba2fe9b23dccbcdf.html"
+  - "https://www.water-cube.com/newsInfo_9f9ab2ead65f426abad7ffb14d13970f.html"
+  - "https://www.water-cube.com/article_e563703383f0469a9734c4b9177d9ce5.html"
+  - "https://news.bjd.com.cn/2023/04/25/10411595.shtml"
+unmodelled: []
+notes: |
+  The swimming hall of the Games of 2008, a blue box 178 m long on each side and 31 m high, wrapped in cushions of thin plastic film that look like the foam of soap. The square stands for the earth, beside the round stadium for heaven. Swimmers broke 25 world records here in 2008.
+  In December 2026 the world championships in the short pool were held here, and 32 more world records fell.
+  At night the walls shine and change colour. Inside, a show of light over the water plays nine times a day, from 11:00 to 20:00. Half the house is a water park with slides. From 29 November 2026 to 28 February 2027 there is a rink in the open on the south square, 10:00-20:00.
+  Money for the house was given by Chinese people of Hong Kong, Macau, Taiwan and abroad, the only hall of the Games paid for so.

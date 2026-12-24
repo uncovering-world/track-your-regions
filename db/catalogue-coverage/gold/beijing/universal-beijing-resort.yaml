@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: universal-beijing-resort
+ids: {wikidata: Q65064627}
+statements:
+  name: Universal Beijing Resort
+  alias: [Universal Beijing, 北京环球度假区, Beijing Huanqiu Dujiaqu]
+  shape: area
+  location: {lat: 39.854, lon: 116.6752}
+  placed_in: China > Beijing
+  construction:
+    - {from: "2016-10-28", until: "2021-04", source: "https://en.wikipedia.org/wiki/Universal_Beijing", note: "the first phase: the park, the street CityWalk and two hotels. The Chinese article has the works begin in full on 27 July 2018"}
+  use:
+    - {value: theme park, from: "2021-09-20", source: "https://en.wikipedia.org/wiki/Universal_Beijing", note: "for invited guests since 1 September"}
+  access: {value: open, source: "https://english.beijing.gov.cn/latest/news/202602/t20260216_4521442.html", note: "the park 10:00-19:00 in February 2026; a guide has 9:00-21:00 without a season. One day costs 418, 528, 638 or 748 yuan by the date (https://www.travelchinaguide.com/attraction/beijing/universal-studios.htm); the street CityWalk is free"}
+  visible: something
+  address: "Universal Boulevard, Wenjing Subdistrict, Tongzhou District, Beijing"
+  website: {value: "https://www.universalbeijingresort.com", source: "https://en.wikipedia.org/wiki/Universal_Beijing", note: "not opened: it did not answer"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Universal_Beijing"
+  founded: {from: "2021-09-20", source: "https://en.wikipedia.org/wiki/Universal_Beijing"}
+  stood: {from: "2021", source: "https://en.wikipedia.org/wiki/Universal_Beijing"}
+  picture: "Universal Studios Beijing globe square (20210907121340).jpg"
+  outline: {osm: way/740165118}
+kinds:
+  theme-parks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Universal_Beijing"
+  - "https://en.wikipedia.org/wiki/Universal_Studios_Beijing"
+  - "https://zh.wikipedia.org/wiki/北京环球度假区"
+  - "https://zh.wikipedia.org/wiki/北京环球影城"
+  - "https://de.wikipedia.org/wiki/Universal_Studios_Beijing"
+  - "https://en.wikivoyage.org/wiki/Beijing/Tongzhou"
+  - "https://www.travelchinaguide.com/attraction/beijing/universal-studios.htm"
+  - "https://english.beijing.gov.cn/latest/news/202602/t20260216_4521442.html"
+  - "https://english.beijing.gov.cn/consuminginbeijing/onlyinbeijing/universalbeijingresort/"
+  - "https://news.bjd.com.cn/2025/12/29/11491397.shtml"
+unmodelled: []
+notes: |
+  The Universal park of China, at the last station of metro line 7 in the eastern suburb: seven lands round a lagoon, among them Harry Potter's Hogsmeade, Jurassic World, Transformers, the Minions, WaterWorld, Hollywood and, only here, a land of Kung Fu Panda under a roof. In 2024 it had 9.7 million guests.
+  This file means the resort, as the survey and the guides do: the park Universal Studios Beijing, which has an item of its own, Q18233530, with the shopping street before its gates, open since 2 September 2021, and two hotels: 169 ha in all, of which the park takes about 54.
+  Beijing first spoke with Universal in 2001. The state allowed the park only on 25 September 2014. A firm of the city owns 70 parts in 100, the American NBCUniversal 30.
+  The winter season runs from 20 November 2026 to 3 January 2027. A sea park of another firm, Haichang, is being built next door and is due in 2027.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: da-dong
+ids: {wikidata: Q23461464}
+statements:
+  name: Da Dong Roast Duck
+  alias: [Dadong, Da Dong, Da Dong Roast Duck Restaurant, 大董, 北京大董烤鸭店, Beijing Dadong Kaoyadian]
+  shape: point
+  location: {value: {lat: 39.93093, lon: 116.42472}, source: "https://en.wikivoyage.org/wiki/Beijing/Dongzhimen_and_Ditan", note: "the house at Nanxincang"}
+  placed_in: {value: China > Beijing, source: "https://en.wikipedia.org/wiki/Da_Dong_Roast_Duck_Restaurant"}
+  use:
+    - {value: restaurant, source: "https://en.wikipedia.org/wiki/Da_Dong_Roast_Duck_Restaurant", note: "no page read says since when it has been in this house"}
+  access: {value: open, source: "https://www.chinahighlights.com/beijing/best-roast-duck.htm", note: "about 450 yuan a head in 2026, for any of its houses. Wikivoyage has the houses of Dongcheng open 11:00-22:00 daily, in September 2021 (https://en.wikivoyage.org/wiki/Beijing/Dongcheng). No newer page read gives the hours, and none of 2026 speaks of the house at Nanxincang by name"}
+  visible: something
+  address: "1-2 floor, Nanxincang International Plaza, 22A Dongsishitiao, Dongcheng District, Beijing"
+  website: {value: "https://www.dadongdadong.com", source: "https://en.wikipedia.org/wiki/Da_Dong_Roast_Duck_Restaurant", note: "not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Da_Dong_Roast_Duck_Restaurant"
+  founded: {from: "1985-04-28", source: "https://zh.wikipedia.org/wiki/大董", note: "by Dong Zhenxiang, whose nickname is Big Dong"}
+  stood: true
+  picture: "Da Dong Roast Duck at Nanxincang (20200814171155).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Da_Dong_Roast_Duck_Restaurant"
+  - "https://zh.wikipedia.org/wiki/大董"
+  - "https://en.wikivoyage.org/wiki/Beijing/Dongzhimen_and_Ditan"
+  - "https://en.wikivoyage.org/wiki/Beijing/Dongcheng"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://www.chinahighlights.com/beijing/best-roast-duck.htm"
+  - "https://news.bjd.com.cn/2023/12/30/10663056.shtml"
+  - "https://cn.chinadaily.com.cn/a/202606/22/WS6a38d0a4a310d709c2fb94db.html"
+unmodelled:
+  - fact: "Da Dong has several houses in Beijing, one near the Workers' Stadium and one in the mall Wangfujing Joy among them"
+    class: one-of-many-places
+    missing: "the other houses of a restaurant whose file means one of them"
+notes: |
+  Peking duck for a festive evening. The chef Dong Zhenxiang roasts it in a round oven of his own, over wood, so that most of the fat runs out, and serves the other dishes on plates arranged like Chinese paintings. The firm took a patent on the lean roast in 2001.
+  This file means the house beside the old imperial granaries of Nanxincang, which the articles picture and Wikivoyage calls the more impressive one. It had a Michelin star, and so had the house in Gongti East Road, by the Chinese article, which gives no year. A guide of 2026 sends its guests to the house in Wangfujing, because it is near their hotels.
+  The firm kept its 40th birthday in 2025. A house in New York, opened on 8 December 2017, lasted less than two years.

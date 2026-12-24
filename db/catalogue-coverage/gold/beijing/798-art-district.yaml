@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: 798-art-district
+ids: {wikidata: Q1203470}
+statements:
+  name: 798 Art District
+  alias: [798 Art Zone, 798艺术区, 798 Yishuqu, Dashanzi Art District, 大山子艺术区, Dashanzi Yishuqu, Factory 798]
+  shape: area
+  location: {lat: 39.98475, lon: 116.48787}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1954-04", until: "1957", source: "https://de.wikipedia.org/wiki/Kunstbezirk_Dashanzi", note: "Joint Factory 718, of which Factory 798 was one part; it began to produce in 1957 (https://en.wikipedia.org/wiki/798_Art_Zone)"}
+  maker:
+    - {value: Dessau Design Institute, role: architect, source: "https://en.wikipedia.org/wiki/UCCA_Center_for_Contemporary_Art", note: "the East German architects of the factory"}
+  use:
+    - {value: factory, from: "1957", until: "199X", source: "https://en.wikipedia.org/wiki/798_Art_Zone", note: "electronic parts, for the army and for civil use; most of its works had stopped by the early 1990s"}
+    - {value: art quarter, from: "2002", source: "https://zh.wikipedia.org/wiki/798艺术区", note: "studios and galleries came in number from that year; the Central Academy of Fine Arts had taken a workshop here in 1995 and Sui Jianguo a studio in 2000"}
+  access: {value: open, source: "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260323_4563864.html", note: "as of March 2026: open all day and free; some exhibitions are booked or paid for, on the spot or in mini-programmes on WeChat. Each gallery keeps its own hours"}
+  visible: something
+  address: "2 and 4 Jiuxianqiao Road, Chaoyang District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/798_Art_Zone"
+  founded: {from: "2002", source: "https://zh.wikipedia.org/wiki/798艺术区", note: "as a quarter of artists, in the factory of 1957"}
+  picture: "Space-gallery 798-art-district.jpg"
+  outline: {osm: way/30663427}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/798_Art_Zone"
+  - "https://zh.wikipedia.org/wiki/798艺术区"
+  - "https://de.wikipedia.org/wiki/Kunstbezirk_Dashanzi"
+  - "https://en.wikipedia.org/wiki/UCCA_Center_for_Contemporary_Art"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260323_4563864.html"
+  - "https://english.beijing.gov.cn/whatson/events/exhibition/202609/t20260903_4848926.html"
+  - "https://news.bjd.com.cn/2025/05/27/11176999.shtml"
+  - "https://news.bjd.com.cn/2026/02/24/11598944.shtml"
+  - "https://www.theworldofchinese.com/2026/11/history-china-artist-residencies"
+  - "https://www.bjnews.com.cn/detail/1780388826169058.html"
+  - "https://english.beijing.gov.cn/consuminginbeijing/mostpopular/202411/t20241125_3949498.html"
+unmodelled:
+  - fact: "The sculptor Sui Jianguo opened his studio in the old Factory 798 grounds in Beijing in 2000"
+    class: person-tie
+    missing: "that a person worked in a place, with the years"
+notes: |
+  Galleries, studios, shops and cafés in the halls of a factory for electronics that East Germany planned and equipped in the 1950s. The architects built plainly, in the manner of the Bauhaus: wide halls under curved ceilings that fall away to slanting banks of windows, so that the roofs look like the teeth of a saw. The windows look north, where the light throws fewer shadows.
+  In April 1964 Joint Factory 718 was dissolved into factories with numbers of their own, 706, 707, 751, 761, 797 and 798. The English article has the split come after ten years of work. In 1999 Factory 798 was joined with others in the group Seven-Star Huadian, and its empty halls were cheap to rent.
+  The Central Academy of Fine Arts took a workshop here in 1995. The designer Huang Rui, the artist Xu Yong and the painter Li Songsong were among the first to follow. Beijing Tokyo Art Projects and the 798 Space opened in 2002, and by 2003 there were more than 30 artists, designers and publishers. In 2004 the owner meant to pull the halls down for a park of electronics firms and gave no lease beyond 31 December 2005. Artists and institutions protested, and in December 2006 the city named the quarter one of its first ten clusters of culture. Rents rose, and many of the first artists have left.
+  UCCA is its largest house, and Red Gate Gallery has been here since 2017. Among the galleries are Tang Contemporary Art, Beijing Commune and HdM, and the Meet You Museum shows antiquities on loan. The Gallery Weekend at the end of May has its centre here; the tenth, in 2026, closed on 1 June.
+  The city counts the old Factory 751 next door in: together more than 600 firms and institutions, and nearly 11 million visits a year, three in ten from abroad. The 798 Art Festival, the twentieth, ran from 4 September to 7 October 2026.
+  Gaojiayuan station of Line 12 is outside the main entrance.
+  The point is Wikidata's; those of the English and German articles lie 500 m further north, that of the Chinese one 700 m further east.

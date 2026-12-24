@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: china-zun
+ids: {wikidata: Q197833}
+statements:
+  name: China Zun
+  alias: [CITIC Tower, 中国尊, Zhongguo Zun, 北京中信大厦, 中信大厦]
+  shape: point
+  location: {lat: 39.91139, lon: 116.46028}
+  placed_in: China > Beijing
+  construction:
+    - {from: "2012-05-15", until: "2018-09-30", source: "https://en.wikipedia.org/wiki/China_Zun", note: "the first stone was laid on 19 September 2011; the text of the Chinese article has the works begin on 29 July 2013 and end on 28 December 2018"}
+  maker:
+    - {value: Farrells, role: architect, source: "https://en.wikipedia.org/wiki/China_Zun", note: "the first design, for the bid for the ground"}
+    - {value: Kohn Pedersen Fox, role: architect, source: "https://en.wikipedia.org/wiki/China_Zun", note: "the design that was built"}
+    - {value: Beijing Architectural Design and Research Institute, role: architect, source: "https://en.wikipedia.org/wiki/China_Zun", note: "the Chinese partner"}
+    - {value: Arup, role: designer, source: "https://en.wikipedia.org/wiki/China_Zun", note: "engineer"}
+    - {value: China Construction Third Engineering Bureau, role: builder, source: "https://en.wikipedia.org/wiki/China_Zun"}
+  use:
+    - {value: offices, from: "2020-01-01", source: "https://zh.wikipedia.org/wiki/中国尊", note: "the seat of the CITIC Group and of its bank"}
+  access: {value: none, source: judgement, note: "offices, seen from the street. A viewing floor at the top was built, but no page read says that it ever opened"}
+  visible: something
+  address: {value: "12 Guanghua Road, Central Business District, Chaoyang District, Beijing", source: "https://zh.wikipedia.org/wiki/中国尊"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/China_Zun"
+  stood: {from: "2018", source: "https://en.wikipedia.org/wiki/China_Zun"}
+  picture: "China Zun 05-11-2018.jpg"
+kinds:
+  architecture: {}
+  skyscrapers: {type: skyscraper}
+sources:
+  - "https://en.wikipedia.org/wiki/China_Zun"
+  - "https://zh.wikipedia.org/wiki/中国尊"
+  - "https://de.wikipedia.org/wiki/Zhongguo_Zun"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+unmodelled: []
+notes: |
+  The highest building of Beijing, 528 m, wider at the foot and at the top than in the middle, like the ancient wine vessel zun that gave it its name. It has 108 floors by the Chinese article, 109 by the English one. It passed the third tower of the China World Trade Center on 18 August 2016 and reached its full height on 18 August 2017. It passed its last inspection on 22 November 2019, and the firm moved in on 16 January 2020.
+  It will keep its rank for long: since 2018 new houses in the business district may not be higher than 180 m.
+  In April 2018 the Hong Kong paper Ming Pao wrote that the three top floors would go to the state security, because Zhongnanhai, where China's leaders work, can be seen from them. The Chinese article still lists lifts for a viewing floor, but the guides read send nobody up.
+  On 26 June 2026 a light aircraft flew into its upper floors. The pilot died, and 13 people were hurt; the house lost part of its glass.

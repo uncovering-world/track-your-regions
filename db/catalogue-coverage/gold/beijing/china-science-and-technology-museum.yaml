@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: china-science-and-technology-museum
+ids: {wikidata: Q1074292}
+statements:
+  name: China Science and Technology Museum
+  alias: [Beijing Science and Technology Museum, 中国科学技术馆, Zhongguo Kexue Jishuguan, 中国科技馆, CSTM]
+  shape: area
+  location: {lat: 40.005, lon: 116.39244}
+  placed_in: China > Beijing
+  within: {value: olympic-green, source: "https://zh.wikipedia.org/wiki/中国科学技术馆"}
+  construction: {from: "2006", until: "2009-09", source: "https://en.wikipedia.org/wiki/China_Science_and_Technology_Museum", note: "the house of today; a fire on 6 April 2009 burnt a corner of the works, and no one was hurt (https://zh.wikipedia.org/wiki/中国科学技术馆)"}
+  use:
+    - {value: museum, from: "2009-09-16", source: "https://zh.wikipedia.org/wiki/中国科学技术馆", note: "for groups first, for all since 20 September"}
+  access: {value: open, source: "https://cstm.cdstm.cn/ykfw/yygp/index.html", note: "9:30-17:00, by the museum's page read in December 2026. Main halls 30 yuan, students 20; outside the national holidays and July and August the page lists 20 and 15. Free for citizens under 18 and from 60, among them foreigners with permanent residence; other foreigners pay the full price. Booked under one's name up to seven days ahead, from 18:00, and entered with an identity document. The children's park and the film theatres have tickets of their own"}
+  season_rule: {value: "Closed on Mondays except national holidays, and on New Year's Eve and the first two days of the lunar year", source: "https://cstm.cdstm.cn/ykfw/kfsj/index.html"}
+  visible: something
+  address: {value: "5 Beichen East Road, Chaoyang District, Beijing", source: "https://zh.wikipedia.org/wiki/中国科学技术馆"}
+  website: "https://cstm.cdstm.cn/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/China_Science_and_Technology_Museum"
+  founded: {from: "1988-09-22", source: "https://zh.wikipedia.org/wiki/中国科学技术馆", note: "the opening of its first house; planned since 1978"}
+  stood: {from: "2009", source: "https://zh.wikipedia.org/wiki/中国科学技术馆"}
+  picture: "China Science and Technology Museum (20210403155720).jpg"
+  outline: {osm: way/161298694}
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/China_Science_and_Technology_Museum"
+  - "https://zh.wikipedia.org/wiki/中国科学技术馆"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://cstm.cdstm.cn/ykfw/yygp/index.html"
+  - "https://cstm.cdstm.cn/ykfw/kfsj/index.html"
+unmodelled: []
+notes: |
+  The national museum of science, a place to press, turn and try things rather than to look at old ones. It is made for school classes and families: space flight, robots, physics, a park for small children and four film theatres, one of them under a dome.
+  The house has the form of a Luban lock, the old puzzle of interlocking pieces of wood.
+  The museum opened in 1988 on the North Third Ring Road and grew there in 2000. It moved here in 2009, and the old house is now the Beijing Science Center, another museum, open since 15 September 2018.
