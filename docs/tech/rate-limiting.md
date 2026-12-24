@@ -97,7 +97,7 @@ what goes stale when a route is added to the row below (it has already happened 
 |---------|--------|-----|------------|
 | `expensiveAdminLimiter` | 1 min | 5 | `POST /api/admin/wv-import/matches/:worldViewId/rematch` and its `…/rematch/cancel` (#1613), `GET /api/admin/data-assertions`, `POST /api/admin/sync/sources/:sourceId/fix-images`, `POST /api/admin/sync/sources/:sourceId/find-component-items`, `POST /api/admin/dumps/:dump/build`, `POST /api/admin/dumps/:dump/keep`, `POST /api/admin/dumps/:dump/rederive`, `POST /api/admin/dumps/:dump/sample`, `POST /api/admin/dumps/:dump/trial` |
 | `modelCallLimiter` | 1 min | 20 | Every route whose request asks a paid model (#2929): `POST /api/geocode/ai`; `POST /api/ai/suggest-group`, `POST /api/ai/suggest-groups-batch`, `POST /api/ai/generate-group-descriptions`; `POST /api/admin/wv-import/matches/:worldViewId/ai-match`, `…/ai-match-one`, `…/ai-suggest-children`, `…/ai-suggest-clusters`, `…/vision-match`; `POST /api/admin/wv-extract/start`, and `POST /api/admin/wv-extract/answer` for its `answer` and `delete_rule` actions only (`extractionAnswerLimiter`: accepting or skipping a question, or saving or discarding a proposed rule, asks no model and spends no budget); `POST /api/admin/ai/rules/review`, `POST /api/admin/ai/hierarchy-review/:worldViewId` |
-| `authenticatedLimiter` | 1 min | 60 | `POST /api/admin/data-assertions/accept`, `POST /api/experiences/:id/publish`, `POST /api/experiences/:id/admission`, `POST /api/experiences/sources/:sourceId/publish-waiting`, `POST /api/experiences/:id/part-records/:recordId/state`, `PATCH /api/experiences/:id/place`, `POST /api/experiences/:id/accept-source`, `POST /api/experiences/:id/decline-held`, `PUT`/`DELETE /api/experiences/review/set-aside/:syncLogId`, `POST /api/experiences/review/answer`, `GET /api/experiences/review/crowding/group`, `GET /api/experiences/review/crowding/place/:membershipId`, `POST /api/experiences/review/crowding/answers`, `POST /api/experiences/:id/refuse-contents`, `POST /api/experiences/:id/unrefuse-contents`, `POST /api/experiences/:id/component-items`, `POST /api/experiences/:id/merge-proposals`, `GET /api/geocode/reverse`, `GET /api/geocode/article-point/:id` (#2206: a point dialog asks the first once per pin, which `searchLimiter`'s 30 would refuse within a few dialogs; Nominatim's one a second is the queue's in `services/nominatim.ts`) |
+| `authenticatedLimiter` | 1 min | 60 | `POST /api/admin/data-assertions/accept`, `POST /api/experiences/:id/publish`, `POST /api/experiences/:id/admission`, `POST /api/experiences/:id/state`, `POST /api/experiences/sources/:sourceId/publish-waiting`, `POST /api/experiences/:id/part-records/:recordId/state`, `PATCH /api/experiences/:id/place`, `POST /api/experiences/:id/accept-source`, `POST /api/experiences/:id/decline-held`, `PUT`/`DELETE /api/experiences/review/set-aside/:syncLogId`, `POST /api/experiences/review/answer`, `GET /api/experiences/review/crowding/group`, `GET /api/experiences/review/crowding/place/:membershipId`, `POST /api/experiences/review/crowding/answers`, `POST /api/experiences/:id/refuse-contents`, `POST /api/experiences/:id/unrefuse-contents`, `POST /api/experiences/:id/component-items`, `POST /api/experiences/:id/merge-proposals`, `GET /api/geocode/reverse`, `GET /api/geocode/article-point/:id` (#2206: a point dialog asks the first once per pin, which `searchLimiter`'s 30 would refuse within a few dialogs; Nominatim's one a second is the queue's in `services/nominatim.ts`) |
 
 A model call is the plainest case of the criterion: every request spends on the
 deployment's OpenAI key, so a repeat costs money whoever sends it, the curator's
@@ -182,10 +182,14 @@ not per endpoint.
 `/:id/decline-held` carries it as an ordinary authenticated curator answer: a refused
 held value writes nothing a reader sees and moves no place.
 
-The ones that remain — `/:id/state`, `/:id/decline-source`,
-`/:id/works/:treasureId/edit`, `/:id/find-links/:treasureId`, `/review/queue` — stay
-exempt, checked rather than assumed: none of them moves a place, and nothing follows
-any of their `client.release()`.
+`/:id/state` carries it because its answer decides which records count towards what the
+place shows (`record_counts()`): a false alarm brings a record back, a verdict of former
+takes one away, and the place then stands at another source's coordinate, which the commit
+places.
+
+The ones that remain — `/:id/decline-source`, `/:id/works/:treasureId/edit`,
+`/:id/find-links/:treasureId`, `/review/queue` — stay exempt, checked rather than assumed:
+none of them moves a place, and nothing follows any of their `client.release()`.
 `/:id/find-links/:treasureId` (#2242) writes one row of `find_site_links` and moves no
 pin, since a link between a find and a site places nothing.
 `/:id/decline-source` is the plainest of
@@ -195,7 +199,7 @@ against its own sibling: `/:id/place` is in the table above
 because a corrected coordinate always places the place again, and a work has no
 coordinate — one locked object, one locked row and an audit row. Resemblance to a
 limited route is not the criterion; moving a place is. A route leaves this list when
-its handler starts to move one, as `/:id/accept-source` did, so the list is re-read
+its handler starts to move one, as `/:id/accept-source` and `/:id/state` did, so the list is re-read
 against the handlers rather than carried forward. `/review/queue` is the case that re-reading catches
 in the other direction: #805 rebuilt it into one keys statement over the union of
 the kinds — `missing`, `refused`, `conflicts`, `arrivals`, `held`, `contents` and
