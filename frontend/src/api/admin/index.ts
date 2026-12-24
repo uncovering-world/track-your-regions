@@ -45,6 +45,7 @@ export type {
   AssignmentCancelled,
   AssignmentStarted,
   AssignmentStatus,
+  PlacementWait,
   ComponentItemSearchStarted,
   CuratorActivity,
   CuratorActivityEntry,

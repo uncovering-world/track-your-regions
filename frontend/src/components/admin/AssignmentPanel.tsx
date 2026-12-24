@@ -2,6 +2,10 @@
  * Assignment Panel
  *
  * Controls for assigning experiences to regions based on spatial containment.
+ * A world view whose regions changed is placed again by the backend itself
+ * (#494), so the panel says what waits and why (`AssignmentWaitNotice`), looks
+ * again every few seconds while something does, and follows the run that
+ * starts; the button is for doing it now.
  *
  * The rebuild is one transaction on the server (#1152), so a restart under it
  * keeps nothing it did — and the server that comes back knows nothing of it:
@@ -46,12 +50,16 @@ import {
 import { fetchWorldViews } from '../../api/worldViews';
 import { useAuth } from '../../hooks/useAuth';
 import { queryKeys } from '../../api/queryKeys';
+import { AssignmentWaitNotice } from './AssignmentWaitNotice';
 import { OperationProgressView } from './OperationProgressView';
 import { LOST_TOUCH_AFTER_MS } from './useSyncStatusPolling';
 
 /** What the panel says when a run it was following was lost to a restart. */
 export const RESTARTED_UNDER_IT = 'The server was restarted while this was assigning; nothing it did '
   + 'was kept, and the assignments from before stand. Start it again.';
+
+/** How often the panel asks again while places wait to be placed: soon enough to follow the run that starts. */
+const WAITING_POLL_MS = 15_000;
 
 const FINISHED_SEVERITY = { complete: 'success', failed: 'error', cancelled: 'info' } as const;
 
@@ -65,6 +73,8 @@ export function AssignmentPanel() {
   const [lostTouch, setLostTouch] = useState(false);
   // Whether the last answer, or a start from here, said a run was going.
   const followingRef = useRef(false);
+  // Whether the last answer said places wait: a run may start and end between two of the slower asks.
+  const waitingRef = useRef(false);
   // Moved on by a start and by a change of world view: an answer to a request
   // sent before either describes what was there before, and read after a start
   // its bare `{ running: false }` would pass for a restart under the new run.
@@ -124,17 +134,17 @@ export function AssignmentPanel() {
       failingSinceRef.current = null;
       setStatus(newStatus);
 
-      if (newStatus.running) {
-        followingRef.current = true;
-        setIsPolling(true);
-      } else {
-        // A run that ended keeps its status until the next one starts, so a
-        // bare answer right after one was going means the server holding it is gone.
-        if (followingRef.current && newStatus.status === undefined) setRestarted(true);
-        followingRef.current = false;
-        setIsPolling(false);
-        refetchCounts();
-      }
+      const ended = followingRef.current && !newStatus.running;
+      followingRef.current = newStatus.running;
+      setIsPolling(newStatus.running);
+      const waits = newStatus.waiting !== undefined;
+      // Asked every time while a change waits: a run may have come and gone, and another change waits since.
+      if (ended || (waitingRef.current && !newStatus.running)) refetchCounts();
+      waitingRef.current = waits;
+      // A run that ended keeps its status until the next one starts, so a
+      // bare answer right after one was going means the server holding it is gone.
+      // Where places still wait, the server starts it again by itself.
+      if (ended && newStatus.status === undefined && !waits) setRestarted(true);
     } catch (error) {
       if (generation !== statusGenerationRef.current) return;
       console.error('Error polling status:', error);
@@ -162,13 +172,14 @@ export function AssignmentPanel() {
     }
   }, [selectedWorldView, pollStatus]);
 
-  // Polling interval
+  // Every second while a run is followed, and slower while one is to start by itself.
+  const isWaiting = status?.waiting !== undefined;
   useEffect(() => {
-    if (!isPolling) return;
+    if (!isPolling && !isWaiting) return;
 
-    const interval = setInterval(pollStatus, 1000);
+    const interval = setInterval(pollStatus, isPolling ? 1000 : WAITING_POLL_MS);
     return () => clearInterval(interval);
-  }, [isPolling, pollStatus]);
+  }, [isPolling, isWaiting, pollStatus]);
 
   const isRunning = status?.running || startMutation.isPending;
   const finished = !isRunning && status?.status !== undefined && status.status in FINISHED_SEVERITY
@@ -178,7 +189,10 @@ export function AssignmentPanel() {
   const chooseWorldView = (worldViewId: number) => {
     statusGenerationRef.current += 1;
     followingRef.current = false;
+    waitingRef.current = false;
     failingSinceRef.current = null;
+    // What was said of the world view before is not said of this one.
+    setStatus(null);
     setRestarted(false);
     setLostTouch(false);
     setSelectedWorldView(worldViewId);
@@ -192,17 +206,13 @@ export function AssignmentPanel() {
       <Typography variant="h4" gutterBottom>
         Region Assignment
       </Typography>
+      <Typography color="text.secondary" sx={{ mb: 1 }}>
+        A place is listed in the regions its coordinate, outline or line lies in. A sync places what it
+        moves, and a change of regions places every place again by itself. Start it here to do that now.
+      </Typography>
       <Typography color="text.secondary" sx={{ mb: 3 }}>
-        Assign experiences to regions by where they lie. A place is placed in the smallest regions
-        that hold its coordinate, the ones its own outline or line crosses, or the nearest one when
-        it lies just off a coast, and every region above those gets it from the tree; a larger
-        region is tested directly only for a coordinate no smaller region holds — so St Peter's is
-        listed under Vatican City and Europe, not under Italy. A serial site is also listed wherever
-        its parts are. A sync places whatever it moves, so this is for when regions changed — their
-        boundaries, or where they sit in the tree — and every place has to be tested against them
-        again. It rebuilds this world view's automatic assignments in one go:
-        regions keep their assignments until it finishes, and a stop or a restart leaves them as
-        they were.
+        Regions keep their lists until it finishes. Stopping it, or a restart of the server, leaves the
+        lists as they were.
       </Typography>
 
       <Card sx={{ mb: 3 }}>
@@ -266,6 +276,8 @@ export function AssignmentPanel() {
               </Box>
             </Box>
           )}
+
+          {!isRunning && status?.waiting && <AssignmentWaitNotice wait={status.waiting} />}
 
           {finished && status?.statusMessage && (
             <Alert severity={FINISHED_SEVERITY[finished]} sx={{ mt: 2 }}>{status.statusMessage}</Alert>

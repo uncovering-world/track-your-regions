@@ -1814,7 +1814,8 @@ export interface StartRegionAssignmentBody {
  * A placement of experiences into a world view's regions, started in the background.
  */
 export interface AssignmentStarted {
-  started: true;
+  /** False where the places of this world view were being placed already: the status follows that run. */
+  started: boolean;
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -1841,10 +1842,42 @@ export const AssignmentStatusStatus = {
 } as const;
 
 /**
- * A world view's placement as it stands. Only `running` is sent while no run is known since the server started.
+ * What the placement waits for: `computing`, a computation of the outlines, queued or running; `outlines`, regions that would hold places and have no outline; `empty`, no region has an outline; `editing`, the last change is under two minutes old; `due`, nothing, and the backend places them at its next look, within five minutes.
+ */
+export type PlacementWaitReason = typeof PlacementWaitReason[keyof typeof PlacementWaitReason];
+
+
+export const PlacementWaitReason = {
+  computing: 'computing',
+  outlines: 'outlines',
+  empty: 'empty',
+  editing: 'editing',
+  due: 'due',
+} as const;
+
+/**
+ * A world view whose regions changed since its places were last placed, and why they are not placed yet.
+ */
+export interface PlacementWait {
+  /** What the placement waits for: `computing`, a computation of the outlines, queued or running; `outlines`, regions that would hold places and have no outline; `empty`, no region has an outline; `editing`, the last change is under two minutes old; `due`, nothing, and the backend places them at its next look, within five minutes. */
+  reason: PlacementWaitReason;
+  /**
+     * How many regions hold it back under `outlines`, else 0.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  regionsWithoutOutline: number;
+  /** The first few of those regions, by name. */
+  regionNames: string[];
+}
+
+/**
+ * A world view's placement as it stands. Only `running`, and `waiting` where a change waits, are sent while no run is known since the server started.
  */
 export interface AssignmentStatus {
   running: boolean;
+  /** Sent while nothing runs and a change of the regions waits to be placed. */
+  waiting?: PlacementWait;
   /** The step: where each place's ground lies found, then each place's regions written from there. */
   status?: AssignmentStatusStatus;
   statusMessage?: string;
