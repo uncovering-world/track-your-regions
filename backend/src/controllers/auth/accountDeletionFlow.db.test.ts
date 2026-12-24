@@ -3,17 +3,15 @@ import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vites
 
 vi.mock('../../services/emailService.js', () => ({ sendSignUpEmail: vi.fn(async () => {}), sendAccountExistsEmail: vi.fn(async () => {}), sendDeletionEmail: vi.fn(async () => {}) }));
 
-import type { Route } from '../../api/route.js';
-import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { configureGoogleStrategy } from '../../auth/strategies/google.js';
 import { pool } from '../../db/index.js';
-import { authRoutes } from '../../routes/authRoutes.js';
 import { cancelDeletion, eraseAccount, requestDeletion } from '../../services/accountDeletion.js';
 import {
   findUserByEmail, findUserById, hashPassword, hashToken, verifyAccessToken, verifyRefreshToken,
 } from '../../services/authService.js';
 import { sendAccountExistsEmail, sendSignUpEmail } from '../../services/emailService.js';
 import { initializePassport } from '../../auth/passport.js';
+import { post } from './authFlowTesting.js';
 import { authCodes } from './sessionTokens.js';
 
 /**
@@ -29,23 +27,6 @@ const EMAIL = 'waits-117611@example.org';
 const PASSWORD = 'a long enough password 1176';
 
 let traveller: number;
-
-interface Answer { status: number; body: Record<string, unknown>; cookies: Record<string, string> }
-
-async function post(path: string, body: unknown): Promise<Answer> {
-  const given: Answer = { status: 200, body: {}, cookies: {} };
-  const res = {
-    status(code: number) { given.status = code; return res; },
-    json(value: Record<string, unknown>) { given.body = value; return res; },
-    cookie(name: string, value: string) { given.cookies[name] = value; return res; },
-    clearCookie() { return res; },
-  };
-  const route: Route = routeAt(authRoutes, path, 'post');
-  // The login reads the body from the request, as passport's strategy does.
-  const direct = path === '/login' ? { ...route, handler: (input: never) => route.handler(input, { req: { body } as never, res: res as never }) } : route;
-  await answerRoute(direct as Route, { body }, res);
-  return given;
-}
 
 const signIn = (password = PASSWORD) => post('/login', { email: EMAIL, password });
 const code = (userId = traveller) => authCodes.issue({ userId, signedInAt: Date.now() / 1000 });

@@ -10,21 +10,12 @@ import type { RouteExchange } from '../../api/route.js';
 import type { AuthMessage, SessionStarted, SignUpLink } from '../../api/responses/auth.js';
 import { failure } from '../../middleware/errorHandler.js';
 import { loggedError } from '../../middleware/loggedError.js';
-import { checkBreachedPassword, hashPassword } from '../../services/authService.js';
+import { hashPassword } from '../../services/authService.js';
 import { sendAccountExistsEmail, sendSignUpEmail } from '../../services/emailService.js';
 import { finishSignUp, signUpLinkEmail, writeSignUpLink } from '../../services/signUpLinks.js';
 import type { finishSignUpSchema, registerSchema, signUpLinkSchema } from '../../types/auth.js';
-import { breachedPassword } from './breachedPassword.js';
+import { deadLink, failed, refuseBreached } from './refusals.js';
 import { startSession } from './signIn.js';
-
-/** Logs what went wrong, and answers the sentence instead. */
-const failed = (what: string, sentence: string) => (error: unknown): never => {
-  console.error('%s:', what, loggedError(error));
-  throw failure(sentence, 500);
-};
-
-/** The refusal of a link that is unknown, used or expired; the web tells it from a refused password by its code. */
-const deadLink = () => failure('This link has expired or was already used. Ask for a new one.', 400, 'SIGN_UP_LINK_DEAD');
 
 /**
  * POST /api/auth/register
@@ -48,7 +39,7 @@ const NOT_FINISHED = 'We could not create your account. Try again in a few minut
 export async function readSignUpLink({ body: { token } }: { body: z.output<typeof signUpLinkSchema> }): Promise<SignUpLink> {
   const email = await signUpLinkEmail(token)
     .catch(failed('Reading a sign-up link failed', 'We could not check the link. Try again in a few minutes.'));
-  if (email === null) throw deadLink();
+  if (email === null) throw deadLink('SIGN_UP_LINK_DEAD');
   return { email };
 }
 
@@ -65,16 +56,15 @@ export async function finishSignUpByLink(
   { res }: RouteExchange,
 ): Promise<SessionStarted> {
   const stop = failed('Finishing a sign-up failed', NOT_FINISHED);
-  if (await signUpLinkEmail(token).catch(stop) === null) throw deadLink();
-  const breachCount = await checkBreachedPassword(password);
-  if (breachCount > 0) throw breachedPassword(breachCount);
+  if (await signUpLinkEmail(token).catch(stop) === null) throw deadLink('SIGN_UP_LINK_DEAD');
+  await refuseBreached(password);
 
   const finished = await hashPassword(password)
     .then(passwordHash => finishSignUp({ token, displayName, passwordHash }))
     .catch(stop);
   if ('refused' in finished) {
     throw finished.refused === 'dead link'
-      ? deadLink()
+      ? deadLink('SIGN_UP_LINK_DEAD')
       : failure('There is already an account with this address. Sign in to it.', 409);
   }
 
