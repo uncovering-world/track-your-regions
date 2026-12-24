@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: songdo
+ids: {wikidata: Q488965}
+statements:
+  name: Songdo
+  alias: [Songdo International Business District, Songdo International City, New Songdo City, 송도, 송도국제도시, 松島國際都市]
+  shape: area
+  location: {lat: 37.385, lon: 126.645}
+  placed_in: South Korea > Incheon
+  founded: {from: "2003", source: "https://en.wikipedia.org/wiki/Songdo", note: "a free economic zone since 5 August 2003; the sea had been filled since 1994"}
+  construction:
+    - {from: "1994-09-10", until: "", source: "https://ko.wikipedia.org/wiki/송도국제도시", note: "the land, filled in from the sea; no page read gives the end of the fill"}
+    - {from: "2005-03-07", until: "2009", source: "https://ko.wikipedia.org/wiki/송도국제도시", note: "the convention centre Songdo Convensia, with which the business district was begun"}
+    - {until: "2009-08", source: "https://de.wikipedia.org/wiki/Songdo_International_Business_District", note: "Central Park with its salt-water canal"}
+    - {until: "2013", source: "https://ko.wikipedia.org/wiki/송도국제도시", note: "G-Tower, of 33 floors"}
+    - {until: "2014", source: "https://ko.wikipedia.org/wiki/송도국제도시", note: "Northeast Asia Trade Tower, 305 m, the tallest of the country until 2017; the German article has it done in 2010"}
+  maker:
+    - {value: Kohn Pedersen Fox, role: architect, source: "https://ko.wikipedia.org/wiki/송도국제도시", note: "the master plan"}
+  access: {value: open, source: "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=61406", note: "a district of streets; Central Park in its middle is free and open day and night all year, and its East Boat House 10:00-21:00, changing with season and weather, as the tourist office's page read in December 2026 says"}
+  visible: something
+  address: "160 Convensia-daero, Yeonsu-gu, Incheon"
+  wikipedia_url: https://en.wikipedia.org/wiki/Songdo
+  picture: "South Korea, Incheon, Songdo, the Sharp Central Park Towers.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Songdo"
+  - "https://ko.wikipedia.org/wiki/송도국제도시"
+  - "https://de.wikipedia.org/wiki/Songdo_International_Business_District"
+  - "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=61406"
+unmodelled: []
+notes: |
+  A new town on land won from the Yellow Sea, planned as a "smart city": towers, wide roads, a park named for New York's, boats on a canal,
+  waste sucked away through pipes. The United Nations' Green Climate Fund, chosen in 2012, has its seat here, and foreign
+  universities have campuses.
+  The American firm Gale International and POSCO E&C develop the business district, of some 600 hectares; the whole fill was planned at some 55 square km. About 167,000 people live here, and the works are to end in 2030.
+  The address is that of Central Park, where a visitor goes. The metro came on 1 June 2009, the bridge to the airport in October of that year.
+  Bird watchers asked in 2003 to stop the fill, since the mudflats fed rare waders, and critics find the town made for cars and doubt its
+  green claims.

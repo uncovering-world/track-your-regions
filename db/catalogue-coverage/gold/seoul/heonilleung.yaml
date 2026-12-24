@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: heonilleung
+ids: {wikidata: Q7219765}
+statements:
+  name: Heonilleung
+  alias: [Heolleung and Illeung Royal Tombs, Heonneung and Inneung, Heolleung, Illeung, 헌인릉, 서울 헌릉과 인릉, 獻仁陵]
+  shape: area
+  location: {lat: 37.46491, lon: 127.08177}
+  placed_in: South Korea > Seoul
+  part_of: {value: royal-tombs-of-the-joseon-dynasty, role: component, source: "https://en.wikipedia.org/wiki/Royal_Tombs_of_the_Joseon_Dynasty"}
+  stood: {from: "1420", source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026062512487184"}
+  construction:
+    - {until: "1420", source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026062512487184", note: "Heolleung, the mound of Queen Wongyeong; King Taejong had the place of his own made ready beside it"}
+    - {until: "1422", source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026062512487184", note: "Heolleung, the mound of King Taejong, west of hers"}
+    - {until: "1424", source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026062512487184", note: "Heolleung, the king's memorial stone, two years after his mound"}
+    - {until: "1695", source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026062512487184", note: "Heolleung, a second memorial stone to the right of the first, which was worn and damaged"}
+    - {until: "1856", source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026062433624394", note: "Illeung, moved here from Gyoha in Paju, where King Sunjo's tomb had been made in 1835"}
+    - {until: "1857", source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026062433624394", note: "Illeung, opened again to lay Queen Sunwon beside him"}
+  use: {value: royal tomb, from: "1420", source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026062512487184"}
+  commemorates:
+    - {value: Q14304, source: "https://royal.khs.go.kr/ROYAL/contents/R106010000.do", note: "King Taejong, the third king; Heolleung, the western mound, 1422"}
+    - {value: Q6853912, source: "https://royal.khs.go.kr/ROYAL/contents/R106010000.do", note: "Queen Wongyeong, his wife; Heolleung, the eastern mound, 1420"}
+    - {value: Q459964, source: "https://royal.khs.go.kr/ROYAL/contents/R106010000.do", note: "King Sunjo, the 23rd king; Illeung, moved here in 1856"}
+    - {value: Q491768, source: "https://royal.khs.go.kr/ROYAL/contents/R106010000.do", note: "Queen Sunwon, his wife; Illeung, under one mound with him, 1857"}
+  access: {value: open, source: "https://royal.khs.go.kr/ROYAL/contents/R703000000.do", note: "as of December 2026: 1,000 won, in groups of ten 800; free for Koreans to 24, foreigners to 18, all from 65, anyone in hanbok, and everybody on Wednesdays. In November-January 9:00-17:30, in February-May and September-October to 18:00, in June-August to 18:30, last entry an hour before (https://royal.khs.go.kr/ROYAL/contents/R702000000.do). The mounds of both tombs are seen from a path beside them, all year. Walks with a guide in Korean on Saturdays at 10:00 and 14:00 from March to December, and on Sundays at 14:00 in March-June and September-November (https://royal.khs.go.kr/ROYAL/contents/R706060000.do)"}
+  season_rule: {value: "Closed on Mondays; when a public holiday falls on one, on the next day that is none", source: "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"}
+  visible: something
+  address: "34 Heonilleung-gil, Seocho-gu, Seoul"
+  website: "https://royal.khs.go.kr/ROYAL/contents/R106020000.do?schBdcode=rtm&pageType=story&bdProgramCode=storyCtg7&returnPage=subMain&schBdIdx=20231026062512487184&schIdx=1"
+  wikipedia_url: https://ko.wikipedia.org/wiki/헌인릉
+  picture: "Heolleung.jpg"
+  outline: {osm: way/346902903}
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026062512487184"
+  - "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026062433624394"
+  - "https://royal.khs.go.kr/ROYAL/contents/R106010000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R703000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R706060000.do"
+  - "https://ko.wikipedia.org/wiki/헌인릉"
+  - "https://en.wikipedia.org/wiki/Royal_Tombs_of_the_Joseon_Dynasty"
+  - "https://en.wikipedia.org/wiki/Heonilleung"
+unmodelled: []
+notes: |
+  Two royal tombs at the foot of one hill in the south of Seoul. Heolleung has two mounds side by side, joined by a stone rail, and twice the
+  usual number of stone officers and animals, after the tomb of King Gongmin of Goryeo. Its older memorial stone is a state Treasure since 2013;
+  the Korean article dates that stone 1422, the owner's page 1424.
+  King Sejong, Taejong's son, was first buried on this ground too; in 1469 his tomb was moved to Yeoju. Illeung was moved to his
+  empty place because its first site was held to be unlucky, and most of its stones were dug up here and cut anew: they had stood at Sejong's old tomb and at
+  Huireung, the old tomb of Queen Janggyeong, which was moved away in 1537. In 2008 a dig in the grounds of the intelligence service near by found the first site of Huireung, which until then was
+  taken for Sejong's.
+  The whole was made a Historic Site, no. 194, on 26 May 1970.

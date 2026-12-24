@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ganghwa-dolmens
+ids: {wikidata: Q66197770}
+statements:
+  name: Ganghwa Dolmens
+  alias: [Ganghwa Dolmen Sites, Bugeun-ri Dolmen, Dolmen in Bugeun-ri, 강화 고인돌 유적, 강화 부근리 지석묘, 江華 富近里 支石墓]
+  shape: area
+  location: {lat: 37.7731, lon: 126.4369}
+  placed_in: South Korea > Incheon
+  part_of: {value: gochang-hwasun-and-ganghwa-dolmen-sites, role: component, source: "https://en.wikipedia.org/wiki/Gochang,_Hwasun_and_Ganghwa_Dolmen_Sites"}
+  stood: {source: "https://en.wikipedia.org/wiki/Gochang,_Hwasun_and_Ganghwa_Dolmen_Sites", note: "no page read gives a year or a century: the article puts the dolmens of all three sites in the first millennium BC, and the Korean pages the great one, never dug, in the Bronze Age"}
+  use: {value: burial place, source: "https://encykorea.aks.ac.kr/Article/E0001531"}
+  access: {value: open, source: "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=94438", note: "open day and night all year, free, as the national tourist office's page read in December 2026 says; it is of the great dolmen at Bugeun-ri"}
+  visible: something
+  address: "994-12 Ganghwa-daero, Hajeom-myeon, Ganghwa-gun, Incheon"
+  wikipedia_url: https://ko.wikipedia.org/wiki/강화_부근리_지석묘
+  picture: {value: "Dolmen at Ganghwa Island.jpg", note: "the great dolmen at Bugeun-ri"}
+  outline: {osm: way/747162868}
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Gochang,_Hwasun_and_Ganghwa_Dolmen_Sites"
+  - "https://ko.wikipedia.org/wiki/강화_부근리_지석묘"
+  - "https://encykorea.aks.ac.kr/Article/E0001531"
+  - "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=94438"
+  - "https://en.wikivoyage.org/wiki/Ganghwa"
+unmodelled: []
+notes: |
+  Some 150 dolmens lie on the island of Ganghwa, more than 90 of them round Mount Goryeosan. By the English article they are believed to be the
+  earliest of the three sites, which is not proved. The one travellers come for stands in a
+  field at Bugeun-ri: two granite slabs that carry a third, 2.6 m high, like a table. That is the northern type; the capstone is 7.1 by 5.5 m by the
+  encyclopedia and the tourist office, 6.5 by 5.2 by the Korean article. Its weight is told as 53 tons by Wikivoyage, while the English
+  article gives 150 to 225 with the supports.
+  It is a Historic Site, no. 137, since 11 July 1964. Another group is at Gocheon-ri. The museum of the island's history beside the field has a door of its own.

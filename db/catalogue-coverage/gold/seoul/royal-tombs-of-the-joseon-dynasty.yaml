@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: royal-tombs-of-the-joseon-dynasty
+ids: {wikidata: Q495276, whc: "1319"}
+statements:
+  name: Royal Tombs of the Joseon Dynasty
+  alias: [Joseon Royal Tombs, Joseon Royal Tombs of Korea, 조선왕릉, 朝鮮王陵]
+  shape: none
+  placed_in:
+    - {value: South Korea > Seoul, source: "https://en.wikipedia.org/wiki/Royal_Tombs_of_the_Joseon_Dynasty", note: "Seonjeongneung, Heonilleung, Taereung with Gangneung, Jeongneung and Uireung"}
+    - {value: South Korea > Gyeonggi Province, source: "https://en.wikipedia.org/wiki/Royal_Tombs_of_the_Joseon_Dynasty", note: "most of the 18 clusters, Donggureung at Guri the largest"}
+    - {value: South Korea > Gangwon Province > Yeongwol, source: "https://en.wikipedia.org/wiki/Royal_Tombs_of_the_Joseon_Dynasty", note: "Jangneung, the tomb of King Danjong"}
+  website: https://royal.khs.go.kr/ROYAL/contents/R106010000.do
+  wikipedia_url: https://en.wikipedia.org/wiki/Royal_Tombs_of_the_Joseon_Dynasty
+  picture: {value: "Sejong tomb 1.jpg", note: "Yeongneung, the tomb of King Sejong at Yeoju"}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2009", source: "https://royal.khs.go.kr/ROYAL/contents/R106030000.do"}
+    criterion: [iii, iv, vi]
+    area_ha: {value: 1891.2, source: "https://de.wikipedia.org/wiki/Königsgräber_der_Joseon-Dynastie"}
+    buffer_ha: {value: 4660.1, source: "https://de.wikipedia.org/wiki/Königsgräber_der_Joseon-Dynastie"}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://royal.khs.go.kr/ROYAL/contents/R106010000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R106030000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R703000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+  - "https://en.wikipedia.org/wiki/Royal_Tombs_of_the_Joseon_Dynasty"
+  - "https://ko.wikipedia.org/wiki/조선왕릉"
+  - "https://de.wikipedia.org/wiki/Königsgräber_der_Joseon-Dynastie"
+  - "https://www.koreatimes.co.kr/southkorea/20261008/govt-undecided-on-plan-to-raise-admission-fees-to-royal-palaces-tombs"
+unmodelled: []
+notes: |
+  The World Heritage property 1319: 40 tombs of kings and queens in 18 clusters, each a component with a door of its own. In this
+  city's files Heonilleung, Seonjeongneung and Taereung are met, and each names the property with the role component. Its shape is
+  none, since a site of parts met one by one holds no point; Wikidata's point is of the tomb at Yeongwol alone.
+  The owner's page dates the listing 30 June 2009, the Korean article 27 June.
+  The criteria are those the owner's page prints. The Korean tombs of two kings who were put off the throne, Yeonsangun and Gwanghaegun, are not in it, nor
+  the dynasty's two tombs at Kaesong in North Korea.
+  A ticket is 1,000 won at most clusters, 500 at Yeoju and 2,000 at Yeongwol; Koreans to 24, foreigners to 18 and all from 65 go
+  free (page of December 2026). All shut on Mondays. The state was still undecided on 8 October 2026 whether to raise the prices, to 3,000 won at the tombs.

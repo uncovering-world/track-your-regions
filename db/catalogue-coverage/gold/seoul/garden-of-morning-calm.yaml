@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: garden-of-morning-calm
+ids: {wikidata: Q3162596}
+statements:
+  name: Garden of Morning Calm
+  alias: [The Garden of Morning Calm, Achimgoyo Arboretum, 아침고요수목원]
+  shape: area
+  location: {lat: 37.7441, lon: 127.352}
+  placed_in: South Korea > Gyeonggi Province > Gapyeong
+  founded: {from: "1996-05-11", source: "https://www.morningcalm.co.kr/about/about01.php"}
+  stood: {from: "1996-05-11", source: "https://www.morningcalm.co.kr/about/about01.php"}
+  construction:
+    - {from: "1994", until: "1996-05-11", source: "https://www.morningcalm.co.kr/about/about01.php", note: "the first ten gardens, on a stony field left by slash-and-burn farmers"}
+    - {until: "1998", source: "https://www.morningcalm.co.kr/about/about01.php", note: "the Korean garden and the iris garden"}
+    - {until: "1999", source: "https://www.morningcalm.co.kr/about/about01.php", note: "the hill of the rose of Sharon"}
+    - {until: "2000", source: "https://www.morningcalm.co.kr/about/about01.php", note: "the garden of weeping trees"}
+    - {until: "2001", source: "https://www.morningcalm.co.kr/about/about01.php", note: "the garden of promise and a hall for showing wild flowers"}
+    - {from: "2008", until: "2014", source: "https://www.morningcalm.co.kr/about/about01.php", note: "the alpine rock garden, the alpine house, the Sansugyeong glasshouse and the garden of Korean themes"}
+  maker: {value: Han Sang-kyung, role: designer, source: "https://en.wikipedia.org/wiki/Garden_of_Morning_Calm", note: "professor of horticulture at Sahmyook University, with his wife, whom the owner's page names Yi Yeong-ja; the English article writes him Han San-kyung"}
+  use: {value: arboretum open to the public, from: "1996-05-11", source: "https://www.morningcalm.co.kr/about/about01.php"}
+  access: {value: open, source: "https://www.morningcalm.co.kr/use/use01.php", note: "as of December 2026: every day of the year. During the festival of lights, 4 December 2026 to 14 March 2027 (https://www.morningcalm.co.kr/news/news01.php), 10:00-21:00 and on Saturdays to 23:00, last entry an hour before; on 24, 25 and 31 December and 1 January to 22:00 (https://www.morningcalm.co.kr/use/use02_view.php?idx=146). Otherwise 8:30-19:00 (https://www.morningcalm.co.kr/). 11,000 won, youths 8,500, children from 36 months 7,500; from 65 and the disabled 9,000, disabled children 6,500; people of Gapyeong 8,000 and 6,000; groups of 30 on weekdays 10,000, 7,500 and 6,500. Tickets at the gate alone. No pets, and no way back in"}
+  visible: something
+  address: "432 Sumogwon-ro, Sang-myeon, Gapyeong"
+  website: https://www.morningcalm.co.kr/
+  wikipedia_url: https://en.wikipedia.org/wiki/Garden_of_Morning_Calm
+  picture: "The Garden of Morning Calm.JPG"
+  outline: {osm: way/1070326918}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://www.morningcalm.co.kr/about/about01.php"
+  - "https://www.morningcalm.co.kr/about/about04.php"
+  - "https://www.morningcalm.co.kr/"
+  - "https://www.morningcalm.co.kr/news/news01.php"
+  - "https://www.morningcalm.co.kr/use/use01.php"
+  - "https://www.morningcalm.co.kr/use/use02_view.php?idx=146"
+  - "https://en.wikipedia.org/wiki/Garden_of_Morning_Calm"
+  - "https://ko.wikipedia.org/wiki/아침고요수목원"
+unmodelled:
+  - fact: "The festival of lights of the Garden of Morning Calm was first held in 2007 and comes every winter"
+    class: first-date
+    missing: "the first year of a yearly event told in the file of its place"
+notes: |
+  Thirty-three hectares of gardens at the foot of Mount Chungnyeongsan, 22 of them by now, with some 5,000 kinds of plants: one garden shows the Korean peninsula, others irises,
+  bonsai, herbs and wild flowers. The name is from the old byname of Korea, the land of the morning calm.
+  From December to March the gardens are lit by coloured lamps, on from 17:00 at Christmas and New Year.
+  The founder thought of it in 1992 by the English article, in 1993-1994 by the owner's page: teaching in America he had seen gardens of many countries and missed a Korean one. When money ran short the
+  couple sold their house and lived in a corner of the garden.
+  The Family Zoo of the same name, a kilometre away, is no part of it.

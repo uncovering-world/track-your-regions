@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q495286, whc: "977"}
+statements:
+  name: Gochang, Hwasun and Ganghwa Dolmen Sites
+  alias: [고창 화순 강화 고인돌 유적]
+  shape: none
+  placed_in:
+    - {value: South Korea > Incheon, source: "https://en.wikipedia.org/wiki/Gochang,_Hwasun_and_Ganghwa_Dolmen_Sites", note: "the dolmens on the island of Ganghwa"}
+    - {value: South Korea > North Jeolla Province > Gochang, source: "https://en.wikipedia.org/wiki/Gochang,_Hwasun_and_Ganghwa_Dolmen_Sites", note: "442 dolmens about the village of Maesan"}
+    - {value: South Korea > South Jeolla Province > Hwasun, source: "https://en.wikipedia.org/wiki/Gochang,_Hwasun_and_Ganghwa_Dolmen_Sites", note: "the valley between Hyosan-ri and Daesin-ri, 596 dolmens"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Gochang,_Hwasun_and_Ganghwa_Dolmen_Sites
+  picture: {value: "Korea-Hwasun Dolmen sites01.jpg", note: "the site at Hwasun"}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2000", source: "https://en.wikipedia.org/wiki/Gochang,_Hwasun_and_Ganghwa_Dolmen_Sites"}
+    criterion: [iii]
+    area_ha: {value: 51.65, source: "https://en.wikipedia.org/wiki/Gochang,_Hwasun_and_Ganghwa_Dolmen_Sites"}
+    buffer_ha: {value: 314.55, source: "https://en.wikipedia.org/wiki/Gochang,_Hwasun_and_Ganghwa_Dolmen_Sites"}
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Gochang,_Hwasun_and_Ganghwa_Dolmen_Sites"
+unmodelled: []
+notes: |
+  The World Heritage property 977, of three groups of prehistoric tombs far from each other: Ganghwa on an island off Incheon, Gochang and Hwasun in
+  the two Jeolla provinces of the south-west. The shape is none, since the parts are met
+  one by one and the property has no point.
+  The article gives 29 November 2000 for the decision in one place and 2 December in another, so the year alone is written.

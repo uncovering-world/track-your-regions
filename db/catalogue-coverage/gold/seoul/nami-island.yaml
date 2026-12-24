@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nami-island
+ids: {wikidata: Q487536}
+statements:
+  name: Nami Island
+  alias: [Namiseom, Namisum, Naminara Republic, 남이섬, 나미나라공화국, 南怡島]
+  shape: area
+  location: {lat: 37.79154, lon: 127.52544}
+  placed_in: {value: South Korea > Gangwon Province > Chuncheon, source: "https://ko.wikipedia.org/wiki/남이섬", note: "the ferry leaves from Gapyeong in Gyeonggi Province"}
+  founded: {from: "1944", source: "https://ko.wikipedia.org/wiki/남이섬", note: "an island since the Cheongpyeong Dam raised the river round the hill"}
+  construction:
+    - {from: "1965", until: "", source: "https://www.namisum.com/72", note: "the trees, planted by Min Byeong-do, who had bought the island"}
+    - {until: "1965", source: "https://ko.wikipedia.org/wiki/남이섬", note: "a mound and a memorial stone for General Nami over the heap of stones held to be his grave"}
+    - {until: "2010", source: "https://en.wikipedia.org/wiki/Namiseom", note: "the zip line from an 80 m tower in Gapyeong"}
+  use:
+    - {value: holiday resort, from: "1966", source: "https://ko.wikipedia.org/wiki/남이섬", note: "a tourist site by the ministry's list from June 1967 and a national one from March 1977 (https://www.namisum.com/72)"}
+    - {value: "Naminara Republic, a make-believe state", from: "2006-03-01", source: "https://ko.wikipedia.org/wiki/남이섬"}
+  access: {value: open, source: "https://www.namisum.com/276", note: "as of December 2026: every day of the year. 19,000 won with the boat both ways; pupils of middle and high school, from 70 and the badly disabled 16,000; from 36 months to primary school 13,000, and anyone before 8:00 or, in December-March, after 18:01; smaller children free. The first boat goes at 8:00 and the last at 21:00, back at 21:05, every 10-20 minutes by day and every 30 early and late, for a ride of 5 minutes (https://www.namisum.com/275). Motorboats, 10,000 won more, run from about April to November"}
+  visible: something
+  address: "1 Namiseom-gil, Namsan-myeon, Chuncheon"
+  website: https://www.namisum.com/
+  wikipedia_url: https://en.wikipedia.org/wiki/Namiseom
+  picture: "Namiseom 1.jpg"
+  outline: {osm: way/238212575}
+kinds:
+  natural-landmarks: {}
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://www.namisum.com/276"
+  - "https://www.namisum.com/275"
+  - "https://www.namisum.com/72"
+  - "https://www.namisum.com/71"
+  - "https://en.wikipedia.org/wiki/Namiseom"
+  - "https://ko.wikipedia.org/wiki/남이섬"
+  - "https://en.wikivoyage.org/wiki/Chuncheon"
+unmodelled: []
+notes: |
+  A half-moon of 43 hectares in the Bukhan River, known for its avenues of dawn redwoods and ginkgos. The series Winter Sonata was filmed
+  here, by the Korean article shown from December 2001, and brought visitors from all over Asia; by the Korean article 3.3 million people come in a year.
+  Its owner plays a state, and the passports it sells are tickets for a year, at 69,000 won. In 2024 it was registered as the first private garden of
+  Chuncheon.
+  General Nami was put to death as a traitor at 28, in the time of King Yejong. His official grave is at Hwaseong in Gyeonggi Province, not on
+  the island. A hotel, shows, workshops and a prayer room for Muslims are on it.

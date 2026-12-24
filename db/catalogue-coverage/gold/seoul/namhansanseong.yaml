@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: namhansanseong
+ids: {wikidata: Q562529, whc: "1439"}
+statements:
+  name: Namhansanseong
+  alias: [Namhansanseong Fortress, Namhan Mountain Fortress, South Han Mountain Fortress, 남한산성, 南漢山城]
+  shape: area
+  location: {lat: 37.47803, lon: 127.18419}
+  placed_in:
+    - {value: South Korea > Gyeonggi Province > Gwangju, source: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1263&menuId=3473", note: "300 of the 409 hectares, with the village and the palace"}
+    - {value: South Korea > Gyeonggi Province > Hanam, source: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1263&menuId=3473", note: "96 hectares"}
+    - {value: South Korea > Gyeonggi Province > Seongnam, source: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1263&menuId=3473", note: "13 hectares"}
+  stood: {from: "1626", source: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1265&menuId=3477", note: "on the site of a wall of 672"}
+  construction:
+    - {until: "0672", source: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1265&menuId=3477", note: "Jujangseong, the fortress of Silla on this site"}
+    - {from: "1621", until: "", source: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1265&menuId=3477", note: "the wall begun in stone under King Gwanghaegun, who was put off the throne before it was done (https://ko.wikipedia.org/wiki/남한산성)"}
+    - {from: "1624", until: "1626", source: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1265&menuId=3477", note: "the wall, from the 7th month of 1624 to the 11th of 1626"}
+    - {from: "1624", until: "1625", source: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1265&menuId=3477", note: "the temporary palace, Haenggung"}
+    - {until: "1638", source: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1265&menuId=3477", note: "the shrine of King Onjo, today Sungnyeoljeon; the main wall mended and enlarged in the same year"}
+    - {until: "1672", source: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1265&menuId=3477", note: "Jisudang, a pavilion by a pond"}
+    - {until: "1686", source: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1265&menuId=3477", note: "Bongamseong, the outer wall on the east; the name is the Korean article's, the owner's page calls it Hanbongseong"}
+    - {until: "1688", source: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1265&menuId=3477", note: "Hyeonjeolsa, a shrine to men who held out against peace with the Manchus; moved to where it is in 1711 (https://ko.wikipedia.org/wiki/남한산성)"}
+    - {until: "1693", source: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1265&menuId=3477", note: "Hanbongseong, the outer wall south-east of Bongamseong; envoys of the Qing had it pulled down in 1705, and it was built again in 1739 (https://ko.wikipedia.org/wiki/남한산성)"}
+    - {until: "1711", source: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1265&menuId=3477", note: "Jwajeon and Usil, stand-ins for the royal shrine and the altar of the state"}
+    - {until: "1719", source: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1265&menuId=3477", note: "Sinnamseong, an outwork on the south; the two towers there are of 1753 by the Korean article"}
+    - {until: "1751", source: "https://ko.wikipedia.org/wiki/남한산성", note: "Seojangdae, the western command post, rebuilt with two storeys and since called Sueojangdae"}
+    - {until: "1779", source: "https://ko.wikipedia.org/wiki/남한산성", note: "the north and the south gate rebuilt and named, and the parapets made of brick instead of tiles"}
+    - {until: "1896", source: "https://ko.wikipedia.org/wiki/남한산성", note: "Sueojangdae, the building of today"}
+    - {from: "1975", until: "1997", source: "https://ko.wikipedia.org/wiki/남한산성", note: "5.1 km of the wall rebuilt; the house over the south gate is of 1976"}
+    - {until: "2012", source: "https://ko.wikipedia.org/wiki/남한산성", note: "the temporary palace rebuilt"}
+  use:
+    - {value: fortress and refuge of the kings, from: "1626", until: "", source: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1263&menuId=3473", note: "no page read gives the end"}
+    - {value: seat of the county of Gwangju, from: "1626", until: "1917", source: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1265&menuId=3477", note: "the end is the English article's; the Korean one has 1627 for the start"}
+    - {value: provincial park, from: "1971-03-17", source: "https://ko.wikipedia.org/wiki/남한산성"}
+  length_km: {value: 12.4, source: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1263&menuId=3473", note: "all the walls; the main one is 7.545 km by the English article"}
+  access: {value: open, source: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1274&menuId=3486", note: "page of 10 September 2026: the fortress is free since 2007. The temporary palace costs 2,000 won at 19-64 and 1,000 at 7-18, in groups of 30 1,600 and 800; free to 6, from 65, in hanbok and for people of Gyeonggi. It opens at 10:00 and shuts at 17:00 in November-March, at 18:00 in April-October, tickets until half an hour before. A car pays 3,000 won, 5,000 on holidays"}
+  season_rule: {value: "The palace is closed on Mondays, save on public holidays", source: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1274&menuId=3486"}
+  visible: something
+  address: "Sanseong-ri, Namhansanseong-myeon, Gwangju"
+  website: "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1263&menuId=3473"
+  wikipedia_url: https://en.wikipedia.org/wiki/Namhansanseong
+  picture: {value: "Khitai5.jpg", note: "the command post Sueojangdae"}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2014", source: "https://de.wikipedia.org/wiki/Festung_Namhansanseong"}
+    criterion: [ii, iv]
+    area_ha: {value: 409.06, source: "https://de.wikipedia.org/wiki/Festung_Namhansanseong"}
+    buffer_ha: {value: 853.71, source: "https://de.wikipedia.org/wiki/Festung_Namhansanseong"}
+  castles-and-fortresses: {}
+sources:
+  - "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1263&menuId=3473"
+  - "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1265&menuId=3477"
+  - "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1274&menuId=3486"
+  - "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1280&menuId=3494"
+  - "https://en.wikipedia.org/wiki/Namhansanseong"
+  - "https://ko.wikipedia.org/wiki/남한산성"
+  - "https://de.wikipedia.org/wiki/Festung_Namhansanseong"
+unmodelled: []
+notes: |
+  A mountain fortress with a town inside it, south-east of Seoul, kept ready as the capital in time of war. General Yi Seo led the building of
+  1624-1626, with monks called up from all eight provinces. In the winter of 1636-1637 King Injo held out
+  in it against the Manchus for 45 days and gave himself up when the food ran short.
+  In 1907 the Japanese destroyed much of it, by the English article, to make it of less use to the Koreans; a stretch by the east gate went in the flood of 1925, and
+  the Korean War did more harm. The owner's page has the rest of the wall standing; the Korean article has parts of the main wall damaged in the north and the south.
+  The owner marks five walks, of 3 to 7.7 km: the longest goes round the whole main wall in 3 hours 20 minutes, the first from the north gate
+  over the west gate and Sueojangdae to the south gate in 1 hour 20. The outer walls to the north-east are on the third.
+  The page of fees names no hours for the walls.
