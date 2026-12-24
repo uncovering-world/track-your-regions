@@ -29,7 +29,7 @@ export interface ViewRecord {
   lon: number | null;
   lat: number | null;
   metadata: Record<string, unknown>;
-  /** Every picture the item carries at its best rank, as `pictureUrl` writes them (#1778). */
+  /** Every picture the item carries at its best rank, as `commonsPictureUrl` writes them (#1778). */
   itemPictures?: readonly string[];
 }
 

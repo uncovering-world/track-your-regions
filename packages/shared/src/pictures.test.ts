@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   PICTURE_HOSTS, isPictureHost, namesAPictureFile, isCommonsPath, isUploadHost, isDescriptionPage,
   HELD_CREDIT_FIELD, pictureCreditPartner, commonsUploadFileName, commonsFilePage,
+  commonsPictureAt, commonsPictureUrl,
 } from './pictures.js';
 
 describe('the picture hosts', () => {
@@ -94,5 +95,46 @@ describe("the Commons page about a picture's file (#657)", () => {
     expect(commonsFilePage('https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg')).toBeNull();
     expect(commonsFilePage('http://commons.wikimedia.org/wiki/Special:FilePath/Broken%E0%A4.jpg')).toBeNull();
     expect(commonsFilePage(null)).toBeNull();
+  });
+});
+
+describe('a Commons picture as the catalogue stores its address', () => {
+  it('escapes every character the query service escapes', () => {
+    expect(commonsPictureUrl('"Havis Amanda", la statue de la fontaine de Vallgren (Helsinki) (2744386193).jpg')).toBe(
+      'http://commons.wikimedia.org/wiki/Special:FilePath/%22Havis%20Amanda%22%2C%20la%20statue%20de%20la%20fontaine%20de%20Vallgren%20%28Helsinki%29%20%282744386193%29.jpg');
+    expect(commonsPictureUrl('Budapest Gellért socha svobody 1.jpg')).toBe(
+      'http://commons.wikimedia.org/wiki/Special:FilePath/Budapest%20Gell%C3%A9rt%20socha%20svobody%201.jpg');
+  });
+
+  it.each([
+    ['the page about the file', 'https://commons.wikimedia.org/wiki/File:Franz_Schubert_(1825).jpg'],
+    ['the page with a language and a fragment', ' https://commons.wikimedia.org/wiki/File:Franz_Schubert_(1825).jpg?uselang=de#metadata '],
+    ['the page with its colon escaped', 'https://commons.wikimedia.org/wiki/File%3AFranz_Schubert_%281825%29.jpg'],
+    ['the page on a phone', 'https://commons.m.wikimedia.org/wiki/File:Franz_Schubert_%281825%29.jpg'],
+    ['the file', 'http://commons.wikimedia.org/wiki/Special:FilePath/Franz%20Schubert%20(1825).jpg?width=800'],
+    ['the file on the upload host', 'https://upload.wikimedia.org/wikipedia/commons/0/0d/Franz_Schubert_%281825%29.jpg'],
+    ['the page with a port, and its host in capitals', 'HTTPS://Commons.Wikimedia.org:443/wiki/File:Franz_Schubert_(1825).jpg'],
+    ['a thumbnail of it', 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Franz_Schubert_%281825%29.jpg/330px-Franz_Schubert_%281825%29.jpg'],
+  ])('reads %s as one picture', (_what, address) => {
+    expect(commonsPictureAt(address)).toBe('http://commons.wikimedia.org/wiki/Special:FilePath/Franz%20Schubert%20%281825%29.jpg');
+  });
+
+  it.each([
+    ['nothing', ''],
+    ['a name alone', 'Franz Schubert.jpg'],
+    ['another site', 'https://example.org/wiki/File:Schubert.jpg'],
+    ['a host that only ends like Commons', 'https://commons.wikimedia.org.example.org/wiki/File:Schubert.jpg'],
+    ["a language edition's own file", 'https://en.wikipedia.org/wiki/File:Schubert.jpg'],
+    ["a language edition's upload", 'https://upload.wikimedia.org/wikipedia/en/0/0d/Schubert.jpg'],
+    ['a picture we host', '/images/schubert.jpg'],
+    ['a Commons page of no file', 'https://commons.wikimedia.org/wiki/Category:Franz_Schubert'],
+    ['a Commons page that only ends as a file does', 'https://commons.wikimedia.org/wiki/Category:Schubert.jpg'],
+    ['a file that is no picture', 'https://commons.wikimedia.org/wiki/File:Schubert.pdf'],
+    ['a name before the host', 'https://commons.wikimedia.org@example.org/wiki/File:Schubert.jpg'],
+    ['a path under a file', 'https://commons.wikimedia.org/wiki/File:Schubert.jpg/x.jpg'],
+    ['a script', 'javascript:alert(1)//commons.wikimedia.org/wiki/File:Schubert.jpg'],
+    ['a name that does not decode', 'https://commons.wikimedia.org/wiki/File:%E0%A4%A.jpg'],
+  ])('reads %s as none', (_what, address) => {
+    expect(commonsPictureAt(address)).toBeNull();
   });
 });

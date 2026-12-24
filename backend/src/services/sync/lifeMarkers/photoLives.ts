@@ -19,7 +19,7 @@
  */
 
 import { LIFE_ACTS, type LifeAct } from '@tyr/shared/commemorates';
-import { pictureUrl } from '../subset/values.js';
+import { commonsPictureUrl } from '@tyr/shared/pictures';
 import { isCommonsPictureUrl } from '../../../types/urlSafety.js';
 import type { ListedPerson } from '../../famousPeople/people.js';
 import type { MarkerPhoto } from './photoStore.js';
@@ -99,7 +99,7 @@ export function actsSaidOf(category: string, names: readonly string[]): LifeAct[
 
 /** The picture's address, where the file is one a page may show. */
 function pictureOfFile(file: string): string | null {
-  const url = pictureUrl(file);
+  const url = commonsPictureUrl(file);
   return isCommonsPictureUrl(url) ? url : null;
 }
 

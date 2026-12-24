@@ -39,7 +39,7 @@ import { writeFoundPicture } from './pictureRepair.js';
 import { heldSubset } from '../dumps/wikidata/subsetTables.js';
 import { entitiesOf } from './subset/entities.js';
 import { wikidataReaderOf } from './subset/reader.js';
-import { pictureUrl } from './subset/values.js';
+import { commonsPictureUrl } from '@tyr/shared/pictures';
 import { runningSyncs } from './types.js';
 import { makeWikidataPictureRepair } from './wikidataPictureRepair.js';
 
@@ -125,7 +125,7 @@ describe('a source whose runs read the local Wikidata copy (#3096)', () => {
 
     expect(entitiesOf).toHaveBeenCalledWith(['Q13186128']);
     expect(fetchEntityDetails).not.toHaveBeenCalled();
-    expect(writeFoundPicture).toHaveBeenCalledWith(expect.objectContaining({ id: 11389 }), pictureUrl(FILE), creditOnFilePage(pictureUrl(FILE)));
+    expect(writeFoundPicture).toHaveBeenCalledWith(expect.objectContaining({ id: 11389 }), commonsPictureUrl(FILE), creditOnFilePage(commonsPictureUrl(FILE)));
   });
 
   it('writes nothing where the copy holds no picture, though the live service may since', async () => {

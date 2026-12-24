@@ -1,18 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { articleUrl, bestStatements, outrankedStatements, pictureUrl, picturesOf, standingStatements, wktOf, yearOf } from './values.js';
+import { commonsPictureUrl } from '@tyr/shared/pictures';
+import { articleUrl, bestStatements, outrankedStatements, picturesOf, standingStatements, wktOf, yearOf } from './values.js';
 
 /** The values the syncs compare, spelled as WDQS spells them (#1459); the expected spellings are WDQS's own, from the run cache. */
 
 describe('values spelled as the live service spells them (#1459)', () => {
-  it('escapes a picture file as WDQS does', () => {
-    expect(pictureUrl('"Havis Amanda", la statue de la fontaine de Vallgren (Helsinki) (2744386193).jpg')).toBe(
-      'http://commons.wikimedia.org/wiki/Special:FilePath/%22Havis%20Amanda%22%2C%20la%20statue%20de%20la%20fontaine%20de%20Vallgren%20%28Helsinki%29%20%282744386193%29.jpg',
-    );
-    expect(pictureUrl('Budapest Gellért socha svobody 1.jpg')).toBe(
-      'http://commons.wikimedia.org/wiki/Special:FilePath/Budapest%20Gell%C3%A9rt%20socha%20svobody%201.jpg',
-    );
-  });
-
   it('escapes an English article as WDQS does', () => {
     expect(articleUrl('Pietà (Michelangelo)')).toBe('https://en.wikipedia.org/wiki/Piet%C3%A0_(Michelangelo)');
     expect(articleUrl('Colonne Vendôme')).toBe('https://en.wikipedia.org/wiki/Colonne_Vend%C3%B4me');
@@ -57,7 +49,7 @@ describe('values spelled as the live service spells them (#1459)', () => {
     const second = { id: 'g', value: 'Art Institute of Chicago, Illinois, Estados Unidos, 2012-10-20, DD 01.jpg' };
     const first = { id: 'h', value: 'Art Institute of Chicago (51575570710).jpg' };
     const deprecated = { id: 'i', value: 'Old.jpg', rank: 'deprecated' as const };
-    expect(picturesOf([second, first, deprecated, first])).toEqual([pictureUrl(first.value), pictureUrl(second.value)]);
+    expect(picturesOf([second, first, deprecated, first])).toEqual([commonsPictureUrl(first.value), commonsPictureUrl(second.value)]);
     expect(picturesOf(undefined)).toEqual([]);
   });
 
