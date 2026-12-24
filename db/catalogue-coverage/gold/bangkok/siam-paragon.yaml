@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: siam-paragon
+ids: {wikidata: Q972334}
+statements:
+  name: Siam Paragon
+  alias: [Paragon, สยามพารากอน]
+  shape: area
+  location: {lat: 13.74639, lon: 100.535}
+  placed_in: Thailand > Bangkok
+  construction: {until: "2005-12-09", source: "https://en.wikipedia.org/wiki/Siam_Paragon", note: "the day it opened. The hotel on the ground was pulled down in 2002"}
+  maker: {value: J+H Boiffils, role: architect, source: "https://en.wikipedia.org/wiki/Siam_Paragon"}
+  use: {value: shopping mall, from: "2005-12-09", source: "https://en.wikipedia.org/wiki/Siam_Paragon"}
+  access: {value: open, source: "https://www.siamparagon.co.th/contact", note: "10:00-22:00 daily, free (its own page, December 2026). The aquarium in its basements has a ticket of its own"}
+  visible: something
+  address: "991/1 Rama I Road, Pathum Wan, Bangkok"
+  website: "https://www.siamparagon.co.th/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Siam_Paragon"
+  stood: {from: "2005-12-09", source: "https://en.wikipedia.org/wiki/Siam_Paragon", note: "opened"}
+  picture: "Siam Paragon 06.23.jpg"
+  outline: {osm: way/781138575}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Siam_Paragon"
+  - "https://th.wikipedia.org/wiki/สยามพารากอน"
+  - "https://de.wikipedia.org/wiki/Siam_Paragon"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Siam_Square"
+  - "https://www.siamparagon.co.th/"
+  - "https://www.siamparagon.co.th/contact"
+unmodelled: []
+notes: |
+  The big, dear mall by Siam station, opened by Princess Sirindhorn. Siam Piwat and The Mall Group put 15 billion baht into it. It has ten floors, two of them underground, on 8.3 ha.
+  The Siam Intercontinental Hotel stood here before it, on ground that had belonged to Sa Pathum Palace.
+  Inside are a department store, cinemas, a hall for fairs and concerts, a floor of food and, in the two basements, the aquarium Sea Life Bangkok Ocean World. The inside was renewed from 2021 to the middle of 2024, and for its twentieth year new parts were opened from October to December 2025, among them a play park for children.
+  On 3 October 2023 a boy of 14 shot at people in the mall. Seven were hurt, of whom two died, by the English article; the Thai one has three dead and four hurt.

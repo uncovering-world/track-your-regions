@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-hua-lamphong
+ids: {wikidata: Q649644}
+statements:
+  name: Wat Hua Lamphong
+  alias: [Wat Hualamphong, Wat Wua Lamphong, วัดหัวลำโพง]
+  shape: point
+  location: {lat: 13.73193, lon: 100.52912}
+  placed_in: Thailand > Bangkok
+  use: {value: Buddhist temple, source: "https://en.wikipedia.org/wiki/Wat_Hua_Lamphong"}
+  access: {value: open, source: "https://yourthaiguide.com/bangkok-big-list-of-entry-fees/", note: "at any hour, 40 baht for foreigners by a guide's list of 2026; Wikivoyage has it free. Open to all, with covered shoulders and knees, and shoes off inside the halls (a guide to the temples of June 2026)"}
+  visible: something
+  address: "728 Rama IV Road, Si Phraya, Bang Rak, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Hua_Lamphong"
+  stood: true
+  picture: "Wat hua lamphong.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Hua_Lamphong"
+  - "https://th.wikipedia.org/wiki/วัดหัวลำโพง"
+  - "https://de.wikipedia.org/wiki/Wat_Hua_Lamphong"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+  - "https://yourthaiguide.com/bangkok-big-list-of-entry-fees/"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+unmodelled: []
+notes: |
+  A busy temple of the people by Sam Yan station, where few foreigners come. The ordination hall and the assembly hall stand on a platform one storey high.
+  Among its many shrines are one to King Rama V and one to the Hindu god Ganesha. People come to pay for coffins for the poor and to buy cattle free from slaughter. The Ruamkatanyu Foundation has its seat in the grounds.
+  It was called Wat Wua Lamphong. King Rama V gave it its name of today when he brought robes to its monks about 1904, and on 18 July 2002 it was made a royal temple of the third class. It was rebuilt in part in 1996, for the fiftieth year of the reign of Rama IX.
+  By the Thai article people who fled from Ayutthaya after its fall in 1767 settled here and later built the temple together, early in the Rattanakosin time.
+  No page read dates its foundation.

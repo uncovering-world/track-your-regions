@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pantip-plaza
+ids: {wikidata: Q2800701}
+statements:
+  name: Phenix
+  alias: [Phenix Pratunam, Pantip Plaza, "AEC Trade Center - Pantip Wholesale Destination", พันธุ์ทิพย์พลาซ่า, ฟีนิกซ์]
+  shape: point
+  location: {lat: 13.75, lon: 100.5375}
+  placed_in: Thailand > Bangkok
+  construction: {until: "1984-09-22", source: "https://th.wikipedia.org/wiki/พันธุ์ทิพย์พลาซ่า", note: "the day it opened"}
+  use:
+    - {value: shopping mall, from: "1984-09-22", until: "2020", source: "https://th.wikipedia.org/wiki/พันธุ์ทิพย์พลาซ่า"}
+    - {value: computer market, from: "1998", until: "2020", source: "https://th.wikipedia.org/wiki/พันธุ์ทิพย์พลาซ่า", note: "Pantip Plaza"}
+    - {value: wholesale market, from: "2020-11", until: "2024", source: "https://en.wikipedia.org/wiki/Pantip_Plaza", note: "the AEC Trade Center"}
+    - {value: food hall, from: "2024-06-26", source: "https://www.khaosodenglish.com/news/business/2024/06/26/pantip-pratunam-reborn-as-10b-baht-phenix-food-hub-in-bangkok/", note: "Phenix"}
+    - {value: supermarket, from: "2025-06-23", source: "https://www.assetworldcorp-th.com/en/newsroom/news-activities/935/awc-and-big-c-supercenter-unveil-big-c-at-phenix-in-pratunam-pioneering-a-new-hypermarket-format-integrating-retail-tourism-and-culinary-destination-in-central-bangkok-supporting-thailand-as-a-global-food-hub-for-both-b2c-and-b2b", note: "Big C, on more than 3,000 square metres"}
+  access: {value: open, source: "https://www.assetworldcorp-th.com/en/newsroom/news-activities/935/awc-and-big-c-supercenter-unveil-big-c-at-phenix-in-pratunam-pioneering-a-new-hypermarket-format-integrating-retail-tourism-and-culinary-destination-in-central-bangkok-supporting-thailand-as-a-global-food-hub-for-both-b2c-and-b2b", note: "free; the Big C in it 10:00-22:00 daily (June 2025)"}
+  visible: something
+  address: "604/3 Phetchaburi Road, Ratchathewi, Bangkok"
+  website: "https://www.assetworldcorp-th.com/en/portfolio/retails-and-wholesales/83/phenix"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pantip_Plaza"
+  stood: {from: "1984-09-22", source: "https://th.wikipedia.org/wiki/พันธุ์ทิพย์พลาซ่า", note: "opened"}
+  picture: "Pantip Plaza taken from Baiyoke Tower 2.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pantip_Plaza"
+  - "https://th.wikipedia.org/wiki/พันธุ์ทิพย์พลาซ่า"
+  - "https://www.khaosodenglish.com/news/business/2024/06/26/pantip-pratunam-reborn-as-10b-baht-phenix-food-hub-in-bangkok/"
+  - "https://www.assetworldcorp-th.com/en/newsroom/news-activities/935/awc-and-big-c-supercenter-unveil-big-c-at-phenix-in-pratunam-pioneering-a-new-hypermarket-format-integrating-retail-tourism-and-culinary-destination-in-central-bangkok-supporting-thailand-as-a-global-food-hub-for-both-b2c-and-b2b"
+  - "https://www.assetworldcorp-th.com/en/portfolio/retails-and-wholesales/83/phenix"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Pratunam"
+unmodelled: []
+notes: |
+  From 1998 to 2020 this was where Bangkok bought computers, software and spare parts, second-hand ones too. Fewer people came after a rebuilding of 2018 than had been hoped, and Pantip Plaza no longer trades here under that name.
+  Its owner, Asset World, tried a wholesale centre in 2020 and in June 2024 opened Phenix, 69,000 square metres of food halls and food trade, after a refit for a billion baht. The owner's page still lists it in December 2026.
+  By the Thai article it was called Excel when it opened. Pantip was named after M.R. Phanthip Paribatra, the lady of the Suan Pakkad Palace.
+  The picture shows it as Pantip Plaza.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: terminal-21
+ids: {wikidata: Q138512712}
+statements:
+  name: Terminal 21 Asok
+  alias: [Terminal 21, Terminal21, เทอร์มินอล 21 อโศก]
+  shape: point
+  location: {lat: 13.7375, lon: 100.56056}
+  placed_in: Thailand > Bangkok
+  within: {value: sukhumvit, source: "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"}
+  construction: {from: "2006~", until: "2011", source: "https://th.wikipedia.org/wiki/เทอร์มินอล_21_อโศก", note: "begun in 2006 or 2007"}
+  use: {value: shopping mall, from: "2011-10-11", source: "https://th.wikipedia.org/wiki/เทอร์มินอล_21_อโศก"}
+  access: {value: open, source: "https://www.terminal21.co.th/", note: "10:00-22:00 daily, free (December 2026)"}
+  visible: something
+  address: "288 Sukhumvit Soi 19, Khlong Toei Nuea, Watthana, Bangkok"
+  website: "https://www.terminal21.co.th/asok/"
+  wikipedia_url: "https://th.wikipedia.org/wiki/เทอร์มินอล_21_อโศก"
+  stood: {from: "2011-10-11", source: "https://th.wikipedia.org/wiki/เทอร์มินอล_21_อโศก", note: "opened"}
+  picture: "Terminal 21 Asok Bangkok 20202021.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://th.wikipedia.org/wiki/เทอร์มินอล_21_อโศก"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"
+  - "https://www.terminal21.co.th/asok/"
+  - "https://www.terminal21.co.th/"
+unmodelled: []
+notes: |
+  A mall made up as an airport, by Asok station: each floor is dressed as a city, among them Rome, Paris, Tokyo, London, Istanbul and San Francisco.
+  It has nine floors under a tower of a hotel and serviced flats. The cheap food court Pier 21 brings many of its guests.
+  A showroom for Volvo cars stood here before. The number is that of Soi 21, Asok Montri Road, beside it.
+  No page read names an architect.

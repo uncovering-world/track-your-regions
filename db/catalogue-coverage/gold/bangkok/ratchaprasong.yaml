@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ratchaprasong
+ids: {wikidata: Q1138282}
+statements:
+  name: Ratchaprasong
+  alias: [Ratchaprasong Intersection, Rajprasong, ราชประสงค์, แยกราชประสงค์]
+  shape: point
+  location: {lat: 13.74447, lon: 100.54024}
+  placed_in: Thailand > Bangkok
+  use: {value: road crossing, from: "1921", source: "https://th.wikipedia.org/wiki/ราชประสงค์"}
+  access: {value: open, note: "a crossing of three roads, with a walkway above the street from Chit Lom station to Siam and Pratunam"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ratchaprasong"
+  stood: {from: "1921", source: "https://th.wikipedia.org/wiki/ราชประสงค์", note: "a crossing of four arms since Phloen Chit Road was cut; Ratchadamri Road had opened in 1902"}
+  picture: "Ratchaprasong.jpg"
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Ratchaprasong"
+  - "https://th.wikipedia.org/wiki/ราชประสงค์"
+  - "https://de.wikipedia.org/wiki/Ratchaprasong"
+unmodelled: []
+notes: |
+  The crossing of Rama I, Phloen Chit and Ratchadamri roads, and the name of the shopping district round it: CentralWorld, Gaysorn, the Erawan Shrine and the big hotels stand on its corners.
+  It is called the crossing of the gods for its Hindu shrines, six by one part of the Thai article, eight by another, and nine by the English one. From Christmas to New Year it is hung with lights.
+  The red-shirt protesters, followers of the ousted prime minister Thaksin Shinawatra, held the crossing from 3 April to 19 May 2010, when the army drove them out. About 90 people died in the city that spring. On 17 August 2015 the bomb at the Erawan Shrine on its corner killed 20 people. Crowds of the democracy movement gathered here again in 2020 and 2021.

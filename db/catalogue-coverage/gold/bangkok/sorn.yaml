@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sorn
+ids: {wikidata: Q95588600}
+statements:
+  name: Sorn
+  alias: [Sorn Fine Southern Cuisine, ศรณ์]
+  shape: point
+  location: {lat: 13.7231, lon: 100.5685}
+  placed_in: Thailand > Bangkok
+  within: {value: sukhumvit, source: "https://sornfinesouthern.com/"}
+  use: {value: restaurant, from: "2018", source: "https://en.wikipedia.org/wiki/Sorn_(restaurant)"}
+  access: {value: open, source: "https://th.wikipedia.org/wiki/ศรณ์", note: "dinner only, by booking on its site. No page read gives a price"}
+  visible: something
+  address: "56 Sukhumvit Soi 26, Khlong Tan, Khlong Toei, Bangkok"
+  website: "https://sornfinesouthern.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sorn_(restaurant)"
+  founded: {from: "2018", source: "https://en.wikipedia.org/wiki/Sorn_(restaurant)", note: "in June by the box of the English article, on 9 May by that of the Thai one"}
+  stood: true
+  picture: {rule: "the two-storey house in Soi 26, or a dish of southern Thai food served there", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sorn_(restaurant)"
+  - "https://th.wikipedia.org/wiki/ศรณ์"
+  - "https://sornfinesouthern.com/"
+  - "https://en.wikipedia.org/wiki/List_of_Michelin-starred_restaurants_in_Thailand"
+unmodelled: []
+notes: |
+  The cooking of the south of Thailand, hot and sour, in a restored house of two storeys. Nearly everything comes from the south, the water and the charcoal too; curry pastes are pounded by hand and rice is steamed in clay pots. The chef, Supaksorn Jongsiri, called Ice, learnt it from his grandmother in Nakhon Si Thammarat; he founded the restaurant with Yodkwan Yupoompruek and named it after his son.
+  It was the first restaurant in Thailand with three Michelin stars: one in the guide of 2019, two from 2020 to 2024, and three from 2025 to 2027.
+  Asia's 50 Best Restaurants had it second in 2022.
+  The house is older than the restaurant and was done up for it; no page read dates it or names a designer.

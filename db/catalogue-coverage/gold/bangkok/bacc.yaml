@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bacc
+ids: {wikidata: Q1130188}
+statements:
+  name: Bangkok Art and Culture Centre
+  alias: [BACC, หอศิลปวัฒนธรรมแห่งกรุงเทพมหานคร, หอศิลป์กรุงเทพฯ]
+  shape: point
+  location: {lat: 13.7467, lon: 100.53022}
+  placed_in: Thailand > Bangkok
+  construction: {from: "2005", until: "2008-07-29", source: "https://en.wikipedia.org/wiki/Bangkok_Art_and_Culture_Centre", note: "the day it opened. The design was chosen in 1996, the project stopped in 2001 and taken up again on 19 August 2005 (the Thai article)"}
+  maker: {value: Robert G. Boughey & Associates, role: architect, source: "https://th.wikipedia.org/wiki/หอศิลปวัฒนธรรมแห่งกรุงเทพมหานคร"}
+  use: {value: arts centre, from: "2008-07-29", source: "https://en.wikipedia.org/wiki/Bangkok_Art_and_Culture_Centre"}
+  access: {value: open, source: "https://yourthaiguide.com/bangkok-big-list-of-entry-fees/", note: "10:00-21:00 Tuesday to Sunday, free (a guide's list of 2026). The Thai article has 10:00-20:00"}
+  season_rule: {value: "closed on Mondays", source: "https://en.wikipedia.org/wiki/Bangkok_Art_and_Culture_Centre"}
+  visible: something
+  address: "939 Rama I Road, Wang Mai, Pathum Wan, Bangkok"
+  website: {value: "http://www.bacc.or.th/", source: "https://en.wikipedia.org/wiki/Bangkok_Art_and_Culture_Centre", note: "not opened: its site refuses programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bangkok_Art_and_Culture_Centre"
+  founded: {from: "2008-07-29", source: "https://en.wikipedia.org/wiki/Bangkok_Art_and_Culture_Centre", note: "opened"}
+  stood: {from: "2008-07-29", source: "https://en.wikipedia.org/wiki/Bangkok_Art_and_Culture_Centre", note: "opened. The royal opening was on 19 August 2009 (the Thai article)"}
+  picture: "Bangkok Art and Culture Centre building.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bangkok_Art_and_Culture_Centre"
+  - "https://th.wikipedia.org/wiki/หอศิลปวัฒนธรรมแห่งกรุงเทพมหานคร"
+  - "https://de.wikipedia.org/wiki/Kunst-_und_Kulturzentrum_Bangkok"
+  - "https://yourthaiguide.com/bangkok-big-list-of-entry-fees/"
+unmodelled: []
+notes: |
+  The city's own house for contemporary art, at the corner opposite MBK Center: nine floors in a round building, joined by a ramp that winds upward, with shows, a library, a theatre, cafes and small shops for books and craft.
+  Artists fought for it for years. The city took the project up in 1995, a later governor wanted a shopping building instead and stopped it in 2001, and the next governor brought it back.
+  In the summer of 2025 works in the show Constellation of Complicity, on exiles and authoritarian states, were taken down or covered after officials came from the Chinese embassy.

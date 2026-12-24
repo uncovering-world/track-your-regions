@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: madame-tussauds-bangkok
+statements:
+  name: Madame Tussauds Bangkok
+  alias: [พิพิธภัณฑ์หุ่นขี้ผึ้งมาดามทุสโซ]
+  shape: point
+  location: {value: {lat: 13.74649, lon: 100.53173}, source: "https://en.wikivoyage.org/wiki/Bangkok/Siam_Square"}
+  placed_in: Thailand > Bangkok
+  within: {value: siam-discovery, source: "https://www.madametussauds.com/bangkok/en/plan-your-visit/before-you-visit/how-to-get-here/", note: "on the fourth floor; on the sixth in 2010"}
+  use: {value: museum, from: "2010", source: "https://en.wikipedia.org/wiki/Madame_Tussauds"}
+  access: {value: open, source: "https://www.madametussauds.com/bangkok/en/tickets/", note: "10:00-20:00 daily, last entry 19:00. 990 baht by a guide's list of 2026, a child of 2 to 11 from 690 baht online on its own page, with Sea Life from 899 baht (December 2026)"}
+  visible: something
+  address: "4th floor, Siam Discovery, 989 Rama I Road, Pathum Wan, Bangkok"
+  website: "https://www.madametussauds.com/bangkok/en/"
+  founded: {from: "2010", source: "https://en.wikipedia.org/wiki/Madame_Tussauds", note: "a report of that October set the opening for 4 December"}
+  stood: {from: "1997-04-08", source: "https://th.wikipedia.org/wiki/สยามดิสคัฟเวอรี", note: "the mall it is in"}
+  picture: {rule: "wax figures in the rooms, or the entrance in Siam Discovery with the museum's name", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://www.madametussauds.com/bangkok/en/"
+  - "https://www.madametussauds.com/bangkok/en/tickets/"
+  - "https://www.madametussauds.com/bangkok/en/plan-your-visit/before-you-visit/how-to-get-here/"
+  - "https://www.bangkokpost.com/life/arts-and-entertainment/199091/madame-tussauds-launching-in-bangkok"
+  - "https://yourthaiguide.com/bangkok-big-list-of-entry-fees/"
+  - "https://th.wikipedia.org/wiki/สยามดิสคัฟเวอรี"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Siam_Square"
+  - "https://en.wikipedia.org/wiki/Madame_Tussauds"
+unmodelled: []
+notes: |
+  Bangkok's branch of the London waxworks, made with 500 million baht in rooms where a cinema had closed in January 2010. More than 70 figures were announced for the opening.
+  Film stars, singers and sportsmen stand beside Thai figures: among those announced were the prime minister and writer Kukrit Pramoj, the boxer Khaosai Galaxy and the film actor Mitr Chaibancha. A royal hall was planned for the parents of kings Rama VIII and Rama IX.

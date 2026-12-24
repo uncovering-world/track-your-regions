@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: victory-monument
+ids: {wikidata: Q2063737}
+statements:
+  name: Victory Monument
+  alias: [Anusawari Chai Samoraphum, อนุสาวรีย์ชัยสมรภูมิ]
+  shape: point
+  location: {lat: 13.76492, lon: 100.53829}
+  placed_in: Thailand > Bangkok
+  construction: {from: "1941-06-24", until: "1942-06-24", source: "https://th.wikipedia.org/wiki/อนุสาวรีย์ชัยสมรภูมิ", note: "the days of the first stone and of the opening. The English article has it put up in June 1941"}
+  maker:
+    - {value: Mom Luang Pum Malakul, role: architect, source: "https://th.wikipedia.org/wiki/อนุสาวรีย์ชัยสมรภูมิ"}
+    - {value: Sitthidet Saenghiran, role: artist, source: "https://th.wikipedia.org/wiki/อนุสาวรีย์ชัยสมรภูมิ", note: "statues"}
+    - {value: Anuchit Saengduean, role: artist, source: "https://th.wikipedia.org/wiki/อนุสาวรีย์ชัยสมรภูมิ", note: "statues"}
+    - {value: Phiman Mulprasuk, role: artist, source: "https://th.wikipedia.org/wiki/อนุสาวรีย์ชัยสมรภูมิ", note: "statues"}
+    - {value: Chaem Khaomichue, role: artist, source: "https://th.wikipedia.org/wiki/อนุสาวรีย์ชัยสมรภูมิ", note: "statues"}
+  use: {value: monument, from: "1942-06-24", source: "https://th.wikipedia.org/wiki/อนุสาวรีย์ชัยสมรภูมิ"}
+  access: {value: open, note: "in the middle of a roundabout, seen free at any hour from the walkway above the road"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Victory_Monument_(Bangkok)"
+  commemorates: {value: Q780845, source: "https://en.wikipedia.org/wiki/Victory_Monument_(Bangkok)", note: "the Franco-Thai War of 1940 and 1941"}
+  stood: {from: "1942-06-24", source: "https://th.wikipedia.org/wiki/อนุสาวรีย์ชัยสมรภูมิ"}
+  picture: "VictoryMonumentBKK.JPG"
+kinds:
+  monuments-and-memorials: {type: monument}
+sources:
+  - "https://en.wikipedia.org/wiki/Victory_Monument_(Bangkok)"
+  - "https://th.wikipedia.org/wiki/อนุสาวรีย์ชัยสมรภูมิ"
+  - "https://de.wikipedia.org/wiki/Siegesdenkmal_(Bangkok)"
+unmodelled:
+  - fact: "The five statues are the work of Corrado Feroci (Silpa Bhirasri) himself by the English and German articles, and of his pupils under his eye by the Thai one"
+    class: attributed-maker
+    missing: "two rival makers of one work"
+notes: |
+  Five bayonets set together as an obelisk about 50 m high, with bronze figures of a soldier, a sailor, an airman, a policeman and a civilian at the foot. It stands in the busiest roundabout of the north of the city, a hub of buses. The city has been renewing the walkways round it since 2025 and meant to finish in the middle of 2026.
+  It honours the Thais who died in the war with French Indochina of 1940 and 1941. Fifty-nine Thais died in it by the Thai and German articles, 54 by the English one, and the names of the dead of later wars were added: 801 in all by the Thai article, 656 by the English one; 160 stood there at first. Ashes of the dead are kept in it.
+  The four sculptors named are among the pupils of Silpa Bhirasri, the Italian Corrado Feroci, who guided them. The English and German articles give the statues to Feroci himself, and by the English one he disliked the whole and called it the victory of embarrassment.
+  After the Allies won in 1945 Thailand had to give back the land won in that war.

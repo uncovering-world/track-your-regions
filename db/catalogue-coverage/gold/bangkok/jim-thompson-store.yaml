@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jim-thompson-store
+statements:
+  name: Jim Thompson Main Store
+  alias: [Jim Thompson Store, Jim Thompson Surawong]
+  shape: point
+  location: {value: {lat: 13.73039, lon: 100.53351}, source: "https://en.wikivoyage.org/wiki/Bangkok/Silom"}
+  placed_in: Thailand > Bangkok
+  use: {value: silk shop, source: "https://www.inyourpocket.com/thailand/bangkok/venues/jim-thompson-main-store"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Silom", note: "9:00-21:00 daily, free (read in December 2026)"}
+  visible: something
+  address: "9 Surawong Road, Bang Rak, Bangkok"
+  website: "https://www.jimthompson.com/pages/stores"
+  founded: {from: "1951", source: "https://www.jimthompson.com/pages/timeline", note: "the Thai Silk Company. The brand's own page about itself has 1950, the English article on Thompson 1948"}
+  stood: true
+  picture: {rule: "the front of the shop on Surawong Road or its rooms with silks", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  shops: {}
+sources:
+  - "https://www.inyourpocket.com/thailand/bangkok/venues/jim-thompson-main-store"
+  - "https://www.jimthompson.com/pages/timeline"
+  - "https://www.jimthompson.com/pages/about"
+  - "https://www.jimthompson.com/pages/stores"
+  - "https://en.wikipedia.org/wiki/Jim_Thompson_(designer)"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+unmodelled: []
+notes: |
+  The first shop of the silk firm and still its chief one, by a guide of the city. Scarves, ties, cushion covers and cloth by the metre fill four floors, and a cafe on the second serves Thai food.
+  Jim Thompson, an American, made Thai silk known abroad: the costumes of the musical The King and I were cut from it in 1951. He vanished in Malaysia in 1967, and the firm went on without him. His home is a museum near Siam.
+  Jim Thompson opened the shop himself (the same guide, which bears no date); the firm's own list of shops shows its addresses only to a browser, so that it trades today rests on that guide and on Wikivoyage.
+  No page read dates the shop on Surawong Road.

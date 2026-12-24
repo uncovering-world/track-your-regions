@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: platinum-fashion-mall
+ids: {wikidata: Q686825}
+statements:
+  name: The Platinum Fashion Mall
+  alias: [Platinum Fashion Mall, Platinum, เดอะ แพลทินัม แฟชั่นมอลล์]
+  shape: area
+  location: {lat: 13.75, lon: 100.53944}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {until: "2006~", source: "https://platinumfashionmall.com/", note: "the first building"}
+    - {until: "2011-03", source: "https://en.wikipedia.org/wiki/Platinum_Fashion_Mall", note: "the second building"}
+  use: {value: shopping mall, from: "2006~", source: "https://platinumfashionmall.com/"}
+  access: {value: open, source: "https://platinumfashionmall.com/contact/", note: "9:00-20:00 daily, free (December 2026)"}
+  visible: something
+  address: "222/1398 Phetchaburi Road, Ratchathewi, Bangkok"
+  website: "https://platinumfashionmall.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Platinum_Fashion_Mall"
+  stood: {from: "2006~", source: "https://platinumfashionmall.com/", note: "opened: the mall itself kept its 20th anniversary in 2026. The English article has 2000"}
+  picture: "Platinum Fashion Mall (I).jpg"
+  outline: {osm: way/31141613}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Platinum_Fashion_Mall"
+  - "https://platinumfashionmall.com/"
+  - "https://platinumfashionmall.com/about/"
+  - "https://platinumfashionmall.com/contact/"
+unmodelled: []
+notes: |
+  An indoor clothes market in Pratunam, with more than 2,500 small shops by its own page. They sell wholesale and by the piece.
+  The first building has six floors of shops with flats above; the second was finished in 2011. Its floors are named after shopping streets, from Ginza to Orchard, and the top one is for food.
+  No page read names an architect.

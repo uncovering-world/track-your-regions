@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: centralworld
+ids: {wikidata: Q3270302}
+statements:
+  name: CentralWorld
+  alias: [Central World, World Trade Center, Central World Plaza, เซ็นทรัลเวิลด์]
+  shape: area
+  location: {lat: 13.74694, lon: 100.53972}
+  placed_in: Thailand > Bangkok
+  within: {value: ratchaprasong, source: "https://en.wikipedia.org/wiki/Ratchaprasong"}
+  construction:
+    - {until: "1989-12-03", source: "https://th.wikipedia.org/wiki/เซ็นทรัลเวิลด์", note: "the World Trade Center; the day it opened. The German article has 7 April 1990"}
+    - {until: "2004-12", source: "https://en.wikipedia.org/wiki/CentralWorld", note: "the office tower, 45 floors and 204 m"}
+    - {until: "2006-07-21", source: "https://th.wikipedia.org/wiki/เซ็นทรัลเวิลด์", note: "rebuilt and made larger; the day it opened in part. The royal opening was on 8 November 2007"}
+    - {from: "2010", until: "2012-01-06", source: "https://en.wikipedia.org/wiki/CentralWorld", note: "the burnt part rebuilt; the mall itself was open again on 28 September 2010, and the Zen store on the last day given"}
+  maker: {value: Altoon + Porter, role: architect, source: "https://en.wikipedia.org/wiki/CentralWorld", note: "the rebuilding of the 2000s"}
+  use: {value: shopping mall, from: "1989-12-03", source: "https://th.wikipedia.org/wiki/เซ็นทรัลเวิลด์", note: "with an office tower and a hotel"}
+  access: {value: open, source: "https://www.centralworld.co.th/en", note: "10:00-22:00 daily, free (December 2026)"}
+  visible: something
+  address: "999/9 Rama I Road, Pathum Wan, Bangkok"
+  website: "https://www.centralworld.co.th/en"
+  wikipedia_url: "https://en.wikipedia.org/wiki/CentralWorld"
+  stood: {from: "1989-12-03", source: "https://th.wikipedia.org/wiki/เซ็นทรัลเวิลด์", note: "opened as the World Trade Center"}
+  picture: "CentralWorld-2015.jpg"
+  outline: {osm: way/157482067}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/CentralWorld"
+  - "https://th.wikipedia.org/wiki/เซ็นทรัลเวิลด์"
+  - "https://de.wikipedia.org/wiki/CentralWorld"
+  - "https://en.wikipedia.org/wiki/Ratchaprasong"
+  - "https://www.centralworld.co.th/en"
+  - "https://www.centralworld.co.th/en/about"
+unmodelled: []
+notes: |
+  One of the largest malls in the world: seven floors, more than 500 shops and, by its own page, 830,000 square metres. The square before it is where Bangkok counts down to the New Year.
+  Phetchabun Palace stood here before. The World Trade Center opened with the store Zen, and Isetan followed in 1992 and stayed until 31 August 2020. Central Pattana took the unfinished place over in 2002 and called it Central World Plaza, and CentralWorld since the rebuilding of 2006 (2007 by the English article, 2005 by the German one). Zen became the store Central in December 2019.
+  On 19 May 2010, when the army ended the red-shirt protest at the crossing, the mall was set on fire. It burnt for over ten hours, a third of it was lost and the part with the Zen store fell in; the two men tried for it were acquitted (the Thai article).
+  Another fire, on 10 April 2019, on the side of the hotel and the convention hall, killed at least two people by the English article and three by the Thai one.
+  Before the mall is a shrine called the Trimurti, though its figure is a five-faced Shiva; young people come to it on Thursday evenings to ask for luck in love (the English article on Ratchaprasong).

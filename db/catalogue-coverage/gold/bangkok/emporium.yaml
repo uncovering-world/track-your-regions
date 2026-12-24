@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q2521716}
+statements:
+  name: Emporium
+  alias: [The Emporium, เอ็มโพเรียม]
+  shape: area
+  location: {lat: 13.7307, lon: 100.5689}
+  placed_in: Thailand > Bangkok
+  within: {value: sukhumvit, source: "https://en.wikipedia.org/wiki/Emporium_(Bangkok)"}
+  construction: {from: "1994", until: "1997-07-27", source: "https://th.wikipedia.org/wiki/เอ็มโพเรียม", note: "the day it opened"}
+  maker: {value: J+H Boiffils, role: architect, source: "https://en.wikipedia.org/wiki/Emporium_(Bangkok)"}
+  use: {value: shopping mall, from: "1997-07-27", source: "https://en.wikipedia.org/wiki/Emporium_(Bangkok)", note: "with a tower of offices and a hotel"}
+  access: {value: open, source: "https://www.emporium.co.th/about-us/", note: "10:00-22:00 daily, free (December 2026)"}
+  visible: something
+  address: "622 Sukhumvit Road, at Phrom Phong station, Khlong Tan, Khlong Toei, Bangkok"
+  website: "https://www.emporium.co.th/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Emporium_(Bangkok)"
+  stood: {from: "1997-07-27", source: "https://en.wikipedia.org/wiki/Emporium_(Bangkok)", note: "opened"}
+  picture: "Emporium Bangkok 2020.jpg"
+  outline: {osm: way/1195022785}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Emporium_(Bangkok)"
+  - "https://th.wikipedia.org/wiki/เอ็มโพเรียม"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"
+  - "https://www.emporium.co.th/about-us/"
+unmodelled: []
+notes: |
+  The first luxury mall of Bangkok, opened by The Mall Group in the middle of the money crisis of 1997, on the corner of Sukhumvit Soi 24 beside Benchasiri Park. It holds a department store, a food hall and a small cinema with deep seats, under a tower of offices and hotel flats.
+  It was done up from 2011 to 2014 and again from 2022 to 2024, when most of its shops moved over to its sisters and four fifths of it became one department store. No page read names a designer of either refit.
+  It faces EmQuartier across Sukhumvit Road, and a walkway at the station joins them. The survey has the two on one line, whose file is `emquartier-emporium`.

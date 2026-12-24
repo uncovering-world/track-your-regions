@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khlong-toei-market
+ids: {wikidata: Q15237864}
+statements:
+  name: Khlong Toei Market
+  alias: [Klong Toey Market, Talat Khlong Toei, ตลาดคลองเตย]
+  shape: area
+  location: {lat: 13.71806, lon: 100.56056}
+  placed_in: Thailand > Bangkok
+  use: {value: food market, source: "https://en.wikipedia.org/wiki/Khlong_Toei_Market"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/khlong-toei-market", note: "day and night, free (October 2026). Both encyclopedia articles have 6:00-2:00"}
+  visible: something
+  address: "Rama IV Road, Khlong Toei, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khlong_Toei_Market"
+  stood: true
+  picture: "Klong Toey Market Bangkok.jpg"
+  outline: {osm: relation/20443109}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Khlong_Toei_Market"
+  - "https://th.wikipedia.org/wiki/ตลาดคลองเตย"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/khlong-toei-market"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"
+unmodelled: []
+notes: |
+  The largest fresh market of Bangkok, where cooks and restaurants buy: meat, fish, vegetables, fruit and dry goods at Thai prices, loud and wet underfoot. It is a place of work and not made for visitors.
+  No page read dates it.

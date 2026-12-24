@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: health-land
+statements:
+  name: Health Land Asoke
+  alias: [Health Land, Health Land Spa & Massage, เฮลท์แลนด์ อโศก]
+  shape: point
+  location: {value: {lat: 13.7408, lon: 100.5608}, source: "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"}
+  placed_in: Thailand > Bangkok
+  within: {value: sukhumvit, source: "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"}
+  use: {value: massage house, source: "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/wellness-spas/bangkok/health-land-spa-massage-asoke", note: "9:00-23:00 daily, best booked a day ahead (October 2026). Treatments 350 to 950 baht (Wikivoyage, read in December 2026)"}
+  visible: something
+  address: "55/5 Soi 1, off Sukhumvit Soi 21 (Asok Montri Road), Watthana, Bangkok"
+  website: "https://www.healthlandspa.com/"
+  stood: true
+  picture: {rule: "the house of the Asoke branch, in the colonial manner, with its name", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  baths-and-spas: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"
+  - "https://www.visitthailandtoday.com/wellness-spas/bangkok/health-land-spa-massage-asoke"
+unmodelled:
+  - fact: "Health Land is a chain of massage houses with several branches in Bangkok; the one at Asoke stands for it."
+    class: one-of-many-places
+    missing: "one name that stands for several places of equal rank"
+notes: |
+  The best known chain for a plain, good Thai massage at a middling price. This branch, a big house in the colonial manner off Asok Montri Road, is its chief one by a guide of October 2026.
+  Guests get a room to themselves. Two hours of traditional Thai massage is what most people come for; foot massage and oils are offered too.
+  No page read dates it.

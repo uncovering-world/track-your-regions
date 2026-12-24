@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lumphini-park
+ids: {wikidata: Q977437}
+statements:
+  name: Lumphini Park
+  alias: [Lumpini Park, Lumpinee Park, Suan Lumphini, สวนลุมพินี, สวนลุม]
+  shape: area
+  location: {lat: 13.73111, lon: 100.54167}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {until: "1925", source: "https://en.wikipedia.org/wiki/Lumphini_Park", note: "the clock tower"}
+    - {from: "1941-01-01", until: "1942-03-27", source: "https://th.wikipedia.org/wiki/สวนลุมพินี", note: "the statue of King Rama VI: the days the casting began and it was unveiled"}
+  maker:
+    - {value: Mario Tamagno, role: architect, source: "https://th.wikipedia.org/wiki/สวนลุมพินี", note: "the clock tower in the Chinese manner, of 1925"}
+    - {value: Silpa Bhirasri, role: artist, source: "https://th.wikipedia.org/wiki/สวนลุมพินี", note: "the statue of King Rama VI, unveiled on 27 March 1942"}
+  use: {value: public park, from: "1925", source: "https://th.wikipedia.org/wiki/สวนลุมพินี"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Lumphini_Park", note: "4:30-21:00 daily, free. The Thai article closes it at 22:00. Bicycles only from 10:00 to 15:00"}
+  visible: something
+  address: "Rama IV Road, between Ratchadamri and Witthayu roads, Pathum Wan, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lumphini_Park"
+  stood: {from: "1925", source: "https://th.wikipedia.org/wiki/สวนลุมพินี", note: "open since then, by the article; it says too that a rubbish ground and an amusement park, from 7 November 1929 to April 1934, lay on part of the land, and that the city laid it out as a park from 1935"}
+  picture: "Aerial view of Lumphini Park.jpg"
+  outline: {osm: way/23483299}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Lumphini_Park"
+  - "https://th.wikipedia.org/wiki/สวนลุมพินี"
+  - "https://de.wikipedia.org/wiki/Lumphini-Park"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+unmodelled: []
+notes: |
+  The oldest public park of Thailand, 57.6 ha of lawns, trees and lakes between the office towers, where people run, cycle and hire swan boats on the lake. About 400 water monitors, big lizards, live in it.
+  King Rama VI gave the land in 1925 for a great fair of Siamese crafts. The lake was dug and roads laid, but he died two months before the opening and the fair was called off. The name is that of the Buddha's birthplace in Nepal. His statue stands at the south-western gate.
+  Japanese troops camped here in the Second World War. Crowds of protest filled the park in 2006 and in 2013 and 2014.
+  The Green Bridge, a walkway of 1.3 km, leads to Benjakitti Park. The Red Cross Fair has been held here since 2018. For its hundredth year the city renewed the park and gave it a hall for the street-food sellers and a dog park, all open by April 2026, when the feast was held (the Thai article).

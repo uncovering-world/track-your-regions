@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jim-thompson-house
+ids: {wikidata: Q2916351}
+statements:
+  name: Jim Thompson House
+  alias: [Jim Thompson House Museum, พิพิธภัณฑ์บ้านจิม ทอมป์สัน]
+  shape: point
+  location: {lat: 13.74917, lon: 100.52833}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {from: "1958", until: "1959", source: "https://en.wikipedia.org/wiki/Jim_Thompson_House", note: "the six houses put together; the Thai article has the work begun in 1959, with houses bought from 1958"}
+    - {until: "2021", source: "https://www.archdaily.com/990926/jim-thompson-art-center-design-qua", note: "the art centre beside the house, on its former car park"}
+  maker:
+    - {value: Jim Thompson, role: architect, source: "https://en.wikipedia.org/wiki/Jim_Thompson_House"}
+    - {value: Lek Manakasem, role: builder, source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์บ้านจิม_ทอมป์สัน", note: "led the work and took no pay"}
+    - {value: design qua, role: architect, source: "https://www.archdaily.com/990926/jim-thompson-art-center-design-qua", note: "the art centre"}
+  use:
+    - {value: dwelling, from: "1959", until: "1967-03", source: "https://en.wikipedia.org/wiki/Jim_Thompson_House", note: "Jim Thompson's home until he vanished"}
+    - {value: museum, from: "1964", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์บ้านจิม_ทอมป์สัน"}
+  access: {value: open, source: "https://jimthompsonhouse.org/visitor-information/", note: "10:00-17:00 daily, last tour at 17:00. 250 baht; ages 10 to 21 with a card and people with a disability 150 baht; children under 10 free. The price is the same for Thais and foreigners. The main house is seen only with a guide, in Thai, English, French, Chinese or Japanese, without shoes and without booking; tickets are sold online since September 2026. Pictures may be taken inside, but without flash, selfies or video"}
+  visible: something
+  address: "6 Soi Kasemsan 2, Rama I Road, Pathum Wan, Bangkok"
+  website: "https://jimthompsonhouse.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jim_Thompson_House"
+  stood: {from: "1959", source: "https://en.wikipedia.org/wiki/Jim_Thompson_House"}
+  picture: "Main House of Jim Thompson photo Don Ramey Logan.jpg"
+kinds:
+  historic-houses: {}
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://en.wikipedia.org/wiki/Jim_Thompson_House"
+  - "https://en.wikipedia.org/wiki/Jim_Thompson_(designer)"
+  - "https://th.wikipedia.org/wiki/พิพิธภัณฑ์บ้านจิม_ทอมป์สัน"
+  - "https://jimthompsonhouse.org/"
+  - "https://jimthompsonhouse.org/visitor-information/"
+  - "https://www.archdaily.com/990926/jim-thompson-art-center-design-qua"
+unmodelled:
+  - fact: "Jim Thompson, the silk merchant, lived in this house from 1959 until he vanished in Malaysia on 26 March 1967"
+    class: person-tie
+    missing: "a person's home, from when until when"
+notes: |
+  The home of the American who made Thai silk famous: six old teak houses put up as one in a garden on the Saen Saep canal, opposite the quarter of Ban Khrua where his weavers lived. The largest, a weaver's house that is now the living room, came from Ban Khrua, and most of the others, of the nineteenth century, from Ayutthaya. His Buddha figures, porcelain and paintings stand as he left them.
+  Jim Thompson, born in Delaware in 1906 and trained as an architect, came to Thailand with the American secret service at the end of the war and began his silk firm there. On 26 March 1967 he went for a walk in the Cameron Highlands in Malaysia and was never seen again; a court declared him dead in 1974.
+  He showed the house to visitors from 1964. A foundation has kept it since his loss, and it won the Thai architects' prize for conservation in 1996.
+  Thai officials found in 2023 that Thompson had smuggled antiquities out of the country, among them pieces from Si Thep (the English article on him).
+  By the Thai article he had lived here since 1947, before the house of today. Strangers in the street who say the house is shut are cheating.
+  In the same grounds are an art centre with changing shows, a silk shop and a cafe.

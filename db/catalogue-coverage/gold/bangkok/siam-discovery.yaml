@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: siam-discovery
+ids: {wikidata: Q1833446}
+statements:
+  name: Siam Discovery
+  alias: [Siam Discovery Center, สยามดิสคัฟเวอรี]
+  shape: point
+  location: {lat: 13.74679, lon: 100.53139}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {until: "1997-04-08", source: "https://th.wikipedia.org/wiki/สยามดิสคัฟเวอรี", note: "the day it opened"}
+    - {from: "2015-05", until: "2016-05-28", source: "https://th.wikipedia.org/wiki/สยามดิสคัฟเวอรี", note: "a new front and new insides, for 4 billion baht; the day it opened anew"}
+  maker:
+    - {value: Robert G. Boughey & Associates, role: architect, source: "https://th.wikipedia.org/wiki/สยามดิสคัฟเวอรี", note: "the building of 1997"}
+    - {value: Oki Sato, role: designer, source: "https://th.wikipedia.org/wiki/สยามดิสคัฟเวอรี", note: "of the studio Nendo; the rebuilding of 2016"}
+  use: {value: shopping mall, from: "1997-04-08", source: "https://th.wikipedia.org/wiki/สยามดิสคัฟเวอรี"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/siam-discovery", note: "10:00-22:00 daily, free (September 2026)"}
+  visible: something
+  address: "989 Rama I Road, Pathum Wan, Bangkok"
+  website: "https://www.siamdiscovery.co.th/"
+  wikipedia_url: "https://th.wikipedia.org/wiki/สยามดิสคัฟเวอรี"
+  stood: {from: "1997-04-08", source: "https://th.wikipedia.org/wiki/สยามดิสคัฟเวอรี", note: "opened"}
+  picture: "Siam Discovery 06.23.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://th.wikipedia.org/wiki/สยามดิสคัฟเวอรี"
+  - "https://de.wikipedia.org/wiki/Siam_Center"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/siam-discovery"
+unmodelled: []
+notes: |
+  The mall for design and Japanese labels, of eight floors by the Thai article and six by the German one, joined to Siam Center. Inside, goods are laid out by theme and not by shop.
+  A beer garden of the Kloster brewery stood on the ground before. The wax museum Madame Tussauds is upstairs.

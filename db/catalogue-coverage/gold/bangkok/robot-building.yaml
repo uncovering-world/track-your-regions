@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: robot-building
+ids: {wikidata: Q783806}
+statements:
+  name: UOB Plaza Sathorn
+  alias: [Robot Building, Elephant and Robot Building, Bank of Asia Building, ตึกหุ่นยนต์]
+  shape: point
+  location: {lat: 13.72045, lon: 100.52731}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {until: "1986", source: "https://en.wikipedia.org/wiki/Robot_Building"}
+    - {from: "2023", until: "2025", source: "https://th.wikipedia.org/wiki/ตึกหุ่นยนต์", note: "a new front all over the building, which hides the robot"}
+  maker:
+    - {value: Sumet Jumsai, role: architect, source: "https://en.wikipedia.org/wiki/Robot_Building", note: "the building of 1986"}
+    - {value: Thaveechai Nitiprabha, role: artist, source: "https://en.wikipedia.org/wiki/Robot_Building", note: "four sculptures at the main door"}
+  use:
+    - {value: bank head office, from: "1986", until: "2022", source: "https://th.wikipedia.org/wiki/ตึกหุ่นยนต์", note: "of the Bank of Asia, and of United Overseas Bank from 2005"}
+    - {value: offices, from: "2025", source: "https://th.wikipedia.org/wiki/ตึกหุ่นยนต์", note: "of a company of the bank"}
+  access: {value: restricted, note: "an office building; the outside is seen from Sathon Road at any hour"}
+  visible: something
+  address: "191 South Sathorn Road, Sathon, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Robot_Building"
+  stood: {from: "1986", source: "https://en.wikipedia.org/wiki/Robot_Building"}
+  picture: 'The "renovated" Robot Building of Bangkok - no more iconic (Feb 2025) - img 01.jpg'
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Robot_Building"
+  - "https://th.wikipedia.org/wiki/ตึกหุ่นยนต์"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+unmodelled:
+  - fact: "The Robot Building's robot face of 1986, with its eyes and nuts, was covered in the refit of 2023 to 2025, so what made it famous can no longer be seen though the building stands."
+    class: part-state
+    missing: "the look of a part, lost while the whole stands"
+notes: |
+  A bank tower of 20 floors that Sumet Jumsai designed in the shape of a toy robot, with two eyes 6 m wide, antennae on the roof and great nuts on its sides. The bank wanted a building for the age of the computer, and the architect took the idea from his son's toy.
+  It no longer looks like that. The bank covered the building up early in 2023 and gave it a plain new skin, finished in 2025. The architect spoke of a defacement and people signed against it. The picture shows it in February 2025.
+  No page read names the designer of the new front.

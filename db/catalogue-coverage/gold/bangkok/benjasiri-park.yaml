@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: benjasiri-park
+ids: {wikidata: Q4889510}
+statements:
+  name: Benchasiri Park
+  alias: [Benjasiri Park, Queen's Park, อุทยานเบญจสิริ, สวนเบญจสิริ]
+  shape: area
+  location: {lat: 13.73034, lon: 100.56732}
+  placed_in: Thailand > Bangkok
+  within: {value: sukhumvit, source: "https://en.wikipedia.org/wiki/Benchasiri_Park"}
+  construction: {from: "1990", until: "1992-08-12", source: "https://en.wikipedia.org/wiki/Benchasiri_Park"}
+  maker: {value: Decha Boonkham, role: architect, source: "https://th.wikipedia.org/wiki/อุทยานเบญจสิริ", note: "landscape architect"}
+  use: {value: public park, from: "1992-08-12", source: "https://en.wikipedia.org/wiki/Benchasiri_Park"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Benchasiri_Park", note: "5:00-22:00 daily, free. The Thai article closes it at 21:00"}
+  visible: something
+  address: "Sukhumvit Road between Soi 22 and Soi 24, Khlong Tan, Khlong Toei, Bangkok"
+  website: {value: "https://greener.bangkok.go.th/park/utthayan-benjasiri/", note: "not opened: its site refuses programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Benchasiri_Park"
+  stood: {from: "1992-08-12", source: "https://en.wikipedia.org/wiki/Benchasiri_Park", note: "opened"}
+  picture: "สวนเบญจสิริ Benchasiri Park 2020.jpg"
+  outline: {osm: way/23487144}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Benchasiri_Park"
+  - "https://th.wikipedia.org/wiki/อุทยานเบญจสิริ"
+unmodelled: []
+notes: |
+  A small park of 4.7 ha beside the Emporium, round a pond, with twelve works of modern Thai sculpture on its lawns and courts for ball games.
+  It was laid out where the weather office had been, and opened on the sixtieth birthday of Queen Sirikit. The Mall Group did up part of it with the city from October 2022 and joined it by walkways to its malls Emporium and EmSphere; the first part of the work was done in December 2023. The repair of the sculptures was planned for 2026.

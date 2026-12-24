@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: snake-farm
+ids: {wikidata: Q587434}
+statements:
+  name: Snake Farm of the Queen Saovabha Memorial Institute
+  alias: [Snake Farm, Queen Saovabha Memorial Institute, Bangkok Snake Farm, สถานเสาวภา, สวนงู]
+  shape: point
+  location: {lat: 13.73232, lon: 100.5327}
+  placed_in: Thailand > Bangkok
+  construction: {until: "1922-12-07", source: "https://en.wikipedia.org/wiki/Queen_Saovabha_Memorial_Institute", note: "the day the institute's buildings here were opened"}
+  use:
+    - {value: medical institute, from: "1922-12-07", source: "https://en.wikipedia.org/wiki/Queen_Saovabha_Memorial_Institute", note: "of the Thai Red Cross, for vaccines and antivenom"}
+    - {value: snake farm, from: "1923-11-22", source: "https://en.wikipedia.org/wiki/Queen_Saovabha_Memorial_Institute"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Silom", note: "Monday to Friday 8:30-16:30, Saturdays, Sundays and holidays 8:30-12:00. Milking of venom Monday to Friday at 11:00 and 14:30, holidays at 11:00; a guide's list of 2026 has 14:00. 200 baht (the same list)"}
+  visible: something
+  address: "1871 Rama IV Road, Pathum Wan, Bangkok"
+  website: {value: "https://www.saovabha.org/", source: "https://th.wikipedia.org/wiki/สถานเสาวภา", note: "not opened: its site refuses programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Queen_Saovabha_Memorial_Institute"
+  founded: {from: "1923-11-22", source: "https://en.wikipedia.org/wiki/Queen_Saovabha_Memorial_Institute", note: "the snake farm; the institute itself opened on 26 October 1913 in another street"}
+  stood: {from: "1922-12-07", source: "https://en.wikipedia.org/wiki/Queen_Saovabha_Memorial_Institute"}
+  picture: "BKKsnakefarm.JPG"
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Queen_Saovabha_Memorial_Institute"
+  - "https://th.wikipedia.org/wiki/สถานเสาวภา"
+  - "https://de.wikipedia.org/wiki/Saovabha-Institut"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+  - "https://yourthaiguide.com/bangkok-big-list-of-entry-fees/"
+unmodelled: []
+notes: |
+  The institute where Thailand makes its serum against snake bites, and shows how: king cobras and vipers are milked before visitors, keepers handle pythons, and there is a small museum. About 50 kinds of venomous snake are kept (the German article).
+  King Rama VI founded the institute after a daughter of Prince Damrong died of rabies. Its first director, Leopold Robert, asked the foreigners of Siam for money for a snake farm, and Queen Savang Vadhana opened it. It is said to have been the second in the world, after the one in Sao Paulo.

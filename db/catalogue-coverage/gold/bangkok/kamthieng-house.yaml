@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kamthieng-house
+ids: {wikidata: Q6359759}
+statements:
+  name: Kamthieng House
+  alias: [Kamthieng House Museum, Ban Kamthieng, พิพิธภัณฑ์เรือนคำเที่ยง]
+  shape: point
+  location: {lat: 13.73976, lon: 100.56163}
+  placed_in: Thailand > Bangkok
+  within: {value: sukhumvit, source: "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"}
+  construction: {until: "1966-11-21", source: "https://en.wikipedia.org/wiki/Kamthieng_House_Museum", note: "taken down in Chiang Mai after the gift of 1963 and put up again here, two years' work; the day it opened as a museum"}
+  use: {value: museum, from: "1966-11-21", source: "https://en.wikipedia.org/wiki/Kamthieng_House_Museum", note: "of the Siam Society"}
+  access: {value: none, source: "https://thesiamsociety.org/en/facilities/kamthieng-house-museum-saeng-aroon-house/", note: "closed for a great repair, still so in December 2026. The Siam Society round it is open Tuesday to Saturday 9:00-17:00; the museum used to cost 100 baht. Its own page has a tour of it by computer"}
+  closure: {from: "2023-12-30", source: "https://thesiamsociety.org/en/facilities/kamthieng-house-museum-saeng-aroon-house/", note: "\"until further notice\""}
+  visible: something
+  address: "131 Asok Montri Road (Sukhumvit Soi 21), Watthana, Bangkok"
+  website: "https://thesiamsociety.org/en/facilities/kamthieng-house-museum-saeng-aroon-house/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kamthieng_House_Museum"
+  stood: {from: "1966-11-21", source: "https://en.wikipedia.org/wiki/Kamthieng_House_Museum", note: "here; it had stood in Chiang Mai since the middle of the nineteenth century"}
+  picture: "Kamthieng House Museum, Siam Society, Bangkok.jpg"
+kinds:
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kamthieng_House_Museum"
+  - "https://thesiamsociety.org/en/facilities/kamthieng-house-museum-saeng-aroon-house/"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"
+  - "https://thesiamsociety.org/en/news/progress-of-the-kamthieng/"
+unmodelled: []
+notes: |
+  A teak house of the north on 36 eight-sided pillars, its walls leaning outward to the roof, in the garden of the Siam Society among towers of glass. It shows how the Lanna people of the north lived and what they believed.
+  Mae Saed, great-granddaughter of a prince, built it in the middle of the nineteenth century on the east bank of the Ping in Chiang Mai, and it stood there until the 1960s. Kimhaw Nimmanhaeminda gave it to the society in 1963 and named it after her mother, Kamthieng, who was born in it; the house passed from mother to daughter. King Bhumibol opened it. An open veranda and two rice barns were added.
+  The house suffered from age and water. The society is raising it and renewing its roof and carving, and gives no day for the end.
+  Beside it stands the Saeng Aroon House, a teak house of the middle of the country built in Ayutthaya, given in 1987 and opened on 26 February 1988.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: phaya-thai-palace
+ids: {wikidata: Q2548250}
+statements:
+  name: Phaya Thai Palace
+  alias: [Wang Phaya Thai, Royal Phaya Thai Palace, พระราชวังพญาไท]
+  shape: area
+  location: {lat: 13.76861, lon: 100.53292}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {from: "1909", until: "1910", source: "https://en.wikipedia.org/wiki/Phaya_Thai_Palace", note: "the first palace, of King Rama V"}
+    - {from: "1920~", until: "1922~", source: "https://th.wikipedia.org/wiki/พระราชวังพญาไท", note: "the halls of King Rama VI; he moved into one of them in August 1920"}
+  use:
+    - {value: palace, from: "1910", until: "1925", source: "https://en.wikipedia.org/wiki/Phaya_Thai_Palace"}
+    - {value: hotel, from: "1926-02-18", until: "1932-11-15", source: "https://th.wikipedia.org/wiki/พระราชวังพญาไท", note: "the Phaya Thai Palace Hotel"}
+    - {value: hospital, from: "1932", source: "https://en.wikipedia.org/wiki/Phaya_Thai_Palace", note: "an army clinic, later the Phramongkutklao Hospital, which has buildings of its own beside the palace"}
+    - {value: museum, source: "https://www.visitthailandtoday.com/temples-culture/bangkok/phaya-thai-palace"}
+  access: {value: restricted, source: "https://yourthaiguide.com/phaya-thai-palace-tourist-faq/", note: "only with a guided tour, in Thai, on Saturdays and Sundays at 9:30 and 13:30, and at times on Tuesdays and Thursdays; 40 baht, over 60 years 20 baht, ages 10 to 14 10 baht (a guide's page of September 2025); shoulders and knees covered, no flash inside. Another guide has Saturdays and Sundays 13:30-15:00 (October 2026)"}
+  visible: something
+  address: "315 Ratchawithi Road, Ratchathewi, Bangkok"
+  website: {value: "http://www.phyathaipalace.org/", source: "https://th.wikipedia.org/wiki/พระราชวังพญาไท", note: "not opened: its certificate is for another name"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Phaya_Thai_Palace"
+  stood: {from: "1910", source: "https://en.wikipedia.org/wiki/Phaya_Thai_Palace"}
+  picture: "Phaya Thai Palace (I).jpg"
+  outline: {osm: way/863463383}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Phaya_Thai_Palace"
+  - "https://th.wikipedia.org/wiki/พระราชวังพญาไท"
+  - "https://de.wikipedia.org/wiki/Wang_Phaya_Thai"
+  - "https://yourthaiguide.com/phaya-thai-palace-tourist-faq/"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/phaya-thai-palace"
+unmodelled:
+  - fact: "Queen Saovabha, mother of King Rama VI, lived in the first palace from 1910 until her death, in 1919 by one article and 1920 by the others; King Rama VI lived in the second from August 1920 until the last months of his reign in 1925"
+    class: person-tie
+    missing: "the home of a person, from when until when"
+  - fact: "The Udom Wanaphon hall of the palace is not shown: an army medical centre has its offices in it"
+    class: part-state
+    missing: "a part that is never open while the rest is"
+notes: |
+  A palace in the European manner of its day, with a tall tower and a pointed red roof, painted ceilings and a Roman garden, inside the grounds of an army hospital.
+  King Rama V had it built as a farm retreat and died the year it was first used. Queen Saovabha lived in it until her death, in 1919 by the Thai article and 1920 by the other two; then her son Rama VI had all but the throne hall Thewarat Sapharom taken down and put up the halls of today. He lived here until 1925 and kept in the garden his toy city Dusit Thani, a model with a constitution, two newspapers and elections for its mayor.
+  The railways ran the palace as a hotel until the new government of 1932 wanted it for an army hospital. The country's first radio station spoke from here, from 25 February 1931.
+  Before the palace stands a bronze of Thao Hiran Phanasun, the king's guardian spirit, set up in 1922.

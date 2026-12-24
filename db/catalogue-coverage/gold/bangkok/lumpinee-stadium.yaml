@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lumpinee-stadium
+ids: {wikidata: Q2427500}
+statements:
+  name: Lumpinee Boxing Stadium
+  alias: [Lumpinee Stadium, Lumphini Stadium, สนามมวยเวทีลุมพินี]
+  shape: point
+  location: {value: {lat: 13.867143, lon: 100.608816}, source: "https://en.wikipedia.org/wiki/Lumpinee_Boxing_Stadium", note: "the stadium of today, on Ram Intra Road; the old one stood at 13.72556, 100.5475 beside Lumphini Park"}
+  placed_in: Thailand > Bangkok
+  construction: {from: "2012-08-21", until: "2014-02-11", source: "https://th.wikipedia.org/wiki/สนามมวยเวทีลุมพินี", note: "the days of the first stone and of the first fight"}
+  use: {value: stadium of Muay Thai, from: "2014-02-11", source: "https://en.wikipedia.org/wiki/Lumpinee_Boxing_Stadium"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/guides/muay-thai-fights-thailand", note: "by ticket, on fight days: Fridays 1,000-5,000 baht, Saturdays 1,000-2,000, the dearest at the ringside (page of September 2026)"}
+  season_rule: {value: "Fridays 18:30-23:30, Saturdays 18:00-21:00, and one Saturday morning a month from 8:00", source: "https://www.visitthailandtoday.com/guides/muay-thai-fights-thailand", note: "the Friday cards are those of ONE Championship, the last of 2026 on 18 December. The Thai article has Friday from 19:30 and Saturday 10:00-12:00 and 17:30-20:00"}
+  visible: something
+  address: "Ram Intra Road, km 2, Anusawari, Bang Khen, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lumpinee_Boxing_Stadium"
+  founded: {from: "1956", source: "https://th.wikipedia.org/wiki/สนามมวยเวทีลุมพินี", note: "the first fight on 15 March and the opening on 8 December, on Rama IV Road"}
+  stood: {from: "2014-02-11", source: "https://en.wikipedia.org/wiki/Lumpinee_Boxing_Stadium", note: "the first fight here; the opening ceremony was on 28 February"}
+  picture: "Bangkok Lumpinee Boxing Stadium 1.jpg"
+kinds:
+  sports-venues: {}
+sources:
+  - "https://www.visitthailandtoday.com/guides/muay-thai-fights-thailand"
+  - "https://en.wikipedia.org/wiki/Lumpinee_Boxing_Stadium"
+  - "https://th.wikipedia.org/wiki/สนามมวยเวทีลุมพินี"
+  - "https://www.onefc.com/events/one-friday-fights-183/"
+unmodelled: []
+notes: |
+  With Rajadamnern one of the two stadiums whose champions count as the best in Muay Thai. The Royal Thai Army runs it, and it seats 5,000.
+  It no longer stands at Lumphini, where it was from 1956 until the last fights on 8 February 2014; the shops of the Parade in One Bangkok are on that ground now. When the lease on Rama IV Road ran out it moved to the army's sports ground in Bang Khen, in the north of the city.
+  Pone Kingpetch fought Pascual Perez for the world title in the old stadium on 16 April 1960. On 2 April 1982 two grenades were thrown near the ring of the old stadium; six people died and 66 were hurt. In March 2020 many people caught Covid at a fight night here.
+  Women, long kept out of the ring, first fought here on 13 November 2021. ONE Championship has held its Friday fights here since August 2022, and the Muay Thai of the SEA Games of 2025 was held here.

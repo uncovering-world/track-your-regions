@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gaysorn
+ids: {wikidata: Q1021951}
+statements:
+  name: Gaysorn Village
+  alias: [Gaysorn, Gaysorn Plaza, Gaysorn Centre, Gaysorn Shopping Centre, เกษรวิลเลจ, เกษรพลาซ่า]
+  shape: point
+  location: {lat: 13.74514, lon: 100.54076}
+  placed_in: Thailand > Bangkok
+  within: {value: ratchaprasong, source: "https://en.wikipedia.org/wiki/Gaysorn_Village"}
+  construction:
+    - {until: "1994-10-16", source: "https://th.wikipedia.org/wiki/เกษรวิลเลจ", note: "Gaysorn Plaza; the day it opened"}
+    - {until: "2017", source: "https://en.wikipedia.org/wiki/Gaysorn_Village", note: "Gaysorn Tower, of 30 floors"}
+  use: {value: shopping mall, from: "1994-10-16", source: "https://th.wikipedia.org/wiki/เกษรวิลเลจ"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/gaysorn-village", note: "10:00-21:00 daily, free (October 2026)"}
+  visible: something
+  address: "999 Phloen Chit Road, Pathum Wan, Bangkok"
+  website: "https://www.gaysornvillage.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gaysorn_Village"
+  stood: {from: "1994-10-16", source: "https://th.wikipedia.org/wiki/เกษรวิลเลจ", note: "opened"}
+  picture: "Gaysorn Plaza (I).jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gaysorn_Village"
+  - "https://th.wikipedia.org/wiki/เกษรวิลเลจ"
+  - "https://www.gaysornvillage.com/en/"
+  - "https://www.gaysornvillage.com/en/contact/"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/gaysorn-village"
+unmodelled: []
+notes: |
+  A mall for luxury names at the corner across from CentralWorld. It has been called Gaysorn Village since 2017, when a tower of offices and shops was joined to the old Gaysorn Plaza, now Gaysorn Centre.
+  The old Amarin Plaza across the road was refitted from 2022 to 2024 and belongs to it as Gaysorn Amarin.
+  Before the mall the British airline BOAC had its building here. Three of the crossing's Hindu shrines belong to it: Lakshmi and the Four Heavenly Kings on the fourth floor of Gaysorn Centre, and Indra before Gaysorn Amarin (the Thai article).
+  No page read names an architect.

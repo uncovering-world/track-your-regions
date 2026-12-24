@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vertigo-moon-bar
+statements:
+  name: Vertigo and Moon Bar
+  alias: [Vertigo Grill and Moon Bar, Vertigo, Moon Bar]
+  shape: point
+  location: {value: {lat: 13.72345, lon: 100.53978}, source: "https://en.wikivoyage.org/wiki/Bangkok/Silom"}
+  placed_in: Thailand > Bangkok
+  use: {value: rooftop restaurant and bar, source: "https://www.bkmagazine.com/restaurant/vertigo-grill-and-moon-bar/"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Silom", note: "17:30-1:00, not in rain or storm (read in December 2026). No page read gives a price of 2026"}
+  visible: something
+  address: "61st floor, Banyan Tree Bangkok, 21/100 South Sathorn Road, Sathon, Bangkok"
+  website: {value: "https://www.banyantree.com/en/thailand/bangkok/dining/vertigo", source: "https://en.wikivoyage.org/wiki/Bangkok/Silom", note: "not opened: its site refuses programs"}
+  stood: true
+  picture: "Lascar Moonbar at Vertigo (4510809816).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+  viewpoints: {}
+sources:
+  - "https://www.bkmagazine.com/restaurant/vertigo-grill-and-moon-bar/"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+unmodelled: []
+notes: |
+  A grill and a bar in the open air on the roof of the Banyan Tree hotel, 61 storeys up, among the first places in Bangkok to serve dinner under the sky. BK Magazine found it a little worn beside the newer roofs, and still a favourite for an occasion; seats by the railing are booked ahead.
+  No page read dates its opening. The magazine's page on it dates from April 2010.

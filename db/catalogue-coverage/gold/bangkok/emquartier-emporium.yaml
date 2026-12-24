@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: emquartier-emporium
+ids: {wikidata: Q20585985}
+statements:
+  name: EmQuartier
+  alias: [The EmQuartier, เอ็มควอเทียร์]
+  shape: area
+  location: {value: {lat: 13.7315, lon: 100.5692}, source: "https://en.wikipedia.org/wiki/EmQuartier"}
+  placed_in: Thailand > Bangkok
+  within: {value: sukhumvit, source: "https://en.wikipedia.org/wiki/EmQuartier"}
+  construction: {until: "2015-05-29", source: "https://th.wikipedia.org/wiki/เอ็มควอเทียร์", note: "the day the whole was open; a first part had opened on 27 March"}
+  maker:
+    - {value: Leeser Architecture, role: architect, source: "https://en.wikipedia.org/wiki/EmQuartier"}
+    - {value: J+H Boiffils, role: architect, source: "https://en.wikipedia.org/wiki/EmQuartier", note: "the interiors too"}
+  use: {value: shopping mall, from: "2015-03-27", source: "https://th.wikipedia.org/wiki/เอ็มควอเทียร์"}
+  access: {value: open, source: "https://www.emquartier.co.th/contact-us/", note: "10:00-22:00 daily, free (December 2026)"}
+  visible: something
+  address: "689, 693 and 695 Sukhumvit Road, at Phrom Phong station, Watthana, Bangkok"
+  website: "https://www.emquartier.co.th/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/EmQuartier"
+  stood: {from: "2015-03-27", source: "https://th.wikipedia.org/wiki/เอ็มควอเทียร์", note: "opened in part"}
+  picture: "EmQuartier 20240915.jpg"
+  outline: {osm: way/318785712}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/EmQuartier"
+  - "https://th.wikipedia.org/wiki/เอ็มควอเทียร์"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"
+  - "https://www.emquartier.co.th/about-us/"
+  - "https://www.emquartier.co.th/contact-us/"
+unmodelled: []
+notes: |
+  A dear mall of three buildings round an open court with a waterfall five storeys high. A ramp of restaurants winds up through a hanging garden, and there is an open garden on the fifth floor. An office tower of 45 floors, Bhiraj Tower, stands on one of the three. It won a Prix Versailles in 2018.
+  The English article names three more offices with the two architects: [au]workshop, DBALP and D103.
+  It faces its older sister, the Emporium, across Sukhumvit Road, and a walkway at the station joins them; the Emporium has a file of its own. With EmSphere, which opened a little further on in December 2023, the three are sold as the Em District.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bangkok-doll-museum
+ids: {wikidata: Q4855200}
+statements:
+  name: Bangkok Dolls
+  alias: [Bangkok Doll Museum, Bangkok Doll House, Bangkok Doll Factory & Museum, บ้านตุ๊กตาบางกอกดอลล์]
+  shape: point
+  location: {lat: 13.7594, lon: 100.54676}
+  placed_in: Thailand > Bangkok
+  use: {value: "doll workshop and museum", source: "https://en.wikipedia.org/wiki/Bangkok_Doll_Museum", note: "the workshop began on Ratchadamnoen Avenue and moved here after 1960"}
+  access: {value: open, source: "https://www.lovethailand.org/travel/en/17-Bangkok/848-Bangkok-Dolls-Museum-and-International-Dolls.html", note: "Monday to Saturday 8:00-17:00, free, but call before coming. In July 2015 it was Tuesday to Saturday (Bangkok Post)"}
+  season_rule: {value: "closed on Sundays and public holidays", source: "https://www.lovethailand.org/travel/en/17-Bangkok/848-Bangkok-Dolls-Museum-and-International-Dolls.html"}
+  visible: something
+  address: "85 Soi Ratchataphan (Soi Mo Leng), Ratchaprarop Road, Ratchathewi, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bangkok_Doll_Museum"
+  founded: {from: "1956", source: "https://th.wikipedia.org/wiki/บ้านตุ๊กตาบางกอกดอลล์", note: "1957 by the English article"}
+  stood: true
+  picture: {rule: "dolls in Thai dress in their glass cases, or the house in Soi Ratchataphan", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bangkok_Doll_Museum"
+  - "https://th.wikipedia.org/wiki/บ้านตุ๊กตาบางกอกดอลล์"
+  - "https://www.lovethailand.org/travel/en/17-Bangkok/848-Bangkok-Dolls-Museum-and-International-Dolls.html"
+  - "https://www.bangkokpost.com/life/social-and-lifestyle/614032/dolling-up-an-old-favourite"
+unmodelled: []
+notes: |
+  A workshop in a side street that makes dolls by hand as figures of the khon dance, of country life and of the hill peoples of the north. More than 400 dolls from other countries are shown beside them (the Thai article; the English one counts 400 Thai ones).
+  Khunying Thongkorn Chanthawimol began it after learning to make dolls at a school in Tokyo. Her dolls won a prize in Krakow in 1978.
+  In 2015 students and Museum Siam helped to renew the rooms, and the family said its future was not sure. No page of 2026 read says that it is open.
+  No page read dates the house in Soi Ratchataphan as a museum.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mbk-center
+ids: {wikidata: Q1926372}
+statements:
+  name: MBK Center
+  alias: [MBK, Mahboonkrong, Mahbunkhrong, Mahboonkrong Center, Ma Boon Krong, มาบุญครอง, "เอ็มบีเคเซ็นเตอร์"]
+  shape: area
+  location: {lat: 13.74556, lon: 100.53}
+  placed_in: Thailand > Bangkok
+  construction: {from: "1983", until: "1985-02-07", source: "https://th.wikipedia.org/wiki/เอ็มบีเคเซ็นเตอร์", note: "the day it opened"}
+  use: {value: shopping mall, from: "1985-02-07", source: "https://en.wikipedia.org/wiki/MBK_Center"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/mbk-center", note: "10:00-22:00 daily, free; prices at the stalls are haggled over (October 2026)"}
+  visible: something
+  address: "444 Phaya Thai Road, Wang Mai, Pathum Wan, Bangkok"
+  website: {value: "http://www.mbk-center.co.th/", source: "https://en.wikipedia.org/wiki/MBK_Center", note: "not opened: its certificate cannot be verified"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/MBK_Center"
+  stood: {from: "1985-02-07", source: "https://en.wikipedia.org/wiki/MBK_Center", note: "opened"}
+  picture: "MBK CENTER (8).jpg"
+  outline: {osm: way/157487610}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/MBK_Center"
+  - "https://th.wikipedia.org/wiki/เอ็มบีเคเซ็นเตอร์"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/mbk-center"
+unmodelled: []
+notes: |
+  Eight floors with some 2,000 small shops and stalls: phones and their repair on the fourth, souvenirs on the third, cheap clothes throughout, and a food court. When it opened it was the largest mall in Asia by the English article, in Thailand by the Thai one, and clad all over in marble. It feels more like a covered market than like the malls across the road.
+  The crown prince of the time, now the king, opened it for his father. Its developer, Sirichai Bulakul, called it Mahboonkrong after his parents, Mah and Boonkrong; it has been MBK Center since 9 May 2000. The land is rented from Chulalongkorn University.
+  A fire in 1996 closed the play park on its roof; the Thai article has 5 February in its text and 5 May in its box. The mall was renewed for a billion baht by the end of 2016. The Japanese store Tokyu left on 31 January 2021 and the discount shop Don Don Donki took its place on 21 December of that year and is open day and night. A guide of October 2026 has free nights of Muay Thai before the mall on the first and last Wednesday of the month.
+  No page read names the architect.
