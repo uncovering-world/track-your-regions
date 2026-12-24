@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: imperial-palaces-of-the-ming-and-qing-dynasties
+ids: {wikidata: Q4920250, whc: "439"}
+statements:
+  name: Imperial Palaces of the Ming and Qing Dynasties in Beijing and Shenyang
+  alias: [北京及沈阳的明清皇家宫殿, 北京及瀋陽的明清皇家宮殿, 明清故宮]
+  shape: none
+  placed_in:
+    - {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/北京及瀋陽的明清皇家宮殿", note: "the Forbidden City"}
+    - {value: China > Liaoning > Shenyang, source: "https://en.wikipedia.org/wiki/Mukden_Palace", note: "the Mukden Palace"}
+  wikipedia_url: "https://zh.wikipedia.org/wiki/北京及瀋陽的明清皇家宮殿"
+  picture: "Forbidden city 07.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1987", source: "https://zh.wikipedia.org/wiki/北京及瀋陽的明清皇家宮殿", note: "as the Forbidden City alone; the palace in Shenyang was added in 2004"}
+    criterion: [i, ii, iii, iv]
+    area_ha: {value: 84.96, source: "https://zh.wikipedia.org/wiki/北京及瀋陽的明清皇家宮殿"}
+    buffer_ha: {value: 153.1, source: "https://zh.wikipedia.org/wiki/北京及瀋陽的明清皇家宮殿"}
+sources:
+  - "https://zh.wikipedia.org/wiki/北京及瀋陽的明清皇家宮殿"
+  - "https://en.wikipedia.org/wiki/Imperial_Palaces_of_the_Ming_and_Qing_Dynasties_in_Beijing_and_Shenyang"
+  - "https://en.wikipedia.org/wiki/Mukden_Palace"
+unmodelled: []
+notes: |
+  The World Heritage property 439. A traveller meets it at its two parts, so its shape is none: the Forbidden City in Beijing,
+  439-001, and the Mukden Palace in Shenyang, 439-002, the palace of the first Qing rulers before they took Beijing in 1644,
+  begun in 1625 and now a museum.

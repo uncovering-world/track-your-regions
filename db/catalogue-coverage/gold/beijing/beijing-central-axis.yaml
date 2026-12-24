@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beijing-central-axis
+ids: {wikidata: Q6112171, whc: "1714"}
+statements:
+  name: Beijing Central Axis
+  alias: [Central Axis of Beijing, 北京中轴线, Beijing Zhongzhouxian, "Beijing Central Axis: A Building Ensemble Exhibiting the Ideal Order of the Chinese Capital"]
+  shape: none
+  length_km: {value: 7.8, source: "https://en.wikipedia.org/wiki/Beijing_Central_Axis", note: "from the Drum and Bell Towers in the north to the Yongdingmen in the south"}
+  placed_in: China > Beijing
+  website: {value: "https://www.bjaxiscloud.com.cn", source: "https://zh.wikipedia.org/wiki/北京中轴线", note: "not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beijing_Central_Axis"
+  picture: "Central Axis of Beijing from Yongdingmenwai (20240812145818).jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2024-07-27", source: "https://zh.wikipedia.org/wiki/北京中轴线"}
+    criterion: [iii, iv]
+    area_ha: {value: 589, source: "https://zh.wikipedia.org/wiki/北京中轴线"}
+    buffer_ha: {value: 4542, source: "https://zh.wikipedia.org/wiki/北京中轴线"}
+sources:
+  - "https://en.wikipedia.org/wiki/Beijing_Central_Axis"
+  - "https://zh.wikipedia.org/wiki/北京中轴线"
+unmodelled: []
+notes: |
+  The World Heritage property 1714. A traveller meets it at its parts, so its shape is none. There are fifteen, from north to
+  south: the Drum and Bell Towers, Wanning Bridge, Jingshan, the Forbidden City, the Duanmen, the Imperial
+  Ancestral Temple, the Altar of Land and Grain in Zhongshan Park, Tiananmen, the Outer Jinshui Bridges, Tiananmen Square with the buildings
+  round it, Zhengyangmen, the remains of the road of the southern section, the Temple of Heaven, the Altar of the God of Agriculture and
+  the Yongdingmen.
+  Laid out under the Yuan in the 13th century, when the southern gate of their capital already stood on it, and shaped by the 16th.
+  Some of what stood on the line was pulled down in the 1950s, as the Di'anmen, the Zhonghuamen and the Yongdingmen, which was built
+  again in 2005. For the Asian Games of 1990 and for the Olympic Games the city carried the line on to the north, to the Olympic Park.

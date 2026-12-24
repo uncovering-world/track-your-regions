@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mausoleum-of-mao-zedong
+ids: {wikidata: Q1154819}
+statements:
+  name: Mausoleum of Mao Zedong
+  alias: [Chairman Mao Memorial Hall, 毛主席纪念堂, Mao Zhuxi Jiniantang]
+  shape: area
+  location: {lat: 39.90102, lon: 116.39158}
+  placed_in: China > Beijing
+  within: {value: tiananmen-square, source: "https://en.wikipedia.org/wiki/Chairman_Mao_Memorial_Hall", note: "in its south, where the Gate of China stood"}
+  part_of: {value: beijing-central-axis, role: component, source: "https://zh.wikipedia.org/wiki/毛主席纪念堂", note: "of the World Heritage property inscribed in 2024"}
+  construction:
+    - {from: "1976-11-24", until: "1977-05-24", source: "https://zh.wikipedia.org/wiki/毛主席纪念堂", note: "from the laying of the foundation stone"}
+  maker:
+    - {value: Beijing Architectural Design and Research Institute, role: architect, source: "https://en.wikipedia.org/wiki/Chairman_Mao_Memorial_Hall", note: "its planning and design group finished the design, after a plan drawn together by designers of eight provinces and cities; no page read names one architect"}
+    - {value: Tian Jinduo, role: artist, source: "https://zh.wikipedia.org/wiki/毛主席纪念堂", note: "of the sculptures, the first named of 18 among 103 sculptors"}
+    - {value: Ye Yushan, role: artist, source: "https://zh.wikipedia.org/wiki/毛主席纪念堂", note: "of the sculptures, one of 18 named among 103"}
+  use:
+    - {value: mausoleum, from: "1977-09-09", source: "https://zh.wikipedia.org/wiki/毛主席纪念堂", note: "Mao's embalmed body is shown in it"}
+  commemorates: {value: Q5816, source: "https://en.wikipedia.org/wiki/Chairman_Mao_Memorial_Hall"}
+  access: {value: open, source: "https://news.bjd.com.cn/2026/09/06/11948290.shtml", note: "as of September 2026: free, Tuesday to Sunday 8:00-12:00; everyone, old people and children too, books by name 1 to 6 days ahead on WeChat. Foreigners need their passport (https://en.wikipedia.org/wiki/Chairman_Mao_Memorial_Hall)"}
+  season_rule: {value: "Closed on Mondays, and for some days of upkeep in March", source: "https://zh.wikipedia.org/wiki/毛主席纪念堂", note: "the upkeep takes some ten days a year and has fallen between 1 and 20 March since 2009. Otherwise open from Tuesday to Sunday, in the mornings only (https://news.bjd.com.cn/2026/09/06/11948290.shtml)"}
+  closure:
+    - {from: "1997-04-01", until: "1998-01-06", source: "https://en.wikipedia.org/wiki/Chairman_Mao_Memorial_Hall", note: "for repairs, by the Chinese article until 31 December 1997, which also gives the first day"}
+    - {from: "2007-03-03", until: "2007-09-21", source: "https://zh.wikipedia.org/wiki/毛主席纪念堂", note: "for repairs, until 20 September"}
+    - {from: "2013-06-02", until: "2013-06-06", source: "https://zh.wikipedia.org/wiki/毛主席纪念堂", note: "for work on the paving of its courts, until 5 June"}
+    - {from: "2017-03-01", until: "2017-09-01", source: "https://zh.wikipedia.org/wiki/毛主席纪念堂", note: "for repairs"}
+    - {from: "2026-03-16", until: "2026-09-01", source: "https://news.bjd.com.cn/2026/09/01/11940813.shtml", note: "for work inside; the first day is of https://news.bjd.com.cn/2026/03/13/11628337.shtml"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chairman_Mao_Memorial_Hall"
+  stood: {from: "1977-05-24", source: "https://zh.wikipedia.org/wiki/毛主席纪念堂"}
+  picture: "Chairman Mao Memorial Hall (54137046165).jpg"
+  outline: {osm: relation/8848142}
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chairman_Mao_Memorial_Hall"
+  - "https://zh.wikipedia.org/wiki/毛主席纪念堂"
+  - "https://de.wikipedia.org/wiki/Gedenkhalle_für_den_Vorsitzenden_Mao"
+  - "https://news.bjd.com.cn/2026/09/06/11948290.shtml"
+  - "https://news.bjd.com.cn/2026/09/01/11940813.shtml"
+  - "https://news.bjd.com.cn/2026/03/13/11628337.shtml"
+unmodelled: []
+notes: |
+  Mao Zedong died on 9 September 1976, and his body has been shown here since the first anniversary.
+  A square hall of 105.5 m a side and 33.6 m high, with 44 granite columns round it. One walks through three rooms on the ground
+  floor: the north hall with a seated Mao of white marble, 3.45 m high with its base, the room with the body, the south hall.
+  Upstairs are memorial rooms for Mao, Zhou Enlai, Liu Shaoqi and Zhu De, opened on 26 December 1983, and since 2001 for
+  Deng Xiaoping and Chen Yun too. Two groups of figures stand before the north gate and two before the south one.
+  The English article tells that Mao had signed a proposal of the 1950s that leaders be cremated, and that no record is known of
+  how the party came to keep his body.
+  In 2026, fifty years after his death, the hall opened on 9 September in the afternoon too.

@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zhongshan-park
+ids: {wikidata: [Q970561, Q1361047]}
+statements:
+  name: Zhongshan Park
+  alias: [中山公园, Zhongshan Gongyuan, Beijing Shejitan, 社稷坛, Altar of Earth and Harvests, Central Park]
+  shape: area
+  location: {lat: 39.9083, lon: 116.388}
+  placed_in: China > Beijing
+  part_of: {value: beijing-central-axis, role: component, source: "https://zh.wikipedia.org/wiki/北京社稷坛", note: "the altar, of the World Heritage property inscribed in 2024"}
+  construction:
+    - {until: "1420", source: "https://zh.wikipedia.org/wiki/北京社稷坛", note: "the altar and its halls, of Yongle 18; the English and the German article have 1421"}
+    - {from: "1913", until: "1915", source: "https://zh.wikipedia.org/wiki/北京中山公园", note: "made into a park: the gate to Chang'an Avenue, and from 1915 ponds, rockeries and pavilions"}
+    - {until: "1936", source: "https://zh.wikipedia.org/wiki/北京中山公园", note: "the greenhouse Tanghua Wu, first of 1915, rebuilt in concrete"}
+    - {until: "1971", source: "https://zh.wikipedia.org/wiki/北京中山公园", note: "the Orchid Pavilion, put up round eight carved stone pillars of 1779 from the Old Summer Palace, which had come to the park in 1917"}
+    - {until: "1983", source: "https://zh.wikipedia.org/wiki/北京中山公园", note: "the goldfish garden Yuyuan, east of the altar"}
+    - {until: "1986-11-12", source: "https://zh.wikipedia.org/wiki/北京中山公园", note: "the bronze statue of Sun Yat-sen, unveiled on the 120th anniversary of his birth"}
+    - {until: "1990-09", source: "https://zh.wikipedia.org/wiki/北京中山公园", note: "the orchid garden Huifangyuan, west of the altar"}
+  maker:
+    - {value: Zeng Zhushao, role: artist, source: "https://zh.wikipedia.org/wiki/北京中山公园", note: "the bronze statue of Sun Yat-sen, unveiled on 12 November 1986"}
+  use:
+    - {value: imperial altar, from: "1420", until: "1912", source: "https://zh.wikipedia.org/wiki/北京中山公园", note: "where the emperors of the Ming and the Qing made offerings to the gods of earth and grain; it fell idle after the last emperor's abdication, of 12 February 1912 by https://zh.wikipedia.org/wiki/天安门"}
+    - {value: public park, from: "1914-10-10", source: "https://zh.wikipedia.org/wiki/北京中山公园", note: "as Central Park, one of the first of Beijing's imperial grounds to open"}
+  access: {value: open, source: "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562534.html", note: "as of March 2026: 6:00-21:00 in April, May, September and October, to 22:00 from June to August, 6:30-20:00 from November to March; last entry half an hour before, from June to August an hour. 3 yuan, concessions 1.5; 10 and 5 while the tulips bloom in March and April. Tickets at the gate. The south gate has been shut since 24 August 2025 until further notice (https://english.beijing.gov.cn/livinginbeijing/easyliving/202508/t20250822_4181449.html), and no page read says it is open again"}
+  visible: something
+  address: "4 Zhonghua Road, Dongcheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zhongshan_Park_(Beijing)"
+  stood: {from: "1914-10-10", source: "https://zh.wikipedia.org/wiki/北京中山公园", note: "as a park; the altar in it has stood since 1420"}
+  picture: "北京社稷坛中山堂2018.jpg"
+  outline: {osm: relation/9054321}
+kinds:
+  parks-and-gardens: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Zhongshan_Park_(Beijing)"
+  - "https://en.wikipedia.org/wiki/Beijing_Shejitan"
+  - "https://zh.wikipedia.org/wiki/北京中山公园"
+  - "https://zh.wikipedia.org/wiki/北京社稷坛"
+  - "https://zh.wikipedia.org/wiki/天安门"
+  - "https://de.wikipedia.org/wiki/Zhongshan-Park_(Peking)"
+  - "https://de.wikipedia.org/wiki/Erntealtar"
+  - "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562534.html"
+  - "https://english.beijing.gov.cn/livinginbeijing/easyliving/202508/t20250822_4181449.html"
+unmodelled:
+  - fact: "The south gate of Zhongshan Park in Beijing, on Chang'an Avenue, has been shut since 24 August 2025 until further notice"
+    class: part-state
+    missing: "the closing of one gate of a park, where it has no file of its own"
+notes: |
+  The altar of earth and grain that faces the Imperial Ancestral Temple across the way to the palace: a square terrace of white
+  marble in three steps, covered with earth of five colours, yellow in the middle, green in the east, red in the south, white in
+  the west and black in the north, for the whole of the emperor's land. The worship hall stands north of it. In the
+  Cultural Revolution all the earth was yellow and cotton grew on it; the five colours came back afterwards.
+  Sun Yat-sen's coffin stood in the worship hall in 1925, before it was taken to the Temple of Azure Clouds. The hall has been the
+  Zhongshan Hall since 1928 and has a show on Sun Yat-sen and Beijing.
+  Old things were carried here from elsewhere: a pavilion of 1420 where officials and envoys practised the court's
+  greeting, given in 1915, and the Ketteler arch, which stood on Dongdan North Street, was set up here after the First World
+  War as the arch of the victory of right and has been the arch of the defence of peace since 1952.
+  The park was called Central Park until 1928, and again under the Japanese occupation. The tulips go back to bulbs a Dutch
+  princess gave in 1977.
+  In the tea house Laijin Yuxuan of 1915 the Literary Research Society was founded in January 1921, and Lu Xun came often; it has been
+  open again since 1 June 2021.
+  A national monument since 1988.

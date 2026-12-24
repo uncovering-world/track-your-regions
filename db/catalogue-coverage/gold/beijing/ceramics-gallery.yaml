@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ceramics-gallery
+statements:
+  name: Ceramics Gallery
+  alias: [陶瓷馆, Taoci Guan]
+  shape: point
+  location: {value: {lat: 39.91420, lon: 116.38833}, source: "https://www.wikidata.org/wiki/Q10368510", note: "the point of the Hall of Martial Valor, which holds the gallery"}
+  placed_in: China > Beijing
+  part_of: {value: forbidden-city, role: feature, source: "https://intl.dpm.org.cn/galleries/details/322.html", note: "a gallery of the Palace Museum, in the Hall of Martial Valor (Wuying Dian) in the west of the Outer Court"}
+  construction:
+    - {until: "1420", source: "https://zh.wikipedia.org/wiki/武英殿", note: "the hall, finished with the rest of the palace city, whose year https://zh.wikipedia.org/wiki/故宫 gives"}
+    - {from: "1869", until: "1869", source: "https://zh.wikipedia.org/wiki/武英殿", note: "rebuilt in the year it burnt, 37 rooms of it"}
+  use:
+    - {value: hall of audience of the emperors, from: "1420", until: "1680", source: "https://zh.wikipedia.org/wiki/武英殿", note: "where the early Ming emperors fasted and received ministers. Li Zicheng had himself enthroned here in 1644, and the regent Dorgon worked here"}
+    - {value: imperial printing house, from: "1680", until: "1912", source: "https://zh.wikipedia.org/wiki/武英殿", note: "it printed little after 1841; the article has it last until the end of the Qing, whose year https://zh.wikipedia.org/wiki/故宫 gives"}
+    - {value: museum, from: "1914-10-10", until: "1948-03", source: "https://zh.wikipedia.org/wiki/武英殿", note: "of the Exhibition Hall of Antiquities, joined to the Palace Museum in March 1948 (https://zh.wikipedia.org/wiki/故宫博物院)"}
+    - {value: museum, from: "195X", until: "1959", source: "https://zh.wikipedia.org/wiki/武英殿", note: "the Museum of the Revolution, which came soon after March 1950 and left for its new house on Tiananmen Square"}
+    - {value: offices, until: "2002", source: "https://zh.wikipedia.org/wiki/武英殿", note: "of the State Administration of Cultural Heritage, after 1959; the hall was shut to visitors"}
+    - {value: museum, from: "2005-10", until: "2018", source: "https://zh.wikipedia.org/wiki/武英殿", note: "of the Palace Museum: at first a show of the books printed here, from 21 April 2008 the painting and calligraphy gallery"}
+    - {value: museum, from: "2021-05-01", source: "https://www.dpm.org.cn/show/255509.html", note: "the ceramics gallery, moved from the Hall of Literary Glory, where it had been since 2008"}
+  access: {value: none, source: "https://www.bjnews.com.cn/detail/1792121316129657.html", note: "the Hall of Martial Valor has been shut since 19 October 2026 for repairs and a new display, and the page names no day of reopening; the museum's own page marks the gallery as shut in December 2026 (https://www.dpm.org.cn/Visit.html). When open it asks for no ticket beside that of the Forbidden City"}
+  closure:
+    - {from: "2026-06-16", until: "2026-07-18", source: "https://intl.dpm.org.cn/news/detail/148650.html", note: "for work on the ceiling of the hall"}
+    - {from: "2026-10-19", source: "https://www.bjnews.com.cn/detail/1792121316129657.html", note: "for repairs to the hall, care of the pieces and a new display"}
+  visible: something
+  website: "https://intl.dpm.org.cn/galleries/details/322.html"
+  founded: {from: "1952", source: "https://www.dpm.org.cn/show/255509.html", note: "first by the Palace of Compassion and Tranquility"}
+  stood:
+    - {from: "1420", until: "1869", reason: destroyed, source: "https://zh.wikipedia.org/wiki/武英殿", note: "the hall, spared by the fire of 1644 and burnt in 1869"}
+    - {from: "1869", source: "https://zh.wikipedia.org/wiki/武英殿"}
+  picture: "Città proibita, padiglione dell'eminenza militare (wuyingmen) 01.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://intl.dpm.org.cn/galleries/details/322.html"
+  - "https://www.dpm.org.cn/show/255509.html"
+  - "https://www.dpm.org.cn/Visit.html"
+  - "https://intl.dpm.org.cn/news/detail/148650.html"
+  - "https://www.bjnews.com.cn/detail/1792121316129657.html"
+  - "https://www.chinanews.com.cn/cul/2021/05-20/9481301.shtml"
+  - "https://zh.wikipedia.org/wiki/武英殿"
+  - "https://zh.wikipedia.org/wiki/文华殿"
+  - "https://zh.wikipedia.org/wiki/故宫"
+  - "https://zh.wikipedia.org/wiki/故宫博物院"
+  - "https://www.wikidata.org/wiki/Q10368510"
+unmodelled: []
+notes: |
+  Eight thousand years of Chinese ceramics, from Neolithic pots to the Republic: since 2021 over a thousand pieces out of
+  the museum's 370,000, most of them once the Qing court's. The wares of the five famous kilns and of the
+  imperial kilns of the Ming and the Qing are its pride.
+  The gallery has moved often. It was in the Hall of Literary Glory from 2008, and in 2018 the museum decided to change that hall
+  with the Hall of Martial Valor.

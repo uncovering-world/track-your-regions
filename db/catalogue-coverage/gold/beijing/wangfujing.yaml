@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wangfujing
+ids: {wikidata: Q1009423}
+statements:
+  name: Wangfujing
+  alias: [Wangfujing Street, 王府井大街, Wangfujing Dajie, Morrison Street]
+  shape: line
+  length_km: {value: 1.8, source: "https://zh.wikipedia.org/wiki/王府井大街", note: "of which 892 m for walkers only since the end of 2019, by Beijing Daily"}
+  location: {lat: 39.91116, lon: 116.40528}
+  placed_in: China > Beijing
+  construction:
+    - {until: "1999-09-11", source: "https://zh.wikipedia.org/wiki/王府井大街", note: "the southern part remade as a street for walkers"}
+    - {until: "2000-09-11", source: "https://zh.wikipedia.org/wiki/王府井大街", note: "the second stage"}
+    - {until: "2012-11", source: "https://zh.wikipedia.org/wiki/王府井大街", note: "the bronze statue of the composer Nie Er, 6 m high"}
+    - {until: "2017-09", source: "https://news.bjd.com.cn/2022/10/27/10198830.shtml", note: "Five Oxen, Five Blessings, a sculpture of melted coloured copper"}
+    - {until: "2019", source: "https://news.bjd.com.cn/2025/12/02/11438618.shtml", note: "the part for walkers carried on north from Jinyu Hutong to Dengshikou Street"}
+  maker:
+    - {value: Yuan Xikun, role: artist, source: "https://zh.wikipedia.org/wiki/王府井大街", note: "the statue of Nie Er"}
+    - {value: Zhu Bingren, role: artist, source: "https://news.bjd.com.cn/2022/10/27/10198830.shtml", note: "Five Oxen, Five Blessings"}
+  use:
+    - {value: shopping street, from: "1903~", source: "https://de.wikipedia.org/wiki/Wangfujing", note: "the year of the Dong'an Market; the English article has trade in the area since the middle of the Ming"}
+  access: {value: open, source: judgement, note: "a street, open at any time"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wangfujing"
+  stood: {from: "12XX", source: "https://news.bjd.com.cn/2022/10/27/10198830.shtml", note: "laid out when the Yuan built their capital"}
+  picture: "2016-08-07 WangFuJing Fußgängerzone anagoria.jpg"
+  line: [{osm: way/33612197}, {osm: way/33612208}, {osm: way/162382436}, {osm: way/1058613507}, {osm: way/1251625975}, {osm: way/1350422341}, {osm: way/1354141146}, {osm: way/1364427803}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Wangfujing"
+  - "https://zh.wikipedia.org/wiki/王府井大街"
+  - "https://de.wikipedia.org/wiki/Wangfujing"
+  - "https://news.bjd.com.cn/2022/10/27/10198830.shtml"
+  - "https://news.bjd.com.cn/2025/12/02/11438618.shtml"
+  - "https://news.bjd.com.cn/2026/01/14/11523961.shtml"
+unmodelled:
+  - fact: "George Morrison, the correspondent of The Times, lived on the western side of Wangfujing in Beijing, in a house since pulled down"
+    class: person-tie
+    missing: "who lived in a street that is in the catalogue for another reason, and that the house is gone"
+  - fact: "Li Yuanhong lived and governed as President of the Republic at the northern end of Wangfujing in Beijing, where some buildings of his house stand"
+    class: person-tie
+    missing: "who lived and worked in a street that is in the catalogue for another reason"
+  - fact: "The New China Children's Store on Wangfujing in Beijing was shut for a rebuilding as of January 2026"
+    class: part-state
+    missing: "a shop of a street that is shut while the street is open"
+notes: |
+  One of China's best-known shopping streets, from East Chang'an Avenue to the National Art Museum: department stores, malls, old Beijing
+  shops and, in the middle, St Joseph's Church. The name, of 1905, means the well of the princes' mansions: those for ten
+  princes were built in 1417, and a sweet well lay on the western side. A bronze cover marks a well in the pavement.
+  Yuan Shikai named it Morrison Street in 1915 after the correspondent of The Times who lived on it; the English sign hung until 1948. In
+  the Cultural Revolution it was the People's Road, until 1975.
+  In August 1966 the Red Guards smashed the shop signs and the church was shut. The Beijing Department Store of 1955 was called the
+  first shop of New China. The pro-democracy protests of 2011 were planned for this street, and there was some violence
+  between police and foreign journalists, by the English article.

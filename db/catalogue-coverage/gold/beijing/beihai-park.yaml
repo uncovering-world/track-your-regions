@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beihai-park
+ids: {wikidata: Q133650}
+statements:
+  name: Beihai Park
+  alias: [北海公园, Beihai Gongyuan, 北海]
+  shape: area
+  location: {lat: 39.92444, lon: 116.38306}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1179", until: "", source: "https://en.wikipedia.org/wiki/Beihai_Park", note: "the Jin emperor's country palace, with the lake dug out and a palace on Jade Flower Island; the Chinese article sees a first palace under the Liao"}
+    - {from: "1262", until: "1348", source: "https://zh.wikipedia.org/wiki/北海公园", note: "the island enlarged three times under the Yuan, in 1262, 1267 and 1348"}
+    - {until: "1602", source: "https://zh.wikipedia.org/wiki/北海公园", note: "the Five Dragon Pavilions on the north shore"}
+    - {from: "1741", until: "1771~", source: "https://zh.wikipedia.org/wiki/北海公园", note: "thirty years of building under Qianlong, which gave the park its look of today; in 1756 the Nine-Dragon Screen"}
+  use:
+    - {value: imperial garden, from: "1179", until: "1911~", source: "https://en.wikipedia.org/wiki/Beihai_Park", note: "of the Jin, the Yuan, the Ming and the Qing"}
+    - {value: public park, from: "1925", until: "1971", source: "https://en.wikipedia.org/wiki/Beihai_Park", note: "the Chinese article has it made a park in 1915 and opened in 1922 in its text, in 1925 in its infobox"}
+    - {value: public park, from: "1978-03-01", source: "https://zh.wikipedia.org/wiki/北海公园"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261109_4938654.html", note: "as of November 2026: 6:00-21:00 from April to October, last entry 20:30; 6:30-20:00 from November to March, last entry 19:30. The halls and courtyards 8:00-18:00 and 8:30-17:00, all but the Round City closed on Mondays except public holidays. 10 yuan, with the courtyards 20; from November to March 5 and 15; concessions half (https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562533.html). Foreigners must ring (010) 64037972 at least a day before, between 9:00 and 16:00, and buy the ticket at the south gate with the same passport; without that none is sold to them. Last entry to the courtyards half an hour before they close"}
+  season_rule: {value: "The courtyards, except the Round City, are closed on Mondays, except public holidays", source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261109_4938654.html"}
+  closure:
+    - {from: "1971", until: "1978-03-01", source: "https://zh.wikipedia.org/wiki/北海公园", note: "used as a base for building works; the article of the Fangshan restaurant has the park shut from 1966"}
+  visible: something
+  address: "1 Wenjin Street, Xicheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beihai_Park"
+  stood: {from: "1925", source: "https://en.wikipedia.org/wiki/Beihai_Park", note: "as a public park; the garden goes back to 1179"}
+  picture: "Beihai Park 2.jpg"
+  outline: {osm: way/366464114}
+kinds:
+  parks-and-gardens: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beihai_Park"
+  - "https://zh.wikipedia.org/wiki/北海公园"
+  - "https://de.wikipedia.org/wiki/Beihai-Park"
+  - "https://zh.wikipedia.org/wiki/仿膳饭庄"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261109_4938654.html"
+  - "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562533.html"
+unmodelled: []
+notes: |
+  The northern of the three lakes west of the Forbidden City; the other two are Zhongnanhai. 69 ha by the city's page, of which 39
+  are water. On Jade Flower Island stands the White Dagoba, with the Temple of Everlasting Peace below it; the Round
+  City, an islet of old with a wall round it, stands by the south gate.
+  The Nine-Dragon Screen on the north shore is of 1756 by the Chinese article, of 1402 by the English one. It has nine
+  dragons on each face, of glazed tiles.
+  In the Round City a Buddha of white jade bears a sword cut on its left arm from 1900. A great bowl of dark jade, finished in
+  1265 for Kublai Khan, was found in use as a tub for pickles and bought back by Qianlong.
+  From 1971 to 1977 the park was shut and used as a building yard for the works of project 519.
+  A national monument since 1961, on China's tentative list for the World Heritage since 1996.

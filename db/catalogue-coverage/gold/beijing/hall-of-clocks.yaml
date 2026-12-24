@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hall-of-clocks
+ids: {wikidata: Q15905695}
+statements:
+  name: Hall of Clocks
+  alias: [Gallery of Clocks, Clock Gallery, 钟表馆, Zhongbiao Guan]
+  shape: point
+  location: {value: {lat: 39.91823, lon: 116.39284}, source: "https://www.wikidata.org/wiki/Q15905695", note: "the point of the Hall of Ancestral Worship, whose southern side buildings hold the gallery"}
+  placed_in: China > Beijing
+  part_of: {value: forbidden-city, role: feature, source: "https://intl.dpm.org.cn/galleries/details/311.html", note: "a gallery of the Palace Museum, in the buildings south of the Hall of Ancestral Worship"}
+  use:
+    - {value: museum, from: "2019-01-17", source: "https://intl.dpm.org.cn/galleries/details/311.html", note: "the gallery opened in these buildings; the Chinese article gives 18 January. Before it was in the Palace of Eternal Harmony, by the Hall of Preserving Harmony and, from September 2004, in the Hall of Ancestral Worship itself"}
+  access: {value: open, source: "https://www.dpm.org.cn/Visit.html", note: "as of December 2026: 10 yuan beside the ticket of the Forbidden City, students up to a bachelor's degree and visitors from 60 5, Chinese citizens under 18 free; last entry 16:10 from April to October and 15:40 from November to March; closed on Mondays except public holidays"}
+  season_rule: {value: "Closed on Mondays, except public holidays", source: "https://www.dpm.org.cn/Visit.html", note: "with the Forbidden City"}
+  visible: something
+  website: "https://intl.dpm.org.cn/galleries/details/311.html"
+  founded: {from: "196X", source: "https://zh.wikipedia.org/wiki/奉先殿", note: "\"设立于1960年代\". The museum's page of 2019 speaks of its beginning thirty years before"}
+  stood: {source: "https://zh.wikipedia.org/wiki/奉先殿", note: "a row of 13 rooms south of the Fengxian Gate, once the spirit store and the spirit kitchen; no page read dates it"}
+  picture: "故宮鐘錶館 Forbidden City Watch Museum - panoramio (1).jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://intl.dpm.org.cn/galleries/details/311.html"
+  - "https://zh.wikipedia.org/wiki/奉先殿"
+  - "https://www.dpm.org.cn/Visit.html"
+  - "https://www.wikidata.org/wiki/Q15905695"
+unmodelled: []
+notes: |
+  The museum's clocks, 82 of them on show in 2019: 21 made in China and 61 abroad. The Chinese ones are of the palace workshops,
+  Guangzhou and Suzhou, the foreign ones most of all English. Two of the best known are a gilded clock whose
+  figure writes in Chinese and one with an elephant that pulls a carriage.
+  The picture was taken in June 2007, when the clocks were still in the Hall of Ancestral Worship. After the move that hall was to be
+  given back its period furnishing. The museum's list of open halls names it in December 2026, but the same list names halls
+  that its notices have shut.

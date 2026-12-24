@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grand-canal
+ids: {wikidata: Q31347, whc: "1443"}
+statements:
+  name: The Grand Canal
+  alias: [Grand Canal of China, 大运河, Da Yunhe]
+  shape: line
+  length_km: {value: 1776, source: "https://en.wikipedia.org/wiki/Grand_Canal_(China)", note: "from Beijing to Hangzhou; the World Heritage property has 1,011 km of waterway, by the Chinese article"}
+  location: {value: {lat: 39.90622, lon: 116.5447}, source: "https://zh.wikipedia.org/wiki/通惠河", note: "the article's point of the Tonghui River, the canal's stretch in Beijing; the articles on the whole canal give a point in Hangzhou"}
+  placed_in:
+    - {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/大运河", note: "its northern end"}
+    - {value: China > Tianjin, source: "https://zh.wikipedia.org/wiki/大运河"}
+    - {value: China > Hebei, source: "https://zh.wikipedia.org/wiki/大运河"}
+    - {value: China > Shandong, source: "https://zh.wikipedia.org/wiki/大运河"}
+    - {value: China > Henan, source: "https://zh.wikipedia.org/wiki/大运河"}
+    - {value: China > Anhui, source: "https://zh.wikipedia.org/wiki/大运河"}
+    - {value: China > Jiangsu, source: "https://zh.wikipedia.org/wiki/大运河"}
+    - {value: China > Zhejiang, source: "https://zh.wikipedia.org/wiki/大运河"}
+  construction:
+    - {from: "-0486", until: "-0483~", source: "https://en.wikipedia.org/wiki/Grand_Canal_(China)", note: "the Han Canal between the Yangtze and the Huai, for King Fuchai of Wu"}
+    - {from: "0604", until: "0609", source: "https://en.wikipedia.org/wiki/Grand_Canal_(China)", note: "joined into one system under Emperor Yang of Sui"}
+    - {from: "128X", until: "128X", source: "https://en.wikipedia.org/wiki/Grand_Canal_(China)", note: "the summit section across the hills of Shandong, which joined Beijing and Hangzhou directly for the first time"}
+    - {from: "1292", until: "1293", source: "https://zh.wikipedia.org/wiki/通惠河", note: "the Tonghui River, which brought the boats into the Yuan capital, as far as the Jishuitan"}
+    - {from: "1411", until: "1415", source: "https://en.wikipedia.org/wiki/Grand_Canal_(China)", note: "made anew almost whole under the Yongle Emperor, with new channels and locks in Shandong"}
+  maker:
+    - {value: Guo Shoujing, role: designer, source: "https://zh.wikipedia.org/wiki/通惠河", note: "the Tonghui River with its 24 locks"}
+  use:
+    - {value: transport canal, from: "-0483~", source: "https://en.wikipedia.org/wiki/Grand_Canal_(China)", note: "above all for the grain sent to the capitals; the stretch into Beijing was in use until the early 20th century"}
+  access: {value: open, source: judgement, note: "a waterway in the open. Boats in Tongzhou as of May 2026 (https://news.bjd.com.cn/2026/05/02/11723184.shtml): from Pier 2 to the Caoyun pier and back at 10:00 and 14:00, on weekends and holidays at 9:30, 10:45, 14:00 and 15:30, 75 yuan, children half; shorter rounds from 20 to 30 yuan. No page read says whether they run in winter"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Grand_Canal_(China)"
+  stood: {from: "-0483~", source: "https://en.wikipedia.org/wiki/Grand_Canal_(China)", note: "its oldest section; in Beijing since 1293"}
+  picture: "京杭大運河北運河2號碼頭.jpg"
+  line: {osm: relation/1112801}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2014-06-22", source: "https://zh.wikipedia.org/wiki/大运河"}
+    criterion: [i, iii, iv, vi]
+    area_ha: {value: 20819.11, source: "https://zh.wikipedia.org/wiki/大运河"}
+    buffer_ha: {value: 55629, source: "https://zh.wikipedia.org/wiki/大运河"}
+  bridges-and-engineering: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Grand_Canal_(China)"
+  - "https://zh.wikipedia.org/wiki/大运河"
+  - "https://zh.wikipedia.org/wiki/通惠河"
+  - "https://zh.wikipedia.org/wiki/北京大运河博物馆"
+  - "https://news.bjd.com.cn/2026/05/02/11723184.shtml"
+  - "https://english.beijing.gov.cn/specials/parktours/informationvisitors/focus/202609/t20260904_4850656.html"
+unmodelled: []
+notes: |
+  The World Heritage property 1443, of 31 parts in eight provinces and cities. Two are in Beijing: the section of the Tonghui
+  Canal in the old city, 1443bis-022, with the old bed of the Yuhe, the upper and lower Chengqing locks and the Shichahai lakes, and the
+  Tongzhou section, 1443bis-023.
+  Under the Yuan the boats came up to the lakes of the Shichahai, and two to three million piculs of grain arrived in the best years. In 1956
+  the stretch inside the city was put into a covered drain.
+  The floods of the Yellow River cut the canal in Shandong in 1855; ships go today only from Hangzhou to Liangshan.
+  In Tongzhou one takes a boat. The Grand Canal Museum there, the eastern branch of the Capital Museum, opened on
+  27 December 2023 and is closed on Mondays except public holidays.

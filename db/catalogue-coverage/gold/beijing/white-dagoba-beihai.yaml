@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: white-dagoba-beihai
+statements:
+  name: White Dagoba
+  alias: [白塔, Baita, 永安寺白塔, White Pagoda]
+  shape: point
+  location: {value: {lat: 39.92444, lon: 116.38306}, source: "https://en.wikipedia.org/wiki/Beihai_Park", note: "the point the article gives for the park, which lies on the top of the island; no article read is on the dagoba itself"}
+  placed_in: China > Beijing
+  within: {value: beihai-park, source: "https://en.wikipedia.org/wiki/Beihai_Park", note: "on the highest point of Jade Flower Island, behind the Temple of Everlasting Peace"}
+  construction:
+    - {until: "1651", source: "https://zh.wikipedia.org/wiki/北海公园", note: "Shunzhi 8, on the site of the Guanghan Hall, which had fallen down in 1579"}
+    - {until: "1680", source: "https://en.wikipedia.org/wiki/Beihai_Park", note: "rebuilt in the year after the earthquake of 1679"}
+    - {from: "1731", until: "1733", source: "https://zh.wikipedia.org/wiki/北海公园", note: "rebuilt after the earthquake of that year; the stone about the rebuilding is of Yongzheng 11, which the article prints as 1731 and https://zh.wikipedia.org/wiki/大钟寺 gives as 1733"}
+  use:
+    - {value: Buddhist stupa, from: "1651", source: "https://en.wikipedia.org/wiki/Beihai_Park", note: "it holds scriptures, robes, alms bowls and relics of monks"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261109_4938654.html", note: "seen from the park at any of its hours; the courtyards of the park, as of November 2026, are open 8:00-18:00 from April to October and 8:30-17:00 from November to March, closed on Mondays except public holidays, with the combined ticket of the park: 20 yuan, from November to March 15"}
+  season_rule: {value: "The courtyards of the park are closed on Mondays, except public holidays", source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261109_4938654.html"}
+  visible: something
+  address: "Beihai Park, 1 Wenjin Street, Xicheng District, Beijing"
+  stood:
+    - {from: "1651", until: "1679", reason: collapsed, source: "https://zh.wikipedia.org/wiki/北海公园", note: "in an earthquake"}
+    - {from: "1680", until: "1731", reason: collapsed, source: "https://zh.wikipedia.org/wiki/北海公园", note: "in another earthquake; the year of the rebuilding is the English article's"}
+    - {from: "1733", source: "https://zh.wikipedia.org/wiki/北海公园", note: "by the stone about the rebuilding, of Yongzheng 11"}
+  picture: "White Pagoda of Beihai Park 3.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Beihai_Park"
+  - "https://zh.wikipedia.org/wiki/北海公园"
+  - "https://zh.wikipedia.org/wiki/大钟寺"
+  - "https://de.wikipedia.org/wiki/Beihai-Park"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261109_4938654.html"
+unmodelled: []
+notes: |
+  A Tibetan stupa in the shape of an upturned bowl, white, on a stepped stone base; 35.9 m high by the Chinese article, 40 m by the
+  English one. Built at a lama's request, by the Chinese article, and in honour of the visit of the fifth Dalai Lama, by the
+  English one. The small glazed hall before it, set with 455 Buddhas, holds the many-armed Buddha who guards the lake.
+  Shaken in the Tangshan earthquake of 1976 and repaired in the same year.
+  The stupa of the Miaoying Temple, further west, is another White Dagoba.

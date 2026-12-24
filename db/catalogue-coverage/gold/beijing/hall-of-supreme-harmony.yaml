@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hall-of-supreme-harmony
+ids: {wikidata: Q3393365}
+statements:
+  name: Hall of Supreme Harmony
+  alias: [太和殿, Taihe Dian, 奉天殿, Fengtian Dian]
+  shape: point
+  location: {lat: 39.91589, lon: 116.39067}
+  placed_in: China > Beijing
+  part_of: {value: forbidden-city, role: feature, source: "https://en.wikipedia.org/wiki/Hall_of_Supreme_Harmony", note: "its largest hall, the southernmost of the three great halls of the Outer Court"}
+  construction:
+    - {from: "1406", until: "1420", source: "https://zh.wikipedia.org/wiki/太和殿", note: "the first hall, 95 by 48 m, then called Fengtian Dian; the English article has it built in 1421"}
+    - {from: "1436", until: "1441", source: "https://zh.wikipedia.org/wiki/太和殿", note: "after the lightning fire of 1421; the article on the palace city has the three halls rebuilt in 1440"}
+    - {until: "1562", source: "https://zh.wikipedia.org/wiki/太和殿", note: "after the lightning fire of 1557, at two thirds of the size, and named Huangji Dian"}
+    - {until: "1627", source: "https://zh.wikipedia.org/wiki/太和殿", note: "after the fire of 1597"}
+    - {from: "1644", until: "1657", source: "https://zh.wikipedia.org/wiki/故宫", note: "after Li Zicheng's fire: the three front halls rebuilt in Shunzhi 1 to 14, which https://zh.wikipedia.org/wiki/奉先殿 gives as 1657. The article on the hall has it named anew in 1645 and repaired in 1646 and 1669"}
+    - {from: "1695", until: "1697", source: "https://zh.wikipedia.org/wiki/太和殿", note: "the hall of today, after the fire of 1679; the Palace Museum dates its form to the rebuilding of Kangxi 34 (1695)"}
+  use:
+    - {value: place of court ceremonies, from: "1420", until: "1912", source: "https://en.wikipedia.org/wiki/Forbidden_City", note: "enthronements, imperial weddings, the naming of an empress, and the audiences of New Year, the winter solstice and the emperor's birthday (https://www.dpm.org.cn/explore/building/236465.html), until the last emperor abdicated"}
+    - {value: place of examinations, until: "1789", source: "https://zh.wikipedia.org/wiki/太和殿", note: "the palace examination, held here in the early Qing and in the Hall of Preserving Harmony from 1789"}
+    - {value: museum, source: "https://www.dpm.org.cn/Visit.html", note: "a hall of the Palace Museum, shown with its throne as it was; no page read says when it was first opened"}
+  access: {value: open, source: "https://www.dpm.org.cn/Visit.html", note: "with the ticket of the Forbidden City and in its hours, closed on Mondays except public holidays"}
+  season_rule: {value: "Closed on Mondays, except public holidays", source: "https://www.dpm.org.cn/Visit.html", note: "with the Forbidden City"}
+  visible: something
+  website: "https://www.dpm.org.cn/explore/building/236465.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hall_of_Supreme_Harmony"
+  stood:
+    - {from: "1420", until: "1421", reason: destroyed, source: "https://zh.wikipedia.org/wiki/太和殿", note: "burnt by lightning"}
+    - {from: "1441", until: "1557-05-11", reason: destroyed, source: "https://zh.wikipedia.org/wiki/太和殿", note: "burnt by lightning"}
+    - {from: "1562", until: "1597", reason: destroyed, source: "https://zh.wikipedia.org/wiki/太和殿", note: "burnt"}
+    - {from: "1627", until: "1644", reason: destroyed, source: "https://zh.wikipedia.org/wiki/太和殿", note: "burnt by Li Zicheng"}
+    - {until: "1679", reason: destroyed, source: "https://zh.wikipedia.org/wiki/太和殿", note: "burnt in a fire that began in the imperial kitchen beside it. No page gives the year it was up again after 1644: the rebuilding of the front halls lasted from Shunzhi 1 to 14"}
+    - {from: "1697", source: "https://zh.wikipedia.org/wiki/太和殿"}
+  picture: "Hall of Supreme Harmony (20241127120000).jpg"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hall_of_Supreme_Harmony"
+  - "https://zh.wikipedia.org/wiki/太和殿"
+  - "https://zh.wikipedia.org/wiki/故宫"
+  - "https://zh.wikipedia.org/wiki/奉先殿"
+  - "https://en.wikipedia.org/wiki/Forbidden_City"
+  - "https://www.dpm.org.cn/explore/building/236465.html"
+  - "https://www.dpm.org.cn/Visit.html"
+unmodelled: []
+notes: |
+  The throne hall of the palace: 11 bays by 5, 2,377 m2, 26.92 m high and 35.05 m with the three-tiered marble terrace it stands
+  on. Ten beasts sit on each ridge of its roof.
+  Three names: Fengtian Dian at first, Huangji Dian from 1562, Taihe Dian since 1645.
+  The fires do not agree. The Chinese article has the hall burnt in 1421, 1557, 1597, 1644 and 1679; the English one has it
+  "destroyed seven times by fires during the Qing dynasty".
+  Yuan Shikai, who meant to make himself emperor, had its fittings changed and the Manchu words cut from its name board.

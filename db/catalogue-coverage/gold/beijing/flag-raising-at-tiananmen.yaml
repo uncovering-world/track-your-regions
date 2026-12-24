@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: flag-raising-at-tiananmen
+statements:
+  name: Flag-raising at Tiananmen Square
+  alias: [Flag-raising ceremony, 天安门广场升旗仪式, 升旗仪式, Shengqi Yishi]
+  shape: none
+  placed_in: {value: China > Beijing, source: judgement, note: "the square's"}
+  held_at: {value: tiananmen-square, source: "https://en.wikipedia.org/wiki/Tiananmen_Square", note: "at the flagpole at the northern end of the square"}
+  season_rule: {value: "Every day at sunrise; the flag is lowered at sunset", source: "https://en.wikipedia.org/wiki/Tiananmen_Square"}
+  access: {value: open, source: "https://news.bjd.com.cn/2026/11/30/12049280.shtml", note: "as of December 2026: free, but one books the flag-raising or the flag-lowering part of the day by name, 1 to 9 days ahead, as for the square. The square opens an hour before the flag is raised. The times change by the day, and a calendar comes out at the end of the month before; on 1 January 2026 the flag was at the top at 7:36 (https://news.bjd.com.cn/2026/01/01/11498300.shtml)"}
+  picture: "升国旗 - panoramio.jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tiananmen_Square"
+  - "https://zh.wikipedia.org/wiki/天安门广场"
+  - "https://news.bjd.com.cn/2026/11/30/12049280.shtml"
+  - "https://news.bjd.com.cn/2026/01/01/11498300.shtml"
+  - "https://news.bjd.com.cn/2021/05/24/93751.shtml"
+unmodelled:
+  - fact: "The flag has been raised on Tiananmen Square every day since 26 November 1976"
+    class: first-date
+    missing: "a start of an activity, which states no stood"
+notes: |
+  Soldiers march out of the middle arch of Tiananmen, over the Golden Water bridge and across the avenue to the flagpole, and the
+  flag goes up to the national anthem in 46 seconds.
+  Mao Zedong raised the first flag on 1 October 1949. Until 1976 an electrician of the city's power company did it alone,
+  two men one after the other, on feast days and great occasions only; then soldiers of the Beijing garrison, from December 1982 the armed police, who made a
+  ceremony of it with a guard of 36 on 1 May 1991, and since 1 January 2018 the honour guard of the army, with 96 in the
+  escort. The pole of today, 30 m high, was put up on 16 April 1991; the one of 1949 was 22 m.
+  On 1 January 2026 46,000 people came to see it. The picture, of 2005, shows the armed police.

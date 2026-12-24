@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zhengyangmen
+ids: {wikidata: Q197703}
+statements:
+  name: Zhengyangmen
+  alias: [Qianmen, 正阳门, 前门, Lizhengmen, 丽正门]
+  shape: point
+  location: {lat: 39.89925, lon: 116.39167}
+  placed_in: China > Beijing
+  part_of: {value: beijing-central-axis, role: component, source: "https://zh.wikipedia.org/wiki/正阳门", note: "of the World Heritage property inscribed on 27 July 2024"}
+  construction:
+    - {from: "1419", until: "", source: "https://zh.wikipedia.org/wiki/正阳门", note: "the gate, then called Lizhengmen, when the south wall of the city was moved out; the German article has it built in 1421"}
+    - {from: "1436", until: "1439", source: "https://zh.wikipedia.org/wiki/正阳门", note: "the arrow tower and the barbican, begun in 1436; in 1439 the gate got its name of today, and Beijing Daily has the arrow tower finished in that year"}
+    - {from: "1903", until: "", source: "https://zh.wikipedia.org/wiki/正阳门", note: "gate tower and arrow tower, both lost in 1900, rebuilt after the enlarged patterns of the Chongwenmen and the Xuanwumen"}
+    - {from: "1915", until: "", source: "https://zh.wikipedia.org/wiki/正阳门", note: "the barbican pulled down for the traffic and the arrow tower remade with Western ornament, white marble rails and hoods over its windows; the English article has the works in 1914"}
+  maker:
+    - {value: Curt Rothkegel, role: architect, source: "https://zh.wikipedia.org/wiki/正阳门", note: "the arrow tower as remade in 1915, for the minister Zhu Qiqian"}
+  use:
+    - {value: city gate, from: "1419", until: "", source: "https://zh.wikipedia.org/wiki/正阳门", note: "the middle gate in the south wall of the Inner City"}
+    - {value: exhibition hall, from: "1928", until: "", source: "https://zh.wikipedia.org/wiki/正阳门", note: "the arrow tower, for goods made in China; it had a cinema too in the 1930s"}
+    - {value: barracks, from: "1949", until: "1980", source: "https://en.wikipedia.org/wiki/Zhengyangmen", note: "the gate tower, of the Beijing garrison; from 1900 to 1919 American soldiers had kept a guard on it"}
+    - {value: museum, from: "1990-01-21", source: "https://zh.wikipedia.org/wiki/正阳门", note: "the arrow tower opened on that day; the gate tower in 1991 by Xinhua, in 1993 by the article"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938452.html", note: "as of November 2026: Tuesday to Sunday 9:00-17:00, last entry 16:30, closed on Mondays except public holidays; 20 yuan, concessions 10; one ticket for both towers or one for each, the page does not say. Booked by everyone, children and old people too, at least a day and up to seven days ahead on the WeChat account of the Beijing Central Axis Heritage Protection Center, the places being given out at 17:00; in the arrow tower nothing is sold for the same day (https://news.bjd.com.cn/2026/07/29/11890689.shtml, https://news.bjd.com.cn/2026/02/11/11579071.shtml). One climbs the gate tower from its west side"}
+  season_rule: {value: "Closed on Mondays, except public holidays", source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938452.html"}
+  closure:
+    - {from: "2020", until: "2026-07-27", source: "https://www.news.cn/local/20260727/7bbab8e23ec84b0fbc6d6352dcf9959f/c.html", note: "the gate tower, for repairs that ended in late 2025"}
+    - {until: "2024-12-26", source: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202412/t20241227_3974888.html", note: "the arrow tower, \"open again after more than 30 years\"; the Chinese article tells of tour groups let in in 2006 and 2014"}
+  visible: something
+  address: "South end of Tiananmen Square, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zhengyangmen"
+  stood:
+    - {from: "1419", until: "1900", reason: destroyed, source: "https://zh.wikipedia.org/wiki/正阳门", note: "the gate tower burnt in September 1900 when Indian soldiers of the British force lit a fire in it; the arrow tower had burnt in 1610, 1780 and 1849 and was shot down by the Eight-Nation Alliance in 1900"}
+    - {from: "1903~", source: "https://zh.wikipedia.org/wiki/正阳门", note: "the rebuilding was ordered in 1903"}
+  picture: "Tiananmen Square3.jpg"
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Zhengyangmen"
+  - "https://zh.wikipedia.org/wiki/正阳门"
+  - "https://de.wikipedia.org/wiki/Zhengyangmen"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938452.html"
+  - "https://www.news.cn/local/20260727/7bbab8e23ec84b0fbc6d6352dcf9959f/c.html"
+  - "https://news.bjd.com.cn/2026/07/28/11889773.shtml"
+  - "https://news.bjd.com.cn/2026/07/29/11890689.shtml"
+  - "https://news.bjd.com.cn/2026/02/11/11579071.shtml"
+  - "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202412/t20241227_3974888.html"
+unmodelled: []
+notes: |
+  Two towers with a road between them since the barbican that joined them went: the gate tower, 42 m high, and the arrow tower
+  to the south, with 94 windows for archers. The only gate tower left of the nine of the Inner City. The city walls were
+  pulled down for the underground railway from the 1960s; both towers were kept.
+  Only the emperor went through the southern opening; everybody else took the side gates of the barbican.
+  A show on the gate and on the swifts that nest in it is in the gate tower, one on the Central Axis in the arrow tower. The zero
+  point of China's highways is marked in the ground outside.
+  A national monument since 1988.

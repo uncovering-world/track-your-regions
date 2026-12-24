@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: treasure-gallery
+ids: {wikidata: Q7126256}
+statements:
+  name: Treasure Gallery
+  alias: [珍宝馆, Zhenbao Guan, Palace of Tranquil Longevity, 宁寿宫, Ningshou Gong]
+  shape: area
+  location: {lat: 39.91887, lon: 116.3941}
+  placed_in: China > Beijing
+  part_of: {value: forbidden-city, role: feature, source: "https://intl.dpm.org.cn/galleries/details/319.html", note: "the Palace of Tranquil Longevity Sector in its northeast, with a ticket of its own"}
+  construction:
+    - {until: "1689", source: "https://zh.wikipedia.org/wiki/宁寿宫", note: "the first palace, of Kangxi 28; by the Palace Museum it was begun in that year"}
+    - {from: "1771", until: "1776", source: "https://zh.wikipedia.org/wiki/宁寿宫", note: "rebuilt for the retirement of the Qianlong Emperor; the Palace Museum has 1772 to 1776"}
+  use:
+    - {value: royal residence, from: "1689", until: "", source: "https://zh.wikipedia.org/wiki/宁寿宫", note: "of the Kangxi Emperor's widows in the reigns of his son and grandson, and of the Empress Dowager Cixi in 1894; the Qianlong Emperor never moved in"}
+    - {value: museum, from: "1958", source: "https://intl.dpm.org.cn/galleries/details/319.html", note: "the Chinese article gives 1 July 1958; the halls were last done anew in 2016 and before the Spring Festival of 2019"}
+  access: {value: open, source: "https://www.dpm.org.cn/Visit.html", note: "as of December 2026: 10 yuan beside the ticket of the Forbidden City, students up to a bachelor's degree and visitors from 60 5, Chinese citizens under 18 free; booked with the ticket of the palace, from 20:00 seven days ahead, none sold on the day (https://www.dpm.org.cn/singles_detail/259831.html); last entry 16:10 from April to October and 15:40 from November to March; closed on Mondays except public holidays. In by the Xiqing Gate"}
+  season_rule: {value: "Closed on Mondays, except public holidays", source: "https://www.dpm.org.cn/Visit.html", note: "with the Forbidden City"}
+  visible: something
+  website: "https://intl.dpm.org.cn/galleries/details/319.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Palace_of_Tranquil_Longevity"
+  founded: {from: "1958", source: "https://intl.dpm.org.cn/galleries/details/319.html", note: "the gallery"}
+  stood: {from: "1689", source: "https://zh.wikipedia.org/wiki/宁寿宫"}
+  picture: "皇极殿 - panoramio.jpg"
+kinds:
+  art-museums: {}
+  palaces-and-residences: {}
+sources:
+  - "https://intl.dpm.org.cn/galleries/details/319.html"
+  - "https://www.dpm.org.cn/Visit.html"
+  - "https://www.dpm.org.cn/singles_detail/259831.html"
+  - "https://www.dpm.org.cn/explore/building/236476.html"
+  - "https://en.wikipedia.org/wiki/Palace_of_Tranquil_Longevity"
+  - "https://zh.wikipedia.org/wiki/宁寿宫"
+unmodelled:
+  - fact: "The Empress Dowager Cixi lived in the Leshou Hall of the Palace of Tranquil Longevity in 1894, and after her death lay in state in its Huangji Hall"
+    class: person-tie
+    missing: "a person's tie to a place, with its date"
+  - fact: "Consort Zhen of the Guangxu Emperor was held in the court behind the Jingqi Pavilion of the Palace of Tranquil Longevity; the Well of Consort Zhen lies outside its western wall"
+    class: person-tie
+    missing: "where a person was held, and from when until when"
+notes: |
+  Two things under one ticket: a palace within the palace, laid out like the Forbidden City in small, and the museum's gallery of
+  gold, silver, jade and pearls in six of its rooms. The ticket also takes in the opera gallery with the grand
+  theatre and the Stone Drum Gallery. The ten Stone Drums of the state of Qin have been shown in the Ningshou Hall since April 2017.
+  In its main hall, the Huangji Hall, the Qianlong Emperor feasted more than five thousand guests after handing on the throne in 1796,
+  and the court kept Cixi's sixtieth birthday in 1894.
+  The Qianlong Garden lies in its western part; its repair was finished in September 2025.
+  The glazed Nine-Dragon Screen faces the Huangji Gate, on the way in.
+  Thieves tried the gallery five times between 1959 and 1987; the first got away with eight leaves of a golden book.

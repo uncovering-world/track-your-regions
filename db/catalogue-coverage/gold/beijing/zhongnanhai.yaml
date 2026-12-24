@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zhongnanhai
+ids: {wikidata: Q197889}
+statements:
+  name: Zhongnanhai
+  alias: [中南海, Central and Southern Seas, Sea Palaces]
+  shape: area
+  location: {lat: 39.91139, lon: 116.38056}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1403", until: "1424", source: "https://zh.wikipedia.org/wiki/中南海", note: "the Southern Sea dug and the lake widened in the reign of Yongle; the years are those the article of the Great Bell Temple gives for the reign"}
+    - {until: "1421", source: "https://en.wikipedia.org/wiki/Zhongnanhai", note: "Yingtai, the island in the Southern Sea"}
+    - {until: "1758", source: "https://en.wikipedia.org/wiki/Zhongnanhai", note: "the pavilion on the south shore that is the gate Xinhuamen today, for a concubine of the Qianlong Emperor"}
+    - {from: "1909", until: "1911~", source: "https://en.wikipedia.org/wiki/Zhongnanhai", note: "the Regent Palace in the north-west, for the father of the last emperor; unfinished when the dynasty ended"}
+    - {until: "1912", source: "https://en.wikipedia.org/wiki/Zhongnanhai", note: "Yuan Shikai turned the pavilion of 1758 into Xinhuamen, the main gate"}
+    - {until: "1954", source: "https://en.wikipedia.org/wiki/Zhongnanhai", note: "the offices of the West Building and Huairen Hall remade; the Chinese article has the hall rebuilt in 1953"}
+    - {from: "197X", until: "", source: "https://en.wikipedia.org/wiki/Zhongnanhai", note: "a great renovation; most of the Regent Palace pulled down and built anew"}
+    - {until: "1980-03", source: "https://en.wikipedia.org/wiki/Zhongnanhai", note: "the Qinzheng Hall, rebuilt for the party's secretariat"}
+  use:
+    - {value: imperial garden, from: "1406~", until: "1912", source: "https://en.wikipedia.org/wiki/Zhongnanhai", note: "part of the Western Park of the Ming and the Qing; late in the Qing the court lived and ruled here"}
+    - {value: seat of government, from: "1912", until: "1928", source: "https://en.wikipedia.org/wiki/Zhongnanhai", note: "the palace of the presidents of the Beiyang government, from Yuan Shikai on"}
+    - {value: public park, from: "1928", until: "1945", source: "https://de.wikipedia.org/wiki/Zhongnanhai", note: "opened after the Nationalist government had taken over the city"}
+    - {value: army headquarters, from: "1945", until: "1949", source: "https://zh.wikipedia.org/wiki/中南海", note: "of the Nationalist government in Beiping, at last of Fu Zuoyi"}
+    - {value: seat of government, from: "1949", source: "https://zh.wikipedia.org/wiki/中南海", note: "the offices of the Central Committee of the Chinese Communist Party and of the State Council, and homes of their leaders"}
+  access: {value: none, source: "https://en.wikipedia.org/wiki/Zhongnanhai", note: "closed to the public and guarded; one sees the outside of Xinhuamen from West Chang'an Avenue. Parts of it could be visited by ticket from 1980 to 1989 by the Chinese article, from 1977 to 1985 by the German one"}
+  visible: something
+  address: "174 Chang'an Avenue, Xicheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zhongnanhai"
+  stood: {from: "1406~", source: "https://en.wikipedia.org/wiki/Zhongnanhai", note: "with both its lakes, from the reign of Yongle, whose palace was begun in 1406; the northern part had been a palace garden since the Jin"}
+  picture: "中南海 傍晚 东南侧.jpg"
+  outline: {osm: way/365351685}
+kinds: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Zhongnanhai"
+  - "https://zh.wikipedia.org/wiki/中南海"
+  - "https://de.wikipedia.org/wiki/Zhongnanhai"
+  - "https://de.wikipedia.org/wiki/Tempel_der_Großen_Glocke"
+unmodelled:
+  - fact: "The Guangxu Emperor was kept shut up on Yingtai, the island in the Southern Sea of Zhongnanhai, from 1898, when his reform had failed, and died there in 1908"
+    class: person-tie
+    missing: "where a person was held, and from when until when"
+  - fact: "Mao Zedong lived in Zhongnanhai from 1949, until 1966 in the Library of Chrysanthemum Fragrance, then in the Poolside House, and died there on 9 September 1976"
+    class: person-tie
+    missing: "where a person lived, and from when until when"
+  - fact: "The Empress Dowager Cixi lived in Zhongnanhai late in the Qing and died there in 1908"
+    class: person-tie
+    missing: "where a person lived and died"
+  - fact: "Zhou Enlai lived in the West Flower Hall of Zhongnanhai as premier"
+    class: person-tie
+    missing: "where a person lived, and from when until when"
+notes: |
+  Two lakes west of the Forbidden City with the halls round them; the third lake of the row is Beihai Park. The name stands for
+  the leadership of China as the White House does for that of the United States. About 100 ha, half of it water.
+  The gate faces West Chang'an Avenue with two slogans on its walls: "Long live the great Chinese Communist Party" and "Long live
+  the invincible Mao Zedong Thought". Inside, a screen with Mao's "Serve the People" shuts off the view.
+  During the protests of 1989 thousands of students stood before Xinhuamen and asked the leaders for a dialogue, by the Chinese
+  article; the English one has the security greatly tightened after "the 1989 Tiananmen Square protests and massacre".
+  In April 1999 some 10,000 followers of Falun Gong stood round the compound in silence.
+  A national monument since 2006.
