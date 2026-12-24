@@ -39,7 +39,8 @@ longer a piece of personal data changes its row in the same pull request.
 | Name, email, password, Google or Apple account, dates | `users` in `db/init/01-schema.sql`; `services/authService.ts`; `services/passwordHash.ts`; `auth/strategies/` |
 | Visits and trips; the copy a merge keeps | `user_visits`, `user_visit_trips`; `merges_forget_account()` in `db/init/12-visits.sql` |
 | New places | `user_new_badge_views`, `experienceNewBadge.ts` |
-| Browsers signed in, confirmation link | `refresh_tokens`, `email_verification_tokens` and their two cleanup functions, run every six hours |
+| Browsers signed in | `refresh_tokens` and `cleanup_refresh_tokens()`, run every six hours |
+| Asking to sign up | `sign_up_links` and `services/signUpLinks.ts`: 24 hours, and up to six more until the next cleanup |
 | Erased after 14 days | `ACCOUNT_DELETION_DAYS` (`@tyr/shared/auth`), [authentication.md](authentication.md) § Deleting an account |
 | A curator's acts, and the number that stays | [SECURITY.md](../security/SECURITY.md) § Data Classification |
 | Who sees it | `/api/users/me` for the owner; `userSearchController.ts` and `curatorController.ts` for an admin |

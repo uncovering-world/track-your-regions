@@ -1,7 +1,7 @@
 # ADR-0282: A sign-in while an account waits to be erased only cancels that or erases it now
 
 **Date:** 2026-12-22
-**Status:** Accepted
+**Status:** Accepted — decisions 5 (the links and the answer to a sign-up) and 7 (an address never verified) narrowed by [ADR-0310](0310-an-account-exists-only-once-its-address-is-proven.md)
 **Issue:** [#1176](https://github.com/uncovering-world/track-your-regions/issues/1176)
 
 ---

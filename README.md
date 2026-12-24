@@ -61,7 +61,7 @@ GADM's data is free for non-commercial use only, and serving it
 publicly needs GADM's permission. See [License](#license) before you
 put an instance on a public host.
 
-**Dev sign-ups (non-admin):** email verification links are printed to
+**Dev sign-ups (non-admin):** sign-up links are printed to
 the backend Docker logs — no SMTP configuration needed.
 
 Run `npm run help` for the full command reference.
@@ -83,7 +83,7 @@ logs each integration's status at startup.
 | **AI features** | `OPENAI_API_KEY` | [platform.openai.com/api-keys](https://platform.openai.com/api-keys) | AI-assisted grouping/descriptions disabled |
 | **Review suggestions** | `JEV_API_KEY` | [typesafe.ai](https://typesafe.ai) | No Jev suggestion on the review page, and no candidate recorded on Jev's reading by *Find component items*, and no new place from *Famous people's markers* or *Famous people's houses*, save a house the person's own data names |
 | **Dedications from a lead** | `ANTHROPIC_API_KEY` (with `OPENAI_API_KEY`) | [platform.claude.com](https://platform.claude.com/settings/keys) | No monument's dedication is read from its Wikipedia lead |
-| **Email (SMTP)** | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | any SMTP provider | In development, verification links print to the backend logs; a production server does not start without it |
+| **Email (SMTP)** | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | any SMTP provider | In development, sign-up links print to the backend logs; a production server does not start without it |
 | **Apple Sign-In** | `APPLE_CLIENT_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` | Apple Developer Console (see `docs/tech/authentication.md`) | Apple button disabled (untested) |
 | **Who runs the site** | `OPERATOR_NAME`, `OPERATOR_ADDRESS`, `OPERATOR_EMAIL`, `HOST_LOG_DAYS` | yours to write ([privacy-page.md](docs/tech/privacy-page.md)) | No legal notice, and the privacy page gives no contact. A public deployment usually needs them |
 

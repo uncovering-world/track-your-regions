@@ -11,12 +11,15 @@ High-value targets for brute force and credential stuffing.
 | Limiter | Window | Max | Applied to |
 |---------|--------|-----|------------|
 | `loginLimiter` | 15 min | 10 | `POST /api/auth/login`, `POST /api/auth/delete-account` (one bucket: both check a password, #1176) |
-| `registerLimiter` | 1 hour | 5 | `POST /api/auth/register` |
+| `registerLimiter` | 1 hour | 5 | `POST /api/auth/register`: asking for a sign-up letter, the first or another (#3408) |
 | `refreshLimiter` | 1 min | 30 | `POST /api/auth/refresh` |
-| `verifyEmailLimiter` | 1 min | 10 | `POST /api/auth/verify-email` |
+| `signUpLinkLimiter` | 1 min | 10 | `POST /api/auth/sign-up-link`, `POST /api/auth/finish-sign-up` (one bucket: both take a link's token) |
 | `exchangeCodeLimiter` | 1 min | 10 | `POST /api/auth/exchange-code` |
 | `deletionChoiceLimiter` | 1 min | 10 | `POST /api/auth/cancel-deletion`, `POST /api/auth/erase-account` (#1176) |
-| `resendLimiter` | 1 hour | 3 | `POST /api/auth/resend-verification` |
+
+`registerLimiter` is also how many letters one IP address can have the server send to others, since whoever
+asks names the mailbox. Five an hour covers a sign-up whose letter goes astray, and no route beside it
+sends more.
 
 ### 2. Search (moderate)
 

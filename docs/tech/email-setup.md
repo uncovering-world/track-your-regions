@@ -1,29 +1,23 @@
 # Email Setup
 
-This document covers email infrastructure for Track Your Regions. Email is used for account verification — when a user registers with email/password, they receive a verification link they must click before they can log in.
+This document covers email infrastructure for Track Your Regions. A person who signs up with an email address gets a letter whose link leads to choosing a name and a password (`docs/tech/authentication.md` § Signing Up).
 
 ## Development
 
 **No setup needed.** When SMTP is not configured, emails are printed to the backend console:
 
 ```
-============================================================
-📧 VERIFICATION EMAIL (dev mode — copy the link below)
-============================================================
-To: user@example.com
-Subject: Verify your email — Track Your Regions
-
-🔗 Verification link:
-   http://localhost:5173/verify-email?token=abc123...
-
-============================================================
+📧 SIGN-UP EMAIL (dev mode)
+Finish signing up
+…
+http://localhost:5173/verify-email#token=abc123...
 ```
 
-Just copy the verification link from the terminal and paste it into your browser.
+Copy the link from the terminal and paste it into your browser.
 
 ## Production Setup
 
-A production server does not start without `SMTP_HOST`, `SMTP_USER` and `SMTP_PASS` (`collectEnvIssues` in `backend/src/config/validateEnv.ts`): the console stand-in would print each address and its one-time link into the log, and a server that sends nothing would verify no one.
+A production server does not start without `SMTP_HOST`, `SMTP_USER` and `SMTP_PASS` (`collectEnvIssues` in `backend/src/config/validateEnv.ts`): the console stand-in would print each one-time link into the log, and on a server that sends nothing no one could sign up with an email address.
 
 ### Option 1: Resend (Recommended)
 
@@ -94,23 +88,19 @@ Your email provider will give you the exact records to add. In Cloudflare:
 | `SMTP_USER` | Production only | — | SMTP authentication username |
 | `SMTP_PASS` | Production only | — | SMTP authentication password or API key |
 | `EMAIL_FROM` | No | `noreply@localhost` | Sender email address |
-| `FRONTEND_URL` | No | `http://localhost:5173` | Used to construct verification links |
+| `FRONTEND_URL` | No | `http://localhost:5173` | Used to construct the links in the letters |
 
-## The letter about a deleted account
+## The letters
 
-A person who asks for their account to be deleted gets a letter (`sendDeletionEmail`, #1176): the day it is erased and how to keep it. It holds no link that acts, and the console prints it where no SMTP is set.
+All are sent by `backend/src/services/emailService.ts`, as text and as HTML, and the console prints them where no SMTP is set.
 
-## How Email Verification Works
+| Letter | Sent to | Its link |
+|---|---|---|
+| `sendSignUpEmail` | An address somebody asked to sign up with, which has no account (#3408) | Leads to choosing a name and a password. It works for 24 hours, until one of the address's links is used |
+| `sendAccountExistsEmail` | An address somebody asked to sign up with, which has an account already | The home page: it acts on nothing |
+| `sendDeletionEmail` | A person who asked for their account to be deleted (#1176), with the day it is erased and how to keep it | The home page: it acts on nothing |
 
-1. User registers with email/password
-2. Server creates user (email_verified=false) and sends verification email
-3. User clicks the link → `GET /verify-email?token=...`
-4. Frontend calls `POST /api/auth/verify-email` with the token
-5. Server verifies token hash, sets email_verified=true, auto-logs in
-6. Verification tokens expire after 24 hours
-7. Users can request a new token via "Resend verification email"
-
-**Anti-enumeration**: Registration always returns the same response ("Check your email") regardless of whether the email is new or already registered. This prevents attackers from discovering which emails have accounts.
+The first two are why the sign-up form answers the same for every address: which one was sent is told in the mailbox alone, and each request sends one.
 
 ## Troubleshooting
 
