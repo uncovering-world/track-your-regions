@@ -176,7 +176,7 @@ interface WithFame {
 }
 
 /**
- * How well known a row is in the kind it is listed under (ADR-0172), or null
+ * How well known a row is in the kind it is listed under (`knownSql`), or null
  * where the kind measures none or the place has not been measured yet.
  */
 function fameIn(row: WithFame): number | null {

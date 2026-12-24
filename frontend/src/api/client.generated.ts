@@ -2654,7 +2654,7 @@ export interface ListedKind {
   /** Whether this kind's source still lists the place (#1289): `former` where a curator recorded it as delisted in this kind — a World Heritage Site UNESCO delisted — while the place itself may still be listed by another kind. */
   source_membership: ListedKindSourceMembership;
   /**
-     * How well known the place is in this kind, from 0 to 1 (ADR-0172): the mean of its percentiles among the kind and type's places worldwide by readers, Wikivoyage editions and Wikipedia editions. A region's list carries it and orders a kind's group by it; null where the kind measures none, or where the place has not been measured yet.
+     * How well known the place is: its readers a year, Wikivoyage editions and Wikipedia editions, multiplied. It orders the places of one kind and means nothing beside another kind's. A region's list carries it and orders a kind's group by it; null where the kind measures none, or where the place has not been measured yet.
      * @nullable
      */
   fame?: number | null;
@@ -3696,7 +3696,7 @@ export interface PlaceKind {
   /** Whether this kind's source still lists the place (#1289): `former` where a curator recorded it as delisted in this kind — a World Heritage Site UNESCO delisted — while the place itself may still be listed by another kind. */
   source_membership: PlaceKindSourceMembership;
   /**
-     * How well known the place is in this kind, from 0 to 1 (ADR-0172): the mean of its percentiles among the kind and type's places worldwide by readers, Wikivoyage editions and Wikipedia editions. A region's list carries it and orders a kind's group by it; null where the kind measures none, or where the place has not been measured yet.
+     * How well known the place is: its readers a year, Wikivoyage editions and Wikipedia editions, multiplied. It orders the places of one kind and means nothing beside another kind's. A region's list carries it and orders a kind's group by it; null where the kind measures none, or where the place has not been measured yet.
      * @nullable
      */
   fame?: number | null;

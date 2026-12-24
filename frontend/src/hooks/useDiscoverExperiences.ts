@@ -109,9 +109,8 @@ function useDiscoverTail(opts: {
  * the traveller set (#2653). One function for the two reads that share its key.
  *
  * The kind is asked of the server, never picked out of a list of every kind:
- * such a list is cut at the limit by name, and Europe's holds 8,625 places
- * (2026-12-23), so each of its kinds lost the end of its alphabet, Stonehenge
- * and Venice among the World Heritage Sites (#3410).
+ * such a list is cut at the limit, and Europe's holds more places than that,
+ * so its fullest kinds lack their least known (#3410).
  */
 function readKindList(regionId: number, kindId: number, year: number | null) {
   const options = { includeChildren: true, limit: WHOLE_REGION_LIMIT, kindId };

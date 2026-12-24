@@ -161,8 +161,9 @@ describe('a region read with its children (#1766)', () => {
     for (const showRejected of [false, true]) {
       const sql = collapse(buildRegionQueries({ ...base, showRejected }).query);
       expect(sql).toMatch(/places AS \( SELECT e\.id.*? FROM experiences e JOIN experience_regions er .*? GROUP BY e\.id \)/);
-      expect(sql).toContain('FROM places p JOIN experiences e ON e.id = p.id');
-      expect(sql.match(/GROUP BY/g)).toHaveLength(1);
+      expect(sql).toContain('FROM standing p JOIN experiences e ON e.id = p.id');
+      // The places by id, and how each stands by id: no wide column is grouped.
+      expect(sql.match(/GROUP BY [\w.]+/g)).toEqual(['GROUP BY e.id', 'GROUP BY ranked.id']);
     }
   });
 
@@ -175,7 +176,7 @@ describe('a region read with its children (#1766)', () => {
   it('counts one row per place, the membership asked of the place (#2283)', () => {
     // Joined from its region rows, a place's lifecycle was asked once per row,
     // and a large region's rows are mostly places waiting for a curator.
-    const regions = 'SELECT id FROM descendant_regions';
+    const regions = 'SELECT id FROM read_regions';
     const reader = collapse(buildRegionQueries({ ...base, showRejected: false }).countQuery);
     expect(reader).toContain(collapse(`FROM experiences e WHERE ${placedInReaderRegionsSql(regions)}`));
     expect(reader).toContain(collapse(notRejectedInSql(regions)));
@@ -186,10 +187,10 @@ describe('a region read with its children (#1766)', () => {
     expect(curator).not.toContain('experience_rejections');
   });
 
-  it('orders ties between two places of one name by id, in both branches', () => {
+  it('orders places standing alike in two kinds by the kind and the id, with children and without', () => {
     for (const includeChildren of [true, false]) {
       const { query } = buildRegionQueries({ ...base, includeChildren, showRejected: false });
-      expect(query).toContain('ORDER BY e.name, e.id');
+      expect(query).toContain('ORDER BY p.rank, k.display_priority, e.id');
     }
   });
 });
