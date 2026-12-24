@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: holy-lance
+ids: {wikidata: Q13723553}
+statements:
+  name: Holy Lance
+  alias: [Holy Lance of Etchmiadzin, Սուրբ Գեղարդ, Surb Geghard, Armenian spear, Spear of Destiny]
+  held_at:
+    - {value: etchmiadzin-treasury, from: "2018", source: "https://www.armenianchurch.org/hy/Ալեք-և-Մարի-Մանուկյան-Գանձատուն/", note: "moved there with most of the cathedral museum's relics, because of the works in the cathedral"}
+    - {value: etchmiadzin-cathedral, from: "1869~", until: "2018", source: "https://hy.wikipedia.org/wiki/Էջմիածնի_Մայր_Տաճարի_թանգարան", note: "in the museum at its east end, built in 1869; before that the relics lay in rooms behind the sanctuary"}
+    - {value: geghard-monastery, until: "", source: "https://en.wikipedia.org/wiki/Holy_Lance", note: "the monastery is named after it. The Armenian article has it there for 500 years; when it went to Etchmiadzin the pages do not agree"}
+  iconic: true
+  work_type: relic
+  picture: "Holy-lance-Echmiadzin.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Holy_Lance"
+  - "https://hy.wikipedia.org/wiki/Գեղարդ"
+  - "https://ru.wikipedia.org/wiki/Армянское_копьё"
+  - "https://fr.wikipedia.org/wiki/Sainte_Lance"
+  - "https://www.armenianchurch.org/hy/Ալեք-և-Մարի-Մանուկյան-Գանձատուն/"
+  - "https://hy.wikipedia.org/wiki/Էջմիածնի_Մայր_Տաճարի_թանգարան"
+  - "https://www.armenianchurch.org/hy/news/26-11-2026/12330"
+  - "https://www.armenianchurch.org/hy/news/28-11-2026/12331"
+  - "https://www.armenianchurch.org/hy/մայր-աթոռ-սբ-էջմիածին"
+  - "https://www.wikidata.org/wiki/Q13723553"
+unmodelled: []
+notes: |
+  An iron spearhead in a silver reliquary, which the Armenian Church holds to be the lance that pierced the side of Christ. By its tradition the Apostle
+  Thaddeus brought it to Armenia. Other lances held to be the same are in Rome, Vienna and Kraków, and one almost like this in Izmir, brought there from Armenia
+  in 1718 (the French article).
+  The reliquary was made in 1687 by Bishop David, of the line of the Proshian princes (the Armenian article). No page says when the spearhead was made.
+  The first text to name it is in an Armenian manuscript of the 13th century (the English article). The traveller Jean-Baptiste Tavernier saw it in 1655. In
+  1805 the Russians took the monastery, and it was carried to Tbilisi and later given back.
+  The Russian article has it at Etchmiadzin since the 13th century, which does not agree with those who have it at Geghard for long after.
+  Catholicos Vazgen I answered scholars who wished to test it that the church needs no proof. The Russian and the French article tell that some of them take it
+  for the head of a medieval standard and not of a weapon.
+  Once a year it is brought out: on 28 November 2026, the feast of the apostles Thaddeus and Bartholomew, it was carried in the liturgy to the prayer hall for
+  candles, to be there for worshippers until 18:00. On other days it is seen with the ticket of the Treasury House, though another page of the Mother See still
+  names the cathedral as its place.

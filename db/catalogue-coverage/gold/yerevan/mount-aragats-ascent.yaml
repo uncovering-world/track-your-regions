@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mount-aragats-ascent
+statements:
+  name: Ascent of Mount Aragats
+  alias: [Aragats Southern Summit hike]
+  shape: line
+  placed_in: {value: Armenia > Aragatsotn, source: "https://hyurservice.com/en/private-tours-armenia/private-tour-saghmosavank-hiking-southern-peak-mount-aragats"}
+  within: {value: mount-aragats, source: "https://en.wikipedia.org/wiki/Mount_Aragats"}
+  access: {value: open, source: "https://hyurservice.com/en/private-tours-armenia/private-tour-saghmosavank-hiking-southern-peak-mount-aragats", note: "on one's own or on a trip from Yerevan with an instructor, which Hyur Service sells, by its page read on 24 December 2026"}
+  season: {value: "open:07/09~", source: "https://www.armgeo.am/en/climbing-mount-aragats/", note: "sometimes until the middle of October; the same page also gives June to the middle of October as the best time, and Hyur Service July to the beginning of September"}
+  season_rule: {value: "July to September, when the slopes are free of snow and the road to Lake Kari is open", source: "https://www.armgeo.am/en/climbing-mount-aragats/"}
+  visible: something
+  picture: "Northern summit of Mount Aragats.jpg"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mount_Aragats"
+  - "https://www.armgeo.am/en/climbing-mount-aragats/"
+  - "https://www.armgeo.am/en/climbing-the-northern-summit-of-mount-aragats/"
+  - "http://findarmenia.com/hiking/aragats-south-peak/"
+  - "http://findarmenia.com/attractions/kari-lich/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/hiking-mount-aragats"
+  - "https://hyurservice.com/en/private-tours-armenia/private-tour-saghmosavank-hiking-southern-peak-mount-aragats"
+  - "https://rescue.mia.gov.am/en/articles/news/roads-23-12-4"
+unmodelled: []
+notes: |
+  The usual way goes from Lake Kari, at about 3,200 m, to the south summit at 3,888 m and back: 10 to 12 km and nearly 700 m of climbing.
+  Hyur Service counts four and a half to six hours for it, and a whole day of nine or ten with the drive from Yerevan.
+  The north summit, the highest, is a longer and harder climb across the crater, and its last ridge is dangerous: many stop at a top 10 m lower.
+  In winter the road to the lake is closed, and climbers start from the village of Aragats on the east side, nine to ten hours to the top, usually with a night
+  on the way; the club that tells of it warns off anyone without experience.
+  The line is not drawn. No Wikidata item.

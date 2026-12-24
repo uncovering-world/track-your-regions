@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-kari
+ids: {wikidata: Q2471326}
+statements:
+  name: Lake Kari
+  alias: [Քարի լիճ, Kari Lich, Stone Lake]
+  shape: area
+  location: {lat: 40.47355, lon: 44.18109}
+  placed_in: {value: Armenia > Aragatsotn, source: "https://hy.wikipedia.org/wiki/Քարի_լիճ"}
+  within: {value: mount-aragats, source: "https://en.wikipedia.org/wiki/Lake_Kari"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/lake-kari", note: "free, by Hyur Service's page read on 24 December 2026; reached by a road that is shut in winter"}
+  season: {value: "closed:11/05~", source: "http://findarmenia.com/attractions/kari-lich/", note: "the road; the Rescue Service had it closed on 13 February and on 24 December 2026. The English article says that the snow can close it until late May"}
+  season_rule: {value: "the road is closed from November to May", source: "http://findarmenia.com/attractions/kari-lich/"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Lake_Kari
+  picture: "Lake Kari 2024-1.jpg"
+  outline: {osm: way/40819878}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lake_Kari"
+  - "https://hy.wikipedia.org/wiki/Քարի_լիճ"
+  - "https://ru.wikipedia.org/wiki/Кари_(озеро)"
+  - "http://findarmenia.com/attractions/kari-lich/"
+  - "https://rescue.mia.gov.am/en/articles/news/roads-23-12-4"
+  - "https://rescue.mia.gov.am/en/articles/news/road-13-02-1"
+  - "https://hyurservice.com/en/attractions-activities-armenia/lake-kari"
+  - "https://absolutearmenia.com/aragatsotn-places-to-visit/"
+unmodelled: []
+notes: |
+  A small cold lake under the south summit of Mount Aragats, where the road ends and most climbs begin. Its height is 3,185 m by the English article, 3,207 by
+  the Armenian and the Russian, 3,250 by Hyur Service.
+  Its shore is 1,150 m round and it is 8 m deep at most. It is under ice for eight or nine months of the year.
+  Beside it is the station for the study of cosmic rays that the brothers Artem Alikhanian and Abraham Alikhanov founded in 1943, or 1942 by the Armenian
+  article.
+  Catholicos Pilipos turned its outflow to the river Amberd in the 17th century, and trout from Lake Sevan were let in in 1963.
+  Absolute Armenia tells a visitor to bring a jacket even in the hot months.

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: metsamor
+ids: {wikidata: Q11120743}
+statements:
+  name: Metsamor
+  alias: [Metsamor Historical-Archaeological Museum-Reserve, Metsamor site, Մեծամորի ամրոց, Metsamor Castle]
+  shape: area
+  location: {lat: 40.12627, lon: 44.18679}
+  placed_in: {value: Armenia > Armavir > Taronik, source: "https://armeniahiddengems.aua.am/monument/metsamor/", note: "beside the village; the town named Metsamor is another place"}
+  founded: {from: "1968", source: "https://en.wikipedia.org/wiki/Metsamor_site", note: "the museum"}
+  use:
+    - {value: museum, from: "1968", source: "https://en.wikipedia.org/wiki/Metsamor_site", note: "of the finds of the site; by the Armenian article it bears the name of Koryun Mkrtchyan, the geologist who led the first digs"}
+    - {value: settlement, from: "-4000~", until: "16XX", source: "https://en.wikipedia.org/wiki/Metsamor_site", note: "the oldest traces are of the turn of the 4th millennium BC, the youngest of the 17th century; the American University of Armenia's page says from early in the 4th millennium"}
+  ruined: {from: "16XX", source: "https://en.wikipedia.org/wiki/Metsamor_site", note: "the last traces of life on the hill"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/metsamor-historical-archaeological-museum-reserve", note: "Tuesday to Saturday 10:00-18:00, Sunday 10:00-16:00, 4 euros, by Hyur Service's page read on 24 December 2026; Barev Armenia, undated, has it close at 17:30"}
+  visible: something
+  website: {value: "https://metsamor.mus.am/", source: "https://mus.am/en/places/115/", note: "not opened: the certificate of its site has run out"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Metsamor_site
+  picture: "Վիշապաքար.JPG"
+  outline: {osm: way/338584833}
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Metsamor_site"
+  - "https://hy.wikipedia.org/wiki/Մեծամորի_ամրոց"
+  - "https://ru.wikipedia.org/wiki/Мецаморская_стоянка"
+  - "https://de.wikipedia.org/wiki/Mezamor_(historische_Stätte)"
+  - "https://armeniahiddengems.aua.am/monument/metsamor/"
+  - "https://armenpress.am/en/article/1263991"
+  - "https://hyurservice.com/en/attractions-activities-armenia/metsamor-historical-archaeological-museum-reserve"
+  - "https://barevarmenia.com/things_to_do/metsamor/"
+  - "https://mus.am/en/places/115/"
+unmodelled:
+  - fact: "Koryun Mkrtchyan led the digs of Metsamor from 1965, and Emma Khanzadyan led them after his death in 1993"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it"
+notes: |
+  A hill on the bank of the river Metsamor, lived on for some five thousand years, until the 17th century, with a citadel, a lower town and a burial ground to
+  the east. From the 15th to the 8th century BC it was a centre of worship and of metalwork.
+  A visitor sees the foundations of small temples with hearths of clay, furnaces for smelting copper, graves, and rocks with cut signs that the astronomer Elma
+  Parsamyan read as an observatory where the rising of Sirius was watched.
+  The museum holds more than 22,000 finds, 27,000 by the American University of Armenia, among them things of gold and amber.
+  Digs have gone on since 1965, with Polish archaeologists since 2013. A grave of stone in a ring about 20 m across has been dug for two years on private land
+  beside the reserve. Its upper layer, of the 1st century AD, gave gold and a coin of Octavian Augustus in earlier years; in 2026 a burial of the Iron Age and
+  one of the 14th or 13th century BC, with a dagger, were found below (Armenpress, October 2026).
+  By tradition the Urartians destroyed the town; scholars now hold that it was Scythian or Cimmerian nomads (the English and the Russian article).
+  The town named Metsamor, with the nuclear power station near it, is another place.

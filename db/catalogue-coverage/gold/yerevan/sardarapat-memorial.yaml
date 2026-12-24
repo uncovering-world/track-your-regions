@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sardarapat-memorial
+ids: {wikidata: Q1519076}
+statements:
+  name: Sardarapat Memorial
+  alias: [Սարդարապատի հերոսամարտի հուշահամալիր, Sardarapat Memorial Complex, Sardarabad Memorial]
+  shape: point
+  location: {lat: 40.09363, lon: 43.9467}
+  placed_in: {value: Armenia > Armavir > Araks, source: "https://en.wikipedia.org/wiki/Sardarapat_Memorial"}
+  stood: {from: "1968-05-25", source: "https://en.wikipedia.org/wiki/Rafayel_Israyelian", note: "opened on that day, for the 50th year of the battle"}
+  construction:
+    - {until: "1968", source: "https://en.wikipedia.org/wiki/Rafayel_Israyelian", note: "the steps with the winged bulls, the bell tower, the avenue of eagles and the wall of victory"}
+    - {until: "1978", source: "https://hy.wikipedia.org/wiki/Սարդարապատի_հերոսամարտի_հուշահամալիր", note: "the museum"}
+  maker:
+    - {value: Rafael Israelyan, role: architect, source: "https://hy.wikipedia.org/wiki/Սարդարապատի_հերոսամարտի_հուշահամալիր", note: "the memorial and the museum"}
+    - {value: Ara Harutyunyan, role: artist, source: "https://hy.wikipedia.org/wiki/Սարդարապատի_հերոսամարտի_հուշահամալիր", note: "sculptor"}
+    - {value: Arsham Shahinyan, role: artist, source: "https://hy.wikipedia.org/wiki/Սարդարապատի_հերոսամարտի_հուշահամալիր", note: "sculptor"}
+    - {value: Samvel Manasyan, role: artist, source: "https://hy.wikipedia.org/wiki/Սարդարապատի_հերոսամարտի_հուշահամալիր", note: "sculptor"}
+  use: {value: museum of ethnography, from: "1978-09-13", source: "https://hy.wikipedia.org/wiki/Սարդարապատի_հերոսամարտի_հուշահամալիր", note: "founded by the government's decree 82 of 16 February 1978"}
+  commemorates: {value: Q762732, source: "https://en.wikipedia.org/wiki/Sardarapat_Memorial"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/sardarapat-national-ethnographic-museum", note: "the museum Tuesday to Sunday 09:30-17:30, 3 euros, by Hyur Service's page read on 24 December 2026, or 11:00-18:00 by Barev Armenia, undated; the memorial outside is always open and free (Barev Armenia)"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Sardarapat_Memorial
+  picture: "Sardarapat memorial1.jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+  historical-sites: {}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sardarapat_Memorial"
+  - "https://hy.wikipedia.org/wiki/Սարդարապատի_հերոսամարտի_հուշահամալիր"
+  - "https://ru.wikipedia.org/wiki/Сардарапат_(мемориальный_комплекс)"
+  - "https://fr.wikipedia.org/wiki/Mémorial_de_Sardarapat"
+  - "https://en.wikipedia.org/wiki/Rafayel_Israyelian"
+  - "https://www.primeminister.am/en/press-release/item/2025/05/28/Nikol-Pashinyan-May-28"
+  - "https://armenpress.am/en/article/1138185"
+  - "https://hyurservice.com/en/attractions-activities-armenia/sardarapat-national-ethnographic-museum"
+  - "https://barevarmenia.com/things_to_do/memorial-complex-sardarapat/"
+  - "https://barevarmenia.com/things_to_do/ethnographic-museum-sardarapat/"
+unmodelled: []
+notes: |
+  A memorial on the field where Armenian soldiers and volunteers stopped the Ottoman army in May 1918, and with it the birth of the First Republic. The English
+  article has the battle from 21 to 29 May, the Russian from 22 to 28.
+  Two huge winged bulls of red tuff flank the steps; behind them is a bell tower with twelve bells, nine at first, 26 m high by the English article and 35 m by
+  the Armenian. An avenue of eagles leads to a wall 55 m long with reliefs. Fighters of the war in Karabakh are buried in the grounds.
+  The museum beyond, a house of tuff almost without windows, tells how Armenians lived: carpets, crafts, tools, and finds from digs. Two windows at its corners
+  look out, one to Mount Ararat and one to Aragats.
+  On 28 May, Republic Day, the state holds its ceremony here with a wreath laid by the president and the prime minister; in 2018, for the hundredth year, and in
+  2024 there was a parade.

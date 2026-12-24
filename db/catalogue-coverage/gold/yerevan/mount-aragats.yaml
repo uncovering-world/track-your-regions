@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mount-aragats
+ids: {wikidata: Q203568}
+statements:
+  name: Mount Aragats
+  alias: [Արագած, Aragats]
+  shape: area
+  location: {lat: 40.52306, lon: 44.19528}
+  placed_in:
+    - {value: Armenia > Aragatsotn, source: "https://hy.wikipedia.org/wiki/Արագած"}
+    - {value: Armenia > Shirak, source: "https://hy.wikipedia.org/wiki/Արագած", note: "the mountain is on the border of the two provinces"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/mount-aragats", note: "open country and free, by Hyur Service's page read on 24 December 2026. In winter the road up the south side is closed: the Rescue Service said so on 24 December 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Mount_Aragats
+  picture: "Mount Aragats, Armenia.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mount_Aragats"
+  - "https://hy.wikipedia.org/wiki/Արագած"
+  - "https://ru.wikipedia.org/wiki/Арагац"
+  - "https://fr.wikipedia.org/wiki/Mont_Aragats"
+  - "https://hyurservice.com/en/attractions-activities-armenia/mount-aragats"
+  - "https://www.armgeo.am/en/climbing-mount-aragats/"
+  - "https://www.armgeo.am/en/climbing-the-northern-summit-of-mount-aragats/"
+  - "https://rescue.mia.gov.am/en/articles/news/roads-23-12-4"
+unmodelled: []
+notes: |
+  The highest mountain of Armenia: a volcano, long quiet, that stands alone, with four summits round a crater. The north summit is 4,090 m, the west 3,995, the
+  east 3,908 and the south 3,888; some pages give the lower three a few metres more or less. The mountain is about 200 km round.
+  From Yerevan it is the broad white mountain to the north-west, 40 km away.
+  In the legend it and Ararat were sisters who quarrelled and were parted; another has the lamp of Gregory the Illuminator hang over its top, seen only by the
+  worthy.
+  On 28 May 2005 a ring of people, 250,000 by the English article, joined hands and danced round it.
+  Lake Kari, Amberd and the way to the summits have files of their own.

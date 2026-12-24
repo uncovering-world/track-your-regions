@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: etchmiadzin-treasury
+ids: {wikidata: Q20517233}
+statements:
+  name: Etchmiadzin Treasury
+  alias: [Alex and Marie Manoogian Treasury House, Գանձատուն թանգարան, Alex and Marie Manoogian Museum]
+  shape: point
+  location: {lat: 40.1613, lon: 44.2863}
+  placed_in: {value: Armenia > Armavir > Vagharshapat, source: "https://www.armenianchurch.org/en/Museums-at-the-Mother-See"}
+  founded: {from: "1982-10-11", source: "https://www.armenianchurch.org/hy/Ալեք-և-Մարի-Մանուկյան-Գանձատուն/"}
+  stood: {from: "1982", source: "https://hy.wikipedia.org/wiki/Գանձատուն_թանգարան", note: "the year it opened; built for Catholicos Vazgen I and paid for by Alex Manoogian"}
+  maker: {value: Baghdasar Arzoumanian, role: architect, source: "https://www.armenianchurch.org/hy/Ալեք-և-Մարի-Մանուկյան-Գանձատուն/"}
+  use: {value: museum, from: "1982-10-11", source: "https://www.armenianchurch.org/hy/Ալեք-և-Մարի-Մանուկյան-Գանձատուն/"}
+  access: {value: open, source: "https://www.armenianchurch.org/en/Museums-at-the-Mother-See", note: "Tuesday to Sunday 10:30-17:30, by the Mother See's page read on 24 December 2026: foreigners 2,000 dram (AMD), adults of Armenia 1,000, students 500, schoolchildren 300; free for children below school age, pensioners, soldiers and ICOM members"}
+  visible: something
+  address: "Mother See of Holy Etchmiadzin, 1101 Vagharshapat"
+  website: https://www.armenianchurch.org/en/Museums-at-the-Mother-See
+  picture: "Alex and Marie Manoogian Museum.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://www.armenianchurch.org/hy/Ալեք-և-Մարի-Մանուկյան-Գանձատուն/"
+  - "https://www.armenianchurch.org/en/Museums-at-the-Mother-See"
+  - "https://hy.wikipedia.org/wiki/Գանձատուն_թանգարան"
+  - "https://hy.wikipedia.org/wiki/Էջմիածնի_Մայր_Տաճարի_թանգարան"
+  - "https://hyurservice.com/en/attractions-activities-armenia/treasures-etchmiadzin-museum"
+  - "https://www.armenianchurch.org/hy/մայր-աթոռ-սբ-էջմիածին"
+unmodelled: []
+notes: |
+  The museum of the Mother See, a house of two storeys south-west of the new residence of the Catholicos. It shows reliquaries, manuscripts, church silver,
+  vestments, embroideries and carpets, brought from Armenian communities of many lands, Van, Tokat and Constantinople among them.
+  The Holy Lance is here, with a wood held to be of Noah's Ark and the arm reliquaries of the apostles: in 2018, because of the restoration, most of what the
+  museum inside the cathedral showed was moved to this house. Another page of the Mother See still has the chief relics, the lance first, in the cathedral, and
+  Hyur Service sells the ticket as one to the cathedral's museum, Tuesday to Sunday 10:30-17:00 for 5 euros. The museum in the cathedral, whose rooms were built
+  in 1869, is another institution.
+  Excursions are booked on +374 10 517253; the Treasury's own page has +374 10 517257.

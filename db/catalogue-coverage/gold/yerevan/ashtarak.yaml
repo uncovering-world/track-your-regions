@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ashtarak
+ids: {wikidata: Q39510}
+statements:
+  name: Ashtarak
+  alias: [Աշտարակ]
+  shape: area
+  location: {value: {lat: 40.2975, lon: 44.361667}, source: "https://en.wikipedia.org/wiki/Ashtarak", note: "the item's own point is rounded to a tenth of a degree and falls outside the town"}
+  placed_in: {value: Armenia > Aragatsotn > Ashtarak, source: "https://en.wikipedia.org/wiki/Ashtarak"}
+  access: open
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Ashtarak
+  picture: "P8252523 Ashtarak.JPG"
+  outline: {osm: way/177922252}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ashtarak"
+  - "https://hy.wikipedia.org/wiki/Աշտարակ_(քաղաք)"
+  - "https://ru.wikipedia.org/wiki/Аштарак"
+  - "https://en.wikivoyage.org/wiki/Ashtarak"
+  - "https://absolutearmenia.com/things-to-do-ashtarak/"
+unmodelled:
+  - fact: "Catholicos Nerses V, the novelist Perch Proshyan and the poets Smbat Shahaziz and Gevorg Emin were born in Ashtarak"
+    class: person-tie
+    missing: "a person's tie to a place he lived in and to the place of burial, and when it ended"
+  - fact: "The walnut festival of Ashtarak was first held in 2012"
+    class: first-date
+    missing: "the first holding of a festival told in the file of its town"
+notes: |
+  A small town on the edge of the Kasagh gorge, the chief town of Aragatsotn since 1995, about 13 km north-west of Yerevan by the Armenian article, 20 km by the
+  Russian one and Wikivoyage, and half an hour by road. The name means tower. It is named in Armenian writings from the 9th century on, and has had the rank of
+  a town since 1963; no page says when it was founded.
+  Its old churches stand near one another: Karmravor, Tsiranavor, Spitakavor and Saint Marine, with Saint Sarkis on the far edge of the gorge above the bridge
+  of 1664. Streets of the 19th century have houses with wooden balconies, and one was the novelist Proshyan's.
+  A bridge of 1956 and a high one of 1994 and 2003, 368 m long, cross the gorge, and since 1979 a hanging bridge for walkers.
+  In October there is a walnut festival. A chocolate house, Gourmet Dourme, shows how it works.
+  By bus from Yerevan it is 200 dram and by taxi about 2,600 (Absolute Armenia, March 2026).

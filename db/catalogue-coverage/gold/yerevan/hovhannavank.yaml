@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hovhannavank
+ids: {wikidata: Q1632005}
+statements:
+  name: Hovhannavank
+  alias: [Հովհաննավանք, Monastery of John, Hovhannavank Monastery]
+  shape: point
+  location: {lat: 40.33943, lon: 44.38865}
+  placed_in: {value: Armenia > Aragatsotn > Ohanavan, source: "https://en.wikipedia.org/wiki/Hovhannavank"}
+  within: {value: kasagh-gorge, source: "https://en.wikipedia.org/wiki/Hovhannavank", note: "on its edge"}
+  stood: {from: "05XX~", source: "https://en.wikipedia.org/wiki/Hovhannavank", note: "the older church, of the half of the 5th century or the beginning of the 6th. By tradition Gregory the Illuminator founded a church here in the 4th"}
+  construction:
+    - {from: "0554", until: "0554", source: "https://hy.wikipedia.org/wiki/Հովհաննավանք", note: "a stone vault in place of the wooden roof of the older church; the French article has 553"}
+    - {from: "119X", until: "1222~", source: "https://en.wikipedia.org/wiki/Hovhannavank", note: "the wall with towers, by Vaneni, wife of the Kyurikian king Abbas: at the end of the 12th century by the English article, before 1222 by the Armenian. The French gives it to the Vachutyan princes"}
+    - {from: "1216", until: "1221", source: "https://en.wikipedia.org/wiki/Hovhannavank", note: "the main church, the Katoghike, by Prince Vache Vachutyan and his wife Mamakhatun"}
+    - {from: "1250", until: "1250", source: "https://en.wikipedia.org/wiki/Hovhannavank", note: "the porch hall, the gavit, before both churches, by his son Kurd Vachutyan; the Armenian article has it begun in the 1240s"}
+    - {from: "1274", until: "1274", source: "https://en.wikipedia.org/wiki/Hovhannavank", note: "the turret on twelve columns over the gavit"}
+    - {from: "1637~", until: "", source: "https://en.wikipedia.org/wiki/Hovhannavank", note: "cells along the wall and farm buildings, under the abbot Zakaria of Vagharshapat, named in 1637; no year is given for the works"}
+    - {from: "1982", until: "", source: "https://fr.wikipedia.org/wiki/Hovhannavank", note: "the dome and the south wall of the main church, fallen in the earthquake of 1918, put up again: works from 1982 until 1991 and from 1999. The English article says the 1990s; the Armenian has the west wall fallen, and the 1980s and 1990s"}
+  use: {value: monastery, until: "18XX", source: "https://en.wikipedia.org/wiki/Hovhannavank", note: "it went down after the earthquake of 1679 and was deserted at the beginning of the 19th century"}
+  dedicated_to: {value: Q40662, source: "https://en.wikipedia.org/wiki/Hovhannavank"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/hovhannavank-monastery", note: "every day 09:00-18:00 and free, by Hyur Service's page read on 24 December 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Hovhannavank
+  picture: "Hovhannavank Monastery, 09 June 2019.jpg"
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Hovhannavank"
+  - "https://hy.wikipedia.org/wiki/Հովհաննավանք"
+  - "https://fr.wikipedia.org/wiki/Hovhannavank"
+  - "https://de.wikipedia.org/wiki/Howhannawank"
+  - "https://hetq.am/en/article/177717"
+  - "https://www.hetq.am/en/article/177820"
+  - "https://armenpress.am/en/article/1233445"
+  - "https://news.am/en/news/929068"
+  - "https://armeniahiddengems.aua.am/monument/hovhannavank/"
+  - "https://www.armenianchurch.org/en/news/en-24-10-2025/12057"
+  - "https://www.armenianchurch.org/en/news/e-07-09-2026/12264"
+  - "https://hyurservice.com/en/attractions-activities-armenia/hovhannavank-monastery"
+  - "https://absolutearmenia.com/aragatsotn-places-to-visit/"
+  - "https://barevarmenia.com/faq/clothing-rules-in-armenia/"
+unmodelled:
+  - fact: "The historian Zakaria Kanakertsi spent his life in the monastery of Hovhannavank and described it in 1686"
+    class: person-tie
+    missing: "a person's tie to a place he lived in and to the place of burial, and when it ended"
+notes: |
+  A monastery on the edge of the gorge of the Kasagh, in the village of Ohanavan. Two churches stand side by side: a long early one with a single aisle, and the
+  domed main church of the 13th century, with one gavit before both.
+  Over the door of the main church is a relief of the Wise and the Foolish Virgins. The walls carry long inscriptions. Books were copied here from the 12th to
+  the 17th century.
+  A wall with towers encloses three sides; it was repaired in the 17th century, and the older church in 1652 and 1734. Digs of 2015 found cells and wine vats
+  along the wall. A memorial column is of 1311. It was the seat of a bishop from 1243.
+  Who may serve here is disputed. The priest said on television that church officials had made clergymen go to rallies against the government; the Mother See of
+  Holy Etchmiadzin defrocked him in October 2025. He did not accept it, kept the keys and goes on holding the liturgy, which the prime minister attended on 26
+  October 2025. In February 2026 a court took up his suit to be reinstated. The Mother See says that the monastery is unlawfully occupied and that his rites are
+  invalid, and said so again in September 2026, the newest page read.
+  No page read says that visitors are turned away.
+  Barev Armenia asks women to cover the knees and the hair in the churches of Armenia.

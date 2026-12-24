@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: etchmiadzin-and-zvartnots-day-trip
+statements:
+  name: Etchmiadzin and Zvartnots day trip
+  shape: line
+  placed_in:
+    - {value: Armenia > Yerevan, source: "https://en.wikivoyage.org/wiki/Vagharshapat", note: "where it starts"}
+    - {value: Armenia > Armavir > Vagharshapat, source: "https://en.wikivoyage.org/wiki/Vagharshapat"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/zvartnots-temple", note: "on one's own by minibus, or with a guide: Hyur Service sells a group tour of the cathedral, Saint Hripsime, Saint Gayane and Zvartnots, 4 to 5 hours, from 23 euros a person, by its page read on 24 December 2026"}
+  visible: something
+  picture: "Zvartnots with Ararat.jpg"
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://hyurservice.com/en/attractions-activities-armenia/zvartnots-temple"
+  - "https://en.wikivoyage.org/wiki/Vagharshapat"
+  - "https://www.armenianchurch.org/en/Museums-at-the-Mother-See"
+unmodelled: []
+notes: |
+  Half a day from Yerevan to the seat of the Armenian Church and its old churches, and to the ruin of Zvartnots on the way.
+  Minibus 203 leaves the Kilikia bus station at least every half hour and takes 20 to 30 minutes, for 250 to 300 dram, by
+  Wikivoyage, which gives no year. It passes Zvartnots, 5 km east of the town, and ends near the cathedral. In the town the churches are
+  within a walk.
+  Zvartnots and the treasury are shut on Monday; the churches are open every day.
+  The stops have files of their own, and their membership is theirs to state. The line is not drawn. No Wikidata item.

@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: karmravor-church
+ids: {wikidata: Q2984730}
+statements:
+  name: Karmravor Church
+  alias: [Կարմրավոր, Surb Astvatsatsin, Holy Mother of God Church of Ashtarak]
+  shape: point
+  location: {lat: 40.29973, lon: 44.36543}
+  placed_in: {value: Armenia > Aragatsotn > Ashtarak, source: "https://en.wikipedia.org/wiki/Karmravor_Church"}
+  within: {value: ashtarak, source: "https://en.wikipedia.org/wiki/Karmravor_Church"}
+  stood: {from: "06XX", source: "https://hy.wikipedia.org/wiki/Կարմրավոր", note: "of the 7th century; no page gives a year"}
+  construction:
+    - {until: "06XX", source: "https://hy.wikipedia.org/wiki/Կարմրավոր", note: "the church, by the priests Grigor and Manas. The American University of Armenia reads the inscription otherwise: David son of Yeranos, Grigor and the sons of Manase, elders of the town"}
+    - {from: "13XX", until: "13XX", source: "https://armeniahiddengems.aua.am/monument/karmravor/", note: "the stone wall round the churchyard, by Asnavor and his wife Ghutalchak"}
+    - {from: "1860", until: "1860", source: "https://armeniahiddengems.aua.am/monument/karmravor/", note: "a wooden chapel for the parish, pulled down in 1954"}
+    - {from: "1268", until: "1268", source: "https://hy.wikipedia.org/wiki/Կարմրավոր", note: "the cross stone Tsak-kar beside it, named after a hole in its foot"}
+    - {from: "1983", until: "1983", source: "https://hy.wikipedia.org/wiki/Կարմրավոր", note: "the carved wooden door"}
+  maker: {value: Sargis Poghosyan, role: artist, source: "https://hy.wikipedia.org/wiki/Կարմրավոր", note: "the door"}
+  use: {value: nunnery, until: "1813", source: "https://armeniahiddengems.aua.am/monument/karmravor/", note: "from the late Middle Ages. The last nuns were Hripsime, whose tomb is in the yard, and her pupil Shoghakat; after that it was a place of pilgrimage"}
+  dedicated_to: {value: Q345, source: "https://en.wikipedia.org/wiki/Karmravor_Church"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/karmravor-church", note: "every day 09:00-18:00 and free, by Hyur Service's page read on 24 December 2026; a church in use, whose priest spoke of his flock in July 2026 (Panorama)"}
+  visible: something
+  address: {value: "30 Abovyan Street, Ashtarak", source: "https://en.wikivoyage.org/wiki/Ashtarak"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Karmravor_Church
+  picture: "Karmravor Church Ashtarak.JPG"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Karmravor_Church"
+  - "https://hy.wikipedia.org/wiki/Կարմրավոր"
+  - "https://ru.wikipedia.org/wiki/Церковь_Кармравор"
+  - "https://fr.wikipedia.org/wiki/Église_Karmravor"
+  - "https://www.panorama.am/am/news/2026/07/15/աղանդավորներ-եկեղեցի/3164179"
+  - "https://armenpress.am/eng/news/1090801.html"
+  - "https://hyurservice.com/en/attractions-activities-armenia/karmravor-church"
+  - "https://en.wikivoyage.org/wiki/Ashtarak"
+  - "https://armeniahiddengems.aua.am/monument/karmravor/"
+  - "https://barevarmenia.com/faq/clothing-rules-in-armenia/"
+unmodelled:
+  - fact: "The poet Gevorg Emin is buried beside Karmravor Church"
+    class: person-tie
+    missing: "a person's tie to a place he lived in and to the place of burial, and when it ended"
+notes: |
+  A tiny church of red tuff, about 6 by 7.5 m, whose name means reddish. It has come down almost whole from the 7th century: a cross with a dome on a drum of
+  eight sides, under a roof where many of the first tiles are left. Repairs of the 1950s were small.
+  The paintings on its walls, of the 7th century by the English article, were painted over in white in Soviet times and laid open between 2013 and 2017.
+  By a legend three sisters who loved the same man, Sarkis, gave the town this church, Tsiranavor and Spitakavor.
+  Cross stones of 1184 and 1426 stand round it.
+  It keeps a painted curtain brought from Calcutta in 1798-1799 and the Gospel of the Shukhyants family, given in 1873.
+  Four other old churches are near by; the point of this one is given for some of them in error.
+  Barev Armenia asks women to cover the knees and the hair in the churches of Armenia.

@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: amberd
+ids: {wikidata: Q457057}
+statements:
+  name: Amberd
+  alias: [Ամբերդ, Amberd Fortress, Anberd]
+  shape: point
+  location: {lat: 40.38873, lon: 44.22653}
+  placed_in: {value: Armenia > Aragatsotn, source: "https://en.wikipedia.org/wiki/Amberd"}
+  within: {value: mount-aragats, source: "https://en.wikipedia.org/wiki/Amberd", note: "on its south slope"}
+  stood: {from: "06XX", source: "https://hy.wikipedia.org/wiki/Ամբերդ_(ամրոց)", note: "the first castle and walls, given to the 7th century and the Kamsarakan princes; the American University of Armenia's page has the Pahlavuni princes build it in the 10th"}
+  construction:
+    - {from: "09XX", until: "10XX", source: "https://en.wikipedia.org/wiki/Amberd", note: "rebuilt by the Pahlavuni princes, with thicker walls and three bastions over the canyon of the Arkashen"}
+    - {from: "1026", until: "1026", source: "https://en.wikipedia.org/wiki/Amberd", note: "the Church of the Holy Mother of God, called Vahramashen, by Prince Vahram Pahlavuni"}
+    - {from: "09XX", until: "10XX", source: "https://en.wikipedia.org/wiki/Amberd", note: "the bath house, of the 10th or 11th century"}
+    - {from: "11XX", until: "12XX", source: "https://hy.wikipedia.org/wiki/Ամբերդ_(ամրոց)", note: "a strong wall with half-round towers on the north side"}
+  use: {value: fortress and residence of princes, until: "138X", source: "https://hy.wikipedia.org/wiki/Ամբերդ_(ամրոց)", note: "it was left for good after the campaigns of Timur"}
+  ruined: {from: "1236", source: "https://en.wikipedia.org/wiki/Amberd", note: "taken and burnt by the Mongols; the Vachutyan princes tried to restore it at the end of the 13th century, by the Armenian article"}
+  access: {value: open, source: "https://armenpress.am/hy/article/1251660", note: "in the warm months. In 2026 it took visitors again from 2 June, Tuesday to Sunday 10:00-20:00 and Monday 10:00-19:00, by the state's service that keeps it; the citadel is shut for the time being, while works go on for two or three years more. Tickets 1,500 dram (AMD) for foreigners, 700 for people of Armenia, 100 for children (Absolute Armenia, June 2026); 4 euros by Hyur Service, read on 24 December 2026, which has it closed on Monday"}
+  season: {value: "closed:11/05~", source: "https://rescue.mia.gov.am/en/articles/news/roads-23-12-4", note: "the road to the fortress was closed on 24 December 2026, as on 13 February of that year. The months are those of the road to Lake Kari, by Find Armenia; the fortress itself opened on 2 June in 2026, and on 8 May in 2024, that year after works"}
+  season_rule: {value: "shut to visitors while snow closes the road up the mountain, about November to May", source: "https://rescue.mia.gov.am/en/articles/news/roads-23-12-4"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Amberd
+  picture: "Amberd 2015.jpg"
+kinds:
+  archaeology: {type: site}
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Amberd"
+  - "https://hy.wikipedia.org/wiki/Ամբերդ_(ամրոց)"
+  - "https://ru.wikipedia.org/wiki/Амберд"
+  - "https://de.wikipedia.org/wiki/Amberd"
+  - "https://armeniahiddengems.aua.am/monument/amberd-fortress/"
+  - "https://armeniahiddengems.aua.am/monument/amberd-church/"
+  - "https://armenpress.am/hy/article/1251660"
+  - "https://armenpress.am/en/article/1260867"
+  - "https://armenpress.am/en/article/1254492"
+  - "https://civilnet.am/en/news/1012799"
+  - "https://www.panorama.am/en/news/2024/05/07/Amberd-Fortress/2999404"
+  - "https://rescue.mia.gov.am/en/articles/news/roads-23-12-4"
+  - "https://rescue.mia.gov.am/en/articles/news/road-13-02-1"
+  - "http://findarmenia.com/attractions/kari-lich/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/amberd-fortress"
+  - "https://absolutearmenia.com/?p=14030"
+  - "https://absolutearmenia.com/aragatsotn-places-to-visit/"
+  - "https://barevarmenia.com/faq/clothing-rules-in-armenia/"
+unmodelled: []
+notes: |
+  A fortress 2,300 m up, or 2,160 by the American University of Armenia, on a spur of 5 ha between two canyons, those of the rivers Amberd and Arkashen. What
+  stands is the shell of a castle of three storeys at the top, parts of the walls, the small bath with its two domed rooms, and the church, which is whole and
+  carries a dome of twelve sides.
+  The Byzantines took it in 1047 and the Seljuks in the 1070s, or in 1064 by the American University of Armenia; the brothers Zakare and Ivane freed it in 1196,
+  and the Vachutyan princes made it their residence.
+  In the 16th and 17th centuries an ordinary village stood in the ruins. Digs began in 1936 under Hovsep Orbeli and went on from 1963 under Nikolai Tokarsky; a
+  first expedition came in 1922. It was repaired in the 1970s and again from 2005 to 2007.
+  Europa Nostra put it on its list of the seven most endangered monuments of Europe in 2024. In 2026 its walls were being made firm, and the works found a
+  skeleton and a coin of Queen Tamar of Georgia.
+  In winter it is the road that is closed: there is no other way up. One page of Absolute Armenia writes that the fortress is open all the year, a newer one, of
+  June 2026, that it is not.
+  Barev Armenia asks women to cover the knees and the hair in the churches of Armenia.

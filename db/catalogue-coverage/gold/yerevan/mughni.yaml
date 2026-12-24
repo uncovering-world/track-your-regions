@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mughni
+ids: {wikidata: Q3056867}
+statements:
+  name: Saint George Monastery of Mughni
+  alias: [Մուղնու Սուրբ Գևորգ վանք, Surb Gevorg, Saint Gevork Monastery, Mughni Church]
+  shape: point
+  location: {value: {lat: 40.315001, lon: 44.371628}, source: "https://en.wikipedia.org/wiki/Saint_Gevork_Monastery_of_Mughni", note: "the item and the Armenian and French articles carry the point of Karmravor in Ashtarak"}
+  placed_in: {value: Armenia > Aragatsotn > Mughni, source: "https://en.wikipedia.org/wiki/Saint_Gevork_Monastery_of_Mughni"}
+  founded: {from: "12XX", source: "https://hy.wikipedia.org/wiki/Սուրբ_Գևորգ_եկեղեցի_(Մուղնի)", note: "by monks of Hovhannavank who brought relics of Saint George here, probably in the first half of the century: manuscripts were copied here in 1278. The French article and the English one on the village say the 14th century; by the American University of Armenia's page the date is not known"}
+  stood:
+    - {from: "1669", source: "https://hy.wikipedia.org/wiki/Սուրբ_Գևորգ_եկեղեցի_(Մուղնի)", note: "the church of today"}
+    - {from: "1655~", until: "1664", reason: demolished, source: "https://hy.wikipedia.org/wiki/Սուրբ_Գևորգ_եկեղեցի_(Մուղնի)", note: "the church of Bishop Martiros, with three aisles, of rough stone; the vardapet Hovhannes pulled it down, with the leave of the shah, to build a better one. He had pulled down an older one that was falling apart"}
+  construction:
+    - {from: "1632", until: "1655", source: "https://hy.wikipedia.org/wiki/Սուրբ_Գևորգ_եկեղեցի_(Մուղնի)", note: "the church of Bishop Martiros, a wall and cells, in his years here"}
+    - {from: "1664", until: "1669", source: "https://hy.wikipedia.org/wiki/Սուրբ_Գևորգ_եկեղեցի_(Մուղնի)", note: "the church of today; Hovhannes died before its end and the vardapet Davit finished it. The porch with the belfry is of the same time (the French article and the American University of Armenia's page, which has the end in 1670). The French article has 1661 to 1669"}
+    - {from: "1895", until: "1895", source: "https://hy.wikipedia.org/wiki/Սուրբ_Գևորգ_եկեղեցի_(Մուղնի)", note: "an upper floor on the dwellings in the north-east, paid for by Aghamal Melik-Aghamalyan of Yerevan"}
+  maker:
+    - {value: Sahak Hizanetsi, role: architect, source: "https://hy.wikipedia.org/wiki/Սուրբ_Գևորգ_եկեղեցի_(Մուղնի)", note: "until his death in 1666"}
+    - {value: Murad, role: architect, source: "https://hy.wikipedia.org/wiki/Սուրբ_Գևորգ_եկեղեցի_(Մուղնի)", note: "his pupil and son-in-law, after him"}
+  use: {value: monastery, from: "12XX", until: "", source: "https://hy.wikipedia.org/wiki/Սուրբ_Գևորգ_եկեղեցի_(Մուղնի)", note: "it had an abbot in 1889; no page read says when the last monks left"}
+  dedicated_to: {value: Q48438, source: "https://en.wikipedia.org/wiki/Saint_Gevork_Monastery_of_Mughni"}
+  access: {value: open, source: "https://www.armenianchurch.org/hy/տեսանյութեր/surb-gevorg-26-09-2026/6022", note: "a church in use: the liturgy of the pilgrimage of Saint George was held on 26 September 2026. Every day 09:00-18:00 and free, by Hyur Service, read on 24 December 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Saint_Gevork_Monastery_of_Mughni
+  picture: "Mughni Monastery.jpg"
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://hy.wikipedia.org/wiki/Սուրբ_Գևորգ_եկեղեցի_(Մուղնի)"
+  - "https://en.wikipedia.org/wiki/Saint_Gevork_Monastery_of_Mughni"
+  - "https://fr.wikipedia.org/wiki/Saint-Georges_de_Moughni"
+  - "https://ru.wikipedia.org/wiki/Церковь_Святого_Геворга_(Мугни)"
+  - "https://en.wikipedia.org/wiki/Mughni"
+  - "https://www.aravot.am/2026/04/12/1549743/"
+  - "https://www.armenianchurch.org/hy/տեսանյութեր/surb-gevorg-26-09-2026/6022"
+  - "https://hyurservice.com/en/attractions-activities-armenia/mughni-church"
+  - "https://armeniahiddengems.aua.am/monument/st-gevork-monastery-of-mughni/"
+  - "https://barevarmenia.com/faq/clothing-rules-in-armenia/"
+unmodelled:
+  - fact: "The wall paintings of the church of Mughni are given to Naghash Hovnatan and the 17th century by one page, and by another to the 19th century and perhaps to Yeznak Kamsarakan"
+    class: attributed-maker
+    missing: "a maker held by attribution, or two rival ones: maker says one known for certain"
+notes: |
+  A walled monastery with one large church of black and apricot tuff: the drum of its dome is striped, and a porch of three arches carries a belfry on twelve
+  columns, sixteen by the English article.
+  It is a place of pilgrimage for relics of Saint George; a part of them was taken to Georgia, and in the 19th century Georgians and Persians came here too.
+  On the Sunday after Easter the Gospel of Shurishkan, held to work wonders, is brought here from the Matenadaran for the day: on 12 April 2026 thousands came.
+  The monastery's own day of pilgrimage is the last Saturday of September.
+  In 1839 lightning broke the top of the dome. A curtain given in 1811, with Saint George on his horse, is now in the History Museum of Armenia.
+  The church was repaired and consecrated again on 8 October 2000.
+  A bishop's seat was here from 1580 and a school from 1870. A cross stone in the court is of 986.
+  Barev Armenia asks women to cover the knees and the hair in the churches of Armenia.

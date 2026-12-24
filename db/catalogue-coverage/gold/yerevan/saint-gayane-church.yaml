@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: saint-gayane-church
+ids: {wikidata: Q1450786, whc: "1011-002"}
+statements:
+  name: Saint Gayane Church
+  alias: [Սուրբ Գայանե եկեղեցի, Surb Gayane]
+  shape: point
+  location: {lat: 40.15749, lon: 44.29192}
+  placed_in: {value: Armenia > Armavir > Vagharshapat, source: "https://en.wikipedia.org/wiki/Saint_Gayane_Church"}
+  part_of:
+    - {value: echmiatsin-and-zvartnots, role: component, source: "https://de.wikipedia.org/wiki/Kathedrale_und_Kirchen_von_Etschmiadsin_und_archäologische_Stätte_von_Swartnoz", note: "part 002, 0.4 ha"}
+    - {value: etchmiadzin-and-zvartnots-day-trip, role: member, source: "https://hyurservice.com/en/attractions-activities-armenia/gayane-church"}
+  stood:
+    - {from: "0630", source: "https://hy.wikipedia.org/wiki/Սուրբ_Գայանե_եկեղեցի_(Վաղարշապատ)", note: "the church of Catholicos Ezra I"}
+    - {from: "0301", until: "0630~", reason: demolished, source: "https://hy.wikipedia.org/wiki/Սուրբ_Գայանե_եկեղեցի_(Վաղարշապատ)", note: "the martyrium over her grave, by Agathangelos of the year 301, rebuilt by Catholicos Sahak Partev in 395 and pulled down for the church"}
+  construction:
+    - {from: "0395", until: "0395", source: "https://hy.wikipedia.org/wiki/Սուրբ_Գայանե_եկեղեցի_(Վաղարշապատ)", note: "the martyrium rebuilt"}
+    - {until: "0630", source: "https://hy.wikipedia.org/wiki/Սուրբ_Գայանե_եկեղեցի_(Վաղարշապատ)", note: "the present church"}
+    - {from: "1652", until: "1652", source: "https://hy.wikipedia.org/wiki/Սուրբ_Գայանե_եկեղեցի_(Վաղարշապատ)", note: "the roof and the dome put up anew by Catholicos Pilipos: only the walls and the pillars had been standing. The American University of Armenia's page has 1651 to 1653, and a dome partly fallen that was restored"}
+    - {from: "1688", until: "1688", source: "https://hy.wikipedia.org/wiki/Սուրբ_Գայանե_եկեղեցի_(Վաղարշապատ)", note: "the porch of three arches along the west front, with the chapels of Peter and Paul at its ends, and the monks' houses and the wall, under Catholicos Yeghiazar I; the English article dates the porch to 1683"}
+    - {from: "1764", until: "1764", source: "https://hy.wikipedia.org/wiki/Սուրբ_Գայանե_եկեղեցի_(Վաղարշապատ)", note: "a large ice house under the ground, by Catholicos Simeon I"}
+    - {from: "16XX", until: "16XX", source: "https://armeniahiddengems.aua.am/monument/st-gayane-church/", note: "the south and the north door"}
+    - {from: "1866", until: "1882", source: "https://hy.wikipedia.org/wiki/Սուրբ_Գայանե_եկեղեցի_(Վաղարշապատ)", note: "the west gate, houses for the abbot and the monks and a school, in the years of Catholicos Gevorg IV"}
+    - {from: "1959", until: "1959", source: "https://hy.wikipedia.org/wiki/Սուրբ_Գայանե_եկեղեցի_(Վաղարշապատ)", note: "the house for the offering of animals and a fountain in the court; another article dates the fountain to 1972"}
+    - {from: "1955~", until: "1994~", source: "https://armeniahiddengems.aua.am/monument/st-gayane-church/", note: "a new altar, in the years of Catholicos Vazgen I, when the dome was partly raised as well; no year is given"}
+  maker:
+    - {value: Rafael Israelyan, role: architect, source: "https://hy.wikipedia.org/wiki/Սուրբ_Գայանե_եկեղեցի_(Վաղարշապատ)", note: "the works of 1959 in the court"}
+    - {value: Baghdasar Arzoumanian, role: designer, source: "https://armeniahiddengems.aua.am/monument/st-gayane-church/", note: "the altar; the page writes B. Arzumanyan"}
+  use: {value: monastery, from: "0630", source: "https://hy.wikipedia.org/wiki/Սուրբ_Գայանե_եկեղեցի_(Վաղարշապատ)", note: "Ezra I set up a community of monks with the church; whether it was ever broken off the page does not say"}
+  access: {value: open, source: "https://www.armenianchurch.org/hy/news/ton-02-06-2026/12254", note: "a church in use: the liturgy of its saint's feast was held on 2 June 2026. Every day 08:00-18:00 and free, by Hyur Service, read on 24 December 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Saint_Gayane_Church
+  picture: "Surb Gayane Church.JPG"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Saint_Gayane_Church"
+  - "https://hy.wikipedia.org/wiki/Սուրբ_Գայանե_եկեղեցի_(Վաղարշապատ)"
+  - "https://ru.wikipedia.org/wiki/Церковь_Святой_Гаянэ"
+  - "https://de.wikipedia.org/wiki/Kathedrale_und_Kirchen_von_Etschmiadsin_und_archäologische_Stätte_von_Swartnoz"
+  - "https://en.wikipedia.org/wiki/Saint_Hripsime_Church"
+  - "https://www.armenianchurch.org/hy/news/ton-02-06-2026/12254"
+  - "https://hyurservice.com/en/attractions-activities-armenia/gayane-church"
+  - "https://armeniahiddengems.aua.am/monument/st-gayane-church/"
+  - "https://en.wikipedia.org/wiki/Rafayel_Israyelian"
+  - "https://barevarmenia.com/faq/clothing-rules-in-armenia/"
+unmodelled:
+  - fact: "Nine catholicoi, Yeghiazar I, Simeon I and Ghukas I among them, are buried in the porch of Saint Gayane Church"
+    class: person-tie
+    missing: "a person's tie to a place he lived in and to the place of burial, and when it ended"
+notes: |
+  Built over the grave of Gayane, the abbess who fled to Armenia with Hripsime and was killed by King Tiridates III on this spot, by the story of Agathangelos.
+  The church has three aisles and a dome on four pillars, and measures 16.75 by 23.8 m. The English article has its design unchanged since the 7th century; by
+  the Armenian one only the walls and the pillars were standing when it was put in order in the 17th. The porch became the burial place of the catholicoi, and
+  many clergymen lie round the church; Khoren I, murdered in 1938, was moved here in 1943.
+  Repairs of 1959 took the plaster off inside, and in 1977 to 1980 the roof and the dome were covered with slabs of stone. Wall paintings came to light under
+  the plaster in the 1970s and 1980s, a Presentation in the Temple and a portrait of Catholicos Yeghiazar I among them.
+  On the feast day the arm reliquary of Gayane is carried here from the residence of the Catholicos in procession.
+  The Inspectorate of the monasteries of the Mother See has its seat here.
+  Barev Armenia asks women to cover the knees and the hair in the churches of Armenia; no page read bars one of another faith.

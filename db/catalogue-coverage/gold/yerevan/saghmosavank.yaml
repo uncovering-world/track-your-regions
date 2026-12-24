@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: saghmosavank
+ids: {wikidata: Q2984721}
+statements:
+  name: Saghmosavank
+  alias: [Սաղմոսավանք, Monastery of Psalms, Saghmosavank Monastery]
+  shape: point
+  location: {lat: 40.38054, lon: 44.39667}
+  placed_in: {value: Armenia > Aragatsotn > Saghmosavan, source: "https://en.wikipedia.org/wiki/Saghmosavank"}
+  within: {value: kasagh-gorge, source: "https://hyurservice.com/en/attractions-activities-armenia/saghmosavank-monastery", note: "on its edge"}
+  stood: {from: "1215", source: "https://hy.wikipedia.org/wiki/Սաղմոսավանք", note: "the main church; the German article has it finished in 1221. The monastery is older: it is first named in the early Middle Ages by the American University of Armenia's page, and nothing of that time stands"}
+  construction:
+    - {from: "1215", until: "1215", source: "https://hy.wikipedia.org/wiki/Սաղմոսավանք", note: "the Church of Holy Zion, by Prince Vache Vachutyan and his wife Mamakhatun"}
+    - {from: "1235", until: "1235", source: "https://hy.wikipedia.org/wiki/Սաղմոսավանք", note: "the small Church of the Holy Mother of God, by their son Kurd Vachutyan"}
+    - {from: "12XX", until: "12XX", source: "https://hy.wikipedia.org/wiki/Սաղմոսավանք", note: "the porch hall, the gavit, of the first quarter of the century, by Vache; Kurd mended it (the American University of Armenia's page). The English article gives it to Kurd and 1255"}
+    - {from: "1255", until: "1255", source: "https://hy.wikipedia.org/wiki/Սաղմոսավանք", note: "the library, with a small apse, by Kurd and his wife Khorishah in memory of their daughter Mamakhatun"}
+  use: {value: monastery, until: "", source: "https://hy.wikipedia.org/wiki/Սաղմոսավանք", note: "books were copied until the 17th century; a visitor of the 1840s found it in a very poor state"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/saghmosavank-monastery", note: "every day 09:00-18:00 and free, by Hyur Service's page read on 24 December 2026; a church in use, whose priest is named in May 2026 (Mother See)"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Saghmosavank
+  picture: "DJI -Saghmosavanq.jpg"
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Saghmosavank"
+  - "https://hy.wikipedia.org/wiki/Սաղմոսավանք"
+  - "https://ru.wikipedia.org/wiki/Сагмосаванк"
+  - "https://fr.wikipedia.org/wiki/Saghmosavank"
+  - "https://de.wikipedia.org/wiki/Saghmossawank"
+  - "https://www.armenianchurch.org/en/news/e-26-05-2026-2/12205"
+  - "https://hyurservice.com/en/attractions-activities-armenia/saghmosavank-monastery"
+  - "https://armeniahiddengems.aua.am/monument/saghmosavank/"
+  - "https://absolutearmenia.com/aragatsotn-places-to-visit/"
+  - "https://barevarmenia.com/faq/clothing-rules-in-armenia/"
+unmodelled:
+  - fact: "A figure on the library of Saghmosavank is signed Master Mkrtich, who was the architect of the library or the carver of the figure"
+    class: attributed-maker
+    missing: "a maker held by attribution, or two rival ones: maker says one known for certain"
+notes: |
+  The Monastery of Psalms, on the very edge of the gorge of the Kasagh. A large domed church, a tiny one, a gavit and a library stand wall to wall.
+  The library was built for the monastery's books: a priest who searched the caves of the gorge in 1912 found a list of 115 manuscripts.
+  Monks lived in those caves before, and the books were hidden there in bad times. The historian Vardan Areveltsi set up a school here.
+  The Armenian article names one Momik as the architect of the main church, without a word on who he was.
+  It was repaired in 1890 under Khrimyan Hayrik and as a whole from 1998 to 2000; the French article has the works finished in 2001. An earthquake had damaged
+  it in 1988 (Hyur Service).
+  The graveyard to the north has cross stones of the 13th and 14th centuries.
+  A path along the gorge leads to Hovhannavank.
+  Barev Armenia asks women to cover the knees and the hair in the churches of Armenia.
