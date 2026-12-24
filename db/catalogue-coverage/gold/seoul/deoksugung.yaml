@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: deoksugung
+ids: {wikidata: Q482631}
+statements:
+  name: Deoksugung
+  alias: [Deoksugung Palace, Deoksu Palace, Gyeongungung, 덕수궁, 경운궁, 德壽宮]
+  shape: area
+  location: {lat: 37.56611, lon: 126.975}
+  placed_in: South Korea > Seoul
+  stood: {from: "1593", source: "https://royal.khs.go.kr/ENG/contents/E104010000.do", note: "the house of the family of Grand Prince Wolsan, taken by King Seonjo as his palace when he came back to the burnt city; named a palace, Gyeongungung, in 1611. The fire of 1904 took most of it, not all"}
+  construction:
+    - {until: "1901", source: "https://en.wikipedia.org/wiki/Deoksugung", note: "Jeonggwanheon, a brick pavilion with a wooden porch, built before February 1901"}
+    - {from: "1901", until: "", source: "https://ko.wikipedia.org/wiki/중명전", note: "Jungmyeongjeon, the brick house outside the wall of today, rebuilt with two storeys after the fire of 1901; it burnt out to its walls in 1925 and was repaired"}
+    - {from: "1901", until: "1902", source: "https://en.wikipedia.org/wiki/Deoksugung", note: "Junghwajeon, the throne hall, first of two storeys"}
+    - {from: "1902", until: "1903", source: "https://en.wikipedia.org/wiki/Deoksugung", note: "Dondeokjeon, the guest house, pulled down between 1921 and 1926"}
+    - {from: "1904", until: "1906", source: "https://en.wikipedia.org/wiki/Deoksugung", note: "after the fire of 14 April 1904: Jeukjodang, Seogeodang and Hamnyeongjeon by 1905, Junghwajeon with one storey and the main gate, Daehanmun, in 1906"}
+    - {from: "1900", until: "1910", source: "https://en.wikipedia.org/wiki/Seokjojeon", note: "Seokjojeon, the stone hall in the neoclassical style; the Korean article has it finished in 1909"}
+    - {until: "1912", source: "https://en.wikipedia.org/wiki/Deoksugung", note: "Deokhongjeon, an audience hall"}
+    - {until: "1913-03", source: "https://en.wikipedia.org/wiki/Deoksugung", note: "the Western garden before Seokjojeon; the Korean article on the hall has 1910"}
+    - {from: "1936", until: "1938", source: "https://en.wikipedia.org/wiki/Deoksugung", note: "the west wing of Seokjojeon, an art museum; opened on 5 June 1938 by the Korean article"}
+    - {until: "1970", source: "https://ko.wikipedia.org/wiki/대한문", note: "Daehanmun moved back by 33 m to its place of today, in November; the English article has the move from August 1970 to January 1971"}
+    - {until: "2018", source: "https://en.wikipedia.org/wiki/Deoksugung", note: "Gwangmyeongmun, a gate, moved back to its first place"}
+    - {until: "2023-09-26", source: "https://en.wikipedia.org/wiki/Deoksugung", note: "Dondeokjeon built anew as a museum; until is its opening"}
+  maker:
+    - {value: John Reginald Harding, role: architect, source: "https://en.wikipedia.org/wiki/Seokjojeon", note: "of Seokjojeon"}
+    - {value: Ōkura Doboku Gumi, role: builder, source: "https://en.wikipedia.org/wiki/Seokjojeon", note: "of the shell of Seokjojeon"}
+    - {value: Richard Goulburn Lovell, role: designer, source: "https://en.wikipedia.org/wiki/Seokjojeon", note: "of the inside of Seokjojeon, from 1907"}
+    - {value: Afanasy Seredin-Sabatin, role: architect, source: "https://ko.wikipedia.org/wiki/중명전", note: "of Jungmyeongjeon after 1901; the page writes his name in Hangul with A. Sabatin beside it"}
+    - {value: Nakamura Yoshihei, role: architect, source: "https://ko.wikipedia.org/wiki/국립현대미술관_덕수궁관", note: "of the west wing of Seokjojeon"}
+  use:
+    - {value: royal palace, from: "1593", until: "1615", source: "https://ko.wikipedia.org/wiki/덕수궁", note: "of King Seonjo and King Gwanghaegun, who left it for good for Changdeokgung in 1615; the king's stepmother, Queen Inmok, was held in it from 1618"}
+    - {value: imperial palace, from: "1897", until: "1907", source: "https://en.wikipedia.org/wiki/Deoksugung", note: "of the Korean Empire, from Gojong's move from the Russian legation on 20 February 1897 until he was made to abdicate; he lived on here until 1919"}
+    - {value: public park, from: "1933-10-01", source: "https://en.wikipedia.org/wiki/Deoksugung"}
+  access: {value: open, source: "https://royal.khs.go.kr/ROYAL/contents/R702000000.do", note: "as of December 2026: 9:00-21:00 all year, last entry 20:00. 1,000 won, foreigners the same; free to 24 and from 65 for Koreans, to 18 and from 65 for foreigners (https://royal.khs.go.kr/ROYAL/contents/R703000000.do), for whoever wears hanbok (https://royal.khs.go.kr/ROYAL/contents/R705000000.do), and for all on every Wednesday since 5 August 2026 (https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&id=20260528151556017843&schBcid=notice01). The upper floors of Seokjojeon only on a tour booked online, 9:30 to 16:30, Dondeokjeon 9:00-17:30, Jungmyeongjeon 9:30-17:30. A joint ticket of 6,000 won lets into the four palaces and Jongmyo within six months. Tours in English, for foreigners, at 10:45 and 13:30 (https://royal.khs.go.kr/ROYAL/contents/R706040000.do). The art museum in the west wing has its own ticket"}
+  season_rule: {value: "Closed on Mondays; when a public holiday falls on one, on the next day that is none", source: "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"}
+  visible: something
+  address: "99 Sejong-daero, Jung-gu, Seoul"
+  website: https://royal.khs.go.kr/ENG/contents/E104010000.do
+  wikipedia_url: https://en.wikipedia.org/wiki/Deoksugung
+  picture: "덕수궁 전경 (2013).jpg"
+  outline: {osm: way/26658458}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://royal.khs.go.kr/ENG/contents/E104010000.do"
+  - "https://en.wikipedia.org/wiki/Deoksugung"
+  - "https://ko.wikipedia.org/wiki/중명전"
+  - "https://en.wikipedia.org/wiki/Seokjojeon"
+  - "https://ko.wikipedia.org/wiki/대한문"
+  - "https://ko.wikipedia.org/wiki/국립현대미술관_덕수궁관"
+  - "https://ko.wikipedia.org/wiki/덕수궁"
+  - "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R703000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R705000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&id=20260528151556017843&schBcid=notice01"
+  - "https://royal.khs.go.kr/ROYAL/contents/R706040000.do"
+  - "https://de.wikipedia.org/wiki/Deoksugung"
+  - "https://ko.wikipedia.org/wiki/석조전"
+  - "https://royal.khs.go.kr/ROYAL/contents/R402000000.do?schM=view&schBcid=normal1&id=20260409131216609022"
+  - "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20260929103013870594"
+unmodelled:
+  - fact: "Seokjojeon in Deoksugung, the stone palace shown as the Daehan Empire History Museum, is entered only on a tour booked online"
+    class: part-state
+    missing: "a rule of access for a part of a place"
+  - fact: "Gojong, the first emperor of Korea, lived in Deoksugung from 1897 and died there in Hamnyeongjeon in January 1919 (https://en.wikipedia.org/wiki/Deoksugung)"
+    class: person-tie
+    missing: "where a person lived and died, and when"
+  - fact: "King Seonjo died in Seogeodang of Deoksugung in 1608 (https://ko.wikipedia.org/wiki/덕수궁)"
+    class: person-tie
+    missing: "where a person died, and when; the hall there now was rebuilt after the fire of 1904"
+  - fact: "King Gwanghaegun in 1608 and King Injo in 1623 came to the throne in Jeukjodang of Deoksugung (https://ko.wikipedia.org/wiki/덕수궁), and Sunjong, the last emperor of Korea, in Dondeokjeon there in 1907 (https://en.wikipedia.org/wiki/Deoksugung)"
+    class: person-tie
+    missing: "where a person was crowned, and when; both halls there now were built later"
+notes: |
+  The palace of the Korean Empire (1897-1910) in the middle of the city, where halls in the Korean way stand beside Western ones. It was
+  called Gyeongungung until 1907, when its name of today was given with Gojong's abdication.
+  The treaty that made Korea a protectorate of Japan was signed in Jungmyeongjeon on 17 November 1905; the house has been open as an
+  exhibition since 2010. Large parts of the palace were cut off for streets, schools and an embassy; one scholar puts what is left at a third.
+  Seokjojeon burnt inside in the Korean War, was a museum in several forms and opened as the Daehan Empire History Museum in 2014. Its
+  west wing is a branch of the national art museum, with a file of its own; the street along the wall, Jeongdong-gil, has one too.
+  The remains of the gate Jowonmun came to light in 2026, and it is to be rebuilt by 2029; the hall Heungdeokjeon, by the Korean article,
+  by 2027. The tiles of the south wall were renewed from 21 September to 19 November 2026.

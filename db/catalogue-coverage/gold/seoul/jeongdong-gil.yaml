@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jeongdong-gil
+statements:
+  name: Deoksugung-gil
+  alias: [Deoksugung Stonewall Walkway, Deoksugung Stone Wall Path, Deoksugung Doldam-gil, 덕수궁길, 덕수궁 돌담길, 德壽宮길]
+  shape: line
+  location: {value: {lat: 37.56617, lon: 126.97398}, source: "https://english.visitseoul.net/attractions/Deoksugung-Stone-Wall-Path/ENP023563"}
+  length_km: {value: 0.9, source: "https://ko.wikipedia.org/wiki/덕수궁길", note: "the road along the palace wall, from Jeong-dong 5-1 to Sinmunno 1-ga 20-3"}
+  placed_in: {value: South Korea > Seoul, source: "https://ko.wikipedia.org/wiki/덕수궁길", note: "in the districts Jung-gu and Jongno-gu"}
+  stood: {from: "1920", source: "https://ko.wikipedia.org/wiki/덕수궁", note: "the year it was laid between the palace and the American legation"}
+  access: {value: open, source: "https://english.visitseoul.net/attractions/Deoksugung-Stone-Wall-Path/ENP023563", note: "a street, open all year and free"}
+  visible: something
+  wikipedia_url: https://ko.wikipedia.org/wiki/덕수궁길
+  picture: "Jeongdong-gil (정동길), One of the most popular pedestrian alleys in Seoul by the lovers.jpg"
+  line: [{osm: way/37400087}, {osm: way/37400088}, {osm: way/183272324}, {osm: way/183272328}, {osm: way/1509409673}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://english.visitseoul.net/attractions/Deoksugung-Stone-Wall-Path/ENP023563"
+  - "https://ko.wikipedia.org/wiki/덕수궁길"
+  - "https://english.visitseoul.net/attractions/Jeongdong-gil/ENP000889"
+  - "https://en.wikipedia.org/wiki/Jeong-dong"
+  - "https://ko.wikipedia.org/wiki/덕수궁"
+unmodelled: []
+notes: |
+  The road outside the stone wall of Deoksugung, laid in 1920 between the palace and the American legation and later made over for people on foot, the
+  first in Korea with walkers and cars on one paving: 130 trees and 20 benches. Behind the city hall offices it passes the Seoul Museum of Art.
+  Old talk has it that a couple who walk it together soon part; one reading is that the road led to the family court, which stood past the palace.
+  It leads into Jeongdong-gil, the street of Chungdong First Methodist Church, Ewha Girls' High School and the embassies, and most people walk
+  the two as one. The length and the names stated are those of the wall's road.

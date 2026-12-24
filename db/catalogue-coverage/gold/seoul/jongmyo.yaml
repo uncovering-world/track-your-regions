@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jongmyo
+ids: {wikidata: Q490497, whc: "738"}
+statements:
+  name: Jongmyo Shrine
+  alias: [Jongmyo, Jongmyo Royal Ancestral Shrine, 종묘, 宗廟]
+  shape: area
+  location: {lat: 37.57472, lon: 126.99361}
+  placed_in: South Korea > Seoul
+  stood:
+    - {from: "1395", until: "1592", reason: destroyed, source: "https://ko.wikipedia.org/wiki/종묘", note: "begun in the 12th month of 1394 and finished in the 9th month of 1395; burnt in the Japanese invasion of 1592, the year of the owner's page"}
+    - {from: "1608", source: "https://royal.khs.go.kr/ENG/contents/E105010000.do", note: "rebuilt as King Gwanghaegun came to the throne; the English article has 1601"}
+  construction:
+    - {from: "1394", until: "1395", source: "https://ko.wikipedia.org/wiki/종묘", note: "the main hall, Jeongjeon, first of 7 bays"}
+    - {until: "1421", source: "https://royal.khs.go.kr/ENG/contents/E105010000.do", note: "the second hall, Yeongnyeongjeon"}
+    - {until: "1546", source: "https://royal.khs.go.kr/ENG/contents/E105010000.do", note: "the main hall lengthened by 4 bays to 11"}
+    - {until: "1608", source: "https://royal.khs.go.kr/ENG/contents/E105010000.do", note: "both halls rebuilt, of 11 and 10 bays"}
+    - {until: "1667", source: "https://royal.khs.go.kr/ENG/contents/E105010000.do", note: "Yeongnyeongjeon lengthened by 2 bays to 12"}
+    - {until: "1726", source: "https://royal.khs.go.kr/ENG/contents/E105010000.do", note: "the main hall lengthened by 4 bays to 15"}
+    - {until: "1836", source: "https://royal.khs.go.kr/ENG/contents/E105010000.do", note: "both halls lengthened by 4 bays, to the 19 and 16 of today"}
+  access: {value: open, source: "https://royal.khs.go.kr/ROYAL/contents/R702000000.do", note: "as of December 2026: walked freely on Saturdays, Sundays, public holidays and Wednesdays; on Mondays, Thursdays and Fridays only with a guide, at set hours, for about 50 minutes, 200 people in each tour, 100 tickets online and 100 on the spot: in English at 10:00, 12:00, 14:00 and 16:00, in Japanese at 9:40, 11:40, 13:40 and 15:40, in Chinese at 11:00 and 15:00, in Korean every hour from 9:20. Open 9:00-17:30 in November-January, to 18:00 in February-May and September-October, to 18:30 in June-August; last entry an hour before. 1,000 won, foreigners the same; free to 24 and from 65 for Koreans, to 18 and from 65 for foreigners (https://royal.khs.go.kr/ROYAL/contents/R703000000.do), for whoever wears hanbok (https://royal.khs.go.kr/ROYAL/contents/R705000000.do), and for all on Wednesdays since 7 October 2026 (https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&id=20260528151556017843&schBcid=notice01). No mats, pets, alcohol or instruments (https://royal.khs.go.kr/ROYAL/contents/R704000000.do); the rules read ask for no dress"}
+  season_rule: {value: "Closed on Tuesdays; when a public holiday falls on one, on the next day that is none", source: "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"}
+  visible: something
+  address: "157 Jong-ro, Jongno-gu, Seoul"
+  website: https://royal.khs.go.kr/ENG/contents/E105010000.do
+  wikipedia_url: https://en.wikipedia.org/wiki/Jongmyo
+  picture: "Jongmyo-Jeongjeon.jpg"
+  outline: {osm: relation/19286505}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1995", source: "https://en.wikipedia.org/wiki/Jongmyo"}
+    criterion: [iv]
+    area_ha: {value: 19.4, source: "https://de.wikipedia.org/wiki/Jongmyo"}
+  places-of-worship: {type: shrine}
+sources:
+  - "https://ko.wikipedia.org/wiki/종묘"
+  - "https://royal.khs.go.kr/ENG/contents/E105010000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R703000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R705000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&id=20260528151556017843&schBcid=notice01"
+  - "https://royal.khs.go.kr/ROYAL/contents/R704000000.do"
+  - "https://en.wikipedia.org/wiki/Jongmyo"
+  - "https://de.wikipedia.org/wiki/Jongmyo"
+  - "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20260407165255075483"
+  - "https://royal.khs.go.kr/ROYAL/contents/R706050000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20261021095628158492"
+  - "https://royal.khs.go.kr/ROYAL/contents/R402000000.do?schM=view&schBcid=normal1&id=20250418074830566991"
+unmodelled:
+  - fact: "The spirit chambers of Jongmyo's main hall are shut to visitors, but for a while after the great rite of May (https://royal.khs.go.kr/ROYAL/contents/R402000000.do?schM=view&schBcid=normal1&id=20250418074830566991)"
+    class: part-state
+    missing: "a rule of access for a part of a place"
+notes: |
+  The shrine where the kings of the Joseon dynasty honoured their forefathers, by the English article the oldest royal Confucian
+  shrine preserved. The tablets of 19 kings and 30 queens stand in the main hall, of 16 kings and 18 queens, forefathers and late
+  honoured kings among them, in Yeongnyeongjeon. The main hall, 101 m long, stands on a paved terrace of 109 by 69 m.
+  It was under repair from 2020 to 2025; the tablets, kept in Changdeokgung since 2021, came back on 20 April 2025, and the hall
+  has been open since.
+  The road Yulgok-ro cut the shrine from the palaces in 1932. It runs in a tunnel since 2022, with trees above; the gate Buksinmun
+  there lets through to Changgyeonggung on weekends, holidays and Wednesdays.
+  The rite and its music have a file of their own, jongmyo-jerye. No page read gives the buffer zone.

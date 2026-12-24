@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gwanghwamun-square
+ids: {wikidata: Q5623300}
+statements:
+  name: Gwanghwamun Square
+  alias: [Gwanghwamun Plaza, 광화문광장, 光化門廣場]
+  shape: area
+  location: {lat: 37.57278, lon: 126.97667}
+  placed_in: South Korea > Seoul
+  stood: {from: "2009-08-01", source: "https://en.wikipedia.org/wiki/Gwanghwamun_Square", note: "the day it opened, in the middle of a road of 16 lanes; the street of the six ministries before the palace is as old as the capital"}
+  construction:
+    - {until: "1968-04-27", source: "https://en.wikipedia.org/wiki/Statue_of_Admiral_Yi_Sun-sin", note: "the bronze statue of Admiral Yi Sun-sin, set up in the road before there was a square"}
+    - {from: "2008-04-23", until: "2009-08-01", source: "https://en.wikipedia.org/wiki/Gwanghwamun_Square"}
+    - {until: "2009-10-09", source: "https://en.wikipedia.org/wiki/Statue_of_King_Sejong_(Gwanghwamun)", note: "the statue of King Sejong, seated, 6.2 m high"}
+    - {from: "2020", until: "2022-08-06", source: "https://en.wikipedia.org/wiki/Gwanghwamun_Square", note: "the square made more than twice as large, up to the houses on its west side; begun at the end of 2020"}
+    - {until: "2026-05", source: "https://www.koreatimes.co.kr/foreignaffairs/20260414/gwanghwamun-square-monument-to-honor-korean-war-allies-faces-questions-over-timing-procedure", note: "the Garden of Gratitude, stone pillars of light for the countries that fought for the South in the Korean War, with the underground Freedom Hall; the page, of April, expects its end the next month, and by 19 October half a million had come (https://www.koreatimes.co.kr/lifestyle/people-events/20261021/gwanghwamun-memorial-garden-draws-500000-visitors-celebrates-swedish-ties)"}
+  maker:
+    - {value: Kim Se-jung, role: artist, source: "https://en.wikipedia.org/wiki/Statue_of_Admiral_Yi_Sun-sin", note: "of the statue of Admiral Yi"}
+    - {value: Kim Yeong-won, role: artist, source: "https://en.wikipedia.org/wiki/Statue_of_King_Sejong_(Gwanghwamun)", note: "of the statue of King Sejong"}
+  closure: {from: "2020", until: "2022-08-06", source: "https://en.wikipedia.org/wiki/Gwanghwamun_Square", note: "for the rebuilding, from the end of 2020"}
+  access: {value: open, source: "https://english.visitseoul.net/editorspicks/gwanghwamun-square/ENN041294", note: "a public square"}
+  visible: something
+  address: "172 Sejong-daero, Jongno-gu, Seoul"
+  website: {value: "http://plaza.seoul.go.kr/gwanghwamun", source: "https://ko.wikipedia.org/wiki/광화문광장", note: "not opened"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Gwanghwamun_Square
+  picture: "Nightview of the Gwanghwamun Square 2024.jpg"
+  outline: {osm: relation/5672803}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Gwanghwamun_Square"
+  - "https://en.wikipedia.org/wiki/Statue_of_Admiral_Yi_Sun-sin"
+  - "https://en.wikipedia.org/wiki/Statue_of_King_Sejong_(Gwanghwamun)"
+  - "https://www.koreatimes.co.kr/foreignaffairs/20260414/gwanghwamun-square-monument-to-honor-korean-war-allies-faces-questions-over-timing-procedure"
+  - "https://www.koreatimes.co.kr/lifestyle/people-events/20261021/gwanghwamun-memorial-garden-draws-500000-visitors-celebrates-swedish-ties"
+  - "https://english.visitseoul.net/editorspicks/gwanghwamun-square/ENN041294"
+  - "https://ko.wikipedia.org/wiki/광화문광장"
+  - "https://de.wikipedia.org/wiki/Gwanghwamun-Platz"
+unmodelled: []
+notes: |
+  The long square before Gyeongbokgung, where the city gathers: hundreds of thousands stood here every Saturday at the end of 2016 for the
+  removal of President Park Geun-hye, football crowds have filled it, and on 21 March 2026 the band BTS played here to over 100,000.
+  Admiral Yi stands at its south end above a fountain, 12.23, for his 23 battles with 12 ships; King Sejong, who gave the Korean letters, sits
+  behind him, and under the two is a small museum of both. A thin stream along the square has the country's history cut in its stones.
+  A festival of lights is held here late in the year. The terrace before the palace's gate belongs to Gyeongbokgung.
+  The Korean article gives it 740 m by 34 m and 18,840 m², the measures of the square of 2009.

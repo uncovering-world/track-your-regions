@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: inwangsan
+ids: {wikidata: Q625942}
+statements:
+  name: Inwangsan
+  alias: [Inwangsan Mountain, Mount Inwang, 인왕산, 仁王山, 仁旺山]
+  shape: area
+  location: {lat: 37.58472, lon: 126.95861}
+  placed_in: South Korea > Seoul
+  closure: {from: "1968", until: "1993", source: "https://seoulcitywall.seoul.go.kr/wallcourse/6.do", note: "after the North Korean raid of 21 January 1968; lower down the same page has 1994"}
+  access: {value: open, source: "https://seoulcitywall.seoul.go.kr/wallcourse/6.do", note: "free (https://english.visitseoul.net/nature/Inwangsan-Mountain/ENP003840), at any hour; the way over it along the city wall is 4 km and takes two and a half hours. No toilet on the way; care is asked for on the rocks in winter. The English article has parts of the hill, the top too, shut on certain days and hours for the army post; the owner's page tells of the bastion only"}
+  visible: something
+  website: https://english.visitseoul.net/nature/Inwangsan-Mountain/ENP003840
+  wikipedia_url: https://en.wikipedia.org/wiki/Inwangsan
+  picture: "Mount Inwang.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://seoulcitywall.seoul.go.kr/wallcourse/6.do"
+  - "https://english.visitseoul.net/nature/Inwangsan-Mountain/ENP003840"
+  - "https://en.wikipedia.org/wiki/Inwangsan"
+  - "https://ko.wikipedia.org/wiki/인왕산"
+  - "https://english.visitseoul.net/seoul-hiking/Tracing-Seoul%E2%80%99s-history-Seoul-City-Wall-Hanyangdoseong-Trail/ENN042520"
+unmodelled:
+  - fact: "The bastion of the city wall near the top of Inwangsan is an army post, which visitors may not enter"
+    class: part-state
+    missing: "a rule of access for a part of a place"
+notes: |
+  The bare granite hill west of Gyeongbokgung, 338 m by the articles and 339 m on the wall's page, known for its rocks: the Skirt, the Train, the Tiger, and Seonbawi, which looks like
+  a monk in his robe. One climbs it along the city wall for the view of the palace and the city, from Sajik or the site of Donuimun over the top to Changuimun.
+  Under Seonbawi is Guksadang, the most important shrine of Korea's shamans, a state shrine that stood on Namsan until the Japanese built their own there.
+  Jeong Seon painted the hill; the picture, Inwang jesaekdo, is a National Treasure.

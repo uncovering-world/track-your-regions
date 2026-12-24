@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: heunginjimun
+ids: {wikidata: Q482721}
+statements:
+  name: Heunginjimun
+  alias: [Dongdaemun, Heunginjimun Gate, Dongdaemun Gate, Heunginmun, 흥인지문, 동대문, 興仁之門, 東大門]
+  shape: point
+  location: {lat: 37.57115, lon: 127.00964}
+  placed_in: South Korea > Seoul
+  part_of: {value: seoul-city-wall, role: feature, source: "https://seoulcitywall.seoul.go.kr/wallcourse/2.do", note: "its eastern gate; the walls on both sides were pulled down in 1907"}
+  stood: {from: "1398", source: "https://ko.wikipedia.org/wiki/흥인지문", note: "the first gate; no page read but the German article has it destroyed before the rebuilding of 1869"}
+  construction:
+    - {from: "1396", until: "1398", source: "https://ko.wikipedia.org/wiki/흥인지문", note: "later than the other gates, since the low ground had to be raised first"}
+    - {from: "1451", until: "1453", source: "https://ko.wikipedia.org/wiki/흥인지문"}
+    - {until: "1869", source: "https://seoulcitywall.seoul.go.kr/wallcourse/2.do", note: "the gate of today, built again under King Gojong"}
+  use: {value: city gate, from: "1398", until: "1907", source: "https://ko.wikipedia.org/wiki/흥인지문", note: "until the walls beside it made way for the tram"}
+  visible: something
+  address: "288 Jong-ro, Jongno-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Dongdaemun
+  picture: "Korea-Seoul-Dongdaemun gate.jpg"
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://seoulcitywall.seoul.go.kr/wallcourse/2.do"
+  - "https://ko.wikipedia.org/wiki/흥인지문"
+  - "https://en.wikipedia.org/wiki/Dongdaemun"
+  - "https://de.wikipedia.org/wiki/Heunginjimun"
+  - "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1121100010000"
+unmodelled: []
+notes: |
+  The east gate of the old capital, Treasure of the country since 21 January 1963. It is the only one of the eight gates with an outer wall before it, since the east side
+  was the lowest and weakest, and, with Sungnyemun, the only one with a gatehouse of two storeys. Its name alone has four signs, written on
+  the board in a square. The much carved brackets show the taste of the 19th century.
+  The outer wall was taken down and built again from December 2002 to August 2007, after the ground had sunk. In August 2011 heavy rain broke part of the roof,
+  and on 9 March 2018 a man lit a fire inside, which only scorched a wall. The district, the market and the design plaza are called Dongdaemun after it.
+  Whether one may walk through its arch or go up to the gatehouse no page read says, so no access is written; it is seen from the street.
+  No page read, of 2025 or 2026, tells of works on it.

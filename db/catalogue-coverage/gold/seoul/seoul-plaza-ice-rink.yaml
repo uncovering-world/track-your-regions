@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seoul-plaza-ice-rink
+statements:
+  name: Ice skating on Seoul Plaza
+  alias: [Seoul on Ice, Seoul Plaza Ice Rink, Seoul Plaza Skating Rink, 서울광장 스케이트장]
+  shape: none
+  placed_in: {value: South Korea > Seoul, source: "https://www.koreatimes.co.kr/lifestyle/people-events/20261214/seoul-plaza-rink-promises-snowy-christmas-icy-new-years-bash", note: "on the lawn of Seoul Plaza, before City Hall"}
+  season: {value: "open:12-18/02-09~", source: "https://www.koreatimes.co.kr/lifestyle/people-events/20261214/seoul-plaza-rink-promises-snowy-christmas-icy-new-years-bash", note: "the winter of 2026-2027, 54 days; the one before from 19 December to 8 February (https://english.visitseoul.net/attractions/Seoul-Plaza/ENP001538)"}
+  occurrence: {from: "2026-12-18", until: "2027-02-09", source: "https://www.koreatimes.co.kr/lifestyle/people-events/20261214/seoul-plaza-rink-promises-snowy-christmas-icy-new-years-bash"}
+  access: {value: open, source: "https://www.koreatimes.co.kr/lifestyle/people-events/20261214/seoul-plaza-rink-promises-snowy-christmas-icy-new-years-bash", note: "1,000 won a session with skates, helmet and knee pads; tickets on Naver or at the rink. To 00:30 on Fridays and Saturdays, and to 1:00 on New Year's night; the hour of opening is not given, last winter it was 10:00 (https://english.visitseoul.net/attractions/Seoul-Plaza/ENP001538)"}
+  picture: "Seoul Plaza IceSatingRink 20150106 03 (15598454103).jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.koreatimes.co.kr/lifestyle/people-events/20261214/seoul-plaza-rink-promises-snowy-christmas-icy-new-years-bash"
+  - "https://english.visitseoul.net/attractions/Seoul-Plaza/ENP001538"
+  - "https://ko.wikipedia.org/wiki/서울광장"
+unmodelled:
+  - fact: "The ice rink on Seoul Plaza was first set up in December 2004 (https://ko.wikipedia.org/wiki/서울광장)"
+    class: first-date
+    missing: "a start of an activity, which states no stood"
+notes: |
+  The city's rink in front of City Hall, set up every winter: skating at night in the middle of the city for 1,000 won. This winter
+  brings foam snow at Christmas, a countdown on the ice at New Year and a market of strawberries, open without a ticket. In the winter of 2009 it was
+  laid on Gwanghwamun Square instead. The plaza has no file, so no venue is stated.

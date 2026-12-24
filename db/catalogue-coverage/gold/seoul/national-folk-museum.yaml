@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-folk-museum
+ids: {wikidata: Q486449}
+statements:
+  name: National Folk Museum of Korea
+  alias: [National Folk Museum, 국립민속박물관, 國立民俗博物館]
+  shape: point
+  location: {lat: 37.58163, lon: 126.97909}
+  placed_in: South Korea > Seoul
+  within: {value: gyeongbokgung, source: "https://en.wikipedia.org/wiki/National_Folk_Museum_of_Korea", note: "on the grounds of the palace, in their north-east by the Korean article on the National Museum"}
+  founded: {from: "1945-11-08", source: "https://www.nfm.go.kr/home/subIndex/1201.do", note: "as the National Museum of Ethnology (Gungnip Minjok Bangmulgwan), opened on 25 April 1946; joined to the National Museum in 1950 and set up again in the palace in 1966. The English article goes back to the Chosen Folk Art Museum of 1924"}
+  stood: {from: "1972", source: "https://ko.wikipedia.org/wiki/국립중앙박물관", note: "built for the National Museum of Korea, which moved in that August"}
+  maker: {value: Kang Bong-jin, role: architect, source: "https://ko.wikipedia.org/wiki/국립민속박물관", note: "after old Korean buildings: the pagoda hall Palsangjeon of Beopjusa, Mireukjeon of Geumsansa and Gakhwangjeon of Hwaeomsa"}
+  use:
+    - {value: national museum, from: "1972", until: "1986", source: "https://ko.wikipedia.org/wiki/국립중앙박물관"}
+    - {value: museum, from: "1993-02-17", source: "https://www.nfm.go.kr/home/subIndex/1201.do", note: "the folk museum, which came here from another house in the palace"}
+  access: {value: open, source: "https://www.nfm.go.kr/home/subIndex/1239.do", note: "as of December 2026: free; 9:00-17:00 from November to February, 9:00-18:00 from March to October, then to 20:00 on Wednesdays; last entry an hour before. Free tours in English at 10:30 on Mondays, Thursdays, Fridays and Sundays and at 14:30 on Mondays, Wednesdays and Fridays. The houses in the open are not entered at weekends and on public holidays"}
+  season_rule: {value: "Every day but 1 January, the day of Seollal (the lunar new year) and the day of Chuseok", source: "https://www.nfm.go.kr/home/subIndex/1239.do"}
+  visible: something
+  address: "37 Samcheong-ro, Jongno-gu, Seoul"
+  website: https://www.nfm.go.kr/
+  wikipedia_url: https://en.wikipedia.org/wiki/National_Folk_Museum_of_Korea
+  picture: "Seoul, Jongno District, National Folk Museum of Korea.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Folk_Museum_of_Korea"
+  - "https://www.nfm.go.kr/home/subIndex/1201.do"
+  - "https://ko.wikipedia.org/wiki/국립중앙박물관"
+  - "https://ko.wikipedia.org/wiki/국립민속박물관"
+  - "https://www.nfm.go.kr/home/subIndex/1239.do"
+  - "https://www.nfm.go.kr/"
+  - "https://de.wikipedia.org/wiki/National_Folk_Museum_of_Korea"
+  - "https://www.nfm.go.kr/home/subIndex/1606.do"
+  - "https://www.koreatimes.co.kr/lifestyle/20250408/koreas-national-folk-museum-to-expand-collection-to-world-cultures-ahead-of-sejong-relocation"
+  - "https://english.visitseoul.net/attractions/National-Folk-Museum-of-Korea/ENP001644"
+unmodelled: []
+notes: |
+  How Koreans lived: the year, its work and feasts, and a life from birth to burial, in three permanent halls, with a children's museum and,
+  in the open, stone grandfathers, a mill, a village house and a street of the 1970s. The roof is a pagoda on a palace terrace, put together from
+  famous temple halls.
+  It is to move to Sejong, the government's new city; in April 2025 the move was to be done by 2031. The museum's own page shows the
+  winning design. In December 2026 it is open in the palace, with a special show until February 2027.
+  A branch in Paju, an open store of its collection, opened on 23 July 2021.

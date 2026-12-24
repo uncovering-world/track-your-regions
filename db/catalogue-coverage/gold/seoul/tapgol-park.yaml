@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tapgol-park
+ids: {wikidata: Q483357}
+statements:
+  name: Tapgol Park
+  alias: [Pagoda Park, 탑골공원, 파고다공원, 塔골公園]
+  shape: area
+  location: {lat: 37.5711, lon: 126.988}
+  placed_in: South Korea > Seoul
+  stood: {from: "1897", source: "https://en.wikipedia.org/wiki/Tapgol_Park", note: "laid out that year; the city's page and the Korean article have it opened to the public in 1920"}
+  maker: {value: John McLeavy Brown, role: creator, source: "https://en.wikipedia.org/wiki/Tapgol_Park", note: "the king's Irish adviser on finances, on whose proposal it was made"}
+  use:
+    - {value: Buddhist temple, from: "1465", until: "1504", source: "https://ko.wikipedia.org/wiki/서울_원각사지_십층석탑", note: "Wongaksa; another, Heungboksa, stood here before it"}
+    - {value: public park, from: "1920", source: "https://english.visitseoul.net/nature/Tapgol-Park/ENP001577"}
+  access: {value: open, source: "https://english.visitseoul.net/nature/Tapgol-Park/ENP001577", note: "free, at any hour. The glass case of the pagoda was to be opened to visitors from 19 December 2026 to 9 January 2027 (https://en.wikipedia.org/wiki/Wongaksa_Pagoda). No alcohol may be drunk there, and the games of Korean chess and Go are being moved to Nagwon Arcade next door (https://www.koreatimes.co.kr/amp/southkorea/globalcommunity/20260329/10-story-stone-pagoda-in-tapgol-park-receives-first-up-close-public-viewing-in-27-years)"}
+  visible: something
+  address: "99 Jong-ro, Jongno-gu, Seoul"
+  website: {value: "https://english.visitseoul.net/nature/Tapgol-Park/ENP001577", source: "https://english.visitseoul.net/nature/Tapgol-Park/ENP001577"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Tapgol_Park
+  picture: "Tapgol park main.jpg"
+  outline: {osm: relation/11504980}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Tapgol_Park"
+  - "https://ko.wikipedia.org/wiki/서울_원각사지_십층석탑"
+  - "https://english.visitseoul.net/nature/Tapgol-Park/ENP001577"
+  - "https://www.koreatimes.co.kr/amp/southkorea/globalcommunity/20260329/10-story-stone-pagoda-in-tapgol-park-receives-first-up-close-public-viewing-in-27-years"
+  - "https://ko.wikipedia.org/wiki/탑골공원"
+  - "https://en.wikipedia.org/wiki/Wongaksa_Pagoda"
+  - "https://www.koreatimes.co.kr/amp/southkorea/society/20260124/koreas-older-adults-pushed-aside-in-bid-to-beautify-public-park"
+unmodelled:
+  - fact: "The pagoda of Wongaksa in Tapgol Park stands locked in a glass case, which visitors may enter only on days set for it: in March 2026, for the first time in 27 years, and from 19 December 2026 to 9 January 2027"
+    class: part-state
+    missing: "a rule of access for a part of a place"
+notes: |
+  The first park of the city, 1.5 ha, on the ground of the lost temple Wongaksa. On 1 March 1919 the declaration of independence was read at its eight-sided
+  pavilion, Palgakjeong, and the March First Movement went out from here; reliefs, a monument and the statue of Son Byeong-hui keep its memory.
+  The temple's ten-storey pagoda of 1467, 12 m of carved marble, a National Treasure, is in a glass case since about 2000; its three top storeys lay beside it
+  from the Japanese invasion of the 1590s until February 1946 (1947 by the articles), when an American naval officer had them lifted back. A stele of 1471 tells of the temple's building.
+  A ring of shops, Pagoda Arcade, stood round the park from 1967 to 1983. It was long the meeting place of the city's old men.
+  In March 2026 the district was planning what to do with the glass case and whether to set the west gate back on its old place.

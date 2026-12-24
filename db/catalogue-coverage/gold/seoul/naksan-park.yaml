@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: naksan-park
+ids: {wikidata: Q124669743}
+statements:
+  name: Naksan Park
+  alias: [Naksan, 낙산공원, 駱山公園]
+  shape: area
+  location: {lat: 37.58055, lon: 127.0076}
+  placed_in: South Korea > Seoul
+  stood: {from: "2002-06-12", source: "https://ko.wikipedia.org/wiki/낙산", note: "the English article has the opening in July 2002"}
+  use: {value: public park, from: "2002-06-12", source: "https://ko.wikipedia.org/wiki/낙산"}
+  access: {value: open, source: "https://english.visitseoul.net/nature/Naksan-Park/ENP003700", note: "free, at any hour; the exhibition hall 9:00-17:00 (page of October 2026)"}
+  visible: something
+  address: "41 Naksan-gil, Jongno-gu, Seoul"
+  website: {value: "https://parks.seoul.go.kr/content.do?key=2604300011", source: "https://english.visitseoul.net/nature/Naksan-Park/ENP003700", note: "not opened"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Naksan
+  picture: "Naksan Park 2.jpg"
+  outline: {osm: way/229027411}
+kinds:
+  parks-and-gardens: {type: park}
+  viewpoints: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/낙산"
+  - "https://english.visitseoul.net/nature/Naksan-Park/ENP003700"
+  - "https://en.wikipedia.org/wiki/Naksan"
+  - "https://seoulcitywall.seoul.go.kr/wallcourse/2.do"
+unmodelled: []
+notes: |
+  The park on Naksan, the lowest of the four hills around the old city, 124 m by the city wall's page and 125 m by the English article, whose back was likened to a camel's. Blocks of flats of the 1960s
+  stood up to half its height until the city cleared them for the park, 152,443 m². People climb it for sunset and for the lights of the centre, which lies close below.
+  The city wall runs over it from Hyehwamun to Heunginjimun, 2.1 km, with a path on its outer side; a small gate in the wall leads into the park.
+  In it are a field called Hongdeokbat and an exhibition hall. The painted houses of Ihwa village are just inside the wall.

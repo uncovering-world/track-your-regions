@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: huwon
+ids: {wikidata: Q626882}
+statements:
+  name: Huwon
+  alias: [Secret Garden, Biwon, Rear Garden of Changdeokgung, 창덕궁 후원, 비원, 昌德宮後苑]
+  shape: area
+  location: {value: {lat: 37.58239, lon: 126.99381}, source: "https://www.wikidata.org/wiki/Q489358", note: "the point of a second item of the garden, since the first has none"}
+  placed_in: South Korea > Seoul
+  part_of: {value: changdeokgung, role: section, source: "https://ko.wikipedia.org/wiki/창덕궁_후원", note: "the garden in the north of the palace, and with it on the World Heritage List since 1997"}
+  stood: {from: "1406", source: "https://royal.khs.go.kr/ENG/contents/E102010000.do", note: "the owner's page. The Korean article has it laid out in 1405, burnt in 1592 and restored in 1609; its pavilions burnt, and the garden is taken as one"}
+  construction:
+    - {until: "1462", source: "https://royal.khs.go.kr/ENG/contents/E102010000.do", note: "the garden enlarged; the same page's text has 1463"}
+    - {until: "1636", source: "https://royal.khs.go.kr/ENG/contents/E102010000.do", note: "the garden enlarged; the English article on the palace has the stream Ongnyucheon made in that year"}
+    - {until: "1704", source: "https://royal.khs.go.kr/ENG/contents/E102010000.do", note: "the altar Daebodan, gone by 1921"}
+    - {until: "1776", source: "https://royal.khs.go.kr/ENG/contents/E102010000.do", note: "Juhamnu and the library Gyujanggak by the pond Buyongji"}
+    - {until: "1828", source: "https://royal.khs.go.kr/ENG/contents/E102010000.do", note: "Yeongyeongdang, by the pond Aeryeonji"}
+  use:
+    - {value: royal garden, from: "1406", until: "", source: "https://en.wikipedia.org/wiki/Changdeokgung", note: "for leisure, ceremonies, drill and the state examinations; hardly anyone else was let in before the 20th century. No page read gives an end"}
+    - {value: monument open to the public, from: "1912", source: "https://ko.wikipedia.org/wiki/창덕궁"}
+  access: {value: restricted, source: "https://royal.khs.go.kr/ROYAL/contents/R702000000.do", note: "as of December 2026: only by a timed tour, 100 people in each, 50 tickets online and 50 on the day. In English at 10:30, 11:30 and 14:30, from March to November at 15:30 too; in Korean every hour from 10:00 to 15:00, from March to October to 16:00; in Japanese at 13:30 on Wednesdays, Fridays and Sundays; in Chinese at 12:30 on Tuesdays, Thursdays and Saturdays. Koreans are not let into a tour in a foreign language, but for two with a foreigner. 5,000 won, from 65 too, 2,500 from 7 to 18, free to 6, and the palace's ticket besides (https://royal.khs.go.kr/ROYAL/contents/R703000000.do); booking from 10:00 six days before until the day before; April, May, October and November sell out fast. A tour takes about 70 minutes and leaves out the stream Ongnyucheon, shut for repairs until further notice (https://royal.khs.go.kr/ROYAL/contents/R706020000.do)"}
+  season_rule: {value: "Closed on Mondays with the palace; when a public holiday falls on one, on the next day that is none", source: "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"}
+  visible: something
+  address: "99 Yulgok-ro, Jongno-gu, Seoul"
+  website: https://royal.khs.go.kr/ENG/contents/E102010000.do
+  wikipedia_url: https://ko.wikipedia.org/wiki/창덕궁_후원
+  picture: "창덕궁 부용정 근경 (2013).jpg"
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://ko.wikipedia.org/wiki/창덕궁_후원"
+  - "https://royal.khs.go.kr/ENG/contents/E102010000.do"
+  - "https://en.wikipedia.org/wiki/Changdeokgung"
+  - "https://ko.wikipedia.org/wiki/창덕궁"
+  - "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R703000000.do"
+  - "https://www.wikidata.org/wiki/Q489358"
+  - "https://royal.khs.go.kr/ROYAL/contents/R706020000.do"
+unmodelled:
+  - fact: "The part of Huwon round the new Seonwonjeon is not open to visitors (https://ko.wikipedia.org/wiki/창덕궁_후원)"
+    class: part-state
+    missing: "a closure of a part of a place: closure and access speak of the whole"
+  - fact: "The north of Huwon, along the stream Ongnyucheon, is shut to visitors for repairs until further notice, as of December 2026 (https://royal.khs.go.kr/ROYAL/contents/R706020000.do)"
+    class: part-state
+    missing: "a closure of a part of a place, with its dates"
+notes: |
+  The kings' garden behind Changdeokgung and Changgyeonggung: ponds and pavilions among wooded hills, with over 160 species of
+  trees, more than 70 of the trees over 300 years old. Its parts lie round the ponds Buyongji and Aeryeonji, the house Yeongyeongdang
+  and the stream Ongnyucheon, which was shut from 1979 to 1 May 2004 too, to protect its nature. "Secret Garden" renders Biwon, its popular name.

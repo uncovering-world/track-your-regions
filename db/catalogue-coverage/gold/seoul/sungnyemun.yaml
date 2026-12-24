@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sungnyemun
+ids: {wikidata: Q465345}
+statements:
+  name: Sungnyemun
+  alias: [Namdaemun, Sungnyemun Gate, Namdaemun Gate, 숭례문, 남대문, 崇禮門, 南大門]
+  shape: point
+  location: {lat: 37.55997, lon: 126.97531}
+  placed_in: South Korea > Seoul
+  part_of: {value: seoul-city-wall, role: feature, source: "https://royal.khs.go.kr/ENG/contents/E108010000.do", note: "its southern gate; the walls beside it were pulled down in 1907"}
+  stood: {from: "1398", source: "https://royal.khs.go.kr/ENG/contents/E108010000.do", note: "the fire of 10 February 2008 took about 90 % of the upper storey; the lower one lost nothing to the flames, and the stone base stood (https://royalguard.kr/content/sungnyemun_gate). The Korean article has a tenth of the lower storey burnt"}
+  construction:
+    - {from: "1396", until: "1398", source: "https://royal.khs.go.kr/ENG/contents/E108010000.do", note: "the city's page has a start in 1395"}
+    - {from: "1447", until: "1448", source: "https://ko.wikipedia.org/wiki/숭례문", note: "built anew under King Sejong; the owner's page calls it a refurbishment of 1448"}
+    - {from: "2010-02-10", until: "2013-04-29", source: "https://ko.wikipedia.org/wiki/숭례문", note: "the gatehouse after the fire"}
+  use:
+    - {value: city gate, from: "1398", until: "1907", source: "https://en.wikipedia.org/wiki/Namdaemun", note: "until the authorities shut it, when a tramway had been built beside it"}
+    - {value: monument open to the public, from: "2006-03-03", source: "https://ko.wikipedia.org/wiki/숭례문", note: "the day the middle passage was opened to walkers"}
+  closure:
+    - {from: "1907", until: "2006-03-03", source: "https://en.wikipedia.org/wiki/Namdaemun", note: "an island among the roads"}
+    - {from: "2008-02-10", until: "2013-05-04", source: "https://ko.wikipedia.org/wiki/숭례문", note: "after the fire"}
+  access: {value: open, source: "https://royal.khs.go.kr/ROYAL/contents/R702000000.do", note: "free (https://royal.khs.go.kr/ROYAL/contents/R703000000.do); 9:00-18:00, last entry 17:55; one walks through the arch. Guards in the dress of the Joseon time open the gate at 10:00, stand before it and shut it at 15:30, every day but Monday, if the weather lets them (https://royalguard.kr/content/sungnyemun_gate)"}
+  season_rule: {value: "Closed on Mondays; when a public holiday falls on one, on the next day that is none", source: "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"}
+  visible: something
+  address: "40 Sejong-daero, Jung-gu, Seoul"
+  website: https://royal.khs.go.kr/ENG/main/index.do
+  wikipedia_url: https://en.wikipedia.org/wiki/Namdaemun
+  picture: "Sungnyemun Gate, front, 2013.jpg"
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://royal.khs.go.kr/ENG/contents/E108010000.do"
+  - "https://royalguard.kr/content/sungnyemun_gate"
+  - "https://ko.wikipedia.org/wiki/숭례문"
+  - "https://en.wikipedia.org/wiki/Namdaemun"
+  - "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R703000000.do"
+  - "https://royal.khs.go.kr/ENG/main/index.do"
+  - "https://de.wikipedia.org/wiki/Sungnyemun"
+  - "https://english.visitseoul.net/attractions/Sungnyemun-Gate-Namdaemun-Gate/ENP022888"
+unmodelled:
+  - fact: "The name board of Sungnyemun is held to be the writing of Grand Prince Yangnyeong, the eldest son of King Taejong"
+    class: attributed-maker
+    missing: "a maker held by tradition; the Korean article says that opinions differ"
+notes: |
+  The south gate of the old capital and the first on the country's list of National Treasures, of 20 December 1962: a stone base with an arch, and on it a gatehouse
+  of two storeys, five bays by two, under a hipped roof. It was the oldest wooden building of the city until the fire, which a man of 69 set.
+  Great repairs were made in 1479 and, after the Korean War, in 1961-1963. Half a year after the opening of 2013 the new paint
+  peeled and the wood cracked. In the Joseon time a bell in the gatehouse told the shutting at ten at night and the opening at four. The market of Namdaemun is next to it.
+  No page read, of 2025 or 2026, tells of works on it.

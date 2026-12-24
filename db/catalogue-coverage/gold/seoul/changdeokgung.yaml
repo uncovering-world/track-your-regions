@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: changdeokgung
+ids: {wikidata: Q477157, whc: "816"}
+statements:
+  name: Changdeokgung
+  alias: [Changdeokgung Palace, Changdeokgung Palace Complex, Changdeok Palace, 창덕궁, 昌德宮]
+  shape: area
+  location: {lat: 37.57944, lon: 126.99167}
+  placed_in: South Korea > Seoul
+  stood:
+    - {from: "1405", until: "1592", reason: destroyed, source: "https://ko.wikipedia.org/wiki/창덕궁", note: "all the palaces of the city burnt at the beginning of the Japanese invasion"}
+    - {from: "1610", source: "https://ko.wikipedia.org/wiki/창덕궁", note: "the main halls stood again by 1609 and the work ended in the 9th month of 1610; the owner's page has 1610 too. Most of it burnt again in the coup of 1623, not all"}
+  construction:
+    - {from: "1404", until: "1405", source: "https://en.wikipedia.org/wiki/Changdeokgung", note: "the first palace, for King Taejong"}
+    - {until: "1411", source: "https://en.wikipedia.org/wiki/Changdeokgung", note: "Geumcheongyo, the oldest bridge left in a Joseon palace"}
+    - {until: "1412", source: "https://ko.wikipedia.org/wiki/돈화문", note: "the first Donhwamun, the main gate"}
+    - {until: "1608", source: "https://ko.wikipedia.org/wiki/돈화문", note: "the Donhwamun that stands, the oldest gate of a Joseon palace; the English article on it has 1607 or 1608, the Korean one on the palace 1609"}
+    - {until: "1610", source: "https://royal.khs.go.kr/ENG/contents/E102010000.do", note: "the palace rebuilt, before any other"}
+    - {from: "1647", until: "1648", source: "https://en.wikipedia.org/wiki/Changdeokgung", note: "rebuilt after the fire of 1623, with timber of another palace, In'gyeonggung; the owner's page names Seonjeongjeon, Daejojeon and Huijeongdang and the year 1647"}
+    - {until: "1804", source: "https://en.wikipedia.org/wiki/Injeongjeon", note: "Injeongjeon, the throne hall that stands, burnt in 1803"}
+    - {until: "1834", source: "https://en.wikipedia.org/wiki/Changdeokgung", note: "the living quarters, burnt in 1833"}
+    - {until: "1847", source: "https://royal.khs.go.kr/ENG/contents/E102010000.do", note: "Nakseonjae"}
+    - {from: "1918", until: "1920", source: "https://ko.wikipedia.org/wiki/창덕궁", note: "Daejojeon and Huijeongdang, the king's quarters, burnt on 10 November 1917 and rebuilt with Gyotaejeon and Gangnyeongjeon of Gyeongbokgung"}
+    - {until: "1921", source: "https://ko.wikipedia.org/wiki/창덕궁", note: "the new Seonwonjeon, on the ground of the altar Daebodan"}
+    - {from: "1996", until: "", source: "https://ko.wikipedia.org/wiki/창덕궁", note: "the galleries round Jinseonmun and Injeongmun, with the gate Jinseonmun"}
+    - {until: "2020", source: "https://ko.wikipedia.org/wiki/돈화문", note: "the terrace (woldae) before Donhwamun laid open again"}
+  use:
+    - {value: royal palace, from: "1405", until: "1592", source: "https://en.wikipedia.org/wiki/Changdeokgung", note: "the second palace, beside Gyeongbokgung"}
+    - {value: royal palace, from: "1610", until: "1868", source: "https://ko.wikipedia.org/wiki/창덕궁", note: "the first palace of the kingdom for 258 years"}
+    - {value: royal palace, from: "1876", until: "1885", source: "https://en.wikipedia.org/wiki/Changdeokgung", note: "after the fire of Gyeongbokgung; the article on Gyeongbokgung has the return there in 1884"}
+    - {value: imperial palace, from: "1907", until: "1926-04-25", source: "https://en.wikipedia.org/wiki/Changdeokgung", note: "of Sunjong, the last emperor, and after the annexation of 1910 his house until he died"}
+    - {value: monument open to the public, from: "1912", source: "https://ko.wikipedia.org/wiki/창덕궁", note: "the garden, the halls round Injeongjeon and Nakseonjae shown to the public"}
+  access: {value: open, source: "https://royal.khs.go.kr/ROYAL/contents/R702000000.do", note: "as of December 2026: 9:00-17:30 in November-January, to 18:00 in February-May and September-October, to 18:30 in June-August; last entry an hour before. The halls 3,000 won, foreigners the same; free to 24 and from 65 for Koreans, to 18 and from 65 for foreigners (https://royal.khs.go.kr/ROYAL/contents/R703000000.do), for whoever wears hanbok (https://royal.khs.go.kr/ROYAL/contents/R705000000.do), and for all on every Wednesday since 7 October 2026 (https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&id=20260528151556017843&schBcid=notice01). The garden, Huwon, only on a timed tour with a second ticket. A joint ticket of 6,000 won lets into the four palaces and Jongmyo within six months, the garden left out. Tours of the halls in English at 10:15 and 13:15 (https://royal.khs.go.kr/ROYAL/contents/R706020000.do). Donhwamun, the main gate, is under repair until October 2028, and one enters by another, Geumhomun"}
+  season_rule: {value: "Closed on Mondays; when a public holiday falls on one, on the next day that is none", source: "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"}
+  visible: something
+  address: "99 Yulgok-ro, Jongno-gu, Seoul"
+  website: https://royal.khs.go.kr/ENG/contents/E102010000.do
+  wikipedia_url: https://en.wikipedia.org/wiki/Changdeokgung
+  picture: "창덕궁 전경 (2012).jpg"
+  outline: {osm: way/789965985}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1997", source: "https://en.wikipedia.org/wiki/Changdeokgung"}
+    criterion: [ii, iii, iv]
+    area_ha: {value: 57.9, source: "https://en.wikipedia.org/wiki/Changdeokgung", note: "the infobox, of the World Heritage site"}
+  palaces-and-residences: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/창덕궁"
+  - "https://en.wikipedia.org/wiki/Japan–Korea_Treaty_of_1910"
+  - "https://ko.wikipedia.org/wiki/한일_병합_조약"
+  - "https://en.wikipedia.org/wiki/Changdeokgung"
+  - "https://ko.wikipedia.org/wiki/돈화문"
+  - "https://royal.khs.go.kr/ENG/contents/E102010000.do"
+  - "https://en.wikipedia.org/wiki/Injeongjeon"
+  - "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R703000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R705000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&id=20260528151556017843&schBcid=notice01"
+  - "https://royal.khs.go.kr/ROYAL/contents/R706020000.do"
+  - "https://www.korea.kr/news/policyNewsView.do?newsId=148975304"
+  - "https://de.wikipedia.org/wiki/Changdeokgung"
+  - "https://en.wikipedia.org/wiki/Donhwamun"
+  - "https://ko.wikipedia.org/wiki/인정전"
+  - "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20261020173840343167"
+unmodelled:
+
+  - fact: "Donhwamun, the main gate of Changdeokgung, is being taken apart and repaired: works begun in 2024, the dismantling in November 2026, the end set for October 2028; a room in the shed over it shows the work on the second and fourth Wednesday of the month to those who booked (https://www.korea.kr/news/policyNewsView.do?newsId=148975304)"
+    class: part-state
+    missing: "a closure of a part of a place, with its dates"
+  - fact: "King Taejo, the founder of the Joseon dynasty, died at Changdeokgung in 1408"
+    class: person-tie
+    missing: "where a person died, and when; the palace of his day burnt in 1592"
+  - fact: "Sunjong, the last emperor of Korea, died at Changdeokgung on 25 April 1926"
+    class: person-tie
+    missing: "where a person died, and when"
+  - fact: "Princess Deokhye and Yi Bangja, the last crown princess, lived in Nakseonjae of Changdeokgung and died there in 1989"
+    class: person-tie
+    missing: "where a person lived and died, and when"
+  - fact: "Empress Sunjeong, the widow of the last emperor of Korea, came back to Changdeokgung in 1960 and lived there until she died (https://royal.khs.go.kr/ENG/contents/E102010000.do)"
+    class: person-tie
+    missing: "where a person lived and died, and when"
+  - fact: "King Yeongjo of Joseon was born in Bogyeongdang, a hall of Changdeokgung that is gone (https://en.wikipedia.org/wiki/Changdeokgung)"
+    class: person-tie
+    missing: "where a person was born"
+notes: |
+  The second palace of the Joseon kings, east of Gyeongbokgung, laid out along the foot of a hill, not on one axis, and lived in by
+  the kings longer than any other. The road Yulgok-ro cut it from Jongmyo under Japanese rule. The keeper of
+  the palaces says that the treaty by which Japan annexed Korea in 1910 was signed in Heungbokheon, a hall here. By the articles on the
+  treaty the ministers were called to that hall and agreed to it, and Ye Wanyong and the Resident-General Terauchi Masatake signed it;
+  they do not say in which house. Members of the former royal family lived on in Nakseonjae until 1989.
+  Changgyeonggung, the palace on its east side, shares the garden behind and has a file of its own, as has the garden, Huwon. The
+  Korean article's box gives the palace 550,916 m².
+  From 27 October to 5 November 2026 a part of the government offices was shut for works on the fire extinguishers.
+  No page read gives the buffer zone of the World Heritage site.
