@@ -76,3 +76,19 @@ CREATE INDEX IF NOT EXISTS idx_sign_up_links_email ON sign_up_links(email);
 COMMENT ON TABLE sign_up_links IS 'The links sent to an address somebody asked to sign up with, each good for a day and for one account (#3408, ADR-0310). Written and read by services/signUpLinks.ts: using one deletes every link of its address, and the token cleanup deletes the expired ones.';
 COMMENT ON COLUMN sign_up_links.token_hash IS 'SHA-256 of the token in the link, in hex. The token itself is only in the letter.';
 COMMENT ON COLUMN sign_up_links.email IS 'The address the link was sent to, in lower case as users.email is.';
+
+-- What gets a person who forgot the password back in: a hash of the link sent to the account's
+-- address. Several links of one account stand at once, for the reason sign_up_links gives. A new
+-- password ends them all, however it was set, so none in the mailbox outlives it.
+CREATE TABLE IF NOT EXISTS password_reset_links (
+    token_hash TEXT PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    expires_at TIMESTAMPTZ NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_password_reset_links_user ON password_reset_links(user_id);
+
+COMMENT ON TABLE password_reset_links IS 'The links sent to people who forgot their password, each good for an hour and for one new password (#640). Written and read by services/accountPassword.ts: a new password deletes every link of its account, and the token cleanup deletes the expired ones.';
+COMMENT ON COLUMN password_reset_links.token_hash IS 'SHA-256 of the token in the link, in hex. The token itself is only in the letter.';
+COMMENT ON COLUMN password_reset_links.user_id IS 'The account whose password the link changes. It has one: an account that signs in with Google or Apple alone is sent a letter with no link.';
