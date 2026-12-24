@@ -13,7 +13,7 @@
 import { createRequire } from 'node:module';
 import { availableParallelism } from 'node:os';
 import { extname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Worker } from 'node:worker_threads';
 import { linesOf } from './textLines.js';
 
@@ -37,17 +37,14 @@ const here = fileURLToPath(import.meta.url);
 /** The worker's module beside this one: `.ts` under tsx and in the specs, `.js` once compiled. */
 const WORKER_URL = new URL(`./lineWorker${extname(here)}`, import.meta.url);
 /**
- * A compiled worker is started from its file. A `.ts` one is started from a
- * line that registers tsx in the worker and then imports it: a loader given
- * through `execArgv` does not reach a worker on every Node this runs on (the
- * image's Node 22 drops it), and Node's own type stripping would load the
- * worker but not resolve its `.js` imports to the sources beside it.
+ * A worker is started from its file. A `.ts` one is given tsx's loader: Node's
+ * own type stripping would load the worker but not resolve its `.js` imports to
+ * the sources beside it.
  */
 function startWorker(init: PassInit): Worker {
   if (extname(here) !== '.ts') return new Worker(WORKER_URL, { workerData: init });
-  const tsx = createRequire(import.meta.url).resolve('tsx/esm/api');
-  const boot = `require(${JSON.stringify(tsx)}).register(); import(${JSON.stringify(WORKER_URL.href)});`;
-  return new Worker(boot, { eval: true, workerData: init });
+  const tsx = pathToFileURL(createRequire(import.meta.url).resolve('tsx')).href;
+  return new Worker(WORKER_URL, { execArgv: ['--import', tsx], workerData: init });
 }
 
 interface Waiting<R> {
