@@ -302,9 +302,17 @@ export function lifeMarkersSentence(tally: LifeMarkersTally | undefined): string
   return `${silent}${photos}${studied}${unread}${acts}`;
 }
 
+/** What the run asked Jev and paid, said where it asked nothing too: "Jev was asked 5300 times for $0.22, of the $0.50 a run may spend". */
+function jevCostSentence({ calls, usd, limitUsd }: Pick<LifeHomesTally, 'calls' | 'usd' | 'limitUsd'>): string {
+  if (calls === 0) return '. Jev was asked nothing';
+  const cost = usd > 0 && usd < 0.01 ? 'less than $0.01' : `$${usd.toFixed(2)}`;
+  return `. Jev was asked ${calls} ${calls === 1 ? 'time' : 'times'} for ${cost}, of the $${limitUsd.toFixed(2)} a run may spend`;
+}
+
 /**
  * What Famous people's houses read of the articles, for the run's closing line,
- * and what is left for the next run where anything could not be read (ADR-0293).
+ * what is left for the next run where anything could not be read (ADR-0293), and
+ * what the reading cost.
  */
 export function lifeHomesSentence(tally: LifeHomesTally | undefined): string {
   if (!tally) return '';
@@ -319,7 +327,7 @@ export function lifeHomesSentence(tally: LifeHomesTally | undefined): string {
   const acts = tally.actsUnread === 0 ? '' : `. What the people did at the houses left unread${why}: ${tally.actsUnread}, which the next run reads`;
   const namesakes = tally.namesakes === 0 ? '' : `. Times an article meant somebody else of a person's name: ${tally.namesakes}`;
   const unknown = tally.unknown === 0 ? '' : `. Linked articles not asked about, as the Wikidata copy does not hold them: ${tally.unknown}`;
-  return `${read}${unknown}${namesakes}${studiedSentence(tally.studied)}${standing}${alone}${waiting}${noArticle}${acts}`;
+  return `${read}${unknown}${namesakes}${studiedSentence(tally.studied)}${standing}${alone}${waiting}${noArticle}${acts}${jevCostSentence(tally)}`;
 }
 
 export async function recordSyncFailure(
