@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pointe-des-almadies
+ids: {wikidata: Q2581624}
+statements:
+  name: Pointe des Almadies
+  shape: point
+  location: {lat: 14.7408, lon: -17.53}
+  placed_in: Senegal > Dakar
+  within: {value: les-almadies, source: "https://www.au-senegal.com/ngor-et-les-almadies-entre-authenticite-villageoise-et-capitale-du-tourisme-dakarois,18435.html"}
+  access: {value: open, source: "https://fr.wikivoyage.org/wiki/Dakar", note: "the beach at the old Club Med, at the tip, is reached from the north through the entrance of the restaurant Le Phare, in June 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pointe_des_Almadies"
+  picture: "Pointe des Almadies - Senegal.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2581624"
+  - "https://fr.wikipedia.org/wiki/Pointe_des_Almadies"
+  - "https://en.wikipedia.org/wiki/Pointe_des_Almadies"
+  - "https://de.wikipedia.org/wiki/Pointe_des_Almadies"
+  - "https://fr.wikivoyage.org/wiki/Dakar"
+  - "https://www.visitezlesenegal.com/destinations/dakar/pointe-des-almadies/"
+  - "https://www.au-senegal.com/ngor-et-les-almadies-entre-authenticite-villageoise-et-capitale-du-tourisme-dakarois,18435.html"
+  - "https://www.au-senegal.com/live-salihou-jam-a-la-pointe-des-almadies,18185.html"
+notes: |
+  A rocky cape, the westernmost point of the African mainland. A line of reefs just under the water, the Chaussée des Almadies, guards it; a light warns ships, and wrecks tell of those it did not save. The Club Med stood on the tip.
+  A concert was announced at a restaurant here for March 2026. It is a very good place to watch sea birds on their passage.
+  In 1985 a court of arbitration used the cape as one end of the line by which it drew the sea border between Guinea and Guinea-Bissau. The surf film The Endless Summer, of 1964 by the English article, was shot at a reef near it.

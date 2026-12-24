@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: camberene
+ids: {wikidata: Q2934708}
+statements:
+  name: Cambérène
+  alias: [Camberene]
+  shape: area
+  location: {lat: 14.76644, lon: -17.43017}
+  placed_in: Senegal > Dakar
+  founded: {source: "https://fr.wikipedia.org/wiki/Cambérène", note: "by Seydina Limamou Laye; no page read gives the year"}
+  access: {value: open, source: "https://www.dakaractu.com/Camberene-en-communion-totale-la-ferveur-intacte-a-la-146eme-edition-de-l-Appel-de-Seydina-Limamou-Laye_a268411.html", note: "a part of the city where people live; the faithful of several brotherhoods came to its mausoleum in January 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cambérène"
+  picture: "Camberene beach.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2934708"
+  - "https://fr.wikipedia.org/wiki/Cambérène"
+  - "https://en.wikipedia.org/wiki/Cambérène"
+  - "https://de.wikipedia.org/wiki/Cambérène"
+  - "https://www.dakaractu.com/Camberene-en-communion-totale-la-ferveur-intacte-a-la-146eme-edition-de-l-Appel-de-Seydina-Limamou-Laye_a268411.html"
+  - "https://fr.allafrica.com/stories/202601030079.html"
+  - "https://www.visitezlesenegal.com/tourisme-religieux-laspt-lance-a-camberene-le-premier-comite-local-de-valorisation-du-patrimoine-religieux/"
+unmodelled:
+  - fact: "Seydina Limamou Laye founded Cambérène after his own people persecuted him"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A dense quarter along the northern beach, 11 km from the city centre, and the seat of the Layene brotherhood; the file is of the commune, which grew from a village. Seydina Limamou Laye founded the village in his exile, persecuted by his own people, and
+  called it Kem-Médina, "like Medina", from which the name comes (French article).
+  By the beach stands the mausoleum of his son, Seydina Issa Rohou Laye. The Layenes begin there each January, when they remember Limamou Laye's call: on 19 and 20 January in 2026, with thousands of people, of other brotherhoods too.
+  People protested in 2018 against a trunk road between the quarter and its beach. It was opened in March 2022, once a bridge had been built past the mausoleum.
+  In December 2026 the tourism agency set up its first local committee for religious heritage here.

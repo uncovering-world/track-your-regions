@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: abbaye-de-keur-moussa
+ids: {wikidata: Q79216}
+statements:
+  name: Keur Moussa Abbey
+  alias: [Abbaye de Keur Moussa, Monastère de Keur Moussa, Abbaye du Cœur Immaculé de Marie de Keur Moussa]
+  shape: point
+  location: {lat: 14.77778, lon: -17.12417}
+  placed_in: Senegal > Thiès Region > Keur Moussa
+  stood: {from: "1963-06-23", source: "https://fr.wikipedia.org/wiki/Abbaye_de_Keur_Moussa", note: "when the buildings were opened"}
+  founded: {from: "1963", source: "https://www.abbaye-keur-moussa.com/", note: "by the abbey's own site; the monks had arrived in 1961, by the English article. It has been an abbey since 30 January 1984"}
+  use: {value: monastery, from: "1963", source: "https://www.abbaye-keur-moussa.com/", note: "of Benedictines of the congregation of Solesmes"}
+  access: {value: open, source: "https://www.abbaye-keur-moussa.com/", note: "all may come to the services: mass on Sunday at 10:00, Saturday 11:15, Monday to Friday 7:30; vespers 17:30 to 19:00 by the day (its page read in December 2026). No page read says how to dress"}
+  visible: something
+  address: "Route des Abbés, Keur Moussa"
+  website: "https://www.abbaye-keur-moussa.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Abbaye_de_Keur_Moussa"
+  picture: "KeurMoussaAbbaye.jpg"
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://www.wikidata.org/wiki/Q79216"
+  - "https://fr.wikipedia.org/wiki/Abbaye_de_Keur_Moussa"
+  - "https://en.wikipedia.org/wiki/Abbaye_de_Keur_Moussa"
+  - "https://de.wikipedia.org/wiki/Kloster_Keur_Moussa"
+  - "https://www.abbaye-keur-moussa.com/"
+  - "https://www.abbaye-keur-moussa.com/la-priere/"
+  - "https://www.abbaye-keur-moussa.com/le-travail/"
+  - "https://www.au-senegal.com/thies-diourbel-kayar,024.html"
+  - "https://www.au-senegal.com/a-l-abbaye-de-keur-moussa-des-moines-benedictins-entre-priere-travail-et-musique,13500.html"
+unmodelled:
+  - fact: "Brother Dominique Catta, one of the nine founders of Keur Moussa, composed for the kora here and was named a living human treasure of Senegal in 2016"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A Benedictine monastery between Dakar and Thiès where psalms and mass are sung to the kora, the balafon and drums. Nine French monks of Solesmes began it; most of the monks today are Senegalese. Many people come on Sunday morning for the music.
+  In 1964 a priest gave them a Mandinka kora. The monks built one with wooden pegs, wrote a method for learning it and composed for it, first for prayers in Wolof, then for a whole office in French. They still make koras.
+  They live by their work: a shop sells goat cheese, fruit from the orchards, liqueur and recordings. There are rooms for guests, booked on the abbey's site.
+  Au-senegal.com and the French article have mass at 11:15 every day but Sunday; the abbey's own timetable keeps that hour to Saturday.

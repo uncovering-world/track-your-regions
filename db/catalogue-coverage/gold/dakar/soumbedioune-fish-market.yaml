@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: soumbedioune-fish-market
+ids: {wikidata: Q125026408}
+statements:
+  name: Soumbédioune fish market
+  alias: [Marché de Soumbédioune, Soumbédioune]
+  shape: area
+  location: {value: {lat: 14.67672, lon: -17.4578}, source: "https://en.wikivoyage.org/wiki/Dakar"}
+  placed_in: Senegal > Dakar
+  within: {value: medina, source: "https://fr.wikipedia.org/wiki/Médina_(Dakar)"}
+  stood: {source: "https://www.afrik.com/senegal-poisson-hors-de-prix-et-pecheurs-vers-les-canaries-soumbedioune-sous-tension", note: "at work in September 2026; no page read says since when fish has been sold here"}
+  access: {value: open, source: "https://www.au-senegal.com/les-marches-du-senegal,064.html", note: "the boats come in late in the afternoon. The English Wikivoyage gives 8:00-19:00 daily, of 2020"}
+  visible: something
+  address: "Corniche Ouest, Dakar"
+  picture: "Lébous sur une pirogue de pêcheurs à Soumbedioune.jpg"
+kinds:
+  markets: {}
+  harbours-and-marinas: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q125026408"
+  - "https://www.afrik.com/senegal-poisson-hors-de-prix-et-pecheurs-vers-les-canaries-soumbedioune-sous-tension"
+  - "https://www.au-senegal.com/les-marches-du-senegal,064.html"
+  - "https://www.visitezlesenegal.com/destinations/dakar/village-de-soubedioune/"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+  - "https://fr.wikipedia.org/wiki/Médina_(Dakar)"
+notes: |
+  A landing place of fishing boats in a bay between the Médina and Gueule Tapée, with a fish market a few metres from the ocean. The
+  boats come back late in the afternoon with grouper, sole, bonito, red mullet and sharks. The women who sell offer to clean the fish on the spot, and some grill it on barbecues. Soumbédioune is a traditional fishing site, and most of its people are Lebou; the Wikidata item is of this fishing village.
+  In September 2026 the online paper Afrik.com found dozens of pirogues on the shore and prices that had sometimes doubled: what cost about 2,000 CFA francs
+  could reach 4,000 or 5,000. The sellers spoke of scarcer fish, dearer costs and fishermen leaving on the migration routes.
+  The village artisanal beside it has a file of its own.

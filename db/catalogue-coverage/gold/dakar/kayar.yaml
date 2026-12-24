@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kayar
+ids: {wikidata: Q3194399}
+statements:
+  name: Kayar
+  alias: [Cayar, Plage de Kayar]
+  shape: area
+  location: {lat: 14.90886, lon: -17.12414}
+  placed_in: Senegal > Thiès Region > Kayar
+  founded: {source: "https://fr.wikipedia.org/wiki/Kayar", note: "no page read dates the village; it has been a commune since 2002"}
+  access: {value: open, source: "https://afrique.le360.ma/societe/senegal-la-fin-de-laccord-de-peche-avec-lunion-europeenne-na-pas-rempli-les-filets-des-pecheurs_IJNT6HX2G5FVLNDGUYMLIVXBPY/", note: "a working town and beach; the boats unload in the evening, by the French article"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kayar,_Senegal"
+  picture: "Kayar - Strand mit Fischerbooten.jpg"
+kinds:
+  towns-and-villages: {}
+  harbours-and-marinas: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3194399"
+  - "https://fr.wikipedia.org/wiki/Kayar"
+  - "https://en.wikipedia.org/wiki/Kayar,_Senegal"
+  - "https://de.wikipedia.org/wiki/Kayar_(Senegal)"
+  - "https://www.au-senegal.com/thies-diourbel-kayar,024.html"
+  - "https://afrique.le360.ma/societe/senegal-la-fin-de-laccord-de-peche-avec-lunion-europeenne-na-pas-rempli-les-filets-des-pecheurs_IJNT6HX2G5FVLNDGUYMLIVXBPY/"
+notes: |
+  A fishing town on the Grande Côte, 58 km from Dakar and the third largest fishing centre of the country by the English article; 33,273 people lived in it in 2023. Hundreds of pirogues gather here in the fishing season of about six months,
+  some from neighbouring countries. Porters carry the catch up the beach, and women dry and smoke it.
+  The fishermen rule themselves: their associations limit how often a boat goes out and how much it may bring back.
+  The sea gives less than it did. In September 2025, ten months after the European boats had left Senegal's waters, pirogues sometimes came home almost empty, and people of the trade blamed forbidden drift nets and nets lost on the seabed (Le360). In 2006 Kayar was one of the main places from which people
+  set out in fishing boats for the Canary Islands.

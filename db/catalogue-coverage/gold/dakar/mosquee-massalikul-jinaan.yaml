@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mosquee-massalikul-jinaan
+ids: {wikidata: Q86670502}
+statements:
+  name: Mosquée Massalikul Jinaan
+  alias: [Massalikoul Djinane Mosque, Massalikoul Jinane]
+  shape: area
+  location: {lat: 14.70094, lon: -17.44936}
+  placed_in: Senegal > Dakar
+  stood: {from: "2019-09-27", source: "https://en.wikipedia.org/wiki/Massalikoul_Djinane_Mosque", note: "its opening"}
+  construction: {from: "2009", until: "2019", source: "https://fr.wikipedia.org/wiki/Mosquée_Massalikul_Jinaan", note: "au-senegal.com has the building launched in 2012 on one page and fifteen years before 2019 on another; the English article too counts some 15 years"}
+  maker:
+    - {value: Maïssa Diodio Touré, role: architect, source: "https://fr.wikipedia.org/wiki/Mosquée_Massalikul_Jinaan"}
+    - {value: "Consortium d'Entreprises", role: builder, source: "https://fr.wikipedia.org/wiki/Mosquée_Massalikul_Jinaan", note: "a Senegalese company"}
+  access: {value: open, source: "https://www.au-senegal.com/les-incontournables-a-visiter-a-dakar,16929.html", note: "visits inside at any time except the hours of prayer (November 2025). Shoes come off in every mosque, by the French Wikivoyage's page of Senegal; no page read says more on dress"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Massalikoul_Djinane_Mosque"
+  picture: "Massalikul.jpg"
+  outline: {osm: way/548368712}
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://www.wikidata.org/wiki/Q86670502"
+  - "https://fr.wikipedia.org/wiki/Mosquée_Massalikul_Jinaan"
+  - "https://en.wikipedia.org/wiki/Massalikoul_Djinane_Mosque"
+  - "https://de.wikipedia.org/wiki/Massalikoul-Djinane-Moschee"
+  - "https://www.au-senegal.com/massalikoul-jinane-la-perle-mouride-de-dakar,15779.html"
+  - "https://www.au-senegal.com/les-incontournables-a-visiter-a-dakar,16929.html"
+  - "https://www.au-senegal.com/mosquees-du-senegal-quand-l-architecture-sublime-la-spiritualite,17377.html"
+  - "https://fr.wikivoyage.org/wiki/Sénégal"
+notes: |
+  The great mosque of the Mourides in Dakar, in the quarter of Colobane, with five minarets, a dome covered in gold leaf and crystal lamps, among them a giant one of 2,000 lights. The name means "the paths to paradise". The hall and the women's hall take 10,000 people and the esplanade 20,000. An
+  institute, a conference hall and a residence for the caliph are part of the complex.
+  The members of the brotherhood at home and abroad paid for it, some 20 to 22 billion CFA francs, by one account a third of it from the caliph himself, on about six hectares given by the state under Abdoulaye Wade. Wade and President Macky Sall took part in the great prayer of the opening together.
+  The highest minaret is 75 m by au-senegal.com; the English and the German article make all five 80 m. The articles in English and German call it the largest mosque of West Africa, the French one the second of Senegal after Touba's.

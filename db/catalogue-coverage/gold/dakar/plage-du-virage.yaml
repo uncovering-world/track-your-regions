@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plage-du-virage
+statements:
+  name: Plage du Virage
+  shape: area
+  location: {value: {lat: 14.75469, lon: -17.4961}, source: "https://en.wikivoyage.org/wiki/Dakar"}
+  placed_in: Senegal > Dakar
+  access: {value: open, source: "https://fr.wikivoyage.org/wiki/Dakar", note: "for surfers of every level, in June 2026; no page read names a fee"}
+  visible: something
+  picture: {rule: "the beach and the surf of Le Virage, between Ngor and Yoff", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/521510573}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Dakar"
+  - "https://fr.wikivoyage.org/wiki/Dakar"
+  - "https://www.au-senegal.com/a-dakar-des-quartiers-etonnants,17872.html"
+  - "https://fr.allafrica.com/stories/202604240629.html"
+notes: |
+  A rather rocky beach on the northern shore, more for surfing than for swimming, with a bar nearby. People of Dakar also meet here for football on the sand and the sunset. It is named after the big bend of the coast road between Ngor and Yoff (au-senegal.com, November 2025). The French Wikivoyage has it suit surfers of every level.
+  A study of six beaches and surf spots between October 2023 and March 2026 found its water sound on the whole, with 19 per cent of the samples unfit for swimming (Surfrider Foundation, told by RFI in April 2026).

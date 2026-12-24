@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: stade-leopold-sedar-senghor
+ids: {wikidata: Q2116306}
+statements:
+  name: Stade Léopold Sédar Senghor
+  alias: [Stade de l'Amitié, Léopold Senghor Stadium]
+  shape: area
+  location: {lat: 14.74669, lon: -17.45201}
+  placed_in: Senegal > Dakar
+  stood: {from: "1985-10-31", source: "https://fr.wikipedia.org/wiki/Stade_Léopold-Sédar-Senghor", note: "its opening by President Abdou Diouf"}
+  use: {value: stadium, from: "1985", source: "https://fr.wikipedia.org/wiki/Stade_Léopold-Sédar-Senghor", note: "football, athletics and wrestling, 60,000 places"}
+  closure: {from: "2022-08", until: "2025-04-11", source: "https://lanouvelletribune.info/2025/07/senegal-le-stade-leopold-sedar-senghor-rouvre-ses-portes/", note: "for a renovation before the Youth Olympic Games of 2026"}
+  access: {value: open, source: "https://fr.allafrica.com/stories/202611130445.html", note: "on match days: Senegal was to play South Sudan here on 12 November 2026, by the paper of that day. No page read says whether it can be visited otherwise"}
+  visible: something
+  address: "Route de l'Aéroport, Dakar"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Leopold_Sédar_Senghor_Stadium"
+  picture: {rule: "the round concrete stadium from outside, or its stands on a match day", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/9490322}
+kinds:
+  sports-venues: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2116306"
+  - "https://fr.wikipedia.org/wiki/Stade_Léopold-Sédar-Senghor"
+  - "https://en.wikipedia.org/wiki/Leopold_Sédar_Senghor_Stadium"
+  - "https://de.wikipedia.org/wiki/Stade_Léopold_Sédar_Senghor"
+  - "https://www.au-senegal.com/stade-leopold-sedar-senghor-remise-officielle-des-clefs,17478.html"
+  - "https://lanouvelletribune.info/2025/07/senegal-le-stade-leopold-sedar-senghor-rouvre-ses-portes/"
+  - "https://lesoleil.sn/actualites/eliminatoires-can-2027-la-rencontre-senegal-mozambique-delocalisee-a-maputo/"
+  - "https://fr.allafrica.com/stories/202609100177.html"
+  - "https://fr.allafrica.com/stories/202611130445.html"
+  - "https://fr.allafrica.com/stories/202611260704.html"
+notes: |
+  A stadium of 60,000 places that looks like a flying saucer, by the French article, built with China's help and first called the Stade de l'Amitié. It took the name of the poet and first president Léopold Sédar Senghor in 2001. The Africa Cup of
+  Nations of 1992 was played here, and in 2007 Abdoulaye Wade took his second oath of office in it.
+  A Chinese company renewed the stands, the roof, the lights, the track and the grass between 2022 and 2025, for about 20 billion CFA francs. The English article gives the stadium 40,000 places.
+  In September 2026 the football federation moved Senegal's match against Mozambique to Maputo, as the grass was not fit for it, while two Senegalese clubs were to play African cup matches here that month. The national team was to come back on 12 November
+  2026, after years elsewhere, and a match of old stars was announced for 1 December.

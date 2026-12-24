@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: village-artisanal-de-soumbedioune
+ids: {wikidata: Q125026495}
+statements:
+  name: Village artisanal de Soumbédioune
+  alias: [Marché artisanal de Soumbédioune, Soumbedioune craft village]
+  shape: point
+  location: {lat: 14.67694, lon: -17.45778}
+  placed_in: Senegal > Dakar
+  within: {value: medina, source: "https://de.wikipedia.org/wiki/Médina_(Dakar)", note: "au-senegal.com puts it in the quarter too; the French article on the village says opposite it"}
+  stood: {from: "1961", source: "https://www.au-senegal.com/le-marche-artisanal-de-soumbedioune,3235.html", note: "the French article has it created between 1961 and 1962, under President Senghor"}
+  access: {value: open, source: "https://www.au-senegal.com/le-marche-artisanal-de-soumbedioune,3235.html", note: "page changed in June 2025; it gives no hours"}
+  visible: something
+  address: "Corniche Ouest, Dakar"
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Village_artisanal_de_Soumbedioune"
+  picture: "Entrée village artisanal de Soumbédioune 04.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q125026495"
+  - "https://fr.wikipedia.org/wiki/Village_artisanal_de_Soumbedioune"
+  - "https://www.au-senegal.com/le-marche-artisanal-de-soumbedioune,3235.html"
+  - "https://www.visitezlesenegal.com/destinations/dakar/village-de-soubedioune/"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+  - "https://de.wikipedia.org/wiki/Médina_(Dakar)"
+notes: |
+  Workshops and stalls of craftsmen on the Corniche Ouest, grouped by trade: wood carvers, leather workers, jewellers, weavers, basket makers, potters
+  and bookbinders. They sell statues, bags of cow, goat, snake and crocodile leather, jewellery, drums and koras, and small
+  cars rapides made of scrap, and take orders. The English Wikivoyage says to be ready to bargain.
+  The French article counts 349 workshops, au-senegal.com about 2,000 craftsmen. Fewer visitors come than before: the secretary of the craftsmen's
+  association told au-senegal.com that the road tunnel of Soumbédioune had cut the village off. The bookbinders worked for Léopold Sédar Senghor, the first president.
+  The tourism agency ties its creation in 1961 to the World Festival of Negro Arts. The fish market beside it has a file of its own.

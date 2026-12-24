@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: african-renaissance-monument
+ids: {wikidata: Q470763}
+statements:
+  name: African Renaissance Monument
+  alias: [Monument de la Renaissance africaine]
+  shape: point
+  location: {lat: 14.72222, lon: -17.495}
+  placed_in: Senegal > Dakar
+  within: {value: les-mamelles, source: "https://en.wikipedia.org/wiki/African_Renaissance_Monument", note: "on top of one of the two hills"}
+  stood: {from: "2010-04", source: "https://en.wikipedia.org/wiki/African_Renaissance_Monument", note: "unveiled on 3 April 2010 and dedicated on 4 April, the national day"}
+  construction: {from: "2008-04-03", until: "2010", source: "https://de.wikipedia.org/wiki/Monument_de_la_Renaissance_africaine", note: "the statue; the hill was prepared from 2006. The French article has the works begin in 2002"}
+  maker:
+    - {value: Mansudae Overseas Projects, role: builder, source: "https://en.wikipedia.org/wiki/African_Renaissance_Monument", note: "a company of North Korea; by the same article it also developed the design and drew the plans"}
+    - {value: Virgil Magherusan, role: artist, source: "https://en.wikipedia.org/wiki/African_Renaissance_Monument", note: "the first model, a bronze of 50 cm ordered by Abdoulaye Wade in 2004; the French article opens by calling the monument his work, and further on has it only said to be"}
+  access: {value: open, source: "https://www.au-senegal.com/monument-de-la-renaissance-africaine,2832.html", note: "daily 9:00-19:45. Residents: adults 1,000 CFA francs, 3,000 with the lookout in the head, children 500; others: adults 6,500 CFA francs or 10 euros, children 3,250 or 5 euros. Page changed in November 2025"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/African_Renaissance_Monument"
+  picture: "The African Renaissance Monument.jpg"
+kinds:
+  monuments-and-memorials: {type: monument}
+  public-art: {type: sculpture}
+sources:
+  - "https://www.wikidata.org/wiki/Q470763"
+  - "https://en.wikipedia.org/wiki/African_Renaissance_Monument"
+  - "https://fr.wikipedia.org/wiki/Monument_de_la_Renaissance_africaine"
+  - "https://de.wikipedia.org/wiki/Monument_de_la_Renaissance_africaine"
+  - "https://www.au-senegal.com/monument-de-la-renaissance-africaine,2832.html"
+  - "https://www.visitezlesenegal.com/destinations/dakar/monument-de-la-renaissance/"
+  - "https://fr.allafrica.com/stories/202606240392.html"
+unmodelled:
+  - fact: "President Abdoulaye Wade claims the design of the African Renaissance Monument as his own, the sculptor Ousmane Sow accuses him of stealing his idea, and the English article traces it to the first model, by Virgil Magherusan; the French and the German article name Pierre Goudiaby Atepa as its architect, the English one only as the overseer Wade named, whom the media called its architect"
+    class: attributed-maker
+    missing: "rival makers of one work, each with whose claim it is"
+notes: |
+  A man, a woman and a child of bronze and copper rising from the top of one of the two Mamelles, above the ocean, at the end of a stair of 198 steps. It is 52 m high by the French article and the tourism pages, 50 m
+  by the English and the German one, which call it the tallest statue in Africa. Inside, a slide show and a fresco tell its history and Africa's; a lift goes up to the fifteenth floor, in the
+  man's head, with a view over Dakar and the peninsula.
+  President Abdoulaye Wade had it made, and it was unveiled before 19 African heads of state in the fiftieth year of independence. For him it showed Africa leaving darkness for the light.
+  Much about it is disputed. The cost: 27 million US dollars by the English and the German article, 9 to 15 billion CFA francs by the French, paid with 30 to 40 hectares of land by the French and the English one. The builders: 150 North Koreans
+  and 50 Senegalese by the English article; Ousmane Sow, who had suggested a monument on this hill and left the project, said that a statue built by foreigners was no symbol of an African renaissance, and accused Wade
+  of stealing his idea. The money: Wade claimed 35 per cent of the takings as its author, which the opposition contested. By the English article Magherusan was never paid, and in 2011 he criticised the
+  proportions of the finished figures. The figures: some thirty imams of Dakar and its suburbs preached against it on 11 December 2009 as
+  contrary to Islam, others found it pagan and indecent, and feminists objected to the woman's place behind the man. Critics called its style Stalinist. Before the unveiling people demonstrated in Dakar against the president, thousands by the English article, hundreds by the French.
+  In June 2026 the minister of culture promised to renovate it before the Youth Olympic Games of that autumn (Agence de presse sénégalaise); no page read says whether that was done.

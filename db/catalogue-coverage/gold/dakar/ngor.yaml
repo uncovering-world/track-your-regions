@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ngor
+ids: {wikidata: Q949353}
+statements:
+  name: Ngor
+  alias: ["N'Gor"]
+  shape: area
+  location: {value: {lat: 14.74594, lon: -17.51528}, source: "https://de.wikipedia.org/wiki/Ngor_(Dakar)"}
+  placed_in: Senegal > Dakar
+  founded: {from: "1550~", source: "https://fr.wikipedia.org/wiki/Ngor_(commune)", note: "when people from the interior settled here; one oral tradition has four Lebou families come to the peninsula in 1432"}
+  access: {value: open, source: "https://www.au-senegal.com/ngor-et-les-almadies-entre-authenticite-villageoise-et-capitale-du-tourisme-dakarois,18435.html", note: "a part of the city where people live"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ngor,_Dakar"
+  picture: "NgorVillage.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q949353"
+  - "https://fr.wikipedia.org/wiki/Ngor_(commune)"
+  - "https://en.wikipedia.org/wiki/Ngor,_Dakar"
+  - "https://de.wikipedia.org/wiki/Ngor_(Dakar)"
+  - "https://fr.wikivoyage.org/wiki/Dakar"
+  - "https://www.au-senegal.com/ngor-et-les-almadies-entre-authenticite-villageoise-et-capitale-du-tourisme-dakarois,18435.html"
+  - "https://www.au-senegal.com/evadez-vous-sur-l-ile-de-ngor,10887.html"
+  - "https://fr.allafrica.com/stories/202601030079.html"
+notes: |
+  A Lebou fishing village on the northern shore of the peninsula, opposite its island; the file is of the commune, with the old village as its heart and hotels around it. The English article counts it among the four original Lebou villages of the peninsula. The name is read as "dignity" in Wolof (au-senegal.com) or as "a virile man" in Serer (English article). It lives from fishing and
+  from visitors, and pirogues cross to the island from its beach.
+  Murals have appeared along the shore since 2026 (French Wikivoyage, June 2026).
+  In January the Layenes come in the evening to a cave of the Almadies at Ngor, on the first of the two days on which they remember the call of Seydina Limamou Laye.
+  The beach and the island have files of their own.

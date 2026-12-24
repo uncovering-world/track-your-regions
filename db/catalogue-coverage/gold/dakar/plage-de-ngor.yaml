@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plage-de-ngor
+ids: {wikidata: Q125140900}
+statements:
+  name: Plage de Ngor
+  alias: ["Plage de N'Gor"]
+  shape: area
+  location: {lat: 14.75012, lon: -17.51174}
+  placed_in: Senegal > Dakar
+  within: {value: ngor, source: "https://www.au-senegal.com/evadez-vous-sur-l-ile-de-ngor,10887.html"}
+  access: {value: open, source: "https://www.au-senegal.com/a-dakar-la-baignade-a-la-plage-est-devenue-un-luxe,15774.html", note: "a public beach, by that page of 2019. The bay's water was found unfit for swimming in tests of 2023-2026 (https://fr.apanews.net/health/dakar-428-des-eaux-de-baignade-analysees-jugees-polluees/)"}
+  visible: something
+  picture: "Ngor Bay (5662409796).jpg"
+  outline: {osm: way/361888770}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q125140900"
+  - "https://www.au-senegal.com/evadez-vous-sur-l-ile-de-ngor,10887.html"
+  - "https://www.au-senegal.com/a-dakar-la-baignade-a-la-plage-est-devenue-un-luxe,15774.html"
+  - "https://www.au-senegal.com/hotels-activites-et-loisirs-que-faire-au-nord-de-dakar,18400.html"
+  - "https://www.au-senegal.com/la-baie-de-ngor-classee-parmi-les-merveilles-maritimes-du-monde,17279.html"
+  - "https://fr.apanews.net/health/dakar-428-des-eaux-de-baignade-analysees-jugees-polluees/"
+notes: |
+  The beach of the village on a bay across from the Île de Ngor, with pirogues, hotels and restaurants on the sand. The boats to the island leave from here.
+  In 2019 au-senegal.com called it one of the few beaches of Dakar that were still public and good for a swim, and almost always packed. The water is the trouble: a study of six beaches, with tests by the Institut Pasteur between October 2023 and March 2026, rated the bay
+  of Ngor unsatisfactory, and advised people not to swim anywhere in the four days after rain (APA, April 2026).
+  In December 2024 the bay was classed among the maritime wonders of the world at the congress of the Club of the Most Beautiful Bays in the World (au-senegal.com).

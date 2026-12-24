@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plage-de-yoff
+statements:
+  name: Plage de Yoff
+  alias: [Plage BCEAO, Yoff Beach]
+  shape: area
+  location: {value: {lat: 14.7629, lon: -17.46187}, source: "https://fr.wikivoyage.org/wiki/Dakar"}
+  placed_in: Senegal > Dakar
+  within: {value: yoff, source: "https://en.wikipedia.org/wiki/Yoff"}
+  access: {value: open, source: "https://www.au-senegal.com/les-incontournables-a-visiter-a-dakar,16929.html", note: "easily reached, with loungers and mats for hire; no page read names a fee for the beach (November 2025)"}
+  visible: something
+  picture: "Plage de Yoff BCEAO, Dakar, Sénégal.jpg"
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://fr.wikivoyage.org/wiki/Dakar"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+  - "https://en.wikipedia.org/wiki/Yoff"
+  - "https://www.au-senegal.com/les-incontournables-a-visiter-a-dakar,16929.html"
+  - "https://www.au-senegal.com/surf-au-senegal-pourquoi-dakar-est-devenue-l-une-des-destinations-les-plus-prisees-d-afrique-de-l,18412.html"
+  - "https://fr.apanews.net/health/dakar-428-des-eaux-de-baignade-analysees-jugees-polluees/"
+  - "https://fr.allafrica.com/stories/202601210310.html"
+notes: |
+  A long, wide beach of fine sand on the northern shore, which people walk from Yoff to Cambérène. The part called BCEAO has small restaurants, straw shelters, loungers and mats. Surfers learn here, on
+  waves that break over sand, and kite surfers come from December to March.
+  Swimming is another matter. Rip currents can make it dangerous (French Wikivoyage, June 2026). A study of the water between October 2023 and March 2026 put Yoff among the places at risk, for the bacteria found in it (APA, April 2026).
+  Each January the Layenes gather on the sand by the thousand for the Yoor-Yoor, where Seydina Limamou Laye declared himself the Mahdi; in 2026 it fell on 20 January.

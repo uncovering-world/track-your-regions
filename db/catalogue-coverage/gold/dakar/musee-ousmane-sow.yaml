@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: musee-ousmane-sow
+ids: {wikidata: Q125919500}
+statements:
+  name: Maison Ousmane Sow
+  alias: [Le Sphinx, House of Ousmane Sow, Musée Ousmane Sow]
+  shape: point
+  location: {lat: 14.75587, lon: -17.48975}
+  placed_in: Senegal > Dakar
+  within: {value: yoff, source: "https://www.au-senegal.com/maison-ousmane-sow-les-tresors-de-l-artiste,15383.html"}
+  stood: {from: "1999", source: "https://www.au-senegal.com/maison-d-ousmane-sow-le-sphinx,6048.html", note: "when the house was finished"}
+  founded: {from: "2018-05", source: "https://www.au-senegal.com/maison-d-ousmane-sow-le-sphinx,6048.html", note: "the museum, opened to visitors"}
+  closure: {from: "2025-11", source: "https://seneweb.com/fr/news/8/occupez-vous-de-vos-le-cri-du-coeur-de-la-fille-de-ousmane-sow_n_490640.html", note: "pressure on the land forced it, the sculptor's daughter said"}
+  maker:
+    - {value: Ousmane Sow, role: designer, source: "https://www.au-senegal.com/maison-d-ousmane-sow-le-sphinx,6048.html", note: "he had it built to his own idea, like a sculpture"}
+  use:
+    - {value: residence, from: "1999", until: "2016-12-01", source: "https://www.au-senegal.com/maison-d-ousmane-sow-le-sphinx,6048.html", note: "of the sculptor, until his death"}
+    - {value: museum, from: "2018-05", until: "2025-11", source: "https://seneweb.com/fr/news/8/occupez-vous-de-vos-le-cri-du-coeur-de-la-fille-de-ousmane-sow_n_490640.html"}
+  access: {value: none, source: "https://seneweb.com/fr/news/8/occupez-vous-de-vos-le-cri-du-coeur-de-la-fille-de-ousmane-sow_n_490640.html", note: "closed since November 2025. The works are shown at the Musée des Civilisations noires for three years from 24 April 2026"}
+  visible: something
+  address: "Yoff Virage, Dakar"
+  picture: "Fulani - Maison Ousmane Sow.jpg"
+kinds:
+  art-museums: {}
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://www.wikidata.org/wiki/Q125919500"
+  - "https://www.au-senegal.com/maison-d-ousmane-sow-le-sphinx,6048.html"
+  - "https://www.au-senegal.com/maison-ousmane-sow-les-tresors-de-l-artiste,15383.html"
+  - "https://seneweb.com/fr/news/8/occupez-vous-de-vos-le-cri-du-coeur-de-la-fille-de-ousmane-sow_n_490640.html"
+  - "https://senego.com/ousmane-sow-a-dakar-et-la-duree-choisie-pour-ancrer-son-oeuvre-au-mcn_1954497.html"
+  - "https://fr.allafrica.com/stories/202612010248.html"
+unmodelled:
+  - fact: "The sculptor Ousmane Sow lived in this house from 1999 to his death on 1 December 2016 and had his studio on its top floor"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  The house the sculptor Ousmane Sow built for himself and called the Sphinx. He made the floor tiles himself in ochre, brown, red and green, and covered the walls with the stuff of his sculptures. For
+  some seven years it was a museum of his work: the Nouba, a Zulu scene and unfinished projects on the ground floor, the Masai and his great men on the first, the Fulani on the second, and at the top the studio, left as it was.
+  It closed in November 2025. His daughter, speaking in April 2026, blamed the hunger for land, and said the works had been in danger of leaving the country.
+  Since then more than twenty of his statues can be seen free of charge in the Musée des Civilisations noires (RFI, December 2026).
+  An association, Faadiart, announced a homage at the house for 1 December 2026, ten years after his death.

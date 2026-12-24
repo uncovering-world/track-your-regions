@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: les-mamelles
+ids: {wikidata: Q3284974}
+statements:
+  name: Les Mamelles
+  alias: [Deux Mamelles, Collines des Mamelles]
+  shape: area
+  location: {value: {lat: 14.7227, lon: -17.4989}, source: "https://fr.wikipedia.org/wiki/Mamelles_(Sénégal)", note: "between the two hills; Wikidata's point is on the lighthouse's hill"}
+  placed_in: Senegal > Dakar
+  within: {value: ouakam, source: "https://fr.wikipedia.org/wiki/Mamelles_(Sénégal)"}
+  access: {value: open, source: "https://fr.wikipedia.org/wiki/Phare_des_Mamelles", note: "for the lighthouse and the monument, which have their own hours and tickets"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Deux_Mamelles"
+  picture: "Dakar-Collines des Mamelles.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3284974"
+  - "https://fr.wikipedia.org/wiki/Mamelles_(Sénégal)"
+  - "https://en.wikipedia.org/wiki/Deux_Mamelles"
+  - "https://de.wikipedia.org/wiki/Les_Mamelles_(Senegal)"
+  - "https://fr.wikipedia.org/wiki/Phare_des_Mamelles"
+  - "https://fr.wikipedia.org/wiki/Ouakam"
+  - "https://www.au-senegal.com/dakar-l-usine-de-dessalement-des-mamelles-inauguree-ce-qui-va-changer-pour-l-approvisionnement-en,18646.html"
+notes: |
+  Two cone-shaped hills of 105 m and 99 m, the remains of old volcanoes from the beginning of the Quaternary. They are low, but they stand out, for the land around is flat. The French name means breasts.
+  The lighthouse stands on the higher one, by the sea, and the African Renaissance Monument on the other.
+  A tale of Ouakam explains them. Two wives of one man were hunchbacks, one gentle and one ill-tempered. The gentle one went to the witches' ball, gave a witch her hump to hold as if it were her baby, and ran home without
+  it. The other tried the same and was given the first hump as well; she threw herself into the sea, and the two hills rose from it. The elders also say that spirits live below the lighthouse's hill (French article on Ouakam).
+  At the foot of the cliff the president opened a plant on 3 December 2026 that makes 50,000 cubic metres of drinking water a day out of the sea.

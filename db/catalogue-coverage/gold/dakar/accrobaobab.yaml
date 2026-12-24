@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: accrobaobab
+statements:
+  name: Accrobaobab
+  alias: [Accro Baobab Adventure]
+  shape: none
+  placed_in: {value: Senegal > Thiès Region > Sindia, source: "https://www.au-senegal.com/accrobaobab-un-endroit-genial-pour-les-enfants-pour-les-vacances-de-2025,17590.html"}
+  founded: {from: "2004", source: "https://www.au-senegal.com/accro-baobab-aventure-et-adrenaline-assurees-dans-un-sanctuaire-de-baobabs,15607.html", note: "when Xavier Larcher opened it; built in 2003, by its own site"}
+  season_rule: {value: "Closed on Mondays, and for the whole of September", source: "https://www.au-senegal.com/accro-baobab-adventure,1302.html"}
+  access: {value: open, source: "https://www.au-senegal.com/accro-baobab-adventure,1302.html", note: "Tuesday to Sunday 8:00-19:00 (page changed in March 2026); 9:00-18:00 by a page of July 2025. Courses 5,000 to 30,000 CFA francs without the tax of 18%, by its own page of November 2024 (https://www.accro-baobab.com/consultez-nos-tarifs.html)"}
+  website: "https://www.accro-baobab.com/"
+  picture: {rule: "a climber on the ropes between two baobabs of the park", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.au-senegal.com/accro-baobab-adventure,1302.html"
+  - "https://www.au-senegal.com/accrobaobab-un-endroit-genial-pour-les-enfants-pour-les-vacances-de-2025,17590.html"
+  - "https://www.au-senegal.com/accro-baobab-aventure-et-adrenaline-assurees-dans-un-sanctuaire-de-baobabs,15607.html"
+  - "https://www.au-senegal.com/activites-insolites-au-senegal-des-experiences-hors-du-commun-a-decouvrir,18188.html"
+  - "https://www.accro-baobab.com/consultez-nos-tarifs.html"
+  - "https://www.accro-baobab.com/-qui-quoi-ou-et-aussi-.html"
+notes: |
+  Rope courses hung from baobab to baobab in a park of 10 hectares facing the Réserve de Bandia, by au-senegal.com the only one in the world built on baobabs. One goes from tree to tree over bridges, logs and zip lines, the longest of them 315 m long and 24 m high. There are courses for children from
+  2 years up, climbing on the trunks, archery, and a water park called Aquabaobab beside it.
+  Xavier Larcher, a climber who found no mountains in Senegal, opened it after a first small site at Yayem in the Saloum. More than 3,000 trees have been planted on the site.

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: musee-leopold-sedar-senghor
+ids: {wikidata: Q16885171}
+statements:
+  name: Musée Léopold Sédar Senghor
+  alias: [Maison de Senghor, Musée Senghor, Les Dents de la mer]
+  shape: point
+  location: {lat: 14.69611, lon: -17.47139}
+  placed_in: Senegal > Dakar
+  stood: {from: "1978", source: "https://www.au-senegal.com/la-maison-de-senghor-est-devenue-musee,10713.html"}
+  construction: {from: "1975", until: "1978", source: "https://www.au-senegal.com/quelques-musees-du-senegal-a-visiter,072.html"}
+  maker: {value: Ferdinand Bonamy, role: architect, source: "https://www.au-senegal.com/quelques-musees-du-senegal-a-visiter,072.html"}
+  founded: {from: "2014-11-30", source: "https://www.au-senegal.com/la-maison-de-senghor-est-devenue-musee,10713.html", note: "the museum, opened during the 15th summit of the Francophonie. au-senegal.com also tells of a private museum, made of the house by the Senghor foundation in 2007 (https://www.au-senegal.com/quelques-musees-du-senegal-a-visiter,072.html)"}
+  use:
+    - {value: museum, from: "2014-11-30", source: "https://www.au-senegal.com/la-maison-de-senghor-est-devenue-musee,10713.html"}
+    - {value: residence, from: "1981", until: "2001", source: "https://www.au-senegal.com/la-maison-de-senghor-est-devenue-musee,10713.html", note: "of Léopold Sédar Senghor and his family for a good part of these years; the French article ends them in 1992, when his health no longer let him fly"}
+  access: {value: open, source: "https://www.au-senegal.com/la-maison-de-senghor-est-devenue-musee,10713.html", note: "Monday to Saturday 10:00-12:00 and 15:00-17:00; adults 2,000 CFA francs, students and people in uniform 1,000, children under 10 500 (page changed in April 2024); another page of the same site has the morning from 9:00. Repairs of four months were planned in June 2026 (https://fr.allafrica.com/stories/202606240392.html); no page read says whether they have begun"}
+  visible: something
+  address: "Fann Résidence, Corniche Ouest, Dakar"
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Musée_Senghor_-_Fondation_Léopold_Sédar_Senghor"
+  picture: {rule: "the ochre house on the Corniche Ouest, or Senghor's study in it", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  famous-peoples-places: {type: residence}
+  historic-houses: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q16885171"
+  - "https://fr.wikipedia.org/wiki/Musée_Senghor_-_Fondation_Léopold_Sédar_Senghor"
+  - "https://en.wikipedia.org/wiki/Musée_Senghor_Fondation"
+  - "https://www.au-senegal.com/la-maison-de-senghor-est-devenue-musee,10713.html"
+  - "https://www.au-senegal.com/quelques-musees-du-senegal-a-visiter,072.html"
+  - "https://www.visitezlesenegal.com/musee-leopold-sedar-senghor/"
+  - "https://fr.allafrica.com/stories/202606240392.html"
+unmodelled:
+  - fact: "Léopold Sédar Senghor, the first president of Senegal, lived in this house with his wife Colette from 1981"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  The house of Léopold Sédar Senghor, poet and first president of Senegal, on a plot of about 8,000 square metres at Fann. He had it built for his retirement and called it "Les Dents de la mer". Its
+  ochre walls follow the old buildings of Timbuktu and Djenné. After his death on 21 December 2001 it stayed shut for years; the state bought it, repaired it and opened it as a museum.
+  Visitors see the meeting room with a tapestry from the workshops of Thiès, the white drawing room with African sculpture, the study left as it was, with the Bible, the Koran and Karl Marx on the
+  shelves, and upstairs the bedrooms of Senghor and of his wife. The garden and the pool are part of the visit.
+  The minister of culture was shown round in June 2026 and said that much had to be done to the building. The French article dates the state's purchase to 2010.

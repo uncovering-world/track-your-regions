@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: layen-mausoleum
+statements:
+  name: Mausoleum of Seydina Limamou Laye
+  alias: [Mausolée de Seydina Limamou Laye, Mausolée Séydina Limamou Lahi, Layen Mausoleum]
+  shape: point
+  placed_in: Senegal > Dakar
+  within: {value: yoff, source: "https://fr.wikipedia.org/wiki/Yoff"}
+  stood: {from: "1909", source: "https://www.au-senegal.com/les-incontournables-a-visiter-a-dakar,16929.html"}
+  use: {value: pilgrimage, source: "https://fr.wikipedia.org/wiki/Yoff"}
+  access: {value: open, source: "https://www.au-senegal.com/les-incontournables-a-visiter-a-dakar,16929.html", note: "that page of November 2025 tells every visitor to go. Shoes come off in every place of worship, by the French Wikivoyage's page of Senegal; no page read gives hours, or says how else to dress or whether those of other faiths may go in"}
+  visible: something
+  picture: "Yoff-Mausolée de Limamou Laye.jpg"
+kinds:
+  places-of-worship: {type: holy site}
+sources:
+  - "https://www.au-senegal.com/les-incontournables-a-visiter-a-dakar,16929.html"
+  - "https://www.au-senegal.com/mosquees-du-senegal-quand-l-architecture-sublime-la-spiritualite,17377.html"
+  - "https://fr.wikipedia.org/wiki/Yoff"
+  - "https://en.wikipedia.org/wiki/Yoff"
+  - "https://fr.allafrica.com/stories/202601210310.html"
+  - "https://fr.wikivoyage.org/wiki/Sénégal"
+  - "https://www.au-senegal.com/monuments-historiques-et-sites-classes-du-senegal,1598.html"
+notes: |
+  The tomb of Seydina Limamou Laye, founder of the Layene brotherhood, about 100 m from the water on the beach of Yoff. Pilgrims come to it, and to the well of fresh water inside, which is held to be blessed and is
+  used to heal. It is said that the waves never reach the wall, however rough the sea.
+  Limamou Laye declared himself the Mahdi on this shore. The brotherhood remembers his call for two days each January, and the second day belongs to Yoff.
+  With the mosques of Yoff and Cambérène and the grotto of Ngor it is on Senegal's list of historic monuments.
+  One entry of au-senegal.com, on mosques, puts the mausoleum in Cambérène, but gives its address as Yoff beach; the one in Cambérène is that of his son Seydina Issa Rohou Laye.

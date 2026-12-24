@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: village-des-tortues
+ids: {wikidata: Q2945389}
+statements:
+  name: Village des Tortues
+  alias: [Village des tortues de Noflaye, Centre de protection des tortues du Sénégal, Turtle Village]
+  shape: area
+  location: {lat: 14.78686, lon: -17.21045}
+  placed_in: {value: Senegal > Dakar Region > Sangalkam, source: "https://www.au-senegal.com/le-village-des-tortues-de-sangalkam,016.html"}
+  stood: {from: "1996-10", source: "https://fr.wikipedia.org/wiki/Centre_de_protection_des_tortues_du_Sénégal"}
+  founded: {from: "1996-10", source: "https://fr.wikipedia.org/wiki/Centre_de_protection_des_tortues_du_Sénégal", note: "when it opened"}
+  access: {value: open, source: "https://www.au-senegal.com/le-village-des-tortues-de-sangalkam,016.html", note: "guided visits daily 9:00-18:00; adults 3,500 CFA francs, children 2,000; residents 2,500, their children 1,500 (page of May 2023). It was receiving visitors in June 2025 (https://afrique.le360.ma/societe/senegal-visite-guidee-a-noflaye-le-village-des-tortues-qui-fait-leloge-de-la-lenteur_BL4NOZAF7VD55IBJCALIGR522Q/); no page of 2026 that was read says whether it still is"}
+  visible: something
+  address: "km 11, route de Rufisque à Bambilor, Noflaye"
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Centre_de_protection_des_tortues_du_Sénégal"
+  picture: "Tortue sénégalaise (1).jpg"
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2945389"
+  - "https://fr.wikipedia.org/wiki/Centre_de_protection_des_tortues_du_Sénégal"
+  - "https://www.au-senegal.com/le-village-des-tortues-de-sangalkam,016.html"
+  - "https://afrique.le360.ma/societe/senegal-visite-guidee-a-noflaye-le-village-des-tortues-qui-fait-leloge-de-la-lenteur_BL4NOZAF7VD55IBJCALIGR522Q/"
+notes: |
+  A rescue and breeding centre for tortoises in the botanical reserve of Noflaye, on the road to Lac Rose about 35 km from Dakar. Tortoises that have been picked up are cared for and bred, and the young ones go back to the wild, in the Ferlo, when they are 15 years old. It is supported by
+  the tortoise village of Gonfaron in France.
+  A guide leads round the enclosures, the hatchery, the nursery and the pool of the water turtles. The giant is the African spurred tortoise, which can weigh 100 kg. There are more than 400 animals by the French article, and medicinal plants
+  grow between the pens.

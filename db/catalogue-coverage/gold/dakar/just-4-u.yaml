@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: just-4-u
+statements:
+  name: Just For You
+  alias: [Just 4 U]
+  shape: point
+  location: {value: {lat: 14.69191, lon: -17.46021}, source: "https://www.openstreetmap.org/node/3463516748", note: "the point of the map"}
+  placed_in: Senegal > Dakar
+  stood: {source: "https://www.au-senegal.com/daara-family-concert-live,18460.html", note: "in use in July 2026; no page read says since when"}
+  use: {value: live music venue, source: "https://www.au-senegal.com/just-chill-avec-mildah-d-a,18415.html", note: "with a bar and restaurant"}
+  access: {value: open, source: "https://www.au-senegal.com/daara-family-concert-live,18460.html", note: "on concert nights, with the bar from 18:00 and the music mostly from 21:00 or later. In 2026 a Thursday in June was free with a drink, a concert announced for 4 July cost 15,000 CFA francs"}
+  visible: something
+  address: "36 avenue Cheikh Anta Diop, Dakar"
+  picture: "Dakar-Just4U.jpg"
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://www.openstreetmap.org/node/3463516748"
+  - "https://www.au-senegal.com/daara-family-concert-live,18460.html"
+  - "https://www.au-senegal.com/just-chill-avec-mildah-d-a,18415.html"
+  - "https://www.au-senegal.com/dj-awadi-boy-g-mendes-en-live-just-for-you,17811.html"
+  - "https://www.au-senegal.com/carlou-d-en-live-show,17591.html"
+  - "https://www.au-senegal.com/reveillon-du-31-decembre-au-just-for-you,17947.html"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+notes: |
+  A concert bar and restaurant opposite the university. In 2025 and 2026 it announced jazz, mbalax, Cape Verdean songs and Senegalese rap, with Carlou D, DJ Awadi and Daara Family among the names, and the Orchestra Baobab on New Year's Eve 2025.
+  The last word read of it is of June 2026, for the concert of 4 July.

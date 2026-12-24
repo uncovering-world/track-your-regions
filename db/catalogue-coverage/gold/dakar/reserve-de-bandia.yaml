@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: reserve-de-bandia
+ids: {wikidata: Q3457122}
+statements:
+  name: Réserve de Bandia
+  alias: [Bandia Reserve]
+  shape: area
+  location: {value: {lat: 14.55915, lon: -17.00783}, source: "https://fr.wikivoyage.org/wiki/Dakar", note: "by the main road between Sindia and Nguékokh, where its address puts the entrance; Wikidata's point is some 7 km away, inland"}
+  placed_in: {value: Senegal > Thiès Region > Sindia, source: "https://de.wikipedia.org/wiki/Sindia_(Senegal)", note: "the commune lies all round the town of Nguékokh, and the reserve is between Sindia and Nguékokh, 64 km from Dakar on the road to Mbour (https://www.au-senegal.com/excursion-a-la-reserve-de-bandia,17964.html)"}
+  founded: {from: "1990", source: "https://fr.wikipedia.org/wiki/Réserve_de_Bandia", note: "the private reserve; the forest had been replanted in a project of 1981-1986"}
+  access: {value: open, source: "https://www.au-senegal.com/reserve-de-bandia,2865.html", note: "daily 8:00-19:00, only by car and with a guide. Adults 12,000 CFA francs, children of 3 to 12 7,000, the guide 6,500 a car, one's own car 10,000, a safari car from 40,000 (page changed in July 2022). A day trip from Dakar cost 30,000 in January 2026 (https://www.au-senegal.com/excursion-a-la-reserve-de-bandia,17964.html)"}
+  visible: something
+  website: "https://www.reservedebandia.com/"
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Réserve_de_Bandia"
+  picture: "BaobabElephantBandia.JPG"
+kinds:
+  national-parks-and-reserves: {}
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3457122"
+  - "https://fr.wikipedia.org/wiki/Réserve_de_Bandia"
+  - "https://fr.wikivoyage.org/wiki/Dakar"
+  - "https://www.au-senegal.com/reserve-de-bandia,2865.html"
+  - "https://www.au-senegal.com/excursion-a-la-reserve-de-bandia,17964.html"
+  - "https://www.visitezlesenegal.com/le-ranch-de-bandia/"
+  - "https://de.wikipedia.org/wiki/Sindia_(Senegal)"
+notes: |
+  A fenced private reserve of 3,500 hectares in the forest of Bandia, with giant baobabs, 65 km from Dakar on the road to Mbour, with large animals that were brought in on purpose: white rhinoceroses, giraffes, buffaloes, zebras, Derby and Cape elands, ostriches. The great
+  carnivores are missing, by au-senegal.com; the French article names hyenas. There are some 120 kinds of birds. Most animals let a car come fairly near. A restaurant looks over a water hole with crocodiles.
+  The guides also show the Serer burial mounds, one with its chamber rebuilt, and a hollow baobab in which griots were laid to rest; some of their bones are still there. The mounds were listed as historic monuments in 2003.
+  The lions one can visit are at the Ranch de Bandia, a separate place facing it.

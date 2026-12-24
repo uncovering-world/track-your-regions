@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: musee-de-la-femme-henriette-bathily
+ids: {wikidata: Q3329908}
+statements:
+  name: Musée de la Femme Henriette Bathily
+  alias: [Henriette-Bathily Women's Museum, MUFEM]
+  shape: point
+  location: {value: {lat: 14.69206, lon: -17.47519}, source: "https://fr.wikipedia.org/wiki/Musée_de_la_Femme_Henriette-Bathily", from: "2015", until: "", note: "its hall on the Place du Souvenir Africain. In June 2026 the Agence de presse sénégalaise wrote that the museum was \"now installed elsewhere\" (https://fr.allafrica.com/stories/202606240392.html); no page read gives another address"}
+  placed_in: Senegal > Dakar
+  stood: {source: "https://fr.allafrica.com/stories/202611060678.html", note: "at work in November 2026; no page read says which house it is in, so none dates it"}
+  founded: {from: "1994-06-17", source: "https://www.au-senegal.com/musee-de-la-femme-henriette-bathily,2775.html", note: "on Gorée"}
+  use:
+    - {value: museum, from: "1994-06-17", until: "2014", source: "https://fr.wikipedia.org/wiki/Musée_de_la_Femme_Henriette-Bathily", note: "in the house on Gorée; the day is au-senegal.com's. The article has it there until 2014 and also shut for two years before the move of 2015"}
+    - {value: museum, from: "2015", until: "", source: "https://fr.wikipedia.org/wiki/Musée_de_la_Femme_Henriette-Bathily", note: "in the hall on the Place du Souvenir Africain, which it had left by June 2026 (https://fr.allafrica.com/stories/202606240392.html); the English article has it move there in May 2015"}
+  access: {value: open, source: "https://fr.allafrica.com/stories/202611060678.html", note: "an exhibition on Africa's women Olympians was opened in the museum on 6 November 2026. Tuesday to Sunday 10:00-18:30, 1,000 CFA francs, 500 under the age of 18, by a page changed in November 2025 (https://www.au-senegal.com/musee-de-la-femme-henriette-bathily,2775.html)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Henriette-Bathily_Women's_Museum"
+  picture: "Musée de la femme Henriette Bathily (Dakar-Place du souvenir Ouest Africain).jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3329908"
+  - "https://fr.wikipedia.org/wiki/Musée_de_la_Femme_Henriette-Bathily"
+  - "https://en.wikipedia.org/wiki/Henriette-Bathily_Women's_Museum"
+  - "https://www.au-senegal.com/musee-de-la-femme-henriette-bathily,2775.html"
+  - "https://www.au-senegal.com/le-musee-de-la-femme-amenage-a-la-place-du-souvenir,11349.html"
+  - "https://www.au-senegal.com/place-du-souvenir-africain,2813.html"
+  - "https://fr.allafrica.com/stories/202606240392.html"
+  - "https://fr.allafrica.com/stories/202611060678.html"
+  - "https://beninwebtv.bj/senegal-annette-mbaye-derneville-centenaire-musee-femme/"
+notes: |
+  A museum of the lives of Senegalese women in the country and in town: dress and jewellery, amulets, calabashes and other household things, photographs, and a section on women of today who made a name.
+  The journalist and writer Annette Mbaye d'Erneville led its founding; the film maker Ousmane William Mbaye conceived it in 1987. It bears the name of Henriette Bathily,
+  who worked in dance, radio and the French cultural centre, and died in 1984.
+  It opened on Gorée, in a house of 1777 opposite the slave house, and was the first women's museum in Africa by the French article. It moved to the mainland in 2015, after two years of closure.
+  Where it is at the end of 2026 no page read says, and a visitor should ask first. The state's press agency wrote in June 2026 that it had left the square, and the head of the square said she had not been told; the
+  exhibition of November was "at the museum, in Dakar", with no address; an article of 15 December 2026 tells of its move to the square in 2015 and of none since.
