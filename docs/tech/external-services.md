@@ -228,7 +228,12 @@ and is switched off in June 2027, and its hostname does not move over.
   `ai-input=no` signal would stop it, and enwiki states none; the robots check is asked of each
   edition's host it reads. Up to 1,500 characters of a house's opening, or 4,000 of its whole article,
   in the edition it is read in, are sent to Jev by a run of Famous people's houses (ADR-0293), read
-  from the search indexes on dumps.wikimedia.org and not from an edition's host (ADR-0300).
+  from the search indexes on dumps.wikimedia.org and not from an edition's host (ADR-0300). The
+  measurement of when the parts of extended World Heritage sites joined reads up to five articles of a
+  site, whatever their editions, and one of each part of a short list, whole as wikitext
+  (`fetchWholeArticles`, 20 pages an ask, kept in `workbench.article_texts` and renewed as the leads
+  are), where it is told to ask, and sends the passages that tell when a part joined to Jev, at most
+  45,000 bytes a call (ADR-0322): about 45 requests the first time. An edition's `ai-input=no` keeps its articles out.
 
 **Commons thumbnails** (`commons.wikimedia.org/wiki/Special:FilePath/…?width=N`, drawn by the
 reader's browser, `frontend/src/utils/imageUrl.ts` `toThumbnailUrl`).
@@ -459,7 +464,9 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
   register's planned place kinds and their definitions. For Famous people's markers, a person's name
   and up to 900 characters of a marker's inscription as OpenStreetMap holds it; for Famous people's
   houses, a person's name, Wikidata's English description of them and up to 4,000 characters of the
-  house's Wikipedia article. No user's data.
+  house's Wikipedia article. For a World
+  Heritage site that was extended, its name, its parts' numbers and names, the years of UNESCO's
+  decisions and up to 45,000 bytes of passages of its Wikipedia articles. No user's data.
 - *Rules:* the [Master Customer Agreement](https://typesafe.ai/legal/mca) and the acceptable use
   policy, updated 2026-09-23:
   - the customer holds the rights to what it sends;
@@ -484,7 +491,9 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
   calls of some 950 tokens (2026-12-23, scaled from 162 places), and one more call for each person admitted; the
   first preview made 17,682 calls in all, for 0.98 US dollars at the full price (2026-12-24). A
   later run asks only of a text that changed. The second call asks too whether the article means that person or a
-  namesake (ADR-0317), and a run stops asking at 0.50 US dollars (`RUN_LIMIT_USD`). A
+  namesake (ADR-0317), and a run stops asking at 0.50 US dollars (`RUN_LIMIT_USD`). The
+  measurement of when the parts of extended World Heritage sites joined asks of the parts (ADR-0322), some
+  770,000 tokens in 74 calls the first time, and writes no answer to the catalogue. A
   curator decides on every other reading (ADR-0087) but three kinds: the *Find component items* pass, and the same search after a World Heritage run
   and after each new Wikidata copy unless AI Settings turns those off (#3138), records a component
   candidate read as the same place at 0.9 or more (ADR-0264). Its output was evaluated independently

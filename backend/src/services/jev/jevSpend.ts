@@ -57,6 +57,7 @@ export const JEV_ASKED_TABLES = [
   'life_home_act_readings',
   'life_home_readings',
   'life_marker_readings',
+  'part_year_readings',
 ] as const;
 
 /** What Jev's calls asked today and this month have cost, in US dollars. */

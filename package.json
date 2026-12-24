@@ -46,6 +46,7 @@
     "lint:links": "docker run --rm -v \"${PWD}:/w:z,ro\" -w /w lycheeverse/lychee:0.24.2@sha256:eaff3e0a13603c9a701accfcc84f44158bb77bf36ecfa4622b626056c3463892 --offline --include-fragments --no-progress $(git ls-files '*.md')",
     "review:surface": "node scripts/review-surface.mjs",
     "adr:issues": "./scripts/adr-issues.sh check",
+    "part-years:measure": "npm --prefix backend run -s part-years:measure --",
     "gates": "node scripts/gates.mjs",
     "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck && npm --prefix packages/shared run typecheck",
     "setup:py:dev": "./scripts/require-python-312.sh && cd cv-python && python3.12 -m venv .venv && .venv/bin/pip install --require-hashes --only-binary :all: -r requirements.txt -r requirements-dev.txt",

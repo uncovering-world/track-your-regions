@@ -491,9 +491,17 @@ export class LeadsRead extends Map<string, Lead> {
 /** How many articles' leads one ask reads: what the API answers with their text for a caller that is not signed in. */
 export const LEADS_PER_ASK = 50;
 
-/** The leads of one ask, as a message names them. */
-const leadsNamed = (titles: readonly string[]) => (titles.length === 1
-  ? `the lead of ${titles[0]}` : `the leads of ${titles.length} articles, ${titles[0]} first,`);
+/** How many whole articles one ask reads: twenty long ones stay under what one answer may hold. */
+const ARTICLES_PER_ASK = 20;
+
+/** What of an article is read: its lead (section 0) or all of it. */
+interface Extent { section: Record<string, string>; perAsk: number; one: string; many: string }
+const LEAD: Extent = { section: { rvsection: '0' }, perAsk: LEADS_PER_ASK, one: 'the lead of', many: 'the leads of' };
+const WHOLE: Extent = { section: {}, perAsk: ARTICLES_PER_ASK, one: 'the article', many: 'the whole text of' };
+
+/** What one ask reads, as a message names it. */
+const readNamed = ({ one, many }: Extent, titles: readonly string[]) => (titles.length === 1
+  ? `${one} ${titles[0]}` : `${many} ${titles.length} articles, ${titles[0]} first,`);
 
 /**
  * One page's lead, or null where the edition has no such article; undefined
@@ -508,11 +516,11 @@ function leadOf(page: PageOf<z.output<typeof leadAnswerSchema>>): Lead | null | 
 }
 
 /** One ask's leads put under the titles asked for; a title the answer says nothing of is unread, not absent. */
-async function readBatch(titles: string[], options: CategoryOptions, budget: WaitBudget, out: LeadsRead): Promise<void> {
+async function readBatch(titles: string[], extent: Extent, options: CategoryOptions, budget: WaitBudget, out: LeadsRead): Promise<void> {
   const answer = await askWikipediaOnce({
-    action: 'query', prop: 'revisions', rvprop: 'content|ids', rvslots: 'main', rvsection: '0',
+    action: 'query', prop: 'revisions', rvprop: 'content|ids', rvslots: 'main', ...extent.section,
     redirects: '1', format: 'json', formatversion: '2', titles: titles.join('|'),
-  }, options, budget, leadsNamed(titles), leadAnswerSchema);
+  }, options, budget, readNamed(extent, titles), leadAnswerSchema);
   const asked = askedTitles(titles, answer);
   for (const page of pagesOf(answer)) {
     const lead = leadOf(page);
@@ -525,9 +533,9 @@ async function readBatch(titles: string[], options: CategoryOptions, budget: Wai
 }
 
 /** Leads that could not be read, logged, and named among the failed unless a host refused them. */
-function unread(out: LeadsRead, titles: readonly string[], error: unknown): void {
+function unread(out: LeadsRead, extent: Extent, titles: readonly string[], error: unknown): void {
   if (!(error instanceof RobotsRefusal)) titles.forEach((title) => out.failed.add(title));
-  console.warn(`${LOG_PREFIX} ${leadsNamed(titles)} not read, so their places keep their lines: ${error instanceof Error ? error.message : String(error)}`);
+  console.warn(`${LOG_PREFIX} ${readNamed(extent, titles)} not read, so their places keep what they hold: ${error instanceof Error ? error.message : String(error)}`);
 }
 
 /**
@@ -539,21 +547,25 @@ function unread(out: LeadsRead, titles: readonly string[], error: unknown): void
  * here, and so does one that has spent its share of requests
  * (`liveRequests.ts`): every title it did not reach is among the failed.
  */
-export async function fetchLeads(titles: readonly string[], options: CategoryOptions): Promise<LeadsRead> {
+export const fetchLeads = (titles: readonly string[], options: CategoryOptions): Promise<LeadsRead> => fetchWikitext(titles, LEAD, options);
+
+/** The whole wikitext of each article, by the rules `fetchLeads` reads its leads by. */
+export const fetchWholeArticles = (titles: readonly string[], options: CategoryOptions): Promise<LeadsRead> => fetchWikitext(titles, WHOLE, options);
+
+async function fetchWikitext(titles: readonly string[], extent: Extent, options: CategoryOptions): Promise<LeadsRead> {
   const out = new LeadsRead();
   const budget = options.budget ?? new WaitBudget(0);
-  for (let at = 0; at < titles.length; at += LEADS_PER_ASK) {
-    if (options.isCancelled?.()) break;
-    if (!mayAskLive()) {
+  for (let at = 0; at < titles.length; at += extent.perAsk) {
+    if (options.isCancelled?.() || !mayAskLive()) {
       titles.slice(at).forEach((left) => out.failed.add(left));
       break;
     }
-    const batch = titles.slice(at, at + LEADS_PER_ASK);
+    const batch = titles.slice(at, at + extent.perAsk);
     try {
-      await readBatch(batch, options, budget, out);
+      await readBatch(batch, extent, options, budget, out);
     } catch (error) {
       if (options.isCancelled?.()) throw error;
-      unread(out, batch, error);
+      unread(out, extent, batch, error);
     }
     await options.pause?.();
   }

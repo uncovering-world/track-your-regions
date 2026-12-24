@@ -7,7 +7,8 @@
  * a place's name, its country and kinds, each source's value, a picture's file
  * name and credit, a coordinate, a component and the item found beside it, a
  * marker's inscription and the famous person it names (ADR-0277), a house's
- * Wikipedia article and a person it names (ADR-0293) — and never
+ * Wikipedia article and a person it names (ADR-0293), a World Heritage site's
+ * parts and passages of its Wikipedia articles (ADR-0322) — and never
  * anything about a user. Jev answers a `choice` with the option it picks, a
  * probability per option and a confidence; a curator decides, and the answer
  * is applied on its own only where ADR-0264 says: a component candidate read
