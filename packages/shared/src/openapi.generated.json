@@ -32442,7 +32442,75 @@
           "commemorates": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/CommemoratedSubject"
+              "type": "object",
+              "properties": {
+                "qid": {
+                  "type": "string",
+                  "description": "The subject's Wikidata item."
+                },
+                "label": {
+                  "type": "string"
+                },
+                "article_url": {
+                  "description": "Its Wikipedia article: the English one, or on a famous person's place one in another language where there is no English one. Null where it has none.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "description": {
+                  "description": "Who they were, as Wikidata's short English description says it (#3363): `Austrian dramatist and poet (1791-1872)` of Franz Grillparzer. Absent where none is known, which is so of most subjects of a monument: only the famous people's run and a curator's search read it.",
+                  "type": "string"
+                },
+                "role": {
+                  "description": "The form the work shows it in, without \"as\" (#2485): the Neptune Fountain shows the Rhine as `women`. Null where none is said.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "acts": {
+                  "description": "Only on a marker of a famous person's life (ADR-0277): what its inscription, or a curator, says they did there, in the order of a life. Elin Pelin `lived`, `worked` and `died` at his house in Sofia. Empty where it says none of these, or where that is not read yet. Absent on every other place.",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "born",
+                      "lived",
+                      "studied",
+                      "worked",
+                      "died"
+                    ]
+                  }
+                },
+                "near": {
+                  "description": "Beside `acts`: whether they did it near the marker rather than at it. Charles Dickens lived near his plaque in Portsmouth.",
+                  "type": "boolean"
+                },
+                "from_year": {
+                  "description": "Beside `acts`: the year they were first there, where the inscription, or a curator, says it. George Frideric Handel: 1723. The same as `until_year` where one year is named.",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "until_year": {
+                  "description": "Beside `acts`: the year they were last there. George Frideric Handel: 1759.",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "portrait": {
+                  "description": "Beside `acts`: the person's portrait. Absent where they have none.",
+                  "$ref": "#/components/schemas/PersonPortrait"
+                }
+              },
+              "required": [
+                "qid",
+                "label",
+                "article_url",
+                "role"
+              ],
+              "additionalProperties": false
             },
             "description": "Whom or what the place commemorates, off its subject line (#2144, #2650): the Lincoln Memorial names Abraham Lincoln. Empty where the runs of Public art and Monuments & memorials name nobody."
           },
@@ -34241,6 +34309,16 @@
               "additionalProperties": false
             },
             "description": "How many places each kind and type crowds out of this list (ADR-0172): ten places of the type that count above each lie within 10 km of it (the better known, and any a curator keeps in the list), or a curator keeps it in the shadow (ADR-0180). They are read on their own, ranked, from the region's tail; empty where none is."
+          },
+          "portraits": {
+            "description": "The portraits of the people the rows name in `marked_lives`, by the person's Wikidata item (ADR-0313): each once, whatever the number of their places in the list. A person without one has no key, and where nobody has one the field is absent.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ListedPersonPortrait"
+            }
           },
           "limit": {
             "type": "integer",
@@ -39284,6 +39362,24 @@
         ],
         "additionalProperties": false,
         "description": "One kind a place is offered in, as a region's list carries it. None of its kinds is the primary one (ADR-0084)."
+      },
+      "ListedPersonPortrait": {
+        "type": "object",
+        "properties": {
+          "image_url": {
+            "type": "string",
+            "description": "A file on Wikimedia Commons, which the person's Wikidata item states as their image."
+          },
+          "image_credit": {
+            "$ref": "#/components/schemas/ListedImageCredit"
+          }
+        },
+        "required": [
+          "image_url",
+          "image_credit"
+        ],
+        "additionalProperties": false,
+        "description": "A famous person's portrait as a region's list sends it: its credit without the file page a reader derives (#657)."
       },
       "LoggedOut": {
         "type": "object",
@@ -44399,6 +44495,16 @@
             },
             "description": "How many places each kind and type crowds out of this list today (ADR-0172): the tail is read as of today."
           },
+          "portraits": {
+            "description": "The portraits of the people the rows name in `marked_lives`, by the person's Wikidata item (ADR-0313): each once, whatever the number of their places in the list. A person without one has no key, and where nobody has one the field is absent.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ListedPersonPortrait"
+            }
+          },
           "limit": {
             "type": "integer",
             "minimum": -9007199254740991,
@@ -44877,6 +44983,24 @@
         "type": "boolean",
         "const": true,
         "description": "Only on a place of a famous person's life, whichever of its kinds the row is under, that names one of the world list's people (ADR-0277 decision 2): Ada Lovelace's plaque in London. It says how widely the person is known, not the plaque."
+      },
+      "PersonPortrait": {
+        "type": "object",
+        "properties": {
+          "image_url": {
+            "type": "string",
+            "description": "A file on Wikimedia Commons, which the person's Wikidata item states as their image."
+          },
+          "image_credit": {
+            "$ref": "#/components/schemas/ImageCredit"
+          }
+        },
+        "required": [
+          "image_url",
+          "image_credit"
+        ],
+        "additionalProperties": false,
+        "description": "A famous person's portrait (ADR-0313): the person's own picture and not a place's, so the same one at each of their places."
       },
       "PictureClassResult": {
         "type": "object",

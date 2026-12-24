@@ -1,12 +1,13 @@
 /**
  * The people a place's card names (#2144, #2651): whom or what it
  * commemorates or depicts, and who made it, each with the item and the
- * article the card links the name to.
+ * article the card links the name to, and a famous person's portrait.
  */
 
 import { z } from 'zod/v4';
 import { LIFE_ACTS } from '@tyr/shared/commemorates';
 import { MAKER_ROLES } from '@tyr/shared/makers';
+import { ImageCredit, ListedImageCredit } from './imageCredit.js';
 
 /** When a famous person was at the place their marker marks (ADR-0280). */
 const LIFE_YEARS = {
@@ -60,6 +61,16 @@ export const MarkedLife = z.strictObject({
   + ' and the years (ADR-0280, ADR-0281), which tell apart the homes of Kurt Gödel in Vienna.',
 );
 export type MarkedLife = z.infer<typeof MarkedLife>;
+
+export const PersonPortrait = z.strictObject({
+  image_url: z.string().describe('A file on Wikimedia Commons, which the person\'s Wikidata item states as their image.'),
+  image_credit: ImageCredit,
+}).describe('A famous person\'s portrait (ADR-0313): the person\'s own picture and not a place\'s, so the same one at each of their places.');
+export type PersonPortrait = z.infer<typeof PersonPortrait>;
+
+export const ListedPersonPortrait = PersonPortrait.extend({ image_credit: ListedImageCredit })
+  .describe('A famous person\'s portrait as a region\'s list sends it: its credit without the file page a reader derives (#657).');
+export type ListedPersonPortrait = z.infer<typeof ListedPersonPortrait>;
 
 export const PersonKnownWorldwide = z.literal(true).describe(
   'Only on a place of a famous person\'s life, whichever of its kinds the row is under, that names one of the world list\'s people (ADR-0277 decision 2): Ada'

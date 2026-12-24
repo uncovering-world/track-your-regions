@@ -2590,6 +2590,20 @@ export interface ListedImageCredit {
 }
 
 /**
+ * A famous person's portrait as a region's list sends it: its credit without the file page a reader derives (#657).
+ */
+export interface ListedPersonPortrait {
+  /** A file on Wikimedia Commons, which the person's Wikidata item states as their image. */
+  image_url: string;
+  image_credit: ListedImageCredit;
+}
+
+/**
+ * The portraits of the people the rows name in `marked_lives`, by the person's Wikidata item (ADR-0313): each once, whatever the number of their places in the list. A person without one has no key, and where nobody has one the field is absent.
+ */
+export type PastRegionListResponsePortraits = {[key: string]: ListedPersonPortrait};
+
+/**
  * Where a whole is, measured over the places of it this caller is shown, as a region's frame is (#2122): the Struve Geodetic Arc from Hammerfest to the Black Sea. A whole has no coordinate of its own.
  */
 export interface PlaceFocus {
@@ -3279,6 +3293,8 @@ export interface PastRegionListResponse {
   noLonger: NoLongerExperience[];
   /** How many places each kind and type crowds out of this list today (ADR-0172): the tail is read as of today. */
   crowdedOut: PastRegionListResponseCrowdedOutItem[];
+  /** The portraits of the people the rows name in `marked_lives`, by the person's Wikidata item (ADR-0313): each once, whatever the number of their places in the list. A person without one has no key, and where nobody has one the field is absent. */
+  portraits?: PastRegionListResponsePortraits;
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -4024,6 +4040,11 @@ export type ExperiencesByRegionResponseCrowdedOutItem = {
 };
 
 /**
+ * The portraits of the people the rows name in `marked_lives`, by the person's Wikidata item (ADR-0313): each once, whatever the number of their places in the list. A person without one has no key, and where nobody has one the field is absent.
+ */
+export type ExperiencesByRegionResponsePortraits = {[key: string]: ListedPersonPortrait};
+
+/**
  * A page of a region's objects.
  */
 export interface ExperiencesByRegionResponse {
@@ -4039,6 +4060,8 @@ export interface ExperiencesByRegionResponse {
   noLonger: NoLongerExperience[];
   /** How many places each kind and type crowds out of this list (ADR-0172): ten places of the type that count above each lie within 10 km of it (the better known, and any a curator keeps in the list), or a curator keeps it in the shadow (ADR-0180). They are read on their own, ranked, from the region's tail; empty where none is. */
   crowdedOut: ExperiencesByRegionResponseCrowdedOutItem[];
+  /** The portraits of the people the rows name in `marked_lives`, by the person's Wikidata item (ADR-0313): each once, whatever the number of their places in the list. A person without one has no key, and where nobody has one the field is absent. */
+  portraits?: ExperiencesByRegionResponsePortraits;
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -4241,6 +4264,62 @@ export type ExperienceDetailNameLocal = {[key: string]: string} | null;
  * The source's metadata, as an open record until #574 settles its model.
  */
 export type ExperienceDetailMetadata = {[key: string]: unknown} | null;
+
+export type ExperienceDetailCommemoratesItemActsItem = typeof ExperienceDetailCommemoratesItemActsItem[keyof typeof ExperienceDetailCommemoratesItemActsItem];
+
+
+export const ExperienceDetailCommemoratesItemActsItem = {
+  born: 'born',
+  lived: 'lived',
+  studied: 'studied',
+  worked: 'worked',
+  died: 'died',
+} as const;
+
+/**
+ * A famous person's portrait (ADR-0313): the person's own picture and not a place's, so the same one at each of their places.
+ */
+export interface PersonPortrait {
+  /** A file on Wikimedia Commons, which the person's Wikidata item states as their image. */
+  image_url: string;
+  image_credit: ImageCredit;
+}
+
+export type ExperienceDetailCommemoratesItem = {
+  /** The subject's Wikidata item. */
+  qid: string;
+  label: string;
+  /**
+     * Its Wikipedia article: the English one, or on a famous person's place one in another language where there is no English one. Null where it has none.
+     * @nullable
+     */
+  article_url: string | null;
+  /** Who they were, as Wikidata's short English description says it (#3363): `Austrian dramatist and poet (1791-1872)` of Franz Grillparzer. Absent where none is known, which is so of most subjects of a monument: only the famous people's run and a curator's search read it. */
+  description?: string;
+  /**
+     * The form the work shows it in, without "as" (#2485): the Neptune Fountain shows the Rhine as `women`. Null where none is said.
+     * @nullable
+     */
+  role: string | null;
+  /** Only on a marker of a famous person's life (ADR-0277): what its inscription, or a curator, says they did there, in the order of a life. Elin Pelin `lived`, `worked` and `died` at his house in Sofia. Empty where it says none of these, or where that is not read yet. Absent on every other place. */
+  acts?: ExperienceDetailCommemoratesItemActsItem[];
+  /** Beside `acts`: whether they did it near the marker rather than at it. Charles Dickens lived near his plaque in Portsmouth. */
+  near?: boolean;
+  /**
+     * Beside `acts`: the year they were first there, where the inscription, or a curator, says it. George Frideric Handel: 1723. The same as `until_year` where one year is named.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  from_year?: number;
+  /**
+     * Beside `acts`: the year they were last there. George Frideric Handel: 1759.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  until_year?: number;
+  /** Beside `acts`: the person's portrait. Absent where they have none. */
+  portrait?: PersonPortrait;
+};
 
 export type ExperienceDetailSourceMembership = typeof ExperienceDetailSourceMembership[keyof typeof ExperienceDetailSourceMembership];
 
@@ -5056,7 +5135,7 @@ export interface ExperienceDetail {
      */
   date_inscribed: string | null;
   /** Whom or what the place commemorates, off its subject line (#2144, #2650): the Lincoln Memorial names Abraham Lincoln. Empty where the runs of Public art and Monuments & memorials name nobody. */
-  commemorates: CommemoratedSubject[];
+  commemorates: ExperienceDetailCommemoratesItem[];
   /** The people and figures a work depicts, off its subject line (#2404, #2436, #2650): Christ the Redeemer names Jesus Christ, the Republic Monument its five founders. Nobody the place commemorates is named again. A curator's list where they corrected it (#2421). Empty where the reading names none, and where the curator said it shows no named figure. */
   depicts: CommemoratedSubject[];
   /** Who made the place and in what role, in the list's order (#2651): the Arc de Triomphe names four architects, the Lincoln Memorial Daniel Chester French as its maker and Henry Bacon as its architect. Empty where none is named. */
