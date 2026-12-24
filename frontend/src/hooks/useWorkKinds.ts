@@ -38,7 +38,7 @@ export function useWorkKinds<T extends { kind_ids: number[] }, L extends { kind_
   placeKinds: WorkKind[] | undefined,
   /** The kind of the list the card was opened from; null for the pin, which chooses every kind. */
   arrivalKindId: number | null,
-  /** The works that left it (#2622): chosen by the same kinds, and counted on the chips, so a kind only they hold can be chosen. */
+  /** The works that left it (#2622): chosen by the same kinds, and counted on the chip of a kind only they hold. */
   left: L[] = NONE_LEFT as L[],
 ): WorkKindsChoice<T, L> {
   const kinds = useMemo(() => placeKinds ?? [], [placeKinds]);
@@ -62,7 +62,7 @@ export function useWorkKinds<T extends { kind_ids: number[] }, L extends { kind_
   }, []);
 
   const chips = useMemo(
-    () => (severalKinds ? kindChips([...works, ...left], kinds, selected) : []),
+    () => (severalKinds ? kindChips(works, kinds, selected, left) : []),
     [severalKinds, works, left, kinds, selected],
   );
   const shown = useMemo(() => (severalKinds ? worksShown(works, selected) : works), [severalKinds, works, selected]);

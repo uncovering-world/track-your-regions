@@ -34,6 +34,11 @@ describe('a place\'s works as one list (#1263)', () => {
       { kind: ART, count: 3, adds: 1, selected: false },
       { kind: ARCHAEOLOGY, count: 2, adds: 0, selected: true },
     ]);
+    // A work that left is not counted beside those here, and is where the kind has no other.
+    const LEFT = [{ kind_ids: [2] }];
+    expect(kindChips(WORKS, [ART], new Set([2]), LEFT)[0].count).toBe(3);
+    expect(kindChips([WOLF], [ART, ARCHAEOLOGY], new Set([2]), [{ kind_ids: [5] }])[1].count).toBe(1);
+    expect(kindChips([], [ART], new Set([2]), LEFT)[0].count).toBe(1);
     // From Art Museums, Archaeology adds nothing: every find is a work of art too.
     expect(kindChips(WORKS, [ART, ARCHAEOLOGY], new Set([2]))[1]).toMatchObject({ count: 2, adds: 0 });
   });
