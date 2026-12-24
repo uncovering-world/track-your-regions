@@ -43,6 +43,10 @@ export const CommemoratedSubject = z.strictObject({
 export type CommemoratedSubject = z.infer<typeof CommemoratedSubject>;
 
 export const MarkedLife = z.strictObject({
+  qid: z.string().describe(
+    'The person\'s Wikidata item, as `CommemoratedSubject` names it: what a list puts one person\'s places together by,'
+    + ' since two people may share a name. Franz Schubert: Q7312.',
+  ),
   label: z.string().describe('The person.'),
   who: z.string().optional().describe(
     'Who they were (#3363), the `description` of the place\'s own read without the years of their life in brackets, which would'

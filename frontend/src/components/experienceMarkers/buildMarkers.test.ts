@@ -305,7 +305,7 @@ describe('a kind narrowed to one type in the list (#589)', () => {
   it("draws a famous person's place under each thing that happened there (ADR-0281)", () => {
     const name = "Famous people's places";
     const pelin = makeExperience(1, {
-      kind_id: 11, kind_name: name, type: 'residence', marked_lives: [{ label: 'Elin Pelin', acts: ['lived', 'died'], near: false }],
+      kind_id: 11, kind_name: name, type: 'residence', marked_lives: [{ qid: 'Q357980', label: 'Elin Pelin', acts: ['lived', 'died'], near: false }],
       kinds: [{ kind_id: 11, kind_name: name, kind_priority: 11, type: 'residence', source_id: 14, source_membership: 'present' }],
     });
     const drawn = (type: string) => buildExperienceMarkers([pelin], {}, new Set(), null, new Map([[name, { type, worldwide: false }]])).length;

@@ -274,7 +274,7 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
         params: { regionId: region.id }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
       });
       expect(experiences).toMatchObject([
-        { subtitle: null, marked_lives: [{ label: 'Franz Kafka', acts: ['lived'], near: false, from_year: 1916, until_year: 1917 }] },
+        { subtitle: null, marked_lives: [{ qid: 'Q905', label: 'Franz Kafka', acts: ['lived'], near: false, from_year: 1916, until_year: 1917 }] },
       ]);
     } finally {
       await pool.query('DELETE FROM regions WHERE id = $1', [region.id]);

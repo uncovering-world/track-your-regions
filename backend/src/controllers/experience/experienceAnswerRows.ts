@@ -76,7 +76,7 @@ function servedYears(from: number | null | undefined, until: number | null | und
 }
 
 /** One life of a marker as `markedLivesSql` builds it. */
-interface MarkedLifeRow extends Pick<MarkedLife, 'label' | 'acts' | 'near'> {
+interface MarkedLifeRow extends Pick<MarkedLife, 'qid' | 'label' | 'acts' | 'near'> {
   description: string | null;
   from_year: number | null;
   until_year: number | null;
@@ -101,9 +101,9 @@ export function withoutLastYears(description: string): string {
 }
 
 /** A marker's life, key by key. */
-function markedLifeOf({ label, description, acts, near, from_year, until_year }: MarkedLifeRow): MarkedLife {
+function markedLifeOf({ qid, label, description, acts, near, from_year, until_year }: MarkedLifeRow): MarkedLife {
   const who = withoutLastYears(description ?? '');
-  return { label, ...(who ? { who } : {}), acts, near, ...servedYears(from_year, until_year) };
+  return { qid, label, ...(who ? { who } : {}), acts, near, ...servedYears(from_year, until_year) };
 }
 
 /**

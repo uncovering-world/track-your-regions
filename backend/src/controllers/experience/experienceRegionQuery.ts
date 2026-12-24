@@ -64,7 +64,7 @@ const knownWorldwideSql = (m: string): string =>
  */
 const markedLivesSql = (experience: string, m: string): string =>
   `CASE WHEN ${m}.source_id IN (${LIFE_SOURCE_IDS.join(', ')}) THEN (
-          SELECT jsonb_agg(jsonb_build_object('label', s.label, 'description', s.description, 'acts', s.acts, 'near', s.near,
+          SELECT jsonb_agg(jsonb_build_object('qid', s.item, 'label', s.label, 'description', s.description, 'acts', s.acts, 'near', s.near,
                                               'from_year', s.from_year, 'until_year', s.until_year) ORDER BY s.ordinal)
             FROM experience_subjects s
            WHERE s.experience_id = ${experience}.id AND s.line = 'commemorates' AND s.acts IS NOT NULL) END`;

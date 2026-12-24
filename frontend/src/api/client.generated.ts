@@ -2621,6 +2621,8 @@ export const MarkedLifeActsItem = {
  * One person whose life a place was part of: a row's type filters read the acts, and the line under its name who they were and the years (ADR-0280, ADR-0281), which tell apart the homes of Kurt Gödel in Vienna.
  */
 export interface MarkedLife {
+  /** The person's Wikidata item, as `CommemoratedSubject` names it: what a list puts one person's places together by, since two people may share a name. Franz Schubert: Q7312. */
+  qid: string;
   /** The person. */
   label: string;
   /** Who they were (#3363), the `description` of the place's own read without the years of their life in brackets, which would stand beside the years they were there: `Austrian dramatist and poet`. Absent where none is known. */
