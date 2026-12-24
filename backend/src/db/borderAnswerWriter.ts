@@ -28,17 +28,6 @@ export function borderLeavesNowSql(place: string): string {
 export type BorderAnswer = CheckValue<'experience_border_answers', 'answer'>;
 
 /**
- * Write the leaves near the locked place's point again, in the world view the
- * border ask reads (`border_ask_world_view()`), as placement would
- * (`refresh_place_border_leaves()`): a point a curator has just moved, before
- * its answer is recorded, so the answer holds the leaves placement will find
- * at the commit.
- */
-export async function refreshBorderLeaves(client: PoolClient, lock: LockedExperience): Promise<void> {
-  await client.query('SELECT refresh_place_border_leaves(ARRAY[$1::int], border_ask_world_view())', [lock.id]);
-}
-
-/**
  * Record the answer on the locked place, in place of any earlier one: the
  * point it stands on now and the leaves near it now. Answers false where the
  * place stands on no point to answer on.

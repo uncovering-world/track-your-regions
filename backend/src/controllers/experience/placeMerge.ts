@@ -187,10 +187,8 @@ export async function mergePlaces(
     if ([...pastLimitAfter].some(relation => !pastLimitBefore.has(relation))) {
       return await refuse({ status: 409, error: TOO_DEEP_REFUSAL });
     }
+    // A folded place is placed nowhere (ADR-0232 decision 5): the commit takes its rows out (`settle_place_ground()`).
     await markFolded(client, folded.lock, survivorId);
-    // A folded place is placed nowhere (ADR-0232 decision 5): its rows go in
-    // this transaction, under the region keys `moveEverything` took.
-    await client.query('SELECT refresh_place_regions(ARRAY[$1::int])', [foldedId]);
     const inserted = await client.query<{ id: number }>(
       `INSERT INTO experience_merges (survivor_id, folded_id, merged_by, reason, moved)
        VALUES ($1, $2, $3, $4, $5) RETURNING id`,

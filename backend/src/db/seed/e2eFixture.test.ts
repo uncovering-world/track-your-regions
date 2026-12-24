@@ -127,18 +127,6 @@ describe('seedE2eFixture', () => {
       [9004, 'Q9004001', 'pending', false],
       [9005, 'Q9005001', 'pending', false],
     ]);
-
-    // Every place is placed in the fixture's world view by its coordinate, as
-    // placement places it (ADR-0232 decision 5).
-    const grounds = calls(client).filter(([sql]) => /refresh_place_shape_regions/.test(sql));
-    // The last call places the serial sites again with the parts the run made
-    // of them (none here, where the client answers no part).
-    const SITES = [9001, 9002, 9003, 9006];
-    expect(grounds.map(([, params]) => params?.[0])).toEqual([9001, 9002, 9003, 9006, 9004, 9005, SITES]);
-    expect(grounds.map(([, params]) => params?.[1])).toEqual(Array(7).fill(E2E_WORLD_VIEW_ID));
-    // The place's rows are written from there (ADR-0197).
-    const placements = calls(client).filter(([sql]) => /refresh_place_regions/.test(sql));
-    expect(placements.map(([, params]) => params?.[0])).toEqual([9001, 9002, 9003, 9006, 9004, 9005, SITES]);
   });
 
   it("seeds the Walls' gates and the Aqueduct's lines as records in their sites, the north arch turned down", async () => {

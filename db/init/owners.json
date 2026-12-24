@@ -848,7 +848,7 @@
    "function": "refresh_place_border_leaves",
    "does": "writes the leaves of a base-layer world view near each point place, which the border ask reads (#2999)",
    "called_by": [
-    "backend/src/db/borderAnswerWriter.ts (a curator's corrected point, before its answer is recorded)"
+    "db/init/09-placement.sql (refresh_place_shape_regions, for the places it placed in the world view asked)"
    ]
   },
   {
@@ -856,9 +856,7 @@
    "does": "rewrites the automatic experience_regions rows of the places given and every whole above them from where their ground lies, reading no geometry",
    "called_by": [
     "db/init/19-derived-at-commit.sql (settle_place_ground, after refresh_place_shape_regions)",
-    "backend/src/services/sync/regionAssignmentService.ts (the admin panel's Region Assignment, after refresh_place_shape_regions)",
-    "backend/src/controllers/experience/curationRegionController.ts (a curator withdrawing a manual row)",
-    "backend/src/controllers/experience/placeMerge.ts (a merge moving a manual row)"
+    "backend/src/services/sync/regionAssignmentService.ts (the admin panel's Region Assignment, after refresh_place_shape_regions)"
    ]
   },
   {
@@ -1199,7 +1197,7 @@
    "table": "experience_border_leaves",
    "writer": "refresh_place_border_leaves",
    "reader": "backend/src/controllers/experience/borderAsks.ts",
-   "when": "placement of a base-layer world view, for the places whose ground moved or for every place (refresh_place_shape_regions); a curator's corrected point from the border ask, before its answer is recorded"
+   "when": "placement of a base-layer world view, for the places whose ground moved or for every place (refresh_place_shape_regions)"
   },
   {
    "table": "experience_border_answers",
