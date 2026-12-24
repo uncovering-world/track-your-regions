@@ -169,6 +169,18 @@ function borderOutOfStep(row: AssertionRow): string {
   return `is kept as ${held} m from the region, but is ${expected} m from it`;
 }
 
+/** What the row says of the place and the region: what is kept, and what where it lies says. */
+function whatIsOutOfStep(row: AssertionRow): string {
+  const place = `${text(row, 'experience_name')} in ${text(row, 'region_name')}`;
+  if (row.about === 'ground') return `${place} ${groundOutOfStep(row)}`;
+  if (row.about === 'border') return `${text(row, 'experience_name')} and ${text(row, 'region_name')}: ${borderOutOfStep(row)}`;
+  const held = { '': 'is not listed', offered: 'is listed for readers' }[text(row, 'held_listing')]
+    ?? 'is listed for curators only';
+  const expected = { '': 'where it lies does not put it there', offered: 'where it lies lists it for readers' }[
+    text(row, 'expected_listing')] ?? 'where it lies lists it for curators only';
+  return `${place} ${held}, but ${expected}`;
+}
+
 /**
  * A place's automatic region row its ground no longer gives, a row it gives
  * that the place lacks, or a row whose listing says otherwise.
@@ -192,6 +204,10 @@ function borderOutOfStep(row: AssertionRow): string {
  * does. The expected rows are the
  * refresh's own (`place_regions_expected()`) over every place it covers
  * (`places_with_regions()`). A curator's manual row is never out of step.
+ *
+ * A place of a world view whose regions changed waits rather than is wrong
+ * (`region_change_marks`, ADR-0323): the backend places it again once the
+ * outlines stand, and the row says so.
  */
 const placeRegionsOutOfStep: CatalogueAssertion = {
   id: 'place-regions-out-of-step',
@@ -200,8 +216,8 @@ const placeRegionsOutOfStep: CatalogueAssertion = {
   kind: 'invariant',
   meaning:
     'The regions of this place, or the borders it is asked about, no longer match where it lies or what readers may '
-    + 'see of it. A region was redrawn or moved under another, or a change skipped the update that keeps the two '
-    + 'together. Running Region Assignment for the world view brings them back.',
+    + 'see of it. A row that says the place waits settles by itself, once its regions have outlines again. '
+    + 'Running Region Assignment for the world view settles any other.',
   sql: `WITH expected AS (
           SELECT x.experience_id, x.region_id, x.listing
             FROM place_regions_expected((SELECT places_with_regions())) x
@@ -242,22 +258,15 @@ const placeRegionsOutOfStep: CatalogueAssertion = {
             OR (er.assignment_type IS DISTINCT FROM 'manual'
                 AND (x.experience_id IS NULL OR x.listing IS DISTINCT FROM er.listing))
         )
-        SELECT o.*, e.name AS experience_name, r.name AS region_name
+        SELECT o.*, e.name AS experience_name, r.name AS region_name,
+               EXISTS (SELECT 1 FROM region_change_marks w WHERE w.world_view_id = r.world_view_id) AS waits
           FROM out_of_step o
           JOIN experiences e ON e.id = o.experience_id
           JOIN regions r ON r.id = o.region_id
          ORDER BY e.name, r.name, o.about`,
-  describe: row => {
-    const place = `${text(row, 'experience_name')} in ${text(row, 'region_name')}`;
-    const id = `(experience ${count(row, 'experience_id')})`;
-    if (row.about === 'ground') return `${place} ${groundOutOfStep(row)} ${id}`;
-    if (row.about === 'border') return `${text(row, 'experience_name')} and ${text(row, 'region_name')}: ${borderOutOfStep(row)} ${id}`;
-    const held = { '': 'is not listed', offered: 'is listed for readers' }[text(row, 'held_listing')]
-      ?? 'is listed for curators only';
-    const expected = { '': 'where it lies does not put it there', offered: 'where it lies lists it for readers' }[
-      text(row, 'expected_listing')] ?? 'where it lies lists it for curators only';
-    return `${place} ${held}, but ${expected} ${id}`;
-  },
+  describe: row => whatIsOutOfStep(row)
+    + `${row.waits === true ? '. It waits to be placed again, since regions of its world view changed' : ''}`
+    + ` (experience ${count(row, 'experience_id')})`,
 };
 
 /**

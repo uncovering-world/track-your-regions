@@ -9949,7 +9949,7 @@ articles, since a subject saved without the article it has would be a line with 
 - A killed run is not resumed: starting it again goes over everything from the start, with the Wikidata and OpenStreetMap answers already kept in the cache (`wikidataCache.ts`, ADR-0030) — a resume would need what a run keeps only in memory until its close (the changeset, `errorDetails`, the moved objects, the full list of ids it saw that missing detection and the admission sweep read, and the active count read before its own writes), and the order the source yields items in is not guaranteed stable. What the killed run wrote stands, each place in its regions, since its write placed it (§ Region assignment); its changeset never left memory
 - The other long runs keep their progress in memory only, and a restart abandons them; what each leaves behind, and what the admin sees afterwards (#1152):
   - **A picture repair** (`makeWikidataPictureRepair`, `fixUnescoImages`) writes each picture as it goes, one transaction per object (`writeFoundPicture`, `clearUnshowablePicture`), so what it fixed stays fixed. Nothing records that it ran or stopped; *Fix pictures* again selects only the rows still without a picture the product may show, and carries on from there
-  - **Region assignment** — the full rebuild of a world view — is one transaction, so a restart rolls back everything it did and the assignments from before stand; the Region Assignment panel, which was following the run, says so and asks for it to be started again (§ Region assignment)
+  - **Region assignment** — the full rebuild of a world view — is one transaction, so a restart rolls back everything it did and the assignments from before stand; the Region Assignment panel, which was following the run, says so and asks for it to be started again (§ Region assignment). One started for a change of the regions is started again by itself, since its marks stand
   - **Geometry computation** commits each region's outline as it is computed, so a killed run keeps what it finished; a non-forced *Compute All* picks up the rest, and Catalogue Checks' `region-without-geometry` shows the gap meanwhile. A single region's compute, followed over its event stream, ends in *Connection to server lost* ([world-views.md](world-views.md) § 10. Geometry Computation)
   - **A world view import, a re-match, the AI match and the Wikivoyage extraction** — [world-view-import.md](world-view-import.md) § Startup Cleanup
 
@@ -10214,10 +10214,50 @@ own without cancelling the run, and the steps one *Start Sync* runs after the ru
 they pair. The status endpoint reports that answer as `cancellable`, and the admin panel disables
 its button on it rather than re-deriving the rule.
 
+**A world view whose regions changed is placed again by itself, once its outlines stand**
+([ADR-0323](../decisions/0323-a-world-view-whose-regions-changed-is-placed-again-once-its-outlines-stand.md), #494).
+A region's outline written, redrawn or cleared, and a region made, moved under another or deleted,
+mark their world view (`region_change_marks`, `db/init/22-region-changes.sql`), one row a
+statement, by triggers no writer can forget. Nothing is placed at that commit: adding a division to
+Tuscany clears its outline until somebody computes it, and a placement then would take the Uffizi
+out of Tuscany. The rows from before stand meanwhile.
+
+`placeChangedWorldViews` (`services/sync/regionChangePlacement.ts`) looks at the marked world views
+at boot and every five minutes (`bootWriters.ts`), and places every place of each that waits for
+nothing more, by the full rebuild below. `placementWait` says what one still waits for, to the look
+and to the Region Assignment panel alike:
+
+| `reason` | The world view waits because |
+|---|---|
+| `computing` | a computation of its outlines is queued or running; one that stopped beating holds nothing back |
+| `outlines` | a region that would hold places of its own holds a division and has no outline. The panel counts these and names the first few |
+| `empty` | no region of it has an outline at all |
+| `editing` | the last change is under two minutes old. The rebuild shares every view's tree, so an editor's next change would wait for all of it |
+| `due` | of nothing: the next look places it |
+
+A region with others under it waits only where it holds ground of its own: a cut of a division, whose
+ground is not compared, or a division the open regions under it do not cover but for
+`brick_allowance()`, as North America holds Mexico itself beside the regions of Canada. Ground two of
+them hold covers once, and a region drawn by hand covers nothing. Italy, cleared because Toscana was computed, holds
+nothing back, since every place of its regions gets Italy from the tree. A region that holds no
+division is computed from nothing, and a closed one holds no place, so neither is waited for. A region
+nobody computes holds its world view back until somebody does, and the panel is where that is read.
+
+The rebuild takes every view's tree first, and the look asks `placementWait` again on the rebuild's
+own connection: an edit the rebuild had to wait for may have cleared an outline. It then stops, and the
+marks and the rows from before stand. Else it deletes the marks it sees, before it reads the first outline, in its own
+transaction. So a change committed while it runs keeps its mark for the next look, and a rebuild
+that fails or is cancelled keeps them all, and is tried again at the next look. One narrowed to a source
+leaves them, since it does not place the view's other places. One world view is placed once at a time in this
+process (`isAssigning`): the look leaves a view an admin is placing to that run, and a press that
+finds the look at work answers `started: false`, and the panel follows the run under way. That run
+then places at once, whatever it would have waited for (`joinAssignment`). A press while a run that was not
+due rolls back starts a run of its own.
+
 The full rebuild (`assignExperiencesToRegions`, `POST /api/admin/experiences/assign-regions`)
-stays an admin action, for the case that genuinely needs it: **a region changed** — its geometry,
-or its place in the tree, neither of which re-places anything on its own (#494) — so every place
-has to be re-tested against it. That one rewrites the world view's `auto` rows, which is why it is
+is what the look runs, and stays an admin's button for doing it now and for the repair after a bulk
+load with the triggers off. It re-tests every place against the world view's regions and rewrites
+its `auto` rows, which is why it is
 not what a sync uses: it re-tests every place for the sake of a few. The clear
 and the rebuild are **one transaction** on one client (#1152), `last_assignment_at` included, so a
 reader goes on seeing the assignments from before until the new ones commit — about seven seconds
@@ -10231,7 +10271,8 @@ holding the rows it rewrote and the region keys of every place it places until i
 assignments from before stand.*, and a run the server lost — the status answers a bare
 `{ running: false }` right after one was going, since a run that ended keeps its status until the
 next one starts — that the server was restarted, nothing it did was kept, and it has to be started
-again. It keeps asking through the seconds the server refuses, for about two minutes, the sync
+again. Where places still wait after a change of the regions, the run starts again by itself, and the
+panel's notice says that instead. It keeps asking through the seconds the server refuses, for about two minutes, the sync
 card's limit.
 
 **Where a point is placed: the leaves first, every ancestor from the tree, and the other regions
@@ -11826,7 +11867,7 @@ Every endpoint `frontend/src/api/curation.ts` calls answers through a schema in 
 | GET | `/api/admin/sync/logs/:logId` |
 | GET | `/api/admin/sync/logs/:logId/changes` |
 | POST | `/api/admin/experiences/assign-regions` — answers `AssignmentStarted` |
-| GET | `/api/admin/experiences/assign-regions/status` — answers `AssignmentStatus`: `running` alone while no run is known since the server started, and otherwise the run's figures with `operation` (`OperationProgressAnswer`, § `operationProgress.ts`) |
+| GET | `/api/admin/experiences/assign-regions/status` — answers `AssignmentStatus`: `running`, with `waiting` (`PlacementWait`) where a change of the regions waits to be placed, while no run is known since the server started, and otherwise the run's figures with `operation` (`OperationProgressAnswer`, § `operationProgress.ts`) |
 | POST | `/api/admin/experiences/assign-regions/cancel` — answers `AssignmentCancelled` |
 | GET | `/api/admin/experiences/counts-by-region` — answers `PlacementCounts`, the regions holding at least one experience, most first |
 | GET | `/api/admin/curators` — answers `Curators` (`authentication.md` § Administrators in the curator directory) |

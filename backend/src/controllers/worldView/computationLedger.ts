@@ -9,7 +9,7 @@
 
 import { pool } from '../../db/index.js';
 import type { CheckValue, GeometryComputationsRow } from '../../db/schema.generated.js';
-import type { OperationProgress } from '../../services/operationProgress.js';
+import { COMPUTATION_ALIVE_FOR, type OperationProgress } from '../../services/operationProgress.js';
 
 /**
  * A ledger row with its checked status read as the vocabulary it is, and
@@ -39,8 +39,6 @@ export interface ComputationProgressRecord {
 
 /** How often a running computation says it is alive and how far it got. */
 export const COMPUTATION_BEAT_EVERY_MS = 5_000;
-/** How long a running computation may go without beating before it counts as stopped. */
-const ALIVE_FOR = "interval '5 minutes'";
 
 /** A second queued or running computation of a world view, refused by the ledger's unique index. */
 export class ComputationAlreadyRunning extends Error {}
@@ -124,7 +122,7 @@ export async function requestComputationCancel(worldViewId: number): Promise<boo
  */
 export async function shownComputationOf(worldViewId: number, endedWithin = 30): Promise<ComputationRow | null> {
   const result = await pool.query<ComputationRow>(
-    `SELECT *, (status = 'running' AND (heartbeat_at IS NULL OR heartbeat_at < NOW() - ${ALIVE_FOR})) AS stale
+    `SELECT *, (status = 'running' AND (heartbeat_at IS NULL OR heartbeat_at < NOW() - ${COMPUTATION_ALIVE_FOR})) AS stale
        FROM geometry_computations
       WHERE world_view_id = $1
         AND (status IN ('queued', 'running') OR finished_at > NOW() - make_interval(secs => $2))
@@ -147,7 +145,7 @@ export async function closeOrphanedComputations(options: { runner?: string } = {
     `UPDATE geometry_computations SET status = 'failed', finished_at = NOW(),
             error = 'The computation stopped: its process ended or restarted. Start it again to compute what is left.'
       WHERE status = 'running'
-        AND (heartbeat_at IS NULL OR heartbeat_at < NOW() - ${ALIVE_FOR} OR runner = $1)`,
+        AND (heartbeat_at IS NULL OR heartbeat_at < NOW() - ${COMPUTATION_ALIVE_FOR} OR runner = $1)`,
     [options.runner ?? null],
   );
   return result.rowCount ?? 0;

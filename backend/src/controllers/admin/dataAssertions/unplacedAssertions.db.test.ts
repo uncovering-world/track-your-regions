@@ -114,3 +114,24 @@ describe('an object no region holds, and the region it is near (#469)', () => {
     expect(await island()).toBeUndefined();
   });
 });
+
+describe('a place a change of the regions left behind (#494)', () => {
+  const outOfStep = unplacedAssertions.find(a => a.id === 'place-regions-out-of-step')!;
+  /** What the check says of the harbour in the coast region. */
+  const said = async () => (await pool.query(outOfStep.sql)).rows
+    .filter(row => row.experience_id === NEIGHBOUR && row.region_id === coast).map(row => outOfStep.describe(row));
+  const WAITS = 'It waits to be placed again, since regions of its world view changed';
+
+  it('is said to wait while its world view is marked, and to be wrong once no mark explains it', async () => {
+    // The coast is redrawn 4 km east of the harbour.
+    await pool.query(`UPDATE regions SET geom = ${square(44.80, 44.82)} WHERE id = $1`, [coast]);
+    const waiting = await said();
+    expect(waiting.length).toBeGreaterThan(0);
+    expect(waiting.every(words => words.includes(WAITS))).toBe(true);
+
+    await pool.query('DELETE FROM region_change_marks WHERE world_view_id = $1', [worldView]);
+    const wrong = await said();
+    expect(wrong).toHaveLength(waiting.length);
+    expect(wrong.some(words => words.includes(WAITS))).toBe(false);
+  });
+});

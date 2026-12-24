@@ -399,8 +399,8 @@ both stale agree, and the check starts from the ground. It names a difference in
 - **where the place lies**: its coordinate, outline or line in every world view with geometry, read
   again (`place_shape_regions_expected()`), against `experience_shape_regions`, the `named` rows of a
   hand placement aside. A place moved with the triggers off shows here. So does every place of a region
-  whose outline was redrawn, or that was moved under another region, until Region Assignment runs, since
-  those writes place nothing again (`geometry-columns.md` § A place's ground);
+  whose outline was redrawn or cleared, or that was moved under another region, until the backend places
+  the world view again (`experiences.md` § Region assignment);
 - **the borders near its point**: the regions the border ask offers
   (`place_border_leaves_expected()`) against `experience_border_leaves`. They are derived from the
   point rows the first reading checks, at the same moment, and settled by the same run, and a stale one
@@ -409,7 +409,10 @@ both stale agree, and the check starts from the ground. It names a difference in
   (`place_regions_expected()` over `places_with_regions()`), saying in words who finds the place there
   now and who where it lies says should; a curator's manual row is never out of step.
 
-Region Assignment for the world view settles them all. The first reading is the check's cost: the
+A row whose world view is marked (`region_change_marks`, ADR-0323) says that the place waits to be
+placed again: a change of the regions is not wrong before its outlines stand, and it settles by
+itself. The Region Assignment panel says what the world view waits for. Region Assignment for the
+world view settles any other row, and the waiting ones at once. The first reading is the check's cost: the
 ground of every place against every leaf, once for each world view, as long as Region Assignment
 itself takes: about 20 s for the 23,499 places of a copy of the development catalogue (2026-12-24).
 

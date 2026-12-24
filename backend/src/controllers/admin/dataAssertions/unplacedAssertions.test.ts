@@ -88,6 +88,14 @@ describe("a place's region row its ground no longer gives", () => {
     expect(assertion.describe({ experience_id: 7, experience_name: 'Glienicke Bridge', region_name: 'Berlin', ...row })).toBe(words);
   });
 
+  it('says a place waits where regions of its world view changed and nothing placed it since (#494)', () => {
+    const row = { about: 'ground', expected_ground: null, held_ground: 'point', experience_id: 7, experience_name: 'Glienicke Bridge', region_name: 'Berlin' };
+    expect(assertion.describe({ ...row, waits: true })).toBe(
+      'Glienicke Bridge in Berlin is placed there by its coordinate, but where it lies does not put it there. '
+      + 'It waits to be placed again, since regions of its world view changed (experience 7)');
+    expect(assertion.describe({ ...row, waits: false })).not.toContain('waits');
+  });
+
   it("never reports a curator's manual row", () => {
     expect(sql).toContain("er.assignment_type IS DISTINCT FROM 'manual'");
   });

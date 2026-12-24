@@ -14,6 +14,9 @@
  * its parts' included, from those, reading no geometry: the one statement of
  * which regions a place is in and whether a reader finds it there
  * (`db/init/09-placement.sql`).
+ *
+ * An admin starts it from the Region Assignment panel, and the backend itself
+ * for a world view whose regions changed (`regionChangePlacement.ts`, #494).
  */
 
 import { Operation } from '../operationProgress.js';
@@ -46,6 +49,8 @@ export interface AssignmentProgress {
   /** Rows of the regions the places are in, written or removed. */
   placeRows: number;
   errors: number;
+  /** An admin pressed while the backend's own run was under way: it places now, whatever it would have waited for. */
+  pressed?: boolean;
   /** The step the run is on, of the two, and how long it has run (#1356). */
   operation: Operation;
 }
@@ -57,6 +62,23 @@ const STEP = { ground: 1, places: 2 } as const;
 
 // Track running assignment operations
 export const runningAssignments = new Map<number, AssignmentProgress>();
+
+/** Whether this process is placing the places of the world view now, for an admin or after a change of its regions. */
+export function isAssigning(worldViewId: number): boolean {
+  const progress = runningAssignments.get(worldViewId);
+  return progress !== undefined && !['complete', 'failed', 'cancelled'].includes(progress.status);
+}
+
+/**
+ * An admin's press while the world view is being placed: true where a run is
+ * under way, which then answers the press. The backend's own run may still be
+ * asking whether to go on, and a press is asked to place now.
+ */
+export function joinAssignment(worldViewId: number): boolean {
+  if (!isAssigning(worldViewId)) return false;
+  runningAssignments.get(worldViewId)!.pressed = true;
+  return true;
+}
 
 /** Mark progress as cancelled if its `cancel` flag is set; returns true when cancelled. */
 function checkCancelled(progress: AssignmentProgress): boolean {
@@ -158,34 +180,48 @@ async function writePlaceRegions(
 /**
  * The rebuild's steps, on the transaction the caller opened: where each
  * place's ground lies, each place's regions from there, and the world view's
- * stamp. Answers false when a cancel stopped it between two steps, for the
- * caller to roll back.
+ * stamp. Answers `cancelled` when a cancel stopped it between two steps, and
+ * `not-due` where `stillDue` says no, for the caller to roll back.
  */
 async function rebuild(
   client: PoolClient,
   worldViewId: number,
   sourceId: number | undefined,
   progress: AssignmentProgress,
-): Promise<boolean> {
+  stillDue?: StillDue,
+): Promise<'placed' | 'cancelled' | 'not-due'> {
   // Every view's tree before the places' keys, as a hand placement takes them:
   // the run writes rows naming regions of this view and, placing every place,
   // of every other, so a region edit waits for it before it locks a region
   // rather than in a cycle with it, and reads what it committed (db/locks.ts, #2833).
   await shareViewTrees(client);
+  // The changes of regions this rebuild reads: those committed by now, before
+  // the first outline is read. They are named by their rows, so one committed
+  // from here on keeps its mark, and a rollback keeps them all (ADR-0323). One
+  // source's places are not the view's, so its rebuild answers no change.
+  const read = sourceId ? [] : (await client.query<{ id: string }>(
+    'SELECT id FROM region_change_marks WHERE world_view_id = $1', [worldViewId])).rows.map(mark => mark.id);
+  // Asked with the trees held: an edit this rebuild waited for may have cleared an outline since the caller looked.
+  // A press during the wait or the question is the answer to it.
+  if (stillDue && !progress.pressed && !await stillDue(client) && !progress.pressed) return 'not-due';
+  if (!sourceId) await client.query('DELETE FROM region_change_marks WHERE id = ANY($1::bigint[])', [read]);
   await placeGround(client, worldViewId, sourceId, progress);
-  if (checkCancelled(progress)) return false;
+  if (checkCancelled(progress)) return 'cancelled';
 
   await writePlaceRegions(client, worldViewId, sourceId, progress);
   // A press during the last step is honoured too: the rebuild is one
   // transaction, so stopping before the commit costs nothing.
-  if (checkCancelled(progress)) return false;
+  if (checkCancelled(progress)) return 'cancelled';
 
   await client.query(
     'UPDATE world_views SET last_assignment_at = NOW() WHERE id = $1',
     [worldViewId]
   );
-  return true;
+  return 'placed';
 }
+
+/** Asked on the rebuild's own transaction, once no region's tree can change under it: whether to go on. */
+export type StillDue = (client: PoolClient) => Promise<boolean>;
 
 /**
  * Place every place of a world view (or one source's places) in the regions
@@ -199,16 +235,16 @@ async function rebuild(
  *
  * @param worldViewId - The world view to assign experiences within
  * @param sourceId - Optional: only assign experiences from this source
+ * @param stillDue - Optional: a run nobody pressed for starts only where this says so; else it leaves
+ *   everything, the status an earlier run left included, as it was
  */
 export async function assignExperiencesToRegions(
   worldViewId: number,
-  sourceId?: number
+  sourceId?: number,
+  stillDue?: StillDue,
 ): Promise<AssignmentProgress> {
   // Check if already running for this world view
-  const existing = runningAssignments.get(worldViewId);
-  if (existing && !['complete', 'failed', 'cancelled'].includes(existing.status)) {
-    throw new Error('Assignment already in progress for this world view');
-  }
+  if (isAssigning(worldViewId)) throw new Error('Assignment already in progress for this world view');
 
   const progress: AssignmentProgress = {
     cancel: false,
@@ -219,6 +255,7 @@ export async function assignExperiencesToRegions(
     errors: 0,
     operation: new Operation(`${LOG_PREFIX} World view ${worldViewId}:`, Object.keys(STEP).length),
   };
+  const earlier = runningAssignments.get(worldViewId);
   runningAssignments.set(worldViewId, progress);
 
   let client: PoolClient | undefined;
@@ -229,7 +266,16 @@ export async function assignExperiencesToRegions(
 
     client = await pool.connect();
     await client.query('BEGIN');
-    if (!await rebuild(client, worldViewId, sourceId, progress)) {
+    const came = await rebuild(client, worldViewId, sourceId, progress, stillDue);
+    if (came === 'not-due') {
+      // Before the rollback, so a press during it starts a run of its own.
+      if (earlier) runningAssignments.set(worldViewId, earlier);
+      else runningAssignments.delete(worldViewId);
+      unusable = await rollbackQuietly(client);
+      progress.operation.finish('its regions changed again meanwhile, so the next look takes it up');
+      return progress;
+    }
+    if (came === 'cancelled') {
       unusable = await rollbackQuietly(client);
       progress.operation.finish('cancelled; rolled back, the assignments from before stand');
       return progress;
@@ -273,7 +319,7 @@ export function getAssignmentStatus(worldViewId: number): AssignmentProgress | n
  */
 export function cancelAssignment(worldViewId: number): boolean {
   const progress = runningAssignments.get(worldViewId);
-  if (progress && !['complete', 'failed', 'cancelled'].includes(progress.status)) {
+  if (progress && isAssigning(worldViewId)) {
     progress.cancel = true;
     progress.statusMessage = 'Cancelling...';
     progress.operation.cancel();

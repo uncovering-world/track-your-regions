@@ -16,6 +16,9 @@
 import { elapsedText } from '@tyr/shared/durations';
 import type { OperationProgressAnswer } from '../api/responses/operation.js';
 
+/** How long a world view's running geometry computation may go without beating before it counts as stopped, in SQL. */
+export const COMPUTATION_ALIVE_FOR = "interval '5 minutes'";
+
 export interface OperationStep {
   /** 1-based, of `count`: a step a run skips is not announced, so N can jump. */
   index: number;

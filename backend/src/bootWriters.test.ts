@@ -1,7 +1,7 @@
 /**
  * A read-only preview of a branch starts none of the boot's writers (#2966),
  * where an ordinary boot starts every one: the closers of what a previous
- * process left running, the pairing drain, the search over a new Wikidata
+ * process left running, the pairing drain, the placement of the world views whose regions changed, the search over a new Wikidata
  * copy, the standing sweep, the erasure of the accounts due (#1176) and the timers. The test stack's boot writes once
  * and starts no timer (#2780).
  */
@@ -14,6 +14,7 @@ const writers = vi.hoisted(() => ({
   closeOrphanedBuilds: vi.fn(async () => 0),
   closeOrphanedComputations: vi.fn(async () => 0),
   drainPairing: vi.fn(async () => ({ places: 0, wholeCatalogue: false })),
+  placeChangedWorldViews: vi.fn(async () => undefined),
   sweepStanding: vi.fn(async () => undefined),
   eraseDueAccounts: vi.fn(async () => undefined),
   deleteExpiredSignUpLinks: vi.fn(async () => undefined),
@@ -29,6 +30,9 @@ vi.mock('./services/sync/syncUtils.js', () => ({
 vi.mock('./services/dumps/ledger.js', () => ({ closeOrphanedBuilds: writers.closeOrphanedBuilds }));
 vi.mock('./controllers/worldView/computationLedger.js', () => ({ closeOrphanedComputations: writers.closeOrphanedComputations }));
 vi.mock('./services/sync/mergeProposalFinder.js', () => ({ drainPairing: writers.drainPairing, pairingSentence: () => '' }));
+vi.mock('./services/sync/regionChangePlacement.js', () => ({
+  REGION_CHANGES_EVERY_MS: 300_000, placeChangedWorldViews: writers.placeChangedWorldViews,
+}));
 vi.mock('./services/standingSweep.js', () => ({ STANDING_SWEEP_MS: 3_600_000, sweepStanding: writers.sweepStanding }));
 vi.mock('./services/accountDeletion.js', () => ({ ERASURE_EVERY_MS: 3_600_000, eraseDueAccounts: writers.eraseDueAccounts }));
 vi.mock('./services/signUpLinks.js', () => ({ deleteExpiredSignUpLinks: writers.deleteExpiredSignUpLinks }));
@@ -76,8 +80,9 @@ describe('the boot writers', () => {
     expect(writers.searchComponentsOfNewCopy).toHaveBeenCalled();
     expect(writers.findUserByEmail).toHaveBeenCalledWith('admin@example.test');
     expect(writers.eraseDueAccounts).toHaveBeenCalledTimes(1);
-    // The drain, the look for a new Wikidata copy, the standing sweep, the token cleanup and the erasure keep running.
-    expect(vi.getTimerCount()).toBe(5);
+    expect(writers.placeChangedWorldViews).toHaveBeenCalledTimes(1);
+    // The drain, the changed world views, the look for a new Wikidata copy, the standing sweep, the token cleanup and the erasure keep running.
+    expect(vi.getTimerCount()).toBe(6);
     await vi.advanceTimersByTimeAsync(3_600_000);
     expect(writers.eraseDueAccounts).toHaveBeenCalledTimes(2);
     // The links of letters nobody used, and the address of a sign-up nobody finished, go at boot and every six hours.
@@ -91,6 +96,7 @@ describe('the boot writers', () => {
     await startBootWriters(pool, { BOOT_TIMERS: 'off' });
     expect(writers.closeOrphanedSyncLogs).toHaveBeenCalled();
     expect(writers.drainPairing).toHaveBeenCalledTimes(1);
+    expect(writers.placeChangedWorldViews).toHaveBeenCalledTimes(1);
     expect(writers.searchComponentsOfNewCopy).toHaveBeenCalledTimes(1);
     expect(writers.sweepStanding).toHaveBeenCalledTimes(1);
     expect(vi.getTimerCount()).toBe(0);
