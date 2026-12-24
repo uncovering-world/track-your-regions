@@ -76,6 +76,32 @@ describe('OpeningMarks', () => {
     rerender(<OpeningMarksLine row={{ closure: repair }} details={details} />);
     expect(screen.getByText('Closed until 1998')).toBeTruthy();
   });
+
+  it('says a closed part of an open place in a plain line, never as a mark (#3378)', () => {
+    const inside = { part: 'the inside of the pyramid', until: null, why: 'renovation' as const };
+    const wing = { part: 'the south wing', until: { year: 2027, month: null, day: null }, why: null };
+    const palace = { part: 'the palace', from_month: 4, until_month: 10, shifts: false };
+    const { container } = render(
+      <OpeningMarksLine row={{}} details={{ closure: null, season: null, part_closures: [inside, wing], part_seasons: [palace] }} />,
+    );
+    expect([...container.querySelectorAll('p')].map((line) => line.textContent)).toEqual([
+      'Closed: the inside of the pyramid', 'Closed until 2027: the south wing', expect.stringMatching(/^Open from .+ to .+: the palace$/),
+    ]);
+    expect(container.querySelector('.MuiChip-root')).toBeNull();
+    // Its reason is a tooltip's, which a keyboard reaches; a line with none takes no focus.
+    expect([...container.querySelectorAll('p')].map((line) => line.getAttribute('tabindex'))).toEqual(['0', null, null]);
+  });
+
+  it("says no part's closure on a card read as of a past year, since it was read on today (#3378)", () => {
+    const details = {
+      closure: null, season: null, part_closures: [{ part: 'the inside of the pyramid', until: null, why: null }],
+      part_seasons: [{ part: 'the palace', from_month: 4, until_month: 10, shifts: false }],
+    };
+    act(() => showYear(1995));
+    render(<OpeningMarksLine row={{}} details={details} />);
+    expect(screen.queryByText(/^Closed/)).toBeNull();
+    expect(screen.getByText(/: the palace$/)).toBeTruthy();
+  });
 });
 
 describe('HoverMarks, the marks of a row on a hover card (#3309)', () => {

@@ -89,7 +89,7 @@ function card(client: QueryClient, onCurate?: () => void) {
 const DETAILS = {
     id: SITE, subtitle: null, description: PARAGRAPH, description_source: 'unesco', description_adapted: false,
     metadata: null, time: { stood: [], sited: [], used: [], founded: null, ruined: [], secular: [], kinds: [] }, commemorates: [], depicts: [], makers: [],
-    kinds: [], regions: [], lies_within: [], holds_within: [], part_of: null, closure: null, season: null, date_inscribed: null, joined_list: null, area_km2: null,
+    kinds: [], regions: [], lies_within: [], holds_within: [], part_of: null, closure: null, season: null, part_closures: [], part_seasons: [], date_inscribed: null, joined_list: null, area_km2: null,
 };
 
 /** Its places, asked about Switzerland. */

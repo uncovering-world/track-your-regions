@@ -7,11 +7,15 @@
  * comes first and in the warning colour; a condition and a season are
  * information, since a ruin and a place not in worship are open to visit.
  * Nothing renders where the place holds none.
+ *
+ * A closure or a season of a named part of the place is no mark (#3378,
+ * ADR-0321): the place is open, so its card alone says it, in a plain line
+ * under the marks ("Closed: the inside of the pyramid"), and no list does.
  */
 
-import { Box, Chip, Tooltip } from '@mui/material';
-import type { ClosureMark, ConditionMark, Experience, SeasonMark } from '../../api/experiences';
-import { closureLabel, closureReason, seasonLabel } from './closureWords';
+import { Box, Chip, Tooltip, Typography } from '@mui/material';
+import type { ClosureMark, ConditionMark, Experience, ExperienceDetail, SeasonMark } from '../../api/experiences';
+import { closureLabel, closureReason, partClosureLabel, partSeasonLabel, seasonLabel } from './closureWords';
 import { conditionLabel } from './noLongerWords';
 import { usePastYear } from './pastYear';
 
@@ -56,6 +60,29 @@ export function OpeningMarks({ closure, season, ruin, secular, withReason = true
   );
 }
 
+/** The card's lines for the named parts of the place: which are closed today, then which open in some months. */
+function PartLines({ closures, seasons }: { closures: ExperienceDetail['part_closures']; seasons: ExperienceDetail['part_seasons'] }) {
+  if (closures.length === 0 && seasons.length === 0) return null;
+  return (
+    <Box sx={{ mb: 1 }}>
+      {closures.map((closure) => {
+        const reason = closureReason(closure);
+        return (
+          // As on the chip: the reason is the tooltip's alone, so the line takes focus where it has one.
+          <Tooltip key={closure.part} title={reason ?? ''} disableHoverListener={!reason} disableFocusListener={!reason} describeChild>
+            <Typography variant="caption" component="p" sx={{ width: 'fit-content' }} {...(reason ? { tabIndex: 0 } : {})}>
+              {partClosureLabel(closure)}
+            </Typography>
+          </Tooltip>
+        );
+      })}
+      {seasons.map((season) => (
+        <Typography key={season.part} variant="caption" component="p">{partSeasonLabel(season)}</Typography>
+      ))}
+    </Box>
+  );
+}
+
 /**
  * The marks on a line of their own, above a place's dates line on its card;
  * nothing where it holds neither. A condition is not among them: the dates
@@ -63,18 +90,25 @@ export function OpeningMarks({ closure, season, ruin, secular, withReason = true
  * worship 1935–2020"), and a card says it once. The closure is the one of the
  * date the lists are read as of: the place's own today (`details`), and as of a
  * past year its row's, which was read on that year's days. A row of a crowded
- * city's tail then carries no closure (`useRegionTail`).
+ * city's tail then carries no closure (`useRegionTail`). The lines of its named
+ * parts follow; a part's closure is read on today alone, so a card read as of a
+ * past year says none.
  */
 export function OpeningMarksLine({ row, details }: {
-  row: Pick<Experience, 'closure'>; details: Omit<OpeningMarksProps, 'ruin' | 'secular'> | undefined;
+  row: Pick<Experience, 'closure'>; details: (Omit<OpeningMarksProps, 'ruin' | 'secular'> & Partial<Pick<ExperienceDetail, 'part_closures' | 'part_seasons'>>) | undefined;
 }) {
-  const closure = usePastYear() === null ? details?.closure : row.closure;
+  const today = usePastYear() === null;
+  const closure = today ? details?.closure : row.closure;
   const season = details?.season;
-  if (!closure && !season) return null;
   return (
-    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mb: 1 }}>
-      <OpeningMarks closure={closure} season={season} />
-    </Box>
+    <>
+      {(closure || season) && (
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mb: 1 }}>
+          <OpeningMarks closure={closure} season={season} />
+        </Box>
+      )}
+      <PartLines closures={(today && details?.part_closures) || []} seasons={details?.part_seasons ?? []} />
+    </>
   );
 }
 

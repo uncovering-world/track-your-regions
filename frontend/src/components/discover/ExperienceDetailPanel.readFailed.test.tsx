@@ -55,7 +55,7 @@ const SITE_ROW = {
 const DETAILS = {
   id: SITE, subtitle: null, description: PARAGRAPH, description_source: null, description_adapted: false,
   metadata: null, time: { stood: [], sited: [], used: [], founded: null, ruined: [], secular: [], kinds: [] }, commemorates: [], depicts: [], makers: [],
-  kinds: [], regions: [], lies_within: [], holds_within: [], part_of: null, closure: null, season: null,
+  kinds: [], regions: [], lies_within: [], holds_within: [], part_of: null, closure: null, season: null, part_closures: [], part_seasons: [],
   date_inscribed: null, joined_list: null, area_km2: null,
 };
 
