@@ -113,11 +113,9 @@ chmod a+rwX "$DATA_DIR" "$DATA_DIR/images"
 # Same reasoning, for the `e2e` service's playwright-report/test-results
 # bind mounts (added in docker-compose.test.yml so Playwright's HTML
 # report, screenshots, videos and traces survive the container being torn
-# down - see run_e2e_playwright). frontend/Dockerfile.e2e's base image
-# (mcr.microsoft.com/playwright) runs as root with no USER override, so an
-# absent host path would be auto-created root-owned; pre-creating and
-# opening it up avoids relying on root's umask happening to leave it
-# readable.
+# down - see run_e2e_playwright). The container writes them as its image's
+# `pwuser`, and an absent host path would be auto-created root-owned, which
+# that user could not write.
 mkdir -p frontend/playwright-report frontend/test-results frontend/lighthouse-report
 chmod a+rwX frontend/playwright-report frontend/test-results frontend/lighthouse-report
 
@@ -393,24 +391,24 @@ run_e2e_playwright() {
   # E2E_FRONTEND_MODE tells the specs which shape the frontend was brought up
   # in, so build-shape.smoke.spec.ts can prove the lane browsed that one.
   compose_test_profile exec -T e2e sh -lc "E2E_BASE_URL='http://frontend:5173' E2E_FRONTEND_MODE='${FRONTEND_MODE:-dev}' PLAYWRIGHT_JSON_OUTPUT_FILE='${report_path}' npx playwright test --project='${project_name}' --reporter=list,json,html --config=playwright.config.ts" || playwright_rc=$?
-  # The e2e image runs as root (no USER in frontend/Dockerfile.e2e), so
+  # The e2e image runs as a user of its own (pwuser), so what it writes in
   # playwright-report/ and test-results/ - bind-mounted host directories -
-  # come out root-owned. Reading them back (e.g. actions/upload-artifact)
+  # belongs to that uid, not to whoever runs this script. Reading them back (e.g. actions/upload-artifact)
   # works fine either way, but a GitHub-hosted CI runner throws the whole
   # VM away after the job, so nothing there ever needs to delete these
   # files - a persistent host does: without this, a later `git clean -fdx`
   # or plain `rm -rf` on a developer's own machine hits "Permission
   # denied" partway through, because deleting a file needs write access to
   # its *parent* directory, and Playwright's per-test subdirectories are
-  # root-owned at their default 755. Best-effort (`|| true`): must never
+  # that uid's at their default 755. Best-effort (`|| true`): must never
   # turn a real test failure captured in $playwright_rc into a script
   # abort.
   # Ordered before the `cat` below deliberately: that read is not guarded,
   # so when Playwright dies before writing the json report (config error,
   # a stray test.only tripping forbidOnly, container OOM) it exits non-zero
   # and `set -e` unwinds this function - leaving the artifacts Playwright
-  # *did* write root-owned, which is the very case this prevents.
-  compose_test_profile exec -T e2e sh -lc "chmod -R a+rwX /app/playwright-report /app/test-results" || true
+  # *did* write closed to the host's user, which is what this prevents.
+  compose_test_profile exec -T e2e sh -lc "find /app/playwright-report /app/test-results -mindepth 1 -user pwuser -exec chmod a+rwX {} +" || true
   compose_test_profile exec -T e2e sh -lc "cat '${report_path}'" > "$out_path"
   return "$playwright_rc"
 }
@@ -457,7 +455,7 @@ run_perf() {
   # Same `|| rc=$?` shape as run_e2e_playwright: a failed assertion must not
   # abort this function before the results and the report are copied out.
   compose_test_profile exec -T e2e sh -lc "CHROME_PATH=\$(ls -d /ms-playwright/chromium-*/chrome-linux*/chrome | head -n 1) && export CHROME_PATH && npm run lighthouse" || lighthouse_rc=$?
-  # Root-owned bind-mount output, as for the Playwright artifacts above.
+  # Another uid's bind-mount output, as for the Playwright artifacts above.
   compose_test_profile exec -T e2e sh -lc "chmod -R a+rwX /app/lighthouse-report" || true
   compose_test_profile exec -T e2e sh -lc "cat '${assertions_path}'" > "$out_path"
   return "$lighthouse_rc"

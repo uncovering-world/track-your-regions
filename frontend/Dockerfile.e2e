@@ -14,4 +14,12 @@ RUN npm ci
 
 COPY . .
 
+# The base's own unprivileged user. It writes the three report folders, which
+# scripts/test-stack.sh opens to it. /app itself is its own as well: Playwright
+# clears test-results/ by removing the folder, empties it instead when that
+# answers "busy", as a mount does, and stops on "permission denied", which is
+# the answer under a folder of root's.
+RUN chown pwuser /app
+USER pwuser
+
 CMD ["bash", "-lc", "sleep infinity"]

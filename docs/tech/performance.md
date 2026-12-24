@@ -53,8 +53,9 @@ run-perf`, which:
    `npm run lighthouse` inside it — `frontend/perf/lighthouse.mjs` — with
    `CHROME_PATH` pointing at the image's own pinned Chromium, so the
    numbers do not move with whatever Chrome a developer or a runner has
-   installed. Chromium runs there as root with `--no-sandbox` and
-   `--disable-dev-shm-usage` (a container's 64 MB `/dev/shm`), which is
+   installed. Chromium runs there as the image's `pwuser`, with no kernel
+   capability, and with `--no-sandbox` and `--disable-dev-shm-usage` (a
+   container's 64 MB `/dev/shm`). A browser without its own sandbox is
    acceptable only because it browses the stack's own pages inside an
    ephemeral container — never point the lane at content the repository
    does not control;

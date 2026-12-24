@@ -656,8 +656,7 @@ nothing into the database, so it starts at once, holds no work lock and waits fo
   no log row. A worker restarted during a wait closes the row as failed, as it closes any build it
   ran.
 - **A crashed worker holds nothing.** A work lock goes with its client's connection.
-- **Every service `docker compose up` starts has a memory limit** (`docker-compose.yml`, #3285),
-  so a runaway process is
+- **Every service of `docker-compose.yml` has a memory limit** (#3285), so a runaway process is
   killed inside its own container rather than freezing the host. The lock keeps two heavy jobs
   apart; the limits stop one that outgrows what it was given. They add up past the host's RAM on
   purpose, and a limit above a machine's RAM limits nothing, as on a CI runner.
@@ -670,6 +669,7 @@ nothing into the database, so it starts at once, holds no work lock and waits fo
   | frontend | 4 GB | none |
   | cv-python | 4 GB | none |
   | martin | 2 GB | none |
+  | db-loader | 4 GB | none |
 
   The database's limit is sized for the dev stand, whose local `docker-compose.override.yml` gives it
   6 GB of shared buffers and 2 GB of `/dev/shm`, with a Wikidata copy's index phase on top: four
@@ -682,9 +682,8 @@ nothing into the database, so it starts at once, holds no work lock and waits fo
   (`stop_grace_period`, #3302): with Docker's default of ten seconds, the recreate that took these
   limits on 2026-12-21 killed it mid-checkpoint and emptied every copy. The
   dump worker carries its own limit, not the backend's it extends, for an `osmium` cut or a geometry
-  computation. The GADM loader (`db-loader`, the tools profile) runs only when a load asks for it and
-  has no limit. A limit changes only when the container is recreated (`npm run dev`), not on a
-  restart.
+  computation. The GADM loader (`db-loader`, the tools profile) runs only when a load asks for it. A
+  limit changes only when the container is recreated (`npm run dev`), not on a restart.
 
 ## The local Wikidata subset
 

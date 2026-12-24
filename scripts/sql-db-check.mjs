@@ -170,9 +170,15 @@ function ensureImage() {
   return tag;
 }
 
+/** What the stack's own database gives up and keeps (`db` in docker-compose.yml, #3386). */
+const LEAST_PRIVILEGE = [
+  '--security-opt', 'no-new-privileges:true', '--pids-limit', '512',
+  '--cap-drop', 'ALL', ...['CHOWN', 'DAC_OVERRIDE', 'SETGID', 'SETUID'].flatMap((capability) => ['--cap-add', capability]),
+];
+
 /** A throwaway server with the directory mounted read-only as /init and the checks as /c. */
 function startServer(tag, initDir) {
-  const id = must(run(['docker', 'run', '-d', '--rm', '--network', 'none', '--memory', '1g', '--cpus', '2',
+  const id = must(run(['docker', 'run', '-d', '--rm', '--network', 'none', '--memory', '1g', '--cpus', '2', ...LEAST_PRIVILEGE,
     '--security-opt', 'label=disable', '-e', 'POSTGRES_HOST_AUTH_METHOD=trust',
     '-v', initDir + ':/init:ro', '-v', GATE_DIR + ':/c:ro', tag, 'postgres', '-c', 'fsync=off', '-c', 'jit=off']), 'docker run').trim();
   for (let i = 0; i < 120; i += 1) {
