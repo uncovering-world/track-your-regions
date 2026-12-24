@@ -53,6 +53,7 @@ import { useSeeInYear } from './useSeeInYear';
 import { MakersList } from '../shared/MakersList';
 import { OpeningMarksLine } from '../shared/OpeningMarks';
 import { PartOfLine } from '../shared/PartOfLine';
+import { InscribedLine } from '../shared/InscribedLine';
 import { CountedFromCaption, LiesWithinLines } from '../shared/LiesWithinLines';
 import { PlaceLinks } from '../shared/PlaceLinks';
 import { descriptionBeyondSubtitle } from '../shared/PlaceSubtitle';
@@ -437,12 +438,8 @@ function ExperienceExpandedDetailsComponent({
       {/* What it stands in, and what stands in it (#2125). */}
       <LiesWithinLines details={details} />
 
-      {/* Date inscribed */}
-      {details?.date_inscribed != null && (
-        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.5 }}>
-          Inscribed: {details.date_inscribed}
-        </Typography>
-      )}
+      {/* When it joined the World Heritage List, a site or a part of one (#3560). */}
+      <InscribedLine details={details} />
 
       {/* Whom or what it commemorates (#2144), and the people and figures the
           work shows (#2404, #2436), from the same detail read. On a famous

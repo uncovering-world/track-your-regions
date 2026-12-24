@@ -56,7 +56,7 @@ const DETAILS = {
   id: SITE, subtitle: null, description: PARAGRAPH, description_source: null, description_adapted: false,
   metadata: null, time: { stood: [], sited: [], used: [], founded: null, ruined: [], secular: [], kinds: [] }, commemorates: [], depicts: [], makers: [],
   kinds: [], regions: [], lies_within: [], holds_within: [], part_of: null, closure: null, season: null,
-  date_inscribed: null, area_km2: null,
+  date_inscribed: null, joined_list: null, area_km2: null,
 };
 
 const place = (id: number, name: string) => ({
@@ -137,6 +137,19 @@ describe("a curator's panel (#2618)", () => {
     expect(client.getQueryState(queryKeys.curation.placeParts(SITE))).toBeUndefined();
     fireEvent.click(screen.getByRole('button', { name: 'Curate' }));
     expect(onCurate).toHaveBeenCalledOnce();
+  });
+});
+
+describe('when the place joined the World Heritage List, on the panel (#3560)', () => {
+  it.each([
+    ['Inscribed: 2011', { date_inscribed: '2011' }],
+    ['Joined the World Heritage List in 2024, after the site', { joined_list: { year: 2024, with_site: false } }],
+  ])('reads "%s"', (words, details) => {
+    const client = newClient();
+    client.setQueryData(queryKeys.experience.one(SITE), { ...DETAILS, ...details });
+    client.setQueryData(queryKeys.experience.locationsIn(SITE, SWITZERLAND), PLACES);
+    panel(client);
+    expect(screen.getByText(words)).toBeInTheDocument();
   });
 });
 

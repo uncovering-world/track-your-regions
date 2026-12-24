@@ -13,7 +13,8 @@
  * gives it, shown as it is (the product decision on #1271); links to its
  * Wikidata item, to its own article where a run stored one (#1963), named by
  * its language where it is not English (#1964), and to the object's own page;
- * and whether the visitor has been there. The way back is to the object, and
+ * when it joined the World Heritage List (#3560); and whether the visitor has
+ * been there. The way back is to the object, and
  * the steps go through the object's parts in the source's order.
  *
  * The part is read from the object's own pins (`fetchExperienceLocations`),
@@ -38,6 +39,7 @@ import { pointPicture } from '../../utils/pointPicture';
 import { wikidataItemUrl, wikipediaWords } from '../../utils/wikidataLinks';
 import { safeHref } from '../../utils/safeHref';
 import { CopyNameButton } from './CopyButton';
+import { InscribedLine } from './InscribedLine';
 import { OpenInMapsLink } from './OpenInMapsLink';
 import { LazyTripsSection, LazyVisitDateLine } from './lazyVisitTrips';
 import { pinRowKey } from './visitRemovals';
@@ -251,6 +253,7 @@ export function PointCard({
           </Link>
           {parts.length > 1 ? ` · ${parts.length} places` : ''}
         </Typography>
+        <InscribedLine details={point} mb={0} />
 
         {point.description && <Typography variant="body2">{point.description}</Typography>}
 

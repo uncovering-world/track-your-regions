@@ -10,11 +10,18 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 vi.mock('../../api/experiences', () => ({ fetchExperienceLocations: vi.fn() }));
-const details = vi.hoisted(() => ({ metadata: { unescoUrl: 'https://whc.unesco.org/en/list/1363' } as Record<string, unknown> }));
+const details = vi.hoisted(() => ({
+  metadata: { unescoUrl: 'https://whc.unesco.org/en/list/1363' } as Record<string, unknown>,
+  /** The places whose own read was asked for. */
+  asked: [] as number[],
+}));
 vi.mock('../../api/experienceCardQueries', () => ({
   experienceDetailsQuery: (id: number) => ({
     queryKey: ['experience', id],
-    queryFn: async () => ({ id, metadata: details.metadata }),
+    queryFn: async () => {
+      details.asked.push(id);
+      return { id, metadata: details.metadata, date_inscribed: '2011', joined_list: null };
+    },
   }),
 }));
 
@@ -48,7 +55,7 @@ function point(over: Record<string, unknown>) {
     id, experience_id: 418, name: null, external_ref: null, latitude: 47.3, longitude: 8.2, approximate: null,
     curated_fields: [], in_region: true,
     image_url: null, image_credit: null, description: null, wikidata_item: null, wikipedia_url: null,
-    is_part: true, unread: false,
+    is_part: true, unread: false, joined_list: null,
     ...over,
   };
 }
@@ -61,6 +68,7 @@ const RIESI = point({
   description: 'archaeological site in Seengen in the canton of Aargau, Switzerland',
   wikidata_item: 'Q3477679',
   wikipedia_url: 'https://en.wikipedia.org/wiki/Riesi_(Seengen)',
+  joined_list: { year: 2011, with_site: true },
 });
 const SPITZ = point({ id: 8192, name: 'Spitz', external_ref: '1363-010' });
 const UNREAD = point({ id: 9999, name: 'Unread', external_ref: '1363-099', unread: true });
@@ -78,6 +86,7 @@ function renderCard(pointId: number, extra: Partial<Parameters<typeof PointCard>
 
 beforeEach(() => {
   details.metadata = { unescoUrl: 'https://whc.unesco.org/en/list/1363' };
+  details.asked = [];
   mockedLocations.mockReset();
   mockedLocations.mockResolvedValue({
     experienceId: 418, experienceName: SITE.name, totalLocations: 3, regionId: null,
@@ -100,6 +109,23 @@ describe('PointCard', () => {
     // The steps count the parts a visitor sees, not the unread one a curator would.
     expect(screen.getByText('2 of 3')).toBeInTheDocument();
     expect(screen.queryByText(/whole site's picture/)).not.toBeInTheDocument();
+  });
+
+  it("says when the part joined the World Heritage List, never the site's inscription, and asks for no place of its own (#3560)", async () => {
+    renderCard(8189);
+    await screen.findByRole('heading', { name: 'Riesi' });
+    // Drawn with the card: nothing arrives after it to push the rows below.
+    expect(screen.getByText('Joined the World Heritage List in 2011, with the site')).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'UNESCO page' })).toBeInTheDocument();
+    expect(screen.queryByText(/Inscribed/)).not.toBeInTheDocument();
+    expect(details.asked).toEqual([418]);
+  });
+
+  it('says nothing of the List on a part whose year is not known (#3560)', async () => {
+    renderCard(8192);
+    await screen.findByRole('heading', { name: 'Spitz' });
+    expect(await screen.findByRole('link', { name: 'UNESCO page' })).toBeInTheDocument();
+    expect(screen.queryByText(/World Heritage List|Inscribed/)).not.toBeInTheDocument();
   });
 
   it('offers no article for a part with an item and none stored, rather than a guess at one (#1964)', async () => {

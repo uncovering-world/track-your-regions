@@ -101,6 +101,13 @@ describe('experienceDetailOf', () => {
       .toEqual([]);
   });
 
+  it('says when a part of a World Heritage site joined the List, and nothing on any other place (#3560)', () => {
+    const gracehill = experienceDetailOf({ ...ACROPOLIS, date_inscribed: null }, [], undefined, {}, [], undefined, { year: 2024, with_site: false });
+    expect(gracehill).toMatchObject({ date_inscribed: null, joined_list: { year: 2024, with_site: false } });
+    expect(ExperienceDetail.safeParse(JSON.parse(JSON.stringify(gracehill))).success).toBe(true);
+    expect(experienceDetailOf(ACROPOLIS, []).joined_list).toBeNull();
+  });
+
   it('says what a person did at their marker, and an empty list where no run has read it (ADR-0277)', () => {
     const ada = { item: 'Q7259', label: 'Ada Lovelace', articleUrl: null, readFrom: 'map-tag' as const };
     const plaque = (subject: CommemoratedSubject, via: 'map-subject' | 'curator' = 'map-subject') =>

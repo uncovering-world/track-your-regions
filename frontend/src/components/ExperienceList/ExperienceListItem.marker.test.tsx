@@ -33,7 +33,7 @@ const DETAILS = {
   metadata: { inscription: 'Computer Pioneer\nLived & was married at Fordhook near this site in 1835' },
   commemorates: [{ qid: 'Q7259', label: 'Ada Lovelace', article_url: null, role: null, acts: ['lived'] }], depicts: [], makers: [],
   time: { stood: [], sited: [], used: [], founded: null, ruined: [], secular: [], kinds: [] },
-  kinds: [], regions: [], lies_within: [], holds_within: [], part_of: null, closure: null, season: null, date_inscribed: null, area_km2: null,
+  kinds: [], regions: [], lies_within: [], holds_within: [], part_of: null, closure: null, season: null, date_inscribed: null, joined_list: null, area_km2: null,
 };
 
 function row(isSelected: boolean) {

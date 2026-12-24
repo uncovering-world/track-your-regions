@@ -4436,6 +4436,16 @@ export type ExperienceDetailHoldsWithinItem = {
  */
 export type InscriptionTyped = boolean;
 
+export interface JoinedList {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  /** Whether it joined with its site, whose year this then is: Christiansfeld with Moravian Church Settlements in 2015. False on a part a later extension brought: Gracehill in 2024. */
+  with_site: boolean;
+}
+
 export type CommemoratedSubjectActsItem = typeof CommemoratedSubjectActsItem[keyof typeof CommemoratedSubjectActsItem];
 
 
@@ -5156,6 +5166,8 @@ export interface ExperienceDetail {
      * @nullable
      */
   date_inscribed: string | null;
+  /** When a part of a World Heritage site joined the List, off its line of UNESCO's list in the site `part_of` names (#3560). Null where it holds no such line there, on a line or a site no longer listed, and where the year is not known. */
+  joined_list: JoinedList | null;
   /** Whom or what the place commemorates, off its subject line (#2144, #2650): the Lincoln Memorial names Abraham Lincoln. Empty where the runs of Public art and Monuments & memorials name nobody. */
   commemorates: ExperienceDetailCommemoratesItem[];
   /** The people and figures a work depicts, off its subject line (#2404, #2436, #2650): Christ the Redeemer names Jesus Christ, the Republic Monument its five founders. Nobody the place commemorates is named again. A curator's list where they corrected it (#2421). Empty where the reading names none, and where the curator said it shows no named figure. */
@@ -5348,6 +5360,8 @@ export interface ExperienceLocationDetail {
   unread: boolean;
   /** Whether that unread part is one a curator turned down (#859): publishing does not show it, asking about it again does first. Always false on a reader's read. */
   refused: boolean;
+  /** When a World Heritage site's part joined the List, off its line of UNESCO's list in this site (#3560). Null where it holds no such line, where the line or the site is no longer listed, where the year is not known, and on any other pin. */
+  joined_list: JoinedList | null;
 }
 
 /**
