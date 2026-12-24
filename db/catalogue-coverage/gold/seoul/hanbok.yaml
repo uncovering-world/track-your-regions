@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hanbok
+ids: {wikidata: Q701069}
+statements:
+  name: Wearing hanbok to the palaces
+  alias: [Hanbok rental, Hanbok experience, 한복 체험, 한복 대여]
+  shape: none
+  placed_in: {value: South Korea > Seoul, source: "https://english.visitseoul.net/editorspicks/wearhanbokvisitpalaces/ENN015747"}
+  held_at:
+    - {value: gyeongbokgung, source: "https://english.visitseoul.net/editorspicks/wearhanbokvisitpalaces/ENN015747"}
+    - {value: changdeokgung, source: "https://english.visitseoul.net/editorspicks/wearhanbokvisitpalaces/ENN015747"}
+    - {value: changgyeonggung, source: "https://english.visitseoul.net/editorspicks/wearhanbokvisitpalaces/ENN015747"}
+    - {value: deoksugung, source: "https://english.visitseoul.net/editorspicks/wearhanbokvisitpalaces/ENN015747"}
+    - {value: gyeonghuigung, source: "https://english.visitseoul.net/editorspicks/wearhanbokvisitpalaces/ENN015747"}
+  access: {value: open, source: "https://english.visitseoul.net/editorspicks/wearhanbokvisitpalaces/ENN015747", note: "a rental of some four hours for 15,000-20,000 won with hair ornament and purse, a fur vest 3,000-5,000 won more (page of September 2026); in one shop from 10,000 won, 9:30-19:00 (https://english.visitseoul.net/entertainment/Hanbok-That-Day/ENP027997). Who wears it enters the palaces free, foreigners too: a jacket with a crossed collar and a skirt or trousers that go with it; a jacket over jeans does not count (https://royal.khs.go.kr/ROYAL/contents/R705000000.do)"}
+  picture: "Muslim Women in Hanbok visiting the Gyeongbokgung Palace.jpg"
+kinds:
+  costume-dressing: {}
+sources:
+  - "https://english.visitseoul.net/editorspicks/wearhanbokvisitpalaces/ENN015747"
+  - "https://english.visitseoul.net/entertainment/Hanbok-That-Day/ENP027997"
+  - "https://royal.khs.go.kr/ROYAL/contents/R705000000.do"
+  - "https://en.wikipedia.org/wiki/Hanbok"
+  - "https://ko.wikipedia.org/wiki/한복"
+unmodelled:
+  - fact: "Many shops in Seoul, round the palaces and in the underground arcade of Euljiro, rent hanbok by the hour"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at names the palaces it is worn to, and no source closes the list of the shops"
+notes: |
+  Visitors hire Korean dress for an afternoon, short jacket and wide skirt or trousers, and walk the palaces in it for photographs; the palaces let them in free, on
+  holidays too. Koreans wear it now for weddings and feasts; the wish to be seen in it at the palaces came with young women and foreign guests.
+  The Wikidata item is that of the dress itself, which is wider than this custom.

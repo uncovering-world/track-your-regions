@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jogyesa
+ids: {wikidata: Q488824}
+statements:
+  name: Jogyesa
+  alias: [Jogyesa Temple, Jogye Temple, 조계사, 曹溪寺]
+  shape: area
+  location: {lat: 37.57391, lon: 126.9819}
+  placed_in: South Korea > Seoul
+  stood: {from: "1938", source: "https://www.jogyesa.kr/about/history.php", note: "on this ground; the temple began in 1910 as Gakhwangsa in another spot near by. The articles have a temple of 1395 here, which the temple's own history does not tell"}
+  founded: {from: "1910", source: "https://www.jogyesa.kr/about/history.php", note: "as Gakhwangsa, by monks who wanted a Korean Buddhism free of the Japanese one; Taegosa from 1938 and Jogyesa from 1954"}
+  construction: {from: "1937", until: "1938-10-25", source: "https://www.jogyesa.kr/about/history.php", note: "Daeungjeon, the main hall, put up from the timbers of a hall of the Bocheongyo sect in Jeongeup; until is the day of its opening"}
+  use: {value: Buddhist temple, from: "1938-10-25", source: "https://www.jogyesa.kr/about/history.php", note: "the head temple of the Jogye Order"}
+  access: {value: open, source: "https://www.jogyesa.kr/about/history.php", note: "the grounds at any hour, for all, Buddhist or not; the hours of the halls go by the services (https://english.visitseoul.net/attractions/Jogyesa-Temple/ENP002586, page of September 2026). No page read says how to dress. A temple stay is offered in English (https://www.jogyesa.kr/eng/index.php)"}
+  visible: something
+  address: "55 Ujeongguk-ro, Jongno-gu, Seoul"
+  website: https://www.jogyesa.kr/eng/index.php
+  wikipedia_url: https://en.wikipedia.org/wiki/Jogyesa
+  picture: "Jogyesa Temple (1509839597).jpg"
+  outline: {osm: way/223157537}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://www.jogyesa.kr/about/history.php"
+  - "https://www.jogyesa.kr/eng/index.php"
+  - "https://en.wikipedia.org/wiki/Jogyesa"
+  - "https://ko.wikipedia.org/wiki/조계사"
+  - "https://de.wikipedia.org/wiki/Jogyesa"
+  - "https://english.visitseoul.net/attractions/Jogyesa-Temple/ENP002586"
+unmodelled: []
+notes: |
+  The head temple of Korea's largest Buddhist order, in the middle of the old city: a great hall of 1938 with carved lattice doors, a courtyard, and two old trees,
+  a pagoda tree of some 26 m and a white pine, a natural monument, both held to be 500 years old. Before Buddha's birthday lanterns are
+  hung here, and the Lotus Lantern Festival is held at the temple and along Jongno.

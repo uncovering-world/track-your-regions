@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seodaemun-prison
+ids: {wikidata: Q488571}
+statements:
+  name: Seodaemun Prison History Hall
+  alias: [Seodaemun Prison, Seodaemun Prison Museum, 서대문형무소, 서대문형무소역사관, 西大門刑務所]
+  shape: area
+  location: {lat: 37.57442, lon: 126.95663}
+  placed_in: South Korea > Seoul
+  stood: {from: "1908", source: "https://en.wikipedia.org/wiki/Seodaemun_Prison", note: "11 of its 98 buildings are left; most of those built after 1945 and the southern part were pulled down after it was shut"}
+  founded: {from: "1998-11-05", source: "https://en.wikipedia.org/wiki/Seodaemun_Prison", note: "the History Hall; the Korean article gives this date in its first lines and, in its text, 5 November 1988"}
+  construction:
+    - {from: "1907", until: "1908", source: "https://en.wikipedia.org/wiki/Seodaemun_Prison", note: "opened on 21 October 1908; the Korean article has the first buildings, of wood for some 500 prisoners, done around August 1907"}
+    - {until: "1916~", source: "https://ko.wikipedia.org/wiki/서대문형무소", note: "the house of execution, of wood; the year is presumed"}
+    - {until: "1923", source: "https://ko.wikipedia.org/wiki/서대문형무소", note: "the main building, once the offices and now the exhibition"}
+    - {until: "192X", source: "https://ko.wikipedia.org/wiki/서대문형무소", note: "the central guard house, of the middle of the 1920s, and cell block 9"}
+  use:
+    - {value: prison, from: "1908-10-21", until: "1987", source: "https://en.wikipedia.org/wiki/Seodaemun_Prison", note: "under the Japanese until 1945, then of the South Korean state"}
+    - {value: museum, from: "1998-11-05", source: "https://en.wikipedia.org/wiki/Seodaemun_Prison"}
+  access: {value: open, source: "https://english.visitseoul.net/attractions/Seodaemun-Prison-History-Hall/ENP001831", note: "as of September 2026: 9:30-18:00 in March-October, to 17:00 in November-February; 3,000 won, 1,500 from 13 to 18, 1,000 from 7 to 12, free to 6 and from 65"}
+  season_rule: {value: "Closed on Mondays, on 1 January, at the Lunar New Year and at Chuseok", source: "https://english.visitseoul.net/attractions/Seodaemun-Prison-History-Hall/ENP001831"}
+  visible: something
+  address: "251 Tongil-ro, Seodaemun-gu, Seoul"
+  website: {value: "https://sphh.sscmc.or.kr/_eng/", source: "https://english.visitseoul.net/attractions/Seodaemun-Prison-History-Hall/ENP001831", note: "not opened: the site did not answer"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Seodaemun_Prison
+  picture: "Overview of the Old Seodaemun Prison (구서대문형무소).jpg"
+kinds:
+  history-museums: {}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Seodaemun_Prison"
+  - "https://english.visitseoul.net/attractions/Seodaemun-Prison-History-Hall/ENP001831"
+  - "https://ko.wikipedia.org/wiki/서대문형무소"
+  - "https://de.wikipedia.org/wiki/Seodaemun-Gefängnis"
+  - "https://www.koreatimes.co.kr/lifestyle/koreanheritage/20260810/seoul-district-marks-81st-liberation-day-at-historic-prison-complex"
+unmodelled:
+  - fact: "Yu Gwan-sun, an activist of the March First Movement, died of torture in Seodaemun Prison in 1920"
+    class: person-tie
+    missing: "where a person died, and when"
+  - fact: "Kim Ku, a leader of the struggle for independence, was imprisoned in Seodaemun Prison in 1911"
+    class: person-tie
+    missing: "where a person was held, and when"
+notes: |
+  The prison the Japanese built for those who fought their rule, in red brick, enlarged so that one post could watch the cells. About 3,000 people were
+  held in it after the March First Movement of 1919. One walks through the cells, the cells in the basement where prisoners were tortured, the place of execution and the tunnel by which the
+  dead were taken out. Independent Korea used it for another 42 years; the presidents Kim Dae-jung and Moon Jae-in were held in it,
+  eight men of the People's Revolutionary Party case were executed here in April 1975, and in May 1980 Kim Jae-gyu, who had killed President Park Chung Hee.
+  When the North's army left Seoul at the end of September 1950 it killed at least 1,000 of the prisoners it held here. Much of what told of that second time went with the pulling down.
+  It lies in Seodaemun Independence Park, opened in 1992. The second floor of the main building was shut from November 2025 to February 2026 for work on
+  its roof. The house was open in August 2026, when the district held its festival here on the 15th and 16th.

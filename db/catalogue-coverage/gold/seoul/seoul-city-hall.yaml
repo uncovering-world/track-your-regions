@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seoul-city-hall
+ids: {wikidata: Q623908}
+statements:
+  name: Seoul City Hall
+  alias: [Seoul Metropolitan Government Building, 서울특별시청사, 서울시청, 신청사, 서울特別市 廳舍]
+  shape: point
+  location: {lat: 37.56641, lon: 126.97782}
+  placed_in: South Korea > Seoul
+  stood: {from: "1926-01-30", source: "https://ko.wikipedia.org/wiki/서울특별시청사", note: "the old hall, which stands before the new one of 2012"}
+  construction:
+    - {from: "1924", until: "1926-01-30", source: "https://ko.wikipedia.org/wiki/서울특별시청사", note: "the old hall, built as the city office of the Japanese time; the English article has 1925"}
+    - {from: "2008-05-20", until: "2012-08-29", source: "https://ko.wikipedia.org/wiki/서울특별시청사", note: "the new hall of glass behind it, 13 floors above the ground"}
+  maker:
+    - {value: Yoo Kerl, role: architect, source: "https://en.wikipedia.org/wiki/Seoul_City_Hall", note: "of the new hall, with his office iArc, chosen on 18 February 2008"}
+    - {value: Iwatsuki Yoshiyuki, role: architect, source: "https://ko.wikipedia.org/wiki/서울특별시청사", note: "of the old hall, an official of the Government-General; the page writes his name in Hangul"}
+  use:
+    - {value: city hall, from: "1926", until: "2008-05", source: "https://ko.wikipedia.org/wiki/서울특별시청사", note: "in the old hall; its end by the page on the old mayors' office (https://english.visitseoul.net/attractions/formermayorsoffice/ENP678cv8)"}
+    - {value: city hall, from: "2012-09-01", source: "https://ko.wikipedia.org/wiki/서울특별시청사", note: "in the new hall"}
+    - {value: public library, from: "2012-10-26", source: "https://ko.wikipedia.org/wiki/서울특별시청사", note: "the Seoul Metropolitan Library, in the old hall"}
+  access: {value: open, source: "https://english.visitseoul.net/walking-tour/Tong-TongTour-CityHall/ENN041144", note: "tours of both halls from Tuesday to Sunday but not on public holidays, in English at 14:00 on Tuesdays, Thursdays, Saturdays and Sundays (page of July 2026). The old mayors' office on the library's third floor 9:00-18:00, shut on Mondays and public holidays (https://english.visitseoul.net/attractions/formermayorsoffice/ENP678cv8)"}
+  visible: something
+  address: "110 Sejong-daero, Jung-gu, Seoul"
+  website: {value: "https://english.visitseoul.net/walking-tour/Tong-TongTour-CityHall/ENN041144", source: "https://english.visitseoul.net/walking-tour/Tong-TongTour-CityHall/ENN041144"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Seoul_City_Hall
+  picture: "Seoul City Hall 20190608 005.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/서울특별시청사"
+  - "https://en.wikipedia.org/wiki/Seoul_City_Hall"
+  - "https://english.visitseoul.net/walking-tour/Tong-TongTour-CityHall/ENN041144"
+  - "https://english.visitseoul.net/attractions/formermayorsoffice/ENP678cv8"
+  - "https://www.koreatimes.co.kr/lifestyle/arts-theater/20260714/seoul-to-open-sejong-center-rooftop-as-public-garden-with-palace-views"
+unmodelled: []
+notes: |
+  Two halls, one behind the other, on Seoul Plaza: the one of the Japanese time and a wave of glass that leans over it, drawn after the eaves of a Korean house. A first
+  design of 19 storeys was dropped, and the next cut from 22 to 13 for the sake of Deoksugung across the road.
+  In the lobby is a garden that climbs the wall, 1,516 m² with over 70,000 plants, by Guinness the largest of its kind in 2013. A viewing room on the ninth
+  floor, Sky Observatory, opened in 2026 with a lift of its own and looks down on Deoksugung.

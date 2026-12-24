@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-palace-museum
+ids: {wikidata: Q335998}
+statements:
+  name: National Palace Museum of Korea
+  alias: [National Palace Museum, 국립고궁박물관, 國立古宮博物館]
+  shape: point
+  location: {lat: 37.57667, lon: 126.97528}
+  placed_in: South Korea > Seoul
+  within: {value: gyeongbokgung, source: "https://de.wikipedia.org/wiki/National_Palace_Museum_of_Korea", note: "in the south-west corner of the palace's grounds"}
+  founded: {from: "1992-10-30", source: "https://ko.wikipedia.org/wiki/국립고궁박물관", note: "as the Royal Museum, in Seokjojeon of Deoksugung; its name of today was chosen in March 2005. The article goes back to the Imperial Museum of 1908 in Changgyeonggung"}
+  stood: true
+  construction: {until: "1996-12", source: "https://ko.wikipedia.org/wiki/국립중앙박물관", note: "a teaching hall beside the government-general building altered and enlarged for the National Museum of Korea; no page read gives the year it was first built"}
+  use:
+    - {value: national museum, from: "1996-12", until: "2005", source: "https://ko.wikipedia.org/wiki/국립중앙박물관", note: "the National Museum's house for the time between the old government-general building and Yongsan, where it opened in 2005"}
+    - {value: museum, from: "2005-08-15", source: "https://ko.wikipedia.org/wiki/국립고궁박물관", note: "the palace museum; all of its halls open since November 2007"}
+  access: {value: open, source: "https://www.gogung.go.kr/gogung/main/contents.do?menuNo=800011", note: "as of December 2026: free; 9:30-17:30, last entry 17:00; on Saturdays and the last Wednesday of the month to 21:00, last entry 20:30"}
+  season_rule: {value: "Every day but 1 January, the day of Seollal (the lunar new year), the day of Chuseok and the last Monday of the month", source: "https://www.gogung.go.kr/gogung/main/contents.do?menuNo=800011", note: "when that Monday is a public holiday, on the day after the holiday"}
+  visible: something
+  address: "12 Hyoja-ro, Jongno-gu, Seoul"
+  website: https://www.gogung.go.kr/
+  wikipedia_url: https://en.wikipedia.org/wiki/National_Palace_Museum_of_Korea
+  picture: "National Palace Museum of Korea 20240409 004.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://de.wikipedia.org/wiki/National_Palace_Museum_of_Korea"
+  - "https://ko.wikipedia.org/wiki/국립고궁박물관"
+  - "https://ko.wikipedia.org/wiki/국립중앙박물관"
+  - "https://www.gogung.go.kr/gogung/main/contents.do?menuNo=800011"
+  - "https://www.gogung.go.kr/"
+  - "https://en.wikipedia.org/wiki/National_Palace_Museum_of_Korea"
+  - "https://english.visitseoul.net/attractions/National-Palace-Museum-of-Korea/ENP020550"
+unmodelled: []
+notes: |
+  What was kept in the Joseon palaces, brought together in one house: robes, jewels, seals, letters of the kings, books of the state rites, a
+  rain gauge's stone and the car of the last emperor, Sunjong, a Cadillac of 1918. The city's guide counts some 45,000 things, the Korean article 90,000.
+  Its door is by Gwanghwamun, the palace's main gate. In 2011 the books of royal rites taken to Japan in 1922 came back to it.

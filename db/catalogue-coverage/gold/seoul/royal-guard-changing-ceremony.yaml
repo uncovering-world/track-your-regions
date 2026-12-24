@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: royal-guard-changing-ceremony
+statements:
+  name: Changing of the royal guard at Gyeongbokgung
+  alias: [Changing of the Royal Palace Guard Ceremony, Royal Palace Guard Ceremony, 수문장 교대의식]
+  shape: none
+  placed_in: {value: South Korea > Seoul, source: judgement, note: "the palace's"}
+  held_at: {value: gyeongbokgung, source: "https://www.kh.or.kr/cms/content/view/221", note: "before Gwanghwamun, the main gate, and in the court of Heungnyemun behind it"}
+  season_rule: {value: "Every day but Tuesday, when the palace is shut", source: "https://royal.khs.go.kr/ROYAL/contents/R702000000.do", note: "the palace's day; the ceremony's own page gives Tuesday only for its telephone"}
+  access: {value: open, source: "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20260130142359664399", note: "as of 2026: the changing at 10:00 and 14:00, 20 minutes; guard duty at Gwanghwamun at 11:00 and 13:00, 10 minutes; public training of the guards at 9:35 and 13:35, 15 minutes (https://www.kh.or.kr/cms/content/view/221). Called off in rain and great heat, as from 5 August 2026 (https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20260805101620256683) to the 7th (https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20260807173823045228). One does not touch the guards' arms nor speak to them for a photograph, nor walk through their ranks (https://www.kh.or.kr/cms/content/view/223)"}
+  website: https://www.kh.or.kr/cms/content/view/217
+  picture: "Gyeongbokgung Palace Changing of the Guard Ceremony 2019 (7).jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://www.kh.or.kr/cms/content/view/221"
+  - "https://www.kh.or.kr/cms/content/view/223"
+  - "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20260130142359664399"
+  - "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20260805101620256683"
+  - "https://www.kh.or.kr/cms/content/view/217"
+  - "https://en.wikipedia.org/wiki/Gyeongbokgung"
+  - "https://royalguard.kr/content/royalguard"
+  - "https://royalguard.kr/content/sungnyemun_gate"
+  - "https://royalguard.kr/cancel_notice"
+  - "https://www.kh.or.kr/cms/content/view/218"
+  - "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20260807173823045228"
+  - "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20260108140419358925"
+  - "https://royalguard.kr/royalguard_process"
+  - "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+  - "https://ko.wikipedia.org/wiki/광화문"
+unmodelled:
+  - fact: "The changing of the royal guard at Gyeongbokgung in Seoul has been played since 2002 (https://www.kh.or.kr/cms/content/view/217)"
+    class: first-date
+    missing: "a start of an activity, which states no stood"
+notes: |
+  A re-enactment by the Korea Heritage Agency: guards in the dress of the early Joseon army, with drum, horns and flags, hand over
+  the watch at the main gate. Its model is the office of the gate commander (sumunjang), set up in 1469. Since the terrace before
+  Gwanghwamun was rebuilt in 2023 the changing is held there.
+  In spring and autumn (March-May, September-November) the guards also march at 15:00, on Saturdays inside the palace, on Sundays
+  and holidays from the gate to Insadong. In October comes Cheopjong, a muster of the king's guard.
+  The city of Seoul has played another at Daehanmun of Deoksugung since 1996, every day but Monday at 11:00 and 14:00, and a watch at Sungnyemun
+  every day but Monday from 10:00 to 15:40 (https://royalguard.kr/content/sungnyemun_gate); on many days of December 2026 one or the other was called off
+  (https://royalguard.kr/cancel_notice).

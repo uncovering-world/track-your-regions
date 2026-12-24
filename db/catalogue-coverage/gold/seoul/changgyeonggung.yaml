@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: changgyeonggung
+ids: {wikidata: Q482852}
+statements:
+  name: Changgyeonggung
+  alias: [Changgyeonggung Palace, Changgyeong Palace, Changgyeongwon, Suganggung, 창경궁, 창경원, 昌慶宮]
+  shape: area
+  location: {lat: 37.57843, lon: 126.99598}
+  placed_in: South Korea > Seoul
+  stood:
+    - {from: "1483", until: "1592", reason: destroyed, source: "https://royal.khs.go.kr/ENG/contents/E103010000.do", note: "built on the site of Suganggung, the palace of 1418 for the retired King Taejong; burnt in the Japanese invasion"}
+    - {from: "1616", source: "https://royal.khs.go.kr/ENG/contents/E103010000.do", note: "the fires of 1624 and 1830 took many halls, not all"}
+  construction:
+    - {from: "1615", until: "1616", source: "https://ko.wikipedia.org/wiki/창경궁", note: "the palace built anew. Myeongjeongjeon, the throne hall, the oldest left in a Joseon palace, the gate Honghwamun and the bridge Okcheongyo are of this time (https://royal.khs.go.kr/ROYAL/contents/R404000000.do); the articles have the bridge as first built in 1483"}
+    - {until: "1633", source: "https://royal.khs.go.kr/ENG/contents/E103010000.do", note: "the inner court, burnt in Yi Gwal's rebellion of 1624"}
+    - {until: "1834", source: "https://royal.khs.go.kr/ENG/contents/E103010000.do", note: "the main halls, after the fire of 1830: Tongmyeongjeon, Hwangyeongjeon, Gyeongchunjeon"}
+    - {from: "1907", until: "1909", source: "https://ko.wikipedia.org/wiki/창경궁", note: "the great greenhouse, the first of Korea in the Western way, of iron, wood and glass"}
+    - {until: "1986-08", source: "https://ko.wikipedia.org/wiki/창경궁", note: "Munjeongjeon and the galleries round the court of the throne hall, built again after the zoo was cleared away; shown on 23 August 1986"}
+  maker: {value: Fukuba, role: architect, source: "https://ko.wikipedia.org/wiki/창경궁", note: "of the greenhouse; the page has him as a Japanese and gives the surname alone. A French firm built it"}
+  use:
+    - {value: royal palace, from: "1483", until: "1592", source: "https://royal.khs.go.kr/ENG/contents/E103010000.do", note: "built by King Seongjong for three widowed queens, and mostly lived in by the royal family"}
+    - {value: royal palace, from: "1616", until: "1907", source: "https://royal.khs.go.kr/ENG/contents/E103010000.do", note: "the owner's page has the palace lose its dignity when Sunjong came to the throne"}
+    - {value: zoo and botanical garden, from: "1909", until: "1983", source: "https://royal.khs.go.kr/ENG/contents/E103010000.do", note: "set up under Japan; a park named Changgyeongwon from 1911. Shut at the end of 1983, the animals moved to Seoul Grand Park (https://ko.wikipedia.org/wiki/창경궁)"}
+    - {value: monument open to the public, from: "1986-08-23", source: "https://ko.wikipedia.org/wiki/창경궁"}
+  access: {value: open, source: "https://royal.khs.go.kr/ROYAL/contents/R702000000.do", note: "as of December 2026: 9:00-21:00, last entry 20:00. 1,000 won, foreigners the same; free to 24 and from 65 for Koreans, to 18 and from 65 for foreigners (https://royal.khs.go.kr/ROYAL/contents/R703000000.do), for whoever wears hanbok (https://royal.khs.go.kr/ROYAL/contents/R705000000.do), and for all on every Wednesday since 7 October 2026 (https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&id=20260528151556017843&schBcid=notice01). From December to February the greenhouse is shut in the evening (https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&id=20261130132808983310&schBcid=notice01). A joint ticket of 6,000 won lets into the four palaces and Jongmyo within six months. Tours in English, for foreigners, at 11:00 and 15:00 from Tuesday to Sunday (https://royal.khs.go.kr/ROYAL/contents/R706030000.do)"}
+  season_rule: {value: "Closed on Mondays; when a public holiday falls on one, on the next day that is none", source: "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"}
+  closure: {from: "1983-12-31", until: "1986-08-23", source: "https://ko.wikipedia.org/wiki/창경궁", note: "while the zoo was cleared away and the throne hall's court built again"}
+  visible: something
+  address: "185 Changgyeonggung-ro, Jongno-gu, Seoul"
+  website: https://royal.khs.go.kr/ENG/contents/E103010000.do
+  wikipedia_url: https://en.wikipedia.org/wiki/Changgyeonggung
+  picture: "Korea-Seoul-Changgyeonggung-Myeongjeongjeon-01.jpg"
+  outline: {osm: way/380863257}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://royal.khs.go.kr/ENG/contents/E103010000.do"
+  - "https://ko.wikipedia.org/wiki/창경궁"
+  - "https://royal.khs.go.kr/ROYAL/contents/R404000000.do"
+  - "https://ko.wikipedia.org/wiki/창경궁_대온실"
+  - "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R703000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R705000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&id=20260528151556017843&schBcid=notice01"
+  - "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&id=20261130132808983310&schBcid=notice01"
+  - "https://royal.khs.go.kr/ROYAL/contents/R706030000.do"
+  - "https://en.wikipedia.org/wiki/Changgyeonggung"
+  - "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20260227165959365512"
+  - "https://royal.khs.go.kr/ROYAL/contents/R402000000.do?schM=view&schBcid=normal1&id=20250926105201368207"
+  - "https://de.wikipedia.org/wiki/Changgyeonggung"
+  - "https://ko.wikipedia.org/wiki/홍화문"
+  - "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20260902131858531105"
+unmodelled:
+  - fact: "The south of Changgyeonggung, where the court offices and stables stood, has been shut since 22 September 2025 until its rebuilding is done; the gate Seoninmun and the stone Gwancheondae are left open (https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20260227165959365512)"
+    class: part-state
+    missing: "a closure of a part of a place, with its dates"
+  - fact: "Crown Prince Sado was shut in a rice chest by his father, King Yeongjo, in the court before Munjeongjeon of Changgyeonggung in 1762, and died there (https://royal.khs.go.kr/ROYAL/contents/R404000000.do)"
+    class: person-tie
+    missing: "where a person died, and when"
+  - fact: "King Jeongjo was born in Gyeongchunjeon of Changgyeonggung in 1752 (https://royal.khs.go.kr/ROYAL/contents/R404000000.do) and died in Yeongchunheon there (https://ko.wikipedia.org/wiki/창경궁)"
+    class: person-tie
+    missing: "where a person was born and died, and when; both halls there now were rebuilt in 1834"
+notes: |
+  The palace on the east side of Changdeokgung, with which it made one royal quarter, Donggwol, the Eastern Palace. Its throne hall looks
+  east, not south, for the lie of the ground. The gate Honghwamun was first built with the palace. King Yeongjo asked the people before it
+  what they thought of a tax law, and King Jeongjo handed out rice there.
+  Under Japan it was a pleasure ground: cherry trees by the thousand were planted in 1922, and from 1924 people came to see them at night.
+  The pond Chundangji got its shape of a gourd in 1909. On 26 April 2006 a man set fire to Munjeongjeon; only its doors burnt.
+  Since 30 September 2025 the hall Jipbokheon has held a standing exhibition on the palace.
+  The hall Jipbokheon has shown the palace's history since 30 September 2025 (https://royal.khs.go.kr/ROYAL/contents/R402000000.do?schM=view&schBcid=normal1&id=20250926105201368207). In 2026 the evening visits stopped from
+  10 to 15 November for a show.

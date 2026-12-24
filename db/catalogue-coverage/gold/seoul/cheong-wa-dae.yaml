@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cheong-wa-dae
+ids: {wikidata: Q494577}
+statements:
+  name: Cheong Wa Dae
+  alias: [Blue House, Cheongwadae, Gyeongmudae, 청와대, 경무대, 靑瓦臺]
+  shape: area
+  location: {lat: 37.58669, lon: 126.97486}
+  placed_in: South Korea > Seoul
+  stood: {from: "1939-09-20", source: "https://ko.wikipedia.org/wiki/청와대", note: "the first main house, for the Japanese governor-general; it was pulled down on 15 October 1993, by the same article's text in November, when the new ones stood already"}
+  construction:
+    - {from: "1937-03-22", until: "1939-09-20", source: "https://ko.wikipedia.org/wiki/청와대", note: "the first main house, gone since 1993"}
+    - {until: "1968", source: "https://ko.wikipedia.org/wiki/청와대", note: "the garden Nokjiwon, made larger in 1985"}
+    - {until: "1969", source: "https://ko.wikipedia.org/wiki/청와대", note: "the second of the staff's houses, Yeomingwan; the third is of 1972"}
+    - {from: "1978-01", until: "1978-12", source: "https://ko.wikipedia.org/wiki/청와대", note: "Yeongbingwan, the state guest house"}
+    - {from: "1982-11", until: "", source: "https://ko.wikipedia.org/wiki/청와대", note: "Sangchunjae, a hanok for foreign guests, done in half a year"}
+    - {until: "1990-09-29", source: "https://ko.wikipedia.org/wiki/청와대", note: "Chunchugwan, the press house"}
+    - {until: "1990-10-25", source: "https://ko.wikipedia.org/wiki/청와대", note: "the president's residence"}
+    - {from: "1989-07-22", until: "1991-09-04", source: "https://ko.wikipedia.org/wiki/청와대", note: "the main building of today, under a roof of 150,000 blue tiles"}
+    - {from: "2004-05", until: "2004-12", source: "https://ko.wikipedia.org/wiki/청와대", note: "the first of the staff's houses, with an office of the president"}
+    - {until: "2009-02", source: "https://ko.wikipedia.org/wiki/청와대", note: "Yeonpungmun, the visitors' gatehouse"}
+  maker: {value: Hyundai Engineering & Construction, role: builder, source: "https://ko.wikipedia.org/wiki/청와대", note: "the infobox"}
+  use:
+    - {value: governor-general's residence, from: "1939", until: "1945", source: "https://ko.wikipedia.org/wiki/청와대", note: "of three Japanese governors-general"}
+    - {value: military governor's residence, from: "1945", until: "1948", source: "https://en.wikipedia.org/wiki/Cheong_Wa_Dae", note: "of John Hodge, of the United States Army Military Government in Korea"}
+    - {value: president's office and residence, from: "1948", until: "2022-05-09", source: "https://www.koreatimes.co.kr/southkorea/politics/20261206/how-cheong-wa-dae-became-presidential-home-again"}
+    - {value: monument open to the public, from: "2022-05-10", until: "2025-07-31", source: "https://english.visitseoul.net/editorspicks/The-blue-house-open/ENN016696", note: "opened on the day President Yoon Suk Yeol took office; about 8.52 million visitors until the last tours (https://www.koreatimes.co.kr/southkorea/politics/20261206/how-cheong-wa-dae-became-presidential-home-again)"}
+    - {value: president's office and residence, from: "2025-12-29", source: "https://www.koreatimes.co.kr/southkorea/politics/20261206/how-cheong-wa-dae-became-presidential-home-again", note: "President Lee Jae Myung works here since that day and has lived here since 6 December 2026"}
+  closure: {from: "2025-08-01", source: "https://www.koreatimes.co.kr/southkorea/politics/20261206/how-cheong-wa-dae-became-presidential-home-again", note: "to visitors, for repairs and for safety before the president's return; as of 1 August 2025 no date was set for letting some in again (https://www.koreatimes.co.kr/amp/southkorea/society/20250801/cheong-wa-dae-closed-to-public-for-maintenance-ahead-of-lees-return-to-historic-presidential-office)"}
+  access: {value: none, source: "https://www.koreatimes.co.kr/southkorea/politics/20261206/how-cheong-wa-dae-became-presidential-home-again", note: "as of December 2026: no tours since 31 July 2025"}
+  visible: something
+  address: "1 Cheongwadae-ro, Jongno-gu, Seoul"
+  website: {value: "https://en.president.go.kr/eng/index.do", source: "https://english.visitseoul.net/attractions/Cheongwadae/ENP005538", note: "the president's office, the address the city's guide gives; not opened"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Cheong_Wa_Dae
+  picture: "Blue House Seoul 3.jpg"
+  outline: {osm: way/539791492}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/청와대"
+  - "https://www.koreatimes.co.kr/southkorea/politics/20261206/how-cheong-wa-dae-became-presidential-home-again"
+  - "https://english.visitseoul.net/editorspicks/The-blue-house-open/ENN016696"
+  - "https://www.koreatimes.co.kr/amp/southkorea/society/20250801/cheong-wa-dae-closed-to-public-for-maintenance-ahead-of-lees-return-to-historic-presidential-office"
+  - "https://english.visitseoul.net/attractions/Cheongwadae/ENP005538"
+  - "https://en.wikipedia.org/wiki/Cheong_Wa_Dae"
+  - "https://de.wikipedia.org/wiki/Blaues_Haus"
+unmodelled:
+  - fact: "President Park Chung Hee of South Korea was killed on 26 October 1979 in a safe house beside Cheong Wa Dae, where the park Mugunghwa Dongsan has been since 1993 (https://en.wikipedia.org/wiki/Cheong_Wa_Dae)"
+    class: person-tie
+    missing: "where a person died, and when"
+notes: |
+  The seat of South Korea's president, behind Gyeongbokgung at the foot of Bugaksan, on what was the palace's back garden; a royal villa of the
+  Goryeo kings stood hereabouts from 1104. President Yun Po-sun gave it the name of today, "house of blue tiles", in 1960; before that it was Gyeongmudae.
+  In January 1968 a North Korean band sent to kill President Park Chung Hee was stopped close by. President Yoon Suk Yeol moved the office
+  to Yongsan in 2022 and let the public in. The city's guide, edited in September 2026, still gives the hours of the
+  tours beside the note that they stopped.
+  The Korean article gives the grounds 253,505 m²; the English one has about 250,000.

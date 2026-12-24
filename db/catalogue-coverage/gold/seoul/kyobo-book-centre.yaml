@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kyobo-book-centre
+ids: {wikidata: Q489774}
+statements:
+  name: Kyobo Book Centre, Gwanghwamun
+  alias: [Kyobo Bookstore, Kyobo Bookstore Gwanghwamun, 교보문고 광화문점]
+  shape: point
+  location: {value: {lat: 37.57096, lon: 126.97793}, source: "https://english.visitseoul.net/entertainment/Kyobo-Bookstore-Gwanghwamun-Branch/ENP040172"}
+  placed_in: {value: South Korea > Seoul, source: "https://en.wikipedia.org/wiki/Kyobo_Book_Centre"}
+  use: {value: bookshop, from: "1981-06", source: "https://en.wikipedia.org/wiki/Kyobo_Book_Centre", note: "the first shop of the firm, which was founded in December 1980"}
+  closure: {from: "2010-04", until: "2010-08-27", source: "https://en.wikipedia.org/wiki/Kyobo_Book_Centre", note: "for rebuilding"}
+  access: {value: open, source: "https://english.visitseoul.net/entertainment/Kyobo-Bookstore-Gwanghwamun-Branch/ENP040172", note: "9:30-22:00; the page was edited in October 2026"}
+  season_rule: {value: "Every day but the day of Seollal (the lunar new year) and the day of Chuseok", source: "https://english.visitseoul.net/entertainment/Kyobo-Bookstore-Gwanghwamun-Branch/ENP040172"}
+  visible: something
+  address: "Kyobo Life Building, basement, 1 Jong-ro, Jongno-gu, Seoul"
+  website: {value: "https://www.kyobobook.co.kr/", source: "https://english.visitseoul.net/entertainment/Kyobo-Bookstore-Gwanghwamun-Branch/ENP040172", note: "its site refuses programs"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Kyobo_Book_Centre
+  picture: "Kyobo Book Centre entrance.JPG"
+kinds:
+  shops: {}
+sources:
+  - "https://english.visitseoul.net/entertainment/Kyobo-Bookstore-Gwanghwamun-Branch/ENP040172"
+  - "https://en.wikipedia.org/wiki/Kyobo_Book_Centre"
+  - "https://ko.wikipedia.org/wiki/교보문고"
+unmodelled: []
+notes: |
+  The main shop of the country's largest chain of bookshops, a whole floor under the head office of an insurance company beside Gwanghwamun Square. The English article
+  counts 2.3 million volumes. People come to sit and read too: since 17 November 2015 at a table cut from a kauri tree 50,000 years old,
+  with room for about a hundred.
+  Wikidata's item is the chain, with this shop as its first; the shop has none of its own.

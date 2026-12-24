@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sejong-center
+ids: {wikidata: Q496974}
+statements:
+  name: Sejong Center for the Performing Arts
+  alias: [Sejong Center, Sejong Cultural Center, 세종문화회관, 世宗文化會館]
+  shape: point
+  location: {lat: 37.5725, lon: 126.9756}
+  placed_in: South Korea > Seoul
+  stood: {from: "1978-04-14", source: "https://ko.wikipedia.org/wiki/세종문화회관"}
+  construction:
+    - {from: "1974-01", until: "1978-04-14", source: "https://ko.wikipedia.org/wiki/세종문화회관"}
+    - {until: "2006-08", source: "https://ko.wikipedia.org/wiki/세종문화회관", note: "the Chamber Hall"}
+    - {until: "2018-11", source: "https://ko.wikipedia.org/wiki/세종문화회관", note: "S Theater, a black box of some 300 seats"}
+  maker:
+    - {value: Um Duk-moon, role: architect, source: "https://en.wikipedia.org/wiki/Sejong_Center"}
+    - {value: Pyung Goo Rhee, role: architect, source: "https://en.wikipedia.org/wiki/Sejong_Center"}
+  use: {value: concert hall and theatre, from: "1978-04-14", source: "https://ko.wikipedia.org/wiki/세종문화회관", note: "home of the city's companies of music, dance, theatre and opera"}
+  access: {value: open, source: "https://www.sejongpac.or.kr/portal/main/contents.do?menuNo=200357", note: "with a ticket for a performance or a show in its art halls. A tour behind the stage for foreigners, in English, since May 2026 (https://www.koreatimes.co.kr/lifestyle/arts-theater/20260410/inside-sejong-center-new-backstage-tour-reveals-seouls-cultural-heart)"}
+  visible: something
+  address: "175 Sejong-daero, Jongno-gu, Seoul"
+  website: https://www.sejongpac.or.kr/
+  wikipedia_url: https://en.wikipedia.org/wiki/Sejong_Center
+  picture: "Sejong-daero, Seoul.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/세종문화회관"
+  - "https://en.wikipedia.org/wiki/Sejong_Center"
+  - "https://www.sejongpac.or.kr/portal/main/contents.do?menuNo=200357"
+  - "https://www.koreatimes.co.kr/lifestyle/arts-theater/20260410/inside-sejong-center-new-backstage-tour-reveals-seouls-cultural-heart"
+  - "https://www.sejongpac.or.kr/"
+  - "https://www.koreatimes.co.kr/lifestyle/arts-theater/20260714/seoul-to-open-sejong-center-rooftop-as-public-garden-with-palace-views"
+  - "https://english.visitseoul.net/entertainment/Sejong-Center-for-the-Performing-Arts/ENP000305"
+unmodelled: []
+notes: |
+  The big stage of the city on the west side of Gwanghwamun Square: a hall of 3,022 seats, a theatre of 609, a chamber hall of 443 and two art
+  halls, in a house of granite and concrete that joins Korean forms with Western ones. Before it stood the Citizens' Hall of 1961, which burnt at the end of 1972.
+  The great hall was shut for some fourteen months from 2003 for repairs. In July 2026 the city said its roof would be opened as a garden with
+  a view of the palace by the end of the year; no page read tells that it was.

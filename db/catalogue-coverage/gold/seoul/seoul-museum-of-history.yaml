@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seoul-museum-of-history
+ids: {wikidata: Q484862}
+statements:
+  name: Seoul Museum of History
+  alias: [서울역사박물관, 서울歷史博物館]
+  shape: point
+  location: {lat: 37.57048, lon: 126.97066}
+  placed_in: South Korea > Seoul
+  within: {value: gyeonghuigung, source: "https://ko.wikipedia.org/wiki/서울역사박물관", note: "on ground where buildings of the palace stood, which was held against it"}
+  stood: {from: "1997", source: "https://en.wikipedia.org/wiki/Seoul_Museum_of_History"}
+  founded: {from: "2002-05-21", source: "https://ko.wikipedia.org/wiki/서울역사박물관", note: "the opening; the city set up a museum as an office on 21 April 1997"}
+  construction: {from: "1993", until: "1997", source: "https://en.wikipedia.org/wiki/Seoul_Museum_of_History"}
+  maker: {value: Kim Jong-seong, role: architect, source: "https://en.wikipedia.org/wiki/Seoul_Museum_of_History"}
+  use: {value: museum, from: "2002-05-21", source: "https://ko.wikipedia.org/wiki/서울역사박물관"}
+  access: {value: open, source: "https://museum.seoul.go.kr/eng/visit/visInfo.jsp", note: "free, 9:00-18:00, last entry 17:30; on Fridays to 21:00 (https://english.visitseoul.net/attractions/The-Seoul-Museum-of-History/ENP002722, page of September 2026)"}
+  season_rule: {value: "Closed on Mondays and on 1 January", source: "https://museum.seoul.go.kr/eng/visit/visInfo.jsp", note: "the English article: open on a Monday that is a public holiday"}
+  visible: something
+  address: "55 Saemunan-ro, Jongno-gu, Seoul"
+  website: https://museum.seoul.go.kr/eng/index.do
+  wikipedia_url: https://en.wikipedia.org/wiki/Seoul_Museum_of_History
+  picture: "Seoul Museum of History 2026.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/서울역사박물관"
+  - "https://en.wikipedia.org/wiki/Seoul_Museum_of_History"
+  - "https://museum.seoul.go.kr/eng/visit/visInfo.jsp"
+  - "https://english.visitseoul.net/attractions/The-Seoul-Museum-of-History/ENP002722"
+  - "https://museum.seoul.go.kr/eng/index.do"
+unmodelled: []
+notes: |
+  The city's own museum: Seoul from the founding of the Joseon capital through the empire and the Japanese time to the years of fast growth, in four rooms, with a large
+  model of the city between the floors. Some 250,000 objects, about half of them given by citizens.
+  Before the door stand pieces of the concrete Gwanghwamun of President Park Chung Hee's time, taken down when the palace got its wooden gate back.
+  It also runs a dozen small houses in the city, among them the museum of the city wall and the house Gyeonggyojang.

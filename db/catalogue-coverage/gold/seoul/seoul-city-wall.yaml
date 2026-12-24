@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seoul-city-wall
+ids: {wikidata: Q5472741}
+statements:
+  name: Seoul City Wall
+  alias: [Hanyangdoseong, Hanyang Doseong, Hanyangdoseong Seoul City Wall, Fortress Wall of Seoul, 서울 한양도성, 한양도성, 서울 성곽, 漢陽都城]
+  shape: line
+  location: {lat: 37.5728474, lon: 127.0085027}
+  placed_in: South Korea > Seoul
+  length_km: {value: 18.6, source: "https://seoulcitywall.seoul.go.kr/content/8.do", note: "the whole ring as built; about 70 %, 13.7 km in 2023, stands or was built again. The Korean article has 18,627 m and 12,771 m, the English one 14.5 km"}
+  stood: {from: "1396", source: "https://seoulcitywall.seoul.go.kr/content/8.do", note: "built in two works of 49 days each, the second ending in the 9th month of that year"}
+  construction:
+    - {from: "1396", until: "1396", source: "https://seoulcitywall.seoul.go.kr/content/8.do", note: "the first wall, of earth on the flat and of stone on the hills, by over 197,000 men called up from the whole country"}
+    - {until: "1422", source: "https://ko.wikipedia.org/wiki/한양도성", note: "the stretches of earth built again in stone, under King Sejong; the German article has 1421"}
+    - {from: "1704", until: "1711", source: "https://ko.wikipedia.org/wiki/한양도성", note: "large repairs and rebuilding under King Sukjong, in big squared stones"}
+    - {until: "1741", source: "https://seoulcitywall.seoul.go.kr/wallcourse/1.do", note: "the gatehouse of Changuimun, burnt in the Japanese invasion; the only one of the four small gates to keep its gatehouse of the Joseon time"}
+    - {until: "1753", source: "https://ko.wikipedia.org/wiki/한양도성", note: "the square towers between Heunginjimun and Gwanghuimun"}
+    - {from: "1975", until: "2012-09", source: "https://ko.wikipedia.org/wiki/한양도성", note: "lost stretches built again, from the gatehouse of Gwanghuimun to the top of Inwangsan"}
+    - {until: "1976", source: "https://seoulcitywall.seoul.go.kr/wallcourse/1.do", note: "the gatehouse of Sukjeongmun, the north gate"}
+    - {until: "1994", source: "https://seoulcitywall.seoul.go.kr/wallcourse/2.do", note: "Hyehwamun, whose gatehouse was pulled down in 1928 and whose arch in 1938, built anew north of its old place"}
+  use:
+    - {value: city wall, from: "1396", until: "1910", source: "https://seoulcitywall.seoul.go.kr/content/8.do"}
+    - {value: monument open to the public, source: "https://seoulcitywall.seoul.go.kr/wallcourse/1.do", note: "a walk along the wall in marked sections"}
+  access: {value: open, source: "https://seoulcitywall.seoul.go.kr/wallcourse/1.do", note: "free, at any hour of the day all year, by the owner's page; for the stretch on Bugaksan it advises 9:00-17:00 in November-February, 7:00-18:00 in spring and autumn and 7:00-19:00 in May-August. Guided walks of the four parts start at 10:00 and 14:00 and are booked (https://seoulcitywall.seoul.go.kr/content/131.do). In winter the rocks of Inwangsan call for care (https://seoulcitywall.seoul.go.kr/wallcourse/6.do)"}
+  visible: something
+  website: https://seoulcitywall.seoul.go.kr/
+  wikipedia_url: https://en.wikipedia.org/wiki/Seoul_City_Wall
+  picture: "Gwanghuimun Gate, with Fortress Wall, Seoul, Korea.jpg"
+  line: [{osm: way/783429252}, {osm: way/1279010527}, {osm: way/1279010528}, {osm: way/1279010531}, {osm: way/1279010539}, {osm: way/1279010543}, {osm: way/1279010553}, {osm: way/1279010558}, {osm: way/1279010562}, {osm: way/1279010568}, {osm: way/1279010569}, {osm: way/1279010572}, {osm: way/1279010573}, {osm: way/1279010576}, {osm: way/1279010577}, {osm: way/1279010582}, {osm: way/1279010587}]
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://seoulcitywall.seoul.go.kr/content/8.do"
+  - "https://ko.wikipedia.org/wiki/한양도성"
+  - "https://seoulcitywall.seoul.go.kr/wallcourse/1.do"
+  - "https://seoulcitywall.seoul.go.kr/wallcourse/2.do"
+  - "https://seoulcitywall.seoul.go.kr/content/131.do"
+  - "https://seoulcitywall.seoul.go.kr/wallcourse/6.do"
+  - "https://seoulcitywall.seoul.go.kr/"
+  - "https://en.wikipedia.org/wiki/Seoul_City_Wall"
+  - "https://de.wikipedia.org/wiki/Stadtmauern_von_Seoul"
+  - "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156742241"
+  - "https://seoulcitywall.seoul.go.kr/board/B0001.do?act=read&bpoId=4997&bcaId=3"
+  - "https://english.visitseoul.net/editorspicks/Hanyangdoseong-Seoul-City-Wall-where-the-past-and-present-coexist/ENN032096"
+  - "https://english.visitseoul.net/seoul-hiking/Tracing-Seoul%E2%80%99s-history-Seoul-City-Wall-Hanyangdoseong-Trail/ENN042520"
+  - "https://www.kh.or.kr/cms/content/view/246"
+unmodelled:
+  - fact: "The bastion of the Seoul City Wall near the top of Inwangsan is an army post, which visitors may not enter"
+    class: part-state
+    missing: "a rule of access for a part of a place"
+notes: |
+  The wall of the Joseon capital, 5 to 8 m high, along the ridges of its four hills: Bugaksan, Naksan, Namsan and Inwangsan. It had four great gates and four small
+  ones. Sungnyemun and Heunginjimun have files of their own. Sukjeongmun, Changuimun, Gwanghuimun and Hyehwamun stand too, the last two off their old places;
+  Donuimun, the west gate, was sold for its timber in 1915 and Souimun pulled down in 1914. Marks of the builders are cut in the stones, and their shape
+  tells the time of a stretch.
+  The walls beside Sungnyemun came down in 1907, before a visit of Japan's crown prince, and most of the wall on the flat in 1908. The stretch on
+  Bugaksan was shut after the North Korean raid of January 1968 and opened in two steps, on 1 April 2006 and 5 April 2007; the one on Inwangsan was shut until 1993.
+  The wall is no World Heritage. An earlier bid, for the city's wall alone, came to nothing in March 2017. A new one, "Capital Fortifications of Hanyang", with the mountain fortress of Bukhansan
+  and the wall of Tangchundae, was handed in on 16 January 2026; the experts' visit was done in August, and the committee is to decide in 2027.

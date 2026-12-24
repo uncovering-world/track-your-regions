@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jongmyo-jerye
+ids: {wikidata: Q489085}
+statements:
+  name: Jongmyo Jerye
+  alias: [Jongmyo Daeje, Royal Ancestral Rite, 종묘제례, 종묘대제, 宗廟祭禮]
+  shape: none
+  placed_in: {value: South Korea > Seoul, source: judgement, note: "the shrine's"}
+  held_at: {value: jongmyo, source: "https://royal.khs.go.kr/ROYAL/contents/R402000000.do?schM=view&schBcid=normal1&id=20260429083457561327"}
+  season:
+    - {value: "held:05-01/05-07", source: "https://royal.khs.go.kr/ROYAL/contents/R402000000.do?schM=view&schBcid=normal1&id=20260429083457561327", note: "on the first Sunday of May"}
+    - {value: "held:11-01/11-07", source: "https://ko.wikipedia.org/wiki/종묘제례", note: "the autumn rite, on the first Saturday of November"}
+  occurrence: {from: "2026-11-07", until: "2026-11-07", source: "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20261021095628158492", note: "the autumn rite, by the owner's notice of 21 October: 10:00-12:00 at Yeongnyeongjeon, 14:00-16:30 at the main hall. The great rite of the year was held on 3 May 2026 at the same hours (https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20260407165255075483)"}
+  access: {value: open, source: "https://royal.khs.go.kr/ROYAL/contents/R402000000.do?schM=view&schBcid=normal1&id=20260429083457561327", note: "as of 2026: free. Seats at the main hall in May are booked online from the middle of April, others are given on the day, first come, first served; the king's procession goes from Gwanghwamun to the shrine between the two rites, and the chambers with the tablets are opened after the second. In autumn no booking is needed (https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20261021095628158492)"}
+  website: https://royal.khs.go.kr/ENG/contents/E105010000.do
+  wikipedia_url: https://en.wikipedia.org/wiki/Jongmyo_jerye
+  picture: "2008-Korea-Seoul-Jongmyo jeryeak-06.jpg"
+kinds:
+  festivals-and-events: {}
+  intangible-heritage:
+    listed: {from: "2008", source: "https://de.wikipedia.org/wiki/Jongmyo", note: "UNESCO's Representative List, with the music; the owner's page has 2001, the year it was named a masterpiece"}
+sources:
+  - "https://royal.khs.go.kr/ROYAL/contents/R402000000.do?schM=view&schBcid=normal1&id=20260429083457561327"
+  - "https://ko.wikipedia.org/wiki/종묘제례"
+  - "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20261021095628158492"
+  - "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20260407165255075483"
+  - "https://royal.khs.go.kr/ENG/contents/E105010000.do"
+  - "https://en.wikipedia.org/wiki/Jongmyo_jerye"
+  - "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20261102093446107133"
+  - "https://ko.wikipedia.org/wiki/종묘제례악"
+  - "https://en.wikipedia.org/wiki/Jongmyo_Jeryeak"
+  - "https://royal.khs.go.kr/ROYAL/contents/R402000000.do?schM=view&schBcid=normal1&id=20250418074830566991"
+  - "https://de.wikipedia.org/wiki/Jongmyo"
+unmodelled:
+  - fact: "Jongmyo Jerye has been held again since 1969, after it had lapsed in 1945; on the first Sunday of May since 1971 (https://royal.khs.go.kr/ENG/contents/E105010000.do)"
+    class: first-date
+    missing: "when a recurring rite was first held or taken up again; occurrence holds the days of one edition"
+notes: |
+  The rite in which the kings of the Joseon dynasty honoured their forefathers at Jongmyo, held today by the Jeonju Yi clan. Food and
+  wine are offered at each chamber to an old court music, Jongmyo jeryeak, and to dances in rows of eight. Music King
+  Sejong wrote in the 1440s became the rite's, first played at it under King Sejo. The rite and the music were named by UNESCO in 2001 among the masterpieces of the
+  oral and intangible heritage of humanity.
+  Under the dynasty it was held in each season and in the twelfth month; under Japanese rule incense alone was offered.
+  While the main hall was under repair from 2020 the rite was not open to the public; it was again on 4 May 2025.

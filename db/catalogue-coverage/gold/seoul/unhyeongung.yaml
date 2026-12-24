@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: unhyeongung
+ids: {wikidata: Q490392}
+statements:
+  name: Unhyeongung
+  alias: [Unhyeongung Palace, Unhyeongung Royal Residence, Unhyeon Palace, 운현궁, 雲峴宮]
+  shape: area
+  location: {lat: 37.5761, lon: 126.987}
+  placed_in: South Korea > Seoul
+  stood: {from: "1864-09", source: "https://ko.wikipedia.org/wiki/운현궁", note: "the halls Norakdang and Noandang; the house of a noble family stood here before. The English article has the site go back to the 14th century"}
+  construction:
+    - {until: "1864-09", source: "https://ko.wikipedia.org/wiki/운현궁", note: "Norakdang and Noandang"}
+    - {until: "1870", source: "https://ko.wikipedia.org/wiki/운현궁", note: "Irodang, the women's house; the German article has 1869"}
+  use:
+    - {value: residence, from: "1864", until: "1993", source: "https://en.wikipedia.org/wiki/Unhyeongung", note: "of the Heungseon Daewongun, father and regent of King Gojong, who ruled the country from here for ten years, and then of his heirs, who lost it under Japanese rule, had it back in 1948 and sold it to the city in 1993; the first year is that of the halls, by the Korean article"}
+    - {value: museum, from: "1996", source: "https://ko.wikipedia.org/wiki/운현궁", note: "open after three years of repair"}
+  access: {value: open, source: "https://english.visitseoul.net/attractions/UnhyeongungPalace/ENP000471", note: "free, 9:00-19:00, last entry 18:30; in the autumn of 2026 until 21:00 on most days. The page was edited in September 2026"}
+  season_rule: {value: "Closed on Mondays, but open on one that is a public holiday", source: "https://english.visitseoul.net/attractions/UnhyeongungPalace/ENP000471"}
+  visible: something
+  address: "464 Samil-daero, Jongno-gu, Seoul"
+  website: {value: "https://www.unhyeongung.or.kr/en/", source: "https://english.visitseoul.net/attractions/UnhyeongungPalace/ENP000471", note: "not opened: its site refuses programs"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Unhyeongung
+  picture: "Iro-dang, Unhyeongung - Seoul, Korea.JPG"
+  outline: {osm: way/771236312}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/운현궁"
+  - "https://en.wikipedia.org/wiki/Unhyeongung"
+  - "https://english.visitseoul.net/attractions/UnhyeongungPalace/ENP000471"
+  - "https://de.wikipedia.org/wiki/Unhyeongung"
+unmodelled:
+  - fact: "King Gojong lived at Unhyeongung as a boy until he was made king at 12 (https://ko.wikipedia.org/wiki/운현궁)"
+    class: person-tie
+    missing: "where a person lived, and when; the house he lived in stood behind the halls of today and was pulled down in 1966"
+  - fact: "King Gojong and Queen Min, known as Empress Myeongseong, were married in Norakdang of Unhyeongung on 21 March 1866 (https://en.wikipedia.org/wiki/Unhyeongung)"
+    class: person-tie
+    missing: "an event of a person's life at a place, and its day"
+notes: |
+  A house, not a king's palace: three halls with their servants' rows, plain wood and white walls, in the middle of the city. Chinese
+  troops seized the Daewongun here in 1882 and carried him off to Tianjin.
+  It was far larger once. The Western house built behind it about 1910 belongs to a women's university and is not a part of the visit.
+  The wedding of 1866 is played again every spring and autumn, and couples marry here in the old way at weekends. The Korean article's box gives it 9,413 m².

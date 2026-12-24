@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gyeongbokgung
+ids: {wikidata: Q482485}
+statements:
+  name: Gyeongbokgung
+  alias: [Gyeongbokgung Palace, Gyeongbok Palace, Kyŏngbokkung, 경복궁, 景福宮]
+  shape: area
+  location: {lat: 37.5798841, lon: 126.9767996}
+  placed_in: South Korea > Seoul
+  stood:
+    - {from: "1395", until: "1592", reason: destroyed, source: "https://ko.wikipedia.org/wiki/경복궁", note: "finished in the 9th month of Taejo 4 (1395) and burnt in 1592, at the beginning of the Japanese invasion"}
+    - {from: "1867", source: "https://royal.khs.go.kr/ENG/contents/E101010000.do", note: "the owner's page: rebuilding begun in 1865 and completed in 1867. The English article has King Gojong move in in the 7th month of 1868 and the work go on until 1873"}
+  construction:
+    - {from: "1394", until: "1395", source: "https://ko.wikipedia.org/wiki/경복궁", note: "the first palace, built by order of King Taejo under Sim Deok-bu"}
+    - {until: "1398", source: "https://ko.wikipedia.org/wiki/경복궁", note: "the wall round the palace, in Taejo 7"}
+    - {until: "1412", source: "https://ko.wikipedia.org/wiki/경복궁", note: "Gyeonghoeru, the banquet hall on an island in the widened pond"}
+    - {until: "1427", source: "https://ko.wikipedia.org/wiki/경복궁", note: "the Donggung, the crown prince's quarters"}
+    - {from: "1554", until: "1554", source: "https://ko.wikipedia.org/wiki/경복궁", note: "the king's council and living quarters, burnt in the 9th month of 1553"}
+    - {from: "1865", until: "1867", source: "https://royal.khs.go.kr/ENG/contents/E101010000.do", note: "the whole palace; the Korean article: 273 years after its loss"}
+    - {until: "1873", source: "https://royal.khs.go.kr/ENG/contents/E101010000.do", note: "Geoncheonggung, the king's and the queen's house at the back of the palace"}
+    - {from: "1875", until: "1875", source: "https://en.wikipedia.org/wiki/Gyeongbokgung", note: "rebuilt after the fire of 1873"}
+    - {from: "1881", until: "1888", source: "https://en.wikipedia.org/wiki/Gyeongbokgung", note: "rebuilt after the fire of 1876, twice as heavy"}
+    - {until: "1968-12-11", source: "https://ko.wikipedia.org/wiki/광화문", note: "Gwanghwamun in concrete on its old stone base, pulled down from 2006"}
+    - {from: "1990", until: "1995", source: "https://ko.wikipedia.org/wiki/경복궁", note: "Gangnyeongjeon and Gyotaejeon, the king's and the queen's bedchambers, with ten more buildings"}
+    - {from: "1994", until: "1999", source: "https://ko.wikipedia.org/wiki/경복궁", note: "Jaseondang and Bihyeongak of the crown prince's quarters, with sixteen more buildings"}
+    - {from: "1996", until: "2001", source: "https://ko.wikipedia.org/wiki/경복궁", note: "Heungnyemun, the second gate, with five more buildings"}
+    - {from: "1997", until: "2005", source: "https://ko.wikipedia.org/wiki/경복궁", note: "Taewonjeon, the hall for royal coffins"}
+    - {from: "2004-06", until: "2007-10-18", source: "https://ko.wikipedia.org/wiki/경복궁", note: "Geoncheonggung again; until is the day it was opened"}
+    - {from: "2006-12-04", until: "2010-08-15", source: "https://ko.wikipedia.org/wiki/광화문", note: "Gwanghwamun, the main gate, in wood again and on its old spot, in place of the concrete one; until is the day it was opened"}
+    - {until: "2015", source: "https://ko.wikipedia.org/wiki/경복궁", note: "Sojubang, the royal kitchens"}
+    - {from: "2011", until: "2021", source: "https://ko.wikipedia.org/wiki/경복궁", note: "Heungbokjeon and the buildings round it, the kitchens of 2015 in the same stage"}
+    - {until: "2023", source: "https://royal.khs.go.kr/ENG/contents/E101010000.do", note: "Gyejodang, the crown prince's audience hall"}
+    - {until: "2023-10-15", source: "https://ko.wikipedia.org/wiki/광화문", note: "the terrace (woldae) before Gwanghwamun, with the stone haetae moved to its front and a black name board with gold letters; the same article has the 16th in its first paragraph"}
+  use:
+    - {value: royal palace, from: "1395", until: "1592", source: "https://ko.wikipedia.org/wiki/경복궁", note: "the first palace of the Joseon dynasty"}
+    - {value: royal palace, from: "1868", until: "1896-02-11", source: "https://ko.wikipedia.org/wiki/경복궁", note: "until King Gojong fled to the Russian legation; after the fires of 1873 and 1876 he lived for years in Changdeokgung"}
+    - {value: public park and exhibition ground, from: "1907", until: "1945", source: "https://en.wikipedia.org/wiki/Gyeongbokgung", note: "made a park by the Japanese before the annexation; the exhibitions of 1915 and 1929 were held on it, and the Government-General's building stood before the throne hall from 1926"}
+    - {value: monument open to the public, from: "1953-01", source: "https://en.wikipedia.org/wiki/Gyeongbokgung", note: "reopened after repairs"}
+  access: {value: open, source: "https://royal.khs.go.kr/ROYAL/contents/R702000000.do", note: "as of December 2026: 9:00-17:00 in January, February, November and December, to 18:00 in March-May and September-October, to 18:30 in June-August; last entry an hour before. 3,000 won, foreigners the same; free to 24 and from 65 for Koreans, to 18 and from 65 for foreigners (https://royal.khs.go.kr/ROYAL/contents/R703000000.do), and for whoever wears hanbok, a jacket with a crossed collar and a skirt or trousers, foreigners too (https://royal.khs.go.kr/ROYAL/contents/R705000000.do). The free Wednesdays of the other palaces do not hold here yet. A joint ticket of 6,000 won lets into the four palaces and Jongmyo within six months. Tours in English at 11:00, 13:30 and 15:30 (https://royal.khs.go.kr/ROYAL/contents/R706010000.do). Evening opening in spring and autumn only, by a ticket of its own: 2 September to 2 October 2026, 19:00-21:30, not on Mondays and Tuesdays, 3,000 won, 3,000 tickets a day online and 300 at the door for foreigners with a passport (https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20260818101010114410). In October 2026 the government had put off its decision on a rise of the palaces' prices, thought of at 5,000 won from January 2027 (https://www.koreatimes.co.kr/southkorea/20261008/govt-undecided-on-plan-to-raise-admission-fees-to-royal-palaces-tombs)"}
+  season_rule: {value: "Closed on Tuesdays; when a public holiday falls on one, on the next day that is none", source: "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"}
+  closure: {until: "1953-01", source: "https://en.wikipedia.org/wiki/Gyeongbokgung", note: "in the Korean War, when it was damaged and looted; the page gives the reopening, not the day it shut"}
+  visible: something
+  address: "161 Sajik-ro, Jongno-gu, Seoul"
+  website: https://royal.khs.go.kr/ENG/contents/E101010000.do
+  wikipedia_url: https://en.wikipedia.org/wiki/Gyeongbokgung
+  picture: "광화문 월대.jpg"
+  outline: {osm: relation/5501517}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/경복궁"
+  - "https://royal.khs.go.kr/ENG/contents/E101010000.do"
+  - "https://ko.wikipedia.org/wiki/광화문"
+  - "https://en.wikipedia.org/wiki/Gyeongbokgung"
+  - "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R703000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R705000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R706010000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20260818101010114410"
+  - "https://www.koreatimes.co.kr/southkorea/20261008/govt-undecided-on-plan-to-raise-admission-fees-to-royal-palaces-tombs"
+  - "https://royal.khs.go.kr/ENG/main/index.do"
+  - "https://de.wikipedia.org/wiki/Gyeongbokgung"
+  - "https://en.wikipedia.org/wiki/Gwanghwamun"
+  - "https://royal.khs.go.kr/ROYAL/contents/R402000000.do?schM=view&id=20261215101102633975&schBcid=normal1"
+  - "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schM=view&schBcid=notice01&id=20260830151817711582"
+unmodelled:
+  - fact: "Queen Min, known as Empress Myeongseong, was killed at Geoncheonggung in Gyeongbokgung in 1895 by Japanese agents"
+    class: person-tie
+    missing: "where a person died, and when"
+  - fact: "Danjong, king of Joseon, was born in Jaseondang, the crown prince's hall of Gyeongbokgung"
+    class: person-tie
+    missing: "where a person was born; the hall there now was rebuilt in 1999"
+notes: |
+  The first palace of the Joseon kings, 432,703 m² by the Korean article, laid out on an axis from Gwanghwamun through Heungnyemun and Geunjeongmun to the
+  throne hall, Geunjeongjeon. It lay in ruins from 1592 until the regency of King Gojong's father. Who set the fire of 1592, the
+  people of the city or the Japanese, is disputed.
+  Under Japanese rule most of its some 500 buildings were sold or pulled down; some went to Changdeokgung after its fire of
+  1917. The Government-General's building, of 1916-1926, stood here until its demolition of 1995-1997. By 2010 the first plan of
+  restoration had rebuilt 89 buildings; the second runs to 2045.
+  Gwanghwamun has no file of its own and is told here: first of 1395, burnt in 1592, rebuilt in 1865, moved to the east side in
+  1927, its wooden part burnt in the Korean War.
+  The National Palace Museum and the National Folk Museum stand in the grounds, with doors of their own, and both are free.
+  The visitors of the four palaces, Jongmyo and the royal tombs in 2026 had come to 19.9 million by 11 December.
+  The terrace of Geunjeongjeon was shut from 2 September to 31 October 2026.

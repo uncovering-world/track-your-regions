@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seoul-museum-of-art
+ids: {wikidata: Q7451676}
+statements:
+  name: Seoul Museum of Art
+  alias: [SeMA, Seoul Museum of Art Seosomun Main Branch, 서울시립미술관, 서울시립미술관 서소문본관, 서울市立美術館]
+  shape: point
+  location: {lat: 37.56412, lon: 126.97381}
+  placed_in: South Korea > Seoul
+  stood: {from: "1928-11-09", source: "https://ko.wikipedia.org/wiki/서울시립미술관", note: "the front, with its round-arched porch, is of that year; all behind it was pulled down after 1995 and built anew"}
+  founded: {from: "1988", source: "https://ko.wikipedia.org/wiki/서울시립미술관", note: "in Gyeonghuigung; the article gives 6 June"}
+  construction:
+    - {until: "1928-11-09", source: "https://ko.wikipedia.org/wiki/서울시립미술관", note: "the law courts of the Japanese time"}
+    - {until: "2002-05", source: "https://ko.wikipedia.org/wiki/서울시립미술관", note: "the museum behind the old front; until is its opening"}
+  use:
+    - {value: law court, from: "1928", until: "1995", source: "https://ko.wikipedia.org/wiki/서울시립미술관", note: "from 1945 the Supreme Court of Korea"}
+    - {value: art museum, from: "2002-05", source: "https://ko.wikipedia.org/wiki/서울시립미술관"}
+  access: {value: open, source: "https://sema.seoul.go.kr/kr/visit/seosomun", note: "as of December 2026: 10:00-20:00 from Tuesday to Thursday, to 21:00 on Fridays; at weekends and on holidays to 19:00 in March-October and to 18:00 in November-February; last entry an hour before. Free, but for some special exhibitions"}
+  season_rule: {value: "Closed on Mondays, unless a public holiday falls on one, and on 1 January", source: "https://sema.seoul.go.kr/kr/visit/seosomun"}
+  visible: something
+  address: "61 Deoksugung-gil, Jung-gu, Seoul"
+  website: https://sema.seoul.go.kr/
+  wikipedia_url: https://en.wikipedia.org/wiki/Seoul_Museum_of_Art
+  picture: "Seoul Museum of Art (2014).jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/서울시립미술관"
+  - "https://sema.seoul.go.kr/kr/visit/seosomun"
+  - "https://sema.seoul.go.kr/"
+  - "https://en.wikipedia.org/wiki/Seoul_Museum_of_Art"
+  - "https://english.visitseoul.net/attractions/Museum-of-Art-Seosomun/ENP001525"
+unmodelled: []
+notes: |
+  The city's art museum behind Deoksugung. It keeps 93 works the painter Chun Kyung-ja gave it in 1998, and holds the city's
+  biennale of media art. Exhibitions run to 21 and 28 February 2027, so it is open this winter.
+  The museum has other houses, among them those in Nowon and Namhyeon-dong; the last is the old Belgian consulate of 1905.

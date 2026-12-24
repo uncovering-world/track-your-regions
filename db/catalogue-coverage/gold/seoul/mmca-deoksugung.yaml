@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mmca-deoksugung
+ids: {wikidata: Q16092778}
+statements:
+  name: "National Museum of Modern and Contemporary Art, Deoksugung"
+  alias: [MMCA Deoksugung, Deoksugung Art Museum, 국립현대미술관 덕수궁관, 국립현대미술관 덕수궁, 덕수궁미술관]
+  shape: point
+  location: {value: {lat: 37.5664, lon: 126.9742}, source: "https://en.wikipedia.org/wiki/Seokjojeon", note: "the article's point, of Seokjojeon with its west wing"}
+  placed_in: South Korea > Seoul
+  within: {value: deoksugung, source: "https://www.mmca.go.kr/visitingInfo/deoksugungInfo.do", note: "in the west wing of Seokjojeon; one comes to it through the palace's gate and with the palace's ticket"}
+  stood: {from: "1938", source: "https://ko.wikipedia.org/wiki/덕수궁", note: "begun in August 1937 and opened on 5 June 1938"}
+  construction: {from: "1937", until: "1938", source: "https://ko.wikipedia.org/wiki/덕수궁", note: "the Yi Royal Family Art Museum, a stone building beside Seokjojeon; the English article has the work from 1936"}
+  founded: {from: "1998-12-01", source: "https://ko.wikipedia.org/wiki/국립현대미술관_덕수궁관", note: "the day the branch opened"}
+  maker: {value: Nakamura Yoshihei, role: architect, source: "https://ko.wikipedia.org/wiki/국립현대미술관_덕수궁관"}
+  use:
+    - {value: art museum, from: "1938-06-05", until: "", source: "https://ko.wikipedia.org/wiki/덕수궁", note: "of the Yi royal family"}
+    - {value: art museum, from: "1973-07-05", until: "1986-08-25", source: "https://ko.wikipedia.org/wiki/국립현대미술관", note: "the main house of the national art museum, until the one in Gwacheon opened"}
+    - {value: art museum, from: "1998-12-01", source: "https://ko.wikipedia.org/wiki/국립현대미술관_덕수궁관", note: "a branch of the national museum"}
+  access: {value: open, source: "https://www.mmca.go.kr/visitingInfo/deoksugungInfo.do", note: "as of December 2026: 10:00-18:00, on Wednesdays and Saturdays to 21:00, with free entry from 18:00; the palace's gate lets nobody in after 20:00. The price goes by the exhibition, with the palace's 1,000 won besides; free to 24 and from 65, for students of a university, and for all on the last Wednesday of the month"}
+  season_rule: {value: "Closed on Mondays and on 1 January", source: "https://www.mmca.go.kr/visitingInfo/deoksugungInfo.do"}
+  visible: something
+  address: "99 Sejong-daero, Jung-gu, Seoul"
+  website: "https://www.mmca.go.kr/visitingInfo/deoksugungInfo.do"
+  wikipedia_url: https://en.wikipedia.org/wiki/National_Museum_of_Modern_and_Contemporary_Art
+  picture: "Seoul-Deoksugung-10.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Seokjojeon"
+  - "https://www.mmca.go.kr/visitingInfo/deoksugungInfo.do"
+  - "https://ko.wikipedia.org/wiki/덕수궁"
+  - "https://ko.wikipedia.org/wiki/국립현대미술관_덕수궁관"
+  - "https://en.wikipedia.org/wiki/National_Museum_of_Modern_and_Contemporary_Art"
+  - "https://ko.wikipedia.org/wiki/국립현대미술관"
+  - "https://royal.khs.go.kr/ROYAL/contents/R703000000.do"
+  - "https://ko.wikipedia.org/wiki/석조전"
+notes: |
+  The branch of the national art museum for modern Korean art, in the west wing of the stone hall of Deoksugung. The house burnt out in the
+  Korean War, its stone shell alone was left, and it was repaired in 1953.
+  The branch was called Deoksugung Art Museum until the museum's house in Seoul opened in 2013. The other houses are in Gwacheon,
+  Seoul and Cheongju.

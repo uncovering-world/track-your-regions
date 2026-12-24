@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bugaksan
+ids: {wikidata: Q625677}
+statements:
+  name: Bugaksan
+  alias: [Bugaksan Mountain, Baegaksan, Mount Bugak, Bukaksan, 북악산, 백악산, 北岳山, 白岳山]
+  shape: area
+  location: {value: {lat: 37.59303, lon: 126.97376}, source: "https://www.openstreetmap.org/node/2668271331", note: "the summit on the map"}
+  placed_in: South Korea > Seoul
+  closure: {from: "1968", until: "2006-04-01", source: "https://www.kh.or.kr/cms/content/view/246", note: "after the North Korean raid of 21 January 1968 on the president's house (the English article). That day in 2006 a first 1.1 km by Sukjeongmun was opened, on 5 April 2007 the whole 4.3 km along the wall, and on 1 November 2020 a path outside the wall to the Skyway"}
+  access: {value: open, source: "https://seoulcitywall.seoul.go.kr/wallcourse/1.do", note: "on the path along the city wall, free, at any hour; advised are 9:00-17:00 in November-February, 7:00-18:00 in spring and autumn, 7:00-19:00 in May-August. The gates are no longer shut since 1 January 2023 (https://www.kh.or.kr/cms/content/view/256). The city's tourist page of 19 October 2026 still has a closing on Tuesdays (https://english.visitseoul.net/nature/Bugaksan-Mountain/ENP003796)"}
+  visible: something
+  website: {value: "https://www.kh.or.kr/cms/content/view/246", source: "https://www.kh.or.kr/cms/content/view/246", note: "the Korea Heritage Agency's page on the walk"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Bugaksan
+  picture: "Seoul Gyeongbokgung Blue House Bukhansan.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.openstreetmap.org/node/2668271331"
+  - "https://www.kh.or.kr/cms/content/view/246"
+  - "https://seoulcitywall.seoul.go.kr/wallcourse/1.do"
+  - "https://www.kh.or.kr/cms/content/view/256"
+  - "https://english.visitseoul.net/nature/Bugaksan-Mountain/ENP003796"
+  - "https://en.wikipedia.org/wiki/Bugaksan"
+  - "https://ko.wikipedia.org/wiki/북악산"
+  - "https://english.visitseoul.net/seoul-hiking/Best-views-from-Bugaksan-Mountain-Cheong-Wa-Dae-Observatory%E2%80%93-Chunchugwan-Trail/ENN042617"
+unmodelled: []
+notes: |
+  The granite hill of 342 m behind Gyeongbokgung and the Blue House, the northern of the four around the old city. The first king set his palace at its foot, and the city wall was
+  begun from it. The city wall climbs over its top from Changuimun in the west and passes Sukjeongmun, the north gate, on its way east. The climb from Changuimun is all steps, and steep.
+  From the top one sees the palace and, over the river, the 63 Building. A pine below it bears the marks of 15 bullets of the raid of 1968.
+  Until the end of the Joseon time it was mostly called Baegaksan, and the wall's owner calls it so. The Bugak Skyway, a road of September 1968, runs along its north-east ridge.
+  The spring from which the Cheonggyecheon flows is on it.

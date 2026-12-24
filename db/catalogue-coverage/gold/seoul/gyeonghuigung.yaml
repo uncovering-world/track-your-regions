@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gyeonghuigung
+ids: {wikidata: Q483291}
+statements:
+  name: Gyeonghuigung
+  alias: [Gyeonghuigung Palace, Gyeonghui Palace, Gyeongdeokgung, Seogwol, 경희궁, 서궐, 慶熙宮]
+  shape: area
+  location: {lat: 37.57144, lon: 126.96814}
+  placed_in: South Korea > Seoul
+  stood:
+    - {from: "1623", until: "1932", reason: removed, source: "https://ko.wikipedia.org/wiki/경희궁", note: "begun in 1617. Nearly all its halls were taken down from 1865 to build Gyeongbokgung again; the few left were sold or moved off, the gate Heunghwamun last, in 1932. The owner's page has the palace finished in 1623 (https://museum.seoul.go.kr/eng/about/annex/gyeonghuigungPalace.jsp), the English article in 1617"}
+    - {from: "1988", source: "https://ko.wikipedia.org/wiki/경희궁", note: "from the return of the gate; the halls are new, on the old ground, and open since 2002"}
+  construction:
+    - {from: "1617", until: "1623", source: "https://museum.seoul.go.kr/eng/about/annex/gyeonghuigungPalace.jsp", note: "the first palace, for King Gwanghaegun, who was dethroned before he used it"}
+    - {until: "1831", source: "https://ko.wikipedia.org/wiki/경희궁", note: "after the fire of October 1829, which took most of the halls"}
+    - {until: "1988", source: "https://museum.seoul.go.kr/eng/about/annex/gyeonghuigungPalace.jsp", note: "the gate Heunghwamun, of 1616, set up in another place than its first, where a building of the Salvation Army stands"}
+    - {from: "1989-12", until: "1994-10", source: "https://ko.wikipedia.org/wiki/경희궁", note: "Sungjeongjeon, the throne hall, with the galleries round its court"}
+    - {until: "2000", source: "https://ko.wikipedia.org/wiki/경희궁", note: "Taeryeongjeon, the hall of King Yeongjo's portrait"}
+  use:
+    - {value: royal palace, from: "1623", until: "1844", source: "https://ko.wikipedia.org/wiki/경희궁", note: "the second palace of the later kings, in the west of the city; the end is the year from which the page has it out of use"}
+    - {value: school, from: "1910-11", until: "1980-06", source: "https://ko.wikipedia.org/wiki/경희궁", note: "a middle school for Japanese, after 1945 Seoul High School"}
+    - {value: monument open to the public, from: "2002", source: "https://museum.seoul.go.kr/eng/about/annex/gyeonghuigungPalace.jsp"}
+  access: {value: open, source: "https://museum.seoul.go.kr/eng/about/annex/gyeonghuigungPalace.jsp", note: "free, 9:00-18:00. Tours in Korean on Fridays, Saturdays and Sundays (https://english.visitseoul.net/attractions/Gyeonghuigung/ENP001159, edited in September 2026)"}
+  season_rule: {value: "Closed on Mondays and on 1 January", source: "https://museum.seoul.go.kr/eng/about/annex/gyeonghuigungPalace.jsp"}
+  visible: something
+  address: "45 Saemunan-ro, Jongno-gu, Seoul"
+  website: https://museum.seoul.go.kr/eng/about/annex/gyeonghuigungPalace.jsp
+  wikipedia_url: https://en.wikipedia.org/wiki/Gyeonghuigung
+  picture: "Korea-Gyeonghuigung-01.jpg"
+  outline: {osm: way/768471592}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/경희궁"
+  - "https://museum.seoul.go.kr/eng/about/annex/gyeonghuigungPalace.jsp"
+  - "https://english.visitseoul.net/attractions/Gyeonghuigung/ENP001159"
+  - "https://en.wikipedia.org/wiki/Gyeonghuigung"
+  - "https://de.wikipedia.org/wiki/Gyeonghuigung"
+unmodelled:
+  - fact: "The first Sungjeongjeon, the throne hall of Gyeonghuigung of 1616, was moved to the foot of Namsan in 1926 and is the prayer hall Jeonggagwon of Dongguk University; the hall in the palace is new (https://ko.wikipedia.org/wiki/경희궁)"
+    class: lost-original
+    missing: "that the building shown is a new one while the first stands elsewhere"
+  - fact: "King Sukjong was born and died in Gyeonghuigung, and King Sunjo died there; Gyeongjong, Jeongjo and Heonjong came to the throne at its gate Sungjeongmun (https://ko.wikipedia.org/wiki/경희궁)"
+    class: person-tie
+    missing: "where a person was born, crowned and died, and when; no hall or gate of their time stands there"
+notes: |
+  The fifth and least known of Seoul's royal palaces, quiet and small where a hundred buildings once stood. King Gwanghaegun built it on the
+  ground of Prince Jeongwon's house, for a tale told that a king's air rose from it; the prince's son dethroned him all the same. It was called
+  Gyeongdeokgung until 1760.
+  A concrete shelter of 1944 lies where the king's and the queen's chambers stood. Behind Taeryeongjeon is Seoam, a boulder with a spring under it.
+  The Seoul Museum of History, which looks after the palace, stands on its ground and has a file of its own. The annex of the Seoul
+  Museum of Art here, still told of by the city's guide, was pulled down in November 2016.
+  The English article has the old throne hall brought back from the university; the Korean one, that it stands there still, is followed.
