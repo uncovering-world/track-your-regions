@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: neilson-hays-library
+ids: {wikidata: Q13023481}
+statements:
+  name: Neilson Hays Library
+  alias: [Bangkok Library Association, "Bangkok Ladies' Library Association", "ห้องสมุดเนียลสัน เฮส์"]
+  shape: point
+  location: {lat: 13.72707, lon: 100.52291}
+  placed_in: Thailand > Bangkok
+  construction: {from: "1921", until: "1922", source: "https://en.wikipedia.org/wiki/Neilson_Hays_Library", note: "ordered in 1921, completed in 1922"}
+  maker: {value: Mario Tamagno, role: architect, source: "https://en.wikipedia.org/wiki/Neilson_Hays_Library"}
+  use: {value: library, from: "1922-06", source: "https://th.wikipedia.org/wiki/ห้องสมุดเนียลสัน_เฮส์", note: "of books in English; the old round entrance hall is a gallery"}
+  access: {value: open, source: "https://neilsonhayslibrary.org/contact", note: "9:30-17:00, Tuesday to Sunday (December 2026); by Wikivoyage a visitor who is no member pays 50 baht. Visitors may take photographs outside only"}
+  season_rule: {value: "Closed on Mondays", source: "https://neilsonhayslibrary.org/contact"}
+  visible: something
+  address: "195 Surawong Road, Bang Rak, Bangkok"
+  website: "https://neilsonhayslibrary.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Neilson_Hays_Library"
+  founded: {from: "1869", source: "https://neilsonhayslibrary.org/about", note: "as the Bangkok Ladies' Library Association, which moved from house to house until 1922"}
+  stood: {from: "1922", source: "https://en.wikipedia.org/wiki/Neilson_Hays_Library"}
+  picture: "Bangkok - Si Phraya - surawong street IMG 7400 neilson hays library.jpg"
+kinds:
+  universities-and-libraries: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Neilson_Hays_Library"
+  - "https://th.wikipedia.org/wiki/ห้องสมุดเนียลสัน_เฮส์"
+  - "https://neilsonhayslibrary.org/about"
+  - "https://neilsonhayslibrary.org/contact"
+  - "https://neilsonhayslibrary.org/photography-policy"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+unmodelled:
+  - fact: "The Neilson Hays Library is laid by the lead of the English article to Giovanni Ferrero as well, whom the Thai article calls the assistant of its architect, Mario Tamagno"
+    class: attributed-maker
+    missing: "two rival makers, apart from one known for certain"
+notes: |
+  A small neoclassical library with a dome and a reading room in the shape of an H, in a garden on Surawong Road, with about 20,000 books, book sales, concerts and a cafe.
+  Dr T. Heyward Hays gave the land and the house in memory of his wife Jennie Neilson Hays, a missionary born in Denmark, who had worked for the library for 25 years and died of cholera in 1920.
+  Sarah Blachley Bradley was the first president of the association that women of the foreign colony set up. The Association of Siamese Architects gave the house its award in 1982, it has been a registered ancient monument since 2001, and after the repairs of 2016-2018 it had a UNESCO award for conservation in 2022.

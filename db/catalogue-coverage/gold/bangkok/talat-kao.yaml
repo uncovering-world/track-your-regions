@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: talat-kao
+statements:
+  name: Talat Kao
+  alias: [Old Market, ตลาดเก่า, ตลาดเก่าเยาวราช, 老噠叻]
+  shape: point
+  location: {value: {lat: 13.74068, lon: 100.50818}, source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"}
+  placed_in: Thailand > Bangkok
+  within: {value: chinatown, source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat", note: "the part of the lane south of Yaowarat Road"}
+  part_of: {value: yaowarat-phahurat-walk, role: member, ordinal: 11, source: "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"}
+  use: {value: market, source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat", note: "\"up and running since the late 18th century\""}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat", note: "4:00-11:00 daily; the page says that it closes in the early afternoon. No page of 2026 with its hours was found"}
+  visible: something
+  address: "Soi Yaowarat 11, Samphanthawong, Bangkok"
+  stood: true
+  picture: {rule: "the lane south of Yaowarat Road with its stalls of fish, meat and dried foods", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"
+  - "https://th.wikipedia.org/wiki/ถนนเยาวราช"
+unmodelled: []
+notes: |
+  The old food market of Chinatown, in a lane between Yaowarat Road and Sampheng Lane: fresh meat and fish, vegetables, fruit, Chinese medicines and ginseng. It is best early in the day.
+  It was a vegetable garden of Phra Si Song Yot, a rich Chinese, about 3 rai, before the market was built, and in time the largest wholesale market of seafood; it has grown quiet, but fills up at the Chinese New Year and the vegetarian feast (the Thai article on the road).
+  No page read dates its buildings.
+  The lane north of Yaowarat Road is the New Market, Talat Mai, which is itself about a hundred years old and stays open into the evening.

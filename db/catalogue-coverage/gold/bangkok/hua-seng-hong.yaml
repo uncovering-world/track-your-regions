@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hua-seng-hong
+statements:
+  name: Hua Seng Hong
+  alias: [Huasenghong, ฮั่วเซ่งฮง]
+  shape: point
+  location: {value: {lat: 13.74082, lon: 100.5091}, source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"}
+  placed_in: Thailand > Bangkok
+  within: {value: chinatown, source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat", note: "on Yaowarat Road"}
+  use: {value: restaurant, source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat", note: "9:00-1:00 daily, dishes 100 to 1,000 baht, by an undated listing. The house's own page, read in December 2026, trades but names no hours for this branch"}
+  visible: something
+  address: "371-373 Yaowarat Road, Samphanthawong, Bangkok"
+  website: {value: "https://www.huasenghong.com/", source: "https://www.huasenghong.com/", note: "the address of the older listing, huasenghong.co.th, was not opened"}
+  stood: true
+  picture: {rule: "the front on Yaowarat Road with the crabs and prawns on ice", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.huasenghong.com/"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+unmodelled:
+  - fact: "Hua Seng Hong trades at branches in other parts of Bangkok besides the house in Yaowarat Road"
+    class: one-of-many-places
+    missing: "a business told as one subject with a list of the addresses it trades at"
+notes: |
+  A Chinese restaurant on Chinatown's main road, "over 70 years" old by its own page in 2026, which gives no year. It is known for stir-fried crab with curry powder, braised goose feet, roast duck, shark's fin and dim sum.
+  The house has branches in other parts of the city; this file is of the one in Yaowarat Road, a shophouse that no page read dates.

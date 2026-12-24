@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-mangkon-kamalawat
+ids: {wikidata: Q2242870}
+statements:
+  name: Wat Mangkon Kamalawat
+  alias: [Wat Leng Noei Yi, Dragon Lotus Temple, วัดมังกรกมลาวาส, วัดเล่งเน่ยยี่, 龍蓮寺]
+  shape: area
+  location: {lat: 13.74361, lon: 100.50972}
+  placed_in: Thailand > Bangkok
+  within: {value: chinatown, source: "https://en.wikipedia.org/wiki/Wat_Mangkon_Kamalawat", note: "\"in the district of Pom Prap Sattru Phai in the city's Chinatown\""}
+  part_of: {value: yaowarat-phahurat-walk, role: member, ordinal: 9, source: "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"}
+  construction: {from: "1871~", until: "", source: "https://th.wikipedia.org/wiki/วัดมังกรกมลาวาส", note: "2414 in the Buddhist era, 1871 or 1872; it took eight years to finish"}
+  use: {value: temple, source: "https://en.wikipedia.org/wiki/Wat_Mangkon_Kamalawat", note: "Mahayana Buddhist, of the Chinese order"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/bangkok/wat-mangkon-kamalawat-wat-leng-noei-yi", note: "Monday to Friday 8:00-16:30, Saturday and Sunday 8:00-17:30, free (October 2026); 6:00-17:00 by Wikivoyage. Shoulders and knees covered, and shoes off before a temple building. No page read says that visitors of other faiths are kept out"}
+  visible: something
+  address: "423 Charoen Krung Road, Pom Prap Sattru Phai, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Mangkon_Kamalawat"
+  founded: {from: "1871~", source: "https://en.wikipedia.org/wiki/Wat_Mangkon_Kamalawat", note: "\"1871 or 1872 (sources differ)\"; the article's infobox has 1846"}
+  stood: true
+  picture: "วัดมังกรกมลาวาส ตุลาคม 2563.jpg"
+  outline: {osm: way/301157259}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Mangkon_Kamalawat"
+  - "https://th.wikipedia.org/wiki/วัดมังกรกมลาวาส"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/wat-mangkon-kamalawat-wat-leng-noei-yi"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+unmodelled: []
+notes: |
+  The largest and most important Chinese Buddhist temple of Bangkok by the English article, founded by the monk Phra Archan Chin Wang Samathiwat, also called Sok Heng. Its first name, Wat Leng Noei Yi, is still in use;
+  the present one, dragon lotus temple, was given by Rama V by the English article, by Rama VI on 16 February 1912 by the Thai one.
+  It was begun in 1871 or 1872 and took eight years; no page read names the year it was finished.
+  It is built in the Teochew manner of southern China, of wood and brick: a hall of the four guardian kings, the ordination hall in the middle with three Buddhas and eighteen arhats, and the halls of the gods.
+  The Thai article counts 58 deities; those who are born under an unlucky year come to pray to the god of fate. In the yard is a furnace for paper money.
+  It keeps the Chinese New Year and the vegetarian festival.

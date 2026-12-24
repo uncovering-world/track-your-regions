@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yaowarat-street-food
+statements:
+  name: Street food of Yaowarat
+  alias: [Yaowarat food street, Chinatown Night Market]
+  shape: none
+  placed_in: Thailand > Bangkok
+  within: {value: chinatown, source: "https://en.wikipedia.org/wiki/Chinatown,_Bangkok", note: "the quarter is \"especially known as a culinary destination\""}
+  held_at:
+    - {value: yaowarat-road, source: "https://en.wikipedia.org/wiki/Yaowarat_Road", note: "at night it \"turns into a large 'food street'\""}
+    - {value: soi-phadung-dao, source: "https://en.wikipedia.org/wiki/Phadung_Dao_Road", note: "restaurants and food stalls, busiest at night"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/chinatown-night-market", note: "stalls are set up from the late afternoon, the street is full from about 18:00 and thins out about midnight; the page of October 2026 gives 16:00-02:00 as the outer hours. Most sellers take cash only"}
+  season_rule: {value: "Every evening; many stalls rest on Mondays", source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/chinatown-night-market"}
+  picture: "Bangkok Street Food.jpg"
+kinds:
+  food-experiences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Yaowarat_Road"
+  - "https://th.wikipedia.org/wiki/ถนนเยาวราช"
+  - "https://en.wikipedia.org/wiki/Chinatown,_Bangkok"
+  - "https://en.wikipedia.org/wiki/Phadung_Dao_Road"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/chinatown-night-market"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/walking-street-yaowarat-old-market"
+unmodelled:
+  - fact: "The street food of Yaowarat is sold by an open set of carts and shophouses along the road and its side lanes, of which few have files"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Dinner from the carts and shophouses of Chinatown's main road, under its neon signs. The guide of 2026 sends its readers to the peppery soup of rolled noodles at Nai Ek, the grilled river prawns of T & K Seafood
+  on the corner of Phadung Dao, fried dough sticks, toasted buns with custard, and dumplings in ginger syrup.
+  Another page of the same guide has part of the road closed to cars from Thursday to Sunday, 15:00 to 23:00, as a walking street.
+  No page read says since when food has been sold here at night.

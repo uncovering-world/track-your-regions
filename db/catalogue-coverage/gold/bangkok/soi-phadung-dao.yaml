@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: soi-phadung-dao
+ids: {wikidata: Q50413612}
+statements:
+  name: Soi Phadung Dao
+  alias: [Phadung Dao Road, Soi Texas, Texas Lane, Trok Texas, ถนนผดุงด้าว]
+  shape: line
+  length_km: {value: 0.2, source: "https://en.wikipedia.org/wiki/Phadung_Dao_Road", note: "\"approximately 200 m\", its two sections together"}
+  location: {lat: 13.74042, lon: 100.51092}
+  placed_in: Thailand > Bangkok
+  within: {value: chinatown, source: "https://en.wikipedia.org/wiki/Phadung_Dao_Road", note: "\"located in Bangkok's Chinatown area\""}
+  part_of: {value: yaowarat-phahurat-walk, role: member, ordinal: 8, source: "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"}
+  use:
+    - {value: street, source: "https://en.wikipedia.org/wiki/Phadung_Dao_Road", note: "of restaurants and food stalls, busiest at night"}
+    - {value: red-light district, until: "", source: "https://en.wikipedia.org/wiki/Phadung_Dao_Road", note: "in the days of the Texas cinema"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Phadung_Dao_Road", note: "a street, free at any hour; the food is sold above all at night"}
+  visible: something
+  address: "Charoen Krung Road to Phat Sai Road, across Yaowarat Road, Samphanthawong, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Phadung_Dao_Road"
+  stood: true
+  picture: "Texas Lane.jpg"
+  line: [{osm: way/30134885}, {osm: way/242165042}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Phadung_Dao_Road"
+  - "https://th.wikipedia.org/wiki/ถนนผดุงด้าว"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"
+unmodelled: []
+notes: |
+  A short lane of dinners across Yaowarat Road: grilled seafood on the corner, oyster omelette, steamed clams and red pork. Rama VII chose its name, "the road upholding the land", for the 150th anniversary of Bangkok in 1932; no page read says when it was cut.
+  People still call it Texas Lane, after the Texas cinema that showed Indian films here; the building is now the restaurant Texas Suki.

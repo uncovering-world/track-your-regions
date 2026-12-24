@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bangkokian-museum
+ids: {wikidata: Q4855203}
+statements:
+  name: Bangkokian Museum
+  alias: [Bangkok Folk Museum, พิพิธภัณฑ์ชาวบางกอก]
+  shape: point
+  location: {lat: 13.72833, lon: 100.51806}
+  placed_in: Thailand > Bangkok
+  construction: {until: "1937", source: "https://en.wikivoyage.org/wiki/Bangkok/Silom", note: "the family house, of wood, which the English article puts in the time of the Second World War; the second house was taken down at Thung Maha Mek and set up here at a time no page read gives"}
+  use:
+    - {value: house, from: "1937", until: "", source: "https://en.wikivoyage.org/wiki/Bangkok/Silom", note: "of the Surawadee family"}
+    - {value: museum, source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์ชาวบางกอก", note: "made by Waraporn Surawadee of her own home; the city of Bangkok has owned it since 1 October 2004"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/bangkok/bangkokian-museum", note: "9:00-16:00, Tuesday to Sunday, free (August 2026). The Thai article has 10:00-16:00 and Wikivoyage 10:00-17:00, both Wednesday to Sunday"}
+  season_rule: {value: "Closed on Mondays; on Tuesdays too by the Thai article", source: "https://www.visitthailandtoday.com/temples-culture/bangkok/bangkokian-museum"}
+  visible: something
+  address: "273 Soi Charoen Krung 43 (Soi Saphan Yao), Bang Rak, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bangkok_Folk_Museum"
+  founded: {source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์ชาวบางกอก", note: "before 1 October 2004, when it was given to the city; no page read gives the year it opened"}
+  stood: {from: "1937", source: "https://en.wikivoyage.org/wiki/Bangkok/Silom", note: "the family house"}
+  picture: "Bangkokian Museum (2026) 01.jpg"
+kinds:
+  historic-houses: {}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bangkok_Folk_Museum"
+  - "https://th.wikipedia.org/wiki/พิพิธภัณฑ์ชาวบางกอก"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/bangkokian-museum"
+unmodelled: []
+notes: |
+  Wooden houses in a garden, kept as a family lived in them round the Second World War, from 1937 to 1957, middle class by the Thai article and well off by the English one, with their furniture, dishes, dressing room and books.
+  The second house comes from Thung Maha Mek, where it was meant as the home and clinic of Dr Francis Christian, the owner's stepfather, who died before he moved in; the third holds an exhibition on Bangkok, and the fourth is a library.
+  Waraporn Surawadee, who had the houses from her mother and gave them to the city, died on 25 January 2017.

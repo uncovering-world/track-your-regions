@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: silom
+ids: {wikidata: Q1521617}
+statements:
+  name: Silom
+  alias: [Si Lom, Windmill Road, สีลม]
+  shape: area
+  location: {lat: 13.72484, lon: 100.524}
+  placed_in: Thailand > Bangkok
+  use: {value: business district, from: "196X", source: "https://en.wikipedia.org/wiki/Si_Lom_Road", note: "growth \"sharply accelerated in the 1960s\"; nightlife fills the side streets at the Sala Daeng end"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Silom", note: "streets, free at any hour"}
+  visible: something
+  address: "Around Silom Road, Bang Rak, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Si_Lom_Road"
+  founded: {from: "1851~", until: "1868~", source: "https://en.wikipedia.org/wiki/Si_Lom_Road", note: "the road and its canal, dug in the reign of Rama IV about the time of Charoen Krung Road, which the article dates to 1862; the German article has it finished in 1858"}
+  picture: "Si Lom Road (Thanon Si Lom).jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Si_Lom_Road"
+  - "https://th.wikipedia.org/wiki/ถนนสีลม"
+  - "https://de.wikipedia.org/wiki/Thanon_Silom"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+unmodelled: []
+notes: |
+  The business quarter of Bang Rak round Silom Road, called the Wall Street of Thailand, which wakes again at night in Patpong and the lanes beside it.
+  Farmland lay along the new road and canal at first, with settlers of many peoples; businesses and well-to-do residents came from the 1890s and 1900s.
+  The name means windmill, from one that a Western businessman put up here, or from the many that pumped water on the gardens (the German article). The canal beside the road was filled in and the trams, running since 1925, were taken off in 1963 (the Thai article knows also a date of 1957 for the canal).
+  The Dusit Thani, the city's first high-rise, opened at the Rama IV end in 1970; the Skytrain has run over the eastern half of the road since 1999.
+  Side streets keep older peoples: the Tamils round the Hindu temple in Pan Road, and Thaniya Road is Japanese.
+  The road runs from Rama IV Road to Charoen Krung Road, 2.285 km by the box of the Thai article and 2.78 km by its text. The file is of the quarter; its item at Wikidata is the road.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: patpong
+ids: {wikidata: Q2057014}
+statements:
+  name: Patpong
+  alias: [Patpong Night Market, Phat Phong, พัฒน์พงศ์]
+  shape: line
+  length_km: {value: 0.3, source: "https://th.wikipedia.org/wiki/ถนนพัฒน์พงศ์"}
+  location: {lat: 13.72833, lon: 100.53333}
+  placed_in: Thailand > Bangkok
+  within: {value: silom, source: "https://en.wikipedia.org/wiki/Si_Lom_Road", note: "among the quarters the article counts to the road's side streets"}
+  use:
+    - {value: business street, from: "1946~", source: "https://en.wikipedia.org/wiki/Patpong", note: "of rented shophouses, \"an ordinary business area\""}
+    - {value: red-light district, from: "1967", source: "https://en.wikipedia.org/wiki/Patpong", note: "the first go-go bar, the Grand Prix, opened that year; the Thai article has the nightclubs begin in 2511 of the Buddhist era, 1968"}
+    - {value: night market, from: "199X", source: "https://en.wikipedia.org/wiki/Patpong", note: "on Patpong 1, since the early 1990s"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/patpong-night-market", note: "private streets, free to walk; the market 18:00-1:00 daily. Touts with menus of shows quote a cheap price, and some bars of Patpong 2 then present a large bill (the guide read in December 2026)"}
+  visible: something
+  address: "Between Silom Road and Surawong Road, Bang Rak, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Patpong"
+  stood: {from: "1946~", source: "https://en.wikipedia.org/wiki/Patpong", note: "the land was bought in 1946 and the first road, now Patpong 1, built by the family after that; Patpong 2 came later"}
+  picture: "Bangkok-Bang Rak - Patpong during midday พัฒน์พงศ์ ตอนกลางวัน (2026 Jul) - IMG 02.jpg"
+  line: [{osm: way/231413630}, {osm: way/707972260}, {osm: way/1185517313}]
+kinds:
+  squares-and-streets: {type: street}
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Patpong"
+  - "https://th.wikipedia.org/wiki/ถนนพัฒน์พงศ์"
+  - "https://de.wikipedia.org/wiki/Patpong"
+  - "https://en.wikipedia.org/wiki/Si_Lom_Road"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/patpong-night-market"
+unmodelled: []
+notes: |
+  Two parallel streets of go-go bars, the smallest and oldest of the city's red-light districts, "at the heart of Bangkok's sex industry" and meant chiefly for foreigners. A market of souvenirs and copies of famous brands fills the first street at night.
+  They bear the name of the family that owns them: Luang Patpongpanich, a Chinese from Hainan, bought the land in 1946, when it was a plot with a canal and a teak house. The Thai article has him inherit it from his father-in-law, and the Japanese army hold it in the Second World War.
+  The founder of the family told a newspaper that air crews of the late 1950s were its first eager customers (the German article). American officers on leave from the Vietnam War came here, and in the 1970s and 1980s it was the best known nightlife of Bangkok for foreigners, famous for its sexually explicit shows. The market has since taken much of that life away to Nana Plaza and Soi Cowboy.
+  Since 2004 it has been an entertainment zone, where bars may stay open until 2:00. A Patpong Museum opened in October 2019 and had closed by May 2023.

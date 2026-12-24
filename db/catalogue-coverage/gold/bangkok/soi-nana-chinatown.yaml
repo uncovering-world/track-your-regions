@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: soi-nana-chinatown
+ids: {wikidata: Q55633440}
+statements:
+  name: Soi Nana (Chinatown)
+  alias: [Soi Nana, ซอยนานา]
+  shape: line
+  location: {lat: 13.73945, lon: 100.51427}
+  placed_in: Thailand > Bangkok
+  within: {value: chinatown, source: "https://en.wikipedia.org/wiki/Soi_Nana_(Chinatown)", note: "\"in the area of Chinatown\""}
+  use:
+    - {value: street, source: "https://en.wikipedia.org/wiki/Soi_Nana_(Chinatown)", note: "of Chinese drugstores, after the gangs that ruled it in the 1950s and 1960s"}
+    - {value: nightlife street, from: "201X", source: "https://en.wikipedia.org/wiki/Soi_Nana_(Chinatown)", note: "bars, cafes and small galleries since the 2010s"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/nightlife/bangkok/asia-today-bar", note: "a street, free at any hour; its bars live in the evening: Asia Today, at number 35, 17:00-1:00 daily (October 2026)"}
+  visible: something
+  address: "Between Maitrichit Road and Rama IV Road, Pom Prap Sattru Phai, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Soi_Nana_(Chinatown)"
+  stood: true
+  picture: {rule: "the lane at dusk with its old shophouses and the doors of the bars", note: "no picture of it was found on Commons in December 2026"}
+  line: {osm: way/128372225}
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Soi_Nana_(Chinatown)"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://www.expique.com/soi-nana-chinatown-bangkok-independent-drinking-art-quarter/"
+  - "https://www.visitthailandtoday.com/nightlife/bangkok/asia-today-bar"
+unmodelled: []
+notes: |
+  A lane of old shophouses between Chinatown and Hua Lamphong station, once of gangsters, then of Chinese herb shops, whose smell the English article says still hangs there. Since the 2010s it has been a street of small bars,
+  among them Teens of Thailand, called the first gin bar of Bangkok, and Tep Bar, where traditional Thai music is played (a guide of Expique of 2018, last changed in 2023).
+  It was a street by the 1950s; no page read says when it was laid out.
+  It is not the Soi Nana of the red-light district in Sukhumvit.

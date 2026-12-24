@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: asiatique
+ids: {wikidata: Q13026076}
+statements:
+  name: Asiatique The Riverfront
+  alias: [Asiatique, Asiatique The Riverfront Destination, "เอเชียทีค เดอะ ริเวอร์ฟรอนท์"]
+  shape: area
+  location: {lat: 13.70602, lon: 100.50466}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {until: "1907", source: "https://en.wikipedia.org/wiki/Asiatique", note: "the oldest warehouse still standing"}
+    - {from: "2011~", until: "2012-04-27", source: "https://en.wikipedia.org/wiki/Asiatique", note: "the docks made over into a market; the plan was made known in May 2011"}
+  use:
+    - {value: docks, until: "1947", source: "https://en.wikipedia.org/wiki/Asiatique", note: "of the Danish East Asiatic Company, with warehouses and a sawmill"}
+    - {value: disused, from: "1947", until: "2012", source: "https://en.wikipedia.org/wiki/Asiatique", note: "\"fell into disuse\" after the port closed"}
+    - {value: market, from: "2012-04-27", source: "https://en.wikipedia.org/wiki/Asiatique", note: "a night market and mall, with shows and a Ferris wheel"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/asiatique-the-riverfront", note: "11:00-24:00 daily, free. A free boat from Sathorn Pier runs every 25 to 30 minutes from 16:00 to 23:30. The Ferris wheel costs 500 baht and turns from 16:00, on Saturdays and Sundays from 15:00, to 24:00 (October 2026)"}
+  visible: something
+  address: "2194 Charoen Krung Road, Bang Kho Laem, Bangkok"
+  website: "https://www.asiatiquethailand.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Asiatique"
+  founded: {from: "2012-04-27", source: "https://en.wikipedia.org/wiki/Asiatique"}
+  stood: {from: "1907", source: "https://en.wikipedia.org/wiki/Asiatique", note: "the oldest warehouse still standing"}
+  picture: "Asiatique The Riverfront - A wharf02.jpg"
+  outline: {osm: way/196107455}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Asiatique"
+  - "https://th.wikipedia.org/wiki/เอเชียทีค_เดอะ_ริเวอร์ฟรอนท์_เดสติเนชั่น"
+  - "https://www.asiatiquethailand.com/"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/asiatique-the-riverfront"
+  - "https://www.visitthailandtoday.com/activities-tours/bangkok/asiatique-sky"
+unmodelled:
+  - fact: "The statesman Pridi Phanomyong once took refuge at the docks of the East Asiatic Company, in the dispute over his economic plan, by the Thai article"
+    class: person-tie
+    missing: "a person who stayed in a place that is in the gold for another reason"
+notes: |
+  An evening market in the brick warehouses of the old docks on the river, built up in the taste of Rama V's time, with a promenade 300 m long, a Ferris wheel 60 m high and a three-masted ship that is a restaurant.
+  The East Asiatic Company, founded in 1897, shipped its trade with Siam from here, on the ground of the temple Wat Phraya Krai, where the Golden Buddha of Wat Traimit had stood; in the Second World War the Japanese army took the docks as a base and arsenal (the Thai article). A bomb shelter of the Second World War remains.
+  The English article counts 1,500 shops and stalls and 40 restaurants. The word Destination joined the name in 2023.
+  In July 2026 the owner, Asset World Corporation, announced a rebuilding with a cable car over the river and a museum, MONA Bangkok; none of it is told as built.

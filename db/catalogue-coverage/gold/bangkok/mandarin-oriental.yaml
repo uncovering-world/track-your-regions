@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mandarin-oriental
+ids: {wikidata: Q1631000}
+statements:
+  name: Mandarin Oriental, Bangkok
+  alias: [The Oriental, Oriental Hotel, "The Oriental, Bangkok", "โรงแรมแมนดาริน โอเรียนเต็ล กรุงเทพ"]
+  shape: area
+  location: {lat: 13.72361, lon: 100.51444}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {until: "1887-05-19", source: "https://en.wikipedia.org/wiki/Mandarin_Oriental,_Bangkok", note: "the house of two storeys now called the Authors' Wing; the Thai article, which names the wing, has it opened on 9 May 1887, the German one has it rebuilt in 1884 after a fire"}
+    - {until: "1958", source: "https://en.wikipedia.org/wiki/Mandarin_Oriental,_Bangkok", note: "the Garden Wing, of ten storeys, with the city's first lift"}
+    - {from: "1972~", until: "1976", source: "https://de.wikipedia.org/wiki/Hotel_Oriental", note: "the River Wing, on ground bought in 1972 by the English article"}
+  maker:
+    - {value: Cardu & Rossi, role: architect, source: "https://en.wikipedia.org/wiki/Mandarin_Oriental,_Bangkok", note: "the Authors' Wing"}
+    - {value: Jeffrey Wilkes, role: designer, source: "https://www.mandarinoriental.com/en/bangkok/chao-phraya-river/about", note: "the River Wing's rooms of today"}
+  use:
+    - {value: hotel, from: "1887-05-19", until: "194X", source: "https://en.wikipedia.org/wiki/Mandarin_Oriental,_Bangkok"}
+    - {value: officers' club, from: "194X", until: "194X", source: "https://en.wikipedia.org/wiki/Mandarin_Oriental,_Bangkok", note: "leased by the Japanese army in the Second World War"}
+    - {value: hotel, from: "1947-06-12", source: "https://en.wikipedia.org/wiki/Mandarin_Oriental,_Bangkok"}
+  access: {value: open, source: "https://www.mandarinoriental.com/en/bangkok/chao-phraya-river/about", note: "a hotel of 331 rooms, with 12 restaurants and bars, each with hours of its own (December 2026); a guide of October 2026 has smart dress expected at the restaurants (https://www.visitthailandtoday.com/hotels-resorts/bangkok/mandarin-oriental-bangkok)"}
+  visible: something
+  address: "48 Oriental Avenue, Bang Rak, Bangkok"
+  website: "https://www.mandarinoriental.com/en/bangkok/chao-phraya-river"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mandarin_Oriental,_Bangkok"
+  founded: {from: "1876", source: "https://www.mandarinoriental.com/en/bangkok/chao-phraya-river/150-anniversary", note: "the hotel's own date, whose 150th year it kept in 2026; the Thai article has about 1870, and an Oriental Hotel before it burnt down in 1865 (the English article)"}
+  stood: {from: "1887-05-19", source: "https://en.wikipedia.org/wiki/Mandarin_Oriental,_Bangkok", note: "the Authors' Wing, the oldest part"}
+  picture: "MO Bangkok exterior.jpg"
+  outline: {osm: way/134464577}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mandarin_Oriental,_Bangkok"
+  - "https://th.wikipedia.org/wiki/โรงแรมแมนดาริน_โอเรียนเต็ล_กรุงเทพ"
+  - "https://de.wikipedia.org/wiki/Hotel_Oriental"
+  - "https://www.mandarinoriental.com/en/bangkok/chao-phraya-river"
+  - "https://www.mandarinoriental.com/en/bangkok/chao-phraya-river/about"
+  - "https://www.mandarinoriental.com/en/bangkok/chao-phraya-river/150-anniversary"
+  - "https://www.visitthailandtoday.com/hotels-resorts/bangkok/mandarin-oriental-bangkok"
+unmodelled:
+  - fact: "The writer Joseph Conrad stayed at the Oriental Hotel in 1888 and Somerset Maugham in 1923, by the Thai article; the German one also names Graham Greene, James Michener and John le Carré among the guests"
+    class: person-tie
+    missing: "a person who stayed in a place that is in the gold for another reason"
+  - fact: "Crown Prince Nicholas of Russia, later Nicholas II, stayed at the Oriental Hotel in April 1891"
+    class: person-tie
+    missing: "a person who stayed in a place that is in the gold for another reason"
+  - fact: "The photographer Germaine Krull ran the Oriental Hotel from 1947 and sold her share in 1967"
+    class: person-tie
+    missing: "who lived and worked in a place, and in which years"
+  - fact: "Jim Thompson, later known for Thai silk, lived at the Oriental Hotel for a time after the Second World War"
+    class: person-tie
+    missing: "who lived and worked in a place, and in which years"
+notes: |
+  The old grand hotel on the river. Hans Niels Andersen, a Danish trader, bought a sailors' inn in 1881 and opened in its place the first luxury hotel of Siam, with 40 rooms.
+  The Authors' Wing, neoclassical, had the conservation award of the Association of Siamese Architects in 2002. The Thai article counts two main buildings today, the Authors' Wing and the River Wing, and does not name the Garden Wing.
+  King Chulalongkorn looked it over on 17 December 1890, before royal guests were sent there; Crown Prince Nicholas of Russia stayed in 1891, Joseph Conrad in 1888 and Somerset Maugham in 1923 (the Thai article).
+  Across the river, on Charoen Nakhon Road, are its school of Thai cooking and its spa (the Thai article).
+  After the war six partners, the photographer Germaine Krull and Jim Thompson among them, bought it run down; Krull managed it and began the Bamboo Bar, which has a file of its own. Italthai bought it in 1967.
+  The Mandarin group took a share of 49 per cent in 1974, and the hotel changed its name from The Oriental in September 2008.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mahanakhon
+ids: {wikidata: Q1640197}
+statements:
+  name: King Power Mahanakhon
+  alias: [MahaNakhon, Mahanakhon, Mahanakhon SkyWalk, "คิง เพาเวอร์ มหานคร"]
+  shape: point
+  location: {lat: 13.72361, lon: 100.52833}
+  placed_in: Thailand > Bangkok
+  within: {value: silom, source: "https://en.wikipedia.org/wiki/King_Power_Mahanakhon", note: "\"in the Silom/Sathon central business district\""}
+  construction: {from: "2011-06-20", until: "2016-04", source: "https://en.wikipedia.org/wiki/King_Power_Mahanakhon", note: "the day the ground was broken, and the month the first flats were handed over; the tower had its full height in April 2015"}
+  maker: {value: Ole Scheeren, role: architect, source: "https://en.wikipedia.org/wiki/King_Power_Mahanakhon", note: "still a partner of the Office for Metropolitan Architecture when the work began (the German article)"}
+  use: {value: mixed use, from: "2016-04", source: "https://en.wikipedia.org/wiki/King_Power_Mahanakhon", note: "209 flats, a hotel of 155 rooms, shops and a viewing floor"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/activities-tours/bangkok/king-power-mahanakhon", note: "the SkyWalk, 10:00-24:00 daily, last entry 23:00; 1,000 baht from 10:00 to 15:30 and 1,200 baht from 15:30 to 19:00, half for children of 8 to 12 and those over 60; the page gives no price after 19:00 (October 2026). The tilting glass box I-Tilt on the 75th floor costs 450 baht more. On the glass floor shoe covers are worn and telephones put away"}
+  visible: something
+  address: "114 Naradhiwas Rajanagarindra Road, Bang Rak, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/King_Power_Mahanakhon"
+  stood: {from: "2016", source: "https://en.wikipedia.org/wiki/King_Power_Mahanakhon", note: "recognised as completed that year. A feast on 29 August 2016 marked the opening (the Thai article); the English one has December 2016, and elsewhere late 2017"}
+  picture: "Bangkok - King Power Mahanakhon คิง เพาเวอร์ มหานคร 2021 May.jpg"
+kinds:
+  skyscrapers: {type: observation-deck}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/King_Power_Mahanakhon"
+  - "https://th.wikipedia.org/wiki/คิง_เพาเวอร์_มหานคร"
+  - "https://de.wikipedia.org/wiki/Maha_Nakhon"
+  - "https://www.visitthailandtoday.com/activities-tours/bangkok/king-power-mahanakhon"
+unmodelled: []
+notes: |
+  A glass tower of 314.2 m that looks as if a spiral of cubes had been bitten out of it, with 78 floors, or 77 by the text of the English article. It was the tallest building in Thailand from 2016 until 2018, when a tower at Iconsiam passed it; the German article has 313 m.
+  Its viewing place has an indoor floor on the 74th storey and an open roof on the 78th, where a tray of glass of 63 square metres hangs 310 m over the street.
+  Pace Development built it as MahaNakhon; in April 2018 King Power bought 51 per cent, the hotel, the viewing floors and the Cube but not the flats (the Thai article; the English one has it buy the building), and gave it its name of today. The hotel is The Standard. A low block beside it, the Cube, was finished in 2013.

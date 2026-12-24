@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: leng-buai-ia-shrine
+ids: {wikidata: Q2357415}
+statements:
+  name: Leng Buai Ia Shrine
+  alias: [ศาลเจ้าเล่งบ๊วยเอี๊ยะ, 龍尾古廟]
+  shape: point
+  location: {lat: 13.74194, lon: 100.50917}
+  placed_in: Thailand > Bangkok
+  within: {value: chinatown, source: "https://en.wikipedia.org/wiki/Leng_Buai_Ia_Shrine", note: "\"in the Samphanthawong district of Bangkok's Chinatown\""}
+  part_of: {value: yaowarat-phahurat-walk, role: member, ordinal: 10, source: "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"}
+  use: {value: shrine, source: "https://en.wikipedia.org/wiki/Leng_Buai_Ia_Shrine", note: "Chinese, once of merchants who prayed for their trade"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/bangkok/san-chao-leng-buay-eia", note: "7:00-17:00 daily (August 2026); shoulders and knees covered. No page read names a price or says that visitors of other faiths are kept out"}
+  visible: something
+  address: "125 Soi Charoen Krung 16 (Trok Issaranuphap), Samphanthawong, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Leng_Buai_Ia_Shrine"
+  founded: {from: "1843~", source: "https://en.wikipedia.org/wiki/Leng_Buai_Ia_Shrine", note: "the year on its bell, the 23rd of the Daoguang emperor; a plaque inside claims 1658, of which the article finds no proof"}
+  stood: {from: "1843~", source: "https://en.wikipedia.org/wiki/Leng_Buai_Ia_Shrine", note: "by the bell; no page read dates the building apart from it"}
+  picture: "Leng Buai Ia Shrine 07.23.jpg"
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - "https://en.wikipedia.org/wiki/Leng_Buai_Ia_Shrine"
+  - "https://th.wikipedia.org/wiki/ศาลเจ้าเล่งบ๊วยเอี๊ยะ"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/san-chao-leng-buay-eia"
+unmodelled: []
+notes: |
+  A small Teochew shrine in a lane of Chinatown's market, held to be the oldest Chinese shrine in the country. Two ceramic dragons lie on its roof of glazed tiles and two more wind round the columns of the door.
+  In the middle is the altar of Leng Buai Ia and his wife, with those of Guan Yu and of Tianhou, the Queen of Heaven, on either side. The incense holder was a king's gift, of Rama V by the English article and of Rama VI by the Thai one.

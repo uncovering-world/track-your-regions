@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: river-city
+ids: {wikidata: Q16434075}
+statements:
+  name: River City Bangkok
+  alias: [River City, ริเวอร์ ซิตี้ แบงค็อก]
+  shape: point
+  location: {lat: 13.7304, lon: 100.5133}
+  placed_in: Thailand > Bangkok
+  within: {value: talat-noi, source: judgement, note: "its address is Talat Noi, and it stands in the quarter's bounds on the map"}
+  part_of: {value: yaowarat-phahurat-walk, role: member, ordinal: 1, source: "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"}
+  construction: {until: "1984-12-01", source: "https://en.wikipedia.org/wiki/River_City_Bangkok", note: "the day it opened"}
+  maker: {value: Krisda Arunvongse na Ayudhya, role: architect, source: "https://en.wikipedia.org/wiki/River_City_Bangkok"}
+  use:
+    - {value: shopping mall, from: "1984-12-01", source: "https://en.wikipedia.org/wiki/River_City_Bangkok", note: "of art and antiques, with exhibitions"}
+    - {value: auction house, from: "1985-07", source: "https://en.wikipedia.org/wiki/River_City_Bangkok"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Silom", note: "10:00-20:00 daily, by an undated listing; no page read names a price for the house. The house's own site refuses programs and was not read"}
+  visible: something
+  address: "23 Trok Rongnamkhaeng, Talat Noi, Samphanthawong, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/River_City_Bangkok"
+  founded: {from: "1984-12-01", source: "https://en.wikipedia.org/wiki/River_City_Bangkok"}
+  stood: {from: "1984-12-01", source: "https://en.wikipedia.org/wiki/River_City_Bangkok"}
+  picture: "River City Aerial 02.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/River_City_Bangkok"
+  - "https://th.wikipedia.org/wiki/ริเวอร์ซิตี"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+  - "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"
+unmodelled: []
+notes: |
+  A mall of art and antiques by Si Phraya pier, built by the Italthai group with the Mandarin Oriental Hotel Group. The English article counts 160 shops on four floors, six in ten of them of art and antiques.
+  Real antiques and images of the Buddha need a licence to leave the country, which the shops arrange for a fee (Wikivoyage).

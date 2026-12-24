@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: thian-fa-kuan-yin-shrine
+ids: {wikidata: Q2652946}
+statements:
+  name: Kuan Yin Shrine of the Thian Fa Foundation
+  alias: [Guanyin Shrine, Shrine for the Goddess of Mercy, ปูชนียสถานเจ้าแม่กวนอิม]
+  shape: point
+  location: {value: {lat: 13.7382, lon: 100.5123}, source: "https://en.wikipedia.org/wiki/Thian_Fah_Foundation_Hospital", note: "the point of the foundation's ground, in whose forecourt it stands"}
+  placed_in: Thailand > Bangkok
+  within: {value: chinatown, source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat", note: "on Yaowarat Road near Odeon Circle"}
+  part_of: {value: yaowarat-phahurat-walk, role: member, ordinal: 7, source: "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"}
+  use: {value: shrine, from: "1958", source: "https://en.wikipedia.org/wiki/Thian_Fah_Foundation_Hospital", note: "since the statue of Guanyin was brought from China"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Thian_Fah_Foundation_Hospital", note: "\"open 24 hours\", by an undated line of the article. A guide of September 2026 on a shrine of Guan Yin of the same foundation, at another address, asks for covered shoulders and knees and finds no hours published (https://www.visitthailandtoday.com/temples-culture/bangkok/san-chao-mae-guan-yin). No page read names a price or a bar to visitors of other faiths"}
+  visible: something
+  address: "606 Yaowarat Road, Samphanthawong, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Thian_Fah_Foundation_Hospital"
+  stood: true
+  picture: "Guanyin Shrine, Bangkok 07.23.jpg"
+  dedicated_to: [Q715162]
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - "https://en.wikipedia.org/wiki/Thian_Fah_Foundation_Hospital"
+  - "https://th.wikipedia.org/wiki/โรงพยาบาลเทียนฟ้ามูลนิธิ"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/san-chao-mae-guan-yin"
+unmodelled: []
+notes: |
+  The shrine of the goddess of mercy in the court of a charity hospital on Yaowarat Road. The gilded statue of Guanyin is thought to be 800 to 900 years old, made under the Song dynasty in the manner of the Tang; both articles call the wood sandalwood, Wikivoyage teak.
+  The hospital was finished in 1905 and the statue came from China in 1958; no page read dates the shrine's building.
+  People pray here for health, above all at the Chinese New Year, and pupils before the entrance examinations of the universities.
+  The hospital was founded by Chinese merchants for the poor of five dialect groups, in 1902 by the Thai article and in 1903 by the English one, and treats by both Chinese and modern medicine.

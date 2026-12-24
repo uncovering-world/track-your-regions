@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sampeng-lane
+ids: {wikidata: Q139293171}
+statements:
+  name: Sampheng Lane
+  alias: [Sampeng Lane, Sampeng Market, Soi Wanit 1, สำเพ็ง]
+  shape: line
+  location: {lat: 13.74135, lon: 100.50604}
+  placed_in: Thailand > Bangkok
+  within: {value: chinatown, source: "https://en.wikipedia.org/wiki/Chinatown,_Bangkok", note: "\"the original street serving Chinatown\""}
+  part_of: {value: yaowarat-phahurat-walk, role: member, ordinal: 12, source: "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"}
+  use:
+    - {value: market, source: "https://en.wikipedia.org/wiki/Chinatown,_Bangkok", note: "shophouses along a narrow lane for people on foot"}
+    - {value: red-light district, until: "", source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat", note: "once a lane of brothels, gambling houses and opium dens"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/sampheng-market", note: "8:00-17:00 daily, free, with shops closing from 16:00; a wholesale market for traders is set up from about 23:00 to dawn (October 2026). Wikivoyage has 8:00-18:00"}
+  visible: something
+  address: "Soi Wanit 1, Samphanthawong, Bangkok"
+  stood: true
+  picture: "Sampeng Lane in Samphanthawong District, Bangkok, Thailand.jpg"
+  line: [{osm: way/25707864}, {osm: way/307440725}, {osm: way/628515090}, {osm: way/628515091}, {osm: way/862564212}, {osm: way/1010188106}, {osm: way/1010188107}, {osm: way/1489640029}, {osm: way/1524815680}]
+kinds:
+  markets: {}
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Chinatown,_Bangkok"
+  - "https://th.wikipedia.org/wiki/ไชนาทาวน์_(กรุงเทพมหานคร)"
+  - "https://th.wikipedia.org/wiki/ถนนเยาวราช"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/sampheng-market"
+unmodelled: []
+notes: |
+  The first street of Chinatown: it grew from the small road that joined the settlement of the Teochew, moved here by Rama I in 1782, to the walled city. King Ananda Mahidol and his brother walked here and in Yaowarat Road on 3 June 1946 (the Thai article on that road). It is now a crowded wholesale lane, about 2 m wide in places, or less than one by Wikivoyage,
+  one block from Yaowarat Road, running west toward Phahurat.
+  Wikivoyage parts it in three: cheap jewellery, toys and hair things in the east; shoes, ceramics and lanterns in the middle; and west of Ratchawong Road the fabrics, sold mostly by Indian merchants.
+  Neither its length nor the year of the lane is on a page read.

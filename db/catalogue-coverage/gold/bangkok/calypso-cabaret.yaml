@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: calypso-cabaret
+ids: {wikidata: Q124296807}
+statements:
+  name: Calypso Cabaret
+  alias: [Calypso Bangkok, คาลิปโซ่ คาบาเร่ต์]
+  shape: none
+  placed_in: Thailand > Bangkok
+  held_at: {value: asiatique, source: "https://calypsocabaret.com/plan-your-visit/", note: "in Warehouse 3, since September 2012 (the English article)"}
+  access: {value: open, source: "https://calypsocabaret.com/seats-prices/", note: "seats at 900, 1,700 and 2,200 baht when booked on its site (December 2026); at the box office a standard seat is 1,200 (a guide of October 2026). All ages with an adult; photographs without flash are allowed"}
+  season_rule: {value: "Every night at 19:15 and 21:00, about an hour", source: "https://calypsocabaret.com/plan-your-visit/"}
+  address: "Asiatique The Riverfront, Warehouse 3, 2194 Charoen Krung Road, Bangkok"
+  website: "https://calypsocabaret.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Calypso_Cabaret"
+  founded: {from: "1988", source: "https://en.wikipedia.org/wiki/Calypso_Cabaret"}
+  picture: "Asiatique The Riverfront - Calypso Show02.jpg"
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Calypso_Cabaret"
+  - "https://calypsocabaret.com/the-show/"
+  - "https://calypsocabaret.com/seats-prices/"
+  - "https://calypsocabaret.com/plan-your-visit/"
+  - "https://www.visitthailandtoday.com/nightlife/bangkok/calypso-cabaret-bangkok"
+unmodelled: []
+notes: |
+  A cabaret of transgender performers, who dance and mime to songs from Marilyn Monroe to Thai ballads and the music of China, Japan and Korea, in a theatre of 540 seats. The director is Hans Hoenicke, a German television actor.
+  It began in a made-over cinema in Sukhumvit Road, played at the Ambassador Hotel from 1992 and then at the Asia Hotel. It stopped on 14 October 2020 in the pandemic and came back in December 2022.
+  Half an hour before each show there is free Thai classical dance.

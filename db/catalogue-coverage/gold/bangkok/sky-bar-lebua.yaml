@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sky-bar-lebua
+statements:
+  name: Sky Bar
+  alias: [Sky Bar at lebua, Sky Bar by lebua]
+  shape: point
+  location: {value: {lat: 13.72143, lon: 100.51686}, source: "https://en.wikivoyage.org/wiki/Bangkok/Silom"}
+  placed_in: Thailand > Bangkok
+  within: {value: silom, source: "https://en.wikipedia.org/wiki/Si_Lom_Road", note: "at the top of the State Tower, on the corner where the road meets Charoen Krung Road"}
+  use: {value: bar, from: "200X", source: "https://en.wikipedia.org/wiki/Lebua_at_State_Tower", note: "the bars and restaurants at the top came \"in the early 2000s\"; the bar's own page has \"for more than two decades\""}
+  access: {value: open, source: "https://www.visitthailandtoday.com/nightlife/bangkok/sky-bar", note: "17:00-0:30 daily, standing room, no booking; cocktails about 1,300 to 1,500 baht before service and tax (October 2026). By the bar's own page smart casual dress, with no sportswear, flip-flops or, for men, sleeveless shirts, and children from the age of 7 with an adult"}
+  visible: something
+  address: "64th floor, State Tower, 1055 Silom Road, Bang Rak, Bangkok"
+  website: "https://lebua.com/restaurants/sky/"
+  stood: {from: "2001", source: "https://en.wikipedia.org/wiki/State_Tower", note: "the State Tower"}
+  picture: "Sky Bar at State Tower Bangkok.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+  viewpoints: {}
+sources:
+  - "https://lebua.com/restaurants/sky/"
+  - "https://lebua.com/restaurants/sirocco/"
+  - "https://www.visitthailandtoday.com/nightlife/bangkok/sky-bar"
+  - "https://en.wikipedia.org/wiki/Si_Lom_Road"
+  - "https://en.wikipedia.org/wiki/State_Tower"
+  - "https://en.wikipedia.org/wiki/Lebua_at_State_Tower"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+unmodelled: []
+notes: |
+  A round, lit bar in the open air on the edge of a roof 247 m above the city, under the golden dome of the State Tower, beside the restaurant Sirocco. The tower has 68 floors and was designed by Rangsan Architecture. The view over the river at dusk is what people come and pay for.
+  Its cocktail, the Hangovertini, was made for the cast of The Hangover Part II. The staff may send those who arrive to the dearer Pink Bar first, where the dress is stricter and nobody under 20 is let in (the guide of October 2026).

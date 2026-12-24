@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: talat-noi
+ids: {wikidata: Q15735912}
+statements:
+  name: Talat Noi
+  alias: [Talad Noi, ตลาดน้อย, 噠叻仔]
+  shape: area
+  location: {lat: 13.73476, lon: 100.51306}
+  placed_in: Thailand > Bangkok
+  within: {value: chinatown, source: "https://en.wikipedia.org/wiki/Chinatown,_Bangkok", note: "the page counts it to the quarter, as a \"fringe neighbourhood southeast of Yaowarat\""}
+  part_of: {value: yaowarat-phahurat-walk, role: member, ordinal: 2, source: "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"}
+  use: {value: port, until: "", source: "https://en.wikipedia.org/wiki/Talat_Noi", note: "of the junk trade, for much of the 19th century; its Po Seng wharf closed about 1894"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/guides/talat-noi-guide", note: "lanes and murals free at any hour; the cafes Hong Sieng Kong and So Heng Tai are closed on Mondays, and the Talat Noi Museum is closed for now (25 October 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Talat_Noi"
+  founded: {from: "1767~", source: "https://en.wikipedia.org/wiki/Talat_Noi", note: "the first lasting settlement dates from the years after the fall of Ayutthaya in 1767, of Portuguese Catholics; the Chinese came after 1782"}
+  picture: "Sieng Kong Zone (Soi Wanit 2) in Samphanthawong District, Bangkok, Thailand.jpg"
+  outline: {osm: relation/11371472}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Talat_Noi"
+  - "https://th.wikipedia.org/wiki/แขวงตลาดน้อย"
+  - "https://en.wikipedia.org/wiki/Chinatown,_Bangkok"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"
+  - "https://www.visitthailandtoday.com/guides/talat-noi-guide"
+unmodelled:
+  - fact: "The Talat Noi Museum, in an old machine workshop at 722/2 Song Wat Road, is closed for now by a guide of 25 October 2026"
+    class: part-state
+    missing: "which part of a place is shut while the rest is open"
+notes: |
+  A riverside quarter of lanes south of Chinatown, 0.449 square kilometres, where workshops heaped with old engine parts stand beside shrines, murals and cafes. The name means little market.
+  Portuguese Catholics, Chinese of four tongues and Vietnamese have lived here; the trade in second-hand engines came in the 20th century, the cafes and galleries in the 2010s.
+  Its sights are the Holy Rosary Church, whose first wooden church was finished in 1787; the Hokkien shrine Chow Sue Kong of 1804; So Heng Tai, a courtyard house of the 19th century where the family still lives;
+  the Rong Kueak shrine on the river; and the wall paintings of the Bukruk festival of January 2016.
+  The trade in engine parts, called Sieng Kong after a shrine, grew out of army vehicles broken up here after the Second World War.

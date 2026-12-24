@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-traimit
+ids: {wikidata: Q2552433}
+statements:
+  name: Wat Traimit
+  alias: [Temple of the Golden Buddha, Wat Traimit Witthayaram, Wat Sam Chin, วัดสามจีน, วัดไตรมิตร, วัดไตรมิตรวิทยารามวรวิหาร]
+  shape: area
+  location: {lat: 13.73806, lon: 100.51361}
+  placed_in: Thailand > Bangkok
+  within: {value: chinatown, source: "https://en.wikipedia.org/wiki/Wat_Traimit", note: "\"in Samphanthawong district, the Chinatown area\""}
+  part_of: {value: yaowarat-phahurat-walk, role: member, ordinal: 5, source: "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"}
+  construction:
+    - {until: "1937", source: "https://en.wikipedia.org/wiki/Wat_Traimit", note: "the monks' residences"}
+    - {until: "1947", source: "https://en.wikipedia.org/wiki/Wat_Traimit", note: "the ordination hall (ubosot)"}
+    - {from: "2007", until: "2010-02-14", source: "https://en.wikipedia.org/wiki/Wat_Traimit", note: "the Phra Maha Mondop, the marble building of four storeys that holds the Golden Buddha: ordered at the end of 2007 by the Thai article on the statue, opened on 14 February 2010; the German article has it inaugurated on 5 December 2008"}
+  maker:
+    - {value: Luang Wisansinlapakam, role: architect, source: "https://en.wikipedia.org/wiki/Wat_Traimit", note: "the ordination hall"}
+    - {value: Arwut Ngernchuklin, role: architect, source: "https://en.wikipedia.org/wiki/Wat_Traimit", note: "the Mondop; the page writes Arvuth Ngoenchuklin"}
+  use:
+    - {value: temple, source: "https://en.wikipedia.org/wiki/Wat_Traimit", note: "royal temple of the second class since 1956"}
+    - {value: museum, from: "2010-02-14", source: "https://en.wikipedia.org/wiki/Golden_Buddha_(statue)", note: "the Yaowarat Chinatown Heritage Center on the second floor of the Mondop and an exhibition on the statue on the third"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/bangkok/golden-buddha-wat-trai-mit", note: "8:00-17:00 daily. For foreigners 100 baht for the Golden Buddha and 100 more for the two floors of exhibitions; Thais free (October 2026; older guides have 40 baht, one of April 2026 still). Shoulders and knees covered, shoes off in the hall. No page read says that visitors of other faiths are kept out"}
+  season_rule: {value: "The exhibitions are closed on Mondays; the Golden Buddha is shown every day", source: "https://www.visitthailandtoday.com/temples-culture/bangkok/golden-buddha-wat-trai-mit"}
+  visible: something
+  address: "661 Charoen Krung Road, Talat Noi, Samphanthawong, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Traimit"
+  stood: true
+  picture: "0005387 - Wat Traimitr Withayaram 003.jpg"
+  outline: {osm: way/241879483}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Traimit"
+  - "https://th.wikipedia.org/wiki/วัดไตรมิตรวิทยารามวรวิหาร"
+  - "https://de.wikipedia.org/wiki/Wat_Traimit"
+  - "https://en.wikipedia.org/wiki/Golden_Buddha_(statue)"
+  - "https://th.wikipedia.org/wiki/พระพุทธมหาสุวรรณปฏิมากร"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://en.wikivoyage.org/wiki/Yaowarat_and_Phahurat_Tour"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/golden-buddha-wat-trai-mit"
+  - "https://www.idctravel.com/attraction/wat-traimit.txt"
+unmodelled: []
+notes: |
+  The temple by the Chinatown gate, visited for its Golden Buddha, which has a file of its own. It was called Wat Sam Chin, "temple of the three Chinese", after the three friends said to have founded it,
+  and has been Wat Traimit, "three friends", since 3 February 1940. When it was founded is not known: probably about the reign of Rama III by the English article, in the 18th century by the German one.
+  No page read dates its first buildings; it stood in 1935, when the statue came to it. It was mostly rebuilt in the 1930s and 1940s; its ordination hall and monks' quarter had the conservation award of the Association of Siamese Architects in 2011.
+  The hall built for the statue in the 1950s gave way to the Mondop, raised for King Bhumibol's 80th birthday.

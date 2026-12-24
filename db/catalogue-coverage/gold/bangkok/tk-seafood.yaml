@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tk-seafood
+statements:
+  name: T & K Seafood
+  alias: [T&K Seafood, ต๋อย & คิด ซีฟู้ด]
+  shape: point
+  location: {value: {lat: 13.74014, lon: 100.5107}, source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"}
+  placed_in: Thailand > Bangkok
+  within: {value: chinatown, source: "https://www.visitthailandtoday.com/restaurants/bangkok/t-k-seafood", note: "\"the busiest, most photographed seafood corner in Chinatown\""}
+  use: {value: restaurant, source: "https://www.visitthailandtoday.com/restaurants/bangkok/t-k-seafood", note: "of seafood"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/restaurants/bangkok/t-k-seafood", note: "16:00-24:00 daily, with a queue from about 19:00 (October 2026); 16:30-2:00 by Wikivoyage"}
+  visible: something
+  address: "49-51 Phadung Dao Road, Samphanthawong, Bangkok"
+  stood: true
+  picture: {rule: "the corner of Phadung Dao and Yaowarat roads at night, with the tables on the pavement and the cooks in green shirts", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/t-k-seafood"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/chinatown-night-market"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+unmodelled: []
+notes: |
+  The seafood corner of Yaowarat, where cooks in green shirts grill river prawns and steam crab curry beside the traffic. People sit on plastic stools on the pavement; upstairs there is air conditioning (Wikivoyage).
+  Grilled prawns, the oyster omelette and the crab curry are what most come for.
+  No page fit to date it says since when it trades, nor how old its house is.
