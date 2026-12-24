@@ -1,7 +1,8 @@
 -- What is derived across tables is derived once, at commit, for the places a write marked (#3351,
 -- ADR-0283 decision 2.3): where a place's ground lies in every world view, what a curator's hand
 -- placement lists it in (db/init/11-hand-placement.sql), and from there the regions it is in
--- (db/init/09-placement.sql). A write marks and derives nothing. The commit
+-- (db/init/09-placement.sql); and what lies within what for the two places of a pair a curator
+-- answered (db/init/08-ground.sql). A write marks and derives nothing. The commit
 -- derives for every place marked, so an outline and the regions it gives are written together or not
 -- at all: a part of a serial site whose outline went is never left in the regions of that outline.
 -- What is derived from the row itself (shape, coordinate, standing) stays immediate.
@@ -290,3 +291,43 @@ CREATE TRIGGER trg_region_member_marks_moved
       OR (OLD.custom_geom IS NULL) <> (NEW.custom_geom IS NULL)
       OR NOT public.ST_OrderingEquals(OLD.custom_geom, NEW.custom_geom))
     EXECUTE FUNCTION mark_region_member();
+
+-- Class (b): what lies within what follows a curator's answer to a pair at the answer's commit: both
+-- places' pairs are derived again, so the card a curator comes back to says what the answer made of
+-- them. Two places on their names may lie one within the other, a no to that keeps them apart, a part
+-- is no place that lies within its whole, and a pair asked again lies within nothing. The near-places
+-- drain derives what it paired as its own last step, so its answers, and its opening of one again,
+-- derive nothing here; the pair is still marked for it (lies_within_answer_mark()). It reads no region
+-- of a place and settle_place_ground() reads no pair, so which of the two a commit runs first is all one.
+CREATE OR REPLACE FUNCTION pair_answer_derives() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  PERFORM refresh_lies_within(ARRAY[COALESCE(NEW.place_a, OLD.place_a), COALESCE(NEW.place_b, OLD.place_b)]);
+  RETURN NULL;
+END;
+$$;
+
+-- Written by a curator: an answer the catalogue did not give, one of a curator's changed or taken back,
+-- and an answer of the catalogue's a curator took back (taken_back_at). A no to lying within that
+-- replaced no answer is taken back by deleting its row.
+DROP TRIGGER IF EXISTS trg_pair_answer_derives_new ON experience_merge_proposals;
+CREATE CONSTRAINT TRIGGER trg_pair_answer_derives_new
+    AFTER INSERT ON experience_merge_proposals
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW WHEN (NEW.answer IS NOT NULL AND NOT NEW.answered_by_catalogue)
+    EXECUTE FUNCTION pair_answer_derives();
+DROP TRIGGER IF EXISTS trg_pair_answer_derives ON experience_merge_proposals;
+CREATE CONSTRAINT TRIGGER trg_pair_answer_derives
+    AFTER UPDATE ON experience_merge_proposals
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW WHEN ((OLD.answer IS DISTINCT FROM NEW.answer OR OLD.found_by <> NEW.found_by) AND (
+      (OLD.answer IS NOT NULL AND NOT OLD.answered_by_catalogue)
+      OR (NEW.answer IS NOT NULL AND NOT NEW.answered_by_catalogue)
+      OR OLD.taken_back_at IS DISTINCT FROM NEW.taken_back_at))
+    EXECUTE FUNCTION pair_answer_derives();
+DROP TRIGGER IF EXISTS trg_pair_answer_derives_gone ON experience_merge_proposals;
+CREATE CONSTRAINT TRIGGER trg_pair_answer_derives_gone
+    AFTER DELETE ON experience_merge_proposals
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW WHEN (OLD.found_by = 'within')
+    EXECUTE FUNCTION pair_answer_derives();
