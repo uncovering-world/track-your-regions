@@ -154,18 +154,17 @@ export function HierarchySwitcher() {
   const isCustomWorldView = selectedWorldView && !selectedWorldView.isDefault;
 
   // The select needs the world views loaded and a valid selection. Until then
-  // its place is held at its own height (#2376): rendered late, it pushed the
-  // search and the region list 56 px down under the reader, the map view's
-  // whole layout shift. A catalogue that holds no world view shows nothing.
+  // its place is held at its own height (#2376): rendered late, it would push
+  // the list above it up under the reader. A catalogue that holds no world view shows nothing.
   const selectedValueExists = selectedWorldView && worldViews.some(w => w.id === selectedWorldView.id);
   if (!selectedWorldView || !selectedValueExists) {
     if (!isLoading && worldViews.length === 0) return null;
-    return <Box sx={{ height: SELECT_HEIGHT, mb: 2 }} aria-hidden data-testid="world-view-select-placeholder" />;
+    return <Box sx={{ height: SELECT_HEIGHT }} aria-hidden data-testid="world-view-select-placeholder" />;
   }
 
   return (
-    <Box sx={{ mb: 2 }}>
-      <Box sx={{ display: 'flex', gap: 1, alignItems: 'flex-start', pr: 4.5 }}>
+    <Box>
+      <Box sx={{ display: 'flex', gap: 1, alignItems: 'flex-start' }}>
         <FormControl size="small" sx={{ flex: 1 }}>
           <InputLabel id="world-view-select-label">World View</InputLabel>
           <Select

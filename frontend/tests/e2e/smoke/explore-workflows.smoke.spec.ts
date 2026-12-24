@@ -5,20 +5,19 @@ const FIXTURE_WORLD_VIEW = 9001;
 const FIXTURE_REGION_ID = 9001;
 
 test.describe('Explore Workflows @smoke', () => {
-  test('map mode can open and close region explore panel', async ({ page }) => {
+  test('the panel of a region lists its places and goes back to its regions', async ({ page }) => {
     // The region is in the address (#644), so the spec opens it directly.
     await page.goto('/wv/' + FIXTURE_WORLD_VIEW + '/r/' + FIXTURE_REGION_ID);
 
     await expect(page.getByRole('heading', { level: 2 })).not.toHaveText('Select a region');
 
-    await page.getByRole('button', { name: 'Explore experiences in this region' }).click();
+    await page.getByRole('tab', { name: /Places/ }).click();
 
-    await expect(page.getByText('Experiences')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Close exploration' })).toBeVisible();
+    await expect(page.getByRole('tab', { name: /Places/ })).toHaveAttribute('aria-selected', 'true');
     await expect(page.getByText(/World Heritage Sites \(\d+\)/)).toBeVisible();
 
-    await page.getByRole('button', { name: 'Close exploration' }).click();
-    await expect(page.getByText('Experiences')).not.toBeVisible();
+    await page.getByRole('tab', { name: 'Regions' }).click();
+    await expect(page.getByText(/World Heritage Sites \(\d+\)/)).not.toBeVisible();
   });
 
   test('discover mode opens a kind list from a region kind tag', async ({ page }) => {

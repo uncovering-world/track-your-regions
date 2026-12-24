@@ -29,6 +29,7 @@ test.describe('Search @smoke', () => {
     // names both — the same one a link would carry.
     await expect(page).toHaveURL(/\/wv\/9001\/r\/9001-testland\/e\/9002-testland-cathedral$/);
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(FIXTURE_REGION);
-    await expect(page.getByRole('button', { name: 'Close exploration' })).toBeVisible();
+    await expect(page.getByRole('tab', { name: /Places/ })).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByRole('button', { name: `Close ${FIXTURE_EXPERIENCE}` })).toHaveAttribute('aria-expanded', 'true');
   });
 });

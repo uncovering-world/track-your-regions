@@ -108,6 +108,23 @@ export interface FrameOptions {
 }
 
 /**
+ * A stored box as MapLibre's bounds, a crossing one measured in [0, 360] space,
+ * and how far in its size lets the camera go.
+ */
+export function boxToFrame([west, south, east, north]: [number, number, number, number]): {
+  bounds: [[number, number], [number, number]];
+  maxZoom: number;
+} {
+  const shiftedEast = west > east ? east + 360 : east;
+  const lngSpan = shiftedEast - west;
+  const latSpan = north - south;
+  let maxZoom = 12;
+  if (lngSpan > 100 || latSpan > 50) maxZoom = 4;
+  else if (lngSpan > 50 || latSpan > 30) maxZoom = 6;
+  return { bounds: [[west, south], [shiftedEast, north]], maxZoom };
+}
+
+/**
  * Smart bounds fitting that handles antimeridian-crossing regions.
  *
  * The bbox uses the convention [west, south, east, north] where west > east
@@ -126,16 +143,9 @@ export function smartFitBounds(
 ) {
   const { padding = 50, duration = 500, anchorPoint, minZoom = 1 } = options;
   const [west, south, east, north] = bbox;
-
   const crossesAntimeridian = west > east;
-  const lngSpan = crossesAntimeridian ? (east + 360) - west : east - west;
-  const latSpan = north - south;
-
-  // Determine max zoom based on region size
-  let effectiveMaxZoom = 12;
-  if (lngSpan > 100 || latSpan > 50) effectiveMaxZoom = 4;
-  else if (lngSpan > 50 || latSpan > 30) effectiveMaxZoom = 6;
-  if (options.maxZoom !== undefined) effectiveMaxZoom = options.maxZoom;
+  const { bounds: shiftedBounds, maxZoom: sizeMaxZoom } = boxToFrame(bbox);
+  const effectiveMaxZoom = options.maxZoom ?? sizeMaxZoom;
 
   const map = 'getMap' in mapLike ? mapLike.getMap() : mapLike;
 
@@ -143,12 +153,7 @@ export function smartFitBounds(
     // MapLibre's cameraForBounds doesn't handle antimeridian correctly.
     // Use the pre-computed anchor point as center, and compute zoom from
     // cameraForBounds on a shifted bbox in [0, 360] space.
-    const shiftedWest = west;
-    const shiftedEast = east + 360;
-    const cam = map.cameraForBounds(
-      [[shiftedWest, south], [shiftedEast, north]],
-      { padding, maxZoom: effectiveMaxZoom }
-    );
+    const cam = map.cameraForBounds(shiftedBounds, { padding, maxZoom: effectiveMaxZoom });
     const zoom = Math.max(minZoom, cam?.zoom ?? 2);
     map.flyTo({ center: anchorPoint as [number, number], zoom, duration });
   } else {
@@ -169,6 +174,16 @@ export function smartFitBounds(
       );
     }
   }
+}
+
+/**
+ * Settle a map on the box it was built with (`openingView`), once it is loaded, by the rule its
+ * constructor framed it by, so the frame does not move: `smartFitBounds` centres a box over the
+ * dateline on its anchor and never goes under zoom 1.
+ */
+export function settleFrame(mapLike: MapLike, box: [number, number, number, number], padding: number): void {
+  const { bounds, maxZoom } = boxToFrame(box);
+  mapLike.fitBounds(bounds, { padding, maxZoom, duration: 0 });
 }
 
 /**

@@ -26,7 +26,6 @@ vi.mock('../components/ExperienceList', () => ({ ExperienceList: () => null }));
 vi.mock('../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: false }) }));
 
 import { GroupHeader } from '../components/ExperienceList/GroupHeader';
-import { RegionDescriptionSection } from '../components/RegionDescriptionSection';
 import { GroundCredit } from '../components/experienceMarkers/GroundCredit';
 import { LAYER_GROUND_FILL } from '../components/experienceMarkers/groundLayers';
 
@@ -128,12 +127,6 @@ function fakeMap(): maplibregl.Map {
 }
 
 describe.each(MODES)('in the %s theme', (mode) => {
-  it('the panel header reads on its band', () => {
-    const { unmount } = inTheme(mode, <RegionDescriptionSection onClose={() => {}} />);
-    expect(contrastOf(screen.getByText('Experiences'))).toBeGreaterThanOrEqual(4.5);
-    unmount();
-  });
-
   it("a kind's header reads on its band", () => {
     const group = { kindName: 'Towers', experiences: new Array(4).fill({}) } as never;
     const { unmount } = inTheme(mode, (

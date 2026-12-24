@@ -19,7 +19,7 @@
 
 import { useRef, useCallback, useState } from 'react';
 import Map, { Source, Layer, NavigationControl, type MapRef } from 'react-map-gl/maplibre';
-import { Paper, Box, CircularProgress, Typography, IconButton, Tooltip, useTheme } from '@mui/material';
+import { Box, CircularProgress, Typography, IconButton, Tooltip, useTheme } from '@mui/material';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import { useNavigation } from '../hooks/useNavigation';
 import { useAppAddress } from '../hooks/useAppAddress';
@@ -38,7 +38,7 @@ import { CALM_MAP_STYLES, OSM_ATTRIBUTION_CONTROL } from '../constants/mapStyles
 import { useRegionMetadata } from './regionMap/useRegionMetadata';
 import { useTileUrls } from './regionMap/useTileUrls';
 import { useMapFeatureState } from './regionMap/useMapFeatureState';
-import { useMapInteractions, WORLD_ZOOM } from './regionMap/useMapInteractions';
+import { openingView, useMapInteractions } from './regionMap/useMapInteractions';
 import { useWorldLayer } from './regionMap/useWorldLayer';
 import { mapOverlaySurface } from '../theme/mapOverlay';
 import { MAP } from '../theme/tokens';
@@ -54,14 +54,6 @@ import {
   rootRegionBorderPaint,
   type ExploringParams,
 } from './regionMap/layerStyles';
-
-/**
- * The map's height: a fixed 500 px beside the panel on a laptop, and on a phone,
- * where the panel stacks under it, a little under half the screen, so the list
- * keeps the rest (#2784). The small viewport, so the map does not change size
- * as the browser's bars slide in and out.
- */
-const MAP_HEIGHT = { xs: '45svh', sm: 500 } as const;
 
 /**
  * How long the map waits for the addressed region's header before it is built
@@ -100,6 +92,7 @@ const ISLANDS_SOURCE_LAYER = 'islands';
 
 export function RegionMapVT() {
   const mapRef = useRef<MapRef>(null);
+  const areaRef = useRef<HTMLDivElement>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
   const { mode } = useTheme().palette;
   const colours = MAP[mode];
@@ -139,7 +132,7 @@ export function RegionMapVT() {
   const sourceLayerName = isCustomWorldView ? REGIONS_SOURCE_LAYER : DIVISIONS_SOURCE_LAYER;
 
   // Extracted hooks
-  const { metadata, metadataLoading, metadataById } = useRegionMetadata(viewingRegionId, viewingParentId);
+  const { metadataLoading, metadataById } = useRegionMetadata(viewingRegionId, viewingParentId);
 
   // The catalogue's own points, drawn while no region is selected (#910).
   const world = useWorldLayer();
@@ -210,14 +203,14 @@ export function RegionMapVT() {
   // it. Every hook above still runs, so this early return does not reorder any.
   if (!isWebGLAvailable()) {
     return (
-      <Paper sx={{ height: MAP_HEIGHT, position: 'relative', overflow: 'hidden' }}>
+      <Box sx={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
         <MapUnavailable detail="Choosing regions and browsing their experiences still work — the map is the only part that needs WebGL." />
-      </Paper>
+      </Box>
     );
   }
 
   return (
-    <Paper sx={{ height: MAP_HEIGHT, position: 'relative', overflow: 'hidden' }}>
+    <Box ref={areaRef} sx={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
 
       {/* Go to parent button */}
       {(selectedRegion || selectedDivision) && (() => {
@@ -344,11 +337,7 @@ export function RegionMapVT() {
 
       {mapMayStart && <Map
         ref={mapRef}
-        initialViewState={{
-          longitude: 0,
-          latitude: 15,
-          zoom: WORLD_ZOOM,
-        }}
+        initialViewState={openingView(areaRef.current, selectedRegion?.focusBbox)}
         style={{ width: '100%', height: '100%' }}
         mapStyle={CALM_MAP_STYLES[mode]}
         attributionControl={OSM_ATTRIBUTION_CONTROL}
@@ -505,35 +494,6 @@ export function RegionMapVT() {
           the hover context, so a mouse move over a list of places does not
           re-render this map — see the component. */}
       {(isExploring || world.active) && <HoverPreviewCard mapRef={mapRef} mapLoaded={mapLoaded} />}
-
-      {/* Current region info */}
-      {selectedRegion && (
-        <Box
-          sx={{
-            position: 'absolute',
-            top: 16,
-            left: 16,
-            backgroundColor: mapOverlaySurface(0.98),
-            backdropFilter: 'blur(8px)',
-            p: 1.5,
-            px: 2,
-            borderRadius: 2,
-            maxWidth: 300,
-            boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
-            border: 1,
-            borderColor: 'divider',
-          }}
-        >
-          <Typography variant="subtitle2" sx={{ fontWeight: 500, color: 'text.primary' }}>
-            {selectedRegion?.name}
-          </Typography>
-          {selectedRegion?.hasSubregions && (
-            <Typography variant="caption" color="text.secondary">
-              {metadata?.length ?? 0} subregions
-            </Typography>
-          )}
-        </Box>
-      )}
-    </Paper>
+    </Box>
   );
 }

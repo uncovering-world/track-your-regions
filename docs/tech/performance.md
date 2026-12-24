@@ -561,8 +561,8 @@ itself out with the explore panel closed while its region loaded, then opened
 it: the navigation slid from 320 to 48 px and the map from the whole width to
 65 %, moving the region's header and the map under the reader. The region's
 line arriving pushed the map down too. Since #1639, a card in the address lays
-the page out open from the first paint (`MainDisplay`'s `openedOnCardRef`, the
-navigation's initial state in `App.tsx`), and the line is held while the
+the page out open from the first paint (`MainDisplay`'s
+`openedOnCardRef`, `MapPanel`'s `RegionOnItsWay`), and the line is held while the
 addressed region loads. Three runs on the mini PC on 2026-10-19 measured
 0.00005 on each.
 

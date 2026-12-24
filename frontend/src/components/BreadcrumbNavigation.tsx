@@ -1,9 +1,10 @@
-import { Breadcrumbs, Link, Typography } from '@mui/material';
+import { Breadcrumbs, Link } from '@mui/material';
 import HomeIcon from '@mui/icons-material/Home';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import { useNavigation } from '../hooks/useNavigation';
 import type { AdministrativeDivision, Region } from '../types';
 
+/** The way up from where the traveller is: the world view and every region above. The region itself is the title under it. */
 export function BreadcrumbNavigation() {
   const {
     divisionBreadcrumbs,
@@ -44,7 +45,7 @@ export function BreadcrumbNavigation() {
   return (
     <Breadcrumbs
       separator={<NavigateNextIcon fontSize="small" />}
-      sx={{ mb: 2, fontSize: '0.875rem' }}
+      sx={{ mb: 0.5, fontSize: '0.875rem' }}
       maxItems={4}
       itemsAfterCollapse={2}
       itemsBeforeCollapse={1}
@@ -72,12 +73,6 @@ export function BreadcrumbNavigation() {
           {item.name}
         </Link>
       ))}
-
-      {activeBreadcrumbs.length > 0 && (
-        <Typography color="text.primary" sx={{ fontSize: '0.875rem' }}>
-          {activeBreadcrumbs[activeBreadcrumbs.length - 1].name}
-        </Typography>
-      )}
     </Breadcrumbs>
   );
 }

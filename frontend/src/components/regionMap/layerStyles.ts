@@ -46,20 +46,21 @@ export function hullFillPaint(selectedId: number | undefined, c: MapTokens = MAP
   return {
     'fill-color': [
       'case',
-      ['==', ['id'], selectedId ?? -1],
-      c.ink,
+      // A visit keeps its green on the open region too: the outline says which one is open.
       VISITED,
       c.been,
+      ['==', ['id'], selectedId ?? -1],
+      c.ink,
       c.border,
     ],
     'fill-opacity': [
       'case',
-      // Selected always wins — strongest fill
-      ['==', ['id'], selectedId ?? -1],
-      0.18,
       COUNTED,
       0.36,
-      // Hover on non-selected — below selected
+      // Light, so the streets under the open region read
+      ['==', ['id'], selectedId ?? -1],
+      0.10,
+      // Hover on another region
       ['boolean', ['feature-state', 'hovered'], false],
       0.12,
       SOMEWHERE,
@@ -76,21 +77,22 @@ export function regionFillPaint(selectedId: number | undefined, c: MapTokens = M
   return {
     'fill-color': [
       'case',
-      ['==', ['id'], selectedId ?? -1],
-      c.ink,
+      // A visit keeps its green on the open region too: the outline says which one is open.
       VISITED,
       c.been,
+      ['==', ['id'], selectedId ?? -1],
+      c.ink,
       c.border,
     ],
     'fill-opacity': [
       'case',
-      // Selected always wins — strongest fill
-      ['==', ['id'], selectedId ?? -1],
-      0.22,
-      // Counted reads strong, hovered or not: told apart from somewhere at a glance
+      // Counted reads strong, open or not: told apart from somewhere at a glance
       COUNTED,
       0.48,
-      // Hover on non-selected — noticeably below selected
+      // Light, so the streets under the open region read; its outline says it is open
+      ['==', ['id'], selectedId ?? -1],
+      0.10,
+      // Hover on another region
       ['boolean', ['feature-state', 'hovered'], false],
       0.16,
       // Somewhere in it: light, its green outline saying "been here"

@@ -91,21 +91,19 @@ describe('regionFillPaint', () => {
     expect(selectedValue(paint!['fill-color'], 42)).toBe(MAP.light.ink);
   });
 
-  it('selected fill opacity (0.22) > hover (0.16) > default (0.08), counted strongest of all', () => {
-    const opacities = caseValues(paint!['fill-opacity']);
-    // Order: selected, counted, hovered, somewhere, default
-    expect(opacities).toEqual([0.22, 0.48, 0.16, 0.14, 0.08]);
+  it('fills a counted region strongest, and the open one lightly, so its streets read', () => {
+    // Order: counted, selected, hovered, somewhere, default
+    expect(caseValues(paint!['fill-opacity'])).toEqual([0.48, 0.10, 0.16, 0.14, 0.08]);
   });
 
-  it('enforces visual hierarchy: selected > hover > default', () => {
-    const [selected, , hovered, , def] = caseValues(paint!['fill-opacity']);
-    expect(selected).toBeGreaterThan(hovered);
-    expect(hovered).toBeGreaterThan(def);
+  it('keeps the green of a visit on the open region (ADR-0314)', () => {
+    const colours = JSON.stringify(paint!['fill-color']);
+    expect(colours.indexOf(MAP.light.been)).toBeLessThan(colours.indexOf(MAP.light.ink));
   });
 
   it('tells a counted region from one visited somewhere at a glance, both green (#2653)', () => {
     // Toscana counted, France ticked as a whole: the same hue, three times the fill.
-    const [, counted, , somewhere, def] = caseValues(paint!['fill-opacity']);
+    const [counted, , , somewhere, def] = caseValues(paint!['fill-opacity']);
     expect(counted).toBeGreaterThanOrEqual(3 * somewhere);
     expect(somewhere).toBeGreaterThan(def);
     const expr = JSON.stringify(paint!['fill-opacity']);
@@ -126,9 +124,9 @@ describe('regionFillPaint', () => {
 describe('hullFillPaint', () => {
   const paint = hullFillPaint(10);
 
-  it('selected hull fill opacity (0.18) > hover (0.12) > default (0.04)', () => {
+  it('fills a hull as a region, lighter', () => {
     const opacities = caseValues(paint!['fill-opacity']);
-    expect(opacities).toEqual([0.18, 0.36, 0.12, 0.10, 0.04]);
+    expect(opacities).toEqual([0.36, 0.10, 0.12, 0.10, 0.04]);
   });
 
   it('hull opacities are lower than region opacities', () => {
