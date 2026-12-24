@@ -123,7 +123,7 @@ reads `scripts/gates.mjs` to decide which of them the diff touched (ADR-0062):
 
 ```bash
 npm run check                  # the fast gates this change asks for
-npm run gates -- run test      # the unit lanes it asks for
+TEST_REPORT_LOCAL=1 npm run gates -- run test --affected   # the unit lanes it asks for, narrowed to the specs it reaches
 ```
 
 Fix any lint or type errors introduced by the change. A bug fix that is only a
