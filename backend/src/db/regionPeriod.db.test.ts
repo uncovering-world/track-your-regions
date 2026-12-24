@@ -174,7 +174,6 @@ describe('a region closed as an entity', () => {
     await pool.query(
       "INSERT INTO experience_regions (experience_id, region_id, assignment_type) VALUES ($1, $2, 'manual')", [MONASTERY, r.Artsakh],
     );
-    await pool.query('SELECT refresh_place_named_regions($1::int[])', [[MONASTERY]]);
     const rows = async () => (await pool.query<{ region_id: number; asked: boolean }>(
       'SELECT region_id, offered_region_ids IS NOT NULL AS asked FROM experience_regions WHERE experience_id = $1 ORDER BY region_id',
       [MONASTERY],

@@ -1119,6 +1119,16 @@ export interface GroupCertificationsRow {
   members: number[];
 }
 
+/** The table `hand_placement_marks`. */
+export interface HandPlacementMarksRow {
+  id: string;
+  marked_in: string;
+  place_id: number | null;
+  holder_id: number | null;
+  division_id: number | null;
+  branch_id: number | null;
+}
+
 /** The table `house_article_editions`. */
 export interface HouseArticleEditionsRow {
   wiki: string;
@@ -2327,6 +2337,7 @@ export const RELATION_SCHEMAS = {
   gathered_work_venues: "workbench",
   geometry_computations: "public",
   group_certifications: "public",
+  hand_placement_marks: "public",
   house_article_editions: "workbench",
   house_article_links: "workbench",
   house_article_parts: "workbench",

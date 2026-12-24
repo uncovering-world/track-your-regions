@@ -1,18 +1,21 @@
-import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
 import {
-  deleteRegions, inRegionTransaction, lockRegion, retireRegions, setRegionParent, shareViewTrees, type RegionTx,
+  deleteRegions, inRegionTransaction, insertRegion, lockRegion, retireRegions, setRegionParent, shareViewTrees, type RegionTx,
 } from './regionWriter.js';
 import { answerHandPlacement, queryHandPlacements } from '../controllers/experience/handPlacements.js';
 import { mergePlaces, undoMerge } from '../controllers/experience/placeMerge.js';
 import { flattenSubregion } from '../controllers/worldView/regionMemberOperations.js';
 import { deleteRegion } from '../controllers/worldView/regionCrud.js';
+import {
+  addDivisionsToRegion, moveMemberToRegion, removeDivisionsFromRegion,
+} from '../controllers/worldView/regionMemberMutations.js';
 import { dismissChildren, mergeChildIntoParent } from '../controllers/admin/wvImportTreeOpsController.js';
 import { smartFlatten } from '../controllers/admin/wvImportFlattenController.js';
 import { undoLastOperation } from '../controllers/admin/wvImportHierarchyController.js';
 import {
-  ADMIN, VOYAGE, D, A, V, THIEBOUDIENNE, KORA, CEEBU_JEN, caller, box, clear, regions, seed, everyRow, place,
-  withdraw, redrawChianti, reparent, regionIds, settlesWithin,
+  ADMIN, VOYAGE, D, A, V, THIEBOUDIENNE, KORA, CEEBU_JEN, caller, box, clear, regions, seed, expectListedAsRuled,
+  everyRow, place, withdraw, redrawChianti, reparent, regionIds, settlesWithin,
 } from './seed/handPlacement.fixtures.js';
 
 /**
@@ -24,6 +27,7 @@ import {
  */
 
 beforeEach(seed);
+afterEach(expectListedAsRuled);
 afterAll(async () => {
   await clear();
   await pool.end();
@@ -65,7 +69,7 @@ describe('a hand placement and a region edit of another view, at once (#2833)', 
         "INSERT INTO experience_regions (experience_id, region_id, assignment_type, assigned_by, listing) VALUES ($1, $2, 'manual', $3, 'offered')",
         [THIEBOUDIENNE, A.SENEGAL, caller.id],
       );
-      await placing.query('SELECT refresh_place_named_regions(ARRAY[$1::int])', [THIEBOUDIENNE]);
+      await placing.query('SELECT settle_place_ground()');
       editing = inRegionTransaction(moveSenegambia);
       // The edit waits for the placement before it locks the region and reads the places to list again.
       expect(await settlesWithin(editing, 300)).toBe(false);
@@ -168,7 +172,7 @@ describe("an import's undo lists a hand-placed record again where the regions ba
         "INSERT INTO experience_regions (experience_id, region_id, assignment_type, assigned_by, listing) VALUES ($1, $2, 'manual', $3, 'offered')",
         [THIEBOUDIENNE, A.SENEGAL, caller.id],
       );
-      await placing.query('SELECT refresh_place_named_regions(ARRAY[$1::int])', [THIEBOUDIENNE]);
+      await placing.query('SELECT settle_place_ground()');
       undoing = undoLastOperation({ params: { worldViewId: VOYAGE } });
       // The undo holds its view's tree before anything else, so it waits for the placement.
       expect(await settlesWithin(undoing, 300)).toBe(false);
@@ -184,6 +188,92 @@ describe("an import's undo lists a hand-placed record again where the regions ba
   });
 });
 
+
+describe('an edit of a tree lists again the placements around it, at its commit (#3351)', () => {
+  const members = (region: number, divisionIds: number[]) => ({
+    params: { regionId: region }, body: { divisionIds, createAsSubregions: false, includeChildren: false, inheritColor: true },
+  });
+
+  it('follows a member taken away, given back, moved to another region and cut', async () => {
+    await place(KORA, A.TOSCANA);
+    const tuscany = [V.ITALY, V.TUSCANY];
+    expect(await regionIds(KORA, VOYAGE)).toEqual(tuscany);
+    await removeDivisionsFromRegion({ params: { regionId: V.TUSCANY }, body: { divisionIds: [D.SIENA] } });
+    expect(await regionIds(KORA, VOYAGE)).toEqual([]);
+    await addDivisionsToRegion(members(V.TUSCANY, [D.SIENA]));
+    expect(await regionIds(KORA, VOYAGE)).toEqual(tuscany);
+
+    const siena = (await pool.query<{ id: number }>(
+      'SELECT id FROM region_members WHERE region_id = $1 AND division_id = $2', [V.TUSCANY, D.SIENA],
+    )).rows[0].id;
+    await moveMemberToRegion({ params: { regionId: V.TUSCANY }, body: { memberRowId: siena, toRegionId: V.ITALY } });
+    expect(await regionIds(KORA, VOYAGE)).toEqual([V.ITALY]);
+    await pool.query(`UPDATE region_members SET custom_geom = ${box(10, 43, 11, 43.5)} WHERE id = $1`, [siena]);
+    expect(await regionIds(KORA, VOYAGE)).toEqual([]);
+  });
+
+  it('follows the ground of its own region, and of a region under it', async () => {
+    await place(THIEBOUDIENNE, V.WEST);
+    expect(await regionIds(THIEBOUDIENNE, ADMIN)).toEqual([A.AFRICA]);
+    // West Africa keeps Senegal alone, which the Administrative Senegal holds.
+    await removeDivisionsFromRegion({ params: { regionId: V.SENEGAMBIA }, body: { divisionIds: [D.GAMBIA] } });
+    expect(await regionIds(THIEBOUDIENNE, ADMIN)).toEqual([A.AFRICA, A.SENEGAL]);
+  });
+
+  it('lists a placement asked about in a region it listed again once an undo has brought that region back', async () => {
+    await place(THIEBOUDIENNE, A.SENEGAL);
+    await deleteRegion({ params: { regionId: A.SENEGAL }, query: { moveChildrenToParent: 'false' }, caller });
+    const listed = [V.AFRICA, V.WEST, V.SENEGAMBIA, V.SENEGAL];
+    expect(await regionIds(THIEBOUDIENNE, VOYAGE)).toEqual(listed);
+    await dismissChildren({ params: { worldViewId: VOYAGE }, body: { regionId: V.SENEGAMBIA }, caller });
+    expect(await regionIds(THIEBOUDIENNE, VOYAGE)).toEqual([V.AFRICA, V.WEST, V.SENEGAMBIA]);
+    await undoLastOperation({ params: { worldViewId: VOYAGE } });
+    expect(await regionIds(THIEBOUDIENNE, VOYAGE)).toEqual(listed);
+  });
+
+  it('stops listing a place where a placement in a world view since deleted put it', async () => {
+    await place(THIEBOUDIENNE, V.SENEGAL);
+    expect(await regionIds(THIEBOUDIENNE, ADMIN)).toEqual([A.AFRICA, A.SENEGAL]);
+    await pool.query('DELETE FROM world_views WHERE id = $1', [VOYAGE]);
+    expect(await regionIds(THIEBOUDIENNE, ADMIN)).toEqual([]);
+  });
+
+  it('waits for an editor of the view before a match writes its member, so neither waits for the other in a cycle', async () => {
+    await place(THIEBOUDIENNE, A.SENEGAL);
+    // Outlined, so the member's write takes Senegambia's row to clear its outline.
+    await pool.query(`UPDATE regions SET geom = ${box(-20, 12, -15, 16)} WHERE id = $1`, [V.SENEGAMBIA]);
+    let matching: Promise<unknown> = Promise.resolve();
+    try {
+      await inRegionTransaction(async (tx) => {
+        await lockRegion(tx, V.MALI, 'id');
+        // One statement on the pool, as an accepted match writes it.
+        matching = pool.query('INSERT INTO region_members (region_id, division_id) VALUES ($1, $2)', [V.SENEGAMBIA, D.SENEGAL]);
+        expect(await settlesWithin(matching, 300)).toBe(false);
+        await setRegionParent(tx, V.SENEGAMBIA, V.AFRICA);
+      });
+    } finally {
+      await matching.catch(() => undefined);
+    }
+    await matching;
+    expect(await regionIds(THIEBOUDIENNE, VOYAGE)).toEqual([V.AFRICA, V.SENEGAMBIA, V.SENEGAL]);
+  });
+
+  it('keeps an editor from the region above a new one until the new one is committed', async () => {
+    await place(KORA, V.AFRICA);
+    let editing: Promise<unknown> = Promise.resolve();
+    try {
+      await inRegionTransaction(async (tx) => {
+        await insertRegion(tx, { worldViewId: VOYAGE, name: 'Sahel', parentRegionId: V.AFRICA, color: null });
+        editing = inRegionTransaction((other) => lockRegion(other, V.AFRICA, 'id'));
+        expect(await settlesWithin(editing, 300)).toBe(false);
+      });
+    } finally {
+      await editing.catch(() => undefined);
+    }
+    await editing;
+    expect(await regionIds(KORA, ADMIN)).toEqual([A.AFRICA]);
+  });
+});
 
 describe('what a placement asked about goes on listing (ADR-0219 decision 7)', () => {
   it('keeps its own list, while another placement of the same place follows its region', async () => {

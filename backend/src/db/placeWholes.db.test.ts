@@ -223,7 +223,7 @@ describe('a whole is read through its parts (ADR-0100)', () => {
   });
 
   it("keeps the site in its region's list on its part's ground alone (#1428)", async () => {
-    await pool.query(`UPDATE experience_regions SET assignment_type = 'auto' WHERE experience_id = $1`, [SITE]);
+    await pool.query(`UPDATE experience_regions SET assignment_type = 'auto', listed_region_ids = NULL WHERE experience_id = $1`, [SITE]);
     await pool.query('DELETE FROM experience_shape_regions WHERE experience_id = $1', [SITE]);
     // The site's row is written again from the part's ground alone (ADR-0197).
     await pool.query('SELECT refresh_place_regions(ARRAY[$1::int])', [SITE]);

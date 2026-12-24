@@ -267,13 +267,13 @@ export async function answerHandPlacement(
       now = await moveTo(client, { ...row, regionId: body.regionId }, experienceId, body.toRegionId!, caller.id);
     }
 
-    await client.query('SELECT refresh_place_named_regions(ARRAY[$1::int])', [experienceId]);
     // Left out, a place whose own ground lies in the region is still found there
     // by that ground, as every place is: the answer says where readers find it.
     // Its ground is its own or its leaves' (`place_region_holders()`), as its
     // rows are. A row readers are not shown, a pair a curator refused, or one
     // another view's hand placement gives, is not where readers find it by its ground.
     if (leftOut) {
+      await client.query('SELECT settle_place_ground()');
       const ground = await client.query<{ region_id: number }>(`
         SELECT er.region_id FROM experience_regions er
           JOIN experiences e ON e.id = er.experience_id

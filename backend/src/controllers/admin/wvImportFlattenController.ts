@@ -352,12 +352,7 @@ async function absorbDescendants(
     // lose their members: a hand placement on a descendant moves to the region
     // with the change, plainly where the two hold the same bricks (ADR-0219
     // decision 7).
-    // Every division absorbed may be new ground for the region and those
-    // above it: one the plan matched to a descendant that had none, and one a
-    // descendant held only a cut of, which the region now holds whole.
-    const retiring = await retireRegions(tx, descendantIds, {
-      act: 'flattened', landHanded: true, gainedDivisions: uniqueDivisionIds, decidedBy,
-    });
+    const retiring = await retireRegions(tx, descendantIds, { act: 'flattened', landHanded: true, decidedBy });
 
     // Delete descendant members first
     await client.query(

@@ -238,10 +238,6 @@ export async function assignExperienceToRegion(
       [experienceId, regionId],
     );
 
-    // Every other world view lists the place where this region's ground is
-    // (ADR-0219 decision 7).
-    await client.query('SELECT refresh_place_named_regions(ARRAY[$1::int])', [experienceId]);
-
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'added_to_region', regionId, reasonCode,
       details: { before, ...(note ? { note } : {}) },
@@ -297,10 +293,10 @@ export async function unassignExperienceFromRegion(
     }
 
     // A curator's row stood where the place's own ground may put it too: the
-    // automatic row that ground gives comes back now, not at the next
-    // placement (ADR-0197), and the other world views no longer list it where
-    // this row did (ADR-0219 decision 7).
-    await client.query('SELECT refresh_place_named_regions(ARRAY[$1::int])', [experienceId]);
+    // automatic row that ground gives comes back with the commit's listing
+    // (ADR-0197), asked for here because the act records where the place
+    // stands after it.
+    await client.query('SELECT settle_place_ground()');
 
     // Where the place stands after: an automatic row its own points gave back, or none.
     const after = await standingIn(client, experienceId, regionId);
@@ -355,13 +351,11 @@ export async function removeExperienceFromRegion(
     if (result.rowCount === 0) {
       throw notFound('Experience is not assigned to this region');
     }
-    // A curator's row taken away no longer lists the place in the other world
-    // views (ADR-0219 decision 7). Only then: a refresh would give an
-    // automatic row back at once.
+    // A curator's row taken away gives back the automatic row the place's own
+    // ground holds here, at the commit unless asked for now; a removal from the
+    // region keeps it out, as it does an automatic row.
     if (result.rows[0].assignment_type === 'manual') {
-      await client.query('SELECT refresh_place_named_regions(ARRAY[$1::int])', [experienceId]);
-      // The refresh gives back the automatic row the place's own ground holds
-      // here; a removal from the region keeps it out, as it does an automatic row.
+      await client.query('SELECT settle_place_ground()');
       await client.query(
         "DELETE FROM experience_regions WHERE experience_id = $1 AND region_id = $2 AND assignment_type IS DISTINCT FROM 'manual'",
         [experienceId, regionId],

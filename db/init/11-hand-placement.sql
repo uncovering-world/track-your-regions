@@ -274,39 +274,47 @@ LANGUAGE sql STABLE AS $$
 $$;
 COMMENT ON FUNCTION hand_placement_listings(integer[]) IS 'For each hand placement of these places, the regions of every other world view it lists the place in: the covering region of its own with the regions above, or, while a curator is asked about it, the list it had (ADR-0219 decision 7).';
 
--- Class (c): the places a hand placement in a world view other than `world_view` puts on ground that
--- shares a division with `divisions`: one of its bricks is one of them, lies under one or holds one.
--- A region edit of `world_view` that hands those divisions from one region to another changes which
--- of its regions covers such a place (ADR-0219 decision 7), whether the place was listed there or
--- not: a kora maker placed in the Administrative Africa is listed in the Wikivoyage Africa again once
--- the Wikivoyage Mali moves back under it.
-CREATE OR REPLACE FUNCTION hand_placed_over(divisions integer[], world_view integer) RETURNS integer[]
+DROP FUNCTION IF EXISTS hand_placed_over(integer[], integer);
+
+-- Class (c): the places whose hand placements an edit of region trees may list elsewhere (ADR-0219
+-- decision 7), so an edit of one Senegal reads the placements around Senegal and not every one there is.
+-- A placement lists its place by the bricks of its own region and by which regions of the other views
+-- hold them, so it is read again where its region
+--   holders: is one of these, which gained or lost ground or a child, or stands above one: West Africa,
+--     once Senegambia has left it;
+--   divisions, branches: holds ground these divisions, or the branches of these regions as they stand,
+--     hold some of, itself or in a region under it, whether the place was listed there or not: a kora
+--     maker placed in the Administrative Africa, once the Wikivoyage Mali is back under Africa.
+-- One asked about follows no edit, and is read again only where a region it lists closed, opened or came
+-- back by an undo (branches): a region closed or gone gives it no row meanwhile.
+CREATE OR REPLACE FUNCTION places_listed_around(holders integer[], divisions integer[], branches integer[])
+RETURNS integer[]
 LANGUAGE sql STABLE AS $$
-  WITH RECURSIVE given_up (id, depth) AS (
-    SELECT g, 0 FROM unnest(divisions) AS g
+  WITH RECURSIVE ground AS MATERIALIZED (
+    SELECT unnest(divisions) AS id UNION SELECT b.division_id FROM region_bricks(branches) b),
+  over (id) AS (
+    SELECT g.id FROM ground g
     UNION
-    SELECT d.parent_id, u.depth + 1 FROM given_up u JOIN administrative_divisions d ON d.id = u.id
-     WHERE d.parent_id IS NOT NULL AND u.depth < 16),
-  placed AS MATERIALIZED (
-    SELECT DISTINCT er.experience_id, er.region_id
-      FROM experience_regions er JOIN regions r ON r.id = er.region_id
-     WHERE er.assignment_type = 'manual' AND r.world_view_id <> world_view),
-  bricks AS MATERIALIZED (
-    SELECT DISTINCT p.experience_id, b.division_id
-      FROM region_bricks(ARRAY(SELECT DISTINCT p.region_id FROM placed p)) b
-      JOIN placed p ON p.region_id = b.region_id),
-  bricks_up (experience_id, id, depth) AS (
-    SELECT b.experience_id, b.division_id, 0 FROM bricks b
+    SELECT d.parent_id FROM over o JOIN administrative_divisions d ON d.id = o.id WHERE d.parent_id IS NOT NULL),
+  under (id) AS (
+    SELECT g.id FROM ground g
     UNION
-    SELECT u.experience_id, d.parent_id, u.depth + 1 FROM bricks_up u JOIN administrative_divisions d ON d.id = u.id
-     WHERE d.parent_id IS NOT NULL AND u.depth < 16)
+    SELECT d.id FROM under u JOIN administrative_divisions d ON d.parent_id = u.id),
+  around (id) AS (
+    SELECT unnest(holders)
+    UNION
+    (WITH reached AS (SELECT o.id FROM over o UNION SELECT u.id FROM under u)
+     SELECT m.region_id FROM region_members m JOIN reached ON reached.id = m.division_id)
+    UNION
+    SELECT r.parent_region_id FROM around a JOIN regions r ON r.id = a.id WHERE r.parent_region_id IS NOT NULL)
   SELECT ARRAY(
-    SELECT b.experience_id FROM bricks b WHERE b.division_id IN (SELECT u.id FROM given_up u)
-    UNION
-    SELECT u.experience_id FROM bricks_up u WHERE u.id = ANY(divisions)
-    ORDER BY 1)
+    SELECT er.experience_id FROM experience_regions er
+     WHERE er.assignment_type = 'manual'
+       AND CASE WHEN er.offered_region_ids IS NULL THEN er.region_id IN (SELECT a.id FROM around a)
+                ELSE er.listed_region_ids && branches END
+     GROUP BY er.experience_id ORDER BY er.experience_id)
 $$;
-COMMENT ON FUNCTION hand_placed_over(integer[], integer) IS 'The places a hand placement in another world view puts on ground sharing a division with those given, whose covering region an edit of this view may change (ADR-0219 decision 7).';
+COMMENT ON FUNCTION places_listed_around(integer[], integer[], integer[]) IS 'The places whose hand placements an edit of region trees may list elsewhere: placed in or above a region that gained or lost ground, or on ground that moved (ADR-0219 decision 7, #3351).';
 
 -- Class (b): writes what each hand placement of these places (NULL: every place a manual row or a named
 -- row names) lists on its row (hand_placement_listings()), then the places' basis named rows of

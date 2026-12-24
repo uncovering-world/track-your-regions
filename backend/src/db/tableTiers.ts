@@ -123,6 +123,7 @@ export const TABLE_TIERS: Record<RelationName, Tier> = {
   experiences: 'serving',
   gathered_work_venues: 'workbench',
   geometry_computations: 'serving',
+  hand_placement_marks: 'serving',
   house_article_editions: 'workbench',
   house_article_links: 'workbench',
   house_article_parts: 'workbench',

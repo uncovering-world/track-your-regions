@@ -7,7 +7,7 @@
 import type { PoolClient } from 'pg';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import {
-  beginRegionTransaction, holdWorldViewTree, relistAfterRestore, restoreRegions, type RegionTx,
+  beginRegionTransaction, holdWorldViewTree, restoreRegions, type RegionTx,
 } from '../../db/regionWriter.js';
 import {
   trigramSearch,
@@ -152,22 +152,15 @@ async function undoDescendantRestoration(
   await insertSuggestionsForRegionField(tx, entry.descendantSuggestions);
   await insertMembersIgnoreConflict(tx, entry.descendantMembers);
   await restoreParentImportState(tx, entry.regionId, entry.parentImportState);
-  // The regions back cover again what the dismissal took from other views' placements.
-  await relistAfterRestore(tx, entry.regionId);
 }
 
 async function undoSmartFlatten(tx: RegionTx, entry: UndoEntry): Promise<void> {
-  // What the flatten gave the region, which the undo takes back.
-  const flattened = (await tx.query<{ division_id: number }>(
-    'SELECT division_id FROM region_members WHERE region_id = $1', [entry.regionId],
-  )).rows.map((row) => row.division_id);
   await restoreRegions(tx, entry.descendantRegions);
   await insertImportStatesIfMissing(tx, entry.descendantImportStates);
   await insertSuggestionsForRegionField(tx, entry.descendantSuggestions);
   await insertMembersIgnoreConflict(tx, entry.descendantMembers);
   await restoreParentMembers(tx, entry.regionId, entry.parentMembers);
   await restoreParentImportState(tx, entry.regionId, entry.parentImportState);
-  await relistAfterRestore(tx, entry.regionId, flattened);
 }
 
 async function undoHandleAsGrouping(client: DbClient, entry: UndoEntry): Promise<void> {
