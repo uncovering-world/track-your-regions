@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mount-ararat
+ids: {wikidata: Q72303}
+statements:
+  name: Mount Ararat
+  alias: [Արարատ, Masis, Ağrı Dağı]
+  shape: area
+  location: {lat: 39.70194, lon: 44.29833}
+  placed_in:
+    - {value: Turkey > Ağrı Province, source: "https://en.wikipedia.org/wiki/Mount_Ararat"}
+    - {value: Turkey > Iğdır Province, source: "https://en.wikipedia.org/wiki/Mount_Ararat"}
+  access: {value: open, source: "https://barevarmenia.com/?p=70", note: "from Turkey alone, on a climb with a guide; from Yerevan it is sold for 2026 as a journey of seven days round through Georgia, in August, from 821 euros. The Armenian article says that climbers need a military permit, asked for at a Turkish embassy, and an official guide"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mount_Ararat"
+  picture: "Mount Ararat and the Araratian plain (cropped).jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mount_Ararat"
+  - "https://hy.wikipedia.org/wiki/Արարատ"
+  - "https://hyurservice.com/en/armenia-travel-blog/mount-ararat-viewpoints/"
+  - "https://barevarmenia.com/?p=70"
+  - "https://news.am/en/news/900234"
+  - "https://civilnet.am/en/news/1015850"
+unmodelled: []
+notes: |
+  The white mountain over Yerevan is in another country. It stands in Turkey, some 32 km beyond the border, and Armenians call it Masis and hold it sacred: it
+  is on their coat of arms with Noah's Ark.
+  It has two peaks, Great Ararat of 5,137 m, the highest of Turkey, and Little Ararat of 3,896 m, by the English article; the Armenian one and the climbers'
+  pages give 5,165 m, and the Armenian one 3,925 m for the little peak. It is a volcano, dormant by the English article and dead by the Armenian. On 2 July 1840
+  it erupted, and a landslide buried the village of Akhuri.
+  The mountain came to Turkey in 1920, and the treaties of Moscow and Kars confirmed it in 1921.
+  In Yerevan it is seen from the terraces of the Cascade, Victory Park, Tsitsernakaberd and the roofs of the centre; outside the city from Khor Virap, right
+  opposite, from Charents Arch and from Etchmiadzin. The air is clearest in late autumn, in winter and in early spring.
+  Nobody can climb it from Armenia: the land border has been shut since 1993. On 8 December 2026 Armenia's foreign minister said that Turkey was making ready to
+  open it, but no page read says that it has.
+  The first known to have reached the top, on 9 October 1829, were Friedrich Parrot, the Armenian writer Khachatur Abovian and four others. Armenians climb it
+  by way of Turkey today: on 1 August 2025 a nine-year-old from Yerevan stood on the top with a party of 29.

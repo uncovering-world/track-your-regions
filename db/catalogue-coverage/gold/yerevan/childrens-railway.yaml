@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: childrens-railway
+ids: {wikidata: Q8052570}
+statements:
+  name: Yerevan Children's Railway
+  alias: [Երևանի մանկական երկաթուղի, Children's Railway Park]
+  shape: line
+  location: {lat: 40.18655, lon: 44.50046}
+  placed_in: Armenia > Yerevan
+  within: {value: hrazdan-gorge, source: "https://visityerevan.am/places/details/276/en/"}
+  stood: {from: "1937-07-06", source: "https://visityerevan.am/places/details/742/en/", note: "the official opening; the Armenian article has the same day, the English and the Russian 9 June, with the first train on 9 July"}
+  construction:
+    - {from: "1936-04-22", until: "1937", source: "https://en.wikipedia.org/wiki/Yerevan_Children's_Railway", note: "the line and a station of wood"}
+    - {until: "194X~", source: "https://visityerevan.am/places/details/742/en/", note: "the tuff station that took the place of the wooden one"}
+    - {until: "1954", source: "https://visityerevan.am/places/details/742/en/", note: "the last station"}
+    - {until: "1956", source: "https://visityerevan.am/places/details/742/en/", note: "the tunnel of 45 m; the Russian article finds it in a film of 1950 already"}
+    - {until: "1994", source: "https://visityerevan.am/places/details/742/en/", note: "the sculpture Forest Fairy Tale, of tuff"}
+  maker:
+    - {value: Mikayel Mazmanyan, role: architect, source: "https://visityerevan.am/places/details/742/en/", note: "the plan and the wooden station"}
+    - {value: Babken Hakobyan, role: architect, source: "https://visityerevan.am/places/details/742/en/", note: "the tuff station"}
+    - {value: Gohar Grigoryan, role: architect, source: "https://visityerevan.am/places/details/742/en/", note: "the last station"}
+    - {value: Norayr Karganyan, role: artist, source: "https://visityerevan.am/places/details/742/en/", note: "Forest Fairy Tale"}
+    - {value: Viliam Petrosyan, role: artist, source: "https://visityerevan.am/places/details/742/en/", note: "the jackal on a rock by the mouth of the tunnel, with no date"}
+  use:
+    - {value: children's railway, from: "1937-07-06", until: "199X", source: "https://en.wikipedia.org/wiki/Yerevan_Children's_Railway", note: "worked by children"}
+    - {value: park railway, from: "199X", until: "2024-07", source: "https://en.wikipedia.org/wiki/Yerevan_Children's_Railway", note: "worked by adults, as a ride"}
+  length_km: {value: 2.1, source: "https://hetq.am/en/article/129591"}
+  closure: {from: "2024-07", source: "https://en.wikipedia.org/wiki/Yerevan_Children's_Railway", note: "the locomotives do not run and the stations are shut, by the English and the Russian article as of 2024"}
+  visible: something
+  address: "130 Dzorapi Street, Yerevan"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yerevan_Children's_Railway"
+  picture: "Kindereisenbahn-Erewan-Bahnhof neu.jpg"
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Yerevan_Children's_Railway"
+  - "https://hy.wikipedia.org/wiki/Երևանի_մանկական_երկաթուղի"
+  - "https://ru.wikipedia.org/wiki/Ереванская_детская_железная_дорога"
+  - "https://visityerevan.am/places/details/276/en/"
+  - "https://visityerevan.am/places/details/742/en/"
+  - "https://visityerevan.am/places/details/294/en/"
+  - "https://absolutearmenia.com/hrazdan-gorge-yerevan/"
+  - "https://hetq.am/en/article/17201"
+  - "https://hetq.am/en/article/129591"
+  - "https://1lurer.am/hy/news/1316665"
+unmodelled: []
+notes: |
+  A small railway of 750 mm gauge in the Hrazdan Gorge, one of the many children's railways of the Soviet Union. A steam engine of 1937, called the oldest in
+  Armenia by the Armenian article, stands at the main station.
+  It has a main station, Hayrenik, a stop, Urakhutyun, and a far station, Pionerakan. After the Soviet Union ended adults ran it as a ride, for about 600 m and
+  back. The South Caucasus Railway repaired 1.2 km of the line and the trains, and it opened again on 2 August 2012. On a visit in March 2021 the journal Hetq
+  found all of it shut and the station in a bad state; the season then ran from the middle of April or early May to late November.
+  A Russian company that was to restore it gave the work up in April 2024, and in July it was closed. Two guides still tell of summer rides: Absolute Armenia,
+  brought up to date on 16 June 2025, has 300 dram (AMD) from May to October, 10:00-21:00, and Visit Yerevan says one train runs in warm weather.
+  On 20 May 2025 the mayor said that the city had refused an offer to build a hotel in its place, would hold a competition in two stages, and would tell of a
+  plan to rebuild it once there was a good design. No page of 2025 or 2026 that was read says that a train runs again.

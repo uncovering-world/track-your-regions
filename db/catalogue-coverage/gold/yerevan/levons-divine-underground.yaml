@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: levons-divine-underground
+ids: {wikidata: Q97207772}
+statements:
+  name: Levon's Divine Underground
+  alias: [Լևոնի աստվածային գետնափոր, Levon's Cave]
+  shape: point
+  location: {lat: 40.23038, lon: 44.57047}
+  placed_in: {value: Armenia > Kotayk > Arinj, source: "https://hy.wikipedia.org/wiki/Լևոնի_աստվածային_գետնափոր"}
+  stood: {from: "2008~", source: "https://www.advantour.com/armenia/yerevan/levons-divine-underground.htm", note: "the maker dug until he died: 2007 by Wikivoyage, 2008 by Advantour, 2009 by the Armenian article"}
+  construction: {from: "1985", until: "2008~", source: "https://www.advantour.com/armenia/yerevan/levons-divine-underground.htm", note: "23 years of work"}
+  maker: {value: Levon Arakelyan, role: creator, source: "https://hy.wikipedia.org/wiki/Լևոնի_աստվածային_գետնափոր", note: "alone, with a hammer and a chisel"}
+  use: {value: museum, from: "2008~", source: "https://www.advantour.com/armenia/yerevan/levons-divine-underground.htm", note: "after his death, by his wife"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/master-levon-divine-underground", note: "daily 10:00-18:00, 4 euros, by Hyur Service's page read on 24 December 2026; Advantour has it open until 20:00, for a gift of money"}
+  visible: something
+  address: "9, 5th Street, Arinj"
+  wikipedia_url: "https://hy.wikipedia.org/wiki/Լևոնի_աստվածային_գետնափոր"
+  picture: "The sign above the entrance to the Levon's Divine Underground.jpg"
+kinds: {}
+sources:
+  - "https://hy.wikipedia.org/wiki/Լևոնի_աստվածային_գետնափոր"
+  - "https://www.advantour.com/armenia/yerevan/levons-divine-underground.htm"
+  - "https://hyurservice.com/en/attractions-activities-armenia/master-levon-divine-underground"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+unmodelled:
+  - fact: "Levon's Divine Underground is a set of rooms and stairs one man cut in the rock under his own house"
+    class: no-kind
+    missing: "a kind for a strange place that one person made with his own hands"
+notes: |
+  Rooms, stairs and corridors under an ordinary village house in Arinj, down to 21 m below the ground and some 300 square metres in all. One man, Levon
+  Arakelyan, cut them out of the rock.
+  In 1985 his wife asked him for a cellar for potatoes. He said that a voice told him to go on digging, and he did so nearly every day for 23 years, with a
+  hammer and a chisel and no machine. He covered the walls with carvings and set candles in them, and meant to dig 74 rooms more.
+  He is dead, and his family shows the place. On the ground floor of the house are his clothes, his tools and the newspapers that wrote of him, and in the yard
+  the pots he made from the stone he dug out.
+  It is about 10 degrees below, summer and winter. One goes down and up some 80 steps, and the narrow ways are hard for anyone who fears closed places.

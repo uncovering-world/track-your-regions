@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yerevan-botanical-garden
+ids: {wikidata: Q894635}
+statements:
+  name: Yerevan Botanical Garden
+  alias: [Երևանի բուսաբանական այգի]
+  shape: area
+  location: {lat: 40.21083, lon: 44.55706}
+  outline: {osm: relation/15789185}
+  placed_in: Armenia > Yerevan
+  stood: {from: "1935", source: "https://en.wikipedia.org/wiki/Yerevan_Botanical_Garden", note: "the opening"}
+  founded: {from: "1935", source: "https://visityerevan.am/places/details/274/en/"}
+  construction:
+    - {until: "1935", source: "https://en.wikipedia.org/wiki/Yerevan_Botanical_Garden"}
+    - {until: "1944", source: "https://en.wikipedia.org/wiki/Yerevan_Botanical_Garden", note: "a new greenhouse of 610 square metres"}
+    - {from: "1945", until: "1950", source: "https://visityerevan.am/places/details/274/en/", note: "laid out anew"}
+  maker:
+    - {value: Georgi Murza, role: architect, source: "https://visityerevan.am/places/details/274/en/"}
+    - {value: Hrayr Isabekyan, role: architect, source: "https://visityerevan.am/places/details/274/en/", note: "the layout of 1945-1950"}
+    - {value: Karen Zoryan, role: architect, source: "https://visityerevan.am/places/details/274/en/", note: "the fence"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/yerevan-botanical-garden", note: "daily 9:00-19:00, 1 euro, children under 11 free, by Hyur Service's page read on 24 December 2026; large works go on in a part of it"}
+  visible: something
+  address: "Acharyan Street, Yerevan"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yerevan_Botanical_Garden"
+  picture: "Երևանի բուսաբանական այգի, ArmAg (8).jpg"
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Yerevan_Botanical_Garden"
+  - "https://hy.wikipedia.org/wiki/Երևանի_բուսաբանական_այգի"
+  - "https://ru.wikipedia.org/wiki/Ереванский_ботанический_сад"
+  - "https://visityerevan.am/places/details/274/en/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/yerevan-botanical-garden"
+  - "https://1lurer.am/hy/news/1485594"
+  - "https://armenpress.am/en/article/1253604"
+  - "https://www.primeminister.am/en/press-release/item/2026/07/09/Prime-Minister-Nikol-Pashinyan-meeting-Park-of-Life/"
+unmodelled:
+  - fact: "Some 50 of the garden's 80 hectares are a building site for the Park of Life (June 2026)"
+    class: part-state
+    missing: "the state of a part of a place that differs from the whole: shut, or under repair"
+notes: |
+  The garden of the Institute of Botany, on 80 ha of half-desert between Kanaker and Nor Nork, in the north-east of the city. It grows the wild plants of
+  Armenia, some 70 of them rare or dying out, trees of the Caucasus, America and Asia, and tropical plants under glass. Since 2008 it has a small museum of
+  fossil plants.
+  After the Soviet Union the money stopped, and in the winters without power many of its trees were cut for firewood. Specialists are bringing the collection
+  back.
+  Since 2023 a part of it has been a building site. In June 2026 about 50 ha were being made into the Park of Life, with walks, 3.5 km of bicycle lanes, an
+  artificial lake and some 16,000 new trees and shrubs. In July the prime minister held a meeting on the faults of the work. No page read says that it has
+  opened, or what of the old garden can be walked meanwhile; Hyur Service still gives the hours and the price of the garden.

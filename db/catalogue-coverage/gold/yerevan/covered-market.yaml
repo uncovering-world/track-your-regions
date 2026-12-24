@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: covered-market
+ids: {wikidata: Q6010445}
+statements:
+  name: Covered Market
+  alias: [Փակ շուկա, Pak Shuka, Central Covered Market]
+  shape: point
+  location: {lat: 40.17844, lon: 44.50428}
+  placed_in: Armenia > Yerevan
+  stood: {from: "1952-04-28", source: "https://hy.wikipedia.org/wiki/Փակ_շուկա", note: "the Russian article has the opening on 29 April"}
+  construction:
+    - {until: "1952-04-28", source: "https://hy.wikipedia.org/wiki/Փակ_շուկա"}
+    - {from: "2012", until: "2013", source: "https://visityerevan.am/places/details/539/en/", note: "the inside made over into shops"}
+  maker:
+    - {value: Grigor Aghababyan, role: architect, source: "https://visityerevan.am/places/details/539/en/"}
+    - {value: H. Arakelyan, role: designer, source: "https://visityerevan.am/places/details/539/en/", note: "engineer of the structure"}
+  use:
+    - {value: market, from: "1952-04-28", until: "2012-01-01", source: "https://ru.wikipedia.org/wiki/Центральный_крытый_рынок_(Ереван)"}
+    - {value: shopping centre, from: "2014", source: "https://visityerevan.am/places/details/539/en/"}
+  closure: {from: "2012-01-01", until: "2014", source: "https://ru.wikipedia.org/wiki/Центральный_крытый_рынок_(Ереван)", note: "for the rebuilding; Visit Yerevan has it a shopping centre since 2014"}
+  access: {value: open, source: "https://visityerevan.am/places/details/539/en/", note: "as a shop, by Visit Yerevan's page read on 24 December 2026; no page gives its hours"}
+  visible: something
+  address: "3A Mashtots Avenue, Yerevan"
+  wikipedia_url: "https://hy.wikipedia.org/wiki/Փակ_շուկա"
+  picture: "Փակ շուկա, Մաշտոցի պողոտա, Երևան (2019) 13.jpg"
+kinds:
+  architecture: {}
+  shopping-centres: {}
+sources:
+  - "https://hy.wikipedia.org/wiki/Փակ_շուկա"
+  - "https://ru.wikipedia.org/wiki/Центральный_крытый_рынок_(Ереван)"
+  - "https://visityerevan.am/places/details/539/en/"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+unmodelled: []
+notes: |
+  Once the food market of the city centre, now a Yerevan City supermarket and shops. A visitor who looks for heaps of dried fruit under a high vault will not
+  find them here.
+  What is left is the front on Mashtots Avenue: a great arch filled with a screen of metalwork whose patterns come from the carved altar of Makaravank
+  Monastery.
+  The hall behind it was 70 m long and 32 m wide under 19 arches of reinforced concrete, with no columns. It had a small pool with a fountain into which people
+  threw coins.
+  It has been a listed monument since 1968. It had passed to a private owner, a member of parliament; the market was shut on 1 January 2012, and the rebuilding
+  brought protests from people of Yerevan. The Russian article calls the shopping centre of today Prospect Mall, Visit Yerevan calls it Yerevan City.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: genocide-remembrance-day
+ids: {wikidata: Q616407}
+statements:
+  name: Armenian Genocide Remembrance Day
+  alias: [Հայոց ցեղասպանության զոհերի հիշատակի օր, Genocide Memorial Day]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Armenian_Genocide_Remembrance_Day"}
+  held_at: {value: tsitsernakaberd, source: "http://www.genocide-museum.am/eng/remembrance_day.php", note: "where the procession of Yerevan ends"}
+  season: {value: "held:04-24/04-24", source: "https://en.wikipedia.org/wiki/Armenian_Genocide_Remembrance_Day"}
+  occurrence: {from: "2026-04-24", until: "2026-04-24", source: "https://armenpress.am/en/article/1248359", note: "the 111th year"}
+  commemorates: {value: Q80034, source: "https://en.wikipedia.org/wiki/Armenian_Genocide_Remembrance_Day"}
+  access: {value: open, source: "https://absolutearmenia.com/how-to-visit-tsitsernakaberd-armenian-genocide-memorial-in-yerevan/", note: "free; very crowded on the day, and early morning is the quietest time (28 March 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Armenian_Genocide_Remembrance_Day"
+  picture: "Tsitsernakaberd24.04.2009.JPG"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Armenian_Genocide_Remembrance_Day"
+  - "https://hy.wikipedia.org/wiki/Հայոց_ցեղասպանության_զոհերի_հիշատակի_օր"
+  - "https://ru.wikipedia.org/wiki/День_памяти_жертв_геноцида_армян"
+  - "http://www.genocide-museum.am/eng/remembrance_day.php"
+  - "http://www.genocide-museum.am/eng/plan_a_visit.php"
+  - "https://absolutearmenia.com/how-to-visit-tsitsernakaberd-armenian-genocide-memorial-in-yerevan/"
+  - "https://armenpress.am/en/article/1248359"
+  - "https://armenpress.am/en/article/1248381"
+  - "https://www.president.am/en/press-release/item/2026/04/24/President-Vahagn-Khachaturyan-visited-Tsitsernakaberd/"
+unmodelled: []
+notes: |
+  On 24 April Armenia remembers the victims of the genocide of 1915. On that day in 1915 hundreds of Armenian writers, doctors, lawyers and deputies were
+  arrested in Constantinople; they were sent into exile and killed.
+  In Yerevan a silent procession climbs to the memorial of Tsitsernakaberd, and each person lays flowers round the eternal flame, a sea of them by the end.
+  Hundreds of thousands come by the memorial's museum, tens of thousands by Absolute Armenia. In 2026 the president, the prime minister and the speaker of
+  parliament laid a wreath, and the Catholicos led a prayer for the dead, whom the Armenian Church holds as martyrs.
+  On the evening before, 23 April, a torchlight march goes to the memorial. The Russian article says it has been held since 1999, is led by the young members of
+  the Armenian Revolutionary Federation and burns a Turkish flag.
+  The first remembrance was in Istanbul in 1919. In Soviet Armenia the day was first kept in 1965, the fiftieth year, when a great crowd marched in Yerevan; a
+  law of 22 November 1988 made it a day of remembrance and a day off work. The museum at the memorial stays open longer.

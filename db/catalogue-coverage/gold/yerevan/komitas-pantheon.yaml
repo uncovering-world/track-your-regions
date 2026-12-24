@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: komitas-pantheon
+ids: {wikidata: Q4344336}
+statements:
+  name: Komitas Pantheon
+  alias: [Կոմիտասի անվան պանթեոն, Komitas Park and Pantheon]
+  shape: area
+  location: {lat: 40.16168, lon: 44.5021}
+  outline: {osm: way/216252058}
+  placed_in: Armenia > Yerevan
+  founded: {from: "1930", source: "https://visityerevan.am/places/details/309/en/", note: "a corner of the new park given to writers and artists; the English article and the table of the Armenian one count from 1936, when Komitas was laid here"}
+  construction:
+    - {until: "1955-10", source: "https://visityerevan.am/places/details/309/en/", note: "the monument to Komitas, the first in the pantheon"}
+    - {until: "1969", source: "https://visityerevan.am/places/details/309/en/", note: "the carved north wall; many graves were moved into the pantheon then"}
+    - {until: "1993", source: "https://visityerevan.am/places/details/309/en/", note: "the west wall"}
+    - {from: "1998", until: "1999", source: "https://visityerevan.am/places/details/309/en/", note: "the south wall"}
+  maker:
+    - {value: Stepan Kyurkchyan, role: architect, source: "https://visityerevan.am/places/details/309/en/", note: "the memorial wall and some gravestones"}
+    - {value: Rouzan Kyurkchyan, role: artist, source: "https://visityerevan.am/places/details/309/en/", note: "sculptor of the memorial wall"}
+    - {value: Ara Harutyunyan, role: artist, source: "https://visityerevan.am/places/details/309/en/", note: "sculptor of the monument to Komitas"}
+    - {value: Grigor Aghababyan, role: architect, source: "https://visityerevan.am/places/details/309/en/", note: "the monument to Komitas"}
+  use: {value: cemetery, from: "1930", source: "https://visityerevan.am/places/details/309/en/"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/komitas-park-and-pantheon", note: "free, by Hyur Service's page read on 24 December 2026"}
+  visible: something
+  address: "Arshakunyats Avenue, Yerevan"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Komitas_Pantheon"
+  picture: "Pantheon komitas kev.JPG"
+kinds:
+  cemeteries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Komitas_Pantheon"
+  - "https://hy.wikipedia.org/wiki/Կոմիտասի_անվան_պանթեոն"
+  - "https://visityerevan.am/places/details/309/en/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/komitas-park-and-pantheon"
+unmodelled:
+  - fact: "Komitas, Aram Khachaturian, Martiros Saryan, William Saroyan, Alexander Tamanyan and Sergei Parajanov are buried here"
+    class: person-tie
+    missing: "a person's tie to the place he is buried in"
+notes: |
+  The burial ground of the people who made modern Armenian culture, in a corner of Komitas Park south of the centre, with some sixty graves.
+  It bears the name of the composer Komitas, who died in 1935 and was laid here in 1936. Near him lie the composer Aram Khachaturian, the painter Martiros
+  Saryan, the writers Avetik Isahakyan, Hovhannes Shiraz and William Saroyan, the actor Mher Mkrtchyan, the director Sergei Parajanov and Alexander Tamanyan,
+  the architect of Yerevan. Many of the gravestones are the work of known sculptors.
+  Before it was Mler, the old town cemetery, shut in 1930. Its church of 1900 was pulled down in 1935, and its foundations came to light when fountains were
+  built in the park.
+  From 1936 to 1957 nobody was buried here. The park was named after Komitas when his monument was unveiled in 1955, and the cemetery has been called the
+  Komitas Pantheon since 1961.

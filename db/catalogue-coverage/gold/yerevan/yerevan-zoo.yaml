@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yerevan-zoo
+ids: {wikidata: Q3108672}
+statements:
+  name: Yerevan Zoo
+  alias: [Երևանի կենդանաբանական այգի, Yerevan Zoological Park]
+  shape: area
+  location: {lat: 40.196, lon: 44.5505}
+  outline: {osm: relation/16380542}
+  placed_in: Armenia > Yerevan
+  stood: {from: "1950", source: "https://visityerevan.am/places/details/273/en/", note: "the building was finished then; about twenty animals were shown in the first years"}
+  founded: {from: "1940", source: "https://zoo.am/zoo-history/", note: "by decision of the Supreme Council of Soviet Armenia"}
+  construction:
+    - {from: "1941-05", until: "1950", source: "https://zoo.am/zoo-history/", note: "slowed by the war; the end by Visit Yerevan"}
+    - {until: "1959", source: "https://visityerevan.am/places/details/273/en/", note: "rebuilt"}
+    - {until: "1975", source: "https://visityerevan.am/places/details/273/en/", note: "rebuilt and made larger, from 3 to 35 ha by the English article"}
+    - {until: "2024-05-01", source: "https://en.wikipedia.org/wiki/Yerevan_Zoo", note: "new enclosures, for the African wild dogs among others"}
+  maker:
+    - {value: Grigor Aghababyan, role: architect, source: "https://visityerevan.am/places/details/273/en/"}
+    - {value: Babken Hakobyan, role: architect, source: "https://visityerevan.am/places/details/273/en/"}
+    - {value: Nora Hakobyan, role: architect, source: "https://visityerevan.am/places/details/273/en/"}
+    - {value: Spartak Kntekhtsyan, role: architect, source: "https://visityerevan.am/places/details/273/en/"}
+  access: {value: open, source: "https://zoo.am/working-hours/", note: "daily 10:00-20:00, the ticket desk until 19:00; the aquaterrarium opens at 15:00 on Mondays (the page is of 16 November 2026). On Mondays 1,000 dram (AMD), on other days 2,000, for ages 3 to 69; free under 3, from 70 and, with a paper to show it, for disabled people, people of the border villages and some others; 600 each for groups from schools (the page of prices is of 13 October 2026). Visit Yerevan has 10:00-19:00"}
+  visible: something
+  address: "20 Myasnikyan Avenue, Yerevan"
+  website: "https://zoo.am/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yerevan_Zoo"
+  picture: "Yerevan Zoo 1.jpg"
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://zoo.am/zoo-history/"
+  - "https://zoo.am/working-hours/"
+  - "https://zoo.am/tickets-prices/"
+  - "https://zoo.am/rules-for-visiting-the-yerevan-zoo/"
+  - "https://en.wikipedia.org/wiki/Yerevan_Zoo"
+  - "https://ru.wikipedia.org/wiki/Ереванский_зоопарк"
+  - "https://visityerevan.am/places/details/273/en/"
+  - "https://armenpress.am/ru/article/1268848"
+unmodelled: []
+notes: |
+  The only zoo of Armenia by the English article, on 35 ha at the foot of the hills. Its own page says it keeps more than 160 kinds of animals; the English
+  article has 300. Among them are the bears, wild goats and mouflons of the Caucasus, lions, tigers, a hippopotamus and an Indian elephant.
+  Its past was hard: in the 1990s it lost some nine tenths of its kinds of animals, and people asked aloud whether Yerevan needed a zoo.
+  It has since been rebuilt, from the early 2010s on, and wants to join the European association of zoos. In December 2026 the new enclosures of the lions, the
+  tigers and the crocodiles were ready, and all the animals were on their winter regime; three plots of 13,864 square metres in all had been added to its
+  ground.
+  Only hoofed animals and apes and monkeys may be fed, with food sold in the zoo. Bicycles, skateboards and pets stay outside, but guide dogs may come in.

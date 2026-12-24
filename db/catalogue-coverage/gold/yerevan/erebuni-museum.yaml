@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: erebuni-museum
+ids: {wikidata: Q3915253}
+statements:
+  name: Erebuni Museum
+  alias: [Էրեբունի պատմահնագիտական արգելոց-թանգարան, Erebuni Historical and Archaeological Museum-Reserve]
+  shape: point
+  location: {lat: 40.14111, lon: 44.53528}
+  placed_in: Armenia > Yerevan
+  stood: {from: "1968-10-19", source: "https://en.wikipedia.org/wiki/Erebuni_Museum"}
+  founded: {from: "1968-10-19", source: "https://visityerevan.am/places/details/57/en/", note: "for the 2,750th birthday of Yerevan"}
+  construction:
+    - {until: "1968-10-19", source: "https://visityerevan.am/places/details/57/en/"}
+    - {from: "1968", until: "1969", source: "https://hy.wikipedia.org/wiki/Էրեբունի_պատմահնագիտական_արգելոց-թանգարան", note: "the reliefs on the walls outside"}
+  maker:
+    - {value: Shmavon Azatyan, role: architect, source: "https://visityerevan.am/places/details/57/en/"}
+    - {value: Baghdasar Arzoumanian, role: architect, source: "https://visityerevan.am/places/details/57/en/"}
+    - {value: Ara Harutyunyan, role: artist, source: "https://hy.wikipedia.org/wiki/Էրեբունի_պատմահնագիտական_արգելոց-թանգարան", note: "the reliefs on the walls outside"}
+  use: {value: museum, from: "1968-10-19", source: "https://visityerevan.am/places/details/57/en/"}
+  access: {value: open, source: "https://visityerevan.am/places/details/57/en/", note: "Tuesday to Sunday 10:30-17:00, closed on Mondays. 1,500 dram (AMD), schoolchildren 500; a tour 2,000 in Armenian and 4,500 in other tongues, with the fortress 2,500 and 6,000, by Visit Yerevan's page read on 24 December 2026; Hyur Service, Eurasia Travel and the Armenian article have it shut at 16:30, and the last gives students a price of 1,000"}
+  visible: something
+  address: "38 Erebuni Street, Yerevan"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Erebuni_Museum"
+  picture: "2014 Erywań, Erebuni, Muzeum Erebuni, Budynek muzeum (02).jpg"
+kinds:
+  archaeology: {type: museum}
+sources:
+  - "https://en.wikipedia.org/wiki/Erebuni_Museum"
+  - "https://hy.wikipedia.org/wiki/Էրեբունի_պատմահնագիտական_արգելոց-թանգարան"
+  - "https://visityerevan.am/places/details/57/en/"
+  - "https://visityerevan.am/places/details/407/en/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/erebuni-museum-fortress"
+  - "https://eurasia.travel/?p=46584"
+  - "https://armenpress.am/en/article/1258420"
+unmodelled: []
+notes: |
+  The museum of Urartu, the kingdom that founded Yerevan, at the foot of the hill where the ruins of Erebuni Fortress stand. The hill is a place of its own.
+  The house is built like an Urartian palace, with blind outer walls round an inner court. On its walls are reliefs of King Argishti, of the god Khaldi and of a
+  lion hunt.
+  It shows finds from Erebuni and from two more old settlements in the city, Karmir Blur and Shengavit, which are its branches. It has more than 20,000 objects
+  by Visit Yerevan, 12,758 by the Armenian article and 12,235 by the English one.
+  On the square in front stands a monument of 2002 to Argishti in his chariot, of black and orange tuff, by Levon Tokmajyan.
+  In the year before August 2026 its roof, its court and its second floor were repaired.
+  The address the English article gives for its site, erebuni.am, answers no more.

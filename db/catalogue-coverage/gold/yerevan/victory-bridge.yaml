@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: victory-bridge
+ids: {wikidata: Q2471370}
+statements:
+  name: Victory Bridge
+  alias: [Հաղթանակի կամուրջ, Haghtanak Bridge]
+  shape: point
+  location: {lat: 40.1749, lon: 44.4994}
+  placed_in: Armenia > Yerevan
+  stood: {from: "1945-11-25", source: "https://visityerevan.am/places/details/820/en/", note: "the opening"}
+  construction: {from: "194X", until: "1945-11-25", source: "https://visityerevan.am/places/details/820/en/"}
+  maker:
+    - {value: Simon Hovnanyan, role: designer, source: "https://visityerevan.am/places/details/820/en/", note: "engineer"}
+    - {value: Artashes Mamijanyan, role: architect, source: "https://visityerevan.am/places/details/820/en/"}
+    - {value: A. Asatryan, role: architect, source: "https://visityerevan.am/places/details/820/en/"}
+    - {value: Samvel Safarian, role: architect, source: "https://visityerevan.am/places/details/820/en/", note: "the railing"}
+    - {value: Grigor Aghababyan, role: architect, source: "https://visityerevan.am/places/details/820/en/", note: "the railing"}
+    - {value: Ara Sargsyan, role: artist, source: "https://visityerevan.am/places/details/820/en/", note: "sculptor of the railing"}
+  length_km: {value: 0.2, source: "https://visityerevan.am/places/details/820/en/"}
+  commemorates: {value: Q189266, source: "https://en.wikipedia.org/wiki/Victory_Bridge,_Yerevan", note: "the Soviet victory over Nazi Germany"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Victory_Bridge,_Yerevan"
+  picture: "Victory bridge.jpg"
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - "https://en.wikipedia.org/wiki/Victory_Bridge,_Yerevan"
+  - "https://hy.wikipedia.org/wiki/Հաղթանակի_կամուրջ_(Երևան)"
+  - "https://hy.wikipedia.org/wiki/Երևանյան_լիճ"
+  - "https://visityerevan.am/places/details/820/en/"
+  - "https://absolutearmenia.com/hrazdan-gorge-yerevan/"
+unmodelled: []
+notes: |
+  A bridge of seven arches high over the Hrazdan Gorge, from the end of Mashtots Avenue to Admiral Isakov Avenue: 200 m long, 25 m wide and 34 m high. It is of
+  reinforced concrete faced with basalt, and its railing is of cast iron. One can walk across.
+  The two brandy houses of the city stand at its ends, the Yerevan Brandy Company on the right bank and the Ararat factory on the left.
+  German prisoners of war taken after Stalingrad worked on it. Until it opened the road into the city from the south-west came over the old Red Bridge.
+  Two other high bridges cross the gorge farther up, Kievyan and Davtashen.

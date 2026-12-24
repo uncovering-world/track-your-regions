@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lyon-park
+ids: {wikidata: Q15243207}
+statements:
+  name: Lyon Park
+  alias: [Լիոնի այգի, Tokhmakh Park, Vardavar Park]
+  shape: area
+  location: {lat: 40.15426, lon: 44.5254}
+  outline: {osm: way/32402461}
+  placed_in: Armenia > Yerevan
+  stood: {from: "1941", source: "https://visityerevan.am/places/details/305/en/", note: "the opening of the park; the lake in it is much older"}
+  construction:
+    - {from: "1939", until: "1941", source: "https://visityerevan.am/places/details/305/en/"}
+    - {until: "195X", source: "https://visityerevan.am/places/details/305/en/", note: "the wall round the park"}
+    - {from: "1976", until: "1977", source: "https://visityerevan.am/places/details/305/en/", note: "the open-air stage"}
+    - {from: "2010", until: "2011-07", source: "https://en.wikipedia.org/wiki/Lyon_Park,_Yerevan", note: "made over with the help of the city of Lyon"}
+  maker:
+    - {value: Rafael Israelyan, role: architect, source: "https://visityerevan.am/places/details/305/en/"}
+    - {value: Levon Babayan, role: architect, source: "https://visityerevan.am/places/details/305/en/"}
+    - {value: Gevorg Tamanyan, role: architect, source: "https://visityerevan.am/places/details/305/en/", note: "the wall"}
+    - {value: Gevorg Mushegyan, role: architect, source: "https://visityerevan.am/places/details/305/en/", note: "the open-air stage"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lyon_Park,_Yerevan"
+  picture: "Lyon Park, Yerevan 45.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Lyon_Park,_Yerevan"
+  - "https://hy.wikipedia.org/wiki/Լիոնի_այգի_(Երևան)"
+  - "https://visityerevan.am/places/details/305/en/"
+  - "https://visityerevan.am/places/details/456/en/"
+unmodelled: []
+notes: |
+  A park of 17 ha in the Erebuni district, laid out round an artificial lake that is among the oldest things in Yerevan. King Argishti I made the lake in the
+  8th century BC to bring water to his fortress of Erebuni.
+  In 1578 a governor of the Persians, Tokhmakh Khan, had it repaired, and people still call it after him. It was the lake of the Komsomol in Soviet times and
+  has been called Vardavar since 2000. Its bed was lined with concrete in 1975-1985. It covers 7 or 8 ha; people go out on it with sails and boards.
+  The park took the name of Lyon when it opened again in July 2011, as a sign of the friendship of the two cities.
