@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-de-la-revolucion
+ids: {wikidata: Q60826781}
+statements:
+  name: Plaza de la Revolución José Martí
+  alias: [Plaza de la Revolución, Plaza Cívica, Plaza de la República]
+  shape: area
+  location: {lat: 23.12242, lon: -82.38669}
+  placed_in: Cuba > Havana
+  within: {value: vedado, source: "https://en.wikipedia.org/wiki/José_Martí_Memorial"}
+  construction: {from: "1953", until: "1961", source: "https://diariodecuba.com/cultura/1675606332_45023.html", note: "from the beginning of the tower; the ground about it and the tribune were finished in 1961"}
+  maker:
+    - {value: Enrique Luis Varela, role: architect, source: "https://www.ecured.cu/Memorial_José_Martí", note: "the general plan of 1953"}
+    - {value: Raoul Otero de Galarraga, role: architect, source: "https://www.ecured.cu/Memorial_José_Martí", note: "the general plan of 1953"}
+    - {value: Jean Labatut, role: architect, source: "https://www.ecured.cu/Memorial_José_Martí", note: "the general plan of 1953"}
+  stood: {from: "1959", source: "https://de.wikipedia.org/wiki/Plaza_de_la_Revolución", note: "finished that year by the German article, in 1958 by the table of https://www.ecured.cu/Plaza_de_la_Revolución"}
+  access: {value: open, source: "https://www.prensa-latina.cu/2026/05/01/preside-diaz-canel-primero-de-mayo-en-marcha-antimperialista-en-cuba/", note: "a public square; a march set out from it on 1 May 2026"}
+  visible: something
+  address: "Paseo y Avenida Rancho Boyeros"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Plaza_de_la_Revolución"
+  picture: "Plaza de la Revolution.jpg"
+  outline: {osm: way/319925515}
+kinds:
+  squares-and-streets: {type: square}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/José_Martí_Memorial"
+  - "https://es.wikipedia.org/wiki/Plaza_de_la_Revolución"
+  - "https://de.wikipedia.org/wiki/Plaza_de_la_Revolución"
+  - "https://www.ecured.cu/Plaza_de_la_Revolución"
+  - "https://www.ecured.cu/Memorial_José_Martí"
+  - "https://diariodecuba.com/cultura/1675606332_45023.html"
+  - "https://www.14ymedio.com/cuba/solo-tinosas-plaza-revolucion-turistas_1_1097889.html"
+  - "https://www.prensa-latina.cu/2026/05/01/preside-diaz-canel-primero-de-mayo-en-marcha-antimperialista-en-cuba/"
+unmodelled: []
+notes: |
+  A paved plain of 72,000 square metres, the largest square inside a Cuban town by the German article, with the
+  star-shaped tower of José Martí on one side and ministries, the National Library and the National Theatre round it.
+  Two of the ministries carry the steel portraits of Che Guevara and Camilo Cienfuegos.
+  The French planner Forestier had proposed a new centre of the city on this hill in 1926. It was planned from 1937 on
+  as a civic centre and mostly built in the 1950s under Fulgencio Batista as the Plaza Cívica or Plaza de la
+  República. It took its present name on 16 July 1961, by the Spanish article.
+  The Palace of Justice became the seat of the government and of the Communist Party. Fidel Castro spoke here to very
+  large crowds, and the march of the First of May passes over it by custom; in 2026 that day's act was held elsewhere.
+  Three popes said mass here: John Paul II in 1998, Benedict XVI in 2012 and Francis in 2015.
+  By 14ymedio, in December 2023 guards kept watch over a square with hardly any visitors.

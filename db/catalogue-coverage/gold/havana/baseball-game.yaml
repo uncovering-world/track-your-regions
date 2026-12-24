@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baseball-game
+ids: {}
+statements:
+  name: Baseball game
+  alias: [Juego de pelota]
+  shape: none
+  is_class: true
+  placed_in: {value: Cuba > Havana, source: "https://www.prensa-latina.cu/2026/12/19/industriales-buscara-reivindicarse-ante-su-publico-en-final-cubana/"}
+  held_at: {value: estadio-latinoamericano, source: "https://es.wikipedia.org/wiki/Estadio_Latinoamericano", note: "the home of the team Industriales"}
+  season_rule: {value: "the Liga Élite of 2027 plays from 3 May to 13 June on Tuesdays, Wednesdays, Thursdays, Saturdays and Sundays, its semifinals from 15 to 20 June and its final from 22 June to 1 July", source: "https://www.granma.cu/deportes/2026-12-01/los-finalistas-de-las-zonas-en-la-serie-nacional-iran-a-la-liga-elite"}
+  access: {value: open, source: "https://www.prensa-latina.cu/2026/12/19/industriales-buscara-reivindicarse-ante-su-publico-en-final-cubana/", note: "the last game in Havana was that of 19 December 2026, at 13:30; no page read gives the price of a seat"}
+  picture: "Exhibition Game Attended by President Obama, in Havana, Cuba (cropped).jpg"
+kinds:
+  regional-sports-and-games: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Estadio_Latinoamericano"
+  - "https://www.prensa-latina.cu/2026/12/19/industriales-buscara-reivindicarse-ante-su-publico-en-final-cubana/"
+  - "https://oncubanews.com/deportes/beisbol/industriales-a-un-paso-del-titulo-en-la-serie-nacional/"
+  - "https://en.cibercuba.com/noticias/2026-12-23-u1-e129488-s27066-nid349003-dan-conocer-cual-sera-recorrido-equipo-industriales"
+  - "https://www.granma.cu/deportes/2026-12-01/los-finalistas-de-las-zonas-en-la-serie-nacional-iran-a-la-liga-elite"
+unmodelled: []
+notes: |
+  An afternoon among the fans of Industriales, the blue team of the capital.
+  The 65th Serie Nacional ended on Tuesday 22 December 2026: Industriales beat Las Tunas in the seventh game of the
+  final, at Las Tunas, for their thirteenth title and the first in 16 years, and paraded through Havana the next day.
+  So no league game is due in Havana over the turn of the year.
+  The next league is the fifth Liga Élite, with four teams, the finalists of the two zones, Industriales among them.
+  Its games are played in sets of five in one town. No page read gives the towns and days of the sets.

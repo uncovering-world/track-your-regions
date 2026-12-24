@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: marina-hemingway
+ids: {}
+statements:
+  name: Marina Hemingway
+  shape: area
+  location: {value: {lat: 23.08622, lon: -82.50059}, source: "https://www.openstreetmap.org/node/2652786655", note: "the marina on the map"}
+  placed_in: Cuba > Havana
+  part_of: {value: hemingway-trail, role: member, source: "https://www.prensa-latina.cu/2026/07/24/la-ruta-hemingway-en-cuba-siempre-latente/"}
+  construction: {from: "1956", until: "1957", source: "https://www.ecured.cu/Marina_Hemingway"}
+  stood: {from: "1957", source: "https://www.ecured.cu/Marina_Hemingway"}
+  use: {value: marina, from: "1957", source: "https://www.ecured.cu/Marina_Hemingway"}
+  visible: something
+  address: "Quinta Avenida y 248, Santa Fe"
+  picture: {rule: "Boats in the canals of the Marina Hemingway", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  harbours-and-marinas: {}
+sources:
+  - "https://www.openstreetmap.org/node/2652786655"
+  - "https://www.ecured.cu/Marina_Hemingway"
+  - "https://en.cibercuba.com/noticias/2026-01-24-u1-e199894-s27061-nid319229-gobierno-cubano-aprueba-nuevas-habilitaciones-operar"
+  - "https://www.cibercuba.com/s/gacetaoficial/resolucion-128-de-2025-de-ministerio-del-transporte"
+  - "https://www.prensa-latina.cu/2026/07/24/la-ruta-hemingway-en-cuba-siempre-latente/"
+  - "https://www.prensa-latina.cu/2026/12/21/celebridad-nautica-de-cuba-cumple-80-anos/"
+  - "https://www.excelenciascuba.com/noticia/la-habana-invita-marina-y-museo-hemingway"
+unmodelled: []
+notes: |
+  A harbour for yachts and fishing boats at the western end of the Quinta Avenida, about 20 kilometres from the centre
+  by Excelencias Cuba. Four canals were dug and the land between them raised from the sea, some 600,000 square metres
+  in all; there is room for up to 400 boats.
+  Foreign yachts call their arrival in by radio on VHF channel 17 or 72, by EcuRed, on a page without a date.
+  The marlin tournament named after Ernest Hemingway is held here, and a Club Náutico Internacional Hemingway was
+  founded on 21 May 1992.
+  The Official Gazette of 22 January 2026 licensed it anew as a marina for yachts and tourist services. No page read
+  says whether a visitor without a boat may go in, nor whether it is open in December 2026.

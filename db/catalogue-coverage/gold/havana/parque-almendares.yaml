@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-almendares
+ids: {}
+statements:
+  name: Parque Almendares
+  alias: [Bosque de La Habana]
+  shape: area
+  location: {value: {lat: 23.11283, lon: -82.40803}, source: "https://www.openstreetmap.org/way/211496512", note: "the middle of the park on the map"}
+  placed_in: Cuba > Havana
+  construction:
+    - {from: "193X", until: "193X", source: "https://www.ecured.cu/Parque_Almendares", note: "the forest; the Spanish article has only proposals for it in that decade"}
+    - {until: "1959", source: "https://www.ecured.cu/Parque_Almendares", note: "the park by the bridge"}
+    - {until: "1965-07-05", source: "https://www.ecured.cu/Parque_Almendares", note: "the open-air theatre, made for string puppets"}
+  stood: {from: "193X", source: "https://www.ecured.cu/Parque_Almendares", note: "the forest; the park by the bridge is of 1959"}
+  access: {value: open, source: "https://es.wikipedia.org/wiki/Parque_metropolitano_de_La_Habana", note: "a public park on the river"}
+  visible: something
+  picture: {value: "Bosque de La Habana 09.jpg", note: "the Bosque de La Habana"}
+  outline: [{osm: way/211496512}, {osm: way/290048284}]
+kinds:
+  parks-and-gardens: {}
+sources:
+  - "https://www.openstreetmap.org/way/211496512"
+  - "https://www.ecured.cu/Parque_Almendares"
+  - "https://es.wikipedia.org/wiki/Parque_metropolitano_de_La_Habana"
+  - "https://en.wikipedia.org/wiki/Metropolitan_Park_of_Havana"
+unmodelled: []
+notes: |
+  Two green places side by side on the river Almendares. This file is for both.
+  Parque Almendares was built in 1959 at the bridge that carries Calle 23, with a playground and cafés. In 2016 it
+  also had an open-air theatre, minigolf, restaurants and boat trips on the river, by the Spanish article.
+  The Bosque de La Habana is a dense wood along the river, with big trees hung with lianas; paths and an avenue run
+  through it. EcuRed puts its making in the 1930s. A part of it, the Isla Josefina, has been a protected natural
+  landscape since 24 January 2019.
+  Both lie in the Gran Parque Metropolitano, some 700 hectares along the lower river, inaugurated on 29 September
+  1989. That is a much wider place with quarters and factories in it, and is not meant here, though EcuRed calls the
+  whole by the name Parque Almendares.

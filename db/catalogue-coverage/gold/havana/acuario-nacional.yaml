@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: acuario-nacional
+ids: {wikidata: Q31505}
+statements:
+  name: Acuario Nacional de Cuba
+  alias: [National Aquarium of Cuba]
+  shape: area
+  location: {lat: 23.11559, lon: -82.43664}
+  placed_in: Cuba > Havana
+  within: {value: miramar, source: "https://www.ecured.cu/Acuario_Nacional_de_Cuba"}
+  construction:
+    - {until: "2000", source: "https://en.wikipedia.org/wiki/Acuario_Nacional_de_Cuba", note: "a new stadium for the dolphins, after a hurricane had damaged the first in 1998"}
+    - {until: "2002-01-14", source: "https://www.ecured.cu/Acuario_Nacional_de_Cuba", note: "the first stage of an enlargement, parts of which had opened in February 2000"}
+  stood: {from: "1960-01-23", source: "https://www.ecured.cu/Acuario_Nacional_de_Cuba", note: "it began in a house with 13 plain tanks"}
+  closure: {until: "2021-10", source: "https://en.cibercuba.com/noticias/2026-07-23-u65722-e65722-s27065-nid335926-nadie-te-dice-cuesta-asi-visitar-hoy-acuario", note: "no page read says when it shut or why; the aquarium's spokeswoman said in 2026 that it had never closed, by 14ymedio"}
+  founded: {from: "1960-01-23", source: "https://www.ecured.cu/Acuario_Nacional_de_Cuba"}
+  use: {value: aquarium, from: "1960-01-23", source: "https://www.ecured.cu/Acuario_Nacional_de_Cuba"}
+  access: {value: open, source: "https://en.cibercuba.com/noticias/2026-08-17-u1-e208512-s27061-nid338043-cubana-sorprendida-precios-durante-visita-al-acuario", note: "in August 2026 at 150 Cuban pesos for adults and 50 for children; in July 2026 only from Friday to Sunday, with Wednesday to be added, by https://www.14ymedio.com/cuba/convierten-acuario-nacional-cuba-feria_1_1129160.html"}
+  visible: something
+  address: "Avenida 1ra y 60"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Acuario_Nacional_de_Cuba"
+  picture: "Acuario nacional Cuba exterior 01.jpg"
+  outline: {osm: way/257926030}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.ecured.cu/Acuario_Nacional_de_Cuba"
+  - "https://en.wikipedia.org/wiki/Acuario_Nacional_de_Cuba"
+  - "https://es.wikipedia.org/wiki/Acuario_nacional_de_Cuba"
+  - "https://en.cibercuba.com/noticias/2026-08-17-u1-e208512-s27061-nid338043-cubana-sorprendida-precios-durante-visita-al-acuario"
+  - "https://en.cibercuba.com/noticias/2026-07-23-u65722-e65722-s27065-nid335926-nadie-te-dice-cuesta-asi-visitar-hoy-acuario"
+  - "https://www.14ymedio.com/cuba/convierten-acuario-nacional-cuba-feria_1_1129160.html"
+  - "https://oncubanews.com/cartelera/oferta-teatral/la-colmenita-en-el-acuario-nacional-de-cuba/"
+unmodelled:
+  - fact: "The dolphin stadium of the Acuario Nacional in Havana was out of use in July 2026 while the aquarium was open"
+    class: part-state
+    missing: "the state of a part of a place, shut while the rest is open"
+notes: |
+  Cuba's aquarium by the sea in Miramar, a centre for research and teaching with corals, fish, sea lions and dolphins.
+  It has gone down in recent years. Since 2025 mouldy walls, dirty tanks and few animals have been reported, and an
+  animal welfare group has called the conditions deplorable, by CiberCuba. The festival Pa'Cuba filled the grounds
+  with stalls and a water park from 5 June to 19 July 2026, to raise money for repairs. A visitor said in August 2026
+  that there were more private businesses than fish, and that the show with the seals or a dolphin cost 6,000 pesos;
+  in July a worker had told 14ymedio that there were no shows just then, only touching the animals, for a fee.
+  The last dated event found is a children's play on 21 August 2026.

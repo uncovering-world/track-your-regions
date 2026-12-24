@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: centro-cultural-bertolt-brecht
+ids: {}
+statements:
+  name: Centro Cultural Bertolt Brecht
+  alias: [Teatro Bertolt Brecht]
+  shape: point
+  location: {value: {lat: 23.1419, lon: -82.38956}, source: "https://www.openstreetmap.org/node/902746733", note: "the house on the map"}
+  placed_in: Cuba > Havana
+  within: {value: vedado, source: "https://www.ecured.cu/Centro_Cultural_Bertolt_Brecht"}
+  stood: true
+  use: {value: "theatre, café theatre and music venue", from: "1988", source: "https://www.ecured.cu/Centro_Cultural_Bertolt_Brecht"}
+  closure: {until: "2008-07-17", source: "https://www.ecured.cu/Centro_Cultural_Bertolt_Brecht", note: "for a thorough repair; no page read says when it shut"}
+  access: {value: open, source: "https://www.14ymedio.com/cartelera/charlotte-corday-teatro-bertolt-brecht-habana-2026_1_1133170.html", note: "by a page of 13 November 2026 a one-woman play ran in the café on 14, 15, 21 and 23 November at 15:00"}
+  visible: something
+  address: "Calle 13, esquina a I"
+  picture: {rule: "The modern front of the theatre at the corner of the streets 13 and I in Vedado", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  live-music-venues: {}
+  entertainment-venues: {}
+sources:
+  - "https://www.openstreetmap.org/node/902746733"
+  - "https://www.ecured.cu/Centro_Cultural_Bertolt_Brecht"
+  - "https://www.14ymedio.com/cartelera/charlotte-corday-teatro-bertolt-brecht-habana-2026_1_1133170.html"
+unmodelled: []
+notes: |
+  A house for theatre and music in Vedado, named after the German playwright. It has two stages, the café theatre and
+  the Sala Tito Junco, and a gallery for the arts of the stage, Raúl Oliva. By EcuRed three theatre companies are at
+  home in it, and the café has had bands and singers such as Síntesis, Interactivo, David Blanco and Raúl Paz.
+  No page read tells who built the house or when; EcuRed calls it a modern building and Art Nouveau in one sentence.
+  14ymedio puts it in Calle 11, between I and J.

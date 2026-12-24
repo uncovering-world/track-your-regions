@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: escuelas-nacionales-de-arte
+ids: {wikidata: Q6970485}
+statements:
+  name: Escuelas Nacionales de Arte
+  alias: [National Art Schools, Escuelas de Arte de Cubanacán, Instituto Superior de Arte, ISA]
+  shape: area
+  location: {lat: 23.08806, lon: -82.44806}
+  placed_in: Cuba > Havana
+  construction: {from: "1961", until: "1965-07", source: "https://en.wikipedia.org/wiki/National_Art_Schools_(Cuba)", note: "work was stopped then and never finished"}
+  maker:
+    - {value: Ricardo Porro, role: architect, source: "https://en.wikipedia.org/wiki/National_Art_Schools_(Cuba)", note: "the schools of modern dance and of plastic arts"}
+    - {value: Vittorio Garatti, role: architect, source: "https://en.wikipedia.org/wiki/National_Art_Schools_(Cuba)", note: "the schools of music and of ballet"}
+    - {value: Roberto Gottardi, role: architect, source: "https://en.wikipedia.org/wiki/National_Art_Schools_(Cuba)", note: "the school of dramatic arts"}
+  stood: {from: "1965-07", source: "https://en.wikipedia.org/wiki/National_Art_Schools_(Cuba)", note: "declared finished as they were"}
+  founded: {from: "1961", source: "https://en.wikipedia.org/wiki/National_Art_Schools_(Cuba)"}
+  use: {value: art schools, source: "https://en.wikipedia.org/wiki/National_Art_Schools_(Cuba)", note: "only in part since the 1960s; no page read says when the teaching began"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Art_Schools_(Cuba)"
+  picture: {value: "Loomis school plastic arts.jpg", note: "the school of plastic arts"}
+  outline: {osm: way/331472906}
+kinds:
+  architecture: {}
+  universities-and-libraries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Art_Schools_(Cuba)"
+  - "https://diariodecuba.com/cultura/1705838566_52312.html"
+  - "https://www.lajiribilla.cu/escuelas-de-cubanacan-entre-los-anos-y-los-suenos/"
+  - "https://en.cibercuba.com/noticias/2025-06-16-u1-e208512-s27061-nid305174-despingovery-channel-llega-ruinas-instituto-superior"
+unmodelled:
+  - {fact: "Of the Escuelas Nacionales de Arte in Havana, plastic arts and modern dance stayed in use while ballet and dramatic arts were shut in February 2016 and music had never opened", class: part-state, missing: "the state of a part of a place, shut while the rest is open"}
+notes: |
+  Five art schools of brick and terracotta under low curved vaults, scattered over the golf course of the old Country
+  Club in Cubanacán. Fidel Castro and Che Guevara thought of them there in January 1961.
+  Each school has a plan of its own. Plastic arts is made like an African village with oval studios, modern dance like
+  a smashed pane of glass, music as a ribbon 330 metres long, ballet as a group of domes in a ravine, and dramatic
+  arts as a closed block around a small amphitheatre.
+  Work stopped in 1965, when the design was attacked as bourgeois. By La Jiribilla of 4 February 2016 some buildings
+  were repaired early in this century; ballet and dramatic arts were shut then, and music had never opened.
+  Cuba put the schools on its tentative list for World Heritage on 28 February 2003, by the English article, which
+  also calls them a national monument.
+  In June 2025 CiberCuba wrote of ruins, and that no announced rescue had come about. No page read tells of works
+  under way in 2026, nor whether a visitor may go in.

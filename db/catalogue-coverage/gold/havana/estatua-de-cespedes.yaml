@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: estatua-de-cespedes
+ids: {}
+statements:
+  name: Statue of Carlos Manuel de Céspedes
+  alias: [Estatua de Carlos Manuel de Céspedes]
+  shape: point
+  location: {value: {lat: 23.14019, lon: -82.34953}, source: "https://www.openstreetmap.org/node/2075266586", note: "the monument on the map"}
+  placed_in: Cuba > Havana
+  within: {value: plaza-de-armas, source: "https://www.ecured.cu/Plaza_de_Armas"}
+  construction: {until: "1955-02-27", source: "https://www.cibercuba.com/lecturas/la-plaza-de-armas"}
+  maker: {value: Sergio López Mesa, role: artist, source: "https://www.ecured.cu/Plaza_de_Armas"}
+  stood: {from: "1955-02-27", source: "https://www.cibercuba.com/lecturas/la-plaza-de-armas", note: "1955 in EcuRed too; 1935 in an article of OnCuba on the square"}
+  depicts: {value: Q452070, source: "https://www.ecured.cu/Plaza_de_Armas", note: "Carlos Manuel de Céspedes"}
+  access: {value: open, source: "https://bohemia.cu/dignidad-y-libertad/", note: "in the middle of a public square; flowers were laid at it on 10 October 2026"}
+  visible: something
+  address: "Plaza de Armas"
+  picture: "Estatua de Carlos Manuel de Céspedes.jpg"
+kinds:
+  monuments-and-memorials: {}
+  public-art: {}
+sources:
+  - "https://www.openstreetmap.org/node/2075266586"
+  - "https://www.ecured.cu/Plaza_de_Armas"
+  - "https://www.cibercuba.com/lecturas/la-plaza-de-armas"
+  - "https://bohemia.cu/dignidad-y-libertad/"
+  - "https://oncubanews.com/cultura/plaza-de-armas-tomada-por-los-libros"
+unmodelled: []
+notes: |
+  A white marble figure in the middle of the Plaza de Armas. On 10 October 1868 Céspedes freed his slaves and called
+  them to rise, the beginning of Cuba's struggles for independence; in Cuba he is the Father of the Homeland.
+  He stands where a statue of Ferdinand VII of Spain stood before, and on the king's pedestal, by EcuRed.

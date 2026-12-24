@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: edificio-focsa
+ids: {wikidata: Q5426832}
+statements:
+  name: FOCSA Building
+  alias: [Edificio FOCSA]
+  shape: point
+  location: {lat: 23.14289, lon: -82.38408}
+  placed_in: Cuba > Havana
+  within: {value: vedado, source: "https://en.wikipedia.org/wiki/FOCSA_Building"}
+  construction: {from: "1954-02", until: "1956-06", source: "https://en.wikipedia.org/wiki/FOCSA_Building"}
+  maker:
+    - {value: Ernesto Gómez Sampera, role: architect, source: "https://en.wikipedia.org/wiki/FOCSA_Building"}
+    - {value: Mercedes Díaz, role: architect, source: "https://en.wikipedia.org/wiki/FOCSA_Building"}
+    - {value: Martín Domínguez, role: architect, source: "https://en.wikipedia.org/wiki/FOCSA_Building", note: "Martín Domínguez Esteban in the article"}
+    - {value: Luis Sáenz Duplace, role: designer, source: "https://en.wikipedia.org/wiki/FOCSA_Building", note: "the structure, with his firm Sáenz, Cancio & Martín"}
+  stood: {from: "1956-06", source: "https://en.wikipedia.org/wiki/FOCSA_Building"}
+  use:
+    - {value: flats, from: "1956", source: "https://en.wikipedia.org/wiki/FOCSA_Building"}
+    - {value: "restaurant La Torre, at the top", from: "1957", source: "https://www.14ymedio.com/cuba/torre-focsa-restaurante-lujo-comedor_1_1127682.html"}
+  access: {value: restricted, source: "https://www.14ymedio.com/cuba/torre-focsa-restaurante-lujo-comedor_1_1127682.html", note: "a block of flats. In June 2026 cheap meals in the name of the restaurant La Torre, cooked by restaurants near by in turn, were handed out in the lobby to anyone at 250 to 350 Cuban pesos, and long power cuts stopped the lifts to the view"}
+  visible: something
+  address: "Calle 17, entre M y N"
+  wikipedia_url: "https://en.wikipedia.org/wiki/FOCSA_Building"
+  picture: "Edificio Focsa-La Habana-Cuba.jpg"
+kinds:
+  architecture: {}
+  skyscrapers: {}
+sources:
+  - "https://en.wikipedia.org/wiki/FOCSA_Building"
+  - "https://es.wikipedia.org/wiki/Edificio_Focsa"
+  - "https://www.ecured.cu/Edificio_Focsa"
+  - "https://www.14ymedio.com/cuba/torre-focsa-restaurante-lujo-comedor_1_1127682.html"
+unmodelled:
+  - fact: "Whether the restaurant La Torre at the top of the FOCSA still takes guests up is doubtful: in June 2026 its meals were handed out in the lobby"
+    class: part-state
+    missing: "the state of a part of a place, shut while the rest is open"
+notes: |
+  A block of flats 121 metres high, the tallest building in Cuba until the hotel Torre K of 2025. When it was finished
+  only the Martinelli Building of São Paulo was a larger house of flats in concrete, by the English article. The pages
+  count its floors as 39, 36 and 30 with nine more above.
+  It was built with its own garages, shops and pools, for the staff of the broadcaster CMQ. The state took the flats
+  in the early 1960s, and advisers from the Soviet Union and Eastern Europe lived in them in the 1970s and 1980s. In
+  2000 the cable of a lift broke and one person died; the house was renovated in the years after.
+  La Torre is on the 33rd floor by 14ymedio, on the 38th by the English article, and its view takes in the sea and
+  much of the city. A penthouse of the building is a scene of the film
+  Memories of Underdevelopment.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-de-las-americas
+ids: {wikidata: Q195794}
+statements:
+  name: Casa de las Américas
+  shape: point
+  location: {lat: 23.14408, lon: -82.39558}
+  placed_in: Cuba > Havana
+  within: {value: vedado, source: "https://www.ecured.cu/Casa_de_las_Américas"}
+  stood: {from: "194X", source: "https://www.ecured.cu/Casa_de_las_Américas", note: "built for the Sociedad Colombista Panamericana"}
+  founded: {from: "1959-04-28", source: "https://es.wikipedia.org/wiki/Casa_de_las_Américas", note: "by law; opened on 4 July 1959, by EcuRed"}
+  use:
+    - {value: "seat of the Sociedad Colombista Panamericana, as the Casa Continental de la Cultura", until: "1959", source: "https://www.ecured.cu/Casa_de_las_Américas"}
+    - {value: cultural centre with art galleries, from: "1959-07-04", source: "https://www.ecured.cu/Casa_de_las_Américas"}
+  access: {value: open, source: "https://www.prensa-latina.cu/2026/12/01/casa-de-las-americas-de-cuba-despliega-agenda-cultural-de-diciembre/", note: "by a page of 1 December 2026: guided visits on 2, 9 and 16 December and a lecture on the 22nd"}
+  visible: something
+  address: "Calle 3ra, esquina a G"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Casa_de_las_Américas"
+  picture: "Casa de las Américas.JPG"
+kinds:
+  art-museums: {}
+  architecture: {}
+sources:
+  - "https://www.ecured.cu/Casa_de_las_Américas"
+  - "https://es.wikipedia.org/wiki/Casa_de_las_Américas"
+  - "https://en.wikipedia.org/wiki/Casa_de_las_Américas"
+  - "https://www.prensa-latina.cu/2026/12/01/casa-de-las-americas-de-cuba-despliega-agenda-cultural-de-diciembre/"
+  - "https://www.prensa-latina.cu/2026/04/21/muestra-honra-en-cuba-vinculo-de-fidel-con-casa-de-las-americas/"
+unmodelled: []
+notes: |
+  The house for the arts and letters of Latin America and the Caribbean, in a late Art Deco building. It
+  was set up four months after the revolution under Haydée Santamaría, who led it until 1980. When the countries of
+  Latin America except Mexico broke with Cuba, it kept writers and artists in touch, by EcuRed. It has given its
+  literary prize since 1960.
+  Its collection Arte de Nuestra América Haydee Santamaría has more than 10,000 works, by EcuRed, some of them always
+  on show. The show El siglo de
+  Fidel, about 60 works for the centenary of Fidel Castro, opened in its Galería Latinoamericana on 21 April 2026 and
+  was to stay until December.
+  No price is given on the pages read.

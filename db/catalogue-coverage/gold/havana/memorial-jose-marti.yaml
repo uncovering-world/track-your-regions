@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: memorial-jose-marti
+ids: {wikidata: Q1708874}
+statements:
+  name: José Martí Memorial
+  alias: [Memorial José Martí, Monumento a José Martí]
+  shape: point
+  location: {lat: 23.12208, lon: -82.38644}
+  placed_in: Cuba > Havana
+  within: {value: plaza-de-la-revolucion, source: "https://www.ecured.cu/Memorial_José_Martí"}
+  construction:
+    - {from: "1953", until: "1958", source: "https://diariodecuba.com/cultura/1675606332_45023.html", note: "the tower"}
+    - {from: "1956-10-15", until: "1958-08-15", source: "https://www.ecured.cu/Memorial_José_Martí", note: "the statue, carved at the foot of the tower"}
+  maker:
+    - {value: Enrique Luis Varela, role: architect, source: "https://diariodecuba.com/cultura/1675606332_45023.html", note: "the tower; he was Batista's minister of public works"}
+    - {value: Raoul Otero de Galarraga, role: architect, source: "https://en.wikipedia.org/wiki/José_Martí_Memorial", note: "the tower; the head of the group, by the English article"}
+    - {value: Jean Labatut, role: architect, source: "https://en.wikipedia.org/wiki/José_Martí_Memorial", note: "the tower"}
+    - {value: Juan B. Pujol, role: designer, source: "https://www.ecured.cu/Memorial_José_Martí", note: "the structure"}
+    - {value: Enrique Caravia, role: artist, source: "https://www.ecured.cu/Memorial_José_Martí", note: "the ceramic mural with Martí's thoughts"}
+    - {value: Juan José Sicre, role: artist, source: "https://diariodecuba.com/cultura/1675606332_45023.html", note: "the statue"}
+  stood: {from: "1958", source: "https://diariodecuba.com/cultura/1675606332_45023.html"}
+  founded: {from: "1996-01-27", source: "https://www.ecured.cu/Memorial_José_Martí", note: "the museum in the base"}
+  use:
+    - {value: "Museum of the Revolution, in the base", from: "1959-12-12", until: "1974", source: "https://www.ecured.cu/Memorial_José_Martí", note: "the founding; moved in 1974, by https://diariodecuba.com/cultura/1675606332_45023.html"}
+    - {value: museum and lookout, from: "1996-01-27", source: "https://www.ecured.cu/Memorial_José_Martí"}
+  closure: {from: "1974", until: "1996-01-27", source: "https://diariodecuba.com/cultura/1675606332_45023.html", note: "the tower"}
+  commemorates: {value: Q103285, source: "https://en.wikipedia.org/wiki/José_Martí_Memorial", note: "José Martí"}
+  access: {value: open, source: "https://www.acn.cu/cuba/cumple-memorial-jose-marti-30-anos-como-simbolo-nacional", note: "a page of 27 January 2026 tells of its halls and lookout as open. In December 2023 it was Monday to Saturday from 9:30 to 16:00, 150 Cuban pesos for foreigners and 20 for Cubans, by https://www.14ymedio.com/cuba/solo-tinosas-plaza-revolucion-turistas_1_1097889.html"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/José_Martí_Memorial"
+  picture: "Jose Marti memorial (3214220586).jpg"
+kinds:
+  monuments-and-memorials: {}
+  viewpoints: {}
+  history-museums: {}
+sources:
+  - "https://diariodecuba.com/cultura/1675606332_45023.html"
+  - "https://en.wikipedia.org/wiki/José_Martí_Memorial"
+  - "https://es.wikipedia.org/wiki/Monumento_a_José_Martí"
+  - "https://www.ecured.cu/Memorial_José_Martí"
+  - "https://www.ecured.cu/Plaza_de_la_Revolución"
+  - "https://www.acn.cu/cuba/cumple-memorial-jose-marti-30-anos-como-simbolo-nacional"
+  - "https://www.14ymedio.com/cuba/solo-tinosas-plaza-revolucion-turistas_1_1097889.html"
+unmodelled: []
+notes: |
+  A tower of grey marble in the shape of a five-pointed star, 109 metres high by the English article and 112.75 by
+  EcuRed's page on the square, and before it José Martí sitting in white marble, 18 metres high. Six columns round him
+  stand for the six provinces of old. A lift goes up to a lookout with a view of up to 50 km on a clear day. By the
+  English article visitors have complained of charges that change with the staff, and of false attendants who ask money
+  for the way up the steps.
+  In the base are rooms on Martí's life and on the building of the square, a hall for concerts and one for changing
+  shows, and thoughts of Martí in gold on the walls: 89 by the news agency ACN, 79 by EcuRed.
+  A decree of 1933 ordered the monument, and several competitions were held up to 1943. That year Aquiles Maza and
+  Juan José Sicre won. In 1952 Batista's government chose the tower that had come third instead, by a group with
+  Varela, a minister, in it, and there was a public outcry. Sicre's Martí was then set before the tower.
+  A chapel of Our Lady of Montserrat built by Catalans had to make way for it.

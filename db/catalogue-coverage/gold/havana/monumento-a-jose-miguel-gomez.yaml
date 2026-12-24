@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: monumento-a-jose-miguel-gomez
+ids: {wikidata: Q6023035}
+statements:
+  name: Monument to José Miguel Gómez
+  alias: [Monumento a José Miguel Gómez]
+  shape: point
+  location: {lat: 23.13369, lon: -82.3857}
+  placed_in: Cuba > Havana
+  within: {value: avenida-de-los-presidentes, source: "https://www.ecured.cu/Monumento_a_José_Miguel_Gómez"}
+  construction: {from: "1935", until: "1936", source: "https://es.wikipedia.org/wiki/Monumento_a_José_Miguel_Gómez_(La_Habana)"}
+  maker: {value: Giovanni Nicolini, role: artist, source: "https://www.ecured.cu/Monumento_a_José_Miguel_Gómez"}
+  stood: {from: "1936-05-18", source: "https://www.ecured.cu/Monumento_a_José_Miguel_Gómez"}
+  commemorates: {value: Q554259, source: "https://es.wikipedia.org/wiki/Monumento_a_José_Miguel_Gómez_(La_Habana)", note: "José Miguel Gómez, president of Cuba from 1909 to 1913"}
+  access: {value: open, source: "https://www.ecured.cu/Monumento_a_José_Miguel_Gómez", note: "it stands in the open, with terraces and benches"}
+  visible: something
+  address: "Calle G, a la altura de la calle 29"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Monumento_a_José_Miguel_Gómez_(La_Habana)"
+  picture: "Monumento Jose Miguel Gomez.jpg"
+kinds:
+  monuments-and-memorials: {}
+  public-art: {}
+sources:
+  - "https://www.ecured.cu/Monumento_a_José_Miguel_Gómez"
+  - "https://es.wikipedia.org/wiki/Monumento_a_José_Miguel_Gómez_(La_Habana)"
+  - "https://www.ecured.cu/Avenida_de_los_Presidentes"
+unmodelled: []
+notes: |
+  The great half circle of columns at the top of the Avenida de los Presidentes. A bronze of the general and
+  president, three and a half metres high, stands before it on pink stone from Ravenna, between marble figures of
+  Force and Magnanimity. Six figures on the obelisk behind him are the six provinces that Cuba then had, and the
+  groups at the two ends are History, Liberty and Time, and Law, Peace and Right.
+  The sculptor took the monument to King Victor Emmanuel in Rome as his model.
+  It was paid for by public subscription, with gifts of about 20 centavos a head, and cost 125,000 pesos, by EcuRed.
+  Gómez was popular, though people spoke of his dealings with public money. He had died in New York in 1921 and is
+  buried in the Colón cemetery. His son Miguel Mariano, mayor of Havana, arranged the unveiling.
+  Neglect left it covered in graffiti and weeds. The Office of the City Historian cleaned and repaired it in the early
+  2020s, by the Spanish article.

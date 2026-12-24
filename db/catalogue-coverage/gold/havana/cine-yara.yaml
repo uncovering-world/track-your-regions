@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cine-yara
+ids: {wikidata: Q35850137}
+statements:
+  name: Cine Yara
+  alias: [Teatro Warner Radiocentro]
+  shape: point
+  location: {lat: 23.13995, lon: -82.38341}
+  placed_in: Cuba > Havana
+  within: {value: la-rampa, source: "https://www.ecured.cu/La_Rampa"}
+  construction: {from: "1945", until: "1947", source: "https://www.ecured.cu/Cine_Yara"}
+  maker:
+    - {value: Emilio del Junco, role: architect, source: "https://www.ecured.cu/Cine_Yara"}
+    - {value: Miguel Gastón, role: architect, source: "https://www.ecured.cu/Cine_Yara"}
+    - {value: Martín Domínguez, role: architect, source: "https://www.ecured.cu/Cine_Yara"}
+  stood: {from: "1947", source: "https://www.ecured.cu/Cine_Yara"}
+  use: {value: cinema, from: "1947", source: "https://www.ecured.cu/Cine_Yara", note: "first as the Teatro Warner Radiocentro, spelled Waner by EcuRed; the year it was built, for no page read tells the day it opened"}
+  access: {value: open, source: "https://www.granma.cu/cultura/2026-12-08/cine-latinoamericano-y-europeo-inunda-las-pantallas-del-47-festival-de-la-habana-08-12-2026-13-12-57", note: "films of the festival of new Latin American cinema were shown here on 8 December 2026. On 10 April 2026 Prensa Latina announced a free showing at 17:00"}
+  visible: something
+  address: "Calle L esquina a 23"
+  picture: "Cine Yara.jpg"
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+sources:
+  - "https://www.ecured.cu/Cine_Yara"
+  - "https://www.ecured.cu/La_Rampa"
+  - "https://de.wikipedia.org/wiki/Coppelia_(Havanna)"
+  - "https://www.granma.cu/cultura/2026-12-08/cine-latinoamericano-y-europeo-inunda-las-pantallas-del-47-festival-de-la-habana-08-12-2026-13-12-57"
+  - "https://www.prensa-latina.cu/2026/11/17/la-habana-a-las-puertas-de-la-mayor-fiesta-del-cine-latinoamericano/"
+  - "https://www.prensa-latina.cu/2026/04/10/pelicula-calle-232-regresa-con-nueva-proyeccion-a-su-publico-en-cuba/"
+unmodelled: []
+notes: |
+  The big cinema on the corner of L and 23, opposite the hotel Habana Libre and Coppelia. EcuRed calls it one of the
+  pillars of modern architecture in Cuba.
+  In December it is one of the houses of the festival of new Latin American cinema, whose 47th edition was called for
+  3 to 13 December 2026. Concerts, theatre and shows of art are held in it too, by EcuRed.
+  EcuRed's page contradicts itself: it also puts the beginnings of the cinema in 1968, and gives it more than 321
+  seats at first and more than 1,500 today.

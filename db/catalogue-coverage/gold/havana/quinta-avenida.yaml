@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: quinta-avenida
+ids: {wikidata: Q3414566}
+statements:
+  name: Quinta Avenida
+  alias: [Quinta Avenida de Miramar, Avenida de las Américas, Fifth Avenue]
+  shape: line
+  location: {lat: 23.1015, lon: -82.4467}
+  placed_in: Cuba > Havana
+  construction:
+    - {from: "1921", until: "1924", source: "https://www.excelenciascuba.com/noticia/la-habana-invita%E2%80%A6-un-paseo-por-quinta-avenida", note: "the avenue and its clock tower; by the corrections in https://diariodecuba.com/cuba/1423831468_12868.html the avenue was already built in 1920"}
+    - {until: "1924", source: "https://www.excelenciascuba.com/noticia/la-habana-invita%E2%80%A6-un-paseo-por-quinta-avenida", note: "the Fuente de las Américas"}
+    - {until: "1928", source: "https://diariodecuba.com/cuba/1423831468_12868.html", note: "La Copa, a stone cup at Calle 42"}
+  maker:
+    - {value: Luis Morales y Pedroso, role: designer, source: "https://es.wikipedia.org/wiki/Quinta_Avenida_(La_Habana)", note: "the engineer who drew the plan. Excelencias Cuba gives the avenue to Duncan and Leonardo Morales instead"}
+    - {value: John H. Duncan, role: architect, source: "https://diariodecuba.com/cuba/1423831468_12868.html", note: "the clock tower; John F. Duncan in the other pages"}
+    - {value: John Wilson, role: architect, source: "https://www.excelenciascuba.com/noticia/la-habana-invita%E2%80%A6-un-paseo-por-quinta-avenida", note: "the Fuente de las Américas"}
+    - {value: Pietro Manfredi, role: artist, source: "https://www.excelenciascuba.com/noticia/la-habana-invita%E2%80%A6-un-paseo-por-quinta-avenida", note: "the sculptures of the Fuente de las Américas"}
+    - {value: Oliva Michelena, role: artist, source: "https://diariodecuba.com/cuba/1423831468_12868.html", note: "La Copa"}
+  stood: {from: "1924", source: "https://www.excelenciascuba.com/noticia/la-habana-invita%E2%80%A6-un-paseo-por-quinta-avenida", note: "the table of the Spanish article has it opened in 1931"}
+  access: {value: open, source: "https://es.wikipedia.org/wiki/Quinta_Avenida_(La_Habana)", note: "a public avenue"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Quinta_Avenida_(La_Habana)"
+  picture: "Quinta avenida.jpg"
+  line: [{osm: way/4336398}, {osm: way/4336557}, {osm: way/23866254}, {osm: way/23866255}, {osm: way/23866256}, {osm: way/23866257}, {osm: way/23866258}, {osm: way/23866259}, {osm: way/23866261}, {osm: way/23866262}, {osm: way/23866263}, {osm: way/23866273}, {osm: way/25587811}, {osm: way/38859890}, {osm: way/116915738}, {osm: way/116915758}, {osm: way/116915759}, {osm: way/116915764}, {osm: way/116915771}, {osm: way/116915773}, {osm: way/230065442}, {osm: way/235396257}, {osm: way/235396261}, {osm: way/259793184}, {osm: way/259794416}, {osm: way/259797244}, {osm: way/259797729}, {osm: way/259797731}, {osm: way/259797732}, {osm: way/259797734}, {osm: way/259797736}, {osm: way/259797737}, {osm: way/259799454}, {osm: way/259799455}, {osm: way/259801496}, {osm: way/259801497}, {osm: way/259801499}, {osm: way/259802800}, {osm: way/259802801}, {osm: way/259803553}, {osm: way/259803557}, {osm: way/259803561}, {osm: way/259803562}, {osm: way/288513083}, {osm: way/288513084}, {osm: way/288513086}, {osm: way/288686310}, {osm: way/288686312}, {osm: way/288686315}, {osm: way/288686317}, {osm: way/288686319}, {osm: way/288686321}, {osm: way/288686325}, {osm: way/288686326}, {osm: way/288686328}, {osm: way/288686329}, {osm: way/288686331}, {osm: way/288686333}, {osm: way/288686335}, {osm: way/288686336}, {osm: way/288686338}, {osm: way/288686339}, {osm: way/288686342}, {osm: way/288687304}, {osm: way/288687305}, {osm: way/288687307}, {osm: way/288687308}, {osm: way/288687310}, {osm: way/288687313}, {osm: way/288687315}, {osm: way/288687319}, {osm: way/288687321}, {osm: way/288687324}, {osm: way/288687325}, {osm: way/288687327}, {osm: way/288687329}, {osm: way/288687330}, {osm: way/288687332}, {osm: way/288687334}, {osm: way/288687336}, {osm: way/288687734}, {osm: way/288687736}, {osm: way/288687737}, {osm: way/288687738}, {osm: way/288687739}, {osm: way/288687740}, {osm: way/288687741}, {osm: way/288687742}, {osm: way/288687743}, {osm: way/288687745}, {osm: way/288687746}, {osm: way/288687748}, {osm: way/288687750}, {osm: way/288687751}, {osm: way/288687752}, {osm: way/288687753}, {osm: way/288687754}, {osm: way/288687755}, {osm: way/288687756}, {osm: way/288687757}, {osm: way/288687758}, {osm: way/288687760}, {osm: way/288687762}, {osm: way/288687764}, {osm: way/288687766}, {osm: way/288687768}, {osm: way/288687770}, {osm: way/288687771}, {osm: way/292750711}, {osm: way/307531768}, {osm: way/317855287}, {osm: way/317855509}, {osm: way/317855510}, {osm: way/317856624}, {osm: way/317856629}, {osm: way/317857754}, {osm: way/319905693}, {osm: way/319996742}, {osm: way/319996743}, {osm: way/320051668}, {osm: way/323325317}, {osm: way/323325320}, {osm: way/323325321}, {osm: way/323325325}, {osm: way/323325327}, {osm: way/323325328}, {osm: way/324100413}, {osm: way/324100414}, {osm: way/382579615}, {osm: way/382579617}, {osm: way/382579620}, {osm: way/382579623}, {osm: way/382579625}, {osm: way/382583088}, {osm: way/382586264}, {osm: way/389628229}, {osm: way/412940969}, {osm: way/412940970}, {osm: way/413210629}, {osm: way/416475769}, {osm: way/416475770}, {osm: way/422551811}, {osm: way/428956073}, {osm: way/464530507}, {osm: way/579072875}, {osm: way/579072876}, {osm: way/788325909}, {osm: way/965701518}, {osm: way/965701519}, {osm: way/965701980}, {osm: way/975331351}, {osm: way/1097646380}, {osm: way/1444840384}]
+kinds:
+  squares-and-streets: {type: street}
+  architecture: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Quinta_Avenida_(La_Habana)"
+  - "https://diariodecuba.com/cuba/1423831468_12868.html"
+  - "https://www.excelenciascuba.com/noticia/la-habana-invita%E2%80%A6-un-paseo-por-quinta-avenida"
+  - "https://en.wikipedia.org/wiki/Miramar,_Havana"
+unmodelled:
+  - fact: "Ramón Grau San Martín, president of Cuba, had his residence on the Quinta Avenida of Havana at Calle 14"
+    class: person-tie
+    missing: "the person who lived in a house and the years, on a place that is in the catalogue for another reason"
+notes: |
+  The mansion avenue of the west, two carriageways with a walk under trees between them. It starts at the tunnel under
+  the river Almendares, runs through Miramar and goes on to the river Santa Ana at the western edge of the city.
+  Near its start stand the Fuente de las Américas of 1924 and, at Calle 10, the clock tower of stone from Jaimanitas,
+  whose four bells play the chime of Big Ben; the tower is the emblem of the municipality of Playa. José López
+  Rodríguez, called Pote, who developed the quarter, paid for it.
+  Farther on come the park of the great jagüey trees between the streets 24 and 26, the church of Santa Rita of 1942,
+  the Russian embassy of 1988 and the church of Jesús de Miramar.

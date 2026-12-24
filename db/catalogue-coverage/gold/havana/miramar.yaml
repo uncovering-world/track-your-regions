@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: miramar
+ids: {wikidata: Q919482}
+statements:
+  name: Miramar
+  shape: area
+  location: {lat: 23.12102, lon: -82.42284}
+  placed_in: Cuba > Havana
+  founded: {from: "1911", source: "https://es.wikipedia.org/wiki/Quinta_Avenida_(La_Habana)", note: "the year the plan was approved; it began to take shape in 1916, by https://diariodecuba.com/cuba/1423831468_12868.html"}
+  maker: {value: Luis Morales y Pedroso, role: designer, source: "https://es.wikipedia.org/wiki/Quinta_Avenida_(La_Habana)", note: "the engineer who drew the plan"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Miramar,_Havana", note: "a quarter of public streets"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Miramar,_Havana"
+  picture: "Calle en Miramar - panoramio (1).jpg"
+  outline: {osm: relation/15817658}
+kinds:
+  neighbourhoods: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Miramar,_Havana"
+  - "https://es.wikipedia.org/wiki/Quinta_Avenida_(La_Habana)"
+  - "https://diariodecuba.com/cuba/1423831468_12868.html"
+  - "https://www.ecured.cu/Acuario_Nacional_de_Cuba"
+unmodelled:
+  - fact: "The American gangster Lucky Luciano lived on an estate in Miramar, Havana, and the television host Cristina Saralegui was born in Miramar"
+    class: person-tie
+    missing: "the person who was born or lived in a place and the years, on a place that is in the catalogue for another reason"
+notes: |
+  The villa quarter across the river Almendares from Vedado, along the sea, in the municipality of Playa. Before the
+  revolution many of Havana's rich lived here in large houses and mansions. Many embassies are here now, above all on
+  the Quinta Avenida.
+  Its plan was approved in 1911 and began to take shape in 1916, by Diario de Cuba. When the price of sugar rose in
+  1918, owners built palaces in the Roman, Renaissance and even medieval taste. A drawbridge of metal over the river
+  joined it to Vedado in 1921.
+  The quarter also has the National Aquarium, the church of Jesús de Miramar, newer hotels and, since the late 1990s,
+  the office blocks of the Miramar Trade Center.

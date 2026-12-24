@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-artes-decorativas
+ids: {wikidata: Q3868169}
+statements:
+  name: Museum of Decorative Arts, Havana
+  alias: [Museo Nacional de Artes Decorativas, Museo de Artes Decorativas]
+  shape: point
+  location: {lat: 23.1374, lon: -82.3927}
+  placed_in: Cuba > Havana
+  within: {value: vedado, source: "https://en.wikipedia.org/wiki/Museum_of_Decorative_Arts,_Havana"}
+  construction: {from: "1924", until: "1927", source: "https://en.wikipedia.org/wiki/Museum_of_Decorative_Arts,_Havana"}
+  maker:
+    - {value: P. Virad, role: architect, source: "https://en.wikipedia.org/wiki/Museum_of_Decorative_Arts,_Havana", note: "in Paris"}
+    - {value: M. Destuque, role: architect, source: "https://en.wikipedia.org/wiki/Museum_of_Decorative_Arts,_Havana", note: "in Paris; Destugue in EcuRed and the Spanish article"}
+  stood: {from: "1927", source: "https://en.wikipedia.org/wiki/Museum_of_Decorative_Arts,_Havana"}
+  founded: {from: "1964-07-24", source: "https://www.ecured.cu/Museo_Nacional_de_Artes_Decorativas"}
+  use:
+    - {value: "home of María Luisa Gómez-Mena, Countess of Revilla de Camargo", from: "1927", until: "", source: "https://www.ecured.cu/Museo_Nacional_de_Artes_Decorativas"}
+    - {value: museum, from: "1964-07-24", source: "https://www.ecured.cu/Museo_Nacional_de_Artes_Decorativas"}
+  access: {value: open, source: "https://www.prensa-latina.cu/2026/11/27/exhiben-en-la-habana-valiosa-coleccion-de-porcelana-inglesa/", note: "a show of English china opened on 27 November 2026 for two months"}
+  visible: something
+  address: "Calle 17 No. 502, entre D y E"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_of_Decorative_Arts,_Havana"
+  picture: "Museum of Decorative Arts of Havana (Cuba).jpg"
+kinds:
+  art-museums: {}
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_of_Decorative_Arts,_Havana"
+  - "https://es.wikipedia.org/wiki/Museo_Nacional_de_Artes_Decorativas_(La_Habana)"
+  - "https://www.ecured.cu/Museo_Nacional_de_Artes_Decorativas"
+  - "https://www.prensa-latina.cu/2026/11/27/exhiben-en-la-habana-valiosa-coleccion-de-porcelana-inglesa/"
+  - "https://www.acn.cu/cultura/destellos-de-porcelana-inglesa-en-el-museo-de-artes-decorativas"
+unmodelled:
+  - fact: "María Luisa Gómez-Mena, Countess of Revilla de Camargo, lived in the mansion that is now the Museum of Decorative Arts, known as hers from 1927"
+    class: person-tie
+    missing: "the person who lived in a house and the years, on a place that is in the catalogue for another reason"
+notes: |
+  The mansion of a countess of the sugar family Gómez-Mena, in the manner of a French château, with marble stairs from
+  Italy, panelled walls and wrought iron. The state expropriated it in 1964 and opened the museum in the same year. It
+  holds more than 33,000 pieces: French furniture of the reigns of Louis XV, Louis XVI and Napoleon III, Sèvres,
+  Meissen and English china, and Oriental things from the 16th to the 20th century, among them a Coromandel screen of
+  the 17th.
+  The great hall has a rococo chest made for the château of Sceaux, and the dining room is faced with Italian marble.
+  In the gardens stand Italian marbles of the 19th century, the four seasons. No price of 2026 was found.
