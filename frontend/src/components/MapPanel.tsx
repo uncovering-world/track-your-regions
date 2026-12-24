@@ -16,13 +16,18 @@ import { PlaceView } from './place/PlaceView';
 import { RegionVisitButton } from './RegionVisitButton';
 import { RegionList } from './RegionList';
 import { OpenRegionAsksWhere } from './RegionNarrowLine';
+import { lazyChunk } from '../utils/lazyChunk';
+import { ChunkBoundary } from './shared/ChunkBoundary';
 import { SiteFooter } from './shared/SiteFooter';
 import { LazyVisitDateLine } from './shared/lazyVisitTrips';
 import { regionRowKey } from './shared/visitRemovals';
 import { RegionCreditLine } from './shared/ViewCreditLine';
 
-/** What the panel lists: the regions of the level on screen, or the places of the selected one. */
-export type PanelTab = 'regions' | 'places';
+// Fetched when somebody asks for the works: the map opens on regions and places.
+const WorksTab = lazyChunk(() => import('./works/WorksTab').then(m => ({ default: m.WorksTab })));
+
+/** What the panel lists: the regions of the level on screen, the places of the selected one, or the works they show. */
+export type PanelTab = 'regions' | 'places' | 'works';
 
 interface MapPanelProps {
   tab: PanelTab;
@@ -31,8 +36,8 @@ interface MapPanelProps {
 
 /**
  * The one panel beside the map (ADR-0314): the search, where the traveller is, and a list that
- * fills the rest of the height. Nothing in it moves when the map does, and a region's two lists
- * share the one place: its regions, or its places.
+ * fills the rest of the height. Nothing in it moves when the map does, and a region's lists share
+ * the one place: its regions, its places, or the works they show.
  */
 export function MapPanel({ tab, onTab }: MapPanelProps) {
   const { selectedRegion, selectedDivision } = useNavigation();
@@ -42,7 +47,6 @@ export function MapPanel({ tab, onTab }: MapPanelProps) {
   const id = useId();
   // The address names a region that has not arrived: its place is held, not the whole world's list shown.
   const awaited = !selectedRegion && address?.regionId != null;
-  const list = tab === 'places' ? <PlacesTab /> : <Box sx={{ px: 1, pt: 1, ...FILL }}><RegionList /></Box>;
 
   usePlacePageAhead(address?.regionId != null, address?.experienceId != null);
 
@@ -65,14 +69,15 @@ export function MapPanel({ tab, onTab }: MapPanelProps) {
                 tabs={[
                   { value: 'regions', label: 'Regions' },
                   { value: 'places', label: placesHere > 0 ? `Places (${placesHere.toLocaleString()})` : 'Places' },
+                  { value: 'works', label: 'Works' },
                 ]}
                 value={tab}
                 onChange={onTab}
                 id={id}
               />
-              <Box role="tabpanel" id={`${id}-list`} aria-labelledby={`${id}-${tab}`} sx={{ ...FILL, minHeight: LIST_AT_LEAST }}>{list}</Box>
+              <Box role="tabpanel" id={`${id}-list`} aria-labelledby={`${id}-${tab}`} sx={{ ...FILL, minHeight: LIST_AT_LEAST }}><PanelList tab={tab} /></Box>
             </>
-          ) : list)}
+          ) : <PanelList tab="regions" />)}
           <PanelFoot>
             {/* Another division of the world is chosen from the top of this one, where the way back leads. */}
             {!awaited && !selectedRegion && !selectedDivision && <HierarchySwitcher />}
@@ -87,6 +92,12 @@ export function MapPanel({ tab, onTab }: MapPanelProps) {
 
 /** The list's height in a window too low for it, as one read at 200 %: the panel scrolls then. */
 const LIST_AT_LEAST = 260;
+
+function PanelList({ tab }: { tab: PanelTab }) {
+  if (tab === 'places') return <PlacesTab />;
+  if (tab === 'works') return <ChunkBoundary><WorksTab /></ChunkBoundary>;
+  return <Box sx={{ px: 1, pt: 1, ...FILL }}><RegionList /></Box>;
+}
 
 /** How far the panel's text stands from its sides. */
 const SIDES = { xs: 2, sm: 3 } as const;

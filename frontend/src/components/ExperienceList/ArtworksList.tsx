@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { Box, Button, Typography } from '@mui/material';
+import { foldLabel } from '@tyr/shared/labels';
 import { useAuth } from '../../hooks/useAuth';
 import { useViewedTreasures, useVisitWritePending } from '../../hooks/useVisitedExperiences';
 import { useWorkKinds } from '../../hooks/useWorkKinds';
@@ -7,6 +8,7 @@ import type { ExperienceTreasure, NoLongerWork } from '../../api/experiences';
 import type { WorkKind } from '../../utils/worksByKind';
 import { NoLongerWorks } from '../shared/NoLongerWorks';
 import { mayDraw, PictureWall } from '../shared/PictureWall';
+import { WorkSearch } from '../shared/WorkSearch';
 import { WorkKindChips } from '../shared/WorkKindChips';
 import { WorkRow, WorkTile } from './WorkTile';
 import { LazyWorkDialog } from './LazyWorkDialog';
@@ -41,15 +43,18 @@ export function ArtworksList({ contents, total, noLonger = [], experienceId, kin
   const { viewedIds, markViewed, unmarkViewed } = useViewedTreasures(experienceId);
   const waits = useVisitWritePending();
   const [showsAll, setShowsAll] = useState(false);
+  const [typed, setTyped] = useState('');
   const [openId, setOpenId] = useState<number | null>(null);
   const { severalKinds, chips, shown, noun, toggle, shownLeft: left } = useWorkKinds(experienceId, contents, placeKinds, kindId ?? null, noLonger);
 
   const listed = severalKinds ? shown.length : total;
   // Of what is listed: a work ticked before it left is counted under "No longer here", not here.
   const seen = shown.filter(work => viewedIds.has(work.id)).length;
-  const pictured = shown.filter(work => mayDraw(work.image_url));
-  const ordered = [...pictured, ...shown.filter(work => !mayDraw(work.image_url))];
-  const drawn = showsAll ? ordered : ordered.slice(0, FIRST_WORKS);
+  const typedWords = foldLabel(typed.trim());
+  const found = typedWords === '' ? shown : shown.filter(work => [work.name, ...work.artists].some(words => foldLabel(words).includes(typedWords)));
+  const pictured = found.filter(work => mayDraw(work.image_url));
+  const ordered = [...pictured, ...found.filter(work => !mayDraw(work.image_url))];
+  const drawn = showsAll || typedWords !== '' ? ordered : ordered.slice(0, FIRST_WORKS);
   const tiles = drawn.slice(0, pictured.length);
   const rows = drawn.slice(tiles.length);
   const opened = openId === null ? undefined : ordered.find(work => work.id === openId);
@@ -77,13 +82,15 @@ export function ArtworksList({ contents, total, noLonger = [], experienceId, kin
         </Box>
       )}
       {severalKinds && <WorkKindChips chips={chips} onToggle={toggle} />}
+      {(shown.length > FIRST_WORKS || typed !== '') && <WorkSearch value={typed} onChange={setTyped} sx={{ width: '100%', mt: severalKinds ? 1 : 0, mb: 1.5 }} />}
+      {found.length === 0 && shown.length > 0 && <Typography color="text.secondary" role="status">{`None of the ${shown.length} ${noun} here has that title or artist.`}</Typography>}
       {tiles.length > 0 && (
         <PictureWall works={tiles} opensLarge>
           {(work, height) => <WorkTile {...of(work)} onOpen={open} height={height} />}
         </PictureWall>
       )}
       {rows.length > 0 && <Box sx={{ mt: tiles.length > 0 ? 2 : 0 }}>{rows.map(work => <WorkRow key={work.id} {...of(work)} onOpen={open} />)}</Box>}
-      {!showsAll && ordered.length > FIRST_WORKS && (
+      {drawn.length < ordered.length && (
         <Button variant="outlined" color="inherit" fullWidth sx={{ mt: 2 }} onClick={() => setShowsAll(true)}>{`Show all ${listed} ${noun}`}</Button>
       )}
       <NoLongerWorks works={left} isAuthenticated={isAuthenticated} viewedIds={viewedIds} onToggleViewed={tick} toggleDisabled={waits} />

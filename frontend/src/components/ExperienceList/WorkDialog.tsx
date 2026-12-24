@@ -1,11 +1,10 @@
-import { useState, type KeyboardEvent } from 'react';
+import { useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Box, Button, Dialog, IconButton, Link, Typography, useMediaQuery, useTheme } from '@mui/material';
 import CheckIcon from '@mui/icons-material/Check';
 import CloseIcon from '@mui/icons-material/Close';
 import EditNoteIcon from '@mui/icons-material/EditNote';
 import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
-import type { ExperienceTreasure } from '../../api/experiences';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
 import { safeHref } from '../../utils/safeHref';
 import { wikipediaWords } from '../../utils/wikidataLinks';
@@ -16,26 +15,30 @@ import { LazyTripsSection, LazyVisitDateLine } from '../shared/lazyVisitTrips';
 import { LIGHTBOX_WIDTH } from '../shared/PictureLightbox';
 import { workRowKey } from '../shared/visitRemovals';
 import { useReaderEdition } from '../shared/WikipediaArticleLink';
-import { workLines } from './WorkTile';
+import { workLines, type WallWork } from './WorkTile';
 
-interface WorkDialogProps {
+interface WorkDialogProps<W extends WallWork> {
   /** The works of the list it was opened from, which it steps through. */
-  works: readonly ExperienceTreasure[];
-  work: ExperienceTreasure;
-  /** The venue whose list this is, which a trip added here names (#2653). */
-  venueId: number;
+  works: readonly W[];
+  /** How many the list holds, where it has not read them all. */
+  total?: number;
+  work: W;
+  /** The place that shows it, which a trip added here names (#2653); null where several do and a trip is added from its own page. */
+  venueId: number | null;
   seen: boolean;
   canTick: boolean;
   waits: boolean;
-  onTick: (work: ExperienceTreasure) => void;
+  onTick: (work: W, at: HTMLElement) => void;
   onShow: (workId: number) => void;
   onClose: () => void;
   /** A curator's way into correcting this work; absent for everyone else. */
-  onCorrect?: (work: ExperienceTreasure) => void;
+  onCorrect?: (work: W) => void;
+  /** Where it is shown, for a work opened from the wall of several places. */
+  children?: ReactNode;
 }
 
 /** One work, large, with whose photograph it is and all the catalogue says of it, and the next one beside it. */
-export function WorkDialog({ works, work, venueId, seen, canTick, waits, onTick, onShow, onClose, onCorrect }: WorkDialogProps) {
+export function WorkDialog<W extends WallWork>({ works, total = works.length, work, venueId, seen, canTick, waits, onTick, onShow, onClose, onCorrect, children }: WorkDialogProps<W>) {
   const isPhone = useMediaQuery(useTheme().breakpoints.down('sm'));
   const at = works.findIndex(each => each.id === work.id);
   const step = (by: number) => { const next = works[at + by]; if (next) onShow(next.id); };
@@ -56,10 +59,11 @@ export function WorkDialog({ works, work, venueId, seen, canTick, waits, onTick,
         <Typography id={`work-${work.id}`} variant="h5" component="h2" sx={{ textWrap: 'balance' }}>{work.name}</Typography>
         <Typography color="text.secondary" sx={{ mt: 0.25 }}>{workLines(work).join(' · ')}</Typography>
         <FindOriginLine content={work} />
+        {children}
         {claim && <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>{claim}</Typography>}
         <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1.5, mt: 2 }}>
           {canTick && (
-            <Button variant="contained" color={seen ? 'success' : 'primary'} aria-pressed={seen} disabled={waits} startIcon={seen ? <CheckIcon /> : undefined} onClick={() => onTick(work)}>
+            <Button variant="contained" color={seen ? 'success' : 'primary'} aria-pressed={seen} disabled={waits} startIcon={seen ? <CheckIcon /> : undefined} onClick={event => onTick(work, event.currentTarget)}>
               {seen ? 'Seen' : 'I saw it'}
             </Button>
           )}
@@ -67,12 +71,12 @@ export function WorkDialog({ works, work, venueId, seen, canTick, waits, onTick,
           {onCorrect && <Button color="inherit" startIcon={<EditNoteIcon />} onClick={() => onCorrect(work)}>Correct this work</Button>}
         </Box>
         {canTick && <LazyVisitDateLine at={workRowKey(work.id)} />}
-        {canTick && seen && <LazyTripsSection visitOf={{ of: 'work', id: work.id }} venueId={venueId} />}
+        {canTick && seen && venueId !== null && <LazyTripsSection visitOf={{ of: 'work', id: work.id }} venueId={venueId} />}
       </Box>
       {works.length > 1 && (
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mt: 'auto', px: { xs: 1, sm: 2 }, py: 1, borderTop: 1, borderColor: 'divider' }}>
           <Button color="inherit" startIcon={<NavigateBeforeIcon />} disabled={at <= 0} onClick={() => step(-1)}>Previous</Button>
-          <Typography color="text.secondary" aria-live="polite">{`${at + 1} of ${works.length}`}</Typography>
+          <Typography color="text.secondary" aria-live="polite">{`${at + 1} of ${total.toLocaleString()}`}</Typography>
           <Button color="inherit" endIcon={<NavigateNextIcon />} disabled={at === works.length - 1} onClick={() => step(1)}>Next</Button>
         </Box>
       )}
@@ -81,7 +85,7 @@ export function WorkDialog({ works, work, venueId, seen, canTick, waits, onTick,
 }
 
 /** The picture whole on a ground of one height, so stepping from a portrait to a landscape moves nothing under it. */
-function WorkPicture({ work }: { work: ExperienceTreasure }) {
+function WorkPicture({ work }: { work: WallWork }) {
   const [failed, setFailed] = useState(false);
   const url = extractImageUrl(work.image_url);
   const src = url ? toThumbnailUrl(url, LIGHTBOX_WIDTH) : '';
@@ -104,7 +108,7 @@ function WorkPicture({ work }: { work: ExperienceTreasure }) {
 }
 
 /** The article a works run chose (#1608, #2717), in the reader's first language where its item has one (#2209); no link where none is stored. */
-function WorkArticle({ work }: { work: ExperienceTreasure }) {
+function WorkArticle({ work }: { work: WallWork }) {
   const edition = useReaderEdition(work.wikipedia_url);
   const article = safeHref(edition?.url ?? work.wikipedia_url);
   if (!article) return null;

@@ -6,6 +6,7 @@ import type { Experience } from '../../api/experiences';
 import type { RegionTail } from '../../hooks/useRegionTail';
 
 const chosen = vi.hoisted(() => ({ name: '', kindId: null as number | null }));
+vi.mock('../../hooks/useRegionWorks', () => ({ useWorkVenueIds: () => null }));
 vi.mock('@tanstack/react-query', () => ({ useQuery: () => ({ data: undefined }) }));
 vi.mock('../shared/pastYear', () => ({ usePastYear: () => null }));
 vi.mock('../../hooks/useVisitedExperiences', () => ({ useVisitedExperiences: () => ({ visitedStatusOf: () => 'not_visited' }) }));

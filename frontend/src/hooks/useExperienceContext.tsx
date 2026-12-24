@@ -25,7 +25,7 @@ import { useRegionList } from './useRegionList';
 import { useFoldedCard } from './useFoldedCard';
 import { HoverProvider } from './useHoverContext';
 import { useRegionTail, type RegionTail } from './useRegionTail';
-import { useKindNarrowings } from './useKindNarrowings';
+import { NO_NARROWINGS, useKindNarrowings } from './useKindNarrowings';
 import { useNoLonger, type RegionNoLonger } from './useNoLonger';
 import { useTailLocations } from './useTailLocations';
 import type { MapView } from '../utils/viewBounds';
@@ -63,6 +63,8 @@ interface ExperienceContextType {
 
   // Exploration mode (right panel open)
   isExploring: boolean;
+  /** The panel lists the region's works, and the map draws the places that show them. */
+  listsWorks: boolean;
 
   /**
    * What the map is showing, published on `moveend` (#553).
@@ -160,10 +162,19 @@ const ExperienceContext = createContext<ExperienceContextType | null>(null);
 interface ExperienceProviderProps {
   regionId: number | null;
   isExploring: boolean;
+  listsWorks?: boolean;
   children: ReactNode;
 }
 
-export function ExperienceProvider({ regionId, isExploring, children }: ExperienceProviderProps) {
+/**
+ * The kind goes with the traveller from the world to a region and on to the next, so it is read off the
+ * address and not held for a region. It is a choice among the places, and says nothing of the works.
+ */
+function kindToList(address: ReturnType<typeof useAppAddress>['address'], listsWorks: boolean): number | null {
+  return listsWorks ? null : address?.kindId ?? null;
+}
+
+export function ExperienceProvider({ regionId, isExploring, listsWorks = false, children }: ExperienceProviderProps) {
   const { address, go } = useAppAddress();
   // The open card is what the address names — and only while this provider is
   // on the region the address names. During a restore the region arrives after
@@ -178,11 +189,9 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   // Held for the region it was set in, as the narrowings under it are.
   const [filterFor, setFilterFor] = useState<{ regionId: number | null; filter: Omit<PlaceFilter, 'kindId'> } | null>(null);
   const leftOut = filterFor !== null && filterFor.regionId === regionId ? filterFor.filter : NOTHING_LEFT_OUT;
-  // The kind goes with the traveller from the world to a region and on to the next, so it is read
-  // off the address and not held for a region.
-  const kindId = address?.kindId ?? null;
+  const kindId = kindToList(address, listsWorks);
   const placeFilter = useMemo(() => ({ ...leftOut, kindId }), [leftOut, kindId]);
-  const { chosen: chosenNarrowings, narrowKind } = useKindNarrowings(regionId, kindId);
+  const { chosen: chosenNarrowings, narrowKind } = useKindNarrowings(regionId, address?.kindId ?? null);
   const setPlaceFilter = useCallback(({ kindId: kind, ...change }: Partial<PlaceFilter>) => {
     setFilterFor(prev => ({
       regionId, filter: { ...(prev !== null && prev.regionId === regionId ? prev.filter : NOTHING_LEFT_OUT), ...change },
@@ -249,7 +258,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   const typeIndex = useMemo(
     () => kindTypeIndex(experiences.filter(exp => !exp.is_rejected), chosenNarrowings), [experiences, chosenNarrowings],
   );
-  const kindNarrowings = useMemo(() => effectiveNarrowings(typeIndex), [typeIndex]);
+  const kindNarrowings = useMemo(() => (listsWorks ? NO_NARROWINGS : effectiveNarrowings(typeIndex)), [listsWorks, typeIndex]);
   const cardMissing = address !== null && onAddressedRegion && data !== undefined
     && selectedExperienceId !== null && !listHoldsSelected && sectionCard === undefined
     && tail.settled && tail.card === null && past.settled && past.card === null;
@@ -387,6 +396,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     regionId,
     isLeavingRegion,
     isExploring,
+    listsWorks,
     viewBounds,
     setViewBounds,
     viewToShow,
@@ -414,7 +424,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     tailGrounds,
     isCardSettled,
     portraits,
-  }), [data, isLoading, retryExperiences, experiences, noLonger, regionId, isLeavingRegion, isExploring, viewBounds, setViewBounds, viewToShow, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, flight, triggerFlyTo, clearFlyTo, getExperienceById, placeFilter, setPlaceFilter, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, isCardSettled, portraits, listCut, regionCut, allKindsCut]);
+  }), [data, isLoading, retryExperiences, experiences, noLonger, regionId, isLeavingRegion, isExploring, listsWorks, viewBounds, setViewBounds, viewToShow, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, flight, triggerFlyTo, clearFlyTo, getExperienceById, placeFilter, setPlaceFilter, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, isCardSettled, portraits, listCut, regionCut, allKindsCut]);
 
   return (
     <ExperienceContext.Provider value={value}>
