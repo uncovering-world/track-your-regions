@@ -19,6 +19,7 @@
     "moscow",
     "rome",
     "samarkand",
+    "seoul",
     "sydney"
   ],
   "causes": {
@@ -68,8 +69,8 @@
       }
     },
     "missing-art-museums": {
-      "facts": 141,
-      "subjects": 141,
+      "facts": 146,
+      "subjects": 146,
       "cities": {
         "addis-ababa": 2,
         "auckland": 4,
@@ -88,12 +89,13 @@
         "moscow": 10,
         "rome": 12,
         "samarkand": 1,
+        "seoul": 5,
         "sydney": 9
       }
     },
     "missing-places-of-worship": {
-      "facts": 81,
-      "subjects": 81,
+      "facts": 82,
+      "subjects": 82,
       "cities": {
         "addis-ababa": 7,
         "bali": 16,
@@ -109,7 +111,8 @@
         "mexico-city": 10,
         "moscow": 2,
         "rome": 1,
-        "samarkand": 8
+        "samarkand": 8,
+        "seoul": 1
       }
     },
     "missing-archaeology": {
@@ -131,8 +134,8 @@
       }
     },
     "missing-squares-and-streets": {
-      "facts": 66,
-      "subjects": 66,
+      "facts": 69,
+      "subjects": 69,
       "cities": {
         "addis-ababa": 3,
         "auckland": 3,
@@ -149,12 +152,13 @@
         "moscow": 3,
         "rome": 2,
         "samarkand": 1,
+        "seoul": 3,
         "sydney": 9
       }
     },
     "missing-monuments-and-public-art": {
-      "facts": 48,
-      "subjects": 48,
+      "facts": 51,
+      "subjects": 51,
       "cities": {
         "addis-ababa": 3,
         "auckland": 4,
@@ -170,6 +174,7 @@
         "mexico-city": 5,
         "moscow": 2,
         "rome": 5,
+        "seoul": 3,
         "sydney": 4
       }
     },
@@ -196,8 +201,8 @@
       }
     },
     "missing-kinds": {
-      "facts": 2959,
-      "subjects": 2959,
+      "facts": 3095,
+      "subjects": 3095,
       "cities": {
         "addis-ababa": 88,
         "auckland": 205,
@@ -217,6 +222,7 @@
         "moscow": 122,
         "rome": 158,
         "samarkand": 58,
+        "seoul": 136,
         "sydney": 435
       }
     },
@@ -239,8 +245,8 @@
       }
     },
     "name-is-the-wikidata-label": {
-      "facts": 161,
-      "subjects": 161,
+      "facts": 165,
+      "subjects": 165,
       "cities": {
         "addis-ababa": 2,
         "auckland": 4,
@@ -260,12 +266,13 @@
         "moscow": 8,
         "rome": 8,
         "samarkand": 3,
+        "seoul": 4,
         "sydney": 1
       }
     },
     "facts-only-the-article-states": {
-      "facts": 1690,
-      "subjects": 721,
+      "facts": 1724,
+      "subjects": 737,
       "cities": {
         "addis-ababa": 19,
         "auckland": 14,
@@ -285,12 +292,13 @@
         "moscow": 141,
         "rome": 237,
         "samarkand": 34,
+        "seoul": 34,
         "sydney": 33
       }
     },
     "ground-held-as-a-point": {
-      "facts": 972,
-      "subjects": 602,
+      "facts": 988,
+      "subjects": 613,
       "cities": {
         "addis-ababa": 7,
         "auckland": 2,
@@ -310,12 +318,13 @@
         "moscow": 40,
         "rome": 182,
         "samarkand": 10,
+        "seoul": 16,
         "sydney": 18
       }
     },
     "parts-not-tied-to-their-whole": {
-      "facts": 152,
-      "subjects": 152,
+      "facts": 155,
+      "subjects": 155,
       "cities": {
         "addis-ababa": 2,
         "bali": 1,
@@ -333,12 +342,13 @@
         "moscow": 12,
         "rome": 41,
         "samarkand": 3,
+        "seoul": 3,
         "sydney": 1
       }
     },
     "pin-in-the-wrong-spot": {
-      "facts": 14,
-      "subjects": 14,
+      "facts": 16,
+      "subjects": 16,
       "cities": {
         "bali": 1,
         "bangkok": 1,
@@ -347,12 +357,13 @@
         "cairo": 2,
         "cusco-region": 1,
         "delhi": 3,
-        "mexico-city": 1
+        "mexico-city": 1,
+        "seoul": 2
       }
     },
     "no-picture": {
-      "facts": 13,
-      "subjects": 13,
+      "facts": 14,
+      "subjects": 14,
       "cities": {
         "bali": 3,
         "beijing": 1,
@@ -361,12 +372,13 @@
         "delhi": 3,
         "mexico-city": 1,
         "moscow": 1,
-        "samarkand": 1
+        "samarkand": 1,
+        "seoul": 1
       }
     },
     "kinds-of-a-place": {
-      "facts": 100,
-      "subjects": 100,
+      "facts": 104,
+      "subjects": 104,
       "cities": {
         "addis-ababa": 1,
         "bali": 1,
@@ -384,12 +396,13 @@
         "moscow": 5,
         "rome": 19,
         "samarkand": 3,
+        "seoul": 4,
         "sydney": 4
       }
     },
     "type-within-the-kind": {
-      "facts": 50,
-      "subjects": 50,
+      "facts": 51,
+      "subjects": 51,
       "cities": {
         "addis-ababa": 2,
         "auckland": 1,
@@ -406,6 +419,7 @@
         "moscow": 6,
         "rome": 6,
         "samarkand": 1,
+        "seoul": 1,
         "sydney": 2
       }
     },
@@ -419,8 +433,8 @@
       }
     },
     "pin-of-a-ground": {
-      "facts": 185,
-      "subjects": 185,
+      "facts": 192,
+      "subjects": 192,
       "cities": {
         "addis-ababa": 1,
         "auckland": 2,
@@ -439,6 +453,7 @@
         "moscow": 6,
         "rome": 38,
         "samarkand": 6,
+        "seoul": 7,
         "sydney": 4
       }
     },
@@ -456,8 +471,8 @@
       }
     },
     "another-acceptable-value": {
-      "facts": 384,
-      "subjects": 320,
+      "facts": 399,
+      "subjects": 332,
       "cities": {
         "addis-ababa": 3,
         "bali": 8,
@@ -476,6 +491,7 @@
         "moscow": 24,
         "rome": 77,
         "samarkand": 7,
+        "seoul": 15,
         "sydney": 12
       }
     },
@@ -493,8 +509,8 @@
       }
     },
     "no-page-of-its-own": {
-      "facts": 114,
-      "subjects": 113,
+      "facts": 123,
+      "subjects": 122,
       "cities": {
         "addis-ababa": 1,
         "auckland": 1,
@@ -513,6 +529,7 @@
         "moscow": 5,
         "rome": 7,
         "samarkand": 5,
+        "seoul": 9,
         "sydney": 5
       }
     },
@@ -557,5 +574,5 @@
       }
     }
   },
-  "without_cause": 26
+  "without_cause": 27
 }
