@@ -136,12 +136,15 @@ export type FieldSignificance = 'major' | 'minor';
  * article (ADR-0295 decision 8): `first-commemorates`, a line where the place
  * shows none, and `commemorates-checked`, a line the check took a subject off,
  * unless a curator wrote or confirmed it; `subjectWrites.ts` decides both.
+ * The same makers with a mark that one is held by attribution, or without it
+ * again (`maker-attribution`, ADR-0320), replace no name a reader holds.
  * Every other rewrite is held as before (ADR-0099).
  */
 export const GATE_PASSES = [
   'qualifier', 'same-file-credit', 'remeasured', 'own-item', 'first-subtitle', 'type-outside-vocabulary',
   'type-within-vocabulary', 'unseen', 'typography', 'short-move', 'first-date', 'first-makers', 'named-object',
   'first-name', 'first-article', 'unstated-maker', 'first-commemorates', 'commemorates-checked',
+  'maker-attribution',
 ] as const;
 export type GatePass = (typeof GATE_PASSES)[number];
 
@@ -247,7 +250,16 @@ export interface FieldChange {
   passedTheGate?: GatePass;
   /** What the run read the proposed value from (`fieldEvidence.ts`), where it knows. */
   evidence?: FieldEvidence;
+  /**
+   * On a work's `artists` alone: the names of `old` and of `new` held by
+   * attribution (ADR-0320). Beside the names rather than among them, so that
+   * `new` stays the list an answer is matched by. Absent, nobody is in doubt.
+   */
+  attributed?: AttributedNames;
 }
+
+/** Which of a change's makers are held by attribution, of the list stored and of the one read. */
+export interface AttributedNames { old: string[]; new: string[] }
 
 export interface ChangeSetResult {
   changeType: 'created' | 'updated' | 'unchanged';

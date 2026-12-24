@@ -78,6 +78,12 @@ CREATE TABLE IF NOT EXISTS treasures (
     CONSTRAINT treasures_metadata_is_credit CHECK (
         metadata IS NULL OR (jsonb_typeof(metadata) = 'object' AND metadata - 'imageCredit' = '{}'::jsonb))
 );
+-- The names of artists held by attribution alone (ADR-0320): Francisco Goya for the Prado's Colossus,
+-- one of the two van Eycks for the Ghent Altarpiece. A curator's claim on artists covers them too.
+-- Added here so a database that already holds the table gains it when the file is re-applied.
+ALTER TABLE treasures ADD COLUMN IF NOT EXISTS attributed_artists varchar(500)[] NOT NULL DEFAULT '{}';
+ALTER TABLE treasures DROP CONSTRAINT IF EXISTS treasures_attributed_artists_named;
+ALTER TABLE treasures ADD CONSTRAINT treasures_attributed_artists_named CHECK (attributed_artists <@ artists);
 CREATE INDEX IF NOT EXISTS idx_treasures_type ON treasures (treasure_type);
 CREATE INDEX IF NOT EXISTS idx_treasures_sitelinks ON treasures (sitelinks_count DESC);
 CREATE INDEX IF NOT EXISTS idx_treasures_iconic ON treasures (is_iconic) WHERE is_iconic;

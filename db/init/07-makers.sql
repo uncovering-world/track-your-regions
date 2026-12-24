@@ -42,13 +42,18 @@ ALTER TABLE experience_makers ADD CONSTRAINT experience_makers_maker_article_url
 ALTER TABLE experience_makers DROP CONSTRAINT IF EXISTS experience_makers_article_has_item;
 ALTER TABLE experience_makers ADD CONSTRAINT experience_makers_article_has_item
     CHECK (maker_article_url IS NULL OR maker_item IS NOT NULL);
+-- The maker is named by attribution alone (ADR-0320): Sōami and Kobori Enshū at Shōren-in, whose
+-- statements say "allegedly". The card says so beside the name. Read by the run with the list, set by
+-- a curator with it.
+ALTER TABLE experience_makers ADD COLUMN IF NOT EXISTS attributed boolean NOT NULL DEFAULT false;
 
 -- A maker holds a role once on a place: the Statue of Liberty names Bartholdi as its maker once.
 CREATE UNIQUE INDEX IF NOT EXISTS experience_makers_once
     ON experience_makers (experience_id, maker_item, role) WHERE maker_item IS NOT NULL;
 
 -- A source's view of the place's makers, as its run last read them: a list of {item, label,
--- role, article}, the article where the item has an English one, written whole by the run's
+-- role, article, attributed}, the article where the item has an English one and attributed: true
+-- where the maker is held by attribution alone, written whole by the run's
 -- upsert (services/sync/experienceUpsert.ts) every pass and compared as a set with another
 -- source's view (services/sync/makerWrites.ts), never filtered in SQL. Where two standing
 -- sources' views differ, the place keeps the list it holds (#1246). NULL: the source reads no
