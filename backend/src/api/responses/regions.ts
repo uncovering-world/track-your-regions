@@ -55,6 +55,19 @@ export type Region = z.infer<typeof Region>;
 export const Regions = z.array(Region).describe('Regions, by name; or a region\'s ancestors, from the root to the region itself.');
 export type Regions = z.infer<typeof Regions>;
 
+export const Subregions = z.array(Region.extend({
+  nameSpot: z.strictObject({
+    point: AnchorPoint,
+    size: z.number().int().describe('The size of the letters, spread as they are and inside the land, in Web Mercator metres.'),
+    spacing: z.number().describe('How far apart the letters stand, beside their size.'),
+    rows: z.array(z.strictObject({
+      text: z.string(),
+      line: z.array(AnchorPoint).describe('What the row runs along, from its first letter to its last: a parallel, or an arc where the land is long and slants or bends.'),
+    })).describe('The name in the rows it is set in, one to three, the uppermost first.'),
+  }).nullable().describe('Where the region\'s name is written on a map: inside its largest land, as an atlas sets it. Null while it has no outline, or where the land is too narrow to write on.'),
+}).describe('A region, with where its name goes on a map.')).describe('The regions directly under one, by name.');
+export type Subregions = z.infer<typeof Subregions>;
+
 export const RegionSearchResult = z.strictObject({
   id: z.number().int(),
   name: z.string(),

@@ -4,7 +4,7 @@
 
 import type { z } from 'zod/v4';
 import { NO_CONTENT } from '../../api/route.js';
-import type { Region, Regions, RegionSearchResults } from '../../api/responses/regions.js';
+import type { Region, Regions, RegionSearchResults, Subregions } from '../../api/responses/regions.js';
 import { pool } from '../../db/index.js';
 import type { RegionsRow } from '../../db/schema.generated.js';
 import { notFound } from '../../middleware/errorHandler.js';
@@ -13,6 +13,7 @@ import {
   lockRegion, lockSubtree, moveChildRegions, retireRegions, setRegionPeriod, type RegionTx,
   updateRegionFields,
 } from '../../db/regionWriter.js';
+import { nameSpots } from '../../services/regions/nameSpot.js';
 import { moveMembersToRegion } from './helpers.js';
 import { REGION_SELECT_SQL, regionOf, regionSearchResultOf, type RegionRow, type RegionSearchRow } from './regionAnswerRows.js';
 import { runRegionSearch } from './regionSearchSql.js';
@@ -62,16 +63,25 @@ export async function getRootRegions({ params: { worldViewId } }: { params: Worl
 }
 
 /**
- * Get subregions of a region
+ * Get subregions of a region, each with where its name goes on a map (`nameSpots`): inside its
+ * largest land, read from the coarse outline, which a small region lacks. The anchor would not do
+ * for a place, being the middle of the frame: Croatia's stands in Bosnia.
  */
-export async function getSubregions({ params: { regionId } }: { params: RegionParams }): Promise<Regions> {
-  const result = await pool.query<RegionRow>(`
-    ${REGION_SELECT_SQL}
-    WHERE cg.parent_region_id = $1
-    ORDER BY cg.name
+export async function getSubregions({ params: { regionId } }: { params: RegionParams }): Promise<Subregions> {
+  const { rows } = await pool.query<RegionRow & { land: string | null }>(`
+    SELECT s.*, land.outline AS land
+      FROM (${REGION_SELECT_SQL} WHERE cg.parent_region_id = $1) s
+      JOIN regions r ON r.id = s.id
+      LEFT JOIN LATERAL (
+        SELECT ST_AsGeoJSON(part.geom, 0) AS outline
+          FROM ST_Dump(COALESCE(r.geom_simplified_coarse, r.geom_simplified_low)) part
+         ORDER BY ST_Area(part.geom) DESC
+         LIMIT 1) land ON true
+     ORDER BY s.name
   `, [regionId]);
 
-  return result.rows.map(regionOf);
+  const spots = await nameSpots(rows);
+  return rows.map((row, i) => ({ ...regionOf(row), nameSpot: spots[i] }));
 }
 
 /**
