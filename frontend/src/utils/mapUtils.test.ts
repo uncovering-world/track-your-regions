@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { focusFromGeoJson, frameFocus, frameGeoJson, smartFitBounds } from './mapUtils';
+import { focusFromGeoJson, frameFocus, frameGeoJson, onAGlobe, smartFitBounds } from './mapUtils';
 import type { MapLike } from './mapUtils';
 
 /**
@@ -299,6 +299,48 @@ describe('smartFitBounds', () => {
     const flown = calls.flyTo as { center: [number, number] }[];
     expect(flown[0].center).toEqual([179.34, -16.75]);
     expect(flown[1].center[0]).not.toBeCloseTo(179.34, 1);
+  });
+
+  it("leaves a continent's Arctic islands above the frame where asked, and keeps a northern land whole", () => {
+    // Europe's and Greenland's stored boxes.
+    const europe: [number, number, number, number] = [-31.27, 32.4, 69.07, 82.54];
+    const greenland: [number, number, number, number] = [-73.04, 59.78, -11.31, 83.63];
+    const { map, calls } = mockMap();
+    smartFitBounds(map, europe, { onAGlobe: true });
+    smartFitBounds(map, greenland, { onAGlobe: true });
+    smartFitBounds(map, europe);
+    const asked = calls.cameraForBounds as { bounds: [[number, number], [number, number]] }[];
+    expect(asked.map(({ bounds }) => bounds[1][1])).toEqual([72, 83.63, 82.54]);
+  });
+
+  it("narrows a northern continent's box, whose southern corners stand far out at sea on a globe", () => {
+    const [west, south, east, north] = onAGlobe([-31.27, 32.4, 69.07, 82.54]);
+    expect([south, north]).toEqual([32.4, 72]);
+    expect(east - west).toBeGreaterThan(70);
+    expect(east - west).toBeLessThan(85);
+    expect((west + east) / 2).toBeCloseTo(18.9, 6);
+  });
+
+  it('keeps the box of a continent widest at the equator, and of a country', () => {
+    expect(onAGlobe([-18, -34.8, 51, 37.6])).toEqual([-18, -34.8, 51, 37.6]);
+    const italy: [number, number, number, number] = [6.63, 35.49, 18.52, 47.09];
+    expect(onAGlobe(italy)).toEqual(italy);
+  });
+
+  it('narrows a box over the dateline about its own middle', () => {
+    const [west, , east] = onAGlobe([140, 20, -140, 65]);
+    expect(west).toBeGreaterThan(140);
+    expect(east).toBeLessThan(-140);
+    expect(west - 180).toBeCloseTo(-180 - east, 6);
+  });
+
+  it('points the camera at the middle of what is left of a crossing continent', () => {
+    const { map, calls } = mockMap();
+    smartFitBounds(map, [25.96, -12.2, -166.04, 81.28], { anchorPoint: [109.96, 34.53], onAGlobe: true });
+    const [{ center: [longitude, latitude] }] = calls.flyTo as { center: [number, number] }[];
+    expect(longitude).toBeCloseTo(109.96, 6);
+    // Halfway on the map, north of halfway in degrees.
+    expect(latitude).toBeCloseTo(42.3, 0);
   });
 });
 

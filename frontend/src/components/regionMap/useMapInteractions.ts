@@ -8,7 +8,7 @@ import type { MapRef, MapLayerMouseEvent } from 'react-map-gl/maplibre';
 import { useNavigation } from '../../hooks/useNavigation';
 import { useRegionHoverActions } from '../../hooks/useRegionHover';
 import { fetchDivision } from '../../api';
-import { boxToFrame, NORTH_UP, settleFrame, smartFitBounds } from '../../utils/mapUtils';
+import { boxToFrame, NORTH_UP, onAGlobe, settleFrame, smartFitBounds } from '../../utils/mapUtils';
 import { groundsUnderPointer } from '../experienceMarkers/groundPointer';
 import { markerUnderPointer } from '../experienceMarkers/markerUnderPointer';
 import { WORLD_MARKER_LAYERS } from '../experienceMarkers/worldPointLayers';
@@ -75,7 +75,7 @@ export function selectionDuration(map: Pick<MapRef, 'getZoom' | 'getContainer' |
 export function openingView(area: HTMLElement | null, box: FocusBbox | null | undefined, covered = 0, closest?: number) {
   const padding = { top: 0, right: 0, left: 0, bottom: covered };
   if (!area || !box) return { ...WORLD_MIDDLE, zoom: area ? wholeWorldZoom(area, covered) : WORLD_ZOOM, padding };
-  const { bounds, maxZoom } = boxToFrame(box);
+  const { bounds, maxZoom } = boxToFrame(onAGlobe(box));
   const room = framePadding({ getContainer: () => area }, 60);
   const high = room + covered / 2;
   return { bounds, fitBoundsOptions: { padding: { top: high, bottom: high, left: room, right: room }, maxZoom: closest ?? maxZoom }, padding };
@@ -96,7 +96,7 @@ export const RECKONED = { isReckoned: true } as const;
 export function regionView(map: maplibregl.Map, box: FocusBbox | null | undefined) {
   const world = { center: new maplibregl.LngLat(WORLD_MIDDLE.longitude, WORLD_MIDDLE.latitude), zoom: wholeWorldZoom(map.getContainer(), map.getPadding().bottom) };
   if (!box) return world;
-  const { bounds, maxZoom } = boxToFrame(box);
+  const { bounds, maxZoom } = boxToFrame(onAGlobe(box));
   const here = { center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() };
   let from: { center: maplibregl.LngLat; zoom: number } = world;
   for (let fits = 0; fits < 2; fits++) {
@@ -148,6 +148,7 @@ function flyToClickedFeature(
     padding: framePadding(map, 60),
     duration: 400,
     anchorPoint: meta.anchorPoint,
+    onAGlobe: true,
   });
 }
 
@@ -294,13 +295,14 @@ export function useMapInteractions({
     if (openingRef.current && isBuiltOnPlace && !selectedRegion.focusBbox) {
       mapRef.current.flyTo(wholeWorldView(mapRef.current));
     } else if (selectedRegion.focusBbox && openingRef.current) {
-      settleFrame(mapRef.current, selectedRegion.focusBbox, framePadding(mapRef.current, 60));
+      settleFrame(mapRef.current, onAGlobe(selectedRegion.focusBbox), framePadding(mapRef.current, 60));
     } else if (selectedRegion.focusBbox) {
       console.log('[RegionMapVT] Flying to region using pre-computed focusBbox:', selectedRegion.name);
       smartFitBounds(mapRef.current, selectedRegion.focusBbox, {
         padding: framePadding(mapRef.current, 60),
         duration: selectionDuration(mapRef.current, 400),
         anchorPoint: selectedRegion.anchorPoint,
+        onAGlobe: true,
       });
     }
 
@@ -334,7 +336,9 @@ export function useMapInteractions({
     const map = mapRef.current;
     const fly = (bbox: FocusBbox, anchor: AnchorPoint | null | undefined) => {
       console.log('[RegionMapVT] Flying to division from list selection:', id, name);
-      smartFitBounds(map, bbox, { padding: framePadding(map, 100), duration: selectionDuration(map, 500), anchorPoint: anchor });
+      smartFitBounds(map, bbox, {
+        padding: framePadding(map, 100), duration: selectionDuration(map, 500), anchorPoint: anchor, onAGlobe: true,
+      });
     };
     if (focusBbox) {
       fly(focusBbox, anchorPoint);

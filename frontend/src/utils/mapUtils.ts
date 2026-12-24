@@ -105,6 +105,62 @@ export interface FrameOptions {
    * show.
    */
   minZoom?: number;
+  /**
+   * Frames a wide box as a globe shows it (`onAGlobe`): on the traveller's map, where the
+   * question is what there is to visit. An editor frames all the land it edits, on a flat map.
+   */
+  onAGlobe?: boolean;
+}
+
+/** The latitude halfway between two on the map, which stretches the north: 42 for Asia, not 30. */
+function middleOnTheMap(south: number, north: number): number {
+  const heightOf = (latitude: number) => Math.asinh(Math.tan((latitude * Math.PI) / 180));
+  return (Math.atan(Math.sinh((heightOf(south) + heightOf(north)) / 2)) * 180) / Math.PI;
+}
+
+/** Next to no place of the catalogue stands north of this: a church on Svalbard, a camp on Beechey Island. */
+const ARCTIC = 72;
+
+type Box = [west: number, south: number, east: number, north: number];
+
+/**
+ * A continent's box without the islands north of the 72nd parallel. The projection stretches them
+ * past the size of the rest: Franz Josef Land takes as much of a frame of Europe as the land from
+ * Denmark to Crete. A land of the north alone, Svalbard or Greenland, keeps its box.
+ */
+function belowTheArctic([west, south, east, north]: Box): Box {
+  return north > ARCTIC && north - south > 40 ? [west, south, east, ARCTIC] : [west, south, east, north];
+}
+
+/** A box narrower than this is all but flat on a globe. */
+const WIDE = 30;
+/** How far from its middle towards a corner a continent's land is taken to reach: its box's corners are mostly sea. */
+const TO_THE_CORNER = 0.8;
+
+/**
+ * A box to frame on a globe, without a continent's Arctic islands and without its empty corners.
+ *
+ * MapLibre fits a box by its corners. On a globe the corner nearest the equator stands furthest out:
+ * Europe's lies in the ocean off Morocco, and fitting it left Europe half the map. So a wide box is
+ * narrowed until its corner stands where the land may still reach, which is the further of the middle
+ * of its side and a point most of the way to the corner. Africa, widest at the equator, keeps its box.
+ */
+export function onAGlobe(box: Box): Box {
+  const [west, south, east, north] = belowTheArctic(box);
+  const width = (west > east ? east + 360 : east) - west;
+  if (width <= WIDE || width >= 180) return [west, south, east, north];
+  const cos = (degrees: number) => Math.cos((degrees * Math.PI) / 180);
+  const sin = (degrees: number) => Math.sin((degrees * Math.PI) / 180);
+  const middle = (south + north) / 2;
+  const lowest = Math.max(south, Math.min(north, 0));
+  const reach = Math.max(
+    cos(middle) * sin(width / 2),
+    cos(middle + TO_THE_CORNER * (lowest - middle)) * sin((TO_THE_CORNER * width) / 2),
+  );
+  const half = (Math.asin(Math.min(1, reach / cos(lowest))) * 180) / Math.PI;
+  if (half > 0.98 * (width / 2)) return [west, south, east, north];
+  const wrapped = (longitude: number) => (longitude > 180 ? longitude - 360 : longitude);
+  return [wrapped(west + width / 2 - half), south, wrapped(west + width / 2 + half), north];
 }
 
 /**
@@ -145,9 +201,10 @@ export function smartFitBounds(
   options: FrameOptions & { anchorPoint?: [number, number] | null } = {}
 ) {
   const { padding = 50, duration = 500, anchorPoint, minZoom = 1 } = options;
-  const [west, south, east, north] = bbox;
-  const crossesAntimeridian = west > east;
-  const { bounds: shiftedBounds, maxZoom: sizeMaxZoom } = boxToFrame(bbox);
+  const shown = options.onAGlobe ? onAGlobe(bbox) : bbox;
+  const [west, south, east, north] = shown;
+  const crossesAntimeridian = bbox[0] > bbox[2];
+  const { bounds: shiftedBounds, maxZoom: sizeMaxZoom } = boxToFrame(shown);
   const effectiveMaxZoom = options.maxZoom ?? sizeMaxZoom;
 
   const map = 'getMap' in mapLike ? mapLike.getMap() : mapLike;
@@ -158,7 +215,9 @@ export function smartFitBounds(
     // cameraForBounds on a shifted bbox in [0, 360] space.
     const cam = map.cameraForBounds(shiftedBounds, { padding, maxZoom: effectiveMaxZoom });
     const zoom = Math.max(minZoom, cam?.zoom ?? 2);
-    map.flyTo({ ...NORTH_UP, center: anchorPoint as [number, number], zoom, duration });
+    // The anchor is the middle of the whole box: a frame cut in the north has a middle of its own.
+    const latitude = north === bbox[3] ? anchorPoint[1] : middleOnTheMap(south, north);
+    map.flyTo({ ...NORTH_UP, center: [anchorPoint[0], latitude], zoom, duration });
   } else {
     // Normal region: cameraForBounds works correctly
     const cam = map.cameraForBounds(

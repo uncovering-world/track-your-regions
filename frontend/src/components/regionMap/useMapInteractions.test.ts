@@ -22,7 +22,7 @@ vi.mock('../../utils/mapUtils', async (importOriginal) => ({
 }));
 
 import { MARKER_LAYERS } from '../experienceMarkers/scene';
-import { smartFitBounds } from '../../utils/mapUtils';
+import { onAGlobe, smartFitBounds } from '../../utils/mapUtils';
 
 const mockedFit = smartFitBounds as unknown as ReturnType<typeof vi.fn>;
 
@@ -134,6 +134,12 @@ describe('the region a page is opened on', () => {
     }));
     expect(map.fitBounds).toHaveBeenCalledExactlyOnceWith([[177, -21], [182, -12]], expect.objectContaining({ duration: 0 }));
     expect(mockedFit).not.toHaveBeenCalled();
+  });
+
+  it('frames a continent as a globe shows it, as the framing at the load does', () => {
+    const [west, south, east, north] = onAGlobe([-25, 34, 69, 82]);
+    expect(openingView(area, [-25, 34, 69, 82])).toMatchObject({ bounds: [[west, south], [east, north]] });
+    expect([north, east - west < 94]).toEqual([72, true]);
   });
 
   it('leaves the whole world where the address names no region, or its box is not known', () => {
