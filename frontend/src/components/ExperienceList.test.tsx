@@ -42,7 +42,7 @@ const VIENNA = [
 ];
 
 const reader = vi.hoisted(() => ({
-  noLonger: null as object | null, signedIn: true, curates: false, ticked: new Set<number>(), opensOn: null as number | null, seen: [] as number[], retry: null as (() => void) | null, mark: vi.fn(), open: vi.fn(), pins: {} as Record<number, unknown[]>, tickPin: vi.fn(), openPoint: vi.fn(), showView: vi.fn(),
+  noLonger: null as object | null, signedIn: true, curates: false, ticked: new Set<number>(), opensOn: null as number | null, seen: [] as number[], retry: null as (() => void) | null, mark: vi.fn(), open: vi.fn(), pins: {} as Record<number, unknown[]>, tickPin: vi.fn(), openPoint: vi.fn(), flyTo: vi.fn(), showView: vi.fn(),
   close: (() => {}) as () => void, moveMap: (() => {}) as (view: MapView) => void,
 }));
 let context: Record<string, unknown> = {};
@@ -92,7 +92,7 @@ beforeEach(() => {
 const nothing = () => {};
 const STILL = {
   experiences: VIENNA, experiencesLoading: false, curatesRegion: true, regionId: REGION,
-  noLonger: { rows: [], open: new Set(), toggle: nothing }, triggerFlyTo: nothing, tailPoints: {}, tailGrounds: {},
+  noLonger: { rows: [], open: new Set(), toggle: nothing }, triggerFlyTo: reader.flyTo, tailPoints: {}, tailGrounds: {},
   tail: { counts: [], open: new Set(), places: new Map(), failed: new Set(), toggle: nothing },
   portraits: {
     Q7312: {
@@ -220,6 +220,7 @@ describe('a place made of parts (#3268)', () => {
     expect(reader.tickPin).toHaveBeenCalledWith(32);
     fireEvent.click(screen.getByRole('button', { name: 'Hilton' }));
     expect(reader.openPoint).toHaveBeenCalledWith(20, 32, 'Hilton');
+    expect(reader.flyTo).toHaveBeenLastCalledWith(20, 32);
     fireEvent.click(screen.getByRole('button', { name: 'Kotelnicheskaya' }));
     expect(reader.open).toHaveBeenCalledWith(21);
   });

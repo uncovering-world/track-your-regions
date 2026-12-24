@@ -49,6 +49,8 @@ vi.mock('../hooks/useExperienceContext', async (importOriginal) => ({
     toggleSelectedExperience: () => {},
     setSelectedExperienceId: () => {},
     flyToExperienceId: null,
+    flyToPointId: null,
+    selectedPointId: null,
     clearFlyTo: () => {},
     getExperienceById: (id: number) => [MEIDAN_EMAM, SHAH_MOSQUE].find(place => place.id === id),
     placeFilter: { kindId: null, notSeen: false, onlyNew: false, name: '' },

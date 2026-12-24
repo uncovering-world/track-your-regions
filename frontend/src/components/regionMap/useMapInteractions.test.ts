@@ -39,13 +39,14 @@ function mapAt(zoom: number, height = 800): MapRef {
 }
 
 /** Open the map on Testland, as a page opened on its address does. */
-function openOnRegion(map: MapRef, mapLoaded = true) {
+function openOnRegion(map: MapRef, mapLoaded = true, isOnPlace = false) {
   mockNavigation.selectedRegion = {
     id: 9001, name: 'Testland', focusBbox: [10, 40, 20, 50], anchorPoint: [15, 45],
   };
-  return renderHook(({ loaded }) => useMapInteractions({
-    mapRef: { current: map }, mapLoaded: loaded, metadataById: {}, viewingRegionId: 9001, contextLayerCount: 0,
-  }), { initialProps: { loaded: mapLoaded } });
+  const mapRef = { current: map };
+  return renderHook(({ loaded, onPlace = isOnPlace }: { loaded: boolean; onPlace?: boolean }) => useMapInteractions({
+    mapRef, mapLoaded: loaded, metadataById: {}, viewingRegionId: 9001, contextLayerCount: 0, isOnPlace: onPlace, isBuiltOnPlace: isOnPlace,
+  }), { initialProps: { loaded: mapLoaded } as { loaded: boolean; onPlace?: boolean } });
 }
 
 beforeEach(() => {
@@ -93,7 +94,7 @@ describe('the flight to a selection (#1842)', () => {
       mockedFit.mockReset();
       mockNavigation.selectedRegion = null;
       const { rerender } = renderHook(() => useMapInteractions({
-        mapRef: { current: mapAt(zoom) }, mapLoaded: true, metadataById: {}, viewingRegionId: 9001, contextLayerCount: 0,
+        mapRef: { current: mapAt(zoom) }, mapLoaded: true, metadataById: {}, viewingRegionId: 9001, contextLayerCount: 0, isOnPlace: false, isBuiltOnPlace: false,
       }));
       mockNavigation.selectedRegion = { id: 9001, name: 'Testland', focusBbox: [10, 40, 20, 50], anchorPoint: [15, 45] };
       rerender();
@@ -128,7 +129,7 @@ describe('the region a page is opened on', () => {
     const map = mapAt(7);
     mockNavigation.selectedRegion = { id: 3505, name: 'Fiji', focusBbox: [177, -21, -178, -12], anchorPoint: [179.5, -16.5] };
     renderHook(() => useMapInteractions({
-      mapRef: { current: map }, mapLoaded: true, metadataById: {}, viewingRegionId: 3505, contextLayerCount: 0,
+      mapRef: { current: map }, mapLoaded: true, metadataById: {}, viewingRegionId: 3505, contextLayerCount: 0, isOnPlace: false, isBuiltOnPlace: false,
     }));
     expect(map.fitBounds).toHaveBeenCalledExactlyOnceWith([[177, -21], [182, -12]], expect.objectContaining({ duration: 0 }));
     expect(mockedFit).not.toHaveBeenCalled();
@@ -137,6 +138,48 @@ describe('the region a page is opened on', () => {
   it('leaves the whole world where the address names no region, or its box is not known', () => {
     expect(openingView(area, null)).toMatchObject({ ...WORLD_MIDDLE, zoom: wholeWorldZoom(area) });
     expect(openingView(null, [10, 40, 20, 50])).toMatchObject({ ...WORLD_MIDDLE, zoom: WORLD_ZOOM });
+  });
+
+  it('is not framed on a map built on a place of it, and the next region is flown to', () => {
+    expect(openingView(area, [-3.69, 40.41, -3.69, 40.41], 0, 14)).toMatchObject({ fitBoundsOptions: { maxZoom: 14 } });
+    const map = mapAt(14);
+    const { rerender } = openOnRegion(map, false, true);
+    rerender({ loaded: true });
+    expect(map.fitBounds).not.toHaveBeenCalled();
+    expect(mockedFit).not.toHaveBeenCalled();
+    mockNavigation.selectedRegion = { id: 9002, name: 'Otherland', focusBbox: [30, 40, 40, 50], anchorPoint: [35, 45] };
+    rerender({ loaded: true });
+    expect(mockedFit).toHaveBeenCalledOnce();
+  });
+
+  it('is framed at the load where its place was closed before it, and not once more where it is closed after', () => {
+    const early = mapAt(14);
+    openOnRegion(early, false, true).rerender({ loaded: true, onPlace: false });
+    expect(early.fitBounds).toHaveBeenCalledOnce();
+    const late = mapAt(14);
+    const { rerender } = openOnRegion(late, false, true);
+    rerender({ loaded: true, onPlace: true });
+    rerender({ loaded: true, onPlace: false });
+    expect(late.fitBounds).not.toHaveBeenCalled();
+    expect(mockedFit).not.toHaveBeenCalled();
+  });
+
+  it('gives way to the world at the load where the reader had left for it from a place the map was built on', () => {
+    for (const onPlace of [true, false]) {
+      const map = mapAt(14);
+      const { rerender } = openOnRegion(map, false, onPlace);
+      mockNavigation.selectedRegion = null;
+      rerender({ loaded: true, onPlace: false });
+      expect(map.flyTo).toHaveBeenCalledTimes(onPlace ? 1 : 0);
+    }
+  });
+
+  it('gives way to the world at the load where it has no box and its place was closed before it', () => {
+    const map = mapAt(14);
+    const { rerender } = openOnRegion(map, false, true);
+    mockNavigation.selectedRegion = { id: 9001, name: 'Testland', focusBbox: null, anchorPoint: null };
+    rerender({ loaded: true, onPlace: false });
+    expect(map.flyTo).toHaveBeenCalledOnce();
   });
 
   it('is settled at the load without a flight, and the next region is flown to', () => {

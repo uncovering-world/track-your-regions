@@ -12,7 +12,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import React from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { MemoryRouter, useLocation, useNavigationType } from 'react-router';
+import { MemoryRouter, useLocation, useNavigate, useNavigationType } from 'react-router';
 import type { Experience } from '../api/experiences';
 import { ApiError } from '../api/fetchUtils';
 
@@ -45,7 +45,8 @@ function wrapperAt(entry: string, regionId: number | null = 6737) {
 function useUnderTest() {
   const ctx = useExperienceContext();
   const location = useLocation();
-  return { ctx, at: `${location.pathname}${location.search}`, type: useNavigationType() };
+  const navigate = useNavigate();
+  return { ctx, back: () => { void navigate(-1); }, at: `${location.pathname}${location.search}`, type: useNavigationType() };
 }
 
 describe('the open card is in the address', () => {
@@ -70,6 +71,54 @@ describe('the open card is in the address', () => {
     await waitFor(() => expect(result.current.at).toBe('/wv/5/r/6737-europe/e/1234-stonehenge'));
     expect(result.current.type).toBe('PUSH');
     expect(result.current.ctx.selectedExperienceId).toBe(1234);
+  });
+
+  it('takes the map to a place the address opened, and not to one the reader opened on it', async () => {
+    const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/6737-europe/e/1234') });
+    await waitFor(() => expect(result.current.ctx.flyToExperienceId).toBe(1234));
+    expect(result.current.ctx.fliesOnArrival).toBe(true);
+    act(() => { result.current.ctx.clearFlyTo(); });
+
+    act(() => { result.current.ctx.toggleSelectedExperience(1234); });
+    await waitFor(() => expect(result.current.ctx.selectedExperienceId).toBeNull());
+    act(() => { result.current.ctx.toggleSelectedExperience(1234); });
+    await waitFor(() => expect(result.current.ctx.selectedExperienceId).toBe(1234));
+    expect(result.current.ctx.flyToExperienceId).toBeNull();
+  });
+
+  it('takes it to the one part a link names', async () => {
+    const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/6737-europe/e/1234/p/77') });
+    await waitFor(() => expect(result.current.ctx.flyToExperienceId).toBe(1234));
+    expect(result.current.ctx.flyToPointId).toBe(77);
+    // Closed before the map got there: its place is still open.
+    act(() => { result.current.ctx.closePoint(); });
+    await waitFor(() => expect(result.current.ctx.selectedPointId).toBeNull());
+    expect(result.current.ctx.flyToPointId).toBeNull();
+    expect(result.current.ctx.flyToExperienceId).toBe(1234);
+  });
+
+  it('takes it to a part Back opens again, and nowhere for one the reader opens', async () => {
+    const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/6737-europe/e/1234/p/77') });
+    await waitFor(() => expect(result.current.ctx.flyToPointId).toBe(77));
+    act(() => { result.current.ctx.clearFlyTo(); });
+    act(() => { result.current.ctx.closePoint(); });
+    await waitFor(() => expect(result.current.ctx.selectedPointId).toBeNull());
+    expect(result.current.ctx.flyToExperienceId).toBeNull();
+    act(() => { result.current.ctx.openPoint(1234, 78, 'Avebury'); });
+    await waitFor(() => expect(result.current.ctx.selectedPointId).toBe(78));
+    expect(result.current.ctx.flyToExperienceId).toBeNull();
+    act(() => { result.current.back(); });
+    await waitFor(() => expect(result.current.ctx.selectedPointId).toBeNull());
+    act(() => { result.current.back(); });
+    await waitFor(() => expect(result.current.ctx.flyToPointId).toBe(77));
+  });
+
+  it('takes the map nowhere once the place it was to go to is closed', async () => {
+    const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/6737-europe/e/1234') });
+    await waitFor(() => expect(result.current.ctx.flyToExperienceId).toBe(1234));
+    act(() => { result.current.ctx.toggleSelectedExperience(1234); });
+    await waitFor(() => expect(result.current.ctx.selectedExperienceId).toBeNull());
+    expect(result.current.ctx.flyToExperienceId).toBeNull();
   });
 
   it('closes a card by taking it out of the address, pushed', async () => {

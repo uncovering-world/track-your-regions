@@ -44,6 +44,8 @@ vi.mock('../hooks/useExperienceContext', async (importOriginal) => ({
     selectedExperienceId: null,
     toggleSelectedExperience: () => {},
     flyToExperienceId: null,
+    flyToPointId: null,
+    selectedPointId: null,
     clearFlyTo: () => {},
     getExperienceById: () => undefined,
     placeFilter: { kindId: null, notSeen: false, onlyNew: false, name: '' },

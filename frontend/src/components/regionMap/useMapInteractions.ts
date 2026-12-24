@@ -3,6 +3,7 @@
  */
 
 import { useRef, useEffect, useCallback, useMemo } from 'react';
+import * as maplibregl from 'maplibre-gl';
 import type { MapRef, MapLayerMouseEvent } from 'react-map-gl/maplibre';
 import { useNavigation } from '../../hooks/useNavigation';
 import { useRegionHoverActions } from '../../hooks/useRegionHover';
@@ -31,6 +32,11 @@ export function wholeWorldZoom({ clientWidth, clientHeight }: Pick<HTMLElement, 
 /** That zoom for a map on the screen, whose own padding is the strip the sheet covers. */
 const globeZoomIn = (map: Pick<MapRef, 'getContainer' | 'getPadding'>) => wholeWorldZoom(map.getContainer(), map.getPadding().bottom);
 
+/** The flight out to the whole world. */
+const wholeWorldView = (map: Pick<MapRef, 'getContainer' | 'getPadding'>) => ({
+  center: [WORLD_MIDDLE.longitude, WORLD_MIDDLE.latitude] as [number, number], zoom: globeZoomIn(map), duration: 500,
+});
+
 /** The room left round a framed selection: the usual 60 or 100 px, and less on a phone's low map, where it would take most of it. */
 export function framePadding(map: Pick<MapRef, 'getContainer'>, room: number): number {
   const { clientWidth, clientHeight } = map.getContainer();
@@ -53,8 +59,8 @@ export function selectionDuration(map: Pick<MapRef, 'getZoom' | 'getContainer' |
 }
 
 /**
- * The view the map is built with: the addressed region's own frame where its box
- * is known, the whole world otherwise.
+ * The view the map is built with: the addressed place's own frame (`useOpeningPlace`, which says how
+ * close in as `closest`) or the addressed region's where its box is known, the whole world otherwise.
  *
  * It is given to the map's constructor because the basemap asks for its tiles as
  * soon as the style is read. A region framed at `load` was framed after the whole
@@ -64,13 +70,25 @@ export function selectionDuration(map: Pick<MapRef, 'getZoom' | 'getContainer' |
  * its own padding after the box is fitted, which moves the centre up by half of it,
  * so the fit leaves that half at the top and at the foot.
  */
-export function openingView(area: HTMLElement | null, box: FocusBbox | null | undefined, covered = 0) {
+export function openingView(area: HTMLElement | null, box: FocusBbox | null | undefined, covered = 0, closest?: number) {
   const padding = { top: 0, right: 0, left: 0, bottom: covered };
   if (!area || !box) return { ...WORLD_MIDDLE, zoom: area ? wholeWorldZoom(area, covered) : WORLD_ZOOM, padding };
   const { bounds, maxZoom } = boxToFrame(box);
   const room = framePadding({ getContainer: () => area }, 60);
   const high = room + covered / 2;
-  return { bounds, fitBoundsOptions: { padding: { top: high, bottom: high, left: room, right: room }, maxZoom }, padding };
+  return { bounds, fitBoundsOptions: { padding: { top: high, bottom: high, left: room, right: room }, maxZoom: closest ?? maxZoom }, padding };
+}
+
+/**
+ * The view a region is framed in, for a map built on a place of it, which goes there once the place is
+ * closed. A region with no box, which only lists places, is seen on the whole world.
+ */
+export function regionView(map: maplibregl.Map, box: FocusBbox | null | undefined) {
+  const world = { center: new maplibregl.LngLat(WORLD_MIDDLE.longitude, WORLD_MIDDLE.latitude), zoom: wholeWorldZoom(map.getContainer(), map.getPadding().bottom) };
+  if (!box) return world;
+  const { bounds, maxZoom } = boxToFrame(box);
+  const view = map.cameraForBounds(bounds, { padding: framePadding(map, 60), maxZoom });
+  return view?.center && view.zoom !== undefined ? { center: maplibregl.LngLat.convert(view.center), zoom: view.zoom } : world;
 }
 
 interface ClickMeta {
@@ -155,6 +173,10 @@ interface UseMapInteractionsOptions {
   }>;
   viewingRegionId: 'all-leaf' | number;
   contextLayerCount: number;
+  /** The map was built on the place that is open, so the region is not framed as it loads. */
+  isOnPlace: boolean;
+  /** The map was built on a place, open or not by now: the world, too, is gone to if it is what the reader left for. */
+  isBuiltOnPlace: boolean;
 }
 
 /**
@@ -189,6 +211,8 @@ export function useMapInteractions({
   metadataById,
   viewingRegionId,
   contextLayerCount,
+  isOnPlace,
+  isBuiltOnPlace,
 }: UseMapInteractionsOptions) {
   const {
     selectedDivision,
@@ -212,6 +236,9 @@ export function useMapInteractions({
   // The map opens on the addressed region (`openingView`), so the framing at its load only settles
   // that view and is never a flight. Cleared below the framing effects, which run in order.
   const openingRef = useRef(true);
+  // Read as the map loads, never a reason to frame: closing the place is `useWayBack`'s.
+  const isOnPlaceRef = useRef(isOnPlace);
+  isOnPlaceRef.current = isOnPlace;
 
   // Clear hover state when entering exploration mode
   useEffect(() => {
@@ -229,7 +256,10 @@ export function useMapInteractions({
       return;
     }
 
-    if (selectedRegion.focusBbox && openingRef.current) {
+    if (openingRef.current && isOnPlaceRef.current) return;
+    if (openingRef.current && isBuiltOnPlace && !selectedRegion.focusBbox) {
+      mapRef.current.flyTo(wholeWorldView(mapRef.current));
+    } else if (selectedRegion.focusBbox && openingRef.current) {
       settleFrame(mapRef.current, selectedRegion.focusBbox, framePadding(mapRef.current, 60));
     } else if (selectedRegion.focusBbox) {
       console.log('[RegionMapVT] Flying to region using pre-computed focusBbox:', selectedRegion.name);
@@ -248,7 +278,7 @@ export function useMapInteractions({
     // the id column as the feature id and leaves it out of the properties, so a
     // region tile offers `region_id`, `name`, `color`, `parent_region_id` and no
     // `id` at all (read off a live tile, 2026-08-25).
-  }, [selectedRegion, isCustomWorldView, mapLoaded, mapRef]);
+  }, [selectedRegion, isCustomWorldView, mapLoaded, mapRef, isBuiltOnPlace]);
 
   // Fly to selected division when selection changes (for GADM list clicks)
   useEffect(() => {
@@ -296,16 +326,13 @@ export function useMapInteractions({
 
     const currentRegionId = selectedRegion?.id ?? null;
 
-    if (isCustomWorldView && prevRegionIdRef.current !== undefined && currentRegionId === null) {
-      mapRef.current.flyTo({
-        center: [WORLD_MIDDLE.longitude, WORLD_MIDDLE.latitude],
-        zoom: globeZoomIn(mapRef.current),
-        duration: 500,
-      });
+    const hasLeftARegion = prevRegionIdRef.current !== undefined || isBuiltOnPlace;
+    if (isCustomWorldView && hasLeftARegion && currentRegionId === null) {
+      mapRef.current.flyTo(wholeWorldView(mapRef.current));
     }
 
     prevRegionIdRef.current = currentRegionId;
-  }, [selectedRegion?.id, isCustomWorldView, mapLoaded, mapRef]);
+  }, [selectedRegion?.id, isCustomWorldView, mapLoaded, mapRef, isBuiltOnPlace]);
 
   // Event handlers
   const handleMapClick = useCallback((event: MapLayerMouseEvent) => {
