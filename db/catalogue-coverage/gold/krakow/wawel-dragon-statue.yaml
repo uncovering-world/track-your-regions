@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wawel-dragon-statue
+ids: {wikidata: Q9338697}
+statements:
+  name: Wawel Dragon
+  alias: [Smok Wawelski, Wawel Dragon Statue, Pomnik Smoka Wawelskiego]
+  shape: point
+  location: {lat: 50.053018, lon: 19.933585}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: historic-centre-of-krakow, source: "https://en.wikipedia.org/wiki/Wawel_Dragon_(statue)", note: "at the foot of Wawel hill, before the mouth of the Dragon's Den"}
+  stood: {from: "1972", source: "https://en.wikipedia.org/wiki/Wawel_Dragon_(statue)", note: "made by 1969"}
+  construction:
+    - {until: "1969", source: "https://en.wikipedia.org/wiki/Wawel_Dragon_(statue)", note: "the figure"}
+    - {until: "1973", source: "https://pl.wikipedia.org/wiki/Smok_Wawelski_(rzeźba)", note: "the gas pipe that makes it breathe fire, by Feliks Prochownik, in the spring"}
+  maker:
+    - {value: Bronisław Chromy, role: artist, source: "https://pl.wikipedia.org/wiki/Smok_Wawelski_(rzeźba)"}
+    - {value: Feliks Prochownik, role: builder, source: "https://pl.wikipedia.org/wiki/Smok_Wawelski_(rzeźba)", note: "designed and made the gas and electric works"}
+  depicts: [Q463190]
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wawel_Dragon_(statue)"
+  picture: "Wawel Dragon monument. Krakow, Poland.jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/Wawel_Dragon_(statue)"
+  - "https://pl.wikipedia.org/wiki/Smok_Wawelski_(rzeźba)"
+unmodelled: []
+notes: |
+  A bronze dragon 6 m tall on a limestone boulder by the Vistula, outside the walls of Wawel, so it is not `within` the hill. It breathes
+  real fire every few minutes: three by the Polish article, about five by the English one, which also gives fifteen in its first lines. The point
+  is that of Wikidata; the English article's stands some 120 m to the east, on the hill. The first plan had it half in the river.

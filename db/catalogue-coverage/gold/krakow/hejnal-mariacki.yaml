@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hejnal-mariacki
+ids: {wikidata: Q724778}
+statements:
+  name: St. Mary's Trumpet Call
+  alias: [Hejnał Mariacki, Hejnał]
+  shape: none
+  placed_in: {value: Poland > Lesser Poland Voivodeship > Kraków, source: judgement, note: "the church's"}
+  held_at: {value: st-marys-basilica, source: "https://en.wikipedia.org/wiki/St._Mary's_Trumpet_Call", note: "from the higher tower"}
+  season_rule: {value: "Every hour of the day and night, all year", source: "https://pl.wikipedia.org/wiki/Hejnał_mariacki"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Main_Square,_Kraków", note: "heard every hour from the Main Market Square and round it. In the months when the Barbican is open the call of 10:00 begins the opening of the city gate, by the museum's rules for 2026. The tower is a visit of its own, told in the file of the church"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/St._Mary's_Trumpet_Call"
+  picture: "Hejnalista krakowski.jpg"
+kinds:
+  intangible-heritage: {}
+sources:
+  - "https://en.wikipedia.org/wiki/St._Mary's_Trumpet_Call"
+  - "https://pl.wikipedia.org/wiki/Hejnał_mariacki"
+  - "https://de.wikipedia.org/wiki/Hejnał"
+  - "https://en.wikipedia.org/wiki/Main_Square,_Kraków"
+  - "https://muzeumkrakowa.pl/en/branches/visiting-regulations-for-the-barbican-and-the-city-defence-walls-in-2026"
+unmodelled:
+  - fact: "A trumpeter on the tower of St Mary's in Kraków is first told of in the city's pay records of 1392; the call has marked noon since 13 February 1838 and been on the radio since 16 April 1927"
+    class: first-date
+    missing: "when a custom is first recorded"
+notes: |
+  A short tune on the trumpet, played on the hour four times over, to the four sides of the world, and broken off in the middle of a bar. The
+  players are firemen of the State Fire Service, two on a watch of 24 hours. The call at noon is broadcast live by Polish Radio.
+  Whether the tune of 1392 was this one is not known. It lapsed and was brought back several times, in 1810 for
+  one. The occupiers forbade it in 1939, and it was played again from 24 December 1940. It was silent for twelve hours on 7 and 8 November
+  2026, in mourning for those shot in the square: the first break since 1939 by the English article.
+  The legend: a watchman blew the alarm when the Tatars came in 1241 and an arrow took him in the throat, so the tune stops where he did.
+  It is of the 1920s: Eric P. Kelly's novel The Trumpeter of Krakow, of 1928, has it first in print.

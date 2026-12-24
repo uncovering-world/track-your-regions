@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q9388776}
+statements:
+  name: Armoury of Wawel Castle
+  alias: [Wawel Castle Armoury, Zbrojownia na Wawelu]
+  shape: none
+  placed_in: {value: Poland > Lesser Poland Voivodeship > Kraków, source: judgement, note: "the castle's"}
+  held_at: {value: wawel-castle, source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "in the east wing, with three cellars"}
+  access: {value: open, source: "https://wawel.krakow.pl/en/zwiedzanie", note: "in December 2026 09:00-17:00, on some days from 08:30, last entry 16:30; 47 złoty (PLN), 35 reduced"}
+  season_rule: {value: "Closed on Mondays, on 24 and 25 December", source: "https://wawel.krakow.pl/en/zwiedzanie", note: "the Mondays read from the calendar of December 2026"}
+  website: "https://wawel.krakow.pl/en/wystawa/armoury"
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Zbrojownia_na_Wawelu"
+  picture: "PółzbrojeINapierśnikiHusarskie-Zbrojownia-ZamekKrólewskiNaWawelu-POL, Kraków.jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://wawel.krakow.pl/en/wystawa/armoury"
+  - "https://wawel.krakow.pl/en/zwiedzanie"
+  - "https://wawel.krakow.pl/en/the-history-of-the-royal-palace"
+  - "https://pl.wikipedia.org/wiki/Zbrojownia_na_Wawelu"
+  - "https://de.wikipedia.org/wiki/Waffenkammer_des_Wawel"
+  - "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu"
+unmodelled:
+  - fact: "The Armoury of Wawel Castle in Kraków was first opened to visitors in 1930, again from 1961 by the castle's page and in larger rooms from 1963 by its Polish article; the show of today opened in 2025"
+    class: first-date
+    missing: "since when a round or a show can be seen"
+notes: |
+  Arms and armour shown in rooms of the castle and three of its cellars: halberds, tournament armour of about 1490, the armour made for King
+  Sigismund II Augustus as a boy, hussars' armour, guns, cannon, and copies of the banners taken at Grunwald in 1410. It and the Crown Treasury
+  were one round until lately, and guides still name them together. Its Polish article doubts that the castle had
+  a royal armoury beside the treasury in the old days. More than 400 pieces came in 1961 from the collection of Brunon Konczakowski in Cieszyn.

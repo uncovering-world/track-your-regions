@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: jagiellonian-tapestries
+ids: {wikidata: Q5759186}
+statements:
+  name: Jagiellonian Tapestries
+  alias: [Wawel Tapestries, Wawel Arrases, Arrasy wawelskie, Arrasy Jagiellońskie]
+  made: {from: "1550~", until: "1560~", source: "https://pl.wikipedia.org/wiki/Arrasy_wawelskie", note: "between 1550 and 1560 by the castle's page too; the English article has 1550-1565"}
+  maker:
+    - {value: Michiel Coxie, role: designer, source: "https://pl.wikipedia.org/wiki/Arrasy_wawelskie", note: "the biblical scenes"}
+    - {value: Pieter van Aelst, role: creator, source: "https://pl.wikipedia.org/wiki/Arrasy_wawelskie", note: "a weaver of Brussels, by his mark"}
+    - {value: Jan de Kempeneer, role: creator, source: "https://pl.wikipedia.org/wiki/Arrasy_wawelskie", note: "a weaver of Brussels, by his mark"}
+    - {value: Willem de Kempeneer, role: creator, source: "https://pl.wikipedia.org/wiki/Arrasy_wawelskie", note: "a weaver of Brussels, by his mark"}
+    - {value: Jan van Tieghem, role: creator, source: "https://pl.wikipedia.org/wiki/Arrasy_wawelskie", note: "a weaver of Brussels, by his mark"}
+    - {value: Nicolas Leyniers, role: creator, source: "https://en.wikipedia.org/wiki/Jagiellonian_tapestries", note: "a weaver of Brussels; two forest landscapes are named as his"}
+  held_at:
+    - {value: wawel-castle, from: "1961", source: "https://pl.wikipedia.org/wiki/Arrasy_wawelskie", note: "landed in Gdynia on 16 January 1961"}
+    - {value: world/musee-national-des-beaux-arts-du-quebec, from: "1948-02-25", until: "1960-12-31", source: "https://pl.wikipedia.org/wiki/Arrasy_wawelskie", note: "taken over by the premier of Quebec; in Canada since 12 July 1940, at first in Ottawa and other stores"}
+    - {value: wawel-castle, from: "193X", until: "1939-09-03", source: "https://pl.wikipedia.org/wiki/Arrasy_wawelskie", note: "all of them were there in the 1930s; that day they were taken away by way of Romania, France and Britain"}
+    - {value: wawel-castle, from: "1553-07", until: "", source: "https://pl.wikipedia.org/wiki/Arrasy_wawelskie", note: "first hung for the wedding of Sigismund II Augustus; when they left is not said; the English article has them at Tykocin by 1572 and then shared out among the king's sisters"}
+  iconic: true
+  work_type: tapestry
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jagiellonian_tapestries"
+  picture: "Tapestry with the royal monogram of Žygimantas Augustas (King of Poland and Grand Duke of Lithuania), circa 1555 (2).jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://pl.wikipedia.org/wiki/Arrasy_wawelskie"
+  - "https://en.wikipedia.org/wiki/Jagiellonian_tapestries"
+  - "https://de.wikipedia.org/wiki/Wawel-Wandteppiche"
+  - "https://wawel.krakow.pl/en/wystawa/royal-private-apartments"
+unmodelled:
+  - fact: "The borders of the biblical Jagiellonian Tapestries of Kraków's Wawel Castle and the tapestries with grotesques were designed by unknown artists of the circle of Cornelis Floris and Cornelis Bos, and those with animals by one of the circle of Pieter Coecke van Aelst"
+    class: attributed-maker
+    missing: "a maker known only as somebody's circle"
+notes: |
+  The set that King Sigismund II Augustus ordered in Brussels for Wawel, of wool, silk, silver and gold thread. About 170 pieces were made
+  by the Polish article, and 138 are left; the castle counts 136 of its own, of some 160. The English and German articles speak of 365 at first, with the pieces of his parents. There are three series:
+  scenes of the Book of Genesis, animals in landscapes, and coats of arms and monograms.
+  Not all hang at once: they are changed in turn to spare them, about thirty on show by the English article,
+  which also has two of them, and a third that the Soviet Union gave back in 1977, in the Royal Castle in Warsaw, and one in the Rijksmuseum. The king left them to his sisters and
+  after them to the state. King John II Casimir, who abdicated in 1668, had them at Malbork to June 1669 and left them with a merchant of Gdańsk as a pledge for his pension; they were bought out in 1724. They lay in Warsaw, with the
+  Carmelites and in the palace of the Republic, until November 1795, when 157 pieces were carried to St Petersburg by order of the Russian
+  government. The Soviet state gave back 132 by 1928 under the treaty of Riga. The stories of a gift to the Pope
+  and of a hiding place in Spiš in the English article are said by the Polish one to be disproved.

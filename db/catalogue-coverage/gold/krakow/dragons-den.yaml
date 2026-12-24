@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dragons-den
+ids: {wikidata: Q836876}
+statements:
+  name: Dragon's Den
+  alias: [Smocza Jama]
+  shape: point
+  location: {lat: 50.053056, lon: 19.933333}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  part_of: {value: wawel-hill, role: feature, source: "https://pl.wikipedia.org/wiki/Smocza_Jama_(Kraków)"}
+  use:
+    - {value: tavern, from: "15XX", until: "16XX", source: "https://en.wikipedia.org/wiki/Smocza_Jama", note: "and a brothel by the Polish article; the castle's page has the tavern in the 17th and 18th centuries"}
+    - {value: show cave, from: "1843", until: "1846", source: "https://wawel.krakow.pl/en/wystawa/smocza-jama", note: "from 1842 by the articles; walled up again when the Austrian army took the city"}
+    - {value: show cave, from: "1918-08-03", source: "https://pl.wikipedia.org/wiki/Smocza_Jama_(Kraków)", note: "the year is that of the stair and the electric light"}
+  access: {value: open, source: "https://wawel.krakow.pl/en/node/10596", note: "shut for the winter in December 2026; it opens again from 1 April to 31 October 2027. One goes in on the hill by the Thieves' Tower and out by the river"}
+  season: {value: "open:04/10", source: "https://wawel.krakow.pl/en/node/10596", note: "1 April to 31 October in 2027"}
+  season_rule: {value: "Open from April to October", source: "https://wawel.krakow.pl/en/node/10596"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Smocza_Jama"
+  picture: "Kraków - Wawel - Smocza Jama - inside.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Smocza_Jama"
+  - "https://pl.wikipedia.org/wiki/Smocza_Jama_(Kraków)"
+  - "https://de.wikipedia.org/wiki/Smocza_Jama_(Krakau)"
+  - "https://wawel.krakow.pl/en/node/10596"
+  - "https://wawel.krakow.pl/en/wystawa/smocza-jama"
+unmodelled:
+  - fact: "The Dragon's Den under Wawel in Kraków was first opened to the public in 1842 by the articles and in 1843 by the castle's page, and as it is now, with the stair, on 3 August 1918"
+    class: first-date
+    missing: "when a natural place was first opened to visitors"
+  - fact: "Two side passages of the Dragon's Den in Kraków, the longer one found in 1974, are closed to visitors"
+    class: part-state
+    missing: "a part of a cave that is never shown"
+notes: |
+  A limestone cave under Wawel hill, 270 m long, of which 81 m in three chambers are shown by the castle's page; the articles have 276 and 82 m. The way in is on the hill, by a spiral stair of 136
+  steps that Adolf Szyszko-Bohusz built in 1918 in an Austrian well; the way out is outside the walls by the Vistula, beside the statue of the
+  dragon. The point is that of the way out. Longer passages found in 1974 are closed. The dragon of Wawel, slain by the
+  sons of King Krak or, in the later tale, by a shoemaker, was said to live here: the tale is told first by Wincenty Kadłubek about
+  1200. The cave is nature's work, so no year of building is given.

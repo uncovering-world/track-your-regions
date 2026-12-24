@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: florian-gate
+ids: {wikidata: Q1363724}
+statements:
+  name: St. Florian's Gate
+  alias: [Florian Gate, Brama Floriańska, Floriańska Gate]
+  shape: point
+  location: {lat: 50.06472, lon: 19.94139}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  part_of:
+    - {value: city-walls, role: feature, source: "https://pl.wikipedia.org/wiki/Mury_miejskie_w_Krakowie"}
+    - {value: royal-route, role: member, source: "https://en.wikipedia.org/wiki/Royal_Road,_Kraków"}
+  stood: {from: "1300~", source: "https://pl.wikipedia.org/wiki/Brama_Floriańska_w_Krakowie", note: "the oldest part is of the turn of the 13th and 14th centuries; first told of in 1307"}
+  construction:
+    - {until: "1300~", source: "https://pl.wikipedia.org/wiki/Brama_Floriańska_w_Krakowie", note: "the stone tower, its oldest part; first told of in 1307"}
+    - {until: "1660", source: "https://en.wikipedia.org/wiki/St._Florian's_Gate", note: "the Baroque helmet"}
+    - {until: "1882", source: "https://en.wikipedia.org/wiki/St._Florian's_Gate", note: "the stone eagle on the outer side"}
+    - {until: "1889", source: "https://pl.wikipedia.org/wiki/Brama_Floriańska_w_Krakowie", note: "the chapel of the Czartoryski family in the tower"}
+  maker:
+    - {value: Zygmunt Langman, role: artist, source: "https://en.wikipedia.org/wiki/St._Florian's_Gate", note: "the eagle"}
+    - {value: Jan Matejko, role: designer, source: "https://en.wikipedia.org/wiki/St._Florian's_Gate", note: "the eagle"}
+  use: {value: city gate, from: "1307~", until: "", source: "https://en.wikipedia.org/wiki/St._Florian's_Gate"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/St._Florian's_Gate"
+  picture: "20200516 Brama Floriańska w Krakowie 0911 9966.jpg"
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/St._Florian's_Gate"
+  - "https://pl.wikipedia.org/wiki/Brama_Floriańska_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Florianstor_(Krakau)"
+  - "https://pl.wikipedia.org/wiki/Mury_miejskie_w_Krakowie"
+  - "https://en.wikipedia.org/wiki/Royal_Road,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Ulica_Floriańska_w_Krakowie"
+unmodelled: []
+notes: |
+  The one gate left of the town's medieval ones, a square stone tower 34.5 m high with its helmet, at the north end of Floriańska Street. An altar with
+  a copy of a venerated Madonna stands in the passage, and a relief of St Florian of the 18th century is on the side of the town. Pictures are sold along
+  the wall beside it.
+  It was saved twice: in 1817 by a vote of the Senate and in 1882 by Prince Władysław Czartoryski. Narrow trams ran through it until
+  1952. One walks under it at any hour; the upper part belongs to the way along the walls that the Museum of Kraków shows. The furriers' guild
+  manned it.

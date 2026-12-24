@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kanonicza-street
+ids: {wikidata: Q8255537}
+statements:
+  name: Kanonicza Street
+  alias: [Ulica Kanonicza, Canons' Street]
+  shape: line
+  location: {lat: 50.05653, lon: 19.9375}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: historic-centre-of-krakow, source: "https://en.wikipedia.org/wiki/Kanonicza_Street,_Kraków"}
+  part_of: {value: royal-route, role: member, source: "https://pl.wikipedia.org/wiki/Droga_Królewska_(Kraków)"}
+  stood: true
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kanonicza_Street,_Kraków"
+  picture: "Kanonicza Street, view from N, Old Town, Kraków, Poland.jpg"
+  line: [{osm: way/890234566}, {osm: way/25118565}, {osm: way/234876445}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Kanonicza_Street,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Ulica_Kanonicza_w_Krakowie"
+  - "https://pl.wikipedia.org/wiki/Droga_Królewska_(Kraków)"
+unmodelled:
+  - fact: "Karol Wojtyła, later Pope John Paul II, lived at 19 Kanonicza Street in Kraków from 1953 to 1958"
+    class: person-tie
+    missing: "who lived at a place, and when"
+notes: |
+  A street from Senacka to Podzamcze Street at the foot of Wawel, where the canons of the cathedral had their houses. Many keep their Renaissance and Baroque portals
+  and courts with arcades; the oldest go back to the 14th century.
+  At no. 17 is the palace of Bishop Erazm Ciołek, a house of the National Museum; at nos. 19 and 21 the Archdiocesan Museum, where Karol Wojtyła lived;
+  at no. 18 a centre of John Paul II in a palace of the 14th century; at no. 5 the first home of Tadeusz Kantor's Cricoteka.
+  It is the oldest street of Kraków by the Polish article, which gives no year: it belonged to the settlement of Okół, joined to the city in 1401. The
+  gate that shut its south end was pulled down.

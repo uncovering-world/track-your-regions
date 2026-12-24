@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wawel-cathedral
+ids: {wikidata: Q638519}
+statements:
+  name: Wawel Cathedral
+  alias: [Archcathedral Basilica of Saint Stanislaus and Saint Wenceslaus, Katedra na Wawelu, Katedra Wawelska, Bazylika archikatedralna św. Stanisława i św. Wacława]
+  shape: point
+  location: {lat: 50.054639, lon: 19.935417}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: wawel-hill, source: "https://en.wikipedia.org/wiki/Wawel_Cathedral"}
+  stood:
+    - {from: "1020", until: "1038", reason: destroyed, source: "https://de.wikipedia.org/wiki/Wawel-Kathedrale", note: "the first cathedral"}
+    - {from: "1142", until: "1305", reason: destroyed, source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the second, burnt; the crypt of St Leonard and the lower parts of two of its towers are kept"}
+    - {from: "1364", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the Gothic cathedral, consecrated on 28 March 1364"}
+  construction:
+    - {until: "1020", source: "https://de.wikipedia.org/wiki/Wawel-Kathedrale", note: "the first cathedral; the Polish and English articles have it begun about the year 1000 and give no end"}
+    - {until: "1142", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the second cathedral, begun at the turn of the 11th and 12th centuries and burnt in 1305"}
+    - {from: "1320~", until: "1364", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the church that stands: the chancel ready in 1346, the nave, the transept and the aisles after it"}
+    - {until: "1322", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the chapel of St Margaret, now the sacristy"}
+    - {until: "1431", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the chapel of the Holy Trinity, for Queen Sophia"}
+    - {from: "1467", until: "1477", source: "https://pl.wikipedia.org/wiki/Kaplica_Świętokrzyska_na_Wawelu", note: "the Holy Cross Chapel"}
+    - {from: "1481", until: "1500", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the cathedral treasury"}
+    - {from: "1518", until: "1521", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the Clock Tower, the tallest"}
+    - {from: "1519", until: "1533", source: "https://en.wikipedia.org/wiki/Sigismund's_Chapel", note: "Sigismund's Chapel"}
+    - {from: "1520", until: "1521", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the chapel of Bishop Konarski, made of one of 1351"}
+    - {from: "1526", until: "1535", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the chapel of Bishop Tomicki"}
+    - {from: "1545", until: "1547", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the chapel of Bishop Gamrat"}
+    - {from: "1562", until: "1563", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the chapel of Bishop Zebrzydowski, made of one of 1355"}
+    - {from: "1572", until: "1575", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the chapel of Bishop Padniewski, now the Potocki Chapel"}
+    - {until: "1619", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the wall round the cathedral with its three gates"}
+    - {from: "1626", until: "1629", source: "https://en.wikipedia.org/wiki/Wawel_Cathedral", note: "the canopy over the shrine of St Stanislaus"}
+    - {from: "1645", until: "1650", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the chapel of Bishop Zadzik, made of one of 1350"}
+    - {from: "1664", until: "1666", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the Vasa Chapel, the outward twin of Sigismund's"}
+    - {from: "1713", until: "1715", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "two arms of the ambulatory raised to the height of the chancel, as the north one had been in 1679"}
+    - {from: "1722", until: "1728", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the Konarski chapel made anew for Bishop Szaniawski"}
+    - {from: "1743", until: "1746", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the chapel of Cardinal Lipski"}
+    - {from: "1756", until: "1759", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the organ loft"}
+    - {from: "1758", until: "1766", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the domed chapel of Bishop Załuski, made of one of 1344"}
+    - {from: "1832", until: "1840", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the Potocki Chapel remade in the classical style"}
+  maker:
+    - {value: Hanusz Blatfuss, role: builder, source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "of Košice: the treasury"}
+    - {value: Bartolomeo Berrecci, role: architect, source: "https://en.wikipedia.org/wiki/Wawel_Cathedral", note: "Sigismund's Chapel"}
+    - {value: Veit Stoss, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the tomb of Casimir IV Jagiellon, 1492"}
+    - {value: Francesco Fiorentino, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the niche of the tomb of King Jan Olbracht, 1502-1505, the first work of the Renaissance here"}
+    - {value: Giovanni Maria Padovano, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "one of the four named for the church's decoration of the 16th century"}
+    - {value: Jan Michałowicz of Urzędów, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "one of the four named for the church's decoration of the 16th century"}
+    - {value: Santi Gucci, role: artist, source: "https://de.wikipedia.org/wiki/Wawel-Kathedrale", note: "the tomb of Stephen Báthory, about 1594"}
+    - {value: Giovanni Trevano, role: architect, source: "https://en.wikipedia.org/wiki/Wawel_Cathedral", note: "the canopy of the shrine"}
+    - {value: Matteo Castelli, role: architect, source: "https://en.wikipedia.org/wiki/Wawel_Cathedral", note: "the canopy, with Trevano"}
+    - {value: Peter von der Rennen, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the silver coffin of St Stanislaus, of 1669-1671 by the English article"}
+    - {value: Giovanni Battista Gisleni, role: designer, source: "https://en.wikipedia.org/wiki/Wawel_Cathedral", note: "the high altar, about 1650"}
+    - {value: Kacper Bażanka, role: architect, source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the raising of the ambulatory, 1713-1715, and the helmet of the Clock Tower"}
+    - {value: Francesco Placidi, role: architect, source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the organ loft, 1756-1759, and several altars and monuments"}
+    - {value: Pietro Nobile, role: architect, source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the Potocki Chapel"}
+    - {value: Bertel Thorvaldsen, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the figure of Christ and two busts in the Potocki Chapel, and the monument of Włodzimierz Potocki"}
+    - {value: Antoni Madeyski, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the tombs of Queen Jadwiga, 1902, and of Władysław III of Varna, 1906"}
+    - {value: Józef Mehoffer, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "paintings of the treasury, 1900-1902, and of the Szafraniec Chapel with its window, 1908"}
+    - {value: Włodzimierz Tetmajer, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "paintings of the chapel of the Holy Trinity, early 20th century"}
+  use:
+    - {value: cathedral, source: "https://en.wikipedia.org/wiki/Wawel_Cathedral", note: "seat of the archbishop of Kraków"}
+    - {value: coronation church, from: "1320-01-20", until: "1734-01-17", source: "https://pl.wikipedia.org/wiki/Dzwon_Zygmunt", note: "the first was that of Władysław I Łokietek, in the ruined second cathedral; the last that of Augustus III"}
+    - {value: burial church, from: "1333", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "of kings, and since the 19th century of national heroes and poets; Władysław I Łokietek, who died in 1333, is the first king of the row"}
+  dedicated_to: [Q351635, Q196527]
+  access: {value: open, source: "https://www.katedra-wawelska.pl/katedra-wawelska/zaplanuj-wizyte/", note: "to visitors from November to March 09:00-16:00, on Sundays 12:30-16:00; from April to October to 17:00. Tickets are sold to half an hour before. One ticket for the church, the Sigismund Bell, the royal tombs, the Cathedral Museum and the Archdiocesan Museum: 26 złoty (PLN), 18 reduced; from 1 January 2027 28 and 20. The reduced one is for schoolchildren, students to 26, teachers, pensioners and the disabled; an audio guide 15 and 11. No page read says how to dress (December 2026)"}
+  season_rule: {value: "Shut to visitors on Good Friday, Holy Saturday, Easter Sunday and 24 and 25 December", source: "https://www.katedra-wawelska.pl/katedra-wawelska/zaplanuj-wizyte/"}
+  visible: something
+  address: "Wawel 1, Kraków"
+  website: "https://katedra-wawelska.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wawel_Cathedral"
+  picture: "Church of St. Stanislaus and St. Wenceslaus, Wawel 1, Old Town, Krakow, Poland.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/Wawel_Cathedral"
+  - "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Wawel-Kathedrale"
+  - "https://en.wikipedia.org/wiki/Sigismund's_Chapel"
+  - "https://pl.wikipedia.org/wiki/Kaplica_Świętokrzyska_na_Wawelu"
+  - "https://pl.wikipedia.org/wiki/Dzwon_Zygmunt"
+  - "https://pl.wikipedia.org/wiki/Muzeum_Katedralne_im._Jana_Pawła_II_na_Wawelu"
+  - "https://www.katedra-wawelska.pl/katedra-wawelska/zaplanuj-wizyte/"
+unmodelled:
+  - fact: "Kings of Poland were crowned in Wawel Cathedral in Kraków from 1320 to 1734, and nearly all from Władysław I Łokietek on are buried in it, Casimir IV Jagiellon in the Holy Cross Chapel and the last Jagiellons in the Sigismund Chapel, with Tadeusz Kościuszko, Józef Piłsudski and the poets Adam Mickiewicz and Juliusz Słowacki; Karol Wojtyła, later Pope John Paul II, said his first mass there on 2 November 1946 and was ordained a bishop there on 28 September 1958"
+    class: person-tie
+    missing: "persons crowned, buried or ordained in a church, with the dates"
+  - fact: "The wall round Wawel Cathedral in Kraków with its three gates, of 1619, was designed probably by Giovanni Trevano"
+    class: attributed-maker
+    missing: "a maker who is only probable"
+  - fact: "The Cathedral Museum of Wawel Cathedral in Kraków is shut on Sundays and holidays, when the cathedral is open"
+    class: part-state
+    missing: "the weekly closing of one part of a place"
+notes: |
+  The third cathedral on this spot. The first, begun about the year 1000, was destroyed in the 11th century: the English article names the
+  Bohemian raid of 1038 or 1039. The German article has the present church finished in 1346, which the
+  Polish one gives as the year of the chancel. Bishops, too, are buried here. Nineteen chapels ring it by the Polish article on Sigismund's.
+  Its own parts with files are Sigismund's Chapel and the Holy Cross Chapel; the Sigismund Bell hangs in the bell tower on the north side. The
+  Cathedral Museum of John Paul II, opened on 28 September 1978 by Karol Wojtyła, is in the Cathedral House across the way and belongs
+  to the same parish; it has no file. The restoration of 1895-1910 was led by Sławomir Odrzywolski and, after 1904, by Zygmunt Hendel. The Germans closed the
+  church in the Second World War.

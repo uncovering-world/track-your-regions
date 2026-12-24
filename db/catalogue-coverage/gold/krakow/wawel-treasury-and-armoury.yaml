@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wawel-treasury-and-armoury
+ids: {wikidata: Q9337658}
+statements:
+  name: Crown Treasury
+  alias: [Skarbiec Koronny, Skarbiec Koronny na Wawelu]
+  shape: none
+  placed_in: {value: Poland > Lesser Poland Voivodeship > Kraków, source: judgement, note: "the castle's"}
+  held_at: {value: wawel-castle, source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "on the ground floor in the north-east corner"}
+  access: {value: open, source: "https://wawel.krakow.pl/en/zwiedzanie", note: "in December 2026 09:00-17:00, on some days from 08:30, last entry 16:20; 47 złoty (PLN), 35 reduced. Free on Mondays, 10:00-16:00, last entry 15:20, by the castle's page of free Mondays"}
+  season_rule: {value: "Shut on 24 and 25 December", source: "https://wawel.krakow.pl/en/zwiedzanie"}
+  website: "https://wawel.krakow.pl/en/node/10814"
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Skarbiec_Koronny_na_Wawelu"
+  picture: "Wawel Sala Jagiełły i Jadwigi 2023.jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://wawel.krakow.pl/en/node/10814"
+  - "https://wawel.krakow.pl/en/zwiedzanie"
+  - "https://wawel.krakow.pl/en/strona/11834-free-mondays"
+  - "https://wawel.krakow.pl/en/the-history-of-the-royal-palace"
+  - "https://pl.wikipedia.org/wiki/Skarbiec_Koronny_na_Wawelu"
+  - "https://de.wikipedia.org/wiki/Kronschatz_des_Wawel"
+  - "https://pl.wikipedia.org/wiki/Zbrojownia_na_Wawelu"
+  - "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu"
+  - "https://en.wikipedia.org/wiki/Szczerbiec"
+unmodelled:
+  - fact: "The Crown Treasury of Wawel Castle in Kraków was first opened to visitors in 1930 by the Polish article on the Armoury, and again after the war from 1959 by the castle's page; the show of today opened in 2022"
+    class: first-date
+    missing: "since when a round or a show can be seen"
+notes: |
+  The rooms where the kingdom kept its crowns, one show with a page and a ticket of its own. It and the Armoury beside it were one
+  round until lately, and guides still name them together; the Armoury has a file too.
+  The Prussian army emptied the treasury in 1795 and the jewels were melted down, so what is shown is what came back or was bought since 1930:
+  above all Szczerbiec, the coronation sword, in a Gothic room of the late 14th century, the banner of the coronation of 1553 and the
+  honours of John III Sobieski.

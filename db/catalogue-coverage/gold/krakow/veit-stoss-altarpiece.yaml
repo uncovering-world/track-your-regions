@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: veit-stoss-altarpiece
+ids: {wikidata: Q963460}
+statements:
+  name: Altarpiece of Veit Stoss
+  alias: [Veit Stoss Altarpiece, St. Mary's Altar, Ołtarz Wita Stwosza, Ołtarz Mariacki]
+  made: {from: "1477", until: "1489", source: "https://en.wikipedia.org/wiki/Veit_Stoss_altarpiece_in_Kraków", note: "ready for 15 August 1489"}
+  maker: {value: Veit Stoss, role: artist, source: "https://en.wikipedia.org/wiki/Veit_Stoss_altarpiece_in_Kraków", note: "Wit Stwosz in Polish"}
+  held_at:
+    - {value: st-marys-basilica, from: "1957", source: "https://en.wikipedia.org/wiki/Veit_Stoss_altarpiece_in_Kraków"}
+    - {value: wawel-castle, from: "1946", until: "1957", source: "https://pl.wikipedia.org/wiki/Ołtarz_Wita_Stwosza_w_Krakowie", note: "conserved there until 1950 and shown there by the German article"}
+    - {value: world/nuremberg-castle, from: "1940~", until: "1946-05", source: "https://pl.wikipedia.org/wiki/Ołtarz_Wita_Stwosza_w_Krakowie", note: "the carvings, taken from Sandomierz by the German occupiers by way of Berlin; the frame was in the castle of Wiesenthau. The English article has the shipping in 1941"}
+    - {value: st-marys-basilica, from: "1489", until: "1939-09", source: "https://pl.wikipedia.org/wiki/Ołtarz_Wita_Stwosza_w_Krakowie", note: "taken apart and floated down the Vistula to Sandomierz, where the cathedral and the seminary kept it"}
+  depicts: [Q345]
+  iconic: true
+  work_type: altar
+  wikipedia_url: "https://en.wikipedia.org/wiki/Veit_Stoss_altarpiece_in_Kraków"
+  picture: "St. Mary's Church, Krakow 2014-08-12-151.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Veit_Stoss_altarpiece_in_Kraków"
+  - "https://pl.wikipedia.org/wiki/Ołtarz_Wita_Stwosza_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Krakauer_Hochaltar"
+unmodelled: []
+notes: |
+  The high altar of St Mary's, 13 m high and 11 m wide when open, with more than 200 figures of limewood in a frame of oak on a ground of larch; the largest are
+  about 2.8 m tall. In the middle the Virgin falls asleep among the apostles and is taken up to heaven, and above it she is crowned. The open wings show six of her joys,
+  the closed ones twelve scenes from her life and that of Christ.
+  It was restored from 2015 to February 2021. The year 1486 was then found on the figure of St James. The citizens of Kraków
+  paid for it: 2,808 florins are recorded. A copy at one third of the size stands in the church of St John Cantius in Chicago.

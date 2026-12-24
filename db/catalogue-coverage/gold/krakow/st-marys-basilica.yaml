@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-marys-basilica
+ids: {wikidata: Q1143171}
+statements:
+  name: St. Mary's Basilica
+  alias: [Basilica of the Assumption of the Blessed Virgin Mary, Kościół Mariacki, Bazylika Mariacka, St. Mary's Church]
+  shape: point
+  location: {lat: 50.061667, lon: 19.939167}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: historic-centre-of-krakow, source: "https://en.wikipedia.org/wiki/Basilica_of_the_Assumption_of_the_Blessed_Virgin_Mary,_Kraków", note: "on Mariacki Square, at the corner of the Main Market Square and not on it"}
+  stood: {from: "1222", source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "the first church of stone, by the chronicler Jan Długosz; the Tatar raids destroyed it soon after, in no year the article gives. The hall church of 1290-1300 was consecrated about 1320 and rebuilt part by part; its shape of today is of 1397"}
+  construction:
+    - {from: "1221", until: "1222", source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "a Romanesque church, destroyed in the Tatar raids"}
+    - {from: "1290", until: "1300", source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "an early Gothic hall church, partly on the old foundations"}
+    - {from: "1355", until: "1365", source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "the chancel, paid for by Mikołaj Wierzynek"}
+    - {from: "1370", until: "1400", source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "the stained glass of the apse"}
+    - {from: "1392", until: "1397", source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "the nave made into a basilica, with lower aisles and high windows"}
+    - {until: "1442", source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "the star vault of the chancel, made after the old one fell"}
+    - {from: "14XX", until: "1478", source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "the side chapels and the raising of the north tower in the first half of the 15th century, its helmet in 1478; the gilded crown on it is of 1666"}
+    - {until: "1552~", source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "the ciborium, designed in 1552"}
+    - {until: "1592", source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "the helmet of the lower tower"}
+    - {until: "17XX", source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "the interior made anew in the late Baroque style, with 26 altars"}
+    - {from: "1750", until: "1753", source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "the Baroque porch"}
+    - {from: "1887", until: "1892", source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "the neo-Gothic interior of 1887-1891 and the wall paintings of 1890-1892"}
+    - {until: "1929", source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "the carved doors of the porch"}
+  maker:
+    - {value: Mikołaj Werner, role: builder, source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "the nave of 1392-1397; Nicholas Wernher of Prague in the English article"}
+    - {value: Mikołaj, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "a glazier of Kraków: the windows of the apse"}
+    - {value: Czipser, role: builder, source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "the vault of the chancel, 1442"}
+    - {value: Giovanni Maria Padovano, role: architect, source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "the ciborium"}
+    - {value: Andrzej Radwański, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "the wall paintings of the 18th century"}
+    - {value: Zygmunt Langman, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "the statues of the prophets, 1891, and those of the nave"}
+    - {value: Karol Hukan, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "the doors of the porch, 1929"}
+    - {value: Franciszek Wiechoń, role: builder, source: "https://en.wikipedia.org/wiki/Basilica_of_the_Assumption_of_the_Blessed_Virgin_Mary,_Kraków", note: "most of the side chapels"}
+    - {value: Matias Heringkan, role: builder, source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "a carpenter: the helmet of the north tower, 1478"}
+    - {value: Francesco Placidi, role: architect, source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "the porch and the late Baroque interior"}
+    - {value: Tadeusz Stryjeński, role: architect, source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "the neo-Gothic interior"}
+    - {value: Jan Matejko, role: artist, source: "https://en.wikipedia.org/wiki/Basilica_of_the_Assumption_of_the_Blessed_Virgin_Mary,_Kraków", note: "the wall paintings"}
+    - {value: Stanisław Wyspiański, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "stained glass, and the paintings with Matejko"}
+    - {value: Józef Mehoffer, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "stained glass, and the paintings with Matejko"}
+  use: {value: church, from: "1320~", source: "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie", note: "a parish church; a minor basilica since 1962, or 1970 by the German article"}
+  dedicated_to: [Q345]
+  access:
+    - {value: open, source: "https://mariacki.com/en/tours-of-the-basilica/", note: "to visitors Monday to Saturday 11:30-18:00, on Sundays and holidays 14:00-18:00, by the south door; 20 złoty (PLN), 10 reduced, from the desk at 7 Mariacki Square. The altarpiece is opened at 11:50, on Sundays at 14:10. Silence is asked (December 2026)"}
+    - {value: open, source: "https://mariacki.com/en/tourists/", note: "those who come to pray enter free by the main door from the square"}
+  season_rule: {value: "Shut to visitors on Holy Saturday, Easter Sunday and Easter Monday, and on 24, 25 and 26 December", source: "https://mariacki.com/en/tours-of-the-basilica/", note: "the Easter days from the parish's page for tourists, for 2026"}
+  visible: something
+  address: "pl. Mariacki 5, Kraków"
+  website: "https://mariacki.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Basilica_of_the_Assumption_of_the_Blessed_Virgin_Mary,_Kraków"
+  picture: "Church of Our Lady Assumed into Heaven, 5 Mariacki square, Old Town, Kraków, Poland.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Basilica_of_the_Assumption_of_the_Blessed_Virgin_Mary,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Kościół_Archiprezbiterialny_Wniebowzięcia_Najświętszej_Marii_Panny_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Marienbasilika_(Krakau)"
+  - "https://mariacki.com/en/tours-of-the-basilica/"
+  - "https://mariacki.com/en/tourists/"
+  - "https://mariacki.com/en/tours-of-the-bugle-tower/"
+unmodelled:
+  - fact: "The trumpeters' tower of St Mary's Basilica in Kraków can be climbed from April to October only, Tuesday to Saturday 10:00-17:30 and Sunday 13:00-17:30, for 20 złoty, and by no child under 8"
+    class: part-state
+    missing: "the season, the price and the age limit of one part of a place"
+notes: |
+  The brick church of the townspeople, with two unequal towers: the higher, 82 m by the Polish article, is the city's watch tower, and the
+  trumpet call is played from it at a height of 54 m; the lower, 69 m, has the bells. The vault of the chancel fell in 1442 or 1443, by an earthquake it is said, and
+  was built again. The altarpiece of Veit Stoss and the trumpet call have files of their own.
+  No page read says how one is to dress.
+  A tale has the towers
+  built by two brothers, one of whom killed the other. The square beside the church was its graveyard until the 19th century.

@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q743704}
+statements:
+  name: Wawel Hill
+  alias: [Wawel, Wzgórze Wawelskie]
+  shape: area
+  location: {lat: 50.054167, lon: 19.935278}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: historic-centre-of-krakow, source: "https://en.wikipedia.org/wiki/Historic_Centre_of_Kraków", note: "one of its four former quarters"}
+  stood: true
+  construction:
+    - {until: "1289", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "stone walls round the castle, probably of Duke Leszek the Black"}
+    - {from: "1386~", until: "1434~", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "under Władysław II Jagiełło, king from 1386 to 1434: the Lower Gate, the Senators' and the Sandomierz towers, the walls of the lower castle"}
+    - {from: "1790", until: "1792", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "an indented wall with loopholes round the hill"}
+    - {from: "1850", until: "1852", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "the Austrian army's ring of fortifications; its hospital buildings followed after 1854"}
+    - {until: "1921", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "the Coat of Arms Gate on the north approach, with a loggia for the view"}
+    - {until: "1921", source: "https://pl.wikipedia.org/wiki/Wawel", note: "the monument to Tadeusz Kościuszko on the bastion of Władysław IV; the article on the Sigismund Bell tells of an unveiling in 1960 too"}
+    - {from: "1939~", until: "1945~", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "the Bernardine Gate, built under the German occupation in place of a plainer one"}
+    - {until: "1950", source: "https://wawel.krakow.pl/en/the-history-of-the-royal-palace", note: "an administrative building in the place of the houses of the cathedral's curates"}
+  maker:
+    - {value: Leonard Marconi, role: artist, source: "https://pl.wikipedia.org/wiki/Wawel", note: "the Kościuszko monument"}
+    - {value: Antoni Popiel, role: artist, source: "https://pl.wikipedia.org/wiki/Wawel", note: "the Kościuszko monument"}
+  use:
+    - {value: seat of the rulers of Poland, from: "1038~", until: "1609", source: "https://pl.wikipedia.org/wiki/Wawel", note: "from the return of Casimir the Restorer at the turn of 1038 and 1039 to the king's move to Warsaw; the article on the castle has the move in 1606"}
+    - {value: barracks, from: "1796", until: "", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "of the Austrian army; the page does not say when it left. Kraków went to the Duchy of Warsaw in 1809 and was a free city in 1815-1846"}
+    - {value: barracks, from: "1846", until: "1905", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "of the Austrian army again, with a hospital from the 1850s"}
+    - {value: seat of the German governor-general, from: "1939", until: "1945-01-18", source: "https://pl.wikipedia.org/wiki/Wawel", note: "Hans Frank, in occupied Poland"}
+  access: {value: open, source: "https://wawel.krakow.pl/en/wawel-hill-visitor-policies", note: "the walled ground from 06:00 to dusk every day, with no ticket named; the castle's court from 07:00 to half an hour before the gates shut. No dogs but guide dogs, no bicycles, no bags above 55 x 40 x 23 cm. The castle and the cathedral sell tickets of their own (the castle's rules of 24 February 2021, on its site in December 2026)"}
+  visible: something
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Wawel"
+  picture: "Wawel hill (view from W), Old Town, Krakow, Poland.jpg"
+  outline: {osm: way/785550415}
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://pl.wikipedia.org/wiki/Wawel"
+  - "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu"
+  - "https://en.wikipedia.org/wiki/Wawel_Castle"
+  - "https://de.wikipedia.org/wiki/Wawel-Schloss"
+  - "https://pl.wikipedia.org/wiki/Dzwon_Zygmunt"
+  - "https://en.wikipedia.org/wiki/Historic_Centre_of_Kraków"
+  - "https://wawel.krakow.pl/en/wawel-hill-visitor-policies"
+  - "https://wawel.krakow.pl/en/the-history-of-the-royal-palace"
+unmodelled: []
+notes: |
+  A limestone hill 228 m above the sea on the left bank of the Vistula, walled, with the royal castle at its east end, the
+  cathedral beside it, and the open ground of the former lower castle to the west. It has two keepers, the castle's museum
+  and the cathedral's parish, each with tickets of its own, so both are `within` the hill and not its parts. The Dragon's Den is
+  a cave of the hill itself and is its part. The statue of the dragon stands outside the walls, by the river.
+  It was a quarter of the city by itself until 1954. People lived here some 100,000 years ago by the Polish article; stone buildings
+  are known from the turn of the 10th and 11th centuries. What stands on the hill is of so many ages that no one year is
+  given for it.
+  Of the small town of the lower castle, with the churches of St Michael and St George, nothing stands: it was pulled down in the first half of the
+  19th century. The Polish article is on the hill, while the English and German ones on the castle tell of both.

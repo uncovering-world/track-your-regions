@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: town-hall-tower
+ids: {wikidata: Q1786361}
+statements:
+  name: Town Hall Tower
+  alias: [Wieża Ratuszowa]
+  shape: point
+  location: {lat: 50.06147, lon: 19.93647}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: main-market-square, source: "https://en.wikipedia.org/wiki/Town_Hall_Tower"}
+  stood: {from: "14XX", source: "https://pl.wikipedia.org/wiki/Wieża_ratuszowa_w_Krakowie", note: "built early in the 15th century and not later than 1444; the English article has the end of the 14th"}
+  construction:
+    - {until: "1444", source: "https://pl.wikipedia.org/wiki/Wieża_ratuszowa_w_Krakowie", note: "a tower is first told of in 1383"}
+    - {from: "1683", until: "1686", source: "https://pl.wikipedia.org/wiki/Wieża_ratuszowa_w_Krakowie", note: "raised and given a Baroque helmet after the fire of 1680"}
+    - {until: "1783", source: "https://pl.wikipedia.org/wiki/Wieża_ratuszowa_w_Krakowie", note: "the smaller helmet of today"}
+  maker:
+    - {value: Jan of Toruń, role: builder, source: "https://pl.wikipedia.org/wiki/Wieża_ratuszowa_w_Krakowie", note: "a mason, at work on the tower in 1434"}
+    - {value: Piotr Beber, role: architect, source: "https://en.wikipedia.org/wiki/Town_Hall_Tower", note: "the rebuilding of 1683-1686"}
+  use:
+    - {value: town hall, until: "1820", source: "https://en.wikipedia.org/wiki/Town_Hall_Tower", note: "a part of it, with the prison in the cellar"}
+    - {value: museum, from: "1967", source: "https://en.wikipedia.org/wiki/Town_Hall_Tower", note: "a branch of the Museum of Kraków"}
+    - {value: theatre, from: "1983", until: "1995", source: "https://pl.wikipedia.org/wiki/Wieża_ratuszowa_w_Krakowie", note: "in the cellar, the small stage of the theatre Maszkaron"}
+    - {value: theatre, from: "1998~", source: "https://pl.wikipedia.org/wiki/Wieża_ratuszowa_w_Krakowie", note: "in the cellar, a stage of the Ludowy theatre"}
+  access: {value: none, source: "https://muzeumkrakowa.pl/en/branches/town-hall-tower", note: "temporarily closed in December 2026; the museum's page gives neither the reason nor the day it opens again. The ticket is 22 złoty (PLN), 16 reduced, 44 a family, from 1 March 2027 25, 18 and 50"}
+  address: "Rynek Główny 1, Kraków"
+  website: "https://muzeumkrakowa.pl/en/branches/town-hall-tower"
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Town_Hall_Tower"
+  picture: "Krakau - Rathausturm.jpg"
+kinds:
+  towers: {type: clock-tower}
+sources:
+  - "https://en.wikipedia.org/wiki/Town_Hall_Tower"
+  - "https://pl.wikipedia.org/wiki/Wieża_ratuszowa_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Rathausturm_(Krakau)"
+  - "https://muzeumkrakowa.pl/en/branches/town-hall-tower"
+  - "https://muzeumkrakowa.pl/aktualnosci/planowana-zmiana-cennikow-biletow-na-wystawach-stalych-w-oddzialach-muzeum-krakowa"
+unmodelled: []
+notes: |
+  A Gothic tower of brick and stone, 70 m high, that leans by 55 cm since a storm of 1703. The way up is 110 steep stone steps through
+  four floors, with the clock's works at the top; the top floor was opened in 2003 by the German article. The two stone lions at the
+  door came from a palace in Pławowice. The restoration of 1962-1966, led by Wiktor Zin and Władysław Grabski,
+  made the bay windows and a vault anew.
