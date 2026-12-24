@@ -442,6 +442,10 @@ function SyncLogDialog({ logId, onClose }: SyncLogDialogProps) {
               <Tile value={log.total_errors} label="Errors" bg={log.total_errors > 0 ? 'error.light' : 'background.shade100'} />
             </Box>
 
+            {log.closing_line && (
+              <Typography variant="body2" sx={{ mb: 2, overflowWrap: 'anywhere' }}>{log.closing_line}</Typography>
+            )}
+
             {skippedNotes(log).map(({ label, reason }) => (
               <Typography key={label} variant="body2" color="text.secondary" sx={{ mb: 2 }}>
                 {label}: {reason}

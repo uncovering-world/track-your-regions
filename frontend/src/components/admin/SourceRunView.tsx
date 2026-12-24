@@ -135,12 +135,11 @@ export function SourceRunView({ run }: { run: SourceRun }) {
       )}
       {run.justCompleted && (
         <Alert severity="success" sx={{ mb: 2 }} onClose={run.dismissCompleted}>
-          {/* A repair and a component search end with their own count, and
-              that sentence is the whole of what an admin wants from them.
-              Which kind ended is the server's word (`kind`), not a memory of
-              which button was pressed, so a reload mid-run cannot make one
-              end in a sync's sentence. */}
-          {RUN_WORDS[status?.kind ?? 'sync'].finished(status?.statusMessage)}
+          {/* Every kind ends with its run's own closing line. Which kind ended
+              is the server's word (`kind`), not a memory of which button was
+              pressed, so a reload mid-run cannot make one end in a sync's
+              sentence. */}
+          {RUN_WORDS[status?.kind ?? 'sync'].finished(status?.statusMessage, status?.dryRun === true)}
         </Alert>
       )}
     </>

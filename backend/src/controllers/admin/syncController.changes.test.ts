@@ -51,7 +51,7 @@ const LOG_ROW = {
   total_curated_conflicts: 0, total_held: 0, total_filtered: 0, total_errors: 0, mode: 'live',
   detection_skipped_reason: null, withdrawal_skipped_reason: null, admission_sweep_skipped_reason: null, triggered_by: 1, triggered_by_name: 'admin',
   has_changeset: true, changeset_lost: false, stopped_by_restart: false, error_details: null,
-  pass_log_id: null, pass_source_name: null,
+  pass_log_id: null, pass_source_name: null, status_message: 'Complete: 0 created, 3 updated',
 };
 
 describe('sync log queries', () => {
@@ -106,6 +106,22 @@ describe('sync log queries', () => {
     }
     expect(list.json.mock.calls[0][0].logs[0].stopped_by_restart).toBe(true);
     expect(detail.json.mock.calls[0][0].stopped_by_restart).toBe(true);
+  });
+
+  it.each([
+    ['success', 'Complete: 0 created, 3 updated'],
+    ['partial', 'Complete: 0 created, 3 updated'],
+    ['failed', null],
+    ['cancelled', null],
+    ['running', null],
+  ])('says a %s run\'s closing line only where the run completed (#3556)', async (status, line) => {
+    mockedQuery.mockReset();
+    mockedQuery.mockResolvedValueOnce({ rows: [{ ...LOG_ROW, status }] });
+    const detail = makeRes();
+
+    await answerRoute(getSyncLogDetailsRoute, makeReq(), detail as never);
+
+    expect(detail.json.mock.calls[0][0].closing_line).toBe(line);
   });
 });
 

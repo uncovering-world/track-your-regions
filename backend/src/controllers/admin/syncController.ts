@@ -506,6 +506,7 @@ const SYNC_LOG_COLUMNS_SQL = `
       l.detection_skipped_reason,
       l.withdrawal_skipped_reason,
       l.admission_sweep_skipped_reason,
+      l.status_message,
       ${actorIdSql('l.triggered_by')} AS triggered_by,
       ${actorNameSql('TRUE')} AS triggered_by_name,
       -- A run from before change provenance: its total_updated counted every

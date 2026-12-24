@@ -42,6 +42,7 @@ function log(overrides: Partial<SyncLog> = {}) {
     detection_skipped_reason: null,
     withdrawal_skipped_reason: null,
     admission_sweep_skipped_reason: null,
+    closing_line: null,
     has_changeset: false,
     changeset_lost: false,
     stopped_by_restart: false,

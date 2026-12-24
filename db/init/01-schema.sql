@@ -2836,7 +2836,7 @@ ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS progress_total INTEGER
 ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS progress_at TIMESTAMPTZ;
 
 COMMENT ON COLUMN experience_sync_logs.phase IS 'The phase the run was last in while it ran: fetching or processing. Written with its progress (#1131) and left as it stood when the row closed, so a run the startup sweep closed says whether it had got past collecting from the source. NULL on runs from before the column.';
-COMMENT ON COLUMN experience_sync_logs.status_message IS 'The line the admin panel shows over the running bar, as the run last wrote it.';
+COMMENT ON COLUMN experience_sync_logs.status_message IS 'The line the admin panel shows over the running bar, as the run last wrote it. On a completed run (success or partial) it is the closing line, which the run history shows.';
 COMMENT ON COLUMN experience_sync_logs.current_item IS 'The object the run was on when it last wrote its progress; empty between objects.';
 COMMENT ON COLUMN experience_sync_logs.progress_done IS 'Items the run had gone through when it last wrote its progress.';
 COMMENT ON COLUMN experience_sync_logs.progress_total IS 'Items the run was given to go through; 0 while it is still collecting. The startup sweep closes a killed run with this as its total_fetched, the figure a failed run closes with.';

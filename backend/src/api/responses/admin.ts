@@ -280,6 +280,8 @@ export const SyncLog = z.strictObject({
     .describe('Why the run withdrew none of the works where it no longer places them, or none in part of what it writes: the works coverage floor refused it (ADR-0044), or the floor over the venues this source holds a record of and does not write, where the museums the run writes still withdrew (#3236); both joined where both failed.'),
   admission_sweep_skipped_reason: z.string().nullable()
     .describe("Why the run's admission sweep delisted nothing its own rule would have: cancelled, errors, nothing admitted, or an admitted set below half the previous one (ADR-0024)."),
+  closing_line: z.string().nullable()
+    .describe('What the run said as it completed: its counts, what it left unread and why, and what the steps after it did. Null on a run that failed, was cancelled or is still going.'),
   triggered_by: z.number().int().nullable().describe('The admin who started the run; null once they asked for their account to be deleted.'),
   triggered_by_name: z.string().nullable(),
   has_changeset: z.boolean().describe('False on runs that predate change provenance, whose counters mean something else.'),

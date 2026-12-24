@@ -14,16 +14,18 @@ interface RunWords {
   subject: string;
   /** The chip while it runs; a sync says whether it writes. */
   running: (dryRun: boolean) => string;
-  /** The alert once it has finished, from the run's own last words. */
-  finished: (message: string | undefined) => string;
+  /** The alert once it has finished, from the run's own last words; a sync says whether it wrote. */
+  finished: (message: string | undefined, dryRun: boolean) => string;
 }
 
 export const RUN_WORDS: Record<RunKind, RunWords> = {
   sync: {
     subject: 'The sync',
     running: (dryRun) => (dryRun ? 'Previewing...' : 'Syncing...'),
-    finished: () => 'Sync completed. Every place it wrote is in its regions already. '
-      + 'Check the status chip if it reports Partial.',
+    finished: (message, dryRun) => [
+      dryRun ? 'Preview completed. It wrote nothing.' : 'Sync completed. Every place it wrote is in its regions already.',
+      ...(message ? [`${message.replace(/\.$/, '')}.`] : []),
+    ].join(' '),
   },
   repair: {
     subject: 'The picture repair',
