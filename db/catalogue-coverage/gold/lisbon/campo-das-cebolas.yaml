@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: campo-das-cebolas
+ids: {wikidata: Q133909084, osm: way/871761385}
+statements:
+  name: Campo das Cebolas
+  shape: area
+  location: {lat: 38.70865, lon: -9.1314}
+  placed_in: Portugal > Lisbon
+  construction: {from: "2015-10", until: "2018-04-14", source: "https://www.rtp.pt/noticias/economia/campo-das-cebolas-em-lisboa-reabre-hoje-requalificado-com-concertos_n1069913", note: "laid out anew, with a garden, a playground and a car park of 206 places under it; the page is of 14 April 2018"}
+  maker: {value: João Luís Carrilho da Graça, role: architect, source: "https://www.dn.pt/arquivo/diario-de-noticias/descobrir-a-lisboa-pombalina-debaixo-do-campo-das-cebolas-5593841.html", note: "of the works of 2015-2018"}
+  access: open
+  visible: something
+  stood: true
+  picture: "Campo das Cebolas 01.jpg"
+  outline: {osm: way/871761385}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://www.rtp.pt/noticias/economia/campo-das-cebolas-em-lisboa-reabre-hoje-requalificado-com-concertos_n1069913"
+  - "https://www.dn.pt/arquivo/diario-de-noticias/descobrir-a-lisboa-pombalina-debaixo-do-campo-das-cebolas-5593841.html"
+  - "https://www.dn.pt/arquivo/diario-de-noticias/requalificacao-do-campo-das-cebolas-implica-arborizacao.html"
+  - "https://toponimialisboa.wordpress.com/2017/06/16/os-campos-e-o-campus/"
+unmodelled: []
+notes: |
+  A square on the river side of the old town, in front of the Casa dos Bicos. Before the works of 2015 it was a disorderly car park. The works were held up by what was found: a quay built after the earthquake of 1755,
+  with its wall and a flight of steps that is now a way into the car park, pottery and boats of the 19th century.
+  The ground was won from the river: a large stretch was filled in at the end of the 19th century, by the archaeologist in charge.
+  A map of 1650 has it under this name already, by the city's office of street names, which takes the name, Field of Onions, to come probably from the trade in greens beside the food market of the Ribeira Velha, held there from the end of the 15th century.
+  No page read says when it was first laid out, so it is stated as standing with no date.

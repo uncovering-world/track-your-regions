@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: igreja-da-conceicao-velha
+ids: {wikidata: Q5116936, osm: way/96319788}
+statements:
+  name: Church of Nossa Senhora da Conceição Velha
+  alias: [Igreja de Nossa Senhora da Conceição Velha, Igreja da Conceição Velha]
+  shape: point
+  location: {lat: 38.70885, lon: -9.13421}
+  placed_in: Portugal > Lisbon
+  within: {value: baixa, source: "https://pt.wikipedia.org/wiki/Igreja_da_Conceição_Velha", note: "near Praça do Comércio"}
+  construction:
+    - {until: "1534-03-25", source: "https://en.wikipedia.org/wiki/Church_of_Nossa_Senhora_da_Conceição_Velha", note: "the church of the Misericórdia, of which the carved portal is left"}
+    - {from: "1770", until: "", source: "https://en.wikipedia.org/wiki/Church_of_Nossa_Senhora_da_Conceição_Velha", note: "the church of today, built on that site with a new orientation and some of the old stones"}
+  maker:
+    - {value: Francisco António Ferreira, role: architect, source: "https://en.wikipedia.org/wiki/Church_of_Nossa_Senhora_da_Conceição_Velha", note: "of the church of 1770"}
+    - {value: Honorato José Correia, role: architect, source: "https://en.wikipedia.org/wiki/Church_of_Nossa_Senhora_da_Conceição_Velha", note: "of the church of 1770, with Ferreira"}
+  use: {value: church, from: "1770~", source: "https://en.wikipedia.org/wiki/Church_of_Nossa_Senhora_da_Conceição_Velha", note: "of the friars of the Order of Christ until the orders were ended in 1834"}
+  closure: {from: "2014", until: "2014-12-08", source: "https://pt.wikipedia.org/wiki/Igreja_da_Conceição_Velha", note: "for a restoration begun at the start of 2014; the page does not give the day it shut"}
+  access: {value: open, source: "https://pt.wikipedia.org/wiki/Igreja_da_Conceição_Velha", note: "a church in use; no page read gives its hours or says how to dress"}
+  visible: something
+  address: "Rua da Alfândega, Lisboa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Church_of_Nossa_Senhora_da_Conceição_Velha"
+  dedicated_to: Q90411308
+  stood: {from: "1770~", source: "https://en.wikipedia.org/wiki/Church_of_Nossa_Senhora_da_Conceição_Velha", note: "the year its building was ordered; no page read says when it was ended. It follows the church of the Misericórdia, another name on the same ground, wrecked on 1 November 1755"}
+  picture: "Exterior of Igreja de Nossa Senhora da Conceição Velha 70.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Church_of_Nossa_Senhora_da_Conceição_Velha"
+  - "https://pt.wikipedia.org/wiki/Igreja_da_Conceição_Velha"
+unmodelled: []
+notes: |
+  A church made of two that the earthquake of 1755 wrecked. The friars of Nossa Senhora da Conceição lost theirs, which stood on the site of the synagogue of the great Jewish quarter ended in 1496, and King Joseph
+  gave them the ground of the church of the Misericórdia. That one, sponsored by King Manuel I, had been partly destroyed; its brotherhood moved to the church of São Roque in 1768. Its south front with the Manueline portal was put up again as the main front of the new church.
+  On the portal Our Lady of Mercy spreads her cloak. The church has been a National Monument since 1910.

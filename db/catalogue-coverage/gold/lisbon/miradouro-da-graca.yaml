@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: miradouro-da-graca
+ids: {wikidata: Q2744066}
+statements:
+  name: Miradouro da Graça
+  alias: [Miradouro Sophia de Mello Breyner Andresen]
+  shape: point
+  location: {lat: 38.71633, lon: -9.1315}
+  placed_in: Portugal > Lisbon
+  within: {value: graca, source: "https://pt.wikipedia.org/wiki/Miradouro_Sophia_de_Mello_Breyner_Andresen", note: "on the old forecourt of the church of the convent of Graça"}
+  access: open
+  visible: something
+  address: "Largo da Graça, Lisboa"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Miradouro_Sophia_de_Mello_Breyner_Andresen"
+  stood: true
+  picture: "Miradouro da Graça.jpg"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Miradouro_Sophia_de_Mello_Breyner_Andresen"
+  - "https://www.visitlisboa.com/pt-pt/locais/miradouro-da-graca"
+unmodelled: []
+notes: |
+  A terrace under stone pines beside the church of Graça, with a café, and the view of the castle hill, the roofs of the old town and the Tagus. It now bears the name of the poet Sophia de Mello Breyner Andresen,
+  with a bust of her; the old name is still the one in use. The convent behind it was founded in 1271 and built again after the earthquake of 1755.
+  No page read says when the terrace was laid out, so it is stated as standing with no date.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rua-augusta
+ids: {wikidata: Q2304451}
+statements:
+  name: Rua Augusta
+  shape: line
+  location: {lat: 38.71097, lon: -9.13779}
+  placed_in: Portugal > Lisbon
+  within: {value: baixa, source: "https://de.wikipedia.org/wiki/Rua_Augusta", note: "its central axis, from Praça do Comércio to Rossio"}
+  length_km: {value: 0.55, source: "https://de.wikipedia.org/wiki/Rua_Augusta", note: "about 550 m"}
+  maker:
+    - {value: Eugénio dos Santos, role: architect, source: "https://de.wikipedia.org/wiki/Rua_Augusta", note: "of the plan of the quarter, with Mardel"}
+    - {value: Carlos Mardel, role: architect, source: "https://de.wikipedia.org/wiki/Rua_Augusta", note: "of the plan of the quarter, with Santos"}
+  construction: {from: "1755~", until: "", source: "https://de.wikipedia.org/wiki/Rua_Augusta", note: "with the rebuilding of the Baixa after the earthquake"}
+  access: {value: open, source: "https://de.wikipedia.org/wiki/Rua_Augusta", note: "a street for walkers, shut to cars since 28 July 1984; since the late 1980s by the Portuguese article"}
+  visible: something
+  wikipedia_url: "https://de.wikipedia.org/wiki/Rua_Augusta"
+  stood: {from: "17XX", source: "https://de.wikipedia.org/wiki/Rua_Augusta", note: "of the plan made after the earthquake of 1755; a decree of 5 November 1760 gave it its name, and no page read says when it was done"}
+  picture: "Rua Augusta from Arco Triunfal da Rua Augusta 08.jpg"
+  line: [{osm: way/126510635}, {osm: way/242840451}, {osm: way/689384704}, {osm: way/906947639}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://de.wikipedia.org/wiki/Rua_Augusta"
+  - "https://pt.wikipedia.org/wiki/Rua_Augusta_(Lisboa)"
+unmodelled: []
+notes: |
+  The main shopping street of the Baixa, with street artists, craftsmen and hawkers. It ends on Praça do Comércio under the arch that bears its name.
+  The hotel Duas Nações on its corner with Rua da Vitória opened in 1875. By the German article its owner, a Mr Wiesmann, a member of the Nazi party from 1937, made it a nest of German spies.

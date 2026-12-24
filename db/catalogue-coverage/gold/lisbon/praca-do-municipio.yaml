@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: praca-do-municipio
+ids: {wikidata: Q10353497}
+statements:
+  name: Praça do Município
+  alias: [Largo do Pelourinho, Praça de São Julião]
+  shape: area
+  location: {lat: 38.70806, lon: -9.13914}
+  placed_in: Portugal > Lisbon
+  within: {value: baixa, source: "https://pt.wikipedia.org/wiki/Praça_do_Município_(Lisboa)", note: "west of Praça do Comércio"}
+  construction:
+    - {from: "17XX", until: "17XX", source: "https://toponimialisboa.wordpress.com/2012/11/02/do-pelourinho-ao-municipio/", note: "the pillory in its middle, of the last quarter of the century"}
+    - {from: "1997", until: "1997", source: "https://pt.wikipedia.org/wiki/Praça_do_Município_(Lisboa)", note: "the pavement of black and white stone"}
+  maker:
+    - {value: Eduardo Nery, role: artist, source: "https://pt.wikipedia.org/wiki/Praça_do_Município_(Lisboa)", note: "of the pavement"}
+  access: open
+  visible: something
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Praça_do_Município_(Lisboa)"
+  stood: {from: "17XX", source: "https://toponimialisboa.wordpress.com/2012/11/02/do-pelourinho-ao-municipio/", note: "of the rebuilding of the Baixa: the city's first house on it was built from 1770 to 1774. The parish books from before the earthquake of 1755 name a Largo do Pelourinho already"}
+  picture: "Lisboa - Praça do Municipio (53856898854).jpg"
+  outline: {osm: way/96771431}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://pt.wikipedia.org/wiki/Praça_do_Município_(Lisboa)"
+  - "https://pt.wikipedia.org/wiki/Paços_do_Concelho_de_Lisboa"
+  - "https://toponimialisboa.wordpress.com/2012/11/02/do-pelourinho-ao-municipio/"
+unmodelled: []
+notes: |
+  The square of Lisbon's town hall. It was Largo do Pelourinho, the square of the pillory, until 24 March 1886, and by the Portuguese article once Praça de São Julião too. From the balcony of the town hall the republic was proclaimed on 5 October 1910, and the day is still kept here.
+  The town hall has no file of its own. The first one, to a design by Eugénio dos Santos, burnt down in the fire that broke out on 19 November 1863; the one that stands is by the architect Domingos Parente da Silva,
+  of 1865 to 1880 by the Portuguese article and of 29 October 1866 to 1875 by the city's office of street names. The sculptures over its columns are by Calmels, the great staircase by José Luís Monteiro.
+  A fire on 7 November 1996 damaged its upper floors, and the architect Silva Dias led the repair.
+  From 1897 to 1915 a lift, the Elevador do Município, had its lower station in the north-west corner.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: clube-de-fado
+ids: {wikidata: Q1103277}
+statements:
+  name: Clube de Fado
+  shape: point
+  location: {lat: 38.7096, lon: -9.13119}
+  placed_in: Portugal > Lisbon
+  within: {value: alfama, source: "https://www.clubedefado.pt/sobre-nos/", note: "beside the cathedral"}
+  founded: {from: "1995-01", source: "https://www.clubedefado.pt/sobre-nos/", note: "by the guitarist Mário Pacheco"}
+  use: {value: fado house, from: "1995-01", source: "https://www.clubedefado.pt/sobre-nos/"}
+  access: {value: open, source: "https://www.clubedefado.pt/", note: "every day from 19:30 to 01:00, live fado from 20:30 and late fado from 22:30; dinner with the fado in it at 78 EUR a person (page of December 2026, with New Year's Eve sold out)"}
+  visible: something
+  address: "Rua de São João da Praça 94, 1100-521 Lisboa"
+  website: "https://www.clubedefado.pt/"
+  wikipedia_url: "https://de.wikipedia.org/wiki/Clube_de_Fado"
+  stood: true
+  picture: "ClubedeFado.JPG"
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Clube_de_Fado"
+  - "https://www.clubedefado.pt/"
+  - "https://www.clubedefado.pt/sobre-nos/"
+unmodelled: []
+notes: |
+  A fado house with a dinner, in a building that the house says is more than three hundred years old; no page read gives its year, so it is stated as standing with no date.
+  The room is of stone, with a pointed ceiling and stone columns, and a Moorish well is still seen in it. The singing goes on between the dishes, and the
+  service stops while somebody sings. Mário Pacheco accompanied Amália Rodrigues and Alfredo Marceneiro.

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: graca
+ids: {wikidata: Q1520260}
+statements:
+  name: Graça
+  shape: area
+  location: {lat: 38.71722, lon: -9.13083}
+  placed_in: Portugal > Lisbon
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Graça,_Lisbon"
+  picture: "Buildings on Rua da Graça in Lisbon, Portugal (55138002242).jpg"
+  outline: {osm: relation/6520050}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Graça,_Lisbon"
+  - "https://pt.wikipedia.org/wiki/Graça_(Lisboa)"
+  - "https://de.wikipedia.org/wiki/Graça"
+  - "https://toponimialisboa.wordpress.com/2018/04/27/da-almofala-ao-largo-do-convento-de-nossa-senhora-da-graca/"
+  - "https://pt.wikipedia.org/wiki/Miradouro_Sophia_de_Mello_Breyner_Andresen"
+unmodelled: []
+notes: |
+  A quarter on a hill north-east of the castle, with the viewpoints Miradouro da Graça and Senhora do Monte. It has its name from the convent, given to Our Lady of Grace in 1305; before, the ground was called Almofala.
+  It grew above all in the 17th and 18th centuries, and became a popular quarter at the end of the 19th. No page read gives it a founding. The old parish of Graça had 0.35 km² by the Portuguese article.
+  It was a parish of its own: Santo André and Santa Marinha from 1835, when the two seats were put in the church of the convent of Graça, and Graça by name since 1920.
+  The reform of 2012, in force after the elections of 2013, joined it to the parish São Vicente.
+  The point of the English article (38.43, -9.07) lies far south of the city and is not used.

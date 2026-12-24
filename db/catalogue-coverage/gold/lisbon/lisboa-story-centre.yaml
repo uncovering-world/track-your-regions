@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lisboa-story-centre
+ids: {wikidata: Q1827867}
+statements:
+  name: Lisboa Story Centre
+  shape: point
+  location: {lat: 38.70755, lon: -9.13558}
+  placed_in: Portugal > Lisbon
+  within: {value: praca-do-comercio, source: "https://de.wikipedia.org/wiki/Lisboa_Story_Centre", note: "in the east wing"}
+  founded: {from: "2012-09-11", source: "https://pt.wikipedia.org/wiki/Lisboa_Story_Centre"}
+  use: {value: museum, from: "2012-09-11", source: "https://de.wikipedia.org/wiki/Lisboa_Story_Centre"}
+  access: {value: open, source: "https://www.visitlisboa.com/en/places/lisboa-story-centre-memories-of-the-city", note: "every day 10:00-19:00, last entry 17:45; free with the Lisboa Card, by https://www.lisboastorycentre.pt/pt/content/lisboa-story-centre (page read in December 2026)"}
+  visible: something
+  address: "Praça do Comércio 78-81, 1100-148 Lisboa"
+  website: "https://www.lisboastorycentre.pt/"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Lisboa_Story_Centre"
+  stood: true
+  picture: "Lisbon, view from Arco Triunfal to the Lisboa Story Centre.JPG"
+kinds:
+  history-museums: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Lisboa_Story_Centre"
+  - "https://de.wikipedia.org/wiki/Lisboa_Story_Centre"
+  - "https://www.visitlisboa.com/en/places/lisboa-story-centre-memories-of-the-city"
+  - "https://www.lisboastorycentre.pt/pt/content/lisboa-story-centre"
+unmodelled: []
+notes: |
+  The story of Lisbon told with film, sound and screens on 2200 square metres, from the myth that Ulysses founded it to modern times. The earthquake of 1 November 1755 is shown in a room where one feels it.
+  It is in the arcaded buildings put up round the square after 1755; no page read gives the year of this wing, so it is stated as standing with no date.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: praca-do-comercio
+ids: {wikidata: Q999002, osm: relation/9218842}
+statements:
+  name: Praça do Comércio
+  alias: [Terreiro do Paço, Commerce Square]
+  shape: area
+  location: {lat: 38.7075, lon: -9.13639}
+  placed_in: Portugal > Lisbon
+  within: {value: baixa, source: "https://de.wikipedia.org/wiki/Praça_do_Comércio", note: "one of the three main squares of the quarter, on the river"}
+  construction:
+    - {until: "1511", source: "https://de.wikipedia.org/wiki/Praça_do_Comércio", note: "the royal palace Paço da Ribeira, whose court the square then was"}
+    - {until: "1775-06-06", source: "https://pt.wikipedia.org/wiki/Praça_do_Comércio", note: "the bronze of King Joseph I on horseback, put up on that day"}
+    - {from: "1755~", until: "1875", source: "https://de.wikipedia.org/wiki/Praça_do_Comércio", note: "the square of today, built after the earthquake; the east tower and the arch to Rua Augusta were ended last"}
+  maker:
+    - {value: Eugénio dos Santos, role: architect, source: "https://de.wikipedia.org/wiki/Praça_do_Comércio", note: "of the buildings round the square of today"}
+    - {value: Joaquim Machado de Castro, role: artist, source: "https://pt.wikipedia.org/wiki/Praça_do_Comércio", note: "of the equestrian statue of King Joseph I, put up on 6 June 1775"}
+  use:
+    - {value: royal residence, from: "1511", until: "1755-11-01", source: "https://pt.wikipedia.org/wiki/Praça_do_Comércio", note: "King Manuel I moved here from the castle; the palace Paço da Ribeira fell with the earthquake"}
+    - {value: government offices, from: "18XX", source: "https://en.wikipedia.org/wiki/Praça_do_Comércio", note: "seat of ministries from the 19th century on"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Praça_do_Comércio"
+  stood:
+    - {from: "1511~", until: "1755-11-01", reason: destroyed, source: "https://de.wikipedia.org/wiki/Praça_do_Comércio", note: "as Terreiro do Paço, the court of the palace that was finished in 1511"}
+    - {from: "17XX", source: "https://en.wikipedia.org/wiki/Praça_do_Comércio", note: "laid out anew after the earthquake, and still called by its old name too; no page read gives the year, and the statue in its middle was put up in 1775"}
+  picture: "Plaza del Comercio, Lisboa, Portugal, 2012-05-12, DD 01-03 PAN.jpg"
+  outline: {osm: way/677181958}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Praça_do_Comércio"
+  - "https://pt.wikipedia.org/wiki/Praça_do_Comércio"
+  - "https://de.wikipedia.org/wiki/Praça_do_Comércio"
+unmodelled:
+  - fact: "King Carlos I and his son Luís Filipe were shot dead here on 1 February 1908"
+    class: person-tie
+    missing: "a person's tie to the place of death"
+notes: |
+  The great square of Lisbon, open to the Tagus on the south and with arcades on the other sides. The royal palace stood here from 1511 until the earthquake of 1 November 1755 destroyed it with its library.
+  The new square was made under the Marquis of Pombal. In its middle is King Joseph I on horseback, on the north the arch to Rua Augusta, on the river the steps Cais das Colunas.
+  King Carlos I and his son Luís Filipe were shot here on 1 February 1908. On 25 April 1974 the square saw a part of the revolution that ended the Estado Novo.
+  It was a car park until the 1990s.
+  Its size is 175 by 175 m, 30,600 square metres, in the English article, some 36,000 square metres in the Portuguese one and 170 by 170 m in the German one.
+  It has been a National Monument since 1910.

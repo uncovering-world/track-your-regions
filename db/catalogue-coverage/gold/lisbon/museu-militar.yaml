@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museu-militar
+ids: {wikidata: Q10333544, osm: way/96497160}
+statements:
+  name: Military Museum
+  alias: [Museu Militar de Lisboa, Museu de Artilharia]
+  shape: point
+  location: {lat: 38.71319, lon: -9.1242}
+  placed_in: Portugal > Lisbon
+  founded: {from: "1851-12-10", source: "https://pt.wikipedia.org/wiki/Museu_Militar_de_Lisboa", note: "by a decree of Queen Maria II, as the Artillery Museum; it had begun to be put together in 1842"}
+  construction: {from: "1726~", until: "", source: "https://www.ccdr-lvt.pt/wp-content/uploads/2026/04/portaria-212-2024-protecao-edificio-instalado-museu-militar-lisboa.pdf", note: "the arsenal rebuilt after a fire of 1726; it was altered before it was ended, after the earthquake of 1755, and work went on through the 19th century"}
+  maker:
+    - {value: Fernando de Larre, role: architect, source: "https://www.ccdr-lvt.pt/wp-content/uploads/2026/04/portaria-212-2024-protecao-edificio-instalado-museu-militar-lisboa.pdf", note: "of the west portal, from the first campaign"}
+    - {value: Pedro Alexandrino, role: artist, source: "https://www.ccdr-lvt.pt/wp-content/uploads/2026/04/portaria-212-2024-protecao-edificio-instalado-museu-militar-lisboa.pdf", note: "decorated rooms of the 18th century"}
+    - {value: Bruno José do Vale, role: artist, source: "https://www.ccdr-lvt.pt/wp-content/uploads/2026/04/portaria-212-2024-protecao-edificio-instalado-museu-militar-lisboa.pdf", note: "decorated rooms of the 18th century"}
+    - {value: José Estêvão Cancela, role: artist, source: "https://pt.wikipedia.org/wiki/Museu_Militar_de_Lisboa", note: "of the tile panels, with the three who follow"}
+    - {value: Vítor Pereira, role: artist, source: "https://pt.wikipedia.org/wiki/Museu_Militar_de_Lisboa", note: "of the tile panels"}
+    - {value: Gustavo Bordalo Pinheiro, role: artist, source: "https://pt.wikipedia.org/wiki/Museu_Militar_de_Lisboa", note: "of the tile panels"}
+    - {value: Leopoldo Batistini, role: artist, source: "https://pt.wikipedia.org/wiki/Museu_Militar_de_Lisboa", note: "of the tile panels"}
+  use:
+    - {value: arsenal, until: "", source: "https://www.ccdr-lvt.pt/wp-content/uploads/2026/04/portaria-212-2024-protecao-edificio-instalado-museu-militar-lisboa.pdf", note: "the Royal Arsenal of the Army after 1755; the tourist board has a yard and arsenal here since Manuel I, https://www.visitlisboa.com/fr/sur-turismo-lisboa/associes/museu-militar-de-lisboa"}
+    - {value: museum, from: "1851-12-10", source: "https://pt.wikipedia.org/wiki/Museu_Militar_de_Lisboa", note: "under the name of today since 1926"}
+  access: {value: open, source: "https://www.visitlisboa.com/fr/sur-turismo-lisboa/associes/museu-militar-de-lisboa", note: "Tuesday to Sunday 10:00-17:00, shut on Mondays (page read in December 2026); it gives no price"}
+  visible: something
+  address: "Largo do Museu de Artilharia, 1100-366 Lisboa"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Museu_Militar_de_Lisboa"
+  stood: {from: "17XX", source: "https://www.ccdr-lvt.pt/wp-content/uploads/2026/04/portaria-212-2024-protecao-edificio-instalado-museu-militar-lisboa.pdf", note: "the page calls it a building of the 18th century, altered before it was ended, after 1755, and handed to the Royal Arsenal"}
+  picture: "M militar lisboa.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Museu_Militar_de_Lisboa"
+  - "https://www.ccdr-lvt.pt/wp-content/uploads/2026/04/portaria-212-2024-protecao-edificio-instalado-museu-militar-lisboa.pdf"
+  - "https://www.visitlisboa.com/fr/sur-turismo-lisboa/associes/museu-militar-de-lisboa"
+  - "https://www.visitlisboa.com/pt-pt/locais/museu-militar-de-lisboa"
+unmodelled: []
+notes: |
+  The army's museum, opposite Santa Apolónia station: guns, arms, uniforms and documents, with paintings by Columbano Bordalo Pinheiro, José Malhoa and others on the walls. In the Court of the Cannons
+  26 panels of tiles tell the history of Portugal. The plaster model of the statue of King Joseph I on Praça do Comércio is here.
+  The building was put up again in the reign of John V after a fire of 1726 and reformed after 1755 before it was ended; no page read gives the year it was done.

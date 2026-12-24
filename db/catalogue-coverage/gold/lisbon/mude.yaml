@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mude
+ids: {wikidata: Q1954392, osm: relation/1396217}
+statements:
+  name: MUDE
+  alias: [Museu do Design, Museu do Design e da Moda]
+  shape: point
+  location: {lat: 38.70914, lon: -9.1367}
+  placed_in: Portugal > Lisbon
+  within: {value: baixa, source: "https://de.wikipedia.org/wiki/Museu_do_Design_e_da_Moda"}
+  founded: {from: "2009", source: "https://observador.pt/especiais/contra-obras-prazos-e-polemicas-o-edificio-historico-quer-ser-a-estrela-da-reabertura-do-mude/", note: "the year of its inauguration in the Lisbon press, and in https://www.noticiasaominuto.com/tech/3004638/mude-e-palacio-pimenta-competem-hoje-pelo-premio-museu-europeu-do-ano too; the Portuguese and the German article have 21 May 2008"}
+  construction:
+    - {from: "1920", until: "1920", source: "https://observador.pt/especiais/contra-obras-prazos-e-polemicas-o-edificio-historico-quer-ser-a-estrela-da-reabertura-do-mude/", note: "the board's panelled room of the bank; in the 1920s and 1930s the house had four floors round a hall lit from above"}
+    - {until: "1964", source: "https://observador.pt/especiais/contra-obras-prazos-e-polemicas-o-edificio-historico-quer-ser-a-estrela-da-reabertura-do-mude/", note: "three more floors, the hall closed, the vaults and the front to Rua Augusta"}
+    - {until: "1991", source: "https://observador.pt/especiais/contra-obras-prazos-e-polemicas-o-edificio-historico-quer-ser-a-estrela-da-reabertura-do-mude/", note: "the auditorium of 177 seats"}
+    - {from: "2016", until: "2024-07", source: "https://observador.pt/especiais/contra-obras-prazos-e-polemicas-o-edificio-historico-quer-ser-a-estrela-da-reabertura-do-mude/", note: "rebuilt inside for the museum, the works broken off in 2018 when the builder failed and taken up in 2021"}
+  maker:
+    - {value: Tertuliano Marques, role: architect, source: "https://observador.pt/especiais/contra-obras-prazos-e-polemicas-o-edificio-historico-quer-ser-a-estrela-da-reabertura-do-mude/", note: "of the bank's rooms of 1920"}
+    - {value: Luís Cristino da Silva, role: architect, source: "https://observador.pt/especiais/contra-obras-prazos-e-polemicas-o-edificio-historico-quer-ser-a-estrela-da-reabertura-do-mude/", note: "of the three upper floors; the page writes Cristino da Silva"}
+    - {value: António Garcia, role: designer, source: "https://observador.pt/especiais/contra-obras-prazos-e-polemicas-o-edificio-historico-quer-ser-a-estrela-da-reabertura-do-mude/", note: "of the auditorium and the café beside it"}
+    - {value: Jaime Martins Barata, role: artist, source: "https://observador.pt/especiais/contra-obras-prazos-e-polemicas-o-edificio-historico-quer-ser-a-estrela-da-reabertura-do-mude/", note: "the panel O Fomento Ultramarino e a Metrópole, of 1964, by the entrance"}
+    - {value: Guilherme Camarinha, role: artist, source: "https://observador.pt/especiais/contra-obras-prazos-e-polemicas-o-edificio-historico-quer-ser-a-estrela-da-reabertura-do-mude/", note: "the mural Epopeia dos Descobrimentos Marítimos, on the stairs to the vaults"}
+  use:
+    - {value: bank, from: "1866", until: "", source: "https://observador.pt/especiais/contra-obras-prazos-e-polemicas-o-edificio-historico-quer-ser-a-estrela-da-reabertura-do-mude/", note: "the head office of the Banco Nacional Ultramarino"}
+    - {value: museum, from: "2009", source: "https://observador.pt/especiais/contra-obras-prazos-e-polemicas-o-edificio-historico-quer-ser-a-estrela-da-reabertura-do-mude/", note: "at first on some floors only"}
+  closure: {from: "2016", until: "2024-07-25", source: "https://www.dn.pt/sociedade/ao-fim-de-oito-anos-fechado-mude-reabre-esta-quinta-feira", note: "for the rebuilding; opened again on 25 July 2024 after eight years, and the works began in 2016, by https://observador.pt/especiais/contra-obras-prazos-e-polemicas-o-edificio-historico-quer-ser-a-estrela-da-reabertura-do-mude/"}
+  access: {value: open, source: "https://www.visitlisboa.com/en/places/mude-museu-do-design", note: "from October to March Tuesday to Thursday and Sunday 10:00-18:00, Friday and Saturday 10:00-20:00; from April to September an hour longer; shut on Mondays (page read in December 2026). It gives no price: at the reopening in July 2024 it was 11 EUR, free up to 12, by https://observador.pt/especiais/contra-obras-prazos-e-polemicas-o-edificio-historico-quer-ser-a-estrela-da-reabertura-do-mude/"}
+  visible: something
+  address: "Rua Augusta 24, 1100-053 Lisboa"
+  website: "https://www.mude.pt/"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Museu_do_Design"
+  stood: {from: "17XX", source: "https://observador.pt/especiais/contra-obras-prazos-e-polemicas-o-edificio-historico-quer-ser-a-estrela-da-reabertura-do-mude/", note: "the block is of the plan made after the earthquake of 1755, and its oldest wall, on Rua da Prata, of the 18th century; the front to Rua Augusta is of 1964"}
+  picture: "MUDE 03.jpg"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Museu_do_Design"
+  - "https://de.wikipedia.org/wiki/Museu_do_Design_e_da_Moda"
+  - "https://observador.pt/especiais/contra-obras-prazos-e-polemicas-o-edificio-historico-quer-ser-a-estrela-da-reabertura-do-mude/"
+  - "https://www.dn.pt/sociedade/ao-fim-de-oito-anos-fechado-mude-reabre-esta-quinta-feira"
+  - "https://www.noticiasaominuto.com/tech/3004638/mude-e-palacio-pimenta-competem-hoje-pelo-premio-museu-europeu-do-ano"
+  - "https://www.visitlisboa.com/en/places/mude-museu-do-design"
+unmodelled: []
+notes: |
+  The city's museum of design and fashion, in the old head office of a bank for the Portuguese colonies. It keeps furniture, everyday things and haute couture; the core is the collection that the city bought from Francisco Capelo in 2002.
+  In June 2026 it was still open, with more than 18,000 pieces, and in the running for the European Museum of the Year. The board's room, the bank's counter and the vaults are parts of the visit.
+  A design museum with a part of the collection had been in the Centro Cultural de Belém from 1999 to 2006, by the German article.

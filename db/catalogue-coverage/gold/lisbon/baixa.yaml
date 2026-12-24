@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baixa
+ids: {wikidata: Q804032}
+statements:
+  name: Baixa
+  alias: [Baixa Pombalina, Lisboa Pombalina, Pombaline Baixa]
+  shape: area
+  location: {value: {lat: 38.71139, lon: -9.13722}, source: "https://en.wikipedia.org/wiki/Lisbon_Baixa", note: "in the middle of the grid of streets; Wikidata's (38.71341, -9.13876) is at Rossio, its northern end"}
+  placed_in: Portugal > Lisbon
+  founded: {from: "1755~", source: "https://de.wikipedia.org/wiki/Baixa_von_Lissabon", note: "ordered right after the earthquake of 1755, which had laid the old quarter waste; built anew under the Marquis of Pombal"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lisbon_Baixa"
+  picture: "View from the Santa Justa Lift.jpg"
+  outline: {osm: way/394631209}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lisbon_Baixa"
+  - "https://pt.wikipedia.org/wiki/Baixa_de_Lisboa"
+  - "https://de.wikipedia.org/wiki/Baixa_von_Lissabon"
+unmodelled: []
+notes: |
+  The low town between Praça do Comércio and Rossio, laid out in straight streets after the earthquake of 1755. It bears the name of the Marquis of Pombal, prime minister
+  of King Joseph I, who took the lead in the rebuilding. The houses have a frame of timber inside, the gaiola pombalina, made to spread the force of an earthquake.
+  Portugal put it on its tentative list for World Heritage on 7 December 2004, and in 2023 the city asked the national commission for UNESCO to put it forward. It is not on the list.
+  Its area is some 255 ha in the Portuguese article and 235,620 square metres in the German one, two very different grounds.

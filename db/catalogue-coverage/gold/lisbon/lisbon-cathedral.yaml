@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lisbon-cathedral
+ids: {wikidata: Q432290, osm: way/96319699}
+statements:
+  name: Lisbon Cathedral
+  alias: [Sé de Lisboa, Sé Patriarcal de Lisboa, Santa Maria Maior de Lisboa]
+  shape: point
+  location: {lat: 38.70985, lon: -9.13298}
+  placed_in: Portugal > Lisbon
+  within: {value: alfama, source: "https://en.wikipedia.org/wiki/Alfama", note: "named among the churches of Alfama, on the west of the quarter"}
+  construction:
+    - {from: "1147", until: "12XX", source: "https://www.sedelisboa.pt/historia/", note: "the Romanesque church; ended in the first decades of the 13th century"}
+    - {from: "1279", until: "1325", source: "https://en.wikipedia.org/wiki/Lisbon_Cathedral", note: "the Gothic cloister, ordered by King Denis at the end of the 13th century: the years are those of his reign, by https://castelodesaojorge.pt/en/castle/national-monument/the-castelo-de-sao-jorge/ ; the Portuguese article has burials in its chapels from 1302"}
+    - {from: "1324~", until: "1324~", source: "https://pt.wikipedia.org/wiki/Sé_de_Lisboa", note: "the chapel of the merchant Bartolomeu Joanes, by the entrance"}
+    - {from: "133X~", until: "14XX", source: "https://pt.wikipedia.org/wiki/Sé_de_Lisboa", note: "the Gothic east end with its ambulatory, begun under Afonso IV, possibly in the 1330s, and ended at the beginning of the 15th century under John I"}
+    - {from: "1649", until: "1649", source: "https://www.sedelisboa.pt/edificio/", note: "the sacristy"}
+    - {from: "1761", until: "1785", source: "https://www.sedelisboa.pt/historia/", note: "the chapel of the Holy Sacrament, built again after the earthquake"}
+    - {from: "1769", until: "1771", source: "https://www.sedelisboa.pt/historia/", note: "the south tower, the roof of the nave and the new chancel, after the earthquake"}
+    - {from: "1902", until: "1940", source: "https://pt.wikipedia.org/wiki/Sé_de_Lisboa", note: "the rebuilding in a medieval manner: the vault of the nave, the rose window and the battlements are of it, by https://www.sedelisboa.pt/historia/"}
+    - {from: "1952", until: "1952", source: "https://www.sedelisboa.pt/edificio/", note: "the high choir, on beams of concrete"}
+  maker:
+    - {value: Mestre Roberto, role: architect, source: "https://www.sedelisboa.pt/historia/", note: "of the first church"}
+    - {value: Marcos de Magalhães, role: architect, source: "https://www.sedelisboa.pt/edificio/", note: "of the sacristy; attributed to him only, by the Portuguese article"}
+    - {value: Reinaldo Manuel dos Santos, role: architect, source: "https://www.sedelisboa.pt/historia/", note: "of the works of 1769-1771; the page writes Reinaldo dos Santos"}
+    - {value: Augusto Fuschini, role: architect, source: "https://www.sedelisboa.pt/historia/", note: "of the works from 1902 until his death in 1911, by https://pt.wikipedia.org/wiki/Sé_de_Lisboa"}
+    - {value: António do Couto Abreu, role: architect, source: "https://www.sedelisboa.pt/historia/", note: "of the works after Fuschini"}
+  use:
+    - {value: cathedral, from: "12XX", source: "https://www.sedelisboa.pt/historia/", note: "seat of the bishop of Lisbon, later of the patriarch, and a parish church"}
+    - {value: royal pantheon, until: "1755-11-01", source: "https://en.wikipedia.org/wiki/Lisbon_Cathedral", note: "made by King Afonso IV for himself and his family in the main chapel, and destroyed with it by the earthquake"}
+  access: {value: open, source: "https://www.sedelisboa.pt/horarios/", note: "for visitors Monday to Saturday 10:00-18:00 from November to March and 9:30-19:00 from April to October, last entry half an hour before; no visits on Sundays and holy days, nor during services; the foot of the same page has other hours, 10:00-18:00 from November to April. 7 EUR, 5 EUR from 7 to 12 years, free up to 6, with the high choir, the treasury and the ambulatory; a place set apart for prayer is free, by https://www.sedelisboa.pt/bilheteira/ (pages read in December 2026)"}
+  season_rule: {value: "shut to visitors on Sundays and holy days, 25 December and 1 January", source: "https://www.sedelisboa.pt/horarios/", note: "open on the civil holidays"}
+  visible: something
+  address: "Largo da Sé, 1100-585 Lisboa"
+  website: "https://www.sedelisboa.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lisbon_Cathedral"
+  dedicated_to: Q345
+  stood: {from: "12XX", source: "https://www.sedelisboa.pt/historia/", note: "ended in the first decades of the 13th century. The earthquake of 1755 destroyed a part of it only: the chancel, the chapel of the Holy Sacrament, the roof of the nave, the south tower and the lantern tower fell"}
+  picture: "West facade of Lisbon Cathedral (retouched).jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/Lisbon_Cathedral"
+  - "https://pt.wikipedia.org/wiki/Sé_de_Lisboa"
+  - "https://de.wikipedia.org/wiki/Kathedrale_von_Lissabon"
+  - "https://en.wikipedia.org/wiki/Alfama"
+  - "https://www.sedelisboa.pt/historia/"
+  - "https://www.sedelisboa.pt/edificio/"
+  - "https://www.sedelisboa.pt/horarios/"
+  - "https://www.sedelisboa.pt/bilheteira/"
+  - "https://castelodesaojorge.pt/en/castle/national-monument/the-castelo-de-sao-jorge/"
+unmodelled:
+  - fact: "The sacristy of 1649 is not shown to visitors"
+    class: part-state
+    missing: "a state of one part of a place"
+  - fact: "Saint Anthony and the preacher António Vieira were baptised here, in the baptistery by the entrance"
+    class: person-tie
+    missing: "a person's tie to the place of baptism"
+  - fact: "King Afonso IV and Queen Beatrice, and Lopo Fernandes Pacheco with his wife Maria Vilalobos, are buried here"
+    class: person-tie
+    missing: "a person's tie to the place of burial"
+notes: |
+  The oldest church of Lisbon, begun after King Afonso Henriques took the city in 1147. Of the first church the English article counts the west front, the main and the north portal and the nave,
+  whose vault is of the 20th century; the ambulatory with its Gothic tombs came through the earthquake of 1755 too. The cloister was badly damaged, and the chapel where King Afonso IV and his family lay was destroyed.
+  The king's bones were put in new tombs by Joaquim Machado de Castro in 1781; a crib by the same sculptor, signed 1766, is here too.
+  Digs in the cloister since 1990 have found a Roman road with shops, and later remains of the Moorish town.
+  The cathedral was opened again in 1940, after the works that gave it the medieval look of today. It has been a National Monument since 1910; the infoboxes have 1907.
+  No page read says how to dress.

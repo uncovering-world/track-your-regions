@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-pantheon
+ids: {wikidata: Q1601019, osm: way/9253917}
+statements:
+  name: National Pantheon
+  alias: [Panteão Nacional, Church of Santa Engrácia, Igreja de Santa Engrácia]
+  shape: point
+  location: {lat: 38.715, lon: -9.125}
+  placed_in: Portugal > Lisbon
+  within: {value: alfama, source: "https://en.wikipedia.org/wiki/Church_of_Santa_Engrácia"}
+  construction:
+    - {from: "1570~", until: "", source: "https://www.panteaonacional.gov.pt/historia", note: "the first church, perhaps begun in 1570 and not ended when Infanta Maria died in 1577; works again under Frias from 1606. The Portuguese article has it raised in 1568"}
+    - {from: "1632", until: "", source: "https://www.panteaonacional.gov.pt/historia", note: "a new chancel for the first church, after the desecration of 1630"}
+    - {from: "1682-08-31", until: "", source: "https://www.panteaonacional.gov.pt/historia", note: "the church of today, to the plan of Antunes; at the earthquake of 1755 it was built up to the main cornice, without a roof"}
+    - {from: "1713", until: "", source: "https://www.panteaonacional.gov.pt/historia", note: "four buttresses to make the main front stronger"}
+    - {from: "1757", until: "", source: "https://www.panteaonacional.gov.pt/historia", note: "a timber roof, ordered two years after the earthquake"}
+    - {from: "1767", until: "1770", source: "https://www.panteaonacional.gov.pt/historia", note: "a new stage of the works, which left the church without its dome"}
+    - {from: "1960", until: "1966-12-07", source: "https://www.panteaonacional.gov.pt/historia", note: "the works that ended the church; the dome is of 1964-1966, by https://www.museusemonumentos.pt/pt/museus-e-monumentos/panteao-nacional"}
+  maker:
+    - {value: Nicolau de Frias, role: architect, source: "https://www.panteaonacional.gov.pt/historia", note: "of the first church, from 1606"}
+    - {value: Teodósio de Frias, role: architect, source: "https://www.panteaonacional.gov.pt/historia", note: "of the first church, from 1621"}
+    - {value: Mateus do Couto, role: architect, source: "https://www.panteaonacional.gov.pt/historia", note: "the nephew; of the chancel of 1632"}
+    - {value: João Antunes, role: architect, source: "https://www.panteaonacional.gov.pt/historia", note: "of the church of today; he died in 1712"}
+    - {value: Manuel do Couto, role: architect, source: "https://www.panteaonacional.gov.pt/historia", note: "led the works after Antunes"}
+    - {value: P. A. du Verger, source: "https://www.panteaonacional.gov.pt/historia", note: "proposed the buttresses of 1713; the page does not give his trade"}
+    - {value: Luís Amoroso Lopes, role: architect, source: "https://www.panteaonacional.gov.pt/historia", note: "of the project of 1956 that ended the church"}
+    - {value: António Duarte, role: artist, source: "https://www.panteaonacional.gov.pt/historia", note: "the statues of the main front"}
+    - {value: Leopoldo de Almeida, role: artist, source: "https://www.panteaonacional.gov.pt/historia", note: "the statues inside"}
+    - {value: Gonçalo Lyster Franco, role: designer, source: "https://www.panteaonacional.gov.pt/historia", note: "of the six empty tombs"}
+    - {value: Carlos Chambers Ramos, role: designer, source: "https://www.panteaonacional.gov.pt/historia", note: "of the ground round the church and the stairs before it"}
+  use:
+    - {value: church, until: "1681", source: "https://www.panteaonacional.gov.pt/historia", note: "the first church, seat of a parish made in 1568"}
+    - {value: military store, from: "1834", until: "1910", source: "https://www.panteaonacional.gov.pt/historia", note: "the unfinished church, for scrap and castings of the artillery"}
+    - {value: shoe factory, from: "1910-06-15", until: "1954-05", source: "https://www.panteaonacional.gov.pt/historia", note: "of the army, which held the building until then; the page does not say when the last shoe was made"}
+    - {value: national pantheon, from: "1966-12-01", source: "https://pt.wikipedia.org/wiki/Igreja_de_Santa_Engrácia", note: "the day of the inaugural mass in the article's text; its infobox has 7 December 1966, the day the works ended by https://www.panteaonacional.gov.pt/historia"}
+  not_in_worship: {from: "1681", source: "https://www.panteaonacional.gov.pt/historia", note: "the parish left when the first church fell; the church of today never opened for worship, by https://www.museusemonumentos.pt/pt/museus-e-monumentos/panteao-nacional"}
+  closure: {from: "2026-06-15", until: "2026-06-25", source: "https://www.rtp.pt/noticias/cultura/panteao-nacional-encerrado-10-dias-para-requalificacao_n1747116", note: "for works of ten days; the page of 15 June has it open again on the 25th"}
+  access: {value: open, source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/panteao-nacional", note: "Tuesday to Sunday, 10:00-18:00 from April to September with the last entry at 17:30, and 10:00-17:00 from October to March; 10 EUR (page read in December 2026). The terrace is 40 m up"}
+  season_rule: {value: "shut on 1 January, Easter Sunday, 1 May, 13 June, 24 and 25 December", source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/panteao-nacional"}
+  visible: something
+  address: "Campo de Santa Clara, 1100-471 Lisboa"
+  website: "https://www.panteaonacional.gov.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Church_of_Santa_Engrácia"
+  dedicated_to: Q32313
+  stood:
+    - {until: "1681", reason: collapsed, source: "https://www.panteaonacional.gov.pt/historia", note: "the first church: a storm brought down the chancel with a part of the walls, and it was given up. No page read says when it was finished"}
+    - {from: "1966-12-07", source: "https://www.panteaonacional.gov.pt/historia", note: "the church of today, begun in 1682 and ended then; the army used it unfinished from 1834"}
+  picture: "Exterior of Igreja de Santa Engrácia 70.jpg"
+kinds:
+  tombs-and-mausoleums: {}
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Church_of_Santa_Engrácia"
+  - "https://pt.wikipedia.org/wiki/Igreja_de_Santa_Engrácia"
+  - "https://pt.wikipedia.org/wiki/Panteão_Nacional"
+  - "https://de.wikipedia.org/wiki/Igreja_de_Santa_Engrácia"
+  - "https://www.panteaonacional.gov.pt/historia"
+  - "https://www.panteaonacional.gov.pt/monumento"
+  - "https://www.museusemonumentos.pt/pt/museus-e-monumentos/panteao-nacional"
+  - "https://www.rtp.pt/noticias/cultura/panteao-nacional-encerrado-10-dias-para-requalificacao_n1747116"
+unmodelled:
+  - fact: "The carving of the three portals is attributed to the French sculptor Claude Laprade"
+    class: attributed-maker
+    missing: "a maker held by attribution only"
+  - fact: "Amália Rodrigues, Eusébio, Almeida Garrett, Aquilino Ribeiro, Sophia de Mello Breyner Andresen, Eça de Queiroz, João de Deus, Guerra Junqueiro, Humberto Delgado and four presidents of the republic are buried here"
+    class: person-tie
+    missing: "a person's tie to the place of burial"
+notes: |
+  The church whose building took so long that "obras de Santa Engrácia" is what the Portuguese call a job that never ends. A man condemned and burnt in 1631 for robbing the first church is said to have sworn that he was as
+  innocent as it was sure that its works would never end.
+  It stood through the earthquake of 1755 unfinished, with no great damage. It had a timber roof put on two years later, and one of iron and glass after 1834, and the dome, of concrete under stone and 80 m high, is of the 1960s.
+  A law of 1916 made it the national pantheon. Six empty tombs honour, among others, Vasco da Gama, Camões and Prince Henry. Amália Rodrigues was brought here on 8 July 2001, Eusébio on 3 July 2015 and Eça de Queiroz on 8 January 2025.
+  A second item, Q141549595, is of the pantheon as an institution.

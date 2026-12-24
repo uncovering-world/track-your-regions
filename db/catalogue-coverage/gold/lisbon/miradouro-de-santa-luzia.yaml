@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: miradouro-de-santa-luzia
+ids: {wikidata: Q6837314}
+statements:
+  name: Miradouro de Santa Luzia
+  alias: [Jardim Júlio de Castilho, Jardim de Santa Luzia]
+  shape: point
+  location: {lat: 38.71169, lon: -9.13021}
+  placed_in: Portugal > Lisbon
+  within: {value: alfama, source: judgement, note: "a terrace over the roofs of Alfama; the article on the quarter names it among its viewpoints"}
+  construction: {until: "1929-07-25", source: "https://toponimialisboa.wordpress.com/2018/08/27/o-jardim-com-o-busto-de-julio-de-castilho/", note: "the garden, waste ground still in 1924"}
+  maker:
+    - {value: Costa Mota (sobrinho), role: artist, source: "https://toponimialisboa.wordpress.com/2018/08/27/o-jardim-com-o-busto-de-julio-de-castilho/", note: "of the bust of Júlio de Castilho, the writer on old Lisbon"}
+    - {value: António Quaresma, role: artist, source: "https://pt.wikipedia.org/wiki/Miradouro_de_Santa_Luzia", note: "of two panels of tiles on the south wall"}
+    - {value: Jaime Martins Barata, role: designer, source: "https://toponimialisboa.wordpress.com/2018/08/27/o-jardim-com-o-busto-de-julio-de-castilho/", note: "drew the panel of Lisbon with boats on the Tagus; the page writes Martins Barata"}
+    - {value: Victoria Pereira, role: artist, source: "https://toponimialisboa.wordpress.com/2018/08/27/o-jardim-com-o-busto-de-julio-de-castilho/", note: "painted that panel in 1939"}
+  access: open
+  visible: something
+  address: "Largo de Santa Luzia, Lisboa"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Miradouro_de_Santa_Luzia"
+  stood: {from: "1929-07-25", source: "https://toponimialisboa.wordpress.com/2018/08/27/o-jardim-com-o-busto-de-julio-de-castilho/", note: "the day the garden was opened with the bust of Júlio de Castilho"}
+  picture: "MiradouroSantaLuzia.JPG"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Miradouro_de_Santa_Luzia"
+  - "https://pt.wikipedia.org/wiki/Alfama"
+  - "https://www.visitlisboa.com/pt-pt/locais/miradouro-de-santa-luzia"
+  - "https://toponimialisboa.wordpress.com/2018/08/27/o-jardim-com-o-busto-de-julio-de-castilho/"
+unmodelled:
+  - fact: "Two panels of tiles on the south wall by António Quaresma, made at the Viúva Lamego works, show Praça do Comércio before the earthquake and the Christians storming the castle"
+    class: work-date
+    missing: "the date of a work on a place; no page read gives the year of the panels"
+notes: |
+  A terrace with a garden and a pool beside the church of Santa Luzia. It looks over Alfama and the Tagus to the dome of Santa Engrácia, the church of Santo Estêvão and the two white
+  towers of São Miguel. Tram 28 stops here. The tourist board has a kiosk with tables on it.
+  The church beside it is the seat in Portugal of the Order of Malta.

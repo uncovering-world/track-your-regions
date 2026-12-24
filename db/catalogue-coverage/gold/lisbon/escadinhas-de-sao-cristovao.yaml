@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: escadinhas-de-sao-cristovao
+statements:
+  name: Fado Vadio mural
+  alias: [Fado Vadio]
+  shape: point
+  location: {value: {lat: 38.71277, lon: -9.13617}, source: "https://www.openstreetmap.org/way/146791726", note: "the steps the mural was by, by the map"}
+  placed_in: Portugal > Lisbon
+  within: {value: mouraria, source: "https://getlisbon.com/discovering/fado-in-the-urban-art-of-lisbon/"}
+  construction: {from: "2012", until: "2012", source: "https://getlisbon.com/discovering/fado-in-the-urban-art-of-lisbon/", note: "painted by a collective of artists, on an idea of friends and residents of the parish"}
+  maker:
+    - {value: Hugo Makarov, role: artist, source: "https://getlisbon.com/discovering/fado-in-the-urban-art-of-lisbon/"}
+    - {value: Mário Belém, role: artist, source: "https://getlisbon.com/discovering/fado-in-the-urban-art-of-lisbon/"}
+    - {value: Nuno Saraiva, role: artist, source: "https://getlisbon.com/discovering/fado-in-the-urban-art-of-lisbon/"}
+    - {value: Pedro Soares Neves, role: artist, source: "https://getlisbon.com/discovering/fado-in-the-urban-art-of-lisbon/"}
+    - {value: UAT, role: artist, source: "https://getlisbon.com/discovering/fado-in-the-urban-art-of-lisbon/"}
+    - {value: Vanessa Teodoro, role: artist, source: "https://getlisbon.com/discovering/fado-in-the-urban-art-of-lisbon/"}
+  access: {value: none, source: "https://getlisbon.com/discovering/fado-in-the-urban-art-of-lisbon/", note: "gone with the house it was painted on (page of November 2026)"}
+  visible: nothing
+  address: "Escadinhas de São Cristóvão, Lisboa"
+  stood: {from: "2012", until: "", reason: demolished, source: "https://getlisbon.com/discovering/fado-in-the-urban-art-of-lisbon/", note: "the derelict house was pulled down after a fire left it about to fall; the page gives no year"}
+  picture: "Lisboa (31702147752).jpg"
+kinds:
+  public-art: {type: street-art}
+sources:
+  - "https://www.openstreetmap.org/way/146791726"
+  - "https://getlisbon.com/discovering/fado-in-the-urban-art-of-lisbon/"
+  - "https://www.visitlisboa.com/en/places/fado-vadio"
+unmodelled: []
+notes: |
+  The best known mural of fado in Lisbon, on the walls along the steps Escadinhas de São Cristóvão in Mouraria. It showed the singers Maria Severa and Fernando Maurício among people of the quarter.
+  It is gone: the house was pulled down after a fire. The tourist board's undated page still sends visitors to it.
+  The steps themselves are there. The picture is of December 2016.

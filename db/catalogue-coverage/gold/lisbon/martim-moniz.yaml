@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: martim-moniz
+ids: {wikidata: Q20716902}
+statements:
+  name: Praça Martim Moniz
+  alias: [Martim Moniz, Praça do Martim Moniz]
+  shape: area
+  location: {lat: 38.71547, lon: -9.13658}
+  placed_in: Portugal > Lisbon
+  within: {value: mouraria, source: "https://pt.wikipedia.org/wiki/Mouraria", note: "made by pulling down old streets of the quarter"}
+  construction: {until: "1997", source: "https://toponimialisboa.wordpress.com/2013/01/07/da-porta-do-heroi-martim-moniz-ate-a-rua-e-a-praca/", note: "the square laid out new, with water and signs of the taking of Lisbon"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Praça_Martim_Moniz"
+  stood: {from: "1997", source: "https://toponimialisboa.wordpress.com/2013/01/07/da-porta-do-heroi-martim-moniz-ate-a-rua-e-a-praca/", note: "made as a new space when the renewal of the quarter was ended; named by an edict of 15 December 1997. The open ground was commonly called Largo do Martim Moniz before"}
+  picture: "Largo Martim Moniz, Lisboa 03.jpg"
+  outline: {osm: relation/9218832}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Praça_Martim_Moniz"
+  - "https://pt.wikipedia.org/wiki/Praça_Martim_Moniz"
+  - "https://pt.wikipedia.org/wiki/Mouraria"
+  - "https://www.carris.pt/en/travel/carreiras/28e/"
+  - "https://observador.pt/2024/02/06/populacao-aplaude-jardim-do-mundo-no-martim-moniz-em-lisboa-mas-com-alertas/"
+  - "https://observador.pt/2026/09/30/camara-de-lisboa-falhou-prazo-para-requalificar-praca-do-martim-moniz-mas-diz-que-obra-sera-executada/"
+  - "https://toponimialisboa.wordpress.com/2013/01/07/da-porta-do-heroi-martim-moniz-ate-a-rua-e-a-praca/"
+unmodelled: []
+notes: |
+  A square where tram 28 begins, with a metro station. It is named after Martim Moniz, the knight who by tradition threw himself into a gate of the castle in 1147, kept it from shutting and was killed there.
+  The city is to make a garden of it, to the design "a garden of the world" by the landscape architects Filipa Cardoso de Menezes and Catarina Assis Pacheco, chosen in 2023. The work should have been handed over in March 2026
+  and had not begun at the end of September 2026; the city gave no new date.
+  Before it was laid out the ground had been cleared of the old streets of Mouraria.

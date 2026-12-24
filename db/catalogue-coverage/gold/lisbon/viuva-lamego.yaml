@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: viuva-lamego
+ids: {wikidata: Q10286950}
+statements:
+  name: Viúva Lamego
+  alias: [Fábrica Viúva Lamego, Fábrica de Cerâmica da Viúva Lamego]
+  shape: point
+  location: {lat: 38.72109, lon: -9.13505}
+  placed_in: Portugal > Lisbon
+  within: {value: mouraria, source: "https://pt.wikipedia.org/wiki/Mouraria", note: "the article counts Intendente as a part of the quarter; the building is in the parish Arroios"}
+  founded: {from: "1849", source: "https://pt.wikipedia.org/wiki/Fábrica_de_Cerâmica_da_Viúva_Lamego", note: "the firm, by António da Costa Lamego"}
+  construction: {from: "1849", until: "1865", source: "https://pt.wikipedia.org/wiki/Fábrica_de_Cerâmica_da_Viúva_Lamego", note: "the building with the front of painted tiles"}
+  maker: {value: Luís Ferreira, role: artist, source: "https://www.viuvalamego.com/pt/sobre/a-nossa-historia/", note: "of the tiles of the front; called Ferreira das Tabuletas"}
+  use:
+    - {value: tile factory, from: "1849", until: "193X", source: "https://pt.wikipedia.org/wiki/Fábrica_de_Cerâmica_da_Viúva_Lamego", note: "the works moved to Palma de Baixo in the 1930s and to Abrunheira, in Sintra, in 1992"}
+    - {value: shop, from: "2013", source: "https://www.avidaportuguesa.com/en/stores/intendente", note: "of another firm, A Vida Portuguesa, with Portuguese goods for the home"}
+  access: {value: open, source: "https://www.avidaportuguesa.com/en/stores/intendente", note: "the shop A Vida Portuguesa, every day 10:30-19:30 (page of December 2026). Viúva Lamego itself gives only its factory with a shop at Rua Thilo Krassman 39, Abrunheira, Sintra, by https://www.viuvalamego.com/pt/contactos/contacte-nos/"}
+  visible: something
+  address: "Largo do Intendente Pina Manique 23, 1100-285 Lisboa"
+  website: "https://www.viuvalamego.com/"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Fábrica_de_Cerâmica_da_Viúva_Lamego"
+  stood: {from: "1865", source: "https://pt.wikipedia.org/wiki/Fábrica_de_Cerâmica_da_Viúva_Lamego"}
+  picture: "Fábrica de Cerâmica da Viúva Lamego 21.jpg"
+kinds:
+  shops: {}
+  architecture: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Fábrica_de_Cerâmica_da_Viúva_Lamego"
+  - "https://pt.wikipedia.org/wiki/Mouraria"
+  - "https://www.viuvalamego.com/pt/sobre/a-nossa-historia/"
+  - "https://www.viuvalamego.com/pt/contactos/contacte-nos/"
+  - "https://www.avidaportuguesa.com/en/stores/intendente"
+unmodelled: []
+notes: |
+  The old tile works on Largo do Intendente, with a front all of painted tiles that is itself the sign of the trade: figures of Commerce and Industry stand beside the door. The potter António da Costa Lamego founded the firm in 1849;
+  after his death in 1876 his widow ran it, and it took its name from her.
+  The firm still makes tiles by hand in Sintra and no longer lists a shop in Lisbon, though one passage of the Portuguese article still tells of it. No page read says when it gave up the one here.
