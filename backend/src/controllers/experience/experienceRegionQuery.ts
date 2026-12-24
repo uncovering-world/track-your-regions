@@ -28,6 +28,7 @@ import { TODAY, type ReadDays } from '../../db/readDays.js';
 import { isNewSql, type NewBadgeReaderParam } from './experienceNewBadge.js';
 import { dangerSelectSql } from './experienceDanger.js';
 import { findsOnViewCountSql } from './siteFinds.js';
+import { shownAddressSql } from './shownAddress.js';
 import { pinsShownSql, readerPositionSql } from '../../db/placePins.js';
 import { castGroupSql, leafCountSql, showsPartsSql } from '../../db/visits.js';
 import { namingLivesSql } from '../../db/lifePlaceNames.js';
@@ -155,6 +156,7 @@ export function rowColumnsSql(
         -- whatever kind the row is under.
         ${knownWorldwideSql('e')} AS person_known_worldwide,
         ${markedLivesSql('e')} AS marked_lives,
+        ${shownAddressSql('e')},
         -- The lives Famous people's places names it by (ADR-0281), whatever
         -- kind the row is under.
         ${namingLivesSql('e')} AS naming_lives,

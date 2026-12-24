@@ -32110,6 +32110,10 @@
               "$ref": "#/components/schemas/MarkedLife"
             }
           },
+          "address": {
+            "description": "Its address, where one is known (ADR-0312). Absent in a list read as of a year it stood at another site.",
+            "$ref": "#/components/schemas/PlaceAddress"
+          },
           "is_rejected": {
             "description": "Only for a curator whose scope reaches the region.",
             "type": "boolean"
@@ -32421,6 +32425,10 @@
           },
           "inscription_typed": {
             "$ref": "#/components/schemas/InscriptionTyped"
+          },
+          "address": {
+            "description": "Its address, where one is known (ADR-0312): most often on a famous person's place.",
+            "$ref": "#/components/schemas/PlaceAddress"
           },
           "date_inscribed": {
             "description": "The year UNESCO inscribed the site, off its World Heritage membership: null for a site no membership holds, one a curator judged former (delisted), or one refused (#2068).",
@@ -41927,6 +41935,10 @@
               "$ref": "#/components/schemas/MarkedLife"
             }
           },
+          "address": {
+            "description": "Its address, where one is known (ADR-0312). Absent in a list read as of a year it stood at another site.",
+            "$ref": "#/components/schemas/PlaceAddress"
+          },
           "is_rejected": {
             "description": "Only for a curator whose scope reaches the region.",
             "type": "boolean"
@@ -42481,6 +42493,10 @@
             "items": {
               "$ref": "#/components/schemas/MarkedLife"
             }
+          },
+          "address": {
+            "description": "Its address, where one is known (ADR-0312). Absent in a list read as of a year it stood at another site.",
+            "$ref": "#/components/schemas/PlaceAddress"
           },
           "is_rejected": {
             "description": "Only for a curator whose scope reaches the region.",
@@ -45243,6 +45259,29 @@
         ],
         "additionalProperties": false,
         "description": "A curator's answer to a run that asked again about their admission pin (#1367)."
+      },
+      "PlaceAddress": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The address as it is written there, one line with no town and no country: `Palais Wilczek, Herrengasse 5`, `53 Mortimer Street`, `Галерная улица 53`."
+          },
+          "text_en": {
+            "description": "The same in English, which a reader is shown first: `Elene Akhvlediani Street 39`. Absent where the source has no English name for it.",
+            "type": "string"
+          },
+          "from_map": {
+            "description": "Only on an address read from OpenStreetMap: the surface that shows it says \"© OpenStreetMap contributors\" (ADR-0059).",
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false,
+        "description": "Where a place is, as a person says it (ADR-0312)."
       },
       "PlaceAtPoint": {
         "type": "object",

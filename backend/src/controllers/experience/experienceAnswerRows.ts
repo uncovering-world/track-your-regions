@@ -27,6 +27,7 @@ import type { HeldLines } from '../../db/subjectWriter.js';
 import type { Maker } from '@tyr/shared/makers';
 import { nameInKind, type NamingLife } from '../../db/lifePlaceNames.js';
 import { placeTimeOf, type StoredTime } from './placeTime.js';
+import { addressOf, type AddressRow } from './shownAddress.js';
 import { NO_MARKS, type PlaceMarks } from './closureMarks.js';
 
 type Membership = CheckValue<'experiences', 'source_membership'>;
@@ -197,7 +198,7 @@ interface PlacePosition {
 }
 
 /** A region list row, after `withDangerFields`. */
-export interface ExperienceListRow extends PlacePosition {
+export interface ExperienceListRow extends PlacePosition, AddressRow {
   id: number;
   name: string;
   subtitle: string | null;
@@ -275,6 +276,8 @@ export function experienceOf(row: ExperienceListRow): Experience {
     treasure_count: row.treasure_count,
     finds_count: row.finds_count,
     ...livesOf(row),
+    // Today's address is not that of the site it stood at then (#2893).
+    ...(row.stood_at ? {} : addressOf(row)),
     is_rejected: row.is_rejected,
     can_curate: row.can_curate,
     rejection_reason: row.rejection_reason,
@@ -317,7 +320,7 @@ export function notYetOf(row: NotYetRow): NotYetExperience {
 }
 
 /** The object's own read, before its regions are added. */
-export interface ExperienceDetailRow extends PlacePosition {
+export interface ExperienceDetailRow extends PlacePosition, AddressRow {
   id: number;
   source_id: number;
   external_id: string;
@@ -393,6 +396,7 @@ export function experienceDetailOf(
     image_credit: creditOf(row.image_credit),
     metadata: row.metadata,
     ...(row.inscription_typed ? { inscription_typed: true } : {}),
+    ...addressOf(row),
     date_inscribed: row.date_inscribed,
     // Whom the place commemorates and what it depicts, read from its lines (#2144, #2404, #2650).
     commemorates: servedSubjects(lines.commemorates?.value),

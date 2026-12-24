@@ -36,6 +36,7 @@ import { buildRegionQueries } from './experienceRegionQuery.js';
 import { noLongerMarkSql, noLongerQuery } from './noLongerSection.js';
 import { marksOf, marksOfPlace, withMarks } from './closureMarks.js';
 import { placeTimeSql } from './placeTime.js';
+import { shownAddressSql } from './shownAddress.js';
 import { regionTailCountsQuery } from './experienceTailQuery.js';
 import { maySeeUnreadExperience } from './experienceScope.js';
 import { readerRegionsJsonSql } from './readerRegions.js';
@@ -134,6 +135,7 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       e.metadata,
       e.metadata->'imageCredit' AS image_credit,
       ${claimedSql('e', 'metadata.inscription')} AS inscription_typed,
+      ${shownAddressSql('e')},
       -- The inscription's year is the World Heritage kind's, shown while its
       -- membership stands (#2068).
       ${inscribedYearSql('e')} AS date_inscribed,

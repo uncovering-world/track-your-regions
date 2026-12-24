@@ -271,6 +271,7 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
 
   it('says on the marker\'s row in a list who did what there and when (ADR-0280)', async () => {
     await layerOf([[KAFKA_HOME, plaque('Q905', { inscription: 'Franz Kafka lived here 1916-17' }), 14.42, 50.087]]);
+    await addressed({ [KAFKA_HOME]: { street: 'Bílkova', houseNumber: '10', readFrom: 'way/990018841' } });
     await run();
     const { rows: [region] } = await pool.query<{ id: number }>(
       "INSERT INTO regions (world_view_id, name) SELECT MIN(id), 'Prague (marker fixture)' FROM world_views RETURNING id",
@@ -284,8 +285,11 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
         params: { regionId: region.id }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
       });
       expect(experiences).toMatchObject([
-        { subtitle: null, marked_lives: [{ qid: 'Q905', label: 'Franz Kafka', acts: ['lived'], near: false, from_year: 1916, until_year: 1917 }] },
+        { subtitle: null, marked_lives: [{ qid: 'Q905', label: 'Franz Kafka', acts: ['lived'], near: false, from_year: 1916, until_year: 1917 }],
+          address: { text: 'Bílkova 10', from_map: true } },
       ]);
+      const { id } = await called(KAFKA_HOME);
+      expect((await getExperience({ params: { id }, caller: undefined })).address).toEqual({ text: 'Bílkova 10', from_map: true });
       // The same with the row under another kind of the place, as Casa Azul's is under Art Museums (#3498).
       await pool.query(
         `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curation_state)
