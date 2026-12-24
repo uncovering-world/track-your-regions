@@ -10,6 +10,7 @@
 import { Box, ListItemButton, Typography } from '@mui/material';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
+import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import type { PersonGroup } from '../../utils/personRows';
 import { plural } from '../../utils/plural';
 import { KnownWorldwideChip } from '../shared/KnownWorldwideChip';
@@ -35,7 +36,7 @@ export function PersonHeader({ person, expanded, onToggle, worldwideOnly }: Pers
         <Typography variant="body2" component="div" sx={{ fontWeight: 700 }} {...(folds ? {} : { role: 'heading', 'aria-level': 3 })}>
           {person.name}
         </Typography>
-        {person.worldwide && !worldwideOnly && <KnownWorldwideChip place={{ person_known_worldwide: true }} on="row" />}
+        {person.worldwide && !worldwideOnly && <KnownWorldwideChip place={{ kind_id: FAMOUS_PEOPLES_PLACES_KIND_ID, person_known_worldwide: true }} on="row" />}
       </Box>
       {person.who !== null && (
         <Typography variant="caption" component="div" color="text.secondary" sx={{ lineHeight: 1.3 }}>{whoWords(person.who)}</Typography>

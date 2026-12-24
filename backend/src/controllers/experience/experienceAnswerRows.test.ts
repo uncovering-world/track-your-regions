@@ -145,6 +145,12 @@ const ACROPOLIS_ROW: ExperienceListRow = {
   person_known_worldwide: false, marked_lives: null, source_membership: 'present', gone: false, missing_since: null, is_new: false,
 };
 
+/** A place Famous people's places holds, on its row under another kind: a house that is a museum too. */
+const LIFE_ROW: ExperienceListRow = {
+  ...ACROPOLIS_ROW,
+  kinds: [ACROPOLIS_IN_ARCHAEOLOGY, { ...ACROPOLIS_IN_ARCHAEOLOGY, kind_id: 11, kind_name: "Famous people's places", kind_priority: 11, type: 'residence', source_id: 14 }],
+};
+
 describe('experienceOf', () => {
   it('writes the curator-only rejection keys as absent for a reader', () => {
     const wire = JSON.parse(JSON.stringify(experienceOf(ACROPOLIS_ROW)));
@@ -158,16 +164,23 @@ describe('experienceOf', () => {
 
   it('says whose life a marker marks, the years only where they are known, and nothing on any other row (ADR-0280)', () => {
     const life = { qid: 'Q7312', label: 'Franz Schubert', description: null, acts: ['died' as const], near: false, from_year: null, until_year: 1828 };
-    const marker = experienceOf({ ...ACROPOLIS_ROW, marked_lives: [life] });
+    const marker = experienceOf({ ...LIFE_ROW, marked_lives: [life] });
     expect(marker.marked_lives).toEqual([{ qid: 'Q7312', label: 'Franz Schubert', acts: ['died'], near: false, until_year: 1828 }]);
     expect(Experience.safeParse(JSON.parse(JSON.stringify(marker))).success).toBe(true);
-    expect(experienceOf({ ...ACROPOLIS_ROW, marked_lives: null })).not.toHaveProperty('marked_lives');
+    expect(experienceOf({ ...LIFE_ROW, marked_lives: null })).not.toHaveProperty('marked_lives');
+  });
+
+  it('says nothing of a life on a place Famous people\'s places does not hold', () => {
+    const life = { qid: 'Q7312', label: 'Franz Schubert', description: null, acts: ['died' as const], near: false, from_year: null, until_year: 1828 };
+    const row = experienceOf({ ...ACROPOLIS_ROW, kinds: [ACROPOLIS_IN_ARCHAEOLOGY], marked_lives: [life], person_known_worldwide: true });
+    expect(row).not.toHaveProperty('marked_lives');
+    expect(row).not.toHaveProperty('person_known_worldwide');
   });
 
   it('says who a marked person was, and the place\'s own read says it whole (#3363)', () => {
     const description = 'Austrian dramatist and poet (1791-1872)';
     const life = { qid: 'Q154438', label: 'Franz Grillparzer', description, acts: ['lived' as const], near: false, from_year: 1812, until_year: 1813 };
-    const row = experienceOf({ ...ACROPOLIS_ROW, marked_lives: [life] });
+    const row = experienceOf({ ...LIFE_ROW, marked_lives: [life] });
     expect(row.marked_lives?.[0].who).toBe('Austrian dramatist and poet');
     expect(Experience.safeParse(JSON.parse(JSON.stringify(row))).success).toBe(true);
     const subject = { item: 'Q154438', label: 'Franz Grillparzer', articleUrl: null, description, acts: ['lived' as const], near: false };
@@ -188,11 +201,11 @@ describe('experienceOf', () => {
   });
 
   it('says that a person is known worldwide only where the row marks one who is (ADR-0277)', () => {
-    const plaque = experienceOf({ ...ACROPOLIS_ROW, person_known_worldwide: true });
+    const plaque = experienceOf({ ...LIFE_ROW, person_known_worldwide: true });
     expect(plaque.person_known_worldwide).toBe(true);
     expect(Experience.safeParse(JSON.parse(JSON.stringify(plaque))).success).toBe(true);
     for (const said of [false, null]) {
-      expect(experienceOf({ ...ACROPOLIS_ROW, person_known_worldwide: said })).not.toHaveProperty('person_known_worldwide');
+      expect(experienceOf({ ...LIFE_ROW, person_known_worldwide: said })).not.toHaveProperty('person_known_worldwide');
     }
   });
 

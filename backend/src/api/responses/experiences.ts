@@ -413,7 +413,7 @@ export const Experience = z.strictObject({
   finds_count: z.number().int()
     .describe('Finds dug up at this place, or taken from it by a confirmed link (#2242), and on view in a museum a reader may be sent to — the length of GET /:id/finds. Zero on a row with neither.'),
   person_known_worldwide: PersonKnownWorldwide.optional(),
-  marked_lives: z.array(MarkedLife).optional().describe('Only on a marker of a famous person\'s life: whose, in the marker\'s order.'),
+  marked_lives: z.array(MarkedLife).optional().describe('Only on a place of a famous person\'s life, whichever of its kinds the row is under: whose, in the marker\'s order.'),
   is_rejected: z.boolean().optional().describe('Only for a curator whose scope reaches the region.'),
   can_curate: z.boolean().optional()
     .describe('Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613).'),

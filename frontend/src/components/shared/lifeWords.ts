@@ -9,6 +9,7 @@
  */
 
 import { actWords, isMadeOfLives, LIFE_ACTS, SPENT_TIME, subjectLineParts, type LifeAct, type SubjectLinePart } from '@tyr/shared/commemorates';
+import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import type { Experience } from '../../api/experiences';
 
 /** What a marker says of one person: the acts, whether near it, and the years. */
@@ -109,13 +110,15 @@ export interface PlaceLine {
  * The line under a place's name in a list and on a hover card: its subtitle, or
  * on a famous person's place who they were and when they were there, "Austrian
  * dramatist and poet, here 1812–1813" (#3363). The years tell apart two places
- * where Kurt Gödel lived. The name says whose place it is and what happened
+ * where Kurt Gödel lived. Only in Famous people's places: Casa Azul's row among
+ * the art museums is of a museum. The name says whose place it is and what happened
  * (`lifePlaceName`), so the line names a person only where two people are there
  * and who they were is not known of each, or of none and their years differ.
  */
-export function subtitleOf(place: Pick<Experience, 'subtitle' | 'marked_lives'>): PlaceLine {
+export function subtitleOf(place: Pick<Experience, 'kind_id' | 'subtitle' | 'marked_lives'>): PlaceLine {
   if (place.subtitle?.trim()) return { subtitle: place.subtitle, saysWho: false };
-  const lives = (place.marked_lives ?? []).map(({ label, who, acts, near, from_year: from, until_year: until }) =>
+  const marked = place.kind_id === FAMOUS_PEOPLES_PLACES_KIND_ID ? place.marked_lives ?? [] : [];
+  const lives = marked.map(({ label, who, acts, near, from_year: from, until_year: until }) =>
     ({ label, who, said: { acts, near, from, until } }));
   return lives.some(({ who }) => who) ? { subtitle: whoAndWhen(lives), saysWho: true } : { subtitle: whenAlone(lives), saysWho: false };
 }

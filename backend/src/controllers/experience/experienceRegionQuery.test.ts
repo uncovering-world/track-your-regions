@@ -98,11 +98,12 @@ describe('treasure_count', () => {
  * fail here rather than ship an unused column on the aggregate read.
  */
 describe('person_known_worldwide (ADR-0277)', () => {
-  it('is read off the row\'s own membership, while it admits the place', () => {
+  it('is read off the place\'s record in Famous people\'s places, while it admits the place, whatever kind the row is under', () => {
     for (const includeChildren of [true, false]) {
       const { query, countQuery } = buildRegionQueries({ regionId: 7, includeChildren, showRejected: false, limit: 20, offset: 0 });
       expect(query).toContain(
-        `(${membershipAdmittedSql('m')} AND m.admission_code = 'famous-life' AND m.admission_evidence->>'list' = 'world') AS person_known_worldwide`,
+        `lm.kind_id = 11 AND ${membershipAdmittedSql('lm')}
+              AND lm.admission_code = 'famous-life' AND lm.admission_evidence->>'list' = 'world') AS person_known_worldwide`,
       );
       expect(countQuery).not.toContain('famous-life');
     }

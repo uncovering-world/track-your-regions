@@ -10,6 +10,7 @@
  * parse holds.
  */
 
+import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import type { MadeDate } from '@tyr/shared/lifetime';
 import { commonsFilePage } from '@tyr/shared/pictures';
 import type {
@@ -220,9 +221,9 @@ export interface ExperienceListRow extends PlacePosition {
   leaf_count: number | null;
   treasure_count: number;
   finds_count: number;
-  /** A marker of one of the world list's people (`knownWorldwideSql`). */
+  /** Famous people's places admits it for one of the world list's people (`knownWorldwideSql`). */
   person_known_worldwide: boolean | null;
-  /** Whose life a marker marks (`markedLivesSql`); null on every other place, and on a marker nobody has read. */
+  /** Whose life the place was part of (`markedLivesSql`), null where no life is held; `livesOf` keeps it to a place Famous people's places holds. */
   marked_lives: MarkedLifeRow[] | null;
   /** The lives its name in Famous people's places is made of (`namingLivesSql`). */
   naming_lives?: NamingLife[] | null;
@@ -235,6 +236,18 @@ export interface ExperienceListRow extends PlacePosition {
   is_rejected?: boolean;
   can_curate?: boolean;
   rejection_reason?: string | null;
+}
+
+/**
+ * Whose life the place was part of, on a row whose kinds hold Famous people's
+ * places, whichever of them the row is under: a list shows the place in each.
+ */
+function livesOf(row: ExperienceListRow): Pick<Experience, 'marked_lives' | 'person_known_worldwide'> {
+  if (!row.kinds?.some(kind => kind.kind_id === FAMOUS_PEOPLES_PLACES_KIND_ID)) return {};
+  return {
+    ...(row.marked_lives ? { marked_lives: row.marked_lives.map(markedLifeOf) } : {}),
+    ...(row.person_known_worldwide ? { person_known_worldwide: true as const } : {}),
+  };
 }
 
 export function experienceOf(row: ExperienceListRow): Experience {
@@ -261,8 +274,7 @@ export function experienceOf(row: ExperienceListRow): Experience {
     leaf_count: row.leaf_count,
     treasure_count: row.treasure_count,
     finds_count: row.finds_count,
-    ...(row.marked_lives ? { marked_lives: row.marked_lives.map(markedLifeOf) } : {}),
-    ...(row.person_known_worldwide ? { person_known_worldwide: true as const } : {}),
+    ...livesOf(row),
     is_rejected: row.is_rejected,
     can_curate: row.can_curate,
     rejection_reason: row.rejection_reason,
