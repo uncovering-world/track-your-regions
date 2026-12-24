@@ -313,7 +313,7 @@ Three paint properties carry the design, and each is set against a specific fail
 
 - `heatmap-radius` is **flat** (16px). It is in screen pixels, so zooming in spreads the points across more of the screen while the blur stays the same size — which is what makes a blob resolve into the structure inside it. Growing it with zoom cancels exactly that.
 - `heatmap-intensity` **rises with zoom, from well below 1**. Because the radius is fixed, each zoom level covers roughly a quarter as many points and density falls about fourfold per level — flat intensity made the layer fade out on the way in. The overview value is held low for the opposite reason: at 1 a single lone point peaked near the top of the ramp on its own, so a one-site town read the same as Rome and the continent came out a single blob. Saturated density cannot be separated by any palette, because every such pixel asks the ramp for the same value.
-- `heatmap-color` is an **inferno ramp**, cold to hot. A single hue at varying alpha can say "something is here" but not "much more here than there".
+- `heatmap-color` is **one blue** whose lightness runs the whole way ([ADR-0314](../decisions/0314-a-travellers-screen-is-the-map-and-one-still-panel-and-green-says-only-i-was-here.md) decision 4), so it says "much more here than there" and not only "something is here", and the green of a visited region reads beside it. On the dark ground the ramp is turned over, since there the light end is the strong one: `onGround(layer, mode)` in `layers.ts` gives a heat layer the ramp of its theme and hands every other layer back as it is.
 
 The handover is a cross-fade, not a threshold. `minzoom` cannot express one — MapLibre applies no fade to circle or symbol layers at a zoom bound, so markers bound to `HEATMAP_MAX_ZOOM` appeared at exactly z5 while the heat had already ramped to nothing just below it, leaving a band around z4.9 with faint heat and no markers. Both now span `MARKER_FADE_START` → `HEATMAP_MAX_ZOOM` and ramp opacity across it in opposite directions.
 
@@ -532,7 +532,7 @@ A place chosen on the map opens its card in the panel, and the list aims the car
 
 A bottom sheet over a full-height map (the panel dragged up from the screen's foot) is the other shape a phone map takes, and it is a larger change: a drag gesture, snap heights and a map that resizes under it. The stack is the shape the page already had, laid out in a column.
 
-**In the dark theme** (#2774) the panel and the boxes over the map read the theme's surface and text tokens. The bands a step off the paper — the panel's header, a kind's header, an opened card, a strip of a card's places — are `background.shade50` / `shade100` / `shade200`, which are the light theme's `grey.50` / `100` / `200` and steps above the dark paper in the dark theme; `grey.*` itself is the same light grey in both modes and put the dark theme's light text on it. The boxes over the map (the region's label, the go-to-parent button, the loading notes, the world layer's kind chips, a work's credit strip, Discover's "Select a kind" note and the outline's credit, `GroundCredit`) are `mapOverlaySurface()`, the theme's paper a little see-through. MapLibre's attribution corner, which its own stylesheet draws half-white with the page's text colour inside, takes the theme's paper and text from the theme's `MuiCssBaseline` override, on every map. The tiles stay OpenStreetMap's light ones in either theme. `darkSurfaces.test.tsx` renders each of these in both themes, with MapLibre's stylesheet loaded, and holds its words to 4.5:1 against the ground computed under them.
+**In the dark theme** (#2774) the panel and the boxes over the map read the theme's surface and text tokens. The bands a step off the paper — the panel's header, a kind's header, an opened card, a strip of a card's places — are `background.shade50` / `shade100` / `shade200`, the theme's `wash` and `washStrong` tokens (`theme/tokens.ts`), steps off the paper in both themes; `grey.*` itself is the same light grey in both modes and put the dark theme's light text on it. The boxes over the map (the region's label, the go-to-parent button, the loading notes, the world layer's kind chips, a work's credit strip, Discover's "Select a kind" note and the outline's credit, `GroundCredit`) are `mapOverlaySurface()`, the theme's paper a little see-through. MapLibre's attribution corner, which its own stylesheet draws half-white with the page's text colour inside, takes the theme's paper and text from the theme's `MuiCssBaseline` override, on every map. Map mode's tiles are OpenStreetMap's own, faded in the light theme and turned dark in the dark one (`CALM_MAP_STYLES`, `docs/tech/maplibre-patterns.md`); Discover's are the same bright ones in both. `darkSurfaces.test.tsx` renders each of these in both themes, with MapLibre's stylesheet loaded, and holds its words to 4.5:1 against the ground computed under them.
 
 ## A part's own card
 
@@ -1087,21 +1087,23 @@ When a region is clicked (selected but not yet explored), it visually "pops" fro
 
 | State | Fill opacity | Outline width | Outline opacity |
 |-------|-------------|---------------|-----------------|
-| **Selected** | 0.22 (indigo) | 2px | 0.7 |
-| **Counted** | 0.48 (emerald) | 1.2px (emerald) | 0.6 |
+| **Selected** | 0.22 (ink) | 2px | 0.7 |
+| **Counted** | 0.48 (green) | 1.2px (green) | 0.6 |
 | **Hovered sibling** | 0.16 | 1.5px | 0.6 |
-| **Somewhere in it** | 0.14 (emerald) | 1.2px (emerald) | 0.6 |
-| **Default sibling** | 0.08 | 0.75px | 0.35 |
+| **Somewhere in it** | 0.14 (green) | 1.2px (green) | 0.6 |
+| **Default sibling** | 0.08 | 0.6px | 0.28 |
 
-The `case` expression in paint functions checks selected FIRST, so even if a selected region also has `hovered` feature-state, it keeps its selected styling. A counted region's fill is checked before the hover, so hovering it does not lighten it; the hover shows in its sky-blue outline.
+The `case` expression in paint functions checks selected FIRST, so even if a selected region also has `hovered` feature-state, it keeps its selected styling. A counted region's fill is checked before the hover, so hovering it does not lighten it; the hover shows in its outline.
+
+The colours are the map's tokens (`MAP` in `frontend/src/theme/tokens.ts`), one set for each theme's ground: green for where the traveller has been, ink for the region on screen and the one under the pointer, and a quiet border for the rest. No region wears the colour its world view gave it in the editor ([ADR-0314](../decisions/0314-a-travellers-screen-is-the-map-and-one-still-panel-and-green-says-only-i-was-here.md) decision 5). The basemap under them is `CALM_MAP_STYLES[mode]` (`constants/mapStyles.ts`): OpenStreetMap's standard tiles, faded over the theme's own ground, and in the dark theme turned from light to dark.
 
 ### How a traveller's visits paint the regions
 
 Each region of the view on screen that the traveller's visits reach carries a `visited` feature state, `counted` or `somewhere` (`useMapFeatureState`, from `useVisitedRegions().visitStates`, the read of `docs/tech/experiences.md` § A region's visited state, ADR-0219 decisions 3 to 5 and 9). That is every region the read answers, ticked or not, in every view of regions. The default view draws divisions, which hold no visit. Europe in the Administrative view after Toscana, France and the Øresund Bridge were ticked:
 
-- **Counted**, a strong emerald fill: Italy, holding Toscana. A tick on a region of the counting layer counts, and so does every region above it.
-- **Somewhere in it**, a light emerald fill with the same emerald outline, so it reads as "been here" and not as unvisited: France, ticked as a whole. A place in two counted regions paints neither of them and paints the region holding both as somewhere. The Øresund Bridge paints neither Denmark nor Sweden; at the world's level it paints Europe, which Toscana counts already.
-- **Not visited**: Denmark and Sweden keep their own colour.
+- **Counted**, a strong green fill: Italy, holding Toscana. A tick on a region of the counting layer counts, and so does every region above it.
+- **Somewhere in it**, a light green fill with the same green outline, so it reads as "been here" and not as unvisited: France, ticked as a whole. A place in two counted regions paints neither of them and paints the region holding both as somewhere. The Øresund Bridge paints neither Denmark nor Sweden; at the world's level it paints Europe, which Toscana counts already.
+- **Not visited**: Denmark and Sweden keep the quiet border of every other region.
 
 The two are told apart by the fill, three times as strong, not by a hatch: MapLibre cannot drive `fill-pattern` or `line-dasharray` from a feature state. No legend is needed, since the words say the same. A region's row in the list says "Visited" or "Somewhere in France" under its name and is tinted as its fill is. The map's hover box says it too (`HoveredRegionTooltip`, `regionVisitWords` in `visitWords.ts`). Above the list, one line counts the level on screen: "Visited 2 of 48 · 1 not yet placed" in Europe, and "Visited 1 of 20" in Italy, where its second part is 0 and not said (`regionVisitCount`, ADR-0219 decision 3).
 
@@ -1135,7 +1137,7 @@ Each layer highlights its corresponding ancestor with `highlightId`, producing v
 
 | State | Fill opacity | Outline width | Outline opacity |
 |-------|-------------|---------------|-----------------|
-| **Highlighted ancestor** | 0.10 (indigo wash) | 1.5px | 0.5 |
+| **Highlighted ancestor** | 0.10 (ink wash) | 1.5px | 0.5 |
 | **Hovered sibling** | 0.08 | 1.5px | 0.5 |
 | **Default sibling** | 0.03 | 0.5px | 0.2 |
 

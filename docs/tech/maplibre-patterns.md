@@ -334,9 +334,9 @@ The ancestor context layer system naturally produces a graduated visual hierarch
 
 | Layer type | Example | Fill opacity | Outline |
 |---|---|---|---|
-| **Main tiles — selected** | Germany (selected) | 0.22 (indigo) | 2px, 0.7 |
-| **Main tiles — siblings** | Poland, Czechia | 0.08 | 0.75px, 0.35 |
-| **Context — highlighted ancestor** | Central Europe (ancestor) | 0.10 (indigo wash) | 1.5px, 0.5 |
+| **Main tiles — selected** | Germany (selected) | 0.22 (ink) | 2px, 0.7 |
+| **Main tiles — siblings** | Poland, Czechia | 0.08 | 0.6px, 0.28 |
+| **Context — highlighted ancestor** | Central Europe (ancestor) | 0.10 (ink wash) | 1.5px, 0.5 |
 | **Context — ancestor's siblings** | Western Europe, Nordic | 0.03 | 0.5px, 0.2 |
 
 This creates a clear "focus funnel" — the selected region is most prominent, its siblings provide local context, the highlighted ancestor shows "where am I in the hierarchy," and distant ancestors are barely visible background.

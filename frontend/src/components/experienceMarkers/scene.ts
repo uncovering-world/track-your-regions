@@ -5,7 +5,7 @@
  *
  * Map mode declares its layers in react-map-gl JSX and Discover calls MapLibre
  * directly, so the two had each their own copy of every value here — the ring's
- * orange and radii, the highlight's red — and a change made
+ * colour and radii, the highlight's red — and a change made
  * in one file and missed in the other failed nothing. Each map now takes these
  * definitions and adds only what is genuinely its own: Map mode the minzoom and
  * the opacity ramps of its cross-fade with the heatmap (`layers.ts`), Discover
@@ -21,6 +21,7 @@ import type { CircleLayerSpecification, SymbolLayerSpecification } from 'maplibr
 import type { HeldGround } from '../../api/experiences';
 import type { MarkerData } from './buildMarkers';
 import { UNTIL_ITS_GROUND } from './groundLayers';
+import { HOVERED_PLACE, OPEN_PLACE } from '../../theme/tokens';
 import { experienceColor } from '../../utils/kindColors';
 
 /** The three GeoJSON sources the scene is drawn from, by role. */
@@ -75,7 +76,7 @@ export const sceneMarkerLayer: CircleLayerSpecification = {
 };
 
 /**
- * The selected object's places: a red ring around a red dot. A dot at the pin
+ * The selected object's places: a dark red ring around a dot of the same red. A dot at the pin
  * of a place standing on its outline or line goes where its pin goes, at its
  * ground's zoom (`UNTIL_ITS_GROUND`): from there the place is its ground, and
  * the ground marks the selection itself (`groundLayers.ts`, #2763). Meidan Emam
@@ -90,7 +91,7 @@ export const sceneHighlightRingLayer: CircleLayerSpecification = {
     'circle-color': 'transparent',
     'circle-radius': 14,
     'circle-stroke-width': 3,
-    'circle-stroke-color': '#ef4444',
+    'circle-stroke-color': OPEN_PLACE,
     'circle-stroke-opacity': 0.8,
   },
 };
@@ -101,7 +102,7 @@ export const sceneHighlightPointLayer: CircleLayerSpecification = {
   source: SCENE_SOURCES.highlight,
   filter: UNTIL_ITS_GROUND,
   paint: {
-    'circle-color': '#ef4444',
+    'circle-color': OPEN_PLACE,
     'circle-radius': 6,
     'circle-stroke-width': 2,
     'circle-stroke-color': '#ffffff',
@@ -109,7 +110,7 @@ export const sceneHighlightPointLayer: CircleLayerSpecification = {
 };
 
 /**
- * The hover: a soft orange glow and a ring over it. Both radii are read off the
+ * The hover: a soft blue glow and a ring over it. Both radii are read off the
  * feature first, so a ring can be sized to sit outside a bubble it surrounds
  * (`buildSizedRing`); a plain point is ringed at the defaults. A ring at the pin
  * of a place standing on its outline or line goes where its pin goes, as the
@@ -122,7 +123,7 @@ export const sceneHoverGlowLayer: CircleLayerSpecification = {
   source: SCENE_SOURCES.hover,
   filter: UNTIL_ITS_GROUND,
   paint: {
-    'circle-color': '#f97316',
+    'circle-color': HOVERED_PLACE,
     'circle-radius': ['coalesce', ['get', 'hoverRadius'], 24],
     'circle-opacity': 0.18,
     'circle-blur': 0.6,
@@ -138,7 +139,7 @@ export const sceneHoverRingLayer: CircleLayerSpecification = {
     'circle-color': 'transparent',
     'circle-radius': ['coalesce', ['get', 'ringRadius'], 18],
     'circle-stroke-width': 3,
-    'circle-stroke-color': '#f97316',
+    'circle-stroke-color': HOVERED_PLACE,
     'circle-stroke-opacity': 1,
   },
 };

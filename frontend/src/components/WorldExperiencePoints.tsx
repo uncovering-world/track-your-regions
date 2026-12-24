@@ -34,13 +34,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Source, Layer, useMap } from 'react-map-gl/maplibre';
 import type * as maplibregl from 'maplibre-gl';
+import { useTheme } from '@mui/material/styles';
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   SOURCE_WORLD_POINTS, SOURCE_WORLD_HOVER,
   worldLayersFor, worldSplitIconFor,
   worldHoverGlowLayer, worldHoverRingLayer,
 } from './experienceMarkers/worldPointLayers';
-import { EMPTY_FC } from './experienceMarkers/layers';
+import { EMPTY_FC, onGround } from './experienceMarkers/layers';
 import { addSplitPinImages } from './experienceMarkers/scene';
 import {
   queryForView, sameQuestion, type ViewportBounds,
@@ -76,6 +77,7 @@ interface WorldExperiencePointsProps {
 
 export function WorldExperiencePoints({ kindId, kindNameOf }: WorldExperiencePointsProps) {
   const { current: mapRef } = useMap();
+  const { mode } = useTheme().palette;
   const { setHoverPreview } = useHoverActions();
   const { go } = useAppAddress();
   const { selectedWorldView, isCustomWorldView } = useNavigation();
@@ -243,7 +245,7 @@ export function WorldExperiencePoints({ kindId, kindNameOf }: WorldExperiencePoi
   return (
     <>
       <Source id={SOURCE_WORLD_POINTS} type="geojson" data={collection}>
-        {worldLayersFor(answer).map(layer => <Layer key={layer.id} {...layer} />)}
+        {worldLayersFor(answer).map(layer => <Layer key={layer.id} {...onGround(layer, mode)} />)}
       </Source>
 
       <Source id={SOURCE_WORLD_HOVER} type="geojson" data={hoverDataRef.current}>

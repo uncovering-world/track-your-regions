@@ -19,7 +19,7 @@
 
 import { useRef, useCallback, useState } from 'react';
 import Map, { Source, Layer, NavigationControl, type MapRef } from 'react-map-gl/maplibre';
-import { Paper, Box, CircularProgress, Typography, IconButton, Tooltip } from '@mui/material';
+import { Paper, Box, CircularProgress, Typography, IconButton, Tooltip, useTheme } from '@mui/material';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import { useNavigation } from '../hooks/useNavigation';
 import { useAppAddress } from '../hooks/useAppAddress';
@@ -34,13 +34,14 @@ import { WorldLayerControls } from './regionMap/WorldLayerControls';
 import { MapUnavailable } from './shared/MapUnavailable';
 import { ArtworkPreviewOverlay } from './regionMap/ArtworkPreviewOverlay';
 import { isWebGLAvailable } from '../utils/webgl';
-import { MAP_STYLE, OSM_ATTRIBUTION_CONTROL } from '../constants/mapStyles';
+import { CALM_MAP_STYLES, OSM_ATTRIBUTION_CONTROL } from '../constants/mapStyles';
 import { useRegionMetadata } from './regionMap/useRegionMetadata';
 import { useTileUrls } from './regionMap/useTileUrls';
 import { useMapFeatureState } from './regionMap/useMapFeatureState';
 import { useMapInteractions, WORLD_ZOOM } from './regionMap/useMapInteractions';
 import { useWorldLayer } from './regionMap/useWorldLayer';
 import { mapOverlaySurface } from '../theme/mapOverlay';
+import { MAP } from '../theme/tokens';
 import {
   hullFillPaint,
   hullOutlinePaint,
@@ -100,6 +101,8 @@ const ISLANDS_SOURCE_LAYER = 'islands';
 export function RegionMapVT() {
   const mapRef = useRef<MapRef>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
+  const { mode } = useTheme().palette;
+  const colours = MAP[mode];
 
   const {
     selectedDivision,
@@ -236,7 +239,7 @@ export function RegionMapVT() {
                 borderColor: 'divider',
                 '&:hover': {
                   backgroundColor: 'background.paper',
-                  borderColor: '#0ea5e9',
+                  borderColor: 'text.primary',
                 },
                 boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
               }}
@@ -277,7 +280,7 @@ export function RegionMapVT() {
             gap: 1.5,
           }}
         >
-          <CircularProgress size={32} sx={{ color: '#6366f1' }} />
+          <CircularProgress size={32} color="inherit" />
           <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500 }}>
             Loading map...
           </Typography>
@@ -332,7 +335,7 @@ export function RegionMapVT() {
             gap: 1.5,
           }}
         >
-          <CircularProgress size={16} sx={{ color: '#6366f1' }} />
+          <CircularProgress size={16} color="inherit" />
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             Loading regions...
           </Typography>
@@ -347,7 +350,7 @@ export function RegionMapVT() {
           zoom: WORLD_ZOOM,
         }}
         style={{ width: '100%', height: '100%' }}
-        mapStyle={MAP_STYLE}
+        mapStyle={CALM_MAP_STYLES[mode]}
         attributionControl={OSM_ATTRIBUTION_CONTROL}
         onClick={handleMapClick}
         onMouseMove={handleMouseMove}
@@ -371,13 +374,13 @@ export function RegionMapVT() {
               id={`context-${i}-fill`}
               type="fill"
               source-layer={REGIONS_SOURCE_LAYER}
-              paint={contextFillPaint(layer.highlightId)}
+              paint={contextFillPaint(layer.highlightId, colours)}
             />
             <Layer
               id={`context-${i}-outline`}
               type="line"
               source-layer={REGIONS_SOURCE_LAYER}
-              paint={contextOutlinePaint(layer.highlightId)}
+              paint={contextOutlinePaint(layer.highlightId, colours)}
             />
           </Source>
         ))}
@@ -396,28 +399,28 @@ export function RegionMapVT() {
               type="fill"
               source-layer={sourceLayerName}
               filter={['==', ['get', 'using_hull'], true]}
-              paint={hullFillPaint(selectedRegion?.id)}
+              paint={hullFillPaint(selectedRegion?.id, colours)}
             />
             <Layer
               id="region-fill"
               type="fill"
               source-layer={sourceLayerName}
               filter={['!=', ['get', 'using_hull'], true]}
-              paint={regionFillPaint(selectedRegion?.id)}
+              paint={regionFillPaint(selectedRegion?.id, colours)}
             />
             <Layer
               id="region-outline"
               type="line"
               source-layer={sourceLayerName}
               filter={['!=', ['get', 'using_hull'], true]}
-              paint={regionOutlinePaint(selectedRegion?.id, exploringParams)}
+              paint={regionOutlinePaint(selectedRegion?.id, exploringParams, colours)}
             />
             <Layer
               id="hull-outline"
               type="line"
               source-layer={sourceLayerName}
               filter={['==', ['get', 'using_hull'], true]}
-              paint={hullOutlinePaint(selectedRegion?.id, exploringParams)}
+              paint={hullOutlinePaint(selectedRegion?.id, exploringParams, colours)}
             />
           </Source>
         )}
@@ -435,13 +438,13 @@ export function RegionMapVT() {
               id="island-fill"
               type="fill"
               source-layer={ISLANDS_SOURCE_LAYER}
-              paint={islandFillPaint}
+              paint={islandFillPaint(colours)}
             />
             <Layer
               id="island-outline"
               type="line"
               source-layer={ISLANDS_SOURCE_LAYER}
-              paint={islandOutlinePaint}
+              paint={islandOutlinePaint(colours)}
             />
           </Source>
         )}
@@ -459,7 +462,7 @@ export function RegionMapVT() {
               id="root-region-border"
               type="line"
               source-layer={REGIONS_SOURCE_LAYER}
-              paint={rootRegionBorderPaint}
+              paint={rootRegionBorderPaint(colours)}
             />
           </Source>
         )}
@@ -521,8 +524,7 @@ export function RegionMapVT() {
             borderColor: 'divider',
           }}
         >
-          {/* The indigo lightened on the dark paper, where the light theme's reads at 3.4:1. */}
-          <Typography variant="subtitle2" sx={{ fontWeight: 500, color: theme => (theme.palette.mode === 'dark' ? '#a5b4fc' : '#6366f1') }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 500, color: 'text.primary' }}>
             {selectedRegion?.name}
           </Typography>
           {selectedRegion?.hasSubregions && (

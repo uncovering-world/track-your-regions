@@ -11,6 +11,7 @@ import {
   rootRegionBorderPaint,
   type ExploringParams,
 } from './layerStyles';
+import { MAP } from '../../theme/tokens';
 
 // ── Helpers ──────────────────────────────────────────────────────────
 // MapLibre case expressions have the shape:
@@ -86,8 +87,8 @@ describe('regionFillPaint', () => {
     expect(hasGetIdExpr).toBe(false);
   });
 
-  it('selected fill is indigo (#6366f1)', () => {
-    expect(selectedValue(paint!['fill-color'], 42)).toBe('#6366f1');
+  it('selected fill is ink', () => {
+    expect(selectedValue(paint!['fill-color'], 42)).toBe(MAP.light.ink);
   });
 
   it('selected fill opacity (0.22) > hover (0.16) > default (0.08), counted strongest of all', () => {
@@ -102,7 +103,7 @@ describe('regionFillPaint', () => {
     expect(hovered).toBeGreaterThan(def);
   });
 
-  it('tells a counted region from one visited somewhere at a glance, both emerald (#2653)', () => {
+  it('tells a counted region from one visited somewhere at a glance, both green (#2653)', () => {
     // Toscana counted, France ticked as a whole: the same hue, three times the fill.
     const [, counted, , somewhere, def] = caseValues(paint!['fill-opacity']);
     expect(counted).toBeGreaterThanOrEqual(3 * somewhere);
@@ -110,7 +111,7 @@ describe('regionFillPaint', () => {
     const expr = JSON.stringify(paint!['fill-opacity']);
     expect(expr).toContain('["==",["feature-state","visited"],"counted"]');
     expect(expr).toContain('["==",["feature-state","visited"],"somewhere"]');
-    expect(JSON.stringify(paint!['fill-color'])).toContain('["any",["==",["feature-state","visited"],"counted"],["==",["feature-state","visited"],"somewhere"]],"#10b981"');
+    expect(JSON.stringify(paint!['fill-color'])).toContain('["any",["==",["feature-state","visited"],"counted"],["==",["feature-state","visited"],"somewhere"]],' + JSON.stringify(MAP.light.been));
   });
 
   it('uses -1 as fallback selectedId when undefined', () => {
@@ -139,9 +140,9 @@ describe('hullFillPaint', () => {
     }
   });
 
-  it('includes visited state (emerald)', () => {
+  it('includes visited state (green)', () => {
     const colors = caseStringValues(paint!['fill-color']);
-    expect(colors).toContain('#10b981');
+    expect(colors).toContain(MAP.light.been);
   });
 });
 
@@ -150,22 +151,22 @@ describe('hullFillPaint', () => {
 describe('regionOutlinePaint — normal mode', () => {
   const paint = regionOutlinePaint(5);
 
-  it('selected outline color is darker indigo (#4f46e5)', () => {
-    expect(selectedValue(paint!['line-color'], 5)).toBe('#4f46e5');
+  it('selected outline color is ink', () => {
+    expect(selectedValue(paint!['line-color'], 5)).toBe(MAP.light.ink);
   });
 
-  it('selected width (2) > hovered (1.5) > visited (1.2) > default (0.75)', () => {
+  it('selected width (2) > hovered (1.5) > visited (1.2) > default (0.6)', () => {
     const widths = caseValues(paint!['line-width']);
-    expect(widths).toEqual([2, 1.5, 1.2, 0.75]);
+    expect(widths).toEqual([2, 1.5, 1.2, 0.6]);
   });
 
-  it('selected opacity (0.7) > hovered and visited (0.6) > default (0.35)', () => {
+  it('selected opacity (0.7) > hovered and visited (0.6) > default (0.28)', () => {
     const opacities = caseValues(paint!['line-opacity']);
-    expect(opacities).toEqual([0.7, 0.6, 0.6, 0.35]);
+    expect(opacities).toEqual([0.7, 0.6, 0.6, 0.28]);
   });
 
-  it('outlines a region visited somewhere in emerald, as a counted one, so it reads as been there', () => {
-    expect(caseStringValues(paint!['line-color'])).toContain('#059669');
+  it('outlines a region visited somewhere in green, as a counted one, so it reads as been there', () => {
+    expect(caseStringValues(paint!['line-color'])).toContain(MAP.light.been);
     expect(JSON.stringify(paint!['line-color'])).toContain('"somewhere"');
   });
 
@@ -178,10 +179,10 @@ describe('regionOutlinePaint — normal mode', () => {
 // ── regionOutlinePaint (exploration mode) ────────────────────────────
 
 describe('regionOutlinePaint — exploration mode', () => {
-  it('non-leaf: shows all children outlines in slate (#475569)', () => {
+  it('non-leaf: shows all children outlines in ink', () => {
     const exploring: ExploringParams = { active: true, hasSubregions: true };
     const paint = regionOutlinePaint(7, exploring);
-    expect(paint!['line-color']).toBe('#475569');
+    expect(paint!['line-color']).toBe(MAP.light.ink);
     expect(paint!['line-width']).toBe(1.5);
     expect(paint!['line-opacity']).toBeCloseTo(0.6, 3);
   });
@@ -190,7 +191,7 @@ describe('regionOutlinePaint — exploration mode', () => {
     const exploring: ExploringParams = { active: true, hasSubregions: false };
     const paint = regionOutlinePaint(7, exploring);
 
-    expect(paint!['line-color']).toBe('#475569');
+    expect(paint!['line-color']).toBe(MAP.light.ink);
 
     // Width: selected → 2.5, others → 0
     const widths = caseValues(paint!['line-width']);
@@ -213,12 +214,12 @@ describe('regionOutlinePaint — exploration mode', () => {
 describe('contextFillPaint', () => {
   const paint = contextFillPaint(20);
 
-  it('selected context fill is indigo', () => {
-    expect(selectedValue(paint!['fill-color'], 20)).toBe('#6366f1');
+  it('selected context fill is ink', () => {
+    expect(selectedValue(paint!['fill-color'], 20)).toBe(MAP.light.ink);
   });
 
-  it('default sibling fill is slate (#94a3b8)', () => {
-    expect(fallbackValue(paint!['fill-color'])).toBe('#94a3b8');
+  it('default sibling fill is the quiet border', () => {
+    expect(fallbackValue(paint!['fill-color'])).toBe(MAP.light.border);
   });
 
   it('selected (0.10) > hovered (0.08) > default (0.03)', () => {
@@ -243,12 +244,12 @@ describe('contextFillPaint', () => {
 describe('contextOutlinePaint', () => {
   const paint = contextOutlinePaint(20);
 
-  it('selected outline is indigo (#6366f1)', () => {
-    expect(selectedValue(paint!['line-color'], 20)).toBe('#6366f1');
+  it('selected outline is ink', () => {
+    expect(selectedValue(paint!['line-color'], 20)).toBe(MAP.light.ink);
   });
 
-  it('default sibling outline is slate (#94a3b8)', () => {
-    expect(fallbackValue(paint!['line-color'])).toBe('#94a3b8');
+  it('default sibling outline is the quiet border', () => {
+    expect(fallbackValue(paint!['line-color'])).toBe(MAP.light.border);
   });
 
   it('selected width (1.5) = hovered (1.5) > default (0.5)', () => {
@@ -273,23 +274,30 @@ describe('contextOutlinePaint', () => {
 
 describe('islandFillPaint', () => {
   it('has a very low static fill opacity (0.06)', () => {
-    expect(islandFillPaint!['fill-opacity']).toBeCloseTo(0.06, 4);
+    expect(islandFillPaint()!['fill-opacity']).toBeCloseTo(0.06, 4);
   });
 });
 
 describe('islandOutlinePaint', () => {
   it('has thin lines (0.5px)', () => {
-    expect(islandOutlinePaint!['line-width']).toBe(0.5);
+    expect(islandOutlinePaint()!['line-width']).toBe(0.5);
   });
 });
 
 describe('rootRegionBorderPaint', () => {
   it('is invisible when not hovered (width 0)', () => {
-    expect(fallbackValue(rootRegionBorderPaint!['line-width'])).toBe(0);
+    expect(fallbackValue(rootRegionBorderPaint()!['line-width'])).toBe(0);
   });
 
-  it('shows sky blue on hover', () => {
-    const colors = caseStringValues(rootRegionBorderPaint!['line-color']);
-    expect(colors).toContain('#0ea5e9');
+  it('shows ink on hover', () => {
+    const colors = caseStringValues(rootRegionBorderPaint()!['line-color']);
+    expect(colors).toContain(MAP.light.ink);
+  });
+});
+
+describe('the dark theme', () => {
+  it('draws a visited region in its own green, which reads on the dark ground', () => {
+    expect(caseStringValues(regionFillPaint(undefined, MAP.dark)!['fill-color'])).toContain(MAP.dark.been);
+    expect(caseStringValues(regionOutlinePaint(undefined, undefined, MAP.dark)!['line-color'])).toContain(MAP.dark.been);
   });
 });
