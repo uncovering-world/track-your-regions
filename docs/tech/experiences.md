@@ -10806,14 +10806,18 @@ card no read.
 **Map mode's type chips** (#589, drawn by `GroupHeader`, narrowed by `narrowGroups` in `frontend/src/components/ExperienceList/kindTypes.ts`). Map mode's list holds a group per kind, so the chips hang under an open group's header and narrow that group alone: *All* with the kind's count, then its types, each with its count. The experience context holds the choice per kind name for the region it was made in, so another region starts unnarrowed (`narrowKind`). It reads what each kind offers off the region's whole list (`kindTypeIndex` in `frontend/src/utils/kindTypeIndex.ts`: the kind's id, which labels the chips for any visitor, its types and its size), not off the part the map's view leaves, so a pan never takes a chip away. The choice the list and the map narrow by is the chosen type while the kind still offers it (`effectiveNarrowings`, the `offeredType` rule Discover follows). A type that only hidden lost places held narrows nothing, since no chip would be left to take it back. `buildExperienceMarkers` reads the same map, so a place keeps its pin only where an open kind shows it in the chosen type, and a place in two kinds keeps the other kind's colour. The open card's row stays whatever its type, and its places stay drawn by the highlight layer, which is fed whatever the base markers hold. The header then counts `n of N`.
 
 **Only people known worldwide** (#3361, `KnownWorldwideSwitch`). A checkbox above the type chips of *Famous
-people's places*, on both screens, leaves the places of people of the world list (ADR-0277). It is off until ticked, and the choice goes where the type's does.
+people's places*, on both screens, leaves the places of people of the world list (ADR-0277). A list opens with it ticked (`AS_OPENED`, #3487): they
+are enough to fill a rich city, and a visitor from abroad knows few of its other names. The choice goes where the type's does.
 
 - It reads the row's `person_known_worldwide`, so nothing is asked of the server.
 - It holds beside a type. The chips count what it leaves, and a type it leaves none of is taken back:
   a choice is written whole from what is on screen (`NarrowingOffer.active`), so clearing the box shows everybody.
 - The map's pins follow it. In Map mode a place that is an art museum too keeps the museum's pin, since the
   switch is about this kind alone. The open card's row stays.
-- It is offered only where it takes some places out and leaves some (`worldwideCount`).
+- It is offered only where it takes some places out and leaves some (`worldwideCount`), and narrows nothing elsewhere:
+  a town with nobody known worldwide opens with its own people.
+- It says how many places it leaves and of how many. In Discover, a name typed that only somebody left out has is
+  answered by saying so.
 
 ## API Endpoints
 

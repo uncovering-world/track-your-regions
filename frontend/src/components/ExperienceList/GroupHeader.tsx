@@ -95,7 +95,7 @@ export function GroupHeader({
     </ListItem>
   );
   if (!expanded || !offer || !onNarrow || (offer.types.length === 0 && offer.worldwide === null)) return header;
-  const { types, size, worldwide, active } = offer;
+  const { types, size, worldwide, total, active } = offer;
   const { type: activeType } = active;
   const onType = (type: string | null) => onNarrow({ ...active, type });
   // An open group of several types narrows to one, as Discover's list does (#589):
@@ -105,7 +105,7 @@ export function GroupHeader({
       {header}
       <Box role="group" aria-label={`Narrow ${group.kindName}`}
         sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, px: 2, py: 0.75, borderBottom: '1px solid', borderColor: 'divider' }}>
-        <KnownWorldwideSwitch count={worldwide} checked={active.worldwide} onChange={only => onNarrow({ ...active, worldwide: only })} />
+        <KnownWorldwideSwitch count={worldwide} total={total} checked={active.worldwide} onChange={only => onNarrow({ ...active, worldwide: only })} />
         {types.length > 0 && <Chip size="small" label={`All ${size}`}
           variant={activeType === null ? 'filled' : 'outlined'} color={activeType === null ? 'primary' : 'default'}
           onClick={() => onType(null)} aria-pressed={activeType === null} />}

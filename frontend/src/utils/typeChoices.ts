@@ -33,7 +33,13 @@ export interface Narrowing {
   worldwide: boolean;
 }
 
-export const NOT_NARROWED: Narrowing = { type: null, worldwide: false };
+/**
+ * How a list opens (#3487): of every type, and of people known worldwide alone where it
+ * offers that. They are enough to fill a rich city, and a visitor from abroad knows few of
+ * its other names. A town with nobody known worldwide, and every other kind, offers no
+ * such switch and opens whole.
+ */
+export const AS_OPENED: Narrowing = { type: null, worldwide: true };
 
 /**
  * The types a place is found under in its kind: the one its membership holds, or
@@ -94,6 +100,8 @@ export interface NarrowingOffer {
   size: number;
   /** How many places are of people known worldwide; null where the switch would change nothing. */
   worldwide: number | null;
+  /** How many places the list holds, narrowed by nothing. */
+  total: number;
   /** What was chosen, as far as it is still offered: a choice with nothing left to take it back narrows nothing. */
   active: Narrowing;
 }
@@ -104,5 +112,5 @@ export function narrowingOffer(rows: TypedRow[], chosen: Narrowing): NarrowingOf
   const bySwitch: Narrowing = { type: null, worldwide: chosen.worldwide && worldwide !== null };
   const left = narrowed(rows, bySwitch);
   const types = typeChoices(left);
-  return { types, size: left.length, worldwide, active: { ...bySwitch, type: offeredType(types, chosen.type) } };
+  return { types, size: left.length, worldwide, total: rows.length, active: { ...bySwitch, type: offeredType(types, chosen.type) } };
 }

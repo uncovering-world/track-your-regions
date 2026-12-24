@@ -6,7 +6,7 @@
  * never takes a chip away from under a choice.
  */
 
-import { NOT_NARROWED, narrowingOffer, type Narrowing, type NarrowingOffer, type TypedRow } from './typeChoices';
+import { AS_OPENED, narrowingOffer, type Narrowing, type NarrowingOffer, type TypedRow } from './typeChoices';
 
 export interface KindTypeEntry {
   kindId: number;
@@ -39,7 +39,7 @@ export function kindTypeIndex(
     }
   }
   return new Map([...rows].map(([name, { kindId, types }]) =>
-    [name, { kindId, offer: narrowingOffer(types, chosen.get(name) ?? NOT_NARROWED), size: types.length }]));
+    [name, { kindId, offer: narrowingOffer(types, chosen.get(name) ?? AS_OPENED), size: types.length }]));
 }
 
 /**

@@ -45,7 +45,7 @@ import { useDiscoverMap } from './useDiscoverMap';
 import { useDiscoverHover } from './useDiscoverHover';
 import { clickedPart, groundLocations, groundedRows, highlightPlaces, shouldFrameSelection, type FlownFor, type SelectedPlace } from './discoverSelection';
 import { frameFocus, frameGeoJson, smartFitBounds } from '../../utils/mapUtils';
-import { NOT_NARROWED, narrowed, narrowingOffer, type Narrowing } from '../../utils/typeChoices';
+import { AS_OPENED, narrowed, narrowingOffer, type Narrowing } from '../../utils/typeChoices';
 import type { RegionTail } from '../../hooks/useRegionTail';
 import type { RegionNoLonger } from '../../hooks/useNoLonger';
 import { tailLabel } from '../shared/tailNotice';
@@ -342,7 +342,7 @@ export function DiscoverExperienceView({
   // narrows the rows. A choice the rows no longer offer — the lost places it
   // lived on hidden again — narrows nothing, since no chip would be left to
   // take it back.
-  const [chosen, setChosen] = useState<Narrowing>(NOT_NARROWED);
+  const [chosen, setChosen] = useState<Narrowing>(AS_OPENED);
   const offer = useMemo(() => narrowingOffer(experiences, chosen), [experiences, chosen]);
   const { active: { type: activeType } } = offer;
   const typedExperiences = useMemo(() => narrowed(experiences, offer.active), [experiences, offer.active]);
@@ -391,7 +391,7 @@ export function DiscoverExperienceView({
   // Reset search and type when active view changes
   useEffect(() => {
     setSearch('');
-    setChosen(NOT_NARROWED);
+    setChosen(AS_OPENED);
   }, [activeView?.regionId, activeView?.kindId]);
 
   // A selection made on the map, which the delayed fly-to stands down for.
