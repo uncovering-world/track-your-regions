@@ -12,7 +12,7 @@
 import type { MadeDate } from '@tyr/shared/lifetime';
 import type { PoolClient } from 'pg';
 import { MEMBERSHIPS, membershipAdmittedSql, membershipOfferedSql, placeAdmittedSql } from '../../../db/membership.js';
-import { linkedForReaderSql, placeOrPartOfferedSql, publishedContentSql } from '../../../db/readerPredicates.js';
+import { linkedForReaderSql, placeOrPartOfferedSql, publishedContentSql, wholePlaceSql } from '../../../db/readerPredicates.js';
 import { madeJsonSql } from '../../../db/workColumns.js';
 import { catalogueKey, type CatalogueStatement, type CatalogueSubject } from './types.js';
 
@@ -145,11 +145,11 @@ async function readIdentifiers(client: PoolClient, ids: number[], at: At): Promi
   }
 }
 
-/** The place's periods, its own or a kind's, and its seasons. */
+/** The place's periods, its own or a kind's, and its seasons; a closure or a season of a named part of it (#3378) is not the place's. */
 async function readPeriods(client: PoolClient, ids: number[], at: At, kindSlugs: Map<number, string>): Promise<void> {
   for (const row of await rows<PeriodRow & { experience_id: number; kind_id: number | null; says: string; what: string | null }>(client,
-    `SELECT experience_id, kind_id, says, what, ${PERIOD_COLUMNS}, ${DAY_COLUMNS} FROM place_periods
-      WHERE experience_id = ANY($1::int[]) AND says IN ('stood', 'closed', 'held', 'used', 'founded', 'ruined', 'secular') ORDER BY experience_id, says, ordinal`, [ids])) {
+    `SELECT experience_id, kind_id, says, what, ${PERIOD_COLUMNS}, ${DAY_COLUMNS} FROM place_periods p
+      WHERE experience_id = ANY($1::int[]) AND ${wholePlaceSql('p')} AND says IN ('stood', 'closed', 'held', 'used', 'founded', 'ruined', 'secular') ORDER BY experience_id, says, ordinal`, [ids])) {
     const statement: CatalogueStatement = { ...periodOf(row), ...(row.says === 'used' && row.what ? { value: row.what } : {}) };
     const field = PERIOD_FIELDS[row.says]!;
     const place = at(row.experience_id);
@@ -159,7 +159,7 @@ async function readPeriods(client: PoolClient, ids: number[], at: At, kindSlugs:
   }
   const month = (value: number): string => String(value).padStart(2, '0');
   for (const row of await rows<{ experience_id: number; from_month: number; until_month: number; shifts: boolean }>(client,
-    `SELECT experience_id, from_month, until_month, shifts FROM place_seasons WHERE experience_id = ANY($1::int[]) ORDER BY experience_id, from_month`, [ids])) {
+    `SELECT experience_id, from_month, until_month, shifts FROM place_seasons s WHERE experience_id = ANY($1::int[]) AND ${wholePlaceSql('s')} ORDER BY experience_id, from_month`, [ids])) {
     add(at(row.experience_id).statements, 'season', { value: `open:${month(row.from_month)}/${month(row.until_month)}${row.shifts ? '~' : ''}` });
   }
 }

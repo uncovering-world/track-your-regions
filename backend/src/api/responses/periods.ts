@@ -97,7 +97,9 @@ const ReadFrom = z.strictObject({
   osmRef: z.string().describe('The OpenStreetMap object, `way/313659704`.'),
   openingHours: z.string().describe('Its `opening_hours` as it was read.'),
   layerAsOf: z.iso.datetime({ offset: true }).describe('The day the layer it was read from was current to.'),
-}).nullable().describe('Null on one a curator entered without a proposal.');
+}).nullable().describe('Null on one a curator entered by hand.');
+
+const OfPart = z.string().nullable().describe('The named part of the place it holds for (#3378): "the inside of the pyramid". Null for the whole place.');
 
 const Decided = {
   decidedBy: z.string().nullable().describe('The curator who confirmed or last corrected it, by name, or that their account is deleted; null where unknown.'),
@@ -107,6 +109,7 @@ const Decided = {
 
 export const PlaceClosure = z.strictObject({
   id: z.number().int().describe('Names the closure in an end or a correction; never reused.'),
+  part: OfPart,
   from: PeriodDate.nullable(),
   until: PeriodDate.nullable().describe('Its last day; null where no end is known.'),
   why: z.enum(CLOSURE_REASONS).nullable(),
@@ -119,6 +122,7 @@ export type PlaceClosure = z.infer<typeof PlaceClosure>;
 
 export const PlaceSeason = z.strictObject({
   id: z.number().int(),
+  part: OfPart,
   fromMonth: z.number().int(),
   untilMonth: z.number().int(),
   shifts: z.boolean(),
@@ -128,7 +132,7 @@ export const PlaceSeason = z.strictObject({
 export type PlaceSeason = z.infer<typeof PlaceSeason>;
 
 export const PlaceClosuresAndSeasons = z.strictObject({
-  closures: z.array(PlaceClosure).describe('Its closures, the latest first.'),
+  closures: z.array(PlaceClosure).describe('Its closures and those of its named parts, the latest entered first.'),
   seasons: z.array(PlaceSeason),
 }).describe("A place's closures and seasons as the curate dialog shows them (#2649, mock C7).");
 export type PlaceClosuresAndSeasons = z.infer<typeof PlaceClosuresAndSeasons>;

@@ -22,7 +22,7 @@
 import { periodOf, type LinkEnding, type PlaceEnding } from '@tyr/shared/lifetime';
 import type { VisitReferent } from '@tyr/shared/visits';
 import {
-  FIRST_VISIT_DAY_SQL, hasPinSql, linkSeenOnVisitSql, placeClaimableSql, publishedContentSql,
+  FIRST_VISIT_DAY_SQL, hasPinSql, linkSeenOnVisitSql, placeClaimableSql, placeClosedSql, publishedContentSql,
 } from './readerPredicates.js';
 import { stoodPeriodSql } from './readDays.js';
 import { placeStandsAtSql } from './placePins.js';
@@ -569,7 +569,8 @@ function regionMisfitFactsSql(region: string, firstDay: string, lastDay: string)
  * before the trip and the one that `begins` after it, and whether that one
  * begins after today (`ahead`); the work's time at the venue that it `left`
  * before the trip and the one it `came` for after it; and the venue's
- * `closure` over the trip, with whether it lasts past today (`ongoing`).
+ * `closure` over the trip, never one of a part of it, with whether it lasts
+ * past today (`ongoing`).
  * Each is the nearest to the trip, and absent where there is none. A trip on
  * the region `region` is told by the region's own facts
  * (`regionMisfitFactsSql`). Read
@@ -607,11 +608,11 @@ export function misfitFactsSql(place: string, link: string, firstDay: string, la
                                            'ongoing', NOT pc.ended OR pc.until_last >= current_day_index(),
                                            'ahead', pc.from_first > current_day_index())
                     FROM place_periods pc
-                   WHERE pc.experience_id = mf.at AND pc.says = 'closed' AND pc.from_year IS NOT NULL
+                   WHERE pc.experience_id = mf.at AND ${placeClosedSql('pc')} AND pc.from_year IS NOT NULL
                      AND period_meets(pc.from_first, pc.ended, pc.until_last, ${firstDay}, ${lastDay})
                      -- Named only where it is the one closure in the trip's days: of two, either may be the one that refused it.
                      AND NOT EXISTS (SELECT 1 FROM place_periods po
-                                      WHERE po.experience_id = pc.experience_id AND po.says = 'closed' AND po.id <> pc.id
+                                      WHERE po.experience_id = pc.experience_id AND ${placeClosedSql('po')} AND po.id <> pc.id
                                         AND po.from_year IS NOT NULL
                                         AND period_meets(po.from_first, po.ended, po.until_last, ${firstDay}, ${lastDay})))) END
     FROM (SELECT ${tripMisfitSql(place, link, firstDay, lastDay, region)} AS cause,

@@ -115,6 +115,13 @@ export const CLOSURE_REASON_WORDS = {
 } as const satisfies Record<ClosureReason, string>;
 
 /**
+ * How long the words may be that name the part of a place a closure or a
+ * season holds for (#3378, ADR-0321): "the inside of the pyramid". The schema
+ * holds `place_periods.part` and `place_seasons.part` to it.
+ */
+export const PART_WORDS_MAX = 100;
+
+/**
  * Whether a season's months are a season: each a month of the year, and the
  * window from the first to the last (which may wrap over the new year) leaves
  * at least one month out. Verla opens from May to September; a window from
@@ -476,9 +483,9 @@ export const isCondition = (says: PeriodSays): says is PlaceCondition => (PLACE_
 
 /**
  * What a run reports of a place: the periods in which it stood, the end of a
- * use, and the founding of the institution it is. A closure is a curator's: OpenStreetMap's `opening_hours` proposes
- * it, and only a curator's yes writes it (#2649). An occurrence has no source
- * yet (ADR-0217 decision 9).
+ * use, and the founding of the institution it is. A closure is written on a
+ * curator's word alone: a yes to what OpenStreetMap's `opening_hours` proposes
+ * (#2649), or an entry of their own (#3378). An occurrence has no source yet (ADR-0217 decision 9).
  */
 export const REPORTED_SAYS: readonly PeriodSays[] = ['stood', 'used', 'founded'];
 

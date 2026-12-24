@@ -2,7 +2,9 @@
  * What a curator says of a place's closures and seasons (#2649, ADR-0217
  * decisions 9 and 13): the answer to a proposal OpenStreetMap's opening hours
  * made (`controllers/experience/timeProposals.ts`), and the curate dialog's
- * end, correction and removal (`controllers/experience/closuresController.ts`).
+ * entry by hand, end, correction and removal
+ * (`controllers/experience/closuresController.ts`). One entered there may be of
+ * a named part of the place (#3378, ADR-0321); a proposal is of the whole.
  * Each says why from the pop-up list its surface offers (#863).
  */
 
@@ -11,15 +13,15 @@ import {
   CLOSURE_CONFIRM_REASON_CODES, CLOSURE_END_REASON_CODES,
   SEASON_CONFIRM_REASON_CODES, SEASON_REMOVE_REASON_CODES, TIME_PROPOSAL_REFUSE_REASON_CODES,
 } from '@tyr/shared/curationLog';
-import { CLOSURE_REASONS, isSeason, isValidPlaceDate } from '@tyr/shared/lifetime';
+import { CLOSURE_REASONS, isSeason, isValidPlaceDate, PART_WORDS_MAX } from '@tyr/shared/lifetime';
 import { bodyRowIdSchema } from './rowId.js';
 import { openRegionSchema, reasonsOf } from './curatorActSchemas.js';
 
 const NOTE = z.string().max(1000).optional();
 const ALWAYS = 'Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why.';
 
-/** A closure's last day as a curator gives it: "until 2027", "until December 2028". It may lie ahead. */
-const closureEndSchema = z.object({
+/** A closure's first or last day as a curator gives it: "until 2027", "until December 2028". It may lie ahead. */
+const closureDaySchema = z.object({
   year: z.number().int().min(1).max(9999),
   month: z.number().int().min(1).max(12).nullable(),
   day: z.number().int().min(1).max(31).nullable(),
@@ -39,7 +41,7 @@ export const timeProposalAnswerBodySchema = z.object({
   proposalId: bodyRowIdSchema,
   answer: z.enum(['yes', 'no']),
   why: z.enum(CLOSURE_REASONS).nullable().optional().describe('With yes on a closure: why it is closed.'),
-  until: closureEndSchema.nullable().optional()
+  until: closureDaySchema.nullable().optional()
     .describe('With yes on a closure: its last day; null where no end is known, absent for the one proposed.'),
   fromMonth: month.optional().describe('With yes on a season: its first open month, absent for the one proposed.'),
   untilMonth: month.optional().describe('With yes on a season: its last open month, absent for the one proposed.'),
@@ -60,11 +62,16 @@ export const timeProposalAnswerBodySchema = z.object({
   path: ['untilMonth'],
 });
 
+/** The part of the place a closure or a season holds for, in the curator's words, or null for the whole place. */
+const partWordsSchema = z.string().trim().min(1).max(PART_WORDS_MAX).nullable()
+  .describe('The part of the place it holds for, in words: "the inside of the pyramid". Null for the whole place.');
+
 /**
- * The curate dialog's word on one of a place's closures: `end` says it is
- * over (reopened: it ends yesterday; never closed: it goes), `correct` gives
- * its reason and end anew. A closure is named by its id, which is never
- * reused: a word sent for one since taken off finds nothing.
+ * The curate dialog's word on one of a place's closures: `add` enters one by
+ * hand, `end` says it is over (reopened: it ends yesterday; never closed: it
+ * goes), `correct` gives its reason and end anew, and its part and its start
+ * where they change. A closure is named by its id, which is never reused: a
+ * word sent for one since taken off finds nothing.
  */
 const CLOSURE_ID = z.number().int().min(1).describe('The closure, as the closures read names it.');
 
@@ -79,19 +86,32 @@ export const closureChangeBodySchema = z.discriminatedUnion('act', [
   z.object({
     act: z.literal('correct'),
     closureId: CLOSURE_ID,
+    part: partWordsSchema.optional().describe('The part of the place it holds for, or null for the whole place; absent to keep the one it has.'),
+    from: closureDaySchema.nullable().optional().describe('Its first day, or null where that is not known; absent to keep the one it has.'),
     why: z.enum(CLOSURE_REASONS).nullable(),
-    until: closureEndSchema.nullable().describe('Its last day, or null where no end is known.'),
+    until: closureDaySchema.nullable().describe('Its last day, or null where no end is known.'),
+    reasonCode: z.enum(CLOSURE_CONFIRM_REASON_CODES).describe(ALWAYS),
+    note: NOTE,
+    regionId: openRegionSchema,
+  }),
+  z.object({
+    act: z.literal('add'),
+    part: partWordsSchema,
+    from: closureDaySchema.nullable().describe('Its first day, or null where that is not known.'),
+    why: z.enum(CLOSURE_REASONS).nullable(),
+    until: closureDaySchema.nullable().describe('Its last day, or null where no end is known.'),
     reasonCode: z.enum(CLOSURE_CONFIRM_REASON_CODES).describe(ALWAYS),
     note: NOTE,
     regionId: openRegionSchema,
   }),
 ]);
 
-/** The curate dialog's word on one of a place's seasons: other months, or none at all. */
+/** The curate dialog's word on one of a place's seasons: a new one entered by hand, other months or another part, or none at all. */
 export const seasonChangeBodySchema = z.discriminatedUnion('act', [
   z.object({
     act: z.literal('correct'),
     seasonId: bodyRowIdSchema,
+    part: partWordsSchema.optional().describe('The part of the place it holds for, or null for the whole place; absent to keep the one it has.'),
     fromMonth: month,
     untilMonth: month,
     shifts: z.boolean(),
@@ -106,4 +126,14 @@ export const seasonChangeBodySchema = z.discriminatedUnion('act', [
     note: NOTE,
     regionId: openRegionSchema,
   }),
+  z.object({
+    act: z.literal('add'),
+    part: partWordsSchema,
+    fromMonth: month,
+    untilMonth: month,
+    shifts: z.boolean(),
+    reasonCode: z.enum(SEASON_CONFIRM_REASON_CODES).describe(ALWAYS),
+    note: NOTE,
+    regionId: openRegionSchema,
+  }).refine(b => isSeason(b.fromMonth, b.untilMonth), { message: 'A season leaves some months closed', path: ['untilMonth'] }),
 ]);
