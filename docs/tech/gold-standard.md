@@ -775,6 +775,11 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     page of Seoul's Arts Center gives those of its service desk alone.
   - A closing announced for a day still ahead stands in the note of `access`, and is a `closure` from the day it begins:
     N Seoul Tower, to be shut from January to March 2027.
+    A closing whose end is only announced goes on: its `closure` has no `until` before a page written after that day tells
+    of the reopening, and the note says what was announced. Havana's botanical garden was to open again on 22 December 2026.
+  - `access` rests on a page of this year or the last that shows people let in. Where only an undated or an older page
+    speaks of a house, a tour or a ride, `access` is left out, and the notes say that its state is not known and give the
+    last dated word: Havana's La Guarida. A street, a beach or a village one walks into needs no such page.
   - `access` states what holds on the day of writing. Where an exhibition or a festival replaces the ordinary ticket for
     a time, the note gives the last day of that and the ordinary price: seven monuments of Delhi let visitors in only on
     the pass of the India Biennale until 21 March 2027.
