@@ -1,7 +1,8 @@
 {
-  "read": "2026-12-23",
+  "read": "2026-12-24",
   "cities": [
     "addis-ababa",
+    "auckland",
     "bali",
     "berlin",
     "bobo-dioulasso",
@@ -19,10 +20,11 @@
   ],
   "causes": {
     "missing-famous-peoples-places": {
-      "facts": 36,
-      "subjects": 36,
+      "facts": 38,
+      "subjects": 38,
       "cities": {
         "addis-ababa": 1,
+        "auckland": 2,
         "bali": 2,
         "cape-town": 1,
         "delhi": 4,
@@ -36,10 +38,11 @@
       }
     },
     "missing-works": {
-      "facts": 71,
-      "subjects": 71,
+      "facts": 76,
+      "subjects": 76,
       "cities": {
         "addis-ababa": 1,
+        "auckland": 5,
         "bali": 2,
         "berlin": 3,
         "cairo": 7,
@@ -56,10 +59,11 @@
       }
     },
     "missing-art-museums": {
-      "facts": 111,
-      "subjects": 111,
+      "facts": 115,
+      "subjects": 115,
       "cities": {
         "addis-ababa": 2,
+        "auckland": 4,
         "bali": 9,
         "berlin": 14,
         "cairo": 8,
@@ -95,9 +99,10 @@
       }
     },
     "missing-archaeology": {
-      "facts": 41,
-      "subjects": 41,
+      "facts": 46,
+      "subjects": 46,
       "cities": {
+        "auckland": 5,
         "cairo": 4,
         "cusco-region": 12,
         "delhi": 8,
@@ -109,10 +114,11 @@
       }
     },
     "missing-squares-and-streets": {
-      "facts": 44,
-      "subjects": 44,
+      "facts": 47,
+      "subjects": 47,
       "cities": {
         "addis-ababa": 3,
+        "auckland": 3,
         "bali": 2,
         "bobo-dioulasso": 2,
         "cape-town": 7,
@@ -127,10 +133,11 @@
       }
     },
     "missing-monuments-and-public-art": {
-      "facts": 39,
-      "subjects": 39,
+      "facts": 43,
+      "subjects": 43,
       "cities": {
         "addis-ababa": 3,
+        "auckland": 4,
         "bali": 3,
         "berlin": 3,
         "cairo": 1,
@@ -166,10 +173,11 @@
       }
     },
     "missing-kinds": {
-      "facts": 2219,
-      "subjects": 2219,
+      "facts": 2424,
+      "subjects": 2424,
       "cities": {
         "addis-ababa": 88,
+        "auckland": 205,
         "bali": 236,
         "berlin": 147,
         "bobo-dioulasso": 37,
@@ -187,10 +195,11 @@
       }
     },
     "held-through-the-whole": {
-      "facts": 65,
-      "subjects": 65,
+      "facts": 66,
+      "subjects": 66,
       "cities": {
         "addis-ababa": 1,
+        "auckland": 1,
         "cairo": 15,
         "cusco-region": 12,
         "delhi": 4,
@@ -203,10 +212,11 @@
       }
     },
     "name-is-the-wikidata-label": {
-      "facts": 135,
-      "subjects": 135,
+      "facts": 139,
+      "subjects": 139,
       "cities": {
         "addis-ababa": 2,
+        "auckland": 4,
         "bali": 3,
         "berlin": 9,
         "bobo-dioulasso": 1,
@@ -224,10 +234,11 @@
       }
     },
     "facts-only-the-article-states": {
-      "facts": 1237,
-      "subjects": 566,
+      "facts": 1251,
+      "subjects": 572,
       "cities": {
         "addis-ababa": 19,
+        "auckland": 14,
         "bali": 21,
         "berlin": 168,
         "bobo-dioulasso": 3,
@@ -245,10 +256,11 @@
       }
     },
     "ground-held-as-a-point": {
-      "facts": 773,
-      "subjects": 485,
+      "facts": 775,
+      "subjects": 487,
       "cities": {
         "addis-ababa": 7,
+        "auckland": 2,
         "bali": 29,
         "berlin": 79,
         "bobo-dioulasso": 2,
@@ -331,10 +343,11 @@
       }
     },
     "type-within-the-kind": {
-      "facts": 38,
-      "subjects": 38,
+      "facts": 39,
+      "subjects": 39,
       "cities": {
         "addis-ababa": 2,
+        "auckland": 1,
         "berlin": 5,
         "cairo": 1,
         "cape-town": 2,
@@ -358,10 +371,11 @@
       }
     },
     "pin-of-a-ground": {
-      "facts": 141,
-      "subjects": 141,
+      "facts": 143,
+      "subjects": 143,
       "cities": {
         "addis-ababa": 1,
+        "auckland": 2,
         "bali": 2,
         "berlin": 17,
         "cairo": 11,
@@ -411,10 +425,11 @@
       }
     },
     "no-page-of-its-own": {
-      "facts": 95,
-      "subjects": 94,
+      "facts": 96,
+      "subjects": 95,
       "cities": {
         "addis-ababa": 1,
+        "auckland": 1,
         "bali": 7,
         "berlin": 21,
         "cairo": 18,
@@ -467,5 +482,5 @@
       }
     }
   },
-  "without_cause": 21
+  "without_cause": 22
 }
