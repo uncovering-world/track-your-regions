@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tailoring
+statements:
+  name: Having clothes made by a Bangkok tailor
+  alias: [Bangkok tailors, Bespoke tailoring in Bangkok, ตัดสูท]
+  shape: none
+  is_class: true
+  placed_in: {value: Thailand > Bangkok, source: "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok"}
+  held_at:
+    - {value: silom, source: "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok"}
+    - {value: sukhumvit, source: "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok"}
+    - {value: mbk-center, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/mbk-center"}
+    - {value: khao-san-road, source: "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road", note: "where touts walk up to men; of poor name"}
+    - {value: river-city, source: "https://en.wikipedia.org/wiki/River_City_Bangkok"}
+    - {value: phahurat, source: "https://en.wikipedia.org/wiki/Phahurat", note: "and all that a tailor needs"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok", note: "a two-piece suit from at least 7,000 baht; tailors listed on the guide's page of Silom ask 9,000 to 13,000 (undated, read in December 2026)"}
+  picture: {rule: "a tailor measuring a customer or bolts of cloth in a Bangkok tailor's shop", note: "no picture of it was found on Commons in December 2026"}
+kinds: {}
+sources:
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok"
+  - "https://en.wikivoyage.org/wiki/Bangkok"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road"
+  - "https://en.wikipedia.org/wiki/Thai_tailor_scam"
+  - "https://sawasdee.thaiairways.com/how-to-suit-up-in-style-in-bangkok/"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/mbk-center"
+  - "https://en.wikipedia.org/wiki/River_City_Bangkok"
+  - "https://en.wikipedia.org/wiki/Phahurat"
+unmodelled:
+  - fact: "Tailors work in shops all over the centre of Bangkok"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Suits, shirts and dresses made to measure, quickly and for a fraction of what they cost in Europe. The trade grew in the 1960s and 1970s, when Thais and Chinese and Indian immigrants saw what visiting diplomats and politicians were in need of (Sawasdee, the magazine of Thai Airways).
+  Time is what makes the suit: at least two fittings and two days by In Your Pocket, two to five sittings and about a week by Wikivoyage. What is promised in 24 hours disappoints.
+  The known swindle: a friendly stranger or a tuk-tuk driver praises a shop, an export house that has just opened; one pays in advance and gets an ill-fitting suit of polyester in place of cashmere. The driver has his commission in the price.
+  So one goes by what earlier customers say and not by a tout, and has the price and the days of the fittings written down before paying a deposit. The shops of Khao San Road and Nana Plaza have a poor name by Wikivoyage, while Sawasdee praises one of them, Amit Fashion.

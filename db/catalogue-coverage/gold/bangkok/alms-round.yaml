@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: alms-round
+ids: {wikidata: Q6684258}
+statements:
+  name: Monks' alms round at dawn
+  alias: [Tak bat, Alms-giving, ตักบาตร, บิณฑบาต]
+  shape: none
+  is_class: true
+  placed_in: {value: Thailand, source: "https://th.wikipedia.org/wiki/การตักบาตร", note: "a custom of Buddhists"}
+  held_at:
+    - {value: wat-benchamabophit, source: "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide", note: "6:00-7:30 each morning before the gate; the monks stand and people come to them"}
+    - {value: bang-rak-market, source: "https://i-discoverasia.com/walks/bang-rak/locations/bang-rak-market/", note: "monks of the temple next to it, early in the morning"}
+    - {value: mandarin-oriental, source: "https://www.mandarinoriental.com/en/bangkok/chao-phraya-river/explore/alms-giving-tak-bart", note: "by the river, Monday to Friday, for members of the hotel's club, booked a day ahead"}
+    - {value: lumphini-park, source: "https://th.wikipedia.org/wiki/สวนลุมพินี", note: "on the last Sunday of the month, 6:00-8:00"}
+    - {value: amphawa-floating-market, source: "https://en.wikipedia.org/wiki/Amphawa_Floating_Market", note: "to monks in boats, at 6:00"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin", note: "in the streets and before temples, between 5:00 and 7:00"}
+  wikipedia_url: "https://th.wikipedia.org/wiki/การตักบาตร"
+  picture: {value: "Pindacāra.jpg", note: "in Charoen Krung Road in June 2018"}
+kinds:
+  local-customs: {}
+sources:
+  - "https://th.wikipedia.org/wiki/การตักบาตร"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+  - "https://i-discoverasia.com/walks/bang-rak/locations/bang-rak-market/"
+  - "https://www.mandarinoriental.com/en/bangkok/chao-phraya-river/explore/alms-giving-tak-bart"
+  - "https://www.khaosodenglish.com/news/2026/07/29/fake-monks-arrested-after-returning-to-ayutthaya-rice-field-camp/"
+  - "https://th.wikipedia.org/wiki/สวนลุมพินี"
+  - "https://en.wikipedia.org/wiki/Amphawa_Floating_Market"
+unmodelled:
+  - fact: "The alms round is a custom of the whole country, and a traveller in Bangkok expects to see it"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in Thailand it is not listed in Bangkok"
+  - fact: "Monks walk for alms in streets all over Bangkok"
+    class: one-of-many-places
+    missing: "a custom met at an open set of places, of which held_at names only those with a file that a visitor is sent to"
+notes: |
+  Monks walk out with their bowls in the early morning, and people put rice, cooked food and small needs into them. Those who give believe that the merit reaches their dead as well.
+  Many take off their shoes and sit on the ground to give, out of respect. On the holy days of Buddhism the monks as a rule do not go out, and people take their gifts to the temple instead.
+  There are false monks. In July 2026 the police arrested two men near Ayutthaya, in monks' robes and with alms bowls, who had collected money and could show no monk's papers.

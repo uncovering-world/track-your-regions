@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khao-man-gai
+statements:
+  name: Khao man gai
+  alias: [Khao man kai, Thai chicken rice, ข้าวมันไก่]
+  shape: none
+  placed_in: {value: Thailand, source: "https://th.wikipedia.org/wiki/ข้าวมันไก่", note: "eaten in every region; the Thai form of Hainanese chicken rice, brought by people from Hainan"}
+  held_at:
+    - {value: soi-phadung-dao, source: "https://en.wikipedia.org/wiki/Phadung_Dao_Road"}
+    - {value: terminal-21, source: "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit", note: "in the food court Pier 21"}
+    - {value: pratunam-market, source: "https://www.visitthailandtoday.com/restaurants/bangkok/go-ang-pratunam-chicken-rice", note: "at Go-Ang, 962 Phetchaburi Road, beside the market, 15:00-22:00 daily (October 2026)"}
+    - {value: emquartier-emporium, source: "https://www.visitthailandtoday.com/restaurants/bangkok/quartier-foodhall", note: "in the food hall of EmQuartier (October 2026)"}
+    - {value: silom, source: "https://www.visitthailandtoday.com/restaurants/bangkok/silom-square-food-center", note: "at the Silom Square Food Center, 58 Silom Road, Monday to Friday 8:00-16:30 (August 2026)"}
+  wikipedia_url: "https://th.wikipedia.org/wiki/ข้าวมันไก่"
+  picture: {value: "Thai chicken rice.jpg", note: "in Bangkok in May 2017"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://th.wikipedia.org/wiki/ข้าวมันไก่"
+  - "https://en.wikipedia.org/wiki/Hainanese_chicken_rice"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkok-street-food-what-to-eat-and-where-to-find"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Pratunam"
+  - "https://en.wikipedia.org/wiki/Phadung_Dao_Road"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/go-ang-pratunam-chicken-rice"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/quartier-foodhall"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/silom-square-food-center"
+unmodelled:
+  - fact: "Khao man gai is eaten all over Thailand, and a traveller in Bangkok expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Thailand it is not listed in Bangkok"
+  - fact: "Khao man gai is sold wherever people live and work in Bangkok, in Pratunam above all"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Boiled chicken sliced over rice cooked in its fat and stock, with cucumber, a bowl of clear broth and a dark sauce of soybeans and ginger. A glass case with whole chickens hanging in it marks a stall.
+  60 to 80 baht in 2026. Stalls open about 7:00 and are sold out before the middle of the afternoon.
+  Go-Ang, in an alley off Phetchaburi Road opposite the Palladium, is the shop of the pink shirts; Wikivoyage has it called the best of Bangkok.

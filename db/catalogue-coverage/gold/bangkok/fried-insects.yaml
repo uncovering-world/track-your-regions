@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fried-insects
+statements:
+  name: Fried insects
+  alias: [Deep-fried insects, แมลงทอด]
+  shape: none
+  placed_in: {value: Thailand, source: "https://en.wikipedia.org/wiki/Entomophagy_in_humans", note: "eaten in the north and in Isan, the north-east, above all"}
+  held_at: {value: khao-san-road, source: "https://www.visitthailandtoday.com/guides/khao-san-road", note: "from stalls, scorpions among them, from the late afternoon"}
+  picture: {value: "KhaoSanInsects.jpg", note: "in March 2007 or before"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Entomophagy_in_humans"
+  - "https://www.visitthailandtoday.com/guides/khao-san-road"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/free-things-to-do-in-bangkok"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road"
+  - "https://en.wikipedia.org/wiki/Thai_cuisine"
+  - "https://en.wikivoyage.org/wiki/Bangkok"
+unmodelled:
+  - fact: "Fried insects are eaten in much of Thailand, the north and Isan above all, and a traveller in Bangkok expects them on Khao San Road"
+    class: belongs-elsewhere
+    missing: "a food of a wider region that a city's travellers expect: placed in Thailand it is not listed in Bangkok"
+  - fact: "Mobile stalls sell fried insects by the bars and in the markets all over Thailand, in Bangkok not in Khao San Road alone"
+    class: one-of-many-places
+    missing: "a food served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Grasshoppers, crickets, silkworms, bee larvae, ant eggs and termites, sold deep-fried by stalls in markets and by bars; the carts of Khao San Road add scorpions, water beetles, bamboo larvae and mealworms, and spray them with soy sauce (Wikivoyage).
+  Most of them taste of little when fried. On Khao San Road their sellers come out in the evening, when the bars turn up the music (In Your Pocket).
+  Some people react to them: in a study in Thailand about 7.4 per cent had signs of an allergy to insects, and about 46 per cent of those who already had a food allergy.

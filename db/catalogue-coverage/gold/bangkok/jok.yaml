@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jok
+statements:
+  name: Jok
+  alias: [Joke, Chok, โจ๊ก, Thai rice porridge]
+  shape: none
+  placed_in: {value: Thailand, source: "https://en.wikipedia.org/wiki/Congee", note: "the Thai form of the Chinese rice porridge"}
+  held_at:
+    - {value: bang-rak-market, source: "https://i-discoverasia.com/walks/bang-rak/locations/bang-rak-market/", note: "from its breakfast stalls"}
+    - {value: jay-fai, source: "https://www.khaosodenglish.com/featured/2024/10/29/jay-fai-denies-retirement-still-going-strong-after-7-years-of-michelin-stars/", note: "with dried seafood (October 2024)"}
+    - {value: charoen-krung-road, source: "https://en.wikipedia.org/wiki/Congee", note: "at Jok Prince in Bang Rak, in the Bib Gourmand list of the Michelin guide"}
+    - {value: talat-noi, source: "https://en.wikipedia.org/wiki/Congee", note: "by Wat Traimit"}
+  wikipedia_url: "https://th.wikipedia.org/wiki/โจ๊ก"
+  picture: {value: "Jok mu sap.JPG", note: "with minced pork, in September 2010"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Congee"
+  - "https://th.wikipedia.org/wiki/โจ๊ก"
+  - "https://en.wikivoyage.org/wiki/Thai_cuisine"
+  - "https://i-discoverasia.com/walks/bang-rak/locations/bang-rak-market/"
+  - "https://www.khaosodenglish.com/featured/2024/10/29/jay-fai-denies-retirement-still-going-strong-after-7-years-of-michelin-stars/"
+unmodelled:
+  - fact: "Jok is eaten all over Thailand, and a traveller in Bangkok expects it for breakfast"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Thailand it is not listed in Bangkok"
+  - fact: "Stalls and shops all over Bangkok sell jok in the morning, some of them all day"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Broken rice boiled until it falls apart, with minced pork, a raw or half-cooked egg stirred in, spring onion, slivers of ginger and small fried dough sticks. Wikivoyage calls it the most popular breakfast dish of Bangkok.
+  Khao tom, the other rice soup of the morning, keeps its grains whole. A plain one, khao tom kui, is eaten with many small dishes beside it.
+  The name is Cantonese by the Thai article, zuk1, and Min Nan by the English one; Wikivoyage has the porridge Cantonese in style.

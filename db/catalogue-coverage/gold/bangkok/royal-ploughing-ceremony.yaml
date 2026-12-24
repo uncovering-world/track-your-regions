@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: royal-ploughing-ceremony
+ids: {wikidata: Q2964638}
+statements:
+  name: Royal Ploughing Ceremony
+  alias: [Raek Na Khwan, Phuetcha Mongkhon, พระราชพิธีพืชมงคลจรดพระนังคัลแรกนาขวัญ, วันพืชมงคล]
+  shape: none
+  placed_in: {value: Thailand > Bangkok, source: "https://en.wikipedia.org/wiki/Royal_Ploughing_Ceremony"}
+  held_at:
+    - {value: sanam-luang, source: "https://www.khaosodenglish.com/featured/2026/05/13/sacred-oxen-forecast-strong-trade-and-food-supplies-in-royal-ploughing-ceremony/", note: "the ploughing"}
+    - {value: wat-phra-kaew, source: "https://www.thairath.co.th/agriculture/agricultural-policy/2931492", note: "the blessing of the seed on the day before"}
+  season: {value: "held:05/05", source: "https://en.wikipedia.org/wiki/Royal_Ploughing_Ceremony", note: "usually in May"}
+  season_rule: {value: "Days set anew each year by the court's Brahmins", source: "https://en.wikipedia.org/wiki/Royal_Ploughing_Ceremony"}
+  occurrence: {from: "2026-05-12", until: "2026-05-13", source: "https://www.thairath.co.th/agriculture/agricultural-policy/2931492", note: "the ploughing on the 13th, a Wednesday"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Royal_Ploughing_Ceremony"
+  picture: {value: "Royal ploughing ceremony day 23.jpg", note: "in 2019"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Royal_Ploughing_Ceremony"
+  - "https://th.wikipedia.org/wiki/แรกนาขวัญ"
+  - "https://www.thairath.co.th/agriculture/agricultural-policy/2931492"
+  - "https://www.khaosodenglish.com/featured/2026/05/13/sacred-oxen-forecast-strong-trade-and-food-supplies-in-royal-ploughing-ceremony/"
+notes: |
+  A lord of the plough, the highest official of the ministry of agriculture, leads two holy oxen round a field on Sanam Luang and scatters rice, to open the season of planting. King Vajiralongkorn and Queen Suthida came in 2026.
+  The ploughing is in the morning: by the court's programme of 2026 the lord left the palace at 7:19, and ploughed in the lucky time of 8:09 to 8:39. The day is a public holiday, on which the banks stay open.
+  Two choices foretell the year. The lord picks a cloth: in 2026 one of six khuep, about 1.5 metres, read as little rain. The oxen are set seven foods: they took beans, sesame, water, grass and liquor.
+  Two rites are joined in it since Rama IV: a Buddhist one, in the temple of the Emerald Buddha on the first day, and a Brahmin one told of since Sukhothai.
+  It stopped about 1936 by the Thai article, in the 1920s by the English one. The Buddhist part came back in 1947, and the ploughing in 1960.
+  No page read says from where the public may watch. The days of 2027 were not announced when the pages were read in December 2026.
+  The item and the article are of the rite in Cambodia and other countries too.

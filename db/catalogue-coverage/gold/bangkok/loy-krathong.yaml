@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: loy-krathong
+ids: {wikidata: Q1425496}
+statements:
+  name: Loy Krathong
+  alias: [Loi Krathong, ลอยกระทง]
+  shape: none
+  placed_in: {value: Thailand > Bangkok, source: "https://www.khaosodenglish.com/news/environment/2026/11/25/bangkok-collects-more-than-400000-krathongs-after-loy-krathong/", note: "the feast of the whole country, as Bangkok keeps it"}
+  held_at:
+    - {value: mahakan-fort, source: "https://www.pattayamail.com/thailandnews/bangkok-prepares-121-loy-krathong-celebration-sites-across-all-50-districts-572055", note: "where the city opened its festival of 2026"}
+    - {value: wat-saket-golden-mount, source: "https://www.pattayamail.com/thailandnews/bangkok-prepares-121-loy-krathong-celebration-sites-across-all-50-districts-572055"}
+    - {value: wat-ratchanatdaram, source: "https://www.pattayamail.com/thailandnews/bangkok-prepares-121-loy-krathong-celebration-sites-across-all-50-districts-572055"}
+    - {value: phra-sumen-fort, source: "https://www.visitthailandtoday.com/guides/loy-krathong"}
+    - {value: wat-arun, source: "https://www.visitthailandtoday.com/guides/loy-krathong"}
+    - {value: wat-pho, source: "https://www.visitthailandtoday.com/guides/loy-krathong"}
+    - {value: asiatique, source: "https://www.visitthailandtoday.com/guides/loy-krathong"}
+    - {value: iconsiam, source: "https://www.visitthailandtoday.com/guides/loy-krathong"}
+    - {value: lumphini-park, source: "https://www.visitthailandtoday.com/guides/loy-krathong", note: "open until midnight on the night of 2026, as the other parks"}
+    - {value: benjakitti-park, source: "https://www.visitthailandtoday.com/guides/loy-krathong"}
+    - {value: chatuchak-park, source: "https://www.visitthailandtoday.com/guides/loy-krathong"}
+    - {value: santichaiprakan-park, source: "https://www.visitthailandtoday.com/guides/loy-krathong"}
+    - {value: wat-rakhang, source: "https://www.visitthailandtoday.com/guides/loy-krathong"}
+    - {value: wat-kalayanamit, source: "https://www.visitthailandtoday.com/guides/loy-krathong"}
+    - {value: wat-prayoon, source: "https://www.visitthailandtoday.com/guides/loy-krathong"}
+    - {value: museum-of-siam, source: "https://www.visitthailandtoday.com/guides/loy-krathong"}
+    - {value: rama-viii-bridge, source: "https://www.visitthailandtoday.com/guides/loy-krathong"}
+    - {value: benjasiri-park, source: "https://www.visitthailandtoday.com/guides/loy-krathong"}
+  season: {value: "held:10/11", source: "https://de.wikipedia.org/wiki/Loi_Krathong", note: "the end of October or November; mostly November"}
+  season_rule: {value: "The evening of the full moon of the twelfth month of the Thai lunar calendar", source: "https://en.wikipedia.org/wiki/Loy_Krathong"}
+  occurrence: {from: "2026-11-24", until: "2026-11-24", source: "https://www.pattayamail.com/thailandnews/bangkok-prepares-121-loy-krathong-celebration-sites-across-all-50-districts-572055", note: "the night itself; the city's festival had opened on 13 November"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/guides/loy-krathong", note: "piers, temples and parks, after dark; a krathong costs from about 20 baht at a stall (page read in December 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Loy_Krathong"
+  picture: {value: "Bangkok-Loy Kratong-2004.jpg", note: "in Bangkok in November 2004"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Loy_Krathong"
+  - "https://th.wikipedia.org/wiki/วันลอยกระทง"
+  - "https://www.pattayamail.com/thailandnews/bangkok-prepares-121-loy-krathong-celebration-sites-across-all-50-districts-572055"
+  - "https://www.khaosodenglish.com/news/environment/2026/11/25/bangkok-collects-more-than-400000-krathongs-after-loy-krathong/"
+  - "https://www.visitthailandtoday.com/guides/loy-krathong"
+  - "https://de.wikipedia.org/wiki/Loi_Krathong"
+unmodelled:
+  - fact: "Loy Krathong was kept at 121 places in all 50 districts of Bangkok in 2026"
+    class: one-of-many-places
+    missing: "a feast kept in many places, of which held_at names only those with a file that a visitor is sent to"
+notes: |
+  On the night people set small floats on the water, of banana stem and leaves, with a candle, incense and flowers: a thanks to the goddess of the waters, and a farewell to the year's bad luck. Before the Second World War it was a custom of the upper class of Bangkok; as a feast of the whole nation it is of the years after, by the English article.
+  The city collected 404,907 of them after the night of 2026, more than eight in ten of natural stuff. It asks for one krathong to a family, no foam, in the ponds of parks no bread, and no coins, for which children dive. Fireworks and sky lanterns are banned in the parks.
+  The story that a lady of Sukhothai, Nang Nopphamat, made the first one is a literary fiction of the early Bangkok period by the historians Pasuk Phongpaichit and Chris Baker. The Frenchman Simon de La Loubère saw lit floats of paper on a river of Siam in the late 17th century.
+  Next edition: 13 November 2027 by the English article, 14 November by the guide Visit Thailand Today.
+  The item and the article are of the feast all over Thailand.

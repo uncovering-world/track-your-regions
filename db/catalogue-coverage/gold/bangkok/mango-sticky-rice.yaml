@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mango-sticky-rice
+ids: {wikidata: Q13013369}
+statements:
+  name: Mango sticky rice
+  alias: [Khao niao mamuang, ข้าวเหนียวมะม่วง]
+  shape: none
+  placed_in:
+    - {value: Thailand, source: "https://th.wikipedia.org/wiki/ข้าวเหนียวมะม่วง", note: "where it comes from, by the page"}
+    - {value: Laos, source: "https://en.wikipedia.org/wiki/Mango_sticky_rice", note: "a common dessert, served with roasted sesame"}
+    - {value: Cambodia, source: "https://en.wikipedia.org/wiki/Mango_sticky_rice", note: "eaten in the mango season"}
+    - {value: Malaysia, source: "https://en.wikipedia.org/wiki/Mango_sticky_rice", note: "as pulut mangga, mainly of Kelantan"}
+    - {value: Philippines, source: "https://en.wikipedia.org/wiki/Mango_sticky_rice", note: "as puto maya, with hot chocolate"}
+    - {value: Vietnam, source: "https://th.wikipedia.org/wiki/ข้าวเหนียวมะม่วง", note: "as xôi xoài"}
+  held_at:
+    - {value: or-tor-kor-market, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/or-tor-kor-market"}
+    - {value: terminal-21, source: "https://www.visitthailandtoday.com/restaurants/bangkok/pier-21", note: "in the food court on the fifth floor (September 2026)"}
+    - {value: damnoen-saduak-floating-market, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/damnoen-saduak-floating-market"}
+    - {value: yaowarat-road, source: "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-best-markets", note: "from the stalls after dark"}
+    - {value: asiatique, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/asiatique-the-riverfront", note: "by a visitor's review on the page (October 2026)"}
+    - {value: ayutthaya, source: "https://en.wikipedia.org/wiki/Phra_Nakhon_Si_Ayutthaya_(city)", note: "at the night market"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mango_sticky_rice"
+  picture: {value: "Mango sticy rice (3859549574).jpg", note: "in a hotel's tea room in Bangkok in June 2009"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mango_sticky_rice"
+  - "https://th.wikipedia.org/wiki/ข้าวเหนียวมะม่วง"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkok-street-food-what-to-eat-and-where-to-find"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-best-markets"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/or-tor-kor-market"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/damnoen-saduak-floating-market"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/asiatique-the-riverfront"
+  - "https://en.wikipedia.org/wiki/Phra_Nakhon_Si_Ayutthaya_(city)"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/pier-21"
+unmodelled:
+  - fact: "Mango sticky rice is told to go back to the late Ayutthaya period by some, and to be less than a hundred years old by others"
+    class: first-date
+    missing: "the time a dish was first made, told in several ways"
+  - fact: "Mango sticky rice is eaten all over Thailand and its neighbours, and a traveller in Bangkok expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a wider region that a city's travellers expect: placed in its countries it is not listed in Bangkok"
+  - fact: "Stalls and restaurants all over Bangkok sell mango sticky rice"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Ripe mango beside sticky rice steeped in sweet, salted coconut milk, with more of the milk on top and sometimes crisp mung beans. The mangoes are Nam Dok Mai or Ok Rong.
+  It is best from March to June, when Nam Dok Mai is sweetest. 60 to 100 baht in 2026, by the fruit.
+  The poem of the late Ayutthaya period that is cited for its age names an Ok Rong mango and no rice; under Rama V ripe mango was eaten with such rice, by the Thai article.
+  The rapper Milli ate it on the stage of the Coachella festival in April 2022, and orders in Thailand doubled that day, by one delivery service.

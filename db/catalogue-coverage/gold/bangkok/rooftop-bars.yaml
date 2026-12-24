@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rooftop-bars
+statements:
+  name: An evening at a rooftop bar
+  alias: [Bangkok rooftop bars, Sky bars of Bangkok]
+  shape: none
+  is_class: true
+  placed_in: {value: Thailand > Bangkok, source: "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok"}
+  held_at:
+    - {value: sky-bar-lebua, source: "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok", note: "the one of The Hangover Part II"}
+    - {value: vertigo-moon-bar, source: "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok"}
+    - {value: octave, source: "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok", note: "three levels with the view all round"}
+    - {value: mahanakhon, source: "https://www.visitthailandtoday.com/activities-tours/bangkok/king-power-mahanakhon", note: "Sky Beach, on the roof beside the viewing deck"}
+    - {value: baiyoke-tower-ii, source: "https://en.wikipedia.org/wiki/Baiyoke_Tower_II", note: "on the 83rd floor"}
+    - {value: centralworld, source: "https://www.visitthailandtoday.com/nightlife/bangkok/red-sky", note: "Red Sky, on the hotel at the mall, 17:00-1:00"}
+    - {value: sukhumvit-soi-11, source: "https://www.visitthailandtoday.com/restaurants/bangkok/above-eleven-rooftop-bar-and-restaurant", note: "Above Eleven, on the 32nd floor, 17:00-2:00"}
+  access: {value: open, source: "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok", note: "for a drink, from 17:00 at Sky Bar and Octave and from 17:30 at Vertigo. A cocktail at Sky Bar is about 1,300 to 1,500 baht before service and tax (https://www.visitthailandtoday.com/nightlife/bangkok/sky-bar, October 2026); at Octave each guest spends at least 1,800 baht (https://www.visitthailandtoday.com/nightlife/bangkok/octave-rooftop-lounge-and-bar, October 2026)"}
+  picture: {value: "Bangkok City as viewed from Octave Rooftop Bar and Lounge.jpg", note: "in July 2016"}
+kinds:
+  local-customs: {}
+sources:
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok"
+  - "https://www.visitthailandtoday.com/nightlife/bangkok/sky-bar"
+  - "https://www.visitthailandtoday.com/nightlife/bangkok/octave-rooftop-lounge-and-bar"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+  - "https://www.visitthailandtoday.com/activities-tours/bangkok/king-power-mahanakhon"
+  - "https://en.wikipedia.org/wiki/Baiyoke_Tower_II"
+  - "https://www.visitthailandtoday.com/nightlife/bangkok/red-sky"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/above-eleven-rooftop-bar-and-restaurant"
+unmodelled:
+  - fact: "Many hotels and towers of Bangkok have a rooftop bar, among them Tichuca and the one of Dusit Central Park, opened late in 2025, which have no file"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  A drink in the open air above the city, with the towers, the elevated trains and the river below.
+  Sky Bar and Vertigo are the famous ones and dear by the city's measure; In Your Pocket finds Octave the better value for the view.
+  Smart casual dress is the least asked: flip-flops and beachwear are turned away. They are open to the sky, and Vertigo does not serve in rain or storm.

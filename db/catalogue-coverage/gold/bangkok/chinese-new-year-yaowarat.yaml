@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chinese-new-year-yaowarat
+ids: {wikidata: Q131772}
+statements:
+  name: Chinese New Year in Yaowarat
+  alias: [Chinese New Year in Bangkok's Chinatown, ตรุษจีนเยาวราช]
+  shape: none
+  placed_in: {value: Thailand > Bangkok, source: "https://en.wikipedia.org/wiki/Chinese_New_Year"}
+  held_at:
+    - {value: yaowarat-road, source: "https://en.wikipedia.org/wiki/Chinese_New_Year", note: "closed to cars in an ordinary year, and opened by a member of the royal family; the feast in the street was called off in 2026"}
+    - {value: odeon-circle, source: "https://www.pattayamail.com/lifestyle/travel/bangkoks-yaowarat-shines-for-chinese-new-year-as-thailand-china-ties-mark-51-years-535626", note: "where the lights of 2026 began"}
+    - {value: wat-mangkon-kamalawat, source: "https://www.visitthailandtoday.com/guides/chinese-new-year-thailand", note: "full of worshippers on the eve and the day"}
+    - {value: siam-paragon, from: "2026-02-14", until: "2026-02-18", source: "https://www.pattayamail.com/lifestyle/travel/bangkoks-yaowarat-shines-for-chinese-new-year-as-thailand-china-ties-mark-51-years-535626", note: "the tourist board's festival of 2026"}
+    - {value: thian-fa-kuan-yin-shrine, source: "https://en.wikipedia.org/wiki/Thian_Fah_Foundation_Hospital", note: "people pray here for their health"}
+    - {value: talat-kao, source: "https://en.wikipedia.org/wiki/Markets_in_Bangkok", note: "busiest at the Chinese feasts"}
+    - {value: talat-noi, source: "https://www.visitthailandtoday.com/guides/talat-noi-guide"}
+  season: {value: "held:01-21/02-21", source: "https://de.wikipedia.org/wiki/Chinesisches_Neujahrsfest", note: "the reach of the day"}
+  season_rule: {value: "A new moon between 21 January and 21 February, mostly the second after the winter solstice", source: "https://de.wikipedia.org/wiki/Chinesisches_Neujahrsfest"}
+  occurrence: {from: "2026-02-17", until: "2026-02-17", source: "https://de.wikipedia.org/wiki/Chinesisches_Neujahrsfest", note: "New Year's Day; Yaowarat had its lights, and not its street festival"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/guides/chinese-new-year-thailand", note: "streets and temples, free (page of November 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chinese_New_Year"
+  picture: {value: "ตรุษจีนที่ถนนเยาวราช - Chinese New Year festival at Thanon Yaowarat.jpg", note: "in Yaowarat Road on 26 January 2009"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chinese_New_Year"
+  - "https://de.wikipedia.org/wiki/Chinesisches_Neujahrsfest"
+  - "https://th.wikipedia.org/wiki/ตรุษจีน"
+  - "https://en.thairath.co.th/news/society/2911657"
+  - "https://www.pattayamail.com/lifestyle/travel/bangkoks-yaowarat-shines-for-chinese-new-year-as-thailand-china-ties-mark-51-years-535626"
+  - "https://www.visitthailandtoday.com/guides/chinese-new-year-thailand"
+  - "https://en.wikipedia.org/wiki/Thian_Fah_Foundation_Hospital"
+  - "https://en.wikipedia.org/wiki/Markets_in_Bangkok"
+  - "https://www.visitthailandtoday.com/guides/talat-noi-guide"
+unmodelled:
+  - fact: "Chinese New Year is kept at the shrines and in the shops all over Bangkok's Chinatown"
+    class: one-of-many-places
+    missing: "a feast kept in many places, of which held_at names only those with a file that a visitor is sent to"
+notes: |
+  Red lanterns, lion and dragon dances, stalls and stages in the main street of Chinatown, and incense at its temples. Families of Chinese descent keep three days: one to buy the offerings, one to worship, and New Year's Day to go out.
+  In 2026 the festival of 17 and 18 February was called off, for the country was in mourning for Queen Sirikit. Lights hung from Odeon Circle to the Chaloem Buri crossing instead, 18:00-23:00 each evening until 1 March.
+  Some shops and restaurants of Chinatown close for a few days.
+  Next edition: 6 February 2027; the Year of the Horse ends on the 5th. Whether the street festival returns was not announced when the pages were read in December 2026.
+  The item and the article are of the feast everywhere.

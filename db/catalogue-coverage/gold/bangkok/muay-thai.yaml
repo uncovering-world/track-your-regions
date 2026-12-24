@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: muay-thai
+ids: {wikidata: Q120931}
+statements:
+  name: Watching a Muay Thai fight night
+  alias: [Muay Thai, Thai boxing, มวยไทย]
+  shape: none
+  is_class: true
+  placed_in: {value: Thailand > Bangkok, source: "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok", note: "the sport itself is of the whole country"}
+  held_at:
+    - {value: rajadamnern-stadium, source: "https://www.visitthailandtoday.com/guides/muay-thai-fights-thailand", note: "every night, the first bout at about 18:00 or 19:00"}
+    - {value: lumpinee-stadium, source: "https://www.visitthailandtoday.com/guides/muay-thai-fights-thailand", note: "Friday 18:30-23:30 and Saturday from 18:00, and one Saturday morning a month from 8:00"}
+    - {value: mbk-center, source: "https://www.visitthailandtoday.com/guides/muay-thai-fights-thailand", note: "outside the mall, standing and free, on the first and last Wednesday of the month at 18:00"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/guides/muay-thai-fights-thailand", note: "by ticket, one price for all: from 1,000 baht at both stadiums, ringside 5,000 at Lumpinee on a Friday and 2,000 on a Saturday (page of September 2026), ringside 2,500 at Rajadamnern (https://www.visitthailandtoday.com/activities-tours/bangkok/rajadamnern-stadium, December 2026). Shirt and shoes are worn"}
+  season_rule: {value: "Any night of the week, all year", source: "https://www.visitthailandtoday.com/guides/muay-thai-fights-thailand"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Muay_Thai"
+  picture: {value: "Muay Thai match at Rajadamnern Stadium 2007-05-20 1.JPG", note: "at Rajadamnern Stadium on 20 May 2007, before the hall was made new"}
+kinds:
+  regional-sports-and-games: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Muay_Thai"
+  - "https://th.wikipedia.org/wiki/สนามมวยราชดำเนิน"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok"
+  - "https://www.visitthailandtoday.com/guides/muay-thai-fights-thailand"
+  - "https://www.visitthailandtoday.com/activities-tours/bangkok/rajadamnern-stadium"
+unmodelled:
+  - fact: "Free fights are also held on Sunday afternoons in the studio of Channel 7, which has no file"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  The sport of eight limbs: fists, elbows, knees and shins. A night has six to nine bouts and lasts two to three hours, with the best at the end.
+  Before each bout the fighters dance the wai khru ram muay, a slow bow to their teachers, to a reed pipe, drums and cymbals that quicken as they fight. The regulars bet aloud, with signs of the fingers.
+  Rajadamnern is the central one, near the old town, and Lumpinee has long left Lumphini Park for Ram Intra Road, half an hour north.
+  Tickets are bought from the stadium. Touts and tuk-tuk drivers outside Rajadamnern sell "ringside" seats that turn out to be third class.
+  The Thai article on Rajadamnern has no fights there on the holy days of Buddhism.

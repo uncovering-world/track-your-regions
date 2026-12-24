@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: songkran
+ids: {wikidata: Q215014}
+statements:
+  name: Songkran
+  alias: [Thai New Year, Songkran Festival, สงกรานต์, เทศกาลสงกรานต์]
+  shape: none
+  placed_in: {value: Thailand > Bangkok, source: "https://en.wikipedia.org/wiki/Songkran_(Thailand)", note: "the feast of the whole country, as Bangkok keeps it"}
+  held_at:
+    - {value: silom, from: "2026-04-12", until: "2026-04-14", source: "https://en.thairath.co.th/scoop/infographic/2926860", note: "652,974 visits; the road was closed 13:00-21:00 (https://www.visitthailandtoday.com/guides/songkran-festival-thailand, December 2026)"}
+    - {value: khao-san-road, source: "https://en.thairath.co.th/scoop/infographic/2926860", note: "105,925 visits in 2026; the road was closed from about noon to midnight, the water until 22:00 (https://www.visitthailandtoday.com/guides/songkran-festival-thailand, December 2026)"}
+    - {value: siam-square, source: "https://en.thairath.co.th/scoop/infographic/2926860", note: "the most visited of all in 2026, 1,096,607 visits"}
+    - {value: iconsiam, source: "https://en.thairath.co.th/scoop/infographic/2926860", note: "603,752 visits in 2026"}
+    - {value: asiatique, source: "https://www.tatnews.org/2026/03/songkran-festival-2026-to-proceed-nationwide-welcoming-global-visitors-to-thailands-unesco-recognised-new-year-celebration/", note: "announced for 2026"}
+    - {value: benjakitti-park, from: "2026-04-11", until: "2026-04-15", source: "https://www.tatnews.org/2026/04/maha-songkran-world-water-festival-2026-opens-in-bangkok/", note: "the Maha Songkran World Water Festival of the tourist board"}
+    - {value: santichaiprakan-park, source: "https://th.wikipedia.org/wiki/สวนสันติชัยปราการ"}
+  season: {value: "held:04-13/04-15", source: "https://en.wikipedia.org/wiki/Songkran_(Thailand)", note: "in Bangkok the events begin some days before"}
+  season_rule: {value: "13, 14 and 15 April every year", source: "https://en.wikipedia.org/wiki/Songkran_(Thailand)"}
+  occurrence: {from: "2026-04-13", until: "2026-04-15", source: "https://en.thairath.co.th/scoop/infographic/2926860", note: "the city counted 3,145,215 visits at 94 places by the last day"}
+  access: {value: open, source: "https://www.tatnews.org/2026/04/maha-songkran-world-water-festival-2026-opens-in-bangkok/", note: "the festival in the park was free, 11:00-22:00; the water in the streets is free too, and only the music festivals sell tickets (https://www.visitthailandtoday.com/guides/songkran-festival-thailand, December 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Songkran_(Thailand)"
+  picture: {value: "Le hoi songkran, silom road, Silom, Bang Rak, Bangkok, Thái Lan - panoramio.jpg", note: "in Silom Road, in 2015 or before"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Songkran_(Thailand)"
+  - "https://th.wikipedia.org/wiki/สงกรานต์ในประเทศไทย"
+  - "https://www.tatnews.org/2026/03/songkran-festival-2026-to-proceed-nationwide-welcoming-global-visitors-to-thailands-unesco-recognised-new-year-celebration/"
+  - "https://www.tatnews.org/2026/04/maha-songkran-world-water-festival-2026-opens-in-bangkok/"
+  - "https://en.thairath.co.th/scoop/infographic/2926860"
+  - "https://www.visitthailandtoday.com/guides/songkran-festival-thailand"
+  - "https://th.wikipedia.org/wiki/สวนสันติชัยปราการ"
+  - "https://de.wikipedia.org/wiki/Songkran"
+unmodelled:
+  - fact: "Songkran was kept at 94 places in Bangkok in 2026, and in temples and homes besides"
+    class: one-of-many-places
+    missing: "a feast kept in many places, of which held_at names only those with a file that a visitor is sent to"
+notes: |
+  The Thai New Year. In the morning people bring food to monks, pour scented water over Buddha images and over the hands of their elders; by day whole streets are closed for a water fight, with buckets, hoses and water guns.
+  Everybody in those streets gets wet. Water is not thrown at monks, babies or riders of motorbikes; smearing powder on somebody unasked was fined with 5,000 baht in 2026, and strong water guns with up to 4,000. The trains of the BTS and MRT run throughout.
+  UNESCO put "Songkran in Thailand, traditional Thai New Year festival" on its Representative List of the Intangible Cultural Heritage of Humanity on 6 December 2023, in Kasane in Botswana, by the Thai article; the German one has 2023 too, the English one 2024.
+  The feast follows the sun's entry into Aries, which was reckoned anew each year; the government fixed the days. It was the official New Year until 1888, and has been a public holiday since 1948.
+  Bangkok's music festivals of those days sell tickets, from 2,100 baht for one day in 2027.
+  Next edition: Tuesday 13 to Thursday 15 April 2027.
+  The item and the article are of the feast all over Thailand.

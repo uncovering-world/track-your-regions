@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khao-kha-mu
+ids: {wikidata: Q13013315}
+statements:
+  name: Khao kha mu
+  alias: [Khao kha moo, Stewed pork leg on rice, ข้าวขาหมู, 猪脚饭]
+  shape: none
+  placed_in: {value: Thailand, source: "https://en.wikipedia.org/wiki/Khao_kha_mu", note: "a popular dish there, after the cooking of the Teochew"}
+  held_at:
+    - {value: yaowarat-road, source: "https://th.wikipedia.org/wiki/ถนนเยาวราช", note: "among the food of the street"}
+    - {value: terminal-21, source: "https://www.visitthailandtoday.com/restaurants/bangkok/pier-21", note: "in the food court on the fifth floor (September 2026)"}
+    - {value: emquartier-emporium, source: "https://www.visitthailandtoday.com/restaurants/bangkok/quartier-foodhall", note: "in the food hall of EmQuartier; a visitor paid 105 baht (October 2026)"}
+    - {value: silom, source: "https://en.wikivoyage.org/wiki/Bangkok/Silom", note: "from the stalls of Bang Rak, for no more than 80 baht by an undated page"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khao_kha_mu"
+  picture: {value: "Khao kha mu thailand.jpg", note: "in Bangkok in May 2023"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Khao_kha_mu"
+  - "https://th.wikipedia.org/wiki/ขาหมูพะโล้"
+  - "https://en.wikivoyage.org/wiki/Thai_cuisine"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+  - "https://th.wikipedia.org/wiki/ถนนเยาวราช"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/pier-21"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/quartier-foodhall"
+unmodelled:
+  - fact: "Khao kha mu is eaten all over Thailand, and a traveller in Bangkok expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Thailand it is not listed in Bangkok"
+  - fact: "Khao kha mu is sold at the roadside and in food courts all over Bangkok"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Pork leg stewed for long in soy sauce and five spices, sliced over rice with its gravy, a boiled egg and pickled mustard greens; a sharp sauce of yellow chillies, garlic and vinegar cuts the fat.
+  In Bangkok the quarters of Bang Wa, Phlapphla Chai, Mo Mi and Sam Yan are known for it. A restaurant in Bang Rak had a Bib Gourmand of the Michelin Guide for it in 2018 and 2019.

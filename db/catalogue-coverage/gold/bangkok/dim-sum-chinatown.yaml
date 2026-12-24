@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dim-sum-chinatown
+ids:
+  wikidata: Q339836
+statements:
+  name: Dim sum
+  alias: [ติ่มซำ, 點心]
+  shape: none
+  placed_in:
+    - {value: China, source: "https://en.wikipedia.org/wiki/Dim_sum", note: "a custom of its Cantonese kitchen above all"}
+    - {value: Thailand, source: "https://th.wikipedia.org/wiki/ติ่มซำ", note: "known for it are Trang and Phuket in the south, where it is eaten at breakfast in the coffee shops"}
+  held_at:
+    - {value: hua-seng-hong, source: "https://www.huasenghong.com/", note: "on its menu"}
+    - {value: soi-phadung-dao, source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"}
+    - {value: yaowarat-road, source: "https://th.wikipedia.org/wiki/ถนนเยาวราช", note: "among the food of the street, and in the large restaurants round it, some of which serve nothing else (Wikivoyage)"}
+  picture: {value: "30 THB dimsum (15817058881).jpg", note: "in Thailand in November 2014, for 30 baht; the page does not name the town"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://en.wikipedia.org/wiki/Dim_sum"
+  - "https://th.wikipedia.org/wiki/ติ่มซำ"
+  - "https://www.huasenghong.com/"
+  - "https://th.wikipedia.org/wiki/ถนนเยาวราช"
+unmodelled:
+  - fact: "Dim sum is a custom of southern China kept wherever its people settled, and a traveller in Bangkok expects it in Chinatown"
+    class: belongs-elsewhere
+    missing: "a dish of a wider region that a city's travellers expect: placed in its countries it is not listed in Bangkok"
+  - fact: "Many restaurants and stalls of Chinatown serve dim sum"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Small steamed and fried dishes, taken with tea: dumplings of prawn or pork, filled buns, rolls of rice noodle, turnip cake. Khanom chip, the open dumpling that Thais know best by name, is one of them.
+  This file is of dim sum as a visitor to Bangkok meets it, in Chinatown, where Wikivoyage has it a staple of the large restaurants. In southern Thailand it is called tae tiam, and in Trang it is dipped in a sweet red sauce.

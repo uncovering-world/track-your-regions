@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: boat-noodles
+ids: {wikidata: Q18618696}
+statements:
+  name: Boat noodles
+  alias: [Kuai tiao ruea, Kuay teow reua, ก๋วยเตี๋ยวเรือ]
+  shape: none
+  placed_in:
+    - {value: Thailand > Bangkok, source: "https://en.wikipedia.org/wiki/Boat_noodles", note: "sold at first from boats on the city's canals"}
+    - {value: Thailand > Ayutthaya, source: "https://th.wikipedia.org/wiki/ก๋วยเตี๋ยวเรือ", note: "known for them, and supposed by the page to be where they come from"}
+  held_at:
+    - {value: victory-monument, source: "https://www.inyourpocket.com/thailand/bangkok/articles/bangkok-street-food-what-to-eat-and-where-to-find", note: "in the shophouses round it, above all in the lane that runs to the canal"}
+    - {value: mbk-center, source: "https://www.visitthailandtoday.com/restaurants/bangkok/mbk-food-legends", note: "at several stalls of the food court on the sixth floor, 10:00-21:00 daily (September 2026)"}
+    - {value: chatuchak-weekend-market, source: "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok", note: "near the market's edges"}
+    - {value: ayutthaya, source: "https://www.visitthailandtoday.com/guides/ayutthaya-travel-guide", note: "at Pa Lek on Bang Ian Road among others"}
+    - {value: damnoen-saduak-floating-market, source: "https://en.wikipedia.org/wiki/Damnoen_Saduak_Floating_Market", note: "still cooked in canoes"}
+    - {value: amphawa-floating-market, source: "https://en.wikipedia.org/wiki/Amphawa_Floating_Market"}
+    - {value: terminal-21, source: "https://www.visitthailandtoday.com/restaurants/bangkok/pier-21", note: "in the food court on the fifth floor (September 2026)"}
+    - {value: khlong-lat-mayom-floating-market, source: "https://th.wikipedia.org/wiki/ตลาดน้ำคลองลัดมะยม"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Boat_noodles"
+  picture: {value: "Boat noodles.jpg", note: "a bowl at a Thai eating house with its prices in Australian dollars, in October 2009"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Boat_noodles"
+  - "https://th.wikipedia.org/wiki/ก๋วยเตี๋ยวเรือ"
+  - "https://en.wikipedia.org/wiki/Victory_Monument_(Bangkok)"
+  - "https://www.thairath.co.th/lifestyle/food/2936763"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkok-street-food-what-to-eat-and-where-to-find"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok"
+  - "https://www.visitthailandtoday.com/guides/ayutthaya-travel-guide"
+  - "https://en.wikipedia.org/wiki/Damnoen_Saduak_Floating_Market"
+  - "https://en.wikipedia.org/wiki/Amphawa_Floating_Market"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/mbk-food-legends"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/pier-21"
+  - "https://th.wikipedia.org/wiki/ตลาดน้ำคลองลัดมะยม"
+unmodelled:
+  - fact: "Shops and stalls all over Bangkok sell boat noodles, not those by the Victory Monument alone"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Small bowls of rice noodles with pork or beef in a dark, spiced broth thickened with blood; crisp pork skin and holy basil go with it, and a sweet of coconut milk, khanom thuai, comes at the end. People order three or four bowls. 50 to 60 baht a bowl in 2026.
+  The bowl is small because one man paddled the boat, cooked and handed the bowl up to the bank, where a full one would spill.
+  Hundreds of boats sold them on the Samsen canal by the Victory Monument, whose best years were the 1970s and the early 1980s. About 1985, under Governor Chamlong Srimuang, the sellers had to move onto land, and the shops by the monument grew out of that.
+  Bangkok, Ayutthaya and Rangsit are all named as homes of the dish: Thairath has it from the canals of Rangsit and round the monument.

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: som-tam
+ids: {wikidata: Q1343820}
+statements:
+  name: Som tam
+  alias: [Green papaya salad, Papaya salad, Tam mak hoong, ส้มตำ]
+  shape: none
+  placed_in:
+    - {value: Laos, source: "https://en.wikipedia.org/wiki/Green_papaya_salad", note: "one of its national dishes, and believed to be a creation of the Lao"}
+    - {value: Thailand, source: "https://en.wikipedia.org/wiki/Green_papaya_salad", note: "popular above all in Isan, the north-east, and from there in the whole country"}
+  held_at:
+    - {value: victory-monument, source: "https://www.inyourpocket.com/thailand/bangkok/articles/bangkok-street-food-what-to-eat-and-where-to-find", note: "from sellers of Isan food round the monument"}
+    - {value: khlong-lat-mayom-floating-market, source: "https://en.wikipedia.org/wiki/Khlong_Lat_Mayom_Floating_Market", note: "at weekends"}
+    - {value: siam-square, source: "https://www.visitthailandtoday.com/restaurants/bangkok/somtam-nua", note: "at the restaurant Somtam Nua, 11:00-21:30 daily (October 2026)"}
+    - {value: mbk-center, source: "https://www.visitthailandtoday.com/restaurants/bangkok/mbk-food-legends", note: "in the food court on the sixth floor (September 2026)"}
+    - {value: terminal-21, source: "https://www.visitthailandtoday.com/restaurants/bangkok/pier-21", note: "in the food court on the fifth floor (September 2026)"}
+    - {value: amphawa-floating-market, source: "https://en.wikipedia.org/wiki/Amphawa_Floating_Market"}
+    - {value: khao-san-road, source: "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road", note: "at the restaurant Tom Yum Kung, with raw prawns"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Green_papaya_salad"
+  picture: {value: "Som tam pu.jpg", note: "the kind with brined crabs, in Chiang Mai in July 2013"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Green_papaya_salad"
+  - "https://th.wikipedia.org/wiki/ส้มตำ"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkok-street-food-what-to-eat-and-where-to-find"
+  - "https://en.wikipedia.org/wiki/Khlong_Lat_Mayom_Floating_Market"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/mbk-food-legends"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/pier-21"
+  - "https://en.wikipedia.org/wiki/Amphawa_Floating_Market"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/somtam-nua"
+unmodelled:
+  - fact: "A papaya salad is told of among the Lao royal hostages in Bangkok in Khun Phum's poem of 1869, and its earliest known recipe in Thai print is of 1929"
+    class: first-date
+    missing: "a dish's first recorded date"
+  - fact: "Som tam is a dish of Laos and of the whole of Thailand, and a traveller in Bangkok expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a wider region that a city's travellers expect: placed in its countries it is not listed in Bangkok"
+  - fact: "Stalls with a mortar all over Bangkok pound som tam to order"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Shredded unripe papaya pounded in a mortar with chilli, lime, garlic, fish sauce and palm sugar; the kind called som tam Thai has peanuts and dried shrimp. 50 to 60 baht from a stall in 2026. It is hot, and it is the custom to ask for it to one's own taste.
+  Whose it is, is argued. The English article gives it to the Lao. The historian Sujit Wongthes sees it arise in the late 18th or early 19th century among Chinese and Lao settlers in what is now central Thailand, and go from there to the north-east with the railway.
+  In the Bangkok of the 1950s and 1960s it was little known, and was found round the boxing stadium where people from Isan met, at building sites and at the filling stations of the long-distance buses.
+  The oldest shop on record stood beside that stadium, Rajadamnern: Kai Yang Phong Saeng, whose owner was called Duangthong. People from Isan lodged in sheds by its wall from about 1947 (Thai article).

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vegetarian-festival
+ids: {wikidata: Q1515964}
+statements:
+  name: Vegetarian Festival in Chinatown
+  alias: [Kin Je, Thetsakan Kin Che, Nine Emperor Gods Festival, เทศกาลกินเจ, งานเจเยาวราช]
+  shape: none
+  placed_in: {value: Thailand > Bangkok, source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat", note: "the feast of the Chinese of Thailand, as Bangkok's Chinatown keeps it"}
+  held_at:
+    - {value: yaowarat-road, source: "https://www.naewna.com/n/women/life-style-news/102946/", note: "more than 100 stalls along both sides in 2026"}
+    - {value: wat-mangkon-kamalawat, source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat", note: "with the streets round it"}
+    - {value: talat-noi, source: "https://en.wikipedia.org/wiki/Talat_Noi", note: "at the Chow Sue Kong Shrine, with Chinese opera and a fair (Wikivoyage)"}
+    - {value: talat-kao, source: "https://en.wikipedia.org/wiki/Markets_in_Bangkok", note: "busiest at the Chinese feasts"}
+  season: {value: "held:09/10", source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"}
+  season_rule: {value: "The first to the ninth day of the ninth month of the Chinese lunar calendar", source: "https://th.wikipedia.org/wiki/เทศกาลกินเจ"}
+  occurrence: {from: "2026-10-09", until: "2026-10-18", source: "https://www.naewna.com/n/women/life-style-news/102946/", note: "as announced for Yaowarat, with the eve; opened on the 10th. The shrine festivals of the tourist board's list ran from the 10th to the 18th"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat", note: "streets with stalls; no page read names a price"}
+  wikipedia_url: "https://th.wikipedia.org/wiki/เทศกาลกินเจ"
+  picture: {rule: "stalls with yellow flags in Yaowarat during the festival", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://th.wikipedia.org/wiki/เทศกาลกินเจ"
+  - "https://www.naewna.com/n/women/life-style-news/102946/"
+  - "https://www.tatnews.org/2026/10/thailand-celebrates-vegetarian-festival-2026-across-the-country/"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://en.wikipedia.org/wiki/Markets_in_Bangkok"
+  - "https://en.wikipedia.org/wiki/Talat_Noi"
+unmodelled:
+  - fact: "The vegetarian festival in Yaowarat Road was first held in 2005, by the head of its committee"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The vegetarian festival is kept at Chinese shrines and by stalls all over Bangkok, among them the Tai Sia Huk Jow Shrine near Wat Traimit"
+    class: one-of-many-places
+    missing: "a feast kept in many places, of which held_at names only those with a file that a visitor is sent to"
+notes: |
+  For nine days people of Chinese descent, and more and more other Thais, eat no meat. Yellow flags mark the stalls and restaurants that keep to it, and the known dishes are cooked with soy in place of meat; yellow Hokkien noodles with vegetables and mushrooms are the dish of the feast.
+  In Yaowarat the figures of the gods are carried to the royal arch and set up there for worship, with ash from the incense of 22 shrines of the quarter.
+  It honours nine emperor gods, and is thought to have begun among the Chinese of southern Thailand and Malaysia. A legend takes it to an epidemic in Phuket about 1827.
+  The page on the days of 2026 was written as they were about to begin; none read tells how they went, nor when those of 2027 will be.

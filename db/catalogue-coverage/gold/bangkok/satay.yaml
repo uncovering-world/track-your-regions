@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: satay
+statements:
+  name: Thai satay
+  alias: [Satay, Mu sate, Pork satay, หมูสะเต๊ะ, สะเต๊ะ]
+  shape: none
+  placed_in: {value: Thailand, source: "https://en.wikipedia.org/wiki/Satay", note: "a common street food, mostly of pork, with a sweet peanut sauce and pickled cucumber; satay itself comes from Java or Sumatra (https://th.wikipedia.org/wiki/สะเต๊ะ)"}
+  held_at:
+    - {value: chinatown, source: "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat", note: "at Chong Kee, 84 Soi Sukon 1, which serves nothing else, by an undated listing"}
+    - {value: khlong-lat-mayom-floating-market, source: "https://en.wikipedia.org/wiki/Khlong_Lat_Mayom_Floating_Market", note: "of pork, at weekends"}
+    - {value: yaowarat-road, source: "https://th.wikipedia.org/wiki/ถนนเยาวราช", note: "of pork, among the food of the street"}
+  wikipedia_url: "https://th.wikipedia.org/wiki/สะเต๊ะ"
+  picture: {value: "Mu sate.JPG", note: "of pork, in Chiang Mai in December 2012"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Satay"
+  - "https://th.wikipedia.org/wiki/สะเต๊ะ"
+  - "https://en.wikivoyage.org/wiki/Bangkok"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://en.wikipedia.org/wiki/Khlong_Lat_Mayom_Floating_Market"
+  - "https://th.wikipedia.org/wiki/ถนนเยาวราช"
+unmodelled:
+  - fact: "Satay came to the Thai court in the reign of Rama V, when Princess Saisavali had Muslim cooks sent from Nakhon Si Thammarat to teach Javanese dishes"
+    class: first-date
+    missing: "when a dish first came to a place"
+  - fact: "Satay is eaten all over Thailand, and a traveller in Bangkok expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Thailand it is not listed in Bangkok"
+  - fact: "Carts all over Bangkok grill satay"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Slices of meat steeped in spices, threaded on bamboo and grilled over charcoal, 5 to 10 baht a stick from a cart by Wikivoyage, undated. In Thailand it is mostly pork; in the Muslim south, from where it is believed to have spread to Bangkok, chicken and beef.
+  Its home is Indonesia, and it is eaten in Malaysia, Singapore and Brunei as well. This file is of the Thai kind.
+  The first shop of pork satay in Thailand was Chueng Ang Lak in Yaowarat, beside the Chaloem Buri cinema, by the Thai article; it has moved to Rama IV Road. At Chong Kee it is eaten with sweet toast.
