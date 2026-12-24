@@ -12,7 +12,7 @@ import type { CurationLogAction } from '@tyr/shared/curationLog';
 import type { DatedFact, DatedFactAct } from '@tyr/shared/datedFacts';
 import { FIRST_LIST_YEAR } from '@tyr/shared/heritage';
 import {
-  keyOfUse, latestDayOnEarth, periodsFault, PLACE_FOUNDED, PLACE_RUINED, PLACE_SECULAR, PLACE_USED, PLACES_OF_WORSHIP_KIND_ID, startOrder,
+  isOpening, keyOfUse, latestDayOnEarth, periodsFault, PLACE_FOUNDED, PLACE_RUINED, PLACE_SECULAR, PLACE_USED, PLACES_OF_WORSHIP_KIND_ID, startOrder,
   type PeriodSays, type PlaceCondition,
 } from '@tyr/shared/lifetime';
 import { usesOfKinds } from '@tyr/shared/placeTypes';
@@ -27,9 +27,9 @@ import { MOST_USES } from '../../types/index.js';
 import { heldStaysOf, writeStays } from './dangerStays.js';
 import { settleOtherUses } from './heldPeriods.js';
 import { ART_MUSEUMS_KIND_ID, KINDS_READING_A_START } from '../../services/sync/places/kindStarts.js';
-import { factKindsOf, heldStartOf, loggedDate, NO_START_IN_KIND, NOTHING_DIFFERS, sourceNameOf, whoseWord, writeKindStart, type FactKind } from './kindStart.js';
+import { factKindsOf, heldStartOf, loggedDate, loggedStarts, NO_START_IN_KIND, NOTHING_DIFFERS, sourceNameOf, whoseWord, writeKindStart, type FactKind } from './kindStart.js';
 import { writeFounding } from './placeFounding.js';
-import { heldStandingOf, kindsHoldingStanding, writeStanding } from './standingController.js';
+import { heldStandingOf, kindsHoldingStanding, writeStanding, writeStandingStart } from './standingController.js';
 
 /** Why an act writes nothing, as the curator reads it. */
 export interface DatedFactRefusal { status: 400 | 409; error: string }
@@ -134,6 +134,9 @@ function loggedUse(use: SourcedPeriod | undefined) {
 
 const STAY = 'stay on the Danger List';
 
+/** Whether the act says of a standing that its start is an opening, or is not one (#3355), and nothing of its end. */
+const rewords = ({ was, now }: DatedFactMove): boolean => isOpening(was?.from ?? null) !== isOpening(now?.from ?? null);
+
 export const DATED_FACT_RULES: Readonly<Record<DatedFact, DatedFactRule>> = {
   ruined: condition(PLACE_RUINED, 'ruin', 'ruin_changed'),
   secular: {
@@ -191,7 +194,7 @@ export const DATED_FACT_RULES: Readonly<Record<DatedFact, DatedFactRule>> = {
     addable: (kindIds, claims) => kindIds.includes(ART_MUSEUMS_KIND_ID) || claims.includes(PLACE_FOUNDED),
     barred: () => null,
     write: (client, lock, { move, curatorId }) => writeFounding(client, lock, move, curatorId),
-    logged: ({ was, now }) => ({ [PLACE_FOUNDED]: { old: loggedDate(was?.from ?? null), new: loggedDate(now?.from ?? null) } }),
+    logged: ({ was, now }) => ({ [PLACE_FOUNDED]: loggedStarts(was?.from ?? null, now?.from ?? null) }),
   },
   /** When the place became what a kind offers it as (#3133, `kindStart.ts`), which its write logs as it was written. */
   began: {
@@ -235,21 +238,29 @@ export const DATED_FACT_RULES: Readonly<Record<DatedFact, DatedFactRule>> = {
    * Whether it stands, and until when it stood (#2649, `writeStanding`), the
    * place's or a kind's (#3093), which its write logs as it left it. A kind is
    * listed only where it holds a standing of its own, and answered in any.
+   * Whether the place's own start is an opening is an answer beside it (#3355).
    */
   stood: {
     one: 'standing',
-    action: ({ now }) => (now?.ended ? 'marked_lost' : 'state_restored'),
+    action: (move) => {
+      if (rewords(move)) return 'edited';
+      return move.now?.ended ? 'marked_lost' : 'state_restored';
+    },
     listedFor: async (client, experienceId) => [null, ...await kindsHoldingStanding(client, experienceId)],
     held: heldStandingOf,
     whose: whoseWord,
     choices: () => [],
     addable: () => false,
     // What stands is not said to stand again, on a run's list either.
-    barred: ({ was, now }) => (was?.ended || now?.ended ? null : { status: 409, error: NOTHING_DIFFERS }),
-    write: (client, lock, { move: { was, now }, curatorId, kind }) => writeStanding(client, lock, {
-      before: was!.ended, answer: now!.ended ? { gone: true, end: { until: now!.until, ending: now!.ending } } : { gone: false },
-      decidedBy: curatorId, kind,
-    }),
+    barred: (move) => (move.was?.ended || move.now?.ended || rewords(move) ? null : { status: 409, error: NOTHING_DIFFERS }),
+    write: (client, lock, { periods, move, curatorId, kind }) => {
+      const { was, now } = move;
+      if (rewords(move)) return writeStandingStart(client, lock, periods, { old: was!.from, now: now!.from }, curatorId);
+      return writeStanding(client, lock, {
+        before: was!.ended, answer: now!.ended ? { gone: true, end: { until: now!.until, ending: now!.ending } } : { gone: false },
+        decidedBy: curatorId, kind,
+      });
+    },
     logged: () => ({}),
   },
 };

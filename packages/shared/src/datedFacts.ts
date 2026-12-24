@@ -21,6 +21,7 @@ export const DATED_FACTS = {
     days: 'span',
     ofKind: false,
     named: false,
+    opens: false,
     endsUnknown: false,
     reasons: {
       add: ['place-history', 'official-notice', 'other'],
@@ -37,6 +38,7 @@ export const DATED_FACTS = {
     days: 'span',
     ofKind: false,
     named: false,
+    opens: false,
     endsUnknown: false,
     reasons: {
       add: ['place-history', 'own-website', 'official-notice', 'other'],
@@ -53,6 +55,7 @@ export const DATED_FACTS = {
     days: 'span',
     ofKind: false,
     named: true,
+    opens: false,
     endsUnknown: true,
     reasons: {
       add: ['place-history', 'own-website', 'official-notice', 'other'],
@@ -62,12 +65,14 @@ export const DATED_FACTS = {
   },
   /**
    * When the institution it is was founded (#3174): the Gemäldegalerie in 1830.
-   * Taken off a place read as an institution that is not one.
+   * Galleria Borghese's 1902 is an opening, which a curator says or unsays
+   * (#3355). Taken off a place read as an institution that is not one.
    */
   founded: {
     days: 'start',
     ofKind: false,
     named: false,
+    opens: true,
     endsUnknown: false,
     reasons: {
       add: ['source-page', 'place-history', 'official-notice', 'other'],
@@ -84,6 +89,7 @@ export const DATED_FACTS = {
     days: 'start',
     ofKind: true,
     named: false,
+    opens: false,
     endsUnknown: false,
     reasons: {
       add: ['place-history', 'own-website', 'official-notice', 'other'],
@@ -101,6 +107,7 @@ export const DATED_FACTS = {
     days: 'span',
     ofKind: true,
     named: false,
+    opens: false,
     endsUnknown: true,
     reasons: {
       add: ['source-page', 'source-text', 'other'],
@@ -112,12 +119,14 @@ export const DATED_FACTS = {
    * Whether it stands, and until when it stood (#2649, ADR-0217 decision 5):
    * Nelson's Pillar until 8 March 1966, destroyed. The place's, or a kind's:
    * the Rodin Gallery closed as a museum in 2016, and its building stands
-   * (#3093). It is ended, told another end, or said to stand again.
+   * (#3093). It is ended, told another end, or said to stand again; and the
+   * place's own start is said to be a building's or an opening (#3355).
    */
   stood: {
     days: 'end',
     ofKind: 'either',
     named: false,
+    opens: true,
     endsUnknown: true,
     reasons: {
       end: ['missing-from-rule', 'other'],
@@ -136,6 +145,11 @@ export const DATED_FACTS = {
   ofKind: boolean | 'either';
   /** Whether a period names what it was (`what`). */
   named: boolean;
+  /**
+   * Whether an act says if the start is an opening (`opening`, #3355), which words it: an institution was founded or
+   * opened, a building built or opened. Never in a kind, where a place always opens.
+   */
+  opens: boolean;
   /** Whether a period may have ended on a day not known. */
   endsUnknown: boolean;
   /** By act, one that is not here not being taken; a change that ends an open period (`end`) or opens an ended one (`reopen`) may ask its own. */

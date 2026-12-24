@@ -14425,6 +14425,8 @@ export type DatedFactChangeBody = {
      * @maxLength 40
      */
   what?: string;
+  /** With a founding, and with the place's own standing, whose end is then sent as it is held: whether the start is an opening, so readers see "Opened 1902" and not "Founded 1902" or "Built 1902". True only of a start known to a year at least, 1700 or later. Absent, a start whose day is left as it was stays what it is, and another day is one the place was founded on. */
+  opening?: boolean;
 };
   /** Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`). */
   reasonCode: 'place-history' | 'official-notice' | 'other' | 'rebuilt' | 'never-ruined' | 'own-website' | 'services-held' | 'source-page' | 'source-text' | 'missing-from-rule' | 'never-gone';
@@ -14448,7 +14450,7 @@ export type DatedFactChangeBody = {
      */
   kindId: number;
 };
-  /** The period the act is on, as the read gave it when the form opened: its days to their precision, whether it had ended and how, and a use's name. The period held is found by it, and a list that no longer holds it answers 409. */
+  /** The period the act is on, as the read gave it when the form opened: its days to their precision, whether its start is an opening, whether it had ended and how, and a use's name. The period held is found by it, and a list that no longer holds it answers 409. */
   seen: {
   from: {
   /**
@@ -14460,6 +14462,7 @@ export type DatedFactChangeBody = {
   day: number | null;
   span: 'decade' | 'century' | 'millennium' | null;
   circa: boolean;
+  opening?: boolean;
 } | null;
   ended: boolean;
   until: {
@@ -14512,6 +14515,8 @@ export type DatedFactChangeBody = {
      * @maxLength 40
      */
   what?: string;
+  /** With a founding, and with the place's own standing, whose end is then sent as it is held: whether the start is an opening, so readers see "Opened 1902" and not "Founded 1902" or "Built 1902". True only of a start known to a year at least, 1700 or later. Absent, a start whose day is left as it was stays what it is, and another day is one the place was founded on. */
+  opening?: boolean;
 };
   /** Why the curator acted, kept in the log entry the act writes: a reason the act offers on this fact (`DATED_FACTS`). */
   reasonCode: 'place-history' | 'official-notice' | 'other' | 'rebuilt' | 'never-ruined' | 'own-website' | 'services-held' | 'source-page' | 'source-text' | 'missing-from-rule' | 'never-gone';
@@ -14535,7 +14540,7 @@ export type DatedFactChangeBody = {
      */
   kindId: number;
 };
-  /** The period the act is on, as the read gave it when the form opened: its days to their precision, whether it had ended and how, and a use's name. The period held is found by it, and a list that no longer holds it answers 409. */
+  /** The period the act is on, as the read gave it when the form opened: its days to their precision, whether its start is an opening, whether it had ended and how, and a use's name. The period held is found by it, and a list that no longer holds it answers 409. */
   seen: {
   from: {
   /**
@@ -14547,6 +14552,7 @@ export type DatedFactChangeBody = {
   day: number | null;
   span: 'decade' | 'century' | 'millennium' | null;
   circa: boolean;
+  opening?: boolean;
 } | null;
   ended: boolean;
   until: {

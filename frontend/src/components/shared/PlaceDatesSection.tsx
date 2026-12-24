@@ -5,7 +5,8 @@
  * takes off here (`FoundingEdit`, #3174).
  * A curator answers the place's standing here, a dated fact as the others
  * (`useDatedFact`, #3353): a gone place still stands, its end is another
- * day or word, or a standing place no longer stands. Each act asks its reason
+ * day or word, or a standing place no longer stands. Beside each start of the
+ * standing, *Change…* says whether the place was built or opened then (#3355). Each act asks its reason
  * from a pop-up list (#863) and is recorded by a button that says so (#2676), and the curator's dates are kept: a later run
  * that reads other dates asks first, on the review page.
  *
@@ -26,7 +27,7 @@
 
 import { Alert, Box, Button, Divider, Link, Stack, Typography } from '@mui/material';
 import { datedFactReasons, type DatedFact } from '@tyr/shared/datedFacts';
-import type { HeldDatedFact } from '../../api/datedFacts';
+import type { HeldDatedFact, Period } from '../../api/datedFacts';
 import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
 import { HelpHint } from '../curation/HelpHint';
@@ -47,17 +48,25 @@ interface Props extends DatedFactProps {
  * A period list as the section's two-column lines, in a place's words or a
  * kind's ("Opened", "Closed"); the place's with its founding first ("Founded
  * 1830", #3174), and no "Built 1830" where its standing starts on it.
+ * `edit` changes the word of a start of the place's own (`DateRow.starts`).
  */
-function DateRows({ periods, of = 'place', founded = null }: {
-  periods: HeldDatedFact['periods']; of?: 'place' | 'kind'; founded?: PeriodDate | null;
+function DateRows({ periods, of = 'place', founded = null, edit }: {
+  periods: HeldDatedFact['periods']; of?: 'place' | 'kind'; founded?: PeriodDate | null; edit?: (start: Period) => void;
 }) {
   const rows = of === 'place' ? placeDateRows(periods, founded) : standingRows(periods, of);
   return (
-    <Box component="dl" sx={{ display: 'grid', gridTemplateColumns: 'max-content 1fr', columnGap: 2, rowGap: 0.25, m: 0 }}>
+    <Box component="dl" sx={{ display: 'grid', gridTemplateColumns: 'max-content 1fr', columnGap: 2, rowGap: 0.25, m: 0, alignItems: 'baseline' }}>
       {rows.map((row) => (
         <Box key={`${row.label}-${row.when}`} sx={{ display: 'contents' }}>
           <Typography component="dt" variant="body2" color="text.secondary">{row.label}</Typography>
-          <Typography component="dd" variant="body2" sx={{ m: 0 }}>{row.when}</Typography>
+          <Typography component="dd" variant="body2" sx={{ m: 0 }}>
+            {row.when}
+            {edit && row.starts && (
+              <Button size="small" variant="text" aria-label={`Change the start of ${row.when}`} sx={{ ml: 0.5, py: 0 }} onClick={() => edit(row.starts!)}>
+                Change…
+              </Button>
+            )}
+          </Typography>
         </Box>
       ))}
     </Box>
@@ -146,7 +155,7 @@ export function PlaceDatesSection({ kindNames, ...props }: Props) {
       </Stack>
       {place && !place.source && !founded
         ? <Typography variant="body2" color="text.secondary">No dates recorded.</Typography>
-        : <DateRows periods={place?.periods ?? []} founded={founded} />}
+        : <DateRows periods={place?.periods ?? []} founded={founded} edit={place && !edit.busy ? (start) => edit.open(place, start, true) : undefined} />}
       {place && <DatesCredit standing={place} name={props.name} />}
       {unread && (
         <Alert severity="error" sx={{ mt: 1 }} action={<Button size="small" onClick={() => facts.refetch()}>Try again</Button>}>

@@ -44,8 +44,8 @@ interface DatedFactEdit {
   unread: boolean;
   /** Whether an act is on its way: its answer closes the form, and would close a new one, so none is opened meanwhile. */
   busy: boolean;
-  /** Open the form on a period of the fact, or to add one. */
-  open: (held: HeldDatedFact, period: Period | null) => void;
+  /** Open the form on a period of the fact, or to add one; `start` on a standing's start alone, to say what it was (#3355). */
+  open: (held: HeldDatedFact, period: Period | null, start?: boolean) => void;
   /** Record a period in place of the one shown (`seen`), or none, which takes that one off; with no `seen`, one more. */
   save: (held: HeldDatedFact, seen: Period | null, period: SaidPeriod | null, why: PickedReason<DatedFactReason>) => void;
   /** Why the last act was refused, where no form is open to say it. */
@@ -60,7 +60,7 @@ export function useDatedFact(
   const queryClient = useQueryClient();
   const { read, unread } = useDatedFacts(experienceId);
   // The fact the form is on and the period it changes, null while it adds one; null while it is closed.
-  const [editing, setEditing] = useState<{ held: HeldDatedFact; period: Period | null } | null>(null);
+  const [editing, setEditing] = useState<{ held: HeldDatedFact; period: Period | null; start: boolean } | null>(null);
 
   const refresh = () => queryClient.invalidateQueries({ queryKey: queryKeys.curation.datedFacts(experienceId) });
   const change = useMutation({
@@ -91,16 +91,16 @@ export function useDatedFact(
     held: read.data?.facts.filter((one) => one.fact === fact) ?? [],
     unread,
     busy: change.isPending,
-    open: (held, period) => {
+    open: (held, period, start = false) => {
       change.reset();
-      setEditing({ held, period });
+      setEditing({ held, period, start });
     },
     save,
     refused: change.isError && !editing
       ? <Alert severity="error" sx={{ mt: 1, flexBasis: '100%' }}>Could not change it: {change.error.message}</Alert> : null,
     form: editing && (
       <PeriodDialog
-        held={editing.held} name={name} editing={editing.period} busy={change.isPending} error={change.error}
+        held={editing.held} name={name} editing={editing.period} startOnly={editing.start} busy={change.isPending} error={change.error}
         effect={effect && ((from) => effect(editing.held, from))}
         onSave={(period, why) => save(editing.held, editing.period, period, why)} onClose={() => setEditing(null)}
       />

@@ -29,7 +29,7 @@ import { updateExperienceColumns, type LockedExperience } from '../../db/experie
 import { heldPeriodsOf, refuseAskedFounding, setPlaceFounding } from '../../db/placePeriodsWriter.js';
 import { decidedByCurator } from '../../services/sync/standingByRole.js';
 import type { DatedFactMove, DatedFactRefusal } from './datedFacts.js';
-import { loggedDate } from './kindStart.js';
+import { loggedStarts } from './kindStart.js';
 
 /** Write a curator's founding under the place's lock, or take it off, with what moves with it; the log names a standing that moved. */
 export async function writeFounding(
@@ -43,5 +43,5 @@ export async function writeFounding(
   }
   await updateExperienceColumns(client, lock, [`curated_fields = ${withClaimSql('experiences', PLACE_FOUNDED)}`], []);
   await refuseAskedFounding(client, lock, curatorId);
-  return { moved: written.moved ? { stoodFrom: { old: loggedDate(written.moved.from), new: loggedDate(written.moved.to) } } : {} };
+  return { moved: written.moved ? { stoodFrom: loggedStarts(written.moved.from, written.moved.to) } : {} };
 }

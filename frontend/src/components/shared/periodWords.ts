@@ -12,7 +12,7 @@
  */
 
 import { madeDateWords, readsAbout, spanWords, type MadeDateSaid } from '@tyr/shared/dateWords';
-import { comparePlaceDates, ENDING_WORDS, samePlaceDate, startWord, type PlaceDate, type PlaceEnding, type StartOf } from '@tyr/shared/lifetime';
+import { comparePlaceDates, couldOpen, ENDING_WORDS, samePlaceDate, startWord, type PlaceDate, type PlaceEnding, type StartOf } from '@tyr/shared/lifetime';
 import type { HeldPeriod } from '../../api/curation';
 import { dayWords } from './DayChoice';
 
@@ -52,8 +52,8 @@ export function endingWord(ending: PlaceEnding | null): string {
 /**
  * One line of a place's dates: what happened, and when. `starts` is, on the
  * start of the place's own standing, the period that starts then, where a
- * curator may say whether it is an opening (#3355): not one known to a decade
- * or coarser, which never is.
+ * curator may say whether it is an opening (#3355), as a place could open then
+ * (`couldOpen`).
  */
 export interface DateRow { label: string; when: string; starts?: Period }
 
@@ -68,7 +68,7 @@ export function standingRows(periods: readonly Period[], of: StartOf = 'place'):
   return periods.flatMap((period, index) => [
     ...(period.from ? [{
       label: startWord(of, period.from, index > 0), when: periodDateWords(period.from),
-      ...(of === 'place' && period.from.span === null ? { starts: period } : {}),
+      ...(of === 'place' && couldOpen(period.from) ? { starts: period } : {}),
     }] : []),
     ...(period.ended ? [{ label: endingWord(period.ending), when: period.until ? periodDateWords(period.until) : 'No date' }] : []),
   ]);

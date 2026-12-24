@@ -26,7 +26,7 @@
  */
 
 import type { PoolClient } from 'pg';
-import { comparePlaceDates, latestDayOnEarth, periodsFault, PLACE_STOOD, type PlaceDate } from '@tyr/shared/lifetime';
+import { comparePlaceDates, isOpening, latestDayOnEarth, periodsFault, PLACE_STOOD, type PlaceDate } from '@tyr/shared/lifetime';
 import { CURATOR_SOURCE_ID, KINDS, MEMBERSHIPS } from '../../db/membership.js';
 import { statedByCurator, type StatedBy } from '../../db/statedBy.js';
 import type { LockedExperience } from '../../db/experienceWriter.js';
@@ -100,6 +100,17 @@ export async function heldStartOf(
 /** A start or a founding as the log keeps it: its date to its precision, or null for none. */
 export const loggedDate = (date: PlaceDate | null) =>
   (date ? { year: date.year, month: date.month, day: date.day, span: date.span, circa: date.circa } : null);
+
+/**
+ * A founding or a standing's start as an act changed it, before and after; and
+ * where either is an opening, which each is, so the history says "opened 1902"
+ * became "founded 1902" (#3355).
+ */
+export function loggedStarts(old: SourcedDate | null, now: SourcedDate | null) {
+  const opened = isOpening(old) || isOpening(now);
+  const logged = (date: SourcedDate | null) => date && { ...loggedDate(date), ...(opened ? { opening: isOpening(date) } : {}) };
+  return { old: logged(old), new: logged(now) };
+}
 
 /** Whose word a held list, or a period stated apart, is: "Curators" for a curator's, else its source's name; null where none is held. */
 export async function whoseWord(client: Pick<PoolClient, 'query'>, stated: StatedBy | undefined): Promise<string | null> {

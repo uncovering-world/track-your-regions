@@ -31,6 +31,7 @@
 import { admissionLine, recordedWhy } from '../curation/admissionWords';
 import { POINT_VERDICT_ACTIONS, type CurationLogAction } from '@tyr/shared/curationLog';
 import { commemoratesOf, placeInSentence } from '@tyr/shared/commemorates';
+import { startWord } from '@tyr/shared/lifetime';
 import { fieldLabel } from '../curation/fieldMeaning';
 import { heritageValueText } from '../../utils/heritageWords';
 import { plural } from '../../utils/plural';
@@ -250,19 +251,31 @@ function isImageCredit(value: unknown): value is ImageCredit {
 }
 
 /** A founding edit's fields as the history names them (#3174). */
-const FOUNDING_FIELDS: Record<string, string> = { founded: 'Founded', stoodFrom: 'Standing from' };
+export const FOUNDING_FIELDS: Partial<Record<string, string>> = { founded: 'Founding', stoodFrom: 'Standing from' };
+
+/**
+ * A founding, or a standing's start, as an act logged it: "1830", or with its
+ * word, "opened 1902", where the act kept whether each side is an opening
+ * (#3355).
+ */
+function loggedStartWords(field: string, value: PeriodDate | null): string {
+  if (!value) return 'none';
+  const day = periodDateWords(value);
+  if (value.opening === undefined) return day;
+  return `${startWord(field === 'founded' ? 'founding' : 'place', value).toLowerCase()} ${day}`;
+}
 
 /**
  * A dated value of an edit in the words its row reads, for the History's line
  * and the audit table alike: a work's made date ("16th century"), a kind's
  * start ("since 1966", "since it was built", #3133), a place's use ("A
- * mosque from 785 until 1236"), a founding ("1830", #3174); null for a value
+ * mosque from 785 until 1236"), a founding ("1830", "opened 1902", #3174); null for a value
  * of another field.
  */
 export function datedValueWords(field: string, value: unknown): string | null {
   if (field === 'made') return madeWords(value as MadeDate | null) ?? 'not known';
   if (field === 'kindStart') return value ? `since ${periodDateWords(value as PeriodDate)}` : 'since it was built';
-  if (field in FOUNDING_FIELDS) return value ? periodDateWords(value as PeriodDate) : 'none';
+  if (field in FOUNDING_FIELDS) return loggedStartWords(field, value as PeriodDate | null);
   if (field === 'use') return loggedUseWords(value);
   if (field === 'partListing') return listingWords(value as LoggedListing);
   return null;

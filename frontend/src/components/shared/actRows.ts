@@ -16,7 +16,7 @@ import { fieldLabel as fieldWord } from '../curation/fieldMeaning';
 import { admissionLine, recordedWhy } from '../curation/admissionWords';
 import { typeLabelFor } from '../../utils/experienceTypes';
 import { heritageValueText } from '../../utils/heritageWords';
-import { datedEndLine, datedValueWords, formatLogDetails, logValue as clippedValue, partListingLabel, reconciledLines, releasedContents } from './curationLog';
+import { FOUNDING_FIELDS, datedEndLine, datedValueWords, formatLogDetails, logValue as clippedValue, partListingLabel, reconciledLines, releasedContents } from './curationLog';
 import { placeInSentence } from '@tyr/shared/commemorates';
 
 /** A value whole: an audit table compares two values, and a clipped pair can read the same. */
@@ -79,10 +79,10 @@ function kindOf(act: Act): string | null {
   return act.kind_name ?? text(act.details?.kind);
 }
 
-/** What a changed fact is of: a kind's start names its kind (#3133), "Start in Monuments & memorials", and a part's dates the part (#2662). */
+/** What a changed fact is of: a kind's start names its kind (#3133), "Start in Monuments & memorials", a part's dates the part (#2662), and a founding reads as its History line does (`FOUNDING_FIELDS`). */
 function factLabel(key: string, value: unknown): string {
   if (key === 'kindStart') return `Start in ${String((value as { kind?: unknown }).kind ?? 'its kind')}`;
-  return key === 'partListing' ? partListingLabel(value) : fieldLabel(key);
+  return key === 'partListing' ? partListingLabel(value) : FOUNDING_FIELDS[key] ?? fieldLabel(key);
 }
 
 /**

@@ -114,9 +114,17 @@ describe('a point verdict in the object’s history', () => {
   it('words a founding the curator changed or took off as the Dates section reads it (#3174)', () => {
     const year = (y: number) => ({ year: y, month: null, day: null, span: null, circa: false });
     expect(formatLogDetails(entry('edited', { founded: { old: year(1930), new: year(1830) }, stoodFrom: { old: year(1930), new: year(1830) } })))
-      .toBe('Founded: "1930" → "1830"\nStanding from: "1930" → "1830"');
+      .toBe('Founding: "1930" → "1830"\nStanding from: "1930" → "1830"');
     expect(formatLogDetails(entry('edited', { founded: { old: year(1560), new: null }, note: 'A palace, not an institution' })))
-      .toBe('Founded: "1560" → "none"');
+      .toBe('Founding: "1560" → "none"');
+  });
+
+  it('names what a start became where one side is an opening (#3355)', () => {
+    const start = (y: number, opening: boolean) => ({ year: y, month: null, day: null, span: null, circa: false, opening });
+    expect(formatLogDetails(entry('edited', { founded: { old: start(1902, true), new: start(1902, false) } })))
+      .toBe('Founding: "opened 1902" → "founded 1902"');
+    expect(formatLogDetails(entry('edited', { stoodFrom: { old: start(1926, true), new: start(1926, false) } })))
+      .toBe('Standing from: "opened 1926" → "built 1926"');
   });
 
   it("words a kind's start and a use the curator changed as their Dates rows read them (#3133)", () => {

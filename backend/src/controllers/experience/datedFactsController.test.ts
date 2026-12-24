@@ -184,6 +184,33 @@ describe('an act on a founding (#3174), and on a start in a kind alike (#3133)',
     expect(after([FOUNDED], change(1831))).toEqual([{ ...FOUNDED, from: on(1831) }]);
   });
 
+  /** Galleria Borghese, its founding read from the day it opened. */
+  const OPENED: SourcedPeriod = { from: { ...on(1902), property: 'P1619', statement: 'Q841506$a' }, ended: false, until: null, ending: null, what: null };
+  const OPENED_BY_WORD = { ...on(1902), property: 'P1619' };
+  /** A change of a founding seen as `opening` or not saying, to a year and a word or none. */
+  const word = (seen: boolean | null, year: number, opening?: boolean) => ({
+    act: 'change', fact: 'founded', seen: { ...since(1902), from: { ...since(1902).from, ...(seen === null ? {} : { opening: seen }) } },
+    period: { ...said(year, null), ...(opening === undefined ? {} : { opening }) }, reasonCode: 'place-history',
+  });
+  const since = (year: number) => seenAs({ ...OPENED, from: on(year) });
+
+  it('says a date is a founding or an opening, keeping the source of a word it leaves (#3355)', () => {
+    expect(after([OPENED], word(true, 1902, false))).toEqual([{ ...OPENED, from: on(1902) }]);
+    expect(after([OPENED], word(true, 1902, true))).toEqual([OPENED]);
+    expect(after([OPENED], word(true, 1903, true))).toEqual([{ ...OPENED, from: { ...on(1903), property: 'P1619' } }]);
+    expect(after([{ ...OPENED, from: on(1902) }], word(false, 1902, true))).toEqual([{ ...OPENED, from: OPENED_BY_WORD }]);
+  });
+
+  it('finds the founding by its word too, so one another curator reworded is no longer there (#3355)', () => {
+    expect(after([OPENED], word(false, 1902, false))).toBeNull();
+    expect(after([{ ...OPENED, from: on(1902) }], word(true, 1903, true))).toBeNull();
+  });
+
+  it('leaves an opening one where an older tab, which says neither, keeps its day; another day is the founding it typed (#3355)', () => {
+    expect(after([OPENED], word(null, 1902))).toEqual([OPENED]);
+    expect(after([OPENED], word(null, 1900))).toEqual([{ ...OPENED, from: on(1900) }]);
+  });
+
   it('is offered on an art museum, and on a bridge only where a curator took a founding off', () => {
     const { addable } = DATED_FACT_RULES.founded;
     expect([addable([2], []), addable([8], []), addable([8], ['founded'])]).toEqual([true, false, true]);
@@ -209,6 +236,15 @@ describe('an act on a standing (#2649)', () => {
     expect(after([FIRST], destroyed)).toEqual([{ ...FIRST, ending: 'destroyed' }]);
     // Another curator told how it ended meanwhile: the form's reading is of an end no longer there.
     expect(after([{ ...FIRST, ending: null }], destroyed)).toBeNull();
+  });
+
+  it('words the start of any period, and leaves its end with its source (#3355)', () => {
+    const word = (held: SourcedPeriod, opening: boolean) => {
+      const { ended, until, ending } = held;
+      return { ...change(held, { ended, until: until && day(until.year), ending, opening }, 'place-history') };
+    };
+    expect(after([FIRST, REBUILT], word(FIRST, true))).toEqual([{ ...FIRST, from: { ...on(1883), property: 'P1619' } }, REBUILT]);
+    expect(after([FIRST, REBUILT], word(REBUILT, true))).toEqual([FIRST, { ...REBUILT, from: { ...on(2000), property: 'P1619' } }]);
   });
 });
 
@@ -274,6 +310,12 @@ describe('the body of an act', () => {
     // A place does not close: a kind's standing does, as the Rodin Gallery closed as a museum in 2016.
     [false, 'a place that closed', closed],
     [true, 'a kind that closed', { ...closed, of: { kindId: 2 } }],
+    // A founding or a building's start says whether it is an opening (#3355): a kind always opens, a ruin never.
+    [true, 'a founding said to be an opening', { act: 'add', fact: 'founded', period: { ...said(1902, null), opening: true }, reasonCode: 'source-page' }],
+    [true, 'a standing said to start on an opening', { ...gone, period: { ...stands, opening: true }, reasonCode: 'place-history' }],
+    [false, 'one said so with an end of its own', { ...gone, period: { ...gone.period, opening: true } }],
+    [false, "a kind's standing said to start on one", { ...gone, of: { kindId: 2 }, period: { ...stands, opening: true }, reasonCode: 'place-history' }],
+    [false, 'a ruin said to start on one', { act: 'add', fact: 'ruined', period: { ...said(1945, null), opening: true }, reasonCode: 'other' }],
     // A kind is a row: one past the integer column's last is refused before any lookup.
     [true, "the integer column's last kind", { ...closed, of: { kindId: 2147483647 } }],
     [false, 'a kind past it', { ...closed, of: { kindId: 2147483648 } }],
