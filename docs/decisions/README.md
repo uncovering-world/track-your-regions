@@ -360,7 +360,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0279](0279-a-famous-persons-marker-says-what-jev-read-they-did-there.md) | A famous person's marker says what Jev read they did there | Accepted — decision 1 narrowed by [0280](0280-a-famous-persons-marker-says-when-they-were-there-in-a-list-too.md) | 2026-12-22 |
 | [0280](0280-a-famous-persons-marker-says-when-they-were-there-in-a-list-too.md) | A famous person's marker says when they were there, in a list too | Accepted — decision 4 narrowed by [0281](0281-famous-peoples-places-are-a-kind-named-by-what-happened-there.md) and [0290](0290-a-famous-persons-place-says-who-they-were-in-wikidatas-words.md) | 2026-12-22 |
 | [0281](0281-famous-peoples-places-are-a-kind-named-by-what-happened-there.md) | Famous people's places are a kind, named by what happened there | Accepted — decision 1 narrowed by [0293](0293-a-famous-persons-place-is-found-by-their-life-or-by-the-house-that-keeps-it.md) and [0294](0294-a-photo-says-what-a-marker-without-words-marks-and-a-place-of-study-alone-is-out.md); decisions 3 and 6 narrowed by [0289](0289-a-famous-persons-place-is-titled-by-the-person-then-what-they-did-there.md) | 2026-12-22 |
-| [0282](0282-a-sign-in-while-an-account-waits-to-be-erased-only-cancels-that-or-erases-it-now.md) | A sign-in while an account waits to be erased only cancels that or erases it now | Accepted | 2026-12-22 |
+| [0282](0282-a-sign-in-while-an-account-waits-to-be-erased-only-cancels-that-or-erases-it-now.md) | A sign-in while an account waits to be erased only cancels that or erases it now | Accepted — decisions 5 and 7 narrowed by [0310](0310-an-account-exists-only-once-its-address-is-proven.md) | 2026-12-22 |
 | [0283](0283-the-target-models-ideas-are-taken-where-one-thing-has-several-writers-and-its-storage-is-not.md) | The target model's ideas are taken where one thing has several writers, and its storage is not | Accepted | 2026-12-22 |
 | [0285](0285-the-database-runs-on-debians-postgresql-18-and-orders-text-by-code-point.md) | The database runs on Debian's PostgreSQL 18 and PostGIS 3.7, and orders text by code point | Accepted | 2026-12-22 |
 | [0287](0287-a-places-shown-value-follows-the-fields-order-of-sources-over-accepted-views.md) | A place's shown value follows the field's order of sources, over views that are accepted | Accepted — decision 3 is read with [0037](0037-a-part-field-readers-see-is-held-like-the-objects.md) decision 1 | 2026-12-22 |
@@ -380,6 +380,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0306](0306-a-work-holds-the-range-of-dates-its-source-gives.md) | A work holds the range of dates its source gives | Accepted | 2026-12-23 |
 | [0307](0307-the-kinds-the-catalogue-lacks-stand-in-one-order-the-survey-lists-give.md) | The kinds the catalogue lacks stand in one order, which the survey lists give | Accepted | 2026-12-23 |
 | [0309](0309-a-markers-address-is-read-by-the-layers-build-from-the-house-it-hangs-on.md) | A marker's address is read by the layer's build from the house it hangs on | Accepted | 2026-12-23 |
+| [0310](0310-an-account-exists-only-once-its-address-is-proven.md) | An account exists only once its address is proven | Accepted | 2026-12-24 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR

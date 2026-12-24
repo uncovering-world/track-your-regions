@@ -106,50 +106,43 @@ APPLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nMIGT...\n-----END PRIVATE KEY---
 
 ### A refused OAuth sign-in
 
-A callback that does not sign the person in redirects to `/auth/callback?error=…` with one of the strategies' own refusals (`OAUTH_REFUSALS` in `backend/src/auth/strategies/oauthRefusals.ts`: an email already registered with a password, an email the provider did not give) or "Authentication failed". Nothing else reaches that address (#1021). A thrown error's text is logged instead. A provider's `error_description`, which passport-oauth2 hands over as `info.message`, arrives on the callback's query string, so whoever sends the request controls it, and `oauthRefusal()` lets only the listed sentences through.
+A callback that does not sign the person in redirects to `/auth/callback?error=…` with one of the strategies' own refusals (`OAUTH_REFUSALS` in `backend/src/auth/strategies/oauthRefusals.ts`: an email the provider did not give or has not verified) or "Authentication failed". Nothing else reaches that address (#1021). A thrown error's text is logged instead. A provider's `error_description`, which passport-oauth2 hands over as `info.message`, arrives on the callback's query string, so whoever sends the request controls it, and `oauthRefusal()` lets only the listed sentences through.
 
-## Email Verification
+## Signing Up
 
-Local accounts (email/password) must verify their email before logging in. OAuth accounts (Google, Apple) are automatically verified.
+**An account exists only once its address is proven** ([ADR-0310](../decisions/0310-an-account-exists-only-once-its-address-is-proven.md), #3408). Google and Apple prove it where they say it is verified, and an address they do not vouch for finds and makes no account (`backend/src/auth/strategies/provenAddress.ts`). Apple's is read from its ID token alone, never from the form the browser posts beside it. A sign-up by email proves it with a letter first, and a name and a password are asked for after that, from whoever opened the letter. So a password a stranger typed never waits on somebody else's address.
 
 ### Flow
 
-1. User submits the registration form
-2. Server creates the user with `email_verified = false` and sends a verification email
-3. Registration always returns `{ message: "Check your email to verify your account" }` — same response regardless of whether the email is new or already registered (credential enumeration resistance)
-4. User clicks the verification link in the email → `GET /verify-email?token=...`
-5. Frontend sends the token to `POST /api/auth/verify-email`
-6. Server verifies the token hash, sets `email_verified = true`, and returns an access token (auto-login)
-7. Login is blocked for unverified accounts with error code `EMAIL_NOT_VERIFIED`
+1. The sign-up dialog (`RegisterDialog`) sends the address alone to `POST /api/auth/register`. No name, password or account is stored.
+2. An address with no account gets a link (`sendSignUpEmail`), whose hash is a row of `sign_up_links`. An address with an account of any kind, one waiting to be erased included, gets a letter that says so (`sendAccountExistsEmail`), with no link that acts.
+3. The link leads to `/verify-email#token=…` (`FinishSignUpPage`). The token stands after the `#`, which no server is sent, and the page takes it out of the address at once. It asks `POST /api/auth/sign-up-link` whose it is. That uses nothing up, so a mail scanner that opens the link does nothing.
+4. The person chooses a display name and a password, and `POST /api/auth/finish-sign-up` makes the account and starts its session. The page goes home.
+
+*Send again* in the dialog is step 1 again. A dead link offers the sign-up dialog for another one, or to sign in.
 
 ### Anti-Enumeration
 
-Registration no longer returns 409 for existing emails. Both new and existing emails produce the identical "Check your email" response. If an existing unverified account re-registers, the verification email is silently resent. This eliminates credential enumeration (OWASP ASVS V6.3.8).
+`register` answers `{ message: "Check your email" }` for every address (ASVS V6.3.8). Its time says as little: a free address and a taken one each cost one statement and one awaited letter. A letter that cannot be sent is logged through `loggedError` and answered the same way. `finish-sign-up` does say that an account has the address (409), since a link's holder has proven the address is theirs.
 
-### Verification Tokens
+### The link
 
-- 32 random bytes (256-bit entropy), stored as SHA-256 hash in `email_verification_tokens` table
-- 24-hour expiry
-- One-time use: consumed and deleted after successful verification
-- All tokens for a user are deleted on resend (prevents stale token accumulation)
-- Expired tokens cleaned up every 6 hours alongside refresh token cleanup
+`backend/src/services/signUpLinks.ts` is the one reader and writer of `sign_up_links`.
+
+- 32 random bytes, stored as a SHA-256 hash beside the address in lower case. It works for `SIGN_UP_LINK_HOURS` (`@tyr/shared/auth`), 24.
+- Several links to one address may stand at once: asking again leaves the earlier ones good, or a stranger who asks could end the link the owner holds.
+- `finishSignUp` makes the account in one transaction with the end of every link to its address. It locks them in one order first, so of two requests at once one makes the account and the other is refused.
+- An unknown, expired or used link is refused with 400 and the code `SIGN_UP_LINK_DEAD`, and signs nobody in. A breached password is refused with 400 too, without that code, and leaves the link good.
+- An address a provider's sign-in took meanwhile is refused with 409, and that account stays as it is.
+- The expired links are deleted at startup and every six hours (`bootWriters.ts`), and the addresses of sign-ups nobody finished go with them.
+
+The CHECK `users_local_address_proven` (`db/init/16-accounts.sql`) refuses a password account whose address is not proven, and every caller of `createUser` proves it first.
 
 ### Email Transport
 
-- **Development**: No SMTP needed — emails are printed to the backend console with a clickable verification link
+- **Development**: No SMTP needed. Letters are printed to the backend console, the link included
 - **Production**: Standard SMTP via `nodemailer` (Resend, SendGrid, or any SMTP provider)
 - See `docs/tech/email-setup.md` for full setup instructions
-
-### API Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/auth/verify-email` | Verify email with token, auto-login on success |
-| POST | `/api/auth/resend-verification` | Resend verification email (rate-limited: 3/hour) |
-
-### Rate Limiting
-
-- **Resend verification**: 3 requests per hour per IP
 
 ## Database Setup
 
@@ -161,7 +154,7 @@ The schema includes:
 - `users` table with authentication columns (email, password_hash, role, etc.)
 - `user_auth_providers` table for linking multiple OAuth accounts
 - `refresh_tokens` table for JWT token rotation
-- `email_verification_tokens` table for email verification flow
+- `sign_up_links` table for sign-ups whose address is not proven yet
 
 ## First Admin and Role Bootstrap
 
@@ -170,14 +163,14 @@ The schema includes:
 `npm run setup` (run once before `npm run dev`) creates a
 pre-verified admin account directly in the database via an
 interactive CLI. The admin can log in immediately — no
-email-verification step is required. Credentials and display name
+letter is involved. Credentials and display name
 are collected interactively; a strong JWT secret is generated
 automatically and written to `.env`.
 
 ### Automatic promotion via `ADMIN_EMAIL`
 
-`maybePromoteToAdmin()` runs at startup and after every email
-verification. It promotes the matching account to admin when:
+`maybePromoteToAdmin()` runs at startup and after every
+sign-up that makes an account. It promotes the matching account to admin when:
 
 - `ADMIN_EMAIL` is set in `.env` and a **verified** account with
   that address exists, **or**
@@ -186,8 +179,7 @@ verification. It promotes the matching account to admin when:
 
 Promotion is race-safe (PostgreSQL advisory transaction lock) and
 non-fatal: a failure is logged but does not block startup or login.
-Privilege is only ever granted to a verified account — unverified
-accounts are ignored.
+Privilege is only ever granted to an account whose address is proven.
 
 ### Manual promotion (break-glass)
 
@@ -278,10 +270,10 @@ selectors should reuse this directory rather than enumerate assignments.
 
 | Method | Endpoint | Description | Auth Required |
 |--------|----------|-------------|---------------|
-| POST | `/api/auth/register` | Register with email/password (sends verification email) | No |
-| POST | `/api/auth/login` | Login with email/password (requires verified email) | No |
-| POST | `/api/auth/verify-email` | Verify email with token (auto-login) | No |
-| POST | `/api/auth/resend-verification` | Resend verification email | No |
+| POST | `/api/auth/register` | Ask to sign up: sends the address a letter (§ Signing Up) | No |
+| POST | `/api/auth/sign-up-link` | Read which address a letter's link was sent to, without using it | No (takes the link's token) |
+| POST | `/api/auth/finish-sign-up` | Make the account with a name and a password, and sign in to it | No (takes the link's token) |
+| POST | `/api/auth/login` | Login with email/password | No |
 | POST | `/api/auth/refresh` | Rotate tokens | No (uses httpOnly cookie) |
 | POST | `/api/auth/logout` | Invalidate refresh token | No |
 | POST | `/api/auth/change-password` | Change password (local accounts) | Yes |
@@ -298,11 +290,11 @@ selectors should reuse this directory rather than enumerate assignments.
 ### What the answers carry
 
 Every answer above, `GET /api/users/me` and the preferences routes are declared as a strict schema in `backend/src/api/responses/auth.ts` (ADR-0066) and sent through `respond()`, after the handler's `try` so a body that fails its schema reaches the error handler as the named 500:
-- **A session started**, by signing in, verifying an email or renewing from the refresh cookie (`SessionStarted`), carries the access token and the account (`PublicUser`: id, uuid, email, display name, role, avatar, whether the email is verified, and the provider, null where none is recorded).
+- **A session started**, by signing in, finishing a sign-up or renewing from the refresh cookie (`SessionStarted`), carries the access token and the account (`PublicUser`: id, uuid, email, display name, role, avatar, whether the email is verified, and the provider, null where none is recorded).
 - **The OAuth code exchange** (`CodeExchanged`) carries the access token alone. The client reads the account afterwards through `GET /api/auth/me`.
 - **A sign-in to an account that waits to be erased** (`DeletionPending`), by the login or by the code exchange, carries no session: the moment it is erased after and a one-time `deletionToken` (§ Deleting an account). Both answers are a union (`SignInAnswer`, `CodeExchangeAnswer`), told apart by which of the two tokens is there.
 - **A password change** (`PasswordChanged`) carries the new access token and the sentence to show.
-- **Registration and a resent verification** (`AuthMessage`) carry one message, the same whether or not the address has an account.
+- **Asking to sign up** (`AuthMessage`) carries one message, the same whether or not the address has an account. **A letter's link** (`SignUpLink`) carries the address it was sent to.
 - **The account read** (`MyAccount`, `GET /api/users/me`) carries the profile and, for a curator or an admin, what their assignments reach (`CuratorScope`).
 - **The visitor's own preferences** (`MyPreferences`, `GET` and `PUT /api/users/me/preferences`, #1604) carry the maps app places open in, null for *ask each time*, and the reading languages a Wikipedia link opens in, first choice first, null for the browser's (#2209); the `PUT` body names either or both and keeps the one it leaves out, and accepts only the values of `MAPS_APPS` or null, and at most `MAX_READING_LANGUAGES` distinct codes matching `READING_LANGUAGE`, English not among them since the list is what is read ahead of it, or null (`@tyr/shared/preferences`).
 - **The traveller's own data as a file** (`MyExport`, `GET /api/users/me/export`, and the CSV of `GET /api/users/me/export/csv`, #591) carries the account by name (never a hash, a token or a provider's id), the settings and every visit, for its owner alone ([data-export.md](data-export.md)).
@@ -316,19 +308,29 @@ No schema names the refresh token: it travels only in its httpOnly cookie. `rout
 ```bash
 curl -X POST http://localhost:3001/api/auth/register \
   -H "Content-Type: application/json" \
-  -d '{
-    "email": "user@example.com",
-    "password": "MySecurePassword123",
-    "displayName": "John Doe"
-  }'
+  -d '{ "email": "user@example.com" }'
 ```
 
 Response (always the same, regardless of whether email exists):
 ```json
 {
-  "message": "Check your email to verify your account"
+  "message": "Check your email"
 }
 ```
+
+#### Finish the sign-up
+
+```bash
+curl -X POST http://localhost:3001/api/auth/finish-sign-up \
+  -H "Content-Type: application/json" \
+  -d '{
+    "token": "<the link's token>",
+    "displayName": "John Doe",
+    "password": "MySecurePassword123"
+  }'
+```
+
+The response is a session started, as a login's.
 
 #### Login
 
@@ -390,10 +392,9 @@ After a Google sign-in the web keeps the account's address as a sign-in hint (`t
 
 Auth endpoints are rate-limited per IP via `express-rate-limit`:
 - **Login**: 10 attempts / 15 minutes
-- **Registration**: 5 / hour
+- **Asking for a sign-up letter**, the first or another: 5 / hour
 - **Refresh**: 30 / minute
-- **Resend verification**: 3 / hour
-- **Verify email**: 10 / minute
+- **Reading a sign-up link and finishing the sign-up**: 10 / minute together
 - **Exchange code** (OAuth): 10 / minute
 - **Asking for the account to be deleted**: the login's own limiter and bucket, so a password guessed there counts with those guessed at sign-in
 - **Cancelling a deletion and erasing now**: 10 / minute together
@@ -404,13 +405,13 @@ Uses `draft-7` standard headers (`RateLimit-Policy`, `RateLimit`).
 
 - **Minimum length**: 8 characters. **Maximum**: 128 characters. No composition rules (per ASVS V6.2.5).
 - **Checked whole** ([ADR-0215](../decisions/0215-a-password-is-digested-whole-before-bcrypt.md), `backend/src/services/passwordHash.ts`): bcrypt reads only the first 72 bytes of its input, so `hashPassword` gives it the base64 HMAC-SHA-256 of the whole password, keyed by a fixed label, and stores the result as `hmac-sha256-bcrypt$` + the bcrypt hash. Every byte of a 128-character password counts, in any script: 64 Cyrillic characters are 128 bytes. A stored hash without the label is bcrypt over the raw password, from before; `verifyPassword` matches it only for a password of at most 72 bytes, in the same one compare, and the local strategy (`auth/strategies/local.ts`) stores it again in the new scheme once its owner signs in, only while the account still holds the hash it checked (`replacePasswordHash`), so a password changed in between stays changed. A failed rewrite leaves the old hash and lets the sign-in through.
-- **Breached password check**: Passwords are checked against the [Have I Been Pwned](https://haveibeenpwned.com/API/v3#PwnedPasswords) breached password database on registration and password change. Uses the k-Anonymity API — only the first 5 characters of the SHA-1 hash are sent, so the full password never leaves the server — with `Add-Padding`, so the answer's size says nothing of the prefix; a padded line counts 0 and is no breach. The check is bounded by a 3 s timeout (`BREACH_CHECK_TIMEOUT_MS` in `authService.ts`) and fails open on it, as on any error, so a slow or absent service never holds a registration or a password change.
-- **Fails open**: If the HIBP API is unavailable, registration/change proceeds without the check (availability over security for a non-critical check).
+- **Breached password check**: Passwords are checked against the [Have I Been Pwned](https://haveibeenpwned.com/API/v3#PwnedPasswords) breached password database when a sign-up is finished and on a password change. Uses the k-Anonymity API — only the first 5 characters of the SHA-1 hash are sent, so the full password never leaves the server — with `Add-Padding`, so the answer's size says nothing of the prefix; a padded line counts 0 and is no breach. The check is bounded by a 3 s timeout (`BREACH_CHECK_TIMEOUT_MS` in `authService.ts`) and fails open on it, as on any error, so a slow or absent service never holds a registration or a password change.
+- **Fails open**: If the HIBP API is unavailable, the sign-up or the change proceeds without the check (availability over security for a non-critical check).
 - **Password change** (`POST /api/auth/change-password`): Requires the current password, checks the new password against HIBP, then revokes all existing refresh tokens (forcing re-login on all other devices). Returns new tokens for the current session.
 - **Where a person does it**: the account area at `/account` (`AccountPage`), reached from *Account* in the user menu. The form is offered only where there is a password to change — an account that signs in with Google or Apple is told so instead of being handed a form the endpoint refuses. An account whose profile names *no* provider still gets the form: `users.auth_provider` is nullable, and withholding it from someone who does hold a password is the worse of the two mistakes.
 - **The session survives the change**: the endpoint revokes every refresh token the account has and issues a new pair for the calling session, so `useAuth().changePassword` adopts the returned access token the way `login()` does, and the request carries `credentials: 'include'` so the browser stores the new refresh cookie. Skip either and a successful change reads as a silent logout at the next refresh. The success line shown to the user is the server's own sentence, which is what names the consequence (other devices signed out).
 - **Why the call's token policy is `strict`** (`changePassword` in `frontend/src/api/auth.ts`, through `apiFetch`, ADR-0073 decision 2): a wrong *current password* answers 401, the same status an expired access token gets. Under the default `session` policy, every wrong attempt would be read as a dead token: each would rotate the refresh family for nothing and be sent again, and once those refreshes met `refreshLimiter` (30/min) the form would say the session could not be renewed instead of "Current password is incorrect". The `strict` policy freshens the token first and reads 401 as the endpoint means it. The session can still be genuinely over — this feature is what makes that reachable, since changing the password on one device revokes the refresh tokens of every other — so that case is settled *before* the request: `requireFreshToken()` answers `null` when the access token is spent, and the `strict` policy then dispatches `auth:session-expired` instead of spending a round trip. It is strict about what is *spent*, not about what is merely *expiring* — a refresh runs a minute early and renews nothing on a rejected refresh, a `refreshLimiter` 429 and a network blip alike, so a token with seconds left is still sent: it gets the real answer, and refusing it would sign someone out of a live session over a blip. One case is left to the endpoint: a token that expires *in flight* collects `requireAuth`'s 401 and is shown as such — a race lost occasionally, against a false sign-out that would otherwise happen every time. That strictness is its own helper rather than a change to `ensureFreshToken`, which stays best-effort even for a spent token, since its SSE callers fail the same way either way. `api/auth.changePassword.test.ts` pins both readings of 401, `api/apiFetch.test.ts` pins the policy itself, and `api/fetchUtils.token.test.ts` pins where the two helpers part company.
-- **Both bounds live in the client too** (`frontend/src/constants/passwordRules.ts`): the schemas' 8 and 128 are mirrored by the register and change-password forms because a value that reaches Zod comes back as the bare string "Validation error" (`errorHandler.ts`), which names nothing a person can act on.
+- **Both bounds live in the client too** (`frontend/src/constants/passwordRules.ts`): the schemas' 8 and 128 are mirrored by the two forms that set a password (`NewPasswordFields`, `newPasswordProblem`) because a value that reaches Zod comes back as the bare string "Validation error" (`errorHandler.ts`), which names nothing a person can act on.
 
 ## Deleting an account
 
@@ -428,7 +429,7 @@ cancel that or to erase it now
 - **`POST /api/auth/delete-account`**, body `{ password }`, answers `{ erasedAfter }`. An account with
   a password sends it (400 without one, 401 for a wrong one). An account with none needs a sign-in at
   most ten minutes old and sends nothing (403 `RECENT_SIGN_IN_REQUIRED`). The last admin gets 409
-  `LAST_ADMIN`. It revokes every refresh token, deletes the verification links, refuses the access
+  `LAST_ADMIN`. It revokes every refresh token, refuses the access
   tokens issued so far, clears the cookie, and sends the person a letter with the date. The letter is
   not waited for, and one that fails is logged through `loggedError`, with every address masked.
 - **A right sign-in during the days** answers `{ deletionToken, erasedAfter }` and no cookie. The
@@ -457,7 +458,7 @@ person to somebody else asks `deletion_requested_at IS NULL`, or takes the name 
 **The last admin.** The trigger `keep_one_admin` (`db/init/16-accounts.sql`) refuses a demotion, a
 request or a delete that would leave no admin a person can sign in as, and orders two who ask at once.
 An admin waiting to be erased does not count, nor does one with no password and no provider, such as
-the build's own account, nor one with a password alone whose address was never verified.
+the build's own account.
 
 ### On the web
 
@@ -493,7 +494,7 @@ chunk of its own, since few ever open it.
 `backend/src/db/deletedAccount.db.test.ts` holds every one of them to it:
 
 - **The person's own row**, `ON DELETE CASCADE`: visits with their trips, notes and ratings,
-  answers about their own visits, sessions, sign-in providers, verification links, a curator's
+  answers about their own visits, sessions, sign-in providers, a curator's
   assignments and what they set aside in the review queue. It goes with the account. So do the
   copies of a visit's note, rating and day that a merge of two places kept for its undo
   (`merges_forget_account()`, `db/init/12-visits.sql`).
@@ -507,13 +508,13 @@ and a screen says "a deleted account" where it would name them: `actorNameSql`
 (`backend/src/db/actorName.ts`) is the one place that turns an act's account into the name shown.
 A new act still names its curator.
 
-The address is free to register again once the row is gone. For at most an hour and a quarter after
+The address is free to sign up with again once the row is gone. For at most an hour and a quarter after
 the request, `access_token_cuts` keeps the account's number and that moment, with no key to the
 account on purpose, so that its last access tokens stay refused.
 
 ## Account Field Limits
 
-Registration is bounded by what the columns hold, alongside the password rules above:
+A sign-up is bounded by what the columns hold, alongside the password rules above:
 
 | Field | Limit | Column |
 |-------|-------|--------|
@@ -522,7 +523,7 @@ Registration is bounded by what the columns hold, alongside the password rules a
 
 The display name reads its width from `COLUMN_WIDTHS` in `backend/src/db/schema.generated.ts` (ADR-0064), and the email's tighter literal carries its reason; the reasoning behind bounding a request field by its column is in `world-views.md` § "Field limits".
 
-The display name is trimmed at registration (`registerSchema`), and one that is blank after the trim is refused: a name of spaces would otherwise be stored and later shown as a blank curator, "turned down by " with nothing after it (#998). The Google and Apple strategies trim the provider's name before their fallback to the email's local part, so a blank one takes the same fallback as none. The column stays nullable, so every screen that names a person reads the name through `displayNameOf` (`frontend/src/utils/displayName.ts`) and applies its own fallback, and a read that names a curator in SQL falls back the same way, trimming every whitespace character as the web's `trim` does (the review queue's claims and decisions).
+The display name is trimmed as the sign-up is finished (`finishSignUpSchema`), and one that is blank after the trim is refused: a name of spaces would otherwise be stored and later shown as a blank curator, "turned down by " with nothing after it (#998). The Google and Apple strategies trim the provider's name before their fallback to the email's local part, so a blank one takes the same fallback as none. The column stays nullable, so every screen that names a person reads the name through `displayNameOf` (`frontend/src/utils/displayName.ts`) and applies its own fallback, and a read that names a curator in SQL falls back the same way, trimming every whitespace character as the web's `trim` does (the review queue's claims and decisions).
 
 ## Frontend Integration
 
@@ -532,7 +533,7 @@ The frontend automatically:
 - Attempts silent refresh on page load via cookie
 - Automatically refreshes tokens on 401 responses
 - Attaches `Authorization` header to all API requests
-- Forgets what the last traveller left in the tab on every change of who is signed in — signing in, verifying an email, OAuth, signing out, an expired session — through one function (`forgetIdentity` in `useAuth.tsx`): the query cache, and the traveller's state kept outside it (`forgetTraveller` in `components/shared/visitRemovals.ts`: the visits their last untick removed, held for its Undo). That state also records whose it is and answers no one else
+- Forgets what the last traveller left in the tab on every change of who is signed in — signing in, finishing a sign-up, OAuth, signing out, an expired session — through one function (`forgetIdentity` in `useAuth.tsx`): the query cache, and the traveller's state kept outside it (`forgetTraveller` in `components/shared/visitRemovals.ts`: the visits their last untick removed, held for its Undo). That state also records whose it is and answers no one else
 - Treats a refresh that returns another account than the tab held as such a change: the refresh cookie is every tab's, so a refresh can return the session another tab signed in, and the refresh listener in `useAuth` forgets the last traveller then too
 - Never sends a request as another account than the one it was made by: `apiFetch` (`fetchUtils.ts`) reads the account the token names (`sub`) as the call starts and again before each send, and when a refresh inside the call has brought another account's token, the call fails with nothing sent (`refuseAnotherAccount`), whether the refresh came before the request or after its 401. A call made with no token in hand is made as the account the tab holds (`getHeldAccount`, written by `useAuth` once a user is committed and by its refresh listener), so a refresh that answers anyone else refuses its retry too; only a tab that has held no account, before its first refresh on page load, makes a call as no one
 
@@ -571,7 +572,7 @@ function MyComponent() {
 8. **OAuth Security**: One-time code exchange prevents token leakage in URLs/logs.
 9. **CSRF Protection**: Three layers — Origin header verification on state-changing requests, SameSite=Strict on refresh cookie, access token in Authorization header (not cookie).
 10. **Logout Invalidation**: Access token JTI blacklisted in-memory on logout (immediate effect, no 15-min window).
-11. **Cache headers follow the middleware**: the middleware that puts an identity on the request is the one that says how the response may be cached. `requireAuth` marks every response it fronts `Cache-Control: private, no-store` + `Vary: Authorization` — the caller's own data, kept out of the browser's disk cache after sign-out (#710); `optionalAuth` marks its responses `private, no-cache` — public data shaped by the caller, which a shared cache may not serve to the next reader while the browser keeps its revalidation round-trip (#597). A route that needs another value declares it (ADR-0071), and the registry sets it after the middleware. Two policies let a shared cache keep the answer: a route declared `public` reads no token, so its `shared-revalidate` policy answers `public, no-cache`, and the registry refuses that policy on any route that reads one; and a gated route may declare `{ maxAge, shared: reason }`, which the admin image proxy does — `public, max-age=86400`, because what it returns is a Wikimedia Commons picture unchanged. Every other response keeps `private`. The read whose body is public reference data behind the auth gate — the GADM geometry read `GET /api/divisions/:divisionId/geometry` — says `private, no-cache`, which is the override an admin read most often needs: gated for who asks, not for what it returns. Its route declares it (`cache: 'revalidate'`, ADR-0071). The SSE streams — `GET /api/admin/wv-import/matches/:worldViewId/color-match-stream`, `GET /api/admin/wv-import/matches/:worldViewId/coverage-stream` and `GET /api/world-views/regions/:regionId/geometry/compute-stream` — say `private, no-cache` too, by their routes' declared `revalidate` policy (ADR-0071); and their token rides in the query string (`EventSource` cannot send headers), so nothing else holds a shared cache off them. The admin review images (`GET /api/admin/wv-import/water-crop/:reviewId/:componentId/:subCluster`, `GET /api/admin/wv-import/cluster-preview/:reviewId` and `GET /api/admin/wv-import/cluster-highlight/:reviewId/:label`) are fetched with the header and declare `{ maxAge: 300 }`, `private, max-age=300`. The responses handing out an access token say `private, no-store` for themselves, with the `Pragma: no-cache` RFC 6749 § 5.1 asks for beside it — the `token` cache policy their routes declare (`backend/src/api/route.ts`, ADR-0071), which `routerOf` requires of any route whose response schema declares `accessToken`: `POST /api/auth/login`, `/verify-email`, `/refresh`, `/exchange-code` and `/cancel-deletion` run before any of this, and `POST /api/auth/change-password` is behind `requireAuth` and declares it too, so all of them read alike. The reasoning is in `docs/security/SECURITY.md` § Headers.
+11. **Cache headers follow the middleware**: the middleware that puts an identity on the request is the one that says how the response may be cached. `requireAuth` marks every response it fronts `Cache-Control: private, no-store` + `Vary: Authorization` — the caller's own data, kept out of the browser's disk cache after sign-out (#710); `optionalAuth` marks its responses `private, no-cache` — public data shaped by the caller, which a shared cache may not serve to the next reader while the browser keeps its revalidation round-trip (#597). A route that needs another value declares it (ADR-0071), and the registry sets it after the middleware. Two policies let a shared cache keep the answer: a route declared `public` reads no token, so its `shared-revalidate` policy answers `public, no-cache`, and the registry refuses that policy on any route that reads one; and a gated route may declare `{ maxAge, shared: reason }`, which the admin image proxy does — `public, max-age=86400`, because what it returns is a Wikimedia Commons picture unchanged. Every other response keeps `private`. The read whose body is public reference data behind the auth gate — the GADM geometry read `GET /api/divisions/:divisionId/geometry` — says `private, no-cache`, which is the override an admin read most often needs: gated for who asks, not for what it returns. Its route declares it (`cache: 'revalidate'`, ADR-0071). The SSE streams — `GET /api/admin/wv-import/matches/:worldViewId/color-match-stream`, `GET /api/admin/wv-import/matches/:worldViewId/coverage-stream` and `GET /api/world-views/regions/:regionId/geometry/compute-stream` — say `private, no-cache` too, by their routes' declared `revalidate` policy (ADR-0071); and their token rides in the query string (`EventSource` cannot send headers), so nothing else holds a shared cache off them. The admin review images (`GET /api/admin/wv-import/water-crop/:reviewId/:componentId/:subCluster`, `GET /api/admin/wv-import/cluster-preview/:reviewId` and `GET /api/admin/wv-import/cluster-highlight/:reviewId/:label`) are fetched with the header and declare `{ maxAge: 300 }`, `private, max-age=300`. The responses handing out an access token say `private, no-store` for themselves, with the `Pragma: no-cache` RFC 6749 § 5.1 asks for beside it — the `token` cache policy their routes declare (`backend/src/api/route.ts`, ADR-0071), which `routerOf` requires of any route whose response schema declares `accessToken`: `POST /api/auth/login`, `/finish-sign-up`, `/refresh`, `/exchange-code` and `/cancel-deletion` run before any of this, and `POST /api/auth/change-password` is behind `requireAuth` and declares it too, so all of them read alike. The reasoning is in `docs/security/SECURITY.md` § Headers.
 
 ## Adding New OAuth Providers
 

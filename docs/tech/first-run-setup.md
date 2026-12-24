@@ -60,7 +60,7 @@ skip it entirely.
 | Map data (GADM) | runs `npm run db:load-gadm` | offered only when `administrative_divisions` is empty; takes tens of minutes |
 
 **Not** prompted (configure manually in `.env`): **SMTP email** and **Apple
-Sign-In** — both are documented in `.env.example`. In dev, email-verification
+Sign-In** — both are documented in `.env.example`. In dev, sign-up
 links print to the backend logs when SMTP is unset.
 
 Newly added keys take effect on the next `npm run dev` (restart the stack).

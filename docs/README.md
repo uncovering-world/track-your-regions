@@ -23,7 +23,7 @@ decided. § Where things live says what goes where.
 
 | Document | Topic |
 |----------|-------|
-| [authentication.md](tech/authentication.md) | JWT, OAuth 2.0, access levels, token lifecycle, email verification |
+| [authentication.md](tech/authentication.md) | JWT, OAuth 2.0, access levels, token lifecycle, signing up by email |
 | [privacy-page.md](tech/privacy-page.md) | The privacy page and the legal notice — the operator's settings, where each statement is read from, the list of servers a browser contacts, the line at the end of every page |
 | [data-export.md](tech/data-export.md) | What a traveller downloads of their own data — every field of the JSON file, the CSV for a spreadsheet, and what is left out |
 | [first-run-setup.md](tech/first-run-setup.md) | First-run setup wizard, `.env` generation, admin bootstrap, optional integrations, clean-slate reset |

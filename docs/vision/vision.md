@@ -64,10 +64,10 @@ disappears automatically once the first custom world view is created.
 
 **First-run onboarding for contributors / self-hosters:** running
 `npm run setup` (once) creates a pre-verified admin account directly
-in the database — no manual SQL or email-verification step needed.
+in the database — no manual SQL and no letter needed.
 The admin can log in immediately after `npm run dev`. Ordinary
-(non-admin) local sign-ups use the standard email-verification flow;
-in development the verification link is printed to the backend Docker
+(non-admin) sign-ups get a link by email;
+in development that link is printed to the backend Docker
 logs, so no SMTP configuration is required. `npm run build:project`
 builds the whole project from an empty database with no clicks — the
 world's boundaries, the base-layer world view, the dumps, the runs and
@@ -102,12 +102,12 @@ The authenticated experience is about reflection and tracking — turning scatte
 
 Two paths to an account:
 
-- **Email/password** — register with a display name (one that is more than spaces, stored without the spaces around it), email, and password. The app sends a verification email with a one-time link. Clicking the link verifies the email and logs you in. Until verified, login is blocked. The verification link expires after 24 hours; users can request a fresh one via "Resend verification email"
-- **OAuth** — sign in with Google (or Apple). No email verification needed — the provider has already verified the address. Instant access. After a Google sign-in, the next sign-in offers the same account first, until you sign out: signing out leaves no address of yours on the device
+- **Email/password** — give your email address and nothing else, and a letter comes with a link. The link leads to a page that shows the address and asks for a display name (one that is more than spaces, stored without the spaces around it) and a password, and then you have an account and are signed in. Until then there is none, so nobody can choose a password for an address that is not theirs. The link works for 24 hours. One that expired or was already used says so, and offers a new one. If the address has an account already, the letter says that and the form does not
+- **OAuth** — sign in with Google (or Apple). No letter needed — the provider has already verified the address. Instant access. After a Google sign-in, the next sign-in offers the same account first, until you sign out: signing out leaves no address of yours on the device
 
-Every password field, at sign-in, at registration and on the Account page, has an eye button at its end that shows what you typed and hides it again; each field is masked when it opens and again once the form is sent, and showing one does not show the others.
+Every password field, at sign-in, at the end of a sign-up and on the Account page, has an eye button at its end that shows what you typed and hides it again; each field is masked when it opens and again once the form is sent, and showing one does not show the others.
 
-The registration form shows a "Check your email" confirmation state after submission, with the option to resend the verification email without leaving the dialog.
+After the address is sent, the dialog says "Check your email", how long the link works, and offers to send the letter again.
 
 A session that ends signs the tab out, so nothing that records a visit is offered once there is no account to record it against. In an open tab, a session the server could not renew for a moment, over a dropped connection or a busy server, is not taken for one that ended: you stay signed in, and a tick or an edit made then says "Your session could not be renewed just now, so nothing was done. Try again in a moment.", and on a side's answer "…so nothing from that region on was saved." rather than signing you out.
 

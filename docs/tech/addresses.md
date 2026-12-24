@@ -359,7 +359,8 @@ Nothing else reads `useSearchParams` or calls `navigate` for app state. The
 review feed's own state goes through the second door above, which reads
 `useLocation` and writes through the same `navigate`; the two remaining
 exceptions are not app state at all: `AuthCallbackHandler` (`code`, `error`) and
-`VerifyEmailPage` (`token`).
+`FinishSignUpPage` at `/verify-email`, which reads the letter's `token` from after the
+`#` (or the `?` of an earlier letter) and takes it out of the address at once.
 
 **Adding a parameter**: add it to `AppAddress`, to `parseAppUrl` and to
 `buildAppUrl`, and to the round-trip list in the test — or, for the review feed,
