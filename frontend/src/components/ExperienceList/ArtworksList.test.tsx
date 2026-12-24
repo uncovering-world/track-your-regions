@@ -75,8 +75,8 @@ describe('who made a work', () => {
       work({ id: 1, name: 'Ghent Altarpiece', artists: ['Jan van Eyck', 'Hubert van Eyck'], attributed_artists: ['Hubert van Eyck'] }),
       work({ id: 2, name: 'Mona Lisa', artists: ['Leonardo da Vinci'] }),
     ]);
-    expect(screen.getByText(/^Jan van Eyck and Hubert van Eyck \(attributed\)/)).not.toHaveStyle({ whiteSpace: 'nowrap' });
-    expect(screen.getByText(/^Leonardo da Vinci/)).toHaveStyle({ whiteSpace: 'nowrap' });
+    expect(screen.getByText(/^Jan van Eyck and Hubert van Eyck \(attributed\)/)).not.toHaveStyle({ overflow: 'hidden' });
+    expect(screen.getByText(/^Leonardo da Vinci/)).toHaveStyle({ overflow: 'hidden' });
   });
 });
 
@@ -329,6 +329,48 @@ describe('the way past the first works', () => {
   it('is absent when there is nothing behind it', () => {
     renderList(many(14));
     expect(screen.queryByRole('button', { name: /Show all/ })).not.toBeInTheDocument();
+  });
+});
+
+describe('a museum with more works than its page opens on', () => {
+  const louvre = [
+    work({ id: 1, name: 'Mona Lisa', artists: ['Leonardo da Vinci'] }),
+    ...Array.from({ length: 20 }, (_, i) => work({ id: 10 + i, name: `Relief ${i}` })),
+    work({ id: 2, name: 'The Lacemaker', artists: ['Johannes Vermeer'] }),
+    work({ id: 3, name: 'La Grande Odalisque', artists: ['Jean-Auguste-Dominique Ingres'] }),
+  ];
+  const type = (words: string) => fireEvent.change(screen.getByRole('searchbox', { name: 'Find a work or an artist' }), { target: { value: words } });
+
+  it('finds one by its artist or its title, wherever it stands in the list', () => {
+    renderList(louvre);
+    expect(screen.queryByText('The Lacemaker')).toBeNull();
+    type('vermeer');
+    expect(screen.getByText('The Lacemaker')).toBeInTheDocument();
+    expect(screen.queryByText('Mona Lisa')).toBeNull();
+    type('odalisque');
+    expect(screen.getByText('La Grande Odalisque')).toBeInTheDocument();
+  });
+
+  it('says so where nothing here is called that', () => {
+    renderList(louvre);
+    type('bruegel');
+    expect(screen.getByRole('status')).toHaveTextContent('None of the 23 works here has that title or artist.');
+  });
+
+  it('keeps the search while something is typed, though a kind left out leaves a handful', () => {
+    const [ART, ARCHAEOLOGY] = [{ kind_id: 2, kind_name: 'Art Museums', type: 'art' }, { kind_id: 5, kind_name: 'Archaeology', type: 'museum' }];
+    const contents = louvre.map(each => ({ ...each, kind_ids: [each.name.startsWith('Relief') ? 5 : 2] }));
+    render(<ArtworksList contents={contents} total={contents.length} experienceId={7} placeKinds={[ART, ARCHAEOLOGY]} />);
+    type('vermeer');
+    fireEvent.click(screen.getByText(/^Archaeology/));
+    expect(screen.queryByText('Mona Lisa')).toBeNull();
+    type('');
+    expect(screen.getByText('Mona Lisa')).toBeInTheDocument();
+  });
+
+  it('offers no search over a handful', () => {
+    renderList(louvre.slice(0, 5));
+    expect(screen.queryByRole('searchbox')).toBeNull();
   });
 });
 

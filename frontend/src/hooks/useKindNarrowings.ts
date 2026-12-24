@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import type { Narrowing } from '../utils/typeChoices';
 
 /** No kind narrowed: one shared instance, so an unchanged choice keeps its identity. */
-const NO_NARROWINGS: ReadonlyMap<string, Narrowing> = new Map();
+export const NO_NARROWINGS: ReadonlyMap<string, Narrowing> = new Map();
 
 /**
  * What each kind of the region's list is narrowed to, by kind name, as the reader chose it.

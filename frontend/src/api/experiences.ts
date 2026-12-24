@@ -22,7 +22,7 @@ import {
   getExperiencesById, getExperiencesByIdFinds, getExperiencesByIdLocations, getExperiencesByIdPicture,
   getExperiencesByIdTreasures,
   getExperiencesByRegionByRegionId, getExperiencesByRegionByRegionIdGrounds, getExperiencesByRegionByRegionIdLocations,
-  getExperiencesByRegionByRegionIdTail, getExperiencesKinds,
+  getExperiencesByRegionByRegionIdTail, getExperiencesByRegionByRegionIdWorks, getExperiencesKinds,
   getExperiencesByRegionByRegionIdTailCounts, getExperiencesCards,
   getExperiencesRegionCounts, getExperiencesSearch, postExperiencesNewBadgesSeen,
   postUsersMePastListsRegionCounts, postUsersMePastListsRegionsByRegionId,
@@ -41,7 +41,7 @@ export type {
   ClosureMark, ConditionMark, PartClosure, PartSeason, SeasonMark,
   RegionExperienceCount,
   RegionExperienceCounts, RegionGroundsResponse,
-  NoLongerWork, SiteFind, SiteFindsResponse, WorkLeft, WorkVenue,
+  NoLongerWork, RegionWork, SiteFind, SiteFindsResponse, WorkLeft, WorkVenue,
 } from './client.generated';
 
 /**
@@ -236,6 +236,13 @@ export async function fetchRegionTail(
     limit: WHOLE_REGION_LIMIT,
   });
   return { ...tail, experiences: tail.experiences.map(withFilePage) } as RegionTailResponse;
+}
+
+/** A page of the works a region's places show, subregions included, the best known first. */
+export async function fetchRegionWorks(
+  regionId: number, { venueId, search, offset }: { venueId: number | null; search: string; offset: number },
+) {
+  return getExperiencesByRegionByRegionIdWorks(regionId, { venueId: venueId ?? undefined, search: search || undefined, offset });
 }
 
 /** The current view's tail counts and matching ids, without reading any cards. */

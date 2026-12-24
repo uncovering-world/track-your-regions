@@ -39,6 +39,7 @@ vi.mock('./RegionVisitButton', () => ({ RegionVisitButton: () => null }));
 vi.mock('./RegionMapVT', () => ({ RegionMapVT: () => <div data-testid="map" /> }));
 vi.mock('./RegionNarrowLine', () => ({ OpenRegionAsksWhere: ({ region }: { region: Region }) => <div data-testid="where">{region.name}</div> }));
 vi.mock('./RegionList', () => ({ RegionList: () => <div data-testid="regions" /> }));
+vi.mock('./works/WorksTab', () => ({ WorksTab: () => <div data-testid="works" /> }));
 vi.mock('./PlacesTab', () => ({ PlacesTab: () => <div data-testid="places" /> }));
 vi.mock('./PanelBar', () => ({ PanelBar: () => null }));
 vi.mock('./Header', () => ({ Header: () => null }));
@@ -74,6 +75,11 @@ function openAt(entry: string, children?: ReactNode) {
 
 const listed = () => (screen.queryByTestId('places') ? 'places' : screen.queryByTestId('regions') && 'regions');
 const openTab = (name: RegExp) => act(async () => { fireEvent.click(screen.getByRole('tab', { name })); });
+
+function GoTo({ to }: { to: string }) {
+  const navigate = useNavigate();
+  return <button type="button" onClick={() => navigate(to)}>go</button>;
+}
 
 describe('a catalogue with no world view yet', () => {
   it('tells how to set it up, over the line that ends every page (#1177)', () => {
@@ -143,6 +149,14 @@ describe("the panel's two lists", () => {
     navState.selectedRegion = ELSEWHERE;
     show();
     expect(listed()).toBe('places');
+  });
+
+  it('goes back to the works when a place opened from them is closed', async () => {
+    navState.selectedRegion = TESTLAND;
+    openAt('/wv/5/r/9001-testland', <GoTo to="/wv/5/r/9001-testland/e/1-somewhere" />);
+    await openTab(/Works/);
+    await act(async () => { fireEvent.click(screen.getByText('go')); });
+    expect(screen.getByTestId('works')).toBeInTheDocument();
   });
 
   it('lists the regions again once the reader is back at the whole world', async () => {

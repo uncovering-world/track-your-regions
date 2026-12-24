@@ -1,7 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { Header } from './Header';
-import { MapPanel } from './MapPanel';
+import { MapPanel, type PanelTab } from './MapPanel';
 import { PanelSheet } from './PanelSheet';
 import { mapCovered, type SheetStop } from './sheetStops';
 import { SiteFooter } from './shared/SiteFooter';
@@ -87,8 +87,8 @@ export function MainDisplay() {
   const { address } = useAppAddress();
   // Back from another page, the account or Discover, the region is on screen already: an address that
   // names one kind of its places opens on them, as the same link does.
-  const [listsPlaces, setListsPlaces] = useState(
-    address !== null && address.kindId !== null && address.regionId !== null && address.regionId === selectedRegion?.id,
+  const [chosenTab, setTab] = useState<PanelTab>(
+    address !== null && address.kindId !== null && address.regionId !== null && address.regionId === selectedRegion?.id ? 'places' : 'regions',
   );
   // Asked for beside the world views the map waits for, so its code costs the map no wait of its own.
   // A failure is told where the map would stand.
@@ -114,14 +114,16 @@ export function MainDisplay() {
   // world lists its regions only, a link whose region never arrived included:
   // the address drops that region, and the next one opens on its regions.
   useEffect(() => {
-    if (arrivedAtPlaces) setListsPlaces(true);
+    // A place opened from the works goes back to them.
+    if (arrivedAtPlaces) setTab(tab => (tab === 'regions' ? 'places' : tab));
   }, [arrivedAtPlaces]);
   const isWorld = selectedRegion === null && address?.regionId == null;
   useEffect(() => {
     if (selectedRegion?.id !== undefined || isWorld) openedOnPlacesRef.current = false;
-    if (selectedRegion?.id === undefined && !openedOnPlacesRef.current) setListsPlaces(false);
+    if (selectedRegion?.id === undefined && !openedOnPlacesRef.current) setTab('regions');
   }, [selectedRegion?.id, isWorld]);
-  const isExploring = selectedRegion !== null && (listsPlaces || arrivedAtPlaces);
+  const listed = arrivedAtPlaces && chosenTab === 'regions' ? 'places' : chosenTab;
+  const tab = selectedRegion === null ? 'regions' : listed;
 
   if (worldViewsFailed) {
     return (
@@ -145,10 +147,10 @@ export function MainDisplay() {
   }
 
   return (
-    <ExperienceProvider regionId={selectedRegion?.id ?? null} isExploring={isExploring}>
+    <ExperienceProvider regionId={selectedRegion?.id ?? null} isExploring={tab !== 'regions'} listsWorks={tab === 'works'}>
       <MapPageTitle />
       <MapFrame
-        panel={<MapPanel tab={isExploring ? 'places' : 'regions'} onTab={tab => setListsPlaces(tab === 'places')} />}
+        panel={<MapPanel tab={tab} onTab={setTab} />}
         map={covered => !isLoading && <ChunkBoundary isPage><RegionMapVT covered={covered} /></ChunkBoundary>}
       />
     </ExperienceProvider>

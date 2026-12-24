@@ -20,7 +20,7 @@ import { PlaceLink } from './PlaceLink';
  * Nothing where neither holds: a painting has a maker, not a find spot.
  */
 export function FindOriginLine({ content, sx }: {
-  content: Pick<ExperienceTreasure, 'found_at' | 'found_at_site' | 'from_site'>;
+  content: Partial<Pick<ExperienceTreasure, 'found_at' | 'found_at_site' | 'from_site'>>;
   sx?: SxProps<Theme>;
 }) {
   const { found_at: findSpot, found_at_site: findSpotSite, from_site: fromSite } = content;

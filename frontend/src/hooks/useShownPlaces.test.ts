@@ -9,7 +9,9 @@ const chosen = vi.hoisted(() => ({
   placeFilter: { kindId: null as number | null, notSeen: false, onlyNew: false, name: '' },
   kindNarrowings: new Map<string, { type: string | null }>(),
   selectedExperienceId: null as number | null,
+  workVenues: null as ReadonlySet<number> | null,
 }));
+vi.mock('./useRegionWorks', () => ({ useWorkVenueIds: () => chosen.workVenues }));
 vi.mock('./useExperienceContext', () => ({ useExperienceContext: () => chosen }));
 vi.mock('./useVisitedExperiences', () => ({
   useVisitedExperiences: () => ({ visitedStatusOf: (id: number) => (id === 1 ? 'visited' : 'not_visited') }),
@@ -31,6 +33,7 @@ beforeEach(() => {
   chosen.placeFilter = { kindId: null, notSeen: false, onlyNew: false, name: '' };
   chosen.kindNarrowings = new Map();
   chosen.selectedExperienceId = null;
+  chosen.workVenues = null;
 });
 
 describe('useShownPlaces', () => {
@@ -46,6 +49,12 @@ describe('useShownPlaces', () => {
   });
 
   it('shows every place until the reader chooses', () => { expect(shown()).toEqual([1, 2, 3]); });
+
+  it('shows the places that hold a work while works are listed, whatever was chosen among the places', () => {
+    chosen.placeFilter = { ...chosen.placeFilter, notSeen: true, name: 'karl' };
+    chosen.workVenues = new Set([1, 3]);
+    expect(shown()).toEqual([1, 3]);
+  });
 
   it.each([
     ['one kind', { kindId: 4 }, [1, 2]],

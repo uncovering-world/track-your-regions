@@ -155,6 +155,7 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
     isCardSettled,
     clearFlyTo,
     getExperienceById,
+    listsWorks,
     regionCut,
     placeFilter,
     kindNarrowings,
@@ -258,7 +259,7 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
   // places Europe's list had no row for, 702 were people's (2026-12-26), too few to move a step of the heat.
   // The points are today's, so of a past year they say nothing of a place without a row.
   const year = usePastYear();
-  const narrowed = placeFilter.kindId !== null || [...kindNarrowings.values()].some(({ type }) => type !== null)
+  const narrowed = listsWorks || placeFilter.kindId !== null || [...kindNarrowings.values()].some(({ type }) => type !== null)
     || placeFilter.notSeen || placeFilter.onlyNew || placeFilter.name.trim() !== '';
   const heatGeoJson = useMemo(
     () => heatFeatures({ markers, points: regionPoints, hasRow: id => getExperienceById(id) !== undefined, restCounts: regionCut && year === null && !narrowed }),
