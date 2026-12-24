@@ -5,7 +5,7 @@ import { MarkedLives } from './MarkedLives';
 
 type Marker = Pick<ExperienceDetail, 'id' | 'commemorates' | 'metadata' | 'inscription_typed'>;
 
-const marker = (commemorates: CommemoratedSubject[], inscription?: string): Marker =>
+const marker = (commemorates: ExperienceDetail['commemorates'], inscription?: string): Marker =>
   ({ id: 1, commemorates, metadata: inscription === undefined ? null : { inscription } });
 
 // The Villa des Arts in Paris (node/14006785902), where both painters lived and worked.
@@ -34,6 +34,22 @@ describe('MarkedLives', () => {
     const who = screen.getByText('French painter (1839–1906)');
     expect(who.previousElementSibling?.textContent).toBe('Paul Cézanne lived and worked here');
     expect(screen.getByText('Paul Signac lived and worked here').nextElementSibling).toBeNull();
+  });
+
+  it('puts beside each person their own portrait with its credit, or their initials (ADR-0313)', () => {
+    const portrait = (file: string) => ({
+      image_url: `http://commons.wikimedia.org/wiki/Special:FilePath/${file}`,
+      image_credit: { author: file, license: 'CC BY 4.0', licenseUrl: null, detailsUrl: `https://commons.wikimedia.org/wiki/File:${file}`, attributionRequired: true },
+    });
+    const { container } = render(<MarkedLives details={marker([
+      { ...CEZANNE, portrait: portrait('Cezanne.jpg') }, { ...SIGNAC, portrait: portrait('Signac.jpg') }, { ...SIGNAC, qid: 'Q1', label: 'Louis Marcoussis' },
+    ])} />);
+    const drawn = [...container.querySelectorAll('img')];
+    expect(drawn).toHaveLength(2);
+    drawn.forEach(img => fireEvent.load(img));
+    expect(screen.getAllByRole('button').map(badge => badge.getAttribute('aria-label')))
+      .toEqual(['Picture credit: © Cezanne.jpg · CC BY 4.0', 'Picture credit: © Signac.jpg · CC BY 4.0']);
+    expect(screen.getByText('LM')).toHaveAttribute('aria-hidden', 'true');
   });
 
   it('says near here where the inscription speaks of a house near the marker', () => {
