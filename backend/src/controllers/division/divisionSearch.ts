@@ -12,19 +12,101 @@ import type { searchQuerySchema } from '../../types/index.js';
 /** One match, as the search's final SELECT lists it. */
 type DivisionSearchRow = DivisionRow & { path: string; relevance_score: number };
 
+/** How a name is matched: by the letters typed, or, where nothing holds them, by how alike it is (a typo). */
+type MatchMode = 'letters' | 'alike';
+
+/** A parameter written as `name_normalized` is: lower case, without accents. */
+const normalized = (param: string): string => `lower(immutable_unaccent(${param}))`;
+
 /**
- * Search for regions by name with optional fuzzy matching
- * First tries regular ILIKE search (with accent-insensitive fallback),
- * then falls back to trigram similarity if no results
+ * The divisions that match, the best first, cut to the limit.
+ *
+ * Every match has a score, and the score needs only `name_normalized` of the
+ * division and of the divisions above it, with the length of its name as it is
+ * written (`ß` is two letters once normalized), so the walk up carries that alone,
+ * once for each parent however many of its children match. The rest of a
+ * division, its path as a reader sees it included, is read for the rows the
+ * cut keeps: "an" matches a quarter of GADM's divisions, and twenty are shown.
+ * The match reads `idx_admin_div_name_norm_trgm`. The walk's `LIMIT 1` keeps it
+ * on the primary key: the planner cannot tell how many rows a level holds, and
+ * reads the whole table at each of the seven otherwise.
+ *
+ * `$1` is the whole query, `$2` the limit and `$3` onward the terms.
+ */
+function searchSql(mode: MatchMode, termCount: number): string {
+  const terms = Array.from({ length: termCount }, (_, i) => normalized(`$${i + 3}`));
+  const whole = normalized('$1');
+  const allInPath = terms.map((term) => `path LIKE ${term}`).join(' AND ');
+  const matches = mode === 'letters'
+    ? terms.map((term) => `name_normalized LIKE ${term}`).join(' OR ')
+    : `name_normalized % ${whole} AND similarity(name_normalized, ${whole}) > 0.3`;
+  return `
+    WITH RECURSIVE matched AS MATERIALIZED (
+      SELECT id, parent_id, name_normalized AS name, length(name) AS letters
+        FROM administrative_divisions
+       WHERE ${matches}
+    ),
+    up AS (
+      SELECT p.id AS parent, p.name_normalized AS path, p.parent_id, 2 AS depth
+        FROM administrative_divisions p
+       WHERE p.id IN (SELECT parent_id FROM matched)
+      UNION ALL
+      SELECT up.parent, above.name_normalized || ' > ' || up.path, above.parent_id, up.depth + 1
+        FROM up
+       CROSS JOIN LATERAL (
+         SELECT name_normalized, parent_id FROM administrative_divisions WHERE id = up.parent_id LIMIT 1
+       ) above
+    ),
+    placed AS (
+      SELECT m.id AS target_id, m.name, m.letters, concat(up.path || ' > ', m.name) AS path, coalesce(up.depth, 1) AS depth
+        FROM matched m
+        LEFT JOIN up ON up.parent = m.parent_id AND up.parent_id IS NULL
+    ),
+    best AS (
+      SELECT target_id,
+             CASE WHEN name = ${whole} THEN 1000 ELSE 0 END
+             + CASE WHEN name LIKE ${whole} || '%' THEN 500 ELSE 0 END
+             ${mode === 'alike' ? `+ (similarity(name, ${whole}) * 400)::int` : ''}
+             + CASE WHEN path LIKE '%' || ${whole} || '%' THEN 300 ELSE 0 END
+             + CASE WHEN name LIKE '%' || ${whole} || '%' THEN 200 ELSE 0 END
+             + CASE WHEN ${allInPath} THEN 100 ELSE 0 END
+             + GREATEST(10 - depth, 0) * 10
+             + GREATEST(20 - letters, 0) * 2 AS relevance_score
+        FROM placed
+       ${mode === 'letters' ? `WHERE ${allInPath}` : ''}
+       ORDER BY relevance_score DESC, target_id
+       LIMIT $2
+    )
+    SELECT d.id, d.name, d.parent_id, d.has_children, shown.path, best.relevance_score, ${FOCUS_JSON_COLUMNS}
+      FROM best
+      JOIN administrative_divisions d ON d.id = best.target_id
+      CROSS JOIN LATERAL (
+        WITH RECURSIVE above AS (
+          SELECT d.name::text AS path, d.parent_id
+          UNION ALL
+          SELECT a.name || ' > ' || above.path, a.parent_id
+            FROM above
+            JOIN administrative_divisions a ON a.id = above.parent_id
+        )
+        SELECT path FROM above WHERE parent_id IS NULL
+      ) shown
+     ORDER BY best.relevance_score DESC, d.id`;
+}
+
+/**
+ * Search the divisions by name: every term of the query stands in the
+ * division's path and at least one in its name, accents and case apart. Where
+ * nothing matches, the names most like the query are answered.
  *
  * Ranking (higher = better):
- * - Exact name match: +1000 points
- * - Name starts with query: +500 points
- * - Name contains query: +300 points
- * - All terms in path: +200 points
- * - Shorter hierarchy path: +100 points (countries rank higher than cities)
- * - Shorter names: +0-100 points
- * - Trigram similarity (fuzzy fallback only): +0-400 points
+ * - The name is the query: +1000
+ * - The name starts with the query: +500
+ * - The name is like the query (the fallback only): +0-400
+ * - The path contains the query: +300
+ * - The name contains the query: +200
+ * - Every term stands in the path: +100
+ * - A shorter path (countries before cities): +0-90
+ * - A shorter name: +0-40
  */
 export async function searchDivisions(
   { query: { query, limit, worldViewId } }: { query: z.output<typeof searchQuerySchema> },
@@ -33,145 +115,12 @@ export async function searchDivisions(
 
   if (inputQuery.length < 2) return [];
 
-  // Split into terms for multi-word search
-  const queryTerms = inputQuery.split(/\s+/).filter(t => t.length > 0);
+  const terms = inputQuery.split(/\s+/).filter(t => t.length > 0).map((term) => `%${term}%`);
+  const found = async (mode: MatchMode): Promise<DivisionSearchRow[]> =>
+    (await pool.query<DivisionSearchRow>(searchSql(mode, terms.length), [inputQuery, limit, ...terms])).rows;
 
-  // Build parameters: $1 = full query, $2, $3, ... = %term% patterns
-  const params: string[] = [inputQuery];
-  const nameMatchClauses: string[] = [];
-  const nameMatchClausesUnaccent: string[] = [];
-  const pathMatchClauses: string[] = [];
-  const pathMatchClausesUnaccent: string[] = [];
-
-  queryTerms.forEach((term, i) => {
-    const paramIndex = i + 2; // $2, $3, $4...
-    params.push(`%${term}%`);
-    nameMatchClauses.push(`name ILIKE $${paramIndex}`);
-    nameMatchClausesUnaccent.push(`unaccent(name) ILIKE unaccent($${paramIndex})`);
-    pathMatchClauses.push(`path ILIKE $${paramIndex}`);
-    pathMatchClausesUnaccent.push(`unaccent(path) ILIKE unaccent($${paramIndex})`);
-  });
-
-  // Helper function to build and execute search query
-  const executeSearch = async (mode: 'regular' | 'unaccent' | 'fuzzy') => {
-    let matchCondition: string;
-    let filterCondition: string;
-    let fuzzyScoring: string;
-
-    if (mode === 'regular') {
-      matchCondition = `(${nameMatchClauses.join(' OR ')})`;
-      filterCondition = `(${pathMatchClauses.join(' AND ')})`;
-      fuzzyScoring = '0';
-    } else if (mode === 'unaccent') {
-      matchCondition = `(${nameMatchClausesUnaccent.join(' OR ')})`;
-      filterCondition = `(${pathMatchClausesUnaccent.join(' AND ')})`;
-      fuzzyScoring = '0';
-    } else {
-      // fuzzy mode
-      matchCondition = `similarity(unaccent(name), unaccent($1)) > 0.3`;
-      filterCondition = `similarity(unaccent(name), unaccent($1)) > 0.3`;
-      fuzzyScoring = `(similarity(unaccent(name), unaccent($1)) * 400)::int`;
-    }
-
-    const query = `
-      WITH RECURSIVE path_cte AS (
-        SELECT
-          id, name, parent_id, has_children,
-          name::text AS path,
-          id AS target_id,
-          1 AS depth
-        FROM administrative_divisions
-        WHERE ${matchCondition}
-
-        UNION ALL
-
-        SELECT
-          p.id, p.name, p.parent_id, p.has_children,
-          p.name || ' > ' || c.path,
-          c.target_id,
-          c.depth + 1
-        FROM administrative_divisions p
-        JOIN path_cte c ON p.id = c.parent_id
-      ),
-      full_paths AS (
-        SELECT
-          target_id,
-          path,
-          depth,
-          (SELECT name FROM administrative_divisions WHERE id = target_id) as name,
-          (SELECT parent_id FROM administrative_divisions WHERE id = target_id) as parent_id,
-          (SELECT has_children FROM administrative_divisions WHERE id = target_id) as has_children,
-          (SELECT focus_bbox FROM administrative_divisions WHERE id = target_id) as focus_bbox,
-          (SELECT anchor_point FROM administrative_divisions WHERE id = target_id) as anchor_point
-        FROM path_cte
-        WHERE parent_id IS NULL
-      ),
-      scored AS (
-        SELECT
-          target_id,
-          path,
-          depth,
-          name,
-          parent_id,
-          has_children,
-          focus_bbox,
-          anchor_point,
-          (
-            -- Exact name match (case insensitive, accent insensitive): +1000
-            CASE WHEN LOWER(unaccent(name)) = LOWER(unaccent($1)) THEN 1000 ELSE 0 END
-            +
-            -- Name starts with query: +500
-            CASE WHEN unaccent(name) ILIKE unaccent($1) || '%' THEN 500 ELSE 0 END
-            +
-            -- Trigram similarity score (only for fuzzy search): +0-400
-            ${fuzzyScoring}
-            +
-            -- Exact match in path: +300
-            CASE WHEN unaccent(path) ILIKE '%' || unaccent($1) || '%' THEN 300 ELSE 0 END
-            +
-            -- Name contains query: +200
-            CASE WHEN unaccent(name) ILIKE '%' || unaccent($1) || '%' THEN 200 ELSE 0 END
-            +
-            -- All terms match in path: +100
-            CASE WHEN ${pathMatchClausesUnaccent.join(' AND ')} THEN 100 ELSE 0 END
-            +
-            -- Shorter hierarchy paths rank higher (countries before cities): +100 - depth*10
-            CASE WHEN depth <= 10 THEN (10 - depth) * 10 ELSE 0 END
-            +
-            -- Shorter names are more relevant: +0-50
-            CASE WHEN LENGTH(name) < 20 THEN (20 - LENGTH(name)) * 2 ELSE 0 END
-          ) as relevance_score
-        FROM full_paths
-        WHERE ${filterCondition}
-      )
-      SELECT DISTINCT ON (target_id)
-        target_id as id,
-        name,
-        parent_id,
-        has_children,
-        path,
-        relevance_score,
-        ${FOCUS_JSON_COLUMNS}
-      FROM scored
-      ORDER BY target_id, relevance_score DESC
-    `;
-
-    return pool.query<DivisionSearchRow>(query, params);
-  };
-
-  // Use accent-insensitive search as default (unaccent is a no-op on ASCII,
-  // so this is a strict superset of regular ILIKE with no downside)
-  let result = await executeSearch('unaccent');
-
-  // If still no results, try fuzzy search (catches typos)
-  if (result.rows.length === 0) {
-    result = await executeSearch('fuzzy');
-  }
-
-  // Sort by relevance and limit
-  const sorted = result.rows
-    .sort((a, b) => b.relevance_score - a.relevance_score)
-    .slice(0, limit);
+  const byLetters = await found('letters');
+  const sorted = byLetters.length > 0 ? byLetters : await found('alike');
 
   // Usage counts in the world view asked about (the schema defaults it to 1)
   const usageCounts: Record<number, number> = {};
