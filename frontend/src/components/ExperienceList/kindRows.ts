@@ -14,6 +14,12 @@
  * card there. A place in one kind, every place until a merge (#1247), has a home
  * row and no echo, so the list reads exactly as it did.
  *
+ * **A place of two people is the same case one level down** (#3462). Famous
+ * people's places are listed by the person (`utils/personRows.ts`), so such a
+ * place is a row under each of its people: one is home, the person's it was
+ * opened under or otherwise the first it names, and the others are echoes. The
+ * group's `experiences` hold the place once, so its count is of places.
+ *
  * **Rows keep their identity.** `ExperienceListItem` is memoised on its row, and
  * the groups are rebuilt on every pan, so a row is the place's own object where
  * the kind is its own kind, and otherwise one object per place and kind, kept
@@ -22,12 +28,29 @@
  */
 
 import type { Experience } from '../../api/experiences';
+import { peopleOfKind, type ListedPlace, type PlacesByPerson } from '../../utils/personRows';
 import { byFame, inNameOrder, shownInKind } from '../../utils/placeKinds';
 
 export interface KindGroup {
   kindName: string;
   kindPriority: number;
+  /** The kind's places, each once: what its count says. */
   experiences: Experience[];
+  /** The same places as the list draws them where the kind is listed by the person (`withPeople`). */
+  byPerson?: PlacesByPerson;
+}
+
+/** The groups with Famous people's places by the person, once each group is narrowed: a person with no place left has no head. */
+export function withPeople(groups: KindGroup[]): KindGroup[] {
+  return groups.map((group) => {
+    const byPerson = peopleOfKind(group.experiences);
+    return byPerson ? { ...group, byPerson } : group;
+  });
+}
+
+/** The rows a group draws its places in: one a place, or by the person one under each of its people. */
+export function rowsOf({ experiences, byPerson }: Pick<KindGroup, 'experiences' | 'byPerson'>): ListedPlace[] {
+  return byPerson ? [...byPerson.people.flatMap(person => person.places), ...byPerson.unnamed] : experiences;
 }
 
 /**
@@ -72,6 +95,12 @@ export function homeKindOf(exp: Experience, openedKindId: number | null): number
   return kinds[0].kind_id;
 }
 
+/** The person a place's card opens under: the one the reader opened it under where the place still names them, otherwise the first it names. */
+function homePersonOf(row: ListedPlace, openedPerson: string | null): string | undefined {
+  const people = row.marked_lives ?? [];
+  return (people.find(({ qid }) => qid === openedPerson) ?? people[0])?.qid;
+}
+
 /**
  * The groups, in the kinds' display order, with every place under each of its
  * kinds, the best known first within each (`byFame`) and otherwise by the name
@@ -114,29 +143,46 @@ export function cardAboveGroups(
 
 /**
  * The rows that are echoes rather than homes. `openedKindId` is the kind the
- * selected place was opened from, and moves only that place's home; with its
- * card above the groups (`cardAbove`), every row of it is an echo.
+ * selected place was opened from and `openedPerson` the person it was opened
+ * under, and they move only that place's home; with its card above the groups
+ * (`cardAbove`), every row of it is an echo.
  */
 export function echoRows(
   groups: KindGroup[],
   selectedExperienceId: number | null,
   openedKindId: number | null,
   cardAbove = false,
+  openedPerson: string | null = null,
 ): Set<Experience> {
   const echoes = new Set<Experience>();
-  for (const group of groups) {
-    for (const row of group.experiences) {
-      if (isEcho(row, row.id === selectedExperienceId, openedKindId, cardAbove)) echoes.add(row);
-    }
+  for (const row of groups.flatMap(rowsOf)) {
+    const opened = row.id === selectedExperienceId ? { kindId: openedKindId, person: openedPerson, above: cardAbove } : NOT_OPENED;
+    if (isEcho(row, opened)) echoes.add(row);
   }
   return echoes;
 }
 
+/** Where a place's card was opened, and whether it stands above the groups. */
+interface Opened {
+  kindId: number | null;
+  person: string | null;
+  above: boolean;
+}
+
+/** Every place but the selected one. */
+const NOT_OPENED: Opened = { kindId: null, person: null, above: false };
+
 /** Whether one row of a place is an echo rather than its home; see `echoRows`. */
-function isEcho(row: Experience, selected: boolean, openedKindId: number | null, cardAbove: boolean): boolean {
-  if (!row.kinds?.length || row.kinds.length < 2) return false;
-  if (selected && cardAbove) return true;
-  return row.kind_id !== homeKindOf(row, selected ? openedKindId : null);
+function isEcho(row: ListedPlace, opened: Opened): boolean {
+  if ((row.kinds?.length ?? 0) >= 2 && (opened.above || row.kind_id !== homeKindOf(row, opened.kindId))) return true;
+  return row.under_person !== undefined && row.under_person !== homePersonOf(row, opened.person);
+}
+
+/** The groups with each one's home rows alone: where the list opens a place's card by itself, and whose fold it undoes for it. */
+export function homeGroupsOf(groups: KindGroup[], echoes: ReadonlySet<Experience>): KindGroup[] {
+  return groups.map(({ byPerson, ...group }) => ({
+    ...group, experiences: rowsOf({ ...group, byPerson }).filter(row => !echoes.has(row)),
+  }));
 }
 
 /** How many rows each kind holds, by its name: a place counts once in each of its kinds. */

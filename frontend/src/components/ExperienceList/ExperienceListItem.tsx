@@ -23,7 +23,8 @@ import { TreasuresInsideChip } from '../shared/TreasuresInsideChip';
 import { FindsOnViewChip } from '../shared/FindsOnViewChip';
 import { KnownWorldwideChip } from '../shared/KnownWorldwideChip';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
-import { subtitleOf } from '../shared/lifeWords';
+import { subtitleOf, wordsUnderPerson, type PlaceLine } from '../shared/lifeWords';
+import type { ListedPlace } from '../../utils/personRows';
 import { experienceColor } from '../../utils/kindColors';
 import { cardAsksFinds, nameInKind } from '../../utils/placeKinds';
 import { cardListsPlaces } from '../../api/experienceCardQueries';
@@ -57,7 +58,8 @@ const HOVER_INTENT_MS = 140;
 
 
 export interface ExperienceListItemProps {
-  experience: Experience;
+  /** The place, under a person where its kind is listed by the person (#3462). */
+  experience: ListedPlace;
   locations?: ExperienceLocation[];
   /** The batch settled — an in-region count derived from `locations` is meaningful. */
   locationsResolved: boolean;
@@ -101,7 +103,7 @@ export interface ExperienceListItemProps {
   // is memoised — one unstable prop and the memo does nothing.
   onHover: (experience: Experience) => void;
   onLeave: () => void;
-  onClick: (experience: Experience) => void;
+  onClick: (experience: ListedPlace) => void;
   onLocationVisitedToggle: (locationId: number, isVisited: boolean) => void;
   /** Mark or unmark the object's places in the region. */
   onToggleAllLocations: (experienceId: number, markAsVisited: boolean) => void;
@@ -151,6 +153,20 @@ export interface ExperienceListItemProps {
    * chip, and no tick where it ended before visits can be recorded.
    */
   mark?: SectionMark;
+  /** The list is narrowed to people known worldwide, so no row of it says so again. */
+  worldwideOnly?: boolean;
+}
+
+/**
+ * What the row says of its place, which a list calls `shownName`: under a
+ * person what they did there, whose head above it says who they were (#3462),
+ * and otherwise the place's name with its line. `name` is the row's name for
+ * its controls, which say whose place it is.
+ */
+function rowWords(place: ListedPlace, shownName: string): { name: string; underPerson: string | null; line: PlaceLine } {
+  if (place.under_person === undefined) return { name: shownName, underPerson: null, line: subtitleOf(place) };
+  const { title, line, name } = wordsUnderPerson(place.under_person, place);
+  return { name, underPerson: title, line: { subtitle: line, saysWho: false } };
 }
 
 /**
@@ -202,6 +218,7 @@ function ExperienceListItemComponent({
   onCardLayout,
   isRejected,
   mark,
+  worldwideOnly = false,
 }: ExperienceListItemProps) {
   /**
    * The hovered row is marked on its element, not re-rendered.
@@ -272,7 +289,7 @@ function ExperienceListItemComponent({
   // A whole is ticked by its parts, on its card, so its row shows the state
   // and ticks nothing (#2120).
   const isWhole = experience.has_parts;
-  const line = subtitleOf(experience);
+  const { name: spokenName, underPerson, line } = rowWords(experience, shownName);
   // One count on the row, the same in every region's list: a whole's over its
   // leaves, "1 of 34" for the Struve Arc in Moldova's list after a station in
   // Finland; a work cast more than once how many places it stands in, each of
@@ -371,6 +388,7 @@ function ExperienceListItemComponent({
         ref={rowElRef as React.RefObject<HTMLLIElement>}
         data-selected={isSelected}
         data-marked={isMarked}
+        data-under-person={underPerson !== null}
         // Reachable by script and not by Tab: the list puts the focus in the
         // card a link named once it has opened, and nowhere else.
         tabIndex={-1}
@@ -451,15 +469,16 @@ function ExperienceListItemComponent({
                 data-selected={isSelected || isMarked}
                 data-visited={isVisited}
                 data-closed={Boolean(experience.closure)}
+                data-under-person={underPerson !== null}
               >
-                <PlaceTitle name={shownName} />
+                {underPerson ?? <PlaceTitle name={shownName} />}
               </TitleText>
               {mark && <NoLongerChip mark={mark} kindId={experience.kind_id} kindName={experience.kind_name} />}
               <OpeningMarks closure={experience.closure} season={experience.season} ruin={experience.ruin} secular={experience.secular} />
               <TreasuresInsideChip count={experience.treasure_count} kindId={experience.kind_id} />
               <FindsOnViewChip count={experience.finds_count} />
-              {/* An open card says it itself, right under the row. */}
-              {!cardOpen && <KnownWorldwideChip place={experience} on="row" />}
+              {/* An open card says it itself, right under the row, and so does the head of the row's person. */}
+              {!cardOpen && !underPerson && !worldwideOnly && <KnownWorldwideChip place={experience} on="row" />}
               {experience.is_new && (
                 <Chip
                   label="New"
@@ -495,7 +514,7 @@ function ExperienceListItemComponent({
         <IconButton
           size="small"
           aria-expanded={isSelected}
-          aria-label={isSelected ? `Close ${shownName}` : `Open ${shownName}`}
+          aria-label={`${isSelected ? 'Close' : 'Open'} ${spokenName}`}
           disableRipple
           onClick={(event) => { event.stopPropagation(); onClick(experience); }}
           sx={{ p: 0.25, color: 'action.active' }}

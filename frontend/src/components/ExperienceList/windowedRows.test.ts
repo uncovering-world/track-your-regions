@@ -1,8 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import {
   flattenGroups, expansionForSelection, openGroups, rowIndexByExperienceId, experienceIdsAtIndices,
-  experienceIdsInVisibleRange,
+  experienceIdsInVisibleRange, rowEstimate, rowKey,
 } from './utils';
+import { echoRows, withPeople } from './kindRows';
 import type { Experience } from '../../api/experiences';
 
 const exp = (id: number, name = `E${id}`) => ({ id, name } as Experience);
@@ -204,5 +205,48 @@ describe('what the list opens by itself', () => {
     expect(expansionForSelection({ ...base, selectedExperienceId: 999, folded: new Set(['Art Museums']) }))
       .toBeNull();
     expect(expansionForSelection({ ...base, groups: [], selectedExperienceId: 11 })).toBeNull();
+  });
+});
+
+/** Famous people's places of Saint Petersburg by the person (#3462): Lenin's three, one shared with Krupskaya, and one nobody was read at. */
+describe('the list by the person', () => {
+  const [LENIN, KRUPSKAYA] = [['Q1394', 'Vladimir Lenin'], ['Q215637', 'Nadezhda Krupskaya']];
+  const place = (id: number, people: string[][]) => ({
+    ...exp(id), kind_id: 11, marked_lives: people.map(([qid, label]) => ({ qid, label, acts: ['lived'], near: false, from_year: 1890 + id })),
+  } as Experience);
+  const groups = withPeople([{
+    kindName: "Famous people's places", kindPriority: 14, experiences: [place(1, [LENIN]), place(2, [LENIN, KRUPSKAYA]), place(3, [LENIN]), place(4, [])],
+  }]);
+  const flat = (openPeople: ReadonlySet<string> | null = null) =>
+    flattenGroups(groups, new Set(["Famous people's places"]), null, new Map(), new Map(), null, new Map(), openPeople);
+  const shape = (rows: ReturnType<typeof flat>) => rows.map(row => {
+    if (row.kind === 'person') return row.person.name;
+    return 'exp' in row ? row.exp.id : 'H';
+  });
+
+  it('puts each person over their places, and a place that names nobody after them', () => {
+    expect(shape(flat())).toEqual(['H', 'Nadezhda Krupskaya', 2, 'Vladimir Lenin', 1, 2, 3, 4]);
+  });
+
+  it('folds the places of a person with several, and never the one of a person with one', () => {
+    expect(shape(flat(new Set()))).toEqual(['H', 'Nadezhda Krupskaya', 2, 'Vladimir Lenin', 4]);
+  });
+
+  it('gives every row a key of its own, a place of two people twice', () => {
+    const keys = flat().map(rowKey);
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  it('aims at a place of two people where its card opens', () => {
+    const rows = flat();
+    const under = (person?: string) => rowIndexByExperienceId(rows, echoRows(groups, 2, 11, false, person)).get(2);
+    expect(under()).toBe(5);
+    expect(under('Q215637')).toBe(2);
+  });
+
+  it('reports no place for a person in view, and expects a head lower than a row', () => {
+    const rows = flat();
+    expect(experienceIdsAtIndices(rows, [1, 2, 3])).toEqual([2]);
+    expect(rowEstimate(rows[1])).toBeLessThan(rowEstimate(rows[2]));
   });
 });

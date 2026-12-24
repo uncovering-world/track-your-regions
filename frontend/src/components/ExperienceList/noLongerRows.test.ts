@@ -19,6 +19,7 @@ const LIVERPOOL = ended(place(3, 'Liverpool – Maritime Mercantile City', 1, 'W
 
 const shape = (rows: ReturnType<typeof flattenGroups>) => rows.map((row) => {
   if (row.kind === 'header') return `H ${row.group.kindName}`;
+  if (row.kind === 'person') return `P ${row.person.name}`;
   if (row.kind === 'gone') {
     const lead = row.lead ? ['(', row.lead, ') '].join('') : '';
     return `G ${lead}${row.section.heading} ${row.section.count}`;
