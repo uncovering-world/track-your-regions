@@ -1412,6 +1412,17 @@ tables are logged, unlike those of the other copies. A crash empties the staging
 read into them, so the edition being read is read again. After a build that was stopped the card says that
 part of the copy is missing (`partMissing`).
 
+**What it took,** from the start to the last edition, on the mini-PC on 2026-12-24 (build 38, the run of 2026-12-20):
+
+| | |
+|---|---|
+| Read | 171.3 GB, 270 files, 158.6 million lines |
+| Time | 6 h 49 min, about 7 MB a second |
+| Of it, the longest editions | English 1 h 17 min, Russian 32 min, German and French 26 min each, Japanese 22 min |
+| Memory of the worker's container | 385 MiB at most, looked at every 30 seconds; the database's was not measured |
+| Disk while it ran | not measured; what it may take is the estimate above |
+| Kept | 11,679 of the 11,757 places looked for: `house_articles` 42 MB, `house_article_links` 23 MB |
+
 No schedule starts this build, and it takes none: an admin starts it from the panel. A run of
 Famous people's houses reads the copy and does not start without a whole one (`latestArticles`,
 [experiences.md](experiences.md#famous-peoples-houses-lifehomests)).
