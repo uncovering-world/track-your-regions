@@ -3,7 +3,8 @@
  * spelling (#791, ADR-0069): a reader predicate is composed from
  * `db/readerPredicates.ts` or `db/membership.ts`, and `experiences`,
  * a venue's works, `regions` and a place's periods are written only by
- * their writer modules, a region's period by its one writer (#2891).
+ * their writer modules, a region's period by its one writer (#2891); and what
+ * hangs on a row is derived by the commit, never asked by a writer (#3351).
  *
  * Asserted against the repo's own `eslint.config.mjs`, as
  * `api/routeRegistryLint.test.ts` asserts its rule, and in both directions: the code
@@ -46,6 +47,7 @@ const BORDER_LEAVES_WRITE = /^experience_border_leaves is written by placement o
 const VIEW_WRITE = /^record_geometries is written by its writer module only/;
 const ADDRESS_WRITE = /^record_addresses is written by its writer module only/;
 const PORTRAIT_WRITE = /^person_portraits is written by its writer module only/;
+const DERIVATION_CALL = /^What hangs on a row is derived at the commit/;
 const VISIT_WRITE = /^user_visits, user_visit_trips and separated_visit_questions are written by their writer module only/;
 
 describe('the catalogue lint rules', () => {
@@ -347,5 +349,30 @@ describe('the catalogue lint rules', () => {
     ['the seed', 'export const q = `INSERT INTO user_visits (user_id, experience_id) VALUES ($1, $2)`;\n', 'src/db/seed/lint-fixture.ts'],
   ])('lets a traveller\'s visits be written by their writer, or read anywhere: %s', async (_, code, file) => {
     expect((await reported(code, file)).some(m => VISIT_WRITE.test(m))).toBe(false);
+  });
+
+  it.each([
+    ['a place placed by a controller', "export const q = 'SELECT refresh_place_regions(ARRAY[$1::int])';\n", 'src/controllers/experience/placeMerge.ts'],
+    ['its ground read by a region\'s writer', 'export const q = `SELECT refresh_place_shape_regions($1::int[], $2)`;\n', 'src/db/regionWriter.ts'],
+    ['its border leaves, by the answer writer', "export const q = 'SELECT refresh_place_border_leaves(ARRAY[$1::int])';\n", 'src/db/borderAnswerWriter.ts'],
+    ['a pair\'s lying within, by an answer', "export const q = 'SELECT refresh_lies_within(ARRAY[$1::int])';\n", 'src/controllers/experience/mergeProposalAnswers.ts'],
+    ['the parts\' leaves, across a line', 'export const q = `SELECT refresh_whole_leaves\n  ($1)`;\n', 'src/db/partWriter.ts'],
+    ['what a place shows, by the seed', "export const q = 'SELECT settle_shown_values(ARRAY[$1::int])';\n", 'src/db/seed/lint-fixture.ts'],
+    ['the crowding, by Region Assignment', "export const q = 'SELECT recount_crowding(1, 2)';\n", 'src/services/sync/regionAssignmentService.ts'],
+    ['lying within, by Region Assignment', "export const q = 'SELECT refresh_lies_within(NULL)';\n", 'src/services/sync/regionAssignmentService.ts'],
+    ['a mark for the drain, by the drain', "export const q = 'SELECT mark_pairing_due(ARRAY[1])';\n", 'src/services/sync/mergeProposalFinder.ts'],
+    ['a placement, by the drain', "export const q = 'SELECT refresh_place_regions(NULL)';\n", 'src/services/sync/mergeProposalFinder.ts'],
+  ])('refuses a derivation asked by hand (#3351): %s', async (_, code, file) => {
+    expect((await reported(code, file)).some(m => DERIVATION_CALL.test(m))).toBe(true);
+  });
+
+  it.each([
+    ['the commit\'s work asked early', "export const q = 'SELECT settle_place_ground()';\n", 'src/controllers/experience/borderAskAnswers.ts'],
+    ['Region Assignment', "export const q = 'SELECT refresh_place_regions(NULL, $1)';\n", 'src/services/sync/regionAssignmentService.ts'],
+    ['the drain', "export const q = 'SELECT refresh_lies_within($1::int[])';\n", 'src/services/sync/mergeProposalFinder.ts'],
+    ['a comment naming one', '// refresh_place_regions() writes them\nexport const x = 1;\n', 'src/db/regionWriter.ts'],
+    ['a spec of the derivation', "export const q = 'SELECT refresh_place_regions(NULL)';\n", 'src/db/lint-fixture.db.test.ts'],
+  ])('lets a derivation be asked where it is one: %s', async (_, code, file) => {
+    expect((await reported(code, file)).some(m => DERIVATION_CALL.test(m))).toBe(false);
   });
 });
