@@ -1,8 +1,8 @@
 /**
  * What a house's article says a person did at the place, read by Jev in one
- * call an article, a closed question a person (ADR-0299), and what they did there
- * for those it admits, in a call each (ADR-0293 decision 3), asked and kept as
- * `jev/askPairs.ts` says.
+ * call an article, a closed question a person (ADR-0299), and, for those it
+ * admits, in a call each, whether it means them or a namesake (ADR-0317) and what
+ * they did there (ADR-0293 decision 3), asked and kept as `jev/askPairs.ts` says.
  *
  * The article is text anybody can edit. It goes in as data beside the person's
  * name, and the answer is held to the options, so the most a hostile edit can
@@ -13,11 +13,10 @@ import { askJevChoices, estimatedTokens, JEV_MODEL } from '../../jev/jevClient.j
 import { sharedOut } from '../../jev/jevPass.js';
 import { usdOfTokens } from '../../jev/jevSpend.js';
 import { askPairs, type Answered, type AskOptions, type Readings } from '../../jev/askPairs.js';
-import { actsOf, type ActsReading } from '../../jev/actsQuestion.js';
 import {
   articleKey, homeQuestions, homeReadingOf, HOME_ADMITS_AT, HOME_QUESTION_VERSION, personKey, type HomeReading,
 } from '../../jev/homeQuestion.js';
-import { homeActsQuestion, HOME_ACTS_QUESTION_VERSION } from '../../jev/homeActsQuestion.js';
+import { homeActsOf, homeActsQuestion, HOME_ACTS_QUESTION_VERSION, type HomeActsReading } from '../../jev/homeActsQuestion.js';
 import { keyOfHome, type HomePair } from './homeText.js';
 import type { HomeReadingStore } from './readingStore.js';
 
@@ -82,11 +81,16 @@ export function readHomes(pairs: readonly HomePair[], { store, onCalls, ...optio
   }, options);
 }
 
+/** Somebody a house's article admits, with who they were as Wikidata says it; null where it says nothing. */
+export interface AdmittedPair extends HomePair {
+  who: string | null;
+}
+
 /** One pair asked its questions; an answer outside its options leaves the pair unread, and is kept for its cost. */
-async function askHomeActs({ person, name, article }: HomePair, store: HomeReadingStore): Promise<Answered<ActsReading>> {
-  const { state, questions } = homeActsQuestion(name, article);
+async function askHomeActs({ person, name, who, article }: AdmittedPair, store: HomeReadingStore): Promise<Answered<HomeActsReading>> {
+  const { state, questions } = homeActsQuestion(name, who, article);
   const { answers, model, inputTokens } = await askJevChoices(state, questions);
-  const reading = actsOf(questions, answers);
+  const reading = homeActsOf(questions, answers);
   return {
     readings: [reading],
     inputTokens,
@@ -96,15 +100,17 @@ async function askHomeActs({ person, name, article }: HomePair, store: HomeReadi
   };
 }
 
-/** What each admitted person did at their house, and how many of them were left unread. */
-export async function readHomeActs(
-  pairs: readonly HomePair[], { store, ...options }: HomeReadOptions,
-): Promise<Readings<ActsReading> & { unread: number }> {
-  const { byPair, why } = await askPairs(pairs, {
+/**
+ * Whether each admitted person is the one their house's article means, and what they did there. Somebody
+ * asked about while nothing said who they were is asked again once something does.
+ */
+export function readHomeActs(pairs: readonly AdmittedPair[], { store, ...options }: HomeReadOptions): Promise<Readings<HomeActsReading>> {
+  const known = new Set(pairs.filter(({ who }) => who !== null).map(({ person }) => person));
+  return askPairs(pairs, {
     keyOf: keyOfHome,
     kept: async people => new Map((await store.keptActs(people, HOME_ACTS_QUESTION_VERSION, JEV_MODEL))
+      .filter(({ person, reading }) => reading.namesake !== null || !known.has(person))
       .map(({ person, key, reading }) => [`${person}\n${key}`, reading])),
     ask: ([pair]) => askHomeActs(pair, store),
   }, options);
-  return { byPair, why, unread: pairs.filter(pair => !byPair.has(keyOfHome(pair))).length };
 }

@@ -8,8 +8,9 @@
  * A run computes the whole membership again: the buildings the listed people's
  * statements name (`statements.ts`), the places that may be a home
  * (`candidates.ts`), their articles (`articleStore.ts`), what each
- * says of the people it names (`whose.ts`), whose house each is (`choice.ts`) and
- * what they did there (`reading.ts`). What it does not choose leaves by the
+ * says of the people it names (`whose.ts`), whose house each is (`choice.ts`), and
+ * whether the article means that person or a namesake and what they did there
+ * (`namesakes.ts`). What it does not choose leaves by the
  * ordinary sweep (ADR-0024), except a held house it could not read, which
  * stands (`FetchResult.unread`).
  *
@@ -53,10 +54,10 @@ import { placesOfSource, type House, type JoinMarkers, type LifePlace } from '..
 import { heldLifePlace, livesAfter, madeOf } from '../lifeMarkers/lifePlace.js';
 import { studiedOnly } from '../lifeMarkers/studies.js';
 import { articleOf, databaseArticles, type ArticleStore } from './articleStore.js';
-import { chooseHomes, isTheirMuseum, type ChosenHome, type HeldHomes, type HomeChoice, type HomeLife, type HomePlace } from './choice.js';
-import { homeKey, type HomePair } from './homeText.js';
+import { isTheirMuseum, type ChosenHome, type HeldHomes, type HomeLife, type HomePlace } from './choice.js';
+import { homeKey } from './homeText.js';
+import { chooseCheckedHomes, type CheckedHomes } from './namesakes.js';
 import { candidateHomes, heldHomes } from './pool.js';
-import { readHomeActs } from './reading.js';
 import { databaseHomeReadings, type HomeReadingStore } from './readingStore.js';
 import { namesOfPeople } from './statements.js';
 import { whoseHomes, type WhoseHomes } from './whose.js';
@@ -85,17 +86,18 @@ export interface HomeRun {
 /** What the articles say, and which places the run chooses by them and by the people's statements. */
 export async function readAndChoose(
   places: readonly HomePlace[], listed: ReadonlyMap<string, ListedPerson>, held: HeldHomes, run: HomeRun,
-): Promise<HomeChoice & Omit<WhoseHomes, 'read'>> {
+): Promise<CheckedHomes & Omit<WhoseHomes, 'read' | 'why'>> {
   const { isCancelled, onPhase } = run;
-  const { read, ...rest } = await whoseHomes(places, {
-    store: run.articles, listed, onPhase, namesIn: languages => namesOfPeople(run.wikidata, [...listed.keys()], languages), jev: { store: run.readings, isCancelled },
+  const jev = { store: run.readings, isCancelled };
+  const { read, why: articlesUnread, ...rest } = await whoseHomes(places, {
+    store: run.articles, listed, onPhase, namesIn: languages => namesOfPeople(run.wikidata, [...listed.keys()], languages), jev,
   });
-  return { ...chooseHomes(places, read, listed, held, rest.unknown), ...rest };
+  const checked = await chooseCheckedHomes(places, { read, listed, held, unknown: rest.unknown, why: articlesUnread }, {
+    ...jev, whoTheyWere,
+    onAsked: (asked, of) => onPhase(`Reading what each person did there: ${asked} of ${of}`),
+  });
+  return { ...checked, ...rest };
 }
-
-/** Each admitted person with the text that says so, for what they did there. */
-const pairsOf = (chosen: readonly ChosenHome[]): HomePair[] => chosen.flatMap(({ lives }) =>
-  lives.flatMap(({ person, name, article }) => (article ? [{ person, name, article }] : [])));
 
 /** What a run holds between its fetch and its writes. */
 interface RunState {
@@ -178,21 +180,17 @@ async function fetchHomes(state: RunState, progress: SyncProgress): Promise<Fetc
   // What the subset does not hold it says nothing about: such a house stands.
   for (const { externalId } of gone) held.delete(externalId);
   const places = await candidateHomes(listed, held, run);
-  const { chosen, standing, waiting, articles, noArticle, unknown, why: unreadWhy } = await readAndChoose(places, listed, held, run);
-  const acts = await readHomeActs(pairsOf(chosen), {
-    store: run.readings, isCancelled: run.isCancelled,
-    onAsked: (asked, of) => run.onPhase(`Reading what each person did there: ${asked} of ${of}`),
-  });
+  const { chosen, standing, waiting, articles, noArticle, unknown, namesakes, acts, who, actsUnread, why: unreadWhy } = await readAndChoose(places, listed, held, run);
   if (progress.cancel) throw new Error('Sync cancelled');
-  state.acts = acts.byPair;
+  state.acts = acts;
+  state.who = who;
   const homes = await withFacts(chosen);
-  const items = await withoutStudies(homes, state.acts);
-  state.who = await whoTheyWere(items.flatMap(({ lives }) => lives.map(({ person }) => person)));
+  const items = await withoutStudies(homes, acts);
   state.markers = await placesOfSource(LIFE_MARKERS_SOURCE_ID);
   state.stored = await readStoredCredits(LIFE_HOMES_SOURCE_ID);
   state.credits = await creditsForRun(items.map(({ facts }) => facts.imageUrl), progress);
   progress.lifeHomes = {
-    articles, standing: standing.length, waiting, noArticle, unknown: unknown.size, why: unreadWhy, actsUnread: acts.unread, actsWhy: acts.why,
+    articles, standing: standing.length, waiting, noArticle, unknown: unknown.size, why: unreadWhy, actsUnread, namesakes,
     studied: homes.length - items.length,
   };
   return {

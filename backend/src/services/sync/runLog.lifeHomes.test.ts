@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { lifeHomesSentence } from './runLog.js';
 import type { LifeHomesTally } from './types.js';
 
-const READ: LifeHomesTally = { articles: 11000, standing: 0, waiting: 0, studied: 0, noArticle: 0, unknown: 0, why: null, actsUnread: 0, actsWhy: null };
+const READ: LifeHomesTally = {
+  articles: 11000, standing: 0, waiting: 0, namesakes: 0, studied: 0, noArticle: 0, unknown: 0, why: null, actsUnread: 0,
+};
 
 describe('the closing line on the houses of famous people (ADR-0293)', () => {
   it('says how many articles were read', () => {
@@ -20,8 +22,14 @@ describe('the closing line on the houses of famous people (ADR-0293)', () => {
   });
 
   it('says of how many people it did not read what they did there', () => {
-    expect(lifeHomesSentence({ ...READ, actsUnread: 3, actsWhy: 'failed' }))
-      .toContain('. What the people did at the houses left unread, as Jev did not answer: 3, which the next run reads');
+    const line = lifeHomesSentence({ ...READ, actsUnread: 3, why: 'failed' });
+    expect(line).toContain('. What the people did at the houses left unread, as Jev did not answer: 3, which the next run reads');
+    expect(line).not.toContain('Articles left unread');
+  });
+
+  it('says how often an article meant a namesake (ADR-0317)', () => {
+    expect(lifeHomesSentence({ ...READ, namesakes: 85 })).toContain(". Times an article meant somebody else of a person's name: 85");
+    expect(lifeHomesSentence(READ)).not.toContain('somebody else');
   });
 
   it('says how many linked articles nobody was asked about', () => {

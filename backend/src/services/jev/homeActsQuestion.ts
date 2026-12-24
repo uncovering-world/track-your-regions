@@ -1,6 +1,7 @@
 /**
  * What Jev is asked of an article already read as saying that a house was part
- * of a person's life (`homeQuestion.ts`, ADR-0293): which of five acts it says
+ * of a person's life (`homeQuestion.ts`, ADR-0293): whether it speaks of that
+ * person or of a namesake (ADR-0317), which of five acts it says
  * they did there, and in which years they were first and last there. The twin of
  * a marker's questions (`actsQuestion.ts`), asked in one call and read by the
  * same rule (`actsOf`). An article is of the house itself, so nothing is asked
@@ -8,18 +9,28 @@
  * restoration and its other owners too, so each answer has to be tied to the
  * person in this building.
  *
+ * Which person is meant is known from who they were, in Wikidata's words with
+ * the years, sent beside the name. `homeQuestion.ts` has the name alone, and the
+ * musician Prince is then read into every palace of a prince. Of somebody
+ * Wikidata says nothing of there is nothing to tell a namesake by, and the
+ * question is left out.
+ *
  * Any change of a question, of the years offered, of how the text is sent or of
  * `ACT_COUNTS_AT` moves `HOME_ACTS_QUESTION_VERSION`, and every pair is asked
- * again. Of the article only the years it writes are offered as options.
+ * again. `NAMESAKE_AT` is laid over the kept answer, so moving it asks nothing.
+ * Of the article only the years it writes are offered as options.
  */
 
 import type { LifeAct } from '@tyr/shared/commemorates';
-import { NO_YEAR, yearsWritten, yesOrNo, type ActsAsk } from './actsQuestion.js';
+import { actsOf, NO_YEAR, yearsWritten, yesOrNo, type ActsAsk, type ActsReading } from './actsQuestion.js';
 import type { ReadArticle } from './homeQuestion.js';
-import type { JevChoiceAsked } from './jevClient.js';
+import type { JevChoiceAsked, JevChoiceOutcome } from './jevClient.js';
 
 /** The version of the questions an answer is kept under. */
-export const HOME_ACTS_QUESTION_VERSION = 1;
+export const HOME_ACTS_QUESTION_VERSION = 2;
+
+/** How sure the answer has to be that the text speaks of somebody else to take the place from the person. */
+export const NAMESAKE_AT = 0.6;
 
 const INTRO = 'This is the text of an encyclopedia article about a house, a museum or a site. The place is that very building or site. Read it in its own language. ';
 
@@ -56,6 +67,17 @@ const QUESTIONS: Readonly<Record<LifeAct, JevChoiceAsked>> = {
   ),
 };
 
+/** The key of the question of whom the text means, among the acts and the years. */
+export const WHOM = 'whom';
+
+const WHOM_ASKED: JevChoiceAsked = {
+  instructions: `${INTRO}The person is the one described under who. Where the text uses this name, does it speak of that very person, or of somebody or something else of the same name?`,
+  criteria: {
+    them: 'It speaks of the person described: the time, the country, the work or the family it tells of fits them, or nothing in it speaks against them.',
+    another: 'It speaks of somebody else who has this name or a part of it, of another time, country or work, or the word is a title, such as prince, a part of a longer name, an animal or a thing.',
+  },
+};
+
 const NO_SUCH_YEAR = 'It gives no such year. The years of the person’s birth and death, of the building, of the museum, of its owners before and after them, or of an event in some other place are not such years.';
 
 /** The two questions of years, over the ones the text writes; none where it writes none. */
@@ -74,7 +96,25 @@ function yearQuestions(years: readonly string[]): Record<string, JevChoiceAsked>
   };
 }
 
-/** What the article says `name` did at the place, and when, as Jev is asked it. */
-export function homeActsQuestion(name: string, { place, text }: ReadArticle): ActsAsk {
-  return { state: { person: name, place, text }, questions: { ...QUESTIONS, ...yearQuestions(yearsWritten(text)) } };
+/** What the article says `name` did at the place, and when, as Jev is asked it, and, where it is known who they were, whether it means them. */
+export function homeActsQuestion(name: string, who: string | null, { place, text }: ReadArticle): ActsAsk {
+  return {
+    state: { person: name, ...(who === null ? {} : { who }), place, text },
+    questions: { ...(who === null ? {} : { [WHOM]: WHOM_ASKED }), ...QUESTIONS, ...yearQuestions(yearsWritten(text)) },
+  };
+}
+
+/** What an article says a person did at the house, and whether it means somebody else of their name: null where that was not asked. */
+export interface HomeActsReading extends ActsReading {
+  namesake: boolean | null;
+}
+
+/** Whether the answer to `WHOM` says the text means somebody else, surely enough. */
+export const namesakeOf = (answer: JevChoiceOutcome | null | undefined): boolean | null =>
+  (!answer || 'refused' in answer ? null : answer.choice === 'another' && answer.confidence >= NAMESAKE_AT);
+
+/** The reading of the answers to `questions`, or null where any is missing or was refused: none of them is a no. */
+export function homeActsOf(questions: ActsAsk['questions'], answers: Readonly<Record<string, JevChoiceOutcome>>): HomeActsReading | null {
+  const acts = actsOf(questions, answers);
+  return acts && { ...acts, namesake: namesakeOf(answers[WHOM]) };
 }

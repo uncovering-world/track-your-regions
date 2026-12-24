@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ListedPerson } from '../../famousPeople/people.js';
 import { askJevChoices, JEV_MODEL, jevConfigured } from '../../jev/jevClient.js';
+import { runSpend, type RunSpend } from '../../jev/jevSpend.js';
 import type { ArticleStore, HomeArticle } from './articleStore.js';
 import type { HomePlace } from './choice.js';
 import { languageOfWiki, whoseHomes } from './whose.js';
@@ -55,9 +56,9 @@ const store: ArticleStore = {
 
 /** Gagarin is Гагарин in a Russian article, and nothing else. */
 const namesIn = vi.fn();
-const run = (places = PLACES, listed = LISTED) => whoseHomes(places, {
+const run = (places = PLACES, listed = LISTED, spend?: RunSpend) => whoseHomes(places, {
   store, listed, namesIn, onPhase: message => { phases.push(message); },
-  jev: { store: { kept: async () => [], keep: async (row) => { kept.push(row); }, keptActs: async () => [], keepActs: async () => undefined } },
+  jev: { spend, store: { kept: async () => [], keep: async (row) => { kept.push(row); }, keptActs: async () => [], keepActs: async () => undefined } },
 });
 const people = (read: Awaited<ReturnType<typeof run>>['read']) =>
   Object.fromEntries([...read].map(([item, lives]) => [item, typeof lives === 'string' ? lives : lives.map(({ person }) => person)]));
@@ -144,6 +145,19 @@ describe('whose home an article says a place was (ADR-0293 decision 3)', () => {
     const { read, why } = await run();
     expect(people(read)).toMatchObject({ Q1: 'unread', Q3: ['Q7327'] });
     expect(why).toBe('failed');
+  });
+
+  it('names the limit that stopped the further reading, and not a call that failed before it', async () => {
+    vi.mocked(askJevChoices).mockImplementation(answering((person) => {
+      if (person === 'Frida Kahlo') throw new Error('Jev answered 500');
+      return { choice: 'no', confidence: 0.9 };
+    }));
+    // Its opening is answered, and that spends all the run may.
+    ARTICLES.Q7 = { opening: 'Yuri Gagarin spoke here.', further: '', links: [] };
+    const places = [...PLACES, place('Q7', 1, 'Hall')];
+    expect((await run(places, LISTED, runSpend(0.000001))).why).toBe('run-limit');
+    expect((await run(places)).why).toBe('failed');
+    delete ARTICLES.Q7;
   });
 
   it('admits a yes from the measured bar on, and none less sure', async () => {
