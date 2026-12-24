@@ -70,6 +70,7 @@ export const CURATION_LOG_ACTIONS = [
   'past_position_changed',
   'ruin_changed',
   'worship_changed',
+  'portrait_changed',
 ] as const;
 
 /** One act of the curation log. */
@@ -160,11 +161,12 @@ export const AGAINST_THE_RULE_ACTIONS = [
   'kept_out',
 ] as const satisfies readonly CurationLogAction[];
 
-/** The acts that change a fact by hand: the place's own fields, one of its points, one of its works. */
+/** The acts that change a fact by hand: the place's own fields, one of its points, one of its works, the portrait of one of its people. */
 export const EDITED_BY_HAND_ACTIONS = [
   'edited',
   'location_edited',
   'work_edited',
+  'portrait_changed',
 ] as const satisfies readonly CurationLogAction[];
 
 /**
