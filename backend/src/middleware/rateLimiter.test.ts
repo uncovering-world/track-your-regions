@@ -76,7 +76,7 @@ describe('the read ceilings', () => {
 
   it('leaves every write and auth tier on a literal nobody can move', () => {
     // The knob exists for read tiers a browser container exhausts by browsing.
-    // Login, registration, refresh, verification, resends and the expensive
+    // Login, sign-up letters and links, refresh and the expensive
     // admin operation are not that, and an environment variable that could
     // loosen them would be a way to turn the strict tiers off in production.
     const wired = source.match(/max: readCeiling\(/g) ?? [];

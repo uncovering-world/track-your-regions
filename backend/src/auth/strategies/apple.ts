@@ -106,7 +106,6 @@ export function configureAppleStrategy(): void {
             displayName,
             authProvider: 'apple',
             providerId,
-            emailVerified: true, // Apple emails are verified
           });
           let promoted = false;
           try {

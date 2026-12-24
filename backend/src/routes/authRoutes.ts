@@ -11,62 +11,63 @@
 import { defineRoute, REDIRECT } from '../api/route.js';
 import {
   AccountErased, AuthMessage, CodeExchangeAnswer, DeletionRequested, LoggedOut, PasswordChanged, PublicUser, SessionStarted,
-  SignInAnswer,
+  SignInAnswer, SignUpLink,
 } from '../api/responses/auth.js';
 import { cancelAccountDeletion, deleteAccount, eraseAccountNow } from '../controllers/auth/accountDeletionController.js';
 import {
-  changePassword, exchangeCode, getProfile, login, logout, refresh, register, resendVerification, verifyEmail,
+  changePassword, exchangeCode, getProfile, login, logout, refresh,
 } from '../controllers/auth/authController.js';
 import { finishApple, finishGoogle, startApple, startGoogle } from '../controllers/auth/oauthController.js';
+import { finishSignUpByLink, readSignUpLink, register } from '../controllers/auth/signUpController.js';
 import {
   loginLimiter,
   registerLimiter,
   refreshLimiter,
-  verifyEmailLimiter,
+  signUpLinkLimiter,
   exchangeCodeLimiter,
   deletionChoiceLimiter,
-  resendLimiter,
 } from '../middleware/rateLimiter.js';
 import {
-  changePasswordSchema, deleteAccountSchema, deletionTokenSchema, exchangeCodeSchema, googleStartQuerySchema, loginSchema, registerSchema,
-  resendVerificationSchema, verifyEmailSchema,
+  changePasswordSchema, deleteAccountSchema, deletionTokenSchema, exchangeCodeSchema, finishSignUpSchema, googleStartQuerySchema,
+  loginSchema, registerSchema, signUpLinkSchema,
 } from '../types/auth.js';
 
 export const authRoutes = [
   // ===========================================================================
-  // Email/Password Authentication
+  // Signing up with an email address (#3408, ADR-0310): no account before the
+  // address is proven
   // ===========================================================================
   defineRoute({
     method: 'post', path: '/register', access: 'public', cache: 'no-store', limiter: registerLimiter,
-    summary: 'Create an email/password account and send its verification email',
+    summary: 'Ask to sign up: send the address a letter with a link, or one saying that it has an account',
     body: registerSchema,
     response: AuthMessage,
     handler: register,
   }),
+  defineRoute({
+    method: 'post', path: '/sign-up-link', access: 'public', cache: 'no-store', limiter: signUpLinkLimiter,
+    summary: 'Read which address a sign-up letter\'s link was sent to, without using it',
+    body: signUpLinkSchema,
+    response: SignUpLink,
+    handler: readSignUpLink,
+  }),
+  defineRoute({
+    method: 'post', path: '/finish-sign-up', access: 'public', cache: 'token', limiter: signUpLinkLimiter,
+    summary: 'Make the account with the name and password its link\'s holder chose, and sign them in',
+    body: finishSignUpSchema,
+    response: SessionStarted,
+    handler: finishSignUpByLink,
+  }),
+
+  // ===========================================================================
+  // Signing in with a password
+  // ===========================================================================
   defineRoute({
     method: 'post', path: '/login', access: 'public', cache: 'token', limiter: loginLimiter,
     summary: 'Sign in with email and password and set the refresh-token cookie, or learn that the account waits to be erased',
     body: loginSchema,
     response: SignInAnswer,
     handler: login,
-  }),
-
-  // ===========================================================================
-  // Email Verification
-  // ===========================================================================
-  defineRoute({
-    method: 'post', path: '/verify-email', access: 'public', cache: 'token', limiter: verifyEmailLimiter,
-    summary: 'Verify an email address from its link token and sign the user in',
-    body: verifyEmailSchema,
-    response: SessionStarted,
-    handler: verifyEmail,
-  }),
-  defineRoute({
-    method: 'post', path: '/resend-verification', access: 'public', cache: 'no-store', limiter: resendLimiter,
-    summary: 'Send a fresh verification email to an unverified account',
-    body: resendVerificationSchema,
-    response: AuthMessage,
-    handler: resendVerification,
   }),
 
   // ===========================================================================

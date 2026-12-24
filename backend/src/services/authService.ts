@@ -1,13 +1,12 @@
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
+import type { PoolClient } from 'pg';
 import { pool } from '../db/index.js';
 import type { PublicUser } from '../api/responses/auth.js';
 import type { User, JWTPayload, AuthTokens, UserRole, AuthProvider } from '../types/auth.js';
-import { maybePromoteToAdmin } from './adminBootstrap.js';
 import { userAgent } from '../config/userAgent.js';
 import { ANSWER_MEGABYTES, readTextAnswer } from './outsideAnswer.js';
 import { isReadOnlyPreview } from '../config/previewMode.js';
-import { loggedError } from '../middleware/loggedError.js';
 
 // =============================================================================
 // Configuration
@@ -27,10 +26,10 @@ export const REFRESH_TOKEN_EXPIRY_DAYS = 7;
 export { hashPassword, needsRehash, verifyPassword } from './passwordHash.js';
 
 // =============================================================================
-// Token Hashing (for refresh tokens stored in DB)
+// Token Hashing (for the tokens stored in DB)
 // =============================================================================
 
-function hashToken(token: string): string {
+export function hashToken(token: string): string {
   return crypto.createHash('sha256').update(token).digest('hex');
 }
 
@@ -327,6 +326,7 @@ export async function findUserByProvider(provider: AuthProvider, providerId: str
   return null;
 }
 
+/** Makes an account. Its address is recorded as proven, so the caller has proven it, or vouches for it as the setup does (ADR-0310). `db` is the caller's transaction, where it has one. */
 export async function createUser(data: {
   email: string;
   passwordHash?: string;
@@ -334,14 +334,13 @@ export async function createUser(data: {
   authProvider?: AuthProvider;
   providerId?: string;
   avatarUrl?: string;
-  emailVerified?: boolean;
   role?: UserRole;
-}): Promise<User> {
+}, db: Pick<PoolClient, 'query'> = pool): Promise<User> {
   const uuid = crypto.randomUUID();
 
-  const result = await pool.query(
+  const result = await db.query(
     `INSERT INTO users (uuid, email, password_hash, display_name, auth_provider, provider_id, avatar_url, email_verified, role)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, true, $8)
      RETURNING id, uuid, email, display_name, role, avatar_url, auth_provider, provider_id, email_verified, created_at, last_seen_at`,
     [
       uuid,
@@ -351,7 +350,6 @@ export async function createUser(data: {
       data.authProvider || (data.passwordHash ? 'local' : null),
       data.providerId || null,
       data.avatarUrl || null,
-      data.emailVerified ?? false,
       data.role ?? 'user',
     ]
   );
@@ -398,7 +396,7 @@ export async function replacePasswordHash(userId: number, verifiedHash: string, 
 
 /**
  * How long the breached-password check may take, the answer's body included,
- * before a registration or a password change goes on without it (#2356).
+ * before a sign-up or a password change goes on without it (#2356).
  */
 export const BREACH_CHECK_TIMEOUT_MS = 3000;
 
@@ -422,7 +420,7 @@ export async function checkBreachedPassword(password: string): Promise<number> {
       signal: AbortSignal.timeout(BREACH_CHECK_TIMEOUT_MS),
     });
 
-    if (!response.ok) return 0; // Fail open — don't block registration if HIBP is down
+    if (!response.ok) return 0; // Fail open — don't block a sign-up if HIBP is down
 
     const text = await readTextAnswer(response, { service: 'Have I Been Pwned', megabytes: ANSWER_MEGABYTES.breachedPasswords });
     for (const line of text.split('\n')) {
@@ -438,75 +436,6 @@ export async function checkBreachedPassword(password: string): Promise<number> {
   } catch {
     return 0; // Fail open on network errors
   }
-}
-
-// =============================================================================
-// Email Verification Tokens
-// =============================================================================
-
-const VERIFICATION_TOKEN_EXPIRY_HOURS = 24;
-
-export async function createVerificationToken(userId: number): Promise<string> {
-  const token = crypto.randomBytes(32).toString('hex');
-  const tokenHash = hashToken(token);
-  const expiresAt = new Date(Date.now() + VERIFICATION_TOKEN_EXPIRY_HOURS * 60 * 60 * 1000);
-
-  await pool.query(
-    `INSERT INTO email_verification_tokens (user_id, token_hash, expires_at)
-     VALUES ($1, $2, $3)`,
-    [userId, tokenHash, expiresAt]
-  );
-
-  return token;
-}
-
-export async function verifyEmailToken(token: string): Promise<User | null> {
-  const tokenHash = hashToken(token);
-
-  const result = await pool.query(
-    `SELECT user_id FROM email_verification_tokens
-     WHERE token_hash = $1 AND expires_at > NOW()`,
-    [tokenHash]
-  );
-
-  if (result.rows.length === 0) {
-    return null;
-  }
-
-  const userId = result.rows[0].user_id;
-
-  // Mark email as verified
-  await pool.query(
-    `UPDATE users SET email_verified = true WHERE id = $1`,
-    [userId]
-  );
-
-  // Delete the used token (and any other tokens for this user)
-  await pool.query(
-    `DELETE FROM email_verification_tokens WHERE user_id = $1`,
-    [userId]
-  );
-
-  let user = await findUserById(userId);
-  if (user) {
-    try {
-      const promoted = await maybePromoteToAdmin(user.id, user.email!, true);
-      // Reload so the caller (which mints tokens right away) sees the new role.
-      if (promoted) {
-        user = await findUserById(userId);
-      }
-    } catch (err) {
-      console.error('Admin promotion failed after email verification (continuing):', loggedError(err));
-    }
-  }
-  return user;
-}
-
-export async function deleteVerificationTokensForUser(userId: number): Promise<void> {
-  await pool.query(
-    `DELETE FROM email_verification_tokens WHERE user_id = $1`,
-    [userId]
-  );
 }
 
 // =============================================================================

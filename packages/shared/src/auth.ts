@@ -25,3 +25,9 @@ export type AuthProvider = (typeof AUTH_PROVIDERS)[number];
  * ask, and the server erases by it.
  */
 export const ACCOUNT_DELETION_DAYS = 14;
+
+/**
+ * How many hours the link of a sign-up letter works (#3408, ADR-0310): the
+ * letter and the sign-up dialog say it, and the server refuses it after.
+ */
+export const SIGN_UP_LINK_HOURS = 24;

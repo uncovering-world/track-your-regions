@@ -1,7 +1,7 @@
 import passport from 'passport';
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('../../services/emailService.js', () => ({ sendVerificationEmail: vi.fn(async () => {}), sendDeletionEmail: vi.fn(async () => {}) }));
+vi.mock('../../services/emailService.js', () => ({ sendSignUpEmail: vi.fn(async () => {}), sendAccountExistsEmail: vi.fn(async () => {}), sendDeletionEmail: vi.fn(async () => {}) }));
 
 import type { Route } from '../../api/route.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
@@ -10,16 +10,16 @@ import { pool } from '../../db/index.js';
 import { authRoutes } from '../../routes/authRoutes.js';
 import { cancelDeletion, eraseAccount, requestDeletion } from '../../services/accountDeletion.js';
 import {
-  createVerificationToken, findUserByEmail, findUserById, hashPassword, verifyAccessToken, verifyRefreshToken,
+  findUserByEmail, findUserById, hashPassword, hashToken, verifyAccessToken, verifyRefreshToken,
 } from '../../services/authService.js';
-import { sendVerificationEmail } from '../../services/emailService.js';
+import { sendAccountExistsEmail, sendSignUpEmail } from '../../services/emailService.js';
 import { initializePassport } from '../../auth/passport.js';
 import { authCodes } from './sessionTokens.js';
 
 /**
  * Every way into an account that waits to be erased (#1176, ADR-0282), through
  * the declared routes and against PostgreSQL: the password, a provider's code,
- * a verification link, a registration with the same address and a provider that
+ * a sign-up link, a sign-up with the same address and a provider that
  * was never linked. None starts a session, and the two that prove who asks
  * answer with the choice to keep the account or erase it.
  */
@@ -142,24 +142,28 @@ describe('signing in while the account waits to be erased', () => {
 });
 
 describe('the other ways in while the account waits', () => {
-  it('a verification link sent before is dead', async () => {
-    const token = await createVerificationToken(traveller);
-    await requestDeletion(traveller);
-    expect((await post('/verify-email', { token })).status).toBe(400);
+  it('a sign-up link from before the account was made signs nobody in, and changes nothing', async () => {
+    const token = 'e'.repeat(64);
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('')));
+    await pool.query(`INSERT INTO sign_up_links (token_hash, email, expires_at) VALUES ($1, $2, now() + interval '1 hour')`, [hashToken(token), EMAIL]);
+    try {
+      const asked = (await requestDeletion(traveller))!;
+      const { status, cookies } = await post('/finish-sign-up', { token, password: 'another password 1176', displayName: 'Somebody' });
+      expect(status).toBe(409);
+      expect(cookies).toEqual({});
+      expect((await signIn()).body).toMatchObject({ erasedAfter: asked.erasedAfter.toISOString() });
+    } finally {
+      vi.unstubAllGlobals();
+      await pool.query('DELETE FROM sign_up_links WHERE email = $1', [EMAIL]);
+    }
   });
 
-  it('a verification link made since signs nobody in', async () => {
-    await requestDeletion(traveller);
-    const { status, cookies } = await post('/verify-email', { token: await createVerificationToken(traveller) });
-    expect(status).toBe(400);
-    expect(cookies).toEqual({});
-  });
-
-  it('a registration with the same address answers as for any taken one, and changes nothing', async () => {
+  it('a sign-up with the same address answers as for any taken one, and changes nothing', async () => {
     const asked = (await requestDeletion(traveller))!;
-    const { body } = await post('/register', { email: EMAIL, password: 'another password 1176', displayName: 'Somebody' });
-    expect(body).toEqual({ message: 'Check your email to verify your account' });
-    expect(sendVerificationEmail).not.toHaveBeenCalled();
+    const { body } = await post('/register', { email: EMAIL });
+    expect(body).toEqual({ message: 'Check your email' });
+    expect(sendSignUpEmail).not.toHaveBeenCalled();
+    expect(sendAccountExistsEmail).toHaveBeenCalledWith(EMAIL);
     expect((await findUserByEmail(EMAIL))!.displayName).toBe('Waits 1176');
     expect((await signIn()).body).toMatchObject({ erasedAfter: asked.erasedAfter.toISOString() });
   });

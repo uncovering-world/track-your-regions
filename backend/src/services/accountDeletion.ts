@@ -70,7 +70,6 @@ export async function requestDeletion(userId: number): Promise<(WaitingAccount &
       [userId, cut],
     );
     await client.query('UPDATE refresh_tokens SET revoked_at = now() WHERE user_id = $1 AND revoked_at IS NULL', [userId]);
-    await client.query('DELETE FROM email_verification_tokens WHERE user_id = $1', [userId]);
     await client.query('COMMIT');
     // Only now: a request that is rolled back leaves the person signed in.
     refuseTokensIssuedBefore(userId, cut.getTime());

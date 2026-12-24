@@ -29,7 +29,6 @@ export async function runCreateAdmin(
     displayName: opts.displayName || email.split('@')[0],
     passwordHash,
     authProvider: 'local',
-    emailVerified: true,
     role: 'admin',
   });
   return { created: true, email };

@@ -1,20 +1,38 @@
 /**
- * The letter an account's owner gets when it is asked to be deleted (#1176):
- * the day it is erased and how to keep it, with no link that acts. A server
- * with no mail service prints it, which is what this reads.
+ * The letters: what each says and where its link leads. A server with no mail
+ * service prints them, which is what this reads.
  */
 
-import { expect, it, vi } from 'vitest';
+import { beforeEach, expect, it, vi } from 'vitest';
 
-it('names the day in words with its time zone, how to keep the account, and no token', async () => {
+let printed: ReturnType<typeof vi.spyOn>;
+beforeEach(() => {
   vi.stubEnv('SMTP_HOST', '');
   vi.stubEnv('FRONTEND_URL', 'https://regions.example');
-  const printed = vi.spyOn(console, 'log').mockImplementation(() => {});
+  printed = vi.spyOn(console, 'log').mockImplementation(() => {});
+});
+const letter = () => String(printed.mock.calls.at(-1)?.[0]);
+
+it('names the day an account is erased in words with its time zone, how to keep the account, and no token', async () => {
   const { sendDeletionEmail } = await import('./emailService.js');
   await sendDeletionEmail('traveller@example.org', new Date('2027-01-05T23:30:00.000Z'));
-  const letter = String(printed.mock.calls.at(-1)?.[0]);
-  expect(letter).toContain('On 5 January 2027 (UTC) we erase the account');
-  expect(letter).toContain('sign in before that day and cancel the deletion');
-  expect(letter.match(/https?:\/\/\S+/g)).toEqual(['https://regions.example']);
-  expect(letter).not.toContain('traveller@example.org');
+  expect(letter()).toContain('On 5 January 2027 (UTC) we erase the account');
+  expect(letter()).toContain('sign in before that day and cancel the deletion');
+  expect(letter().match(/https?:\/\/\S+/g)).toEqual(['https://regions.example']);
+  expect(letter()).not.toContain('traveller@example.org');
+});
+
+it('gives a sign-up its link and how long it works, and says what to do with a letter nobody asked for', async () => {
+  const { sendSignUpEmail } = await import('./emailService.js');
+  await sendSignUpEmail('traveller@example.org', 'f00d');
+  expect(letter().match(/https?:\/\/\S+/g)).toEqual(['https://regions.example/verify-email#token=f00d']);
+  expect(letter()).toContain('The link works for 24 hours.');
+  expect(letter()).toContain('If it was not you, do nothing.');
+});
+
+it('tells an address with an account how to sign in, with no link that acts', async () => {
+  const { sendAccountExistsEmail } = await import('./emailService.js');
+  await sendAccountExistsEmail('traveller@example.org');
+  expect(letter()).toContain('sign in the way you did before: with your password, or with Google or Apple');
+  expect(letter().match(/https?:\/\/\S+/g)).toEqual(['https://regions.example']);
 });

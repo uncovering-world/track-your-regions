@@ -82,7 +82,7 @@
     "/api/auth/register": {
       "post": {
         "operationId": "postAuthRegister",
-        "summary": "Create an email/password account and send its verification email",
+        "summary": "Ask to sign up: send the address a letter with a link, or one saying that it has an account",
         "tags": [
           "auth"
         ],
@@ -106,6 +106,94 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AuthMessage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/sign-up-link": {
+      "post": {
+        "operationId": "postAuthSignUpLink",
+        "summary": "Read which address a sign-up letter's link was sent to, without using it",
+        "tags": [
+          "auth"
+        ],
+        "x-access": "public",
+        "security": [],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignUpLinkBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignUpLink"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/finish-sign-up": {
+      "post": {
+        "operationId": "postAuthFinishSignUp",
+        "summary": "Make the account with the name and password its link's holder chose, and sign them in",
+        "tags": [
+          "auth"
+        ],
+        "x-access": "public",
+        "security": [],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FinishSignUpBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionStarted"
                 }
               }
             }
@@ -150,94 +238,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SignInAnswer"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/auth/verify-email": {
-      "post": {
-        "operationId": "postAuthVerifyEmail",
-        "summary": "Verify an email address from its link token and sign the user in",
-        "tags": [
-          "auth"
-        ],
-        "x-access": "public",
-        "security": [],
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/VerifyEmailBody"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SessionStarted"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/auth/resend-verification": {
-      "post": {
-        "operationId": "postAuthResendVerification",
-        "summary": "Send a fresh verification email to an unverified account",
-        "tags": [
-          "auth"
-        ],
-        "x-access": "public",
-        "security": [],
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ResendVerificationBody"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AuthMessage"
                 }
               }
             }
@@ -22968,7 +22968,7 @@
           "message"
         ],
         "additionalProperties": false,
-        "description": "What registration and a resent verification answer, the same whether or not the address has an account."
+        "description": "What asking to sign up answers, the same whether or not the address has an account."
       },
       "AutoResolveMatch": {
         "type": "object",
@@ -35083,6 +35083,31 @@
         ],
         "additionalProperties": false,
         "description": "The finds a site's curator is asked about, and those already linked to it."
+      },
+      "FinishSignUpBody": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          },
+          "displayName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        },
+        "required": [
+          "token",
+          "password",
+          "displayName"
+        ]
       },
       "FlattenBlocked": {
         "type": "object",
@@ -51232,22 +51257,10 @@
             "maxLength": 254,
             "format": "email",
             "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
-          },
-          "password": {
-            "type": "string",
-            "minLength": 8,
-            "maxLength": 128
-          },
-          "displayName": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 255
           }
         },
         "required": [
-          "email",
-          "password",
-          "displayName"
+          "email"
         ]
       },
       "RejectExperienceBody": {
@@ -51562,19 +51575,6 @@
           "partId",
           "withId",
           "reference"
-        ]
-      },
-      "ResendVerificationBody": {
-        "type": "object",
-        "properties": {
-          "email": {
-            "type": "string",
-            "format": "email",
-            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
-          }
-        },
-        "required": [
-          "email"
         ]
       },
       "RestoreTripBody": {
@@ -54178,7 +54178,7 @@
           "user"
         ],
         "additionalProperties": false,
-        "description": "A session started by signing in or verifying an email, or renewed from the refresh cookie."
+        "description": "A session started by signing in or finishing a sign-up, or renewed from the refresh cookie."
       },
       "SetModelBody": {
         "type": "object",
@@ -54485,6 +54485,33 @@
           }
         ],
         "description": "What a sign-in answers: a session, or that the account waits to be erased."
+      },
+      "SignUpLink": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "The address the letter was sent to, which the account will have."
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "additionalProperties": false,
+        "description": "A sign-up letter's link that still works. Asking uses nothing up."
+      },
+      "SignUpLinkBody": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "token"
+        ]
       },
       "SimplifyReplacement": {
         "type": "object",
@@ -57963,18 +57990,6 @@
           "$ref": "#/components/schemas/UserSearchResult"
         },
         "description": "Up to twenty accounts, by display name."
-      },
-      "VerifyEmailBody": {
-        "type": "object",
-        "properties": {
-          "token": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "required": [
-          "token"
-        ]
       },
       "ViewSuggestions": {
         "type": "object",
