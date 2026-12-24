@@ -848,7 +848,8 @@
    "function": "point_regions",
    "does": "answers which regions of a world view hold each point given, by placement's rule, and writes nothing",
    "called_by": [
-    "backend/src/services/sync/regionAssignmentService.ts (regionsHoldingPoints: a review card asking where a proposed coordinate would be placed)"
+    "backend/src/services/sync/regionAssignmentService.ts (regionsHoldingPoints: a review card asking where a proposed coordinate would be placed)",
+    "backend/src/db/countriesOfPoints.ts (the run of Famous people's places: which country's order an address is written in)"
    ]
   },
   {
@@ -1179,7 +1180,7 @@
   {
    "table": "life_marker_addresses",
    "writer": "services/sync/lifeMarkers/addressStore.ts",
-   "reader": "nothing",
+   "reader": "services/sync/lifeMarkers/addressStore.ts",
    "when": "a build of the OpenStreetMap layer, once the new layer is swapped in: replaced whole, one row per marker of a listed person the layer before it held"
   },
   {

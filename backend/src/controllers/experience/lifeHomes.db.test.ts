@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LIFE_HOMES_SOURCE_ID, LIFE_MARKERS_SOURCE_ID, placeInSentence } from '@tyr/shared/commemorates';
 import { pool } from '../../db/index.js';
+import { writeRecordAddress } from '../../db/recordAddressWriter.js';
 import { askJevChoice, askJevChoices, JEV_MODEL, jevConfigured, type JevChoiceAsked, type JevChoiceQuestion } from '../../services/jev/jevClient.js';
 import { HOUSE_EDITIONS } from '../../services/dumps/houseArticles/editions.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from '../../services/sync/experienceUpsert.js';
@@ -442,9 +443,16 @@ describe('a marker and the house it stands at (ADR-0293 decision 6)', () => {
     expect(await kindHolds()).toEqual(once);
   });
 
+  /** The address the map gives a marker, which its record takes along to the house (ADR-0312). */
+  const addressed = (marker: number, text: string) => writeRecordAddress(
+    pool, { sourceId: LIFE_MARKERS_SOURCE_ID, externalId: plaqueRef(marker), origin: 'osm' }, { text, textEn: null, readFrom: 'way/1', readAt: '2026-12-22' },
+  );
+  const addressAt = async (id: number) => (await pool.query<{ address: string | null }>('SELECT address FROM experiences WHERE id = $1', [id])).rows[0].address;
+
   it('makes the marker\'s place the house, with its visits, and no run undoes it', async () => {
     await runMarkers();
     const plaque = await placeOf(plaqueRef(HEMINGWAY_PLAQUE));
+    await addressed(HEMINGWAY_PLAQUE, 'Finca Vigía');
     await visit(plaque);
     await runHomes();
     const once = await kindHolds();
@@ -456,6 +464,7 @@ describe('a marker and the house it stands at (ADR-0293 decision 6)', () => {
     expect(await runMarkers()).toMatch(/0 created/);
     expect(await runHomes()).toMatch(/0 created, 0 updated, 3 unchanged/);
     expect(await kindHolds()).toEqual(once);
+    expect(await addressAt(plaque)).toBe('Finca Vigía');
   });
 
   it('folds the marker\'s place into the one another kind holds the house by', async () => {
@@ -463,6 +472,7 @@ describe('a marker and the house it stands at (ADR-0293 decision 6)', () => {
     await runMarkers();
     const plaque = await placeOf(plaqueRef(KAHLO_PLAQUE));
     expect(plaque).not.toBe(experienceId);
+    await addressed(KAHLO_PLAQUE, 'Londres 247');
     await visit(plaque);
     await runHomes();
     const once = await kindHolds();
@@ -473,6 +483,7 @@ describe('a marker and the house it stands at (ADR-0293 decision 6)', () => {
     await runMarkers();
     await runHomes();
     expect(await kindHolds()).toEqual(once);
+    expect(await addressAt(experienceId)).toBe('Londres 247');
   });
 
   /** The plaque beside the Casa Azul and the place Monuments & memorials holds the house by, once `say` has set them apart. */

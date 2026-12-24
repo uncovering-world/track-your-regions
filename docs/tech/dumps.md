@@ -1856,7 +1856,8 @@ command line.
 
 10. **The addresses of famous people's markers** (`layerMarkers.ts`, [ADR-0309](../decisions/0309-a-markers-address-is-read-by-the-layers-build-from-the-house-it-hangs-on.md)).
    The build reads the address of each marker that names a listed person into
-   `workbench.life_marker_addresses`: the plaque that says Pushkin lived there hangs at 53 Галерная улица.
+   `workbench.life_marker_addresses`: the plaque that says Pushkin lived there hangs at 53 Галерная улица. The run of
+   Famous people's places gives each to its place (ADR-0312).
    - **The markers** are those `readLifeMarkers` finds in the layer in place before the cut, so a marker new in
      this build has its address from the next one. With no layer, or no such marker, the step does nothing.
      Where no street or square is looked for, there is no extract to share, and the planet is not read for the

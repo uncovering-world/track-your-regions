@@ -44,6 +44,7 @@ const SERIES_WRITE = /^experience_series_proposals is written by its writer modu
 const BORDER_ANSWER_WRITE = /^experience_border_answers is written by its writer module only/;
 const BORDER_LEAVES_WRITE = /^experience_border_leaves is written by placement only/;
 const VIEW_WRITE = /^record_geometries is written by its writer module only/;
+const ADDRESS_WRITE = /^record_addresses is written by its writer module only/;
 const VISIT_WRITE = /^user_visits, user_visit_trips and separated_visit_questions are written by their writer module only/;
 
 describe('the catalogue lint rules', () => {
@@ -311,6 +312,15 @@ describe('the catalogue lint rules', () => {
     ['the view writer', 'export const q = `DELETE FROM record_geometries g WHERE g.id = $1`;\n', 'src/db/recordGeometryWriter.ts'],
   ])('lets a source\'s outline or line be written where it belongs, or read anywhere: %s', async (_, code, file) => {
     expect((await reported(code, file)).some(m => VIEW_WRITE.test(m))).toBe(false);
+  });
+
+  it.each([
+    ['a source\'s address written by its run', 'export const q = `INSERT INTO record_addresses (record_id) VALUES ($1)`;\n', 'src/services/sync/lifeMarkers/service.ts', ADDRESS_WRITE, true],
+    ['the address a place shows, written by a run', 'export const q = `UPDATE experiences SET address = $2 WHERE id = $1`;\n', 'src/services/sync/lifeMarkers/service.ts', WRITE, true],
+    ['the address writer', 'export const q = `DELETE FROM record_addresses a WHERE a.record_id = $1`;\n', 'src/db/recordAddressWriter.ts', ADDRESS_WRITE, false],
+    ['a read', 'export const q = `SELECT text FROM record_addresses WHERE record_id = $1`;\n', 'src/services/sync/lifeMarkers/service.ts', ADDRESS_WRITE, false],
+  ])('keeps the addresses to their writer (ADR-0312): %s', async (_, code, file, rule, refused) => {
+    expect((await reported(code, file)).some(m => rule.test(m))).toBe(refused);
   });
 
   it.each([
