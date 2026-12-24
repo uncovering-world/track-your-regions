@@ -4,6 +4,7 @@ expectation: the-entombment-of-christ-caravaggio
 ids: {wikidata: Q1213151}
 statements:
   name: The Entombment of Christ
+  made: {from: "1600~", until: "1604", source: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/la-pinacoteca/sala-xii---secolo-xvii/caravaggio--deposizione-dalla-croce.html", note: "as the museum dates it; the English article has 1603 to 1604 in its text, planned and probably begun in 1602 or 1603, and 1602 to 1604 in its infobox, as the Italian one has"}
   maker: {value: Caravaggio, role: artist}
   held_at:
     - {value: vatican-pinacoteca, from: "1816", source: https://en.wikipedia.org/wiki/The_Entombment_of_Christ_(Caravaggio)}
@@ -17,8 +18,9 @@ statements:
 kinds:
   notable-works: {}
 sources:
+  - https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/la-pinacoteca/sala-xii---secolo-xvii/caravaggio--deposizione-dalla-croce.html
   - https://en.wikipedia.org/wiki/The_Entombment_of_Christ_(Caravaggio)
 notes: |
-  Painted in 1603-1604 for the Vittrice chapel of Santa Maria in Vallicella; in Paris from 1797; in the Vatican from 1816.
+  Painted by 1604 for the Vittrice chapel of Santa Maria in Vallicella; in Paris from 1797; in the Vatican from 1816.
   The English page names its figures: the dead Christ (Q302), John the Evangelist (Q328804), Nicodemus
   (Q295084), the Virgin Mary (Q345), Mary of Clopas (Q235377) and Mary Magdalene (Q63070).

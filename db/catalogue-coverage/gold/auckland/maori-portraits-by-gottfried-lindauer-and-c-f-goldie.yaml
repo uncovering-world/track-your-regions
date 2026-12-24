@@ -3,6 +3,7 @@ subject: work
 expectation: maori-portraits-by-gottfried-lindauer-and-c-f-goldie
 statements:
   name: Māori portraits by Gottfried Lindauer and C. F. Goldie
+  made: {from: "18XX", until: "19XX", source: "https://www.aucklandartgallery.com/visit/exhibitions/nga-taonga-tuturu-treasured-maori-portraits", note: "late 19th and early 20th century, said of Lindauer's; Goldie travelled to paint Māori from 1901 and stopped painting in 1941, by the English article on him"}
   held_at: {value: auckland-art-gallery-toi-o-tamaki, from: "1915", source: "https://en.wikipedia.org/wiki/Auckland_Art_Gallery", note: "the year of the great gift of Lindauers"}
   iconic: true
   maker:
@@ -19,10 +20,6 @@ sources:
   - "https://de.wikipedia.org/wiki/Auckland_Art_Gallery"
   - "https://en.wikipedia.org/wiki/Gottfried_Lindauer"
   - "https://en.wikipedia.org/wiki/C._F._Goldie"
-unmodelled:
-  - fact: "Lindauer and Goldie painted their Māori portraits in the late 19th and the early 20th century"
-    class: work-date
-    missing: "a work's time and place of making: construction is a place's field, and a work has none"
 notes: |
   Oil portraits of Māori chiefs, elders and women, which their descendants honour as ancestors.
   Lindauer (1839-1926) came from Plzeň in Bohemia. Henry Partridge, an Auckland businessman, gave his collection of Lindauers to the city in 1915, on condition that its people raise 10,000 pounds for the relief of Belgium; they did so within weeks.

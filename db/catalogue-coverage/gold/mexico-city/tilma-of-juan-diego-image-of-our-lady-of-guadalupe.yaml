@@ -5,6 +5,7 @@ ids: {wikidata: Q66764934}
 statements:
   name: Tilma of Juan Diego
   alias: [Image of Our Lady of Guadalupe, Virgen de Guadalupe, Ayate de Juan Diego, Tilma de San Juan Diego]
+  made: {from: "1531", until: "1556", source: "https://en.wikipedia.org/wiki/Our_Lady_of_Guadalupe", note: "on 12 December 1531 by the tradition of the Church; the first record of it is of 1556, and some historians think it was ordered from a native workshop in the 1550s"}
   held_at:
     - {value: basilica-de-santa-maria-de-guadalupe, from: "1976-10-12", source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe"}
     - {value: antigua-basilica-de-guadalupe, from: "1709", until: "1976-10-12", source: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe", note: "hidden away from 1926 to June 1929, with a copy by Rafael Aguirre in its place"}
@@ -22,9 +23,6 @@ sources:
   - "https://virgendeguadalupe.org.mx/horarios/"
   - "https://mexicocity.cdmx.gob.mx/venues/new-basilica-santa-maria-de-guadalupe/?lang=en"
 unmodelled:
-  - fact: "The image of Our Lady of Guadalupe on the tilma in Mexico City dates from 12 December 1531 by the tradition of the Church, and was there by 1556 by the records"
-    class: work-date
-    missing: "when a work was made, and how sure it is"
   - fact: "In 1556 a witness named the Indian painter Marcos as the author of the image of Our Lady of Guadalupe; the faithful hold that no hand painted it"
     class: attributed-maker
     missing: "how sure an authorship is"

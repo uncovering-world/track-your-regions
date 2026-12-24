@@ -5,6 +5,7 @@ ids: {wikidata: Q1187500}
 statements:
   name: Spinario
   alias: [Boy with Thorn, Fedele]
+  made: {from: "00XX", source: "https://en.wikipedia.org/wiki/Boy_with_Thorn", note: "with a head after an older model; the Italian article has it put together in the 1st century BC, with a body of the 3rd"}
   held_at:
     - {value: capitoline-museums, from: "1815", source: https://it.wikipedia.org/wiki/Spinario}
     - {value: world/louvre, from: "1798", until: "1815", source: https://it.wikipedia.org/wiki/Spinario}

@@ -4,6 +4,7 @@ expectation: kano-school-wall-paintings-of-the-ninomaru-palace
 statements:
   name: Kanō-school wall paintings of the Ninomaru Palace
   alias: [Ninomaru Palace wall paintings, 二条城二之丸御殿障壁画, 二の丸御殿障壁画]
+  made: {from: "1624", until: "1626", source: "https://ja.wikipedia.org/wiki/二条城", note: "for the palace's rebuilding, the paintings being of the same Kan'ei years"}
   maker:
     - {value: Kanō Tan'yū, role: artist, source: https://ja.wikipedia.org/wiki/二条城, note: "the Shikidai and the Ōhiroma, by the plan 二条御城御指図"}
     - {value: Kanō Naonobu, role: artist, source: https://ja.wikipedia.org/wiki/二条城, note: "the Kuroshoin, by the same plan; the castle's page gives him the Kuroshoin's sliding doors too"}
@@ -19,9 +20,6 @@ sources:
   - https://nijo-jocastle.city.kyoto.lg.jp/introduction/highlights/ninomaru/
   - https://www.japan-guide.com/e/e3918.html
 unmodelled:
-  - fact: "The Ninomaru Palace's wall paintings were painted for the palace's rebuilding of 1624-1626"
-    class: work-date
-    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
   - fact: "The Shiroshoin's paintings are given to Kanō Kōi by the castle's plan, against other scholars' attributions, and in 2019 the castle's research gave the Ōhiroma's pine and hawks to Kanō Sanraku rather than Tan'yū"
     class: attributed-maker
     missing: "a value held as attributed or probable, apart from one known for certain"

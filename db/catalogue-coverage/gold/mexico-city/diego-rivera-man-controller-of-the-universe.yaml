@@ -5,6 +5,7 @@ ids: {wikidata: Q105530002}
 statements:
   name: Man, Controller of the Universe
   alias: [El hombre controlador del universo, El hombre en el cruce de caminos, Man at the Crossroads]
+  made: {from: "1934-01", until: "1934-11", source: "https://es.wikipedia.org/wiki/El_hombre_controlador_del_universo", note: "the second painting of the picture begun in New York in 1933"}
   held_at: {value: palacio-de-bellas-artes, source: "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes", note: "at the west end of the third floor by this article, on the second floor by the city's page"}
   maker: {value: Diego Rivera, role: artist, source: "https://en.wikipedia.org/wiki/Man_at_the_Crossroads"}
   work_type: fresco
@@ -24,9 +25,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes"
   - "https://mexicocity.cdmx.gob.mx/venues/bellas-artes/?lang=en"
 unmodelled:
-  - fact: "Diego Rivera painted Man, Controller of the Universe in the Palacio de Bellas Artes in Mexico City from January to November 1934"
-    class: work-date
-    missing: "when a work was made"
   - fact: "Man, Controller of the Universe in Mexico City is Diego Rivera's second painting of Man at the Crossroads, which he began in the Rockefeller Center in New York in 1933 and which was destroyed there in February 1934"
     class: lost-original
     missing: "a work repeated by its own painter after the first was destroyed"

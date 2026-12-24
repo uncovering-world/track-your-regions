@@ -5,6 +5,7 @@ ids: {wikidata: Q135951745}
 statements:
   name: Chapel of St John the Baptist
   alias: [Capela de São João Baptista]
+  made: {from: "1742", until: "1744-12-15", source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque", note: "in Rome, from the start of its assembly to its consecration by Benedict XIV; the Portuguese article has it built between 1742 and 1747, and the last mosaics were finished in August 1752, in Lisbon"}
   maker:
     - {value: Luigi Vanvitelli, role: architect, source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque"}
     - {value: Nicola Salvi, role: architect, source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque"}
@@ -25,10 +26,6 @@ sources:
   - "https://de.wikipedia.org/wiki/Igreja_de_São_Roque_(Lissabon)"
   - "https://museusaoroque.scml.pt/en/collections/csjb-en/"
   - "https://museusaoroque.scml.pt/"
-unmodelled:
-  - fact: "Made in Rome from 1742 and consecrated there by Pope Benedict XIV on 15 December 1744"
-    class: work-date
-    missing: "when a work was made"
 notes: |
   A whole chapel made in Rome, taken apart and put up again in Lisbon, the fourth on the left side of the church. King John V ordered it, in 1740 by the English article and in 1742 by the German one, and paid with the gold of Brazil. It was said to be the dearest chapel in Europe.
   It is of lapis lazuli, agate, porphyry, marble and gilt bronze. What look like paintings are mosaics: the Baptism of Christ in the middle, the Annunciation and Pentecost at the sides.

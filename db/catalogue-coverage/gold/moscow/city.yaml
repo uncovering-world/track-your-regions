@@ -44,6 +44,7 @@ fields:
   type: 1
   held_at: 1
   maker: 1
+  made: 1
   work_type: 1
   copy_of: 1
   iconic: 1

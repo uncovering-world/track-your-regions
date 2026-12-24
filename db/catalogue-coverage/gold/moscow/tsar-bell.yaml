@@ -5,6 +5,7 @@ ids: {wikidata: Q147875}
 statements:
   name: Tsar Bell
   alias: [Царь-колокол]
+  made: {from: "1735-11", source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/pamiatniki-liteinogo-iskusstva/car-kolokol", note: "the casting, after a first melt that failed at the end of 1734; its surface was still being worked in the pit when the fire of May 1737 came"}
   held_at: {value: moscow-kremlin, source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/pamiatniki-liteinogo-iskusstva/car-kolokol", note: "on a stone pedestal east of the Ivan the Great Bell Tower since 1836; for a century before that it lay in its casting pit on the same square"}
   iconic: true
   work_type: bell
@@ -23,10 +24,6 @@ sources:
   - "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/pamiatniki-liteinogo-iskusstva/car-kolokol"
   - "https://kreml.ru/ru/guide"
   - "https://kreml.ru/ru/services/frequent-questions"
-unmodelled:
-  - fact: "The Tsar Bell was cast in November 1735, after a first melt that failed at the end of 1734"
-    class: work-date
-    missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   The largest bell in the world by the museum's page, almost 202 tonnes, 6.14 m high and 6.6 m across, ordered by the Empress
   Anna; it has never rung. In the fire of May 1737 (9 June by the new calendar) it cracked in its pit and a piece of 11.5 tonnes

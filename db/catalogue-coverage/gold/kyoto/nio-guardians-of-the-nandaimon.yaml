@@ -5,6 +5,7 @@ ids: {wikidata: Q17635755}
 statements:
   name: Niō guardians of the Nandaimon
   alias: [Kongō Rikishi of the Nandaimon, Tōdai-ji Niō, 東大寺南大門金剛力士像]
+  made: {from: "1203", source: "https://ja.wikipedia.org/wiki/東大寺", note: "in 69 days"}
   maker:
     - {value: Unkei, role: artist, source: https://ja.wikipedia.org/wiki/東大寺, note: "named with the others in the 東大寺別当次第 and on the inscriptions found in the 1988-1993 repair; Unkei led the work as chief sculptor"}
     - {value: Kaikei, role: artist, source: https://ja.wikipedia.org/wiki/東大寺}
@@ -21,10 +22,6 @@ sources:
   - https://ja.wikipedia.org/wiki/東大寺
   - https://en.wikipedia.org/wiki/Tōdai-ji
   - https://www.japan-guide.com/e/e4100.html
-unmodelled:
-  - fact: "The Niō of Tōdai-ji's Nandaimon were carved in 69 days in 1203"
-    class: work-date
-    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
 notes: |
   The pair of wooden Kongō Rikishi, about 8.4 m high, carved in 69 days in Kennin 3 (1203) for the Nandaimon of
   Chōgen's rebuilding. The four sculptors are named by the records and by the inscriptions found inside the figures

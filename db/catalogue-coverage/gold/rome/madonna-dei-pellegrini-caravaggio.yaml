@@ -5,6 +5,7 @@ ids: {wikidata: Q2713203}
 statements:
   name: Madonna di Loreto
   alias: [Madonna dei Pellegrini, Pilgrims' Madonna]
+  made: {from: "1604~", until: "1606~", source: "https://en.wikipedia.org/wiki/Madonna_di_Loreto_(Caravaggio)"}
   maker: {value: Caravaggio, role: artist}
   held_at: {value: sant-agostino, from: "1606", source: "https://en.wikipedia.org/wiki/Sant%27Agostino,_Rome"}
   iconic: true

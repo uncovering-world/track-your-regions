@@ -5,6 +5,7 @@ ids: {wikidata: Q2470123}
 statements:
   name: Judith Beheading Holofernes
   alias: [Giuditta e Oloferne]
+  made: {from: "1599~", until: "1600~", source: "https://en.wikipedia.org/wiki/Judith_Beheading_Holofernes_(Caravaggio)", note: "or 1602, as an exhibition in Milan of 2017 and 2018 proposed from the sketches under the paint"}
   maker: {value: Caravaggio, role: artist}
   held_at: {value: palazzo-barberini, source: https://en.wikipedia.org/wiki/Judith_Beheading_Holofernes_(Caravaggio)}
   iconic: true

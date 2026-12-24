@@ -5,6 +5,7 @@ ids: {wikidata: Q153441}
 statements:
   name: La Fornarina
   alias: [Portrait of a Young Woman]
+  made: {from: "1518", until: "1519", source: "https://en.wikipedia.org/wiki/La_Fornarina", note: "the Italian article has about 1520"}
   maker: {value: Raphael, role: artist}
   held_at:
     - {value: palazzo-barberini, from: "197X", source: https://it.wikipedia.org/wiki/La_Fornarina}

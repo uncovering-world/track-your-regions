@@ -5,6 +5,7 @@ ids: {wikidata: Q114430076}
 statements:
   name: Te Toki a Tāpiri
   alias: [Te Toki-a-Tapiri, Te Toki-a-Tāpiri]
+  made: {from: "1830", source: "https://en.wikipedia.org/wiki/Auckland_War_Memorial_Museum", note: "the German article has 1830 too; an old text the blog Timespanner prints has about 1835"}
   held_at: {value: auckland-war-memorial-museum, from: "1885", source: "https://camd.org.au/awmm-iwi-team-up-to-re-lash-waka-taua/", note: "in the Māori Court"}
   iconic: true
   maker:
@@ -26,9 +27,6 @@ unmodelled:
   - fact: "The carvers of Te Toki a Tāpiri are told in two ways: Te Waaka Perohuka and Raharuhi Rukupō by Wikipedia, Te Waaka Perohuka with Timoti Rangitotohuihura, Wiremu Te Keteiwi and others by the blog Timespanner"
     class: attributed-maker
     missing: "rival makers of a work, apart from one known for certain"
-  - fact: "Te Toki a Tāpiri dates from 1830, by the English and the German article on the museum, or from about 1835, by an old text the blog Timespanner prints"
-    class: work-date
-    missing: "a work's time and place of making: construction is a place's field, and a work has none"
 notes: |
   A war canoe, by the museum the last great one that was used in battle, carved from a giant tōtara. The blog Timespanner gives its length as eighty-four feet.
   It cannot be seen in December 2026: the Māori Court is closed until further notice.

@@ -4,6 +4,7 @@ expectation: anastasis-fresco
 statements:
   name: Anastasis fresco
   alias: [Resurrection fresco of the Chora Church]
+  made: {from: "1320", until: "1321", source: "https://de.wikipedia.org/wiki/Chora-Kirche", note: "probably: the frescoes of the side chapel; the English article has the chapel ordered between 1315 and 1321"}
   held_at: {value: chora-church, source: "https://tr.wikipedia.org/wiki/Kariye_Camii", note: "in the half-dome of the apse of its funerary chapel"}
   iconic: true
   work_type: fresco
@@ -16,10 +17,6 @@ sources:
   - "https://tr.wikipedia.org/wiki/Kariye_Camii"
   - "https://de.wikipedia.org/wiki/Chora-Kirche"
   - "https://istanbulclues.com/chora-church-kariye-museum-entrance-fee/"
-unmodelled:
-  - fact: "The Anastasis fresco of the Chora Church was probably painted in 1320 and 1321"
-    class: work-date
-    missing: "when a work was made, and how sure it is"
 notes: |
   Christ, who has broken down the gates of Hades, pulls Adam and Eve out of their tombs. The painters are not known; Theodore
   Metochites had the chapel built and painted.

@@ -5,6 +5,7 @@ ids: {wikidata: Q582172}
 statements:
   name: Bust of Nefertiti
   alias: [Nefertiti Bust, Büste der Nofretete, Nofretete]
+  made: {from: "-1345~", source: "https://en.wikipedia.org/wiki/Nefertiti_Bust", note: "the German article has it made between 1353 and 1336 BC, and says 1340 BC is generally given today"}
   held_at:
     - {value: neues-museum, from: "2009-10-16", source: "https://de.wikipedia.org/wiki/Büste_der_Nofretete", note: "in the northern dome room"}
     - {value: altes-museum, from: "2005-08-13", until: "2009-10", source: "https://de.wikipedia.org/wiki/Büste_der_Nofretete"}
@@ -27,9 +28,6 @@ unmodelled:
   - fact: "The bust of Nefertiti is given to the sculptor Thutmose because it was found in his workshop"
     class: attributed-maker
     missing: "a maker held as probable, apart from one known for certain"
-  - fact: "The bust of Nefertiti was made about 1345 BC"
-    class: work-date
-    missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   The painted limestone and stucco head of Queen Nefertiti, some 50 cm high, dug up by Ludwig Borchardt's team in 1912
   and brought to Berlin in 1913. It stood in the house of James Simon, who had paid for the dig and gave it to Prussia

@@ -4,6 +4,7 @@ expectation: the-calling-of-st-matthew-caravaggio
 ids: {wikidata: Q969377}
 statements:
   name: The Calling of Saint Matthew
+  made: {from: "1599", until: "1600", source: "https://en.wikipedia.org/wiki/The_Calling_of_Saint_Matthew", note: "ordered in July 1599 and paid for in July 1600"}
   maker: {value: Caravaggio, role: artist}
   held_at: {value: san-luigi-dei-francesi, from: "1600", source: https://en.wikipedia.org/wiki/The_Calling_of_Saint_Matthew}
   iconic: true

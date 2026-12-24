@@ -5,6 +5,7 @@ ids: {wikidata: Q693746}
 statements:
   name: The Monk by the Sea
   alias: [Der Mönch am Meer, Monk by the Sea]
+  made: {from: "1808", until: "1810", source: "https://en.wikipedia.org/wiki/The_Monk_by_the_Sea"}
   maker: {value: Caspar David Friedrich, role: artist, source: "https://en.wikipedia.org/wiki/The_Monk_by_the_Sea"}
   held_at:
     - {value: alte-nationalgalerie, source: "https://en.wikipedia.org/wiki/The_Monk_by_the_Sea", note: "beside The Abbey in the Oakwood; shown anew since 2016 after three years of restoration, and no page read says since when it is here"}
@@ -20,10 +21,6 @@ kinds:
 sources:
   - "https://en.wikipedia.org/wiki/The_Monk_by_the_Sea"
   - "https://de.wikipedia.org/wiki/Der_Mönch_am_Meer"
-unmodelled:
-  - fact: "The Monk by the Sea was painted between 1808 and 1810"
-    class: work-date
-    missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   A small figure on a strip of shore before an empty sea and sky, 110 by 171.5 cm. King Frederick William III bought it with its
   companion, The Abbey in the Oakwood, at the Academy's show of 1810. Before the New Palace it hung in the palace on Unter den Linden, and

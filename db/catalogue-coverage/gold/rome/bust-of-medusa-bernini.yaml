@@ -5,6 +5,7 @@ ids: {wikidata: Q6807341}
 statements:
   name: Medusa
   alias: [Bust of Medusa]
+  made: {from: "164X?", source: "https://en.wikipedia.org/wiki/Medusa_(Bernini)", note: "likely, its date being unknown; the infobox has about 1638 to 1648, and the Italian article 1638 to 1645"}
   maker: {value: Gian Lorenzo Bernini, role: artist}
   held_at: {value: capitoline-museums, from: "1731", source: https://en.wikipedia.org/wiki/Medusa_(Bernini)}
   wikipedia_url: https://en.wikipedia.org/wiki/Medusa_(Bernini)

@@ -4,6 +4,7 @@ expectation: avro-lancaster-bomber
 statements:
   name: Avro Lancaster NX665
   alias: [MOTAT Lancaster, NX665]
+  made: {from: "1945", source: "https://www.motat.nz/explore/stories/MOTAT's_iconic_Lancaster/", note: "built at Longbridge near Birmingham"}
   held_at:
     - {value: aviation-display-hall, from: "1976-06-09", source: "https://www.motat.nz/explore/stories/MOTAT's_iconic_Lancaster/", note: "the hall's page has it on loan from the New Zealand Bomber Command Association"}
     - {value: motat, from: "1964-05-24", until: "1976-06-09", source: "https://www.motat.nz/explore/stories/MOTAT's_iconic_Lancaster/", note: "in the open, on Great North Road; a photograph's caption has it arrive on 4 May"}
@@ -18,10 +19,6 @@ kinds:
 sources:
   - "https://www.motat.nz/exhibitions/aviation-hall/"
   - "https://www.motat.nz/explore/stories/MOTAT's_iconic_Lancaster/"
-unmodelled:
-  - fact: "The Lancaster NX665 was built in 1945 at Longbridge near Birmingham"
-    class: work-date
-    missing: "a work's time and place of making: construction is a place's field, and a work has none"
 notes: |
   A four-engined bomber of the Second World War, the first aircraft a visitor sees in the hall. It was built too late to fight, and the French navy flew it on sea patrols from Morocco, Vietnam and New Caledonia.
   France gave it to the museum, and it flew in on 15 April 1964. It stood in the open for years.

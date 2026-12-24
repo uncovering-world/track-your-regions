@@ -4,6 +4,7 @@ expectation: david-with-the-head-of-goliath-caravaggio
 ids: {wikidata: Q2627056}
 statements:
   name: David with the Head of Goliath
+  made: {from: "1605", until: "1610", source: "https://en.wikipedia.org/wiki/David_with_the_Head_of_Goliath_(Caravaggio,_Rome)", note: "the dates proposed, and not a span of work: 1605 at the earliest and 1609-1610 at the latest, with more recent scholars nearer the first; the English infobox and the Italian article have 1609 to 1610"}
   maker: {value: Caravaggio, role: artist}
   held_at: {value: galleria-borghese, source: "https://en.wikipedia.org/wiki/David_with_the_Head_of_Goliath_(Caravaggio,_Rome)"}
   iconic: true

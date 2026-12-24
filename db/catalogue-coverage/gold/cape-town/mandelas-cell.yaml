@@ -3,6 +3,7 @@ subject: work
 expectation: mandelas-cell
 statements:
   name: Nelson Mandela's cell
+  made: {from: "1964", source: "https://artsandculture.google.com/story/7QWhZNlbt3udLA", note: "the building of the prison's blocks A, B, C and D, by the Robben Island Museum's timeline; the cell is in Section B"}
   held_at: {value: robben-island, source: "https://en.wikipedia.org/wiki/Robben_Island", note: "in the former maximum-security prison"}
   iconic: true
   work_type: prison cell
@@ -13,6 +14,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Robben_Island"
   - "https://en.wikipedia.org/wiki/Nelson_Mandela"
   - "https://www.southafrica.net/au/en/travel/article/robben-island-be-humbled-by-heroes"
+  - "https://artsandculture.google.com/story/7QWhZNlbt3udLA"
 unmodelled: []
 notes: |
   The cell in which Nelson Mandela was held for 18 years, from 1964 to 1982: a damp concrete room of 2.4 by 2.1 metres in

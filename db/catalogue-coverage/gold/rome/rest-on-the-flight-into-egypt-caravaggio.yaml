@@ -5,6 +5,7 @@ ids: {wikidata: Q745098}
 statements:
   name: Rest on the Flight into Egypt
   alias: [Riposo durante la fuga in Egitto]
+  made: {from: "1597~", source: "https://en.wikipedia.org/wiki/Rest_on_the_Flight_into_Egypt_(Caravaggio)"}
   maker: {value: Caravaggio, role: artist}
   held_at: {value: galleria-doria-pamphilj, source: https://en.wikipedia.org/wiki/Rest_on_the_Flight_into_Egypt_(Caravaggio)}
   iconic: true

@@ -5,6 +5,7 @@ ids: {wikidata: Q2344368}
 statements:
   name: The Triumph of Galatea
   alias: [Galatea, Trionfo di Galatea]
+  made: {from: "1512~", source: "https://en.wikipedia.org/wiki/Galatea_(Raphael)"}
   maker: {value: Raphael, role: artist}
   held_at: {value: villa-farnesina, from: "1512~", source: https://en.wikipedia.org/wiki/Galatea_(Raphael)}
   iconic: true

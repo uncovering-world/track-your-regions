@@ -3,6 +3,7 @@ subject: work
 expectation: hotunui-carved-meeting-house
 statements:
   name: Hotunui
+  made: {from: "1878", source: "https://camd.org.au/?p=20733", note: "the year it was finished, after three years of building, at Pārāwai, now Thames"}
   held_at: {value: auckland-war-memorial-museum, from: "1929", source: "https://camd.org.au/?p=20733", note: "in the Māori Court, on long loan from Ngāti Maru; the museum took it over in 1925 and put it up for its opening"}
   iconic: true
   maker:
@@ -19,10 +20,6 @@ sources:
   - "https://www.aucklandmuseum.com/visit/galleries/ground-floor/te-marae-atea-maori-court"
   - "https://www.aucklandmuseum.com/visit/visit-plan-your-visit"
   - "https://en.wikipedia.org/wiki/Auckland_War_Memorial_Museum"
-unmodelled:
-  - fact: "Hotunui was finished in 1878 at Pārāwai, now Thames, after three years of building"
-    class: work-date
-    missing: "a work's time and place of making: construction is a place's field, and a work has none"
 notes: |
   A carved Māori meeting house, whole, inside the museum. Ngāti Awa of the eastern Bay of Plenty gave it to Ngāti Maru of Thames as a wedding gift, when Mereana, Wēpiha Apanui's sister, married Wīrope Hōterene Taipari.
   Seventy people of Ngāti Awa came to build it, by the Māori article. It is named after the founding ancestor of the Marutūāhu tribes.

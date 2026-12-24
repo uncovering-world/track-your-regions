@@ -5,6 +5,7 @@ ids: {wikidata: Q2273517}
 statements:
   name: Conversion of Saint Paul
   alias: [Conversion on the Way to Damascus, Conversione di San Paolo]
+  made: {from: "1601", source: "https://en.wikipedia.org/wiki/Conversion_on_the_Way_to_Damascus", note: "ordered in September 1600; the infobox of the Italian article has 1600 to 1601"}
   maker: {value: Caravaggio, role: artist}
   held_at: {value: santa-maria-del-popolo, from: "1605-05-01", source: https://en.wikipedia.org/wiki/Conversion_on_the_Way_to_Damascus}
   iconic: true

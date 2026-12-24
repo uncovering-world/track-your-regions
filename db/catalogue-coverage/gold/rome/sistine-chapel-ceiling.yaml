@@ -4,6 +4,7 @@ expectation: sistine-chapel-ceiling
 ids: {wikidata: Q844675}
 statements:
   name: Sistine Chapel ceiling
+  made: {from: "1508", until: "1512-10", source: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/storia-cappella-sistina.html"}
   maker: {value: Michelangelo, role: artist}
   held_at: {value: sistine-chapel, from: "1512-10", source: https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/storia-cappella-sistina.html}
   iconic: true

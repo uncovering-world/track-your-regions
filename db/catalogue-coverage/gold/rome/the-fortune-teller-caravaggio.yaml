@@ -5,6 +5,7 @@ ids: {wikidata: Q16534183}
 statements:
   name: The Fortune Teller
   alias: [Buona ventura]
+  made: {from: "1593", until: "1594", source: "https://it.wikipedia.org/wiki/Buona_ventura_(Caravaggio_Roma)", note: "by the text; the infobox of the same article has 1593 to 1595"}
   maker: {value: Caravaggio, role: artist}
   held_at: {value: capitoline-museums, source: https://it.wikipedia.org/wiki/Buona_ventura_(Caravaggio_Roma)}
   wikipedia_url: https://it.wikipedia.org/wiki/Buona_ventura_(Caravaggio_Roma)

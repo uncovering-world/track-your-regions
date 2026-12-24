@@ -4,6 +4,7 @@ expectation: faberge-eggs-of-the-kremlin-armoury
 statements:
   name: Fabergé eggs of the Kremlin Armoury
   alias: [Imperial Easter eggs of the Kremlin Armoury]
+  made: {from: "1891", until: "1916", source: "https://en.wikipedia.org/wiki/Fabergé_egg", note: "from the Memory of Azov to the Steel Military: the ten of the Armoury"}
   held_at: {value: kremlin-armoury, source: "https://en.wikipedia.org/wiki/Fabergé_egg", note: "in showcase 20 of hall 2, by the museum's page, https://kreml.ru/ru/museums/oruzeinaia-palata/ekspoziciia/zal-2"}
   iconic: true
   work_type: jewellery
@@ -18,10 +19,6 @@ sources:
   - "https://ru.wikipedia.org/wiki/Яйца_Фаберже"
   - "https://kreml.ru/ru/museums/oruzeinaia-palata/ekspoziciia/zal-2"
   - "https://kreml.ru/ru/tickets"
-unmodelled:
-  - fact: "The ten Fabergé eggs of the Kremlin Armoury were made between 1891 and 1916, the Memory of Azov first and the Steel Military last"
-    class: work-date
-    missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   Ten of the Easter eggs that the last two emperors ordered for their wives and mother, each with a surprise inside: Memory of
   Azov (1891), Bouquet of Lilies Clock (1899), Trans-Siberian Railway (1900), Clover Leaf (1902), Moscow Kremlin (1906),

@@ -5,6 +5,7 @@ ids: {wikidata: Q2293936}
 statements:
   name: Young Sick Bacchus
   alias: [Bacchino malato, Sick Bacchus, Self-Portrait as Bacchus]
+  made: {from: "1593", until: "1594", source: "https://en.wikipedia.org/wiki/Young_Sick_Bacchus", note: "the Italian article says recent research puts it at 1596 or 1597"}
   maker: {value: Caravaggio, role: artist}
   held_at: {value: galleria-borghese, source: https://en.wikipedia.org/wiki/Young_Sick_Bacchus}
   iconic: true

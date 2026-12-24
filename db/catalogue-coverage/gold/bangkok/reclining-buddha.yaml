@@ -5,6 +5,7 @@ ids: {wikidata: Q13017529}
 statements:
   name: Reclining Buddha
   alias: [Phra Phutthasaiyat, พระพุทธไสยาส, พระนอนวัดโพธิ์]
+  made: {from: "1832", source: "https://en.wikipedia.org/wiki/Wat_Pho", note: "the year the article gives the statue and the temple, whose works it has begun in 1832 and lasting 16 years and seven months; the Thai article names only the reign of Rama III"}
   held_at: {value: wat-pho, source: "https://en.wikipedia.org/wiki/Wat_Pho", note: "in a hall of its own, built round it"}
   iconic: true
   wikipedia_url: "https://th.wikipedia.org/wiki/พระพุทธไสยาส_วัดพระเชตุพนวิมลมังคลารามราชวรมหาวิหาร"

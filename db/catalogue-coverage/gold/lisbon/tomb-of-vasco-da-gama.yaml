@@ -4,6 +4,7 @@ expectation: tomb-of-vasco-da-gama
 statements:
   name: Tomb of Vasco da Gama
   alias: [Túmulo de Vasco da Gama]
+  made: {from: "1894", source: "https://www.dn.pt/cultura/gama-albuquerque-e-magalhães-tinham-grandes-capacidades-de-chefia-tenacidade-coragem-e-resiliência", note: "for the four hundred years of his voyage, kept in 1898"}
   maker: {value: António Augusto da Costa Mota, role: artist, source: "https://pt.wikipedia.org/wiki/Mosteiro_dos_Jerónimos", note: "called the uncle, to tell him from a nephew of the same trade"}
   held_at: {value: jeronimos-monastery, from: "1894", source: "https://en.wikipedia.org/wiki/Jerónimos_Monastery", note: "first in a side chapel on the south, and since about 1940 under the upper choir, on the left as one comes in. The monastery's own page has the remains brought here in 1880, for the three hundred years of Camões's death"}
   commemorates: Q7328
@@ -17,10 +18,6 @@ sources:
   - "https://pt.wikipedia.org/wiki/Mosteiro_dos_Jerónimos"
   - "https://mosteirojeronimos.torrebelem.gov.pt/en/mosteiro-dos-jeronimos"
   - "https://www.dn.pt/cultura/gama-albuquerque-e-magalhães-tinham-grandes-capacidades-de-chefia-tenacidade-coragem-e-resiliência"
-unmodelled:
-  - fact: "Made in 1894, for the four hundred years of Gama's voyage to India in 1898"
-    class: work-date
-    missing: "when a work was made"
 notes: |
   Gama died in Cochin on 24 December 1524. His son brought the bones home in 1538, to the convent of Nossa Senhora das Relíquias at Vidigueira.
   The historian José Manuel Garcia told Diário de Notícias on 29 March 2025 that in 1880 the wrong bones were taken to the Jerónimos, and that the true ones came in 1898, to a tomb made in 1894.

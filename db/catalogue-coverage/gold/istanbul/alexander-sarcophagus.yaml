@@ -5,6 +5,7 @@ ids: {wikidata: Q636751}
 statements:
   name: Alexander Sarcophagus
   alias: [İskender Lahdi, Sarcophagus of Alexander]
+  made: {from: "-0332", until: "-0311~", source: "https://en.wikipedia.org/wiki/Alexander_Sarcophagus", note: "late 4th century BC: most likely ordered after 332 BC, and by one scholar made before the death of King Abdalonymus, in about 311 BC; the German article has about 325 BC"}
   held_at: {value: istanbul-archaeology-museums, source: "https://en.wikipedia.org/wiki/Alexander_Sarcophagus", note: "in the main building, which was made for it and the other sarcophagi of Sidon"}
   found_at_item: {value: Q122538656, source: "https://en.wikipedia.org/wiki/Alexander_Sarcophagus", note: "the Royal necropolis of Ayaa near Sidon, in Lebanon, dug by Osman Hamdi Bey and Yervant Voskan in 1887"}
   work_type: sarcophagus
@@ -20,9 +21,6 @@ sources:
   - "https://muze.gov.tr/muze-detay?SectionId=IAR01&DistId=IAR"
   - "https://istanbulclues.com/istanbul-archaeological-museum-entrance-fee/"
 unmodelled:
-  - fact: "The Alexander Sarcophagus was made in the late 4th century BC, most likely after 332 BC"
-    class: work-date
-    missing: "a work's time of making, known only by its bounds: construction is a place's field, and a work has none"
   - fact: "The makers of the Alexander Sarcophagus are not known: one scholar tells the hands of six Ionian sculptors, another ascribes it to a workshop of Rhodes"
     class: attributed-maker
     missing: "a maker held as an attribution, apart from a maker known for certain"

@@ -5,6 +5,7 @@ ids: {wikidata: Q26082}
 statements:
   name: Ishtar Gate
   alias: [Ischtar-Tor, Ishtar Gate of Babylon]
+  made: {from: "-0605", until: "-0562", source: "https://de.wikipedia.org/wiki/Ischtar-Tor", note: "the reign of Nebuchadnezzar II, in Babylon; the English article has about 569 BC"}
   held_at: {value: pergamon-museum, from: "1930", source: "https://de.wikipedia.org/wiki/Ischtar-Tor", note: "built up in the south wing, in the Vorderasiatisches Museum, and shown since 1930"}
   found_at_item: {value: Q5684, source: "https://en.wikipedia.org/wiki/Ishtar_Gate", note: "Babylon in Iraq, dug up by Robert Koldewey from 1902"}
   iconic: true
@@ -17,10 +18,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Ishtar_Gate"
   - "https://de.wikipedia.org/wiki/Ischtar-Tor"
   - "https://www.smb.museum/en/museums-institutions/pergamonmuseum/about-us/profile/"
-unmodelled:
-  - fact: "The Ishtar Gate was built in Babylon under Nebuchadnezzar II, who reigned from 605 to 562 BC"
-    class: work-date
-    missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   The smaller front gate of Babylon's northern city gate, blue with rows of bulls and dragons, put together in Berlin from
   the glazed fragments of the dig with new bricks between them, to Walter Andrae's drawings. The foundations of the main gate

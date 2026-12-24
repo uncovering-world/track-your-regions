@@ -5,6 +5,7 @@ ids: {wikidata: Q141920165}
 statements:
   name: Deësis mosaic
   alias: [Deesis mosaic of Hagia Sophia]
+  made: {from: "1261?", source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "the Turkish article has it of the 12th century and thought to be of 1261"}
   held_at: {value: hagia-sophia, source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "in the southern upper gallery"}
   iconic: true
   work_type: mosaic
@@ -18,10 +19,6 @@ sources:
   - "https://de.wikipedia.org/wiki/Hagia_Sophia"
   - "https://istanbulclues.com/hagia-sophia-entrance-fee-opening-hours/"
   - "https://istanbulclues.com/hagia-sophia-mosaics/"
-unmodelled:
-  - fact: "The Deësis mosaic of Hagia Sophia probably dates from 1261"
-    class: work-date
-    missing: "when a work was made, and how sure it is"
 notes: |
   Christ between his mother and John the Baptist, who plead with him for mankind on the Day of Judgement. The lower part is lost.
   It was made, by the English article, to mark the return of the Orthodox rite after 57 years of Latin use.

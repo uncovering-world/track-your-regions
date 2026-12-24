@@ -4,10 +4,10 @@ expectation: raisin-bomber
 statements:
   name: Raisin Bomber
   alias: [Rosinenbomber, Candy Bomber, Douglas C-47 Skytrain]
+  made: {from: "1945", source: "https://www.globetrotter-fotos.de/technik/luftfahrt/luftfahrtmuseen/technikmuseum-berlin", note: "by a photographer's site; the museum's own page gives no year"}
   held_at: {value: german-museum-of-technology, from: "1999-05-08", source: "https://de.wikipedia.org/wiki/Deutsches_Technikmuseum", note: "fixed to the outside of the new building and seen from the street"}
   iconic: true
   depicts: [Q12177407]
-  
   picture: "Deutsches Technikmuseum Berlin-49410.jpg"
   work_type: aircraft
 kinds:
@@ -17,6 +17,7 @@ sources:
   - "https://en.wikipedia.org/wiki/German_Museum_of_Technology"
   - "https://de.wikipedia.org/wiki/Rosinenbomber"
   - "https://technikmuseum.berlin/en/program/permanent-exhibitions/aviation"
+  - "https://www.globetrotter-fotos.de/technik/luftfahrt/luftfahrtmuseen/technikmuseum-berlin"
 notes: |
   A Douglas C-47 B transport plane, hung on the museum as a reminder of the airlift of 1948-1949, when such planes fed
   the western sectors of the city through the Soviet blockade. Before it came here it was at Tempelhof Airport, by the

@@ -5,6 +5,7 @@ ids: {wikidata: Q2338417}
 statements:
   name: The Martyrdom of Saint Matthew
   alias: [Martirio di San Matteo]
+  made: {from: "1599", until: "1600", source: "https://en.wikipedia.org/wiki/The_Martyrdom_of_Saint_Matthew_(Caravaggio)"}
   maker: {value: Caravaggio, role: artist}
   held_at: {value: san-luigi-dei-francesi, from: "1600-07", source: https://en.wikipedia.org/wiki/The_Martyrdom_of_Saint_Matthew_(Caravaggio)}
   iconic: true

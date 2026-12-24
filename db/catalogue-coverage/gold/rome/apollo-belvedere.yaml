@@ -4,6 +4,7 @@ expectation: apollo-belvedere
 ids: {wikidata: Q619135}
 statements:
   name: Apollo Belvedere
+  made: {from: "01XX", source: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-pio-clementino/Cortile-Ottagono/apollo-del-belvedere.html", note: "the copy, which the museum puts in the first decades of the century; the English article has about 120 to 140. The bronze it copies is of about 330 BC"}
   held_at:
     - {value: museo-pio-clementino, from: "1816", source: https://en.wikipedia.org/wiki/Apollo_Belvedere}
     - {value: world/louvre, from: "1798", until: "1815", source: https://en.wikipedia.org/wiki/Apollo_Belvedere}
@@ -16,21 +17,23 @@ statements:
 kinds:
   notable-works: {}
 sources:
+  - https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-pio-clementino/Cortile-Ottagono/apollo-del-belvedere.html
   - https://en.wikipedia.org/wiki/Apollo_Belvedere
 unmodelled:
   - fact: "The Apollo Belvedere is a Roman copy of a lost Greek bronze attributed to Leochares"
     class: lost-original
     missing: "a copy of an original that no longer exists, whose maker is known only by attribution"
-  - fact: "The Apollo Belvedere seems to have been found in 1489 at Anzio, and Grottaferrata is named as another candidate"
+  - fact: "The Apollo Belvedere was found in 1489 on the Viminal Hill in Rome, by the Vatican Museums' page, or at Anzio or Grottaferrata, by the English article"
     class: uncertain
     missing: "a find spot held as probable, apart from one known for certain"
   - fact: "The Apollo Belvedere is a statue, which sources and Wikidata classes name statue, sculpture or marble sculpture"
     class: vocabulary
     missing: "a vocabulary of work types; work_type is a free code, so one form goes under several words. The gold writes one plain English noun for a work's form, the one its page uses, such as painting, fresco or sculpture"
 notes: |
-  A Roman marble copy, of about 120-140 AD, of a lost Greek bronze attributed to Leochares. Shown from 1511,
+  A Roman marble copy, of the 2nd century AD, of a lost Greek bronze attributed to Leochares. Shown from 1511,
   in the Louvre from 1798, back after 1815. A copy of a lost original by an attributed maker is not held
   (unmodelled).
   Depicts Apollo (Q37340). No find spot is written: the English page says it "seems to have been discovered in
-  1489 in the present Anzio" and names Grottaferrata as another candidate, so the spot is uncertain (unmodelled).
+  1489 in the present Anzio" and names Grottaferrata as another candidate, while the museum's page has it found in
+  1489 on the Viminal Hill in Rome. So the spot is uncertain (unmodelled).
   No maker is written: an anonymous Roman copy of a bronze only attributed to Leochares.

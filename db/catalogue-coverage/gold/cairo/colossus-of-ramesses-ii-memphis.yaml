@@ -4,6 +4,7 @@ expectation: colossus-of-ramesses-ii-memphis
 ids: {wikidata: Q3554935}
 statements:
   name: Colossus of Ramesses II (Memphis)
+  made: {from: "-1279", until: "-1213", source: "https://en.wikipedia.org/wiki/Memphis,_Egypt", note: "the king's reign, in which he adorned Memphis with colossi; the article on Memphis says that two stone giants found in the temple there are attributed to kings of the Twelfth Dynasty and were restored under his name, and does not say which two"}
   held_at: {value: memphis, source: "https://en.wikipedia.org/wiki/Memphis,_Egypt", note: "in the museum built to protect it, where it lies on its back; no page read says since when"}
   work_type: sculpture
   depicts: [Q1523]
@@ -18,10 +19,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Memphis,_Egypt"
   - "https://en.wikivoyage.org/wiki/Memphis_(Egypt)"
   - "https://www.egyptindependent.com/all-days-travel-saqqara-abu-sir-dahshour-memphis/"
-unmodelled:
-  - fact: "The Colossus of Ramesses II at Memphis was made in his reign, 1279-1213 BC"
-    class: work-date
-    missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   A limestone statue of Ramesses II, about 10 m long without its feet, lying on its back in a shelter of its own and
   seen from a gallery above. Giovanni Caviglia found it in 1820. Muhammad Ali offered it to the British Museum,

@@ -4,6 +4,7 @@ expectation: kerta-gosa-ceiling-paintings
 statements:
   name: Ceiling paintings of the Kerta Gosa
   alias: [Kamasan-style ceiling of the Hall of Justice]
+  made: {from: "18XX", source: "https://en.wikipedia.org/wiki/Klungkung_Palace", note: "probably first done in the middle of the century; renewed in 1918, 1933 and 1963, with single panels repaired in the 1980s and 1990s"}
   held_at: {value: klungkung-palace, source: "https://en.wikipedia.org/wiki/Klungkung_Palace", note: "on the ceiling of the Kerta Gosa pavilion"}
   iconic: true
   work_type: painting
@@ -16,9 +17,6 @@ sources:
   - "https://en.wikivoyage.org/wiki/Klungkung"
   - "https://www.detik.com/bali/budaya/d-7045636/mengunjungi-kerta-gosa-peradaban-zaman-kerajaan-di-klungkung"
 unmodelled:
-  - fact: "The paintings were probably first done in the middle of the 19th century and were renewed in 1918, 1933 and 1963, with single panels repaired in the 1980s and 1990s"
-    class: work-date
-    missing: "a work's date of making and the dates of its repainting; construction is a place's field, and a work has no period of its own"
   - fact: "The repaintings of the 20th century are by artists of Kamasan village such as Kaki Rambut, Pan Seken, Mangku Mura and Nyoman Mandra, and the first painters are not named"
     class: many-hands
     missing: "the makers of a work repainted by one village over a century: maker would give the four named for the whole"

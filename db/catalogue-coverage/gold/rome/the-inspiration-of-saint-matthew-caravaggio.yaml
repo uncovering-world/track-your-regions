@@ -4,6 +4,7 @@ expectation: saint-matthew-and-the-angel-caravaggio
 ids: {wikidata: Q2337873}
 statements:
   name: The Inspiration of Saint Matthew
+  made: {from: "1602", source: "https://en.wikipedia.org/wiki/The_Inspiration_of_Saint_Matthew", note: "ordered in February and paid for in September"}
   maker: {value: Caravaggio, role: artist}
   held_at: {value: san-luigi-dei-francesi, from: "1602", source: https://en.wikipedia.org/wiki/The_Inspiration_of_Saint_Matthew}
   iconic: true

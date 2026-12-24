@@ -5,6 +5,7 @@ ids: {wikidata: Q1639900}
 statements:
   name: Sibyls
   alias: [Sibyls receiving instruction from Angels, Sibille e angeli]
+  made: {from: "1514", source: "https://en.wikipedia.org/wiki/Sibyls_(Raphael)"}
   maker: {value: Raphael, role: artist}
   held_at: {value: santa-maria-della-pace, from: "1514", source: https://en.wikipedia.org/wiki/Sibyls_(Raphael)}
   iconic: true

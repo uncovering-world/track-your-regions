@@ -4,6 +4,7 @@ expectation: marble-quran-stand
 statements:
   name: Marble Quran stand of Bibi-Khanym
   alias: [Lavh of the Bibi-Khanym Mosque, Lauh]
+  made: {from: "14XX", source: "https://uz.wikipedia.org/wiki/Bibixonim_jome_masjidi", note: "in the middle of the century, by the order of Ulugh Beg; the English article has the time of Timur"}
   held_at: {value: bibi-khanym-mosque, source: "https://en.wikipedia.org/wiki/Bibi-Khanym_Mosque", note: "in the middle of the courtyard; it stood in the main hall until 1875, when the dome threatened to fall (the Uzbek article)"}
   picture: "Bibi-Xonim masjid majmuasi (Lavh).jpg"
   work_type: lectern
@@ -13,10 +14,6 @@ sources:
   - "https://uz.wikipedia.org/wiki/Bibixonim_jome_masjidi"
   - "https://en.wikipedia.org/wiki/Bibi-Khanym_Mosque"
   - "https://registon.uz/ru/heritage/monuments/item/44-mechet-bibi-khanym"
-unmodelled:
-  - fact: "The marble Quran stand of the Bibi-Khanym Mosque was made in the middle of the 15th century by the order of Ulugh Beg"
-    class: work-date
-    missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   A huge stand of carved marble for a Quran. Its inscription names Ulugh Beg with his titles, so the English
   article's date, the time of Timur, is not followed; the Registan's directorate gives Ulugh Beg too.

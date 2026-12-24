@@ -5,6 +5,7 @@ ids: {wikidata: Q105086910}
 statements:
   name: Wind God and Thunder God screens
   alias: [Fūjin Raijin-zu, Fujin Raijin-zu, Wind God and Thunder God, 風神雷神図屏風]
+  made: {from: "16XX", source: "https://ja.wikipedia.org/wiki/風神雷神図屏風_(俵屋宗達)", note: "early in the century"}
   maker: {value: Tawaraya Sōtatsu, role: artist, source: https://www.kenninji.jp/property/, note: "the temple: no signature or seal, but held to be Sōtatsu's own work and the masterpiece of his late years; the Japanese page says the same"}
   held_at: {value: kyoto-national-museum, source: https://www.kenninji.jp/property/, note: "the temple: 現在は京都国立博物館に寄託, deposited with the museum, which shows it in its exhibitions; no page read dates the deposit"}
   wikipedia_url: https://ja.wikipedia.org/wiki/風神雷神図屏風_(俵屋宗達)
@@ -18,9 +19,6 @@ sources:
   - https://ja.wikipedia.org/wiki/風神雷神図屏風_(俵屋宗達)
   - https://en.wikipedia.org/wiki/Tawaraya_Sōtatsu
 unmodelled:
-  - fact: "Sōtatsu's Wind God and Thunder God screens were painted in the early 17th century"
-    class: work-date
-    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
   - fact: "Kennin-ji owns Sōtatsu's Wind God and Thunder God screens and has deposited them with the Kyoto National Museum, while it shows a high-definition reproduction in its own rooms"
     class: owner
     missing: "a work's owner apart from the place that holds it: held_at names the holder, and an owner that has deposited the work elsewhere has no field"

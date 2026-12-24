@@ -5,6 +5,7 @@ ids: {wikidata: Q736832}
 statements:
   name: Chōjū-jinbutsu-giga
   alias: [Choju-giga, Scrolls of Frolicking Animals, Chōjū-giga, 鳥獣人物戯画, 鳥獣戯画]
+  made: {from: "11XX", until: "12XX", source: "https://ja.wikipedia.org/wiki/鳥獣人物戯画", note: "the first two scrolls of the 12th century, late Heian, the third of the 12th or 13th and the fourth of the 13th, Kamakura"}
   held_at:
     - {value: world/tokyo-national-museum, source: https://en.wikipedia.org/wiki/Chōjū-jinbutsu-giga, note: "the English page's present location names the Tokyo and Kyoto National Museums; no page read says which scrolls are in which"}
     - {value: kyoto-national-museum, source: https://en.wikipedia.org/wiki/Chōjū-jinbutsu-giga}
@@ -20,9 +21,6 @@ sources:
   - https://en.wikipedia.org/wiki/Chōjū-jinbutsu-giga
   - https://kosanji.com/chojujinbutsugiga/
 unmodelled:
-  - fact: "Of the Chōjū-jinbutsu-giga's four scrolls, the first two are of the late Heian period and the last two of the Kamakura period"
-    class: work-date
-    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
   - fact: "The Chōjū-jinbutsu-giga is traditionally attributed to Toba Sōjō Kakuyū; other painters have been named, and none is proven"
     class: attributed-maker
     missing: "a value held as attributed or probable, apart from one known for certain"

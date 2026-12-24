@@ -5,6 +5,7 @@ ids: {wikidata: Q4156438}
 statements:
   name: Girl with Peaches
   alias: [Девочка с персиками, Portrait of Vera Mamontova]
+  made: {from: "1887", source: "https://ru.wikipedia.org/wiki/Девочка_с_персиками", note: "signed and dated; begun in August"}
   held_at:
     - {value: tretyakov-gallery, from: "1929", source: "https://ru.wikipedia.org/wiki/Девочка_с_персиками", note: "bought from Alexandra Mamontova, the sister of the sitter"}
     - {value: abramtsevo, from: "1887", until: "", source: "https://ru.wikipedia.org/wiki/Девочка_с_персиками", note: "painted there and given by Serov to the girl's mother; it hung in the house for long, and a copy hangs there now"}
@@ -19,10 +20,6 @@ kinds:
 sources:
   - "https://en.wikipedia.org/wiki/Girl_with_Peaches"
   - "https://ru.wikipedia.org/wiki/Девочка_с_персиками"
-unmodelled:
-  - fact: "Serov painted Girl with Peaches in 1887, beginning in August"
-    class: work-date
-    missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   Vera, the eleven-year-old daughter of the entrepreneur and patron Savva Mamontov, at the table of the dining room at Abramtsevo, where Serov
   was often a guest; he first came in 1875 with his mother. He was twenty-two, and the girl sat to him every day for almost two months. Oil on canvas, 91 by 85 cm.

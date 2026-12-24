@@ -4,6 +4,7 @@ expectation: st-peter-s-baldachin-bernini
 ids: {wikidata: Q2439030}
 statements:
   name: St Peter's Baldachin
+  made: {from: "1623", until: "1634", source: "https://en.wikipedia.org/wiki/St._Peter%27s_Baldachin", note: "the Italian article has July 1624 to 1633"}
   maker: {value: Gian Lorenzo Bernini, role: artist}
   held_at: {value: st-peter-s-basilica, from: "1634", source: https://en.wikipedia.org/wiki/St._Peter%27s_Baldachin}
   iconic: true

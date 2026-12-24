@@ -4,6 +4,7 @@ expectation: bronze-statue-of-saint-peter
 ids: {wikidata: Q775562}
 statements:
   name: Bronze statue of Saint Peter
+  made: {from: "12XX", source: "https://it.wikipedia.org/wiki/Statua_bronzea_di_san_Pietro", note: "late in the century, if it is Arnolfo di Cambio's; some put it at the beginning of the 5th century"}
   held_at: {value: st-peter-s-basilica, source: https://en.wikipedia.org/wiki/St._Peter%27s_Basilica}
   iconic: true
   wikipedia_url: https://it.wikipedia.org/wiki/Statua_bronzea_di_san_Pietro

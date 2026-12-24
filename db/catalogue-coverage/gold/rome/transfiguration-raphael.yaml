@@ -4,6 +4,7 @@ expectation: transfiguration-raphael
 ids: {wikidata: Q2344437}
 statements:
   name: Transfiguration
+  made: {from: "1516", until: "1520", source: "https://en.wikipedia.org/wiki/Transfiguration_(Raphael)", note: "the Italian article has 1518 to 1520, and the lower part finished by Giulio Romano"}
   maker: {value: Raphael, role: artist}
   held_at:
     - {value: vatican-pinacoteca, from: "1816", source: https://en.wikipedia.org/wiki/Transfiguration_(Raphael)}

@@ -5,6 +5,7 @@ ids: {wikidata: Q130609110}
 statements:
   name: Colossal statue of Ramesses II
   alias: [Statue of Ramesses II, تمثال رمسيس الثاني]
+  made: {from: "-1279", until: "-1213", source: "https://en.wikipedia.org/wiki/Memphis,_Egypt", note: "the king's reign, in which he adorned Memphis, where this was found, with colossi; the article on the statue calls it 3,200 years old; the article on Memphis says that two stone giants found in the temple there are attributed to kings of the Twelfth Dynasty and were restored under his name, and does not say which two"}
   held_at: {value: grand-egyptian-museum, from: "2018", source: "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II", note: "in the entrance hall; from 25 August 2006 at a temporary site 400 m away"}
   iconic: true
   wikipedia_url: "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II"
@@ -18,10 +19,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II"
   - "https://ar.wikipedia.org/wiki/تمثال_رمسيس_الثاني"
   - "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum"
-unmodelled:
-  - fact: "The colossal statue of Ramesses II was carved some 3,200 years ago"
-    class: work-date
-    missing: "a work's time of making: construction is a place's field, and a work has none"
+  - "https://en.wikipedia.org/wiki/Memphis,_Egypt"
 notes: |
   The king standing, of red granite, 11 m high and 83 tonnes, the first thing seen inside the Grand Egyptian Museum.
   Giovanni Battista Caviglia found it in 1820 in six pieces at the great temple of Mit Rahina, the ancient Memphis;

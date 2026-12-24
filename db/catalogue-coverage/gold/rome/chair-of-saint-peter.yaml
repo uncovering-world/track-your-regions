@@ -4,6 +4,7 @@ expectation: chair-of-saint-peter-bernini
 ids: {wikidata: Q733893}
 statements:
   name: Chair of Saint Peter
+  made: {from: "1657", until: "1666", source: "https://en.wikipedia.org/wiki/Chair_of_Saint_Peter", note: "by the infobox; the article's text has 1647 to 1653, before the pope who ordered it, the Italian article has 1656 to 1665, and the basilica's page has it finished in 1666 after ten years of work. The wooden chair inside is older"}
   maker: {value: Gian Lorenzo Bernini, role: artist}
   held_at: {value: st-peter-s-basilica, from: "1666", source: https://www.basilicasanpietro.va/it/san-pietro/la-cattedra-di-san-pietro}
   iconic: true

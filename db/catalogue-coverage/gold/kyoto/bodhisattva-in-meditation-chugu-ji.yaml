@@ -5,6 +5,7 @@ ids: {wikidata: Q107046113}
 statements:
   name: Bodhisattva in meditation of Chūgū-ji
   alias: [Miroku of Chūgū-ji, Nyoirin Kannon of Chūgū-ji, 木造菩薩半跏像, 伝如意輪観音像]
+  made: {from: "06XX", source: "https://en.wikipedia.org/wiki/List_of_National_Treasures_of_Japan_(sculptures)", note: "the second half of the century; both articles on the temple say only the Asuka period"}
   held_at: {value: chugu-ji, source: https://ja.wikipedia.org/wiki/中宮寺, note: "the principal image of the main hall, built in 1968"}
   iconic: true
   picture: "Bodhisattva Chuguji.JPG"
@@ -15,10 +16,7 @@ kinds:
 sources:
   - https://ja.wikipedia.org/wiki/中宮寺
   - https://en.wikipedia.org/wiki/Chūgū-ji
-unmodelled:
-  - fact: "Chūgū-ji's bodhisattva in meditation is of the Asuka period"
-    class: work-date
-    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
+  - https://en.wikipedia.org/wiki/List_of_National_Treasures_of_Japan_(sculptures)
 notes: |
   Not a survey line: the half-seated pensive bodhisattva of camphor wood, 132 cm (87 cm seated), black-lacquered
   where it was once painted, the reason travellers walk on from Hōryū-ji to Chūgū-ji; always compared with
