@@ -1,7 +1,8 @@
 /**
  * When a list line's part joined the World Heritage List, on its row of the
  * curate dialog's *Parts* or *Part of* section (#2662): "Joined in 2024, after
- * the site · Change…" on Gracehill of Moravian Church Settlements. *Change…*
+ * the site · Change…" on Gracehill of Moravian Church Settlements, with what a
+ * run knew it by where no curator set it (ADR-0322). *Change…*
  * opens a form with the day it joined, or *With the site*; the day it left, on
  * a part a curator judged former; how the curator knows; and one button that
  * says what it records. Dates no curator set can be saved as they stand, which
@@ -118,7 +119,7 @@ export function PartListing({ canChange, ...props }: Props) {
   return (
     <Box>
       <Typography variant="caption" color="text.secondary">
-        {listingWords({ joined: dates.joined, withSite: dates.with_site, ended: dates.ended, left: dates.left, byCurator: dates.by_curator })}
+        {listingWords({ joined: dates.joined, withSite: dates.with_site, ended: dates.ended, left: dates.left, byCurator: dates.by_curator, joinedBy: dates.joined_by })}
       </Typography>
       {canChange && (
         <Button

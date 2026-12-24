@@ -42,7 +42,7 @@ const row = (p: PartRow['place'], extra: Partial<PartRow> = {}): PartRow => ({
 });
 const year = (y: number) => ({ year: y, month: null, day: null, span: null, circa: false, property: null, statement: null });
 /** A line that joined the List with its site, inscribed in 1987. */
-const WITH_SITE = { joined: year(1987), with_site: true, site_joined: year(1987), ended: false, left: null, by_curator: false };
+const WITH_SITE = { joined: year(1987), with_site: true, joined_by: null, site_joined: year(1987), ended: false, left: null, by_curator: false };
 const SEVILLE = 1175;
 /** The region whose list the dialog was opened from. */
 const ANDALUSIA = 5;

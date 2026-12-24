@@ -17,7 +17,7 @@ import { PartListing } from './PartListing';
 const mocked = vi.mocked(correctPartListing);
 type Dates = NonNullable<PartRow['list']>['dates'];
 const year = (y: number) => ({ year: y, month: null, day: null, span: null, circa: false, property: null, statement: null });
-const LATER: Dates = { joined: year(2024), with_site: false, site_joined: year(2015), ended: false, left: null, by_curator: false };
+const LATER: Dates = { joined: year(2024), with_site: false, joined_by: null, site_joined: year(2015), ended: false, left: null, by_curator: false };
 
 function show(dates: Partial<Dates> = {}, canChange = true) {
   const onSaved = vi.fn();
@@ -50,6 +50,13 @@ describe('the row', () => {
     ['Joined on a date not known', { joined: null }],
     ['Joined with the site', { joined: null, with_site: true }],
     ['Joined in 2024, after the site. Set by a curator', { by_curator: true }],
+    ['Joined in 2024, after the site. Jev read this in the Wikipedia articles about the site and its parts', { joined_by: 'article' }],
+    ['Joined with the site, in 2015. Jev read this in the Wikipedia articles about the site and its parts',
+      { joined: year(2015), with_site: true, joined_by: 'article' }],
+    ['Joined in 2024, after the site. UNESCO’s number for the part tells the decision', { joined_by: 'number' }],
+    ['Joined in 2024, after the site. New on UNESCO’s list after that decision', { joined_by: 'arrival' }],
+    ['Joined with the site, in 2015. On UNESCO’s list before the site was extended',
+      { joined: year(2015), with_site: true, joined_by: 'arrival' }],
     ['Joined with the site, in 2015. Left on a date not known', { joined: year(2015), with_site: true, ended: true }],
     ['Joined in 2024, after the site. Left in 2026', { ended: true, left: year(2026) }],
   ])('reads "%s"', (words, dates) => {

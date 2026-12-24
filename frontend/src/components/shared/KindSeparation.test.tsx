@@ -39,7 +39,7 @@ const partOf = (...wholes: Array<{ name: string; listed: boolean }>): PlaceParts
     place: { id: 9720, name: whole.name, subtitle: null, kind_name: 'World Heritage Sites', waiting: false,
       image_url: null, image_credit: null, longitude: null, latitude: null },
     in_scope: true, standing: true, statement: false, curator: null,
-    list: whole.listed ? { reference: '91-001', name: null, dates: { joined: null, with_site: true, site_joined: null, ended: false, left: null, by_curator: false } } : null,
+    list: whole.listed ? { reference: '91-001', name: null, dates: { joined: null, with_site: true, joined_by: null, site_joined: null, ended: false, left: null, by_curator: false } } : null,
   })),
 });
 
