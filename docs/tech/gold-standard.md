@@ -796,6 +796,11 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     day it was read and what it covers. It is read zone by zone and road by road: the British advice on West Shewa covers
     only the land north of the A4, and the Menagesha forest lies south of it. Where no page places a site against such a
     line, the note says so. `access` stays what holds at the gate: advice does not shut a place.
+    The reason is the one the advice gives for that zone, in its own words: for Mopti the British page names
+    "unpredictable security conditions", and speaks of attacks and of kidnapping in other parts of its text.
+  - Where guides describe the years before a war or a closing, `access` rests on the pages of today, and what only the old
+    ones tell is dated in the note or left out: of Mopti's boatyards and its Bar Bozo no page of these two years says
+    whether they are at work.
   - A tour firm's price is given with what it buys and its year. It is read together with its heading, since the figure
     can be of an extra night or of another hotel.
   - A use is one a page tells of, not one the name suggests. An Inca royal estate is a use, as historians give
