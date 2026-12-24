@@ -17,7 +17,7 @@ statements:
   picture: "Cafe am Neuen See Großer Tiergarten Berlin 2.JPG"
   outline: {osm: way/118616321}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.cafeamneuensee.de/"
   - "https://www.cafeamneuensee.de/kontakt"

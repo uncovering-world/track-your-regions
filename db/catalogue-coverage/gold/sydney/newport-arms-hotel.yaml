@@ -29,7 +29,7 @@ statements:
   picture: {rule: "the garden of The Newport above Pittwater, or the front on Kalinya Street", note: "no picture of it was found on Commons in December 2026"}
   outline: {osm: way/911683999}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/Newport_Arms_Hotel"
   - "https://concreteplayground.com/sydney/bars/the-newport"

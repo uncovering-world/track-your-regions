@@ -22,7 +22,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Hotel_Inglaterra"
   picture: {value: "Hotel Inglaterra - Havana 2009.JPG", note: "in May 2009"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/Hotel_Inglaterra"
   - "https://es.wikipedia.org/wiki/Hotel_Inglaterra"

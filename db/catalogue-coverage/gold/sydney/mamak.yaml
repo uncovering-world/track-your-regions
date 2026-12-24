@@ -18,7 +18,7 @@ statements:
   website: https://mamak.com.au/
   picture: {rule: "the front on Goulburn Street, or the roti flipped in its window", note: "no picture of the place itself was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket/food-and-drink/mamak-haymarket"
   - "https://mamak.com.au/contact"

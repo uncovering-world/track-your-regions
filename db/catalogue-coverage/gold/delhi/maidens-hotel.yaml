@@ -20,7 +20,7 @@ statements:
   picture: "Oberoi Maidens Hotel, Delhi.jpg"
   outline: {osm: way/1476768272}
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/Maidens_Hotel,_Delhi"
   - "https://hi.wikipedia.org/wiki/मेडन्स_होटल,_दिल्ली"

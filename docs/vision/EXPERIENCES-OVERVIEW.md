@@ -140,7 +140,7 @@ Beyond the current four, the platform can grow to cover many more dimensions of 
 
 **Entertainment** — Entertainment Venues, Festivals & Events
 
-**Hospitality** — Historic Hotels & Restaurants, Universities & Libraries
+**Hospitality** — Historic Hotels, Historic Cafes & Bars, Universities & Libraries
 
 See [`PROPOSED-EXPERIENCE-CATEGORIES.md`](PROPOSED-EXPERIENCE-CATEGORIES.md) for detailed proposals with data sources and gamification ideas per kind.
 

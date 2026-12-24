@@ -19,7 +19,7 @@ statements:
   picture: "Westfield Sydney.jpg"
   outline: {osm: way/214485654}
 kinds:
-  markets: {}
+  shopping-centres: {}
 sources:
   - "https://en.wikipedia.org/wiki/Westfield_Sydney"
   - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/attractions/westfield-sydney"

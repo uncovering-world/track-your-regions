@@ -16,7 +16,6 @@ statements:
   picture: {value: "Ethiopia IMG 4720 Addis Abeba (27693921079).jpg", note: "in December 2017"}
 kinds:
   live-music-venues: {}
-  historic-hotels-and-restaurants: {}
 sources:
   - "https://www.openstreetmap.org/node/756029107"
   - "https://en.wikivoyage.org/wiki/Addis_Ababa"

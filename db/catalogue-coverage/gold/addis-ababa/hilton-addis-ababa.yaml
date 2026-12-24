@@ -20,7 +20,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Hilton_Addis"
   picture: {value: "Ethiopia IMG 4879 Addis Abeba (38637730065).jpg", note: "in December 2017"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/Hilton_Addis"
   - "https://en.wikivoyage.org/wiki/Addis_Ababa"

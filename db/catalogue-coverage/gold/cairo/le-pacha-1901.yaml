@@ -17,7 +17,7 @@ statements:
   picture: {rule: "The moored boat from the river or the bank", note: "no picture of it was found on Commons in December 2026"}
   outline: {osm: way/97229401}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://nawart-eg.com/blog/best-restaurants-in-zamalek"
   - "https://cairo360.com/article/restaurants/le-tarbouche-oriental-moods-succulent-flavours-at-le-pacha-1901-in-zamalek/"

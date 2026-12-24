@@ -17,7 +17,7 @@ statements:
   website: "https://www.laguarida.com"
   picture: {value: "La Guarida Building (3208146670).jpg", note: "the hall and staircase, in January 2009"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://oncubanews.com/tendencias/cocina/la-guarida-veinte-anos-despues/"
   - "https://www.alamesacuba.com/en/la-habana/restaurant/la-guarida"

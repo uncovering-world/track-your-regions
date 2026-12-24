@@ -16,7 +16,7 @@ statements:
   address: "Jalan Danau Tamblingan 75A, Sanur"
   picture: {rule: "The terrace on Jalan Danau Tamblingan", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://thehoneycombers.com/bali/best-cafes-in-sanur/"
   - "https://en.wikivoyage.org/wiki/Sanur"

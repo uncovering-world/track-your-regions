@@ -24,7 +24,7 @@ statements:
   stood: true
   picture: "El cardenal.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.restauranteelcardenal.com/historia-el-cardenal"
   - "https://www.restauranteelcardenal.com/espacios/palma"

@@ -16,7 +16,7 @@ statements:
   visible: unknown
   picture: {rule: "the dining room at The Star, with the name", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/pyrmont/food-and-drink/flying-fish-bar"
   - "https://dedesgroup.com.au/venues/flyingfish/"

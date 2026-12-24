@@ -13,7 +13,7 @@ statements:
   address: Via Giovanni Branca 98, Rome
   stood: true
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - https://turismoroma.it/it/accoglienza/agustarello-testaccio
   - https://www.openstreetmap.org/node/4890074524

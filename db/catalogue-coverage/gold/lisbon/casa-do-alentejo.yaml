@@ -33,7 +33,7 @@ statements:
   stood: {from: "16XX", source: "https://casadoalentejo.pt/historia/", note: "possibly at the end of the 17th century, says the house; the Portuguese article has the same without the doubt"}
   picture: "Casa do Alentejo.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
   architecture: {}
 sources:
   - "https://pt.wikipedia.org/wiki/Palácio_Alverca"

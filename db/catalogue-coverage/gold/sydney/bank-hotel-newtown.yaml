@@ -21,7 +21,7 @@ statements:
   website: https://bankhotel.com.au/
   picture: "Bank Hotel, Newtown.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
   live-music-venues: {}
 sources:
   - "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/food-and-drink/bank-hotel-newtown"

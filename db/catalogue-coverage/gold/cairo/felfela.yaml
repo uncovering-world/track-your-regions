@@ -14,7 +14,7 @@ statements:
   stood: true
   picture: {rule: "The rustic dining room of the Downtown restaurant, or its front", note: "only a plate of its food was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://egyptianstreets.com/2015/06/14/serving-cairos-best-felafel-since-1959/"
   - "https://egyptianstreets.com/2021/07/06/nostalgic-dining-5-cairo-restaurants-from-bygone-times/"

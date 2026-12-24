@@ -15,7 +15,7 @@ statements:
   address: "Jalan Karang Mas Sejahtera, Jimbaran"
   picture: {rule: "The deck on its rock above the waves", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.ayana.com/bali/dining/rock-bar/details"
   - "https://www.ayana.com/media-center/press-release/rock-bar-rebrand/"

@@ -8,7 +8,7 @@ urls:
   api: none
   terms: none
 family: tourism-board
-kinds: [regional-food, places-of-worship, parks-and-gardens, squares-and-streets, viewpoints, neighbourhoods, regional-drinks, monuments-and-memorials, natural-landmarks, art-museums, palaces-and-residences, national-parks-and-reserves, historic-hotels-and-restaurants, history-museums]
+kinds: [regional-food, places-of-worship, parks-and-gardens, squares-and-streets, viewpoints, neighbourhoods, regional-drinks, monuments-and-memorials, natural-landmarks, art-museums, palaces-and-residences, national-parks-and-reserves, restaurants-and-hotels, history-museums]
 tier: regional
 unit: { level: city, code: EC, name: Metropolitan District of Quito }
 row:

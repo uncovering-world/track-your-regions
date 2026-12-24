@@ -20,7 +20,7 @@ statements:
   stood: {from: "1925", source: "https://tenampa.com.mx/historia/"}
   picture: "Interior del Salón Tenampa 1.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
   live-music-venues: {}
 sources:
   - "https://es.wikipedia.org/wiki/Salón_Tenampa"

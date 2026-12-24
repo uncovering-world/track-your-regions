@@ -19,7 +19,7 @@ statements:
   stood: {from: "1988", source: "https://zh.wikipedia.org/wiki/老舍茶馆", note: "built that year as a shopping house, with the teahouse on its third floor"}
   picture: "Laoshe Teahouse (20200904130159).jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
   entertainment-venues: {}
 sources:
   - "https://zh.wikipedia.org/wiki/老舍茶馆"

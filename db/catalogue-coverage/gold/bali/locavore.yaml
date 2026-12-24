@@ -18,7 +18,7 @@ statements:
   address: "Jalan A.A. Gede Rai, Gang Pura Panti Bija, Lodtunduh, Ubud"
   picture: {rule: "The dining room or the garden of Locavore NXT", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.tatlerasia.com/dining/food/inside-locavore-nxt-ubud-bali"
   - "https://www.tatlerasia.com/dining/locavore-nxt"

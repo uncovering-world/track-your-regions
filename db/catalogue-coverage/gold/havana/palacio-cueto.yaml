@@ -22,7 +22,6 @@ statements:
   picture: "Palacio Cueto La Habana.jpg"
 kinds:
   architecture: {}
-  historic-hotels-and-restaurants: {}
 sources:
   - "https://www.openstreetmap.org/way/314335700"
   - "https://www.ecured.cu/Plaza_Vieja_(Habana_Vieja)"

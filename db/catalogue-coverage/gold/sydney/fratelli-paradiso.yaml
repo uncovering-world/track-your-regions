@@ -15,7 +15,7 @@ statements:
   website: https://fratelliparadiso.com/
   picture: {rule: "the front of 12-16 Challis Avenue, Potts Point, with its tables on the pavement", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/potts-point-and-woolloomooloo/food-and-drink/fratelli-paradiso"
   - "https://concreteplayground.com/sydney/restaurants/fratelli-paradiso"

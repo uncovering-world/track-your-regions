@@ -21,7 +21,7 @@ statements:
   picture: "Emporium Bangkok 2020.jpg"
   outline: {osm: way/1195022785}
 kinds:
-  markets: {}
+  shopping-centres: {}
 sources:
   - "https://en.wikipedia.org/wiki/Emporium_(Bangkok)"
   - "https://th.wikipedia.org/wiki/เอ็มโพเรียม"

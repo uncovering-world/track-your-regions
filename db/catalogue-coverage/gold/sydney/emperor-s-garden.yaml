@@ -16,7 +16,7 @@ statements:
   visible: unknown
   picture: {rule: "the corner of Hay and Dixon Streets with the name Emperor's Garden, or the window of the cream puffs", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket/food-and-drink/emperors-garden-restaurant"
   - "https://www.yourlifechoices.com.au/life/beloved-restaurant-closes-amid-property-notice-and-ato-court-action/"

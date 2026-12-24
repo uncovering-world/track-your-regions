@@ -16,7 +16,7 @@ statements:
   website: https://operabar.com.au/
   picture: "Opera Bar 02.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://operabar.com.au/"
   - "https://concreteplayground.com/sydney/bars/opera-bar"

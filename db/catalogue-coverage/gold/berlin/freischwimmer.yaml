@@ -18,7 +18,7 @@ statements:
   website: https://www.freischwimmer-berlin.com/
   picture: {rule: "The wooden decks and jetty of the restaurant on the water of the Flutgraben", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.freischwimmer-berlin.com/"
   - "https://www.freischwimmer-berlin.com/freischwimmer/"

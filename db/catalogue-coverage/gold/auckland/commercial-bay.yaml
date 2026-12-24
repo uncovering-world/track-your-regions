@@ -24,7 +24,7 @@ statements:
   picture: "H&M store, Auckland PA01.jpg"
   outline: {osm: way/1486395920}
 kinds:
-  markets: {}
+  shopping-centres: {}
 sources:
   - "https://en.wikipedia.org/wiki/Commercial_Bay_(skyscraper)"
   - "https://www.archdaily.com/986085/commercial-bay-retail-precinct-warren-and-mahoney-plus-nh-architecture"

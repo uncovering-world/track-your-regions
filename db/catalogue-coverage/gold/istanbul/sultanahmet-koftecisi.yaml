@@ -20,7 +20,7 @@ statements:
   stood: true
   picture: {value: "Lezzet Kuyruğu.jpg", note: "taken in July 2013"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://tr.wikipedia.org/wiki/Tarihi_Sultanahmet_Köftecisi"
   - "https://sultanahmetkoftesi.com/kurumsal/"

@@ -13,7 +13,7 @@ statements:
   address: Piazza di Santa Maria Liberatrice 44, 00153 Rome
   stood: true
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - https://www.timeout.com/rome/restaurants/pizzeria-da-remo
   - https://www.openstreetmap.org/way/303538545

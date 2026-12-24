@@ -28,7 +28,7 @@ statements:
   picture: "16 de Septiembre facade - Gran Hotel Ciudad de México - Mexico 2024 (3).jpg"
   outline: {osm: way/1517255980}
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-hotels: {}
   architecture: {}
 sources:
   - "https://mexicocity.cdmx.gob.mx/venues/gran-hotel/?lang=en"

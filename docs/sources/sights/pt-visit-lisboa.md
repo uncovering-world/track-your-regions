@@ -8,7 +8,7 @@ urls:
   api: none
   terms: https://www.visitlisboa.com/en/p/terms-and-conditions
 family: tourism-board
-kinds: [squares-and-streets, neighbourhoods, historic-hotels-and-restaurants, beaches-and-swimming, shops, viewpoints, world-heritage, parks-and-gardens, towns-and-villages, palaces-and-residences, monuments-and-memorials, art-museums, regional-food, regional-drinks, places-of-worship, castles-and-fortresses, markets, specialty-museums, public-art, live-music-venues, national-parks-and-reserves]
+kinds: [squares-and-streets, neighbourhoods, restaurants-and-hotels, beaches-and-swimming, shops, viewpoints, world-heritage, parks-and-gardens, towns-and-villages, palaces-and-residences, monuments-and-memorials, art-museums, regional-food, regional-drinks, places-of-worship, castles-and-fortresses, markets, specialty-museums, public-art, live-music-venues, national-parks-and-reserves]
 tier: regional
 unit: { level: region, code: PT, name: Lisbon region }
 row:

@@ -27,7 +27,7 @@ statements:
 kinds:
   architecture: {}
   skyscrapers: {type: skyscraper}
-  historic-hotels-and-restaurants: {}
+  historic-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/Hilton_Moscow_Leningradskaya"
   - "https://ru.wikipedia.org/wiki/Ленинградская_(гостиница)"

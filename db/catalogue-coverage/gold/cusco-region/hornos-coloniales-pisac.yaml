@@ -8,7 +8,7 @@ statements:
   is_class: true
   placed_in: Peru > Cusco Region > Calca
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - https://en.wikivoyage.org/wiki/Pisac
   - https://carta.menu/restaurants/pisac/runa-colonial

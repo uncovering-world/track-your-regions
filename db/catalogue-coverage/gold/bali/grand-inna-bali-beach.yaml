@@ -30,7 +30,7 @@ statements:
   picture: "Bali Beach Hotel, Sanur.jpg"
   outline: {osm: way/1097019117}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://id.wikipedia.org/wiki/Bali_Beach_Hotel"
   - "https://balibeachsanur.com/"

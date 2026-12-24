@@ -17,7 +17,7 @@ statements:
   website: https://www.maybesammy.com/
   picture: {rule: "the bar at 115 Harrington Street, The Rocks, with the name", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/the-rocks/food-and-drink/maybe-sammy"
   - "https://www.maybesammy.com/"

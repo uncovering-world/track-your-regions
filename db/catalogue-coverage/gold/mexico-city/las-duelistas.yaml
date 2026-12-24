@@ -18,7 +18,7 @@ statements:
   stood: {from: "1902", source: "https://www.mexicodesconocido.com.mx/pulqueria-las-duelistas.html"}
   picture: "Pulqueria Duelistas.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
 sources:
   - "https://www.mexicodesconocido.com.mx/pulqueria-las-duelistas.html"
   - "https://matadornetwork.com/es/pulquerias-en-la-ciudad-de-mexico/"

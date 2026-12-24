@@ -23,7 +23,7 @@ statements:
   stood: true
   picture: "Máximo Bistrot (2025).jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/Máximo_(restaurant)"
   - "https://es.wikipedia.org/wiki/Máximo_(restaurante)"

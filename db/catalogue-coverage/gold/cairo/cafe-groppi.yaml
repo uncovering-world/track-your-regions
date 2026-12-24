@@ -22,7 +22,7 @@ statements:
   stood: {from: "1924", source: "https://ar.wikipedia.org/wiki/ميدان_طلعت_حرب"}
   picture: "J.Groppi.JPG"
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
 sources:
   - "https://ar.wikipedia.org/wiki/جروبي"
   - "https://ar.wikipedia.org/wiki/ميدان_طلعت_حرب"

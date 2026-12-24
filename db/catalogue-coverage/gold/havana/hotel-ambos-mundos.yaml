@@ -22,7 +22,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Hotel_Ambos_Mundos_(Havana)"
   picture: "Ambos-mundos.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-hotels: {}
   famous-peoples-places: {type: residence}
 sources:
   - "https://en.wikipedia.org/wiki/Hotel_Ambos_Mundos_(Havana)"

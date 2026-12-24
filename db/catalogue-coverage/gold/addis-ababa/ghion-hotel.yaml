@@ -19,7 +19,7 @@ statements:
   picture: {rule: "the hotel's front or its garden, with the building in view", note: "no picture of it was found on Commons in December 2026, but for royal guests in the garden in 1969"}
   outline: {osm: way/50807895}
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-hotels: {}
 sources:
   - "https://ghionhotel.com.et/index.php/about-us"
   - "https://ghionhotel.com.et/"

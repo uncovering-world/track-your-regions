@@ -17,7 +17,7 @@ statements:
   website: https://dachgarten-restaurant.feinkost-kaefer.de/
   picture: {rule: "The tables on the roof of the Reichstag, beside the glass dome", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://dachgarten-restaurant.feinkost-kaefer.de/"
   - "https://dachgarten-restaurant.feinkost-kaefer.de/restaurant"

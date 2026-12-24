@@ -15,7 +15,7 @@ statements:
   picture: {rule: "The terraces on the cliff above the surf", note: "no picture of it was found on Commons in December 2026"}
   outline: {osm: way/560610083}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.singlefinbali.com/"
   - "https://en.wikivoyage.org/wiki/Bukit_Peninsula"

@@ -357,7 +357,7 @@ one place that applies the rule, over the lists and the register alone:
    live kind. A palace filed under Archaeology too is not missing. Where two demands are equal, the
    kind more regions ask for goes first.
 2. **Reuse second.** Among kinds within 10 % of each other, one with a `pipeline` goes before one
-   without. Parks & gardens (283 entries) stands ahead of Historic hotels, cafes & restaurants (309).
+   without. Markets & shopping arcades (187 entries) stands ahead of Towns & villages (200).
    The 10 % are taken from the first kind of the group.
 3. **Left off**, with the reason: a kind the product will not have, one fewer than three regions
    ask for, and one another kind covers.

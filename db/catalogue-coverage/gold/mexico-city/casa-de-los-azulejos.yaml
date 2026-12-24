@@ -35,7 +35,7 @@ statements:
   outline: {osm: way/158032444}
 kinds:
   architecture: {}
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
 sources:
   - "https://en.wikipedia.org/wiki/Casa_de_los_Azulejos"
   - "https://es.wikipedia.org/wiki/Casa_de_los_Azulejos"

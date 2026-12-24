@@ -14,7 +14,7 @@ statements:
   stood: true
   picture: {rule: "The bright dining room with its counter of Egyptian dishes", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://cairo360.com/article/restaurants/cairo-kitchen-revisiting-zamaleks-famed-homemade-egyptian-food-restaurant/"
   - "https://sceneeats.com/Fresh/Cairo-Kitchen-Returns-to-Maadi-with-a-New-Branch"

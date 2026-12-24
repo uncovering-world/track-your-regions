@@ -17,7 +17,7 @@ statements:
   website: "https://www.duckislandicecream.co.nz/"
   picture: {rule: "the shop at 182 Ponsonby Road, or a scoop served there", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.aucklandnz.com/explore/duck-island"
   - "https://www.duckislandicecream.co.nz/scoop-stores"

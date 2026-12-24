@@ -171,13 +171,15 @@ Could be organized by:
 
 Traditional markets, bazaars, food halls — places where locals shop and eat. Not just shopping, but cultural experience.
 
+A shopping arcade, a department store or a shopping centre belongs here only where it is worth going into without buying anything: the Queen Victoria Building in Sydney, GUM in Moscow. An ordinary shopping centre does not.
+
 Markets are where you see real daily life. They're atmospheric, photogenic, and food-centric — perfect travel content. Grand Bazaar in Istanbul, La Boqueria in Barcelona, Tsukiji in Tokyo — these are destinations in themselves.
 
 Could include:
 - Food markets (produce, seafood, street food)
 - Flea markets and antiques
 - Craft markets
-- Historic covered markets
+- Historic covered markets and shopping arcades
 - Night markets
 
 **Data:** Wikidata (market type property), OpenStreetMap (marketplace tags), curated lists from travel sites.
@@ -453,19 +455,32 @@ Could include:
 
 ---
 
-## Historic Hotels & Restaurants
+## Historic Hotels
 
-Legendary establishments with history — where staying/eating is part of the experience.
+Hotels worth going into without staying there.
 
-Raffles in Singapore, Harry's Bar in Venice, The Plaza in NYC. Some places aren't just businesses — they're institutions. Even if you don't stay/eat there, many offer tours.
+Raffles in Singapore, the Pera Palace in Istanbul, the Hotel Nacional in Havana. The house, its rooms or what happened in it is the reason, and many can be seen by anyone who walks in. A good hotel of a chain is not one, and a city may have none.
 
 Could include:
-- Historic hotels (often 100+ years old)
-- Legendary restaurants and cafes
+- Grand hotels of the age of railways and liners
+- Palaces and old houses that became hotels
 - Where famous events happened (treaties signed, celebrities stayed)
-- Still operating vs now museums
 
-**Data:** Wikidata (historic hotel/restaurant properties), curated lists, tourism board designations.
+**Data:** Wikidata (hotels with a year of opening or a heritage status), curated lists, tourism board designations.
+
+---
+
+## Historic Cafes & Bars
+
+Old houses that still trade, with their old interior and a place in the city's history.
+
+El Fishawy in Cairo, Pastéis de Belém in Lisbon, Antico Caffè Greco in Rome. Seventy years or more in one house is the line, not how often a place is photographed.
+
+Ordinary cafes, restaurants and bars are not in the catalogue. They open and close too fast for it, and sending everybody to the same few tables spoils them. What to eat in a region is Regional Food's: it names the dish, not an address.
+
+**Note:** Not before a place can say that it is overcrowded.
+
+**Data:** Lists a city or an association keeps (Bares Notables in Buenos Aires, Locali Storici in Italy, Lojas com História in Lisbon), Wikidata.
 
 ---
 

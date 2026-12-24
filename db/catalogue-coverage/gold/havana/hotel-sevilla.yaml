@@ -25,7 +25,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Hotel_Sevilla"
   picture: {value: "Hotel Sevilla 1 (3215646714).jpg", note: "in January 2009"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-hotels: {}
 sources:
   - "https://www.wikidata.org/wiki/Q16892452"
   - "https://en.wikipedia.org/wiki/Hotel_Sevilla"

@@ -20,7 +20,7 @@ statements:
   picture: "The Bennelong Restaurant - Sydney Opera House (16610143376).jpg"
   outline: {osm: way/48629177}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://concreteplayground.com/sydney/restaurants/bennelong"
   - "https://www.bennelong.com.au/about"

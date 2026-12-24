@@ -16,7 +16,7 @@ statements:
   address: "Jalan Taman Ganesha, Gang Bina 888, Petitenget"
   picture: {rule: "The teak house from the courtyard", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://bikubali.com/"
   - "https://thehoneycombers.com/bali/best-afternoon-tea-bali/"

@@ -21,7 +21,7 @@ statements:
   picture: {value: "Taitu Hotel.jpg", note: "in 2009, before the fire"}
   outline: {osm: way/50833552}
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/Taitu_Hotel"
   - "https://it.wikipedia.org/wiki/Taitu_Hotel"

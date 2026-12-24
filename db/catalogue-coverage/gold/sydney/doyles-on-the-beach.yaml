@@ -19,7 +19,7 @@ statements:
   picture: "(1)Doyles Beach Restaurant Watsons Bay.jpg"
   outline: {osm: way/1034473941}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/Doyles_on_the_Beach"
   - "https://www.doyles.com.au/our-history/"

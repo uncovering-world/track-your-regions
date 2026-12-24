@@ -16,7 +16,6 @@ statements:
   stood: {from: "2001", source: "https://en.wikipedia.org/wiki/State_Tower", note: "the State Tower"}
   picture: "Sky Bar at State Tower Bangkok.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
   viewpoints: {}
 sources:
   - "https://lebua.com/restaurants/sky/"

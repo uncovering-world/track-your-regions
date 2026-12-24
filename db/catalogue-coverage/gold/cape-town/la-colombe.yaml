@@ -15,7 +15,7 @@ statements:
   website: "https://www.lacolombe.restaurant/la-colombe"
   picture: {rule: "The dining room of La Colombe at Silvermist, or one of its dishes", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.lacolombe.restaurant/la-colombe"
   - "https://www.dailymaverick.co.za/article/2024-05-31-the-restaurant-that-became-an-empire-by-the-man-who-created-it/"

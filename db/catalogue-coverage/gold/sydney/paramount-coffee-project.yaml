@@ -18,7 +18,7 @@ statements:
   website: https://www.paramountcoffeeproject.com.au/
   picture: {rule: "the foyer of Paramount House on Commonwealth Street, with the cafe", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://concreteplayground.com/sydney/cafes/paramount-coffee-project"
   - "https://www.paramountcoffeeproject.com.au/about"

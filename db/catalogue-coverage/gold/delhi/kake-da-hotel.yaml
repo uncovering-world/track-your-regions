@@ -16,7 +16,7 @@ statements:
   stood: true
   picture: {rule: "The front of Kake da Hotel in the Municipal Market, with its name board", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://curlytales.com/kake-da-hotel-in-delhi-serves-the-best-rogan-josh-chicken-seekh-kebabs"
   - "https://www.district.in/dining/ncr/kake-da-hotel-connaught-place-new-delhi"

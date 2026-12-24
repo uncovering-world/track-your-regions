@@ -16,7 +16,7 @@ statements:
   founded: {from: "1890", source: "https://en.wikipedia.org/wiki/Giolitti", note: "by Giuseppe and Bernardina Giolitti, whose first creamery was in Salita del Grillo"}
   stood: true
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
 sources:
   - https://en.wikipedia.org/wiki/Giolitti
 notes: |

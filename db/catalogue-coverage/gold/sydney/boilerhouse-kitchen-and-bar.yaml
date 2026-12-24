@@ -19,7 +19,7 @@ statements:
   website: https://qstation.com.au/boilerhouse-kitchen-bar/
   picture: {rule: "the brick boiler house by the beach of the quarantine station, or its terrace", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.sydney.com/destinations/sydney/sydney-north/manly/food-and-drink/boilerhouse-kitchen-and-bar"
   - "https://qstation.com.au/boilerhouse-kitchen-bar/"

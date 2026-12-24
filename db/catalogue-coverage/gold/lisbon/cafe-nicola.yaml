@@ -22,7 +22,7 @@ statements:
   stood: true
   picture: "Café Nicola.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
 sources:
   - "https://pt.wikipedia.org/wiki/Café_Nicola"
   - "https://de.wikipedia.org/wiki/Café_Nicola"

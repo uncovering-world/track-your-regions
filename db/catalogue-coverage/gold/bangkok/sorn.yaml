@@ -19,7 +19,7 @@ statements:
   stood: true
   picture: {rule: "the two-storey house in Soi 26, or a dish of southern Thai food served there", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/Sorn_(restaurant)"
   - "https://th.wikipedia.org/wiki/ศรณ์"

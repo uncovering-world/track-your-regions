@@ -23,7 +23,7 @@ statements:
   website: https://www.thedosshouse.com.au/
   picture: "George Street at The Rocks (1).jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/Unwin's_Stores"
   - "https://www.thedosshouse.com.au/"

@@ -20,7 +20,7 @@ statements:
   stood: {from: "2011", source: "https://xinwen.bjd.com.cn/content/s63d08125e4b0ed71f9283534.html", note: "the house of today; the one before it was pulled down when the quarter was rebuilt"}
   picture: "Tianxingju.JPG"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.openstreetmap.org/node/14233141870"
   - "https://zh.wikipedia.org/wiki/天兴居"

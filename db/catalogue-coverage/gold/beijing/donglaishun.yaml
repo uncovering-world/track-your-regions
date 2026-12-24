@@ -19,7 +19,7 @@ statements:
   stood: {from: "1998-03", source: "https://zh.wikipedia.org/wiki/东来顺", note: "opened again on the fifth floor of the New Dong'an Market, which was built on the ground of the old one and is Beijing APM since 2008"}
   picture: {rule: "a photograph of the Donglaishun restaurant in Beijing APM", note: "Commons has only other houses of the firm, as looked up in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://zh.wikipedia.org/wiki/东来顺"
   - "https://zh.wikipedia.org/wiki/北京apm"

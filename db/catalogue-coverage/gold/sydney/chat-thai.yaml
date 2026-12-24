@@ -16,7 +16,7 @@ statements:
   website: https://chatthai.com.au/
   picture: {rule: "the front of the Thaitown house with its name", note: "no picture of the place itself was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://concreteplayground.com/sydney/restaurants/chat-thai"
   - "https://chatthai.com.au/"

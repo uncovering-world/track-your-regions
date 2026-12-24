@@ -15,7 +15,7 @@ statements:
   website: https://www.theboathousegroup.com.au/venues/shelly-beach
   picture: {rule: "the restaurant behind the sand of Shelly Beach, Manly, with the name The Boathouse", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.sydney.com/destinations/sydney/sydney-north/manly/food-and-drink/the-boathouse-shelly-beach"
   - "https://www.theboathousegroup.com.au/venues/shelly-beach"

@@ -18,7 +18,7 @@ statements:
   visible: something
   picture: "Bobbin head inn-1w.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://en.wikivoyage.org/wiki/Ku-ring-gai_Chase_National_Park"
   - "https://www.nationalparks.nsw.gov.au/things-to-do/visitor-centres/bobbin-head-visitor-centre"

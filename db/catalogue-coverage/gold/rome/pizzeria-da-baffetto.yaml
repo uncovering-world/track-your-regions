@@ -14,7 +14,7 @@ statements:
   website: {value: http://www.pizzeriabaffetto.it, source: https://www.turismoroma.it/it/accoglienza/pizzeria-da-baffetto}
   stood: true
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - https://www.turismoroma.it/it/accoglienza/pizzeria-da-baffetto
   - https://www.openstreetmap.org/node/550325597

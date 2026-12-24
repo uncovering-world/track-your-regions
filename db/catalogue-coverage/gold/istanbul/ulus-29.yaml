@@ -15,7 +15,7 @@ statements:
   stood: true
   picture: {rule: "The dining room of Ulus 29 with the Bosphorus and its bridge below", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.ulus29.com/"
   - "https://en.wikivoyage.org/wiki/Istanbul/European_Bosphorus"

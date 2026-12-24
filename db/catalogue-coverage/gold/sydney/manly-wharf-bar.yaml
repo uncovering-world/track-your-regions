@@ -22,7 +22,7 @@ statements:
   website: https://felonsbrewingco.com.au/pages/felons-manly
   picture: "Manly Wharf entrance - panoramio.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
   live-music-venues: {}
 sources:
   - "https://en.wikipedia.org/wiki/Manly_ferry_wharf"

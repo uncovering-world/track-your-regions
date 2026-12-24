@@ -15,7 +15,7 @@ statements:
   address: {value: "Calle Palacio 110, second floor, Cusco", source: "https://www.cicciolinacuzco.com/contact.html"}
   stood: true
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - https://en.wikivoyage.org/wiki/Cuzco
   - https://www.cicciolinacuzco.com/restaurant.html

@@ -21,7 +21,7 @@ statements:
   picture: "Platinum Fashion Mall (I).jpg"
   outline: {osm: way/31141613}
 kinds:
-  markets: {}
+  shopping-centres: {}
 sources:
   - "https://en.wikipedia.org/wiki/Platinum_Fashion_Mall"
   - "https://platinumfashionmall.com/"

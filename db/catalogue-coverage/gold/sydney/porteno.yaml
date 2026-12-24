@@ -18,7 +18,7 @@ statements:
   website: https://www.porteno.com.au/
   picture: {rule: "the front of 50 Holt Street, Surry Hills, or its grill, with the name", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.sydney.com/destinations/sydney/inner-sydney/surry-hills/food-and-drink/porteno"
   - "https://www.porteno.com.au/"

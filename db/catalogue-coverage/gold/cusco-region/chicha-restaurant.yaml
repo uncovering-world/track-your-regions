@@ -15,7 +15,7 @@ statements:
   address: {value: "Plaza Regocijo 261, second floor, Cusco", source: "https://chicha.com.pe/"}
   stood: true
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - https://es.wikipedia.org/wiki/Plaza_Regocijo
   - https://chicha.com.pe/

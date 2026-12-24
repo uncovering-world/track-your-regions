@@ -15,7 +15,7 @@ statements:
   address: "Jalan Suweta, Ubud"
   picture: "Ibu Oka Babi Guling.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://en.wikivoyage.org/wiki/Ubud"
   - "https://thehoneycombers.com/bali/best-restaurants-in-ubud/"

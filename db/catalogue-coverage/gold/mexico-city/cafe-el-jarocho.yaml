@@ -19,7 +19,7 @@ statements:
   picture: "Café El Jarocho (4018465974).jpg"
   outline: {osm: way/1524228015}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
   shops: {}
 sources:
   - "https://en.wikipedia.org/wiki/Café_El_Jarocho"

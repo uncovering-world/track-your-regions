@@ -14,7 +14,7 @@ statements:
   visible: something
   picture: "Kalk Bay Harbour, near Cape Town (5940896006).jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.capetownmagazine.com/fish-and-chips"
   - "https://en.wikivoyage.org/wiki/Kalk_Bay"

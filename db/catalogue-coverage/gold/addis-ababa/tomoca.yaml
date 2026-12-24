@@ -19,7 +19,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Tomoca_Coffee"
   picture: {value: "Tomoca, Since 1953, Addis (12586053334).jpg", note: "in February 2014"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
   shops: {}
 sources:
   - "https://www.openstreetmap.org/way/1535018953"

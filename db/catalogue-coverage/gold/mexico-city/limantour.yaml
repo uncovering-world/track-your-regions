@@ -19,7 +19,7 @@ statements:
   stood: true
   picture: "Licorería Limantour.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/Licorería_Limantour"
   - "https://limantour.tv/"

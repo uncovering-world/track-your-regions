@@ -20,7 +20,7 @@ statements:
   stood: {from: "1935", source: "https://elmoro.mx/historia/"}
   picture: "Churrería El Moro entrance, Centro, Eje Central, December 2025.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
 sources:
   - "https://en.wikipedia.org/wiki/Churrería_El_Moro"
   - "https://elmoro.mx/"

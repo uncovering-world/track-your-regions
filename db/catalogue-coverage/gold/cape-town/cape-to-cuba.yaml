@@ -17,7 +17,7 @@ statements:
   website: "https://capetocuba.com/"
   picture: {rule: "its bar and rooms in the Cuban style, by the railway line and the harbour", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://capetocuba.com/"
   - "https://capetocuba.com/about-cape-to-cuba/"

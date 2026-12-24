@@ -18,7 +18,6 @@ statements:
   stood: true
   picture: {value: "Hafız Mustafa 1864, Baklava (14099465040).jpg", note: "its baklava, taken in 2014; no picture of the shop on Hamidiye Caddesi was found"}
 kinds:
-  historic-hotels-and-restaurants: {}
   shops: {}
 sources:
   - "https://en.wikipedia.org/wiki/Hafiz_Mustafa_1864"

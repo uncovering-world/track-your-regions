@@ -17,7 +17,7 @@ statements:
   picture: "Plaza Carso Mexico.jpg"
   outline: {osm: way/697923500}
 kinds:
-  markets: {}
+  shopping-centres: {}
 sources:
   - "https://en.wikipedia.org/wiki/Plaza_Carso"
   - "https://es.wikipedia.org/wiki/Plaza_Carso"

@@ -20,7 +20,7 @@ statements:
   stood: true
   picture: "La Opera Bar.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
 sources:
   - "https://www.laoperabar.com/"
   - "https://mexicocity.cdmx.gob.mx/venues/la-opera/?lang=es"

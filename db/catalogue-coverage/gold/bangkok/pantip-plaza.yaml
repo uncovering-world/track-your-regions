@@ -23,7 +23,7 @@ statements:
   stood: {from: "1984-09-22", source: "https://th.wikipedia.org/wiki/พันธุ์ทิพย์พลาซ่า", note: "opened"}
   picture: "Pantip Plaza taken from Baiyoke Tower 2.jpg"
 kinds:
-  markets: {}
+  shopping-centres: {}
 sources:
   - "https://en.wikipedia.org/wiki/Pantip_Plaza"
   - "https://th.wikipedia.org/wiki/พันธุ์ทิพย์พลาซ่า"

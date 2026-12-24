@@ -16,7 +16,7 @@ statements:
   address: "Calle Martí Real 161, esquina a Candelaria"
   picture: "La Terraza.JPG"
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
 sources:
   - "https://www.openstreetmap.org/node/1025758150"
   - "https://www.radio26.cu/?p=58987"

@@ -23,7 +23,7 @@ statements:
   stood: {from: "1998", source: "https://www.skyscrapercenter.com/pdf/complex/3928"}
   picture: "The Peninsula Bangkok (2022) - IMG 11.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/The_Peninsula_Bangkok"
   - "https://th.wikipedia.org/wiki/โรงแรมเพนนินซูล่า"

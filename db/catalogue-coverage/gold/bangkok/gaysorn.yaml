@@ -21,7 +21,7 @@ statements:
   stood: {from: "1994-10-16", source: "https://th.wikipedia.org/wiki/เกษรวิลเลจ", note: "opened"}
   picture: "Gaysorn Plaza (I).jpg"
 kinds:
-  markets: {}
+  shopping-centres: {}
 sources:
   - "https://en.wikipedia.org/wiki/Gaysorn_Village"
   - "https://th.wikipedia.org/wiki/เกษรวิลเลจ"

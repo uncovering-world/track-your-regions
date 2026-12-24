@@ -15,7 +15,7 @@ statements:
   address: "Calle 3ra A, esquina a 46"
   picture: {rule: "The garden or the grill of the restaurant La Fontana in Miramar", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.openstreetmap.org/node/964719368"
   - "https://oncubanews.com/en/cuba/economy/entrepreneurship-in-cuba/la-fontana-twenty-years-of-flavor/"

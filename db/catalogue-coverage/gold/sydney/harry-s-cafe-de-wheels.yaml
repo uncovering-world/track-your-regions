@@ -22,7 +22,7 @@ statements:
   picture: "Harry's Cafe de Wheels (The best pies ^ hot dogs in town^) - panoramio.jpg"
   outline: {osm: way/191624662}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/Harry's_Cafe_de_Wheels"
   - "https://www.harryscafedewheels.com.au/aboutus"

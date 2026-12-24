@@ -13,7 +13,7 @@ statements:
   visible: something
   picture: {rule: "the front of 116 Surrey Street, Darlinghurst, with the name", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://concreteplayground.com/sydney/restaurants/buffalo-dining-club"
 notes: |

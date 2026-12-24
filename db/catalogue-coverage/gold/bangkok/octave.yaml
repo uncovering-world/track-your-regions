@@ -17,7 +17,6 @@ statements:
   stood: {from: "2013", source: "https://www.bkmagazine.com/nightlife/bangkok-bar-club/octave/"}
   picture: {rule: "the round bar on the open roof of the Marriott, with the city all round", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
   viewpoints: {}
 sources:
   - "https://www.bkmagazine.com/nightlife/bangkok-bar-club/octave/"
