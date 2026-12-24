@@ -53,6 +53,7 @@ import type {
 } from '../../types/index.js';
 import { castGroupSql, countedWholeSql, leafCountSql } from '../../db/visits.js';
 import { holdsWithinJsonSql, liesWithinJsonSql, squareSql } from './liesWithinRead.js';
+import { listedPortraits, withPortraits } from './personPortraits.js';
 import { notWithinScope } from './liesWithinController.js';
 import { placeLeafRegionNamesSql } from '../../db/placeRegionNames.js';
 
@@ -264,10 +265,11 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
   `, [id, isAdmin, maySeeUnread]);
 
   // A closure in force and a season, its subject lines and its makers, read by the place's id beside its card (#2649, #2650, #2651).
-  return experienceDetailOf(
+  const detail = experienceDetailOf(
     result.rows[0], regionsResult.rows, await marksOfPlace(id), await placeSubjectLines(pool, id), await placeMakers(pool, id),
     await notWithinAnswerable(caller, id, result.rows[0].lies_within.map(outer => outer.id)),
   );
+  return { ...detail, commemorates: await withPortraits(detail.commemorates) };
 }
 
 /**
@@ -367,11 +369,15 @@ export async function readRegionList({ regionId, includeChildren, limit, offset,
   // does not move (#2649, #3135, #3254).
   // As of a past year, the section of what a list kept outside the
   // catalogue named only later; the tail stays today's (ADR-0172).
-  const [countResult, tailCounts, noLonger, marks, notYet] = await Promise.all([
+  // And the portraits of the people the page names, once each, by their items (ADR-0313).
+  // The driver's rows, read as the columns `buildRegionQueries` selects.
+  const experiences = result.rows.map(row => experienceOf(withDangerFields(row) as ExperienceListRow));
+  const [countResult, tailCounts, noLonger, marks, portraits, notYet] = await Promise.all([
     pool.query(countQuery, countParams),
     pool.query<{ kind_id: number; type: string | null; count: number }>(regionTailCountsQuery(includeChildren), [regionId]),
     pool.query(section.query, section.params),
     marksOf(result.rows.map((row: { id: number }) => row.id), { year }),
+    listedPortraits(experiences),
     notYetSection ? pool.query(notYetSection.query, notYetSection.params) : undefined,
   ]);
 
@@ -388,11 +394,11 @@ export async function readRegionList({ regionId, includeChildren, limit, offset,
   const region = regionResult.rows[0];
   const list: ExperiencesByRegionResponse = {
     region: { id: region.id, name: region.name, world_view_name: region.world_view_name },
-    // The driver's rows, read as the columns `buildRegionQueries` selects.
-    experiences: withMarks(result.rows.map(row => experienceOf(withDangerFields(row) as ExperienceListRow)), marks),
+    experiences: withMarks(experiences, marks),
     total: countResult.rows[0].total,
     noLonger: noLonger.rows.map(row => noLongerOf(withDangerFields(row) as NoLongerRow)),
     crowdedOut: tailCounts.rows.map(row => ({ kindId: row.kind_id, type: row.type, count: row.count })),
+    ...portraits,
     limit,
     offset,
     ...(curateAs ? { curatesRegion: Boolean(showRejected) } : {}),

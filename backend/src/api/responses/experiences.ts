@@ -14,7 +14,9 @@ import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { TEXT_SOURCES } from '@tyr/shared/textCredits';
 import { CLOSURE_REASONS, DATE_SPANS, LINK_ENDINGS, LISTING_ENDINGS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
 import { ImageCredit, ListedImageCredit } from './imageCredit.js';
-import { CommemoratedSubject, InscriptionTyped, MarkedLife, PersonKnownWorldwide, PlaceMaker } from './placePeople.js';
+import {
+  CommemoratedSubject, InscriptionTyped, ListedPersonPortrait, MarkedLife, PersonKnownWorldwide, PersonPortrait, PlaceMaker,
+} from './placePeople.js';
 import { ListedKind, PlaceKind } from './placeKind.js';
 import { PlaceAddress } from './placeAddress.js';
 
@@ -470,6 +472,10 @@ export const ExperiencesByRegionResponse = z.strictObject({
     + ' each lie within 10 km of it (the better known, and any a curator keeps in the list), or a curator keeps it in'
     + ' the shadow (ADR-0180). They are read on their own, ranked, from the region\'s tail; empty where none is.',
   ),
+  portraits: z.record(z.string(), ListedPersonPortrait).optional().describe(
+    'The portraits of the people the rows name in `marked_lives`, by the person\'s Wikidata item (ADR-0313): each once, whatever'
+    + ' the number of their places in the list. A person without one has no key, and where nobody has one the field is absent.',
+  ),
   limit: z.number().int(),
   offset: z.number().int(),
   curatesRegion: z.boolean().optional()
@@ -581,7 +587,9 @@ export const ExperienceDetail = z.strictObject({
   address: PlaceAddress.optional().describe('Its address, where one is known (ADR-0312): most often on a famous person\'s place.'),
   date_inscribed: z.string().nullable()
     .describe('The year UNESCO inscribed the site, off its World Heritage membership: null for a site no membership holds, one a curator judged former (delisted), or one refused (#2068).'),
-  commemorates: z.array(CommemoratedSubject).describe(
+  commemorates: z.array(CommemoratedSubject.extend({
+    portrait: PersonPortrait.optional().describe('Beside `acts`: the person\'s portrait. Absent where they have none.'),
+  })).describe(
     'Whom or what the place commemorates, off its subject line (#2144, #2650): the Lincoln Memorial names Abraham'
     + ' Lincoln. Empty where the runs of Public art and Monuments & memorials name nobody.',
   ),
