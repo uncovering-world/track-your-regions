@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zvartnots-cathedral
+ids: {wikidata: Q17054090, whc: "1011-006"}
+statements:
+  name: Zvartnots Cathedral
+  alias: [Զվարթնոց, Զվարթնոցի տաճար, Zvartnots Temple, Zvartnots]
+  shape: point
+  location: {lat: 40.1597, lon: 44.3366}
+  placed_in: {value: Armenia > Armavir > Vagharshapat, source: "https://armeniahiddengems.aua.am/monument/zvartnots/"}
+  part_of:
+    - {value: echmiatsin-and-zvartnots, role: component, source: "https://de.wikipedia.org/wiki/Kathedrale_und_Kirchen_von_Etschmiadsin_und_archäologische_Stätte_von_Swartnoz", note: "part 006, 18.8 ha"}
+    - {value: etchmiadzin-and-zvartnots-day-trip, role: member, source: "https://hyurservice.com/en/attractions-activities-armenia/zvartnots-temple"}
+  stood: {from: "0652", source: "https://en.wikipedia.org/wiki/Zvartnots_Cathedral", note: "consecrated in that year by the historian Movses Kaghankatvatsi. Work went on: the Armenian article has it built from 641 to 661, and the German one has it finished in 661 or 662 and names a scholar who takes the consecration of 652 for a legend"}
+  construction:
+    - {from: "0643", until: "0661~", source: "https://en.wikipedia.org/wiki/Zvartnots_Cathedral", note: "for Catholicos Nerses III the Builder, with a palace for him; from 653 to 659, while he was away, under Anastas Akoratsi. The end is the Armenian article's. The French article has 642 to 662, the Russian 640 to 650"}
+    - {from: "198X", until: "199X", source: "https://armeniahiddengems.aua.am/monument/zvartnots/", note: "put up again: the colonnades, the pillars with eagles and the lower part of the walls"}
+    - {from: "2000", until: "2003", source: "https://armeniahiddengems.aua.am/monument/zvartnots/", note: "put up again: the south arch and the west porch"}
+    - {until: "2003", source: "https://armeniahiddengems.aua.am/monument/zvartnots/", note: "the house of the museum"}
+  use:
+    - {value: museum, from: "1937", source: "https://de.wikipedia.org/wiki/Swartnoz", note: "of small finds, models and plans"}
+    - {value: cathedral and residence of the Catholicos, from: "0652", until: "", source: "https://de.wikipedia.org/wiki/Swartnoz", note: "Nerses III moved his seat here; no page read says when it was given up"}
+  ruined: {from: "09XX", source: "https://en.wikipedia.org/wiki/Zvartnots_Cathedral", note: "it fell in the 10th century, after 320 years by the English article, and lay in ruin when the historian Stepanos Taronetsi wrote of it. An earthquake is the most usual reading and Arab raids another; the American University of Armenia's page has an earthquake of 970 to 973, and the Armenian article says that no source tells of the fall"}
+  dedicated_to: {value: Q309953, source: "https://en.wikipedia.org/wiki/Zvartnots_Cathedral"}
+  access: {value: open, source: "https://armenpress.am/en/article/1260867", note: "the grounds were open 10:00-22:00 on 21 September 2026. On ordinary days Tuesday to Friday 10:00-18:00, Saturday and Sunday 10:00-16:00, 4 euros, by Hyur Service, read on 24 December 2026; Absolute Armenia of August 2025 has Tuesday to Sunday 10:00-17:00, 1,300 dram (AMD) for foreigners, 700 for people of Armenia and 100 for parking"}
+  visible: something
+  website: {value: "https://zvartnots.mus.am/", source: "https://mus.am/en/places/99/", note: "not opened: the certificate of its site has run out"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Zvartnots_Cathedral
+  picture: "Zvartnots cathedral ruins.jpg"
+kinds:
+  archaeology: {type: site}
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://mus.am/en/places/99/"
+  - "https://en.wikipedia.org/wiki/Zvartnots_Cathedral"
+  - "https://hy.wikipedia.org/wiki/Զվարթնոցի_տաճար"
+  - "https://de.wikipedia.org/wiki/Swartnoz"
+  - "https://ru.wikipedia.org/wiki/Звартноц"
+  - "https://fr.wikipedia.org/wiki/Zvartnots"
+  - "https://de.wikipedia.org/wiki/Kathedrale_und_Kirchen_von_Etschmiadsin_und_archäologische_Stätte_von_Swartnoz"
+  - "https://armeniahiddengems.aua.am/monument/zvartnots/"
+  - "https://armenpress.am/en/article/1260867"
+  - "https://hyurservice.com/en/attractions-activities-armenia/zvartnots-temple"
+  - "https://absolutearmenia.com/zvartnots-cathedral/"
+  - "https://en.wikipedia.org/wiki/Rafayel_Israyelian"
+unmodelled:
+  - fact: "A relief at Zvartnots Cathedral shows a builder named Yohan, who is perhaps its architect"
+    class: attributed-maker
+    missing: "a maker held by attribution, or two rival ones: maker says one known for certain"
+notes: |
+  The ruin of a round church of the 7th century: a cross of four apses inside a ring wall 37.7 m across by the German article, 35.75 m by the Russian. What
+  stands is the foundation, the steps, and columns and arches of the lowest storey, which were put up again from the 1980s to 2003. Beside it lie the remains of
+  the palace of the Catholicos, a bath and a winery.
+  It was built where, by the tradition, King Tiridates III met Gregory the Illuminator. The name is read as that of the angels.
+  The ground was dug from 1901, or 1900, to 1907 by the priest Khachik Dadian, from 1904 with the architect Toros Toramanian; a first dig was in 1893.
+  Toramanian's drawing of 1905 shows a church in three tiers under a dome, about 45 m high. A drawing of the cathedral was on the first notes of 100 dram. His
+  shape is a proposal: Kuznetsov and Stepan Mnatsakanian drew other shapes.
+  Older things lay below: standing stones, a slab with cuneiform of the Urartian king Rusa II, which is in front of the museum by the German article; the
+  American University of Armenia's page has a copy on show.
+  A copy was built at Ani about 1000, and the Church of the Holy Trinity in Yerevan, finished in 2003, is modelled on it.
+  At the turning from the road stands an eagle on a pillar by the sculptor Yervand Kochar with Rafael Israelyan, of 1957, or 1955 by the German article.

@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: saint-hripsime-church
+ids: {wikidata: Q1579525, whc: "1011-004"}
+statements:
+  name: Saint Hripsime Church
+  alias: [Սուրբ Հռիփսիմե եկեղեցի, Surb Hripsime, Saint Rhipsime Church]
+  shape: point
+  location: {lat: 40.16702, lon: 44.30964}
+  placed_in: {value: Armenia > Armavir > Vagharshapat, source: "https://en.wikipedia.org/wiki/Saint_Hripsime_Church"}
+  part_of:
+    - {value: echmiatsin-and-zvartnots, role: component, source: "https://de.wikipedia.org/wiki/Kathedrale_und_Kirchen_von_Etschmiadsin_und_archäologische_Stätte_von_Swartnoz", note: "part 004, 19.2 ha; the English article gives the church 6.2 ha"}
+    - {value: etchmiadzin-and-zvartnots-day-trip, role: member, source: "https://hyurservice.com/en/attractions-activities-armenia/hripsime-church"}
+  stood:
+    - {from: "0618", source: "https://en.wikipedia.org/wiki/Saint_Hripsime_Church", note: "the church of Catholicos Komitas Aghtsetsi, put up after he pulled the small one down"}
+    - {from: "0395", until: "0618~", reason: demolished, source: "https://en.wikipedia.org/wiki/Saint_Hripsime_Church", note: "the chapel of Catholicos Sahak Partev over the tomb"}
+    - {from: "03XX", until: "0363~", reason: destroyed, source: "https://en.wikipedia.org/wiki/Saint_Hripsime_Church", note: "the first martyrium, of the early 4th century by the tradition, destroyed by Shapur II of Persia in 363 or 364; the Armenian article has this in the 5th century"}
+  construction:
+    - {from: "0395", until: "0395", source: "https://en.wikipedia.org/wiki/Saint_Hripsime_Church", note: "the chapel of Sahak Partev"}
+    - {until: "0618", source: "https://en.wikipedia.org/wiki/Saint_Hripsime_Church", note: "the present church"}
+    - {from: "1651", until: "1653", source: "https://en.wikipedia.org/wiki/Saint_Hripsime_Church", note: "the open porch before the west door, in the restoration by Catholicos Pilipos"}
+    - {from: "1776", until: "1776", source: "https://en.wikipedia.org/wiki/Saint_Hripsime_Church", note: "the wall of clay with corner towers and a gate of stone, under Catholicos Simeon I"}
+    - {from: "1790", until: "1790", source: "https://en.wikipedia.org/wiki/Saint_Hripsime_Church", note: "the belfry over the porch, under Catholicos Ghukas, by the American University of Armenia's page too; the Armenian and the Russian article have 1880"}
+    - {from: "1894", until: "1895", source: "https://en.wikipedia.org/wiki/Saint_Hripsime_Church", note: "the monks' house of two storeys, and walls of stone at the east and south"}
+    - {from: "1958", until: "1958", source: "https://en.wikipedia.org/wiki/Rafayel_Israyelian", note: "the drinking fountain in the court; the American University of Armenia's page has 1959"}
+    - {from: "1960", until: "1960", source: "https://en.wikipedia.org/wiki/Saint_Hripsime_Church", note: "the altar table; the American University of Armenia's page has 1959"}
+    - {from: "1996", until: "1997", source: "https://en.wikipedia.org/wiki/Saint_Hripsime_Church", note: "the open chapel beside it for the relics of the nuns"}
+  maker:
+    - {value: Rafael Israelyan, role: architect, source: "https://en.wikipedia.org/wiki/Saint_Hripsime_Church", note: "the altar table of 1960, the chandelier of 1967 and the fountain in the court; the article writes Rafayel Israyelian"}
+    - {value: Hovhannes Minasyan, role: artist, source: "https://en.wikipedia.org/wiki/Saint_Hripsime_Church", note: "the Virgin on the altar"}
+    - {value: Artsrun Galikyan, role: designer, source: "https://en.wikipedia.org/wiki/Saint_Hripsime_Church", note: "the wooden doors; the American University of Armenia's page has the doors changed under Vazgen I, about 1985 to 1987"}
+  use:
+    - {value: monastery, from: "1653", until: "", source: "https://en.wikipedia.org/wiki/Saint_Hripsime_Church", note: "it had a regular congregation since the restoration finished in 1653, with land and livestock of its own; the Mother See's page of 2026 still calls it a monastery"}
+    - {value: museum, from: "1936", until: "1945", source: "https://en.wikipedia.org/wiki/Saint_Hripsime_Church", note: "of finds from Zvartnots, Garni and Karmir Blur; the buildings beside it had been a store of antiquities since the early 1930s"}
+  not_in_worship: {from: "193X", until: "1945", source: "https://en.wikipedia.org/wiki/Saint_Hripsime_Church", note: "taken by the state by the early 1930s and given back in the spring of 1945; the page does not give the last service. A first seizure went from February 1921 to January 1922"}
+  dedicated_to: {value: Q465993, source: "https://en.wikipedia.org/wiki/Saint_Hripsime_Church"}
+  access: {value: open, source: "https://www.armenianchurch.org/hy/news/jamanakacuyc-29-05-2026/12209", note: "a church in use: the liturgy of its saint's feast was set for 1 June 2026, and the Mother See's news of that day tells that the feast was kept. Every day 08:00-18:00 and free, by Hyur Service, read on 24 December 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Saint_Hripsime_Church
+  picture: "St. Hripsime church in Vagharshapat msu-2018 11-2.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Saint_Hripsime_Church"
+  - "https://hy.wikipedia.org/wiki/Սուրբ_Հռիփսիմե_եկեղեցի_(Վաղարշապատ)"
+  - "https://ru.wikipedia.org/wiki/Церковь_Святой_Рипсимэ"
+  - "https://de.wikipedia.org/wiki/Kathedrale_und_Kirchen_von_Etschmiadsin_und_archäologische_Stätte_von_Swartnoz"
+  - "https://www.armenianchurch.org/hy/news/jamanakacuyc-29-05-2026/12209"
+  - "https://www.armenianchurch.org/hy/news/ton-02-06-2026/12254"
+  - "https://armeniahiddengems.aua.am/monument/saint-hripsime-church-2/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/hripsime-church"
+  - "https://en.wikipedia.org/wiki/Rafayel_Israyelian"
+  - "https://barevarmenia.com/faq/clothing-rules-in-armenia/"
+unmodelled:
+  - fact: "Some scholars hold that Catholicos Komitas Aghtsetsi, who had Saint Hripsime Church built, was its architect too"
+    class: attributed-maker
+    missing: "a maker held by attribution, or two rival ones: maker says one known for certain"
+  - fact: "Catholicos Pilipos is buried in the north apse of Saint Hripsime Church, and Catholicos Komitas Aghtsetsi is held to lie before its altar; two more, Astvatsatur and Karapet II, lay before the west door"
+    class: person-tie
+    missing: "a person's tie to a place he lived in and to the place of burial, and when it ended"
+notes: |
+  Built over the tomb of Hripsime, a nun who by the story of Agathangelos fled from the emperor Diocletian to Armenia, and whom King Tiridates III had killed
+  when she refused him. The tomb is below the church.
+  It has stood almost unaltered since the 7th century and was a model for many other Armenian churches. It measures 22.8 by 17.7 m outside and rises 32 m to the
+  top of the cross. Two inscriptions of Komitas name him as its builder.
+  In the early 17th century it had no doors and no altar, and livestock were kept in it. The great restoration of 1955 to 1962 took off the white plaster and
+  laid the old floor open; it was consecrated again in September 1962. Blocks of a pagan building were found under its pillars. Digs of 1976 to 1978 found the
+  footings of a small church of the end of the 4th or the beginning of the 5th century beside it at the east.
+  The paintings at the front of the altar, a Virgin and the apostles, are presumably of the 18th century, by Hakob and Harutyun Hovnatanyan (the American
+  University of Armenia's page).
+  It is one of the churches people like to marry in: 472 weddings in 2013. Khoren I, the Catholicos murdered in 1938, was buried in its graveyard and moved to
+  Saint Gayane in 1943.
+  Barev Armenia asks women to cover the knees and the hair in the churches of Armenia; no page read bars one of another faith.

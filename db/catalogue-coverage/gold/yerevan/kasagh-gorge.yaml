@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kasagh-gorge
+ids: {wikidata: Q23093986}
+statements:
+  name: Kasagh Gorge
+  alias: [Քասաղի կիրճ, Kasakh Gorge, Kasagh River Canyon]
+  shape: line
+  placed_in: {value: Armenia > Aragatsotn, source: "https://hy.wikipedia.org/wiki/Քասաղի_կիրճ"}
+  access: {value: open, source: "https://absolutearmenia.com/aragatsotn-places-to-visit/", note: "open country; the walk between the two monasteries is told of by Absolute Armenia, whose page was brought up to date on 16 March 2026"}
+  visible: something
+  wikipedia_url: https://hy.wikipedia.org/wiki/Քասաղի_կիրճ
+  picture: "Kasagh Gorge from Saghmosavan.jpg"
+kinds:
+  natural-landmarks: {}
+  hiking-trails-and-walks: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Howhannawank"
+  - "https://hy.wikipedia.org/wiki/Քասաղի_կիրճ"
+  - "https://en.wikipedia.org/wiki/Kasagh_River"
+  - "https://ru.wikipedia.org/wiki/Касах_(река)"
+  - "https://absolutearmenia.com/aragatsotn-places-to-visit/"
+  - "https://absolutearmenia.com/things-to-do-ashtarak/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/saghmosavank-monastery"
+unmodelled: []
+notes: |
+  The canyon that the river Kasagh, which rises near Mount Aragats and flows into the Metsamor, has cut in the plateau east of the mountain. Saghmosavank and
+  Hovhannavank stand on its edge, and Ashtarak lies on it further down, with restaurants on its floor.
+  At the village of Saghmosavan the state lists it as a monument of nature, by a decision of 14 August 2008.
+  A trail through it joins the two monasteries, 5 km apart by the German article on Hovhannavank. The walk is 8 km and takes about 3 hours (Absolute Armenia);
+  it starts beside Hovhannavank and passes a church of the 12th century hidden in a cave and other caves, now deserted.
+  In its middle course the river has cut 10 km of canyon, up to 200 m deep (the Russian article on the river).
+  The line is not drawn: no page read gives a point for the gorge or the trail.

@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: perch-proshyan-house-museum
+ids: {wikidata: Q16397672}
+statements:
+  name: Perch Proshyan House-Museum
+  alias: [Պերճ Պռոշյանի տուն-թանգարան, Perch Proshyan Museum]
+  shape: point
+  location: {value: {lat: 40.29896, lon: 44.36475}, source: "https://www.openstreetmap.org/way/551107831", note: "the house as drawn; the item's own point is some 300 metres to the west"}
+  placed_in: {value: Armenia > Aragatsotn > Ashtarak, source: "https://hy.wikipedia.org/wiki/Պերճ_Պռոշյանի_տուն-թանգարան"}
+  within: {value: ashtarak, source: "https://hy.wikipedia.org/wiki/Պերճ_Պռոշյանի_տուն-թանգարան"}
+  founded: {from: "1948-05-16", source: "https://hy.wikipedia.org/wiki/Պերճ_Պռոշյանի_տուն-թանգարան"}
+  stood: {from: "18XX", source: "https://absolutearmenia.com/things-to-do-ashtarak/", note: "a house of the 19th century; no page gives the year"}
+  construction:
+    - {from: "1965", until: "1965", source: "https://hy.wikipedia.org/wiki/Պերճ_Պռոշյանի_տուն-թանգարան", note: "one more room"}
+    - {until: "1990", source: "https://hy.wikipedia.org/wiki/Պերճ_Պռոշյանի_տուն-թանգարան", note: "the building of two storeys"}
+  use:
+    - {value: museum, from: "1948-05-16", source: "https://hy.wikipedia.org/wiki/Պերճ_Պռոշյանի_տուն-թանգարան", note: "a branch of the Charents Museum of Literature and Arts"}
+    - {value: dwelling, until: "", source: "https://hy.wikipedia.org/wiki/Պերճ_Պռոշյանի_տուն-թանգարան", note: "the Proshyan family's; no page gives the years"}
+  access: {value: open, source: "https://gatmuseum.am/en/branches/proshyan", note: "Tuesday to Saturday 11:00-17:30, Sunday 11:00-16:00, closed on Monday, by the page of the Charents Museum, whose branch it is, read on 24 December 2026: adults 1,000 dram (AMD), pupils and students 500, free for children under 12, and for citizens of Armenia on the last Saturday of the month. A guide is 2,000 dram in Armenian and 3,000 in another language"}
+  visible: something
+  address: {value: "4 Proshyan Street, Ashtarak", source: "https://gatmuseum.am/en/branches/proshyan", note: "the Armenian article has it too; Absolute Armenia and Wikivoyage have number 10"}
+  website: {value: "https://perch-proshyan.mus.am/", source: "https://mus.am/en/places/112/", note: "not opened: the certificate of its site has run out"}
+  wikipedia_url: https://hy.wikipedia.org/wiki/Պերճ_Պռոշյանի_տուն-թանգարան
+  picture: "Պերճ Պռոշյանի տուն թանգարան.JPG"
+kinds:
+  history-museums: {}
+  historic-houses: {}
+  famous-peoples-places: {type: birthplace}
+sources:
+  - "https://www.openstreetmap.org/way/551107831"
+  - "https://hy.wikipedia.org/wiki/Պերճ_Պռոշյանի_տուն-թանգարան"
+  - "https://hy.wikipedia.org/wiki/Պերճ_Պռոշյան"
+  - "https://ru.wikipedia.org/wiki/Прошян,_Перч"
+  - "https://en.wikivoyage.org/wiki/Ashtarak"
+  - "https://absolutearmenia.com/things-to-do-ashtarak/"
+  - "https://gatmuseum.am/en/branches/proshyan"
+  - "https://mus.am/en/places/112/"
+unmodelled:
+  - fact: "The novelist Perch Proshyan was born in 1837 in the family house that his museum in Ashtarak grew from"
+    class: person-tie
+    missing: "a person's tie to a place he lived in and to the place of burial, and when it ended"
+notes: |
+  The family house of Perch Proshyan (1837-1907), who wrote novels of Armenian village life. The first rooms were the bakery and two small chambers of the
+  house.
+  A cellar and a room with a clay oven show pots and wooden things of the 18th and 19th centuries; other halls have his papers, pictures and belongings, more
+  than 2,000 pieces.
+  A statue of him by the sculptor Suren Stepanyan is in the court. The house was repaired in 2008.
+  The Armenian article gives other hours, 10:00-17:00, closed on Monday, with the telephones (0232) 3 32 54 and 094 57 14 14, and no year.

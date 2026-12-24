@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: oshakan
+ids: {wikidata: Q13054825}
+statements:
+  name: Saint Mesrop Mashtots Church, Oshakan
+  alias: [Սուրբ Մեսրոպ Մաշտոց եկեղեցի, Saint Mesrop Mashtots Cathedral, Oshakan]
+  shape: point
+  location: {lat: 40.2586, lon: 44.3156}
+  placed_in: {value: Armenia > Aragatsotn > Oshakan, source: "https://en.wikipedia.org/wiki/Saint_Mesrop_Mashtots_Church"}
+  stood:
+    - {from: "1879", source: "https://en.wikipedia.org/wiki/Saint_Mesrop_Mashtots_Church", note: "consecrated on 21 October of that year"}
+    - {from: "0443", until: "187X", reason: demolished, source: "https://en.wikipedia.org/wiki/Saint_Mesrop_Mashtots_Church", note: "the martyrium that Prince Vahan Amatuni built over the grave; its roof had fallen by the 17th century"}
+  construction:
+    - {from: "0443", until: "0443", source: "https://en.wikipedia.org/wiki/Saint_Mesrop_Mashtots_Church", note: "the martyrium"}
+    - {from: "1639", until: "1645", source: "https://en.wikipedia.org/wiki/Saint_Mesrop_Mashtots_Church", note: "the old church, whose roof had fallen, made whole again under Catholicos Pilipos"}
+    - {from: "1873", until: "1879", source: "https://en.wikipedia.org/wiki/Saint_Mesrop_Mashtots_Church", note: "the church of today, in the years of Catholicos Gevorg IV, by Greek builders from Alexandropol, now Gyumri; the article on the village has 1875 to 1879"}
+    - {from: "1884", until: "1884", source: "https://en.wikipedia.org/wiki/Saint_Mesrop_Mashtots_Church", note: "the round belfry at the east end"}
+    - {from: "1913", until: "1913", source: "https://en.wikipedia.org/wiki/Saint_Mesrop_Mashtots_Church", note: "the school beside the church"}
+    - {from: "1961", until: "1964", source: "https://en.wikipedia.org/wiki/Saint_Mesrop_Mashtots_Church", note: "the wall paintings; the article on the village dates them to 1960, the Armenian to 1964-1966"}
+    - {from: "1964", until: "1964", source: "https://en.wikipedia.org/wiki/Saint_Mesrop_Mashtots_Church", note: "a drinking fountain in the court"}
+    - {from: "1966", until: "1966", source: "https://en.wikipedia.org/wiki/Saint_Mesrop_Mashtots_Church", note: "the altar picture, the Virgin and Child"}
+    - {from: "1996", until: "1997", source: "https://hy.wikipedia.org/wiki/Սուրբ_Մեսրոպ_Մաշտոց_եկեղեցի_(Օշական)", note: "the school rebuilt from the ground as the Dpratun, a house of learning; the English article has it opened again in October 1998"}
+    - {until: "1997", source: "https://en.wikipedia.org/wiki/Saint_Mesrop_Mashtots_Church", note: "the house of the bishop, west of the church"}
+  maker:
+    - {value: Hovhannes Minasyan, role: artist, source: "https://en.wikipedia.org/wiki/Saint_Mesrop_Mashtots_Church", note: "the wall paintings and the altar picture"}
+    - {value: Henrik Mamyan, role: artist, source: "https://en.wikipedia.org/wiki/Saint_Mesrop_Mashtots_Church", note: "the wall paintings, with Minasyan"}
+    - {value: Rafael Israelyan, role: architect, source: "https://en.wikipedia.org/wiki/Saint_Mesrop_Mashtots_Church", note: "the fountain"}
+    - {value: Baghdasar Arzoumanian, role: designer, source: "https://en.wikipedia.org/wiki/Saint_Mesrop_Mashtots_Church", note: "the stone with the 36 first letters near the way down to the grave; he was the architect of the Dpratun as well (the Armenian article)"}
+  use: {value: cathedral of the Diocese of Aragatsotn, from: "1996", source: "https://en.wikipedia.org/wiki/Saint_Mesrop_Mashtots_Church"}
+  dedicated_to: {value: Q104804, source: "https://en.wikipedia.org/wiki/Saint_Mesrop_Mashtots_Church"}
+  access: {value: open, source: "https://www.armenianchurch.org/hy/տեսանյութեր/oshakan-10-10-2026/6041", note: "a church in use: the feast of the Holy Translators was kept here on 10 October 2026, by the title of the Mother See's film. Every day 09:00-18:00 and free, by Hyur Service, read on 24 December 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Saint_Mesrop_Mashtots_Church
+  picture: "Saint Mesrop Mashtots Cathedral.png"
+kinds:
+  places-of-worship: {type: church}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Saint_Mesrop_Mashtots_Church"
+  - "https://hy.wikipedia.org/wiki/Սուրբ_Մեսրոպ_Մաշտոց_եկեղեցի_(Օշական)"
+  - "https://en.wikipedia.org/wiki/Oshakan"
+  - "https://hy.wikipedia.org/wiki/Օշական"
+  - "https://ru.wikipedia.org/wiki/Ошакан"
+  - "https://hy.wikipedia.org/wiki/Հայոց_այբուբենի_հուշակոթող_(Օշական)"
+  - "https://www.armenianchurch.org/hy/տեսանյութեր/oshakan-10-10-2026/6041"
+  - "https://www.aravot.am/2026/10/09/1585747/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/oshakan"
+  - "https://barevarmenia.com/faq/clothing-rules-in-armenia/"
+unmodelled:
+  - fact: "Mesrop Mashtots, who made the Armenian alphabet and died in 440, is buried under the church of Oshakan"
+    class: person-tie
+    missing: "a person's tie to a place he lived in and to the place of burial, and when it ended"
+notes: |
+  The church over the grave of Mesrop Mashtots, who died in 440: Prince Vahan Amatuni had him buried in his village. The grave is in a crypt below the altar,
+  under a slab of 1962, of Italian marble by the English article and of onyx by the Armenian. The church is a long vaulted hall of dark tuff with room for 800.
+  The great wall painting shows the making of the alphabet, with Mashtots, Catholicos Sahak Partev, King Vramshapuh and Vahan Amatuni; it was restored in
+  2019-2020.
+  In September first-graders promise at the grave to honour their language, and in October, on the feast of the Holy Translators, a liturgy is held.
+  Vahan Amatuni is buried in the yard, under a memorial of 1880.
+  Another monument of the alphabet, two slabs like an open book by Jim Torosyan, of 1962, stands on a low hill where the road enters the village; the field of
+  stone letters at Artashavan is a third thing.
+  Digs of 2012 found remains of the 5th century near the foot of the belfry.
+  Didikond hill, just south of the village, has a fortress and five palaces of about the 7th to 5th centuries BC, more than a thousand older graves on its
+  slopes, and a burial ground of the 3rd century BC to the 2nd AD.
+  Barev Armenia asks women to cover the knees and the hair in the churches of Armenia.

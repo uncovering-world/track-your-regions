@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shoghakat-church
+ids: {wikidata: Q2248633, whc: "1011-005"}
+statements:
+  name: Shoghakat Church
+  alias: [Շողակաթ եկեղեցի, Սուրբ Շողակաթ, Surb Shoghakat, Church of Shoghakat]
+  shape: point
+  location: {lat: 40.1681, lon: 44.30488}
+  placed_in: {value: Armenia > Armavir > Vagharshapat, source: "https://en.wikipedia.org/wiki/Shoghakat_Church"}
+  part_of: {value: echmiatsin-and-zvartnots, role: component, source: "https://de.wikipedia.org/wiki/Kathedrale_und_Kirchen_von_Etschmiadsin_und_archäologische_Stätte_von_Swartnoz", note: "part 005, 6.2 ha"}
+  stood: {from: "1694", source: "https://en.wikipedia.org/wiki/Shoghakat_Church", note: "the present church, by its inscription. What stood here before is told in several ways: a church of the 6th or 7th century on whose footings this one may rest (the English and the Armenian article, the American University of Armenia), or one of the 13th, with parts of the apse perhaps of the 5th (the German article). No page tells how it ended"}
+  construction:
+    - {until: "1694", source: "https://en.wikipedia.org/wiki/Shoghakat_Church", note: "the church with its porch and belfry, given by Prince Aghamal Sorotetsi under Catholicos Nahapet I; the American University of Armenia's page calls him a merchant of Nakhijevan"}
+    - {from: "1900", until: "1900", source: "https://armeniahiddengems.aua.am/monument/st-shoghakat-church/", note: "the abbots' house of three rooms on the south side"}
+    - {from: "1983", until: "1983", source: "https://armeniahiddengems.aua.am/monument/st-shoghakat-church/", note: "a new house of two rooms for the abbots, north-west of the church"}
+    - {from: "1987", until: "1987", source: "https://armeniahiddengems.aua.am/monument/st-shoghakat-church/", note: "the fountain in the court, in memory of the dead of an Armenian village of Caesarea"}
+  use: {value: monastery, from: "17XX", until: "18XX", source: "https://armeniahiddengems.aua.am/monument/st-shoghakat-church/", note: "a community lived here in the 18th and 19th centuries, and manuscripts were copied"}
+  access: {value: open, source: "https://www.armenianchurch.org/hy/news/shoghakat-04-06-2026/12216", note: "a church in use: the liturgy was held in it on 4 June 2026, its day of pilgrimage"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Shoghakat_Church
+  picture: "Shoghakat.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Shoghakat_Church"
+  - "https://hy.wikipedia.org/wiki/Սուրբ_Շողակաթ_եկեղեցի_(Վաղարշապատ)"
+  - "https://de.wikipedia.org/wiki/Schoghakat-Kirche"
+  - "https://ru.wikipedia.org/wiki/Церковь_Шогакат"
+  - "https://de.wikipedia.org/wiki/Kathedrale_und_Kirchen_von_Etschmiadsin_und_archäologische_Stätte_von_Swartnoz"
+  - "https://www.armenianchurch.org/hy/news/shoghakat-04-06-2026/12216"
+  - "https://armeniahiddengems.aua.am/monument/st-shoghakat-church/"
+  - "https://barevarmenia.com/faq/clothing-rules-in-armenia/"
+unmodelled:
+  - fact: "Two catholicoi, Nahapet I of Edessa and Abraham III of Crete, are buried in the porch of Shoghakat Church"
+    class: person-tie
+    missing: "a person's tie to a place he lived in and to the place of burial, and when it ended"
+notes: |
+  The name is a drop, or ray, of light: one came down from heaven where a companion of Hripsime and Gayane was killed, a nun who had stayed behind in the
+  vineyard because she was ill. Agathangelos does not name her; later tradition calls her Marianeh.
+  By the English article a group of unnamed nuns was killed here; the articles count 37 of them or 38.
+  A small domed hall of light orange and black tuff, 14.2 by 7.1 m inside, with an open porch and a belfry at the west, a few hundred metres west-north-west of
+  Saint Hripsime.
+  It belongs to the World Heritage property with the other churches of the town.
+  It is the seat of an abbot of the Mother See, who said the liturgy here on 4 June 2026.
+  Digs of 1979 found a small church of the 5th or 6th century about 150 m to the south-west.
+  No page read gives hours. Barev Armenia asks women to cover the knees and the hair in the churches of Armenia.

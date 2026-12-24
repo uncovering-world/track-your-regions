@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spitakavor-church
+ids: {wikidata: Q3851583}
+statements:
+  name: Spitakavor Church
+  alias: [Սպիտակավոր եկեղեցի, Surb Spitakavor]
+  shape: point
+  location: {lat: 40.29753, lon: 44.36661}
+  placed_in: {value: Armenia > Aragatsotn > Ashtarak, source: "https://en.wikipedia.org/wiki/Spitakavor_Church_of_Ashtarak"}
+  within: {value: ashtarak, source: "https://en.wikipedia.org/wiki/Spitakavor_Church_of_Ashtarak"}
+  stood: {from: "12XX", source: "https://en.wikipedia.org/wiki/Spitakavor_Church_of_Ashtarak", note: "the walls one sees. The Armenian article has a church here from the 5th or 6th century, rebuilt in the 13th or 14th"}
+  construction: {from: "12XX", until: "12XX", source: "https://en.wikipedia.org/wiki/Spitakavor_Church_of_Ashtarak", note: "the present walls; 13th to 14th century by the Armenian article. The one on the town has it built at the beginning of the 13th, and mended in the 14th by one Mkrtich, by inscriptions on the west wall"}
+  ruined: {from: "1679", source: "https://hy.wikipedia.org/wiki/Աշտարակ_(քաղաք)", note: "by an earthquake"}
+  access: open
+  visible: something
+  address: {value: "10 Alazan Street, Ashtarak", source: "https://absolutearmenia.com/things-to-do-ashtarak/"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Spitakavor_Church_of_Ashtarak
+  picture: "Spitakavor Church of Ashtarak 05.JPG"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Spitakavor_Church_of_Ashtarak"
+  - "https://hy.wikipedia.org/wiki/Սպիտակավոր"
+  - "https://en.wikipedia.org/wiki/Tsiranavor_Church_of_Ashtarak"
+  - "https://hy.wikipedia.org/wiki/Աշտարակ_(քաղաք)"
+  - "https://absolutearmenia.com/things-to-do-ashtarak/"
+unmodelled: []
+notes: |
+  A small church of the 13th century without its roof, on the edge of the gorge three houses from Tsiranavor. The walls of orange tuff stand, with two doors and
+  a round apse; vault and dome are gone.
+  Its name means whitish, though the stone is the colour of apricots, and people of the town give it the other's name. The plates at the doors call this one
+  Spitakavor, as the articles do.

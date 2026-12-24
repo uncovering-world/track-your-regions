@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: saint-sarkis-church-of-ashtarak
+ids: {wikidata: Q3851562}
+statements:
+  name: Saint Sarkis Church of Ashtarak
+  alias: [Սուրբ Սարգիս եկեղեցի, Surb Sarkis]
+  shape: point
+  location: {value: {lat: 40.2981, lon: 44.3692}, source: "https://en.wikivoyage.org/wiki/Ashtarak", note: "on the far edge of the gorge; the item and the articles carry the point of Karmravor"}
+  placed_in: {value: Armenia > Aragatsotn > Ashtarak, source: "https://en.wikipedia.org/wiki/St._Sarkis_Church_(Ashtarak)"}
+  within: {value: ashtarak, source: "https://en.wikivoyage.org/wiki/Ashtarak"}
+  stood:
+    - {from: "19XX", source: "https://hy.wikipedia.org/wiki/Աշտարակ_(քաղաք)", note: "put up again under Aleksan Kirakosyan, head of the board for the care of monuments; no year is given, and the two articles on the church do not tell of it"}
+    - {from: "18XX", until: "1917", reason: destroyed, source: "https://hy.wikipedia.org/wiki/Աշտարակ_(քաղաք)", note: "the end is the town article's; the building in the 19th century, on old foundations, is that of the articles on the church"}
+  dedicated_to: {value: Q4408627, source: "https://en.wikipedia.org/wiki/St._Sarkis_Church_(Ashtarak)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/St._Sarkis_Church_(Ashtarak)"
+  picture: "S. Sargis Church of Ashtarak.JPG"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/St._Sarkis_Church_(Ashtarak)"
+  - "https://hy.wikipedia.org/wiki/Սուրբ_Սարգիս_եկեղեցի_(Աշտարակ)"
+  - "https://hy.wikipedia.org/wiki/Աշտարակ_(քաղաք)"
+  - "https://en.wikivoyage.org/wiki/Ashtarak"
+  - "https://barevarmenia.com/faq/clothing-rules-in-armenia/"
+unmodelled: []
+notes: |
+  A small domed church on a spur over the gorge, across from the old town, seen from all the other churches: the view back takes in Tsiranavor, Spitakavor and
+  Karmravor. A path goes down from it to the bridge of 1664.
+  The outside was renewed lately, so it looks new; old stones with reliefs and inscriptions lie beside its foundation.
+  The Armenian article on the town takes the first church here for one of the 13th century, the Russian for one of the 12th.
+  No page gives the year when it was put up again. Whether it is open in December 2026, and whether services are held in it, is not known.
+  Barev Armenia asks women to cover the knees and the hair in the churches of Armenia.

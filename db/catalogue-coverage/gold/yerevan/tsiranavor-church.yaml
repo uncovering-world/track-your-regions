@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tsiranavor-church
+ids: {wikidata: Q3849057}
+statements:
+  name: Tsiranavor Church
+  alias: [Ծիրանավոր եկեղեցի, Surb Tsiranavor]
+  shape: point
+  location: {lat: 40.29814, lon: 44.36606}
+  placed_in: {value: Armenia > Aragatsotn > Ashtarak, source: "https://en.wikipedia.org/wiki/Tsiranavor_Church_of_Ashtarak"}
+  within: {value: ashtarak, source: "https://en.wikipedia.org/wiki/Tsiranavor_Church_of_Ashtarak"}
+  stood: {from: "05XX", source: "https://en.wikipedia.org/wiki/Tsiranavor_Church_of_Ashtarak", note: "renovated, by the English article, most likely between 540 and 557; it has the church built in the 5th century, the Armenian in the 5th or 6th by Catholicos Nerses II, and no inscription gives the year"}
+  construction:
+    - {from: "05XX", until: "05XX", source: "https://hy.wikipedia.org/wiki/Ծիրանավոր_եկեղեցի", note: "the basilica as it is, under Catholicos Nerses II"}
+    - {from: "16XX", until: "16XX", source: "https://en.wikipedia.org/wiki/Tsiranavor_Church_of_Ashtarak", note: "made into a stronghold: the north and west walls doubled, and a slot for guns over the south wall; the Russian article puts this in the 18th and 19th centuries. By the Armenian article on the town the north and south walls were doubled in the 1190s, and the last rebuilding was of the 18th century"}
+  use: {value: fortress, from: "16XX", until: "", source: "https://en.wikipedia.org/wiki/Tsiranavor_Church_of_Ashtarak", note: "beside the church"}
+  ruined: {from: "1815", source: "https://ru.wikipedia.org/wiki/Циранавор", note: "the roof came down in that year; the English article has it partly ruined then"}
+  access: open
+  visible: something
+  address: {value: "10 Alazan Street, Ashtarak", source: "https://absolutearmenia.com/things-to-do-ashtarak/"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Tsiranavor_Church_of_Ashtarak
+  picture: "Tsiranavor church of Ashtarak, front view.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Tsiranavor_Church_of_Ashtarak"
+  - "https://hy.wikipedia.org/wiki/Ծիրանավոր_եկեղեցի"
+  - "https://ru.wikipedia.org/wiki/Циранавор"
+  - "https://hy.wikipedia.org/wiki/Աշտարակ_(քաղաք)"
+  - "https://en.wikipedia.org/wiki/Spitakavor_Church_of_Ashtarak"
+  - "https://absolutearmenia.com/things-to-do-ashtarak/"
+unmodelled: []
+notes: |
+  The shell of an early basilica on the brink of the Kasagh gorge, with three aisles, horseshoe apse and T-shaped pillars. It measures 12.6 by 25.3 m, or 11 by
+  21 m by the Armenian article on the town, which has a heathen shrine on the spot before the church.
+  The walls, the pillars and a piece of the vault at the west are left; the roof is gone and the south wall is broken. Props of stone hold it.
+  An inscription of King Gagik I of 1013 came to light in a dig of 1988, when the second skin of the west wall was taken off. Works of 1963 and 1964, or 1962 by
+  the Russian article, made the ruin firm.
+  Its name means apricot-coloured, and that of its neighbour Spitakavor whitish, but this one is the paler of the two. People of the town call them the other
+  way round, and the plates at the doors follow the books. This file is of the basilica of the 5th to 6th century.

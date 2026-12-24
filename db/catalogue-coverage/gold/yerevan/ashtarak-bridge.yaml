@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ashtarak-bridge
+ids: {wikidata: Q42863089}
+statements:
+  name: Ashtarak Bridge
+  alias: [Աշտարակի կամուրջ, Old Bridge of Ashtarak]
+  shape: point
+  location: {lat: 40.2984, lon: 44.36821}
+  placed_in: {value: Armenia > Aragatsotn > Ashtarak, source: "https://hy.wikipedia.org/wiki/Աշտարակի_կամուրջ"}
+  within: {value: ashtarak, source: "https://hy.wikipedia.org/wiki/Աշտարակի_կամուրջ"}
+  stood: {from: "1664", source: "https://hy.wikipedia.org/wiki/Աշտարակի_կամուրջ"}
+  construction: {until: "1664", source: "https://hy.wikipedia.org/wiki/Աշտարակի_կամուրջ", note: "paid for by Mahdesi Khoja Grigor, a rich merchant of Kanaker, or of Yerevan by another passage of the article on the town"}
+  length_km: {value: 0.0762, source: "https://hy.wikipedia.org/wiki/Աշտարակի_կամուրջ", note: "76.2 m"}
+  access: open
+  visible: something
+  wikipedia_url: https://hy.wikipedia.org/wiki/Աշտարակի_կամուրջ
+  picture: "Ashtarak Bridge.jpg"
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - "https://hy.wikipedia.org/wiki/Աշտարակի_կամուրջ"
+  - "https://en.wikipedia.org/wiki/Ashtarak"
+  - "https://hy.wikipedia.org/wiki/Աշտարակ_(քաղաք)"
+  - "https://ru.wikipedia.org/wiki/Аштарак"
+unmodelled: []
+notes: |
+  A stone bridge of 1664 at the bottom of the Kasagh gorge, below Saint Sarkis, 6 m wide, with stepped parapets and three arches of unequal width: 7.5, 9.05 and
+  11.4 m. It slopes, as one bank is higher than the other. An inscription between the arches went under plaster in a repair.
+  The roads from the plain of Ararat to the north-west once went over it. An older bridge stood close by; the Russian article on the town has this one built in
+  the 13th century and only rebuilt in 1664, and a part of the Armenian one says the same of Grigor, that he restored it, and that who built it and when is not
+  known, because the inscription is worn away. It was last repaired in 2004.

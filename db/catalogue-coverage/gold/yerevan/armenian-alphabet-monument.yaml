@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: armenian-alphabet-monument
+ids: {wikidata: Q20508191}
+statements:
+  name: Armenian Alphabet Monument
+  alias: [Հայոց այբուբենի հուշարձան, Alphabet Park, Armenian Alphabet Alley]
+  shape: point
+  location: {value: {lat: 40.40878, lon: 44.37978}, source: "https://www.openstreetmap.org/way/591436092", note: "the field of letters as drawn; the item's own point is some 100 metres to the south-east"}
+  placed_in: {value: Armenia > Aragatsotn > Artashavan, source: "https://hy.wikipedia.org/wiki/Հայոց_այբուբենի_հուշարձան"}
+  stood: {from: "2005", source: "https://hy.wikipedia.org/wiki/Հայոց_այբուբենի_հուշարձան"}
+  construction:
+    - {from: "2005", until: "2005", source: "https://hy.wikipedia.org/wiki/Հայոց_այբուբենի_հուշարձան", note: "the letters"}
+    - {from: "2012", until: "2012", source: "https://en.wikipedia.org/wiki/Mount_Aragats", note: "the cross on the hill near by"}
+  maker:
+    - {value: Fred Afrikyan, role: architect, source: "https://hy.wikipedia.org/wiki/Հայոց_այբուբենի_հուշարձան", note: "the letters"}
+    - {value: Samvel Hakobyan, role: artist, source: "https://hy.wikipedia.org/wiki/Հայոց_այբուբենի_հուշարձան", note: "the statue of Mkhitar Gosh"}
+    - {value: Artush Papoyan, role: artist, source: "https://hy.wikipedia.org/wiki/Հայոց_այբուբենի_հուշարձան", note: "the statue of Anania Shirakatsi"}
+    - {value: Sargis Gharibyan, role: artist, source: "https://hy.wikipedia.org/wiki/Հայոց_այբուբենի_հուշարձան", note: "Hovhannes Tumanyan with Gikor, a boy of his story"}
+  commemorates: {value: Q11932, source: "https://hy.wikipedia.org/wiki/Հայոց_այբուբենի_հուշարձան", note: "1600 years of the letters"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/armenian-alphabet-monument", note: "a field beside the road, free, by Hyur Service's page read on 24 December 2026"}
+  visible: something
+  wikipedia_url: https://hy.wikipedia.org/wiki/Հայոց_այբուբենի_հուշարձան
+  picture: "Հայոց այբուբենի հուշարձան, Արտաշավան.JPG"
+kinds:
+  monuments-and-memorials: {type: monument}
+sources:
+  - "https://hy.wikipedia.org/wiki/Հայոց_այբուբենի_հուշարձան"
+  - "https://ru.wikipedia.org/wiki/Арташаван"
+  - "https://en.wikipedia.org/wiki/Mount_Aragats"
+  - "https://hy.wikipedia.org/wiki/Հայոց_այբուբենի_հուշակոթող_(Օշական)"
+  - "https://hyurservice.com/en/attractions-activities-armenia/armenian-alphabet-monument"
+  - "https://www.openstreetmap.org/way/591436092"
+unmodelled:
+  - fact: "The Armenian Alphabet Monument at Artashavan is the work of the architect Fred Afrikyan by the Armenian article and of Jim Torosyan by Hyur Service"
+    class: attributed-maker
+    missing: "a maker held by attribution, or two rival ones: maker says one known for certain"
+notes: |
+  The 39 letters of the Armenian alphabet, each a large carved stone, stand on a slope beside the road from Yerevan to Aparan with Mount Aragats behind. They
+  were put up in 2005 for 1600 years of the letters that Mesrop Mashtots made: 36 at first, three more in the Middle Ages.
+  Among them are statues of people of Armenian letters: Mashtots, Mkhitar Gosh, Anania Shirakatsi, Khachatur Abovian and Hovhannes Tumanyan. No page gives their
+  years.
+  On a hill near by stands a cross 33 m high, put up in 2012 of 1,711 small crosses, one for each year since Armenia became Christian; one is added every year.
+  Another monument of the alphabet, of 1962, stands at the entrance of Oshakan and is by Jim Torosyan.

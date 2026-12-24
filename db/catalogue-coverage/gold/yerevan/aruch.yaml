@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aruch
+ids: {wikidata: Q42872017}
+statements:
+  name: Aruch Cathedral
+  alias: [Արուճավանք, Aruchavank, Surb Grigor, Cathedral of Saint Gregory]
+  shape: point
+  location: {lat: 40.28911, lon: 44.08061}
+  placed_in: {value: Armenia > Aragatsotn > Aruch, source: "https://en.wikipedia.org/wiki/Aruchavank"}
+  stood: {from: "0666", source: "https://armeniahiddengems.aua.am/monument/kathoghike-cathedral-of-aruch/", note: "consecrated in that year. The English article has the works between 661 and 682; the Russian proposes 641, from the name of an emperor in the inscription, which others read as a later one"}
+  construction:
+    - {from: "0662", until: "0666", source: "https://armeniahiddengems.aua.am/monument/kathoghike-cathedral-of-aruch/", note: "the church, for Prince Grigor Mamikonian and his wife Heghine"}
+    - {until: "068X", source: "https://ru.wikipedia.org/wiki/Аруч", note: "the palace beside it; the English article has it with the church, by 682"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Aruchavank", note: "damaged by earthquakes and perhaps by its use as a fortress in the 16th and 17th centuries: the dome and its drum are gone, and no page says when they fell, only that it was before the repairs of the 1940s"}
+  dedicated_to: {value: Q309953, source: "https://ru.wikipedia.org/wiki/Аручаванк"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/aruch-cathedral", note: "every day 09:00-19:00 and free, by Hyur Service's page read on 24 December 2026"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Aruchavank
+  picture: "Swallows over Aruchavank.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/Aruchavank"
+  - "https://hy.wikipedia.org/wiki/Սուրբ_Գրիգոր_եկեղեցի_(Արուճ)"
+  - "https://ru.wikipedia.org/wiki/Аручаванк"
+  - "https://fr.wikipedia.org/wiki/Aruchavank"
+  - "https://en.wikipedia.org/wiki/Aruch"
+  - "https://ru.wikipedia.org/wiki/Аруч"
+  - "https://de.wikipedia.org/wiki/Aruch"
+  - "https://armeniahiddengems.aua.am/monument/kathoghike-cathedral-of-aruch/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/aruch-cathedral"
+  - "https://barevarmenia.com/faq/clothing-rules-in-armenia/"
+unmodelled:
+  - fact: "The painting of Christ in the apse of Aruch Cathedral has the name Stepanos under it, which is read as the painter's"
+    class: attributed-maker
+    missing: "a maker held by attribution, or two rival ones: maker says one known for certain"
+notes: |
+  One of the largest churches of early Armenia, on the plain west of Mount Aragats. The walls stand to their height and the hall is open to the sky where the
+  dome was.
+  Repairs of 1946 to 1948, by the American University of Armenia 1949 to 1959, left out the drum and the dome. Earlier ones were in 973 and the 15th century.
+  Christ, about 7 m tall, is painted in the apse, of whom only the lower part is left, and under him the twelve apostles.
+  South of it lie the foundations of the palace of Prince Grigor Mamikonian, two buildings, one with columns; they were dug out between 1947 and 1952.
+  Ruins of a caravanserai of the 13th century and of an old castle are in the village.
+  No page read tells of services here. Barev Armenia asks women to cover the knees and the hair in the churches of Armenia.

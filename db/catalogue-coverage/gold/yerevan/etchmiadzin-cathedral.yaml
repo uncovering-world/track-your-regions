@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: etchmiadzin-cathedral
+ids: {wikidata: Q1294648, whc: "1011-001"}
+statements:
+  name: Etchmiadzin Cathedral
+  alias: [Էջմիածնի Մայր Տաճար, Echmiadzin Cathedral, Mother Cathedral of Holy Etchmiadzin, Mother See of Holy Etchmiadzin, Մայր Աթոռ Սուրբ Էջմիածին]
+  shape: point
+  location: {lat: 40.16186, lon: 44.291}
+  placed_in: {value: Armenia > Armavir > Vagharshapat, source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral"}
+  part_of:
+    - {value: echmiatsin-and-zvartnots, role: component, source: "https://de.wikipedia.org/wiki/Kathedrale_und_Kirchen_von_Etschmiadsin_und_archäologische_Stätte_von_Swartnoz", note: "part 001, the cathedral with its monastery, 16.4 ha"}
+    - {value: etchmiadzin-and-zvartnots-day-trip, role: member, source: "https://hyurservice.com/en/attractions-activities-armenia/zvartnots-temple"}
+  stood:
+    - {from: "0484", source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "rebuilt from the foundations by Vahan Mamikonian; the articles write 483/4"}
+    - {from: "0303", until: "0483~", reason: demolished, source: "https://hy.wikipedia.org/wiki/Էջմիածնի_Մայր_Տաճար", note: "the first church, by tradition of 301 to 303. Shapur II's army all but destroyed it about 363 and it was only mended; Vahan Mamikonian pulled it down to build the present one"}
+  construction:
+    - {from: "0301", until: "0303", source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "the first church, by tradition the work of Gregory the Illuminator"}
+    - {from: "0483", until: "0484", source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "the core of the present building, given by Vahan Mamikonian, governor of Persian Armenia"}
+    - {from: "0618", until: "0620~", source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "the dome in stone, under Catholicos Komitas Aghtsetsi: 618 by Sebeos, about 620 by the scholar Armen Kazaryan, who holds much of the drum to be of that time and its upper zone of the 17th century"}
+    - {from: "1654", until: "1658", source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "the great bell tower at the west door, begun by Catholicos Pilipos and finished by Hakob IV, paid for by Anton Chelebi; another passage of the article has it built in 1653 and 1654"}
+    - {from: "1664", until: "1664", source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "the paintings of the bell tower"}
+    - {from: "1682", until: "1682", source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "the three small belfries on the south, east and north arms, under Catholicos Yeghiazar"}
+    - {from: "1712", until: "1721", source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "wall paintings inside; those of the dome and a Mother of God under the altar are left. Others of the Hovnatanian family painted here through the 18th century and in the 19th"}
+    - {from: "1868", until: "1868", source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "the sacristy at the east end, a room of relics and a museum, under Catholicos Gevorg IV; the Armenian article on the museum has 1869"}
+    - {from: "1889", until: "1889", source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "the wooden doors, carved in Tiflis; the German article has 1888"}
+    - {from: "1923", until: "", source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "the south apse, which fell in December 1923 with its belfry and was put up again under Toros Toramanian; the year it was done is not given, and the German article has the fall in 1921"}
+    - {until: "1958", source: "https://en.wikipedia.org/wiki/Rafayel_Israyelian", note: "the main altar"}
+    - {until: "1962", source: "https://en.wikipedia.org/wiki/Rafayel_Israyelian", note: "the Altar of Descent, at the place where Christ came down by the legend"}
+    - {until: "2024", source: "https://armenpress.am/hy/article/1200999", note: "the south belfry taken down whole and built anew, in the restoration begun in 2012"}
+  maker:
+    - {value: Sahak Hizanetsi, role: builder, source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "led the craftsmen of the great bell tower"}
+    - {value: Stepanos Lehatsi, role: artist, source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "the bell tower's paintings, 1664"}
+    - {value: Naghash Hovnatan, role: artist, source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "the paintings of 1712-1721"}
+    - {value: Rafael Israelyan, role: architect, source: "https://en.wikipedia.org/wiki/Rafayel_Israyelian", note: "the two altars; the article writes Israyelian"}
+  use:
+    - {value: seat of the Catholicos, from: "1441", source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "a church council of that year brought the seat back"}
+    - {value: seat of the Catholicos, from: "0303", until: "0484~", source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "the seat went to Dvin some time in the 460s or 470s, or in 484"}
+    - {value: fire temple, from: "0450", until: "", source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "set up inside it by Yazdegerd II of Persia; the hearth was dug out under the altar in the 1950s, and some scholars doubt that it was one"}
+  dedicated_to: {value: Q345, source: "https://www.panorama.am/am/news/2024/09/13/Մայր-տաճար/3052381", note: "the Mother of God: it was consecrated on the Saturday before her Assumption, and the German article says the same"}
+  closure: {from: "2017", until: "2024-09-29", source: "https://armenpress.am/hy/article/1200999", note: "its doors were shut in the restoration. It was consecrated again on the evening of 27 September 2024, and the high altar anointed on the 29th"}
+  access: {value: open, source: "https://www.armenianchurch.org/hy/news/28-11-2026/12331", note: "a church in use: the liturgy was held in it on 28 November 2026. Every day 07:00-20:00 and free, by Hyur Service, read on 24 December 2026"}
+  visible: something
+  address: "Mother See of Holy Etchmiadzin, 1101 Vagharshapat"
+  website: https://www.armenianchurch.org/
+  wikipedia_url: https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral
+  picture: "Etchmiadzin 2025-3.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral"
+  - "https://hy.wikipedia.org/wiki/Էջմիածնի_Մայր_Տաճար"
+  - "https://ru.wikipedia.org/wiki/Эчмиадзинский_кафедральный_собор"
+  - "https://de.wikipedia.org/wiki/Kathedrale_und_Kirchen_von_Etschmiadsin_und_archäologische_Stätte_von_Swartnoz"
+  - "https://armenpress.am/hy/article/1200999"
+  - "https://www.armenianchurch.org/hy/news/29-09-2024/11684"
+  - "https://www.armenianchurch.org/hy/news/28-11-2026/12331"
+  - "https://www.panorama.am/am/news/2024/09/13/Մայր-տաճար/3052381"
+  - "https://hyurservice.com/en/attractions-activities-armenia/mother-cathedral-holy-etchmiadzin"
+  - "https://www.armenianchurch.org/en/Museums-at-the-Mother-See"
+  - "https://armeniahiddengems.aua.am/monument/mother-cathedral-of-etchmiadzin/"
+  - "https://en.wikipedia.org/wiki/Rafayel_Israyelian"
+  - "https://hyurservice.com/en/attractions-activities-armenia/zvartnots-temple"
+  - "https://de.wikipedia.org/wiki/Kathedrale_von_Etschmiadsin"
+  - "https://hy.wikipedia.org/wiki/Էջմիածնի_Մայր_Տաճարի_թանգարան"
+  - "https://www.armenianchurch.org/hy/Ալեք-և-Մարի-Մանուկյան-Գանձատուն/"
+  - "https://barevarmenia.com/faq/clothing-rules-in-armenia/"
+unmodelled:
+  - fact: "The reliefs of the great bell tower of Etchmiadzin Cathedral are given to a carver Zakare only tentatively"
+    class: attributed-maker
+    missing: "a maker held by attribution, or two rival ones: maker says one known for certain"
+  - fact: "The catholicoi of the Armenian Church have lived beside Etchmiadzin Cathedral since 1441; Khoren I was murdered by the secret police in April 1938"
+    class: person-tie
+    missing: "a person's tie to a place he lived in and to the place of burial, and when it ended"
+notes: |
+  The mother church of the Armenian Apostolic Church, in the middle of the court of the Mother See, where the Catholicos of All Armenians lives. It is open
+  again: a restoration went on from 2012, and the doors were shut from 2017 until 29 September 2024. The tower at the south was rebuilt, the floor laid anew in
+  marble, and roof, dome and belfries mended; the chief architect was Amiran Badishyan (Panorama, September 2024).
+  By the legend Christ came down from heaven and struck the ground with a golden hammer to show Gregory the Illuminator the place: Etchmiadzin is "the
+  Only-Begotten descended". The feast of the cathedral is on the 64th day after Easter by the Armenian article and on the Saturday before the Assumption by
+  Panorama.
+  Digs of 1955-56 and 1959 under Alexander Sahinian found the bases of an older church below the floor. Whether that was a basilica or had a dome is argued
+  over.
+  Shah Abbas I had it plundered in 1604, and some of its stones are still in a church of New Julfa in Isfahan. In August 1938 the authorities of Soviet Armenia
+  resolved to close it; Stalin did not back them, and it was not done.
+  It measures 33 by 30 m by the English article and 22.55 by 20.72 m by the American University of Armenia's page, and the dome rises to about 34 m. Rooms at
+  its east end were the cathedral's museum: in 2018 most of what was shown there went to the Treasury House, which has a file of its own.
+  Barev Armenia asks women to cover the knees and the hair in the churches of Armenia; no page read bars one of another faith.

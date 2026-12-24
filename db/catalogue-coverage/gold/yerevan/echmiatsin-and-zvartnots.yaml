@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: echmiatsin-and-zvartnots
+ids: {wikidata: Q22026170, whc: "1011"}
+statements:
+  name: Cathedral and Churches of Echmiatsin and the Archaeological Site of Zvartnots
+  shape: none
+  placed_in: {value: Armenia > Armavir > Vagharshapat, source: "https://de.wikipedia.org/wiki/Kathedrale_und_Kirchen_von_Etschmiadsin_und_archäologische_Stätte_von_Swartnoz"}
+  visible: something
+  wikipedia_url: https://de.wikipedia.org/wiki/Kathedrale_und_Kirchen_von_Etschmiadsin_und_archäologische_Stätte_von_Swartnoz
+  picture: "Ejmiadzin Cathedral2.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2000", source: "https://de.wikipedia.org/wiki/Kathedrale_und_Kirchen_von_Etschmiadsin_und_archäologische_Stätte_von_Swartnoz"}
+    criterion: [ii, iii]
+    area_ha: {value: 74.3, source: "https://de.wikipedia.org/wiki/Kathedrale_und_Kirchen_von_Etschmiadsin_und_archäologische_Stätte_von_Swartnoz", note: "the figure of the text; the areas the article lists for the six parts are 16.4, 0.4, 11.4, 19.2, 6.2 and 18.8 ha, which make 72.4"}
+sources:
+  - "https://de.wikipedia.org/wiki/Kathedrale_und_Kirchen_von_Etschmiadsin_und_archäologische_Stätte_von_Swartnoz"
+  - "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral"
+  - "https://hy.wikipedia.org/wiki/Սուրբ_Շողակաթ_եկեղեցի_(Վաղարշապատ)"
+unmodelled: []
+notes: |
+  A property of six parts in and near Vagharshapat, the town also called Etchmiadzin: the cathedral with its monastery (001), the Church of Saint Gayane (002),
+  the cemetery of the congregation (003), the Church of Saint Hripsime (004), the Church of Shoghakat (005) and the site of Zvartnots (006). The cemetery has no
+  file.
+  Shoghakat is one of them: the German article's table lists it, and so do the articles on the church and on the cathedral.
+  The first three parts share a buffer zone of 31 ha and Zvartnots has one of 24 ha; Saint Hripsime and Shoghakat share a third, whose size the article does not
+  have, so no page read gives the whole.
+  The cathedral and the churches are in use; Zvartnots is a ruin with a museum.

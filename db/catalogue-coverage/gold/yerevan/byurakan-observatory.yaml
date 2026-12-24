@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: byurakan-observatory
+ids: {wikidata: Q1018734}
+statements:
+  name: Byurakan Observatory
+  alias: [Բյուրականի աստղադիտարան, Byurakan Astrophysical Observatory, BAO]
+  shape: point
+  location: {lat: 40.33028, lon: 44.27333}
+  placed_in: {value: Armenia > Aragatsotn > Byurakan, source: "https://www.bao.am/about/contacts.php"}
+  founded: {from: "1946", source: "https://www.bao.am/about/history.php", note: "by Victor Ambartsumian; opened with a conference on 19 September 1956"}
+  stood: {from: "1950", source: "https://www.bao.am/about/museum/museum.php", note: "the first building taken into use, the house of Ambartsumian; the domes and the main building followed in 1951-1955"}
+  construction:
+    - {from: "1946", until: "1955", source: "https://www.bao.am/about/history.php", note: "the main building, the hotel and the first towers"}
+    - {from: "1960", until: "1960", source: "https://www.bao.am/about/history.php", note: "the Schmidt telescope of 1 m set up"}
+    - {until: "1976-10", source: "https://www.bao.am/about/history.php", note: "the telescope of 2.6 m; the Armenian article has it at work from 1975"}
+  maker: {value: Samvel Safarian, role: architect, source: "https://www.bao.am/about/history.php"}
+  use:
+    - {value: observatory, from: "1946", source: "https://www.bao.am/about/history.php"}
+    - {value: museum, from: "1998", source: "https://www.bao.am/about/museum/museum.php", note: "the Ambartsumian House-Museum on the grounds, opened for 90 years from his birth"}
+    - {value: dwelling, from: "1950", until: "1996-08-12", source: "https://www.bao.am/about/museum/museum.php", note: "the same house, where Ambartsumian lived until his death"}
+  access: {value: open, source: "https://www.bao.am/visits/tours.php", note: "on a tour that is booked before, by telephone 091 195903; the page was read on 24 December 2026. Hyur Service, read on the same day, gives evenings from 20:00 to midnight, 9 euros, by reservation"}
+  visible: something
+  address: {value: "Byurakan 0213, Aragatsotn", source: "https://www.bao.am/about/contacts.php"}
+  website: "https://www.bao.am/"
+  wikipedia_url: https://en.wikipedia.org/wiki/Byurakan_Observatory
+  picture: "Byurakan 2.jpg"
+kinds:
+  observatories-and-planetariums: {}
+  historic-houses: {}
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://en.wikipedia.org/wiki/Byurakan_Observatory"
+  - "https://hy.wikipedia.org/wiki/Բյուրականի_աստղադիտարան"
+  - "https://ru.wikipedia.org/wiki/Бюраканская_астрофизическая_обсерватория"
+  - "https://en.wikipedia.org/wiki/Victor_Ambartsumian"
+  - "https://www.bao.am/about/history.php"
+  - "https://www.bao.am/about/museum/museum.php"
+  - "https://www.bao.am/about/dendropark/dendropark.php"
+  - "https://www.bao.am/visits/tours.php"
+  - "https://www.bao.am/visits/visits.php"
+  - "https://www.bao.am/about/contacts.php"
+  - "https://www.bao.am/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/byurakan-astrophysical-observatory"
+  - "https://absolutearmenia.com/aragatsotn-places-to-visit/"
+unmodelled:
+  - fact: "Victor Ambartsumian lived in his house at Byurakan Observatory from 1950 until he died there on 12 August 1996, and is buried on the grounds"
+    class: person-tie
+    missing: "a person's tie to a place he lived in and to the place of burial, and when it ended"
+notes: |
+  The observatory of the National Academy of Sciences on the south slope of Mount Aragats, one of the chief ones of the Soviet Union. Stellar associations were found here in 1947, and the
+  survey that Benjamin Markarian began in 1965 found the 1,500 galaxies that bear his name; its plates are in the Memory of the World register.
+  A tour can take in the grounds, the house-museum, the cemetery where Ambartsumian, his family and other astronomers lie, the telescope of 2.6 m, a planetarium, and at night the sky through a small telescope.
+  In the house a visitor sees his study with a library of more than 3,000 books, and upstairs the bedrooms. Schoolchildren go in free.
+  The gardens, about 30 ha with 80 kinds of trees and plants, have been a dendropark since 2017.
+  It has borne Ambartsumian's name since 1998.

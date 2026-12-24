@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: saint-marine-church
+ids: {wikidata: Q3851640}
+statements:
+  name: Saint Marine Church
+  alias: [Saint Mariane Church, Սուրբ Մարիանե եկեղեցի, Surb Mariane, Saint Marianeh Church]
+  shape: point
+  location: {lat: 40.30093, lon: 44.361}
+  placed_in: {value: Armenia > Aragatsotn > Ashtarak, source: "https://en.wikipedia.org/wiki/Saint_Marianeh_Church,_Ashtarak"}
+  within: {value: ashtarak, source: "https://en.wikipedia.org/wiki/Saint_Marianeh_Church,_Ashtarak"}
+  stood: {from: "1281", source: "https://hy.wikipedia.org/wiki/Սուրբ_Մարիանե_եկեղեցի_(Աշտարակ)", note: "the English article has 1271, or 1281 by some of its sources; the Russian says that it is first named in 1281 and is a few years older"}
+  construction:
+    - {until: "1281", source: "https://hy.wikipedia.org/wiki/Սուրբ_Մարիանե_եկեղեցի_(Աշտարակ)", note: "the church"}
+    - {from: "1838", until: "1838", source: "https://hy.wikipedia.org/wiki/Սուրբ_Մարիանե_եկեղեցի_(Աշտարակ)", note: "the belfry over the south arm; the Russian article has 1836, and the Armenian one on the town 1839"}
+  use: {value: monastery, until: "15XX", source: "https://ru.wikipedia.org/wiki/Церковь_Святой_Марине_(Аштарак)", note: "of men"}
+  dedicated_to: {value: Q297742, source: "https://ru.wikipedia.org/wiki/Церковь_Святой_Марине_(Аштарак)", note: "Marina of Antioch; other pages call the saint Mariane"}
+  access: {value: open, source: "https://www.armenianchurch.org/hy/տեսանյութեր/ashtarak-22-09/6018", note: "a church in use: its day of pilgrimage was kept on 22 September 2026, by the title of the Mother See's film; the town's Armenian article calls it a working church too"}
+  visible: something
+  address: {value: "Smbat Shahaziz Street, Ashtarak", source: "https://en.wikipedia.org/wiki/Saint_Marianeh_Church,_Ashtarak"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Saint_Marianeh_Church,_Ashtarak"
+  picture: "Saint Mariane Church of Ashtarak.JPG"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Saint_Marianeh_Church,_Ashtarak"
+  - "https://hy.wikipedia.org/wiki/Սուրբ_Մարիանե_եկեղեցի_(Աշտարակ)"
+  - "https://ru.wikipedia.org/wiki/Церковь_Святой_Марине_(Аштарак)"
+  - "https://hy.wikipedia.org/wiki/Աշտարակ_(քաղաք)"
+  - "https://www.armenianchurch.org/hy/տեսանյութեր/ashtarak-22-09/6018"
+  - "https://www.armenianchurch.org/hy/տեսանյութեր/ashtarak-27-04-2026/5894"
+  - "https://barevarmenia.com/faq/clothing-rules-in-armenia/"
+unmodelled: []
+notes: |
+  The parish church in the middle of the town, of brown tuff, 11.45 by 8.88 m, with a high pointed dome on a drum of ten sides. A sundial is on the south front.
+  In 1950 the facing of the walls and the drum was made good and the roof tiled anew. Beside it stands a large church begun in 1905 and never finished; work on
+  it was taken up again in 1999 (the Armenian article on the town, which has the old church pulled down for it, though this one stands). By the English article
+  it is the second seat of the Diocese of Aragatsotn. Pieces of an old wall of rough basalt are round it.
+  A carved cross stone of the 13th century is on a pedestal near by.
+  In April 2026 the Red Gospel was brought here for worshippers.
+  No page read gives hours. Barev Armenia asks women to cover the knees and the hair in the churches of Armenia.
