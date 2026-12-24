@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: royal-barges-museum
+ids: {wikidata: Q4924562}
+statements:
+  name: National Museum of Royal Barges
+  alias: [Royal Barge National Museum, Royal Barges Museum, พิพิธภัณฑสถานแห่งชาติ เรือพระราชพิธี]
+  shape: point
+  location: {lat: 13.76167, lon: 100.48442}
+  placed_in: Thailand > Bangkok
+  use:
+    - {value: dry dock, until: "", source: "https://en.wikipedia.org/wiki/National_Museum_of_Royal_Barges", note: "for barges and warships, under the royal household and the navy; bombed in the Second World War"}
+    - {value: museum, from: "1974", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_เรือพระราชพิธี", note: "made a national museum, by the German article too; the English one has 1972. The barges are still launched from it for processions"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/bangkok/royal-barges-national-museum", note: "9:00-16:30 daily (updated in October 2026); to 17:00 by Wikivoyage and by Love Thailand, which has 100 baht for foreigners and 20 for Thais (https://www.lovethailand.org/travel/en/17-Bangkok/860-National-Museum-of-Royal-Barges.html, updated about a year before December 2026)"}
+  season_rule: {value: "Closed on New Year's Day and at Songkran in April", source: "https://www.lovethailand.org/travel/en/17-Bangkok/860-National-Museum-of-Royal-Barges.html"}
+  visible: something
+  address: "80/1 Arun Amarin Road, Bangkok Noi, Bangkok"
+  website: "https://www.finearts.go.th/museumroyalbarges"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Museum_of_Royal_Barges"
+  founded: {from: "1974", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_เรือพระราชพิธี", note: "1972 by the English article"}
+  stood: true
+  picture: "Royal Barge National Museum - Bangkok.JPG"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Museum_of_Royal_Barges"
+  - "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_เรือพระราชพิธี"
+  - "https://de.wikipedia.org/wiki/Königliches_Barkenmuseum"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Thonburi"
+  - "https://www.lovethailand.org/travel/en/17-Bangkok/860-National-Museum-of-Royal-Barges.html"
+  - "https://www.finearts.go.th/museumroyalbarges"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/royal-barges-national-museum"
+  - "https://www.khaosodenglish.com/featured/2026/11/06/thailands-majestic-royal-barge-procession-returns-to-chao-phraya-river/"
+  - "https://www.tatnews.org/2026/10/gilded-barges-on-the-river-of-kings/"
+unmodelled: []
+notes: |
+  A boathouse on the Bangkok Noi canal where eight of the 52 barges of the royal procession lie on show, carved, gilded and set with glass. The greatest are the Suphannahong, with the head of a golden swan, 46 m long and made in 1911,
+  the Anantanakkharat with its many-headed serpent, the Anekkachatphuchong, and the Narai Song Suban, made in the reign of King Bhumibol. The Fine Arts Department has repaired them since the war.
+  The boathouse is older than the war, but no page read dates it.
+  Paddles, thrones and the dress of the oarsmen are shown too.
+  The last procession was on 6 November 2026: the king and queen went down the river in the Suphannahong to take robes to the monks of Wat Arun, with 2,200 men and the whole fleet of 52. When a procession is due, the barges are away from the museum for the rehearsals.
+  Most visitors come by longtail boat on a tour of the canals. On foot the way from the Phra Pin Klao Bridge leads through narrow lanes of houses.

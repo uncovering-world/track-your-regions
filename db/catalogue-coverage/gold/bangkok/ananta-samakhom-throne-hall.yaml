@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ananta-samakhom-throne-hall
+ids: {wikidata: Q485954}
+statements:
+  name: Ananta Samakhom Throne Hall
+  alias: [Anantasamakhom Throne Hall, พระที่นั่งอนันตสมาคม]
+  shape: point
+  location: {lat: 13.77167, lon: 100.51306}
+  placed_in: Thailand > Bangkok
+  part_of: {value: dusit-palace, role: feature, source: "https://en.wikipedia.org/wiki/Ananta_Samakhom_Throne_Hall", note: "\"a royal reception hall in Dusit Palace\""}
+  construction: {from: "1908-11-11", until: "1915", source: "https://en.wikipedia.org/wiki/Ananta_Samakhom_Throne_Hall", note: "begun by Rama V and finished under Rama VI"}
+  maker:
+    - {value: Mario Tamagno, role: architect, source: "https://en.wikipedia.org/wiki/Ananta_Samakhom_Throne_Hall"}
+    - {value: Annibale Rigotti, role: architect, source: "https://en.wikipedia.org/wiki/Ananta_Samakhom_Throne_Hall"}
+    - {value: C. Sandreczki, role: architect, source: "https://en.wikipedia.org/wiki/Ananta_Samakhom_Throne_Hall", note: "the first design; the two Italians took over much of the work"}
+    - {value: Vittorio Novi, role: artist, source: "https://en.wikipedia.org/wiki/Ananta_Samakhom_Throne_Hall", note: "sculptor"}
+    - {value: Galileo Chini, role: artist, source: "https://en.wikipedia.org/wiki/Ananta_Samakhom_Throne_Hall", note: "the frescoes of the domes and walls"}
+    - {value: Carlo Riguli, role: artist, source: "https://en.wikipedia.org/wiki/Ananta_Samakhom_Throne_Hall", note: "the frescoes, with Chini"}
+  use:
+    - {value: throne hall, from: "1915", until: "1932-06", source: "https://en.wikipedia.org/wiki/Ananta_Samakhom_Throne_Hall"}
+    - {value: parliament, from: "1932-06-28", until: "1974", source: "https://en.wikipedia.org/wiki/Ananta_Samakhom_Throne_Hall"}
+    - {value: throne hall, from: "1974", source: "https://en.wikipedia.org/wiki/Ananta_Samakhom_Throne_Hall", note: "given back to the court; for state ceremonies"}
+    - {value: museum, until: "2017-10-01", source: "https://en.wikipedia.org/wiki/Ananta_Samakhom_Throne_Hall", note: "the Arts of the Kingdom, works of the Queen Sirikit Institute; no page read dates its start"}
+  access: {value: none, source: "https://nashaplaneta.net/asia/thai/bangkok-dostoprimechatelnosti-muzei-ananta-samakhom", note: "\"closed as of 2026\", and whether the museum will open again is not known; in April 2025 \"no visits are currently permitted\" (https://theo-courant.com/en/bangkok-sights-ananta-samakhom-throne-hall/). The front is seen from the Royal Plaza"}
+  closure: {from: "2017-10-01", source: "https://en.wikipedia.org/wiki/Ananta_Samakhom_Throne_Hall", note: "\"indefinitely\", for repairs; an official of the institute said that there was no date of reopening (https://www.khaosodenglish.com/news/2017/09/13/ananta-samakhom-throne-hall-close-indefinitely/)"}
+  visible: something
+  address: "71 U-Thong Nai Alley, Dusit, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ananta_Samakhom_Throne_Hall"
+  stood: {from: "1915", source: "https://en.wikipedia.org/wiki/Ananta_Samakhom_Throne_Hall", note: "finished; the Thai infobox has it inaugurated on 11 January 2459 of the Buddhist era"}
+  picture: "Ananta Samakhom Throne Hall P1120854.JPG"
+kinds:
+  architecture: {}
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ananta_Samakhom_Throne_Hall"
+  - "https://th.wikipedia.org/wiki/พระที่นั่งอนันตสมาคม"
+  - "https://de.wikipedia.org/wiki/Anantasamakhom-Thronhalle"
+  - "https://en.wikipedia.org/wiki/Dusit_Palace"
+  - "https://www.khaosodenglish.com/news/2017/09/13/ananta-samakhom-throne-hall-close-indefinitely/"
+  - "https://theo-courant.com/en/bangkok-sights-ananta-samakhom-throne-hall/"
+  - "https://nashaplaneta.net/asia/thai/bangkok-dostoprimechatelnosti-muzei-ananta-samakhom"
+unmodelled: []
+notes: |
+  A domed hall of white Carrara marble at the head of the Royal Plaza, in the manner of the Italian Renaissance, 112.5 m long, 49.5 m wide and 49.5 m high, with one great dome and six small ones.
+  Carlo Allegri and G. E. Gollo were its engineers, and Novi's nephew Rudolfo Nolli worked with him. Two Siamese officials, Chao Phraya Yommarat and Phraya Prachakorn Kitvicharn, ran the works.
+  The German article gives a height of 47.5 m. The frescoes tell the history of the Chakri kings from the first reign to the sixth.
+  The name was taken from a hall of Rama IV in the Grand Palace that had been pulled down.
+  In the revolution of 24 to 27 June 1932 the People's Party had its headquarters here and held princes and ministers as hostages. The first parliament met in it on 28 June,
+  and the first permanent constitution was granted here on 10 December of that year.
+  The exhibition was to go to Ayutthaya province when the hall was closed. East of it stands a Thai pavilion with nine spires, the Ruean Yot Borom Mangalanusarani, built from 2014 to 2016. The dress rules and tickets that guides still print are of the years before 2017.

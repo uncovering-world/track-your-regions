@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: siriraj-medical-museum
+ids: {wikidata: Q7530338}
+statements:
+  name: Siriraj Medical Museum
+  alias: [Siriraj Museums, Museum of Death, พิพิธภัณฑ์การแพทย์ศิริราช]
+  shape: point
+  location: {lat: 13.75793, lon: 100.48585}
+  placed_in: Thailand > Bangkok
+  use: {value: museum, source: "https://en.wikipedia.org/wiki/Siriraj_Medical_Museum", note: "in the hospital, for its students and the public"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/bangkok/siriraj-medical-museum", note: "10:00-17:00; one ticket for it and the Siriraj Bimuksthan Museum, 300 baht for foreigners, 100 for Thais, 50 under 18 (updated in October 2026). Tickets are sold until 16:00, and the anatomy rooms close at 16:30. No photographs. The museum's own site has the same hours (https://www2.si.mahidol.ac.th/museum/visit); Wikivoyage's 40 baht is an old price"}
+  season_rule: {value: "Closed on Tuesdays and public holidays", source: "https://www.visitthailandtoday.com/temples-culture/bangkok/siriraj-medical-museum"}
+  visible: something
+  address: "Siriraj Hospital, 2 Wang Lang Road, Bangkok Noi, Bangkok"
+  website: "https://www2.si.mahidol.ac.th/museum/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Siriraj_Medical_Museum"
+  stood: true
+  picture: "Siriraj Medical Museum entrance (2022).jpg"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Siriraj_Medical_Museum"
+  - "https://th.wikipedia.org/wiki/พิพิธภัณฑ์การแพทย์ศิริราช"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Thonburi"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/siriraj-medical-museum"
+  - "https://www2.si.mahidol.ac.th/museum/visit"
+unmodelled: []
+notes: |
+  The teaching collections of the great hospital on the river, opened to the public. Five stand together: the Ellis museum of pathology, the Songkran Niyomsan museum of forensic medicine, the museum of parasites, the Congdon museum of anatomy
+  and the Sood Sangvichien prehistoric museum. Bodies and parts of bodies, murder weapons and children born joined together are shown plainly; it is not for everyone.
+  The pathology collection of Professor Ellis was the first and the prehistoric museum was opened in 1972; no page read dates the beginning of the whole, nor the hospital building it is in.
+  The forensic museum is the one people come for. For some sixty years it showed the mummy of Si Ouey, executed in 1959 as a murderer of children and a cannibal. The people of the district he had lived in asked for a burial and called the display undignified; the body was taken out in 2019 and cremated on 23 July 2020.
+  The Siriraj Bimuksthan Museum by the river tells of the hospital, of the Rear Palace whose ground it stands on, and of the old medicine of Siam. A museum for touching, made for the blind, was added in 2013 and is now closed for rebuilding, by the Thai article.

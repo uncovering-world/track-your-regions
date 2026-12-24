@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-suwannaram
+ids: {wikidata: Q1416391}
+statements:
+  name: Wat Suwannaram
+  alias: [Wat Thong, Wat Suwan, วัดสุวรรณาราม]
+  shape: area
+  location: {lat: 13.76331, lon: 100.47683}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {from: "1782", until: "1809", source: "https://th.wikipedia.org/wiki/วัดสุวรรณารามราชวรวิหาร", note: "built anew by Rama I, whose years https://en.wikipedia.org/wiki/Phutthayotfa_Chulalok gives; the ordination hall is in the manner of his reign"}
+    - {from: "1851", until: "1868", source: "https://th.wikipedia.org/wiki/วัดสุวรรณารามราชวรวิหาร", note: "the wihan, of the reign of Rama IV, whose years https://en.wikipedia.org/wiki/Mongkut gives"}
+  maker:
+    - {value: Luang Wichit Chetsada (Thong Yu), role: artist, source: "https://th.wikipedia.org/wiki/วัดสุวรรณารามราชวรวิหาร", note: "wall paintings under Rama III, among them the tale of Prince Nemi; the temple was repaired then, in 1831 by the German article"}
+    - {value: Luang Seni Borirak (Khong Pae), role: artist, source: "https://th.wikipedia.org/wiki/วัดสุวรรณารามราชวรวิหาร", note: "wall paintings, among them the tale of Prince Mahosadha"}
+  use: {value: temple, source: "https://en.wikipedia.org/wiki/Wat_Suwannaram", note: "royal, of the second class"}
+  access: {value: open, source: "https://th.wikipedia.org/wiki/วัดสุวรรณารามราชวรวิหาร", note: "8:00-18:00 daily by the infobox; no price is named. Shoulders and knees covered, shoes off before any hall, as at every temple of the city (https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide). No page read says that visitors of other faiths are kept out"}
+  visible: something
+  address: "33 Soi Charan Sanit Wong 32, Siriraj, Bangkok Noi, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Suwannaram"
+  stood: {from: "1795~", source: "https://th.wikipedia.org/wiki/วัดสุวรรณารามราชวรวิหาร", note: "built anew in the reign of Rama I, 1782 to 1809; no page read gives a nearer year"}
+  picture: "พระอุโบสถวัดสุวรรณารามราชวรวิหาร.jpg"
+  outline: {osm: way/333227705}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Suwannaram"
+  - "https://th.wikipedia.org/wiki/วัดสุวรรณารามราชวรวิหาร"
+  - "https://de.wikipedia.org/wiki/Wat_Suwannaram"
+  - "https://en.wikipedia.org/wiki/Phutthayotfa_Chulalok"
+  - "https://en.wikipedia.org/wiki/Mongkut"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Thonburi"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+unmodelled: []
+notes: |
+  A quiet temple on the Bangkok Noi canal with some of the finest wall paintings of the third reign, four fifths of them well kept. Two masters painted side by side as rivals, each behind a cloth until he had done: the last ten lives of the Buddha on the sides, and Mara's defeat over the door.
+  The seated Buddha of the hall is of the Sukhothai time and was brought here from Sukhothai. People who had a wish granted by it run three times round the hall neighing like horses.
+  The older temple here was Wat Thong, of the Ayutthaya period, whose builder is not known. Under King Taksin Burmese prisoners were put to death here. Until the fifth reign princes and high officials were cremated on the ground.
+  Next to it is Ban Bu, the last community of the city that works bronze by hand.

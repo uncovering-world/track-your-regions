@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: brown-sugar
+statements:
+  name: Brown Sugar
+  alias: [Brown Sugar The Jazz Boutique, Brown Sugar Bangkok]
+  shape: point
+  location: {value: {lat: 13.74004, lon: 100.51403}, source: "https://www.visitthailandtoday.com/nightlife/bangkok/brown-sugar", note: "the point the page's own data gives"}
+  placed_in: Thailand > Bangkok
+  use: {value: live music bar, source: "https://www.visitthailandtoday.com/nightlife/bangkok/brown-sugar", note: "here in Soi Nana of Chinatown; no page read dates the move"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/nightlife/bangkok/brown-sugar", note: "17:00-1:00, Fridays and Saturdays to 2:00; no charge at the door by a visitor the page quotes (updated in October 2026)"}
+  season_rule: {value: "Closed on Mondays", source: "https://www.visitthailandtoday.com/nightlife/bangkok/brown-sugar"}
+  visible: something
+  address: "18 Soi Nana, Pom Prap, Pom Prap Sattru Phai, Bangkok"
+  stood: true
+  picture: {rule: "A band on the stage of Brown Sugar in Soi Nana, or its front with its name", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://www.visitthailandtoday.com/nightlife/bangkok/brown-sugar"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Siam_Square"
+unmodelled: []
+notes: |
+  One of the old jazz bars of Bangkok, with house bands that play jazz, soul and pop. It has several levels, with a gallery and balconies that look down on the main floor.
+  Older guides send people to 231/19-20 Sarasin Road, which it has left. No page read dates the bar, its move or the house it is in. It trades today in the small Soi Nana of Chinatown, which is not the Nana of Sukhumvit.

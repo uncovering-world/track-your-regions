@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santichaiprakan-park
+ids: {wikidata: Q13022379}
+statements:
+  name: Santichaiprakan Park
+  alias: [Santichaiprakarn Park, Santi Chai Prakan Park, สวนสันติชัยปราการ]
+  shape: area
+  location: {lat: 13.76377, lon: 100.49609}
+  placed_in: Thailand > Bangkok
+  within:
+    - {value: banglamphu, source: "https://en.wikipedia.org/wiki/Bang_Lamphu", note: "\"the local Santi Chai Prakan Park\" of the quarter"}
+    - {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "round Phra Sumen Fort in Chana Songkhram subdistrict, which the page counts to the outer island"}
+  part_of: {value: rattanakosin-walk, role: member, ordinal: 7, source: "https://en.wikivoyage.org/wiki/Rattanakosin_Tour"}
+  construction: {until: "1999-12-05", source: "https://th.wikipedia.org/wiki/สวนสันติชัยปราการ", note: "the park, the Santichaiprakan Pavilion and the royal pier, for the 72nd birthday of King Bhumibol. The article ties the pavilion to his 60th birthday, the Thai one to the 72nd"}
+  use: {value: public park, from: "1999-12-05", source: "https://th.wikipedia.org/wiki/สวนสันติชัยปราการ"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road", note: "5:00-22:00 daily, free; to 21:00 by the infoboxes of both articles; 8:00-21:00 by a guide of September 2026 (https://www.visitthailandtoday.com/temples-culture/bangkok/phra-sumen-fort), which names a ban on smoking and alcohol"}
+  visible: something
+  address: "Phra Athit Road, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Santichaiprakarn_Park"
+  stood: {from: "1999-12-05", source: "https://th.wikipedia.org/wiki/สวนสันติชัยปราการ", note: "opened"}
+  picture: "Bangkokphrasumenfort03.jpg"
+  outline: {osm: way/198399091}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Santichaiprakarn_Park"
+  - "https://th.wikipedia.org/wiki/สวนสันติชัยปราการ"
+  - "https://en.wikipedia.org/wiki/Bang_Lamphu"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/phra-sumen-fort"
+  - "https://en.wikivoyage.org/wiki/Rattanakosin_Tour"
+unmodelled: []
+notes: |
+  A small riverside park of about 8 rai round Phra Sumen Fort, with a view of the Rama VIII Bridge. King Bhumibol gave it its name, the fortress of victory for peace.
+  People do aerobics and tai chi here in the evening, and Loy Krathong and Songkran are kept in it. From its bank the procession of the royal barges is seen.
+  The last lamphu tree of the quarter that is named for it stood here. It died of the floods of 2011, and the city cut it down to the stump.

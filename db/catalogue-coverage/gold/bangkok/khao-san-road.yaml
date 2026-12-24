@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khao-san-road
+ids: {wikidata: Q1203550}
+statements:
+  name: Khao San Road
+  alias: [Khaosan Road, Thanon Khao San, ถนนข้าวสาร]
+  shape: line
+  length_km: {value: 0.41, source: "https://en.wikipedia.org/wiki/Khaosan_Road", note: "410 m; 0.4135 km in the infobox of the Thai article"}
+  location: {lat: 13.75889, lon: 100.49722}
+  placed_in: Thailand > Bangkok
+  within:
+    - {value: banglamphu, source: "https://en.wikipedia.org/wiki/Khaosan_Road", note: "\"in the Bang Lamphu area of Phra Nakhon District\""}
+    - {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "it runs from Talat Yot into Bowon Niwet subdistrict (https://th.wikipedia.org/wiki/ถนนข้าวสาร), both of which the page counts to the outer island"}
+  part_of: {value: rattanakosin-walk, role: member, ordinal: 8, source: "https://en.wikivoyage.org/wiki/Rattanakosin_Tour"}
+  construction:
+    - {until: "1892~", source: "https://en.wikipedia.org/wiki/Khaosan_Road", note: "the street laid out"}
+    - {from: "2020", until: "2020-09", source: "https://de.wikipedia.org/wiki/Khaosan_Road", note: "the first rebuilding since then: road and pavements on one level, new drains, marked places for 240 to 360 licensed vendors"}
+  use:
+    - {value: street, from: "1892~", source: "https://en.wikipedia.org/wiki/Khaosan_Road"}
+    - {value: backpackers' quarter, from: "1982~", source: "https://en.wikipedia.org/wiki/Khaosan_Road", note: "since the first guesthouse, about 1982 by residents; the Thai article dates the guesthouses from 1985 or 1986, and elsewhere the first of them, the Bonny, from 1984"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/guides/khao-san-road", note: "free. Food carts and stalls are set up from about 16:00, and by 19:00 the bars have their tables in the road; most bars stop serving at about 1:00 on weeknights and 2:00 at weekends (a guide of 2026). By the Thai article it is a walking street from about 17:00 to 23:00 every day, and one-way for cars from Chakrabongse Road to Tanao Road at other hours; the German article has cars kept out from 9:00 to 21:00"}
+  visible: something
+  address: "Between Chakrabongse Road and Tanao Road, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khaosan_Road"
+  stood: {from: "1892~", source: "https://en.wikipedia.org/wiki/Khaosan_Road", note: "\"constructed in 1892\"; the Thai article has 2435 in the Buddhist era, which ran from April 1892 to March 1893"}
+  picture: "2016 Bangkok, Dystrykt Phra Nakhon, Ulica Khaosan (08).jpg"
+  line: {osm: way/23610119}
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Khaosan_Road"
+  - "https://th.wikipedia.org/wiki/ถนนข้าวสาร"
+  - "https://de.wikipedia.org/wiki/Khaosan_Road"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road"
+  - "https://www.visitthailandtoday.com/guides/khao-san-road"
+  - "https://en.wikivoyage.org/wiki/Rattanakosin_Tour"
+unmodelled: []
+notes: |
+  A short street laid out under Rama V, from Chakrabongse Road, opposite Wat Chana Songkhram, to Tanao Road. The name means milled rice.
+  The English article says that no resident traded in rice when the road was finished, and that the rice market was probably older.
+  Now it is the backpackers' street of Bangkok, with hostels, travel agents and clothes stalls by day and bars, music and street food by night.
+  Forged identity cards are sold too, there are cannabis shops, and touts call people to sex shows, the ping-pong shows. Before the guesthouses came it was a quiet street of small shophouses.
+  The Khao San Business Association counts 40,000 to 50,000 tourists a day in the high season and 20,000 in the low one (the English article); the Thai one has 15,000 to 20,000 on
+  ordinary days and up to 50,000 at Songkran and the New Year.
+  The city paid 48.8 million baht to make a walking street of it, and the works were done in 2020. A ban on stalls from 1 August 2018 was defied by most vendors on its first day.
+  Water has been thrown here at Songkran since about 1990; the feast was called off in 2020 and came back in 2023.
+  The quieter Soi Rambuttri lies beside it. The street is one thing and the quarter, Banglamphu, another: each has its file.

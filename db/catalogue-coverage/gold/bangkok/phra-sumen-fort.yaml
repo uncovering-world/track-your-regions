@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: phra-sumen-fort
+ids: {wikidata: Q13017018}
+statements:
+  name: Phra Sumen Fort
+  alias: [ป้อมพระสุเมรุ]
+  shape: point
+  location: {lat: 13.76398, lon: 100.49581}
+  placed_in: Thailand > Bangkok
+  within:
+    - {value: santichaiprakan-park, source: "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road", note: "\"inside Santichaiprakan Park\""}
+    - {value: banglamphu, source: "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road", note: "on Phra Athit Road, among the sights of the quarter"}
+    - {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "in Chana Songkhram subdistrict, which the page counts to the outer island"}
+  construction: {from: "1783", until: "", source: "https://en.wikipedia.org/wiki/Phra_Athit_Road", note: "one of the fourteen forts of Rama I's city wall; 2326 in the Buddhist era by https://th.wikipedia.org/wiki/ป้อมพระสุเมรุ"}
+  use:
+    - {value: fort, from: "1783", until: "", source: "https://th.wikipedia.org/wiki/ป้อมพระสุเมรุ", note: "with gun ports and a store of powder and arms"}
+  access: {value: none, source: "https://www.visitthailandtoday.com/temples-culture/bangkok/phra-sumen-fort", note: "it cannot be gone into; it is looked at from the park round it, free, 8:00-21:00 daily by this page of September 2026"}
+  visible: something
+  address: "Phra Athit Road, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://th.wikipedia.org/wiki/ป้อมพระสุเมรุ"
+  stood: {from: "1783", source: "https://en.wikipedia.org/wiki/Phra_Athit_Road"}
+  picture: "Phra Sumen Fort Bangkok - Day.jpg"
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://th.wikipedia.org/wiki/ป้อมพระสุเมรุ"
+  - "https://en.wikipedia.org/wiki/Phra_Athit_Road"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/phra-sumen-fort"
+unmodelled: []
+notes: |
+  A white eight-sided fort where the Bang Lamphu canal meets the river, one of two left of the fourteen on the city wall. The other is Mahakan Fort; the rest were pulled down when no longer needed.
+  The Thai infobox gives 31.5 m for its height and 45 m for its length.
+  It had fallen into disrepair. The Fine Arts Department restored it from photographs of the reign of Rama V: in 1981 by the Thai article, 1982 by its infobox. The park round it came with the birthday of King Bhumibol in 1999.
+  A registered ancient monument since 22 November 1949.
+  The article on Phra Athit Road speaks of a museum of finds on the top floor; the guide of 2026 says that nobody is let in.
+  In 1783 ten thousand Khmers were made to dig the canal that joined the Bang Lamphu and the Ong Ang canals and closed the moat (the Thai article).

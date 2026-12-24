@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taling-chan-floating-market
+ids: {wikidata: Q13014947}
+statements:
+  name: Taling Chan Floating Market
+  alias: [Talat Nam Taling Chan, ตลาดน้ำตลิ่งชัน]
+  shape: point
+  location: {lat: 13.77637, lon: 100.45666}
+  placed_in: Thailand > Bangkok
+  use: {value: weekend market, from: "1987", source: "https://th.wikipedia.org/wiki/ตลาดน้ำตลิ่งชัน"}
+  season_rule: {value: "Saturdays and Sundays only", source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/taling-chan-floating-market"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/taling-chan-floating-market", note: "from about 8:00 to 16:30, free (updated in October 2026); 7:00-17:00 by the Thai article. Shared boats from the market to others near by 70 to 100 baht a seat, a boat for four about 1,000"}
+  visible: something
+  address: "Before the Taling Chan District Office, Chak Phra Road, Bangkok"
+  wikipedia_url: "https://th.wikipedia.org/wiki/ตลาดน้ำตลิ่งชัน"
+  founded: {from: "1987", source: "https://th.wikipedia.org/wiki/ตลาดน้ำตลิ่งชัน", note: "by the district office, when Governor Chamlong Srimuang asked each district for something to show visitors"}
+  picture: "4Y1A1320 Bangkok (33499488531).jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://th.wikipedia.org/wiki/ตลาดน้ำตลิ่งชัน"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Thonburi"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/taling-chan-floating-market"
+unmodelled: []
+notes: |
+  A market on the bank of the Chak Phra canal more than on the water: plants, fruit and sweets on land, a few boats, and rafts moored at the edge where people eat fish and seafood grilled to order.
+  By the Thai article it was from the first a market on land with rafts, not one of boats like the old ones.
+  It ran down from 1991, when the office lost interest, and was put in order again in 1998. Tour boats go from here round the old canals.

@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-benchamabophit
+ids: {wikidata: Q2165719}
+statements:
+  name: Wat Benchamabophit
+  alias: [Marble Temple, Wat Benchamabophit Dusitvanaram, วัดเบญจมบพิตร, วัดเบญจมบพิตรดุสิตวนาราม]
+  shape: area
+  location: {lat: 13.76658, lon: 100.51408}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {from: "1899", until: "1911", source: "https://en.wikipedia.org/wiki/Wat_Benchamabophit", note: "the ordination hall and its cloister; the last year is the infobox's"}
+    - {until: "1900-12-06", source: "https://de.wikipedia.org/wiki/Wat_Benchamabophit", note: "the houses of the monks; 33 of them moved in that day"}
+    - {until: "1902-12-06", source: "https://th.wikipedia.org/wiki/วัดเบญจมบพิตรดุสิตวนารามราชวรวิหาร", note: "the bell tower Bowonwong, opened by the king that day"}
+    - {from: "1902~", until: "", source: "https://th.wikipedia.org/wiki/วัดเบญจมบพิตรดุสิตวนารามราชวรวิหาร", note: "the Song Tham hall, built by Queen Savang Vadhana in memory of her son, the first crown prince"}
+    - {until: "1981-03-30", source: "https://th.wikipedia.org/wiki/วัดเบญจมบพิตรดุสิตวนารามราชวรวิหาร", note: "the Sala Thammachinnarat, opened that day"}
+  maker:
+    - {value: Prince Narisara Nuwattiwong, role: architect, source: "https://en.wikipedia.org/wiki/Wat_Benchamabophit", note: "a half-brother of the king"}
+    - {value: Mario Tamagno, role: architect, source: "https://de.wikipedia.org/wiki/Wat_Benchamabophit", note: "helped the prince to carry it out"}
+    - {value: Phraya Ratchasongkhram (Kon Hongsakun), role: builder, source: "https://th.wikipedia.org/wiki/วัดเบญจมบพิตรดุสิตวนารามราชวรวิหาร"}
+  use:
+    - {value: temple, from: "1899", source: "https://en.wikipedia.org/wiki/Wat_Benchamabophit", note: "the temple of the Dusit Palace; royal, of the first class since 1915 (the Thai article)"}
+  access: {value: open, source: "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide", note: "6:00-18:00 daily, 50 baht for an adult (fees of early 2026); about 100 baht by a guide updated in October 2026 (https://www.visitthailandtoday.com/temples-culture/bangkok/wat-benchamabophit-dusitwanaram). No page read names another price for Thais. Shoulders and knees covered, shoes off before the main hall. The Thai infobox has 8:30-17:30. No page read says that visitors of other faiths are kept out"}
+  season_rule: {value: "Alms are given to the monks before the gate every morning at about 6:00-7:30; candlelight processions go round the hall at Magha Puja in February and Visakha Puja in May", source: "https://en.wikipedia.org/wiki/Wat_Benchamabophit"}
+  visible: something
+  address: "69 Rama V Road, Dusit, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Benchamabophit"
+  founded: {from: "1899-03-01", source: "https://th.wikipedia.org/wiki/วัดเบญจมบพิตรดุสิตวนารามราชวรวิหาร", note: "the king gave the ground and the new name; an older temple stood here"}
+  stood: {from: "1911", source: "https://en.wikipedia.org/wiki/Wat_Benchamabophit", note: "the hall complete"}
+  picture: "Wat Benjamabophit1.jpg"
+  outline: {osm: way/31987718}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Benchamabophit"
+  - "https://th.wikipedia.org/wiki/วัดเบญจมบพิตรดุสิตวนารามราชวรวิหาร"
+  - "https://de.wikipedia.org/wiki/Wat_Benchamabophit"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Dusit"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/wat-benchamabophit-dusitwanaram"
+unmodelled:
+  - fact: "The ashes of King Chulalongkorn, Rama V, lie under the Buddha of the ordination hall of Wat Benchamabophit"
+    class: person-tie
+    missing: "whose remains a place holds"
+notes: |
+  The Marble Temple: a cross-shaped hall faced with Italian marble under a many-tiered Thai roof, with stained glass over the windows. King Chulalongkorn had it built for his new palace.
+  An older temple, Wat Laem, stood here. Five children of a king restored it, and Rama IV named it Wat Benchabophit after them. Rama V changed one syllable, so that the name means the temple of the fifth king (the Thai article).
+  In the hall is a copy of Phra Phuttha Chinnarat of Phitsanulok, cast there from old brass cannon by Phra Prasit Pattima, begun on 20 October 1901 and set up here on 13 December. Elsewhere the English article says 1920.
+  In the cloister stand 52 Buddhas of many styles and lands, gathered by Prince Damrong. They are a national museum.
+  The Song Phanuat hall was brought here from the Grand Palace; Rama V had lived in it as a monk. The Bodhi tree was planted in 1900.
+  The temple is on the back of the five-baht coin. Three bridges cross the canal beside the hall.

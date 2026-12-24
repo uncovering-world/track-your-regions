@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rajadamnern-stadium
+ids: {wikidata: Q2631915}
+statements:
+  name: Rajadamnern Stadium
+  alias: [Rajadamnern Boxing Stadium, Ratchadamnoen Stadium, Sanam Muai Ratchadamnoen, สนามมวยราชดำเนิน, เวทีมวยราชดำเนิน]
+  shape: point
+  location: {lat: 13.76111, lon: 100.50889}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {from: "1941-03-01", until: "1945-12", source: "https://en.wikipedia.org/wiki/Rajadamnern_Stadium", note: "the ring and its stands, open to the sky; the war stopped the works until August 1945, and they then took four months. The stadium's own site has them begin in 1942"}
+    - {until: "1951", source: "https://en.wikipedia.org/wiki/Rajadamnern_Stadium", note: "the concrete roof"}
+  maker:
+    - {value: Imprese Italiane all'Estero-Oriente, role: builder, source: "https://en.wikipedia.org/wiki/Rajadamnern_Stadium"}
+    - {value: Christiani & Nielsen, role: builder, source: "https://th.wikipedia.org/wiki/สนามมวยราชดำเนิน", note: "named in the infobox, with a page on the concrete roof as its reference"}
+  use: {value: stadium of Muay Thai, from: "1945-12-23", source: "https://en.wikipedia.org/wiki/Rajadamnern_Stadium"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/activities-tours/bangkok/rajadamnern-stadium", note: "by ticket, fights every night; doors 17:00 or 18:00, the first bout an hour later, the end about 21:30. Third class from 1,000 baht, club class 1,800, ringside 2,500, the VIP balcony on Saturday 10,000 (the page is updated in December 2026); it gives one price for all. Shirt and shoes must be worn"}
+  season_rule: {value: "Rajadamnern Knockout on Monday, Tuesday and Friday, traditional bouts of five rounds on Wednesday and Thursday, the Rajadamnern World Series on Saturday, a mixed card on Sunday", source: "https://www.visitthailandtoday.com/activities-tours/bangkok/rajadamnern-stadium", note: "no fights on the holy days of Buddhism, by the Thai article"}
+  visible: something
+  address: "8 Ratchadamnoen Nok Road, Wat Sommanat, Pom Prap Sattru Phai, Bangkok"
+  website: "https://rajadamnern.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rajadamnern_Stadium"
+  stood: {from: "1945-12-23", source: "https://en.wikipedia.org/wiki/Rajadamnern_Stadium", note: "the first fight"}
+  picture: "RajInfront.jpg"
+kinds:
+  sports-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rajadamnern_Stadium"
+  - "https://th.wikipedia.org/wiki/สนามมวยราชดำเนิน"
+  - "https://rajadamnern.com/"
+  - "https://rajadamnern.com/history/"
+  - "https://rajadamnern.com/immersive/"
+  - "https://www.visitthailandtoday.com/activities-tours/bangkok/rajadamnern-stadium"
+  - "https://www.khaosodenglish.com/news/sports/2026/11/25/rajadamnern-stadium-to-open-billion-baht-world-class-muay-thai-venue-in-phuket/"
+unmodelled: []
+notes: |
+  The first stadium built for Muay Thai, and with Lumpinee one of the two whose champions count as the best of the country. Prime Minister Phibunsongkhram ordered it, on the outer Ratchadamnoen Avenue.
+  In 1953 its manager took it over from the state with a company of his own. In 2022 Global Sport Ventures, of the Plan B group, bought in, made the interior new and began the Rajadamnern World Series;
+  in the same summer women fought here for the first time in almost eighty years, on 5 August by the stadium's own history and on 22 July by the English article.
+  Pictures of the history of the art are thrown on the whole inside of the dome. Before each bout the fighters dance the wai khru to a live band. The regulars of the upper stand bet by hand signs, which is legal here.
+  A second stadium of the name is to open in Phuket in 2029.

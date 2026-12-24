@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: iconsiam
+ids: {wikidata: Q20585880}
+statements:
+  name: Iconsiam
+  alias: [ICONSIAM, Icon Siam, ไอคอนสยาม]
+  shape: area
+  location: {lat: 13.72669, lon: 100.5105}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {from: "2014-03", until: "2018-11-09", source: "https://th.wikipedia.org/wiki/ไอคอนสยาม", note: "the mall"}
+    - {from: "2015", until: "2018", source: "https://www.skyscrapercenter.com/pdf/building/14532", note: "the Magnolias Waterfront Residences tower"}
+    - {until: "2023-01-11", source: "https://en.wikipedia.org/wiki/Iconsiam", note: "the second building, ICS, across the road; the day it opened"}
+  maker:
+    - {value: Urban Architects, role: architect, source: "https://th.wikipedia.org/wiki/ไอคอนสยาม", note: "the main building; Foster + Partners advised"}
+    - {value: Benoy, role: architect, source: "https://en.wikipedia.org/wiki/Iconsiam", note: "named in the infobox"}
+    - {value: Italian-Thai Development, role: builder, source: "https://www.skyscrapercenter.com/pdf/building/14532", note: "main contractor of the Magnolias tower"}
+  use:
+    - {value: shopping mall, from: "2018-11-09", source: "https://en.wikipedia.org/wiki/Iconsiam"}
+    - {value: apartments, from: "2018", source: "https://www.skyscrapercenter.com/pdf/building/14532", note: "in the two towers, which are not open to visitors"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/iconsiam", note: "10:00-22:00 daily, free. Shuttle boats from Sathorn and Si Phraya piers, for a small fare since May 2023; Charoen Nakhon station of the Gold Line is at the door (updated in October 2026)"}
+  visible: something
+  address: "299 Charoen Nakhon Road, Khlong San, Bangkok"
+  website: "https://www.iconsiam.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Iconsiam"
+  stood: {from: "2018-11-09", source: "https://en.wikipedia.org/wiki/Iconsiam", note: "opened"}
+  picture: "Magnolias Waterfront Residences Iconsiam.jpg"
+  outline: {osm: way/680735864}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Iconsiam"
+  - "https://th.wikipedia.org/wiki/ไอคอนสยาม"
+  - "https://www.skyscrapercenter.com/pdf/building/14532"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/iconsiam"
+unmodelled: []
+notes: |
+  The great mall on the Thonburi bank, whose design takes after the krathong float, the baisi offering of folded leaves and the sabai shawl. Its developers, Siam Piwat, the property firm MQDC and the Charoen Pokphand group, put 54 billion baht into it with the towers behind.
+  The Magnolias tower, 315 m by the Skyscraper Center and 318 m by the articles, with 70 floors, is the tallest building in Thailand.
+  Most visitors come for SookSiam on the ground floor, a make-believe floating market with food and crafts from every part of the country, and for the terraces over the river, where a water show 240 m long is played with light and music.
+  Inside are also the Siam Takashimaya department store, an Apple shop, cinemas and a hall for 3,000.

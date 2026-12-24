@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-arun
+ids: {wikidata: Q724970}
+statements:
+  name: Wat Arun
+  alias: [Temple of Dawn, Wat Arun Ratchawararam, Wat Chaeng, Wat Makok, วัดอรุณราชวราราม, วัดแจ้ง]
+  shape: area
+  location: {lat: 13.74361, lon: 100.48889}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {from: "1809", until: "1820", source: "https://th.wikipedia.org/wiki/วัดอรุณราชวรารามราชวรมหาวิหาร", note: "the works of Rama II on both great halls, ended with a festival, and the cloister round the ordination hall, which the German article gives to him"}
+    - {from: "1824", until: "1851", source: "https://en.wikipedia.org/wiki/Wat_Arun", note: "the great prang with its four lesser ones, raised by Rama III over an older one of about 16 m, for which Rama II had the ground dug: \"completed in 1851, after nine years of continued construction\". The Thai article has it finished in 1842"}
+    - {from: "1824", until: "1851", source: "https://th.wikipedia.org/wiki/วัดอรุณราชวรารามราชวรมหาวิหาร", note: "the ordination hall of today, built anew by Rama III, whose years https://en.wikipedia.org/wiki/Nangklao gives, after the older one had burnt; the German article has it built under Rama II. Of the same reign are the pavilion of the Buddha's footprint, the four chedis beside it and the gate with the two giants"}
+  use:
+    - {value: temple, source: "https://en.wikipedia.org/wiki/Wat_Arun", note: "royal, of the first class; without monks while it lay inside the palace of King Taksin"}
+  access: {value: open, source: "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide", note: "8:00-18:00 daily, 200 baht for an adult (fees of early 2026); for foreigners by the English article, and no page read names a price for Thais. Last entry 17:30, in cash, by a guide updated in October 2026 (https://www.visitthailandtoday.com/temples-culture/bangkok/wat-arun). Shoulders and knees covered, a sarong for 20 baht at the gate, shoes off before a hall. Photographs are allowed; those taken for the costume shops only by trained photographers (https://www.thailand-business-news.com/lifestyle/277772-wat-arun-implements-stricter-guidelines-for-temple-photography). No page read says that visitors of other faiths are kept out"}
+  season_rule: {value: "At the end of the rains, in October or November, the king or his envoy brings robes to the monks, in some years with the procession of royal barges", source: "https://en.wikipedia.org/wiki/Wat_Arun"}
+  visible: something
+  address: "158 Wang Doem Road, Wat Arun, Bangkok Yai, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Arun"
+  stood: true
+  picture: "Wat Arun from Chao Phraya River.jpg"
+  outline: {osm: way/23481741}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Arun"
+  - "https://th.wikipedia.org/wiki/วัดอรุณราชวรารามราชวรมหาวิหาร"
+  - "https://de.wikipedia.org/wiki/Wat_Arun"
+  - "https://en.wikipedia.org/wiki/Emerald_Buddha"
+  - "https://en.wikipedia.org/wiki/Nangklao"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Thonburi"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/wat-arun"
+  - "https://www.idctravel.com/attraction/wat-arun.html"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+  - "https://www.thailand-business-news.com/lifestyle/277772-wat-arun-implements-stricter-guidelines-for-temple-photography"
+  - "https://www.khaosodenglish.com/featured/2026/11/06/thailands-majestic-royal-barge-procession-returns-to-chao-phraya-river/"
+  - "https://www.onep.go.th/27-ตุลาคม-2569-เดินหน้าขึ้นพระ/"
+unmodelled:
+  - fact: "At Wat Arun a visitor may climb only the lower terraces of the prang: the first by the Thai article, the first two by a guide of 2026"
+    class: part-state
+    missing: "which part of a place is shut while the rest is open"
+  - fact: "Ashes of King Rama II lie under the Buddha of the ordination hall of Wat Arun"
+    class: person-tie
+    missing: "whose remains a place holds"
+  - fact: "King Rama II is said to have modelled the face of the main Buddha of Wat Arun, and the later Rama III its body"
+    class: attributed-maker
+    missing: "a maker by tradition, beside a maker known for certain"
+notes: |
+  The Temple of Dawn, whose great prang on the river is the emblem of the city. It stands for Mount Meru and is covered with broken Chinese porcelain and shells that had come as ballast in the ships from China.
+  The temple is of the time of Ayutthaya; French maps of the reign of King Narai, 1656 to 1688, show it, and no page read gives its year. The small ordination hall and the small wihan before the prang are of that time (the Thai article).
+  The height of the prang is told in many ways: 66.8 m to 86 m by the English article, 67 m by the Thai one, over 70 m by In Your Pocket. The steep stairs above the lower terraces are closed.
+  King Taksin came by at dawn, had the temple restored and took it into his palace. The Emerald Buddha stood here from 1779 until it was carried across the river in 1784, or 1785 by the English article. Rama II meant to raise the prang to be the great relic tower of the capital, and died when the ground had been broken.
+  Rama IV gave the temple its present name and faced the halls with flowered tiles from China. On 12 and 13 April a copy of the Buddha Phra Chaeng, brought from Vientiane in 1858, goes round the streets and is bathed.
+  The roof of the ordination hall burnt on 31 December 1895; Rama V had it restored and painted again.
+  The last great repair of the prang, from 2013 to 2017, put lime plaster in place of cement and replaced many tiles. Pictures of it drew blame for a whitewashed look; the Fine Arts Department said that this was how it had been.
+  In October 2026 the nomination of the prang as World Heritage lay with ICOMOS; it is not inscribed.
+  About 10,000 people come in a day, many in hired Thai costume. The ferry from Tha Tien crosses all day. The best view of the whole is from the other bank at sunset.
+  On 6 November 2026 the king and queen came by royal barge to bring the robes of Kathin.

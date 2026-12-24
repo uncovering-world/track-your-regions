@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-chana-songkhram
+ids: {wikidata: Q1696366}
+statements:
+  name: Wat Chana Songkhram
+  alias: [Wat Chanasongkhram, Wat Klang Na, Wat Thong Pu, วัดชนะสงคราม, วัดชนะสงครามราชวรมหาวิหาร]
+  shape: area
+  location: {lat: 13.76043, lon: 100.4956}
+  placed_in: Thailand > Bangkok
+  within:
+    - {value: banglamphu, source: "https://en.wikipedia.org/wiki/Wat_Chana_Songkhram", note: "\"within the area of Bang Lamphu opposite Khaosan Road\""}
+    - {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "in Chana Songkhram subdistrict, which the page counts to the outer island"}
+  construction: {from: "1910", until: "1927~", source: "https://th.wikipedia.org/wiki/วัดชนะสงครามราชวรมหาวิหาร", note: "the chamber for the ashes of the princes of the Front Palace, in the back gallery of the ordination hall: begun under Rama VI, whose reign began in 1910 (https://en.wikipedia.org/wiki/Vajiravudh), finished under Rama VII; the ashes were brought in 2470 of the Buddhist era"}
+  use:
+    - {value: temple, source: "https://en.wikipedia.org/wiki/Wat_Chana_Songkhram", note: "older than 1782; from the reign of Rama I a temple of Mon monks, and a royal temple of the second class"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/bangkok/wat-chana-songkhram-ratchaworamahawihan", note: "7:30-18:00 daily, on Mondays to 18:30, free; shoulders and knees covered (page of October 2026), and shoes off before any temple building (https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide). Wikivoyage has 10:30-22:30. No page read says that visitors of other faiths are kept out"}
+  visible: something
+  address: "77 Chakrabongse Road, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Chana_Songkhram"
+  stood: {from: "17XX", source: "https://de.wikipedia.org/wiki/Wat_Chana_Songkhram_(Bangkok)", note: "built in the 18th century, in the Ayutthaya period; the Thai article says that no evidence of the building survives"}
+  picture: "วัดชนะสงคราม.jpg"
+  outline: {osm: way/178329976}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Chana_Songkhram"
+  - "https://th.wikipedia.org/wiki/วัดชนะสงครามราชวรมหาวิหาร"
+  - "https://de.wikipedia.org/wiki/Wat_Chana_Songkhram_(Bangkok)"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://en.wikipedia.org/wiki/Vajiravudh"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/wat-chana-songkhram-ratchaworamahawihan"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+unmodelled: []
+notes: |
+  A quiet royal temple at the western end of Khao San Road, whose grounds many travellers cross on the way to Phra Athit pier.
+  First it was Wat Klang Na, the temple in the middle of the fields. Rama I gave it to Mon monks, in honour of the Mon soldiers who fought the Burmese in his brother's army, and named it Wat Tong Pu.
+  The brother, Maha Sura Singhanat, viceroy of the Front Palace, restored it, and it became Wat Chana Songkhram, the temple of victory in war, for three campaigns against the Burmese from 1785 to 1787.
+  Prince Narisara carried the chamber for the ashes of the Front Palace to its end. The temple has been a registered ancient monument since 22 November 1949.
+  The great Buddha of the ordination hall, of stucco covered with tin and gilded, is 2.5 m wide at the knees and 3.5 m high.
+  It is one of the nine temples of a merit round that the Tourism Authority promotes, with Wat Arun, Wat Rakhang and Wat Kalayanamit among the others.

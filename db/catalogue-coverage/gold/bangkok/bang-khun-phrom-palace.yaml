@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q16140705}
+statements:
+  name: Bang Khun Phrom Palace
+  alias: [Wang Bang Khun Phrom, วังบางขุนพรหม]
+  shape: point
+  location: {lat: 13.76824, lon: 100.50002}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {from: "1901~", until: "1906~", source: "https://th.wikipedia.org/wiki/วังบางขุนพรหม", note: "the main residence, Tamnak Yai, in the years 2444 to 2449 of the Buddhist era; the English article has it built in 1901 and 1902"}
+    - {from: "1911~", until: "1913~", source: "https://th.wikipedia.org/wiki/วังบางขุนพรหม", note: "the queen's residence, Tamnak Somdet, facing the river; the years 2454 to 2456"}
+  maker:
+    - {value: Mario Tamagno, role: architect, source: "https://th.wikipedia.org/wiki/วังบางขุนพรหม", note: "the main residence, which he finished"}
+    - {value: C. Sandreczki, role: architect, source: "https://th.wikipedia.org/wiki/วังบางขุนพรหม", note: "the first design of the main residence"}
+    - {value: Karl Döhring, role: architect, source: "https://en.wikipedia.org/wiki/Bang_Khun_Phrom_Palace", note: "the queen's residence"}
+  use:
+    - {value: royal residence, until: "1932", source: "https://en.wikipedia.org/wiki/Bang_Khun_Phrom_Palace", note: "of Prince Paribatra and his mother, Queen Sukhumala Marasri"}
+    - {value: television station, from: "1955", until: "1976", source: "https://th.wikipedia.org/wiki/วังบางขุนพรหม", note: "Channel 4 Bang Khun Phrom, the first of Thailand"}
+    - {value: government offices, from: "1932", until: "1945", source: "https://en.wikipedia.org/wiki/Bang_Khun_Phrom_Palace"}
+    - {value: headquarters of the Bank of Thailand, from: "1945", until: "", source: "https://en.wikipedia.org/wiki/Bang_Khun_Phrom_Palace"}
+    - {value: museum, until: "2017", source: "https://en.wikipedia.org/wiki/Bang_Khun_Phrom_Palace", note: "of the bank, until its main exhibition was moved out"}
+    - {value: historic house shown on guided rounds, source: "https://www.bot.or.th/th/faqs/faqs-06.html"}
+  access: {value: restricted, source: "https://www.bot.or.th/th/faqs/faqs-06.html", note: "Saturdays and Sundays in three rounds, 11:00, 13:30 and 15:00, of 40 people and about an hour, free; booked online from seven days ahead. One signs in beside the souvenir shop of the bank's Learning Center (read in December 2026). A guide of August 2026 has other hours, weekdays 9:00-17:00 among them (https://www.visitthailandtoday.com/temples-culture/bangkok/bang-khun-phrom-palace); the bank's own page is followed"}
+  visible: something
+  address: "273 Samsen Road, Wat Sam Phraya, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bang_Khun_Phrom_Palace"
+  stood: {from: "1906~", source: "https://th.wikipedia.org/wiki/วังบางขุนพรหม", note: "the main residence finished; 1902 by the English article"}
+  picture: "Bang Khun Phrom Palace 2017-09-26 main residence front.jpg"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bang_Khun_Phrom_Palace"
+  - "https://th.wikipedia.org/wiki/วังบางขุนพรหม"
+  - "https://en.wikipedia.org/wiki/Bank_of_Thailand_Museum"
+  - "https://www.bot.or.th/th/faqs/faqs-06.html"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Dusit"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/bang-khun-phrom-palace"
+unmodelled:
+  - fact: "Prince Paribatra lived in the Bang Khun Phrom Palace until he was arrested there on 24 June 1932, and his mother, Queen Sukhumala Marasri, until 1927"
+    class: person-tie
+    missing: "a person's home, from when until when"
+notes: |
+  The river palace of Prince Paribatra, a son of Rama V, held to have been the grandest house of any prince of its day. The main residence is neo-Baroque and Rococo under a mansard roof, with a round tower of three storeys;
+  the queen's residence beside it is in the German Art Nouveau style. The Pink Room and the Blue Room are the finest inside.
+  On 24 June 1932 troops of the People's Party took the prince here as he was about to flee by boat. He went into exile on Java, and the palace went to the state.
+  Emilio Giovanni Eugenio Gollo and Carlo Allegri were the engineers (the Thai infobox).
+  The prince's first house here, the Tamnak Ho of 1903, was moved to the Sukhothai Palace in 1985 and to the Dusit Palace in 1998 (Wikivoyage).
+  In 1959 the central bank bought the palace in exchange for another house. It has been a registered ancient monument since 14 November 2001, and its care won an award of the Association of Siamese Architects in 1993.

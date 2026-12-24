@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: banglamphu
+ids: {wikidata: Q49963762}
+statements:
+  name: Banglamphu
+  alias: [Bang Lamphu, Banglampoo, บางลำพู]
+  shape: area
+  location: {lat: 13.76159, lon: 100.49657}
+  placed_in: Thailand > Bangkok
+  use:
+    - {value: waterside market, until: "", source: "https://en.wikipedia.org/wiki/Bang_Lamphu", note: "goods from the Thonburi side came to its pier once the moat canal was dug; it became a market on land later"}
+    - {value: visitors' quarter, source: "https://en.wikipedia.org/wiki/Bang_Lamphu", note: "guesthouses, restaurants and bars, above all in Khao San Road and Rambuttri Road; since about 1982 by the article on Khao San Road (https://en.wikipedia.org/wiki/Khaosan_Road)"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road", note: "streets, free at any hour; reached by the express boat to Phra Athit pier"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bang_Lamphu"
+  picture: "Soi Chana Songkhram Bangkok.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bang_Lamphu"
+  - "https://th.wikipedia.org/wiki/บางลำพู"
+  - "https://en.wikipedia.org/wiki/Khaosan_Road"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road"
+unmodelled:
+  - fact: "Montri Tramote, musician and National Artist, was born in Banglamphu"
+    class: person-tie
+    missing: "the birth of a person in a quarter, whose house no page names"
+notes: |
+  The quarter round Khao San Road, in the north of Phra Nakhon District, from Phra Athit Road to Samsen Road. The English article has it both inside and
+  outside the moat of Rattanakosin Island, most of it in Talat Yot subdistrict. No bounds are published.
+  It is named for the lamphu, the mangrove apple, that grew along its canal; the last tree, in Santichaiprakan Park, died after the floods of 2011.
+  Under Rama V, when the Dusit Palace was built, streets were cut through it: Chakrabongse, Phra Athit, Phra Sumen, Khao San, Rambuttri, Tanao and Sip Sam Hang (the Thai article).
+  The last of these was where the young met in the 1950s and 1960s, in cafes with jukeboxes, and the film Dang Bireley's and Young Gangsters of 1997 is set there.
+  Thais know the quarter for its shops of school uniforms. It was home to houses of Thai musicians, of which the Duriyapraneet family's alone is left by the Thai article.
+  The Banglamphu Museum near Phra Sumen Fort tells its history: 30 baht (Wikivoyage, November 2026).
+  No page read gives a founding: the community is older than the city of 1782, and was of Thais, Chinese, Mon and Muslims, courtiers and commoners.
