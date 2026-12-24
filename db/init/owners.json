@@ -839,6 +839,27 @@
    "function": "mark_region_member",
    "kind": "adr-held derivation",
    "adr": "ADR-0283 d2"
+  },
+  {
+   "trigger": "trg_regions_made_mark",
+   "table": "regions",
+   "function": "regions_made_mark",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0323"
+  },
+  {
+   "trigger": "trg_regions_gone_mark",
+   "table": "regions",
+   "function": "regions_gone_mark",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0323"
+  },
+  {
+   "trigger": "trg_regions_changed_mark",
+   "table": "regions",
+   "function": "regions_changed_mark",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0323"
   }
  ],
  "entry_points": [
@@ -1394,6 +1415,12 @@
    "writer": "services/sync/places/lineCheckStore.ts",
    "reader": "services/sync/places/lineCheckStore.ts",
    "when": "the check of a Commemorates line against its article: one row per model's answer about one place's line and the lead of its article"
+  },
+  {
+   "table": "region_change_marks",
+   "writer": "regions_made_mark, regions_changed_mark and regions_gone_mark",
+   "reader": "services/sync/regionChangePlacement.ts",
+   "when": "a statement writes, redraws or clears a region's outline, moves a region under another, makes one or deletes one: one row for each world view it reached; a placement of every place of the view (services/sync/regionAssignmentService.ts) deletes those it saw as it began"
   }
  ],
  "column_writers": [
