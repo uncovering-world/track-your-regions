@@ -1,7 +1,9 @@
 /**
  * Ending at once every access token an account was given (#1176, ADR-0282): a
  * token is valid for its minutes whatever the database says, so the server
- * refuses the account's tokens issued up to a moment, its cut. It asks its
+ * refuses the account's tokens issued up to a moment, its cut. A request to
+ * delete the account makes one, and so does a forgotten password replaced by a
+ * letter's link (#640). It asks its
  * memory (`refuseTokensIssuedBefore`), and `access_token_cuts` keeps the same
  * for its next start. The one reader and writer of that table.
  */

@@ -55,7 +55,7 @@ export function generateAccessToken(user: User, signedInAt?: number): string {
     uuid: user.uuid,
     role: user.role,
     // To the millisecond (RFC 7519 allows a fraction), so a token issued in the
-    // same second as a deletion request is told from one issued before it.
+    // same second as the account's cut is told from one issued before it.
     iat: nowInSeconds(),
     ...(signedInAt === undefined ? {} : { auth_time: signedInAt }),
   };
@@ -78,10 +78,11 @@ const tokenBlacklist = new Map<string, number>(); // jti → expiry timestamp (m
 
 /**
  * The accounts whose tokens issued up to a moment are refused, because the
- * account was asked to be deleted then (#1176): user id → that moment (ms). A
- * cut lasts as long as a token does, and cancelling the deletion does not lift
- * it: the tokens from before stay refused. `access_token_cuts` holds the same
- * for the next start of the server (`services/accessTokenCuts.ts`).
+ * account was asked to be deleted then (#1176) or its forgotten password was
+ * replaced (#640): user id → that moment (ms). A cut lasts as long as a token
+ * does, and cancelling the deletion does not lift it: the tokens from before
+ * stay refused. `access_token_cuts` holds the same for the next start of the
+ * server (`services/accessTokenCuts.ts`).
  */
 const tokenCuts = new Map<number, number>();
 
@@ -145,7 +146,7 @@ export function verifyAccessToken(token: string): JWTPayload | null {
   if (payload.jti && isBlacklisted(payload.jti)) {
     return null;
   }
-  // So is one of an account asked to be deleted since.
+  // So is one from before the account's cut.
   if (isCut(payload)) return null;
   return payload;
 }
@@ -210,8 +211,8 @@ async function capSessions(userId: number): Promise<void> {
  * The refresh token of a session that a sign-in starts, or null where the
  * account starts none (`insertRefreshToken`). `verifiedHash` is null for a
  * sign-in by a provider, which checks no password. The caller makes the access
- * token first, so that one issued beside a deletion request is older than its
- * cut (`refuseTokensIssuedBefore`).
+ * token first, so that one issued beside a cut is older than it
+ * (`refuseTokensIssuedBefore`).
  */
 export async function createRefreshToken(userId: number, verifiedHash: string | null = null): Promise<string | null> {
   const token = await insertRefreshToken(pool, userId, verifiedHash, null);
@@ -261,13 +262,6 @@ export async function revokeRefreshToken(token: string): Promise<void> {
   await pool.query(
     `UPDATE refresh_tokens SET revoked_at = NOW() WHERE token_hash = $1`,
     [tokenHash]
-  );
-}
-
-export async function revokeAllUserRefreshTokens(userId: number): Promise<void> {
-  await pool.query(
-    `UPDATE refresh_tokens SET revoked_at = NOW() WHERE user_id = $1 AND revoked_at IS NULL`,
-    [userId]
   );
 }
 
@@ -414,17 +408,11 @@ export async function getPasswordHash(userId: number): Promise<string | null> {
   return result.rows[0]?.password_hash || null;
 }
 
-export async function updatePasswordHash(userId: number, passwordHash: string): Promise<void> {
-  await pool.query(
-    `UPDATE users SET password_hash = $1 WHERE id = $2`,
-    [passwordHash, userId]
-  );
-}
-
 /**
  * Stores `newHash` only while the account still holds `verifiedHash`, the one
  * a sign-in just checked: a password changed in between keeps its new hash
- * (ADR-0215 decision 3).
+ * (ADR-0215 decision 3). The password is the same one, so nothing is signed
+ * out; `accountPassword.ts` stores another.
  */
 export async function replacePasswordHash(userId: number, verifiedHash: string, newHash: string): Promise<boolean> {
   const { rowCount } = await pool.query(

@@ -90,12 +90,15 @@ export const authCodes = oneTimeTokens<ProviderSignIn>(60_000);
 /** The request a sign-in was answered with instead of a session, and that sign-in. */
 export interface DeletionChoice extends ProviderSignIn {
   readonly requestedAt: string;
+  /** The password hash the sign-in was checked against, or null where a provider made it. */
+  readonly verifiedHash: string | null;
 }
 
 /**
  * What a sign-in to an account waiting to be erased is answered with: it
  * cancels the deletion or erases the account, once, and opens nothing else
  * (ADR-0282). It names the request it was given for, so one kept from an
- * earlier request answers no later one.
+ * earlier request answers no later one, and the password it was given to, so
+ * one from before a change of the password answers nothing.
  */
 export const deletionTokens = oneTimeTokens<DeletionChoice>(10 * 60_000);

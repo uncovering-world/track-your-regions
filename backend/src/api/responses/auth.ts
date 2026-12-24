@@ -2,8 +2,8 @@
  * What the sign-in and account calls answer (ADR-0066): the success bodies of
  * the endpoints `frontend/src/api/auth.ts` calls, and of the session refresh
  * `frontend/src/api/fetchUtils.ts` makes, declared once. That is a session
- * started, refreshed or exchanged for, a password changed, what a sign-up
- * answers on its way to an account, and the signed-in account.
+ * started, refreshed or exchanged for, a password changed or chosen again, what
+ * a sign-up answers on its way to an account, and the signed-in account.
  *
  * These describe the shape of what the body carries and nothing else. A body
  * that starts a session carries the access token and nothing more secret: the
@@ -89,13 +89,23 @@ export type PasswordChanged = z.infer<typeof PasswordChanged>;
 
 export const AuthMessage = z.strictObject({
   message: z.string(),
-}).describe('What asking to sign up answers, the same whether or not the address has an account.');
+}).describe('What asking for a letter answers, to sign up or for a forgotten password: the same whether or not the address has an account.');
 export type AuthMessage = z.infer<typeof AuthMessage>;
 
 export const SignUpLink = z.strictObject({
   email: z.string().describe('The address the letter was sent to, which the account will have.'),
 }).describe('A sign-up letter\'s link that still works. Asking uses nothing up.');
 export type SignUpLink = z.infer<typeof SignUpLink>;
+
+export const PasswordResetLink = z.strictObject({
+  email: z.string().describe('The address of the account whose password the link changes.'),
+}).describe('A link from a letter about a forgotten password that still works. Asking uses nothing up.');
+export type PasswordResetLink = z.infer<typeof PasswordResetLink>;
+
+export const PasswordReset = z.strictObject({
+  message: z.string().describe('The sentence that says so.'),
+}).describe('A forgotten password replaced: every refresh token revoked, every such link of the account ended, and no session started.');
+export type PasswordReset = z.infer<typeof PasswordReset>;
 
 export const LoggedOut = z.strictObject({
   success: z.literal(true),

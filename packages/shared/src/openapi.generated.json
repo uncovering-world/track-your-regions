@@ -411,6 +411,138 @@
         }
       }
     },
+    "/api/auth/forgot-password": {
+      "post": {
+        "operationId": "postAuthForgotPassword",
+        "summary": "Ask for a new password: send the address a letter with a link, or one saying why it holds none",
+        "tags": [
+          "auth"
+        ],
+        "x-access": "public",
+        "security": [],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForgotPasswordBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthMessage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/password-reset-link": {
+      "post": {
+        "operationId": "postAuthPasswordResetLink",
+        "summary": "Read whose password a letter's link changes, without using it",
+        "tags": [
+          "auth"
+        ],
+        "x-access": "public",
+        "security": [],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordResetLinkBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasswordResetLink"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/reset-password": {
+      "post": {
+        "operationId": "postAuthResetPassword",
+        "summary": "Change the password to the one a link's holder chose, and sign the account out everywhere",
+        "tags": [
+          "auth"
+        ],
+        "x-access": "public",
+        "security": [],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPasswordBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasswordReset"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/auth/delete-account": {
       "post": {
         "operationId": "postAuthDeleteAccount",
@@ -22968,7 +23100,7 @@
           "message"
         ],
         "additionalProperties": false,
-        "description": "What asking to sign up answers, the same whether or not the address has an account."
+        "description": "What asking for a letter answers, to sign up or for a forgotten password: the same whether or not the address has an account."
       },
       "AutoResolveMatch": {
         "type": "object",
@@ -35258,6 +35390,20 @@
         "maxItems": 4,
         "description": "The frame a camera fits, [west, south, east, north], measured by `geometry_focus()`. West greater than east means the frame crosses the antimeridian."
       },
+      "ForgotPasswordBody": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
       "FoundSuggestion": {
         "type": "object",
         "properties": {
@@ -44041,6 +44187,47 @@
         "additionalProperties": false,
         "description": "A password changed: every refresh token revoked, and a new session for this device."
       },
+      "PasswordReset": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "The sentence that says so."
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "additionalProperties": false,
+        "description": "A forgotten password replaced: every refresh token revoked, every such link of the account ended, and no session started."
+      },
+      "PasswordResetLink": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "The address of the account whose password the link changes."
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "additionalProperties": false,
+        "description": "A link from a letter about a forgotten password that still works. Asking uses nothing up."
+      },
+      "PasswordResetLinkBody": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "token"
+        ]
+      },
       "PastPosition": {
         "type": "object",
         "properties": {
@@ -51575,6 +51762,25 @@
           "partId",
           "withId",
           "reference"
+        ]
+      },
+      "ResetPasswordBody": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "token",
+          "password"
         ]
       },
       "RestoreTripBody": {

@@ -92,7 +92,7 @@ const startServer = async () => {
   const { waitForDatabase } = await import('./db/waitForDatabase.js');
   await waitForDatabase(pool);
   // Before anything is served: an access token outlives a restart, and those of
-  // an account just asked to be deleted stay refused (#1176).
+  // an account that has a cut stay refused (#1176, #640).
   const { restoreTokenCuts } = await import('./services/accessTokenCuts.js');
   await restoreTokenCuts();
   // Every write the boot makes, and the timers that keep writing, unless this

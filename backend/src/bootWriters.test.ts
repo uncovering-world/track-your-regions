@@ -18,6 +18,7 @@ const writers = vi.hoisted(() => ({
   sweepStanding: vi.fn(async () => undefined),
   eraseDueAccounts: vi.fn(async () => undefined),
   deleteExpiredSignUpLinks: vi.fn(async () => undefined),
+  deleteExpiredResetLinks: vi.fn(async () => undefined),
   findUserByEmail: vi.fn(async () => null),
   markKeptKeysStale: vi.fn(async () => undefined),
   searchComponentsOfNewCopy: vi.fn(async () => undefined),
@@ -32,6 +33,7 @@ vi.mock('./services/sync/mergeProposalFinder.js', () => ({ drainPairing: writers
 vi.mock('./services/standingSweep.js', () => ({ STANDING_SWEEP_MS: 3_600_000, sweepStanding: writers.sweepStanding }));
 vi.mock('./services/accountDeletion.js', () => ({ ERASURE_EVERY_MS: 3_600_000, eraseDueAccounts: writers.eraseDueAccounts }));
 vi.mock('./services/signUpLinks.js', () => ({ deleteExpiredSignUpLinks: writers.deleteExpiredSignUpLinks }));
+vi.mock('./services/accountPassword.js', () => ({ deleteExpiredResetLinks: writers.deleteExpiredResetLinks }));
 vi.mock('./services/authService.js', () => ({ findUserByEmail: writers.findUserByEmail }));
 vi.mock('./services/adminBootstrap.js', () => ({ maybePromoteToAdmin: vi.fn() }));
 vi.mock('./controllers/experience/reviewQueueKept.js', () => ({ markKeptKeysStale: writers.markKeptKeysStale }));
@@ -80,10 +82,11 @@ describe('the boot writers', () => {
     expect(vi.getTimerCount()).toBe(5);
     await vi.advanceTimersByTimeAsync(3_600_000);
     expect(writers.eraseDueAccounts).toHaveBeenCalledTimes(2);
-    // The address of a sign-up nobody finished goes at boot and every six hours.
-    expect(writers.deleteExpiredSignUpLinks).toHaveBeenCalledTimes(1);
+    // The links of letters nobody used, and the address of a sign-up nobody finished, go at boot and every six hours.
+    const cleanups = [writers.deleteExpiredSignUpLinks, writers.deleteExpiredResetLinks];
+    for (const cleanup of cleanups) expect(cleanup).toHaveBeenCalledTimes(1);
     await vi.advanceTimersByTimeAsync(5 * 3_600_000);
-    expect(writers.deleteExpiredSignUpLinks).toHaveBeenCalledTimes(2);
+    for (const cleanup of cleanups) expect(cleanup).toHaveBeenCalledTimes(2);
   });
 
   it('write once and start no timer where the timers are off, as on the test stack', async () => {

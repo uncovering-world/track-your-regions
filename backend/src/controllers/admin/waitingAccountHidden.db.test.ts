@@ -79,7 +79,7 @@ describe('an account waiting to be erased, to everybody else', () => {
       run: [null, 'a deleted account'], detail: [null, 'a deleted account'],
     });
 
-    await cancelDeletion(curator, asked!.requestedAt);
+    await cancelDeletion(curator, asked!.requestedAt, null);
     expect(await seen()).toEqual(shown);
   });
 

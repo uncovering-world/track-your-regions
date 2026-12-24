@@ -13,7 +13,7 @@ const signIn = { userId: 7, signedInAt: 1 };
 
 it.each([
   ['a provider’s code', () => authCodes.issue(signIn), (token: string) => authCodes.take(token), 60_000],
-  ['a deletion token', () => deletionTokens.issue({ ...signIn, requestedAt: 'then' }), (token: string) => deletionTokens.take(token), 600_000],
+  ['a deletion token', () => deletionTokens.issue({ ...signIn, requestedAt: 'then', verifiedHash: 'a hash' }), (token: string) => deletionTokens.take(token), 600_000],
 ])('%s is taken once, and within its time', (_, issue, take, ttlMs) => {
   const token = issue();
   vi.advanceTimersByTime(ttlMs);
@@ -27,5 +27,5 @@ it.each([
 
 it('neither opens the other’s door', () => {
   expect(deletionTokens.take(authCodes.issue(signIn))).toBeNull();
-  expect(authCodes.take(deletionTokens.issue({ ...signIn, requestedAt: 'then' }))).toBeNull();
+  expect(authCodes.take(deletionTokens.issue({ ...signIn, requestedAt: 'then', verifiedHash: 'a hash' }))).toBeNull();
 });

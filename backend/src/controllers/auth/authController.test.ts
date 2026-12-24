@@ -19,14 +19,18 @@ vi.mock('../../services/authService.js', () => ({
   generateAccessToken: vi.fn(),
   getPasswordHash: vi.fn(),
   verifyPassword: vi.fn(),
+  checkBreachedPassword: vi.fn(async () => 0),
+  hashPassword: vi.fn(async () => 'new hash'),
   REFRESH_TOKEN_EXPIRY_DAYS: 7,
 }));
+vi.mock('../../services/accountPassword.js', () => ({ changePasswordFrom: vi.fn() }));
 vi.mock('../../services/accountDeletion.js', () => ({ waitingAccount: vi.fn() }));
 
 import passport from 'passport';
 import {
   findUserById, generateAccessToken, generateTokenPair, getPasswordHash, rotateRefreshToken, verifyPassword, verifyRefreshToken,
 } from '../../services/authService.js';
+import { changePasswordFrom } from '../../services/accountPassword.js';
 import { waitingAccount } from '../../services/accountDeletion.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { authRoutes } from '../../routes/authRoutes.js';
@@ -159,6 +163,20 @@ describe('change-password', () => {
     }, res);
     expect(res.status).toHaveBeenCalledWith(401);
     expect(res.json).toHaveBeenCalledWith({ error: 'Current password is incorrect' });
+  });
+
+  it('answers the same where another password was chosen while this one was being hashed, and issues no token', async () => {
+    mocked(getPasswordHash).mockResolvedValue('hash');
+    mocked(verifyPassword).mockResolvedValue(true);
+    mocked(changePasswordFrom).mockResolvedValue(false);
+    const res = makeRes();
+    await answerRoute(postChangePassword, {
+      body: { currentPassword: 'right until now', newPassword: 'a new long one' }, user: CALLER,
+    }, res);
+    expect(changePasswordFrom).toHaveBeenCalledWith(7, 'hash', 'new hash');
+    expect(res.status).toHaveBeenCalledWith(401);
+    expect(res.json).toHaveBeenCalledWith({ error: 'Current password is incorrect' });
+    expect(generateTokenPair).not.toHaveBeenCalled();
   });
 
   it('refuses an account that signs in through a provider', async () => {

@@ -1,6 +1,6 @@
 import nodemailer from 'nodemailer';
 import type { Transporter } from 'nodemailer';
-import { SIGN_UP_LINK_HOURS } from '@tyr/shared/auth';
+import { inHours, PASSWORD_RESET_LINK_HOURS, SIGN_UP_LINK_HOURS, type AuthProvider } from '@tyr/shared/auth';
 
 // =============================================================================
 // Configuration
@@ -125,7 +125,7 @@ export async function sendSignUpEmail(to: string, token: string): Promise<void> 
     heading: 'Finish signing up',
     paragraphs: [
       'Somebody asked to sign up to Track Your Regions with this address. If it was you, open the link and choose your name and password.',
-      `The link works for ${SIGN_UP_LINK_HOURS} hours.`,
+      `The link works for ${inHours(SIGN_UP_LINK_HOURS)}.`,
       'If it was not you, do nothing. There is no account with your address, and this letter makes none unless somebody opens its link.',
     ],
     link: { label: 'Create your account', href: `${FRONTEND_URL}/verify-email#token=${encodeURIComponent(token)}`, button: true },
@@ -145,6 +145,58 @@ export async function sendAccountExistsEmail(to: string): Promise<void> {
     paragraphs: [
       'Somebody asked to sign up to Track Your Regions with this address, which has an account already. Nothing has changed.',
       'If it was you, sign in the way you did before: with your password, or with Google or Apple.',
+      'If it was not you, there is nothing to do.',
+    ],
+    link: HOME,
+  });
+}
+
+/** The letter to a person who forgot the password of an account that has one (#640): the link whose holder chooses another. */
+export async function sendPasswordResetEmail(to: string, token: string): Promise<void> {
+  await sendLetter(to, {
+    name: 'PASSWORD RESET',
+    subject: 'Choose a new password',
+    heading: 'Choose a new password',
+    paragraphs: [
+      'Somebody asked for a new password for your account at Track Your Regions. If it was you, open the link and choose one.',
+      `The link works for ${inHours(PASSWORD_RESET_LINK_HOURS)}.`,
+      'If it was not you, do nothing. Your password stays as it is unless somebody opens the link and chooses another.',
+    ],
+    link: { label: 'Choose a new password', href: `${FRONTEND_URL}/reset-password#token=${encodeURIComponent(token)}`, button: true },
+  });
+}
+
+const PROVIDER_NAMES: Partial<Record<AuthProvider, string>> = { google: 'Google', apple: 'Apple' };
+
+/**
+ * The letter where a password was asked for and the account has none (#640),
+ * since a provider signs its owner in. No password is offered, and the letter
+ * holds no link that acts.
+ */
+export async function sendNoPasswordEmail(to: string, provider: AuthProvider | null): Promise<void> {
+  const name = (provider && PROVIDER_NAMES[provider]) ?? 'Google or Apple';
+  await sendLetter(to, {
+    name: 'NO PASSWORD',
+    subject: `You sign in with ${name}`,
+    heading: `You sign in with ${name}`,
+    paragraphs: [
+      `Somebody asked for a new password for your account at Track Your Regions. The account has no password: you sign in to it with ${name}.`,
+      `If it was you, open the site, press "Sign In" and choose ${name}.`,
+      'If it was not you, there is nothing to do. Nothing has changed.',
+    ],
+    link: HOME,
+  });
+}
+
+/** The letter where a password was asked for and no account has the address (#640): the form says nothing of it, and a person may have signed up with another. */
+export async function sendNoAccountEmail(to: string): Promise<void> {
+  await sendLetter(to, {
+    name: 'NO ACCOUNT',
+    subject: 'There is no account with this address',
+    heading: 'There is no account with this address',
+    paragraphs: [
+      'Somebody asked for a new password at Track Your Regions with this address, and no account has it.',
+      'If it was you, you may have signed up with another address. Ask again with that one, or sign up with this one.',
       'If it was not you, there is nothing to do.',
     ],
     link: HOME,

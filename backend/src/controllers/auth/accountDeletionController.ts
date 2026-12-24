@@ -91,14 +91,14 @@ export async function cancelAccountDeletion(
   { body }: { body: z.output<typeof deletionTokenSchema> },
   { res }: RouteExchange,
 ): Promise<SessionStarted> {
-  const { userId, requestedAt, signedInAt } = takeChoice(body.deletionToken);
-  const cancelled = await cancelDeletion(userId, requestedAt)
+  const { userId, requestedAt, signedInAt, verifiedHash } = takeChoice(body.deletionToken);
+  const cancelled = await cancelDeletion(userId, requestedAt, verifiedHash)
     .catch(failed('The deletion could not be cancelled just now. Sign in again to try once more.'));
   if (!cancelled) throw choiceOver();
 
   const kept = failed('Your account is kept. Sign in again to go on.');
   const user = await findUserById(userId).catch(kept);
-  const session = user && await startSession(user, res, { signedInAt, verifiedHash: null }).catch(kept);
+  const session = user && await startSession(user, res, { signedInAt, verifiedHash }).catch(kept);
   // Deleted again from another tab in the same moment.
   if (!session) throw choiceOver();
   return session;
@@ -111,8 +111,8 @@ export async function cancelAccountDeletion(
 export async function eraseAccountNow(
   { body }: { body: z.output<typeof deletionTokenSchema> },
 ): Promise<AccountErased> {
-  const { userId, requestedAt } = takeChoice(body.deletionToken);
-  const erased = await eraseAccount(userId, requestedAt)
+  const { userId, requestedAt, verifiedHash } = takeChoice(body.deletionToken);
+  const erased = await eraseAccount(userId, requestedAt, verifiedHash)
     .catch(failed('Your account could not be erased just now. Sign in again to try once more.'));
   if (!erased) throw choiceOver();
   return { erased: true };

@@ -97,7 +97,7 @@ describe('signing in while the account waits to be erased', () => {
     const { body: { deletionToken } } = await signIn();
     expect(verifyAccessToken(deletionToken as string)).toBeNull();
 
-    await cancelDeletion(traveller, first.requestedAt);
+    await cancelDeletion(traveller, first.requestedAt, null);
     await requestDeletion(traveller);
     expect((await post('/erase-account', { deletionToken })).status).toBe(401);
     expect(await findUserById(traveller)).not.toBeNull();
@@ -117,7 +117,7 @@ describe('signing in while the account waits to be erased', () => {
   it('refuses the code of an account erased since', async () => {
     const underWay = code();
     const asked = (await requestDeletion(traveller))!;
-    await eraseAccount(traveller, asked.requestedAt);
+    await eraseAccount(traveller, asked.requestedAt, null);
     expect((await post('/exchange-code', { code: underWay })).status).toBe(401);
   });
 });

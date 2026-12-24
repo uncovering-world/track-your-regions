@@ -84,20 +84,27 @@ export async function waitingAccount(userId: number): Promise<WaitingAccount | n
   return rows[0] ? waitingOf(rows[0]) : null;
 }
 
-/** Keeps the account after all. False where it no longer waits on that request. */
-export async function cancelDeletion(userId: number, requestedAt: string): Promise<boolean> {
+/**
+ * Holds an answer to the request it was given for, and to the password its
+ * sign-in was checked against: one changed since shut out whoever knew it.
+ * Null, of a provider's sign-in, asks for none.
+ */
+const ANSWERS_SQL = 'id = $1 AND deletion_requested_at = $2::timestamptz AND ($3::text IS NULL OR password_hash = $3)';
+
+/** Keeps the account after all. False where the answer is to another request or by another password (`ANSWERS_SQL`). */
+export async function cancelDeletion(userId: number, requestedAt: string, verifiedHash: string | null): Promise<boolean> {
   const { rowCount } = await pool.query(
-    'UPDATE users SET deletion_requested_at = NULL WHERE id = $1 AND deletion_requested_at = $2::timestamptz',
-    [userId, requestedAt],
+    `UPDATE users SET deletion_requested_at = NULL WHERE ${ANSWERS_SQL}`,
+    [userId, requestedAt, verifiedHash],
   );
   return rowCount === 1;
 }
 
-/** Erases the account now, with everything recorded about the person (`docs/tech/authentication.md` § Deleting an account). False where it no longer waits on that request. */
-export async function eraseAccount(userId: number, requestedAt: string): Promise<boolean> {
+/** Erases the account now, with everything recorded about the person (`docs/tech/authentication.md` § Deleting an account). False as `cancelDeletion` is. */
+export async function eraseAccount(userId: number, requestedAt: string, verifiedHash: string | null): Promise<boolean> {
   const { rowCount } = await pool.query(
-    'DELETE FROM users WHERE id = $1 AND deletion_requested_at = $2::timestamptz',
-    [userId, requestedAt],
+    `DELETE FROM users WHERE ${ANSWERS_SQL}`,
+    [userId, requestedAt, verifiedHash],
   );
   return rowCount === 1;
 }

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { finishSignUpSchema, loginSchema, refreshSchema, registerSchema } from './auth.js';
+import {
+  changePasswordSchema, finishSignUpSchema, loginSchema, refreshSchema, registerSchema, resetPasswordSchema,
+} from './auth.js';
 
 describe('registerSchema', () => {
   it('takes an address alone, and keeps nothing else it is sent', () => {
@@ -19,12 +21,6 @@ describe('finishSignUpSchema', () => {
   const chosen = (displayName: string, password = 'StrongPass123') => // gitleaks:allow -- a test password
     finishSignUpSchema.safeParse({ token: 'f'.repeat(64), displayName, password });
 
-  it('rejects a password out of bounds at either end', () => {
-    expect(chosen('Ada', 'x'.repeat(7)).success).toBe(false);
-    expect(chosen('Ada', 'x'.repeat(8)).success).toBe(true);
-    expect(chosen('Ada', 'x'.repeat(129)).success).toBe(false);
-  });
-
   it('refuses a display name of spaces, which would show as a blank curator (#998)', () => {
     expect(chosen('   ').success).toBe(false);
   });
@@ -32,6 +28,16 @@ describe('finishSignUpSchema', () => {
   it('stores the display name trimmed', () => {
     const result = chosen('  Ada Lovelace ');
     expect(result.success && result.data.displayName).toBe('Ada Lovelace');
+  });
+});
+
+describe('a password a person chooses', () => {
+  it.each([
+    ['at the end of a sign-up', (password: string) => finishSignUpSchema.safeParse({ token: 't', displayName: 'Ada', password })],
+    ['in the account area', (newPassword: string) => changePasswordSchema.safeParse({ currentPassword: 'x', newPassword })],
+    ['by the link of a letter', (password: string) => resetPasswordSchema.safeParse({ token: 't', password })],
+  ])('is held to its bounds %s', (_where, choose) => {
+    expect([7, 8, 128, 129].map(length => choose('x'.repeat(length)).success)).toEqual([false, true, true, false]);
   });
 });
 
