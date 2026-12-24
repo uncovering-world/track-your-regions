@@ -33,6 +33,7 @@ async function askActs(pair: Pair, store: ActsStore): Promise<Answered<ActsReadi
   const reading = actsOf(questions, answers);
   return {
     readings: [reading],
+    inputTokens,
     keep: () => store.keep({
       person: pair.person, inscription: sentInscription(pair.inscription), question: ACTS_QUESTION_VERSION, model,
       reading, answers, inputTokens,

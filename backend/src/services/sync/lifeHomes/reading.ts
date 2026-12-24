@@ -11,7 +11,7 @@
 
 import { askJevChoices, estimatedTokens, JEV_MODEL } from '../../jev/jevClient.js';
 import { sharedOut } from '../../jev/jevPass.js';
-import { JEV_USD_PER_MILLION_INPUT_TOKENS } from '../../jev/jevSpend.js';
+import { usdOfTokens } from '../../jev/jevSpend.js';
 import { askPairs, type Answered, type AskOptions, type Readings } from '../../jev/askPairs.js';
 import { actsOf, type ActsReading } from '../../jev/actsQuestion.js';
 import {
@@ -54,6 +54,7 @@ async function askHome(pairs: readonly HomePair[], store: HomeReadingStore): Pro
   });
   return {
     readings: outcomes.map(({ reading }) => reading),
+    inputTokens,
     keep: async () => {
       for (const [at, { reading, probabilities }] of outcomes.entries()) {
         await store.keep({
@@ -66,9 +67,8 @@ async function askHome(pairs: readonly HomePair[], store: HomeReadingStore): Pro
 }
 
 /** About what the calls cost, in US dollars: the estimate is high for English and low for Arabic or Japanese (`estimatedTokens`). */
-const priceOf = (calls: ReadonlyArray<readonly HomePair[]>): number => calls
-  .reduce((tokens, pairs) => tokens + estimatedTokens(homeQuestions(pairs.map(({ name }) => name), pairs[0].article)), 0)
-  * JEV_USD_PER_MILLION_INPUT_TOKENS / 1_000_000;
+const priceOf = (calls: ReadonlyArray<readonly HomePair[]>): number => usdOfTokens(calls
+  .reduce((tokens, pairs) => tokens + estimatedTokens(homeQuestions(pairs.map(({ name }) => name), pairs[0].article)), 0));
 
 /** What each pair's text is read as (`askPairs`), one call an article. */
 export function readHomes(pairs: readonly HomePair[], { store, onCalls, ...options }: HomeReadOptions): Promise<Readings<HomePairReading>> {
@@ -89,6 +89,7 @@ async function askHomeActs({ person, name, article }: HomePair, store: HomeReadi
   const reading = actsOf(questions, answers);
   return {
     readings: [reading],
+    inputTokens,
     keep: () => store.keepActs({
       person, place: article.place, key: articleKey(article), question: HOME_ACTS_QUESTION_VERSION, model, reading, answers, inputTokens,
     }),

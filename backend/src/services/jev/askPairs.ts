@@ -12,11 +12,13 @@
  *   under the one asked, so an answer of another model is not used again.
  * - **An answer that did not come is never a no.** Jev not configured, over the
  *   AI spending limit, failing, or answering outside its options leaves the
- *   pair unread, which the caller treats as nothing known.
+ *   pair unread, which the caller treats as nothing known. So does a run that
+ *   has spent what it may (`RunSpend`), where its source gives it a limit.
  */
 
 import { AISpendingLimitReached } from '../ai/spendingLimit.js';
 import { jevConfigured } from './jevClient.js';
+import { isSpent, type RunSpend } from './jevSpend.js';
 
 /** Texts asked about at once. */
 const CONCURRENT_ASKS = 12;
@@ -31,7 +33,7 @@ export interface AskedPerson {
 }
 
 /** Why the pairs left unread were: the first cause met, for the run's closing line. */
-export type UnreadWhy = 'not-configured' | 'spending-limit' | 'failed';
+export type UnreadWhy = 'not-configured' | 'spending-limit' | 'run-limit' | 'failed';
 
 /** The readings of a run's pairs, by the question's own key, and why any is missing. */
 export interface Readings<R> {
@@ -43,11 +45,14 @@ export interface AskOptions {
   isCancelled?: () => boolean;
   /** Told after each answer how many are asked, of how many. */
   onAsked?: (asked: number, of: number) => void;
+  /** What the run may spend, and what it has: shared by all its questions. */
+  spend?: RunSpend;
 }
 
 /** What came of one call: a reading per pair asked, in their order, null for an answer outside its options, and how the call is kept. */
 export interface Answered<R> {
   readings: ReadonlyArray<R | null>;
+  inputTokens: number;
   keep: () => Promise<void>;
 }
 
@@ -70,15 +75,22 @@ interface Asking<R> extends Readings<R> {
   /** Nothing more is asked: the limit was reached, or the service is down. */
   stopped: boolean;
   failuresInARow: number;
+  spend?: RunSpend;
 }
 
 /** Nothing came of a call: why, and whether anything more is asked this run. */
-function noteFailure(error: unknown, pair: AskedPerson, asking: Asking<unknown>): void {
+function noteFailure(pair: AskedPerson, error: unknown, asking: Asking<unknown>): void {
   if (error instanceof AISpendingLimitReached) {
     asking.why = 'spending-limit';
     asking.stopped = true;
     return;
   }
+  if (asking.spend) asking.spend.calls += 1;
+  noteUnread(pair, error, asking);
+}
+
+/** A pair left unread, whether its call failed or its answer was none. */
+function noteUnread(pair: AskedPerson, error: unknown, asking: Asking<unknown>): void {
   asking.why ??= 'failed';
   asking.failuresInARow += 1;
   if (asking.failuresInARow >= FAILURES_IN_A_ROW) asking.stopped = true;
@@ -91,11 +103,15 @@ async function askOne<P extends AskedPerson, R>(pairs: readonly P[], question: P
   try {
     answered = await question.ask(pairs);
   } catch (error) {
-    noteFailure(error, pairs[0], asking);
+    noteFailure(pairs[0], error, asking);
     return;
   }
+  if (asking.spend) {
+    asking.spend.calls += 1;
+    asking.spend.inputTokens += answered.inputTokens;
+  }
   const refused = pairs.find((_pair, at) => answered.readings[at] === null);
-  if (refused) noteFailure('an answer outside its options', refused, asking);
+  if (refused) noteUnread(refused, 'an answer outside its options', asking);
   else asking.failuresInARow = 0;
   for (const [at, pair] of pairs.entries()) {
     const reading = answered.readings[at];
@@ -133,13 +149,18 @@ export async function askPairs<P extends AskedPerson, R>(
   if (left.length === 0) return { byPair, why: null };
   if (!jevConfigured()) return { byPair, why: 'not-configured' };
 
-  const asking: Asking<R> = { byPair, why: null, stopped: false, failuresInARow: 0 };
+  const asking: Asking<R> = { byPair, why: null, stopped: false, failuresInARow: 0, spend: options.spend };
   const calls = callsOf(left, question);
   question.onCalls?.(calls);
   let next = 0;
   let asked = 0;
   const work = async () => {
     while (next < calls.length && !asking.stopped && !options.isCancelled?.()) {
+      if (asking.spend && isSpent(asking.spend)) {
+        asking.why = 'run-limit';
+        asking.stopped = true;
+        return;
+      }
       const pairs = calls[next++];
       await askOne(pairs, question, asking);
       asked += pairs.length;

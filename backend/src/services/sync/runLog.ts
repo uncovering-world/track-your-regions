@@ -273,6 +273,7 @@ export function timeProposalsSentence(tally: TimeProposalTally | undefined, dryR
 const UNREAD_AS: Readonly<Record<NonNullable<LifeMarkersTally['why']>, string>> = {
   'not-configured': 'no JEV_API_KEY is set',
   'spending-limit': 'the AI spending limit was reached',
+  'run-limit': 'this run spent all it may',
   failed: 'Jev did not answer',
 };
 

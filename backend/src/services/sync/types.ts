@@ -9,6 +9,7 @@ import type { Maker } from '@tyr/shared/makers';
 import type { MadeDate } from '@tyr/shared/lifetime';
 import type { Operation } from '../operationProgress.js';
 import type { LiveRequests } from '../liveRequests.js';
+import type { UnreadWhy } from '../jev/askPairs.js';
 import type { FieldChange } from './changeSet.js';
 import type { LinkPeriod } from '../../db/linkPeriodsWriter.js';
 import type { WikidataReading } from './fieldEvidence.js';
@@ -196,7 +197,7 @@ export interface LifeMarkersTally {
   /** New markers left for the next run, their inscription unread. */
   waiting: number;
   /** Why any was left unread; null where every inscription was read. */
-  why: 'not-configured' | 'spending-limit' | 'failed' | null;
+  why: UnreadWhy | null;
   /** People of the markers written of whom it was not read what they did there: the card says what it said, or only that the place is of their life. */
   actsUnread: number;
   /** Why any was; null where every one was read. */
