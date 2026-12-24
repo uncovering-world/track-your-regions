@@ -722,7 +722,7 @@ image, and Docker Hub only for what the mirror does not answer. The compose buil
 lines take the mirror too, since the workflow sets up no buildx builder and they build through
 the daemon. The mirror held every pinned digest when it was adopted. Image references are
 unchanged and their digests stay pinned: a digest names the content, whichever registry serves
-it. An unpinned tag (`node:22-alpine` in a `FROM` line) is answered from the mirror's copy of the
+it. An unpinned tag (`node:26-alpine` in a `FROM` line) is answered from the mirror's copy of the
 tag, which can trail Docker Hub's for a while. The script stops the job when the daemon did not
 take the mirror, rather than let it spend the budget quietly.
 

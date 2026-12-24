@@ -31,7 +31,7 @@
  * arrived (the web app); where some did (`countRecords`, the backend, whose
  * refusal reasons are stored and compared run to run), it is counted too.
  *
- * Plain ESM with no imports: Node 22 loads it from both configs as it stands.
+ * Plain ESM with no imports: Node loads it from both configs as it stands.
  */
 
 const RECORD = /ADR-?\d{3,4}|\(#\d{3,5}\b|#\d{4,5}\b/;

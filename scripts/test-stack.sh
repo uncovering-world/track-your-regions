@@ -88,7 +88,7 @@ fi
 # without ever running ensure_up's body. Left to the bind mount, an absent
 # host path gets auto-created owned by root, and the backend/cv-python
 # containers run as a fixed uid baked into their images (1000 for
-# backend's `node` user, node:22-alpine's default) with no reason to match
+# backend's `node` user, node:26-alpine's default) with no reason to match
 # whichever uid runs this script. This is throwaway test data, so make it
 # world-writable rather than try to match uids: GitHub-hosted runners use
 # uid 1001, so a fix that merely matched this developer's uid (1000) would

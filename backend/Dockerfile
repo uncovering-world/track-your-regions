@@ -10,11 +10,11 @@ ARG BASE=node-alpine
 # the package set Docker Hub last baked into it (#3013). A cached layer keeps
 # the patches of the day it was built, so scripts/scan-image.sh sets
 # PATCHES_AS_OF to rerun the step.
-FROM node:22-alpine AS node-alpine
+FROM node:26-alpine AS node-alpine
 ARG PATCHES_AS_OF=
 RUN apk upgrade --no-cache
 
-FROM node:22-trixie-slim AS node-osm
+FROM node:26-trixie-slim AS node-osm
 # osmium cuts the layer from the planet and applies the daily diffs; osm2pgsql
 # loads it through a flex style. bzip2 is the decoder the dump reader spawns
 # for a .bz2 file (`decompressor` in src/services/dumps/read.ts), which Alpine

@@ -13,7 +13,7 @@ to get the project running locally and the conventions we follow.
 
 ## Local Setup
 
-**Prerequisites:** Docker + Docker Compose, Node.js 22+, and — for the Python tooling below — Python **3.12** specifically, not a floor like Node's
+**Prerequisites:** Docker + Docker Compose, Node.js 24+ (the images and CI run 26), and — for the Python tooling below — Python **3.12** specifically, not a floor like Node's
 
 ```shell
 npm run setup   # interactive: writes .env, generates JWT secret,

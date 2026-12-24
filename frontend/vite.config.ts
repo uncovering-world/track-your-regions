@@ -144,6 +144,10 @@ export default defineConfig({
     // needs a process of its own — none changes directory, exits, spawns or
     // loads a native module, which is what forks are for (#1377).
     pool: 'threads',
+    // Node has a `localStorage` of its own from 25 on, undefined unless it is given
+    // a file, and it stands in the way of happy-dom's. Off, a spec has the
+    // browser's, on every Node `engines` allows.
+    execArgv: ['--no-experimental-webstorage'],
     // perf/ holds the performance lane's runner; its budget evaluator is the
     // one piece of it worth a unit test, and it is plain ESM. tests/ holds the
     // same for the E2E lane: the Playwright specs there are `*.spec.ts` and
