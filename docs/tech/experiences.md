@@ -6681,8 +6681,8 @@ Neither is it "no" where the kept copies hold no name of the person.
 
 **The address of a marker** (`address.ts`, `addressStore.ts`, [ADR-0309](../decisions/0309-a-markers-address-is-read-by-the-layers-build-from-the-house-it-hangs-on.md)).
 Every build of the OpenStreetMap layer reads where each marker of a listed person hangs into
-`workbench.life_marker_addresses` (`docs/tech/dumps.md` § The OpenStreetMap layer). No run and no screen reads
-the table yet. A wrong number sends a visitor to another door and the street alone never does, so a number is kept
+`workbench.life_marker_addresses` (`docs/tech/dumps.md` § The OpenStreetMap layer), and the run puts each on its
+place (below). A wrong number sends a visitor to another door and the street alone never does, so a number is kept
 only where the map leaves no doubt:
 
 - **The marker's own address** comes first, where its tags hold a street and a number. Henry Irving's plaque in
@@ -6719,6 +6719,26 @@ catalogue:
 | The house's name, with its street where one is near | 50 |
 | The street alone | 125 |
 | Nothing | 9 |
+
+**The run gives each place its address as one line** ([ADR-0312](../decisions/0312-a-places-address-is-one-line-shown-as-the-order-of-its-sources-gives-it.md)).
+It reads the addresses of the markers it chose in one query (`addressesOf`), and writes each on the marker's record
+once the place is written (`writeRecordAddress`). An address alone is no change of the place in the run's report. A
+marker with no row there, which no build has looked at, keeps the address it holds; a row of NULLs takes it away. A dry
+run writes none. The line is made by `addressLine`:
+
+- **The house's name, then the street and the number**: "Royal Crescent Mansions, 100 Marine Parade". A name that
+  only repeats the street or the number is left out, as *корпус №7* of the house 4 к7 in Moscow is.
+- **The number comes first where the country writes it so** (`NUMBER_FIRST`): "122 Regent's Park Road"
+  in London, "Kettenbrückengasse 6" in Vienna. The country is that of the base-layer leaf the marker stands in
+  (`countriesOfPoints`), since a new place is in no region before its first commit. Where no leaf holds the marker
+  the street comes first.
+- **The English line** is made of the map's English names, and of a local name that is in Latin letters: "Clementinum,
+  Karlova". A house's name nobody could read is left out of it. A street with no English name in another
+  script leaves a house with a number with no English line, which would lose the number. Of the 612 markers above, 41
+  have an English line; the streets of Saint Petersburg mostly have no English name on the map and stay in Russian.
+
+A marker whose record goes to the house it hangs on (ADR-0293 decision 6) takes its address along, and no later run
+reads it again. A house that had a place of its own before its marker was found shows no address.
 
 **One place per person within 150 m** (`choice.ts`). Of one person's markers standing together the
 run keeps the one the source already offers, so a place keeps its visits. Next comes one a curator

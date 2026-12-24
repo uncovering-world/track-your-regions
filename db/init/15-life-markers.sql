@@ -81,8 +81,8 @@ CREATE TABLE IF NOT EXISTS workbench.life_marker_photos (
 -- The address each listed person's marker hangs at (#3462, ADR-0309): node/6035389440, the plaque that says
 -- Pushkin lived there in 1831, hangs at 53 Галерная улица. One row per marker of the layer a build replaced,
 -- and a marker the map gives no address of has a row of NULLs: one with no row was not looked at. Filled whole by
--- every build of the OpenStreetMap layer. Writer: services/sync/lifeMarkers/addressStore.ts. Reader: nothing,
--- until the list shows a person once and opens each of their places with its address.
+-- every build of the OpenStreetMap layer. Writer and reader: services/sync/lifeMarkers/addressStore.ts, for the
+-- run of source 14, which gives each address to its place (db/init/20-addresses.sql).
 CREATE TABLE IF NOT EXISTS workbench.life_marker_addresses (
     -- the marker's OpenStreetMap object: 'node/6035389440'
     marker        varchar(40) NOT NULL CONSTRAINT life_marker_addresses_pkey PRIMARY KEY

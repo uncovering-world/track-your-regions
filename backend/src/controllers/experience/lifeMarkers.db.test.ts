@@ -9,6 +9,9 @@ import { CHANGE_FIELDS } from '../../db/changeFields.js';
 import { askJevChoice, askJevChoices, JEV_MODEL, jevConfigured, type JevChoiceAsked, type JevChoiceQuestion } from '../../services/jev/jevClient.js';
 import { getSyncStatus } from '../../services/sync/syncOrchestrator.js';
 import { syncLifeMarkers } from '../../services/sync/lifeMarkers/service.js';
+import type { MarkerAddress } from '../../services/sync/lifeMarkers/address.js';
+import { replaceMarkerAddresses } from '../../services/sync/lifeMarkers/addressStore.js';
+import type { SyncRunOptions } from '../../services/sync/types.js';
 import { repoFile } from '../../testSupport/repoFile.js';
 import { joinMarkers } from './lifeHouseJoin.js';
 import { acceptSourceUnderLock } from './acceptSourceController.js';
@@ -83,7 +86,7 @@ const LAYER: Mapped[] = [
 ];
 
 async function clearLayer(): Promise<void> {
-  await pool.query('TRUNCATE osm_layer_builds, osm_objects');
+  await pool.query('TRUNCATE workbench.life_marker_addresses, osm_layer_builds, osm_objects');
   await pool.query("DELETE FROM dump_builds WHERE dump = 'osm-planet'");
 }
 
@@ -101,6 +104,13 @@ async function layerOf(objects: readonly Mapped[]): Promise<void> {
       [id, JSON.stringify(tags), lon, lat],
     );
   }
+}
+
+/** What the layer's build in place read of each marker's address, by the marker; one not named was not looked at. */
+async function addressed(said: Record<number, Partial<MarkerAddress>>): Promise<void> {
+  const { rows: [build] } = await pool.query<{ id: number }>("SELECT id FROM dump_builds WHERE dump = 'osm-planet'");
+  const none: MarkerAddress = { street: null, streetEn: null, houseNumber: null, houseName: null, houseNameEn: null, readFrom: null };
+  await replaceMarkerAddresses(new Map(Object.entries(said).map(([id, parts]) => [refOf(Number(id)), { ...none, ...parts }])), build.id);
 }
 
 async function clearPlaces(): Promise<void> {
@@ -148,8 +158,8 @@ const edit = (id: number, body: Record<string, unknown>) => editExperience({
 const kafkaDid = (...did: string[]) => ({ commemorates: [{ item: 'Q905', label: 'Franz Kafka', articleUrl: null, acts: did, near: false }] });
 
 /** One run, and its closing line as the log keeps it. */
-async function run(): Promise<{ status: string; line: string }> {
-  await syncLifeMarkers(null, {}, joinMarkers);
+async function run(options: SyncRunOptions = {}): Promise<{ status: string; line: string }> {
+  await syncLifeMarkers(null, options, joinMarkers);
   const logId = getSyncStatus(LIFE_MARKERS)!.logId!;
   runs.push(logId);
   const { rows } = await pool.query<{ status: string; line: string }>(
@@ -292,6 +302,40 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
       await pool.query('DELETE FROM regions WHERE id = $1', [region.id]);
     }
   });
+
+  it('gives each place the address the layer\'s build read, as no change of the place (ADR-0312)', async () => {
+    const shown = async () => Object.fromEntries((await pool.query<{ ref: string; address: string | null; day: string | null }>(
+      `SELECT m.external_id AS ref, e.address, a.read_at::text AS day
+         FROM source_records m JOIN experiences e ON e.id = m.experience_id LEFT JOIN record_addresses a ON a.record_id = m.id
+        WHERE m.source_id = $1`, [LIFE_MARKERS],
+    )).rows.map(({ ref, address, day }) => [ref, address === null ? null : `${address} (${day})`]));
+    const [kafka, suttner] = [refOf(KAFKA_HOME), refOf(SUTTNER_HOME)];
+    const street = { street: 'Bílkova', houseNumber: '10', readFrom: 'way/990018841' };
+
+    // A dry run writes none, and a marker no build has looked at gets none.
+    await run();
+    await addressed({ [KAFKA_HOME]: street });
+    await run({ dryRun: true });
+    expect(await shown()).toEqual({ [kafka]: null, [suttner]: null });
+
+    expect((await run()).line).toMatch(/0 created, 0 updated, 2 unchanged/);
+    expect(await shown()).toEqual({ [kafka]: 'Bílkova 10 (2026-12-14)', [suttner]: null });
+
+    await addressed({ [KAFKA_HOME]: { ...street, houseNumber: '22' }, [SUTTNER_HOME]: { houseName: 'Schloss Harmannsdorf', readFrom: 'way/990018842' } });
+    expect((await run()).line).toMatch(/0 created, 0 updated, 2 unchanged/);
+    const both = { [kafka]: 'Bílkova 22 (2026-12-14)', [suttner]: 'Schloss Harmannsdorf (2026-12-14)' };
+    expect(await shown()).toEqual(both);
+
+    // A marker the build did not look at keeps what it holds, and one it found no address of loses it.
+    await addressed({});
+    await run();
+    expect(await shown()).toEqual(both);
+    await addressed({ [KAFKA_HOME]: {} });
+    await run();
+    expect(await shown()).toEqual({ ...both, [kafka]: null });
+    const { rows: changes } = await pool.query("SELECT 1 FROM experience_sync_changes WHERE sync_log_id = $1 AND change_type <> 'unchanged'", [runs.at(-1)]);
+    expect(changes).toEqual([]);
+  }, 30_000);
 
   it('says who each person was and links their article, from the kept copies, as no change of the place (#3363)', async () => {
     const written = async () => {

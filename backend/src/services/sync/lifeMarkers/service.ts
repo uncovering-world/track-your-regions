@@ -16,6 +16,10 @@
  * What it does not choose leaves by the ordinary sweep (ADR-0024), except a held
  * marker it could not read, which stands (`FetchResult.unread`).
  *
+ * The address the layer's build read for each marker (`address.ts`, ADR-0309)
+ * is written on its record once the place is (ADR-0312). It is no change of the
+ * place in the run's report, as who a person was is not.
+ *
  * Without the lists, without a layer, or with a layer that names nobody listed
  * the run fails by that name before it writes or removes anything.
  *
@@ -27,6 +31,7 @@
 
 import { pool } from '../../../db/index.js';
 import { admissionPinnedSql, membershipAdmittedSql, sourcePlacesSql } from '../../../db/membership.js';
+import { writeRecordAddress, type AddressSaid } from '../../../db/recordAddressWriter.js';
 import { layerState } from '../../dumps/osm/layerTables.js';
 import { readFamousPeople } from '../../famousPeople/people.js';
 import { creditsForRun } from '../commonsCredits.js';
@@ -42,6 +47,7 @@ import {
 import type { LifeMarkersTally, SyncProgress, SyncRunOptions } from '../types.js';
 import type { ActsReading } from '../../jev/actsQuestion.js';
 import { readActs } from './acts.js';
+import { addressesOf } from './addressStore.js';
 import { databaseActs } from './actsStore.js';
 import { pairKey } from './pairs.js';
 import { readLifeMarkers, type LifeMarker } from './candidates.js';
@@ -122,6 +128,8 @@ interface RunState {
   actsWhy: LifeMarkersTally['actsWhy'];
   /** Who each person was and their article, by item. */
   who: ReadonlyMap<string, WhoTheyWere>;
+  /** The address of each marker the layer's build looked at, by its object: null where the map gives none. */
+  addresses: ReadonlyMap<string, AddressSaid | null>;
 }
 
 /** The lives of one marker whose acts Jev was asked and did not answer. */
@@ -178,6 +186,7 @@ async function fetchMarkers(state: RunState, progress: SyncProgress, joinMarkers
     standing: standing.length - photosStanding, waiting, why, ...actsTally(state, chosen),
   };
   state.currentTo = currentTo;
+  state.addresses = await addressesOf(chosen.map(({ marker }) => marker));
   state.stored = await readStoredCredits(LIFE_MARKERS_SOURCE_ID);
   state.credits = await creditsForRun(chosen.map(({ imageUrl }) => imageUrl), progress);
   return {
@@ -272,13 +281,19 @@ async function writeMarker(state: RunState, chosen: ChosenMarker, context: SyncR
     },
     subjects: { commemorates, depicts: null },
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt });
-  if (!context.dryRun && groundMoved) context.onLocationsChanged(experienceId);
+  if (!context.dryRun) {
+    if (groundMoved) context.onLocationsChanged(experienceId);
+    const address = state.addresses.get(marker.ref);
+    if (address !== undefined) await writeRecordAddress(pool, { sourceId: LIFE_MARKERS_SOURCE_ID, externalId: marker.ref, origin: 'osm' }, address);
+  }
   return { outcome: changeSet.changeType, experienceId: experienceId || null, nameSnapshot, changeSet, returnedFromMissing };
 }
 
 /** The source's run, as the orchestrator takes it. */
 export function lifeMarkersSource(joinMarkers: JoinMarkers): SyncServiceConfig<ChosenMarker> {
-  const state: RunState = { currentTo: '', credits: new Map(), stored: new Map(), acts: new Map(), actsWhy: null, who: new Map() };
+  const state: RunState = {
+    currentTo: '', credits: new Map(), stored: new Map(), acts: new Map(), actsWhy: null, who: new Map(), addresses: new Map(),
+  };
   return {
     sourceId: LIFE_MARKERS_SOURCE_ID,
     logPrefix: LOG_PREFIX,
