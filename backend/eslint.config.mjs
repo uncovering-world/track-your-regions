@@ -706,7 +706,7 @@ const OUTSIDE_ANSWER_RULES = [{
  * out of a selector's reach.
  */
 function derivationCallRules(names) {
-  const text = `/\\b(${names.join('|')})\\s*\\(/i`;
+  const text = `/\\b(${names})\\s*\\(/i`;
   const message = 'What hangs on a row is derived at the commit of the write that changed it (ADR-0283, docs/tech/geometry-columns.md § A place\'s ground): '
     + 'write the row and leave the derivation to its triggers. Where the same transaction reads what a place\'s regions become, ask for the commit\'s work early with settle_place_ground().';
   return [
@@ -714,13 +714,19 @@ function derivationCallRules(names) {
     { selector: `Literal[value=${text}]`, message },
   ];
 }
-const PLACEMENT_CALL_RULES = derivationCallRules([
-  'refresh_place_shape_regions', 'refresh_place_regions', 'refresh_place_named_regions', 'refresh_place_border_leaves',
-]);
-const LIES_WITHIN_CALL_RULES = derivationCallRules(['refresh_lies_within']);
-const DERIVATION_CALL_RULES = derivationCallRules([
-  'refresh_whole_leaves', 'recount_crowding', 'settle_shown_values', 'mark_pairing_due',
-]);
+const PLACEMENT_DERIVATIONS = 'refresh_place_shape_regions|refresh_place_regions|refresh_place_named_regions|refresh_place_border_leaves';
+/**
+ * What no write of a row is behind, so something has to ask: the commit's own
+ * work asked early, a day that came (`standingSweep.ts`) and the scores' pass,
+ * which ranks every membership against all others (`crowding.ts`). And
+ * `refresh_tokens`, a table, whose column list opens with the same bracket.
+ */
+const ASKED_DERIVATIONS = 'settle_place_ground|refresh_standing_due|refresh_crowding|refresh_tokens';
+const PLACEMENT_CALL_RULES = derivationCallRules(PLACEMENT_DERIVATIONS);
+const LIES_WITHIN_CALL_RULES = derivationCallRules('refresh_lies_within');
+/** Every other derivation of the schema, by the verb it is named with, so one added later is refused unlisted. */
+const DERIVATION_CALL_RULES = derivationCallRules(
+  `(?!(${ASKED_DERIVATIONS}|${PLACEMENT_DERIVATIONS}|refresh_lies_within)\\b)(refresh|settle|recount|mark)_[a-z_]+`);
 
 /**
  * Every family of `no-restricted-syntax` entries a source file answers to, in

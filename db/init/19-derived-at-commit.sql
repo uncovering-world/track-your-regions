@@ -387,3 +387,24 @@ CREATE CONSTRAINT TRIGGER trg_pair_answer_derives_gone
     DEFERRABLE INITIALLY DEFERRED
     FOR EACH ROW WHEN (OLD.found_by = 'within')
     EXECUTE FUNCTION pair_answer_derives();
+
+-- Class (b): a curator's certification of a group, or its withdrawal, changes what the group's k of N
+-- counts (whole_counted_expected()). The refresh itself withdraws a set that no longer holds, which
+-- fires this again and finds nothing more to write. A group deleted takes its certification with it
+-- and has nothing left to count.
+CREATE OR REPLACE FUNCTION whole_counted_follows_certification() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE
+  whole integer := CASE WHEN TG_OP = 'DELETE' THEN OLD.whole_id ELSE NEW.whole_id END;
+BEGIN
+  IF EXISTS (SELECT 1 FROM experiences e WHERE e.id = whole) THEN
+    PERFORM refresh_whole_counted(ARRAY[whole]);
+  END IF;
+  RETURN NULL;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_whole_counted_certification ON group_certifications;
+CREATE TRIGGER trg_whole_counted_certification
+  AFTER INSERT OR DELETE ON group_certifications
+  FOR EACH ROW EXECUTE FUNCTION whole_counted_follows_certification();

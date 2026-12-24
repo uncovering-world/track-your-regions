@@ -261,6 +261,12 @@
    "kind": "mark"
   },
   {
+   "trigger": "pairing_due_membership_update",
+   "table": "source_records",
+   "function": "mark_pairing_due",
+   "kind": "mark"
+  },
+  {
    "trigger": "pairing_due_identifier",
    "table": "place_identifiers",
    "function": "mark_pairing_due",
@@ -361,6 +367,13 @@
    "function": "place_shape_follows_records",
    "kind": "adr-held derivation",
    "adr": "ADR-0218 d3"
+  },
+  {
+   "trigger": "trg_whole_counted_certification",
+   "table": "group_certifications",
+   "function": "whole_counted_follows_certification",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0269"
   },
   {
    "trigger": "trg_place_regions_record_insert",

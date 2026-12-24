@@ -3755,8 +3755,8 @@ COMMENT ON TABLE whole_leaves IS 'The leaves of every whole (ADR-0206): the plac
 -- reader counts the places whose leaves a reader is shown (whole_leaves.offered
 -- and the leaf's pin), and a place made a group of three chapels is one place,
 -- visited by any of them. Derived, and written by refresh_whole_counted(),
--- which refresh_whole_leaves() alone calls, after whole_leaves and under the
--- same keys; it and the expected rows, whole_counted_expected(), are in
+-- which refresh_whole_leaves() calls, after whole_leaves and under the same
+-- keys, and the triggers of what else the count reads; it and the expected rows, whole_counted_expected(), are in
 -- db/init/09-placement.sql beside the shape they read.
 CREATE TABLE IF NOT EXISTS whole_counted_places (
     whole_id INTEGER NOT NULL,
@@ -4388,14 +4388,14 @@ CREATE TRIGGER pairing_due_membership AFTER INSERT OR DELETE ON source_records
   FOR EACH ROW EXECUTE FUNCTION mark_pairing_due();
 DROP TRIGGER IF EXISTS pairing_due_membership_update ON source_records;
 CREATE TRIGGER pairing_due_membership_update AFTER UPDATE ON source_records
-  -- A part's record in its whole decides whether the part is offered, and the pairing reads nothing
-  -- else of it: its name or its view changes nothing.
+  -- A record's name is one of the names a place is compared by (foldedNamesSql()), a part's record in
+  -- its whole included: its list may name a component otherwise than a curator does.
   FOR EACH ROW WHEN (OLD.experience_id IS DISTINCT FROM NEW.experience_id
                      OR OLD.admission IS DISTINCT FROM NEW.admission
                      OR OLD.curation_state IS DISTINCT FROM NEW.curation_state
                      OR OLD.source_membership IS DISTINCT FROM NEW.source_membership
-                     OR (NEW.kind_id IS NOT NULL AND (OLD.reported_name IS DISTINCT FROM NEW.reported_name
-                                                      OR OLD.kind_id IS DISTINCT FROM NEW.kind_id)))
+                     OR OLD.reported_name IS DISTINCT FROM NEW.reported_name
+                     OR OLD.kind_id IS DISTINCT FROM NEW.kind_id)
   EXECUTE FUNCTION mark_pairing_due();
 
 DROP TRIGGER IF EXISTS pairing_due_part ON experience_parts;

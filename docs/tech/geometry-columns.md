@@ -637,11 +637,15 @@ trigger of the commit derives for everything marked, once, however often the tra
   answers about a place's regions (`curationRegionController.ts`, `handPlacements.ts`) and the
   border ask (`borderAskAnswers.ts`), which records the leaves near the point it moved the place to.
   The commit then places only what changed after that.
-- **No writer calls a derivation itself.** The backend lint refuses a statement that names one
+- **No writer calls a derivation itself.** The backend lint refuses a statement that calls any function
+  of the schema named `refresh_`, `settle_`, `recount_` or `mark_`, so one added later is refused too
   (`PLACEMENT_CALL_RULES`, `LIES_WITHIN_CALL_RULES`, `DERIVATION_CALL_RULES` in
-  `backend/eslint.config.mjs`), but for the two that derive where no row changed or for many at once:
-  Region Assignment, which places every place of a view again (`regionAssignmentService.ts`), and the
+  `backend/eslint.config.mjs`). Two modules derive where no row changed or for many at once: Region
+  Assignment, which places every place of a view again (`regionAssignmentService.ts`), and the
   near-places drain, which derives what lies within what for all it paired (`mergeProposalFinder.ts`).
+  Three calls have no write behind them: `settle_place_ground()`, asked early as above,
+  `refresh_standing_due()` for a day that came (`standingSweep.ts`) and `refresh_crowding()` after the
+  scores are read again (`crowding.ts`).
   The answers the drain gives itself derive nothing at its commit.
 - A placement that fails fails the commit, so an outline and the regions it gives are written together
   or not at all.

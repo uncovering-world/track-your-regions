@@ -791,9 +791,9 @@ COMMENT ON FUNCTION whole_counted_expected(integer[]) IS 'The whole_counted_plac
 
 -- Class (b): rewrites the whole_counted_places rows of the wholes `wholes`, as
 -- whole_counted_expected() makes them from the whole_leaves rows already
--- written (ADR-0259 decision 5). Called by refresh_whole_leaves() (01-schema.sql) alone, under
--- the keys it holds, once it has written those leaves; writes only what
--- differs, and returns how many rows it wrote or removed.
+-- written (ADR-0259 decision 5). Called by refresh_whole_leaves() (01-schema.sql), under
+-- the keys it holds, once it has written those leaves, and by the triggers of what else the count
+-- reads; writes only what differs, and returns how many rows it wrote or removed.
 CREATE OR REPLACE FUNCTION refresh_whole_counted(wholes INTEGER[]) RETURNS INTEGER
 LANGUAGE sql AS $$
   DELETE FROM group_certifications c
@@ -821,7 +821,7 @@ LANGUAGE sql AS $$
   )
   SELECT ((SELECT count(*) FROM removed) + (SELECT count(*) FROM put))::integer
 $$;
-COMMENT ON FUNCTION refresh_whole_counted(INTEGER[]) IS 'Rewrites the whole_counted_places rows of these wholes, as whole_counted_expected() makes them from their whole_leaves rows (ADR-0259 decision 5); called by refresh_whole_leaves() alone, under its keys, once it has written the leaves.';
+COMMENT ON FUNCTION refresh_whole_counted(INTEGER[]) IS 'Rewrites the whole_counted_places rows of these wholes, as whole_counted_expected() makes them from their whole_leaves rows (ADR-0259 decision 5); called by refresh_whole_leaves(), under its keys, once it has written the leaves, and by the triggers of what else the count reads.';
 
 -- Class (b): a whole's leaves decide where it is (ADR-0211), and whether a leaf is shown decides
 -- whether its own rows are offered (place_region_holders()): a part relation made, moved or taken
