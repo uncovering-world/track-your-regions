@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Box } from '@mui/material';
+import { Header } from './Header';
 import { MapPanel } from './MapPanel';
 import { SiteFooter } from './shared/SiteFooter';
 import { useNavigation } from '../hooks/useNavigation';
@@ -78,6 +79,7 @@ export function MainDisplay() {
   if (worldViewsFailed) {
     return (
       <>
+        <Header />
         <Box sx={{ overflow: 'auto', flex: 1 }}><RegionsFailedNote /></Box>
         <SiteFooter />
       </>
@@ -88,6 +90,7 @@ export function MainDisplay() {
   if (!isLoading && worldViews.length === 0) {
     return (
       <>
+        <Header />
         <Box sx={{ overflow: 'auto', p: 3 }}><ChunkBoundary><SetupInstructions isAuthenticated={isAuthenticated} /></ChunkBoundary></Box>
         <SiteFooter />
       </>

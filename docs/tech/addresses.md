@@ -90,7 +90,7 @@ and nothing rests on it:
   too, and the degradation writes only while the address still names the
   region it asked for. The latest address is one for the whole app, not one
   per instance of the hook (`AppAddressProvider`, mounted inside the router in
-  `App.tsx`, #2308): the header's switch to Discover and the navigation
+  `App.tsx`, #2308): the switch to Discover and the navigation
   provider's slug correction write through two instances, and the second
   builds on the first even before React has rendered it. A card's slug is
   corrected the same way, on the latest address and only while it still names
@@ -106,7 +106,7 @@ and nothing rests on it:
 
 - **`push`** — selecting a region (from the list, the map, search, a breadcrumb),
   opening or closing a card, opening or closing a Discover kind list,
-  switching world view from a picker, Map ↔ Discover in the header. Back undoes
+  switching world view from a picker, Map ↔ Discover. Back undoes
   each of them.
 - **`replace`** — the legacy `?wv=` redirect, slug canonicalisation, and every
   degradation below. None of these is a step the visitor took.
@@ -144,7 +144,7 @@ since the retry would read an address the card had already been taken out of.
 reads a region *and its descendants* (`includeChildren: true`); map mode reads
 the region alone (`docs/tech/experience-map-ui.md` § Shared state model). So a
 card opened in Discover on an object that belongs to a descendant region, carried
-to map mode by the header, is not in that region's list and is dropped by the row
+to map mode by the switch between the two, is not in that region's list and is dropped by the row
 above. The card closes and the region stays. Carrying it is still the right
 default — it is the common case that works — and the alternative, dropping the
 card on every mode switch, would lose the card that *would* have opened.
@@ -353,7 +353,7 @@ questions above* does not ask: the curator asked for the top.
 | `frontend/src/hooks/useExperienceContext.tsx` | Map mode's open card and open part, derived from the address |
 | `frontend/src/hooks/useDiscoverExperiences.ts` | Discover's level, kind, card and part, all derived from the shared region and the address |
 | `frontend/src/components/regionMap/useWorldLayer.ts` | The map's world layer: whether it is drawn, and the kind it draws (from the address, degraded there) |
-| `frontend/src/components/Header.tsx` | Carries the place across Map ↔ Discover |
+| `frontend/src/hooks/useGoToMode.ts` | Carries the place across Map ↔ Discover, for `Header` and the map panel's bar (`PanelBar`) |
 
 Nothing else reads `useSearchParams` or calls `navigate` for app state. The
 review feed's own state goes through the second door above, which reads

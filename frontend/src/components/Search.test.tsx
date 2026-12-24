@@ -102,7 +102,7 @@ function renderSearch() {
 }
 
 async function type(text: string) {
-  fireEvent.change(screen.getByPlaceholderText('Search regions and experiences...'), {
+  fireEvent.change(screen.getByPlaceholderText('Find a region or a place'), {
     target: { value: text },
   });
 }

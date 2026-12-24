@@ -393,6 +393,8 @@ Components live in `frontend/src/components/`, organized by feature:
 components/
 ├── MainDisplay.tsx           ← shell: map + navigation
 ├── RegionMapVT.tsx           ← map rendering (uses extracted hooks)
+├── MapPanel.tsx              ← the panel beside the map: its bar, the region, its two lists
+├── PanelBar.tsx              ← the site's menu, the search and the account, on the map screen
 ├── ExperienceList.tsx        ← a region's places: one windowed list
 ├── ExperienceList/           ← its rows, what narrows it, and the open card's lists
 │   ├── wallRows.ts           ← which rows the list has, and in what order
@@ -432,7 +434,7 @@ components/
 │   ├── ArtworkPreviewOverlay.tsx ← the work under the pointer, at a size worth looking at
 │   ├── HoverPreviewCard.tsx  ← names what the pointer is over, over the map
 │   ├── HoveredRegionTooltip.tsx ← names the region under the pointer; its own store subscriber
-│   ├── WorldLayerControls.tsx ← which kind the world map draws, and whether it is folded
+│   ├── WorldLayerControls.tsx ← which kind the world map draws
 │   ├── layerStyles.ts
 │   ├── useRegionMetadata.ts
 │   ├── useTileUrls.ts
@@ -519,6 +521,7 @@ Hooks in `frontend/src/hooks/` are app-wide concerns shared across many componen
 | `useNavigation` | World views, divisions, breadcrumbs, tile version |
 | `useAuth` | Authentication state, login/logout |
 | `useExperienceContext` | Experiences, selection (read from the address), what the map is showing, what the reader chose to list |
+| `useGoToMode` | Goes to the map or to Discover with the place on screen; read by the map panel's bar and `Header` |
 | `useShownPlaces` | The places the reader asked to see of a region, the same for Map mode's list and its map |
 | `useHoverContext` | What the pointer is over — a store, not state, and read where it is drawn. Map mode's provider is mounted by `ExperienceProvider`, Discover's by `DiscoverPage` |
 | `useRegionHover` | Which region the pointer is over — the same store shape, mounted by `NavigationProvider`. As context state it re-rendered every `useNavigation` consumer per mouse move |

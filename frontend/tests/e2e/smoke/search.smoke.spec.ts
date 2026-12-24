@@ -18,7 +18,7 @@ test.describe('Search @smoke', () => {
   test('a name typed in the pane opens the card in its region', async ({ page }) => {
     await page.goto(`/wv/${FIXTURE_WORLD_VIEW}`);
 
-    await page.getByPlaceholder('Search regions and experiences...').fill(FIXTURE_EXPERIENCE);
+    await page.getByPlaceholder('Find a region or a place').fill(FIXTURE_EXPERIENCE);
 
     // Under its own heading, so an answer about a place is never mistaken for
     // an answer about a region.

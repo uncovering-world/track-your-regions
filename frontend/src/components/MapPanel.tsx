@@ -8,11 +8,11 @@ import { useExperienceContext } from '../hooks/useExperienceContext';
 import { BreadcrumbNavigation } from './BreadcrumbNavigation';
 import { HierarchySwitcher } from './HierarchySwitcher';
 import { ListTabs } from './ListTabs';
+import { PanelBar } from './PanelBar';
 import { PlacesTab } from './PlacesTab';
 import { PlaceView } from './place/PlaceView';
 import { RegionVisitButton } from './RegionVisitButton';
 import { RegionList } from './RegionList';
-import { Search } from './Search';
 import { SiteFooter } from './shared/SiteFooter';
 import { LazyVisitDateLine } from './shared/lazyVisitTrips';
 import { regionRowKey } from './shared/visitRemovals';
@@ -32,7 +32,7 @@ interface MapPanelProps {
  * share the one place: its regions, or its places.
  */
 export function MapPanel({ tab, onTab }: MapPanelProps) {
-  const { selectedRegion } = useNavigation();
+  const { selectedRegion, selectedDivision } = useNavigation();
   const { address } = useAppAddress();
   const { selectedExperienceId } = useExperienceContext();
   const placesHere = usePlacesHere();
@@ -43,42 +43,48 @@ export function MapPanel({ tab, onTab }: MapPanelProps) {
 
   const placeIsOpen = selectedRegion !== null && selectedExperienceId !== null;
   return (
-    <Box component="section" aria-label="Regions and places" data-map-panel="" sx={{ ...FILL, position: 'relative', height: '100%', bgcolor: 'background.paper' }}>
-      {/* Under an open place the region keeps its scroll, and nothing in it can be reached. */}
-      <Box inert={placeIsOpen} sx={{ ...FILL, overflowY: 'auto', visibility: placeIsOpen ? 'hidden' : 'visible' }}>
-      <Box sx={{ px: 2, pt: { xs: 1, sm: 2 }, flexShrink: 0 }}>
-        <Search />
-        {!awaited && <BreadcrumbNavigation />}
-        {!awaited && <PanelTitle />}
+    <Box component="section" aria-label="Regions and places" data-map-panel="" sx={{ ...FILL, height: '100%', bgcolor: 'background.paper' }}>
+      <PanelBar />
+      <Box sx={{ ...FILL, position: 'relative' }}>
+        {/* Under an open place the region keeps its scroll, and nothing in it can be reached. */}
+        <Box inert={placeIsOpen} sx={{ ...FILL, overflowY: 'auto', visibility: placeIsOpen ? 'hidden' : 'visible' }}>
+          <Box sx={{ px: SIDES, pt: 1, flexShrink: 0 }}>
+            {!awaited && <BreadcrumbNavigation />}
+            {!awaited && <PanelTitle />}
+          </Box>
+          {awaited && <RegionOnItsWay />}
+          {!awaited && (selectedRegion ? (
+            <>
+              <ListTabs
+                label={`What to list of ${selectedRegion.name}`}
+                tabs={[
+                  { value: 'regions', label: 'Regions' },
+                  { value: 'places', label: placesHere > 0 ? `Places (${placesHere.toLocaleString()})` : 'Places' },
+                ]}
+                value={tab}
+                onChange={onTab}
+                id={id}
+              />
+              <Box role="tabpanel" id={`${id}-list`} aria-labelledby={`${id}-${tab}`} sx={{ ...FILL, minHeight: LIST_AT_LEAST }}>{list}</Box>
+            </>
+          ) : list)}
+          <PanelFoot>
+            {/* Another division of the world is chosen from the top of this one, where the way back leads. */}
+            {!awaited && !selectedRegion && !selectedDivision && <HierarchySwitcher />}
+            <SiteFooter sx={{ mt: 0, px: 0 }} />
+          </PanelFoot>
+        </Box>
+        {placeIsOpen && <PlaceView />}
       </Box>
-      {awaited && <RegionOnItsWay />}
-      {!awaited && (selectedRegion ? (
-        <>
-          <ListTabs
-            label={`What to list of ${selectedRegion.name}`}
-            tabs={[
-              { value: 'regions', label: 'Regions' },
-              { value: 'places', label: placesHere > 0 ? `Places (${placesHere.toLocaleString()})` : 'Places' },
-            ]}
-            value={tab}
-            onChange={onTab}
-            id={id}
-          />
-          <Box role="tabpanel" id={`${id}-list`} aria-labelledby={`${id}-${tab}`} sx={{ ...FILL, minHeight: LIST_AT_LEAST }}>{list}</Box>
-        </>
-      ) : list)}
-      <PanelFoot>
-        <HierarchySwitcher />
-        <SiteFooter sx={{ mt: 0, px: 0 }} />
-      </PanelFoot>
-      </Box>
-      {placeIsOpen && <PlaceView />}
     </Box>
   );
 }
 
 /** The list's height in a window too low for it, as one read at 200 %: the panel scrolls then. */
 const LIST_AT_LEAST = 260;
+
+/** How far the panel's text stands from its sides. */
+const SIDES = { xs: 2, sm: 3 } as const;
 
 /** A column that takes the height its parent leaves and lets a child of it scroll. */
 const FILL = { flex: '1 1 0', minHeight: 0, minWidth: 0, display: 'flex', flexDirection: 'column' } as const;
@@ -135,7 +141,7 @@ function SeenHere() {
 function RegionOnItsWay() {
   return (
     <Box data-testid="region-on-its-way" aria-busy sx={FILL}>
-      <Box sx={{ px: 2, pb: 1 }}>
+      <Box sx={{ px: SIDES, pb: 1 }}>
         <Skeleton width="60%" height={20} sx={{ mb: 0.5 }} />
         <Skeleton width="45%" height={32} />
       </Box>
@@ -149,8 +155,8 @@ function PanelFoot({ children }: { children: ReactNode }) {
   return (
     <Box
       sx={{
-        display: 'flex', alignItems: 'center', gap: 2, flexShrink: 0, px: 2, py: 1, borderTop: 1, borderColor: 'divider',
-        '& > :first-of-type': { flex: 1, minWidth: 0 },
+        display: 'flex', alignItems: 'center', gap: 2, flexShrink: 0, px: SIDES, py: 0.75, borderTop: 1, borderColor: 'divider',
+        '& > :not(footer)': { flex: 1, minWidth: 0 },
       }}
     >
       {children}

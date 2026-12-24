@@ -253,7 +253,7 @@ A world view imported from Wikivoyage adapts Wikivoyage's region hierarchy, whic
 - **The read carries it.** Every world view answer has `credit: { credit, licence, adapted } | null` (`worldViewOf` in `controllers/worldView/worldViewAnswerRows.ts`).
 - **The screens draw it beside the view**, visible without interaction (`components/shared/ViewCreditLine.tsx`):
   - under both world-view pickers (`HierarchySwitcher`, `DiscoverWorldViewSelect`): `ViewCreditLine`, "Adapted from Wikivoyage contributors · CC BY-SA 4.0", the contributors linked to Wikivoyage and the licence to its page;
-  - under a region's name on the map page (`MainDisplay`): `RegionCreditLine`, "Wikivoyage: <article title> · CC BY-SA 4.0", linked to the region's own article (`Region.sourceUrl`). A region with no article, such as one a curator added by hand, carries the view's line.
+  - under a region's name on the map page (`MapPanel`): `RegionCreditLine`, "Wikivoyage: <article title> · CC BY-SA 4.0", linked to the region's own article (`Region.sourceUrl`). A region with no article, such as one a curator added by hand, carries the view's line.
 - **A copy that leaves the product carries it too.** No public dump or export of a world view exists yet. The first one writes the credit and the licence into its description and its files' header (ADR-0248 decision 5).
 
 ---
