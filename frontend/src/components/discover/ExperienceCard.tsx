@@ -17,6 +17,7 @@ import { typeWordsOf } from '../../utils/typeChoices';
 import { inDangerLabel } from '../../utils/dangerLabel';
 import type { Experience } from '../../api/experiences';
 import type { SectionMark } from '../shared/sectionMarks';
+import { NewChip } from '../shared/NewChip';
 import { NoLongerChip } from '../shared/NoLongerChip';
 import { OpeningMarks } from '../shared/OpeningMarks';
 import { NO_TICK_BEFORE_1900 } from '../shared/noLongerWords';
@@ -240,20 +241,7 @@ export function ExperienceCard({
               }}
             />
           </ButtonBase>
-          {experience.is_new && (
-            <Chip
-              label="New"
-              size="small"
-              color="success"
-              sx={{
-                height: 16,
-                fontSize: '0.55rem',
-                fontWeight: 700,
-                '& .MuiChip-label': { px: 0.5 },
-                flexShrink: 0,
-              }}
-            />
-          )}
+          {experience.is_new && <NewChip />}
           {mark && <NoLongerChip mark={mark} kindId={experience.kind_id} kindName={experience.kind_name} />}
           <OpeningMarks closure={experience.closure} season={experience.season} ruin={experience.ruin} secular={experience.secular} />
           <TreasuresInsideChip count={experience.treasure_count} kindId={experience.kind_id} />

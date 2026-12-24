@@ -171,7 +171,7 @@ export function MainDisplay() {
                       width: 36,
                       height: 36,
                       bgcolor: 'primary.main',
-                      color: 'white',
+                      color: 'primary.contrastText',
                       border: 1,
                       borderColor: 'primary.dark',
                       boxShadow: 2,

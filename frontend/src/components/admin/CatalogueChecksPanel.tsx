@@ -125,7 +125,7 @@ function AssertionCard({ assertion, onAccept, accepting }: {
     && (assertion.status === 'unanswered' || assertion.status === 'regressed' || assertion.status === 'improved');
 
   return (
-    <Card variant="outlined" sx={{ borderColor: assertion.needsAttention ? 'error.light' : undefined }}>
+    <Card variant="outlined" sx={{ borderColor: assertion.needsAttention ? 'error.main' : undefined }}>
       <CardContent>
         <Stack direction="row" spacing={1} alignItems="flex-start" flexWrap="wrap">
           <Box sx={{ flex: 1, minWidth: 240 }}>

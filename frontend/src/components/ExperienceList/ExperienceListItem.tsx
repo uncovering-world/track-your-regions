@@ -1,7 +1,6 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import {
   Box,
-  Chip,
   ListItemText,
   IconButton,
   CircularProgress,
@@ -16,6 +15,7 @@ import type {
   ExperienceTreasure,
 } from '../../api/experiences';
 import type { SectionMark } from '../shared/sectionMarks';
+import { NewChip } from '../shared/NewChip';
 import { NoLongerChip } from '../shared/NoLongerChip';
 import { OpeningMarks } from '../shared/OpeningMarks';
 import { NO_TICK_BEFORE_1900 } from '../shared/noLongerWords';
@@ -480,19 +480,7 @@ function ExperienceListItemComponent({
               <FindsOnViewChip count={experience.finds_count} />
               {/* An open card says it itself, right under the row, and so does the head of the row's person. */}
               {!cardOpen && !underPerson && !worldwideOnly && <KnownWorldwideChip place={experience} on="row" />}
-              {experience.is_new && (
-                <Chip
-                  label="New"
-                  size="small"
-                  color="success"
-                  sx={{
-                    height: 18,
-                    fontSize: '0.6rem',
-                    fontWeight: 700,
-                    '& .MuiChip-label': { px: 0.5 },
-                  }}
-                />
-              )}
+              {experience.is_new && <NewChip />}
               {count && (
                 <Tooltip title={count.name}>
                   <CountChip label={count.text} size="small" variant="outlined" color="info" />

@@ -57,7 +57,12 @@ export function Header() {
   };
 
   return (
-    <AppBar position="static" color="primary" elevation={1}>
+    <AppBar
+      position="static"
+      color="inherit"
+      elevation={0}
+      sx={{ bgcolor: 'background.paper', borderBottom: 1, borderColor: 'divider' }}
+    >
       <Toolbar>
         <PublicIcon sx={{ mr: 2 }} />
         <Typography variant="h6" component="h1" sx={theme => ({ mr: 3, [theme.breakpoints.down('sm')]: PHONE_HIDDEN })}>

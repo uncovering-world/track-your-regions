@@ -3,92 +3,77 @@
 // ═══════════════════════════════════════════════════════════════
 
 import { alpha, createTheme, type Theme } from '@mui/material/styles';
+import { DARK, LIGHT, type Tokens } from './tokens';
 
-// The steps a band, a header or an opened card sits off the paper by, named for
-// the fixed greys they replace (#2774). `grey.100` is the same light grey in
-// both modes, so a kind's header drawn on it was a light band under the dark
-// theme's light text; `background.shade100` is that grey in the light theme and
-// the matching step above the dark paper in the dark one.
+// The steps a band, a header or an opened card sits off the paper by (#2774), the `wash` and
+// `washStrong` tokens. MUI's `grey.*` is the same light grey in both themes, and words on it are lost
+// in the dark one.
 declare module '@mui/material/styles' {
   interface TypeBackground {
-    /** One step off the paper: an opened card in a list (`grey.50` in the light theme). */
+    /** One step off the paper: an opened card in a list. */
     shade50: string;
-    /** Two steps: a header band, a strip of rows, the ground a picture is letterboxed on (`grey.100`). */
+    /** Two steps: a header band, a strip of rows, the ground a picture is letterboxed on. */
     shade100: string;
-    /** Three steps: a band under the pointer (`grey.200`). */
+    /** Three steps: a band under the pointer. */
     shade200: string;
+    /** What opens over the page: a menu, a dialog, a hover card. */
+    raised: string;
+  }
+  interface Palette {
+    /** The ring round what the keyboard is on. */
+    focus: string;
+    /** The word New, on its tint. */
+    fresh: { main: string; tint: string };
+  }
+  interface PaletteOptions {
+    focus: string;
+    fresh: { main: string; tint: string };
   }
 }
 
 // ── Font tokens (shared) ───────────────────────────────────────
 const font = {
-  ui:      '"Figtree", sans-serif',
+  ui:      '"Overpass", sans-serif',
   mono:    '"JetBrains Mono", monospace',
 } as const;
 
-// ── Light palette (default) ────────────────────────────────────
-export const lightPalette = {
-  dark: {
-    bg:        '#f0f2f5',
-    bgHover:   '#e6e9ee',
-    bgSelected:'#dff0ee',
-    bgInput:   '#ffffff',
-    border:    'rgba(0, 0, 0, 0.08)',
-    borderSub: 'rgba(0, 0, 0, 0.04)',
-    text:      '#374151',
-    textMuted: '#9ca3af',
-    textBright:'#111827',
-  },
-  light: {
-    bg:        '#f7f8fa',
-    surface:   '#ffffff',
-    border:    '#e5e7eb',
-    text:      '#111827',
-    textMuted: '#9ca3af',
-  },
-  accent: {
-    primary:      '#0d9488',
-    primaryDim:   'rgba(13, 148, 136, 0.08)',
-    primaryHover: '#0f766e',
-    danger:       '#ef4444',
-    dangerHover:  '#dc2626',
-    warning:      '#f59e0b',
-    success:      '#22c55e',
-  },
-  font,
-} as const;
+// ── The palettes the world-view editor reads ───────────────────
+/** A panel's and a page's colours, as the editor's components name them, from one theme's tokens. */
+function editorPalette(t: Tokens) {
+  return {
+    dark: {
+      bg:        t.ground,
+      bgHover:   t.wash,
+      bgSelected:t.washStrong,
+      bgInput:   t.panel,
+      border:    t.line,
+      borderSub: t.line,
+      text:      t.ink,
+      textMuted: t.inkSoft,
+      textBright:t.ink,
+    },
+    light: {
+      bg:        t.ground,
+      surface:   t.panel,
+      border:    t.line,
+      text:      t.ink,
+      textMuted: t.inkSoft,
+    },
+    accent: {
+      primary:      t.ink,
+      primaryDim:   alpha(t.ink, 0.08),
+      primaryHover: t.inkHover,
+      danger:       t.error,
+      dangerHover:  t.error,
+      warning:      t.warning,
+      success:      t.been,
+    },
+    font,
+  } as const;
+}
 
-// ── Dark palette ───────────────────────────────────────────────
-export const darkPalette = {
-  dark: {
-    bg:        '#1e1e2e',
-    bgHover:   '#2a2a3c',
-    bgSelected:'#1a3332',
-    bgInput:   '#2a2a3c',
-    border:    'rgba(255, 255, 255, 0.08)',
-    borderSub: 'rgba(255, 255, 255, 0.04)',
-    text:      '#c9d1d9',
-    textMuted: '#6b7280',
-    textBright:'#e6edf3',
-  },
-  light: {
-    bg:        '#161622',
-    surface:   '#1e1e2e',
-    border:    '#30304a',
-    text:      '#e6edf3',
-    textMuted: '#6b7280',
-  },
-  accent: {
-    primary:      '#2dd4bf',
-    primaryDim:   'rgba(45, 212, 191, 0.10)',
-    primaryHover: '#14b8a6',
-    danger:       '#f87171',
-    dangerHover:  '#ef4444',
-    warning:      '#fbbf24',
-    success:      '#4ade80',
-  },
-  font,
-} as const;
+export const lightPalette = editorPalette(LIGHT);
+export const darkPalette = editorPalette(DARK);
 
 /** Palette type — structural interface so both palettes are assignable */
 export interface Palette {
@@ -184,47 +169,66 @@ export type SxTokens = ReturnType<typeof createSx>;
 
 export type ThemeMode = 'light' | 'dark';
 
+const FACE = '"Overpass", "Helvetica", "Arial", sans-serif';
+
 /** Create a full MUI theme that reacts to the current mode */
 export function createAppTheme(mode: ThemeMode) {
-  const isLight = mode === 'light';
+  const t = mode === 'light' ? LIGHT : DARK;
   return createTheme({
     palette: {
       mode,
-      primary: {
-        main: isLight ? '#0d9488' : '#2dd4bf',
-      },
-      secondary: {
-        main: isLight ? '#0f766e' : '#14b8a6',
-      },
+      // The one main button of a screen, a link, a chosen tab: ink. Colour is
+      // kept for what it says, so nothing turns green by accident (ADR-0314).
+      primary: { main: t.ink, light: t.washStrong, dark: t.inkHover, contrastText: t.panel },
+      secondary: { main: t.inkSoft, contrastText: t.panel },
+      focus: t.focus,
+      fresh: { main: t.fresh, tint: t.freshTint },
       background: {
-        default: isLight ? '#f7f8fa' : '#161622',
-        paper: isLight ? '#ffffff' : '#1e1e2e',
-        shade50: isLight ? '#fafafa' : '#232334',
-        shade100: isLight ? '#f5f5f5' : '#2a2a3c',
-        shade200: isLight ? '#eeeeee' : '#34344c',
+        default: t.ground,
+        paper: t.panel,
+        shade50: t.wash,
+        shade100: t.wash,
+        shade200: t.washStrong,
+        raised: t.raised,
       },
-      error: {
-        main: isLight ? '#ef4444' : '#f87171',
-      },
-      warning: {
-        main: isLight ? '#f59e0b' : '#fbbf24',
-      },
-      success: {
-        main: isLight ? '#22c55e' : '#4ade80',
-      },
+      text: { primary: t.ink, secondary: t.inkSoft, disabled: t.inkFaint },
+      divider: t.line,
+      // `light` is the tint words stand on. MUI would work it out as a lighter shade of `main`,
+      // on which neither the ink nor white reads.
+      error: { main: t.error, light: t.errorTint, contrastText: t.onError },
+      warning: { main: t.warning, light: t.warningTint, contrastText: t.panel },
+      info: { main: t.info, light: t.infoTint, contrastText: t.panel },
+      // The green of "I was here" (ADR-0314): a ticked place, a visited region.
+      // A traveller's screen uses it for nothing else, a saved form included.
+      success: { main: t.been, light: t.beenTint, dark: t.beenHover, contrastText: t.onBeen },
     },
     typography: {
-      // One face for the whole app (#2700): a heading is Figtree at a weight,
+      // One face for the whole app (#2700): a heading is Overpass at a weight,
       // never a second family.
-      fontFamily: '"Figtree", "Helvetica", "Arial", sans-serif',
-      h1: { fontWeight: 600 },
-      h2: { fontWeight: 600 },
-      h3: { fontWeight: 600 },
-      h4: { fontWeight: 600 },
-      h5: { fontWeight: 600 },
-      h6: { fontWeight: 600 },
+      fontFamily: FACE,
+      fontWeightRegular: 500,
+      fontWeightMedium: 600,
+      fontWeightBold: 700,
+      h1: { fontWeight: 700 },
+      h2: { fontWeight: 700 },
+      h3: { fontWeight: 700 },
+      h4: { fontWeight: 700 },
+      h5: { fontWeight: 700 },
+      h6: { fontWeight: 700 },
+      body2: { fontSize: '0.9375rem', lineHeight: 1.35 },
+      caption: { fontSize: '0.8125rem', lineHeight: 1.4 },
+      button: { fontWeight: 600 },
     },
     components: {
+      // MUI works an alert's words out from `light` too: here they are ink on the tint, and the icon carries the hue.
+      MuiAlert: {
+        styleOverrides: {
+          root: ({ theme, ownerState: { variant = 'standard', severity = 'success' } }) => (variant === 'filled' ? {} : {
+            color: theme.palette.text.primary,
+            ...(variant === 'standard' && { backgroundColor: theme.palette[severity].light }),
+          }),
+        },
+      },
       // Every control MUI builds on `ButtonBase` — its own buttons included —
       // clears the browser's focus outline (`outline: 0` on the root) and leaves
       // `focusRipple` off, so a keyboard reader is given a tab stop with nothing
@@ -243,7 +247,7 @@ export function createAppTheme(mode: ThemeMode) {
           // which is the same silent failure the rule exists to prevent.
           root: ({ theme }: { theme: Theme }) => ({
             '&.Mui-focusVisible': {
-              outline: `2px solid ${theme.palette.primary.main}`,
+              outline: `3px solid ${theme.palette.focus}`,
               outlineOffset: 2,
             },
           }),
@@ -254,12 +258,19 @@ export function createAppTheme(mode: ThemeMode) {
           root: {
             textTransform: 'none',
           },
+          outlined: { borderColor: t.controlLine },
         },
       },
+      // MUI lightens a dark paper by its elevation; here a surface is a token.
+      MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
+      MuiDialog: { styleOverrides: { paper: { backgroundColor: t.raised } } },
+      MuiMenu: { styleOverrides: { paper: { backgroundColor: t.raised } } },
+      MuiPopover: { styleOverrides: { paper: { backgroundColor: t.raised } } },
+      MuiOutlinedInput: { styleOverrides: { notchedOutline: { borderColor: t.fieldLine } } },
       MuiCssBaseline: {
         styleOverrides: (theme: Theme) => ({
           body: {
-            fontFamily: '"Figtree", "Helvetica", "Arial", sans-serif',
+            fontFamily: FACE,
           },
           // MapLibre's attribution corner, on every map the app draws. Its own
           // stylesheet gives the box a half-white ground and leaves the words
@@ -277,10 +288,15 @@ export function createAppTheme(mode: ThemeMode) {
           '.maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact': {
             backgroundColor: theme.palette.background.paper,
           },
-          // The folded corner's "i" is a black glyph drawn as a picture; on the
-          // dark surface it is turned light.
+          '.maplibregl-map .maplibregl-ctrl-group': {
+            backgroundColor: theme.palette.background.paper,
+            boxShadow: `0 0 0 1px ${theme.palette.divider}`,
+            '& button + button': { borderTopColor: theme.palette.divider },
+          },
+          // The zoom's signs and the folded corner's "i" are black glyphs drawn as pictures; on the
+          // dark surface they are turned light.
           ...(theme.palette.mode === 'dark' && {
-            '.maplibregl-map .maplibregl-ctrl-attrib-button': { filter: 'invert(1)' },
+            '.maplibregl-map .maplibregl-ctrl-attrib-button, .maplibregl-map .maplibregl-ctrl-icon': { filter: 'invert(1)' },
           }),
         }),
       },

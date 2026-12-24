@@ -162,11 +162,3 @@ describe.each(MODES)('in the %s theme', (mode) => {
     unmount();
   });
 });
-
-describe("the theme's shades", () => {
-  it('are the light theme greys they replace, so the light theme draws as it did', () => {
-    const { palette } = createAppTheme('light');
-    expect([palette.background.shade50, palette.background.shade100, palette.background.shade200])
-      .toEqual([palette.grey[50], palette.grey[100], palette.grey[200]]);
-  });
-});

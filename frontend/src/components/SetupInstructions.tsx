@@ -82,7 +82,7 @@ function Step({ number, title, children, last, done }: {
             height: 28,
             borderRadius: '50%',
             bgcolor: 'primary.main',
-            color: 'white',
+            color: 'primary.contrastText',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

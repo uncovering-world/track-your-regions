@@ -435,11 +435,11 @@ function SyncLogDialog({ logId, onClose }: SyncLogDialogProps) {
               <Tile value={log.total_created} label="Created" bg="success.light" />
               <Tile value={log.total_updated} label="Changed" bg="info.light" />
               <Tile value={log.total_unchanged} label="Unchanged" bg="grey.100" />
-              <Tile value={log.total_held} label="Held" bg={log.total_held > 0 ? 'warning.light' : 'grey.100'} />
-              <Tile value={log.total_missing} label="Missing" bg={log.total_missing > 0 ? 'warning.light' : 'grey.100'} />
-              <Tile value={log.total_curated_conflicts} label="Conflicts" bg={log.total_curated_conflicts > 0 ? 'warning.light' : 'grey.100'} />
+              <Tile value={log.total_held} label="Held" bg={log.total_held > 0 ? 'warning.light' : 'background.shade100'} />
+              <Tile value={log.total_missing} label="Missing" bg={log.total_missing > 0 ? 'warning.light' : 'background.shade100'} />
+              <Tile value={log.total_curated_conflicts} label="Conflicts" bg={log.total_curated_conflicts > 0 ? 'warning.light' : 'background.shade100'} />
               <Tile value={log.total_filtered} label="Filtered" bg="grey.100" />
-              <Tile value={log.total_errors} label="Errors" bg={log.total_errors > 0 ? 'error.light' : 'grey.100'} />
+              <Tile value={log.total_errors} label="Errors" bg={log.total_errors > 0 ? 'error.light' : 'background.shade100'} />
             </Box>
 
             {skippedNotes(log).map(({ label, reason }) => (

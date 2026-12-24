@@ -44,7 +44,7 @@ A full prototype was built on the catalogue's own places and reviewed by the mai
 - A traveller who learned the kinds' colours loses them. The kind is in the row, on the card and in the one control.
 - A world view's region colours show in the editor only.
 - Until the later slices land, the kinds' pins and chips keep their hues on the new ground.
-- Overpass's Latin file is about 19 kB larger than Figtree's.
+- Overpass's Latin file, cut to the four weights the interface draws, is about 9 kB larger than Figtree's.
 
 ## References
 

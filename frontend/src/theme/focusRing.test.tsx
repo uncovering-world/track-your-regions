@@ -44,14 +44,14 @@ function focusedOutline(mode: 'light' | 'dark'): { width: string; style: string;
 
 describe('a keyboard-focused control is visible', () => {
   it('carries an outline of its own, since ButtonBase clears the browser one', () => {
-    expect(focusedOutline('light')).toMatchObject({ width: '2px', style: 'solid' });
+    expect(focusedOutline('light')).toMatchObject({ width: '3px', style: 'solid' });
   });
 
   it('takes the outline colour from the palette, so it works in either mode', () => {
     // Hardcoding one colour would be wrong in the other mode: this theme builds a
-    // different primary for each.
-    const light = createAppTheme('light').palette.primary.main;
-    const dark = createAppTheme('dark').palette.primary.main;
+    // different ring for each.
+    const light = createAppTheme('light').palette.focus;
+    const dark = createAppTheme('dark').palette.focus;
     expect(light).not.toBe(dark);
 
     expect(focusedOutline('light').color).toBe(light);
