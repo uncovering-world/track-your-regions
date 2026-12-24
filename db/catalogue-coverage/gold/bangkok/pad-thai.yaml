@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pad-thai
+ids: {wikidata: Q730298}
+statements:
+  name: Pad thai
+  alias: [Phat thai, ผัดไทย, ก๋วยเตี๋ยวผัดไทย]
+  shape: none
+  placed_in: {value: Thailand, source: "https://th.wikipedia.org/wiki/ผัดไทย", note: "found all over the country, in the central region above all"}
+  held_at:
+    - {value: thipsamai, source: "https://www.inyourpocket.com/thailand/bangkok/venues/thipsamai", note: "the house best known for it"}
+    - {value: khao-san-road, source: "https://www.visitthailandtoday.com/guides/khao-san-road", note: "from carts, from the late afternoon"}
+    - {value: terminal-21, source: "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit", note: "in the food court Pier 21"}
+    - {value: yaowarat-road, source: "https://th.wikipedia.org/wiki/ผัดไทย", note: "among the food of the street; with boiled, salty prawns, sold in a cup of banana leaf"}
+    - {value: mbk-center, source: "https://www.visitthailandtoday.com/restaurants/bangkok/mbk-food-legends", note: "in the food court on the sixth floor (September 2026)"}
+    - {value: khlong-lat-mayom-floating-market, source: "https://th.wikipedia.org/wiki/ตลาดน้ำคลองลัดมะยม"}
+    - {value: amphawa-floating-market, source: "https://en.wikipedia.org/wiki/Amphawa_Floating_Market"}
+    - {value: asiatique, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/asiatique-the-riverfront", note: "by a visitor's review on the page (October 2026)"}
+    - {value: ayutthaya, source: "https://en.wikipedia.org/wiki/Phra_Nakhon_Si_Ayutthaya_(city)", note: "at the night market"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pad_thai"
+  picture: {value: "Phat Thai kung Chang Khien street stall.jpg", note: "from a street stall in Chiang Mai in July 2013"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pad_thai"
+  - "https://th.wikipedia.org/wiki/ผัดไทย"
+  - "https://www.silpa-mag.com/from-the-fingertip/article_67337"
+  - "https://www.silpa-mag.com/history/article_92272"
+  - "https://www.prachachat.net/biz-movement/news-1334204"
+  - "https://www.inyourpocket.com/thailand/bangkok/venues/thipsamai"
+  - "https://www.visitthailandtoday.com/guides/khao-san-road"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/mbk-food-legends"
+  - "https://th.wikipedia.org/wiki/ตลาดน้ำคลองลัดมะยม"
+  - "https://en.wikipedia.org/wiki/Amphawa_Floating_Market"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/asiatique-the-riverfront"
+  - "https://en.wikipedia.org/wiki/Phra_Nakhon_Si_Ayutthaya_(city)"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkok-street-food-what-to-eat-and-where-to-find"
+unmodelled:
+  - fact: "Pad thai is dated to the 1930s by the American author Mark Padoongpatt and to the Second World War by the common story; the food writer Krit Lualamai sets it after the cookbook of Lady Plian Phatsakarawong; the historian Chatichai Muksong thinks the word Thai was put to its name between 1947 and 1957"
+    class: first-date
+    missing: "the time a dish was first made, told in several ways"
+  - fact: "Pad thai is laid to Prime Minister Plaek Phibunsongkhram by the common story, and to the Chinese of Thailand by the food writer Kasma Loha-unchit"
+    class: attributed-maker
+    missing: "rival makers of a dish, none of them certain"
+  - fact: "Pad thai is eaten all over Thailand, and a traveller in Bangkok expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Thailand it is not listed in Bangkok"
+  - fact: "Stalls and restaurants all over Bangkok fry pad thai"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Thin rice noodles fried in a wok with egg, firm tofu, dried shrimp or fresh prawns, bean sprouts and garlic chives, with tamarind, fish sauce and palm sugar; lime, ground peanuts and chilli come beside it.
+  The name was longer at first, kuai tiao phat thai, "Thai fried noodles", and the word for the noodles is Teochew.
+  The story mostly told is that the government of Field Marshal Phibun, short of rice in the war, called on people to eat noodles, and that this dish came of it. Others doubt it.
+  Krit Lualamai found nobody who had seen the recipe the government is said to have printed, and passes on that Phibun's own heirs denied it: they had eaten such noodles in the Ratchawong quarter before he was prime minister.
+  The historian Chatichai Muksong found in the National Archives and the papers of the time only a campaign for noodles, which began in November 1942, and no word that the dish was Phibun's.
+  In Your Pocket warns in 2026 of the greasy, sweet plates of the stalls by the Grand Palace and in Khao San Road, and sends its readers to Thipsamai.

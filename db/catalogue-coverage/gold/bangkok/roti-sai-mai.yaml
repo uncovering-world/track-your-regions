@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: roti-sai-mai
+ids: {wikidata: Q16307825}
+statements:
+  name: Roti sai mai
+  alias: [Roti saimai, โรตีสายไหม]
+  shape: none
+  placed_in: {value: Thailand > Ayutthaya, source: "https://th.wikipedia.org/wiki/โรตีสายไหม", note: "known for making and selling it"}
+  held_at: {value: ayutthaya, source: "https://www.visitthailandtoday.com/guides/ayutthaya-travel-guide", note: "in the shops of U-Thong Road opposite the hospital"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Roti_sai_mai"
+  picture: {value: "Roti sai mai 2.jpg", note: "in Chiang Mai in September 2011"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Roti_sai_mai"
+  - "https://th.wikipedia.org/wiki/โรตีสายไหม"
+  - "https://www.thaipbsworld.com/lifestyle/from-world-heritage-site-to-roti-sai-mai"
+  - "https://en.wikivoyage.org/wiki/Ayutthaya"
+  - "https://www.visitthailandtoday.com/guides/ayutthaya-travel-guide"
+unmodelled:
+  - fact: "Roti sai mai came with Indian Muslim traders in the time of the Ayutthaya kingdom by the English article, and Salem Saengarun sold it in Ayutthaya from 1963 by the Thai one"
+    class: first-date
+    missing: "the time a dish was first made, told in several ways"
+  - fact: "Roti sai mai is laid to Salem Saengarun, called Bang Pia, a Muslim of Ayutthaya, and to Napaporn Nantasukkasem, a Thai of Chinese descent"
+    class: attributed-maker
+    missing: "two rival makers of a dish, neither certain"
+notes: |
+  Threads of pulled sugar, fine as floss, rolled in a thin soft pancake, white or green with pandan. People buy it as the thing to bring home from Ayutthaya, 40 to 50 baht in 2026.
+  The story of Bang Pia is that he pulled left-over caramel until it turned to threads, and wrapped it in a thin Chinese pancake instead of a thick roti. The other is of a girl of 13 who learnt to make the threads, could not pay for the lesson in roti, and took spring-roll skins. The Thai article says that no inventor can be named for certain.
+  It is sold by the temples and markets of Ayutthaya and along the highway from Bangkok too, and keeps for a few days at most. Roti Saimai Mae Pom had a Bib Gourmand in the Michelin Guide of 2022.

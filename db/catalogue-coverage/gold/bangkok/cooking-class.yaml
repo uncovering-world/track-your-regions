@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cooking-class
+statements:
+  name: Thai cooking class
+  alias: [Bangkok cooking class, Thai cooking school]
+  shape: none
+  is_class: true
+  placed_in: {value: Thailand > Bangkok, source: "https://www.visitthailandtoday.com/top-lists/best-cooking-classes-bangkok"}
+  held_at:
+    - {value: silom, source: "https://www.visitthailandtoday.com/top-lists/best-cooking-classes-bangkok", note: "a cluster of schools in the streets off the road"}
+    - {value: khao-san-road, source: "https://www.visitthailandtoday.com/top-lists/best-cooking-classes-bangkok", note: "schools near it, such as Maliwan and May Kaidee's"}
+    - {value: sukhumvit, source: "https://www.visitthailandtoday.com/top-lists/best-cooking-classes-bangkok", note: "schools by On Nut station and in Soi 4"}
+    - {value: khlong-toei-market, source: "https://www.visitthailandtoday.com/top-lists/best-cooking-classes-bangkok", note: "where the class of Cooking with Poo begins"}
+    - {value: pak-khlong-talat, source: "https://www.visitthailandtoday.com/top-lists/best-cooking-classes-bangkok", note: "where White Lotus takes its pupils to shop"}
+    - {value: mandarin-oriental, source: "https://th.wikipedia.org/wiki/โรงแรมแมนดาริน_โอเรียนเต็ล_กรุงเทพ", note: "the hotel's school of Thai cooking, across the river"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/top-lists/best-cooking-classes-bangkok", note: "by booking, a day or two ahead: 1,100 to 1,525 baht for a half day at most schools, 2,000 at Cooking with Poo, 3,800 plus tax at Blue Elephant. Children pay less at some: 900 at Tingly, 1,900 at Blue Elephant, 450 at Maliwan beside a parent (October 2026)"}
+  picture: {value: "May Kaidee's Cooking School P1130033.JPG", note: "a curry paste pounded in a mortar, in Bangkok in February 2012"}
+kinds:
+  food-experiences: {}
+sources:
+  - "https://www.visitthailandtoday.com/top-lists/best-cooking-classes-bangkok"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok"
+  - "https://en.wikivoyage.org/wiki/Bangkok"
+  - "https://th.wikipedia.org/wiki/โรงแรมแมนดาริน_โอเรียนเต็ล_กรุงเทพ"
+unmodelled:
+  - fact: "Cooking schools are spread over the city, from On Nut to Khlong Toei, and Blue Elephant is on Sathorn Road; apart from the one of the Mandarin Oriental none has a file"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Three to four hours in which a small group cooks four or five dishes and eats them. Tom yum, pad thai, mango sticky rice and a curry whose paste is pounded by hand come up at nearly every school; the curry often goes by the day of the week.
+  The morning classes mostly begin at a market, and In Your Pocket counts that as half of the point. In town there is no farm to visit, as there is at Chiang Mai.
+  Cooking with Poo is held in the Khlong Toei quarter, after a round of its market, from Monday to Saturday. May Kaidee's school is vegan, and most others cook without meat on request.

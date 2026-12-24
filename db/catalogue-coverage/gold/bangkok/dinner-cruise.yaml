@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dinner-cruise
+statements:
+  name: Dinner cruise on the Chao Phraya
+  alias: [Chao Phraya dinner cruise, Bangkok dinner cruise]
+  shape: none
+  is_class: true
+  placed_in: {value: Thailand > Bangkok, source: "https://www.visitthailandtoday.com/guides/bangkok-dinner-cruises"}
+  held_at:
+    - {value: iconsiam, source: "https://www.visitthailandtoday.com/guides/bangkok-dinner-cruises", note: "a pier: Chao Phraya Princess 19:30-21:30, Meridian, Saffron 19:00-22:00 and others"}
+    - {value: asiatique, source: "https://www.visitthailandtoday.com/guides/bangkok-dinner-cruises", note: "a pier: Bangkok Chao Phraya Cruise 20:00-22:00, Chaophraya Cruise 19:15-21:15"}
+    - {value: river-city, source: "https://www.visitthailandtoday.com/guides/bangkok-dinner-cruises", note: "a pier: Apsara from 18:45, Wonderful Pearl 19:30-21:30"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/guides/bangkok-dinner-cruises", note: "by ticket, every night: a buffet on a big boat 1,200 to 1,850 baht, with children of 4 to 10 for 1,100 on Bangkok Chao Phraya Cruise; a set Thai menu on the rice barge Manohra 3,600 baht, or 4,600 with wine and beer (prices of November 2026)"}
+  picture: {rule: "a lit dinner boat on the Chao Phraya, or dinner on its deck", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.visitthailandtoday.com/guides/bangkok-dinner-cruises"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok"
+unmodelled:
+  - fact: "Dinner boats also leave from Yodpiman River Walk by the flower market and from the piers of riverside hotels, such as the Anantara Riverside"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Two to three hours on the river after dark, upstream between Wat Arun and the Grand Palace, both lit, to the Rama VIII Bridge and back.
+  There are two kinds. The big boats carry some hundreds, with a buffet, a band and often Thai dancers. The old rice barges of teak are small and quiet, with a menu brought to the table.
+  Drinks are mostly extra on the big boats. The open upper decks are sold first, some days ahead. The boats sail in the rain too.
+  On New Year's Eve and at Loy Krathong they cost more and sell out early.
+  Check-in opens from half an hour to two hours before, and the evening traffic to the piers is heavy: ICONSIAM and Asiatique are reached by boat from Sathorn pier at the Saphan Taksin station.

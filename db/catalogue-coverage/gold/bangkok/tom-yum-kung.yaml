@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tom-yum-kung
+ids: {wikidata: Q31352561}
+statements:
+  name: Tom yum kung
+  alias: [Tom yam goong, Tom yum goong, Tom yam kung, Tomyum Kung, ต้มยำกุ้ง]
+  shape: none
+  placed_in: {value: Thailand, source: "https://th.wikipedia.org/wiki/ต้มยำกุ้ง", note: "a dish of the central region, eaten in every other one"}
+  held_at:
+    - {value: jay-fai, source: "https://www.khaosodenglish.com/featured/2024/10/29/jay-fai-denies-retirement-still-going-strong-after-7-years-of-michelin-stars/", note: "with giant prawns, one of the house's known dishes (October 2024)"}
+    - {value: khao-san-road, source: "https://www.visitthailandtoday.com/restaurants/bangkok/tom-yum-kung", note: "at the restaurant Tom Yum Kung, 9 Khao San Road, 11:00-2:00 daily (September 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tom_yum_kung"
+  picture: {value: "Tom yam kung maenam.jpg", note: "with river prawns and a creamy broth, in Bangkok in February 2011"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tom_yum_kung"
+  - "https://th.wikipedia.org/wiki/ต้มยำกุ้ง"
+  - "https://en.wikipedia.org/wiki/Tom_yum"
+  - "https://www.khaosodenglish.com/life/food/2024/12/05/tom-yum-kung-thailands-iconic-soup-achieves-unesco-heritage-status/"
+  - "https://www.khaosodenglish.com/featured/2024/10/29/jay-fai-denies-retirement-still-going-strong-after-7-years-of-michelin-stars/"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/tom-yum-kung"
+unmodelled:
+  - fact: "The earliest recipe of tom yum kung is of 1898, in a cookbook by pupils of the Harriet House school at Wang Lang in Bangkok, and one like today's is of 1964"
+    class: first-date
+    missing: "a dish's first recorded date"
+  - fact: "Tom yum kung is eaten all over Thailand, and a traveller in Bangkok expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Thailand it is not listed in Bangkok"
+  - fact: "Restaurants all over Bangkok serve tom yum kung"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  A hot and sour prawn soup with lemongrass, galangal, kaffir lime leaves, chilli and lime. It comes clear, nam sai, or creamy with coconut or evaporated milk, nam khon.
+  UNESCO put "Tomyum Kung" on its Representative List of the Intangible Cultural Heritage of Humanity in Asunción on 3 December 2024, when it was 2:15 on the 4th in Thailand; it is Thailand's fifth entry there.
+  It is one of a family of soups: tom yum is also made with fish, chicken, pork or mixed seafood, and the fish soup was the commonest before mass tourism, by the English article on tom yum.
+  A tom yum of fish is on record in 1889, by Khaosod English. The prawn recipe of 1898 is far from today's, with pickled garlic, cucumber and dried fish. The book of 1964, by M.R. Kitinadda Kitiyakara, has one much like it.
+  The creamy kind began under Rama VI by the article on this soup, and in the 1980s by the one on tom yum. The historian Giles Milton looks for the origin of the family in India.

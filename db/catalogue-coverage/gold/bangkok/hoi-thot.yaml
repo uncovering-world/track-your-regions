@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hoi-thot
+statements:
+  name: Hoi thot
+  alias: [Hoy tod, Hoi tod, Hoi thod, หอยทอด]
+  shape: none
+  placed_in: {value: Thailand, source: "https://en.wikipedia.org/wiki/Oyster_omelette", note: "the Thai form of a dish of Southern Min, that is Hokkien and Teochew, origin, made mostly with mussels"}
+  held_at:
+    - {value: nai-mong-hoi-thod, source: "https://www.visitthailandtoday.com/restaurants/bangkok/nai-mong-hoi-thod", note: "the house is named after it"}
+    - {value: tk-seafood, source: "https://www.visitthailandtoday.com/restaurants/bangkok/t-k-seafood", note: "with oysters"}
+    - {value: soi-phadung-dao, source: "https://en.wikipedia.org/wiki/Phadung_Dao_Road", note: "with oysters"}
+    - {value: or-tor-kor-market, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/or-tor-kor-market", note: "with oysters, 70 baht by its visitors"}
+    - {value: wang-lang-market, source: "https://en.wikipedia.org/wiki/Oyster_omelette", note: "two restaurants"}
+    - {value: yaowarat-road, source: "https://th.wikipedia.org/wiki/ถนนเยาวราช", note: "among the food of the street; its batter is yellow and crisp, by the Thai article on the dish"}
+    - {value: terminal-21, source: "https://www.visitthailandtoday.com/restaurants/bangkok/pier-21", note: "in the food court on the fifth floor, with oysters (September 2026)"}
+    - {value: platinum-fashion-mall, source: "https://www.visitthailandtoday.com/restaurants/bangkok/platinum-fashion-mall-food-court", note: "in the food court on the sixth floor, with oysters (October 2026)"}
+    - {value: khlong-lat-mayom-floating-market, source: "https://th.wikipedia.org/wiki/ตลาดน้ำคลองลัดมะยม"}
+    - {value: amphawa-floating-market, source: "https://en.wikipedia.org/wiki/Amphawa_Floating_Market", note: "with oysters"}
+    - {value: bang-nam-phueng-floating-market, source: "https://th.wikipedia.org/wiki/ตลาดน้ำบางน้ำผึ้ง", note: "baked as small cakes, khanom khrok hoi thot"}
+  wikipedia_url: "https://th.wikipedia.org/wiki/หอยทอด"
+  picture: {value: "DZ3 0635 Crispy Thai-style oyster omelette topped with fresh scallions - a savory street-food favorite from Sattahip.jpg", note: "in Sattahip in July 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Oyster_omelette"
+  - "https://th.wikipedia.org/wiki/หอยทอด"
+  - "https://en.wikivoyage.org/wiki/Thai_cuisine"
+  - "https://en.wikipedia.org/wiki/Phadung_Dao_Road"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/nai-mong-hoi-thod"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/t-k-seafood"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/or-tor-kor-market"
+  - "https://th.wikipedia.org/wiki/ถนนเยาวราช"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/pier-21"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/platinum-fashion-mall-food-court"
+  - "https://th.wikipedia.org/wiki/ตลาดน้ำคลองลัดมะยม"
+  - "https://en.wikipedia.org/wiki/Amphawa_Floating_Market"
+  - "https://th.wikipedia.org/wiki/ตลาดน้ำบางน้ำผึ้ง"
+unmodelled:
+  - fact: "Hoi thot is eaten all over Thailand, and a traveller in Bangkok expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Thailand it is not listed in Bangkok"
+  - fact: "Stalls and shops all over Bangkok fry hoi thot, in Chinatown and Bang Rak above all"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Mussels or oysters in a batter of starch and egg, fried in a very hot pan and served with bean sprouts and chilli sauce. The Teochew brought it with oysters (Wikivoyage); the mussel is the cheaper and now the commoner one.
+  The Thai article calls it a Chinese dish that most take for Thai, and keeps the Teochew names: o-suan, soft, and o-lua, crisp, both with oysters, and chai-lua, crisp with mussels.
+  The World Street Food Congress named it in 2017 one of the three best street foods of Bangkok by the Thai article, of Thailand by the English one.

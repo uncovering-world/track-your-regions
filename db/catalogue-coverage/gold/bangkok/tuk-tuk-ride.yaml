@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tuk-tuk-ride
+statements:
+  name: A tuk-tuk ride
+  alias: [Tuk-tuk, Samlo, รถตุ๊กตุ๊ก, สามล้อเครื่อง]
+  shape: none
+  is_class: true
+  placed_in: {value: Thailand > Bangkok, source: "https://en.wikipedia.org/wiki/Auto_rickshaw", note: "a reported 9,000 of them; other Thai cities have them too"}
+  held_at:
+    - {value: khao-san-road, source: "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road"}
+    - {value: sukhumvit-soi-11, source: "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit", note: "where they wait for the guests of the clubs"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok", note: "the fare is agreed on before getting in; drivers often ask four or five times what the ride should cost. No page read gives a fair fare in baht of 2026"}
+  picture: {value: "202307 Riding a tuk-tuk in Bangkok 2.jpg", note: "in July 2023"}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Auto_rickshaw"
+  - "https://th.wikipedia.org/wiki/รถตุ๊ก_ๆ"
+  - "https://en.wikivoyage.org/wiki/Bangkok"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+  - "https://www.khaosodenglish.com/news/2026/10/14/tuk-tuk-driver-faces-backlash-over-4000-baht-fare-after-the-weeknd-concert/"
+  - "https://www.pattayamail.com/thailandnews/bangkok-tuk-tuk-driver-fined-1500-baht-after-demanding-4000-from-russian-tourists-569035"
+  - "https://www.bangkokpost.com/thailand/general/2793369/tuk-tuk-driver-fined-for-overcharging-tourists"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/wat-chana-songkhram-ratchaworamahawihan"
+unmodelled:
+  - fact: "The first 30 three-wheelers, trucks of the make Daihatsu Midget, came to Thailand by ship in 1960 and were sold in Yaowarat"
+    class: first-date
+    missing: "when a means of transport first came to a place"
+  - fact: "Tuk-tuks are hailed in streets all over Bangkok"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  A three-wheeled taxi, open at the sides, loud and quick between the cars; people take it for the ride. Wikivoyage finds it worth no more than five or ten minutes, and a metered taxi cheaper and more comfortable.
+  It came in to replace the pedal rickshaw, which was banned from Bangkok, and the first ones were Japanese trucks with a roof set on. Those of Ayutthaya have a cab like the head of a frog. Electric ones, MuvMi, are called by an app since 2018.
+  The swindles are old and still going. A stranger near the Grand Palace says that it is closed today and knows a tuk-tuk: it is not closed. A tour for 10 or 80 baht, or for nothing, ends at shops for gems, suits and boat trips that pay the driver.
+  So one hails a moving one on a main road, names the place and the price first, and does not get into one that somebody else recommends.
+  In October 2026 a driver asked two Russians 4,000 baht for the way from the Hua Mak stadium to Sukhumvit Soi 4; they paid 400, and he was fined 1,500, for the fare and for driving without the licence for it. In May 2024 one was fined 2,500 baht and lost his licence for 90 days, after four drivers had asked Japanese tourists 1,500 baht each for five kilometres.

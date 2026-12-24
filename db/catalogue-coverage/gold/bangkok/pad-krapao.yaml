@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pad-krapao
+ids: {wikidata: Q55629806}
+statements:
+  name: Pad krapao
+  alias: [Phat kaphrao, Pad kra pao, Pad kaprao, Holy basil stir-fry, ผัดกะเพรา]
+  shape: none
+  placed_in: {value: Thailand, source: "https://th.wikipedia.org/wiki/ผัดกะเพรา", note: "sold all over the country"}
+  held_at:
+    - {value: sukhumvit, source: "https://www.visitthailandtoday.com/restaurants/bangkok/phed-mark", note: "at Phed Mark, 300 Sukhumvit Road near Ekkamai, which cooks nothing else, 10:00-19:00 daily (October 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Phat_kaphrao"
+  picture: {value: "Kraphao mu khai dao.jpg", note: "with minced pork and a fried egg, in Chiang Mai in January 2013"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Phat_kaphrao"
+  - "https://th.wikipedia.org/wiki/ผัดกะเพรา"
+  - "https://de.wikipedia.org/wiki/Phat_kaphrao"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkok-street-food-what-to-eat-and-where-to-find"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/phed-mark"
+  - "https://www.thairath.co.th/scoop/1996665"
+unmodelled:
+  - fact: "Pad krapao arose about the reign of Rama VII (1925-1935); an advertisement of about 1933 for curry pastes names one for it"
+    class: first-date
+    missing: "a dish's first recorded date"
+  - fact: "Pad krapao is eaten all over Thailand, and a traveller in Bangkok expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Thailand it is not listed in Bangkok"
+  - fact: "Pad krapao is cooked to order in shops and stalls all over Bangkok"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Minced pork, chicken, beef or seafood fried fast with garlic, chillies and leaves of holy basil, over rice and mostly with a fried egg. 60 to 80 baht in 2026.
+  In Your Pocket calls it the working lunch of Bangkok, to be had everywhere from 11:00. Thais have a joke of it as the dish one orders when no other comes to mind.
+  Chinese cooks in Thailand sold it first, by the English and the Thai articles, which have it popular only after 1957 and from about 1947 to 1957. The German one passes on that it was part of the reforms of Prime Minister Phibun in the war.
+  The herb is much older on the table: Simon de La Loubère named it in 1687.
+  It was the most popular dish of Thailand in a poll of Suan Dusit University in 2020 (Thairath).

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kuai-chap
+ids: {wikidata: Q13012696}
+statements:
+  name: Kuai chap
+  alias: [Kuay jab, Guay jub, Kway chap, ก๋วยจั๊บ, 粿汁]
+  shape: none
+  placed_in:
+    - {value: China, source: "https://en.wikipedia.org/wiki/Kway_chap", note: "a noodle soup of the Teochew"}
+    - {value: Thailand, source: "https://en.wikipedia.org/wiki/Kway_chap", note: "with a clear broth and local spices"}
+    - {value: Singapore, source: "https://en.wikipedia.org/wiki/Kway_chap", note: "with soy sauce, the meat served apart from the noodles"}
+  held_at: {value: yaowarat-road, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/chinatown-night-market", note: "at Nai Ek Roll Noodle, 442 Yaowarat Road (October 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kway_chap"
+  picture: {value: "Kuaichap, Bangkok (rolled noodle soup with intestines), 2018-05-31.jpg", note: "in a shopping centre in Bang Kapi, Bangkok"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kway_chap"
+  - "https://en.wikivoyage.org/wiki/Thai_cuisine"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/chinatown-night-market"
+  - "https://www.silpa-mag.com/from-the-fingertip/article_67337"
+  - "https://th.wikipedia.org/wiki/กวยจั๊บ"
+unmodelled:
+  - fact: "Kuai chap is a dish of the Teochew of China, eaten in Thailand and Singapore too, and a traveller in Bangkok's Chinatown expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a wider region that a city's travellers expect: placed in its countries it is not listed in Bangkok"
+  - fact: "Kuai chap is sold by stalls and shops over all of Bangkok, not in Chinatown alone"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Rice noodles that roll up in the pot, in a pork broth with crisp belly, offal, coagulated blood and a boiled egg.
+  Two broths are met in Thailand, by the Thai article: a clear one of pork bones, nam sai, peppery at Nai Ek in Yaowarat Road, and a thick, dark one, nam khon, spiced like stewed pork. In some places the clear kind goes by the name kuai chap yuan, Vietnamese kuai chap, and has a pork sausage in it. The English article knows only the clear one.

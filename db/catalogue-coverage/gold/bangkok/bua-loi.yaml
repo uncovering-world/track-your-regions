@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bua-loi
+ids: {wikidata: Q25041872}
+statements:
+  name: Bua loi
+  alias: [Bua loy, Khanom bua loi, บัวลอย, ขนมบัวลอย]
+  shape: none
+  placed_in: {value: Thailand, source: "https://en.wikipedia.org/wiki/Bua_loi", note: "a Thai form of the Chinese tangyuan"}
+  held_at: {value: yaowarat-road, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/chinatown-night-market", note: "the dumplings in ginger syrup, from the stalls of the evening (October 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bua_loi"
+  picture: {value: "Bua Loi with sweet egg, taro flesh and coconut flesh.JPG", note: "with egg, taro and coconut, in April 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bua_loi"
+  - "https://th.wikipedia.org/wiki/บัวลอย"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/chinatown-night-market"
+unmodelled:
+  - fact: "Bua loi is dated to the Ayutthaya period, to the reign of King Narai, by the English article"
+    class: first-date
+    missing: "the time a dish was first made, known by tradition"
+  - fact: "Bua loi is laid to Maria Guyomar de Pinha, Thao Thong Kip Ma, wife of Constantine Phaulkon, and elsewhere in the same article to the Chinese tangyuan"
+    class: attributed-maker
+    missing: "a maker of a dish held by tradition, apart from one known for certain"
+  - fact: "Bua loi is eaten all over Thailand, and a traveller in Bangkok expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Thailand it is not listed in Bangkok"
+  - fact: "Bua loi is made at home and sold by sellers of sweets all over Bangkok"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  "Floating lotus": small balls of rice flour in warm, sweet coconut milk, coloured with taro, pumpkin, pandan or butterfly pea. With a sweet egg in it, it is bua loi khai wan.
+  The kind filled with black sesame, in a ginger broth, is closer to the Chinese dumplings it comes from. Families of Chinese descent eat it at the winter solstice, about 22 December.
+  A poem on food by King Rama II names it, by the Thai article.
+  In the oldest kind, puffed rice stood where the flour is now, by the English article, which finds the sweet in the cookbook of Lady Plian Phatsakarawong as well.
+  The Chinese of Yaowarat eat it at the Lantern Festival too, the full moon that ends the Chinese New Year.

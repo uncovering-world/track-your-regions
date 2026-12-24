@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yen-ta-fo
+statements:
+  name: Yen ta fo
+  alias: [Yentafo, Yen tafo, Pink noodle soup, เย็นตาโฟ]
+  shape: none
+  placed_in: {value: Thailand, source: "https://en.wikipedia.org/wiki/Yong_tau_foo", note: "a Thai turn on the Hakka dish of stuffed tofu"}
+  held_at:
+    - {value: yaowarat-road, source: "https://th.wikipedia.org/wiki/ถนนเยาวราช", note: "among the food of the street, with fish-ball noodles"}
+  wikipedia_url: "https://th.wikipedia.org/wiki/เย็นตาโฟ"
+  picture: {value: "Yen Ta Fo Wat Kaek (original).jpg", note: "at a shop in Bangkok in May 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://th.wikipedia.org/wiki/เย็นตาโฟ"
+  - "https://en.wikipedia.org/wiki/Yong_tau_foo"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+  - "https://th.wikipedia.org/wiki/ถนนเยาวราช"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/tee-yen-ta-fo"
+unmodelled:
+  - fact: "Yen ta fo is eaten in Thailand far beyond Bangkok, and a traveller in Bangkok expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Thailand it is not listed in Bangkok"
+  - fact: "Noodle shops all over Bangkok make yen ta fo, among them Nai Uan at 41 Trok Nawa and Tee at 256 Maha Chai Road in the old town, which have no file"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Noodles as in a fish-ball soup, turned pink or red by a sauce of fermented red tofu, with squid, fried tofu, cubes of pork blood and morning glory.
+  Tee on Maha Chai Road is open 17:30-2:00 daily. Its bowls are truly hot, and visitors tell of a Thai and an English menu with different prices, so ask the price first (October 2026).
+  The name is that of a Hakka dish, tofu stuffed with minced meat, and may have come by way of the Teochew. When the soup took its colour nobody wrote down, by the Thai article.

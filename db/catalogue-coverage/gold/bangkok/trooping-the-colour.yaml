@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: trooping-the-colour
+ids: {wikidata: Q6583105}
+statements:
+  name: Trooping the Colour of the Royal Guards
+  alias: [Thai Royal Guards parade, สวนสนามทหารรักษาพระองค์]
+  shape: none
+  placed_in: {value: Thailand > Bangkok, source: "https://en.wikipedia.org/wiki/Thai_Royal_Guards_parade"}
+  held_at: {value: royal-plaza, source: "https://en.wikipedia.org/wiki/Thai_Royal_Guards_parade", note: "in front of the Dusit Palace"}
+  occurrence: {from: "2024-12-03", until: "2024-12-03", source: "https://www.matichon.co.th/royal/news_4934699", note: "from 17:20; the last that a page read tells of"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Thai_Royal_Guards_parade", note: "the public attends, by the page, and television shows it"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Thai_Royal_Guards_parade"
+  picture: {value: "Thai Royal Guards parade 2024 rehearsal - 20241124 162324.jpg", note: "the rehearsal of 24 November 2024"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Thai_Royal_Guards_parade"
+  - "https://th.wikipedia.org/wiki/พิธีถวายสัตย์ปฏิญาณตนและสวนสนามของทหารรักษาพระองค์"
+  - "https://www.matichon.co.th/royal/news_4934699"
+  - "https://www.pattayamail.com/thailandnews/his-majesty-king-maha-vajiralongkorn-attends-royal-parade-and-oath-taking-ceremony-482420"
+unmodelled:
+  - fact: "The parade of the Royal Guards was first held in 1953, on 11 November by the Thai article and on 5 December by the English one"
+    class: first-date
+    missing: "the year a recurring event was first held; occurrence holds the days of one edition"
+notes: |
+  Battalions of the guards in coloured tunics and plumed helmets march past the king and swear loyalty to him, with massed bands and a mounted squadron.
+  It is not to be counted on. Under King Bhumibol it was held each year from 1957, first on his birthday and then on 3 December, from 1998 on the 2nd, and until 2015; it was put off now and then, as to 14 December in 1975. The English article says that it is held every 2 December, and further on that there was no marching past from 2009 to 2013 and nothing for nine years before 2024. Under King Vajiralongkorn it was held for the first time on 3 December 2024, for his 72nd birthday, with Queen Suthida in command.
+  No page read tells of a parade in December 2025 or 2026, nor of one to come.

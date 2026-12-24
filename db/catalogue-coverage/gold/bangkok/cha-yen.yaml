@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cha-yen
+ids: {wikidata: Q4381783}
+statements:
+  name: Thai iced tea
+  alias: [Cha yen, Thai tea, Cha thai, ชาเย็น, ชาไทย]
+  shape: none
+  placed_in: {value: Thailand, source: "https://en.wikipedia.org/wiki/Thai_tea"}
+  held_at:
+    - {value: chatuchak-weekend-market, source: "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok", note: "from sellers throughout the market"}
+    - {value: mbk-center, source: "https://www.visitthailandtoday.com/restaurants/bangkok/mbk-food-legends", note: "in the food court on the sixth floor; not a good one, by its visitors (September 2026)"}
+    - {value: centralworld, source: "https://www.visitthailandtoday.com/restaurants/bangkok/central-world-square-street-food", note: "from the stalls beside it, for 100 baht by its visitors (October 2026)"}
+    - {value: pratunam-market, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/pratunam-market", note: "from a stall, by a visitor's review on the page (October 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Thai_tea"
+  picture: {value: "Cha yen.JPG", note: "at a noodle shop in Chiang Mai in December 2012"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Thai_tea"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok"
+  - "https://th.wikipedia.org/wiki/ชาไทย"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/mbk-food-legends"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/central-world-square-street-food"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/pratunam-market"
+unmodelled:
+  - fact: "How old Thai iced tea is, is not well documented; the best-known brand, ChaTraMue, took its name in 1945"
+    class: first-date
+    missing: "the time a drink was first made"
+  - fact: "Thai iced tea is drunk all over Thailand, and a traveller in Bangkok expects it"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in Thailand it is not listed in Bangkok"
+  - fact: "Stalls, food courts and restaurants all over Bangkok sell Thai iced tea"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  Strong black tea with sugar and condensed milk, poured over ice, with a little evaporated milk on top. The bright orange is food colouring, mostly Sunset Yellow, and not the tea. Without milk it is cha dam yen, with lime cha manao.
+  ChaTraMue goes back to a shop called Lim Meng Kee that brought tea from China. Some scholars guess that the milk came in under Prime Minister Phibun, who liked Western ways; they have no proof.
+  Tests found synthetic colours in ready-made tea mixes, and brands have begun to sell a Thai tea without colouring (Thai article).

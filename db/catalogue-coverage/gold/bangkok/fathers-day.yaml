@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fathers-day
+ids: {wikidata: Q4116048}
+statements:
+  name: Father's Day and King Bhumibol's birthday
+  alias: [Father's Day, National Day, วันพ่อแห่งชาติ]
+  shape: none
+  placed_in: {value: Thailand, source: "https://th.wikipedia.org/wiki/วันพ่อแห่งชาติ", note: "a public holiday of the whole country"}
+  season: {value: "held:12-05/12-05", source: "https://th.wikipedia.org/wiki/วันพ่อแห่งชาติ"}
+  season_rule: {value: "5 December every year", source: "https://th.wikipedia.org/wiki/วันพ่อแห่งชาติ"}
+  occurrence: {from: "2026-12-05", until: "2026-12-05", source: "https://www.pattayamail.com/news/thailand-honors-king-bhumibol-on-his-birthday-with-buddhist-ceremonies-574073"}
+  wikipedia_url: "https://th.wikipedia.org/wiki/วันพ่อแห่งชาติ"
+  picture: {rule: "people with yellow canna flowers or at the monument of King Bhumibol on 5 December", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://th.wikipedia.org/wiki/วันพ่อแห่งชาติ"
+  - "https://www.pattayamail.com/news/thailand-honors-king-bhumibol-on-his-birthday-with-buddhist-ceremonies-574073"
+unmodelled:
+  - fact: "Father's Day was first held on 5 December 1980, on the proposal of Khunying Nuathip Semorasut and her association"
+    class: first-date
+    missing: "the year a recurring feast was first held; occurrence holds the days of one edition"
+  - fact: "Father's Day is kept all over Thailand, and a traveller in Bangkok in December meets it"
+    class: belongs-elsewhere
+    missing: "a feast of a whole country that a city's travellers meet: placed in Thailand it is not listed in Bangkok"
+  - fact: "Father's Day is marked in schools, offices and homes, and by the royal family at the king's monument in his memorial park, the old racecourse of Nang Loeng, which has no file"
+    class: one-of-many-places
+    missing: "a feast kept in many places; held_at would have to state them whole"
+notes: |
+  The birthday of King Bhumibol, Rama IX, is Father's Day and the National Day in one. It has been a public holiday from the start, and stayed on 5 December after his death, by a notice of the prime minister's office in 2017 and a royal command in 2019.
+  The flower of the day is the canna, whose Thai name is a lucky one.
+  On 5 December 2026 the prime minister led a chanting of monks and an almsgiving at Government House from 7:00. People wear yellow and hang out flags.
+  The king and the queen lay flowers every year at his monument in the memorial park at Nang Loeng, and since 2023 offices, companies and people from all over the country come to it with flowers as well (Thai article). No page read gives hours for a visitor.

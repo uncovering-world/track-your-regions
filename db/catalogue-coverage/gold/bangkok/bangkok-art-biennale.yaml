@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bangkok-art-biennale
+ids: {wikidata: Q120354640}
+statements:
+  name: Bangkok Art Biennale
+  alias: [BAB, บางกอก อาร์ต เบียนนาเล่]
+  shape: none
+  placed_in: {value: Thailand > Bangkok, source: "https://en.wikipedia.org/wiki/Bangkok_Art_Biennale"}
+  held_at:
+    - {value: bacc, from: "2026-10-29", until: "2027-02-28", source: "https://www.khaosodenglish.com/life/2026/12/11/bangkok-art-biennale-2026-a-celebration-of-art-across-the-city/", note: "nearly 36 artists on three floors, the most of any"}
+    - {value: siam-paragon, from: "2026-10-29", until: "2027-02-28", source: "https://www.khaosodenglish.com/life/2026/12/11/bangkok-art-biennale-2026-a-celebration-of-art-across-the-city/"}
+    - {value: siam-discovery, from: "2026-10-29", until: "2027-02-28", source: "https://www.khaosodenglish.com/life/2026/12/11/bangkok-art-biennale-2026-a-celebration-of-art-across-the-city/"}
+    - {value: centralworld, from: "2026-10-29", until: "2027-02-28", source: "https://www.khaosodenglish.com/life/2026/12/11/bangkok-art-biennale-2026-a-celebration-of-art-across-the-city/"}
+    - {value: wat-pho, from: "2026-10-29", until: "2027-02-28", source: "https://www.khaosodenglish.com/life/2026/12/11/bangkok-art-biennale-2026-a-celebration-of-art-across-the-city/", note: "works by Leiko Ikemura, and by Max Hooper Schneider at the crocodile pond"}
+    - {value: wat-arun, from: "2026-10-29", until: "2027-02-28", source: "https://www.khaosodenglish.com/life/2026/12/11/bangkok-art-biennale-2026-a-celebration-of-art-across-the-city/"}
+    - {value: wat-prayoon, from: "2026-10-29", until: "2027-02-28", source: "https://www.khaosodenglish.com/life/2026/12/11/bangkok-art-biennale-2026-a-celebration-of-art-across-the-city/"}
+    - {value: bangkok-national-museum, from: "2026-10-29", until: "2027-02-28", source: "https://www.khaosodenglish.com/life/2026/12/11/bangkok-art-biennale-2026-a-celebration-of-art-across-the-city/"}
+    - {value: museum-of-siam, from: "2026-10-29", until: "2027-02-28", source: "https://www.khaosodenglish.com/life/2026/12/11/bangkok-art-biennale-2026-a-celebration-of-art-across-the-city/"}
+    - {value: silpakorn-art-centre, from: "2026-10-29", until: "2027-02-28", source: "https://www.khaosodenglish.com/life/2026/12/11/bangkok-art-biennale-2026-a-celebration-of-art-across-the-city/", note: "for the first time"}
+  season: {value: "held:10/02", source: "https://en.wikipedia.org/wiki/Bangkok_Art_Biennale", note: "every second winter: 2024 and 2026"}
+  occurrence: {from: "2026-10-29", until: "2027-02-28", source: "https://en.wikipedia.org/wiki/Bangkok_Art_Biennale", note: "the fifth, Angels and Mara"}
+  access: {value: open, source: "https://www.khaosodenglish.com/life/2026/12/11/bangkok-art-biennale-2026-a-celebration-of-art-across-the-city/", note: "free, by its artistic director; no page read says whether that covers the way into the temples and museums that sell tickets"}
+  website: {value: "https://bkkartbiennale.com", source: "https://www.khaosodenglish.com/life/2026/12/11/bangkok-art-biennale-2026-a-celebration-of-art-across-the-city/", note: "not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bangkok_Art_Biennale"
+  picture: {value: "Bangkok Art Biennale 2024 at BACC (2024-11-03) - img 01.jpg", note: "the fourth, at the Bangkok Art and Culture Centre"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bangkok_Art_Biennale"
+  - "https://www.khaosodenglish.com/life/2026/12/11/bangkok-art-biennale-2026-a-celebration-of-art-across-the-city/"
+unmodelled:
+  - fact: "The Bangkok Art Biennale was first held in 2018"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The biennale of 2026 is shown at 11 places, of which One Bangkok and the Alliance Française have no file"
+    class: one-of-many-places
+    missing: "the other places of a festival, which held_at would have to name whole"
+notes: |
+  Contemporary art for four months in temples, museums, malls and an art centre. The fifth shows 72 artists from 28 countries, and was on when the pages were read in December 2026.
+  Apinan Poshyananda has directed all five; the curators of this one are Adulaya Hoontrakul, Rémy Jarry, Kulapat Yantrasast and Melanie Pocock.
+  It is walked in two routes. The city route starts at the Bangkok Art and Culture Centre and goes on to the malls and One Bangkok; the river route joins the National Museum, Museum Siam and the Art Centre of Silpakorn University.
+  The fourth, Nurture Gaia, ran from 24 October 2024 to 25 February 2025.

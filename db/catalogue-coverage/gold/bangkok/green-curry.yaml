@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: green-curry
+ids: {wikidata: Q629345}
+statements:
+  name: Green curry
+  alias: [Kaeng khiao wan, Gaeng keow wan, แกงเขียวหวาน]
+  shape: none
+  placed_in: {value: Thailand, source: "https://en.wikipedia.org/wiki/Green_curry", note: "a dish that comes from its central region"}
+  held_at: {value: krua-apsorn, source: "https://www.krua-apsorn.com/", note: "with fish balls, by a guest whom the house's own page quotes"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Green_curry"
+  picture: {value: "Thai green chicken curry and roti.jpg", note: "with chicken and roti, in Bangkok in March 2010"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Green_curry"
+  - "https://th.wikipedia.org/wiki/แกงเขียวหวาน"
+  - "https://de.wikipedia.org/wiki/Kaeng_Khiao_Wan"
+  - "https://en.wikivoyage.org/wiki/Thai_cuisine"
+  - "https://www.krua-apsorn.com/"
+  - "https://www.silpa-mag.com/culture/article_143712"
+unmodelled:
+  - fact: "Green curry is not in the great cookbook of 1908 and is first proven in one of 1926, by L. Phaehtraarat, by the German article; the English and the Thai one have it arise between those years"
+    class: first-date
+    missing: "a dish's first recorded date"
+  - fact: "Green curry is eaten all over Thailand, and a traveller in Bangkok expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Thailand it is not listed in Bangkok"
+  - fact: "Restaurants all over Bangkok serve green curry"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Chicken, fish balls or meat with small aubergines and basil in coconut milk, over a paste of fresh green chillies, lemongrass, galangal and shrimp paste. It is eaten with rice, or with thin rice noodles called khanom chin.
+  The name is "sweet green": sweet tells of the shade of green, not of the taste.
+  Guides differ on its heat: the English and Thai articles have it hotter than red curry as a rule, Wikivoyage milder.
+  A cookbook of dishes made for the king's table, printed in 1939 under a pen name, has one of catfish (Silpa Watthanatham).
