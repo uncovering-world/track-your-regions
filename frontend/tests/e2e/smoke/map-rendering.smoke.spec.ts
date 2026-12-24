@@ -48,7 +48,7 @@ test.describe('Map rendering @smoke', () => {
     // NOT prove the new tiles painted, which would need the map instance's
     // ready state, and the app exposes no handle to it. That is a separate
     // test, not a stronger version of this one.
-    await page.getByRole('button', { name: FIXTURE_REGION }).click();
+    await page.getByRole('button', { name: FIXTURE_REGION, exact: true }).click();
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(FIXTURE_REGION);
     await expectPaintedMap(page);
   });

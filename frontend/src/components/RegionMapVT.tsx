@@ -277,8 +277,9 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
           backgroundColor: mapOverlaySurface(0.92),
           backdropFilter: 'blur(4px)',
           opacity: tilesReady || tilesStalled ? 0 : 1,
-          pointerEvents: tilesReady || tilesStalled ? 'none' : 'auto',
-          transition: 'opacity 0.3s ease-out',
+          // Gone for a screen reader as well, which would read "Loading map..." for as long as the map is open.
+          visibility: tilesReady || tilesStalled ? 'hidden' : 'visible',
+          transition: 'opacity 0.3s ease-out, visibility 0.3s',
         }}
       >
         <Box
@@ -289,7 +290,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
             gap: 1.5,
           }}
         >
-          <CircularProgress size={32} color="inherit" aria-label="Loading the map" />
+          <CircularProgress size={32} color="inherit" aria-hidden />
           <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500 }}>
             Loading map...
           </Typography>
@@ -344,7 +345,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
             gap: 1.5,
           }}
         >
-          <CircularProgress size={16} color="inherit" aria-label="Loading the map" />
+          <CircularProgress size={16} color="inherit" aria-hidden />
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             Loading regions...
           </Typography>
