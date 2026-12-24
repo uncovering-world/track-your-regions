@@ -81,7 +81,7 @@ const tokenBlacklist = new Map<string, number>(); // jti → expiry timestamp (m
  * account was asked to be deleted then (#1176): user id → that moment (ms). A
  * cut lasts as long as a token does, and cancelling the deletion does not lift
  * it: the tokens from before stay refused. `access_token_cuts` holds the same
- * for the next start of the server (`services/accountDeletion.ts`).
+ * for the next start of the server (`services/accessTokenCuts.ts`).
  */
 const tokenCuts = new Map<number, number>();
 

@@ -1,8 +1,7 @@
 /**
  * An account its owner asked to delete (#1176, ADR-0282): hidden and signed
  * out at once, erased 14 days later, and until then cancelled or erased by its
- * owner. The one writer of `users.deletion_requested_at` and of
- * `access_token_cuts`.
+ * owner. The one writer of `users.deletion_requested_at`.
  *
  * A session is refused to such an account where one would start
  * (`createRefreshToken`), under a lock the request's own statement conflicts
@@ -12,9 +11,8 @@
 
 import { ACCOUNT_DELETION_DAYS } from '@tyr/shared/auth';
 import { pool, rollbackQuietly } from '../db/index.js';
-import type { AccessTokenCutsRow } from '../db/schema.generated.js';
 import { loggedError } from '../middleware/loggedError.js';
-import { ACCESS_TOKEN_MINUTES, refuseTokensIssuedBefore } from './authService.js';
+import { cutAccessTokens, deleteSpentTokenCuts } from './accessTokenCuts.js';
 
 /** The interval between the request and the erasure. In hours, so no change of clocks in the session's time zone moves it. */
 const TERM_SQL = `make_interval(hours => ${ACCOUNT_DELETION_DAYS * 24})`;
@@ -62,17 +60,10 @@ export async function requestDeletion(userId: number): Promise<(WaitingAccount &
       await client.query('COMMIT');
       return null;
     }
-    // Taken with the row held: a token issued later belongs to a session that finds the account waiting.
-    const cut = new Date();
-    await client.query(
-      `INSERT INTO access_token_cuts (user_id, cut_at) VALUES ($1, $2)
-       ON CONFLICT (user_id) DO UPDATE SET cut_at = EXCLUDED.cut_at`,
-      [userId, cut],
-    );
+    const refuseTokens = await cutAccessTokens(client, userId);
     await client.query('UPDATE refresh_tokens SET revoked_at = now() WHERE user_id = $1 AND revoked_at IS NULL', [userId]);
     await client.query('COMMIT');
-    // Only now: a request that is rolled back leaves the person signed in.
-    refuseTokensIssuedBefore(userId, cut.getTime());
+    refuseTokens();
     return { ...waitingOf(request), email: request.email };
   } catch (error) {
     unusable = await rollbackQuietly(client);
@@ -122,7 +113,7 @@ export async function eraseAccount(userId: number, requestedAt: string): Promise
 export async function eraseDueAccounts(): Promise<void> {
   const failed = (what: string, error: unknown): void =>
     console.error('%s:', what, loggedError(error));
-  await pool.query('DELETE FROM access_token_cuts WHERE cut_at <= $1', [oldestLivingToken()])
+  await deleteSpentTokenCuts()
     .catch((error: unknown) => failed('Deleting the access token cuts that are over failed', error));
   let due: { id: number }[];
   try {
@@ -145,19 +136,4 @@ export async function eraseDueAccounts(): Promise<void> {
     }
   }
   if (erased > 0) console.log(`🧹 Erased ${erased} account(s) ${ACCOUNT_DELETION_DAYS} days after their owners asked`);
-}
-
-/** The moment every access token still alive was issued after. */
-const oldestLivingToken = (): Date => new Date(Date.now() - ACCESS_TOKEN_MINUTES * 60_000);
-
-/**
- * The cuts this process's memory held before it restarted: an access token
- * outlives a restart, and the account it names may be erased by then, so each
- * is read as the request wrote it. Read before the server listens.
- */
-export async function restoreTokenCuts(): Promise<void> {
-  const { rows } = await pool.query<AccessTokenCutsRow>(
-    'SELECT user_id, cut_at FROM access_token_cuts WHERE cut_at > $1', [oldestLivingToken()],
-  );
-  for (const { user_id, cut_at } of rows) refuseTokensIssuedBefore(user_id, cut_at.getTime());
 }

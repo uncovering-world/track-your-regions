@@ -9,7 +9,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const { query, connect } = vi.hoisted(() => ({ query: vi.fn(), connect: vi.fn() }));
 vi.mock('../db/index.js', () => ({ pool: { query, connect }, rollbackQuietly: vi.fn() }));
 
-import { requestDeletion, restoreTokenCuts } from './accountDeletion.js';
+import { restoreTokenCuts } from './accessTokenCuts.js';
+import { requestDeletion } from './accountDeletion.js';
 import {
   ACCESS_TOKEN_MINUTES, generateAccessToken, generateTokenPair, refuseTokensIssuedBefore, signedInWithin, verifyAccessToken,
 } from './authService.js';
