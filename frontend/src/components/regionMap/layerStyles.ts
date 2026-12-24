@@ -43,9 +43,20 @@ export interface ExploringParams {
 }
 
 /**
+ * How strong a visit's fill is. With no region open the heat of all the places lies on the land,
+ * whose reds turn a light green to brown, so the fill is stronger there (ADR-0333).
+ */
+const visitFill = (selectedId: number | undefined) =>
+  (selectedId === undefined ? { counted: 0.62, somewhere: 0.2 } : { counted: 0.34, somewhere: 0.11 });
+
+/** A hull's fill beside a region's own: lighter, since it covers the water between islands too. */
+const HULL_SHARE = 0.8;
+
+/**
  * Hull fill paint (for regions using hull geometries)
  */
 export function hullFillPaint(selectedId: number | undefined, c: MapTokens = MAP.light): FillPaint {
+  const fill = visitFill(selectedId);
   return {
     'fill-color': [
       'case',
@@ -59,7 +70,7 @@ export function hullFillPaint(selectedId: number | undefined, c: MapTokens = MAP
     'fill-opacity': [
       'case',
       COUNTED,
-      0.27,
+      HULL_SHARE * fill.counted,
       // The ground under the open region reads as it is; its outline says it is open
       ['==', ['id'], selectedId ?? -1],
       UNTINTED,
@@ -67,7 +78,7 @@ export function hullFillPaint(selectedId: number | undefined, c: MapTokens = MAP
       ['boolean', ['feature-state', 'hovered'], false],
       0.12,
       SOMEWHERE,
-      0.09,
+      HULL_SHARE * fill.somewhere,
       UNTINTED,
     ],
   };
@@ -77,6 +88,7 @@ export function hullFillPaint(selectedId: number | undefined, c: MapTokens = MAP
  * Regular region fill paint
  */
 export function regionFillPaint(selectedId: number | undefined, c: MapTokens = MAP.light): FillPaint {
+  const fill = visitFill(selectedId);
   return {
     'fill-color': [
       'case',
@@ -91,7 +103,7 @@ export function regionFillPaint(selectedId: number | undefined, c: MapTokens = M
       'case',
       // Counted reads strong, open or not: told apart from somewhere at a glance
       COUNTED,
-      0.34,
+      fill.counted,
       // The ground under the open region reads as it is; its outline says it is open
       ['==', ['id'], selectedId ?? -1],
       UNTINTED,
@@ -100,7 +112,7 @@ export function regionFillPaint(selectedId: number | undefined, c: MapTokens = M
       0.16,
       // Somewhere in it: light, its green outline saying "been here"
       SOMEWHERE,
-      0.11,
+      fill.somewhere,
       UNTINTED,
     ],
   };

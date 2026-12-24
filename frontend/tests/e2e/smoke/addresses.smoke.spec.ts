@@ -44,11 +44,11 @@ test.describe('Addressable places @smoke', () => {
   test('a legacy ?wv= link lands on the path form, and an unknown region degrades', async ({ page }) => {
     await page.goto(`/?wv=${FIXTURE_WORLD_VIEW}`);
     await expect(page).toHaveURL(/\/wv\/9001$/);
-    await expect(page.getByRole('heading', { level: 2 })).toHaveText('Select a region');
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText('Track Your Regions');
 
     // A region id the fixture does not hold degrades to the world view, silently.
     await page.goto(`/wv/${FIXTURE_WORLD_VIEW}/r/424242`);
     await expect(page).toHaveURL(/\/wv\/9001$/);
-    await expect(page.getByRole('heading', { level: 2 })).toHaveText('Select a region');
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText('Track Your Regions');
   });
 });

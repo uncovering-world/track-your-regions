@@ -119,9 +119,13 @@ describe('regionFillPaint', () => {
     expect(JSON.stringify(expr)).toContain('-1');
   });
 
-  it('draws a visit as strong over the whole world as with a region open', () => {
+  it('fills a visit stronger with no region open, where the heat of the places lies under it (ADR-0333)', () => {
     for (const paintOf of [regionFillPaint, hullFillPaint]) {
-      expect(caseValues(paintOf(undefined)!['fill-opacity'])).toEqual(caseValues(paintOf(42)!['fill-opacity']));
+      const [world, , , worldSomewhere] = caseValues(paintOf(undefined)!['fill-opacity']);
+      const [open, , , somewhere] = caseValues(paintOf(42)!['fill-opacity']);
+      expect(world).toBeGreaterThan(1.5 * open);
+      expect(worldSomewhere).toBeGreaterThan(1.5 * somewhere);
+      expect(world).toBeGreaterThanOrEqual(3 * worldSomewhere);
     }
   });
 });
@@ -133,7 +137,7 @@ describe('hullFillPaint', () => {
 
   it('fills a hull as a region, lighter', () => {
     const opacities = caseValues(paint!['fill-opacity']);
-    expect(opacities).toEqual([0.27, 0, 0.12, 0.09, 0]);
+    expect(opacities.map(share => +share.toFixed(2))).toEqual([0.27, 0, 0.12, 0.09, 0]);
   });
 
   it('hull opacities are lower than region opacities', () => {

@@ -154,6 +154,8 @@ interface RegionRowProps {
   visited: boolean;
   /** How the traveller's visits paint it, ticked or not: counted, somewhere in it, or null. */
   how: RegionVisitHow | null;
+  /** The regions directly under it the traveller has been to, of how many; null where there is none to name. */
+  inside: { names: string[]; of: number } | null;
   /** How many places of the kind on the map it holds (`useKindCounts`); null while every kind is shown. */
   holds: { count: number; kindName: string } | null;
   /**
@@ -188,7 +190,7 @@ function regionRowBackground(how: RegionVisitHow | null, isHovered: boolean) {
  * date line a tick opens, the row growing to hold them.
  */
 function RegionRow({
-  region, current, placement, visited, how, holds, narrow, tripsOpen, onClick, onHoverChange, onToggleVisited, onToggleTrips, measure,
+  region, current, placement, visited, how, inside, holds, narrow, tripsOpen, onClick, onHoverChange, onToggleVisited, onToggleTrips, measure,
 }: RegionRowProps) {
   const isHovered = useRegionHoverSelector(id => id === region.id);
   return (
@@ -217,10 +219,11 @@ function RegionRow({
           primary={region.name}
           // Where the traveller was, in words, so the tint needs no legend:
           // "Visited", or "Somewhere in France" while they have not said where;
-          // on a closed region, when it ended (#2891).
+          // on a closed region, when it ended (#2891). Where parts of it were visited, their names:
+          // "Toscana, Umbria" under Italy.
           secondary={region.closed && region.period?.until
             ? closedRegionWords(region.period.until, visited)
-            : regionVisitWords(how, region.name)}
+            : inside?.names.join(', ') ?? regionVisitWords(how, region.name)}
           primaryTypographyProps={{
             noWrap: true,
             sx: { fontSize: '1rem', fontWeight: current ? 700 : 500 },
@@ -232,6 +235,12 @@ function RegionRow({
           <Typography component="span" sx={{ ml: 2, color: holds.count > 0 ? 'text.primary' : 'text.secondary', fontVariantNumeric: 'tabular-nums' }}>
             {holds.count.toLocaleString()}
             <Box component="span" sx={SCREEN_READER_ONLY}>{` ${holds.kindName}`}</Box>
+          </Typography>
+        )}
+        {inside && !holds && (
+          <Typography component="span" variant="body2" color="text.secondary" sx={{ ml: 2, flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>
+            {`${inside.names.length.toLocaleString()} of ${inside.of.toLocaleString()}`}
+            <Box component="span" sx={SCREEN_READER_ONLY}> visited</Box>
           </Typography>
         )}
         {visited && region.closed && (
@@ -255,7 +264,8 @@ function RegionRow({
             </IconButton>
           </Tooltip>
         )}
-        {(visited || region.tickable) && (
+        {/* A region already visited through its parts asks for no tick of its own: it would say less than they do. */}
+        {(visited || (region.tickable && !inside)) && (
           <Tooltip title={visited ? 'Mark as not visited' : 'Mark as visited'}>
             <IconButton
               size="small"
@@ -329,7 +339,7 @@ export function RegionList() {
   const { setHoveredRegionId } = useRegionHoverActions();
 
   // Visited regions tracking (only for custom world views)
-  const { isVisited, howOf, waits, toggleVisited, narrowTo, canToggle } = useVisitedRegions(
+  const { isVisited, howOf, insideOf, waits, toggleVisited, narrowTo, canToggle } = useVisitedRegions(
     isCustomWorldView ? selectedWorldView?.id : undefined
   );
   // Which side of a place lying in two regions the traveller was on (#2892).
@@ -486,6 +496,7 @@ export function RegionList() {
                   placement={virtualRow}
                   visited={isVisited(region.id)}
                   how={howOf(region.id)}
+                  inside={region.closed ? null : insideOf(region.id)}
                   holds={kindCounts && !region.closed ? { count: kindCounts.of.get(region.id) ?? 0, kindName: kindCounts.kindName } : null}
                   narrow={(
                     <>

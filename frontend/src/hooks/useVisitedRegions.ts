@@ -60,10 +60,28 @@ export function useVisitedRegions(worldViewId: number | undefined) {
     [visitedRegions],
   );
 
+  // The regions of today visited directly under each region, by name, for its row: Italy holds
+  // Toscana and Umbria. The server's answer only, as above.
+  const visitedInside = useMemo(() => {
+    const inside = new Map<number, string[]>();
+    for (const vr of visitedRegions) {
+      if (vr.guessed || vr.how === 'closed' || vr.parent_region_id === null) continue;
+      inside.set(vr.parent_region_id, [...(inside.get(vr.parent_region_id) ?? []), vr.name]);
+    }
+    for (const names of inside.values()) names.sort((a, b) => a.localeCompare(b));
+    return inside;
+  }, [visitedRegions]);
+  const partsOf = useMemo(() => new Map(visitedRegions.map(vr => [vr.region_id, vr.parts])), [visitedRegions]);
+
   // Check if a region is visited
   const isVisited = (regionId: number) => visitedRegionIds.has(regionId);
   /** How the region reads visited, or null where the reader has not been. */
   const howOf = (regionId: number): RegionVisitHow | null => visitStates.get(regionId) ?? null;
+  /** The visited regions directly under one, of how many: Toscana and Umbria, of 20. Null where there is none to name. */
+  const insideOf = (regionId: number): { names: string[]; of: number } | null => {
+    const names = visitedInside.get(regionId);
+    return names ? { names, of: partsOf.get(regionId) ?? names.length } : null;
+  };
   /**
    * A lighter tick that waits for the reader to name a region under it
    * (ADR-0219 decision 3): their own tick, on a region they are only
@@ -104,7 +122,7 @@ export function useVisitedRegions(worldViewId: number | undefined) {
         const others = old.filter(vr => vr.region_id !== regionId);
         const tick = visited ? { marked_at: new Date().toISOString(), notes: null } : null;
         if (held) return [...others, { ...held, tick }];
-        return visited ? [...others, { region_id: regionId, how: 'somewhere', tick, guessed: true }] : others;
+        return visited ? [...others, { region_id: regionId, how: 'somewhere', name: '', parent_region_id: null, parts: 0, tick, guessed: true }] : others;
       });
 
       return { previousVisited, origin };
@@ -149,6 +167,7 @@ export function useVisitedRegions(worldViewId: number | undefined) {
     isLoading,
     isVisited,
     howOf,
+    insideOf,
     waits,
     toggleVisited,
     narrowTo,

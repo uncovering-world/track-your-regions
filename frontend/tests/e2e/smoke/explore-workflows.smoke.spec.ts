@@ -3,13 +3,14 @@ import { expect, test } from '@playwright/test';
 // Mirrors backend/src/db/seed/e2eFixture.ts — keep in sync.
 const FIXTURE_WORLD_VIEW = 9001;
 const FIXTURE_REGION_ID = 9001;
+const FIXTURE_REGION = 'Testland';
 
 test.describe('Explore Workflows @smoke', () => {
   test('the panel of a region lists its places and goes back to its regions', async ({ page }) => {
     // The region is in the address (#644), so the spec opens it directly.
     await page.goto('/wv/' + FIXTURE_WORLD_VIEW + '/r/' + FIXTURE_REGION_ID);
 
-    await expect(page.getByRole('heading', { level: 2 })).not.toHaveText('Select a region');
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText(FIXTURE_REGION);
 
     await page.getByRole('tab', { name: /Places/ }).click();
 

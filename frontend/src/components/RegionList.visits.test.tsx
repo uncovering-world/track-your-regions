@@ -43,10 +43,12 @@ vi.mock('../api', async (importOriginal) => ({
 const narrowTo = vi.fn();
 let states = new Map<number, RegionVisitHow>();
 let ticked = new Set<number>();
+let inside = new Map<number, { names: string[]; of: number }>();
 vi.mock('../hooks/useVisitedRegions', () => ({
   useVisitedRegions: () => ({
     isVisited: (id: number) => ticked.has(id),
     howOf: (id: number) => states.get(id) ?? null,
+    insideOf: (id: number) => inside.get(id) ?? null,
     waits: (id: number) => ticked.has(id) && states.get(id) === 'somewhere',
     toggleVisited: vi.fn(),
     narrowTo,
@@ -135,6 +137,7 @@ describe('the region list reads the visit state (#2653)', () => {
     // Toscana ticked counts Italy; France ticked as a whole.
     states = new Map<number, RegionVisitHow>([[ITALY.id, 'counted'], [FRANCE.id, 'somewhere']]);
     ticked = new Set([FRANCE.id]);
+    inside = new Map();
   });
 
   it('says on each row where the traveller was, and counts the level in one line', async () => {
@@ -144,6 +147,17 @@ describe('the region list reads the visit state (#2653)', () => {
     expect(screen.getByText('Visited')).toBeInTheDocument();
     expect(screen.getByText('Somewhere in France')).toBeInTheDocument();
     expect(screen.getByText('Visited 2 of 3 · 1 not yet placed')).toBeInTheDocument();
+  });
+
+  it('names the visited parts of a region under it, with how many it holds, and asks for no tick there', async () => {
+    inside = new Map([[ITALY.id, { names: ['Toscana', 'Umbria'], of: 20 }]]);
+    render(<RegionList />, { wrapper });
+
+    const italy = (await screen.findByText('Italy')).closest<HTMLElement>('[data-region-index]')!;
+    expect(within(italy).getByText('Toscana, Umbria')).toBeInTheDocument();
+    expect(italy).toHaveTextContent('2 of 20 visited');
+    expect(within(italy).queryByRole('button', { name: 'Mark as visited' })).toBeNull();
+    expect(screen.getAllByRole('button', { name: 'Mark as visited' })).not.toHaveLength(0);
   });
 
   it('asks where in France, offers the regions under it, and ticks the one picked under France', async () => {
