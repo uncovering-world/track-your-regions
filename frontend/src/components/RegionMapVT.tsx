@@ -46,6 +46,7 @@ import { CountedRegions, CountedWash } from './regionMap/CountedRegions';
 import { countedElsewhere, visitPaints } from './regionMap/visitPaint';
 import { useMapFeatureState } from './regionMap/useMapFeatureState';
 import { openingView, useMapInteractions } from './regionMap/useMapInteractions';
+import { OpeningFrame } from './regionMap/OpeningFrame';
 import { useMapStart, useOpenedOn } from './regionMap/openingPlace';
 import { useWorldLayer } from './regionMap/useWorldLayer';
 import { mapOverlaySurface } from '../theme/mapOverlay';
@@ -366,6 +367,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
         interactiveLayerIds={interactiveLayerIds}
       >
         <NavigationControl position="top-right" showCompass={false} />
+        {!isOnPlace && !builtOn && <OpeningFrame box={selectedRegion?.focusBbox} />}
 
         {/* Ancestor context layers (dimmed ancestor-level tiles behind children) */}
         {isCustomWorldView && contextLayers.map((layer, i) => (
