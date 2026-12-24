@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museu-da-agua
+ids: {wikidata: Q6940623}
+statements:
+  name: Water Museum
+  alias: [Museu da Água, Museu da Água da EPAL, Estação Elevatória a Vapor dos Barbadinhos]
+  shape: point
+  location: {lat: 38.7192, lon: -9.1192}
+  placed_in: Portugal > Lisbon
+  founded: {from: "1919", source: "https://pt.wikipedia.org/wiki/Museu_da_Água", note: "the year the water company's rules first name a museum, at its head office"}
+  construction:
+    - {until: "1880", source: "https://en.wikipedia.org/wiki/Museu_da_Água", note: "the steam pumping station of Barbadinhos, where the museum's collection is"}
+    - {from: "1950", until: "", source: "https://pt.wikipedia.org/wiki/Museu_da_Água", note: "the station remodelled: the boilers and the chimney pulled down, a storey added in two parts of the house"}
+    - {until: "1987", source: "https://pt.wikipedia.org/wiki/Museu_da_Água", note: "the museum laid out anew"}
+  maker: {value: Varandas Monteiro, role: architect, source: "https://pt.wikipedia.org/wiki/Museu_da_Água", note: "of the museum as it was laid out anew in 1987"}
+  use:
+    - {value: water pumping station, from: "1880", until: "1928", source: "https://www.visitlisboa.com/pt-pt/locais/museu-da-agua-estacao-elevatoria-a-vapor-dos-barbadinhos", note: "it raised the water of the Alviela aqueduct"}
+    - {value: water museum, from: "1950~", source: "https://pt.wikipedia.org/wiki/Museu_da_Água", note: "the company's collection moved into the old boiler room after the works of 1950"}
+  access: {value: open, source: "https://www.visitlisboa.com/pt-pt/locais/museu-da-agua-estacao-elevatoria-a-vapor-dos-barbadinhos", note: "the station: Tuesday to Saturday 10:00-17:30, shut on Sundays and Mondays (page read in December 2026); it gives no price, and half off with the Lisboa Card"}
+  visible: something
+  address: "Rua do Alviela 12, 1170-012 Lisboa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museu_da_Água"
+  stood: {from: "1880", source: "https://en.wikipedia.org/wiki/Museu_da_Água", note: "the pumping station"}
+  picture: "BarbadinhosPumpingStation1.jpg"
+kinds:
+  science-and-nature-museums: {}
+  historic-waterworks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museu_da_Água"
+  - "https://pt.wikipedia.org/wiki/Museu_da_Água"
+  - "https://www.visitlisboa.com/pt-pt/locais/museu-da-agua-estacao-elevatoria-a-vapor-dos-barbadinhos"
+  - "https://www.visitlisboa.com/pt-pt/locais/museu-da-agua-reservatorio-da-patriarcal"
+unmodelled:
+  - fact: "The museum's fourth house, the Patriarcal reservoir under the garden of Príncipe Real, opens on Saturdays only, 10:00-17:30, last entry 17:00"
+    class: part-state
+    missing: "the hours of one of a museum's houses, where that house has no file"
+notes: |
+  The museum of how Lisbon got its water, kept by the water company EPAL. It is four houses, each with its own door and hours: the steam station of Barbadinhos, which is the point and the address given here, the Águas Livres Aqueduct, the Mãe d'Água reservoir and the Patriarcal reservoir.
+  In the station the collection stands beside the old steam engines and pumps; one of them can be set going, by electricity. The English article has the chimney still standing, the Portuguese one has it pulled down in the works of 1950.
+  The museum won the Council of Europe Museum Prize in 1990.
+  The Patriarcal reservoir, drawn by the French engineer Louis-Charles Mary and built between 1856 and 1864, was restored in 1994. The aqueduct and the Mãe d'Água came to the museum in 1967, when they stopped serving the city.

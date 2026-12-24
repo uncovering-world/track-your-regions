@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mae-d-agua-das-amoreiras
+ids: {wikidata: Q10359790}
+statements:
+  name: Mãe d'Água das Amoreiras
+  alias: ["Reservatório da Mãe d'Água das Amoreiras", "Mãe d'Água"]
+  shape: point
+  location: {lat: 38.72127, lon: -9.15575}
+  placed_in: Portugal > Lisbon
+  part_of:
+    - {value: museu-da-agua, role: component, source: "https://en.wikipedia.org/wiki/Mãe_d'Água_das_Amoreiras", note: "one of the museum's four houses, with a door of its own"}
+    - {value: aqueduto-das-aguas-livres, role: component, source: "https://en.wikipedia.org/wiki/Mãe_d'Água_das_Amoreiras", note: "the reservoir at its end"}
+  construction:
+    - {from: "1745", until: "1763", source: "https://en.wikipedia.org/wiki/Mãe_d'Água_das_Amoreiras", note: "under Mardel, until he died; Visit Lisboa dates his design 1746"}
+    - {from: "1772", until: "1834", source: "https://en.wikipedia.org/wiki/Mãe_d'Água_das_Amoreiras", note: "taken up again to a changed design, and ended with the roof"}
+  maker:
+    - {value: Carlos Mardel, role: architect, source: "https://en.wikipedia.org/wiki/Mãe_d'Água_das_Amoreiras"}
+    - {value: Reinaldo Manuel dos Santos, role: architect, source: "https://en.wikipedia.org/wiki/Mãe_d'Água_das_Amoreiras", note: "from 1772"}
+  use:
+    - {value: water reservoir, until: "1967", source: "https://pt.wikipedia.org/wiki/Museu_da_Água", note: "it worked in full only from 1834, by its own article"}
+    - {value: water museum, from: "1967", source: "https://pt.wikipedia.org/wiki/Museu_da_Água", note: "also for shows of art"}
+  access: {value: open, source: "https://www.visitlisboa.com/pt-pt/locais/reservatorio-da-mae-d-agua-das-amoreiras", note: "Tuesday to Saturday 10:00-17:30, shut on Sundays and Mondays (page read in December 2026); it gives no price, and half off with the Lisboa Card"}
+  visible: something
+  address: "Praça das Amoreiras 10, 1250-020 Lisboa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mãe_d'Água_das_Amoreiras"
+  stood: {from: "1834", source: "https://en.wikipedia.org/wiki/Mãe_d'Água_das_Amoreiras", note: "the year it was ended"}
+  picture: "Exterior of the Mae d'Agua das Amoreiras Reservoir - Museu da Agua (Museum of Water) in Lisbon, Portugal (55118258076).jpg"
+kinds:
+  historic-waterworks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mãe_d'Água_das_Amoreiras"
+  - "https://pt.wikipedia.org/wiki/Reservatório_da_Mãe_d'Água_das_Amoreiras"
+  - "https://pt.wikipedia.org/wiki/Museu_da_Água"
+  - "https://en.wikipedia.org/wiki/Museu_da_Água"
+  - "https://www.visitlisboa.com/pt-pt/locais/reservatorio-da-mae-d-agua-das-amoreiras"
+unmodelled: []
+notes: |
+  The stone hall where the aqueduct's water arrived: it falls down a cascade into a tank 7.5 metres deep. The roof is a terrace with a wide view over the city.
+  The tank holds 5,500 cubic metres. On its western side is the Casa do Registo, from which the water was shared out to fountains, factories, convents and noble houses.
+  It was first to stand nearer the old town, by São Roque; the future Marquis of Pombal had it built here, near Rato.
+  It has been a National Monument since 1910.

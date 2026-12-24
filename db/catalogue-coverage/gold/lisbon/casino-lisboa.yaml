@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casino-lisboa
+ids: {wikidata: Q2941105}
+statements:
+  name: Casino Lisboa
+  alias: [Lisbon Casino, Casino de Lisboa]
+  shape: point
+  location: {lat: 38.76488, lon: -9.09659}
+  placed_in: Portugal > Lisbon
+  within: {value: parque-das-nacoes, source: "https://en.wikipedia.org/wiki/Casino_Lisboa_(Portugal)"}
+  founded: {from: "2006-04-19", source: "https://en.wikipedia.org/wiki/Casino_Lisboa_(Portugal)"}
+  construction:
+    - {until: "1998", source: "https://pt.wikipedia.org/wiki/Casino_Lisboa", note: "as the Pavilhão do Futuro of Expo '98"}
+    - {until: "2006", source: "https://en.wikipedia.org/wiki/Casino_Lisboa_(Portugal)", note: "rebuilt for the casino; the works stood still from January to April 2005, when the first architects went to court over the changes"}
+  maker:
+    - {value: Paula Santos, role: architect, source: "https://pt.wikipedia.org/wiki/Casino_Lisboa", note: "of the Pavilhão do Futuro"}
+    - {value: Miguel Guedes, role: architect, source: "https://pt.wikipedia.org/wiki/Casino_Lisboa", note: "of the Pavilhão do Futuro"}
+    - {value: Rui Ramos, role: architect, source: "https://pt.wikipedia.org/wiki/Casino_Lisboa", note: "of the Pavilhão do Futuro"}
+    - {value: Fernando Jorge Correia, role: architect, source: "https://en.wikipedia.org/wiki/Casino_Lisboa_(Portugal)", note: "of the casino"}
+  use:
+    - {value: exhibition pavilion, from: "1998", until: "1998", source: "https://pt.wikipedia.org/wiki/Casino_Lisboa", note: "of Expo '98"}
+    - {value: casino, from: "2006-04-19", source: "https://en.wikipedia.org/wiki/Casino_Lisboa_(Portugal)"}
+  access: {value: restricted, source: "https://www.casino-lisboa.pt/pt/condicoes-de-acesso", note: "every day 15:00-3:00. Everybody is registered at the door with an identity card, a passport or a driving licence; nobody under 18 goes into the gaming rooms. Bags, umbrellas, hats and long coats are left at the cloakroom (page of December 2026)"}
+  season_rule: {value: "shut on 24 December", source: "https://www.casino-lisboa.pt/pt/condicoes-de-acesso"}
+  visible: something
+  address: "Alameda dos Oceanos 45, Lisboa"
+  website: "https://www.casino-lisboa.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Casino_Lisboa_(Portugal)"
+  stood: {from: "1998", source: "https://pt.wikipedia.org/wiki/Casino_Lisboa", note: "the pavilion it was made of"}
+  picture: "Casino Lisboa.JPG"
+kinds:
+  casinos: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Casino_Lisboa_(Portugal)"
+  - "https://pt.wikipedia.org/wiki/Casino_Lisboa"
+  - "https://en.wikivoyage.org/wiki/Lisbon/Parque_das_Nações"
+  - "https://www.casino-lisboa.pt/pt/condicoes-de-acesso"
+unmodelled: []
+notes: |
+  The casino of the city, in what was the Pavilion of the Future at Expo '98. It has a hall for shows, the Auditório dos Oceanos, restaurants and bars.
+  It opened with some 700 slot machines and 22 tables by the English article, 800 and 21 by the Portuguese.
+  It was the first casino of the country inside a big city, and was fought over for years; the money of its licence was meant for the theatre quarter Parque Mayer, for the Pavilhão Carlos Lopes and for a museum, later chosen to be the new Coach Museum.

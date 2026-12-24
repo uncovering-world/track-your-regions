@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mnaa
+ids: {wikidata: Q212459}
+statements:
+  name: National Museum of Ancient Art
+  alias: [Museu Nacional de Arte Antiga, MNAA, Museu das Janelas Verdes, Museu Nacional de Belas-Artes e Arqueologia]
+  shape: point
+  location: {lat: 38.70442, lon: -9.1618}
+  placed_in: Portugal > Lisbon
+  within: {value: estrela, source: "https://pt.wikipedia.org/wiki/Estrela_(Lisboa)", note: "on its list of the parish's monuments"}
+  founded: {from: "1884-05-11", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Antiga", note: "as the National Museum of Fine Arts and Archaeology; the museum of today was set up by a decree of 26 May 1911"}
+  construction:
+    - {from: "16XX", until: "16XX", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Antiga", note: "the palace, at the end of the century, for Francisco de Távora, first Count of Alvor"}
+    - {until: "1940", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Antiga", note: "the western building, where the convent of Santo Alberto had stood"}
+    - {from: "1942", until: "1947", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Antiga", note: "large works in the palace, with a new eastern wing that made it even on both sides"}
+    - {until: "1983", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Antiga", note: "a middle floor put into the western building"}
+  use:
+    - {value: palace, until: "1879", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Antiga", note: "of the Counts of Alvor, and after 1759 of a brother of the Marquis of Pombal; the state rented it in 1879"}
+    - {value: art museum, from: "1884-05-11", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Antiga"}
+  closure: {from: "2025-09-29", until: "2026-11-21", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Antiga", note: "for works on roofs, fronts, climate, the chapel and the middle floor; it opened again only in part"}
+  access: {value: open, source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/museu-nacional-de-arte-antiga", note: "Tuesday to Sunday 10:00-18:00, last entry 17:30; 15 EUR (page read in December 2026). Open again in part since 21 November 2026, by https://portugal.gov.pt/gc25/comunicacao/noticias/museu-nacional-de-arte-antiga-reabre-ao-publico-e-renova-a-apresentacao-das-colecoes of 23 November 2026"}
+  season_rule: {value: "shut on 1 January, Easter Sunday, 1 May, 13 June and 25 December", source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/museu-nacional-de-arte-antiga"}
+  visible: something
+  address: "Rua das Janelas Verdes, 1249-017 Lisboa"
+  website: {value: "http://www.museudearteantiga.pt/", source: "https://de.wikipedia.org/wiki/Museu_Nacional_de_Arte_Antiga", note: "its certificate failed in December 2026, so it was not read"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Museum_of_Ancient_Art"
+  stood: {from: "16XX", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Antiga"}
+  picture: "MNAA.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Museum_of_Ancient_Art"
+  - "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Antiga"
+  - "https://de.wikipedia.org/wiki/Museu_Nacional_de_Arte_Antiga"
+  - "https://pt.wikipedia.org/wiki/Estrela_(Lisboa)"
+  - "https://www.museusemonumentos.pt/pt/museus-e-monumentos/museu-nacional-de-arte-antiga"
+  - "https://portugal.gov.pt/gc25/comunicacao/noticias/museu-nacional-de-arte-antiga-reabre-ao-publico-e-renova-a-apresentacao-das-colecoes"
+unmodelled: []
+notes: |
+  The country's most important museum of the art of the 12th to the 19th century, by the Portuguese article, with some 40,000 pieces. "Antiga" means old here: there is nothing of the ancient world.
+  Its best known works are the Saint Vincent Panels, six boards of the 15th century with 60 portraits, given to Nuno Gonçalves; the Temptation of Saint Anthony by Hieronymus Bosch; and the gold Belém Monstrance, said to be made of the first gold Vasco da Gama brought from India.
+  Much is Portugal's meeting with the world: ivories from Africa, and art of India, China and Japan. The chapel of the convent, with gilded wood and tiles, is a part of the visit.
+  The new show goes by time and has about 1,000 pieces by the government's page, some 900 by the Portuguese article, which says the museum opened again only in part.
+  A plate on the stairs dates the opening to 12 June 1884; the Portuguese article shows from the newspapers of the time that it was 11 May.

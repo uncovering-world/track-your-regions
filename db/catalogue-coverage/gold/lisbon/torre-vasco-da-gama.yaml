@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: torre-vasco-da-gama
+ids: {wikidata: Q1756313}
+statements:
+  name: Vasco da Gama Tower
+  alias: [Torre Vasco da Gama, Vasco da Gama Tower Babylon 360º]
+  shape: point
+  location: {lat: 38.77472, lon: -9.09139}
+  placed_in: Portugal > Lisbon
+  within: {value: parque-das-nacoes, source: "https://en.wikipedia.org/wiki/Vasco_da_Gama_Tower"}
+  construction:
+    - {until: "1998", source: "https://en.wikipedia.org/wiki/Vasco_da_Gama_Tower", note: "for Expo '98, with a low building at its foot, the pavilion of the European Union, pulled down from July to September 2007"}
+    - {from: "2007-10", until: "2012-11-06", source: "https://de.wikipedia.org/wiki/Vasco-da-Gama-Turm", note: "the hotel against the tower; the Portuguese article has its building begin in August 2009"}
+  maker:
+    - {value: Leonor Janeiro, role: architect, source: "https://en.wikipedia.org/wiki/Vasco_da_Gama_Tower"}
+    - {value: Nick Jacobs, role: architect, source: "https://en.wikipedia.org/wiki/Vasco_da_Gama_Tower"}
+    - {value: "Skidmore, Owings & Merrill", role: architect, source: "https://en.wikipedia.org/wiki/Vasco_da_Gama_Tower", note: "the page writes Skidmore, Owings and Merrill"}
+    - {value: Nuno Costa, role: designer, source: "https://pt.wikipedia.org/wiki/Torre_Vasco_da_Gama", note: "engineer of the frame"}
+    - {value: Somague, role: builder, source: "https://pt.wikipedia.org/wiki/Torre_Vasco_da_Gama"}
+    - {value: Martifer, role: builder, source: "https://en.wikipedia.org/wiki/Vasco_da_Gama_Tower", note: "put the steel together"}
+    - {value: Nuno Leónidas, role: architect, source: "https://en.wikipedia.org/wiki/Vasco_da_Gama_Tower", note: "of the hotel"}
+    - {value: Nuno Rodrigues, role: architect, source: "https://pt.wikipedia.org/wiki/Torre_Vasco_da_Gama", note: "of the restaurant and of the clear dome over the terrace"}
+  use:
+    - {value: observation tower, from: "1998", source: "https://en.wikipedia.org/wiki/Vasco_da_Gama_Tower", note: "shut from 2004 to 2023, see the closure"}
+    - {value: exhibition pavilion, from: "1998", until: "1998", source: "https://www.dn.pt/arquivo/diario-de-noticias/desfrutar-com-calma-as-vistas-e-os-cocktails-16579349.html", note: "of the European Union at Expo '98, in the low building at its foot"}
+    - {value: restaurant, from: "1998", until: "2001", source: "https://www.dn.pt/arquivo/diario-de-noticias/desfrutar-com-calma-as-vistas-e-os-cocktails-16579349.html", note: "at the top; the English and the German article have it shut in October 2004"}
+    - {value: restaurant, from: "2018", source: "https://en.wikipedia.org/wiki/Vasco_da_Gama_Tower", note: "Fifty Seconds; from 2019 by the Portuguese article"}
+    - {value: hotel, from: "2012-11-06", source: "https://de.wikipedia.org/wiki/Vasco-da-Gama-Turm", note: "the Myriad, in the house built against the tower"}
+  closure: {from: "2004-10", until: "2023-05-22", source: "https://www.dn.pt/arquivo/diario-de-noticias/desfrutar-com-calma-as-vistas-e-os-cocktails-16579349.html", note: "of the viewing platform; the month it shut is from the English article"}
+  access: {value: open, source: "https://www.visitlisboa.com/pt-pt/locais/vasco-da-gama-tower-babylon-360", note: "the viewing platform, every day 10:00-17:30 and 18:00-24:00, to 2:00 from Thursday to Saturday, given as the summer hours (page read in December 2026). The page gives 20 to 50 EUR; it was 10 EUR before 18:00 and 15 EUR after in 2023, by https://www.dn.pt/arquivo/diario-de-noticias/desfrutar-com-calma-as-vistas-e-os-cocktails-16579349.html"}
+  visible: something
+  address: "Rua Cais das Naus 2.21.01, 1990-173 Lisboa"
+  website: {value: "https://www.vascodagamatower.com/", source: "https://www.visitlisboa.com/pt-pt/locais/vasco-da-gama-tower-babylon-360", note: "as the page gives it; not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Vasco_da_Gama_Tower"
+  stood: {from: "1998", source: "https://en.wikipedia.org/wiki/Vasco_da_Gama_Tower"}
+  picture: "Torre Vasco da Gama (Lisboa).JPG"
+kinds:
+  towers: {type: observation-tower}
+  skyscrapers: {type: skyscraper}
+sources:
+  - "https://en.wikipedia.org/wiki/Vasco_da_Gama_Tower"
+  - "https://pt.wikipedia.org/wiki/Torre_Vasco_da_Gama"
+  - "https://de.wikipedia.org/wiki/Vasco-da-Gama-Turm"
+  - "https://www.visitlisboa.com/pt-pt/locais/vasco-da-gama-tower-babylon-360"
+  - "https://www.dn.pt/arquivo/diario-de-noticias/desfrutar-com-calma-as-vistas-e-os-cocktails-16579349.html"
+unmodelled: []
+notes: |
+  A steel tower shaped like the sail and the mast of a caravel, at the northern end of Parque das Nações, with a hotel of 178 rooms against it. The English and the Portuguese article give it 160 metres, the German one and Visit Lisboa 145.
+  From the platform under a clear dome one sees the river, the bridge and the quarter; its 38 windows tell what is outside, and it takes 120 people.
+  The restaurant Fifty Seconds is in the tower too, opened in 2018 by the English article and in 2019 by the Portuguese one.
+  The climber Alain Robert went up its outside in 2006.

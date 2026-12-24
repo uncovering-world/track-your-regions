@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jardim-da-estrela
+ids: {wikidata: Q10306236}
+statements:
+  name: Jardim da Estrela
+  alias: [Jardim Guerra Junqueiro, Passeio da Estrela, Estrela Garden]
+  shape: area
+  location: {lat: 38.7146, lon: -9.15927}
+  placed_in: Portugal > Lisbon
+  within: {value: estrela, source: "https://pt.wikipedia.org/wiki/Jardim_da_Estrela"}
+  construction:
+    - {from: "1842", until: "1852", source: "https://pt.wikipedia.org/wiki/Jardim_da_Estrela", note: "stopped from 1844 to 1850 by the political troubles"}
+    - {until: "1882", source: "https://pt.wikipedia.org/wiki/Jardim_da_Estrela", note: "the kindergarten's house, now the Casa do Jardim da Estrela"}
+    - {until: "2023-09", source: "https://pt.wikipedia.org/wiki/Jardim_da_Estrela", note: "that house made over"}
+  maker:
+    - {value: Jean Bonnard, role: designer, source: "https://pt.wikipedia.org/wiki/Jardim_da_Estrela", note: "gardener, from 1850"}
+    - {value: João Francisco, role: designer, source: "https://pt.wikipedia.org/wiki/Jardim_da_Estrela", note: "gardener, from 1850"}
+    - {value: José Luís Monteiro, role: architect, source: "https://pt.wikipedia.org/wiki/Jardim_da_Estrela", note: "of the Casa do Jardim da Estrela, first a kindergarten"}
+    - {value: António Augusto da Costa Mota, role: artist, source: "https://pt.wikipedia.org/wiki/Jardim_da_Estrela", note: "called the uncle; of the statue O Cavador, 1913; the page writes Costa Motta (tio)"}
+    - {value: Costa Mota (sobrinho), role: artist, source: "https://pt.wikipedia.org/wiki/Jardim_da_Estrela", note: "of the bust of the actor Taborda and of A Guardadora de Patos, 1914; the page writes Costa Motta (sobrinho)"}
+    - {value: Francisco dos Santos, role: artist, source: "https://pt.wikipedia.org/wiki/Jardim_da_Estrela", note: "of A Guardadora de Patos, with Costa Mota; the page writes Francisco Santos"}
+    - {value: Simões de Almeida (sobrinho), role: artist, source: "https://pt.wikipedia.org/wiki/Jardim_da_Estrela", note: "of O Despertar"}
+    - {value: Salvador Barata Feyo, role: artist, source: "https://pt.wikipedia.org/wiki/Jardim_da_Estrela", note: "of the bust of Antero de Quental, 1948"}
+  use:
+    - {value: public garden, from: "1852-04-03", source: "https://pt.wikipedia.org/wiki/Jardim_da_Estrela"}
+    - {value: kindergarten, from: "1882", until: "", source: "https://pt.wikipedia.org/wiki/Jardim_da_Estrela", note: "in the garden's house, after Froebel"}
+    - {value: library, source: "https://pt.wikipedia.org/wiki/Jardim_da_Estrela", note: "in the same house, with a house of culture"}
+  access: {value: open, source: "https://pt.wikipedia.org/wiki/Jardim_da_Estrela", note: "every day 7:00-24:00"}
+  visible: something
+  address: "Praça da Estrela, Lisboa"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Jardim_da_Estrela"
+  stood: {from: "1852-04-03", source: "https://pt.wikipedia.org/wiki/Jardim_da_Estrela", note: "the day it was opened"}
+  picture: "Jardim da Estrela - Lissabon.JPG"
+  outline: {osm: way/23697561}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://pt.wikipedia.org/wiki/Jardim_da_Estrela"
+  - "https://www.visitlisboa.com/en/places/jardim-da-estrela"
+unmodelled:
+  - fact: "Its green iron bandstand was made in 1884 for the Passeio Público, the walk that Avenida da Liberdade took the place of, and was moved here in 1936"
+    class: belongs-elsewhere
+    missing: "that a part of a place came from another place"
+notes: |
+  A garden in the English manner across from the Estrela Basilica, 4.6 hectares behind an iron fence, with six gates. People come to picnic, to play and to sit at the café.
+  It has ponds with ducks, swans and geese, peacocks, and big trees from far away, among them jacarandas, dragon trees and an Australian fig.
+  In the 1870s a lion lived here in a cage, a gift, known as the Lion of Estrela.
+  The kindergarten of 1882 is a library and a house of culture; it opened again in September 2023 after works.

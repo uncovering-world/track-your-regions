@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: estrela-basilica
+ids: {wikidata: Q2657972}
+statements:
+  name: Estrela Basilica
+  alias: [Basílica da Estrela, Real Basílica e Convento do Santíssimo Coração de Jesus, Igreja Paroquial da Lapa, Royal Basilica and Convent of the Most Sacred Heart of Jesus]
+  shape: point
+  location: {lat: 38.71333, lon: -9.16056}
+  placed_in: Portugal > Lisbon
+  within: {value: estrela, source: "https://pt.wikipedia.org/wiki/Basílica_da_Estrela"}
+  construction:
+    - {from: "1778-02", until: "1781-05", source: "https://en.wikipedia.org/wiki/Estrela_Basilica", note: "the convent"}
+    - {from: "1779-10-24", until: "1790", source: "https://en.wikipedia.org/wiki/Estrela_Basilica", note: "the church, from the first stone; the end is from the Portuguese and the German article"}
+  maker:
+    - {value: Mateus Vicente de Oliveira, role: architect, source: "https://en.wikipedia.org/wiki/Estrela_Basilica", note: "until his death in 1785"}
+    - {value: Reinaldo Manuel dos Santos, role: architect, source: "https://en.wikipedia.org/wiki/Estrela_Basilica", note: "from 1785; he changed the front, the towers and the dome. The German article names José da Costa e Silva in his place"}
+    - {value: José da Costa e Silva, role: architect, source: "https://pt.wikipedia.org/wiki/Basílica_da_Estrela", note: "in the infobox, for 1789"}
+    - {value: Luigi Chiari, role: architect, source: "https://pt.wikipedia.org/wiki/Basílica_da_Estrela", note: "in the infobox, for 1789"}
+    - {value: Joaquim Machado de Castro, role: artist, source: "https://pt.wikipedia.org/wiki/Basílica_da_Estrela", note: "of the statues of the front, with his pupils, and of the nativity scene"}
+    - {value: Pompeo Batoni, role: artist, source: "https://en.wikipedia.org/wiki/Estrela_Basilica", note: "of several paintings"}
+    - {value: Pedro Alexandrino, role: artist, source: "https://www.visitlisboa.com/pt-pt/locais/basilica-da-estrela", note: "of paintings"}
+    - {value: António Xavier Machado e Cerveira, role: builder, source: "https://pt.wikipedia.org/wiki/Basílica_da_Estrela", note: "of the two organs, of 1789 and 1791"}
+  use:
+    - {value: convent, until: "", source: "https://pt.wikipedia.org/wiki/Basílica_da_Estrela", note: "of Carmelite nuns, in the house behind the church"}
+    - {value: church, from: "1789-11-15", source: "https://en.wikipedia.org/wiki/Estrela_Basilica", note: "the day it was consecrated, before it was done; the Portuguese infobox has it opened in 1794. It is the parish church of Lapa"}
+  access: {value: open, source: "https://www.visitlisboa.com/pt-pt/locais/basilica-da-estrela", note: "the page sends the visitor inside and gives no hours; no page read gives a price or a rule of dress"}
+  visible: something
+  address: "Praça da Estrela, 1200-667 Lisboa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Estrela_Basilica"
+  stood: {from: "1790", source: "https://pt.wikipedia.org/wiki/Basílica_da_Estrela"}
+  picture: "Main facade of Basílica da Estrela 57.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Estrela_Basilica"
+  - "https://pt.wikipedia.org/wiki/Basílica_da_Estrela"
+  - "https://de.wikipedia.org/wiki/Basílica_da_Estrela"
+  - "https://www.visitlisboa.com/pt-pt/locais/basilica-da-estrela"
+unmodelled:
+  - fact: "Queen Maria I, who died in Brazil in 1816, is buried in the right transept"
+    class: person-tie
+    missing: "a person's tie to the place of burial"
+notes: |
+  A white church with two bell towers and a big dome on a hill in the west of the city, seen from far off; tram 28 stops at it. It was the first church in the world dedicated to the Sacred Heart of Jesus.
+  Maria I vowed to build it if she had a son to follow her on the throne. The son, José, died of smallpox in 1788, two years before it was done.
+  The floor and the walls are laid with grey, pink and yellow marble. In a room by the queen's tomb is a nativity scene of more than 500 figures of cork and terracotta.
+  A convent of Carmelite nuns was built with it. It has been a National Monument since 1907.

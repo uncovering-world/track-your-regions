@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fundacao-arpad-szenes-vieira-da-silva
+ids: {wikidata: Q10333400}
+statements:
+  name: Fundação Arpad Szenes - Vieira da Silva
+  alias: [Museu Arpad Szenes - Vieira da Silva, Fundação Árpád Szenes-Vieira da Silva, FASVS]
+  shape: point
+  location: {lat: 38.72203, lon: -9.15567}
+  placed_in: Portugal > Lisbon
+  founded: {from: "1990-05-10", source: "https://fasvs.pt/missao-e-historia/", note: "the foundation, by a decree of that day; the museum was inaugurated on 4 November 1994, by the same page, on the 3rd by the Portuguese article"}
+  construction:
+    - {from: "17XX", until: "17XX", source: "https://pt.wikipedia.org/wiki/Fundação_Árpád_Szenes-Vieira_da_Silva", note: "the royal silk factory; the foundation's own page has a house of Pombal's time joined to a factory shed"}
+    - {from: "192X", until: "192X", source: "https://fasvs.pt/arquitetura-e-projeto-museologico/", note: "the factory shed behind, the museum's big gallery"}
+    - {until: "1994", source: "https://fasvs.pt/arquitetura-e-projeto-museologico/", note: "turned into the museum, with a cellar floor added"}
+    - {until: "2024-11", source: "https://pt.wikipedia.org/wiki/Fundação_Árpád_Szenes-Vieira_da_Silva", note: "works, with new skylights"}
+  maker:
+    - {value: José Sommer Ribeiro, role: architect, source: "https://fasvs.pt/arquitetura-e-projeto-museologico/", note: "of the museum"}
+    - {value: Richard Clarke, role: architect, source: "https://fasvs.pt/arquitetura-e-projeto-museologico/", note: "of the museum, with Sommer Ribeiro"}
+    - {value: Pedro Falcão, role: designer, source: "https://pt.wikipedia.org/wiki/Fundação_Árpád_Szenes-Vieira_da_Silva", note: "of the skylights of 2024"}
+    - {value: Fernando Brízio, role: designer, source: "https://pt.wikipedia.org/wiki/Fundação_Árpád_Szenes-Vieira_da_Silva", note: "of the skylights of 2024"}
+    - {value: Maria Helena Vieira da Silva, role: artist, source: "https://fasvs.pt/arquitetura-e-projeto-museologico/", note: "her drawings are the pavement at the door and the tiles of the café, these made with Manuel Cargaleiro"}
+  use:
+    - {value: silk factory, until: "", source: "https://pt.wikipedia.org/wiki/Fundação_Árpád_Szenes-Vieira_da_Silva"}
+    - {value: art museum, from: "1994-11-04", source: "https://fasvs.pt/missao-e-historia/"}
+  closure: {until: "2024-11", source: "https://pt.wikipedia.org/wiki/Fundação_Árpád_Szenes-Vieira_da_Silva", note: "for works; no page read says when it had shut"}
+  access: {value: open, source: "https://fasvs.pt/visitar-museu/", note: "10:00-18:00, shut on Mondays and public holidays; 7.50 EUR, 4 EUR over 65; free up to 25 years, for those who live in Lisbon, and for all on Sundays (page of December 2026)"}
+  season_rule: {value: "shut on public holidays, and on 24, 25 and 31 December 2026 and 1 January 2027", source: "https://fasvs.pt/visitar-museu/"}
+  visible: something
+  address: "Praça das Amoreiras, 1250-020 Lisboa"
+  website: "https://fasvs.pt/"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Fundação_Árpád_Szenes-Vieira_da_Silva"
+  stood: {from: "17XX", source: "https://pt.wikipedia.org/wiki/Fundação_Árpád_Szenes-Vieira_da_Silva", note: "the factory, a house of the 18th century"}
+  picture: "Museu Arpad Szenes - Vieira da Silva, 2024 - 03.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Fundação_Árpád_Szenes-Vieira_da_Silva"
+  - "https://fasvs.pt/"
+  - "https://fasvs.pt/missao-e-historia/"
+  - "https://fasvs.pt/arquitetura-e-projeto-museologico/"
+  - "https://fasvs.pt/visitar-museu/"
+  - "https://fasvs.pt/casa-atelier/visitar-casa-atelier/"
+unmodelled:
+  - fact: "Maria Helena Vieira da Silva had her house and studio at Alto de São Francisco 1-3, a few steps from the museum; her mother bought it in 1926"
+    class: person-tie
+    missing: "a person's tie to the place she lived and worked in"
+notes: |
+  The museum of two painters who were man and wife, Maria Helena Vieira da Silva and Arpad Szenes, on the quiet garden of Amoreiras, facing the Mãe d'Água and the last arches of the aqueduct.
+  It shows drawings and paintings by Szenes from 1911 to 1985 and by Vieira da Silva from 1926 to 1986, and works by their friends and others of their time.
+  She chose the plain old factory herself and wanted his name to stand before hers. She died two years before the museum opened.
+  The house and studio, kept by the foundation, is shown too, with hours of its own.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-eduardo-vii
+ids: {wikidata: Q2034183}
+statements:
+  name: Parque Eduardo VII
+  alias: [Edward VII Park, Parque Eduardo VII de Inglaterra, Parque da Liberdade]
+  shape: area
+  location: {lat: 38.72833, lon: -9.15278}
+  placed_in: Portugal > Lisbon
+  construction:
+    - {until: "1945", source: "https://en.wikipedia.org/wiki/Edward_VII_Park", note: "laid out as it is today; the Portuguese article gives the design the year 1942"}
+    - {from: "1950", until: "1950", source: "https://de.wikipedia.org/wiki/Parque_Eduardo_VII", note: "the four columns at the top"}
+    - {until: "1997", source: "https://pt.wikipedia.org/wiki/Parque_Eduardo_VII", note: "the monument to 25 April, unveiled in that year"}
+  maker:
+    - {value: Francisco Keil do Amaral, role: architect, source: "https://en.wikipedia.org/wiki/Edward_VII_Park", note: "of the park as it is, and of its four columns"}
+    - {value: João Cutileiro, role: artist, source: "https://pt.wikipedia.org/wiki/Parque_Eduardo_VII", note: "sculptor of the monument to 25 April, unveiled in 1997"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Edward_VII_Park"
+  stood: {from: "190X", source: "https://de.wikipedia.org/wiki/Parque_Eduardo_VII", note: "opened early in the 20th century by the German article, and named after the king on 13 April 1903; the other two have it built in the first half of that century"}
+  picture: "Parque Eduardo Setimo.JPG"
+  outline: {osm: relation/13137361}
+kinds:
+  parks-and-gardens: {type: park}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Edward_VII_Park"
+  - "https://pt.wikipedia.org/wiki/Parque_Eduardo_VII"
+  - "https://de.wikipedia.org/wiki/Parque_Eduardo_VII"
+unmodelled: []
+notes: |
+  The largest park of the city's centre, a slope of grass and clipped hedges above the Marquês de Pombal, with broad walks of Portuguese paving on both sides. From the top one looks down the avenue to the Baixa and the river.
+  It was first the Parque da Liberdade and took the name of Edward VII of the United Kingdom, who came to Lisbon in 1903; the Portuguese article has him come the year before.
+  It has 26 hectares by the English article, 25 by the Portuguese and 25.8 by the German. The Lisbon Book Fair is held on its walks every year.
+  In it are the greenhouses of the Estufa Fria, in an old basalt quarry, and the Pavilhão Carlos Lopes, which was Portugal's pavilion at the exhibition of 1922 in Rio de Janeiro and was opened here in 1932 for sports. The garden above the park bears the name of Amália Rodrigues.

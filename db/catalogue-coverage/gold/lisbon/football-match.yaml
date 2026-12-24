@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: football-match
+statements:
+  name: Watching a football match
+  shape: none
+  placed_in: Portugal > Lisbon
+  held_at:
+    - {value: estadio-da-luz, source: "https://en.wikipedia.org/wiki/Estádio_da_Luz", note: "the home matches of Benfica"}
+    - {value: estadio-jose-alvalade, source: "https://en.wikipedia.org/wiki/Estádio_José_Alvalade", note: "the home matches of Sporting"}
+  access: {value: open, source: "https://sporting.pt/", note: "by a match ticket, which each club sells on its own site (page read in December 2026); it gives no price"}
+  picture: "Derby de Lisboa Kick-off.jpg"
+kinds:
+  regional-sports-and-games: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Estádio_da_Luz"
+  - "https://en.wikipedia.org/wiki/Estádio_José_Alvalade"
+  - "https://pt.wikipedia.org/wiki/Estádio_José_Alvalade"
+  - "https://sporting.pt/"
+  - "https://www.slbenfica.pt/"
+unmodelled: []
+notes: |
+  Two clubs of Lisbon, Benfica and Sporting, each have a big stadium of their own. The days of their matches change from week to week, so the clubs' own sites are the calendar.
+  Sporting's largest crowd at home, 51,470, came for the match with Benfica on 19 April 2026, by the Portuguese article.
+  In December 2026 the league of 2026/27 is under way; a match of Benfica against Sporting is on the list of Benfica's next ones.

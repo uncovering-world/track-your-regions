@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lapa
+ids: {wikidata: Q1631359}
+statements:
+  name: Lapa
+  shape: area
+  location: {lat: 38.7098, lon: -9.16073}
+  placed_in: Portugal > Lisbon
+  within: {value: estrela, source: "https://en.wikipedia.org/wiki/Lapa,_Lisbon"}
+  founded: {from: "1756", source: "https://en.wikipedia.org/wiki/Lapa,_Lisbon", note: "on 2 February the nuns of the Trinas had streets and plots laid out on their fields; it became a parish on 11 February 1770"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lapa,_Lisbon"
+  picture: "Tram on a slope (48130774748).jpg"
+  outline: {osm: relation/6520051}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lapa,_Lisbon"
+  - "https://pt.wikipedia.org/wiki/Lapa_(Lisboa)"
+  - "https://de.wikipedia.org/wiki/Lapa_(Lissabon)"
+unmodelled: []
+notes: |
+  A quarter of mansions and embassies on a hillside above the Tagus, with steep streets that run down towards the river.
+  It grew up after the earthquake of 1755, when a convent of nuns let its fields in plots to working people. King Joseph I forbade it on 16 September 1756, the building went on, and he gave way on 12 May 1758.
+  In 2025 the Museum of Lisbon showed it as the city's first clandestine neighbourhood. Nobles, merchants and the English came later, to the part west of the nuns' streets.
+  The name is from a hollow in the rock, a lapa, by the historian Norberto de Araújo. The parish was given up for that of Estrela in 2013.

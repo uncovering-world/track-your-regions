@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gulbenkian-garden
+ids: {wikidata: Q10306238}
+statements:
+  name: Gulbenkian Garden
+  alias: [Jardim Gulbenkian, Jardim da Fundação Calouste Gulbenkian, Gulbenkian Park, Parque de Santa Gertrudes]
+  shape: area
+  location: {lat: 38.73678, lon: -9.15368}
+  placed_in: Portugal > Lisbon
+  construction:
+    - {from: "1866", until: "1870", source: "https://gulbenkian.pt/jardim/en/garden/historia-do-jardim/", note: "as the Parque de Santa Gertrudes, for José Maria Eugénio de Almeida, with a lake in the middle"}
+    - {from: "1963", until: "1969", source: "https://gulbenkian.pt/jardim/en/garden/historia-do-jardim/", note: "the garden of today, round the foundation's buildings; the English article on the museum has the work on the park begin in December 1961"}
+    - {from: "2002", until: "", source: "https://gulbenkian.pt/jardim/en/garden/historia-do-jardim/", note: "made over by Ribeiro Telles, for ten years"}
+    - {until: "2024", source: "https://pt.wikipedia.org/wiki/Centro_de_Arte_Moderna_Gulbenkian", note: "the South Garden, on land added to the south"}
+  maker:
+    - {value: Jacob Weiss, role: designer, source: "https://gulbenkian.pt/jardim/en/garden/historia-do-jardim/", note: "a Swiss gardener; the Parque de Santa Gertrudes"}
+    - {value: António Viana Barreto, role: designer, source: "https://gulbenkian.pt/jardim/en/garden/historia-do-jardim/", note: "landscape architect; the garden of today"}
+    - {value: Gonçalo Ribeiro Telles, role: designer, source: "https://gulbenkian.pt/jardim/en/garden/historia-do-jardim/", note: "landscape architect; the garden of today"}
+    - {value: Vladimir Djurovic, role: designer, source: "https://gulbenkian.pt/cam/en/building-and-garden/", note: "landscape architect; the South Garden"}
+    - {value: Edgar Fontes, role: designer, source: "https://observador.pt/2026/07/18/museu-gulbenkian-reabre-com-entrada-gratuita-e-atividades-de-celebracao-2/", note: "landscape architect; the ground round the Centre of Modern Art, in the 1980s"}
+  use:
+    - {value: zoo, from: "1883", until: "1893~", source: "https://gulbenkian.pt/jardim/en/garden/historia-do-jardim/", note: "the zoo of Lisbon, lent the park for ten years; the zoo's Portuguese article has it open here on 28 May 1884 and leave in 1894"}
+    - {value: funfair, from: "1943", until: "1957~", source: "https://gulbenkian.pt/jardim/en/garden/historia-do-jardim/", note: "the Feira Popular, here for 14 years"}
+    - {value: public garden, from: "1969", source: "https://en.wikipedia.org/wiki/Gulbenkian_Park"}
+  access: {value: open, source: "https://gulbenkian.pt/en/useful-information/opening-hours/", note: "every day from sunrise to sunset, free (page of December 2026)"}
+  visible: something
+  address: "Avenida de Berna 45-A, 1067-001 Lisboa"
+  website: "https://gulbenkian.pt/jardim/en/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gulbenkian_Park"
+  stood: {from: "1870", source: "https://gulbenkian.pt/jardim/en/garden/historia-do-jardim/", note: "the year the first park was ended; the garden of today, laid out anew on a part of it, was opened in 1969"}
+  picture: "Gulbenkian April 2009-2.jpg"
+  outline: {osm: way/175173974}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Gulbenkian_Park"
+  - "https://pt.wikipedia.org/wiki/Jardim_da_Fundação_Calouste_Gulbenkian"
+  - "https://en.wikipedia.org/wiki/Calouste_Gulbenkian_Museum"
+  - "https://pt.wikipedia.org/wiki/Centro_de_Arte_Moderna_Gulbenkian"
+  - "https://gulbenkian.pt/jardim/en/"
+  - "https://gulbenkian.pt/jardim/en/garden/historia-do-jardim/"
+  - "https://gulbenkian.pt/cam/en/building-and-garden/"
+  - "https://gulbenkian.pt/en/useful-information/opening-hours/"
+  - "https://observador.pt/2026/07/18/museu-gulbenkian-reabre-com-entrada-gratuita-e-atividades-de-celebracao-2/"
+unmodelled: []
+notes: |
+  The garden of the Gulbenkian Foundation, round its two museums and its headquarters: lawns, a large and a small lake, streams with small bridges and paths under the trees, planted after the landscapes of Portugal.
+  An open-air theatre of 1,000 seats has the lake behind it, and Jazz em Agosto is held here for two weeks every August.
+  It has 8.26 hectares since the land to the south was added, 6.7 of them garden, by the Portuguese article; the English one gives 7.5. Since 2010 it has been a National Monument together with the headquarters.
+  The Portuguese article has Viana Barreto draw the garden in 1957, and Ribeiro Telles join him in the sixties.

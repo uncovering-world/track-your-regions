@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cam-gulbenkian
+ids: {wikidata: Q1054339}
+statements:
+  name: Centro de Arte Moderna Gulbenkian
+  alias: [CAM, Centro de Arte Moderna José de Azeredo Perdigão, José de Azeredo Perdigão Modern Art Centre, CAMJAP]
+  shape: point
+  location: {lat: 38.73546, lon: -9.15402}
+  placed_in: Portugal > Lisbon
+  within: {value: gulbenkian-garden, source: "https://en.wikipedia.org/wiki/Gulbenkian_Park", note: "at its southern end, with a door and a ticket of its own"}
+  founded: {from: "1983", source: "https://gulbenkian.pt/cam/en/building-and-garden/", note: "the year Leslie Martin's building was inaugurated"}
+  construction:
+    - {from: "1980-05", until: "1983", source: "https://pt.wikipedia.org/wiki/Centro_de_Arte_Moderna_Gulbenkian"}
+    - {until: "2024-09-20", source: "https://pt.wikipedia.org/wiki/Centro_de_Arte_Moderna_Gulbenkian", note: "rebuilt and given a long canopy, the Engawa; no page read gives the year the works began"}
+  maker:
+    - {value: Leslie Martin, role: architect, source: "https://gulbenkian.pt/cam/en/building-and-garden/", note: "of the building of 1983"}
+    - {value: Kengo Kuma, role: architect, source: "https://gulbenkian.pt/cam/en/building-and-garden/", note: "of the rebuilding and the canopy"}
+    - {value: OODA, role: architect, source: "https://gulbenkian.pt/cam/en/building-and-garden/", note: "the Porto office that worked with Kuma"}
+  use: {value: modern art museum, from: "1983", source: "https://de.wikipedia.org/wiki/Centro_de_Arte_Moderna_Gulbenkian"}
+  closure: {until: "2024-09-21", source: "https://en.wikipedia.org/wiki/Centro_de_Arte_Moderna_Gulbenkian", note: "for the rebuilding, after four years shut by https://www.dn.pt/cultura/museu-calouste-gulbenkian-encerra-mais-de-um-ano-para-obras; no page read gives the day it shut, and the German article puts the new canopy in 2025"}
+  access: {value: open, source: "https://gulbenkian.pt/en/useful-information/opening-hours/", note: "10:00-18:00, Saturdays to 21:00, last entry half an hour before; shut on Tuesdays. 12 EUR, or 18 EUR with the museum; 8 EUR for one passing show; 25% off under 30 and 10% off over 65; free under 18, on Sundays from 14:00, and on Saturdays from 18:00 for those under 30, by https://gulbenkian.pt/en/useful-information/tickets/ (pages of December 2026)"}
+  season_rule: {value: "shut on 1 January, Easter Sunday, 1 May, 24 and 25 December", source: "https://gulbenkian.pt/en/useful-information/opening-hours/"}
+  visible: something
+  address: "Rua Marquês de Fronteira 2, 1070-295 Lisboa"
+  website: "https://gulbenkian.pt/cam/en/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Centro_de_Arte_Moderna_Gulbenkian"
+  stood: {from: "1983", source: "https://gulbenkian.pt/cam/en/building-and-garden/"}
+  picture: "Exterior of Centro de Arte Moderna 814.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Centro_de_Arte_Moderna_Gulbenkian"
+  - "https://pt.wikipedia.org/wiki/Centro_de_Arte_Moderna_Gulbenkian"
+  - "https://de.wikipedia.org/wiki/Centro_de_Arte_Moderna_Gulbenkian"
+  - "https://en.wikipedia.org/wiki/Gulbenkian_Park"
+  - "https://en.wikipedia.org/wiki/Calouste_Gulbenkian_Museum"
+  - "https://gulbenkian.pt/cam/en/"
+  - "https://gulbenkian.pt/cam/en/building-and-garden/"
+  - "https://gulbenkian.pt/en/useful-information/opening-hours/"
+  - "https://gulbenkian.pt/en/useful-information/tickets/"
+  - "https://www.dn.pt/cultura/museu-calouste-gulbenkian-encerra-mais-de-um-ano-para-obras"
+unmodelled: []
+notes: |
+  The Gulbenkian Foundation's house of modern and contemporary art, with one of the largest collections of Portuguese art of the 20th and 21st centuries. The English article on the museum gives it 12,000 works, the German article on the centre about 9,000.
+  Its Engawa is a wide canopy of wood under 3,274 white tiles, named after the covered path along a Japanese house: neither quite inside nor quite outside.
+  When it opened in 1983 it was Portugal's first museum of modern art, by the English article on the museum. In 2016 the foundation put both collections under the name Museu Calouste Gulbenkian, and the name Centro de Arte Moderna went for some years.

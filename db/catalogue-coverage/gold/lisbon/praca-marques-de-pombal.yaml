@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: praca-marques-de-pombal
+ids: {wikidata: Q1807096}
+statements:
+  name: Marquês de Pombal Square
+  alias: [Praça do Marquês de Pombal, Praça Marquês de Pombal, Marquis of Pombal Square, Rotunda do Marquês de Pombal, Rotunda]
+  shape: area
+  location: {lat: 38.72528, lon: -9.15}
+  placed_in: Portugal > Lisbon
+  construction: {from: "1917", until: "1934-05-13", source: "https://de.wikipedia.org/wiki/Praça_Marquês_de_Pombal", note: "the monument in the middle: the foundation laid in 1917, the statue unveiled on 13 May 1934"}
+  maker:
+    - {value: Adães Bermudes, role: architect, source: "https://pt.wikipedia.org/wiki/Praça_do_Marquês_de_Pombal_(Lisboa)", note: "of the monument, whose contest of 1915 he won with Couto and Santos"}
+    - {value: António do Couto Abreu, role: architect, source: "https://pt.wikipedia.org/wiki/Praça_do_Marquês_de_Pombal_(Lisboa)", note: "of the monument; the page writes António do Couto"}
+    - {value: Francisco dos Santos, role: artist, source: "https://pt.wikipedia.org/wiki/Praça_do_Marquês_de_Pombal_(Lisboa)", note: "sculptor of the monument; he died four years before it was unveiled"}
+    - {value: Simões de Almeida (sobrinho), role: artist, source: "https://pt.wikipedia.org/wiki/Praça_do_Marquês_de_Pombal_(Lisboa)", note: "sculptor; he and Leopoldo de Almeida ended the work, by the German article"}
+    - {value: Leopoldo de Almeida, role: artist, source: "https://pt.wikipedia.org/wiki/Praça_do_Marquês_de_Pombal_(Lisboa)", note: "sculptor"}
+    - {value: Eduardo Ribeiro Leitão, role: artist, source: "https://pt.wikipedia.org/wiki/Praça_do_Marquês_de_Pombal_(Lisboa)", note: "sculptor"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Marquis_of_Pombal_Square"
+  stood: {from: "1882", source: "https://pt.wikipedia.org/wiki/Praça_do_Marquês_de_Pombal_(Lisboa)", note: "the year it was opened, in the infobox, which has it named on 6 May 1882"}
+  picture: "Lisbon Portugal February 2015 13.jpg"
+  outline: {osm: way/1340657687}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Marquis_of_Pombal_Square"
+  - "https://pt.wikipedia.org/wiki/Praça_do_Marquês_de_Pombal_(Lisboa)"
+  - "https://de.wikipedia.org/wiki/Praça_Marquês_de_Pombal"
+unmodelled: []
+notes: |
+  The big roundabout between Avenida da Liberdade and Parque Eduardo VII, first called just Rotunda. The Marquis of Pombal, who had the Baixa rebuilt after the earthquake of 1755, stands on its column with a hand on a lion and looks down to it.
+  The events that decided the proclamation of the republic on 5 October 1910 took place here.
+  The monument is 40 metres high by the English and the Portuguese article; the German one gives the column 36 metres and the statue nine. The arms of Lisbon are laid in the paving round it.
+  The German article credits the plan of the square to the marquis himself, which does not fit an avenue begun in 1879.
+  The metro station below was called Rotunda until March 1998. A second ring for cars was added round the first in September 2012.

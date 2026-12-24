@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pavilhao-de-portugal
+ids: {wikidata: Q1892495}
+statements:
+  name: Portugal Pavilion
+  alias: [Pavilhão de Portugal, Pavilion of Portugal]
+  shape: area
+  location: {lat: 38.76656, lon: -9.0951}
+  placed_in: Portugal > Lisbon
+  within: {value: parque-das-nacoes, source: "https://en.wikipedia.org/wiki/Pavilhão_de_Portugal"}
+  construction:
+    - {from: "1995", until: "1998", source: "https://de.wikipedia.org/wiki/Pavilhão_de_Portugal"}
+    - {from: "2019", until: "2025", source: "https://pt.wikipedia.org/wiki/Pavilhão_de_Portugal", note: "made over by the University of Lisbon for congresses and shows"}
+  maker:
+    - {value: Álvaro Siza Vieira, role: architect, source: "https://en.wikipedia.org/wiki/Parque_das_Nações"}
+    - {value: António Segadães Tavares, role: designer, source: "https://en.wikipedia.org/wiki/Pavilhão_de_Portugal", note: "engineer"}
+  use:
+    - {value: exhibition pavilion, from: "1998", until: "1998", source: "https://en.wikipedia.org/wiki/Pavilhão_de_Portugal", note: "of the host country at Expo '98; it stood empty after it, but for single events"}
+    - {value: exhibition and congress centre, from: "2025-04-30", source: "https://pt.wikipedia.org/wiki/Pavilhão_de_Portugal", note: "of the University of Lisbon, which was given it in 2015"}
+  access: {value: open, source: "https://www.visitlisboa.com/pt-pt/eventos/exposicao-designing-sustainable-futures", note: "inside when there is a show: the last one found ran from 21 March to 31 July 2026, Tuesday to Sunday 10:00-18:00, from 6 EUR. No page read tells of one in December 2026"}
+  visible: something
+  address: "Alameda dos Oceanos, 1990 Lisboa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pavilhão_de_Portugal"
+  stood: {from: "1998-05-22", source: "https://en.wikipedia.org/wiki/Pavilhão_de_Portugal", note: "the day it was opened"}
+  picture: "Pavilhao Portugal 2.JPG"
+  outline: {osm: relation/3266709}
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pavilhão_de_Portugal"
+  - "https://pt.wikipedia.org/wiki/Pavilhão_de_Portugal"
+  - "https://de.wikipedia.org/wiki/Pavilhão_de_Portugal"
+  - "https://en.wikipedia.org/wiki/Parque_das_Nações"
+  - "https://www.visitlisboa.com/pt-pt/locais/pavilhao-de-portugal"
+  - "https://www.visitlisboa.com/pt-pt/eventos/exposicao-designing-sustainable-futures"
+unmodelled: []
+notes: |
+  What Portugal showed itself in at Expo '98. The sight is outside: a thin sheet of concrete, 1,400 tonnes of it by Visit Lisboa, that hangs over a wide square like a sheet of paper laid on two bricks.
+  After the exhibition there was talk of a seat for the cabinet and of a museum of architecture, and in March 2015 of a sale. The university got it in May 2015.
+  It opened again on 30 April 2025, with a show about the poet Luís de Camões from the next day. It has been protected as a monument of public interest since 30 March 2010, and won the Valmor Prize of 1998.

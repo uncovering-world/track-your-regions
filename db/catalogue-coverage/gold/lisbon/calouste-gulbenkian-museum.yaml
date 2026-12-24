@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: calouste-gulbenkian-museum
+ids: {wikidata: Q211262}
+statements:
+  name: Calouste Gulbenkian Museum
+  alias: [Museu Calouste Gulbenkian, Gulbenkian Museum, Museu Gulbenkian]
+  shape: point
+  location: {lat: 38.73667, lon: -9.15417}
+  placed_in: Portugal > Lisbon
+  within: {value: gulbenkian-garden, source: "https://en.wikipedia.org/wiki/Gulbenkian_Park", note: "one of the foundation's buildings put up in the park"}
+  founded: {from: "1969-10-02", source: "https://en.wikipedia.org/wiki/Calouste_Gulbenkian_Museum", note: "the day the buildings and the garden were inaugurated"}
+  construction: {from: "1964", until: "1969", source: "https://de.wikipedia.org/wiki/Museu_Calouste_Gulbenkian", note: "the English article has the works on the ground begun in 1962 and the project ended in 1968"}
+  maker:
+    - {value: Ruy Jervis d'Athouguia, role: architect, source: "https://gulbenkian.pt/museu/en/building/"}
+    - {value: Pedro Cid, role: architect, source: "https://gulbenkian.pt/museu/en/building/"}
+    - {value: Alberto Pessoa, role: architect, source: "https://gulbenkian.pt/museu/en/building/"}
+  use: {value: art museum, from: "1969-10-02", source: "https://en.wikipedia.org/wiki/Calouste_Gulbenkian_Museum"}
+  closure: {from: "2025-03-18", until: "2026-07-18", source: "https://observador.pt/2026/07/18/museu-gulbenkian-reabre-com-entrada-gratuita-e-atividades-de-celebracao-2/", note: "for a renovation of the galleries; the first day of the works is from https://www.dn.pt/cultura/museu-calouste-gulbenkian-encerra-mais-de-um-ano-para-obras"}
+  access: {value: open, source: "https://gulbenkian.pt/en/useful-information/opening-hours/", note: "10:00-18:00, Saturdays to 21:00, last entry half an hour before; shut on Tuesdays. 16 EUR, or 18 EUR with everything the foundation shows; 25% off under 30 and 10% off over 65; free under 18, on Sundays from 14:00, and on Saturdays from 18:00 for those under 30, by https://gulbenkian.pt/en/useful-information/tickets/ (pages of December 2026)"}
+  season_rule: {value: "shut on 1 January, Easter Sunday, 1 May, 24 and 25 December", source: "https://gulbenkian.pt/en/useful-information/opening-hours/"}
+  visible: something
+  address: "Avenida de Berna 45-A, 1067-001 Lisboa"
+  website: "https://gulbenkian.pt/museu/en/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Calouste_Gulbenkian_Museum"
+  stood: {from: "1969", source: "https://gulbenkian.pt/museu/en/building/"}
+  picture: "Calouste Gulbenkian Museum Exterior 37.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Calouste_Gulbenkian_Museum"
+  - "https://pt.wikipedia.org/wiki/Museu_Calouste_Gulbenkian"
+  - "https://de.wikipedia.org/wiki/Museu_Calouste_Gulbenkian"
+  - "https://en.wikipedia.org/wiki/Gulbenkian_Park"
+  - "https://gulbenkian.pt/museu/en/building/"
+  - "https://gulbenkian.pt/museu/en/the-reopening-of-the-calouste-gulbenkian-museum/"
+  - "https://gulbenkian.pt/en/useful-information/opening-hours/"
+  - "https://gulbenkian.pt/en/useful-information/tickets/"
+  - "https://www.dn.pt/cultura/museu-calouste-gulbenkian-encerra-mais-de-um-ano-para-obras"
+  - "https://observador.pt/2026/07/18/museu-gulbenkian-reabre-com-entrada-gratuita-e-atividades-de-celebracao-2/"
+  - "https://www.visitlisboa.com/pt-pt/locais/museu-calouste-gulbenkian"
+unmodelled: []
+notes: |
+  What the oilman Calouste Gulbenkian, born an Armenian, collected for himself: about 6,000 pieces, of which about 1,000 are on show, from ancient Egypt and Persia to Rembrandt, Rubens, Turner, Manet and the jewels of René Lalique.
+  The architect Franco Albini and the museologist Georges-Henri Rivière worked with the three architects on the rooms, by the museum's own page.
+  The museum and the foundation's headquarters are one low building of concrete and granite in the garden, planned round two inner courts. It won the Valmor Prize in 1975 and has been a National Monument since 2010.
+  The renovation that ended in July 2026 went back to the plan of 1969, and to its silk, carpet, wood and bronze.
+  The foundation's Centre of Modern Art stands in the same garden, with a door and a ticket of its own.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: campo-de-ourique
+ids: {wikidata: Q2883431}
+statements:
+  name: Campo de Ourique
+  shape: area
+  location: {lat: 38.71528, lon: -9.16694}
+  placed_in: Portugal > Lisbon
+  founded: {from: "1878", source: "https://www.dn.pt/opiniao/o-campo-de-ourique-13405362.html", note: "drawn in this year, and built to a grid plan by Ressano Garcia in 1906"}
+  access: open
+  visible: something
+  website: {value: "https://www.jf-campodeourique.pt/", source: "https://pt.wikipedia.org/wiki/Campo_de_Ourique", note: "the parish council's"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Campo_de_Ourique"
+  picture: "Campo de Ourique (cropped).jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Campo_de_Ourique"
+  - "https://pt.wikipedia.org/wiki/Campo_de_Ourique"
+  - "https://de.wikipedia.org/wiki/Campo_de_Ourique"
+  - "https://www.dn.pt/opiniao/o-campo-de-ourique-13405362.html"
+unmodelled:
+  - fact: "Fernando Pessoa lived here; his flat is a museum"
+    class: person-tie
+    missing: "a person's tie to a quarter"
+notes: |
+  A quarter of straight streets with many small shops, between Amoreiras, Estrela and Prazeres; the Portuguese article calls it a small town inside the big one, and quiet.
+  The earthquake of 1755 spared it, and many people moved here after it; the saying "resvés Campo de Ourique" comes from that.
+  Its best known building is the church of Santo Condestável, by Vasco Regaleira.
+  The parish of this name was made on 29 September 2013 of Santo Condestável and Santa Isabel. It had 22,140 people in 2021, on 1.65 square kilometres.

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: estrela
+ids: {wikidata: Q423043}
+statements:
+  name: Estrela
+  shape: area
+  location: {lat: 38.71333, lon: -9.16}
+  placed_in: Portugal > Lisbon
+  access: open
+  visible: something
+  website: {value: "https://www.jf-estrela.pt/", source: "https://pt.wikipedia.org/wiki/Estrela_(Lisboa)", note: "the parish council's"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Estrela,_Lisbon"
+  picture: "Rua de São Domingos, Estrela, Lisboa 01.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Estrela,_Lisbon"
+  - "https://pt.wikipedia.org/wiki/Estrela_(Lisboa)"
+  - "https://de.wikipedia.org/wiki/Estrela_(Lissabon)"
+unmodelled: []
+notes: |
+  The quarter round the Estrela Basilica and its garden, in the west of the old city, with the parliament, many embassies and the National Museum of Ancient Art.
+  The parish of this name is larger than the quarter: it goes down to the Tagus and has in it Lapa, Madragoa and the Prazeres cemetery. It was made of the parishes of Lapa, Prazeres and Santos-o-Velho on 29 September 2013.
+  It had 20,267 people in 2021. The Portuguese article gives it 4.60 square kilometres, the German one 2.85.
+  The name comes from an old Benedictine convent of Our Lady of the Star, by the parish's own words on its coat of arms. No page dates a laying out of the quarter.

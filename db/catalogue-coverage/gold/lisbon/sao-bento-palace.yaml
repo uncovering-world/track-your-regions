@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sao-bento-palace
+ids: {wikidata: Q1464499}
+statements:
+  name: São Bento Palace
+  alias: [Palácio de São Bento, Assembleia da República, Palácio das Cortes, Palácio do Congresso, Palácio da Assembleia Nacional, Mosteiro de São Bento da Saúde]
+  shape: point
+  location: {lat: 38.7125, lon: -9.15361}
+  placed_in: Portugal > Lisbon
+  within: {value: lapa, source: "https://en.wikipedia.org/wiki/Lapa,_Lisbon"}
+  construction:
+    - {from: "1598", until: "17XX", source: "https://en.wikipedia.org/wiki/São_Bento_Palace", note: "the Benedictine monastery, almost done when the earthquake of 1755 damaged it. The same article has the monks come to this ground in 1615 and build in the 17th century; the Portuguese infobox has the monastery built from 1598 to 1615"}
+    - {until: "1867", source: "https://en.wikipedia.org/wiki/São_Bento_Palace", note: "the chapter house made into a chamber"}
+    - {from: "1896", until: "1903", source: "https://pt.wikipedia.org/wiki/Palácio_de_São_Bento", note: "a new chamber and the front of today, after the fire of 1895"}
+    - {from: "192X", until: "192X", source: "https://en.wikipedia.org/wiki/São_Bento_Palace", note: "the works went on under Marques da Silva"}
+    - {from: "1936", until: "1941", source: "https://pt.wikipedia.org/wiki/Palácio_de_São_Bento", note: "the great outer stairs; the end is from https://de.wikipedia.org/wiki/Palácio_de_São_Bento"}
+    - {until: "1999", source: "https://pt.wikipedia.org/wiki/Palácio_de_São_Bento", note: "a new building beside the palace; from 1994 to 1997 by the English article"}
+  maker:
+    - {value: Baltazar Álvares, role: architect, source: "https://en.wikipedia.org/wiki/São_Bento_Palace", note: "of the monastery"}
+    - {value: João Turriano, role: architect, source: "https://en.wikipedia.org/wiki/São_Bento_Palace", note: "of the monastery, after Álvares"}
+    - {value: Pedro Quaresma, role: architect, source: "https://en.wikipedia.org/wiki/Lapa,_Lisbon", note: "a monk; of the monastery, after Álvares"}
+    - {value: Simões de Almeida, role: artist, source: "https://de.wikipedia.org/wiki/Palácio_de_São_Bento", note: "sculptor of the gable"}
+    - {value: Possidónio da Silva, role: architect, source: "https://en.wikipedia.org/wiki/São_Bento_Palace", note: "of the first session rooms"}
+    - {value: Jean François Colson, role: architect, source: "https://en.wikipedia.org/wiki/São_Bento_Palace", note: "of the chamber of 1867"}
+    - {value: Miguel Ventura Terra, role: architect, source: "https://en.wikipedia.org/wiki/São_Bento_Palace", note: "of the chamber of 1903 and of the front"}
+    - {value: Adolfo Marques da Silva, role: architect, source: "https://en.wikipedia.org/wiki/São_Bento_Palace", note: "of the works of the 1920s"}
+    - {value: António Lino, role: architect, source: "https://pt.wikipedia.org/wiki/Palácio_de_São_Bento", note: "of the outer stairs, in 1936"}
+    - {value: Luís Cristino da Silva, role: architect, source: "https://en.wikipedia.org/wiki/São_Bento_Palace", note: "of the outer stairs, which he finished, and of the gardens behind; the page writes Cristino da Silva"}
+    - {value: Fernando Távora, role: architect, source: "https://en.wikipedia.org/wiki/São_Bento_Palace", note: "of the new building"}
+  use:
+    - {value: monastery, from: "1598", until: "1834", source: "https://en.wikipedia.org/wiki/São_Bento_Palace", note: "Benedictine; the monks lived here until 1820 by the German article"}
+    - {value: state archive, from: "1755~", until: "", source: "https://pt.wikipedia.org/wiki/Palácio_de_São_Bento", note: "the Torre do Tombo, housed here for a time after the earthquake"}
+    - {value: parliament, from: "1834", source: "https://en.wikipedia.org/wiki/São_Bento_Palace"}
+  access: {value: restricted, source: "https://www.visitlisboa.com/pt-pt/eventos/5-de-outubro-na-assembleia-da-republica_", note: "open to all, free, on 5 October from 14:30 to 19:00, last entry 18:30. No page read says how one visits on other days: the parliament's own site refuses programs"}
+  visible: something
+  address: "Praça da Constituição de 1976, 1200-619 Lisboa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/São_Bento_Palace"
+  website: {value: "https://www.parlamento.pt/", source: "https://www.visitlisboa.com/pt-pt/eventos/25-de-abril-parlamento-de-portas-abertas", note: "the parliament's; not opened, since it refuses programs"}
+  stood: {from: "16XX", source: "https://en.wikipedia.org/wiki/São_Bento_Palace", note: "the monastery it was made of"}
+  picture: "Parlamento April 2009-1a.jpg"
+kinds:
+  architecture: {}
+  palaces-and-residences: {}
+sources:
+  - "https://www.visitlisboa.com/pt-pt/eventos/25-de-abril-parlamento-de-portas-abertas"
+  - "https://en.wikipedia.org/wiki/São_Bento_Palace"
+  - "https://pt.wikipedia.org/wiki/Palácio_de_São_Bento"
+  - "https://de.wikipedia.org/wiki/Palácio_de_São_Bento"
+  - "https://en.wikipedia.org/wiki/Lapa,_Lisbon"
+  - "https://www.visitlisboa.com/pt-pt/eventos/5-de-outubro-na-assembleia-da-republica_"
+unmodelled: []
+notes: |
+  The seat of the Portuguese parliament, white and broad above a great flight of stairs with marble lions. It was a monastery of Saint Benedict, so its name; little of that is left to see.
+  The columns and the gable of the front are of the works after the fire of 1895. Four statues by the door stand for temperance, justice, strength and prudence.
+  The square before it is where Lisbon goes to protest. The house of the prime minister, of 1877, stands in the park behind.
+  It has been a National Monument since 2002.

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lisbon-oceanarium
+ids: {wikidata: Q652806}
+statements:
+  name: Lisbon Oceanarium
+  alias: [Oceanário de Lisboa, Pavilhão dos Oceanos]
+  shape: point
+  location: {lat: 38.76353, lon: -9.09375}
+  placed_in: Portugal > Lisbon
+  within: {value: parque-das-nacoes, source: "https://en.wikipedia.org/wiki/Lisbon_Oceanarium"}
+  founded: {from: "1998-05-22", source: "https://pt.wikipedia.org/wiki/Oceanário_de_Lisboa", note: "as the Pavilhão dos Oceanos of Expo '98"}
+  construction:
+    - {until: "1998-05-22", source: "https://pt.wikipedia.org/wiki/Oceanário_de_Lisboa"}
+    - {until: "2011-04", source: "https://pt.wikipedia.org/wiki/Oceanário_de_Lisboa", note: "a second house, the Edifício do Mar, with the way in, the ticket desk and a hall for shows"}
+  maker:
+    - {value: Peter Chermayeff, role: architect, source: "https://pt.wikipedia.org/wiki/Oceanário_de_Lisboa"}
+    - {value: Pedro Campos Costa, role: architect, source: "https://pt.wikipedia.org/wiki/Oceanário_de_Lisboa", note: "of the Edifício do Mar"}
+  use: {value: aquarium, from: "1998-05-22", source: "https://pt.wikipedia.org/wiki/Oceanário_de_Lisboa"}
+  access: {value: open, source: "https://oceanario.pt/planear-visita/", note: "every day 9:00-20:00, last entry 19:00; from 27 to 37 EUR, dearest in the first hour, 15 to 22 EUR from 3 to 12 years, 17 to 25 EUR over 65, free up to 2 (page of December 2026)"}
+  season_rule: {value: "9:30-19:00 on 24 and 31 December, 11:00-20:00 on 25 December and 1 January", source: "https://oceanario.pt/planear-visita/"}
+  visible: something
+  address: "Esplanada Dom Carlos I, 1990-005 Lisboa"
+  website: "https://oceanario.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lisbon_Oceanarium"
+  stood: {from: "1998-05-22", source: "https://pt.wikipedia.org/wiki/Oceanário_de_Lisboa", note: "the day it was opened"}
+  picture: "Lisboa June 2014-8a.jpg"
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lisbon_Oceanarium"
+  - "https://pt.wikipedia.org/wiki/Oceanário_de_Lisboa"
+  - "https://de.wikipedia.org/wiki/Oceanário_de_Lisboa"
+  - "https://oceanario.pt/"
+  - "https://oceanario.pt/planear-visita/"
+  - "https://www.visitlisboa.com/pt-pt/locais/oceanario-de-lisboa"
+unmodelled: []
+notes: |
+  A big aquarium built like a ship on a pier in the water. One tank of five million litres, seven metres deep, is in the middle of everything and stands for the open ocean, with sharks, rays, barracudas and a sunfish.
+  Four more round it show the coasts of the North Atlantic, the Antarctic, the temperate Pacific and the tropical Indian Ocean, with penguins and sea otters; clear walls make them look like one sea.
+  The English article counts 16,000 animals and plants of 450 species, the Portuguese one 8,000 of 500.
+  Takashi Amano's Forests Underwater, a planted tank 40 metres long, shown since 2015, closed on 30 September 2026.
+  The state let the house to a private company for 30 years in 2015.

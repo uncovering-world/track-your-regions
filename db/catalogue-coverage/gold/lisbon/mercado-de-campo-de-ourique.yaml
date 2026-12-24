@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mercado-de-campo-de-ourique
+ids: {wikidata: Q30589995}
+statements:
+  name: Mercado de Campo de Ourique
+  alias: [Campo de Ourique Market]
+  shape: point
+  location: {lat: 38.71615, lon: -9.16683}
+  placed_in: Portugal > Lisbon
+  within: {value: campo-de-ourique, source: "https://pt.wikipedia.org/wiki/Campo_de_Ourique"}
+  founded: {from: "1934", source: "https://en.wikipedia.org/wiki/Mercado_de_Campo_de_Ourique"}
+  construction:
+    - {until: "1934", source: "https://en.wikipedia.org/wiki/Mercado_de_Campo_de_Ourique"}
+    - {from: "1991", until: "1991", source: "https://en.wikipedia.org/wiki/Mercado_de_Campo_de_Ourique", note: "remodelled"}
+    - {from: "2013", until: "2013", source: "https://en.wikipedia.org/wiki/Mercado_de_Campo_de_Ourique", note: "remodelled again"}
+  maker: {value: António Maria Braga, role: architect, source: "https://en.wikipedia.org/wiki/Mercado_de_Campo_de_Ourique", note: "of the remodelling"}
+  use: {value: food market, from: "1934", source: "https://en.wikipedia.org/wiki/Mercado_de_Campo_de_Ourique"}
+  access: {value: open, source: "https://marketeer.sapo.pt/segundas-de-quiz-e-sextas-de-karaoke-animam-mercado-de-campo-de-ourique/", note: "the page, of January 2026, tells of free evenings for adults: a quiz on Mondays at 20:30 and karaoke on Fridays at 21:30. No page read gives hours of 2026"}
+  visible: something
+  address: "Rua Coelho da Rocha, Lisboa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mercado_de_Campo_de_Ourique"
+  stood: {from: "1934", source: "https://en.wikipedia.org/wiki/Mercado_de_Campo_de_Ourique"}
+  picture: "Mercado de Campo de Ourique 01.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mercado_de_Campo_de_Ourique"
+  - "https://pt.wikipedia.org/wiki/Mercado_de_Campo_de_Ourique"
+  - "https://pt.wikipedia.org/wiki/Campo_de_Ourique"
+  - "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto"
+  - "https://marketeer.sapo.pt/segundas-de-quiz-e-sextas-de-karaoke-animam-mercado-de-campo-de-ourique/"
+unmodelled: []
+notes: |
+  The market hall of a residential quarter: fruit, vegetables, meat and fish, and stalls of gourmet food. Wikivoyage finds it calmer than the other markets of the city.
+  By the English article the remodelling won the Rafael Manzano Prize of 2019.
