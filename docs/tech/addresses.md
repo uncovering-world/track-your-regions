@@ -15,6 +15,7 @@ implemented, and the rules that keep it honest. The decision behind it is
 | `/wv/5/r/6737-europe/e/1234-stonehenge` | Map, that region, card 1234 open among its places |
 | `/wv/2/r/7200-aargau/e/418-prehistoric-pile-dwellings-around-the-alps/p/35268-riesi` | …that object's part, Riesi, open on its own card in the object's place (#1271): `p` names the part's place, 35268 |
 | `/wv/5?kind=5` | Map, no region: that kind's places across the whole world |
+| `/wv/5/r/6959-italy?kind=5` | Map, Italy: its places of that kind, listed and drawn |
 | `/discover` | Discover, the default world view — replaced at once by the first world view Discover can show, since the default owns no regions (#466) |
 | `/discover/wv/5` | Discover, world view 5, the tree at its root |
 | `/discover/wv/5/r/7100-malta` | Discover, the tree standing at Malta |
@@ -38,14 +39,12 @@ Two rules decide where a piece of state goes:
   and only in Discover, which is the only surface that ever wrote it). A filter does not
   identify a resource.
 
-**The two modes ask for the kind at opposite ends of the tree**, and `namesAKind` in
-`appUrl.ts` is the one rule both the parse and the build read. A Discover card opens inside
-its kind's list, and that list is a list *of a region*, so the kind is meaningful exactly
-where a region is named. On the map the kind names what the **world layer** draws (#910) —
-every place of one kind across the whole world — and that layer exists only while no region
-is selected: choosing one hands the map back to that region's own markers. So
-`/discover/wv/5/r/7100-malta?kind=1` and `/wv/5?kind=5` are both canonical, and
-`/wv/5/r/6737-europe?kind=5` is not: the kind is dropped there, in both directions.
+**The kind is the one shown**, and `namesAKind` in `appUrl.ts` is the one rule both the parse
+and the build read. On the map it holds at every address: `/wv/5?kind=5` draws that kind across
+the whole world (#910), `/wv/5/r/6737-europe?kind=5` lists and draws it in the region. It goes
+with the reader from the world to a region and on to the next (`useAddressedRegion`), and a link
+that names it opens the region on its places. A Discover card opens inside its kind's list, which
+is a list *of a region*, so there the kind is meaningful exactly where a region is named.
 
 **A part belongs to its card** (#1271). `p` is read only under an `e`, and `go` drops it from any write that changes the card without naming a part — opening another card, closing one, a folded card moving to its survivor — so one object's part is never named under another's address. Opening and closing a part's card are pushes. `p` is the part's place id, the id its pin carries (ADR-0232 decision 3), never a stored point's. A link written while `p` named a point's id is read as a place id like any other (`PointCard`): it is dropped like any other part the object does not show, unless the object shows a place under that number, whose card it then opens, since points and places are counted apart and the address cannot tell which was meant. A part the object's own pins do not hold (withdrawn, unread, or another object's) is dropped with a replace once that read has answered, in silence like a missing card.
 

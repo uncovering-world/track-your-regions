@@ -392,7 +392,7 @@ export function DiscoverExperienceList({
             )}
           </Box>
 
-          <CutListLine shown={experiences.length} total={listTotal} />
+          <CutListLine shown={experiences.length} total={listTotal} kindChosen />
 
           {/* The year the lists are read as of (#2653): today, or a past trip's. */}
           {isAuthenticated && <PastYearControl />}

@@ -1,8 +1,11 @@
 import { useState, type ReactNode } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Badge, Box, Button, IconButton, InputAdornment, TextField } from '@mui/material';
 import CheckIcon from '@mui/icons-material/Check';
 import CloseIcon from '@mui/icons-material/Close';
 import TuneIcon from '@mui/icons-material/Tune';
+import { fetchExperienceKinds } from '../../api/experiences';
+import { queryKeys } from '../../api/queryKeys';
 import { useAuth } from '../../hooks/useAuth';
 import { useExperienceContext } from '../../hooks/useExperienceContext';
 import { usePlacesUnderOthers } from '../../hooks/usePlacesUnderOthers';
@@ -19,6 +22,15 @@ interface PlaceFiltersProps {
   onAdd?: () => void;
 }
 
+/**
+ * The name of a kind the region holds none of. The kind chosen goes with the traveller, so Archaeology
+ * comes along to Azerbaijan, whose places have no such kind to take the name from.
+ */
+function useAbsentKind(kindId: number | null): string | undefined {
+  const { data } = useQuery({ queryKey: queryKeys.experiences.kinds, queryFn: fetchExperienceKinds, staleTime: 300_000, enabled: kindId !== null });
+  return kindId === null ? undefined : data?.find(kind => kind.id === kindId)?.name;
+}
+
 /** What to list of the region's places. The map shows the same. */
 export function PlaceFilters({ children, onAdd }: PlaceFiltersProps) {
   const { isAuthenticated } = useAuth();
@@ -30,8 +42,9 @@ export function PlaceFilters({ children, onAdd }: PlaceFiltersProps) {
 
   const kinds = [...kindTypeIndex].filter(([name]) => name !== '');
   const chosen = kinds.find(([, entry]) => entry.kindId === placeFilter.kindId);
+  const absent = useAbsentKind(chosen ? null : placeFilter.kindId);
   // The switch is the people's own: with every kind on screen it is theirs that it narrows.
-  const people = chosen ?? kinds.find(([, entry]) => entry.offer.worldwide !== null);
+  const people = placeFilter.kindId === null ? kinds.find(([, entry]) => entry.offer.worldwide !== null) : chosen;
   const hasNew = experiences.some(place => place.is_new);
 
   return (
@@ -42,12 +55,13 @@ export function PlaceFilters({ children, onAdd }: PlaceFiltersProps) {
         mx: { xs: -2, sm: 0 }, px: { xs: 2, sm: 0 }, py: { xs: 0.5, sm: 0 }, my: { xs: -0.5, sm: 0 }, overflowX: { xs: 'auto', sm: 'visible' }, scrollbarWidth: 'none',
       }}>
         <ChoiceMenu
-          label={chosen?.[0] ?? 'All kinds'}
+          label={chosen?.[0] ?? absent ?? 'All kinds'}
           options={[
-            { key: 'all', label: 'All kinds', count: experiences.filter(place => !place.is_rejected).length - under.size, on: !chosen, pick: () => setPlaceFilter({ kindId: null }) },
+            { key: 'all', label: 'All kinds', count: experiences.filter(place => !place.is_rejected).length - under.size, on: placeFilter.kindId === null, pick: () => setPlaceFilter({ kindId: null }) },
             ...kinds.map(([name, entry]) => ({
               key: name, label: name, count: entry.size - countIn(entry.kindId), on: entry.kindId === placeFilter.kindId, pick: () => setPlaceFilter({ kindId: entry.kindId }),
             })),
+            ...(absent === undefined ? [] : [{ key: 'absent', label: absent, count: 0, on: true, pick: () => {} }]),
           ]}
         />
         {chosen && <TypeChoice name={chosen[0]} entry={chosen[1]} />}

@@ -5,14 +5,14 @@
  *   /wv/5                                   map, world view 5
  *   /wv/5/r/6737-europe                     map, region 6737 selected
  *   /wv/5/r/6737-europe/e/1234-stonehenge   map, card 1234 open in the explore panel
- *   /wv/5?kind=5                            map, no region: that kind across the world
+ *   /wv/5?kind=5                            map, that kind across the world
+ *   /wv/5/r/6737-europe?kind=5              map, that kind in the region and its list
  *   /discover[/wv/5[/r/7120-france[/e/9]]][?kind=1]
  *
  * What names a resource — the world view, the region, the open card — is a
  * path segment, because it must survive being pasted into another browser.
  * View state a visitor set deliberately is a query parameter; today that is the
- * kind — Discover's open list, and what the map's world layer draws where no
- * region is selected (`namesAKind`). Ids decide and slugs decorate: a segment is digits
+ * kind of place shown (`namesAKind`). Ids decide and slugs decorate: a segment is digits
  * followed by `-` or its end, and whatever follows that `-` is ignored — so a
  * renamed region keeps every link that was ever shared, and `useAppAddress`
  * rewrites the slug in place once the name is known. Deliberately stricter than
@@ -46,9 +46,9 @@ export interface AppAddress {
    */
   pointId: number | null;
   /**
-   * Discover's open kind list, under a region; on the map, what the world
-   * layer draws while no region is selected (#910). `namesAKind` is the rule,
-   * and the kind is dropped wherever it does not hold.
+   * The one kind of place shown: on the map, over the whole world or in the
+   * region; in Discover, the open kind list. `namesAKind` is the rule, and the
+   * kind is dropped wherever it does not hold.
    */
   kindId: number | null;
 }
@@ -63,15 +63,12 @@ const SLUG_MAX = 60;
  * the build both read, so the parameter cannot be written where it would not be
  * read back.
  *
- * The two modes ask for it at opposite ends of the tree. A Discover card opens
- * inside its kind's list, which is a list *of a region*, so the kind is
- * meaningful exactly where a region is named. On the map a kind names what the
- * **world** layer draws (#910) — every place of one kind across the whole
- * world, or of all kinds — and that layer exists only while no region is
- * selected: choosing one hands the map back to that region's own markers.
+ * On the map it always does: one kind across the whole world (#910), or in the
+ * region and its list. A Discover card opens inside its kind's list, which is a
+ * list *of a region*, so there it is meaningful exactly where a region is named.
  */
 function namesAKind(mode: AppMode, regionId: number | null): boolean {
-  return mode === 'discover' ? regionId !== null : regionId === null;
+  return mode === 'map' || regionId !== null;
 }
 
 /**

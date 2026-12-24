@@ -96,9 +96,11 @@ describe('parseAppUrl', () => {
     expect(parseAppUrl('/', '?kind=5')).toEqual({ ...MAP_ROOT, kindId: 5 });
   });
 
+  it('reads the kind shown in a region of the map', () => {
+    expect(parseAppUrl('/wv/5/r/6959-italy', '?kind=1')).toEqual({ ...MAP_ROOT, worldViewId: 5, regionId: 6959, kindId: 1 });
+  });
+
   it('ignores a kind where it names nothing', () => {
-    // On the map a region has its own markers, and the world layer is gone.
-    expect(parseAppUrl('/wv/5/r/1', '?kind=2')).toEqual({ ...MAP_ROOT, worldViewId: 5, regionId: 1 });
     // In Discover the kind is a list of a region, so it needs one.
     expect(parseAppUrl('/discover/wv/5', '?kind=2')).toEqual({ ...MAP_ROOT, mode: 'discover', worldViewId: 5 });
   });
@@ -142,11 +144,11 @@ describe('buildAppUrl', () => {
   it('writes the map\u2019s world layer as the kind beside the world view', () => {
     expect(buildAppUrl({ ...MAP_ROOT, worldViewId: 5, kindId: 5 })).toBe('/wv/5?kind=5');
     expect(buildAppUrl({ ...MAP_ROOT, kindId: 5 })).toBe('/?kind=5');
+    expect(buildAppUrl({ ...MAP_ROOT, worldViewId: 5, regionId: 6959, kindId: 1 }, { region: 'Italy' })).toBe('/wv/5/r/6959-italy?kind=1');
   });
 
   it('drops what cannot stand alone: an experience without a region, a kind where it names nothing', () => {
     expect(buildAppUrl({ ...MAP_ROOT, worldViewId: 5, experienceId: 1234 })).toBe('/wv/5');
-    expect(buildAppUrl({ ...MAP_ROOT, worldViewId: 5, regionId: 1, kindId: 2 })).toBe('/wv/5/r/1');
     expect(buildAppUrl({ ...MAP_ROOT, mode: 'discover', worldViewId: 5, kindId: 2 })).toBe('/discover/wv/5');
   });
 

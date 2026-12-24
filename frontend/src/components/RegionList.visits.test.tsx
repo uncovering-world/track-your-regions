@@ -9,6 +9,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
+import { MemoryRouter } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { RegionVisitHow } from '@tyr/shared/visits';
 
@@ -72,6 +73,19 @@ vi.mock('./shared/lazyVisitTrips', () => ({ LazyVisitDateLine: () => null, LazyT
 // A moved tick's card above the list is specced beside it (`MovedVisitCards.test.tsx`).
 vi.mock('./MovedVisitCards', () => ({ MovedVisitCards: () => null }));
 
+// Two kinds; Europe's countries hold 5, 61 and 0 of the second.
+const countsAsked = vi.fn();
+vi.mock('../api/experiences', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../api/experiences')>()),
+  fetchExperienceKinds: vi.fn(async () => [{ id: 1, name: 'World Heritage Sites' }, { id: 5, name: 'Archaeology' }]),
+  fetchExperienceRegionCounts: async (...asked: unknown[]) => {
+    countsAsked(...asked);
+    return [
+      { region_id: DENMARK.id, kind_counts: { 1: 5, 5: 40 } }, { region_id: ITALY.id, kind_counts: { 1: 1061 } }, { region_id: FRANCE.id, kind_counts: {} },
+    ];
+  },
+}));
+
 import { RegionList } from './RegionList';
 import { OpenRegionAsksWhere } from './RegionNarrowLine';
 import { RegionHoverProvider } from '../hooks/useRegionHover';
@@ -85,10 +99,33 @@ afterAll(() => {
   if (realOffsetHeight) Object.defineProperty(HTMLElement.prototype, 'offsetHeight', realOffsetHeight);
 });
 
-function wrapper({ children }: { children: ReactNode }) {
+const wrapperAt = (address: string) => function Wrapper({ children }: { children: ReactNode }) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return <QueryClientProvider client={client}><RegionHoverProvider>{children}</RegionHoverProvider></QueryClientProvider>;
-}
+  return (
+    <MemoryRouter initialEntries={[address]}>
+      <QueryClientProvider client={client}><RegionHoverProvider>{children}</RegionHoverProvider></QueryClientProvider>
+    </MemoryRouter>
+  );
+};
+const wrapper = wrapperAt('/wv/5/r/6737-europe');
+
+describe('the region list counts the kind on the map', () => {
+  beforeEach(() => { countsAsked.mockReset(); states = new Map(); ticked = new Set(); });
+
+  it('says how many World Heritage Sites each region holds, none included', async () => {
+    render(<RegionList />, { wrapper: wrapperAt('/wv/5/r/6737-europe?kind=1') });
+    await waitFor(() => expect(screen.getByText('1,061')).toBeInTheDocument());
+    const counts = screen.getAllByRole('button').map(row => row.textContent).filter(text => text?.includes('World Heritage Sites'));
+    expect(counts).toEqual(['Denmark5 World Heritage Sites', 'France0 World Heritage Sites', 'Italy1,061 World Heritage Sites']);
+    expect(countsAsked).toHaveBeenCalledWith(5, EUROPE.id);
+  });
+
+  it('asks for no counts while every kind is shown', async () => {
+    render(<RegionList />, { wrapper });
+    await waitFor(() => expect(screen.getByText('Italy')).toBeInTheDocument());
+    expect(countsAsked).not.toHaveBeenCalled();
+  });
+});
 
 describe('the region list reads the visit state (#2653)', () => {
   beforeEach(() => {

@@ -121,10 +121,10 @@ function PanelTitle() {
 
 /** How many places the region has: a curator's answer also carries those a curator refused, which are none of them, and a part is counted in its whole (#3268). */
 function usePlacesHere(): number {
-  const { experiences, totalExperiences, regionCut } = useExperienceContext();
+  const { experiences, totalExperiences, allKindsCut } = useExperienceContext();
   const { under } = usePlacesUnderOthers();
   // A region whose list is cut knows only some of its parts, so its total leaves out none.
-  return totalExperiences - (regionCut ? 0 : under.size) - experiences.filter(place => place.is_rejected).length;
+  return totalExperiences - (allKindsCut ? 0 : under.size) - experiences.filter(place => place.is_rejected).length;
 }
 
 /**

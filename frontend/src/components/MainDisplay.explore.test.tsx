@@ -109,6 +109,27 @@ describe("the panel's two lists", () => {
     expect(listed()).toBe('places');
   });
 
+  it('lists the places when a link names one kind of them, and the regions when asked', async () => {
+    const { show } = openAt('/wv/5/r/9001-testland?kind=1');
+    navState.selectedRegion = TESTLAND;
+    show();
+    expect(listed()).toBe('places');
+    await openTab(/Regions/);
+    expect(listed()).toBe('regions');
+  });
+
+  it('lists the places of the kind in the address when the reader comes back to a region that is still open', () => {
+    navState.selectedRegion = TESTLAND;
+    openAt('/wv/5/r/9001-testland?kind=1');
+    expect(listed()).toBe('places');
+  });
+
+  it('takes no kind chosen in another region for one to open on', () => {
+    navState.selectedRegion = ELSEWHERE;
+    openAt('/wv/5/r/9001-testland?kind=1');
+    expect(listed()).toBe('regions');
+  });
+
   it('takes no card of another region for one of its own', () => {
     navState.selectedRegion = ELSEWHERE;
     openAt('/wv/5/r/9001-testland/e/1-somewhere');

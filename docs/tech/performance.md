@@ -1853,7 +1853,7 @@ Filed, and linked here so the baseline is read with them in mind:
   region holds 7 944 places a list shows, so a 5 000-row ceiling still cuts
   it, to the best known of each kind. Read whole, the list would put Europe's
   page past its byte budget, so the ceiling stays where it is until the list is
-  paged. It cuts Map mode's list alone, which says so above its rows
+  paged. It cuts Map mode's list of every kind, which says so above its rows
   (`CutListLine`); a link to a card past the cut opens it from its own kind's
   list (`useCardPastTheCut`). Discover reads one kind at a
   time, and the largest of Europe's, 4,190 places of worship on 2026-12-23,
