@@ -11,6 +11,7 @@ vi.mock('../ai/spendingLimit.js', () => ({ assertWithinSpendingLimit: vi.fn(asyn
 import { assertWithinSpendingLimit } from '../ai/spendingLimit.js';
 import { askJevChoice, askJevChoices, jevConfigured, JevAnswerRefused } from './jevClient.js';
 import { userAgent } from '../../config/userAgent.js';
+import { countingLiveRequests, liveRequestsOfRun } from '../liveRequests.js';
 
 const QUESTION = {
   state: { place: 'Rila Monastery', countries: ['Bulgaria'] },
@@ -45,6 +46,16 @@ describe('the Jev client', () => {
 
     expect(answers).toEqual({ first: { refused: true }, second: { choice: 'same', probabilities: {}, confidence: 0.9 } });
     expect(inputTokens).toBe(428);
+  });
+
+  it('counts each request among what its run asked outside, one sent again included (ADR-0303)', async () => {
+    fetchMock.mockResolvedValueOnce(new Response(null, { status: 429, headers: { 'retry-after': '0' } }))
+      .mockResolvedValueOnce(answer({ choice: 'view379', confidence: 0.9 }));
+    const asked = await countingLiveRequests(async () => {
+      await askJevChoice(QUESTION);
+      return liveRequestsOfRun();
+    });
+    expect(asked).toEqual({ share: 50, total: 2, byHost: { 'api.typesafe.ai': 2 }, stopped: false });
   });
 
   it('is off without a key, and asks nothing', async () => {

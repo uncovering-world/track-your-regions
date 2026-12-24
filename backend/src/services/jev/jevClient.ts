@@ -32,6 +32,7 @@
 import { z } from 'zod/v4';
 import { ANSWER_MEGABYTES, readJsonAnswer } from '../outsideAnswer.js';
 import { userAgent } from '../../config/userAgent.js';
+import { countLiveRequest } from '../liveRequests.js';
 import { assertWithinSpendingLimit } from '../ai/spendingLimit.js';
 
 const ENDPOINT = 'https://api.typesafe.ai/v1/systemone';
@@ -146,16 +147,19 @@ function retryAfterMs(response: Response): number | null {
 }
 
 async function send(key: string, body: string): Promise<Response> {
-  const request = () => fetch(ENDPOINT, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${key}`,
-      'Content-Type': 'application/json',
-      'User-Agent': userAgent(),
-    },
-    body,
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
+  const request = () => {
+    countLiveRequest(ENDPOINT);
+    return fetch(ENDPOINT, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${key}`,
+        'Content-Type': 'application/json',
+        'User-Agent': userAgent(),
+      },
+      body,
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+  };
   const first = await request();
   if (!BACKED_OFF.has(first.status)) return first;
   const pause = retryAfterMs(first) ?? BACKOFF_MS;

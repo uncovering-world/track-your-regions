@@ -13,7 +13,9 @@
  * Service, the two OpenStreetMap services, a file fetched whole and robots.txt
  * are counted for the log and spend no share: a run asks the first three only
  * where the deployment holds no copy to read instead, and without their
- * answers it has nothing to write.
+ * answers it has nothing to write. So is Jev, which is held by what it costs
+ * (`ai/spendingLimit.ts`). The calls to OpenAI and Anthropic are not here: their
+ * SDKs send them, and `ai_usage_log` holds each.
  *
  * Outside a run nothing is counted and nothing refused: a curator's click asks
  * one small question.
