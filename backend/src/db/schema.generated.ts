@@ -481,6 +481,7 @@ export interface ExperienceMakersRow {
   maker_label: string;
   role: string;
   maker_article_url: string | null;
+  attributed: boolean;
 }
 
 /** The table `experience_merge_proposals`. */
@@ -1989,6 +1990,7 @@ export interface TreasuresRow {
   wikipedia_url: string | null;
   created_at: Date | null;
   updated_at: Date | null;
+  attributed_artists: string[];
 }
 
 /** The table `user_auth_providers`. */
@@ -2929,6 +2931,7 @@ export const COLUMN_WIDTHS = {
     curation_state: 10,
     curated_fields: 40,
     wikipedia_url: 1000,
+    attributed_artists: 500,
   },
   user_auth_providers: {
     provider_id: 255,
@@ -3073,7 +3076,7 @@ export const CHECK_VALUES = {
     signal: ["editions", "readers", "guided_readers"],
   },
   experience_sync_change_fields: {
-    passed_as: ["qualifier", "same-file-credit", "remeasured", "own-item", "first-subtitle", "type-outside-vocabulary", "type-within-vocabulary", "unseen", "typography", "short-move", "first-date", "first-makers", "named-object", "first-name", "first-article", "unstated-maker", "first-commemorates", "commemorates-checked"],
+    passed_as: ["qualifier", "same-file-credit", "remeasured", "own-item", "first-subtitle", "type-outside-vocabulary", "type-within-vocabulary", "unseen", "typography", "short-move", "first-date", "first-makers", "named-object", "first-name", "first-article", "unstated-maker", "first-commemorates", "commemorates-checked", "maker-attribution"],
     significance: ["major", "minor"],
   },
   experience_sync_changes: {

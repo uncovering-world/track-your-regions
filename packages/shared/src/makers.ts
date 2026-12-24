@@ -82,6 +82,54 @@ export const ROLE_QUALIFIER_ITEMS: Readonly<Record<string, MakerRole>> = {
 /** The qualifiers of a creator statement that may name its role. */
 export const ROLE_QUALIFIER_PROPERTIES = ['P3831', 'P2868'] as const;
 
+/**
+ * The qualifiers of a creator or an architect statement that say how sure it is
+ * (ADR-0320): *nature of statement* and *sourcing circumstances*.
+ */
+export const ATTRIBUTION_QUALIFIER_PROPERTIES = ['P5102', 'P1480'] as const;
+
+/** Values that name a maker in doubt: the Prado's Colossus is Goya's by attribution. */
+const IN_DOUBT: ReadonlySet<string> = new Set([
+  'Q230768', // attribution
+  'Q18122778', // presumably
+  'Q30230067', // possibly
+  'Q56644435', // probably
+  'Q18912752', // disputed
+  'Q32188232', // allegedly
+  'Q13649246', // uncertainty
+  'Q104378399', // dubious
+  'Q18603603', // hypothetically
+  'Q41719', // hypothesis
+  'Q59783740', // according to some sources
+  'Q34302', // doubt
+  'Q408386', // inference
+  'Q319141', // conjecture
+  'Q73290844', // speculation
+  'Q2496920', // uncertain knowledge
+  'Q107217620', // unsubstantiated
+]);
+
+/** Values that take the maker back: the statement names nobody. */
+const TAKEN_BACK: ReadonlySet<string> = new Set([
+  'Q70918737', // former attribution
+  'Q105675146', // misattribution
+  'Q59237924', // debunked
+  'Q16886573', // implausibility
+]);
+
+/** How a statement names its maker: for certain, by attribution, or not at all. */
+export type MakerStanding = 'certain' | 'attributed' | 'none';
+
+/**
+ * How a statement names its maker, by the values of its
+ * `ATTRIBUTION_QUALIFIER_PROPERTIES`. Any other value (*circa*, *mainly*,
+ * *forgery*) says nothing about who the maker is, and leaves them certain.
+ */
+export function makerStanding(values: readonly string[]): MakerStanding {
+  if (values.some((value) => TAKEN_BACK.has(value))) return 'none';
+  return values.some((value) => IN_DOUBT.has(value)) ? 'attributed' : 'certain';
+}
+
 /** The field a run's change record and a curator's claim name a place's makers by. */
 export const MAKERS_FIELD = 'makers';
 
@@ -95,12 +143,15 @@ export const MAX_MAKER_NAME_LENGTH = 250;
  * One maker of a place: the name shown, the item it was read from (absent for
  * a name typed by a curator), the role, and the English Wikipedia article of
  * that item where it has one (#2712), which the card links the name to.
+ * `attributed` marks a maker held by attribution alone (ADR-0320); absent, they
+ * are certain.
  */
 export interface Maker {
   item?: string;
   label: string;
   role: MakerRole;
   article?: string;
+  attributed?: true;
 }
 
 const ITEM = /^Q[1-9]\d*$/;
@@ -121,12 +172,15 @@ export const isMakerRole = (value: unknown): value is MakerRole =>
 /** One maker read off a stored or proposed value, or null where it is not one. */
 function makerOf(value: unknown): Maker | null {
   if (typeof value !== 'object' || value === null) return null;
-  const { item, label, role, article } = value as Record<string, unknown>;
+  const { item, label, role, article, attributed } = value as Record<string, unknown>;
   if (typeof label !== 'string' || label.trim() === '' || !isMakerRole(role)) return null;
   if (item !== undefined && item !== null && (typeof item !== 'string' || !ITEM.test(item))) return null;
   // An article belongs to the item: a name typed by hand carries none, and an address that is no article is dropped.
   const linked = typeof item === 'string' && isMakerArticle(article);
-  return { ...(typeof item === 'string' ? { item } : {}), label: label.trim(), role, ...(linked ? { article } : {}) };
+  return {
+    ...(typeof item === 'string' ? { item } : {}), label: label.trim(), role,
+    ...(linked ? { article } : {}), ...(attributed === true ? { attributed } : {}),
+  };
 }
 
 /**
