@@ -119,6 +119,12 @@ export const RegionExperienceLocation = ExperienceLocation.extend({
 );
 export type RegionExperienceLocation = z.infer<typeof RegionExperienceLocation>;
 
+export const JoinedList = z.strictObject({
+  year: z.number().int(),
+  with_site: z.boolean().describe('Whether it joined with its site, whose year this then is: Christiansfeld with Moravian Church Settlements in 2015. False on a part a later extension brought: Gracehill in 2024.'),
+});
+export type JoinedList = z.infer<typeof JoinedList>;
+
 // The keys the region feed leaves out to stay light, which the object's own
 // read serves for the card of the object and of one of its places (#1271, #657).
 export const ExperienceLocationDetail = ExperienceLocation.extend({
@@ -149,6 +155,10 @@ export const ExperienceLocationDetail = ExperienceLocation.extend({
   refused: z.boolean().describe(
     'Whether that unread part is one a curator turned down (#859): publishing does not show it, asking about it again'
     + " does first. Always false on a reader's read.",
+  ),
+  joined_list: JoinedList.nullable().describe(
+    "When a World Heritage site's part joined the List, off its line of UNESCO's list in this site (#3560). Null where it"
+    + ' holds no such line, where the line or the site is no longer listed, where the year is not known, and on any other pin.',
   ),
 }).describe("One pin as its object's own read serves it.");
 export type ExperienceLocationDetail = z.infer<typeof ExperienceLocationDetail>;
@@ -587,6 +597,10 @@ export const ExperienceDetail = z.strictObject({
   address: PlaceAddress.optional().describe('Its address, where one is known (ADR-0312): most often on a famous person\'s place.'),
   date_inscribed: z.string().nullable()
     .describe('The year UNESCO inscribed the site, off its World Heritage membership: null for a site no membership holds, one a curator judged former (delisted), or one refused (#2068).'),
+  joined_list: JoinedList.nullable().describe(
+    'When a part of a World Heritage site joined the List, off its line of UNESCO\'s list in the site `part_of` names'
+    + ' (#3560). Null where it holds no such line there, on a line or a site no longer listed, and where the year is not known.',
+  ),
   commemorates: z.array(CommemoratedSubject.extend({
     portrait: PersonPortrait.optional().describe('Beside `acts`: the person\'s portrait. Absent where they have none.'),
     portrait_choice: PortraitChoice.optional().describe(

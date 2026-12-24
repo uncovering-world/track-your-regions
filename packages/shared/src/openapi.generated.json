@@ -32513,6 +32513,17 @@
               "null"
             ]
           },
+          "joined_list": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JoinedList"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When a part of a World Heritage site joined the List, off its line of UNESCO's list in the site `part_of` names (#3560). Null where it holds no such line there, on a line or a site no longer listed, and where the year is not known."
+          },
           "commemorates": {
             "type": "array",
             "items": {
@@ -33020,6 +33031,7 @@
           "image_credit",
           "metadata",
           "date_inscribed",
+          "joined_list",
           "commemorates",
           "depicts",
           "makers",
@@ -33249,6 +33261,17 @@
           "refused": {
             "type": "boolean",
             "description": "Whether that unread part is one a curator turned down (#859): publishing does not show it, asking about it again does first. Always false on a reader's read."
+          },
+          "joined_list": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JoinedList"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When a World Heritage site's part joined the List, off its line of UNESCO's list in this site (#3560). Null where it holds no such line, where the line or the site is no longer listed, where the year is not known, and on any other pin."
           }
         },
         "required": [
@@ -33269,7 +33292,8 @@
           "wikidata_item",
           "is_part",
           "unread",
-          "refused"
+          "refused",
+          "joined_list"
         ],
         "additionalProperties": false,
         "description": "One pin as its object's own read serves it."
@@ -38490,6 +38514,25 @@
         ],
         "additionalProperties": false,
         "description": "What Jev has cost, and how often curators chose what it suggested (#1260, #1272, #1249, #1768)."
+      },
+      "JoinedList": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "with_site": {
+            "type": "boolean",
+            "description": "Whether it joined with its site, whose year this then is: Christiansfeld with Moravian Church Settlements in 2015. False on a part a later extension brought: Gracehill in 2024."
+          }
+        },
+        "required": [
+          "year",
+          "with_site"
+        ],
+        "additionalProperties": false
       },
       "KeepOutOfKindBody": {
         "type": "object",

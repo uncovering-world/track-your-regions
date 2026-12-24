@@ -1854,6 +1854,20 @@ since a record with no listing names no curator and a run would date it again. A
 site's is refused, as are dates the row no longer shows. Each correction is one `edited` row on each
 of the two places (`partListing`). `partListingCorrection.db.test.ts` holds it.
 
+**A part's own card says when it joined the List** (#3560, ADR-0217 decision 4). `GET /:id` answers
+`joined_list` beside `date_inscribed`: `{ year, with_site }`, read from the same `lineDates`
+(`joinedListsOf`, `partListingDates.ts`) for the site `part_of` names, and `GET /:id/locations` answers it on
+each part's pin, so the card and the curator's row never differ. Gracehill
+answers its own 2024 and `with_site` false; Christiansfeld answers its site's 2015 and `with_site`
+true. It is null on a place that holds no line of UNESCO's list in another place, such as a part a
+Wikidata statement or a curator makes; on a line a reader is not shown or a curator judged former; on
+every part of a site no longer listed; and where the year is not known. `InscribedLine`
+(`components/shared/`) writes it on the three cards a part opens as: Map mode's
+`ExperienceExpandedDetails` and Discover's `ExperienceDetailPanel` for a part opened in a kind of its
+own, and `PointCard` for one opened through its site, from the site's pins it reads anyway. A part
+that is also a site of its own, as Bourges Cathedral is, says its own inscription.
+`joinedList.db.test.ts` holds it.
+
 **A site's own line** (ADR-0200, #2118). Every line of the World Heritage list is a record. A line
 that is no part's — a site of one component — is World Heritage components' record of the site in
 itself (a serial site's line named like it is a part since ADR-0210, Kakadu National Park's

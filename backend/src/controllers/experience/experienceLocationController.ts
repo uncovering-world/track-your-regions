@@ -25,6 +25,7 @@ import { readableByIdSql } from '../../db/readerPredicates.js';
 import { maySeeUnreadExperience } from './experienceScope.js';
 import { listedCreditOf, toSixDecimals } from './experienceAnswerRows.js';
 import { drawnGroundsOf, groundShapesInView, groundsOf } from './placeGrounds.js';
+import { joinedListsOf } from './partListingDates.js';
 import { regionPinDrawnSql, regionPlacesWith } from './regionPlaces.js';
 import { badRequest, notFound } from '../../middleware/errorHandler.js';
 import { parseBbox } from '../../db/bboxEnvelopes.js';
@@ -283,6 +284,7 @@ export async function getExperienceLocations(
     regionId ? [experienceId, regionId] : [experienceId],
   );
 
+  const joined = result.rows.some(row => row.is_part) ? await joinedListsOf(pool, experienceId) : null;
   const locations: ExperienceLocationDetail[] = result.rows.map(row => ({
     ...locationOf(row),
     curated_fields: row.curated_fields,
@@ -293,6 +295,7 @@ export async function getExperienceLocations(
     is_part: row.is_part,
     unread: row.unread,
     refused: row.refused,
+    joined_list: joined?.get(row.id) ?? null,
   }));
 
   // A crowded-out place's card is read here, not in its region's batch, and

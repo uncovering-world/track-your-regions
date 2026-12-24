@@ -57,7 +57,7 @@ const PINS = [pin(101, 'Zürich-Enge Alpenquai', true), pin(102, 'Lagozza di Bes
 /** The same part as the object's own read writes it, asked about Switzerland. */
 const written = (location: ExperienceLocation, regionPath: string): ExperienceLocationDetail => ({
   ...location, curated_fields: [], wikipedia_url: null, region_path: regionPath, description: null,
-  wikidata_item: null, is_part: true, unread: false, refused: false,
+  wikidata_item: null, is_part: true, unread: false, refused: false, joined_list: null,
 });
 
 function card(client: QueryClient, onCurate?: () => void, addressInRow?: boolean) {
@@ -90,7 +90,7 @@ function card(client: QueryClient, onCurate?: () => void, addressInRow?: boolean
 const DETAILS = {
     id: SITE, subtitle: null, description: PARAGRAPH, description_source: 'unesco', description_adapted: false,
     metadata: null, time: { stood: [], sited: [], used: [], founded: null, ruined: [], secular: [], kinds: [] }, commemorates: [], depicts: [], makers: [],
-    kinds: [], regions: [], lies_within: [], holds_within: [], part_of: null, closure: null, season: null, date_inscribed: null, area_km2: null,
+    kinds: [], regions: [], lies_within: [], holds_within: [], part_of: null, closure: null, season: null, date_inscribed: null, joined_list: null, area_km2: null,
 };
 
 /** Its places, asked about Switzerland. */
@@ -124,6 +124,18 @@ describe("an open card's own reads (#657)", () => {
     card(answeredClient());
     expect(screen.getByText('1 outside region')).toBeInTheDocument();
     expect(screen.getByText(/Lombardia/)).toBeInTheDocument();
+  });
+});
+
+describe('when the place joined the World Heritage List (#3560)', () => {
+  it.each([
+    ['Inscribed: 2011', { date_inscribed: '2011' }],
+    ['Joined the World Heritage List in 2024, after the site', { joined_list: { year: 2024, with_site: false } }],
+  ])('reads "%s"', (words, details) => {
+    const client = answeredClient();
+    client.setQueryData(queryKeys.experience.one(SITE), { ...DETAILS, ...details });
+    card(client);
+    expect(screen.getByText(words)).toBeInTheDocument();
   });
 });
 

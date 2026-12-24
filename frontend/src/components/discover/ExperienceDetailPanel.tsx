@@ -61,6 +61,7 @@ import { PastSitesLine } from '../shared/PastSitesLine';
 import { MakersList } from '../shared/MakersList';
 import { OpeningMarksLine } from '../shared/OpeningMarks';
 import { PartOfLine } from '../shared/PartOfLine';
+import { InscribedLine } from '../shared/InscribedLine';
 import { CountedFromCaption, LiesWithinLines } from '../shared/LiesWithinLines';
 import { ContentsSection } from './ContentsSection';
 import { inDangerLabel } from '../../utils/dangerLabel';
@@ -324,12 +325,8 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
       {/* What it stands in, and what stands in it (#2125). */}
       <LiesWithinLines details={details} />
 
-        {/* Date inscribed */}
-        {details?.date_inscribed != null && (
-          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 2 }}>
-            Inscribed: {details.date_inscribed}
-          </Typography>
-        )}
+        {/* When it joined the World Heritage List, a site or a part of one (#3560). */}
+        <InscribedLine details={details} mb={2} />
 
         {/* Whom or what it commemorates, and the people and figures the work
             shows: the lines Map mode's card carries too (#2144, #2404, #2436).

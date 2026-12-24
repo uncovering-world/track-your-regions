@@ -53,7 +53,7 @@ vi.mock('../../api/experiences', () => ({
       id: 100 + experienceId, experience_id: experienceId, name: null, external_ref: null,
       latitude: 34.84, longitude: 67.82, approximate: null, curated_fields: [], in_region: true, own_pin: true,
       image_url: null, image_credit: null, description: null, wikidata_item: null, wikipedia_url: null, region_path: null,
-      is_part: false, unread: false, refused: false,
+      is_part: false, unread: false, refused: false, joined_list: null,
     }],
   }) satisfies ExperienceLocationsResponse),
 }));

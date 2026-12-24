@@ -14,7 +14,7 @@ import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import type { MadeDate } from '@tyr/shared/lifetime';
 import { commonsFilePage } from '@tyr/shared/pictures';
 import type {
-  Experience, ExperienceDetail, NoLongerExperience, NoLongerMark, NotYetExperience, ExperienceRegionRef, ExperienceSearchResult, ExperienceTreasure,
+  Experience, ExperienceDetail, JoinedList, NoLongerExperience, NoLongerMark, NotYetExperience, ExperienceRegionRef, ExperienceSearchResult, ExperienceTreasure,
   LinkedPlace, PlaceFocus, SiteFind, WorkLeft, WorkVenue,
 } from '../../api/responses/experiences.js';
 import type { ImageCredit, ListedImageCredit } from '../../api/responses/imageCredit.js';
@@ -379,6 +379,7 @@ export interface ExperienceDetailRow extends PlacePosition, AddressRow {
 export function experienceDetailOf(
   row: ExperienceDetailRow, regions: ExperienceRegionRef[], marks: PlaceMarks = NO_MARKS,
   lines: HeldLines = {}, makers: readonly Maker[] = [], notWithin: ReadonlySet<number> = new Set(),
+  joinedList: JoinedList | null = null,
 ): ExperienceDetail {
   return {
     id: row.id,
@@ -398,6 +399,7 @@ export function experienceDetailOf(
     ...(row.inscription_typed ? { inscription_typed: true } : {}),
     ...addressOf(row),
     date_inscribed: row.date_inscribed,
+    joined_list: joinedList,
     // Whom the place commemorates and what it depicts, read from its lines (#2144, #2404, #2650).
     commemorates: servedSubjects(lines.commemorates?.value),
     depicts: servedSubjects(lines.depicts?.value),
