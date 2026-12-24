@@ -4,6 +4,7 @@ import { Strategy as GoogleStrategy } from 'passport-google-oauth20';
 import { findUserByEmail, findUserByProvider, createUser } from '../../services/authService.js';
 import { maybePromoteToAdmin } from '../../services/adminBootstrap.js';
 import { OAUTH_REFUSALS } from './oauthRefusals.js';
+import { googleAddress } from './provenAddress.js';
 import { loggedError } from '../../middleware/loggedError.js';
 
 /**
@@ -28,7 +29,7 @@ export function configureGoogleStrategy(): void {
       },
       async (accessToken, refreshToken, profile, done) => {
         try {
-          const email = profile.emails?.[0]?.value;
+          const email = googleAddress(profile);
           const providerId = profile.id;
           // A name of spaces takes the same fallback as none (#998).
           const displayName = profile.displayName?.trim() || email?.split('@')[0] || 'User';
@@ -54,27 +55,22 @@ export function configureGoogleStrategy(): void {
             user = await findUserByEmail(email);
 
             if (user) {
-              // User exists with this email - they should link their account
-              // For now, we'll allow login if email matches and is verified
-              if (user.emailVerified) {
-                return done(null, {
-                  id: user.id,
-                  uuid: user.uuid,
-                  email: user.email,
-                  displayName: user.displayName,
-                  role: user.role,
-                  avatarUrl: user.avatarUrl || avatarUrl,
-                  emailVerified: user.emailVerified,
-                });
-              }
-              // Email exists but not verified - this could be account takeover attempt
-              return done(null, false, { message: OAUTH_REFUSALS.emailTaken });
+              // The provider and the account each proved the address (ADR-0310), so it is one person.
+              return done(null, {
+                id: user.id,
+                uuid: user.uuid,
+                email: user.email,
+                displayName: user.displayName,
+                role: user.role,
+                avatarUrl: user.avatarUrl || avatarUrl,
+                emailVerified: user.emailVerified,
+              });
             }
           }
 
           // Create new user
           if (!email) {
-            return done(null, false, { message: OAUTH_REFUSALS.emailRequired });
+            return done(null, false, { message: OAUTH_REFUSALS.emailNotProven });
           }
 
           user = await createUser({

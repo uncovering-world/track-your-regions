@@ -177,7 +177,7 @@ describe('the other ways in while the account waits', () => {
     await requestDeletion(traveller);
     const strategy = (passport as unknown as { _strategy(name: string): { _verify(...args: unknown[]): void } })._strategy('google');
     const found = await new Promise<{ id: number }>((resolve, reject) => {
-      strategy._verify('', '', { id: 'g-117611', emails: [{ value: EMAIL }] }, (err: unknown, user: { id: number }) => (err ? reject(err) : resolve(user)));
+      strategy._verify('', '', { id: 'g-117611', emails: [{ value: EMAIL, verified: true }] }, (err: unknown, user: { id: number }) => (err ? reject(err) : resolve(user)));
     });
     expect(found.id).toBe(traveller);
     expect((await pool.query('SELECT 1 FROM user_auth_providers WHERE user_id = $1', [traveller])).rowCount).toBe(0);

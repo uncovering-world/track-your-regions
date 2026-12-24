@@ -5,6 +5,7 @@ import AppleStrategy from 'passport-apple';
 import { findUserByEmail, findUserByProvider, createUser } from '../../services/authService.js';
 import { maybePromoteToAdmin } from '../../services/adminBootstrap.js';
 import { OAUTH_REFUSALS } from './oauthRefusals.js';
+import { appleIdentity } from './provenAddress.js';
 import { loggedError } from '../../middleware/loggedError.js';
 
 /**
@@ -47,13 +48,15 @@ export function configureAppleStrategy(): void {
         passReqToCallback: true,
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- passport-apple callback signature is untyped (matches @ts-expect-error import at line 2)
-      async (req: any, accessToken: string, refreshToken: string, idToken: any, profile: any, done: any) => {
+      async (req: any, accessToken: string, refreshToken: string, idToken: unknown, profile: any, done: any) => {
         try {
-          // Apple provides user info in the request body on first auth only
-          const userInfo = req.body?.user ? JSON.parse(req.body.user) : null;
+          const identity = appleIdentity(idToken);
+          if (!identity) return done(null, false);
+          const { providerId, email } = identity;
 
-          const providerId = idToken.sub;
-          const email = idToken.email || userInfo?.email;
+          // The browser posts the name beside the token, on the first sign-in only. A name is all
+          // that is taken from there.
+          const userInfo = req.body?.user ? JSON.parse(req.body.user) : null;
           // A name object with both parts empty takes the same fallback as
           // none, rather than storing an empty name (#998).
           const fullName = userInfo?.name
@@ -81,24 +84,21 @@ export function configureAppleStrategy(): void {
             user = await findUserByEmail(email);
 
             if (user) {
-              if (user.emailVerified) {
-                return done(null, {
-                  id: user.id,
-                  uuid: user.uuid,
-                  email: user.email,
-                  displayName: user.displayName,
-                  role: user.role,
-                  avatarUrl: user.avatarUrl,
-                  emailVerified: user.emailVerified,
-                });
-              }
-              return done(null, false, { message: OAUTH_REFUSALS.emailTaken });
+              return done(null, {
+                id: user.id,
+                uuid: user.uuid,
+                email: user.email,
+                displayName: user.displayName,
+                role: user.role,
+                avatarUrl: user.avatarUrl,
+                emailVerified: user.emailVerified,
+              });
             }
           }
 
           // Create new user
           if (!email) {
-            return done(null, false, { message: OAUTH_REFUSALS.emailRequired });
+            return done(null, false, { message: OAUTH_REFUSALS.emailNotProven });
           }
 
           user = await createUser({
