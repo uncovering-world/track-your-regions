@@ -1,0 +1,73 @@
+notes: |
+  Every line of the survey has a file, and none is skipped.
+  The outlines and lines are read from OpenStreetMap's planet data of December 2026, and the point of a place whose
+  pages give none too. Without one stand the gorges of Garni, Hrazdan and Kasagh, the mountains Aragats and Ararat,
+  the Children's Railway, the day trips, the climb of Aragats, the Transcaucasian Trail and Republic Square, of whose 3.5
+  hectares the map draws a third of one.
+  Mount Ararat is seen from the whole city and stands in Turkey: it is placed there alone, with no word of a way to it
+  from Armenia.
+  Many museums of Armenia have a page of their own under mus.am, the Saryan Museum among them, and the certificates of
+  those pages have run out, as has the Yerevan History Museum's. The Matenadaran turns programs away, and Erebuni's old address
+  answers no more. Their hours come from the city's own guide, Visit Yerevan, from travel agencies and from the Armenian
+  articles; each file names the page and the day it was read. The History Museum of Armenia's own site was read.
+  In December 2026 the Tumanyan Museum was shut, and the Children's Railway by the English and the Russian article,
+  while the city's guide still has it running in the warm months. The road to Amberd is closed by snow until about June.
+  Hovhannavank is held by a priest the church has defrocked, and its file tells both sides.
+  The Armenian, the Russian and the English articles often differ by a year or two on when a house was finished or a
+  monument unveiled; the file states one and its note names the other.
+  A dish or a custom of all Armenia is placed in the country, and in the other countries a page calls it at home in.
+  It is placed in no city, though a traveller looks for it in Yerevan: the gap belongs-elsewhere says so.
+complete: true
+# The fields Yerevan's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
+# every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
+# description, subtitle, stops, arrival points, buffer outline and classifications.
+fields:
+  name: 1
+  stood: 1
+  founded: 1
+  alias: 1
+  picture: 1
+  wikipedia_url: 1
+  website: 1
+  address: 1
+  shape: 1
+  location: 1
+  outline: 1
+  line: 1
+  length_km: 1
+  placed_in: 1
+  hidden_in: 1
+  held_in: 1
+  claimed_by: 1
+  closure: 1
+  season: 1
+  season_rule: 1
+  occurrence: 1
+  construction: 1
+  use: 1
+  access: 1
+  visible: 1
+  replaced_by: 1
+  replica_of: 1
+  is_class: 1
+  part_of: 1
+  within: 1
+  commemorates: 1
+  depicts: 1
+  dedicated_to: 1
+  listed: 1
+  danger: 1
+  criterion: 1
+  area_ha: 1
+  buffer_ha: 1
+  type: 1
+  held_at: 1
+  maker: 1
+  made: 1
+  work_type: 1
+  copy_of: 1
+  iconic: 1
+  found_at: 1
+  found_at_item: 1
+  ruined: 1
+  not_in_worship: 1

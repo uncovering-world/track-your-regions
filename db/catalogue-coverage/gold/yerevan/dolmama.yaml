@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dolmama
+ids: {wikidata: Q53483325}
+statements:
+  name: Dolmama
+  alias: [Դոլմամա]
+  shape: point
+  location: {lat: 40.18059, lon: 44.51575}
+  placed_in: Armenia > Yerevan
+  address: "10 Pushkin Street, Yerevan"
+  founded: {from: "1998", source: "https://dolmama.am/"}
+  stood: true
+  use: {value: restaurant, from: "1998", source: "https://dolmama.am/"}
+  access: {value: open, source: "https://dolmama.am/", note: "every day 11:00-23:30; 10% is added for service, and for a weekend evening one books three to five days ahead (page read in December 2026)"}
+  season_rule: {value: "The courtyard opens from March to November", source: "https://dolmama.am/"}
+  visible: something
+  website: "https://dolmama.am/"
+  picture: {value: "Restaurant Dolmama (Yerevan) May 2018 Entrance.jpg", note: "its door on 13 May 2018"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://dolmama.am/"
+  - "https://hyurservice.com/en/armenia-travel-blog/where-to-eat-in-yerevan"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+unmodelled: []
+notes: |
+  A small restaurant begun by Jirair Avanian, who wanted to bring Armenian cooking up to date and make it known. Its dolma, which gave the house its name, is of vine leaves round minced lamb and rice, with mountain mint, walnut yoghurt and pomegranate. Khashlama, kyufta and beef rib cooked for eight hours are on the table too, and the wine list has more than 50 names.
+  One sits in rooms furnished like an old Armenian house or in the courtyard, under a vine said to be 190 years old. Photographs by the entrance show the famous people who have eaten here. It is dear.
+  No page read dates the house.

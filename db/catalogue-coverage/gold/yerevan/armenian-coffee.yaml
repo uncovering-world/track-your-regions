@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: armenian-coffee
+statements:
+  name: Armenian coffee
+  alias: [Հայկական սուրճ, Haykakan surch, Sev surch]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Turkish_coffee", note: "with cardamom, by the article"}
+  wikipedia_url: "https://hy.wikipedia.org/wiki/Հայկական_սուրճ"
+  picture: {value: "Armenian Coffee-7.JPG", note: "in Yerevan on 27 July 2014"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://hy.wikipedia.org/wiki/Հայկական_սուրճ"
+  - "https://en.wikipedia.org/wiki/Turkish_coffee"
+  - "https://en.wikipedia.org/wiki/Armenian_cuisine"
+unmodelled:
+  - fact: "Armenian coffee is a drink of all Armenia that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+  - fact: "Coffee spread in Armenia from the middle of the 20th century with the repatriates from the Middle East"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  Coffee ground to dust and brought to the boil in a small long-handled pot, the jazzve, and poured into a small cup. One says how sweet: "daruh", bitter, or a little sugar. Gata or pakhlava comes with it.
+  It is made like Turkish coffee, whose item is not taken here. Well-off families of Western Armenia drank it by about 1900; it spread to all Armenia only in the middle of the 20th century, with the Armenians who came home from the Middle East, by the Armenian article.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sweet-sujukh
+ids: {wikidata: Q1477592}
+statements:
+  name: Sweet sujukh
+  alias: [Sharots, Շարոց]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://ru.wikipedia.org/wiki/Чурчхела", note: "as sharots, by a somewhat different recipe"}
+    - {value: Georgia, source: "https://en.wikipedia.org/wiki/Churchkhela", note: "as churchkhela; Kakheti's way of making it is on the country's list of living heritage"}
+    - {value: Azerbaijan, source: "https://ru.wikipedia.org/wiki/Чурчхела", note: "as sucuq"}
+    - {value: Turkey, source: "https://ru.wikipedia.org/wiki/Чурчхела", note: "as cevizli sucuk"}
+  held_at: {value: gum-market, source: "https://hyurservice.com/en/armenia-travel-blog/how-armenia-celebrates-the-new-year", note: "in long strings that hang from the stalls"}
+  season_rule: {value: "Made from the middle of autumn, when the walnuts are fresh", source: "https://absolutearmenia.com/cucina-armena/"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Churchkhela"
+  picture: {value: "Sujukh-Garni.jpg", note: "on sale near Garni on 15 September 2015"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Churchkhela"
+  - "https://ru.wikipedia.org/wiki/Чурчхела"
+  - "https://en.wikipedia.org/wiki/Armenian_cuisine"
+  - "https://absolutearmenia.com/cucina-armena/"
+  - "https://hyurservice.com/en/armenia-travel-blog/armenian-cuisine-traditional-dishes-to-try"
+  - "https://hyurservice.com/en/armenia-travel-blog/how-armenia-celebrates-the-new-year"
+unmodelled:
+  - fact: "Sweet sujukh is a dish of Armenia and other countries that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  Walnuts threaded on a string, dipped in grape juice thickened with flour, and hung up to dry until they look like a brown sausage.
+  Sujukh alone is a dried sausage of beef or lamb, which is another thing.
+  It is made in autumn, at the grape harvest, in the Ararat valley and Vayots Dzor; Ashtarak, a town of walnut trees, is the chief place for it by one guide.
+  Georgia's churchkhela is the same sweet, and the item is of that name.

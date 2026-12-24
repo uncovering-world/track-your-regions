@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gata
+ids: {wikidata: Q2971383}
+statements:
+  name: Gata
+  alias: [Գաթա]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Gata_(food)", note: "each town has its own; round, a foot across and decorated at Garni and Geghard"}
+    - {value: Azerbaijan, source: "https://ru.wikipedia.org/wiki/Гата_(блюдо)", note: "as kətə, made for Nowruz among other days"}
+    - {value: Turkey, source: "https://ru.wikipedia.org/wiki/Гата_(блюдо)", note: "as kete, with kinds of Kars, Erzurum, Bayburt and Kayseri"}
+  held_at:
+    - {value: lavash-restaurant, source: "https://www.yeremyanprojects.com/en/restaurants/lavash", note: "hot from the oven on the ground floor"}
+    - {value: garni-temple, source: "https://hyurservice.com/en/armenia-travel-blog/armenian-cuisine-traditional-dishes-to-try", note: "from sellers by the road"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gata_(food)"
+  picture: {value: "Suikerbrood van Geghard. - Armenia.jpg", note: "a stand outside Geghard Monastery on 3 September 2008"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gata_(food)"
+  - "https://en.wikipedia.org/wiki/Armenian_cuisine"
+  - "https://absolutearmenia.com/cucina-armena/"
+  - "https://hyurservice.com/en/armenia-travel-blog/armenian-cuisine-traditional-dishes-to-try"
+  - "https://hy.wikipedia.org/wiki/Գաթա"
+  - "https://ru.wikipedia.org/wiki/Гата_(блюдо)"
+  - "https://www.yeremyanprojects.com/en/restaurants/lavash"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+unmodelled:
+  - fact: "Gata is baked at Gata Tavern, 22 Tumanyan Street, and in bakeries all over Yerevan"
+    class: one-of-many-places
+    missing: "a food sold at an open set of places, of which held_at names only those with a file"
+  - fact: "Gata is first named by Vardan Aygektsi, in his fable The Pig and the Gata"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Gata is a dish of Armenia and other countries that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  The sweet bread that goes with coffee: a rich dough with a filling of flour, butter and sugar, khoriz, often with walnuts. Some kinds are flat rounds, others are rolled up in thin layers and cut.
+  It was baked in the tonir, and it is a sweet of feasts: of Candlemas by the English article, of Barekendan, the days before Lent, by the Armenian one. Whoever finds the coin baked in it will have luck. Its making is on Armenia's list of living heritage. At Tsovinar by Lake Sevan it is denser and sweeter, without khoriz. Yerevan has a gata of its own name, of which the article tells no more.
+  At Garni it is sold warm by the road, large and round with patterns; at Goris it is small and folded.

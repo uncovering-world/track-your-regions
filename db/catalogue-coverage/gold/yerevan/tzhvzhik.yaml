@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tzhvzhik
+ids: {wikidata: Q104792798}
+statements:
+  name: Tzhvzhik
+  alias: [Տժվժիկ, Tjvjik]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Tjvjik_(food)"}
+  held_at:
+    - {value: tavern-yerevan, source: "https://en.wikivoyage.org/wiki/Yerevan"}
+    - {value: dolmama, source: "https://hyurservice.com/en/armenia-travel-blog/where-to-eat-in-yerevan", note: "of lamb"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tjvjik_(food)"
+  picture: {value: "Tjvjik tradicional.jpg", note: "in November 2020"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tjvjik_(food)"
+  - "https://hy.wikipedia.org/wiki/Տժվժիկ"
+  - "https://absolutearmenia.com/cucina-armena/"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://hyurservice.com/en/armenia-travel-blog/where-to-eat-in-yerevan"
+unmodelled:
+  - fact: "Tzhvzhik is a dish of all Armenia that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  Liver, often with heart, lungs or kidney, fried fast with onion and served with parsley. The name copies the hiss of the pan. A short Soviet film of 1961 by Arman Manaryan, the first in Western Armenian, is called after it.

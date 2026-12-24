@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: armenian-wine
+ids: {wikidata: Q3561258}
+statements:
+  name: Armenian wine
+  alias: [Հայկական գինի]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Armenian_wine", note: "above all from Vayots Dzor, the Ararat valley, Aragatsotn, Tavush and Syunik"}
+  held_at:
+    - {value: saryan-street, source: "https://en.wikivoyage.org/wiki/Yerevan", note: "in its wine bars"}
+    - {value: in-vino, source: "https://evnreport.com/?p=36665", note: "200 kinds at the end of 2024"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Armenian_wine"
+  picture: {value: "Areni Wine Factory (36710340344).jpg", note: "the tasting room at Areni on 10 May 2017"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Armenian_wine"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://absolutearmenia.com/armenian-wine/"
+  - "https://evnreport.com/?p=36665"
+  - "https://armenpress.am/en/article/1267172"
+unmodelled:
+  - fact: "Armenian wine is a drink of all Armenia that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  Red of the Areni grape and white of Voskehat, from vineyards up to 1,800 metres high. Of old it was made and kept in karases, big clay jars.
+  The cave of Areni holds the oldest winery known, of about 4100 BC. In Soviet times much of the wine was sold in bulk or went into sherry and brandy; good wine has come back since, above all in the last fifteen years. In December 2026 the winemaking of Areni was entered on UNESCO's list of living heritage. In Yerevan it is drunk in the wine bars of Saryan Street.

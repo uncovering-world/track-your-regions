@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kyufta
+ids: {wikidata: Q752388}
+statements:
+  name: Kyufta
+  alias: [Քյուֆթա, Քուֆթա, Armenian kofta]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://absolutearmenia.com/cucina-armena/"}
+  held_at:
+    - {value: dolmama, source: "https://hyurservice.com/en/armenia-travel-blog/where-to-eat-in-yerevan"}
+    - {value: tavern-yerevan, source: "https://hyurservice.com/en/armenia-travel-blog/where-to-eat-in-yerevan", note: "as tava kyufta, of beef, brought in the frying pan"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kofta"
+  picture: {rule: "a slice of boiled Armenian kyufta with butter", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kofta"
+  - "https://absolutearmenia.com/cucina-armena/"
+  - "https://en.wikipedia.org/wiki/Armenian_cuisine"
+  - "https://hy.wikipedia.org/wiki/Քուֆթա"
+  - "https://hyurservice.com/en/armenia-travel-blog/where-to-eat-in-yerevan"
+unmodelled:
+  - fact: "Kyufta is a dish of all Armenia that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  Fresh beef, beaten on a stone with a wooden mallet, by the Armenian article, with onion, egg, butter and pepper, boiled and served with butter, or boiled and then fried. It is part of every wedding and great gathering. The kyuftas of Gavar, Vardenis and Etchmiadzin are the best known, by the Armenian article. Ishli kyufta, of meat and bulgur, is a different one.
+  The item, Q752388, is of kofta, the meatball of many countries, of which this is the Armenian one.

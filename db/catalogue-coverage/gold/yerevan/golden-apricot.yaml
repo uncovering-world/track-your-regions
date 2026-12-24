@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: golden-apricot
+ids: {wikidata: Q1414692}
+statements:
+  name: Golden Apricot Yerevan International Film Festival
+  alias: [Golden Apricot, GAIFF, Ոսկե Ծիրան, Golden Apricot International Film Festival]
+  shape: none
+  placed_in: Armenia > Yerevan
+  held_at:
+    - {value: moscow-cinema, source: "https://armenpress.am/en/article/1255477", note: "in 2026, with the Cinema House and the Nairi cinema"}
+    - {value: karen-demirchyan-complex, source: "https://armenpress.am/en/article/1255477", note: "the opening of 2026"}
+  season: {value: "held:07/07", source: "https://en.wikivoyage.org/wiki/Yerevan", note: "a week of July"}
+  occurrence: {from: "2026-07-13", until: "2026-07-19", source: "https://gaiff.am/", note: "the 23rd; its winners were announced on 19 July. The agency has it from 12 July, and the opening on the 13th. The 24th is announced for 11 to 18 July 2027"}
+  website: "https://gaiff.am/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Golden_Apricot_Yerevan_International_Film_Festival"
+  picture: {value: "Gaiff erevan.jpg", note: "its banners on the Moscow Cinema on 17 July 2008"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Golden_Apricot_Yerevan_International_Film_Festival"
+  - "https://hy.wikipedia.org/wiki/Ոսկե_ծիրան"
+  - "https://gaiff.am/"
+  - "https://gaiff.am/tpost/foohoa7bx1-the-23rd-golden-apricot-announces-its-aw"
+  - "https://gaiff.am/about"
+  - "https://armenpress.am/en/article/1255477"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://www.yerevan.am/en/festivals-of-yerevan/"
+unmodelled:
+  - fact: "The Golden Apricot was first held in 2004"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Yerevan's film week, begun by the director Harutyun Khachatryan with the critics Mikayel Stamboltsyan and Susanna Harutyunyan; it was set up in 2003 by Khachatryan's word, in 2004 by its own page. Features, films of the region and shorts compete, and the prizes are a golden and a silver apricot. An award for a life's work, Parajanov's Thaler, is named after the director.
+  Its theme is the crossing of cultures. Atom Egoyan became its president in 2005; in July 2026 the agency calls Khachatryan president. In 2026 it showed 90 films from 40 countries. At the opening apricots are blessed.
+  In 2026 The Currents won the golden apricot, and Inside Amir that of the regional contest. In 2017 the organisers called off a programme with two films on LGBTQ+ themes, and Egoyan was among those who protested.
+  No page read tells how tickets are sold.

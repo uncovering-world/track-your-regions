@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: eetch
+ids: {wikidata: Q5347166}
+statements:
+  name: Eetch
+  alias: [Էտչ, Itch, Metch]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Eetch"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Eetch"
+  picture: {value: "Armenian Eech in Yerevan.jpg", note: "in a restaurant of Yerevan on 3 June 2017"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Eetch"
+  - "https://en.wikipedia.org/wiki/Armenian_cuisine"
+unmodelled:
+  - fact: "Eetch is a dish of all Armenia that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  Fine cracked wheat swollen in the juice of tomatoes, with onion, parsley, peppers, oil and lemon, eaten warm or cold as a starter. It is much like kheyma, raw meat with bulgur, and is called mock kheyma for that; it has no meat.

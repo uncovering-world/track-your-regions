@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dried-fruit
+statements:
+  name: Apricots and dried fruit
+  alias: [Tsiran]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Armenian_cuisine", note: "the apricot bears its name, Prunus armeniaca"}
+  held_at:
+    - {value: gum-market, source: "https://en.wikivoyage.org/wiki/Yerevan", note: "dried fruits, nuts and sweets"}
+  is_class: true
+  picture: {value: "Dried fruit at GUM Market in Yerevan, Armenia.jpg", note: "on 16 May 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Armenian_cuisine"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://en.wikivoyage.org/wiki/Armenia"
+  - "https://www.advantour.com/armenia/yerevan/attractions.htm"
+unmodelled:
+  - fact: "Apricots and dried fruit is a food of all Armenia that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a food of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  Fresh apricots in their season, and all year the dried ones, with peaches filled with nuts and sugar, called alani, and ttu lavash, thin sheets of dried plum, apricot or sour cherry. The GUM market has whole rows of them; its sellers give samples and sell by weight.
+  Botanists named the apricot after Armenia, Prunus armeniaca.

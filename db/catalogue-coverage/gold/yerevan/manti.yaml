@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: manti
+ids: {wikidata: Q262796}
+statements:
+  name: Manti
+  alias: [Մանթի, Monta]
+  shape: none
+  placed_in:
+    - {value: Uzbekistan, source: "https://ru.wikipedia.org/wiki/Манты", note: "steamed, the dough rolled very thin, with sour milk or fried onion; also called kaskoni"}
+    - {value: Tajikistan, source: "https://ru.wikipedia.org/wiki/Манты", note: "with sour milk, cream or butter"}
+    - {value: Kazakhstan, source: "https://ru.wikipedia.org/wiki/Манты", note: "chopped meat, also with pumpkin"}
+    - {value: Kyrgyzstan, source: "https://en.wikipedia.org/wiki/Manti_(food)", note: "with minced lamb; small ones with potato are mayda manti (the Russian article)"}
+    - {value: Turkmenistan, source: "https://ru.wikipedia.org/wiki/Манты"}
+    - {value: China, source: "https://ru.wikipedia.org/wiki/Манты", note: "the Uyghurs' manta, of more than ten kinds"}
+    - {value: Mongolia, source: "https://ru.wikipedia.org/wiki/Манты"}
+    - {value: Afghanistan, source: "https://en.wikipedia.org/wiki/Manti_(food)", note: "mantu, under a yoghurt sauce"}
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Manti_(food)", note: "small and boiled, those of Kayseri above all"}
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Manti_(food)", note: "baked and crisp"}
+    - {value: Bosnia and Herzegovina, source: "https://en.wikipedia.org/wiki/Manti_(food)", note: "as klepe"}
+    - {value: Russia, source: "https://ru.wikipedia.org/wiki/Манты", note: "Tatarstan and Bashkortostan"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Manti_(food)"
+  picture: {value: "Armenian Manti.jpg", note: "Armenian manti in Jerusalem in 2022"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Manti_(food)"
+  - "https://ru.wikipedia.org/wiki/Манты"
+  - "https://en.wikipedia.org/wiki/Armenian_cuisine"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+unmodelled:
+  - fact: "Manti is a dish of Armenia and other countries that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  Tiny open dumplings of thin dough with meat, set close together in a round pan and baked until they crackle, then served with matsun or sour cream, garlic and red pepper, or in a clear broth as mantapour.
+  It is a dish of the western Armenians; in the east khinkali are more common, by the English article. The large steamed manti of Central Asia are the same family, and the item is of all of them.

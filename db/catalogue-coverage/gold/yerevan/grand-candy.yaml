@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grand-candy
+statements:
+  name: Grand Candy Ponchikanots
+  alias: [Ponchikanots, Պոնչիկանոց]
+  shape: point
+  location: {value: {lat: 40.190171, lon: 44.51909}, source: "https://en.wikivoyage.org/wiki/Yerevan"}
+  placed_in: Armenia > Yerevan
+  address: "54 Mashtots Avenue, Yerevan"
+  stood: true
+  use: {value: cafe, source: "https://en.wikivoyage.org/wiki/Yerevan", note: "and a shop of sweets"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Yerevan", note: "10:00-20:00, by the guide's entry of 16 June 2026; very cheap"}
+  visible: something
+  website: "https://grandcandy.am/"
+  picture: {value: "Raffi kojian-AM2000-7501 98.jpg", note: "the corner with its coloured blinds, about 2000"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://hyurservice.com/en/armenia-travel-blog/where-to-eat-in-yerevan"
+  - "https://news.am/en/news/85883"
+  - "https://grandcandy.am/"
+unmodelled:
+  - fact: "Grand Candy keeps other doughnut cafes in Yerevan besides the one at 54 Mashtots Avenue"
+    class: one-of-many-places
+    missing: "a business told as one subject with a list of the addresses it trades at"
+notes: |
+  A cafe for ponchiks, hot doughnuts filled with custard and dusted with sugar; there are chocolate, strawberry and apple ones too. Tea, coffee and cocoa go with them, and the shop sells the firm's sweets and chocolate. It stands at the corner of Mashtots and Koryun, below the Matenadaran.
+  In Soviet times there was a well-liked ponchikanots, a place for ponchiks, in the same rooms, and the sweets firm Grand Candy took it over. A fire damaged the kitchen on 15 December 2011.
+  No page read dates the house or gives the year in which the firm came. The firm itself is another thing and has a Wikidata item of its own.

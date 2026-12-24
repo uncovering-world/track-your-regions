@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: high-fest
+ids: {wikidata: Q54912496}
+statements:
+  name: HIGH FEST
+  alias: [High Fest International Performing Arts Festival]
+  shape: none
+  placed_in: Armenia > Yerevan
+  held_at: {value: yerevan-cascade, source: "https://armenpress.am/en/article/1261873", note: "the opening of 2026, in the open air of the Cafesjian Sculpture Garden"}
+  season: {value: "held:10/10", source: "https://armenpress.am/en/article/1261197", note: "by its days of 2026"}
+  occurrence: {from: "2026-10-01", until: "2026-10-08", source: "https://armenpress.am/en/article/1261197", note: "the 24th; that it opened on 1 October is told by the agency on the 2nd"}
+  picture: {rule: "a performance of HIGH FEST in Yerevan", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://armenpress.am/en/article/1261197"
+  - "https://armenpress.am/en/article/1261873"
+unmodelled:
+  - fact: "HIGH FEST has more shows in Yerevan than its opening at the Cascade, in halls that no page read names"
+    class: one-of-many-places
+    missing: "a festival held in an open set of halls, of which held_at names only those with a file"
+notes: |
+  A week of theatre, dance and street shows by troupes from abroad and from Armenia. In 2026 more than 200 artists came, from China, Italy, the United States, the Czech Republic, Portugal, Romania, Russia, the Netherlands and elsewhere.
+  It opened with Cosmic Journey, an Italian show in the open air. A market for the performing arts, with experts and heads of festivals from abroad, was held beside it for the first time.
+  The European Festivals Association has it on a list of 24 festivals. The ministry of culture and the city support it.
+  No page read tells how tickets are sold.

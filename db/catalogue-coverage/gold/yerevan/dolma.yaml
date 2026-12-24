@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dolma
+ids: {wikidata: Q339193}
+statements:
+  name: Dolma
+  alias: [Tolma, Տոլմա]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Dolma", note: "as tolma, rolled into a tube; with stuffed quinces and apples as Etchmiadzin dolma"}
+    - {value: Azerbaijan, source: "https://en.wikipedia.org/wiki/Dolma", note: "folded into a small parcel"}
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Dolma", note: "the leaves called sarma, stuffed vegetables dolma"}
+    - {value: Greece, source: "https://en.wikipedia.org/wiki/Dolma", note: "as dolmades"}
+    - {value: Cyprus, source: "https://en.wikipedia.org/wiki/Dolma", note: "as koupepia"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Dolma", note: "as dolmeh"}
+    - {value: Syria, source: "https://en.wikipedia.org/wiki/Dolma", note: "as yebra"}
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Dolma", note: "as mahshi"}
+    - {value: Bosnia and Herzegovina, source: "https://en.wikipedia.org/wiki/Dolma", note: "stuffed onions"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Dolma", note: "potoler dorma of Bengal, brought by Armenian merchants"}
+  held_at:
+    - {value: dolmama, source: "https://dolmama.am/", note: "with minced lamb, mountain mint, walnut yoghurt and pomegranate"}
+    - {value: tavern-yerevan, source: "https://www.advantour.com/armenia/yerevan.htm"}
+    - {value: lavash-restaurant, source: "https://www.advantour.com/armenia/yerevan.htm", note: "pasuts tolma too"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dolma"
+  picture: {value: "Yerevan, Armenia Dolma plate July 2026.jpg", note: "in Yerevan on 13 July 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dolma"
+  - "https://hy.wikipedia.org/wiki/Տոլմա"
+  - "https://absolutearmenia.com/cucina-armena/"
+  - "https://hyurservice.com/en/armenia-travel-blog/armenian-cuisine-traditional-dishes-to-try"
+  - "https://dolmama.am/"
+  - "https://www.advantour.com/armenia/yerevan.htm"
+unmodelled:
+  - fact: "Dolma is a dish of Armenia and other countries that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  Vine leaves rolled round minced meat, rice and herbs, with matsun and garlic beside them. In winter cabbage leaves take their place; in summer peppers, tomatoes and aubergines are filled. In Lent there is pasuts tolma, cabbage with seven kinds of grain and pulses.
+  Where it comes from is disputed. The English article ties it above all to the Ottoman court kitchen, and its name to the Turkish for "stuffed"; the food historian Pokhlebkin held it to be Armenian. Armenians and Azerbaijanis each claim it. Azerbaijan's way of making it has been on UNESCO's list since 2017; Armenia has it on a list of its own and holds a festival of it every May, where cooks compete.

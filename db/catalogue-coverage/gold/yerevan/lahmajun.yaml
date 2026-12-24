@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lahmajun
+ids: {wikidata: Q1414887}
+statements:
+  name: Lahmajun
+  alias: [Lahmajo, Լահմաջո, Armenian pizza, Lahmacun]
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Lahmacun", note: "at home in the southeast, with garlic in Antep and onion in Urfa"}
+    - {value: Syria, source: "https://en.wikipedia.org/wiki/Lahmacun", note: "in Aleppo with pomegranate molasses; the oldest recipe is from there"}
+    - {value: Lebanon, source: "https://en.wikipedia.org/wiki/Lahmacun"}
+    - {value: Palestine, source: "https://en.wikipedia.org/wiki/Lahmacun"}
+    - {value: Jordan, source: "https://en.wikipedia.org/wiki/Lahmacun"}
+    - {value: Iraq, source: "https://en.wikipedia.org/wiki/Lahmacun", note: "common in Mosul at any time of day"}
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Lahmacun", note: "as lahmajo, brought to Yerevan in the 1960s"}
+    - {value: Azerbaijan, source: "https://tr.wikipedia.org/wiki/Lahmacun"}
+    - {value: Israel, source: "https://tr.wikipedia.org/wiki/Lahmacun"}
+    - {value: Netherlands, source: "https://en.wikipedia.org/wiki/Lahmacun", note: "as Turkish pizza, rolled up with salad and garlic sauce"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lahmacun"
+  picture: {value: "Apik (Rillieux-la-Pape) - un laghmedjoun arménien et quatre beurek arméniens (2 viande et 2 fromage).jpg", note: "an Armenian one, folded, with four byoreks, in France in June 2023"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lahmacun"
+  - "https://tr.wikipedia.org/wiki/Lahmacun"
+  - "https://hy.wikipedia.org/wiki/Լահմաջո"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://hyurservice.com/en/armenia-travel-blog/where-to-eat-in-yerevan"
+unmodelled:
+  - fact: "Lahmajun is a dish of Armenia and other countries that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+  - fact: "Lahmajun is sold at stands and in small eating houses all over Yerevan"
+    class: one-of-many-places
+    missing: "a food sold at an open set of places, of which held_at names only those with a file"
+  - fact: "Lahmajun came to Yerevan in the 1960s with Armenians from Aleppo"
+    class: first-date
+    missing: "the date a dish is first known in a city; construction is a building's period, and a dish has no field for it"
+notes: |
+  A thin round of dough spread with minced meat, herbs and tomato, baked and eaten hot. Stands and small houses all over Yerevan sell it cheaply; Toon Lahmajo at 23 Teryan Street is one of them.
+  It comes from the Levant, by the English article, and the oldest recipe for it is in a cookbook of 13th-century Aleppo.
+  Armenians who came home from Aleppo brought it to Yerevan in the 1960s. It was at first taken for foreign, a meal of the akhpars, as the repatriates were called.

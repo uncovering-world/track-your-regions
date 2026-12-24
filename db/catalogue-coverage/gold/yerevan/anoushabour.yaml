@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: anoushabour
+statements:
+  name: Anoushabour
+  alias: [Անուշապուր, Anushapur, Armenian Christmas pudding]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Ashure", note: "for New Year and Christmas"}
+  season_rule: {value: "At New Year and at Christmas", source: "https://en.wikipedia.org/wiki/Armenian_cuisine", note: "at Christmas and at Easter by the Armenian article"}
+  picture: {rule: "a bowl of anoushabour with dried fruit and nuts", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ashure"
+  - "https://en.wikipedia.org/wiki/Armenian_cuisine"
+  - "https://hy.wikipedia.org/wiki/Հայկական_խոհանոց"
+  - "https://en.wikivoyage.org/wiki/Armenia"
+unmodelled:
+  - fact: "Anoushabour is a dish of all Armenia that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  A sweet porridge of husked wheat or barley with dried apricots and raisins, sugar and rose water, with almonds, pistachios and pomegranate seeds. It stands in the middle of the New Year's table and is shared with neighbours at Christmas; guests bring it as a gift. Made with doshab, a fruit syrup, in place of honey it is called mariamapur.
+  Turkey's aşure is its sister, eaten in the month of Muharram; the item of that dish is not taken here.

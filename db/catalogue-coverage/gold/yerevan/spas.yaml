@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spas
+ids: {wikidata: Q20508879}
+statements:
+  name: Spas
+  alias: [Սպաս, Tanov apur, Tanapur]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Spas_(soup)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Spas_(soup)"
+  picture: "Спайс.jpeg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Spas_(soup)"
+  - "https://hy.wikipedia.org/wiki/Սպաս_(ապուր)"
+  - "https://absolutearmenia.com/cucina-armena/"
+unmodelled:
+  - fact: "Spas is a dish of all Armenia that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  A soup of matsun with husked wheat, an egg and flour so that it does not curdle, with onion fried in butter and herbs, coriander or mint, put in. It is eaten hot in winter and cold in summer. Rice, bulgur or barley can stand for the wheat.

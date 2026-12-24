@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: in-vino
+statements:
+  name: In Vino
+  shape: point
+  location: {value: {lat: 40.18705, lon: 44.50894}, source: "https://www.openstreetmap.org/node/3550979386", note: "OpenStreetMap's node of the bar"}
+  placed_in: Armenia > Yerevan
+  within: {value: saryan-street, source: "https://evnreport.com/?p=36665", note: "its first wine bar"}
+  address: "6 Saryan Street, Yerevan"
+  founded: {from: "2012", source: "https://evnreport.com/?p=36665"}
+  stood: true
+  use:
+    - {value: shop, until: "2012", source: "https://evnreport.com/?p=36665", note: "of handbags"}
+    - {value: wine bar, from: "2012", source: "https://evnreport.com/?p=36665", note: "a shop too"}
+  access: {value: open, source: "https://hyurservice.com/en/armenia-travel-blog/where-to-eat-in-yerevan", note: "listed in July 2025, with the advice to book a table for the evening. Wikivoyage has it open round the clock, and OpenStreetMap 11:00-24:00"}
+  visible: something
+  website: {value: "https://www.facebook.com/InVinoEVN", source: "https://en.wikivoyage.org/wiki/Yerevan", note: "not opened"}
+  picture: {rule: "the front of In Vino on Saryan Street, or its shelves of wine", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://evnreport.com/?p=36665"
+  - "https://hyurservice.com/en/armenia-travel-blog/where-to-eat-in-yerevan"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://hyurservice.com/en/armenia-travel-blog/yerevan-romantic-places"
+  - "https://www.openstreetmap.org/node/3550979386"
+unmodelled: []
+notes: |
+  The first wine bar of Saryan Street, which the town has since come to call Wine Street. When it opened there was little else in the street but a post office, the painter Saryan's museum and some computer shops, and few people in Armenia drank wine.
+  It began with two shelves of Armenian wine. By the end of 2024 it had about 1,500 wines, 200 of them Armenian. Wine is sold by the bottle and by the glass, with cheese, cold meat and olives; there are coffee and sandwiches too. There are tables outside, pressed close together.
+  No page read dates the house.

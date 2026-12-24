@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: live-jazz
+statements:
+  name: An evening of jazz in Yerevan
+  alias: [Live jazz in a Yerevan club]
+  shape: none
+  is_class: true
+  placed_in: {value: Armenia > Yerevan, source: "https://www.civilnet.am/en/news/789381/jazz-in-armenia/"}
+  season_rule: {value: "Concerts at 20:30, and an open jam session every Monday, at the Ulikhanyan Jazz Club", source: "https://ulikhanyanclub.com/en"}
+  access: {value: open, source: "https://ulikhanyanclub.com/en", note: "tickets for the concerts of 25 to 30 December 2026 were on sale at the Ulikhanyan Jazz Club; no price stands on the page"}
+  picture: {value: "Ulikhanyan Jazz Club – interior and stage.jpg", note: "on 7 November 2022"}
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://www.civilnet.am/en/news/789381/jazz-in-armenia/"
+  - "https://ulikhanyanclub.com/en"
+  - "https://armenpress.am/en/article/1266133"
+  - "https://www.openstreetmap.org/node/9168344355"
+  - "https://www.openstreetmap.org/node/1444518479"
+unmodelled:
+  - fact: "Jazz is played in several clubs of Yerevan, Ulikhanyan and Malkhas among them"
+    class: one-of-many-places
+    missing: "a show given at an open set of places, none of which has a file"
+notes: |
+  Jazz reached the wide public of Armenia with the State Jazz Orchestra of 1938. After the war it was forbidden, and musicians played it under other names and mixed Armenian folk tunes into it; from the 1960s it was free again. Datevik Hovanesian was called the first lady of jazz of the Soviet Union, and Arto Tunçboyacıyan's Armenian Navy Band, born in 1998, led the ethno-jazz that followed.
+  The Ulikhanyan Jazz Club, on Sayat-Nova Avenue by the map, has music every day. On Mondays any musician may come up and play, and some are thirteen years old. In November 2026 it was a founder of an exchange between Armenian clubs and foreign ones. A jazz festival is held in the city each spring.

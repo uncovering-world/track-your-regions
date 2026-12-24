@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: duduk
+ids: {wikidata: Q737917}
+statements:
+  name: Duduk and its music
+  alias: [Duduk, Դուդուկ, Tsiranapogh, Ծիրանափող, Armenian duduk]
+  shape: none
+  placed_in: {value: Armenia, source: "https://en.wikipedia.org/wiki/Duduk", note: "kindred pipes are played in the Caucasus, the Balkans and the Middle East: the balaban, the mey"}
+  held_at: {value: vernissage, source: "https://www.advantour.com/armenia/yerevan/attractions.htm", note: "the pipes are sold on its stalls"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Duduk"
+  picture: {value: "Duduk player Garni (5211685832).jpg", note: "a player at the temple of Garni on 24 September 2010"}
+kinds:
+  intangible-heritage:
+    listed: {from: "2008", source: "https://en.wikipedia.org/wiki/Duduk", note: "UNESCO's Representative List, as the duduk and its music; a masterpiece of the intangible heritage since 2005"}
+sources:
+  - "https://en.wikipedia.org/wiki/Duduk"
+  - "https://hy.wikipedia.org/wiki/Դուդուկ"
+  - "https://ru.wikipedia.org/wiki/Дудук"
+  - "https://hyurservice.com/en/armenia-travel-blog/what-to-bring-from-armenia"
+  - "https://www.advantour.com/armenia/yerevan/attractions.htm"
+unmodelled:
+  - fact: "The duduk is a music of all Armenia that a traveller in Yerevan expects to hear there"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in Armenia it is not listed in Yerevan"
+notes: |
+  A pipe of apricot wood with a wide double reed of cane and a mournful sound, one of the chief symbols of Armenian culture. Two are played together: one has the melody, and the other holds a single note under it, the dum. The player breathes in while air kept in the cheeks goes on sounding.
+  It has been known at least since the 5th century, and some Armenian scholars make it 1,500 years older. The name may come from Turkish or Persian; the Armenian one, tsiranapogh, means apricot pipe. It is heard in a number of Hollywood films.
+  One can buy a duduk at markets, souvenir shops and music shops.

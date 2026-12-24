@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yerevan-mall
+ids: {wikidata: Q16904099}
+statements:
+  name: Yerevan Mall
+  alias: [Երևան Մոլ]
+  shape: area
+  outline: {osm: way/33771226}
+  location: {lat: 40.1556, lon: 44.4994}
+  placed_in: Armenia > Yerevan
+  address: "34/3 Arshakunyats Avenue, Yerevan"
+  stood: {from: "2014-02-20", source: "https://en.wikipedia.org/wiki/Yerevan_Mall"}
+  construction: {from: "2010", until: "2014-02-20", source: "https://hy.wikipedia.org/wiki/Երևան_Մոլ", note: "the project was launched at the end of 2010"}
+  maker: {value: Broadway Malyan, role: architect, source: "https://hy.wikipedia.org/wiki/Երևան_Մոլ", note: "the article names its firm \"Arkhangel\""}
+  use: {value: shopping centre, from: "2014-02-20", source: "https://en.wikipedia.org/wiki/Yerevan_Mall"}
+  access: {value: open, source: "https://yerevanmall.am/", note: "at work in December 2026, by its own page. Wikivoyage has 10:00-22:00"}
+  visible: something
+  website: "https://yerevanmall.am/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yerevan_Mall"
+  picture: {value: "Yerevan Mall0704.jpg", note: "on 30 August 2016"}
+kinds:
+  shopping-centres: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Yerevan_Mall"
+  - "https://hy.wikipedia.org/wiki/Երևան_Մոլ"
+  - "https://yerevanmall.am/"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+unmodelled: []
+notes: |
+  A shopping centre on Arshakunyats Avenue, with a tower at its door. It has 59,000 square metres; the English article has 125 shops and calls it the second largest in the country, and the mall's own page has more than 200 brands.
+  There is a Carrefour hypermarket, opened on 11 March 2015, a KinoPark cinema, opened on 5 December 2015, a hall of games for children called Captain Kid's, and a food court with more than twenty kitchens.
