@@ -1596,8 +1596,8 @@ startup set lost 0.7 kB at best while the entry row grew. What the visitor
 gets for the bytes is the tail: a crowded city's lesser places a click away
 and a shadowed search answer that opens, which the root page's own code
 carries because the region list has no lazy boundary) and a request count of
-60 as errors, the region and card pages' own byte lines (1 300 000 B and 58
-requests for Europe, 2 040 000 B and 104 for the Prado's card: their
+60 as errors, the region and card pages' own byte lines (1 280 000 B and 58
+requests for Europe, 2 025 000 B and 104 for the Prado's card: their
 heaviest runs + 3 %, and the shells' quarter of headroom on the counts;
 1 140 000 B and 1 585 000 B until 2026-10-25, when the run after #2010
 measured 1 161 038 B and 1 604 673 B — Europe's list had grown to 1 977
@@ -1615,8 +1615,9 @@ and 1 220 000 B and 1 930 000 B until 2026-12-26, when `main` measured
 1 267 595 B on Europe and the list cut to the best known 1 259 936 B, and
 1 981 509 B on the Prado's card: a run had brought houses of famous people,
 and what each person did there takes 42 kB of Europe's list and their
-portraits 35 kB. Both lines are 3 % over that run and come down with #3658,
-which takes the 68 kB of coordinates out of the list's rows),
+portraits 35 kB. The wall of photographs (#878) measured 1 240 438 B and
+1 964 025 B the same day, with Discover's code out of the entry chunk, and both
+lines are 3 % over it),
 and every timing at `warn` set wide for a laptop (LCP 2.5 s,
 TBT 1.2 s, CLS 0.02, TTI 3.5 s, score 0.5): the local run's bytes gate, its
 timings inform. Every one of these lines was set on the database the dev stack

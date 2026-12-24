@@ -1,5 +1,5 @@
 /**
- * The row that ends a kind's group where a crowded city leaves places out
+ * The row that ends a kind's group in Discover's list where a crowded city leaves places out
  * (ADR-0172, #2201): "37 shadowed churches", the word explained on hover. A
  * click opens the kind's tail under it, in the same list, and a second click
  * folds it.

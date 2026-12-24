@@ -81,27 +81,24 @@ export interface MarkerData {
 
 /**
  * The kinds of a place a pin shows, in display order: those among the kinds the
- * surface is showing — one kind where it shows one (Discover's `?kind=`), and
- * otherwise every kind but those whose groups the reader folded in Map mode's
- * list (#2777). A row with no `kinds` field, cached from before the field, shows
+ * surface is showing: the one the reader chose, or every one. A row with no `kinds` field, cached from before the field, shows
  * its own; one with an empty list is on no map (#1275) and shows none.
  */
-function shownKinds(
+export function shownKinds(
   exp: Experience,
-  foldedKindNames: ReadonlySet<string>,
   onlyKindId: number | null,
   kindNarrowings: ReadonlyMap<string, Narrowing>,
 ): ShownKind[] {
   const kinds = exp.kinds ?? [{
     kind_id: exp.kind_id, kind_name: exp.kind_name || 'Experiences', kind_priority: exp.kind_priority, type: exp.type,
   }];
-  if (onlyKindId !== null) return kinds.filter(kind => kind.kind_id === onlyKindId);
   // A kind narrowed in the list (#589, #3361) shows only the places it keeps there.
   const keptThere = (kind: { kind_id: number; kind_name: string; type: string | null }) => {
+    if (onlyKindId !== null && kind.kind_id !== onlyKindId) return false;
     const by = kindNarrowings.get(kind.kind_name);
     return by === undefined || keeps(by, { ...kind, marked_lives: exp.marked_lives, person_known_worldwide: exp.person_known_worldwide });
   };
-  return kinds.filter(kind => !foldedKindNames.has(kind.kind_name) && keptThere(kind));
+  return kinds.filter(keptThere);
 }
 
 /** A kind as a pin shows it: which kind, its type there, and where it stands in the kinds' order. */
@@ -234,7 +231,6 @@ function drawOnce(
 export function buildExperienceMarkers(
   experiences: Experience[],
   locationsByExperience: Record<number, ExperienceLocation[]>,
-  foldedKindNames: ReadonlySet<string>,
   onlyKindId: number | null = null,
   kindNarrowings: ReadonlyMap<string, Narrowing> = NOT_ONE_NARROWED,
   grounds: Readonly<Record<number, HeldGround>> = NO_GROUNDS,
@@ -253,7 +249,7 @@ export function buildExperienceMarkers(
   for (const exp of experiences) {
     // One pin per place, drawn while any of its kinds is shown, in the colours
     // of the kinds it shows (#1245, #1262).
-    const kinds = shownKinds(exp, foldedKindNames, onlyKindId, kindNarrowings);
+    const kinds = shownKinds(exp, onlyKindId, kindNarrowings);
     if (kinds.length === 0) continue;
 
     const locations = locationsByExperience[exp.id];
@@ -277,6 +273,14 @@ export function buildExperienceMarkers(
   }));
 }
 
+/** The kind a place takes its colour from: the first shown, or, for the selected place, the first it has. */
+function kindDrawnAs(
+  exp: Experience, onlyKindId: number | null, kindNarrowings: ReadonlyMap<string, Narrowing>, isSelected: boolean,
+): ShownKind | undefined {
+  const [shown] = shownKinds(exp, onlyKindId, kindNarrowings);
+  return shown ?? (isSelected ? shownKinds(exp, null, NOT_ONE_NARROWED)[0] : undefined);
+}
+
 /**
  * The places drawn as their outline or line (#2652), under the same rule as
  * their pins: while one of their kinds is shown, in the colour their pin takes.
@@ -284,15 +288,18 @@ export function buildExperienceMarkers(
  * pins over it, and each of its places standing on its own outline as that
  * outline, among the places its pins are drawn for (ADR-0242): the Berlin
  * Modernism Housing Estates are seven outlines, never one.
+ *
+ * The selected place is drawn whatever kind is chosen: a search opens one of another kind,
+ * and near its own ground it has no other mark.
  */
 export function buildGroundedPlaces(
   experiences: Experience[],
   grounds: Readonly<Record<number, HeldGround>>,
   locationsByExperience: Readonly<Record<number, ExperienceLocation[]>>,
-  foldedKindNames: ReadonlySet<string>,
   onlyKindId: number | null = null,
   kindNarrowings: ReadonlyMap<string, Narrowing> = NOT_ONE_NARROWED,
   wholly: number | null = null,
+  selectedId: number | null = null,
 ): GroundedPlace[] {
   const drawn = new Map<number, GroundedPlace>();
   // Drawn once the view has read its outline or line, its pin until then
@@ -310,7 +317,7 @@ export function buildGroundedPlaces(
     drawn.set(place.placeId, { ...place, ...(alsoOf.length > 0 ? { alsoOf } : {}), ground: { ...ground, geometry: ground.geometry } });
   };
   for (const exp of experiences) {
-    const [first] = shownKinds(exp, foldedKindNames, onlyKindId, kindNarrowings);
+    const first = kindDrawnAs(exp, onlyKindId, kindNarrowings, exp.id === selectedId);
     if (!first) continue;
     const color = experienceColor(first.kind_id, first.type);
     const kindName = placeKindNames(exp);

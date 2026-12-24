@@ -44,6 +44,8 @@ interface ExperienceContextType {
   // Experiences for current region
   experiences: Experience[];
   experiencesLoading: boolean;
+  /** Asks again for the region's list; null unless the read failed and there is no list to show. */
+  retryExperiences: (() => void) | null;
   /** Whether the caller may curate the region itself — add to it, see what it rejected (#613). */
   curatesRegion: boolean;
   totalExperiences: number;
@@ -95,15 +97,15 @@ interface ExperienceContextType {
   /** A place by id: one the list holds, or one a tail read holds (`useRegionTail`). */
   getExperienceById: (id: number) => Experience | undefined;
 
-  /** The kinds whose groups the reader folded in the list: the map leaves their pins out (#2777). */
-  foldedKindNames: Set<string>;
-  setFoldedKindNames: (names: Set<string>) => void;
+  /** What of the region's places the list and the map show; `useShownPlaces` applies it. */
+  placeFilter: PlaceFilter;
+  setPlaceFilter: (change: Partial<PlaceFilter>) => void;
 
-  /** What each kind's group is narrowed to, by kind name (#589, #3361), only while the kind still offers it; a kind absent from it shows every place. */
+  /** What each kind is narrowed to, by kind name (#589, #3361), only while the kind still offers it; a kind absent from it shows every place. */
   kindNarrowings: ReadonlyMap<string, Narrowing>;
   /** Per kind name, its id, what its places offer to narrow by and how many places it holds (`kindTypeIndex`). */
   kindTypeIndex: ReadonlyMap<string, KindTypeEntry>;
-  /** Change what one kind's group is narrowed to: its type, or whether only people known worldwide are left. */
+  /** Change what one kind is narrowed to: its type, or whether only people known worldwide are left. */
   narrowKind: (kindName: string, to: Narrowing) => void;
 
   /**
@@ -145,6 +147,19 @@ export interface ArtworkPreview {
 /** Nobody's portrait: one shared instance, as for the narrowings below. */
 const NO_PORTRAITS: Readonly<Record<string, PersonPortrait>> = {};
 
+/** Which of a region's places are shown: one kind or every one, and what is left out of them. */
+export interface PlaceFilter {
+  kindId: number | null;
+  /** Only the places the traveller has not been to. */
+  notSeen: boolean;
+  /** Only those that arrived since the traveller was last here. */
+  onlyNew: boolean;
+  /** Only those whose name holds what was typed. */
+  name: string;
+}
+
+const EVERY_PLACE: PlaceFilter = { kindId: null, notSeen: false, onlyNew: false, name: '' };
+
 /** No kind narrowed: one shared instance, so an unchanged choice keeps its identity. */
 const NO_NARROWINGS: ReadonlyMap<string, Narrowing> = new Map();
 
@@ -182,7 +197,9 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   const selectedExperienceId = onAddressedRegion ? address.experienceId : null;
   const selectedPointId = selectedExperienceId !== null ? (address?.pointId ?? null) : null;
   const [flyToExperienceId, setFlyToExperienceId] = useState<number | null>(null);
-  const [foldedKindNames, setFoldedKindNames] = useState<Set<string>>(new Set());
+  // Held for the region it was set in, as the narrowings under it are.
+  const [filterFor, setFilterFor] = useState<{ regionId: number | null; filter: PlaceFilter } | null>(null);
+  const placeFilter = filterFor !== null && filterFor.regionId === regionId ? filterFor.filter : EVERY_PLACE;
   // Held for the region it was chosen in, as the view below is: a type chosen in
   // Lazio says nothing about Toscana's list, and carrying it over would narrow the
   // new list for the render before anything reset it.
@@ -195,6 +212,15 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
       return { regionId, kinds: next };
     });
   }, [regionId]);
+  const setPlaceFilter = useCallback((change: Partial<PlaceFilter>) => {
+    setFilterFor(prev => ({
+      regionId, filter: { ...(prev !== null && prev.regionId === regionId ? prev.filter : EVERY_PLACE), ...change },
+    }));
+    // A type is chosen within the one kind on screen, and is not kept once that kind is left: nothing would show it.
+    if (change.kindId !== undefined && change.kindId !== placeFilter.kindId) {
+      setNarrowedFor(prev => prev && { ...prev, kinds: new Map([...prev.kinds].map(([name, by]) => [name, { ...by, type: null }])) });
+    }
+  }, [regionId, placeFilter.kindId]);
   const [artworkPreview, setArtworkPreview] = useState<ArtworkPreview | null>(null);
   // Held for the region it was measured in: a view belongs to the map that was
   // showing that region, and carrying it into the next one would filter the new
@@ -210,7 +236,9 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   // today's, or as of the year the traveller set (#2653), whose sections add
   // what was not yet listed.
   const listYear = usePastYear();
-  const { data, isLoading } = useQuery(regionListQuery(regionId, listYear));
+  const { data, isLoading, isError, refetch } = useQuery(regionListQuery(regionId, listYear));
+  const listFailed = isError && data === undefined;
+  const retryExperiences = useMemo(() => (listFailed ? () => { void refetch(); } : null), [listFailed, refetch]);
   const sections = useMemo(() => (data ? sectionRows(data) : undefined), [data]);
 
   const listed = useMemo(() => data?.experiences || [], [data?.experiences]);
@@ -256,8 +284,8 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   const experiences = useMemo(() => (pastCard === null ? listed : [...listed, pastCard]), [listed, pastCard]);
   // What each kind offers to narrow by, off the region's whole list, and the choices
   // that still hold against it: the list and the map read the one answer (#589).
-  // The rows the list groups: a curator's answer also carries rejected places, which
-  // no group lists, so they offer no chip and count toward none.
+  // A curator's answer also carries rejected places, which the list folds away:
+  // they offer nothing to narrow by and count toward no kind.
   const typeIndex = useMemo(
     () => kindTypeIndex(experiences.filter(exp => !exp.is_rejected), chosenNarrowings), [experiences, chosenNarrowings],
   );
@@ -366,6 +394,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   const value = useMemo<ExperienceContextType>(() => ({
     experiences,
     experiencesLoading: isLoading,
+    retryExperiences,
     curatesRegion: data?.curatesRegion ?? false,
     totalExperiences: data?.total || 0,
     noLonger,
@@ -384,8 +413,8 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     triggerFlyTo,
     clearFlyTo,
     getExperienceById,
-    foldedKindNames,
-    setFoldedKindNames,
+    placeFilter,
+    setPlaceFilter,
     kindNarrowings,
     kindTypeIndex: typeIndex,
     narrowKind,
@@ -395,7 +424,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     portraits: data?.portraits ?? NO_PORTRAITS,
     artworkPreview,
     setArtworkPreview,
-  }), [data, isLoading, experiences, noLonger, regionId, isExploring, viewBounds, setViewBounds, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, flyToExperienceId, triggerFlyTo, clearFlyTo, getExperienceById, foldedKindNames, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, artworkPreview]);
+  }), [data, isLoading, retryExperiences, experiences, noLonger, regionId, isExploring, viewBounds, setViewBounds, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, flyToExperienceId, triggerFlyTo, clearFlyTo, getExperienceById, placeFilter, setPlaceFilter, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, artworkPreview]);
 
   return (
     <ExperienceContext.Provider value={value}>

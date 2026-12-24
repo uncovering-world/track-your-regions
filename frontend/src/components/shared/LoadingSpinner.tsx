@@ -17,7 +17,7 @@ interface LoadingSpinnerProps {
 export function LoadingSpinner({ size, padding = 3 }: LoadingSpinnerProps) {
   return (
     <Box sx={{ display: 'flex', justifyContent: 'center', p: padding }}>
-      <CircularProgress size={size} />
+      <CircularProgress size={size} aria-label="Loading" />
     </Box>
   );
 }

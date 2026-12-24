@@ -2,8 +2,7 @@
  * One place's row on an open card, and the way a curator gets from it to the
  * correction.
  *
- * The memo that keeps a hover from re-rendering the region is pinned in
- * `hoverIsolation.test.tsx`; what this pins is the affordance: offered only where
+ * What this pins is the affordance: offered only where
  * the card hands in `onCorrect`, named for the place so a list of thirty is usable
  * by ear, and present on a place outside the region too — it is still a place a
  * curator is looking at.

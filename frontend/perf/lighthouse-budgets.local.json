@@ -12,7 +12,7 @@
         "resource-summary:total:size": [
           "error",
           {
-            "maxNumericValue": 1300000
+            "maxNumericValue": 1280000
           }
         ],
         "resource-summary:total:count": [
@@ -33,7 +33,7 @@
         "resource-summary:total:size": [
           "error",
           {
-            "maxNumericValue": 2040000
+            "maxNumericValue": 2025000
           }
         ],
         "resource-summary:total:count": [

@@ -1,0 +1,32 @@
+/** The way to the whole region stands while the map hides any of it, what is folded too. */
+
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { ListScope } from './ListScope';
+
+const at = (over: Partial<Parameters<typeof ListScope>[0]>) =>
+  render(<ListScope listed={12} total={12} followsMap hidesFolded={false} onToggle={vi.fn()} {...over} />);
+
+describe('ListScope', () => {
+  it('offers nothing while the map shows all of it', () => {
+    at({});
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('stands with nothing to list only while folded places are off the map, and counts nothing', () => {
+    const { container } = at({ listed: 0, total: 0 });
+    expect(container).toBeEmptyDOMElement();
+    at({ listed: 0, total: 0, hidesFolded: true });
+    expect(screen.getByRole('button', { name: 'List the whole region' })).toBeInTheDocument();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['places are off the map', { listed: 3 }, 'List all 12'],
+    ['only folded places are off the map', { hidesFolded: true }, 'List the whole region'],
+    ['the whole region is listed', { followsMap: false }, 'Only those on the map'],
+  ])('offers the other answer when %s', (_, over, name) => {
+    at(over);
+    expect(screen.getByRole('button', { name })).toBeInTheDocument();
+  });
+});

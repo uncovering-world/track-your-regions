@@ -3,7 +3,7 @@
  * the region's list, read on their own and never mixed into it.
  *
  * Held by the experience provider, because two surfaces read it: the list,
- * which ends a kind's group with a folded row that opens the kind's tail in
+ * which ends with a folded row per crowded kind that opens the kind's tail in
  * place, and the map, which draws the open tails' places. Each kind's tail is
  * read when it is opened and not before, and cached as the list is.
  *
@@ -12,9 +12,8 @@
  * Lazio). The list does not hold it, so before the provider drops the card as
  * one the region does not hold, the tail is asked: the open tails first, then
  * `lookupKindId`'s tail, or every kind's at once where none is given. A place found there is the open card — `card` —
- * and its kind's tail is opened for it once, as the list opens a card's group
- * once (`expansionForSelection`), so a reader who folds it afterwards is not
- * overruled.
+ * and its kind's tail is opened for it once, so a reader who folds
+ * it afterwards is not overruled.
  *
  * **A tail is today's**, whatever year the lists are read as of (ADR-0172), and
  * so are the marks its rows arrive with. As of a past year a row keeps only

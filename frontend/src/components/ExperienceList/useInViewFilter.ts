@@ -1,11 +1,6 @@
 /**
- * The list's half of #553: which rows the map's view leaves, and the way back.
- *
- * A hook rather than a block inside `ExperienceList` because it carries four
- * decisions of its own — what the view holds, what it hides, whether the counts
- * should say "of N", and whether this reader has asked for the region back — and
- * the component that renders the rows is already at the complexity the linter
- * allows.
+ * What of a region's list the map shows (#553), unless the reader asks for the whole region or
+ * looks for a place by its name.
  */
 
 import { useEffect, useMemo, useState } from 'react';
@@ -15,22 +10,14 @@ import { experienceIdsInView } from './inView';
 import type { MapView } from '../../utils/viewBounds';
 import { GROUNDS_SETTLE_MS, useGroundShapes } from '../../hooks/useGroundsInView';
 import { questionForView } from '../experienceMarkers/groundsView';
-import { rowsByKindName } from './kindRows';
 
 const NO_GROUNDS: Readonly<Record<number, PlaceGround>> = {};
 
 export interface InViewFilter {
-  /** The rows to render: the view's, or the region's when the reader asked. */
+  /** The rows to list: those on the map, or the region's. */
   listedExperiences: Experience[];
-  /** How many of the region's the view is hiding — zero when it hides nothing. */
-  outsideView: number;
-  /** True while the rows are a subset, which is what makes "12 of 47" worth printing. */
-  isFiltered: boolean;
-  /** Whether this reader has asked for the whole region back, in this region. */
-  showWholeRegion: boolean;
-  toggleWholeRegion: () => void;
-  /** Each kind's whole-region count, for the "of N" half of a header. */
-  totalByKind: Map<string, number>;
+  followsMap: boolean;
+  toggleFollowsMap: () => void;
 }
 
 export function useInViewFilter(
@@ -38,13 +25,7 @@ export function useInViewFilter(
   locationsByExperience: Record<number, ExperienceLocation[]>,
   viewBounds: MapView | null,
   regionId: number | null,
-  /**
-   * The open row, which stays listed wherever the camera goes.
-   *
-   * A reader who opened a row is reading it; a pan that drifts its last pin off
-   * screen would close what they are in the middle of, and the row carries the
-   * only control that takes them back to it.
-   */
+  /** The open place, listed wherever the camera goes: the way back from its page lands on it. */
   selectedExperienceId: number | null,
   /**
    * Where the region's places stand on their own outlines or lines, from the
@@ -52,14 +33,12 @@ export function useInViewFilter(
    * question the map asks, which the cache answers once for both (#2782).
    */
   groundsByExperience: Readonly<Record<number, PlaceGround>> = NO_GROUNDS,
+  /** A name is being looked for, which is a question about the whole region. */
+  isNamed = false,
 ): InViewFilter {
-  // Stored as *which region* the ask was made in, the same shape as a tail's
-  // or a section's open kinds (`useRegionTail`, `useNoLonger`) and for the same
-  // reason: it answers "let me see the rest of this place", a question about this place rather than a standing preference,
-  // and an effect-based reset leaves one render where the flag belongs to the
-  // region before.
-  const [shownFor, setShownFor] = useState<number | null>(null);
-  const showWholeRegion = shownFor !== null && shownFor === regionId;
+  // Held as the region it was asked in: a question about this region, not a standing preference.
+  const [wholeIn, setWholeIn] = useState<number | null>(null);
+  const followsMap = !isNamed && (wholeIn === null || wholeIn !== regionId);
 
   // Asked as the map asks it (`useGroundsInView`): once the view has settled,
   // and held while it covers the view, so the two ask one question and a
@@ -67,52 +46,19 @@ export function useInViewFilter(
   const [groundsQuery, setGroundsQuery] = useState<GroundsQuery | null>(null);
   useEffect(() => {
     const timer = setTimeout(
-      () => setGroundsQuery(held => (viewBounds ? questionForView(held, viewBounds.zoom, viewBounds) : null)),
+      () => setGroundsQuery(held => (viewBounds && followsMap ? questionForView(held, viewBounds.zoom, viewBounds) : null)),
       GROUNDS_SETTLE_MS,
     );
     return () => clearTimeout(timer);
-  }, [viewBounds]);
+  }, [viewBounds, followsMap]);
   const shapes = useGroundShapes(regionId, false, groundsQuery);
   const grounds = useMemo(() => withShapes(groundsByExperience, shapes), [groundsByExperience, shapes]);
 
-  const idsInView = useMemo(
-    () => (viewBounds
-      ? experienceIdsInView(activeExperiences, locationsByExperience, viewBounds, grounds)
-      : null),
-    [viewBounds, activeExperiences, locationsByExperience, grounds],
-  );
+  const listedExperiences = useMemo(() => {
+    if (!followsMap || !viewBounds) return activeExperiences;
+    const inView = experienceIdsInView(activeExperiences, locationsByExperience, viewBounds, grounds);
+    return activeExperiences.filter(exp => inView.has(exp.id) || exp.id === selectedExperienceId);
+  }, [followsMap, viewBounds, activeExperiences, locationsByExperience, grounds, selectedExperienceId]);
 
-  // A place counts once in each of its kinds, as its rows do (#1245).
-  const totalByKind = useMemo(() => rowsByKindName(activeExperiences), [activeExperiences]);
-
-  const isFiltered = idsInView !== null && !showWholeRegion;
-  const listedExperiences = useMemo(
-    () => (isFiltered && idsInView
-      ? activeExperiences.filter(exp => idsInView.has(exp.id) || exp.id === selectedExperienceId)
-      : activeExperiences),
-    [isFiltered, idsInView, activeExperiences, selectedExperienceId],
-  );
-
-  // What the view is hiding, which is not the same as what it does not hold: the
-  // open row is listed even when its last pin has drifted off screen, so counting
-  // it as hidden would offer to bring back something already on the page — at
-  // worst "1 more in this region — show it" above the very row it means.
-  //
-  // Derived from `idsInView` rather than from `listedExperiences.length`, so it
-  // stays true while the reader is looking at the whole region: that is when the
-  // notice offers to hide it again, and a zero would take the way back away.
-  const exemptedFromView = idsInView !== null
-    && selectedExperienceId !== null
-    && !idsInView.has(selectedExperienceId)
-    && activeExperiences.some(exp => exp.id === selectedExperienceId)
-    ? 1 : 0;
-
-  return {
-    listedExperiences,
-    outsideView: idsInView ? activeExperiences.length - idsInView.size - exemptedFromView : 0,
-    isFiltered,
-    showWholeRegion,
-    toggleWholeRegion: () => setShownFor(showWholeRegion ? null : regionId),
-    totalByKind,
-  };
+  return { listedExperiences, followsMap, toggleFollowsMap: () => setWholeIn(followsMap ? regionId : null) };
 }

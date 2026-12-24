@@ -5,7 +5,7 @@
 
 import { getContrastRatio } from '@mui/material/styles';
 import { describe, expect, it } from 'vitest';
-import { DARK, HOVERED_PLACE, LIGHT, MAP, OPEN_PLACE } from './tokens';
+import { DARK, HOVERED_PLACE, LIGHT, MAP, OPEN_PLACE, PHOTO_SCRIM } from './tokens';
 
 describe.each([['light', LIGHT], ['dark', DARK]] as const)('in the %s theme', (_, t) => {
   const surfaces = [t.ground, t.panel, t.raised, t.wash, t.washStrong];
@@ -32,6 +32,12 @@ describe.each([['light', LIGHT], ['dark', DARK]] as const)('in the %s theme', (_
       expect(getContrastRatio(t.focus, surface)).toBeGreaterThanOrEqual(3);
     }
   });
+});
+
+it('a white ring is seen on a photograph, whose own colour may be white', () => {
+  const [r, g, b, alpha] = PHOTO_SCRIM.match(/[\d.]+/g)!.map(Number);
+  const over = (channel: number) => Math.round(channel * alpha + 255 * (1 - alpha));
+  expect(getContrastRatio('#ffffff', `rgb(${over(r)}, ${over(g)}, ${over(b)})`)).toBeGreaterThanOrEqual(3);
 });
 
 describe.each(['light', 'dark'] as const)('on the %s map', (mode) => {

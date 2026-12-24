@@ -204,8 +204,7 @@ describe('the windowed Discover card list', () => {
   it('memoises the row, so a hover elsewhere cannot re-render it', () => {
     // The subscription makes a hover cheap; the memo is what keeps the list's
     // own renders from reaching every mounted row's card. Unwrap it and every
-    // test here still passes while the hover reaches everything again — which
-    // is how the map-mode list regressed once (`hoverIsolation.test.tsx`).
+    // test here still passes while the hover reaches everything again.
     const isMemo = (component: unknown) =>
       (component as { $$typeof: symbol }).$$typeof === Symbol.for('react.memo');
     expect(isMemo(DiscoverExperienceRow)).toBe(true);

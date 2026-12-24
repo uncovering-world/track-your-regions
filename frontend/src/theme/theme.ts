@@ -246,6 +246,8 @@ export function createAppTheme(mode: ThemeMode) {
           // version of this was written the other way and emitted no outline at all,
           // which is the same silent failure the rule exists to prevent.
           root: ({ theme }: { theme: Theme }) => ({
+            // A button that holds bare words is set in the page's face, not the browser's own.
+            fontFamily: FACE,
             '&.Mui-focusVisible': {
               outline: `3px solid ${theme.palette.focus}`,
               outlineOffset: 2,

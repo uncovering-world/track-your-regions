@@ -53,6 +53,12 @@ export interface Tokens {
   freshTint: string;
 }
 
+/**
+ * Under a white mark that stands on a photograph, in both themes: a photograph is as bright by night.
+ * White reads on it at 3:1 over a white picture (`tokens.test.ts`).
+ */
+export const PHOTO_SCRIM = 'rgba(20, 30, 34, 0.55)';
+
 export const LIGHT: Tokens = {
   ground: '#f5f5f1',
   panel: '#ffffff',

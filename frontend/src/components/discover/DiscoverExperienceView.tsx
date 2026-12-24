@@ -69,8 +69,6 @@ function pointsOf(places: ReadonlyArray<{ lng: number; lat: number }>): GeoJSON.
   };
 }
 
-/** Discover shows one kind at a time, so the builder's filter has nothing to do. */
-const NO_KIND_FILTER: Set<string> = new Set();
 
 interface DiscoverExperienceViewProps {
   activeView: ActiveView | null;
@@ -479,14 +477,14 @@ export function DiscoverExperienceView({
       // (ADR-0028 decision 1, #558). Clusters of places are the honest thing to
       // cluster: a cluster of property locators counted sites nobody could visit.
       const markers = buildExperienceMarkers(
-        visibleExperiences, locationsByExperience, NO_KIND_FILTER,
+        visibleExperiences, locationsByExperience,
         // A kind's view draws every pin in that kind's colour (#1262).
         activeView?.kindId ?? null, undefined, drawnGrounds.grounds);
       // An area or a line as itself from its zoom (#2652), the selected one too,
       // stronger: its outline is what the reader selected (#2763).
       const ground = map.getSource(SOURCE_GROUND) as maplibregl.GeoJSONSource | undefined;
       ground?.setData(buildGroundFeatures(buildGroundedPlaces(
-        drawnGrounds.rows, drawnGrounds.grounds, groundPlaces, NO_KIND_FILTER, activeView?.kindId ?? null,
+        drawnGrounds.rows, drawnGrounds.grounds, groundPlaces, activeView?.kindId ?? null,
         undefined, selectedExperienceId,
       ), selectedExperienceId));
 

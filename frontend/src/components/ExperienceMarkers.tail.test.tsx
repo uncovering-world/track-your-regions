@@ -31,6 +31,7 @@ vi.mock('react-map-gl/maplibre', () => ({
   Layer: () => <div />,
 }));
 vi.mock('./experienceMarkers/useMarkerInteractions', () => ({ useMarkerInteractions: () => {} }));
+vi.mock('../hooks/useVisitedExperiences', () => ({ useVisitedExperiences: () => ({ visitedStatusOf: () => 'not_visited' }) }));
 vi.mock('../hooks/useExperienceContext', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../hooks/useExperienceContext')>()),
   useExperienceContext: () => ({
@@ -41,7 +42,8 @@ vi.mock('../hooks/useExperienceContext', async (importOriginal) => ({
     flyToExperienceId: null,
     clearFlyTo: () => {},
     getExperienceById: (id: number) => state.tailPlaces.find(place => place.id === id),
-    foldedKindNames: new Set<string>(),
+    placeFilter: { kindId: null, notSeen: false, onlyNew: false, name: '' },
+    kindNarrowings: new Map(),
     noLonger: { shown: [] },
     tail: { places: new Map([[5, state.tailPlaces]]) },
     tailPoints: state.tailPoints,
