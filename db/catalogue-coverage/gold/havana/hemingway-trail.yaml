@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hemingway-trail
+statements:
+  name: The Hemingway trail
+  alias: [Ruta Hemingway, Hemingway route]
+  shape: none
+  placed_in: Cuba > Havana
+  access: {value: open, source: "https://www.civitatis.com/en/havana/hemingway-cuba-guided-tour/", note: "each place on its own, or with a guide and a driver, four hours from 9:00, from 51 euros at Civitatis (last review of 9 March 2025); Prensa Latina called the round much in demand on 24 July 2026. A traveller of that tour did not get into the museum, and had a first booking cancelled because fewer than four people had booked"}
+  picture: {value: "Memorial to Ernest Hemingway in the fishing village of Cojimar, Cuba LCCN2010638901.tif", note: "the writer's bust at Cojímar, in November 2010"}
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://www.prensa-latina.cu/2026/07/24/la-ruta-hemingway-en-cuba-siempre-latente/"
+  - "https://www.civitatis.com/en/havana/hemingway-cuba-guided-tour/"
+  - "https://www.plenglish.com/?p=243089"
+  - "https://en.cibercuba.com/noticias/2023-12-12-u1-e129488-s27061-estados-unidos-aprueba-fondo-economico-restaurar-casa"
+unmodelled: []
+notes: |
+  A round of the places in and near Havana where Ernest Hemingway lived, drank and fished; he first came on 1 April 1928, and lived in Cuba for more than twenty years.
+  No page read tells of a marked way, and the pages differ on what belongs to it.
+  Prensa Latina, on 24 July 2026, calls it much in demand, above all with visitors from the United States, and lists the bay of Havana, Old Havana, the
+  Hotel Ambos Mundos, El Floridita, Las Terrazas de Cojímar, the old Hatuey brewery, the Marina Hemingway, Finca Vigía, and the cays Mégano
+  and Coco, the second in the province of Ciego de Ávila.
+  The guided tour sold by Civitatis goes to the Marina Hemingway, then Fusterlandia, the village of Cojímar with a rum at La Terraza and the writer's bust, La Bodeguita del Medio
+  and last El Floridita. It leaves out Finca Vigía.
+  The stops with a file say so from their own side: Finca Vigía, Cojímar and La Terraza, and in the city the
+  Hotel Ambos Mundos, El Floridita, La Bodeguita del Medio and the Marina Hemingway. No page gives an order for the whole, so none is
+  stated. In the Hotel Ambos Mundos it is room 511 that is shown, though it has nothing truly historical in it, by Prensa Latina.

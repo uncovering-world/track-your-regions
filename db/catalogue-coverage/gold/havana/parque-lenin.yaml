@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-lenin
+ids: {wikidata: Q18392370}
+statements:
+  name: Parque Lenin
+  alias: [Lenin Park]
+  shape: area
+  location: {lat: 23.02361, lon: -82.35694}
+  placed_in: Cuba > Havana
+  construction:
+    - {from: "1969", until: "1972", source: "https://en.wikipedia.org/wiki/Parque_Lenin", note: "begun at the urging and under the eye of Celia Sánchez"}
+    - {from: "1984", until: "1984", source: "https://www.ecured.cu/Parque_Lenin", note: "the monument to Lenin"}
+  stood: {from: "1972-04-22", source: "https://www.prensa-latina.cu/2026/03/25/parque-lenin-de-cuba-cerca-de-sus-54-anos/", note: "the day it opened, Lenin's birthday"}
+  maker:
+    - {value: Antonio Quintana Simonetti, role: architect, source: "https://en.cibercuba.com/noticias/2026-04-14-u1-e42839-s27061-nid325840-cubana-visita-parque-lenin-encontro-dejo-palabras", note: "of the whole; he also had a part in the monument to Lenin, by https://www.ecured.cu/Parque_Lenin"}
+    - {value: Lev Kerbel, role: artist, source: "https://www.ecured.cu/Parque_Lenin", note: "the monument to Lenin"}
+    - {value: Juan Tosca, role: architect, source: "https://www.ecured.cu/Parque_Lenin", note: "the building system of the park, and with Selma Soto one of its restaurants"}
+    - {value: René Portocarrero, role: artist, source: "https://www.ecured.cu/Parque_Lenin", note: "the stained glass of the restaurant Las Ruinas"}
+  access: {value: open, source: "https://www.prensa-latina.cu/2026/03/25/parque-lenin-de-cuba-cerca-de-sus-54-anos/", note: "an open park, praised for its calm on 25 March 2026. EcuRed, undated, has it open from Wednesday to Friday at 11:00 and at weekends at 10:00. A singer filmed the ruins of its theatre and rodeo there in December 2026, by https://www.cubaheadlines.com/articles/347159"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Parque_Lenin"
+  picture: {value: "MonumentoLenin-2.jpg", note: "the monument to Lenin"}
+  outline: {osm: way/255992510}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Parque_Lenin"
+  - "https://es.wikipedia.org/wiki/Parque_Lenin"
+  - "https://www.ecured.cu/Parque_Lenin"
+  - "https://www.prensa-latina.cu/2026/03/25/parque-lenin-de-cuba-cerca-de-sus-54-anos/"
+  - "https://en.cibercuba.com/noticias/2026-04-14-u1-e42839-s27061-nid325840-cubana-visita-parque-lenin-encontro-dejo-palabras"
+  - "https://www.cubaheadlines.com/articles/347159"
+  - "https://www.directoriocubano.info/?p=115250"
+  - "https://en.cibercuba.com/node/305859"
+unmodelled:
+  - fact: "The amphitheatre and the rodeo of Parque Lenin stood in ruins in December 2026, and most rides of its amusement park Mariposa are out of use"
+    class: part-state
+    missing: "the state of parts of a place that is itself open"
+notes: |
+  A wide park of woods and lawns south of the city, in Arroyo Naranjo, once the Sunday outing of Havana's families. Some 80,000 grown trees were planted on poor land that had to be
+  given new soil, round a small reservoir. Its size is 472 hectares by CiberCuba, 670 by the English article and EcuRed, and 765 by its managers.
+  Fidel Castro had the idea on a visit to the dam nearby.
+  Restaurants, a theatre with a floating stage, an aquarium, pools, a rodeo and a steam train went with it. When it reopened in April 2022, after the
+  pandemic, six of the 17 rides worked, and within a year none.
+  On 26 July 2025 three rides, the pirate ship, the elephant and the dinosaur, were put back in use, and its director named the pools, the rodeo and more than nine restaurants as open.
+  In April 2026 a visitor found it more like a cemetery than a park. On 3 December 2026 the singer Athanai was reported with videos of the theatre and the rodeo: nothing left.
+  Prensa Latina, in March 2026, still called it a haven of quiet, green and colour, and wrote that much of what it had offered is hit by the state of the economy.
+  The Spanish article has the park as closed to the public; no page of 2025 or 2026 read says so.
+  The train from the Central Station to ExpoCuba stopped at its pool in July 2025.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: guanabo
+ids: {wikidata: Q3118720}
+statements:
+  name: Guanabo
+  alias: [Playa Guanabo]
+  shape: area
+  location: {lat: 23.16472, lon: -82.13917}
+  placed_in: Cuba > Havana
+  part_of: {value: playas-del-este, role: section, source: "https://cubadecentel.com/havanaENG/playas_del_este/playas_del_esteENG1.htm", note: "the sixth from Havana"}
+  founded: {from: "1803-07-26", source: "https://www.ecured.cu/Guanabo", note: "as Santa Ana de Guanabo, 2 km inland, today Guanabo Viejo or Caserío Guanabo; the English article says 1800. The seaside town of today is of the 20th century"}
+  access: {value: open, source: "https://www.roughguides.com/articles/best-beaches-havana-cuba/", note: "30 to 40 minutes by taxi (page of January 2025). A shared taxi from the Parque de la Fraternidad cost 1,000 Cuban pesos in February 2026, by https://en.cibercuba.com/noticias/2026-02-16-u1-e199370-s27061-nid320975-sube-precio-pasajes-habana-hacia-provincias-cuanto. In the summer of 2025 a beach train ran here, by https://en.cibercuba.com/node/306398; no page read has it in 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Guanabo"
+  picture: {value: "Guanabo beach Havana.jpg", note: "in March 2025"}
+  outline: {osm: relation/6334007}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Guanabo"
+  - "https://es.wikipedia.org/wiki/Guanabo"
+  - "https://www.ecured.cu/Guanabo"
+  - "https://cubadecentel.com/havanaENG/playas_del_este/playas_del_esteENG1.htm"
+  - "https://www.roughguides.com/articles/best-beaches-havana-cuba/"
+  - "https://en.cibercuba.com/noticias/2026-02-16-u1-e199370-s27061-nid320975-sube-precio-pasajes-habana-hacia-provincias-cuanto"
+  - "https://en.cibercuba.com/node/306398"
+unmodelled: []
+notes: |
+  A seaside town of low houses with its own beach, 27 km east of Havana at the mouth of the river Guanabo; more than 15,000
+  people live in its ward. The main street is the Avenida 5ta. Rough Guides likes it for being a town first: fewer crowds, no big hotels, cafés on
+  the main street and private restaurants in the streets by the beach. Many families let rooms.
+  The Spanish article takes the name from Taíno or Siboney words for palms; EcuRed too derives it from the guano palms; Cubadecentel derives it from bird droppings.
+  The slaves of the sugar mill Peñas Altas rose on 15 March 1812, the start of the rising of Carlos Aponte by EcuRed, and were put down with the help of soldiers from the city;
+  the English article puts a rising at Peñas Altas, east of the town, in 1827. The hurricane of 4 and 5 October 1844 tore off most
+  roofs and brought down the church.
+  Veneciana, Brisas del Mar and Rincón de Guanabo go on eastward along the same coast.

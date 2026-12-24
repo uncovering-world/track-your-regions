@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bacuranao
+ids: {wikidata: Q23804538}
+statements:
+  name: Playa Bacuranao
+  alias: [Bacuranao]
+  shape: area
+  location: {lat: 23.178611, lon: -82.2375}
+  placed_in: Cuba > Havana
+  part_of: {value: playas-del-este, role: section, source: "https://cubadecentel.com/havanaENG/playas_del_este/playas_del_esteENG1.htm", note: "the nearest to Havana"}
+  season_rule: {value: "the beach season of the Cubans runs from June to the beginning of November", source: "https://www.ecured.cu/Playa_Bacuranao"}
+  access: {value: open, source: "https://www.roughguides.com/articles/best-beaches-havana-cuba/", note: "15 to 20 minutes by taxi from Havana, or by local buses heading east (page of January 2025); off the Vía Blanca, by https://www.ecured.cu/Playa_Bacuranao"}
+  visible: something
+  picture: {rule: "The sand of Playa Bacuranao and the mouth of its river", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/38564499}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://cubadecentel.com/havanaENG/playas_del_este/playas_del_esteENG1.htm"
+  - "https://www.ecured.cu/Playa_Bacuranao"
+  - "https://www.roughguides.com/articles/best-beaches-havana-cuba/"
+  - "https://cubaplusmagazine.com/en/news/playas-del-este-the-coastal-jewels-of-havana.html"
+unmodelled: []
+notes: |
+  A cove of white sand between the housing estate of Alamar and Tarará, about 15 km east of the centre; the river Bacuranao
+  runs into the sea on its western side. EcuRed calls it the busiest beach of the people of Havana, above all those of
+  Alamar, Guanabacoa and San Miguel del Padrón, for whom the bus home is near.
+  Rough Guides counts it among the best places to snorkel close to the city, with coral reefs just offshore, and says that a
+  Spanish galleon of the 18th century lies under the waves for divers.
+  The point is that of Wikidata's item for the beach; another item of the name, Q20601761, has no point.

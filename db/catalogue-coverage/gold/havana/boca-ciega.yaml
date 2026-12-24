@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: boca-ciega
+statements:
+  name: Playa Boca Ciega
+  alias: [Boca Ciega]
+  shape: area
+  location: {value: {lat: 23.16952, lon: -82.15559}, source: "https://www.openstreetmap.org/node/2586144834", note: "the settlement behind the beach on the map"}
+  placed_in: Cuba > Havana
+  part_of: {value: playas-del-este, role: section, source: "https://cubadecentel.com/havanaENG/playas_del_este/playas_del_esteENG1.htm", note: "the fifth from Havana"}
+  access: {value: open, source: "https://www.roughguides.com/articles/best-beaches-havana-cuba/", note: "25 minutes by taxi, or on foot over the bridge from Santa María del Mar in five (page of January 2025)"}
+  visible: something
+  picture: {rule: "The sand of Playa Boca Ciega by the mouth of the Itabo", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.openstreetmap.org/node/2586144834"
+  - "https://cubadecentel.com/havanaENG/playas_del_este/playas_del_esteENG1.htm"
+  - "https://www.ecured.cu/Playa_Boca_Ciega"
+  - "https://www.roughguides.com/articles/best-beaches-havana-cuba/"
+unmodelled: []
+notes: |
+  The beach between Santa María del Mar and Guanabo, about 23 km east of the centre. The river Itabo, which Cubadecentel calls the Boca Ciega, parts it from Santa María.
+  Rough Guides finds it far less touristy than its neighbour and the least provided with services of the beaches near Havana, with small
+  bars that serve seafood; people of the place come at weekends, and it has a name as one of the most LGBTQ-friendly beaches in Cuba. The
+  same page says that it is also called Playa Mi Cayito; Cubadecentel puts Mi Cayito on the Santa María side, before the river.
+  EcuRed calls it much visited by the people of Havana, Cubadecentel not very popular.
+  The Wikidata items named Boca Ciega that were looked at are other places or have no point; no page read gives one.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santa-maria-del-mar
+ids: {wikidata: Q3472721}
+statements:
+  name: Santa María del Mar
+  alias: [Playa Santa María del Mar, Playa Santa María, Tropicoco, Mar Azul]
+  shape: area
+  location: {value: {lat: 23.176245, lon: -82.188078}, source: "https://commons.wikimedia.org/wiki/File:Cuba._Santa_Maria_Del_Mar_-_panoramio_(6).jpg", note: "where a photograph of the sand was taken; the point of Wikidata and the English article, 23.1725, -82.19167, is some 550 metres to the south-west"}
+  placed_in: Cuba > Havana
+  part_of: {value: playas-del-este, role: section, source: "https://cubadecentel.com/havanaENG/playas_del_este/playas_del_esteENG1.htm", note: "the fourth from Havana"}
+  construction: {from: "19XX", until: "1959~", source: "https://www.ecured.cu/Playa_Santa_María_del_Mar", note: "summer houses and private clubs on the shore before the dune"}
+  use:
+    - {value: "private clubs and summer houses", from: "19XX", until: "1959~", source: "https://www.ecured.cu/Playa_Santa_María_del_Mar", note: "of the 20th century; after the Revolution the clubs were nationalised"}
+    - {value: public beach, from: "1959~", source: "https://www.ecured.cu/Playa_Santa_María_del_Mar", note: "opened to all Cubans by law after the Revolution"}
+  access: {value: open, source: "https://www.roughguides.com/articles/best-beaches-havana-cuba/", note: "20 to 30 minutes by taxi (page of January 2025). Tropicoco and Mar Azul are stops of the Habana Bus Tour's beach route from Parque Central, last announced on 19 October 2026, by https://www.directoriocubano.info/actualidad/habana-bus-tour-playas-este-precio/"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Santa_María_del_Mar,_Havana"
+  picture: "Cuba. Santa Maria Del Mar - panoramio (6).jpg"
+  outline: {osm: relation/6334008}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Santa_María_del_Mar,_Havana"
+  - "https://www.ecured.cu/Playa_Santa_María_del_Mar"
+  - "https://cubadecentel.com/havanaENG/playas_del_este/playas_del_esteENG1.htm"
+  - "https://www.roughguides.com/articles/best-beaches-havana-cuba/"
+  - "https://www.ecured.cu/Playas_del_Este"
+  - "https://www.directoriocubano.info/actualidad/habana-bus-tour-playas-este-precio/"
+unmodelled: []
+notes: |
+  The busiest of the Playas del Este and the most touristy: about 4 km of sand by Rough Guides, up to 60 metres
+  wide, with the hotels along the Avenida de las Terrazas behind it. EcuRed makes it 10 km long and 35 km from
+  the centre; the English article puts it at 20 km.
+  Beach bars, music and water sports; palms and grassland stand behind the sand. The stretch by the tall Hotel Tropicoco is called after it.
+  The houses taken from their owners were given to the trade unions for the holidays of the best workers, a rule that held into
+  the first decade of this century.
+  East of it the river Itabo, or Boca Ciega, parts it from Boca Ciega. Towards the river come the smaller Las Palmitas and Mi Cayito.

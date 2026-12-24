@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vinales-valley
+ids: {wikidata: Q48108, whc: "840"}
+statements:
+  name: Viñales Valley
+  alias: [Valle de Viñales]
+  shape: area
+  location: {lat: 22.61667, lon: -83.71667}
+  placed_in: {value: Cuba > Pinar del Río Province > Viñales, source: "https://es.wikipedia.org/wiki/Valle_de_Viñales"}
+  access: {value: open, source: "https://www.civitatis.com/en/havana/vinales-valley-day-trip/", note: "day trips from Havana of 12 hours, from 67 euros, were still taken in November 2026 (last review of the 9th). Free to enter, and single sights charge a fee, by https://en.wikivoyage.org/wiki/Viñales. In October 2026 want of fuel had stopped the taxis and buses, and the road to Pinar del Río was impassable in places, by https://en.cibercuba.com/noticias/2026-10-03-u1-e199894-s27061-nid341819-vinales-desertico-emprendedores-pueblo-turistico"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Viñales_Valley"
+  picture: "Viñales Valley.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1999-12", source: "https://www.ecured.cu/Valle_de_Viñales", note: "as a cultural landscape"}
+    criterion: iv
+    area_ha: {value: 13200, source: "https://de.wikipedia.org/wiki/Valle_de_Viñales", note: "the English article has 132 square kilometres for the valley"}
+  cultural-landscapes: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Viñales_Valley"
+  - "https://es.wikipedia.org/wiki/Valle_de_Viñales"
+  - "https://de.wikipedia.org/wiki/Valle_de_Viñales"
+  - "https://www.ecured.cu/Valle_de_Viñales"
+  - "https://www.ecured.cu/Parque_Nacional_Viñales"
+  - "https://en.cibercuba.com/noticias/2026-10-03-u1-e199894-s27061-nid341819-vinales-desertico-emprendedores-pueblo-turistico"
+  - "https://en.cibercuba.com/noticias/2026-10-07-u1-e199370-s27061-nid342156-expertos-unesco-evaluan-esta-semana-valle-vinales"
+  - "https://en.cibercuba.com/tags/vinales"
+  - "https://havanatimes.org/news/vinales-valley-being-restored/"
+  - "https://www.civitatis.com/en/havana/vinales-valley-day-trip/"
+  - "https://en.wikivoyage.org/wiki/Viñales"
+unmodelled: []
+notes: |
+  A valley of red earth and tobacco fields with steep, green limestone hills, the mogotes, standing up out of it; some 180 km west of Havana. The fields are worked by methods some centuries old that ask for much labour,
+  and the leaves are cured in houses built for it.
+  The World Heritage List has it for that landscape of work. The mogotes rise up to 300 metres by the English article, 400 by the German one.
+  It is a national monument since 27 March 1979 and a national park, of 15,010 hectares, since 1999 by EcuRed's page of the valley and since 14 December 2001 by its page of the park; CiberCuba too has 2001. It is Cuba's first national geopark since 2021, and two UNESCO experts
+  began a visit on 6 October 2026, planned to last until the 10th, to judge it as a Global Geopark; no page read gives their verdict.
+  The hurricanes Gustav and Ike damaged most of the houses and many tobacco sheds, and in January 2009 they were being restored. Hurricane Ian later damaged all the schools
+  and nearly half of the houses, and took the roof off the hotel Los Jazmines, by headlines of CiberCuba.
+  EFE spent a day in the town in early October 2026 and met not one foreign traveller. Many businesses were shut. There had been no steady drinking water for more than six months, and power cuts lasted up to 30 hours.
+  The usual trip takes in the lookout Los Jazmines, a tobacco farm, the Mural de la Prehistoria and the Cueva del Indio; the last two have files of their own. A seat in a shared taxi from Havana cost 20 US dollars in December 2025, by Wikivoyage.

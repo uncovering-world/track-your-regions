@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: playas-del-este
+statements:
+  name: Playas del Este
+  alias: [Eastern Beaches, Circuito Azul]
+  shape: area
+  placed_in: Cuba > Havana
+  season_rule: {value: "the beach season of the Cubans runs from June to the beginning of November", source: "https://cubadecentel.com/havanaENG/playas_del_este/playas_del_esteENG1.htm"}
+  access: {value: open, source: "https://www.directoriocubano.info/actualidad/habana-bus-tour-playas-este-precio/", note: "beaches one walks onto, along the Vía Blanca, the highway to Varadero. The Habana Bus Tour's route from Parque Central to three of them was last announced on 19 October 2026, at 5 US dollars for the day; a shared taxi from the Parque de la Fraternidad to Guanabo cost 1,000 Cuban pesos in February 2026, by https://en.cibercuba.com/noticias/2026-02-16-u1-e199370-s27061-nid320975-sube-precio-pasajes-habana-hacia-provincias-cuanto. The summer train from the Central Station's yard ran Tuesday to Sunday in July 2025, by https://en.cibercuba.com/node/306398, and no page read says that it ran in 2026"}
+  visible: something
+  picture: {value: "Playa Santa Maria, Havanna, Cuba (9419633053).jpg", note: "at Santa María del Mar, in June 2012"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://cubadecentel.com/havanaENG/playas_del_este/playas_del_esteENG1.htm"
+  - "https://www.ecured.cu/Playas_del_Este"
+  - "https://cubaplusmagazine.com/en/news/playas-del-este-the-coastal-jewels-of-havana.html"
+  - "https://www.cuba.travel/blog/post/36991"
+  - "https://www.roughguides.com/articles/best-beaches-havana-cuba/"
+  - "https://en.wikipedia.org/wiki/Santa_María_del_Mar,_Havana"
+  - "https://www.directoriocubano.info/actualidad/habana-bus-tour-playas-este-precio/"
+  - "https://en.cibercuba.com/noticias/2026-02-16-u1-e199370-s27061-nid320975-sube-precio-pasajes-habana-hacia-provincias-cuanto"
+  - "https://en.cibercuba.com/node/306398"
+  - "https://oncubanews.com/cuba/tren-hacia-las-playas-habaneras-un-alivio-de-verano"
+  - "https://www.directoriocubano.info/actualidad/habilitan-tren-en-la-habana-para-las-playas-del-este/"
+  - "https://www.civitatis.com/en/havana/private-classic-car-beach-day-trip/"
+  - "https://travel.gc.ca/destinations/cuba"
+unmodelled: []
+notes: |
+  The chain of beaches east of the harbour tunnel, between kilometres 14 and 30 by Cubadecentel, which counts nine, from the
+  nearest to the farthest: Bacuranao, Tarará, Mégano, Santa María del Mar, Boca Ciega, Guanabo, Veneciana, Brisas del Mar
+  and Rincón de Guanabo. EcuRed has the same nine in the same order. The first six have files of their own and are its
+  sections; no page read tells enough of the last three, which go mostly to people of the place, and where the white sand turns
+  grey.
+  The pages differ on its length: 10 km by one line of EcuRed, more than 15 by the tourist portal, 24 by the English article.
+  Fine pale sand and clear water, busiest at Santa María and more Cuban farther east. By Rough Guides the beaches are often
+  quiet in the week and packed at weekends. CubaPLUS names diving, fishing and surfing among what people do here.
+  A beach train for the summer was set up in 2023, 2024 and 2025: in 2025 one locomotive with three cars of 48 seats, at 9:00 from
+  the cargo yard of the Central Station to Guanabo and back at 18:05, for 35 pesos.
+  A traveller whom a car trip of Civitatis took to the eastern beaches in September 2025 found the one they saw lovely but very littered.
+  Canada's travel advice for Cuba, of 5 October 2026, warns of strong currents and riptides, and says that not every
+  beach has lifeguards or warning flags.
+  Wikidata's item called Playas del Este, Q136388260, is a railway station near Guanabo; no item of the beaches was found.
+  No page read gives a point.

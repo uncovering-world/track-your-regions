@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: banos-del-san-juan
+statements:
+  name: Baños del San Juan
+  alias: [Baños del río San Juan]
+  shape: area
+  placed_in: {value: Cuba > Artemisa Province > Candelaria, source: "https://cubadecentel.com/othersENG/las_terrazas_complex/Las%20Terrazas%20belo.docx"}
+  within: {value: las-terrazas, source: "https://cubadecentel.com/othersENG/las_terrazas_complex/Las%20Terrazas%20belo.docx"}
+  visible: something
+  picture: {rule: "Bathers in the pools of the San Juan river at Las Terrazas", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://cubadecentel.com/othersENG/las_terrazas_complex/Las%20Terrazas%20belo.docx"
+  - "https://www.cuba.travel/en/wheretogo/artemisa/whattodo/nature"
+  - "https://www.ecured.cu/Complejo_Turístico_Las_Terrazas"
+  - "https://www.civitatis.com/en/havana/las-terrazas-private-trip/"
+unmodelled: []
+notes: |
+  Natural pools of clear, fresh water where the San Juan river widens and falls three metres, in the woods of Las Terrazas; the best liked of the bathing places there. El Bambú serves food by the
+  water.
+  A guided walk of 9 km, some three hours, starts at the camp site El Taburete, goes by the ruins of two coffee estates and ends here.
+  The tourist portal names those of the Cañada del Infierno beside these, and the pools of the Bayate river are another place to bathe.
+  Whether they are open in December 2026 is not known. An undated page has cabins to change in, seats and a cafeteria; Civitatis, whose day trip to Las Terrazas has a last review of
+  4 March 2025, says that which sites are open is only known on the day.

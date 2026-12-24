@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: diving-and-snorkelling
+statements:
+  name: Diving and snorkelling off Havana
+  shape: none
+  is_class: true
+  placed_in: {value: Cuba > Havana, source: "https://www.cuba.travel/en/destinations/havana-cuba/nautical-activities"}
+  held_at:
+    - {value: marina-hemingway, source: "https://www.cuba.travel/en/destinations/havana-cuba/nautical-activities", note: "the diving centre La Aguja, and snorkelling trips over the reef"}
+    - {value: club-habana, source: "https://www.cuba.travel/en/destinations/havana-cuba/nautical-activities", note: "a diving centre"}
+    - {value: tarara, source: "https://www.cuba.travel/en/destinations/havana-cuba/nautical-activities", note: "a diving centre at the marina; a small reef to snorkel on, by https://www.roughguides.com/articles/best-beaches-havana-cuba/"}
+    - {value: bacuranao, source: "https://www.roughguides.com/articles/best-beaches-havana-cuba/", note: "reefs just off the shore, and the wreck of a galleon"}
+    - {value: guanabo, source: "https://cubadecentel.com/havanaENG/playas_del_este/playas_del_esteENG1.htm", note: "coral reefs"}
+  website: "https://www.cuba.travel/en/destinations/havana-cuba/nautical-activities"
+  picture: {rule: "A diver or a snorkeller over the reef off Havana's coast", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.cuba.travel/en/destinations/havana-cuba/nautical-activities"
+  - "https://www.roughguides.com/articles/best-beaches-havana-cuba/"
+  - "https://cubadecentel.com/havanaENG/playas_del_este/playas_del_esteENG1.htm"
+  - "https://www.cuba.travel/blog/post/36991"
+  - "https://travel.gc.ca/destinations/cuba"
+unmodelled:
+  - fact: "Havana also has a diving centre at the Hotel Copacabana on 1st Avenue in Playa"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the hotel has no file"
+notes: |
+  Coral reefs lie off the coast of the city. The diving centres are in the west, in Playa and Santa Fe, and in the east at Tarará.
+  Rough Guides calls Bacuranao one of the best places near Havana to snorkel, with an 18th-century Spanish galleon under the waves for divers.
+  The tourist portal says that the shelf off the eastern beaches is ideal for both.
+  Whether a diving centre works in December 2026 is not known: the portal's list of them has no date and no price. The last dated word is of snorkelling from the beach, at
+  Bacuranao and Tarará, by Rough Guides on 29 January 2025.
+  Canada's travel advice, last updated on 5 October 2026, warns that Cuban diving centres may not meet Canadian safety standards, and advises never to swim alone.

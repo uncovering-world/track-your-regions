@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: peregrinacion-de-san-lazaro
+statements:
+  name: Pilgrimage of San Lázaro
+  alias: [Peregrinación de San Lázaro, Día de San Lázaro]
+  shape: none
+  placed_in: {value: Cuba > Havana, source: "https://en.cibercuba.com/noticias/2026-12-17-u1-e74-s27061-nid348415-crisis-detiene-fe-miles-cubanos-peregrinan-al-rincon-san"}
+  held_at: {value: santuario-de-san-lazaro, source: "https://en.cibercuba.com/noticias/2026-12-17-u1-e74-s27061-nid348415-crisis-detiene-fe-miles-cubanos-peregrinan-al-rincon-san"}
+  season: {value: "held:12-16/12-17", source: "https://en.cibercuba.com/noticias/2026-12-17-u1-e199291-s27061-nid348382-comienzan-celebraciones-rincon-san-lazaro-ruega", note: "the eve and the feast day"}
+  occurrence: {from: "2026-12-16", until: "2026-12-17", source: "https://en.cibercuba.com/noticias/2026-12-18-u65722-e65722-s27065-nid348538-asi-fue-salida-san-lazaro-rincon-inesperado", note: "held, with thousands of pilgrims in rain, power cuts and want of fuel; also by https://www.euronews.com/2026/12/18/thousands-of-cuban-pilgrims-crawl-to-san-lazaro-shrine"}
+  dedicated_to:
+    - {value: Q539890, source: "https://en.cibercuba.com/noticias/2026-12-17-u65722-e65722-s27065-nid348411-hoy-dia-san-lazaro-cubanos-le-tienen-tanta-fe", note: "Saint Lazarus, whose feast the old Roman Martyrology has on this day"}
+    - {value: Q782478, source: "https://en.cibercuba.com/noticias/2026-12-17-u65722-e65722-s27065-nid348411-hoy-dia-san-lazaro-cubanos-le-tienen-tanta-fe", note: "the orisha Babalú Ayé"}
+  access: {value: open, source: "https://en.cibercuba.com/noticias/2026-12-17-u1-e74-s27061-nid348415-crisis-detiene-fe-miles-cubanos-peregrinan-al-rincon-san", note: "believers, and tourists and the curious too, by https://www.ecured.cu/El_Rincón; there was next to no public transport in 2026. The sanctuary asked in 2024 for a quiet and respectful bearing, allowed no music and no rites but the Catholic ones, and advised against bringing children and old people into the crowd, by https://en.cibercuba.com/noticias/2024-12-16-u1-e208933-s27061-nid293906-santuario-nacional-detalla-medidas-celebracion-san"}
+  picture: {value: "Santuario Nacional del Rincon.jpg", note: "pilgrims on their knees before the church"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.cibercuba.com/noticias/2026-12-17-u1-e199291-s27061-nid348382-comienzan-celebraciones-rincon-san-lazaro-ruega"
+  - "https://en.cibercuba.com/noticias/2026-12-17-u1-e74-s27061-nid348415-crisis-detiene-fe-miles-cubanos-peregrinan-al-rincon-san"
+  - "https://en.cibercuba.com/noticias/2026-12-17-u65722-e65722-s27065-nid348411-hoy-dia-san-lazaro-cubanos-le-tienen-tanta-fe"
+  - "https://en.cibercuba.com/noticias/2026-12-18-u65722-e65722-s27065-nid348538-asi-fue-salida-san-lazaro-rincon-inesperado"
+  - "https://www.euronews.com/2026/12/18/thousands-of-cuban-pilgrims-crawl-to-san-lazaro-shrine"
+  - "https://en.cibercuba.com/noticias/2024-12-16-u1-e208933-s27061-nid293906-santuario-nacional-detalla-medidas-celebracion-san"
+  - "https://www.ecured.cu/El_Rincón"
+  - "https://www.ecured.cu/San_Lázaro"
+unmodelled:
+  - fact: "The first feast of San Lázaro at El Rincón was kept on 17 December 1917"
+    class: first-date
+    missing: "the date of the first edition of an event"
+notes: |
+  On the night before 17 December and through the day people go to the church of El Rincón to keep a promise or to make one, most of all for health. They
+  come on foot, barefoot, on their knees or crawling, in purple or in sackcloth, with candles and flowers.
+  In 2026 a man who has come for 27 years pulled a stone of 159 pounds for a daughter who has learnt to walk, by the agency EFE as CiberCuba tells it, and another crawled some 20 km
+  with a stone tied to his ankle for the health of his children, by Euronews.
+  The faith is of two roots, and for many people one: the Catholic Saint Lazarus and Babalú Ayé, the orisha of sickness and healing in Santería. The two grew together out of Catholic custom and the beliefs of the enslaved Africans. The image is that of the poor man of the parable, with sores, crutches and
+  dogs.
+  In 2026 Cardinal Juan de la Caridad García Rodríguez said the first mass on 16 December at 9:00; others followed at 11:00 and 16:00. The image stood in the atrium until 22:00 on the 17th, and was
+  carried out in procession to the sound of the bells. Sellers on the road saw fewer people than in earlier years, for want of money and
+  transport. CiberCuba and Euronews count thousands of pilgrims in 2026. An estimate of 2015, by CiberCuba, had some 15,000 on 16 December alone; EcuRed has more than 15,000 every year.

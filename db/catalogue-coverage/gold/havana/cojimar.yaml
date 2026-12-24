@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cojimar
+ids: {wikidata: Q1107295}
+statements:
+  name: Cojímar
+  shape: area
+  location: {lat: 23.16306, lon: -82.29389}
+  placed_in: Cuba > Havana
+  part_of: {value: hemingway-trail, role: member, source: "https://www.civitatis.com/en/havana/hemingway-cuba-guided-tour/", note: "a walk through the village and the round with the writer's bust"}
+  founded: {from: "1649-07-15", source: "https://cubaplusmagazine.com/en/news/cojimar-a-hemingway-place-cuba.html", note: "never founded in form: the day the fort was finished is taken as its beginning. Settlers had been there since 1554"}
+  construction:
+    - {until: "1649-07-15", source: "https://www.ecured.cu/Torreón_de_Cojímar", note: "the Torreón de Cojímar, the small fort by the sea; ordered in 1635"}
+    - {from: "1763", until: "1763", source: "https://www.ecured.cu/Torreón_de_Cojímar", note: "the fort again, after the British had destroyed it in 1762"}
+    - {until: "1907-03-10", source: "https://cubaplusmagazine.com/en/news/cojimar-a-hemingway-place-cuba.html", note: "the Hotel Campoamor, opened that day; a preventorium against tuberculosis from 1 July 1916, by https://es.wikipedia.org/wiki/Cojímar"}
+    - {from: "1962", until: "1962", source: "https://de.wikipedia.org/wiki/Cojímar", note: "the bust of Ernest Hemingway in a round of six columns by the shore"}
+  maker:
+    - {value: Juan Bautista Antonelli the Younger, role: architect, source: "https://www.ecured.cu/Torreón_de_Cojímar", note: "the fort"}
+    - {value: Fernando Boada, role: artist, source: "https://cubaplusmagazine.com/en/news/cojimar-a-hemingway-place-cuba.html", note: "the bust, cast from propellers and other boat parts that the fishermen gave"}
+  use:
+    - {value: fishing village, source: "https://oncubanews.com/en/?p=323404", note: "since its beginning, and still in 2025"}
+    - {value: seaside resort, from: "18XX", until: "194X", source: "https://es.wikipedia.org/wiki/Cojímar", note: "first public baths in 1864 and a hotel in 1865, by https://www.ecured.cu/Cojímar; it lost its bathers when the Vía Blanca opened"}
+  access: {value: open, source: "https://oncubanews.com/en/?p=323404", note: "a living village, about 7 km from Havana (photographed in May 2025)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cojímar"
+  picture: "Torreon de Cojimar Habana.jpg"
+  outline: {osm: way/38608514}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cojímar"
+  - "https://es.wikipedia.org/wiki/Cojímar"
+  - "https://de.wikipedia.org/wiki/Cojímar"
+  - "https://www.ecured.cu/Cojímar"
+  - "https://www.ecured.cu/Torreón_de_Cojímar"
+  - "https://cubaplusmagazine.com/en/news/cojimar-a-hemingway-place-cuba.html"
+  - "https://oncubanews.com/en/?p=323404"
+  - "https://www.civitatis.com/en/havana/hemingway-cuba-guided-tour/"
+unmodelled:
+  - fact: "Gregorio Fuentes, captain of Hemingway's boat Pilar, lived at Cojímar and died there on 13 January 2002"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Ernest Hemingway kept the Pilar at Cojímar and went fishing from it"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A fishing village east of the harbour that Hemingway wrote into The Old Man and the Sea. The square little fort stands on the
+  shore, and the writer's bust faces it. The article on the town in English says that he lived here; the pages on
+  his house have him at Finca Vigía.
+  The fort is the part 204-008 of the World Heritage property Old Havana and its Fortification System; the village is not. It has no file.
+  OnCuba, in May 2025: a charming town of fishermen and peaceful people, though many of the old buildings are in ruins, the first hotel among them, and rubbish lies on
+  the beach. Tourists were there looking at the catch. An iron bridge leads over the river to Alamar.
+  In June 1945 fishermen caught a white shark some 3 km offshore, 21 feet long and more than 7,000 pounds by the pages. The
+  feast of the Virgin of Carmen is kept on 16 July.
+  In August and September 1994 many of the balseros, who left Cuba on rafts, put out from here.
+  Until 1976 it belonged to Guanabacoa. The Spanish article gives 21,102 inhabitants in 2016.

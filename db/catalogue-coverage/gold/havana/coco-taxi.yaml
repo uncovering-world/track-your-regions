@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coco-taxi
+ids: {wikidata: Q5139901}
+statements:
+  name: Coco-taxi ride
+  alias: [Coco-taxi, Coco taxi, Cocotaxi]
+  shape: none
+  is_class: true
+  placed_in: {value: Cuba > Havana, source: "https://en.wikipedia.org/wiki/Cocotaxi", note: "Varadero and Trinidad have them too"}
+  held_at: {value: malecon, source: "https://www.ilpost.it/2026/02/26/cuba-veicoli-petrolio-mezzi-elettrici/", note: "one was photographed there on 19 February 2026"}
+  maker: {value: José Burgal Murciano, role: designer, source: "https://en.wikipedia.org/wiki/Cocotaxi", note: "of Valencia"}
+  access: {value: open, source: "https://www.ilpost.it/2026/02/26/cuba-veicoli-petrolio-mezzi-elettrici/", note: "a few still ran in February 2026, for the tourists, when fuel had run short. No later page read says whether they do. Some 0.50 US dollars a kilometre in 2016, or more from one who can get it, by https://en.wikivoyage.org/wiki/Havana"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cocotaxi"
+  picture: {value: "Coco taxi.jpg", note: "in December 2005"}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cocotaxi"
+  - "https://www.ilpost.it/2026/02/26/cuba-veicoli-petrolio-mezzi-elettrici/"
+  - "https://en.wikivoyage.org/wiki/Havana"
+  - "https://www.gov.uk/foreign-travel-advice/cuba/safety-and-security"
+unmodelled:
+  - fact: "Coco-taxis take people about all of central Havana"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+  - fact: "The first coco-taxis ran in Havana at the end of the 1990s"
+    class: first-date
+    missing: "when a means of transport first came to a place"
+notes: |
+  A yellow motorcycle cab on three wheels with a round shell of fibreglass, like half a coconut, over two or three seats behind the driver.
+  It was meant for tourists from the start.
+  The British travel advice, read in December 2026, warns that they may be in an unsafe condition, and that tourists have been hurt and killed riding in them.

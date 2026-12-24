@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cafetal-buenavista
+statements:
+  name: Cafetal Buenavista
+  shape: point
+  location: {value: {lat: 22.862111, lon: -82.927139}, source: "https://commons.wikimedia.org/wiki/File:Las_Terrazas,_Cafetal_Buenavista_-_panoramio.jpg", note: "where a photograph of it was taken"}
+  placed_in: {value: Cuba > Artemisa Province > Candelaria, source: "https://cubadecentel.com/othersENG/las_terrazas_complex/Las%20Terrazas%20belo.docx"}
+  within: {value: las-terrazas, source: "https://cubadecentel.com/othersENG/las_terrazas_complex/Las%20Terrazas%20belo.docx"}
+  stood: {from: "1801", source: "https://www.ecured.cu/Cafetal_Buenavista"}
+  use:
+    - {value: coffee estate, from: "1801", until: "", source: "https://www.ecured.cu/Cafetal_Buenavista", note: "worked by enslaved people; no page read gives its end"}
+    - {value: restaurant, source: "https://cubadecentel.com/othersENG/las_terrazas_complex/Las%20Terrazas%20belo.docx"}
+  visible: something
+  picture: "Las Terrazas, Cafetal Buenavista - panoramio.jpg"
+kinds:
+  historic-houses: {}
+sources:
+  - "https://www.ecured.cu/Cafetal_Buenavista"
+  - "https://cubadecentel.com/othersENG/las_terrazas_complex/Las%20Terrazas%20belo.docx"
+  - "https://es.wikipedia.org/wiki/Las_Terrazas"
+  - "https://www.civitatis.com/en/havana/las-terrazas-private-trip/"
+unmodelled: []
+notes: |
+  A coffee estate that French refugees from the revolution in Haiti built in the hills, the best kept of the many round Las Terrazas. EcuRed calls it the first of
+  Cuba. One sees the drying floors, the great stone mill that parted the beans from their husks, and the walls of the stores and of the barracks where the enslaved workers lived.
+  It stands on one of the highest points of the complex, with a view of the San Juan valley, and is good for watching birds.
+  Others lie in ruins among the trees: Unión, San Pedro, Santa Catalina, El Contento and San Ildefonso.
+  Whether it is open in December 2026 is not known. An undated page of Cubadecentel has a restaurant in it; the day trip of Civitatis, with a last review of 4 March 2025, stops at a
+  19th-century coffee estate of Las Terrazas that it does not name.

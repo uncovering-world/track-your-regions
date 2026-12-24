@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: classic-car-ride
+ids: {wikidata: Q4269141}
+statements:
+  name: Ride in a classic American car
+  alias: [Almendrón, Classic car tour, Yank tank]
+  shape: none
+  is_class: true
+  placed_in: {value: Cuba > Havana, source: "https://oncubanews.com/en/cuba/economy/tourism-in-cuba/old-school-is-cool-touring-havana-in-a-convertible/"}
+  held_at:
+    - {value: parque-central, source: "https://oncubanews.com/en/cuba/economy/tourism-in-cuba/old-school-is-cool-touring-havana-in-a-convertible/", note: "a stand of the convertibles, by an article of June 2015"}
+    - {value: plaza-de-la-revolucion, source: "https://oncubanews.com/en/cuba/economy/tourism-in-cuba/old-school-is-cool-touring-havana-in-a-convertible/", note: "a stand too"}
+    - {value: malecon, source: "https://www.cubaheadlines.com/articles/319525", note: "a line of them waits by the sea wall"}
+  access: {value: open, source: "https://www.cubaheadlines.com/articles/319525", note: "in January 2026 a tour cost 25 US dollars, down from 50, and as little as 20 to one who bargains. Civitatis sells one of two hours for up to four people from 78 euros, with a driver who is no guide; the last review is of 9 August 2026, by https://www.civitatis.com/en/havana/classic-car-tour/"}
+  website: "https://www.civitatis.com/en/havana/classic-car-tour/"
+  picture: {value: "1959 Pontiac Bonneville. Convertible in Havana.jpg", note: "in December 2019"}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://oncubanews.com/en/cuba/economy/tourism-in-cuba/old-school-is-cool-touring-havana-in-a-convertible/"
+  - "https://www.cubaheadlines.com/articles/319525"
+  - "https://www.civitatis.com/en/havana/classic-car-tour/"
+  - "https://www.directoriocubano.info/acontecer/almendrones-cuba-crisis-combustible-ap/"
+  - "https://www.ilpost.it/2026/02/26/cuba-veicoli-petrolio-mezzi-elettrici/"
+  - "https://en.wikipedia.org/wiki/Yank_tank"
+  - "https://travel.gc.ca/destinations/cuba"
+  - "https://www.gov.uk/foreign-travel-advice/cuba/safety-and-security"
+unmodelled:
+  - fact: "Convertibles for hire wait in Havana at the Parque Central, the Plaza de la Revolución and along the Malecón, and a booked one comes to the hotel"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole"
+notes: |
+  The American cars that came to Cuba before 1959 were kept going with what there was, many with diesel engines: more than 60,000 were still in use in 2015, by OnCuba. The best kept
+  convertibles take travellers round the city: Chevrolets, Fords and Buicks above all. The common run of them are shared taxis, the almendrones, named after the almond for their round shape; they have a file as the colectivo.
+  The state firm Gran Car was the first to offer such rides; owners of their own cars followed.
+  The tour that Civitatis sells goes by the Plaza de la Revolución, the Almendares park, the Malecón, Vedado and the Colón cemetery.
+  Since January 2026 petrol is short and dear, and thousands of the old cars stand idle, by the Associated Press in June 2026. The cars for tourists were among the few still on the road in February, by Il Post.
+  Canada's travel advice, last updated on 5 October 2026, says that old cars used as taxis have no modern safety gear and no insurance for passengers, and that some may try to ask exorbitant
+  prices. The British advice is to book such a ride with a reputable company.

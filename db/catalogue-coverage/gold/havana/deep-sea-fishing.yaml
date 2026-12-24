@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: deep-sea-fishing
+statements:
+  name: Deep-sea fishing off Havana
+  alias: [Sport fishing in Havana]
+  shape: none
+  is_class: true
+  placed_in: {value: Cuba > Havana, source: "https://www.cuba.travel/en/destinations/havana-cuba/nautical-activities"}
+  held_at:
+    - {value: marina-hemingway, source: "https://www.cuba.travel/en/destinations/havana-cuba/nautical-activities", note: "boats for fishing and tours for hire"}
+    - {value: tarara, source: "https://www.cuba.travel/en/destinations/havana-cuba/nautical-activities", note: "from the marina there"}
+  website: "https://www.cuba.travel/en/destinations/havana-cuba/nautical-activities"
+  picture: {rule: "A boat with its rods out off the coast of Havana", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.cuba.travel/en/destinations/havana-cuba/nautical-activities"
+  - "https://www.ecured.cu/Marina_Hemingway"
+  - "https://oncubanews.com/opinion/columnas/los-mil-y-un-cuentos-yuris-norido/aqui-pescaba-hemingway"
+  - "https://oncubanews.com/deportes/el-torneo-hemingway-mas-grande-de-la-historia"
+  - "https://www.acn.cu/cuba/torneo-ernest-hemingway-pesca-hermandad-y-tradicion"
+  - "https://www.excelenciascuba.com/eventos/en-plena-jornada-el-torneo-hemingway"
+  - "https://en.cibercuba.com/noticias/2026-01-24-u1-e199894-s27061-nid319229-gobierno-cubano-aprueba-nuevas-habilitaciones-operar"
+  - "https://travel.gc.ca/destinations/cuba"
+unmodelled: []
+notes: |
+  Out into the Gulf Stream for marlin, as Hemingway did in his years in Cuba; EcuRed calls the stream and its fish a source of his writing. The
+  Hemingway tournament also has prizes for dorado, wahoo and tuna.
+  Whether a boat can be hired in December 2026 is not known. The tourist portal, on a page without a date or a price, has the firm Marlin hire out boats
+  with their crew; the tournament was fished from the Marina Hemingway from 9 to 14 June 2025, and CiberCuba told on 24 January 2026 that Marlin's branch there had been
+  licensed to run the marina.
+  The Marina Hemingway lies in the west, at Fifth Avenue and Calle 248 in Santa Fe; the marina of Tarará lies on the eastern beaches.
+  EcuRed names two more contests there, the Blue Marlin in September and one for wahoo in November.
+  OnCuba wrote in 2013 that the marlin had become far fewer, which is why the tournament lets them go.
+  Canada's travel advice, last updated on 5 October 2026, tells of fuel shortages that touch many services.

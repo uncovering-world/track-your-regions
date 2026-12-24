@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: colectivo
+statements:
+  name: Riding a colectivo
+  alias: [Taxi colectivo, Máquina, Almendrón]
+  shape: none
+  is_class: true
+  placed_in: {value: Cuba > Havana, source: "https://en.wikivoyage.org/wiki/Havana"}
+  held_at: {value: parque-de-la-fraternidad, source: "https://en.wikivoyage.org/wiki/Havana", note: "where the route by the Plaza de la Revolución to the airport starts"}
+  access: {value: open, source: "https://en.cibercuba.com/noticias/2026-02-16-u1-e199370-s27061-nid320975-sube-precio-pasajes-habana-hacia-provincias-cuanto", note: "on 16 February 2026 the way from Boyeros to the centre could cost 600 Cuban pesos, and from the Parque de la Fraternidad to Guanabo 1,000. They are flagged down on fixed routes, at a set fare, by https://en.wikivoyage.org/wiki/Havana. In June 2026, the last word read, want of fuel had stopped thousands of the cars, by https://www.directoriocubano.info/acontecer/almendrones-cuba-crisis-combustible-ap/. Canada and Britain both advise against sharing or hailing a taxi in the street, by https://travel.gc.ca/destinations/cuba and https://www.gov.uk/foreign-travel-advice/cuba/safety-and-security"}
+  picture: {value: "DirkvdM yank tank yellow.jpg", note: "an old American car, painted yellow"}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Havana"
+  - "https://en.cibercuba.com/noticias/2026-02-16-u1-e199370-s27061-nid320975-sube-precio-pasajes-habana-hacia-provincias-cuanto"
+  - "https://www.directoriocubano.info/acontecer/almendrones-cuba-crisis-combustible-ap/"
+  - "https://www.ilpost.it/2026/02/26/cuba-veicoli-petrolio-mezzi-elettrici/"
+  - "https://oncubanews.com/en/cuba/new-capped-prices-for-private-taxis-in-havana"
+  - "https://en.wikipedia.org/wiki/Yank_tank"
+  - "https://travel.gc.ca/destinations/cuba"
+  - "https://www.gov.uk/foreign-travel-advice/cuba/safety-and-security"
+unmodelled:
+  - fact: "Colectivos are flagged down all along their fixed routes through Havana"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  The old American cars, worn and patched, that people of Havana share to get about: a taxi sign on the roof or in the front window, passengers getting on and off, a fixed route and a fixed fare. They are called máquinas and almendrones too.
+  Wikivoyage says that tourists are not supposed to take them but rarely run into trouble, and calls them a fun and cheap way to go. Watch what the others pay, it says, rather than
+  ask at the end; and one may wait long for a free seat.
+  In January 2020 the city meant to cap most fares at 10 pesos.
+  In February 2026 cars and vans with six to ten people on board also ran between the main towns and the tourist places, by Il Post.
