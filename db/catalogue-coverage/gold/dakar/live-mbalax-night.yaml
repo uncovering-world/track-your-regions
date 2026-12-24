@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: live-mbalax-night
+statements:
+  name: A night of live mbalax
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: Senegal, source: "https://fr.wikipedia.org/wiki/Mbalax", note: "the most heard music of the country"}
+    - {value: Gambia, source: "https://fr.wikipedia.org/wiki/Mbalax", note: "the most heard music there too"}
+    - {value: Mauritania, source: "https://en.wikipedia.org/wiki/Mbalax"}
+  held_at:
+    - {value: just-4-u, source: "https://www.au-senegal.com/omar-pene-en-concert-live-au-just-for-you,18449.html", note: "Omar Pène, announced for 13 June 2026 from 22:30"}
+    - {value: grand-theatre-national, source: "https://www.seneweb.com/fr/news/Culture/apres-son-depart-de-soubatel-sidy-diop-soffre-le-grand-theatre-pour-un-show-next-level_n_999006434.html", note: "Sidy Diop filled it with a show of his own, by a page of December 2026; Youssou N'Dour's Grand Bal was announced for its forecourt on 4 January 2025"}
+  access: {value: open, source: "https://www.au-senegal.com/omar-pene-en-concert-live-au-just-for-you,18449.html", note: "by ticket: 10,000 CFA francs in advance and 15,000 on the day at Just For You in June 2026"}
+  picture: {rule: "a mbalax band with its sabar drums on a stage in Dakar", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mbalax"
+  - "https://fr.wikipedia.org/wiki/Mbalax"
+  - "https://www.au-senegal.com/omar-pene-en-concert-live-au-just-for-you,18449.html"
+  - "https://www.au-senegal.com/wally-b-seck-en-concert-a-just-for-you,18403.html"
+  - "https://www.au-senegal.com/le-grand-bal-de-youssou-ndour,17272.html"
+  - "https://www.seneweb.com/fr/news/Culture/apres-son-depart-de-soubatel-sidy-diop-soffre-le-grand-theatre-pour-un-show-next-level_n_999006434.html"
+unmodelled:
+  - fact: "Mbalax is the dance music of all Senegal, of the Gambia and of Mauritania, which a visitor to Dakar goes out to hear there"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in it, it is not listed in Dakar"
+  - fact: "Mbalax is played live in clubs, hotels and halls all over Dakar"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Mbalax is the drumming of the Wolof sabar joined in the 1970s to electric guitar, bass and keyboards, with Cuban music, soul, jazz and Congolese rumba in the mix. The word means the accompaniment, one of the parts in a set of sabar drums. The talking drum, the tama, plays beside them.
+  People come to dance, with their hips and knees, and tip the singers as griots were once tipped. Étoile de Dakar, with Youssou N'Dour, and Super Diamono were among the first bands to play it.
+  A night starts late: concerts at Just For You in June 2026 were set for 22:00 and 22:30. Youssou N'Dour's Grand Bal, once a year, goes on until dawn, by the guide Au Sénégal; tickets for that of January 2025 were 10,000 to 50,000 CFA francs.

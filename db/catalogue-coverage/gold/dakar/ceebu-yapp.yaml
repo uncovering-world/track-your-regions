@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ceebu-yapp
+ids: {wikidata: Q135415105}
+statements:
+  name: Ceebu yapp
+  alias: [Thiébou yapp, Tiep yappa, Riz à la viande]
+  shape: none
+  placed_in: {value: Senegal, source: "https://www.au-senegal.com/ceebu-yapp-riz-a-la-viande,3444.html", note: "a classic of the country's cooking"}
+  picture: {value: "Thiébou Yàpp. Platter.jpg", note: "in October 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q135415105"
+  - "https://www.au-senegal.com/ceebu-yapp-riz-a-la-viande,3444.html"
+  - "https://www.au-senegal.com/senegal-une-cuisine-plurielle,099.html"
+  - "https://www.visitezlesenegal.com/quoi-faire/gastronomie/ceebu-yapp/"
+  - "https://fr.wikipedia.org/wiki/Thiéboudiène"
+unmodelled:
+  - fact: "Ceebu yapp is a dish of all Senegal, which a traveller in Dakar expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in it it is not listed in Dakar"
+notes: |
+  Rice with meat, the sister of thiéboudienne: beef cooked with the rice, usually with an onion sauce apart. Au-senegal.com finds it less tasty than the rice with fish, but worth trying.
+  Meat is dear, and Senegalese families eat little of it (the same site, page changed in March 2024).

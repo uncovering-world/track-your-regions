@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ngalakh
+ids: {wikidata: Q16666411}
+statements:
+  name: Ngalakh
+  alias: [Ngalax, Ngallax]
+  shape: none
+  placed_in: {value: Senegal, source: "https://www.au-senegal.com/le-ngalakh-un-repas-de-paques,12454.html"}
+  season_rule: {value: "At Easter: made on Good Friday or on the day after it", source: "https://www.au-senegal.com/le-ngalakh-un-repas-de-paques,12454.html"}
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Lakh_(gastronomie)"
+  picture: {value: "Préparation du Ngalax de Pâques au Sénégal 49.jpg", note: "being made, in April 2025"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Lakh_(gastronomie)"
+  - "https://www.au-senegal.com/le-ngalakh-un-repas-de-paques,12454.html"
+  - "https://www.au-senegal.com/les-cereales-base-de-l-alimentation,9550.html"
+unmodelled:
+  - fact: "Ngalakh is made by Christian families all over Senegal, and a traveller in Dakar may be given it at Easter"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in it it is not listed in Dakar"
+notes: |
+  The dish that the Christians of Senegal make at Easter and give to their neighbours, Muslims above all: millet couscous in a thick brown cream of groundnut paste and baobab fruit, with sugar, coconut, pineapple and raisins, kept cool so that it does not ferment.
+  Women of the quarter make it together, and it goes out in pots, bottles and small buckets. It has come to stand for the two faiths living side by side. Many priests, though, say that it has no story of its own in the Christian religion (au-senegal.com, from a family of Tambacounda, page changed in March 2024).

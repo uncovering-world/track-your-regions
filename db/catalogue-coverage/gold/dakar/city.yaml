@@ -1,4 +1,19 @@
-complete: false
+notes: |
+  Every line of the survey has a file, and none is skipped.
+  The outlines and lines are read from OpenStreetMap's planet data of December 2026, and the point of a place whose
+  pages give none too. Seventeen grounds have no outline. The communes of the coast (Ngor, Yoff, Ouakam, Cambérène) are
+  drawn there with the sea before them, two or three times the ground their pages give. What the map calls the Réserve
+  de Bandia is the whole classified forest of that name, some 11,000 hectares by the state's data on protected areas,
+  and the fenced reserve in it has 3,500. The others are villages, a square, a fish market and hills without a bound of
+  their own. Commons holds the same communes again, and the state's portal Géo Sénégal no bounds of quarters.
+  Few pages are in English, and many places have one page or none. Where no page of 2025 or 2026 says that a museum, a
+  club or a festival is alive, its file says so and from which day the last word is.
+  Two museums were shut in December 2026: the Musée de la Mer on Gorée, for its renovation, and the house of Ousmane
+  Sow, since November 2025. The president's palace is seen from the gate.
+  A dish or a custom of all Senegal is placed in the country, and in Dakar too only where a page tells of a way of the
+  city's own.
+  The day of a feast by the moon is the one a page of Senegal gives, since the brotherhoods may keep different days.
+complete: true
 # The fields Dakar's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
 # every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
 # description, subtitle, stops, arrival points, buffer outline and classifications.

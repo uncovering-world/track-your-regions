@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: thiof
+statements:
+  name: Thiof
+  alias: [Coof, Mérou blanc, White grouper]
+  shape: none
+  placed_in: {value: Senegal, source: "https://www.au-senegal.com/senegal-une-cuisine-plurielle,099.html", note: "the best known fish of the country"}
+  picture: {value: "Thiof.JPG", note: "in January 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.au-senegal.com/senegal-une-cuisine-plurielle,099.html"
+  - "https://www.au-senegal.com/ceebu-jen-riz-au-poisson-le-plat-national,3443.html"
+  - "https://fr.wikipedia.org/wiki/Epinephelus_aeneus"
+  - "https://en.wikipedia.org/wiki/White_grouper"
+  - "https://fr.wikivoyage.org/wiki/Dakar"
+unmodelled:
+  - fact: "Thiof is eaten all over Senegal, and a traveller in Dakar expects it on the menu"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in it it is not listed in Dakar"
+notes: |
+  The white grouper, with firm, fine flesh, the most renowned fish of Senegal. It is the fish cooks want for thiéboudienne, and restaurants serve fish whole from the grill, as a fillet or on skewers.
+  Much of the catch is exported. Au-senegal.com writes that since the CFA franc was devalued few Senegalese can afford it for the feast-day rice (page changed in March 2024). The English article names overfishing as its main threat.
+  The word comes from Lebou and Wolof. By the French article this is the fish on the back of the 2,000 CFA franc note.

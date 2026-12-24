@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jus-de-tamarin
+ids: {wikidata: Q117037449}
+statements:
+  name: Tamarind juice
+  alias: [Jus de tamarin, Dakkar, Dakhar]
+  shape: none
+  placed_in:
+    - {value: Senegal, source: "https://www.au-senegal.com/fruits-et-boissons,9551.html", note: "as jus de tamarin, or dakkar"}
+    - {value: Egypt, source: "https://en.wikipedia.org/wiki/Egyptian_cuisine", note: "as tamr hindi"}
+    - {value: Indonesia, source: "https://en.wikipedia.org/wiki/Tamarind_juice", note: "as air asem or es asem"}
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Tamarind_juice", note: "as demirhindi şerbeti"}
+    - {value: Cameroon, source: "https://en.wikipedia.org/wiki/Tamarind_juice", note: "as djabbe, in the north"}
+    - {value: Mexico, source: "https://en.wikipedia.org/wiki/Tamarind_juice", note: "as agua de tamarindo"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tamarind_juice"
+  picture: {value: "Le tamarin ou dakkar.jpg", note: "the fruit the juice is made of, in April 2025"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://www.au-senegal.com/fruits-et-boissons,9551.html"
+  - "https://en.wikipedia.org/wiki/Tamarind_juice"
+  - "https://en.wikipedia.org/wiki/Egyptian_cuisine"
+  - "https://fr.wikivoyage.org/wiki/Sénégal"
+unmodelled:
+  - fact: "Tamarind juice is drunk from Mexico to Java, and a traveller in Dakar expects it there"
+    class: belongs-elsewhere
+    missing: "a drink of many countries that a city's travellers expect: its countries are placed, and nothing says that Dakar's visitor looks for it"
+notes: |
+  The sour pulp of tamarind pods in water, strained and sweetened. With bissap and ginger it is one of the juices sold most widely in Senegal, where the fruit is dakkar.

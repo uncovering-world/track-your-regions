@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: korite
+statements:
+  name: Korité
+  alias: [Eid al-Fitr]
+  shape: none
+  placed_in: {value: Senegal, source: "https://en.wikipedia.org/wiki/Eid_al-Fitr", note: "a holiday of the whole country, and of Muslims everywhere"}
+  held_at: {value: grande-mosquee-de-dakar, source: "https://senego.com/korite-2026-diomaye-faye-appelle-a-faire-perdurer-les-valeurs-du-ramadan_1940020.html", note: "the prayer of the morning of 21 March 2026, with the president"}
+  season_rule: {value: "The first day of Shawwal, the month after Ramadan, some eleven days earlier each year; the day hangs on the sighting of the moon", source: "https://en.wikipedia.org/wiki/Eid_al-Fitr"}
+  occurrence: {from: "2026-03-21", until: "2026-03-21", source: "https://www.dakaractu.com/Korite-2026-Imam-Moussa-Samb-appelle-a-la-cohesion-sociale-et-a-une-meilleure-education-des-enfants_a270244.html", note: "a Saturday; some religious families had kept it on Friday 20 March (https://fr.apanews.net/news/korite-la-grande-majorite-des-musulmans-senegalais-celebrent-samedi/)"}
+  access: {value: open, source: judgement, note: "a feast of the mosque and the home; the streets are for anyone"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Eid_al-Fitr"
+  picture: {value: "Fête de la Korité 2025 au Sénégal 04.jpg", note: "a dish of the feast, on 30 March 2025"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Eid_al-Fitr"
+  - "https://fr.wikipedia.org/wiki/Aïd_el-Fitr"
+  - "https://www.au-senegal.com/les-fetes-et-jours-feries,056.html"
+  - "https://www.au-senegal.com/le-lakh-le-petit-dejeuner-traditionnel-pour-l-aid,12884.html"
+  - "https://senego.com/korite-2026-diomaye-faye-appelle-a-faire-perdurer-les-valeurs-du-ramadan_1940020.html"
+  - "https://www.dakaractu.com/Korite-2026-Imam-Moussa-Samb-appelle-a-la-cohesion-sociale-et-a-une-meilleure-education-des-enfants_a270244.html"
+  - "https://fr.apanews.net/news/korite-la-grande-majorite-des-musulmans-senegalais-celebrent-samedi/"
+unmodelled:
+  - fact: "Korité moves through the solar year by the moon: it was kept on 21 March in 2026"
+    class: moving-season
+    missing: "the season of a feast of the lunar calendar, which wanders through all the months; season holds days of the solar year, and only season_rule can say it"
+  - fact: "Korité is a feast of all Senegal, which a visitor to Dakar meets there"
+    class: belongs-elsewhere
+    missing: "a feast of a whole country that a city's travellers expect: placed in the country it is not listed in Dakar"
+  - fact: "Korité is prayed at mosques all over Dakar: the Omarian community held its prayer at the Mosquée Oumarienne on 20 March 2026"
+    class: one-of-many-places
+    missing: "a feast kept in many places, of which held_at names only those with a file"
+notes: |
+  The end of the fast of Ramadan. The morning begins with the prayer at the mosque. Lakh, a millet porridge with curdled milk or a sauce of peanut and baobab fruit, is by custom the breakfast after it. Families have new clothes made for the day and
+  give presents and alms.
+  A commission declares the day by the moon, and not everyone follows it. The day after is a holiday too, where it falls on a working day.

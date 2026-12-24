@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tamkharit
+statements:
+  name: Tamkharit
+  alias: [Tamxarit, Tamkharite, Achoura]
+  shape: none
+  placed_in: {value: Senegal, source: "https://www.au-senegal.com/les-fetes-et-jours-feries,056.html"}
+  season_rule: {value: "The tenth day of Muharram, the first month of the Islamic calendar; the day hangs on the sighting of the moon", source: "https://fr.allafrica.com/stories/202606170577.html"}
+  occurrence: {from: "2026-06-25", until: "2026-06-25", source: "https://fr.allafrica.com/stories/202606260306.html", note: "the night of a Thursday, by a page of that day; no page written after it was found"}
+  access: {value: open, source: judgement, note: "the supper is at home; the children's round is in the streets"}
+  picture: {value: "Dressage plat tamkharit.jpg", note: "women filling the plates for the supper, in October 2014"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.au-senegal.com/les-fetes-et-jours-feries,056.html"
+  - "https://www.au-senegal.com/tamkharit-au-senegal-histoire-traditions-et-secrets-d-une-nuit-pas-comme-les-autres,18478.html"
+  - "https://fr.allafrica.com/stories/202606170577.html"
+  - "https://fr.allafrica.com/stories/202606250678.html"
+  - "https://fr.allafrica.com/stories/202606260306.html"
+  - "https://lesoleil.sn/actualites/societe-fait-divers/celebration-dachoura-ou-tamxarite-quand-la-culture-supplante-le-cultuel/"
+unmodelled:
+  - fact: "Tamkharit moves through the solar year by the moon: it fell on 25 June in 2026"
+    class: moving-season
+    missing: "the season of a feast of the lunar calendar, which wanders through all the months; season holds days of the solar year, and only season_rule can say it"
+  - fact: "Tamkharit is a feast of all Senegal, which a visitor to Dakar meets there"
+    class: belongs-elsewhere
+    missing: "a feast of a whole country that a city's travellers expect: placed in the country it is not listed in Dakar"
+  - fact: "Tamkharit is kept in homes and streets in many towns of Senegal"
+    class: one-of-many-places
+    missing: "a feast kept in many places, which held_at would have to state whole"
+notes: |
+  The feast of the tenth day of the Muslim year; an imam of Saint-Louis puts the supper and the tadjabone on the night of the ninth. The supper is thiéré, millet couscous with tomato sauce and meat; families cook much of it and send some to neighbours and to people in need.
+  Then comes the tadjabone. Children paint their faces and dress up, boys as girls and girls as boys, and go singing from house to house, drumming on cans and bowls, for some coins, sweets or food.
+  Not everybody likes it. Of four preachers the papers asked in 2025 and 2026, three blamed what the tadjabone has become; none was against the supper; two said that the day is no feast of Islam, and that a fast is what is recommended. By Le Soleil, others call the whole commemoration contrary to Islam. The day recalls how Moses was saved from Pharaoh.

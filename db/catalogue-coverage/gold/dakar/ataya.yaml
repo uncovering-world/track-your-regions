@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ataya
+ids: {wikidata: Q753856}
+statements:
+  name: Ataya
+  alias: [Attaya, Les trois normaux, Senegalese tea]
+  shape: none
+  placed_in:
+    - {value: Senegal, source: "https://en.wikipedia.org/wiki/Senegalese_tea_culture"}
+    - {value: Gambia, source: "https://de.wikipedia.org/wiki/Ataya"}
+    - {value: Sierra Leone, source: "https://de.wikipedia.org/wiki/Ataya"}
+    - {value: Liberia, source: "https://de.wikipedia.org/wiki/Ataya"}
+    - {value: Mauritania, source: "https://en.wikipedia.org/wiki/Senegalese_tea_culture", note: "much the same custom; Senegal has it from there"}
+    - {value: Mali, source: "https://en.wikipedia.org/wiki/Senegalese_tea_culture", note: "much the same custom"}
+    - {value: Guinea, source: "https://en.wikipedia.org/wiki/Senegalese_tea_culture", note: "much the same custom"}
+  access: {value: open, source: "https://www.au-senegal.com/ataya-le-the-a-la-menthe-a-la-senegalaise,12392.html", note: "one is invited: more tea is always made than needed, for people who pass by (page changed in March 2024)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Senegalese_tea_culture"
+  picture: {value: "Ataya 1.jpg", note: "in April 2026"}
+kinds:
+  local-customs: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Senegalese_tea_culture"
+  - "https://de.wikipedia.org/wiki/Ataya"
+  - "https://www.au-senegal.com/ataya-le-the-a-la-menthe-a-la-senegalaise,12392.html"
+  - "https://www.au-senegal.com/us-et-coutumes-du-senegal,055.html"
+  - "https://www.visitezlesenegal.com/quoi-faire/gastronomie/ataya/"
+unmodelled:
+  - fact: "Ataya is a custom of all Senegal and its neighbours, which a traveller in Dakar expects to be asked to"
+    class: belongs-elsewhere
+    missing: "a custom of whole countries that a city's travellers expect: placed in them it is not listed in Dakar"
+  - fact: "Ataya is made all over Senegal, at homes and wherever people sit to talk"
+    class: one-of-many-places
+    missing: "a custom kept at an open set of places"
+notes: |
+  Tea in three rounds, over an hour or two of talk, mostly after a meal. Chinese green tea is boiled in a small pot on charcoal or gas, with sugar and mint, and poured from high up from glass to glass until it has a thick foam. The same leaves serve for all three.
+  The first glass, they say, is bitter as death, the second mild as life, the third sweet as love. Whoever takes one has taken on all three (au-senegal.com, August 2025).
+  The custom came from the Moors: the Senegalese have it from their neighbours in Mauritania.

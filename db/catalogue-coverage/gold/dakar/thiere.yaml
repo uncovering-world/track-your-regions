@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: thiere
+ids: {wikidata: Q131124911}
+statements:
+  name: Thiéré
+  alias: [Cere, Chereh, Saadj, Couscous de mil]
+  shape: none
+  placed_in:
+    - {value: Senegal, source: "https://en.wikipedia.org/wiki/Thiere", note: "a dish of the Serer first of all"}
+    - {value: Gambia, source: "https://en.wikipedia.org/wiki/Thiere", note: "as chereh"}
+    - {value: Mauritania, source: "https://en.wikipedia.org/wiki/Thiere"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Thiere"
+  picture: {value: "Thiere Senegalese couscous with lamb.jpg", note: "with lamb, in July 2024"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Thiere"
+  - "https://fr.wikipedia.org/wiki/Thiéré_(couscous)"
+  - "https://www.visitezlesenegal.com/quoi-faire/gastronomie/thiere/"
+  - "https://www.au-senegal.com/les-cereales-base-de-l-alimentation,9550.html"
+unmodelled:
+  - fact: "Portuguese accounts tell of couscous eaten on Gorée in 1447"
+    class: first-date
+    missing: "the date a dish was first recorded; construction is a building's period, and a dish has no field for it"
+  - fact: "Thiéré is a dish of all Senegal and its neighbours, which a traveller in Dakar expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of whole countries that a city's travellers expect: placed in them it is not listed in Dakar"
+  - fact: "Thiéré is sold in the street markets of Senegal"
+    class: one-of-many-places
+    missing: "a dish sold at an open set of places, none of which a page read names"
+notes: |
+  Couscous of millet, very fine and a little sour, with a sauce of meat, fish or vegetables, or in the morning with milk. It comes from the Serer, who also eat it at their own religious feasts, and Muslim families serve it on the evening of Tamkharit.
+  It is mostly eaten at night. Thiéré mboum has cabbage in it; bassi salté is another way of making it. Women used to pound the millet by hand, and baobab leaf makes it smooth. In the street markets those who sell it are mostly Serer women, and Fula women from the Futa Jallon in Guinea.
+  In the 20th century rice with fish took its place as the country's everyday dish. Farther north it tastes milder than among the Serer in the middle of the country.

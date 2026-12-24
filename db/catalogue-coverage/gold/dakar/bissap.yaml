@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bissap
+ids: {wikidata: Q20855190}
+statements:
+  name: Bissap
+  alias: [Jus de bissap, Hibiscus juice, Roselle juice]
+  shape: none
+  placed_in:
+    - {value: Senegal, source: "https://en.wikipedia.org/wiki/Hibiscus_tea", note: "as bissap"}
+    - {value: Burkina Faso, source: "https://en.wikipedia.org/wiki/Hibiscus_tea", note: "as bissap"}
+    - {value: Guinea, source: "https://fr.wikipedia.org/wiki/Hibiscus_sabdariffa", note: "a national drink"}
+    - {value: Mali, source: "https://fr.wikipedia.org/wiki/Hibiscus_sabdariffa", note: "a national drink"}
+    - {value: Benin, source: "https://fr.wikipedia.org/wiki/Hibiscus_sabdariffa", note: "in its north"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hibiscus_tea"
+  picture: {value: "Bissap jus 00.jpg", note: "a jug of it beside the dried calyces, in Senegal in April 2025"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hibiscus_tea"
+  - "https://fr.wikipedia.org/wiki/Hibiscus_sabdariffa"
+  - "https://www.visitezlesenegal.com/quoi-faire/gastronomie/bissap/"
+  - "https://www.au-senegal.com/fruits-et-boissons,9551.html"
+  - "https://fr.wikivoyage.org/wiki/Dakar"
+  - "https://fr.wikivoyage.org/wiki/Sénégal"
+unmodelled:
+  - fact: "Bissap is drunk in all of West Africa, and a traveller in Dakar expects it there"
+    class: belongs-elsewhere
+    missing: "a drink of several countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
+  - fact: "Bissap is sold by women in the street and served in restaurants"
+    class: one-of-many-places
+    missing: "a drink served at an open set of places, none of which a page of these years names"
+notes: |
+  The best known of Senegal's juices: the red calyces of the roselle, a hibiscus, boiled in water, with sugar and sometimes mint or orange blossom, and drunk cold. It is dark purple-red and a little sour.
+  In February 2018 the French Wikivoyage liked a glass of it in the garden of the Institut français.
+  The French Wikivoyage advises against juices sold by hawkers in the street, which nobody checks regularly for hygiene.

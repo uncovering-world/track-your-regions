@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: thieboudienne
+ids: {wikidata: Q1810575}
+statements:
+  name: Thiéboudienne
+  alias: [Ceebu jën, Thiéboudiène, Tiep bou dien, Benachin, Riz au poisson]
+  shape: none
+  placed_in:
+    - {value: Senegal > Saint-Louis, source: "https://www.visitezlesenegal.com/quoi-faire/gastronomie/", note: "where it is said to come from"}
+    - {value: Senegal, source: "https://en.wikipedia.org/wiki/Thieboudienne", note: "the national dish"}
+    - {value: Mauritania, source: "https://en.wikipedia.org/wiki/Thieboudienne"}
+    - {value: Gambia, source: "https://en.wikipedia.org/wiki/Thieboudienne", note: "as benachin"}
+    - {value: Guinea-Bissau, source: "https://en.wikipedia.org/wiki/Thieboudienne"}
+    - {value: Guinea, source: "https://en.wikipedia.org/wiki/Thieboudienne"}
+    - {value: Mali, source: "https://en.wikipedia.org/wiki/Thieboudienne", note: "as tieb, with chicken"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Thieboudienne"
+  picture: {value: "Senegalese Thieboudienne.JPG", note: "in June 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Thieboudienne"
+  - "https://fr.wikipedia.org/wiki/Thiéboudiène"
+  - "https://de.wikipedia.org/wiki/Thieboudienne"
+  - "https://www.visitezlesenegal.com/quoi-faire/gastronomie/"
+  - "https://www.visitezlesenegal.com/quoi-faire/gastronomie/riz-au-poisson/"
+  - "https://www.au-senegal.com/ceebu-jen-riz-au-poisson-le-plat-national,3443.html"
+  - "https://www.au-senegal.com/le-ceebu-jen-codifie-une-consecration-pour-la-gastronomie-senegalaise,17232.html"
+unmodelled:
+  - fact: "The dish is attributed to Penda Mbaye, a cook of Guet-Ndar in Saint-Louis in the 19th century"
+    class: attributed-maker
+    missing: "a maker by tradition, with nothing to prove it: the maker statement would say it flatly"
+  - fact: "Thiéboudienne is said to have come up in Saint-Louis in the 19th century"
+    class: first-date
+    missing: "a dish's first date; construction is a building's period, and a dish has no field for when it was first made"
+  - fact: "Thiéboudienne is a dish of all Senegal, which a traveller in Dakar expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of whole countries that a city's travellers expect: placed in them it is not listed in Dakar"
+  - fact: "Thiéboudienne is the lunch of most homes and is served in the restaurants of the whole country"
+    class: one-of-many-places
+    missing: "a dish served in an open set of places: held_at could name only those with a file, and no page read ties one of them to it"
+notes: |
+  Rice and fish, the national dish of Senegal, eaten at lunch in most homes. Broken rice is cooked in the broth of the fish, with dried fish, the strong-tasting shellfish called yet, and
+  vegetables such as cassava, cabbage, carrot and aubergine. Red, ceebu jën bu xonq, it has tomato; white, bu weex, it has none and may come with a sauce of sorrel leaves, of fermented néré seeds or of tamarind. At times there are small balls of fish beside it. Cooks in Dakar and Saint-Louis like to add the néré, and those of the south sorrel (the English article).
+  At home people sit round one large dish and eat with the hand or a spoon; in restaurants there are spoons and forks.
+  Thiof, the white grouper, is the fish people like best in it, and the fall of its stocks has made the dish harder to come by (the English article).
+  UNESCO put ceebu jën on its list of intangible heritage in December 2021, and a tourism training centre in Saint-Louis has since written down a standard recipe (au-senegal.com, November 2024). Jollof rice is thought to come from it.
