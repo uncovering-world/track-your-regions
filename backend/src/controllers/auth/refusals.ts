@@ -1,6 +1,6 @@
-/** What the handlers that take a letter's link or a new password refuse with, said once. */
+/** What the handlers that take a password or a letter's link refuse with, said once. */
 
-import { badRequest, failure } from '../../middleware/errorHandler.js';
+import { badRequest, createError, failure } from '../../middleware/errorHandler.js';
 import { loggedError } from '../../middleware/loggedError.js';
 import { checkBreachedPassword } from '../../services/authService.js';
 
@@ -23,3 +23,6 @@ export async function refuseBreached(password: string): Promise<void> {
     );
   }
 }
+
+/** The one answer to a sign-in by email that failed, so as not to tell which part was wrong. */
+export const wrongCredentials = (): Error => createError('Invalid email or password', 401);

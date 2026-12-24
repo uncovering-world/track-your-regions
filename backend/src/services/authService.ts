@@ -1,7 +1,7 @@
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
 import type { PoolClient } from 'pg';
-import { pool } from '../db/index.js';
+import { inTransaction, pool } from '../db/index.js';
 import type { PublicUser } from '../api/responses/auth.js';
 import type { User, JWTPayload, AuthTokens, UserRole, AuthProvider } from '../types/auth.js';
 import { userAgent } from '../config/userAgent.js';
@@ -162,30 +162,37 @@ export function signedInWithin(payload: JWTPayload | undefined, minutes: number)
 const MAX_REFRESH_TOKENS_PER_USER = 10;
 
 /**
- * Null, with nothing written, for an account waiting to be erased or gone: no
- * session starts for it (ADR-0282). The account's row is held in the mode a
- * deletion request conflicts with, so of the two the second sees the first:
- * the request revokes the token written here, or this finds the account waiting.
- * The caller makes the access token first, so that one issued beside a request
- * is older than its cut (`refuseTokensIssuedBefore`).
+ * Writes a session's refresh token. Null, with nothing written, for an account
+ * waiting to be erased or gone, for which no session starts (ADR-0282), and
+ * where `verifiedHash`, the password hash a sign-in was checked against, is not
+ * the account's any more. The account's row is held in the mode a deletion
+ * request and a change of the password conflict with, so of the two the second
+ * sees the first: the other revokes the token written here, or this finds the
+ * account waiting or its password changed.
  */
-export async function createRefreshToken(userId: number, familyId?: string): Promise<string | null> {
+async function insertRefreshToken(
+  db: Pick<PoolClient, 'query'>, userId: number, verifiedHash: string | null, familyId: string | null,
+): Promise<string | null> {
   const token = generateRefreshToken();
   const tokenHash = hashToken(token);
-  const family = familyId || crypto.randomBytes(32).toString('hex');
+  const family = familyId ?? crypto.randomBytes(32).toString('hex');
   const expiresAt = new Date(Date.now() + REFRESH_TOKEN_EXPIRY_DAYS * 24 * 60 * 60 * 1000);
 
-  const { rowCount } = await pool.query(
+  const { rowCount } = await db.query(
     `WITH open_account AS (
-       SELECT id FROM users WHERE id = $1 AND deletion_requested_at IS NULL FOR SHARE
+       SELECT id FROM users
+        WHERE id = $1 AND deletion_requested_at IS NULL AND ($5::text IS NULL OR password_hash = $5)
+          FOR SHARE
      )
      INSERT INTO refresh_tokens (user_id, token_hash, family_id, expires_at)
      SELECT id, $2, $3, $4 FROM open_account`,
-    [userId, tokenHash, family, expiresAt]
+    [userId, tokenHash, family, expiresAt, verifiedHash]
   );
-  if (rowCount === 0) return null;
+  return rowCount === 0 ? null : token;
+}
 
-  // Enforce concurrent session limit — revoke oldest tokens beyond the cap
+/** Enforces the limit of sessions at once: revokes the oldest tokens beyond the cap. */
+async function capSessions(userId: number): Promise<void> {
   await pool.query(
     `UPDATE refresh_tokens SET revoked_at = NOW()
      WHERE user_id = $1 AND revoked_at IS NULL AND expires_at > NOW()
@@ -197,14 +204,28 @@ export async function createRefreshToken(userId: number, familyId?: string): Pro
        )`,
     [userId, MAX_REFRESH_TOKENS_PER_USER]
   );
+}
 
+/**
+ * The refresh token of a session that a sign-in starts, or null where the
+ * account starts none (`insertRefreshToken`). `verifiedHash` is null for a
+ * sign-in by a provider, which checks no password. The caller makes the access
+ * token first, so that one issued beside a deletion request is older than its
+ * cut (`refuseTokensIssuedBefore`).
+ */
+export async function createRefreshToken(userId: number, verifiedHash: string | null = null): Promise<string | null> {
+  const token = await insertRefreshToken(pool, userId, verifiedHash, null);
+  if (token) await capSessions(userId);
   return token;
 }
 
-export async function verifyRefreshToken(token: string): Promise<{ userId: number; familyId: string | null } | null> {
+/** Whose session a refresh token is, or null for one that is unknown, expired or used. A used one ends its whole family, in `db`'s transaction where it has one. */
+export async function verifyRefreshToken(
+  token: string, db: Pick<PoolClient, 'query'> = pool,
+): Promise<{ userId: number; familyId: string | null } | null> {
   const tokenHash = hashToken(token);
 
-  const result = await pool.query(
+  const result = await db.query(
     `SELECT user_id, family_id, revoked_at FROM refresh_tokens
      WHERE token_hash = $1
        AND expires_at > NOW()`,
@@ -222,7 +243,7 @@ export async function verifyRefreshToken(token: string): Promise<{ userId: numbe
   if (row.revoked_at) {
     if (row.family_id) {
       console.warn(`[Auth] Refresh token reuse detected for family ${row.family_id} (user ${row.user_id}). Revoking entire family.`);
-      await pool.query(
+      await db.query(
         `UPDATE refresh_tokens SET revoked_at = NOW()
          WHERE family_id = $1 AND revoked_at IS NULL`,
         [row.family_id]
@@ -250,15 +271,33 @@ export async function revokeAllUserRefreshTokens(userId: number): Promise<void> 
   );
 }
 
-// Rotate refresh token (revoke old, create new in same family)
+/**
+ * Uses a refresh token up for the next of its family, in one transaction, or
+ * answers null where it is refused. The account's row is taken before the token
+ * is read, as whatever ends every session of an account takes it (a deletion
+ * request, a change of the password): it ends the token written here, or this
+ * finds the old one ended. A refusal commits, since the end of a used token's
+ * family is part of it.
+ */
 export async function rotateRefreshToken(oldToken: string): Promise<string | null> {
-  const verified = await verifyRefreshToken(oldToken);
-  if (!verified) {
-    return null;
-  }
-
-  await revokeRefreshToken(oldToken);
-  return createRefreshToken(verified.userId, verified.familyId || undefined);
+  const next = await inTransaction(async (client) => {
+    await client.query(
+      'SELECT id FROM users WHERE id = (SELECT user_id FROM refresh_tokens WHERE token_hash = $1) FOR NO KEY UPDATE',
+      [hashToken(oldToken)],
+    );
+    const verified = await verifyRefreshToken(oldToken, client);
+    if (!verified) return null;
+    // A sign-out takes no account's row, so the token may be ended since it was read.
+    const { rowCount } = await client.query(
+      'UPDATE refresh_tokens SET revoked_at = NOW() WHERE token_hash = $1 AND revoked_at IS NULL', [hashToken(oldToken)],
+    );
+    if (rowCount === 0) return null;
+    const token = await insertRefreshToken(client, verified.userId, null, verified.familyId);
+    return token === null ? null : { token, userId: verified.userId };
+  });
+  if (!next) return null;
+  await capSessions(next.userId);
+  return next.token;
 }
 
 // =============================================================================
@@ -387,11 +426,12 @@ export async function updatePasswordHash(userId: number, passwordHash: string): 
  * a sign-in just checked: a password changed in between keeps its new hash
  * (ADR-0215 decision 3).
  */
-export async function replacePasswordHash(userId: number, verifiedHash: string, newHash: string): Promise<void> {
-  await pool.query(
+export async function replacePasswordHash(userId: number, verifiedHash: string, newHash: string): Promise<boolean> {
+  const { rowCount } = await pool.query(
     `UPDATE users SET password_hash = $1 WHERE id = $2 AND password_hash = $3`,
     [newHash, userId, verifiedHash]
   );
+  return rowCount === 1;
 }
 
 /**
@@ -442,10 +482,10 @@ export async function checkBreachedPassword(password: string): Promise<number> {
 // Token Pair Generation
 // =============================================================================
 
-/** A session's two tokens, or null where the account starts none (`createRefreshToken`). `signedInAt`: `generateAccessToken`. */
-export async function generateTokenPair(user: User, signedInAt?: number): Promise<AuthTokens | null> {
+/** A session's two tokens, or null where the account starts none for that `verifiedHash` (`createRefreshToken`). `signedInAt`: `generateAccessToken`. */
+export async function generateTokenPair(user: User, verifiedHash: string | null, signedInAt?: number): Promise<AuthTokens | null> {
   const accessToken = generateAccessToken(user, signedInAt);
-  const refreshToken = await createRefreshToken(user.id);
+  const refreshToken = await createRefreshToken(user.id, verifiedHash);
 
   return refreshToken === null ? null : { accessToken, refreshToken };
 }

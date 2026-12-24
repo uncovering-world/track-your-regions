@@ -94,7 +94,7 @@ describe('a sign-in', () => {
 describe('a session’s two tokens', () => {
   it('are none where the account starts no session', async () => {
     query.mockResolvedValue({ rowCount: 0, rows: [] });
-    expect(await generateTokenPair(user(76))).toBeNull();
+    expect(await generateTokenPair(user(76), null)).toBeNull();
     expect(query).toHaveBeenCalledTimes(1);
   });
 });

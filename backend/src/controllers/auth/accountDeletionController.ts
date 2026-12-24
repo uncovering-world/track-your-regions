@@ -98,7 +98,7 @@ export async function cancelAccountDeletion(
 
   const kept = failed('Your account is kept. Sign in again to go on.');
   const user = await findUserById(userId).catch(kept);
-  const session = user && await startSession(user, res, signedInAt).catch(kept);
+  const session = user && await startSession(user, res, { signedInAt, verifiedHash: null }).catch(kept);
   // Deleted again from another tab in the same moment.
   if (!session) throw choiceOver();
   return session;

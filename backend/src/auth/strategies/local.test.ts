@@ -8,7 +8,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const { findUserByEmail, getPasswordHash, replacePasswordHash, strategies } = vi.hoisted(() => ({
   findUserByEmail: vi.fn(),
   getPasswordHash: vi.fn(),
-  replacePasswordHash: vi.fn(async () => undefined),
+  replacePasswordHash: vi.fn(async () => true),
   strategies: [] as { _verify: (email: string, password: string, done: (...args: unknown[]) => void) => void }[],
 }));
 vi.mock('passport', () => ({ default: { use: (strategy: (typeof strategies)[number]) => strategies.push(strategy) } }));
@@ -37,7 +37,7 @@ describe('signing in on a hash from before the scheme', () => {
   it('signs in and stores the hash again in the current scheme, which the same password verifies', async () => {
     const legacy = bcrypt.hashSync('Kremlin-1552', 4);
     getPasswordHash.mockResolvedValue(legacy);
-    const [error, user] = await signIn('Kremlin-1552');
+    const [error, user, checked] = await signIn('Kremlin-1552');
     expect(error).toBeNull();
     expect(user).toMatchObject({ id: 20 });
     expect(replacePasswordHash).toHaveBeenCalledTimes(1);
@@ -47,6 +47,23 @@ describe('signing in on a hash from before the scheme', () => {
     expect(verified).toBe(legacy);
     expect(needsRehash(rehashed)).toBe(false);
     expect(await verifyPassword('Kremlin-1552', rehashed)).toBe(true);
+    // What the session asks for is what the account holds now.
+    expect(checked).toMatchObject({ verifiedHash: rehashed });
+  });
+
+  it('goes on with the hash another sign-in at the same moment made of the same password', async () => {
+    const theirs = await hashPassword('Kremlin-1552');
+    getPasswordHash.mockResolvedValueOnce(bcrypt.hashSync('Kremlin-1552', 4)).mockResolvedValueOnce(theirs);
+    replacePasswordHash.mockResolvedValueOnce(false);
+    const [, user, checked] = await signIn('Kremlin-1552');
+    expect(user).toMatchObject({ id: 20 });
+    expect(checked).toMatchObject({ verifiedHash: theirs });
+  });
+
+  it('is refused as a wrong password is where another was chosen meanwhile', async () => {
+    getPasswordHash.mockResolvedValueOnce(bcrypt.hashSync('Kremlin-1552', 4)).mockResolvedValueOnce(await hashPassword('Kazan-1552'));
+    replacePasswordHash.mockResolvedValueOnce(false);
+    expect(await signIn('Kremlin-1552')).toEqual([null, false, { message: 'Invalid email or password' }]);
   });
 
   it('writes nothing for a wrong password', async () => {
@@ -57,20 +74,24 @@ describe('signing in on a hash from before the scheme', () => {
   });
 
   it('signs in even when the new hash cannot be written', async () => {
-    getPasswordHash.mockResolvedValue(bcrypt.hashSync('Kremlin-1552', 4));
+    const legacy = bcrypt.hashSync('Kremlin-1552', 4);
+    getPasswordHash.mockResolvedValue(legacy);
     replacePasswordHash.mockRejectedValueOnce(new Error('connection lost'));
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-    const [error, user] = await signIn('Kremlin-1552');
+    const [error, user, checked] = await signIn('Kremlin-1552');
     expect(error).toBeNull();
     expect(user).toMatchObject({ id: 20 });
+    expect(checked).toMatchObject({ verifiedHash: legacy });
     warn.mockRestore();
   });
 });
 
 it('leaves a hash of the current scheme as it is', async () => {
-  getPasswordHash.mockResolvedValue(await hashPassword('Kremlin-1552'));
-  const [, user] = await signIn('Kremlin-1552');
+  const current = await hashPassword('Kremlin-1552');
+  getPasswordHash.mockResolvedValue(current);
+  const [, user, checked] = await signIn('Kremlin-1552');
   expect(user).toMatchObject({ id: 20 });
+  expect(checked).toMatchObject({ verifiedHash: current });
   expect(replacePasswordHash).not.toHaveBeenCalled();
 });
 
