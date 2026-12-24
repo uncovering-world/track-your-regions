@@ -223,6 +223,14 @@ LANGUAGE sql STABLE AS $$
 $$;
 COMMENT ON FUNCTION place_drawn_regions(integer[], integer) IS 'The leaves of one world view these places'' own outlines (area) and lines (line) lie in: 1 % of a line''s length, 1 % of an outline, and of an outline no leaf holds 1 % of, 1 % of the part of it the leaves hold (ADR-0207, ADR-0252).';
 
+-- Class (c): how far, in degrees at a latitude, a leaf may lie from a place's ground and still decide
+-- which leaf is nearest it: 1.5 times the 25 km a nearest leaf is taken within, so any other leaf near
+-- enough to leave the ground between two is found. What placement searches the leaves within, and what
+-- a region that closes or opens marks the places within (places_around_region(), 19-derived-at-commit.sql).
+CREATE OR REPLACE FUNCTION nearest_leaf_reach(latitude double precision) RETURNS double precision
+LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$ SELECT 37500 / 110000.0 / greatest(cos(radians(latitude)), 0.05) $$;
+COMMENT ON FUNCTION nearest_leaf_reach(double precision) IS 'How far, in degrees at this latitude, a leaf may lie from a place''s ground and still decide which leaf is nearest it: 37.5 km (ADR-0207, ADR-0252).';
+
 -- Class (c): the leaves of one world view the ends of the places' own lines lie on (line), and an end
 -- on no leaf in the leaf nearest it within 25 km when no other leaf lies within 1.5 times that
 -- distance (nearest), as the nearest leaf of other ground (ADR-0207, ADR-0252). A bridge's line
@@ -245,7 +253,7 @@ LANGUAGE sql STABLE AS $$
                     ELSE ST_Distance(ends.geom::geography, p.geom::geography) END) AS metres
       FROM ends
       JOIN region_geom_pieces p
-        ON ST_DWithin(p.geom, ends.geom, 37500 / 110000.0 / greatest(cos(radians(ST_Y(ends.geom))), 0.05))
+        ON ST_DWithin(p.geom, ends.geom, nearest_leaf_reach(ST_Y(ends.geom)))
       JOIN regions l ON l.id = p.region_id AND l.world_view_id = world_view AND l.is_leaf AND NOT l.ended
      GROUP BY ends.id, ends.n, p.region_id),
   ranked AS (
@@ -296,8 +304,7 @@ LANGUAGE sql STABLE AS $$
                     ELSE ST_Distance(ground.geom::geography, p.geom::geography) END) AS metres
       FROM ground
       JOIN region_geom_pieces p
-        ON ST_DWithin(p.geom, ground.geom,
-                      37500 / 110000.0 / greatest(cos(radians(ST_Y(ST_PointOnSurface(ground.geom)))), 0.05))
+        ON ST_DWithin(p.geom, ground.geom, nearest_leaf_reach(ST_Y(ST_PointOnSurface(ground.geom))))
       JOIN regions l ON l.id = p.region_id AND l.world_view_id = world_view AND l.is_leaf AND NOT l.ended
      GROUP BY ground.id, p.region_id),
   ranked AS (
