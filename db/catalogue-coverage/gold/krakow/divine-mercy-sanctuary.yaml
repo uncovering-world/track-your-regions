@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: divine-mercy-sanctuary
+ids: {wikidata: [Q936830, Q107351988]}
+statements:
+  name: Divine Mercy Sanctuary
+  alias: [Sanctuary of Divine Mercy, Sanktuarium Bożego Miłosierdzia, Łagiewniki, Basilica of Divine Mercy, Bazylika Bożego Miłosierdzia]
+  shape: area
+  location: {lat: 50.02, lon: 19.9375}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Siostry Faustyny 3, 30-608 Kraków"
+  stood: {from: "1891", source: "https://www.faustyna.pl/zmbm/kaplica-jezusa-milosiernego-i-grobu-sw-faustyny/", note: "the convent's chapel, consecrated on 20 August 1891 by the German article"}
+  construction:
+    - {from: "1889", until: "1891", source: "https://en.wikipedia.org/wiki/Divine_Mercy_Sanctuary,_Kraków", note: "the convent of the Sisters of Our Lady of Mercy and its chapel"}
+    - {until: "1934", source: "https://www.faustyna.pl/zmbm/kaplica-jezusa-milosiernego-i-grobu-sw-faustyny/", note: "the painted walls of the chapel"}
+    - {until: "1944", source: "https://www.faustyna.pl/zmbm/kaplica-jezusa-milosiernego-i-grobu-sw-faustyny/", note: "the image of the Merciful Jesus for a side altar of the chapel, in place of a smaller one of 1943"}
+    - {from: "1981", until: "1990", source: "https://www.faustyna.pl/zmbm/kaplica-jezusa-milosiernego-i-grobu-sw-faustyny/", note: "the coloured windows of the chapel"}
+    - {from: "1999", until: "2002-08-17", source: "https://www.faustyna.pl/zmbm/bazylika-bozego-milosierdzia/", note: "the basilica, consecrated by Pope John Paul II"}
+    - {until: "2006-05-27", source: "https://pl.wikipedia.org/wiki/Bazylika_Bożego_Miłosierdzia_w_Krakowie-Łagiewnikach", note: "the statue of John Paul II over the door of the tower, unveiled during the visit of Pope Benedict XVI"}
+    - {until: "2007-06-24", source: "https://pl.wikipedia.org/wiki/Bazylika_Bożego_Miłosierdzia_w_Krakowie-Łagiewnikach", note: "the Greek Catholic chapel in the lower church"}
+  maker:
+    - {value: Karol Zaremba, role: architect, source: "https://en.wikipedia.org/wiki/Divine_Mercy_Sanctuary,_Kraków", note: "the convent; Charles Zaremba in this article"}
+    - {value: Ferdynand Majerski, role: artist, source: "https://www.faustyna.pl/zmbm/kaplica-jezusa-milosiernego-i-grobu-sw-faustyny/", note: "of Przemyśl: the high altar of the chapel"}
+    - {value: Adolf Hyła, role: artist, source: "https://www.faustyna.pl/zmbm/kaplica-jezusa-milosiernego-i-grobu-sw-faustyny/", note: "the image of the Merciful Jesus in the chapel, 1944"}
+    - {value: Zdzisław Gedliczka, role: designer, source: "https://www.faustyna.pl/zmbm/kaplica-jezusa-milosiernego-i-grobu-sw-faustyny/", note: "the painted walls"}
+    - {value: Wiktor Ostrzołek, role: artist, source: "https://www.faustyna.pl/zmbm/kaplica-jezusa-milosiernego-i-grobu-sw-faustyny/", note: "the windows of the chapel"}
+    - {value: Witold Cęckiewicz, role: architect, source: "https://www.faustyna.pl/zmbm/bazylika-bozego-milosierdzia/", note: "the basilica, and the windows and the statue with it"}
+    - {value: Małgorzata Toborowicz, role: artist, source: "https://www.faustyna.pl/zmbm/bazylika-bozego-milosierdzia/", note: "the windows of the basilica, with Cęckiewicz"}
+    - {value: L. Puskás, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_Bożego_Miłosierdzia_w_Krakowie-Łagiewnikach", note: "a Hungarian: the mosaics of the chapel of the Communion of Saints in the lower church; the page gives no more of the first name"}
+    - {value: Lubomyr Medwid, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_Bożego_Miłosierdzia_w_Krakowie-Łagiewnikach", note: "the icon screen and the paintings of the Greek Catholic chapel"}
+  use:
+    - {value: church, from: "1891", source: "https://www.faustyna.pl/zmbm/kaplica-jezusa-milosiernego-i-grobu-sw-faustyny/", note: "the chapel, of the sisters and their pupils alone until the war; a shrine by decrees of 1968 and 1992"}
+    - {value: monastery, from: "1891", source: "https://www.faustyna.pl/zmbm/kaplica-jezusa-milosiernego-i-grobu-sw-faustyny/", note: "of the Sisters of Our Lady of Mercy"}
+    - {value: home for girls, from: "1891", until: "1962", source: "https://de.wikipedia.org/wiki/Sanktuarium_der_Barmherzigkeit_Gottes", note: "the sisters' House of Mercy, for girls and women in need of help; taken by the state in 1962 and given back in 1989, with a boarding school and schools in it today"}
+    - {value: church, from: "2002-08-17", source: "https://www.faustyna.pl/zmbm/bazylika-bozego-milosierdzia/", note: "the basilica, a minor basilica since 2003"}
+  dedicated_to: [Q1095258]
+  access: {value: open, source: "https://www.misericordia.eu/pl/msze-swiete-i-nabozenstwa/", note: "masses in the basilica daily at 9:00, 10:30, 12:00, 15:20 and 18:00, on Sundays also at 13:30, with prayers at 15:00; in the convent's chapel on weekdays at 6:30 and 17:00, on Sundays at 7:00, 8:30, 12:00 in English and 19:00. The chapel of perpetual adoration never closes (December 2026)"}
+  visible: something
+  website: "https://www.misericordia.eu/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Divine_Mercy_Sanctuary,_Kraków"
+  picture: "Łagiewniki, Kraków, Poland - panoramio (30).jpg"
+  outline: {osm: way/235277423}
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Divine_Mercy_Sanctuary,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Bazylika_Bożego_Miłosierdzia_w_Krakowie-Łagiewnikach"
+  - "https://pl.wikipedia.org/wiki/Sanktuarium_Bożego_Miłosierdzia_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Sanktuarium_der_Barmherzigkeit_Gottes"
+  - "https://www.faustyna.pl/zmbm/kaplica-jezusa-milosiernego-i-grobu-sw-faustyny/"
+  - "https://www.faustyna.pl/zmbm/bazylika-bozego-milosierdzia/"
+  - "https://www.faustyna.pl/zmbm/wieza-widokowa/"
+  - "https://www.misericordia.eu/pl/msze-swiete-i-nabozenstwa/"
+  - "https://www.misericordia.eu/pl/info-dla-pielgrzymow/"
+unmodelled:
+  - fact: "Sister Faustina Kowalska lived in the convent at Łagiewniki in Kraków, died there on 5 October 1938 and has her tomb in its chapel since 1966"
+    class: person-tie
+    missing: "a person's stay, death and burial in one place, with the years"
+notes: |
+  The heart of a devotion prayed all over the world, and one of the great places of pilgrimage in Europe: about two million pilgrims came in 2011.
+  Sister Faustina wrote down visions of Christ and had his image painted with the words "Jesus, I trust in you". The best-known picture of it, by
+  Adolf Hyła, hangs in the convent's brick chapel, with her tomb beneath it. She was made a saint on 30 April 2000.
+  The oval basilica beside it, shaped to recall a ship, takes about 5,000 people. The window over its organ covers 148 square metres and is the
+  largest in Kraków. Chapels in the lower church are gifts of the Catholics of Italy, Hungary, Slovakia and Germany, and one is the Greek Catholics'.
+  The free-standing tower, 77 m high, has a platform with a view as far as the Tatras on a clear day, by 315 steps or a lift.
+  Cardinal Karol Wojtyła put the chapel on the list of shrines in 1968; in the German occupation, when he worked in the Solvay factory nearby, he had
+  often come to it. As Pope John Paul II he prayed at the tomb on 7 June 1997, and on 17 August 2002 he consecrated the basilica and entrusted the
+  world to God's mercy in it. Benedict XVI came on 27 May 2006 and Francis on 30 July 2016.
+  The Sunday after Easter is its great feast. An information desk is open daily 9:00-17:00. No page read gives the tower's hours, or says how one is
+  to dress. A footbridge leads to the Sanctuary of St John Paul II.

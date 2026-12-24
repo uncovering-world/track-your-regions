@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: corpus-christi-basilica
+ids: {wikidata: Q2084317}
+statements:
+  name: Corpus Christi Basilica
+  alias: [Corpus Christi Church, Kościół Bożego Ciała, Bazylika Bożego Ciała]
+  shape: point
+  location: {lat: 50.04979, lon: 19.94494}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Bożego Ciała 26, Kraków"
+  within: {value: kazimierz, source: "https://en.wikipedia.org/wiki/Corpus_Christi_Church,_Kraków", note: "on the edge of Wolnica Square, the old market place of the town of Kazimierz"}
+  stood: {from: "1401", source: "https://pl.wikipedia.org/wiki/Bazylika_Bożego_Ciała_w_Krakowie", note: "the chancel, consecrated that year; the nave was at work until 1405 and the whole church was consecrated in 1500"}
+  construction:
+    - {from: "134X", until: "1348~", source: "https://pl.wikipedia.org/wiki/Bazylika_Bożego_Ciała_w_Krakowie", note: "the foundations of the whole church and the walls of the chancel to a height of 12 m; the work was then broken off, perhaps for the plague"}
+    - {from: "1369", until: "1405", source: "https://pl.wikipedia.org/wiki/Bazylika_Bożego_Ciała_w_Krakowie", note: "the vaults, the pillars, the walls and, from 1376, the sacristy"}
+    - {until: "1410", source: "https://bozecialo.net/historia/", note: "a chapel of Our Lady and the Three Kings, where the chapel of the Annunciation is today"}
+    - {until: "1432", source: "https://bozecialo.net/historia/", note: "the chancel finished, by the parish"}
+    - {until: "1500~", source: "https://pl.wikipedia.org/wiki/Bazylika_Bożego_Ciała_w_Krakowie", note: "the gable of the front; other work had gone on until 1477"}
+    - {from: "1566", until: "1582", source: "https://pl.wikipedia.org/wiki/Bazylika_Bożego_Ciała_w_Krakowie", note: "the tower"}
+    - {from: "1634", until: "1637", source: "https://pl.wikipedia.org/wiki/Bazylika_Bożego_Ciała_w_Krakowie", note: "the high altar, 21 m high"}
+  maker:
+    - {value: Jan Czipser, role: builder, source: "https://pl.wikipedia.org/wiki/Bazylika_Bożego_Ciała_w_Krakowie", note: "a mason, named in the accounts; Cypser in this article, Czipser in the German one"}
+    - {value: Mikołaj Czipser, role: builder, source: "https://pl.wikipedia.org/wiki/Bazylika_Bożego_Ciała_w_Krakowie", note: "his son"}
+    - {value: Piotr, role: builder, source: "https://pl.wikipedia.org/wiki/Bazylika_Bożego_Ciała_w_Krakowie", note: "a mason"}
+    - {value: Tommaso Dolabella, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_Bożego_Ciała_w_Krakowie", note: "the painting of the Nativity in the high altar"}
+  use:
+    - {value: church, from: "1401", source: "https://pl.wikipedia.org/wiki/Bazylika_Bożego_Ciała_w_Krakowie", note: "the parish church of the town of Kazimierz; a minor basilica since 2005"}
+    - {value: monastery, from: "1405", source: "https://pl.wikipedia.org/wiki/Bazylika_Bożego_Ciała_w_Krakowie", note: "of the Canons Regular of the Lateran, brought from Kłodzko by King Władysław II Jagiełło; 1404 in the English article"}
+  dedicated_to: [Q152395]
+  access: {value: open, source: "https://bozecialo.net/msze-swiete/", note: "a parish church, daily 7:00-19:00 except during services and free, by the city's guide, which has no date; mass on Sundays at 8:00, 10:00, 12:00, 16:00 and 18:00, on weekdays at 8:00, 12:00 and 18:00, and with prayer before the Sacrament on weekdays from 7:30 to 18:00 (December 2026)"}
+  visible: something
+  website: "https://bozecialo.net/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Corpus_Christi_Church,_Kraków"
+  picture: "Corpus Christi Basilica, Kraków.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Corpus_Christi_Church,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Bazylika_Bożego_Ciała_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Fronleichnamsbasilika_(Krakau)"
+  - "https://bozecialo.net/historia/"
+  - "https://bozecialo.net/msze-swiete/"
+  - "https://bozecialo.net/"
+  - "https://krakow.travel/en/408-krakow-church-of-corpus-christi"
+unmodelled:
+  - fact: "St Stanisław Kazimierczyk and Bartolomeo Berrecci, the architect of the Sigismund Chapel, are buried in the Corpus Christi Basilica in Kraków"
+    class: person-tie
+    missing: "a person's burial in a church"
+  - fact: "The high altar of the Corpus Christi Basilica in Kraków, finished in 1637, is held to be most probably of the workshop of Baltazar Kuncz"
+    class: attributed-maker
+    missing: "a maker held as probable"
+notes: |
+  The Gothic brick church that King Casimir III the Great founded for his new town of Kazimierz, to be for it what St Mary's was for Kraków. A legend
+  told by Jan Długosz has it built where thieves had thrown a stolen monstrance into a marsh, and lights were seen over it.
+  In the war of 1655 King Charles X Gustav of Sweden had his quarters here, and his soldiers robbed the church and laid it waste, so most of what is
+  seen inside is Baroque: the gilded high altar, the stalls of 1624-1632 and a pulpit in the shape of a boat, with oars, a net and a sail. The organ
+  has 83 stops and is the largest in Kraków; it was built from 1958 to 1963 by the English article. St Stanisław Kazimierczyk is buried here, and so
+  is Bartolomeo Berrecci, the architect of the Sigismund Chapel. The tower is 70 m high.
+  The parish's page tells of altars being renewed one after another, two of them in 2023-2025; none of its pages speaks of a closing. No page read
+  says how one is to dress.

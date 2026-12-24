@@ -1,5 +1,17 @@
 notes: |
-  Being written (#3559).
+  Every line of the survey has a file but one, the film Schindler's List. Three files have no line of their own: the hill of
+  Wawel, the castle's Armoury, whose round has had a ticket apart from the Treasury's since 2025, and the water tram.
+  The outlines and lines are read from OpenStreetMap's planet data of December 2026, and the point of a place whose pages
+  give none too. Podgórze is drawn as the old town of that name, not as the larger district. Nowa Huta is the town planned
+  in 1949. The World Heritage property is drawn as the map has it, 171 hectares against the 149.65 of its listing. The
+  memorial ground of the Płaszów camp has no outline, since the map has none; the castle and the stretch of the walls that
+  stands are small, so each is a point.
+  The camps are the German Nazi camps of occupied Poland, and are named so. Oświęcim, Wieliczka, Bochnia, Wadowice, Kalwaria
+  Zebrzydowska, Ojców and Zator are trips from the city, and stand on its list as such.
+  Shut on the day of writing were the Town Hall Tower, with no date of reopening, the Saltworks Castle in Wieliczka, to the
+  end of 2028, and what shuts for the winter: each such file says when it opens again. Whether the bookshop Massolit and Jan Matejko's manor are open no page of 2025 or 2026 says,
+  so their files leave `access` out. The prices of the Museum of Kraków rise on 1 March 2027.
+  Polish spellings of names lead only where the guides in English use them; the others are aliases.
 complete: false
 # The fields Kraków's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
 # every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
@@ -54,3 +66,5 @@ fields:
   found_at_item: 1
   ruined: 1
   not_in_worship: 1
+skipped:
+  - {slug: schindlers-list, reason: "A film, which the model holds as a name a place's statement carries and never as a record; the places say what was shot there"}

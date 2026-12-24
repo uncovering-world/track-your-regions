@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: schindlers-factory
+ids: {wikidata: Q286522}
+statements:
+  name: Oskar Schindler's Enamel Factory
+  alias: [Schindler's Factory, Fabryka Emalia Oskara Schindlera, Emalia, Deutsche Emailwarenfabrik]
+  shape: point
+  location: {lat: 50.0475, lon: 19.961778}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Lipowa 4, 30-702 Kraków"
+  within: {value: zablocie, source: "https://pl.wikipedia.org/wiki/Fabryka_Emalia_Oskara_Schindlera", note: "4 Lipowa Street"}
+  founded: {from: "2010-06-10", source: "https://pl.wikipedia.org/wiki/Fabryka_Emalia_Oskara_Schindlera", note: "the day the museum opened, 11 June in the German article; the enamelware factory was founded in 1937"}
+  stood: {from: "1938", source: "https://pl.wikipedia.org/wiki/Fabryka_Emalia_Oskara_Schindlera", note: "the firm moved to its new building here in January 1938"}
+  construction:
+    - {until: "1938-01", source: "https://pl.wikipedia.org/wiki/Fabryka_Emalia_Oskara_Schindlera", note: "the new house of the firm Rekord, which was founded in March 1937; the English article names a stamping room, a varnishing shop and an enamel shop"}
+    - {from: "1940", until: "1942", source: "https://pl.wikipedia.org/wiki/Fabryka_Emalia_Oskara_Schindlera", note: "under Schindler: a hall for the lathes and presses, and floors added over the stamping shop for stores, offices and his flat"}
+  use:
+    - {value: factory, from: "1938", until: "1939-03", source: "https://pl.wikipedia.org/wiki/Fabryka_Emalia_Oskara_Schindlera", note: "enamelware, by the firm Rekord of Michał Gutman, Izrael Kohn and Wolf Luzer Glajtman; at a stand from March 1939, bankrupt in June"}
+    - {value: factory, from: "1939-11", until: "1945", source: "https://pl.wikipedia.org/wiki/Fabryka_Emalia_Oskara_Schindlera", note: "enamelware, and from 1943 arms too, under the German Oskar Schindler; most of its workers were Jews by the end"}
+    - {value: forced labour camp, from: "1943-05", until: "1944-01", source: "https://pl.wikipedia.org/wiki/Zabłocie_(Kraków)", note: "German Nazi: barracks for the Jewish workers of this and three other firms on the plot beside it, a branch of the camp at Płaszów"}
+    - {value: concentration camp, from: "1944-01", until: "1944", source: "https://en.wikipedia.org/wiki/Oskar_Schindler's_Enamel_Factory", note: "German Nazi: the same barracks, after Płaszów was made a concentration camp"}
+    - {value: factory, from: "1948", until: "2002", source: "https://pl.wikipedia.org/wiki/Fabryka_Emalia_Oskara_Schindlera", note: "parts for telephones and radio, by the state firm Telpod; the article on Zabłocie has it from 1946 to 2002"}
+    - {value: museum, from: "2010-06-10", source: "https://pl.wikipedia.org/wiki/Fabryka_Emalia_Oskara_Schindlera", note: "a branch of the Museum of Kraków, in the office building"}
+  access: {value: open, source: "https://muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory", note: "Monday 10:00-15:00, Tuesday to Sunday 9:00-20:00, last entry an hour and a half before the end; 60 złoty (PLN), 45 reduced, 120 a family, by booked time, free on Mondays while places last (December 2026); from 1 March 2027 70, 45 and 140. A tour in English, Tuesday to Sunday at 10:00, 12:00 and 16:00, is 90 and 75, from March 100 and 80. On 26 December 10:00-18:00, on 31 December 10:00-15:00"}
+  season_rule: {value: "Closed on the first Tuesday of the month, on 24 and 25 December and on 1 and 6 January", source: "https://muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory", note: "and on 28 March 2027; on 27 March 9:00-14:00, on 29 March 10:00-15:00"}
+  visible: something
+  website: "https://muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Oskar_Schindler's_Enamel_Factory"
+  picture: "Kraków - Fabryka Emalia Oskara Schindlera 20240813-02.jpg"
+kinds:
+  history-museums: {}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Oskar_Schindler's_Enamel_Factory"
+  - "https://pl.wikipedia.org/wiki/Fabryka_Emalia_Oskara_Schindlera"
+  - "https://de.wikipedia.org/wiki/Fabryka_Emalia_Oskara_Schindlera"
+  - "https://muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory"
+  - "https://muzeumkrakowa.pl/aktualnosci/planowana-zmiana-cennikow-biletow-na-wystawach-stalych-w-oddzialach-muzeum-krakowa"
+  - "https://en.wikipedia.org/wiki/Schindler's_List"
+  - "https://pl.wikipedia.org/wiki/Zabłocie_(Kraków)"
+unmodelled:
+  - fact: "Oskar Schindler ran the enamel factory on Lipowa Street in Kraków from 1939 and had his flat in it"
+    class: person-tie
+    missing: "a person's work and stay in a place, with the years"
+notes: |
+  The office building of the factory where Oskar Schindler kept Jewish workers from being murdered. The museum's show in 45 rooms is called Kraków
+  under Nazi Occupation 1939-1945: it tells of the city's Poles and Jews, daily life, the underground state, the people who worked in the factory and
+  Schindler himself.
+  Schindler, a German businessman and a member of the Nazi party, took over the bankrupt works in November 1939. He took Jews first as cheap labour.
+  After the ghetto was cleared in March 1943 he had his workers housed here and not in the camp; in 1944 about 1,100 Jews from his and nearby
+  works lived in the barracks beside it, by the English article. When the front came near he moved to Brünnlitz in the Sudetenland, today
+  Brněnec, and by the Polish article took more than 1,100 prisoners there by his famous list; that camp was freed on 8 May 1945.
+  Schindler's List was filmed at the gate and on the stairs in 1993; the inside of the factory was filmed at Olkusz. The halls behind it are MOCAK, a
+  museum of its own.

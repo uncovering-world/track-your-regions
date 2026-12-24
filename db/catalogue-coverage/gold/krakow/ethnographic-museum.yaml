@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ethnographic-museum
+ids: {wikidata: Q194616}
+statements:
+  name: Ethnographic Museum
+  alias: [Seweryn Udziela Ethnographic Museum of Kraków, Muzeum Etnograficzne im. Seweryna Udzieli w Krakowie, Kazimierz Town Hall]
+  shape: point
+  location: {lat: 50.048535, lon: 19.94356}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "pl. Wolnica 1, Kraków"
+  within: {value: kazimierz, source: "https://en.wikipedia.org/wiki/Ethnographic_Museum_of_Kraków", note: "1 Wolnica Square"}
+  founded: {from: "1911-02-19", source: "https://etnomuzeum.eu/historia", note: "the day it opened, in three rooms at 12 Studencka Street; the society behind it was founded in 1910 by the articles, and 1902 is the year of the first plans"}
+  stood: {from: "14XX", source: "https://pl.wikipedia.org/wiki/Ratusz_kazimierski_w_Krakowie", note: "the town hall of Kazimierz, begun in stone and brick in 1414"}
+  construction:
+    - {from: "1414", until: "", source: "https://pl.wikipedia.org/wiki/Ratusz_kazimierski_w_Krakowie", note: "the first masonry town hall, of which parts are seen on the ground floor and in the cellars"}
+    - {until: "1528", source: "https://pl.wikipedia.org/wiki/Ratusz_kazimierski_w_Krakowie", note: "rebuilt in the Renaissance style"}
+    - {from: "1557", until: "", source: "https://pl.wikipedia.org/wiki/Ratusz_kazimierski_w_Krakowie", note: "a north wing and the tower, after 1557"}
+    - {from: "1619", until: "1620", source: "https://pl.wikipedia.org/wiki/Ratusz_kazimierski_w_Krakowie", note: "the look it kept until 1875"}
+    - {from: "1623", until: "", source: "https://pl.wikipedia.org/wiki/Ratusz_kazimierski_w_Krakowie", note: "an upper floor and a crenellated parapet, after a fire"}
+    - {until: "1829", source: "https://pl.wikipedia.org/wiki/Ratusz_kazimierski_w_Krakowie", note: "rebuilt for a school"}
+    - {from: "1875", until: "1876", source: "https://pl.wikipedia.org/wiki/Ratusz_kazimierski_w_Krakowie", note: "the south wing"}
+    - {from: "1962", until: "1966", source: "https://pl.wikipedia.org/wiki/Ratusz_kazimierski_w_Krakowie", note: "the painted plaster of the frieze, made while the house was restored; part of it is left on the east side"}
+    - {until: "1996", source: "https://pl.wikipedia.org/wiki/Ratusz_kazimierski_w_Krakowie", note: "the relief set in the east wall, a work of 1907 by the article on the square"}
+  maker:
+    - {value: Stefan Żołdani, role: architect, source: "https://pl.wikipedia.org/wiki/Ratusz_kazimierski_w_Krakowie", note: "the enlargement of 1875-1876"}
+    - {value: Wacław Taranczewski, role: artist, source: "https://pl.wikipedia.org/wiki/Ratusz_kazimierski_w_Krakowie", note: "the painted plaster"}
+    - {value: Henryk Hochman, role: artist, source: "https://pl.wikipedia.org/wiki/Ratusz_kazimierski_w_Krakowie", note: "the relief of Jews received in Poland by King Casimir III the Great; the first, of 1906, was taken down by the Germans"}
+  use:
+    - {value: town hall, from: "14XX", until: "1800~", source: "https://pl.wikipedia.org/wiki/Ratusz_kazimierski_w_Krakowie", note: "of the town of Kazimierz, which lost its rights at the turn of the 18th and 19th centuries"}
+    - {value: school, from: "1829", until: "", source: "https://pl.wikipedia.org/wiki/Ratusz_kazimierski_w_Krakowie", note: "of industry and trade; in the second half of the 19th century of the Jewish community"}
+    - {value: museum, from: "1947", source: "https://pl.wikipedia.org/wiki/Ratusz_kazimierski_w_Krakowie", note: "the museum's own page has it given the house three years after 1945 and its first lasting show in 1951"}
+  access: {value: open, source: "https://etnomuzeum.eu/godziny-otwarcia", note: "Tuesday to Sunday 10:00-18:00, last entry 17:30; the lasting show 20 złoty (PLN), 15 reduced, for pupils, students, those over 65, the disabled, teachers and pensioners, 30 a family, free for children to 7 and for all on Tuesdays; the temporary show at 46 Krakowska Street 20, on Tuesdays 15 and 10, both shows 35 and 23 (December 2026). Quiet hours on Wednesdays from 15:00. On 26 and 31 December 10:00-16:00"}
+  season_rule: {value: "Closed on Mondays, on 24 and 25 December and on 1 and 6 January", source: "https://etnomuzeum.eu/godziny-otwarcia", note: "and on days in spring, August and November; the page lists those of 2026"}
+  visible: something
+  website: "https://etnomuzeum.eu/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ethnographic_Museum_of_Kraków"
+  picture: "City Hall of the former City of Kazimierz, 1 Wolnica square, Kazimierz, Kraków, Poland.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ethnographic_Museum_of_Kraków"
+  - "https://pl.wikipedia.org/wiki/Muzeum_Etnograficzne_im._Seweryna_Udzieli_w_Krakowie"
+  - "https://pl.wikipedia.org/wiki/Ratusz_kazimierski_w_Krakowie"
+  - "https://pl.wikipedia.org/wiki/Plac_Wolnica_w_Krakowie"
+  - "https://etnomuzeum.eu/godziny-otwarcia"
+  - "https://etnomuzeum.eu/bilety"
+  - "https://etnomuzeum.eu/historia"
+  - "https://etnomuzeum.eu/wystawa-stala"
+  - "https://etnomuzeum.eu/zaplanuj-wizyte"
+unmodelled: []
+notes: |
+  Folk dress, tools, furniture and art from the regions of Poland, and collections from other lands: more than 84,000 things by the Polish article.
+  The lasting show was made some decades ago and goes through the stages of a life, work, the home and faith. Temporary shows are in the Esterka
+  House, 46 Krakowska Street.
+  The museum was the work of the teacher Seweryn Udziela, whose name it bears. It stood on Wawel from 1913; its people kept nearly all of the
+  collection from being carried off in the German occupation.
+  The house is the town hall of Kazimierz, a town of its own until about 1800. In 1806 it was put up for sale to be pulled down. The clock of the
+  tower is the oldest one still going in Kraków by the Polish article.

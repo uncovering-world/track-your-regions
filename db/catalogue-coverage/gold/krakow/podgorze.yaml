@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: podgorze
+ids: {wikidata: [Q2553877, Q11820337]}
+statements:
+  name: Podgórze
+  alias: [Free Royal City of Podgórze, Josefstadt]
+  shape: area
+  location: {lat: 50.044167, lon: 19.948889}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  founded: {from: "1784-02-26", source: "https://pl.wikipedia.org/wiki/Podgórze_(Kraków)", note: "the day Emperor Joseph II made it a town"}
+  access: {value: open, source: judgement, note: "streets, open at any time"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Podgórze,_Kraków"
+  picture: "Widok Podgórza.JPG"
+  outline: {osm: relation/14476547}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Podgórze,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Podgórze_(Kraków)"
+  - "https://de.wikipedia.org/wiki/Podgórze_(Krakau)"
+  - "https://pl.wikipedia.org/wiki/Dzielnica_XIII_Podgórze"
+  - "https://en.wikipedia.org/wiki/Podgórze,_Kraków_(district)"
+  - "https://krakow.travel/en/17773-krakow-st-benedicts-church"
+  - "https://krakow.travel/en/22734-krakow-lasoty-hill"
+  - "https://pl.wikipedia.org/wiki/Getto_krakowskie"
+unmodelled:
+  - fact: "St Benedict's Church in Podgórze, Kraków, can be seen inside only on the Tuesday after Easter and, by the opening times of the same page of the city's guide, on Saturdays 10:00-13:00 from June to September"
+    class: part-state
+    missing: "the opening of one part of a place"
+notes: |
+  A town the Austrians set up on their side of the Vistula in 1784, across from Kraków, with land and freedom from taxes for whoever would settle. It
+  was called Josefstadt at first, and joined Kraków on 1 July 1915. St Joseph's, Neo-Gothic and built in 1905-1909 to a design by Jan Sas-Zubrzycki,
+  stands over the three-cornered market square, in place of a church of 1832; the Redemptorist church of 1902-1906 is his too. The town hall on the
+  square is of 1844-1854 by the Polish and German articles, of 1838-1844 by the English one, and was rebuilt in 1891-1892.
+  The limestone hills of Krzemionki rise behind, with the Krakus Mound. On Lasota Hill stand St Benedict's, a small church of the 15th or 16th century
+  over the traces of one about a thousand years old, and St Benedict's Fort, built by the Austrians in 1853-1856.
+  On 3 March 1941 the German governor Otto Wächter ordered a ghetto for Kraków's Jews here. More than 15,000 people were shut into about 20 hectares
+  where some 3,000 had lived, and the number later rose to about 20,000 by the Polish article. At the turn of May and June 1942 the Germans sent some
+  5,000 of them to the death camp of Bełżec, and on 28 October they took away some 7,000 more and killed many on the spot. On 13 and 14 March 1943
+  they cleared the ghetto: 8,000 people were sent to the camp at Płaszów, and about 2,000 were murdered in the streets.
+  The name is also that of today's larger district XIII. In Schindler's List, Schindler watches the clearing of the ghetto from Lasota Hill. Podgórze
+  does not lie in the World Heritage property, but the old town of it is part of the Historical Monument the President of Poland declared on 16
+  September 1994.

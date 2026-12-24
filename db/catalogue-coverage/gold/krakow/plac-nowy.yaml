@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plac-nowy
+ids: {wikidata: Q11008519}
+statements:
+  name: Plac Nowy
+  alias: [New Square, Plac Żydowski, Jewish Square]
+  shape: point
+  location: {lat: 50.0517, lon: 19.9449}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: kazimierz, source: "https://pl.wikipedia.org/wiki/Plac_Nowy_w_Krakowie"}
+  stood: {from: "18XX", source: "https://pl.wikipedia.org/wiki/Plac_Nowy_w_Krakowie", note: "its shape was set by the plans of 1808 and 1844"}
+  construction:
+    - {from: "1808", until: "1844", source: "https://pl.wikipedia.org/wiki/Plac_Nowy_w_Krakowie", note: "its shape, set by the plans of these two years; a knot of lanes stood here before"}
+    - {until: "1900", source: "https://pl.wikipedia.org/wiki/Hala_Targowa_„Okrąglak”_w_Krakowie", note: "the round market hall, the Okrąglak, designed in 1899 or a year later"}
+    - {from: "1927", until: "1928", source: "https://pl.wikipedia.org/wiki/Hala_Targowa_„Okrąglak”_w_Krakowie", note: "the roofed pavilion in the yard of the hall, for the killing of poultry"}
+  maker:
+    - {value: Józef Weinberger, role: architect, source: "https://pl.wikipedia.org/wiki/Hala_Targowa_„Okrąglak”_w_Krakowie", note: "the pavilion of 1927-1928"}
+  use:
+    - {value: market, source: "https://pl.wikipedia.org/wiki/Plac_Nowy_w_Krakowie", note: "the square: greengrocery and old things on weekdays"}
+    - {value: market hall, from: "1900", until: "1927", source: "https://pl.wikipedia.org/wiki/Hala_Targowa_„Okrąglak”_w_Krakowie", note: "the hall"}
+    - {value: slaughterhouse, from: "1928", until: "", source: "https://pl.wikipedia.org/wiki/Hala_Targowa_„Okrąglak”_w_Krakowie", note: "the hall, of the Jewish community, for the ritual killing of poultry; ended by the German occupiers"}
+    - {value: market hall, from: "1945", source: "https://pl.wikipedia.org/wiki/Hala_Targowa_„Okrąglak”_w_Krakowie", note: "the hall; a hall of food stalls opened inside it in 2025"}
+  access: {value: open, source: judgement, note: "a square, open at any time"}
+  visible: something
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Plac_Nowy_w_Krakowie"
+  picture: "Nowy (New) square, Kazimierz, Krakow, Poland.jpg"
+kinds:
+  squares-and-streets: {type: square}
+  markets: {}
+sources:
+  - "https://pl.wikipedia.org/wiki/Plac_Nowy_w_Krakowie"
+  - "https://pl.wikipedia.org/wiki/Hala_Targowa_„Okrąglak”_w_Krakowie"
+  - "https://en.wikivoyage.org/wiki/Kraków"
+unmodelled:
+  - fact: "The round market hall on Plac Nowy in Kraków, opened in 1900, was designed by Jan Rzymkowski or by Władysław Klimczak"
+    class: attributed-maker
+    missing: "two rival makers of one phase"
+notes: |
+  The market place of Kazimierz, round a hall of twelve sides with small shops in its outer ring. Several of them sell zapiekanki, open rolls toasted
+  with a topping. Cafés and pubs line the square, and concerts are now and then given on the roof of the hall.
+  It was called Plac Kupa once, and since the end of the 20th century many people have called it the Jewish Square. The hall has been a listed monument
+  since 19 December 2008. Fairs of clothes and of old things are held on the square, and Wikivoyage has a flea market early on Sundays. No page read
+  gives the market's hours.

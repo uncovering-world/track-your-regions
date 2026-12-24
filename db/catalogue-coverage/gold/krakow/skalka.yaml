@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: skalka
+ids: {wikidata: Q1420580}
+statements:
+  name: Skałka
+  alias: [Church on the Rock, Church of St. Michael the Archangel and St. Stanislaus Bishop and Martyr, Kościół na Skałce, Bazylika św. Michała Archanioła i św. Stanisława Biskupa]
+  shape: point
+  location: {lat: 50.048333, lon: 19.937778}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Skałeczna 15, 31-065 Kraków"
+  within: {value: kazimierz, source: "https://en.wikipedia.org/wiki/Church_of_St._Michael_the_Archangel_and_St._Stanislaus_Bishop_and_Martyr,_Kraków", note: "on a low limestone hill by the Vistula, south of Wawel"}
+  stood:
+    - {from: "10XX", until: "1733", reason: demolished, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the Romanesque church and the Gothic one in its place, pulled down to the foundations"}
+    - {from: "1749", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the Baroque church, blessed on 4 July 1749 and consecrated in 1751"}
+  construction:
+    - {until: "10XX", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "a Romanesque church of St Michael"}
+    - {until: "13XX", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "a Gothic church, for King Casimir III the Great"}
+    - {from: "1683", until: "1689", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the stone casing of the pool of St Stanislaus"}
+    - {until: "1731", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the bishop's statue in the pool"}
+    - {from: "1733", until: "1751", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the Baroque church; its stucco is of 1744 inside and of 1748-1749 on the front"}
+    - {until: "1742", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the main doorway"}
+    - {until: "1749", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the great stairs before the front"}
+    - {from: "1758", until: "1766", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the high altar"}
+    - {until: "1762", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the helmets of the two towers"}
+    - {from: "1876", until: "1880", source: "https://pl.wikipedia.org/wiki/Krypta_Zasłużonych_na_Skałce", note: "the crypt made into a burial place of great Poles"}
+    - {from: "1889", until: "1890", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the wall paintings of the church"}
+    - {from: "1894", until: "1895", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the gate that closes Skałeczna Street"}
+    - {until: "19XX", source: "https://pl.wikipedia.org/wiki/Krypta_Zasłużonych_na_Skałce", note: "the Art Nouveau paintings of the crypt, early in the century"}
+    - {until: "2008-05-08", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the Altar of the Three Millennia in the court, blessed that day"}
+  maker:
+    - {value: Antoni Gerhard Müntzer, role: architect, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "of Brzeg in Silesia: the first plan of the Baroque church, whose building he led until 1738"}
+    - {value: Antonio Solari, role: architect, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "from 1740: the front and the inside, in another manner"}
+    - {value: Mikołaj Pucek, role: builder, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "led the work in 1739-1740"}
+    - {value: Jan Jerzy Lehner, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the stucco of the vaults, 1744, and statues of the altars"}
+    - {value: Jan Rojowski, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the stucco of the front"}
+    - {value: Tomasz Górecki, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "a stonemason: the main doorway of 1742, and the altar of St Stanislaus, 1745"}
+    - {value: Kazimierz Stachowski, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "with Górecki, the main doorway and the altars of St Stanislaus and of the Holy Family"}
+    - {value: Jan Stachowski, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the main doorway, with the two before him"}
+    - {value: Wojciech Łuczyński, role: builder, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "a stonemason: capitals of the front, and the great stairs"}
+    - {value: Krzysztof Janek, role: builder, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "a stonemason: the great stairs, with Łuczyński"}
+    - {value: Jakub Hertel, role: builder, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "a carpenter: the frame of the towers' helmets, whose architect is not known"}
+    - {value: Tadeusz Kuntze, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the painting of the high altar, about 1758"}
+    - {value: Jacek Napora, role: builder, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "a stonemason: the casing of the pool"}
+    - {value: Teofil Żebrawski, role: architect, source: "https://pl.wikipedia.org/wiki/Krypta_Zasłużonych_na_Skałce", note: "the crypt"}
+    - {value: Józef Mikulski, role: artist, source: "https://pl.wikipedia.org/wiki/Krypta_Zasłużonych_na_Skałce", note: "the paintings of the crypt"}
+    - {value: Julian Niedzielski, role: designer, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the wall paintings of 1889-1890"}
+    - {value: Antoni Mikołajski, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the wall paintings, to Niedzielski's design"}
+    - {value: Karol Knaus, role: architect, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the gate of 1894-1895"}
+  use:
+    - {value: church, from: "10XX", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "a minor basilica since 22 February 2004"}
+    - {value: monastery, from: "1472", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "of the Pauline Fathers, called by Jan Długosz"}
+    - {value: prison, from: "1836", until: "", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "for political prisoners, in the monastery"}
+    - {value: barracks, from: "1848", until: "1858", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "of the Austrian army, in part of the monastery"}
+    - {value: pantheon, from: "1880-05-19", source: "https://pl.wikipedia.org/wiki/Krypta_Zasłużonych_na_Skałce", note: "the Crypt of the Deserved under the church, where 13 people lie; the latest was Czesław Miłosz in 2004"}
+  dedicated_to: [Q45581, Q351635]
+  access: {value: open, source: "https://skalka.paulini.pl/", note: "the crypt daily 10:00-17:00; no price is given. Mass on Sundays at 7:00, 9:00, 10:30, 12:30, 17:30 and 20:00, on weekdays at 7:00, 8:00, 16:00 and 19:00 (December 2026)"}
+  visible: something
+  website: "https://skalka.paulini.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Church_of_St._Michael_the_Archangel_and_St._Stanislaus_Bishop_and_Martyr,_Kraków"
+  picture: "Kościół na Skłace od strony Wisły 2019.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Church_of_St._Michael_the_Archangel_and_St._Stanislaus_Bishop_and_Martyr,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Paulinerbasilika_(Krakau)"
+  - "https://pl.wikipedia.org/wiki/Krypta_Zasłużonych_na_Skałce"
+  - "https://skalka.paulini.pl/"
+  - "https://skalka.paulini.pl/zwiedzanie/"
+unmodelled:
+  - fact: "The statue of St Stanislaus in the pool at Skałka in Kraków, of 1731, is held to be probably by the Jesuit Dawid Heel"
+    class: attributed-maker
+    missing: "a maker held as probable"
+  - fact: "Thirteen Poles of note lie in the Crypt of the Deserved at Skałka in Kraków, among them Jan Długosz (moved there in 1880), Józef Ignacy Kraszewski (1887), Adam Asnyk (1897), Stanisław Wyspiański (1907), Jacek Malczewski (1929), Karol Szymanowski (1937) and Czesław Miłosz (2004)"
+    class: person-tie
+    missing: "a person's burial in a place, with the year"
+notes: |
+  By tradition Bishop Stanislaus of Kraków was killed here in 1079 at the order, or by the hand, of King Bolesław II the Bold. The Polish article
+  holds this unlikely and has him put to death on Wawel. He was made a saint in 1253 and lies in Wawel Cathedral; each new king walked here in penance
+  on the eve of his crowning. The pool before the church is where the legend has his body thrown.
+  The crypt was opened in 1880, 400 years after the death of Jan Długosz, whose bones it holds. With him lie the writers Józef Ignacy Kraszewski, Adam
+  Asnyk and Czesław Miłosz, the painters Henryk Siemiradzki and Jacek Malczewski, Stanisław Wyspiański, the composer Karol Szymanowski and the
+  astronomer Tadeusz Banachiewicz, among others.
+  Of the seven statues of the altar in the court, six are of saints of Poland's story and one is of Prior Augustyn Kordecki. The Germans took a
+  silver-gilt reliquary of St Stanislaus from here in 1940. The seminary beside the church was built in 1933-1935 to a design by Adolf Szyszko-Bohusz.
+  No page read says how one is to dress.

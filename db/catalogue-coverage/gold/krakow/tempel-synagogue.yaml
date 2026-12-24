@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tempel-synagogue
+ids: {wikidata: Q3354482}
+statements:
+  name: Tempel Synagogue
+  alias: [Synagoga Tempel, Synagoga Postępowa]
+  shape: point
+  location: {lat: 50.052917, lon: 19.944444}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Miodowa 24, Kraków"
+  within: {value: kazimierz, source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie", note: "24 Miodowa Street"}
+  stood: {from: "1862", source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie"}
+  construction:
+    - {from: "1860", until: "1862", source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie"}
+    - {until: "1868", source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie", note: "enlarged"}
+    - {until: "1883", source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie", note: "enlarged again"}
+    - {from: "1893", until: "1894", source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie", note: "the front with its vestibule, the apse, and the Moorish decoration inside"}
+    - {from: "1894", until: "1909", source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie", note: "the coloured windows, given by members of the congregation"}
+    - {until: "1925", source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie", note: "more of the coloured windows; there are 43"}
+    - {until: "1924", source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie", note: "the side aisles, and the galleries on the east side made over"}
+    - {until: "1947", source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie", note: "a ritual bath in the northern part"}
+  maker:
+    - {value: Ignacy Hercok, role: architect, source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie"}
+    - {value: Teofil Lamyrski, role: architect, source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie", note: "the work of 1868"}
+    - {value: J. Ertel, role: architect, source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie", note: "the work of 1883"}
+    - {value: Beniamin Torbe, role: architect, source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie", note: "the rebuilding of 1893-1894"}
+    - {value: Fabian Hochstim, role: builder, source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie", note: "the stonework of 1893-1894"}
+    - {value: Ferdynand Liebling, role: architect, source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie", note: "the work of 1924"}
+    - {value: Jozue Oberleder, role: architect, source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie", note: "the work of 1924"}
+  use:
+    - {value: synagogue, from: "1862", until: "", source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie", note: "of the Progressive Jews, with an organ and a choir, until the German occupation"}
+    - {value: warehouse, source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie", note: "of the German occupiers, with stables in the northern aisle; for ammunition by the English article"}
+    - {value: synagogue, until: "1985", source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie", note: "again after the war; regular services until 1968, and none after the last cantor died"}
+    - {value: synagogue, from: "2000", source: "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie", note: "since the restoration ended, with services a few times a year"}
+  access: {value: open, source: "https://gwzkrakow.pl/synagogi/", note: "a gift of 20 złoty (PLN) is asked, 10 reduced; Sunday to Friday 10:00-16:00 in winter and 10:00-18:00 in summer, on Fridays two hours less, not during prayers. Men cover their heads and can borrow a cap (December 2026)"}
+  season_rule: {value: "Closed to visitors on Saturdays, on Jewish holidays and on 24 December", source: "https://gwzkrakow.pl/podstawowe-informacje/", note: "the page lists the days of the Jewish year 5787"}
+  visible: something
+  website: "https://gwzkrakow.pl/synagogi/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tempel_Synagogue_(Kraków)"
+  picture: "Tempel (Progressive) Synagogue, 1860 desig. Ignacy Hercok, 24 Miodowa street, Kazimierz, Kraków, Poland.jpg"
+kinds:
+  places-of-worship: {type: synagogue}
+sources:
+  - "https://pl.wikipedia.org/wiki/Synagoga_Tempel_w_Krakowie"
+  - "https://en.wikipedia.org/wiki/Tempel_Synagogue_(Kraków)"
+  - "https://de.wikipedia.org/wiki/Tempel-Synagoge_(Krakau)"
+  - "https://gwzkrakow.pl/synagogi/"
+  - "https://gwzkrakow.pl/podstawowe-informacje/"
+  - "https://jewishfestival.pl/en/blog/2026/05/10/concerts-of-the-35thjcf/"
+unmodelled:
+  - fact: "Rabbi Ozjasz Thon preached in the Tempel Synagogue in Kraków from 1897 to 1936"
+    class: person-tie
+    missing: "a person's work in a place, with the years"
+notes: |
+  The youngest of the synagogues of Kazimierz, built for Jews who prayed by a reformed service and heard sermons in Polish and German. Outside it is
+  Neo-Renaissance; inside, gilded Moorish patterns cover the ceiling and the galleries. The ark is of white Carrara marble. Its model was the
+  Leopoldstädter Tempel in Vienna, by the German article. One of the coloured windows is signed by the Żeleński works of Kraków.
+  The Germans laid it waste in the occupation. After the last cantor died in 1985 it stood shut and decayed, until the World Monuments Fund led its
+  restoration from 1994 to 2000.
+  The Jewish Culture Festival gives concerts here each summer. The Jewish Community Centre stands behind it.

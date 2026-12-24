@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mocak
+ids: {wikidata: Q11787222}
+statements:
+  name: MOCAK
+  alias: [Museum of Contemporary Art in Kraków, Muzeum Sztuki Współczesnej w Krakowie MOCAK]
+  shape: point
+  location: {lat: 50.047778, lon: 19.961111}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Lipowa 4, 30-702 Kraków"
+  within: {value: zablocie, source: "https://pl.wikipedia.org/wiki/Zabłocie_(Kraków)", note: "4 Lipowa Street, on the ground of Schindler's factory"}
+  founded: {from: "2010-02-01", source: "https://pl.wikipedia.org/wiki/Muzeum_Sztuki_Współczesnej_w_Krakowie_MOCAK"}
+  stood: {from: "2010-11-16", source: "https://mocak.pl/historia", note: "the day the building was handed over"}
+  construction: {from: "2009", until: "2010", source: "https://mocak.pl/historia", note: "one new building, and six of the old factory made over; the work began in the middle of 2009, in December by the Polish article"}
+  maker:
+    - {value: Claudio Nardi, role: architect, source: "https://mocak.pl/historia"}
+    - {value: Leonardo Maria Proli, role: architect, source: "https://mocak.pl/historia"}
+  use: {value: art museum, from: "2011-05-19", source: "https://mocak.pl/historia"}
+  access: {value: open, source: "https://mocak.pl/godziny-otwarcia", note: "Tuesday to Sunday 11:00-19:00, tickets until 18:30; 25 złoty (PLN), 15 reduced, for pupils, students, pensioners and the disabled, 65 a family, 5 for those over 70, 15 with a ticket of Schindler's factory (December 2026). On Thursdays 15, and 10 reduced: the free Thursday is off while the lasting show is away"}
+  season_rule: {value: "Closed on Mondays, on 24, 25, 26 and 31 December, on 1 January, at Easter and on 1 November", source: "https://mocak.pl/godziny-otwarcia", note: "the page lists the days of 2026"}
+  visible: something
+  website: "https://mocak.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_in_Kraków"
+  picture: "2727 MOCAK 2011.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_in_Kraków"
+  - "https://pl.wikipedia.org/wiki/Muzeum_Sztuki_Współczesnej_w_Krakowie_MOCAK"
+  - "https://de.wikipedia.org/wiki/Museum_für_Gegenwartskunst_Krakau"
+  - "https://mocak.pl/godziny-otwarcia"
+  - "https://mocak.pl/bilety"
+  - "https://mocak.pl/historia"
+  - "https://pl.wikipedia.org/wiki/Zabłocie_(Kraków)"
+unmodelled:
+  - fact: "The lasting show of MOCAK's own collection in Kraków is taken down for a time in December 2026; the temporary shows are open"
+    class: part-state
+    missing: "the state of one part of a place"
+notes: |
+  Art of the last two decades, seen against the avant-garde and the conceptual art that came after the war. The collection has works by more than two
+  hundred artists, Marina Abramović, Krzysztof Wodiczko, Jonasz Stern and Artur Żmijewski among them. The museum has a library, a bookshop and a café.
+  The city bought the ground of the old enamel factory in 2004, and a competition of 2007 chose the plan. The factory's office block next door is
+  Schindler's Factory, a museum of its own.

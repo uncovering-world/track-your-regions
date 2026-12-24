@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jewish-culture-festival
+ids: {wikidata: Q1121076}
+statements:
+  name: Jewish Culture Festival
+  alias: [Jewish Culture Festival in Kraków, Festiwal Kultury Żydowskiej w Krakowie]
+  shape: none
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: kazimierz, source: "https://en.wikipedia.org/wiki/Jewish_Culture_Festival_in_Kraków"}
+  held_at: [tempel-synagogue, st-catherines-church, galicia-jewish-museum]
+  season: {value: "held:06-20/07-10", source: "https://en.wikipedia.org/wiki/Jewish_Culture_Festival_in_Kraków", note: "in late June or early July"}
+  occurrence: {from: "2026-07-01", until: "2026-07-05", source: "https://jewishfestival.pl/en/blog/2026/08/19/report-on-the-35th-jewish-culture-festival/", note: "the 35th, with 133 events. No page read gives the days of 2027"}
+  access: {value: open, source: "https://jewishfestival.pl/en/blog/2026/05/10/concerts-of-the-35thjcf/", note: "the great evening in the street and the concerts in the festival's tent at 36 Józefa Street are free; those with tickets cost 100-150 złoty (PLN) in 2026, 60-80 reduced"}
+  website: "https://jewishfestival.pl/en/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jewish_Culture_Festival_in_Kraków"
+  picture: "Jewish Culture Festival in Krakow.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jewish_Culture_Festival_in_Kraków"
+  - "https://pl.wikipedia.org/wiki/Festiwal_Kultury_Żydowskiej_w_Krakowie"
+  - "https://jewishfestival.pl/en/blog/2026/08/19/report-on-the-35th-jewish-culture-festival/"
+  - "https://jewishfestival.pl/en/blog/2026/05/10/concerts-of-the-35thjcf/"
+  - "https://jewishfestival.pl/en/blog/2026/07/08/thank-you-for-stepping-through-the-gate-of-life-with-us/"
+  - "https://jewishfestival.pl/en/about-the-festival/"
+  - "https://jewishfestival.pl/en/blog/2025/12/03/changes-in-the-jewish-culture-festival-in-krakow/"
+unmodelled:
+  - fact: "The Jewish Culture Festival in Kraków was first held in 1988"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Days of concerts, talks, walks and workshops in Kazimierz, one of the largest festivals of Jewish culture in the world. Cantors sing in the Tempel
+  Synagogue, klezmer is played in the streets, and people learn Jewish dances, cooking and calligraphy. The festival was the work of Janusz Makuch and
+  Krzysztof Gierat; Makuch led it until the end of 2025, and Robert Gądek leads it since.
+  The English article has it last nine days. Its great evening is Shalom on Szeroka, a concert of six hours before the Old Synagogue, with more than
+  10,000 people by the festival's own page. In 2026 it lasted five days, drew 8,051 people, its Saturday concert was given on Wąska Street, and for
+  the first time it played in a church, St Catherine's, and its cloister.
+  In the autumn of 2026 it also kept the feast of Sukkot in Kazimierz.

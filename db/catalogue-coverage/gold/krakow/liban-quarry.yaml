@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: liban-quarry
+ids: {wikidata: Q11755642}
+statements:
+  name: Liban Quarry
+  alias: [Kamieniołom Liban, Kamieniołom Libana]
+  shape: area
+  location: {value: {lat: 50.035278, lon: 19.956944}, source: "https://pl.wikipedia.org/wiki/Kamieniołom_Liban"}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: podgorze, source: "https://pl.wikipedia.org/wiki/Kamieniołom_Liban", note: "between Swoszowicka Street, the Krakus Mound and the Podgórze cemetery"}
+  use:
+    - {value: quarry, from: "13XX", until: "1986", source: "https://pl.wikipedia.org/wiki/Kamieniołom_Liban", note: "limestone, and lime burnt on the spot; the name is of Bernard Liban's firm"}
+    - {value: forced labour camp, from: "1942-04-15", until: "1944-07-22", source: "https://pl.wikipedia.org/wiki/Liban_(obóz)", note: "a German penal camp of the Baudienst, the building service, at 22 Za Torem Street, whose prisoners worked in the quarry; the article on the quarry has it set up in October 1942"}
+    - {value: film set, from: "1993", until: "1993", source: "https://pl.wikipedia.org/wiki/Kamieniołom_Liban", note: "the camp of Schindler's List"}
+    - {value: nature reserve, from: "2022-08-31", source: "https://pl.wikipedia.org/wiki/Kamieniołom_Liban", note: "an \"ecological site\" of 14.82 ha, by a vote of the city council"}
+  construction:
+    - {until: "1873", source: "https://krakow.travel/en/22735-krakow-liban-quarry", note: "Bernard Liban's lime kiln"}
+    - {until: "1948", source: "https://pl.wikipedia.org/wiki/Liban_(obóz)", note: "the small monument to the murdered prisoners"}
+  visible: something
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Kamieniołom_Liban"
+  picture: "Liban's Quarry, former WWII German Nazi Labour Camp, Za Torem street, Krakow, Poland.jpg"
+  outline: {osm: way/309197745}
+kinds:
+  historical-sites: {}
+sources:
+  - "https://pl.wikipedia.org/wiki/Kamieniołom_Liban"
+  - "https://pl.wikipedia.org/wiki/Liban_(obóz)"
+  - "https://krakow.travel/en/22735-krakow-liban-quarry"
+  - "https://zzm.krakow.pl/en/aktualnosci/2371-kamieniolom-libana-miedzy-przemyslem-historia-i-swiatowym-kinem1.html"
+unmodelled: []
+notes: |
+  A deep overgrown quarry with rusting kilns below the Krakus Mound, which the German occupiers made a penal camp. More than 2,000 Polish and
+  Ukrainian men were held here in all, some 400 at a time and 800 at the most, to break stone and burn lime for the roads of the war. The commandant,
+  Bruno Benecke, had those he held for rebels put in chains.
+  In the night of 21 to 22 July 1944, when the front was near and 146 prisoners had fled, he and drunken soldiers of the Wehrmacht murdered 20 of the
+  23 sick men who were left, and Franciszek Bobek, who had seen it. The Polish article counts at least 24 dead in the camp. A small monument of 1948
+  marks their grave.
+  In 1993 Steven Spielberg had the camp of Płaszów built here for Schindler's List, with 34 barracks, seven watchtowers, a copy of the commandant's
+  villa and a road lined with copies of Jewish gravestones. Pieces of the set are still there: the slabs that look like gravestones, the fence posts
+  and the stairs are of the film, not of a camp.
+  Whether one may walk in is not certain for December 2026: the city's tourist page says admission is free, and the Polish article has the quarry
+  under guard, with climbers let in after they show a paper. The entrance is on Za Torem Street. On 4 and 5 September 2026 there were walks in it,
+  free and by registration, held by the RESTART project of the AGH University and announced by the city's parks office.

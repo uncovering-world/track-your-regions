@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: remuh-cemetery
+ids: {wikidata: Q115001}
+statements:
+  name: Remuh Cemetery
+  alias: [Old Jewish Cemetery, Remah Cemetery, Cmentarz Remuh, Stary cmentarz żydowski]
+  shape: point
+  location: {lat: 50.0525, lon: 19.946944}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Szeroka 40, Kraków"
+  within: {value: szeroka-street, source: "https://pl.wikipedia.org/wiki/Cmentarz_Remuh", note: "40 Szeroka Street, behind the Remuh Synagogue"}
+  stood: {from: "1535", source: "https://pl.wikipedia.org/wiki/Cmentarz_Remuh", note: "its first graves with stones are of 1552; the community gives 1551 as the start"}
+  construction: {from: "1959", until: "", source: "https://pl.wikipedia.org/wiki/Cmentarz_Remuh", note: "the inner side of the wall set with broken gravestones, after the dig of that year"}
+  use: {value: cemetery, from: "1535", until: "1850~", source: "https://pl.wikipedia.org/wiki/Cmentarz_Remuh", note: "closed by the Austrian authorities in 1800, though people were still buried here until the middle of the century"}
+  access: {value: open, source: "https://gwzkrakow.pl/cmentarze/", note: "Sunday to Friday 10:00-16:00 from November to February and 10:00-18:00 from March to October, last entry 17:30 (December 2026)"}
+  season_rule: {value: "Closed on Saturdays and on Jewish holidays", source: "https://gwzkrakow.pl/cmentarze/"}
+  visible: something
+  website: "https://gwzkrakow.pl/cmentarze/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Remah_Cemetery"
+  picture: "Remuh Cemetery, 40 Szeroka street, Kazimierz, Krakow, Poland.jpg"
+kinds:
+  cemeteries: {}
+sources:
+  - "https://pl.wikipedia.org/wiki/Cmentarz_Remuh"
+  - "https://en.wikipedia.org/wiki/Remah_Cemetery"
+  - "https://de.wikipedia.org/wiki/Alter_Jüdischer_Friedhof_(Krakau)"
+  - "https://gwzkrakow.pl/cmentarze/"
+  - "https://gwzkrakow.pl/podstawowe-informacje/"
+unmodelled:
+  - fact: "Rabbi Moses Isserles (1572), the scholar Natan Spira (1633), Isaac Jakubowicz (1653), who founded the Isaac Synagogue, and Rabbi Yom-Tov Lipmann Heller (1654) are buried in the Remuh Cemetery in Kraków"
+    class: person-tie
+    missing: "a person's burial in a cemetery, with the year"
+notes: |
+  The oldest Jewish cemetery in Kraków, a walled ground of about 0.75 ha. The grave of Rabbi Moses Isserles is the one people come to pray at. The
+  oldest stone left is of 1552.
+  In the German occupation the ground was a rubbish tip and most of the stones were lost, sold or carried off to pave the camps; by the Polish article
+  only 10 to 20 were left standing, that of Isserles among them. A dig of 1959 found some 700 stones that had lain under the earth, and they were set
+  up again. Broken ones are built into the wall that people call the Wailing Wall.
+  The first part of the cemetery is held to have been the small fenced green on Szeroka Street.

@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: isaac-synagogue
+ids: {wikidata: Q3109262}
+statements:
+  name: Isaac Synagogue
+  alias: [Izaak Synagogue, Isaak Jakubowicz Synagogue, Synagoga Izaaka, Synagoga Ajzyka]
+  shape: point
+  location: {lat: 50.051667, lon: 19.946667}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Kupa 18, Kraków"
+  within: {value: kazimierz, source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie", note: "18 Kupa Street, at the corner of Izaaka Street"}
+  stood: {from: "1644", source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie"}
+  construction:
+    - {from: "1638", until: "1644", source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie", note: "the king gave leave on 30 April 1638, and the provost of Corpus Christi held the work up for a time"}
+    - {until: "17XX", source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie", note: "the buttresses"}
+    - {until: "18XX", source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie", note: "the main door moved from the south side to the west"}
+    - {until: "1924", source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie", note: "the double stairs with an arcaded porch before the front, for the women; the same article has 1992 further on"}
+    - {from: "1994", until: "1995", source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie", note: "the ark for the Torah scrolls made again"}
+  maker: {value: Zygmunt Prokesza, role: architect, source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie", note: "the stairs and the porch"}
+  use:
+    - {value: synagogue, from: "1644", until: "", source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie", note: "until the German occupation"}
+    - {value: workshop, until: "", source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie", note: "a theatre's workshop, set up some months after December 1939"}
+    - {value: warehouse, source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie", note: "of the city, for a time after the war"}
+    - {value: workshop, from: "195X", until: "1969", source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie", note: "of sculptors, for the Union of Polish Artists"}
+    - {value: exhibition hall, from: "1997", until: "", source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie", note: "opened to visitors that year"}
+    - {value: synagogue, source: "https://en.wikipedia.org/wiki/Izaak_Synagogue", note: "an Orthodox synagogue once again, after 1989; the German article has it both a house of prayer and a museum"}
+  access: {value: open, source: "https://gwzkrakow.pl/synagogi/", note: "a gift of 15 złoty (PLN) is asked, 10 reduced, while conservators are at work inside; Sunday to Friday 9:00-16:00 in winter and 9:00-18:00 in summer, on Fridays two hours less, not during prayers; the community's page of all its synagogues has 10:00 as the opening. Men cover their heads and can borrow a cap (December 2026)"}
+  season_rule: {value: "Closed to visitors on Saturdays, on Jewish holidays and on 24 December", source: "https://gwzkrakow.pl/podstawowe-informacje/", note: "the page lists the days of the Jewish year 5787"}
+  visible: something
+  website: "https://gwzkrakow.pl/synagogi/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Izaak_Synagogue"
+  picture: "Isaac Synagogue, 14 Kupa Street, Kazimierz, Kraków, Poland.jpg"
+kinds:
+  places-of-worship: {type: synagogue}
+sources:
+  - "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie"
+  - "https://en.wikipedia.org/wiki/Izaak_Synagogue"
+  - "https://de.wikipedia.org/wiki/Isaak-Synagoge"
+  - "https://gwzkrakow.pl/synagogi/"
+  - "https://gwzkrakow.pl/podstawowe-informacje/"
+unmodelled:
+  - fact: "The Isaac Synagogue in Kraków is given to Giovanni Trevano, to Jan Laitnern or to Francesco Olivieri"
+    class: attributed-maker
+    missing: "three rival makers of one building"
+  - fact: "The stucco of the vault of the Isaac Synagogue in Kraków is held to be probably by Jan Baptysta Falconi"
+    class: attributed-maker
+    missing: "a maker held as probable"
+  - fact: "Tadeusz Kantor worked as a scene painter in the theatre workshop set up in the Isaac Synagogue in Kraków, in 1943-1944"
+    class: person-tie
+    missing: "a person's work in a place, with the years"
+notes: |
+  A Baroque synagogue under a barrel vault with stucco, paid for by the merchant Isaac Jakubowicz, head of the community of Kazimierz, who was known
+  as Isaac the Rich. For many years it passed for the finest and the richest in the city. Prayers painted on the walls in the 17th and 18th centuries
+  came to light again in the works of 1983-1996.
+  On 5 December 1939 the Germans ordered an official of the Jewish community, Maksymilian Redlich, to burn the Torah scrolls. He refused, and they
+  shot him before the entrance.
+  In 1946 it was to become a church, and the Jewish community withstood it. A fire gutted the empty building in 1981, and the community had it back in
+  1989. A legend has Isaac dream of a treasure under a bridge in Prague and learn there that it lies in his own stove.
+  The community's page does not say whether it is prayed in; it names the Remuh Synagogue as the one of its daily prayers.

@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: old-synagogue
+ids: {wikidata: Q3502453}
+statements:
+  name: Old Synagogue
+  alias: [Stara Synagoga, Synagoga Stara]
+  shape: point
+  location: {lat: 50.051392, lon: 19.948572}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: szeroka-street, source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "24 Szeroka Street, at its southern end"}
+  address: "ul. Szeroka 24, 31-053 Kraków"
+  stood: {from: "1500~", source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "held today to be of the turn of the 15th and 16th centuries; 1407 and 1492 are the years mostly given. The fire of 1557 left the walls of the main hall, the vestibule and the women's room"}
+  construction:
+    - {until: "1500~", source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "a hall of brick and stone in two aisles"}
+    - {from: "155X", until: "1570", source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "the walls raised, the vault made again and the parapet added, after the fire of 1557"}
+    - {from: "1889", until: "", source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "the roof over the main hall made anew, a new roof and two neo-Gothic portals of the women's room; the plans were passed on 5 January 1889"}
+    - {until: "1891", source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "a new west front, replaced after 1905"}
+    - {from: "1904", until: "1910", source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "the portico on the west side, finished in 1906, and new stone frames of the windows and doors"}
+    - {from: "1913", until: "1914", source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "the parapet and the roof of the women's room"}
+    - {from: "1923", until: "1925", source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "an upper floor over the entrance"}
+    - {from: "1956", until: "1959", source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "built up again out of the ruin the war had left, its roof fallen in"}
+    - {from: "1970", until: "1972", source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "the broad terraced steps before it"}
+  maker:
+    - {value: Mateo Gucci, role: architect, source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "of Florence: the rebuilding finished in 1570"}
+    - {value: Jan Ertel, role: architect, source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "the works planned in 1889"}
+    - {value: Jan Sas-Zubrzycki, role: architect, source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "the west front of 1891"}
+    - {value: Zygmunt Hendel, role: architect, source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "the works of 1904-1925"}
+    - {value: Józef Jamroz, role: architect, source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "the works of 1956-1959"}
+    - {value: Józef Ptak, role: architect, source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "the works of 1956-1959"}
+  use:
+    - {value: synagogue, from: "1500~", until: "1939", source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "the chief one of the Jewish community of Kraków until 1939"}
+    - {value: warehouse, source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "of the German occupiers, in the main hall"}
+    - {value: museum, from: "1958", source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "the year the community gave it over; 1961 in the German article"}
+  not_in_worship: {from: "1939", source: "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie", note: "a museum today"}
+  access: {value: open, source: "https://muzeumkrakowa.pl/en/branches/old-synagogue", note: "Monday 10:00-15:00, Tuesday to Sunday 9:00-17:00, last entry 30 minutes before the end; 22 złoty (PLN), 16 reduced, 44 a family, free on Mondays (December 2026); from 1 March 2027 24, 17 and 48. On 26 December 10:00-17:00"}
+  season_rule: {value: "Closed on 24, 25 and 31 December and on 1 and 6 January", source: "https://muzeumkrakowa.pl/en/branches/old-synagogue", note: "and on 14 January, 11 February, 11 March and 28 March 2027"}
+  visible: something
+  website: "https://muzeumkrakowa.pl/en/branches/old-synagogue"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Old_Synagogue_(Kraków)"
+  picture: "Alte Synagoge (Krakau).jpg"
+kinds:
+  history-museums: {}
+  places-of-worship: {type: synagogue}
+sources:
+  - "https://pl.wikipedia.org/wiki/Synagoga_Stara_w_Krakowie"
+  - "https://en.wikipedia.org/wiki/Old_Synagogue_(Kraków)"
+  - "https://de.wikipedia.org/wiki/Alte_Synagoge_(Krakau)"
+  - "https://muzeumkrakowa.pl/en/branches/old-synagogue"
+  - "https://gwzkrakow.pl/synagogi/"
+  - "https://muzeumkrakowa.pl/aktualnosci/planowana-zmiana-cennikow-biletow-na-wystawach-stalych-w-oddzialach-muzeum-krakowa"
+unmodelled: []
+notes: |
+  One of the oldest synagogues left standing in Poland. Two slender columns carry the ribbed vault of a hall in two aisles, a plan the Polish article
+  finds in three other medieval synagogues of Europe, in Worms, Regensburg and Prague. The floor lies below the street. A branch of the Museum of
+  Kraków shows the history and the customs of the city's Jews here.
+  Tadeusz Kościuszko spoke here in 1794 and called on the Jews to fight for Poland's freedom.
+  The Germans robbed the synagogue in the occupation, took its candlesticks to Wawel for the residence of Governor Hans Frank, broke its vault and its
+  columns and made it a store. On 28 October 1943 they shot 30 Poles by its walls; a monument stands on the spot.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cricoteka
+ids: {wikidata: [Q11691646, Q112032052]}
+statements:
+  name: Cricoteka
+  alias: [Centre for the Documentation of the Art of Tadeusz Kantor CRICOTEKA, Ośrodek Dokumentacji Sztuki Tadeusza Kantora Cricoteka, Tadeusz Kantor Museum]
+  shape: point
+  location: {lat: 50.0474, lon: 19.9513}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Nadwiślańska 2-4, 30-527 Kraków"
+  within: {value: podgorze, source: "https://en.wikipedia.org/wiki/Podgórze,_Kraków", note: "2-4 Nadwiślańska Street, by the river"}
+  founded: {from: "1980", source: "https://pl.wikipedia.org/wiki/Ośrodek_Dokumentacji_Sztuki_Tadeusza_Kantora_Cricoteka"}
+  stood: {from: "2014-09", source: "https://pl.wikipedia.org/wiki/Zabłocie_(Kraków)", note: "the new house, opened that month over an old power station of Podgórze"}
+  construction: {from: "2009", until: "2014", source: "https://en.wikipedia.org/wiki/Podgórze,_Kraków"}
+  maker:
+    - {value: IQ2 Konsorcjum, role: architect, source: "https://pl.wikipedia.org/wiki/Ośrodek_Dokumentacji_Sztuki_Tadeusza_Kantora_Cricoteka", note: "the studios nsMoonStudio and Wizja together"}
+  use:
+    - {value: power station, until: "", source: "https://pl.wikipedia.org/wiki/Ośrodek_Dokumentacji_Sztuki_Tadeusza_Kantora_Cricoteka", note: "of the town of Podgórze; the old building stands under the new one"}
+    - {value: art museum, from: "2014-09", source: "https://pl.wikipedia.org/wiki/Zabłocie_(Kraków)", note: "and an archive; it worked in the cellars of 5 Kanonicza Street before, and had its seat at 2 Szczepańska Street until 2014"}
+  access: {value: open, source: "https://cricoteka.pl/en_us/for-visitors/practical-information/", note: "Tuesday to Sunday 11:00-19:00, last entry 18:45; the lasting show 25 złoty (PLN), 15 reduced, free on Wednesdays, the temporary one 25 and 15, both 40 and 20 (December 2026)"}
+  season_rule: {value: "Closed on Mondays, on 24, 25, 26 and 31 December and on 1 and 11 November", source: "https://cricoteka.pl/en_us/for-visitors/practical-information/", note: "the page lists the days of 2026, 30 May among them"}
+  visible: something
+  website: "https://cricoteka.pl/en_us/"
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Ośrodek_Dokumentacji_Sztuki_Tadeusza_Kantora_Cricoteka"
+  picture: "20200826 Cricoteka w Krakowie 1819 1345.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://pl.wikipedia.org/wiki/Ośrodek_Dokumentacji_Sztuki_Tadeusza_Kantora_Cricoteka"
+  - "https://en.wikipedia.org/wiki/Podgórze,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Zabłocie_(Kraków)"
+  - "https://cricoteka.pl/en_us/for-visitors/practical-information/"
+  - "https://cricoteka.pl/en_us/ticket-prices/"
+unmodelled: []
+notes: |
+  The archive and museum of Tadeusz Kantor, painter and man of the theatre, who used it as the seat of his company, Cricot 2, and as its archive. The
+  new house stands over the old power station, and it won Poland's chief prizes for architecture in 2014 and 2015.
+  A branch is the flat at 7 Sienna Street where Kantor lived from 1987 to 1990, open Monday to Wednesday 11:00-18:00, 10 złoty, 5 reduced, free on
+  Wednesdays.

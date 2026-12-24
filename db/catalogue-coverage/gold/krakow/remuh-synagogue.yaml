@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: remuh-synagogue
+ids: {wikidata: Q3618}
+statements:
+  name: Remuh Synagogue
+  alias: [Remah Synagogue, Synagoga Remuh, Synagoga Remu]
+  shape: point
+  location: {lat: 50.052672, lon: 19.947258}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: szeroka-street, source: "https://pl.wikipedia.org/wiki/Synagoga_Remu", note: "40 Szeroka Street, beside the old cemetery"}
+  address: "ul. Szeroka 40, Kraków"
+  stood:
+    - {until: "1557-04-01", reason: destroyed, source: "https://pl.wikipedia.org/wiki/Synagoga_Remu", note: "the first one, burned down with much of the Jewish town"}
+    - {from: "1558~", source: "https://gwzkrakow.pl/synagogi/", note: "the brick synagogue, by the community"}
+  construction:
+    - {until: "1557", source: "https://pl.wikipedia.org/wiki/Synagoga_Remu", note: "the first one, for which the king gave leave on 12 November 1556; its tablet has the year 1553"}
+    - {from: "1558", source: "https://pl.wikipedia.org/wiki/Synagoga_Remu", note: "the brick synagogue; a settlement of that year has the builder still to finish it"}
+    - {until: "15XX", source: "https://pl.wikipedia.org/wiki/Synagoga_Remu", note: "the stone ark for the Torah scrolls, of the second half of the century"}
+    - {from: "1829", until: "1830", source: "https://pl.wikipedia.org/wiki/Synagoga_Remu", note: "the main hall made higher, with a wooden barrel vault, the women's room added on the west side and brick annexes on the north"}
+    - {until: "1882", source: "https://pl.wikipedia.org/wiki/Synagoga_Remu", note: "metal steps built into the north annex, and the outer steps and galleries taken away: the shape it has kept"}
+    - {until: "1933", source: "https://pl.wikipedia.org/wiki/Synagoga_Remu", note: "a new frame of the roof and a vault over the men's hall"}
+    - {until: "1958", source: "https://pl.wikipedia.org/wiki/Synagoga_Remu", note: "the bimah made again after photographs"}
+  maker:
+    - {value: August Pluszyński, role: architect, source: "https://pl.wikipedia.org/wiki/Synagoga_Remu", note: "the rebuilding of 1829-1830"}
+    - {value: Herman Gutman, role: architect, source: "https://pl.wikipedia.org/wiki/Synagoga_Remu", note: "the works of 1933"}
+    - {value: Stefan Świszczowski, role: architect, source: "https://pl.wikipedia.org/wiki/Synagoga_Remu", note: "the works of 1958-1968, with the bimah made again"}
+  use:
+    - {value: synagogue, until: "", source: "https://pl.wikipedia.org/wiki/Synagoga_Remu", note: "until the German occupation; a second house of prayer beside the Old Synagogue, first called the New one"}
+    - {value: warehouse, until: "1947", source: "https://pl.wikipedia.org/wiki/Synagoga_Remu", note: "of the German Trust Office: treated sacks for corpses and firefighting gear; the gear stayed until the building was given back"}
+    - {value: synagogue, from: "1945", source: "https://pl.wikipedia.org/wiki/Synagoga_Remu", note: "opened for prayer in the autumn of 1945"}
+  access: {value: open, source: "https://gwzkrakow.pl/podstawowe-informacje/", note: "Sunday to Friday 10:00-16:00 from November to February and 10:00-18:00 from March to October, on Fridays two hours less, last entry 17:30; not during prayers. Men cover their heads and can borrow a cap. The gift asked is 25 złoty (PLN), 15 reduced (December 2026). Morning prayers are at 8:30"}
+  season_rule: {value: "Closed to visitors on Saturdays, on Jewish holidays and on 24 December", source: "https://gwzkrakow.pl/podstawowe-informacje/", note: "the page lists the days of the Jewish year 5787; the Remuh alone is shut on 23 March and 12 August 2027 too"}
+  visible: something
+  website: "https://gwzkrakow.pl/synagogi/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Remah_Synagogue"
+  picture: "Remuh Synagogue, 40 Szeroka street, Kazimierz, Krakow, Poland.jpg"
+kinds:
+  places-of-worship: {type: synagogue}
+sources:
+  - "https://pl.wikipedia.org/wiki/Synagoga_Remu"
+  - "https://en.wikipedia.org/wiki/Remah_Synagogue"
+  - "https://de.wikipedia.org/wiki/Remuh-Synagoge"
+  - "https://gwzkrakow.pl/synagogi/"
+  - "https://gwzkrakow.pl/podstawowe-informacje/"
+unmodelled:
+  - fact: "The brick Remuh Synagogue of 1558 in Kraków was probably built by the master mason Stanisław Baranek"
+    class: attributed-maker
+    missing: "a maker held as probable"
+notes: |
+  The main synagogue of Kraków's Jewish community, and in the Polish article the only one with regular services. The merchant and banker Israel ben
+  Josef founded it for his son, Rabbi Moses Isserles, whose Hebrew initials give the name Remuh. A place by the ark is left empty in his honour: by
+  tradition he prayed there.
+  It is a small Renaissance hall with the old stone ark and a stone alms box, both of the 16th century. The painted doors of the bimah came from other
+  synagogues.
+  The Germans robbed it in the occupation, and most of what it held was taken away or destroyed. The building was given back in 1947 and restored from
+  1958 to 1968, and again from 2008 to 2013. The old cemetery beside it is entered through the same gate.
