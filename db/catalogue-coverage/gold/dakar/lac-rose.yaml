@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lac-rose
+ids: {wikidata: Q1522557}
+statements:
+  name: Lac Rose
+  alias: [Lac Retba, Lake Retba, Pink Lake]
+  shape: area
+  location: {lat: 14.83889, lon: -17.23444}
+  placed_in: {value: Senegal > Dakar Region > Tivaouane Peulh-Niaga, source: "https://de.wikipedia.org/wiki/Tivaouane_Peulh-Niaga", note: "the commune cut out of the old rural community of Sangalkam in 2011, which the French article still names"}
+  use: {value: salt gathering, from: "197X", source: "https://fr.wikipedia.org/wiki/Lac_Rose", note: "by hand; stopped by the floods of 2022 and opened again by a ceremony in July 2026 (https://english.aawsat.com/node/5298799)"}
+  access: {value: open, source: "https://www.au-senegal.com/a-moins-de-deux-heures-de-dakar-pourquoi-prevoir-un-week-end-au-lac-rose,18385.html", note: "less than an hour from Dakar by the new road (May 2026); no page read names a fee to see it"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lake_Retba"
+  picture: {value: "Lac Rose in Senegal.jpg", note: "in 2004, before the floods"}
+  outline: {osm: way/1162524929}
+kinds:
+  natural-landmarks: {}
+  cultural-landscapes: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1522557"
+  - "https://fr.wikipedia.org/wiki/Lac_Rose"
+  - "https://en.wikipedia.org/wiki/Lake_Retba"
+  - "https://de.wikipedia.org/wiki/Retba-See"
+  - "https://english.aawsat.com/node/5298799"
+  - "https://afrique.le360.ma/societe/senegal-le-lac-rose-redevient-enfin-rose-le-tourisme-reprend-des-couleurs_DMM4ZPVTXVDC3N27OD3E44QGCA/"
+  - "https://lesoleil.sn/actualites/environnement/reportage-le-lac-rose-retrouve-sa-magie-et-son-attrait/"
+  - "https://www.au-senegal.com/le-lac-rose-retrouve-sa-splendeur,17375.html"
+  - "https://www.au-senegal.com/le-lac-rose-une-catastrophe-ecologique-de-grande-envergure,16595.html"
+  - "https://www.au-senegal.com/a-moins-de-deux-heures-de-dakar-pourquoi-prevoir-un-week-end-au-lac-rose,18385.html"
+  - "https://www.au-senegal.com/ville-verte-au-lac-rose-entre-ambition-urbaine-et-inquietudes-environnementales,17854.html"
+  - "https://de.wikipedia.org/wiki/Tivaouane_Peulh-Niaga"
+notes: |
+  A shallow salt lake of about 3 square kilometres behind the dunes of the Grande Côte, some 35 km northeast of Dakar. A tiny alga, Dunaliella salina, makes a red pigment against the sun and the salt, and the water turns pink, best seen in the
+  dry season, from November to May or June. The salt can pass 350 g in a litre, so that one floats.
+  The men stand in the water, break the crust of salt on the bottom and shovel it into boats; women carry it ashore, where it dries in heaps. They rub themselves with shea butter against the brine. About 3,000 people normally work so.
+  In August 2022 flood water from Dakar's suburbs was led into the lake. It grew far deeper, turned green, and the salt trade stopped. Associations of the lakeside raised some 23 million CFA francs for pumps and pipes to send the water
+  to the sea. The pink was photographed again on 8 March 2025, and boats and quads were running that May. In November 2025, after a year and a half of pumping, the lake was pink and the tourists were coming back (Le360). In July 2026 Reuters found the colour back and salt being cut again, after a traditional ceremony of re-opening.
+  How strong the pink is still changes with the season and the weather (au-senegal.com, May 2026), and no page read tells how it looked at the end of 2026.
+  A town of some 18,000 homes, the Ville Verte, is planned near the shore; people of the villages fear for the dunes, the trees and the water (October 2025).
+  The Dakar Rally used to end here, until 2007 by the German article and 2008 by the French. The lake has been on Senegal's tentative list for World Heritage since 2005.

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: marche-hlm
+ids: {wikidata: Q134466015}
+statements:
+  name: Marché HLM
+  alias: [HLM Market]
+  shape: area
+  location: {value: {lat: 14.70578, lon: -17.44457}, source: "https://www.openstreetmap.org/way/44522924", note: "the middle of the market on the map; the item has a point some 200 m east of it"}
+  placed_in: Senegal > Dakar
+  stood: {source: "https://www.au-senegal.com/les-marches-du-senegal,064.html", note: "no page read says since when there has been a market here"}
+  access: {value: open, source: "https://www.au-senegal.com/les-marches-du-senegal,064.html", note: "page changed in November 2025; no page read gives its days or hours"}
+  visible: something
+  picture: {rule: "bolts of wax and bazin in the shops of the market", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/44522924}
+kinds:
+  markets: {}
+sources:
+  - "https://www.openstreetmap.org/way/44522924"
+  - "https://www.wikidata.org/wiki/Q134466015"
+  - "https://www.au-senegal.com/les-marches-du-senegal,064.html"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+notes: |
+  The cloth market of Dakar, on the street from Colobane to Avenue Bourguiba: wax prints, bazin, voile, embroidery and batik in a maze of lanes, in shops lit by blue, green and red neon. The name is said
+  "assélem". One buys the cloth here and has it made up by a tailor. The English Wikivoyage finds it a little less hectic than Sandaga; its undated entry has most sellers cut no less than 3 to 6 m and calls 1,000 CFA francs a metre a fair price.

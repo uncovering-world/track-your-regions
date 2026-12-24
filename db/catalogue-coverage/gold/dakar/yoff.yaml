@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yoff
+ids: {wikidata: Q3098136}
+statements:
+  name: Yoff
+  shape: area
+  location: {lat: 14.75583, lon: -17.47453}
+  placed_in: Senegal > Dakar
+  founded: {from: "1432", source: "https://fr.wikipedia.org/wiki/Yoff", note: "the village, then called Mbohéhe"}
+  access: {value: open, source: "https://fr.allafrica.com/stories/202601210310.html", note: "a part of the city where people live; thousands came to its beach for the Layene gathering of January 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yoff"
+  picture: "Yoff-Retour.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3098136"
+  - "https://fr.wikipedia.org/wiki/Yoff"
+  - "https://en.wikipedia.org/wiki/Yoff"
+  - "https://de.wikipedia.org/wiki/Yoff_(Dakar)"
+  - "https://fr.allafrica.com/stories/202601210310.html"
+unmodelled:
+  - fact: "Seydina Limamou Laye, who founded the Layene brotherhood, was born in Yoff, and so was his son Seydina Issa Rohou Laye"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A fishing village of the Lebou that has become the widest commune of Dakar, along the beach of the northern shore; the file is of the commune, with the old quarters at its heart and the former airport on its southern edge. The pirogues still go out
+  from here, and selling and curing the fish is much of the work. The quarter of Tonghor, towards Le Virage, is the well-off one.
+  Yoff keeps much of its own order. Village institutions led by the Jaraaf, the Saltigué and the Ndey-Ji-Rew run its affairs, beside the Layene brotherhood, which was born in the quarter of Yoff Layène and has its founder's mausoleum
+  there. By the English article no alcohol is to be had in the town, and the ndeup, a Lebou healing ceremony, is still held.
+  Telegraph cables across the Atlantic came ashore here, from Cádiz in 1885 and from Brest in 1905.
+  The beach and the mausoleum have files of their own.

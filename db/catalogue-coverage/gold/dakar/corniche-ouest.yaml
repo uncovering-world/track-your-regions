@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: corniche-ouest
+statements:
+  name: Corniche Ouest
+  alias: [La Corniche, "Corniche de l'Ouest"]
+  shape: line
+  placed_in: Senegal > Dakar
+  stood: {source: "https://www.au-senegal.com/la-corniche-ouest-de-dakar-le-rendez-vous-des-sportifs-et-des-amoureux-de-l-ocean,18510.html", note: "a road in use in July 2026; no page read says when it was laid"}
+  access: {value: open, source: "https://www.au-senegal.com/la-corniche-ouest-de-dakar-le-rendez-vous-des-sportifs-et-des-amoureux-de-l-ocean,18510.html", note: "free, by that page of July 2026. The English Wikivoyage advises not to walk it in the evening and at night, above all between the International School of Dakar and the Club Olympique"}
+  visible: something
+  picture: "La corniche ouest à Dakar.jpg"
+  line: [{osm: way/8115724}, {osm: way/108160067}, {osm: way/108176214}, {osm: way/108176218}, {osm: way/108176219}, {osm: way/108176228}, {osm: way/108176232}, {osm: way/108176234}, {osm: way/108176239}, {osm: way/108176242}, {osm: way/108176248}, {osm: way/108176254}, {osm: way/108176259}, {osm: way/108176260}, {osm: way/108176261}, {osm: way/108176275}, {osm: way/108176278}, {osm: way/108176286}, {osm: way/108176287}, {osm: way/108176289}, {osm: way/108176290}, {osm: way/108176299}, {osm: way/108176308}, {osm: way/108176314}, {osm: way/108176320}, {osm: way/108176327}, {osm: way/108176328}, {osm: way/108176331}, {osm: way/108176340}, {osm: way/108176346}, {osm: way/108176347}, {osm: way/108176352}, {osm: way/108176356}, {osm: way/108176357}, {osm: way/108176360}, {osm: way/167467049}, {osm: way/218927257}, {osm: way/218927258}, {osm: way/218927259}, {osm: way/218927260}, {osm: way/218927261}, {osm: way/218927262}, {osm: way/218927263}, {osm: way/218927264}, {osm: way/218927274}, {osm: way/218927275}, {osm: way/315716792}, {osm: way/335599279}, {osm: way/335599281}, {osm: way/431212721}, {osm: way/431212722}, {osm: way/431212723}, {osm: way/466633109}, {osm: way/516824803}, {osm: way/516824804}, {osm: way/643257852}, {osm: way/643257853}, {osm: way/1057260857}, {osm: way/1072850879}, {osm: way/1072850880}, {osm: way/1095877960}, {osm: way/1095879398}, {osm: way/1095879399}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://www.au-senegal.com/la-corniche-ouest-de-dakar-le-rendez-vous-des-sportifs-et-des-amoureux-de-l-ocean,18510.html"
+  - "https://www.au-senegal.com/corniche-de-dakar-on-arrete-tout,17031.html"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+notes: |
+  The road along the Atlantic side of Dakar, between cliffs, rocks and the quarters beside it. Runners, walkers, cyclists and families
+  are on it from the first hours of the day until sunset. The early ones come between 6 and 9; late in the afternoon trainers set up their
+  gear and groups exercise facing the ocean. People sit on the low walls to watch the sun go down over the Atlantic (au-senegal.com, July 2026).
+  Building on this shore is a political matter. On 28 April 2024 the architect Pierre Goudiaby Atepa said on national television that President Faye was
+  stopping all works under way on the corniche; the head of the state's land-use control confirmed it, for the Corniche Ouest, the
+  Corniche Est and the belt of filao trees, and said that nothing had been pulled down yet. The same page says that almost all of Dakar's beaches had been privatised.

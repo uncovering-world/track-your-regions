@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: popenguine
+ids: {wikidata: Q967925}
+statements:
+  name: Popenguine
+  alias: [Poponguine, Popenguine-Ndayane]
+  shape: area
+  location: {lat: 14.56303, lon: -17.11375}
+  placed_in: {value: Senegal > Thiès Region > Popenguine-Ndayane, source: "https://fr.wikipedia.org/wiki/Popenguine-Ndayane"}
+  founded: {from: "16XX", source: "https://fr.wikipedia.org/wiki/Popenguine-Ndayane", note: "the village, by Mandinka people; the English article has Swedes found it under the name of New Scania, which no other page read has. It was joined with Ndayane into one commune in 2008"}
+  access: {value: open, source: "https://www.au-senegal.com/popenguine-un-havre-de-paix-a-seulement-quelques-kilometres-de-dakar,16946.html", note: "the nature reserve has a ticket: 2,000 CFA francs for tourists from abroad, 1,500 for residents, 1,000 for other adults (https://www.au-senegal.com/reserve-naturelle-de-popenguine,2870.html, changed in March 2024)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Popenguine-Ndayane"
+  picture: "Cliff-popenguine-01.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q967925"
+  - "https://fr.wikipedia.org/wiki/Popenguine-Ndayane"
+  - "https://en.wikipedia.org/wiki/Popenguine-Ndayane"
+  - "https://de.wikipedia.org/wiki/Popenguine-Ndayane"
+  - "https://www.au-senegal.com/popenguine-un-havre-de-paix-a-seulement-quelques-kilometres-de-dakar,16946.html"
+  - "https://www.au-senegal.com/popenguine-et-la-vierge-noire,3560.html"
+  - "https://www.au-senegal.com/popenguine-etrenne-son-nouveau-sanctuaire,16854.html"
+  - "https://www.au-senegal.com/reserve-naturelle-de-popenguine,2870.html"
+  - "https://www.au-senegal.com/le-port-de-ndayane-accentue-deja-l-erosion-sur-la-petite-cote,18251.html"
+  - "https://lesoleil.sn/actualites/societe-fait-divers/138e-edition-pelerinage-marial-plus-de-150-000-pelerins-attendus-a-popenguine/"
+  - "https://seneweb.com/fr/news/Religion/popenguine-histoire-et-evolution-du-pelerinage-marial-depuis-sa-creation-en-1888_n_493419.html"
+unmodelled:
+  - fact: "Léopold Sédar Senghor gave Popenguine its present spelling and wrote the poem Retour à Popenguine; Pope John Paul II said mass here in February 1992 and blessed the Black Virgin"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A village on the Petite Côte, about 70 km south of Dakar, with a beach of fine sand and one of the largest Catholic pilgrimages of West Africa. The file is of the village with its church and its reserve.
+  The first pilgrimage was held on 22 May 1888 under Bishop Mathurin Picarda, and it returns every year at Pentecost, from Saturday to Monday. More than 150,000 were expected in May 2026, and tens of thousands walk, many of them all the way from Dakar, Thiès or Mbour. The church was begun in 1888 and finished, by au-senegal.com, in 1988; it has been a minor basilica since 1991. A
+  sanctuary with 30,500 seats was opened on 9 December 2023. Legend has the Virgin appear to fishermen at the grotto beside the church; a priest told au-senegal.com that this was never verified. On Sundays mass is said in French and Serer.
+  The governors of French West Africa had their summer house here, and Senegal's presidents after them.
+  The nature reserve of about 1,000 hectares was made in 1986 and lies round the Cap de Naze, a cliff 74 m high; women of eight villages have looked after it since 1996. In April 2026 au-senegal.com saw the beaches here losing ground, and put it down to the works for the new port of Ndayane.

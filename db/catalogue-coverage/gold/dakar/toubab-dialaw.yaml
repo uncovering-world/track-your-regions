@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: toubab-dialaw
+ids: {wikidata: Q3532777}
+statements:
+  name: Toubab Dialaw
+  alias: [Toubab Dialao, Toubab Diallao, Toubab Dialo]
+  shape: area
+  location: {lat: 14.60611, lon: -17.15028}
+  placed_in: {value: Senegal > Dakar Region > Yenne, source: "https://fr.wikipedia.org/wiki/Toubab_Dialaw"}
+  founded: {source: "https://fr.wikipedia.org/wiki/Toubab_Dialaw", note: "no page read dates the village"}
+  access: {value: open, source: "https://www.africanews.com/2026/05/05/senegal-village-erupts-in-colour-for-african-dance-biennial/", note: "a village where people live; it had the African Dance Biennial in May 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Toubab_Dialaw"
+  picture: "Toubab Dialaw 294A2254 Senegal.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3532777"
+  - "https://fr.wikipedia.org/wiki/Toubab_Dialaw"
+  - "https://en.wikipedia.org/wiki/Toubab_Dialaw"
+  - "https://www.au-senegal.com/toubab-diallao-les-falaises-de-la-cote-sud,2541.html"
+  - "https://www.visitezlesenegal.com/destinations/dakar/toubab-dialaw/"
+  - "https://www.au-senegal.com/ecole-des-sables,3591.html"
+  - "https://www.au-senegal.com/toubab-dialaw-et-yenne-500-hectares-transformes-en-zone-economique-suscitent-la-colere-des,17888.html"
+  - "https://fr.allafrica.com/stories/202603300855.html"
+  - "https://www.africanews.com/2026/05/05/senegal-village-erupts-in-colour-for-african-dance-biennial/"
+unmodelled:
+  - fact: "The dancer Germaine Acogny and her husband Helmut Vogt founded the École des Sables in Toubab Dialaw in 1998, and the Haitian writer Gérard Chenet founded Sobo-Badè there, in 1970 by the English article"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A fishing village of the Lebou under clay cliffs on the coast south of Dakar, some 50 km from the city, with a fine beach. Legend has El Hadj Omar Tall make a spring of sweet water rise on it.
+  Artists have made it known. Dancers from all over Africa and beyond train at the École des Sables, in the heights above the sea, and in May 2026 twenty-five companies danced there for the African Dance Biennial. Sobo-Badè, the hotel and art centre of Gérard Chenet, has courses in dance and sculpture.
+  The country around is changing fast. The new deep-water port of Ndayane is being built below the school, and people protested in 2025 against an economic zone of 500 hectares planned on their land, where many houses stand.

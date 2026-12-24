@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ouakam
+ids: {wikidata: Q3357914}
+statements:
+  name: Ouakam
+  shape: area
+  location: {value: {lat: 14.72389, lon: -17.48917}, source: "https://fr.wikipedia.org/wiki/Ouakam"}
+  placed_in: Senegal > Dakar
+  founded: {from: "1601", source: "https://fr.wikipedia.org/wiki/Ouakam", note: "the village, by Alioune Ndoye of Yoff"}
+  access: {value: open, source: "https://fr.wikivoyage.org/wiki/Dakar", note: "a part of the city where people live, with a beach and sights a visitor comes for"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ouakam"
+  picture: "Ouakam depuis le Monument de la Renaissance Africaine.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3357914"
+  - "https://fr.wikipedia.org/wiki/Ouakam"
+  - "https://en.wikipedia.org/wiki/Ouakam"
+  - "https://de.wikipedia.org/wiki/Ouakam"
+  - "https://fr.wikivoyage.org/wiki/Dakar"
+  - "https://fr.allafrica.com/stories/202604240629.html"
+  - "https://www.au-senegal.com/a-dakar-des-quartiers-etonnants,17872.html"
+  - "https://www.au-senegal.com/surf-au-senegal-pourquoi-dakar-est-devenue-l-une-des-destinations-les-plus-prisees-d-afrique-de-l,18412.html"
+unmodelled:
+  - fact: "The writer Birago Diop (1906), the artist Issa Samb, called Joe Ouakam (1945), and the French politicians Ségolène Royal (1953) and Rama Yade (1976) were born in Ouakam"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  An old Lebou village on the Atlantic side of the city that has become a suburb of it; the file is of the whole commune, which has been one of Dakar's since 1996. The two Mamelles with the lighthouse and the African Renaissance Monument, and
+  the Mosquée de la Divinité, are in it, each with a file of its own.
+  The village still has its own head, the Jaraaf, and a council of notables, and each old quarter keeps its penc, the place where people meet and settle disputes. The French article reads the name as "those who come from Kam", an older village; au-senegal.com as "those who live in the basin". Soldiers have long been
+  quartered here: the tirailleurs of colonial times, a French air base that closed in July 2011, and today Senegal's own forces.
+  The beach below the mosque has a strong wave for experienced surfers; on calm days people swim and hire paddle boards. Of six Dakar beaches and surf spots tested between October 2023 and March 2026 it had the cleanest water, good in 88.6 per cent of samples
+  (Surfrider Foundation's report of April 2026, told by RFI).

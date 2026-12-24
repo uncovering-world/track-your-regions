@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: village-des-arts
+ids: {wikidata: Q3558979}
+statements:
+  name: Village des Arts
+  alias: [Village des Arts de Dakar]
+  shape: area
+  location: {lat: 14.74628, lon: -17.45717}
+  placed_in: Senegal > Dakar
+  stood: {from: "198X", source: "https://www.au-senegal.com/village-des-arts,1921.html", note: "the buildings, put up as lodgings for the Chinese workers who built the stadium, which opened in 1985"}
+  founded: {from: "1998-04-23", source: "https://fr.wikipedia.org/wiki/Village_des_Arts_de_Dakar", note: "its opening on this ground. An earlier Village des Arts, begun by artists in an empty army camp in 1977, was razed in 1983"}
+  use: {value: artists' studios, from: "1998", source: "https://www.au-senegal.com/village-des-arts,1921.html", note: "52 of them, and a gallery"}
+  access: {value: open, source: "https://www.au-senegal.com/village-des-arts,1921.html", note: "every day of the year (page changed in May 2023); an exhibition of February 2026 was free. The English Wikivoyage gives 11:00-18:00 (2020)"}
+  visible: something
+  address: "Route de l'Aéroport, Dakar"
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Village_des_Arts_de_Dakar"
+  picture: "VillageArtsDakar2.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3558979"
+  - "https://fr.wikipedia.org/wiki/Village_des_Arts_de_Dakar"
+  - "https://de.wikipedia.org/wiki/Village_des_Arts_de_Dakar"
+  - "https://fr.wikipedia.org/wiki/Stade_Léopold-Sédar-Senghor"
+  - "https://www.au-senegal.com/village-des-arts,1921.html"
+  - "https://www.au-senegal.com/brancuși-150-au-senegal-exposition-d-art-graphique-roumain,18131.html"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+notes: |
+  Studios of painters, sculptors, potters and photographers in a green compound of four hectares, a few hundred metres from the Stade Léopold Sédar Senghor. The artists leave their doors open and talk to those who come. The ministry of culture picks
+  them, some to stay and some for a time. The Galerie Léopold Sédar Senghor, 300 m² large, changes its show every month; in February 2026 it had Romanian printmakers in honour of Brâncuși.
+  The houses had been lodgings for the Chinese workers who built the stadium. The state gave them to the artists in 1998. The first Village des Arts was a squat that El Hadji Sy started in 1977 in an
+  abandoned military camp, without running water or power, and it became a legend of Senegalese art. Abdou Diouf had it razed in 1983.

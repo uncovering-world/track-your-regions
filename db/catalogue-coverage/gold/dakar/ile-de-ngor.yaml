@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ile-de-ngor
+ids: {wikidata: Q1330062}
+statements:
+  name: Île de Ngor
+  alias: ["Île de N'Gor", Ngor Island]
+  shape: area
+  location: {lat: 14.75613, lon: -17.51444}
+  placed_in: Senegal > Dakar
+  within: {value: ngor, source: "https://fr.wikipedia.org/wiki/Ngor_(commune)", note: "a part of the commune"}
+  access: {value: open, source: "https://www.au-senegal.com/evadez-vous-sur-l-ile-de-ngor,10887.html", note: "by pirogue from the beach of Ngor, 5 to 10 minutes, usually from 10:00 to 19:00, about 500 to 1,000 CFA francs a person, with life jackets handed out (page changed in March 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ngor_(island)"
+  picture: "NgorIsland.JPG"
+  outline: {osm: relation/5386592}
+kinds:
+  natural-landmarks: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1330062"
+  - "https://fr.wikipedia.org/wiki/Ngor_(île)"
+  - "https://en.wikipedia.org/wiki/Ngor_(island)"
+  - "https://de.wikipedia.org/wiki/Ngor_(Insel)"
+  - "https://fr.wikipedia.org/wiki/Ngor_(commune)"
+  - "https://fr.wikivoyage.org/wiki/Dakar"
+  - "https://www.au-senegal.com/evadez-vous-sur-l-ile-de-ngor,10887.html"
+  - "https://www.visitezlesenegal.com/destinations/dakar/ile-de-ngor/"
+notes: |
+  A small volcanic island about 400 m from the shore, some 500 m long and 200 m wide: lanes between painted houses, guest houses, places that serve fish by the water, artists' studios. One walks round it in less than an hour. About a hundred
+  people live on it. The side towards the mainland has sandy beaches and quiet water, the ocean side rocks and surf.
+  Its two waves, the right and the left of Ngor, are known to surfers everywhere since the film The Endless Summer, a part of which was shot here with Robert August in 1964.
+  The people of the village used to bring their sheep here and grow millet. Dakar's townspeople came to picnic from the 1950s and put up huts, which became houses and inns. The singers France Gall and Peter Gabriel had houses on it. It has no mains electricity, by the
+  French and the German article: solar panels and generators serve instead. A festival is usually held in December.
+  The French Wikivoyage advises against swimming, for the water's quality, since April 2026.

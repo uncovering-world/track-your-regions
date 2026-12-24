@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parc-de-hann
+ids: {wikidata: [Q3364375, Q49537618]}
+statements:
+  name: Parc forestier et zoologique de Hann
+  alias: [Parc de Hann, Hann Park, Hann Forest and Zoological Park, Zoo de Hann]
+  shape: area
+  location: {lat: 14.72402, lon: -17.43314}
+  placed_in: Senegal > Dakar
+  stood: {from: "1903", source: "https://fr.wikipedia.org/wiki/Parc_forestier_et_zoologique_de_Hann"}
+  founded:
+    - {from: "1903", source: "https://fr.wikipedia.org/wiki/Parc_forestier_et_zoologique_de_Hann", note: "as a public garden and tree nursery, by Governor Martial Merlin"}
+    - {from: "1935", source: "https://en.wikipedia.org/wiki/Hann_Forest_and_Zoological_Park", note: "the zoo"}
+  access: {value: open, source: "https://www.au-senegal.com/parc-forestier-et-zoologique-de-hann,2811.html", note: "the zoo Tuesday to Sunday 10:00-13:00 and 15:00-18:30; children 300 CFA francs, adults 500 (page changed on 23 November 2025). On 27 November 2025 the same site had the zoo shut for repairs and the park open (https://www.au-senegal.com/les-incontournables-a-visiter-a-dakar,16929.html); visitors were at the lions' cages again in May 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hann_Forest_and_Zoological_Park"
+  picture: "HannParc10.JPG"
+  outline: {osm: way/153018915}
+kinds:
+  parks-and-gardens: {type: park}
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3364375"
+  - "https://fr.wikipedia.org/wiki/Parc_forestier_et_zoologique_de_Hann"
+  - "https://en.wikipedia.org/wiki/Hann_Forest_and_Zoological_Park"
+  - "https://www.au-senegal.com/parc-forestier-et-zoologique-de-hann,2811.html"
+  - "https://www.au-senegal.com/les-incontournables-a-visiter-a-dakar,16929.html"
+  - "https://lesoleil.sn/actualites/environnement/parc-forestier-de-hannun-poumon-vert-aux-multiples-vertus/"
+  - "https://lesoleil.sn/actualites/environnement/gestion-de-sites-naturels-abdourhmane-diouf-plaide-pour-des-partenariats-public-prive/"
+  - "https://senego.com/laurent-bonardi-je-lance-une-petition-pour-la-fermeture-temporaire-du-parc-zoologique-de-hann_1921381.html"
+  - "https://seneweb.com/fr/news/Societe/parc-de-hann-les-lignes-budgetaires-destinees-au-suivi-sanitaire-des-animaux-supprimees-en-2025-etat_n_489562.html"
+  - "https://seneweb.com/fr/news/Video/parc-zoologique-de-hann-la-verite-sur-letat-de-sante-des-lions_n_492978.html"
+  - "https://www.ndarinfo.com/Parc-zoologique-de-Hann-une-dotation-de-50-millions-de-FCFA-envisagee-pour-2027_a46934.html"
+notes: |
+  Sixty hectares of trees about 6 km from the centre, the green place where Dakar comes to picnic, cycle and play pétanque. On a Saturday in July 2025 the benches by the artificial lake, where migrating birds rest, were all
+  taken. A garden of useful plants, laid out in 1934, has 13 parts, among them one for medicinal and one for water plants.
+  The zoo takes up seven hectares, with lions, crocodiles, pythons and monkeys among its animals, and it has a bad name. Early in 2026 a petition asked for it to be closed until its cages were rebuilt. The state answered in April 2026 that the lions had been caged since floods of 2021-2022
+  filled their pit, that the pit was being repaired, and that the money for the vet had been struck out in 2025. Reporters of Seneweb who went in without saying who they were in May 2026 found most of the lions well fed, and one ill, with sores. In
+  October 2026 the government meant to raise the money for food and care to 50 million CFA francs for 2027.
+  In December 2025 the minister of the environment said private partners would be sought for the park.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: iles-de-la-madeleine
+ids: {wikidata: [Q292411, Q3364506]}
+statements:
+  name: Îles de la Madeleine
+  alias: [Madeleine Islands, Parc national des îles de la Madeleine, Île aux Serpents, Sarpan]
+  shape: area
+  location: {lat: 14.65374, lon: -17.47108}
+  placed_in: Senegal > Dakar
+  founded: {from: "1976", source: "https://de.wikipedia.org/wiki/Îles_de_la_Madeleine_(Senegal)", note: "the national park"}
+  access: {value: open, source: "https://www.au-senegal.com/parc-des-iles-de-la-madeleine,2814.html", note: "daily 9:00-17:00, by pirogue from the park's office in the bay of Soumbédioune, four hours at most. Park 1,000 CFA francs, pirogue 4,000 a person, guide 5,000 a group; life jackets must be worn (page changed in November 2025)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Îles_de_la_Madeleine_(Senegal)"
+  picture: "Îles de la Madeleine, Dakar.jpg"
+  outline: [{osm: way/163146979}, {osm: way/163146978}]
+kinds:
+  national-parks-and-reserves: {}
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q292411"
+  - "https://fr.wikipedia.org/wiki/Îles_de_la_Madeleine_(Sénégal)"
+  - "https://en.wikipedia.org/wiki/Îles_de_la_Madeleine_(Senegal)"
+  - "https://de.wikipedia.org/wiki/Îles_de_la_Madeleine_(Senegal)"
+  - "https://www.au-senegal.com/parc-des-iles-de-la-madeleine,2814.html"
+  - "https://www.visitezlesenegal.com/destinations/dakar/iles-des-madeleines/"
+notes: |
+  Two uninhabited rocks of volcanic stone nearly 4 km off the Corniche Ouest, with the sea around them the smallest national park of Senegal, 50 hectares in all. Sarpan, the larger, is a plateau up to 35 m high behind steep cliffs. Boats come in through
+  the Hubert creek, a natural pool among the rocks where one can swim, as Michel Adanson found in 1749. Lougne, white with the droppings of birds, cannot be visited without the right equipment.
+  The wind is so strong that trees creep along the ground, dwarf baobabs among them. Turtles lay their eggs on a beach of sand in the rainy season. Stone Age tools have been found on Sarpan, and the Lebou have a place of worship at its southern end.
+  Bring walking shoes, for sea urchins sit on the rocks, and something against the sun. By au-senegal.com the name Sarpan is that of a soldier who was sent there as a punishment.
+  The islands have been on Senegal's tentative list for World Heritage since 2005.

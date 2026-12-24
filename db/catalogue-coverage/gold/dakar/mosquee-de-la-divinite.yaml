@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mosquee-de-la-divinite
+ids: {wikidata: Q3324921}
+statements:
+  name: Mosquée de la Divinité
+  alias: [Mosque of the Divinity, Mosque of Divinity]
+  shape: point
+  location: {lat: 14.71569, lon: -17.4905}
+  placed_in: Senegal > Dakar
+  within: {value: ouakam, source: "https://fr.wikipedia.org/wiki/Mosquée_de_la_Divinité"}
+  stood: {from: "1997-10-01", source: "https://fr.wikipedia.org/wiki/Mosquée_de_la_Divinité", note: "its inauguration"}
+  construction: {from: "1992-05-20", until: "1997-10-01", source: "https://fr.wikipedia.org/wiki/Mosquée_de_la_Divinité", note: "from the start of the works to the inauguration, by the community's own text in the article; the first stone was laid on 29 January 1992"}
+  maker:
+    - {value: Cheikh Ngom, role: architect, source: "https://fr.wikipedia.org/wiki/Mosquée_de_la_Divinité", note: "he drew the plans after Mohamed Gorgui Seyni Guèye's own drawings and added the hanging dome"}
+    - {value: Mamadou Samb, role: builder, source: "https://fr.wikipedia.org/wiki/Mosquée_de_la_Divinité", note: "the contractor, with his brother Baye Doun Samb on the site; volunteers of Ouakam, Ngor, Yoff and Guédiawaye did the work"}
+  access: {value: open, source: "https://www.au-senegal.com/les-incontournables-a-visiter-a-dakar,16929.html", note: "named among the sights of the city in November 2025. Shoes come off in every mosque, by the French Wikivoyage's page of Senegal; no page read says who may go in, at what hours or how else to dress"}
+  visible: something
+  website: "https://www.mosqueedeladivinite.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mosque_of_Divinity"
+  picture: "Fin de la prière de salatul fayfaat.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://www.wikidata.org/wiki/Q3324921"
+  - "https://fr.wikipedia.org/wiki/Mosquée_de_la_Divinité"
+  - "https://en.wikipedia.org/wiki/Mosque_of_Divinity"
+  - "https://www.mosqueedeladivinite.org/"
+  - "https://www.visitezlesenegal.com/destinations/dakar/mosquee-de-la-divinite/"
+  - "https://www.au-senegal.com/les-incontournables-a-visiter-a-dakar,16929.html"
+  - "https://fr.wikivoyage.org/wiki/Sénégal"
+unmodelled:
+  - fact: "Mohamed Gorgui Seyni Guèye, called Sangabi, saw the Mosquée de la Divinité in a dream in June 1973 and drew its plans, façades and colours in a notebook, which the architect followed"
+    class: attributed-maker
+    missing: "whose design a building is, where its community credits a vision and its founder's drawings beside the architect's"
+notes: |
+  A mosque with twin minarets of 45 m at the edge of the ocean in the bay of Ouakam. Pirogues and fishermen are close by.
+  It belongs to the Naby Allah community, and its story is told in their words by their own site and by the French article. In the night of 28 to 29 June 1973 their guide, Mohamed Gorgui Seyni Guèye, called Sangabi (1926-2007), saw the mosque
+  come down from the sky, and a voice told him to follow it to the bay where it settled. A place of prayer was laid out there in 1979.
+  He and his followers built the mosque in five years and five months by hand, without concrete mixer or crane, the one machine having broken down after a week, on their own contributions, with no money from the state or from abroad (French article).
+  The dome of reinforced concrete, over 80 tonnes, is the one thing that was not in the dream: the architect proposed it to keep the rain out.
+  The community remembers the vision in June, and holds two days of prayer every December (three until 2018).

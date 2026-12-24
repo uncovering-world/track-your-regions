@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lac-rose-dunes
+statements:
+  name: The dunes of Lac Rose by 4x4, quad, buggy or camel
+  shape: none
+  is_class: true
+  placed_in: {value: Senegal > Dakar Region > Tivaouane Peulh-Niaga, source: "https://de.wikipedia.org/wiki/Tivaouane_Peulh-Niaga", note: "the commune cut out of the old rural community of Sangalkam in 2011, which the French article still names"}
+  held_at: {value: lac-rose, source: "https://www.au-senegal.com/le-lac-rose-merveille-de-la-nature,044.html"}
+  access: {value: open, source: "https://www.au-senegal.com/green-parcours-excursion-au-lac-rose,17717.html", note: "with the drivers and herders at the lake, or on a day out from Dakar: 25,000 CFA francs with bus, meal, quad for two and boat, a camel or horse on request (September 2025). No page read gives the price of a ride by itself"}
+  picture: "Balade en 4×4 Parcours Paris Dakar.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.au-senegal.com/le-lac-rose-merveille-de-la-nature,044.html"
+  - "https://www.au-senegal.com/green-parcours-excursion-au-lac-rose,17717.html"
+  - "https://www.au-senegal.com/une-journee-d-exception-au-lac-rose-aventure-saveurs-et-detente,17516.html"
+  - "https://www.au-senegal.com/a-moins-de-deux-heures-de-dakar-pourquoi-prevoir-un-week-end-au-lac-rose,18385.html"
+  - "https://www.visitezlesenegal.com/destinations/dakar/lac-rose/"
+  - "https://lesoleil.sn/actualites/environnement/reportage-le-lac-rose-retrouve-sa-magie-et-son-attrait/"
+  - "https://fr.wikipedia.org/wiki/Lac_Rose"
+  - "https://de.wikipedia.org/wiki/Tivaouane_Peulh-Niaga"
+notes: |
+  A ride over the dunes and through the filao trees between Lac Rose and the ocean, by 4x4, quad or motorbike, or more quietly on a horse, a camel or on foot. The drivers wait at the lake, where the Dakar Rally used to end.
+  Business had fallen off while the lake was not pink, and it was picking up again in May 2025 (Le Soleil).
+  The French article warns that the many motor vehicles wear the dune away, so that the wind carries its sand towards the lake.

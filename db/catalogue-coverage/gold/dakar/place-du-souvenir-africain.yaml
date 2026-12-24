@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: place-du-souvenir-africain
+ids: {wikidata: Q108896176}
+statements:
+  name: Place du Souvenir Africain
+  alias: [Place du Souvenir africain et de la Diaspora]
+  shape: area
+  location: {value: {lat: 14.69216, lon: -17.47447}, source: "https://en.wikivoyage.org/wiki/Dakar"}
+  placed_in: Senegal > Dakar
+  stood: {from: "2009-06", source: "https://www.au-senegal.com/place-du-souvenir-africain,2813.html", note: "opened in June 2009 by President Abdoulaye Wade"}
+  access: {value: open, source: "https://placedusouvenir.sn/", note: "its own page, read in December 2026, asks to telephone before coming and gives no hours and no price"}
+  visible: something
+  address: "Corniche Ouest x rue Aimé Césaire, Dakar"
+  website: "https://placedusouvenir.sn/"
+  picture: "Place du Souvenir africain à Dakar.jpg"
+kinds:
+  squares-and-streets: {type: square}
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://www.wikidata.org/wiki/Q108896176"
+  - "https://placedusouvenir.sn/"
+  - "https://placedusouvenir.sn/about-us"
+  - "https://www.au-senegal.com/place-du-souvenir-africain,2813.html"
+  - "https://www.visitezlesenegal.com/destinations/dakar/place-du-souvenir/"
+  - "https://fr.allafrica.com/stories/202606240392.html"
+  - "https://fr.allafrica.com/stories/202611060678.html"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+notes: |
+  A square by the ocean on the Corniche Ouest, made to remember the great figures of Africa and its diaspora. Two halls, called pantheons, stand on it,
+  one for the resistance to slavery and colonial rule, the other for culture; between them the African continent leans over a pool strewn with stars. The first person honoured was the
+  film maker Ousmane Sembène, to whom Senegal paid tribute in June 2008, and one hall holds a resource centre in his name.
+  The other hall held the Musée de la Femme Henriette Bathily, which has a file of its own. In June 2026 the head of the square said that she had not been told of the museum's move
+  and wished to have the room for a shop of Senegalese art (Agence de presse sénégalaise).
+  The square is a service of the ministry of culture and has concerts, lectures and exhibitions. On 24 June 2026 the agency reported the minister's
+  promise to repair it before the Youth Olympic Games of 31 October to 13 November; crowds came to sports and shows on it during the Games. No page read says whether the repairs were made.

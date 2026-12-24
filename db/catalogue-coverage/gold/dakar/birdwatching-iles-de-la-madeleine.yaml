@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: birdwatching-iles-de-la-madeleine
+statements:
+  name: Birdwatching on the Îles de la Madeleine
+  alias: [Red-billed tropicbird colony]
+  shape: none
+  placed_in: Senegal > Dakar
+  held_at: {value: iles-de-la-madeleine, source: "https://en.wikipedia.org/wiki/Îles_de_la_Madeleine_(Senegal)"}
+  access: {value: open, source: "https://www.au-senegal.com/parc-des-iles-de-la-madeleine,2814.html", note: "with the park's ticket and boat, daily 9:00-17:00, four hours at most; a guide costs 5,000 CFA francs a group (page changed in November 2025)"}
+  picture: {rule: "a red-billed tropicbird or cormorants on the cliffs of the Îles de la Madeleine", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  wildlife-encounters: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Îles_de_la_Madeleine_(Senegal)"
+  - "https://fr.wikipedia.org/wiki/Îles_de_la_Madeleine_(Sénégal)"
+  - "https://www.au-senegal.com/parc-des-iles-de-la-madeleine,2814.html"
+  - "https://www.visitezlesenegal.com/destinations/dakar/iles-des-madeleines/"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+notes: |
+  Red-billed tropicbirds, white-breasted cormorants and bridled terns breed on these rocks off the Corniche Ouest. The English Wikivoyage calls them the only place in Africa where the tropicbird nests, which no other page read confirms. The tourism agency also names
+  ospreys, peregrine falcons and pied crows.
+  A map at the entrance shows which part belongs to which cormorants. Visitors land on Sarpan; the other rock, Lougne, is a refuge of tropicbirds and cormorants and needs special equipment. No page read says in which months the birds nest.

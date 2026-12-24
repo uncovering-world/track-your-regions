@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plage-de-la-voile-d-or
+ids: {wikidata: Q140362472}
+statements:
+  name: Plage de la Voile d'Or
+  alias: [Voile d'Or Beach, Voile d'Or]
+  shape: area
+  location: {lat: 14.70034, lon: -17.42038}
+  placed_in: Senegal > Dakar
+  access: {value: restricted, source: "https://fr.wikivoyage.org/wiki/Dakar", note: "a private beach; 2,000 CFA francs in June 2026"}
+  visible: something
+  picture: "Plage de la voile d'or, Dakar, Sénégal (43554).jpg"
+  outline: {osm: way/44644468}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q140362472"
+  - "https://fr.wikivoyage.org/wiki/Dakar"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+  - "https://www.au-senegal.com/full-vyybz-party-new-year-edition-a-la-voile-d-or,17944.html"
+notes: |
+  A pretty private beach on the eastern side of the peninsula, good for a swim. The French Wikivoyage finds the water fairly clean, above all beside that of the beach of Hann a little
+  to the north (June 2026), and from here one may see Gorée. Big parties are held on it too, one of them a reggae night announced for 31 December 2025.

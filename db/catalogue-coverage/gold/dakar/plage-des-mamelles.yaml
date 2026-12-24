@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plage-des-mamelles
+statements:
+  name: Plage des Mamelles
+  shape: area
+  location: {value: {lat: 14.72517, lon: -17.50383}, source: "https://en.wikivoyage.org/wiki/Dakar"}
+  placed_in: Senegal > Dakar
+  within: {value: ouakam, source: "https://www.au-senegal.com/projet-d-unite-de-dessalement-des-mamelles-une-menace-ecologique-et-sociale-inquietante,13793.html"}
+  access: {value: open, source: "https://fr.wikivoyage.org/wiki/Dakar", note: "by a rather steep path that comes down from the north, in June 2026; no page read names a fee"}
+  visible: something
+  picture: "Plage des mamelles à marée basse, Dakar Sénégal.jpg"
+  outline: {osm: way/1479173767}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Dakar"
+  - "https://fr.wikivoyage.org/wiki/Dakar"
+  - "https://www.au-senegal.com/projet-d-unite-de-dessalement-des-mamelles-une-menace-ecologique-et-sociale-inquietante,13793.html"
+  - "https://www.au-senegal.com/dakar-l-usine-de-dessalement-des-mamelles-inauguree-ce-qui-va-changer-pour-l-approvisionnement-en,18646.html"
+  - "https://www.au-senegal.com/surf-au-senegal-pourquoi-dakar-est-devenue-l-une-des-destinations-les-plus-prisees-d-afrique-de-l,18412.html"
+notes: |
+  A sandy beach just below the Mamelles lighthouse, liked for its sunsets, with a restaurant beside it. The French Wikivoyage finds it best for a swim at the end of the day; the English one warns of big waves. Surfers use the breaks along this shore, and a
+  surf school gives lessons here when the sea suits.
+  Senegal's first plant to make drinking water out of the sea was opened at the foot of the cliff on 3 December 2026. People of the neighbourhood protested against the plan in 2015 and again, with a petition, early in 2017: it had a pumping station on
+  the beach itself, which was a place for climbing and for religious ceremonies as well as for bathing. No page read says what the beach has been like since the works.

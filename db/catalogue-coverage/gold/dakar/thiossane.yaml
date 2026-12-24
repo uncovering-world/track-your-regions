@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: thiossane
+statements:
+  name: Le Thiossane
+  alias: [Club Thiossane, Thiossane, Tiossane Night Club]
+  shape: point
+  placed_in: Senegal > Dakar
+  stood: {source: "https://www.afrik.com/folle-nuit-au-thiossane", note: "it was running in April 2001; no page read says since when"}
+  use: {value: nightclub, source: "https://www.arrivalguides.com/fr/Travelguide/Dakar/barsandnightlife/le-thiossane-99143"}
+  access: {value: open, source: "https://www.arrivalguides.com/fr/Travelguide/Dakar/barsandnightlife/le-thiossane-99143", note: "daily 23:00-6:30 by that undated page. No page of 2025 or 2026 that was read says whether the club is still open"}
+  visible: something
+  address: "5 rue PE 20, Dakar"
+  picture: {rule: "a night of mbalax in the club", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://www.arrivalguides.com/fr/Travelguide/Dakar/barsandnightlife/le-thiossane-99143"
+  - "https://www.afrik.com/folle-nuit-au-thiossane"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+notes: |
+  The nightclub of the singer Youssou N'Dour, the place to hear mbalax, Senegal's dance music. A reporter who came in April 2001 paid 3,000 CFA francs and found it dark and packed; the band, the Super Étoile, warmed
+  up the room, and N'Dour himself came on after one in the morning.
+  That is the last dated word read of it: the page that gives its hours has no date, and no page of 2025 or 2026 names the club.

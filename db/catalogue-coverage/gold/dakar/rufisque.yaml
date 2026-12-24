@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rufisque
+ids: {wikidata: Q1019424}
+statements:
+  name: Rufisque
+  alias: [Tëngéej, Rio Fresco, Vieux Rufisque]
+  shape: area
+  location: {lat: 14.71403, lon: -17.27231}
+  placed_in: Senegal > Dakar Region > Rufisque
+  founded: {from: "15XX?", source: "https://fr.wikipedia.org/wiki/Rufisque", note: "the fishing village of Tëngéej, in the 16th century; it became a commune in June 1880"}
+  access: {value: open, source: "https://fr.allafrica.com/stories/202611260699.html", note: "a town where people live and work"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rufisque"
+  picture: "RufisqueQuincaillerie.JPG"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1019424"
+  - "https://fr.wikipedia.org/wiki/Rufisque"
+  - "https://en.wikipedia.org/wiki/Rufisque"
+  - "https://de.wikipedia.org/wiki/Rufisque"
+  - "https://afrique.le360.ma/societe/vieux-rufisque-un-patrimoine-qui-seffondre-dans-lindifference_WXNQQVNMNBFX7CZKQWWBG7KBBY/"
+  - "https://afrique.le360.ma/societe/dakar-avancee-de-la-mer-nouvelle-vague-dinquietude-a-rufisque_OYL2YYXQUNDQJANMMOY5AVFDIE/"
+  - "https://fr.allafrica.com/stories/202611260699.html"
+unmodelled:
+  - fact: "Boubacar Joseph Ndiaye, keeper of the Maison des Esclaves on Gorée, the singer Ismaël Lô and the writer Abdoulaye Sadji were born in Rufisque or are tied to it"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  An old port town at the root of the peninsula, 25 km east of Dakar. Portuguese sailors called it Rio Fresco, and the Dutch, French and English traded here. In the 19th century it lived from peanuts:
+  merchants of Saint-Louis and Gorée built warehouses on the shore from 1840, the quarter called Escale was laid out in 1862, with the Africans pushed out of it, and the railway came in 1885. Its people were French citizens, as in Saint-Louis, Gorée and Dakar. Early in the 20th century Dakar's better harbour
+  took the trade away.
+  The trading houses are still there, of local stone with wrought-iron balconies, but many are falling down and others make way for new building. The old railway station was well restored for the new express line (Le360, July 2026). Horse carriages carry people about, women coming home from the
+  market above all (Le Soleil, November 2026).
+  The sea eats at the shore in spite of dykes, some of which have begun to sag, and it has reached the graveyard (Le360, September 2026).
+  Old Rufisque has been on Senegal's tentative list for World Heritage since 2005.

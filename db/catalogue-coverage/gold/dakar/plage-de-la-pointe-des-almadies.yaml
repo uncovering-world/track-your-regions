@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plage-de-la-pointe-des-almadies
+statements:
+  name: Plage de la Pointe des Almadies
+  shape: area
+  location: {value: {lat: 14.74491, lon: -17.52869}, source: "https://en.wikivoyage.org/wiki/Dakar"}
+  placed_in: Senegal > Dakar
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Dakar", note: "in December 2024: hotels were being built that might close it to the public when finished, and guards of the building sites asked for a \"fee\", which that guide calls illegitimate. No later page read says whether it is still open"}
+  visible: something
+  picture: {rule: "the beach west of the King Fahd Palace hotel, seen from the sand", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/31506004}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Dakar"
+  - "https://fr.wikivoyage.org/wiki/Dakar"
+notes: |
+  A somewhat rocky and rather clean beach at the northwestern end of the peninsula, with places to eat and drink, west of the King Fahd Palace hotel; the cape itself, the westernmost point of the African mainland, is just south of it (English
+  Wikivoyage, December 2024). The French Wikivoyage names another beach, that of the old Club Med, on the tip itself, reached through the entrance of the restaurant Le Phare (June 2026).

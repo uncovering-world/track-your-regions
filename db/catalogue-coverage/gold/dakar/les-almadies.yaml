@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: les-almadies
+statements:
+  name: Les Almadies
+  alias: [Almadies]
+  shape: area
+  location: {value: {lat: 14.74419, lon: -17.51753}, source: "https://www.openstreetmap.org/node/2214678829", note: "the name of the quarter on the map"}
+  placed_in: Senegal > Dakar
+  access: {value: open, source: "https://www.au-senegal.com/ngor-et-les-almadies-entre-authenticite-villageoise-et-capitale-du-tourisme-dakarois,18435.html", note: "a part of the city where people live and go out, in June 2026"}
+  visible: something
+  picture: "Les Almadies Dakar.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.openstreetmap.org/node/2214678829"
+  - "https://www.au-senegal.com/ngor-et-les-almadies-entre-authenticite-villageoise-et-capitale-du-tourisme-dakarois,18435.html"
+  - "https://www.au-senegal.com/a-dakar-des-quartiers-etonnants,17872.html"
+  - "https://www.au-senegal.com/les-incontournables-a-visiter-a-dakar,16929.html"
+  - "https://www.au-senegal.com/surf-au-senegal-pourquoi-dakar-est-devenue-l-une-des-destinations-les-plus-prisees-d-afrique-de-l,18412.html"
+  - "https://fr.wikipedia.org/wiki/Pointe_des_Almadies"
+  - "https://fr.wikipedia.org/wiki/Ngor_(commune)"
+  - "https://fr.wikivoyage.org/wiki/Dakar"
+notes: |
+  The quarter at the western end of the city, behind the Pointe des Almadies: restaurants, bars, hotels, private beaches and embassies, and with Ngor beside it the part of Dakar where much of its night life is. Restaurants with a view of the
+  water line the Corniche des Almadies. The surf break called Secret Spot is here, and people also swim, paddle and snorkel at it (French Wikivoyage, June 2026).
+  The name is explained in three ways: from almadia, a dugout or bark boat, in Arabic and Portuguese; by the Portuguese sailor Dinis Dias, who would have named it for the trouble he had in sailing here; and from an Arabic word for death, for
+  the ships wrecked on its rocks (au-senegal.com). The arrondissement des Almadies is a wider thing, with Ngor, Ouakam, Yoff and Mermoz-Sacré-Cœur in it.

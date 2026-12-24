@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arene-nationale-de-lutte
+statements:
+  name: Arène nationale
+  alias: [Arène nationale de lutte, Arène nationale de Pikine]
+  shape: area
+  location: {value: {lat: 14.76133, lon: -17.39887}, source: "https://www.openstreetmap.org/way/802003828", note: "the middle of the ground on the map"}
+  placed_in: Senegal > Dakar Region > Pikine
+  stood: {from: "2018-07-22", source: "https://www.visitezlesenegal.com/destinations/dakar/arene-nationale/", note: "the day China's president Xi Jinping handed over its keys"}
+  construction: {from: "2016-04-07", until: "2018", source: "https://www.visitezlesenegal.com/destinations/dakar/arene-nationale/", note: "from the first stone to the handing over of the keys"}
+  use: {value: wrestling arena, from: "2018", source: "https://www.visitezlesenegal.com/destinations/dakar/arene-nationale/", note: "20,000 places"}
+  access: {value: open, source: "https://fr.allafrica.com/stories/202606080411.html", note: "on the days of the fights, one of them announced for 7 June 2026; no page read gives the price of a seat"}
+  visible: something
+  picture: {rule: "the arena at Pikine, or a bout of Senegalese wrestling in it", note: "no picture of it was found on Commons in December 2026"}
+  outline: {osm: way/802003828}
+kinds:
+  sports-venues: {}
+sources:
+  - "https://www.openstreetmap.org/way/802003828"
+  - "https://www.visitezlesenegal.com/destinations/dakar/arene-nationale/"
+  - "https://fr.allafrica.com/stories/202601280400.html"
+  - "https://fr.allafrica.com/stories/202606080411.html"
+  - "https://fr.allafrica.com/stories/202603100626.html"
+notes: |
+  The arena of Senegalese wrestling, with 20,000 places, in the suburb of Pikine. President Macky Sall laid the first stone in 2016 with China's ambassador beside him.
+  A big fight can be long in coming: Boy Niang 2 and Reug Reug, whose bout was put off several times over nearly two years, were at last to meet on Sunday 7 June 2026. The finals of the national championship of traditional
+  wrestling, without blows, for the president's flag, were set here for 1 to 3 May 2026, back in the capital after 23 years.
