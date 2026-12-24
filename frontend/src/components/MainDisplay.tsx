@@ -1,7 +1,9 @@
-import { useState, useEffect, useRef } from 'react';
-import { Box } from '@mui/material';
+import { useState, useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { Header } from './Header';
 import { MapPanel } from './MapPanel';
+import { PanelSheet } from './PanelSheet';
+import { mapCovered, type SheetStop } from './sheetStops';
 import { SiteFooter } from './shared/SiteFooter';
 import { useNavigation } from '../hooks/useNavigation';
 import { useAuth } from '../hooks/useAuth';
@@ -29,14 +31,52 @@ function MapPageTitle() {
 }
 
 /**
- * A phone's map: a good third of the screen, so the list under it keeps the rest (#2784). The small
- * viewport, so the map does not change size as the browser's bars slide in and out.
+ * The panel and the map in the window. On a phone the map lies under the sheet and is told how much
+ * of its foot the sheet covers, so what it frames and what it credits stand in the part left in view.
  */
-const PHONE_MAP_HEIGHT = '36svh';
+function MapFrame({ panel, map }: { panel: ReactNode; map: (covered: number) => ReactNode }) {
+  const isPhone = useMediaQuery(useTheme().breakpoints.down('sm'), { noSsr: true });
+  const { selectedRegion, selectedDivision } = useNavigation();
+  const { selectedExperienceId } = useExperienceContext();
+  const [stop, setStop] = useState<SheetStop>('half');
+  const frame = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState(0);
+  useLayoutEffect(() => {
+    const element = frame.current;
+    if (!element) return;
+    const measure = () => setHeight(element.clientHeight);
+    measure();
+    const watch = new ResizeObserver(measure);
+    watch.observe(element);
+    return () => watch.disconnect();
+  }, []);
+
+  // A place chosen on the map is read in the sheet, and a region found by typing is looked at on the map.
+  useEffect(() => { if (selectedExperienceId !== null) setStop(held => (held === 'low' ? 'half' : held)); }, [selectedExperienceId]);
+  useEffect(() => { setStop(held => (held === 'full' ? 'half' : held)); }, [selectedRegion?.id, selectedDivision?.id]);
+
+  const covered = isPhone ? mapCovered(stop, height) : 0;
+  return (
+    // The panel first in the document, so the keyboard meets the list before the map.
+    <Box ref={frame} sx={{ position: 'relative', display: 'flex', flex: 1, minHeight: 0 }}>
+      <PanelSheet stop={stop} onStop={setStop}>{panel}</PanelSheet>
+      <Box
+        data-map-area=""
+        // Under a sheet of the whole screen nothing of the map is in view, so the keyboard passes it by.
+        inert={isPhone && stop === 'full'}
+        style={{ '--map-covered': `${covered}px` } as CSSProperties}
+        sx={{ position: { xs: 'absolute', sm: 'relative' }, inset: { xs: 0, sm: 'auto' }, flex: { sm: '1 1 0' }, minWidth: 0,
+          '& .maplibregl-ctrl-bottom-right, & .maplibregl-ctrl-bottom-left': { bottom: 'var(--map-covered)' } }}
+      >
+        {(!isPhone || height > 0) && map(covered)}
+      </Box>
+    </Box>
+  );
+}
 
 /**
  * The map screen (ADR-0314): the panel and the map, side by side from the tablet's width, and on a
- * phone the map above the panel. Neither pushes the page: the panel's list scrolls inside it.
+ * phone the panel as a sheet over the map. Neither pushes the page: the panel's list scrolls inside it.
  */
 export function MainDisplay() {
   const { selectedRegion, worldViews, isLoading, worldViewsFailed } = useNavigation();
@@ -100,20 +140,10 @@ export function MainDisplay() {
   return (
     <ExperienceProvider regionId={selectedRegion?.id ?? null} isExploring={isExploring}>
       <MapPageTitle />
-      {/* The panel first in the document, so the keyboard meets the list before the map. */}
-      <Box sx={{ display: 'flex', flexDirection: { xs: 'column-reverse', sm: 'row' }, flex: 1, minHeight: 0 }}>
-        <Box
-          sx={{
-            flex: { xs: '1 1 0', sm: '0 0 auto' }, width: { xs: '100%', sm: 320, md: 'clamp(400px, 42vw, 640px)' }, minHeight: 0,
-            borderStyle: 'solid', borderColor: 'divider', borderWidth: { xs: '1px 0 0', sm: '0 1px 0 0' },
-          }}
-        >
-          <MapPanel tab={isExploring ? 'places' : 'regions'} onTab={tab => setListsPlaces(tab === 'places')} />
-        </Box>
-        <Box data-map-area="" sx={{ position: 'relative', flex: { xs: `0 0 ${PHONE_MAP_HEIGHT}`, sm: '1 1 0' }, minWidth: 0 }}>
-          {!isLoading && <ChunkBoundary isPage><RegionMapVT /></ChunkBoundary>}
-        </Box>
-      </Box>
+      <MapFrame
+        panel={<MapPanel tab={isExploring ? 'places' : 'regions'} onTab={tab => setListsPlaces(tab === 'places')} />}
+        map={covered => !isLoading && <ChunkBoundary isPage><RegionMapVT covered={covered} /></ChunkBoundary>}
+      />
     </ExperienceProvider>
   );
 }

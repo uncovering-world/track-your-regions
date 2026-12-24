@@ -90,7 +90,8 @@ const REGIONS_SOURCE_LAYER = 'regions';
 const DIVISIONS_SOURCE_LAYER = 'divisions';
 const ISLANDS_SOURCE_LAYER = 'islands';
 
-export function RegionMapVT() {
+/** `covered` is how many pixels at the map's foot a phone's sheet lies over (`MainDisplay`). */
+export function RegionMapVT({ covered = 0 }: { covered?: number }) {
   const mapRef = useRef<MapRef>(null);
   const areaRef = useRef<HTMLDivElement>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
@@ -197,6 +198,13 @@ export function RegionMapVT() {
     showView(null);
   }, [viewToShow, showView, mapRef]);
 
+  // The sheet moved: what stood in the middle of the part in view stands there again.
+  useEffect(() => {
+    const map = mapRef.current?.getMap();
+    if (!map || map.getPadding().bottom === covered) return;
+    map.easeTo({ padding: { top: 0, right: 0, left: 0, bottom: covered }, duration: 220 });
+  }, [covered]);
+
   const handleMapLoad = useCallback(() => {
     setMapLoaded(true);
     // The first view, before any gesture: without it the list answers about the
@@ -297,7 +305,7 @@ export function RegionMapVT() {
             // The note says panning and zooming still work; absorbing the events
             // over its own footprint would make that false where it sits.
             pointerEvents: 'none',
-            bottom: 16,
+            bottom: 'calc(16px + var(--map-covered, 0px))',
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 2,
@@ -345,7 +353,7 @@ export function RegionMapVT() {
 
       {mapMayStart && <Map
         ref={mapRef}
-        initialViewState={openingView(areaRef.current, selectedRegion?.focusBbox)}
+        initialViewState={openingView(areaRef.current, selectedRegion?.focusBbox, covered)}
         style={{ width: '100%', height: '100%' }}
         mapStyle={CALM_MAP_STYLES[mode]}
         attributionControl={OSM_ATTRIBUTION_CONTROL}

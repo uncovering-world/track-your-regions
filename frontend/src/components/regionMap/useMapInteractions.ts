@@ -57,11 +57,18 @@ export function selectionDuration(map: Pick<MapRef, 'getZoom' | 'getContainer'>,
  * It is given to the map's constructor because the basemap asks for its tiles as
  * soon as the style is read. A region framed at `load` was framed after the whole
  * world had been drawn and its tiles fetched for nobody.
+ *
+ * `covered` is the strip at the foot a phone's sheet lies over. The map takes it as
+ * its own padding after the box is fitted, which moves the centre up by half of it,
+ * so the fit leaves that half at the top and at the foot.
  */
-export function openingView(area: HTMLElement | null, box: FocusBbox | null | undefined) {
-  if (!area || !box) return { longitude: 0, latitude: 15, zoom: area ? wholeWorldZoom(area) : WORLD_ZOOM };
+export function openingView(area: HTMLElement | null, box: FocusBbox | null | undefined, covered = 0) {
+  const padding = { top: 0, right: 0, left: 0, bottom: covered };
+  if (!area || !box) return { longitude: 0, latitude: 15, zoom: area ? wholeWorldZoom(area) : WORLD_ZOOM, padding };
   const { bounds, maxZoom } = boxToFrame(box);
-  return { bounds, fitBoundsOptions: { padding: framePadding({ getContainer: () => area }, 60), maxZoom } };
+  const room = framePadding({ getContainer: () => area }, 60);
+  const high = room + covered / 2;
+  return { bounds, fitBoundsOptions: { padding: { top: high, bottom: high, left: room, right: room }, maxZoom }, padding };
 }
 
 interface ClickMeta {
