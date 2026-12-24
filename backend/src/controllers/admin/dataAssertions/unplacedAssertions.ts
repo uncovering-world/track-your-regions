@@ -144,9 +144,46 @@ const heldByNoRegion: CatalogueAssertion = {
   },
 };
 
+/** How a place's ground puts it in a region (`experience_shape_regions.basis`), as the row says it. */
+const BY_GROUND: Record<string, string> = {
+  point: 'by its coordinate', area: 'by its outline', line: 'by its line',
+  nearest: 'as the nearest region', record: 'by a point a source gives',
+};
+const byGround = (bases: string): string =>
+  bases.split(',').map(basis => BY_GROUND[basis] ?? basis).join(' and ');
+
+/** What the row says of a place whose placement by its ground is out of step. */
+function groundOutOfStep(row: AssertionRow): string {
+  const [held, expected] = [text(row, 'held_ground'), text(row, 'expected_ground')];
+  if (!held) return `is not placed there, but where it lies puts it there ${byGround(expected)}`;
+  if (!expected) return `is placed there ${byGround(held)}, but where it lies does not put it there`;
+  return `is placed there ${byGround(held)}, but where it lies puts it there ${byGround(expected)}`;
+}
+
+/** What the row says of a point whose regions near a border are out of step. */
+function borderOutOfStep(row: AssertionRow): string {
+  const [held, expected] = [text(row, 'held_metres'), text(row, 'expected_metres')];
+  if (!held) return `is ${expected} m from the region, and is not kept as near its border`;
+  if (!expected) return `is kept as ${held} m from the region, but is not near its border`;
+  if (held === expected) return 'is kept on the wrong side of the border';
+  return `is kept as ${held} m from the region, but is ${expected} m from it`;
+}
+
 /**
  * A place's automatic region row its ground no longer gives, a row it gives
  * that the place lacks, or a row whose listing says otherwise.
+ *
+ * Read in three steps, the first from the ground itself, since each table is
+ * derived from the one before it and would agree with it when both are stale: where
+ * each place's coordinate, outline or line lies in every world view with
+ * geometry (`place_shape_regions_expected()`) against the rows kept of it
+ * (`experience_shape_regions`, a hand placement's `named` rows aside); the
+ * regions near a point's border the border ask reads
+ * (`place_border_leaves_expected()`), which starts from the point rows the
+ * first step holds to the ground, and is no reading of the ground without it;
+ * and the regions each place is listed in.
+ * The list of places is asked in a subquery, so it is made once: given as the
+ * call itself, a plan may make it again for every row it looks at.
  *
  * Nothing writes a place's automatic rows but `refresh_place_regions()`, which
  * placement and the triggers on a record's gate and a part relation call
@@ -162,34 +199,64 @@ const placeRegionsOutOfStep: CatalogueAssertion = {
   title: 'A place whose regions no longer match where it lies',
   kind: 'invariant',
   meaning:
-    'The regions this place is listed in no longer match where its coordinate, outline or line lie, or what '
-    + 'readers may see of them. A change skipped the update that keeps the two together. Running Region Assignment for '
-    + 'the world view brings them back.',
+    'The regions of this place, or the borders it is asked about, no longer match where it lies or what readers may '
+    + 'see of it. A region was redrawn or moved under another, or a change skipped the update that keeps the two '
+    + 'together. Running Region Assignment for the world view brings them back.',
   sql: `WITH expected AS (
           SELECT x.experience_id, x.region_id, x.listing
-            FROM place_regions_expected(places_with_regions()) x
-        )
-        SELECT COALESCE(x.experience_id, er.experience_id) AS experience_id,
-               e.name AS experience_name,
-               r.name AS region_name,
-               x.listing AS expected_listing,
-               er.listing AS held_listing
+            FROM place_regions_expected((SELECT places_with_regions())) x
+        ),
+        ground AS (
+          SELECT x.experience_id, x.region_id, string_agg(x.basis, ',' ORDER BY x.basis) AS bases
+            FROM (SELECT DISTINCT g.world_view_id AS id FROM regions g WHERE g.geom IS NOT NULL) v
+           CROSS JOIN LATERAL place_shape_regions_expected(NULL, v.id) x
+           GROUP BY x.experience_id, x.region_id
+        ),
+        held_ground AS (
+          SELECT esr.experience_id, esr.region_id, string_agg(esr.basis, ',' ORDER BY esr.basis) AS bases
+            FROM experience_shape_regions esr WHERE esr.basis <> 'named'
+           GROUP BY esr.experience_id, esr.region_id
+        ),
+        out_of_step AS (
+        SELECT COALESCE(x.experience_id, h.experience_id) AS experience_id,
+               COALESCE(x.region_id, h.region_id) AS region_id,
+               'ground' AS about, x.bases AS expected_ground, h.bases AS held_ground,
+               NULL::integer AS expected_metres, NULL::integer AS held_metres,
+               NULL AS expected_listing, NULL AS held_listing
+          FROM ground x
+          FULL JOIN held_ground h ON h.experience_id = x.experience_id AND h.region_id = x.region_id
+         WHERE x.bases IS DISTINCT FROM h.bases
+        UNION ALL
+        SELECT COALESCE(x.experience_id, bl.experience_id), COALESCE(x.region_id, bl.region_id),
+               'border', NULL, NULL, x.metres, bl.metres, NULL, NULL
+          FROM place_border_leaves_expected(NULL, border_ask_world_view()) x
+          FULL JOIN experience_border_leaves bl ON bl.experience_id = x.experience_id AND bl.region_id = x.region_id
+         WHERE (x.metres, x.holds) IS DISTINCT FROM (bl.metres, bl.holds)
+        UNION ALL
+        SELECT COALESCE(x.experience_id, er.experience_id), COALESCE(x.region_id, er.region_id),
+               'listing', NULL, NULL, NULL, NULL, x.listing, er.listing
           FROM expected x
           FULL JOIN experience_regions er
             ON er.experience_id = x.experience_id AND er.region_id = x.region_id
-          JOIN experiences e ON e.id = COALESCE(x.experience_id, er.experience_id)
-          JOIN regions r ON r.id = COALESCE(x.region_id, er.region_id)
          WHERE er.experience_id IS NULL
             OR (er.assignment_type IS DISTINCT FROM 'manual'
                 AND (x.experience_id IS NULL OR x.listing IS DISTINCT FROM er.listing))
-         ORDER BY e.name, r.name`,
+        )
+        SELECT o.*, e.name AS experience_name, r.name AS region_name
+          FROM out_of_step o
+          JOIN experiences e ON e.id = o.experience_id
+          JOIN regions r ON r.id = o.region_id
+         ORDER BY e.name, r.name, o.about`,
   describe: row => {
+    const place = `${text(row, 'experience_name')} in ${text(row, 'region_name')}`;
+    const id = `(experience ${count(row, 'experience_id')})`;
+    if (row.about === 'ground') return `${place} ${groundOutOfStep(row)} ${id}`;
+    if (row.about === 'border') return `${text(row, 'experience_name')} and ${text(row, 'region_name')}: ${borderOutOfStep(row)} ${id}`;
     const held = { '': 'is not listed', offered: 'is listed for readers' }[text(row, 'held_listing')]
       ?? 'is listed for curators only';
     const expected = { '': 'where it lies does not put it there', offered: 'where it lies lists it for readers' }[
       text(row, 'expected_listing')] ?? 'where it lies lists it for curators only';
-    return `${text(row, 'experience_name')} in ${text(row, 'region_name')} ${held}, but ${expected} `
-      + `(experience ${count(row, 'experience_id')})`;
+    return `${place} ${held}, but ${expected} ${id}`;
   },
 };
 

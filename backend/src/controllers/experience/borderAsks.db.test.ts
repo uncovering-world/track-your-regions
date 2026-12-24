@@ -9,6 +9,7 @@ import { answerBorderAsk } from './borderAskAnswers.js';
 import { queryBorderAsks } from './borderAsks.js';
 import { correctPlace } from './placeCorrectionController.js';
 import { getReviewQueue } from './reviewQueueController.js';
+import { unplacedAssertions } from '../admin/dataAssertions/unplacedAssertions.js';
 
 // The outline read a moved point asks for runs after the response (#3293); here, which places it asks.
 vi.mock('../../services/sync/osm/outlinesAfterCommit.js', () => ({ readOutlinesAfterCommit: vi.fn() }));
@@ -262,6 +263,15 @@ describe('which places are asked which side of a border they are on', () => {
     expect(await placedIn(PLACE.footbridge)).toEqual(['Berlin', 'Brandenburg']);
     expect(await borderLeaves(PLACE.footbridge)).toBe(0);
     expect(await card(PLACE.footbridge)).toBeUndefined();
+  });
+
+  it('is reported by the Catalogue Checks where the borders kept near its point are not those near it (#3351)', async () => {
+    const check = unplacedAssertions.find(a => a.id === 'place-regions-out-of-step')!;
+    const told = async () => (await pool.query(check.sql)).rows
+      .filter(row => row.experience_id === PLACE.darresham).map(row => check.describe(row));
+    expect(await told()).toEqual([]);
+    await pool.query('UPDATE experience_border_leaves SET metres = 900 WHERE experience_id = $1 AND NOT holds', [PLACE.darresham]);
+    expect(await told()).toEqual([expect.stringMatching(/ and West Azarbaijan: is kept as 900 m from the region, but is \d+ m from it/)]);
   });
 
   it('lists the asks in the review queue, in the kind of their own', async () => {
