@@ -177,7 +177,7 @@ Signed-off-by: <Your Name> <Your Email>
 6. In the PR description, reference the issues the PR addresses: `Closes #<N>` / `Fixes #<N>` when the PR completes the issue, `Part of #<N>` for partial progress (the issue stays open), `Relates to #<N>` for a loose association.
    This will trigger bots to check that the PR's changes address all the requirements of the issue.
 7. PRs are reviewed with the help of AI bots @coderabbitai and @CodiumAI-Agent. Pay attention to their comments. If you disagree, provide a clear explanation in the comments.
-8. See every discussion thread through to resolution — answer each one, and let the commenter resolve it once addressed (do not resolve other people's threads yourself; the one exception is a bot reviewer that reports it could not resolve its own thread and asks for manual resolution — honour that ask and say so in a reply) — and ensure mandatory checks pass before merging.
+8. See every discussion thread through to resolution — answer each one, and let the commenter resolve it once addressed (do not resolve other people's threads yourself; a review bot's thread may be resolved once every finding in it is answered and the bot has read the answer and not objected) — and ensure mandatory checks pass before merging.
 
 #### Handling Stalled PRs
 - If a PR is inactive for more than 7 days, a 'stale' label will be added to it and a reminder will be posted in the PR.

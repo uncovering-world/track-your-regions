@@ -91,7 +91,7 @@ The board update is best-effort: if it fails because the token lacks the `projec
   scripts/adr-issues.sh for $ARGUMENTS <parent>   # with no parent: scripts/adr-issues.sh for $ARGUMENTS
   ```
 
-  "Is built to" is the issue's design; "is mentioned by" is a text search that also prints ADRs naming the bug in passing, which are not its design. Read each one's Status first: a Superseded ADR is followed to its replacement, and one narrowed by another is read with it. Code that does what no ADR and no issue asks is the bug, and the fix restores what was decided. When instead the **issue** and an **ADR** say different things, stop: neither outranks the other. Analyse it the way `/feature` § 4 lists (a real named case and what each side would show the person; what decides it, in the code, the linked issues, the ADR's alternatives, the vision or a read-only measurement; the traveller's, the product manager's and the engineer's judgement; one verdict with its confidence and the strongest argument against it). Then tell the user at once with both sentences quoted and that verdict, post the same as a comment on the issue, and wait for the decision. Then the side it names changes (the issue's body, or the ADR in this fix's pull request), with the decision and its reason recorded on the issue. Do not rewrite either to match the other without it; a missing `**Built to:**` line where the two agree is added without asking
+  "Is built to" is the issue's design; "is mentioned by" is a text search that also prints ADRs naming the bug in passing, which are not its design. Read each one's Status first: a Superseded ADR is followed to its replacement, and one narrowed by another is read with it. Code that does what no ADR and no issue asks is the bug, and the fix restores what was decided. When instead the **issue** and an **ADR** say different things, stop: neither outranks the other. Analyse it the way `/feature` § 4 lists (a real named case and what each side would show the person; what decides it, in the code, the linked issues, the ADR's alternatives, the vision or a read-only measurement; the traveller's, the product manager's and the engineer's judgement; one verdict with its confidence and the strongest argument against it). Then post both sentences, quoted, and that analysis as a comment on the issue, ask in the chat at once as `docs/tech/work-tracking.md` § How it is explained says, and wait for the decision. Then the side it names changes (the issue's body, or the ADR in this fix's pull request), with the decision and its reason recorded on the issue. Do not rewrite either to match the other without it; a missing `**Built to:**` line where the two agree is added without asking
 - Search the codebase for the relevant code based on the issue description
 - Read the files involved to understand the current behavior
 - Identify the root cause of the bug
@@ -99,13 +99,13 @@ The board update is best-effort: if it fails because the token lacks the `projec
 
 ### 5. Explain your findings
 
-Before making any changes, briefly explain:
-- What the bug is
-- Where in the code it occurs (file:line references)
-- What the root cause is
-- What the fix will be
+Before making any changes, settle for yourself what the bug is, where in the code it occurs, what its root cause is and what the fix will be. Then, as `docs/tech/work-tracking.md` § What the maintainer looks at says:
 
-Ask the user to confirm before proceeding with the fix.
+- **An issue labelled `maintainer-check` (or whose parent Epic is), in a queue or not**: wait for the maintainer's yes.
+- **A fix started outside a queue**: wait for the yes of the user who started it.
+- **Any other item of the queue this session works**: go on to § 6.
+
+Where it waits, say in the chat what goes wrong, why and what the fix will change, the way that section's *How it is explained* states.
 
 ### 6. Implement the fix
 
@@ -147,4 +147,4 @@ Then summarize what was done and suggest:
 
 ### 10. Babysit the PR
 
-Once a PR exists, the work is not done until it is mergeable. Follow `/pr-create` § "Babysit the PR until it is mergeable": watch the checks, answer every review thread (reply, don't resolve), fold fixes into their owning commits via `/pr-changes-amend`, and rebase when main conflicts with the branch (§ Conflicts and staleness) — until checks are green and reviews are addressed.
+Once a PR exists, the work is not done until it is mergeable. Follow `/pr-create` § "Babysit the PR until it is mergeable": watch the checks, answer every review thread, fold fixes into their owning commits via `/pr-changes-amend`, and rebase when main conflicts with the branch (§ Conflicts and staleness) — until checks are green and reviews are addressed.

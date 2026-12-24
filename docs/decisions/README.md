@@ -34,8 +34,9 @@ argument, a measurement or a named case the ADR's author never saw, or one that 
 Either may be the one that is right, and something may have been forgotten on both sides.
 
 **A disagreement is analysed, put to the maintainer, and settled by a decision.** Whoever finds
-that an issue and an ADR say different things, agent or person, says so at once, in the chat
-and in a comment on the issue. Quoting the two sentences is not enough: the finder brings a
+that an issue and an ADR say different things, agent or person, says so at once: a short
+question in the chat (`docs/tech/work-tracking.md` § How it is explained), and the analysis in a
+comment on the issue. Quoting the two sentences is not enough: the finder brings a
 judgement with them. This holds for any mismatch between two records of intent (an issue and
 an ADR, two issues, an ADR and the vision, a finding of an audit), and it is four steps:
 

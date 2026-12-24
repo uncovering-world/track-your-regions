@@ -110,7 +110,7 @@ function stateWakes(pr, n, checks, me, now) {
   for (const t of pr.reviewThreads.nodes.filter((x) => !x.isResolved)) {
     const last = t.comments.nodes[0];
     if (last.author?.login !== me) wakes.push(`${n} unanswered thread ${t.path}:${t.line ?? ''} by ${last.author?.login} ${last.url}`);
-    else if (now - Date.parse(last.createdAt) > STALE_MS) wakes.push(`${n} thread with the author's reply last for 30 min: resolve it or ask again ${last.url}`);
+    else if (now - Date.parse(last.createdAt) > STALE_MS) wakes.push(`${n} thread with the author's reply last for 30 min: resolve it if /pr-create § 8 allows, or ask again ${last.url}`);
   }
   return wakes;
 }

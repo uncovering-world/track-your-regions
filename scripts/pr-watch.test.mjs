@@ -44,7 +44,7 @@ describe('pr-watch assess', () => {
     const closed = [summary(5)];
     expect(wakes({ comments: closed, threads: [thread('coderabbitai', 50)] }, { since: T(55) })[0]).toMatch(/unanswered thread a\.ts:3 by coderabbitai/);
     expect(wakes({ comments: closed, threads: [thread('me', 50)], fields: { mergeStateStatus: 'BLOCKED' } }, { since: T(55) })).toEqual([]);
-    expect(wakes({ comments: closed, threads: [thread('me', 20)], fields: { mergeStateStatus: 'BLOCKED' } }, { since: T(55) })[0]).toMatch(/resolve it or ask again/);
+    expect(wakes({ comments: closed, threads: [thread('me', 20)], fields: { mergeStateStatus: 'BLOCKED' } }, { since: T(55) })[0]).toMatch(/resolve it if .* allows, or ask again/);
   });
 
   it("holds a thread, a red check and a conflict while the round is open, and lists them at its end", () => {
