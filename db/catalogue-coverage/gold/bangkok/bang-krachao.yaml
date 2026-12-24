@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bang-krachao
+ids: {wikidata: Q26209127}
+statements:
+  name: Bang Krachao
+  alias: [Bang Kachao, Bang Kachao peninsula, Green lung of Bangkok, บางกะเจ้า, เกาะบางกะเจ้า, กระเพาะหมู]
+  shape: area
+  location: {lat: 13.68071, lon: 100.56633}
+  placed_in: Thailand > Samut Prakan > Phra Pradaeng
+  access: {value: open, source: "https://www.visitthailandtoday.com/guides/bang-krachao-guide", note: "by boat from the pier of Wat Khlong Toei Nok, about 6:00 to 19:00, 10 baht on a small boat and 20 on a large one (updated October 2026); also by road from Phra Pradaeng"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bang_Kachao"
+  picture: {value: "Bangkok’s green lung (40468870113) (cropped).jpg", note: "from space: the green bend among the built-up city"}
+  outline: {osm: relation/19388969}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bang_Kachao"
+  - "https://th.wikipedia.org/wiki/บางกะเจ้า"
+  - "https://www.visitthailandtoday.com/guides/bang-krachao-guide"
+unmodelled: []
+notes: |
+  A great bend of the Chao Phraya, 16 square kilometres of orchards, mangrove, canals and villages with no high houses, facing the towers of Khlong Toei. A canal cut across its neck under King Thai Sa, Khlong Lat Pho, makes it an island. Six subdistricts share it.
+  In 1977 the government resolved to keep it green, the king spoke for it in the 1980s, and the state bought land from those willing to sell. The magazine Time named it the best urban oasis of Asia in 2006. Developers still want it, and a plan after 2016 is to keep 60 percent free of building.
+  The park, the weekend market and the rides by bicycle have files of their own.

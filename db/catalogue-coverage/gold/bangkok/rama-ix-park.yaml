@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rama-ix-park
+ids: {wikidata: Q1795947}
+statements:
+  name: Suan Luang Rama IX
+  alias: [King Rama IX Park, Rama 9 Park, Suan Luang Ro Kao, สวนหลวง ร.9]
+  shape: area
+  location: {lat: 13.68689, lon: 100.66236}
+  placed_in: Thailand > Bangkok
+  construction: {until: "1987", source: "https://th.wikipedia.org/wiki/สวนหลวง_ร.9", note: "the first laying out"}
+  maker:
+    - {value: Decha Boonkham, role: designer, source: "https://th.wikipedia.org/wiki/สวนหลวง_ร.9", note: "led the design of the grounds"}
+    - {value: Mom Luang Tridhosyuth Devakul, role: architect, source: "https://th.wikipedia.org/wiki/สวนหลวง_ร.9", note: "the Ratchamongkhon hall"}
+  use: {value: public park and botanical garden, from: "1987-12-01", source: "https://en.wikipedia.org/wiki/Suan_Luang_Rama_IX"}
+  access: {value: open, source: "https://th.wikipedia.org/wiki/สวนหลวง_ร.9", note: "5:00-19:00 daily, to 18:00 by Wikivoyage; the botanical part Monday to Saturday. 10 baht (a list of May 2026). During the flower fair 20 baht"}
+  visible: something
+  address: "Chaloem Phra Kiat Rama IX Road, Nong Bon, Prawet, Bangkok"
+  website: "https://www.suanluangrama9.or.th/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Suan_Luang_Rama_IX"
+  founded: {from: "1987", source: "https://en.wikipedia.org/wiki/Suan_Luang_Rama_IX", note: "the botanical garden, with the park"}
+  stood: {from: "1987-12-01", source: "https://en.wikipedia.org/wiki/Suan_Luang_Rama_IX", note: "opened by the king that day"}
+  picture: "Rajamangala hall, Rama 9 Park (cropped).jpg"
+  outline: {osm: way/33042465}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Suan_Luang_Rama_IX"
+  - "https://th.wikipedia.org/wiki/สวนหลวง_ร.9"
+  - "https://de.wikipedia.org/wiki/König-Rama-IX.-Park"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Ramkhamhaeng"
+  - "https://www.prachachat.net/biz-movement/public-relations/news-2106341"
+  - "https://yourthaiguide.com/bangkok-big-list-of-entry-fees/"
+unmodelled: []
+notes: |
+  The largest park of Bangkok, 500 rai or 80 ha, laid out for the sixtieth birthday of King Bhumibol. The nine-sided Ratchamongkhon hall by the water tells of his work. Round it lie a botanical garden of 150 rai with houses for ferns, orchids and desert plants, gardens in the manner of several countries, a Chinese garden given by China's embassy, a water garden and a lake for boats.
+  From 1 to 10 December every year the beds are filled for the flower fair, held since 1987; that of 2026 was open from 5:00 to 20:00.
+  The station of the Yellow Line named after the park is more than a kilometre away.

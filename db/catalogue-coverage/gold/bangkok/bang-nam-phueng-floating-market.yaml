@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bang-nam-phueng-floating-market
+ids: {wikidata: Q18398194}
+statements:
+  name: Bang Nam Phueng Floating Market
+  alias: [Bang Namphueng Floating Market, ตลาดน้ำบางน้ำผึ้ง]
+  shape: area
+  length_km: {value: 2, source: "https://th.wikipedia.org/wiki/ตลาดน้ำบางน้ำผึ้ง", note: "more than two kilometres of stalls along the canal"}
+  location: {lat: 13.68045, lon: 100.57574}
+  placed_in: Thailand > Samut Prakan > Phra Pradaeng
+  within: bang-krachao
+  use: {value: market, from: "2004-03-06", source: "https://th.wikipedia.org/wiki/ตลาดน้ำบางน้ำผึ้ง"}
+  season_rule: {value: "Saturdays and Sundays, and public holidays that adjoin a weekend", source: "https://th.wikipedia.org/wiki/ตลาดน้ำบางน้ำผึ้ง", note: "a guide of October 2026 names Saturday and Sunday only"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/bang-nam-phueng-floating-market", note: "8:00-16:00 on its days (updated October 2026), to 14:00 by the Thai article; best before late morning"}
+  visible: something
+  address: "Bang Nam Phueng, Phra Pradaeng, Samut Prakan"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bang_Nam_Phueng_Floating_Market"
+  founded: {from: "2004-02-28", source: "https://th.wikipedia.org/wiki/ตลาดน้ำบางน้ำผึ้ง", note: "set up that day by the subdistrict's council, opened on 6 March"}
+  stood: {from: "2004", source: "https://th.wikipedia.org/wiki/ตลาดน้ำบางน้ำผึ้ง"}
+  picture: "Phra Pradaeng District, Samut Prakan, Thailand - panoramio (1).jpg"
+  outline: {osm: way/1356352387}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bang_Nam_Phueng_Floating_Market"
+  - "https://th.wikipedia.org/wiki/ตลาดน้ำบางน้ำผึ้ง"
+  - "https://en.wikivoyage.org/wiki/Samut_Prakan"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/bang-nam-phueng-floating-market"
+unmodelled: []
+notes: |
+  A weekend market of the villagers of Bang Krachao, made to sell the fruit of their orchards when prices had fallen. Most stalls stand under roofs along a narrow canal, and only some of the sellers sit in boats. One eats one's way along it: grilled prawns, coconut pancakes, mussel pancakes, sweets. Most visitors are Thais.
+  It keeps a pace that the markets of the centre gave up long ago. Many come by bicycle from the landing on the north, or by the ferry from Wat Bang Na Nok.

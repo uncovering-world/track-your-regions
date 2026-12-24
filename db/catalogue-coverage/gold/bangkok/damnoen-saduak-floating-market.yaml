@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: damnoen-saduak-floating-market
+ids: {wikidata: Q13014948}
+statements:
+  name: Damnoen Saduak Floating Market
+  alias: [Khlong Ton Khem floating market, ตลาดน้ำดำเนินสะดวก, ตลาดน้ำคลองต้นเข็ม]
+  shape: area
+  location: {lat: 13.51941, lon: 99.95923}
+  placed_in: Thailand > Ratchaburi > Damnoen Saduak
+  use: {value: market, from: "1981", source: "https://en.wikipedia.org/wiki/Damnoen_Saduak_Floating_Market", note: "at this place, on the Ton Khem canal"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/damnoen-saduak-floating-market", note: "daily 7:00-13:00, fullest from 7:00 to 9:00, free to walk along. Boats are hired: agree the price before getting in, as visitors tell of 2,500 baht pressed on them for a private one (updated October 2026)"}
+  visible: something
+  address: "Damnoen Saduak, Ratchaburi"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Damnoen_Saduak_Floating_Market"
+  founded: {from: "1981", source: "https://en.wikipedia.org/wiki/Damnoen_Saduak_Floating_Market", note: "set up by private owners when a road reached the Ton Khem canal"}
+  stood: {from: "1981", source: "https://en.wikipedia.org/wiki/Damnoen_Saduak_Floating_Market"}
+  picture: "Damoen Saduk Floating Market.jpg"
+  outline: {osm: way/603657447}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Damnoen_Saduak_Floating_Market"
+  - "https://th.wikipedia.org/wiki/ตลาดน้ำดำเนินสะดวก"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/damnoen-saduak-floating-market"
+unmodelled: []
+notes: |
+  The floating market of the postcards, a hundred kilometres from Bangkok: women in blue shirts and wide straw hats sell fruit and noodles from small wooden boats. It lives by visitors, prices are high and many call it a trap for tourists. By nine the coaches are there and the canals jam.
+  The canal, 32 kilometres long, was dug from 1866 to 1868 by order of Rama IV to join two rivers. The real market of the boats was Lat Phli, near by, which lasted until roads came in 1967 and was shown to foreigners from 1971.
+  There are three markets, Ton Khem, the largest, Hia Kui and, two kilometres south, Khun Phitak, the quietest. James Bond was chased through the canals in The Man with the Golden Gun.

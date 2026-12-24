@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sri-nakhon-khuean-khan-park
+ids: {wikidata: Q131669659}
+statements:
+  name: Sri Nakhon Khuean Khan Park
+  alias: [Si Nakhon Khuean Khan Park and Botanical Garden, สวนสาธารณะและสวนพฤกษชาติศรีนครเขื่อนขันธ์]
+  shape: area
+  location: {lat: 13.6975, lon: 100.565}
+  placed_in: Thailand > Samut Prakan > Phra Pradaeng
+  within: bang-krachao
+  use: {value: public park and botanical garden, from: "2003", source: "https://en.wikipedia.org/wiki/Si_Nakhon_Khuean_Khan_Park_and_Botanical_Garden"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/activities-tours/bangkok/sri-nakhon-khuean-khan-park-and-botanical-garden", note: "5:00-19:00 daily, free (updated October 2026)"}
+  visible: something
+  address: "73 Soi Wat Rat Rangsan, Bang Kachao, Phra Pradaeng, Samut Prakan"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Si_Nakhon_Khuean_Khan_Park_and_Botanical_Garden"
+  founded: {from: "2003", source: "https://en.wikipedia.org/wiki/Si_Nakhon_Khuean_Khan_Park_and_Botanical_Garden"}
+  stood: {from: "2003", source: "https://en.wikipedia.org/wiki/Si_Nakhon_Khuean_Khan_Park_and_Botanical_Garden"}
+  picture: "Suan Sri Nakhon Khuenkhan 2.jpg"
+  outline: {osm: way/40348145}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Si_Nakhon_Khuean_Khan_Park_and_Botanical_Garden"
+  - "https://th.wikipedia.org/wiki/สวนสาธารณะและสวนพฤกษชาติศรีนครเขื่อนขันธ์"
+  - "https://th.wikipedia.org/wiki/บางกะเจ้า"
+  - "https://www.visitthailandtoday.com/activities-tours/bangkok/sri-nakhon-khuean-khan-park-and-botanical-garden"
+  - "https://www.visitthailandtoday.com/guides/bang-krachao-guide"
+unmodelled: []
+notes: |
+  A quiet park of 148 rai, nearly 24 hectares, on the north of Bang Krachao: ponds with very large fish, palms, a walkway over the water, a cycle track of 2.2 kilometres and a tower above the trees for watching birds. It is green and wild rather than planted with flowers. Seven in the morning is the hour for the birds.
+  King Bhumibol gave it its name. The state laid it out on orchards that had been given up, which it had bought from their owners, and the forest department keeps it.

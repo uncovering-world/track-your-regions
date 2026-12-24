@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nonthaburi
+ids: {wikidata: Q768864}
+statements:
+  name: Nonthaburi
+  alias: [เทศบาลนครนนทบุรี, นนทบุรี, Nonthaburi City Municipality]
+  shape: area
+  location: {value: {lat: 13.86222, lon: 100.51333}, source: "https://de.wikipedia.org/wiki/Nonthaburi"}
+  placed_in: Thailand > Nonthaburi > Nonthaburi
+  access: {value: open, note: "a town, free at any hour; the river boat and two metro lines go there"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nonthaburi"
+  founded: {from: "1549", source: "https://de.wikipedia.org/wiki/Nonthaburi", note: "the town of the Ayutthaya period, which was moved in 1665 and, by order of Rama VII, to the present place in 1928; a municipality since 14 February 1936 by the Thai article, a city since 25 September 1995"}
+  picture: "Nonthaburi1.jpg"
+  outline: {osm: relation/11968757}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Nonthaburi"
+  - "https://th.wikipedia.org/wiki/เทศบาลนครนนทบุรี"
+  - "https://de.wikipedia.org/wiki/Nonthaburi"
+  - "https://en.wikivoyage.org/wiki/Nonthaburi"
+unmodelled: []
+notes: |
+  The town just up the river from Bangkok, with a quarter of a million people and the largest city municipality of the country after the capital. It borders directly on the capital's northern districts.
+  Travellers come by the express boat. On the river bank stands the old provincial hall, built in a European manner under Rama VI and covered in carved teak, now a museum; the market is near by. Farther on are canals and orchards; durian is the fruit the town is known for.
+  The Purple Line of the metro has run since 2016. The Pink Line opened in 2023 by the German article, in 2024 by the English.

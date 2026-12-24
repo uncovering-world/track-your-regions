@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rca
+ids: {wikidata: Q6648577}
+statements:
+  name: Royal City Avenue
+  alias: [RCA, อาร์ซีเอ, รอยัล ซิตี้ อเวนิว]
+  shape: line
+  location: {lat: 13.75, lon: 100.57694}
+  placed_in: Thailand > Bangkok
+  use: {value: "nightclubs, bars and live music", source: "https://en.wikipedia.org/wiki/Royal_City_Avenue"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/nightlife/bangkok/royal-city-avenue-rca", note: "a street, free. The clubs open at 21:00 or 22:00 and close about 4:00; the big ones check papers strictly at the door (updated October 2026). Nobody under 20 is let in, and the clubs close at 2:00, by an undated entry of Wikivoyage"}
+  visible: something
+  address: "Between Rama IX Road and Phetchaburi Road, Huai Khwang, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Royal_City_Avenue"
+  stood: true
+  picture: "RCA Plaza in Huai Khwang District, Bangkok, Thailand.jpg"
+  line: [{osm: way/156771532}, {osm: way/210643767}, {osm: way/210643768}, {osm: way/210643816}, {osm: way/355244724}, {osm: way/667610247}, {osm: way/936978691}, {osm: way/1189935037}, {osm: way/1189935038}, {osm: way/1196678651}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Royal_City_Avenue"
+  - "https://th.wikipedia.org/wiki/อาร์ซีเอ_(สถานบันเทิง)"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Ratchadaphisek"
+  - "https://www.visitthailandtoday.com/nightlife/bangkok/royal-city-avenue-rca"
+  - "https://www.visitthailandtoday.com/nightlife/bangkok/onyx-bangkok"
+  - "https://en.thairath.co.th/news/governmentpolicy/2932795"
+unmodelled: []
+notes: |
+  The strip of Bangkok's big nightclubs, one beside the other: Route 66 with its several halls and live bands, Onyx for electronic music, Spaceplus. The crowd is young and mostly Thai, many of them students, and it gets going towards midnight. Visitors say it is no longer as packed as in its best years.
+  Offices, restaurants and shops stand on it too.
+  The land, 62 rai, is the State Railway's. It was leased for thirty years to Narai Ruamphiphat, of the Bangkok Bank group; the lease ran out in October 2022 and was renewed year by year. In 2026 a new lease was being negotiated.
+  No page read dates the avenue.

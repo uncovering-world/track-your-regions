@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bangkok-butterfly-garden
+statements:
+  name: Bangkok Butterfly Garden and Insectarium
+  alias: [Bangkok Butterfly Garden, อุทยานผีเสื้อและแมลงกรุงเทพฯ]
+  shape: point
+  location: {value: {lat: 13.80935, lon: 100.55482}, source: "https://www.openstreetmap.org/way/58421251", note: "by the map"}
+  placed_in: Thailand > Bangkok
+  within: {value: rot-fai-park, source: "https://th.wikipedia.org/wiki/สวนวชิรเบญจทัศ"}
+  use: {value: butterfly house, from: "2004", source: "https://th.wikipedia.org/wiki/สวนวชิรเบญจทัศ"}
+  season_rule: {value: "Tuesday to Sunday, shut on Mondays", source: "https://th.wikipedia.org/wiki/สวนวชิรเบญจทัศ"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/activities-tours/bangkok/bangkok-butterfly-garden-and-insectarium", note: "Tuesday to Sunday 8:30-16:30 (updated August 2026); free, by the Thai article on the park and Wikivoyage"}
+  visible: something
+  address: "Wachirabenchathat Park, Kamphaeng Phet 3 Road, Chatuchak, Bangkok"
+  founded: {from: "2004", source: "https://th.wikipedia.org/wiki/สวนวชิรเบญจทัศ", note: "it opened late in 2547 of the Buddhist era"}
+  stood: {from: "2004", source: "https://th.wikipedia.org/wiki/สวนวชิรเบญจทัศ"}
+  picture: "Bangkok Butterfly Garden & Insectarium 06.23.jpg"
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.openstreetmap.org/way/58421251"
+  - "https://th.wikipedia.org/wiki/สวนวชิรเบญจทัศ"
+  - "https://en.wikipedia.org/wiki/Wachirabenchathat_Park"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Phahonyothin"
+  - "https://www.visitthailandtoday.com/activities-tours/bangkok/bangkok-butterfly-garden-and-insectarium"
+unmodelled: []
+notes: |
+  A great cage of 1,168 square metres in Rot Fai Park where butterflies fly free among plants, a pond, a stream and small waterfalls, along a path on several levels. The house beside it tells how butterflies live and are bred; Wikivoyage counts more than 500 butterflies of 20 kinds, and has a small theatre too. House and garden cover six rai.
+  Families and photographers come. No price is asked; a visitor quoted by a listing was asked to fill in a survey on arriving.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q2915575}
+statements:
+  name: Queen Sirikit Park
+  alias: [Suan Somdet Phra Nang Chao Sirikit, สวนสมเด็จพระนางเจ้าสิริกิติ์ฯ]
+  shape: area
+  location: {lat: 13.80667, lon: 100.55}
+  placed_in: Thailand > Bangkok
+  use: {value: botanical garden, from: "1996-12-19", source: "https://th.wikipedia.org/wiki/สวนสมเด็จพระนางเจ้าสิริกิติ์ฯ"}
+  access: {value: open, source: "https://th.wikipedia.org/wiki/สวนสมเด็จพระนางเจ้าสิริกิติ์ฯ", note: "5:00-18:30 daily, by the Thai infobox; Wikivoyage has it open to 20:00, and free"}
+  visible: something
+  address: "Kamphaeng Phet 2 Road, Chatuchak, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Queen_Sirikit_Park"
+  founded: {from: "1992", source: "https://en.wikipedia.org/wiki/Queen_Sirikit_Park", note: "established for the queen's sixtieth birthday; the cabinet had resolved on it in 1991"}
+  stood: {from: "1996-12-19", source: "https://en.wikipedia.org/wiki/Queen_Sirikit_Park", note: "the opening ceremony"}
+  construction: {until: "2025-02-25", source: "https://th.wikipedia.org/wiki/สวนสมเด็จพระนางเจ้าสิริกิติ์ฯ", note: "second part, 56 rai, which the infobox has opened that day, in 2568 of the Buddhist era; the text, written before, has the king and queen coming to open it"}
+  picture: "Queen Sirikit Park - panoramio.jpg"
+  outline: {osm: way/23487332}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Queen_Sirikit_Park"
+  - "https://th.wikipedia.org/wiki/สวนสมเด็จพระนางเจ้าสิริกิติ์ฯ"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Phahonyothin"
+unmodelled: []
+notes: |
+  The plant collection among the parks of Chatuchak, made for the sixtieth birthday of Queen Sirikit on 12 August 1992: palms, bananas, bamboos, hibiscus, lotuses and water lilies, with pools and fountains. The English article counts more than 2,000 species, the Thai one 229 sorts of banana and its kin. The ground is laid out like the map of Thailand, and two ponds have the shapes of S and ส, the first letters of the queen's name.
+  The first part covers 140 rai on land of the State Railway, south of its old golf course; with the second it has 196.
+  The children's museum stands on its southern edge.

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ari
+ids: {wikidata: Q110628090}
+statements:
+  name: Ari
+  alias: [Aree, Soi Ari, Phahonyothin Soi 7, อารีย์]
+  shape: area
+  location: {lat: 13.78028, lon: 100.54111}
+  placed_in: Thailand > Bangkok
+  access: {value: open, note: "streets, free at any hour, from Ari station of the Skytrain"}
+  visible: something
+  address: "Round Phahonyothin Soi 7, Phaya Thai, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ari,_Bangkok"
+  picture: "ซอยอารีย์.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ari,_Bangkok"
+  - "https://th.wikipedia.org/wiki/อารีย์"
+unmodelled: []
+notes: |
+  A quarter of homes that has become a place for cafes, bakeries and new restaurants, on and off Soi Ari, the seventh side road of Phahonyothin Road. The Ministry of Finance and other government offices are here too.
+  On a map of 1924 and 1925 all this was rice fields and orchards. The road to Don Mueang, now Phahonyothin, was cut in 1936, and after 1947 officials and politicians lived here and in the neighbouring Soi Ratchakhru; a map of 1955 and 1956 shows single houses on large plots. The shop of the Phra Nakhon cooperative opened in 1973, office towers followed in the 1990s, one of them a bank's, where people remember a vegetable garden, and the Skytrain in 1999.
+  No page read dates the quarter as such.

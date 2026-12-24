@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: childrens-discovery-museum
+ids: {wikidata: Q5098070}
+statements:
+  name: Children's Discovery Museum Bangkok 1
+  alias: [Children's Discovery Museum, Bangkok Children's Discovery Museum, พิพิธภัณฑ์เด็กกรุงเทพมหานคร แห่งที่ 1 (จตุจักร), พิพิธภัณฑ์เด็กกรุงเทพมหานคร]
+  shape: point
+  location: {lat: 13.80316, lon: 100.55136}
+  placed_in: Thailand > Bangkok
+  within: {value: queen-sirikit-park, source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์เด็กกรุงเทพมหานคร_แห่งที่_1_(จตุจักร)", note: "on seven rai at its southern edge"}
+  use: {value: children's museum, from: "2001-08-17", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์เด็กกรุงเทพมหานคร_แห่งที่_1_(จตุจักร)"}
+  closure: {from: "2026-10-01", source: "https://mgronline.com/qol/detail/9690000092338", note: "shut by the city until a new contractor is found; no day was set for the opening"}
+  access: {value: none, source: "https://mgronline.com/qol/detail/9690000092338", note: "shut since 1 October 2026, for how long is not said (22 September 2026). Before, by Wikivoyage: Tuesday to Friday 9:00-18:00, weekends 10:00-19:00, 50 to 70 baht"}
+  visible: something
+  address: {value: "810 Kamphaeng Phet 2 Road, Chatuchak, Bangkok", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์เด็กกรุงเทพมหานคร_แห่งที่_1_(จตุจักร)", note: "after the museum's own page; Wikivoyage has Kamphaeng Phet 4 Road"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Children's_Discovery_Museum_Bangkok_1"
+  founded: {from: "2001-08-17", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์เด็กกรุงเทพมหานคร_แห่งที่_1_(จตุจักร)", note: "opened that day, in 2544 of the Buddhist era"}
+  construction: {from: "2000", until: "2001", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์เด็กกรุงเทพมหานคร_แห่งที่_1_(จตุจักร)", note: "from the beginning of 2543 to the middle of 2544 of the Buddhist era"}
+  stood: {from: "2001", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์เด็กกรุงเทพมหานคร_แห่งที่_1_(จตุจักร)", note: "built from early 2000 to the middle of 2001"}
+  picture: {value: "Titanosaurus Nest Model - Bangkok Childrens Discovery Museum 01.jpg", note: "a model of a titanosaur's nest, one exhibit; no picture of the houses was found"}
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Children's_Discovery_Museum_Bangkok_1"
+  - "https://th.wikipedia.org/wiki/พิพิธภัณฑ์เด็กกรุงเทพมหานคร_แห่งที่_1_(จตุจักร)"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Phahonyothin"
+  - "https://mgronline.com/qol/detail/9690000092338"
+unmodelled: []
+notes: |
+  The city's museum where children learn by touching and trying, called the first of its kind in Thailand and South-East Asia. The Thai article has two houses, Thotawan for those of seven to twelve and Sai Rung for the smallest, with a yard and a water garden outside; the English one speaks of three.
+  Queen Sirikit wished for it, and the city built it on a piece of the park named after her. The city has a second one in Thung Khru.
+  Both have been shut since 1 October 2026, when the contract of the firm that ran them ended and the new one had not been let. The deputy governor said that the museums were not being given up.

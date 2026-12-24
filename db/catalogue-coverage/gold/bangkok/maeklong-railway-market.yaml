@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maeklong-railway-market
+ids: {wikidata: Q112117516}
+statements:
+  name: Maeklong Railway Market
+  alias: [Talat Rom Hup, Mae Klong Railway Market, ตลาดร่มหุบ]
+  shape: area
+  location: {lat: 13.4076, lon: 100.00046}
+  placed_in: Thailand > Samut Songkhram > Samut Songkhram
+  use: {value: market, source: "https://it.wikipedia.org/wiki/Mercato_ferroviario_di_Maeklong"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/maeklong-railway-market", note: "daily 7:00-16:00, free; 6:00-18:00 by the tourist authority as the same page has it. Trains leave through the market at 6:20, 9:00, 11:30 and 15:30 and arrive at 8:30, 11:10, 14:30 and 17:40; from Ban Laem 10 baht (updated October 2026)"}
+  visible: something
+  address: "By Mae Klong station, Mueang Samut Songkhram, Samut Songkhram"
+  wikipedia_url: "https://it.wikipedia.org/wiki/Mercato_ferroviario_di_Maeklong"
+  founded: {until: "1905", source: "https://it.wikipedia.org/wiki/Mercato_ferroviario_di_Maeklong", note: "it was there before the railway, some decades by this article"}
+  stood: {source: "https://it.wikipedia.org/wiki/Mercato_ferroviario_di_Maeklong", note: "it is older than the railway of 1905; no page read gives the year"}
+  construction: {from: "1905", until: "1905", source: "https://en.wikipedia.org/wiki/Maeklong_Railway", note: "the railway through it, the line of 34 km from Ban Laem, opened that year"}
+  picture: "Talad Rom Hoop (II).jpg"
+  outline: {osm: way/499351150}
+kinds:
+  markets: {}
+sources:
+  - "https://it.wikipedia.org/wiki/Mercato_ferroviario_di_Maeklong"
+  - "https://en.wikipedia.org/wiki/Maeklong_Railway"
+  - "https://en.wikivoyage.org/wiki/Samut_Songkhram"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/maeklong-railway-market"
+unmodelled: []
+notes: |
+  A town's fresh market laid out on a railway in use. Eight times a day a bell or horn warns, the traders pull back their awnings and slide the trays aside, the train passes at walking pace a hand's breadth away, and everything goes back. The Thai name means the market of the folding umbrellas.
+  Between trains it sells fish, fruit and vegetables to the people of the town. Visitors crowd the rails before each train; one stands well back.
+  By rail from Bangkok one goes from Wongwian Yai to Mahachai, crosses the Tha Chin by ferry and takes the second line from Ban Laem, some 23 baht in all.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: amphawa-floating-market
+ids: {wikidata: Q16304613}
+statements:
+  name: Amphawa Floating Market
+  alias: [Talat Nam Amphawa, ตลาดน้ำอัมพวา]
+  shape: area
+  location: {lat: 13.42433, lon: 99.95452}
+  placed_in: Thailand > Samut Songkhram > Amphawa
+  use:
+    - {value: market, until: "", source: "https://th.wikipedia.org/wiki/ตลาดน้ำอัมพวา", note: "the old market of the boats, a hundred years old and more, which had died out"}
+    - {value: market, from: "2004-08-11", source: "https://th.wikipedia.org/wiki/ตลาดน้ำอัมพวา", note: "brought back by the town"}
+  season_rule: {value: "Fridays, Saturdays, Sundays and public holidays", source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/amphawa-floating-market"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/amphawa-floating-market", note: "about 14:00-21:00 on its days, free (updated October 2026); 12:00-20:00 by the Thai article, 15:00-22:00 by the English. A shared boat to the temples 50 baht, the whole boat 500; after dark to the fireflies 60, or 600"}
+  visible: something
+  address: "Amphawa, Samut Songkhram"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Amphawa_Floating_Market"
+  founded: {from: "2004-08-11", source: "https://th.wikipedia.org/wiki/ตลาดน้ำอัมพวา", note: "today's market"}
+  stood: true
+  picture: "Amphawa Market.jpg"
+  outline: {osm: way/538417602}
+kinds:
+  markets: {}
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Amphawa_Floating_Market"
+  - "https://th.wikipedia.org/wiki/ตลาดน้ำอัมพวา"
+  - "https://en.wikivoyage.org/wiki/Amphawa"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/amphawa-floating-market"
+unmodelled:
+  - fact: "Rama II is believed to have been born at Amphawa, where a park now bears his name"
+    class: person-tie
+    missing: "the birth of a person at a place, with its date"
+notes: |
+  A canal between old wooden houses that fills on weekend evenings. Food is the reason to come: seafood grilled on boats moored at the steps, noodles, sweets. Few sellers still paddle, and most trade from the houses. The Bangkok crowd comes on Saturdays and Sundays, and the walks along the water are narrow; Fridays are calmer.
+  After dark boats go out on the Mae Klong to trees full of fireflies, best from May to October on nights with little moon. The last vans to Bangkok leave before that, and many stay the night in a house on the canal.
+  Wat Amphawan Chetiyaram stands beside it.
+  The Thai article names the price of success: fewer fireflies, sinking banks, rubbish, jams, old houses altered and land bought up.
+  No page read dates the houses.

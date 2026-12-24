@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bang-krachao-cycling
+statements:
+  name: Cycling on Bang Krachao
+  alias: [Bang Kachao by bicycle, ปั่นจักรยานบางกะเจ้า]
+  shape: none
+  placed_in: Thailand > Samut Prakan > Phra Pradaeng
+  held_at: {value: bang-krachao, source: "https://www.visitthailandtoday.com/guides/bang-krachao-guide"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/guides/bang-krachao-guide", note: "a bicycle for the day about 80 baht from the stands at the landing, about 40 from the shop by the park; they keep an identity paper until it is back (updated October 2026)"}
+  picture: {value: "Bang Kachao jungle path.jpg", note: "a raised path of the kind one rides on; no picture with a rider was found"}
+kinds:
+  cycling-routes: {}
+sources:
+  - "https://www.visitthailandtoday.com/guides/bang-krachao-guide"
+  - "https://en.wikipedia.org/wiki/Bang_Kachao"
+  - "https://en.wikipedia.org/wiki/Si_Nakhon_Khuean_Khan_Park_and_Botanical_Garden"
+unmodelled: []
+notes: |
+  The common way to see the green bend of the river: a flat ride on narrow concrete paths raised over the wet ground, through orchards and past houses. Motorbikes use the same paths, and there is no one signed route. Most go from the landing opposite Wat Khlong Toei Nok to the park, which has a track of 2.2 kilometres of its own, then to the weekend market, about three hours of riding.
+  It is best early, before the heat; from June to October one reckons with rain.

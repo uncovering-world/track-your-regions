@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moca-bangkok
+ids: {wikidata: Q65100079}
+statements:
+  name: Museum of Contemporary Art
+  alias: [MOCA Bangkok, MOCA, พิพิธภัณฑ์ศิลปะไทยร่วมสมัย]
+  shape: point
+  location: {lat: 13.85194, lon: 100.5625}
+  placed_in: Thailand > Bangkok
+  maker: {value: Ekasit Kanoksilp, role: architect, source: "https://de.wikipedia.org/wiki/Museum_of_Contemporary_Art_(Bangkok)"}
+  use: {value: art museum, from: "2012-03-23", source: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_(Bangkok)"}
+  season_rule: {value: "Tuesday to Sunday, shut on Mondays", source: "https://www.mocabangkok.com/admission/"}
+  access: {value: open, source: "https://www.mocabangkok.com/admission/", note: "Tuesday to Sunday 10:00-18:00; adults 400 baht, students with a card 120, free under 13, from 60, for the disabled and for clergy; special exhibitions apart (read December 2026). Its page of questions still has 300 for adults. Bags larger than a sheet of A4 are left at the counter; photographs without flash or tripod; dress neat, no beach clothes or very short shorts"}
+  visible: something
+  address: "499 Kamphaeng Phet 6 Road, Lat Yao, Chatuchak, Bangkok"
+  website: "https://www.mocabangkok.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_(Bangkok)"
+  founded: {from: "2012-03-23", source: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_(Bangkok)", note: "the collector Boonchai Bencharongkul founded it"}
+  construction: {until: "2012", source: "https://de.wikipedia.org/wiki/Museum_of_Contemporary_Art_(Bangkok)", note: "to the design of Ekasit Kanoksilp; decided on in 2009"}
+  stood: {from: "2012", source: "https://de.wikipedia.org/wiki/Museum_of_Contemporary_Art_(Bangkok)"}
+  picture: "Museum of Contemporary Art (MOCA), Bangkok, Thailand - 20161201-05.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_(Bangkok)"
+  - "https://th.wikipedia.org/wiki/พิพิธภัณฑ์ศิลปะไทยร่วมสมัย"
+  - "https://de.wikipedia.org/wiki/Museum_of_Contemporary_Art_(Bangkok)"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Phahonyothin"
+  - "https://www.mocabangkok.com/admission/"
+  - "https://www.mocabangkok.com/contact-us/faq/"
+  - "https://www.mocabangkok.com/about-us/"
+  - "https://www.mocabangkok.com/tips-for-visiting/"
+unmodelled: []
+notes: |
+  Five floors of modern Thai painting and sculpture, the private collection of Boonchai Bencharongkul, a businessman in telephones who began to buy in the 1980s. Thawan Duchanee, Chalermchai Kositpipat, Hem Vejakorn and Prateep Kochabua are among the painters; one floor tells the poem of Khun Chang Khun Phaen in pictures. The top floor has art from other countries, with works by Alma-Tadema and Godward. The museum is meant to honour Silpa Bhirasri, the Italian Corrado Feroci, called the father of modern Thai art; the German article counts more than 800 works.
+  The house is meant to look carved from one block of granite; jasmine flowers cut through its front let the daylight into the hall.
+  It lies out in the north by the Vibhavadi Rangsit highway. Bang Khen station of the Red Line is 200 or 400 m away, by two of its own pages.

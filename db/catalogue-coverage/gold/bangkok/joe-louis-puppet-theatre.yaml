@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: joe-louis-puppet-theatre
+ids: {wikidata: Q16306840}
+statements:
+  name: Joe Louis Puppet Theatre
+  alias: [Nattayasala Hun Lakhon Lek, Sakorn Natasilp, Traditional Thai Puppet Theatre, นาฏยศาลา หุ่นละครเล็ก, หุ่นละครเล็กโจหลุยส์]
+  shape: none
+  placed_in: Thailand > Bangkok
+  use:
+    - {value: theatre, from: "2000", until: "2010", source: "https://en.wikipedia.org/wiki/Joe_Louis_Puppet_Theatre", note: "a rented house at the Suan Lum Night Bazaar"}
+    - {value: theatre, from: "2011-08", until: "", source: "https://www.bkmagazine.com/events/news/joe-louis-new-venue/", note: "weekly shows announced at the Asoke Montri hall of Srinakharinwirot University, 114 Sukhumvit 23"}
+    - {value: theatre, from: "2018", until: "", source: "https://www.bangkokpost.com/life/travel/1509710/puppet-theatre-dancing-on-strings-again", note: "at Asiatique, where the curtain rose in July 2018 after eight years without a house"}
+  access: {value: open, source: "https://sawasdee.thaiairways.com/3-thai-performances-echoing-through-bangkok/", note: "to be booked beforehand; a magazine of May 2026 names it with the Artist's House where it speaks of Khlong Bang Luang, and gives no address or day. Wikivoyage has 19:30-20:45 daily at Asiatique for 3,000 baht, undated"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Joe_Louis_Puppet_Theatre"
+  founded: {from: "1985", source: "https://en.wikipedia.org/wiki/Joe_Louis_Puppet_Theatre", note: "by Sakorn Yang-keawsot, as the troupe Sakorn Natasilp"}
+  picture: "Thai muppet.jpg"
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Joe_Louis_Puppet_Theatre"
+  - "https://th.wikipedia.org/wiki/นาฏยศาลา_หุ่นละครเล็ก"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+  - "https://www.bkmagazine.com/events/news/joe-louis-new-venue/"
+  - "https://www.bkmagazine.com/shop/joe-louis/"
+  - "https://www.bangkokpost.com/life/travel/1509710/puppet-theatre-dancing-on-strings-again"
+  - "https://sawasdee.thaiairways.com/3-thai-performances-echoing-through-bangkok/"
+unmodelled: []
+notes: |
+  The troupe that brought back hun lakhon lek, small Thai puppets half a metre to a metre high. Three puppeteers dance with each one, their steps those of the masked khon, and the stories are mostly from the Ramakien.
+  Krae Suppavanich made the first such puppets between 1898 and 1901, and before his death threw most of them into the river so that none might copy him. Sakorn Yang-keawsot, called Joe Louis after the boxer he liked, came by thirty damaged ones, sold many of them to the Ancient City and made new. A fire of May 1999 burned fifty.
+  Princess Galyani Vadhana gave the theatre its Thai name in 2004. It won first prize at a puppet festival in Prague in 2006 and again in 2008.
+  Sakorn was named a National Artist in 1996.
+  Its old house at the Suan Lum Night Bazaar was given up in 2010, when the lease ran out.
+  No page read settles where it plays today. Asiatique is the last house a dated page gives, and its own list of shows does not name the theatre.

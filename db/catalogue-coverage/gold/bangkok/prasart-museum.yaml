@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: prasart-museum
+ids: {wikidata: Q7238480}
+statements:
+  name: Prasart Museum
+  alias: [พิพิธภัณฑ์ปราสาท]
+  shape: point
+  location: {lat: 13.74196, lon: 100.65338}
+  placed_in: Thailand > Bangkok
+  use: {value: museum, from: "1981", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์ปราสาท"}
+  season_rule: {value: "Tuesday to Sunday, by appointment only", source: "https://www.lovethailand.org/travel/th/17-กรุงเทพมหานคร/875-พิพิธภัณฑ์ปราสาท.html", note: "an undated entry of Wikivoyage has Friday to Sunday"}
+  access: {value: restricted, source: "https://www.lovethailand.org/travel/th/17-กรุงเทพมหานคร/875-พิพิธภัณฑ์ปราสาท.html", note: "Tuesday to Sunday 10:00-15:00, only by appointment. 1,000 baht for one alone, 500 each for two or more (the page is undated; a list of May 2026 has the same 500 for at least two, and Monday closed)"}
+  visible: something
+  address: "9 Soi Krungthep Kritha 4A, Hua Mak, Bang Kapi, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Prasart_Museum"
+  founded: {from: "1981", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์ปราสาท", note: "2524 of the Buddhist era; the collector Prasart Vongsakul founded it"}
+  stood: true
+  picture: "Prasart Museum palms.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Prasart_Museum"
+  - "https://th.wikipedia.org/wiki/พิพิธภัณฑ์ปราสาท"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Ramkhamhaeng"
+  - "https://www.lovethailand.org/travel/th/17-กรุงเทพมหานคร/875-พิพิธภัณฑ์ปราสาท.html"
+  - "https://yourthaiguide.com/bangkok-big-list-of-entry-fees/"
+unmodelled: []
+notes: |
+  A private garden in the eastern suburbs with old Thai art shown in copies of old Thai buildings. The Red House of teak copies the Tamnak Daeng of the National Museum and has furniture of Ayutthaya's time; there are a Lanna pavilion with Buddha images, a European mansion with fine porcelain and Western art, an ordination hall, a chedi, a shrine of Guan Yin and one in the Lopburi style. Jars of Sukhothai stand among rare plants.
+  Prasart Vongsakul gathered it over decades because so much Thai art was being sold abroad. He is often there himself, by Wikivoyage.
+  Wikivoyage gives the address as Soi Krungthep Kritha 8, Yaek 14.
+  No page read dates the buildings.

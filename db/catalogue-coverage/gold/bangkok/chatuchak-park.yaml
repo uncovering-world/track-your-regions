@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chatuchak-park
+ids: {wikidata: Q1936390}
+statements:
+  name: Chatuchak Park
+  alias: [Suan Chatuchak, สวนจตุจักร]
+  shape: area
+  location: {lat: 13.80806, lon: 100.55556}
+  placed_in: Thailand > Bangkok
+  use: {value: public park, from: "1980-12-04", source: "https://th.wikipedia.org/wiki/สวนจตุจักร"}
+  access: {value: open, source: "https://th.wikipedia.org/wiki/สวนจตุจักร", note: "4:30-21:00 daily, by the Thai infobox; free (Wikivoyage)"}
+  visible: something
+  address: "Kamphaeng Phet 1 Road, Chatuchak, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chatuchak_Park"
+  stood: {from: "1980-12-04", source: "https://th.wikipedia.org/wiki/สวนจตุจักร", note: "opened that day, in 2523 of the Buddhist era; the same article has the work of filling and laying it out done on 2 January 1978"}
+  picture: "Chatuchak Park (I).jpg"
+  outline: {osm: way/23486417}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Chatuchak_Park"
+  - "https://th.wikipedia.org/wiki/สวนจตุจักร"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Phahonyothin"
+unmodelled: []
+notes: |
+  A long, narrow park beside Phahonyothin Road, with a lake that runs its length under many bridges, a clock tower, a flower clock and sculptures from six countries of ASEAN. In March and April the pink trumpet trees along the road are in bloom.
+  The State Railway gave a hundred rai in 1975 for the 48th birthday of King Bhumibol. Army engineers filled the ground with refuse from the Din Daeng tip. The name he granted on 8 January 1976 means "four cycles" of twelve years, and the district took it over.
+  It is one of four parks that touch, the Thai article says 753 rai in all: Chatuchak Park (155 rai, 0.304 square kilometres in the English article), Wachirabenchathat or Rot Fai Park (375), Queen Sirikit Park (196) and the small Chak Phupha Su Maha Nathi park (26). The weekend market lies to the south.
+  The railway museum in the park, the Hall of Railway Heritage, is closed.
