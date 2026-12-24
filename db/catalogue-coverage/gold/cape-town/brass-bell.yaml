@@ -18,7 +18,7 @@ statements:
   website: "https://www.brassbell.co.za/"
   picture: {rule: "the restaurant on the rocks beside Kalk Bay station, with the tidal pools under it", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.brassbell.co.za/"
   - "https://swimhistory.co.za/index.php/articlescat/locations/ocean-pools/kalk-bay"

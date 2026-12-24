@@ -16,7 +16,7 @@ statements:
   website: https://www.govindas.com.au/
   picture: {rule: "the front of 112 Darlinghurst Road, or the cinema with its cushions", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.govindas.com.au/"
   - "https://www.govindas.com.au/restaurant.html"

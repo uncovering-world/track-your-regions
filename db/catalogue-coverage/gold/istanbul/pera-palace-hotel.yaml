@@ -24,7 +24,7 @@ statements:
   stood: {from: "1895", source: "https://en.wikipedia.org/wiki/Pera_Palace_Hotel"}
   picture: "Istanbul asv2020-02 img39 Pera Palace Hotel.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-hotels: {}
   architecture: {}
 sources:
   - "https://en.wikipedia.org/wiki/Pera_Palace_Hotel"

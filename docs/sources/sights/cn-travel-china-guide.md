@@ -8,7 +8,7 @@ urls:
   api: none
   terms: https://www.travelchinaguide.com/tour/terms.htm
 family: commercial
-kinds: [entertainment-venues, squares-and-streets, festivals-and-events, city-gates-and-walls, towers, neighbourhoods, regional-food, shows-and-performances, historic-hotels-and-restaurants, markets, world-heritage, parks-and-gardens, art-museums, places-of-worship, natural-landmarks, shops, palaces-and-residences, intangible-heritage, towns-and-villages, tours-and-cruises, architecture, history-museums, outdoor-activities, beaches-and-swimming, zoos-and-aquariums, public-art, theme-parks, national-parks-and-reserves]
+kinds: [entertainment-venues, squares-and-streets, festivals-and-events, city-gates-and-walls, towers, neighbourhoods, regional-food, shows-and-performances, restaurants-and-hotels, markets, world-heritage, parks-and-gardens, art-museums, places-of-worship, natural-landmarks, shops, palaces-and-residences, intangible-heritage, towns-and-villages, tours-and-cruises, architecture, history-museums, outdoor-activities, beaches-and-swimming, zoos-and-aquariums, public-art, theme-parks, national-parks-and-reserves]
 tier: regional
 unit: { level: country, code: CN, name: China }
 row:

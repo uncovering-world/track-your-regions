@@ -19,7 +19,7 @@ statements:
   website: https://watsonsbayhotel.com.au/
   picture: "(1)Palace Hotel Watsons Bay.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://watsonsbayhotel.com.au/about/"
   - "https://openresearch-repository.anu.edu.au/handle/1885/15486"

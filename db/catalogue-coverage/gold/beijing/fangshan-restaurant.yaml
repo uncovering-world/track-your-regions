@@ -23,7 +23,7 @@ statements:
   stood: {from: "2016-05", source: "https://zh.wikipedia.org/wiki/仿膳饭庄", note: "in its house of today, on the site of the first teahouse"}
   picture: {rule: "a photograph of the restaurant's front on the north shore of Beihai Park", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
 sources:
   - "https://zh.wikipedia.org/wiki/仿膳饭庄"
   - "https://www.chinanews.com.cn/m/cul/2016/05-18/7874275.shtml"

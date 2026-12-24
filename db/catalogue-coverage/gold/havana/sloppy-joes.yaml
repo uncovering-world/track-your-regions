@@ -19,7 +19,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Sloppy_Joe's_Bar,_Havana"
   picture: {value: "Sloppy Joe's calles Zulueta y Animas, Havana, Cuba.jpg", note: "in about 1948"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
 sources:
   - "https://en.wikipedia.org/wiki/Sloppy_Joe's_Bar,_Havana"
   - "https://es.wikipedia.org/wiki/Sloppy_Joe's_Bar_(La_Habana)"

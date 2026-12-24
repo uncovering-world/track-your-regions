@@ -20,7 +20,7 @@ statements:
   picture: {rule: "The curved wall of old shutters", note: "no picture of it was found on Commons in December 2026"}
   outline: {osm: way/260611621}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.nowbali.co.id/art-in-construction-artist-rostarrs-monumental-mural-enveloping-potato-head-beach-club/"
   - "https://thehoneycombers.com/bali/best-beach-clubs-bali-swim-sun-drink-eat/"

@@ -15,7 +15,7 @@ statements:
   stood: true
   picture: {rule: "The front of the restaurant in Qasr al-Ayni Street", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.cairo360.com/venue/restaurants/abou-shakra/"
   - "https://www.cairo360.com/article/restaurants/abou-shakra-hearty-food-fare/"

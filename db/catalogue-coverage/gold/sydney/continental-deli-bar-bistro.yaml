@@ -15,7 +15,7 @@ statements:
   visible: something
   picture: {rule: "the counter or the front of 210 Australia Street, Newtown, with the name", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/food-and-drink/continental-deli-newtown"
   - "https://concreteplayground.com/sydney/restaurants/continental-deli-bar-bistro"

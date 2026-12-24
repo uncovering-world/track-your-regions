@@ -8,7 +8,7 @@ urls:
   api: none
   terms: https://www.idntimes.com/info/terms-of-services
 family: commercial
-kinds: [monuments-and-memorials, parks-and-gardens, regional-food, historic-hotels-and-restaurants]
+kinds: [monuments-and-memorials, parks-and-gardens, regional-food, restaurants-and-hotels]
 tier: regional
 unit: { level: country, code: ID, name: Indonesia }
 row:

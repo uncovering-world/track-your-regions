@@ -22,7 +22,7 @@ statements:
   picture: "Central Embassy Bangkok 20261106.jpg"
   outline: {osm: way/244115004}
 kinds:
-  markets: {}
+  shopping-centres: {}
 sources:
   - "https://en.wikipedia.org/wiki/Central_Embassy"
   - "https://th.wikipedia.org/wiki/เซ็นทรัล_เอ็มบาสซี"

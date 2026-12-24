@@ -8,7 +8,7 @@ urls:
   api: none
   terms: https://www.poland.travel/en/rules-regulations/
 family: tourism-board
-kinds: [places-of-worship, squares-and-streets, art-museums, history-museums, world-heritage, neighbourhoods, regional-food, mines-and-industrial-heritage, palaces-and-residences, markets, historical-sites, city-gates-and-walls, intangible-heritage, archaeology, entertainment-venues, historic-hotels-and-restaurants, famous-peoples-places]
+kinds: [places-of-worship, squares-and-streets, art-museums, history-museums, world-heritage, neighbourhoods, regional-food, mines-and-industrial-heritage, palaces-and-residences, markets, historical-sites, city-gates-and-walls, intangible-heritage, archaeology, entertainment-venues, restaurants-and-hotels, famous-peoples-places]
 tier: regional
 unit: { level: country, code: PL, name: Poland }
 row:

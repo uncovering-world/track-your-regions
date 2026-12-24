@@ -18,7 +18,7 @@ statements:
   website: "https://www.gaviotahotels.com/en/hotels-in-cuba/havana/hotel-conde-de-villanueva"
   picture: {rule: "The courtyard of the Hotel Conde de Villanueva", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-hotels: {}
 sources:
   - "https://www.ecured.cu/Hotel_Conde_de_Villanueva"
   - "https://www.cubaplusmagazine.com/en/travel/attractions-excursions/conde-villanueva-hostal-haven-cigar-lovers.html"

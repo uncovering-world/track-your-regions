@@ -18,7 +18,7 @@ statements:
   stood: true
   picture: "Quintonil Exterior.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/Quintonil"
   - "https://es.wikipedia.org/wiki/Quintonil_(restaurante)"

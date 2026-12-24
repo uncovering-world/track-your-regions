@@ -14,7 +14,7 @@ statements:
   stood: true
   picture: {rule: "The dim dining room with its brass lamps and low round tables, or its iron door", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://nawart-eg.com/blog/best-restaurants-in-zamalek"
   - "https://cairo360.com/article/restaurants/abou-el-sid-zamalek-travel-back-in-time-with-egypts-cuisine/"

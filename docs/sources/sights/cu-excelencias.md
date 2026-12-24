@@ -8,7 +8,7 @@ urls:
   api: none
   terms: none
 family: commercial
-kinds: [squares-and-streets, public-art, architecture, historic-hotels-and-restaurants, history-museums, entertainment-venues, regional-drinks]
+kinds: [squares-and-streets, public-art, architecture, restaurants-and-hotels, history-museums, entertainment-venues, regional-drinks]
 tier: regional
 unit: { level: country, code: CU, name: Cuba }
 row:

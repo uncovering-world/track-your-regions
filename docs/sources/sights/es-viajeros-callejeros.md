@@ -8,7 +8,7 @@ urls:
   api: none
   terms: https://www.viajeroscallejeros.com/aviso-legal/
 family: commercial
-kinds: [archaeology, natural-landmarks, places-of-worship, towns-and-villages, viewpoints, markets, regional-food, hiking-trails-and-walks, notable-works, outdoor-activities, world-heritage, cultural-landscapes, neighbourhoods, regional-drinks, art-museums, day-trips-and-itineraries, historic-hotels-and-restaurants]
+kinds: [archaeology, natural-landmarks, places-of-worship, towns-and-villages, viewpoints, markets, regional-food, hiking-trails-and-walks, notable-works, outdoor-activities, world-heritage, cultural-landscapes, neighbourhoods, regional-drinks, art-museums, day-trips-and-itineraries, restaurants-and-hotels]
 tier: regional
 unit: { level: any, code: none, name: "read per destination" }
 row:

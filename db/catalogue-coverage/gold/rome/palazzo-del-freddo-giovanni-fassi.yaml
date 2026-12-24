@@ -17,7 +17,7 @@ statements:
   founded: {from: "1880", source: "https://it.wikipedia.org/wiki/Palazzo_del_Freddo_Giovanni_Fassi", note: "as Giacomo Fassi's ice and beer shop"}
   stood: true
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
 sources:
   - https://it.wikipedia.org/wiki/Palazzo_del_Freddo_Giovanni_Fassi
   - https://www.openstreetmap.org/node/256592934

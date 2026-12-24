@@ -19,7 +19,7 @@ statements:
   stood: true
   picture: "Bianyifang Roast Duck (QianMen Xian YuKou).jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.openstreetmap.org/node/4337234189"
   - "https://en.wikipedia.org/wiki/Bianyifang"

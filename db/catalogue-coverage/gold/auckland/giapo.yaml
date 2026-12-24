@@ -14,7 +14,7 @@ statements:
   website: "https://www.giapo.com/"
   picture: {rule: "one of its decorated ice cream cones, or the shop at 12 Gore Street", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.aucklandnz.com/explore/giapo"
   - "https://www.giapo.com"

@@ -14,7 +14,7 @@ statements:
   visible: something
   picture: {rule: "The house with Men Tempeh's statue in front", note: "the one picture on Commons may show a neighbour of the same name"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.detik.com/bali/kuliner/d-6062058/merasakan-sensasi-pedas-ayam-betutu-gilimanuk-pas-pakai-sambal-matah"
   - "https://food.detik.com/rumah-makan/d-5546688/men-tempeh-1978-ayam-betutu-gilimanuk-legendaris-yang-nendang-pedasnya"

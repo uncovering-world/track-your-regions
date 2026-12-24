@@ -19,7 +19,7 @@ statements:
   picture: "MBK CENTER (8).jpg"
   outline: {osm: way/157487610}
 kinds:
-  markets: {}
+  shopping-centres: {}
 sources:
   - "https://en.wikipedia.org/wiki/MBK_Center"
   - "https://th.wikipedia.org/wiki/เอ็มบีเคเซ็นเตอร์"

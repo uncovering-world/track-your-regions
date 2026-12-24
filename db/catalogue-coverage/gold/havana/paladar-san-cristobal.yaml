@@ -15,7 +15,7 @@ statements:
   address: "San Rafael 469, entre Lealtad y Campanario"
   picture: {value: "Paladar San Cristobal - Habana (31690097280).jpg", note: "a glass panel inside, in June 2015"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.openstreetmap.org/node/3182584935"
   - "https://oncubanews.com/cuba/san-cristobal-de-obama-a-trump/"

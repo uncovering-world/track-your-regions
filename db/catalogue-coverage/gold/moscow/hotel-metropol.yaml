@@ -44,7 +44,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Hotel_Metropol_Moscow"
   picture: "Moscow Hotel Metropol asv2018-08.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-hotels: {}
   architecture: {}
 sources:
   - "https://en.wikipedia.org/wiki/Hotel_Metropol_Moscow"

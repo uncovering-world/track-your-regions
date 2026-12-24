@@ -19,7 +19,6 @@ statements:
   picture: "Nevizade 2010.jpeg"
 kinds:
   squares-and-streets: {type: street}
-  historic-hotels-and-restaurants: {}
 sources:
   - "https://tr.wikipedia.org/wiki/Nevizade"
   - "https://www.yonder.fr/cityguides/istanbul/restaurants/nevizade-sokak"

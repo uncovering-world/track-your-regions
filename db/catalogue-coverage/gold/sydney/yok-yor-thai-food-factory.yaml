@@ -16,7 +16,7 @@ statements:
   website: https://www.yokyor.com.au/
   picture: {rule: "the front of the restaurant at 323 Castlereagh Street, with the name", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://concreteplayground.com/sydney/restaurants/yok-yor-thai-food-factory"
   - "https://www.yokyor.com.au/"

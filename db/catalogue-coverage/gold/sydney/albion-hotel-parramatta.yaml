@@ -24,7 +24,7 @@ statements:
   picture: {rule: "the front of the pub on George Street, Parramatta, or its beer garden", note: "no picture of it was found on Commons in December 2026"}
   outline: {osm: way/561959838}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
   live-music-venues: {}
 sources:
   - "https://www.sydney.com/destinations/sydney/sydney-west/parramatta/food-and-drink/the-albion-hotel-parramatta"

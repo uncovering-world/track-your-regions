@@ -15,7 +15,7 @@ statements:
   stood: true
   picture: "Cervejaria Ramiro (42262921054).jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.cervejariaramiro.com/?lang=en"
   - "https://www.cervejariaramiro.com/hist%C3%B3ria?lang=en"

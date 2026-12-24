@@ -23,7 +23,7 @@ statements:
   stood: {from: "1997-04-08", source: "https://th.wikipedia.org/wiki/สยามดิสคัฟเวอรี", note: "opened"}
   picture: "Siam Discovery 06.23.jpg"
 kinds:
-  markets: {}
+  shopping-centres: {}
 sources:
   - "https://th.wikipedia.org/wiki/สยามดิสคัฟเวอรี"
   - "https://de.wikipedia.org/wiki/Siam_Center"

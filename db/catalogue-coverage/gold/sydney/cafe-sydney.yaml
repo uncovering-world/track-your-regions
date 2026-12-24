@@ -21,7 +21,7 @@ statements:
   website: https://cafesydney.com/
   picture: {rule: "the dining room or the terrace on the roof of Customs House", note: "no picture of the place itself was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/food-and-drink/cafe-sydney"
   - "https://cafesydney.com/"

@@ -18,7 +18,7 @@ statements:
   stood: true
   picture: {rule: "the front or the dining room of the restaurant", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://pt.wikipedia.org/wiki/Belcanto_(restaurante)"
   - "https://www.belcanto.pt/en/"

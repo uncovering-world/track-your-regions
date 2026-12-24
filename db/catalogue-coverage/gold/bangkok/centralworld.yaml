@@ -25,7 +25,7 @@ statements:
   picture: "CentralWorld-2015.jpg"
   outline: {osm: way/157482067}
 kinds:
-  markets: {}
+  shopping-centres: {}
 sources:
   - "https://en.wikipedia.org/wiki/CentralWorld"
   - "https://th.wikipedia.org/wiki/เซ็นทรัลเวิลด์"

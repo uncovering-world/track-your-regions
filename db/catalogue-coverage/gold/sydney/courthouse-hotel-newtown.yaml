@@ -17,7 +17,7 @@ statements:
   picture: {rule: "the pub at 202 Australia Street, Newtown, or its courtyard", note: "no picture of it was found on Commons in December 2026"}
   outline: {osm: way/1043145681}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.sydney.com/destinations/sydney/inner-sydney/newtown/food-and-drink/courthouse-hotel"
   - "https://thecourty.com.au/history/"

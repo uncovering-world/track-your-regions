@@ -18,7 +18,7 @@ statements:
   visible: something
   picture: {rule: "the front of 37 Glebe Point Road, Glebe, with the name Badde Manors or Goode Manors", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.sydneytourism.org/glebe-sydney-guide/"
   - "https://www.agfg.com.au/restaurant/goode-manors-148702"

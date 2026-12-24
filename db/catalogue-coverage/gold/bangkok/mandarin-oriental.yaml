@@ -29,7 +29,7 @@ statements:
   picture: "MO Bangkok exterior.jpg"
   outline: {osm: way/134464577}
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/Mandarin_Oriental,_Bangkok"
   - "https://th.wikipedia.org/wiki/โรงแรมแมนดาริน_โอเรียนเต็ล_กรุงเทพ"

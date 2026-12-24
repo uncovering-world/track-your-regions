@@ -24,7 +24,7 @@ statements:
   picture: "Centro Santa Fe.jpg"
   outline: {osm: way/30291947}
 kinds:
-  markets: {}
+  shopping-centres: {}
 sources:
   - "https://en.wikipedia.org/wiki/Centro_Santa_Fe"
   - "https://es.wikipedia.org/wiki/Centro_Santa_Fe"

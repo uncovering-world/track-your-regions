@@ -15,7 +15,6 @@ statements:
   website: "https://www.marcosafricanplace.com/"
   picture: {rule: "the orange and black house in Rose Lane, or its band on the stage", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
   live-music-venues: {}
 sources:
   - "https://www.marcosafricanplace.com/"

@@ -8,7 +8,7 @@ urls:
   api: none
   terms: https://www.chinahighlights.com/aboutus/terms.htm
 family: commercial
-kinds: [regional-food, places-of-worship, festivals-and-events, squares-and-streets, city-gates-and-walls, towers, neighbourhoods, historic-hotels-and-restaurants, world-heritage, parks-and-gardens, tombs-and-mausoleums, shows-and-performances, entertainment-venues, markets, palaces-and-residences, art-museums, intangible-heritage, natural-landmarks, beaches-and-swimming, viewpoints, zoos-and-aquariums]
+kinds: [regional-food, places-of-worship, festivals-and-events, squares-and-streets, city-gates-and-walls, towers, neighbourhoods, restaurants-and-hotels, world-heritage, parks-and-gardens, tombs-and-mausoleums, shows-and-performances, entertainment-venues, markets, palaces-and-residences, art-museums, intangible-heritage, natural-landmarks, beaches-and-swimming, viewpoints, zoos-and-aquariums]
 tier: regional
 unit: { level: country, code: CN, name: China }
 row:

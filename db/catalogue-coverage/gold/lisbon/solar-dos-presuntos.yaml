@@ -19,7 +19,7 @@ statements:
   stood: true
   picture: "Lisbon, Portugal (53975092771).jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.openstreetmap.org/node/1918975684"
   - "https://www.solardospresuntos.com/"

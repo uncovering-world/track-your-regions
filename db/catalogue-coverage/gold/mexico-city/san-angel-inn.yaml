@@ -25,7 +25,7 @@ statements:
   picture: "Vista interior San Angel Inn.jpg"
   outline: {osm: relation/1755100}
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
 sources:
   - "https://en.wikipedia.org/wiki/San_Ángel_Inn"
   - "https://es.wikipedia.org/wiki/San_Ángel_Inn"

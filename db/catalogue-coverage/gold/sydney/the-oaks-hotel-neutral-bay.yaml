@@ -16,7 +16,7 @@ statements:
   picture: "The Oaks Hotel, Neutral Bay, NSW, 2026, 02.jpg"
   outline: {osm: way/181227564}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.sydney.com/destinations/sydney/sydney-north/mosman/food-and-drink/the-oaks"
   - "https://oakshotel.com.au/venue-info/"

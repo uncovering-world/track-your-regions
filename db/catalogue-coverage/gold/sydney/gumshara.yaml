@@ -17,7 +17,7 @@ statements:
   website: https://gumshara.com/
   picture: {rule: "the shop in Kimber Lane with its name", note: "no picture of the place itself was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/chinatown-and-haymarket/food-and-drink/gumshara-ramen"
   - "https://gumshara.com/"

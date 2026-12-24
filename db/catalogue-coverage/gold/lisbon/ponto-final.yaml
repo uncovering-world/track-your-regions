@@ -14,7 +14,7 @@ statements:
   stood: true
   picture: "Restaurante Ponto Final - Ginjal - Portugal (52610637245).jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.openstreetmap.org/node/1575691436"
   - "https://www.cm-almada.pt/saborear/cozinha-tradicional-portuguesa/ponto-final"

@@ -36,7 +36,7 @@ statements:
   picture: "Hotel Adlon Kempinski - Berlin.jpg"
   outline: {osm: relation/4582978}
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-hotels: {}
 sources:
   - "https://de.wikipedia.org/wiki/Hotel_Adlon"
   - "https://en.wikipedia.org/wiki/Hotel_Adlon"

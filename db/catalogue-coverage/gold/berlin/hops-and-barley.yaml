@@ -19,7 +19,7 @@ statements:
   website: https://hops-and-barley-berlin.de/home.html
   picture: "Hops & Barley, Außen1.JPG"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://hops-and-barley-berlin.de/home.html"
   - "https://hops-and-barley-berlin.de/dashops.html"

@@ -14,7 +14,7 @@ statements:
   visible: nothing
   picture: {rule: "the sign or the room of the bar at 50 Hunter Street, before it was pulled down", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
   live-music-venues: {}
 sources:
   - "https://concreteplayground.com/sydney/news-2/frankies-pizza-closing-december-11"

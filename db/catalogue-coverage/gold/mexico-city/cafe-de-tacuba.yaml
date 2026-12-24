@@ -25,7 +25,7 @@ statements:
   stood: {from: "16XX", source: "https://es.wikipedia.org/wiki/Café_de_Tacuba"}
   picture: "Cafe de Tacuba 02.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
 sources:
   - "https://es.wikipedia.org/wiki/Café_de_Tacuba"
   - "https://mexicocity.cdmx.gob.mx/venues/cafe-de-tacuba/?lang=en"

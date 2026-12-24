@@ -23,7 +23,7 @@ statements:
   picture: "Centro Comercial Colombo Novembro 2023.jpg"
   outline: {osm: way/42645796}
 kinds:
-  markets: {}
+  shopping-centres: {}
 sources:
   - "https://en.wikipedia.org/wiki/Colombo_Centre"
   - "https://pt.wikipedia.org/wiki/Centro_Colombo"

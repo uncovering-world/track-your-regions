@@ -13,7 +13,7 @@ statements:
   website: https://www.ilbacaroroma.com/
   stood: true
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - https://turismoroma.it/it/accoglienza/il-bacaro
   - https://www.openstreetmap.org/node/5588209922

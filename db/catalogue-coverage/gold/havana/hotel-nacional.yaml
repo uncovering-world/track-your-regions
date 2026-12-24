@@ -24,7 +24,7 @@ statements:
   picture: "Hotelnacionale.jpg"
   outline: {osm: way/1497720993}
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-hotels: {}
   historical-sites: {}
 sources:
   - "https://en.wikipedia.org/wiki/Hotel_Nacional_de_Cuba"

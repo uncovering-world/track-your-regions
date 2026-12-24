@@ -19,7 +19,7 @@ statements:
   stood: true
   picture: {rule: "The house of La Casa de Toño on Calle Floresta in Clavería", note: "Commons had pictures of other branches only in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/La_Casa_de_Toño"
   - "https://es.wikipedia.org/wiki/La_Casa_de_Toño"

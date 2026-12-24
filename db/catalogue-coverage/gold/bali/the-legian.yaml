@@ -20,7 +20,7 @@ statements:
   picture: "Legian Pool (68042765).jpeg"
   outline: {osm: way/560871233}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://id.wikipedia.org/wiki/The_Legian_Seminyak,_Bali"
   - "https://www.lhm-hotels.com/en/the-legian-seminyak-bali"

@@ -16,7 +16,7 @@ statements:
   website: {value: "https://biesmiellah.co.za/", note: "it shows only a logo in December 2026"}
   picture: {rule: "the restaurant on the corner of Wale and Pentz Streets, or its table", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://iol.co.za/capeargus/news/2021-07-29-much-loved-bo-kaap-landmark-biesmiellah-restaurant-damaged-in-blaze/"
   - "https://en.wikivoyage.org/wiki/Cape_Town"

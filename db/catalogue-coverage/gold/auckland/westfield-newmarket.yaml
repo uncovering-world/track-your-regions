@@ -23,7 +23,7 @@ statements:
   picture: "Westfield Newmarket 20220125 162919.jpg"
   outline: {osm: relation/11520833}
 kinds:
-  markets: {}
+  shopping-centres: {}
 sources:
   - "https://en.wikipedia.org/wiki/Newmarket,_New_Zealand"
   - "https://www.aucklandnz.com/explore/westfield-newmarket"

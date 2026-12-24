@@ -30,7 +30,7 @@ statements:
   stood: {from: "195X", source: "https://en.wikipedia.org/wiki/Pujol_(restaurant)"}
   picture: "Pujol Restaurant (40553682022).jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/Pujol_(restaurant)"
   - "https://es.wikipedia.org/wiki/Pujol_(restaurante)"

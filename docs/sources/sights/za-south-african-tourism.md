@@ -8,7 +8,7 @@ urls:
   api: none
   terms: https://www.southafrica.net/za/en/travel/page/terms-and-conditions
 family: tourism-board
-kinds: [beaches-and-swimming, festivals-and-events, historic-hotels-and-restaurants, history-museums, markets, national-parks-and-reserves, natural-landmarks, neighbourhoods, notable-people, parks-and-gardens, regional-drinks, regional-food, science-and-nature-museums, squares-and-streets, towns-and-villages, viewpoints, wildlife, wineries-and-vineyards, world-heritage]
+kinds: [beaches-and-swimming, festivals-and-events, restaurants-and-hotels, history-museums, markets, national-parks-and-reserves, natural-landmarks, neighbourhoods, notable-people, parks-and-gardens, regional-drinks, regional-food, science-and-nature-museums, squares-and-streets, towns-and-villages, viewpoints, wildlife, wineries-and-vineyards, world-heritage]
 tier: regional
 unit: { level: country, code: ZA, name: South Africa }
 row:

@@ -22,7 +22,7 @@ statements:
   address: "Janpath, New Delhi"
   picture: "The Imperial, New Delhi.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/The_Imperial,_New_Delhi"
   - "https://en.wikipedia.org/wiki/Connaught_Place,_New_Delhi"

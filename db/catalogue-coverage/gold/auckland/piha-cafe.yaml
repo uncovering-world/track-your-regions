@@ -20,7 +20,7 @@ statements:
   website: "https://www.aucklandnz.com/explore/aryeh"
   picture: {rule: "the house at 20 Seaview Road with its deck", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://en.wikivoyage.org/wiki/Piha"
   - "https://www.piha.co.nz/troubled-piha-cafe-passes-into-new-hands/"

@@ -18,7 +18,7 @@ statements:
   picture: {rule: "the bar inside Sydney Tower, with the view from its windows", note: "no picture of it was found on Commons in December 2026"}
   outline: {osm: way/1305666252}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/food-and-drink/bar-83-sydney-tower"
   - "https://www.westfield.com.au/sydney/store/LEF9n2rc2pwzNnfElgeVV/bar-83-sydney-tower"

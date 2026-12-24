@@ -23,7 +23,7 @@ statements:
   website: "https://habanacultural.ohc.cu/directorio/museo-del-chocolate/"
   picture: "«Museo del Chocolate» - Mmmm... - panoramio.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
   specialty-museums: {}
 sources:
   - "https://www.openstreetmap.org/node/343277613"

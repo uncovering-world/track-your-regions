@@ -20,7 +20,7 @@ statements:
   picture: "Antara Set Dominguez.jpg"
   outline: {osm: relation/12921862}
 kinds:
-  markets: {}
+  shopping-centres: {}
 sources:
   - "https://en.wikipedia.org/wiki/Antara_Polanco"
   - "https://es.wikipedia.org/wiki/Antara_Fashion_Hall"

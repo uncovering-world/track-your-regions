@@ -17,7 +17,7 @@ statements:
   stood: true
   picture: "El Hijo del Cuervo.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
   live-music-venues: {}
 sources:
   - "https://elhijodelcuervo.com.mx/"

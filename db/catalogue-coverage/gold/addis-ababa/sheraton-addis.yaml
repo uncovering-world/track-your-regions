@@ -19,7 +19,7 @@ statements:
   picture: {value: "Sheraton Hotel, Addis Ababa (2058298419).jpg", note: "in 2007"}
   outline: {osm: way/383637412}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/Sheraton_Addis"
   - "https://en.wikivoyage.org/wiki/Addis_Ababa"

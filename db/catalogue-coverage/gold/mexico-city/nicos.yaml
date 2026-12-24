@@ -18,7 +18,7 @@ statements:
   stood: true
   picture: "Restaurante Nicos 3.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.nicos.mx/"
   - "https://grupoanimal.mx/gastronomia/historias-cocina/restaurante-nicos"

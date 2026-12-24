@@ -8,7 +8,7 @@ urls:
   api: none
   terms: https://eldeber.com.bo/terminos
 family: commercial
-kinds: [world-heritage, national-parks-and-reserves, towns-and-villages, parks-and-gardens, natural-landmarks, places-of-worship, regional-food, historic-hotels-and-restaurants]
+kinds: [world-heritage, national-parks-and-reserves, towns-and-villages, parks-and-gardens, natural-landmarks, places-of-worship, regional-food, restaurants-and-hotels]
 tier: regional
 unit: { level: region, code: BO, name: Santa Cruz Department }
 row:

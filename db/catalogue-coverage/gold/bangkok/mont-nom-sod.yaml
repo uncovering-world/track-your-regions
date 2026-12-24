@@ -16,7 +16,7 @@ statements:
   stood: true
   picture: "Mont nomsod.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
   - "https://www.bkmagazine.com/restaurants/news/best-restaurants-dinsor-road/"

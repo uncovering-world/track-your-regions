@@ -16,7 +16,7 @@ statements:
   stood: true
   picture: {rule: "the old house on Sathorn Road with its garden tables and lights", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.bangkokpost.com/life/social-and-lifestyle/1104812/the-demure-allure-of-baan-khanitha"
   - "https://www.bkmagazine.com/restaurants/news/riverside-chao-phraya-means-alfresco-terraces-sweeping-views-and-cool-drinks-sun/"

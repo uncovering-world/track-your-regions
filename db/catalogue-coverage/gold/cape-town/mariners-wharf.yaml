@@ -21,7 +21,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Mariner's_Wharf"
   picture: "Mariner's Wharf.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.wikidata.org/wiki/Q6764354"
   - "https://en.wikipedia.org/wiki/Mariner's_Wharf"

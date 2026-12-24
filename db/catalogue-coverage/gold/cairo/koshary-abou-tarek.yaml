@@ -18,7 +18,7 @@ statements:
   picture: "Flickr - Gaspa - Cairo, Abou Tarek restourant.jpg"
   outline: {osm: way/767418990}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://egyptianstreets.com/2022/08/31/how-a-cart-in-downtown-cairo-became-the-ultimate-egyptian-koshari-spot/"
   - "https://dailynewsegypt.com/2007/01/10/the-empire-of-rice-and-lentils/"

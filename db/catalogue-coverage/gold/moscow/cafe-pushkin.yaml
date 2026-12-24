@@ -19,7 +19,7 @@ statements:
   website: "https://cafe-pushkin.ru/"
   picture: "Moscow Pouchkine Café 2026-05-19 9130.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://ru.wikipedia.org/wiki/Кафе_Пушкинъ"
   - "https://cafe-pushkin.ru/"

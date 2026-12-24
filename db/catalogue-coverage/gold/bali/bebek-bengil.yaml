@@ -17,7 +17,7 @@ statements:
   picture: "Bebek bengil, Ubud, Bali.JPG"
   outline: {osm: way/512366894}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://bebekbengil.co.id/en/about-us"
   - "https://bebekbengil.co.id/en"

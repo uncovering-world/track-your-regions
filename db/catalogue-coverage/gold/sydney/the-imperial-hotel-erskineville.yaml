@@ -24,7 +24,7 @@ statements:
   picture: "Imperial Hotel December 2021.jpg"
   outline: {osm: way/586000921}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
   live-music-venues: {}
 sources:
   - "https://www.sydney.com/destinations/sydney/inner-sydney/food-and-drink/the-imperial-erskineville"

@@ -29,7 +29,7 @@ statements:
     - {from: "1988", source: "https://tr.wikipedia.org/wiki/Çiçek_Pasajı"}
   picture: "Istanbul Çiçek Pasajı - Cité de Pera.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
   architecture: {}
 sources:
   - "https://en.wikipedia.org/wiki/Çiçek_Pasajı"

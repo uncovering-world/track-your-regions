@@ -29,7 +29,6 @@ statements:
   picture: "Coppelia Havanna 2022-12-15.jpg"
   outline: {osm: relation/19895834}
 kinds:
-  historic-hotels-and-restaurants: {}
   architecture: {}
 sources:
   - "https://en.wikipedia.org/wiki/Coppelia_(ice_cream_parlor)"

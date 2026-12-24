@@ -16,7 +16,7 @@ statements:
   visible: something
   picture: {rule: "the front of the restaurant on Glebe Point Road, or a platter of its injera", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.sydney.com/destinations/sydney/inner-sydney/glebe/food-and-drink/jambo-jambo-africa"
   - "https://concreteplayground.com/sydney/restaurants/jambo-jambo-africa"

@@ -26,7 +26,7 @@ statements:
   picture: "Hydro Majestic.jpg"
   outline: {osm: way/483788868}
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/Hydro_Majestic_Hotel"
   - "https://www.worldsapart.club/independents/hydromajestic/experiences/the-hydro-majestic-history-tour"

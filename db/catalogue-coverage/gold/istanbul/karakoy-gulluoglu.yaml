@@ -17,7 +17,7 @@ statements:
   stood: true
   picture: {rule: "The counter of Karaköy Güllüoğlu with its trays of baklava, or its front on Kemankeş Caddesi", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
   shops: {}
 sources:
   - "https://www.inyourpocket.com/turkey/istanbul/venues/karakoy-gulluoglu"

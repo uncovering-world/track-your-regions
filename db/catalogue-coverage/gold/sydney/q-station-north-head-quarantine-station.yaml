@@ -35,7 +35,6 @@ statements:
   outline: {osm: relation/2070299}
 kinds:
   historical-sites: {}
-  historic-hotels-and-restaurants: {}
 sources:
   - "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/accommodation/q-station"
   - "https://en.wikipedia.org/wiki/North_Head_Quarantine_Station"

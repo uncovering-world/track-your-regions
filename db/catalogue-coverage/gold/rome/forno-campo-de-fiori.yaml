@@ -13,7 +13,7 @@ statements:
   address: Piazza Campo de' Fiori 22, Rome
   stood: true
 kinds:
-  historic-hotels-and-restaurants: {}
+  shops: {}
 sources:
   - https://www.turismoroma.it/it/accoglienza/forno-di-campo-de-fiori
   - https://www.openstreetmap.org/node/10074889578

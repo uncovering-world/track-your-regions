@@ -20,7 +20,7 @@ statements:
   stood: true
   picture: "ConfeitariaNacional.png"
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
   shops: {}
 sources:
   - "https://pt.wikipedia.org/wiki/Confeitaria_Nacional"

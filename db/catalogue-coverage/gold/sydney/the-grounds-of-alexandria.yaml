@@ -16,7 +16,7 @@ statements:
   website: https://thegrounds.com.au/
   picture: {rule: "the garden or the front of 2 Huntley Street, Alexandria, with the name The Grounds", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://concreteplayground.com/sydney/cafes/the-grounds-of-alexandria"
   - "https://thegrounds.com.au/about-us/"

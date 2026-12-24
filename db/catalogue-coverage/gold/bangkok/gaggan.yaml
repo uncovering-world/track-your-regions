@@ -19,7 +19,7 @@ statements:
   stood: true
   picture: {rule: "the restaurant in Sukhumvit Soi 31, its counter or a course served there", note: "the only picture found on Commons in December 2026 is the cover of the menu of the first house"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/Gaggan"
   - "https://gaggan.com/"

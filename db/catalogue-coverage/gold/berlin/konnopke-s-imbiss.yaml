@@ -28,7 +28,7 @@ statements:
   wikipedia_url: https://de.wikipedia.org/wiki/Konnopke’s_Imbiß
   picture: "Berlin Konnopke’s Imbiß.jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.konnopke-imbiss.de/en/"
   - "https://de.wikipedia.org/wiki/Konnopke’s_Imbiß"

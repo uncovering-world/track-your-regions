@@ -17,7 +17,7 @@ statements:
   stood: true
   picture: {value: "Galata Köprüsü -İstanbul (Hamdi restaurant balkonundan ) - panoramio.jpg", note: "the view from its balcony, taken in April 2010; no picture of the restaurant itself was found"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://hamdi.com.tr/"
   - "https://www.inyourpocket.com/turkey/istanbul/venues/hamdi"

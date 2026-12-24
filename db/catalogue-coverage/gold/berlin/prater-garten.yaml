@@ -32,7 +32,7 @@ statements:
   picture: "PRATERGARTEN BIER GARTEN NEAR TO ELBERWALDER STRASSE U BAHN STATION BERLIN GERMANY JUNE 2013 (9061004120).jpg"
   outline: {osm: way/56919250}
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
 sources:
   - "https://de.wikipedia.org/wiki/Prater_(Berlin)"
   - "https://www.pratergarten.de/"

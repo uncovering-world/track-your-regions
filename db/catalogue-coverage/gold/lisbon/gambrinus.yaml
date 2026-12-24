@@ -24,7 +24,7 @@ statements:
   stood: true
   picture: {rule: "the front or a room of the restaurant", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
 sources:
   - "https://www.gambrinuslisboa.com/"
   - "https://lojascomhistoria.pt/lojas/gambrinus"

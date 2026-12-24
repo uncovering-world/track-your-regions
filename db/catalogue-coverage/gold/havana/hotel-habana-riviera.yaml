@@ -35,7 +35,7 @@ statements:
   wikipedia_url: "https://en.wikipedia.org/wiki/Hotel_Habana_Riviera"
   picture: "Hotel Riviera (525406392).jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-hotels: {}
   architecture: {}
 sources:
   - "https://en.wikipedia.org/wiki/Hotel_Habana_Riviera"

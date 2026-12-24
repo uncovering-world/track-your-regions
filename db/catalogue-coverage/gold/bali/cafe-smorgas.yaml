@@ -15,7 +15,7 @@ statements:
   address: "Jalan Danau Tamblingan 56, Sanur"
   picture: {rule: "The café from the street", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://scandasia.com/cafe-smorgas-in-sanur-from-a-swedish-dream-to-a-balinese-reality/"
   - "https://thehoneycombers.com/bali/best-cafes-in-sanur/"

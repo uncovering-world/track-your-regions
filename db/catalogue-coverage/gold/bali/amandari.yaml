@@ -18,7 +18,7 @@ statements:
   picture: {rule: "The curved pool above the valley", note: "no picture of it was found on Commons in December 2026"}
   outline: {osm: way/598491172}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://id.wikipedia.org/wiki/Amandari"
   - "https://www.aman.com/resorts/amandari/story"

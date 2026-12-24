@@ -16,7 +16,7 @@ statements:
   wikipedia_url: https://en.wikipedia.org/wiki/Techno_Mart
   picture: {rule: "The tower or a sales floor of the house at Gangbyeon station", note: "no picture of it was found on Commons in December 2026, only one of its car park"}
 kinds:
-  markets: {}
+  shopping-centres: {}
 sources:
   - "https://www.openstreetmap.org/way/175320352"
   - "https://ko.wikipedia.org/wiki/테크노마트"

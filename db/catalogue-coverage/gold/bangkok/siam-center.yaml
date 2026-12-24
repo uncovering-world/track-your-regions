@@ -18,7 +18,7 @@ statements:
   stood: {from: "1973-01-29", source: "https://th.wikipedia.org/wiki/สยามเซ็นเตอร์", note: "opened"}
   picture: "Siam Center 20261105.jpg"
 kinds:
-  markets: {}
+  shopping-centres: {}
 sources:
   - "https://en.wikipedia.org/wiki/Siam_Center"
   - "https://th.wikipedia.org/wiki/สยามเซ็นเตอร์"

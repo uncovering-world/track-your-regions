@@ -32,7 +32,7 @@ statements:
   stood: {from: "1787", source: "https://en.wikipedia.org/wiki/Seteais_Palace"}
   picture: "Palácio de Seteais 2013 10.JPG"
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-hotels: {}
 sources:
   - "https://en.wikipedia.org/wiki/Seteais_Palace"
   - "https://pt.wikipedia.org/wiki/Palácio_de_Seteais"

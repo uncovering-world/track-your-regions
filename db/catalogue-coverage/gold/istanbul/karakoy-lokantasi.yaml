@@ -16,7 +16,7 @@ statements:
   stood: true
   picture: {rule: "The tiled dining room of Karaköy Lokantası", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.inyourpocket.com/turkey/istanbul/venues/karakoy-lokantasi"
   - "https://istanbultourstudio.com/things-to-do/karakoy-lokantasi"

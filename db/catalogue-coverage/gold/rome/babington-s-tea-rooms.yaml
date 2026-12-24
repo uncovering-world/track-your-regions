@@ -17,7 +17,7 @@ statements:
   founded: {from: "1893", source: "https://en.wikipedia.org/wiki/Babington%27s_tea_room", note: "by Isabel Cargill and Anna Maria Babington, in Via dei Due Macelli; it moved here later"}
   stood: {from: "17XX", source: "https://en.wikipedia.org/wiki/Babington%27s_tea_room", note: "the 18th-century building whose ground floor it is in"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  historic-cafes-and-bars: {}
 sources:
   - https://en.wikipedia.org/wiki/Babington%27s_tea_room
   - https://it.wikipedia.org/wiki/Sala_da_t%C3%A8_Babington%27s

@@ -8,7 +8,7 @@ urls:
   api: none
   terms: https://www.bkmagazine.com/terms-of-service/
 family: commercial
-kinds: [places-of-worship, regional-food, historic-hotels-and-restaurants, neighbourhoods, markets, squares-and-streets]
+kinds: [places-of-worship, regional-food, restaurants-and-hotels, neighbourhoods, markets, squares-and-streets]
 tier: regional
 unit: { level: city, code: TH, name: Bangkok }
 row:

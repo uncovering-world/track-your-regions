@@ -20,7 +20,7 @@ statements:
   stood: {from: "1900", source: "https://manteigaria.com/as-nossas-fabricas/chiado/"}
   picture: "Lisboa, Portugal (40934784082).jpg"
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://manteigaria.com/as-nossas-fabricas/chiado/"
   - "https://manteigaria.com/en/sobre/"

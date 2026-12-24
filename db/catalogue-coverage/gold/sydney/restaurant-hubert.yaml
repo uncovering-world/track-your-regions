@@ -15,7 +15,7 @@ statements:
   website: https://swillhouse.com/venues/restaurant-hubert/
   picture: {rule: "the dining room or the stair of the restaurant at 15 Bligh Street", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/food-and-drink/restaurant-hubert"
   - "https://concreteplayground.com/sydney/restaurants/restaurant-hubert"

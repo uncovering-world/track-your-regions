@@ -20,7 +20,7 @@ statements:
   picture: "Siam Paragon 06.23.jpg"
   outline: {osm: way/781138575}
 kinds:
-  markets: {}
+  shopping-centres: {}
 sources:
   - "https://en.wikipedia.org/wiki/Siam_Paragon"
   - "https://th.wikipedia.org/wiki/สยามพารากอน"

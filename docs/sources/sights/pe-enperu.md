@@ -8,7 +8,7 @@ urls:
   api: none
   terms: none
 family: commercial
-kinds: [archaeology, natural-landmarks, towns-and-villages, hiking-trails-and-walks, viewpoints, world-heritage, cultural-landscapes, markets, iconic-transport, regional-food, historic-hotels-and-restaurants]
+kinds: [archaeology, natural-landmarks, towns-and-villages, hiking-trails-and-walks, viewpoints, world-heritage, cultural-landscapes, markets, iconic-transport, regional-food, restaurants-and-hotels]
 tier: regional
 unit: { level: country, code: PE, name: Peru }
 row:

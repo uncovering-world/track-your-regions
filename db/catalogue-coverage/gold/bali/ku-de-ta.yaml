@@ -17,7 +17,7 @@ statements:
   picture: "Seminyak Kudeta.JPG"
   outline: {osm: way/436831604}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.nowbali.co.id/25-years-of-ku-de-ta-balis-pioneering-beach-club-celebrates-significant-milestone/"
   - "https://thehoneycombers.com/bali/best-beach-clubs-bali-swim-sun-drink-eat/"

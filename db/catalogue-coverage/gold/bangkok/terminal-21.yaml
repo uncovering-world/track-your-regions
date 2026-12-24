@@ -19,7 +19,7 @@ statements:
   stood: {from: "2011-10-11", source: "https://th.wikipedia.org/wiki/เทอร์มินอล_21_อโศก", note: "opened"}
   picture: "Terminal 21 Asok Bangkok 20202021.jpg"
 kinds:
-  markets: {}
+  shopping-centres: {}
 sources:
   - "https://th.wikipedia.org/wiki/เทอร์มินอล_21_อโศก"
   - "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"

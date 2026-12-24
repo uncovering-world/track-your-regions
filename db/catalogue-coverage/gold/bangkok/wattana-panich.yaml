@@ -15,7 +15,7 @@ statements:
   stood: true
   picture: {rule: "the great pan of simmering beef at the door of the shophouse", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.eatingthaifood.com/restaurants/thai-beef-noodles-wattana-panich-ekkamai/"
   - "https://www.visitthailandtoday.com/restaurants/bangkok/wattana-panich"

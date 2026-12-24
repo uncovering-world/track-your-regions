@@ -15,7 +15,7 @@ statements:
   address: "Jalan Raya Sanggingan 88X, Kedewatan, Ubud"
   picture: {rule: "The open front with its smoking grill", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://en.wikivoyage.org/wiki/Ubud"
   - "https://lokasibali.com/lokasi/naughty-nuri-s-ubud"

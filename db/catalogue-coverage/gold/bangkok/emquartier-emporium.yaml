@@ -23,7 +23,7 @@ statements:
   picture: "EmQuartier 20240915.jpg"
   outline: {osm: way/318785712}
 kinds:
-  markets: {}
+  shopping-centres: {}
 sources:
   - "https://en.wikipedia.org/wiki/EmQuartier"
   - "https://th.wikipedia.org/wiki/เอ็มควอเทียร์"

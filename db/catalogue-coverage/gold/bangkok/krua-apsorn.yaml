@@ -18,7 +18,7 @@ statements:
   stood: true
   picture: {rule: "the shop front of the house in Dinso Road", note: "no picture of it was found on Commons in December 2026"}
 kinds:
-  historic-hotels-and-restaurants: {}
+  restaurants-and-hotels: {}
 sources:
   - "https://www.bkmagazine.com/restaurants/news/best-restaurants-dinsor-road/"
   - "https://www.matichon.co.th/prachachuen/daily-column/news_1670865"
