@@ -1560,6 +1560,7 @@ The project's workflows are skills, one `SKILL.md` each in `.claude/skills/<name
 | `/review-pr` | Review PR comments — analyzes, categorizes, creates action plan |
 | `/pr-comments-analyze` | Deep analysis of PR review comments with draft replies |
 | `/pr-comments-reply` | Post replies to addressed PR comments |
+| `/split-work` | Turn a pile of changes built in one checkout into separate branches and pull requests, with nothing lost; not for work that starts from an issue |
 | `/pr-changes-amend` | Fold review fixes into original commits for clean history |
 | `/security-check` | Quick pre-commit security scan of changed files |
 | `/security-review [file]` | Deep security review of a specific file or module |
