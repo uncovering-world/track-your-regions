@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: badaling
+ids: {wikidata: Q798826}
+statements:
+  name: Badaling
+  alias: [Badaling Great Wall, Great Wall at Badaling, 八达岭长城, Badaling Changcheng, 八达岭]
+  shape: line
+  length_km: {value: 3.74, source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/badaling.htm", note: "the part restored and open, with 19 towers; the Chinese article has 3,741 m. The whole section is 12 km with 43 towers"}
+  location: {lat: 40.35428, lon: 116.00649}
+  placed_in: China > Beijing
+  part_of: {value: great-wall-of-china, role: component, source: "https://zh.wikipedia.org/wiki/长城", note: "one of the three places of the World Heritage property, 438-001"}
+  construction:
+    - {until: "1505", source: "https://zh.wikipedia.org/wiki/八达岭", note: "Hongzhi 18; the same article and the English one also have 1504"}
+    - {from: "1539", until: "1539", source: "https://zh.wikipedia.org/wiki/八达岭", note: "the tablet over the east gate of the fort"}
+    - {from: "1582", until: "1582", source: "https://zh.wikipedia.org/wiki/八达岭", note: "the tablet over the west gate"}
+  use:
+    - {value: border defence, from: "1505", until: "1644", source: "https://en.wikipedia.org/wiki/Great_Wall_of_China", note: "the end is that of the whole wall"}
+    - {value: sight open to visitors, from: "1957", source: "https://en.wikipedia.org/wiki/Badaling", note: "the first section of the wall to open to tourists"}
+  access: {value: open, source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/badaling.htm", note: "as of late 2026: November to March 7:30-17:00, last entry 16:00, 35 yuan; April to October 6:30-17:00, last entry 16:30, 40 yuan. Under 18 and over 60 free; students half price by the city's page of 2024 (https://english.beijing.gov.cn/specials/ticketing/attractions/202407/t20240717_3751609.html). No more than 65,000 people a day: booked up to 15 days ahead on the wall's WeChat account 八达岭长城, paid by WeChat only. With the cable car to North Tower 7 135 yuan one way and 175 both ways in winter, with the pulley 115 and 155; under 1.2 m free on the cable car. On the south side a ground cable car goes to South Tower 4. In summer 5 yuan more. At night from 30 April to 6 October in 2026, 18:30-22:00, last entry 21:00, 198 yuan, 298 with the cable car up, 100 more on weekends and holidays"}
+  visible: something
+  address: "Badaling Town, Yanqing District, Beijing"
+  website: "http://www.badaling.cn"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Badaling"
+  stood: {from: "1505", source: "https://zh.wikipedia.org/wiki/八达岭"}
+  picture: "GreatWall Badaling.jpg"
+  line: {osm: relation/17213433}
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Badaling"
+  - "https://zh.wikipedia.org/wiki/八达岭"
+  - "https://de.wikipedia.org/wiki/Badaling"
+  - "https://zh.wikipedia.org/wiki/长城"
+  - "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+  - "https://zh.wikipedia.org/wiki/中国长城博物馆"
+  - "https://www.travelchinaguide.com/china_great_wall/scene/beijing/badaling.htm"
+  - "https://english.beijing.gov.cn/specials/ticketing/attractions/202407/t20240717_3751609.html"
+  - "https://english.beijing.gov.cn/travellinginbeijing/events/202604/t20260424_4608135.html"
+  - "https://www.bjnews.com.cn/detail/1797966244189304.html"
+unmodelled: []
+notes: |
+  The most visited section, about 70 km from the centre, with the easiest way there and the biggest crowds. It
+  guarded the way to the pass of Juyongguan, south of it.
+  Its middle is a fort with a gate in the east and one in the west. The north side has twelve towers and is the
+  steeper, with North Tower 8, 1,015 m above the sea, as its top; the south side has seven and is quieter.
+  Restored from 1952 with money of the central government, and with gifts after the call of 1984 "Love our China,
+  repair our Great Wall", which paid for more than 6 km of wall in all.
+  Richard Nixon came on 24 February 1972; Queen Elizabeth II, Nelson Mandela and Barack Obama came too. The road
+  race of the Olympic Games of 2008 passed through its gates.
+  Trains run from Beijing North and Qinghe to the station Badaling Great Wall, 16 to 31 yuan; bus 877 leaves from
+  Beitucheng, 12 yuan. Night visitors ride the cable car only up.
+  The China Great Wall Museum beside it opened on 6 September 1994, shut on 6 April 2022 and opened again in a new
+  house on 24 October 2026.
+  On 31 December 2026 drums are to be beaten here for the new year.
+  A national monument since 1961.

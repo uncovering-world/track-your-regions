@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dingling
+ids: {wikidata: Q11087810}
+statements:
+  name: Dingling
+  alias: [Dingling Tomb, Ding Mausoleum, Ming Dingling, 定陵, 明定陵, Dingling Museum]
+  shape: area
+  location: {lat: 40.295, lon: 116.21583}
+  placed_in: China > Beijing
+  part_of: {value: ming-tombs, role: component, source: "https://zh.wikipedia.org/wiki/明定陵"}
+  commemorates:
+    - {value: Q10061, source: "https://zh.wikipedia.org/wiki/明定陵"}
+    - {value: Q4844452, source: "https://zh.wikipedia.org/wiki/明定陵"}
+    - {value: Q4844450, source: "https://zh.wikipedia.org/wiki/明定陵"}
+  construction: {from: "1584-11", until: "1590-06", source: "https://zh.wikipedia.org/wiki/明定陵", note: "the months are of the Chinese calendar"}
+  use:
+    - {value: tomb of the Wanli Emperor and his two empresses, from: "1620", source: "https://zh.wikipedia.org/wiki/明定陵", note: "buried on the third day of the tenth month"}
+    - {value: museum, from: "1959-10-01", source: "https://zh.wikipedia.org/wiki/明定陵", note: "founded a day earlier"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/beijing/ming_tomb.htm", note: "page of 23 July 2026: November to March 8:30-17:00, 40 yuan; April to October 8:00-17:30, 60; the ticket of all four sights 100 and 130. Half for students and children of 6 to 25, free from 60, under 6 and under 1.2 m (https://english.beijing.gov.cn/specials/ticketing/attractions/202407/t20240719_3753671.html)"}
+  visible: something
+  address: "Shisanling Town, Changping District, Beijing"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/明定陵"
+  stood: {from: "1590", source: "https://zh.wikipedia.org/wiki/明定陵"}
+  picture: "Dingling Mausoleum after snow2022.jpg"
+  outline: {osm: way/42653023}
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/明定陵"
+  - "https://zh.wikipedia.org/wiki/明十三陵"
+  - "https://en.wikipedia.org/wiki/Ming_tombs"
+  - "https://www.travelchinaguide.com/attraction/beijing/ming_tomb.htm"
+  - "https://english.beijing.gov.cn/specials/ticketing/attractions/202407/t20240719_3753671.html"
+unmodelled: []
+notes: |
+  The only tomb of the thirteen whose grave has been opened: five stone vaults 27 m under the mound, 1,195 sq m,
+  with great doors of stone, one of 14 tons. Above ground stand the gate, the tower and the ring wall; the great
+  halls are gone, only their bases are left.
+  Wanli had it built at a cost of eight million ounces of silver, was done with it at 28 and lay in it 30 years
+  later.
+  **The dig, 1956 to 1958.** The historian Wu Han, a deputy mayor, and Guo Moruo asked for Changling; Zheng
+  Zhenduo and the archaeologist Xia Nai were against, and Zhou Enlai allowed it. Xia Nai directed and his pupil
+  Zhao Qichang dug.
+  Trenches were cut from May 1956, the great door was opened on 19 September 1957, and the clearing ended in July
+  1958.
+  **What was lost.** The silks hardened and rotted in the air, for nobody knew how to keep them. The
+  coffins of the emperor and the empresses were destroyed after they had come out. On 24 August 1966, in the
+  Cultural Revolution, rebels among the museum's own staff dragged the bones of all three before the gate and burnt
+  them. China has since dug no emperor's tomb by choice.
+  About 3,000 things came out, among them a crown of gold wire and the empresses' phoenix crowns. They have lain
+  in a store under the ground since the end of 2014.
+  The second empress, Xiaojing, mother of the next emperor, was moved here in 1620 from a grave of a lower rank.

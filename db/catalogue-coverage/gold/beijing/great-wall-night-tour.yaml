@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: great-wall-night-tour
+statements:
+  name: Night visit to the Great Wall
+  alias: [Great Wall night tour]
+  is_class: true
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://www.travelchinaguide.com/simatai-great-wall-at-night.htm"}
+  held_at:
+    - {value: simatai, source: "https://www.travelchinaguide.com/simatai-great-wall-at-night.htm", note: "the first to open in the evening, and all year"}
+    - {value: badaling, source: "https://english.beijing.gov.cn/travellinginbeijing/events/202604/t20260424_4608135.html", note: "from 30 April to 6 October in 2026"}
+    - {value: mutianyu, source: "https://english.beijing.gov.cn/latest/news/202606/t20260630_4738683.html", note: "in summer; in 2026 from 25 June"}
+    - {value: juyongguan, source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/juyongguan.htm", note: "from 29 April to 15 October"}
+  season_rule: {value: "at Simatai every evening of the year; at Badaling, Mutianyu and Juyongguan only from spring or summer to October", source: "https://www.travelchinaguide.com/simatai-great-wall-at-night.htm", note: "Simatai's hours for every month; the season of the others is at their lines above"}
+  picture: {rule: "a picture of the lit wall seen from the wall itself or from Gubei Water Town, with its towers", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.travelchinaguide.com/simatai-great-wall-at-night.htm"
+  - "https://www.travelchinaguide.com/china_great_wall/scene/beijing/simatai.htm"
+  - "https://www.travelchinaguide.com/china_great_wall/scene/beijing/juyongguan.htm"
+  - "https://www.travelchinaguide.com/china_great_wall/scene/beijing/mutianyu.htm"
+  - "https://www.travelchinaguide.com/china_great_wall/scene/beijing/badaling.htm"
+  - "https://english.beijing.gov.cn/travellinginbeijing/events/202604/t20260424_4608135.html"
+  - "https://english.beijing.gov.cn/latest/news/202606/t20260630_4738683.html"
+  - "https://www.mutianyugreatwall.com/cndetailcon3407"
+unmodelled:
+  - fact: "Evening visits to the Great Wall at Simatai began before those at Badaling, Mutianyu and Juyongguan, but no page read gives the first year"
+    class: first-date
+    missing: "a first date for an activity that is no event"
+notes: |
+  The wall lit by lamps, with the lights of Gubei Water Town below. In winter only Simatai is open at night; its
+  hours and prices are in its own file. No page gives one rule for all four, so the visit states none. At Simatai in
+  winter the sun has set before the evening opens; from February to October one can catch the sunset by going up
+  early.
+  Badaling asks 198 yuan, or 298 with the cable car up, and 100 more on weekends, and shows Towers North 4 to
+  South 4; Mutianyu 200 with bus and cable car, Towers 10 to 15; Juyongguan has martial arts and acrobats, Towers 1
+  to 2, and its page gives no price of its own for the evening.
+  Bad weather calls a visit off, as at Mutianyu on 25 August 2026.

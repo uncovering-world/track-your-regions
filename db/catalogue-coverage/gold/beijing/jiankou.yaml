@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jiankou
+ids: {wikidata: Q1688894}
+statements:
+  name: Jiankou
+  alias: [Jiankou Great Wall, Great Wall at Jiankou, Arrow Nock, 箭扣长城, Jiankou Changcheng]
+  shape: line
+  length_km: {value: 7.85, source: "https://www.bjnews.com.cn/detail/1720180768129506.html", note: "from the Ox Horn Edge to the Nine-Eyed Tower, by the report on its repair; the English and the Chinese article and travelchinaguide have 20 km for the same stretch, the German one 9.3"}
+  location: {value: {lat: 40.4555, lon: 116.52549}, source: "https://en.wikipedia.org/wiki/Jiankou", note: "the point of the German article lies some 5 km further west"}
+  placed_in: China > Beijing
+  part_of: {value: great-wall-of-china, role: section, source: "https://en.wikipedia.org/wiki/Jiankou"}
+  construction:
+    - {from: "1368", until: "1644", source: "https://en.wikipedia.org/wiki/Jiankou", note: "begun in 1368 and rebuilt through the whole of the Ming"}
+    - {from: "1568", until: "1572", source: "https://en.wikipedia.org/wiki/Mutianyu", note: "the campaign of Qi Jiguang on the walls north of the capital; that he rebuilt this one is told at https://www.travelchinaguide.com/china_great_wall/scene/beijing/jiankou.htm. Dated stones show that the wall here was built from west to east over nearly 45 years, by the district's office (https://www.bjnews.com.cn/detail/1789370307019448.html)"}
+  use: {value: border defence, from: "1368", until: "1644", source: "https://en.wikipedia.org/wiki/Great_Wall_of_China", note: "the end is that of the whole wall"}
+  access: {value: restricted, source: "https://www.chinahighlights.com/greatwall/section/jiankou-greatwall.htm", note: "not opened to visitors and with no ticket. Watchmen stood at some of the ways up in 2023, when a rescuer died there on 1 March, and climbing was then forbidden and fined (https://www.chinanews.com.cn/sh/2023/03-03/9964154.shtml). Beijing's law of 1 March 2026 does not expressly forbid one person's climb: it lets electronic fences warn him and talk him out of it, and punishes organised groups on closed wall, carving and fire (https://www.bjnews.com.cn/detail/1772271615129985.html). The villages keep checkpoints, and one comes in by appointment with the villagers. Hiking clubs still sold walks here in December 2026, and the village of Xizhazi has taken 20 yuan at its gate (https://www.travelchinaguide.com/china_great_wall/scene/beijing/jiankou.htm). The district means to open it as a visitor area by 2029 (https://news.bjd.com.cn/2026/12/16/12069117.shtml)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jiankou"
+  stood: {from: "1368", source: "https://en.wikipedia.org/wiki/Jiankou"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Jiankou", note: "never kept up; many stretches are badly broken. Since when, no page says"}
+  picture: "Jiankou 2006.jpg"
+  line: [{osm: way/89623082}, {osm: way/89632288}, {osm: way/184635505}, {osm: way/1147959548}, {osm: way/1147959550}, {osm: way/89612499}]
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jiankou"
+  - "https://zh.wikipedia.org/wiki/箭扣长城"
+  - "https://de.wikipedia.org/wiki/Jiankou"
+  - "https://en.wikipedia.org/wiki/Mutianyu"
+  - "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+  - "https://www.travelchinaguide.com/china_great_wall/scene/beijing/jiankou.htm"
+  - "https://www.chinahighlights.com/greatwall/section/jiankou-greatwall.htm"
+  - "https://www.chinanews.com.cn/sh/2023/03-03/9964154.shtml"
+  - "https://www.bjnews.com.cn/detail/1720180768129506.html"
+  - "https://www.bjnews.com.cn/detail/1761542151129809.html"
+  - "https://www.bjnews.com.cn/detail/1789370307019448.html"
+  - "https://www.bjnews.com.cn/detail/1772271615129985.html"
+  - "https://news.bjd.com.cn/2026/12/16/12069117.shtml"
+  - "https://www.beijinghikers.com/hike-in-beijing/view/2260/jiankou-zhengbei-tower-great-wall-4/"
+unmodelled: []
+notes: |
+  The wild wall of the photographs: white dolomite on a ridge with cliffs on both sides, broken and overgrown. The
+  ridge sags like the notch of an arrow, hence the name. Its marks from east to west are the Ox Horn Edge, Zhengbei
+  Tower, the Sky Stair, the tower called Eagle Flies Facing Upward, and the Beijing Knot, where three walls meet; the
+  Nine-Eyed Tower is its northern end.
+  **It kills people.** Walkers died here in 2009, 2014 and 2018, and in 2023 a man who had come to rescue others.
+  It is being made safe piece by piece since 2016 with old bricks and without making it look new: 4,520 m in the
+  first four goes. The fifth piece, 915 m from the Ox Horn Edge to Zhengbei Tower, was to be done by the end of
+  October 2026; the sixth, 917 m, begins in 2027 and is to end late in 2028. The diggers found stone mines, heated
+  beds and, in 2025, an iron cannon of the fifth year of Chongzhen.
+  The Nine-Eyed Tower and its fort were mended in 2015, which by the German article changed their look a good deal.
+  Qi Jiguang's wall is told by a travel guide; the articles have only the Ming.
+  One gets there from the village of Xizhazi in the north: bus 916 Express and then H25, at 11:30 and 16:30.

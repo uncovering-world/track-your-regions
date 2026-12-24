@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mutianyu-toboggan
+statements:
+  name: Mutianyu toboggan
+  alias: [Mutianyu Toboggan, Mutianyu Great Wall Slide, Mutianyu Great Wall Toboggan]
+  shape: line
+  length_km: {value: 1.58, source: "https://www.travelchinaguide.com/mutianyu-great-wall-toboggan-cable-car.htm", note: "one way, downhill only, about five minutes"}
+  placed_in: {value: China > Beijing, source: "https://www.travelchinaguide.com/mutianyu-great-wall-toboggan-cable-car.htm"}
+  within: {value: mutianyu, source: "https://www.travelchinaguide.com/mutianyu-great-wall-toboggan-cable-car.htm", note: "from between Towers 5 and 6 down to the south ticket check"}
+  use: {value: sledge run for visitors, source: "https://www.travelchinaguide.com/mutianyu-great-wall-toboggan-cable-car.htm", note: "no page read gives the year it opened"}
+  access: {value: open, source: "https://www.travelchinaguide.com/mutianyu-great-wall-toboggan-cable-car.htm", note: "page of 8 December 2026: 16 November to 15 March 8:00-17:30; 16 March to 15 November 7:30-18:00, weekends to 18:30. 100 yuan down only, 140 with the chairlift up, on top of the wall's own ticket; no lower price for children or the old, under 1.2 m free. Children under 10 ride with an adult; people over 60 or with high blood pressure or a weak heart are advised against it. Shut in rain, even in a light drizzle (https://www.travelchinaguide.com/china_great_wall/scene/beijing/mutianyu.htm). A cable car ticket is not valid here, as another firm runs it (https://www.mutianyugreatwall.com/cnInformation)"}
+  visible: something
+  website: "https://www.mutianyugreatwall.com"
+  stood: true
+  picture: "Toboggan ride at Mutianyu section of Great Wall of China.jpg"
+  line: {osm: way/86113556}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://www.travelchinaguide.com/mutianyu-great-wall-toboggan-cable-car.htm"
+  - "https://www.travelchinaguide.com/china_great_wall/scene/beijing/mutianyu.htm"
+  - "https://www.mutianyugreatwall.com/cnInformation"
+  - "https://en.wikipedia.org/wiki/Mutianyu"
+  - "https://en.wikivoyage.org/wiki/Beijing/Huairou"
+unmodelled: []
+notes: |
+  A sledge run from the wall down to the valley. One sits alone or with a child, and sets the speed with a stick:
+  forward to go, back to brake. The run falls 100 m. Keep a distance from the rider in front.
+  One comes up by the open chairlift, 550 m long, which ends at the same place, or on foot. A ticket for both ways
+  on the chairlift is good for either on the way down.
+  The run is dated by no page read, in Chinese, English or German, nor on the sight's own site, so it stands
+  without a year.

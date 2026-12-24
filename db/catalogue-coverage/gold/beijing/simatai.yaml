@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: simatai
+ids: {wikidata: Q2287033}
+statements:
+  name: Simatai
+  alias: [Simatai Great Wall, Great Wall at Simatai, 司马台长城, Simatai Changcheng]
+  shape: line
+  length_km: {value: 5.4, source: "https://en.wikipedia.org/wiki/Simatai", note: "the whole section; about 1.5 km of it was open until the autumn of 2026"}
+  location: {lat: 40.65914, lon: 117.28176}
+  placed_in: China > Beijing
+  part_of: {value: great-wall-of-china, role: section, source: "https://en.wikipedia.org/wiki/Simatai"}
+  construction:
+    - {from: "0550", until: "0577", source: "https://en.wikipedia.org/wiki/Simatai", note: "of the Northern Qi; the bounds are the dynasty's"}
+    - {from: "1368", until: "1398", source: "https://en.wikipedia.org/wiki/Simatai", note: "rebuilt in the reign of the first Ming emperor, whose years are at https://www.travelchinaguide.com/china_great_wall/scene/beijing/juyongguan.htm"}
+    - {from: "1568", until: "1572", source: "https://en.wikipedia.org/wiki/Mutianyu", note: "the campaign of Qi Jiguang on the walls north of the capital; that he rebuilt this one is told at https://www.travelchinaguide.com/china_great_wall/scene/beijing/simatai.htm. Some bricks carry the year Wanli 5, 1577 (https://www.thepaper.cn/newsDetail_forward_9270943)"}
+  use:
+    - {value: border defence, from: "1398~", until: "1644", source: "https://en.wikipedia.org/wiki/Great_Wall_of_China", note: "the end is that of the whole wall"}
+    - {value: sight open to visitors, from: "1990", until: "2010-06", source: "https://artsandculture.google.com/asset/open-period-of-simatai-great-wall-simatai-great-wall/qQE31KzcDeITrg", note: "passed by the city's heritage office in 1989 and opened in 1990, by the text of the sight; the end is in the English article"}
+    - {value: sight open to visitors, from: "2014-01-01", source: "https://de.wikipedia.org/wiki/Simatai", note: "on trial, officially from 1 October 2014"}
+  closure: {from: "2010-06", until: "2014-01-01", source: "https://de.wikipedia.org/wiki/Simatai", note: "the month is in the English article"}
+  access: {value: open, source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/simatai.htm", note: "page of 9 December 2026: 9:00-17:00, last entry 16:10; 40 yuan, free under 18 and over 60; with the cable car 150 one way and 220 both ways, with Gubei Water Town 170, or 260 and 320 with the cable car. Booked by name at least 24 hours and up to 10 days ahead on the WeChat account of Beijing WTown. Children under 1.2 m ride free, those to 1.5 m for 70 or 110. Only the eastern side is open, Towers 1 to 10, and since October 2026 to 12, by the owner (https://www.wtown.com/pc/about/details.html?id=2448); the western side is shut as unsafe. In the evening, all year, Towers 5 and 6 only, up and down by cable car: November to April 17:30-20:10, Friday and Saturday to 20:40; May to October 18:30, or 18:00 by the page on the day, to 21:40. 280 yuan with Gubei Water Town, 160 for children of 1.2 to 1.5 m, 200 for people from 60 and under 16, 120 for guests of the town's hotels; booked a day ahead (https://www.travelchinaguide.com/simatai-great-wall-at-night.htm, 30 November 2026)"}
+  visible: something
+  address: "Simatai Village, Gubeikou Town, Miyun District, Beijing"
+  website: "https://www.wtown.com"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Simatai"
+  stood: {from: "1398~", source: "https://en.wikipedia.org/wiki/Simatai", note: "the wall of today, by the end of the reign of the first Ming emperor, 1368 to 1398; much of it is of the campaign of Qi Jiguang"}
+  picture: "20090529 Great Wall Simatai 8327.jpg"
+  line: [{osm: way/33425432}, {osm: way/1110197526}, {osm: way/1110197525}, {osm: way/194538832}]
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Simatai"
+  - "https://zh.wikipedia.org/wiki/司马台长城"
+  - "https://de.wikipedia.org/wiki/Simatai"
+  - "https://en.wikipedia.org/wiki/Mutianyu"
+  - "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+  - "https://en.wikivoyage.org/wiki/Simatai"
+  - "https://www.travelchinaguide.com/china_great_wall/scene/beijing/simatai.htm"
+  - "https://www.travelchinaguide.com/simatai-great-wall-at-night.htm"
+  - "https://artsandculture.google.com/asset/open-period-of-simatai-great-wall-simatai-great-wall/qQE31KzcDeITrg"
+  - "https://www.travelchinaguide.com/china_great_wall/scene/beijing/juyongguan.htm"
+  - "https://www.wtown.com/pc/about/details.html?id=2448"
+  - "https://www.wtown.com/pc/about/wall.html"
+  - "https://www.thepaper.cn/newsDetail_forward_9270943"
+  - "https://www.thepaper.cn/newsDetail_forward_31729480"
+unmodelled:
+  - fact: "The western side of the Great Wall at Simatai, from the lake towards Jinshanling, is shut to visitors in December 2026"
+    class: part-state
+    missing: "which part of a wall that is open is shut, where it has no file of its own"
+notes: |
+  The steepest open section, on a ridge above a lake, about 120 km from the centre. Much of its stonework is still
+  of the Ming. The lake cuts it in two. The east climbs over the Heavenly Ladder and the Sky Bridge, 40 cm wide in
+  places, to the Fairy Tower and the Tower for Watching the Capital, 986 m above the sea; no visitor may go up
+  there.
+  How many towers it has depends on who counts: 35 in the English, the German and the Chinese article, 39 by
+  travelchinaguide, 34 by a report in The Paper.
+  Its owner says that UNESCO calls it the "original Great Wall" and listed it in 1987; the property's parts are
+  Badaling, Shanhaiguan and Jiayuguan.
+  Shells hit it in 1933, by the same owner. Two visitors who carved their names here on 3 October 2025 were held
+  by the police and fined.
+  One comes in through Gubei Water Town, from which a free shuttle bus goes up. A national monument since 2001.

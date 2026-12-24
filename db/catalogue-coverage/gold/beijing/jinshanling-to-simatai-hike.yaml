@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jinshanling-to-simatai-hike
+statements:
+  name: Jinshanling to Simatai Great Wall hike
+  alias: [Simatai to Jinshanling Great Wall Hiking]
+  shape: line
+  length_km: {value: 6, source: "https://www.chinahighlights.com/greatwall/section/jinshanling-greatwall.htm", note: "about, some 3 hours"}
+  placed_in:
+    - {value: China > Hebei > Chengde, source: "https://en.wikipedia.org/wiki/Jinshanling"}
+    - {value: China > Beijing, source: "https://en.wikipedia.org/wiki/Simatai"}
+  use: {value: hiking route, until: "2010-06", source: "https://en.wikipedia.org/wiki/Simatai", note: "the month Simatai was shut"}
+  access: {value: none, source: "https://www.travelchinaguide.com/china_great_wall/simatai-to-jinshanling-hiking.htm", note: "the western side of Simatai, which the way must cross, is shut as too dangerous; the page of 9 December 2026 calls the walk no longer feasible and offers the two sections on two days, with a taxi of 40 minutes between them"}
+  closure: {from: "2010-06", source: "https://en.wikipedia.org/wiki/Simatai", note: "all of Simatai shut then; its eastern side opened again in 2014, the western did not"}
+  visible: something
+  picture: "Mauer Jinshanling-Simatai.jpg"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.travelchinaguide.com/china_great_wall/simatai-to-jinshanling-hiking.htm"
+  - "https://www.chinahighlights.com/greatwall/section/jinshanling-greatwall.htm"
+  - "https://en.wikipedia.org/wiki/Simatai"
+  - "https://en.wikipedia.org/wiki/Jinshanling"
+  - "https://www.travelchinaguide.com/china_great_wall/scene/beijing/simatai.htm"
+unmodelled: []
+notes: |
+  Once the classic day on the wall: from the mended towers of Jinshanling along the broken ridge to the lake of
+  Simatai. The English article on Jinshanling still tells of a ticket of 50 yuan for going on.
+  What is left of it is Jinshanling itself, as far as the East Gate below the East Five-Window Tower, and
+  Simatai's eastern side.
+  Walkers now take Gubeikou to Jinshanling in its place, 12 to 15 km with a detour round a military area, 5 to 6
+  hours.

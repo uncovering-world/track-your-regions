@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hongluo-temple-fair
+statements:
+  name: Hongluo Temple Fair
+  alias: [Hongluo Temple New Year Fair, 红螺寺庙会, 红螺寺新春祈福游园会]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://news.bjd.com.cn/2026/02/17/11589349.shtml"}
+  held_at: {value: hongluo-temple, source: "https://news.bjd.com.cn/2026/02/17/11589349.shtml"}
+  season: {value: "held:01/02~", source: "https://news.bjd.com.cn/2026/02/17/11589349.shtml", note: "it goes with the Chinese New Year"}
+  season_rule: {value: "from the first to the seventh day of the first month of the Chinese calendar", source: "https://news.bjd.com.cn/2026/02/17/11589349.shtml"}
+  occurrence: {from: "2026-02-17", until: "2026-02-23", source: "https://news.bjd.com.cn/2026/02/17/11589349.shtml", note: "the 32nd; the page gives the first day and that it lasts to the seventh of the month"}
+  access: {value: open, source: "https://news.bjd.com.cn/2026/02/17/11589349.shtml", note: "in the temple's grounds; no page read tells of a ticket other than the temple's, 54 yuan"}
+  picture: {rule: "the temple's gate or pine wood hung with red lanterns at the New Year, with people", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://news.bjd.com.cn/2026/02/17/11589349.shtml"
+  - "https://www.travelchinaguide.com/attraction/beijing/hongluo-temple.htm"
+unmodelled: []
+notes: |
+  A week of the New Year at Huairou's big temple: people strike the drum and the bell for luck, and get paper with
+  the character for fortune. In 2026 it showed costumes of a television series, with tea and incense in the Song
+  manner, and a street of snacks.
+  The newspaper calls it a garden party of prayers for the New Year; guides call it the temple fair. A guide has
+  it from the first to the sixth day.
+  No page read announces the fair of 2027.

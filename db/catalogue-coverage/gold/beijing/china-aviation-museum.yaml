@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: china-aviation-museum
+ids: {wikidata: Q776446}
+statements:
+  name: China Aviation Museum
+  alias: [Chinese Aviation Museum, Datangshan Aviation Museum, 中国航空博物馆, Zhongguo Hangkong Bowuguan]
+  shape: area
+  location: {value: {lat: 40.18317, lon: 116.35675}, source: "https://zh.wikipedia.org/wiki/中国航空博物馆", note: "the English article has the same; Wikidata's point lies 600 m east of the museum"}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1986-10", until: "1989-11-11", source: "https://zh.wikipedia.org/wiki/中国航空博物馆", note: "made ready in the caves and on the field of Shahe air base"}
+    - {until: "2009", source: "https://zh.wikipedia.org/wiki/中国航空博物馆", note: "the wall of the heroes of the air force"}
+  maker:
+    - {value: Zhang Yutong, role: artist, source: "https://zh.wikipedia.org/wiki/中国航空博物馆", note: "the sculptures of the heroes' wall and the grounds"}
+  use: {value: museum, from: "1989-11-11", until: "2025-10-09", source: "https://zh.wikipedia.org/wiki/中国航空博物馆"}
+  access: {value: none, source: "https://news.bjd.com.cn/2025/10/08/11341813.shtml", note: "shut since 9 October 2025. A guide's page of July 2026 still prints hours and prices; they are of before"}
+  closure: {from: "2025-10-09", source: "https://news.bjd.com.cn/2025/10/08/11341813.shtml", note: "for building work, says the museum; by a report of the next days it moves to Changchun in Jilin, into a house expected in 2027 (https://www.thepaper.cn/newsDetail_forward_31757834)"}
+  visible: something
+  address: "Datangshan, Xiaotangshan Town, Changping District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/China_Aviation_Museum"
+  stood: {from: "1989-11-11", source: "https://zh.wikipedia.org/wiki/中国航空博物馆"}
+  picture: "China Aviation Museum.jpg"
+  outline: {osm: way/536015837}
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/China_Aviation_Museum"
+  - "https://zh.wikipedia.org/wiki/中国航空博物馆"
+  - "https://news.bjd.com.cn/2025/10/08/11341813.shtml"
+  - "https://www.thepaper.cn/newsDetail_forward_31757834"
+  - "https://www.travelchinaguide.com/attraction/beijing/aviation-museum.htm"
+unmodelled: []
+notes: |
+  **Do not go: it is shut and is leaving Beijing.** The museum of the Chinese air force kept 376 aircraft of 149
+  types and 28,000 other things, many of them in a hangar 586 m long inside a hill.
+  Mao Zedong's Ilyushin Il-18 was among them, with a copy of the Wright brothers' Flyer and the aeroplanes of the
+  war in Korea.
+  The new house in Changchun is to stand by the old Dafangshen airfield and to be the largest aviation museum of
+  Asia. No page read says what becomes of the hill and the planes left outside.

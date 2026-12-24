@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: changling
+ids: {wikidata: Q11088234}
+statements:
+  name: Changling
+  alias: [Changling Tomb, Ming Changling, 长陵, 明长陵]
+  shape: area
+  location: {lat: 40.30111, lon: 116.24306}
+  placed_in: China > Beijing
+  part_of: {value: ming-tombs, role: component, source: "https://zh.wikipedia.org/wiki/明长陵"}
+  commemorates:
+    - {value: Q9965, source: "https://zh.wikipedia.org/wiki/明长陵"}
+    - {value: Q1135688, source: "https://zh.wikipedia.org/wiki/明长陵"}
+  construction:
+    - {from: "1409", until: "1427", source: "https://zh.wikipedia.org/wiki/明十三陵", note: "the grave chamber was ready in 1413; the article on Changling itself has the whole done in 1415"}
+    - {until: "1416", source: "https://zh.wikipedia.org/wiki/明长陵", note: "the Hall of Eminent Favour, on the first day of the third month"}
+  use:
+    - {value: tomb of the Yongle Emperor and Empress Xu, from: "1413", source: "https://zh.wikipedia.org/wiki/明长陵", note: "she was laid here in 1413, he in 1424"}
+    - {value: sight open to visitors, source: "https://www.travelchinaguide.com/attraction/beijing/ming_tomb.htm", note: "no page read says since when"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/beijing/ming_tomb.htm", note: "page of 23 July 2026: November to March 8:30-16:30, 30 yuan; April to October 8:00-17:00, 45; the ticket of all four sights 100 and 130. Half for students and children of 6 to 25, free from 60, under 6 and under 1.2 m (https://english.beijing.gov.cn/specials/ticketing/attractions/202407/t20240719_3753671.html)"}
+  visible: something
+  address: "Shisanling Town, Changping District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ming_Changling"
+  stood: {from: "1413", source: "https://zh.wikipedia.org/wiki/明长陵", note: "the grave; the courts in front were ready by 1427"}
+  picture: "Ming Changling Tomb After Snow.jpg"
+  outline: {osm: way/42652958}
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/明长陵"
+  - "https://zh.wikipedia.org/wiki/明十三陵"
+  - "https://en.wikipedia.org/wiki/Ming_Changling"
+  - "https://news.bjd.com.cn/2025/07/03/11220658.shtml"
+  - "https://news.bjd.com.cn/2024/12/23/11011469.shtml"
+  - "https://en.wikipedia.org/wiki/Ming_tombs"
+  - "https://www.travelchinaguide.com/attraction/beijing/ming_tomb.htm"
+  - "https://english.beijing.gov.cn/specials/ticketing/attractions/202407/t20240719_3753671.html"
+unmodelled: []
+notes: |
+  The tomb of Yongle, who built the Forbidden City, and of his empress Xu: the first, largest and best kept of the
+  thirteen.
+  Its Hall of Eminent Favour is the thing to see: nine bays by five on three terraces of white marble, on pillars
+  of whole trunks of a fragrant wood called nanmu, much as it was in 1416.
+  Behind it are a gate tower and a round walled mound. The grave under it was never dug, and no robbery is on
+  record. Sixteen concubines were killed to follow the emperor.
+  The scholars who asked in October 1955 to dig wanted this grave; finding no way in, the diggers went to Dingling.
+  It was repaired in 1935, 1955 and 2014. In 1957 lightning struck a pillar of the great hall, and Zhou Enlai had
+  lightning rods put on the old buildings that needed keeping.

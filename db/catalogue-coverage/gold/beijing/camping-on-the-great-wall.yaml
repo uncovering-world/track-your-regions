@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: camping-on-the-great-wall
+statements:
+  name: Camping on the Great Wall
+  is_class: true
+  shape: none
+  placed_in:
+    - {value: China > Beijing, source: "https://www.travelchinaguide.com/how-to-camp-on-the-great-wall-of-china.htm"}
+    - {value: China > Hebei > Chengde, source: "https://www.travelchinaguide.com/how-to-camp-on-the-great-wall-of-china.htm", note: "the camp below Jinshanling"}
+  held_at:
+    - {value: gubei-water-town, source: "https://www.travelchinaguide.com/how-to-camp-on-the-great-wall-of-china.htm", note: "at the foot of Simatai"}
+  season: {value: "open:05/10", source: "https://www.travelchinaguide.com/how-to-camp-on-the-great-wall-of-china.htm", note: "the camps at the foot of the wall"}
+  access: {value: restricted, source: "https://www.travelchinaguide.com/how-to-camp-on-the-great-wall-of-china.htm", note: "a tent on the wall itself is allowed nowhere, on mended or on wild wall, by the page of 9 December 2026; staff clear the open sections at closing time. What is allowed is a paid camp at its foot, shut from November to April"}
+  picture: {rule: "tents at the foot of the wall with the wall in sight, never a tent on it", note: "the one picture on Commons in December 2026, of a camp by the lake at Huanghuacheng, has arrows drawn into it"}
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://www.travelchinaguide.com/how-to-camp-on-the-great-wall-of-china.htm"
+  - "https://www.chinahighlights.com/beijing/tours/jiankou-wild-great-wall-camping.htm"
+  - "https://www.chinahighlights.com/greatwall/section/jiankou-greatwall.htm"
+  - "https://www.bjnews.com.cn/detail/1772271615129985.html"
+unmodelled:
+  - fact: "Paid camps lie at the foot of the Great Wall at Jinshanling, by Gubei Water Town and at the village of Xizhazi below Jiankou"
+    class: one-of-many-places
+    missing: "the camps of an activity that have no file"
+notes: |
+  Many still dream of a night in a watchtower, and firms still sell one: China Highlights offers two days with a
+  tent at Jiankou and says that Jiankou alone allows it by arrangement, while travelchinaguide calls it forbidden
+  everywhere. Beijing's law of 1 March 2026 forbids fire on the wall and organised activities on its closed parts.
+  The camp of Jinshanling is 500 m from the wall and has tents, vans and a guide for the sunrise; that of Xizhazi,
+  2 km below Jiankou, has clear tents for looking at the stars; the one at Gubei Water Town goes with the town.

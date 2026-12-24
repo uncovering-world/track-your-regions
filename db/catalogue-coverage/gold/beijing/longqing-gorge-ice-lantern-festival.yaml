@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: longqing-gorge-ice-lantern-festival
+statements:
+  name: Longqing Gorge Ice Lantern Festival
+  alias: [Longqing Gorge Ice and Snow Festival, 龙庆峡冰灯艺术节, 龙庆峡冰灯节]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://en.wikipedia.org/wiki/Longqing_Gorge"}
+  held_at: {value: longqing-gorge, source: "https://en.wikipedia.org/wiki/Longqing_Gorge"}
+  season: {value: "held:01/02~", source: "https://www.chinahighlights.com/beijing/attraction/longqing-gorge.htm", note: "from the middle of January to the end of February; in 2026 into early March"}
+  occurrence: {from: "2027-01-15", source: "https://news.bjd.com.cn/2026/11/20/12037845.shtml", note: "the 41st, announced on 20 November 2026; no page read gives its last day. The 40th was held from 15 January to 3 March 2026, longer than first told (https://www.bjnews.com.cn/detail/1768483315129079.html)"}
+  access: {value: open, source: "https://english.beijing.gov.cn/latest/photos/202601/t20260120_4449461.html", note: "in 2026 10:00-22:00, last entry 21:30, on the New Year's eve to 18:00; the frozen gorge 10:00-16:00. Early tickets then cost 108 yuan, 169 with the gorge (https://news.bjd.com.cn/2026/01/07/11509078.shtml); a guide has 100, free under 1.2 m. Booked on WeChat. No page read has the hours or prices of 2027"}
+  picture: "Ice Festival in Yanqing.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://news.bjd.com.cn/2026/11/20/12037845.shtml"
+  - "https://news.bjd.com.cn/2026/01/07/11509078.shtml"
+  - "https://news.bjd.com.cn/2026/02/27/11603343.shtml"
+  - "https://english.beijing.gov.cn/latest/photos/202601/t20260120_4449461.html"
+  - "https://www.bjnews.com.cn/detail/1768483315129079.html"
+  - "https://en.wikipedia.org/wiki/Longqing_Gorge"
+  - "https://zh.wikipedia.org/wiki/龙庆峡水库"
+  - "https://www.chinahighlights.com/beijing/attraction/longqing-gorge.htm"
+  - "https://www.travelchinaguide.com/attraction/beijing/longqing-gorge.htm"
+unmodelled:
+  - fact: "The Longqing Gorge Ice Lantern Festival was first held on 19 January 1987"
+    class: first-date
+    missing: "a first date for a feast that comes back every year"
+notes: |
+  Palaces, towers and animals cut from blocks of ice and lit from inside, below a frozen fall 70 m high in a
+  gorge. It is the smaller and nearer sister of the ice city of Harbin, and is best after dark, from about 17:00.
+  Dress for hard frost.
+  The theme of 2027 is an ice age and a dragon gorge, with a light show on the cliffs and a contest of ice
+  climbers. That of 2026 was the cartoon Havoc in Heaven, with more than 150 ice carvings.
+  During the festival the boats, the cable car and the bungee jump do not run.
+  Bus Y15 from Yanqing.

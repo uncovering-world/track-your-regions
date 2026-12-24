@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: great-wall-of-china
+ids: {wikidata: Q12501, whc: "438"}
+statements:
+  name: Great Wall of China
+  alias: [The Great Wall, 长城, Changcheng, 万里长城, Wanli Changcheng]
+  shape: line
+  length_km: {value: 21196.18, source: "https://en.wikipedia.org/wiki/Great_Wall_of_China", note: "walls and trenches of all dynasties together, by the survey the National Cultural Heritage Administration closed in 2012; the Ming wall alone is 8,850 km, of which 6,259 km are wall; the Chinese article has 8,851.8"}
+  location: {lat: 40.43139, lon: 116.56444}
+  placed_in:
+    - {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/长城"}
+    - {value: China > Tianjin, source: "https://zh.wikipedia.org/wiki/长城"}
+    - {value: China > Hebei, source: "https://zh.wikipedia.org/wiki/长城"}
+    - {value: China > Shanxi, source: "https://zh.wikipedia.org/wiki/长城"}
+    - {value: China > Inner Mongolia, source: "https://zh.wikipedia.org/wiki/长城"}
+    - {value: China > Liaoning, source: "https://zh.wikipedia.org/wiki/长城"}
+    - {value: China > Jilin, source: "https://zh.wikipedia.org/wiki/长城"}
+    - {value: China > Heilongjiang, source: "https://zh.wikipedia.org/wiki/长城"}
+    - {value: China > Shandong, source: "https://zh.wikipedia.org/wiki/长城"}
+    - {value: China > Henan, source: "https://zh.wikipedia.org/wiki/长城"}
+    - {value: China > Shaanxi, source: "https://zh.wikipedia.org/wiki/长城"}
+    - {value: China > Gansu, source: "https://zh.wikipedia.org/wiki/长城"}
+    - {value: China > Qinghai, source: "https://zh.wikipedia.org/wiki/长城"}
+    - {value: China > Ningxia, source: "https://zh.wikipedia.org/wiki/长城"}
+    - {value: China > Xinjiang, source: "https://zh.wikipedia.org/wiki/长城"}
+  construction:
+    - {from: "-06XX", source: "https://en.wikipedia.org/wiki/Great_Wall_of_China", note: "the first walls, of the states that fought each other before the empire"}
+    - {from: "-0333", until: "-0333", source: "https://zh.wikipedia.org/wiki/长城", note: "the southern wall of Zhao, on the rivers Zhang and Fu"}
+    - {from: "-0214", source: "https://zh.wikipedia.org/wiki/长城", note: "for the First Emperor: the northern walls of Qin, Zhao and Yan joined into one line from Lintao to Liaodong"}
+    - {from: "-01XX", until: "-00XX", source: "https://zh.wikipedia.org/wiki/长城", note: "of the Han, from the reign of Wen to that of Xuan: nearly 10,000 km, the longest of all"}
+    - {from: "0423", until: "0446", source: "https://zh.wikipedia.org/wiki/长城", note: "two walls of the Northern Wei, of 423 and 446"}
+    - {from: "0543", until: "0543", source: "https://zh.wikipedia.org/wiki/长城", note: "of the Eastern Wei, as far as Gubeikou"}
+    - {from: "0552", until: "0557", source: "https://zh.wikipedia.org/wiki/长城", note: "of the Northern Qi, built in five goes; some Beijing sections stand on this line"}
+    - {from: "0563", until: "0565", source: "https://zh.wikipedia.org/wiki/长城", note: "of the Northern Qi again, in 563 and 565"}
+    - {from: "0579", until: "0579", source: "https://zh.wikipedia.org/wiki/长城", note: "of the Northern Zhou"}
+    - {from: "0581", until: "0607", source: "https://zh.wikipedia.org/wiki/长城", note: "of the Sui"}
+    - {from: "0713", until: "0730", source: "https://zh.wikipedia.org/wiki/长城", note: "a short wall in Hebei by the Tang minister Zhang Yue, some time between these years; the Tang built no other"}
+    - {from: "1368", until: "1644", source: "https://en.wikipedia.org/wiki/Great_Wall_of_China", note: "the Ming wall of brick and stone, the one that is visited; the bounds are the dynasty's"}
+    - {from: "1442~", until: "1468", source: "https://en.wikipedia.org/wiki/Ming_Great_Wall", note: "the wall of Liaodong, widened in 1467 and 1468"}
+    - {until: "1474", source: "https://en.wikipedia.org/wiki/Ming_Great_Wall", note: "the wall of the Ordos, of Yu Zijun and Wang Yue"}
+    - {from: "1539", source: "https://en.wikipedia.org/wiki/Ming_Great_Wall", note: "the walls from Jiayuguan down the Gansu corridor"}
+    - {from: "1544", until: "1549", source: "https://en.wikipedia.org/wiki/Ming_Great_Wall", note: "the walls of Xuanfu and Datong, under Weng Wanda"}
+    - {from: "1567", until: "1570", source: "https://en.wikipedia.org/wiki/Great_Wall_of_China", note: "1,200 watchtowers from Shanhaiguan to Changping, under the general Qi Jiguang; the article on the Ming wall has the towers from 1569, in two years"}
+    - {from: "1577", source: "https://en.wikipedia.org/wiki/Ming_Great_Wall", note: "the gaps round Beijing closed and the walls there strengthened"}
+  use:
+    - {value: border defence, from: "-06XX", until: "1644", source: "https://en.wikipedia.org/wiki/Great_Wall_of_China", note: "the Manchus passed it in 1644, and under their rule work on it for the defence of the border stopped"}
+    - {value: sight open to visitors, from: "1957", source: "https://en.wikipedia.org/wiki/Badaling", note: "at Badaling, the first section open to tourists"}
+  access: {value: open, source: "https://www.bjnews.com.cn/detail/1772271615129985.html", note: "only at the sections made into visitor areas, each with its own ticket; in Beijing about 5 per cent of the wall is restored and open (https://www.chinadaily.com.cn/a/202603/17/WS69b89d1aa310d6866eb3e216_2.html). Beijing's own law on the wall, in force since 1 March 2026, forbids carving, fire, taking bricks and organised activities on the rest, with penalties. Of one person's climb the page says that the law \"does not expressly forbid\" it: electronic fences may warn of the danger and talk him out of it. The city's rules of 2003 did forbid it, with a fine (https://www.chinanews.com.cn/sh/2023/03-03/9964154.shtml). The national rules of 2006 fine activities on closed sections in grave cases, 1,000 to 5,000 yuan for a person and 10,000 to 50,000 for a body (https://www.travelchinaguide.com/china_great_wall/wallprotection/law)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+  stood: {from: "-06XX", source: "https://en.wikipedia.org/wiki/Great_Wall_of_China", note: "the oldest walls; what is seen near Beijing is of the Ming"}
+  picture: "The Great Wall of China at Jinshanling-edit.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1987", source: "https://en.wikipedia.org/wiki/Great_Wall_of_China"}
+    criterion: [i, ii, iii, iv, vi]
+    area_ha: {value: 2151.55, source: "https://en.wikipedia.org/wiki/Great_Wall_of_China"}
+    buffer_ha: {value: 4800.8, source: "https://en.wikipedia.org/wiki/Great_Wall_of_China"}
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+  - "https://zh.wikipedia.org/wiki/长城"
+  - "https://de.wikipedia.org/wiki/Chinesische_Mauer"
+  - "https://en.wikipedia.org/wiki/Ming_Great_Wall"
+  - "https://en.wikipedia.org/wiki/Badaling"
+  - "https://en.wikivoyage.org/wiki/Great_Wall_of_China"
+  - "https://www.bjnews.com.cn/detail/1772271615129985.html"
+  - "https://www.chinanews.com.cn/sh/2023/03-03/9964154.shtml"
+  - "https://www.chinadaily.com.cn/a/202603/17/WS69b89d1aa310d6866eb3e216_2.html"
+  - "https://www.travelchinaguide.com/china_great_wall/wallprotection/law"
+unmodelled: []
+notes: |
+  Not one wall but many, built over two thousand years against the peoples of the northern steppe: ramparts of
+  rammed earth, brick and stone, trenches, towers and forts. The survey of 2012 counted 10,051 pieces of wall,
+  1,764 trenches, 29,510 single buildings and 2,211 forts and passes, in fifteen provinces.
+  **The World Heritage property 438 is of three places only**: Badaling in Beijing, Shanhaiguan on the sea and
+  Jiayuguan in the west, by the Chinese article's infobox. The other sections near Beijing are parts of the wall,
+  but not named parts of the property, whatever their owners say.
+  Beijing has 520.77 km of it in six districts, Mentougou, Changping, Huairou, Pinggu, Miyun and Yanqing. A
+  visitor chooses a section: Badaling and Mutianyu are restored and have cable cars, Simatai is steep and open at
+  night, Jinshanling is for a long walk, Jiankou is a ruin and not open.
+  The general Meng Tian held the works of the First Emperor; Qi Jiguang those of the towers of the later Ming.
+  By the report of 2012, 22 per cent of the Ming wall is gone. It cannot be seen from the Moon.
+  The Liao and the Jin built lines of their own further north; those of the Jin are 4,010 km long.
+  Some sections are national monuments since 1961.

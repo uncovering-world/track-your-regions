@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: longqing-gorge
+ids: {wikidata: Q10567420}
+statements:
+  name: Longqing Gorge
+  alias: [Longqingxia, 龙庆峡, Longqing Xia, Longqing Valley]
+  shape: area
+  location: {lat: 40.552, lon: 116.002}
+  placed_in: China > Beijing
+  construction: {from: "1973", until: "1981", source: "https://zh.wikipedia.org/wiki/龙庆峡水库", note: "the dam, 70 m high, that filled the gorge"}
+  use:
+    - {value: reservoir, from: "1981", source: "https://zh.wikipedia.org/wiki/龙庆峡水库"}
+    - {value: sight open to visitors, source: "https://www.travelchinaguide.com/attraction/beijing/longqing-gorge.htm", note: "no page read says since when"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/beijing/longqing-gorge.htm", note: "page of 29 September 2026: 8:30-17:00, weekends to 17:30; 40 yuan, boat 100, Flowers Cave 10, cable car and Immortal Temple 50, all together 150; free under 1.2 m. July and August from 8:00 (https://www.chinahighlights.com/beijing/attraction/longqing-gorge.htm). **Shut in winter**, save for the ice lanterns, when only their ground, the frozen gorge and the Flowers Cave are open"}
+  season: {value: "open:04-01/11-10", source: "https://www.chinahighlights.com/beijing/attraction/longqing-gorge.htm", note: "the same firm's page on the festival has 10 April to 15 November"}
+  visible: something
+  address: "Gucheng Village, Yanqing District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Longqing_Gorge"
+  picture: "L1030417.JPG"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Longqing_Gorge"
+  - "https://zh.wikipedia.org/wiki/龙庆峡水库"
+  - "https://www.travelchinaguide.com/attraction/beijing/longqing-gorge.htm"
+  - "https://www.chinahighlights.com/beijing/attraction/longqing-gorge.htm"
+  - "https://www.chinahighlights.com/festivals/longqing-gorge-ice-and-snow-festival.htm"
+unmodelled: []
+notes: |
+  A narrow gorge of 7 km between steep rocks, 85 km north-west of the centre, flooded behind a dam: the "Little
+  Three Gorges" of Beijing. One rides up beside the dam in an escalator inside a yellow dragon 258 m long and
+  takes a boat for 15 to 20 minutes past the Comb Hill.
+  A cable car goes on to the temples at the top, among them the small Jingang Temple of 1065. There is a bungee
+  jump for 150 yuan.
+  Bus 919 from Deshengmen to Yanqing, then Y15.
+  The gorge itself is nature's, so no year is stated for it; the lake in it is of the dam.

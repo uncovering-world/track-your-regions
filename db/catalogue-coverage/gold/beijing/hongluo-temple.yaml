@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hongluo-temple
+ids: {wikidata: Q2406089}
+statements:
+  name: Hongluo Temple
+  alias: [Hongluosi, Hongluosi Temple, Red Snail Temple, Red Shells Temple, 红螺寺, Hongluo Si, 护国资福禅寺]
+  shape: area
+  location: {value: {lat: 40.37556, lon: 116.62028}, source: "https://en.wikipedia.org/wiki/Hongluo_Temple", note: "among the halls; Wikidata's point lies 300 m south of them"}
+  placed_in: China > Beijing
+  founded: {from: "0338", source: "https://zh.wikipedia.org/wiki/红螺寺", note: "by the monk Fotudeng, Xiankang 4; the English article has the Tang"}
+  construction: {until: "1997", source: "https://www.travelchinaguide.com/attraction/beijing/hongluo-temple.htm", note: "the Guanyin Temple on the hill behind, rebuilt"}
+  use:
+    - {value: Buddhist monastery, from: "0338", until: "1949~", source: "https://zh.wikipedia.org/wiki/红螺寺", note: "a school stood here after the founding of the People's Republic, and it was never given back to the Buddhists; the page has no year for the end"}
+    - {value: teacher training school, until: "198X", source: "https://zh.wikipedia.org/wiki/红螺寺", note: "from after 1949 to the early 1980s"}
+    - {value: sight open to visitors, from: "1988", source: "https://zh.wikipedia.org/wiki/红螺寺", note: "the year the county's culture office took it over; it was not given back to the Buddhists"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/beijing/hongluo-temple.htm", note: "page of 23 July 2026: 8:30-17:00, last entry 16:00; 54 yuan, 27 for people of 7 to 18, free under 6 and over 65. The city's page of 2024 has 8:30-17:30, the half price for students and for people of 60 to 64, and nothing to pay under 1.2 m and, with Beijing's card, from 65 (https://english.beijing.gov.cn/specials/ticketing/attractions/202409/t20240930_3910069.html)"}
+  not_in_worship: {from: "1949~", source: "https://zh.wikipedia.org/wiki/红螺寺", note: "not given back to the Buddhists; kept by the culture office as a sight"}
+  visible: something
+  address: "2 Hongluo East Road, Huairou District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hongluo_Temple"
+  stood: true
+  picture: "北京红螺寺.JPG"
+  outline: {osm: way/756859586}
+kinds:
+  places-of-worship: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/红螺寺"
+  - "https://en.wikipedia.org/wiki/Hongluo_Temple"
+  - "https://www.travelchinaguide.com/attraction/beijing/hongluo-temple.htm"
+  - "https://english.beijing.gov.cn/specials/ticketing/attractions/202409/t20240930_3910069.html"
+unmodelled: []
+notes: |
+  A large temple under a pine wood on Mount Hongluo, 55 km north of the centre, near Yanqi Lake: its saying is "in
+  the south Putuo, in the north Hongluo". Two masters of the Pure Land school, Jixing Chewu and Yinguang, taught
+  or studied here.
+  Three wonders are shown: a bamboo grove of more than 600 years, a pair of ginkgoes of more than a thousand, and
+  a flat pine wrapped by two wisterias, which flower in late spring.
+  On the hill are 500 stone arhats and the Guanyin Temple. It is kept by the culture office of Huairou.
+  The name is of two great red snails that lived in the Pearl Spring and shone at sunset.
+  It was called Daming Temple under the Tang and Huguo Zifu Chan Temple from the Zhengtong reign of the Ming. It
+  was built again many times, but no page says how old the halls are, so it stands without a year.
+  Kangxi came in 1694, by the Chinese article, and the temple grew after it.
+  No page read says how to dress or behave in the halls.
+  Bus 916 from Dongzhimen to Huairou, then H57.
