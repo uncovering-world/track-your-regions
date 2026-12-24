@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: a-brasileira
+ids: {wikidata: Q2547006, osm: node/489736332}
+statements:
+  name: Café A Brasileira
+  alias: [A Brasileira do Chiado, A Brazileira]
+  shape: point
+  location: {lat: 38.71069, lon: -9.14205}
+  placed_in: Portugal > Lisbon
+  within: {value: rua-garrett, source: "https://en.wikipedia.org/wiki/Café_A_Brasileira"}
+  founded: {from: "1905-11-19", source: "https://en.wikipedia.org/wiki/Café_A_Brasileira", note: "by Adriano Telles, to sell coffee from Minas Gerais in Brazil"}
+  construction:
+    - {until: "1908", source: "https://en.wikipedia.org/wiki/Café_A_Brasileira", note: "the shop made into a café"}
+    - {until: "1922", source: "https://en.wikipedia.org/wiki/Café_A_Brasileira", note: "redesigned, with the green and gold entrance and the mirrors"}
+  maker:
+    - {value: Manuel Joaquim Norte Júnior, role: architect, source: "https://en.wikipedia.org/wiki/Café_A_Brasileira", note: "of the works of 1908"}
+    - {value: José Pacheko, role: architect, source: "https://en.wikipedia.org/wiki/Café_A_Brasileira", note: "of the works of 1922; the article writes Pacheco too"}
+  use:
+    - {value: shop, from: "1905-11-19", until: "1908", source: "https://en.wikipedia.org/wiki/Café_A_Brasileira", note: "of coffee"}
+    - {value: café, from: "1908", source: "https://en.wikipedia.org/wiki/Café_A_Brasileira"}
+  access: {value: open, source: "https://lojascomhistoria.pt/lojas/a-brasileira", note: "every day 8:00-2:00 (page read in December 2026)"}
+  visible: something
+  address: "Rua Garrett 120-122, 1200-205 Lisboa"
+  website: "https://abrasileira.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Café_A_Brasileira"
+  stood: true
+  picture: "A BRASILEIRA DO CHIADO.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Café_A_Brasileira"
+  - "https://pt.wikipedia.org/wiki/Café_A_Brasileira_(Lisboa)"
+  - "https://de.wikipedia.org/wiki/Café_A_Brasileira_(Lissabon)"
+  - "https://lojascomhistoria.pt/lojas/a-brasileira"
+  - "https://historiccafesroute.com/a-brasileira-do-chiado-est-1905/"
+unmodelled:
+  - fact: "Fernando Pessoa was a regular guest, and the magazine Orpheu of 1915 was born at these tables"
+    class: person-tie
+    missing: "a person's tie to a place he went to"
+notes: |
+  A long narrow café in a former shirt shop, with a chequered marble floor, carved wood and mirrors. Lisbon's word for an espresso, bica, is said to come from here.
+  From 1925 the walls showed eleven pictures by seven young painters, Almada Negreiros among them. They were sold in 1969, and eleven new ones took their place in 1971.
+  The group O Valor do Tempo has owned the name since March 2020, by the page of the Historic Cafés Route.
+  The front at No. 120 is protected with the whole row of Rua Garrett 102 to 122, since 1997. The bronze Fernando Pessoa at a table outside has a file of its own.
+  No page read gives the year of the building, so it is stated as standing with no date. It has the city's label Lojas com História.

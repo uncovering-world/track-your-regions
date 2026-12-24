@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rossio
+ids: {wikidata: Q1549270, osm: way/1317749306}
+statements:
+  name: Rossio
+  alias: [Praça do Rossio, Praça de D. Pedro IV, Praça Dom Pedro IV, King Pedro IV Square]
+  shape: area
+  location: {lat: 38.7139, lon: -9.1394}
+  placed_in: Portugal > Lisbon
+  within: {value: baixa, source: "https://pt.wikipedia.org/wiki/Praça_D._Pedro_IV"}
+  construction:
+    - {from: "17XX", until: "17XX", source: "https://en.wikipedia.org/wiki/Rossio", note: "the buildings of today round the square, put up in the second half of the 18th century after the earthquake"}
+    - {from: "1846", until: "1849", source: "https://pt.wikipedia.org/wiki/Praça_D._Pedro_IV", note: "trees planted and the two monumental fountains set up"}
+    - {from: "1848", until: "1848", source: "https://pt.wikipedia.org/wiki/Praça_D._Pedro_IV", note: "the paving of basalt and limestone in waves, at the wish of General Eusébio Pinheiro Furtado"}
+    - {until: "1870", source: "https://pt.wikipedia.org/wiki/Praça_D._Pedro_IV", note: "the column with the statue of Pedro IV, 27.5 m high; the English and the German article have it put up in 1874"}
+  maker:
+    - {value: Eugénio dos Santos, role: architect, source: "https://en.wikipedia.org/wiki/Rossio", note: "of the rebuilding after 1755"}
+    - {value: Carlos Mardel, role: architect, source: "https://pt.wikipedia.org/wiki/Praça_D._Pedro_IV", note: "of the rebuilding after 1755; the Portuguese article gives the plan to him alone"}
+    - {value: Jean Davioud, role: architect, source: "https://pt.wikipedia.org/wiki/Praça_D._Pedro_IV", note: "of the monument to Pedro IV"}
+    - {value: Élias Robert, role: artist, source: "https://pt.wikipedia.org/wiki/Praça_D._Pedro_IV", note: "of the bronze statue of Pedro IV"}
+    - {value: Germano José de Salles, role: builder, source: "https://pt.wikipedia.org/wiki/Praça_D._Pedro_IV", note: "of the pedestal of the monument"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rossio"
+  stood:
+    - {until: "1755-11-01", reason: destroyed, source: "https://en.wikipedia.org/wiki/Rossio", note: "a main square since the Middle Ages; an order of 1419 names it as the city's Rossio, by https://toponimialisboa.wordpress.com/2017/12/05/o-rossio-e-o-dom-pedro/. Until the earthquake it was of an uneven shape, by the Portuguese article"}
+    - {from: "17XX", source: "https://en.wikipedia.org/wiki/Rossio", note: "laid out anew as a rectangle in the second half of the 18th century, after the earthquake had thrown down nearly all the houses round it; no page read gives the year"}
+  picture: "Praça Don Pedro IV (Rossio).jpg"
+  outline: {osm: way/1317749306}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Rossio"
+  - "https://pt.wikipedia.org/wiki/Praça_D._Pedro_IV"
+  - "https://de.wikipedia.org/wiki/Rossio"
+  - "https://toponimialisboa.wordpress.com/2017/12/05/o-rossio-e-o-dom-pedro/"
+  - "https://toponimialisboa.wordpress.com/2017/01/16/praca-d-pedro-iv-antes-d-pedro-e-ainda-antes-rossio/"
+  - "https://toponimialisboa.wordpress.com/2019/03/14/o-circo-romano-sob-a-praca-dom-pedro-iv/"
+unmodelled: []
+notes: |
+  The main square of the Baixa. A rossio was a common field for fairs. The place became Praça de Dom Pedro by a decree of 31 October 1836 and Praça Dom Pedro IV by an order of the city of 26 March 1971, and people still say Rossio.
+  Under it lies a Roman circus, found in the works for the metro in 1961 and known for one since 1994, by the toponymy office of the city.
+  On its north side stood the Estaus palace, which became the seat of the Inquisition: in 1571 by the Portuguese article. The first auto-da-fé took place in 1540, by the English and the German article. The palace burnt in 1836, and the National Theatre is on its ground.
+  All Saints Hospital, built from 1492 to 1504, took the whole east side.
+  A stone fountain with a Neptune, of the end of the 16th century, was pulled down in 1786. A monument to the Constitution of 1821 was razed two years later, and a first pedestal for Pedro IV, begun in 1852 and called the cruet stand, was destroyed in 1864, all by the Portuguese article.
+  On 26 August 1641 the Duke of Caminha, the Marquis of Vila Real and the Count of Armamar were beheaded here for a plot against John IV. In August 1831 more than 300 men died in a rising put down on the square, by the Portuguese article.
+  The square measures 166 by 52 m in the Portuguese article. A story has it that the statue was made for Maximilian of Mexico; the historian José Augusto França spoke against it.

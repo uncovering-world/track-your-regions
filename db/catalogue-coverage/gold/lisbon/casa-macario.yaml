@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-macario
+ids: {wikidata: Q126947507, osm: node/2949661464}
+statements:
+  name: Casa Macário
+  shape: point
+  location: {lat: 38.71269, lon: -9.1384}
+  placed_in: Portugal > Lisbon
+  within: {value: rua-augusta, source: "https://lojascomhistoria.pt/lojas/casa-macario"}
+  founded: {from: "1913", source: "https://lojascomhistoria.pt/lojas/casa-macario"}
+  use: {value: shop, from: "1913", source: "https://lojascomhistoria.pt/lojas/casa-macario"}
+  access: {value: open, source: "https://lojascomhistoria.pt/lojas/casa-macario", note: "9:00-20:00, on Sunday 14:00-20:00, by the city's list of shops, read in December 2026; the page has no date of its own"}
+  visible: something
+  address: "Rua Augusta 272, Lisboa"
+  stood: true
+  picture: "20200205 R.Augusta 7092 (49658494427).jpg"
+kinds:
+  shops: {}
+sources:
+  - "https://lojascomhistoria.pt/lojas/casa-macario"
+unmodelled: []
+notes: |
+  A grocer's of port wine, old brandies, coffee, chocolate and sweets, with old port bottles under their dust: a sign asks that nobody clean them. The shop is lined with wood and has glass signs, one of them with the firm's name, Macario M. Ferreira - Limitada.
+  Its own site refused our reader, so no page of 2026 of the shop itself was read, and no page read names its owner of today.
+  No page read gives the year of the building, so it is stated as standing with no date. It has the city's label Lojas com História.

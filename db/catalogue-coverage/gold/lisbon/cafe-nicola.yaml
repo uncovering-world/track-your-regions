@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cafe-nicola
+ids: {wikidata: Q26794408, osm: node/4475929290}
+statements:
+  name: Café Nicola
+  shape: point
+  location: {lat: 38.71303, lon: -9.13971}
+  placed_in: Portugal > Lisbon
+  within: {value: rossio, source: "https://pt.wikipedia.org/wiki/Café_Nicola"}
+  founded: {from: "1929", source: "https://lojascomhistoria.pt/lojas/cafe-nicola", note: "the café of today, opened under this name by Joaquim Fonseca Albuquerque after others had run the place. The coffee house Botequim do Nicola before it was of 1787 in the articles and of 1779 by the coffee firm Nicola, which https://www.noticiasaominuto.com/pais/3049457/incendio-deflagra-no-cafe-nicola-no-centro-de-lisboa-ha-um-ferido quotes"}
+  construction: {until: "1935", source: "https://lojascomhistoria.pt/lojas/cafe-nicola", note: "the café done over in Art Déco, as it is today"}
+  maker:
+    - {value: Raul Tojal, role: architect, source: "https://lojascomhistoria.pt/lojas/cafe-nicola", note: "of the rooms of 1935"}
+    - {value: Fernando Santos, role: artist, source: "https://lojascomhistoria.pt/lojas/cafe-nicola", note: "of the paintings of the poet Bocage and his time"}
+  use:
+    - {value: coffee house, from: "1787", until: "", source: "https://pt.wikipedia.org/wiki/Café_Nicola", note: "the Botequim do Nicola, of the Italian Nicolau Breteiro and later of José Pedro Silva"}
+    - {value: café, from: "1929", source: "https://lojascomhistoria.pt/lojas/cafe-nicola", note: "with a restaurant"}
+  visible: something
+  address: "Praça Dom Pedro IV 24-25, 1100-200 Lisboa"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Café_Nicola"
+  stood: true
+  picture: "Café Nicola.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Café_Nicola"
+  - "https://de.wikipedia.org/wiki/Café_Nicola"
+  - "https://lojascomhistoria.pt/lojas/cafe-nicola"
+  - "https://www.comerciocomhistoria.gov.pt/en/listings/cafe-nicola-3224/"
+  - "https://www.noticiasaominuto.com/pais/3049457/incendio-deflagra-no-cafe-nicola-no-centro-de-lisboa-ha-um-ferido"
+  - "https://www.rtp.pt/noticias/pais/incendio-deflagrou-no-cafe-nicola-na-baixa-de-lisboa_n1764655"
+unmodelled:
+  - fact: "The poet Bocage was the best known guest of the old Nicola; a statue and paintings of him are in the café"
+    class: person-tie
+    missing: "a person's tie to a place he went to"
+notes: |
+  A café on the west side of Rossio, a place of writers and politicians.
+  On 10 September 2026 a fire broke out in its kitchen in the basement and did damage there and on the ground floor; three women who work there were hurt.
+  No page read tells whether it has opened again since, so no access is stated. Before the fire the city's list of shops had it open 8:00-24:00, with fado in the basement room from Thursday to Saturday.
+  No page read gives the year of the building, so it is stated as standing with no date. It has the city's label Lojas com História.

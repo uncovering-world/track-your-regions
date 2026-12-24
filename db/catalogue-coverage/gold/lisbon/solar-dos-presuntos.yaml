@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: solar-dos-presuntos
+statements:
+  name: Solar dos Presuntos
+  shape: point
+  location: {value: {lat: 38.71774, lon: -9.14173}, source: "https://www.openstreetmap.org/node/1918975684", note: "by the map"}
+  placed_in: Portugal > Lisbon
+  within: {value: rua-das-portas-de-santo-antao, source: "https://www.visitlisboa.com/en/places/restaurante-solar-dos-presuntos"}
+  founded: {from: "1974-10-30", source: "https://www.visitlisboa.com/en/places/restaurante-solar-dos-presuntos"}
+  construction: {from: "201X", until: "2021-08-24", source: "https://observador.pt/2021/08/23/solar-dos-presuntos-reabre-com-esplanada-o-dobro-da-lotacao-e-uma-academia-de-formacao/", note: "made larger by three empty houses beside it, with a new kitchen and a terrace; the works were under way in 2016, by the page of 2018 below, and were held up by finds and by the pandemic"}
+  maker: {value: Vhils, role: artist, source: "https://observador.pt/2021/08/23/solar-dos-presuntos-reabre-com-esplanada-o-dobro-da-lotacao-e-uma-academia-de-formacao/", note: "of the faces of the founders on the wall of the terrace"}
+  use: {value: restaurant, from: "1974-10-30", source: "https://www.visitlisboa.com/en/places/restaurante-solar-dos-presuntos"}
+  closure: {from: "2021-03~", until: "2021-08-24", source: "https://observador.pt/2021/08/23/solar-dos-presuntos-reabre-com-esplanada-o-dobro-da-lotacao-e-uma-academia-de-formacao/", note: "for the last part of the works; on 1 March 2021 the rooms were already a building site and the meals to take away were cooked elsewhere"}
+  access: {value: open, source: "https://postal.pt/nacional/agora-ao-servico-da-selecao-nacional-jorge-jesus-pode-ter-menos-tempo-para-comer-cabeca-de-garoupa-cozida-num-dos-seus-restaurantes-favoritos/", note: "in business in July 2026 under Pedro Cardoso and his daughter Carolina; no page read gives hours or prices"}
+  visible: something
+  address: "Rua das Portas de Santo Antão 150, 1150-269 Lisboa"
+  website: "https://www.solardospresuntos.com/"
+  stood: true
+  picture: "Lisbon, Portugal (53975092771).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.openstreetmap.org/node/1918975684"
+  - "https://www.solardospresuntos.com/"
+  - "https://www.visitlisboa.com/en/places/restaurante-solar-dos-presuntos"
+  - "https://observador.pt/2021/03/01/nova-cozinha-apartamentos-e-uma-garrafeira-brutal-o-novo-solar-do-presuntos-esta-pronto-em-junho-e-sera-bem-maior/"
+  - "https://observador.pt/2021/08/23/solar-dos-presuntos-reabre-com-esplanada-o-dobro-da-lotacao-e-uma-academia-de-formacao/"
+  - "https://observador.pt/2018/12/26/28-corpos-e-quase-2000-anos-de-historia-havia-um-cemiterio-debaixo-do-solar-dos-presuntos-e-so-agora-e-que-o-descobriram/"
+  - "https://postal.pt/nacional/agora-ao-servico-da-selecao-nacional-jorge-jesus-pode-ter-menos-tempo-para-comer-cabeca-de-garoupa-cozida-num-dos-seus-restaurantes-favoritos/"
+unmodelled: []
+notes: |
+  A family restaurant of the cooking of the Minho, near Largo da Anunciada, opened by Evaristo Cardoso and Maria da Graça and led by their son. Its walls are covered with photographs of known guests.
+  Since the works it seats 450. They laid bare a Roman burial ground with 28 bodies.
+  The page of the tourist board writes 30 October 1974. No page read gives the year of the building, so it is stated as standing with no date.

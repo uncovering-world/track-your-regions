@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vista-alegre
+statements:
+  name: Vista Alegre
+  alias: [Vista Alegre Chiado]
+  shape: point
+  location: {value: {lat: 38.71069, lon: -9.14255}, source: "https://lojascomhistoria.pt/lojas/vista-alegre-chiado"}
+  placed_in: Portugal > Lisbon
+  within: {value: chiado, source: "https://lojascomhistoria.pt/lojas/vista-alegre-chiado"}
+  founded: {from: "1824", source: "https://lojascomhistoria.pt/lojas/vista-alegre-chiado", note: "the porcelain works at Ílhavo, by José Ferreira Pinto Basto; no page read says when this shop opened"}
+  use: {value: shop, source: "https://lojascomhistoria.pt/lojas/vista-alegre-chiado", note: "of the porcelain made at Ílhavo, with crystal and glass"}
+  access: {value: open, source: "https://lojascomhistoria.pt/lojas/vista-alegre-chiado", note: "every day 10:00-20:00 (page read in December 2026)"}
+  visible: something
+  address: "Largo do Chiado 20-23, 1200-108 Lisboa"
+  website: "https://vistaalegre.com/"
+  stood: true
+  picture: {rule: "the front or a room of the shop on Largo do Chiado", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  shops: {}
+sources:
+  - "https://lojascomhistoria.pt/lojas/vista-alegre-chiado"
+  - "https://www.comerciocomhistoria.gov.pt/en/listings/vista-alegre-3697/"
+  - "https://www.dn.pt/economia/vista-alegre-reforça-legado-de-dois-séculos-a-crescer-em-portugal-e-no-exterior"
+unmodelled: []
+notes: |
+  The Lisbon shop of Portugal's first porcelain works. The file is for the house on Largo do Chiado, the one that has the city's label Lojas com História. Its address has changed though it never moved: Praça do Loreto, Rua das Duas Igrejas, Rua Garrett.
+  The national list of historic shops writes the numbers 18/23.
+  The Visabeira group has owned the works since 2009, and Cristiano Ronaldo's firm CR7 bought 10 % in 2024.
+  No page read gives the year of the building, so it is stated as standing with no date.

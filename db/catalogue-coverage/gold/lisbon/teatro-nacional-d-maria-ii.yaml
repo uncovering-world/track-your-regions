@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: teatro-nacional-d-maria-ii
+ids: {wikidata: Q116125, osm: way/77473968}
+statements:
+  name: D. Maria II National Theatre
+  alias: [Teatro Nacional D. Maria II, Teatro Nacional de Almeida Garrett]
+  shape: point
+  location: {lat: 38.71481, lon: -9.13979}
+  placed_in: Portugal > Lisbon
+  within: {value: rossio, source: "https://www.tndm.pt/localizacao-e-contactos"}
+  founded: {from: "1836", source: "https://www.tndm.pt/historia", note: "the theatre as an institution, by law; until 1846 it played in the Teatro da Rua dos Condes"}
+  construction:
+    - {from: "1842", until: "1846", source: "https://en.wikipedia.org/wiki/D._Maria_II_National_Theatre"}
+    - {from: "1964~", until: "1978-05-11", source: "https://www.tndm.pt/historia", note: "built anew inside the outer walls that the fire of 1964 left, in the first style"}
+    - {from: "198X", until: "199X", source: "https://www.tndm.pt/historia", note: "rooms done over, the entrances for the public and for the artists among them; at the end of the 1980s and the start of the next ten years"}
+  maker:
+    - {value: Fortunato Lodi, role: architect, source: "https://www.tndm.pt/historia", note: "of the building of 1846"}
+    - {value: Guilherme Rebelo de Andrade, role: architect, source: "https://www.tndm.pt/historia", note: "of the rebuilding that ended in 1978; the page writes Guilherme Rebello de Andrade"}
+    - {value: Gonçalo Byrne, role: architect, source: "https://www.tndm.pt/historia", note: "of the works at the end of the 1980s"}
+  use:
+    - {value: theatre, from: "1846-04-13", until: "1964-12-02", source: "https://www.tndm.pt/historia"}
+    - {value: theatre, from: "1978-05-11", source: "https://www.tndm.pt/historia"}
+  closure: {from: "2022", until: "2026-09", source: "https://www.tndm.pt/historia", note: "for works; the page gives the year it shut. It was to open again on 18 September 2026, by https://www.rtp.pt/noticias/cultura/tndm-garante-condicoes-de-reabertura-e-contesta-queixas-dos-trabalhadores_n1766023 , and in December its own page has guided tours of the house from 19 October on"}
+  access: {value: open, source: "https://www.tndm.pt/visitas-guiadas", note: "with a ticket for a play, or on a paid guided tour of about an hour on Mondays at 11:00, from 19 October to 28 December 2026, but not on public holidays (page read in December 2026)"}
+  visible: something
+  address: "Praça D. Pedro IV, 1100-201 Lisboa"
+  website: "https://www.tndm.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/D._Maria_II_National_Theatre"
+  stood:
+    - {from: "1846", until: "1964-12-02", reason: destroyed, source: "https://pt.wikipedia.org/wiki/Teatro_Nacional_D._Maria_II", note: "by a fire that spared the outer walls; the theatre's own page adds the entrance, and the articles the box or dressing room of the actress Amélia Rey Colaço"}
+    - {from: "1978-05-11", source: "https://www.tndm.pt/historia", note: "wholly rebuilt, and open again that year"}
+  picture: "Lisboa DSC00338 (36409369424).jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/D._Maria_II_National_Theatre"
+  - "https://pt.wikipedia.org/wiki/Teatro_Nacional_D._Maria_II"
+  - "https://de.wikipedia.org/wiki/Teatro_Nacional_D._Maria_II"
+  - "https://www.tndm.pt/historia"
+  - "https://www.tndm.pt/visitas-guiadas"
+  - "https://www.tndm.pt/localizacao-e-contactos"
+  - "https://www.rtp.pt/noticias/cultura/tndm-garante-condicoes-de-reabertura-e-contesta-queixas-dos-trabalhadores_n1766023"
+  - "https://www.rtp.pt/noticias/cultura/tndm-reabre-em-setembro-com-tres-dias-de-festa-apos-tres-anos-de-requalificacao_n1749177"
+  - "https://echoboomer.pt/teatro-d-maria-ii-reabre-portas-no-rossio/"
+unmodelled: []
+notes: |
+  The theatre on the north side of Rossio, on the ground of the Estaus palace, once the seat of the Inquisition, which burnt in 1836. The writer Almeida Garrett was charged that year with a plan for a national theatre.
+  It opened on 13 April 1846, for the 27th birthday of Queen Maria II. After the Republic came in 1910 it bore Almeida Garrett's name; it took back the old one in 1939.
+  The six Ionic columns of the porch came from the convent of São Francisco, and Gil Vicente, the playwright, stands on top of the pediment.
+  The outer walls and the Salão Nobre came through the fire of 1964; the ceiling that Columbano Bordalo Pinheiro had painted in the hall was lost.
+  Macbeth was on stage on the night of the fire of 2 December 1964, and Macbeth was chosen for the reopening of September 2026. The works had taken three years, by RTP.
+  It is a National Monument: since 2012 in the Portuguese article, since 2003 in the English one.

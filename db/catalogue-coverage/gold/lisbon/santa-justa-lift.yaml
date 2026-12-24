@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santa-justa-lift
+ids: {wikidata: Q168001}
+statements:
+  name: Santa Justa Lift
+  alias: [Elevador de Santa Justa, Elevador do Carmo, Carmo Lift]
+  shape: point
+  location: {lat: 38.71213, lon: -9.13933}
+  placed_in: Portugal > Lisbon
+  within: {value: baixa, source: "https://en.wikipedia.org/wiki/Santa_Justa_Lift", note: "it goes up from there to Largo do Carmo"}
+  construction: {from: "1900", until: "1902-07-10", source: "https://en.wikipedia.org/wiki/Santa_Justa_Lift", note: "the bridge was laid across on 31 August 1901"}
+  maker:
+    - {value: Raoul Mesnier du Ponsard, role: architect, source: "https://en.wikipedia.org/wiki/Santa_Justa_Lift", note: "an engineer of French parents, born in Porto"}
+    - {value: Cardoso D'Argent & Cia., role: builder, source: "https://en.wikipedia.org/wiki/Santa_Justa_Lift", note: "of the metal"}
+  use: {value: public lift, from: "1902-07-10", source: "https://en.wikipedia.org/wiki/Santa_Justa_Lift", note: "by steam until 1907, by electricity since; run by Carris, which bought it in 1939, by https://toponimialisboa.wordpress.com/2018/04/10/elevador-de-santa-justa/ ; the English article has the Lisbon Electric Tramway buy it in 1913 and Carris have it only in 1943"}
+  closure: {from: "2025-09-03", source: "https://www.rtp.pt/noticias/pais/inspecao-aos-ascensores-da-bica-e-do-lavra-e-ao-elevador-de-santa-justa-ainda-decorre_n1762644", note: "stopped on the day the Glória funicular crashed, to be inspected"}
+  access: {value: none, source: "https://www.rtp.pt/noticias/pais/inspecao-aos-ascensores-da-bica-e-do-lavra-e-ao-elevador-de-santa-justa-ainda-decorre_n1762644", note: "in September 2026 Carris had no date for it to run again and said that its checks were further on than those of the Lavra but would still take time; on 19 November 2026 the newspaper Observador still wrote of all the old lifts as stopped, https://observador.pt/especiais/elevador-do-lavra-nao-tinha-condicoes-para-operar-em-seguranca-quando-parou-inspecoes-confirmam-falha-sistemica-na-manutencao-da-carris/"}
+  visible: something
+  website: "https://www.carris.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Santa_Justa_Lift"
+  stood: {from: "1902", source: "https://de.wikipedia.org/wiki/Elevador_de_Santa_Justa"}
+  picture: "Elevador de Santa Justa, Lisboa, Portugal, 2022-07-24, DD 07.jpg"
+kinds:
+  architecture: {}
+  viewpoints: {}
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Santa_Justa_Lift"
+  - "https://pt.wikipedia.org/wiki/Elevador_de_Santa_Justa"
+  - "https://de.wikipedia.org/wiki/Elevador_de_Santa_Justa"
+  - "https://toponimialisboa.wordpress.com/2018/04/10/elevador-de-santa-justa/"
+  - "https://www.rtp.pt/noticias/pais/inspecao-aos-ascensores-da-bica-e-do-lavra-e-ao-elevador-de-santa-justa-ainda-decorre_n1762644"
+  - "https://observador.pt/especiais/elevador-do-lavra-nao-tinha-condicoes-para-operar-em-seguranca-quando-parou-inspecoes-confirmam-falha-sistemica-na-manutencao-da-carris/"
+  - "https://rfm.pt/atualidade/23708/gloria-bica-lavra-e-santa-justa-um-ano-depois-do-acidente-o-que-aconteceu-aos-elevadores-historicos-de-lisboa"
+unmodelled: []
+notes: |
+  A tower of iron 45 m high, in the neo-Gothic taste, in which two cabins of wood and mirrors rise from the Baixa to a bridge of some 25 m that leads to Largo do Carmo. It is the only upright one among the city's old lifts.
+  On top is a lookout over Rossio, the Baixa, the castle and the Tagus. No page read says whether the lookout or the bridge can be reached from above while the lift stands still.
+  For years works at the upper exit cut the way to Largo do Carmo. The bridge opened again in December 2005 by the German article and in February 2006 by the English one.
+  It has been a National Monument since 2002, with the three funiculars Glória, Lavra and Bica. The English infobox has it opened about 1899, against its own text.

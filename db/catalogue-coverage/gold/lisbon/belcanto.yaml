@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: belcanto
+ids: {wikidata: Q88691990}
+statements:
+  name: Belcanto
+  shape: point
+  location: {lat: 38.71, lon: -9.1414}
+  placed_in: Portugal > Lisbon
+  within: {value: chiado, source: "https://www.belcanto.pt/en/"}
+  founded: {from: "1958", source: "https://pt.wikipedia.org/wiki/Belcanto_(restaurante)"}
+  use: {value: restaurant, from: "1958", source: "https://pt.wikipedia.org/wiki/Belcanto_(restaurante)", note: "of the chef José Avillez since 2012"}
+  access: {value: open, source: "https://www.belcanto.pt/en/", note: "Tuesday to Saturday 12:30-15:00 and 19:00-22:00 (page read in December 2026)"}
+  visible: something
+  address: "Rua Serpa Pinto 10 A, 1200-445 Lisboa"
+  website: "https://www.belcanto.pt/"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Belcanto_(restaurante)"
+  stood: true
+  picture: {rule: "the front or the dining room of the restaurant", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Belcanto_(restaurante)"
+  - "https://www.belcanto.pt/en/"
+  - "https://www.dn.pt/viver/portugal-tem-dez-novos-restaurantes-distinguidos-com-uma-estrela-michelin"
+unmodelled: []
+notes: |
+  A restaurant beside the opera, open since 1958. In 2012 José Avillez took it over and did it up, for a new Portuguese cooking.
+  It has had two Michelin stars since 2014, and kept them in the guide of 2026. It was No. 25 among the World's 50 Best Restaurants in 2023.
+  No page read gives the year of the building, so it is stated as standing with no date.

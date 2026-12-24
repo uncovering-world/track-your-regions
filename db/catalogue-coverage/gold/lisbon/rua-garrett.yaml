@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rua-garrett
+ids: {wikidata: Q1709719}
+statements:
+  name: Rua Garrett
+  alias: [Rua do Chiado, Rua das Portas de Santa Catarina]
+  shape: line
+  location: {lat: 38.71084, lon: -9.14048}
+  placed_in: Portugal > Lisbon
+  within: {value: chiado, source: "https://pt.wikipedia.org/wiki/Rua_Garrett"}
+  access: open
+  visible: something
+  wikipedia_url: "https://de.wikipedia.org/wiki/Rua_Garrett"
+  stood: true
+  picture: "At Lisbon 2025 145.jpg"
+  line: [{osm: way/19657233}, {osm: way/19744960}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://de.wikipedia.org/wiki/Rua_Garrett"
+  - "https://pt.wikipedia.org/wiki/Rua_Garrett"
+  - "https://toponimialisboa.wordpress.com/2013/01/29/a-rua-garrett-e-o-chiado/"
+unmodelled: []
+notes: |
+  The main street of Chiado, 210 m long, uphill from the Armazéns do Chiado to Largo do Chiado, with the bookshop Bertrand, the café A Brasileira and the basilica of Nossa Senhora dos Mártires.
+  In 1859 its two parts, Rua do Chiado and Rua das Portas de Santa Catarina, were given the one name Rua do Chiado. The city council's notice of 14 June 1880 named it after the writer Almeida Garrett.
+  No page read gives a year for the laying out of the street, so it is stated as standing with no date.

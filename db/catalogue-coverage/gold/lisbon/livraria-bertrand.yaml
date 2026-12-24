@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: livraria-bertrand
+ids: {wikidata: Q1866547, osm: node/4398508489}
+statements:
+  name: Livraria Bertrand
+  alias: [Bertrand Bookshop, Livraria Bertrand do Chiado]
+  shape: point
+  location: {lat: 38.71062, lon: -9.14115}
+  placed_in: Portugal > Lisbon
+  within: {value: rua-garrett, source: "https://en.wikipedia.org/wiki/Livraria_Bertrand"}
+  founded: {from: "1732", source: "https://en.wikipedia.org/wiki/Livraria_Bertrand", note: "by Pedro Faure, in a shop close by on Rua Direita do Loreto; his son-in-law was Pierre Bertrand"}
+  use: {value: bookshop, from: "1773", source: "https://en.wikipedia.org/wiki/Livraria_Bertrand", note: "the first shop was ruined in the earthquake of 1755, and in between the business was near the chapel of Nossa Senhora das Necessidades"}
+  access: {value: open, source: "https://lojascomhistoria.pt/lojas/livraria-bertrand-chiado", note: "every day 9:00-22:00 (page read in December 2026)"}
+  visible: something
+  address: "Rua Garrett 73-75, 1200-203 Lisboa"
+  website: "https://www.bertrand.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Livraria_Bertrand"
+  stood: true
+  picture: "LivrariaBertrand2.JPG"
+kinds:
+  shops: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Livraria_Bertrand"
+  - "https://pt.wikipedia.org/wiki/Livraria_Bertrand"
+  - "https://de.wikipedia.org/wiki/Livraria_Bertrand"
+  - "https://lojascomhistoria.pt/lojas/livraria-bertrand-chiado"
+unmodelled:
+  - fact: "José Fontana, a leader of the first Portuguese socialists, worked in the shop for 16 years and killed himself in its stores in 1876"
+    class: person-tie
+    missing: "a person's tie to the place of work and of death"
+notes: |
+  The file is for the first shop, not for the chain of the same name, which has more than 50 shops in Portugal. The Guinness Book of Records calls it the oldest bookshop still in business: since April 2010 by the English article's history and the Portuguese one, since 2011 by the German one.
+  It has six rooms in a row, on 583 square metres. Alexandre Herculano, Eça de Queirós, Antero de Quental and Ramalho Ortigão were guests here in the 19th century.
+  The publisher Porto Editora has owned Bertrand since 2010.
+  The city's list says that the firm bought the house when it moved here in 1773, so it stood by then; no page read gives the year it was built, and it is stated as standing with no date. It has the city's label Lojas com História.

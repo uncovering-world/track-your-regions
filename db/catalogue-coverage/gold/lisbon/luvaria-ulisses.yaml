@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: luvaria-ulisses
+ids: {wikidata: Q127165189, osm: node/4750644874}
+statements:
+  name: Luvaria Ulisses
+  shape: point
+  location: {lat: 38.71234, lon: -9.13971}
+  placed_in: Portugal > Lisbon
+  within: {value: chiado, source: "https://www.luvariaulisses.com/pt/pagina/2/historia"}
+  founded: {from: "1925", source: "https://lojascomhistoria.pt/lojas/luvaria-ulisses", note: "by Joaquim Rodrigues Simões"}
+  construction: {until: "1925", source: "https://lojascomhistoria.pt/lojas/luvaria-ulisses", note: "the stone front and the fittings"}
+  maker:
+    - {value: Arthur Guilherme Rodrigues Cohen, role: architect, source: "https://lojascomhistoria.pt/lojas/luvaria-ulisses", note: "engineer; of the stone front, which it shares with three other shops"}
+    - {value: Carlos de Alcântara Knotz, role: artist, source: "https://lojascomhistoria.pt/lojas/luvaria-ulisses", note: "carver; of the fittings"}
+  use: {value: glove shop, from: "1925", source: "https://lojascomhistoria.pt/lojas/luvaria-ulisses"}
+  access: {value: open, source: "https://www.luvariaulisses.com/pt/pagina/3/contactos", note: "Monday to Saturday 10:00-19:00 (page read in December 2026)"}
+  visible: something
+  address: "Rua do Carmo 87-A, 1200-093 Lisboa"
+  website: "https://www.luvariaulisses.com/"
+  stood: {from: "1925", source: "https://lojascomhistoria.pt/lojas/luvaria-ulisses", note: "the shops were built into the wall below the Carmo convent at the wish of the founder"}
+  picture: "Lissabon-Rua do Carmo-04-Luvaria Ulisses-2011-gje.jpg"
+kinds:
+  shops: {}
+sources:
+  - "https://lojascomhistoria.pt/lojas/luvaria-ulisses"
+  - "https://www.luvariaulisses.com/pt/pagina/2/historia"
+  - "https://www.luvariaulisses.com/pt/pagina/3/contactos"
+unmodelled: []
+notes: |
+  A tiny shop that sells nothing but gloves, full with three customers. The seller opens each glove finger by finger with wooden tongs and powders it, and the buyer rests an elbow on a cushion to try it on. The gloves are made in a workshop nearby.
+  The fittings in the Empire manner have not changed since it opened. The house calls itself the last in Portugal that sells gloves only.
+  It has the city's label Lojas com História.

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chiado
+ids: {wikidata: Q601430}
+statements:
+  name: Chiado
+  shape: area
+  location: {lat: 38.71056, lon: -9.14222}
+  placed_in: Portugal > Lisbon
+  founded: {from: "1373", until: "1375", source: "https://en.wikipedia.org/wiki/Chiado", note: "a new city wall took in part of it, which made people settle here; Romans had lived here before, and the name is known from about 1567"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chiado"
+  picture: "LisbonChiado1-CCBYSA.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chiado"
+  - "https://pt.wikipedia.org/wiki/Chiado"
+  - "https://de.wikipedia.org/wiki/Chiado"
+  - "https://toponimialisboa.wordpress.com/2017/12/26/o-setecentista-largo-das-duas-igrejas-e-o-largo-do-chiado-de-1925/"
+unmodelled:
+  - fact: "Fernando Pessoa was born on Largo de São Carlos, in the house facing the opera"
+    class: person-tie
+    missing: "a person's tie to a quarter"
+notes: |
+  The quarter of theatres, bookshops and cafés on the hill between the Baixa and Bairro Alto, in the parishes Santa Maria Maior and Misericórdia. The gate of the wall, the Portas de Santa Catarina, stood on the Largo do Chiado of today.
+  Its name comes from the poet António Ribeiro, called Chiado, or from an innkeeper of the 16th century of the same nickname. The poet's statue, by the elder Costa Mota, has stood on Largo do Chiado since 18 December 1925.
+  In the night of 25 August 1988 a fire broke out in the department store Grandella on Rua do Carmo and took 18 buildings. Two people died and 73 were hurt. Álvaro Siza Vieira led the rebuilding, most of which was done by 1999. The terraces behind the Carmo ruins came last, in 2015, or in 2016 by the German article on the convent.

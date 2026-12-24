@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rossio-station
+ids: {wikidata: Q431458, osm: node/10784361759}
+statements:
+  name: Rossio Station
+  alias: [Rossio railway station, Estação Ferroviária do Rossio, Estação do Rossio, Gare do Rossio, Estação Central]
+  shape: point
+  location: {lat: 38.7146, lon: -9.14184}
+  placed_in: Portugal > Lisbon
+  within: {value: rossio, source: "https://en.wikipedia.org/wiki/Rossio_railway_station", note: "on the north-west side; by the Portuguese article it is beside both Rossio and Praça dos Restauradores"}
+  construction:
+    - {from: "1886", until: "1890-09", source: "https://pt.wikipedia.org/wiki/Estação_Ferroviária_do_Rossio", note: "with the tunnel of 2,613 m; the works on the front ended in September 1890, after the opening. The German article has the building itself done in 1886 and 1887"}
+    - {from: "1948", until: "", source: "https://pt.wikipedia.org/wiki/Estação_Ferroviária_do_Rossio", note: "the public rooms inside, done over with marble and glass"}
+    - {until: "1996-10-07", source: "https://pt.wikipedia.org/wiki/Estação_Ferroviária_do_Rossio", note: "the hall under the platforms with the way to the metro, in place of a shopping centre of 1976"}
+  maker:
+    - {value: José Luís Monteiro, role: architect, source: "https://en.wikipedia.org/wiki/Rossio_railway_station"}
+    - {value: José Ângelo Cottinelli Telmo, role: architect, source: "https://pt.wikipedia.org/wiki/Estação_Ferroviária_do_Rossio", note: "of the public rooms of 1948; the page writes Cottinelli Telmo"}
+    - {value: DuParcly & Bartissol, role: builder, source: "https://pt.wikipedia.org/wiki/Estação_Ferroviária_do_Rossio"}
+    - {value: Papot & Blanchard, role: builder, source: "https://pt.wikipedia.org/wiki/Estação_Ferroviária_do_Rossio"}
+    - {value: E. Beraud, role: builder, source: "https://pt.wikipedia.org/wiki/Estação_Ferroviária_do_Rossio"}
+    - {value: Gabriel Farail, role: artist, source: "https://pt.wikipedia.org/wiki/Estação_Ferroviária_do_Rossio", note: "of the statue of King Sebastian between the doors; the German article gives it to Edmond Bartissol"}
+    - {value: Lima de Freitas, role: artist, source: "https://de.wikipedia.org/wiki/Bahnhof_Lisboa_Rossio", note: "of tiles"}
+    - {value: Pedro Lino, role: artist, source: "https://en.wikipedia.org/wiki/Rossio_railway_station", note: "of the copy of the statue of King Sebastian, set up outside in July 2021"}
+  use:
+    - {value: railway station, from: "1890-05-18", source: "https://pt.wikipedia.org/wiki/Estação_Ferroviária_do_Rossio"}
+    - {value: shopping centre, from: "1976", until: "199X", source: "https://pt.wikipedia.org/wiki/Estação_Ferroviária_do_Rossio", note: "the Centro Comercial do Rossio or Terminal, with a cinema, on the floors between the street and the platforms; taken out in the works that ended in 1996"}
+  closure:
+    - {from: "1954-11-18", until: "1955-07-12", source: "https://pt.wikipedia.org/wiki/Estação_Ferroviária_do_Rossio", note: "for the works to run the trains by electricity"}
+    - {until: "1996-10-07", source: "https://pt.wikipedia.org/wiki/Estação_Ferroviária_do_Rossio", note: "for the works of the 1990s; the article gives no day it shut"}
+    - {from: "2004-10-22", until: "2008-02-16", source: "https://pt.wikipedia.org/wiki/Estação_Ferroviária_do_Rossio", note: "for works in the tunnel; the English article has 12 February 2008"}
+  access: {value: open, source: "https://de.wikipedia.org/wiki/Bahnhof_Lisboa_Rossio", note: "a station in use, with a train to Sintra every quarter of an hour; no page of 2026 was read"}
+  visible: something
+  address: "Rua 1.º de Dezembro, 1249-970 Lisboa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rossio_railway_station"
+  stood: {from: "1890", source: "https://pt.wikipedia.org/wiki/Estação_Ferroviária_do_Rossio", note: "opened on 18 May 1890 there, on 11 June 1890 in the German article and in May 1891 in the English infobox; the front was ended in September 1890"}
+  picture: "Lisboa Estação do Rossio (53820098461).jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rossio_railway_station"
+  - "https://pt.wikipedia.org/wiki/Estação_Ferroviária_do_Rossio"
+  - "https://de.wikipedia.org/wiki/Bahnhof_Lisboa_Rossio"
+unmodelled:
+  - fact: "President Sidónio Pais was killed in the station on 14 December 1918"
+    class: person-tie
+    missing: "a person's tie to the place of death"
+notes: |
+  The terminus of the trains to Sintra, with a neo-Manueline front and two horseshoe doors twined together. The front still bears its first name, Estação Central. The platforms are far above the street, under a roof of iron and glass 130 m long and 21 m high.
+  It was the city's main terminus until the middle of the 1950s. President Sidónio Pais was killed in it on 14 December 1918.
+  On 3 May 2016 a young visitor climbed up to the statue of King Sebastian for a photograph and it broke in 90 pieces. It was mended by August 2020 and is shown behind glass inside; a copy by Pedro Lino has stood outside since 2021.
+  It has been protected as a building of public interest since 1971.

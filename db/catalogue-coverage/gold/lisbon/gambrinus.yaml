@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gambrinus
+statements:
+  name: Gambrinus
+  alias: [Restaurante Gambrinus]
+  shape: point
+  location: {value: {lat: 38.71528, lon: -9.13974}, source: "https://lojascomhistoria.pt/lojas/gambrinus"}
+  placed_in: Portugal > Lisbon
+  within: {value: rua-das-portas-de-santo-antao, source: "https://lojascomhistoria.pt/lojas/gambrinus"}
+  founded: {from: "1936", source: "https://lojascomhistoria.pt/lojas/gambrinus", note: "by Hans Schwitalla and Claudino Sobral Portela"}
+  construction: {until: "1964", source: "https://www.gambrinuslisboa.com/", note: "done over and made larger"}
+  maker:
+    - {value: Maurício de Vasconcelos, role: architect, source: "https://www.gambrinuslisboa.com/", note: "of the rooms of 1964, with their lamps, tables and chairs"}
+    - {value: Rolando Sá Nogueira, role: artist, source: "https://www.gambrinuslisboa.com/", note: "of the tapestry of the Four Seasons and the stained glass; the page writes Sá Nogueira"}
+  use:
+    - {value: delicatessen, from: "1936", until: "", source: "https://lojascomhistoria.pt/lojas/gambrinus", note: "of sausages and hams"}
+    - {value: beer hall, until: "", source: "https://lojascomhistoria.pt/lojas/gambrinus", note: "the page gives no years"}
+    - {value: restaurant, source: "https://lojascomhistoria.pt/lojas/gambrinus", note: "the last of the three; the page gives no year. The house calls itself a luxury restaurant since 1964"}
+  access: {value: open, source: "https://lojascomhistoria.pt/lojas/gambrinus", note: "every day 12:00-24:00, by the city's list of shops and by the house's own page, read in December 2026"}
+  visible: something
+  address: "Rua das Portas de Santo Antão 23-25, 1150-264 Lisboa"
+  website: "https://www.gambrinuslisboa.com/"
+  stood: true
+  picture: {rule: "the front or a room of the restaurant", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.gambrinuslisboa.com/"
+  - "https://lojascomhistoria.pt/lojas/gambrinus"
+  - "https://www.comerciocomhistoria.gov.pt/en/listings/restaurante-gambrinus-3305/"
+unmodelled: []
+notes: |
+  A restaurant of Portuguese cooking with two dining rooms and a bar for lighter meals. The stained glass shows King Gambrinus, the legendary brewer of Flanders, and how beer is made.
+  The house writes that politicians and business people have met here. No page read gives the year of the building, so it is stated as standing with no date. It has the city's label Lojas com História.

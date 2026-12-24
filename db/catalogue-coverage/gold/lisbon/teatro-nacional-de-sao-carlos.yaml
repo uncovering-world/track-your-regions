@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: teatro-nacional-de-sao-carlos
+ids: {wikidata: Q1146936, osm: way/96321688}
+statements:
+  name: Teatro Nacional de São Carlos
+  alias: [São Carlos National Theatre]
+  shape: point
+  location: {lat: 38.70944, lon: -9.14167}
+  placed_in: Portugal > Lisbon
+  within: {value: chiado, source: "https://en.wikipedia.org/wiki/Teatro_Nacional_de_São_Carlos"}
+  construction:
+    - {from: "1792", until: "1793", source: "https://www.saocarlos.pt/sobre/", note: "built in six months"}
+    - {until: "1940", source: "https://pt.wikipedia.org/wiki/Teatro_Nacional_de_São_Carlos", note: "remodelled: the corridors and stairs were opened up, and the hollows under the stage that served the sound were taken out"}
+  maker:
+    - {value: José da Costa e Silva, role: architect, source: "https://www.saocarlos.pt/sobre/"}
+    - {value: Giovanni Appianni, role: artist, source: "https://en.wikipedia.org/wiki/Teatro_Nacional_de_São_Carlos", note: "of the royal box"}
+    - {value: Manuel da Costa, role: artist, source: "https://en.wikipedia.org/wiki/Teatro_Nacional_de_São_Carlos", note: "of the painted ceiling"}
+    - {value: Cirilo Volkmar Machado, role: artist, source: "https://en.wikipedia.org/wiki/Teatro_Nacional_de_São_Carlos", note: "of the painting of the stage; the Portuguese article has him on the ceiling too; the page writes Cirilo Wolkmar Machado"}
+  use: {value: opera house, from: "1793-06-30", source: "https://www.saocarlos.pt/sobre/", note: "opened with La Ballerina Amante by Domenico Cimarosa"}
+  closure:
+    - {from: "1828", until: "1834", source: "https://en.wikipedia.org/wiki/Teatro_Nacional_de_São_Carlos", note: "during the civil war"}
+    - {from: "1935", until: "1940", source: "https://en.wikipedia.org/wiki/Teatro_Nacional_de_São_Carlos", note: "for repairs"}
+    - {from: "2024-07", source: "https://www.saocarlos.pt/sobre/", note: "for works"}
+  access: {value: none, source: "https://www.saocarlos.pt/sobre/", note: "shut to the public (page read in December 2026); in July 2026 the government spoke of a first opening in November 2026, not yet for opera, and of the full one in spring 2028, https://eco.sapo.pt/2026/07/03/governo-aprova-verba-adicional-de-175-milhoes-de-euros-para-obras-no-teatro-nacional-de-sao-carlos/; no page read says that the first one took place"}
+  visible: something
+  address: "Rua Serpa Pinto 9, Lisboa"
+  website: "https://www.saocarlos.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Teatro_Nacional_de_São_Carlos"
+  stood: {from: "1793", source: "https://www.saocarlos.pt/sobre/"}
+  picture: "Teatro Nacional de São Carlos 2021-04-20.png"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Teatro_Nacional_de_São_Carlos"
+  - "https://pt.wikipedia.org/wiki/Teatro_Nacional_de_São_Carlos"
+  - "https://de.wikipedia.org/wiki/Teatro_Nacional_de_São_Carlos"
+  - "https://www.saocarlos.pt/sobre/"
+  - "https://toponimialisboa.wordpress.com/2018/04/23/teatro-de-sao-carlos/"
+  - "https://eco.sapo.pt/2026/07/03/governo-aprova-verba-adicional-de-175-milhoes-de-euros-para-obras-no-teatro-nacional-de-sao-carlos/"
+unmodelled: []
+notes: |
+  Portugal's one opera house, with an oval hall of five tiers of boxes. It took the place of the Ópera do Tejo, which the earthquake of 1755 had destroyed, and was paid for by rich merchants of the city. Its name honours Princess Carlota Joaquina.
+  The front follows La Scala in Milan. The English article has the hall follow the San Carlo in Naples, which the Portuguese one denies.
+  While it is shut, its orchestra, choir and ticket office are in the former court Boa Hora in the Baixa, since 1 September 2025.
+  It has been a National Monument since 1996.

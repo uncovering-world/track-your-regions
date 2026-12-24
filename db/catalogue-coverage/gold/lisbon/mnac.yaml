@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mnac
+ids: {wikidata: Q2745620, osm: way/96321716}
+statements:
+  name: Museu Nacional de Arte Contemporânea do Chiado
+  alias: [MNAC, Museu do Chiado, National Museum of Contemporary Art]
+  shape: point
+  location: {lat: 38.70889, lon: -9.14111}
+  placed_in: Portugal > Lisbon
+  within: {value: chiado, source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Contemporânea_do_Chiado"}
+  founded: {from: "1911-05-26", source: "https://museuartecontemporanea.gov.pt/historia/", note: "the state's art was divided: the older works to the museum of ancient art, those after 1850 here"}
+  construction:
+    - {until: "1770~", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Contemporânea_do_Chiado", note: "the storehouses of the friars of São Francisco, in which the museum is; the convent as a whole was rebuilt from about 1758 and was not finished when the orders were abolished in 1834"}
+    - {from: "183X", until: "183X", source: "https://museuartecontemporanea.gov.pt/edificio-2/", note: "the room of the ovens, by the merchant Abraham Wheelhouse, for bread and biscuits"}
+    - {until: "1916-04-04", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Contemporânea_do_Chiado", note: "made larger, with a gallery for sculpture"}
+    - {until: "1945-04-14", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Contemporânea_do_Chiado", note: "rebuilt, with an entrance of its own on Rua Serpa Pinto"}
+    - {from: "1976", until: "1980", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Contemporânea_do_Chiado", note: "works in the galleries"}
+    - {until: "1994-07-12", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Contemporânea_do_Chiado", note: "done anew after the fire of Chiado of 1988"}
+  maker:
+    - {value: José Luís Monteiro, role: architect, source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Contemporânea_do_Chiado", note: "of the sculpture gallery of 1916"}
+    - {value: Baltazar de Castro, role: architect, source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Contemporânea_do_Chiado", note: "of the works that ended in 1945"}
+    - {value: Samuel Quininha, role: designer, source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Contemporânea_do_Chiado", note: "of the works in the galleries from 1976 to 1980"}
+    - {value: Cruz de Carvalho, role: designer, source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Contemporânea_do_Chiado", note: "of the works in the galleries from 1976 to 1980"}
+    - {value: Jean-Michel Wilmotte, role: architect, source: "https://museuartecontemporanea.gov.pt/edificio-2/", note: "of the museum of 1994"}
+  use:
+    - {value: convent, until: "1834", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Contemporânea_do_Chiado", note: "of São Francisco; storehouses in this part"}
+    - {value: bakery, from: "183X", until: "", source: "https://museuartecontemporanea.gov.pt/edificio-2/", note: "the ovens of Abraham Wheelhouse"}
+    - {value: museum, from: "1914-06-28", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Contemporânea_do_Chiado", note: "the day it first opened, in three rooms"}
+  closure:
+    - {until: "1916-04-04", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Contemporânea_do_Chiado", note: "for the works; the article gives no day it shut"}
+    - {until: "1945-04-14", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Contemporânea_do_Chiado", note: "for the works; the article gives no day it shut"}
+    - {from: "1973-04", until: "", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Contemporânea_do_Chiado", note: "for some years, says the article, without the year it opened again"}
+    - {from: "1987", until: "1994-07-12", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Contemporânea_do_Chiado", note: "the rooms were no longer fit; before the works the fire of 1988 came"}
+  access: {value: open, source: "https://museuartecontemporanea.gov.pt/informacoes-uteis/", note: "Tuesday to Sunday 10:00-18:00, last entry 17:30; shut on Mondays, 1 January, Easter Sunday, 1 May, 13 June and 24, 25 and 31 December; 10 EUR, half price from 13 to 24 and from 65 on, free up to the age of 12 (page read in December 2026)"}
+  visible: something
+  address: "Rua Serpa Pinto 4, 1200-444 Lisboa"
+  website: "https://museuartecontemporanea.gov.pt/"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Contemporânea_do_Chiado"
+  stood: {from: "1770~", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Contemporânea_do_Chiado", note: "the friars' storehouses that hold the museum"}
+  picture: "Lisbonne Musée du Chiado.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Arte_Contemporânea_do_Chiado"
+  - "https://en.wikipedia.org/wiki/National_Museum_of_Contemporary_Art_of_Chiado"
+  - "https://museuartecontemporanea.gov.pt/historia/"
+  - "https://museuartecontemporanea.gov.pt/edificio-2/"
+  - "https://museuartecontemporanea.gov.pt/informacoes-uteis/"
+unmodelled: []
+notes: |
+  The state's museum of Portuguese art since 1850, in part of the former convent of São Francisco, which it shares with the art school of the university. Its first rooms were reached through the academy next door.
+  An English merchant, Abraham Wheelhouse, bought this part of the convent after the orders were abolished in 1834 and built brick ovens in it. The room of the ovens is part of the visit.
+  The painter Columbano Bordalo Pinheiro led it from 1914 to 1929. A second entrance on Rua Capelo leads to the shop.

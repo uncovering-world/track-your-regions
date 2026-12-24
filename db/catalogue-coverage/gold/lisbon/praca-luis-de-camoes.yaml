@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: praca-luis-de-camoes
+ids: {wikidata: Q1370629}
+statements:
+  name: Praça Luís de Camões
+  alias: [Praça de Luís de Camões, Largo de Camões]
+  shape: area
+  location: {lat: 38.7106, lon: -9.14322}
+  placed_in: Portugal > Lisbon
+  within: {value: chiado, source: "https://pt.wikipedia.org/wiki/Praça_de_Luís_de_Camões", note: "at its upper end, where Bairro Alto begins"}
+  construction:
+    - {from: "1859", until: "1863", source: "https://toponimialisboa.wordpress.com/2019/09/02/a-praca-de-luis-de-camoes-de-1860/", note: "the square, where houses and ruins were pulled down"}
+    - {from: "1862-06-28", until: "1867-10-09", source: "https://toponimialisboa.wordpress.com/2019/09/02/a-praca-de-luis-de-camoes-de-1860/", note: "the monument, from the first stone to the unveiling"}
+  maker: {value: Victor Bastos, role: artist, source: "https://pt.wikipedia.org/wiki/Praça_de_Luís_de_Camões", note: "of the monument; the page writes Vítor Bastos"}
+  access: open
+  visible: something
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Praça_de_Luís_de_Camões"
+  commemorates: Q590
+  stood: {from: "1863", source: "https://toponimialisboa.wordpress.com/2019/09/02/a-praca-de-luis-de-camoes-de-1860/", note: "named on 12 October 1860, before it was ended"}
+  picture: "Lisbon 10064 Lisboa Praça Luís de Camões 2006 Luca Galuzzi.jpg"
+  outline: {osm: way/97306179}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://pt.wikipedia.org/wiki/Praça_de_Luís_de_Camões"
+  - "https://de.wikipedia.org/wiki/Praça_Luís_de_Camões"
+  - "https://toponimialisboa.wordpress.com/2019/09/02/a-praca-de-luis-de-camoes-de-1860/"
+unmodelled: []
+notes: |
+  The square between Chiado and Bairro Alto, round the monument to Luís de Camões, the poet of the Lusiads. He stands 4 m high in bronze, and round the base are eight stone figures of writers and scholars of the 15th and 16th centuries.
+  Two public collections and the government paid for it. On 10 June 1880 the great procession for the three hundred years since the poet's death was held on the square.

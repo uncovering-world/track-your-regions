@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: confeitaria-nacional
+ids: {wikidata: Q2992412}
+statements:
+  name: Confeitaria Nacional
+  shape: point
+  location: {value: {lat: 38.71312, lon: -9.13816}, source: "https://lojascomhistoria.pt/lojas/confeitaria-nacional"}
+  placed_in: Portugal > Lisbon
+  within: {value: praca-da-figueira, source: "https://www.confeitarianacional.com/sobre-nos/", note: "on the corner with Rua dos Correeiros"}
+  founded: {from: "1829", source: "https://www.confeitarianacional.com/sobre-nos/", note: "by Balthazar Roiz Castanheiro"}
+  construction: {until: "2004", source: "https://lojascomhistoria.pt/lojas/confeitaria-nacional", note: "the fan-shaped stairs from the shop to the first floor"}
+  maker: {value: Tito Sampaio, role: designer, source: "https://lojascomhistoria.pt/lojas/confeitaria-nacional", note: "of the stairs"}
+  use: {value: pastry shop, from: "1829", source: "https://www.confeitarianacional.com/sobre-nos/"}
+  access: {value: open, source: "https://lojascomhistoria.pt/lojas/confeitaria-nacional", note: "8:00-20:00 by the city's list of shops, whose page has no date; in December 2026 the house's own site had just closed its orders for Christmas, https://www.confeitarianacional.com/contactos/"}
+  visible: something
+  address: "Praça da Figueira 18B, 1100-241 Lisboa"
+  website: "https://www.confeitarianacional.com/"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Confeitaria_Nacional"
+  stood: true
+  picture: "ConfeitariaNacional.png"
+kinds:
+  historic-hotels-and-restaurants: {}
+  shops: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Confeitaria_Nacional"
+  - "https://www.confeitarianacional.com/sobre-nos/"
+  - "https://www.confeitarianacional.com/contactos/"
+  - "https://www.confeitarianacional.com/onde-estamos/"
+  - "https://lojascomhistoria.pt/lojas/confeitaria-nacional"
+unmodelled: []
+notes: |
+  A pastry shop that has been with the family of its founder since 1829, the oldest one of Lisbon still at work by the city's list of shops. It began with two doors to Rua da Betesga and was made larger about 1835, by the Portuguese article. The salon on the first floor is of 1872, by its own page.
+  The founder's son Balthazar Castanheiro Júnior brought the recipe of the bolo-rei, the king cake of Christmas, from Paris; the house tells it under 1875, and the city's list has it come to Portugal here in 1870. The house was a purveyor to the king from 1873.
+  This is the mother house. The firm sells at Belém and in the Amoreiras shopping centre too. No page read gives the year of the building, so it is stated as standing with no date.
+  It has the city's label Lojas com História.
