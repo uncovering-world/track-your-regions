@@ -5,6 +5,7 @@ ids: {wikidata: Q786806}
 statements:
   name: Aztec Sun Stone
   alias: [Piedra del Sol, Aztec Calendar Stone, Calendario Azteca, Sol Azteca, Sun Stone]
+  made: {from: "1502", until: "1521", source: "https://en.wikipedia.org/wiki/Aztec_sun_stone", note: "under Moctezuma II; the Spanish article has the carving begun in 1479 under Axayacatl"}
   held_at:
     - {value: museo-nacional-de-antropologia, from: "1964", source: "https://en.wikipedia.org/wiki/Aztec_sun_stone", note: "in the Mexica room"}
     - {value: catedral-metropolitana, from: "1791-07-02", until: "1885-08", source: "https://en.wikipedia.org/wiki/Aztec_sun_stone", note: "on the outside of its west tower. From August 1885 to 1964 in the monolith gallery of the National Museum on Moneda street, which has no file"}
@@ -21,10 +22,6 @@ kinds:
 sources:
   - "https://en.wikipedia.org/wiki/Aztec_sun_stone"
   - "https://es.wikipedia.org/wiki/Piedra_del_Sol"
-unmodelled:
-  - fact: "The Piedra del Sol was carved between 1502 and 1521, under Moctezuma II, by the English article; the Spanish one tells of 1479 as the year the carving began"
-    class: work-date
-    missing: "the date a work was made"
 notes: |
   A disc of olivine basalt with the Mexica reckoning of the ages of the world, 3.6 m across, 98 cm (1.22 m by the
   Spanish infobox) thick and 24,590 kg heavy. Nobody knows who carved it. After the conquest it lay face up outside the

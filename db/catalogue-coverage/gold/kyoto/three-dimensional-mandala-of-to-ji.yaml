@@ -5,6 +5,7 @@ ids: {wikidata: Q120568292}
 statements:
   name: Three-dimensional mandala of Tō-ji
   alias: [3D mandala of Tō-ji, Rittai mandala, 講堂立体曼荼羅, 立体曼荼羅]
+  made: {from: "0839", source: "https://ja.wikipedia.org/wiki/東寺", note: "the opening of the eyes of all 21; the five Buddhas and the central bodhisattva are replacements of the Muromachi to Edo periods"}
   held_at: {value: to-ji, source: https://ja.wikipedia.org/wiki/東寺, note: "the 21 statues on the dais of the Lecture Hall (講堂), rebuilt in 1491"}
   iconic: true
   picture: "Kyoto To-ji Kodo Innen 1.jpg"
@@ -16,9 +17,6 @@ sources:
   - https://en.wikipedia.org/wiki/Tō-ji
   - https://www.japan-guide.com/e/e3919.html
 unmodelled:
-  - fact: "The 21 statues of Tō-ji's Lecture Hall had their eye-opening in 839; the five Buddhas and the central bodhisattva are replacements of the Muromachi to Edo periods"
-    class: work-date
-    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
   - fact: "The plan of Tō-ji's three-dimensional mandala is held to be Kūkai's"
     class: attributed-maker
     missing: "a value held as attributed or probable, apart from one known for certain"

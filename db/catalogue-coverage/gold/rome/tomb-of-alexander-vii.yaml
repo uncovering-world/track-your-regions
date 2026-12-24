@@ -4,6 +4,7 @@ expectation: tomb-of-alexander-vii-bernini
 ids: {wikidata: Q1808677}
 statements:
   name: Tomb of Pope Alexander VII
+  made: {from: "1671", until: "1678", source: "https://en.wikipedia.org/wiki/Tomb_of_Pope_Alexander_VII", note: "the Italian article has 1672 to 1678"}
   maker: {value: Gian Lorenzo Bernini, role: artist}
   held_at: {value: st-peter-s-basilica, from: "1678", source: https://en.wikipedia.org/wiki/Tomb_of_Pope_Alexander_VII}
   wikipedia_url: https://en.wikipedia.org/wiki/Tomb_of_Pope_Alexander_VII

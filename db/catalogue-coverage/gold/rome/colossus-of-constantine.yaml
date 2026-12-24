@@ -5,6 +5,7 @@ ids: {wikidata: Q1289781}
 statements:
   name: Colossus of Constantine
   alias: [Statua colossale di Costantino I]
+  made: {from: "0313", until: "0324", source: "https://it.wikipedia.org/wiki/Statua_colossale_di_Costantino_I", note: "the infobox of the same article has about 320; the English article has 312 to 315 as likely, and a later reworking of the features"}
   held_at: {value: capitoline-museums, source: https://en.wikipedia.org/wiki/Colossus_of_Constantine}
   found_at_item: Q371921
   iconic: true

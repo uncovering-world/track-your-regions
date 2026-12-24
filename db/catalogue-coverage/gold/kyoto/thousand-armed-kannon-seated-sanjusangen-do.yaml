@@ -5,6 +5,7 @@ ids: {wikidata: Q107046741}
 statements:
   name: Seated Thousand-armed Kannon of Sanjūsangen-dō
   alias: [Senju Kannon Zazō, 千手観音坐像, 木造千手観音坐像]
+  made: {from: "1251", until: "1254", source: "https://ja.wikipedia.org/wiki/三十三間堂"}
   maker:
     - {value: Tankei, role: artist, source: https://ja.wikipedia.org/wiki/三十三間堂, note: "the inscription on the pedestal's core names 大仏師法印湛慶, aged 82, with the assistant sculptors Kōen and Kōsei"}
     - {value: Kōen, role: artist, source: https://ja.wikipedia.org/wiki/三十三間堂}
@@ -19,10 +20,6 @@ kinds:
 sources:
   - https://ja.wikipedia.org/wiki/三十三間堂
   - https://en.wikipedia.org/wiki/Sanjūsangen-dō
-unmodelled:
-  - fact: "Tankei's seated Thousand-armed Kannon was begun in 1251 and finished in 1254"
-    class: work-date
-    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
 notes: |
   Not a survey line: the principal image at the centre of the hall, between the two banks of the 1,001 standing
   Kannon, which guides name with them. Cypress, joined-block, lacquered

@@ -5,6 +5,7 @@ ids: {wikidata: Q907387}
 statements:
   name: Equestrian Statue of Marcus Aurelius
   alias: [Statua equestre di Marco Aurelio]
+  made: {from: "0175~", source: "https://en.wikipedia.org/wiki/Equestrian_statue_of_Marcus_Aurelius", note: "the infobox of the Italian article has 176 or 180"}
   held_at:
     - {value: capitoline-museums, from: "1990", source: https://en.wikipedia.org/wiki/Capitoline_Museums}
     - {value: piazza-del-campidoglio-and-the-capitoline-hill, from: "1538", until: "1981", source: https://it.wikipedia.org/wiki/Statua_equestre_di_Marco_Aurelio}

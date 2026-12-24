@@ -5,6 +5,7 @@ ids: {wikidata: Q3232010}
 statements:
   name: The Two Fridas
   alias: [Las dos Fridas]
+  made: {from: "1939", source: "https://en.wikipedia.org/wiki/The_Two_Fridas"}
   held_at: {value: museo-de-arte-moderno, from: "1966-12-28", source: "https://en.wikipedia.org/wiki/The_Two_Fridas"}
   maker: {value: Frida Kahlo, role: artist, source: "https://en.wikipedia.org/wiki/The_Two_Fridas"}
   work_type: painting
@@ -18,10 +19,6 @@ sources:
   - "https://en.wikipedia.org/wiki/The_Two_Fridas"
   - "https://es.wikipedia.org/wiki/Las_dos_Fridas"
   - "https://www.chapultepec.org.mx/espacio/museo-de-arte-moderno/"
-unmodelled:
-  - fact: "Frida Kahlo painted The Two Fridas in 1939"
-    class: work-date
-    missing: "the date a work was made"
 notes: |
   An oil of 1939, the year Kahlo and Diego Rivera divorced: two Fridas side by side in different dress, hand in hand,
   their open hearts joined by one blood vessel. She showed it in January 1940 at the International Surrealist

@@ -4,6 +4,7 @@ expectation: statues-of-rahotep-and-nofret
 ids: {wikidata: Q106224142}
 statements:
   name: Statues of Rahotep and Nofret
+  made: {from: "-2650", until: "-2610", source: "https://it.wikipedia.org/wiki/Statue_di_Rahotep_e_Nofret", note: "by the infobox; the text says only the Fourth Dynasty, which the English article on Nofret puts at about 2613 to 2494 BC"}
   held_at: {value: egyptian-museum, source: "https://en.wikipedia.org/wiki/Nofret", note: "no page gives since when"}
   wikipedia_url: "https://it.wikipedia.org/wiki/Statue_di_Rahotep_e_Nofret"
   picture: "Ägyptisches Museum Kairo 2016-03-29 Rahotep Nofret 01.jpg"
@@ -16,10 +17,6 @@ sources:
   - "https://it.wikipedia.org/wiki/Statue_di_Rahotep_e_Nofret"
   - "https://en.wikipedia.org/wiki/Nofret"
   - "https://www.youm7.com/7335290"
-unmodelled:
-  - fact: "The statues of Rahotep and Nofret were made about 2650-2610 BC"
-    class: work-date
-    missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   Two seated figures of painted limestone, a prince of the Fourth Dynasty and his wife, about 1.2 m high, their
   colours and inlaid eyes so well kept that the workmen who found them in 1871 took fright. They come from the

@@ -5,6 +5,7 @@ ids: {wikidata: Q408623}
 statements:
   name: Capitoline Wolf
   alias: [Lupa Capitolina]
+  made: {from: "1021?", until: "1153?", source: "https://en.wikipedia.org/wiki/Capitoline_Wolf", note: "by radiocarbon, to 95 per cent, which is contested; long held to be Etruscan, of the 5th century BC, and there is no agreement on a new date. The twins were added late in the 15th century"}
   held_at: {value: capitoline-museums, from: "1471", source: https://en.wikipedia.org/wiki/Capitoline_Wolf}
   iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/Capitoline_Wolf

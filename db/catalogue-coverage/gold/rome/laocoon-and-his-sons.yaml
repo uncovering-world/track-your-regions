@@ -4,6 +4,7 @@ expectation: laocoon-and-his-sons
 ids: {wikidata: Q465762}
 statements:
   name: Laocoön and His Sons
+  made: {from: "-0040~", until: "-0030~", source: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-pio-clementino/Cortile-Ottagono/laocoonte.html", note: "by the museum, which calls the date much debated; the English article has 27 BC to AD 68 as most favoured now, and the dates proposed run from 200 BC to the 70s AD"}
   maker:
     - {value: Agesander, role: artist}
     - {value: Athenodoros, role: artist}
@@ -21,6 +22,7 @@ statements:
 kinds:
   notable-works: {}
 sources:
+  - https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-pio-clementino/Cortile-Ottagono/laocoonte.html
   - https://en.wikipedia.org/wiki/Laoco%C3%B6n_and_His_Sons
 notes: |
   Found on 14 January 1506 on the Oppian Hill and shown by Julius II in the statue court that is now the

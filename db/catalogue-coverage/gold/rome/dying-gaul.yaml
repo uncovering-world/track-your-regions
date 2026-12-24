@@ -5,6 +5,7 @@ ids: {wikidata: Q848790}
 statements:
   name: Dying Gaul
   alias: [Dying Galatian, Galata morente, Dying Gladiator]
+  made: {from: "00XX", until: "01XX", source: "https://en.wikipedia.org/wiki/Dying_Gaul", note: "the marble copy, of the 1st or the 2nd century; the Italian article has it of the 1st century BC. The lost bronze may have been ordered between 230 and 220 BC"}
   held_at:
     - {value: capitoline-museums, from: "1816", source: https://en.wikipedia.org/wiki/Dying_Gaul}
     - {value: world/louvre, from: "1798-07", until: "1815-10", source: https://en.wikipedia.org/wiki/Dying_Gaul}

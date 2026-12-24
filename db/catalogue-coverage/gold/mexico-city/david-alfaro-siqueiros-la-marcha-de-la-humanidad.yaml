@@ -5,6 +5,7 @@ ids: {wikidata: Q5964237}
 statements:
   name: The March of Humanity
   alias: [La Marcha de la Humanidad, The March of Humanity on Earth and Toward the Cosmos, La marcha de la humanidad en la tierra y hacia el cosmos]
+  made: {from: "1964", until: "1971", source: "https://en.wikipedia.org/wiki/Polyforum_Cultural_Siqueiros", note: "from the commission of 7 September 1964 to the unveiling on 15 December 1971"}
   held_at: {value: polyforum-cultural-siqueiros, from: "1971-12-15", source: "https://en.wikipedia.org/wiki/Polyforum_Cultural_Siqueiros", note: "on the walls and the ceiling of the Foro Universal"}
   maker: {value: David Alfaro Siqueiros, role: artist, source: "https://es.wikipedia.org/wiki/La_Marcha_de_la_Humanidad", note: "with a team from several countries"}
   work_type: mural
@@ -21,10 +22,6 @@ sources:
   - "https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=532"
   - "https://sic.cultura.gob.mx/ficha.php?table=centro_cultural&table_id=1242"
   - "https://www.cronica.com.mx/cultura/2026/06/10/mexico-reivindica-identidad-visual-inbal-lanza-rutas-del-muralismo-mexicano/"
-unmodelled:
-  - fact: "Siqueiros took the commission for The March of Humanity on 7 September 1964, and the mural was unveiled on 15 December 1971"
-    class: work-date
-    missing: "when a work was made"
 notes: |
   Often called the largest mural in the world. It covers the walls and the ceiling of an eight-sided hall, 2,400 m2;
   with the twelve panels outside it comes to 8,700 m2. A crowd in misery walks out of the past towards a future among

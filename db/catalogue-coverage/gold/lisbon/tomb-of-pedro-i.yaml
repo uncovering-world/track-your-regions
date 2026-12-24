@@ -4,6 +4,7 @@ expectation: null
 statements:
   name: Tomb of Pedro I
   alias: [Túmulo de D. Pedro I, Tomb of Peter I of Portugal]
+  made: {from: "1358", until: "1367", source: "https://pt.wikipedia.org/wiki/Túmulos_de_D._Pedro_I_e_de_Inês_de_Castro", note: "the years of both tombs, his made after hers, and he was laid in it in 1367; the article on the monastery has both ready in 1361"}
   held_at: {value: monastery-of-alcobaca, from: "1361", source: "https://pt.wikipedia.org/wiki/Mosteiro_de_Alcobaça", note: "in the transept. After the damage of 1810 it stood in several places of the church, and since 1956 it faces the tomb of Inês again"}
   commemorates: Q295824
   work_type: tomb
@@ -17,10 +18,7 @@ sources:
   - "https://de.wikipedia.org/wiki/Kloster_Alcobaça"
   - "https://mosteiroalcobaca.gov.pt/unesco"
   - "https://www.museusemonumentos.pt/pt/museus-e-monumentos/mosteiro-de-alcobaca"
-unmodelled:
-  - fact: "Ordered by King Pedro after he came to the throne in 1357, and ready in 1361"
-    class: work-date
-    missing: "when a work was made"
+  - "https://pt.wikipedia.org/wiki/Túmulos_de_D._Pedro_I_e_de_Inês_de_Castro"
 notes: |
   The tomb the king had made for himself, opposite that of Inês de Castro, whom his father had had killed in 1355. He lies among angels on a chest borne by lions, whose sides tell the life of Saint Bartholomew and scenes of his own life with Inês.
   Its maker is unknown. With hers it is among the best Gothic sculpture of Portugal, and the World Heritage listing names the pair.

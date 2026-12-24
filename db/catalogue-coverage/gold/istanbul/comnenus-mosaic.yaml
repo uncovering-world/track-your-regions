@@ -4,6 +4,7 @@ expectation: comnenus-mosaic
 statements:
   name: Comnenus mosaic
   alias: [Komnenos mosaic]
+  made: {from: "1122", source: "https://en.wikipedia.org/wiki/Hagia_Sophia"}
   held_at: {value: hagia-sophia, source: "https://en.wikipedia.org/wiki/Hagia_Sophia", note: "on the eastern wall of the southern gallery"}
   iconic: true
   work_type: mosaic
@@ -15,10 +16,6 @@ sources:
   - "https://en.wikipedia.org/wiki/Hagia_Sophia"
   - "https://istanbulclues.com/hagia-sophia-entrance-fee-opening-hours/"
   - "https://istanbulclues.com/hagia-sophia-mosaics/"
-unmodelled:
-  - fact: "The Comnenus mosaic of Hagia Sophia dates from 1122"
-    class: work-date
-    missing: "when a work was made, and how sure it is"
 notes: |
   The Virgin with the Child between the Emperor John II Comnenus, who holds a purse, and his wife, the Empress Irene of Hungary; their
   eldest son Alexius is on the pilaster beside them.

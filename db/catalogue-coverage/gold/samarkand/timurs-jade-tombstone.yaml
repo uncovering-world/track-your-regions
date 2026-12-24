@@ -3,6 +3,7 @@ subject: work
 expectation: timurs-jade-tombstone
 statements:
   name: Timur's jade tombstone
+  made: {from: "1425~", source: "https://ru.wikipedia.org/wiki/Гур-Эмир", note: "the year of the campaign from which Ulugh Beg brought the two pieces of jade; they were worked and joined after it, in a year no page read gives"}
   held_at: {value: gur-e-amir, source: "https://en.wikipedia.org/wiki/Gur-e-Amir", note: "in the hall, over the place of the grave, which is in the crypt below"}
   commemorates: [Q8462]
   iconic: true
@@ -16,10 +17,6 @@ sources:
   - "https://uz.wikipedia.org/wiki/Goʻri_Amir"
   - "https://wander-lush.org/things-to-do-in-samarkand-itinerary/"
   - "https://en.wikivoyage.org/wiki/Samarkand"
-unmodelled:
-  - fact: "Timur's tombstone was made of two pieces of jade that Ulugh Beg brought from his campaign of 1425"
-    class: work-date
-    missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   The block of dark green nephrite that marks Timur's grave among the marble slabs of his family. Ulugh Beg brought
   two pieces of it from his campaign of 828 AH (1425), and they were worked and joined; by the English article the stone

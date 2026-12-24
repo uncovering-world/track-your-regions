@@ -4,6 +4,7 @@ expectation: jose-clemente-orozco-murals
 statements:
   name: José Clemente Orozco murals
   alias: ["Murales de José Clemente Orozco en San Ildefonso"]
+  made: {from: "1923", until: "1926", source: "https://www.sanildefonso.org.mx/", note: "by the college's site; the English article has between 1922 and 1927"}
   held_at: {value: antiguo-colegio-de-san-ildefonso, source: "https://www.sanildefonso.org.mx/", note: "the north walls of the great courtyard on three floors, and the staircase"}
   maker: {value: José Clemente Orozco, role: artist, source: "https://www.sanildefonso.org.mx/"}
   iconic: true
@@ -17,10 +18,6 @@ sources:
   - "https://es.wikipedia.org/wiki/Antiguo_Colegio_de_San_Ildefonso"
   - "https://en.wikipedia.org/wiki/Colegio_de_San_Ildefonso"
   - "https://www.sanildefonso.org.mx/visitante/"
-unmodelled:
-  - fact: "José Clemente Orozco painted the great courtyard of San Ildefonso from 1923 to 1926, by the college's site, and between 1922 and 1927 by the English article"
-    class: work-date
-    missing: "when a work was made, and how sure it is"
 notes: |
   The largest set of murals in the college. On the ground floor are Maternity, The Destruction of the Old Order, The
   Trench, The Strike, Revolutionary Trinity and The Banquet of the Rich; on the first floor The Aristocrats, The Last

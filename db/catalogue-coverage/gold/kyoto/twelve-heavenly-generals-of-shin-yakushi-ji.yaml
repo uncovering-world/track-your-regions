@@ -5,6 +5,7 @@ ids: {wikidata: Q107045974}
 statements:
   name: Twelve Heavenly Generals of Shin-Yakushi-ji
   alias: [Jūni Shinshō of Shin-Yakushi-ji, 塑造十二神将立像]
+  made: {from: "0729", until: "0749", source: "https://en.wikipedia.org/wiki/Shin-Yakushi-ji", note: "the Tenpyō period; one of the twelve is a replacement made by Hosoya Jiraku in 1931"}
   held_at: {value: shin-yakushi-ji, source: https://ja.wikipedia.org/wiki/新薬師寺, note: "standing in a ring, facing outward, round the seated Yakushi on the main hall's round dais"}
   iconic: true
   picture: "小川晴暘撮影《十二神将立像 迷企羅（伐折羅）》8世紀、奈良時代、新薬師寺、奈良.jpg"
@@ -16,10 +17,6 @@ sources:
   - https://ja.wikipedia.org/wiki/新薬師寺
   - https://en.wikipedia.org/wiki/Shin-Yakushi-ji
   - https://www.japan-guide.com/e/e4112.html
-unmodelled:
-  - fact: "The Twelve Heavenly Generals of Shin-Yakushi-ji are clay statues of the Tenpyō period, one of them a replacement made by Hosoya Jiraku in 1931"
-    class: work-date
-    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
 notes: |
   Not a survey line: the twelve clay guardian generals of the Nara period, about life size, that stand round the
   temple's Yakushi, the reason travellers go to Shin-Yakushi-ji. Dated to the Tenpyō period by their style and an

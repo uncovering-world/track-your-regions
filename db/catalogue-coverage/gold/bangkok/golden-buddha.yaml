@@ -5,6 +5,7 @@ ids: {wikidata: Q2529957}
 statements:
   name: Golden Buddha
   alias: [Phra Phuttha Maha Suwanna Patimakon, Phra Sukhothai Traimit, พระพุทธมหาสุวรรณปฏิมากร]
+  made: {from: "12XX", until: "13XX", source: "https://en.wikipedia.org/wiki/Golden_Buddha_(statue)", note: "by its style; it may be somewhat later"}
   held_at: {value: wat-traimit, from: "1935", source: "https://en.wikipedia.org/wiki/Golden_Buddha_(statue)", note: "at first under a tin roof for twenty years, from 25 May 1955 in a hall of its own, and since 14 February 2010 on the top floor of the Mondop"}
   iconic: true
   wikipedia_url: "https://en.wikipedia.org/wiki/Golden_Buddha_(statue)"

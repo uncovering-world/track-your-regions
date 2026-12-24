@@ -5,6 +5,7 @@ ids: {wikidata: Q123247717}
 statements:
   name: Ashura statue of Kōfuku-ji
   alias: [Youthful Ashura, Ashura of Kōfuku-ji, 阿修羅像]
+  made: {from: "0734", source: "https://en.wikipedia.org/wiki/Youthful_Ashura"}
   held_at:
     - {value: kofuku-ji-national-treasure-hall, from: "1959", source: https://en.wikipedia.org/wiki/Youthful_Ashura, note: "on permanent display since 1959"}
     - {value: world/tokyo-national-museum, role: loan, from: "2009", until: "2009", source: https://en.wikipedia.org/wiki/Youthful_Ashura, note: "the 2009 Ashura exhibition, which went on to the Kyushu National Museum"}
@@ -21,9 +22,6 @@ sources:
   - https://ja.wikipedia.org/wiki/興福寺
   - https://www.japan-guide.com/e/e4101.html
 unmodelled:
-  - fact: "The Ashura of Kōfuku-ji was made in 734"
-    class: work-date
-    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
   - fact: "The Ashura of Kōfuku-ji is attributed to the sculptor Shōgun Manpuku, with Hata no Ushikai as its painter"
     class: attributed-maker
     missing: "a value held as attributed or probable, apart from one known for certain"

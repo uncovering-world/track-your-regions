@@ -5,6 +5,7 @@ ids: {wikidata: Q685916}
 statements:
   name: Crucifixion of Saint Peter
   alias: [Crocifissione di san Pietro]
+  made: {from: "1601", source: "https://en.wikipedia.org/wiki/Crucifixion_of_Saint_Peter_(Caravaggio)", note: "ordered in September 1600; the Italian article has 1600 to 1601"}
   maker: {value: Caravaggio, role: artist}
   held_at: {value: santa-maria-del-popolo, from: "1605-05-01", source: https://en.wikipedia.org/wiki/Crucifixion_of_Saint_Peter_(Caravaggio)}
   iconic: true

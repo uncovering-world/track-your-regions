@@ -5,6 +5,7 @@ ids: {}
 statements:
   name: Glass curtain of the Palacio de Bellas Artes
   alias: [Tiffany glass curtain, Telón de cristal, Cortina de cristal]
+  made: {from: "1909", until: "1911", source: "https://www.infobae.com/america/mexico/2022/07/01/cual-es-el-tesoro-que-alberga-el-palacio-de-bellas-artes/", note: "ordered in 1909 or 1910, shown finished in New York in 1911, and put together in the theatre in 1912"}
   held_at: {value: palacio-de-bellas-artes, source: "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes", note: "the fire curtain of the theatre hall"}
   maker:
     - {value: Tiffany Studios, role: artist, source: "https://www.infobae.com/america/mexico/2022/07/01/cual-es-el-tesoro-que-alberga-el-palacio-de-bellas-artes/", note: "the house of Louis Comfort Tiffany in New York, which got the order in 1909 or 1910"}
@@ -21,9 +22,6 @@ sources:
   - "https://www.infobae.com/america/mexico/2022/07/01/cual-es-el-tesoro-que-alberga-el-palacio-de-bellas-artes/"
   - "https://www.nomadotravel.app/es/attractions/palacio-de-bellas-artes"
 unmodelled:
-  - fact: "Tiffany made the glass curtain of the Palacio de Bellas Artes in Mexico City by 1911, and it was put together in the theatre in 1912"
-    class: work-date
-    missing: "when a work was made"
   - fact: "Adamo Boari and Gerardo Murillo, called Dr. Atl, are also named as the mind behind the picture on the glass curtain of the Palacio de Bellas Artes in Mexico City, beside Harry Stoner who drew it"
     class: attributed-maker
     missing: "how sure an authorship is"

@@ -5,6 +5,7 @@ ids: {wikidata: Q2732274}
 statements:
   name: Penitent Magdalene
   alias: [Repentant Magdalene, Maddalena penitente]
+  made: {from: "1594~", until: "1595~", source: "https://en.wikipedia.org/wiki/Penitent_Magdalene_(Caravaggio)"}
   maker: {value: Caravaggio, role: artist}
   held_at: {value: galleria-doria-pamphilj, source: https://en.wikipedia.org/wiki/Penitent_Magdalene_(Caravaggio)}
   iconic: true

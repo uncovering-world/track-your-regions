@@ -5,6 +5,7 @@ ids: {wikidata: Q11244181}
 statements:
   name: Kudara Kannon
   alias: [Kudara Kannon of Hōryū-ji, 百済観音, 木造観音菩薩立像]
+  made: {from: "06XX", source: "https://ja.wikipedia.org/wiki/百済観音", note: "the first half to the middle of the century"}
   held_at:
     - {value: horyu-ji, from: "1941", source: https://ja.wikipedia.org/wiki/百済観音, note: "moved into the temple's new Daihōzōden in 1941, and into the Kudara Kannon Hall of the Daihōzō-in when that was finished in 1998"}
     - {value: world/louvre, role: loan, from: "1997", until: "1997", source: https://ja.wikipedia.org/wiki/百済観音, note: "shown at the Louvre in the Year of Japan in France"}
@@ -21,10 +22,6 @@ sources:
   - https://ja.wikipedia.org/wiki/百済観音
   - https://en.wikipedia.org/wiki/Hōryū-ji
   - https://www.japan-guide.com/e/e4104.html
-unmodelled:
-  - fact: "The Kudara Kannon was made in the first half to the middle of the 7th century"
-    class: work-date
-    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
 notes: |
   A slender standing Kannon of camphor wood, 210.9 cm (209 cm on the English page), of the Asuka period; the wood shows it was made in Japan,
   whatever the name says of Baekje (Kudara). Its maker is not known, and its first sure record is the temple's

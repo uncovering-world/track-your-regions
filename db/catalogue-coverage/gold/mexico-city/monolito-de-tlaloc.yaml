@@ -5,6 +5,7 @@ ids: {wikidata: Q3321157}
 statements:
   name: Monolith of Tlaloc
   alias: [Monolito de Tláloc, Monolito de Coatlinchan, Piedra de los tecomates]
+  made: {from: "03XX", until: "05XX", source: "https://fr.wikipedia.org/wiki/Monolithe_de_Coatlinchán", note: "between the 4th and the 6th century, and left unfinished in the quarry; the Spanish article gives no date"}
   held_at: {value: museo-nacional-de-antropologia, from: "1964-07-17", source: "https://es.wikipedia.org/wiki/Monolito_de_Tláloc", note: "outside the museum, on Paseo de la Reforma, where it is seen without a ticket"}
   found_at_item: {value: Q20146893, source: "https://es.wikipedia.org/wiki/Monolito_de_Tláloc", note: "the Barranca de Santa Clara at San Miguel Coatlinchán"}
   work_type: statue
@@ -16,12 +17,13 @@ kinds:
   notable-works: {}
 sources:
   - "https://es.wikipedia.org/wiki/Monolito_de_Tláloc"
+  - "https://fr.wikipedia.org/wiki/Monolithe_de_Coatlinchán"
 unmodelled:
   - fact: "The Monolito de Tláloc lay in a ravine at San Miguel Coatlinchán until 16 July 1964, when it was taken to Mexico City against the will of the town"
     class: field-scope
     missing: "a work's earlier home that is a place without a file: held_at holds places with one"
 notes: |
-  An Acolhua figure of stone, 7 m high and thought to weigh 168 tonnes; the page read names neither its maker nor its
+  An Acolhua figure of stone, 7 m high and thought to weigh 168 tonnes; the Spanish page names neither its maker nor its
   date. Signs that it was known go back to about 1880, and José María Velasco painted it in 1889. The people of
   Coatlinchán, who held that the rainwater it gathered in the twelve hollows of its tongue healed, sabotaged the first
   attempt to take it, and the army and police stayed in the town for a month. It left at three in the morning of 16

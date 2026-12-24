@@ -4,6 +4,7 @@ expectation: pulpit-of-san-blas
 statements:
   name: Pulpit of San Blas
   alias: [Púlpito de San Blas]
+  made: {from: "16XX", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=899"}
   held_at: {value: san-blas-church, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Blas_(Cusco)"}
   work_type: pulpit
   iconic: true
@@ -16,9 +17,6 @@ sources:
   - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
   - "https://es.wikipedia.org/wiki/Iglesia_de_San_Blas_(Cusco)"
 unmodelled:
-  - fact: "The pulpit of San Blas was carved in the 17th century"
-    class: work-date
-    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
   - fact: "The pulpit of San Blas is attributed to the Indian architect and sculptor Juan Tomás Tuyro Túpac, and the state inventory gives it to an unknown Indian artist"
     class: attributed-maker
     missing: "a maker held as an attribution, apart from a maker known for certain"

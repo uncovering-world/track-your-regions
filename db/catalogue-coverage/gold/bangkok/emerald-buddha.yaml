@@ -5,6 +5,7 @@ ids: {wikidata: Q1502138}
 statements:
   name: Emerald Buddha
   alias: [Phra Kaeo Morakot, Phra Phuttha Maha Mani Rattana Patimakon, พระแก้วมรกต, พระพุทธมหามณีรัตนปฏิมากร]
+  made: {from: "14XX", source: "https://en.wikipedia.org/wiki/Emerald_Buddha", note: "by its style, as some art historians place it; it came to light in 1434"}
   held_at:
     - {value: wat-phra-kaew, from: "1785", source: "https://en.wikipedia.org/wiki/Emerald_Buddha", note: "carried over the river from Wat Arun with great ceremony"}
     - {value: wat-arun, from: "1779", until: "1785", source: "https://en.wikipedia.org/wiki/Emerald_Buddha", note: "in a shrine near it, after it was brought from Vientiane to Thonburi"}

@@ -5,6 +5,7 @@ ids: {wikidata: Q11526469}
 statements:
   name: Great Buddha of Nara
   alias: [Daibutsu, Nara Daibutsu, Tōdai-ji Daibutsu, Rushana Buddha, 東大寺盧舎那仏像, 奈良の大仏]
+  made: {from: "0745", until: "0752", source: "https://ja.wikipedia.org/wiki/東大寺盧舎那仏像", note: "from its beginning at the present site to the opening of its eyes, with the finishing going on after that; burned in 1180 and recast by 1185, burned again in 1567 and restored by 1692, so the head is of the Edo period and most of the body of the Kamakura repair"}
   maker:
     - {value: Kuninaka no Muraji Kimimaro, role: artist, source: https://ja.wikipedia.org/wiki/東大寺盧舎那仏像, note: "the page: 大仏師として国中連公麻呂"}
     - {value: Takechi no Ōkuni, role: builder, source: https://ja.wikipedia.org/wiki/東大寺盧舎那仏像, note: "named as a caster (鋳師)"}
@@ -21,10 +22,6 @@ sources:
   - https://ja.wikipedia.org/wiki/東大寺盧舎那仏像
   - https://en.wikipedia.org/wiki/Tōdai-ji
   - https://www.japan-guide.com/e/e4100.html
-unmodelled:
-  - fact: "The Great Buddha of Nara was begun at its present site in 745 and its eyes were opened in 752; its head is of the Edo period and most of its body of the Kamakura repair"
-    class: work-date
-    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
 notes: |
   A gilt-bronze seated Vairocana (Rushana) about 14.7 m high, the principal image of Tōdai-ji's Great Buddha Hall.
   Emperor Shōmu vowed it in 743 for a site near the Shigaraki palace; the work began again at the present site

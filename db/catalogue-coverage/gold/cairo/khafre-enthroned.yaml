@@ -5,6 +5,7 @@ ids: {wikidata: Q971646}
 statements:
   name: Khafre Enthroned
   alias: [Khafre Statue, خفرع متوج]
+  made: {from: "-2558~", until: "-2532~", source: "https://egymonuments.gov.eg/en/collections/khafra-statue-2/", note: "the king's reign"}
   held_at: {value: egyptian-museum, source: "https://egymonuments.gov.eg/en/museums/egyptian-museum/", note: "no page gives since when"}
   iconic: true
   wikipedia_url: "https://en.wikipedia.org/wiki/Khafre_Enthroned"
@@ -19,10 +20,6 @@ sources:
   - "https://ar.wikipedia.org/wiki/خفرع_متوج"
   - "https://egymonuments.gov.eg/en/collections/khafra-statue-2/"
   - "https://egymonuments.gov.eg/en/museums/egyptian-museum/"
-unmodelled:
-  - fact: "Khafre Enthroned was carved in the king's reign, about 2558-2532 BC"
-    class: work-date
-    missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   The builder of the second pyramid of Giza on his throne, 1.68 m high, with the falcon Horus spreading its wings
   behind his head. It is of anorthosite gneiss, a hard dark stone often called diorite, brought down the Nile from

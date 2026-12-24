@@ -4,6 +4,7 @@ expectation: the-last-judgment-michelangelo
 ids: {wikidata: Q567861}
 statements:
   name: The Last Judgment
+  made: {from: "1536", until: "1541", source: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/storia-cappella-sistina.html", note: "finished in the autumn"}
   maker: {value: Michelangelo, role: artist}
   held_at: {value: sistine-chapel, from: "1541", source: https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/storia-cappella-sistina.html}
   iconic: true

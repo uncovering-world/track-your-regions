@@ -5,6 +5,7 @@ ids: {wikidata: Q2352789}
 statements:
   name: The Rape of Proserpina
   alias: [Ratto di Proserpina, The Abduction of Proserpina]
+  made: {from: "1621", until: "1622", source: "https://en.wikipedia.org/wiki/The_Rape_of_Proserpina"}
   maker: {value: Gian Lorenzo Bernini, role: artist}
   held_at: {value: galleria-borghese, from: "1908", source: https://en.wikipedia.org/wiki/The_Rape_of_Proserpina}
   iconic: true

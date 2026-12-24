@@ -5,6 +5,7 @@ ids: {wikidata: Q1728619}
 statements:
   name: Capitoline Venus
   alias: [Venere capitolina]
+  made: {from: "0138", until: "0192", source: "https://en.wikipedia.org/wiki/Nerva–Antonine_dynasty", note: "the years of the Antonine emperors, since the article on the statue calls it an Antonine copy; its original is of the 3rd or 2nd century BC"}
   held_at:
     - {value: capitoline-museums, from: "1816", source: https://en.wikipedia.org/wiki/Capitoline_Venus}
     - {value: capitoline-museums, from: "1752", until: "1797", source: https://en.wikipedia.org/wiki/Capitoline_Venus}
@@ -19,6 +20,7 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/Capitoline_Venus
   - https://it.wikipedia.org/wiki/Venere_capitolina
+  - https://en.wikipedia.org/wiki/Nerva–Antonine_dynasty
 unmodelled:
   - fact: "The Capitoline Venus is an Antonine marble copy of a lost late Hellenistic statue that derives from Praxiteles' Aphrodite of Knidos"
     class: lost-original

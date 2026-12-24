@@ -4,6 +4,7 @@ expectation: tomb-of-raphael
 ids: {wikidata: Q124048981}
 statements:
   name: Tomb of Raphael
+  made: {from: "1524", source: "https://en.wikipedia.org/wiki/Pantheon,_Rome", note: "the statue over the grave of 1520, the oldest part a page dates; the sarcophagus was given by Gregory XVI, and the article has the present arrangement of 1811, before that pope"}
   held_at: {value: pantheon, source: "https://en.wikipedia.org/wiki/Pantheon,_Rome"}
   iconic: true
   picture: "Rome Pantheon 2020 P07 Raphael's grave.jpg"

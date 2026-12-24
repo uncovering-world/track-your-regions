@@ -5,6 +5,7 @@ ids: {wikidata: Q107046784}
 statements:
   name: Miroku Bosatsu (Hōkan Miroku)
   alias: [Hōkan Miroku, Crowned Maitreya, Miroku Bosatsu of Kōryū-ji, 宝冠弥勒, 弥勒菩薩半跏像]
+  made: {from: "06XX", source: "https://ja.wikipedia.org/wiki/広隆寺", note: "most likely in the Korean peninsula; perhaps the statue the Nihon Shoki has brought from Silla in 623"}
   held_at: {value: koryu-ji, source: https://ja.wikipedia.org/wiki/広隆寺, note: "at the centre of the Shin-Reihōden, the temple's treasure hall of 1982"}
   iconic: true
   picture: "Maitreya Koryuji.JPG"
@@ -15,10 +16,6 @@ kinds:
 sources:
   - https://ja.wikipedia.org/wiki/広隆寺
   - https://en.wikipedia.org/wiki/Kōryū-ji
-unmodelled:
-  - fact: "The Hōkan Miroku of Kōryū-ji is of the 7th century, most likely brought from the Korean peninsula, perhaps the statue the Nihon Shoki says came from Silla in 623"
-    class: work-date
-    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
 notes: |
   The pensive half-seated Maitreya, right hand to its cheek, 123.3 cm (84.2 cm seated), carved from a single block
   of red pine, a wood no other ancient Japanese statue is made of; once gilt, now bare wood. Of the 7th century;

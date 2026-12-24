@@ -5,6 +5,7 @@ ids: {wikidata: Q6135245}
 statements:
   name: Dream of a Sunday Afternoon in the Alameda Central
   alias: [Sueño de una tarde dominical en la Alameda Central, Dream of a Sunday Afternoon at Alameda Central Park]
+  made: {from: "1946", until: "1947", source: "https://en.wikipedia.org/wiki/Sueño_de_una_Tarde_Dominical_en_la_Alameda_Central", note: "the Spanish article has 1947 alone"}
   held_at: {value: museo-mural-diego-rivera, from: "1986", source: "https://es.wikipedia.org/wiki/Sueño_de_una_tarde_dominical_en_la_Alameda_Central", note: "moved from the Hotel del Prado to this spot, where the museum was then built round it"}
   maker: {value: Diego Rivera, role: artist, source: "https://en.wikipedia.org/wiki/Sueño_de_una_Tarde_Dominical_en_la_Alameda_Central"}
   work_type: fresco
@@ -23,10 +24,6 @@ sources:
   - "https://es.wikipedia.org/wiki/Sueño_de_una_tarde_dominical_en_la_Alameda_Central"
   - "https://en.wikipedia.org/wiki/Museo_Mural_Diego_Rivera"
   - "https://mexicocity.cdmx.gob.mx/venues/diego-rivera-mural-museum/?lang=en"
-unmodelled:
-  - fact: "Diego Rivera painted Dream of a Sunday Afternoon in the Alameda Central in 1946 and 1947"
-    class: work-date
-    missing: "when a work was made"
 notes: |
   A fresco of 4.70 by 15.6 m with some 150 figures. In the middle La Catrina, the elegant skeleton in a feather boa,
   holds the arm of José Guadalupe Posada and the hand of Rivera as a boy; Frida Kahlo stands behind him. To the left

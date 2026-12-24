@@ -5,6 +5,7 @@ ids: {wikidata: Q1989744}
 statements:
   name: Moses
   alias: [Mosè]
+  made: {from: "1513~", until: "1515~", source: "https://en.wikipedia.org/wiki/Moses_(Michelangelo)", note: "the Italian article has about 1513 to 1516, and has it retouched in 1542"}
   maker: {value: Michelangelo, role: artist}
   held_at: {value: san-pietro-in-vincoli, from: "1545", source: https://en.wikipedia.org/wiki/Moses_(Michelangelo)}
   iconic: true

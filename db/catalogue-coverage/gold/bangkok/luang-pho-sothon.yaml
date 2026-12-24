@@ -5,6 +5,7 @@ ids: {wikidata: Q16305248}
 statements:
   name: Luang Pho Sothon
   alias: [Phra Phuttha Sothon, Luangpho Phuttha Sothon, Buddha Sodhara, พระพุทธโสธร, หลวงพ่อโสธร]
+  made: {from: "14XX~", source: "https://th.wikipedia.org/wiki/หลวงพ่อโสธร", note: "early Ayutthaya, about the reign of Borommarachathirat II, or some 500 to 600 years ago: the sandstone image; the plaster over it may be of 1873"}
   held_at: {value: wat-sothon, source: "https://th.wikipedia.org/wiki/หลวงพ่อโสธร"}
   wikipedia_url: "https://th.wikipedia.org/wiki/หลวงพ่อโสธร"
   picture: "Phra Phuttha Sothon 2024 (5).jpg"

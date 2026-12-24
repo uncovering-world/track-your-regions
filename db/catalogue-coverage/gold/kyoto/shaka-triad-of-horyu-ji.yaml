@@ -5,6 +5,7 @@ ids: {wikidata: Q24899790}
 statements:
   name: Shaka Triad of Hōryū-ji
   alias: [Shaka Triad of the Kondō, Tori Busshi's Shaka Triad, 法隆寺金堂釈迦三尊像, 銅造釈迦如来及両脇侍像]
+  made: {from: "0623", source: "https://ja.wikipedia.org/wiki/法隆寺金堂釈迦三尊像", note: "by the inscription on its halo"}
   maker: {value: Tori Busshi, role: artist, source: https://ja.wikipedia.org/wiki/法隆寺金堂釈迦三尊像, note: "the halo's inscription names 司馬鞍首止利仏師, Kuratsukuri no Tori"}
   held_at: {value: horyu-ji, source: https://ja.wikipedia.org/wiki/法隆寺金堂釈迦三尊像, note: "the principal image of the central bay of the Kondō"}
   iconic: true
@@ -18,10 +19,6 @@ sources:
   - https://ja.wikipedia.org/wiki/法隆寺金堂釈迦三尊像
   - https://en.wikipedia.org/wiki/Hōryū-ji
   - https://www.japan-guide.com/e/e4104.html
-unmodelled:
-  - fact: "The Shaka Triad of Hōryū-ji's Kondō was made in 623, by the inscription on its halo"
-    class: work-date
-    missing: "a work's date of making, which every work has; construction is a place's field, and a work has no period of its own"
 notes: |
   Not a survey line: the gilt-bronze Shaka between two bodhisattvas (87.5, 92.3 and 93.9 cm) in the central bay of
   the Kondō, the principal image of the temple that guides name first inside its oldest hall. The inscription on

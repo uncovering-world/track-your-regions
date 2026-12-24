@@ -5,6 +5,7 @@ ids: {wikidata: Q1333433}
 statements:
   name: Ecstasy of Saint Teresa
   alias: [Saint Teresa in Ecstasy, L'Estasi di Santa Teresa]
+  made: {from: "1647", until: "1652", source: "https://en.wikipedia.org/wiki/Ecstasy_of_Saint_Teresa", note: "the Italian article's text has 1645 to 1651"}
   maker: {value: Gian Lorenzo Bernini, role: artist}
   held_at: {value: santa-maria-della-vittoria, from: "1652", source: https://en.wikipedia.org/wiki/Ecstasy_of_Saint_Teresa}
   iconic: true

@@ -5,6 +5,7 @@ ids: {wikidata: Q1622223}
 statements:
   name: Coatlicue statue
   alias: [Coatlicue, Estatua de Coatlicue, Statue of Coatlicue]
+  made: {from: "1439?", source: "https://en.wikipedia.org/wiki/Coatlicue_statue", note: "perhaps finished in that year, or in 1491; the page prefers neither, and both are contested"}
   held_at: {value: museo-nacional-de-antropologia, source: "https://en.wikipedia.org/wiki/Coatlicue_statue", note: "in the Mexica room; the articles give no year. From 1790 it was at the university, where it was buried, dug up in 1803 for Humboldt, buried again and dug up for good in 1823"}
   found_at: {value: zocalo-plaza-de-la-constitucion, source: "https://en.wikipedia.org/wiki/Coatlicue_statue", note: "on 13 August 1790, in front of the National Palace, in the digging of a water canal"}
   work_type: statue
@@ -19,10 +20,6 @@ kinds:
 sources:
   - "https://en.wikipedia.org/wiki/Coatlicue_statue"
   - "https://es.wikipedia.org/wiki/Estatua_de_Coatlicue"
-unmodelled:
-  - fact: "The Coatlicue statue was possibly finished in 1439 or 1491; both dates are contested"
-    class: work-date
-    missing: "the date a work was made"
 notes: |
   The Mexica earth goddess Coatlicue with a skirt of snakes, 2.52 m high, of andesite, by an unknown Mexica artist. It
   stood in Tenochtitlan and was buried after the conquest of 1521. It was found four months before the Piedra del Sol,

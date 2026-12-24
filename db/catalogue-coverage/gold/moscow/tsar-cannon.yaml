@@ -5,6 +5,7 @@ ids: {wikidata: Q147881}
 statements:
   name: Tsar Cannon
   alias: [Царь-пушка]
+  made: {from: "1586", source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/pamiatniki-liteinogo-iskusstva/car-puska"}
   held_at:
     - {value: red-square, until: "17XX", source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/pamiatniki-liteinogo-iskusstva/car-puska", note: "near the Saviour Gate, set there soon after it was cast"}
     - {value: moscow-kremlin, from: "17XX", source: "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/pamiatniki-liteinogo-iskusstva/car-puska", note: "on the west side of Ivanovskaya Square since 1959; before that by the old Armoury at the Trinity Gate. The Russian article puts it in the yard of the Arsenal from the early 18th century and moves it in 1960"}
@@ -22,10 +23,6 @@ sources:
   - "https://kreml.ru/ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/pamiatniki-liteinogo-iskusstva/car-puska"
   - "https://kreml.ru/ru/guide"
   - "https://kreml.ru/ru/services/frequent-questions"
-unmodelled:
-  - fact: "The Tsar Cannon was cast in 1586"
-    class: work-date
-    missing: "a work's time of making: construction is a place's field, and a work has none"
 notes: |
   A bronze gun of 890 mm calibre and almost 40 tonnes, 5.34 m long; the museum's page calls it the largest in the world by
   calibre. The barrel bears a figure of Tsar Fyodor on horseback.

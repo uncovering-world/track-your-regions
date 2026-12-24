@@ -4,6 +4,7 @@ expectation: david-bernini
 ids: {wikidata: Q766487}
 statements:
   name: David
+  made: {from: "1623", until: "1624", source: "https://en.wikipedia.org/wiki/David_(Bernini)", note: "in eight months"}
   maker: {value: Gian Lorenzo Bernini, role: artist}
   held_at: {value: galleria-borghese, from: "1624", source: https://en.wikipedia.org/wiki/David_(Bernini)}
   iconic: true

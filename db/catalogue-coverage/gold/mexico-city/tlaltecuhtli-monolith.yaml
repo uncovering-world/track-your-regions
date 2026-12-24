@@ -5,6 +5,7 @@ ids: {wikidata: Q3321161}
 statements:
   name: Tlaltecuhtli monolith
   alias: [Monolito de Tlaltecuhtli]
+  made: {from: "1502", until: "1521", source: "https://es.wikipedia.org/wiki/Monolito_de_Tlaltecuhtli"}
   held_at: {value: museo-del-templo-mayor, source: "https://www.mexicodesconocido.com.mx/monolito-de-tlaltecuhtli.html"}
   found_at: {value: centro-historico, source: "https://es.wikipedia.org/wiki/Monolito_de_Tlaltecuhtli", note: "on 2 October 2006 on a plot by the Casa de las Ajaracas, at Guatemala and Argentina, in front of the Templo Mayor"}
   iconic: true
@@ -19,10 +20,6 @@ sources:
   - "https://es.wikipedia.org/wiki/Templo_Mayor"
   - "https://www.mexicodesconocido.com.mx/monolito-de-tlaltecuhtli.html"
   - "https://mexicocity.cdmx.gob.mx/venues/templo-mayor/?lang=en"
-unmodelled:
-  - fact: "The Tlaltecuhtli monolith was carved between 1502 and 1521"
-    class: work-date
-    missing: "when a work was made, and how sure it is"
 notes: |
   The largest Aztec sculpture found so far, larger than the Sun Stone and the Coyolxauhqui: a slab of pinkish andesite
   4.17 by 3.62 m, 38 cm thick, of about 12 tonnes, on which some of the first paint was saved. It may have belonged to

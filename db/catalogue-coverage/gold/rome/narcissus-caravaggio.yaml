@@ -5,6 +5,7 @@ ids: {wikidata: Q746716}
 statements:
   name: Narcissus
   alias: [Narciso]
+  made: {from: "1597~", until: "1599~", source: "https://en.wikipedia.org/wiki/Narcissus_(Caravaggio)", note: "if it is Caravaggio's; those who give it to Spadarino date it to about the middle of the 17th century"}
   held_at: {value: palazzo-barberini, source: https://en.wikipedia.org/wiki/Narcissus_(Caravaggio)}
   iconic: true
   wikipedia_url: https://en.wikipedia.org/wiki/Narcissus_(Caravaggio)

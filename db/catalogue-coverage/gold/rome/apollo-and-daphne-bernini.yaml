@@ -5,6 +5,7 @@ ids: {wikidata: Q945850}
 statements:
   name: Apollo and Daphne
   alias: [Apollo e Dafne]
+  made: {from: "1622", until: "1625", source: "https://en.wikipedia.org/wiki/Apollo_and_Daphne_(Bernini)", note: "with a break in 1623 for the David"}
   maker: {value: Gian Lorenzo Bernini, role: artist}
   held_at: {value: galleria-borghese, from: "1625-09", source: https://en.wikipedia.org/wiki/Apollo_and_Daphne_(Bernini)}
   iconic: true

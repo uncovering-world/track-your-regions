@@ -5,6 +5,7 @@ ids: {wikidata: Q6106641}
 statements:
   name: Altar of the Kings
   alias: [Altar de los Reyes, Retablo de los Reyes, Altarpiece of the Kings]
+  made: {from: "1718", until: "1725", source: "https://es.wikipedia.org/wiki/Retablo_de_los_Reyes", note: "gilded from 1736 and first used in 1737"}
   held_at: {value: catedral-metropolitana, source: "https://www.inah.gob.mx/images/boletines/2026/116/Boletin_116.pdf"}
   maker:
     - {value: Jerónimo de Balbás, role: artist, source: "https://www.inah.gob.mx/images/boletines/2026/116/Boletin_116.pdf"}
@@ -25,10 +26,6 @@ sources:
   - "https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_la_Ciudad_de_México"
   - "https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral"
   - "https://www.inah.gob.mx/images/boletines/2026/116/Boletin_116.pdf"
-unmodelled:
-  - fact: "The Altar of the Kings in Mexico City's cathedral was built from 1718 to 1725, gilded from 1736 and first used in 1737"
-    class: work-date
-    missing: "when a work was made, and how sure it is"
 notes: |
   The altarpiece that fills the apse of the cathedral, behind the high altar: cedar and ayacahuite wood under gold
   leaf, 25 m high, 13.20 m wide and 7.65 m deep (INAH, March 2026). Its posts are estípites, the inverted pyramids of

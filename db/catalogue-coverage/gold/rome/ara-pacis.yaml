@@ -5,6 +5,7 @@ ids: {wikidata: Q623612}
 statements:
   name: Ara Pacis
   alias: [Ara Pacis Augustae, Altar of Augustan Peace]
+  made: {from: "-0013", until: "-0009", source: "https://en.wikipedia.org/wiki/Ara_Pacis", note: "from the Senate's vote of 4 July 13 BC to the consecration on 30 January 9 BC"}
   held_at: {value: museum-of-the-ara-pacis, from: "2006", source: https://en.wikipedia.org/wiki/Ara_Pacis}
   found_at_item: Q54863408
   iconic: true
@@ -19,10 +20,6 @@ sources:
   - https://en.wikipedia.org/wiki/Ara_Pacis
   - https://it.wikipedia.org/wiki/Ara_Pacis
   - https://it.wikipedia.org/wiki/Museo_dell%27Ara_Pacis
-unmodelled:
-  - fact: "The Ara Pacis was made in 13-9 BC"
-    class: work-date
-    missing: a work's date of making, which every work has; construction is a place's field, and a work has no period of its own
 notes: |
   The altar the Senate voted on 4 July 13 BC for Augustus's return from Hispania and Gaul, consecrated on
   30 January 9 BC; no page read names its sculptors. It is written as a work, the way the guideline writes the

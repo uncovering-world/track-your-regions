@@ -5,6 +5,7 @@ ids: {wikidata: Q16685337}
 statements:
   name: The History of Mexico
   alias: [Epopeya del pueblo mexicano, "Historia de México a través de los siglos", The Epic of the Mexican People]
+  made: {from: "1929", until: "1951", source: "https://foodandpleasure.com/que-hay-dentro-del-palacio-nacional/", note: "the staircase from August 1929 to 1935, and the panels of the upper corridor from 1944 to 1951"}
   held_at: {value: palacio-nacional, source: "https://es.wikipedia.org/wiki/Epopeya_del_pueblo_mexicano", note: "on the walls of the main staircase"}
   maker: {value: Diego Rivera, role: artist, source: "https://es.wikipedia.org/wiki/Epopeya_del_pueblo_mexicano"}
   iconic: true
@@ -20,10 +21,6 @@ sources:
   - "https://es.wikipedia.org/wiki/Palacio_Nacional_de_México"
   - "https://en.wikipedia.org/wiki/National_Palace_(Mexico)"
   - "https://foodandpleasure.com/que-hay-dentro-del-palacio-nacional/"
-unmodelled:
-  - fact: "Diego Rivera painted The History of Mexico in the National Palace from August 1929 to 1935, and the panels of the upper corridor from 1944 to 1951"
-    class: work-date
-    missing: "when a work was made, and how sure it is"
 notes: |
   Three walls of the main staircase of the National Palace: on the north wall Mexico before the Spaniards, with
   Quetzalcóatl; on the west wall, the largest, from the conquest to 1930, round an eagle with a snake; on the south
