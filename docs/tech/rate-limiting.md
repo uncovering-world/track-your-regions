@@ -188,10 +188,12 @@ takes one away, and the place then stands at another source's coordinate, which 
 places.
 
 The ones that remain — `/:id/decline-source`, `/:id/works/:treasureId/edit`,
-`/:id/find-links/:treasureId`, `/review/queue` — stay exempt, checked rather than assumed:
+`/:id/find-links/:treasureId`, `/:id/people/:item/portrait`, `/review/queue` — stay exempt, checked rather than assumed:
 none of them moves a place, and nothing follows any of their `client.release()`.
 `/:id/find-links/:treasureId` (#2242) writes one row of `find_site_links` and moves no
 pin, since a link between a find and a site places nothing.
+`/:id/people/:item/portrait` (ADR-0316) writes one row of `person_portraits` and an audit row under the place's
+lock, and may ask Commons about one file first, as the works edit does.
 `/:id/decline-source` is the plainest of
 them: it writes one small row per field and does not touch the experience at all,
 because the value it refuses had already won every run. `/:id/works/:treasureId/edit` (#720) is the newest and is the one worth reading

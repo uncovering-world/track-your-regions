@@ -1,7 +1,7 @@
 # ADR-0313: A famous person's portrait is their picture in Wikidata, held once for all their places
 
 **Date:** 2026-12-24
-**Status:** Accepted
+**Status:** Accepted — decision 5, and what decision 3 says of taking a portrait away, narrowed by [ADR-0316](0316-a-curator-chooses-a-persons-portrait-for-all-their-places-and-no-run-changes-it.md): a curator chooses another portrait or none, and no run changes it
 **Issue:** [#3462](https://github.com/uncovering-world/track-your-regions/issues/3462)
 **Built on:** [ADR-0290](0290-a-famous-persons-place-says-who-they-were-in-wikidatas-words.md), [ADR-0303](0303-a-run-asks-an-outside-service-only-what-was-not-read-before.md)
 
