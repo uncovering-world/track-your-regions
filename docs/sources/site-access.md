@@ -58,6 +58,8 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.24saatgazetesi.com` | 24 Saat, newspaper | answers a challenge | not read | refused | turns programs away | 2026-12-22 |
 | `www.2merkato.com` | 2merkato | sorted lists closed, `Crawl-delay: 10` | silent on automated reading | allowed | facts only | 2026-12-23 |
 | `2ser.com` | 2SER radio | refused (429) | not read | refused | the site refuses programs | 2026-12-22 |
+| `www.63building.co.kr` | Hanwha Life, 63 Building | `/api`, `/_next` closed | none linked | allowed | closed paths not read | 2026-12-24 |
+| `www.63skypicnic.com` | 63 SkyPicnic, observatory | read | bar copying without leave | allowed | facts only. Slip: its home page was opened before its terms | 2026-12-24 |
 | `www.aa.co.nz` | The New Zealand Automobile Association (Incorporated) | open | [silent on automated reading](https://www.aa.co.nz/site-info/terms-and-conditions/website/) | allowed | — | 2026-10-02 |
 | `aa.com.tr` | Anadolu Agency | as `www.aa.com.tr` | as `www.aa.com.tr` | allowed | the same site as `www.aa.com.tr` | 2026-12-23 |
 | `www.aa.com.tr` | Anadolu Agency | some paths closed | none linked, only a privacy and cookies page | allowed | closed paths not read | 2026-12-22 |
@@ -86,6 +88,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `addisstandard.com` | Addis Standard | answered with a challenge (403) | not read | refused | the site refuses programs | 2026-12-23 |
 | `www.adn40.mx` | TV Azteca (adn Noticias) | closes /pf/api/ | the footer bars reproduction, silent on automated reading | allowed | facts only | 2026-12-23 |
 | `www.advantour.com` | Advantour | system directories closed; two other bots closed | booking terms only | allowed | a dozen pages read, on sights, food and day trips | 2026-12-22 |
+| `adventure.lotteworld.com` | Lotte | - | could not be read | refused | - | 2026-12-24 |
 | `advised-traveler.com` | Advised Traveler | open | [not read](https://advised-traveler.com/mentions-legales-cgu/) | allowed | one page read and not used: it misstates distances and the villages | 2026-12-22 |
 | `adwamuseum.com` | no publisher named; an unmade template | `/wp-admin/` closed | none linked | allowed | says nothing of the museum; no source | 2026-12-23 |
 | `af.wikipedia.org` | Wikimedia Foundation | some paths closed | [bar abusive automated use](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use) | allowed | as `en.wikipedia.org`: the same publisher, `robots.txt` and terms; read through the project's tool | 2026-12-23 |
@@ -207,11 +210,13 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `asgam.com` | Inside Asian Gaming | open, uploads closed to `anthropic-ai`; `ai-train=no` | none at the usual addresses (404) | allowed | the closed use is training; one article read | 2026-12-23 |
 | `asi.nic.in` | Archaeological Survey of India | open | [silent on automated reading](https://asi.nic.in/pages/Copyright-Policy/) | allowed | nothing bars reading; facts only | 2026-12-23 |
 | `www.asiaculturaltravel.co.uk` | TanSuo Cultural Travel Solution Ltd. (China & Asia Cultural Travel) | open (closes only `/wp-admin/`) | [silent on automated reading](https://www.asiaculturaltravel.co.uk/terms-and-conditions/) (sales terms) | allowed | — | 2026-10-26 |
+| `www.asiae.co.kr` | Asia Business Daily | open but for search | terms bar bots, crawlers and any automated means without leave in writing | refused | no page read; `view.asiae.co.kr` too | 2026-12-24 |
 | `www.asianews.it` | AsiaNews | answers 403 | not read | refused | answers 403 | 2026-12-22 |
 | `asiaplus.news` | Asia-Plus | `Content-Signal: ai-input=yes, ai-train=no`; `ClaudeBot`, `anthropic-ai` and `Claude-Web` under `Disallow: /`, a refusal of training | none linked; reproduction by permission | allowed | one article read, on the Sarazm crossing | 2026-12-22 |
 | `www.asiatiquethailand.com` | Asiatique (Asset World Corporation) | none (404) | [the same terms](https://www.asiatiquethailand.com/terms-service) | allowed | facts only | 2026-12-24 |
 | `www.aspect-studios.com` | ASPECT Studios, landscape architects | four paths closed | none found, a privacy page only | allowed | — | 2026-12-22 |
 | `www.assegaai-submarine.co.za` | Submarine museum SAS Assegaai | none (404) | none found | allowed | no terms found | 2026-12-23 |
+| `www.assembly.go.kr` | National Assembly | - | - | refused | refuse programs | 2026-12-24 |
 | `www.assetworldcorp-th.com` | Asset World Corporation | `/intro-page` closed | [bar commercial reproduction](https://www.assetworldcorp-th.com/en/terms-of-service), silent on programs | allowed | facts only | 2026-12-24 |
 | `www.assumption-cathedral.com` | Assumption Cathedral, Bangkok | WordPress admin closed | none found | allowed | facts only | 2026-12-24 |
 | `at.govt.nz` | Auckland Transport | some paths closed | copyright statement: personal, non-commercial use; reproduction free if accurate and acknowledged | allowed | closed paths not read; facts only | 2026-12-23 |
@@ -424,6 +429,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.bosshunting.com.au` | Boss Hunting | read | bar automated reading | refused | its terms | 2026-12-22 |
 | `www.bot.or.th` | Bank of Thailand | some paths closed | none found | allowed | facts only | 2026-12-24 |
 | `www.botanicgardens.org.au` | Botanic Gardens of Sydney (New South Wales government) | the system's own paths closed | [CC BY 4.0 unless a page says otherwise](https://www.botanicgardens.org.au/copyright-and-disclaimer) | allowed | closed paths not read | 2026-12-22 |
+| `botanicpark.seoul.go.kr` | Seoul Botanic Park | closes Google's bots only | KOGL type 4 on its notices | allowed | - | 2026-12-24 |
 | `boundlessethiopia.com` | Boundless Ethiopia Tours | search paths closed; the rest open | silent on automated reading | allowed | — | 2026-12-23 |
 | `www.bradtguides.com` | Bradt Travel Guides | open | [bar automated access, bar mining](https://www.bradtguides.com/terms-conditions/) | refused | terms bar robots, automated access or mining, with no leave for an AI agent | 2026-10-02 |
 | `www.brandbuffet.in.th` | Brand Buffet | empty | a privacy policy, silent on programs | allowed | facts only | 2026-12-24 |
@@ -474,6 +480,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `ca.wikipedia.org` | Wikimedia Foundation | some paths closed | [bar abusive automated use](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use) | allowed | as `en.wikipedia.org`: the same publisher, `robots.txt` and terms; articles open; a few pages, one at a time; closed paths not read | 2026-10-26 |
 | `cabistanbul.com` | Cabistanbul, guided tours | open | none linked, only a privacy page | allowed | nothing bars reading | 2026-12-23 |
 | `cablebay.nz` | Cable Bay Vineyards | shop paths closed | silent on automated reading | allowed | closed paths not read | 2026-12-23 |
+| `www.cablecar.co.kr` | Namsan Cable Car | not read | not read | refused | its certificate fails | 2026-12-24 |
 | `cabriere.co.za` | Haute Cabrière | signals search=yes, ai-train=no, use=reference; closes training crawlers | only shop terms and a privacy page | allowed | robots.txt; facts only | 2026-12-23 |
 | `www.cac.gov.cn` | Office of the Central Cyberspace Affairs Commission (PRC) | some paths closed | no terms page linked (footer copyright line only) | allowed | closed paths not read | 2026-10-26 |
 | `cadenaser.com` | Cadena SER | closes Claude's readers | not read | refused | `robots.txt` | 2026-12-24 |
@@ -552,6 +559,8 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.centralcoast.nsw.gov.au` | Central Coast Council | a web page, no rules | not read | refused | the site refuses programs (403) | 2026-12-22 |
 | `www.centralembassy.com` | Central Embassy | WordPress admin closed | privacy only | allowed | facts only | 2026-12-24 |
 | `www.centralworld.co.th` | Central Pattana | open | [Central Pattana's](https://www.centralpattana.co.th/): extracts for non-commercial use, silent on programs | allowed | facts only | 2026-12-24 |
+| `www.centrepompidou-hanwha.kr` | Centre Pompidou Hanwha | read | bar copying without leave | allowed | facts only. Slip: its home page was opened before its terms | 2026-12-24 |
+| `www.centrepompidou.fr` | Centre Pompidou | read | read | allowed | one page used | 2026-12-24 |
 | `centrosantafe.com.mx` | Centro Santa Fe | open | none found | allowed | answered 429 to a second page: the home page only | 2026-12-23 |
 | `centrumjudaicum.de` | Stiftung Neue Synagoge Berlin – Centrum Judaicum | open to `*` | [silent on automated reading](https://centrumjudaicum.de/en/impressum/) | allowed | nothing bars reading | 2026-12-22 |
 | `ceritakawan.goodnewsfromindonesia.id` | Good News From Indonesia (its readers' column, "Cerita Kawan") | `anthropic-ai` and `ClaudeBot` under `Disallow: /` with other AI crawlers, a refusal of training; `*` keeps articles open with `Content-Signal: ai-train=no, search=yes, ai-input=yes`; the same file through the fetch tool | [bar commercial use and republishing](https://www.goodnewsfromindonesia.id/page/terms): "Situs ini dan seluruh isi di dalamnya hanya boleh digunakan untuk keperluan pribadi, bukan untuk keperluan komersil", republishing needs written leave; silent on robots, scraping, mining and AI | allowed | a refusal of training refuses no reading, and the signal allows a model's input; a bar on republishing is no bar on reading; names only recorded; it and `www.goodnewsfromindonesia.id` are one publisher and count once | 2026-12-17 |
@@ -669,6 +678,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `constantiawineroute.com` | Constantia Wine Route | open | none linked | allowed | robots.txt | 2026-12-23 |
 | `consultasenlinea.mincetur.gob.pe` | Ministerio de Comercio Exterior y Turismo del Perú (inventory of tourist resources) | none (404) | no terms page linked | allowed | one record at a time, by its number | 2026-12-21 |
 | `contemporaryand.com` | Contemporary And, art magazine | search and `/api/` closed; `ClaudeBot` and `anthropic-ai` closed, a refusal of training | not read | allowed | judged on `robots.txt` alone; no page read | 2026-12-22 |
+| `contents.kyobobook.co.kr` | Kyobo Book Centre | open to Claude-User, closed to ClaudeBot | [terms of 9 February 2026 forbid the collecting of the service's data by agents, robots, crawlers or scrapers without written leave](https://contents.kyobobook.co.kr/pmtn/policy/html/provision_v2026_02_09.html) | refused | only the terms were read | 2026-12-24 |
 | `www.contiki.com` | Contiki (Six Two magazine) | some paths closed (`/admin`, `/searches/*`, …); no Anthropic agent named | [silent on automated reading](https://www.contiki.com/en-au/resources/legalstuff) (the footer links only a privacy and cookie policy and booking conditions; no website terms of use) | allowed | — | 2026-10-24 |
 | `continentaldelicatessen.com.au` | the business of that name | no answer | not read | not read | the address does not answer | 2026-12-22 |
 | `contramar.com.mx` | Contramar | closes /admin/, /tmp/, /private/, /login/, /menucontramar.html | none found | allowed | closed paths not read | 2026-12-23 |
@@ -684,6 +694,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `couldreyhouse.org.nz` | Friends of Couldrey House | open | none on the site | allowed | nothing refuses | 2026-12-24 |
 | `covid-19.chinadaily.com.cn` | China Daily | none (404) | those of `www.chinadaily.com.cn` | allowed | an empty shell, nothing used | 2026-12-24 |
 | `craftencyclopedia.com` | Encyclopedia of crafts, Asia-Pacific | open | one copy for personal, non-commercial viewing | allowed | silent on programs; the page wanted is gone, nothing used | 2026-12-24 |
+| `creatrip.com` | Creatrip | open | [bar crawling and scraping, by hand or machine](https://creatrip.com/en/terms) (rule g) | refused | no page read | 2026-12-24 |
 | `www.cricket.com.au` | Cricket Australia | see the reason | bar copying and systematic retrieval | refused | its terms; nothing is cited | 2026-12-22 |
 | `crisis24.garda.com` | Crisis24 | closes `/product/`, `/alerts/` | not read | not read | the pages wanted are closed | 2026-12-23 |
 | `cristorei.pt` | Sanctuary of Cristo Rei | WordPress paths closed | [privacy policy](https://cristorei.pt/politica-de-privacidade) only | allowed | — | 2026-12-24 |
@@ -773,12 +784,13 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.dcceew.gov.au` | Australian government | 403 | not read | refused | `robots.txt` itself answers 403 or a challenge | 2026-12-22 |
 | `www.dcs.gov.za` | Department of Correctional Services | not reached | not reached | refused | its certificate fails | 2026-12-23 |
 | `dda.gov.in` | Delhi Development Authority | no answer | not read | refused | did not answer on this day | 2026-12-23 |
+| `www.ddp.or.kr` | Seoul Design Foundation | not read | not read | refused | its certificate fails; not worked around | 2026-12-24 |
 | `www.ddr-museum.de` | DDR Museum Berlin GmbH | system paths closed | [silent on automated reading](https://www.ddr-museum.de/en/imprint) | allowed | closed paths not read | 2026-12-22 |
 | `de.wikipedia.org` | Wikimedia Foundation | some paths closed | [bar abusive automated use](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use) | allowed | as `en.wikipedia.org`: the same publisher, `robots.txt` and terms; articles open; a few pages, one at a time; closed paths not read | 2026-10-26 |
 | `de.wikivoyage.org` | Wikimedia Foundation (Wikivoyage, content under CC BY-SA 4.0) | some paths closed | [allow, limit the rate](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use) | allowed | through the Action API, one request at a time, under Wikimedia's API rules (`/w/` is closed to crawlers, not to that API, ADR-0148); other closed paths not read | 2026-10-02 |
 | `www.deccanherald.com` | Deccan Herald, newspaper | closes `ClaudeBot` only | not read | not read | a refusal of training bars no reading; its terms are owed before a page is opened | 2026-12-23 |
 | `dedesgroup.com.au` | Dedes Waterfront Group | some paths closed | none linked from the pages read | allowed | closed paths not read | 2026-12-22 |
-| `deeparrival.com` | Deep Arrival | open | none found | allowed | robots.txt | 2026-12-23 |
+| `deeparrival.com` | travel guide | open | read: no copying of large portions | refused | its pages carry a hacker's mark, so nothing on them is trusted | 2026-12-24 |
 | `delhi.gov.in` | Government of Delhi | 403 | not read | refused | answers 403 to programs | 2026-12-23 |
 | `delhi2go.in` | delhi2go, city guide | open; robots.txt and llms.txt welcome Claude | [silent on automated reading](https://delhi2go.in/terms) | allowed | nothing bars reading; facts only | 2026-12-23 |
 | `delhiagratourpackages.com` | Experience My India, travel agency | open | no terms page found | allowed | nothing bars reading; facts only | 2026-12-23 |
@@ -827,6 +839,9 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `djawanews.com` | Djawa News | some paths closed (`/admin/`) | a privacy policy and media guidelines only | allowed | closed paths not read | 2026-12-22 |
 | `dk.com` | Dorling Kindersley Limited (DK), a Shopify storefront | open | [silent on automated reading](https://dk.com/pages/terms-and-conditions) | allowed | — | 2026-10-02 |
 | `dkm.gov.uz` | Directorate for building and restoration under the Cabinet of Ministers of Uzbekistan | open | none linked; asks for a link to the source | allowed | one page read, on Dorus Saodat | 2026-12-22 |
+| `www.dmz.go.kr` | DMZ portal of the state | open | none found | allowed | script page; not used | 2026-12-24 |
+| `dmz.paju.go.kr:8443` | City of Paju, DMZ Peace Tour | none | privacy and e-mail notices only | allowed | no term against programs | 2026-12-24 |
+| `dmzinsidertour.com` | travel guide, sells tours for a commission | open | read | allowed | - | 2026-12-24 |
 | `www.dn.pt` | Diário de Notícias, newspaper | open to this reader | [terms of use](https://www.dn.pt/termos-de-utilizacao), silent on a single reading | allowed | facts only | 2026-12-24 |
 | `www.dnaindia.com` | DNA, newspaper | open | bar "any high volume, automated, or electronic means (including, without limitation, robots, spiders, scripts…)" | refused | the terms | 2026-12-23 |
 | `www.dnoticias.pt` | Diário de Notícias da Madeira | service paths closed | [bar copying](https://www.dnoticias.pt/legal/termos-e-condicoes/), silent on programs | allowed | facts only | 2026-12-24 |
@@ -853,6 +868,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `durbanvillewine.co.za` | Durbanville Wine Valley | open | none linked | allowed | robots.txt | 2026-12-23 |
 | `dutchreview.com` | DutchReview (no legal entity named) | some paths closed | no terms page linked (privacy policy only) | allowed | — | 2026-10-24 |
 | `www.dva.gov.au` | Australian Department of Veterans' Affairs | 403 | not read | refused | the server refuses programs | 2026-12-24 |
+| `www.dvidshub.net` | US military media service | open | public domain | allowed | - | 2026-12-24 |
 | `www.dym.com.cn` | Beijing Dongyue Temple | closes the whole site | not read | refused | robots | 2026-12-24 |
 | `www.dzshike.com` | Dazu Rock Carvings Research Institute | none (404) | not read | allowed | the English attraction page redirects to a 404 on `www.dzskyjy.cn`; nothing read | 2026-10-26 |
 | `www.e-architect.com` | e-architect | some paths closed (`/wp-admin/`...) | no terms page linked | allowed | closed paths not read | 2026-12-16 |
@@ -898,6 +914,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `ejol.aau.edu.et` | Addis Ababa University, journals | only `/cache/` closed | none linked | allowed | — | 2026-12-23 |
 | `ekepanuku.co.nz` | Eke Panuku Development Auckland | not read | not read | refused | its certificate is of another name | 2026-12-23 |
 | `www.ekonomist.com.tr` | Ekonomist, magazine | some paths closed | [bar copying](https://www.ekonomist.com.tr/sayfa/kunye) | allowed | a bar on copying is no bar on reading; facts only; closed paths not read | 2026-12-23 |
+| `www.elandcruise.com` | E-Land Cruise | not readable | not read | refused | the certificate fails; robots.txt was asked for seven times and nothing was read | 2026-12-24 |
 | `www.elbalad.news` | Sada El-Balad, Egyptian news site | reporter and control paths closed | no terms page linked, a privacy policy only | allowed | facts, not text | 2026-12-22 |
 | `elceo.com` | EL CEO | closes `blackhole` addresses | none linked on the page read | allowed | facts only; closed addresses not read | 2026-12-23 |
 | `elcomercio.pe` | Empresa Editora El Comercio S.A. | some paths closed | [silent on automated reading](https://elcomercio.pe/terminos-y-condiciones/) | allowed | closed paths not read | 2026-10-02 |
@@ -929,19 +946,24 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `en.thairath.co.th` | Thairath | open | bar commercial copying | allowed | facts only; not cited | 2026-12-24 |
 | `en.wikipedia.org` | Wikimedia Foundation | some paths closed | [bar abusive automated use](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use) | allowed | the terms bar only "automated uses of the Project Websites that are abusive or disruptive of the services" and "placing an undue burden"; `/w/` and special pages closed to every agent, articles open; a few pages, one at a time; closed paths not read | 2026-10-24 |
 | `en.wikivoyage.org` | Wikimedia Foundation (Wikivoyage, content under CC BY-SA 4.0) | some paths closed | [allow, limit the rate](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use) | allowed | through the Action API, one request at a time, under Wikimedia's API rules (`/w/` is closed to crawlers, not to that API, ADR-0148); other closed paths not read | 2026-10-02 |
+| `en.yna.co.kr` | Yonhap News Agency | opens `/view/AEN…` to `Claude-User` by name (30 November 2026), closes the rest of `/view/`, the search and `/web/`; bars `anthropic-ai` and other training crawlers | [bar copying, storing and distributing without leave](https://en.yna.co.kr/aboutus/copyright); silent on robots and AI | allowed | a fact is read, no text is copied; only `/view/AEN…` pages | 2026-12-24 |
 | `web.ena.et` | not known | does not resolve | not read | refused | no answer; the agency is at `www.ena.et` | 2026-12-23 |
 | `www.ena.et` | Ethiopian News Agency | open | the terms address answers 404 | allowed | — | 2026-12-23 |
 | `www.enca.com` | eNCA | open | none linked on the page read | allowed | robots.txt | 2026-12-23 |
 | `encyclocraftsapr.com` | Encyclopedia of crafts, Asia-Pacific | open | one copy for personal, non-commercial viewing | allowed | silent on programs; the page wanted is gone, nothing used | 2026-12-24 |
+| `encykorea.aks.ac.kr` | Encyclopedia of Korean Culture (Academy of Korean Studies) | search, writers' and hashtag paths closed | [free use of its articles' text, source named](https://encykorea.aks.ac.kr/Guide/ContentUse); silent on automated reading | allowed | articles by their number; pictures without the KOGL mark need leave | 2026-12-24 |
 | `eng.taiwan.net.tw` | Tourism Administration, Ministry of Transportation and Communications, Taiwan (footer: "Copyright ©2019 Tourism Administration, M.O.T.C. Republic of China (Taiwan)") | none (`/robots.txt` answers an error page that holds no rules) | [bar copying](https://eng.taiwan.net.tw/m1.aspx?sNo=0042571): its images carry "one-time use rights" and "Please do not publicly disseminate Tourism Administration materials before obtaining official authorization"; silent on robots, scraping, mining and AI | allowed | a bar on copying is no bar on reading; names only recorded; it and the Chinese edition (`www.taiwan.net.tw`) are one publisher's pages and count once | 2026-12-16 |
 | `engenharia360.com` | — | training groups only | not read | allowed | its list ranks places by Instagram mentions, a popularity measure, not an editorial pick: not counted as a calibration source | 2026-12-16 |
 | `english.aawsat.com` | Asharq Al-Awsat, newspaper | open | silent on automated reading | allowed | nothing bars reading; cited nowhere | 2026-12-22 |
 | `english.ahram.org.eg` | Ahram Online (Al-Ahram) | `*` open with `Content-Signal: search=yes,ai-train=no,use=reference`; `ClaudeBot` and `anthropic-ai` with other AI crawlers under `Disallow: /`, a refusal of training | not read | refused | the home page answers 403 | 2026-12-22 |
 | `english.beijing.gov.cn` | Beijing Municipal People's Government (English portal) | open (`User-agent: *` closes `/sd` only) | no terms page linked (the parks page shows no legal footer) | allowed | — | 2026-11-03 |
 | `english.gg.go.kr` | Gyeonggi Provincial Government | some paths closed (WordPress admin, search) | [re-use with credit](https://english.gg.go.kr/blog/daily-news/3252/): content "may be re-used/re-distributed only if the original source is appropriately credited"; no terms page linked | allowed | closed paths not read | 2026-10-26 |
+| `english.khs.go.kr` | Korea Heritage Service | open | none linked; its [Korean site's](https://www.khs.go.kr/html/HtmlPage.do?pg=/guide/copyright.jsp&mn=NS_08_03) give the open licence KOGL, source named; silent on automated reading | allowed | what bears no KOGL mark asks leave to be used: facts only | 2026-12-24 |
+| `english.knps.or.kr` | Korea National Park Service | time out | not read | refused | unreachable | 2026-12-24 |
 | `english.news.cn` | Xinhua, English | none (404) | none linked but an About page | allowed | facts only | 2026-12-24 |
 | `english.udayavani.com` | Udayavani | closes `ClaudeBot` only | not read | not read | a refusal of training bars no reading; its terms are owed before a page is opened | 2026-12-23 |
 | `english.visitbeijing.com.cn` | Beijing Municipal Bureau of Culture and Tourism | disallows every agent | no terms page linked | refused | `robots.txt` disallows every agent | 2026-10-02 |
+| `english.visitkorea.or.kr` | Korea Tourism Organization (VISITKOREA) | `/totalSearch/search.do` closed | [bar commercial use, ask consent for other use of its materials](https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1593523&menuSn=403) (of 18 September 2026); silent on automated reading | allowed | a fact is read, no text is copied | 2026-12-24 |
 | `english.visitseoul.net` | Seoul Tourism Organization (Visit Seoul; footer "© 2026 Seoul Tourism Organization") | some paths closed (`User-agent: *` closes `/member/`, `/admin/`, `/search*`); the same file to the fetch tool and to an ordinary client; no usage signal; `/.well-known/tdmrep.json` 404 | no terms page linked (the footer links only the [privacy statement](https://www.sto.or.kr/english/privacy)) | allowed | closed paths not read; no terms page to bar reading | 2026-11-04 |
 | `www.enidhi.net` | eNidhi India, a travel blog | open | none linked | allowed | one traveller's visit, used for a year | 2026-12-22 |
 | `www.enjoyillinois.com` | Illinois Office of Tourism | some paths closed (`/admin`, `/search/`) | no terms page linked (privacy policy only) | allowed | closed paths not read | 2026-12-16 |
@@ -980,8 +1002,10 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `evendo.com` | Evendo | `Claude-User` allowed, `/participation/` closed, `ai-input=yes` | no terms page linked, a privacy page only | allowed | weak on history: machine-made praise; a listing and a pin only | 2026-12-22 |
 | `www.eventcinemas.com.au` | Event Cinemas | some paths closed | bar automated reading | refused | the terms | 2026-12-22 |
 | `www.eventfinda.com.au` | Eventfinda | not reached | not read | refused | answers 202 with an empty page | 2026-12-22 |
+| `www.everland.com` | Samsung C&T | open | not read: shown by a script only | not read | no page read | 2026-12-24 |
 | `everything-everywhere.com` | Everything Everywhere (a personal travel site; no legal entity named) | some paths closed (`/wp-admin/` only) | no terms page linked (the page links no terms, disclaimer or privacy page) | allowed | read; not counted (one traveller's personal ranking) | 2026-10-24 |
 | `www.evt.com` | EVT | open | none on reading | allowed | nothing bars a reader | 2026-12-22 |
+| `www.ewha.ac.kr` | Ewha Womans University | open | privacy only | allowed | - | 2026-12-24 |
 | `www.ewn.co.za` | Eyewitness News | closes ClaudeBot and other AI crawlers; open to others | none found | allowed | our own agent is not among the closed | 2026-12-23 |
 | `www.excelenciascuba.com` | Grupo Excelencias (Caribe News Digital) | open | no terms page linked | allowed | — | 2026-10-02 |
 | `www.excelsior.com.mx` | Excélsior | open | bar robots that send more requests than a person | not read | left alone | 2026-12-23 |
@@ -1040,6 +1064,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.flypgs.com` | Pegasus Hava Taşımacılığı A.Ş. (Pegasus Airlines) | open | not read | allowed | — | 2026-10-02 |
 | `fmdss.forest.rajasthan.gov.in` | Rajasthan forest bookings | no answer | not read | refused | no page could be opened in December 2026 | 2026-12-23 |
 | `www.fmm.co.za` | Franschhoek Motor Museum | open | read: no ban on programs | allowed | terms | 2026-12-23 |
+| `www.fnnews.com` | Financial News | open | read, no ban | allowed | one page asked, 404; nothing used | 2026-12-24 |
 | `www.fodors.com` | — | answers a challenge | not read | refused | answers 403 or a challenge page | 2026-10-02 |
 | `food.detik.com` | detikcom (detikFood) | open (`*`: `Allow: /`; no Anthropic agent named) | [allow](https://www.detik.com/copyright) (the table's detik terms) | allowed | — | 2026-12-17 |
 | `foodandpleasure.com` | Food and Pleasure | closes /wp-admin/ | silent on automated reading | allowed | closed path not read | 2026-12-23 |
@@ -1080,6 +1105,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.gambrinuslisboa.com` | Gambrinus | none (404) | none at the usual paths nor linked from the home page | allowed | the home page alone was read | 2026-12-24 |
 | `www.gandhimuseum.org` | National Gandhi Museum | open but for admin paths, a request each 10 s | no terms page found | allowed | nothing bars reading; facts only | 2026-12-23 |
 | `gandhismriti.gov.in` | Gandhi Smriti and Darshan Samiti | none (404) | [silent on automated reading](https://gandhismriti.gov.in/terms-conditions) | allowed | nothing bars reading; facts only | 2026-12-23 |
+| `www.ganghwa.go.kr` | Ganghwa County | closes listed folders | none found | allowed | stubs; not used | 2026-12-24 |
 | `garagemca.org` | Garage Museum | some paths closed | `/license_agreement`, silent on programs | allowed | closed paths not read | 2026-12-23 |
 | `www.garden-museum-hiei.co.jp` | Garden Museum Hiei (Keihan group) | unreachable: its certificate does not name the host | not read | refused | the robots.txt is unreachable, which refuses | 2026-12-21 |
 | `www.gardens.org.nz` | New Zealand Gardens Trust | open | none found | allowed | nothing refuses | 2026-12-24 |
@@ -1126,6 +1152,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `getlisbon.com` | getLISBON | one WordPress path closed | [disclaimer and cookies](https://getlisbon.com/terms), silent on reading | allowed | one article read | 2026-12-24 |
 | `www.getyourguide.com` | GetYourGuide | see the reason | not read | refused | 403 | 2026-12-22 |
 | `gezibilen.com` | Gezibilen | some paths closed | none linked, only a privacy page | allowed | closed paths not read | 2026-12-22 |
+| `www.gg.go.kr` | Gyeonggi Province | closes listed folders | copyright page, KOGL | allowed | - | 2026-12-24 |
 | `www.gg.gov.au` | Governor-General of Australia | 403 | not read | refused | `robots.txt` itself answers 403 or a challenge | 2026-12-22 |
 | `www.ghanamuseums.org` | Ghana Museums and Monuments Board | none (404) | not read | allowed | judged on `robots.txt` | 2026-12-13 |
 | `ghionhotel.com` | not known | empty page | not read | refused | no site there; the hotel is at `ghionhotel.com.et` | 2026-12-23 |
@@ -1137,6 +1164,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.gingerindianrestaurant.com.au` | the business of that name | no answer | not read | not read | the address does not answer | 2026-12-22 |
 | `ginjinhaespinheira.com` | Francisco Espinheira & Ca. | Shopify's shop paths closed | bar copying, silent on reading | allowed | facts only; closed paths not read | 2026-12-24 |
 | `gis-bldam-brandenburg.de` | Brandenburgisches Landesamt für Denkmalpflege | none (404) | [internal use only; publication needs written consent](https://gis-bldam-brandenburg.de/index.php?page=nutzungshinweise.php) | allowed | may be read; its shapes may not be passed on | 2026-12-23 |
+| `gis-heritage.go.kr` | Korea Heritage Service, map of the heritage | search and list paths closed | [KOGL, by the mark on each work, source named](https://gis-heritage.go.kr/main.do) | allowed | its page of the protected grounds' shapes (`/newMain/heritageDownload.do?type=0`) answered with an error on 24 December 2026; try again for outlines | 2026-12-24 |
 | `gis.environment.gov.au` | Australian Department of Climate Change, Energy, the Environment and Water, map services | none (404) | the National Heritage List is [CC BY 3.0 AU](https://data.gov.au/data/dataset/national-heritage-list-spatial-database-nhl-public) | allowed | the service the catalogue links | 2026-12-23 |
 | `github.com` | GitHub | many paths closed; crawl-delay 1 for named agents | not read | allowed | closed paths not read | 2026-12-23 |
 | `giza.fas.harvard.edu` | The Giza Project at Harvard University | none (404) | no terms page linked | allowed | — | 2026-12-22 |
@@ -1155,6 +1183,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.gob.pe` | Estado Peruano (gob.pe) | open | no terms page linked | allowed | — | 2026-10-02 |
 | `www.godominicanrepublic.com` (and `es.godominicanrepublic.com`) | Ministerio de Turismo de la República Dominicana (footer: "© 2026 Dominican Republic Ministry of Tourism. All Rights Reserved") | open (`User-agent: *`, `Allow: /`, `/admin` and `/api/` closed), the same through the fetch tool and to an ordinary client; no usage signal; `/.well-known/tdmrep.json` answers 404 | no terms page linked (the [privacy policy](https://www.godominicanrepublic.com/privacy-policy) only, silent on automated reading) | allowed | closed paths not read; some attraction pages (`/things-to-do/museo-de-la-altagracia`) redirect to a generic page | 2026-12-18 |
 | `www.goethe.de` | Goethe-Institut | home page answers 403 | not read | refused | the site refuses programs | 2026-12-23 |
+| `www.gogung.go.kr` | National Palace Museum of Korea | open | [copyright policy, KOGL](https://www.gogung.go.kr/gogung/main/contents.do?menuNo=800151); silent on automated reading | allowed | — | 2026-12-24 |
 | `www.gokhran.ru` | Gokhran of Russia, keeper of the Diamond Fund | a group for Yandex only | none linked | allowed | — | 2026-12-23 |
 | `www.gonomad.com` | GoNOMAD Travel | `ClaudeBot` and `anthropic-ai` under `Disallow: /`, a refusal of training; for `*` three paths closed and `Crawl-delay: 60` | [silent on automated reading](https://www.gonomad.com/terms-of-use) | allowed | one page a minute at the most (its `Crawl-delay`) | 2026-12-22 |
 | `goodheavens.co.nz` | Good Heavens | open | booking terms, silent on automated reading | allowed | nothing closed | 2026-12-23 |
@@ -1180,6 +1209,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.gpsmycity.com` | GPSmyCity | some paths closed | bar automated reading | refused | the terms | 2026-12-22 |
 | `graffitistreet.com` | GraffitiStreet | 403 | none read | refused | its door | 2026-12-24 |
 | `www.grandpacificdrive.com.au` | Grand Pacific Drive | open | none on reading | allowed | nothing bars a reader | 2026-12-22 |
+| `grandpark.seoul.go.kr` | Seoul Grand Park | closes /search/ | privacy only | allowed | - | 2026-12-24 |
 | `granhoteldelaciudaddemexico.com.mx` | Gran Hotel Ciudad de México | open; `Content-Signal: search=yes, ai-train=no, use=reference` | silent on automated reading | allowed | read for facts, named as the source | 2026-12-23 |
 | `www.great-towers.com` | World Federation of Great Towers | some paths closed | [silent on automated reading](https://www.great-towers.com/privacy-policy) | allowed | closed paths not read | 2026-10-22 |
 | `www.greatbarrier.co.nz` | Destination Great Barrier Island | open | only a privacy policy | allowed | judged on robots.txt | 2026-12-23 |
@@ -1216,6 +1246,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `guomoruo.cssn.cn` | Guo Moruo Memorial Museum | none (404) | none linked | allowed | facts only; read on http, as its certificate is of another name | 2026-12-24 |
 | `gurulist.net` | Gurulist | advert scripts closed | the legal notice bars scraping | refused | terms | 2026-12-24 |
 | `www.gw2ru.com` | ANO TV-Novosti (Gateway to Russia) | some paths closed | [bar copying](https://www.gw2ru.com/pages/rules): "Materials posted on the Services can be used only as prescribed by the Terms." Silent on robots and AI | allowed | names only recorded | 2026-10-24 |
+| `gwanghwamun.seoul.go.kr` | Gwanghwamun Square (Seoul Metropolitan Government) | closes `*`, open to four search engines | not read | refused | the robots file only | 2026-12-24 |
 | `www.gwkbali.com` (and `ticket.gwkbali.com`) | GWK Cultural Park | some paths closed (`/admin`, `/api`, `/studio`, `/_next`) | none linked | allowed | closed paths not read | 2026-12-22 |
 | `gygl.beijing.gov.cn` | Beijing's park administration | none (404) | none linked | allowed | facts only | 2026-12-24 |
 | `www.gzt.com` | GZT | some paths closed | [bar copying](https://www.gzt.com/kurumsal/kullanimsartlari) | allowed | a bar on copying is no bar on reading; facts only; closed paths not read | 2026-12-22 |
@@ -1234,6 +1265,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.hambledoncottagemuseum.org.au` | Parramatta and District Historical Society | open; `Content-Signal: search=yes, ai-input=yes, ai-train=yes` | no terms found | allowed | — | 2026-12-22 |
 | `hamdi.com.tr` | Hamdi Restaurant | open | none linked | allowed | nothing bars reading | 2026-12-23 |
 | `handicrafts.nic.in` | Development Commissioner Handicrafts | no answer | not read | refused | did not answer on this day | 2026-12-23 |
+| `hangang.seoul.go.kr` | Seoul Metropolitan Government, Han River parks | none | KOGL marks on its pages | allowed | - | 2026-12-24 |
 | `www.happydaystravelblog.com` | Happy Days Travel Blog | none (empty) | not found | not read | its pages answer 404 | 2026-12-23 |
 | `harborddiggers.com.au` | Mounties Group | some paths closed | no terms found; a privacy page only | allowed | closed paths not read | 2026-12-22 |
 | `www.harbourtrust.gov.au` | Sydney Harbour Federation Trust | two files closed | [silent on automated reading](https://www.harbourtrust.gov.au/disclaimer/) | allowed | — | 2026-12-22 |
@@ -1255,6 +1287,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.helicopterscapetown.co.za` | Cape Town Helicopters | open | [Legal](https://www.helicopterscapetown.co.za/legal.html) | allowed | read: no ban on programs | 2026-12-23 |
 | `hellomanly.com.au` | Hello Manly | one path closed | [reproduction by permission, silent on automated reading](https://hellomanly.com.au/terms-conditions/) | allowed | a fact is read, no text is copied | 2026-12-22 |
 | `www.herengaanuku.govt.nz` | Herenga ā Nuku Aotearoa, the Outdoor Access Commission | none (404) | silent on programs | allowed | nothing refuses | 2026-12-23 |
+| `www.heritage.go.kr` | Korea Heritage Service, heritage portal | `/heri/unified/` closed | the [Korea Heritage Service's](https://www.khs.go.kr/html/HtmlPage.do?pg=/guide/copyright.jsp&mn=NS_08_03), linked from its footer: KOGL, source named; silent on automated reading | allowed | closed path not read | 2026-12-24 |
 | `www.heritage.nsw.gov.au` | New South Wales government | not reached | not read | refused | no answer | 2026-12-22 |
 | `www.heritage.org.nz` | Heritage New Zealand Pouhere Taonga | none: the address answers with a page | bar copying save for private study and research; silent on robots | allowed | facts are read, no text copied; drawn by script, so read with a headless browser under our User-Agent | 2026-12-23 |
 | `www.heritagehotelsofindia.com` | Heritage Hotels of India, Indianholiday | open | [silent on automated reading](https://www.heritagehotelsofindia.com/terms-and-conditions.html) | allowed | nothing bars reading; one page | 2026-12-23 |
@@ -1327,6 +1360,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `idrb.com` | Icebergs Dining Room and Bar | open | none linked from the pages read | allowed | — | 2026-12-22 |
 | `iett.istanbul` | İETT, the city's transport company | some paths closed | none linked | allowed | closed paths not read | 2026-12-23 |
 | `if.com.au` | IF Magazine | open | none on reading | allowed | nothing bars a reader | 2026-12-22 |
+| `www.ifez.go.kr` | Incheon Free Economic Zone | closes promo and journal | none found | allowed | not used | 2026-12-24 |
 | `ifly.com.au` | iFLY Australia | `/basket` and `/ajax.php` closed | [bar reproduction, silent on automated reading](https://ifly.com.au/legal-info/goldcoast-downunder-legal-info) | allowed | a fact is read, no text is copied | 2026-12-22 |
 | `www.igds.org` | International Association of Department Stores | open | none on reading | allowed | nothing bars a reader | 2026-12-22 |
 | `ignca.gov.in` | Indira Gandhi National Centre for the Arts | 403 | not read | refused | answers 403 to programs | 2026-12-23 |
@@ -1346,6 +1380,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.inah.gob.mx` | Instituto Nacional de Antropología e Historia (Gobierno de México) | some paths closed (Joomla system paths; `/images/` open) | [silent on automated reading](https://www.gob.mx/terminos) (the footer's terms are gob.mx's, already in the table) | allowed | closed paths not read | 2026-10-26 |
 | `inba.gob.mx` | INBAL | 403 | not read | refused | no page read | 2026-12-23 |
 | `incarail.com` | Inca Rail S.A. | open | [silent on automated reading](https://incarail.com/es/centro-de-ayuda/terminos-y-condiciones) | allowed | facts, not text | 2026-12-21 |
+| `www.incheon.go.kr` | City of Incheon | none | copyright page read | allowed | not used | 2026-12-24 |
 | `incredibleindia.gov.in` | Ministry of Tourism, India | open for `*`, `Claude-User` and `ClaudeBot`, one content path closed | silent on automated reading (`www.incredibleindia.gov.in/en/terms-of-use`) | allowed | the address without www of a site already in the table | 2026-12-23 |
 | `www.incredibleindia.gov.in` | Ministry of Tourism, Government of India | open | [silent on automated reading](https://www.incredibleindia.gov.in/en/terms-of-use) | allowed | — | 2026-10-02 |
 | `www.indagare.com` | Indagare | 403 | not read | refused | the site refuses programs | 2026-12-24 |
@@ -1439,6 +1474,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `it.wikivoyage.org` | Wikimedia Foundation (Wikivoyage, content under CC BY-SA 4.0) | some paths closed | [allow, limit the rate](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use) | allowed | through the Action API, one request at a time, under Wikimedia's API rules (`/w/` is closed to crawlers, not to that API, ADR-0148); other closed paths not read | 2026-10-02 |
 | `www.italia.it` | Ministero del Turismo (MiTur), Italia.it | open | [silent on automated reading](https://www.italia.it/it/termini-e-condizioni) | allowed | — | 2026-10-02 |
 | `italyreview.com` | Italy Review Ltd (Sheffield) | some paths closed | no terms page linked (privacy policy only) | allowed | closed paths not read | 2026-10-24 |
+| `itour.incheon.go.kr` | City of Incheon, tourism | open | copyright page read | allowed | not used | 2026-12-24 |
 | `itto.org` | Iran Travel, Tourism and Touring Online NGO | open | no terms page linked | allowed | — | 2026-10-02 |
 | `iugs-geoheritage.org` | International Union of Geological Sciences (IUGS Geoheritage) | some paths closed (shop and admin paths) | [bar copying for commercial use](https://iugs-geoheritage.org/legal-notice/): no "reproduction, distribution, and public communication" without authorisation; silent on robots, scraping, mining and AI | allowed | a bar on copying is no bar on reading; facts only recorded | 2026-10-26 |
 | `www.ivisitkorea.com` | TourTeller, a sole proprietorship registered in South Korea (IVisitKorea) | not read again; on 2026-10-24 some paths closed (WordPress, cart and search paths only) | [bar copying](https://www.ivisitkorea.com/terms/) when read on 2026-10-24: § 8 "Unauthorized use or reproduction is strictly prohibited"; no clause on robots, scraping, mining or AI | refused | every page tried (`/seoul/`, `/seoul-itinerary/`, `/best-things-to-do-in-seoul/`) answers 403 to the fetch tool; it was allowed when read on 2026-10-24 | 2026-11-04 |
@@ -1473,11 +1509,14 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `jimthompsonhouse.org` | James H.W. Thompson Foundation | WordPress admin closed | [/terms/](https://jimthompsonhouse.org/terms/) is a privacy text, silent on programs | allowed | facts only | 2026-12-24 |
 | `www.jingabrewing.com` | Jing-A Brewing Co. | none (404) | none linked | not used | the whole site is one page: "under maintenance" | 2026-12-24 |
 | `www.jmberlin.de` | Stiftung Jüdisches Museum Berlin | system paths closed | [silent on automated reading](https://www.jmberlin.de/en/credits-and-legal) | allowed | closed paths not read | 2026-12-22 |
+| `www.jmd.co.kr` | Odusan Unification Observatory | none | read, silent on programs | allowed | - | 2026-12-24 |
 | `www.jmf.pt` | José Maria da Fonseca, winery | manager path closed | none found | allowed | closed path not read | 2026-12-24 |
 | `www.jn.pt` | Global Notícias (Jornal de Notícias; Evasões, the travel magazine, lives under `/evasoes`) | some paths closed (`/embed/`, `/_next/`, `/api/`), `Crawl-delay: 1`; GPTBot and CCBot under `Disallow: /`; no Anthropic group | not read | refused | `/evasoes` answers 403 to the fetch tool; nothing of it read | 2026-11-01 |
 | `www.jnht.com` | Jamaica National Heritage Trust | open | ["All Rights Reserved"](https://www.jnht.com/disclaimer.php); silent on robots, mining and AI | allowed | a bar on copying is no bar on reading | 2026-12-13 |
 | `jodd-fairs.com` | - | - | - | refused | the names do not resolve | 2026-12-24 |
 | `joelouistheatre.com` | a Swedish moving company today | - | - | refused | the theatre's address has lapsed to another owner; never given as its website | 2026-12-24 |
+| `www.jogyesa.kr` | Jogyesa temple | open but for `/_site_manager/` | none linked on the home page, © | allowed | — | 2026-12-24 |
+| `www.jongno.go.kr` | Jongno District | connection reset | not read | refused | unreachable | 2026-12-24 |
 | `www.jornada.com.mx` | La Jornada | 403 | not read | refused | no page read | 2026-12-23 |
 | `jornaldemafra.pt` | Jornal de Mafra, regional daily | WordPress system paths closed only | privacy page and footer: no terms of use found | allowed | facts only | 2026-12-24 |
 | `www.jornalnoticias.co.mz` | Jornal Notícias (Maputo) | open | not read | allowed | judged on `robots.txt` alone; nothing of it read | 2026-12-18 |
@@ -1529,15 +1568,19 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.keybiodiversityareas.org` | KBA Partnership | answers with a web page, no rules | none linked | allowed | it answers programs; BirdLife's own `datazone.birdlife.org`, with the same bird areas, is refused in the register for answering 429 | 2026-12-23 |
 | `keystothepast.info` | Durham County Council and Northumberland County Council (Keys to the Past HER) | some paths closed | [silent on automated reading](https://keystothepast.info/legal-information/) | allowed | closed paths not read | 2026-10-26 |
 | `kgiop.gov.spb.ru` | not read | unreachable (no answer in 30 s) | not read | refused | unreachable on 2026-12-06 and on this date; to be read again | 2026-12-13 |
+| `www.kh.or.kr` | Korea Heritage Agency | five boards closed | [its information may not be copied or passed on without leave](https://www.kh.or.kr/cms/content/view/706), and [KOGL for what is marked](https://www.kh.or.kr/cms/content/view/704); silent on automated reading | allowed | a fact is read, no text is copied; closed boards not read | 2026-12-24 |
 | `www.khaleejtimes.com` | Khaleej Times | `ClaudeBot`, `anthropic-ai` under `Disallow: /`; `*` open | no terms page linked (a privacy notice only) | allowed | a refusal of training refuses no reading (#2012) | 2026-10-25 |
 | `www.khalili.foundation` | Khalili Foundation | open | no terms page linked | allowed | nothing counted | 2026-12-22 |
+| `www.khan.co.kr` | Kyunghyang Shinmun | open to us | terms, art. 18, bar robots and automated means | refused | no page read | 2026-12-24 |
 | `khanlist.com` | KhanList, news digest | open but `/api`, `/admin` | [bar scraping or republishing without permission](https://khanlist.com/terms.html) | refused | one page was read before the terms were; it is deleted and no file uses it | 2026-12-23 |
 | `www.khaosod.co.th` | Khaosod (Matichon) | open | none found at the usual addresses | allowed | facts only | 2026-12-24 |
 | `www.khaosodenglish.com` | Khaosod English (Matichon) | WordPress admin closed | none found | allowed | facts only | 2026-12-24 |
 | `www.khaoyainationalpark.com` | Khao Yai National Park | SemrushBot, Baiduspider, Bytespider and others barred by name | none linked | allowed | we are not among the barred; facts only | 2026-12-24 |
 | `khlongsaensaep.com` | Khlong Saen Saep boat | open; `ai-train=no`, `use=reference` | none found; the home page is empty | not read | nothing there to read | 2026-12-24 |
+| `www.khs.go.kr` | Korea Heritage Service | search, one board and one file path closed | [KOGL, source named](https://www.khs.go.kr/html/HtmlPage.do?pg=/guide/copyright.jsp&mn=NS_08_03); silent on automated reading | allowed | closed paths not read | 2026-12-24 |
 | `khufus.com` | Khufu's restaurant | `ai-train=no`, `ClaudeBot` closed, which is training; reading open | no terms page linked | allowed | home page only | 2026-12-22 |
 | `kikunoi.jp` | Kikunoi | none (`/robots.txt` 404) | no terms page linked | allowed | the main restaurant's page read | 2026-12-21 |
+| `www.kilsangsa.info` | Gilsangsa, an old site | not read | not read | refused | its certificate fails | 2026-12-24 |
 | `www.kinder.org.nz` | Kinder House Society | `/feeds` and `/_/` closed | no terms page | allowed | nothing refuses; a part of the page is old | 2026-12-23 |
 | `kingpowermahanakhon.co.th` | King Power Mahanakhon | the site's program folders closed | "do not allow you to use, reproduce, or distribute any information without written permission" | refused | terms | 2026-12-24 |
 | `kingsleyssydney.com.au` | Kingsleys | open | none linked from the pages read | allowed | — | 2026-12-22 |
@@ -1549,6 +1592,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.kloster-chorin.org` | Eigenbetrieb Kloster Chorin | open to `*` | [silent on automated reading](https://www.kloster-chorin.org/rechtliche-hinweise/impressum/) | allowed | nothing bars reading | 2026-12-22 |
 | `www.kmgzj.com` | Confucius Temple and Guozijian Museum | `/admin/` closed | none linked | allowed | facts only; answers on http alone | 2026-12-24 |
 | `www.knma.org` | Kiran Nadar Museum of Art | everything open | [about cookies only](https://www.knma.org/terms-and-conditions/) | allowed | nothing bars reading; facts only | 2026-12-23 |
+| `www.knps.or.kr` | Korea National Park Service | all closed but `/front/portal/visit/` and `/portal/dulegil/bukhansan/` among a few | page of terms lies on a closed path, so not read | allowed | notices and closures lie on closed paths | 2026-12-24 |
 | `koalapark-sanctuary.com.au` | Koala Park Sanctuary | shop paths closed | [conditions of entry to the park only](https://koalapark-sanctuary.com.au/conditions-of-entry/) | allowed | its home page carries injected gambling text: cite an inner page | 2026-12-22 |
 | `www.kojaro.com` | کجارو (Kojaro) | open | no terms page linked | allowed | — | 2026-10-02 |
 | `koka.ninpou.jp` | Kōka no Sato Ninjutsumura | none (an HTML page answers) | not read | allowed | no robots.txt; the village's own page, read once | 2026-12-21 |
@@ -1560,6 +1604,14 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `komoot.com` | komoot | not judged | not read | not read | terms still owed; no page read | 2026-12-23 |
 | `www.konnopke-imbiss.de` | Konnopke's Imbiss | `/impressum` closed | [silent on automated reading](https://www.konnopke-imbiss.de/de/impressum) | allowed | the imprint is read at its open address | 2026-12-22 |
 | `www.konzerthaus.de` | Konzerthaus Berlin | `/mkhb` and the magazine archive closed; two named bots closed whole | [silent on automated reading](https://www.konzerthaus.de/en/impressum) | allowed | closed paths not read | 2026-12-22 |
+| `www.korea.kr` | Korea Policy Briefing (Ministry of Culture, Sports and Tourism) | open but for the search of one engine and two catalogue scripts | [texts under the open licence KOGL type 1, source named](https://www.korea.kr/guide/copyRight.do); silent on automated reading | allowed | — | 2026-12-24 |
+| `www.korea.net` | Korean Culture and Information Service | endless redirects | not read | refused | no page read | 2026-12-24 |
+| `www.koreaherald.com` | The Korea Herald (Herald Corporation) | open but for `/_TP/`, `/_CP/`, `/_CT/` and `/PRnewswire` | not readable: linked from its footer on `members.heraldcorp.com`, whose `robots.txt` closes `*`; none at the usual paths of its own host | refused | terms that cannot be read; no article read | 2026-12-24 |
+| `www.koreajoongangdaily.com` | Korea JoongAng Daily | closes ClaudeBot and other training programs | bar copying, silent on automated reading | allowed | facts only; its ClaudeBot group is a refusal of training | 2026-12-24 |
+| `www.koreanfolk.co.kr` | Korean Folk Village | none | forbids collecting e-mail addresses only | allowed | - | 2026-12-24 |
+| `www.koreatimes.co.kr` | The Korea Times | `/preview` closed; some companies' crawlers barred, none of ours | [bar commercial copying](https://www.koreatimes.co.kr/termsofservice); silent on automated reading | allowed | the terms are drawn by script; a fact is read, no text is copied | 2026-12-24 |
+| `koreatravelatlas.com` | travel guide | open | read: link rather than copy | allowed | - | 2026-12-24 |
+| `www.koridoor.co.kr` | Koridoor Tours | open | read | refused | no robot, scraper "or any manual process", no deep links; only the home page and its script were opened to find the terms | 2026-12-24 |
 | `kosanji.com` | Kōzan-ji | none (`/robots.txt` answers with an HTML page) | no terms page linked; the footer bars reuse and copying of its text and pictures (無断で転用・複製する事を禁じます), not reading | allowed | the Chōjū-jinbutsu-giga page read | 2026-12-21 |
 | `kosmo-museum.ru` | Memorial Museum of Cosmonautics | `/search` closed | use of materials with a link to the site | allowed | facts only, linked | 2026-12-23 |
 | `www.kouka-ninjya.com` | Kōka-ryū Ninjutsu Yashiki | some paths closed (one plugin file) | no terms page linked | allowed | the home page read | 2026-12-21 |
@@ -1575,6 +1627,8 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.kruaapsorn.com` | parked: "Find information, resources and relevant links" | open | none | refused | no longer the restaurant's; not used as a website | 2026-12-24 |
 | `kruticy.moscow` | Krutitsy Metochion | `/wp-admin/` closed | none linked | allowed | — | 2026-12-23 |
 | `krutitsy.moscow` | Krutitsy Metochion | `/wp-admin/` closed | none linked | allowed | — | 2026-12-23 |
+| `www.ksponco.or.kr` | Korea Sports Promotion Foundation, Olympic Park | none | KOGL | allowed | - | 2026-12-24 |
+| `kto.visitkorea.or.kr` | Korea Tourism Organization, company site | - | could not be read | refused | - | 2026-12-24 |
 | `kudago.com` | KudaGo | some paths closed | not read | refused | pages answer 403 to the fetch tool | 2026-10-16 |
 | `kudeta.com` | Ku De Ta | open to `*`, `Content-Signal: ai-train=no, use=reference`; `ClaudeBot`, `anthropic-ai` and `Claude-Web` closed | the club's own, for its guests | allowed | refuses training, not reading | 2026-12-22 |
 | `www.kuladig.de` | Landschaftsverband Rheinland (KuLaDig) | some paths closed (`/map/`, `/Karte/`, search) | [content under CC BY 4.0](https://www.kuladig.de/Objektansicht/KLD-312719): "Der hier präsentierte Inhalt steht unter der freien Lizenz CC BY 4.0" | allowed | closed paths not read | 2026-10-26 |
@@ -1593,8 +1647,10 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `kuzminki-park.ru` | not known | not reached | not read | refused | the name does not resolve | 2026-12-23 |
 | `kuzpark.ru` | not known | not reached | not read | refused | the certificate does not match the name; not worked around | 2026-12-23 |
 | `kvmgm.ktb.gov.tr` | Ministry of Culture and Tourism | open | none linked, only a personal-data notice | allowed | nothing bars reading | 2026-12-22 |
+| `www.kwangjangmarket.co.kr` | Gwangjang Market | not read | not read | refused | its certificate fails | 2026-12-24 |
 | `kws.go.ke` | Kenya Wildlife Service | unreachable (no answer within 20 s) | not read | refused | `robots.txt` unreachable, read as a complete disallow (RFC 9309 § 2.3.1.4) | 2026-10-26 |
 | `kwv.co.za` | KWV | closes only `ClaudeBot`, a training crawler | read: personal, non-commercial use; no copying of text | allowed | facts only, no text copied | 2026-12-23 |
+| `www.kyobobook.co.kr` | Kyobo Book Centre | open to Claude-User, closed to ClaudeBot | [terms of 9 February 2026 forbid the collecting of the service's data by agents, robots, crawlers or scrapers without written leave](https://contents.kyobobook.co.kr/pmtn/policy/html/provision_v2026_02_09.html) | refused | only the terms were read | 2026-12-24 |
 | `www.kyohaku.go.jp` | Kyoto National Museum (National Institutes for Cultural Heritage) | none (404) | [bar copying](https://www.kyohaku.go.jp/jp/policy/): "著作権者の許可なく改変、複製…方法の如何を問わず二次利用行為を一切禁じます"; silent on robots, mining and AI | allowed | a bar on copying is no bar on reading; only the home and policy pages read, nothing of it written into the gold | 2026-12-21 |
 | `www.kyoto-gioncorner.com` | Kyoto Traditional Arts Foundation (Ōkini Foundation) | none (`/robots.txt` 404) | the linked privacy page answers 404 | allowed | the home page read | 2026-12-21 |
 | `www.kyoto-nishiki.or.jp` | Kyoto Nishiki Market shopping street association | only `/wp-admin/` closed | not read | allowed | closed paths not read | 2026-12-21 |
@@ -1624,6 +1680,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.lawa.org.nz` | Land, Air, Water Aotearoa | 403 from a firewall | not read | refused | 403 to programs | 2026-12-23 |
 | `lbb.in` | LBB, city guide | open | no terms page found | allowed | nothing bars reading; facts only | 2026-12-23 |
 | `lebua.com` | lebua Hotels & Resorts | open | the privacy page allows extracts; silent on programs | allowed | facts only | 2026-12-24 |
+| `www.leeumhoam.org` | Samsung Foundation of Culture | none (404) | none linked on the pages read | allowed | visit page only; the page asks leave for its pictures and texts in publications: facts only | 2026-12-24 |
 | `lefaso.net` (and `tourisme.lefaso.net`) | LeFaso.net, a private news site of Burkina Faso | a group headed `User-agents: *` (sic) with `Allow: /`, `/spip.php/`, search and login paths closed, `Crawl-delay: 5`; `PetalBot` under `Disallow: /`; no Anthropic agent named; the same file through the fetch tool and to an ordinary client; `tourisme.lefaso.net` answers 404 | bar copying (footer): "Droits de reproduction et de diffusion réservés"; the footer's terms links point nowhere (`#`); silent on robots, scraping, mining and AI | allowed | a bar on copying is no bar on reading; one page at a time, at least 5 seconds apart (its `Crawl-delay`); article URLs (`/spip.php?articleN`) are not under the closed `/spip.php/` | 2026-12-18 |
 | `www.lefigaro.fr` | Le Figaro | the `Claude-User` group closes `/` and leaves `/voyages`, `/bons-plans` open; `ClaudeBot`, `anthropic-ai` under `Disallow: /` | not read | refused | the fetch tool declines the host, so no page of it can be read; `/voyages` would otherwise be open to it | 2026-10-25 |
 | `legislation.nsw.gov.au` | NSW Parliamentary Counsel's Office | some paths closed | not read | refused | answers 403 to the page | 2026-12-23 |
@@ -1680,6 +1737,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.losdanzantescoyoacan.com` | Los Danzantes Coyoacán | closes /wp-admin/ | none found | allowed | closed path not read | 2026-12-23 |
 | `losinyiostrov.ru` | Losiny Ostrov National Park | `/my/`, `/checkout/` closed | none on programs | allowed | closed paths not read | 2026-12-23 |
 | `lospinos.cultura.gob.mx` | Secretaría de Cultura | closes /Propuestas/ | none found | allowed | | 2026-12-23 |
+| `www.lotteworld.com` | Lotte | - | could not be read | refused | - | 2026-12-24 |
 | `www.louvre.fr` | Établissement public du musée du Louvre | Anthropic agents named, with image files closed (`Disallow: /*.jpg$` and the like) | [bar copying](https://www.louvre.fr/mentions-legales): reproduction "sans l'autorisation expresse des auteurs ou de leurs ayants droit est strictement interdite"; the ADAGP clause bars mining and AI training only for works of the ADAGP repertoire (modern artists' rights), not the pages read | allowed | a bar on copying is no bar on reading; the mining reservation covers the ADAGP repertoire only; image files not read | 2026-10-25 |
 | `www.lovecentralcoast.com` | Central Coast tourism | a web page, no rules | not read | refused | the site refuses programs (403) | 2026-12-22 |
 | `www.lovemoney.com` | LoveEverything.com Limited (lovemoney.com) | open | [bar copying](https://www.lovemoney.com/TermsOfUse): "Any other copying, distribution, storing or transmission of any kind … is strictly prohibited without our prior written permission." Silent on robots, scraping and AI | allowed | a bar on copying is no bar on reading; names only recorded | 2026-10-24 |
@@ -1695,11 +1753,13 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.luxunmuseum.com.cn` | Beijing Lu Xun Museum | none (404) | a legal statement on the site bars commercial use and reprinting without leave, silent on automated reading | allowed | facts only; answers on http alone | 2026-12-24 |
 | `www.luzhniki.ru` | Luzhniki | not reached | not read | refused | unreachable: its certificate cannot be verified | 2026-12-23 |
 | `lwj.sanya.gov.cn` | 三亚市旅游和文化广电体育局 (Sanya Municipal Bureau of Tourism, Culture, Radio, Television and Sports) | none (404 through the fetch tool and to an ordinary client) | not read: the footer's 版权所有 page was not opened | allowed | judged on `robots.txt` alone; the site holds the bureau's news and statistics and recommends no sight, so nothing of it is counted | 2026-12-18 |
+| `www.lwt.co.kr` | Lotte | - | could not be read | refused | - | 2026-12-24 |
 | `lwt.hainan.gov.cn` | 海南省旅游和文化广电体育厅 (Hainan Provincial Department of Tourism, Culture, Radio, Television and Sports) | none (`/robots.txt` redirects to a 404 page that holds no rules) | not read | refused | the home page gave the fetch tool no data in 30 s; to be read again | 2026-12-18 |
 | `lxfactory.com` | LX Factory | none (a page is served in its place) | none found | allowed | a page drawn by a script, with no text; its address only | 2026-12-24 |
 | `m.akhbarelyom.com` | Akhbar El-Yom | `Claude-User` under `Disallow: /` | not read | refused | — | 2026-12-22 |
 | `m.bjnews.com.cn` | The Beijing News | open, Crawl-delay 5 | [as `www.bjnews.com.cn`](https://www.bjnews.com.cn/site/copyright) | allowed | facts only, five seconds between requests | 2026-12-24 |
 | `m.gmw.cn` | Guangming Daily | `/content/` closed | not read | refused | the articles lie under the closed path | 2026-12-24 |
+| `m.pfcamp.com` | Petite France | - | - | refused | the certificate does not match the host | 2026-12-24 |
 | `m.thepaper.cn` | The Paper | read, no bar to the articles | as `www.thepaper.cn` | allowed | facts only | 2026-12-24 |
 | `www.m24.ru` | Moscow 24 | some paths closed | silent on programs | allowed | read, not cited | 2026-12-23 |
 | `www.maat.pt` | MAAT, Fundação EDP | service paths closed | [bar automatic means](https://www.maat.pt/termos-de-utilizacao) | refused | its terms bar "software ou outros mecanismos automáticos"; its address only is written | 2026-12-24 |
@@ -1781,10 +1841,12 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.mca.com.au` | Museum of Contemporary Art Australia | some paths closed | no terms on automated reading found | allowed | closed paths not read | 2026-12-22 |
 | `mccahonhouse.org.nz` | McCahon House Trust | `/admin/` closed | no terms page found | allowed | nothing refuses | 2026-12-23 |
 | `mcqp.co.za` | Mother City Queer Project | not read | not read | refused | its certificate is for another name | 2026-12-23 |
+| `www.mdsd.or.kr` | Myeongdong Cathedral | 503 | not read | refused | no page read | 2026-12-24 |
 | `media.destinationnsw.com.au` | Destination NSW, the press site | some paths closed | allow use that is not commercial | allowed | closed paths not read | 2026-12-22 |
 | `media.lonelyplanet.com` | Lonely Planet (file store on Amazon S3) | none | no terms page linked | refused | Lonely Planet's file store: its chapter previews are the publisher's content under the same terms as www.lonelyplanet.com, and the files carry a no-copy flag | 2026-10-02 |
 | `media.rufford.org` | The Rufford Foundation | open | disclaimer silent on automated reading | allowed | — | 2026-12-23 |
 | `mediahub.belmond.com` | Belmond | open | those of `www.belmond.com` | allowed | robots.txt | 2026-12-23 |
+| `mediahub.seoul.go.kr` | Seoul Metropolitan Government, city news portal | `/search`, `/members` and some board pages closed | [privacy and copyright page](https://mediahub.seoul.go.kr/manage/page/privacyAgree.do): readers' posts CC BY-NC-ND; silent on automated reading | allowed | `/archives/<number>` only; facts, no pictures | 2026-12-24 |
 | `www.mediaweek.com.au` | Mediaweek | some paths closed | not read | refused | `robots.txt` closes it to `ClaudeBot` | 2026-12-22 |
 | `www.mediawiki.org` | Wikimedia Foundation | some paths closed (`/w/`, `/api/`, `Special:` pages) | [bar abusive automated use](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use): no "automated uses of the Project Websites that are abusive or disruptive", and an API user follows the API policies | allowed | closed paths not read | 2026-12-13 |
 | `medium.com` | Medium | closes `ClaudeBot` only | not read | not read | a refusal of training bars no reading; its terms are owed before a page is opened | 2026-12-23 |
@@ -1794,7 +1856,9 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.melhoresdestinos.com.br` | Melhores Destinos | open | no terms page linked | allowed | — | 2026-10-02 |
 | `www.melkakunture.it` | Italo-Spanish Archaeological Mission | none (404) | none linked | allowed | — | 2026-12-23 |
 | `melnikovhouse.org` | nobody: the domain is for sale | — | not read | refused | not to be given as the house's website | 2026-12-23 |
+| `members.heraldcorp.com` | Herald Corporation, members and terms of the Korea Herald | `Disallow: /` for `*` | not read | refused | two pages of terms were asked for before the answer of robots.txt was read, and deleted unread | 2026-12-24 |
 | `www.memo.ru` | Memorial | no answer | not read | refused | unreachable: the name does not resolve | 2026-12-23 |
+| `memorial.assembly.go.kr` | National Assembly | - | - | refused | refuse programs | 2026-12-24 |
 | `www.memphistours.com` | Memphis Tours | admin, client, ajax and query paths closed, for `Claude-User` by name too | [silent on automated reading](https://www.memphistours.com/general/terms-conditions) | allowed | a tour seller: what a tour holds and its price | 2026-12-22 |
 | `www.memurlar.net` | Memurlar.net, news for civil servants | open | [bar bots and scrapers](https://www.memurlar.net/kurumsal/uyelik-sozlesmesi) | refused | its terms | 2026-12-22 |
 | `www.menorca.info` | Editorial Menorca, S.A. | `anthropic-ai`, `ClaudeBot` under `Disallow: /`; `*` open | [reservation of text and data mining](https://www.menorca.info/aviso_legal.html): reserves use "mediante técnicas de minería de textos y datos, web scraping, TDM, crawling" | refused | a reservation of text-and-data mining; nothing of it read | 2026-10-26 |
@@ -1845,6 +1909,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `miyako-odori.jp` | Gion Kōbu Kaburenjo | open (Cloudflare's content-signal comments only, no rule) | not read | allowed | the bare host, apart from `www.miyako-odori.jp`; the programme page `/miyako/` read | 2026-12-21 |
 | `www.mk.ru` | Moskovsky Komsomolets | `*` open for articles | not read | not read | terms still owed; no page read | 2026-12-23 |
 | `www.mlit.go.jp` | Ministry of Land, Infrastructure, Transport and Tourism (Japan Tourism Agency multilingual text database) | none (404) | [allow reuse with credit](https://www.mlit.go.jp/tagengo-db/en/attention.html): "commercial use is also permitted"; silent on robots and AI | allowed | — | 2026-10-26 |
+| `www.mmca.go.kr` | National Museum of Modern and Contemporary Art, Korea | four paths closed (`/about/vision.do`, `/html/Temporary/`, two lists) | [membership terms](https://www.mmca.go.kr/civil/memberAgreement.do) and [copyright policy, KOGL](https://www.mmca.go.kr/civil/copyright.do); silent on automated reading | allowed | — | 2026-12-24 |
 | `mmoma.ru` | Moscow Museum of Modern Art | some paths closed, `Crawl-delay: 3` | copying needs written leave | allowed | facts only; three seconds between pages | 2026-12-23 |
 | `mna.inah.gob.mx` | Museo Nacional de Antropología | answers 468 | not read | refused | | 2026-12-23 |
 | `mnazulejo.gov.pt` | National Tile Museum | none (404) | none read | refused | its home was opened once for a link to terms; its address only | 2026-12-24 |
@@ -1871,6 +1936,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.moon.com` | not Moon Travel Guides: moon.com is a betting-markets site ("Moon.com: Betting Markets") | open | no terms page linked | allowed | — | 2026-10-02 |
 | `www.moontravelguides.com` | Hachette Book Group, Inc. (Moon Travel Guides) | open | [bar automated access](https://www.hachettebookgroup.com/terms-and-policies/terms-of-use/) | refused | terms bar robots, automated access or mining, with no leave for an AI agent | 2026-10-02 |
 | `mooreparkgolf.com.au` | Moore Park Golf | does not bar `Claude-User` from what was read | none that bar automated reading | allowed | — | 2026-12-22 |
+| `www.morningcalm.co.kr` | Garden of Morning Calm | none | privacy only | allowed | - | 2026-12-24 |
 | `www.morrisandjames.co.nz` | former staff of Morris & James | open, welcomes AI reading | personal use, no commercial copying; silent on programs | allowed | facts only, no text copied | 2026-12-24 |
 | `www.mos.ru` | Government of Moscow (mos.ru) | `anthropic-ai` under `Disallow: /`; `*` open | no terms page linked from the home page | allowed | a refusal of training refuses no reading (#2012) | 2026-10-25 |
 | `www.mosconsv.ru` | Moscow Conservatory | `/english`, `/sveden` and other paths closed | none linked | allowed | closed paths not read | 2026-12-23 |
@@ -1904,6 +1970,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `msk.sanduny.ru` | Sanduny baths, Moscow | a few pages closed | a privacy policy only | allowed | `sanduny.ru` leads to it | 2026-12-23 |
 | `msk1.ru` | МСК1.РУ, a news site | search, profiles and some queries closed | [bar any use of materials without written permission](https://msk1.ru/usloviya-ispolzovaniya-veb-portala-i-politiku-konfidencialnosti-personalnyh-dannyh/); silent on automated reading | allowed | a bar on copying; closed paths not read | 2026-12-23 |
 | `msu.ru` | Moscow State University | some paths closed | none linked | allowed | closed paths not read | 2026-12-23 |
+| `www.mt.co.kr` | Money Today | open to us | terms bar automated reading | refused | no page read | 2026-12-24 |
 | `mtmuseum.com` | Moscow city bodies | no answer | not read | refused | unreachable: timed out or refused the connection | 2026-12-23 |
 | `muac.unam.mx` | MUAC (UNAM) | open | none found | allowed | | 2026-12-23 |
 | `www.muangboranmuseum.com` | Muang Boran (the Ancient City) | `/wp-admin/` and shop paths closed | [rules for visitors](https://www.muangboranmuseum.com/terms-of-service), silent on programs | allowed | facts only | 2026-12-24 |
@@ -1953,6 +2020,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `museum.nintendo.com` | Nintendo Co., Ltd. (Nintendo Museum) | open; `Claude-Web` and `Claudebot` under `Disallow: /`, a refusal of training | only the ticket terms are linked (`museum-tickets.nintendo.com`), not read | allowed | the refusal names no agent that reads; the page is drawn by script and was read through the fetch tool | 2026-12-21 |
 | `museum.ryukoku.ac.jp` | Ryukoku University (Ryukoku Museum) | none (404) | no terms page linked from the home page (the university's privacy policy only) | allowed | only the home page read | 2026-12-21 |
 | `museum.sac.or.th` | the same Centre | open | pages answer 403 | refused | the site refuses programs | 2026-12-24 |
+| `museum.seoul.go.kr` | Seoul Museum of History | closed but for `/www/`, `/eng/`, `/scwm/` and seven more | none linked on the English home page, © | allowed | only the folders its robots file opens | 2026-12-24 |
 | `www.museumfuernaturkunde.berlin` | Museum für Naturkunde | `/*?` closed, `Crawl-delay: 30` | [silent on automated reading](https://www.museumfuernaturkunde.berlin/en/legal-notice/); copies "exclusively for private, non-commercial use" | allowed | one page in 30 seconds, no address with a query | 2026-12-22 |
 | `www.museumoffire.net` | Museum of Fire, Penrith | open, `Crawl-delay: 10` | [of visits and sales only](https://www.museumoffire.net/visitorandshoppolicy) | allowed | one page in 10 seconds | 2026-12-22 |
 | `www.museumpurilukisan.com` | Museum Puri Lukisan | unreachable (a certificate of another host) | not read | refused | `robots.txt` cannot be reached | 2026-12-22 |
@@ -1973,6 +2041,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `muze.tcdd.gov.tr` | Turkish State Railways, museums | unreachable (no answer) | not read | refused | unreachable; to be read again | 2026-12-22 |
 | `www.muze500.com` | the Quincentennial Foundation Museum of Turkish Jews | none (the address answers with a page) | none linked | allowed | no rules, nothing bars reading | 2026-12-22 |
 | `muzik.iksv.org` | İKSV | open | none linked | allowed | nothing bars reading | 2026-12-23 |
+| `www.mvrdv.com` | MVRDV | open | none that could be read without scripts | allowed | nothing readable | 2026-12-24 |
 | `mwg.aaa.com` | AAA Mountain West Group (Via) | unreachable (a challenge page) | not read | refused | answers a challenge page to `robots.txt`; nothing of it read | 2026-10-24 |
 | `www.my-gambia.com` | My Gambia (travel magazine) | open (closes only `/wp-admin/`) | no terms page (the "Terms & conditions" link opens the privacy policy) | allowed | — | 2026-10-26 |
 | `mybalitrips.com` | PT Bali Indah Aktivitas (My Bali Trips) | some paths closed (`/ui/`, `/home/`, search) | [not read](https://mybalitrips.com/en/terms-and-conditions/) | allowed | judged on `robots.txt`; a tour seller's blog, read, nothing counted | 2026-11-03 |
@@ -1985,6 +2054,8 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `n-jerusalem.ru` | New Jerusalem Monastery | two pages closed | none linked | allowed | — | 2026-12-23 |
 | `www.n-s.cn` | National Stadium | none (answers with the home page) | none linked; the guessed addresses answer with the home page | allowed | facts only | 2026-12-24 |
 | `www.naewna.com` | Naewna (newspaper) | a few named bots closed, open otherwise | silent on programs | allowed | facts only | 2026-12-24 |
+| `www.namdaemunmarket.co.kr` | Namdaemun Market | none | none linked | allowed | home page read, no fact taken | 2026-12-24 |
+| `www.namisum.com` | Nami Island Inc. | closes shop and join | privacy only | allowed | - | 2026-12-24 |
 | `www.namoc.cn` | National Art Museum of China | answers with the home page, no rules | [bar commercial use, ask for the source to be named, silent on automated reading](https://www.namoc.cn/namoc/bqsm/lmtt.shtml) | allowed | facts only | 2026-12-24 |
 | `nanaplazabkk.com` | Nana Plaza | WordPress admin closed | privacy only | allowed | facts only | 2026-12-24 |
 | `www.nanshanski.com` | Nanshan Ski Village | open to all | none linked, and none at the usual addresses; one line of copyright | allowed | facts only | 2026-12-24 |
@@ -2042,9 +2113,12 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.news.cn` | Xinhua | open | [bar reprinting without leave, silent on automated reading](https://www.news.cn/company/copyright.htm) | allowed | facts only | 2026-12-24 |
 | `news.detik.com` | detikcom | some paths closed to Googlebot; no group for `*` | [allow](https://www.detik.com/copyright) (the table's detik terms) | allowed | — | 2026-12-22 |
 | `news.mongabay.com` | Mongabay | open, `Crawl-delay: 10` | silent on automated reading; bar harvesting personal data | allowed | facts only | 2026-12-23 |
+| `news.seoul.go.kr` | Seoul Metropolitan Government, department news | files and search closed | KOGL marks | allowed | closed paths not read | 2026-12-24 |
+| `www.news1.kr` | News1 | 403 | not readable | refused | - | 2026-12-24 |
 | `www.news18.com` | News18 | answers 403 | not read | refused | the site turns robots away | 2026-12-23 |
 | `www.news24.com` | News24 | Disallow: / for Claude-User | none found | refused | robots.txt | 2026-12-23 |
 | `news24online.com` | News24 | closes `ClaudeBot` only | not read | not read | a refusal of training bars no reading; its terms are owed before a page is opened | 2026-12-23 |
+| `www.newsis.com` | Newsis | `/common/` and `/search/` closed | opened by a script only, not read | allowed | closed paths not read; one page was fetched before its terms were looked for, by mistake, and not used | 2026-12-24 |
 | `newsonair.gov.in` | Akashvani News, the same site as www.newsonair.gov.in | open | no terms page found | allowed | nothing bars reading; facts only | 2026-12-23 |
 | `www.newsonair.gov.in` | Akashvani News, state radio | open | no terms page found | allowed | nothing bars reading; facts only | 2026-12-23 |
 | `www.newsweek.com` | Newsweek | `anthropic-ai`, `ClaudeBot`, `Claude-Web` under `Disallow: /`, a refusal of training | [bar automated access, bar AI use](https://www.newsweek.com/terms-service): "not to use any manual or automated means, including … robots, spiders, scripts, artificial intelligence, machine learning … scraping, accessing, or collecting the site's content for any purpose" | refused | terms bar robots and use by AI; nothing of it read | 2026-10-25 |
@@ -2055,6 +2129,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `newtowncentre.org` | Newtown Neighbourhood Centre | does not bar `Claude-User` from what was read | none that bar automated reading | allowed | — | 2026-12-22 |
 | `www.newtownfestival.org` | Newtown Festival | see the reason | not read | refused | 403 | 2026-12-22 |
 | `www.newzealand.com` | Tourism New Zealand | answers 403 (to the fetch tool and to an ordinary client) | not read | refused | every page tried answers 403 to the fetch tool (`/nz/gardens/`), so no page of it can be read | 2026-11-03 |
+| `www.nfm.go.kr` | National Folk Museum of Korea | open | [copyright policy, KOGL](https://www.nfm.go.kr/home/subIndex/726.do); silent on automated reading | allowed | — | 2026-12-24 |
 | `ngbb.org.tr` | Nezahat Gökyiğit Botanical Garden, ANG Foundation | open (only the explanation of content signals) | none linked | allowed | nothing bars reading | 2026-12-23 |
 | `ngmaindia.gov.in` | National Gallery of Modern Art | none (404) | no terms page found | allowed | its home is a frame without text, moved to sites.google.com, which was not read | 2026-12-23 |
 | `nhc-nam.org` | National Heritage Council of Namibia | open | "Copyright © NHC 2024"; silent on automated reading | allowed | a bar on copying is no bar on reading; its list of sites answers 404 | 2026-12-13 |
@@ -2102,6 +2177,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `nscd.gov.in` | National Science Centre, Delhi | open, crawl-delay 10 | no terms page found | allowed | nothing bars reading; facts only | 2026-12-23 |
 | `nscdelhi.org` | once the National Science Centre, now a gambling page | open | not read | not to use | the domain was taken over: never to be a website value | 2026-12-23 |
 | `nsd.gov.in` | National School of Drama | none (404) | [silent on automated reading](https://nsd.gov.in/delhi/index.php/terms-conditions/) | allowed | nothing bars reading; facts only | 2026-12-23 |
+| `www.nseoultower.co.kr` | N Seoul Tower | time out | not read | refused | unreachable | 2026-12-24 |
 | `nspd.gov.ru` | not read | unreachable (no answer in 30 s) | not read | refused | unreachable on 2026-12-06 and on this date; to be read again | 2026-12-13 |
 | `www.nsw.gov.au` | New South Wales government | some paths closed | [silent on automated reading](https://www.nsw.gov.au/nsw-government/about-website/copyright) | allowed | some of its pages answer 403 and count as not read | 2026-12-22 |
 | `www.nswoysters.com.au` | NSW Oysters | does not bar `Claude-User` from what was read | none that bar automated reading | allowed | — | 2026-12-22 |
@@ -2149,6 +2225,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `opais.co.mz` | SOICO (O País, Maputo) | some paths closed (`/wp-admin/`); the same file through the fetch tool | [bar copying](https://opais.co.mz/termos-e-condicoes/): 4.2 "sendo expressamente interdita qualquer cópia, reprodução, difusão ou transmissão, utilização, modificação"; silent on robots, scraping, mining and AI | allowed | a bar on copying is no bar on reading; names only recorded | 2026-12-18 |
 | `www.open.edu` | The Open University | answers 403 | not read | refused | the site refuses programs | 2026-12-23 |
 | `openarchive.icomos.org` | ICOMOS (Open Archive) | some paths closed | not read | allowed | `/cgi/` closed to every agent; a record page redirects with 301 to publ.icomos.org, where it is read; closed paths not read | 2026-10-24 |
+| `www.opencheongwadae.kr` | Cheong Wa Dae | no answer in 40 s | not read | refused | unreachable | 2026-12-24 |
 | `opendata-historicengland.hub.arcgis.com` | Historic England (open-data hub on ArcGIS Hub) | some paths closed (crawl delay 60 s) | [not read](https://historicengland.org.uk/terms/website-terms-conditions/open-data-hub/) | allowed | a few pages, one at a time, 60 s apart; the datasets' terms are on `historicengland.org.uk`, which is refused, so the data's licence is not counted on | 2026-10-25 |
 | `opendata.mkrf.ru` | not read | unreachable (no answer in 30 s) | not read | refused | unreachable on 2026-12-06 and on this date; to be read again | 2026-12-13 |
 | `opendata.paris.fr` | City of Paris | `/api/`, `/explore/download` and other paths closed | not read | allowed | closed paths not read; nothing read | 2026-12-23 |
@@ -2187,6 +2264,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.paddingtonmarkets.com.au` | Paddington Markets | some paths closed; content signals `search=yes, ai-input=yes, ai-train=yes` | none linked from the pages read | allowed | closed paths not read | 2026-12-22 |
 | `www.paddysmarkets.com.au` | Paddy's Markets | open | none on reading | allowed | nothing bars a reader | 2026-12-22 |
 | `padraodosdescobrimentos.pt` | Monument to the Discoveries (EGEAC) | WordPress paths closed | [privacy and use](https://padraodosdescobrimentos.pt/termos), silent on reading | allowed | — | 2026-12-24 |
+| `www.paju.go.kr` | City of Paju | closes listed folders | copyright policy, KOGL | allowed | pages outside the closed folders | 2026-12-24 |
 | `palacemuseum.gov.et` | National Palace Museum | none (answers with an app page) | none linked | allowed | the page shows its text only by script; not a source | 2026-12-23 |
 | `palacio.inba.gob.mx`, `museomuraldiegorivera.inba.gob.mx`, `mnsancarlos.inba.gob.mx` | INBAL | 403 | not read | refused | no page read | 2026-12-23 |
 | `www.palaciomafra.gov.pt` | Palace of Mafra | not read | not read | refused | the TLS connection breaks; not worked around | 2026-12-24 |
@@ -2194,6 +2272,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.paleo.ru` | Paleontological Institute | some paths closed | silent on programs | allowed | — | 2026-12-23 |
 | `palmbeachnews.com.au` | Palm Beach News | does not bar `Claude-User` from what was read | none that bar automated reading | allowed | — | 2026-12-22 |
 | `www.pandeli.com.tr` | Pandeli, restaurant | none (404) | none linked | allowed | no robots file, nothing bars reading | 2026-12-23 |
+| `www.panmuntour.go.kr` | Ministry of Unification | open | none found | allowed | a stub without content; not used | 2026-12-24 |
 | `www.panorama.it` | Panorama (Mondadori) | open | [Note legali](https://www.panorama.it/note-legali): reserves text-and-data mining ("È vietata qualsiasi attività di TDM non espressamente autorizzata") | refused | reserves text-and-data mining. The page was fetched BEFORE the terms were checked (a procedural error), then refused on its terms; nothing of it is counted | 2026-12-16 |
 | `panoramapunkt.de` | Panorama Punkt GmbH | open to `*` | [bar copying of its contents](https://panoramapunkt.de/en/imprint/), silent on automated reading | allowed | facts are taken, no text or picture | 2026-12-22 |
 | `www.panoramikmuze.com` | Kültür AŞ, the municipality of Istanbul | open | none linked | allowed | nothing bars reading | 2026-12-23 |
@@ -2205,6 +2284,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `park.sokolniki.com` | Sokolniki Park | not reached | not read | refused | unreachable: its certificate is another host's | 2026-12-23 |
 | `parkgorkogo.ru` | Gorky Park, Moscow | `/wp-admin/` closed (the file is served with status 404) | none on programs | allowed | `www.park-gorkogo.ru` leads to it | 2026-12-23 |
 | `parks.qld.gov.au` | Queensland Department of Environment (Queensland National Parks) | answers a challenge page | not read | refused | `robots.txt` answers a Cloudflare challenge (403); nothing of it read | 2026-10-26 |
+| `parks.seoul.go.kr` | Seoul Metropolitan Government, parks | read | no term against programs | allowed | news pages are readable, most others need scripts | 2026-12-24 |
 | `parksokolniki.mos.ru` | Moscow city bodies | no answer | not read | refused | unreachable: timed out or refused the connection | 2026-12-23 |
 | `www.parlamento.pt` | Assembly of the Republic | 403 | not read | refused | its door | 2026-12-24 |
 | `www.parliament.gov.za` | Parliament of the Republic of South Africa | open | [Disclaimer](https://www.parliament.gov.za/disclaimer) | allowed | copying for non-commercial reference is allowed | 2026-12-23 |
@@ -2235,11 +2315,13 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.penrithcity.nsw.gov.au` | Penrith City Council | some paths closed | [no commercial reproduction, silent on automated reading](https://www.penrithcity.nsw.gov.au/disclaimer) | allowed | closed paths not read | 2026-12-22 |
 | `www.peramuseum.org` | Pera Museum | some paths closed; `Content-Signal: ai-train=no, use=reference`; `ClaudeBot`, `anthropic-ai` and `Claude-Web` under `Disallow: /`, a refusal of training | not read (the Terms of Use link answers 404) | allowed | judged on `robots.txt`, which refuses only training; closed paths not read | 2026-12-22 |
 | `perapalace.com` | Pera Palace Hotel | some paths closed | [silent on automated reading](https://perapalace.com/en/terms-and-conditions-of-use/) | allowed | closed paths not read | 2026-12-22 |
+| `perraultarchitecture.com` | Dominique Perrault Architecture | 403 | not readable | refused | - | 2026-12-24 |
 | `peru.info` | PromPerú (Marca Perú) | open | [silent on automated reading](https://peru.info/es-pe/terminos-y-condiciones) | allowed | — | 2026-10-02 |
 | `www.peru.travel` | PromPerú (Comisión de Promoción del Perú para la Exportación y el Turismo) | open | [silent on automated reading](https://www.peru.travel/en/terms-and-conditions) | allowed | — | 2026-10-02 |
 | `www.perurail.com` | PeruRail S.A. | some paths closed (`/wp-admin/`, `/feed/`, `/author/` and others) | [silent on automated reading](https://www.perurail.com/terms-of-use/); the content is PeruRail's property | allowed | facts, not text; closed paths not read | 2026-12-21 |
 | `peterhofmuseum.ru` | ГМЗ «Петергоф» (State Museum-Reserve Peterhof) | open, `Crawl-delay: 5` | no terms page; the footer bars copying: «Использование материалов ГМЗ «Петергоф» разрешено только с предварительного согласия правообладателей» | allowed | a few pages, one at a time, one per 5 s: a bar on copying is no bar on reading | 2026-12-13 |
 | `www.petitfute.com` | — | some paths closed | no terms page linked | refused | pages answer 403 to the fetch tool | 2026-10-02 |
+| `www.pfcamp.com` | Petite France | - | - | refused | the certificate does not match the host | 2026-12-24 |
 | `www.pgm.org.cn` | Prince Kung's Palace Museum | none (answers with the home page) | [ask for author and source to be named, bar altering, silent on automated reading](https://www.pgm.org.cn/pgm/bottom/201912/c3fb4047864a4dc885ed7dc9f300dfe7.shtml) | allowed | facts only | 2026-12-24 |
 | `www.phaidon.com` | Phaidon Press | open | [bar mining](https://www.phaidon.com/en-us/policies/terms-of-service): prohibited is "any use of data mining, robots, or similar data gathering and extraction tools" | refused | terms bar robots and mining; nothing of it read | 2026-10-24 |
 | `www.pharaonicvillage.com` | Pharaonic Village | answered 403 with a challenge | not read | refused | — | 2026-12-22 |
@@ -2413,7 +2495,9 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.roughguides.com` | Apa Digital AG (Rough Guides) | some paths closed | [limit the rate](https://www.roughguides.com/terms-conditions/) | allowed | a few pages, one at a time; closed paths not read | 2026-10-02 |
 | `www.roundthebays.co.nz` | Stuff Events | empty | none at the usual addresses (404); conditions for participants only | allowed | `results.roundthebays.co.nz` did not answer and was not read | 2026-12-24 |
 | `www.routard.com` | Cyberterre SCS (Hachette), Le Routard | allows Anthropic agents by name | [bar automated access, bar mining](https://www.routard.com/fr/pages/cgu) | allowed | terms bar extraction "sauf autorisation de l'Editeur"; `robots.txt` names `anthropic-ai` and `ClaudeBot` with `Allow: /` under "Allow AI search and agent use", which is that leave. Its CDN at times serves an empty `robots.txt` from cache (HTTP 200, `content-length: 0`, `cf-cache-status: HIT`); read uncached, the file is whole and the leave stands (2026-10-24) | 2026-10-02 |
+| `royal.khs.go.kr` | Royal Palaces and Tombs Center (Korea Heritage Service) | `/_mngr_/`, `/search/` and `/bbs/` closed | [open licence for its own works](https://royal.khs.go.kr/ROYAL/contents/R802000000.do) (KOGL type 1, source named); silent on automated reading | allowed | closed paths not read | 2026-12-24 |
 | `www.royalgrandpalace.th` | Bureau of the Royal Household, the Grand Palace | none (404) | [bar copying for commercial purposes](https://www.royalgrandpalace.th/en/term), silent on programs | allowed | facts only | 2026-12-24 |
+| `royalguard.kr` | Royal Guard Changing Ceremony of Seoul (Seoul Metropolitan Government; run by EMK Culture) | none (404) | none linked; a notice refusing the harvest of e-mail addresses only | allowed | — | 2026-12-24 |
 | `www.royaloffice.th` | Bureau of the Royal Household | 403 | not read | refused | the server refuses programs | 2026-12-24 |
 | `www.rozellecollectorsmarket.com.au` | Rozelle Collectors Market | some paths closed | none linked from the pages read | allowed | closed paths not read | 2026-12-22 |
 | `rr.pt` | Rádio Renascença | answered 403 | not read | refused | the site refuses programs (403) | 2026-12-24 |
@@ -2441,6 +2525,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.sa-venues.com` | SA-Venues.com | some paths closed | [Copyright](https://www.sa-venues.com/no/copyright.htm) | allowed | terms read: personal and non-commercial use, texts with their source named; no ban on programs | 2026-12-23 |
 | `www.saao.ac.za` | South African Astronomical Observatory | open | none linked | allowed | robots.txt | 2026-12-23 |
 | `www.sabado.pt` | Sábado, Correio da Manhã | the connection breaks | not read | refused | the server | 2026-12-24 |
+| `www.sac.or.kr` | Seoul Arts Center | `/search`, `/site/main/file`, `/upload` closed | bar copying; KOGL | allowed | closed paths not read | 2026-12-24 |
 | `www.sachsenhausen-sbg.de` | Stiftung Brandenburgische Gedenkstätten | system paths closed | [silent on automated reading](https://www.sachsenhausen-sbg.de/en/footer/impressum/) | allowed | closed paths not read | 2026-12-22 |
 | `sacredheartcathedraldelhi.org` | Sacred Heart Cathedral | closes `ClaudeBot` only | no terms page found | allowed | a refusal of training bars no reading; facts only | 2026-12-23 |
 | `www.sacrimonti.org` | Ente di gestione dei Sacri Monti | open | no terms page linked (credits, privacy only) | allowed | — | 2026-10-26 |
@@ -2516,11 +2601,19 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.seed.nsw.gov.au` | NSW SEED environmental data portal | some paths closed | not read | allowed | judged on `robots.txt` alone; nothing further read | 2026-12-23 |
 | `sehirharitasi.ibb.gov.tr` | İstanbul Büyükşehir Belediyesi | not reached: timed out | not reached | not read | one try of 12 s | 2026-12-23 |
 | `sehirhatlari.istanbul` | Şehir Hatları, the city's ferry line | answers a challenge | not read | refused | a challenge | 2026-12-22 |
+| `www.sejongpac.or.kr` | Sejong Center for the Performing Arts | open but for four paths of `Yeti` | [members' terms: nothing copied or passed on without leave](https://www.sejongpac.or.kr/portal/main/contents.do?menuNo=200635); silent on automated reading | allowed | a fact is read, no text is copied | 2026-12-24 |
 | `selamta.ethiopianairlines.com` | not known | does not resolve | not read | refused | no answer | 2026-12-23 |
+| `sema.seoul.go.kr` | Seoul Museum of Art | closed but for the home page and named folders (`/kr/visit`, `/en/visit`, `/kr/whatson`, `/kr/sema` …) | none linked on the home page | allowed | only the folders its robots file opens | 2026-12-24 |
 | `semanariouniversidad.com` | Universidad de Costa Rica (Semanario Universidad) | `anthropic-ai`, `ClaudeBot`, `Claude-Web` under `Disallow: /`, a refusal of training; `*` closes only `/wp-admin/` and a trap path, `Crawl-delay: 20` | no terms page linked (footer has only "Derechos reservados") | allowed | the named groups refuse training only; `Claude-User` falls under `*` | 2026-10-26 |
 | `seminyak.potatohead.co` | Potato Head Bali | `/_next/`, `/api/` closed | none seen | allowed | one page read | 2026-12-22 |
 | `senirupapura.blogspot.com` | a blog on the art of Balinese temples | some paths closed (`/search`) | none linked | allowed | closed paths not read | 2026-12-22 |
 | `www.sentantuan.com` | St Anthony of Padua, Istanbul | open | none linked; a footer asks leave before its information is used in any medium | allowed | a bar on reuse is no bar on reading; facts only | 2026-12-23 |
+| `www.seoul.go.kr` | Seoul Metropolitan Government | open but for search | [KOGL, source named, marked as open to AI learning](https://www.seoul.go.kr/helper/copyright.do) | allowed | press releases by number | 2026-12-24 |
+| `seoul284.org` | Culture Station Seoul 284 (KCDF) | none (404) | [terms](https://www.seoul284.org/cms/content/view/287): no copying for trade; silent on automated reading | allowed | its main page gave an error, no fact taken | 2026-12-24 |
+| `seoulcitywall.seoul.go.kr` | Seoul City Wall (Seoul Metropolitan Government) | open | none linked on the home page, © | allowed | — | 2026-12-24 |
+| `www.seoulland.co.kr` | Seoulland | open | read: no reposting | allowed | inner pages return the home page; not used | 2026-12-24 |
+| `seoulsky.lotteworld.com` | Lotte | - | could not be read | refused | - | 2026-12-24 |
+| `www.seoultower.co.kr` | N Seoul Tower (CJ Foodville) | style and script folders closed, GPTBot closed | [page empty](https://www.seoultower.co.kr/terms) | allowed | no fact taken | 2026-12-24 |
 | `serai.jp` | 株式会社小学館 (Shogakukan), サライ.jp | some paths closed | [bar copying](https://serai.jp/agreement): "これら著作権者等権利者の承諾なしにコンテンツを複製したり、他のホームページや印刷物に転用することはお控えください。" Silent on robots and AI | allowed | names only recorded | 2026-10-24 |
 | `services.arcgis.com` | Esri, hosted layers | answers 403 | not read | refused | as `services3.arcgis.com` | 2026-12-23 |
 | `services3.arcgis.com` | Esri (ArcGIS Online feature services) | answers 403 | not read | refused | `robots.txt` answers 403; nothing of it read | 2026-12-13 |
@@ -2616,6 +2709,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.sozcu.com.tr` | Sözcü, newspaper | open | none linked, only a privacy page | allowed | nothing bars reading | 2026-12-22 |
 | `www.spain.info` | Turespaña (Spain's national tourism office) | open (`User-agent: *` closes only sort parameters) | [bar copying](https://www.spain.info/es/condiciones-uso-informacion/): "Queda en cambio prohibida la copia o reproducción de los datos en cualquier soporte electrónico"; silent on robots, mining and AI | allowed | a bar on copying is no bar on reading | 2026-10-26 |
 | `www.sparkarena.co.nz` | Spark Arena | an empty file | terms of use silent on programs | allowed | nothing refuses | 2026-12-23 |
+| `sphh.sscmc.or.kr` | Seodaemun Prison History Hall | no answer in 40 s | not read | refused | unreachable | 2026-12-24 |
 | `spicmacay.org` | SPIC MACAY | closes `ClaudeBot` only | not read | not read | a refusal of training bars no reading; its terms are owed before a page is opened | 2026-12-23 |
 | `www.spier.co.za` | Spier | open | read: silent on programs | allowed | terms | 2026-12-23 |
 | `spitfiregautam.com` | a traveller's blog | open | no terms page found | allowed | nothing bars reading; facts only | 2026-12-23 |
@@ -2642,6 +2736,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.stagewhispers.com.au` | Stage Whispers | open | not read | refused | answers 409 | 2026-12-22 |
 | `www.star.com.au` | The Star Entertainment Group | some paths closed, `Crawl-delay: 10` | [silent on automated reading](https://www.star.com.au/terms-of-use) | allowed | drawn by script: the saved pages hold no text of use | 2026-12-22 |
 | `www.stardome.org.nz` | Te Whatu Stardome | open | silent on robots | allowed | drawn by script | 2026-12-23 |
+| `www.starfield.co.kr` | Shinsegae Property, COEX Mall | - | could not be read | refused | - | 2026-12-24 |
 | `www.stasimuseum.de` | ASTAK e. V. (Stasimuseum) | none (404) | [silent on automated reading](https://www.stasimuseum.de/en/enimpressum.htm) | allowed | no robots file, nothing bars reading | 2026-12-22 |
 | `www.statetheatre.com.au` | State Theatre | open | bar automated reading | refused | the terms | 2026-12-22 |
 | `steenbergfarm.com` | Steenberg | open | read: no ban on programs | allowed | terms | 2026-12-23 |
@@ -2654,8 +2749,10 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.stiftung-hsh.de` | Stiftung Gedenkstätte Berlin-Hohenschönhausen | open to `*` | [silent on automated reading](https://www.stiftung-hsh.de/en/imprint) | allowed | nothing bars reading | 2026-12-22 |
 | `www.stkevinsarcade.co.nz` | St Kevins Arcade | the platform's list, the same for all | no terms page | allowed | nothing refuses | 2026-12-23 |
 | `stmaryscathedral.org.au` | St Mary's Cathedral, Sydney | open, `Crawl-delay: 10` | no terms found | allowed | one page in 10 seconds | 2026-12-22 |
+| `stolantern.com` | Seoul Lantern Festival (Seoul Tourism Organization) | open | none linked | allowed | home page | 2026-12-24 |
 | `www.stonybattertunnels.nz` | Stony Batter Tunnels (Tapuwae Tours and Man O' War Vineyards) | some paths closed (Squarespace list, the same to all agents) | none on the site; its only legal page is a risk disclosure | allowed | closed paths not read | 2026-12-23 |
 | `stonyridge.com` | Stonyridge Vineyard | shop paths closed (Shopify) | booking terms only; the shop's terms page is empty | allowed | robots.txt holds a request to AI assistants to have their user install something of the shop platform: not followed | 2026-12-23 |
+| `store.kyobobook.co.kr` | Kyobo Book Centre | open to Claude-User, closed to ClaudeBot | [terms of 9 February 2026 forbid the collecting of the service's data by agents, robots, crawlers or scrapers without written leave](https://contents.kyobobook.co.kr/pmtn/policy/html/provision_v2026_02_09.html) | refused | only the terms were read | 2026-12-24 |
 | `stormers.co.za` | Stormers | open | [bar any robot or spider without written consent](https://stormers.co.za/terms-and-conditions/) | refused | terms, read after two of its pages; nothing used | 2026-12-23 |
 | `stpatricks.org.nz` | St Patrick's Cathedral | `Crawl-delay: 10` | a PDF that answers 403 | refused | the terms cannot be read | 2026-12-23 |
 | `www.strandarcade.com.au` | The Strand Arcade | some paths closed | none on reading | allowed | closed paths not read | 2026-12-22 |
@@ -2682,13 +2779,16 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.summersalt.com.au` | the business of that name | no answer | not read | not read | the address does not answer | 2026-12-22 |
 | `www.sundernursery.org` | Sunder Nursery | no robots.txt | no terms page found | allowed | nothing bars reading; facts only | 2026-12-23 |
 | `www.suntory.co.jp` | Suntory Holdings | answers 403 to the project's client | not read | refused | robots.txt and pages refused to the client, so nothing was read | 2026-12-21 |
+| `supple.kr` | guide | open | read, art. 18: no commercial copying | allowed | not used | 2026-12-24 |
 | `www.surajkundmela.co.in` | an unrelated firm | open | not read | not used | the address of the crafts fair has lapsed to another firm | 2026-12-23 |
 | `sureyyaoperasi.kadikoy.bel.tr` | Kadıköy Municipality | open | none linked | allowed | nothing bars reading | 2026-12-23 |
 | `surfiran.com` | SURFIRAN Tour and Travel | open | [silent on automated reading](https://surfiran.com/terms-conditions/) | allowed | — | 2026-10-02 |
 | `www.surflifesaving.org.nz` | Surf Life Saving New Zealand | a list of closed agents | access by anything but a web browser is prohibited, scraping and data mining named | refused | the terms | 2026-12-23 |
+| `www.susansijang.co.kr` | Noryangjin fish market | 400 | not readable | refused | - | 2026-12-24 |
 | `www.sutherlandshire.nsw.gov.au` | Sutherland Shire Council | 403 | not read | refused | `robots.txt` itself answers 403 or a challenge | 2026-12-22 |
 | `svetistephan.com` | the site of that name (St Stephen's church) | unreachable (no answer) | not read | refused | unreachable; to be read again | 2026-12-22 |
 | `swarajyamag.com` | Swarajya, magazine | closes `ClaudeBot` only | not read | not read | a refusal of training bars no reading; its terms are owed before a page is opened | 2026-12-23 |
+| `www.swcf.or.kr` | Suwon Cultural Foundation | closes search and cmsMng | none linked | allowed | - | 2026-12-24 |
 | `swillhouse.com` | Swillhouse | open | none linked from the pages read | allowed | — | 2026-12-22 |
 | `swimhistory.co.za` | Swimming history of South Africa | open | none found | allowed | robots.txt | 2026-12-23 |
 | `swimpass.app` | SwimPass | open | bar scraping at scale | allowed | one page asked, 404; nothing used | 2026-12-23 |
@@ -2751,6 +2851,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.telegraph.co.uk` | Telegraph Media Group | disallows `Claude-User` with the other Anthropic agents (`Disallow: /`) | not read | refused | `robots.txt` disallows `Claude-User`, the agent that reads (`Disallow: /`) | 2026-10-25 |
 | `www.tematukuoysters.co.nz` | Te Matuku Oysters | open | none linked | allowed | judged on robots.txt | 2026-12-23 |
 | `www.tempelhoferfeld.de` | Grün Berlin GmbH | open to `*` | [silent on automated reading](https://www.tempelhoferfeld.de/impressum/) | allowed | nothing bars reading; reached by a redirect from `gruen-berlin.de` | 2026-12-22 |
+| `www.templestay.com` | Cultural Corps of Korean Buddhism (Jogye Order) | open but for some file types and `/bo` | read (`/fe/MI000000000000000033/html/view.do`): members may not copy its service information for other uses without consent; silent on automated reading | allowed | facts only; its English list of temples and the pages of the programme | 2026-12-24 |
 | `tenampa.com.mx` | Salón Tenampa | closes wp-admin and the cart | silent on automated reading | allowed | closed paths not read | 2026-12-23 |
 | `teplohod-segodnya.ru` | Teplohod Segodnya, river trips | `/admin`, `/api/` and some `?` closed | [bar mass automated extraction](https://teplohod-segodnya.ru/polzovatelskoe-soglashenie), 5.3 | allowed | a few pages, one at a time | 2026-12-23 |
 | `terandes.com` | Tierras de los Andes (tour agency) | `/wp-json/` and `/?rest_route=` closed; some agents under `Disallow: /`; no Anthropic agent named | [silent on automated reading](https://terandes.com/en/terms-and-conditions/) | allowed | closed paths not read | 2026-12-21 |
@@ -2883,6 +2984,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.tiptop.co.nz` | Tip Top | empty | no reproduction without permission | allowed | no page of it was read | 2026-12-24 |
 | `www.tirtagangga.com` | Tirta Gangga | an empty file | none linked | allowed | its one page holds no fact, and nothing rests on it | 2026-12-22 |
 | `www.titanic.com.tr` | Titanic Hotels | open | [bar copying](https://www.titanic.com.tr/legal-terms) | allowed | a bar on copying is no bar on reading; facts only | 2026-12-23 |
+| `www.tm21.com` | Techno Mart | - | - | refused | its certificate fails | 2026-12-24 |
 | `tnbalibarat.ksdae.kehutanan.go.id` | West Bali National Park | unreachable (no answer) | not read | refused | unreachable; to be read again | 2026-12-22 |
 | `www.tndm.pt` | Teatro Nacional D. Maria II | Drupal's admin paths closed | [general conditions](https://www.tndm.pt/condicoes-gerais-e-recomendacoes), silent on reading | allowed | closed paths not read | 2026-12-24 |
 | `www.tnm.jp` | Tokyo National Museum | open | no terms page linked | allowed | read, nothing counted | 2026-10-25 |
@@ -2899,6 +3001,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.totallyjewishtravel.com` | Totally Jewish Travel | see the reason | bar spidering | refused | its terms | 2026-12-22 |
 | `www.tour-beijing.com` | Tour-Beijing | open | none found that speaks of automated reading | allowed | no page read | 2026-12-24 |
 | `tour.kremlin.ru` | President of Russia | no answer | not reached | refused | timed out, or no such host | 2026-12-23 |
+| `tour.paju.go.kr` | City of Paju | closes listed folders | copyright policy, KOGL | allowed | pages outside the closed folders | 2026-12-24 |
 | `www.tourdom.ru` | Tourdom, trade news | none (404) | the operator may forbid automatic access | refused | the terms | 2026-12-23 |
 | `www.touringclub.it` | Fondazione Touring Club Italiano | open | [silent on automated reading](https://www.touringclub.it/termini-e-condizioni) | allowed | — | 2026-10-02 |
 | `tourism-villages.unwto.org` | UN Tourism | open | the copyright page permits visits and downloads | allowed | — | 2026-12-23 |
@@ -2942,6 +3045,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `traveltriangle.com` | Holiday Triangle Travel Private Limited | some paths closed (full disallow for SEMrushBot, PetalBot, meta-externalagent) | [bar copying](https://traveltriangle.com/tnc): "You are restricted from modifying, copying, distributing, transmitting, displaying, performing, reproducing, publishing" | allowed | read, but its list is not counted: every entry repeats Touropia's list under Touropia's names | 2026-10-24 |
 | `www.travesiasdigital.com` | Capital Digital Media, S.A. de C.V. (Travesías) | open | [bar automated access, bar mining, bar AI use](https://www.travesiasdigital.com/terminos-y-condiciones-de-uso/) | refused | terms bar use by or for AI | 2026-10-02 |
 | `www.trawell.in` | Trawell, travel guide | crawl delay of 30 seconds | 404 | not used | no page read | 2026-12-23 |
+| `www.trazy.com` | Trazy | open to all but named bots | no page of terms found at `/terms` (404) | not read | no page read | 2026-12-24 |
 | `treeadventures.co.nz` | Tree Adventures | open | personal, non-commercial use | allowed | facts only | 2026-12-23 |
 | `trektajikistan.com` | Trek Tajikistan | open | [bar copying](https://trektajikistan.com/privacy-liability-copyright/): "Nothing from this website (including photos and text) may therefore be copied or stored"; silent on robots, scraping and AI | allowed | a bar on copying is no bar on reading | 2026-10-26 |
 | `trendsideas.com` | Trends | some paths closed | none linked from the pages read | allowed | closed paths not read | 2026-12-22 |
@@ -3002,11 +3106,13 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `umhambi.blogspot.com` | TravelComments.com blog | /search closed | none found | allowed | the posts are open | 2026-12-23 |
 | `www.umweltbundesamt.de` | Umweltbundesamt (German Environment Agency) | some paths closed, `Crawl-delay: 10` | [silent on automated reading](https://www.umweltbundesamt.de/impressum) | allowed | closed paths not read; one page at least 10 s apart (the brochure URL answered 404) | 2026-10-26 |
 | `unamglobal.unam.mx` | UNAM Global | closes /wp-admin/ | only a privacy notice | allowed | closed path not read | 2026-12-23 |
+| `www.unc.mil` | United Nations Command | 403 | not readable | refused | refuses programs; my script still asked its home page and usual terms paths after the 403, nothing was read | 2026-12-24 |
 | `www.uneca.org` | UN Economic Commission for Africa | open but for admin paths | silent on automated reading | allowed | facts only | 2026-12-23 |
 | `unesco-iicas.org` | International Institute for Central Asian Studies | unreachable (expired certificate) | not read | refused | no `robots.txt` to read | 2026-12-22 |
 | `www.unesco.de` | Deutsche UNESCO-Kommission | addresses with queries closed, crawl delay 30 s | [silent on automated reading](https://www.unesco.de/impressum/) | allowed | closed addresses not read; `www.immaterielles-kulturerbe.de` leads here | 2026-12-22 |
 | `unesco.maps.arcgis.com` | UNESCO World Heritage Centre, on Esri's ArcGIS Online | open | not read: Esri's [master agreement](https://www.esri.com/en-us/legal/terms/full-master-agreement) page is an index, and the Sites Navigator layer's own description bars redistribution and bulk harvesting without UNESCO's written permission | allowed | metadata only: the layer's description and fields are read, its geometry is neither copied nor harvested (#2652's study) | 2026-12-13 |
 | `www.unesco.org` | UNESCO | `ClaudeBot` grouped with GPTBot, CCBot and others under `Disallow: /`; `Content-Signal: search=yes,ai-input=yes,ai-train=no`; `*` open | [bar mining, bar automated access, bar AI use, allow](https://www.unesco.org/en/terms-use): § 5 permits "retrieval of individual Materials by an Artificial Intelligence System" to answer a user's query, crediting UNESCO, keeping nothing beyond the answer, with no bulk extraction (terms of 2026-09-15) | allowed | the file refuses training and signals `ai-input=yes`, and the terms' § 5 is the leave: a few pages, one at a time, UNESCO credited (#2012) | 2026-10-25 |
+| `www.unhyeongung.or.kr` | Unhyeongung | none | not read: every page answers with a script that sets a cookie against programs | refused | nothing but that script was served | 2026-12-24 |
 | `www.uniindia.com` | United News of India | open | no terms page found | allowed | nothing bars reading; facts only | 2026-12-23 |
 | `unitedcoffeehouse.in` | United Coffee House's own site | none (404) | no terms page found | allowed | nothing bars reading; facts only | 2026-12-23 |
 | `www.unitypark.et` | Unity Park | not read: the certificate fails | not read | refused | a certificate that fails is not worked around | 2026-12-23 |
@@ -3025,6 +3131,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `uza.uz` | National News Agency of Uzbekistan | open but for `/api/` and `/monitoring` | none linked from the page read | allowed | one article read, on Islam Karimov's mausoleum | 2026-12-22 |
 | `uzbekistan.travel` | ГУП «Национальный PR-центр» (State Unitary Enterprise National PR-centre), Uzbekistan | none | [bar mass copying by script](https://uzbekistan.travel/ru/polzovatelskoe-soglashenie/) | allowed | the user agreement bars "automated scripts for mass copying of materials", which a few pages read for names is not; a few pages, one at a time | 2026-10-02 |
 | `www.uzdaily.uz` | UzDaily, news | open, `Claude-User` named and allowed | [bar automated tools for collecting data without a written agreement](https://www.uzdaily.uz/ru/footer/pravila/) (§ 3 (д)) | refused | the terms; three articles were opened before the clause was noticed, and nothing of them is counted | 2026-12-22 |
+| `v.daum.net` | Kakao, Daum news | closed to Claude-User and ClaudeBot | not read | refused | no page read | 2026-12-24 |
 | `www.valverdepalacioseteais.com` | Valverde Sintra Palácio de Seteais | `/manutencao/` closed | bar copying, silent on programs | allowed | facts only | 2026-12-24 |
 | `vdnh.ru` | VDNKh | `*` open; scrapers by name closed | none linked | allowed | addresses need the last slash | 2026-12-23 |
 | `www.vedomosti.ru` | Vedomosti | every `?` closed | not read | not read | terms still owed; no page read | 2026-12-23 |
@@ -3074,6 +3181,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `visitesaopaulo.com` | Visite São Paulo | some paths closed (`/wp-admin/`) | no terms page linked | allowed | closed paths not read | 2026-12-16 |
 | `visitethiopia.et` | Ethiopian Tourism (Visit Ethiopia) | open | no terms page linked | allowed | — | 2026-10-02 |
 | `www.visitezlesenegal.com` | Agence Sénégalaise de Promotion Touristique | open | no terms page linked | allowed | — | 2026-10-02 |
+| `visitgangnam.net` | Gangnam District, tourism | open, AI programs named as allowed | none linked | allowed | - | 2026-12-24 |
 | `www.visitheritage.co.nz` | Heritage New Zealand Pouhere Taonga | none: the address answers with a page | those of `www.heritage.org.nz` | allowed | as `www.heritage.org.nz` | 2026-12-23 |
 | `www.visitiran.ir` | Ministry of Cultural Heritage, Tourism and Handicrafts of Iran | open | no terms page linked | allowed | — | 2026-10-02 |
 | `visitkrakow.com` | visitkrakow.com (no publisher named; footer: "© 2013–2026 visitkrakow.com", an Amazon Associates affiliate) | `ClaudeBot` and `anthropic-ai` under `Disallow: /`, a refusal of training; `Claude-User` and `Claude-SearchBot` under `Allow: /`; `*` closes WordPress paths, query strings and archive pages, `Crawl-delay: 10` | no terms page linked (privacy policy only) | allowed | a refusal of training refuses no reading (#2012); closed paths not read; nothing of it counted, since no publisher stands behind its selection | 2026-11-04 |
@@ -3128,6 +3236,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `wanshousimuseum.cn` | houses of this block | no such host or no answer | not read | refused | not reachable | 2026-12-24 |
 | `www.wantedinafrica.com` | Wanted in Africa | some paths closed | silent on automated reading | allowed | closed paths not read | 2026-12-23 |
 | `warkworthmuseum.co.nz` | Warkworth & District Museum | open, crawl-delay 10 | none on the site | allowed | the delay was kept | 2026-12-24 |
+| `www.warmemo.or.kr` | War Memorial of Korea | not read | not read | refused | its certificate fails | 2026-12-24 |
 | `www.warmemorialsregister.nsw.gov.au` | New South Wales government | `ClaudeBot`, `Claude-SearchBot` and other companies' bots closed; `*` open but for some paths | [those of the State Library, which keeps it: CC BY 4.0, silent on automated reading](https://www.sl.nsw.gov.au/disclaimer) | allowed | a refusal of training or search refuses no reading | 2026-12-22 |
 | `wat-samphran.com` | - | - | - | refused | the names do not resolve | 2026-12-24 |
 | `www.watarun1.com` | Wat Arun | the name does not resolve | not read | not read | no site | 2026-12-24 |
@@ -3147,6 +3256,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `www.waverleycemetery.com` | an unknown holder of a lapsed domain | open | not read | refused | the domain no longer belongs to the cemetery: it leads to a site about betting | 2026-12-22 |
 | `www.webuildvalue.com` | Webuild S.p.A. (We Build Value magazine) | open | [silent on automated reading](https://www.webuildvalue.com/en/disclaimer.html) | allowed | "The Site's content may be used but only if the User mentions the source", non-commercially | 2026-10-24 |
 | `www.weekendnotes.com` | WeekendNotes | answers with a page, no rules | not read | not read | no rules could be read | 2026-12-22 |
+| `weekly.khan.co.kr` | Weekly Kyunghyang | read | the publisher's bar robots | refused | slip: robots.txt and home page asked although `www.khan.co.kr` was refused; nothing used | 2026-12-24 |
 | `www.weirphillipsheritage.com.au` | Weir Phillips Heritage | some paths closed | none linked from the pages read | allowed | closed paths not read | 2026-12-22 |
 | `wenchi-crater-lake.com` | not known | no answer | not read | refused | no answer | 2026-12-23 |
 | `www.wendyssecretgarden.org.au` | Wendy's Secret Garden | one path closed | none found | allowed | — | 2026-12-22 |
@@ -3232,6 +3342,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `yometro.com` | YoMetro, metro and travel guide | open | "agree not to copy, scrape, or reproduce the content without prior permission" | refused | one page was read before the terms were; it is deleted and no file uses it | 2026-12-23 |
 | `www.yonder.fr` | Yonder | some paths closed, a delay of 10 seconds | [bar copying](https://www.yonder.fr/mentions-legales) | allowed | a bar on copying is no bar on reading; facts only; keep the delay | 2026-12-22 |
 | `www.yonghegong.cn` | Lama Temple | 403 | not readable | refused | 403 to programs, the robots file too | 2026-12-24 |
+| `www.yongsan.go.kr` | Yongsan District | connection reset | not read | refused | unreachable | 2026-12-24 |
 | `www.yoshidajinja.com` | Yoshida Shrine | none (404) | the site page asks leave for linking; silent on reading | allowed | no robots.txt; pages in Shift_JIS, decoded as CP932 | 2026-12-21 |
 | `you.ctrip.com` | Trip.com Group (携程) | some paths closed; no Anthropic agent named | [bar crawlers](https://rulecenter.ctrip.com/statics/rule/72/latest.html): "…在未经携程事先书面同意的情况下，自行、协助或授权任何第三方以网络爬虫、复制、传播等任何方式获取、使用携程平台上展示的资料" | refused | terms bar obtaining the platform's content by web crawler without written leave; nothing of it read | 2026-10-24 |
 | `www.youm7.com` | Youm7, Egyptian newspaper | open; names `ClaudeBot` as allowed | none linked, only a privacy page | allowed | one article read, on the hours of the state's art museums in the summer of 2026 | 2026-12-22 |
@@ -3245,6 +3356,7 @@ are under [`sights/`](sights/), where a source the surveys counted has its terms
 | `yummyistanbul.com` | Gezgel Travel, a food-tour company (Yummy Istanbul) | some paths closed | [bar copying](https://yummyistanbul.com/terms-and-conditions/) (§ 16); silent on automated reading | allowed | a bar on copying is no bar on reading; facts only; closed paths not read | 2026-12-23 |
 | `www.yunjusi.com` | houses of this block | no such host or no answer | not read | refused | not reachable | 2026-12-24 |
 | `zafigo.com` | Zafigo | open (groups only for Facebook's and Twitter's previewers) | [limit the rate of requests](https://zafigo.com/terms-conditions/): no automated system that "sends more request messages to Zafigo's servers than a human can reasonably produce in the same period of time" | allowed | a few pages, one at a time | 2026-10-24 |
+| `www.zaha-hadid.com` | Zaha Hadid Architects | closed to ClaudeBot, a refusal of training | not read | not read | terms still owed; no page read | 2026-12-24 |
 | `zanzibartourism.go.tz` | Zanzibar Commission for Tourism | unreachable | not read | refused | `robots.txt` unreachable, read as a complete disallow (RFC 9309 § 2.3.1.4) | 2026-10-02 |
 | `www.zaryadyepark.ru` | Zaryadye Park | no answer | not reached | refused | timed out; worth another try | 2026-12-23 |
 | `zeitzmocaa.museum` | Zeitz MOCAA | open | none linked | allowed | robots.txt | 2026-12-23 |
