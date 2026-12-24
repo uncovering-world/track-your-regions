@@ -191,6 +191,16 @@
     - {field: line, outcome: [review]}
     - {field: founded, outcome: [review]}
 
+- cause: another-date-of-a-work
+  finding: The catalogue dates a work to one year of the range its museum gives, or to a year beside it, such as 1508 for the Sistine Chapel ceiling of 1508 to 1512
+  verdict: accepted
+  reason: >-
+    Museums and Wikidata each date one work their own way, and scholars differ. A run since ADR-0306 reads the
+    whole range where Wikidata gives one. The Dying Gaul and the Capitoline Venus carry the date of the lost Greek
+    original there, not of the Roman copy, and are two records alone.
+  match:
+    - {field: made, outcome: [review]}
+
 - cause: no-page-of-its-own
   finding: The gold names a page about the place, or an article that speaks of it, where the catalogue links none
   verdict: accepted

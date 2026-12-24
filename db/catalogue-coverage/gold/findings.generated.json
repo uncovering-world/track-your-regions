@@ -479,6 +479,19 @@
         "sydney": 12
       }
     },
+    "another-date-of-a-work": {
+      "facts": 42,
+      "subjects": 42,
+      "cities": {
+        "bangkok": 1,
+        "berlin": 3,
+        "cairo": 1,
+        "istanbul": 1,
+        "kyoto": 1,
+        "mexico-city": 2,
+        "rome": 33
+      }
+    },
     "no-page-of-its-own": {
       "facts": 114,
       "subjects": 113,
@@ -544,5 +557,5 @@
       }
     }
   },
-  "without_cause": 25
+  "without_cause": 26
 }
