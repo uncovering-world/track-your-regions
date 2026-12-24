@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: queluz-national-palace
+ids: {wikidata: Q1073173, osm: relation/3124941}
+statements:
+  name: Queluz National Palace
+  alias: [Palácio Nacional de Queluz, Palace of Queluz, Palácio de Queluz, Palácio Real de Queluz]
+  shape: area
+  location: {lat: 38.75045, lon: -9.25822}
+  placed_in: Portugal > Lisbon > Sintra
+  construction:
+    - {from: "1747", until: "1755", source: "https://en.wikipedia.org/wiki/Palace_of_Queluz", note: "the first part, for Prince Peter; stopped by the earthquake, for the workmen were needed in Lisbon. The chapel was done by 1752"}
+    - {from: "1758", until: "1779", source: "https://en.wikipedia.org/wiki/Palace_of_Queluz", note: "taken up again; the west wing of Robillon was completed in 1779, and the inside by 1786"}
+    - {from: "1786", until: "1792", source: "https://en.wikipedia.org/wiki/Palace_of_Queluz", note: "the pavilion of Queen Maria I, by Manuel Caetano de Sousa; the German article has it begun in 1785 and gives it to Robillon"}
+  maker:
+    - {value: Mateus Vicente de Oliveira, role: architect, source: "https://en.wikipedia.org/wiki/Palace_of_Queluz", note: "from 1747"}
+    - {value: Jean-Baptiste Robillon, role: architect, source: "https://en.wikipedia.org/wiki/Palace_of_Queluz", note: "the west wing, the state rooms and the gardens"}
+    - {value: Manuel Caetano de Sousa, role: architect, source: "https://en.wikipedia.org/wiki/Palace_of_Queluz", note: "the pavilion of Queen Maria I"}
+    - {value: Gerald van der Kolk, role: designer, source: "https://en.wikipedia.org/wiki/Palace_of_Queluz", note: "a gardener who helped Robillon with the gardens from 1760"}
+    - {value: Jean-Baptiste Pillement, role: artist, source: "https://en.wikipedia.org/wiki/Palace_of_Queluz", note: "the painted trees of the Gun Room"}
+    - {value: Silvestre Faria Lobo, role: artist, source: "https://en.wikipedia.org/wiki/Palace_of_Queluz", note: "the carved wood of the chapel"}
+    - {value: João Valentim, role: artist, source: "https://en.wikipedia.org/wiki/Palace_of_Queluz", note: "with José Conrado Rosa, the panels of the private dining room"}
+    - {value: José Conrado Rosa, role: artist, source: "https://en.wikipedia.org/wiki/Palace_of_Queluz", note: "the panels, and the paintings of the queen's boudoir"}
+    - {value: Francisco de Melo, role: artist, source: "https://en.wikipedia.org/wiki/Palace_of_Queluz", note: "the ceiling of the Hall of Ambassadors"}
+    - {value: John Cheere, role: artist, source: "https://en.wikipedia.org/wiki/Palace_of_Queluz", note: "the lead statues of the gardens"}
+  use:
+    - {value: royal summer residence, until: "1794", source: "https://en.wikipedia.org/wiki/Palace_of_Queluz"}
+    - {value: royal residence, from: "1794", until: "1807", source: "https://en.wikipedia.org/wiki/Palace_of_Queluz", note: "all year, after the palace of Ajuda burnt; until the court fled to Brazil"}
+    - {value: royal residence, from: "1821", until: "1830", source: "https://en.wikipedia.org/wiki/Palace_of_Queluz", note: "of Queen Carlota Joaquina, whom King John VI left here on their return; after her death the kings used it only now and then"}
+    - {value: museum, from: "1940", source: "https://en.wikipedia.org/wiki/Palace_of_Queluz"}
+    - {value: guest house of the state, from: "1957", source: "https://www.parquesdesintra.pt/pt/parques-monumentos/palacio-nacional-e-jardins-de-queluz/historia/", note: "the pavilion of Queen Maria I, for heads of state on a visit"}
+  access: {value: open, source: "https://www.parquesdesintra.pt/pt/parques-monumentos/palacio-nacional-e-jardins-de-queluz/", note: "the palace 9:00-18:00, the gardens to 18:30, last entry 17:30; 13 EUR, 10 EUR for the young of 6-17 and over 65, 35 EUR for a family; the gardens alone 6, 4.50 and 15 EUR, by https://www.parquesdesintra.pt/pt/planear-a-visita/horarios-e-precos-2026/ (20 EUR for the palace from 2027). Under 6 free, and from 1 January 2027 everybody under 18, by https://www.parquesdesintra.pt/pt/sobre-nos/noticias/entradas-gratuitas-para-menores-de-18-anos-em-vigor-a-partir-de-janeiro-de-2027/. Residents of Portugal come in free on Sundays and national holidays, disabled visitors at 50% off with a companion free, by https://www.parquesdesintra.pt/pt/planear-a-visita/faqs/. About a kilometre on foot from the station Queluz-Belas"}
+  season_rule: {value: "shut on 24, 25 and 31 December and 1 January", source: "https://www.parquesdesintra.pt/pt/planear-a-visita/faqs/", note: "and now and then for a storm or an event of the state, as on 11 November 2026, by https://www.parquesdesintra.pt/pt/avisos/261111-encerramento-monumentos/"}
+  visible: something
+  website: "https://www.parquesdesintra.pt/pt/parques-monumentos/palacio-nacional-e-jardins-de-queluz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Palace_of_Queluz"
+  stood: {from: "1752", source: "https://en.wikipedia.org/wiki/Palace_of_Queluz", note: "the chapel, the first part to be finished"}
+  picture: "Jardim Pênsil, Palácio Nacional de Queluz 06.jpg"
+  outline: {osm: way/1589924097}
+kinds:
+  palaces-and-residences: {}
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Palace_of_Queluz"
+  - "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Queluz"
+  - "https://de.wikipedia.org/wiki/Schloss_Queluz"
+  - "https://www.parquesdesintra.pt/pt/parques-monumentos/palacio-nacional-e-jardins-de-queluz/"
+  - "https://www.parquesdesintra.pt/pt/parques-monumentos/palacio-nacional-e-jardins-de-queluz/historia/"
+  - "https://www.parquesdesintra.pt/pt/planear-a-visita/horarios-e-precos/"
+  - "https://www.parquesdesintra.pt/pt/planear-a-visita/horarios-e-precos-2026/"
+  - "https://www.parquesdesintra.pt/pt/planear-a-visita/faqs/"
+  - "https://www.parquesdesintra.pt/pt/sobre-nos/noticias/entradas-gratuitas-para-menores-de-18-anos-em-vigor-a-partir-de-janeiro-de-2027/"
+  - "https://www.parquesdesintra.pt/pt/avisos/261111-encerramento-monumentos/"
+unmodelled:
+  - fact: "Peter IV of Portugal, the first emperor of Brazil, was born in the Don Quixote room in 1798 and died in it in 1834"
+    class: person-tie
+    missing: "a person's tie to the place of birth and of death"
+  - fact: "King John VI died in the palace in 1826, and Queen Carlota Joaquina in 1830"
+    class: person-tie
+    missing: "a person's tie to the place of death"
+  - fact: "The fountain of tritons and dolphins in the gardens is attributed to Bernini"
+    class: attributed-maker
+    missing: "a maker held by attribution only"
+  - fact: "The pavilion of Queen Maria I, the guest house of the state, is seen only on tours booked ahead"
+    class: part-state
+    missing: "the state of a part with an access other than the rest"
+notes: |
+  A low, blue and white summer palace of the Rococo with formal gardens, statues and a canal over 100 metres long, lined with tiles, on which rigged ships sailed at the feasts of the court. People call it the Portuguese Versailles.
+  The architect Mateus Vicente began it in 1747 from an older country house; after the prince was to marry the heiress Maria in 1760, Robillon made it a royal palace. Queen Maria I lived here in her madness.
+  Fire gutted a third of the inside in 1934; the rooms were restored. The state has owned it since 1908 and Parques de Sintra has run it since 2012. It has been a National Monument since 1910.
+  It lies in the city of Queluz, in the municipality of Sintra but outside the listed landscape. The Portuguese School of Equestrian Art was set up in its gardens in 1979.

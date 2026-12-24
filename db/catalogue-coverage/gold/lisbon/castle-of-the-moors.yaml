@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: castle-of-the-moors
+ids: {wikidata: Q1049008, osm: relation/10347729}
+statements:
+  name: Castle of the Moors
+  alias: [Castelo dos Mouros, Moorish Castle, Castelo de Sintra]
+  shape: area
+  location: {lat: 38.79254, lon: -9.3896}
+  placed_in: Portugal > Lisbon > Sintra
+  within: {value: cultural-landscape-of-sintra, source: "https://www.parquesdesintra.pt/pt/parques-monumentos/castelo-dos-mouros/historia/"}
+  construction:
+    - {from: "07XX", until: "08XX", source: "https://en.wikipedia.org/wiki/Castle_of_the_Moors", note: "built by the Moors in the 8th and 9th centuries; its keeper's page says it was founded in the 10th, as Wikivoyage does"}
+    - {from: "11XX", until: "", source: "https://pt.wikipedia.org/wiki/Castelo_dos_Mouros_(Sintra)", note: "the church of São Pedro de Canaferrim between the walls, after the conquest of 1147"}
+    - {from: "1185", until: "1211", source: "https://pt.wikipedia.org/wiki/Castelo_dos_Mouros_(Sintra)", note: "changed and made stronger under King Sancho I, whose reign these years are"}
+    - {from: "1375", until: "", source: "https://en.wikipedia.org/wiki/Castle_of_the_Moors", note: "rebuilt by order of King Ferdinand I"}
+    - {from: "1840", until: "", source: "https://en.wikipedia.org/wiki/Castle_of_the_Moors", note: "the walls made firm and the ground planted under Ferdinand II; the Portuguese article has him take it over in 1839"}
+    - {from: "1939", until: "", source: "https://pt.wikipedia.org/wiki/Castelo_dos_Mouros_(Sintra)", note: "stretches of the walls rebuilt by the state"}
+  use:
+    - {value: fortress, until: "", source: "https://en.wikipedia.org/wiki/Castle_of_the_Moors", note: "its military worth fell away in the late 14th century"}
+    - {value: village, until: "14XX", source: "https://www.parquesdesintra.pt/pt/parques-monumentos/castelo-dos-mouros/historia/", note: "inside and round the walls, Muslim until 1147 and Christian after it; left little by little from the 15th century on"}
+  access: {value: open, source: "https://www.parquesdesintra.pt/pt/parques-monumentos/castelo-dos-mouros/", note: "9:30-18:00, last entry 17:30; 12 EUR, 10 EUR for the young of 6-17 and over 65, 33 EUR for a family (page of December 2026; 15 EUR from 2027). Under 6 free, and from 1 January 2027 everybody under 18, by https://www.parquesdesintra.pt/pt/sobre-nos/noticias/entradas-gratuitas-para-menores-de-18-anos-em-vigor-a-partir-de-janeiro-de-2027/. Residents of Portugal come in free on Sundays and national holidays, disabled visitors at 50% off with a companion free, by https://www.parquesdesintra.pt/pt/planear-a-visita/faqs/. No private cars: bus 434 or on foot. Dogs are welcome. The walls are narrow in places and have no railings, by https://en.wikivoyage.org/wiki/Sintra"}
+  season_rule: {value: "shut on 24, 25 and 31 December and 1 January, and on days of storm or of high fire risk in the hills", source: "https://www.parquesdesintra.pt/pt/planear-a-visita/faqs/", note: "in 2026 on 28 January, 3-6 July and 11 November, by https://www.parquesdesintra.pt/pt/avisos/260128-depressao-kristin/, https://www.parquesdesintra.pt/pt/avisos/260703-encerramento-monumentos/ and https://www.parquesdesintra.pt/pt/avisos/261111-encerramento-monumentos/"}
+  visible: something
+  website: "https://www.parquesdesintra.pt/pt/parques-monumentos/castelo-dos-mouros/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Castle_of_the_Moors"
+  stood: {from: "08XX", source: "https://en.wikipedia.org/wiki/Castle_of_the_Moors"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Castle_of_the_Moors", note: "its towers were in ruins by 1838; the walls were made firm from 1840 under Ferdinand II and rebuilt in part from 1939"}
+  picture: "Castelo dos Mouros. Sintra, Portugal.jpg"
+  outline: {osm: way/169389713}
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Castle_of_the_Moors"
+  - "https://pt.wikipedia.org/wiki/Castelo_dos_Mouros_(Sintra)"
+  - "https://de.wikipedia.org/wiki/Castelo_dos_Mouros"
+  - "https://en.wikivoyage.org/wiki/Sintra"
+  - "https://www.parquesdesintra.pt/pt/parques-monumentos/castelo-dos-mouros/"
+  - "https://www.parquesdesintra.pt/pt/parques-monumentos/castelo-dos-mouros/historia/"
+  - "https://www.parquesdesintra.pt/pt/planear-a-visita/horarios-e-precos/"
+  - "https://www.parquesdesintra.pt/pt/avisos/260703-encerramento-monumentos/"
+  - "https://www.parquesdesintra.pt/pt/avisos/260128-depressao-kristin/"
+  - "https://www.parquesdesintra.pt/pt/planear-a-visita/horarios-e-precos-2026/"
+  - "https://www.parquesdesintra.pt/pt/planear-a-visita/faqs/"
+  - "https://www.parquesdesintra.pt/pt/sobre-nos/noticias/entradas-gratuitas-para-menores-de-18-anos-em-vigor-a-partir-de-janeiro-de-2027/"
+  - "https://www.parquesdesintra.pt/pt/avisos/261111-encerramento-monumentos/"
+unmodelled: []
+notes: |
+  Two rings of wall along a rocky crest above the town, with a view to the ocean. It was given up to King Afonso Henriques without a fight in 1147, after Lisbon fell.
+  Lightning struck its keep in 1636, and the earthquake of 1755 did it more harm. Ferdinand II, who also built Pena, took it over: in 1839 by the Portuguese article, with works from 1840 by the English one. He planted it, laid paths and raised a tomb for the bones his works had dug up.
+  In the 15th century Jews lived in it, kept apart by order of the crown, until King Manuel I expelled them; after that it stood empty.
+  Between the two walls stands the church of São Pedro de Canaferrim, the first parish church of Sintra. It now holds the castle's interpretation centre, with finds from the Neolithic to the Middle Ages.
+  A vaulted cistern of the Moorish time, 18 metres long and 6 wide, fed the palace in the town. Digs have gone on since 1976. Parques de Sintra has run the castle since 2000.

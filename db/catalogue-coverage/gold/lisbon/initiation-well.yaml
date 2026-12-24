@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: initiation-well
+ids: {wikidata: Q21031005, osm: node/1520311696}
+statements:
+  name: Initiation Well
+  alias: [Poço Iniciático]
+  shape: point
+  location: {lat: 38.79453, lon: -9.39692}
+  placed_in: Portugal > Lisbon > Sintra
+  part_of: {value: quinta-da-regaleira, role: feature, source: "https://pt.wikipedia.org/wiki/Quinta_da_Regaleira", note: "in the estate's garden, behind its gate and ticket"}
+  construction: {from: "1904", until: "1910", source: "https://pt.wikipedia.org/wiki/Quinta_da_Regaleira", note: "the years of the estate's works, which by the article had their symbolic parts finished by then; no page read dates the well alone"}
+  maker: {value: Luigi Manini, role: architect, source: "https://www.sintra-portugal.com/Attractions/poco-iniciatico-sintra-well-caves.html"}
+  access: {value: open, source: "https://www.regaleira.pt/pt/visitas", note: "with the ticket of Quinta da Regaleira. One goes down the stair only, and out through the tunnels to the Eastern Grotto. Under 15 and people who walk with difficulty only with somebody; the ground is damp, uneven and slippery. A queue of its own forms at busy hours, by https://www.sintra-portugal.com/Attractions/poco-iniciatico-sintra-well-caves.html"}
+  season_rule: {value: "shut with the estate on 1 January and on 24, 25 and 31 December", source: "https://www.regaleira.pt/pt/visitas"}
+  visible: something
+  website: {value: "https://www.regaleira.pt/pt/", source: "https://www.regaleira.pt/pt/visitas", note: "the estate's"}
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Puits_initiatique_du_palais_de_la_Regaleira"
+  stood: {from: "1910", source: "https://pt.wikipedia.org/wiki/Quinta_da_Regaleira", note: "the year by which the estate's works were done"}
+  picture: "Initiation Well in Quinta da Regaleira - Sintra (16277476688).jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Quinta_da_Regaleira"
+  - "https://en.wikipedia.org/wiki/Quinta_da_Regaleira"
+  - "https://fr.wikipedia.org/wiki/Puits_initiatique_du_palais_de_la_Regaleira"
+  - "https://www.regaleira.pt/pt/"
+  - "https://www.regaleira.pt/pt/visitas"
+  - "https://www.sintra-portugal.com/Attractions/poco-iniciatico-sintra-well-caves.html"
+unmodelled: []
+notes: |
+  A tower turned upside down: a stair that winds 27 metres down into the earth round an open shaft, in nine landings, to a compass rose laid over a Templar cross. It never held water.
+  It is told as a stage for initiations, from darkness to light, and its nine landings as the nine circles of Dante. The articles speak of rites of initiation held in it and give no proof of one.
+  Under the steps are 23 carved niches by the Portuguese article and 22 by a guide of Sintra. The visitor walks through it, so it is a place and a feature of the estate, not a work it shows.

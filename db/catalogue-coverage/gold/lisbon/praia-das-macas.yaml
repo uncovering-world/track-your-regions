@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: praia-das-macas
+ids: {wikidata: Q49323854, osm: way/1023897546}
+statements:
+  name: Praia das Maçãs
+  shape: area
+  location: {lat: 38.825, lon: -9.47}
+  placed_in: Portugal > Lisbon > Sintra
+  within: {value: sintra-cascais-natural-park, source: "https://pt.wikipedia.org/wiki/Parque_Natural_de_Sintra-Cascais", note: "the park takes in the coast from the mouth of the Falcão to Guia; Praia Grande, the next beach, states it as well"}
+  access: {value: open, source: "https://lisbonlisboaportugal.com/lisbon-beaches/Praia-das-Macas-beach-portugal.html", note: "free. Waves and currents can be strong; by tram from Sintra. There are showers and toilets"}
+  season_rule: {value: "lifeguards in the summer season", source: "https://lisbonlisboaportugal.com/lisbon-beaches/Praia-das-Macas-beach-portugal.html"}
+  visible: something
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Praia_das_Maçãs"
+  picture: "Praia das Maçãs (18406291434).jpg"
+  outline: {osm: way/1023897546}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Praia_das_Maçãs"
+  - "https://lisbonlisboaportugal.com/lisbon-beaches/Praia-das-Macas-beach-portugal.html"
+  - "https://en.wikivoyage.org/wiki/Sintra"
+  - "https://pt.wikipedia.org/wiki/Parque_Natural_de_Sintra-Cascais"
+unmodelled: []
+notes: |
+  "Apple beach", the family beach of Sintra and Colares, in the mouth of a small valley, with a village of the same name above it. The name is said to come from apples that the stream of Colares carried down from the orchards to the sand.
+  The tram from Sintra ends here. Children play in the shallow stream on the south side; there is a pool of sea water, and fish restaurants line the beach.
+  José Malhoa painted its bathers in 1918. During the Second World War the village took in hundreds of refugees, most of all Dutch.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-piriquita
+ids: {wikidata: Q132158143}
+statements:
+  name: Casa Piriquita
+  alias: [Piriquita]
+  shape: point
+  location: {value: {lat: 38.79671, lon: -9.39053}, source: "https://www.openstreetmap.org/node/1831390490", note: "by the map"}
+  placed_in: Portugal > Lisbon > Sintra
+  within: {value: sintra, source: "https://en.wikivoyage.org/wiki/Sintra", note: "in the old centre; the guide calls it the best known coffee shop of the town"}
+  founded: {from: "1862", source: "https://piriquita.pt/", note: "as a bakery, in which the baker Amaro dos Santos and his wife Constância Gomes worked"}
+  use: {value: pastry shop, from: "1862", source: "https://piriquita.pt/", note: "begun as a bakery"}
+  access: {value: open, source: "https://piriquita.pt/pages/contactos", note: "Piriquita I Monday to Friday 8:30-19:00, Saturday, Sunday and holidays to 19:30; Piriquita II 10:00-18:00, at weekends 10:30-18:30 (page of December 2026)"}
+  visible: something
+  website: "https://piriquita.pt/"
+  stood: true
+  picture: "Piriquita (42890427090).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+  shops: {}
+sources:
+  - "https://www.openstreetmap.org/node/1831390490"
+  - "https://piriquita.pt/"
+  - "https://piriquita.pt/pages/historia-da-casa-piriquita"
+  - "https://piriquita.pt/pages/contactos"
+  - "https://pt.wikipedia.org/wiki/Travesseiro_de_Sintra"
+  - "https://pt.wikipedia.org/wiki/Queijada_de_Sintra"
+  - "https://pt.wikipedia.org/wiki/Sintra"
+  - "https://en.wikivoyage.org/wiki/Sintra"
+unmodelled: []
+notes: |
+  The pastry shop of Sintra, now in the sixth generation of one family. People come for the travesseiro, a pillow of puff pastry filled with almond and egg cream, and for the queijadas, small tarts of fresh cheese.
+  King Carlos I encouraged the couple to make queijadas, and gave the baker's wife the nickname Piriquita, for she was small. The travesseiro came in the 1940s, from a recipe Constância Luísa found in an old book.
+  The travesseiro's Portuguese article also tells that nuns of the convent of the Capuchos made up the recipe. That was a house of friars.
+  The firm has two shops in Lisbon as well. No page read gives the year of the building it is in.

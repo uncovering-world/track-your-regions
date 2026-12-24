@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-de-santa-maria
+ids: {wikidata: Q48988931, osm: way/556173472}
+statements:
+  name: Casa de Santa Maria
+  alias: [House of Saint Mary]
+  shape: point
+  location: {lat: 38.69113, lon: -9.4214}
+  placed_in: Portugal > Lisbon > Cascais
+  within: {value: cascais, source: "https://www.cascais-portugal.com/Attractions/Casa-Santa-Maria-Cascais.html", note: "at its southern edge"}
+  construction:
+    - {until: "1902", source: "https://www.visitcascais.com/en/partners/casa-de-santa-maria", note: "for Jorge O'Neill, as a wedding gift to his daughter"}
+    - {from: "1914~", until: "1918~", source: "https://www.cascais-portugal.com/Attractions/Casa-Santa-Maria-Cascais.html", note: "made larger at both ends for José Lino, the architect's brother; the guide has two works, of 1914 and 1918"}
+  maker: {value: Raul Lino, role: architect, source: "https://en.wikipedia.org/wiki/Casa_de_Santa_Maria,_Cascais", note: "of the house, of its enlargement and of the flowers painted on the chapel's ceiling"}
+  use:
+    - {value: private residence, from: "1902", until: "2004-10", source: "https://pt.wikipedia.org/wiki/Casa_de_Santa_Maria"}
+    - {value: house museum, from: "2004", source: "https://pt.wikipedia.org/wiki/Casa_de_Santa_Maria", note: "bought by the municipality in October 2004; the page does not say when it first opened"}
+  access: {value: open, source: "https://www.cascais-portugal.com/Attractions/Casa-Santa-Maria-Cascais.html", note: "Tuesday to Sunday 10:00-13:00 and 14:00-17:00, closed on Mondays and public holidays, free (guide read in December 2026)"}
+  visible: something
+  address: "Rua do Farol de Santa Marta, Cascais"
+  website: "https://www.visitcascais.com/en/partners/casa-de-santa-maria"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Casa_de_Santa_Maria,_Cascais"
+  stood: {from: "1902", source: "https://www.visitcascais.com/en/partners/casa-de-santa-maria"}
+  picture: "Hotel Museu do Farol de Santa Marta IMG 7103 (2497377933).jpg"
+kinds:
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Casa_de_Santa_Maria,_Cascais"
+  - "https://pt.wikipedia.org/wiki/Casa_de_Santa_Maria"
+  - "https://en.wikivoyage.org/wiki/Cascais"
+  - "https://www.visitcascais.com/en/partners/casa-de-santa-maria"
+  - "https://www.cascais-portugal.com/Attractions/Casa-Santa-Maria-Cascais.html"
+unmodelled:
+  - fact: "Of the tiles and the painted wooden ceiling brought to Casa de Santa Maria from a chapel in Frielas, one is attributed to António de Oliveira Bernardes"
+    class: attributed-maker
+    missing: "a maker held by attribution only"
+notes: |
+  A summer house on the rocks beside the Santa Marta lighthouse, with horseshoe arches and rooms lined with old tiles. Raul Lino was told to leave the fashion of his day aside and use only what is found in Portugal.
+  There is no furniture; one comes for the walls and ceilings. The articles do not agree which of the pieces from the chapel in Frielas is meant as the work of Bernardes: the English one says the ceiling, the Portuguese the tiles. Other tiles come from the convent of Marvila in Lisbon, and those of the house's chapel, on the life of the Virgin, from Talavera in Spain at the end of the 16th century.
+  From 1934 it belonged to the Espírito Santo family, whose guests were the Grand Duchess of Luxembourg, the Duke and Duchess of Windsor and Umberto II of Italy.

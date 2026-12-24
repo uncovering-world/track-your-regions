@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seteais-palace
+ids: {wikidata: Q1108996, osm: way/169666987}
+statements:
+  name: Seteais Palace
+  alias: [Palácio de Seteais, Valverde Sintra Palácio de Seteais]
+  shape: point
+  location: {lat: 38.7968, lon: -9.39957}
+  placed_in: Portugal > Lisbon > Sintra
+  within: {value: cultural-landscape-of-sintra, source: "https://en.wikipedia.org/wiki/Seteais_Palace"}
+  founded: {from: "1955-09-29", source: "https://www.valverdepalacioseteais.com/en/the-palace/history-and-culture/", note: "the hotel; the English article says it has been one since 1954"}
+  construction:
+    - {from: "1783", until: "1787", source: "https://en.wikipedia.org/wiki/Seteais_Palace", note: "the first wing, for the Dutch consul Daniel Gildemeester"}
+    - {from: "1801", until: "1802", source: "https://en.wikipedia.org/wiki/Seteais_Palace", note: "the second wing, for the Marquis of Marialva; the Portuguese article has his works in 1802-1803"}
+    - {from: "1802", until: "1802", source: "https://pt.wikipedia.org/wiki/Palácio_de_Seteais", note: "the arch between the wings"}
+    - {from: "1950", until: "1954", source: "https://pt.wikipedia.org/wiki/Palácio_de_Seteais", note: "made over as a hotel, to a plan of 1948"}
+  maker:
+    - {value: José Cornélio da Silva, role: architect, source: "https://pt.wikipedia.org/wiki/Palácio_de_Seteais", note: "engaged by the Marquis of Marialva to change the front; the English article says José da Costa e Silva, probably"}
+    - {value: Francisco Leal Garcia, role: architect, source: "https://pt.wikipedia.org/wiki/Palácio_de_Seteais", note: "the arch, for which he was paid in May 1802; the English article says it is attributed to him"}
+    - {value: Joaquim Timotheo da Costa, role: artist, source: "https://pt.wikipedia.org/wiki/Palácio_de_Seteais", note: "the medallion of the royal pair on the arch"}
+    - {value: Jean-Baptiste Pillement, role: artist, source: "https://pt.wikipedia.org/wiki/Palácio_de_Seteais", note: "the wall paintings of the room of his name; attributed to him and his followers by the English article"}
+    - {value: Raul Lino, role: architect, source: "https://pt.wikipedia.org/wiki/Palácio_de_Seteais", note: "the hotel"}
+  use:
+    - {value: private residence, from: "1787", until: "", source: "https://en.wikipedia.org/wiki/Seteais_Palace", note: "of a line of owners; the state bought it in 1946"}
+    - {value: hotel, from: "1955-09-29", source: "https://www.valverdepalacioseteais.com/en/the-palace/history-and-culture/"}
+  access: {value: open, source: "https://www.sintra-portugal.com/guides/sintra-free-inexpensive-cheap-low-cost.html", note: "a luxury hotel whose grounds visitors who do not stay may walk. The restaurant Marialva serves lunch 12:30-15:00 and dinner 19:30-22:00, https://www.valverdepalacioseteais.com/en/restaurant-and-bar/marialva-restaurant/107/, and the bar is open 11:00-24:00, https://www.valverdepalacioseteais.com/en/restaurant-and-bar/bar/108/ (pages of December 2026)"}
+  visible: something
+  address: "Rua Barbosa du Bocage 8, 2710-517 Sintra"
+  website: "https://www.valverdepalacioseteais.com/en/the-palace/palace-facilities/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Seteais_Palace"
+  stood: {from: "1787", source: "https://en.wikipedia.org/wiki/Seteais_Palace"}
+  picture: "Palácio de Seteais 2013 10.JPG"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Seteais_Palace"
+  - "https://pt.wikipedia.org/wiki/Palácio_de_Seteais"
+  - "https://en.wikivoyage.org/wiki/Sintra"
+  - "https://www.valverdepalacioseteais.com/en/the-palace/history-and-culture/"
+  - "https://www.valverdepalacioseteais.com/en/the-palace/palace-facilities/"
+  - "https://www.valverdepalacioseteais.com/en/restaurant-and-bar/marialva-restaurant/107/"
+  - "https://www.valverdepalacioseteais.com/en/restaurant-and-bar/bar/108/"
+  - "https://www.visitlisboa.com/en/places/valverde-sintra-palacio-de-seteais"
+  - "https://www.sintra-portugal.com/guides/sintra-free-inexpensive-cheap-low-cost.html"
+unmodelled: []
+notes: |
+  Two neoclassical wings joined by a triumphal arch, at the end of a wide lawn. The arch was put up for the visit of the later King João VI and Carlota Joaquina in 1802. The palace looks out to the ocean and the hills.
+  The lawn, the Campo de Seteais, was common ground, and the grant to the marquis kept it as a public walk.
+  The hotel explains the name by an echo that gave back a sigh, "ai", seven times, and by the rye fields, centeais, of older days.
+  Its firm has changed: the older pages call it a Tivoli hotel. It has been a Property of Public Interest since 1947.

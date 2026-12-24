@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sintra-national-palace
+ids: {wikidata: Q532399, osm: way/51383463}
+statements:
+  name: Sintra National Palace
+  alias: [Palácio Nacional de Sintra, Palace of Sintra, Paço de Sintra, Palácio da Vila]
+  shape: point
+  location: {lat: 38.79778, lon: -9.39083}
+  placed_in: Portugal > Lisbon > Sintra
+  within:
+    - {value: sintra, source: "https://www.parquesdesintra.pt/pt/parques-monumentos/palacio-nacional-sintra/", note: "in the old centre, on Largo Rainha D. Amélia"}
+    - {value: cultural-landscape-of-sintra, source: "https://www.parquesdesintra.pt/pt/parques-monumentos/palacio-nacional-sintra/historia/"}
+  construction:
+    - {from: "13XX", until: "", source: "https://en.wikipedia.org/wiki/Sintra_National_Palace", note: "the royal chapel, possibly of the early 14th century under King Dinis, the oldest part that survives"}
+    - {from: "1416", until: "1440", source: "https://www.parquesdesintra.pt/pt/parques-monumentos/palacio-nacional-sintra/", note: "the new palace of King João I round the central court, with the kitchen and its two chimneys; the English article has it begin around 1415"}
+    - {from: "1498", until: "1520", source: "https://www.parquesdesintra.pt/pt/parques-monumentos/palacio-nacional-sintra/", note: "the Manueline wing and the Hall of Arms of King Manuel I; the articles date the hall 1515-1518, 1516-1520 and from 1508"}
+    - {from: "1533", until: "", source: "https://www.parquesdesintra.pt/pt/parques-monumentos/palacio-nacional-sintra/", note: "new works under King João III, who joined the two older parts"}
+    - {from: "16XX", until: "", source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Sintra", note: "changed and enlarged under the direction of the count of Soure"}
+    - {from: "1755", until: "", source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Sintra", note: "rebuilt after the earthquake of that year, with a new wing from the Jardim da Preta to the Pátio dos Tanquinhos"}
+  use:
+    - {value: royal residence, until: "1910", source: "https://www.parquesdesintra.pt/pt/parques-monumentos/palacio-nacional-sintra/historia/", note: "with a palace of the king attested here in 1281"}
+    - {value: museum, from: "193X", source: "https://www.parquesdesintra.pt/pt/parques-monumentos/palacio-nacional-sintra/historia/", note: "open to the public in a regular way only from the end of the 1930s"}
+  access: {value: open, source: "https://www.parquesdesintra.pt/pt/parques-monumentos/palacio-nacional-sintra/", note: "9:30-18:30, last entry 17:30; 13 EUR for the main rooms, 10 EUR for the young of 6-17 and over 65, 35 EUR for a family; the whole 35, 20, 25 and 95 EUR, by https://www.parquesdesintra.pt/pt/planear-a-visita/horarios-e-precos-2026/ (20 EUR for the main rooms from 2027). Under 6 free, and from 1 January 2027 everybody under 18, by https://www.parquesdesintra.pt/pt/sobre-nos/noticias/entradas-gratuitas-para-menores-de-18-anos-em-vigor-a-partir-de-janeiro-de-2027/. Residents of Portugal come in free on Sundays and national holidays, disabled visitors at 70% off with a companion free, by https://www.parquesdesintra.pt/pt/planear-a-visita/faqs/. The garden is free"}
+  season_rule: {value: "shut on 24, 25 and 31 December and 1 January", source: "https://www.parquesdesintra.pt/pt/planear-a-visita/faqs/", note: "and now and then for a storm or an event of the state, as on 11 November 2026, by https://www.parquesdesintra.pt/pt/avisos/261111-encerramento-monumentos/"}
+  visible: something
+  address: "Largo Rainha D. Amélia, Sintra"
+  website: "https://www.parquesdesintra.pt/pt/parques-monumentos/palacio-nacional-sintra/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sintra_National_Palace"
+  stood: {from: "13XX", source: "https://en.wikipedia.org/wiki/Sintra_National_Palace", note: "the chapel; nothing built under the Moors or the first kings of Portugal survives"}
+  picture: "Palacio Nacional, Sintra, Portugal, 2019-05-25, DD 89.jpg"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sintra_National_Palace"
+  - "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Sintra"
+  - "https://de.wikipedia.org/wiki/Schloss_Sintra"
+  - "https://www.parquesdesintra.pt/pt/parques-monumentos/palacio-nacional-sintra/"
+  - "https://www.parquesdesintra.pt/pt/parques-monumentos/palacio-nacional-sintra/historia/"
+  - "https://www.parquesdesintra.pt/pt/planear-a-visita/horarios-e-precos/"
+  - "https://www.parquesdesintra.pt/pt/planear-a-visita/horarios-e-precos-2026/"
+  - "https://www.parquesdesintra.pt/pt/planear-a-visita/faqs/"
+  - "https://www.parquesdesintra.pt/pt/sobre-nos/noticias/entradas-gratuitas-para-menores-de-18-anos-em-vigor-a-partir-de-janeiro-de-2027/"
+  - "https://www.parquesdesintra.pt/pt/avisos/261111-encerramento-monumentos/"
+unmodelled:
+  - fact: "King Afonso V was born in the palace in 1432 and died in it in 1481"
+    class: person-tie
+    missing: "a person's tie to the place of birth and of death"
+  - fact: "The deposed King Afonso VI was locked up in the palace from 1674 until his death in it in 1683"
+    class: person-tie
+    missing: "a person's captivity and death at a place, with its years"
+notes: |
+  The white palace in the middle of the town, known by its two cone-shaped kitchen chimneys, 33 metres high. Nearly every king and queen of Portugal lived in it, and it is the best preserved royal residence of the Middle Ages in the country.
+  The geographer Al-Bakri named a palace of the Moorish rulers here. The first document of a king's palace on this ground is of 1281.
+  Its rooms are lined with tiles in the Mudéjar taste. The Hall of Arms bears the arms of 72 noble families, the Magpie Room its birds and the Swan Room its swans.
+  Afonso VI was locked up here from 1674 by the palace's own page, from 1676 by the English article. In 1584 it received the first Japanese embassy to Europe.
+  The earthquake of 1755 hit it hard and brought down the tower over the Arab Room; it was rebuilt with the outline it had had. Raul Lino restored it in the 1940s. Queen Maria Pia was the last of the crown to live here.
+  It has been a National Monument since 1910, and Parques de Sintra has run it since September 2012.

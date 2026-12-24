@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sea-kayaking
+statements:
+  name: Sea kayaking off Cascais
+  alias: [Sea kayaking]
+  shape: none
+  is_class: true
+  placed_in: {value: Portugal > Lisbon > Cascais, source: "https://www.seabookings.com/destination/portugal/12-cascais/"}
+  held_at: {value: cascais, source: "https://www.seabookings.com/destination/portugal/12-cascais/", note: "in its bay and along the coast"}
+  season_rule: {value: "Best in spring and early autumn, when the sea is calm", source: "https://www.seabookings.com/categories/kayak-tours/", note: "said of kayaking in general"}
+  access: {value: open, source: "https://www.seabookings.com/categories/kayak-tours/", note: "on a guided tour or with a hired boat; easy guided tours for beginners"}
+  picture: {rule: "a kayak on the sea off Cascais", note: "no picture of it was found on Commons in December 2026: asked twice, in English and Portuguese, by words and by the categories of kayaking and canoeing in Portugal"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.seabookings.com/destination/portugal/12-cascais/"
+  - "https://www.seabookings.com/categories/kayak-tours/"
+unmodelled:
+  - fact: "Sea kayaks go out round Lisbon from several places, among them Cascais and Sesimbra"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Paddling in the calm bay of Cascais and along the cliffs and small beaches beside it. From Sesimbra, south of the Tagus, tours go to the cove of Ribeira do Cavalo.
+  No page read gives an age from which one may go, or a firm's hours in winter.

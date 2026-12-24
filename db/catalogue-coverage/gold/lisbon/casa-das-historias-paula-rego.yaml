@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-das-historias-paula-rego
+ids: {wikidata: Q9698241, osm: way/556180535}
+statements:
+  name: Casa das Histórias Paula Rego
+  alias: [House of Stories Paula Rego, Paula Rego House of Stories, Paula Rego Museum]
+  shape: point
+  location: {lat: 38.69528, lon: -9.42389}
+  placed_in: Portugal > Lisbon > Cascais
+  within: {value: cascais, source: "https://en.wikivoyage.org/wiki/Cascais", note: "a short walk west of the citadel"}
+  founded: {from: "2009-09", source: "https://pt.wikipedia.org/wiki/Casa_das_Histórias_Paula_Rego"}
+  construction: {until: "2009", source: "https://www.visitcascais.com/pt/partners/casa-das-historias-paula-rego", note: "the year it opened; Paula Rego decided on it in 2006"}
+  maker: {value: Eduardo Souto de Moura, role: architect, source: "https://en.wikipedia.org/wiki/Casa_das_Histórias_Paula_Rego", note: "chosen by Paula Rego herself"}
+  use: {value: art museum, from: "2009-09", source: "https://pt.wikipedia.org/wiki/Casa_das_Histórias_Paula_Rego"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Cascais", note: "Tuesday to Sunday 10:00-18:00, closed on Mondays, by an entry last edited in 2017; the same hours stand on a page of 2024, https://www.visitlisboa.com/en/events/paula-rego-manifesto. That page has a ticket of 5 EUR, and a guide of Cascais says it is free, https://www.cascais-portugal.com/Attractions/Casa-Historias-Paula-Rego.html"}
+  visible: something
+  address: "Avenida da República 300, 2750-475 Cascais"
+  website: "https://www.visitcascais.com/pt/partners/casa-das-historias-paula-rego"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Casa_das_Histórias_Paula_Rego"
+  stood: {from: "2009", source: "https://www.visitcascais.com/pt/partners/casa-das-historias-paula-rego"}
+  picture: "Exterior of Casa das Histórias Paula Rego 38.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Casa_das_Histórias_Paula_Rego"
+  - "https://pt.wikipedia.org/wiki/Casa_das_Histórias_Paula_Rego"
+  - "https://en.wikivoyage.org/wiki/Cascais"
+  - "https://www.visitlisboa.com/en/places/paula-rego-house-of-stories"
+  - "https://www.visitlisboa.com/en/events/paula-rego-manifesto"
+  - "https://www.visitcascais.com/pt/partners/casa-das-historias-paula-rego"
+  - "https://www.cascais-portugal.com/Attractions/Casa-Historias-Paula-Rego.html"
+unmodelled: []
+notes: |
+  The museum of the painter Paula Rego (1935-2022), whose pictures are full of tales, intense and at times provoking. Works by her husband Victor Willing are shown too.
+  The building of red concrete with two towers like cut pyramids recalls the chimneys of the palace of Sintra. It stands among old trees on what were tennis courts, and won the Secil prize for architecture in 2010.
+  It has 750 square metres to show things in and changes what is on show, so a certain picture may not be hung.

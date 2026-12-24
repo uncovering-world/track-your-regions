@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palacio-marques-de-pombal-oeiras
+ids: {wikidata: Q10344054}
+statements:
+  name: Palace of the Marquis of Pombal
+  alias: [Palácio do Marquês de Pombal, Palácio dos Condes de Oeiras]
+  shape: area
+  location: {lat: 38.6923, lon: -9.31448}
+  placed_in: Portugal > Lisbon > Oeiras
+  construction:
+    - {from: "17XX", until: "17XX", source: "https://pt.wikipedia.org/wiki/Palácio_do_Marquês_de_Pombal", note: "in the second half of the 18th century, begun by the marquis's brother Francisco Xavier de Mendonça Furtado; the painted ceiling of the Concórdia room was in place in 1767"}
+    - {until: "1762", source: "https://pt.wikipedia.org/wiki/Palácio_do_Marquês_de_Pombal", note: "the chapel of Our Lady of Mercy"}
+  maker:
+    - {value: Carlos Mardel, role: architect, source: "https://pt.wikipedia.org/wiki/Palácio_do_Marquês_de_Pombal", note: "born in Hungary; also of the chapel"}
+    - {value: João Grossi, role: artist, source: "https://pt.wikipedia.org/wiki/Palácio_do_Marquês_de_Pombal", note: "the stuccoes of the chapel"}
+    - {value: André Gonçalves, role: artist, source: "https://pt.wikipedia.org/wiki/Palácio_do_Marquês_de_Pombal", note: "the altar paintings of the chapel"}
+  use:
+    - {value: residence, until: "", source: "https://pt.wikipedia.org/wiki/Palácio_do_Marquês_de_Pombal", note: "of Sebastião José de Carvalho e Melo, Count of Oeiras and Marquis of Pombal"}
+    - {value: royal summer residence, from: "1775", until: "1776", source: "https://pt.wikipedia.org/wiki/Palácio_do_Marquês_de_Pombal", note: "of King Joseph I and his family, in the summers of both years"}
+    - {value: museum, from: "2015", source: "https://pt.wikipedia.org/wiki/Palácio_do_Marquês_de_Pombal", note: "palace and gardens open to the public for good"}
+  access: {value: open, source: "https://www.visitlisboa.com/pt-pt/locais/palacio-do-marques-de-pombal", note: "visitors are received, by the page read in December 2026, which gives no hours and no price; ask before going"}
+  visible: something
+  address: "Largo Marquês de Pombal, 2784-540 Oeiras"
+  website: "https://www.visitlisboa.com/pt-pt/locais/palacio-do-marques-de-pombal"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Palácio_do_Marquês_de_Pombal"
+  stood: {from: "176X", source: "https://pt.wikipedia.org/wiki/Palácio_do_Marquês_de_Pombal", note: "the chapel was done in 1762 and a ceiling of the house in place in 1767"}
+  picture: "Palácio do Marquês de Pombal 12.jpg"
+  outline: [{osm: relation/12422065}, {osm: relation/18355675}]
+kinds:
+  palaces-and-residences: {}
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://pt.wikipedia.org/wiki/Palácio_do_Marquês_de_Pombal"
+  - "https://www.visitlisboa.com/pt-pt/locais/palacio-do-marques-de-pombal"
+unmodelled: []
+notes: |
+  The country house of the minister who rebuilt Lisbon after the earthquake, in the old centre of Oeiras: curving outdoor stairs, tiles, stucco, and gardens with a cascade that looks like a grotto and bears the busts of four poets, Camões and Virgil among them.
+  It was a farm as well as a palace, with a wine cellar, an olive press and a fishing lodge; the wine of Carcavelos was grown on its land.
+  In the later 20th century the estate was sold and divided. The palace went to the Gulbenkian Foundation and has been the municipality's since 2004; the upper part went to the state. It has been a National Monument since 1953.
+  It lies outside the listed landscape of Sintra. The marquis's town house in Lisbon is another building.

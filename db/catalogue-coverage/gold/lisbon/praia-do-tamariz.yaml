@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: praia-do-tamariz
+ids: {wikidata: Q48873277}
+statements:
+  name: Praia do Tamariz
+  alias: [Tamariz Beach]
+  shape: area
+  location: {lat: 38.70264, lon: -9.40016}
+  placed_in: Portugal > Lisbon > Cascais
+  within: {value: estoril, source: "https://pt.wikipedia.org/wiki/Praia_do_Tamariz"}
+  access: {value: open, source: "https://pt.wikipedia.org/wiki/Praia_do_Tamariz", note: "free, on foot only, from the promenade, the coast road or the station; reachable for people who walk with difficulty, and with a first-aid post. The water is calm, by https://lisbonlisboaportugal.com/lisbon-beaches/Praia-Tamariz-Beach-Cascais.html"}
+  season_rule: {value: "watched and flagged in the bathing season", source: "https://pt.wikipedia.org/wiki/Praia_do_Tamariz", note: "which began in Cascais on 1 May in 2026, by https://portugal.gov.pt/gc25/comunicacao/comunicados/arranca-a-epoca-balnear-em-cascais-e-madeira-num-contexto-de-maior-exigencia-e-pressao-sobre-o-litoral"}
+  visible: something
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Praia_do_Tamariz"
+  picture: "Forte da Cruz 55.jpg"
+  outline: {osm: way/23847961}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Praia_do_Tamariz"
+  - "https://lisbonlisboaportugal.com/lisbon-beaches/Praia-Tamariz-Beach-Cascais.html"
+  - "https://portugal.gov.pt/gc25/comunicacao/comunicados/arranca-a-epoca-balnear-em-cascais-e-madeira-num-contexto-de-maior-exigencia-e-pressao-sobre-o-litoral"
+unmodelled: []
+notes: |
+  The town beach of Estoril, in front of the casino gardens and right by the station, busy in summer. It is 190 metres long by the article and 380 by a guide.
+  At its eastern end is a sea-water pool, free and open in summer, where children look for crabs. The castle-like villa above the sand is the Forte da Cruz, once a fort of the 17th century and made over in the 19th.
+  The name comes from the tamarisk.

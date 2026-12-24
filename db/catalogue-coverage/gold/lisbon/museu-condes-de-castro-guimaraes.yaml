@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museu-condes-de-castro-guimaraes
+ids: {wikidata: Q10333440}
+statements:
+  name: Museum of the Counts of Castro Guimarães
+  alias: [Museu Condes de Castro Guimarães, Museu dos Condes de Castro Guimarães, Condes de Castro Guimarães Museum, Palácio dos Condes de Castro Guimarães]
+  shape: point
+  location: {value: {lat: 38.6921, lon: -9.42168}, source: "https://en.wikivoyage.org/wiki/Cascais"}
+  placed_in: Portugal > Lisbon > Cascais
+  within: {value: cascais, source: "https://www.visitlisboa.com/en/places/museum-of-the-counts-of-castro-guimaraes", note: "in the park Marechal Carmona"}
+  construction: {from: "1900", until: "1902", source: "https://www.cascais-portugal.com/Attractions/Castro-Guimaraes-Museum-Cascais.html", note: "for Jorge O'Neill. The Portuguese article has it ordered in 1890. The count enlarged it after he bought it in or after 1912"}
+  maker:
+    - {value: Francisco Vilaça, role: architect, source: "https://pt.wikipedia.org/wiki/Museu_Condes_de_Castro_Guimarães"}
+    - {value: Luigi Manini, role: architect, source: "https://pt.wikipedia.org/wiki/Museu_Condes_de_Castro_Guimarães", note: "the same article names Vilaça in one place and says in another that Manini conceived the palace"}
+  use:
+    - {value: private residence, from: "1902", until: "1927", source: "https://pt.wikipedia.org/wiki/Museu_Condes_de_Castro_Guimarães", note: "of Jorge O'Neill and then of the count of Castro Guimarães, who left it to the town"}
+    - {value: museum and library, from: "1931", source: "https://pt.wikipedia.org/wiki/Museu_Condes_de_Castro_Guimarães", note: "a guide of Cascais says 1930"}
+  access: {value: open, source: "https://www.visitlisboa.com/en/places/museum-of-the-counts-of-castro-guimaraes", note: "Tuesday to Sunday 10:00-13:00 and 14:00-18:00 (page read in December 2026). Free by a guide of Cascais, which has it open 10:00-17:00, https://www.cascais-portugal.com/Attractions/Castro-Guimaraes-Museum-Cascais.html"}
+  season_rule: {value: "closed on Mondays, Easter Sunday, 1 May, 25 December and 1 January", source: "https://www.visitlisboa.com/en/places/museum-of-the-counts-of-castro-guimaraes"}
+  visible: something
+  address: "Avenida Rei Humberto II de Itália, Parque Marechal Carmona, 2750 Cascais"
+  website: "https://www.visitlisboa.com/en/places/museum-of-the-counts-of-castro-guimaraes"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Museu_Condes_de_Castro_Guimarães"
+  stood: {from: "1902", source: "https://www.cascais-portugal.com/Attractions/Castro-Guimaraes-Museum-Cascais.html"}
+  picture: "Exterior of Palácio dos Condes de Castro Guimarães 67.jpg"
+kinds:
+  historic-houses: {}
+  architecture: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Museu_Condes_de_Castro_Guimarães"
+  - "https://en.wikivoyage.org/wiki/Cascais"
+  - "https://www.visitlisboa.com/en/places/museum-of-the-counts-of-castro-guimaraes"
+  - "https://www.visitlisboa.com/pt-pt/locais/museu-dos-condes-de-castro-guimaraes"
+  - "https://www.cascais-portugal.com/Attractions/Castro-Guimaraes-Museum-Cascais.html"
+unmodelled: []
+notes: |
+  A make-believe castle at the edge of the sea, with a tower that gave the house its first name, Torre de São Sebastião. The tobacco merchant Jorge O'Neill had it built; after his business failed the banker Castro Guimarães bought it.
+  The rooms keep their furniture and pictures, with Indo-Portuguese pieces, and the library has more than 25,000 books. Its treasure is a chronicle of King Afonso Henriques of the 16th century with an early coloured view of Lisbon.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cabo-da-roca
+ids: {wikidata: Q169175, osm: node/2696775247}
+statements:
+  name: Cabo da Roca
+  alias: [Cape Roca]
+  shape: point
+  location: {lat: 38.78083, lon: -9.50056}
+  placed_in: Portugal > Lisbon > Sintra
+  within: {value: sintra-cascais-natural-park, source: "https://pt.wikipedia.org/wiki/Cabo_da_Roca"}
+  access: {value: open, source: "https://www.cascais-portugal.com/Attractions/Cabo-da-Roca.html", note: "free and at any hour, by bus from Sintra and Cascais. The cliffs are steep and unstable and the wind is strong: never go beyond the fences. The lighthouse is visited 9:30-17:30, last entry 17:00, 5 EUR, with the panorama 10 EUR, 5 EUR for the young and 7.50 EUR over 65, by https://www.parquesdesintra.pt/pt/parques-monumentos/farol-do-cabo-da-roca/ and https://www.parquesdesintra.pt/pt/planear-a-visita/horarios-e-precos-2026/; it is shut on 24, 25 and 31 December and 1 January, by https://www.parquesdesintra.pt/pt/planear-a-visita/faqs/"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cabo_da_Roca"
+  picture: "Coasts of Cabo da Roca 13.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cabo_da_Roca"
+  - "https://pt.wikipedia.org/wiki/Cabo_da_Roca"
+  - "https://de.wikipedia.org/wiki/Cabo_da_Roca"
+  - "https://www.parquesdesintra.pt/pt/parques-monumentos/farol-do-cabo-da-roca/"
+  - "https://www.parquesdesintra.pt/pt/parques-monumentos/farol-do-cabo-da-roca/historia-1/"
+  - "https://www.cascais-portugal.com/Attractions/Cabo-da-Roca.html"
+  - "https://www.parquesdesintra.pt/pt/planear-a-visita/horarios-e-precos-2026/"
+  - "https://www.parquesdesintra.pt/pt/planear-a-visita/faqs/"
+unmodelled: []
+notes: |
+  The westernmost point of the European mainland, a bare granite headland whose cliffs drop more than 100 metres to the Atlantic. The place people stand on is at 140 metres.
+  A stone with a cross bears the line of Camões, "where the land ends and the sea begins".
+  The Romans called it Promontorium Magnum, and sailors the Rock of Lisbon. The lighthouse was ordered in 1758. One page of its keeper has the light burn from 1772, the other has the works begin only then. It has run by itself since 1990. By its keeper's page it is the second oldest of the Portuguese coast in one place and the third oldest in another.
+  It is windy and often in fog even in summer, and feels colder than Sintra or Cascais. A thick-leaved creeper, Carpobrotus edulis, planted by people of the place, has overrun its plants.

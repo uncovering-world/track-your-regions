@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hiking-serra-de-sintra
+statements:
+  name: Hiking in the Sintra Hills
+  alias: [Hiking the Serra de Sintra]
+  shape: none
+  is_class: true
+  placed_in: {value: Portugal > Lisbon > Sintra, source: "https://www.sintra-portugal.com/guides/walk-to-palacio-pena-castelo-mouros-sintra.html"}
+  held_at: {value: cultural-landscape-of-sintra, source: "https://www.parquesdesintra.pt/media/pspaaztf/brochura_percursos_pedestres.pdf", note: "the waymarked paths of the keeper's leaflet, from the old town up to the castle, Pena and Seteais"}
+  season_rule: {value: "All year; the hills are closed on days of high fire risk and of storm", source: "https://www.sintra-portugal.com/guides/walk-to-palacio-pena-castelo-mouros-sintra.html", note: "the parks give out the closures, as https://www.parquesdesintra.pt/pt/avisos/260703-encerramento-monumentos/ for 3-6 July 2026"}
+  access: {value: open, source: "https://www.sintra-portugal.com/guides/walk-to-palacio-pena-castelo-mouros-sintra.html", note: "the paths are free; the castle, Pena and the other parks each ask a ticket at their gate. Nothing is sold on the way up, so carry water; that of the fountains is not for drinking, by the leaflet"}
+  picture: "Serra de Sintra - Portugal (2454117249).jpg"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.sintra-portugal.com/guides/walk-to-palacio-pena-castelo-mouros-sintra.html"
+  - "https://www.parquesdesintra.pt/media/pspaaztf/brochura_percursos_pedestres.pdf"
+  - "https://www.parquesdesintra.pt/pt/avisos/260703-encerramento-monumentos/"
+  - "https://www.dn.pt/arquivo/diario-de-noticias/do-centro-de-sintra-ao-palacio-da-pena-sem-carros-a-vista-4801339.html"
+  - "https://en.wikipedia.org/wiki/Sintra_Mountains"
+unmodelled:
+  - fact: "The Sintra hills have many marked paths, among them those of Santa Maria, Seteais, Lapa and Vila Sassetti and those of the natural park"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Steep, shaded walking among granite boulders, moss and old trees, in hills that rise to 529 metres and stretch 16 kilometres to the ocean.
+  The usual walk is the path of Santa Maria, from the old town up to the Castle of the Moors and Pena: 1.77 kilometres and an hour by the keeper's leaflet, which calls it easy; a guide of Sintra calls it demanding and gives 55 minutes up and 30 down.
+  The path of Seteais is 2.41 kilometres and challenging, that of Lapa 1.45 and moderate. The way through the garden of Vila Sassetti, opened in 2015, is a little over a kilometre.
+  Bicycles and fires are forbidden on these paths. One keeps to them: the rocks are unstable, and children are to be watched.

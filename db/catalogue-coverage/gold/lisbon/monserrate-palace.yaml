@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: monserrate-palace
+ids: {wikidata: Q3175595, osm: way/146132549}
+statements:
+  name: Monserrate Palace
+  alias: [Palácio de Monserrate, Park and Palace of Monserrate, Parque e Palácio de Monserrate, Quinta de Monserrate]
+  shape: area
+  location: {lat: 38.79428, lon: -9.42071}
+  placed_in: Portugal > Lisbon > Sintra
+  within: {value: cultural-landscape-of-sintra, source: "https://www.parquesdesintra.pt/pt/parques-monumentos/parque-e-palacio-de-monserrate/historia/"}
+  construction:
+    - {from: "1789~", until: "1793", source: "https://www.parquesdesintra.pt/media/ulkh4ftc/plano-de-gestão-paisagem-cultural-sintra-2021-2026.pdf", note: "the neo-Gothic house of the merchant Gerard de Visme, whose walls and roofs were done by 1793; he rented the estate in 1789, by the Portuguese article in 1790. It was falling in by about 1840"}
+    - {from: "1863", until: "1865", source: "https://pt.wikipedia.org/wiki/Palácio_de_Monserrate", note: "the palace of today, for Francis Cook, on the foundations and some walls of the older house"}
+    - {from: "1863", until: "1929", source: "https://pt.wikipedia.org/wiki/Palácio_de_Monserrate", note: "the park"}
+  maker:
+    - {value: James Knowles, role: architect, source: "https://pt.wikipedia.org/wiki/Palácio_de_Monserrate", note: "engaged in 1858. The English article means James Thomas Knowles, 1806-1884; the keeper's plan and the Portuguese infobox mean his son"}
+    - {value: William Stockdale, role: designer, source: "https://www.parquesdesintra.pt/pt/parques-monumentos/parque-e-palacio-de-monserrate/historia/", note: "the park, whose plan is generally ascribed to him by the Portuguese article"}
+    - {value: William Neville, role: designer, source: "https://www.parquesdesintra.pt/pt/parques-monumentos/parque-e-palacio-de-monserrate/historia/", note: "botanist; the park"}
+    - {value: James Burt, role: designer, source: "https://www.parquesdesintra.pt/pt/parques-monumentos/parque-e-palacio-de-monserrate/historia/", note: "master gardener; the park"}
+  use:
+    - {value: summer residence, from: "1865", until: "1947", source: "https://pt.wikipedia.org/wiki/Palácio_de_Monserrate", note: "of the Cook family"}
+    - {value: museum, from: "2010", source: "https://www.parquesdesintra.pt/pt/parques-monumentos/parque-e-palacio-de-monserrate/historia/", note: "the palace, opened to visitors again in that year; its rooms were restored until 2016"}
+  access: {value: open, source: "https://www.parquesdesintra.pt/pt/parques-monumentos/parque-e-palacio-de-monserrate/", note: "the park 9:00-19:00, last entry 18:00; the palace 9:30-18:00, last entry 17:30; 12 EUR, 10 EUR for the young of 6-17 and over 65, 33 EUR for a family (page of December 2026; 15 EUR from 2027). Under 6 free, and from 1 January 2027 everybody under 18, by https://www.parquesdesintra.pt/pt/sobre-nos/noticias/entradas-gratuitas-para-menores-de-18-anos-em-vigor-a-partir-de-janeiro-de-2027/. Residents of Portugal come in free on Sundays and national holidays, disabled visitors at 50% off with a companion free, by https://www.parquesdesintra.pt/pt/planear-a-visita/faqs/. The roofs are being repaired until the first quarter of 2027 under scaffolding and a temporary cover, and the palace stays open. Dogs are welcome in the park. Buses 435 and 1253"}
+  season_rule: {value: "shut on 24, 25 and 31 December and 1 January, and on days of storm or of high fire risk in the hills", source: "https://www.parquesdesintra.pt/pt/planear-a-visita/faqs/", note: "in 2026 from 28 January to 7 February, on 3-6 July and on 11 November, by https://www.parquesdesintra.pt/pt/avisos/260128-depressao-kristin/, https://www.parquesdesintra.pt/pt/avisos/260703-encerramento-monumentos/ and https://www.parquesdesintra.pt/pt/avisos/261111-encerramento-monumentos/"}
+  visible: something
+  website: "https://www.parquesdesintra.pt/pt/parques-monumentos/parque-e-palacio-de-monserrate/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Monserrate_Palace"
+  stood: {from: "1865", source: "https://pt.wikipedia.org/wiki/Palácio_de_Monserrate"}
+  picture: "Palácio Monserrate (1).jpg"
+  outline: {osm: relation/16926328}
+kinds:
+  palaces-and-residences: {}
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Monserrate_Palace"
+  - "https://pt.wikipedia.org/wiki/Palácio_de_Monserrate"
+  - "https://de.wikipedia.org/wiki/Palácio_de_Monserrate"
+  - "https://www.parquesdesintra.pt/pt/parques-monumentos/parque-e-palacio-de-monserrate/"
+  - "https://www.parquesdesintra.pt/pt/parques-monumentos/parque-e-palacio-de-monserrate/historia/"
+  - "https://www.parquesdesintra.pt/pt/avisos/obras-de-requalificacao-no-palacio-de-monserrate/"
+  - "https://www.parquesdesintra.pt/pt/avisos/260128-depressao-kristin/"
+  - "https://www.parquesdesintra.pt/pt/planear-a-visita/horarios-e-precos/"
+  - "https://www.parquesdesintra.pt/pt/planear-a-visita/horarios-e-precos-2026/"
+  - "https://www.parquesdesintra.pt/pt/planear-a-visita/faqs/"
+  - "https://www.parquesdesintra.pt/pt/sobre-nos/noticias/entradas-gratuitas-para-menores-de-18-anos-em-vigor-a-partir-de-janeiro-de-2027/"
+  - "https://www.parquesdesintra.pt/pt/avisos/261111-encerramento-monumentos/"
+  - "https://www.parquesdesintra.pt/pt/avisos/260703-encerramento-monumentos/"
+  - "https://www.parquesdesintra.pt/media/ulkh4ftc/plano-de-gestão-paisagem-cultural-sintra-2021-2026.pdf"
+unmodelled:
+  - fact: "The Arch of Vathek and the great cascade of the park are attributed to William Beckford, who rented the estate in the 1790s"
+    class: attributed-maker
+    missing: "a maker held by attribution only"
+notes: |
+  A summer palace of Gothic, Indian and Moorish forms in a park of 33 hectares by the Portuguese article and 50 by the plan of its keeper, planted by regions of the world: a valley of tree ferns from Australia, a garden of Mexico and one of Japan.
+  In 1540 a chapel of Our Lady of Montserrat was built here, which gave the place its name. The earthquake of 1755 left the houses unfit to live in.
+  The writer William Beckford rented the estate from 1793 or 1794 and began a landscaped garden. Byron saw it in ruins in 1809 and wrote of it in Childe Harold's Pilgrimage.
+  The English merchant Francis Cook rented it in 1856 and bought it in 1863. The family sold it in 1947 and lost its collections at auction; the state bought it in 1949. It has been a Property of Public Interest since 1978, and Parques de Sintra has run it since 2000.

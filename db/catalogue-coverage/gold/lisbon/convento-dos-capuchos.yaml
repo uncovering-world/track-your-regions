@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: convento-dos-capuchos
+ids: {wikidata: Q1129421, osm: way/172868730}
+statements:
+  name: Convent of the Capuchos
+  alias: [Convento dos Capuchos, Convento da Cortiça, Cork Convent, Convento de Santa Cruz da Serra de Sintra]
+  shape: point
+  location: {lat: 38.7844, lon: -9.43817}
+  placed_in: Portugal > Lisbon > Sintra
+  within: {value: cultural-landscape-of-sintra, source: "https://www.parquesdesintra.pt/pt/parques-monumentos/convento-dos-capuchos/historia/"}
+  founded: {from: "1560", source: "https://www.parquesdesintra.pt/pt/parques-monumentos/convento-dos-capuchos/historia/", note: "by Álvaro de Castro, for a vow of his father João de Castro"}
+  construction:
+    - {from: "1560", until: "", source: "https://www.parquesdesintra.pt/pt/parques-monumentos/convento-dos-capuchos/historia/"}
+    - {from: "1578", until: "1580", source: "https://en.wikipedia.org/wiki/Convent_of_the_Capuchos_(Sintra)", note: "the chapel of Santo António and the wall round the convent, for Cardinal Henry"}
+  maker:
+    - {value: Pedro de Antória, role: architect, source: "https://pt.wikipedia.org/wiki/Convento_dos_Capuchos_(Sintra)", note: "a Franciscan friar"}
+    - {value: William Burnett, role: artist, source: "https://en.wikipedia.org/wiki/Convent_of_the_Capuchos_(Sintra)", note: "a carving on the steps to the chapel of Santo António, made between 1830 and 1837"}
+  use: {value: monastery, from: "1560", until: "1834", source: "https://www.parquesdesintra.pt/pt/parques-monumentos/convento-dos-capuchos/historia/", note: "of Franciscan friars, until the orders were dissolved"}
+  not_in_worship: {from: "1834", source: "https://www.parquesdesintra.pt/pt/parques-monumentos/convento-dos-capuchos/historia/", note: "left empty then, and a monument to visit today"}
+  closure:
+    - {from: "1998", until: "2001-06-01", source: "https://en.wikipedia.org/wiki/Convent_of_the_Capuchos_(Sintra)", note: "for its decay and after thefts"}
+    - {from: "2025-03-19", until: "2025-07", source: "https://www.parquesdesintra.pt/en/about-us/news/reopening-of-the-convent-of-the-capuchos-after-storm-martinho-july-2025/", note: "after storm Martinho blocked the roads of the hills. The page, of 4 July, has it open again that week"}
+    - {from: "2026-01-28", until: "", source: "https://www.parquesdesintra.pt/pt/avisos/260128-depressao-kristin/", note: "after storm Kristin; still shut on 27 February 2026 and open again by 13 June, by https://www.parquesdesintra.pt/pt/avisos/260613-encerramento-monumentos/; no page read gives the day"}
+  access: {value: open, source: "https://www.parquesdesintra.pt/pt/parques-monumentos/convento-dos-capuchos/", note: "9:00-17:30, last entry 17:00; 11 EUR, 9 EUR for the young of 6-17 and over 65, 29 EUR for a family (page of December 2026; 15 EUR from 2027). Under 6 free, and from 1 January 2027 everybody under 18, by https://www.parquesdesintra.pt/pt/sobre-nos/noticias/entradas-gratuitas-para-menores-de-18-anos-em-vigor-a-partir-de-janeiro-de-2027/. Residents of Portugal come in free on Sundays and national holidays, disabled visitors at 70% off with a companion free, by https://www.parquesdesintra.pt/pt/planear-a-visita/faqs/. No bus goes to the door: line 1253 stops about 40 minutes away on foot"}
+  season_rule: {value: "shut on 24, 25 and 31 December and 1 January, and on days of storm or of high fire risk in the hills", source: "https://www.parquesdesintra.pt/pt/planear-a-visita/faqs/", note: "in 2026 on 3-6 July, 24 September and 11 November, by https://www.parquesdesintra.pt/pt/avisos/260703-encerramento-monumentos/, https://www.parquesdesintra.pt/pt/avisos/260924-encerramento-cc/ and https://www.parquesdesintra.pt/pt/avisos/261111-encerramento-monumentos/"}
+  visible: something
+  website: "https://www.parquesdesintra.pt/pt/parques-monumentos/convento-dos-capuchos/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Convent_of_the_Capuchos_(Sintra)"
+  stood: {from: "156X", source: "https://www.parquesdesintra.pt/pt/parques-monumentos/convento-dos-capuchos/historia/", note: "begun in 1560; no page read says when its first building was done"}
+  picture: "Capuchos 3.jpg"
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Convent_of_the_Capuchos_(Sintra)"
+  - "https://pt.wikipedia.org/wiki/Convento_dos_Capuchos_(Sintra)"
+  - "https://de.wikipedia.org/wiki/Convento_dos_Capuchos_Sintra"
+  - "https://www.parquesdesintra.pt/pt/parques-monumentos/convento-dos-capuchos/"
+  - "https://www.parquesdesintra.pt/pt/parques-monumentos/convento-dos-capuchos/historia/"
+  - "https://www.parquesdesintra.pt/pt/sobre-nos/projetos/restauro-do-convento-dos-capuchos/"
+  - "https://www.parquesdesintra.pt/en/about-us/news/reopening-of-the-convent-of-the-capuchos-after-storm-martinho-july-2025/"
+  - "https://www.rtp.pt/noticias/cultura/convento-dos-capuchos-em-sintra-ja-reabriu-ao-publico_n1666890"
+  - "https://www.parquesdesintra.pt/pt/avisos/260128-depressao-kristin/"
+  - "https://www.parquesdesintra.pt/pt/avisos/260703-encerramento-monumentos/"
+  - "https://www.parquesdesintra.pt/pt/avisos/260924-encerramento-cc/"
+  - "https://www.parquesdesintra.pt/pt/planear-a-visita/horarios-e-precos/"
+  - "https://www.parquesdesintra.pt/pt/planear-a-visita/horarios-e-precos-2026/"
+  - "https://www.parquesdesintra.pt/pt/planear-a-visita/faqs/"
+  - "https://www.parquesdesintra.pt/pt/sobre-nos/noticias/entradas-gratuitas-para-menores-de-18-anos-em-vigor-a-partir-de-janeiro-de-2027/"
+  - "https://www.parquesdesintra.pt/pt/avisos/261111-encerramento-monumentos/"
+  - "https://www.parquesdesintra.pt/pt/avisos/260613-encerramento-monumentos/"
+unmodelled:
+  - fact: "Friar Honório lived in penance in a small cave of the grounds and died here in 1596"
+    class: person-tie
+    missing: "a person's tie to a place he lived and died in"
+notes: |
+  A tiny Franciscan convent among rocks and boulders in the woods, many of its rooms, doors and windows covered in cork. The friars' eight cells are tiny and have small doors.
+  Philip II of Spain, by then king of Portugal too, came in 1581 and said that of all his realm two things pleased him most, the Escorial for being so rich and this convent for being so poor.
+  Friar Honório is said to have spent his last three decades in the cave and to have lived to a hundred. Walls outside the chapel of Senhor Morto were painted in 1610.
+  Francis Cook of Monserrate bought it in 1873 and the state in 1949. Parques de Sintra has run it since 2000 and restored it from 2013 on, which won a Europa Nostra prize in 2022. It has been a Property of Public Interest since 1948.
+  There is no more worship, and no page read asks for any dress.

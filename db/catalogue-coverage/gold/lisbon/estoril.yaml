@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: estoril
+ids: {wikidata: Q193305, osm: relation/6519609}
+statements:
+  name: Estoril
+  shape: area
+  location: {lat: 38.70571, lon: -9.39773}
+  placed_in: Portugal > Lisbon > Cascais
+  access: {value: open, source: "https://de.wikipedia.org/wiki/Estoril", note: "about 40 minutes by the coast railway from Lisbon's Cais do Sodré"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Estoril"
+  picture: "View on Estoril and Cascais 2012.jpg"
+  outline: {osm: relation/6519609}
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Estoril"
+  - "https://pt.wikipedia.org/wiki/Estoril"
+  - "https://de.wikipedia.org/wiki/Estoril"
+  - "https://sintracascaissesimbra.com/estoril-portugal.html"
+unmodelled:
+  - fact: "The chess champion Alexander Alekhine died in Estoril in 1946, and Miklós Horthy, once regent of Hungary, lived here in exile until his death in 1957"
+    class: person-tie
+    missing: "a person's tie to a town he lived or died in"
+notes: |
+  The elegant seaside resort beside Cascais: palm gardens that run from the casino down to the beach of Tamariz, grand hotels and villas.
+  The place is old, and a lord of Estoril is named in 1256, but the resort is the work of Fausto de Figueiredo and Augusto Carreira de Sousa, whose plan is of 1913. No page dates a founding of the town, so it states none.
+  Portugal was neutral in the Second World War, and spies, refugees and dethroned kings met here. Ian Fleming, who stayed at the Hotel Palácio, drew on it for James Bond. Juan de Borbón, Umberto II of Italy and Carol II of Romania lived here in exile.
+  Estoril was a parish of its own from 1915 to 2013 and is now one with Cascais. It is officially neither a city nor a town.

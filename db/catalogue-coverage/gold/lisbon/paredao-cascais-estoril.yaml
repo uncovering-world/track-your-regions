@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: paredao-cascais-estoril
+statements:
+  name: Cascais to Estoril seafront promenade
+  alias: [Paredão, Paredão de Cascais]
+  shape: line
+  length_km: {value: 3, source: "https://www.cascais-portugal.com/Attractions/cascais-to-estoril-promenade-walk.html", note: "from Cascais to the beach of Azarujinha in São João do Estoril; Estoril is about halfway"}
+  placed_in: Portugal > Lisbon > Cascais
+  access: {value: open, source: "https://www.cascais-portugal.com/Attractions/cascais-to-estoril-promenade-walk.html", note: "free and flat, for all ages; no cycling. Steep steps lead up at the Azarujinha end, and there is a ramp at the beach of Poça. It is lit at night between Tamariz and Cascais, by https://lisbonlisboaportugal.com/lisbon-beaches/Praia-Tamariz-Beach-Cascais.html"}
+  visible: something
+  picture: "Estoril Praia do Tamariz (53888188891).jpg"
+  line: [{osm: way/495845273}, {osm: way/495845276}, {osm: way/545544484}, {osm: way/1138379603}, {osm: way/1138379604}]
+kinds:
+  hiking-trails-and-walks: {}
+  squares-and-streets: {}
+sources:
+  - "https://www.cascais-portugal.com/Attractions/cascais-to-estoril-promenade-walk.html"
+  - "https://lisbonlisboaportugal.com/lisbon-beaches/Praia-Tamariz-Beach-Cascais.html"
+  - "https://en.wikivoyage.org/wiki/Cascais"
+  - "https://www.dn.pt/local-geral/cmara-de-cascais-aprova-adjudicao-da-obra-de-reabilitao-do-paredo"
+unmodelled: []
+notes: |
+  A paved walk on the sea wall, past the small beaches between Cascais and São João do Estoril, with cafés and villas along it. From Tamariz to Cascais it is 1.7 kilometres and takes 25 to 30 minutes. The coast railway runs beside it, so one can walk one way and ride back.
+  On 24 February 2026 the council of Cascais gave out the contract to strengthen and widen the wall as far as Azarujinha and to light it, for more than 16 million euros. No page read says that the works have begun or that a stretch is shut in December 2026.
+  No page read says when the promenade was built.
