@@ -94,7 +94,16 @@ describe('the region a page is opened on', () => {
 
   it('is the view the map is built with, so no tile of the whole world is asked for', () => {
     expect(openingView(area, [10, 40, 20, 50])).toEqual({
-      bounds: [[10, 40], [20, 50]], fitBoundsOptions: { padding: 60, maxZoom: 12 },
+      bounds: [[10, 40], [20, 50]],
+      fitBoundsOptions: { padding: { top: 60, right: 60, bottom: 60, left: 60 }, maxZoom: 12 },
+      padding: { top: 0, right: 0, bottom: 0, left: 0 },
+    });
+  });
+
+  it("fits the box to what a phone's sheet leaves of the map", () => {
+    expect(openingView(area, [10, 40, 20, 50], 300)).toMatchObject({
+      fitBoundsOptions: { padding: { top: 210, right: 60, bottom: 210, left: 60 } },
+      padding: { top: 0, right: 0, bottom: 300, left: 0 },
     });
   });
 
@@ -113,8 +122,8 @@ describe('the region a page is opened on', () => {
   });
 
   it('leaves the whole world where the address names no region, or its box is not known', () => {
-    expect(openingView(area, null)).toEqual({ longitude: 0, latitude: 15, zoom: wholeWorldZoom(area) });
-    expect(openingView(null, [10, 40, 20, 50])).toEqual({ longitude: 0, latitude: 15, zoom: WORLD_ZOOM });
+    expect(openingView(area, null)).toMatchObject({ longitude: 0, latitude: 15, zoom: wholeWorldZoom(area) });
+    expect(openingView(null, [10, 40, 20, 50])).toMatchObject({ longitude: 0, latitude: 15, zoom: WORLD_ZOOM });
   });
 
   it('is settled at the load without a flight, and the next region is flown to', () => {

@@ -1,11 +1,11 @@
 /**
- * The map screen's frame at a phone's width and at a laptop's (#2784, ADR-0314): the map above the
- * panel at 390 px, each across the page, and the panel beside the map above the phone breakpoint.
+ * The map screen's frame at a phone's width and at a laptop's (#2784, ADR-0314): the panel as a
+ * sheet over the map at 390 px, and beside the map above the phone breakpoint.
  * Read off the styles the page computes at each width, since the layout is the media query's.
  */
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router';
 import { ThemeProvider } from '@mui/material/styles';
@@ -15,6 +15,7 @@ import type { Region } from '../types';
 const { navState } = vi.hoisted(() => ({
   navState: {
     selectedRegion: { id: 9001, name: 'Testland', worldViewId: 5 } as Region,
+    selectedDivision: null as { id: number; name: string } | null,
     worldViews: [{ id: 5, name: 'Administrative', isDefault: false }],
     isLoading: false,
   },
@@ -33,17 +34,23 @@ import { MainDisplay } from './MainDisplay';
 
 type HappyWindow = Window & { happyDOM: { setViewport: (size: { width: number; height: number }) => void } };
 
-function openAt(width: number) {
+function openPage(width: number) {
   (window as unknown as HappyWindow).happyDOM.setViewport({ width, height: 844 });
-  render(
+  const client = new QueryClient();
+  const page = () => (
     <ThemeProvider theme={createAppTheme('light')}>
       <MemoryRouter initialEntries={['/wv/5/r/9001-testland']}>
-        <QueryClientProvider client={new QueryClient()}><MainDisplay /></QueryClientProvider>
+        <QueryClientProvider client={client}><MainDisplay /></QueryClientProvider>
       </MemoryRouter>
-    </ThemeProvider>,
+    </ThemeProvider>
   );
-  const panel = screen.getByTestId('panel').parentElement as HTMLElement;
-  return { frame: getComputedStyle(panel.parentElement as HTMLElement), panel: getComputedStyle(panel) };
+  const { rerender } = render(page());
+  return { again: () => rerender(page()) };
+}
+
+function openAt(width: number) {
+  openPage(width);
+  return getComputedStyle(screen.getByTestId('panel').closest('[data-sheet]') as HTMLElement);
 }
 
 describe('the map screen', () => {
@@ -51,15 +58,28 @@ describe('the map screen', () => {
     (window as unknown as HappyWindow).happyDOM.setViewport({ width: 1024, height: 768 });
   });
 
-  it('puts the map above the panel on a phone, and the panel across the page', () => {
-    const { frame, panel } = openAt(390);
-    expect(frame.flexDirection).toBe('column-reverse');
-    expect(panel.width).toBe('100%');
+  it('lays the panel over the map as a sheet on a phone, across the page', () => {
+    const panel = openAt(390);
+    expect(panel.position).toBe('absolute');
+    expect(panel.height).toBe('62%');
   });
 
-  it('puts the panel beside the map on a laptop, at a width of its own', () => {
-    const { frame, panel } = openAt(1280);
-    expect(frame.flexDirection).toBe('row');
-    expect(panel.width).not.toBe('100%');
+  it('keeps the keyboard off a map the sheet covers whole, until a region or a division is found', () => {
+    const { again } = openPage(390);
+    const map = () => document.querySelector('[data-map-area]') as HTMLElement;
+    const grip = () => document.querySelector('[data-sheet-grip]') as HTMLElement;
+    expect(map().hasAttribute('inert')).toBe(false);
+    fireEvent.click(grip());
+    expect(map().hasAttribute('inert')).toBe(true);
+
+    navState.selectedDivision = { id: 77, name: 'Hallstatt' };
+    again();
+    expect(map().hasAttribute('inert')).toBe(false);
+    navState.selectedDivision = null;
+  });
+
+  it('puts the panel beside the map on a laptop', () => {
+    const panel = openAt(1280);
+    expect(panel.position).not.toBe('absolute');
   });
 });

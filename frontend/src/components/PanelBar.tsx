@@ -19,7 +19,7 @@ import { Search } from './Search';
  */
 export function PanelBar() {
   return (
-    <Box component="header" sx={{ display: 'flex', alignItems: 'center', gap: 1, flexShrink: 0, px: { xs: 1, sm: 2 }, pt: 1.5, pb: 1 }}>
+    <Box component="header" data-panel-bar="" sx={{ display: 'flex', alignItems: 'center', gap: 1, flexShrink: 0, px: { xs: 1, sm: 2 }, pt: 1.5, pb: 1 }}>
       <Typography component="h1" sx={SCREEN_READER_ONLY}>Track Your Regions</Typography>
       <SiteMenu />
       <Box sx={{ flex: 1, minWidth: 0 }}><Search /></Box>

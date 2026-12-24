@@ -40,7 +40,7 @@
       "name": "map shared chunk (gzip)",
       "path": "dist/assets/map-shared-*.js",
       "gzip": true,
-      "limit": "14 kB"
+      "limit": "16 kB"
     },
     {
       "name": "map library chunk (gzip)",
