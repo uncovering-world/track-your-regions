@@ -58,6 +58,7 @@ import { namesOfPeople } from './personNames.js';
 import { photoWord } from './photoLives.js';
 import { photosKept } from './photoStore.js';
 import { pictureOf } from './picture.js';
+import { refreshPortraits } from '../places/personPortraits.js';
 import { whoTheyWere, type WhoTheyWere } from '../places/whoTheyWere.js';
 import { readPairs, type ReadOptions } from './reading.js';
 import { databaseReadings } from './readingStore.js';
@@ -302,6 +303,7 @@ export function lifeMarkersSource(joinMarkers: JoinMarkers): SyncServiceConfig<C
     recomputesMembership: true,
     fetchItems: progress => fetchMarkers(state, progress, joinMarkers),
     processItem: (chosen, _progress, context) => writeMarker(state, chosen, context),
+    afterItems: refreshPortraits,
     getItemName: chosen => lifePlaceName(subjectsOf(chosen, state)) ?? chosen.marker.ref,
     getItemId: ({ marker }) => marker.ref,
   };

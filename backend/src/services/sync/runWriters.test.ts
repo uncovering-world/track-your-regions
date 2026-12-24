@@ -29,7 +29,7 @@ const FACT_TABLES = [
   'experience_makers', 'experience_subjects', 'experience_subject_lines', 'place_periods', 'record_periods',
   'experience_treasure_periods', 'experience_treasure_period_views', 'experience_relations', 'experience_relation_periods',
   'place_seasons', 'record_listings', 'record_heritage_inscriptions', 'record_danger_periods', 'record_geometries',
-  'record_addresses',
+  'record_addresses', 'person_portraits',
 ];
 
 /** The writers the gate decides for, each with the function that asks it. */
@@ -111,6 +111,7 @@ const OUTSIDE: Record<string, string> = {
   'osm/placesOutlines.ts:readPlacesOutlines': VIEW,
   'services/dumps/osm/layerBuild.ts:linesFrom': VIEW,
   'lifeMarkers/service.ts:writeMarker': 'the map\'s address of a marker, which follows from the position already accepted and never waits (ADR-0312 decision 3)',
+  'places/personPortraits.ts:refreshPortraits': 'a famous person\'s portrait, which is no fact of a place and waits for nobody (ADR-0313 decision 5)',
 };
 
 interface Fn {

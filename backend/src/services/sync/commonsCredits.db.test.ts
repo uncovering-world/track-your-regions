@@ -96,4 +96,14 @@ describe('who took a run\'s pictures', () => {
     await creditsForRun(files, makeProgress({}));
     expect(asked()[0]).toEqual([...files].reverse().slice(0, CREDITS_RENEWED_PER_RUN));
   });
+
+  it('renews no more than that in a run that asks twice, for its places and then for its people', async () => {
+    const files = Array.from({ length: CREDITS_RENEWED_PER_RUN + 2 }, (_, n) => at(`${n}.jpg`));
+    await pool.query("INSERT INTO workbench.commons_credits (image_url, credit, read_at) SELECT url, NULL, now() - interval '400 days' FROM unnest($1::text[]) AS u(url)", [files]);
+    commonsSays({});
+    const run = makeProgress({});
+    await creditsForRun(files.slice(0, 1), run);
+    await creditsForRun(files.slice(1), run);
+    expect(asked().map(urls => urls.length)).toEqual([1, CREDITS_RENEWED_PER_RUN - 1]);
+  });
 });

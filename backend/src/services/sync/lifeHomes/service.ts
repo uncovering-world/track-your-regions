@@ -33,6 +33,7 @@ import { creditsForRun } from '../commonsCredits.js';
 import { creditToWrite, readStoredCredits, type ImageCredit, type StoredCredit } from '../imageCredit.js';
 import { upsertExperienceRecord } from '../experienceUpsert.js';
 import { liveSparql } from '../landmarkSyncService.js';
+import { refreshPortraits } from '../places/personPortraits.js';
 import { whoTheyWere, type WhoTheyWere } from '../places/whoTheyWere.js';
 import { latestArticles } from '../../dumps/houseArticles/articleTables.js';
 import { subsetPlacedPoolOfIds } from '../subset/publicArt.js';
@@ -294,6 +295,7 @@ export function lifeHomesSource(joinMarkers: JoinMarkers): SyncServiceConfig<Wri
     recomputesMembership: true,
     fetchItems: progress => fetchHomes(state, progress),
     processItem: (home, _progress, context) => writeHome(state, home, context),
+    afterItems: refreshPortraits,
     getItemName: ({ facts }) => facts.label,
     getItemId: ({ place }) => place.item,
   };

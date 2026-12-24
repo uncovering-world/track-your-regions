@@ -45,6 +45,7 @@ const BORDER_ANSWER_WRITE = /^experience_border_answers is written by its writer
 const BORDER_LEAVES_WRITE = /^experience_border_leaves is written by placement only/;
 const VIEW_WRITE = /^record_geometries is written by its writer module only/;
 const ADDRESS_WRITE = /^record_addresses is written by its writer module only/;
+const PORTRAIT_WRITE = /^person_portraits is written by its writer module only/;
 const VISIT_WRITE = /^user_visits, user_visit_trips and separated_visit_questions are written by their writer module only/;
 
 describe('the catalogue lint rules', () => {
@@ -321,6 +322,14 @@ describe('the catalogue lint rules', () => {
     ['a read', 'export const q = `SELECT text FROM record_addresses WHERE record_id = $1`;\n', 'src/services/sync/lifeMarkers/service.ts', ADDRESS_WRITE, false],
   ])('keeps the addresses to their writer (ADR-0312): %s', async (_, code, file, rule, refused) => {
     expect((await reported(code, file)).some(m => rule.test(m))).toBe(refused);
+  });
+
+  it.each([
+    ['a portrait written by a run', 'export const q = `INSERT INTO person_portraits (item) VALUES ($1)`;\n', 'src/services/sync/places/personPortraits.ts', true],
+    ['the portraits\' writer', 'export const q = `DELETE FROM person_portraits WHERE item = $1`;\n', 'src/db/personPortraitWriter.ts', false],
+    ['a read', 'export const q = `SELECT image_url FROM person_portraits WHERE item = $1`;\n', 'src/services/sync/places/personPortraits.ts', false],
+  ])('keeps the portraits to their writer (ADR-0313): %s', async (_, code, file, refused) => {
+    expect((await reported(code, file)).some(m => PORTRAIT_WRITE.test(m))).toBe(refused);
   });
 
   it.each([
