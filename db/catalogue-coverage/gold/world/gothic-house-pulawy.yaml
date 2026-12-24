@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q16540618}
+statements:
+  name: Gothic House, Puławy
+  alias: [Dom Gotycki w Puławach]
+  shape: point
+  location: {lat: 51.4112, lon: 21.9631}
+  placed_in: Poland > Lublin Voivodeship > Puławy
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gothic_House_(Puławy)"
+  - "https://pl.wikipedia.org/wiki/Dom_Gotycki_w_Puławach"
+notes: |
+  In the gold for the Lady with an Ermine, shown here in Izabela Czartoryska's museum from 1809.

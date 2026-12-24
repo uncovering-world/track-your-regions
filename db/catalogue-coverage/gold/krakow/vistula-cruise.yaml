@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vistula-cruise
+statements:
+  name: Boat Trip on the Vistula
+  alias: [Vistula cruise, Rejsy po Wiśle]
+  shape: none
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  held_at: {value: vistula-boulevards, source: "https://www.krakow.pl/turystyka/1705,artykul,rejsy-po-wisle.html", note: "the wharf Wawel at 3 Bulwar Czerwieński, by the Grunwaldzki Bridge and near the Dragon's Den; other boats leave from below the dragon and from across the Sheraton hotel"}
+  season_rule: {value: "From May to September", source: "https://www.krakow.pl/turystyka/1705,artykul,rejsy-po-wisle.html"}
+  season: "open:05-01/09-30"
+  picture: "Kraków - barka Nimfa na Wiśle (01) - DSC06345 v2.jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Kraków"
+  - "https://www.krakow.pl/turystyka/1705,artykul,rejsy-po-wisle.html"
+unmodelled: []
+notes: |
+  Excursion boats of several owners sail from the wharves below Wawel: for an hour through the city, or for longer up the river to the abbey of Tyniec, about five hours with a
+  visit there. One of them is a paddle boat; some give concerts and trips at night.
+  Whether they still sail is not known: the city's page of 14 March 2023 is the last dated word, and it gives no price. No page read tells of trips in December.
+  The water tram, a line with stops and a ticket of its own, is krakow-water-tram.

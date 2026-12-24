@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: old-theatre
+ids: {wikidata: Q9344362}
+statements:
+  name: Helena Modrzejewska National Old Theatre
+  alias: [Old Theatre, Stary Theatre, National Stary Theatre, Narodowy Stary Teatr im. Heleny Modrzejewskiej, Stary Teatr]
+  shape: point
+  location: {lat: 50.06321, lon: 19.93545}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Jagiellońska 5, Kraków"
+  within: {value: historic-centre-of-krakow, source: "https://en.wikipedia.org/wiki/Helena_Modrzejewska_National_Old_Theatre", note: "5 Jagiellońska Street, in the Old Town"}
+  founded: {from: "1781-10-17", source: "https://stary.pl/en/about-the-theatre/", note: "the day the city gave Mateusz Witkowski leave to play; until 1799 the theatre was in the Spiski Palace on the Main Market Square"}
+  stood: {from: "1799", source: "https://stary.pl/en/about-the-theatre/", note: "the same theatre house ever since, with numerous reconstructions; thoroughly rebuilt in 1903-1906. The year is the Polish article's"}
+  construction:
+    - {from: "1798", until: "1799", source: "https://stary.pl/en/about-the-theatre/", note: "two houses of Jacek Kluszewski's made into a theatre; the year it moved in is the Polish article's"}
+    - {from: "1841", until: "1843", source: "https://pl.wikipedia.org/wiki/Stary_Teatr_im._Heleny_Modrzejewskiej_w_Krakowie", note: "the years the article gives for the end of the building"}
+    - {from: "1903", until: "1906", source: "https://pl.wikipedia.org/wiki/Stary_Teatr_im._Heleny_Modrzejewskiej_w_Krakowie", note: "thoroughly rebuilt in the style of the Secession"}
+  maker:
+    - {value: Franciszek Mączyński, role: architect, source: "https://pl.wikipedia.org/wiki/Franciszek_Mączyński", note: "the rebuilding of 1903-1906"}
+    - {value: Tadeusz Stryjeński, role: architect, source: "https://pl.wikipedia.org/wiki/Franciszek_Mączyński", note: "the same, with him"}
+  use:
+    - {value: theatre, from: "1799", until: "1893", source: "https://pl.wikipedia.org/wiki/Stary_Teatr_im._Heleny_Modrzejewskiej_w_Krakowie", note: "in that year the company moved to the new Municipal Theatre; afterwards only plays for an occasion were given here"}
+    - {value: theatre, from: "1945", source: "https://pl.wikipedia.org/wiki/Stary_Teatr_im._Heleny_Modrzejewskiej_w_Krakowie", note: "a theatre of its own since 1954, named after Helena Modrzejewska since 1956, a national theatre since 1991"}
+    - {value: museum, from: "2016", source: "https://en.wikipedia.org/wiki/Helena_Modrzejewska_National_Old_Theatre", note: "MICET, an interactive museum of the theatre, in the cellars"}
+  access: {value: open, source: "https://stary.pl/en/tickets/", note: "by ticket for a play; the calendar has plays through December 2026, January and February 2027. The box office at 1 Jagiellońska Street is open Tuesday to Saturday 11:00-19:00 and on Sundays an hour before a play; pensioners, pupils, students and people with disabilities pay a reduced price, and on the first Thursday of a month every ticket of that month costs 50 złoty (PLN) (December 2026). No page read gives the box office's hours at Christmas and New Year"}
+  visible: something
+  website: "https://stary.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Helena_Modrzejewska_National_Old_Theatre"
+  picture: "National Old Theatre, 5 Jagiellońska Street, Old Town, Kraków, Poland.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Helena_Modrzejewska_National_Old_Theatre"
+  - "https://pl.wikipedia.org/wiki/Stary_Teatr_im._Heleny_Modrzejewskiej_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Altes_Theater_Helena_Modrzejewska"
+  - "https://pl.wikipedia.org/wiki/Franciszek_Mączyński"
+  - "https://pl.wikipedia.org/wiki/Tadeusz_Stryjeński"
+  - "https://stary.pl/en/about-the-theatre/"
+  - "https://stary.pl/en/tickets/"
+  - "https://stary.pl/en/repertoire/calendar/"
+  - "https://stary.pl/en/contact/"
+  - "https://krakow.travel/en/17800-krakow-stary-national-theatre"
+unmodelled: []
+notes: |
+  One of the oldest public stages in Poland, at the corner of Jagiellońska Street and Szczepański Square, named after the actress who first played here in 1865 and
+  went on to Shakespeare in Europe and America. After the war Konrad Swinarski, Andrzej Wajda and Jerzy Jarocki directed here.
+  The museum in the cellars is MICET. A small stage of the same company is at 21 Starowiślna Street. At the turn of the 1920s and 1930s the city's drama school was in the house.

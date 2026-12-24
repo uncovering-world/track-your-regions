@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: franciscan-church
+ids: {wikidata: Q1328725}
+statements:
+  name: Franciscan Church
+  alias: [Basilica of St Francis of Assisi, Bazylika św. Franciszka z Asyżu, Kościół Franciszkanów]
+  shape: point
+  location: {lat: 50.05913, lon: 19.93573}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Franciszkańska 2, Kraków"
+  within: {value: historic-centre-of-krakow, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "All Saints' Square, in the Old Town"}
+  stood: {from: "1269", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "consecrated that year; the friars' page has it in use by 1249"}
+  construction:
+    - {from: "1260~", until: "1270~", source: "https://franciszkanska.pl/historia_fr/wybrane_zabytki/", note: "the sacristy"}
+    - {until: "1300~", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "the nave joined to the cross of the first church, at the end of the 13th century or the beginning of the 14th"}
+    - {until: "1401", source: "https://franciszkanska.pl/historia_fr/wybrane_zabytki/", note: "the chancel made longer"}
+    - {from: "1420", until: "1436", source: "https://franciszkanska.pl/historia_fr/wybrane_zabytki/", note: "the nave rebuilt as a hall of two aisles; consecrated again in 1436"}
+    - {until: "1439", source: "https://franciszkanska.pl/historia_fr/wybrane_zabytki/", note: "the cloisters"}
+    - {until: "1563", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "a bell tower in front of the church, pulled down in 1816"}
+    - {from: "1655", source: "https://franciszkanska.pl/historia_fr/wybrane_zabytki/", note: "the inside made again in the Baroque style after the fire of that year"}
+    - {from: "1850", until: "190X", source: "https://franciszkanska.pl/historia_fr/wybrane_zabytki/", note: "rebuilt after the great fire, into the first years of the 20th century"}
+    - {until: "1861", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "the high altar"}
+    - {until: "1879", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "the chapel of Our Lady of Sorrows, made out of the north arm of the cloisters"}
+    - {from: "1895", until: "1904", source: "https://en.wikipedia.org/wiki/Basilica_of_St._Francis_of_Assisi,_Kraków", note: "Wyspiański's wall paintings, and then his windows"}
+    - {until: "1897", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "the wall paintings of the chapel of Our Lady of Sorrows"}
+    - {from: "1933", until: "1946", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "the Stations of the Cross in the chapel of the Passion"}
+  maker:
+    - {value: Karol Kremer, role: architect, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "the rebuilding after 1850"}
+    - {value: Teofil Żebrawski, role: architect, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "the same, under Kremer"}
+    - {value: Antoni Stacherski, role: architect, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "the same, under Kremer"}
+    - {value: Władysław Ekielski, role: architect, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "the restoration of the chancel at the end of the 19th century"}
+    - {value: Karol Knaus, role: architect, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "the restoration of the nave in the same years"}
+    - {value: Stanisław Wyspiański, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "the wall paintings of the chancel and the transept, and the windows of the chancel and the west front"}
+    - {value: Józef Mehoffer, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "the Stations of the Cross, 1933-1946"}
+    - {value: Piotr Niziński, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "the paintings of 1897, under Władysław Łuszczkiewicz"}
+    - {value: Stefan Witold Matejko, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "the same"}
+    - {value: Edward Stehlik, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "the high altar"}
+    - {value: Zygmunt Stehlik, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "the high altar"}
+    - {value: Tadeusz Popiel, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "the wall paintings of the nave"}
+    - {value: Władysław Rossowski, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "paintings in the chancel and the nave"}
+  use:
+    - {value: church, from: "1269", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "a minor basilica since 23 February 1920"}
+    - {value: monastery, from: "1236~", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie", note: "of the Conventual Franciscans, brought from Prague in 1236 or 1237"}
+  dedicated_to: [Q676555]
+  access: {value: open, source: "https://franciszkanska.pl/informacje/dla-turystow/", note: "for visitors on weekdays 10:00-16:00, on Sundays and holidays 13:00-15:00, free, never during a service or a concert; for prayer from 5:45 on weekdays and 6:15 on Sundays to the evening; shoulders and back covered, no talking, no telephone; the friars' page of the masses has the Sunday hours as 13:15-16:00. Mass on Sundays at 6:30, 8:00, 9:30, 11:00, 12:00, 16:30 and 19:00, on weekdays at 6:00, 7:00, 9:00, 16:30, 18:00 and 19:00 (December 2026)"}
+  visible: something
+  website: "https://franciszkanska.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Basilica_of_St._Francis_of_Assisi,_Kraków"
+  picture: "St. Francis of Assisi Church, 2 Franciszkańska street, bird's eye view 2025, Old Town, Kraków, Poland.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Basilica_of_St._Francis_of_Assisi,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Franziskanerbasilika_(Krakau)"
+  - "https://franciszkanska.pl/historia_fr/wybrane_zabytki/"
+  - "https://franciszkanska.pl/informacje/dla-turystow/"
+  - "https://franciszkanska.pl/dla-wiernych/msze-swiete/"
+  - "https://pl.wikipedia.org/wiki/Bóg_Ojciec_(witraż_Stanisława_Wyspiańskiego)"
+  - "https://krakow.travel/en/17726-krakow-franciscan-church"
+unmodelled:
+  - fact: "Duke Bolesław the Chaste of Kraków and his sister, the Blessed Salomea, are buried in the Franciscan Church in Kraków"
+    class: person-tie
+    missing: "a person's burial in a church"
+  - fact: "St Maximilian Kolbe was a friar of the Franciscan friary in Kraków in the years 1919-1922"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The Chapel of Our Lady of Sorrows in the Franciscan Church in Kraków is for prayer only and shut to visitors, while the nave, the aisles and a part of the cloisters are open"
+    class: part-state
+    missing: "the access of one part of a place"
+notes: |
+  The church of the friars, brick and plain outside, and inside the work of Stanisław Wyspiański: in the chancel and the transept wall paintings of common
+  Polish flowers and geometrical patterns, of 1895, and windows with the Blessed Salomea, St Francis and the elements. Over the door in the west is God the Father, which
+  has an entry of its own (god-the-father-window).
+  It burnt in 1462, 1476, 1655 and 1850. The picture in the chapel of Our Lady of Sorrows is called by the people of Kraków the Sorrowful Benefactress. The chapel of the
+  Passion has a full-size copy of the Shroud of Turin. In the cloisters hang the portraits of the bishops of Kraków. Karol Wojtyła prayed here often when he lived across the street; his pew is marked.
+  In front of the church is a monument to Cardinal Sapieha by August Zamoyski, set up in 1976. Number A-22 of 2 June 1934 in the register of monuments.
+  From Christmas Eve there is a living crib in front of the church, with animals.

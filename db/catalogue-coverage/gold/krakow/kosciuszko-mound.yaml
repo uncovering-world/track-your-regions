@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kosciuszko-mound
+ids: {wikidata: Q641398}
+statements:
+  name: Kościuszko Mound
+  alias: [Kościuszko's Mound, Kopiec Kościuszki]
+  shape: point
+  location: {lat: 50.0549, lon: 19.89328}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  stood: {from: "1823", source: "https://pl.wikipedia.org/wiki/Kopiec_Kościuszki_w_Krakowie"}
+  construction:
+    - {from: "1820-10-16", until: "1823-10-25", source: "https://pl.wikipedia.org/wiki/Kopiec_Kościuszki_w_Krakowie", note: "heaped up by volunteers; the earth itself was begun on 15 September by the German article"}
+    - {from: "1850", until: "1854", source: "https://pl.wikipedia.org/wiki/Kopiec_Kościuszki_w_Krakowie", note: "the Austrian fort round it; by another passage of the article until 1856"}
+    - {until: "1860", source: "https://pl.wikipedia.org/wiki/Kopiec_Kościuszki_w_Krakowie", note: "a granite boulder on the top, with the words To Kościuszko; the Austrians took it away in the First World War"}
+    - {until: "2013", source: "https://pl.wikipedia.org/wiki/Kopiec_Kościuszki_w_Krakowie", note: "a centre for shows and meetings built between the walls of the fort, while its curtain wall was restored"}
+    - {until: "2026-11-24", source: "https://kopieckosciuszki.pl/sypanie-kopca-nowa-kompozycja-rzezbiarska-na-kopcu-kosciuszki/", note: "the sculpture The Raising of the Mound, on a wheelbarrow; the day it was unveiled"}
+  maker:
+    - {value: Czesław Dźwigaj, role: artist, source: "https://kopieckosciuszki.pl/sypanie-kopca-nowa-kompozycja-rzezbiarska-na-kopcu-kosciuszki/", note: "the sculpture of 2026"}
+  use:
+    - {value: memorial, from: "1823", source: "https://pl.wikipedia.org/wiki/Kopiec_Kościuszki_w_Krakowie", note: "to Tadeusz Kościuszko, kept ever since by the Committee of the mound"}
+    - {value: fortress, from: "1854", until: "", source: "https://pl.wikipedia.org/wiki/Kopiec_Kościuszki_w_Krakowie", note: "Fort 2 Kościuszko of the Austrian Fortress Kraków, with leave to climb the mound from sunrise to sunset; its western part was pulled down after the Second World War, until 1957"}
+    - {value: hotel, from: "1977", source: "https://pl.wikipedia.org/wiki/Kopiec_Kościuszki_w_Krakowie", note: "in a restored part of the fort; no page read tells whether it is still there"}
+    - {value: radio station, from: "199X", source: "https://pl.wikipedia.org/wiki/Kopiec_Kościuszki_w_Krakowie", note: "RMF FM, in the fort"}
+    - {value: museum, source: "https://kopieckosciuszki.pl/muzeum-kosciuszkowskie/", note: "the Kościuszko Museum, in Bastion V of the fort; no page read dates its opening"}
+  commemorates: {value: Q191479, source: "https://pl.wikipedia.org/wiki/Kopiec_Kościuszki_w_Krakowie", note: "Tadeusz Kościuszko, leader of the rising of 1794"}
+  closure:
+    - {from: "1997", until: "2002-11-10", source: "https://pl.wikipedia.org/wiki/Kopiec_Kościuszki_w_Krakowie", note: "after the rains of that year damaged the mound; repaired in 1999-2002"}
+  access: {value: open, source: "https://kopieckosciuszki.pl/godziny-otwarcia/", note: "every day 9:00-15:30, the last visitors out 40 minutes after the ticket desk shuts; 34 złoty (PLN), 26 reduced, 68 a family of up to four and 85 of up to six, for the mound and all the shows in the fort; free on 4 February, 24 March and 15 October; tickets are sold only on the spot, and animals may not come up (December 2026). On 24 December 9:00-14:00; on 25 and 26 December and 1 January 11:00-15:30"}
+  visible: something
+  website: "https://kopieckosciuszki.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kościuszko's_Mound"
+  picture: "DJI 0236 Kopiec Kościuszki.jpg"
+kinds:
+  viewpoints: {}
+  monuments-and-memorials: {type: monument}
+sources:
+  - "https://kopieckosciuszki.pl/sypanie-kopca-nowa-kompozycja-rzezbiarska-na-kopcu-kosciuszki/"
+  - "https://kopieckosciuszki.pl/muzeum-kosciuszkowskie/"
+  - "https://en.wikipedia.org/wiki/Kościuszko's_Mound"
+  - "https://pl.wikipedia.org/wiki/Kopiec_Kościuszki_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Kościuszko-Hügel"
+  - "https://kopieckosciuszki.pl/godziny-otwarcia/"
+  - "https://kopieckosciuszki.pl/godziny-otwarcia-w-czasie-swiat-bozego-narodzenia/"
+  - "https://kopieckosciuszki.pl/cennik-2/"
+  - "https://kopieckosciuszki.pl/zaplanuj-wizyte/"
+  - "https://kopieckosciuszki.pl/ratujmy-kopiec/"
+  - "https://kopieckosciuszki.pl/wystawa-kosciuszko-bohater-wciaz-potrzebny/"
+  - "https://kopieckosciuszki.pl/pomnik-historii/"
+  - "https://krakow.travel/en/17793-krakow-kosciuszko-mound"
+unmodelled: []
+notes: |
+  A cone of earth 35 m high on the hill of St Bronisława, west of the city, raised after the pattern of the old mounds of Krakus and Wanda for the leader of the rising of 1794,
+  who had fought for the United States before. A path winds to the top, 330 m above the sea, with a view of the Old Town and, on a clear day, the Tatras.
+  Earth from his battlefields in Poland and America was laid in it. Round it is the brick fort, with a show on his life, Kościuszko - a Hero Still Needed, through which the
+  way in leads, and the chapel of Blessed Bronisława.
+  The committee says that the mound leans and sinks and asks for money to repair it; its page has the mound fully open to visitors. With its chapel and fort it was
+  made a Historic Monument in 2017, and it has been on the register of monuments since 1936, as A-954. The city's guide has older
+  prices, and longer hours for the summer.

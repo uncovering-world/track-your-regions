@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dominican-church
+ids: {wikidata: Q1237964}
+statements:
+  name: Dominican Church
+  alias: [Basilica of the Holy Trinity, Church of the Holy Trinity, Bazylika Świętej Trójcy, Kościół Dominikanów]
+  shape: point
+  location: {lat: 50.0593, lon: 19.93955}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Stolarska 12, 31-043 Kraków"
+  within: {value: historic-centre-of-krakow, source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "12 Stolarska Street, in the Old Town"}
+  stood: {from: "1223", source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "consecrated on 12 March 1223, a parish church given to the friars the year before; the Gothic church was begun after the Mongol raid of 1241 and is of the 13th century by the article's box"}
+  construction:
+    - {from: "1241~", until: "12XX", source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the Gothic church, a hall of three aisles, after the raid of that year"}
+    - {until: "13XX", source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the vaults of the cloisters, and at the end of the century the chapel of the Crucified Christ"}
+    - {until: "1368", source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the chapel of the Saviour"}
+    - {from: "1390~", until: "1410~", source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the hall rebuilt as a basilica"}
+    - {until: "14XX", source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the chapels of St Thomas, St Joseph and St Mary Magdalene"}
+    - {until: "1614", source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the Myszkowski chapel; the Lubomirski chapel is of the beginning of the same century"}
+    - {from: "1628", until: "1633", source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the Zbaraski chapel"}
+    - {from: "1685", until: "1688", source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the Rosary chapel"}
+    - {from: "1695", until: "1703", source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the altar and the stucco of the chapel of St Hyacinth"}
+    - {until: "1820", source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the walls of the Rosary chapel painted over"}
+    - {from: "1850", until: "1872", source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "rebuilt after the great fire; a part of the vault fell on 12 April 1855. Consecrated again in 1884"}
+    - {until: "1875", source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the walls of the Rosary chapel painted over once more"}
+    - {until: "1876", source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the porch"}
+  maker:
+    - {value: Teofil Żebrawski, role: architect, source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the rebuilding after 1850"}
+    - {value: Hübner, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "a German; the new windows brought in 1853-1854. The page gives no first name"}
+    - {value: Teodor Baltazar Stachowicz, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the paintings of 1820 in the Rosary chapel"}
+    - {value: Walenty Bąkowski, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the paintings of 1875 in the same chapel"}
+    - {value: Władysław Bąkowski, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the same"}
+    - {value: Marian Pavoni, role: designer, source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the prior; the neo-Gothic furnishing after the fire"}
+    - {value: Baldassare Fontana, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the altar and the stucco of the chapel of St Hyacinth"}
+    - {value: Karl Dankwart, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the wall paintings of the same chapel"}
+    - {value: Tommaso Dolabella, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "pictures of the life of St Hyacinth and others"}
+    - {value: Andrea Castello, role: builder, source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the Zbaraski chapel; the article spells him Catello"}
+    - {value: Antonio Castello, role: builder, source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the same, his brother"}
+  use:
+    - {value: church, from: "1222", source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "of the Dominicans; the parish it had been went to St Mary's. A minor basilica since 1957"}
+    - {value: monastery, from: "1222", source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "of the Dominicans"}
+  dedicated_to: [Q37090]
+  access: {value: open, source: "https://krakow.dominikanie.pl/sakramenty/msza-swieta/", note: "a church in use, free; mass on Sundays at 8:00, 9:00, 10:30, 12:00, 13:30, 15:30, 17:00, 19:00, 20:20 and 21:30, on weekdays at 7:00, 8:00, 9:00, 12:00, 17:00 and 19:30, in Advent at 6:30 too (December 2026). On 24 December shut after the mass of 12:00 until 22:00. No page read gives hours for looking round, or says how one is to dress"}
+  visible: something
+  website: "https://krakow.dominikanie.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Church_of_the_Holy_Trinity,_Kraków_(Old_Town)"
+  picture: "Church of Holy Trinity, 12 Stolarska street, Old Town,Krakow, Poland.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Church_of_the_Holy_Trinity,_Kraków_(Old_Town)"
+  - "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)"
+  - "https://de.wikipedia.org/wiki/Dominikanerbasilika_(Krakau)"
+  - "https://krakow.dominikanie.pl/"
+  - "https://krakow.dominikanie.pl/sakramenty/msza-swieta/"
+  - "https://muzeumdominikanow.pl/zaplanuj/"
+  - "https://krakow.travel/en/17723-krakow-dominican-church"
+unmodelled:
+  - fact: "Duke Leszek the Black of Kraków, who died in 1288, and St Hyacinth, who brought the Dominicans to Poland, and Teofila Sobieska, the mother of King John III, are buried in the Dominican Church in Kraków"
+    class: person-tie
+    missing: "a person's burial in a church"
+  - fact: "Constante Tencalla is held to be probably the designer of the Zbaraski chapel of the Dominican Church in Kraków, built in 1628-1633"
+    class: attributed-maker
+    missing: "a maker held as probable"
+  - fact: "The Museum of the Dominicans, in the cloisters of the Dominican Church in Kraków, is open Thursday and Saturday 10:00-16:00 and Friday 10:00-18:00, free with a ticket booked for a day and an hour"
+    class: part-state
+    missing: "the hours of one part of a place"
+notes: |
+  The church of the Dominicans, who came from Bologna in 1222 with St Hyacinth, called by Bishop Iwo Odrowąż. The fire of 1850 burnt out all but some of
+  the chapels, and what is seen of the nave is the rebuilding after it, which its own time found fault with. The chapels are the reason to come: St Hyacinth's
+  with his tomb, up a flight of steps, the Myszkowski chapel with carved figures of the family inside the dome, and the Zbaraski chapel in black marble under an oval dome.
+  In the chancel is the bronze plate of the humanist Filippo Buonaccorsi, called Callimachus, who died in 1496, after a design by Veit Stoss. Number A-21 of 25 March 1931 in the register of monuments.
+  In the cloisters are gravestones and epitaphs, most of the 16th and 17th centuries, the oldest room, Romanesque, and since 2022 the Museum of the Dominicans, entered through the
+  friary's door. The inside of the church has been under restoration since January 2018; no page read says that it is over, and none speaks of a closing.

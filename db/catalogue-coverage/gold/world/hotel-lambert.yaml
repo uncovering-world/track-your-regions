@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q1643082}
+statements:
+  name: Hôtel Lambert
+  shape: point
+  location: {lat: 48.8509, lon: 2.3596}
+  placed_in: France > Île-de-France > Paris
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hôtel_Lambert"
+  - "https://pl.wikipedia.org/wiki/Hôtel_Lambert_(budynek)"
+notes: |
+  In the gold for the Lady with an Ermine, kept here by the Czartoryski family in exile.

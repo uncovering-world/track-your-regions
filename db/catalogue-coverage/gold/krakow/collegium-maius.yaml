@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: collegium-maius
+ids: {wikidata: Q919596}
+statements:
+  name: Collegium Maius
+  alias: [Great College, Museum of the Jagiellonian University]
+  shape: point
+  location: {lat: 50.06174, lon: 19.93376}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Jagiellońska 15, Kraków"
+  within: {value: historic-centre-of-krakow, source: "https://pl.wikipedia.org/wiki/Collegium_Maius_Uniwersytetu_Jagiellońskiego", note: "at the corner of Jagiellońska and św. Anny streets in the Old Town"}
+  stood: {from: "14XX", source: "https://maius.uj.edu.pl/muzeum/historia", note: "houses of the 14th and 15th centuries, bought from 1400 on and joined into one after the fires of 1462 and 1492"}
+  construction:
+    - {from: "1492", until: "1507~", source: "https://pl.wikipedia.org/wiki/Collegium_Maius_Uniwersytetu_Jagiellońskiego", note: "the houses joined and raised after the fire of 1492, with the arcaded courtyard and its crystal vaults; the roofs in 1507"}
+    - {until: "1517", source: "https://en.wikipedia.org/wiki/Collegium_Maius,_Kraków", note: "the well in the courtyard"}
+    - {from: "1839", until: "1870", source: "https://pl.wikipedia.org/wiki/Collegium_Maius_Uniwersytetu_Jagiellońskiego", note: "rebuilt in the neo-Gothic style for the Jagiellonian Library, in 1839-1858 and 1864-1870; taken off again in 1949-1964"}
+  maker:
+    - {value: Karol Kremer, role: architect, source: "https://pl.wikipedia.org/wiki/Collegium_Maius_Uniwersytetu_Jagiellońskiego", note: "the rebuilding of 1839-1858"}
+    - {value: Herman Bergmann, role: architect, source: "https://pl.wikipedia.org/wiki/Collegium_Maius_Uniwersytetu_Jagiellońskiego", note: "the rebuilding of 1864-1870"}
+  use:
+    - {value: museum, from: "1947", source: "https://pl.wikipedia.org/wiki/Collegium_Maius_Uniwersytetu_Jagiellońskiego", note: "of the Jagiellonian University, called into being that year by its senate"}
+    - {value: university, from: "1400", source: "https://maius.uj.edu.pl/muzeum/historia", note: "lecture rooms, library and the professors' dwellings; its great hall still serves the university's solemn meetings"}
+    - {value: library, from: "18XX", until: "1940", source: "https://maius.uj.edu.pl/muzeum/historia", note: "the Jagiellonian Library, for which the house was rebuilt in the middle of the century; the college's own library was here before it"}
+  access: {value: open, source: "https://maius.uj.edu.pl/zwiedzanie", note: "the museum on one's own Monday 9:00-16:00, Tuesday to Friday 13:30-16:00 and Saturday 10:00-15:00, last entry 30 minutes before; 17 złoty (PLN), 10 reduced; free on Wednesdays. With a guide from Tuesday to Friday between 9:00 and 12:30, in English at 9:45 among others, 26 and 14. The courtyard is open daily 9:00-17:00 (December 2026). From 28 to 31 December without a guide only, on 31 December until 13:00, last entry 12:30"}
+  season_rule: {value: "The permanent show is closed on Sundays; a temporary show is then open 11:00-14:00, free", source: "https://maius.uj.edu.pl/godziny-otwarcia"}
+  visible: something
+  website: "https://maius.uj.edu.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Collegium_Maius,_Kraków"
+  picture: "Μέγα Κολλέγιο Κρακοβίας 5508.jpg"
+kinds:
+  historic-colleges: {}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Collegium_Maius,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Collegium_Maius_Uniwersytetu_Jagiellońskiego"
+  - "https://de.wikipedia.org/wiki/Collegium_Maius_(Krakau)"
+  - "https://maius.uj.edu.pl/muzeum/historia"
+  - "https://maius.uj.edu.pl/godziny-otwarcia"
+  - "https://maius.uj.edu.pl/zwiedzanie"
+  - "https://maius.uj.edu.pl/zwiedzanie/ogrod-profesorski"
+  - "https://maius.uj.edu.pl/grajacy-zegar"
+  - "https://krakow.travel/en/17706-krakow-collegium-maius-and-the-jagiellonian-university"
+unmodelled:
+  - fact: "Nicolaus Copernicus studied at the university of Kraków, whose house was the Collegium Maius, in the years 1491-1495"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The Professors' Garden and Estreicher's alley of the Collegium Maius in Kraków are closed until further notice, while the courtyard and the museum are open (December 2026)"
+    class: part-state
+    missing: "the state of one part of a place"
+notes: |
+  The oldest house of the oldest university of Poland. The university, founded in 1364, was set up again in 1400 with money left by Queen Jadwiga, with which
+  King Władysław Jagiełło bought a corner house; the Polish article has it bought of the Pęcherz family, the museum's page of the alderman Piotr Gerhardsdorf.
+  Lectures were given in the low vaulted rooms of the ground floor, and the professors lived and dined above. The arcaded courtyard was the work of the
+  years after 1492. Karol Estreicher had the neo-Gothic coat of the 19th century taken off in 1949-1964 and the house given back its look of before 1840.
+  The museum holds the Jagiellonian Globe, one of the first to name America, an Arab astrolabe of 1054, instruments of Copernicus's day and the rectors'
+  maces. The clock in the courtyard, the fourth, going since 2000, plays at 9:00, 11:00, 13:00, 15:00 and 17:00, and six figures walk out of it.
+  Number A-11 of 6 August 1936 in the register of monuments.
+  The lift is out of use for a repair of a staircase. No page read gives the days from 24 to 27 December, 1 January and 6 January.

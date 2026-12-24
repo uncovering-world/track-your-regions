@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: krakow-philharmonic
+ids: {wikidata: Q4237502}
+statements:
+  name: Kraków Philharmonic Hall
+  alias: [Karol Szymanowski Philharmonic, Filharmonia Krakowska, Filharmonia im. Karola Szymanowskiego w Krakowie]
+  shape: point
+  location: {value: {lat: 50.058933, lon: 19.932736}, source: "https://pl.wikipedia.org/wiki/Filharmonia_im._Karola_Szymanowskiego_w_Krakowie"}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Zwierzyniecka 1, Kraków"
+  stood: {from: "1931", source: "https://filharmoniakrakow.pl/public/o-nas/budynek"}
+  construction:
+    - {until: "1931", source: "https://filharmoniakrakow.pl/public/o-nas/budynek", note: "as the Catholic House"}
+  maker:
+    - {value: Józef Pokutyński, role: architect, source: "https://filharmoniakrakow.pl/public/o-nas/budynek"}
+  use:
+    - {value: parish hall, from: "1931", until: "", source: "https://filharmoniakrakow.pl/public/o-nas/budynek", note: "the Catholic House"}
+    - {value: cinema, from: "193X", until: "193X", source: "https://pl.wikipedia.org/wiki/Filharmonia_im._Karola_Szymanowskiego_w_Krakowie", note: "the Świt"}
+    - {value: concert hall, from: "1945-02", source: "https://filharmoniakrakow.pl/public/o-nas/historia", note: "of the Kraków Philharmonic; its first concert was on 3 February 1945"}
+  access: {value: open, source: "https://filharmoniakrakow.pl/public/bilety/sprzedaz-biletow", note: "by ticket for a concert; the programme has concerts at the end of December 2026 and in the first months of 2027. Tickets are sold online and at a box office open from an hour before a concert (December 2026)"}
+  visible: something
+  website: "https://filharmoniakrakow.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kraków_Philharmonic_Hall"
+  picture: "Krakow Philharmonic Hall, 1 Zwierzyniecka street, Krakow, Poland.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kraków_Philharmonic_Hall"
+  - "https://pl.wikipedia.org/wiki/Filharmonia_im._Karola_Szymanowskiego_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Philharmonie_Krakau"
+  - "https://filharmoniakrakow.pl/public/o-nas/budynek"
+  - "https://filharmoniakrakow.pl/public/o-nas/historia"
+  - "https://filharmoniakrakow.pl/public/index.php/program"
+  - "https://filharmoniakrakow.pl/public/bilety/sprzedaz-biletow"
+  - "https://krakow.travel/en/13-krakow-krakow-philharmonic-hall"
+unmodelled:
+  - fact: "Karol Wojtyła read his poems in public for the first time in the Blue Hall of the Catholic House in Kraków, now the Philharmonic Hall, on 15 October 1938"
+    class: person-tie
+    missing: "a person's tie to a place, and its date"
+notes: |
+  The seat of the Kraków Philharmonic, named after the composer Karol Szymanowski since 1962, at 1 Zwierzyniecka Street, in sight of the Planty.
+  Cardinal Adam Sapieha had it built as a Catholic House, on the pattern of Victor Horta's Maison du Peuple in Brussels; the front and the great hall are in a Baroque
+  manner, the other rooms modernist. The orchestra was the first in Poland to play again after the war.
+  A fire on 11 December 1991 burnt the organ; the present one, by the firm Klais, is of 1996. The house was restored and modernised in 2017-2020, and the hall
+  has had a little over 700 seats since. The file is of the hall; the survey's item is labelled with the name of the society that plays in it.
+  The house's own page puts it in the centre of the Old Town, yet it stands beyond the Planty, so it is `within` nothing.

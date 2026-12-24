@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: slowacki-theatre
+ids: {wikidata: Q3527492}
+statements:
+  name: Juliusz Słowacki Theatre
+  alias: [Słowacki Theatre, Municipal Theatre, Teatr im. Juliusza Słowackiego, Teatr Miejski]
+  shape: point
+  location: {lat: 50.06389, lon: 19.94306}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "pl. Świętego Ducha 1, Kraków"
+  within: {value: historic-centre-of-krakow, source: "https://teatrwkrakowie.pl/miejsce", note: "the theatre's own page: its main seat lies in the area on the World Heritage List"}
+  founded: {from: "1893-10-21", source: "https://pl.wikipedia.org/wiki/Teatr_im._Juliusza_Słowackiego_w_Krakowie", note: "opened as the Municipal Theatre; it bears Słowacki's name since 16 October 1909"}
+  stood: {from: "1893", source: "https://pl.wikipedia.org/wiki/Teatr_im._Juliusza_Słowackiego_w_Krakowie"}
+  construction:
+    - {from: "1891-06-02", until: "1893", source: "https://pl.wikipedia.org/wiki/Teatr_im._Juliusza_Słowackiego_w_Krakowie", note: "from the laying of the foundation stone; on the ground of the church of the Holy Spirit, pulled down in 1892"}
+    - {from: "1892", until: "1894", source: "https://pl.wikipedia.org/wiki/Teatr_im._Juliusza_Słowackiego_w_Krakowie", note: "the painted curtain"}
+    - {until: "2018", source: "https://pl.wikipedia.org/wiki/Teatr_im._Juliusza_Słowackiego_w_Krakowie", note: "a second curtain, painted after Stanisław Wyspiański's design for the competition of 1892"}
+    - {until: "2023-12-17", source: "https://pl.wikipedia.org/wiki/Teatr_im._Juliusza_Słowackiego_w_Krakowie", note: "a third, woven curtain with the names of 130 women of Kraków; the day it was unveiled"}
+  maker:
+    - {value: Jan Zawiejski, role: architect, source: "https://pl.wikipedia.org/wiki/Teatr_im._Juliusza_Słowackiego_w_Krakowie"}
+    - {value: Henryk Siemiradzki, role: artist, source: "https://pl.wikipedia.org/wiki/Teatr_im._Juliusza_Słowackiego_w_Krakowie", note: "the painted curtain, 1892-1894"}
+    - {value: Tadeusz Bystrzak, role: artist, source: "https://pl.wikipedia.org/wiki/Teatr_im._Juliusza_Słowackiego_w_Krakowie", note: "led the painting of the curtain of 2018"}
+    - {value: Małgorzata Markiewicz, role: artist, source: "https://pl.wikipedia.org/wiki/Teatr_im._Juliusza_Słowackiego_w_Krakowie", note: "the curtain of 2023"}
+    - {value: Anton Tuch, role: artist, source: "https://teatrwkrakowie.pl/historia", note: "the wall paintings inside"}
+    - {value: Tadeusz Błotnicki, role: artist, source: "https://pl.wikipedia.org/wiki/Teatr_im._Juliusza_Słowackiego_w_Krakowie", note: "Poetry, Drama and Comedy on the front"}
+    - {value: Alfred Daun, role: artist, source: "https://pl.wikipedia.org/wiki/Teatr_im._Juliusza_Słowackiego_w_Krakowie", note: "Music, Opera and Operetta on the front"}
+    - {value: Mieczysław Zawiejski, role: artist, source: "https://pl.wikipedia.org/wiki/Teatr_im._Juliusza_Słowackiego_w_Krakowie", note: "the busts of Mirth and Sorrow on the front"}
+    - {value: Michał Korpal, role: artist, source: "https://pl.wikipedia.org/wiki/Teatr_im._Juliusza_Słowackiego_w_Krakowie", note: "Tadeusz and Zosia on the top of the front"}
+    - {value: Alfred Putz, role: artist, source: "https://pl.wikipedia.org/wiki/Teatr_im._Juliusza_Słowackiego_w_Krakowie", note: "the stucco inside"}
+  use:
+    - {value: theatre, from: "1893-10-21", source: "https://pl.wikipedia.org/wiki/Teatr_im._Juliusza_Słowackiego_w_Krakowie", note: "in the German years, from 1939 to 1945, a German theatre; it played for Poles again from 19 February 1945"}
+  access: {value: open, source: "https://teatrwkrakowie.pl/kasy-biletowe", note: "by ticket for a play, or on a guided tour on the days the programme gives; it plays through the season of 2026-27 while its roof is repaired. The box office is open Tuesday to Saturday 12:00-19:00 and on Sundays from two hours before a play; pensioners, pupils, students under 26 and people with disabilities pay a reduced price (December 2026). The box office is shut from 23 to 28 December, open on 29 and 30 December 12:00-14:00 and 14:30-19:00, and on 31 December only hands out tickets already paid for"}
+  visible: something
+  website: "https://teatrwkrakowie.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Juliusz_Słowacki_Theatre"
+  picture: "Juliusz Słowacki Theatre, view in winter, 1 Świętego Ducha Square, Old Town, Kraków, Poland.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Juliusz_Słowacki_Theatre"
+  - "https://pl.wikipedia.org/wiki/Teatr_im._Juliusza_Słowackiego_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Juliusz-Słowacki-Theater"
+  - "https://teatrwkrakowie.pl/historia"
+  - "https://teatrwkrakowie.pl/miejsce"
+  - "https://teatrwkrakowie.pl/kasy-biletowe"
+  - "https://teatrwkrakowie.pl/informacje-dla-widzow"
+  - "https://teatrwkrakowie.pl/repertuar"
+  - "https://teatrwkrakowie.pl/kompleksowa-modernizacja-infrastruktury-obiektow-teatru-im-juliusza-slowackiego-w-krakowie-kontynuacja"
+  - "https://krakow.travel/en/17782-krakow-the-juliusz-slowacki-theatre"
+unmodelled:
+  - fact: "Stanisław Wyspiański staged most of his plays at the Municipal Theatre in Kraków, now the Juliusz Słowacki Theatre, among them The Wedding on 16 March 1901"
+    class: person-tie
+    missing: "a person's work done in a place, and its years"
+notes: |
+  The city's great theatre, on Holy Spirit Square at the edge of the Planty: a mixture of styles, Baroque above all, on the model of the Paris Opera, and the
+  first building in Kraków with electric light. Wyspiański's Wedding was first played here on 16 March 1901.
+  Siemiradzki's curtain hangs before the stage. The house was repaired through the whole season of 1990-91, while the audience sat on the stage.
+  A small stage in the theatre's old power house, the Miniatura, has played since 27 March 1976.
+  The roof of the main house is being repaired in a project that runs from June 2025 to June 2028; the page of the project speaks of no closing.
+  The company plays also at 12 Rajska Street, and has a House of Theatre Crafts at 3 Radziwiłłowska Street.

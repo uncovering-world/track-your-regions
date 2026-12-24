@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: massolit
+statements:
+  name: Massolit Books & Café
+  alias: [Massolit]
+  shape: point
+  location: {value: {lat: 50.058434, lon: 19.929618}, source: "https://www.inyourpocket.com/krakow/massolit-books-cafe_16807v"}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Felicjanek 4, Kraków"
+  stood: true
+  use: {value: bookshop, source: "https://www.inyourpocket.com/krakow/massolit-books-cafe_16807v", note: "with a café"}
+  visible: something
+  picture: "Felicjanek Street, view from Zwierzyniecka street, Kraków, Poland.jpg"
+kinds:
+  shops: {}
+sources:
+  - "https://www.inyourpocket.com/krakow/massolit-books-cafe_16807v"
+unmodelled: []
+notes: |
+  A shop of English-language books at 4 Felicjanek Street, west of the Planty, with coffee and cake, strong in Polish, East European and Jewish
+  writing. It has a bakery at 17 Smoleńsk Street.
+  Whether it is open in December 2026 is not known: In Your Pocket has 10:00-20:00 on a page without a date, and the shop's own site cannot be read.
+  The picture shows the street. No page read dates the house. No Wikidata item.

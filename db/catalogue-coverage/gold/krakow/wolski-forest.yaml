@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wolski-forest
+ids: {wikidata: Q11752968}
+statements:
+  name: Wolski Forest
+  alias: [Las Wolski, Lasek Wolski]
+  shape: area
+  location: {lat: 50.056, lon: 19.8476}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  use: {value: park, from: "1917", source: "https://pl.wikipedia.org/wiki/Las_Wolski", note: "bought in that year by the city's savings bank and given to the city for a people's park"}
+  access: {value: open, source: judgement, note: "a wood with marked paths, with no gate or hours on any page read"}
+  visible: something
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Las_Wolski"
+  picture: "Las Wolski a2.jpg"
+  outline: {osm: relation/3456225}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://pl.wikipedia.org/wiki/Las_Wolski"
+  - "https://de.wikipedia.org/wiki/Wolski-Wald"
+  - "https://krakow.travel/en/17712-krakow-lasek-wolski-forest"
+  - "https://www.krakow.pl/turystyka/242905,artykul,poza-utartym-szlakiem-–-na-wlosciach-marszalka-mikolaja--las-wolski-znany-i-mniej-znany.html"
+unmodelled: []
+notes: |
+  A hilly wood of some 420 ha in the west of the city, of oak, beech and birch, cut by ravines and limestone rocks, with about 40 km of paths.
+  In it are the zoo, the Piłsudski Mound on the hill Sowiniec, heaped up in 1934-1937, the hermitage of Bielany and three nature reserves: Bielańskie Skałki of 1950,
+  Panieńskie Skały of 1953 and Skałki Przegorzalskie of 1959. A pavilion of 1936 is a centre of teaching about nature.
+  It is named after Mikołaj Wolski, the marshal who brought the hermits here. Bus 134 goes to the gate of the zoo.

@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: czartoryski-museum
+ids: {wikidata: Q1450630}
+statements:
+  name: Czartoryski Museum
+  alias: [Muzeum Książąt Czartoryskich, Princes Czartoryski Museum, MNK Czartoryski Museum, Muzeum Czartoryskich]
+  shape: point
+  location: {lat: 50.06464, lon: 19.93997}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Pijarska 15, 31-015 Kraków"
+  within: {value: historic-centre-of-krakow, source: "https://en.wikipedia.org/wiki/Czartoryski_Museum", note: "at the corner of Pijarska and św. Jana streets, against the city walls by the Florian Gate"}
+  founded: {from: "1876-12-01", source: "https://pl.wikipedia.org/wiki/Muzeum_Książąt_Czartoryskich_w_Krakowie", note: "the day it opened in Kraków; 1878 in the English article. The princess's own museum at Puławy, which its collection comes from, opened in 1801"}
+  stood: {from: "1901", source: "https://pl.wikipedia.org/wiki/Muzeum_Książąt_Czartoryskich_w_Krakowie", note: "the palace, made of three older houses; visitors were let in from 1896. The Arsenal and the two towers it stands by are of the 14th to the 16th century"}
+  construction:
+    - {from: "13XX", until: "14XX", source: "https://pl.wikipedia.org/wiki/Muzeum_Książąt_Czartoryskich_w_Krakowie", note: "the Joiners' and Tailors' towers of the city wall (Stolarska, Ciesielska in the article)"}
+    - {until: "15XX", source: "https://pl.wikipedia.org/wiki/Muzeum_Książąt_Czartoryskich_w_Krakowie", note: "the city's Arsenal; worked on again in the 19th century"}
+    - {from: "1879", until: "1901", source: "https://pl.wikipedia.org/wiki/Muzeum_Książąt_Czartoryskich_w_Krakowie", note: "three town houses on św. Jana and Pijarska made into one palace, with an attic and a Renaissance courtyard, and joined to the Little Monastery and the Arsenal by a covered bridge over Pijarska"}
+    - {from: "2010", until: "2019", source: "https://pl.wikipedia.org/wiki/Muzeum_Książąt_Czartoryskich_w_Krakowie", note: "a glass roof over the courtyard and the outbuildings made into rooms, a third more space"}
+    - {until: "2021", source: "https://pl.wikipedia.org/wiki/Muzeum_Książąt_Czartoryskich_w_Krakowie", note: "the Arsenal enlarged; in use from the spring of that year"}
+  maker:
+    - {value: Albert Bitner, role: architect, source: "https://pl.wikipedia.org/wiki/Muzeum_Książąt_Czartoryskich_w_Krakowie", note: "the three houses made into one"}
+    - {value: Wandalin Beringer, role: architect, source: "https://pl.wikipedia.org/wiki/Muzeum_Książąt_Czartoryskich_w_Krakowie", note: "the three houses made into one"}
+    - {value: Zygmunt Hendel, role: architect, source: "https://pl.wikipedia.org/wiki/Muzeum_Książąt_Czartoryskich_w_Krakowie", note: "the three houses made into one"}
+    - {value: Maurice Ouradou, role: architect, source: "https://pl.wikipedia.org/wiki/Muzeum_Książąt_Czartoryskich_w_Krakowie", note: "the palace made into a museum: the fronts on Pijarska and to the wall, the covered bridge and the Little Monastery; a pupil of Viollet-le-Duc"}
+  use: {value: art museum, from: "1876-12-01", source: "https://pl.wikipedia.org/wiki/Muzeum_Książąt_Czartoryskich_w_Krakowie"}
+  closure:
+    - {from: "1940~", until: "1945~", source: "https://en.wikipedia.org/wiki/Czartoryski_Museum", note: "shut to the public under the German occupation, after its best things were taken away"}
+    - {from: "2010-01-11", until: "2019-12-20", source: "https://pl.wikipedia.org/wiki/Muzeum_Książąt_Czartoryskich_w_Krakowie", note: "for rebuilding; the opening ceremony was on 19 December. The Arsenal came back in the spring of 2021 and the Little Monastery in June 2023"}
+  access: {value: open, source: "https://mnk.pl/en/branches/czartoryski-museum/", note: "10:00-18:00, last entry an hour before the end; 65 złoty (PLN), 50 reduced, 130 a family, 1 for those aged 7 to 26, under 7 free, an audio guide 15. A ticket is for a set day and hour. Free on Tuesdays, by a ticket fetched at the desk on the day, while places last (December 2026). On 26 December and 6 January 10:00-16:00, on 31 December 10:00-14:00"}
+  season_rule: {value: "Closed on Mondays, on 24 and 25 December and on 1 January", source: "https://mnk.pl/en/mnk-opening-hours-over-the-festive-period/", note: "the weekly day from the museum's own page"}
+  visible: something
+  website: "https://mnk.pl/en/branches/czartoryski-museum/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Czartoryski_Museum"
+  picture: "Czartoryski Palace, 17-19 świętego Jana street, Old Town, Kraków, Poland.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Czartoryski_Museum"
+  - "https://pl.wikipedia.org/wiki/Muzeum_Książąt_Czartoryskich_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Czartoryski-Museum"
+  - "https://mnk.pl/en/branches/czartoryski-museum/"
+  - "https://mnk.pl/en/mnk-opening-hours-over-the-festive-period/"
+  - "https://mnk.pl/en/practical-information/price-list-and-tickets/"
+  - "https://mnk.pl/en/temporary-closure-of-part-of-the-mnk-czartoryski-museum-exhibition/"
+unmodelled:
+  - fact: "The rooms of the Czartoryski Museum with the Lady with an Ermine and Rembrandt's Landscape with the Good Samaritan were shut on 24 and 25 November 2026, while the rest of the museum stayed open at half price"
+    class: part-state
+    missing: "a dated closing of one part of a place"
+notes: |
+  A branch of the National Museum in Kraków since 1950, in three buildings: the palace at Pijarska 15, the Little Monastery (Klasztorek) at Pijarska 6 and the
+  Arsenal at Pijarska 8, with ancient art and, since 2023, arms and uniforms. It holds the Lady with an Ermine, which has a file of its own,
+  Rembrandt's Landscape with the Good Samaritan, and relics of Polish kings and heroes.
+  Princess Izabela Czartoryska began it at Puławy, in the Temple of the Sibyl of 1801 (1796 in the English article) and the Gothic House of 1809. After the rising of
+  1830-1831 the things went to the Hôtel Lambert in Paris; her grandson Władysław brought them to Kraków, where the city gave him the Arsenal in 1874.
+  The Germans found the best of it hidden at Sieniawa in September 1939. By the museum's page 377 gold coins and 329 objects are still missing, Raphael's Portrait of a Young
+  Man among them. From 1991 a foundation of the family had the care of it. The family's foundation sold the collection to the state on 29 December 2016 for 100 million euros.
+  Over 1.17 million people came in 2025. A show of works from the Czartoryski Library, "Precious, most precious", is on to 14 February 2027.

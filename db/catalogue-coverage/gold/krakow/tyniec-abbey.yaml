@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tyniec-abbey
+ids: {wikidata: Q334336}
+statements:
+  name: Tyniec Abbey
+  alias: [Benedictine Abbey of Tyniec, Opactwo Benedyktynów w Tyńcu]
+  shape: area
+  location: {lat: 50.01944, lon: 19.80194}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Benedyktyńska 37, Kraków"
+  founded: {from: "1044~", source: "https://www.chronicdobro.org/zwiedzanie-opactwa/", note: "the year taken by custom; the Polish article gives the founding to Casimir the Restorer, or, by some scholars, to his son Bolesław II"}
+  stood: {from: "109X", source: "https://pl.wikipedia.org/wiki/Opactwo_Benedyktynów_w_Tyńcu", note: "the Romanesque basilica and the first monastery, of the second half of the 11th century; the Gothic church, which is the present one in Baroque dress, was consecrated in 1463"}
+  construction:
+    - {from: "105X", until: "109X", source: "https://pl.wikipedia.org/wiki/Opactwo_Benedyktynów_w_Tyńcu", note: "the Romanesque basilica and the first monastery"}
+    - {from: "120X", until: "124X", source: "https://pl.wikipedia.org/wiki/Opactwo_Benedyktynów_w_Tyńcu", note: "a stone wall round the abbey, in the first half of the century"}
+    - {from: "125X", until: "129X", source: "https://pl.wikipedia.org/wiki/Opactwo_Benedyktynów_w_Tyńcu", note: "a duke's castle with a tower, in the second half of the century"}
+    - {until: "130X", source: "https://pl.wikipedia.org/wiki/Opactwo_Benedyktynów_w_Tyńcu", note: "the chapter house"}
+    - {until: "1463", source: "https://pl.wikipedia.org/wiki/Opactwo_Benedyktynów_w_Tyńcu", note: "the Gothic church; the cloisters are of the same century"}
+    - {from: "15XX", until: "15XX", source: "https://pl.wikipedia.org/wiki/Opactwo_Benedyktynów_w_Tyńcu", note: "the castle made into the abbot's house"}
+    - {from: "1618", until: "1622", source: "https://pl.wikipedia.org/wiki/Opactwo_Benedyktynów_w_Tyńcu", note: "the church rebuilt in the Baroque style, consecrated on 8 May 1622"}
+    - {from: "17XX", until: "17XX", source: "https://pl.wikipedia.org/wiki/Opactwo_Benedyktynów_w_Tyńcu", note: "walls with towers, and later bastions, at the foot of the hill"}
+    - {from: "1947", source: "https://pl.wikipedia.org/wiki/Opactwo_Benedyktynów_w_Tyńcu", note: "rebuilt from ruin after the monks came back; by the abbey's own page still to be finished"}
+    - {until: "2008-07", source: "https://pl.wikipedia.org/wiki/Opactwo_Benedyktynów_w_Tyńcu", note: "the old library, called the Great Ruin"}
+  maker:
+    - {value: Francesco Placidi, role: artist, source: "https://pl.wikipedia.org/wiki/Opactwo_Benedyktynów_w_Tyńcu", note: "the high altar"}
+  use:
+    - {value: monastery, from: "1044~", until: "1816", source: "https://www.chronicdobro.org/zwiedzanie-opactwa/", note: "of the Benedictines, dissolved by the Austrians"}
+    - {value: monastery, from: "1939-07-30", source: "https://pl.wikipedia.org/wiki/Opactwo_Benedyktynów_w_Tyńcu", note: "eleven monks from Belgium; an abbey again since 1968"}
+    - {value: cathedral, from: "1821", until: "1826", source: "https://pl.wikipedia.org/wiki/Opactwo_Benedyktynów_w_Tyńcu", note: "the church, of the bishop of Tyniec; the see then went to Tarnów"}
+    - {value: museum, from: "2008", source: "https://krakow.travel/en/380-krakow-benedictine-abbey-in-tyniec", note: "in the cellars of the old library, whose restoration was completed that year"}
+    - {value: church, from: "1463", source: "https://pl.wikipedia.org/wiki/Opactwo_Benedyktynów_w_Tyńcu", note: "of Sts Peter and Paul"}
+  dedicated_to: [Q33923, Q9200]
+  access: {value: open, source: "https://krakow.travel/en/380-krakow-benedictine-abbey-in-tyniec", note: "the church is free and open every day 6:30-21:30, by the city's guide; mass on weekdays at 6:30 and 18:00, on Sundays at 6:30, 8:30, 10:30, 12:30 and 18:00, the monks' own at 6:30 and on Sundays at 10:30 partly in Latin chant; vespers are sung at 17:00, on Sundays at 19:00. The abbey is seen only with a guide, from November to March Monday to Friday at 10:00, 11:00, 12:00, 14:00, 15:00 and 16:00, on Saturdays until 15:00, on Sundays at 14:00 and 15:00; 30 złoty (PLN), 20 reduced, 70 a family, and in English 50, 40 and 100, with the museum in the price (December 2026). No page read gives the hours of Christmas and New Year"}
+  visible: something
+  website: "https://opactwotynieckie.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Benedictine_Abbey_of_Tyniec"
+  picture: "20140309 Krakow Opactwo Benedyktynow w Tyncu 0608.jpg"
+  outline: {osm: way/464794660}
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://opactwotynieckie.pl/porzadek-liturgii-i-nabozenstw-w-kosciele-pw-sw-apostolow-piotra-i-pawla-w-tyncu/"
+  - "https://en.wikipedia.org/wiki/Benedictine_Abbey_of_Tyniec"
+  - "https://pl.wikipedia.org/wiki/Opactwo_Benedyktynów_w_Tyńcu"
+  - "https://de.wikipedia.org/wiki/Abtei_Tyniec"
+  - "https://opactwotynieckie.pl/"
+  - "https://www.chronicdobro.org/zwiedzanie-opactwa/"
+  - "https://www.chronicdobro.org/muzeum/"
+  - "https://www.chronicdobro.org/faq-czyli-typowe-pytania-do-muzeum/"
+  - "https://krakow.travel/en/380-krakow-benedictine-abbey-in-tyniec"
+unmodelled:
+  - fact: "The museum of Tyniec Abbey is open from November to March Monday to Friday 9:30-17:00 and Saturday and Sunday 10:00-16:00, for 15 złoty (PLN), 10 reduced"
+    class: part-state
+    missing: "the hours of one part of a place"
+  - fact: "The late Baroque pulpit in the shape of a boat in the church of Tyniec Abbey is most probably by Franciszek Józef Mangoldt"
+    class: attributed-maker
+    missing: "a maker held as probable"
+notes: |
+  The oldest monastery in Poland still at work, on a limestone rock over the Vistula, some 12 km from the centre, reached by bus, by a cycle path or in summer by boat.
+  Walls and a castle made it a fortress: the Tatars, the Czech wars, the Swedes and the rebels of Bar in 1771-1772 each left it in ruins, and a fire from lightning in 1831 left all but the church
+  a ruin for more than a hundred years. In 1945 it was held against the Red Army. It is a Historic Monument since March 2017.
+  The tour shows a wall of the Romanesque church, the Gothic cloisters and the chapter house, and the church itself when no service is held. The museum in the cellars of the old library has the
+  carved capitals of the first church. The monks sell honey and beer in the courtyard.

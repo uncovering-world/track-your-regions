@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vistula-boulevards
+ids: {wikidata: Q9182011}
+statements:
+  name: Vistula Boulevards
+  alias: [Bulwary Wiślane, Wisła Boulevards]
+  shape: line
+  location: {value: {lat: 50.052078, lon: 19.933439}, source: "https://pl.wikipedia.org/wiki/Bulwary_wiślane_w_Krakowie"}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  stood: {from: "1909", source: "https://pl.wikipedia.org/wiki/Bulwary_wiślane_w_Krakowie"}
+  construction:
+    - {from: "1905", until: "1909", source: "https://pl.wikipedia.org/wiki/Bulwary_wiślane_w_Krakowie", note: "the walls, with the river set in its present bed"}
+    - {until: "2008", source: "https://pl.wikipedia.org/wiki/Bulwary_wiślane_w_Krakowie", note: "an avenue of stars on the Czerwieński Boulevard, there since that year"}
+  use:
+    - {value: flood defence, from: "1909", source: "https://pl.wikipedia.org/wiki/Bulwary_wiślane_w_Krakowie"}
+    - {value: promenade, source: "https://pl.wikipedia.org/wiki/Bulwary_wiślane_w_Krakowie", note: "with a cycle path; a later use, whose beginning no page read gives"}
+  access: {value: open, source: judgement, note: "banks and walks along the river, with no gate or hours on any page read"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Vistulan_Boulevards,_Kraków"
+  picture: "Vistula Boulevards, Czerwieński Boulevard, view from W, Kraków, Poland.jpg"
+  line: [{osm: way/25608018}, {osm: way/25608117}, {osm: way/25608118}, {osm: way/25608162}, {osm: way/25862496}, {osm: way/25944541}, {osm: way/25944847}, {osm: way/25945358}, {osm: way/25946153}, {osm: way/47938476}, {osm: way/47944092}, {osm: way/48373495}, {osm: way/114713970}, {osm: way/114713971}, {osm: way/154078448}, {osm: way/196217638}, {osm: way/196217639}, {osm: way/202758655}, {osm: way/217645226}, {osm: way/230900053}, {osm: way/246434781}, {osm: way/247800795}, {osm: way/502049378}, {osm: way/849113751}, {osm: way/1057668923}, {osm: way/1173073672}, {osm: way/1173073673}, {osm: way/1255241193}, {osm: way/1281197086}, {osm: way/1293725867}, {osm: way/1293725869}, {osm: way/1555169935}]
+kinds:
+  squares-and-streets: {type: promenade}
+sources:
+  - "https://pl.wikipedia.org/wiki/Bulwary_wiślane_w_Krakowie"
+  - "https://en.wikipedia.org/wiki/Vistulan_Boulevards,_Kraków"
+  - "https://de.wikipedia.org/wiki/Weichsel-Boulevards_(Krakau)"
+unmodelled: []
+notes: |
+  The grassy banks of the Vistula on both sides, under stone walls built against floods, with stairs and ramps. Below Wawel it is the Czerwieński Boulevard,
+  with the dragon that breathes fire and the monument to the dog Dżok, both by Bronisław Chromy, and boats with restaurants. Across the river, the Poleski
+  Boulevard passes the Manggha museum.
+  The stretches have names of their own, given in 1991: four on the left bank and five on the right, one of them named in 2014. The river tram has stops along them.
+  They are on the register of monuments since 13 June 2011, as A-1260/M. The dam at Dąbie raised the river in the centre in 1961.

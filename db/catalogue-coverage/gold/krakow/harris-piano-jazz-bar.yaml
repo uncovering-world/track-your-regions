@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: harris-piano-jazz-bar
+statements:
+  name: Harris Piano Jazz Bar
+  shape: point
+  location: {value: {lat: 50.061726, lon: 19.935814}, source: "https://www.inyourpocket.com/krakow/harris-piano-jazz-bar_16715v"}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "Rynek Główny 28, Kraków"
+  within: {value: main-market-square, source: "https://harris.krakow.pl/en/o-nas/", note: "28 Main Market Square"}
+  founded: {from: "1997", source: "https://harris.krakow.pl/en/o-nas/"}
+  stood: true
+  use:
+    - {value: jazz club, from: "1997", source: "https://harris.krakow.pl/en/o-nas/", note: "concerts every day, jam sessions among them"}
+  access: {value: open, source: "https://harris.krakow.pl/en/kalendarz/", note: "a concert or a jam session on almost every evening until 22 December 2026, none on 23-30 December, and a New Year's Eve on the 31st; no page read gives a price. In Your Pocket has 11:00-02:00, and until 03:00 on Fridays and Saturdays, undated"}
+  visible: something
+  website: "https://harris.krakow.pl/"
+  picture: "2025, Kraków, Rynek Główny 28 (3).jpg"
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://harris.krakow.pl/en/o-nas/"
+  - "https://harris.krakow.pl/en/kalendarz/"
+  - "https://harris.krakow.pl/en/kontakt/"
+  - "https://www.inyourpocket.com/krakow/harris-piano-jazz-bar_16715v"
+unmodelled: []
+notes: |
+  A jazz club in the cellar of 28 Main Market Square, crowded: whoever has not booked a table finds no seat, by In Your Pocket.
+  The house of the picture is the one over it; no page read dates it. No Wikidata item.

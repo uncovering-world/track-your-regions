@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: lady-with-an-ermine
+ids: {wikidata: Q474338}
+statements:
+  name: Lady with an Ermine
+  alias: [Dama z gronostajem, Portrait of Cecilia Gallerani, Portret Cecylii Gallerani, Dama z łasiczką]
+  made: {from: "1489~", until: "1491~", source: "https://en.wikipedia.org/wiki/Lady_with_an_Ermine", note: "in Milan; about 1489-1490 in the Polish article, about 1490 by the museum"}
+  maker: {value: Leonardo da Vinci, role: artist, source: "https://mnk.pl/en/collections/lady-with-an-ermine/"}
+  held_at:
+    - {value: czartoryski-museum, from: "2019-12-20", source: "https://pl.wikipedia.org/wiki/Dama_z_gronostajem", note: "on the second floor of the palace; the museum's notice of 2 November 2026 has it there"}
+    - {value: national-museum, from: "2017-05-19", until: "2019-12", source: "https://dzieje.pl/node/74899", note: "in the main building while the palace was rebuilt; back in the palace by 17 December 2019"}
+    - {value: wawel-castle, from: "2012", until: "2017-05", source: "https://pl.wikipedia.org/wiki/Dama_z_gronostajem", note: "while the palace was rebuilt"}
+    - {value: czartoryski-museum, from: "1946", until: "2010-01", source: "https://en.wikipedia.org/wiki/Lady_with_an_Ermine", note: "until the museum closed for rebuilding; lent abroad many times between"}
+    - {value: wawel-castle, from: "1943-03", until: "1945-01", source: "https://dzieje.pl/node/111524", note: "brought back from Germany for Hans Frank, the German governor, who fled with it in January 1945"}
+    - {value: wawel-castle, from: "1940", until: "1941", source: "https://en.wikipedia.org/wiki/Lady_with_an_Ermine", note: "in Frank's offices, and then in a store in Breslau until 1943; the Polish Press Agency has it come to Kraków from Berlin in March 1943 only"}
+    - {value: czartoryski-museum, from: "1920", until: "1939-08", source: "https://en.wikipedia.org/wiki/Lady_with_an_Ermine", note: "then hidden at Sieniawa and Pełkinie, where the Germans took it"}
+    - {value: world/gemaldegalerie-alte-meister-dresden, from: "1914~", until: "1920", source: "https://en.wikipedia.org/wiki/Lady_with_an_Ermine", note: "for safety in the First World War"}
+    - {value: czartoryski-museum, from: "1882~", until: "1914~", source: "https://dzieje.pl/node/111524", note: "Władysław Czartoryski brought it to Kraków; in 1876 by the English article, about 1880 by the German one. Shown to the public from 1882, by the Polish article"}
+    - {value: world/hotel-lambert, from: "1843~", until: "187X", source: "https://dzieje.pl/node/111524", note: "the family's house in exile, where few knew of it; it left Puławy in the rising of 1830-1831, by way of Sieniawa"}
+    - {value: world/gothic-house-pulawy, from: "1809", until: "1830", source: "https://mnk.pl/en/collections/lady-with-an-ermine/", note: "Adam Jerzy Czartoryski bought it in Italy, in 1798 by the English article and about 1800 by the museum, and gave it to his mother Izabela for her museum"}
+    - {value: berlin/bode-museum, role: loan, from: "2011-08-25", until: "2011-10-31", source: "https://dzieje.pl/node/31670", note: "for the show Faces of the Renaissance"}
+    - {value: berlin/bode-museum, from: "1939~", until: "1940", source: "https://de.wikipedia.org/wiki/Dame_mit_dem_Hermelin", note: "then the Kaiser-Friedrich-Museum, after the Germans seized it"}
+  depicts: [Q254451]
+  iconic: true
+  work_type: painting
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lady_with_an_Ermine"
+  picture: "Lady with an Ermine - Leonardo da Vinci - Google Art Project.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lady_with_an_Ermine"
+  - "https://pl.wikipedia.org/wiki/Dama_z_gronostajem"
+  - "https://de.wikipedia.org/wiki/Dame_mit_dem_Hermelin"
+  - "https://mnk.pl/en/collections/lady-with-an-ermine/"
+  - "https://mnk.pl/en/temporary-closure-of-part-of-the-mnk-czartoryski-museum-exhibition/"
+  - "https://dzieje.pl/node/74899"
+  - "https://www.radiokrakow.pl/aktualnosci/kultura/dama-z-gronostajem-juz-w-muzeum-czartoryskich/"
+  - "https://dzieje.pl/node/111524"
+  - "https://dzieje.pl/node/6360"
+  - "https://dzieje.pl/node/31670"
+  - "https://dzieje.pl/node/30548"
+  - "https://en.wikipedia.org/wiki/Czartoryski_Museum"
+unmodelled: []
+notes: |
+  Oil on a walnut panel, 54.8 by 40.3 cm: Cecilia Gallerani, about sixteen, the mistress of Ludovico Sforza, Duke of Milan. The ermine stands for the duke, who had
+  the Order of the Ermine from the King of Naples in 1488, and plays on her name. The dark background was painted over later. It is the only work by Leonardo in Poland.
+  Cecilia kept it until she died in 1536. No page says for sure who had it in Milan after her.
+  The Germans first laid it up in the Jagiellonian Library in Kraków, before it went to Berlin.
+  In January 1945 Frank took it to Silesia and on to his house in Bavaria. American soldiers found it, and it came back to Kraków in the spring of 1946, on
+  the train that Karol Estreicher brought from Munich with the altar of Veit Stoss.
+  In 2010, from 18 May, it was shown in the Royal Castle in Warsaw. It was lent to Warsaw in 1952, Moscow in 1972, Washington in 1991-1992, Malmö, Rome, Milan and Florence in the 1990s, afterwards to Japan, the United States again, Hungary and Spain, and to London in 2011-2012, after Berlin; those houses
+  are not named one by one here. No page read tells of a loan or a move in 2026.
+  The Polish state has owned it since 29 December 2016. It is seen on the ticket of the Czartoryski Museum.

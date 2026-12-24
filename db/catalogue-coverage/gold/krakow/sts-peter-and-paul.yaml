@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sts-peter-and-paul
+ids: {wikidata: Q338657}
+statements:
+  name: Church of Saints Peter and Paul
+  alias: [Kościół Świętych Apostołów Piotra i Pawła, Kościół św. Piotra i Pawła]
+  shape: point
+  location: {lat: 50.05694, lon: 19.93889}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Grodzka 52a, 31-044 Kraków"
+  within: {value: grodzka-street, source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "at number 52a"}
+  stood: {from: "1619", source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "finished that year, consecrated on 8 July 1635"}
+  construction:
+    - {from: "1597", until: "1619", source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "begun on 23 June 1597; the walls cracked and were taken down again, by the city's guide"}
+    - {from: "163X", until: "164X", source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "the stucco of the chapels by Falconi's workshop"}
+    - {until: "1698", source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "the vault of the last chapel, of St Francis Borgia"}
+    - {until: "1722", source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "the fence with the twelve apostles"}
+    - {until: "1735", source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "the high altar"}
+    - {until: "2012", source: "https://krakow.travel/en/238-krakow-church-of-sts-peter-and-paul", note: "the first part of the national pantheon in the crypts"}
+  maker:
+    - {value: Giuseppe Brizio, role: architect, source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "the first to build it; Józef Britius in Polish"}
+    - {value: Giovanni Maria Bernardoni, role: architect, source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "changed the design"}
+    - {value: Giovanni Trevano, role: architect, source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "from 1610; the front, the dome and the inside"}
+    - {value: Giovanni Battista Falconi, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "stucco of the chapels"}
+    - {value: Kacper Bażanka, role: designer, source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "the fence with the apostles"}
+    - {value: Dawid Heel, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "the apostles of the fence and the saints of the front"}
+    - {value: Antoni Frączkiewicz, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "the figures of the high altar"}
+    - {value: Kazimierz Kaliski, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "his workshop; the vault of 1698"}
+    - {value: Józef Brodowski, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "the painting of the high altar, about 1820"}
+  use:
+    - {value: church, from: "1619", source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "of the Jesuits until 1773, of the Cistercians of Mogiła from 1786, of the Orthodox from 1809 to 1815, and since 1830 of the parish of All Saints. A minor basilica since 1960, by the English and the German article"}
+  dedicated_to: [Q33923, Q9200]
+  access: {value: open, source: "https://apostolowie.pl/", note: "a parish church; mass on Sundays at 8:00, 9:30, 11:00, 12:30 and 18:00, on weekdays at 7:00 and 18:00 (December 2026). The city's guide has it open to visitors Tuesday to Saturday 9:00-17:00 and Sunday 13:00-17:00 from April to October, and Tuesday to Saturday 11:00-15:00 and Sunday 13:00-17:00 in November, and gives no hours for the winter. No page read says how one is to dress"}
+  visible: something
+  website: "https://apostolowie.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Church_of_Saints_Apostles_Peter_and_Paul,_Kraków"
+  picture: "Church of Saints Apostles Peter and Paul, 52a Grodzka Street, Old Town, Kraków, Poland.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Church_of_Saints_Apostles_Peter_and_Paul,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Jesuitenkirche_(Krakau)"
+  - "https://apostolowie.pl/"
+  - "https://apostolowie.pl/2026/12/19/ogloszenia-parafialne-4-niedziela-adwentu-20-grudnia-2026-roku/"
+  - "https://krakow.travel/en/238-krakow-church-of-sts-peter-and-paul"
+unmodelled:
+  - fact: "Giovanni de Rosis is held to have probably drawn the first plans of the church of Saints Peter and Paul in Kraków, begun in 1597, and Kacper Bażanka its high altar of 1735"
+    class: attributed-maker
+    missing: "a maker held as probable"
+  - fact: "The twelve apostles on the fence of the church of Saints Peter and Paul in Kraków are copies by Kazimierz Jęczmyk of the statues of 1722, which acid rain had worn away"
+    class: lost-original
+    missing: "that what is seen is a copy, and who made it"
+  - fact: "The preacher Piotr Skarga is buried in the crypt of the church of Saints Peter and Paul in Kraków, and so are the writer Sławomir Mrożek and the composer Krzysztof Penderecki"
+    class: person-tie
+    missing: "a person's burial in a church"
+notes: |
+  The first Baroque building of Kraków, built for the Jesuits by King Sigismund III after their mother church in Rome, Il Gesù.
+  The front is of dolomite; before it stand the twelve apostles. The inside is wide, light and almost bare, but for the stucco of the vaults.
+  In the crypts is Piotr Skarga, the king's preacher, who died in 1612, and since 2012 a national pantheon: Sławomir Mrożek was the first laid
+  there, in 2013, Krzysztof Penderecki in 2022.
+  A Foucault pendulum 46.5 m long, the longest in Poland, hangs from the dome and is shown on Thursdays, at 10:00, 11:00 and 12:00 by the city's guide.
+  The English article has the parish here since 1842. The dome was restored in 1822-1825, and the whole church in 1899-1916 under Zygmunt Hendel.
+  Number A-4 of 25 February 1931 in the register of monuments.

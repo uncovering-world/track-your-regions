@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: erazm-ciolek-palace
+ids: {wikidata: Q1348017}
+statements:
+  name: Erazm Ciołek Palace
+  alias: [Pałac Biskupa Erazma Ciołka, Bishop Erazm Ciołek Palace, MNK Ciołek]
+  shape: point
+  location: {lat: 50.05639, lon: 19.93694}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Kanonicza 17, 31-002 Kraków"
+  within: {value: kanonicza-street, source: "https://pl.wikipedia.org/wiki/Pałac_biskupa_Erazma_Ciołka_w_Krakowie", note: "17 Kanonicza Street"}
+  stood: {from: "1503", source: "https://mnk.pl/en/branches/mnk-ciolek/", note: "1505 in the Polish article"}
+  construction:
+    - {from: "1501", until: "1503", source: "https://mnk.pl/en/branches/mnk-ciolek/", note: "for Erazm Ciołek, bishop of Płock; two older houses were joined, by the Polish article"}
+    - {until: "152X", source: "https://mnk.pl/en/branches/mnk-ciolek/", note: "enlarged under Bishop Tomicki, with the decoration of his hall"}
+    - {from: "15XX", until: "16XX", source: "https://mnk.pl/en/branches/mnk-ciolek/", note: "enlarged again at the turn of the century, under Cardinal Jerzy Radziwiłł by the Polish article: side wings and a third storey; a wall and a gun tower came in the second half of the 16th century"}
+    - {until: "17XX", source: "https://mnk.pl/en/branches/mnk-ciolek/", note: "in the first half of the century: the wall paintings of the Hall of Virtues and the painted pink front"}
+    - {from: "1840", until: "1841", source: "https://pl.wikipedia.org/wiki/Pałac_biskupa_Erazma_Ciołka_w_Krakowie", note: "the box of the article, which does not say what was built"}
+  use:
+    - {value: art museum, from: "2007-10-18", source: "https://pl.wikipedia.org/wiki/Pałac_biskupa_Erazma_Ciołka_w_Krakowie", note: "a branch of the National Museum in Kraków"}
+    - {value: offices, from: "18XX", until: "199X", source: "https://mnk.pl/en/branches/mnk-ciolek/", note: "of the state"}
+    - {value: police station, from: "1805~", source: "https://mnk.pl/en/branches/mnk-ciolek/", note: "and a prison, under Austria"}
+    - {value: residence, from: "1503", until: "1805~", source: "https://mnk.pl/en/branches/mnk-ciolek/", note: "of churchmen"}
+  access: {value: open, source: "https://mnk.pl/en/branches/mnk-ciolek/", note: "Tuesday 10:00-18:00, Wednesday to Sunday 10:00-16:00, last entry 20 minutes before; 18 złoty (PLN), 14 reduced, 36 a family, 1 for pupils and students, under 7 free; free on Tuesdays. A ticket of the Czartoryski Museum, the Main Building or the Sukiennice gallery lets in here too (December 2026). On 26 December and 6 January 10:00-16:00"}
+  season_rule: {value: "Closed on Mondays, on 24, 25 and 31 December and on 1 January", source: "https://mnk.pl/en/mnk-opening-hours-over-the-festive-period/", note: "the weekly day from the museum's own page"}
+  visible: something
+  website: "https://mnk.pl/en/branches/mnk-ciolek/"
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Pałac_biskupa_Erazma_Ciołka_w_Krakowie"
+  picture: "Bishop Ciolek Palace 02.JPG"
+kinds:
+  art-museums: {}
+sources:
+  - "https://pl.wikipedia.org/wiki/Pałac_biskupa_Erazma_Ciołka_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Erasmus-Ciołek-Bischofspalast"
+  - "https://mnk.pl/en/branches/mnk-ciolek/"
+  - "https://mnk.pl/en/mnk-opening-hours-over-the-festive-period/"
+  - "https://mnk.pl/en/practical-information/price-list-and-tickets/"
+unmodelled:
+  - fact: "The gallery of Old Polish art in the Erazm Ciołek Palace was shut from 10 March 2014 to 28 February 2015 and that of Orthodox art from 1 August 2014 to 28 February 2015, while the palace stayed open"
+    class: part-state
+    missing: "a dated closing of one part of a place"
+  - fact: "The show of casts Kraków within your reach in the Erazm Ciołek Palace is seen only on request, with a member of the staff"
+    class: part-state
+    missing: "who may enter one part of a place"
+notes: |
+  A bishop's town palace, late Gothic with Renaissance doorways, where the National Museum shows Polish art of the 12th to the 18th century on the first floor, with
+  the Madonna of Krużlowa and works by Veit Stoss and his circle, and on the ground floor the art of the Orthodox Church of the old Commonwealth, icons and a whole
+  iconostasis from Lipowiec. The show of casts on the lower level is fitted for the blind.
+  Beside the residence, in the early 16th century, Florian Ungler had his printing house. The palace was given to the museum in 1996, neglected and in a very bad state, and restored from 1999 to 2006.
+  Number A-151 of 1965 in the register of monuments. No page names its architect.
