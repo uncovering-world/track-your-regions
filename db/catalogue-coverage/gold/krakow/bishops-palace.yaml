@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bishops-palace
+ids: {wikidata: Q616675}
+statements:
+  name: Bishop's Palace
+  alias: [Palace of the Bishops of Kraków, Pałac Biskupi, Papal Window, Okno Papieskie]
+  shape: point
+  location: {lat: 50.05954, lon: 19.93513}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Franciszkańska 3, Kraków"
+  within: {value: historic-centre-of-krakow, source: "https://pl.wikipedia.org/wiki/Pałac_Biskupi_w_Krakowie", note: "3 Franciszkańska Street, in the Old Town"}
+  stood: {from: "139X~", source: "https://pl.wikipedia.org/wiki/Pałac_Biskupi_w_Krakowie", note: "the bishops' house here is first named at the end of the 14th century; it burnt in 1462, lost by the Polish article and damaged by the German one. The palace round its courtyard is of 1642-1647"}
+  construction:
+    - {from: "1423", until: "1455", source: "https://pl.wikipedia.org/wiki/Pałac_Biskupi_w_Krakowie", note: "enlarged under Cardinal Oleśnicki, whose years as bishop these are; it burnt in 1462"}
+    - {from: "15XX", source: "https://pl.wikipedia.org/wiki/Pałac_Biskupi_w_Krakowie", note: "rebuilt twice in the 16th century, under the bishops Tomicki and Myszkowski"}
+    - {from: "1567~", source: "https://en.wikipedia.org/wiki/Bishop's_Palace,_Kraków", note: "the arcaded loggia of the ground floor in the courtyard"}
+    - {from: "1642", until: "1647", source: "https://en.wikipedia.org/wiki/Bishop's_Palace,_Kraków", note: "the irregular square round a courtyard, with the gate in Franciszkańska Street, for Bishop Gembicki"}
+    - {from: "169X~", source: "https://pl.wikipedia.org/wiki/Pałac_Biskupi_w_Krakowie", note: "the west wing rebuilt at the end of the 17th century, for Bishop Małachowski"}
+    - {from: "1817", until: "1820", source: "https://en.wikipedia.org/wiki/Bishop's_Palace,_Kraków", note: "for Bishop Woronicz"}
+    - {from: "1865", until: "1868", source: "https://pl.wikipedia.org/wiki/Pałac_Biskupi_w_Krakowie", note: "rebuilt after the fire of 1850"}
+    - {from: "1881", until: "1884", source: "https://pl.wikipedia.org/wiki/Pałac_Biskupi_w_Krakowie", note: "an arcaded loggia in the north-east corner of the courtyard, and the front and the ceiling of the chapel"}
+    - {until: "1980-05-18", source: "https://pl.wikipedia.org/wiki/Pałac_Biskupi_w_Krakowie", note: "the statue of John Paul II in the courtyard, unveiled that day"}
+  maker:
+    - {value: Giovanni Maria Padovano, role: architect, source: "https://pl.wikipedia.org/wiki/Pałac_Biskupi_w_Krakowie", note: "the work of the 16th century"}
+    - {value: Gabriel Słoński, role: architect, source: "https://pl.wikipedia.org/wiki/Pałac_Biskupi_w_Krakowie", note: "the same, with the loggia of about 1567 by the English article"}
+    - {value: Szczepan Humbert, role: architect, source: "https://pl.wikipedia.org/wiki/Pałac_Biskupi_w_Krakowie", note: "the work of 1817-1820"}
+    - {value: Paweł Barański, role: architect, source: "https://pl.wikipedia.org/wiki/Pałac_Biskupi_w_Krakowie", note: "the rebuilding of 1865-1868"}
+    - {value: Tomasz Pryliński, role: architect, source: "https://pl.wikipedia.org/wiki/Pałac_Biskupi_w_Krakowie", note: "the work of 1881-1884"}
+    - {value: Jole Sensi Croci, role: artist, source: "https://pl.wikipedia.org/wiki/Pałac_Biskupi_w_Krakowie", note: "the statue in the courtyard"}
+  use:
+    - {value: residence, from: "139X~", source: "https://pl.wikipedia.org/wiki/Pałac_Biskupi_w_Krakowie", note: "of the bishops of Kraków, and the seat of their curia"}
+    - {value: museum, from: "18XX", until: "1850", source: "https://pl.wikipedia.org/wiki/Pałac_Biskupi_w_Krakowie", note: "of the nation's past, made by Bishop Woronicz, who held the see from 1815 to 1829; burnt in the great fire"}
+    - {value: school, from: "1868", until: "", source: "https://pl.wikipedia.org/wiki/Pałac_Biskupi_w_Krakowie", note: "a city school; the Society of Friends of Fine Arts rented the rooms upstairs"}
+  access: {value: none, source: "https://krakow.travel/en/17715-krakow-palace-of-the-bishops-of-krakow", note: "only the outside can be looked at, with the window over the gate from which John Paul II spoke; the English article has it usually closed to visitors"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bishop's_Palace,_Kraków"
+  picture: "Krakow BishopsPalace D10.jpg"
+kinds:
+  famous-peoples-places: {type: residence}
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bishop's_Palace,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Pałac_Biskupi_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Bischofspalast_(Krakau)"
+  - "https://krakow.travel/en/17715-krakow-palace-of-the-bishops-of-krakow"
+unmodelled:
+  - fact: "Karol Wojtyła, later Pope John Paul II, lived in the Bishop's Palace in Kraków from 1964 to 1978, and hid there as a student of the secret seminary from August 1944 until the Germans left"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The palace of the bishops and archbishops of Kraków, the largest in the city after Wawel. Karol Wojtyła was ordained a priest here in the private chapel of
+  Cardinal Sapieha on 1 November 1946 and lived here as archbishop. On his journeys home as pope he slept here and talked in the evenings to the crowd from the
+  window over the gate, now called the papal window; Benedict XVI did the same in May 2006. In April 2005 the street before it filled with people and candles.
+  Number A-94 of 13 October 1965 in the register of monuments. The English article has Wojtyła living here from 1958, when he became
+  a bishop, the Polish one and the city's guide from 1964.

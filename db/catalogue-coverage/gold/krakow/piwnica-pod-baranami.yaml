@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: piwnica-pod-baranami
+ids: {wikidata: Q448341}
+statements:
+  name: Piwnica pod Baranami
+  alias: [Cellar under the Rams, Piwnica]
+  shape: point
+  location: {lat: 50.06153, lon: 19.93564}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "Rynek Główny 27, Kraków"
+  within: {value: main-market-square, source: "https://piwnicapodbaranami.pl/kontakt", note: "27 Main Market Square"}
+  founded: {from: "1956-05-26", source: "https://pl.wikipedia.org/wiki/Piwnica_pod_Baranami", note: "the official opening; a literary cabaret begun that year by Piotr Skrzynecki and students of the city"}
+  stood: {from: "15XX", source: "https://pl.wikipedia.org/wiki/Pałac_„Pod_Baranami”_w_Krakowie", note: "the palace over the cellar; Gothic work of the houses before it is seen in the cellars"}
+  construction:
+    - {from: "15XX", until: "15XX", source: "https://pl.wikipedia.org/wiki/Pałac_„Pod_Baranami”_w_Krakowie", note: "the palace, put together from two Gothic houses by their owner Justus Ludwik Decjusz"}
+    - {until: "1772", source: "https://pl.wikipedia.org/wiki/Pałac_„Pod_Baranami”_w_Krakowie", note: "the palace rebuilt in the Baroque style by Hieronim Wielopolski, its owner until that year"}
+    - {from: "1853", until: "1854", source: "https://pl.wikipedia.org/wiki/Pałac_„Pod_Baranami”_w_Krakowie", note: "the three rams' heads over the gate"}
+    - {until: "1860", source: "https://pl.wikipedia.org/wiki/Pałac_„Pod_Baranami”_w_Krakowie", note: "the palace made a storey higher"}
+  maker:
+    - {value: Franciszek Maria Lanci, role: artist, source: "https://pl.wikipedia.org/wiki/Pałac_„Pod_Baranami”_w_Krakowie", note: "the rams' heads"}
+  use:
+    - {value: cabaret, from: "1956", source: "https://pl.wikipedia.org/wiki/Piwnica_pod_Baranami", note: "with jazz since the late 1950s"}
+  access: {value: open, source: "https://piwnicapodbaranami.pl/nowości", note: "for a show, with a ticket booked beforehand: the cabaret on Saturdays at 20:00, on 9, 23 and 30 January and 6, 13 and 27 February 2027, and concerts on other nights; nobody is let in once a show has begun (December 2026)"}
+  visible: something
+  website: "https://piwnicapodbaranami.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Piwnica_pod_Baranami"
+  picture: "Piwnica6.JPG"
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Piwnica_pod_Baranami"
+  - "https://pl.wikipedia.org/wiki/Piwnica_pod_Baranami"
+  - "https://de.wikipedia.org/wiki/Piwnica_pod_Baranami"
+  - "https://piwnicapodbaranami.pl/kontakt"
+  - "https://piwnicapodbaranami.pl/nowości"
+  - "https://piwnicapodbaranami.pl/muzyka"
+  - "https://pl.wikipedia.org/wiki/Pałac_„Pod_Baranami”_w_Krakowie"
+unmodelled:
+  - fact: "Piotr Skrzynecki led the cabaret of the Piwnica pod Baranami in Kraków from 1956 until he died in 1997"
+    class: person-tie
+    missing: "a person's work done in a place, and its years"
+notes: |
+  A cabaret of songs, poems and jokes in a cellar on the main square, where Ewa Demarczyk, Marek Grechuta and Grzegorz Turnau sang. Krzysztof Komeda and
+  other jazz musicians played here from the late 1950s. Skrzynecki led it until he died in 1997, and it has gone on without him.
+  The file is of the cellar's cabaret, and its years of building are those of the palace over it, Pod Baranami, "at the sign of the Rams".

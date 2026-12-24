@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hala-targowa
+ids: {wikidata: Q124285094}
+statements:
+  name: Hala Targowa
+  alias: [Market Hall, Hala Grzegórzecka, Plac Targowy Unitarg]
+  shape: point
+  location: {lat: 50.05806, lon: 19.94931}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Grzegórzecka 3, Kraków"
+  stood: {from: "1940", source: "https://pl.wikipedia.org/wiki/Hala_Targowa_w_Krakowie", note: "opened on 17 August"}
+  construction:
+    - {from: "1937", until: "1940", source: "https://pl.wikipedia.org/wiki/Hala_Targowa_w_Krakowie", note: "finished by the Germans"}
+    - {from: "199X", until: "199X", source: "https://pl.wikipedia.org/wiki/Hala_Targowa_w_Krakowie", note: "a floor put in across the hall"}
+  maker:
+    - {value: Juliusz Dumnicki, role: architect, source: "https://pl.wikipedia.org/wiki/Hala_Targowa_w_Krakowie"}
+    - {value: Spójnia Budowlana Mączyński i Ska, role: builder, source: "https://pl.wikipedia.org/wiki/Hala_Targowa_w_Krakowie"}
+  use:
+    - {value: market hall, from: "1940-08-17", source: "https://pl.wikipedia.org/wiki/Hala_Targowa_w_Krakowie"}
+  access: {value: open, source: "https://www.inyourpocket.com/krakow/plac-targowy-flea-market_5887e", note: "the flea market in the open round the hall on Sundays 7:00-14:00, free, given until 19 December 2027 by a page changed on 3 February 2026; the market there is held on other days too, with fruit, flowers and much else"}
+  visible: something
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Hala_Targowa_w_Krakowie"
+  picture: "Market Hall, 1937 design. Juliusz Dumnicki, 3 Daszyńskiego Alley, Grzegórzki, Kraków, Poland.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://pl.wikipedia.org/wiki/Hala_Targowa_w_Krakowie"
+  - "https://www.inyourpocket.com/krakow/plac-targowy-unitarg_50184v"
+  - "https://www.inyourpocket.com/krakow/plac-targowy-flea-market_5887e"
+  - "https://www.radiokrakow.pl/aktualnosci/krakow/znamy-wiecej-szczegolow-planu-zagospodarowania-okolic-hali-targowej"
+unmodelled: []
+notes: |
+  A long low hall in Grzegórzki, east of the Old Town, and the open market round it, where on Sunday mornings the city's flea market
+  spreads out antiques, icons, records and things of the war. The hall was built for 36 stalls and is on the register of monuments since 5 July 2024.
+  The market was held on this ground before the hall was built. In December 2020 the city planned to roof the market and to plant a green square beside it; no page read
+  tells whether that was done.

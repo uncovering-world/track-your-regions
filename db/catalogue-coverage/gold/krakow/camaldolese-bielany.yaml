@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: camaldolese-bielany
+ids: {wikidata: [Q5024910, Q30161349]}
+statements:
+  name: Camaldolese Hermitage in Bielany
+  alias: [Camaldolese Priory, Church of the Assumption of the Blessed Virgin Mary, Kościół Wniebowzięcia Najświętszej Maryi Panny, Erem Kamedułów na Bielanach]
+  shape: area
+  location: {lat: 50.04556, lon: 19.84083}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "al. Konarowa 1, 30-248 Kraków"
+  within: {value: wolski-forest, source: "https://pl.wikipedia.org/wiki/Kościół_Wniebowzięcia_Najświętszej_Maryi_Panny_w_Krakowie_(Bielany)", note: "in the south-west of the wood, on Silver Hill"}
+  founded: {from: "1603", source: "https://krakow.travel/en/17771-krakow-camaldolese-monastery-in-bielany", note: "the hermits brought to Poland by the marshal Mikołaj Wolski; 1602 by their own page"}
+  stood: {from: "1630", source: "https://pl.wikipedia.org/wiki/Kościół_Wniebowzięcia_Najświętszej_Maryi_Panny_w_Krakowie_(Bielany)", note: "consecrated in 1642"}
+  construction:
+    - {from: "1604", until: "1630", source: "https://pl.wikipedia.org/wiki/Kościół_Wniebowzięcia_Najświętszej_Maryi_Panny_w_Krakowie_(Bielany)", note: "the main years 1609-1630; a part of the church fell down while it was being built"}
+    - {from: "16XX", until: "16XX", source: "https://www.kameduli.eu/erem_bielany.html", note: "the picture of Our Lady, the Camaldolese Lady, held to grant graces"}
+  maker:
+    - {value: Wenanty of Subiaco, role: artist, source: "https://www.kameduli.eu/erem_bielany.html", note: "a monk of the order; the Camaldolese Lady, and other pictures for the church"}
+    - {value: Andrea Spezza, role: architect, source: "https://pl.wikipedia.org/wiki/Kościół_Wniebowzięcia_Najświętszej_Maryi_Panny_w_Krakowie_(Bielany)", note: "after the fall; the front is his by the hermits' page"}
+    - {value: Valentin von Säbisch, role: architect, source: "https://pl.wikipedia.org/wiki/Kościół_Wniebowzięcia_Najświętszej_Maryi_Panny_w_Krakowie_(Bielany)", note: "the first years"}
+    - {value: Giovanni Battista Falconi, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Wniebowzięcia_Najświętszej_Maryi_Panny_w_Krakowie_(Bielany)", note: "his workshop; the stucco"}
+    - {value: Tommaso Dolabella, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Wniebowzięcia_Najświętszej_Maryi_Panny_w_Krakowie_(Bielany)", note: "the pictures of the Royal Chapel"}
+    - {value: Michał Stachowicz, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Wniebowzięcia_Najświętszej_Maryi_Panny_w_Krakowie_(Bielany)", note: "the Assumption in the chancel, put there after a fire"}
+  use:
+    - {value: monastery, from: "1604~", source: "https://de.wikipedia.org/wiki/Kamaldulenserkirche_(Krakau)", note: "of the Camaldolese hermits of Monte Corona"}
+    - {value: church, from: "1630", source: "https://pl.wikipedia.org/wiki/Kościół_Wniebowzięcia_Najświętszej_Maryi_Panny_w_Krakowie_(Bielany)"}
+  dedicated_to: [Q162691]
+  access: {value: restricted, source: "https://krakow.travel/en/17771-krakow-camaldolese-monastery-in-bielany", note: "men every day 8:00-11:00 and 15:00-16:30, by the city's guide; the English and the Polish article have 10:00-11:00 and 15:30-16:30, let in every half hour. Women on twelve days of the year only: 7 February, 25 March, Easter Sunday, Whit Sunday and Whit Monday, Corpus Christi, 19 June and the Sunday after it, 15 August, 8 September, 8 December and 25 December, but not at the midnight mass of Christmas. On the days for women mass is at 11:30, by the English article. Not in shorts or with bare arms and shoulders, by the Polish article (December 2026)"}
+  visible: something
+  website: "https://www.kameduli.eu/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Camaldolese_Priory,_Kraków"
+  picture: "Camaldolese monastery and church of Our Lady Assumed into Heaven, 1 Konarowa Av, Bielany, Krakow, Poland.jpg"
+  outline: {osm: way/163416516}
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Camaldolese_Priory,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Kościół_Wniebowzięcia_Najświętszej_Maryi_Panny_w_Krakowie_(Bielany)"
+  - "https://de.wikipedia.org/wiki/Kamaldulenserkirche_(Krakau)"
+  - "https://krakow.travel/en/17771-krakow-camaldolese-monastery-in-bielany"
+  - "https://www.kameduli.eu/erem_bielany.html"
+unmodelled:
+  - fact: "Mikołaj Wolski, the marshal who founded the hermitage of Bielany in Kraków, died in 1630 and is buried by the door of its church in a hermit's habit"
+    class: person-tie
+    missing: "a person's burial in a church"
+notes: |
+  A white church with towers above the woods over the Vistula, and behind it, out of bounds, the small houses in which the hermits live alone, in silence.
+  They wear white, from which Bielany has its name. Silver Hill is so called after the table silver Wolski gave Sebastian Lubomirski for the ground.
+  Under the chancel is a crypt where the dead are walled in and after a hundred years moved to a common grave.
+  John III Sobieski lodged in the guest house before he set out for Vienna, and other kings came; John Paul II came on 19 August 2002.
+  The days for women are the city guide's, and the Polish article has the same ones; the English article has another list, with Easter Monday and 3 May. The hermits' own page
+  gives no days and no hours. The address www.kameduli.info, which older pages quote, belongs to somebody else now.

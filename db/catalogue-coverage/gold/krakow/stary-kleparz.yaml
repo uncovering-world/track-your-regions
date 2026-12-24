@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: stary-kleparz
+ids: {wikidata: Q9324454}
+statements:
+  name: Stary Kleparz
+  alias: [Stary Kleparz Market, Rynek Kleparski, Kleparski Market Square]
+  shape: point
+  location: {lat: 50.0675, lon: 19.9411}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "Rynek Kleparski, Kraków"
+  stood: {from: "1366?", source: "https://pl.wikipedia.org/wiki/Rynek_Kleparski_w_Krakowie", note: "the square, probably laid out when the town of Kleparz was chartered"}
+  use:
+    - {value: market, from: "1366~", source: "https://pl.wikipedia.org/wiki/Rynek_Kleparski_w_Krakowie", note: "the western part of the market square of Kleparz, a town of its own chartered in that year; the square took its present name in 1880, when the rest was being built over"}
+  access: {value: open, source: "https://www.krakow.pl/instcbi/306312/inst/144483/2751/Stary-Kleparz.html", note: "a market in the open, partly roofed, at work by the city's page of 20 February 2026. In Your Pocket has Monday to Friday 6:00-18:00 and Saturday 6:00-16:30, on a page without a date"}
+  visible: something
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Rynek_Kleparski_w_Krakowie"
+  picture: "Kleparski Market Square (view from S), Kraków, Poland.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.krakow.pl/instcbi/306312/inst/144483/2751/Stary-Kleparz.html"
+  - "https://www.krakow.pl/1055,artykul,turystyka.html/196569,artykul,stary-kleparz.html"
+  - "https://pl.wikipedia.org/wiki/Rynek_Kleparski_w_Krakowie"
+  - "https://www.inyourpocket.com/krakow/stary-kleparz_50185v"
+unmodelled:
+  - fact: "Ludwik Waryński lived at 8 Rynek Kleparski in Kraków"
+    class: person-tie
+    missing: "a person's stay in a house"
+notes: |
+  The oldest market of Kraków still at work, more than 600 years old by the city's page: fruit and vegetables, cheese, meat, fish and bread, much of it from the
+  people who made it, in rows of booths just north of the Old Town. Its traders' own company runs it. The item is of the square the market stands on.
+  No page read gives its hours at Christmas and New Year.

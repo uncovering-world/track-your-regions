@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-annes-church
+ids: {wikidata: Q1126134}
+statements:
+  name: St Anne's Church
+  alias: [Collegiate Church of St Anne, Kościół św. Anny, Kolegiata św. Anny]
+  shape: point
+  location: {lat: 50.06209, lon: 19.93377}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. św. Anny 13, Kraków"
+  within: {value: historic-centre-of-krakow, source: "https://pl.wikipedia.org/wiki/Kościół_św._Anny_w_Krakowie", note: "13 św. Anny Street, in the Old Town"}
+  stood:
+    - {from: "13XX", until: "1407", reason: destroyed, source: "https://pl.wikipedia.org/wiki/Kościół_św._Anny_w_Krakowie", note: "the first church, of wood, named in 1363 and burnt in the riot of 1407"}
+    - {from: "1407", until: "1689", reason: demolished, source: "https://pl.wikipedia.org/wiki/Kościół_św._Anny_w_Krakowie", note: "the Gothic church, built in the same year"}
+    - {from: "1703", source: "https://pl.wikipedia.org/wiki/Kościół_św._Anny_w_Krakowie", note: "the church of today, consecrated that year"}
+  construction:
+    - {until: "13XX", source: "https://pl.wikipedia.org/wiki/Kościół_św._Anny_w_Krakowie", note: "the first church, of wood"}
+    - {from: "1407", source: "https://kolegiata-anna.pl/historia-kosciola/", note: "a Gothic church of brick or stone, given by King Władysław Jagiełło"}
+    - {from: "1428", source: "https://kolegiata-anna.pl/historia-kosciola/", note: "its chancel rebuilt and made larger"}
+    - {from: "1689", until: "1703", source: "https://kolegiata-anna.pl/historia-kosciola/", note: "it stood without its dome in 1695"}
+    - {from: "1695", until: "1703", source: "https://kolegiata-anna.pl/historia-kosciola/", note: "the altar with the tomb of St John Cantius; the wall paintings of these years too"}
+    - {from: "179X~", source: "https://pl.wikipedia.org/wiki/Kościół_św._Anny_w_Krakowie", note: "new tops of the towers, at the end of the 18th century"}
+  maker:
+    - {value: Tylman van Gameren, role: architect, source: "https://pl.wikipedia.org/wiki/Kościół_św._Anny_w_Krakowie"}
+    - {value: Francesco Solari, role: builder, source: "https://kolegiata-anna.pl/historia-kosciola/", note: "led work on the church"}
+    - {value: Baldassare Fontana, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_św._Anny_w_Krakowie", note: "the stucco, the high altar and the altar of St John Cantius"}
+    - {value: Karl Dankwart, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_św._Anny_w_Krakowie", note: "wall paintings; the vault over St John Cantius in 1696"}
+    - {value: Carlo Monti, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_św._Anny_w_Krakowie", note: "wall paintings"}
+    - {value: Innocente Monti, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_św._Anny_w_Krakowie", note: "wall paintings, in the chapels from 1690 to 1702"}
+    - {value: Jan Liszkowic, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_św._Anny_w_Krakowie", note: "made the high altar after Fontana's design"}
+    - {value: Jerzy Siemiginowski-Eleuter, role: artist, source: "https://kolegiata-anna.pl/historia-kosciola/", note: "the painting of the high altar"}
+    - {value: Sebastian Sierakowski, role: architect, source: "https://pl.wikipedia.org/wiki/Kościół_św._Anny_w_Krakowie", note: "the tops of the towers"}
+  use:
+    - {value: church, from: "13XX", source: "https://pl.wikipedia.org/wiki/Kościół_św._Anny_w_Krakowie", note: "a parish church, of the university since 1418 and collegiate since 1535"}
+  dedicated_to: [Q164294]
+  access: {value: open, source: "https://kolegiata-anna.pl/liturgia/msze-swiete/", note: "a parish church, free; mass on Sundays at 7:30, 9:00, 10:00, 11:00, 12:00, 13:00, 19:30, 20:30 and 21:30, on weekdays at 7:00, 13:00 and 19:30, on the first Friday of the month at 18:00 too, in Advent at 6:15 (December 2026). The crypts are not shown. No page read gives hours for looking round, or says how one is to dress"}
+  visible: something
+  website: "https://kolegiata-anna.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Church_of_St._Anne,_Kraków"
+  picture: "Krakov, Stare Miasto, kostel sv. Anny.JPG"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Church_of_St._Anne,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Kościół_św._Anny_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Annakirche_(Krakau)"
+  - "https://kolegiata-anna.pl/historia-kosciola/"
+  - "https://kolegiata-anna.pl/liturgia/msze-swiete/"
+  - "https://krakow.travel/en/785-krakow-st-annes-church"
+unmodelled:
+  - fact: "St John Cantius, a professor of the university of Kraków who died in 1473, is buried in St Anne's Church in Kraków"
+    class: person-tie
+    missing: "a person's burial in a church"
+notes: |
+  The university's own church, and one of the finest of the Baroque in Poland. The professors had the Gothic church pulled down as too small for the pilgrims
+  to the grave of their colleague John Cantius, beatified in 1680; their priest Sebastian Piskorski oversaw the building. They turned down a first design,
+  and gave the architect Sant'Andrea della Valle in Rome as his model, to outdo the Jesuits' church of Sts Peter and Paul. The front is drawn to be seen
+  aslant, from a narrow street that the city wall closed at its end.
+  The first church, of wood, is named in 1363 and burnt in 1407 in a riot against the Jews, some of whom had fled into its tower. Four figures carry
+  the coffin of St John Cantius, one for each faculty; beside it hang Turkish horsetail standards taken at Vienna in 1683. The pulpit is by Antoni
+  Frączkiewicz, 1727, the pictures in the stalls by Szymon Czechowicz. The monument of Copernicus, set up in 1822-1823, is the first in Poland.
+  The font, cast in 1646, is all that is left of the old church's furnishing. The English article has the church finished in 1705.
+  Karol Wojtyła often said mass and heard confessions here as a bishop, and came back as pope on 8 June 1997. Number A-2 of 10 January 1973 in the register of monuments.

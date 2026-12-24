@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: home-army-museum
+ids: {wikidata: Q4793410}
+statements:
+  name: Home Army Museum
+  alias: [General Emil Fieldorf "Nil" Home Army Museum, Muzeum Armii Krajowej, 'Muzeum Armii Krajowej im. gen. Emila Fieldorfa "Nila"']
+  shape: point
+  location: {lat: 50.07198, lon: 19.94907}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Wita Stwosza 12, Kraków"
+  founded: {from: "2000", source: "https://pl.wikipedia.org/wiki/Muzeum_Armii_Krajowej_im._gen._Emila_Fieldorfa_„Nila”_w_Krakowie", note: "entered in the city's register on 29 June and opened on 27 September; the Museum of the History of the Home Army before it, kept by a veterans' foundation, opened in this house on 16 May 1992"}
+  stood: {from: "1911", source: "https://pl.wikipedia.org/wiki/Muzeum_Armii_Krajowej_im._gen._Emila_Fieldorfa_„Nila”_w_Krakowie", note: "a brick house of the Austrian Fortress Kraków"}
+  construction:
+    - {until: "1911", source: "https://pl.wikipedia.org/wiki/Muzeum_Armii_Krajowej_im._gen._Emila_Fieldorfa_„Nila”_w_Krakowie"}
+    - {from: "2009-07", until: "2011", source: "https://pl.wikipedia.org/wiki/Muzeum_Armii_Krajowej_im._gen._Emila_Fieldorfa_„Nila”_w_Krakowie", note: "the courtyard roofed over and the inside rebuilt; in use again from September 2011"}
+  maker:
+    - {value: AIR Jurkowscy Architekci, role: architect, source: "https://pl.wikipedia.org/wiki/Muzeum_Armii_Krajowej_im._gen._Emila_Fieldorfa_„Nila”_w_Krakowie", note: "the conversion of 2009-2011"}
+  use:
+    - {value: museum, from: "1992-05-16", source: "https://pl.wikipedia.org/wiki/Muzeum_Armii_Krajowej_im._gen._Emila_Fieldorfa_„Nila”_w_Krakowie", note: "of the foundation of the Home Army's veterans, and since 2000 of the city and the voivodeship; its permanent show opened on 27 September 2012"}
+    - {value: military building, from: "1911", until: "1990~", source: "https://muzeum-ak.pl/historia-muzeum-ak/", note: "a store of the Austrian fortress with barracks above it, taken over by the Polish army in 1918 and used by the German one during the occupation"}
+  access: {value: open, source: "https://muzeum-ak.pl/godziny-otwarcia/", note: "Tuesday to Sunday 10:00-17:00, last entry 60 minutes before; 25 złoty (PLN), 15 reduced for pupils, students, people over 65, pensioners and the disabled of the countries the museum names, 45 a family, 2 for children under 7; free on Sundays (December 2026)"}
+  season_rule: {value: "Closed on Mondays and, in 2026, from 24 to 27 December", source: "https://muzeum-ak.pl/komunikat/od-24-do-27-grudnia-2026-roku-muzeum-armii-krajowej-bedzie-zamkn/70/", note: "the weekly day from the page of the hours"}
+  visible: something
+  website: "https://muzeum-ak.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Home_Army_Museum"
+  picture: "Muzeum AK.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Home_Army_Museum"
+  - "https://pl.wikipedia.org/wiki/Muzeum_Armii_Krajowej_im._gen._Emila_Fieldorfa_„Nila”_w_Krakowie"
+  - "https://muzeum-ak.pl/historia-muzeum-ak/"
+  - "https://muzeum-ak.pl/ekspozycja-stala/"
+  - "https://muzeum-ak.pl/godziny-otwarcia/"
+  - "https://muzeum-ak.pl/bilety/"
+  - "https://muzeum-ak.pl/komunikat/od-24-do-27-grudnia-2026-roku-muzeum-armii-krajowej-bedzie-zamkn/70/"
+unmodelled: []
+notes: |
+  The museum of the Home Army, the underground army of occupied Poland, and of the secret state it served, behind the main railway station. It grew out
+  of what the army's veterans gave: a first show, Our Way to Independence, opened in April 1990 in the former Lenin Museum at 5 Topolowa Street.
+  Since September 2001 it bears the name of General Emil Fieldorf, "Nil".
+  Shown are a Vickers E tank put together from the parts of two lost in 1939, a V-2 rocket and the body of a Halifax bomber that dropped arms and agents, both
+  rebuilt, a cell of the secret police made again, and Tadeusz Kantor's collage September 1939.
+  The house has been in the register of monuments since 2007. Outside the old town. No page read gives the hours of 31 December, 1 January and 6 January.

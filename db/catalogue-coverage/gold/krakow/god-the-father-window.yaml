@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: god-the-father-window
+ids: {wikidata: Q22674448}
+statements:
+  name: "God the Father - Arise"
+  alias: ["God the Father - Let There Be", Bóg Ojciec, Stań się]
+  made: {from: "1899~", until: "1904", source: "https://pl.wikipedia.org/wiki/Bóg_Ojciec_(witraż_Stanisława_Wyspiańskiego)", note: "the design was ready when the first windows were set in 1899; the window was ordered in 1902, drawn again in 1903, and its setting began on 21 October 1904"}
+  maker:
+    - {value: Stanisław Wyspiański, role: designer, source: "https://pl.wikipedia.org/wiki/Bóg_Ojciec_(witraż_Stanisława_Wyspiańskiego)", note: "he chose the glass too"}
+    - {value: Tiroler Glasmalerei und Mosaikanstalt, role: builder, source: "https://pl.wikipedia.org/wiki/Bóg_Ojciec_(witraż_Stanisława_Wyspiańskiego)", note: "the glass workshop in Innsbruck to which the designs were sent"}
+  held_at:
+    - {value: franciscan-church, from: "1904", source: "https://pl.wikipedia.org/wiki/Bóg_Ojciec_(witraż_Stanisława_Wyspiańskiego)", note: "in the west wall over the choir, for which it was made; from August 1944 until 1952 it lay in crates in the friary"}
+  iconic: true
+  work_type: stained glass
+  depicts: [Q186350]
+  wikipedia_url: "https://en.wikipedia.org/wiki/God_the_Father_-_Arise"
+  picture: "Kraków - Church of St. Francis - Stained glass 01.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://pl.wikipedia.org/wiki/Bóg_Ojciec_(witraż_Stanisława_Wyspiańskiego)"
+  - "https://en.wikipedia.org/wiki/God_the_Father_-_Arise"
+  - "https://pl.wikipedia.org/wiki/Bazylika_św._Franciszka_z_Asyżu_w_Krakowie"
+  - "https://krakow.travel/en/17726-krakow-franciscan-church"
+unmodelled: []
+notes: |
+  The great stained-glass window over the entrance of the Franciscan Church in Kraków: God in the moment of creation, one hand
+  raised, the other over the water and the fire, in blues, greens and violets. The bent figure takes after the Christ of Michelangelo's Last Judgement.
+  It is seen from inside, looking back from the altar, in the hours when the church lets visitors in.
+  The friars had asked for the drawing back in 1900, and the superiors changed, so the window came five years after the others. Wyspiański's drawings for
+  it are in the National Museum in Kraków. It was restored in the 1980s.

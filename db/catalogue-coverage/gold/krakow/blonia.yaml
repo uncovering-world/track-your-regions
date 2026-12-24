@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: blonia
+ids: {wikidata: Q2358590}
+statements:
+  name: Błonia
+  alias: [Błonia Park, Błonia Common, Krakowskie Błonia]
+  shape: area
+  location: {lat: 50.05951, lon: 19.91015}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  stood: {from: "1908", source: "https://de.wikipedia.org/wiki/Błonia-Wiesen", note: "as the city's park; the meadow itself is far older"}
+  construction:
+    - {until: "1908", source: "https://pl.wikipedia.org/wiki/Błonia_(Kraków)", note: "a promenade, and culverts that lead the water off to the Rudawa"}
+  use:
+    - {value: pasture, from: "1366", until: "1965", source: "https://krakow.travel/en/239-krakow-blonia-common", note: "of the city, which got the meadow from the Premonstratensian nuns in exchange for a house in Floriańska Street; theirs since 1162 by the Polish article. By the English and the German article the last cattle grazed in the 1970s"}
+    - {value: park, from: "1908", source: "https://de.wikipedia.org/wiki/Błonia-Wiesen", note: "with the opening of a promenade"}
+  access: {value: open, source: "https://krakow.travel/en/239-krakow-blonia-common", note: "an open meadow"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Błonia"
+  picture: "Krakow Blonia (Meadow) view to W,Krakow,Poland.jpg"
+  outline: {osm: way/25113592}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Błonia"
+  - "https://pl.wikipedia.org/wiki/Błonia_(Kraków)"
+  - "https://de.wikipedia.org/wiki/Błonia-Wiesen"
+  - "https://krakow.travel/en/239-krakow-blonia-common"
+unmodelled: []
+notes: |
+  A flat meadow of 48 ha fifteen minutes' walk from the main square, three and a half kilometres round, with a view of the Kościuszko Mound.
+  One stone marks where Józef Piłsudski took a parade in 1933, another the masses of the popes.
+  John Paul II said mass here on his journeys home; to the one of 2002 some two and a half million people came.
+  Benedict XVI said mass here in 2006. Until the 19th century the river Rudawa flooded it every spring. By the German article it has been a protected monument since 2000.

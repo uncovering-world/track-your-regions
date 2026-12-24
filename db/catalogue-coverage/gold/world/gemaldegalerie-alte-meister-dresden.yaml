@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q4890}
+statements:
+  name: Gemäldegalerie Alte Meister, Dresden
+  alias: [Old Masters Picture Gallery]
+  shape: point
+  location: {lat: 51.05338, lon: 13.73466}
+  placed_in: Germany > Saxony > Dresden
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gemäldegalerie_Alte_Meister"
+  - "https://de.wikipedia.org/wiki/Gemäldegalerie_Alte_Meister"
+notes: |
+  In the gold for the Lady with an Ermine, kept here in the First World War.

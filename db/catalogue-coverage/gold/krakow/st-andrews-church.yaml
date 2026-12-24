@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-andrews-church
+ids: {wikidata: Q1195738}
+statements:
+  name: St Andrew's Church
+  alias: [Kościół św. Andrzeja]
+  shape: point
+  location: {lat: 50.05661, lon: 19.9384}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Grodzka 54, Kraków"
+  within: {value: grodzka-street, source: "https://pl.wikipedia.org/wiki/Kościół_św._Andrzeja_w_Krakowie", note: "at number 54"}
+  stood: {from: "1098", source: "https://pl.wikipedia.org/wiki/Kościół_św._Andrzeja_w_Krakowie"}
+  construction:
+    - {from: "1079", until: "1098", source: "https://pl.wikipedia.org/wiki/Kościół_św._Andrzeja_w_Krakowie", note: "founded by the palatine Sieciech"}
+    - {from: "1320~", source: "https://pl.wikipedia.org/wiki/Kościół_św._Andrzeja_w_Krakowie", note: "the convent, for the Poor Clares; King Władysław Łokietek paid for it"}
+    - {from: "13XX", source: "https://pl.wikipedia.org/wiki/Kościół_św._Andrzeja_w_Krakowie", note: "the Gothic chapel north of the chancel, now the sacristy"}
+    - {from: "15XX", until: "16XX", source: "https://pl.wikipedia.org/wiki/Kościół_św._Andrzeja_w_Krakowie", note: "the convent rebuilt, at the end of the 16th century and the turn of the 17th"}
+    - {until: "1639", source: "https://en.wikipedia.org/wiki/St._Andrew's_Church,_Kraków", note: "the tops of the towers"}
+    - {from: "17XX", source: "https://en.wikipedia.org/wiki/St._Andrew's_Church,_Kraków", note: "the inside made Baroque, after 1700"}
+    - {until: "1843", source: "https://pl.wikipedia.org/wiki/Kościół_św._Andrzeja_w_Krakowie", note: "the neo-Romanesque front of the convent in Grodzka Street"}
+  maker:
+    - {value: Baldassare Fontana, role: artist, source: "https://en.wikipedia.org/wiki/St._Andrew's_Church,_Kraków", note: "the stucco"}
+    - {value: Karl Dankwart, role: artist, source: "https://en.wikipedia.org/wiki/St._Andrew's_Church,_Kraków", note: "the paintings; the Polish article gives them to Fontana too"}
+  use:
+    - {value: church, from: "1098", source: "https://pl.wikipedia.org/wiki/Kościół_św._Andrzeja_w_Krakowie", note: "of the settlement of Okół, below Wawel, and since 1320 of the Poor Clares"}
+    - {value: monastery, from: "1320", source: "https://pl.wikipedia.org/wiki/Kościół_św._Andrzeja_w_Krakowie", note: "of the Poor Clares, who still live beside it"}
+  dedicated_to: [Q43399]
+  access: {value: restricted, source: "https://krakow.travel/en/17711-krakow-st-andrews-church", note: "open during services only, by the city's guide, whose page has no date; free. No page read gives the hours of the services, or says how one is to dress"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/St._Andrew's_Church,_Kraków"
+  picture: "Church of St. Andrew, 54 Grodzka Street, Old Town, Kraków, Poland.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/St._Andrew's_Church,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Kościół_św._Andrzeja_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Andreaskirche_(Krakau)"
+  - "https://krakow.travel/en/17711-krakow-st-andrews-church"
+unmodelled:
+  - fact: "The high altar of St Andrew's Church in Kraków, of the 18th century, is attributed to Francesco Placidi"
+    class: attributed-maker
+    missing: "a maker held as probable"
+notes: |
+  The best kept Romanesque church of Kraków, and the only one, it is told, that held out when the Mongols burnt the town in 1241: the slits low in the front were for
+  archers, and the people of the settlement had fled inside. Its walls are of limestone and sandstone in turn; two eight-sided towers with paired windows carry
+  Baroque tops. Inside it is small and Baroque, with a pulpit in the shape of a boat.
+  The nuns keep the oldest crib figures of Poland, from the beginning of the 14th century, a mosaic picture of Our Lady and reliquaries in their treasury. The English article has the church made larger and stronger, probably, up to the middle of the 12th century.
+  Number A-26 of 4 May 1974 in the register of monuments.

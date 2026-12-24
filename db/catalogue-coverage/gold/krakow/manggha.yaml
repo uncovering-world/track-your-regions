@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: manggha
+ids: {wikidata: Q572206}
+statements:
+  name: Manggha Museum of Japanese Art and Technology
+  alias: [Manggha, Muzeum Sztuki i Techniki Japońskiej Manggha, Centre of Japanese Art and Technology]
+  shape: point
+  location: {lat: 50.05079, lon: 19.93152}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Marii Konopnickiej 26, 30-302 Kraków"
+  founded: {from: "1994-11-30", source: "https://manggha.pl/historia", note: "opened as the Centre of Japanese Art and Technology; a branch of the National Museum until 2005, by the Polish article until 1 December 2004, then an institution of its own, and a museum by name since 2007"}
+  stood: {from: "1994", source: "https://manggha.pl/historia"}
+  construction:
+    - {from: "1993-07-02", until: "1994", source: "https://manggha.pl/historia", note: "the foundation stone was laid on 28 May 1993"}
+    - {from: "2014-06", until: "2015", source: "https://manggha.pl/historia", note: "the Europe - Far East Gallery beside it, opened on 23 June 2015; the museum's page on the building has the work begin in January 2014"}
+  maker:
+    - {value: Arata Isozaki, role: architect, source: "https://manggha.pl/architektura"}
+    - {value: Krzysztof Ingarden, role: architect, source: "https://manggha.pl/architektura", note: "with Isozaki"}
+    - {value: Jacek Ewý, role: architect, source: "https://manggha.pl/architektura", note: "with Isozaki"}
+    - {value: JET Atelier, role: architect, source: "https://manggha.pl/architektura", note: "with Isozaki"}
+  use: {value: museum, from: "1994-11-30", source: "https://manggha.pl/historia"}
+  access: {value: open, source: "https://manggha.pl/informacje-praktyczne", note: "Tuesday to Sunday 10:00-18:00, last entry 30 minutes before; 30 złoty (PLN), 20 reduced for pupils, students, people over 65, pensioners, teachers and the disabled, 50 a family of up to four; free for children under 7, and for all on Tuesdays (December 2026). On 26 December 10:00-18:00 and on 31 December 10:00-14:00"}
+  season_rule: {value: "Closed on Mondays, Easter Sunday, 1 November, 24 and 25 December and 1 January", source: "https://manggha.pl/informacje-praktyczne", note: "in 2026 on 6 and 7 March too, and open on Easter Monday"}
+  visible: something
+  website: "https://manggha.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Manggha"
+  picture: "”Manggha” Museum of Japanese Art and Technology, 26 Konopnickiej Street, Podgórze, Kraków, Poland.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Manggha"
+  - "https://pl.wikipedia.org/wiki/Muzeum_Sztuki_i_Techniki_Japońskiej_„Manggha”"
+  - "https://de.wikipedia.org/wiki/Manggha"
+  - "https://manggha.pl/historia"
+  - "https://manggha.pl/architektura"
+  - "https://manggha.pl/informacje-praktyczne"
+  - "https://manggha.pl/wydarzenie/godziny-otwarcia-w-okresie-swiatecznym"
+  - "https://manggha.pl/gedw"
+  - "https://manggha.pl/przebudowa-rozbudowa-systemu-bezpieczenstwa"
+unmodelled: []
+notes: |
+  A low house with a roof in waves on the right bank of the Vistula, across from Wawel, for Japanese art. The film director Andrzej Wajda, who had
+  seen the prints of Feliks Jasieński's collection in the Cloth Hall in the war, gave the money of his Kyoto Prize of 1987 for it; Japanese railway workers and the
+  government of Japan added theirs. "Manggha", after Hokusai's sketchbooks, was Jasieński's pen name; he gave the collection to the National Museum in 1920,
+  and since 2009 it has been in the Manggha's keeping.
+  The shows of Japanese art change, so the prints are not always out. Isozaki drew the roof after the river and after Hokusai's wave, in sight of the castle's terrace.
+  In the second half of 2026 the alarms and cameras are being renewed, with the museum open.
