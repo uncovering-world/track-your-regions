@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: boca-de-yuma
+ids: {wikidata: Q4936128, osm: node/3190777501}
+statements:
+  name: Boca de Yuma
+  shape: area
+  location: {value: {lat: 18.37815, lon: -68.61}, source: "https://www.openstreetmap.org/node/3190777501", note: "the village on the map; the articles' point, 18.38, -68.6, is a kilometre off, on the other side of the river's mouth"}
+  placed_in: {value: Dominican Republic > La Altagracia > San Rafael del Yuma, source: "https://es.wikipedia.org/wiki/Boca_de_Yuma"}
+  access: {value: open, source: "https://www.takeyourbackpack.com/backpacking-in-dominican-republic/visit-parque-nacional-cotubanama/", note: "a village with family guesthouses; remote, so bring cash"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Boca_de_Yuma"
+  picture: {value: "Boca de Yuma - Harbour.JPG", note: "in 2008"}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Boca_de_Yuma"
+  - "https://es.wikipedia.org/wiki/Boca_de_Yuma"
+  - "https://www.takeyourbackpack.com/backpacking-in-dominican-republic/visit-parque-nacional-cotubanama/"
+  - "https://www.openstreetmap.org/node/3190777501"
+unmodelled:
+  - fact: "Juan Ponce de León sailed from the mouth of the Yuma for Puerto Rico in 1508"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A fishing village of 2,755 people (2022) at the mouth of the river Yuma, by the eastern way into the Cotubanamá national park. Boats go up the river to caves where, by tradition, the pirate Roberto Cofresí hid; anglers come for the sea.
+  On the point by the lighthouse stand old cannons, some of them raised from the bay and set up there in 1997. One is held to be the cannon that Archbishop Fernando de Navarrete asked of the king to defend the sanctuary of Higüey. The Cueva de Berna is beside the village.
+  In colonial days it was the port of Higüey. The first fishermen came and built houses in 1880, by the Spanish article, which dates no founding. US marines landed here on 4 March 1919.

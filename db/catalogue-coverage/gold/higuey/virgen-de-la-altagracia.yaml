@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: virgen-de-la-altagracia
+ids: {wikidata: Q3346061}
+statements:
+  name: Our Lady of Altagracia
+  alias: [Nuestra Señora de la Altagracia, Virgen de la Altagracia, Tatica]
+  made: {from: "1500~", until: "1515~", source: "https://fr.wikipedia.org/wiki/Notre-Dame_de_la_Altagracia", note: "probably, and at Seville; at the beginning of the 16th century by the Spanish article, about 1500 further down in the English one, whose description has the turn of the 14th"}
+  held_at:
+    - {value: santuario-de-san-dionisio, from: "1541", until: "1971", source: "https://elnuevodiario.com.do/monumentalismo-colonial-higueyano-donde-todo-empezo/"}
+    - {value: basilica-de-la-altagracia, from: "1971", source: "https://elnuevodiario.com.do/monumentalismo-colonial-higueyano-donde-todo-empezo/", note: "moved on 15 August 1973 by the Spanish article on San Dionisio, and in 1970 by the English one on the basilica"}
+  iconic: true
+  wikipedia_url: "https://en.wikipedia.org/wiki/Our_Lady_of_Altagracia"
+  picture: "Altagracia oficial.jpg"
+  work_type: painting
+  depicts: [Q345, Q302, Q128267]
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Our_Lady_of_Altagracia"
+  - "https://es.wikipedia.org/wiki/Nuestra_Señora_de_la_Altagracia"
+  - "https://fr.wikipedia.org/wiki/Notre-Dame_de_la_Altagracia"
+  - "https://elnuevodiario.com.do/monumentalismo-colonial-higueyano-donde-todo-empezo/"
+  - "https://es.wikipedia.org/wiki/Santuario_de_San_Dionisio_(Higüey)"
+  - "https://en.wikipedia.org/wiki/Basilica-Cathedral_of_Our_Lady_of_Altagracia"
+  - "https://diariolibre.com/especiales/reportajes/besar-a-la-virgen-la-altagracia-en-higuey-peregrinos-y-exvotos-una-muestra-de-fe-GA16522206"
+unmodelled:
+  - fact: "The painting of Our Lady of Altagracia in Higüey is perhaps of the school of Alejo Fernández, by the French article"
+    class: attributed-maker
+    missing: "a maker held as an attribution, apart from a maker known for certain"
+  - fact: "The frame of the painting of Our Lady of Altagracia, of gold, enamel and precious stones, was made by an unknown craftsman of the 18th century"
+    class: many-hands
+    missing: "a work made in parts at different times by different hands: made and maker stand for the whole work"
+notes: |
+  A small painting on cloth, 33.5 by 45 cm, of the birth of Jesus: Mary (Q345) in a blue cloak with stars bends over the sleeping child (Q302) on straw, and Joseph (Q128267) stands behind with a candle. By the articles it is of the Spanish school, by an unknown hand.
+  Two brothers from Plasencia in Extremadura, Alonso and Antonio de Trejo, brought it to the island and gave it to the church of Higüey. The legend is another: a girl asked her father for a picture of the Virgin of Altagracia, and it was found time and again in an orange tree, where the church was then built.
+  It was restored in Spain in 1978, after centuries of candle smoke and hands. It was crowned on 15 August 1922, in Santo Domingo, and again by John Paul II on 12 October 1992.
+  Wikidata's item is the title of Mary; its articles are about the painting and its cult.

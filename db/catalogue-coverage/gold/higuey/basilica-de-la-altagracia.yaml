@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: basilica-de-la-altagracia
+ids: {wikidata: Q4868422, osm: way/191929310}
+statements:
+  name: Basílica Catedral Nuestra Señora de la Altagracia
+  alias: [Basílica de Higüey, Basilica-Cathedral of Our Lady of Altagracia, Basilica of Higüey]
+  shape: point
+  location: {value: {lat: 18.61553, lon: -68.71695}, source: "https://www.openstreetmap.org/way/191929310", note: "the middle of the building on the map; the articles' point, 18.61611, -68.71694, is some 65 metres to the north"}
+  placed_in: Dominican Republic > La Altagracia > Higüey
+  address: {value: "Avenida Hermanos Trejo, Higüey", source: "https://es.wikipedia.org/wiki/Catedral_basílica_de_Nuestra_Señora_de_la_Altagracia_(Higüey)"}
+  website: {value: "https://www.basilicaaltagracia.do", source: "https://es.wikipedia.org/wiki/Catedral_basílica_de_Nuestra_Señora_de_la_Altagracia_(Higüey)", note: "not opened"}
+  stood: {from: "1971-01-21", source: "https://es.wikipedia.org/wiki/Catedral_basílica_de_Nuestra_Señora_de_la_Altagracia_(Higüey)", note: "the day it was opened"}
+  construction:
+    - {from: "1954", until: "1971-01-21", source: "https://es.wikipedia.org/wiki/Catedral_basílica_de_Nuestra_Señora_de_la_Altagracia_(Higüey)", note: "opened by President Joaquín Balaguer on the last day; the article's table has the first stone laid on 21 January 1952, and the one on San Dionisio has the work begin that year"}
+    - {from: "1988", until: "1988", source: "https://elnuevodiario.com.do/monumentalismo-colonial-higueyano-donde-todo-empezo/", note: "the bronze main door, with reliefs"}
+  maker:
+    - {value: André-Jacques Dunoyer de Segonzac, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_basílica_de_Nuestra_Señora_de_la_Altagracia_(Higüey)"}
+    - {value: Pierre Dupré, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_basílica_de_Nuestra_Señora_de_la_Altagracia_(Higüey)"}
+    - {value: Pierre Domino, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_basílica_de_Nuestra_Señora_de_la_Altagracia_(Higüey)", note: "the German article names only the other two"}
+    - {value: Tommaso Gismondi, role: artist, source: "https://elnuevodiario.com.do/monumentalismo-colonial-higueyano-donde-todo-empezo/", note: "of the door"}
+  use:
+    - {value: church, from: "1971-01-21", until: "1973-08-15", source: "https://es.wikipedia.org/wiki/Catedral_basílica_de_Nuestra_Señora_de_la_Altagracia_(Higüey)"}
+    - {value: cathedral, from: "1973-08-15", source: "https://es.wikipedia.org/wiki/Catedral_basílica_de_Nuestra_Señora_de_la_Altagracia_(Higüey)", note: "of the diocese of Nuestra Señora de la Altagracia en Higüey"}
+  dedicated_to: [Q3346061]
+  access: {value: open, source: "https://eldia.com.do/basilica-de-higuey-abre-sus-puertas-para-recibir-a-miles-de-devotos-este-21-de-enero/", note: "for believers and visitors, by the bishop in January 2026; no page read gives its hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Basilica-Cathedral_of_Our_Lady_of_Altagracia"
+  picture: {value: "BasílicaHigüey.jpg", note: "in 2009"}
+kinds:
+  places-of-worship: {type: cathedral}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Basilica-Cathedral_of_Our_Lady_of_Altagracia"
+  - "https://es.wikipedia.org/wiki/Catedral_basílica_de_Nuestra_Señora_de_la_Altagracia_(Higüey)"
+  - "https://de.wikipedia.org/wiki/Basilika_von_Higüey"
+  - "https://fr.wikipedia.org/wiki/Basilique-cathédrale_Notre-Dame-de-la-Altagracia_d'Higüey"
+  - "https://es.wikipedia.org/wiki/Santuario_de_San_Dionisio_(Higüey)"
+  - "https://de.wikivoyage.org/wiki/Higüey"
+  - "https://elnuevodiario.com.do/monumentalismo-colonial-higueyano-donde-todo-empezo/"
+  - "https://eldia.com.do/basilica-de-higuey-abre-sus-puertas-para-recibir-a-miles-de-devotos-este-21-de-enero/"
+  - "https://diariolibre.com/especiales/reportajes/besar-a-la-virgen-la-altagracia-en-higuey-peregrinos-y-exvotos-una-muestra-de-fe-GA16522206"
+  - "https://www.godominicanrepublic.com/things-to-do/basilica-cathedral-of-our-lady-of-la-altagracia"
+  - "https://www.openstreetmap.org/way/191929310"
+unmodelled: []
+notes: |
+  The national sanctuary of the Dominican Republic and the home of the painting of the Virgin of Altagracia. A church of concrete in the shape of a Latin cross, whose tall narrow arches stand for the Virgin's hands in prayer.
+  The bell tower has 45 bronze bells. The cross on top of the highest arch was lost, it is thought to the hurricane David of 1979, and put back in 2014. The church holds some 3,000 people (the German article).
+  The design was chosen in a competition announced in 1947 and held in 1949. The bronze door has a coat of 24-carat gold. The church was declared a Dominican monument on 12 October 1971 and a minor basilica on 17 October 1971; the English article has 17 December 1970 for the second. John Paul II came on 12 October 1992 and crowned the image; Pope Francis sent a golden rose in 2022.
+  To greet the Virgin one climbs up behind the high altar, where the painting hangs behind glass, and kisses or touches the case; one may wait in line for hours (Diario Libre, January 2020). The tourism ministry asks visitors to dress respectfully, to be quiet inside, to come early on the feast days and to look up the hours of the masses beforehand; it counts one to two hours for a visit.
+  Some 45 minutes by road from Punta Cana and two hours from Santo Domingo, by the tourism ministry.

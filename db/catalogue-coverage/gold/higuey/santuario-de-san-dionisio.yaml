@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santuario-de-san-dionisio
+ids: {wikidata: Q130481664, osm: way/225114546}
+statements:
+  name: Santuario de San Dionisio
+  alias: [Iglesia de San Dionisio, Church of San Dionisio, Casa y Ermita de Nuestra Señora de Altagracia]
+  shape: point
+  location: {value: {lat: 18.61304, lon: -68.71066}, source: "https://www.openstreetmap.org/way/225114546"}
+  placed_in: Dominican Republic > La Altagracia > Higüey
+  stood: {from: "1533~", source: "https://es.wikipedia.org/wiki/Santuario_de_San_Dionisio_(Higüey)", note: "a small chapel, set up when the town was moved to where it is now; the church of stone that stands took its place from 1569"}
+  ruined: {from: "1842", until: "1876", source: "https://es.wikipedia.org/wiki/Santuario_de_San_Dionisio_(Higüey)", note: "left in ruins by an earthquake until it was rebuilt; new shocks damaged it in 1881"}
+  construction:
+    - {from: "1569", until: "1573", source: "https://es.wikipedia.org/wiki/Santuario_de_San_Dionisio_(Higüey)", note: "consecrated in the last year; other articles have it of 1572"}
+    - {until: "1876", source: "https://es.wikipedia.org/wiki/Santuario_de_San_Dionisio_(Higüey)", note: "the rebuilding"}
+    - {from: "1882", until: "1882", source: "https://elnuevodiario.com.do/monumentalismo-colonial-higueyano-donde-todo-empezo/", note: "the first bell tower"}
+    - {from: "1915", source: "https://es.wikipedia.org/wiki/Santuario_de_San_Dionisio_(Higüey)", note: "the side chapels, among the additions from that year on"}
+  use:
+    - {value: church, from: "1533~", source: "https://es.wikipedia.org/wiki/Santuario_de_San_Dionisio_(Higüey)"}
+    - {value: cathedral, from: "1959", until: "1973", source: "https://es.wikipedia.org/wiki/Santuario_de_San_Dionisio_(Higüey)", note: "for the time until the new basilica took over"}
+  dedicated_to: {value: Q244380, source: "https://es.wikipedia.org/wiki/Santuario_de_San_Dionisio_(Higüey)", note: "Saint Denis of Paris, its patron since 11 April 1694; before that it was the chapel of Our Lady of Altagracia"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Santuario_de_San_Dionisio_(Higüey)"
+  picture: {value: "Higuey, Dominican Republic church cathedral 3.jpg", note: "the front and the bell tower, a picture dated 1 January 2025 on Commons"}
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://es.wikipedia.org/wiki/Santuario_de_San_Dionisio_(Higüey)"
+  - "https://fr.wikipedia.org/wiki/Notre-Dame_de_la_Altagracia"
+  - "https://elnuevodiario.com.do/monumentalismo-colonial-higueyano-donde-todo-empezo/"
+  - "https://www.openstreetmap.org/way/225114546"
+unmodelled:
+  - fact: "Simón de Bolívar y Castro, treasurer of the sanctuary and forefather of the Liberator, asked in 1569 for help to build San Dionisio in stone"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The old sanctuary of the Altagracia: by tradition it stands where the painting was found in an orange tree, and the painting hung here for some four centuries before it went to the basilica in the 1970s.
+  By 1583 the wonders told of the image drew people from the whole island. An account of 1650 has pilgrims paint them on the church's walls. Its bells were cast in Boston in 1865. The tower clock was a gift of 1896.
+  A stone put up in 1941 by the Venezuelan academy of history honours Simón de Bolívar y Castro. On the open ground before it stands the Cross of Pardon, to which pilgrims came on their knees. The Pozo de la Virgen is at its south side.
+  The ministry of housing restored it; it was opened again on 25 March 2022. In August 2024 a paper told of families visiting it. No page of 2025 or 2026 that says when it is open was read, so its access is not stated.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rio-anamuya
+ids: {wikidata: Q23779130, osm: way/263944834}
+statements:
+  name: Río Anamuya
+  alias: [Anamuya River]
+  shape: line
+  location: {value: {lat: 18.70857, lon: -68.6366}, source: "https://www.openstreetmap.org/way/263944834", note: "a point of the river halfway along it on the map; no page read gives the point of the falls"}
+  placed_in: {value: Dominican Republic > La Altagracia > Higüey, source: "https://www.diariolibre.com/economia/el-este-y-sus-ricos-saltos-de-agua-cristalina-con-vocacion-turistica-DA10890298"}
+  access: {value: open, source: "https://puntacanatravelblog.com/adventures-road-trips/waterfalls-punta-cana", note: "a walk of five minutes from where one parks, by that page changed on 4 December 2026; at Easter of 2024 the bathing place at the bridge of Anamuya was shut for safety, while the falls stayed open"}
+  visible: something
+  picture: {rule: "people bathing at the Salto de Anamuya", note: "no picture of it was found on Commons in December 2026"}
+  line: {osm: way/263944834}
+kinds:
+  natural-landmarks: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q23779130"
+  - "https://puntacanatravelblog.com/adventures-road-trips/waterfalls-punta-cana"
+  - "https://www.diariolibre.com/economia/el-este-y-sus-ricos-saltos-de-agua-cristalina-con-vocacion-turistica-DA10890298"
+  - "https://www.diariolibre.com/actualidad/nacional/2024/03/22/playas-y-rios-de-la-altagracia-representan-peligro-para-visitantes/2650703"
+  - "https://www.openstreetmap.org/way/263944834"
+unmodelled: []
+notes: |
+  A river in the low hills north of Higüey, where people of the town go to bathe. Its best-known place is the Salto de Anamuya, a row of low falls with natural pools, some 45 minutes by car from Punta Cana; some maps call it Salto Taíno.
+  At weekends, on Sundays above all, one meets many people of the country there, with loud music and big coolers. Diario Libre calls it the main waterfall of Higüey.
+  Wikidata's item is the river, and its point is by the mouth, some 25 km from the town.

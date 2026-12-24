@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dia-de-la-altagracia
+ids: {wikidata: Q5320307}
+statements:
+  name: Día de la Altagracia
+  alias: [Altagracia Day, Peregrinación del 21 de enero, Fiesta de Nuestra Señora de la Altagracia]
+  shape: none
+  placed_in: {value: Dominican Republic, source: "https://en.wikipedia.org/wiki/Día_de_la_Altagracia", note: "a public holiday of the whole country; its great pilgrimage is to Higüey"}
+  held_at: {value: basilica-de-la-altagracia, source: "https://elnuevodiario.com.do/pese-a-la-lluvia-fieles-acuden-a-higuey-para-honrar-a-la-virgen-de-la-altagracia/"}
+  season: {value: "held:01-21/01-21", source: "https://en.wikipedia.org/wiki/Día_de_la_Altagracia"}
+  season_rule: {value: "21 January every year; pilgrims gather at the basilica from the evening before", source: "https://elnuevodiario.com.do/pese-a-la-lluvia-fieles-acuden-a-higuey-para-honrar-a-la-virgen-de-la-altagracia/"}
+  occurrence: {from: "2026-01-21", until: "2026-01-21", source: "https://elnuevodiario.com.do/pese-a-la-lluvia-fieles-acuden-a-higuey-para-honrar-a-la-virgen-de-la-altagracia/", note: "a Wednesday, in lasting rain"}
+  access: {value: open, source: "https://eldia.com.do/basilica-de-higuey-abre-sus-puertas-para-recibir-a-miles-de-devotos-este-21-de-enero/", note: "in 2026 the main door was opened on the eve for all, and the streets to the basilica were shut to cars"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Día_de_la_Altagracia"
+  picture: {rule: "pilgrims at the basilica of Higüey on 21 January", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Día_de_la_Altagracia"
+  - "https://es.wikipedia.org/wiki/Nuestra_Señora_de_la_Altagracia"
+  - "https://elnuevodiario.com.do/pese-a-la-lluvia-fieles-acuden-a-higuey-para-honrar-a-la-virgen-de-la-altagracia/"
+  - "https://eldia.com.do/basilica-de-higuey-abre-sus-puertas-para-recibir-a-miles-de-devotos-este-21-de-enero/"
+  - "https://diariolibre.com/especiales/reportajes/besar-a-la-virgen-la-altagracia-en-higuey-peregrinos-y-exvotos-una-muestra-de-fe-GA16522206"
+unmodelled:
+  - fact: "The Día de la Altagracia is a holiday of the whole Dominican Republic, whose great pilgrimage goes to Higüey"
+    class: belongs-elsewhere
+    missing: "a feast of a whole country that a city's travellers expect: placed in the country it is not listed in Higüey"
+  - fact: "The Día de la Altagracia was moved from 15 August to 21 January after the battle of 1691, and has been a public holiday since 1924"
+    class: first-date
+    missing: "the year a recurring event was first held; occurrence holds the days of one edition"
+notes: |
+  The feast of the patroness of the Dominican people, and the greatest pilgrimage of the country. The day is that of the battle of Sabana Real in 1691, a Spanish victory over the French that was put down to the Virgin; the English article has 1690. Before that the feast was on 15 August, which Higüey still keeps with its bulls.
+  People come from every province, many on foot and some carrying crosses, put up tents round the church and wait with candles to keep a promise. Many wear white. Sellers of rosaries, candles and holy pictures line the way (El Día, 20 January 2026).
+  In 2020 a mass in Creole at 8:00 went before the official one at 10:00. The president was expected at the basilica at 9:30 in 2026.

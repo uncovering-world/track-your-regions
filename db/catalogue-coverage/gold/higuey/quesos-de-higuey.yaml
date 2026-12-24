@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: quesos-de-higuey
+statements:
+  name: Cheeses of Higüey and La Otra Banda
+  alias: [Quesos de La Otra Banda, Quesos de Higüey]
+  shape: none
+  is_class: true
+  placed_in: {value: Dominican Republic > La Altagracia > Higüey, source: "https://www.routard.com/fr/guide/ameriques/republique-dominicaine/el-oriente/la-otra-banda", note: "of La Otra Banda, a district of the town"}
+  picture: {rule: "a local cheese on sale at La Otra Banda or in Higüey", note: "no picture from there was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.routard.com/fr/guide/ameriques/republique-dominicaine/el-oriente/la-otra-banda"
+unmodelled:
+  - fact: "Local cheeses are sold in the shops of La Otra Banda"
+    class: one-of-many-places
+    missing: "a food sold in many places, none of which has a file"
+notes: |
+  The country about Higüey and La Otra Banda lives by its cattle, for milk as much as for meat, and the shops of La Otra Banda sell the cheeses made there. Beside them they have chicharrón de leche, a sweet made of milk, which is the speciality of the place, and other sweets.
+  Routard's undated page tells of the cheeses without naming a kind or a maker, and no other page read tells of them.

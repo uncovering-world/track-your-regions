@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pozo-de-la-virgen
+statements:
+  name: Pozo de la Virgen
+  alias: [Well of the Virgin]
+  shape: point
+  placed_in: Dominican Republic > La Altagracia > Higüey
+  stood: {source: "https://elnuevodiario.com.do/monumentalismo-colonial-higueyano-donde-todo-empezo/", note: "dug when the church of San Dionisio was built, for its water; the page gives no year of its own"}
+  access: {value: open, source: "https://elnuevodiario.com.do/monumentalismo-colonial-higueyano-donde-todo-empezo/", note: "in the street beside San Dionisio"}
+  visible: something
+  picture: {rule: "the well beside the church of San Dionisio in Higüey", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  places-of-worship: {type: holy site}
+sources:
+  - "https://elnuevodiario.com.do/monumentalismo-colonial-higueyano-donde-todo-empezo/"
+unmodelled: []
+notes: |
+  The old well on the street along the south side of San Dionisio, facing the priest's house. It gave the water for the building of the church, and then for the people of the town.
+  The legend is that the first chapel and the straw houses about it caught fire, and that the well appeared from nowhere with water enough to put the fire out; so it is the Virgin's.
+  El Nuevo Diario calls it a national monument and counts it in the town's round of holy places. No page read gives its point.

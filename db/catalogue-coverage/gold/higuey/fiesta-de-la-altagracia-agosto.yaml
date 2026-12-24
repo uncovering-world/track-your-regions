@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fiesta-de-la-altagracia-agosto
+statements:
+  name: Los Toros de la Virgen
+  alias: [Toros de la Virgen, Fiesta de los Toros, Fiesta de la Altagracia of 15 August]
+  shape: none
+  placed_in: {value: Dominican Republic > La Altagracia > Higüey, source: "https://eltiempo.com.do/en-el-este/cerca-de-300-toros-fueron-ofrendados-a-la-virgen-de-la-altagracia-en-higuey/", note: "where it ends; the walk begins at Bayaguana, in Monte Plata"}
+  held_at: {value: basilica-de-la-altagracia, source: "https://www.diariolibre.com/actualidad/nacional/2026/08/14/los-toros-de-la-virgen-siglos-de-fe-tradicion-y-devocion-popular/3629179"}
+  season: {value: "held:08-14/08-15", source: "https://www.diariolibre.com/actualidad/nacional/2026/08/14/los-toros-de-la-virgen-siglos-de-fe-tradicion-y-devocion-popular/3629179", note: "the bulls on 14 August; 15 August is the feast of the crowning of the image"}
+  season_rule: {value: "The bulls reach Higüey on 14 August every year, at the end of a walk of four or five days from Bayaguana", source: "https://n.com.do/2026/08/10/cientos-de-creyentes-emprenden-desde-bayaguana-peregrinacion-de-cuatro-dias-hacia-higuey/"}
+  occurrence: {from: "2026-08-14", until: "2026-08-14", source: "https://eltiempo.com.do/en-el-este/cerca-de-300-toros-fueron-ofrendados-a-la-virgen-de-la-altagracia-en-higuey/", note: "a Friday, with some 300 bulls; the walk had left Bayaguana on 10 August"}
+  access: {value: open, source: "https://www.diariolibre.com/actualidad/nacional/2026/08/14/los-toros-de-la-virgen-siglos-de-fe-tradicion-y-devocion-popular/3629179", note: "a procession through the streets, which people of all ages join on foot and on horseback"}
+  picture: {rule: "the bulls and riders arriving at the basilica of Higüey in August", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.diariolibre.com/actualidad/nacional/2026/08/14/los-toros-de-la-virgen-siglos-de-fe-tradicion-y-devocion-popular/3629179"
+  - "https://eltiempo.com.do/en-el-este/cerca-de-300-toros-fueron-ofrendados-a-la-virgen-de-la-altagracia-en-higuey/"
+  - "https://n.com.do/2026/08/10/cientos-de-creyentes-emprenden-desde-bayaguana-peregrinacion-de-cuatro-dias-hacia-higuey/"
+  - "https://contactosocial.com.do/los-toros-de-la-virgen-entre-la-fe-y-siglos-de-tradicion/"
+  - "https://casadecampoliving.com/?p=327728"
+  - "https://elnuevodiario.com.do/carolina-mejia-respalda-impulsar-turismo-religioso-en-higuey/"
+  - "https://elnuevodiario.com.do/gobernacion-de-monte-plata-respalda-peregrinacion-hacia-basilica-de-higuey/"
+  - "https://elnuevodiario.com.do/hiigueyanos-celebran-este-jueves-102-anos-por-coronacion-a-virgen-la-altagracia/"
+unmodelled:
+  - fact: "The procession of the Toros de la Virgen has been held since 1692, with a break under Haitian rule, and again since 1916"
+    class: first-date
+    missing: "the year a recurring event was first held; occurrence holds the days of one edition"
+notes: |
+  The second feast of the Altagracia, and Higüey's own. Cattle farmers of the east promised bulls to the Virgin after the victory over the French on 21 January 1691, and their brotherhood still collects them and drives them to the basilica.
+  The walk leaves Bayaguana after a blessing at the sanctuary of the Santo Cristo de los Milagros, on foot and on horseback, 126 km by El Nuevo Diario, with nights at La Sierra, La Guajaba, Santa Lucía and Santana, where people keep vigil with prayers, songs and dances.
+  The bulls are blessed at the basilica, given to the diocese and sold at auction at the cattle fair, and the money goes to the Church's social work (Casa de Campo Living). In 2016 the blessing was at about 10:00. Some 300 bulls came in 2026.
+  15 August is the day the image was crowned in 1922, and was the first day of its feast.

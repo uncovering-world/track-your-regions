@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cueva-de-berna
+ids: {wikidata: Q23778356, osm: node/3501223841}
+statements:
+  name: Cueva de Berna
+  alias: [Cueva de Bernard, Cueva Berna]
+  shape: point
+  location: {value: {lat: 18.3753, lon: -68.61511}, source: "https://www.openstreetmap.org/node/3501223841", note: "the German article's point, 18.37416, -68.61994, is half a kilometre to the west"}
+  placed_in: {value: Dominican Republic > La Altagracia > San Rafael del Yuma, source: "https://showcaves.com/english/do/caves/Berna.html", note: "west of Boca de Yuma"}
+  within: {value: cotubanama-national-park, source: "https://www.civitatis.com/es/boca-de-yuma/tour-parque-nacional-cotubanama/", note: "past its gate, by that tour; another page has it at the park's eastern border"}
+  access: {value: open, source: "https://www.takeyourbackpack.com/backpacking-in-dominican-republic/visit-parque-nacional-cotubanama/", note: "the caves cost nothing beyond the park's ticket of 10-12 US dollars, by that page of 14 December 2026, which advises a guide. Civitatis sold a walk of three hours from the cemetery of Boca de Yuma from 46.78 euros, not for children under 7, read in December 2026"}
+  visible: something
+  wikipedia_url: "https://de.wikipedia.org/wiki/Cueva_de_Berna"
+  picture: {rule: "the carved faces of the Cueva de Berna, or its mouth", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  archaeology: {type: site}
+  natural-landmarks: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Cueva_de_Berna"
+  - "https://es.wikipedia.org/wiki/Boca_de_Yuma"
+  - "https://showcaves.com/english/do/caves/Berna.html"
+  - "https://www.civitatis.com/es/boca-de-yuma/tour-parque-nacional-cotubanama/"
+  - "https://www.takeyourbackpack.com/backpacking-in-dominican-republic/visit-parque-nacional-cotubanama/"
+  - "https://www.openstreetmap.org/node/3501223841"
+unmodelled:
+  - fact: "The faces in the Cueva de Berna were carved by the Taíno; no page read dates them"
+    class: uncertain
+    missing: "a work whose age no page gives"
+notes: |
+  A limestone cave beside Boca de Yuma, among the largest and most important Taíno caves of the country by Show Caves. Faces are carved in the rock at several heights, some of which one climbs to with a guide; there are stalactites and stalagmites, and bats and small birds live in it.
+  Archaeologists worked in it in 1977. A head cut from a stalagmite, which looks out of the cave, is called el gran Macocael.
+  It is named for John Bernard, a founder of the village, on whose land it lay.
