@@ -278,7 +278,7 @@ items:
     I1_node:
       status: partial
       issue: "#1324"
-      notes: "The bases are official images, named by a tag that moves (node:22-alpine, node:22-trixie-slim), so a rebuild takes the patches of the day and no two builds are sure to be the same. #1324 builds the host's images in CI and records their digests; the list of what is in them is #3014's."
+      notes: "The bases are official images, named by a tag that moves (node:26-alpine, node:26-trixie-slim), so a rebuild takes the patches of the day and no two builds are sure to be the same. #1324 builds the host's images in CI and records their digests; the list of what is in them is #3014's."
     I2_cv_python:
       status: partial
       issue: "#1324"

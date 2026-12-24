@@ -344,7 +344,9 @@ weekly run does, or Dependabot opens an alert (ASVS V15.1.1, V15.2.1, SCVS 5.4).
 - **An update with no advisory behind it** has no date of its own while the publisher still fixes
   the version in use. A runtime, a base image or a framework leaves a version before its
   publisher stops fixing it, and the move is an issue at least three months ahead. Of the
-  runtimes and base images read on 2026-12-22, the first to end is Node 22, on 2027-04-30.
+  runtimes and base images read on 2026-12-24, the first to end is Python 3.12, on 2028-10-31.
+  The images and CI run Node 26, fixed until 2029-04-30. `engines` allows 24 and later, so that a
+  developer's own machine need not follow the images on the same day.
 - **What is behind and what loses its support** is `npm run deps:age`. `/security-audit scvs`
   reads it, and whoever works on the dependencies does at least once in three months. A runtime
   or a database whose support ends within six months gets its issue then. A library a major

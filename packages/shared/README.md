@@ -12,7 +12,7 @@ Where the schema is a third statement of a rule (a `CHECK` list, an enum), the s
 
 ## The lint of the text on screen
 
-`lint/screenText.mjs` is the one file outside `src/`: the ESLint rule that holds the text a person reads to the measurable rules of `docs/tech/interface-writing.md` (#2433). Both packages' linters apply it, the web app's strings and the backend's screen texts alike, so it is stated here once. It is plain ESM with no imports, since Node 22 loads it from `frontend/eslint.config.mjs` and `backend/eslint.config.mjs` as it stands, and no code imports it. A change to it runs both packages' lint and unit lanes, as any change here does; its specs are `frontend/src/utils/screenTextLint.test.ts` and `backend/src/services/screenTextLint.test.ts`.
+`lint/screenText.mjs` is the one file outside `src/`: the ESLint rule that holds the text a person reads to the measurable rules of `docs/tech/interface-writing.md` (#2433). Both packages' linters apply it, the web app's strings and the backend's screen texts alike, so it is stated here once. It is plain ESM with no imports, since Node loads it from `frontend/eslint.config.mjs` and `backend/eslint.config.mjs` as it stands, and no code imports it. A change to it runs both packages' lint and unit lanes, as any change here does; its specs are `frontend/src/utils/screenTextLint.test.ts` and `backend/src/services/screenTextLint.test.ts`.
 
 ## The generated files
 

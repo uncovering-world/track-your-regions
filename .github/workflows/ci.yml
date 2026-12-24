@@ -89,7 +89,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26'
 
       - name: Decide which gates this change asks for
         id: gates
@@ -200,7 +200,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26'
 
       - name: Setup Python
         if: ${{ needs.changes.result != 'success' || needs.changes.outputs.job_check_python == 'true' }}
@@ -261,7 +261,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26'
 
       # Each lane installs and runs only when the map asks for it: a backend
       # change reads nothing of the web's specs, and a change only the web's
@@ -343,7 +343,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26'
 
       - name: Install backend dependencies
         run: npm ci --prefix backend
@@ -523,7 +523,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26'
 
       # Playwright itself runs inside the `e2e` service container (built from
       # frontend/Dockerfile.e2e, FROM mcr.microsoft.com/playwright:v1.58.2-jammy),
@@ -617,7 +617,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26'
 
       - name: Install backend dependencies
         run: npm ci --prefix backend
@@ -700,7 +700,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26'
 
       # No host npm ci, for the reason given on the e2e-smoke job: every
       # service under test installs its own dependencies inside its image,
@@ -749,7 +749,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26'
 
       # No host npm ci, for the reason given on the e2e-smoke job: every
       # service under test installs its own dependencies inside its image,

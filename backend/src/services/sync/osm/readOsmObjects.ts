@@ -165,8 +165,8 @@ export async function readOsmDigs(
     });
     // Appended, never spread: a spread is one argument per row, and the
     // mirror answers the whole planet in one question — 66,417 rows on
-    // 2026-09-15 against a ceiling of about 124,000 arguments (Node 22, the
-    // image this runs on). The map only grows, and the wall is a `RangeError`
+    // 2026-09-15 against a ceiling of about 124,000 arguments
+    // (Node 22; Node 26's is no higher). The map only grows, and the wall is a `RangeError`
     // naming nothing about OpenStreetMap.
     for (const row of answer) rows.push(row);
   }
