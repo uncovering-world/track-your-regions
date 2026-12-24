@@ -168,7 +168,7 @@ export function ExperienceList() {
       <Box ref={scrollRef} tabIndex={-1} onScroll={() => { if (scroll()) catchUp(); }} {...on} sx={{ flex: 1, minHeight: 0, overflowY: 'auto', outline: 'none', position: 'relative', px: { xs: 2, sm: 3 }, pt: 0.5, pb: 2 }}>
         {inView.listedExperiences.length === 0 && (
           <NothingListed
-            why={nothingWords(active.length, inView.followsMap)}
+            why={nothingWords(active.length, inView.followsMap && shown.length > 0)}
             onClear={active.length > 0 ? () => {
               setPlaceFilter({ kindId: null, notSeen: false, onlyNew: false, name: '' });
               if (inView.followsMap) inView.toggleFollowsMap();
@@ -245,9 +245,10 @@ function DrawnRow({ row, place, portraits, foldedPeople, onTogglePerson, partIds
   }
 }
 
-function nothingWords(inRegion: number, followsMap: boolean): string {
+/** `offMap`: the region has what was chosen, elsewhere than on the part of the map in view. */
+function nothingWords(inRegion: number, offMap: boolean): string {
   if (inRegion === 0) return 'No places are listed here yet.';
-  return followsMap ? 'Nothing you chose is on this part of the map.' : 'No place here is what you chose.';
+  return offMap ? 'Nothing you chose is on this part of the map.' : 'No place here is what you chose.';
 }
 
 function NothingListed({ why, onClear }: { why: string; onClear?: () => void }) {

@@ -90,6 +90,8 @@ beforeEach(() => {
 });
 
 const nothing = () => {};
+/** A kind none of Vienna's places here is of. */
+const ARCHAEOLOGY = 905;
 const STILL = {
   experiences: VIENNA, experiencesLoading: false, curatesRegion: true, regionId: REGION,
   noLonger: { rows: [], open: new Set(), toggle: nothing }, triggerFlyTo: reader.flyTo, tailPoints: {}, tailGrounds: {},
@@ -103,9 +105,9 @@ const STILL = {
 };
 
 /** What the list reads of Map mode's context, with the reader's choices in a state. */
-function Vienna({ experiences, viewBounds }: { experiences: Experience[]; viewBounds: MapView | null }) {
+function Vienna({ experiences, viewBounds, kindId }: { experiences: Experience[]; viewBounds: MapView | null; kindId: number | null }) {
   const [selected, setSelected] = useState<number | null>(reader.opensOn);
-  const [filter, setFilter] = useState<PlaceFilter>({ kindId: null, notSeen: false, onlyNew: false, name: '' });
+  const [filter, setFilter] = useState<PlaceFilter>({ kindId, notSeen: false, onlyNew: false, name: '' });
   const [chosen, setChosen] = useState<ReadonlyMap<string, Narrowing>>(new Map());
   const index = useMemo(() => kindTypeIndex(experiences, chosen), [experiences, chosen]);
   const narrowings = useMemo(() => effectiveNarrowings(index), [index]);
@@ -121,10 +123,10 @@ function Vienna({ experiences, viewBounds }: { experiences: Experience[]; viewBo
   return <ExperienceList />;
 }
 
-function show(experiences = VIENNA, viewBounds: MapView | null = null) {
+function show(experiences = VIENNA, viewBounds: MapView | null = null, kindId: number | null = null) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
-  client.setQueryData(queryKeys.experiences.kinds, []);
-  render(<QueryClientProvider client={client}><HoverProvider><Vienna experiences={experiences} viewBounds={viewBounds} /></HoverProvider></QueryClientProvider>);
+  client.setQueryData(queryKeys.experiences.kinds, [{ id: ARCHAEOLOGY, name: 'Archaeology' }]);
+  render(<QueryClientProvider client={client}><HoverProvider><Vienna experiences={experiences} viewBounds={viewBounds} kindId={kindId} /></HoverProvider></QueryClientProvider>);
 }
 
 /** The places on the list, in its order. */
@@ -140,6 +142,26 @@ describe('the places of a region', () => {
     expect(listed()).toEqual([1, 2, 3, 4, 5]);
     expect(screen.getByText('Without a photo')).toBeTruthy();
     expect(screen.getByText('42 works')).toBeTruthy();
+  });
+
+  it('names the kind the traveller came with where the region holds none of it', () => {
+    show(VIENNA, { west: 16, south: 48, east: 17, north: 49, zoom: 12, center: [16.5, 48.5] }, ARCHAEOLOGY);
+    expect(listed()).toEqual([]);
+    expect(screen.getByText('No place here is what you chose.')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Archaeology' }));
+    expect(screen.getByRole('menuitemcheckbox', { name: /Archaeology/ })).toBeChecked();
+    expect(screen.getByRole('menuitemcheckbox', { name: /Archaeology/ }).textContent).toBe('Archaeology0');
+    expect(screen.getByRole('menuitemcheckbox', { name: /All kinds/ })).not.toBeChecked();
+    fireEvent.click(screen.getByRole('menuitemcheckbox', { name: /All kinds/ }));
+    expect(listed()).toHaveLength(5);
+  });
+
+  it('offers the people known worldwide with every kind on screen, and not with a kind that is not here', () => {
+    const people = [...VIENNA, place(6, 'Franz Schubert: died here', famous, { person_known_worldwide: true })];
+    show(people, null, ARCHAEOLOGY);
+    expect(screen.queryByRole('button', { name: /known worldwide/ })).not.toBeInTheDocument();
+    choose(/Archaeology/, /All kinds/);
+    expect(screen.getByRole('button', { name: 'People known worldwide' })).toBeVisible();
   });
 
   it('says that the places did not load, not that there are none, and asks again', () => {

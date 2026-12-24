@@ -12,13 +12,13 @@
  */
 
 import { useQueries, useQuery, type QueryObserverResult } from '@tanstack/react-query';
-import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
-import { fetchExperiencesByRegion, fetchPastRegionList, type Experience } from '../api/experiences';
+import type { Experience } from '../api/experiences';
 import { ApiError } from '../api/fetchUtils';
-import { queryKeys } from '../api/queryKeys';
+import { usePastYear } from '../components/shared/pastYear';
 import { survivorQuery } from './useFoldedCard';
+import { regionListQuery } from './useRegionList';
 
-type KindList = Pick<Awaited<ReturnType<typeof fetchExperiencesByRegion>>, 'experiences'>;
+type KindList = Awaited<ReturnType<ReturnType<typeof regionListQuery>['queryFn']>>;
 
 /** Stable, so `useQueries` hands back the same array while no answer changes. */
 const listsOf = (results: Array<QueryObserverResult<KindList>>) => results.map(result => result.data);
@@ -26,29 +26,20 @@ const listsOf = (results: Array<QueryObserverResult<KindList>>) => results.map(r
 const NONE = { card: null, settled: true } as const;
 
 /** `card` is the place's row, null where it is none of the region's; `settled` is false while that is not known. */
-export function useCardPastTheCut({ regionId, year, id, asked }: {
+export function useCardPastTheCut({ regionId, id, asked }: {
   regionId: number | null;
-  /** The year the list is read as of; null for today's. */
-  year: number | null;
   /** The open card. */
   id: number | null;
   /** Whether the list is cut and nothing else read here holds the card. */
   asked: boolean;
 }): { card: Experience | null; settled: boolean } {
+  const year = usePastYear();
   const needed = asked && regionId !== null && id !== null;
   const own = useQuery({ ...survivorQuery(id), enabled: needed });
   // A place folded into another answers with the survivor, which `useFoldedCard` moves the address to.
   const kindIds = needed && own.data?.id === id ? own.data.kinds.map(kind => kind.kind_id) : [];
   const lists = useQueries({
-    queries: kindIds.map(kindId => {
-      const options = { includeChildren: false, limit: WHOLE_REGION_LIMIT, kindId };
-      return {
-        queryKey: queryKeys.experiences.byRegionInKind(regionId, kindId, year),
-        queryFn: (): Promise<KindList> => (year === null
-          ? fetchExperiencesByRegion(regionId!, options) : fetchPastRegionList(regionId!, options, year)),
-        staleTime: 300_000,
-      };
-    }),
+    queries: kindIds.map(kindId => regionListQuery(regionId, year, kindId)),
     combine: listsOf,
   });
   if (!needed) return NONE;

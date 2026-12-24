@@ -325,5 +325,13 @@ describe('a type chosen within a kind', () => {
 
     act(() => { result.current.ctx.setPlaceFilter({ kindId: null }); });
     expect(typeNow()).toBeNull();
+
+    // The kind is a step of the address, so Back leaves it too.
+    act(() => { result.current.ctx.setPlaceFilter({ kindId: 4 }); });
+    act(() => { result.current.ctx.narrowKind('Places of Worship', { type: 'cathedral', worldwide: false }); });
+    expect(typeNow()).toBe('cathedral');
+    act(() => { result.current.back(); });
+    await waitFor(() => expect(result.current.ctx.placeFilter.kindId).toBeNull());
+    expect(typeNow()).toBeNull();
   });
 });

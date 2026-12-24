@@ -17,17 +17,15 @@
  */
 
 import { createContext, useContext, useState, useMemo, useCallback, useEffect, useRef, type ReactNode } from 'react';
-import {
-  type Experience, type DrawnGround, type ExperienceLocation, type PersonPortrait,
-} from '../api/experiences';
+import type { Experience, DrawnGround, ExperienceLocation, PersonPortrait } from '../api/experiences';
 import { sectionRows } from '../components/shared/sectionMarks';
-import { usePastYear } from '../components/shared/pastYear';
 import { useAppAddress } from './useAppAddress';
 import { useCardPastTheCut } from './useCardPastTheCut';
 import { useRegionList } from './useRegionList';
 import { useFoldedCard } from './useFoldedCard';
 import { HoverProvider } from './useHoverContext';
 import { useRegionTail, type RegionTail } from './useRegionTail';
+import { useKindNarrowings } from './useKindNarrowings';
 import { useNoLonger, type RegionNoLonger } from './useNoLonger';
 import { useTailLocations } from './useTailLocations';
 import type { MapView } from '../utils/viewBounds';
@@ -47,10 +45,12 @@ interface ExperienceContextType {
   /** Whether the caller may curate the region itself — add to it, see what it rejected (#613). */
   curatesRegion: boolean;
   totalExperiences: number;
-  /** Where the list ends before the region does and the map shows more than it holds: how much of the region is here. */
-  listCut: { shown: number; total: number; zoomReads: boolean } | null;
-  /** The region has more places than its list holds. */
+  /** Where the list the reader asked for ends before the region does and the map shows more than it holds: how much of it is here. */
+  listCut: { shown: number; total: number; zoomReads: boolean; kindChosen: boolean; retry: (() => void) | null } | null;
+  /** The list the reader asked for holds fewer places than there are. */
   regionCut: boolean;
+  /** The region's own list, of every kind, ends before its last place, whatever kind is chosen. */
+  allKindsCut: boolean;
   /**
    * Each kind's section (ADR-0217 decision 7): the places that no longer stand
    * here or are no longer listed, the kinds whose section is open, and the
@@ -109,7 +109,7 @@ interface ExperienceContextType {
   /** A place by id: one the list holds, or one a tail read holds (`useRegionTail`). */
   getExperienceById: (id: number) => Experience | undefined;
 
-  /** What of the region's places the list and the map show; `useShownPlaces` applies it. */
+  /** What of the region's places the list and the map show; `useShownPlaces` applies it. The kind is the address's. */
   placeFilter: PlaceFilter;
   setPlaceFilter: (change: Partial<PlaceFilter>) => void;
 
@@ -152,10 +152,7 @@ export interface PlaceFilter {
   name: string;
 }
 
-const EVERY_PLACE: PlaceFilter = { kindId: null, notSeen: false, onlyNew: false, name: '' };
-
-/** No kind narrowed: one shared instance, so an unchanged choice keeps its identity. */
-const NO_NARROWINGS: ReadonlyMap<string, Narrowing> = new Map();
+const NOTHING_LEFT_OUT: Omit<PlaceFilter, 'kindId'> = { notSeen: false, onlyNew: false, name: '' };
 
 const ExperienceContext = createContext<ExperienceContextType | null>(null);
 
@@ -179,29 +176,20 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   const [viewToShow, showView] = useState<MapView | null>(null);
   const [flight, setFlight] = useState<{ to: number; point?: number; onArrival: boolean } | null>(null);
   // Held for the region it was set in, as the narrowings under it are.
-  const [filterFor, setFilterFor] = useState<{ regionId: number | null; filter: PlaceFilter } | null>(null);
-  const placeFilter = filterFor !== null && filterFor.regionId === regionId ? filterFor.filter : EVERY_PLACE;
-  // Held for the region it was chosen in, as the view below is: a type chosen in
-  // Lazio says nothing about Toscana's list, and carrying it over would narrow the
-  // new list for the render before anything reset it.
-  const [narrowedFor, setNarrowedFor] = useState<{ regionId: number | null; kinds: ReadonlyMap<string, Narrowing> } | null>(null);
-  const chosenNarrowings = narrowedFor !== null && narrowedFor.regionId === regionId ? narrowedFor.kinds : NO_NARROWINGS;
-  const narrowKind = useCallback((kindName: string, to: Narrowing) => {
-    setNarrowedFor(prev => {
-      const next = new Map(prev !== null && prev.regionId === regionId ? prev.kinds : NO_NARROWINGS);
-      next.set(kindName, to);
-      return { regionId, kinds: next };
-    });
-  }, [regionId]);
-  const setPlaceFilter = useCallback((change: Partial<PlaceFilter>) => {
+  const [filterFor, setFilterFor] = useState<{ regionId: number | null; filter: Omit<PlaceFilter, 'kindId'> } | null>(null);
+  const leftOut = filterFor !== null && filterFor.regionId === regionId ? filterFor.filter : NOTHING_LEFT_OUT;
+  // The kind goes with the traveller from the world to a region and on to the next, so it is read
+  // off the address and not held for a region.
+  const kindId = address?.kindId ?? null;
+  const placeFilter = useMemo(() => ({ ...leftOut, kindId }), [leftOut, kindId]);
+  const { chosen: chosenNarrowings, narrowKind } = useKindNarrowings(regionId, kindId);
+  const setPlaceFilter = useCallback(({ kindId: kind, ...change }: Partial<PlaceFilter>) => {
     setFilterFor(prev => ({
-      regionId, filter: { ...(prev !== null && prev.regionId === regionId ? prev.filter : EVERY_PLACE), ...change },
+      regionId, filter: { ...(prev !== null && prev.regionId === regionId ? prev.filter : NOTHING_LEFT_OUT), ...change },
     }));
-    // A type is chosen within the one kind on screen, and is not kept once that kind is left: nothing would show it.
-    if (change.kindId !== undefined && change.kindId !== placeFilter.kindId) {
-      setNarrowedFor(prev => prev && { ...prev, kinds: new Map([...prev.kinds].map(([name, by]) => [name, { ...by, type: null }])) });
-    }
-  }, [regionId, placeFilter.kindId]);
+    if (kind === undefined || kind === kindId) return;
+    go(at => ({ ...at, kindId: kind }));
+  }, [regionId, kindId, go]);
   // Held for the region it was measured in: a view belongs to the map that was
   // showing that region, and carrying it into the next one would filter the new
   // list by the old camera for the render before the map moves.
@@ -212,13 +200,8 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     [regionId],
   );
 
-  // Fetch experiences for the selected region, with each kind's section:
-  // today's, or as of the year the traveller set (#2653), whose sections add
-  // what was not yet listed.
-  const listYear = usePastYear();
-  const { data, isLoading, retry: retryExperiences, listed, portraits, regionCut, listCut } = useRegionList(regionId, viewBounds);
+  const { data, isLoading, retry: retryExperiences, listed, portraits, regionCut, allKindsCut, listCut } = useRegionList(regionId, viewBounds, kindId);
   const sections = useMemo(() => (data ? sectionRows(data) : undefined), [data]);
-
 
   // A card this list does not hold — hidden, rejected, in another region, or
   // not there at all — is dropped from the address once the list has answered,
@@ -253,8 +236,8 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   const sectionCard = selectedExperienceId === null || listHoldsSelected ? undefined : noLonger.find(selectedExperienceId);
   const { points: tailPoints, grounds: tailGrounds, isCardSettled } = useTailLocations(regionId, tail.card?.id ?? null);
   const past = useCardPastTheCut({
-    regionId, year: listYear, id: selectedExperienceId,
-    asked: regionCut && !listHoldsSelected && sectionCard === undefined
+    regionId, id: selectedExperienceId,
+    asked: allKindsCut && !listHoldsSelected && sectionCard === undefined
       && tail.settled && tail.card === null,
   });
   const pastCard = past.card;
@@ -399,6 +382,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     totalExperiences: data?.total || 0,
     listCut,
     regionCut,
+    allKindsCut,
     noLonger,
     regionId,
     isLeavingRegion,
@@ -430,7 +414,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     tailGrounds,
     isCardSettled,
     portraits,
-  }), [data, isLoading, retryExperiences, experiences, noLonger, regionId, isLeavingRegion, isExploring, viewBounds, setViewBounds, viewToShow, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, flight, triggerFlyTo, clearFlyTo, getExperienceById, placeFilter, setPlaceFilter, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, isCardSettled, portraits, listCut, regionCut]);
+  }), [data, isLoading, retryExperiences, experiences, noLonger, regionId, isLeavingRegion, isExploring, viewBounds, setViewBounds, viewToShow, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, flight, triggerFlyTo, clearFlyTo, getExperienceById, placeFilter, setPlaceFilter, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, isCardSettled, portraits, listCut, regionCut, allKindsCut]);
 
   return (
     <ExperienceContext.Provider value={value}>

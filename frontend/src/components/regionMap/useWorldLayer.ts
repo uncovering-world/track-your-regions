@@ -7,8 +7,8 @@
  * address.
  *
  * **The kind is in the address** (`?kind=`, `docs/tech/addresses.md`): a link to
- * the world map of Archaeology has to open on Archaeology, and the same
- * parameter already names Discover's open kind. It degrades the way every other
+ * the world map of Archaeology has to open on Archaeology, and the kind goes on
+ * into the region chosen next. It degrades the way every other
  * id in an address does — silently, once the kinds have answered, and only then:
  * an empty list is what stands in while the read is in flight, and treating it
  * as an answer would spend a shared link on a hiccup.
@@ -63,6 +63,7 @@ export interface WorldLayerState {
 export function useWorldLayer(): WorldLayerState {
   const { selectedRegion, regionPending, isCustomWorldView } = useNavigation();
   const { address, go } = useAppAddress();
+  const addressKindId = address?.kindId ?? null;
 
   /**
    * A custom world view with nothing selected. Not the default world view: its
@@ -76,17 +77,16 @@ export function useWorldLayer(): WorldLayerState {
 
   // The same key the list and Discover read the kinds under, so the control
   // costs no request of its own wherever one of them has already asked — and
-  // none at all for a reader who arrives at a region, where this layer is not
-  // drawn. These reads sit under `publicReadLimiter` beside the ones that draw
+  // none at all for a reader who arrives at a region with no kind chosen, where
+  // this layer is not drawn. These reads sit under `publicReadLimiter` beside the ones that draw
   // the list itself, so a request nobody needs is one the list may not make.
   const { data: kinds = [], isSuccess: kindsAnswered } = useQuery({
     queryKey: queryKeys.experiences.kinds,
     queryFn: fetchExperienceKinds,
     staleTime: 300000,
-    enabled: active,
+    enabled: active || addressKindId !== null,
   });
 
-  const addressKindId = address?.kindId ?? null;
   const known = addressKindId !== null && kinds.some(kind => kind.id === addressKindId);
   // The address is trusted until the kinds have actually answered, which is the
   // same flag the drop below waits for. Read against `kinds` alone, the empty
@@ -119,9 +119,8 @@ export function useWorldLayer(): WorldLayerState {
   // for it, so it is not a step in their history. Only once the kinds have
   // actually answered — see the note at the top of this file.
   useEffect(() => {
-    if (!active || !kindsAnswered) return;
-    if (addressKindId !== null && !known) go(current => ({ ...current, kindId: null }), { replace: true });
-  }, [active, kindsAnswered, addressKindId, known, go]);
+    if (kindsAnswered && addressKindId !== null && !known) go(current => ({ ...current, kindId: null }), { replace: true });
+  }, [kindsAnswered, addressKindId, known, go]);
 
   const kindNameOf = useCallback(
     (id: number | null) => kinds.find(kind => kind.id === id)?.name ?? null,

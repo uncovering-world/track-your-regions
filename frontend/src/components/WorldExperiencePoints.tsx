@@ -179,9 +179,8 @@ export function WorldExperiencePoints({ kindId, kindNameOf }: WorldExperiencePoi
    * address that gets written is one whose list actually holds the card.
    *
    * Where it holds it nowhere — an object in no region at all — the click flies
-   * to the point instead of doing nothing. The kind does not travel into the
-   * address: a region has its own markers and its own list, and `?kind=` names
-   * nothing there (`docs/tech/addresses.md`).
+   * to the point instead of doing nothing. The kind chosen for the world goes
+   * along in the address (`docs/tech/addresses.md`).
    */
   const openPoint = useCallback(async (point: WorldPoint) => {
     const map = mapRefLatest.current?.getMap();
@@ -203,7 +202,6 @@ export function WorldExperiencePoints({ kindId, kindNameOf }: WorldExperiencePoi
         worldViewId: region.world_view_id,
         regionId: region.id,
         experienceId: detail.id,
-        kindId: null,
       }), { names: { region: region.name, experience: detail.name } });
     } catch {
       // A read that failed is not a reason to leave the click unanswered; the

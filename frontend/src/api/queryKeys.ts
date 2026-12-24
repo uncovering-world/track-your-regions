@@ -134,14 +134,11 @@ export const queryKeys = {
     /**
      * A region's list with each kind's section (ADR-0217 decision 7), today's
      * or as of a past year (#2653): the year, the traveller's own, is held in
-     * the query cache's memory with the answer and in no address.
+     * the query cache's memory with the answer and in no address. One kind's
+     * own list where the region's is cut (#3410).
      */
-    byRegion: (regionId: Id, year: number | null = null) =>
-      (year === null ? ['experiences', 'by-region', regionId, 'list'] as const
-        : ['experiences', 'by-region', regionId, 'list', year] as const),
-    /** One kind's list in a region alone, read for a card the region's own list ends before. */
-    byRegionInKind: (regionId: Id, kindId: Id, year: number | null = null) =>
-      ['experiences', 'by-region', regionId, 'list-in-kind', kindId, year] as const,
+    byRegion: (regionId: Id, year: number | null = null, kindId: number | null = null) =>
+      ['experiences', 'by-region', regionId, 'list', ...(year === null ? [] : [year]), ...(kindId === null ? [] : [{ kindId }])] as const,
     /** The rows of the places in one view of a region too large for one list, under the list's prefix, so a write that refetches the list refetches them. */
     byRegionInView: (regionId: Id, box: { west: number; south: number; east: number; north: number } | null) =>
       ['experiences', 'by-region', regionId, 'list', 'in-view', box] as const,

@@ -85,7 +85,11 @@ export function MainDisplay() {
   const { selectedRegion, worldViews, isLoading, worldViewsFailed } = useNavigation();
   const { isAuthenticated } = useAuth();
   const { address } = useAppAddress();
-  const [listsPlaces, setListsPlaces] = useState(false);
+  // Back from another page, the account or Discover, the region is on screen already: an address that
+  // names one kind of its places opens on them, as the same link does.
+  const [listsPlaces, setListsPlaces] = useState(
+    address !== null && address.kindId !== null && address.regionId !== null && address.regionId === selectedRegion?.id,
+  );
   // Asked for beside the world views the map waits for, so its code costs the map no wait of its own.
   // A failure is told where the map would stand.
   useEffect(() => { void loadRegionMap().catch(() => undefined); }, []);
@@ -99,10 +103,10 @@ export function MainDisplay() {
   //
   // Until the page's first region arrives, a card in the address is the card
   // the page opened on, so the places' tab is the first one painted (#1639).
-  const openedOnCardRef = useRef(address !== null && address.experienceId !== null);
-  const arrivedAtCard = address !== null
-    && address.experienceId !== null
-    && ((openedOnCardRef.current && !selectedRegion) || address.regionId === (selectedRegion?.id ?? null));
+  // A link to a region's places of one kind opens on them as well.
+  const openedOnPlacesRef = useRef(address !== null && (address.experienceId !== null || (address.regionId !== null && address.kindId !== null)));
+  const arrivedAtPlaces = (openedOnPlacesRef.current && !selectedRegion)
+    || (address !== null && address.experienceId !== null && address.regionId === (selectedRegion?.id ?? null));
 
   // The tab is the reader's and goes with them from region to region: whoever
   // reads the places of Italy and goes on to Tuscany reads Tuscany's. A card
@@ -110,14 +114,14 @@ export function MainDisplay() {
   // world lists its regions only, a link whose region never arrived included:
   // the address drops that region, and the next one opens on its regions.
   useEffect(() => {
-    if (arrivedAtCard) setListsPlaces(true);
-  }, [arrivedAtCard]);
+    if (arrivedAtPlaces) setListsPlaces(true);
+  }, [arrivedAtPlaces]);
   const isWorld = selectedRegion === null && address?.regionId == null;
   useEffect(() => {
-    if (selectedRegion?.id !== undefined || isWorld) openedOnCardRef.current = false;
-    if (selectedRegion?.id === undefined && !openedOnCardRef.current) setListsPlaces(false);
+    if (selectedRegion?.id !== undefined || isWorld) openedOnPlacesRef.current = false;
+    if (selectedRegion?.id === undefined && !openedOnPlacesRef.current) setListsPlaces(false);
   }, [selectedRegion?.id, isWorld]);
-  const isExploring = selectedRegion !== null && (listsPlaces || arrivedAtCard);
+  const isExploring = selectedRegion !== null && (listsPlaces || arrivedAtPlaces);
 
   if (worldViewsFailed) {
     return (

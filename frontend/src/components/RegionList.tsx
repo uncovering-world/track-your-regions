@@ -28,6 +28,8 @@ import { regionRowKey } from './shared/visitRemovals';
 import { closedRegionWords, regionVisitCount, regionVisitWords } from './shared/visitWords';
 import { RegionNarrowLine } from './RegionNarrowLine';
 import { PlaceSideLine } from './shared/PlaceSideLine';
+import { SCREEN_READER_ONLY } from '../theme/screenReaderOnly';
+import { useKindCounts } from '../hooks/useKindCounts';
 import { usePlaceSides } from '../hooks/usePlaceSides';
 import { useVisitWritePending } from '../hooks/useVisitedExperiences';
 import type { RegionVisitHow } from '@tyr/shared/visits';
@@ -152,6 +154,8 @@ interface RegionRowProps {
   visited: boolean;
   /** How the traveller's visits paint it, ticked or not: counted, somewhere in it, or null. */
   how: RegionVisitHow | null;
+  /** How many places of the kind on the map it holds (`useKindCounts`); null while every kind is shown. */
+  holds: { count: number; kindName: string } | null;
   /**
    * What the row asks: where in it the traveller's waiting tick was
    * (`RegionNarrowLine`), and which side of each place lying in two of its
@@ -184,7 +188,7 @@ function regionRowBackground(how: RegionVisitHow | null, isHovered: boolean) {
  * date line a tick opens, the row growing to hold them.
  */
 function RegionRow({
-  region, current, placement, visited, how, narrow, tripsOpen, onClick, onHoverChange, onToggleVisited, onToggleTrips, measure,
+  region, current, placement, visited, how, holds, narrow, tripsOpen, onClick, onHoverChange, onToggleVisited, onToggleTrips, measure,
 }: RegionRowProps) {
   const isHovered = useRegionHoverSelector(id => id === region.id);
   return (
@@ -224,6 +228,12 @@ function RegionRow({
           secondaryTypographyProps={{ noWrap: true, variant: 'caption', sx: { display: 'block', lineHeight: 1.3 } }}
           sx={{ my: 0 }}
         />
+        {holds && (
+          <Typography component="span" sx={{ ml: 2, color: holds.count > 0 ? 'text.primary' : 'text.secondary', fontVariantNumeric: 'tabular-nums' }}>
+            {holds.count.toLocaleString()}
+            <Box component="span" sx={SCREEN_READER_ONLY}>{` ${holds.kindName}`}</Box>
+          </Typography>
+        )}
         {visited && region.closed && (
           <Tooltip title="This visit counts toward no region of today.">
             <InfoOutlinedIcon fontSize="small" sx={{ ml: 1, color: 'action.active' }} aria-label="Counts toward no region" />
@@ -325,6 +335,11 @@ export function RegionList() {
   // Which side of a place lying in two regions the traveller was on (#2892).
   const { askedOn, answerSides } = usePlaceSides(isCustomWorldView ? selectedWorldView?.id : undefined);
   const visitWritePending = useVisitWritePending();
+  // The regions listed are the open one's own, or its neighbours where it has none.
+  const kindCounts = useKindCounts(
+    isCustomWorldView ? selectedWorldView?.id : undefined,
+    (selectedRegion?.hasSubregions === true ? selectedRegion.id : selectedRegion?.parentRegionId) ?? null,
+  );
   // The one region whose trips are open under its row.
   const [tripsOf, setTripsOf] = useState<number | null>(null);
   const toggleTrips = useCallback((regionId: number) => {
@@ -427,10 +442,14 @@ export function RegionList() {
       {moved}
       {/* What the traveller has been to of the level on screen (ADR-0219
           decision 3): "Visited 2 of 48 · 1 not yet placed" in Europe. */}
-      {isCustomWorldView && canToggle && (
-        <Typography variant="body2" color="text.secondary" sx={{ px: 2, py: 0.5 }}>
-          {regionVisitCount(regions.filter(region => !region.closed).map(region => howOf(region.id)))}
-        </Typography>
+      {isCustomWorldView && (canToggle || kindCounts) && (
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 2, px: 2, py: 0.5 }}>
+          <Typography variant="body2" color="text.secondary">
+            {canToggle && regionVisitCount(regions.filter(region => !region.closed).map(region => howOf(region.id)))}
+          </Typography>
+          {/* What the numbers down the rows count. */}
+          {kindCounts && <Typography variant="body2" color="text.secondary" align="right">{kindCounts.kindName}</Typography>}
+        </Box>
       )}
       <Box ref={parentRef} sx={{ flex: '1 1 0', minHeight: 0, overflow: 'auto' }}>
         <List
@@ -467,6 +486,7 @@ export function RegionList() {
                   placement={virtualRow}
                   visited={isVisited(region.id)}
                   how={howOf(region.id)}
+                  holds={kindCounts && !region.closed ? { count: kindCounts.of.get(region.id) ?? 0, kindName: kindCounts.kindName } : null}
                   narrow={(
                     <>
                       {waits(region.id) && (
