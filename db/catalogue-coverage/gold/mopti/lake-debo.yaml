@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lake-debo
+ids: {wikidata: Q1270436, osm: relation/9327494}
+statements:
+  name: Lake Débo
+  alias: [Lac Débo, Lac Dhébo]
+  shape: area
+  location: {value: {lat: 15.31666667, lon: -4.1}, source: "https://en.wikipedia.org/wiki/Lake_Débo", note: "the Spanish article's point, 15.34444, -4.19583, is 11 km to the west"}
+  placed_in: {value: Mali > Mopti Region, source: "https://www.openstreetmap.org/relation/9327494", note: "80 km down the river from the town of Mopti, by the English article"}
+  within: {value: inner-niger-delta, source: "https://en.wikipedia.org/wiki/Lake_Débo"}
+  access: {value: open, source: judgement, note: "a lake one crosses by boat on the way to Timbuktu. The British government advises against all travel to the whole of Mali, for its 'unpredictable security conditions', by its page changed on 10 July 2026 and read in December 2026 (https://www.gov.uk/foreign-travel-advice/mali)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lake_Débo"
+  picture: {value: "Transport en commun sur le lac Débo.jpg", note: "in July 2007"}
+  outline: {osm: relation/9327494}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lake_Débo"
+  - "https://fr.wikipedia.org/wiki/Lac_Débo"
+  - "https://de.wikipedia.org/wiki/Débo-See"
+  - "https://es.wikipedia.org/wiki/Lago_Débo"
+  - "https://en.wikipedia.org/wiki/Inner_Niger_Delta"
+  - "https://www.openstreetmap.org/relation/9327494"
+  - "https://www.gov.uk/foreign-travel-advice/mali"
+unmodelled: []
+notes: |
+  The largest lake of Mali, which the flood of the Niger fills each year in the middle of its inland delta and which shrinks in the dry months; the water is highest in November and December. It is shallow, and its size follows the river: the English article gives it a diameter of 30 km, and the map draws some 120 km² of open water.
+  In the flood the Bozo fish it; when the water goes down, Fulani herders bring their cattle to its grass. Birds from the north winter here in great numbers, and it is protected under the Ramsar convention. Hippopotamuses, manatees and Nile crocodiles are reported.
+  In high water it runs together with the lake Oualado-Débo, two kilometres to the south.

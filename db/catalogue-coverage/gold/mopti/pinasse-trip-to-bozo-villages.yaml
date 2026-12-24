@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pinasse-trip-to-bozo-villages
+statements:
+  name: Pinasse or pirogue trip to the Bozo villages
+  alias: [Promenade en pinasse, Balade en pirogue]
+  shape: none
+  placed_in: Mali > Mopti Region > Mopti
+  held_at: {value: port-of-mopti, source: "https://en.wikivoyage.org/wiki/Mopti", note: "where the boats are hired"}
+  access: {value: open, source: "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/", note: "10-25 euros for a private boat of one to two hours, by that page of 14 December 2026, best from mid-afternoon to dusk. From 5 May to 22 September 2026 no boat was allowed between 18:00 and 7:00 (https://mali24.info/mopti-linterdiction-de-navigation-nocturne-des-pinasses-et-pirogues-prolongee-dun-mois/); no page read says what came after. The British government advises against all travel to the whole of Mali, for its 'unpredictable security conditions', by its page changed on 10 July 2026 and read in December 2026 (https://www.gov.uk/foreign-travel-advice/mali)"}
+  picture: "On the Bani (6447780).jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Mopti"
+  - "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/"
+  - "https://en.wikipedia.org/wiki/Mopti"
+  - "https://mali24.info/mopti-linterdiction-de-navigation-nocturne-des-pinasses-et-pirogues-prolongee-dun-mois/"
+  - "https://www.gov.uk/foreign-travel-advice/mali"
+unmodelled: []
+notes: |
+  An hour or two on the Bani and the Niger from the harbour, past the floating gardens and the camps of the fishers to one of the small Bozo villages across the water.
+  The backpackers' guide has a half-day to the fishing hamlets and rice fields too, for 15-30 euros a boat; the water is best from September to January.
+  The price is agreed before one steps in: Wikivoyage has 5,000 CFA francs for two hours as the most to pay, and warns of a ring of boatmen who ask for 30,000 an hour. It also says not to take a guide met at the Bar Bozo.

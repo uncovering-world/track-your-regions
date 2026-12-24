@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pottery
+statements:
+  name: Decorated pottery of Mopti
+  alias: [Poterie, Decorated pottery of the delta]
+  shape: none
+  is_class: true
+  placed_in: {value: Mali > Mopti Region > Mopti, source: "https://en.wikipedia.org/wiki/Mopti"}
+  held_at:
+    - {value: grand-marche-de-mopti, source: "https://www.routard.com/fr/guide/afrique/mali/regions-de-segou-et-mopti/mopti/grand-marche-marche-aux-poissons"}
+    - {value: artisan-market, source: "https://www.routard.com/fr/guide/afrique/mali/regions-de-segou-et-mopti/mopti/grand-marche-marche-aux-poissons"}
+  picture: {value: "Mopti (13).JPG", note: "in December 2008"}
+kinds:
+  regional-crafts: {}
+sources:
+  - "https://www.routard.com/fr/guide/afrique/mali/regions-de-segou-et-mopti/mopti/grand-marche-marche-aux-poissons"
+  - "https://en.wikipedia.org/wiki/Mopti"
+  - "https://www.peterfraenkel.co.uk/43-bar-bozo-mopti/"
+unmodelled:
+  - fact: "The women of Mopti were making fine pottery for sale when René Caillié stopped there in April 1828"
+    class: first-date
+    missing: "when a craft of a place is first told of; construction is a building's period, and a craft has no field for its beginning"
+notes: |
+  Brick-red pots with bands of white, which a traveller saw come into the harbour by the boatload, richly decorated by Routard's word and sold on the market and in the artisans' village. In April 1828 the French traveller René Caillié wrote of a beautiful kind of pottery made by the women here and sold at Djenné and to boats bound for Timbuktu.

@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../schema.generated.json
+notes: |
+  Every line of the survey has a file, and none is skipped.
+  Few travellers have come since the war began in 2012, and few pages of these years tell what a visitor finds. The British government advised
+  against all travel to Mali in December 2026, and the French one too. Travel advice doesn't shut a place: the files say
+  who may go in and give the advice beside it.
+  Much rests on one backpackers' page of 14 December 2026 and on Routard, which warns that its words are for the day
+  when one can travel again. For the Bar Bozo and the boatyards no dated page of these years was found, and their files
+  leave access out.
+  A point read from OpenStreetMap's planet data of December 2026 names its object in its own file. The markets, the boatyards and the fishers' quarter have no point on any page read.
+  A drink or a cloth of all Mali is placed in the country, and what the pages tell of the town itself is placed in it.
+complete: true
+# The fields Mopti's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
+# every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
+# description, subtitle, stops, arrival points, buffer outline and classifications.
+fields:
+  name: 1
+  stood: 1
+  founded: 1
+  alias: 1
+  picture: 1
+  wikipedia_url: 1
+  website: 1
+  address: 1
+  shape: 1
+  location: 1
+  outline: 1
+  line: 1
+  length_km: 1
+  placed_in: 1
+  hidden_in: 1
+  held_in: 1
+  claimed_by: 1
+  closure: 1
+  season: 1
+  season_rule: 1
+  occurrence: 1
+  construction: 1
+  use: 1
+  access: 1
+  visible: 1
+  replaced_by: 1
+  replica_of: 1
+  is_class: 1
+  part_of: 1
+  within: 1
+  commemorates: 1
+  depicts: 1
+  dedicated_to: 1
+  listed: 1
+  danger: 1
+  criterion: 1
+  area_ha: 1
+  buffer_ha: 1
+  type: 1
+  held_at: 1
+  maker: 1
+  made: 1
+  work_type: 1
+  copy_of: 1
+  iconic: 1
+  found_at: 1
+  found_at_item: 1
+  ruined: 1
+  not_in_worship: 1

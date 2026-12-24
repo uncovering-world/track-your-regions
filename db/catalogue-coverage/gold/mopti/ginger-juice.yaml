@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ginger-juice
+ids: {wikidata: Q3109441}
+statements:
+  name: Ginger juice
+  alias: [Jus de gingembre, Gingembre, Gnamakoudji]
+  shape: none
+  placed_in:
+    - {value: "Côte d'Ivoire", source: "https://en.wikipedia.org/wiki/Gnamakoudji", note: "its home"}
+    - {value: Mali, source: "https://en.wikipedia.org/wiki/Gnamakoudji"}
+    - {value: Senegal, source: "https://en.wikipedia.org/wiki/Gnamakoudji"}
+    - {value: Burkina Faso, source: "https://en.wikipedia.org/wiki/Gnamakoudji"}
+    - {value: Benin, source: "https://en.wikipedia.org/wiki/Gnamakoudji"}
+    - {value: Togo, source: "https://fr.wikipedia.org/wiki/Gnamankoudji"}
+    - {value: Ghana, source: "https://fr.wikipedia.org/wiki/Gnamankoudji"}
+    - {value: Guinea, source: "https://fr.wikipedia.org/wiki/Gnamankoudji"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gnamakoudji"
+  picture: {value: "Jus de gingembre-2025.jpg", note: "in April 2025"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gnamakoudji"
+  - "https://fr.wikipedia.org/wiki/Gnamankoudji"
+  - "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/"
+unmodelled:
+  - fact: "Ginger juice is drunk in all of West Africa, and a traveller in Mopti expects it there"
+    class: belongs-elsewhere
+    missing: "a drink of several countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
+notes: |
+  Ginger root pressed and strained, with sugar and often lemon, pineapple or mint. In Mopti it is sold chilled in plastic bags (the backpackers' guide).
+  The file has the item, the countries and the picture of Dakar's and Bobo-Dioulasso's.

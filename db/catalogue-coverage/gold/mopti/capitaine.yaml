@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: capitaine
+ids: {wikidata: Q124791608}
+statements:
+  name: Capitaine
+  alias: [Grilled capitaine, Nile perch]
+  shape: none
+  placed_in: {value: Mali > Mopti Region > Mopti, source: "https://fr.wikipedia.org/wiki/Mopti", note: "which was among the great river ports of Africa for this fish"}
+  picture: "Perche du nil filets artlibre jnl.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Mopti"
+  - "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/"
+unmodelled:
+  - fact: "Capitaine is grilled at the stalls about the harbour of Mopti and in its restaurants"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, none of which a page of these years names"
+notes: |
+  The Nile perch, grilled over charcoal and eaten with onions and rice at the stalls by the harbour and in small restaurants, for some 4 to 7 euros. A backpackers' page of 14 December 2026 tells the visitor to look for it, fish being the town's speciality.

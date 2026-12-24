@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bozo-quarter
+statements:
+  name: Bozo fishing quarter
+  alias: [Quartier bozo, Fish and Bozo Fishing Quarter]
+  shape: area
+  placed_in: Mali > Mopti Region > Mopti
+  access: {value: open, source: "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/", note: "in the morning, with a local guide for 2-5 euros, by that page of 14 December 2026. The British government advises against all travel to the whole of Mali, for its 'unpredictable security conditions', by its page changed on 10 July 2026 and read in December 2026 (https://www.gov.uk/foreign-travel-advice/mali)"}
+  visible: something
+  picture: {value: "Kakalodaga (6446459).jpg", note: "the Bozo village of Kakolodaga, by the town"}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/"
+  - "https://en.wikipedia.org/wiki/Bozo_people"
+  - "https://www.gov.uk/foreign-travel-advice/mali"
+unmodelled: []
+notes: |
+  The quarter of the fishers by the harbour, some 15 minutes on foot along the bank: nets, boats, and racks where the catch is dried and smoked. A guide from the place makes the introductions and says whom one may photograph.
+  The Bozo, called the masters of the river, founded Mopti.
+  No page read says where it begins and ends.

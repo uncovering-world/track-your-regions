@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sevare
+ids: {wikidata: Q1014916, osm: node/1725811097}
+statements:
+  name: Sévaré
+  alias: [Sevare]
+  shape: area
+  location: {value: {lat: 14.53333, lon: -4.1}, source: "https://en.wikipedia.org/wiki/Sévaré", note: "OpenStreetMap has the town at 14.52241, -4.09213, 1.5 km to the south-east"}
+  placed_in: {value: Mali > Mopti Region > Mopti, source: "https://en.wikipedia.org/wiki/Sévaré", note: "inside the commune of Mopti"}
+  access: {value: open, source: "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/", note: "some 12 km from Mopti by shared taxi, by that page of 14 December 2026. The British government advises against all travel to the whole of Mali, for its 'unpredictable security conditions', by its page changed on 10 July 2026 and read in December 2026 (https://www.gov.uk/foreign-travel-advice/mali)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sévaré"
+  picture: {value: "Road in Sévaré.jpg", note: "in 2006"}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sévaré"
+  - "https://fr.wikipedia.org/wiki/Sévaré"
+  - "https://en.wikipedia.org/wiki/Mopti"
+  - "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/"
+  - "https://en.wikivoyage.org/wiki/Mopti"
+  - "https://www.gov.uk/foreign-travel-advice/mali"
+  - "https://www.openstreetmap.org/node/1725811097"
+unmodelled: []
+notes: |
+  Mopti's other half, on dry ground at the far end of the causeway, where the road from Bamako to Gao meets the one to Bandiagara and the Dogon country. It had 43,756 people in 2009, more than any other quarter of the commune.
+  The airport, the bus station and the banks are here. The backpackers' guide says that there is nothing to see: one comes to arrive, to change and to go on.
+  The airport had no scheduled flights by Wikivoyage. The French article tells of a base of the Wagner group since December 2023.
+  It is said to have been founded by Se Waware, a Fulani hunter by the English article and a Bobo by the French one, and grew with the French roads and the dike.
