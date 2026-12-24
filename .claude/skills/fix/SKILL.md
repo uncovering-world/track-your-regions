@@ -40,13 +40,27 @@ First, read the issue's board Status (`project` scope; when it cannot be read, s
 gh issue view $ARGUMENTS --json projectItems --jq '.projectItems[].status.name'
 ```
 
-If it is ⏳ Waiting, the issue was started already and what it waited on has now arrived. Resume it, never re-start it: read the issue's thread and its queue item for where it stopped, reuse its branch when one is open (skip the checkout below), and move it back to 🏗 In progress. Otherwise:
+If it is ⏳ Waiting, the issue was started already and what it waited on has now arrived. Resume it, never re-start it: read the issue's thread and its queue item for where it stopped, reuse its branch when one is open (skip the new branch below), and move it back to 🏗 In progress. Otherwise:
 
 ```bash
-git checkout main
-git pull
-git checkout -b fix/$ARGUMENTS-<short-slug>
+git fetch origin main
+git worktree add --no-track -b fix/$ARGUMENTS-<short-slug> ~/.cache/wt-$ARGUMENTS origin/main
+cd ~/.cache/wt-$ARGUMENTS
+for d in . packages/shared backend frontend; do npm ci --prefix "$d" --no-audit --no-fund || break; done
 ```
+
+Work in that worktree, never by switching the branch of the main checkout: the dev stack serves it and other sessions read it. When the session already stands in a worktree of its own, create the branch there from `origin/main`.
+
+**Start every later command with `cd ~/.cache/wt-$ARGUMENTS && …`**, and give file tools absolute paths in the worktree. Claude Code returns the shell to the session's own folder after each call, so a `cd` on its own does not last, and the next gate or commit would run in the main checkout.
+
+What a new worktree lacks, and what follows from it:
+
+- **Packages.** The gates need them, so each worktree gets its own `node_modules`, never links to another checkout's. A change to Python also needs `npm run setup:py:dev` there.
+- **`docs/local/`**, which is ignored. The issue's plan is read and written in the main checkout, the first path `git worktree list` prints.
+- **The dev stack.** A measurement `npm run gates -- run stack` marks `run here` needs the branch in the checkout the stack serves: ask the stack's keeper for it (`CLAUDE.md` § Task Board & Issues), never switch that checkout yourself.
+- **An upstream.** `--no-track` keeps `origin/main` from becoming it; the first push sets the right one (`git push -u origin <branch>`).
+
+Once the pull request has merged, remove the worktree with `git worktree remove ~/.cache/wt-$ARGUMENTS`.
 
 Use a short slug derived from the issue title (e.g., `fix/42-login-crash`).
 

@@ -56,7 +56,7 @@ git log main..HEAD --oneline
 
 ### 2. Determine the branch
 
-- **If already on a non-main branch with unmerged commits**: check if the uncommitted changes are related to the branch's purpose. If yes, use this branch. If the changes are unrelated (different feature/fix), stash them, switch to main, and create a new branch.
+- **If already on a non-main branch with unmerged commits**: check if the uncommitted changes are related to the branch's purpose. If yes, use this branch. If the changes are unrelated (different feature/fix), they go on a branch of their own, in a worktree from `origin/main` (`/feature` § 3). Move them there as a patch (`git diff -- <files>`, then `git apply`), never through `git stash`, which every worktree shares.
 - **If on main or on a clean feature branch with no relation to the changes**: create a new branch. Use a descriptive kebab-case name (e.g., `fix-auth-token-refresh`, `add-region-export`). If `$ARGUMENTS` provides a name or hint, use that.
 
 ### 3. Filter out junk

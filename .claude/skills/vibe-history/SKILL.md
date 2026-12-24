@@ -80,11 +80,13 @@ For each branch:
 **Only after the user approves the plan**, create safety nets before any git modifications:
 
 ```bash
-# Backup branch capturing current state
-git branch backup/vibe-history-$(date +%Y%m%d-%H%M)
+# Backup branch: the current commit plus every uncommitted change to a tracked file.
+# `git stash create` only writes that commit: the working tree stays as it is, and the
+# stash, which every worktree shares, gets no entry.
+git branch backup/vibe-history-$(date +%Y%m%d-%H%M) $(git stash create)
 
-# Stash any uncommitted changes
-git stash push -m "vibe-history backup $(date +%Y%m%d-%H%M)"
+# New files are in neither the backup branch nor the patch: list them
+git ls-files --others --exclude-standard
 
 # Patch file as last resort
 git diff origin/main > /tmp/vibe-history-backup-$(date +%Y%m%d-%H%M).patch
@@ -92,7 +94,7 @@ git diff origin/main > /tmp/vibe-history-backup-$(date +%Y%m%d-%H%M).patch
 
 Print all backup references so the user knows exactly how to restore:
 - Backup branch name
-- Stash reference (if changes were stashed)
+- The new files, which stay in this checkout
 - Patch file path
 
 Confirm: **"Safety backups created. Starting branch creation now."**
@@ -103,12 +105,15 @@ For each branch in dependency order:
 
 **a. Create the branch:**
 ```bash
-git checkout main  # or the dependency branch
-git checkout -b <branch-name>
+git fetch origin main
+git worktree add --no-track -b <branch-name> ~/.cache/wt-<branch-name> origin/main  # or the dependency branch
+cd ~/.cache/wt-<branch-name>
 ```
 
+Work in that worktree, with its packages installed as `/feature` § 3 does: the branch of the main checkout is never switched, since the dev stack serves it. Start every later command with `cd ~/.cache/wt-<branch-name> && …`, as `/feature` § 3 says why.
+
 **b. Apply relevant changes:**
-Cherry-pick the specific files/hunks that belong to this branch. Use `git checkout <source> -- <file>` for whole files or manual editing for partial file changes.
+Cherry-pick the specific files/hunks that belong to this branch. Use `git checkout <backup branch> -- <file>` for whole files, copy a new file from the checkout the work started in, and edit by hand for partial file changes. That checkout keeps its uncommitted changes: clean it only when the user says so.
 
 **c. Structure into atomic commits:**
 Follow the project's commit conventions:
@@ -137,10 +142,12 @@ For the chain's **root** branch (based on main), run `/pr-create` — it writes 
 After all branches are created, verify the combined changes equal the original diff:
 
 ```bash
-git diff backup/vibe-history-YYYYMMDD-HHMM
+git diff backup/vibe-history-YYYYMMDD-HHMM <top branch of the chain>
 ```
 
-The diff should be empty (or only contain expected ordering differences). If changes were lost, identify what's missing and fix it.
+Compare two commits, never the working tree: the checkout the work started in still holds every change, so against it the diff is always empty. Where the branches are independent, compare each with `origin/main` and check that together they cover the backup's own diff against `origin/main`.
+
+The diff should be empty (or only contain expected ordering differences). The new files § 4 listed are not in the backup: check that each one is in a branch. If changes were lost, identify what's missing and fix it.
 
 ### 7. Babysit the chain
 
