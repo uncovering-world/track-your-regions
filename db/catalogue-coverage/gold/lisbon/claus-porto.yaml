@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: claus-porto
+statements:
+  name: Claus Porto
+  shape: point
+  location: {value: {lat: 38.71268, lon: -9.14329}, source: "https://www.openstreetmap.org/node/4569935789", note: "the shop at Rua da Misericórdia 135, by the map"}
+  placed_in: Portugal > Lisbon
+  within: {value: chiado, source: "https://www.clausporto.com/pages/our-stores"}
+  founded: {from: "1887", source: "https://eco.sapo.pt/2016/09/30/claus-porto-130-anos-depois-nova-era-arranca-com-lojas-em-lisboa-e-no-porto-a-seguir-o-resto-do-mundo/", note: "the soap works in Porto, by the Germans Ferdinand Claus and Georges Schweder"}
+  construction: {until: "2016-09", source: "https://eco.sapo.pt/2016/09/30/claus-porto-130-anos-depois-nova-era-arranca-com-lojas-em-lisboa-e-no-porto-a-seguir-o-resto-do-mundo/", note: "the rooms of the shop"}
+  maker:
+    - {value: João Mendes Ribeiro, role: architect, source: "https://eco.sapo.pt/2016/09/30/claus-porto-130-anos-depois-nova-era-arranca-com-lojas-em-lisboa-e-no-porto-a-seguir-o-resto-do-mundo/", note: "of the shop"}
+    - {value: Joana Astolfi, role: designer, source: "https://eco.sapo.pt/2016/09/30/claus-porto-130-anos-depois-nova-era-arranca-com-lojas-em-lisboa-e-no-porto-a-seguir-o-resto-do-mundo/", note: "of the windows and the museum corner"}
+  use:
+    - {value: pharmacy, until: "", source: "https://www.clausporto.com/pages/our-stores", note: "the page gives no years"}
+    - {value: shop, from: "2016-09", source: "https://eco.sapo.pt/2016/09/30/claus-porto-130-anos-depois-nova-era-arranca-com-lojas-em-lisboa-e-no-porto-a-seguir-o-resto-do-mundo/", note: "of soaps and scents; the first shop of the brand"}
+  access: {value: open, source: "https://www.clausporto.com/pages/our-stores", note: "every day 10:00-19:00 (page read in December 2026)"}
+  visible: something
+  address: "Rua da Misericórdia 135, 1200-272 Lisboa"
+  website: "https://www.clausporto.com/"
+  stood: true
+  picture: {rule: "the front with its blue and white tiles, or a room of the shop on Rua da Misericórdia", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  shops: {}
+sources:
+  - "https://www.openstreetmap.org/node/4569935789"
+  - "https://www.clausporto.com/pages/our-stores"
+  - "https://eco.sapo.pt/2016/09/30/claus-porto-130-anos-depois-nova-era-arranca-com-lojas-em-lisboa-e-no-porto-a-seguir-o-resto-do-mundo/"
+  - "https://en.wikivoyage.org/wiki/Lisbon"
+unmodelled: []
+notes: |
+  Soaps in printed paper wrappers from Porto, sold in a former pharmacy behind a front of blue and white tiles, with old wrappers and other pieces of the firm's archive on show.
+  The file is for the shop on Rua da Misericórdia, the one Wikivoyage sends its readers to. The brand has a second shop in Lisbon, in the former bookshop Aillaud & Lellos at Rua do Carmo 82.
+  Achilles de Brito bought the works at the end of the First World War. The year before the shop opened, a group of Portuguese investors bought the firm Ach. Brito, to which the brand belongs.
+  No page read gives the year of the building, so it is stated as standing with no date.

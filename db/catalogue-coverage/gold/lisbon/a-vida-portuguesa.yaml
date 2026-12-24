@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: a-vida-portuguesa
+statements:
+  name: A Vida Portuguesa
+  shape: point
+  location: {value: {lat: 38.71013, lon: -9.13922}, source: "https://www.openstreetmap.org/node/8401831135", note: "the shop at Rua Nova do Almada 72, by the map"}
+  placed_in: Portugal > Lisbon
+  within: {value: chiado, source: "https://www.avidaportuguesa.com/en/stores"}
+  founded: {from: "2007-05", source: "https://www.avidaportuguesa.com/en/about/timeline", note: "the brand and its first shop, at Rua Anchieta 11"}
+  use:
+    - {value: bookshop, until: "2023", source: "https://www.avidaportuguesa.com/en/stores", note: "Livraria Férin, a business founded in 1840"}
+    - {value: shop, from: "2024-08-02", source: "https://www.avidaportuguesa.com/en/about/timeline", note: "of old Portuguese brands and crafts; it moved here when the house on Rua Anchieta closed"}
+  access: {value: open, source: "https://www.avidaportuguesa.com/en/stores", note: "Monday to Saturday 10:00-19:30, Sunday 11:00-19:30 (page read in December 2026)"}
+  visible: something
+  address: "Rua Nova do Almada 72, 1200-289 Lisboa"
+  website: "https://www.avidaportuguesa.com/"
+  stood: true
+  picture: {rule: "the front or a room of the shop on Rua Nova do Almada", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  shops: {}
+sources:
+  - "https://www.openstreetmap.org/node/8401831135"
+  - "https://www.avidaportuguesa.com/en/stores"
+  - "https://www.avidaportuguesa.com/en/about/timeline"
+  - "https://www.avidaportuguesa.com/en/thats-life/from-anchieta-to-rua-nova-do-almada-but-still-in-chiado"
+unmodelled: []
+notes: |
+  Soaps, pencils, ceramic swallows and other goods that Portuguese makers have made for generations, many in their old wrappers. The shop was begun by Catarina Portas.
+  The file is for the shop in Chiado. The guides that name Rua Anchieta 11 are out of date: it closed in 2024. The firm has other shops in Lisbon, one of them in the Time Out Market.
+  The rooms were those of the second oldest bookshop of Lisbon and were restored as they had been. Books are still sold at the entrance.
+  No page read gives the year of the building, so it is stated as standing with no date.

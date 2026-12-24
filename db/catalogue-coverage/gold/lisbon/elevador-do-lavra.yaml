@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: elevador-do-lavra
+ids: {wikidata: Q99642}
+statements:
+  name: Lavra Funicular
+  alias: [Elevador do Lavra, Ascensor do Lavra]
+  shape: line
+  location: {lat: 38.71834, lon: -9.14038}
+  length_km: {value: 0.188, source: "https://en.wikipedia.org/wiki/Ascensor_do_Lavra", note: "from Largo da Anunciada to Rua Câmara Pestana"}
+  placed_in: Portugal > Lisbon
+  maker: {value: Raoul Mesnier du Ponsard, role: designer, source: "https://en.wikipedia.org/wiki/Ascensor_do_Lavra", note: "engineer"}
+  use: {value: funicular, from: "1884-04-19", source: "https://en.wikipedia.org/wiki/Ascensor_do_Lavra", note: "worked by a weight of water at first, then by steam, and by electricity since 1915; run by Carris since 1926"}
+  closure:
+    - {from: "1897", until: "", source: "https://de.wikipedia.org/wiki/Ascensor_do_Lavra", note: "for several years, after the cable broke during upkeep"}
+    - {from: "2011-07-08", until: "2011-08-12", source: "https://pt.wikipedia.org/wiki/Elevador_do_Lavra", note: "after a breakdown"}
+    - {from: "2025-09-03", source: "https://observador.pt/especiais/elevador-do-lavra-nao-tinha-condicoes-para-operar-em-seguranca-quando-parou-inspecoes-confirmam-falha-sistemica-na-manutencao-da-carris/", note: "stopped with the other old lifts on the day the Glória funicular crashed"}
+  access: {value: none, source: "https://observador.pt/especiais/elevador-do-lavra-nao-tinha-condicoes-para-operar-em-seguranca-quando-parou-inspecoes-confirmam-falha-sistemica-na-manutencao-da-carris/", note: "still stopped on 19 November 2026; reports then made public found that it had not been safe to run when it was stopped. In September 2026 Carris had no date for it, https://www.rtp.pt/noticias/pais/inspecao-aos-ascensores-da-bica-e-do-lavra-e-ao-elevador-de-santa-justa-ainda-decorre_n1762644"}
+  visible: something
+  website: "https://www.carris.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ascensor_do_Lavra"
+  picture: "Lavra's Lift.jpg"
+  line: {osm: relation/19013376}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ascensor_do_Lavra"
+  - "https://pt.wikipedia.org/wiki/Elevador_do_Lavra"
+  - "https://de.wikipedia.org/wiki/Ascensor_do_Lavra"
+  - "https://observador.pt/especiais/elevador-do-lavra-nao-tinha-condicoes-para-operar-em-seguranca-quando-parou-inspecoes-confirmam-falha-sistemica-na-manutencao-da-carris/"
+  - "https://www.rtp.pt/noticias/pais/inspecao-aos-ascensores-da-bica-e-do-lavra-e-ao-elevador-de-santa-justa-ainda-decorre_n1762644"
+  - "https://rfm.pt/atualidade/23708/gloria-bica-lavra-e-santa-justa-um-ano-depois-do-acidente-o-que-aconteceu-aos-elevadores-historicos-de-lisboa"
+unmodelled:
+  - fact: "It opened on 19 April 1884, the first funicular of Lisbon"
+    class: first-date
+    missing: "the date a line began; a line that is no building states no stood"
+notes: |
+  The oldest funicular of Lisbon: two yellow and white cars on one cable, one going up as the other comes down Calçada do Lavra, over a slope of 22.9 % on average. Carris counts it as line 52E.
+  The electric works and the cars of 1912 to 1915 have hardly been changed since.
+  It has been a National Monument since 2002.

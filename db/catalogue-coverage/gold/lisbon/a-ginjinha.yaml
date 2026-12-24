@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: a-ginjinha
+ids: {wikidata: Q300419, osm: node/5454951921}
+statements:
+  name: A Ginjinha
+  alias: [Ginjinha Espinheira]
+  shape: point
+  location: {lat: 38.71471, lon: -9.1391}
+  placed_in: Portugal > Lisbon
+  within: {value: baixa, source: judgement, note: "on Largo de São Domingos, the small square at the corner of Rossio; the English article on Rossio counts it among the shops of that square"}
+  founded: {from: "1840", source: "https://ginjinhaespinheira.com/en/pages/historia", note: "the year the house sets over its beginnings, a tavern of the family at Rua das Portas de Santo Antão 27; it calls the tavern keeper's son, Francisco Espiñeira Couziño, the founder. The city's list and the German article have the same year"}
+  use: {value: bar, from: "1840", source: "https://de.wikipedia.org/wiki/A_Ginjinha", note: "a bar to stand at for a glass of the sour cherry liqueur ginjinha; the house itself gives no year for this shop and has its first record in works of 1910"}
+  access: {value: open, source: "https://lojascomhistoria.pt/lojas/a-ginjinha", note: "9:00-22:00 by the city's list of shops, whose page has no date; the firm's own site is of 2026, https://ginjinhaespinheira.com/en/pages/contactos"}
+  visible: something
+  address: "Largo de São Domingos 8, Lisboa"
+  website: "https://ginjinhaespinheira.com/"
+  wikipedia_url: "https://de.wikipedia.org/wiki/A_Ginjinha"
+  stood: true
+  picture: "Ginjinha store.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://de.wikipedia.org/wiki/A_Ginjinha"
+  - "https://en.wikipedia.org/wiki/Rossio"
+  - "https://ginjinhaespinheira.com/en/pages/historia"
+  - "https://ginjinhaespinheira.com/en/pages/contactos"
+  - "https://lojascomhistoria.pt/lojas/a-ginjinha"
+unmodelled: []
+notes: |
+  A counter with hardly any room behind it, where the liqueur is drunk standing, with or without the cherries. The firm is Francisco Espinheira & Cia, Lda., in the fifth generation by the German article; the founder's portrait hangs at the door.
+  A friar is said to have shown Espinheira how to steep sour cherries in brandy with sugar, water and cinnamon. The liqueur is made in Arruda dos Vinhos today, and was made before that at Rua das Portas de Santo Antão and, from about 1919, in Rua Damasceno Monteiro.
+  A rival, the Ginjinha Sem Rival, is across the way. No page read gives the year of the building, so it is stated as standing with no date.
+  It has the city's label Lojas com História.

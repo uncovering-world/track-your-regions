@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: praca-dos-restauradores
+ids: {wikidata: Q959567, osm: way/1340657685}
+statements:
+  name: Praça dos Restauradores
+  alias: [Restauradores Square]
+  shape: area
+  location: {lat: 38.71583, lon: -9.14167}
+  placed_in: Portugal > Lisbon
+  within: {value: baixa, source: "https://pt.wikipedia.org/wiki/Praça_dos_Restauradores", note: "between Rossio and the lower end of Avenida da Liberdade"}
+  construction:
+    - {from: "1882-12-07", until: "1884", source: "https://toponimialisboa.wordpress.com/2018/04/12/a-praca-dos-restauradores/", note: "the ground levelled; the city named the new square on 22 July 1884"}
+    - {until: "1886-04-28", source: "https://pt.wikipedia.org/wiki/Praça_dos_Restauradores", note: "the obelisk, 30 m high; the day it was unveiled"}
+  maker:
+    - {value: António Tomás da Fonseca, role: architect, source: "https://de.wikipedia.org/wiki/Praça_dos_Restauradores", note: "of the monument"}
+    - {value: Simões de Almeida, role: artist, source: "https://de.wikipedia.org/wiki/Praça_dos_Restauradores", note: "of the statues of Independence and Victory, with Alberto Nunes"}
+    - {value: Alberto Nunes, role: artist, source: "https://de.wikipedia.org/wiki/Praça_dos_Restauradores", note: "of the statues of Independence and Victory, with Simões de Almeida"}
+    - {value: José Luís Monteiro, role: architect, source: "https://toponimialisboa.wordpress.com/2017/09/18/a-rua-do-arqto-jose-luis-monteiro-da-estacao-do-rossio-e-professor-de-belas-artes/", note: "of the lamps of the monument"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Restauradores_Square"
+  commemorates: Q986738
+  stood: {from: "1884", source: "https://toponimialisboa.wordpress.com/2018/04/12/a-praca-dos-restauradores/", note: "the year the new square was named"}
+  picture: "Lisboa - Praça dos Restauradores (53868860069).jpg"
+  outline: {osm: way/1340657685}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Restauradores_Square"
+  - "https://pt.wikipedia.org/wiki/Praça_dos_Restauradores"
+  - "https://de.wikipedia.org/wiki/Praça_dos_Restauradores"
+  - "https://toponimialisboa.wordpress.com/2018/04/12/a-praca-dos-restauradores/"
+  - "https://toponimialisboa.wordpress.com/2017/09/18/a-rua-do-arqto-jose-luis-monteiro-da-estacao-do-rossio-e-professor-de-belas-artes/"
+unmodelled: []
+notes: |
+  The square is dedicated to the restoration of Portugal's independence on 1 December 1640, after 60 years under Spanish kings. The obelisk bears the names and dates of the battles of the war that followed.
+  It was laid out where the Passeio Público, a public walk, had ended. Round it are the Palácio Foz, the Éden, a cinema with a front by Cassiano Branco and now a hotel, and the cinema Condes of 1950 by Raul Tojal, now the Hard Rock Cafe.
+  On the west side is the lower end of the Glória funicular.

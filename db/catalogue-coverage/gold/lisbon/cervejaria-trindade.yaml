@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cervejaria-trindade
+ids: {wikidata: Q1056404}
+statements:
+  name: Cervejaria Trindade
+  alias: [Trindade, Cervejaria da Trindade]
+  shape: point
+  location: {lat: 38.7125, lon: -9.14259}
+  placed_in: Portugal > Lisbon
+  within: {value: chiado, source: "https://de.wikipedia.org/wiki/Cervejaria_da_Trindade", note: "between it and Bairro Alto, by the Portuguese article"}
+  founded: {from: "1836", source: "https://www.cervejariatrindade.pt/historia/", note: "by Manuel Moreira Garcia, a manufacturer from Galicia; the same page has the counter for the public opened in 1840"}
+  construction:
+    - {until: "1836", source: "https://www.cervejariatrindade.pt/historia/", note: "the brewery, built with the walls that were left of the convent of the Trindade; its dining hall is the first room"}
+    - {until: "1863", source: "https://www.cervejariatrindade.pt/historia/", note: "the tile pictures on the walls of the old dining hall"}
+    - {from: "1946", until: "1948", source: "https://www.cervejariatrindade.pt/historia/", note: "a new hall in what had been the convent's church and then the brewery"}
+  maker:
+    - {value: Luís Ferreira, role: artist, source: "https://www.cervejariatrindade.pt/historia/", note: "of the tile pictures of 1863; called Ferreira das Tabuletas"}
+    - {value: Maria Keil, role: artist, source: "https://www.cervejariatrindade.pt/historia/", note: "of the stone mosaics in the hall of the 1940s"}
+  use:
+    - {value: convent, until: "1834", source: "https://www.cervejariatrindade.pt/historia/", note: "of the Trinitarians, founded in 1294; the first room was its dining hall"}
+    - {value: brewery, from: "1836", until: "1935", source: "https://www.cervejariatrindade.pt/historia/"}
+    - {value: beer hall, from: "1836", source: "https://www.cervejariatrindade.pt/historia/"}
+    - {value: restaurant, from: "1959", until: "1972", source: "https://www.cervejariatrindade.pt/historia/", note: "the Folclore, on its own in the hall with the mosaics by Maria Keil"}
+  closure: {from: "2021", until: "2022", source: "https://www.cervejariatrindade.pt/historia/", note: "for works; the page tells the closing under 2021, and the new rooms, menu and name under 2022"}
+  access: {value: open, source: "https://www.cervejariatrindade.pt/", note: "Sunday to Thursday 12:00-24:00, Friday and Saturday to 1:00; visits without a meal 10:00-12:00 and 15:00-19:00 (page read in December 2026)"}
+  visible: something
+  address: "Rua Nova da Trindade 20 C, 1200-303 Lisboa"
+  website: "https://www.cervejariatrindade.pt/"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Cervejaria_Trindade"
+  stood: {from: "1836", source: "https://www.cervejariatrindade.pt/historia/", note: "the house the brewer raised; the convent before it was founded in 1294"}
+  picture: "Cervejaria Trindade 8105.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Cervejaria_Trindade"
+  - "https://de.wikipedia.org/wiki/Cervejaria_da_Trindade"
+  - "https://www.cervejariatrindade.pt/historia/"
+  - "https://www.cervejariatrindade.pt/"
+  - "https://toponimialisboa.wordpress.com/2017/05/02/jose-rovisco-pais-da-cervejaria-trindade-e-da-maternidade-alfacinha/"
+unmodelled: []
+notes: |
+  Lisbon's oldest beer hall, in the dining hall of a convent of Trinitarian friars, who ransomed Christian captives. The convent burnt in 1704, or in 1708 by another passage of the house's own page. It fell in the earthquake of 1755, burnt again soon after it was rebuilt, and was closed with all the orders in 1834.
+  The yellow and blue tile figures stand for the elements and the seasons and carry signs of the Freemasons. Winter was lost in the 19th century, when a door was opened again.
+  The brewers of Central de Cervejas bought it in 1934, and the group Portugália Restauração in 2007. The city counts it as its heritage since 1986.

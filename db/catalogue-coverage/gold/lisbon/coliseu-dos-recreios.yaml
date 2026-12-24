@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coliseu-dos-recreios
+ids: {wikidata: Q1108805, osm: way/96390844}
+statements:
+  name: Coliseu dos Recreios
+  alias: [Coliseu de Lisboa]
+  shape: point
+  location: {lat: 38.71675, lon: -9.14017}
+  placed_in: Portugal > Lisbon
+  within: {value: rua-das-portas-de-santo-antao, source: "https://pt.wikipedia.org/wiki/Coliseu_dos_Recreios"}
+  construction:
+    - {from: "1888", until: "1890", source: "https://en.wikipedia.org/wiki/Coliseu_dos_Recreios", note: "the iron roof was put up in 1889, and the front was the last part to be done"}
+    - {from: "1992", until: "1994-02-26", source: "https://pt.wikipedia.org/wiki/Coliseu_dos_Recreios", note: "the hall and the stage remodelled"}
+  maker:
+    - {value: Francisco Goulard, role: architect, source: "https://pt.wikipedia.org/wiki/Coliseu_dos_Recreios", note: "engineers, father and son; the German article names Goulard and Bauer"}
+    - {value: Manuel Garcia Júnior, role: architect, source: "https://coliseulisboa.com/o-coliseu/historia/", note: "with the Goulards"}
+    - {value: Frederico Ressano Garcia, role: architect, source: "https://coliseulisboa.com/o-coliseu/historia/", note: "engineer, with the Goulards"}
+    - {value: M. Gouveia Júnior, role: architect, source: "https://coliseulisboa.com/o-coliseu/historia/", note: "with the Goulards"}
+    - {value: Xavier Cordeiro, role: architect, source: "https://coliseulisboa.com/o-coliseu/historia/", note: "engineer, with the Goulards"}
+    - {value: Cesare Ianz, role: architect, source: "https://pt.wikipedia.org/wiki/Coliseu_dos_Recreios", note: "of the front; the house writes Cesare Lanz"}
+    - {value: Lacombe, role: designer, source: "https://coliseulisboa.com/o-coliseu/historia/", note: "engineer of the iron roof"}
+    - {value: Castanheira das Neves, role: builder, source: "https://coliseulisboa.com/o-coliseu/historia/", note: "of the metal frame"}
+    - {value: Hein Lehmann, role: builder, source: "https://pt.wikipedia.org/wiki/Coliseu_dos_Recreios", note: "of the iron dome, made in Germany"}
+    - {value: Teixeira Duarte, role: builder, source: "https://en.wikipedia.org/wiki/Coliseu_dos_Recreios", note: "of the works of 1992 to 1994"}
+    - {value: António Machado, role: artist, source: "https://coliseulisboa.com/o-coliseu/historia/", note: "of the decoration; the Portuguese article has the stage painter Eduardo Machado"}
+    - {value: Maurício de Vasconcelos, role: architect, source: "https://en.wikipedia.org/wiki/Coliseu_dos_Recreios", note: "of the works of 1992 to 1994, with João Gomes"}
+    - {value: João Gomes, role: architect, source: "https://en.wikipedia.org/wiki/Coliseu_dos_Recreios", note: "of the works of 1992 to 1994"}
+    - {value: Daciano da Costa, role: designer, source: "https://en.wikipedia.org/wiki/Coliseu_dos_Recreios", note: "of the works of 1992 to 1994"}
+  use: {value: concert hall, from: "1890-08-14", source: "https://coliseulisboa.com/o-coliseu/historia/", note: "also for the circus, opera and theatre"}
+  closure: {until: "1994-02-26", source: "https://pt.wikipedia.org/wiki/Coliseu_dos_Recreios", note: "for the works; the article gives no day it shut"}
+  access: {value: open, source: "https://coliseulisboa.com/", note: "with a ticket for a show; the Christmas circus runs from 5 to 27 December 2026"}
+  visible: something
+  address: "Rua das Portas de Santo Antão 96, 1150-269 Lisboa"
+  website: "https://coliseulisboa.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Coliseu_dos_Recreios"
+  stood: {from: "1890", source: "https://pt.wikipedia.org/wiki/Coliseu_dos_Recreios", note: "opened on 14 August 1890, when some works were still to be ended, the front among them by the German article"}
+  picture: "Lisboa - Panorama - 06 - Vista desde el Jardín de San Pedro de Alcántara (cropped) Coliseu.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Coliseu_dos_Recreios"
+  - "https://pt.wikipedia.org/wiki/Coliseu_dos_Recreios"
+  - "https://de.wikipedia.org/wiki/Coliseu_dos_Recreios"
+  - "https://coliseulisboa.com/"
+  - "https://coliseulisboa.com/o-coliseu/historia/"
+unmodelled: []
+notes: |
+  A round hall of iron and stone for shows at low prices, made for four businessmen and paid for in part by a public subscription in which King Carlos took a share. It opened with the operetta Boccaccio by Franz von Suppé.
+  The iron dome, ordered from Hein Lehmann in Germany, has a radius of 25 m. The hall holds 2,846 people seated or 5,672 standing, by the articles.
+  It opened again on 26 February 1994 with the London Symphony Orchestra under Georg Solti, when Lisbon was European Capital of Culture.
+  The building at the front is shared with the Geographical Society, whose hall Sala Portugal of 1897 is by José Luís Monteiro. It has been protected as a building of public interest since 1996.

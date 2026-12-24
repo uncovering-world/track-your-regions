@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rua-das-portas-de-santo-antao
+statements:
+  name: Rua das Portas de Santo Antão
+  alias: [Rua de Santo Antão, Rua Eugénio dos Santos]
+  shape: line
+  placed_in: Portugal > Lisbon
+  construction: {until: "1994~", source: "https://toponimialisboa.wordpress.com/2016/02/15/a-rua-das-portas-de-santo-antao-segundo-fernando-assis-pacheco/", note: "paved in white, black and pink stone and closed to cars from Largo do Regedor to Rua dos Condes, told in a magazine of 6 January 1994"}
+  maker: {value: Gonçalo Ribeiro Telles, role: architect, source: "https://toponimialisboa.wordpress.com/2016/02/15/a-rua-das-portas-de-santo-antao-segundo-fernando-assis-pacheco/", note: "landscape architect; led the project of the paving; the page writes Gonçalo Ribeiro Teles"}
+  access: open
+  visible: something
+  stood: true
+  picture: "Lisboa - Rua das Portas de Santo Antão (53847407911).jpg"
+  line: [{osm: way/23735340}, {osm: way/32944007}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://toponimialisboa.wordpress.com/2016/02/15/a-rua-das-portas-de-santo-antao-segundo-fernando-assis-pacheco/"
+  - "https://toponimialisboa.wordpress.com/2016/04/21/eugenio-dos-santos-duas-vezes-em-ruas-de-lisboa/"
+  - "https://toponimialisboa.wordpress.com/2017/03/07/o-largo-da-senhora-da-anunciada-que-ocupou-o-convento-de-santo-antao/"
+  - "https://www.dn.pt/local/comida-tradicional-portuguesa-so-para-turista-entrar-15694370.html"
+  - "https://observador.pt/2018/12/26/28-corpos-e-quase-2000-anos-de-historia-havia-um-cemiterio-debaixo-do-solar-dos-presuntos-e-so-agora-e-que-o-descobriram/"
+  - "https://www.noticiasaominuto.com/lifestyle/2915818/ha-um-novo-cafe-de-sao-bento-em-lisboa-e-com-os-bifes-de-sempre"
+unmodelled: []
+notes: |
+  The street of theatres and restaurants behind Rossio, from the National Theatre past the Casa do Alentejo, the Coliseu and the Politeama. Its name comes from a gate in the city wall that stood in the middle of it. The gate was widened in 1509 and in 1727 and fell with the earthquake of 1755.
+  In 1859 it was joined with Rua da Anunciada as Rua de Santo Antão. From 1911 it was Rua Eugénio dos Santos, after an architect of the Baixa, and it took the name of today on 28 May 1956.
+  A Roman burial ground was found behind the restaurant Solar dos Presuntos, with 28 bodies.
+  In January 2023 the Diário de Notícias wrote that beer houses had given way to restaurants that promise Portuguese cooking and do not offer it. In January 2026 the Café de São Bento was opening a house here, in the rooms of the old Club Bristol.
+  The street grew along the way to the gate, and no page read gives a year for it, so it is stated as standing with no date.

@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: igreja-de-sao-roque
+ids: {wikidata: Q1078864, osm: way/1350027072}
+statements:
+  name: Igreja de São Roque
+  alias: [Church of Saint Roch, Museu de São Roque]
+  shape: point
+  location: {lat: 38.71363, lon: -9.14349}
+  placed_in: Portugal > Lisbon
+  within: {value: bairro-alto, source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque"}
+  construction:
+    - {from: "1555", until: "1619", source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque", note: "enlarged in plan in 1565; the German article has it ended in 1596"}
+    - {from: "1625", until: "1628", source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque", note: "the carved altar piece of the chancel"}
+    - {from: "1634", until: "", source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque", note: "the chapels of Our Lady of the Doctrine, of Francis Xavier and of the Holy Family"}
+    - {from: "1686", until: "1711", source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque", note: "the chapel of Our Lady of Piety"}
+  maker:
+    - {value: Afonso Álvares, role: architect, source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque", note: "in charge from 1566 to 1575"}
+    - {value: Baltazar Álvares, role: architect, source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque", note: "his nephew, who went on with the work; the page writes Baltasar Álvares"}
+    - {value: Filippo Terzi, role: architect, source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque", note: "who ended it: front, roof and ceiling"}
+    - {value: Francisco Venegas, role: artist, source: "https://museusaoroque.scml.pt/en/museum-church/", note: "of the painted ceiling, between 1587 and 1589; the English article has 1584 to 1586"}
+    - {value: Amaro do Vale, role: artist, source: "https://pt.wikipedia.org/wiki/Igreja_de_São_Roque_(Lisboa)", note: "of the middle and the edges of the ceiling"}
+    - {value: Francisco de Matos, role: artist, source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque", note: "of the tiles of the chapel of Saint Roch, signed and dated 1584"}
+    - {value: André Reinoso, role: artist, source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque", note: "of the life of Francis Xavier in the sacristy, ended in 1619"}
+    - {value: Bento da Fonseca de Azevedo, role: artist, source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque", note: "carver of the altar piece of Our Lady of Piety, of 1708"}
+    - {value: Gaspar Dias, role: artist, source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque", note: "of the paintings of the angel appearing to Saint Roch and of the Annunciation"}
+    - {value: Vieira Lusitano, role: artist, source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque", note: "of two paintings in the chapel of Saint Anthony"}
+    - {value: António Xavier Machado e Cerveira, role: builder, source: "https://museusaoroque.scml.pt/en/museum-church/", note: "of the organ, made in 1784 for the convent of São Pedro de Alcântara and moved here in the 1840s, by the English article"}
+  use:
+    - {value: religious house, until: "1759", source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque", note: "the professed house of the Jesuits, beside the church"}
+    - {value: museum, from: "1905-01-11", source: "https://museusaoroque.scml.pt/en/museum-church/", note: "in the former house of the Jesuits beside the church, which itself is in worship"}
+  access: {value: open, source: "https://museusaoroque.scml.pt/en/info/", note: "church: October to March Monday 13:00-18:00 and Tuesday to Sunday 10:00-18:00, April to September an hour longer; mass Tuesday to Sunday 12:30; museum: Tuesday to Sunday 10:00-18:00, last entry 17:30, 8 EUR, half price for students and from 65 on, free up to 12 (page read in December 2026)"}
+  visible: something
+  address: "Largo Trindade Coelho, 1200-470 Lisboa"
+  website: "https://museusaoroque.scml.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque"
+  dedicated_to: Q152457
+  stood: {from: "1573", source: "https://museusaoroque.scml.pt/en/museum-church/", note: "the year the church was inaugurated, while the building went on"}
+  picture: "Exterior of Igreja de São Roque (Lisbon) 63.jpg"
+kinds:
+  places-of-worship: {type: church}
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Igreja_de_São_Roque"
+  - "https://pt.wikipedia.org/wiki/Igreja_de_São_Roque_(Lisboa)"
+  - "https://de.wikipedia.org/wiki/Igreja_de_São_Roque_(Lissabon)"
+  - "https://museusaoroque.scml.pt/en/museum-church/"
+  - "https://museusaoroque.scml.pt/en/info/"
+  - "https://toponimialisboa.wordpress.com/2017/12/06/o-largo-de-sao-roque-ou-do-cauteleiro-que-e-o-largo-trindade-coelho/"
+  - "https://toponimialisboa.wordpress.com/2018/04/21/igreja-de-sao-roque/"
+unmodelled:
+  - fact: "The paintings of the life of Ignatius of Loyola in the nave are attributed to Domingos da Cunha"
+    class: attributed-maker
+    missing: "a maker that a page only attributes"
+  - fact: "Francis Tregian, an English Catholic, died in 1608, was buried here and reburied under the west pulpit in 1626; Tomás de Almeida, the first Patriarch of Lisbon, died in 1754, lies in front of the chancel"
+    class: person-tie
+    missing: "a person's tie to the place of burial"
+notes: |
+  The first church of the Jesuits in Portugal, plain outside and full of gold, tiles and paintings within. The flat ceiling is painted as if it were vaults and three domes. The earthquake of 1755 did it little harm.
+  Before it stood a shrine for a relic of Saint Roch, the saint called on against the plague, beside a graveyard of plague victims. It was begun in 1506, or put up in 1509 by the toponymy office of the city.
+  The Jesuits were driven out of Portugal in 1759, and in 1768 the king gave church and house to the Santa Casa da Misericórdia, a charity that owns them still.
+  The museum opened as the treasury of the Chapel of St John the Baptist, which has a file of its own. The museum is shut on 1 January, Easter Sunday, 1 May and 24, 25 and 31 December. Its page says that visits to the church give way to services; no page read says how to dress.
+  Under the west pulpit is the tomb of Francis Tregian, an English Catholic who had spent 28 years in prison for his faith.

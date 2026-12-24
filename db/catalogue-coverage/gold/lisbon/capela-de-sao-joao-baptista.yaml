@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: capela-de-sao-joao-baptista
+ids: {wikidata: Q135951745}
+statements:
+  name: Chapel of St John the Baptist
+  alias: [Capela de São João Baptista]
+  maker:
+    - {value: Luigi Vanvitelli, role: architect, source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque"}
+    - {value: Nicola Salvi, role: architect, source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque"}
+    - {value: João Frederico Ludovice, role: architect, source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque", note: "who had the design altered by drawings sent from Lisbon"}
+    - {value: Mattia Moretti, role: artist, source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque", note: "of the three mosaics on the walls"}
+    - {value: Agostino Masucci, role: artist, source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque", note: "of the models for the three mosaics"}
+    - {value: Enrigo Enuo, role: designer, source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque", note: "of the mosaic floor"}
+  held_at: {value: igreja-de-sao-roque, from: "1747", source: "https://en.wikipedia.org/wiki/Igreja_de_São_Roque", note: "it left Rome for Lisbon in September 1747 in three ships; the German article has 1749. The last of the mosaics was set in place in August 1752"}
+  depicts: Q40662
+  work_type: chapel
+  iconic: true
+  picture: "The Treasures Of São Roque (V) (22981749855).jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Igreja_de_São_Roque"
+  - "https://pt.wikipedia.org/wiki/Igreja_de_São_Roque_(Lisboa)"
+  - "https://de.wikipedia.org/wiki/Igreja_de_São_Roque_(Lissabon)"
+  - "https://museusaoroque.scml.pt/en/collections/csjb-en/"
+  - "https://museusaoroque.scml.pt/"
+unmodelled:
+  - fact: "Made in Rome from 1742 and consecrated there by Pope Benedict XIV on 15 December 1744"
+    class: work-date
+    missing: "when a work was made"
+notes: |
+  A whole chapel made in Rome, taken apart and put up again in Lisbon, the fourth on the left side of the church. King John V ordered it, in 1740 by the English article and in 1742 by the German one, and paid with the gold of Brazil. It was said to be the dearest chapel in Europe.
+  It is of lapis lazuli, agate, porphyry, marble and gilt bronze. What look like paintings are mosaics: the Baptism of Christ in the middle, the Annunciation and Pentecost at the sides.
+  The pope said mass in it on 6 May 1747, still in Rome. Its vestments, silver and books are in the museum beside the church. A show of the vestments runs there until 11 January 2027.

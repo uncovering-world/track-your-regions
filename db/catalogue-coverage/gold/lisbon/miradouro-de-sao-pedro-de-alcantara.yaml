@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: miradouro-de-sao-pedro-de-alcantara
+ids: {wikidata: Q6672039, osm: way/40705509}
+statements:
+  name: Miradouro de São Pedro de Alcântara
+  alias: [Jardim de São Pedro de Alcântara]
+  shape: area
+  location: {lat: 38.71528, lon: -9.14444}
+  placed_in: Portugal > Lisbon
+  within: {value: bairro-alto, source: judgement, note: "on the edge of the quarter; the Portuguese article says near Bairro Alto"}
+  construction:
+    - {from: "17XX", until: "17XX", source: "https://pt.wikipedia.org/wiki/Jardim_de_São_Pedro_de_Alcântara", note: "the wall, 20 m high, made for a great water tank that was never built"}
+    - {from: "1835", until: "", source: "https://pt.wikipedia.org/wiki/Jardim_de_São_Pedro_de_Alcântara", note: "the waste ground made a public garden by the city, five years after 1830, when the police guard had grown vegetables on it"}
+    - {until: "1864", source: "https://pt.wikipedia.org/wiki/Jardim_de_São_Pedro_de_Alcântara", note: "the garden on two terraces"}
+    - {until: "1904", source: "https://pt.wikipedia.org/wiki/Jardim_de_São_Pedro_de_Alcântara", note: "the monument to Eduardo Coelho, who founded the newspaper Diário de Notícias"}
+  maker:
+    - {value: João Pedro Ludovice, role: architect, source: "https://pt.wikipedia.org/wiki/Jardim_de_São_Pedro_de_Alcântara", note: "of the plan of the 18th century, for King John V"}
+    - {value: José Luís Monteiro, role: architect, source: "https://toponimialisboa.wordpress.com/2017/09/18/a-rua-do-arqto-jose-luis-monteiro-da-estacao-do-rossio-e-professor-de-belas-artes/", note: "of the bandstand"}
+    - {value: António Augusto da Costa Mota, role: artist, source: "https://pt.wikipedia.org/wiki/Jardim_de_São_Pedro_de_Alcântara", note: "of the monument to Eduardo Coelho; the article writes Costa Motta (tio), the uncle"}
+  access: open
+  visible: something
+  address: "Rua de São Pedro de Alcântara, Lisboa"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Jardim_de_São_Pedro_de_Alcântara"
+  stood: {from: "1864", source: "https://pt.wikipedia.org/wiki/Jardim_de_São_Pedro_de_Alcântara", note: "the garden of today; the city had turned the waste ground into a public garden in the 1830s already"}
+  picture: "JardimSPedroAlcantara.JPG"
+  outline: {osm: way/40705509}
+kinds:
+  viewpoints: {}
+  parks-and-gardens: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Jardim_de_São_Pedro_de_Alcântara"
+  - "https://toponimialisboa.wordpress.com/2017/09/18/a-rua-do-arqto-jose-luis-monteiro-da-estacao-do-rossio-e-professor-de-belas-artes/"
+  - "https://observador.pt/2017/05/23/fissuras-no-miradouro-de-s-pedro-de-alcantara-em-lisboa-obrigam-a-obras-urgentes/"
+unmodelled: []
+notes: |
+  A garden terrace of 0.6 ha at the top of Calçada da Glória, with a pond and trees. It looks east over the Baixa to the castle, the cathedral and the church of Graça, and to the south bank of the Tagus. A map of tiles at the balustrade names what is seen.
+  After the earthquake of 1755 the ground was a dump for dead animals, by the Portuguese article.
+  The terraces began to crack in 2006, and in May 2017 the city wanted to spend 5.5 million euros on making them firm. No page read tells of those works or of the state of the terrace in 2026.

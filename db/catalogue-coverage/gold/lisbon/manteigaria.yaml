@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: manteigaria
+statements:
+  name: Manteigaria
+  alias: ["Manteigaria - Fábrica de Pastéis de Nata"]
+  shape: point
+  location: {value: {lat: 38.7108, lon: -9.1441}, source: "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto"}
+  placed_in: Portugal > Lisbon
+  within: {value: chiado, source: "https://manteigaria.com/as-nossas-fabricas/chiado/", note: "on the border with Bairro Alto, by Largo de Camões"}
+  founded: {from: "2015", source: "https://observador.pt/2017/07/10/os-pasteis-de-nata-da-manteigaria-chegam-ao-porto-esta-semana/"}
+  construction: {until: "1900", source: "https://manteigaria.com/as-nossas-fabricas/chiado/", note: "the Art Nouveau house"}
+  use:
+    - {value: butter shop, until: "", source: "https://manteigaria.com/as-nossas-fabricas/chiado/", note: "seat of Manteigaria União, a cooperative that sold butter to the city; the page gives no years"}
+    - {value: pastry shop, from: "2015", source: "https://observador.pt/2017/07/10/os-pasteis-de-nata-da-manteigaria-chegam-ao-porto-esta-semana/"}
+  access: {value: open, source: "https://manteigaria.com/as-nossas-fabricas/chiado/", note: "every day 8:00-24:00 (page read in December 2026)"}
+  visible: something
+  address: "Rua do Loreto 2, 1200-108 Lisboa"
+  website: "https://manteigaria.com/"
+  stood: {from: "1900", source: "https://manteigaria.com/as-nossas-fabricas/chiado/"}
+  picture: "Lisboa, Portugal (40934784082).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://manteigaria.com/as-nossas-fabricas/chiado/"
+  - "https://manteigaria.com/en/sobre/"
+  - "https://observador.pt/2017/07/10/os-pasteis-de-nata-da-manteigaria-chegam-ao-porto-esta-semana/"
+  - "https://eco.sapo.pt/2026/02/13/grupo-portugalia-abre-primeira-manteigaria-em-hong-kong/"
+  - "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto"
+unmodelled: []
+notes: |
+  A bakery that makes nothing but custard tarts, pastéis de nata, behind glass in front of the guests. A bell rings when a new batch comes out of the oven. People eat standing at the counter, by Wikivoyage.
+  It kept the front of the old butter shop and the name over its door. The chef Miguel Rocha Vieira helped to make the recipe for his uncle, who owned the house in 2017. Now it belongs to the group Portugália Restauração.
+  The file is for the first shop of a chain that has others in Lisbon, in Porto and in Macau.

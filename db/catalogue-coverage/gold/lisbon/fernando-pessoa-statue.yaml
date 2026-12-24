@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fernando-pessoa-statue
+ids: {wikidata: Q133501412, osm: node/1600208696}
+statements:
+  name: Statue of Fernando Pessoa
+  alias: [Estátua de Fernando Pessoa]
+  shape: point
+  location: {lat: 38.710644, lon: -9.142108}
+  placed_in: Portugal > Lisbon
+  within: {value: rua-garrett, source: "https://en.wikipedia.org/wiki/Café_A_Brasileira", note: "on the pavement, beside the terrace of the café A Brasileira"}
+  construction: {until: "1988-06-13", source: "https://en.wikipedia.org/wiki/Statue_of_Fernando_Pessoa", note: "the day it was unveiled"}
+  maker: {value: Lagoa Henriques, role: artist, source: "https://en.wikipedia.org/wiki/Statue_of_Fernando_Pessoa"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Statue_of_Fernando_Pessoa"
+  commemorates: Q173481
+  depicts: Q173481
+  stood: {from: "1988-06-13", source: "https://en.wikipedia.org/wiki/Statue_of_Fernando_Pessoa", note: "unveiled by President Mário Soares, a hundred years after Pessoa was born"}
+  picture: "Café A Brasileira e envolventes 8539.jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/Statue_of_Fernando_Pessoa"
+  - "https://en.wikipedia.org/wiki/Café_A_Brasileira"
+  - "https://pt.wikipedia.org/wiki/Café_A_Brasileira_(Lisboa)"
+  - "https://de.wikipedia.org/wiki/Café_A_Brasileira_(Lissabon)"
+  - "https://toponimialisboa.wordpress.com/2018/06/29/a-rua-do-mestre-lagoa-henriques-autor-do-fernando-pessoa-de-a-brasileira/"
+unmodelled: []
+notes: |
+  The poet Fernando Pessoa in bronze, in suit and hat, sitting at a café table on the pavement. The chair across from him is empty.
+  Pessoa was a regular guest of A Brasileira, but the English article says that he liked the Martinho da Arcada on Praça do Comércio best.

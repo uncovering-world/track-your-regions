@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-do-alentejo
+ids: {wikidata: Q10343917, osm: way/96299647}
+statements:
+  name: Casa do Alentejo
+  alias: [Palácio Alverca, Palácio Paes do Amaral, Palácio São Luís]
+  shape: point
+  location: {lat: 38.71588, lon: -9.13986}
+  placed_in: Portugal > Lisbon
+  within: {value: rua-das-portas-de-santo-antao, source: "https://casadoalentejo.pt/historia/"}
+  founded: {from: "1923-06-10", source: "https://casadoalentejo.pt/historia/", note: "the association, as Grémio Alentejano; it took the name of today in 1939"}
+  construction:
+    - {until: "16XX", source: "https://casadoalentejo.pt/historia/", note: "the palace of the family Paes de Amaral, viscounts of Alverca, possibly of the end of the 17th century"}
+    - {from: "1917", until: "1919", source: "https://casadoalentejo.pt/historia/", note: "rebuilt within for the casino Magestic Club; the rooms of today are of these years"}
+  maker:
+    - {value: António Rodrigues da Silva Júnior, role: architect, source: "https://pt.wikipedia.org/wiki/Palácio_Alverca", note: "of the rebuilding that ended in 1919"}
+    - {value: Benvindo Ceia, role: artist, source: "https://pt.wikipedia.org/wiki/Palácio_Alverca", note: "of the rebuilding that ended in 1919"}
+    - {value: Domingos Costa, role: artist, source: "https://pt.wikipedia.org/wiki/Palácio_Alverca", note: "of the rebuilding that ended in 1919"}
+    - {value: José Ferreira Bazalisa, role: artist, source: "https://pt.wikipedia.org/wiki/Palácio_Alverca", note: "of the rebuilding that ended in 1919"}
+    - {value: Jorge Colaço, role: artist, source: "https://pt.wikipedia.org/wiki/Palácio_Alverca", note: "of the rebuilding that ended in 1919"}
+  use:
+    - {value: residence, until: "", source: "https://casadoalentejo.pt/historia/", note: "of the family Paes de Amaral"}
+    - {value: secondary school, until: "", source: "https://pt.wikipedia.org/wiki/Palácio_Alverca", note: "the article gives no years"}
+    - {value: warehouse, until: "", source: "https://pt.wikipedia.org/wiki/Palácio_Alverca", note: "of furniture; the article gives no years"}
+    - {value: casino, from: "1919", until: "1928~", source: "https://casadoalentejo.pt/historia/", note: "the Magestic Club, later the Monumental Club; it was already closed in 1928"}
+    - {value: clubhouse, from: "1932", source: "https://casadoalentejo.pt/historia/", note: "of the people from the Alentejo in Lisbon, who bought the palace in 1981; with a restaurant and a tavern"}
+  access: {value: open, source: "https://casadoalentejo.pt/contactos-e-localizacao/", note: "restaurant Tuesday to Sunday 12:00-16:00 and 19:00-23:00, tavern Tuesday to Sunday 12:00-23:00; the foot of the same page has 12:00-15:00 and 19:00-23:00, and 12:00-22:30 (page read in December 2026)"}
+  visible: something
+  address: "Rua das Portas de Santo Antão 58, 1150-268 Lisboa"
+  website: "https://casadoalentejo.pt/"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Palácio_Alverca"
+  stood: {from: "16XX", source: "https://casadoalentejo.pt/historia/", note: "possibly at the end of the 17th century, says the house; the Portuguese article has the same without the doubt"}
+  picture: "Casa do Alentejo.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+  architecture: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Palácio_Alverca"
+  - "https://casadoalentejo.pt/historia/"
+  - "https://casadoalentejo.pt/contactos-e-localizacao/"
+unmodelled: []
+notes: |
+  The house of the people of the Alentejo in Lisbon, in a palace that was one of the city's first casinos. Behind a plain front are courts and rooms in the neo-Arab, neo-Gothic, neo-Renaissance and other revival manners, and rooms with tiles in the restaurant.
+  It is protected as a Monumento de Interesse Público.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: elevador-da-gloria
+ids: {wikidata: Q99636}
+statements:
+  name: Glória Funicular
+  alias: [Elevador da Glória, Ascensor da Glória]
+  shape: line
+  location: {lat: 38.71611, lon: -9.1425}
+  length_km: {value: 0.275, source: "https://en.wikipedia.org/wiki/Ascensor_da_Glória", note: "from Praça dos Restauradores to Rua de São Pedro de Alcântara"}
+  placed_in: Portugal > Lisbon
+  maker: {value: Raoul Mesnier du Ponsard, role: designer, source: "https://en.wikipedia.org/wiki/Ascensor_da_Glória", note: "engineer"}
+  use: {value: funicular, from: "1885-10-24", until: "2025-09-03", source: "https://en.wikipedia.org/wiki/Ascensor_da_Glória", note: "worked by a weight of water at first, by steam from 1886 and by electricity since 1915; run by Carris since 1926"}
+  closure:
+    - {from: "2018-05-07", until: "2018-06~", source: "https://pt.wikipedia.org/wiki/Elevador_da_Glória", note: "for a month, after a car came off the rails"}
+    - {from: "2025-09-03", source: "https://en.wikipedia.org/wiki/Ascensor_da_Glória", note: "since the crash"}
+  access: {value: none, source: "https://www.rtp.pt/noticias/pais/elevador-da-gloria-carris-promete-estrutura-totalmente-nova-e-mais-segura-em-2029_n1762599", note: "what was destroyed cannot be mended, says Carris, and a wholly new funicular is planned; in September 2026 it meant to call for bids between January and March 2027 and to have it ready in the first half of 2029"}
+  visible: {value: something, source: judgement, note: "the steep street Calçada da Glória, in which it ran; no page read says what is left of the rails and of the second car"}
+  website: "https://www.carris.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ascensor_da_Glória"
+  picture: "Double (43063912952).jpg"
+  line: {osm: relation/19013015}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ascensor_da_Glória"
+  - "https://pt.wikipedia.org/wiki/Elevador_da_Glória"
+  - "https://de.wikipedia.org/wiki/Ascensor_da_Glória"
+  - "https://www.rtp.pt/noticias/pais/elevador-da-gloria-carris-promete-estrutura-totalmente-nova-e-mais-segura-em-2029_n1762599"
+  - "https://www.rtp.pt/noticias/pais/inspecao-aos-ascensores-da-bica-e-do-lavra-e-ao-elevador-de-santa-justa-ainda-decorre_n1762644"
+  - "https://rfm.pt/atualidade/23708/gloria-bica-lavra-e-santa-justa-um-ano-depois-do-acidente-o-que-aconteceu-aos-elevadores-historicos-de-lisboa"
+unmodelled:
+  - fact: "It opened on 24 October 1885"
+    class: first-date
+    missing: "the date a line began; a line that is no building states no stood"
+notes: |
+  The best known and busiest of the three funiculars, between the Baixa and Bairro Alto, with an upper end beside the terrace of São Pedro de Alcântara. It was Carris's line 51E.
+  On 3 September 2025, just after six in the evening, the link between the two cars broke. The upper car ran down the street, left the rails and struck a house. Sixteen people died, the brakeman among them, and 24 were hurt by RTP; the articles have 21 and 22 hurt.
+  The city stopped the Lavra and Bica funiculars, the Santa Justa Lift and the Graça funicular the same day; only the Graça one had opened again by September 2026.
+  A car had come off the rails on 7 May 2018 too, and nobody was hurt. The funicular had been a National Monument since 2002.

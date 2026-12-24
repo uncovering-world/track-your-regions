@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: carmo-convent
+ids: {wikidata: Q1470414, osm: relation/7524055}
+statements:
+  name: Carmo Convent
+  alias: [Convento do Carmo, Igreja do Carmo, Museu Arqueológico do Carmo]
+  shape: point
+  location: {lat: 38.71222, lon: -9.14}
+  placed_in: Portugal > Lisbon
+  within: {value: largo-do-carmo, source: "https://en.wikipedia.org/wiki/Carmo_Convent"}
+  construction:
+    - {from: "1389", until: "1423", source: "https://en.wikipedia.org/wiki/Carmo_Convent", note: "church and convent, in the plain Gothic of the begging orders"}
+    - {from: "1756", until: "1834", source: "https://www.museuarqueologicodocarmo.pt/mac.html", note: "rebuilding in an early neo-Gothic, never ended; the pillars and arches of the nave are of this time"}
+    - {from: "1911", until: "1912", source: "https://en.wikipedia.org/wiki/Carmo_Convent", note: "the walls round the convent, with several arches"}
+    - {until: "2001-06", source: "https://www.museuarqueologicodocarmo.pt/estrutura.html", note: "the museum set out anew after the ruin was made firm"}
+  maker:
+    - {value: Afonso Eanes, role: architect, source: "https://en.wikipedia.org/wiki/Carmo_Convent"}
+    - {value: Gonçalo Eanes, role: architect, source: "https://en.wikipedia.org/wiki/Carmo_Convent"}
+    - {value: Rodrigo Eanes, role: architect, source: "https://en.wikipedia.org/wiki/Carmo_Convent"}
+    - {value: Leonel Gaia, role: architect, source: "https://en.wikipedia.org/wiki/Carmo_Convent", note: "of the works of 1911 and 1912"}
+    - {value: Mário Varela Gomes, role: architect, source: "https://www.museuarqueologicodocarmo.pt/estrutura.html", note: "of the layout of the museum in 2001"}
+  use:
+    - {value: convent, from: "1397", until: "1755-11-01", source: "https://toponimialisboa.wordpress.com/2018/04/25/igreja-e-convento-do-carmo/", note: "of the Carmelites; the first friars came from Moura while it was being built"}
+    - {value: convent, from: "1758-07-02", until: "1834-05-30", source: "https://toponimialisboa.wordpress.com/2018/04/25/igreja-e-convento-do-carmo/", note: "in the rebuilt part, with a small provisional church; ended with all the orders of men"}
+    - {value: sawmill, from: "1835-06", until: "", source: "https://en.wikipedia.org/wiki/Carmo_Convent", note: "in the ruined church, let out"}
+    - {value: museum, from: "1864", source: "https://www.museuarqueologicodocarmo.pt/mac.html", note: "of archaeology, in the ruined church; founded by Joaquim Possidónio Narciso da Silva"}
+  closure: {from: "1995-10", until: "2001-06", source: "https://www.museuarqueologicodocarmo.pt/estrutura.html", note: "for the metro dug below it, and then to be made firm and set out anew"}
+  ruined: {from: "1755-11-01", source: "https://pt.wikipedia.org/wiki/Convento_do_Carmo_(Lisboa)", note: "the church, by the earthquake and the fire after it; the convent beside it was rebuilt and houses the command of the republican guard"}
+  not_in_worship: {from: "1755-11-01", source: "https://pt.wikipedia.org/wiki/Convento_do_Carmo_(Lisboa)", note: "since it fell; the friars came back in 1758 to a small provisional church, by https://toponimialisboa.wordpress.com/2018/04/25/igreja-e-convento-do-carmo/, and the big one was never finished"}
+  access: {value: open, source: "https://www.museuarqueologicodocarmo.pt/contactos.html", note: "the museum Monday to Saturday 10:00-18:00 from November to April and 10:00-19:00 from May to October; shut on Sundays, 25 December, 1 January and 1 May (page read in December 2026); a ticket is sold, and the page gives no price"}
+  visible: something
+  address: "Largo do Carmo, 1200-092 Lisboa"
+  website: "https://www.museuarqueologicodocarmo.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Carmo_Convent"
+  stood: {from: "1423", source: "https://en.wikipedia.org/wiki/Carmo_Convent"}
+  picture: "Nave of Igreja do Convento do Carmo (Lisbon) 81.jpg"
+kinds:
+  archaeology: {type: site}
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Carmo_Convent"
+  - "https://pt.wikipedia.org/wiki/Convento_do_Carmo_(Lisboa)"
+  - "https://de.wikipedia.org/wiki/Convento_do_Carmo"
+  - "https://www.museuarqueologicodocarmo.pt/mac.html"
+  - "https://www.museuarqueologicodocarmo.pt/estrutura.html"
+  - "https://www.museuarqueologicodocarmo.pt/contactos.html"
+  - "https://toponimialisboa.wordpress.com/2018/04/25/igreja-e-convento-do-carmo/"
+unmodelled:
+  - fact: "Nuno Álvares Pereira, its founder, lived here as a friar from 1423 and was buried here; his remains were moved to the church of Santo Condestável in 1953"
+    class: person-tie
+    missing: "a person's tie to a place he lived in and to the place of burial, and when it ended"
+notes: |
+  A Gothic church without a roof above Rossio, the plainest trace of the earthquake of 1755 in the old city. The constable Nuno Álvares Pereira founded it and entered it as a friar in 1423. In the middle of the 19th century it was chosen to leave the nave open to the sky, by the taste of the time for ruins.
+  The toponymy office of the city has the works end in 1422. The convent was handed over to the order in 1423.
+  The museum holds about a thousand objects on show, among them the tomb of King Ferdinand I, finds from the fort of Vila Nova de São Pedro near Azambuja and two mummies from Peru. In summer concerts are given in the nave, by the German article.
+  On 25 April 1974 Marcelo Caetano, the last head of the Estado Novo government, gave himself up in the barracks beside the church.
+  It has been a National Monument since 1907.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: praca-da-figueira
+ids: {wikidata: Q1305091, osm: way/1301226315}
+statements:
+  name: Praça da Figueira
+  shape: area
+  location: {value: {lat: 38.71374, lon: -9.13787}, source: "https://de.wikipedia.org/wiki/Praça_da_Figueira", note: "the points of the English and the Portuguese article are some 130 m to the south-west, outside the square"}
+  placed_in: Portugal > Lisbon
+  within: {value: baixa, source: "https://en.wikipedia.org/wiki/Praça_da_Figueira"}
+  construction:
+    - {until: "1834", source: "https://pt.wikipedia.org/wiki/Praça_da_Figueira", note: "trees planted and lamps set up"}
+    - {until: "1849", source: "https://pt.wikipedia.org/wiki/Praça_da_Figueira", note: "the market shut in with an iron railing, which came down in 1883"}
+    - {until: "1885", source: "https://pt.wikipedia.org/wiki/Praça_da_Figueira", note: "the covered market of iron, 8,000 square metres"}
+    - {from: "1999", until: "2000", source: "https://en.wikipedia.org/wiki/Praça_da_Figueira", note: "the square relaid; the statue was moved from the middle to a corner, to be seen from Praça do Comércio"}
+    - {until: "1971-12-30", source: "https://toponimialisboa.wordpress.com/2018/04/07/praca-da-figueira/", note: "the statue of King John I, on the day it was unveiled"}
+  maker:
+    - {value: Leopoldo de Almeida, role: artist, source: "https://toponimialisboa.wordpress.com/2018/04/07/praca-da-figueira/", note: "of the bronze King John I on horseback, unveiled on 30 December 1971"}
+    - {value: José Segurado, role: architect, source: "https://toponimialisboa.wordpress.com/2018/04/07/praca-da-figueira/", note: "of the project of the monument to John I"}
+  use: {value: market, from: "1775~", until: "1949", source: "https://pt.wikipedia.org/wiki/Praça_da_Figueira", note: "in the open at first, and under a roof from 1885; the iron of the hall was sold in June 1949. The city's office of street names has the hall pulled down in the 1950s"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Praça_da_Figueira"
+  stood: {from: "1775~", source: "https://pt.wikipedia.org/wiki/Praça_da_Figueira", note: "the ground was given to the city for a market by a royal decree of 23 November 1775. From 1885 to 1949 the hall covered it"}
+  picture: "Lisbon With Langon - 120 (3467138688).jpg"
+  outline: {osm: way/1301226315}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Praça_da_Figueira"
+  - "https://pt.wikipedia.org/wiki/Praça_da_Figueira"
+  - "https://de.wikipedia.org/wiki/Praça_da_Figueira"
+  - "https://toponimialisboa.wordpress.com/2018/04/07/praca-da-figueira/"
+unmodelled: []
+notes: |
+  The square beside Rossio, on the ground of All Saints Hospital, which the earthquake of 1755 wrecked and which was pulled down around 1775. Its name comes from a fig tree that stood where a well was dug.
+  It was the main market of the city. King John I looks out from the corner, with medallions of Nuno Álvares Pereira and João das Regras, two men of the revolution that brought him to power.
+  The houses round it have four floors and date from the rebuilding of the Baixa. The foundations of the hospital came to light when the car park under the square was dug.
+  It was called Praça Nova before it took the name of the fig tree, by the Portuguese article.

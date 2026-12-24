@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: garrafeira-nacional
+statements:
+  name: Garrafeira Nacional
+  shape: point
+  location: {value: {lat: 38.71267, lon: -9.13726}, source: "https://lojascomhistoria.pt/lojas/garrafeira-nacional"}
+  placed_in: Portugal > Lisbon
+  within: {value: baixa, source: "https://lojascomhistoria.pt/lojas/garrafeira-nacional"}
+  founded: {from: "1927", source: "https://lojascomhistoria.pt/lojas/garrafeira-nacional", note: "by Serafim Vaz, as the grocery Mercearia Nacional"}
+  use:
+    - {value: grocery, from: "1927", until: "1990", source: "https://lojascomhistoria.pt/lojas/garrafeira-nacional", note: "it turned to wine during the 1980s"}
+    - {value: wine shop, from: "1990", source: "https://lojascomhistoria.pt/lojas/garrafeira-nacional", note: "the year it took the name of today"}
+  access: {value: open, source: "https://lojascomhistoria.pt/lojas/garrafeira-nacional", note: "9:30-22:30; the tourist board has 9:30-19:30 on weekdays and 9:30-19:00 on Saturday, https://www.visitlisboa.com/pt-pt/locais/garrafeira-nacional (both read in December 2026)"}
+  visible: something
+  address: "Rua de Santa Justa 18, 1100-485 Lisboa"
+  website: "https://www.garrafeiranacional.com/"
+  stood: true
+  picture: {rule: "the front or a room of the shop on Rua de Santa Justa", note: "no picture that names this shop was found on Commons in December 2026"}
+kinds:
+  shops: {}
+sources:
+  - "https://lojascomhistoria.pt/lojas/garrafeira-nacional"
+  - "https://www.visitlisboa.com/pt-pt/locais/garrafeira-nacional"
+unmodelled: []
+notes: |
+  A wine merchant of the Baixa, strong in port and Madeira, with a small museum of rare bottles that can also be bought. Jaime Vaz, the founder's grandson, runs it.
+  The file is for the shop on Rua de Santa Justa, the one with the city's label Lojas com História. No page read gives the year of the building, so it is stated as standing with no date.

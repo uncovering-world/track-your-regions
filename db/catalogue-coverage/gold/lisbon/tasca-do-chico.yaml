@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tasca-do-chico
+statements:
+  name: Tasca do Chico
+  alias: [A Tasca do Chico]
+  shape: point
+  location: {value: {lat: 38.711643, lon: -9.144158}, source: "https://www.museudofado.pt/"}
+  placed_in: Portugal > Lisbon
+  within: {value: bairro-alto, source: "https://www.museudofado.pt/"}
+  founded: {from: "1996", source: "https://www.museudofado.pt/", note: "by Francisco Gonçalves, called Chico; the guide In Your Pocket has 1993"}
+  use:
+    - {value: food store, until: "", source: "https://www.museudofado.pt/", note: "of olives and sausages; the page gives no years"}
+    - {value: fado house, from: "1996", source: "https://www.museudofado.pt/"}
+  access: {value: open, source: "https://www.museudofado.pt/", note: "fado on Monday and Wednesday, from 21:00 by https://www.inyourpocket.com/portugal/lisbon/venues/a-tasca-do-chico, which has the bar open 19:00-2:00 (both read in December 2026; neither is dated, and the guide also lists it as closed on the two fado nights)"}
+  visible: something
+  address: "Rua do Diário de Notícias 39, Lisboa"
+  website: "https://www.tascadochico.com/"
+  stood: true
+  picture: {rule: "a singer and guitar players in the room, or the front of the bar in Bairro Alto", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://www.museudofado.pt/"
+  - "https://www.inyourpocket.com/portugal/lisbon/venues/a-tasca-do-chico"
+  - "https://amensagem.pt/2022/05/16/senhor-joao-fadista-de-lua-a-lua-cronica-rita-dias/"
+  - "https://amensagem.pt/2026/03/02/fiona-disegni-trocou-paris-por-alfama-para-aprender-fado-lisboa/"
+unmodelled: []
+notes: |
+  A tiny crowded tavern, its walls covered with pictures and clippings, where amateurs get up and sing: fado vadio, stray fado. Professionals come by late, when their own houses have shut.
+  In May 2022 the online paper A Mensagem wrote that Chico had founded it 26 years before, which agrees with the Fado Museum.
+  The file is for the first house. A second one, in Alfama, has been a restaurant with fado since 2009, by the Fado Museum.
+  No page read gives the year of the building, so it is stated as standing with no date.

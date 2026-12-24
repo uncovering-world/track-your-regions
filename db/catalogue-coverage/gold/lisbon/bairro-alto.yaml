@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bairro-alto
+ids: {wikidata: Q652613}
+statements:
+  name: Bairro Alto
+  alias: [Vila Nova de Andrade]
+  shape: area
+  location: {lat: 38.71222, lon: -9.145}
+  placed_in: Portugal > Lisbon
+  founded: {from: "1513", source: "https://pt.wikipedia.org/wiki/Bairro_Alto", note: "the land divided into building plots by Bartolomeu de Andrade and his wife Francisca Cordovil; the English article begins the first phase in 1487, when the land changed hands"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bairro_Alto"
+  picture: "Bairro Alto Lisboa 2.JPG"
+  outline: {osm: way/945072679}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bairro_Alto"
+  - "https://pt.wikipedia.org/wiki/Bairro_Alto"
+  - "https://de.wikipedia.org/wiki/Bairro_Alto"
+  - "https://toponimialisboa.wordpress.com/2014/03/10/dos-calafates-ao-diario-de-noticias/"
+unmodelled: []
+notes: |
+  A grid of narrow lanes on the hill above Chiado, laid out in the 16th century outside the city wall, in the parish Misericórdia. The Jesuits, who came to São Roque in 1553, drew the growth to the north. The earthquake of 1755 did it little harm.
+  In the 19th century the newspapers and their presses moved in. Rua do Diário de Notícias has borne the name of one since the end of 1885; before, it was the street of the caulkers, Rua dos Calafates.
+  By day it is a quiet quarter, and at night the city's quarter of bars, restaurants and fado houses, since the 1980s. It has been protected as a whole since 2010.
