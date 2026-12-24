@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jay-fai
+ids: {wikidata: Q47206330}
+statements:
+  name: Jay Fai
+  alias: [Raan Jay Fai, เจ๊ไฝ, ร้านเจ๊ไฝ]
+  shape: point
+  location: {lat: 13.75257, lon: 100.50474}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "in Samran Rat subdistrict, which the page counts to the outer island"}
+  use:
+    - {value: restaurant, from: "198X", source: "https://en.wikipedia.org/wiki/Jay_Fai", note: "\"opened her restaurant in the 1980s\""}
+  access: {value: open, source: "https://www.inyourpocket.com/thailand/bangkok/venues/jay-fai", note: "Wednesday to Saturday from 9:00, by a page read in December 2026; until 19:30 by a report of October 2024 (https://www.khaosodenglish.com/featured/2024/10/29/jay-fai-denies-retirement-still-going-strong-after-7-years-of-michelin-stars/). Cash only; the list of names fills before the opening and the wait is of hours. A party is seated only when all have come (https://www.bangkokpost.com/thailand/general/3140591/food-and-whine-jay-fai-in-hot-water-again)"}
+  season_rule: {value: "Closed from Sunday to Tuesday", source: "https://www.inyourpocket.com/thailand/bangkok/venues/jay-fai"}
+  visible: something
+  address: "327 Maha Chai Road, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jay_Fai"
+  founded: {from: "198X", source: "https://en.wikipedia.org/wiki/Jay_Fai"}
+  stood: true
+  picture: "Jay Fai, bangkok 20180406.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jay_Fai"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://www.khaosodenglish.com/featured/2024/10/29/jay-fai-denies-retirement-still-going-strong-after-7-years-of-michelin-stars/"
+  - "https://www.bangkokpost.com/thailand/general/3140591/food-and-whine-jay-fai-in-hot-water-again"
+  - "https://www.bkmagazine.com/food/restaurants/10-new-one-stars-three-new-two-stars-chiang-mais-first-star-and-more-at-the-michelin-guide-ceremony-thailand-2027-in-bangkok/"
+  - "https://www.inyourpocket.com/thailand/bangkok/venues/jay-fai"
+  - "https://th.wikipedia.org/wiki/ร้านเจ๊ไฝ"
+unmodelled: []
+notes: |
+  A shophouse open to the street where Supinya Junsuta, called Jay Fai, cooks over charcoal in ski goggles. She is known for a crab omelette and for noodles with seafood, at prices far above those of the street.
+  It was the one street kitchen with a star in Bangkok's first Michelin Guide, that of 2018, and has its star in the guide of 2027 too, by BK Magazine of November 2026.
+  Born about 1945, she said in October 2024 that she would go on, on fewer days than before.
+  In August 2025 the house was fined 2,000 baht over the prices of its omelette, 1,500 and 4,000 baht, and told to show them clearly.
+  The Thai article has the kitchen in the family for over 70 years, since her father's time; its hours, 13:30-1:30, are old ones.
+  No page read dates the building it is in.

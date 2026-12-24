@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: silpakorn-art-centre
+statements:
+  name: Art Centre Silpakorn University
+  alias: [Silpakorn University Art Centre, Wang Tha Phra Art Centre, หอศิลป์มหาวิทยาลัยศิลปากร, หอศิลป์ วังท่าพระ]
+  shape: point
+  location: {value: {lat: 13.75281, lon: 100.48995}, source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin", note: "in the Wang Tha Phra palace, across the road from the Grand Palace"}
+  use:
+    - {value: palace, until: "1934", source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin", note: "of princes since Rama I; Prince Naris was the last"}
+    - {value: art gallery, source: "https://www.matichon.co.th/weekly/column/article_721740", note: "in the throne hall and two residences of the old palace; no page read says since when"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/bangkok/art-centre-silpakorn-university", note: "Monday to Saturday 9:00-18:00 by a listing of August 2026. Wikivoyage has 9:00-19:00, on Saturday 10:00-16:00, free, and warns that it shuts for university meetings (https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin). In December 2026 it shows works of the Bangkok Art Biennale (https://www.khaosodenglish.com/life/2026/12/11/bangkok-art-biennale-2026-a-celebration-of-art-across-the-city/)"}
+  season_rule: {value: "Closed on Sundays", source: "https://www.visitthailandtoday.com/temples-culture/bangkok/art-centre-silpakorn-university"}
+  visible: something
+  address: "31 Na Phra Lan Road, Phra Nakhon, Bangkok"
+  website: {value: "http://www.art-centre.su.ac.th/", source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin", note: "the guide marks the link dead in October 2026"}
+  stood: true
+  picture: "ท้องพระโรงวังท่าพระ.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+  - "https://www.matichon.co.th/weekly/column/article_721740"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/art-centre-silpakorn-university"
+  - "https://www.khaosodenglish.com/life/2026/12/11/bangkok-art-biennale-2026-a-celebration-of-art-across-the-city/"
+unmodelled: []
+notes: |
+  The gallery of Thailand's first art school, with changing shows of students, teachers and known contemporary artists; the national art exhibition was long shown here.
+  By the Matichon weekly of 29 October 2023 a new team turned it from the school's old manner to art of today, and it went through the great repair of the campus around 2021.
+  Rama I built the palace for a nephew, and Rama III lived here as a prince. The Silpa Bhirasri museum, in the studio of the school's Italian founder Corrado Feroci, is another house on the same campus.
+  No page read dates the halls that hold the gallery.

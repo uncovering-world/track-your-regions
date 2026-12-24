@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mahakan-fort
+ids: {wikidata: Q13017020}
+statements:
+  name: Mahakan Fort
+  alias: [Fort Mahakan, Pom Mahakan, ป้อมมหากาฬ]
+  shape: point
+  location: {lat: 13.75558, lon: 100.50554}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin", note: "\"part of the former ring of forts that defended Rattanakosin Island\", on its eastern moat"}
+  construction:
+    - {until: "1783", source: "https://th.wikipedia.org/wiki/ป้อมมหากาฬ", note: "one of the 14 forts of Rama I"}
+  use:
+    - {value: city fort, from: "1783", until: "", source: "https://th.wikipedia.org/wiki/ป้อมมหากาฬ", note: "on the eastern side of the wall; no page read says when it was given up"}
+    - {value: public park, source: "https://th.wikipedia.org/wiki/ป้อมมหากาฬ", note: "today, by the page's infobox; since when it does not say"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin", note: "free; the listing gives no hours, and no page read says whether the tower can be entered"}
+  visible: something
+  address: "Maha Chai Road, by the Phan Fa Lilat Bridge, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://th.wikipedia.org/wiki/ป้อมมหากาฬ"
+  stood: {from: "1783", source: "https://th.wikipedia.org/wiki/ป้อมมหากาฬ"}
+  picture: "Fort Mahakan 07.23.jpg"
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://th.wikipedia.org/wiki/ป้อมมหากาฬ"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+  - "https://en.wikipedia.org/wiki/Wat_Saket"
+unmodelled: []
+notes: |
+  An eight-sided fort, 38 m long and 15 m high, with two rings of walls, one of the two left of Bangkok's 14; the other is Phra Sumen Fort. About 200 m of the city wall run south from it along Maha Chai Road.
+  It was repaired for the city's bicentenary of 1982. A registered ancient monument since 22 November 1949.
+  Between wall and canal lived an old community known for likay theatre and for fireworks. From 1992 the city wanted the ground for a park, and the people fought it for over 20 years; the
+  English article on Wat Saket has them moved out. That article also speaks of the fort's demolition, which is wrong: the fort stands.

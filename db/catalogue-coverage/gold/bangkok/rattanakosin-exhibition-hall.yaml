@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rattanakosin-exhibition-hall
+statements:
+  name: Rattanakosin Exhibition Hall
+  alias: [Nitas Rattanakosin, นิทรรศน์รัตนโกสินทร์]
+  shape: point
+  location: {value: {lat: 13.75597, lon: 100.5037}, source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "in Bowon Niwet subdistrict, which the page counts to the outer island"}
+  use:
+    - {value: museum, source: "https://www.nitasrattanakosin.com/", note: "no page read says when it opened"}
+  access: {value: open, source: "https://www.nitasrattanakosin.com/", note: "9:00-17:00, public holidays too; 100 baht for foreigners, 70 for Thais; children, students, old people, monks and the disabled free"}
+  season_rule: {value: "Closed on Mondays", source: "https://www.nitasrattanakosin.com/"}
+  visible: something
+  address: "100 Ratchadamnoen Klang Road, Phra Nakhon, Bangkok"
+  website: {value: "https://www.nitasrattanakosin.com/", source: "https://www.nitasrattanakosin.com/"}
+  stood: true
+  picture: "Nitas Rattanakosin.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://www.nitasrattanakosin.com/"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+unmodelled: []
+notes: |
+  Films, models, old objects and interactive displays on the history of Bangkok since 1782, the Chakri kings, court customs and everyday life, in a restored block on Ratchadamnoen Klang Road.
+  The label of its picture on Commons names Mew Abhaiwongse as the block's designer; no other page read bears it out, so no maker is stated.
+  On 5 December, the birthday of Rama IX, entry was free in 2026.
+  No page read gives the block's year.

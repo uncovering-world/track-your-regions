@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-ratchanatdaram
+ids: {wikidata: Q1554856}
+statements:
+  name: Wat Ratchanatdaram
+  alias: [Loha Prasat, Wat Ratchanadda, Metal Castle, วัดราชนัดดา, วัดราชนัดดารามวรวิหาร, โลหะปราสาท]
+  shape: area
+  location: {lat: 13.75482, lon: 100.50426}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "in Bowon Niwet subdistrict, which the page counts to the outer island"}
+  construction:
+    - {from: "1846", until: "1851", source: "https://th.wikipedia.org/wiki/วัดราชนัดดารามวรวิหาร", note: "the ordination hall, the assembly hall (wihan) and the preaching hall, in the manner of Rama III and in his reign, which ended in 1851 (https://en.wikipedia.org/wiki/Nangklao)"}
+    - {from: "1851", until: "1851", source: "https://th.wikipedia.org/wiki/วัดราชนัดดารามวรวิหาร", note: "the shell of the Loha Prasat, begun five years after the temple and left bare when Rama III died"}
+    - {from: "1963", until: "", source: "https://th.wikipedia.org/wiki/วัดราชนัดดารามวรวิหาร", note: "the Loha Prasat finished after the old plan; the English article has work taken up again in 1960"}
+    - {from: "1996", until: "", source: "https://th.wikipedia.org/wiki/วัดราชนัดดารามวรวิหาร", note: "the roofs of the Loha Prasat done anew in metal and blackened copper"}
+  maker:
+    - {value: Arwut Ngernchuklin, role: architect, source: "https://th.wikipedia.org/wiki/วัดราชนัดดารามวรวิหาร", note: "อาวุธ เงินชูกลิ่น, of the metal roofs of 1996"}
+  use:
+    - {value: temple, from: "1846", source: "https://en.wikipedia.org/wiki/Wat_Ratchanatdaram"}
+  access: {value: open, source: "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide", note: "8:00-17:00 daily; the grounds are free and 20 baht are customarily given at the Loha Prasat. The guide, of 30 June 2026, asks for covered shoulders and knees at every temple, and for shoes off before any temple building. No page read says that visitors of other faiths are kept out"}
+  visible: something
+  address: "2 Maha Chai Road, Phra Nakhon, Bangkok"
+  website: {value: "http://www.watratchanaddaram.com", source: "https://th.wikipedia.org/wiki/วัดราชนัดดารามวรวิหาร", note: "not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Ratchanatdaram"
+  founded: {from: "1846", source: "https://en.wikipedia.org/wiki/Wat_Ratchanatdaram"}
+  stood: {from: "1851~", source: "https://th.wikipedia.org/wiki/วัดราชนัดดารามวรวิหาร", note: "the halls were done by the end of Rama III's reign; the year of the first is not given"}
+  picture: "(2019) วัดราชนัดดารามวรวิหาร เขตพระนคร กรุงเทพมหานคร (2).jpg"
+  outline: {osm: way/103022363}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Ratchanatdaram"
+  - "https://th.wikipedia.org/wiki/วัดราชนัดดารามวรวิหาร"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://en.wikipedia.org/wiki/Nangklao"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+  - "https://de.wikipedia.org/wiki/Wat_Ratchanatdaram"
+unmodelled: []
+notes: |
+  The temple Rama III gave in honour of his granddaughter Princess Somanas. In place of a chedi he had a Loha Prasat, a metal castle, built, after vanished ones in India and Sri Lanka:
+  a stepped building 36 m high with 37 spires for the 37 virtues that lead to enlightenment, and a spiral stair of 67 steps in the middle. The Thai article counts one in Chiang Mai as Siam's first.
+  A Buddha relic was laid in the topmost spire on 27 February 1995. From 1996 the roofs were done anew in metal and blackened copper, to the design of Arwut Ngernchuklin,
+  and from 2012 to 2017 the 37 spires were gilded, so guides that call them black are out of date.
+  The English article has the building open to the public in 2007. The Chaloem Thai cinema, which hid it from the avenue, was pulled down in 1989.
+  The German article has the Loha Prasat finished under Rama VI, which no other page bears out. A registered ancient monument since 22 November 1949.

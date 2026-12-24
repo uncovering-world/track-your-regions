@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pig-memorial
+ids: {wikidata: Q2211964}
+statements:
+  name: Pig Memorial
+  alias: [Pig Monument, Saha Chat Memorial, Sahachart Memorial, อนุสาวรีย์หมู, อนุสาวรีย์สหชาติ]
+  shape: point
+  location: {lat: 13.74978, lon: 100.49623}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://en.wikipedia.org/wiki/Pig_Memorial_and_Pi_Kun_Bridge", note: "\"located in the inner city or Rattanakosin Island\""}
+  construction:
+    - {until: "1911", source: "https://en.wikipedia.org/wiki/Pig_Memorial_and_Pi_Kun_Bridge", note: "the Pi Kun footbridge beside it, over the old moat"}
+    - {until: "1913", source: "https://en.wikipedia.org/wiki/Pig_Memorial_and_Pi_Kun_Bridge", note: "the memorial"}
+  maker:
+    - {value: Prince Narisara Nuwattiwong, role: designer, source: "https://en.wikipedia.org/wiki/Pig_Memorial_and_Pi_Kun_Bridge", note: "also one of the three who gave it"}
+  commemorates: {value: Q467882, source: "https://en.wikipedia.org/wiki/Pig_Memorial_and_Pi_Kun_Bridge", note: "Queen Saovabha Phongsri, on her 50th birthday"}
+  depicts: [Q787]
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin", note: "in the street, free"}
+  visible: something
+  address: "Rachini Road, by the Pi Kun Bridge, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pig_Memorial_and_Pi_Kun_Bridge"
+  stood: {from: "1913", source: "https://en.wikipedia.org/wiki/Pig_Memorial_and_Pi_Kun_Bridge"}
+  picture: "อนุสาวรีย์หมู (สหชาติ) - Pig Monument, Bangkok (October 2021) - img 05.jpg"
+kinds:
+  monuments-and-memorials: {type: monument}
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/Pig_Memorial_and_Pi_Kun_Bridge"
+  - "https://th.wikipedia.org/wiki/อนุสาวรีย์หมูและสะพานปีกุน"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+unmodelled: []
+notes: |
+  A gilded metal pig on a rock of cement by the old city moat, across the footbridge from Wat Ratchabophit. Queen Saovabha was born in a year of the pig, as were its three givers: Prince Naris,
+  Phraya Phiphat Kosa (Celestino Xavier) and Phraya Ratcha Songkhram (Kon Hongsakul). Its proper name means those born in the same year.
+  It stood first on large blocks of stone. The Thai article has bridge and pig made together, in 2456 of the Buddhist era, 1913; the English one has the bridge two years older. The four posts
+  of the bridge stand for birthday candles, one for each cycle of twelve years. By the Thai infobox Prince Naris drew the bridge too.
+  Registered ancient monuments: the bridge on 18 March 1975, the pig on 16 November 1988. People leave garlands and pray here.

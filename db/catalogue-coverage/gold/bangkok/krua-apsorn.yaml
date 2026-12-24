@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: krua-apsorn
+statements:
+  name: Krua Apsorn
+  alias: [Krua Apsorn Dinso, ครัวอัปษร]
+  shape: point
+  location: {value: {lat: 13.75522, lon: 100.50165}, source: "https://www.krua-apsorn.com/locations"}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "in Bowon Niwet subdistrict, which the page counts to the outer island"}
+  use: {value: restaurant, source: "https://www.krua-apsorn.com/locations", note: "no page read says since when at this address; it was the second house to open (https://www.bkmagazine.com/restaurants/news/best-restaurants-dinsor-road/)"}
+  access: {value: open, source: "https://www.krua-apsorn.com/locations", note: "Monday to Saturday 10:30-19:30, by the house's own page, read on 24 December 2026; cash is preferred, and 11:30-13:00 is the fullest time"}
+  season_rule: {value: "Closed on Sundays", source: "https://www.krua-apsorn.com/locations"}
+  visible: something
+  address: "169 Dinso Road, Phra Nakhon, Bangkok"
+  website: {value: "https://www.krua-apsorn.com/", source: "https://www.inyourpocket.com/thailand/bangkok/venues/krua-apsorn"}
+  founded: {from: "1996", source: "https://www.krua-apsorn.com/", note: "the first house, in Samsen Road, opened after the Princess Mother's death in 1995; BK Magazine has 1988, Matichon in 2019 spoke of 20 years"}
+  stood: true
+  picture: {rule: "the shop front of the house in Dinso Road", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.bkmagazine.com/restaurants/news/best-restaurants-dinsor-road/"
+  - "https://www.matichon.co.th/prachachuen/daily-column/news_1670865"
+  - "https://www.matichon.co.th/local/news_5773543"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://www.krua-apsorn.com/locations"
+  - "https://www.krua-apsorn.com/"
+  - "https://www.inyourpocket.com/thailand/bangkok/venues/krua-apsorn"
+unmodelled:
+  - fact: "Krua Apsorn has eight addresses in December 2026: Dinso Road, Samsen Road, Sanambin Nam Road in Nonthaburi, One Bangkok, Ratchaphruek, Kanchanaphisek, Shinawatra Tower 3 and K Village"
+    class: one-of-many-places
+    missing: "a business told as one subject with a list of the addresses it trades at"
+notes: |
+  A restaurant known for its thick omelette with crab, its yellow curry with lotus stems and its crab meat with yellow chilli.
+  Its point is that of the map on its own page. Its founder, Chanchawi Sakunkan, called Aunt Daeng, cooked for the Princess Mother for over 25 years and named the house after her own sister. The file is of the house in the old town, not of the first one in Samsen Road.
+  The house warns of others with like names: its own is spelt with the letter ษ.
+  No page read dates the building in Dinso Road.

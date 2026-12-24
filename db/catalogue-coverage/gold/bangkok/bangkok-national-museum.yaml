@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bangkok-national-museum
+ids: {wikidata: Q1255815}
+statements:
+  name: Bangkok National Museum
+  alias: [National Museum Bangkok, Phiphitthaphanthasathan Haeng Chat Phra Nakhon, พิพิธภัณฑสถานแห่งชาติ พระนคร]
+  shape: area
+  location: {lat: 13.75783, lon: 100.49231}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "in Phra Borom Maha Ratchawang subdistrict, which the page counts to the inner island"}
+  part_of: {value: rattanakosin-walk, role: member, ordinal: 4, source: "https://en.wikivoyage.org/wiki/Rattanakosin_Tour"}
+  construction:
+    - {until: "1787", source: "https://en.wikipedia.org/wiki/Bangkok_National_Museum", note: "the Buddhaisawan Chapel; the Siwamokhaphiman audience hall is of the same prince, Maha Sura Singhanat, builder of the Front Palace. The German article has the chapel of 1792"}
+    - {from: "1824", until: "1851", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_พระนคร", note: "the Issara Winitchai throne hall, of the reign of Rama III, whose years https://en.wikipedia.org/wiki/Nangklao gives"}
+    - {until: "1967", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_พระนคร", note: "the two new wings"}
+  use:
+    - {value: palace, until: "", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_พระนคร", note: "the Front Palace of the vice kings, whose office Rama V abolished; members of their house lived in the inner halls until Rama VI, who reigned from 1910 to 1925 (https://en.wikipedia.org/wiki/Vajiravudh), called them to the Grand Palace"}
+    - {value: barracks, until: "1926", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_พระนคร", note: "the residential halls, given to the army by Rama VI and cleared for the museum by Rama VII"}
+    - {value: museum, from: "1887", source: "https://en.wikipedia.org/wiki/Bangkok_National_Museum", note: "first in the front halls; the whole palace since 10 November 1926 (https://www.finearts.go.th/museumbangkok/categorie/history)"}
+  access: {value: open, source: "https://www.finearts.go.th/museumbangkok/view/67198-ปฏิทินการเปิดให้บริการประจำเดือนธันวาคม-2569-พิพิธภัณฑสถานแห่งชาติ-พระนคร", note: "Wednesday to Sunday 8:30-16:00, also on the holidays of 5 and 10 December 2026, by its calendar for that month; closed on 16 December 2026 for the royal cremation, and on 28, 29 and 31 December only the Buddhaisawan Chapel is open. 240 baht for foreigners, 30 for Thais (https://www.thairath.co.th/news/politic/2712442)"}
+  season_rule: {value: "Closed on Mondays and Tuesdays", source: "https://www.finearts.go.th/museumbangkok/view/67198-ปฏิทินการเปิดให้บริการประจำเดือนธันวาคม-2569-พิพิธภัณฑสถานแห่งชาติ-พระนคร"}
+  visible: something
+  address: "4 Na Phra That Road, Phra Nakhon, Bangkok"
+  website: {value: "https://www.finearts.go.th/museumbangkok", source: "https://www.finearts.go.th/museumbangkok"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bangkok_National_Museum"
+  founded: {from: "1874-09-19", source: "https://en.wikipedia.org/wiki/Bangkok_National_Museum", note: "opened in the Concordia hall of the Grand Palace, the day the Fine Arts Department keeps as its birth; the Thai infobox has 1859, the private museum of Rama IV"}
+  stood: {from: "1787", source: "https://en.wikipedia.org/wiki/Bangkok_National_Museum", note: "the oldest dated hall, the Buddhaisawan Chapel"}
+  picture: "Bangkok National Museum.jpg"
+  outline: {osm: relation/20505832}
+kinds:
+  history-museums: {}
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bangkok_National_Museum"
+  - "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_พระนคร"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://en.wikipedia.org/wiki/Nangklao"
+  - "https://www.finearts.go.th/museumbangkok"
+  - "https://www.finearts.go.th/museumbangkok/categorie/history"
+  - "https://www.finearts.go.th/museumbangkok/view/67198-ปฏิทินการเปิดให้บริการประจำเดือนธันวาคม-2569-พิพิธภัณฑสถานแห่งชาติ-พระนคร"
+  - "https://www.finearts.go.th/museumbangkok/view/67486-โรงราชรถเปิดให้บริการ-วันที่-23---30-ธันวาคม-2569"
+  - "https://www.thairath.co.th/news/politic/2712442"
+  - "https://www.inyourpocket.com/thailand/bangkok/venues/bangkok-national-museum"
+  - "https://en.wikivoyage.org/wiki/Rattanakosin_Tour"
+  - "https://de.wikipedia.org/wiki/Nationalmuseum_Bangkok"
+  - "https://en.wikipedia.org/wiki/Vajiravudh"
+unmodelled: []
+notes: |
+  Thailand's chief national museum, in the halls of the Front Palace, or Wang Na, between Thammasat University and the National Theatre.
+  Rama IV kept a private collection from 1859; Rama V opened it to the public in 1874 and moved it to the Front Palace in 1887; since 1934 it is under the Fine Arts Department.
+  It shows the Ram Khamhaeng Inscription, on UNESCO's Memory of the World register since 2003, the Buddha Phra Phuttha Sihing in the Buddhaisawan Chapel with its murals, and the royal funeral chariots.
+  The hall of the chariots is open from 23 to 30 December 2026. The show for 100 years of the museum in the palace runs until 31 January 2027.
+  The Golden Boy and the Kneeling Lady, two Khmer bronzes, came back from the Metropolitan Museum in New York in May 2024.
+  The price for foreigners was 200 baht until the new fees, decided in 2023 and in force since 2025; In Your Pocket has 240 too. Volunteers give free tours in English, usually on Wednesday and Thursday mornings.

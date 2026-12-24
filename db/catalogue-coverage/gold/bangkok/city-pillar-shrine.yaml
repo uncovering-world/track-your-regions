@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: city-pillar-shrine
+ids: {wikidata: Q13021404}
+statements:
+  name: City Pillar Shrine
+  alias: [Lak Muang, San Lak Mueang, ศาลหลักเมือง, ศาลหลักเมืองกรุงเทพมหานคร]
+  shape: point
+  location: {lat: 13.75256, lon: 100.49404}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://en.wikipedia.org/wiki/Rattanakosin_Island", note: "\"the island is the site of the Grand Palace and Bangkok's City Pillar Shrine\""}
+  part_of: {value: rattanakosin-walk, role: member, ordinal: 1, source: "https://en.wikivoyage.org/wiki/Rattanakosin_Tour", note: "looked at before the Grand Palace"}
+  construction:
+    - {from: "1782-04-21", until: "1782-04-21", source: "https://th.wikipedia.org/wiki/ศาลหลักเมืองกรุงเทพมหานคร", note: "the first pillar, raised at 6:54 in the morning under a mere roof"}
+    - {until: "1852~", source: "https://th.wikipedia.org/wiki/ศาลหลักเมืองกรุงเทพมหานคร", note: "the second pillar and a shrine of whitewashed brick with a prang, by order of Rama IV, in 2395 of the Buddhist era, 1852 or 1853"}
+    - {from: "1982", until: "1986", source: "https://th.wikipedia.org/wiki/ศาลหลักเมืองกรุงเทพมหานคร", note: "the shrine as it stands, to a new design; the page calls these works both a design and a restoration"}
+  maker:
+    - {value: Arwut Ngernchuklin, role: architect, source: "https://th.wikipedia.org/wiki/ศาลหลักเมืองกรุงเทพมหานคร", note: "อาวุธ เงินชูกลิ่น, designer of the present shrine, later a National Artist"}
+  use:
+    - {value: shrine, from: "1782-04-21", source: "https://th.wikipedia.org/wiki/ศาลหลักเมืองกรุงเทพมหานคร"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin", note: "5:30-19:30 daily, free; 6:30-18:30 by a listing of October 2026, which asks for covered shoulders and knees, and for shoes off (https://www.visitthailandtoday.com/temples-culture/bangkok/bangkok-city-pillar-shrine). No page read bars anybody"}
+  visible: something
+  address: "Lak Mueang Road, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://th.wikipedia.org/wiki/ศาลหลักเมืองกรุงเทพมหานคร"
+  stood: {from: "1782-04-21", source: "https://th.wikipedia.org/wiki/ศาลหลักเมืองกรุงเทพมหานคร", note: "the pillar raised"}
+  picture: "มณฑปศาลหลักเมือง2.jpg"
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - "https://th.wikipedia.org/wiki/ศาลหลักเมืองกรุงเทพมหานคร"
+  - "https://en.wikipedia.org/wiki/Rattanakosin_Island"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+  - "https://en.wikivoyage.org/wiki/Rattanakosin_Tour"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/bangkok-city-pillar-shrine"
+unmodelled: []
+notes: |
+  The shrine of the pillar that marks the founding of Bangkok, at the south-east corner of Sanam Luang, across from the Grand Palace. A Thai city was begun by raising a pillar on a day the
+  astrologers chose. The first one is of chaiyaphruek wood clad in sandalwood, 187 inches long, of which 108 stand above the ground, and holds the city's horoscope.
+  It had decayed by the reign of Rama IV, who had a second one made; both stand in the shrine. Wikivoyage has Thonburi's pillar moved in as well.
+  On the north side five guardian spirits of the city have a hall, and troupes dance and act beside the shrine for worshippers who hire them.
+  It was repaired for the city's bicentenary of 1982, by works begun in 1980.
+  A registered ancient monument since 17 June 1975.

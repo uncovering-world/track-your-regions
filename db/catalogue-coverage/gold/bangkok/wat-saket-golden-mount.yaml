@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-saket-golden-mount
+ids: {wikidata: Q2063818}
+statements:
+  name: Wat Saket and the Golden Mount
+  alias: [Wat Saket, Golden Mount, Phu Khao Thong, วัดสระเกศ, วัดสระเกศราชวรมหาวิหาร, ภูเขาทอง]
+  shape: area
+  location: {lat: 13.75383, lon: 100.50679}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {from: "1783", until: "1801", source: "https://de.wikipedia.org/wiki/Wat_Saket", note: "the old temple renewed under Rama I, its ordination hall first; the hall's restoration is of 2326 in the Buddhist era by the Thai article (https://th.wikipedia.org/wiki/วัดสระเกศราชวรมหาวิหาร), the consecration shortly after November 1801"}
+    - {from: "1824", until: "1851", source: "https://de.wikipedia.org/wiki/Wat_Saket", note: "gallery, assembly hall (wihan) for the standing Buddha Phra Attharat, brick houses for the monks, and the great prang that sank into the ground, all of Rama III's reign (https://en.wikipedia.org/wiki/Nangklao)"}
+    - {from: "1865-05~", until: "1878-01-04", source: "https://www.watsrakesa.net/content/8839/ภูเขาทอง", note: "the ruin made into a hill with a chedi on top. Rama IV laid the stone about May 1865; the works ended under Rama V, who had relics from the palace set in the chedi on that Friday, 4 January 2420 by the calendar of the page, whose years then ran from April"}
+    - {from: "194X", until: "", source: "https://en.wikipedia.org/wiki/Wat_Saket", note: "the concrete walls round the hill, against slips"}
+    - {until: "196X", source: "https://th.wikipedia.org/wiki/วัดสระเกศราชวรมหาวิหาร", note: "the new hall for the black Buddha, Luang Pho Dam, at the western foot of the hill: of 1967 by this article, planned only in 1969 by the temple's page (https://www.watsrakesa.net/content/8851/หลวงพ่อดำ)"}
+  use:
+    - {value: temple, from: "1801", source: "https://de.wikipedia.org/wiki/Wat_Saket", note: "a royal temple of the second class since then; before, the small Wat Sakae of the Ayutthaya period"}
+    - {value: cremation ground, source: "https://www.watsrakesa.net/content/8855/เมรุปูน", note: "from Rama III's reign for princes and officials too, in a crematorium of brick given up since; common people were burnt on one of wood beside the hill, and since 1955 on the one of brick that stands there"}
+  access: {value: open, source: "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide", note: "7:00-19:00 daily; the grounds are free, the climb to the chedi costs foreigners 100 baht; no page read gives a price for Thais. The guide, of 30 June 2026, asks for covered shoulders and knees at every temple, and for shoes off before any temple building. Wikivoyage has 8:00-21:00"}
+  visible: something
+  website: {value: "https://www.watsrakesa.net/", source: "https://www.inyourpocket.com/thailand/bangkok/venues/wat-saket-golden-mount"}
+  address: "344 Chakkraphatdi Phong Road, Pom Prap Sattru Phai, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Saket"
+  stood: {from: "1801", source: "https://de.wikipedia.org/wiki/Wat_Saket", note: "the renewed temple consecrated"}
+  picture: "Golden Mount3.jpg"
+  outline: {osm: relation/20594102}
+kinds:
+  places-of-worship: {type: temple}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Saket"
+  - "https://th.wikipedia.org/wiki/วัดสระเกศราชวรมหาวิหาร"
+  - "https://de.wikipedia.org/wiki/Wat_Saket"
+  - "https://en.wikipedia.org/wiki/Nangklao"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+  - "https://www.watsrakesa.net/content/8839/ภูเขาทอง"
+  - "https://www.watsrakesa.net/content/8851/หลวงพ่อดำ"
+  - "https://www.watsrakesa.net/content/8855/เมรุปูน"
+  - "https://www.inyourpocket.com/thailand/bangkok/venues/wat-saket-golden-mount"
+unmodelled: []
+notes: |
+  An old temple just outside the eastern moat of Rattanakosin, with an artificial hill that was the city's lookout; its height is given as 63.6 m by the temple's page, 77 m (Thai article) and 79 m (German), its steps as 344 by the
+  temple's page and 318 by the articles.
+  Rama III meant a giant prang after the Golden Mount of Ayutthaya; the soft soil gave way under it, and Rama IV had the heap shaped into a hill.
+  The chedi holds Buddha relics from the palace, laid in it in 1878, those dug up at Piprahwa in India and given by the British government, laid in it on 23 May 1899, and others of 1954. Its gold mosaic
+  and the four small chedis round it are of 1966. The temple's name, the washing of the hair, recalls the rite the later Rama I held here in 1782.
+  In November, round Loy Krathong, a red cloth is wound about the chedi, with a fair at the foot that the Thai article makes ten days long.
+  Bodies of the poor who died in the cholera years from 1820 on were left here to the vultures, and the vultures of Wat Saket became a saying; the last great epidemic was in 1881.
+  The English article has "the modern Wat Saket" built of Carrara marble in the early 20th century, which the other pages do not bear out.

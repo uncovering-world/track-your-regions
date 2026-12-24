@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: emerald-buddha
+ids: {wikidata: Q1502138}
+statements:
+  name: Emerald Buddha
+  alias: [Phra Kaeo Morakot, Phra Phuttha Maha Mani Rattana Patimakon, พระแก้วมรกต, พระพุทธมหามณีรัตนปฏิมากร]
+  held_at:
+    - {value: wat-phra-kaew, from: "1785", source: "https://en.wikipedia.org/wiki/Emerald_Buddha", note: "carried over the river from Wat Arun with great ceremony"}
+    - {value: wat-arun, from: "1779", until: "1785", source: "https://en.wikipedia.org/wiki/Emerald_Buddha", note: "in a shrine near it, after it was brought from Vientiane to Thonburi"}
+  iconic: true
+  wikipedia_url: "https://en.wikipedia.org/wiki/Emerald_Buddha"
+  picture: "พระแก้วมรกตเครื่องทรงฤดูฝน.jpg"
+  work_type: sculpture
+  depicts: [Q9441]
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Emerald_Buddha"
+  - "https://th.wikipedia.org/wiki/พระพุทธมหามณีรัตนปฏิมากร"
+  - "https://th.wikipedia.org/wiki/วัดพระศรีรัตนศาสดาราม"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+  - "https://de.wikipedia.org/wiki/Wat_Arun"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/the-temple-of-the-emerald-buddha-museum-wat-phra-keo-museum"
+unmodelled: []
+notes: |
+  The palladium of Thailand: a seated Buddha in meditation, 66 cm high and 48 cm wide at the lap, cut from a green stone. The English article
+  calls the stone jade or jasper and says it was never analysed; the Thai one has nephrite. The Thai article
+  on the temple gives 55 by 43 cm, the infobox of its own article 66 by 48.3 cm.
+  Some historians place it in the Chiang Saen style of the 15th century; who made it is not known, and the legend of its making in Pataliputra
+  is a legend. It came to light in Chiang Rai in 1434, stayed 32 years in Lampang, was in Chiang Mai from 1468, in Luang Prabang from 1552 and in Vientiane from 1564
+  (the Thai article has 2091 and 2103 of the Buddhist era for the last two moves, 1548 and 1560). In 1779 a Siamese army under
+  Chao Phraya Chakri, later Rama I, looted Vientiane and carried it to Thonburi; the Thai article puts it at Wat Arun itself, the English one in a shrine close by.
+  It moved to its present hall in February or March 1785; the Thai article has Monday, in 2327 of the Buddhist era, the German article on Wat Arun 22 March 1784.
+  The king, or a member of his house in his stead, changes its gold dress three times a year, at the start of the hot, the rainy and the cool
+  season. The dresses not worn are on show in the palace's Pavilion of Regalia; the oldest sets, replaced for the jubilee of 1996, belong to the Museum of the Emerald
+  Buddha Temple, shut for repairs since 5 August 2024 with no day set for its opening, by a listing of October 2026. It sits high on its throne, seen from a distance, and photographs close to the altar are restricted. The picture shows the rainy season's dress.

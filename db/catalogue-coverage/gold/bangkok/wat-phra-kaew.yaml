@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-phra-kaew
+ids: {wikidata: Q1045876}
+statements:
+  name: Wat Phra Kaew
+  alias: [Temple of the Emerald Buddha, Wat Phra Kaeo, Wat Phra Si Rattana Satsadaram, วัดพระแก้ว, วัดพระศรีรัตนศาสดาราม]
+  shape: area
+  location: {lat: 13.75139, lon: 100.49278}
+  placed_in: Thailand > Bangkok
+  part_of: {value: grand-palace, role: feature, source: "https://www.royalgrandpalace.th/en/visit/practical-information", note: "\"located within The Grand Palace compound\" and entered with its ticket"}
+  construction:
+    - {from: "1782", until: "1784~", source: "https://th.wikipedia.org/wiki/วัดพระศรีรัตนศาสดาราม", note: "the ordination hall (ubosot), which houses the Emerald Buddha; finished in 2327 of the Buddhist era, 1784 or 1785. By the English article building began in 1783 and ended in 1785"}
+    - {from: "1788~", until: "1809", source: "https://th.wikipedia.org/wiki/วัดพระศรีรัตนศาสดาราม", note: "the second works of Rama I: the Phra Mondop, a library of scriptures, in place of a hall that had burnt, and the Ho Phra Monthien Tham"}
+    - {from: "1824", until: "1851", source: "https://en.wikipedia.org/wiki/Wat_Phra_Kaew", note: "the Wihan Yot, of the reign of Rama III, whose years https://en.wikipedia.org/wiki/Nangklao gives"}
+    - {from: "1851", until: "1868", source: "https://en.wikipedia.org/wiki/Wat_Phra_Kaew", note: "of the reign of Rama IV, whose years https://en.wikipedia.org/wiki/Mongkut gives: the three image halls west of the ordination hall, the Ho Phra Khanthararat with the Phra Mondop Yot Prang, the western porch and the widened terrace"}
+    - {until: "1855", source: "https://en.wikipedia.org/wiki/Wat_Phra_Kaew", note: "the Phra Si Rattana Chedi, bell-shaped, of brick; its gold-coloured tiles are of Rama V"}
+    - {until: "1882", source: "https://en.wikipedia.org/wiki/Wat_Phra_Kaew", note: "the bell tower, rebuilt from the ground for the city's centenary, and three of the four monuments of the royal insignia"}
+    - {from: "1903", until: "1918", source: "https://en.wikipedia.org/wiki/Wat_Phra_Kaew", note: "the Prasat Phra Thep Bidon, built anew after a fire in 1903; the first one was begun in 1855 and finished in 1882. The Thai article has the statues of the kings set in it on 6 April 1918"}
+  use:
+    - {value: royal temple, from: "1784~", source: "https://th.wikipedia.org/wiki/วัดพระศรีรัตนศาสดาราม", note: "the chapel of the palace, in which no monks live"}
+  dedicated_to: {value: Q1502138, source: "https://th.wikipedia.org/wiki/วัดพระศรีรัตนศาสดาราม", note: "built to house the Emerald Buddha"}
+  access: {value: open, source: "https://www.royalgrandpalace.th/en/visit/faq", note: "as of 24 December 2026, on the Grand Palace's ticket: daily 8:30-16:30, tickets sold 8:30-15:30; 500 baht for foreigners, free for Thais and for children under 120 cm. Visitors of any faith may go in; no sleeveless, short, torn, tight or see-through clothes (https://www.royalgrandpalace.th/en/visit/practical-information). Shoes come off before the ordination hall. No photographs inside that hall by the infobox of the Thai article, and none close to the altar (https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide)"}
+  closure:
+    - {from: "2026-12-06", until: "2026-12-07", source: "https://lepetitjournal.com/thailande/quelques-hauts-lieux-bangkok-resteront-fermes-dimanche-6-decembre-2026-461182", note: "for a rehearsal of the cremation of Queen Sirikit, the Queen Mother"}
+    - {from: "2026-12-12", until: "2026-12-21", source: "https://www.pattayamail.com/thailandnews/grand-palace-and-wat-phra-kaew-close-december-12-20-for-royal-cremation-preparations-574552", note: "shut from 12 to 20 December for the cremation of Queen Sirikit, the Queen Mother"}
+  visible: something
+  address: "Na Phra Lan Road, Phra Nakhon, Bangkok"
+  website: "https://www.royalgrandpalace.th/en/home"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Phra_Kaew"
+  founded: {from: "1782", source: "https://th.wikipedia.org/wiki/วัดพระศรีรัตนศาสดาราม", note: "with the palace and the city"}
+  stood: {from: "1784~", source: "https://th.wikipedia.org/wiki/วัดพระศรีรัตนศาสดาราม", note: "the ordination hall finished"}
+  picture: "วัดพระศรีรัตนศาสดาราม วัดพระแก้ว กรุงเทพมหานคร - Wat Phra Kaew, Temple of Emerald Buddha, Bangkok, Thailand.jpg"
+  outline: {osm: way/230010054}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Phra_Kaew"
+  - "https://th.wikipedia.org/wiki/วัดพระศรีรัตนศาสดาราม"
+  - "https://en.wikipedia.org/wiki/Nangklao"
+  - "https://www.royalgrandpalace.th/en/visit/faq"
+  - "https://www.royalgrandpalace.th/en/visit/practical-information"
+  - "https://www.royalgrandpalace.th/en/schedules"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+  - "https://lepetitjournal.com/thailande/quelques-hauts-lieux-bangkok-resteront-fermes-dimanche-6-decembre-2026-461182"
+  - "https://www.pattayamail.com/thailandnews/grand-palace-and-wat-phra-kaew-close-december-12-20-for-royal-cremation-preparations-574552"
+  - "https://en.wikipedia.org/wiki/Mongkut"
+unmodelled:
+  - fact: "The Prasat Phra Thep Bidon of Wat Phra Kaew, the pantheon of the Chakri kings, is as a rule shut to visitors and opened on 6 April each year"
+    class: part-state
+    missing: "the day one building of a temple can be entered, where it has no file of its own"
+notes: |
+  The royal chapel in the north-east corner of the Grand Palace's Outer Court, called a temple though it has no
+  monks' quarters. A cloister painted with the Ramakien, the Thai Ramayana, runs round it. The Emerald Buddha, a file of its own,
+  sits in the ordination hall, where it was set up in February or March 1785 by the English article and in the year
+  2327 of the Buddhist era, 1784-1785, by the Thai one.
+  Each reign repaired and added: Rama III from 1831 to 1848, Rama V for the centenary of 1882; the Phra Mondop was restored
+  from the end of 2022 to the end of 2024 (the Thai article). The kings' statues in the Prasat Phra Thep Bidon
+  are paid homage each year on 6 April. North of the Mondop stands a model of
+  Angkor Wat, ordered by Rama IV; the Thai article has it done for the centenary of 1882.
+  A part of the palace and not a sight beside it: it has no gate or ticket of its own for visitors.

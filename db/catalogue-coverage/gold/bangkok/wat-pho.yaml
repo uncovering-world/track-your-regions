@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-pho
+ids: {wikidata: Q1059910}
+statements:
+  name: Wat Pho
+  alias: [Temple of the Reclining Buddha, Wat Po, Wat Phra Chetuphon, Wat Phra Chetuphon Wimon Mangkhalaram Rajwaramahawihan, วัดโพธิ์, วัดพระเชตุพนวิมลมังคลารามราชวรมหาวิหาร]
+  shape: area
+  location: {lat: 13.74639, lon: 100.49361}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://en.wikipedia.org/wiki/Wat_Pho", note: "\"on Rattanakosin Island, directly south of the Grand Palace\""}
+  construction:
+    - {from: "1788", until: "1801", source: "https://th.wikipedia.org/wiki/วัดพระเชตุพนวิมลมังคลารามราชวรมหาวิหาร", note: "the temple of Rama I: the ordination hall, the galleries round it and the halls (wihan), with the first of the great chedis. The hall was dedicated in 1791 (https://en.wikipedia.org/wiki/Wat_Pho)"}
+    - {from: "1832", until: "1851", source: "https://en.wikipedia.org/wiki/Wat_Pho", note: "the works of Rama III, begun in 1832 and 16 years and seven months long; he reigned from 1824 to 1851: most of what stands, the ordination hall rebuilt larger, the hall of the Reclining Buddha and two great chedis"}
+    - {from: "1851", until: "1868", source: "https://en.wikipedia.org/wiki/Wat_Pho", note: "the fourth great chedi, in blue, of Rama IV, whose years https://en.wikipedia.org/wiki/Mongkut gives; the German article has 1853"}
+    - {until: "1921~", source: "https://th.wikipedia.org/wiki/วัดพระเชตุพนวิมลมังคลารามราชวรมหาวิหาร", note: "the Sala Daeng, a small red school hall in the monks' quarter, of 2464 in the Buddhist era, 1921 or 1922"}
+  maker:
+    - {value: Prince Narisara Nuwattiwong, role: architect, source: "https://th.wikipedia.org/wiki/วัดพระเชตุพนวิมลมังคลารามราชวรมหาวิหาร", note: "helped to design the Sala Daeng and to oversee its building"}
+    - {value: Prince Itthithepsan Kritakara, role: architect, source: "https://th.wikipedia.org/wiki/วัดพระเชตุพนวิมลมังคลารามราชวรมหาวิหาร", note: "with Prince Naris, the Sala Daeng"}
+  use:
+    - {value: temple, from: "1791", source: "https://en.wikipedia.org/wiki/Wat_Pho", note: "of the first class of royal temples, with monks living south of Chetuphon Road"}
+  access: {value: open, source: "https://www.watpho.com/en/home", note: "300 baht for foreign visitors, free for Thais who show an identity card (read in December 2026); 8:00-18:30 daily by In Your Pocket (https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide, June 2026), 8:30-19:30 by the temple's page of contacts. Visitors of any faith are let in; they are asked to cover shoulders and knees, and to take their shoes off before any temple building"}
+  visible: something
+  address: "2 Sanam Chai Road, Phra Nakhon, Bangkok"
+  website: "https://www.watpho.com/en/home"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Pho"
+  founded: {from: "16XX?", source: "https://de.wikipedia.org/wiki/Wat_Pho", note: "the article infers the 17th century, since the chronicle of Ayutthaya names it, as Wat Photharam, under King Phetracha, 1688-1703; by the English text founder and date are not known, and its infobox has the 16th century"}
+  stood: {from: "1791", source: "https://en.wikipedia.org/wiki/Wat_Pho", note: "the ordination hall of Rama I dedicated, before the rest was finished"}
+  picture: "Outside wall Wat Pho.jpg"
+  outline: {osm: relation/11169995}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Pho"
+  - "https://th.wikipedia.org/wiki/วัดพระเชตุพนวิมลมังคลารามราชวรมหาวิหาร"
+  - "https://de.wikipedia.org/wiki/Wat_Pho"
+  - "https://en.wikipedia.org/wiki/Mongkut"
+  - "https://www.watpho.com/en/home"
+  - "https://www.watpho.com/en/contact"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+unmodelled:
+  - fact: "The Tamnak Wasukri in the monks' quarter of Wat Pho, the house of the Supreme Patriarch Paramanuchitchinorot, is opened to the public one day a year, on his birthday"
+    class: part-state
+    missing: "the day one house of a temple can be entered, where it has no file of its own"
+  - fact: "The Phra Mondop of Wat Pho, the library of scriptures on palm leaves, is as a rule shut to the public"
+    class: part-state
+    missing: "the state of one building of a temple, where it has no file of its own"
+  - fact: "The Supreme Patriarch Paramanuchitchinorot, poet and historian, lived in the Tamnak Wasukri of Wat Pho until his death in 1853"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  One of Bangkok's oldest temples, older than the capital, next to the Grand Palace. Chetuphon Road parts the temple
+  courts, open to visitors, from the monks' quarter. The English article gives it 50 rai, 80,000 m2, in one place and 56 rai after Rama III's
+  works in another. Four great chedis, 42 m high, stand for the first four Chakri kings, and part of the ashes of Rama I is kept here.
+  Rama I filled the marshy ground and had Buddha images brought from abandoned temples in Ayutthaya and Sukhothai. Rama III had what was
+  known of medicine, history and verse cut in stone on the walls, with 60 plaques of the pressure points of massage; the inscriptions are in UNESCO's
+  Memory of the World, which is a register of documents and no list of places.
+  The Reclining Buddha and the massage school have files of their own. It was restored in 1982.
+  A registered ancient monument since 22 November 1949.

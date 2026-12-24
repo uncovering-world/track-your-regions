@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tha-tien-ferry
+statements:
+  name: Tha Tien to Wat Arun ferry
+  alias: [Tha Tien ferry, Wat Arun ferry, เรือข้ามฟากท่าเตียน-วัดอรุณ]
+  shape: line
+  placed_in: Thailand > Bangkok
+  access: {value: open, source: "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide", note: "8 baht in June 2026, for a crossing of about three minutes from Pier N8, paid at the pier. No page read gives the first and the last boat. For royal ceremonies on the river it can be stopped (https://www.inyourpocket.com/thailand/bangkok/articles/bangkok-by-boat)"}
+  visible: something
+  picture: "Tha Tien Pier.jpg"
+  line: {osm: way/27135207}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkok-by-boat"
+  - "https://www.thaipbs.or.th/news/content/338803"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+unmodelled: []
+notes: |
+  The little boat over the Chao Phraya between Tha Tien, by Wat Pho, and Wat Arun on the Thonburi bank.
+  The pier at Tha Tien was pulled down and built anew, with a neoclassical front, and opened on 5 April 2024.
+  Older guides give 3 to 4 baht. No page read says when a ferry first ran here.

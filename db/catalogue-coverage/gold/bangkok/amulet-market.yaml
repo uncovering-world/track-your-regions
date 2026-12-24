@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: amulet-market
+statements:
+  name: Amulet Market
+  alias: [Tha Phra Chan amulet market, Tha Prachan amulet market, Talat Phra Chan, ตลาดพระเครื่องท่าพระจันทร์]
+  shape: point
+  location: {value: {lat: 13.7561, lon: 100.48885}, source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin", note: "beside Wat Mahathat, between Maha Rat Road and the river"}
+  part_of: {value: rattanakosin-walk, role: member, ordinal: 3, source: "https://en.wikivoyage.org/wiki/Rattanakosin_Tour"}
+  use:
+    - {value: street market of amulets, until: "2015-11-29", source: "https://www.thaipbs.or.th/news/content/6375", note: "over 300 stalls on both pavements of Maha Rat Road, there for more than 60 years; from 30 November 2015 the city barred them"}
+    - {value: covered market, source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin", note: "an indoor warren of alleys by the river; no page read says when it began"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin", note: "9:00-17:00 daily, free; 8:30-17:30, on Saturday from 3:00, by a listing of October 2026 (https://www.visitthailandtoday.com/markets-shopping/bangkok/amulet-market-bangkok)"}
+  visible: something
+  address: "Maha Rat Road, Phra Nakhon, Bangkok"
+  picture: "Talisman Market Bangkok (2) (28249315791).jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+  - "https://en.wikivoyage.org/wiki/Rattanakosin_Tour"
+  - "https://www.thaipbs.or.th/news/content/6375"
+  - "https://www.khaosodenglish.com/life/2015/11/26/1448540545/"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/amulet-market-bangkok"
+unmodelled: []
+notes: |
+  Dozens of sellers of small Buddha images, charms and talismans, from a few baht to as much as one will pay; each amulet is held to bring its own kind of luck.
+  What guides describe as rows of stalls on the pavement is gone since the end of November 2015; Wikivoyage still tells of them. The stalls under a roof go on.
+  A second market of the kind, held to be dearer and better, stands behind Wat Ratchanatdaram.

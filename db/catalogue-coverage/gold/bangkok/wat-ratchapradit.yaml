@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-ratchapradit
+ids: {wikidata: Q2552382}
+statements:
+  name: Wat Ratchapradit
+  alias: [Wat Ratchapradit Sathit Mahasimaram, วัดราชประดิษฐสถิตมหาสีมารามราชวรวิหาร]
+  shape: area
+  location: {lat: 13.74957, lon: 100.49552}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://en.wikipedia.org/wiki/Wat_Ratchapradit", note: "beside the old city moat, on Rattanakosin Island"}
+  construction:
+    - {from: "1864", until: "1865", source: "https://de.wikipedia.org/wiki/Wat_Ratchapradit", note: "the main hall and the stone chedi of Rama IV; an inscription has the boundary stones consecrated in 1865. The English article has the temple finished seven months after it was begun in 1864"}
+    - {from: "1910", until: "1925", source: "https://en.wikipedia.org/wiki/Wat_Ratchapradit", note: "the two shrines with prang spires, the library and the Ho Phra Chom, of the reign of Rama VI, whose years https://en.wikipedia.org/wiki/Vajiravudh gives"}
+  use:
+    - {value: temple, from: "1865", source: "https://th.wikipedia.org/wiki/วัดราชประดิษฐสถิตมหาสีมารามราชวรวิหาร", note: "the first abbot was installed in 2408 of the Buddhist era; the first temple built for the Dhammayuttika order"}
+  access: {value: open, source: "https://th.wikipedia.org/wiki/วัดราชประดิษฐสถิตมหาสีมารามราชวรวิหาร", note: "9:00-18:00, the main hall only during the morning and evening prayers, 9:00-9:30 and 17:30-18:00. Wikivoyage has 8:00-18:00 and free entry (https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin); the city guide of 30 June 2026 asks at every temple for covered shoulders and knees of men and women, and for shoes off before any temple building (https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide). No page read says that visitors of other faiths are kept out"}
+  visible: something
+  address: "2 Saranrom Road, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Ratchapradit"
+  founded: {from: "1864", source: "https://en.wikipedia.org/wiki/Wat_Ratchapradit"}
+  stood: {from: "1865", source: "https://de.wikipedia.org/wiki/Wat_Ratchapradit", note: "the boundary stones consecrated"}
+  picture: "วัดราชประดิษฐสถิตมหาสีมารามราชวรวิหาร เขตพระนคร กรุงเทพมหานคร (27).jpg"
+  outline: {osm: way/342337807}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Ratchapradit"
+  - "https://th.wikipedia.org/wiki/วัดราชประดิษฐสถิตมหาสีมารามราชวรวิหาร"
+  - "https://de.wikipedia.org/wiki/Wat_Ratchapradit"
+  - "https://en.wikipedia.org/wiki/Vajiravudh"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+unmodelled:
+  - fact: "The main hall is open only at prayers, 9:00-9:30 and 17:30-18:00, while the grounds are open from 9:00 to 18:00"
+    class: part-state
+    missing: "the state of one part of a place, open at other hours than the rest"
+notes: |
+  A small royal temple near the Grand Palace, on what had been a royal coffee garden under Rama III. Rama IV wanted a temple of this name because the old capital Ayutthaya
+  had its three chief temples, Mahathat, Ratchaburana and Ratchapradit. The ground by the canal was soft, and by the English article he had a show put on whose
+  ticket was an empty garlic jar, and laid the jars under the hall.
+  The main hall, faced with grey marble, serves both as assembly and as ordination hall. Its murals show the royal festivals of the twelve months and Rama IV watching the solar eclipse
+  of 18 August 1868; they are of the reign of Rama V. The ashes of Rama IV lie under its Buddha.
+  A royal temple of the first class since 1915. By the German article the shrines' designer, whom it does not name, is said to have done a mausoleum at Wat Ratchabophit too.

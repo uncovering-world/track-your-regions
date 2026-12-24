@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-theatre
+ids: {wikidata: Q13026893}
+statements:
+  name: National Theatre
+  alias: [National Theatre of Thailand, โรงละครแห่งชาติ]
+  shape: point
+  location: {lat: 13.75894, lon: 100.49243}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "in Phra Borom Maha Ratchawang subdistrict, the whole of which the page counts to the inner island"}
+  construction:
+    - {from: "1961~", until: "1965", source: "https://th.wikipedia.org/wiki/โรงละครแห่งชาติ_(ประเทศไทย)", note: "built in the budget years 2504 to 2508 of the Buddhist era"}
+  maker:
+    - {value: Issara Wiwatthananon, role: architect, source: "https://th.wikipedia.org/wiki/โรงละครแห่งชาติ_(ประเทศไทย)"}
+    - {value: Mom Chao Samaichaloem Kridakorn, role: architect, source: "https://th.wikipedia.org/wiki/โรงละครแห่งชาติ_(ประเทศไทย)", note: "architect of the changes made to the design"}
+  use:
+    - {value: theatre, from: "1965-12-23", source: "https://th.wikipedia.org/wiki/โรงละครแห่งชาติ_(ประเทศไทย)", note: "of the Fine Arts Department: khon, classical dance drama and music"}
+  access: {value: restricted, source: "https://www.thaipost.net/news-update/998885/", note: "by ticket, when a show is on. After the great works the house gave four trial shows on 9, 10, 16 and 17 May 2026; the head of the Fine Arts Department promised a formal reopening within 2026, with shows every Saturday and Sunday. No page read shows it held, nor a bill or a price of December 2026"}
+  closure: {from: "2022", until: "2026-05-09", source: "https://www.thaipost.net/news-update/998885/", note: "for a renewal of the stage, the light and the sound; the end is the first trial show"}
+  visible: something
+  address: "2 Rachini Road, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Theatre_(Thailand)"
+  stood: {from: "1965", source: "https://th.wikipedia.org/wiki/โรงละครแห่งชาติ_(ประเทศไทย)"}
+  picture: "โรงละครแห่งชาติ April2021 Thailand National Theatre Bangkok 01.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Theatre_(Thailand)"
+  - "https://th.wikipedia.org/wiki/โรงละครแห่งชาติ_(ประเทศไทย)"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+  - "https://www.thaipost.net/news-update/998885/"
+unmodelled: []
+notes: |
+  The first national theatre of the country, on ground of the former Front Palace, beside the National Museum and the Phra Pinklao Bridge. It took the place of a
+  wooden hall of the Fine Arts Department which burnt down on 9 November 1960.
+  Rachot Kanchanavanit was the engineer in charge. King Bhumibol, who saw the works on 9 January 1964, advised several changes; Prime Minister Thanom Kittikachorn opened the
+  house on 23 December 1965. The Thai article counts it as open again since May 2026.
+  Wikivoyage, older than the works, gave tickets of 50 to 200 baht.

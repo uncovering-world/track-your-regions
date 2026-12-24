@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: thammasat-university
+ids: {wikidata: Q1209733}
+statements:
+  name: Thammasat University
+  alias: [Thammasat, University of Moral and Political Sciences, มหาวิทยาลัยธรรมศาสตร์]
+  shape: area
+  location: {lat: 13.7575, lon: 100.49}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "the Tha Phra Chan campus, in Phra Borom Maha Ratchawang subdistrict, which the page counts to the inner island"}
+  part_of: {value: rattanakosin-walk, role: member, ordinal: 5, source: "https://en.wikivoyage.org/wiki/Rattanakosin_Tour"}
+  construction:
+    - {from: "1935", until: "", source: "https://th.wikipedia.org/wiki/มหาวิทยาลัยธรรมศาสตร์", note: "the Dome building, made by joining four barracks of an infantry battalion; two of the four are left"}
+  maker:
+    - {value: Chitrasen Aphaiwong, role: architect, source: "https://th.wikipedia.org/wiki/มหาวิทยาลัยธรรมศาสตร์", note: "also called Mew; of the Dome building"}
+  use:
+    - {value: palace, until: "", source: "https://en.wikipedia.org/wiki/Thammasat_University", note: "part of the Front Palace; no page read dates its end here"}
+    - {value: barracks, until: "1935", source: "https://en.wikipedia.org/wiki/Thammasat_University", note: "the ground, an arsenal by the Thai article, was bought from the army; the sale is of 9 April 1935"}
+    - {value: university, from: "1935", source: "https://en.wikipedia.org/wiki/Thammasat_University", note: "it moved here the year after its founding; by the Thai article it taught in the old law school as well in its first two years"}
+    - {value: internment camp, until: "", source: "https://en.wikipedia.org/wiki/Thammasat_University", note: "for Allied civilians in the Second World War, while the Free Thai underground had its secret seat in the Dome"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Rattanakosin_Tour", note: "the walk leads through the campus; no page read gives hours for visitors"}
+  visible: something
+  address: "2 Phra Chan Road, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Thammasat_University"
+  founded: {from: "1934-06-27", source: "https://en.wikipedia.org/wiki/Thammasat_University", note: "by Pridi Banomyong"}
+  stood: true
+  picture: "Dome Building TU.jpg"
+  outline: {osm: relation/20505830}
+kinds:
+  universities-and-libraries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Thammasat_University"
+  - "https://th.wikipedia.org/wiki/มหาวิทยาลัยธรรมศาสตร์"
+  - "https://de.wikipedia.org/wiki/Thammasat-Universität"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://en.wikivoyage.org/wiki/Rattanakosin_Tour"
+unmodelled: []
+notes: |
+  Thailand's second oldest university, founded as an open university of law and politics two years after the revolution of 1932. The file is of its first campus, by the river at Tha Phra Chan; most
+  undergraduates now study at Rangsit, north of the city.
+  The rising of 14 October 1973 set out from here. On 6 October 1976 police and right-wing militia attacked students on the campus: newspapers counted 43 to 46 dead, and there may have been over a hundred; the Thai article has about 300.
+  The Dome is the university's sign.
+  No page read says when the Dome was finished.
