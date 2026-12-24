@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beijing-craft-beer
+statements:
+  name: Craft beer in Beijing
+  alias: [Beijing craft beer, 北京精酿啤酒]
+  shape: none
+  is_class: true
+  placed_in: {value: China > Beijing, source: "https://xinwen.bjd.com.cn/content/s695fde54e4b0687a288f77bb.html"}
+  held_at:
+    - {value: shichahai, source: "https://www.thatsmags.com/beijing/post/39212/brew-tiful-craft-beer-spots-in-beijing", note: "the Slow Boat taproom at 51 Di'anmen Street, in June 2025"}
+    - {value: sanlitun, source: "https://www.thatsmags.com/beijing/post/39212/brew-tiful-craft-beer-spots-in-beijing", note: "Slow Boat at 6 Nansanlitun Road, in June 2025"}
+  picture: {value: "Courtyard at Great Leap Brewing.jpg", note: "Great Leap Brewing in Doujiao Hutong in April 2014"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://www.thatsmags.com/beijing/post/39212/brew-tiful-craft-beer-spots-in-beijing"
+  - "https://www.jiemian.com/article/1725191.html"
+  - "https://xinwen.bjd.com.cn/content/s695fde54e4b0687a288f77bb.html"
+  - "https://xinwen.bjd.com.cn/content/s6a1585c1e4b0e45f3fd21505.html"
+  - "https://xinwen.bjd.com.cn/content/s683ed07ae4b0380e186cf5e7.html"
+  - "https://en.wikivoyage.org/wiki/Beijing"
+unmodelled:
+  - fact: "Great Leap Brewing opened in Doujiao Hutong in 2010, one of the first craft breweries of Beijing"
+    class: first-date
+    missing: "when a drink was first made; construction is a building's period, and a drink has no field for its beginning"
+  - fact: "More than 200 bars in Beijing poured craft beer in 2025"
+    class: one-of-many-places
+    missing: "a drink served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Three small breweries began it: Great Leap in 2010, Slow Boat in 2011 and Jing-A in 2012. Great Leap, of the American Carl Setzer and his wife Liu Fang, would brew with nothing but Chinese malt, yeast and hops, and put honey and Sichuan pepper or tea in the beer.
+  A city magazine lists where they poured in June 2025: Great Leap at 45-1 Xinyuan Street and in its first courtyard, 6 Doujiao Hutong; Jing-A at five places, one of them at 38 Qianliang Hutong by Longfusi; Slow Boat at three; and the Arrow Factory by the Liangma River. No later page read tells whether each is still open.
+  Newer houses are busy: in January 2026 a reporter found the shop of Beiping Machine at the Friendship Store full in the evening, and in spring 2026 the Danish firm Mikkeller and other bars stood along Xisi North Street.
+  No new brewing licences are given out in Beijing, so many of the city's brands are brewed elsewhere.
+  A glass cost from about 10 yuan to over 100 in 2025. No Wikidata item was found for the subject as a whole.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: day-trip-to-tianjin
+statements:
+  name: Day trip to Tianjin
+  alias: [天津一日游]
+  shape: line
+  placed_in: {value: China > Tianjin, source: "https://en.wikivoyage.org/wiki/Tianjin", note: "about 120 km from Beijing"}
+  access: {value: open, source: "https://www.travelchinaguide.com/china-trains/high-speed/beijing-tianjin-intercity.htm", note: "by train, 6:00-23:00 from Beijing; a second-class seat for 26 to 100.5 yuan by the page's table of 16 December 2026, and from 54.5 by another guide (https://uk.trip.com/guide/china/best-day-trips-from-beijing.html)"}
+  picture: {value: "Clock tower in Tianjin Italian Tourism Area.jpg", note: "in the former Italian concession in 2016"}
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://www.travelchinaguide.com/china-trains/high-speed/beijing-tianjin-intercity.htm"
+  - "https://www.chinahighlights.com/china-trains/beijing-tianjin-train.htm"
+  - "https://en.wikipedia.org/wiki/Beijing–Tianjin_intercity_railway"
+  - "https://zh.wikipedia.org/wiki/京津城际铁路"
+  - "https://en.wikivoyage.org/wiki/Tianjin"
+  - "https://en.wikipedia.org/wiki/Tianjin"
+  - "https://uk.trip.com/guide/china/best-day-trips-from-beijing.html"
+  - "https://www.tour-beijing.com/beijing_tianjin_day_tour_by_bullet_train/"
+unmodelled: []
+notes: |
+  Another city for a day, half an hour away. Tianjin was a treaty port, and nine foreign powers built quarters of their own on the river Hai.
+  Most trains leave from Beijing South and arrive at Tianjin Station, in the middle of the city, after 30 to 40 minutes; some 200 go each way every day. The line, opened on 1 August 2008, was the first in China for 350 km an hour.
+  The guides send visitors to the villas of the Five Great Avenues, the cafés of the former Italian concession, the shops of Ancient Culture Street and the Tianjin Eye, a big wheel on a bridge, which turns once in about half an hour and is finest when lit at night; book it ahead, for 90 yuan by day and 138 at night by Wikivoyage.
+  A tour with a guide leaves the hotel about 7:30 and adds the old bank street and the mansion of the Shi family.
+  None of the stops has a file here. The line is not drawn. No Wikidata item.

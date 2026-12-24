@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baodu
+ids: {wikidata: Q10404947}
+statements:
+  name: Baodu
+  alias: [Quick-boiled tripe, 爆肚, 爆肚儿, bàodǔ]
+  shape: none
+  placed_in:
+    - {value: China > Beijing, source: "https://en.wikipedia.org/wiki/Baodu", note: "made by the Hui"}
+    - {value: China > Tianjin, source: "https://zh.wikipedia.org/wiki/爆肚"}
+    - {value: China > Hebei, source: "https://zh.wikipedia.org/wiki/爆肚"}
+  held_at: {value: ghost-street, source: "https://news.bjd.com.cn/2025/08/14/11271027.shtml"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Baodu"
+  picture: "爆肚.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Baodu"
+  - "https://zh.wikipedia.org/wiki/爆肚"
+  - "https://www.travelchinaguide.com/beijing-food.htm"
+  - "https://news.bjd.com.cn/2025/08/14/11271027.shtml"
+unmodelled:
+  - fact: "Baodu is first recorded in the Qing dynasty; some scholars see its forerunner in a dish named in Han writings"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+  - fact: "Small family houses and pedlars all over Beijing sell baodu"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  The stomach of a lamb or an ox, very fresh, cut in strips and thrown into boiling water for a few seconds, ten or a little more at most. It has to come out crisp: a moment too long and it is rubber. The sauce is sesame paste, chive flowers, fermented bean curd, vinegar and coriander.
+  A real house lets you choose the cut: nine of lamb, four of beef. The white strip called duren is the finest and costs two or three times the others. Lovers of the dish prefer the four that can hardly be chewed.
+  It is halal food, and still people like a small glass of erguotou with it.
+  Baodu Feng, a well-known house, dates from 1881.
+  The writer Liang Shiqiu, home from his studies in America, is said to have left his luggage at the station and eaten three plates before he saw his family.

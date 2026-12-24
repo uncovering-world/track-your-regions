@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aiwowo
+ids: {wikidata: Q411217}
+statements:
+  name: Aiwowo
+  alias: [Glutinous rice balls with sweet filling, 艾窝窝, àiwōwo]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/艾窝窝", note: "a sweet of the Hui"}
+  held_at:
+    - {value: shichahai, source: "https://english.beijing.gov.cn/consuminginbeijing/mostpopular/202509/t20250930_4215008.html", note: "at Kaorouji by the Yinding Bridge"}
+    - {value: niujie, source: "https://www.chinahighlights.com/beijing/food-restaurant.htm", note: "at Baiji"}
+  season_rule: {value: "Once sold from about the Chinese New Year to the end of summer; now made in factories and sold all year", source: "https://de.wikipedia.org/wiki/Aiwowo"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Aiwowo"
+  picture: "艾窩窩01.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Aiwowo"
+  - "https://zh.wikipedia.org/wiki/艾窝窝"
+  - "https://de.wikipedia.org/wiki/Aiwowo"
+  - "https://english.beijing.gov.cn/consuminginbeijing/mostpopular/202509/t20250930_4215008.html"
+  - "https://www.chinahighlights.com/beijing/food-restaurant.htm"
+unmodelled:
+  - fact: "Aiwowo is described under the Wanli Emperor of the Ming by the eunuch Liu Ruoyu, and it is in the novel Jin Ping Mei"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+  - fact: "Halal snack houses all over Beijing sell aiwowo"
+    class: one-of-many-places
+    missing: "a food sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  A cold white ball of steamed sticky rice, dusted with flour until it looks like a snowball, with sugar, sesame, walnuts and melon seeds inside and often a red dot of hawthorn jelly on top.
+  A story much told has a cook of the palace make it for the Qianlong Emperor's Fragrant Concubine, who came from Xinjiang, and name it after her first husband. The Ming records are older than she was.
+  Another tale has an emperor call for wowo with the words "I like wowo"; the people, who might not use the emperor's word for "I", said aiwowo.

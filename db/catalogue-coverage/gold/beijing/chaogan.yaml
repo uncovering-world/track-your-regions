@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chaogan
+ids: {wikidata: Q5072761}
+statements:
+  name: Chaogan
+  alias: [Stewed pork liver, Fried liver, 炒肝, 炒肝儿, chǎogān]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/炒肝", note: "\"a traditional snack of Beijing\""}
+  held_at:
+    - {value: tianxingju, source: "https://news.bjd.com.cn/2023/07/22/10504139.shtml", note: "the house that carries on Huixianju, where the dish is held to have been made first"}
+    - {value: beihai-park, source: "https://english.beijing.gov.cn/consuminginbeijing/mostpopular/202509/t20250930_4215008.html", note: "at a branch of Qingfeng on the Qionghua Island, in September 2025"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chaogan"
+  picture: "Beijing traditional breakfast Chaogan Youbing.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chaogan"
+  - "https://zh.wikipedia.org/wiki/炒肝"
+  - "https://zh.wikipedia.org/wiki/天兴居"
+  - "https://news.bjd.com.cn/2023/07/22/10504139.shtml"
+  - "https://xinwen.bjd.com.cn/content/s625cd552e4b01d2ae395aa22.html"
+  - "https://english.beijing.gov.cn/consuminginbeijing/mostpopular/202509/t20250930_4215008.html"
+  - "https://www.chinahighlights.com/beijing/food-restaurant.htm"
+unmodelled:
+  - fact: "Huixianju in Xianyukou made chaogan first, in 1894 by the article on the house and a paper, about 1900 by the article on the dish; another report finds the word in a book of 1845"
+    class: first-date
+    missing: "a dish's first recorded date, told in several ways; a dish has no field for when it was first made or named"
+  - fact: "The dish is laid to Huixianju and the newspaper man Yang Manqing, who advised it, and also to the Manchu, who boiled the offal of their sacrificed pigs together"
+    class: attributed-maker
+    missing: "rival makers of a dish, none of them certain"
+  - fact: "Breakfast houses all over Beijing sell chaogan"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+  - fact: "The making of chaogan at Tianxingju was put on the list of living heritage of the Chongwen district in 2007"
+    class: product-label
+    missing: "a district's list of protected crafts, and when a dish was put on it"
+notes: |
+  A thick dark-red soup of pig's gut and liver with a great deal of garlic, bound with starch. It is breakfast, with baozi. The name says "fried liver", and nothing in it is fried: the word is thought to come from the Manchu colambi, which stands for cooking of many kinds.
+  By custom one uses neither spoon nor chopsticks. One holds the bowl from below, turns it, and sips round the rim.
+  The Chinese article sees its forerunners in dishes of liver and lung sold under the Song.
+  The first cooks left heart and lung out of an older broth of offal. The city has its joke of it: like Huixianju's chaogan, a man may have "no heart and no lungs", no feelings.
+  A guide counts 30 to 45 yuan a bowl.
+  Xi Jinping had a bowl at a Qingfeng shop on 28 December 2013. The American vice president Joe Biden went to the Yaoji house by the Drum Tower on 18 August 2011, and ate noodles instead.

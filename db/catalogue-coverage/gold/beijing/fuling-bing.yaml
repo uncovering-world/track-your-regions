@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fuling-bing
+ids: {wikidata: Q2026489}
+statements:
+  name: Fuling jiabing
+  alias: [Tuckahoe pie, Fu Ling Bing, 茯苓夹饼, 茯苓饼, Fúlíng jiābǐng]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://en.wikipedia.org/wiki/Fuling_jiabing"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fuling_jiabing"
+  picture: {rule: "a photograph of the thin pancakes with their filling", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Fuling_jiabing"
+  - "https://zh.wikipedia.org/wiki/茯苓饼"
+  - "https://xinwen.bjd.com.cn/content/s6b0ec5e6d5de4aef0111459f.html"
+unmodelled:
+  - fact: "A cake with fuling is older than the Song dynasty by the Chinese article; the English one knows the sweet as a snack of the Qing court"
+    class: first-date
+    missing: "a food's first recorded date; a food has no field for when it was first made or named"
+  - fact: "Pastry shops all over Beijing sell fuling jiabing"
+    class: one-of-many-places
+    missing: "a food sold at an open set of places, none of which a dated page names"
+notes: |
+  Thin pancakes of flour, starch and fuling round a filling of honey, sugar, osmanthus and nuts; some have letters or a pattern on them. The English article calls it a must for visitors and praises that of Daoxiangcun; the list of cakes of that house, as far as it was read in December 2026, does not name it. Hongluo Food, the maker of preserved fruit, makes it too.
+  Fuling is a fungus of Chinese medicine, which is held to calm and to help the spleen.
+  The Empress Dowager Cixi was fond of it.

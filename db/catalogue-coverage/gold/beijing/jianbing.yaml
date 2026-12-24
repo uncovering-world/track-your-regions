@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jianbing
+ids: {wikidata: Q18606556}
+statements:
+  name: Jianbing
+  alias: [Savoury pancake, 煎饼, jiānbǐng]
+  shape: none
+  placed_in:
+    - {value: China > Shandong, source: "https://en.wikipedia.org/wiki/Jianbing", note: "where it began"}
+    - {value: China > Tianjin, source: "https://zh.wikipedia.org/wiki/煎饼馃子", note: "with a softer pancake of mung bean flour round a stick of fried dough: jianbing guozi"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jianbing"
+  picture: {value: "Jianbing 1.jpg", note: "one on the griddle, in October 2006; the page of the picture does not say where"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jianbing"
+  - "https://zh.wikipedia.org/wiki/煎饼"
+  - "https://de.wikipedia.org/wiki/Jianbing"
+  - "https://zh.wikipedia.org/wiki/煎饼馃子"
+  - "https://en.wikivoyage.org/wiki/Beijing"
+  - "https://uk.trip.com/guide/china/what-to-eat-in-beijing.html"
+unmodelled:
+  - fact: "Jianbing guozi is first in print on 20 November 1933, in the Ta Kung Pao of Tianjin; the pancake itself is far older"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+  - fact: "Jianbing came from Shandong and Tianjin and is sold in many cities of China; a traveller in Beijing expects it for breakfast"
+    class: belongs-elsewhere
+    missing: "a dish of other provinces that a city's travellers expect: placed there it is not listed in Beijing, and placing it in Beijing too would claim it as Beijing's"
+  - fact: "Carts and stalls all over Beijing make jianbing"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places"
+  - fact: "The making of jianbing guozi was put on Tianjin's list of living heritage in June 2017"
+    class: product-label
+    missing: "a city's list of protected crafts, and when a dish was put on it"
+notes: |
+  Breakfast from a cart. The cook spreads batter on a hot round plate, breaks an egg over it, adds spring onion, coriander, sauce and a crisp sheet of fried dough, and folds it to be eaten while walking. It is made to order, so there is often a queue.
+  Many of Beijing's carts work in the morning rush and again late at night. A guide of December 2026 gives 8 to 20 yuan.
+  Tianjin's form became the fashion in Beijing in the 1980s, and many carts write "Tianjin" on their signs, whether they make it so or not.
+  A legend has the chancellor Zhuge Liang invent it for soldiers who had lost their woks and baked on their shields.

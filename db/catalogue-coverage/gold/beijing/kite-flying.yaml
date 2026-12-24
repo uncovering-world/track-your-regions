@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kite-flying
+statements:
+  name: Kite flying in Beijing
+  alias: [放风筝, Beijing kites, 北京风筝]
+  shape: none
+  is_class: true
+  placed_in: {value: China, source: "https://zh.wikipedia.org/wiki/风筝", note: "a pastime of the whole country"}
+  held_at: {value: chaoyang-park, source: "https://xinwen.bjd.com.cn/content/s680853d8e4b0380e186b3b73.html", note: "as of April 2025, on the lawn north of the Wild Duck Island only"}
+  season_rule: {value: "Spring above all, from the middle of March and about the Qingming Festival", source: "https://www.chinanews.com.cn/sh/2022/04-16/9730536.shtml"}
+  access: {value: restricted, source: "https://xinwen.bjd.com.cn/content/s680853d8e4b0380e186b3b73.html", note: "as of April 2025: forbidden at Yongdingmen, in Longtan Park, the Olympic Forest Park and Yuyuantan Park; allowed on the great lawn of Haidian Park except when the grass is tended. The old parks run by the city allow none since they hold monuments and old trees (https://www.chinanews.com.cn/sh/2022/04-16/9730536.shtml, April 2022)"}
+  picture: {value: "Fengzheng.JPG", note: "a shayan kite in the air by the Desheng Gate in 2005"}
+kinds:
+  regional-sports-and-games: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/风筝"
+  - "https://en.wikipedia.org/wiki/Kite_flying"
+  - "https://xinwen.bjd.com.cn/content/s680853d8e4b0380e186b3b73.html"
+  - "https://xinwen.bjd.com.cn/content/s6402b088e4b03a6b6edcd365.html"
+  - "https://www.chinanews.com.cn/sh/2022/04-16/9730536.shtml"
+  - "https://www.chinadaily.com.cn/a/202201/15/WS61e23613a310cdd39bc813b5.html"
+  - "https://english.beijing.gov.cn/whatson/events/festivals/202604/t20260409_4577561.html"
+  - "https://whlyj.beijing.gov.cn/zwgk/tzgg/202511/P020251120359564354436.pdf"
+unmodelled:
+  - fact: "Kite flying is a pastime of the whole of China that a traveller in Beijing expects to see there"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in China it is not listed in Beijing, and placing it in Beijing too would claim it as Beijing's"
+  - fact: "Kites are flown on lawns and squares in several parts of Beijing"
+    class: one-of-many-places
+    missing: "a pastime kept at an open set of places, of which held_at names only those with a file"
+  - fact: "The making of Beijing's kites is on China's national list of living heritage"
+    class: product-label
+    missing: "a state's list of protected crafts, and when a craft was put on it"
+notes: |
+  An old pleasure of the city's spring that has grown hard to find room for. The strings cut hands, traffic and roofs, and one park after another has forbidden it; Yongdingmen, long the favourite, did so on 10 August 2021, and still old men were flying small ones there in April 2025. Chaoyang Park has set a lawn aside since early 2020, and on weekends seventy or eighty kites stand over it.
+  Beijing is one of the six old homes of the Chinese kite, by the Chinese article. Its own kite is the shayan, a painted swallow of bamboo and paper or silk: thick in the body for a grown man, narrow at the waist for a woman, two in one for a loving couple. The craft is laid to Cao Xueqin, who wrote Dream of the Red Chamber and is said to have written a book on kites too. People also buy one to hang on the wall or to give to a couple just married.
+  The Beijing International Kite Festival was held for the 14th time on 11 and 12 April 2026, in the Garden Expo Park, with 22 teams and workshops for families.
+  Do not fly near railways, bridges, roads or airports.
+  The kite itself has the item Q42861, which is of the thing in all the world and is left out.

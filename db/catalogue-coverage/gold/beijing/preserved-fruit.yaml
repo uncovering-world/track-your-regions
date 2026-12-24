@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: preserved-fruit
+statements:
+  name: Beijing preserved fruit
+  alias: [Beijing guofu, Candied fruits, 北京果脯, 果脯, guǒfǔ, 京式蜜饯]
+  shape: none
+  is_class: true
+  placed_in: {value: China > Beijing, source: "https://www.ihchina.cn/project_details/23588", note: "made mainly in and round Beijing"}
+  picture: {value: "Hongluo - DriedHawRings (1).JPG", note: "haw rings of the maker Hongluo, in 2015"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.ihchina.cn/project_details/23588"
+  - "https://xinwen.bjd.com.cn/content/s6b0ec5e6d5de4aef0111459f.html"
+  - "https://news.bjd.com.cn/2022/09/02/10142987.shtml"
+  - "https://zh.wikipedia.org/wiki/蜜饯"
+unmodelled:
+  - fact: "Beijing's way of preserving fruit is over 300 years old, by the state's page on it"
+    class: first-date
+    missing: "a food's first recorded date; a food has no field for when it was first made or named"
+  - fact: "Shops all over Beijing sell preserved fruit"
+    class: one-of-many-places
+    missing: "a food sold at an open set of places"
+  - fact: "The craft of Beijing's preserved fruit was put on China's national list of living heritage in 2021, in its fifth part"
+    class: product-label
+    missing: "a state's list of protected crafts, and when a food was put on it"
+notes: |
+  Apples, apricots, pears, dates and haws, peeled, stoned, boiled in syrup and dried until they are clear as amber: chewy, sour and sweet, dry to the touch. Those of the south keep more of their juice or wear a coat of sugar.
+  The hills of Huairou, north of the city, grow the fruit.
+  It passed back and forth between the people and the palace under the Ming and the Qing. By a legend a cook of the Ming emperors invented it; candied fruit was sold in the wine houses long before, under the Song.
+  Another legend tells of apricots that Kangxi ate at the Hongluo Temple in 1693. The maker Jushunhe won a gold medal for its fruit at the world's fair of San Francisco in 1915.
+  The keeper of the craft is the firm Hongluo Food in Huairou, which dates itself from 1909. Papers of the city give other years for the craft's place on the national list, 2014 and 2022.
+  Wikidata's item Q1163138 is of candied fruit in the whole world, and is left out for that reason.

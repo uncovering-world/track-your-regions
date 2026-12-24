@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jiaoquan
+ids: {wikidata: Q15952986}
+statements:
+  name: Jiaoquan
+  alias: [Fried dough rings, 焦圈, 焦圈儿, jiāoquān]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://en.wikipedia.org/wiki/Jiaoquan"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jiaoquan"
+  picture: "Jiaoquan and douzhi.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jiaoquan"
+  - "https://zh.wikipedia.org/wiki/焦圈"
+  - "https://xinwen.bjd.com.cn/content/s625cd552e4b01d2ae395aa22.html"
+  - "https://english.beijing.gov.cn/latest/news/202603/t20260313_4557002.html"
+  - "https://www.travelchinaguide.com/cityguides/beijing/huguosi-hutong-snack-street.htm"
+unmodelled:
+  - fact: "Rings of fried dough like jiaoquan are in a poem of Su Dongpo of the Song and in Li Shizhen's book of the Ming, by the Chinese article"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+  - fact: "Snack houses all over Beijing fry jiaoquan"
+    class: one-of-many-places
+    missing: "a food sold at an open set of places"
+notes: |
+  A thin ring of dough, about the size of a bracelet, fried to a deep yellow and so crisp that it breaks to crumbs when it falls. It keeps so for a week and longer.
+  By old custom it goes with douzhi and finely cut pickles: sour, hot, sweet and salt on one table, and nothing bitter, as the saying has it. Beijingers also put it inside a sesame bread.
+  Huguosi Snacks, a halal house with nearly 50 branches in March 2026, has it on its list.
+  The Chinese article finds rings like it in a poem of Su Dongpo, said to be China's first advertisement, and in Li Shizhen's book of medicine of the Ming.

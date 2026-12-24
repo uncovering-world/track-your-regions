@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ludagun
+ids: {wikidata: Q17034236}
+statements:
+  name: Lüdagun
+  alias: [Rolling donkey, Lvdagun, 驴打滚, lǘdǎgǔn, 豆面糕]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/驴打滚", note: "a Manchu snack, now known in Beijing and all North China"}
+  held_at: {value: niujie, source: "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm", note: "at Baiji"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lüdagun"
+  picture: "Lyu Da Gun.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lüdagun"
+  - "https://zh.wikipedia.org/wiki/驴打滚"
+  - "https://news.bjd.com.cn/2023/07/22/10504139.shtml"
+  - "https://xinwen.bjd.com.cn/content/s625cd552e4b01d2ae395aa22.html"
+  - "https://xinwen.bjd.com.cn/content/s6848e78be4b0bd64e2df7590.html"
+  - "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm"
+  - "https://www.chinahighlights.com/beijing/food-restaurant.htm"
+unmodelled:
+  - fact: "Snack houses and pastry shops all over Beijing sell lüdagun"
+    class: one-of-many-places
+    missing: "a food sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  A soft roll of sticky rice or millet round red bean paste, rolled in the flour of roasted soybeans. The yellow dust gave the name: it looks like a donkey that has rolled on the ground. There is no donkey in it.
+  Older ones were filled with brown sugar syrup, and were cried in the streets and sold at every temple fair.
+  A legend has a eunuch called Lü drop the sweet into bean flour on its way to the Empress Dowager Cixi.
+  Eat it on the day you buy it. At Jinfang in Xianyukou a piece cost 3 yuan in June 2025. The shops round Qianmen that sell it by weight, in many colours, asked 38 yuan for half a kilo; visitors complain of the bill.

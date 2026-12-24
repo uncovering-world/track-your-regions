@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jiaozi
+ids: {wikidata: Q640769}
+statements:
+  name: Jiaozi
+  alias: [Chinese dumplings, 饺子, jiǎozi]
+  shape: none
+  placed_in: {value: China, source: "https://zh.wikipedia.org/wiki/饺子", note: "met above all in the north, where they are a staple all year"}
+  held_at: {value: niujie, source: "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm", note: "among the food sold in the street"}
+  season_rule: {value: "Eaten all year, and by custom at the Chinese New Year and at the winter solstice", source: "https://zh.wikipedia.org/wiki/饺子"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jiaozi"
+  picture: "Jiaozi at Xialinyuan Dumplings Restaurant, Beijing (20190528113622).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jiaozi"
+  - "https://zh.wikipedia.org/wiki/饺子"
+  - "https://de.wikipedia.org/wiki/Jiaozi"
+  - "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm"
+  - "https://uk.trip.com/guide/china/what-to-eat-in-beijing.html"
+unmodelled:
+  - fact: "Dumplings of this kind are written of in the third century, and real ones of the Tang dynasty were found in the tombs of Astana at Turpan in 1972"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Jiaozi are a dish of all China that a traveller in Beijing expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in China it is not listed in Beijing, and placing it in Beijing too would claim it as Beijing's"
+  - fact: "Dumpling houses are found all over Beijing"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Thin dough folded over minced meat or vegetables, boiled, steamed or fried, with a dip of black vinegar and soy sauce. In the north the dumplings are larger and their skin a little thicker than in the south.
+  Many families eat them at midnight on the eve of the Chinese New Year: the shape is that of the old silver ingots, and is meant to bring money. Some cooks hide a clean coin in one of them.
+  A guide of December 2026 has them for 15 to 45 yuan at stalls.
+  By tradition the physician Zhang Zhongjing invented them under the Eastern Han, to warm people whose ears were frostbitten.

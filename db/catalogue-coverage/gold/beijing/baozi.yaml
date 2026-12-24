@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baozi
+ids: {wikidata: Q1137679}
+statements:
+  name: Baozi
+  alias: [Steamed buns, 包子, bāozi]
+  shape: none
+  placed_in: {value: China, source: "https://zh.wikipedia.org/wiki/包子", note: "\"a traditional food of China\"; the article's best-known kinds are of Tianjin, Guangdong and Shanghai"}
+  held_at:
+    - {value: tianxingju, source: "https://news.bjd.com.cn/2023/07/22/10504139.shtml", note: "filled with pork; eaten with stewed liver"}
+    - {value: beihai-park, source: "https://english.beijing.gov.cn/consuminginbeijing/mostpopular/202509/t20250930_4215008.html", note: "at a branch of Qingfeng on the Qionghua Island, in September 2025"}
+    - {value: niujie, source: "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm", note: "at Hongji, with beef or lamb"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Baozi"
+  picture: {value: "庆丰包子铺羊坊店路店 - 早餐 - 2025-10-24.jpg", note: "breakfast at a shop of Qingfeng in Beijing in October 2025"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Baozi"
+  - "https://zh.wikipedia.org/wiki/包子"
+  - "https://de.wikipedia.org/wiki/Baozi"
+  - "https://zh.wikipedia.org/wiki/炒肝"
+  - "https://news.bjd.com.cn/2023/07/22/10504139.shtml"
+  - "https://english.beijing.gov.cn/consuminginbeijing/mostpopular/202509/t20250930_4215008.html"
+  - "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html"
+  - "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm"
+  - "https://uk.trip.com/guide/china/what-to-eat-in-beijing.html"
+unmodelled:
+  - fact: "Small filled buns were eaten in the Tang dynasty; the word baozi for them came up in the Song"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Baozi are eaten all over China, and a traveller in Beijing expects them"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in China it is not listed in Beijing, and placing it in Beijing too would claim it as Beijing's"
+  - fact: "Stalls, bakeries and chains all over Beijing sell baozi"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Soft buns of leavened dough, filled with pork, vegetables or sweet bean paste and steamed. In Beijing they are breakfast: a guide of December 2026 has them for 4 to 10 yuan at small stalls.
+  Beijing's own way is to have them with a bowl of thick liver stew, chaogan.
+  One of the city's largest chains of quick meals is Qingfeng, founded in 1948. Xi Jinping ate there on 28 December 2013: six buns, a bowl of chaogan and a plate of mustard greens, for 21 yuan. The internet has called him "Baozi Xi" since.
+  A legend laid down in the Song dynasty has the general Zhuge Liang invent the filled bun, to offer to a river in place of human heads.

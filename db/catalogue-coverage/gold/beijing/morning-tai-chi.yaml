@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: morning-tai-chi
+ids: {wikidata: Q167987}
+statements:
+  name: Morning tai chi in Beijing's parks
+  alias: [Tai chi, Taijiquan, 太极拳, tàijíquán]
+  shape: none
+  placed_in: {value: China, source: "https://zh.wikipedia.org/wiki/太极拳", note: "an art of the whole country, begun in Henan"}
+  held_at:
+    - {value: temple-of-heaven, source: "https://www.news.cn/world/20260321/3fce6fa351414a18ac8ebb906d86b241/c.html", note: "a teacher gave lessons there every morning, by a caption of June 2024"}
+    - {value: ritan-park, source: "https://en.wikipedia.org/wiki/Ritan_(Beijing)"}
+    - {value: ditan-park, source: "https://en.wikipedia.org/wiki/Temple_of_Earth"}
+  season_rule: {value: "Every morning of the year, best from 7:00 to 9:00", source: "https://www.chinahighlights.com/beijing/attraction/temple-of-heaven.htm", note: "of the Temple of Heaven"}
+  access: {value: open, source: "https://www.chinahighlights.com/beijing/attraction/temple-of-heaven.htm", note: "one may watch and join in; the park asks for its ticket"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tai_chi"
+  picture: {value: "Tai Chi Chuan at Temple of Heaven on a Sunday.JPG", note: "in October 2007"}
+kinds:
+  local-customs: {}
+  intangible-heritage:
+    listed: {from: "2020-12-17", source: "https://zh.wikipedia.org/wiki/太极拳", note: "UNESCO's Representative List, as Taijiquan"}
+sources:
+  - "https://en.wikipedia.org/wiki/Tai_chi"
+  - "https://zh.wikipedia.org/wiki/太极拳"
+  - "https://www.news.cn/world/20260321/3fce6fa351414a18ac8ebb906d86b241/c.html"
+  - "https://xinwen.bjd.com.cn/content/s6a05624ee4b0e45f3fd175e5.html"
+  - "https://xinwen.bjd.com.cn/content/s688f5de4d5defd3bbd908d97.html"
+  - "https://www.chinahighlights.com/beijing/attraction/temple-of-heaven.htm"
+  - "https://www.chinahighlights.com/china-tours/local-experiences/morning-old-beijing.htm"
+  - "https://en.wikipedia.org/wiki/Ritan_(Beijing)"
+  - "https://en.wikipedia.org/wiki/Temple_of_Earth"
+unmodelled:
+  - fact: "Tai chi is an art of the whole of China that a traveller in Beijing expects to see in the parks in the morning"
+    class: belongs-elsewhere
+    missing: "an art of a whole country that a city's travellers expect: placed in China it is not listed in Beijing, and placing it in Beijing too would claim it as Beijing's"
+  - fact: "People do tai chi in parks all over Beijing in the morning"
+    class: one-of-many-places
+    missing: "a custom kept at an open set of places, of which held_at names only those with a file that a page sends a visitor to"
+notes: |
+  Early in the morning the parks belong to the people who live near them. Under the old cypresses of the Temple of Heaven some do tai chi, and others dance. A paper of the city tells the same of the park in May 2026.
+  A stranger may stand in the row behind and copy; in the summer of 2025 a reporter saw visitors learn the first moves from an old Beijinger by the corridor. Guides also sell a morning with a teacher.
+  The art itself is not Beijing's: the best-documented early practice was in Chen Village in Henan, about the middle of the seventeenth century. Yang Luchan learnt it there and went to teach in Beijing, and the Yang style comes from him. Legend lays it to the Taoist Zhang Sanfeng.
+  The first International Tai Chi Day was kept on 21 March 2026.
+  The item and the article are of the art in the whole world.

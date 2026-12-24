@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lamb-skewers
+ids: {wikidata: Q519761}
+statements:
+  name: Lamb skewers
+  alias: [Yangrou chuan, Lamb kebabs, 羊肉串, yángròu chuàn]
+  shape: none
+  placed_in: {value: China > Xinjiang, source: "https://en.wikipedia.org/wiki/Chuan_(food)", note: "where it comes from, a food of the Uyghurs; now eaten in the whole country"}
+  held_at:
+    - {value: niujie, source: "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm", note: "as kebabs, among the food sold in the street"}
+    - {value: nanluoguxiang, source: "https://news.bjd.com.cn/2023/08/30/10547020.shtml", note: "in 2023; since 1 September of that year eaten indoors, for the shops may no longer sell from the window"}
+  season_rule: {value: "Eaten all year, and most of all in summer, when people sit outdoors to it", source: "https://zh.wikipedia.org/wiki/中式烤串"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chuan_(food)"
+  picture: "Yongdingmen-style electrically-roasted lamb kebabs at Nanchengxiang (20190531195634).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chuan_(food)"
+  - "https://zh.wikipedia.org/wiki/中式烤串"
+  - "https://en.wikivoyage.org/wiki/Beijing"
+  - "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm"
+  - "https://news.bjd.com.cn/2023/08/30/10547020.shtml"
+  - "https://uk.trip.com/guide/china/what-to-eat-in-beijing.html"
+unmodelled:
+  - fact: "Lamb skewers are a food of Xinjiang that spread over all China; a traveller in Beijing expects them on the street"
+    class: belongs-elsewhere
+    missing: "a dish of another region that a city's travellers expect: placed there it is not listed in Beijing, and placing it in Beijing too would claim it as Beijing's"
+  - fact: "Grills all over Beijing sell lamb skewers"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Small pieces of lamb on a stick, grilled over charcoal or electric heat, with cumin, chilli and salt. In Beijing they are deep-fried too.
+  From the middle of the 1980s Uyghurs from Xinjiang grilled them in the streets of other cities. A comic sketch about a kebab seller, shown on television on the eve of the Chinese New Year in 1986, made them famous everywhere.
+  Meat on skewers is far older in China: Han tombs hold pictures of the grilling, and in Ningxia the skewers themselves.
+  In 2013 Beijing took away hundreds of open-air grills to clear the air, and was laughed at for it.
+  A guide of December 2026 counts 15 to 40 yuan for street snacks such as these.

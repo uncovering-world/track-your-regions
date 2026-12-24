@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tanghulu
+ids: {wikidata: Q2476688}
+statements:
+  name: Tanghulu
+  alias: [Bingtanghulu, Candied hawthorn, Sugar-coated haws, 糖葫芦, 冰糖葫芦, bīngtáng húlu]
+  shape: none
+  placed_in:
+    - {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/冰糖葫芦", note: "\"a traditional snack that arose in the region of Beijing and Tianjin\"; now sold all over China"}
+    - {value: China > Tianjin, source: "https://zh.wikipedia.org/wiki/冰糖葫芦", note: "where it is called tangdun"}
+  held_at:
+    - {value: liulichang, source: "https://news.bjd.com.cn/2026/01/31/11557834.shtml", note: "at the Changdian fair, 17-23 February 2026"}
+    - {value: qianmen-street, source: "https://www.chinahighlights.com/beijing/food-restaurant.htm"}
+    - {value: wangfujing, source: "https://www.chinahighlights.com/beijing/food-restaurant.htm"}
+  season_rule: {value: "Best in the cold, when the sugar is hard; now sold in summer too, when it turns sticky", source: "https://zh.wikipedia.org/wiki/冰糖葫芦"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tanghulu"
+  picture: "Bingtanghulu.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tanghulu"
+  - "https://zh.wikipedia.org/wiki/冰糖葫芦"
+  - "https://de.wikipedia.org/wiki/Tanghulu"
+  - "https://zh.wikipedia.org/wiki/厂甸庙会"
+  - "https://news.bjd.com.cn/2026/01/31/11557834.shtml"
+  - "https://en.wikivoyage.org/wiki/Beijing"
+  - "https://www.chinahighlights.com/beijing/food-restaurant.htm"
+unmodelled:
+  - fact: "The first sure record of tanghulu is in the Yanjing suishiji, a book of the Qing on the year's customs in Beijing"
+    class: first-date
+    missing: "a food's first recorded date; a food has no field for when it was first made or named"
+  - fact: "Shops, stalls and pedlars all over Beijing sell tanghulu"
+    class: one-of-many-places
+    missing: "a food sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  Red haws on a stick, dipped in boiling sugar that sets hard. The winter's snack of Beijing: the shell cracks, and the fruit under it is sour and cold. Grapes, strawberries and yam are dipped as well, and some haws are stoned and filled with bean paste.
+  In Beijing the pedlars walked the streets with it. Only two shops sold it, one in the Dong'an Market and Xinyuanzhai in Liulichang, which put one single large haw on each stick.
+  At the old Changdian fair people carried one several feet long over their heads, and wore haws threaded on a string round the neck like court beads. In 2018 the fair gave up its snack stalls; in 2026 the city's list named tanghulu there again.
+  A folk tale has a doctor cure a favourite of a Song emperor with haws and rock sugar.
+  A guide counts 5 to 30 yuan a stick.

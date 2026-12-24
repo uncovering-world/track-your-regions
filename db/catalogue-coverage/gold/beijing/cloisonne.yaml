@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cloisonne
+ids: {wikidata: Q1102226}
+statements:
+  name: Cloisonné
+  alias: [Jingtailan, Beijing cloisonné, 景泰蓝, jǐngtàilán]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://news.bjd.com.cn/2025/05/20/11170468.shtml", note: "as Beijing makes it; enamel in cells of wire is made in other countries too"}
+  access: {value: open, source: "https://english.beijing.gov.cn/latest/news/202602/t20260212_4511467.html", note: "at the Beijing Enamel Factory with its museum, 10 Anlelin Road: 9:00-16:30, as of February 2026"}
+  season_rule: {value: "The factory was closed on New Year's Eve and New Year's Day of the Chinese calendar, 16 and 17 February in 2026", source: "https://english.beijing.gov.cn/latest/news/202602/t20260212_4511467.html"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cloisonné"
+  picture: {value: "Beijing Cloisonne Factory Applying Colors (10563422475).jpg", note: "colours being laid in at the factory in 1991"}
+kinds:
+  regional-crafts: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cloisonné"
+  - "https://zh.wikipedia.org/wiki/景泰藍"
+  - "https://de.wikipedia.org/wiki/Cloisonné"
+  - "https://english.beijing.gov.cn/latest/news/202602/t20260212_4511467.html"
+  - "https://news.bjd.com.cn/2025/05/20/11170468.shtml"
+unmodelled:
+  - fact: "Cloisonné reached China in the thirteenth or fourteenth century and is first written of there in 1388; the earliest Chinese pieces that can be dated are of the reign of the Xuande Emperor, 1425 to 1435"
+    class: first-date
+    missing: "the date an art or a craft first appeared in a place; a subject that is no building has no period of its own"
+  - fact: "The craft of cloisonné was put on China's national list of living heritage in 2006"
+    class: product-label
+    missing: "a state's list of traditional crafts, and when a craft was put on it"
+notes: |
+  Bowls, vases and bracelets of copper covered with fine wire. The wire is bent into flowers and clouds and fixed to the metal, the little cells between are filled with coloured enamel, and the piece is fired and polished. Blue is the colour of most of them.
+  The Chinese name means "blue of Jingtai", after the emperor of 1450 to 1457. The word for blue is held to be a slip for that for enamel, which sounds alike. The city's guide has the craft begin in his reign, but the pieces of Xuande are older, and the Chinese article has a few of the Yuan in the palace museums of Beijing and Taipei; the English one knows none that is surely so old. The way of working came from the West, from Byzantium or the lands of Islam, and connoisseurs at first held it to be foreign and to the taste of women. For a long time it was made for the palace alone; the craft came out among the people in the nineteenth century, and is counted among the Eight Arts of Beijing. Today it is made mainly in Beijing and Shenzhen.
+  The Beijing Enamel Factory in the Dongcheng district, with its museum, is where the city sends visitors who want to see it. In May 2025 the factory opened a branch by the Forbidden City, on the second floor of 26 Donghuamen Street, with over a hundred pieces, things to buy and a table where a visitor lays in the colours. Neither house has a file.
+  The item and the articles are of the technique in the whole world.

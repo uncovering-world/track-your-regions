@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mutton-hotpot
+ids: {wikidata: Q6038708}
+statements:
+  name: Mutton hotpot
+  alias: [Instant-boiled mutton, Shuan yangrou, 涮羊肉, shuàn yángròu, 涮锅子]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/涮羊肉", note: "\"popular in Beijing and the country round it\""}
+  held_at:
+    - {value: donglaishun, source: "https://xinwen.bjd.com.cn/content/s6b0ec5e6d5de4aef0111459f.html", note: "the best-known of the old houses, by the Chinese article"}
+    - {value: niujie, source: "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm", note: "at Jubaoyuan"}
+    - {value: ghost-street, source: "https://news.bjd.com.cn/2025/08/14/11271027.shtml"}
+    - {value: shichahai, source: "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html", note: "at Ya'er Liji, 2A Ya'er Hutong, a halal house of 1942, in September 2024"}
+  season_rule: {value: "Eaten all year today; it was a dish for the cold of winter", source: "https://en.wikipedia.org/wiki/Instant-boiled_mutton"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Instant-boiled_mutton"
+  picture: "Instant-boiled mutton hot pot at Yangfang Shengli (20200111153612).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Instant-boiled_mutton"
+  - "https://zh.wikipedia.org/wiki/涮羊肉"
+  - "https://en.wikivoyage.org/wiki/Beijing"
+  - "https://xinwen.bjd.com.cn/content/s6b0ec5e6d5de4aef0111459f.html"
+  - "https://news.bjd.com.cn/2025/08/14/11271027.shtml"
+  - "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm"
+  - "https://www.chinahighlights.com/beijing/food-restaurant.htm"
+  - "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html"
+unmodelled:
+  - fact: "Meat dipped in boiling broth, mutton too, is described by the scholar Lin Hong in the Song dynasty; under its name of today the dish is in the records only since the Qing"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Mutton hotpot is served in a great many houses of Beijing, most of them halal"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+  - fact: "The mutton hotpot of Donglaishun was put on China's national list of living heritage in 2008"
+    class: product-label
+    missing: "a state's list of protected crafts, and when a dish was put on it"
+notes: |
+  A copper pot with a chimney of burning charcoal stands on the table. One dips slices of mutton as thin as paper in the boiling water until the colour turns, 8 to 10 seconds by a guide, and then in a sauce of sesame paste, chive flowers and fermented bean curd.
+  The broth is plain, water with spring onion and ginger, quite unlike the hot one of Sichuan. The meat comes first, then tripe, cabbage, bean curd and noodles of mung bean; sesame bread and pickled garlic go with it.
+  A legend has Kublai Khan's cook invent it in the middle of a battle. The English article finds little behind the story.
+  It was on the table at the great feasts which the emperors Kangxi and Qianlong gave to a thousand old men, and came from there to the city's eating houses, by the Chinese article.
+  A guide counts 200 to 300 yuan a table and advises to book.
+  Japan's shabu-shabu was made after this dish in 1952, with beef.
+  Wikivoyage has the dish come from the Manchu.

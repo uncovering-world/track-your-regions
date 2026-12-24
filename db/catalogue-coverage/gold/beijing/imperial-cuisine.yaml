@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: imperial-cuisine
+ids: {wikidata: Q3431817}
+statements:
+  name: Imperial cuisine
+  alias: [Chinese imperial cuisine, 宫廷菜]
+  shape: none
+  is_class: true
+  placed_in: {value: China > Beijing, source: "https://en.wikipedia.org/wiki/Chinese_imperial_cuisine", note: "the cooking of the emperors of all China; its two best-known restaurants are in Beijing"}
+  held_at:
+    - {value: fangshan-restaurant, source: "https://news.bjd.com.cn/2025/08/13/70001606.shtml", note: "founded in 1925 by cooks of the palace"}
+    - {value: summer-palace, source: "https://news.bjd.com.cn/2025/03/04/11085329.shtml", note: "at Tingliguan, a small theatre of the Empress Dowager Cixi. In March 2025 it was about to be repaired, and no page read tells whether it serves in 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chinese_imperial_cuisine"
+  picture: {value: "Kidney bean rolls and Pease Pudding.jpg", note: "two of the sweets of the palace, in Beijing in 2019"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chinese_imperial_cuisine"
+  - "https://zh.wikipedia.org/wiki/仿膳饭庄"
+  - "https://news.bjd.com.cn/2025/08/13/70001606.shtml"
+  - "https://news.bjd.com.cn/2025/03/04/11085329.shtml"
+unmodelled:
+  - fact: "Several restaurants of Beijing cook dishes of the palace"
+    class: one-of-many-places
+    missing: "a cuisine served at an open set of places, of which held_at names only those with a file"
+  - fact: "The craft of Fangshan, the table of the Qing court, was put on China's national list of living heritage in 2011"
+    class: product-label
+    missing: "a state's list of protected crafts, and when a dish was put on it"
+notes: |
+  The table of the emperors, made from the best the whole country had to send, above all in the manner of Shandong and Jiangsu. It asks for rare things, long work and beauty on the plate.
+  What a visitor eats is that of the Qing: at Fangshan in Beihai Park the most wanted are the four quick-fried dishes of pork fillet, kidney, fish and prawns, and four sweets, small corn cones, sesame buns, pea cake and kidney-bean rolls.
+  The great Manchu-Han banquet was first brought back at Fangshan in 1979. It is no longer served whole, as some of its animals are now protected.
+  The feast of long life of Tingliguan was put on the city's list of living heritage in 2009. Its theatre was built anew in 1892; Cixi watched plays there until a greater stage was ready in 1894.

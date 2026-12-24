@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: luzhu-huoshao
+ids: {wikidata: Q10910138}
+statements:
+  name: Luzhu huoshao
+  alias: [Pork offal stew with bread, 卤煮火烧, 卤煮, lúzhǔ huǒshāo]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/卤煮火烧", note: "\"a dish that only Beijing has\", from Nanheng Street in the south of the city"}
+  held_at:
+    - {value: qianmen-street, source: "https://www.chinahighlights.com/beijing/food-restaurant.htm", note: "at Chenji, in the lane Langfang Ertiao"}
+    - {value: ghost-street, source: "https://news.bjd.com.cn/2025/08/14/11271027.shtml"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Luzhu_huoshao"
+  picture: "Luzhu Huoshao (20191024192103).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Luzhu_huoshao"
+  - "https://zh.wikipedia.org/wiki/卤煮火烧"
+  - "https://www.chinahighlights.com/beijing/food-restaurant.htm"
+  - "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm"
+  - "https://news.bjd.com.cn/2025/08/14/11271027.shtml"
+  - "https://xinwen.bjd.com.cn/content/s6848e78be4b0bd64e2df7590.html"
+unmodelled:
+  - fact: "Many houses in Beijing serve luzhu huoshao"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+  - fact: "The palace stew from which it is said to come is laid to Zhang Dongguan, a cook of the Qianlong Emperor"
+    class: attributed-maker
+    missing: "a maker of a dish known by legend alone"
+notes: |
+  A bowl of pork lung and gut, bean curd and flat bread, all stewed in one dark spiced broth and cut up at the counter; garlic, chilli, chive flowers and coriander go on top. It has a strong smell; the English article holds that one well made should not stink.
+  By tradition it is the poor man's copy of a dish of the palace, belly of pork in a broth of spices and medicinal herbs, which a cook made for the Qianlong Emperor on his journey to the south. Who could not pay for the belly took the offal. The writer Cui Daiyuan calls it "a food that allows the poor people to satisfy their cravings".
+  The Chinese article names Xiaochang Chen, Luzhu Zhang and the house at Beixinqiao as the known ones. A guide counts 15 to 25 yuan a bowl.
+  Around Qianmen many new shops write "a hundred years" on their signs. The city's paper found in 2025 that two such names were trademarks of 2019 and 2021, held at an address in Hebei.

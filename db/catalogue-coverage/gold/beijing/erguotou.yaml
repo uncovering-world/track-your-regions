@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: erguotou
+ids: {wikidata: Q3056190}
+statements:
+  name: Erguotou
+  alias: [Beijing erguotou, 二锅头, èrguōtóu]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://en.wikipedia.org/wiki/Erguotou", note: "made mainly in and round Beijing"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Erguotou"
+  picture: "Red Star Erguotou on shelves (20200202160825).jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Erguotou"
+  - "https://zh.wikipedia.org/wiki/二锅头"
+  - "https://zh.wikipedia.org/wiki/红星二锅头"
+  - "https://zh.wikipedia.org/wiki/牛栏山二锅头"
+  - "https://xinwen.bjd.com.cn/content/s6892ca4fe4b0aabe0a04a194.html"
+  - "https://en.wikivoyage.org/wiki/Beijing"
+  - "https://news.bjd.com.cn/2025/02/21/11074452.shtml"
+unmodelled:
+  - fact: "The way of distilling erguotou was found in 1680 by the Chinese article on Red Star and in the 1680s by the English one, in the middle of the Qing by that on the drink; bottles have carried the name since 1949"
+    class: first-date
+    missing: "when a drink was first made; construction is a building's period, and a drink has no field for its beginning"
+  - fact: "The three Zhao brothers of the distillery Yuanshenghao outside Qianmen are held to have found it"
+    class: attributed-maker
+    missing: "the makers of a drink, known by tradition"
+  - fact: "Shops and eating houses all over Beijing sell erguotou"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places"
+  - fact: "The craft of Beijing's erguotou was put on China's national list of living heritage in 2008"
+    class: product-label
+    missing: "a state's list of protected crafts, and when a drink was put on it"
+notes: |
+  A clear, strong spirit of sorghum, mostly 44 to 56 percent, and the everyday drink of the city: cheap, sharp and sold in every corner shop.
+  The name is older than the bottle: a poet of the Qing, Wu Yanqi, already praises "erguotou". It means "head of the second pot". The still was cooled with pots of cold water, and what ran off under the first and the third tasted rough; only the middle was kept.
+  Two makers lead. Red Star was put together on 6 May 1949 from 12 old distilleries, Yuanshenghao among them, to make a spirit for the founding of the People's Republic; that September it brought out the first bottled spirit under the name of erguotou. In 1981 it gave up the sole right to the word. Niulanshan, in the Shunyi district, was formed in 1952 from four distilleries.
+  Both show their craft to visitors. Red Star opened two museums on 28 September 2011, one at its works in Huairou, the other at 40 Liangshidian Street by Qianmen, where Yuanshenghao stood; Niulanshan opened its own in 2023. A paper of February 2025 names the one at Qianmen among the museums to visit; no page read tells whether the one in Huairou is open.

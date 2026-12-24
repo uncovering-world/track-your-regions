@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: douzhi
+ids: {wikidata: Q1074698}
+statements:
+  name: Douzhi
+  alias: [Douzhir, Fermented mung bean juice, 豆汁, 豆汁儿, dòuzhī]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/豆汁", note: "\"a food that only Beijing has\""}
+  held_at: {value: nanluoguxiang, source: "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm", note: "at Yin San Douzhi"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Douzhi"
+  picture: "Douzhir at Huguosi Snacks, Beijing (20180728170403).jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Douzhi"
+  - "https://zh.wikipedia.org/wiki/豆汁"
+  - "https://xinwen.bjd.com.cn/content/s6800da2fe4b068c68f127f73.html"
+  - "https://xinwen.bjd.com.cn/content/s69ed8482e4b0cd719ea1245d.html"
+  - "http://www.news.cn/book/20250314/5222059bb32844a498ff120f98b189b2/c.html"
+  - "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm"
+  - "https://www.chinahighlights.com/beijing/food-restaurant.htm"
+unmodelled:
+  - fact: "Douzhi was drunk under the Liao and the Song by the English article, which counts over 300 years of records"
+    class: first-date
+    missing: "a drink's first recorded date; a drink has no field for when it was first made or named"
+  - fact: "Snack houses all over Beijing sell douzhi"
+    class: one-of-many-places
+    missing: "a drink served at an open set of places, of which held_at names only those with a file"
+  - fact: "The custom of drinking douzhi was put on Beijing's list of living heritage in 2007"
+    class: product-label
+    missing: "a city's list of protected crafts, and when a drink was put on it"
+notes: |
+  A grey-green, sour, warm drink, and the test of a visitor: "Who has not drunk douzhi has not been to Beijing," the writer Wang Zengqi says. It is what is left when starch for noodles is taken from mung beans, fermented and then slowly boiled. It smells of something gone off.
+  One drinks it hot, with crisp fried rings, jiaoquan, and threads of salted vegetable, a bite of each in turn; the salt covers the sour. The three came to 5.5 yuan at a house in the lanes in April 2026.
+  Laociqikou stands opposite the north gate of the Temple of Heaven. A paper of April 2025 says that it makes a milder one for visitors and sells small bottles to try; a guide finds it stronger than that of Yin San. The guide counts 3 to 6 yuan a bowl. The old customers come early.
+  It was the drink of poor and rich alike. A respectable man who ate at a street stall was laughed at, but not if he drank douzhi. Under Qianlong it came to the emperor's kitchen.
+  The Chinese article says that beyond sight of the city wall nobody sold it, and that many of its shops went when the old quarters were pulled down from the 1990s.

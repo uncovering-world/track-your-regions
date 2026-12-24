@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: donkey-burger
+ids: {wikidata: Q5296220}
+statements:
+  name: Donkey burger
+  alias: [Donkey huoshao, Lürou huoshao, 驴肉火烧, lǘròu huǒshāo]
+  shape: none
+  placed_in: {value: China > Hebei, source: "https://zh.wikipedia.org/wiki/驴肉火烧", note: "from two towns of it: Xushui in Baoding and Hejian in Cangzhou; popular in North China"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Donkey_burger"
+  picture: {value: "Donkey sandwich, Baoding style (20160310111719).jpg", note: "taken in Baoding"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Donkey_burger"
+  - "https://zh.wikipedia.org/wiki/驴肉火烧"
+  - "https://www.chinahighlights.com/beijing/food-restaurant.htm"
+unmodelled:
+  - fact: "The donkey burger is traced to the Ming dynasty"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+  - fact: "The donkey burger is a food of Hebei that a traveller in Beijing expects"
+    class: belongs-elsewhere
+    missing: "a dish of a neighbouring province that a city's travellers expect: placed there it is not listed in Beijing, and placing it in Beijing too would claim it as Beijing's"
+  - fact: "Several houses in Beijing sell donkey burgers"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places"
+notes: |
+  Tender donkey meat, chopped, in a crisp flat bread, with green chilli if one likes. In the way of Baoding the bread is round and the meat hot; in that of Hejian the bread is a rectangle and hot and the meat cold.
+  "In heaven dragon meat, on earth donkey meat," the saying goes in Hebei.
+  Donkeys have become few and the meat dear, and some shops mix in cheaper horse. A newspaper of Hong Kong wrote in January 2018 of a warning by the authorities that a donkey burger might be horse, pig or mule.
+  A guide counts 10 to 15 yuan each.
+  A tale tells of a quarrel between the shipping guild of the town of Caohe and the smugglers of salt. The smugglers took to the road, and the boatmen fell on them, killed their donkeys and ate them.

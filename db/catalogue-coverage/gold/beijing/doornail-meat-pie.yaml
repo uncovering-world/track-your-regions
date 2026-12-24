@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: doornail-meat-pie
+ids: {wikidata: Q10564738}
+statements:
+  name: Doornail meat pie
+  alias: [Mending roubing, 门钉肉饼, 门丁肉饼]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/门钉肉饼"}
+  wikipedia_url: "https://zh.wikipedia.org/wiki/门钉肉饼"
+  picture: {value: "Mending Roubing at Xiangyunxuan, Niujie (20220923175329).jpg", note: "at a house in Niujie in September 2022, by the title of the picture"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/门钉肉饼"
+  - "https://www.chinahighlights.com/beijing/food-restaurant.htm"
+  - "https://news.bjd.com.cn/2023/07/22/10504139.shtml"
+  - "https://english.beijing.gov.cn/consuminginbeijing/mostpopular/202509/t20250930_4215008.html"
+  - "https://www.chinahighlights.com/beijing/food/food-streets-in-beijing.htm"
+unmodelled:
+  - fact: "Snack houses all over Beijing serve doornail meat pies"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, none of which has a file for held_at to name"
+notes: |
+  A small fat pie, about 5 centimetres across and 3 high, fried golden and filled with beef and spring onion. It looks like the round studs on an old city gate, hence the name.
+  Eat it hot, for beef fat sets fast, but carefully: the juice inside scalds. Poke a hole, let the steam out, sip the broth, and put a little vinegar on it. Some shops begin selling only at half past ten.
+  It is said that a cook of the palace made it for the Empress Dowager Cixi. Asked for its name, he thought of the studs on the palace gate.
+  A guide counts 6 to 10 yuan each and names Baorui, Yinji and Xiangyunxuan; the snack house in Huguosi Street has it as well. The city names Huifeng in the same street, in September 2025, and a paper of July 2023 the halal house Zengshengkui, founded in 1928, in Dafosi East Street.

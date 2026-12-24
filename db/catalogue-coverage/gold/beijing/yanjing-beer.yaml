@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yanjing-beer
+ids: {wikidata: Q2060769}
+statements:
+  name: Yanjing Beer
+  alias: [燕京啤酒, Yānjīng Píjiǔ]
+  shape: none
+  placed_in:
+    - {value: China > Beijing, source: "https://de.wikipedia.org/wiki/Yanjing-Bier", note: "brewed in the Shunyi district"}
+    - {value: China, source: "https://zh.wikipedia.org/wiki/燕京啤酒", note: "sold in the whole country"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beijing_Yanjing_Brewery"
+  picture: "Bottles of normal Yanjing Beer at a restaurant in Beijing (20220313123940).jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beijing_Yanjing_Brewery"
+  - "https://zh.wikipedia.org/wiki/燕京啤酒"
+  - "https://de.wikipedia.org/wiki/Yanjing-Bier"
+  - "https://xinwen.bjd.com.cn/content/s5d4b7fcce4b057be3e91c31d.html"
+  - "https://news.bjd.com.cn/2026/04/03/11668355.shtml"
+unmodelled:
+  - fact: "The brewery was founded in Shunyi in 1980, and its first beer was made on trial on 5 October 1981"
+    class: first-date
+    missing: "when a drink was first made; construction is a building's period, and a brand has no field for its beginning"
+  - fact: "Restaurants and shops all over Beijing sell Yanjing beer"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places"
+notes: |
+  A light, pale, malty lager, the ordinary beer of Beijing's restaurants. The city calls the plain one Pujing.
+  It is named after Yanjing, an old name of Beijing. It began as a small works of Shunyi county and took its name on 13 March 1984. In the 1990s it held the city against the foreign brewers, and by 1995 it had 70 percent of Beijing's market. Since February 1995 it has been served at state banquets in the Great Hall of the People.
+  In 2025 the firm sold 4.05 million kilolitres, 900,000 of them its lighter U8. It sponsored both of Beijing's Olympic Games.
+  The Wikidata item is that of the brewery; none of the beer alone was found.
