@@ -654,6 +654,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     A square given its present form later starts with the square, not with the redesign. Only a destruction
     that a page dates, followed by a rebuilding, splits the period: St Paul Outside the Walls burnt on
     15 July 1823 and was reconsecrated in 1854.
+    A house only damaged keeps one period, as Lisbon's castle and cathedral do after the earthquake of 1 November
+    1755. Where one page has it fallen and another damaged, the owner's word is followed and the note names the other.
   - A thing brought from elsewhere starts when it was set up here: the Lateran obelisk in 1588.
   - It starts at the present site. A temple founded elsewhere and moved, or lapsed and founded again on
     the same ground, starts here; its own beginning is its `founded`, and its earlier house is prose.
@@ -739,6 +741,7 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
 - **Uses, makers and access are stated whole.**
   - A place's earlier uses are written beside its current one: Palazzo Chigi's embassies and ministries
     before the government.
+    A use broken off and taken up again is two uses: Lisbon's National Theatre had no house from its fire of 1964 to 1978.
   - Who was made to work at a place, held in it or driven out of it is told in its notes, in plain words with the
     law and the year, where a page tells it: the 66 slaves of Steenberg in 1735, and the 1500 people moved from Luyolo
     at Simon's Town in 1965, two years before the town was declared white. It is checked as every other claim is.
@@ -765,6 +768,11 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - A maker and a phase go together, both ways. An architect named in a phase's note is a maker, and a maker's
     building is a phase: Richard Paulick and the Berlin State Opera's rebuilding of 1951–1955. The article on
     the building often names them where the article on the institution in it does not.
+  - A maker has one spelling in all of a city's files, since the comparison counts two spellings as two people. Where a
+    page writes the name another way, the note says so: Guilherme Rebelo de Andrade, whom a page spells Rebello,
+    or the tile painter Luís Ferreira, called Ferreira das Tabuletas.
+  - A statue or a monument set up in a street, a square or a garden is a phase of it, with its maker, where a page
+    dates and signs it and it has no file of its own: the war monument on Lisbon's Avenida da Liberdade.
   - A house built for its use states that use too, from the day it opened: an opera house, a museum.
   - A museum in somebody's home is of the kind `historic-houses` too where its rooms are shown as they were lived in.
     Where a page says that nothing in them is of its time, it is not.
@@ -790,6 +798,7 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     Bilgola Beach.
 - **A dish, a drink, a festival and a route are places.** The model calls them so (`concepts.md` § 1).
   - A dish has the shape `none` and is `placed_in` its region.
+    One that belongs to a single town or valley is placed there, not in its country: Sintra's queijadas, the wine of Colares.
   - A dish many countries share lists each country where a page gives it a home, a custom or a way of making. Where the survey
     names one country's own form of a wider family, as Egypt's ta'amiya beside falafel, the file is of that form: it is
     placed only where a page gives the thing that name, and it takes no item of the family.
@@ -835,6 +844,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     The length is what can be walked today, where the track's keeper measures it: 1.8 km of the Te Henga Walkway, whose
     cliffs further south collapsed in 2023. Where nobody has measured the rest, it is the whole trail's as it was opened, and
     the note says so: 77 km of the Hillary Trail.
+    Walking in hills with many paths and no one route is an activity of the shape `none`, `held_at` the hills: the
+    Serra de Sintra.
 - **A person or a book gets no file.** The model holds neither as a record: a place's statement names them
   (`concepts.md`, the row of #1676). A survey line of the form `person` or `title` is skipped in `city.yaml` with that
   reason: Nelson Mandela and his Long Walk to Freedom in Cape Town. What ties the person to a place stands in the
@@ -852,6 +863,7 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   every Sunday morning, the noon cannon fires every day, and abbacchio is eaten above all at Easter.
   A closure of a few days at the New Year is a season rule too, not a `season`: it is opening hours.
   The same holds of a house shut at Christmas each year: a `closure` is a span of its own dates.
+  Its `until` is the day the house opened again.
 - **What the model cannot hold** goes into the file's `unmodelled`: the fact, its class, and what is
   missing, a field, a role, a sort of subject or a rule. Nothing is bent to fit.
   - Each gap names its `class` from `gap-classes.yaml`, whose definitions say what the model lacks in
