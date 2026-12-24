@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jazz-plaza
+ids: {}
+statements:
+  name: Jazz Plaza
+  alias: [Festival Internacional Jazz Plaza, Havana Jazz Festival]
+  shape: none
+  placed_in:
+    - {value: Cuba > Havana, source: "https://www.ecured.cu/Festival_Jazz_Plaza"}
+    - {value: Cuba > Santiago de Cuba Province > Santiago de Cuba, source: "https://www.prensa-latina.cu/2026/02/01/gala-seleccion-de-maestros-cierra-jazz-plaza-en-cuba/", note: "a seat of the festival too, as are Villa Clara and Holguín"}
+  held_at: {value: teatro-nacional-de-cuba, source: "https://www.prensa-latina.cu/2026/02/01/gala-seleccion-de-maestros-cierra-jazz-plaza-en-cuba/", note: "the closing gala, in the Sala Avellaneda, on 1 February 2026"}
+  season: {value: "held:01/02", source: "https://www.prensa-latina.cu/2025/11/07/festival-jazz-plaza-2026-revela-detalles-y-cartel-distintivo/", note: "in the last week of January"}
+  occurrence: {from: "2026-01-25", until: "2026-02-01", source: "https://www.prensa-latina.cu/2026/02/01/gala-seleccion-de-maestros-cierra-jazz-plaza-en-cuba/", note: "the 41st, by a page of its last day; the first day is in https://www.prensa-latina.cu/2025/11/07/festival-jazz-plaza-2026-revela-detalles-y-cartel-distintivo/. The 42nd is announced for 24 to 31 January 2027, by https://www.prensa-latina.cu/2026/11/12/cuba-una-potencia-del-jazz-celebrara-festival/"}
+  picture: {rule: "a band on a stage of the Jazz Plaza festival in Havana", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.ecured.cu/Festival_Jazz_Plaza"
+  - "https://www.prensa-latina.cu/2025/11/07/festival-jazz-plaza-2026-revela-detalles-y-cartel-distintivo/"
+  - "https://www.prensa-latina.cu/2026/01/27/improvisar-la-magia-del-jazz-plaza-en-cuba/"
+  - "https://www.prensa-latina.cu/2026/02/01/gala-seleccion-de-maestros-cierra-jazz-plaza-en-cuba/"
+  - "https://www.prensa-latina.cu/2026/11/12/cuba-una-potencia-del-jazz-celebrara-festival/"
+unmodelled:
+  - fact: "The festival was first held in 1980, in the Casa de la Cultura de Plaza"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The festival plays in theatres and clubs of several cities, most of which have no file"
+    class: one-of-many-places
+    missing: "a venue of a festival that has no file"
+notes: |
+  Eight days of jazz, Cuban and foreign, every January. The name is that of the house where it began, the Casa de la Cultura of the
+  municipality of Plaza.
+  In 2026 more than 1,500 musicians took part, by Prensa Latina. The pianist Frank Fernández opened it and Roberto Fonseca closed it.
+  For January 2027 more than 150 guests from abroad are announced, with concerts in Matanzas, Santa Clara, Camagüey, Holguín and Santiago as well, and for the first time in Mexico. It is to pay homage to dance.
+  No page read gives the price of a ticket. No Wikidata item.

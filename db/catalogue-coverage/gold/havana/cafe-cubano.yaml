@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cafe-cubano
+ids: {wikidata: Q4243624}
+statements:
+  name: Café cubano
+  alias: [Cuban espresso, Cafecito, Cuban coffee]
+  shape: none
+  placed_in:
+    - {value: Cuba, source: "https://en.wikipedia.org/wiki/Cuban_espresso"}
+    - {value: United States > Florida > Miami, source: "https://en.wikipedia.org/wiki/Cuban_espresso", note: "among Cuban Americans"}
+    - {value: United States > Florida > Tampa, source: "https://en.wikipedia.org/wiki/Cuban_espresso", note: "among Cuban Americans"}
+    - {value: United States > Florida > Florida Keys, source: "https://en.wikipedia.org/wiki/Cuban_espresso", note: "among Cuban Americans"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cuban_espresso"
+  picture: {value: "Cafecito Cuban Espresso.jpg", note: "in small cups to share, the way of a colada, in December 2025"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cuban_espresso"
+  - "https://es.wikipedia.org/wiki/Café_cubano"
+  - "https://en.wikivoyage.org/wiki/Cuba"
+  - "https://oncubanews.com/cuba/ciencia-y-cafe-la-estrategia-de-guantanamo-ante-el-desplome-de-la-produccion-nacional/"
+  - "https://en.cibercuba.com/noticias/2026-04-04-u1-e199894-s27061-nid324943-cubanos-ven-cafe-regimen-busca-aumentar"
+  - "https://en.cibercuba.com/noticias/2026-06-06-u1-e208574-s27061-nid331437-funcionarios-cubanos-admiten-colapso-suministro"
+unmodelled:
+  - fact: "Café cubano is drunk all over Cuba, and a traveller in Havana expects it there"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in it, it is not listed in Havana"
+  - fact: "Café cubano is made in homes, cafés and restaurants all over Havana"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places: held_at could name only those with a file, and no page read ties one of them to it"
+notes: |
+  An espresso of a dark roast, sweetened as it is made. The first drops are beaten with the sugar to a creamy foam, the espumita.
+  A moka pot does as well as a machine. A cortadito has steamed milk on it; with a cup of hot milk it is café con leche, the
+  Cuban breakfast; a colada is several shots with small cups to share.
+  In the parts of Florida and elsewhere where many Cubans live, cafés sell it from small street windows, the ventanitas.
+  Coffee has been scarce. Cuba grew 17,100 tonnes in 2021 and 2,600 in 2025, by the state's statistics office as OnCuba told it on 1 December
+  2026; CiberCuba has 11,500 tons for 2021, and a need of 24,000 a year. On the ration book, Havana had been given coffee only
+  once in 2026 by early June, by a minister as CiberCuba tells it.

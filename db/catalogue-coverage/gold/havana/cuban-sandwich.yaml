@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cuban-sandwich
+ids: {wikidata: Q5192125}
+statements:
+  name: Cuban sandwich
+  alias: [Sándwich cubano, Cubano, Mixto, Cuban mix]
+  shape: none
+  placed_in:
+    - {value: United States > Florida > Tampa, source: "https://en.wikipedia.org/wiki/Cuban_sandwich", note: "where its first descriptions come from, of about 1900 and of the cafés of Ybor City and West Tampa; the city's signature sandwich since 2012"}
+    - {value: United States > Florida > Key West, source: "https://en.wikipedia.org/wiki/Cuban_sandwich", note: "the other likely birthplace, by the article"}
+    - {value: United States > Florida > Miami, source: "https://en.wikipedia.org/wiki/Cuban_sandwich", note: "where Cubans in exile brought it; usually without salami"}
+    - {value: Cuba, source: "https://en.wikipedia.org/wiki/Cuban_sandwich", note: "\"born in Cuba and educated in Key West\", in the words of the historian Loy Glenn Westfall"}
+  held_at:
+    - {value: el-floridita, source: "https://www.barfloridita.com/drinks-and-food", note: "of ham, cheese, pork, butter and mustard, at 7.92 US dollars on the card read in December 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cuban_sandwich"
+  picture: {value: "Tampa Cuban sandwich.jpg", note: "at a restaurant of Ybor City in Tampa, in November 2010"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cuban_sandwich"
+  - "https://es.wikipedia.org/wiki/Sándwich_cubano"
+  - "https://en.wikipedia.org/wiki/Cuban_cuisine"
+  - "https://en.wikipedia.org/wiki/Medianoche"
+  - "https://www.barfloridita.com/drinks-and-food"
+unmodelled:
+  - fact: "The Cuban sandwich first appears by its name in descriptions of workers' cafés in Tampa from about 1900"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "The Cuban sandwich is a dish of Cuba and of Florida, which a traveller in Havana looks for by its name"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in it, it is not listed in Havana"
+  - fact: "Sandwiches of ham, pork and cheese are sold in bars and cafés all over Havana"
+    class: one-of-many-places
+    missing: "a dish sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  Ham, roast pork, Swiss cheese, pickles and mustard on Cuban bread, pressed hot. In Tampa Genoa salami goes in as well.
+  Where it was born is disputed. Cuban workers sailed back and forth between the cigar factories of the island and those of Key West and Tampa, and by the English article it is impossible to say exactly when or where it began.
+  Some have it a workers' lunch in Cuba and Key West by the 1860s. Andrew Huse has the older mixtos turn into it at Tampa. The Spanish article
+  gives it to the Cuban towns of Florida, Plant City, Ybor City and Key West. Tampa and Miami quarrel over whose is the real one.
+  Mixto is another name for it, above all in Cuba. The medianoche, "midnight", is its smaller sister on soft sweet bread, likely first eaten late at night in the clubs of Havana.

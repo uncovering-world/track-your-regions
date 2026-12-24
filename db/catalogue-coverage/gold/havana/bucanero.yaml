@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bucanero
+ids: {wikidata: Q1056400}
+statements:
+  name: Bucanero
+  alias: [Bucanero Fuerte, Cerveza Bucanero, Cubanero]
+  shape: none
+  placed_in:
+    - {value: Cuba > Holguín Province > Holguín, source: "https://es.wikipedia.org/wiki/Cervecería_Bucanero_S.A.", note: "where it is brewed"}
+    - {value: Cuba, source: "https://de.wikipedia.org/wiki/Cervecería_Bucanero"}
+  held_at:
+    - {value: paladar-san-cristobal, source: "https://www.alamesacuba.com/en/la-habana/restaurant/san-cristobal", note: "on its card by the guide A la Mesa, whose page bears no date. Whether the house is open in December 2026 is not known"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Cervecería_Bucanero_S.A."
+  picture: {value: "Bucanero (6386283487).jpg", note: "a bottle of Bucanero Fuerte, in November 2011"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Cervecería_Bucanero_S.A."
+  - "https://de.wikipedia.org/wiki/Cervecería_Bucanero"
+  - "https://en.wikivoyage.org/wiki/Cuba"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/san-cristobal"
+  - "https://translatingcuba.com/in-holguin-cuba-unlimited-beer-for-leaders-and-their-relatives-amid-blackouts-and-shortages/"
+unmodelled:
+  - fact: "Bucanero is brewed at Holguín and drunk in all Cuba, and a traveller in Havana expects it there"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in it, it is not listed in Havana"
+  - fact: "Bucanero is sold in bars, restaurants and shops all over Havana"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  The stronger and darker beer of the brewery that makes Cristal too, and by Wikivoyage the one that Cubans like better. Bucanero Fuerte has 5.4 % alcohol by the German article and 5.5 % by
+  Wikivoyage; Bucanero Max, brought out in 2006, has 6.5 %. In Europe it is sold as Cubanero.
+  The brewery at Holguín was built in 1988 with East German machinery, by the German article, and at first made only the beer Mayabe; the Spanish one has the firm founded on 24
+  October 1990. Since May 1997 it has been a joint company of the Cuban state with a foreign brewer, today AmBev of the AB InBev group.
+  In the first half of 2014 it stood still for some months for want of malt. In July 2025 it had hardly any production, since power cuts stopped the
+  pumping of water too, by a source of 14ymedio in Holguín.

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: paladar-dining
+ids: {wikidata: Q7126351}
+statements:
+  name: Eating in a paladar
+  alias: [Paladar, Paladares, Private restaurant]
+  shape: none
+  is_class: true
+  placed_in: {value: Cuba, source: "https://en.wikipedia.org/wiki/Paladar"}
+  held_at:
+    - {value: la-guarida, source: "https://www.alamesacuba.com/en/la-habana/restaurant/la-guarida", note: "by the guide A la Mesa, whose page bears no date. Whether the house is open in December 2026 is not known"}
+    - {value: paladar-san-cristobal, source: "https://www.alamesacuba.com/en/la-habana/restaurant/san-cristobal", note: "by the same guide, undated. Whether the house is open in December 2026 is not known"}
+    - {value: dona-eutimia, source: "https://www.alamesacuba.com/en/la-habana/restaurant/dona-eutimia", note: "by the same guide, undated; a meal is 8 to 14 US dollars. Whether the house is open in December 2026 is not known"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Paladar"
+  picture: {value: "Paladar Torresmon (Havana) (22508072733).jpg", note: "one in Havana, in May 2015"}
+kinds:
+  food-experiences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Paladar"
+  - "https://es.wikipedia.org/wiki/Paladar_(Cuba)"
+  - "https://oncubanews.com/cuba/economia/el-sector-privado-cubano-bajo-nuevas-reglas-del-juego/"
+  - "https://www.14ymedio.com/cuba/gas-electricidad-cocinas-habana-vieja_1_1133237.html"
+  - "https://www.gov.uk/foreign-travel-advice/cuba"
+  - "https://en.wikivoyage.org/wiki/Cuba"
+  - "https://en.wikivoyage.org/wiki/Havana"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/la-guarida"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/san-cristobal"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/dona-eutimia"
+unmodelled:
+  - fact: "Small private restaurants were first licensed in Cuba in the reforms of 1993"
+    class: first-date
+    missing: "the time a custom began; a custom that is no building states no stood"
+  - fact: "Paladares are found all over Cuba, and a traveller in Havana expects to eat in one there"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in it, it is not listed in Havana"
+  - fact: "Paladares are found all over Havana"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  A private restaurant, at first a few tables in a family's home. The word is Spanish and Portuguese for "palate": it was the name of the
+  restaurants run by the heroine of the Brazilian soap opera Vale Tudo, which Cuban television showed in the early 1990s.
+  The first ones might have no more than 12 chairs, only the family to work in them, and no red meat or lobster on the card. The reform of 2010 and
+  2011 let them have up to 50 seats and hired staff, and sell both, by OnCuba. Some have become restaurants with trained chefs.
+  Bring cash. Wikivoyage says that they never take cards, and by the British government's advice, current on 24 December 2026, Visa and
+  Mastercard are not accepted in Cuba at all, and US dollars and euros are widely taken. Wikivoyage also tells of one in Centro Habana that added a service charge which its menu gave only in Spanish.
+  The kitchens suffer from the shortages. On Saturday 14 November 2026 the gas failed as well as the light in Old Havana: many restaurants and cafés did not open, and some
+  sold only drinks and sandwiches, by 14ymedio.

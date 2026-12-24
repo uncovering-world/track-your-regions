@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pizza-de-la-calle
+ids: {}
+statements:
+  name: Street pizza
+  alias: [Pizza de la calle, Cuban pizza]
+  shape: none
+  placed_in: {value: Cuba, source: "https://en.cibercuba.com/noticias/2026-10-09-u1-e199894-s27061-nid342369-cuanto-cuesta-pizza-cuba-comida-popular-lujo"}
+  picture: {value: "The pizza queue, Havana (14130796276).jpg", note: "a queue for pizza in Havana, in May 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.cibercuba.com/noticias/2026-10-09-u1-e199894-s27061-nid342369-cuanto-cuesta-pizza-cuba-comida-popular-lujo"
+  - "https://en.cibercuba.com/noticias/2026-11-21-u1-e199291-s27061-nid346268-padre-cubano-precio-pizzas-cuanto-tendre-sacrificar"
+  - "https://oncubanews.com/cuba/sociedad-cuba/poblacion/breve-historia-personal-de-la-pizza-napolitana/"
+  - "https://havanatimes.org/opinion/street-food-in-cuba-for-here-or-to-go/"
+unmodelled:
+  - fact: "Street pizza is eaten all over Cuba, and a traveller in Havana meets it there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in it, it is not listed in Havana"
+  - fact: "Street pizza is sold from windows, stands and small pizzerias all over Havana"
+    class: one-of-many-places
+    missing: "a food sold at an open set of places: held_at could name only those with a file, and no page read ties one of them to it"
+notes: |
+  A thick round of dough for one, with a sweetish red sauce and cheese, eaten in the hand.
+  State pizzerias sold it cheaply until the early 1990s, in the memory of OnCuba's writer. In the crisis of the 1990s private cooks were licensed to sell it, at 5 and then 10 Cuban pesos, by OnCuba. It was for decades the cheapest street food there was.
+  In October 2026 it cost some 300 or 400 pesos at a stand in Havana, by CiberCuba. In November a father paid 600 where he had paid 400 a
+  week before. A pizza in a private restaurant could come to 6,000 or 7,000 pesos.

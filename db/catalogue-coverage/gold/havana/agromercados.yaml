@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: agromercados
+ids: {}
+statements:
+  name: Agromercados
+  alias: [Agromercado, Farmers' markets]
+  shape: none
+  is_class: true
+  placed_in: {value: Cuba, source: "https://en.wikivoyage.org/wiki/Cuba"}
+  held_at: {value: vedado, source: "https://en.cibercuba.com/noticias/2026-04-28-u1-e42839-s27061-nid327439-asi-estan-precios-mercado-19-b-habana", note: "at the corner of Calle 19 and Calle B, in April 2026; and at Calle 17 and Calle K, photographed on 17 November 2026"}
+  access: {value: open, source: "https://en.cibercuba.com/noticias/2026-04-28-u1-e42839-s27061-nid327439-asi-estan-precios-mercado-19-b-habana", note: "the market at Calle 19 and Calle B, selling in April 2026"}
+  picture: {value: "Agromercado 17 y K Vedado Havana market stall 2026-11-17.jpg", note: "at 17 and K in Vedado, on 17 November 2026"}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Cuba"
+  - "https://en.cibercuba.com/noticias/2026-04-28-u1-e42839-s27061-nid327439-asi-estan-precios-mercado-19-b-habana"
+  - "https://en.cibercuba.com/noticias/2025-03-25-u1-e199370-s27061-nid299540-mango-500-pesos-estos-son-precios-mercado-caro-cuba"
+  - "https://commons.wikimedia.org/wiki/File:Agromercado_17_y_K_Vedado_Havana_market_stall_2026-11-17.jpg"
+  - "https://commons.wikimedia.org/wiki/File:Agromercado_17_y_K_Vedado_Havana_onions_and_peppers_prices_2026-11-17.jpg"
+  - "https://commons.wikimedia.org/wiki/File:Agromercado_17_y_K_Vedado_Havana_butcher_2026-11-17.jpg"
+unmodelled:
+  - fact: "Farmers' markets are held all over Cuba, and a traveller in Havana goes to see one there"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in it, it is not listed in Havana"
+  - fact: "Havana has many agromercados, of which none has a file of its own"
+    class: one-of-many-places
+    missing: "markets at an open set of places; held_at states its venues whole, and can name only the quarter two of them are in"
+notes: |
+  The markets where the growers' fruit, vegetables and meat are sold for profit, dearer than the state's shops, where Cubans buy on the ration book.
+  The one at Calle 19 and Calle B in Vedado is among the best stocked in Havana, and the dearest, by CiberCuba. Its sellers do not like to be
+  filmed, the paper wrote in March 2025, when mango cost 500 pesos a pound and lemons 600. In April 2026 bananas and tomatoes were at 200 and 250.
+  At Calle 17 and Calle K, on 17 November 2026, onions cost 850 pesos a pound, bell peppers 550, and pork ribs, shoulder, leg or loin 1,900, by the
+  pictures on Commons. The average wage was 6,930 pesos a month in 2025.
+  Prices are given by the pound, in Cuban pesos. No page read gives the days and hours of a market, or how else one may pay there. No Wikidata item.

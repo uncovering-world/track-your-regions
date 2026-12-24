@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lechon-asado
+ids: {}
+statements:
+  name: Lechón asado
+  alias: [Cuban roast pork, Puerco asado]
+  shape: none
+  placed_in: {value: Cuba, source: "https://www.ecured.cu/Lechón_asado"}
+  held_at:
+    - {value: la-bodeguita-del-medio, source: "https://www.excelenciascuba.com/generales/la-bodeguita-del-medio-sigue-siendo-un-icono-cultural-de-la-habana", note: "on its menu, by a page of April 2026"}
+    - {value: dona-eutimia, source: "https://www.alamesacuba.com/en/la-habana/restaurant/dona-eutimia", note: "sliced, with Creole sauce, on its card by the guide A la Mesa, whose page bears no date. Whether the house is open in December 2026 is not known"}
+  season_rule: {value: "above all on 24 and 31 December", source: "https://en.cibercuba.com/noticias/2026-12-23-u1-e199291-s27061-nid348963-precio-cerdo-cuba-convierte-cena-fin-ano-lujo"}
+  picture: {value: "Pig Roast - Flickr - Dick Culbert.jpg", note: "a pig on the spit in eastern Cuba, in March 2016"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.ecured.cu/Lechón_asado"
+  - "https://www.ecured.cu/Puerco_asado"
+  - "https://en.wikipedia.org/wiki/Lechon"
+  - "https://en.cibercuba.com/noticias/2026-12-23-u1-e199291-s27061-nid348963-precio-cerdo-cuba-convierte-cena-fin-ano-lujo"
+  - "https://diariodecuba.com/economia/1797377233_70280.html"
+  - "https://www.excelenciascuba.com/generales/la-bodeguita-del-medio-sigue-siendo-un-icono-cultural-de-la-habana"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/dona-eutimia"
+unmodelled:
+  - fact: "Lechón asado is the feast dish of all Cuba, which a traveller in Havana expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in it, it is not listed in Havana"
+  - fact: "Lechón asado is roasted at home and served in restaurants all over Havana"
+    class: one-of-many-places
+    missing: "a dish met at an open set of places, of which held_at names only those with a file"
+notes: |
+  Pork steeped, best from the day before, in mojo of sour orange, garlic, oregano and cumin, then roasted in the oven, on a spit or over a grill.
+  Rice with beans and cassava go with it. In some parts of the country it is roasted plain and seasoned at the table.
+  It is the dish of Christmas Eve and New Year's Eve. In December 2026 many could not pay for it: on the eve of the 24th a pound of leg cost 2,900 Cuban pesos in Havana and
+  a pound of loin or shoulder 2,500, by CiberCuba, which puts the lowest monthly wage at 3,210.
+  Spain, Portugal, the Philippines and other countries have roast sucking pigs of their own, some under the same name.

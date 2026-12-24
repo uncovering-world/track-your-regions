@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cuban-rum
+ids: {}
+statements:
+  name: Cuban rum
+  alias: [Ron cubano, Light Cuban rum]
+  shape: none
+  placed_in:
+    - {value: Cuba, source: "https://oncubanews.com/cuba/economia/por-que-es-bueno-el-ron-cubano"}
+    - {value: Cuba > Santiago de Cuba Province > Santiago de Cuba, source: "https://www.cibercuba.com/noticias/2022-12-01-u1-e199370-s27061-unesco-declara-patrimonio-cultural-inmaterial-humanidad", note: "where the light rum began, by the page"}
+  held_at:
+    - {value: museo-del-ron-havana-club, source: "https://www.acn.cu/cultura/se-alza-museo-del-ron-havana-club-con-su-quinto-world-travel-awards", note: "the brand's own house; its afternoons of rum were announced for Wednesdays and Fridays from 15:00 to the end of December 2026"}
+  picture: {value: "2023 Havana Club Añejo 7 Años (1).jpg", note: "a bottle of the Cuban Havana Club, aged seven years, in July 2023"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://oncubanews.com/cuba/economia/por-que-es-bueno-el-ron-cubano"
+  - "https://oncubanews.com/cuba/en-busca-del-cambio-generacional-en-el-saber-hacer-de-los-maestros-del-ron-cubano/"
+  - "https://www.cibercuba.com/noticias/2022-12-01-u1-e199370-s27061-unesco-declara-patrimonio-cultural-inmaterial-humanidad"
+  - "https://www.ecured.cu/Cuba_Ron"
+  - "https://en.wikipedia.org/wiki/Havana_Club"
+  - "https://es.wikipedia.org/wiki/Havana_Club"
+  - "https://www.thespiritsbusiness.com/?p=914757"
+  - "https://www.acn.cu/cultura/se-alza-museo-del-ron-havana-club-con-su-quinto-world-travel-awards"
+  - "https://en.wikivoyage.org/wiki/Cuba"
+unmodelled:
+  - fact: "\"Cuba\" is a protected designation of origin for rum, granted by the Cuban state in 2010 (Regulation 343)"
+    class: product-label
+    missing: "a protected name of a drink, and when it was granted"
+  - fact: "The light rum of Cuba goes back to 1862, when Facundo Bacardí set up a small distillery near the harbour of Santiago de Cuba"
+    class: first-date
+    missing: "when a drink was first made; construction is a building's period, and a drink has no field for its beginning"
+  - fact: "Cuban rum is a product of the whole country, which a traveller in Havana expects to taste and to buy there"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in it, it is not listed in Havana"
+  - fact: "Cuban rum is poured in the bars and sold in the shops of all Havana"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  Light rum from the molasses of sugar cane, aged in casks. OnCuba named the chief distilleries in 2014: Santa Cruz del Norte, San José de las Lajas,
+  Cárdenas, Villa Clara and Santiago de Cuba. Havana Club and Santiago de Cuba
+  are its chief brands; Cubay, Varadero, Caney, Legendario, Isla del Tesoro and Arecha are others.
+  "Los saberes de los maestros del ron ligero cubano", what the masters of light rum know, was put on UNESCO's Representative List of the
+  Intangible Cultural Heritage of Humanity on 30 November 2022, for Cuba alone. Nine people held the post by
+  OnCuba in February 2025, with five candidates to follow them.
+  Two rums are called Havana Club. The Arechabala family made the first at Cárdenas from 1934; the Cuban state took their firm without
+  payment in 1960. The Cuban one, made at Santa Cruz del Norte since 1977 and at San José, has been sold abroad with the French firm Pernod
+  Ricard since the 1990s, but not in the United States, because of the embargo. Bacardi, which left Cuba too, bought the family's rights and
+  recipe and has made a Havana Club in Puerto Rico for the United States since 1994, at first little of it and in a few states.
+  Each side calls the name its own. In June 2026 a United States court of appeals let stand the renewal, granted in 2016, of the registration that Cuba has held there since 1976. Bacardi, which
+  calls the trademark stolen, says that a law signed on 1 December 2024 forbids the next renewal, due on 27 June 2026; Cuba's foreign minister calls that law
+  the door to a theft of Cuban trademarks. This paragraph is by The Spirits Business, June 2026. What came of the renewal is not known.

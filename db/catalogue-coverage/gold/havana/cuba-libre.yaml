@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cuba-libre
+ids: {wikidata: Q471753}
+statements:
+  name: Cuba libre
+  alias: [Rum and Coke, Cubalibre]
+  shape: none
+  placed_in:
+    - {value: Cuba > Havana, source: "https://es.wikipedia.org/wiki/Cubalibre", note: "about 1901 or 1902, by the article"}
+    - {value: Cuba, source: "https://en.wikipedia.org/wiki/Rum_and_Coke", note: "in the early 1900s; \"its exact origins are not certain\""}
+  held_at:
+    - {value: el-floridita, source: "https://www.barfloridita.com/drinks-and-food", note: "at 6.25 US dollars, with white rum or, as a cubata, with aged rum, on the card read in December 2026"}
+    - {value: dona-eutimia, source: "https://www.alamesacuba.com/en/la-habana/restaurant/dona-eutimia", note: "on its card by the guide A la Mesa, whose page bears no date. Whether the house is open in December 2026 is not known"}
+    - {value: paladar-san-cristobal, source: "https://www.alamesacuba.com/en/la-habana/restaurant/san-cristobal", note: "by the same guide, undated. Whether the house is open in December 2026 is not known"}
+    - {value: palacio-de-los-marqueses-de-aguas-claras, source: "https://www.alamesacuba.com/en/la-habana/restaurant/el-patio", note: "at El Patio, by the same guide, undated. Whether the house is open in December 2026 is not known"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rum_and_Coke"
+  picture: {value: "Bebida Cuba Libre.jpg", note: "in July 2018"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rum_and_Coke"
+  - "https://es.wikipedia.org/wiki/Cubalibre"
+  - "https://de.wikipedia.org/wiki/Cuba_Libre"
+  - "https://www.barfloridita.com/drinks-and-food"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/dona-eutimia"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/san-cristobal"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/el-patio"
+unmodelled:
+  - fact: "The cuba libre is dated to August 1900 by a sworn statement of 1965, to 1901 or 1902 by the Spanish article, and to 1902 by a story of El Floridita"
+    class: first-date
+    missing: "when a drink was first made; construction is a building's period, and a drink has no field for its beginning"
+  - fact: "The cuba libre is poured in bars and restaurants all over Havana"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places, of which held_at names only those with a file"
+  - fact: "The first cuba libre is given to an American captain of the Signal Corps, Louis Walls, in a bar of Old Havana, and by another story to El Floridita"
+    class: attributed-maker
+    missing: "two rival makers held by tradition: the maker statement would say one of them flatly"
+notes: |
+  Rum and cola on ice, with lime in many recipes. "Free Cuba" was the slogan of the movement for independence. In 1898 the name stood for another drink, water with
+  brown sugar; Coca-Cola first came to Cuba in 1900.
+  Fausto Rodríguez swore in 1965 that he saw the first one poured in a Havana bar in August 1900, when he was a messenger of 14 and an American of
+  the Signal Corps ordered Bacardi rum with Coca-Cola. He worked for Bacardi, which printed his statement in an advertisement, and some doubt
+  him. Another story has it made in 1902 at El Floridita for the anniversary of independence.
+  Since the embargo of the United States, Coca-Cola has been hard to come by in Cuba, where the island's own TuKola takes its place by the English article, and Cuban rum has not been sold in the United States. Cubans in exile
+  call the drink mentirita, a little lie, by the German article.

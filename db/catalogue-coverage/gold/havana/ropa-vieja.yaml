@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ropa-vieja
+ids: {wikidata: Q5371706}
+statements:
+  name: Ropa vieja
+  shape: none
+  placed_in:
+    - {value: Cuba, source: "https://en.wikipedia.org/wiki/Ropa_vieja", note: "\"one of the national dishes\""}
+    - {value: Spain, source: "https://en.wikipedia.org/wiki/Ropa_vieja", note: "where it comes from, by the article"}
+    - {value: Spain > Canary Islands, source: "https://en.wikipedia.org/wiki/Ropa_vieja", note: "with chickpeas and potatoes"}
+    - {value: Nicaragua, source: "https://en.wikipedia.org/wiki/Ropa_vieja", note: "mostly as carne desmenuzada"}
+    - {value: Colombia, source: "https://es.wikipedia.org/wiki/Ropa_vieja", note: "as carne desmechada"}
+    - {value: Venezuela, source: "https://es.wikipedia.org/wiki/Ropa_vieja", note: "as carne mechada"}
+    - {value: Philippines, source: "https://en.wikipedia.org/wiki/Ropa_vieja", note: "with fish sauce"}
+  held_at:
+    - {value: palacio-de-los-marqueses-de-aguas-claras, source: "https://www.alamesacuba.com/en/la-habana/restaurant/el-patio", note: "at El Patio, on its card by the guide A la Mesa, whose page bears no date. Whether the house is open in December 2026 is not known"}
+    - {value: dona-eutimia, source: "https://www.alamesacuba.com/en/la-habana/restaurant/dona-eutimia", note: "the ropa vieja del Chorro, of lamb, the house's specialty by the same guide, undated. Whether the house is open in December 2026 is not known"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ropa_vieja"
+  picture: {value: "Ropa vieja, Cuba (9419809373).jpg", note: "served in Cuba"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ropa_vieja"
+  - "https://es.wikipedia.org/wiki/Ropa_vieja"
+  - "https://de.wikipedia.org/wiki/Ropa_vieja"
+  - "https://en.cibercuba.com/noticias/2024-09-13-u102582-e102582-s32479-nid288369-ropa-vieja-plato-nacional-cuba"
+  - "https://en.cibercuba.com/noticias/2025-03-19-u1-e199370-s32479-nid299161-chef-frances-cocina-plato-ropa-vieja-perfecto"
+  - "https://translatingcuba.com/cubans-are-carnivores-despite-the-scarcity/"
+  - "https://oncubanews.com/cuba/economia/el-sector-privado-cubano-bajo-nuevas-reglas-del-juego/"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/el-patio"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/dona-eutimia"
+unmodelled:
+  - fact: "Ropa vieja was first reported cooked in Cuba in 1857"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Ropa vieja is a dish of all Cuba, which a traveller in Havana expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in it, it is not listed in Havana"
+  - fact: "Ropa vieja is served in restaurants all over Havana"
+    class: one-of-many-places
+    missing: "a dish sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  "Old clothes": beef boiled until soft, pulled into shreds and stewed in tomato with peppers, onion and garlic. Rice, beans and fried plantain go
+  with it.
+  The English article traces it to a stew that the Jews of Spain left on the fire for the Sabbath. It went to the Canary Islands, and settlers from there are
+  thought to have brought it to America. The Spanish article only names it as eaten in Panama, Puerto Rico, Costa Rica, Honduras and Mexico, without a way of their own.
+  Beef is what many Cubans go without. Private restaurants were forbidden to sell it until the reform of 2010 and 2011, by OnCuba, and in 2017 14ymedio
+  called it an ingredient missing from kitchens and prized on the black market. In March 2025 CiberCuba wrote that its old taste seemed almost impossible to have again
+  on the island. In the Special Period, the lean years after the fall of the Soviet Union, lamb or pork stood in for the beef.
+  The same paper finds it more at the centre of the table in Havana and the west than in the east.

@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: habanos
+ids: {wikidata: Q108471343}
+statements:
+  name: Cuban cigars
+  alias: [Habanos, Habano, Havana cigars, Puros]
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: Cuba, source: "https://www.ecured.cu/Habano"}
+    - {value: Cuba > Pinar del Río Province, source: "https://en.wikipedia.org/wiki/Cuban_cigar", note: "where much of the leaf is grown, in the Vuelta Abajo and round Viñales"}
+  held_at:
+    - {value: fabrica-la-corona, source: "https://www.prensa-latina.cu/2025/02/27/historicas-fabricas-de-habanos-en-cuba-punto-de-atencion/", note: "where they are rolled by hand, by a page of 27 February 2025. Whether the factory is open in December 2026 is not known"}
+    - {value: casa-del-habano, source: "https://cubadecentel.com/havanaENG/casa_del_habano/casa_del_habanoENG1.htm", note: "a shop for them with a lounge to smoke in, by a page without a date. Whether the shop is open in December 2026 is not known"}
+    - {value: hotel-conde-de-villanueva, source: "https://www.cubaplusmagazine.com/en/travel/attractions-excursions/conde-villanueva-hostal-haven-cigar-lovers.html", note: "a shop for them in the hotel, by a page without a date. Whether the shop is open in December 2026 is not known"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cuban_cigar"
+  picture: {value: "Bolivar coronas extras.JPG", note: "a cabinet of Bolívar cigars"}
+kinds:
+  regional-crafts: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cuban_cigar"
+  - "https://en.wikipedia.org/wiki/Cohiba_(cigar_brand)"
+  - "https://en.wikipedia.org/wiki/Habanos_S.A."
+  - "https://es.wikipedia.org/wiki/Habanos_S.A."
+  - "https://www.ecured.cu/Habano"
+  - "https://en.wikivoyage.org/wiki/Cuba"
+  - "https://en.wikivoyage.org/wiki/Havana"
+  - "https://diariodecuba.com/cuba/1797267881_70254.html"
+  - "https://en.cibercuba.com/noticias/2026-12-15-u1-e199370-s27061-nid348210-golpe-al-bolsillo-regimen-cubano-habra-festival"
+  - "https://www.prensa-latina.cu/2025/02/27/historicas-fabricas-de-habanos-en-cuba-punto-de-atencion/"
+  - "https://cubadecentel.com/havanaENG/casa_del_habano/casa_del_habanoENG1.htm"
+  - "https://www.cubaplusmagazine.com/en/travel/attractions-excursions/conde-villanueva-hostal-haven-cigar-lovers.html"
+unmodelled:
+  - fact: "\"Habanos\" is a protected denomination of origin, kept for cigars made to strict rules from leaf of certain districts of Cuba"
+    class: product-label
+    missing: "a protected name of a craft, and what may carry it"
+  - fact: "Cigars are a product of the whole of Cuba, which a traveller in Havana expects to see made and to buy there"
+    class: belongs-elsewhere
+    missing: "a craft of a whole country that a city's travellers expect: placed in it, it is not listed in Havana"
+  - fact: "Cuban cigars are sold in shops and hotels all over Havana"
+    class: one-of-many-places
+    missing: "a craft sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  Cigars made in Cuba wholly of Cuban leaf. All habanos are Cuban, but not every Cuban cigar may be called a habano: the name is a protected denomination of
+  origin, and 27 brands have it, among them Cohiba, Montecristo, Partagás, Romeo y Julieta and H. Upmann. One firm sells them all, Habanos S.A., half of
+  it the Cuban state's.
+  Many of the names are used twice. Makers who left Cuba after the Revolution, and firms in the United States, make cigars under them abroad:
+  the General Cigar Company a Cohiba in the Dominican Republic, with no Cuban leaf in it, Altadis U.S.A. a Romeo y Julieta, a Montecristo and an H. Upmann. Cuba holds that it nationalised the brands with the firms; the
+  English article says that the legal ground of this is in question. Over Cohiba
+  the English article has the courts of the United States confirm the name there to General Cigar, which registered it in 1978: the Supreme Court refused to hear the Cuban side on 19 June 2006. On 25
+  February 2015 the same court let a ruling stand by which the Cuban firm Cubatabaco may challenge that registration. How it ended is on no page read.
+  Buy in the state's shops and keep the receipt. Fakes are common on the streets of Old Havana, where sellers tell of a cigar festival today or a cooperative at half the price.
+  By Wikivoyage a visitor may take up to 50 cigars out of Cuba without a receipt, and more only with one.
+  In December 2026 Diario de Cuba told of cigars rationed in shops abroad and of dear prices. The Festival del Habano, held in February since 1999, was put off in February 2026 and called off in
+  July. Habanos S.A. told a French magazine that there will be none in February 2027, and told 14ymedio that it has not made up its mind, by CiberCuba.

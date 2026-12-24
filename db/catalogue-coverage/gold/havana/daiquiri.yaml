@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: daiquiri
+ids: {wikidata: Q917361}
+statements:
+  name: Daiquiri
+  alias: [Daiquirí]
+  shape: none
+  placed_in:
+    - {value: Cuba > Santiago de Cuba Province, source: "https://es.wikipedia.org/wiki/Daiquirí", note: "at the iron mines of Daiquirí, where most accounts have it begin"}
+    - {value: Cuba > Havana, source: "https://en.wikipedia.org/wiki/Daiquiri", note: "where Emilio González and Constantino Ribalaigua refined it and made it popular; El Floridita says that it was invented there"}
+  held_at:
+    - {value: el-floridita, source: "https://www.barfloridita.com/drinks-and-food", note: "nine kinds, each at 6.25 US dollars on the card read in December 2026"}
+    - {value: la-guarida, source: "https://www.alamesacuba.com/en/la-habana/restaurant/la-guarida", note: "on its card by the guide A la Mesa, whose page bears no date. Whether the house is open in December 2026 is not known"}
+    - {value: paladar-san-cristobal, source: "https://www.alamesacuba.com/en/la-habana/restaurant/san-cristobal", note: "on its card by the same guide, undated. Whether the house is open in December 2026 is not known"}
+    - {value: palacio-de-los-marqueses-de-aguas-claras, source: "https://www.alamesacuba.com/en/la-habana/restaurant/el-patio", note: "at El Patio, by the same guide, undated. Whether the house is open in December 2026 is not known"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Daiquiri"
+  picture: {value: "Daiquiri, Floridita bar, Havana, Cuba.jpg", note: "at El Floridita, in October 2008"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Daiquiri"
+  - "https://es.wikipedia.org/wiki/Daiquirí"
+  - "https://de.wikipedia.org/wiki/Daiquiri"
+  - "https://www.barfloridita.com/"
+  - "https://www.barfloridita.com/drinks-and-food"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/la-guarida"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/san-cristobal"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/el-patio"
+unmodelled:
+  - fact: "The daiquiri is attributed to Jennings Cox, an American mining engineer near Santiago de Cuba, and by El Floridita to its barman Constantino Ribalaigua"
+    class: attributed-maker
+    missing: "two rival makers held by tradition: the maker statement would say one of them flatly"
+  - fact: "The daiquiri is dated to the time of the Spanish-American War of 1898"
+    class: first-date
+    missing: "when a drink was first made; construction is a building's period, and a drink has no field for its beginning"
+  - fact: "Daiquiris are mixed in bars and restaurants all over Havana"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  White rum, lime juice and sugar, shaken or crushed with ice. The name is that of a beach and an iron mine near Santiago de Cuba, a word of
+  Taíno origin.
+  Historians widely agree, by the English article, that Jennings Cox, an engineer at the mines, made it at the time of the war of 1898. The Spanish article has him run
+  out of gin with guests at his table, and has a colleague, Giacomo Pagliuchi, give the name. The German one thinks such an invention
+  unlikely, since rum, limes and sugar were long at hand all over the region.
+  Emilio González, of the hotel Plaza, brought it to Havana, and Constantino Ribalaigua of El Floridita made the frozen kind from it, by the
+  Spanish article. The house itself says on its site that the daiquiri was invented at El Floridita, and that Constantino Ribalaigua made the frozen one in 1931. A navy doctor, Lucius W. Johnson, took it to a club in Washington in 1909.
+  Ernest Hemingway drank his double and without sugar, the Papa Doble. The Hemingway special of today has grapefruit juice and maraschino.

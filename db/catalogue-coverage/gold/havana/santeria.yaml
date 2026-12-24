@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santeria
+ids: {wikidata: Q927277}
+statements:
+  name: Santería
+  alias: [Regla de Ocha, Regla Lucumí, Lucumí]
+  shape: none
+  placed_in:
+    - {value: Cuba > Havana, source: "https://en.wikipedia.org/wiki/Santería", note: "it took shape in the towns of western Cuba, and most believers live in the provinces of Havana and Matanzas, though there are communities across the island"}
+    - {value: Cuba > Matanzas Province, source: "https://en.wikipedia.org/wiki/Santería"}
+  held_at:
+    - {value: iglesia-de-nuestra-senora-de-regla, source: "https://havanatimes.org/news/cubans-pray-to-our-lady-of-regla-and-our-lady-of-charity/", note: "on 7 September, for Yemayá, whom believers see in the Virgin of Regla"}
+    - {value: iglesia-de-la-merced, source: "https://oncubanews.com/cuba/devotos-volvieron-a-honrar-a-la-virgen-de-las-mercedes-en-la-habana/", note: "on 24 September, for Obatalá"}
+    - {value: peregrinacion-de-san-lazaro, source: "https://en.cibercuba.com/noticias/2026-12-17-u1-e74-s27061-nid348415-crisis-detiene-fe-miles-cubanos-peregrinan-al-rincon-san", note: "on 16 and 17 December, for Babalú Ayé"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Santería", note: "the public ceremonies and the feasts in churches; much else is kept from those who are not initiated"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Santería"
+  picture: {value: "Museo de Orishas 01.jpg", note: "figures of the saints in the Museo de Orishas in Havana, in December 2019"}
+kinds:
+  intangible-heritage: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Santería"
+  - "https://es.wikipedia.org/wiki/Santería"
+  - "https://de.wikipedia.org/wiki/Santería"
+  - "https://www.ecured.cu/Asociación_Cultural_Yoruba_de_Cuba"
+  - "https://en.cibercuba.com/noticias/2026-01-01-u1-e13-s27061-nid317657-letra-ano-2026-dara-conocer-2-enero-habana-asociacion"
+  - "https://www.directoriocubano.info/cuba/todo-listo-cuba-obatala-virgen-mercedes-24-septiembre/"
+  - "https://havanatimes.org/news/cubans-pray-to-our-lady-of-regla-and-our-lady-of-charity/"
+  - "https://oncubanews.com/cuba/devotos-volvieron-a-honrar-a-la-virgen-de-las-mercedes-en-la-habana/"
+  - "https://en.cibercuba.com/noticias/2026-12-17-u1-e74-s27061-nid348415-crisis-detiene-fe-miles-cubanos-peregrinan-al-rincon-san"
+  - "https://www.prensa-latina.cu/2026/11/06/tambores-de-gabon-y-uganda-aterrizan-en-la-habana/"
+  - "https://www.ecured.cu/Callejón_de_Hamel"
+  - "https://www.ecured.cu/Museo_Municipal_de_Guanabacoa"
+unmodelled:
+  - fact: "Santería took shape in western Cuba in the late 19th century"
+    class: first-date
+    missing: "the time a custom began; a custom that is no building states no stood"
+  - fact: "Santería is practised in house-temples all over Havana"
+    class: one-of-many-places
+    missing: "a custom held at many houses, each with its own days"
+notes: |
+  A living faith that grew up among Africans brought to Cuba as slaves, most of them Yoruba, and their children, together with the Catholicism of the island and, later, Spiritism. Its people call themselves creyentes, believers. Some of
+  them dislike the word Santería and say Regla de Ocha, the rule of the ocha, the gods.
+  One god, Olodumare, is above all; the orishas under him each have their colours, their numbers and their stories, and are seen in Catholic saints: Yemayá in the Virgin of Regla, Obatalá in Our Lady of Mercy, Babalú Ayé
+  in Saint Lazarus. Every person has an orisha of their own.
+  There is no head and no central church. A house is a temple, an ilé, led by a santero or a santera, and each keeps its own ways. Much is not told to outsiders. A guest who is not initiated is an aleyo, and may come to the public
+  ceremonies, above all the toque de santo, where drums call the orishas down and people dance, at times for hours. No page read says how a traveller is to ask, dress or behave there.
+  What anybody may see are the feasts named here, the walls of the Callejón de Hamel, the collection of the Museo de Guanabacoa, and the Wemilere, a festival of African roots in Guanabacoa and Regla, which began on 6 November 2026 by a page of that day and was to end on the 14th.
+  On 1 January the Asociación Cultural Yoruba in Old Havana gives out the Letra del Año, the oracle's counsel for the year; that of 2026 asked for hygiene and for unity in the family.

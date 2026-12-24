@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rumba
+ids: {wikidata: Q388475}
+statements:
+  name: Rumba
+  alias: [Cuban rumba, Rumba cubana]
+  shape: none
+  placed_in:
+    - {value: Cuba > Havana, source: "https://www.ecured.cu/Rumba", note: "born in the quarters by the harbour; the guaguancó is Havana's own kind"}
+    - {value: Cuba > Matanzas Province > Matanzas, source: "https://www.ecured.cu/Rumba", note: "born there too; the page gives Matanzas the yambú and the columbia"}
+  held_at:
+    - {value: callejon-de-hamel, source: "https://oncubanews.com/canaldigital/galerias/enfoco/de-rumba-en-el-callejon-de-hamel/", note: "in the open street on Sundays, by OnCuba in February 2025; from noon, by its page of 2020, https://oncubanews.com/canaldigital/galerias/miradas/el-callejon-de-hamel-autentico-a-pesar-de-todo/"}
+    - {value: legendarios-del-guajirito, source: "https://www.civitatis.com/es/la-habana/buena-vista-social-club/", note: "as one of the dances of a dinner show"}
+  access: {value: open, source: "https://oncubanews.com/canaldigital/galerias/enfoco/de-rumba-en-el-callejon-de-hamel/", note: "in the public alley of Hamel, to which tourists still came in February 2025; in a dinner show by ticket"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cuban_rumba"
+  picture: {value: "Bailarines de rumba cubana en la plaza de los trabajadores de Camagüey, Cuba.jpg", note: "dancers in Camagüey, in April 2019"}
+kinds:
+  intangible-heritage:
+    listed: {from: "2016-11-30", source: "https://www.ecured.cu/Rumba", note: "UNESCO's Representative List of the Intangible Cultural Heritage of Humanity, as La rumba cubana, mezcla festiva de baile y música, y todas las prácticas culturales inherentes, for Cuba alone"}
+sources:
+  - "https://en.wikipedia.org/wiki/Cuban_rumba"
+  - "https://es.wikipedia.org/wiki/Rumba"
+  - "https://www.ecured.cu/Rumba"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/de-rumba-en-el-callejon-de-hamel/"
+  - "https://oncubanews.com/canaldigital/galerias/miradas/el-callejon-de-hamel-autentico-a-pesar-de-todo/"
+  - "https://oncubanews.com/cartelera/ruta-de-finde-festival-timbalaye-todos-somos-rumberos-y-cimarrones/"
+  - "https://www.civitatis.com/es/la-habana/buena-vista-social-club/"
+unmodelled:
+  - fact: "Most scholars find the roots of the rumba in the courtyards of Havana and Matanzas in the 1880s"
+    class: first-date
+    missing: "the time a custom began; a custom that is no building states no stood"
+  - fact: "Rumba is danced in streets, courtyards and halls all over Havana"
+    class: one-of-many-places
+    missing: "a custom held at many houses, each with its own days"
+notes: |
+  Drums, song and dance, with nothing but percussion under the voice. It grew up among poor black workers in the solares, the big crowded houses round a courtyard near the docks of Havana and Matanzas,
+  out of African drumming and street choirs of Spanish descent. Before there were congas they beat wooden boxes, and in the yambú boxes still serve.
+  A singer opens with syllables that have no meaning, sings his verses, and when the chorus comes in the dancers step out. The yambú is slow, for a couple; in the guaguancó he
+  tries to catch her with a thrust and she covers herself; the columbia is quick and for one dancer, nearly always a man.
+  The ballroom rumba is another dance, which only took the name.
+  The festival Timbalaye, La Ruta de la Rumba, began on 21 August 2026, by a page of that day, and was to last until the 23rd.
