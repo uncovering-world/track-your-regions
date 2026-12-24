@@ -7,8 +7,9 @@
 -- through db/heritageWriter.ts under the place's lock (ADR-0069). And the curator's questions
 -- about a component, asked of its record of World Heritage components (a part's in its site, or a
 -- site's of its own list line): which Wikidata item it is, and where a line the list placed only
--- roughly really stands, with Jev's judgements of both (the last five tables of this file). The
--- tables are created empty and filled by the runs.
+-- roughly really stands, with Jev's judgements of both (five tables, created
+-- empty and filled by the runs). The last table keeps what Jev read of when each part of an extended
+-- site joined.
 
 -- What UNESCO's list says of an inscription: one row per World Heritage membership, and one per
 -- component's record in its site that a source gives an area (#2811). A row says the record has an
@@ -393,3 +394,28 @@ ALTER TABLE experience_point_hint_suggestions ADD CONSTRAINT experience_point_hi
     CHECK (source IN ('item', 'osm-ref', 'osm-name', 'candidate', 'party'));
 CREATE INDEX IF NOT EXISTS idx_experience_point_hint_suggestions_hint
     ON experience_point_hint_suggestions (record_id, source, ref, asked_at DESC);
+
+-- What Jev read in a World Heritage site's Wikipedia articles about when its parts joined the List
+-- (#3562, ADR-0322): one row per call, which asks of up to thirty parts of one site. The answers are
+-- the probabilities, not a verdict: the parts are read together, in the order of their numbers, by
+-- services/sync/partYears/cuts.ts, so a change of the line asks nothing again. A row answers for what
+-- it was asked with (asked_sha256: the parts, the decisions' years and the passages), so an article
+-- edited elsewhere is not asked again. Writer and reader: services/sync/partYears/readingStore.ts;
+-- services/jev/jevSpend.ts sums what the calls cost.
+CREATE TABLE IF NOT EXISTS workbench.part_year_readings (
+    id            integer GENERATED ALWAYS AS IDENTITY CONSTRAINT part_year_readings_pkey PRIMARY KEY,
+    -- the site's number on the List: '320', the Works of Antoni Gaudi
+    site          text NOT NULL CONSTRAINT part_year_readings_site_check CHECK (site ~ '^[1-9][0-9]*$'),
+    asked_sha256  char(64) NOT NULL CONSTRAINT part_year_readings_asked_sha256_check CHECK (asked_sha256 ~ '^[0-9a-f]{64}$'),
+    -- the version of the question asked (PART_YEAR_QUESTION_VERSION in services/jev/partYearQuestion.ts)
+    question      smallint NOT NULL CONSTRAINT part_year_readings_question_check CHECK (question > 0),
+    model         varchar(40) NOT NULL,
+    -- the articles the passages are of, each {"wiki": "en", "title": "Works of Antoni Gaudí", "revid": 1391551229}
+    articles      jsonb NOT NULL,
+    -- one entry a part, in the order asked: {"y1984": 0.98, "y2005": 0.01, "not-said": 0.01}, or null
+    -- for an answer the client refused
+    answers       jsonb NOT NULL,
+    input_tokens  integer NOT NULL CONSTRAINT part_year_readings_input_tokens_check CHECK (input_tokens >= 0),
+    asked_at      timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS part_year_readings_site ON workbench.part_year_readings (site, asked_at DESC);

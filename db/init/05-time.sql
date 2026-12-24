@@ -476,6 +476,14 @@ CREATE TABLE IF NOT EXISTS record_listings (
     CONSTRAINT record_listings_curator_decides CHECK (source_id <> 11 OR decided_at IS NOT NULL),
     CONSTRAINT record_listings_decided_pair CHECK (decided_by IS NULL OR decided_at IS NOT NULL)
 );
+-- What a run knew the start of a part's listing by, where UNESCO's list does not say it of the part
+-- (#3562, ADR-0322): 'arrival', the list first gave the part as the site's newest decision was taken;
+-- 'number', the part's number on the list (598bis-008 came with the first extension, 598-007 before
+-- it); 'article', Jev read it in the site's Wikipedia articles. A part read as original holds the
+-- year of its site. NULL where the source states the start, a curator set it, or it is not known.
+ALTER TABLE record_listings ADD COLUMN IF NOT EXISTS from_basis varchar(8)
+    CONSTRAINT record_listings_from_basis_check CHECK (from_basis IN ('arrival', 'number', 'article'))
+    CONSTRAINT record_listings_basis_of_a_start CHECK (from_basis IS NULL OR from_year IS NOT NULL);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_record_listings_open ON record_listings (record_id) WHERE NOT ended;
 DROP TRIGGER IF EXISTS periods_hold_apart ON record_listings;
 CREATE CONSTRAINT TRIGGER periods_hold_apart

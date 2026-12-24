@@ -105,6 +105,15 @@ export interface ArticlePlainOpeningsRow {
   read_at: Date;
 }
 
+/** The table `article_texts`. */
+export interface ArticleTextsRow {
+  wiki: string;
+  title: string;
+  revid: string | null;
+  wikitext: string | null;
+  read_at: Date;
+}
+
 /** The table `attributions`. */
 export interface AttributionsRow {
   pov_id: number;
@@ -1338,6 +1347,19 @@ export interface OsmObjectsRow {
   site_relations: string[] | null;
 }
 
+/** The table `part_year_readings`. */
+export interface PartYearReadingsRow {
+  id: number;
+  site: string;
+  asked_sha256: string;
+  question: number;
+  model: string;
+  articles: unknown;
+  answers: unknown;
+  input_tokens: number;
+  asked_at: Date;
+}
+
 /** The table `password_reset_links`. */
 export interface PasswordResetLinksRow {
   token_hash: string;
@@ -1580,6 +1602,7 @@ export interface RecordListingsRow {
   decided_at: Date | null;
   created_at: Date;
   updated_at: Date;
+  from_basis: string | null;
 }
 
 /** The table `record_period_questions`. */
@@ -2268,6 +2291,7 @@ export const RELATION_SCHEMAS = {
   article_items: "workbench",
   article_openings: "workbench",
   article_plain_openings: "workbench",
+  article_texts: "workbench",
   attributions: "public",
   commons_credits: "workbench",
   countries: "public",
@@ -2361,6 +2385,7 @@ export const RELATION_SCHEMAS = {
   membership_fame: "public",
   osm_layer_builds: "workbench",
   osm_objects: "workbench",
+  part_year_readings: "workbench",
   password_reset_links: "public",
   person_portraits: "public",
   place_ground_marks: "public",
@@ -2785,6 +2810,10 @@ export const COLUMN_WIDTHS = {
   osm_objects: {
     osm_type: 1,
   },
+  part_year_readings: {
+    asked_sha256: 64,
+    model: 40,
+  },
   person_portraits: {
     item: 16,
     statement: 80,
@@ -2835,6 +2864,7 @@ export const COLUMN_WIDTHS = {
     until_span: 10,
     until_property: 12,
     ending: 10,
+    from_basis: 8,
   },
   record_period_questions: {
     says: 8,
@@ -3184,6 +3214,7 @@ export const CHECK_VALUES = {
   },
   record_listings: {
     ending: ["delisted", "dropped"],
+    from_basis: ["arrival", "number", "article"],
     from_span: ["decade", "century", "millennium"],
     until_span: ["decade", "century", "millennium"],
   },

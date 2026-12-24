@@ -24,16 +24,27 @@
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from './experienceWriter.js';
 import { CURATOR_SOURCE_ID } from './membership.js';
+import type { CheckValue } from './schema.generated.js';
 import { dateColumns, dateOf } from './periodRows.js';
 import type { SourcedDate } from './placePeriodsWriter.js';
 import { DECIDED_TEXT, requireDecider, statedByOf, type DecidedRow, type StatedBy } from './statedBy.js';
 import type { ListingEnding } from '@tyr/shared/lifetime';
 
 
+/**
+ * What a run knew the start of a part's listing by, where UNESCO's list does
+ * not say it (ADR-0322): the part was new in a list already held (`arrival`),
+ * its number carries the decision (`number`), or Jev read it in the site's
+ * Wikipedia articles (`article`).
+ */
+export type ListingBasis = CheckValue<'record_listings', 'from_basis'>;
+
 /** One period on a list, as a source or a curator states it. */
 export interface ListingPeriod {
   /** When it began; null where that is not known. */
   from: SourcedDate | null;
+  /** What a run knew the start by; none where the source or a curator states it. */
+  basis?: ListingBasis | null;
   ended: boolean;
   /** When it ended; null on an open period, and on one that ended at a date not known. */
   until: SourcedDate | null;
@@ -45,7 +56,7 @@ export type StoredListing = ListingPeriod & StatedBy;
 
 const COLUMNS = [
   ['from_year', 'integer'], ['from_month', 'smallint'], ['from_day', 'smallint'], ['from_span', 'text'],
-  ['from_circa', 'boolean'], ['from_property', 'text'], ['from_statement', 'text'], ['ended', 'boolean'],
+  ['from_circa', 'boolean'], ['from_property', 'text'], ['from_statement', 'text'], ['from_basis', 'text'], ['ended', 'boolean'],
   ['until_year', 'integer'], ['until_month', 'smallint'], ['until_day', 'smallint'], ['until_span', 'text'],
   ['until_circa', 'boolean'], ['until_property', 'text'], ['until_statement', 'text'], ['ending', 'text'],
   ['source_id', 'integer'], ['decided_by', 'integer'],
@@ -61,14 +72,14 @@ const INCOMING = NAMES.map((name) => 'EXCLUDED.' + name).join(', ');
 function rowOf(listing: StoredListing, ordinal: number): Record<string, unknown> {
   requireDecider(listing);
   return {
-    ordinal, ...dateColumns('from', listing.from), ended: listing.ended, ...dateColumns('until', listing.until),
+    ordinal, ...dateColumns('from', listing.from), from_basis: listing.from && listing.basis, ended: listing.ended, ...dateColumns('until', listing.until),
     ending: listing.ending, source_id: listing.sourceId, decided_by: listing.decidedBy, decided_at: listing.decidedAt ?? null,
   };
 }
 
 /** A listing off its row. */
 const listingOf = (row: Record<string, unknown>): StoredListing => ({
-  from: dateOf(row, 'from'), ended: row.ended as boolean, until: dateOf(row, 'until'),
+  from: dateOf(row, 'from'), basis: (row.from_basis ?? null) as ListingBasis | null, ended: row.ended as boolean, until: dateOf(row, 'until'),
   ending: (row.ending ?? null) as ListingEnding | null,
   ...statedByOf(row as unknown as DecidedRow),
 });
