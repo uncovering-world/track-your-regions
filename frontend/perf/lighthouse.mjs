@@ -29,6 +29,7 @@ import { withoutUnservedBasemap } from '../tests/unservedBasemap.mjs';
 import {
   evaluateAssertions, gotSuccessfulRequestMatching, hasFailures, pageExpectations, validateAssertions,
 } from './assertions.mjs';
+import { offersWebGL } from './webgl.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const budgetsPath = path.resolve(process.argv[2] ?? path.join(here, 'lighthouse-budgets.json'));
@@ -89,6 +90,9 @@ const chrome = await launch({
   chromePath: process.env.CHROME_PATH,
 });
 try {
+  if (!(await offersWebGL(chrome.port))) {
+    throw new Error(`This Chrome offers no WebGL, so no page would draw its map: give it a renderer in chromeFlags of ${path.relative(process.cwd(), budgetsPath)} (docs/tech/performance.md § The local run: the developer's own data)`);
+  }
   for (const { url, expects, assertions } of pages) {
     const runs = [];
     for (let i = 1; i <= runsPerUrl; i += 1) {
