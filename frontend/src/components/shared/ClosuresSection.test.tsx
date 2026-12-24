@@ -3,7 +3,8 @@
  * Museum's closure in force ends or is corrected; one confirmed for a
  * renovation that has not begun reads by its months and can still be taken
  * off or corrected; correcting only the reason of Turku Cathedral's closure
- * keeps its stated last day, 2 December 2028.
+ * keeps its stated last day, 2 December 2028. A place that holds neither takes
+ * one by hand, of the whole or of a part in the curator's words (#3378).
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -28,7 +29,7 @@ const on = (year: number, month: number | null, day: number | null) =>
 
 function closure(over: Partial<PlaceClosure>): PlaceClosure {
   return {
-    id: 31, from: null, until: on(2027, null, null), why: 'renovation', inForce: true, ahead: false,
+    id: 31, part: null, from: null, until: on(2027, null, null), why: 'renovation', inForce: true, ahead: false,
     readFrom: { osmRef: 'way/313659704', openingHours: 'off', layerAsOf: '2026-11-28T00:00:00.000Z' },
     decidedBy: 'A curator', decidedByYou: true, decidedAt: '2026-12-02T10:00:00.000Z', ...over,
   } as PlaceClosure;
@@ -52,6 +53,19 @@ function endWithFirstReason() {
   expect(mockedChange).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole('button', { name: /^End this closure: / }));
 }
+
+/** Picks an option of one of the open form's pop-up lists. */
+function pick(field: string, option: string, group?: string) {
+  const form = within(screen.getByRole('dialog'));
+  fireEvent.mouseDown((group ? within(form.getByRole('group', { name: group })) : form).getByRole('combobox', { name: field }));
+  fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: option }));
+}
+/** The answer to "How do you know?" that reads the place's website. */
+const KNOWN = "The place's own website says so";
+const inForm = () => within(screen.getByRole('dialog'));
+const press = (name: string) => fireEvent.click(inForm().getByRole('button', { name }));
+const type = (label: string, value: string) => fireEvent.change(inForm().getByRole('textbox', { name: label }), { target: { value } });
+const saves = () => !(inForm().getByRole('button', { name: 'Save' }) as HTMLButtonElement).disabled;
 
 describe('ClosuresSection', () => {
   beforeEach(() => {
@@ -80,7 +94,7 @@ describe('ClosuresSection', () => {
     await show([closure({ until: on(2028, 12, 2), why: null })]);
     fireEvent.click(screen.getByRole('button', { name: 'Correct…' }));
     const dialog = screen.getByRole('dialog');
-    fireEvent.mouseDown(within(dialog).getByLabelText('Reason'));
+    fireEvent.mouseDown(within(dialog).getByLabelText('Why closed'));
     fireEvent.click(screen.getByRole('option', { name: 'Renovation' }));
     // The reason is a field of the form, and Save waits for it (#2676).
     expect(within(dialog).getByRole('button', { name: 'Save' })).toBeDisabled();
@@ -91,11 +105,15 @@ describe('ClosuresSection', () => {
     await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(14539, expect.objectContaining({
       act: 'correct', closureId: 31, why: 'renovation', until: { year: 2028, month: 12, day: 2 },
     })));
+    // What was not changed is not sent, so the start keeps what it is held with.
+    const sent = mockedChange.mock.calls[0][1];
+    expect(sent).not.toHaveProperty('from');
+    expect(sent).not.toHaveProperty('part');
   });
 
   it("does not show a failed end in the season's correction opened after it", async () => {
     const verla: PlaceSeason = {
-      id: 7, fromMonth: 5, untilMonth: 9, shifts: false, readFrom: null,
+      id: 7, part: null, fromMonth: 5, untilMonth: 9, shifts: false, readFrom: null,
       decidedBy: 'A curator', decidedByYou: false, decidedAt: null,
     } as PlaceSeason;
     await show([closure({})], [verla]);
@@ -109,7 +127,7 @@ describe('ClosuresSection', () => {
 
   it('holds every correction while an act is on its way, so its failure is still shown', async () => {
     const verla = {
-      id: 7, fromMonth: 5, untilMonth: 9, shifts: false, readFrom: null,
+      id: 7, part: null, fromMonth: 5, untilMonth: 9, shifts: false, readFrom: null,
       decidedBy: 'A curator', decidedByYou: false, decidedAt: null,
     } as PlaceSeason;
     await show([closure({})], [verla]);
@@ -126,7 +144,7 @@ describe('ClosuresSection', () => {
     changeSeason.mockReset();
     changeSeason.mockResolvedValue({ experienceId: 14539 });
     const verla = {
-      id: 7, fromMonth: 5, untilMonth: 9, shifts: false, readFrom: null,
+      id: 7, part: null, fromMonth: 5, untilMonth: 9, shifts: false, readFrom: null,
       decidedBy: 'A curator', decidedByYou: false, decidedAt: null,
     } as PlaceSeason;
     await show([], [verla]);
@@ -162,6 +180,75 @@ describe('ClosuresSection', () => {
     mockedFetch.mockResolvedValue({ closures: [closure({})], seasons: [] } satisfies PlaceClosuresAndSeasons);
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(await screen.findByText(/^Closed until 2027/)).toBeTruthy();
+  });
+
+  it("adds a closure of the inside of a pyramid to a place that holds none, asking first what is closed (#3378)", async () => {
+    await show([]);
+    fireEvent.click(screen.getByRole('button', { name: '+ Add a closure' }));
+    pick('How do you know?', KNOWN);
+    expect(saves()).toBe(false);
+    expect(inForm().queryByLabelText('Which part')).toBeNull();
+    press('A part of it');
+    type('Which part', '   ');
+    expect(saves()).toBe(false);
+    type('Which part', ' the inside of the pyramid ');
+    type('Closed since', '2024');
+    pick('Month', months[4], 'Closed since');
+    pick('Why closed', 'Renovation');
+    press('Save');
+    await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(14539, {
+      act: 'add', part: 'the inside of the pyramid', from: { year: 2024, month: 5, day: null }, until: null,
+      why: 'renovation', reasonCode: 'own-website',
+    }));
+  });
+
+  it('adds a closure of the whole place, and says in the form why one is refused (#3378)', async () => {
+    mockedChange.mockRejectedValue(new Error('That end has passed'));
+    await show([]);
+    fireEvent.click(screen.getByRole('button', { name: '+ Add a closure' }));
+    press('The whole place');
+    pick('How do you know?', KNOWN);
+    press('Save');
+    await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(14539, {
+      act: 'add', part: null, from: null, until: null, why: null, reasonCode: 'own-website',
+    }));
+    expect(await inForm().findByText('Could not add it: That end has passed')).toBeTruthy();
+  });
+
+  it('adds a season of the palace in a park open all year (#3378)', async () => {
+    const changeSeason = changePlaceSeason as unknown as ReturnType<typeof vi.fn>;
+    changeSeason.mockReset();
+    changeSeason.mockResolvedValue({ experienceId: 14539 });
+    await show([]);
+    fireEvent.click(screen.getByRole('button', { name: '+ Add a season' }));
+    press('A part of it');
+    type('Which part', 'the palace');
+    pick('How do you know?', KNOWN);
+    pick('Open from', months[3]);
+    expect(saves()).toBe(false);
+    pick('To', months[9]);
+    press('Save');
+    await waitFor(() => expect(changeSeason).toHaveBeenCalledWith(14539, {
+      act: 'add', part: 'the palace', fromMonth: 4, untilMonth: 10, shifts: false, reasonCode: 'own-website',
+    }));
+  });
+
+  it("names the part on its line, and corrects which part and since when (#3378)", async () => {
+    await show([
+      closure({ part: 'the inside', from: on(2024, 5, 12), until: null, readFrom: null }),
+      closure({ id: 32, part: 'the south wing', inForce: false, until: on(2025, 2, 12) }),
+    ]);
+    expect(screen.getByText(/^Closed: the inside \(renovation, confirmed by you on /)).toBeTruthy();
+    expect(screen.getByText(/^Closed once, now over: the south wing /)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Correct…' }));
+    type('Which part', 'the burial chamber');
+    type('Closed since', '2023');
+    pick('How do you know?', KNOWN);
+    press('Save');
+    await waitFor(() => expect(mockedChange).toHaveBeenCalledWith(14539, {
+      act: 'correct', closureId: 31, part: 'the burial chamber', from: { year: 2023, month: 5, day: null }, until: null,
+      why: 'renovation', reasonCode: 'own-website',
+    }));
   });
 
   it('shows a closure that is over without its buttons', async () => {

@@ -1,13 +1,52 @@
 /**
- * The pop-up lists a curator gives a closure and a season with (#2649, mocks
- * C6 and C7): why it is closed, until which year and month, and the months a
- * season opens and closes. The proposal card and the curate dialog draw the
- * same lists, so an answer means the same on both.
+ * The fields a curator gives a closure and a season with (#2649, mocks C6 and
+ * C7): why it is closed, until which year and month, and the months a season
+ * opens and closes. The proposal card and the curate dialog draw the same
+ * lists, so an answer means the same on both. The curate dialog asks two more
+ * (#3378): whether it is of the whole place or of a part of it, and since when.
  */
 
-import { MenuItem, Stack, TextField } from '@mui/material';
-import { CLOSURE_REASONS, CLOSURE_REASON_WORDS, type ClosureReason } from '@tyr/shared/lifetime';
+import { MenuItem, Stack, TextField, Typography } from '@mui/material';
+import { CLOSURE_REASONS, CLOSURE_REASON_WORDS, PART_WORDS_MAX, type ClosureReason } from '@tyr/shared/lifetime';
 import { monthNames } from '../../utils/dateFormat';
+import { AnswerChoice } from './ReasonPick';
+
+/** What a closure or a season is of, as a curator gives it: nothing said yet, the whole place, or a part of it in their words. */
+export interface PickedPart { of: 'whole' | 'part' | ''; words: string }
+
+/** The pick a held closure or season stands for, or none said for one being added. */
+export const pickedPart = (row: { part: string | null } | null): PickedPart =>
+  (row ? { of: row.part === null ? 'whole' : 'part', words: row.part ?? '' } : { of: '', words: '' });
+
+/** The part the pick stands for: its words, null for the whole place, or undefined while either is still to be said. */
+export function partOf(pick: PickedPart): string | null | undefined {
+  if (pick.of === 'whole') return null;
+  return pick.of === 'part' ? pick.words.trim() || undefined : undefined;
+}
+
+/** The question whether it is of the whole place or of a part of it, and which part. */
+export function PartQuestion({ question, example, value, onChange, disabled = false }: {
+  /** "What is closed?" */
+  question: string;
+  /** A part as a curator would name it, in one sentence under the field. */
+  example: string;
+  value: PickedPart; onChange: (part: PickedPart) => void; disabled?: boolean;
+}) {
+  return (
+    <Stack spacing={1.75}>
+      <Typography variant="body2" sx={{ fontWeight: 600 }}>{question}</Typography>
+      <AnswerChoice label={question} value={value.of} onChange={(of) => onChange({ of, words: value.words })} disabled={disabled}
+        answers={[{ value: 'whole', label: 'The whole place' }, { value: 'part', label: 'A part of it' }]} />
+      {value.of === 'part' && (
+        <TextField
+          size="small" fullWidth label="Which part" value={value.words} disabled={disabled} helperText={example}
+          onChange={(e) => onChange({ of: 'part', words: e.target.value })}
+          slotProps={{ htmlInput: { maxLength: PART_WORDS_MAX } }}
+        />
+      )}
+    </Stack>
+  );
+}
 
 /** A closure's end as picked: a year, and a month where one is picked; '' while none is. */
 export interface PickedEnd { year: number | ''; month: number | '' }
@@ -45,7 +84,7 @@ export function ClosureEndFields({ value, onChange, yearLabel = 'Until', disable
   value: PickedEnd; onChange: (end: PickedEnd) => void; yearLabel?: string; disabled?: boolean;
 }) {
   return (
-    <Stack direction="row" spacing={1}>
+    <Stack direction="row" spacing={1} role="group" aria-label="Closed until">
       <TextField
         select size="small" label={yearLabel} value={value.year} disabled={disabled} sx={{ minWidth: 110 }}
         onChange={(e) => onChange({ year: e.target.value === '' ? '' : Number(e.target.value), month: value.month })}
@@ -64,9 +103,32 @@ export function ClosureEndFields({ value, onChange, yearLabel = 'Until', disable
   );
 }
 
-/** The months a season opens from and closes after. */
-export function SeasonMonthsFields({ from, until, onChange }: {
-  from: number; until: number; onChange: (months: { from: number; until: number }) => void;
+/** Since which year, typed, as a closure may have begun long ago, and which month of it. */
+export function ClosureStartFields({ value, onChange }: { value: PickedEnd; onChange: (start: PickedEnd) => void }) {
+  return (
+    <Stack direction="row" spacing={1} role="group" aria-label="Closed since">
+      <TextField
+        size="small" label="Closed since" placeholder="Year" value={value.year} sx={{ width: 130 }}
+        onChange={(e) => {
+          const year = Number(e.target.value.replace(/\D/g, '').slice(0, 4));
+          onChange({ year: year || '', month: value.month });
+        }}
+        slotProps={{ htmlInput: { inputMode: 'numeric' }, inputLabel: { shrink: true } }}
+      />
+      <TextField
+        select size="small" label="Month" value={value.month} disabled={value.year === ''} sx={{ minWidth: 140 }}
+        onChange={(e) => onChange({ year: value.year, month: e.target.value === '' ? '' : Number(e.target.value) })}
+      >
+        <MenuItem value="">Any month</MenuItem>
+        {monthNames().map((name, i) => <MenuItem key={name} value={i + 1}>{name}</MenuItem>)}
+      </TextField>
+    </Stack>
+  );
+}
+
+/** The months a season opens from and closes after, each '' while none is picked. */
+export function SeasonMonthsFields<M extends number | ''>({ from, until, onChange }: {
+  from: M; until: M; onChange: (months: { from: number | M; until: number | M }) => void;
 }) {
   const months = monthNames();
   return (

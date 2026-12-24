@@ -5,17 +5,22 @@
  * end is known; "Open from May to September" on Verla, and "Usually open from
  * June to October" where a curator said the months shift. A month is named in
  * the reader's locale; a closure's last day is read to its month, as a reader
- * plans a trip by the month.
+ * plans a trip by the month. One of a named part of the place says the part
+ * after them (#3378, ADR-0321): "Closed: the inside of the pyramid", "Open from
+ * April to October: the palace".
  */
 
 import { CLOSURE_REASON_WORDS } from '@tyr/shared/lifetime';
-import type { ClosureMark, SeasonMark } from '../../api/experiences';
+import type { ClosureMark, PartClosure, PartSeason, SeasonMark } from '../../api/experiences';
 import { monthNames } from '../../utils/dateFormat';
 
 /** A closure's day as a reader plans by it: "December 2028", or "2027" where no month is known. */
 function monthOfYear(day: { year: number; month: number | null }): string {
   return day.month === null ? String(day.year) : `${monthNames()[day.month - 1]} ${day.year}`;
 }
+
+/** A closure's or a season's words, and the part of the place they are of after them, or nothing more for the whole place. */
+export const wordsOfPart = (words: string, part: string | null): string => (part === null ? words : `${words}: ${part}`);
 
 /** The chip's words for a closure in force. */
 export function closureLabel(mark: ClosureMark): string {
@@ -31,6 +36,16 @@ export function closureAheadLabel(
 ): string {
   const start = `Closed from ${monthOfYear(from)}`;
   return until ? `${start} until ${monthOfYear(until)}` : start;
+}
+
+/** A card's line for a closed part of the place: "Closed until March 2027: the south wing", or "Closed: …" where no end is known. */
+export function partClosureLabel(closure: Pick<PartClosure, 'part' | 'until'>): string {
+  return wordsOfPart(closure.until ? closureLabel({ until: closure.until, why: null }) : 'Closed', closure.part);
+}
+
+/** A card's line for a part of the place that opens in some months: "Usually open from June to October: the terrace". */
+export function partSeasonLabel(season: PartSeason): string {
+  return wordsOfPart(seasonLabel(season), season.part);
 }
 
 /** Why it is closed, as the chip's tooltip says it, or null where no curator said. */

@@ -1,7 +1,8 @@
 /**
  * A place's closures and seasons, as a curator answers and keeps them (#2649,
  * mocks C6 and C7): the answer to a proposal OpenStreetMap's opening hours
- * made, and the curate dialog's list with its end, correction and removal.
+ * made, and the curate dialog's list with its entry by hand, end, correction
+ * and removal, each of the place or of a named part of it (#3378).
  */
 
 import {
@@ -25,12 +26,12 @@ export async function fetchPlaceClosures(experienceId: number): Promise<PlaceClo
   return getExperiencesByIdClosures(experienceId);
 }
 
-/** End one of the place's closures, or correct its reason and end. */
+/** Add a closure of the place or of a part of it, end one, or correct it. */
 export async function changePlaceClosure(experienceId: number, body: ClosureChangeBody): Promise<ClosuresChanged> {
   return postExperiencesByIdClosures(experienceId, body);
 }
 
-/** Correct the months of one of the place's seasons, or remove it. */
+/** Add a season of the place or of a part of it, correct one, or remove it. */
 export async function changePlaceSeason(experienceId: number, body: SeasonChangeBody): Promise<ClosuresChanged> {
   return postExperiencesByIdSeasons(experienceId, body);
 }

@@ -641,7 +641,7 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
           onAnswered={invalidateCaches}
         />
 
-        {/* Its closures and seasons a curator confirmed from OpenStreetMap (#2649): ended, corrected or removed here. */}
+        {/* Its closures and seasons, and those of its named parts (#2649, #3378): added, ended, corrected or removed here. */}
         <ClosuresSection key={`closures-${experience.id}`} experienceId={experience.id} regionId={regionId} onAnswered={invalidateCaches} />
 
         {/* Taking a delisting back. The review queue lists only rows a run
