@@ -500,8 +500,8 @@ export const experienceCurationRoutes = [
   // Curation routes below carry the same limiter, and the reason differs rather
   // than the presence. This one is limited because an unauthenticated-shaped
   // user action needs a ceiling; most of those are limited despite being
-  // `curator` because a branch of theirs does post-commit region placement that
-  // costs the same whoever sends it (§ 5), and the set-aside pair is limited as
+  // `curator` because a branch of theirs moves a place or rewrites its region
+  // rows, which costs the same whoever sends it (§ 5), and the set-aside pair is limited as
   // an ordinary curator action, as `docs/tech/rate-limiting.md` says of it. A curation route
   // added here is exempt by default and joins them only if it reaches that kind of
   // work.
@@ -630,7 +630,7 @@ export const experienceCurationRoutes = [
     handler: answerCrowding,
   }),
   defineRoute({
-    method: 'post', path: '/:id/state', access: 'curator', cache: 'no-store',
+    method: 'post', path: '/:id/state', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
     summary: 'Record whether an experience is still listed, or take a verdict back',
     params: idParamSchema,
     body: placeStateBodySchema,
@@ -639,10 +639,9 @@ export const experienceCurationRoutes = [
   }),
   // The same question about a part's line the list withdrew, asked of the
   // part's record in its whole (ADR-0216, `partRecordStateController.ts`).
-  // Rate-limited where its object-level twin is not, and on the criterion rather
-  // than on resemblance (`docs/tech/rate-limiting.md` § 5): a part shown or
-  // hidden rewrites its whole's region rows, and it
-  // costs the same regardless of who sends it.
+  // Rate-limited as its object-level twin is, each for a branch of its own
+  // (`docs/tech/rate-limiting.md` § 5): a part shown or hidden rewrites its
+  // whole's region rows, and it costs the same regardless of who sends it.
   defineRoute({
     method: 'post', path: '/:id/part-records/:recordId/state', access: 'curator', cache: 'no-store',
     limiter: authenticatedLimiter,
