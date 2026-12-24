@@ -62,6 +62,7 @@ and what its sort needs:
 | | `wikidata`, `worldHeritage` | Its Wikidata item, and its World Heritage number or component number; null where it has none |
 | | `credit` | `© OpenStreetMap contributors` where the coordinate is read off an OpenStreetMap outline or line, else null |
 | `work` | `makers`, `wikidata` | Who made it, and its Wikidata item |
+| | `makersByAttribution` | Those of `makers` who are named by attribution alone (ADR-0320): Francisco Goya for *The Colossus* |
 | | `trips[].seenAt` | The place it was seen at on that trip, or null where the trip names none |
 | `region` | `within`, `worldView` | The names above it from the top down, and its world view |
 | | `how` | `counted`: the region is visited. `somewhere`: the region holds others and the tick does not say which. `closed`: the region no longer exists |
@@ -79,6 +80,7 @@ with its names, and that view is not in `regionsVisited`.
   "notes": null,
   "rating": 4,
   "makers": ["Leonardo da Vinci"],
+  "makersByAttribution": [],
   "wikidata": "Q12418",
   "trips": [{ "date": "2015", "seenAt": "Louvre Museum" }]
 }
