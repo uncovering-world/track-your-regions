@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: farol-museu-de-santa-marta
+ids: {wikidata: Q10280171, osm: way/556173402}
+statements:
+  name: Santa Marta Lighthouse Museum
+  alias: [Farol Museu de Santa Marta, Farol de Santa Marta, Santa Marta Lighthouse]
+  shape: point
+  location: {lat: 38.69042, lon: -9.42103}
+  placed_in: Portugal > Lisbon > Cascais
+  within: {value: cascais, source: "https://en.wikipedia.org/wiki/Santa_Marta_Lighthouse", note: "south of the centre"}
+  construction:
+    - {from: "164X", until: "", source: "https://en.wikipedia.org/wiki/Santa_Marta_Lighthouse", note: "the fort, probably; widened in 1762-1763 and 1793"}
+    - {until: "1867", source: "https://en.wikipedia.org/wiki/Santa_Marta_Lighthouse", note: "the light; a small tower was added in 1868, the year other pages give"}
+    - {from: "1936", until: "1936", source: "https://en.wikipedia.org/wiki/Santa_Marta_Lighthouse", note: "the tower made 8 metres higher, as new houses hid its light"}
+  use:
+    - {value: fort, from: "164X", until: "1864", source: "https://en.wikipedia.org/wiki/Santa_Marta_Lighthouse"}
+    - {value: lighthouse, from: "1867", source: "https://en.wikipedia.org/wiki/Santa_Marta_Lighthouse"}
+    - {value: museum, from: "2007-07", source: "https://en.wikipedia.org/wiki/Santa_Marta_Lighthouse"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Cascais", note: "Tuesday to Sunday 10:00-17:00, closed on Mondays, by an entry last edited in 2017; no page read has the hours of 2026. The tower is shown on guided tours for one hour a day, by https://en.wikipedia.org/wiki/Santa_Marta_Lighthouse"}
+  visible: something
+  address: "Rua do Farol de Santa Marta, 2750-341 Cascais"
+  website: "https://www.visitcascais.com/pt/partners/santa-marta-lighthouse"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Santa_Marta_Lighthouse"
+  stood: {from: "1868", source: "https://www.visitcascais.com/pt/partners/santa-marta-lighthouse", note: "the tower; the fort it stands in is older"}
+  picture: "Farol de Santa Marta.jpg"
+kinds:
+  lighthouses: {}
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Santa_Marta_Lighthouse"
+  - "https://pt.wikipedia.org/wiki/Farol_de_Santa_Marta_(Cascais)"
+  - "https://en.wikivoyage.org/wiki/Cascais"
+  - "https://www.visitlisboa.com/en/places/santa-marta-lighthouse-museum"
+  - "https://www.visitcascais.com/pt/partners/santa-marta-lighthouse"
+unmodelled: []
+notes: |
+  A square tower of white tiles with blue stripes and a red lantern, 20 metres high, over a small cove beside the marina. It still guides ships, and has run by itself since 1981.
+  In the keepers' houses the Portuguese navy shows old lenses, one of them 3.70 metres tall, and tells how keepers lived; a film goes through five centuries of the country's lighthouses. The visitor also walks the fort's batteries.

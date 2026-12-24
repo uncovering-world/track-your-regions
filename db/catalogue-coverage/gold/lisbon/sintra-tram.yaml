@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sintra-tram
+ids: {wikidata: Q1546381, osm: relation/7749340}
+statements:
+  name: Sintra Tram
+  alias: [Elétrico de Sintra, Eléctrico de Sintra, Sintra tramway]
+  shape: line
+  length_km: {value: 11, source: "https://sintranoticias.pt/2026/08/14/eletrico-de-sintra-suspenso-na-terca-feira-devido-a-trabalhos-de-manutencao/", note: "about, from Estefânia in Sintra to Praia das Maçãs; the English article says some 11.5, the Portuguese a little under 13"}
+  placed_in: Portugal > Lisbon > Sintra
+  maker: {value: J. G. Brill Company, role: builder, source: "https://pt.wikipedia.org/wiki/Elétricos_de_Sintra", note: "the first cars, from Philadelphia"}
+  closure:
+    - {from: "1974-09", until: "1980-05-15", source: "https://pt.wikipedia.org/wiki/Elétricos_de_Sintra", note: "the whole line; the last car ran on 17 September by this article and on the 15th by the German one"}
+    - {from: "1995", until: "1997-09-16", source: "https://pt.wikipedia.org/wiki/Elétricos_de_Sintra", note: "the track was renewed; opened again from Banzão to the beach first"}
+    - {from: "2001", until: "2002", source: "https://pt.wikipedia.org/wiki/Elétricos_de_Sintra", note: "for the season of 2001; it ran again the next summer"}
+    - {from: "2011-10", until: "2012-08", source: "https://pt.wikipedia.org/wiki/Elétricos_de_Sintra", note: "after a tree fell on the line and a kilometre of its copper cable was stolen"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Sintra", note: "in autumn and winter 2026 two trips a day each way, from Sintra at 10:20 and 14:00, about 45 minutes. A ticket costs 5 EUR, 2.50 EUR at 7-18 and from 65, and nothing for small children, by the entry edited on 21 December 2026; a guide of 19 December has 3 EUR for adults, https://www.sintra-portugal.com/Attractions/Sintra-Tram-Eletricos-de-Sintra.html. It stops now and then for works, as on 18 August 2026, so ask before going"}
+  season_rule: {value: "more trips in summer: three a day each way on weekdays and six at weekends in 2026", source: "https://en.wikivoyage.org/wiki/Sintra"}
+  visible: something
+  address: "Vila Alda, Rua General Alves Roçadas 2, Sintra"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Trams_in_Sintra"
+  picture: "Sintra tram 7 - cropped.jpg"
+  line: {osm: relation/3058709}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Trams_in_Sintra"
+  - "https://pt.wikipedia.org/wiki/Elétricos_de_Sintra"
+  - "https://de.wikipedia.org/wiki/Straßenbahn_Sintra"
+  - "https://en.wikivoyage.org/wiki/Sintra"
+  - "https://www.sintra-portugal.com/Attractions/Sintra-Tram-Eletricos-de-Sintra.html"
+  - "https://sintranoticias.pt/2026/08/14/eletrico-de-sintra-suspenso-na-terca-feira-devido-a-trabalhos-de-manutencao/"
+  - "https://sintranoticias.pt/2026/10/21/eletrico-de-sintra-numa-viagem-vinica-a-descoberta-dos-vinhos-de-colares/"
+unmodelled:
+  - fact: "The first section of the Sintra tram, to Colares, opened on 31 March 1904, and the line to Praia das Maçãs on 10 July 1904"
+    class: first-date
+    missing: "the date a line began; a line that is no building states no stood"
+notes: |
+  Old open and closed trams that clatter down from the wooded hills through Colares to the ocean. The first cars were built by Brill of Philadelphia; the fleet of today, by the German article, is six motor cars and three trailers, some of them from the trams of Lisbon.
+  The guide of Sintra dates the opening to Praia das Maçãs a year later, 10 July 1905. From 31 January 1930 the line went on to Azenhas do Mar; that end was given up in 1954 or 1955, and the one in the old centre of Sintra in the 1950s.
+  From 1953 it ran in summer only. After the closure of 1974 it came back in steps: from Banzão to the beach on 15 May 1980, from Ribeira on 30 October 1997 and from Estefânia, above the railway station, on 4 June 2004. In February 2008 the part from Ribeira to the beach was shut again for some time, after three light derailments. The municipality runs it.
+  On 7 November 2026 a special trip with a tasting of Colares wine was run between Vila Alda and Banzão.
+  Wikivoyage has the stop at Largo Dr. António José de Almeida, beside Vila Alda.

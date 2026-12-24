@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: boca-do-inferno
+ids: {wikidata: Q888949}
+statements:
+  name: Boca do Inferno
+  alias: [Hell's Mouth]
+  shape: point
+  location: {lat: 38.69104, lon: -9.431}
+  placed_in: Portugal > Lisbon > Cascais
+  access: {value: open, source: "https://www.cascais-portugal.com/Attractions/Boca-Inferno-Cascais.html", note: "free, 20 minutes on foot along the coast from the centre of Cascais. The viewpoint may be closed in winter and in storms; people have been swept or have slipped off the cliffs"}
+  season_rule: {value: "at its best on a stormy winter's day; tame when the sea is calm", source: "https://www.cascais-portugal.com/Attractions/Boca-Inferno-Cascais.html"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Boca_do_Inferno"
+  picture: "A dramática 'Boca do Inferno'.JPG"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Boca_do_Inferno"
+  - "https://pt.wikipedia.org/wiki/Boca_do_Inferno_(Cascais)"
+  - "https://de.wikipedia.org/wiki/Boca_do_Inferno"
+  - "https://en.wikivoyage.org/wiki/Cascais"
+  - "https://www.cascais-portugal.com/Attractions/Boca-Inferno-Cascais.html"
+unmodelled:
+  - fact: "The poet Guilherme de Faria took his life here in 1929"
+    class: person-tie
+    missing: "a person's tie to the place of death"
+notes: |
+  A chasm in the limestone cliffs two kilometres west of Cascais, open to the sea through an arch. The swell booms in it and shoots up in spray. It may have been a cave whose roof fell in.
+  A British film of 1896, A Sea Cave Near Lisbon, by Henry Short, shows the waves breaking here.
+  In September 1930 the English occultist Aleister Crowley staged his own death at the spot.

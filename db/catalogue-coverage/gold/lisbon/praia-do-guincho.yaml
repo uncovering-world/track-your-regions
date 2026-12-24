@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: praia-do-guincho
+ids: {wikidata: Q2107562}
+statements:
+  name: Praia do Guincho
+  alias: [Guincho Beach]
+  shape: area
+  location: {lat: 38.73315, lon: -9.4727}
+  placed_in: Portugal > Lisbon > Cascais
+  within: {value: sintra-cascais-natural-park, source: "https://en.wikipedia.org/wiki/Praia_do_Guincho"}
+  access: {value: open, source: "https://lisbonlisboaportugal.com/lisbon-beaches/Praia-Guincho-beach-lisbon.html", note: "free; car parks at both ends, and a bus and a cycle path of 9 km from Cascais. A beach for surfers, not for children: the waves are powerful and the currents strong, and the guide would send unpractised surfers elsewhere"}
+  season_rule: {value: "strong north wind in summer, for windsurfing and kitesurfing; larger waves in winter, for surfing; lifeguards in summer", source: "https://en.wikipedia.org/wiki/Praia_do_Guincho", note: "the lifeguards by https://lisbonlisboaportugal.com/lisbon-beaches/Praia-Guincho-beach-lisbon.html. The bathing season of Cascais began on 1 May in 2026, by https://portugal.gov.pt/gc25/comunicacao/comunicados/arranca-a-epoca-balnear-em-cascais-e-madeira-num-contexto-de-maior-exigencia-e-pressao-sobre-o-litoral"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Praia_do_Guincho"
+  picture: "Guincho June 2013-4.jpg"
+  outline: {osm: way/147727446}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Praia_do_Guincho"
+  - "https://pt.wikipedia.org/wiki/Praia_do_Guincho"
+  - "https://de.wikipedia.org/wiki/Praia_do_Guincho"
+  - "https://en.wikivoyage.org/wiki/Cascais"
+  - "https://lisbonlisboaportugal.com/lisbon-beaches/Praia-Guincho-beach-lisbon.html"
+  - "https://portugal.gov.pt/gc25/comunicacao/comunicados/arranca-a-epoca-balnear-em-cascais-e-madeira-num-contexto-de-maior-exigencia-e-pressao-sobre-o-litoral"
+unmodelled: []
+notes: |
+  A wide, wild beach on the open ocean below the Sintra hills, some 750 to 800 metres long, with dunes behind it. It is one of the windiest beaches of Portugal: the nortada blows from the north all summer, and the world cup of windsurfing came here in the 1990s.
+  Across the road is the dune of Cresmina, which a round of boardwalks crosses.
+  The opening of the James Bond film On Her Majesty's Secret Service, of 1969, was shot on this sand.
+  The old fort at the south end is a hotel. The beach is 5 kilometres from Cascais by the English article and about 8 by the Portuguese.

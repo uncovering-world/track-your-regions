@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: quinta-da-regaleira
+ids: {wikidata: Q2630165, osm: way/169844121}
+statements:
+  name: Quinta da Regaleira
+  alias: [Palácio da Regaleira, Palácio do Monteiro dos Milhões, Regaleira Palace]
+  shape: area
+  location: {lat: 38.79635, lon: -9.39603}
+  placed_in: Portugal > Lisbon > Sintra
+  within: {value: cultural-landscape-of-sintra, source: "https://en.wikipedia.org/wiki/Quinta_da_Regaleira"}
+  construction:
+    - {from: "1904", until: "1910", source: "https://en.wikipedia.org/wiki/Quinta_da_Regaleira", note: "the palace, the chapel and most of the garden's works; Manini planned and led the works from 1898 to 1911 by the Portuguese article"}
+    - {from: "194X", until: "", source: "https://pt.wikipedia.org/wiki/Quinta_da_Regaleira", note: "the inside of the palace made over for the d'Orey family, who bought it in 1942 or 1949"}
+  maker:
+    - {value: Luigi Manini, role: architect, source: "https://en.wikipedia.org/wiki/Quinta_da_Regaleira", note: "also a painter of stage sets"}
+    - {value: Luís de Couto, role: architect, source: "https://pt.wikipedia.org/wiki/Quinta_da_Regaleira", note: "with António Lino, the inside of the palace made over for the d'Orey family"}
+    - {value: António Lino, role: architect, source: "https://pt.wikipedia.org/wiki/Quinta_da_Regaleira", note: "with Luís de Couto"}
+    - {value: Pierre Louis Rouillard, role: artist, source: "https://pt.wikipedia.org/wiki/Quinta_da_Regaleira", note: "the cast-iron lion of the garden, of 1837, older than the palace"}
+  use:
+    - {value: private residence, until: "1987", source: "https://en.wikipedia.org/wiki/Quinta_da_Regaleira", note: "of António Augusto Carvalho Monteiro, who bought the ground in 1892, and from 1942 of Waldemar d'Orey and his family"}
+    - {value: museum and cultural centre, from: "1998-06", source: "https://pt.wikipedia.org/wiki/Quinta_da_Regaleira", note: "of the Fundação Cultursintra, for the municipality, which bought it in 1997"}
+  closure: {from: "1987", until: "1998-06", source: "https://pt.wikipedia.org/wiki/Quinta_da_Regaleira", note: "shut to the public by its owner, the Japanese Aoki Corporation, for ten years, and then for the municipality's restoration"}
+  access: {value: open, source: "https://www.regaleira.pt/pt/visitas", note: "every day, October to March 10:00-18:30 and April to September 10:00-19:30, last entry 17:30; the palace and the chapel shut half an hour before the garden. Tickets for a set time, bought online: 20 EUR, 15 EUR for the young of 6-17 and from 65, 60 EUR for a family, 12 EUR for a disabled visitor and 12 EUR for the companion, free up to 5. Under 15 only with an adult. No car park (page of December 2026)"}
+  season_rule: {value: "shut on 1 January and on 24, 25 and 31 December", source: "https://www.regaleira.pt/pt/visitas"}
+  visible: something
+  address: "Quinta da Regaleira 9, 2710-567 Sintra"
+  website: "https://www.regaleira.pt/pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Quinta_da_Regaleira"
+  stood: {from: "1910", source: "https://en.wikipedia.org/wiki/Quinta_da_Regaleira"}
+  picture: "Exterior of the Quinta da Regaleira 20.jpg"
+  outline: {osm: way/169844121}
+kinds:
+  palaces-and-residences: {}
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Quinta_da_Regaleira"
+  - "https://pt.wikipedia.org/wiki/Quinta_da_Regaleira"
+  - "https://de.wikipedia.org/wiki/Quinta_da_Regaleira"
+  - "https://en.wikivoyage.org/wiki/Sintra"
+  - "https://www.regaleira.pt/pt/"
+  - "https://www.regaleira.pt/pt/quinta-da-regaleira"
+  - "https://www.regaleira.pt/pt/visitas"
+  - "https://www.regaleira.pt/pt/destaques/visitacao-do-palacio-da-regaleira/"
+unmodelled:
+  - fact: "In December 2026 only the main floor of the palace can be visited; the upper floors open for exhibitions alone"
+    class: part-state
+    missing: "the state of a part that is shut while the rest is open"
+notes: |
+  A palace, a chapel and four hectares of steep garden with lakes, grottoes, wells and tunnels, made for a rich owner, Carvalho Monteiro, "Monteiro of the Millions". Its forms are Manueline, Gothic and Renaissance.
+  The signs of alchemy, of the Templars and of the Rosicrucians are often read into it. By the anthropologist José Manuel Anes, whom the Portuguese article cites, no document proves that the owner belonged to the freemasons or a like order.
+  The estate had other owners from 1697 on and has had its name since 1830. The French architect Henri Lusseau drew plans in 1895-1896 that were not carried out.
+  The Portuguese article gives the d'Orey purchase as 1942 in one place and 1949 in another. The estate has been a Property of Public Interest since 2002.
+  In the garden are the Initiation Well, which has a file of its own, and the Unfinished Well, which is looked into and not walked.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: praia-grande
+ids: {wikidata: Q10352439, osm: way/1341611681}
+statements:
+  name: Praia Grande
+  alias: [Praia Grande do Rodízio]
+  shape: area
+  location: {lat: 38.8128, lon: -9.47841}
+  placed_in: Portugal > Lisbon > Sintra
+  within: {value: sintra-cascais-natural-park, source: "https://pt.wikipedia.org/wiki/Praia_Grande_(Sintra)"}
+  access: {value: open, source: "https://lisbonlisboaportugal.com/lisbon-beaches/Praia-Grande-Sintra.html", note: "free. The currents are strong and the waves can be very powerful. The salt-water pool of the Hotel Arribas at its north end asks 11 EUR on weekdays and 14 EUR at weekends, 5 and 6.50 EUR for children"}
+  season_rule: {value: "lifeguards in summer", source: "https://lisbonlisboaportugal.com/lisbon-beaches/Praia-Grande-Sintra.html"}
+  visible: something
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Praia_Grande_(Sintra)"
+  picture: "Praia grande.jpg"
+  outline: {osm: way/1341611681}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Praia_Grande_(Sintra)"
+  - "https://lisbonlisboaportugal.com/lisbon-beaches/Praia-Grande-Sintra.html"
+  - "https://lisbonlisboaportugal.com/lisbon-beaches/Praia-das-Macas-beach-portugal.html"
+unmodelled: []
+notes: |
+  The longest beach of the Sintra coast, over 850 metres of sand between cliffs, with a heavy swell that draws surfers and bodyboarders. Contests are held here every year, the world championship of bodyboarding among them.
+  On a nearly upright rock face at the south end are 66 footprints of dinosaurs, about 110 to 115 million years old, 51 of them in 11 trails. They show best when the light falls along the rock.
+  The hotel's pool is 100 metres long.

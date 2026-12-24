@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: marina-de-cascais
+ids: {wikidata: Q39676063}
+statements:
+  name: Cascais Marina
+  alias: [Marina de Cascais]
+  shape: area
+  location: {lat: 38.693, lon: -9.418}
+  placed_in: Portugal > Lisbon > Cascais
+  within: {value: cascais, source: "https://en.wikipedia.org/wiki/Cascais_Marina", note: "on the bay, below the citadel"}
+  founded: {from: "1999-08-06", source: "https://en.wikipedia.org/wiki/Cascais_Marina"}
+  construction: {until: "1999", source: "https://en.wikipedia.org/wiki/Cascais_Marina", note: "the contract to build it was signed on 21 September 1995; it opened on 6 August 1999"}
+  use: {value: marina, from: "1999-08-06", source: "https://en.wikipedia.org/wiki/Cascais_Marina"}
+  access: {value: open, source: "https://www.cascais-portugal.com/Attractions/Cascais-Marina.html", note: "the quays, shops and restaurants are open to everybody; 125 berths are kept for boats that pass through. On foot from the station round the bay, by https://www.marinacascais.com/"}
+  visible: something
+  website: "https://www.marinacascais.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cascais_Marina"
+  stood: {from: "1999", source: "https://en.wikipedia.org/wiki/Cascais_Marina"}
+  picture: "Cascais (20049674828).jpg"
+  outline: {osm: way/155209387}
+kinds:
+  harbours-and-marinas: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cascais_Marina"
+  - "https://en.wikivoyage.org/wiki/Cascais"
+  - "https://www.marinacascais.com/"
+  - "https://www.cascais-portugal.com/Attractions/Cascais-Marina.html"
+unmodelled: []
+notes: |
+  A yacht harbour under the walls of the citadel, the third largest marina of Portugal, with 650 berths by the article and 638 by a guide, for boats up to 36 metres.
+  Great regattas start here: the sailing world championships of 2007 and races of the America's Cup World Series.
+  When it was built many held it spoilt the cove of Santa Marta and the look of the old walls. In 2018 a plan to rebuild its shops under green roofs was announced; no page read says whether it was done.
+  Sailing schools work at weekends. No page read gives an age for a trip or a course.

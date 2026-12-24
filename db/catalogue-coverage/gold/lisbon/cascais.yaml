@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cascais
+ids: {wikidata: Q273059}
+statements:
+  name: Cascais
+  shape: area
+  location: {lat: 38.69694, lon: -9.42056}
+  placed_in: Portugal > Lisbon > Cascais
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Cascais", note: "the last station of the coast railway, about 40 minutes from Lisbon's Cais do Sodré"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cascais"
+  picture: "Cascais 5.JPG"
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cascais"
+  - "https://pt.wikipedia.org/wiki/Cascais"
+  - "https://de.wikipedia.org/wiki/Cascais"
+  - "https://en.wikivoyage.org/wiki/Cascais"
+  - "https://www.cascais-portugal.com/Guides/cascais-beaches-beach.html"
+unmodelled:
+  - fact: "Umberto II, the last king of Italy, lived in Cascais in exile after 1946"
+    class: person-tie
+    missing: "a person's tie to a town he lived in"
+notes: |
+  A fishing town at the mouth of the Tagus that became the summer court of the kings of Portugal: the royal family came each September from 1870 to 1908, and nobles built villas round the bay.
+  It is first named in 1159 by the German article and in 1282 by the Portuguese, and King Peter I made it a town of its own, free from Sintra, on 7 June 1364. No page dates a founding of the village, so it states none.
+  Spanish troops of the Duke of Alba took it in 1580. The earthquake of 1755 left hardly a house whole.
+  The railway came on 30 September 1889. In 1878 the citadel had been lit by electric lamps, the first of the country.
+  In and after the Second World War exiled royalty lived here, Umberto II of Italy among them.
+  Small sheltered beaches lie in and beside the town; the marina, the lighthouse and the museums are at its southern end.
+  The article and the Wikidata item are also of the municipality, which has 97.40 square kilometres and 214,158 people.

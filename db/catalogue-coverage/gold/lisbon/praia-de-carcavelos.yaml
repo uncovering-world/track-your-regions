@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: praia-de-carcavelos
+ids: {wikidata: Q10352764}
+statements:
+  name: Praia de Carcavelos
+  alias: [Carcavelos Beach]
+  shape: area
+  location: {lat: 38.67838, lon: -9.33416}
+  placed_in: Portugal > Lisbon > Cascais
+  access: {value: open, source: "https://lisbonlisboaportugal.com/lisbon-beaches/Praia-Carcavelos-beach-Lisbon.html", note: "free; the coast railway from Lisbon stops in Carcavelos. For all ages, with swimmers and surfers kept apart in summer"}
+  season_rule: {value: "lifeguards in summer; the stronger waves for surfing in autumn and winter", source: "https://lisbonlisboaportugal.com/lisbon-beaches/Praia-Carcavelos-beach-Lisbon.html", note: "the bathing season of Cascais began on 1 May in 2026, by https://portugal.gov.pt/gc25/comunicacao/comunicados/arranca-a-epoca-balnear-em-cascais-e-madeira-num-contexto-de-maior-exigencia-e-pressao-sobre-o-litoral"}
+  visible: something
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Praia_de_Carcavelos"
+  picture: "Praia de Carcavelos.jpg"
+  outline: {osm: way/157464438}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Praia_de_Carcavelos"
+  - "https://en.wikipedia.org/wiki/Cascais"
+  - "https://lisbonlisboaportugal.com/lisbon-beaches/Praia-Carcavelos-beach-Lisbon.html"
+  - "https://portugal.gov.pt/gc25/comunicacao/comunicados/arranca-a-epoca-balnear-em-cascais-e-madeira-num-contexto-de-maior-exigencia-e-pressao-sobre-o-litoral"
+unmodelled: []
+notes: |
+  The largest beach between Lisbon and Cascais, 1.5 kilometres of sand by a guide and 1.25 by the article, and the first on the open ocean after the mouth of the Tagus. It is the most popular beach of the Lisbon coast, crowded in summer, with games of volleyball and football.
+  It is a good place to learn to surf, with schools on the beach. The water is cold: about 18 degrees in August and 14 in February.
+  The great fort of São Julião da Barra stands beside it.

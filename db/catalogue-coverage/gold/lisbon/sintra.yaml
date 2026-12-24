@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sintra
+ids: {wikidata: Q190187}
+statements:
+  name: Sintra
+  alias: [Vila de Sintra]
+  shape: area
+  location: {lat: 38.79736, lon: -9.39042}
+  placed_in: Portugal > Lisbon > Sintra
+  within: {value: cultural-landscape-of-sintra, source: "https://pt.wikipedia.org/wiki/Paisagem_Cultural_de_Sintra", note: "the property takes in the old centre of the town"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Sintra", note: "by frequent trains from Lisbon, among others from Rossio, and ten minutes on foot from the station. The lanes are narrow and parking is scarce: drivers are told to park below the centre and walk up. Private cars may not drive up to Pena and the Castle of the Moors, by https://www.parquesdesintra.pt/pt/parques-monumentos/castelo-dos-mouros/"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sintra"
+  picture: "Palácio Nacional de Sintra from above 74.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sintra"
+  - "https://pt.wikipedia.org/wiki/Sintra"
+  - "https://de.wikipedia.org/wiki/Sintra"
+  - "https://en.wikivoyage.org/wiki/Sintra"
+  - "https://pt.wikipedia.org/wiki/Paisagem_Cultural_de_Sintra"
+  - "https://www.parquesdesintra.pt/pt/parques-monumentos/castelo-dos-mouros/"
+unmodelled: []
+notes: |
+  The hill town 28 km from Lisbon where Portugal's kings spent their summers, and where aristocrats and foreigners of the Romantic age built palaces and gardens. It has declined to be made a city and is still called a vila.
+  It was ruled by the Moors until 1147. On 9 January 1154 King Afonso Henriques gave it a charter, which set up the municipality; no page dates a founding of the town, so it states none.
+  The earthquake of 1755 destroyed its centre by the English article, and did great damage and killed many by the Portuguese; it was rebuilt in the second half of that century.
+  The railway to Lisbon opened on 2 April 1887. The hotel Lawrence's dates from 1764; Byron called Sintra a "glorious Eden".
+  The article and the Wikidata item are of the municipality as well, which has 319.23 square kilometres and reaches from the ocean to the edge of Lisbon.

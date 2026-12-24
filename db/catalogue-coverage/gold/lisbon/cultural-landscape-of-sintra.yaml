@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cultural-landscape-of-sintra
+ids: {wikidata: Q3848197, whc: "723"}
+statements:
+  name: Cultural Landscape of Sintra
+  alias: [Paisagem Cultural de Sintra]
+  shape: area
+  location: {lat: 38.78839, lon: -9.43382}
+  placed_in: Portugal > Lisbon > Sintra
+  within: {value: sintra-cascais-natural-park, source: "https://www.parquesdesintra.pt/media/ulkh4ftc/plano-de-gestão-paisagem-cultural-sintra-2021-2026.pdf"}
+  access: {value: open, source: "https://www.parquesdesintra.pt/pt/planear-a-visita/horarios-e-precos/", note: "the town and the roads and paths of the hills are free; the palaces, the castle and the convent each have a gate and a ticket of their own"}
+  visible: something
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Paisagem_Cultural_de_Sintra"
+  picture: "Remote views of Castelo dos Mouros 785.jpg"
+  outline: {osm: relation/19426568}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1995-12-06", source: "https://www.parquesdesintra.pt/pt/parques-monumentos/palacio-nacional-sintra/historia/"}
+    criterion: [ii, iv, v]
+    area_ha: {value: 946, source: "https://www.parquesdesintra.pt/media/ulkh4ftc/plano-de-gestão-paisagem-cultural-sintra-2021-2026.pdf"}
+    buffer_ha: {value: 3641, source: "https://www.parquesdesintra.pt/media/ulkh4ftc/plano-de-gestão-paisagem-cultural-sintra-2021-2026.pdf"}
+sources:
+  - "https://pt.wikipedia.org/wiki/Paisagem_Cultural_de_Sintra"
+  - "https://en.wikipedia.org/wiki/Sintra"
+  - "https://pt.wikipedia.org/wiki/Castelo_dos_Mouros_(Sintra)"
+  - "https://www.parquesdesintra.pt/pt/parques-monumentos/palacio-nacional-sintra/historia/"
+  - "https://www.parquesdesintra.pt/pt/parques-monumentos/parque-e-palacio-nacional-da-pena/historia/"
+  - "https://www.parquesdesintra.pt/pt/planear-a-visita/horarios-e-precos/"
+  - "https://en.wikipedia.org/wiki/Sintra_Mountains"
+  - "https://www.parquesdesintra.pt/media/ulkh4ftc/plano-de-gestão-paisagem-cultural-sintra-2021-2026.pdf"
+  - "https://www.parquesdesintra.pt/pt/sobre-nos/noticias/debate-plano-de-gestao-da-paisagem-cultural-de-sintra-2027-2031-monserrate-15-dezembro-2026/"
+unmodelled: []
+notes: |
+  The World Heritage property 723: a part of the Sintra hills with the old centre of the town, its parks, estates, convents and castles, and woods in which native trees stand beside exotic ones.
+  It is one ground a visitor walks into, so it has a shape and a point of its own, and the sights that stand in it are written as within it: the town, the National Palace, Pena, the Castle of the Moors, Regaleira, Seteais, Monserrate and the convent of the Capuchos.
+  By the Portuguese article on the castle it was the first cultural landscape of Europe that UNESCO listed.
+  The estate of Penha Verde and the Trinity convent stand in it too. Its keeper debated a new plan of management, for 2027-2031, at Monserrate on 15 December 2026.
+  In 2000 the state company Parques de Sintra took over the parks and the castle, and later the palaces. Queluz, which it also runs, lies outside.

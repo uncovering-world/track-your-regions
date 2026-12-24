@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sintra-cascais-natural-park
+ids: {wikidata: Q7525142}
+statements:
+  name: Sintra-Cascais Natural Park
+  alias: [Parque Natural de Sintra-Cascais, Parque Natural Sintra-Cascais]
+  shape: area
+  location: {lat: 38.80492, lon: -9.4326}
+  placed_in:
+    - {value: Portugal > Lisbon > Sintra, source: "https://pt.wikipedia.org/wiki/Parque_Natural_de_Sintra-Cascais"}
+    - {value: Portugal > Lisbon > Cascais, source: "https://pt.wikipedia.org/wiki/Parque_Natural_de_Sintra-Cascais"}
+  founded: {from: "1981-10-15", source: "https://en.wikipedia.org/wiki/Sintra-Cascais_Natural_Park", note: "protected since then; a natural park since 1994"}
+  access: {value: open, source: "https://www.cascais-portugal.com/Attractions/Cabo-da-Roca.html", note: "the cape, the cliff paths and the beaches are free; the palaces, the castle and the convent in it ask a ticket. The hills are closed on days of storm and of high fire risk, as on 3-6 July 2026, by https://www.parquesdesintra.pt/pt/avisos/260703-encerramento-monumentos/"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sintra-Cascais_Natural_Park"
+  picture: "Parque Natural de Sintra-Cascais in perspective.jpg"
+  outline: {osm: relation/6267731}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sintra-Cascais_Natural_Park"
+  - "https://pt.wikipedia.org/wiki/Parque_Natural_de_Sintra-Cascais"
+  - "https://www.cascais-portugal.com/Attractions/Cabo-da-Roca.html"
+  - "https://www.parquesdesintra.pt/pt/avisos/260703-encerramento-monumentos/"
+  - "https://observador.pt/2026/03/06/publicada-classificacao-da-zona-especial-de-conservacao-de-sintra-cascais/"
+unmodelled: []
+notes: |
+  About 145 square kilometres of hills, farmland, cliffs, dunes and beaches, from the mouth of the river Falcão in the north of the municipality of Sintra to Guia at Cascais. Cabo da Roca, Guincho and the palaces in the woods of the Serra all lie in it.
+  Peregrine falcons, goshawks and Bonelli's eagles live here, and in the woods nearly every kind of oak of the country beside eucalyptus, pine and acacia.
+  Storm Martinho of March 2025 brought down about 100,000 trees over 280 hectares.
+  In March 2026 the Portuguese state published the rules of the Sintra-Cascais special area of conservation, which belongs to the European network Natura 2000.

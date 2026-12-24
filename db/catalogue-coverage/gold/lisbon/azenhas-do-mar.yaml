@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: azenhas-do-mar
+ids: {wikidata: Q1648341, osm: relation/10155979}
+statements:
+  name: Azenhas do Mar
+  shape: area
+  location: {lat: 38.84096, lon: -9.46191}
+  placed_in: Portugal > Lisbon > Sintra
+  within: {value: sintra-cascais-natural-park, source: "https://en.wikipedia.org/wiki/Azenhas_do_Mar"}
+  access: {value: open, source: "https://lisbonlisboaportugal.com/lisbon-beaches/Praia-das-Macas-beach-portugal.html", note: "a village one walks about freely, 20 minutes on foot from Praia das Maçãs or by bus 1254. The pool fills with the tide and is safer than the sea"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Azenhas_do_Mar"
+  picture: "Azenhas do Mar.JPG"
+  outline: {osm: relation/10155979}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Azenhas_do_Mar"
+  - "https://pt.wikipedia.org/wiki/Azenhas_do_Mar"
+  - "https://lisbonlisboaportugal.com/lisbon-beaches/Praia-das-Macas-beach-portugal.html"
+unmodelled: []
+notes: |
+  A village of white houses that spill down a cliff to a tiny beach with a sea-water pool, of the middle of the 20th century. It is one of the most photographed of the country, best seen from its southern side.
+  The name means "watermills of the sea", after the mills that stood on the stream of Cameijo; their remains can still be seen among the houses. The oldest may go back to the Islamic period, and no page dates a founding of the village.
+  It lived on milling, wine of Colares and fishing, and became a resort in the 20th century, above all after the tram from Praia das Maçãs reached it in 1930; the tram stopped coming in 1955.
+  The chapel of Saint Lawrence is of the late 16th century, and the saint is carried down to the sea each August. The tiled school is of 1927. Raul Lino built a holiday house here in 1920.
+  It had 442 inhabitants in 2011 and 451 in 2017.
