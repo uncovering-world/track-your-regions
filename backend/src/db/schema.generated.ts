@@ -1359,6 +1359,7 @@ export interface PlaceGroundMarksRow {
   id: string;
   marked_in: string;
   place_id: number;
+  world_view_id: number | null;
 }
 
 /** The table `place_identifier_verdicts`. */

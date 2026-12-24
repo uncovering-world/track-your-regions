@@ -15,8 +15,10 @@ CREATE TABLE IF NOT EXISTS place_ground_marks (
     marked_in xid8 NOT NULL DEFAULT pg_current_xact_id(),
     place_id integer NOT NULL
 );
+-- The one world view to place it in: a region closed or opened in it. NULL: the place moved, in every view.
+ALTER TABLE place_ground_marks ADD COLUMN IF NOT EXISTS world_view_id integer;
 CREATE INDEX IF NOT EXISTS idx_place_ground_marks_marked_in ON place_ground_marks (marked_in);
-COMMENT ON TABLE place_ground_marks IS 'The places a transaction''s writes moved, until its commit places them (#3351, ADR-0283 decision 2.3). Written by mark_place_ground and mark_place_of_record, emptied by settle_place_ground(); empty to every reader.';
+COMMENT ON TABLE place_ground_marks IS 'The places a transaction''s writes moved, and those around a region it closed or opened, in that region''s world view alone (world_view_id), until its commit places them (#3351, ADR-0283 decision 2.3). Written by mark_place_ground, mark_place_of_record and mark_region_ground, emptied by settle_place_ground(); empty to every reader.';
 
 -- Class (b): a write that changes where a place lies marks it: its coordinate, outline, line or pin,
 -- or its being folded into another place, which is placed nowhere. The pin says whether a record of
@@ -42,6 +44,45 @@ BEGIN
   INSERT INTO place_ground_marks (place_id)
   SELECT e.id FROM experiences e
    WHERE e.id IN (OLD.experience_id, NEW.experience_id) AND e.pin IS NULL AND e.merged_into_id IS NULL;
+  RETURN NULL;
+END;
+$$;
+
+-- Class (c): the places a region's closing or opening may place elsewhere in its world view, a search by
+-- box over every place's ground. A closed region holds no place, is no place's nearest leaf and is no
+-- side of a border, and an open one may be each, so both ways the same places are read again: every
+-- one whose ground lies in it or as near as a nearest leaf is looked for, and whatever it still lists.
+-- Closing Azerbaijan leaves the platforms off its coast in no region, and opening it takes them back;
+-- a chapel in Armenia is no longer asked whether it stands across the line. The boxes hold more than
+-- the ground does, never less. Its hand placements are listed by hand_placement_marks.
+CREATE OR REPLACE FUNCTION places_around_region(region integer) RETURNS SETOF integer
+LANGUAGE sql STABLE AS $$
+  WITH pieces AS MATERIALIZED (
+    SELECT p.geom FROM region_geom_pieces p WHERE p.region_id = region
+    UNION ALL
+    SELECT r.geom FROM regions r
+     WHERE r.id = region AND r.geom IS NOT NULL
+       AND NOT EXISTS (SELECT 1 FROM region_geom_pieces p WHERE p.region_id = region)),
+  near AS MATERIALIZED (
+    SELECT ST_Expand(ST_Envelope(pieces.geom),
+                     nearest_leaf_reach(least(greatest(abs(ST_YMin(pieces.geom)), abs(ST_YMax(pieces.geom))) + 1, 90))) AS box
+      FROM pieces)
+  SELECT e.id FROM near JOIN experiences e ON e.location && near.box
+  UNION SELECT e.id FROM near JOIN experiences e ON e.boundary && near.box
+  UNION SELECT e.id FROM near JOIN experiences e ON e.path && near.box
+  UNION SELECT e.id FROM near JOIN source_records m ON m.reported_location && near.box
+                     JOIN experiences e ON e.id = m.experience_id AND e.pin IS NULL
+  UNION SELECT esr.experience_id FROM experience_shape_regions esr WHERE esr.region_id = region AND esr.basis <> 'named'
+  UNION SELECT bl.experience_id FROM experience_border_leaves bl WHERE bl.region_id = region
+$$;
+COMMENT ON FUNCTION places_around_region(integer) IS 'The places whose ground lies in this region or as near as a nearest leaf is looked for, and those it lists: what its closing or opening places again (#3351, ADR-0219 decision 6).';
+
+-- Class (b): a region closed as an entity, or opened again, marks the places around it, in its own
+-- world view.
+CREATE OR REPLACE FUNCTION mark_region_ground() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  INSERT INTO place_ground_marks (place_id, world_view_id) SELECT p, NEW.world_view_id FROM places_around_region(NEW.id) AS p;
   RETURN NULL;
 END;
 $$;
@@ -130,19 +171,21 @@ $$;
 -- there. Returns how many places it settled. The transaction's first deferred mark settles them all,
 -- and the marks after it find none. A writer that reads the regions before its commit calls it itself;
 -- the commit then settles only what changed after that. The keys of all its places are taken in one
--- pass, before the first is written.
+-- pass, before the first is written. A place marked in one world view is placed in that one alone.
 CREATE OR REPLACE FUNCTION settle_place_ground() RETURNS integer
 LANGUAGE plpgsql AS $$
 DECLARE
   moved integer[];
+  moved_in integer[];
   listed integer[];
   holders integer[];
   divisions integer[];
   branches integer[];
   world_view integer;
 BEGIN
-  WITH taken AS (DELETE FROM place_ground_marks WHERE marked_in = pg_current_xact_id() RETURNING place_id)
-  SELECT COALESCE(array_agg(DISTINCT t.place_id), '{}') INTO moved FROM taken t;
+  WITH taken AS (DELETE FROM place_ground_marks WHERE marked_in = pg_current_xact_id() RETURNING id, place_id, world_view_id)
+  SELECT COALESCE(array_agg(t.place_id ORDER BY t.id), '{}'), COALESCE(array_agg(t.world_view_id ORDER BY t.id), '{}')
+    INTO moved, moved_in FROM taken t;
   WITH taken AS (DELETE FROM hand_placement_marks WHERE marked_in = pg_current_xact_id()
                  RETURNING place_id, holder_id, division_id, branch_id)
   SELECT array_agg(DISTINCT t.place_id) FILTER (WHERE t.place_id IS NOT NULL),
@@ -160,7 +203,9 @@ BEGIN
   PERFORM lock_place_regions(moved || listed);
   IF cardinality(moved) > 0 THEN
     FOR world_view IN SELECT DISTINCT r.world_view_id FROM regions r WHERE r.geom IS NOT NULL ORDER BY 1 LOOP
-      PERFORM refresh_place_shape_regions(moved, world_view);
+      PERFORM refresh_place_shape_regions(ARRAY(
+        SELECT DISTINCT m.place FROM unnest(moved, moved_in) AS m(place, view) WHERE COALESCE(m.view, world_view) = world_view),
+        world_view);
     END LOOP;
     PERFORM refresh_place_regions(ARRAY(SELECT unnest(moved) EXCEPT SELECT unnest(listed)));
   END IF;
@@ -172,11 +217,17 @@ END;
 $$;
 COMMENT ON FUNCTION settle_place_ground() IS 'Places every place the transaction marked and lists again the hand placements it wrote or moved ground under, once (#3351). Called at commit by the deferred triggers on place_ground_marks and hand_placement_marks, and by a writer that reads the regions before its commit.';
 
--- Class (b): the commit's settling, as a trigger: its first deferred mark calls it.
+-- Class (b): the commit's settling, as a trigger: the first deferred mark still standing calls it, and
+-- that settling takes out every mark, so each later one finds itself gone and asks by its own key
+-- alone: closing a country marks ten thousand places. The two mark tables count their ids apart, so an
+-- id found in the other one settles once more, over nothing.
 CREATE OR REPLACE FUNCTION place_ground_settles() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
-  PERFORM settle_place_ground();
+  IF EXISTS (SELECT 1 FROM place_ground_marks m WHERE m.id = NEW.id)
+     OR EXISTS (SELECT 1 FROM hand_placement_marks m WHERE m.id = NEW.id) THEN
+    PERFORM settle_place_ground();
+  END IF;
   RETURN NULL;
 END;
 $$;
@@ -279,6 +330,11 @@ CREATE TRIGGER trg_region_tree_marks_moved
     AFTER UPDATE OF parent_region_id, ended ON regions
     FOR EACH ROW WHEN (OLD.parent_region_id IS DISTINCT FROM NEW.parent_region_id OR OLD.ended <> NEW.ended)
     EXECUTE FUNCTION mark_region_tree();
+DROP TRIGGER IF EXISTS trg_region_ended_marks_ground ON regions;
+CREATE TRIGGER trg_region_ended_marks_ground
+    AFTER UPDATE OF ended ON regions
+    FOR EACH ROW WHEN (OLD.ended <> NEW.ended)
+    EXECUTE FUNCTION mark_region_ground();
 DROP TRIGGER IF EXISTS trg_region_member_marks ON region_members;
 CREATE TRIGGER trg_region_member_marks
     AFTER INSERT OR DELETE ON region_members

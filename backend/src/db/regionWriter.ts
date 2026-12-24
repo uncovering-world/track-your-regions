@@ -378,13 +378,14 @@ function endWords(end: RegionPeriodEnd): string {
  * region as an entity, replaced by a change of country or power: it is kept
  * with its ticks, and none is moved to the region that holds its ground
  * today (`moveViewTicks`, `retireRegions`, `tick_havens()`). Closing records
- * the change (`region_changes`, replaced and closed, by `decidedBy`), places
- * again in the view the places it held by their ground, since a closed region
- * holds no derived placement, and asks a curator where each place put in it
- * by hand goes now, offering the open region of the view that holds its divisions
- * (ADR-0219 decision 7). An end emptied opens the region again: the places it
- * held are placed again, the question its closing asked about a hand
- * placement is withdrawn, and its change stays as the history of the closing. Refused with 409, in words, having written nothing: an end whose
+ * the change (`region_changes`, replaced and closed, by `decidedBy`) and asks
+ * a curator where each place put in it by hand goes now, offering the open
+ * region of the view that holds its divisions (ADR-0219 decision 7). An end
+ * emptied opens the region again: the question its closing asked about a hand
+ * placement is withdrawn, and its change stays as the history of the closing.
+ * Either way the commit places again every place around the region
+ * (`mark_region_ground()`, `settle_place_ground()`), since a closed region
+ * holds no derived placement. Refused with 409, in words, having written nothing: an end whose
  * day has not come (`regions_end_come`), an end before the beginning, a
  * closing of a region that still holds an open region, and an opening of one
  * under a closed region.
@@ -432,32 +433,31 @@ export async function setRegionPeriod(
      WHERE id = $1
   `, [regionId, from?.year ?? null, from?.month ?? null, from?.day ?? null, until?.year ?? null, until?.month ?? null, until?.day ?? null]);
   if (closing) {
-    await closeRegionPlacements(tx, regionId, region, decidedBy);
+    await askWhereHandPlacementsGo(tx, regionId, region, decidedBy);
     return 'closed';
   }
   if (until === null && region.ended) {
     await refuseClosedParent(tx, region.parent_region_id);
-    await placeAgainOnGround(tx, regionId, region.world_view_id);
+    await withdrawClosingQuestions(tx, regionId);
     return 'reopened';
   }
   return 'dated';
 }
 
 /**
- * The placements of the region `regionId` as it closes (`setRegionPeriod`):
- * the change recorded with the divisions it held; each place put in it by
- * hand asked where it goes now (one an earlier edit asked keeps that
- * question, its name and change, and offers the closing's regions in place
- * of the closed one, which can hold it no more), kept on it meanwhile with the listings it
- * had in the other views, which follow nothing until the answer
- * (`hand_placement_listings()`), with the open region of the view that
- * holds all of its divisions offered (`covering_regions()`, Azerbaijan for
- * Artsakh), or, where none holds them, the regions above it
- * (`region_offers()`); and each place it held by its ground placed again, now
- * that placement leaves it out. What another view's hand placement listed in
- * it, the commit lists again.
+ * The hand placements of the region `regionId` as it closes
+ * (`setRegionPeriod`): the change recorded with the divisions it held, and
+ * each place put in it by hand asked where it goes now (one an earlier edit
+ * asked keeps that question, its name and change, and offers the closing's
+ * regions in place of the closed one, which can hold it no more), kept on it
+ * meanwhile with the listings it had in the other views, which follow nothing
+ * until the answer (`hand_placement_listings()`), with the open region of the
+ * view that holds all of its divisions offered (`covering_regions()`,
+ * Azerbaijan for Artsakh), or, where none holds them, the regions above it
+ * (`region_offers()`). Asked in the act and not at the commit, which lists a
+ * placement on a closed region nowhere unless it is asked about.
  */
-async function closeRegionPlacements(
+async function askWhereHandPlacementsGo(
   tx: RegionTx, regionId: number, region: { name: string; world_view_id: number }, decidedBy: number | null,
 ): Promise<void> {
   const { rows: [change] } = await tx.query<{ id: number }>(`
@@ -467,71 +467,61 @@ async function closeRegionPlacements(
       FROM regions r WHERE r.id = $1
     RETURNING id
   `, [regionId, decidedBy]);
-  const { rows: [held] } = await tx.query<{ placed: number[]; derived: number[] }>(`
-    SELECT ARRAY(SELECT er.experience_id FROM experience_regions er
-                  WHERE er.region_id = $1 AND er.assignment_type = 'manual' ORDER BY 1) AS placed,
-           ARRAY(SELECT esr.experience_id FROM experience_shape_regions esr WHERE esr.region_id = $1
-                 UNION SELECT er.experience_id FROM experience_regions er
-                        WHERE er.region_id = $1 AND er.assignment_type <> 'manual'
-                 ORDER BY 1) AS derived
-  `, [regionId]);
-  const places = [...new Set([...held.placed, ...held.derived])].sort((a, b) => a - b);
-  if (places.length === 0) return;
-  await tx.query('SELECT lock_place_regions($1::int[])', [places]);
-  if (held.placed.length > 0) {
-    await tx.query(`
-      WITH holders AS (
-        SELECT ARRAY(SELECT c.cover FROM covering_regions(ARRAY[$1::int], $2) c ORDER BY c.cover) AS ids),
-      offers AS (
-        SELECT CASE WHEN cardinality(h.ids) > 0 THEN h.ids ELSE region_offers($1, '{}') END AS ids FROM holders h)
-      UPDATE experience_regions er
-         SET former_region_name = CASE WHEN er.offered_region_ids IS NULL THEN $3 ELSE er.former_region_name END,
-             former_change_id = CASE WHEN er.offered_region_ids IS NULL THEN $4 ELSE er.former_change_id END,
-             offered_region_ids = CASE WHEN er.offered_region_ids IS NULL THEN offers.ids
-               ELSE ARRAY(SELECT u.id FROM unnest(er.offered_region_ids || offers.ids) WITH ORDINALITY AS u(id, ord)
-                           WHERE u.id <> $1 GROUP BY u.id ORDER BY min(u.ord)) END
-        FROM offers
-       WHERE er.region_id = $1 AND er.assignment_type = 'manual'
-    `, [regionId, region.world_view_id, region.name, change.id]);
-  }
-  await tx.query('SELECT refresh_place_shape_regions($1::int[], $2)', [places, region.world_view_id]);
-  await tx.query('SELECT refresh_place_regions($1::int[], $2)', [places, region.world_view_id]);
+  if (!await lockHandPlaced(tx, regionId)) return;
+  await tx.query(`
+    WITH holders AS (
+      SELECT ARRAY(SELECT c.cover FROM covering_regions(ARRAY[$1::int], $2) c ORDER BY c.cover) AS ids),
+    offers AS (
+      SELECT CASE WHEN cardinality(h.ids) > 0 THEN h.ids ELSE region_offers($1, '{}') END AS ids FROM holders h)
+    UPDATE experience_regions er
+       SET former_region_name = CASE WHEN er.offered_region_ids IS NULL THEN $3 ELSE er.former_region_name END,
+           former_change_id = CASE WHEN er.offered_region_ids IS NULL THEN $4 ELSE er.former_change_id END,
+           offered_region_ids = CASE WHEN er.offered_region_ids IS NULL THEN offers.ids
+             ELSE ARRAY(SELECT u.id FROM unnest(er.offered_region_ids || offers.ids) WITH ORDINALITY AS u(id, ord)
+                         WHERE u.id <> $1 GROUP BY u.id ORDER BY min(u.ord)) END
+      FROM offers
+     WHERE er.region_id = $1 AND er.assignment_type = 'manual'
+  `, [regionId, region.world_view_id, region.name, change.id]);
 }
 
 /**
- * The places of the region `regionId`, opened again, placed again as they
- * would have been had it never closed: each place put in it by hand, whose
- * question its closing asked is withdrawn, so that its listings in the other
- * views follow its placement again; and each place whose point, outline or line, or whose kind record's
- * point, meets its outline. What another view's hand placement puts on its
- * divisions, the commit lists again.
+ * Take back the question the closing of the region `regionId` asked about each
+ * place put in it by hand, now that it is open again, so that the place's
+ * listings in the other views follow its placement again. One an earlier edit
+ * asked, kept through the closing, still waits for its answer.
  */
-async function placeAgainOnGround(tx: RegionTx, regionId: number, worldViewId: number): Promise<void> {
-  const { rows: [held] } = await tx.query<{ places: number[] }>(`
-    SELECT ARRAY(
-      SELECT er.experience_id FROM experience_regions er WHERE er.region_id = $1 AND er.assignment_type = 'manual'
-      UNION
-      SELECT e.id FROM experiences e JOIN regions r ON r.id = $1
-       WHERE r.geom IS NOT NULL AND e.merged_into_id IS NULL
-         AND (ST_Intersects(r.geom, e.location) OR ST_Intersects(r.geom, e.boundary) OR ST_Intersects(r.geom, e.path))
-      UNION
-      SELECT m.experience_id FROM source_records m JOIN regions r ON r.id = $1
-       WHERE r.geom IS NOT NULL AND m.kind_id IS NOT NULL AND m.admission <> 'refused'
-         AND ST_Intersects(r.geom, m.reported_location)
-      ORDER BY 1) AS places
-  `, [regionId]);
-  if (held.places.length === 0) return;
-  await tx.query('SELECT lock_place_regions($1::int[])', [held.places]);
-  // Only the question a closing of this region asked: one an earlier edit
-  // asked, kept through the closing, still waits for its answer.
+async function withdrawClosingQuestions(tx: RegionTx, regionId: number): Promise<void> {
+  if (!await lockHandPlaced(tx, regionId)) return;
   await tx.query(`
     UPDATE experience_regions er
        SET former_region_name = NULL, former_change_id = NULL, offered_region_ids = NULL
      WHERE er.region_id = $1 AND er.assignment_type = 'manual'
        AND er.former_change_id IN (SELECT c.id FROM region_changes c WHERE c.region_id = $1 AND c.act = 'closed')
   `, [regionId]);
-  await tx.query('SELECT refresh_place_shape_regions($1::int[], $2)', [held.places, worldViewId]);
-  await tx.query('SELECT refresh_place_regions($1::int[], $2)', [held.places, worldViewId]);
+}
+
+/**
+ * Before the rows of the places put in the region by hand are written, take
+ * their region keys together with those of every place the closing or opening
+ * has marked, in the one ordered pass, so that the commit, which places them
+ * all, asks for no key it does not hold (`db/locks.ts`). False, taking none,
+ * where no place is put in it by hand: the commit's pass is then the only one.
+ */
+async function lockHandPlaced(tx: RegionTx, regionId: number): Promise<boolean> {
+  const { rows: [placed] } = await tx.query<{ ids: number[] }>(`
+    SELECT ARRAY(SELECT er.experience_id FROM experience_regions er
+                  WHERE er.region_id = $1 AND er.assignment_type = 'manual' ORDER BY 1) AS ids
+  `, [regionId]);
+  if (placed.ids.length === 0) return false;
+  await tx.query(`
+    SELECT lock_place_regions($1::int[]
+      || ARRAY(SELECT g.place_id FROM place_ground_marks g WHERE g.marked_in = pg_current_xact_id())
+      || (SELECT places_listed_around(array_agg(DISTINCT h.holder_id) FILTER (WHERE h.holder_id IS NOT NULL),
+                                      array_agg(DISTINCT h.division_id) FILTER (WHERE h.division_id IS NOT NULL),
+                                      array_agg(DISTINCT h.branch_id) FILTER (WHERE h.branch_id IS NOT NULL))
+            FROM hand_placement_marks h WHERE h.marked_in = pg_current_xact_id()))
+  `, [placed.ids]);
+  return true;
 }
 
 /**

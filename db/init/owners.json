@@ -808,6 +808,12 @@
    "adr": "ADR-0283 d2"
   },
   {
+   "trigger": "trg_region_ended_marks_ground",
+   "table": "regions",
+   "function": "mark_region_ground",
+   "kind": "mark"
+  },
+  {
    "trigger": "trg_region_member_marks",
    "table": "region_members",
    "function": "mark_region_member",
@@ -1350,9 +1356,9 @@
   },
   {
    "table": "place_ground_marks",
-   "writer": "mark_place_ground and mark_place_of_record",
+   "writer": "mark_place_ground, mark_place_of_record and mark_region_ground",
    "reader": "settle_place_ground",
-   "when": "a write moves a place (its coordinate, outline, line, pin or shape), folds it into another, or changes a point a kind's record reports for a place without a pin; the same transaction's commit places every place marked and takes its rows out, so no reader ever finds one"
+   "when": "a write moves a place (its coordinate, outline, line, pin or shape), folds it into another, or changes a point a kind's record reports for a place without a pin, or closes or opens a region the place lies in or near; the same transaction's commit places every place marked and takes its rows out, so no reader ever finds one"
   },
   {
    "table": "hand_placement_marks",

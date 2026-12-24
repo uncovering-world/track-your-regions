@@ -7,6 +7,7 @@ import { createRegion, deleteRegion, updateRegion } from '../controllers/worldVi
 import { addDivisionsToRegion } from '../controllers/worldView/regionMemberMutations.js';
 import { deleteWorldView } from '../controllers/worldView/worldViewCrud.js';
 import { regionVisitStates } from './regionVisits.js';
+import { beginRegionTransaction, setRegionPeriod } from './regionWriter.js';
 
 /**
  * A region's period, and an end that closes it (#2891, ADR-0219 decision 6,
@@ -24,6 +25,8 @@ const D = { ARMENIA: 992890, AZERBAIJAN: 992891, ARTSAKH: 992892, SUDAN: 992893,
 const VIEWS = [28910, 28911];
 const [CAUCASUS, OTHER] = VIEWS;
 const MONASTERY = 28910;
+/** Its key comes before the monastery's (`lock_place_regions()`). */
+const NEIGHBOUR = 28900;
 const TRAVELLER = '00000000-0000-4000-8000-000000028910';
 const ADMIN = '00000000-0000-4000-8000-000000028911';
 
@@ -33,7 +36,7 @@ let admin: Express.User;
 const box = (w: number, s: number, e: number, n: number) => `ST_Multi(ST_MakeEnvelope(${w}, ${s}, ${e}, ${n}, 4326))`;
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM experiences WHERE id = $1', [MONASTERY]);
+  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[MONASTERY, NEIGHBOUR]]);
   await pool.query('DELETE FROM users WHERE uuid = ANY($1::text[])', [[TRAVELLER, ADMIN]]);
   await pool.query('DELETE FROM regions WHERE world_view_id = ANY($1::int[])', [VIEWS]);
   await pool.query('DELETE FROM world_views WHERE id = ANY($1::int[])', [VIEWS]);
@@ -152,6 +155,36 @@ describe('a region closed as an entity', () => {
     expect((await pool.query('SELECT 1 FROM region_changes WHERE region_id = $1', [r.Artsakh])).rowCount).toBe(1);
   });
 
+  it('gives back what it held by being nearest, and what lies near its line, when opened again', async () => {
+    const r = await caucasus();
+    // The world view the border ask reads, so its leaves near a point are kept.
+    await pool.query("UPDATE world_views SET source_type = 'base_layer' WHERE id = $1", [CAUCASUS]);
+    expect((await pool.query('SELECT border_ask_world_view() AS id')).rows).toEqual([{ id: CAUCASUS }]);
+    // An oil platform 4 km off Azerbaijan's coast; then the place 90 m inside Armenia.
+    const stands = (lon: number) => pool.query(
+      `INSERT INTO experiences (id, name, location) VALUES ($1, 'Near Azerbaijan (fixture)', ST_SetSRID(ST_MakePoint($2, 41.0), 4326))
+       ON CONFLICT (id) DO UPDATE SET location = EXCLUDED.location`, [MONASTERY, lon],
+    );
+    const held = async (table: 'experience_regions' | 'experience_border_leaves') => (await pool.query<{ region_id: number }>(
+      `SELECT region_id FROM ${table} WHERE experience_id = $1 AND region_id <> $2 ORDER BY region_id`, [MONASTERY, r.Caucasus],
+    )).rows.map((row) => row.region_id);
+
+    await stands(50.45);
+    expect(await held('experience_regions')).toEqual([r.Azerbaijan]);
+    await setPeriod(r.Azerbaijan, null, ARTSAKH_ENDED);
+    expect(await held('experience_regions')).toEqual([]);
+    await setPeriod(r.Azerbaijan, null, null);
+    expect(await held('experience_regions')).toEqual([r.Azerbaijan]);
+
+    await stands(46.599);
+    expect(await held('experience_border_leaves')).toEqual([r.Armenia, r.Azerbaijan]);
+    await setPeriod(r.Azerbaijan, null, ARTSAKH_ENDED);
+    expect(await held('experience_border_leaves')).toEqual([]);
+    await setPeriod(r.Azerbaijan, null, null);
+    expect(await held('experience_border_leaves')).toEqual([r.Armenia, r.Azerbaijan]);
+    expect(await held('experience_regions')).toEqual([r.Armenia]);
+  });
+
   it('asks where a place put in it by hand goes now, offering the open regions on its divisions', async () => {
     const r = await caucasus();
     await pool.query("INSERT INTO experiences (id, name) VALUES ($1, 'Gandzasar (fixture)')", [MONASTERY]);
@@ -165,6 +198,35 @@ describe('a region closed as an entity', () => {
       'SELECT region_id, former_region_name, former_change_id IS NOT NULL AS asked, offered_region_ids FROM experience_regions WHERE experience_id = $1',
       [MONASTERY],
     )).rows).toEqual([{ region_id: r.Artsakh, former_region_name: 'Artsakh', asked: true, offered_region_ids: [r.Azerbaijan] }]);
+  });
+
+  it('takes the keys of every place it will place again before it writes the ones put in it by hand', async () => {
+    const r = await caucasus();
+    await pool.query(`
+      INSERT INTO experiences (id, name, location) VALUES
+        ($1, 'Gandzasar (fixture)', NULL),
+        ($2, 'Dadivank (fixture)', ST_SetSRID(ST_MakePoint(46.9, 39.8), 4326))
+    `, [MONASTERY, NEIGHBOUR]);
+    await pool.query(
+      "INSERT INTO experience_regions (experience_id, region_id, assignment_type) VALUES ($1, $2, 'manual')", [MONASTERY, r.Artsakh],
+    );
+    const client = await pool.connect();
+    const keys = async () => (await client.query<{ key: number }>(
+      "SELECT objid::int AS key FROM pg_locks WHERE locktype = 'advisory' AND classid = 1197 AND pid = pg_backend_pid() ORDER BY 1",
+    )).rows.map((row) => row.key);
+    try {
+      for (const until of [ARTSAKH_ENDED, null]) {
+        await setRegionPeriod(await beginRegionTransaction(client), r.Artsakh, { from: null, until }, admin.id);
+        const held = await keys();
+        expect(held).toEqual([NEIGHBOUR % 1024, MONASTERY % 1024]);
+        await client.query('SELECT settle_place_ground()');
+        expect(await keys()).toEqual(held);
+        await client.query('COMMIT');
+      }
+    } finally {
+      await client.query('ROLLBACK');
+      client.release();
+    }
   });
 
   it('withdraws that question when opened again, keeping its listing in another view', async () => {

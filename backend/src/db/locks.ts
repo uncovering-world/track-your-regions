@@ -86,8 +86,8 @@
  *   largest world view. Its reach into `experiences` is a key share,
  *   compatible with the mode below.
  * - `settle_place_ground()` runs the same two statements at the commit of any
- *   write that moved a place, wrote a hand placement or changed a world view's
- *   tree (#3351, `db/init/19-derived-at-commit.sql`), over the places it
+ *   write that moved a place, wrote a hand placement, closed or opened a
+ *   region, or changed a world view's tree (#3351, `db/init/19-derived-at-commit.sql`), over the places it
  *   moved and the hand placements around it, after that writer's object
  *   locks. So it and the rebuild wait for each other in one direction only.
  * - `refresh_place_regions()` writes a place's rows of `experience_regions`,
