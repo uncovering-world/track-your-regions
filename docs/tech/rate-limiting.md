@@ -14,12 +14,14 @@ High-value targets for brute force and credential stuffing.
 | `registerLimiter` | 1 hour | 5 | `POST /api/auth/register`: asking for a sign-up letter, the first or another (#3408) |
 | `refreshLimiter` | 1 min | 30 | `POST /api/auth/refresh` |
 | `signUpLinkLimiter` | 1 min | 10 | `POST /api/auth/sign-up-link`, `POST /api/auth/finish-sign-up` (one bucket: both take a link's token) |
+| `forgotPasswordLimiter` | 1 hour | 5 | `POST /api/auth/forgot-password`: asking for a new password, the first letter or another (#640) |
+| `passwordResetLinkLimiter` | 1 min | 10 | `POST /api/auth/password-reset-link`, `POST /api/auth/reset-password` (one bucket: both take a link's token) |
 | `exchangeCodeLimiter` | 1 min | 10 | `POST /api/auth/exchange-code` |
 | `deletionChoiceLimiter` | 1 min | 10 | `POST /api/auth/cancel-deletion`, `POST /api/auth/erase-account` (#1176) |
 
-`registerLimiter` is also how many letters one IP address can have the server send to others, since whoever
-asks names the mailbox. Five an hour covers a sign-up whose letter goes astray, and no route beside it
-sends more.
+`registerLimiter` and `forgotPasswordLimiter` are also how many letters one IP address can have the server
+send to others, since whoever asks names the mailbox: five an hour by each. That covers a letter that goes
+astray. They are two buckets, so a person who spent the sign-up's can still get back into an account.
 
 ### 2. Search (moderate)
 
