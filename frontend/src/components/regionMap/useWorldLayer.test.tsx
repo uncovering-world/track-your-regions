@@ -54,6 +54,7 @@ function makeWrapper() {
 describe('useWorldLayer', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    localStorage.clear();
     navState.selectedRegion = null;
     navState.regionPending = false;
     navState.isCustomWorldView = true;
@@ -120,6 +121,41 @@ describe('useWorldLayer', () => {
     // of the render before either (`useAppAddress`, § GoTarget).
     expect(typeof target).toBe('function');
     expect(target({ ...MAP_ROOT, kindId: 5 })).toEqual({ ...MAP_ROOT, kindId: 1 });
+  });
+
+  it('hides the places, and keeps them hidden for the next visit (#3101)', () => {
+    const { result, unmount } = render();
+    expect(result.current.hidden).toBe(false);
+    act(() => result.current.hide());
+    expect(result.current.hidden).toBe(true);
+    unmount();
+    expect(render().result.current.hidden).toBe(true);
+  });
+
+  it('takes the kind out of the address as it hides, and writes nothing where there is none', () => {
+    const { result } = render();
+    act(() => result.current.hide());
+    const [target] = mockGo.mock.calls[0];
+    expect(target({ ...MAP_ROOT, kindId: 5 })).toEqual(MAP_ROOT);
+    expect(target(MAP_ROOT)).toBeNull();
+  });
+
+  it('brings the places back with any kind, and with every kind', () => {
+    for (const kind of [5, null]) {
+      const { result, unmount } = render();
+      act(() => result.current.hide());
+      act(() => result.current.setKind(kind));
+      expect(result.current.hidden).toBe(false);
+      unmount();
+      expect(render().result.current.hidden).toBe(false);
+    }
+  });
+
+  it('shows the kind a link names, whatever this browser keeps', () => {
+    const { result } = render();
+    act(() => result.current.hide());
+    addressState.address = { ...MAP_ROOT, kindId: 5 };
+    expect(render().result.current.hidden).toBe(false);
   });
 
   it('drops a kind nobody knows, in place, once the kinds have answered', async () => {

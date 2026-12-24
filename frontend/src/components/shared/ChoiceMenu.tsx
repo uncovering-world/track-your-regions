@@ -18,7 +18,7 @@ interface ChoiceMenuProps {
   options: MenuOption[];
   /** Drawn in place of the label, which is then only read out: for a row with no room for the word. */
   icon?: ReactNode;
-  /** One more thing to do, apart from the choices. */
+  /** One more thing to do or to choose, set apart under the others. */
   last?: MenuOption;
   /** How the button stands on its ground, where that is not the panel. */
   sx?: SxProps<Theme>;

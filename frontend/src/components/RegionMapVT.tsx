@@ -472,7 +472,7 @@ export function RegionMapVT() {
         )}
 
         {/* And the whole catalogue, while no region is selected (#910) */}
-        {world.active && (
+        {world.active && !world.hidden && (
           <WorldExperiencePoints
             kindId={world.kindId}
             kindNameOf={world.kindNameOf}
