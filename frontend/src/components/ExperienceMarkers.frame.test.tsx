@@ -6,14 +6,14 @@
  * The map is a stub that records what the camera was asked to do.
  */
 
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HoverProvider } from '../hooks/useHoverContext';
 import type { Experience, ExperienceLocation, PlaceGround } from '../api/experiences';
 
-const camera = vi.hoisted(() => ({ cameraForBounds: [] as unknown[], flyTo: [] as unknown[] }));
+const camera = vi.hoisted(() => ({ cameraForBounds: [] as unknown[], flyTo: [] as unknown[], moving: false, at: { x: -50, y: 300 }, waiting: null as (() => void) | null }));
 const map = vi.hoisted(() => ({
   cameraForBounds: (bounds: [[number, number], [number, number]]) => {
     camera.cameraForBounds.push(bounds);
@@ -22,6 +22,12 @@ const map = vi.hoisted(() => ({
   },
   flyTo: (options: unknown) => { camera.flyTo.push(options); },
   getZoom: () => 5,
+  project: () => camera.at,
+  getPadding: () => ({ bottom: 0 }),
+  getContainer: () => ({ clientWidth: 800, clientHeight: 600 }),
+  getCenter: () => ({ lng: 0, lat: 0 }),
+  once: (_event: string, go: () => void) => { camera.waiting = go; },
+  isMoving: () => camera.moving,
   getSource: () => undefined,
   getLayer: () => undefined,
   on: () => undefined,
@@ -33,6 +39,9 @@ const state = vi.hoisted(() => ({
   place: undefined as Experience | undefined,
   locations: {} as Record<number, ExperienceLocation[]>,
   grounds: {} as Record<number, PlaceGround>,
+  onArrival: false,
+  settled: true,
+  loaded: true,
 }));
 
 vi.mock('react-map-gl/maplibre', () => ({
@@ -53,6 +62,7 @@ vi.mock('../hooks/useExperienceContext', async (importOriginal) => ({
     selectedExperienceId: null,
     toggleSelectedExperience: () => {},
     flyToExperienceId: state.place?.id ?? null,
+    fliesOnArrival: state.onArrival,
     clearFlyTo: () => {},
     getExperienceById: () => state.place,
     placeFilter: { kindId: null, notSeen: false, onlyNew: false, name: '' },
@@ -67,7 +77,7 @@ vi.mock('../hooks/useExperienceContext', async (importOriginal) => ({
 vi.mock('../hooks/useGroundsInView', () => ({ useGroundsInView: () => ({}) }));
 vi.mock('../hooks/useRegionLocations', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../hooks/useRegionLocations')>()),
-  useRegionLocations: () => ({ locationsByExperience: state.locations, groundsByExperience: state.grounds }),
+  useRegionLocations: () => ({ locationsByExperience: state.locations, groundsByExperience: state.grounds, locationsSettled: state.settled }),
 }));
 
 import { ExperienceMarkers } from './ExperienceMarkers';
@@ -92,7 +102,7 @@ function clickInTheList(
   render(
     <QueryClientProvider client={client}>
       <HoverProvider>
-        <ExperienceMarkers regionId={1} />
+        <ExperienceMarkers regionId={1} isMapLoaded={state.loaded} />
       </HoverProvider>
     </QueryClientProvider>,
   );
@@ -101,6 +111,12 @@ function clickInTheList(
 beforeEach(() => {
   camera.cameraForBounds.length = 0;
   camera.flyTo.length = 0;
+  camera.at = { x: -50, y: 300 };
+  camera.moving = false;
+  camera.waiting = null;
+  state.onArrival = false;
+  state.settled = true;
+  state.loaded = true;
 });
 
 describe('a click in the list frames a whole by its places', () => {
@@ -129,6 +145,40 @@ describe('a click in the list frames a whole by its places', () => {
   it('flies a place of its own to its own coordinate', () => {
     clickInTheList({ ...SEVILLE, id: 13223, name: 'Seville Cathedral', has_parts: false, longitude: -5.9931, latitude: 37.3858, focus: undefined });
     expect(camera.flyTo).toEqual([{ center: [-5.9931, 37.3858], zoom: 8, duration: 800 }]);
+  });
+
+  it('stays still where the place can be told already', () => {
+    camera.at = { x: 400, y: 300 };
+    clickInTheList({ ...SEVILLE, id: 13223, name: 'Seville Cathedral', has_parts: false, longitude: -5.9931, latitude: 37.3858, focus: undefined });
+    expect(camera.flyTo).toEqual([]);
+  });
+});
+
+describe('a place opened by its address, as a link somebody sent', () => {
+  const LUXEMBURG = { ...SEVILLE, id: 25477, name: 'Rosa Luxemburg', has_parts: false, longitude: 13.33, latitude: 52.49, focus: undefined };
+  const arrive = () => { state.onArrival = true; clickInTheList(LUXEMBURG); vi.runAllTimers(); };
+  beforeEach(() => { vi.useFakeTimers(); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('is gone to once its region is framed', () => {
+    camera.moving = true;
+    arrive();
+    expect(camera.flyTo).toEqual([]);
+    camera.waiting?.();
+    expect(camera.flyTo).toEqual([{ center: [13.33, 52.49], zoom: 8, duration: 800 }]);
+  });
+
+  it('is gone to at once on a map that stands still, and not before the map is drawn and the points are read', () => {
+    state.settled = false;
+    arrive();
+    expect(camera.flyTo).toEqual([]);
+    state.settled = true;
+    state.loaded = false;
+    arrive();
+    expect(camera.flyTo).toEqual([]);
+    state.loaded = true;
+    arrive();
+    expect(camera.flyTo).toHaveLength(1);
   });
 });
 
