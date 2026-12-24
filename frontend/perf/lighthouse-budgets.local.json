@@ -52,7 +52,9 @@
   "expectRequestMatching": "/api/world-views/{worldView}/",
   "runs": 3,
   "chromeFlags": [
-    "--headless=new"
+    "--headless=new",
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader"
   ],
   "outputDir": "lighthouse-report/local",
   "assertions": {

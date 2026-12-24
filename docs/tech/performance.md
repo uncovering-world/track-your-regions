@@ -214,8 +214,8 @@ hashed `/assets/index-*.js`. The local run leaves the frontend in its
 production shape, ready to be opened and looked at.
 
 Two things make the local run's numbers its own, not the lane's: the
-machine (a 2016 laptop here) and the database (whatever the dev stack
-holds). Its **byte budgets are the gate** — they are deterministic — and its
+machine (the one that carries the dev stack, drawing in software) and the
+database (whatever the dev stack holds). Its **byte budgets are the gate** — they are deterministic — and its
 timings are set wide, at `warn`, to be read rather than to fail. The pages
 and the probe name one world view and one region, and the card page one
 experience the region lists; the budgets file carries the dev database's
@@ -254,7 +254,14 @@ is a painted canvas, which a dead tile worker still paints — so this lane is
 where "the map asked for its regions" has to be said. Both lanes are the same runner and the same file shape
 (`frontend/perf/assertions.mjs` § `pageExpectations`), so the CI budgets and
 the local ones each name the tile function on their map URL. The frontend's port comes from `.env` like the world
-view comes from the flag (`{port}` in the local budgets' URLs). The switch
+view comes from the flag (`{port}` in the local budgets' URLs). The local budgets
+launch Chrome with SwiftShader, its software renderer
+(`--use-angle=swiftshader --enable-unsafe-swiftshader`): headless Chrome does
+not find the machine's GPU on every system, and a measurement that depends on
+whether it did compares two different things. Without WebGL the app explains
+that the map can't be displayed and asks for no tile, so both lanes ask Chrome
+for a WebGL context before the first page and stop by that name when there is
+none (`frontend/perf/webgl.mjs`). The switch
 touches only the frontend container (`--no-deps`) and waits for the
 backend's `/health` before anything is measured.
 
@@ -647,6 +654,24 @@ map framed on a continent fetches few raster tiles, and the region's own
 reads are the largest things on the wire after the map library. The pages
 hold steady within 38 kB, so their byte lines carry the usual 5 %. The
 card's layout shift is 0.233–0.240 here, as on the fixture (#1639).
+
+### Local run with software rendering — 2026-12-24
+
+`npm run perf:local`'s pages on `main` at 18998d0cc: the mini-PC that carries
+the dev stack, Chrome 159 with SwiftShader, load under 2 before the start, the
+representative run of three. These are the timings a local run is read against.
+The earlier local tables were measured on a laptop with its GPU, so their
+timings are not comparable; their bytes are.
+
+| Page | LCP | TBT | script | total (requests) |
+|------|-----|-----|--------|-------|
+| `/wv/2` | 1 145 ms | 919 ms | 608 kB | 903 kB (47) |
+| `/discover/wv/2` | 964 ms | 15 ms | 608 kB | 687 kB (52) |
+| `/wv/2/r/2428` (Europe) | 1 140 ms | 601 ms | 608 kB | 1 144 kB (48) |
+| `/wv/2/r/2428/e/21796` (the Museo del Prado's card) | 2 190 ms | 722 ms | 608 kB | 1 697 kB (88) |
+
+Across the three runs TBT was 848–957 ms on the first page and 665–817 ms on
+the last. Every budget was met, the `warn` lines included.
 
 ### A region's header paints before its map starts — 2026-12-14
 
