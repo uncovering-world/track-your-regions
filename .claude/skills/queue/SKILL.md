@@ -60,8 +60,8 @@ Without a subcommand, run `status`.
   - opens the pull request by every guideline (`/pr-create`);
   - babysits the review and CI;
   - merges the pull request itself once `/pr-create` § 8 *Done* holds. An item whose issue is
-    *Human-led* is the exception: the maintainer leads it and tests it by hand, so its PR is
-    merged only after the maintainer says the test passed;
+    *Human-led* or labelled `maintainer-check` is the exception: it waits for the maintainer's
+    word, as `docs/tech/work-tracking.md` § What the maintainer looks at says;
   - keeps at most two of the queue's pull requests open (ADR-0223 decision 1): while two are
     open, it builds the next item up to its pull request and opens it once one of the two merges;
   - marks the item done with that merge as its evidence, and starts the next item.

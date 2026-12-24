@@ -5,7 +5,7 @@ description: "Work on a Feature: Work on a feature or enhancement from a GitHub 
 
 # Work on a Feature
 
-Work on a feature or enhancement from a GitHub issue. Features require proper planning before implementation — this command reads the issue, explores the codebase, and produces a plan for approval.
+Work on a feature or enhancement from a GitHub issue. Features require proper planning before implementation — this command reads the issue, explores the codebase, and plans before it builds.
 
 ## Arguments
 
@@ -86,9 +86,9 @@ scripts/board.sh status $ARGUMENTS "In progress"
 
 The board update is best-effort: if it fails because the token lacks the `project` scope, run `gh auth refresh -s project` (or note the miss and continue) — it must not block the work itself.
 
-### 4. Enter plan mode
+### 4. Plan
 
-This is a feature — it requires proper planning. Enter plan mode to:
+Plan before any code, and without the harness's plan mode, since leaving it asks for the plan's approval. To plan:
 
 - **Read `docs/tech/development-guide.md`** to understand where new code should live and how to organize it
 - **Read the area docs** `CLAUDE.md` § Required Reading by Area names for what the feature touches, and `docs/tech/geometry-columns.md` for geometry, triggers or simplification. Read **all** that apply: most features touch 2-3 areas
@@ -111,8 +111,8 @@ This is a feature — it requires proper planning. Enter plan mode to:
      - look for what decides it: the code, the linked issues, the ADR's alternatives, the vision, a read-only measurement where a number settles it;
      - judge it from each role that bears on it: at least the seasoned traveller, the product manager and the engineer (`CLAUDE.md` § Three Chairs), plus the curator or privacy where they matter;
      - give one verdict, with its confidence and the strongest argument against it;
-  2. tell the user now, in the chat: the issue's sentence and the ADR's decision, both quoted, then that analysis and the verdict;
-  3. post the same as a comment on the issue, so the question outlives this session;
+  2. post it as a comment on the issue, so the question outlives this session: the issue's sentence and the ADR's decision, both quoted, then that analysis and the verdict;
+  3. ask it now, in the chat, as `docs/tech/work-tracking.md` § How it is explained says: the named case, what each side would do there, your verdict, one question;
   4. wait for the user's decision. Then change the side it names: correct the issue's body, or put the ADR's amendment (a Draft, in place) or an ADR that narrows or supersedes it (an Accepted one) into this work's plan and pull request. Record the decision and its reason on the issue and, where the ADR changes, in the ADR.
 
   Where the two agree and only the link is missing, add the issue's `**Built to:**` line without asking. The ADR is not edited for it.
@@ -128,14 +128,18 @@ This is a feature — it requires proper planning. Enter plan mode to:
 - **If the feature involves an architectural choice** (new library, schema pattern, API convention, or hard-to-reverse decision) — include a new ADR in the plan (see `CLAUDE.md` § Architecture Decision Records)
 - **If the feature gives a rule a new owner** (a slice of #788, or any shared module, route declaration, writer module, generated type or trigger that now states a rule other code stated on its own) — the plan names the guard it deletes: a parity test that reads source, a duplicated constant or type, a handwritten adapter, a lint rule, a line of the review bot's twin list. Where one cannot go yet, the plan names the follow-up issue that owns it and the dependency that blocks it now. A plan that deletes nothing is adding a layer, not a migration — say so to the user before proceeding (`docs/tech/development-guide.md` § A migration deletes what its owner replaced)
 
-Present the plan to the user for approval before writing any code.
+**Who the plan waits for** (`docs/tech/work-tracking.md` § What the maintainer looks at):
 
-### 5. After plan approval — implement
+- **An issue labelled `maintainer-check` (or whose parent Epic is), in a queue or not**: the maintainer's yes, before any code.
+- **A feature started outside a queue**: the yes of the user who started it, before any code.
+- **Any other item of the queue this session works**: nobody. Go on to § 5.
 
-Once the user approves the plan:
+Where it waits, say in the chat what will be built, the way that section's *How it is explained* states. The plan is your own notes: never paste it, and never ask anybody to read its file.
+
+### 5. Implement
 
 - **If a screen that exists will change, take its *before* picture first** (`docs/tech/development-guide.md` § Screenshots in a pull request) and keep it in a scratch directory of your own, outside the checkout, where `/pr-create` finds it
-- Implement the feature following the approved plan
+- Implement the feature following the plan
 - Follow the code organization conventions in `docs/tech/development-guide.md`:
   - **Reuse first** — use existing utilities, hooks, and shared components
   - **Keep files small** — extract hooks/sub-components proactively if a file approaches ~500 lines
@@ -182,4 +186,4 @@ Then summarize what was built and suggest:
 
 ### 9. Babysit the PR
 
-Once a PR exists, the work is not done until it is mergeable. Follow `/pr-create` § "Babysit the PR until it is mergeable": watch the checks, answer every review thread (reply, don't resolve), fold fixes into their owning commits via `/pr-changes-amend`, and rebase when main conflicts with the branch (§ Conflicts and staleness) — until checks are green and reviews are addressed.
+Once a PR exists, the work is not done until it is mergeable. Follow `/pr-create` § "Babysit the PR until it is mergeable": watch the checks, answer every review thread, fold fixes into their owning commits via `/pr-changes-amend`, and rebase when main conflicts with the branch (§ Conflicts and staleness) — until checks are green and reviews are addressed.

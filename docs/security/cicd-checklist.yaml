@@ -29,7 +29,7 @@ items:
     human_review:
       status: partial
       issue: "#2901"
-      notes: "No approval is required (required_approving_review_count 0): one maintainer cannot approve their own pull request. What stands in its place is a review by a separate agent, whose threads must be resolved. #2901 asks the maintainer's review for the files that instruct the agents and the workflows themselves."
+      notes: "No approval is required (required_approving_review_count 0): one maintainer cannot approve their own pull request. What stands in its place is a review by a separate agent, whose threads must be resolved; the session resolves one itself once it is answered and the bot has not objected (pr-create § 8). #2901 asks the maintainer's review for the files that instruct the agents and the workflows themselves."
     auto_merge:
       status: pass
       notes: "Off (allow_auto_merge false). A pull request enters the queue by an explicit act on a named head (scripts/pr-enqueue.sh)."

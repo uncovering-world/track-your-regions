@@ -36,7 +36,7 @@ agents:
       - .claude/agents/
       - CLAUDE.md
   A3_coding_sessions:
-    what: "Coding sessions (Claude Code, Codex) on the maintainer's machine, under the queues"
+    what: "Coding sessions (Claude Code, Codex) on the maintainer's machine, in a queue or outside one"
     inputs:
       - CLAUDE.md
       - AGENTS.md
@@ -158,7 +158,7 @@ items:
       notes: "The verdict is advisory and the merge is asked of the user (review-dependabot); CI binds."
     A3_coding_sessions:
       status: pass
-      notes: "Done is read from GitHub's checks and mergeability, not from the session's report (pr-create § 8); a Human-led item waits for the maintainer's manual test."
+      notes: "Done is read from GitHub's checks and mergeability, not from the session's report (pr-create § 8); a Human-led issue and one labelled maintainer-check wait for the maintainer's word (docs/tech/work-tracking.md § What the maintainer looks at)."
 
   ASI10_rogue_agents:
     desc: "What the agent did is recorded, and it can be stopped and its credentials revoked"

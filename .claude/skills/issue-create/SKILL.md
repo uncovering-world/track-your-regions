@@ -94,7 +94,7 @@ files, symbols, PRs, ADRs, measured numbers}
 {Dependencies, related issues, source docs.}
 ```
 
-**Labels**: area labels only — `front`, `back`, `deploy`, `python`, `security`, `documentation`, `process`, `refactoring`. The type carries what `bug` / `enhancement` used to; sub-issues carry what `eipc` did; the `Epic` type carries what `roadmap` did.
+**Labels**: area labels only — `front`, `back`, `deploy`, `python`, `security`, `documentation`, `process`, `refactoring`. `maintainer-check` is the maintainer's own flag, put on only when the maintainer asks to see the work (`docs/tech/work-tracking.md` § What the maintainer looks at). The type carries what `bug` / `enhancement` used to; sub-issues carry what `eipc` did; the `Epic` type carries what `roadmap` did.
 
 **Fields**: propose Priority (Urgent/High/Medium/Low), Size (Tiny/Small/Medium/Large/X-Large), Theme (product area), AI fit (`Agent-ready` / `Pair` / `Human-led`). They are org issue fields on the issue itself; `scripts/board.sh` sets them by the literal option words (Size: `Tiny`/`Small`/`Medium`/`Large`/`X-Large`, not single letters). Semantics live in the board README (`uncovering-world/projects/2`).
 
