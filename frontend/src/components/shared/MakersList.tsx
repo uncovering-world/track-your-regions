@@ -14,6 +14,9 @@
  * article stays plain. The address passes `safeHref` where it meets the DOM: a
  * run writes it through no request schema.
  *
+ * A maker held by attribution says so after the name, outside its link: "Sōami
+ * (attributed)" at Shōren-in (ADR-0320).
+ *
  * On the Map mode and Discover cards only: a hover card is a glance, and who
  * made a place is not glance information.
  */
@@ -22,6 +25,7 @@ import { Fragment } from 'react';
 import { Box, Link, Tooltip, Typography } from '@mui/material';
 import { makersByRole } from '@tyr/shared/makers';
 import type { ExperienceDetail } from '../../api/experiences';
+import { ATTRIBUTED } from '../../utils/creatorList';
 import { makerRoleHint, makerRoleName } from '../../utils/makerList';
 import { safeHref } from '../../utils/safeHref';
 
@@ -72,6 +76,7 @@ export function MakersList({ details, mb = 1.5 }: MakersListProps) {
                           {maker.label}
                         </Link>
                       ) : maker.label}
+                      {maker.attributed && ` ${ATTRIBUTED}`}
                     </Box>
                   </Fragment>
                 );

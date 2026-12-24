@@ -108,18 +108,18 @@ function renderCard(item: ReviewQueueItem, onDone: (message?: string) => void = 
 }
 
 const WINE_GLASS: Work = {
-  id: 3102, name: 'The Wine Glass', artists: ['Johannes Vermeer'], artistsCurated: false,
+  id: 3102, name: 'The Wine Glass', artists: ['Johannes Vermeer'], attributedArtists: [], artistsCurated: false,
   made: { year: 1659, month: null, day: null, span: null, circa: false }, imageUrl: null, iconic: false, externalId: 'Q782639', sitelinks: 41,
   wikipediaUrl: 'https://en.wikipedia.org/wiki/The_Wine_Glass',
 };
 /** Lucas van Leyden's Game of Chess: eleven editions write about it, English not among them (#2717). */
 const GAME_OF_CHESS: Work = {
-  id: 3104, name: 'A Game of Chess', artists: ['Lucas van Leyden'], artistsCurated: false,
+  id: 3104, name: 'A Game of Chess', artists: ['Lucas van Leyden'], attributedArtists: [], artistsCurated: false,
   made: { year: 1508, month: null, day: null, span: null, circa: false }, imageUrl: null, iconic: false, externalId: 'Q9019496', sitelinks: 11,
   wikipediaUrl: 'https://de.wikipedia.org/wiki/Die_Schachpartie',
 };
 const HOLZSCHUHER: Work = {
-  id: 3103, name: 'Portrait of Hieronymus Holzschuher', artists: ['Albrecht Dürer'],
+  id: 3103, name: 'Portrait of Hieronymus Holzschuher', artists: ['Albrecht Dürer'], attributedArtists: [],
   artistsCurated: false, made: { year: 1526, month: null, day: null, span: null, circa: false }, imageUrl: null, iconic: false, externalId: 'Q3399389',
 };
 
@@ -182,7 +182,7 @@ describe('the works that arrived', () => {
     // unread under their Archaeology row.
     const capitoline: ReviewQueueItem = {
       ...contents({
-        id: 3447, name: 'Boy with Thorn', artists: [], artistsCurated: false, made: null,
+        id: 3447, name: 'Boy with Thorn', artists: [], attributedArtists: [], artistsCurated: false, made: null,
         imageUrl: null, iconic: false, externalId: 'Q1187500',
         venues: [
           { id: 6214, name: 'Capitoline Museums', kind: 'Art Museums', externalId: 'Q333906', onShow: true },
@@ -328,7 +328,7 @@ describe('a card moving to the next object', () => {
     // is what proves the caller may correct it at all.
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const first = contents(
-      { id: 7101, name: 'Amor Victorious', artists: ['Caravaggio'], artistsCurated: false,
+      { id: 7101, name: 'Amor Victorious', artists: ['Caravaggio'], attributedArtists: [], artistsCurated: false,
         made: { year: 1602, month: null, day: null, span: null, circa: false }, imageUrl: null, iconic: true, externalId: 'Q1052156' },
     );
     const { rerender } = render(cardFor(first, () => {}, client));
@@ -340,7 +340,7 @@ describe('a card moving to the next object', () => {
     // without the guarantee it is about.
     const next = {
       ...contents(
-        { id: 7202, name: 'The Three Graces', artists: ['Peter Paul Rubens'],
+        { id: 7202, name: 'The Three Graces', artists: ['Peter Paul Rubens'], attributedArtists: [],
           artistsCurated: false, made: { year: 1635, month: null, day: null, span: null, circa: false }, imageUrl: null, iconic: true, externalId: 'Q1138017' },
       ),
       id: 6185,

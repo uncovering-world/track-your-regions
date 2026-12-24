@@ -48,7 +48,7 @@ export function LeftWorkRows({ parts, field, busy, onKeep, onTake }: {
         const now = linkPeriodsOf(change.old);
         const proposed = linkPeriodsOf(change.new);
         const name = part.storedName ?? part.item.name ?? part.item.ref ?? 'an unnamed work';
-        const makers = creatorsBrief(part.artists, part.artistsCurated ?? false);
+        const makers = creatorsBrief(part.artists, part.attributedArtists, part.artistsCurated ?? false);
         const words = linkAnswerWords(now, proposed);
         return (
           <Box component="tr" key={`${part.item.ref ?? ''}:${part.item.name ?? ''}`} sx={{ [STACKED]: STACKED_ROW }}>

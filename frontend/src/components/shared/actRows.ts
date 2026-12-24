@@ -21,10 +21,11 @@ import { portraitChange } from './portraitLogWords';
 import { placeInSentence } from '@tyr/shared/commemorates';
 
 /** A value whole: an audit table compares two values, and a clipped pair can read the same. */
-const logValue = (value: unknown) => clippedValue(value, Number.POSITIVE_INFINITY);
+const logValue = (value: unknown, attributed?: readonly string[]) => clippedValue(value, Number.POSITIVE_INFINITY, attributed);
 
 /** A fact's value as the History writes it: a World Heritage fact or a date in words (#2648, #3133), any other whole. */
-const factValue = (field: string, value: unknown) => heritageValueText(field, value) ?? datedValueWords(field, value) ?? logValue(value);
+const factValue = (field: string, value: unknown, attributed?: readonly string[]) =>
+  heritageValueText(field, value) ?? datedValueWords(field, value) ?? logValue(value, attributed);
 
 /** One act as the table reads it: its action, what it wrote, and the kind its membership names. */
 export interface Act {
@@ -71,7 +72,7 @@ function fieldLabel(field: string): string {
 }
 
 const text = (value: unknown): string | null => (typeof value === 'string' && value !== '' ? value : null);
-const changeOf = (value: unknown) => value as { old?: unknown; new?: unknown } | null;
+const changeOf = (value: unknown) => value as { old?: unknown; new?: unknown; attributed?: { old: string[]; new: string[] } } | null;
 const entriesOf = (value: unknown): Array<Record<string, unknown>> =>
   (Array.isArray(value) ? value.filter((e): e is Record<string, unknown> => !!e && typeof e === 'object') : []);
 
@@ -97,7 +98,8 @@ function editRows(d: Record<string, unknown>, part = ''): ActRow[] {
     .filter(([key, value]) => !NOT_FACTS.has(key) && changeOf(value)?.old !== undefined && changeOf(value)?.new !== undefined)
     .map(([key, value]) => ({
       fact: part + factLabel(key, value),
-      before: factValue(key, changeOf(value)!.old), after: factValue(key, changeOf(value)!.new),
+      before: factValue(key, changeOf(value)!.old, changeOf(value)!.attributed?.old),
+      after: factValue(key, changeOf(value)!.new, changeOf(value)!.attributed?.new),
     }));
   for (const settled of entriesOf(d.heldSettled)) {
     if (settled.answer === 'refused' && typeof settled.field === 'string') {

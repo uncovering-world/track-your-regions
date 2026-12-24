@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import { MakersField, tidyMakers, type MakerValue } from './MakersField';
+import { MakersField, makerValues, tidyMakers, type MakerValue } from './MakersField';
 
 // The Thinker (Q18003128) as Wikidata gives it: Rodin (Q30755) and the Hébrard foundry (Q3075740) both its "creators".
 const RODIN: MakerValue = { item: 'Q30755', label: 'Auguste Rodin', role: 'creator' };
@@ -35,6 +35,19 @@ describe('MakersField', () => {
     expect(onChange).toHaveBeenLastCalledWith([RODIN]);
   });
 
+  it('sets and clears the mark of a maker held by attribution, and keeps it through a new name and role (ADR-0320)', () => {
+    const onChange = vi.fn();
+    const doubted: MakerValue = { ...HEBRARD, attributed: true };
+    render(<MakersField makers={[RODIN, doubted]} read={[RODIN, doubted]} onChange={onChange} />);
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Auguste Rodin: attributed' }));
+    expect(onChange).toHaveBeenLastCalledWith([{ ...RODIN, attributed: true }, doubted]);
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Fonderie Hébrard: attributed' }));
+    expect(onChange).toHaveBeenLastCalledWith([RODIN, HEBRARD]);
+    expect(onChange.mock.lastCall![0][1]).not.toHaveProperty('attributed');
+    fireEvent.change(screen.getByRole('textbox', { name: 'Maker 2: name' }), { target: { value: 'Hébrard' } });
+    expect(onChange).toHaveBeenLastCalledWith([RODIN, { label: 'Hébrard', role: 'creator', attributed: true }]);
+  });
+
   it('adds an empty row and takes a row off', () => {
     const onChange = vi.fn();
     render(<MakersField makers={[RODIN, HEBRARD]} read={[RODIN, HEBRARD]} onChange={onChange} />);
@@ -42,6 +55,14 @@ describe('MakersField', () => {
     expect(onChange).toHaveBeenLastCalledWith([RODIN, HEBRARD, { label: '', role: 'creator' }]);
     fireEvent.click(screen.getByRole('button', { name: 'Remove Fonderie Hébrard' }));
     expect(onChange).toHaveBeenLastCalledWith([RODIN]);
+  });
+});
+
+describe('makerValues', () => {
+  it('carries the mark of a maker held by attribution alone (ADR-0320)', () => {
+    const read = { qid: null, label: 'Sōami', role: 'architect' as const, article_url: null };
+    expect(makerValues([{ ...read, attributed: true }, { ...read, attributed: false }]))
+      .toStrictEqual([{ label: 'Sōami', role: 'architect', attributed: true }, { label: 'Sōami', role: 'architect' }]);
   });
 });
 

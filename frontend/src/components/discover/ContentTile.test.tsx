@@ -37,7 +37,7 @@ function work(over: Partial<ExperienceTreasure> = {}): ExperienceTreasure {
     kind_ids: [2],
     name: 'Mesha Stele',
     treasure_type: 'stele',
-    artists: [],
+    artists: [], attributed_artists: [],
     artists_curated: false,
     made: null,
     image_url: 'http://commons.wikimedia.org/wiki/Special:FilePath/Mesha%20stele.jpg',
@@ -89,6 +89,12 @@ describe('a work in the contents grid', () => {
     expect(tile).toHaveAttribute('aria-disabled', 'true');
     fireEvent.click(tile);
     expect(onToggleViewed).not.toHaveBeenCalled();
+  });
+
+  it('says on hover that a maker is held by attribution (ADR-0320)', async () => {
+    renderTile({ name: 'The Colossus', artists: ['Francisco Goya'], attributed_artists: ['Francisco Goya'] });
+    fireEvent.mouseOver(screen.getByRole('button', { name: /The Colossus/ }));
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('The Colossus - attributed to Francisco Goya');
   });
 
   it('says what the press will do, not what the tile is', () => {

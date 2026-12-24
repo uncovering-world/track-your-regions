@@ -41,8 +41,7 @@ import { Alert, Button, Chip, Stack, TextField, Typography } from '@mui/material
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { editWork, type WorkEditResult } from '../../api/curation';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
-import { creators, creatorsBrief } from '../../utils/creatorList';
-import { plural } from '../../utils/plural';
+import { allAttributed, creators, creatorsBrief } from '../../utils/creatorList';
 import { reachOutcome, WorkReach } from './WorkReach';
 import { tidyLabel } from '@tyr/shared/labels';
 import { MakerList, MAX_MAKERS } from './MakerList';
@@ -55,18 +54,21 @@ import { queryKeys } from '../../api/queryKeys';
 import type { MadeDate } from '../../api/experiences';
 import type { WorkToCorrect } from './workToCorrect';
 
-type Correction = { name?: string; artists?: string[]; made?: GivenMade | null; imageUrl?: string };
+type Correction = { name?: string; artists?: string[]; attributedArtists?: string[]; made?: GivenMade | null; imageUrl?: string };
+
+/** What became of the makers: "confirmed as Raphael", "attributed to Francisco Goya". */
+function makersOutcome(work: WorkToCorrect, artists: string[], attributed: string[]): string {
+  const named = creators(artists, attributed, 'inside');
+  if (!named) return 'left with no maker recorded';
+  if (sameOrder(artists, work.artists) && sameNames(attributed, work.attributedArtists)) return `confirmed as ${named}`;
+  return allAttributed(artists, attributed) ? named : `made by ${named}`;
+}
 
 /** What the curator changed, as one line for wherever the caller reports its answers. */
 export function correctionOutcome(work: WorkToCorrect, correction: Correction, reply: WorkEditResult): string {
   const changes: string[] = [];
   if (correction.name !== undefined) changes.push(`retitled “${correction.name}”`);
-  if (correction.artists !== undefined) {
-    const named = creators(correction.artists);
-    if (!named) changes.push('left with no maker recorded');
-    else if (sameOrder(correction.artists, work.artists)) changes.push(`confirmed as ${named}`);
-    else changes.push(`made by ${named}`);
-  }
+  if (correction.artists !== undefined) changes.push(makersOutcome(work, correction.artists, correction.attributedArtists ?? []));
   if (correction.made !== undefined) {
     changes.push(correction.made === null
       ? 'left undated'
@@ -117,6 +119,9 @@ function claimedFields(claimed: ReadonlyArray<string>): string {
 function sameOrder(a: readonly string[], b: readonly string[]): boolean {
   return a.length === b.length && a.every((name, i) => name === b[i]);
 }
+
+/** Whether two lists hold the same names, in whatever order: which makers are in doubt has none. */
+const sameNames = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every(name => b.includes(name));
 
 /**
  * **Everything the endpoint would refuse, refused here in words.**
@@ -229,6 +234,7 @@ export function WorkCorrection({ work, onDone, onCancel }: {
   const queryClient = useQueryClient();
   const [name, setName] = useState(work.name);
   const [makers, setMakers] = useState<string[]>(work.artists);
+  const [attributed, setAttributed] = useState<string[]>(work.attributedArtists);
   const madeChoice = useMadeChoice(work.made);
   const [picture, setPicture] = useState(work.imageUrl ?? '');
   // A claim on the makers with nothing changed: the curator vouching for an
@@ -258,13 +264,16 @@ export function WorkCorrection({ work, onDone, onCancel }: {
   // and sending the list would claim `artists` over an edit nobody made — after
   // which the source stops writing the makers for good (ADR-0040).
   const tidiedMakers = makers.map(tidyLabel);
-  const makersEdited = !sameOrder(tidiedMakers, work.artists.map(tidyLabel));
+  // Which of them are held by attribution is part of the same claim (ADR-0320).
+  const tidiedMarks = attributed.map(tidyLabel);
+  const makersEdited = !sameOrder(tidiedMakers, work.artists.map(tidyLabel))
+    || !sameNames(tidiedMarks, work.attributedArtists.map(tidyLabel));
   const makersClaimed = makersEdited || vouched;
   const repictured = typedPicture !== storedPicture;
 
   const correction: Correction = {
     ...(renamed ? { name: trimmedName } : {}),
-    ...(makersClaimed ? { artists: tidiedMakers } : {}),
+    ...(makersClaimed ? { artists: tidiedMakers, ...(tidiedMarks.length > 0 ? { attributedArtists: tidiedMarks } : {}) } : {}),
     ...(madeChoice.redated ? { made: madeChoice.made } : {}),
     ...(repictured ? { imageUrl: typedPicture } : {}),
   };
@@ -350,12 +359,14 @@ export function WorkCorrection({ work, onDone, onCancel }: {
             </Button>
           )}
         </Stack>
-        <MakerList makers={makers} onChange={setMakers} overCap={tooManyMakers} />
+        <MakerList
+          makers={makers} attributed={attributed} onChange={setMakers} onAttributed={setAttributed} overCap={tooManyMakers}
+        />
         {/* Said only where the order is a question. One maker has no order, and a
             sentence about how two names read is noise on a work that names one. */}
         {makers.length > 2 && (
           <Typography variant="caption" color="text.secondary">
-            {`The first name leads: a row with one line reads “${makers[0]} and ${plural(makers.length - 1, 'other')}” once the order is confirmed, and “${creatorsBrief(makers, false)}” until then.`}
+            {`The first name leads: a row with one line reads “${creatorsBrief(makers, attributed, true)}” once the order is confirmed, and “${creatorsBrief(makers, attributed)}” until then.`}
           </Typography>
         )}
         {makers.length === 2 && (

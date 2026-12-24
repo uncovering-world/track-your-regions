@@ -190,6 +190,14 @@ describe('partGroups', () => {
     expect(groups[1].subject.claim).toBe('title and makers corrected');
   });
 
+  it('names a maker held by attribution so, with no "by" before the words (ADR-0320)', () => {
+    const detailOf = (artists: string[], attributedArtists: string[]) =>
+      partGroups([{ ...wineGlass, artists, attributedArtists }], NO_CONTEXT, { offeredLocations: 8 }, () => {})[0].subject.detail;
+    expect(detailOf(['Francisco Goya'], [])).toBe('by Francisco Goya, 1659');
+    expect(detailOf(['Francisco Goya'], ['Francisco Goya'])).toBe('attributed to Francisco Goya, 1659');
+    expect(detailOf(['Jan van Eyck', 'Hubert van Eyck'], ['Hubert van Eyck'])).toBe('by Jan van Eyck and Hubert van Eyck (attributed), 1659');
+  });
+
   it('heads a part with the name the row holds now, not the name the run saw', () => {
     // The record names the part as it was when the run wrote it and is never
     // rewritten. A work retitled since — from this card's own dialog — would

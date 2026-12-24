@@ -59,6 +59,12 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
     expect(row.fact).toMatch(/^Work #2443 · /);
   });
 
+  it("says which of a work's makers an edit marked as held by attribution (ADR-0320)", () => {
+    const names = ['Francisco Goya'];
+    const [row] = actRows(act('work_edited', { artists: { old: names, new: names, attributed: { old: [], new: names } }, treasureId: 2443 }));
+    expect(row).toMatchObject({ before: 'Francisco Goya', after: 'Attributed to Francisco Goya' });
+  });
+
   it("says the source's value taken was over a value the log never recorded", () => {
     const [row] = actRows(act('accepted_source', { fields: [{ field: 'subjects.commemorates', applied: { via: 'memorials-category', subjects: [{ item: 'Q361', label: 'World War I' }] } }] }));
     expect(row).toMatchObject({ before: null, after: 'World War I' });

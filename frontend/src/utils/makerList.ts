@@ -5,10 +5,13 @@
  * is `MakersList`, which shows the same groups as a two-column list.
  *
  * Each role is named as the card names it (`MAKER_ROLE_WORDS`), plural where it
- * holds several, and its names in the list's order, as the card lists them.
+ * holds several, and its names in the list's order, as the card lists them. A
+ * maker held by attribution says so after the name: "Sōami (attributed)"
+ * (ADR-0320).
  */
 
 import { MAKER_ROLE_WORDS, makersByRole, makersOf, type MakerRole } from '@tyr/shared/makers';
+import { ATTRIBUTED } from './creatorList';
 
 /** A role's name over `count` makers: "Architect", "Architects". */
 export function makerRoleName(role: MakerRole, count: number): string {
@@ -21,8 +24,8 @@ export function makerRoleHint(role: MakerRole, count: number): string {
 }
 
 /** A role's names in the list's order: "Jean Chalgrin, Louis-Robert Goust". */
-export function makerNames(makers: readonly { label: string }[]): string {
-  return makers.map(maker => maker.label).join(', ');
+export function makerNames(makers: readonly { label: string; attributed?: boolean }[]): string {
+  return makers.map(maker => (maker.attributed ? `${maker.label} ${ATTRIBUTED}` : maker.label)).join(', ');
 }
 
 /** The sentence, or null where the value names no maker. */

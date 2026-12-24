@@ -13,9 +13,9 @@ import { WorksPreview, type CountedWork } from './WorksPreview';
 
 /** Onze-Lieve-Vrouwekathedraal's three, as the catalogue holds them. */
 const CATHEDRAL: CountedWork[] = [
-  { name: 'The Elevation of the Cross', type: 'painting', artists: ['Peter Paul Rubens'], artistsCurated: false, imageUrl: null, made: { year: 1610, month: null, day: null, span: null, circa: false }, externalId: 'Q901' },
-  { name: 'The Descent from the Cross', type: 'painting', artists: ['Peter Paul Rubens'], artistsCurated: false, imageUrl: null, made: { year: 1612, month: null, day: null, span: null, circa: false }, externalId: 'Q902' },
-  { name: 'The Assumption of the Virgin', type: 'painting', artists: ['Peter Paul Rubens'], artistsCurated: false, imageUrl: null, made: { year: 1626, month: null, day: null, span: null, circa: false }, externalId: 'Q903' },
+  { name: 'The Elevation of the Cross', type: 'painting', artists: ['Peter Paul Rubens'], attributedArtists: [], artistsCurated: false, imageUrl: null, made: { year: 1610, month: null, day: null, span: null, circa: false }, externalId: 'Q901' },
+  { name: 'The Descent from the Cross', type: 'painting', artists: ['Peter Paul Rubens'], attributedArtists: [], artistsCurated: false, imageUrl: null, made: { year: 1612, month: null, day: null, span: null, circa: false }, externalId: 'Q902' },
+  { name: 'The Assumption of the Virgin', type: 'painting', artists: ['Peter Paul Rubens'], attributedArtists: [], artistsCurated: false, imageUrl: null, made: { year: 1626, month: null, day: null, span: null, circa: false }, externalId: 'Q903' },
 ];
 
 function open(node: React.ReactElement) {
@@ -85,7 +85,7 @@ describe('WorksPreview', () => {
 
   it('names each work by what it is, who made it and when', async () => {
     await open(
-      <WorksPreview works={[{ name: 'Doryphoros', type: 'statue', artists: ['Polykleitos'], artistsCurated: false, imageUrl: null, made: { year: -450, month: null, day: null, span: null, circa: false }, externalId: 'Q910' }]}>
+      <WorksPreview works={[{ name: 'Doryphoros', type: 'statue', artists: ['Polykleitos'], attributedArtists: [], artistsCurated: false, imageUrl: null, made: { year: -450, month: null, day: null, span: null, circa: false }, externalId: 'Q910' }]}>
         {phrase}
       </WorksPreview>,
     );
@@ -99,9 +99,9 @@ describe('WorksPreview', () => {
     // (`madeWords`), each era said. A year under 1000 alone would read "AD 200".
     await open(
       <WorksPreview works={[
-        { name: 'Antinous Farnese', type: 'statue', artists: [], artistsCurated: false, imageUrl: null, made: { year: 200, month: null, day: null, span: 'century', circa: false }, externalId: 'Q904' },
-        { name: 'The Night Watch', type: 'painting', artists: [], artistsCurated: false, imageUrl: null, made: { year: 1642, month: null, day: null, span: null, circa: false }, externalId: 'Q905' },
-        { name: 'Capuan Venus', type: 'sculpture', artists: [], artistsCurated: false, imageUrl: null, made: { year: -200, month: null, day: null, span: null, circa: true }, externalId: 'Q906' },
+        { name: 'Antinous Farnese', type: 'statue', artists: [], attributedArtists: [], artistsCurated: false, imageUrl: null, made: { year: 200, month: null, day: null, span: 'century', circa: false }, externalId: 'Q904' },
+        { name: 'The Night Watch', type: 'painting', artists: [], attributedArtists: [], artistsCurated: false, imageUrl: null, made: { year: 1642, month: null, day: null, span: null, circa: false }, externalId: 'Q905' },
+        { name: 'Capuan Venus', type: 'sculpture', artists: [], attributedArtists: [], artistsCurated: false, imageUrl: null, made: { year: -200, month: null, day: null, span: null, circa: true }, externalId: 'Q906' },
       ]}
       >
         {phrase}
@@ -121,7 +121,7 @@ describe('WorksPreview', () => {
         name: 'Mesha Stele',
         externalId: 'Q724954',
         type: 'stele',
-        artists: [], artistsCurated: false,
+        artists: [], attributedArtists: [], artistsCurated: false,
         imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Mesha%20stele.jpg',
         made: { year: -840, month: null, day: null, span: null, circa: false },
         imageCredit: {
@@ -168,10 +168,10 @@ describe('WorksPreview', () => {
     };
     await open(
       <WorksPreview works={[
-        { name: 'Spring', type: 'painting', artists: [], artistsCurated: false, made: { year: 1573, month: null, day: null, span: null, circa: false }, externalId: 'Q1',
+        { name: 'Spring', type: 'painting', artists: [], attributedArtists: [], artistsCurated: false, made: { year: 1573, month: null, day: null, span: null, circa: false }, externalId: 'Q1',
           imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Spring%20one.jpg',
           imageCredit: credit },
-        { name: 'Spring', type: 'painting', artists: [], artistsCurated: false, made: { year: 1894, month: null, day: null, span: null, circa: false }, externalId: 'Q2',
+        { name: 'Spring', type: 'painting', artists: [], attributedArtists: [], artistsCurated: false, made: { year: 1894, month: null, day: null, span: null, circa: false }, externalId: 'Q2',
           imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Spring%20two.jpg',
           imageCredit: credit },
       ]}
@@ -202,7 +202,7 @@ describe('WorksPreview', () => {
 
   it('opens each work at its item and at the article its run stored, in a new tab', async () => {
     await open(
-      <WorksPreview works={[{ name: 'Doryphoros', type: 'statue', artists: ['Polykleitos'], artistsCurated: false, imageUrl: null, made: { year: -450, month: null, day: null, span: null, circa: false }, externalId: 'Q910', wikipediaUrl: 'https://en.wikipedia.org/wiki/Doryphoros' }]}>
+      <WorksPreview works={[{ name: 'Doryphoros', type: 'statue', artists: ['Polykleitos'], attributedArtists: [], artistsCurated: false, imageUrl: null, made: { year: -450, month: null, day: null, span: null, circa: false }, externalId: 'Q910', wikipediaUrl: 'https://en.wikipedia.org/wiki/Doryphoros' }]}>
         {phrase}
       </WorksPreview>,
     );
@@ -224,7 +224,7 @@ describe('WorksPreview', () => {
     // Nothing in the catalogue today, but the id is `NOT NULL` and not a QID by type: a
     // link built by template literal would point at a page that does not exist.
     await open(
-      <WorksPreview works={[{ name: 'Untitled', type: null, artists: [], artistsCurated: false, imageUrl: null, made: null, externalId: 'manual-7' }]}>
+      <WorksPreview works={[{ name: 'Untitled', type: null, artists: [], attributedArtists: [], artistsCurated: false, imageUrl: null, made: null, externalId: 'manual-7' }]}>
         {phrase}
       </WorksPreview>,
     );
@@ -236,7 +236,7 @@ describe('WorksPreview', () => {
   it('opens a work with no article at its item alone, never at a redirect that lands nowhere (#2717)', async () => {
     // The Gemäldegalerie's Portrait of a Lady (Q18684555) is written about in no Wikipedia.
     await open(
-      <WorksPreview works={[{ name: 'Portrait of a Lady', type: 'painting', artists: [], artistsCurated: false, imageUrl: null, made: null, externalId: 'Q18684555', wikipediaUrl: null }]}>
+      <WorksPreview works={[{ name: 'Portrait of a Lady', type: 'painting', artists: [], attributedArtists: [], artistsCurated: false, imageUrl: null, made: null, externalId: 'Q18684555', wikipediaUrl: null }]}>
         {phrase}
       </WorksPreview>,
     );

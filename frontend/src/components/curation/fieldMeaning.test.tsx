@@ -73,6 +73,16 @@ describe('the label', () => {
     expect(fieldLabel('artists')).toBe('attribution');
     expect(fieldLabel('image_url')).toBe('picture');
   });
+
+  it('says of each side which makers are held by attribution (ADR-0320)', () => {
+    const [old, next] = [['Francisco Goya'], ['Asensio Juliá', 'Francisco Goya']];
+    const proposed = [{ field: 'artists', old, new: next, attributed: { old, new: ['Asensio Juliá'] } }];
+    const { render: say } = meaningOf('artists');
+    expect(say?.(old, { proposed }, 'before')).toBe('Attributed to Francisco Goya');
+    expect(say?.(next, { proposed }, 'after')).toBe('Asensio Juliá (attributed) and Francisco Goya');
+    // A record written before the marks.
+    expect(say?.(old, { proposed: [{ field: 'artists', old, new: next }] }, 'before')).toBe('Francisco Goya');
+  });
 });
 
 describe('tag and language names', () => {

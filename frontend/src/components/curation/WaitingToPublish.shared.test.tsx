@@ -114,7 +114,7 @@ describe('a fact two kinds propose alike', () => {
       ...held('Archaeology'), kind: 'contents', proposed: null, proposed_parts: null, sync_log_id: null,
       pending_treasures: 1,
       pending_works: [{
-        id: 3120, name: 'Belvedere Torso', artists: [], artistsCurated: false,
+        id: 3120, name: 'Belvedere Torso', artists: [], attributedArtists: [], artistsCurated: false,
         made: null, imageUrl: null, iconic: false, externalId: 'Q1543041',
       }],
     };
@@ -143,7 +143,7 @@ describe('a fact two kinds propose alike', () => {
       ...held('Archaeology'), kind: 'contents', proposed: null, proposed_parts: null, sync_log_id: null,
       pending_treasures: 1,
       pending_works: [{
-        id: 3120, name: 'Belvedere Torso', artists: [], artistsCurated: false,
+        id: 3120, name: 'Belvedere Torso', artists: [], attributedArtists: [], artistsCurated: false,
         made: null, imageUrl: null, iconic: false, externalId: 'Q1543041',
       }],
     };

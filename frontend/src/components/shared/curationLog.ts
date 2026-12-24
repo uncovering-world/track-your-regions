@@ -326,8 +326,11 @@ function loggedUseWords(value: unknown): string {
  * writer's ten-metre tolerance is exactly what this row exists to show, and four decimals
  * would print both sides of it identically — the failure the withdrawal card documents at
  * 1.2 cm (#543).
+ *
+ * `attributed` is the names of a work's list held by attribution (ADR-0320),
+ * which the act keeps beside the list.
  */
-export function logValue(value: unknown, max = 40): string {
+export function logValue(value: unknown, max = 40, attributed: readonly string[] = []): string {
   const pair = value as { lat?: unknown; lon?: unknown } | null;
   if (pair && typeof pair === 'object'
     && typeof pair.lat === 'number' && typeof pair.lon === 'number') {
@@ -340,7 +343,7 @@ export function logValue(value: unknown, max = 40): string {
   // no other line in the product uses for the same fact. Through the shared
   // sentence, so a corrected attribution reads here as it reads on the card it
   // was corrected from. Empty is a value a curator can mean, and says so.
-  if (Array.isArray(value)) return creators(value.map(String)) ?? '(nobody recorded)';
+  if (Array.isArray(value)) return creators(value.map(String), attributed) ?? '(nobody recorded)';
   // A picture's credit is an object too: an edit that replaces or removes the
   // picture records `metadata.imageCredit` beside `image_url` (the photographer
   // whose name went with it, ADR-0043), and through `String()` the row read
@@ -378,7 +381,7 @@ function formatEditedChanges(d: Record<string, unknown>): string | null {
   }
   const changes: string[] = [];
   for (const [field, val] of Object.entries(d)) {
-    const change = val as { old?: unknown; new?: unknown } | undefined;
+    const change = val as { old?: unknown; new?: unknown; attributed?: { old: string[]; new: string[] } } | undefined;
     if (change?.old === undefined || change?.new === undefined) continue;
     // A World Heritage fact a curator corrected (#2648): by its name on the cards, its values in words.
     const old = heritageValueText(field, change.old);
@@ -397,7 +400,8 @@ function formatEditedChanges(d: Record<string, unknown>): string | null {
       changes.push(`${FOUNDING_FIELDS[field]}: "${datedValueWords(field, change.old)}" → "${datedValueWords(field, change.new)}"`);
       continue;
     }
-    changes.push(`${field}: "${logValue(change.old)}" → "${logValue(change.new)}"`);
+    const { attributed } = change;
+    changes.push(`${field}: "${logValue(change.old, 40, attributed?.old)}" → "${logValue(change.new, 40, attributed?.new)}"`);
   }
   return changes.length > 0 ? changes.join('\n') : null;
 }

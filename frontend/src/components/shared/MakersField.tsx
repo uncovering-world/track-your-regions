@@ -1,7 +1,8 @@
 /**
  * Who made a place, as a curator corrects it (#2651, mock C1): one row per
- * maker, the name, the role from a menu and a button that takes the row off,
- * then "+ Add a maker". Each role in the menu shows its one-line hint under
+ * maker, the name, the role from a menu, whether the maker is held by
+ * attribution (ADR-0320) and a button that takes the row off, then "+ Add a
+ * maker". Each role in the menu shows its one-line hint under
  * its name, the same line the card shows on hover (`MakersList`), so a
  * curator choosing between "Made by" and "Cast by" reads what each means.
  *
@@ -17,8 +18,8 @@
  * dialog's form (`useEditForm`), which sends it whole; a row left without a
  * name is not sent (`tidyMakers`).
  *
- * On a phone the name takes a line of its own, with the role and the remove
- * button under it: beside a role menu, "Fonderie Hébrard" would show as
+ * On a phone the name takes a line of its own, with the role, the box and the
+ * remove button under it: beside a role menu, "Fonderie Hébrard" would show as
  * "Fonderi".
  */
 
@@ -27,15 +28,21 @@ import CloseIcon from '@mui/icons-material/Close';
 import AddIcon from '@mui/icons-material/Add';
 import { MAKER_ROLES, MAKER_ROLE_WORDS, MAX_MAKERS, MAX_MAKER_NAME_LENGTH, isMakerRole } from '@tyr/shared/makers';
 import { tidyLabel } from '@tyr/shared/labels';
+import { AttributedBox } from './AttributedBox';
 import type { EditExperienceBodyMakersItem } from '../../api/curation';
 import type { PlaceMaker } from '../../api/experiences';
 
-/** One maker as the edit sends it: its name, its role and the Wikidata item it was read from, where it still names it. */
+/** One maker as the edit sends it: its name, its role, the Wikidata item it was read from where it still names it, and whether by attribution. */
 export type MakerValue = EditExperienceBodyMakersItem;
+
+/** The mark as the edit sends it: present on a maker held by attribution alone. */
+const markOf = (attributed: boolean | undefined): Pick<MakerValue, 'attributed'> => (attributed ? { attributed: true } : {});
 
 /** The makers as the detail read serves them, in the shape the edit sends. */
 export function makerValues(read: readonly PlaceMaker[] | undefined): MakerValue[] {
-  return (read ?? []).map(maker => ({ ...(maker.qid ? { item: maker.qid } : {}), label: maker.label, role: maker.role }));
+  return (read ?? []).map(maker => ({
+    ...(maker.qid ? { item: maker.qid } : {}), label: maker.label, role: maker.role, ...markOf(maker.attributed),
+  }));
 }
 
 /** The list as it is sent and compared: each name tidied as the server stores it, a row with no name left out. */
@@ -55,9 +62,9 @@ export function MakersField({ makers, read, onChange, error, disabled = false }:
   const change = (index: number, next: MakerValue) => onChange(makers.map((maker, i) => (i === index ? next : maker)));
   // A name is matched against the list as held, not against the row as it stands: typing a read name back gives its item back.
   const rename = (index: number, label: string) => {
-    const { role } = makers[index];
+    const { role, attributed } = makers[index];
     const item = read.find(maker => maker.item !== undefined && tidyLabel(maker.label) === tidyLabel(label))?.item;
-    change(index, item !== undefined ? { item, label, role } : { label, role });
+    change(index, { ...(item !== undefined ? { item } : {}), label, role, ...markOf(attributed) });
   };
 
   return (
@@ -71,7 +78,7 @@ export function MakersField({ makers, read, onChange, error, disabled = false }:
           key={index}
           sx={{
             display: 'grid', gap: 1, mb: { xs: 2, sm: 1 }, alignItems: 'center',
-            gridTemplateColumns: { xs: 'minmax(0, 1fr) auto', sm: 'minmax(0, 1fr) minmax(7.5rem, 10rem) auto' },
+            gridTemplateColumns: { xs: 'minmax(0, 1fr) auto auto', sm: 'minmax(0, 1fr) minmax(7.5rem, 10rem) auto auto' },
           }}
         >
           <TextField
@@ -109,6 +116,12 @@ export function MakersField({ makers, read, onChange, error, disabled = false }:
               </MenuItem>
             ))}
           </TextField>
+          <AttributedBox
+            checked={maker.attributed === true}
+            onChange={doubted => change(index, { ...(maker.item ? { item: maker.item } : {}), label: maker.label, role: maker.role, ...markOf(doubted) })}
+            whom={maker.label || `Maker ${index + 1}`}
+            disabled={disabled}
+          />
           <IconButton
             size="small"
             aria-label={`Remove ${maker.label || 'this maker'}`}
