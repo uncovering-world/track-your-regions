@@ -7,9 +7,10 @@ import * as maplibregl from 'maplibre-gl';
 import type { MapRef, MapLayerMouseEvent } from 'react-map-gl/maplibre';
 import { useNavigation } from '../../hooks/useNavigation';
 import { useRegionHoverActions } from '../../hooks/useRegionHover';
-import { useExperienceContext } from '../../hooks/useExperienceContext';
 import { fetchDivision } from '../../api';
 import { boxToFrame, NORTH_UP, settleFrame, smartFitBounds } from '../../utils/mapUtils';
+import { groundsUnderPointer } from '../experienceMarkers/groundPointer';
+import { markerUnderPointer } from '../experienceMarkers/markerUnderPointer';
 import { WORLD_MARKER_LAYERS } from '../experienceMarkers/worldPointLayers';
 import { isAnswerablePin } from '../../api/worldPoints';
 import type { Region } from '../../types';
@@ -189,6 +190,10 @@ interface UseMapInteractionsOptions {
   }>;
   viewingRegionId: 'all-leaf' | number;
   contextLayerCount: number;
+  /** The places have the map to themselves, so no region answers the pointer. */
+  areRegionsHidden: boolean;
+  /** The region's places are drawn over it, so it is not pointed at itself: a dot just missed opens nothing. */
+  arePlacesDrawn: boolean;
   /** The map was built on the place that is open, so the region is not framed as it loads. */
   isOnPlace: boolean;
   /** The map was built on a place, open or not by now: the world, too, is gone to if it is what the reader left for. */
@@ -221,12 +226,27 @@ function onAWorldPoint(map: MapRef | null, at: MapLayerMouseEvent['point']): boo
     .some(feature => isAnswerablePin(feature.properties));
 }
 
+/** The same of the places of an open region: a dot, or a place's own outline, answers before the region next door. */
+function onAPlace(map: MapRef | null, at: MapLayerMouseEvent['point']): boolean {
+  if (!map) return false;
+  return onAWorldPoint(map, at) || markerUnderPointer(map.getMap(), at) !== null || groundsUnderPointer(map.getMap(), at).length > 0;
+}
+
+/** The region a pointer is on: the open level's own (region-fill, region-hull) before one of a level above, whose ground covers it. */
+function regionUnder(features: MapLayerMouseEvent['features'], isCustomWorldView: boolean) {
+  const feature = features?.find(f => !f.layer?.id?.startsWith('context-')) ?? features?.[0];
+  const id = (isCustomWorldView ? feature?.properties?.region_id : feature?.properties?.division_id) as number | undefined;
+  return feature && id ? { feature, id } : null;
+}
+
 export function useMapInteractions({
   mapRef,
   mapLoaded,
   metadataById,
   viewingRegionId,
   contextLayerCount,
+  areRegionsHidden,
+  arePlacesDrawn,
   isOnPlace,
   isBuiltOnPlace,
 }: UseMapInteractionsOptions) {
@@ -244,8 +264,6 @@ export function useMapInteractions({
   // this hook's owner, the map, back on the every-mouse-move render path.
   const { setHoveredRegionId } = useRegionHoverActions();
 
-  const { isExploring } = useExperienceContext();
-
   // Track if the last selection was from a map click (to avoid double fly-to)
   const lastMapClickIdRef = useRef<number | null>(null);
 
@@ -256,12 +274,12 @@ export function useMapInteractions({
   const isOnPlaceRef = useRef(isOnPlace);
   isOnPlaceRef.current = isOnPlace;
 
-  // Clear hover state when entering exploration mode
+  // Clear the hover where the places take the map
   useEffect(() => {
-    if (isExploring) {
+    if (areRegionsHidden) {
       setHoveredRegionId(null);
     }
-  }, [isExploring, setHoveredRegionId]);
+  }, [areRegionsHidden, setHoveredRegionId]);
 
   // Fly to selected region when selection changes (for list clicks)
   useEffect(() => {
@@ -352,21 +370,12 @@ export function useMapInteractions({
 
   // Event handlers
   const handleMapClick = useCallback((event: MapLayerMouseEvent) => {
-    if (isExploring) return;
+    if (areRegionsHidden) return;
 
-    const features = event.features;
-    if (!features || features.length === 0) return;
-    if (onAWorldPoint(mapRef.current, event.point)) return;
-
-    // Prefer main tile features (region-fill, region-hull) over context layer
-    // features when both exist at the click point. Context layers cover entire
-    // ancestor areas, so without this preference a click on a child region
-    // would match the ancestor polygon from the context layer instead.
-    const clickedFeature = features.find(f => !f.layer?.id?.startsWith('context-')) ?? features[0];
-    const id = isCustomWorldView
-      ? clickedFeature.properties?.region_id as number | undefined
-      : clickedFeature.properties?.division_id as number | undefined;
-    if (!id) return;
+    const under = regionUnder(event.features, isCustomWorldView);
+    if (!under || (arePlacesDrawn && under.id === selectedRegion?.id)) return;
+    if (onAPlace(mapRef.current, event.point)) return;
+    const { feature: clickedFeature, id } = under;
 
     const meta = metadataById[id];
     const fromContextLayer = !!clickedFeature.layer?.id?.startsWith('context-');
@@ -411,43 +420,24 @@ export function useMapInteractions({
         anchorPoint: meta?.anchorPoint,
       });
     }
-  }, [selectedDivision, setSelectedDivision, isCustomWorldView, setSelectedRegion, selectedWorldView, metadataById, viewingRegionId, isExploring, mapRef]);
+  }, [selectedDivision, setSelectedDivision, isCustomWorldView, setSelectedRegion, selectedWorldView, metadataById, viewingRegionId, areRegionsHidden, arePlacesDrawn, selectedRegion?.id, mapRef]);
 
   const handleMouseMove = useCallback((event: MapLayerMouseEvent) => {
-    if (isExploring) {
-      if (mapRef.current) {
-        mapRef.current.getCanvas().style.cursor = '';
-      }
-      return;
-    }
+    const point = (cursor: string) => { if (mapRef.current) mapRef.current.getCanvas().style.cursor = cursor; };
+    if (areRegionsHidden) return point('');
 
-    const features = event.features;
-    if (onAWorldPoint(mapRef.current, event.point)) {
+    if (onAPlace(mapRef.current, event.point)) {
       // The pin's own handler sets the cursor and draws the ring; what has to
       // go is the region tooltip, which would otherwise name the continent the
       // reader is pointing at a museum in.
       setHoveredRegionId(null);
       return;
     }
-    if (features && features.length > 0) {
-      // Prefer main tile features over context layers (same logic as click handler).
-      // Context layers cover entire ancestor areas, so without this preference
-      // hovering a child would resolve to the ancestor's region_id.
-      const preferred = features.find(f => !f.layer?.id?.startsWith('context-')) ?? features[0];
-      const id = isCustomWorldView
-        ? preferred.properties?.region_id as number | undefined
-        : preferred.properties?.division_id as number | undefined;
-      setHoveredRegionId(id ?? null);
-      if (mapRef.current) {
-        mapRef.current.getCanvas().style.cursor = 'pointer';
-      }
-    } else {
-      setHoveredRegionId(null);
-      if (mapRef.current) {
-        mapRef.current.getCanvas().style.cursor = '';
-      }
-    }
-  }, [setHoveredRegionId, isCustomWorldView, isExploring, mapRef]);
+    const id = regionUnder(event.features, isCustomWorldView)?.id;
+    const answers = id !== undefined && !(arePlacesDrawn && id === selectedRegion?.id);
+    setHoveredRegionId(answers ? id : null);
+    point(answers ? 'pointer' : '');
+  }, [setHoveredRegionId, isCustomWorldView, areRegionsHidden, arePlacesDrawn, selectedRegion?.id, mapRef]);
 
   const handleMouseLeave = useCallback(() => {
     setHoveredRegionId(null);
@@ -518,6 +508,5 @@ export function useMapInteractions({
     selectedRegion,
     selectedDivision,
     isCustomWorldView,
-    isExploring,
   };
 }

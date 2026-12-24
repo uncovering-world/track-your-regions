@@ -1,9 +1,9 @@
 /**
  * A tick an edit of the world view moved (#2653, ADR-0219 decision 6): the
  * traveller ticked Tuscany, the view's editors divided it, and the visit now
- * counts as somewhere in Central Italy. The card stands above the list of the
- * region the visit moved to, and above the view's first list, until it is
- * answered. It opens with the visit, then says what happened in one sentence,
+ * counts as somewhere in Central Italy. The card stands under the name of the
+ * region the visit moved to, on every tab, and above the view's first list,
+ * until it is answered. It opens with the visit, then says what happened in one sentence,
  * then asks: "Tuscany was divided in three on 8 Dec. For now your visit counts
  * as somewhere in Central Italy. Which were you in?". The regions are toggles,
  * several may be picked, and one button records them: "Save: in Siena and

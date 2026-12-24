@@ -10,9 +10,8 @@ const MovedVisitCard = lazyChunk(() => import('./MovedVisitCard').then(m => ({ d
 
 /**
  * The reader's moved ticks in the world view `worldViewId` that stand on one
- * of `regionIds`, the region whose list is shown and the one selected, or, on
- * the view's first list (`regionIds` null), every one of the view: shown at
- * once, where the traveller lands. The traveller's own data, read from their own
+ * of `regionIds`, the open region, or, over the whole world (`regionIds` null),
+ * every one of the view: shown at once, where the traveller lands. The traveller's own data, read from their own
  * visits only. The card's code is fetched with the first such visit: most
  * travellers never have one.
  */

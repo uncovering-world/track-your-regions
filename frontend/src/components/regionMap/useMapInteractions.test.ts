@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { renderHook } from '@testing-library/react';
-import type { MapRef } from 'react-map-gl/maplibre';
+import type { MapLayerMouseEvent, MapRef } from 'react-map-gl/maplibre';
 import { openingView, selectionDuration, useMapInteractions, wholeWorldZoom, WORLD_MIDDLE, WORLD_ZOOM } from './useMapInteractions';
 
 const mockNavigation = {
@@ -14,13 +14,14 @@ const mockNavigation = {
 };
 
 vi.mock('../../hooks/useNavigation', () => ({ useNavigation: () => mockNavigation }));
-vi.mock('../../hooks/useRegionHover', () => ({ useRegionHoverActions: () => ({ setHoveredRegionId: vi.fn() }) }));
-vi.mock('../../hooks/useExperienceContext', () => ({ useExperienceContext: () => ({ isExploring: false }) }));
+const hovered = vi.hoisted(() => vi.fn());
+vi.mock('../../hooks/useRegionHover', () => ({ useRegionHoverActions: () => ({ setHoveredRegionId: hovered }) }));
 vi.mock('../../api', () => ({ fetchDivision: vi.fn() }));
 vi.mock('../../utils/mapUtils', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../utils/mapUtils')>()), smartFitBounds: vi.fn(),
 }));
 
+import { MARKER_LAYERS } from '../experienceMarkers/scene';
 import { smartFitBounds } from '../../utils/mapUtils';
 
 const mockedFit = smartFitBounds as unknown as ReturnType<typeof vi.fn>;
@@ -45,7 +46,7 @@ function openOnRegion(map: MapRef, mapLoaded = true, isOnPlace = false) {
   };
   const mapRef = { current: map };
   return renderHook(({ loaded, onPlace = isOnPlace }: { loaded: boolean; onPlace?: boolean }) => useMapInteractions({
-    mapRef, mapLoaded: loaded, metadataById: {}, viewingRegionId: 9001, contextLayerCount: 0, isOnPlace: onPlace, isBuiltOnPlace: isOnPlace,
+    mapRef, mapLoaded: loaded, metadataById: {}, viewingRegionId: 9001, contextLayerCount: 0, areRegionsHidden: false, arePlacesDrawn: false, isOnPlace: onPlace, isBuiltOnPlace: isOnPlace,
   }), { initialProps: { loaded: mapLoaded } as { loaded: boolean; onPlace?: boolean } });
 }
 
@@ -94,7 +95,7 @@ describe('the flight to a selection (#1842)', () => {
       mockedFit.mockReset();
       mockNavigation.selectedRegion = null;
       const { rerender } = renderHook(() => useMapInteractions({
-        mapRef: { current: mapAt(zoom) }, mapLoaded: true, metadataById: {}, viewingRegionId: 9001, contextLayerCount: 0, isOnPlace: false, isBuiltOnPlace: false,
+        mapRef: { current: mapAt(zoom) }, mapLoaded: true, metadataById: {}, viewingRegionId: 9001, contextLayerCount: 0, areRegionsHidden: false, arePlacesDrawn: false, isOnPlace: false, isBuiltOnPlace: false,
       }));
       mockNavigation.selectedRegion = { id: 9001, name: 'Testland', focusBbox: [10, 40, 20, 50], anchorPoint: [15, 45] };
       rerender();
@@ -129,7 +130,7 @@ describe('the region a page is opened on', () => {
     const map = mapAt(7);
     mockNavigation.selectedRegion = { id: 3505, name: 'Fiji', focusBbox: [177, -21, -178, -12], anchorPoint: [179.5, -16.5] };
     renderHook(() => useMapInteractions({
-      mapRef: { current: map }, mapLoaded: true, metadataById: {}, viewingRegionId: 3505, contextLayerCount: 0, isOnPlace: false, isBuiltOnPlace: false,
+      mapRef: { current: map }, mapLoaded: true, metadataById: {}, viewingRegionId: 3505, contextLayerCount: 0, areRegionsHidden: false, arePlacesDrawn: false, isOnPlace: false, isBuiltOnPlace: false,
     }));
     expect(map.fitBounds).toHaveBeenCalledExactlyOnceWith([[177, -21], [182, -12]], expect.objectContaining({ duration: 0 }));
     expect(mockedFit).not.toHaveBeenCalled();
@@ -193,5 +194,54 @@ describe('the region a page is opened on', () => {
     mockNavigation.selectedRegion = { id: 9002, name: 'Otherland', focusBbox: [30, 40, 40, 50], anchorPoint: [35, 45] };
     rerender({ loaded: true });
     expect(mockedFit).toHaveBeenLastCalledWith(map, [30, 40, 40, 50], expect.objectContaining({ duration: 400 }));
+  });
+});
+
+describe('the regions round one whose places are drawn', () => {
+  const VIENNA = 2459;
+  const LOWER_AUSTRIA = 2454;
+
+  /** Point at, and press, `regionId`, with a dot drawn there or not. */
+  function pointAt(regionId: number, { hidden = false, dot = false } = {}) {
+    const canvas = { style: { cursor: 'unset' } };
+    const map = mapAt(9);
+    const pin = { layer: { id: MARKER_LAYERS[0] }, properties: { experienceId: 4954 }, geometry: { type: 'Point', coordinates: [16, 48] } };
+    Object.assign(map, {
+      getCanvas: () => canvas,
+      getMap: () => ({
+        getContainer: () => ({ addEventListener: vi.fn(), removeEventListener: vi.fn() }),
+        getLayer: (id: string) => (id === MARKER_LAYERS[0] ? {} : undefined),
+        queryRenderedFeatures: () => (dot ? [pin] : []),
+      }),
+    });
+    mockNavigation.selectedRegion = { id: VIENNA, name: 'Vienna', hasSubregions: false, focusBbox: null };
+    const { result } = renderHook(() => useMapInteractions({
+      mapRef: { current: map }, mapLoaded: true, metadataById: {}, viewingRegionId: 2450, contextLayerCount: 0,
+      areRegionsHidden: hidden, arePlacesDrawn: true, isOnPlace: false, isBuiltOnPlace: false,
+    }));
+    hovered.mockClear();
+    mockNavigation.setSelectedRegion.mockClear();
+    const event = {
+      point: { x: 1, y: 1 }, features: [{ layer: { id: 'region-fill' }, properties: { region_id: regionId, name: 'Somewhere' } }],
+    } as unknown as MapLayerMouseEvent;
+    result.current.handleMouseMove(event);
+    result.current.handleMapClick(event);
+    return { cursor: canvas.style.cursor, named: hovered.mock.lastCall?.[0], opened: mockNavigation.setSelectedRegion.mock.lastCall?.[0]?.id };
+  }
+
+  it('names the region next door and goes to it: Lower Austria from Vienna', () => {
+    expect(pointAt(LOWER_AUSTRIA)).toEqual({ cursor: 'pointer', named: LOWER_AUSTRIA, opened: LOWER_AUSTRIA });
+  });
+
+  it('leaves the open region itself alone, so a dot just missed opens nothing', () => {
+    expect(pointAt(VIENNA)).toEqual({ cursor: '', named: null, opened: undefined });
+  });
+
+  it('gives a dot over the region next door to its place', () => {
+    expect(pointAt(LOWER_AUSTRIA, { dot: true })).toMatchObject({ named: null, opened: undefined });
+  });
+
+  it('answers for no region where the places have the map to themselves', () => {
+    expect(pointAt(LOWER_AUSTRIA, { hidden: true })).toMatchObject({ named: undefined, opened: undefined });
   });
 });

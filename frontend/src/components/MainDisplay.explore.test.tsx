@@ -38,6 +38,7 @@ vi.mock('./RegionVisitButton', () => ({ RegionVisitButton: () => null }));
 // The leaves happy-dom cannot run, and what the panel holds, which has its own tests.
 vi.mock('./RegionMapVT', () => ({ RegionMapVT: () => <div data-testid="map" /> }));
 vi.mock('./RegionNarrowLine', () => ({ OpenRegionAsksWhere: ({ region }: { region: Region }) => <div data-testid="where">{region.name}</div> }));
+vi.mock('./MovedVisitCards', () => ({ MovedVisitCards: () => null }));
 vi.mock('./RegionList', () => ({ RegionList: () => <div data-testid="regions" /> }));
 vi.mock('./works/WorksTab', () => ({ WorksTab: () => <div data-testid="works" /> }));
 vi.mock('./PlacesTab', () => ({ PlacesTab: () => <div data-testid="places" /> }));
@@ -133,6 +134,16 @@ describe("the panel's two lists", () => {
   it('takes no kind chosen in another region for one to open on', () => {
     navState.selectedRegion = ELSEWHERE;
     openAt('/wv/5/r/9001-testland?kind=1');
+    expect(listed()).toBe('regions');
+  });
+
+  it('opens a region that holds no regions on its places, and lists the regions again a level up', () => {
+    navState.selectedRegion = { ...TESTLAND, hasSubregions: false };
+    const { show } = openAt('/wv/5/r/9001-testland');
+    expect(listed()).toBe('places');
+    expect(screen.getAllByRole('tab').map(tab => tab.textContent)).toEqual(['Places', 'Works']);
+    navState.selectedRegion = { ...ELSEWHERE, hasSubregions: true };
+    show();
     expect(listed()).toBe('regions');
   });
 

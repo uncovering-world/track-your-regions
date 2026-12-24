@@ -11631,7 +11631,7 @@ does (below). A region an edit deletes, and a world view deleted, move the ticks
 transaction (`moveTicks`, ADR-0219 decision 6, [ADR-0247](../decisions/0247-a-world-views-deletion-moves-its-region-ticks-and-is-refused-only-where-one-has-nowhere-to-go.md)):
 plainly where it still counts, otherwise as a lighter tick that asks. Such a tick carries the
 region's name (`former_region_name`), the change (`former_change_id`) and the regions now on its
-ground (`offered_region_ids`), and the traveller answers it from a card above the list of the region
+ground (`offered_region_ids`), and the traveller answers it from a card under the name of the region
 it moved to (`MovedVisitCards`): `GET /api/users/me/visited-regions/moved` reads their own, and
 `POST /api/users/me/visited-regions/:regionId/moved-answer` gives each region picked a visit with
 the note and the trips (`answerMovedTick`), refusing one not offered with 400; an empty answer

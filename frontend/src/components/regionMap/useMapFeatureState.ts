@@ -87,7 +87,8 @@ interface UseMapFeatureStateOptions {
   mapRef: React.RefObject<MapRef | null>;
   mapLoaded: boolean;
   isCustomWorldView: boolean;
-  isExploring: boolean;
+  /** The places have the map to themselves: the regions' fills and borders are put away. */
+  areRegionsHidden: boolean;
   /** How each region the reader has been to is painted (`visitPaint.ts`). */
   visitPaint: Map<number, VisitPaint> | undefined;
   sourceLayerName: string;
@@ -100,7 +101,7 @@ export function useMapFeatureState({
   mapRef,
   mapLoaded,
   isCustomWorldView,
-  isExploring,
+  areRegionsHidden,
   visitPaint,
   sourceLayerName,
   tileUrl,
@@ -314,7 +315,7 @@ export function useMapFeatureState({
         clearHoverState(map, sourceLayerName, overlaySources, prevHoveredIdRef.current);
       }
 
-      if (hoveredRegionId !== null && !isExploring) {
+      if (hoveredRegionId !== null && !areRegionsHidden) {
         setHoverState(map, sourceLayerName, overlaySources, hoveredRegionId);
         prevHoveredIdRef.current = hoveredRegionId;
       } else {
@@ -338,9 +339,9 @@ export function useMapFeatureState({
       unsubscribe();
       map.off('sourcedata', handleSourceData);
     };
-  }, [mapLoaded, regionHoverStore, sourceLayerName, isExploring, contextLayerCount, rootOverlayEnabled, tileUrl, mapRef]);
+  }, [mapLoaded, regionHoverStore, sourceLayerName, areRegionsHidden, contextLayerCount, rootOverlayEnabled, tileUrl, mapRef]);
 
-  // Hide region layers when exploring
+  // Hide region layers where the places have the map
   useEffect(() => {
     if (!mapLoaded || !mapRef.current) return;
     const map = mapRef.current.getMap();
@@ -348,13 +349,13 @@ export function useMapFeatureState({
       'region-hull', 'region-fill', 'region-band', 'island-fill', 'island-outline', 'root-region-border',
       ...Array.from({ length: contextLayerCount }, (_, i) => [`context-${i}-fill`, `context-${i}-outline`]).flat(),
     ];
-    const visibility = isExploring ? 'none' : 'visible';
+    const visibility = areRegionsHidden ? 'none' : 'visible';
     for (const id of layerIds) {
       if (map.getLayer(id)) {
         map.setLayoutProperty(id, 'visibility', visibility);
       }
     }
-  }, [mapLoaded, isExploring, contextLayerCount, mapRef]);
+  }, [mapLoaded, areRegionsHidden, contextLayerCount, mapRef]);
 
   return { tilesReady, tilesStalled, rootOverlayEnabled };
 }

@@ -1,7 +1,8 @@
 import { useState, useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { Header } from './Header';
-import { MapPanel, type PanelTab } from './MapPanel';
+import { MapPanel } from './MapPanel';
+import { hasRegions, type PanelTab } from './panelTabs';
 import { PanelSheet } from './PanelSheet';
 import { mapCovered, type SheetStop } from './sheetStops';
 import { SiteFooter } from './shared/SiteFooter';
@@ -122,7 +123,9 @@ export function MainDisplay() {
     if (selectedRegion?.id !== undefined || isWorld) openedOnPlacesRef.current = false;
     if (selectedRegion?.id === undefined && !openedOnPlacesRef.current) setTab('regions');
   }, [selectedRegion?.id, isWorld]);
-  const listed = arrivedAtPlaces && chosenTab === 'regions' ? 'places' : chosenTab;
+  // Vienna holds no regions, so it opens on its places; back in Austria the regions are listed again.
+  const noRegions = selectedRegion !== null && !hasRegions(selectedRegion);
+  const listed = (arrivedAtPlaces || noRegions) && chosenTab === 'regions' ? 'places' : chosenTab;
   const tab = selectedRegion === null ? 'regions' : listed;
 
   if (worldViewsFailed) {

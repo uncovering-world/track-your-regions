@@ -36,6 +36,7 @@ import { ExperienceMarkers } from './ExperienceMarkers';
 import { WorldExperiencePoints } from './WorldExperiencePoints';
 import { WorldLayerControls } from './regionMap/WorldLayerControls';
 import { MapUnavailable } from './shared/MapUnavailable';
+import { hasRegions } from './panelTabs';
 import { NORTH_UP } from '../utils/mapUtils';
 import { isWebGLAvailable } from '../utils/webgl';
 import { ATLAS_ATTRIBUTION_CONTROL, ATLAS_MAP_STYLES, PLACES_SLOT } from '../constants/atlasStyle';
@@ -127,7 +128,10 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
   );
 
   // Check if in exploration mode (right panel open with experiences)
-  const { isExploring, setViewBounds, viewToShow, showView } = useExperienceContext();
+  const { isExploring, setViewBounds, viewToShow, showView, selectedExperienceId } = useExperienceContext();
+  // Vienna lists its places and no regions, so the regions round it stay on the map, to be gone to
+  // from there. With a place open the map is the place's.
+  const areRegionsHidden = isExploring && (!selectedRegion || hasRegions(selectedRegion) || isOnPlace || selectedExperienceId !== null);
 
   const viewingParentId = divisionLevel(selectedDivision);
   const viewingRegionId = regionLevel(selectedRegion);
@@ -136,7 +140,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
   const elsewhere = useMemo(() => countedElsewhere(visitedRegions, visitPaint, viewingRegionId), [visitedRegions, visitPaint, viewingRegionId]);
 
   // Exploration params for outline paint styling
-  const exploringParams: ExploringParams | undefined = isExploring
+  const exploringParams: ExploringParams | undefined = areRegionsHidden
     ? { active: true, hasSubregions: selectedRegion?.hasSubregions === true }
     : undefined;
 
@@ -159,7 +163,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
     mapRef,
     mapLoaded,
     isCustomWorldView,
-    isExploring,
+    areRegionsHidden,
     visitPaint,
     sourceLayerName,
     tileUrl,
@@ -179,6 +183,8 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
     metadataById,
     viewingRegionId,
     contextLayerCount: contextLayers.length,
+    areRegionsHidden,
+    arePlacesDrawn: isExploring,
     isOnPlace,
     isBuiltOnPlace: !!builtOn,
   });
@@ -411,7 +417,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
               filter={['!=', ['get', 'using_hull'], true]}
               paint={regionFillPaint(selectedRegion?.id, colours)}
             />
-            {isCustomWorldView && <CountedWash id="region-wash" ids={counted} shown={!isExploring} overShading={!selectedRegion} colours={colours} />}
+            {isCustomWorldView && <CountedWash id="region-wash" ids={counted} shown={!areRegionsHidden} overShading={!selectedRegion} colours={colours} />}
             <Layer
               beforeId={PLACES_SLOT}
               id="region-band"
@@ -444,7 +450,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
           </Source>
         )}
 
-        {leafUrl && elsewhere.length > 0 && <CountedRegions url={leafUrl} ids={elsewhere} shown={!isExploring} overShading={!selectedRegion} colours={colours} />}
+        {leafUrl && elsewhere.length > 0 && <CountedRegions url={leafUrl} ids={elsewhere} shown={!areRegionsHidden} overShading={!selectedRegion} colours={colours} />}
 
         {/* Island boundaries vector tile source (for hull regions) */}
         {islandTileUrl && isCustomWorldView && (
@@ -519,9 +525,9 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
         )}
       </Map>}
 
-      {/* Hovered region tooltip - hidden when exploring. Its own subscriber to
+      {/* Hovered region tooltip - hidden where the places have the map. Its own subscriber to
           the region hover store, so a mouse move re-renders it and not the map. */}
-      {!isExploring && (
+      {!areRegionsHidden && (
         <HoveredRegionTooltip
           mapRef={mapRef}
           visitStates={visitStates}
