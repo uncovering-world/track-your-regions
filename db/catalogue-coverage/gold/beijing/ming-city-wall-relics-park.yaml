@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ming-city-wall-relics-park
+ids: {wikidata: Q17010215}
+statements:
+  name: Ming City Wall Relics Park
+  alias: [Beijing Ming City Wall Ruins Park, 北京明城墙遗址公园]
+  shape: area
+  location: {lat: 39.90014, lon: 116.42914}
+  placed_in: China > Beijing
+  construction:
+    - {until: "1419", source: "https://en.wikipedia.org/wiki/Beijing_Ming_City_Wall_Ruins_Park", note: "the southern wall of the Inner City; the Chinese article has this piece begun in the reign of Jiajing, 1521-1566"}
+    - {from: "1436", until: "1439", source: "https://en.wikipedia.org/wiki/Beijing_Ming_City_Wall_Ruins_Park", note: "the Southeast Corner Tower; the Chinese article on the tower has it begun in 1437"}
+    - {from: "1901", until: "1901", source: "https://zh.wikipedia.org/wiki/北京明城墙遗址公园", note: "the signal house of the railway to Mukden, on the grounds of the park"}
+    - {until: "1988", source: "https://zh.wikipedia.org/wiki/北京内城东南角楼", note: "two guard houses put back on the wall west of the tower"}
+    - {from: "2001-12", until: "2002-09-29", source: "https://zh.wikipedia.org/wiki/北京明城墙遗址公园", note: "the park from Chongwenmen to the tower, with the wall repaired; the English article has works from November 2001 to September 2003"}
+    - {from: "2002-12", until: "2003", source: "https://zh.wikipedia.org/wiki/北京明城墙遗址公园", note: "the part north of the tower, beyond the railway"}
+    - {until: "2009", source: "https://zh.wikipedia.org/wiki/北京明城墙遗址公园", note: "some new pavilions, with the wall strengthened"}
+  use:
+    - {value: city wall, from: "1419", until: "", source: "https://en.wikipedia.org/wiki/Beijing_Ming_City_Wall_Ruins_Park", note: "under the Republic the tower was no longer manned"}
+    - {value: art gallery, from: "1991", until: "", source: "https://en.wikipedia.org/wiki/Beijing_Ming_City_Wall_Ruins_Park", note: "the Red Gate Gallery in the corner tower, which moved to the 798 Art Zone after more than two decades"}
+    - {value: museum, from: "1989-09-18", source: "https://zh.wikipedia.org/wiki/北京内城东南角楼", note: "the corner tower; its show is on the city's walls, by the English article"}
+    - {value: public park, from: "2002-09-29", source: "https://zh.wikipedia.org/wiki/北京明城墙遗址公园"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Beijing_Ming_City_Wall_Ruins_Park", note: "the park is free and never shut. The corner tower and the top of the wall: 10 yuan, students half, free for old people and for children under 1.2 m; Tuesday to Sunday 8:30-17:00, last tickets 16:30, by the city's page of 2023 (https://english.beijing.gov.cn/specials/cyclingroutes/route4/map/202306/t20230609_3129219.html). In March and April 2026 the tower held a show of potted plum trees (https://news.bjd.com.cn/2026/03/10/11623043.shtml)"}
+  season_rule: {value: "The corner tower is closed on Mondays", source: "https://english.beijing.gov.cn/specials/cyclingroutes/route4/map/202306/t20230609_3129219.html"}
+  visible: something
+  address: "9 Chongwenmen East Street, Dongcheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beijing_Ming_City_Wall_Ruins_Park"
+  stood: {from: "2002-09-29", source: "https://zh.wikipedia.org/wiki/北京明城墙遗址公园", note: "as a park; the wall is of the Ming"}
+  picture: "Beijing Southeast Corner Tower (20210917085427).jpg"
+  outline: {osm: way/103016635}
+kinds:
+  city-gates-and-walls: {}
+  parks-and-gardens: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beijing_Ming_City_Wall_Ruins_Park"
+  - "https://zh.wikipedia.org/wiki/北京明城墙遗址公园"
+  - "https://zh.wikipedia.org/wiki/北京内城东南角楼"
+  - "https://english.beijing.gov.cn/specials/cyclingroutes/route4/map/202306/t20230609_3129219.html"
+  - "https://news.bjd.com.cn/2022/06/14/10102938.shtml"
+  - "https://news.bjd.com.cn/2026/03/10/11623043.shtml"
+  - "https://www.travelchinaguide.com/attraction/beijing/ming-city-wall.htm"
+unmodelled: []
+notes: |
+  The longest piece left of Beijing's Ming wall, about 1.5 km, with grass and old trees at its foot. The rest of the inner wall came down
+  from the 1960s for the underground railway; this stretch was spared because the line turned aside to the railway station.
+  Houses had grown over it. In 1996 the reports of the Beijing Evening News stopped a hotel that was to be built on it. It asked the
+  people of the city for old bricks of the wall, and got 32,000 by the Chinese article, more than 400,000 by Beijing Daily.
+  The Southeast Corner Tower, 29 m high with 144 windows for archers, is the largest corner tower left in China. The guns of the
+  Eight-Nation Alliance wrecked it in 1900; what the soldiers cut into it is kept inside.
+  From 1981 to April 1983 the tower was taken down to its frame and put together again.
+  Plum trees flower along the wall in March, when a festival is held.
+  Westerners called it the Fox Tower. The tower is a national monument since 1982, the wall since 2013.

@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jingshan-park
+ids: {wikidata: Q734499}
+statements:
+  name: Jingshan Park
+  alias: [景山公园, Jingshan Gongyuan, Jingshan, 景山, Coal Hill, Prospect Hill, Wansuishan]
+  shape: area
+  location: {lat: 39.92361, lon: 116.39056}
+  placed_in: China > Beijing
+  part_of: {value: beijing-central-axis, role: component, source: "https://zh.wikipedia.org/wiki/景山公园", note: "of the World Heritage property inscribed on 27 July 2024"}
+  construction:
+    - {until: "1420", source: "https://zh.wikipedia.org/wiki/景山公园", note: "the hill, heaped up from the moat of the Forbidden City and the rubble of the Yuan palace; the German article has it in 1421"}
+    - {until: "1600", source: "https://zh.wikipedia.org/wiki/景山公园", note: "the Guande Hall, from which the emperors watched the archery"}
+    - {from: "1749", until: "1749", source: "https://zh.wikipedia.org/wiki/景山公园", note: "the Hall of Imperial Longevity moved to stand due north of the hill"}
+    - {from: "1750", until: "", source: "https://zh.wikipedia.org/wiki/景山公园", note: "the five pavilions on the peaks, where the Ming had had five of their own; the Qiwang Tower at the foot of the hill, where the pupils of the Jingshan school honoured Confucius, is of the same year"}
+    - {from: "1981", until: "", source: "https://zh.wikipedia.org/wiki/景山公园", note: "the Gate of Imperial Longevity, burnt down through a fault in the wiring on 10 April 1981 and rebuilt"}
+  use:
+    - {value: imperial garden, from: "1420", until: "1924", source: "https://zh.wikipedia.org/wiki/景山公园", note: "of the Ming and the Qing, and of the Yuan before them; it stayed with the abdicated court until Feng Yuxiang's troops took it"}
+    - {value: public park, from: "1928", until: "1950", source: "https://zh.wikipedia.org/wiki/景山公园", note: "under the Palace Museum"}
+    - {value: anti-aircraft position, from: "1950", until: "1955", source: "https://zh.wikipedia.org/wiki/景山公园", note: "of the North China Military Region, with radar and searchlights"}
+    - {value: children's palace, from: "1956-01-01", until: "2013-12", source: "https://zh.wikipedia.org/wiki/景山公园", note: "of the city of Beijing, in the Hall of Imperial Longevity and the halls east of it, which it left in two steps; the article also has it in use from 1 June 1955"}
+    - {value: public park, from: "1955-07-16", until: "1971-02-21", source: "https://zh.wikipedia.org/wiki/景山公园"}
+    - {value: public park, from: "1978-03-01", source: "https://zh.wikipedia.org/wiki/景山公园"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261109_4938709.html", note: "as of November 2026: 6:00-21:00 from April to October, last entry 20:30; 6:30-20:00 from November to March, last entry 19:30; 2 yuan, students 1, and 10 and 5 from 14 July to the middle of August. Foreigners must ring (010) 66055431 at least a day before, between 9:00 and 16:00, and buy the ticket at the south gate with the same passport; without that none is sold to them. In by the south, the east and the west gate; the north gate is shut (https://en.wikipedia.org/wiki/Jingshan_Park)"}
+  closure:
+    - {from: "1950", until: "1955-07-16", source: "https://zh.wikipedia.org/wiki/景山公园", note: "while the army had it"}
+    - {from: "1971-02-21", until: "1978-03-01", source: "https://zh.wikipedia.org/wiki/景山公园"}
+  visible: something
+  address: "44 Jingshanxi Street, Xicheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jingshan_Park"
+  stood: {from: "1928", source: "https://en.wikipedia.org/wiki/Jingshan_Park", note: "as a public park; the hill dates from the reign of Yongle"}
+  picture: "Jingshan from the southwest (20211107141052).jpg"
+  outline: {osm: way/29201967}
+kinds:
+  parks-and-gardens: {}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jingshan_Park"
+  - "https://zh.wikipedia.org/wiki/景山公园"
+  - "https://de.wikipedia.org/wiki/Jingshan-Park"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261109_4938709.html"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938375.html"
+unmodelled:
+  - fact: "Chongzhen, the last emperor of the Ming, hanged himself from a tree on Jingshan in Beijing in 1644, when Li Zicheng's rebels had taken the city"
+    class: person-tie
+    missing: "a person's tie to a place, with its date"
+notes: |
+  A hill made by hand, 45.7 m high, on the axis of the city, north of the Forbidden City. From the Wanchun Pavilion on its middle
+  peak one looks down on the whole palace; it is the highest point of the Central Axis.
+  By feng shui a palace wants a hill at its north. The name Coal Hill comes from coal piled here in the early Ming, by the
+  Chinese article, or from a rumour of a store the emperors kept, by the English one.
+  In 1900 the soldiers of the Eight-Nation Alliance carried off four of the five Buddhas of the pavilions; the last,
+  in the Wanchun Pavilion, was smashed in 1966 and made again in 1998. During the Cultural Revolution the park was called Red Guard Park.
+  The tree the Chongzhen Emperor is said to have used stood on the eastern slope. The Red Guards stripped its bark in 1966 and it was
+  felled in 1971; the one shown today, a pagoda tree more than 150 years old, was brought from another street in 1996.
+  North of the hill stands the Hall of Imperial Longevity, where the portraits of the dead emperors hung; the French general Frey had
+  his headquarters in it in 1900 and carried them off, and some are in the Musée Guimet. The park is known for its peonies in early May
+  and for the people who sing in it.
+  A national monument since 2001.

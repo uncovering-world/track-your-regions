@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: monument-to-the-peoples-heroes
+ids: {wikidata: Q536955}
+statements:
+  name: "Monument to the People's Heroes"
+  alias: [人民英雄纪念碑, Renmin Yingxiong Jinianbei]
+  shape: point
+  location: {lat: 39.90306, lon: 116.39167}
+  placed_in: China > Beijing
+  within: {value: tiananmen-square, source: "https://en.wikipedia.org/wiki/Monument_to_the_People's_Heroes", note: "in its southern part, before the mausoleum"}
+  part_of: {value: beijing-central-axis, role: component, source: "https://zh.wikipedia.org/wiki/人民英雄纪念碑", note: "of the World Heritage property inscribed in 2024"}
+  construction:
+    - {from: "1952-08-01", until: "1958-04", source: "https://zh.wikipedia.org/wiki/人民英雄纪念碑", note: "the foundation stone was laid on 30 September 1949; the English article's infobox has it finished in May 1958"}
+  maker:
+    - {value: Liang Sicheng, role: architect, source: "https://en.wikipedia.org/wiki/Monument_to_the_People's_Heroes", note: "with Lin Huiyin"}
+    - {value: Lin Huiyin, role: architect, source: "https://zh.wikipedia.org/wiki/人民英雄纪念碑", note: "with Liang Sicheng; she designed the two-tiered plinth and its wreaths"}
+    - {value: Liu Kaiqu, role: artist, source: "https://zh.wikipedia.org/wiki/人民英雄纪念碑", note: "head of the sculptors; the relief of the crossing of the Yangtze and the two small ones beside it"}
+    - {value: Zeng Zhushao, role: artist, source: "https://zh.wikipedia.org/wiki/人民英雄纪念碑", note: "the relief of the burning of the opium at Humen"}
+    - {value: Wang Bingzhao, role: artist, source: "https://zh.wikipedia.org/wiki/人民英雄纪念碑", note: "the relief of the Jintian Uprising"}
+    - {value: Fu Tianchou, role: artist, source: "https://zh.wikipedia.org/wiki/人民英雄纪念碑", note: "the relief of the Wuchang Uprising"}
+    - {value: Hua Tianyou, role: artist, source: "https://zh.wikipedia.org/wiki/人民英雄纪念碑", note: "the relief of the May Fourth Movement"}
+    - {value: Wang Linyi, role: artist, source: "https://zh.wikipedia.org/wiki/人民英雄纪念碑", note: "the relief of the May Thirtieth Movement"}
+    - {value: Xiao Chuanjiu, role: artist, source: "https://zh.wikipedia.org/wiki/人民英雄纪念碑", note: "the relief of the Nanchang Uprising"}
+    - {value: Zhang Songhe, role: artist, source: "https://zh.wikipedia.org/wiki/人民英雄纪念碑", note: "the relief of the guerrilla war against Japan"}
+  depicts: [Q1825430, Q1512810, Q339291, Q279790, Q852292, Q476634, Q170314, Q15896860]
+  access: {value: restricted, source: "https://zh.wikipedia.org/wiki/人民英雄纪念碑", note: "seen from the square, free, with the square's booking; the terraces have been fenced off since 4 June 1989 and are guarded, so the reliefs are seen from a distance"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Monument_to_the_People's_Heroes"
+  stood: {from: "1958-04", source: "https://zh.wikipedia.org/wiki/人民英雄纪念碑", note: "unveiled on 1 May 1958"}
+  picture: "Jinianbei.jpg"
+kinds:
+  monuments-and-memorials: {type: monument}
+sources:
+  - "https://en.wikipedia.org/wiki/Monument_to_the_People's_Heroes"
+  - "https://zh.wikipedia.org/wiki/人民英雄纪念碑"
+  - "https://de.wikipedia.org/wiki/Denkmal_für_die_Helden_des_Volkes"
+unmodelled: []
+notes: |
+  A granite pillar 37.94 m high on two terraces. Its north face has eight gilded characters in Mao Zedong's hand, "Eternal glory to
+  the people's heroes"; the south face has a text drawn up by Mao and written by Zhou Enlai, for those who fell in the three
+  years of the war of liberation, in the thirty years of the people's revolution and in the struggles since 1840. No item stands for
+  all of them, so what it commemorates is told here alone.
+  The plinth carries eight large reliefs and two small ones, 2 m high and 40.68 m long together, from the opium burnt at Humen to
+  the crossing of the Yangtze; each large one was carved after a painter's drawing.
+  Wreaths and poems for Zhou Enlai covered it on 5 April 1976. By the Chinese article the students of 1989 had their headquarters at
+  it, and several thousand of them round it were the last to leave when troops cleared the square before dawn on 4 June.
+  A national monument since 1961.

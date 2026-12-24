@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ancient-observatory
+ids: {wikidata: Q439299}
+statements:
+  name: Beijing Ancient Observatory
+  alias: [北京古观象台, Beijing Gu Guanxiangtai]
+  shape: area
+  location: {lat: 39.90611, lon: 116.42806}
+  placed_in: China > Beijing
+  construction:
+    - {until: "1442", source: "https://www.bjp.org.cn/ggxt/index.shtml", note: "the tower, on the site of the southeast corner tower of the Yuan city wall, and the Ziwei Hall below it"}
+    - {until: "1446", source: "https://www.bjp.org.cn/ggxt/index.shtml", note: "the hall of the sun's shadow and the side halls"}
+    - {from: "1669", until: "1674", source: "https://www.bjp.org.cn/ggxt/index.shtml", note: "six new instruments on European lines set up on the terrace"}
+    - {from: "1715", until: "1715", source: "https://zh.wikipedia.org/wiki/北京古观象台", note: "the terrace widened to the east for a seventh instrument"}
+    - {from: "1744", until: "1754", source: "https://www.bjp.org.cn/ggxt/index.shtml", note: "widened by another 5 m for the eighth, an armillary sphere after the Chinese pattern"}
+    - {until: "1921", source: "https://www.bjp.org.cn/ggxt/index.shtml", note: "an observing house of concrete, three storeys high, on the north-east corner of the terrace"}
+    - {from: "1979", until: "1983", source: "https://zh.wikipedia.org/wiki/北京古观象台", note: "after the northeast corner had fallen in a rainstorm the tower was hollowed out for two floors of exhibition"}
+  maker:
+    - {value: Ferdinand Verbiest, role: designer, source: "https://www.bjp.org.cn/ggxt/index.shtml", note: "the six instruments of 1669-1674"}
+    - {value: Kilian Stumpf, role: designer, source: "https://www.bjp.org.cn/ggxt/index.shtml", note: "the altazimuth of 1715"}
+    - {value: Ignaz Kögler, role: designer, source: "https://www.bjp.org.cn/ggxt/index.shtml", note: "the armillary sphere of 1744-1754"}
+    - {value: Ferdinand Augustin Hallerstein, role: designer, source: "https://www.bjp.org.cn/ggxt/index.shtml", note: "with Kögler"}
+  use:
+    - {value: astronomical observatory, from: "1442", until: "1929", source: "https://zh.wikipedia.org/wiki/北京古观象台", note: "of the emperors of the Ming and the Qing, then of the Republic; by the observatory's page the observing ended in 1927"}
+    - {value: museum, from: "1929", until: "", source: "https://zh.wikipedia.org/wiki/北京古观象台", note: "the National Museum of Astronomy; no page read says when it ended"}
+    - {value: weather station, from: "1913", until: "", source: "https://zh.wikipedia.org/wiki/北京古观象台", note: "still at work under the new government after 1949"}
+    - {value: museum, from: "1956-05-01", until: "1959", source: "https://zh.wikipedia.org/wiki/北京古观象台"}
+    - {value: offices, from: "1959", until: "1978", source: "https://zh.wikipedia.org/wiki/北京古观象台", note: "a supply station and a kindergarten among them"}
+    - {value: museum, from: "1983", source: "https://www.bjp.org.cn/ggxt/index.shtml", note: "a branch of the Beijing Planetarium"}
+  access: {value: open, source: "https://www.bjp.org.cn/ggxt/index.shtml", note: "as of December 2026: 9:00-16:30, last entry 16:00, closed on Tuesdays except public holidays and from New Year's Eve to the second day of the Chinese New Year (https://www.bjp.org.cn/xwzx/tzgg/4028c136928c9e0601928f918b5a0024.shtml). Tickets on the WeChat account of the Beijing Planetarium; no page read gives the price of today, and Wikivoyage has 10 yuan with no date"}
+  season_rule: {value: "Closed on Tuesdays, except public holidays, and from New Year's Eve to the second day of the Chinese New Year", source: "https://www.bjp.org.cn/xwzx/tzgg/4028c136928c9e0601928f918b5a0024.shtml"}
+  closure:
+    - {from: "1959", until: "1983", source: "https://zh.wikipedia.org/wiki/北京古观象台", note: "taken over by offices, and open to scholars only"}
+  visible: something
+  address: "2 Dongbiaobei Hutong, Dongcheng District, Beijing"
+  website: "https://www.bjp.org.cn/ggxt/index.shtml"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beijing_Ancient_Observatory"
+  founded: {from: "1442", source: "https://www.bjp.org.cn/ggxt/index.shtml"}
+  stood: {from: "1442", source: "https://www.bjp.org.cn/ggxt/index.shtml"}
+  picture: "Old Planetarium - view from back.JPG"
+kinds:
+  observatories-and-planetariums: {}
+sources:
+  - "https://www.bjp.org.cn/ggxt/index.shtml"
+  - "https://www.bjp.org.cn/xwzx/tzgg/4028c136928c9e0601928f918b5a0024.shtml"
+  - "https://www.bjp.org.cn/cgzn/ylzn/index.shtml"
+  - "https://en.wikipedia.org/wiki/Beijing_Ancient_Observatory"
+  - "https://zh.wikipedia.org/wiki/北京古观象台"
+  - "https://de.wikipedia.org/wiki/Altes_Observatorium_von_Peking"
+  - "https://www.bjnews.com.cn/detail/1756716490168556.html"
+  - "https://en.wikivoyage.org/wiki/Beijing/Dongcheng"
+unmodelled: []
+notes: |
+  A tower of brick 14 m high with eight great bronze instruments of the Qing on its open roof: the celestial globe, the quadrant,
+  the sextant, armillary spheres and others, made for the eye without a telescope. Verbiest was a Jesuit from Belgium.
+  In 1900 French and German soldiers shared out ten instruments, five each. France gave its five back in 1902, Germany in 1921
+  under the Treaty of Versailles. Seven that stood below the tower, the armillary sphere of the Ming among them, were taken to Nanjing in the
+  1930s for fear of the Japanese, and have stayed there; copies stand in the courts.
+  In 1967 the underground railway was led round the tower on Zhou Enlai's word.
+  A national monument since 1982.

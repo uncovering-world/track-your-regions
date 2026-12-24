@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beijing-planning-exhibition-hall
+ids: {wikidata: Q1126265}
+statements:
+  name: Beijing Planning Exhibition Hall
+  alias: [北京市规划展览馆, Beijing Shi Guihua Zhanlanguan]
+  shape: point
+  location: {lat: 39.89842, lon: 116.39503}
+  placed_in: China > Beijing
+  use:
+    - {value: museum, from: "2004-09-24", source: "https://zh.wikipedia.org/wiki/北京市规划展览馆", note: "the English article has it opened on 9 September 2004"}
+  access: {value: open, source: "https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/gzdt/sj/202507/t20250702_4139888.html", note: "as of July 2025: Tuesday to Sunday 9:00-17:00, last entry 16:00, booked on the hall's WeChat account; open over the holiday of June 2026 (https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202606/t20260618_4706241.html). Free since 17 January 2017, by the Chinese article"}
+  season_rule: {value: "Closed on Mondays, and at the Spring Festival", source: "https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/gzdt/sj/202507/t20250702_4139888.html", note: "the Spring Festival by the notice of 2026, when it was shut from 15 to 18 February (https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202602/t20260212_4511013.html)"}
+  visible: something
+  address: "20 Qianmen East Street, Dongcheng District, Beijing"
+  website: "https://www.bjghzl.com.cn"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beijing_Planning_Exhibition_Hall"
+  founded: {from: "2004", source: "https://zh.wikipedia.org/wiki/北京市规划展览馆"}
+  stood: {source: "https://en.wikipedia.org/wiki/Beijing_Planning_Exhibition_Hall", note: "the English articles on the hall and on the Legation Quarter put it into the old main railway station of 1903; the Chinese and the German article, which have the address, say nothing of it, and no page read dates the building"}
+  picture: "Model of Beijing.JPG"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beijing_Planning_Exhibition_Hall"
+  - "https://zh.wikipedia.org/wiki/北京市规划展览馆"
+  - "https://de.wikipedia.org/wiki/Stadtplanungsausstellung_Peking"
+  - "https://en.wikipedia.org/wiki/Peking_Legation_Quarter"
+  - "https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/gzdt/sj/202507/t20250702_4139888.html"
+  - "https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202606/t20260618_4706241.html"
+  - "https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202602/t20260212_4511013.html"
+  - "https://www.bjghzl.com.cn"
+unmodelled: []
+notes: |
+  The city's hall about its own building, past, present and planned, run by its planning commission. The thing to see is the great
+  model of Beijing; a stereoscopic film, New Beijing, is shown too. Models and shows fill four floors, by the German article.

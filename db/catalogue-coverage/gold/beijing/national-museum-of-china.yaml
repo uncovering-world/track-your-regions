@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-museum-of-china
+ids: {wikidata: Q1074318}
+statements:
+  name: National Museum of China
+  alias: [中国国家博物馆, Zhongguo Guojia Bowuguan]
+  shape: area
+  location: {lat: 39.90361, lon: 116.395}
+  placed_in: China > Beijing
+  part_of: {value: beijing-central-axis, role: component, source: "https://zh.wikipedia.org/wiki/中国国家博物馆", note: "of the World Heritage property inscribed in 2024"}
+  construction:
+    - {until: "1959-08-31", source: "https://zh.wikipedia.org/wiki/中国国家博物馆", note: "for the museums of Chinese history and of the revolution, one of the Ten Great Buildings"}
+    - {from: "2007-04", until: "2010-03-01", source: "https://zh.wikipedia.org/wiki/中国国家博物馆", note: "enlarged from 65,000 to 191,900 m2 of floor"}
+  maker:
+    - {value: "Gerkan, Marg and Partners", role: architect, source: "https://en.wikipedia.org/wiki/National_Museum_of_China", note: "the enlargement; no page read names an architect of the building of 1959"}
+  use:
+    - {value: museum, from: "1961-07-01", source: "https://zh.wikipedia.org/wiki/中国国家博物馆", note: "a first show of Chinese history was held here from 1 October 1959. Two museums shared the house, joined in 1969, parted in 1983 and joined again on 28 February 2003"}
+  access: {value: open, source: "https://www.chnmuseum.cn/cg/", note: "by rules in force since 1 August 2025: free; 9:00-17:00, last entry 16:00, and from 1 June to 31 October to 17:30, last entry 16:30; closed on Mondays except public holidays. Booked by name up to 7 days ahead for one of three parts of the day, the places being given out at 17:00; in by the north gate with the document one booked with"}
+  season_rule: {value: "Closed on Mondays, except public holidays", source: "https://www.chnmuseum.cn/cg/"}
+  closure:
+    - {from: "2007-01-31", until: "2011-03-17", source: "https://zh.wikipedia.org/wiki/中国国家博物馆", note: "for the enlargement; the day it opened again is of https://en.wikipedia.org/wiki/National_Museum_of_China"}
+    - {from: "2020-01-25", until: "2020-05-01", source: "https://zh.wikipedia.org/wiki/中国国家博物馆", note: "for the epidemic"}
+    - {from: "2025-08-31", until: "2025-09-04", source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938442.html", note: "\"from August 31 to September 3\", for an event in the Tiananmen area"}
+  visible: something
+  address: "16 East Chang'an Avenue, Dongcheng District, Beijing"
+  website: "https://www.chnmuseum.cn"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Museum_of_China"
+  founded: {from: "1912-07-09", source: "https://zh.wikipedia.org/wiki/中国国家博物馆", note: "the preparatory office of the National Museum of History, at the Imperial Academy"}
+  stood: {from: "1959-08-31", source: "https://zh.wikipedia.org/wiki/中国国家博物馆"}
+  picture: "Front of National Museum of China.jpg"
+  outline: {osm: relation/8607825}
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Museum_of_China"
+  - "https://zh.wikipedia.org/wiki/中国国家博物馆"
+  - "https://de.wikipedia.org/wiki/Chinesisches_Nationalmuseum"
+  - "https://www.chnmuseum.cn/"
+  - "https://www.chnmuseum.cn/cg/"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938442.html"
+unmodelled: []
+notes: |
+  China's history from its first people to the present in one house: 48 halls, nearly 200,000 m2 and more than 1.4 million
+  pieces. The two standing shows are Ancient China and the Road to Rejuvenation; the second tells of China since the First
+  Opium War, by the English article with an emphasis on the history of the Communist Party.
+  The history museum moved from the Imperial Academy to the gates before the Forbidden City in July 1918 and opened there on 1 August
+  1924 by the Chinese article, in October 1926 by the German one, which has it founded in 1920.
+  A bronze Confucius 9.5 m high stood before the north gate from 11 January to 20 April 2011 and was then moved into the sculpture
+  court.
+  Among its pieces are the Houmuwu Ding, a bronze vessel of the Shang of 832.84 kg, the square zun with four rams, burial suits of
+  jade sewn with gold thread and three-coloured glazed ware of the Tang. The crown with nine dragons and nine phoenixes of the Wanli
+  Emperor's Empress Xiaoduan is in a show of its own; since a notice of 21 December 2026 one books an hour for it after coming
+  into the museum (https://www.chnmuseum.cn/).
+  The museum counted 6,757,000 visitors in 2023.

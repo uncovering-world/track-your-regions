@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: legation-quarter
+ids: {wikidata: Q2663651}
+statements:
+  name: Beijing Legation Quarter
+  alias: [Peking Legation Quarter, Dongjiaomin Xiang, 东交民巷]
+  shape: area
+  location: {lat: 39.90306, lon: 116.40167}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1861", until: "1900", source: "https://en.wikipedia.org/wiki/Peking_Legation_Quarter", note: "the first legations, the British and the French in the houses of princes; eleven by 1900"}
+    - {from: "1901~", until: "1910~", source: "https://zh.wikipedia.org/wiki/东交民巷", note: "rebuilt after the siege, behind a wall 6 m high; the houses that stand and that it dates are of 1903 to about 1910, but for a Japanese one of 1886; the English article has St Michael's Church of 1904 and the office of the Banque de l'Indochine of 1917"}
+  use:
+    - {value: diplomatic quarter, from: "1861", until: "1959", source: "https://en.wikipedia.org/wiki/Peking_Legation_Quarter", note: "from 1901 under the legations' own rule, closed to Chinese residents"}
+  access: {value: open, source: "https://news.bjd.com.cn/2026/09/01/11940619.shtml", note: "as of September 2026 a public street, free at any time. Most of the houses are offices, seen from outside; the Beijing Police Museum in the former Citibank and the China Court Museum in the former Yokohama Specie Bank take visitors"}
+  visible: something
+  address: "Dongjiaomin Xiang, Dongcheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Peking_Legation_Quarter"
+  founded: {from: "1861", source: "https://en.wikipedia.org/wiki/Peking_Legation_Quarter", note: "as the quarter of the legations; the lane is of the Yuan"}
+  picture: "北京东交民巷中国法院博物馆2023.1.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Peking_Legation_Quarter"
+  - "https://zh.wikipedia.org/wiki/东交民巷"
+  - "https://news.bjd.com.cn/2026/09/01/11940619.shtml"
+  - "https://news.bjd.com.cn/2026/05/19/11753227.shtml"
+  - "https://news.bjd.com.cn/2026/01/31/11557381.shtml"
+unmodelled:
+  - fact: "Norodom Sihanouk of Cambodia and Queen Monineath had a residence in the former French legation in Beijing's Legation Quarter"
+    class: person-tie
+    missing: "who stayed in a place that is in the catalogue for another reason"
+  - fact: "The novelist Zhang Henshui edited the Beiping Xinmin Bao, after the war against Japan, in the former Yokohama Specie Bank of Beijing's Legation Quarter"
+    class: person-tie
+    missing: "who worked in a place that is in the catalogue for another reason"
+notes: |
+  The quarter east of Tiananmen Square where the foreign powers had their legations. Its spine, Dongjiaomin Xiang, 1,552 m long, is
+  called the longest hutong of Beijing. It was Jiangmi Xiang, the lane of glutinous rice, when the southern grain was landed
+  here under the Yuan; the English article has river rice.
+  In 1900 the Boxers and the Qing army besieged it for 55 days, until the Eight-Nation Alliance came on 14 August; 55 of the soldiers
+  and 13 of the civilians inside were killed, by the English article. The protocol of 1901 gave the powers the
+  quarter for their sole use; Beijing Daily calls it "a state within the state".
+  The students of 4 May 1919 were stopped at its western end. Li Dazhao, one of the first Chinese Communists, was arrested in the old
+  Russian barracks in 1927.
+  From the war of 1937 the powers withdrew, and in 1950 the new government took back the foreign barracks.
+  In the Cultural Revolution the street was the Anti-Imperialist Road. Many houses were damaged then or pulled down from the 1980s for wider roads, as the bank of HSBC. The French
+  post office, St Michael's Church and the former Belgian, Japanese and Dutch legations are among those that stand.
+  A national monument since 2001.

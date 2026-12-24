@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fangshan-restaurant
+ids: {wikidata: Q10884781}
+statements:
+  name: Fangshan Restaurant
+  alias: [仿膳饭庄, Fangshan Fanzhuang, 仿膳茶社]
+  shape: point
+  location: {lat: 39.92675, lon: 116.38873}
+  placed_in: China > Beijing
+  within: {value: beihai-park, source: "https://www.chinanews.com.cn/m/cul/2016/05-18/7874275.shtml", note: "on the north shore, west of the Nine-Dragon Screen"}
+  use:
+    - {value: teahouse, from: "1925", until: "195X", source: "https://zh.wikipedia.org/wiki/仿膳饭庄", note: "on the north shore, opened by former cooks of the imperial kitchen; it stopped in the early 1950s"}
+    - {value: restaurant, from: "1956", source: "https://zh.wikipedia.org/wiki/仿膳饭庄", note: "a state restaurant from 1955, opened in 1956. In the Yilan Hall on Jade Flower Island from 1959 to April 2016, on the north shore again since May 2016"}
+  access: {value: open, source: "https://news.bjd.com.cn/2025/08/13/70001606.shtml", note: "as of August 2025, with a teahouse for cakes beside it since 26 August 2024. One needs the ticket of the park to come in. No page read gives its hours or its prices"}
+  closure:
+    - {from: "1966", until: "1978", source: "https://zh.wikipedia.org/wiki/仿膳饭庄", note: "to the public; it went on serving the country's leaders and their guests"}
+    - {from: "2016-04-18", until: "2016-05", source: "https://www.chinanews.com.cn/m/cul/2016/05-18/7874275.shtml", note: "for the move to the north shore"}
+  visible: something
+  address: "North shore of Beihai Park, Xicheng District, Beijing"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/仿膳饭庄"
+  founded: {from: "1925", source: "https://zh.wikipedia.org/wiki/仿膳饭庄"}
+  stood: {from: "2016-05", source: "https://zh.wikipedia.org/wiki/仿膳饭庄", note: "in its house of today, on the site of the first teahouse"}
+  picture: {rule: "a photograph of the restaurant's front on the north shore of Beihai Park", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/仿膳饭庄"
+  - "https://www.chinanews.com.cn/m/cul/2016/05-18/7874275.shtml"
+  - "http://www.xinhuanet.com/politics/2016-04/21/c_128915817.htm"
+  - "https://news.bjd.com.cn/2023/02/17/10339372.shtml"
+  - "https://news.bjd.com.cn/2024/08/28/10882312.shtml"
+  - "https://news.bjd.com.cn/2025/08/13/70001606.shtml"
+unmodelled: []
+notes: |
+  The name means "after the imperial kitchen". It cooks dishes of the Qing court: sesame buns with minced meat, small steamed corn
+  cones, pea-flour cake and kidney-bean rolls. In 1979 it was the first to bring back the Manchu-Han banquet, which it no
+  longer serves whole.
+  It had the Yilan Hall, an emperor's lakeside hall of 1751, for almost sixty years, and left it so that the old buildings could be
+  repaired; the hall has been open as a sight since the end of 2022.
+  Richard Nixon, Henry Kissinger and Kakuei Tanaka were received in it. The writer Lao She wrote its sign, the only one he wrote
+  for a business; his name was cut out of the board in the Cultural Revolution and put back in the late 1970s.
+  Its craft is a national intangible heritage since 2011.

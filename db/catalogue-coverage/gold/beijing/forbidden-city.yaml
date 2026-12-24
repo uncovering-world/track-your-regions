@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: forbidden-city
+ids: {wikidata: Q80290}
+statements:
+  name: Forbidden City
+  alias: [Palace Museum, 故宫, Gugong, 紫禁城, Zijincheng]
+  shape: area
+  location: {lat: 39.91583, lon: 116.39083}
+  placed_in: China > Beijing
+  part_of:
+    - {value: imperial-palaces-of-the-ming-and-qing-dynasties, role: component, source: "https://en.wikipedia.org/wiki/Forbidden_City", note: "part 439-001 of the World Heritage property"}
+    - {value: beijing-central-axis, role: component, source: "https://en.wikipedia.org/wiki/Forbidden_City", note: "of the World Heritage property inscribed in 2024"}
+  construction:
+    - {from: "1406", until: "1420", source: "https://en.wikipedia.org/wiki/Forbidden_City", note: "for the Yongle Emperor; the Chinese article has it finished in the 12th month of Yongle 18"}
+    - {until: "1440", source: "https://zh.wikipedia.org/wiki/故宫", note: "the three front halls, burnt by lightning in 1421, and the Palace of Heavenly Purity rebuilt; the article on the Hall of Supreme Harmony has that hall rebuilt from 1436 to 1441"}
+    - {from: "1557", until: "1561", source: "https://zh.wikipedia.org/wiki/故宫", note: "after the fire of 1557, which took the three front halls, the Fengtian Gate and the Meridian Gate; the article on the Hall of Supreme Harmony has that hall finished in 1562"}
+    - {from: "1597", until: "1627", source: "https://zh.wikipedia.org/wiki/故宫", note: "after the fire of 1597, which took the three front and the three back halls"}
+    - {from: "1644", until: "1657", source: "https://zh.wikipedia.org/wiki/故宫", note: "Shunzhi 1 to 14: the Meridian Gate and the three front halls rebuilt after Li Zicheng's fire of 1644; https://zh.wikipedia.org/wiki/奉先殿 gives Shunzhi 14 as 1657"}
+    - {from: "1683", until: "1695", source: "https://zh.wikipedia.org/wiki/故宫", note: "the rest of what had burnt, mostly done by Kangxi 34, which https://zh.wikipedia.org/wiki/太和殿 gives as 1695"}
+    - {until: "1742", source: "https://zh.wikipedia.org/wiki/故宫", note: "for the Qianlong Emperor, Qianlong 5 to 7: his house as a prince made the Palace of Doubled Glory, with new halls west of it. https://zh.wikipedia.org/wiki/北海公园 gives Qianlong 7 as 1742"}
+    - {from: "1771", until: "1776", source: "https://zh.wikipedia.org/wiki/宁寿宫", note: "the Palace of Tranquil Longevity rebuilt for the Qianlong Emperor's retirement; the article on the palace city has Qianlong 37 to 42"}
+    - {from: "1774", until: "", source: "https://zh.wikipedia.org/wiki/故宫", note: "the library Wenyuan Ge, for the Complete Library of the Four Treasuries, Qianlong 39, which https://zh.wikipedia.org/wiki/承德避暑山庄及其周围寺庙 gives as 1774"}
+    - {until: "1798", source: "https://www.dpm.org.cn/explore/building/236472.html", note: "the Palace of Heavenly Purity of today, Jiaqing 3"}
+    - {from: "1888", until: "1894", source: "https://zh.wikipedia.org/wiki/故宫", note: "the Gate of Supreme Harmony and the gates beside it, burnt in Guangxu 14 and mended by Guangxu 20 (1894). The article prints 1886 beside Guangxu 14, which https://zh.wikipedia.org/wiki/颐和园长廊 gives as 1888"}
+  maker:
+    - {value: Kuai Xiang, role: builder, source: "https://zh.wikipedia.org/wiki/故宫", note: "a carpenter from the south; the infobox of the English article calls him the architect"}
+    - {value: Lu Xiang, role: builder, source: "https://zh.wikipedia.org/wiki/故宫", note: "a stonemason from the south"}
+    - {value: Yang Qing, role: builder, source: "https://zh.wikipedia.org/wiki/故宫", note: "a tiler from the south"}
+  use:
+    - {value: royal residence, from: "1420", until: "1924", source: "https://en.wikipedia.org/wiki/Forbidden_City", note: "of 24 emperors, 14 of the Ming and 10 of the Qing; Puyi lived on in the Inner Court after his abdication of 1912 until he was driven out in 1924"}
+    - {value: seat of government, from: "1420", until: "1912", source: "https://en.wikipedia.org/wiki/Forbidden_City", note: "\"ceased being the political centre of China in 1912\""}
+    - {value: museum, from: "1914-10-10", source: "https://zh.wikipedia.org/wiki/武英殿", note: "the Exhibition Hall of Antiquities in the Hall of Martial Valor, the first time the palace city opened to the public; the Palace Museum has been here since 10 October 1925, and took the other over in March 1948"}
+  access: {value: open, source: "https://www.dpm.org.cn/Visit.html", note: "as of December 2026: closed on Mondays except public holidays. 1 April to 31 October 8:30-17:00, last entry 16:00; 1 November to 31 March 8:30-16:30, last entry 15:30. 60 yuan from April to October, 40 from November to March; students up to a bachelor's degree 20; from 60 half price, 30 or 20; Chinese citizens under 18 and disabled visitors free, children under 14 only with an adult; the Treasure Gallery and the Clock Gallery 10 yuan more each. No tickets on the day (https://www.dpm.org.cn/singles_detail/259831.html): booked by name on the WeChat mini-programme 故宫博物院, foreigners with a passport, from 20:00 seven days ahead, for the morning (in by 12:00) or the afternoon (in from 11:00); 40,000 visitors a day (https://intl.dpm.org.cn/visit.html). In by the Meridian Gate in the south only, with the document one booked with, out by the north or the east gate. No smoking, flash, selfie sticks or stands, and no filming for trade or broadcast without leave"}
+  season_rule: {value: "Closed on Mondays, except public holidays; also closed on a Monday that is the eve of the Chinese New Year", source: "https://intl.dpm.org.cn/visit.html"}
+  closure:
+    - {from: "1966-08-16", until: "1971", source: "https://zh.wikipedia.org/wiki/故宫博物院", note: "in the Cultural Revolution; the day is of https://zh.wikipedia.org/wiki/故宫"}
+    - {from: "2020-01-25", until: "2020-05-01", source: "https://zh.wikipedia.org/wiki/故宫", note: "for the Covid epidemic"}
+  visible: something
+  address: "4 Jingshan Front Street, Dongcheng District, Beijing"
+  website: "https://www.dpm.org.cn"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Forbidden_City"
+  founded: {from: "1925-10-10", source: "https://zh.wikipedia.org/wiki/故宫博物院", note: "the Palace Museum"}
+  stood: {from: "1420", source: "https://en.wikipedia.org/wiki/Forbidden_City", note: "burnt in part in 1421, 1557, 1597 and 1644 and rebuilt each time"}
+  picture: "景山公园 (20315852831)- cropped.jpg"
+  outline: {osm: relation/9511883}
+kinds:
+  palaces-and-residences: {}
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Forbidden_City"
+  - "https://zh.wikipedia.org/wiki/故宫"
+  - "https://de.wikipedia.org/wiki/Verbotene_Stadt"
+  - "https://en.wikipedia.org/wiki/Palace_Museum"
+  - "https://zh.wikipedia.org/wiki/故宫博物院"
+  - "https://zh.wikipedia.org/wiki/太和殿"
+  - "https://zh.wikipedia.org/wiki/宁寿宫"
+  - "https://zh.wikipedia.org/wiki/奉先殿"
+  - "https://zh.wikipedia.org/wiki/武英殿"
+  - "https://zh.wikipedia.org/wiki/颐和园长廊"
+  - "https://zh.wikipedia.org/wiki/北海公园"
+  - "https://zh.wikipedia.org/wiki/承德避暑山庄及其周围寺庙"
+  - "https://www.dpm.org.cn/Visit.html"
+  - "https://www.dpm.org.cn/singles_detail/259831.html"
+  - "https://www.dpm.org.cn/explore/building/236472.html"
+  - "https://intl.dpm.org.cn/visit.html"
+  - "https://intl.dpm.org.cn/news/detail/148654.html"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938430.html"
+unmodelled:
+  - fact: "Who designed the Forbidden City in Beijing: the infobox of the English article names Kuai Xiang, the Chinese article a monk of the Tanzhe Temple without a name"
+    class: attributed-maker
+    missing: "two rival makers of a place"
+  - fact: "In the Forbidden City the Gate of Supreme Harmony has been closed for restoration since 3 August 2026"
+    class: part-state
+    missing: "the closing of one gate of a palace, where it has no file of its own"
+  - fact: "In the Forbidden City the Palace of Prolonging Happiness (Yanxi Gong) has been closed for works on its buildings since November 2026, with no day of reopening"
+    class: part-state
+    missing: "the closing of one court of a palace, where it has no file of its own"
+  - fact: "In December 2026 the Palace Museum in the Forbidden City marks its galleries of architecture, bronzes and arms as shut for the time being"
+    class: part-state
+    missing: "which galleries of a museum are shut, where they have no files of their own"
+  - fact: "The Chongzhen Emperor made his Empress Zhou hang herself in the Palace of Heavenly Purity of the Forbidden City"
+    class: person-tie
+    missing: "the death of a person at a place"
+  - fact: "Puyi, the last emperor of China, lived in the Inner Court of the Forbidden City until 1924"
+    class: person-tie
+    missing: "a person's tie to a place, with its years"
+notes: |
+  The palace city of the Ming and the Qing: 72 ha within a wall of 961 by 753 m and a moat, with the Outer Court of the three
+  great halls in the south and the Inner Court, where the emperors lived, in the north. The English article counts 980
+  buildings and 8,886 bays.
+  Its history in the pages' words: the front halls burnt by lightning in 1421, fires in 1557 and 1597; in 1644 Li Zicheng, who
+  had proclaimed himself emperor, set fire to it as he fled; the German article has the Manchus burn most of it. Anglo-French forces held it in 1860 and forces of the treaty
+  powers in 1900-1901. The collection was carried south before the Japanese in 1933, and a part of it was
+  taken to Taiwan in 1948-1949.
+  A national monument since 4 March 1961, World Heritage since 1987.
+  The Chinese article names those who oversaw the works: Chen Gui, Wu Zhong and Zhang Sigong. It gives the emperor's order for
+  the building as of the fifth year of Yongle too, beside the start in the fourth, 1406.

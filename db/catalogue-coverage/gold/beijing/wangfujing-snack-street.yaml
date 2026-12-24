@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wangfujing-snack-street
+ids: {wikidata: Q15930123}
+statements:
+  name: Wangfujing Snack Street
+  alias: [王府井小吃街, Wangfujing Xiaochi Jie]
+  shape: line
+  location: {lat: 39.90982, lon: 116.4043}
+  placed_in: China > Beijing
+  use:
+    - {value: food market, from: "2000-11-28", until: "2019", source: "https://zh.wikipedia.org/wiki/王府井小吃街", note: "snacks, souvenirs and crafts from all over China"}
+  access: {value: none, source: "https://zh.wikipedia.org/wiki/王府井小吃街", note: "the market closed in 2019 for a rebuilding of the court at 277 Wangfujing Street into a 'parlour of the Golden Street'; as of July 2026 that is still under way, by Beijing Daily (https://news.bjd.com.cn/2026/07/10/11857328.shtml), which does not say that the snack street comes back"}
+  closure:
+    - {from: "2019", source: "https://zh.wikipedia.org/wiki/王府井小吃街", note: "no page read tells of a reopening"}
+  visible: something
+  address: "277 Wangfujing Street, Dongcheng District, Beijing"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/王府井小吃街"
+  stood: {from: "2000-11-28", source: "https://zh.wikipedia.org/wiki/王府井小吃街", note: "the market; its gate still stood in June 2021, by a photograph in the article"}
+  picture: "Entrance of 277 Wangfujing St (20210601093824).jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/王府井小吃街"
+  - "https://en.wikipedia.org/wiki/Wangfujing"
+  - "https://news.bjd.com.cn/2026/07/10/11857328.shtml"
+unmodelled: []
+notes: |
+  A lane off the western side of Wangfujing, entered under a painted gateway over ten metres high, with more than a hundred stalls.
+  Some of its "old Beijing" snacks came from elsewhere, Beijing Youth Daily found in 2017: spicy hotpot and Turkish kebab among them.
+  A well of the Ming, about 10 m deep, was found here during the works of September 2000 and shown to visitors.

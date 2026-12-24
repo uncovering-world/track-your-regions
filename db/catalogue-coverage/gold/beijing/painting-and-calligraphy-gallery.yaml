@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: painting-and-calligraphy-gallery
+statements:
+  name: Painting and Calligraphy Gallery
+  alias: [书画馆, Shuhua Guan]
+  shape: point
+  location: {value: {lat: 39.91430, lon: 116.39308}, source: "https://www.wikidata.org/wiki/Q10301166", note: "the point of the Hall of Literary Glory, which holds the gallery"}
+  placed_in: China > Beijing
+  part_of: {value: forbidden-city, role: feature, source: "https://www.chinanews.com.cn/m/cul/2018/06-03/8529359.shtml", note: "a gallery of the Palace Museum, in the Hall of Literary Glory (Wenhua Dian) in the east of the Outer Court"}
+  construction:
+    - {from: "14XX", until: "", source: "https://zh.wikipedia.org/wiki/文华殿", note: "the first hall, of the early Ming, probably after the Yongle Emperor came to the throne"}
+    - {from: "1683", until: "", source: "https://zh.wikipedia.org/wiki/文华殿", note: "the hall of today, on the pattern of the Hall of Martial Valor"}
+  use:
+    - {value: hall of the crown prince and of the emperor, until: "", source: "https://zh.wikipedia.org/wiki/文华殿", note: "the crown prince's hall for a time, from 1536 the emperor's, and in the Ming and the Qing the place of the lectures on the classics each spring and autumn"}
+    - {value: museum, from: "2008-07-15", until: "2018", source: "https://zh.wikipedia.org/wiki/文华殿", note: "the Palace Museum's ceramics gallery"}
+    - {value: museum, from: "2018-06-03", source: "https://www.chinanews.com.cn/m/cul/2018/06-03/8529359.shtml", note: "the painting and calligraphy gallery, opened with a show of Wu Changshuo"}
+  access: {value: none, source: "https://www.dpm.org.cn/Visit.html", note: "the museum's page marks the gallery as shut for the time being in December 2026. Its last show, of the Tang and the Song, ran in two parts from 1 September to 1 November 2026 (https://news.bjd.com.cn/2026/09/02/11943375.shtml); when open it asks for no ticket beside that of the Forbidden City, but the show of 2026 had to be booked"}
+  visible: something
+  website: "https://www.dpm.org.cn/pavilion/225318.html"
+  stood:
+    - {from: "14XX", until: "1644", reason: destroyed, source: "https://zh.wikipedia.org/wiki/文华殿", note: "most of it destroyed when Li Zicheng took the palace, which https://zh.wikipedia.org/wiki/故宫 dates"}
+    - {from: "1683~", source: "https://zh.wikipedia.org/wiki/文华殿", note: "rebuilding began in 1683"}
+  picture: "文华殿.JPG"
+kinds:
+  art-museums: {}
+sources:
+  - "https://www.dpm.org.cn/pavilion/225318.html"
+  - "https://www.dpm.org.cn/Visit.html"
+  - "https://www.chinanews.com.cn/m/cul/2018/06-03/8529359.shtml"
+  - "https://news.bjd.com.cn/2026/09/02/11943375.shtml"
+  - "https://zh.wikipedia.org/wiki/文华殿"
+  - "https://zh.wikipedia.org/wiki/武英殿"
+  - "https://zh.wikipedia.org/wiki/故宫"
+  - "https://zh.wikipedia.org/wiki/故宫博物院"
+  - "https://www.wikidata.org/wiki/Q10301166"
+unmodelled: []
+notes: |
+  The museum's old paintings and calligraphy, some 150,000 of them, come out by turns, never all at once, and rest between shows.
+  From 2008 to 2018 the gallery was in the Hall of Martial Valor, and there the museum had three showings a year of three months
+  each. The show of 2026 brought 107 pieces, among them "Emperor Taizong Receiving the Tibetan Envoy" and the Song copy of
+  the "Nymph of the Luo River".
+  No page read says from which day the gallery is shut, nor until when.

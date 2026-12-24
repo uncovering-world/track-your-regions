@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ncpa
+ids: {wikidata: Q860188}
+statements:
+  name: National Centre for the Performing Arts
+  alias: [NCPA, 国家大剧院, Guojia Dajuyuan, The Egg, The Boiled Egg]
+  shape: area
+  location: {lat: 39.90333, lon: 116.38361}
+  placed_in: China > Beijing
+  construction:
+    - {from: "2001-12-13", until: "2007-09", source: "https://zh.wikipedia.org/wiki/国家大剧院", note: "the English article's infobox has it finished in July 2007"}
+  maker:
+    - {value: Paul Andreu, role: architect, source: "https://en.wikipedia.org/wiki/National_Centre_for_the_Performing_Arts_(China)", note: "his design was chosen on 22 July 1999"}
+  use:
+    - {value: opera house and theatre, from: "2007-12-22", source: "https://zh.wikipedia.org/wiki/国家大剧院", note: "trial performances from 25 September 2007"}
+  access: {value: open, source: "https://www.chncpa.org/cgyl_278/cggp/", note: "as of December 2026: visits Tuesday to Sunday and on public holidays 9:00-17:00, last tickets and entry 16:30, closed on Mondays; 40 yuan, 20 for students up to a bachelor's degree and those from 60; children up to 6 years or 1.2 m free. Sold by name, one ticket a day for each document, passports too, up to 7 days ahead; no pictures where a sign forbids it, no flash, no selfie sticks or stands. Free tours in Chinese at 10:00 and 14:00. Performances ask for a ticket of their own; the box office by the north gate is open 9:30-19:30, on days without a performance to 18:00 (https://en.chncpa.org/ddh/buyingtickets/)"}
+  season_rule: {value: "Closed to visits on Mondays, except public holidays", source: "https://www.chncpa.org/cgyl_278/cggp/"}
+  visible: something
+  address: "2 West Chang'an Avenue, Xicheng District, Beijing"
+  website: "https://www.chncpa.org"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Centre_for_the_Performing_Arts_(China)"
+  stood: {from: "2007-09", source: "https://zh.wikipedia.org/wiki/国家大剧院"}
+  picture: "National Centre for the Performing Arts.jpg"
+  outline: {osm: way/4974233}
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Centre_for_the_Performing_Arts_(China)"
+  - "https://zh.wikipedia.org/wiki/国家大剧院"
+  - "https://de.wikipedia.org/wiki/Nationales_Zentrum_für_Darstellende_Künste"
+  - "https://www.chncpa.org/cgyl_278/cggp/"
+  - "https://www.chncpa.org/cgylx/"
+  - "https://en.chncpa.org/ddh/buyingtickets/"
+unmodelled: []
+notes: |
+  A half egg of titanium and glass in the middle of an artificial lake, 212.20 m long, 143.64 m wide and 46.285 m high, kept just
+  below the height of the Great Hall of the People beside it. One goes in under the water. More than 18,000 titanium plates
+  cover the shell; the deepest part lies 32.5 m under the ground.
+  Inside are an opera hall, a music hall, a theatre and a small theatre. The articles count the seats apart: 2,081, 1,859, 957 and
+  469 by the Chinese one, 2,207, 1,859 and 1,036 in the three great halls by the English one.
+  A national theatre was first approved in 1958, among the Ten Great Buildings, and put off. A futuristic house so near the
+  Forbidden City raised a controversy.

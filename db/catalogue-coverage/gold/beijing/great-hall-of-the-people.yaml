@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: great-hall-of-the-people
+ids: {wikidata: Q72891}
+statements:
+  name: Great Hall of the People
+  alias: [人民大会堂, Renmin Dahuitang]
+  shape: area
+  location: {lat: 39.90333, lon: 116.3875}
+  placed_in: China > Beijing
+  part_of: {value: beijing-central-axis, role: component, source: "https://zh.wikipedia.org/wiki/人民大会堂", note: "of the World Heritage property inscribed in 2024"}
+  construction:
+    - {from: "1958-10-28", until: "1959-09-10", source: "https://zh.wikipedia.org/wiki/人民大会堂", note: "for the tenth anniversary of the People's Republic; the article also says it was handed over on 9 September"}
+  maker:
+    - {value: Zhao Dongri, role: architect, source: "https://zh.wikipedia.org/wiki/人民大会堂", note: "with Shen Qi, of the design of the city's planning bureau chosen on 23 October 1958"}
+    - {value: Shen Qi, role: architect, source: "https://zh.wikipedia.org/wiki/人民大会堂", note: "with Zhao Dongri"}
+    - {value: Zhang Bo, role: architect, source: "https://zh.wikipedia.org/wiki/人民大会堂", note: "chief architect of the hall; the German article gives the design to him"}
+    - {value: Chen Boqi, role: architect, source: "https://zh.wikipedia.org/wiki/人民大会堂", note: "named beside Zhao Dongri and Zhang Bo in the infobox only"}
+  use:
+    - {value: seat of parliament, from: "1959-09", source: "https://zh.wikipedia.org/wiki/人民大会堂", note: "of the National People's Congress and its Standing Committee"}
+  access: {value: open, source: "https://r.visitbeijing.com.cn/attraction/637", note: "when no meeting is held: 30 yuan, students 15; 9:00-14:00 from December to March, 8:15-15:00 from April to June, 7:30-16:00 in July and August, 8:30-15:00 from September to November. The same page further on has 9:00-15:00, closed on Mondays, old people and children free; it has no date. Whoever has booked the hall needs no booking for the square. Tickets are booked by name on the WeChat mini-programme 人民大会堂参观预约 only (July 2025, https://news.bjd.com.cn/2025/07/06/11224520.shtml)"}
+  closure:
+    - {until: "1979-07-15", source: "https://zh.wikipedia.org/wiki/人民大会堂", note: "to the public, from the outbreak of the Cultural Revolution; the article does not date the day it was shut"}
+  visible: something
+  address: "West side of Tiananmen Square, Xicheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Great_Hall_of_the_People"
+  stood: {from: "1959-09-10", source: "https://zh.wikipedia.org/wiki/人民大会堂"}
+  picture: "China Senate House.jpg"
+  outline: {osm: relation/8848388}
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Great_Hall_of_the_People"
+  - "https://zh.wikipedia.org/wiki/人民大会堂"
+  - "https://de.wikipedia.org/wiki/Große_Halle_des_Volkes"
+  - "https://r.visitbeijing.com.cn/attraction/637"
+  - "https://news.bjd.com.cn/2025/07/06/11224520.shtml"
+unmodelled: []
+notes: |
+  Where China's parliament meets and its leaders receive their guests: 336 m long by the Chinese article, 356 by the English one,
+  206 m wide and 46.5 m high, with 171,800 m2 of floor, more than all the buildings of the Forbidden City by the Chinese article. Its great auditorium seats ten thousand, its
+  banquet hall five thousand. The provinces have halls of their own in it.
+  One of the Ten Great Buildings put up for October 1959, in some ten months. Mao Zedong gave it its name on 9 September 1959.
+  The style joins neoclassical and Soviet forms with Chinese ornament; Liang Sicheng found fault with the design's doubled
+  scale while it was being built.

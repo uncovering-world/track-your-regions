@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: capital-theatre
+ids: {wikidata: Q2493723}
+statements:
+  name: Capital Theatre
+  alias: [Beijing Capital Theatre, 首都剧场, Shoudu Juchang]
+  shape: point
+  location: {lat: 39.92017, lon: 116.40543}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1954", until: "1956", source: "https://zh.wikipedia.org/wiki/首都剧场", note: "the year of the end is Beijing Daily's; the English article has it built in 1954"}
+  maker:
+    - {value: Lin Leyi, role: architect, source: "https://zh.wikipedia.org/wiki/首都剧场"}
+  use:
+    - {value: theatre, from: "1956", source: "https://zh.wikipedia.org/wiki/北京人民艺术剧院", note: "the house of the Beijing People's Art Theatre, to which it was handed on 28 July 1956"}
+  access: {value: open, source: "https://news.bjd.com.cn/2026/01/20/11535696.shtml", note: "for performances, with their ticket; a season for the whole of 2026 is announced. The theatre museum on the fourth floor, as of June 2023: 10:30-19:00, last entry 18:30, closed on Mondays; 5 yuan, students 2 (https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/museums/updatesofmuseums/202306/t20230601_3119739.html)"}
+  visible: something
+  address: "22 Wangfujing Street, Dongcheng District, Beijing"
+  website: "https://www.bjry.com"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beijing_Capital_Theatre"
+  stood: {from: "1956", source: "https://news.bjd.com.cn/2022/11/07/10212935.shtml"}
+  picture: "Capital Theatre (20200924180151).jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beijing_Capital_Theatre"
+  - "https://zh.wikipedia.org/wiki/首都剧场"
+  - "https://zh.wikipedia.org/wiki/北京人民艺术剧院"
+  - "https://en.wikipedia.org/wiki/Beijing_People's_Art_Theatre"
+  - "https://news.bjd.com.cn/2022/11/07/10212935.shtml"
+  - "https://news.bjd.com.cn/2026/01/20/11535696.shtml"
+  - "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/museums/updatesofmuseums/202306/t20230601_3119739.html"
+unmodelled: []
+notes: |
+  The stage of Chinese spoken drama. The Beijing People's Art Theatre, founded in 1952, plays Lao She's Teahouse and Cao Yu's
+  Thunderstorm here. It was planned for 900 seats and enlarged to 1,200 on Zhou Enlai's advice, who also settled that the company
+  should keep the house. Its museum opened in 2007.

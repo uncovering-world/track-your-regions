@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: imperial-ancestral-temple
+ids: {wikidata: Q1347866}
+statements:
+  name: Imperial Ancestral Temple
+  alias: [Taimiao, 太庙, Working People's Cultural Palace, 劳动人民文化宫]
+  shape: area
+  location: {lat: 39.91, lon: 116.39361}
+  placed_in: China > Beijing
+  part_of: {value: beijing-central-axis, role: component, source: "https://zh.wikipedia.org/wiki/北京太庙", note: "of the World Heritage property inscribed on 27 July 2024"}
+  construction:
+    - {until: "1420", source: "https://zh.wikipedia.org/wiki/北京太庙", note: "Yongle 18; rebuilt more than once in the reigns of Jiajing, Wanli and Shunzhi"}
+    - {until: "1491", source: "https://zh.wikipedia.org/wiki/北京太庙", note: "the rear hall, for the tablets of the emperors' remote forebears"}
+    - {from: "17XX", until: "", source: "https://zh.wikipedia.org/wiki/北京太庙", note: "the three great halls and the side halls enlarged before the Qianlong Emperor abdicated"}
+  use:
+    - {value: ancestral temple, from: "1420", until: "1924", source: "https://zh.wikipedia.org/wiki/北京太庙", note: "of the emperors of the Ming and the Qing"}
+    - {value: public park, from: "1924", until: "1931", source: "https://zh.wikipedia.org/wiki/北京太庙", note: "as Peace Park"}
+    - {value: museum, from: "1931", until: "1950-04-10", source: "https://zh.wikipedia.org/wiki/北京太庙", note: "a branch of the Palace Museum, until it was handed to the trade unions of Beijing"}
+    - {value: cultural palace, from: "1950-05-01", source: "https://zh.wikipedia.org/wiki/北京太庙", note: "the Working People's Cultural Palace; open as a park"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938437.html", note: "as of November 2026: 6:30-20:00 from April to October, last entry 19:30; 7:00-18:00 from November to March, last entry 17:30; 2 yuan, concessions 1. The old buildings, with the show of the temple's bells: 9:00-17:00, closed on Mondays except public holidays; 15 yuan, concessions 7, and 10 and 5 from November to March"}
+  season_rule: {value: "The old buildings are closed on Mondays, except public holidays", source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938437.html"}
+  visible: something
+  not_in_worship: {from: "1924", source: "https://zh.wikipedia.org/wiki/北京太庙", note: "the year it became a public park"}
+  address: "East side of Tian'anmen, Dongchang'an Avenue, Dongcheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Imperial_Ancestral_Temple"
+  stood: {from: "1420", source: "https://en.wikipedia.org/wiki/Imperial_Ancestral_Temple"}
+  picture: "The Main hall of Imperial Ancestral Temple.jpg"
+  outline: {osm: relation/9054319}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Imperial_Ancestral_Temple"
+  - "https://zh.wikipedia.org/wiki/北京太庙"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938437.html"
+unmodelled: []
+notes: |
+  Three walls, three great halls one behind the other. The front hall, 68.2 m long under a double roof, stands on three terraces of
+  white marble; its beams and pillars are of golden-thread nanmu, and the Chinese article calls it the largest such hall in the
+  country. The emperor made his offering in it at the end of the year; the tablets were kept in the hall behind.
+  The park is known for its old cypresses. In 1900 the soldiers of the Eight-Nation Alliance carried off all 120 halberds of
+  the Halberd Gate.
+  In the Cultural Revolution the liaison office of the Red Guards of Beijing's schools was here.
+  Turandot was staged before the temple in 1998. The name of the cultural palace over the gate is in Mao Zedong's hand.
+  A great repair of four years began in 1736.
+  A national monument since 1988.

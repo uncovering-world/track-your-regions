@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: nine-dragon-screen-forbidden-city
+statements:
+  name: Nine-Dragon Screen
+  alias: [Nine-Dragon Wall, 九龙壁, Jiulong Bi]
+  held_at: {value: treasure-gallery, source: "https://www.dpm.org.cn/explore/building/236477.html", note: "outside the Huangji Gate of the Palace of Tranquil Longevity"}
+  iconic: true
+  work_type: screen wall
+  made: {from: "1772", source: "https://www.dpm.org.cn/explore/building/236477.html"}
+  depicts: [Q215605]
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nine-Dragon_Wall"
+  picture: "NineDragons01.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://www.dpm.org.cn/explore/building/236477.html"
+  - "https://en.wikipedia.org/wiki/Nine-Dragon_Wall"
+  - "https://zh.wikipedia.org/wiki/九龙壁"
+  - "https://zh.wikipedia.org/wiki/宁寿宫"
+unmodelled: []
+notes: |
+  A wall of glazed tiles 29.4 m long and 3.5 m high, set against the palace wall and so with dragons on one side only. A yellow
+  dragon coils in the middle, with four to each side, all after flaming pearls over waves and between rocks; they stand out
+  by up to 20 cm. The face is of 270 pieces, a multiple of nine and five, the emperor's numbers.
+  The Palace Museum dates it to 1772, the English article on such walls to 1771, the Chinese one to 1773.
+  By the museum it is one of China's three great nine-dragon screens, with those of Datong and of Beihai Park.
+  It stands within the part of the palace that asks for the ticket of the Treasure Gallery.

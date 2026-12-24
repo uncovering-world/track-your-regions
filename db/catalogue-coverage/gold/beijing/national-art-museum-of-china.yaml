@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-art-museum-of-china
+ids: {wikidata: Q233705}
+statements:
+  name: National Art Museum of China
+  alias: [NAMOC, 中国美术馆, Zhongguo Meishuguan]
+  shape: area
+  location: {lat: 39.92382, lon: 116.40275}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1958-11-21", until: "1963-03-23", source: "https://zh.wikipedia.org/wiki/中国美术馆", note: "the main work was done on 15 November 1961; the English article ends it in 1962"}
+    - {from: "1995", until: "1998", source: "https://zh.wikipedia.org/wiki/中国美术馆", note: "the store for the collection, behind the main building"}
+    - {from: "2002", until: "2003-07-23", source: "https://zh.wikipedia.org/wiki/中国美术馆", note: "enlarged by some 5,300 square metres, from 14 halls to 21; the English article has the works from May 2004 to January 2005"}
+  maker:
+    - {value: Dai Nianci, role: architect, source: "https://zh.wikipedia.org/wiki/中国美术馆"}
+  use:
+    - {value: art museum, from: "1963", source: "https://www.namoc.cn/namoc/gaik/gk.shtml", note: "the third national art exhibition had been held in it in May 1962"}
+  access: {value: open, source: "https://www.namoc.cn/namoc/daolan/dl.shtml", note: "as of December 2026: 9:00-17:00, last entry 16:00, closed on Mondays except public holidays. Free since 2011, some shows with a ticket of their own. Booked by name up to seven days ahead, the places being given out at 16:00, foreigners with a passport; no booking from 60 or up to 6 years. No flash, no filming, no selfie sticks or stands"}
+  season_rule: {value: "Closed on Mondays, except public holidays", source: "https://www.namoc.cn/namoc/daolan/dl.shtml"}
+  visible: something
+  address: "1 Wusi Street, Dongcheng District, Beijing"
+  website: "https://www.namoc.cn"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Art_Museum_of_China"
+  founded: {from: "1963", source: "https://www.namoc.cn/namoc/gaik/gk.shtml", note: "opened; the infoboxes of both articles have 1958, when the building was begun"}
+  stood: {from: "1963-03-23", source: "https://zh.wikipedia.org/wiki/中国美术馆"}
+  picture: "National Art Museum of China (20211212161924).jpg"
+  outline: {osm: way/838504139}
+kinds:
+  art-museums: {}
+sources:
+  - "https://www.namoc.cn/namoc/daolan/dl.shtml"
+  - "https://www.namoc.cn/namoc/gaik/gk.shtml"
+  - "https://en.wikipedia.org/wiki/National_Art_Museum_of_China"
+  - "https://zh.wikipedia.org/wiki/中国美术馆"
+  - "https://english.beijing.gov.cn/latest/news/202605/t20260505_4635676.html"
+unmodelled: []
+notes: |
+  The national museum of modern Chinese art, with more than 130,000 works: ink painting by Qi Baishi, Xu Beihong and others,
+  oils, prints, sculpture, folk art, and some foreign works, Picasso's among them. One exhibition follows another in its halls.
+  A hall with roofs of yellow glazed tiles and galleries round it; the architect took the stacked eaves from the nine-storey
+  tower of the Mogao Caves at Dunhuang. Mao Zedong wrote the name over the door. The earthquake of 1976 broke a beam and left the
+  house leaning; it was strengthened in 1990. A garden of sculpture lies round it.
+  The first show of the Stars group, on the street east of the museum, was stopped by the police a day after its opening on
+  27 September 1979. The China Modern Art Exhibition of 5 to 19 February 1989 was held inside.
+  A new house by Jean Nouvel is planned at the Olympic Park and expected in 2029; until then the museum is where it was.

@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tiananmen
+ids: {wikidata: Q83973}
+statements:
+  name: Tiananmen
+  alias: [Gate of Heavenly Peace, "Tian'anmen", 天安门, "Tian'anmen Rostrum", Chengtianmen, 承天门]
+  shape: point
+  location: {lat: 39.90735, lon: 116.39122}
+  placed_in: China > Beijing
+  part_of: {value: beijing-central-axis, role: component, source: "https://zh.wikipedia.org/wiki/天安门", note: "of the World Heritage property inscribed on 27 July 2024"}
+  construction:
+    - {from: "1417", until: "1420", source: "https://zh.wikipedia.org/wiki/天安门", note: "begun in Yongle 15 as a wooden gateway of three storeys and five bays, called Chengtianmen; the English article has it first built in 1420, the German one built in 1417"}
+    - {until: "1465", source: "https://zh.wikipedia.org/wiki/天安门", note: "a gate tower of nine bays by five, after the lightning fire of 1457"}
+    - {from: "1645", until: "1651", source: "https://zh.wikipedia.org/wiki/天安门", note: "after Li Zicheng's fire of 1644, with the name of today; the first year is of https://en.wikipedia.org/wiki/Tiananmen"}
+    - {from: "1969-12-15", until: "1970-03-07", source: "https://zh.wikipedia.org/wiki/天安门", note: "the tower secretly pulled down and built anew; the article also has the old one down by late November 1969, and the German article has the work go on until April 1970"}
+  maker:
+    - {value: Kuai Xiang, role: architect, source: "https://zh.wikipedia.org/wiki/天安门", note: "the court's master builder, of the first gate"}
+  use:
+    - {value: city gate, from: "1420", until: "1912-02-12", source: "https://zh.wikipedia.org/wiki/天安门", note: "the front gate of the Imperial City; edicts of the emperors were read from it, the last on that day, when the Empress Dowager Longyu made the abdication known"}
+    - {value: rostrum of state ceremonies, from: "1949-10-01", source: "https://zh.wikipedia.org/wiki/天安门", note: "since Mao Zedong and other leaders proclaimed the Central People's Government from it"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938442.html", note: "as of November 2026: 15 yuan for the tower, concessions 5; free under 18, from 60 and for the disabled. That page has 5:00-22:00 and does not say of what; the hours of the tower are of June 2023 (http://www.news.cn/local/2023-06/12/c_1129686442.htm): 8:30-17:00 from April to October, last entry 16:30; 8:30-16:30 from November to March, last entry 16:00; closed on Mondays except public holidays. No tickets at the gate: booked by name at least a day ahead with the document one brings, those for the seventh day from 17:00 (https://english.beijing.gov.cn/latest/news/202509/t20250906_4192380.html); faces are checked at the door. One walks through the gate from south to north only"}
+  season_rule: {value: "The tower is closed on Mondays, except public holidays", source: "http://www.news.cn/local/2023-06/12/c_1129686442.htm"}
+  closure:
+    - {until: "2023-06-13", source: "http://www.news.cn/local/2023-06/12/c_1129686442.htm", note: "the tower, \"open to visitors again\" from that day; the page does not say since when it was shut, or why"}
+    - {from: "2025-05-06", until: "2025-09-05", source: "https://english.beijing.gov.cn/latest/news/202509/t20250906_4192380.html", note: "the tower, for upkeep; it opened again at noon"}
+  visible: something
+  address: "East Chang'an Avenue, Dongcheng District, Beijing"
+  website: {value: "https://www.tiananmenchenglou.com", source: "https://english.beijing.gov.cn/latest/news/202509/t20250906_4192380.html", note: "not opened: its site refuses programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tiananmen"
+  stood:
+    - {from: "1420", until: "1457", reason: destroyed, source: "https://en.wikipedia.org/wiki/Tiananmen", note: "burnt by lightning"}
+    - {from: "1465", until: "1644", reason: destroyed, source: "https://zh.wikipedia.org/wiki/天安门", note: "burnt by Li Zicheng's men"}
+    - {from: "1651", until: "1969", reason: demolished, source: "https://zh.wikipedia.org/wiki/天安门"}
+    - {from: "1970", source: "https://zh.wikipedia.org/wiki/天安门"}
+  picture: "天安门夜景.jpg"
+kinds:
+  city-gates-and-walls: {}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tiananmen"
+  - "https://zh.wikipedia.org/wiki/天安门"
+  - "https://de.wikipedia.org/wiki/Tor_des_Himmlischen_Friedens"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938442.html"
+  - "https://english.beijing.gov.cn/latest/news/202509/t20250906_4192380.html"
+  - "http://www.news.cn/local/2023-06/12/c_1129686442.htm"
+unmodelled: []
+notes: |
+  The front gate of the Imperial City, and the gate on China's national emblem. It was first called Chengtianmen, and Tiananmen
+  since 1651. The tower opened to the public for a fee in mid-November 1988; the Chinese article has the gate itself open to the
+  people since 10 October 1925, with the Palace Museum.
+  Portraits that have hung on it: Sun Yat-sen, Chiang Kai-shek in 1945, Zhu De with Mao Zedong in July 1949, Mao alone since
+  1 October 1949, and Stalin on 9 March 1953, for his death. Mao's is changed every year before National Day; the one of today
+  follows the version of 1969 and is painted by Ge Xiaoguang. It is flanked by two slogans, written at first by Zhong Ling:
+  "Long live the People's Republic of China" on one side, "Long live the great unity of the world's peoples" on the other.
+  The German article says the pulling down of 1969 was kept secret until 2000 and passed off as a repair; the Chinese one gives the
+  bent timbers and the Xingtai earthquake of 1966 as its reason.
+  The portrait has been attacked, by the articles: on 23 May 1989, during the protests on the square, three young men from
+  Hunan threw eggshells filled with paint at it, and one of them, Yu Dongyue, was let out of prison only in 2006; in 2007 it
+  caught fire. On 28 October 2013 a car was driven along the front of the gate into the crowd and burnt at the Golden Water
+  bridge; the three in it and two visitors died. The Chinese article calls it a terrorist attack.
+  A national monument since 1961.

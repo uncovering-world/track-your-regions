@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: forbidden-city-concert-hall
+ids: {wikidata: Q5467326}
+statements:
+  name: Forbidden City Concert Hall
+  alias: [中山公园音乐堂, Zhongshan Gongyuan Yinyuetang, Zhongshan Park Music Hall]
+  shape: point
+  location: {lat: 39.90935, lon: 116.3895}
+  placed_in: China > Beijing
+  within: {value: zhongshan-park, source: "https://en.wikipedia.org/wiki/Forbidden_City_Concert_Hall", note: "southeast of the altar, by the Chinese article"}
+  construction:
+    - {until: "1942", source: "https://zh.wikipedia.org/wiki/中山公园音乐堂", note: "an open-air theatre for 5,000 people"}
+    - {from: "198X", until: "", source: "https://zh.wikipedia.org/wiki/北京中山公园", note: "the open-air theatre built over, \"after 1980\""}
+    - {from: "1997", until: "1999-04", source: "https://zh.wikipedia.org/wiki/中山公园音乐堂", note: "remade as the hall of today"}
+  use:
+    - {value: concert hall, from: "1942", source: "https://zh.wikipedia.org/wiki/中山公园音乐堂"}
+  access: {value: open, source: "https://news.bjd.com.cn/2026/09/11/11955607.shtml", note: "for concerts, with their ticket: the Beijing National Orchestra played here on 10 September 2026. No page read gives the prices or the hours of the box office"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Forbidden_City_Concert_Hall"
+  stood: {from: "1942", source: "https://zh.wikipedia.org/wiki/中山公园音乐堂"}
+  picture: "Zhongshan Music Hall pic 1.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Forbidden_City_Concert_Hall"
+  - "https://zh.wikipedia.org/wiki/中山公园音乐堂"
+  - "https://zh.wikipedia.org/wiki/北京中山公园"
+  - "https://news.bjd.com.cn/2026/09/11/11955607.shtml"
+unmodelled: []
+notes: |
+  The stage of 1942 was put up under the Japanese occupation.
+  Not in the Forbidden City but in the park south-west of it. 1,419 seats on two floors, 833 below and 586 above, and an organ by
+  Austin Organs of America behind the stage.
