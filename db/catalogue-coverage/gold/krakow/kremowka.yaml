@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kremowka
+ids: {wikidata: Q6436743}
+statements:
+  name: Kremówka papieska
+  alias: [Papal cream cake, Kremówka wadowicka, Kremówka, Napoleonka]
+  shape: none
+  placed_in:
+    - {value: Poland > Lesser Poland Voivodeship > Wadowice, source: "https://www.rmf24.pl/fakty/news-fakty-z-twojego-miasta-znamy-tajemnice-papieskich-kremowek,nId,1354541", note: "the Pope's words of 16 June 1999 gave it the names papal and of Wadowice, used above all by the town's confectioners"}
+    - {value: Poland, source: "https://culture.pl/en/article/10-must-have-foods-from-polish-cities", note: "the cake itself is found all over it, as kremówka or napoleonka"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Napoleonka"
+  picture: {value: "Kremówka papieska na Rynku w Wadowicach by Vetulani.jpg", note: "on the Market Square of Wadowice on 12 July 2020"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Napoleonka"
+  - "https://pl.wikipedia.org/wiki/Napoleonka"
+  - "https://www.rmf24.pl/fakty/news-fakty-z-twojego-miasta-znamy-tajemnice-papieskich-kremowek,nId,1354541"
+  - "https://culture.pl/en/article/10-must-have-foods-from-polish-cities"
+  - "https://culture.pl/en/article/7-must-try-polish-cakes-and-pastries"
+unmodelled:
+  - fact: "The names papal kremówka and kremówka of Wadowice go back to the words of John Paul II in Wadowice on 16 June 1999"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+  - fact: "The papal kremówka is a cake of Wadowice, and a traveller in Kraków expects it"
+    class: belongs-elsewhere
+    missing: "a food of another town that a city's travellers expect: placed in Wadowice it is not listed in Kraków"
+  - fact: "Confectioners all around the town of Wadowice sell the papal kremówka"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Two sheets of puff pastry with a thick layer of vanilla cream between them and powdered sugar on top.
+  On 16 June 1999, on the square of his home town, John Paul II said: "There was a pastry shop there. After our high-school graduation exam, we went there to eat kremówki." He had wagered with his friends who could eat most, and ate twelve or eighteen, as the tale is told.
+  The shop stood at the corner of the square and Mickiewicza Street and is gone. Karol Hagenhuber, a confectioner from Vienna, kept it from 1936. He left no recipe behind by culture.pl, so each baker of today has his own; RMF prints one. Some put alcohol in it. Hagenhuber's son said that his father's had none.
+  Papal is a name, not another cake: it is the common cream cake, a cousin of the French mille-feuille, called kremówka in Lesser Poland and napoleonka in Warsaw and Greater Poland. The item and the article are of that cake.

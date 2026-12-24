@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zubrowka
+ids: {wikidata: Q393188}
+statements:
+  name: Żubrówka
+  alias: [Bison grass vodka, Żubrówka Bison Grass]
+  shape: none
+  placed_in: {value: "Poland > Podlaskie Voivodeship > Białystok", source: "https://en.wikipedia.org/wiki/Żubrówka", note: "made at the Polmos distillery, with grass picked in the Białowieża Forest"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Żubrówka"
+  picture: {value: "ZBG-700 B.jpg", note: "the maker's own picture of the bottle, 2011"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Żubrówka"
+  - "https://pl.wikipedia.org/wiki/Żubrówka_(wódka)"
+  - "https://de.wikipedia.org/wiki/Żubrówka"
+unmodelled:
+  - fact: "Żubrówka has been made in Poland since the 16th century, and at the distillery of Białystok first in 1928"
+    class: first-date
+    missing: "a drink's first recorded date; a drink has no field for when it was first made or named"
+  - fact: "Żubrówka is a vodka of the far east of Poland, and a traveller in Kraków expects it"
+    class: belongs-elsewhere
+    missing: "a drink of another region that a city's travellers expect: placed where it is made it is not listed in Kraków"
+notes: |
+  Rye vodka flavoured with bison grass, which gives it a yellowish colour and a scent of woodruff. A blade of the grass stands in every bottle; it is there for the eye and does nothing for the taste. It is named after the bison, żubr.
+  It is drunk cold and neat, or with apple juice, as a szarlotka, "apple cake", or tatanka.
+  The bottles named Żubrówka Biała and Czarna are plain vodka of the same brand, without the grass.
+  The German article puts its beginning in the 17th century, the other two in the 16th. In 1926 the firm Polmos found a way to make it in quantity; from 1936 until after the war it was made at Brest, not at Białystok. The brand has belonged to the Polish group Maspex since 2022.
+  Vodka of this sort is made abroad under other names: Grasovka in Germany since 1976, Brestskaja Subrowka in Belarus, Stumbrine in Lithuania, Zubrivka in Ukraine, Wisent in the United States, and some in Russia and the Czech Republic. No page read gives it a home or a way of its own there.
+  In the United States it was not allowed for the coumarin in the grass; since 2011 the makers have a version for that country, meant to taste like it.

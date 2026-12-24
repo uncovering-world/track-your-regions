@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wianki
+ids: {wikidata: Q9372432}
+statements:
+  name: Wianki
+  alias: [Wreaths, Wianki w Krakowie]
+  shape: none
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  held_at:
+    - {value: vistula-boulevards, source: "https://krakow.pl/aktualnosci/325227,33,komunikat,krakow_powita_lato_wiankami.html", note: "wreaths were set on the water at the Rodło Boulevard, and a concert was given at dawn on the Poleski Boulevard, in 2026"}
+    - {value: barbican, source: "https://krakow.pl/aktualnosci/325227,33,komunikat,krakow_powita_lato_wiankami.html", note: "wreath-making and a silent disco in 2026"}
+    - {value: collegium-maius, source: "https://krakow.pl/aktualnosci/325227,33,komunikat,krakow_powita_lato_wiankami.html", note: "a silent disco in the courtyard, for the first time in 2026"}
+    - {value: planty, source: "https://krakow.pl/aktualnosci/325227,33,komunikat,krakow_powita_lato_wiankami.html", note: "swing dancing in 2026"}
+    - {value: cricoteka, source: "https://krakow.pl/aktualnosci/325227,33,komunikat,krakow_powita_lato_wiankami.html", note: "a picnic beside it on Sunday, 21 June 2026"}
+    - {value: wolski-forest, source: "https://krakow.pl/aktualnosci/325227,33,komunikat,krakow_powita_lato_wiankami.html", note: "a walk to hear the birds, a concert and a search for the fern flower, from the centre Symbioza, in 2026"}
+  season: {value: "held:06-19/06-26", source: "https://pl.wikipedia.org/wiki/Wianki_(Kraków)", note: "a day or a weekend at midsummer; the days are the earliest and the latest read, of the years 2000-2011 and 2026"}
+  occurrence: {from: "2026-06-19", until: "2026-06-21", source: "https://krakow.pl/aktualnosci/325227,33,komunikat,krakow_powita_lato_wiankami.html", note: "the city's page of the last day tells of the first two in the past tense. No page read gives the days of 2027"}
+  access: {value: open, source: "https://kbf.krakow.pl/aktywnosci-articles/wianki-w-krakowie/", note: "free at the concerts, the silent discos and the wreath-making of 2026; some workshops needed a free pass, and one a ticket; the nature trips by river boat cost 30 złoty (PLN)"}
+  website: "https://kbf.krakow.pl/aktywnosci-articles/wianki-w-krakowie/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wianki"
+  picture: {value: "Wybory najpiękniejszego wianka (9223619118).jpg", note: "wreaths entered for the contest on 22 June 2013"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wianki"
+  - "https://pl.wikipedia.org/wiki/Wianki_(Kraków)"
+  - "https://krakow.pl/aktualnosci/325227,33,komunikat,krakow_powita_lato_wiankami.html"
+  - "https://krakow.pl/aktualnosci/322761,33,komunikat,wianki_w_krakowie__miedzy_ogniem_a_woda.html"
+  - "https://kbf.krakow.pl/aktywnosci-articles/wianki-w-krakowie/"
+unmodelled:
+  - fact: "Wianki has been held in Kraków in its present form, as a feast of the city, since 1992"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "Wianki of 2026 was also held in the garden of St Florian's, on the square of Ewa Demarczyk, at St Casimir's church and at Wesoła Immersive"
+    class: one-of-many-places
+    missing: "a festival held in an open set of places, of which held_at names only those with a file"
+notes: |
+  Kraków's feast of the shortest night. Wreaths of flowers and herbs are plaited, the finest wins a prize, and they are set on the Vistula; round this there are concerts, dancing and boats. The city and its festival office, KBF, hold it.
+  The feast goes back to the pagan night of Kupała, later St John's night: fires to jump over, burning herbs, fortunes read from wreaths on the water. The Polish article says that the custom of Kraków itself came from Warsaw in the middle of the 19th century. Under Austria it was a patriotic show, in memory of the legendary princess Wanda.
+  After the war it was a play of light and sound with fireworks. After martial law was declared in 1981 the city held none until 1992. Later Lenny Kravitz, Jamiroquai and Marillion played below Wawel. Rain called it off in 2001, and the flood of 2010 its concerts.
+  In 2026 its name was "Between Fire and Water", and the main stage was at Powiśle, by the river below Wawel. A concert began at 3:30 on Sunday, to meet the sunrise.

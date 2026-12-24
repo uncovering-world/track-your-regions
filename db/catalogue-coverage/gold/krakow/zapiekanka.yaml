@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zapiekanka
+ids: {wikidata: Q147372}
+statements:
+  name: Zapiekanka
+  alias: [Polish pizza]
+  shape: none
+  placed_in: {value: Poland, source: "https://en.wikipedia.org/wiki/Zapiekanka", note: "a street food of its towns since the 1970s"}
+  held_at:
+    - {value: plac-nowy, source: "https://www.inyourpocket.com/poland/krakow/articles/7-essential-eating-experiences-in-krakow", note: "from the windows of the round hall, most of them open from mid-afternoon until about 2:00, for 11-22 złoty (PLN) by the toppings (page changed on 31 March 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zapiekanka"
+  picture: {value: "Polish zapiekanka, June 2021.jpg", note: "in June 2021"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Zapiekanka"
+  - "https://pl.wikipedia.org/wiki/Zapiekanka_(fast_food)"
+  - "https://www.inyourpocket.com/poland/krakow/articles/7-essential-eating-experiences-in-krakow"
+  - "https://www.inyourpocket.com/poland/krakow/venues/plac-nowy"
+  - "https://culture.pl/en/article/guilty-pleasures-regional-fast-foods-from-poland"
+unmodelled:
+  - fact: "Zapiekanki first appeared in the streets of Polish towns in the 1970s"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+  - fact: "Zapiekanki are eaten all over Poland, and a traveller in Kraków expects one"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Poland it is not listed in Kraków"
+  - fact: "A dozen windows of Plac Nowy's round hall, and stands elsewhere in Kraków, sell zapiekanki"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Half a long roll, up to 50 centimetres of it, covered with fried mushrooms and grated cheese, toasted, with ketchup on top. More can be had on top: ham, salami, spinach, smoked cheese, pickles, garlic sauce, chives.
+  Poland bought a French licence to bake baguettes under Edward Gierek, who had grown up in France and Belgium, and small private stands put them to this use. They were a food of the years of shortage, and few stands outlived the 1990s.
+  Those of Plac Nowy did, and culture.pl calls theirs the most famous. The hall in the middle of the square was a slaughterhouse. The queues are long.

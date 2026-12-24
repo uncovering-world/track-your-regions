@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: obwarzanek
+ids: {wikidata: Q111046463}
+statements:
+  name: Obwarzanek krakowski
+  alias: [Obwarzanek, Obarzanek]
+  shape: none
+  placed_in:
+    - {value: Poland > Lesser Poland Voivodeship > Kraków, source: "https://krakow.pl/aktualnosci/283904,26,komunikat,zbliza_sie_dzien_obwarzanka_.html", note: "only bakers of the city and of the counties of Kraków and Wieliczka can have the certificate"}
+    - {value: "Poland > Lesser Poland Voivodeship > Kraków County", source: "https://krakow.pl/aktualnosci/283904,26,komunikat,zbliza_sie_dzien_obwarzanka_.html"}
+    - {value: "Poland > Lesser Poland Voivodeship > Wieliczka County", source: "https://krakow.pl/aktualnosci/283904,26,komunikat,zbliza_sie_dzien_obwarzanka_.html"}
+  held_at:
+    - {value: main-market-square, source: "https://en.wikipedia.org/wiki/Kraków_Old_Town", note: "a seller every few steps; around 3 złoty (PLN) from a cart, by In Your Pocket (page changed on 31 March 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Obwarzanek_krakowski"
+  picture: {value: "Obwarzanki krakowskie.jpg", note: "in April 2009"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Obwarzanek_krakowski"
+  - "https://pl.wikipedia.org/wiki/Obwarzanek"
+  - "https://de.wikipedia.org/wiki/Obwarzanek"
+  - "https://en.wikipedia.org/wiki/Kraków_Old_Town"
+  - "https://krakow.pl/aktualnosci/283904,26,komunikat,zbliza_sie_dzien_obwarzanka_.html"
+  - "https://krakow.pl/aktualnosci/325641,29,komunikat,krakow_swietuje_obwarzanek_day.html"
+  - "https://krakow.travel/25345-krakow-zywe-muzeum-obwarzanka"
+  - "https://www.inyourpocket.com/poland/krakow/articles/7-essential-eating-experiences-in-krakow"
+  - "https://www.inyourpocket.com/poland/krakow/articles/krakow-culinary-heritage-regional-foods-products"
+  - "https://culture.pl/en/article/10-must-have-foods-from-polish-cities"
+unmodelled:
+  - fact: "Obwarzanek krakowski has been a protected geographical indication of the European Union since 30 October 2010, and on Poland's list of traditional products since 28 November 2006"
+    class: product-label
+    missing: "a protected name of a food and when it was granted"
+  - fact: "The obwarzanek is first recorded in Kraków on 2 March 1394, in the accounts of the court of Queen Jadwiga and King Władysław II Jagiełło"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+  - fact: "Obwarzanki are sold from 170-180 carts in the streets of Kraków, and in bakeries and shops"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  A ring of two or three strands of dough twisted together, dipped in boiling water before it is baked, and strewn with salt, poppy seed or sesame. The name is from obwarzać, to parboil. It is chewy inside, and is best within some three hours of the oven.
+  It is a relation of the bagel, not a bagel: the bagel is not twisted, is smaller and softer and has a smaller hole. In Your Pocket has it invented by the Jews of Kraków after the obwarzanek.
+  In 1496 King Jan Olbracht gave the bakers' guild of Kraków the sole right to bake white bread, obwarzanki with it. At first they were baked in Lent only, by bakers whom the guild chose; from 1802 lots were drawn for whose turn it was, probably until 1849. Until the 1950s they were sold out of wicker baskets.
+  By the protected name it is 12-17 centimetres wide and weighs 80-120 grams. Eight bakeries hold the certificate. A ring sold as "precel krakowski" comes from another baker.
+  The Living Museum of the Obwarzanek, 4 Paderewskiego Street, teaches visitors to twist and bake one. It holds an Obwarzanek Day on 20 June; that of 2026 was the fourth. By the Polish article there has also been a feast of the obwarzanek on Mały Rynek in May since 2018.

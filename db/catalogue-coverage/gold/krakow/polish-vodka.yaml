@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: polish-vodka
+ids: {wikidata: Q19788852}
+statements:
+  name: Polish vodka
+  alias: [Polska Wódka]
+  shape: none
+  placed_in: {value: Poland, source: "https://pl.wikipedia.org/wiki/Polska_Wódka", note: "by the protected name, of grain or potatoes grown there, and made and bottled there"}
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Polska_Wódka"
+  picture: {value: "Polish Vodka Wyborowa (limited edition).jpg", note: "a bottle of Wyborowa in 2007"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://pl.wikipedia.org/wiki/Polska_Wódka"
+  - "https://de.wikipedia.org/wiki/Wodka_in_Polen"
+  - "https://en.wikipedia.org/wiki/Vodka"
+  - "https://www.inyourpocket.com/poland/krakow/articles/7-essential-eating-experiences-in-krakow"
+  - "https://www.local-life.com/krakow/articles/what-to-eat-in-poland"
+unmodelled:
+  - fact: "Polska Wódka, or Polish Vodka, is a geographical indication in the European Union's regulation of 15 January 2008 on spirits"
+    class: product-label
+    missing: "a protected name of a drink, and when it was granted"
+  - fact: "The word wódka is first written in 1405, in court papers of Sandomierz"
+    class: first-date
+    missing: "a drink's first recorded date; a drink has no field for when it was first made or named"
+  - fact: "Vodka is a drink of all Poland, and a traveller in Kraków expects it"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in Poland it is not listed in Kraków"
+  - fact: "Bars that pour vodka with small cold plates all night are found all over Kraków"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  A clear spirit of rye, wheat, barley, oats, triticale or potatoes, drunk ice-cold in one shot, with pickled herring, gherkins or meat in aspic beside it. Some of the bars that serve it so are open all night.
+  The English article gives vodka two homes, Poland and Russia. The word of 1405 did not yet mean the drink but, by the English article, medicines and cosmetics; in the 16th century the drink was called gorzałka.
+  Kraków has its part. By the German article distilling was taught at its university in the 14th century; by the English one vodka was first made there on a larger scale, and sent to Silesia before 1550. The city's own state distillery, Polmos Kraków, has been closed.
+  A Polish law of 2006 says what may be called Polish vodka: by the article on the name its definition has been in force since 13 January 2013, and allows flavoured vodka too. Beer is now the drink that Poles take most.
+  The item is that of vodka in Poland, not of vodka in general.
