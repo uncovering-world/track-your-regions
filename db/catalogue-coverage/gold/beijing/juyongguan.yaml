@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: juyongguan
+ids: {wikidata: Q1330063}
+statements:
+  name: Juyongguan
+  alias: [Juyong Pass, Juyongguan Great Wall, Great Wall at Juyong Pass, 居庸关, 居庸关长城]
+  shape: line
+  length_km: {value: 4.142, source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/juyongguan.htm", note: "the ring of wall round the fortress"}
+  location: {lat: 40.28778, lon: 116.06861}
+  placed_in: China > Beijing
+  part_of: {value: great-wall-of-china, role: section, source: "https://zh.wikipedia.org/wiki/居庸关"}
+  construction:
+    - {from: "1342", until: "1345", source: "https://zh.wikipedia.org/wiki/居庸关云台", note: "the Cloud Platform, a base of white marble for three pagodas"}
+    - {from: "1368", until: "1398", source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/juyongguan.htm", note: "the pass of today, by order of the first Ming emperor; the bounds are his reign"}
+    - {from: "1443", until: "1448", source: "https://zh.wikipedia.org/wiki/居庸关云台", note: "the temple hall on the platform built again; it burnt in 1702. The English article on the platform has it finished in 1450"}
+    - {from: "1993", until: "1998-03-28", source: "https://zh.wikipedia.org/wiki/居庸关云台", note: "the whole pass restored for 120 million yuan, paid by the office of the Ming Tombs; the houses inside, all lost after the Qing but for the platform, were built again. travelchinaguide has 1992"}
+  use:
+    - {value: border defence, until: "1644", source: "https://en.wikipedia.org/wiki/Great_Wall_of_China", note: "the end is that of the whole wall; the pass is named in writings of the third century BC"}
+    - {value: sight open to visitors, from: "1998-03-28", source: "https://zh.wikipedia.org/wiki/居庸关云台"}
+  access: {value: open, source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/juyongguan.htm", note: "page of 30 November 2026: 8 October to 15 March 8:30-17:00, last entry 16:30; from 16 March the North Gate 6:30-18:00. November to March 35 yuan, April to October 40; free under 18 and over 60; students to 25 half price by the city's page of 2024 (https://english.beijing.gov.cn/specials/ticketing/attractions/202407/t20240717_3751596.html). Booked a day ahead on WeChat or bought at the gate. At night, 18:30-22:30, last entry 22:00, on Fridays, Saturdays and holidays from 29 April to 15 October, between Towers 1 and 2"}
+  visible: something
+  address: "Juyongguan Great Wall Scenic Area, Juyongguan Town, Changping District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Juyong_Pass"
+  stood: {from: "1398", source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/juyongguan.htm", note: "the ring wall of today, at the latest, much restored in the 1990s, when the houses inside it were built anew; there were other passes here before it"}
+  picture: "Juyongguanfromnorth.jpg"
+  line: [{osm: way/60124709}, {osm: way/78204784}, {osm: way/84345283}, {osm: way/1240242516}, {osm: way/1240242518}, {osm: way/1240242522}, {osm: way/1240242523}, {osm: way/1240242526}, {osm: way/1240242527}, {osm: way/1240242528}, {osm: way/1240242529}, {osm: way/1240242603}, {osm: way/1240242604}, {osm: way/1240242605}, {osm: way/1240242608}, {osm: way/1240242609}, {osm: way/1240242611}, {osm: way/1240242612}, {osm: way/1240242657}, {osm: way/1240363361}, {osm: way/1240363362}, {osm: way/1240363363}]
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Juyong_Pass"
+  - "https://zh.wikipedia.org/wiki/居庸关"
+  - "https://zh.wikipedia.org/wiki/居庸关云台"
+  - "https://en.wikipedia.org/wiki/Cloud_Platform_at_Juyong_Pass"
+  - "https://de.wikipedia.org/wiki/Juyongguan"
+  - "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+  - "https://www.travelchinaguide.com/china_great_wall/scene/beijing/juyongguan.htm"
+  - "https://english.beijing.gov.cn/specials/ticketing/attractions/202407/t20240717_3751596.html"
+unmodelled: []
+notes: |
+  A fortress in a gorge that closed the road from the north-west to the capital, about 60 km from the old city.
+  Its wall is a ring: it climbs the hills on both sides of the valley and shuts it with a gate in the north and
+  one in the south, with temples between them. It is counted with Shanhaiguan and Jiayuguan as one of the three
+  great passes of the wall.
+  The Cloud Platform in the middle is older than the walls: an arch of 1345, 9.5 m high, carved with Buddhas and
+  with prayers in six scripts, whose three pagodas fell about the change of dynasty. It has been a national
+  monument since 1961.
+  Of 14 towers, the six of the east side are the gentle way, and Tower 12 in the west is the top. The round takes
+  3 to 4 hours.
+  Bus 919 from Beitucheng, 10 yuan; the express does not stop here.
+  The Chinese article says the pass was first built under the Han, and its opening line that it was under the Qin;
+  the wall was joined to it under the Northern Wei.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: imperial-tombs-of-the-ming-and-qing-dynasties
+ids: {wikidata: Q817164, whc: "1004"}
+statements:
+  name: Imperial Tombs of the Ming and Qing Dynasties
+  alias: [Imperial Tombs of the Ming and Qing, 明清皇家陵寝, Ming Qing Huangjia Lingqin]
+  shape: none
+  placed_in:
+    - {value: China > Beijing, source: "https://en.wikipedia.org/wiki/Ming_tombs"}
+    - {value: China > Hebei, source: "https://en.wikipedia.org/wiki/Eastern_Qing_tombs", note: "the Eastern Qing Tombs, and the Western ones"}
+    - {value: China > Hubei, source: "https://en.wikipedia.org/wiki/Imperial_Tombs_of_the_Ming_and_Qing_Dynasties", note: "Xianling"}
+    - {value: China > Jiangsu, source: "https://en.wikipedia.org/wiki/Ming_tombs", note: "Xiaoling in Nanjing"}
+    - {value: China > Liaoning, source: "https://en.wikipedia.org/wiki/Imperial_Tombs_of_the_Ming_and_Qing_Dynasties", note: "Yongling, Fuling and Zhaoling of the Qing"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Imperial_Tombs_of_the_Ming_and_Qing_Dynasties"
+  picture: "Noel 2005 Pékin tombeaux Ming voie des âmes.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2000-11-30", source: "https://zh.wikipedia.org/wiki/清东陵", note: "widened on 3 July 2003, when the Ming Tombs came in, and in 2004"}
+    criterion: [i, ii, iii, iv, vi]
+    area_ha: {value: 3434.9, source: "https://en.wikipedia.org/wiki/Imperial_Tombs_of_the_Ming_and_Qing_Dynasties"}
+sources:
+  - "https://en.wikipedia.org/wiki/Imperial_Tombs_of_the_Ming_and_Qing_Dynasties"
+  - "https://zh.wikipedia.org/wiki/明清皇家陵寝"
+  - "https://en.wikipedia.org/wiki/Ming_tombs"
+  - "https://zh.wikipedia.org/wiki/明十三陵"
+  - "https://en.wikipedia.org/wiki/Eastern_Qing_tombs"
+  - "https://zh.wikipedia.org/wiki/清东陵"
+unmodelled: []
+notes: |
+  A World Heritage property of fourteen places in five provinces, not one sight: nobody visits it as a whole. Near
+  Beijing lie three: the Ming Tombs in Changping, and in Hebei the Eastern Qing Tombs, 125 km east, and the
+  Western Qing Tombs.
+  It began in 2000 with Xianling in Hubei and the two Qing cemeteries of Hebei. In 2003 came the Ming Tombs and
+  Xiaoling in Nanjing with the tombs of generals round it, and in 2004 the three Qing tombs of Liaoning.
+  The rules of a tomb were set by the first Ming emperor: a round mound with a walled court before it and a long
+  way of stone figures. The Qing kept to them.

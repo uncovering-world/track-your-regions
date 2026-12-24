@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shuiguan
+statements:
+  name: Shuiguan Great Wall
+  alias: [Water Pass Great Wall, Water Pass, Badaling Shuiguan Great Wall, 水关长城, 八达岭水关长城]
+  shape: line
+  length_km: {value: 6.8, source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/shuiguan.htm", note: "the part mended and open, of about 8 km"}
+  location: {value: {lat: 40.33444, lon: 116.03139}, source: "https://commons.wikimedia.org/wiki/File:水关长城西一楼.jpg", note: "where the picture of its first western tower was taken; the other pictures of it on Commons stand within about a kilometre"}
+  placed_in: {value: China > Beijing, source: "https://english.beijing.gov.cn/specials/ticketing/attractions/202407/t20240717_3751580.html"}
+  part_of: {value: great-wall-of-china, role: section, source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/shuiguan.htm"}
+  construction: {from: "1568", until: "1572", source: "https://en.wikipedia.org/wiki/Mutianyu", note: "the campaign of Qi Jiguang on the walls north of the capital; that he had this one built is told at https://www.travelchinaguide.com/china_great_wall/scene/beijing/shuiguan.htm, without a year"}
+  use:
+    - {value: border defence, until: "1644", source: "https://en.wikipedia.org/wiki/Great_Wall_of_China", note: "the end is that of the whole wall"}
+    - {value: sight open to visitors, source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/shuiguan.htm", note: "after a restoration of the early 1990s; no page that may be read gives the day"}
+  access: {value: open, source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/shuiguan.htm", note: "page of 30 November 2026: November to March 9:00-16:30, April to October 6:30-17:00; 35 yuan, 17.5 under 18 and over 60, free under 1.2 m. The city's page of 2024 has 9:00-16:00 in winter, both groups free and students for 17.5, with tickets sold at the gate (https://english.beijing.gov.cn/specials/ticketing/attractions/202407/t20240717_3751580.html)"}
+  visible: something
+  address: "Shifosi Village, Badaling Town, Yanqing District, Beijing"
+  stood: {from: "1572~", source: "https://en.wikipedia.org/wiki/Mutianyu", note: "by the campaign of Qi Jiguang, 1568 to 1572; no page gives this section a year of its own"}
+  picture: "水关长城西一楼.jpg"
+  line: {osm: relation/17501897}
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://www.travelchinaguide.com/china_great_wall/scene/beijing/shuiguan.htm"
+  - "https://english.beijing.gov.cn/specials/ticketing/attractions/202407/t20240717_3751580.html"
+  - "https://www.chinahighlights.com/greatwall/section/water-pass.htm"
+  - "https://en.wikipedia.org/wiki/Mutianyu"
+  - "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+  - "https://commons.wikimedia.org/wiki/File:水关长城西一楼.jpg"
+unmodelled: []
+notes: |
+  A steep section in a narrow valley a few kilometres east of Badaling, with few people. The wall comes down both
+  slopes like a V to a tower 16 m high, whose arch let a stream through: the water pass.
+  Tour buses that promise Badaling have stopped here instead, so ask which one is meant.
+  The west side climbs by three long stairs of more than 60 degrees; the east ends at a tower with six windows on
+  each side.
+  The Stone Buddha Temple was wrecked in the war of 1900 and rebuilt on another spot during the repairs of the
+  early 1990s; its old statues are kept there and on a terrace by the gate.
+  Bus 919 from Deshengmen, 12 yuan.
+  It has no article of its own.

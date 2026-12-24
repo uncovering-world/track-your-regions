@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: huanghuacheng
+ids: {wikidata: Q111192246}
+statements:
+  name: Huanghuacheng Great Wall
+  alias: [Huanghuacheng Lakeside Great Wall, Lakeside Great Wall, Great Wall at Huanghuacheng, 黄花城长城, 黄花城水长城, 水长城]
+  shape: line
+  length_km: {value: 12.4, source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/huanghua.htm", note: "the Chinese article has more than ten"}
+  location: {lat: 40.415, lon: 116.3131}
+  placed_in: China > Beijing
+  part_of: {value: great-wall-of-china, role: section, source: "https://zh.wikipedia.org/wiki/黄花城长城"}
+  construction: {from: "1404", until: "1592", source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/huanghua.htm", note: "begun in 1404 and carried on for 188 years"}
+  use:
+    - {value: border defence, from: "1404", until: "1644", source: "https://en.wikipedia.org/wiki/Great_Wall_of_China", note: "the end is that of the whole wall"}
+    - {value: sight open to visitors, source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/huanghua.htm", note: "no page read says since when"}
+  access: {value: open, source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/huanghua.htm", note: "the lakeside sight, page of 30 November 2026: November to March 8:30-16:30; April to October from Monday to Friday 8:30-17:00, Saturday and the first week of May and of October 8:00-18:00, Sunday 8:00-17:00. 60 yuan, 30 for people of 6 to 18 and over 60, free under 1.2 m; magnetic slide 80 yuan, 120 both ways. The city's page of 2024 gives the half price to students too, and to people over 60 only if they are not from Beijing (https://english.beijing.gov.cn/specials/ticketing/attractions/202409/t20240930_3910070.html). Bought on WeChat two hours ahead or at the gate. The wall by the village of Huanghuacheng itself is not open and has signs against climbing (https://www.thepaper.cn/newsDetail_forward_8790338)"}
+  visible: something
+  address: "Jiuduhe Town, Huairou District, Beijing"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/黄花城长城"
+  stood: {from: "1592", source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/huanghua.htm", note: "the end of the 188 years"}
+  picture: "黄花城长城 - panoramio.jpg"
+  line: [{osm: way/44056143}, {osm: way/183900779}, {osm: way/44057765}, {osm: way/89730042}]
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/黄花城长城"
+  - "https://en.wikipedia.org/wiki/Huanghuacheng"
+  - "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+  - "https://www.travelchinaguide.com/china_great_wall/scene/beijing/huanghua.htm"
+  - "https://www.thepaper.cn/newsDetail_forward_8790338"
+  - "https://english.beijing.gov.cn/specials/ticketing/attractions/202409/t20240930_3910070.html"
+unmodelled:
+  - fact: "The Great Wall by the reservoir of Huanghuacheng village has never been opened and climbing it is forbidden, while the lakeside sight of the same section is open"
+    class: part-state
+    missing: "which part of a wall that is open is shut, where it has no file of its own"
+notes: |
+  Where the wall goes under water: Haoming Lake filled the valley behind a dam on the old Xishuiyu Pass, and
+  stretches of wall run into it. One walks round the lake, rides a boat and climbs short restored pieces.
+  The name means "town of yellow flowers", after the village below, which blooms yellow in summer. A garden of
+  more than a hundred old chestnut trees is said to have been planted by the Ming soldiers.
+  **Two places share the name.** The lakeside sight is one. At the village, which has a reservoir of its own, the
+  wall is wild: in 2020 a report found villagers taking 10 yuan at ladders beside the signs that forbid it, and a
+  tour that passed it off as the lakeside sight.
+  The passes were built under Yongle, Zhengde and Jiajing; the Chinese article counts 44 towers and six forts. The
+  wall there has been a national monument since March 2013. The point is the Chinese article's, for the section as
+  a whole.

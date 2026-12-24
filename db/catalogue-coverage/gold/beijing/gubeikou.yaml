@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gubeikou
+statements:
+  name: Gubeikou Great Wall
+  alias: [Great Wall at Gubeikou, 古北口长城, Gubeikou Changcheng]
+  shape: line
+  length_km: {value: 40, source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/gubeikou.htm", note: "about, with the hills Wohushan, 13.6 km, and Panlongshan, 25 km; some 10 km of it can be walked"}
+  placed_in: {value: China > Beijing, source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/gubeikou.htm"}
+  part_of: {value: great-wall-of-china, role: section, source: "https://zh.wikipedia.org/wiki/古北口"}
+  construction:
+    - {from: "0550", until: "0557", source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/gubeikou.htm", note: "of the Northern Qi; the Chinese article on the town has the wall come by in 555"}
+    - {until: "1378", source: "https://zh.wikipedia.org/wiki/古北口", note: "the fortress of the pass, over two hills, Hongwu 11"}
+    - {from: "1368", until: "1385", source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/gubeikou.htm", note: "the old wall strengthened under Xu Da, early in the Ming; the bounds are the first Ming year and the year of his death"}
+    - {from: "1568", until: "1572", source: "https://en.wikipedia.org/wiki/Mutianyu", note: "the campaign of Qi Jiguang on the walls north of the capital; that he set a second wall beside the first here is told at https://www.travelchinaguide.com/china_great_wall/scene/beijing/gubeikou.htm"}
+  use:
+    - {value: border defence, from: "1378", until: "1644", source: "https://en.wikipedia.org/wiki/Great_Wall_of_China", note: "the end is that of the whole wall"}
+    - {value: sight open to visitors, source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/gubeikou.htm", note: "no page read says since when"}
+  access: {value: open, source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/gubeikou.htm", note: "page of 9 December 2026: 8:30-16:30, 33 yuan. On foot only, with nothing sold on the way. A military area cuts the wall towards Jinshanling, and one walks round it"}
+  visible: something
+  stood: {from: "0557", source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/gubeikou.htm", note: "the first line; most of what stands is of the Ming"}
+  ruined: {source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/gubeikou.htm", note: "never renovated, or by the same page only a little at Panlongshan"}
+  picture: "Gubeikou-facing-west-2018-Luka-Peternel.jpg"
+  line: [{osm: way/182588381}, {osm: way/182588388}, {osm: way/182588401}, {osm: way/182588412}, {osm: way/182588415}, {osm: way/188075124}, {osm: way/188075126}, {osm: way/188075128}, {osm: way/188075130}, {osm: way/188075136}, {osm: way/188092915}, {osm: way/880287315}, {osm: way/880287318}, {osm: way/880287323}, {osm: way/1110201153}]
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://www.travelchinaguide.com/china_great_wall/scene/beijing/gubeikou.htm"
+  - "https://zh.wikipedia.org/wiki/古北口"
+  - "https://en.wikipedia.org/wiki/Gubeikou"
+  - "https://en.wikipedia.org/wiki/Mutianyu"
+  - "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+  - "https://www.beijinghikers.com/hike-in-beijing/view/2262/gubeikou-to-jinshanling-great-wall/"
+unmodelled: []
+notes: |
+  A wild section that may be walked with a ticket, by the town of Gubeikou at the old pass to the north-east, 140
+  km from the centre. Two walls run side by side here, the old one of stone and the brick one of the later Ming,
+  which travelchinaguide calls unique.
+  Panlongshan, east of the town, is the easy side: from the North Gate by the General Tower to the 24-Window
+  Tower, of which two walls stand, 3 to 4 hours. Wohushan, west of it, is steep, with the two Sister Towers.
+  The classic day goes on from Panlongshan to Jinshanling, 12 to 15 km and 5 to 6 hours.
+  In a wider sense Jinshanling and Simatai are of the Gubeikou wall as well; this file is of what a visitor means
+  by it, the two hills.
+  Trains run from Beijing North and Qinghe to Gubeikou, and bus Mi25 goes on.
+  No page gives a point for the wall itself, only for the town and for single towers.

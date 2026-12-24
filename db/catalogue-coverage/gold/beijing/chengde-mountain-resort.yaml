@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chengde-mountain-resort
+ids: {wikidata: Q1046818, whc: "703"}
+statements:
+  name: Chengde Mountain Resort
+  alias: [Mountain Resort, "Mountain Resort and its Outlying Temples, Chengde", Rehe Palace, 避暑山庄, 承德避暑山庄, Bishu Shanzhuang]
+  shape: area
+  location: {lat: 40.9875, lon: 117.9375}
+  placed_in: China > Hebei > Chengde
+  construction:
+    - {from: "1703", until: "1792", source: "https://en.wikipedia.org/wiki/Chengde_Mountain_Resort", note: "in shape by 1708 (https://zh.wikipedia.org/wiki/避暑山庄)"}
+    - {from: "1711", until: "1713", source: "https://zh.wikipedia.org/wiki/避暑山庄", note: "the main palace; rebuilt in part in 1754, the year of its front gate Lizheng"}
+    - {from: "1741", until: "1754", source: "https://zh.wikipedia.org/wiki/避暑山庄", note: "Qianlong's great enlargement, with the palace Songhezhai of 1749 for his mother"}
+    - {from: "1713", until: "1780", source: "https://www.travelchinaguide.com/attraction/hebei/chengde/eight_temple.htm", note: "the temples outside its walls"}
+    - {from: "1713", until: "1713", source: "https://zh.wikipedia.org/wiki/避暑山庄", note: "the temples Puren and Pushan"}
+    - {from: "1755", until: "1759", source: "https://zh.wikipedia.org/wiki/避暑山庄", note: "Puning"}
+    - {from: "1760", until: "1766", source: "https://zh.wikipedia.org/wiki/避暑山庄", note: "Puyou of 1760, Anyuan of 1764 and Pule of 1766"}
+    - {from: "1767", until: "1771", source: "https://zh.wikipedia.org/wiki/避暑山庄", note: "Putuo Zongcheng"}
+    - {from: "1772", until: "1775", source: "https://zh.wikipedia.org/wiki/避暑山庄", note: "Guang'an of 1772, the Arhat Hall of 1774 and Shuxiang, done in 1775"}
+    - {from: "1780", until: "1780", source: "https://zh.wikipedia.org/wiki/避暑山庄", note: "Xumi Fushou, for the visit of the Panchen Lama, and Guangyuan"}
+    - {until: "1751", source: "https://en.wikipedia.org/wiki/Chengde_Mountain_Resort", note: "the pagoda with coloured tiles, some 70 m high"}
+  use:
+    - {value: summer residence of the Qing emperors, from: "1708", until: "1861", source: "https://zh.wikipedia.org/wiki/避暑山庄", note: "the summer hunts stopped under Daoguang and the palace stood locked for almost 40 years; Xianfeng fled here in 1860 and died here in 1861"}
+    - {value: seat of the government of Rehe, from: "1912", until: "1933", source: "https://zh.wikipedia.org/wiki/避暑山庄", note: "until the Japanese took the province"}
+    - {value: sight open to visitors, source: "https://www.travelchinaguide.com/attraction/hebei/chengde/bishu.htm", note: "no page read says since when"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/hebei/chengde/bishu.htm", note: "page of 8 August 2025: 10 October to 31 March 8:00-17:30, April 7:30-17:30, 1 May to 9 October 7:00-18:00; 90 yuan from November to March, 130 from April to October, free under 1.2 m. The temples cost extra: Putuo Zongcheng with Xumi Fushou 60 yuan in winter and 80 in summer, Puning with Puyou the same, Pule with Anyuan and the Qingchui Peak 50. In winter and spring the hills inside are shut against fire (https://zh.wikipedia.org/wiki/避暑山庄) (https://www.travelchinaguide.com/attraction/hebei/chengde/eight_temple.htm)"}
+  visible: something
+  address: "Shuangqiao District, Chengde, Hebei"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chengde_Mountain_Resort"
+  stood: {from: "1708", source: "https://zh.wikipedia.org/wiki/避暑山庄", note: "in shape by then; begun in 1703"}
+  picture: "Chengde Mountain Resort 1.jpg"
+  outline: {osm: relation/8008566}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1994-12", source: "https://en.wikipedia.org/wiki/Chengde_Mountain_Resort"}
+    criterion: [ii, iv]
+    area_ha: {value: 611.2, source: "https://zh.wikipedia.org/wiki/避暑山庄"}
+  palaces-and-residences: {}
+  parks-and-gardens: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chengde_Mountain_Resort"
+  - "https://zh.wikipedia.org/wiki/避暑山庄"
+  - "https://zh.wikipedia.org/wiki/外八庙"
+  - "https://en.wikivoyage.org/wiki/Chengde"
+  - "https://www.travelchinaguide.com/attraction/hebei/chengde/bishu.htm"
+  - "https://www.travelchinaguide.com/attraction/hebei/chengde/eight_temple.htm"
+unmodelled:
+  - fact: "The Jiaqing Emperor died at the Mountain Resort of Chengde in 1820 and the Xianfeng Emperor in August 1861"
+    class: person-tie
+    missing: "a tie between a place and a person who died there, with its day"
+notes: |
+  The summer capital of the Qing, some 225 km north-east of Beijing: a low, plain palace whose main hall is of
+  unpainted wood, then lakes with pavilions after those of the south, a plain with tents, and wooded hills that
+  fill four fifths of the ground.
+  5.64 sq km behind a wall 10 km long: the largest imperial garden left in China. Kangxi and Qianlong each named
+  36 views in it.
+  The temples stand outside, to the north and east, and are part of the World Heritage property: Putuo Zongcheng,
+  after the Potala in Lhasa, and Puning with a wooden Guanyin 22 m high are the first to see. Of the twelve six are
+  open; Pushan is gone, and of the Arhat Hall, Guang'an and Puyou most is lost.
+  The first British embassy to China, under Lord Macartney, was received here.
+  In 1933 the Japanese carried off 130,000 objects. After 1949 the government of Rehe sat here again for a time.
+  A national monument since 1961.
+  The eastern palace was destroyed in war, and other buildings were lost under the Republic; three plans of ten
+  years each repaired the rest from 1976 to 2006.
+  The survey has one line for the property and the resort, so they are one file. Allow two days, or a very long
+  one.

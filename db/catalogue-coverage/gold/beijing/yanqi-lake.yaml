@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yanqi-lake
+ids: {wikidata: Q9491249}
+statements:
+  name: Yanqi Lake
+  alias: [Yanqihu, 雁栖湖, Yanqi Hu, Beitaishang Reservoir, 北台上水库]
+  shape: area
+  location: {lat: 40.39682, lon: 116.67597}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1959", until: "1962", source: "https://zh.wikipedia.org/wiki/雁栖湖", note: "the dam that makes the lake"}
+    - {until: "2017", source: "https://www.bjnews.com.cn/detail/1775527283129036.html", note: "the West Hill boardwalk, 8,180 m"}
+  use:
+    - {value: reservoir, from: "1962", source: "https://zh.wikipedia.org/wiki/雁栖湖"}
+    - {value: sight open to visitors, from: "1987", source: "https://english.beijing.gov.cn/specials/ticketing/attractions/202409/t20240930_3910075.html"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/ticketing/attractions/202409/t20240930_3910075.html", note: "the city's page of 2024: November to February 8:30-17:00, weekends from 8:00; June to August 8:00-18:00; March to May, September and October 8:30-17:00, from Friday to Sunday and on holidays 8:00-17:30; 45 yuan, 22 reduced. From 30 April to 7 October it was free from Friday to Sunday and on holidays, 7:00-21:30. The boardwalk on the West Hill is free and open all year since the spring of 2026 (https://www.bjnews.com.cn/detail/1775527283129036.html). The park was free in the first week of October 2026 (https://news.bjd.com.cn/2026/10/03/11982812.shtml); no page read gives the price of this winter"}
+  visible: something
+  address: "Yanqi Town, Huairou District, Beijing"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/雁栖湖"
+  stood: {from: "1962", source: "https://zh.wikipedia.org/wiki/雁栖湖"}
+  picture: "Yanqi Lake from the southern dam (20201027163020).jpg"
+  outline: {osm: relation/4164211}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/雁栖湖"
+  - "https://english.beijing.gov.cn/specials/ticketing/attractions/202409/t20240930_3910075.html"
+  - "https://www.bjnews.com.cn/detail/1775527283129036.html"
+  - "https://www.bjnews.com.cn/detail/1779685587019338.html"
+  - "https://news.bjd.com.cn/2026/10/03/11982812.shtml"
+unmodelled: []
+notes: |
+  A reservoir under the hills of Huairou, not a natural lake, named after the wild geese that rest on it in spring
+  and autumn. One comes for boats, for the green way of 13.14 km round the water and for the wooden path up the
+  West Hill.
+  The APEC summit of 2014 and two Belt and Road forums met here, and their conference centre can be visited.
+  When full the water covers about 2 sq km; the city has 230 ha.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sacred-way
+statements:
+  name: Sacred Way
+  alias: [Spirit Way, Ming Tombs Sacred Way, Changling Sacred Way, 神道, 明十三陵神道, 长陵神道, Shendao]
+  shape: line
+  length_km: {value: 7.3, source: "https://news.bjd.com.cn/2024/12/23/11011469.shtml", note: "about, the whole way to Changling; the ticketed part with the figures is a piece of it"}
+  location: {value: {lat: 40.25818, lon: 116.21978}, source: "https://commons.wikimedia.org/wiki/File:The_Spirit_Way,_Ming_Tombs_-_panoramio.jpg", note: "where the picture among the figures was taken"}
+  placed_in: {value: China > Beijing, source: "https://en.wikipedia.org/wiki/Ming_tombs"}
+  part_of: {value: ming-tombs, role: component, source: "https://zh.wikipedia.org/wiki/明长陵"}
+  construction:
+    - {from: "1409", until: "1427", source: "https://zh.wikipedia.org/wiki/明十三陵", note: "laid as the way of Changling, whose works these years bound"}
+    - {from: "1540", until: "1540", source: "https://en.wikipedia.org/wiki/Ming_tombs", note: "the stone archway at its beginning"}
+  use:
+    - {value: way of the dead and their mourners to the tombs, until: "1644", source: "https://zh.wikipedia.org/wiki/明十三陵"}
+    - {value: sight open to visitors, source: "https://www.travelchinaguide.com/attraction/beijing/ming_tomb.htm", note: "no page read says since when"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/beijing/ming_tomb.htm", note: "page of 23 July 2026: November to March 8:30-17:00, 20 yuan; April to October 8:00-17:30, 30; the city's page of March 2026 has 15 and 20, half for students (https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260320_4562417.html). In the ticket of all four sights, 100 and 130"}
+  visible: something
+  address: "Shisanling Town, Changping District, Beijing"
+  stood: true
+  picture: "The Spirit Way, Ming Tombs - panoramio.jpg"
+  line: {osm: way/25110530}
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ming_tombs"
+  - "https://zh.wikipedia.org/wiki/明长陵"
+  - "https://zh.wikipedia.org/wiki/明十三陵"
+  - "https://www.travelchinaguide.com/attraction/beijing/ming_tomb.htm"
+  - "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260320_4562417.html"
+  - "https://news.bjd.com.cn/2025/07/03/11220658.shtml"
+  - "https://news.bjd.com.cn/2024/12/23/11011469.shtml"
+  - "https://commons.wikimedia.org/wiki/File:The_Spirit_Way,_Ming_Tombs_-_panoramio.jpg"
+unmodelled: []
+notes: |
+  The one road to all thirteen tombs. From south to north: a marble archway of five bays from 1540, the Great Red
+  Gate, a pavilion with the stone of Yongle's merits, 8.1 m high, on a tortoise, then 18 pairs of figures, and the
+  Dragon and Phoenix Gate.
+  The figures are lions, unicorns called xiezhi, camels, elephants, qilin and horses, each once lying and once
+  standing, then generals, officials and men of merit. Each is cut from one block.
+  Before the red gate stand stones that order all to get off their horses.
+  The Qing emperor Qianlong had his verses of pity for the Ming tombs cut into the back of the great stone.
+  From 1989 to 1995 it was mended: cars, which had driven between the figures, were sent round it from 1 July 1990,
+  and by July 1995 the stone paving, the Dragon and Phoenix Gate and the pavilion were restored.
+  No page dates the figures, so the way stands without a year.

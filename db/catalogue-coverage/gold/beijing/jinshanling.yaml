@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jinshanling
+ids: {wikidata: Q1689619}
+statements:
+  name: Jinshanling
+  alias: [Jinshanling Great Wall, Great Wall at Jinshanling, 金山岭长城, Jinshanling Changcheng]
+  shape: line
+  length_km: {value: 10.5, source: "https://en.wikipedia.org/wiki/Jinshanling"}
+  location: {lat: 40.67877, lon: 117.25084}
+  placed_in: {value: China > Hebei > Chengde, source: "https://en.wikipedia.org/wiki/Jinshanling", note: "in Luanping County, on the border with Beijing's Miyun"}
+  part_of: {value: great-wall-of-china, role: section, source: "https://en.wikipedia.org/wiki/Jinshanling"}
+  construction:
+    - {from: "1368", until: "1389", source: "https://www.chinahighlights.com/greatwall/section/jinshanling-greatwall.htm", note: "under the general Xu Da, by https://www.travelchinaguide.com/china_great_wall/scene/beijing/jinshanling.htm; he died in 1385"}
+    - {from: "1567", until: "1570", source: "https://www.chinahighlights.com/greatwall/section/jinshanling-greatwall.htm", note: "rebuilt under Qi Jiguang and the governor Tan Lun; the page names both years. The English article has it built from 1570"}
+  use:
+    - {value: border defence, from: "1389", until: "1644", source: "https://en.wikipedia.org/wiki/Great_Wall_of_China", note: "the end is that of the whole wall"}
+    - {value: sight open to visitors, source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/jinshanling.htm", note: "no page read says since when"}
+  access: {value: open, source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/jinshanling.htm", note: "page of 9 December 2026: November to March the Middle Gate 6:00-17:00, last entry 16:00, the East and West Gates 9:30-15:30, last entry 15:00; April to October the Middle Gate from 4:00. 55 yuan, 65 from April to October; half for people of 6 to 18 and 60 to 69, free under 6 and over 70. The same ticket lets one in again within 48 hours. Shuttle bus 10 yuan, 20 both ways. The cable car, 40 and 60 yuan, has stood still for maintenance since the autumn of 2026: since 3 November by this page, since 19 October by https://www.chinahighlights.com/greatwall/section/jinshanling-greatwall.htm. The west of the section is under repair in phases"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jinshanling"
+  stood: {from: "1389", source: "https://www.chinahighlights.com/greatwall/section/jinshanling-greatwall.htm"}
+  picture: "Jinshangling2.jpg"
+  line: [{osm: way/1551199344}, {osm: way/194538824}, {osm: way/194538813}, {osm: way/194538818}, {osm: way/688353400}]
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jinshanling"
+  - "https://zh.wikipedia.org/wiki/金山岭长城"
+  - "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+  - "https://en.wikivoyage.org/wiki/Jinshanling"
+  - "https://www.travelchinaguide.com/china_great_wall/scene/beijing/jinshanling.htm"
+  - "https://www.chinahighlights.com/greatwall/section/jinshanling-greatwall.htm"
+  - "https://www.beijinghikers.com/hike-in-beijing/view/2262/gubeikou-to-jinshanling-great-wall/"
+unmodelled:
+  - fact: "Only 5 to 6 km of the 10.5 km of the Great Wall at Jinshanling are open to visitors; its west is under repair in phases"
+    class: part-state
+    missing: "which part of a wall that is open is shut, where it has no file of its own"
+notes: |
+  The section for a long walk and for photographs, 125 to 130 km from Beijing, with few people. It has 67 towers,
+  five passes and three beacon towers, and changes from mended wall in the middle to broken wall at the ends.
+  To look for: low walls across the walkway, behind which the soldiers could fight on; thousands of bricks stamped
+  with the year and the troop that made them; and a unicorn carved over fifteen bricks, on a tower that has no
+  stair.
+  The usual walk goes from the Middle Gate by the Zhuanduokou Pass and the General Tower to the Small Jinshan
+  Tower, 4 km; the whole way to the East Gate is 10 km. The way on to Simatai is shut.
+  A walking club writes that it has found the west and east gates closed and must go round, while the guide prints
+  hours for them; ask before relying on either.
+  A marathon is run here on the third weekend of April, and apricots flower at its start.
+  A bus leaves Dongzhimen at 8:00, 120 yuan there and back. A national monument since January 1988.

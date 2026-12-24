@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ming-tombs
+ids: {wikidata: Q41135}
+statements:
+  name: Ming Tombs
+  alias: [Thirteen Tombs of the Ming Dynasty, 十三陵, 明十三陵, Ming Shisan Ling, Shisanling]
+  shape: area
+  location: {lat: 40.25333, lon: 116.2175}
+  placed_in: China > Beijing
+  part_of: {value: imperial-tombs-of-the-ming-and-qing-dynasties, role: component, source: "https://en.wikipedia.org/wiki/Ming_tombs", note: "component 1004-004"}
+  construction:
+    - {from: "1409", until: "1427", source: "https://zh.wikipedia.org/wiki/明十三陵", note: "Changling, the first tomb"}
+    - {from: "1540", until: "1540", source: "https://en.wikipedia.org/wiki/Ming_tombs", note: "the great stone archway at the south end"}
+    - {from: "1584", until: "1590", source: "https://zh.wikipedia.org/wiki/明定陵", note: "Dingling"}
+    - {from: "1987-04", until: "1989-10", source: "https://news.bjd.com.cn/2025/07/03/11220658.shtml", note: "the gate, the great hall and the side halls of Zhaoling built again; it opened to visitors on 1 September 1990. The Chinese article has 1992 for the end"}
+  use:
+    - {value: burial ground of the Ming emperors, from: "1409", until: "1644", source: "https://zh.wikipedia.org/wiki/明十三陵"}
+    - {value: sight open to visitors, from: "1959-10-01", source: "https://zh.wikipedia.org/wiki/明定陵", note: "with Dingling, the first opening a page read gives"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/beijing/ming_tomb.htm", note: "each part has its own gate and ticket; page of 23 July 2026. November to March: Sacred Way 8:30-17:00, 20 yuan; Changling 8:30-16:30, 30; Dingling 8:30-17:00, 40; Zhaoling 8:30-16:30, 20; all four for 100. April to October from 8:00 and half an hour later in the evening, for 30, 45, 60, 30 and 130. Half price for students and children of 6 to 25; free under 6, under 1.2 m and from 60, by the city's page of March 2026, with tickets at the gate (https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260320_4562417.html). Kangling, Yongling, Siling and, since 22 December 2025, Jingling only by booking, Jingling and Siling for 20 people a day at most, Jingling with a guide for 239 yuan (https://www.bjnews.com.cn/detail/1766206824129610.html). The other six are shut"}
+  visible: something
+  address: "Shisanling Town, Changping District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ming_tombs"
+  stood: {from: "1413", source: "https://zh.wikipedia.org/wiki/明长陵", note: "the grave of Changling, the first; the valley was chosen in 1409"}
+  picture: "Mingchangling201910.jpg"
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ming_tombs"
+  - "https://zh.wikipedia.org/wiki/明十三陵"
+  - "https://zh.wikipedia.org/wiki/明定陵"
+  - "https://zh.wikipedia.org/wiki/明长陵"
+  - "https://www.travelchinaguide.com/attraction/beijing/ming_tomb.htm"
+  - "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260320_4562417.html"
+  - "https://www.bjnews.com.cn/detail/1766206824129610.html"
+  - "https://www.bjnews.com.cn/detail/1766502438129336.html"
+  - "https://news.bjd.com.cn/2025/07/03/11220658.shtml"
+  - "https://www.bjnews.com.cn/detail/1749904124129895.html"
+unmodelled:
+  - fact: "Six of the thirteen Ming Tombs, Xianling, Yuling, Maoling, Tailing, Qingling and Deling, are shut to visitors in December 2026"
+    class: part-state
+    missing: "which part of a burial ground that is open is shut, where it has no file of its own"
+notes: |
+  Thirteen of the sixteen Ming emperors lie in this valley of 40 sq km under Mount Tianshou, some 50 km from the
+  centre, with 23 empresses. The third, Yongle, chose the place in 1409; the last, Chongzhen, was laid in 1644 in
+  the tomb of his concubine.
+  One goes up the Sacred Way with its stone animals, then to Changling, the oldest and best kept, and to Dingling,
+  the only one with an open grave chamber. Zhaoling is the quiet fourth.
+  Zhaoling sank a year after it was finished and was mended from 1575.
+  In 1644 the rebels of Li Zicheng burnt many of the halls, and from 1937 to 1948 the halls of most of the other
+  tombs were pulled down.
+  The office of the tombs means to open Maoling, Tailing and Deling from 2026 to 2028, and Xianling, Yuling and
+  Qingling by 2030. No page read tells of one opened in 2026.
+  Bus 872 from Deshengmen goes to Dagongmen. The metro station named Ming Tombs is 4 km away from them.
+  A national monument since 1961; on the World Heritage List since 3 July 2003.

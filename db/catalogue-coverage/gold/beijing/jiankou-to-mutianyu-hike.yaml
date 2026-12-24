@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jiankou-to-mutianyu-hike
+statements:
+  name: Jiankou to Mutianyu Great Wall hike
+  alias: [Jiankou to Mutianyu hike, Mutianyu-Jiankou trail]
+  shape: line
+  length_km: {value: 10, source: "https://www.chinahighlights.com/greatwall/section/jiankou-greatwall.htm", note: "about, one way, from the Nock to the path down at Mutianyu's Tower 10, 4 to 5 hours from Zhengbei Tower. A walking club has about 9 km from a village below Jiankou to the village of Beigou"}
+  placed_in: {value: China > Beijing, source: "https://www.beijinghikers.com/hike-in-beijing/view/2142/jiankou-great-wall-to-beigou-village-8/"}
+  use: {value: hiking route, source: "https://en.wikipedia.org/wiki/Mutianyu"}
+  access: {value: restricted, source: "https://www.beijinghikers.com/hike-in-beijing/view/2260/jiankou-zhengbei-tower-great-wall-4/", note: "no longer walked through: at Mutianyu's Tower 23 tall walls, guards and cameras bar the way in from Jiankou, by a walking club whose page sells walks for January 2027; it has given the route up and goes to Zhengbei Tower and back instead. Mutianyu is open only from Tower 1 to Tower 20 (https://www.mutianyugreatwall.com/cnInformation), and Jiankou is not open at all. China Highlights still sold the walk in December 2026"}
+  visible: something
+  picture: "Jiankou Great Wall (The Shogun).jpg"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.beijinghikers.com/hike-in-beijing/view/2260/jiankou-zhengbei-tower-great-wall-4/"
+  - "https://www.beijinghikers.com/hike-in-beijing/view/2142/jiankou-great-wall-to-beigou-village-8/"
+  - "https://www.chinahighlights.com/greatwall/section/jiankou-greatwall.htm"
+  - "https://www.mutianyugreatwall.com/cnInformation"
+  - "https://en.wikipedia.org/wiki/Mutianyu"
+  - "https://en.wikipedia.org/wiki/Jiankou"
+unmodelled: []
+notes: |
+  The walk along the ridge from the broken wall of Jiankou to the mended one of Mutianyu, one of the most popular
+  hikes on the Great Wall. It starts in a village below Jiankou with about two hours of climbing to Zhengbei
+  Tower, then goes east over the Ox Horn Edge.
+  It has steep rises and drops, and at places one walks on the very edge of an overgrown wall. Whoever sells it
+  now must end before Mutianyu or go round its wall, so ask how the day ends.
+  An older form of the walk left the wall above Mutianyu by a paved path to the village of Beigou.
+  No page read gives the day the way was walled off; the club's last report of the walk to Beigou is of 11 June
+  2025.

@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mutianyu
+ids: {wikidata: Q212610}
+statements:
+  name: Mutianyu
+  alias: [Mutianyu Great Wall, Great Wall at Mutianyu, 慕田峪长城, Mutianyu Changcheng]
+  shape: line
+  length_km: {value: 3, source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/mutianyu.htm", note: "about, the part open, towers 1 to 20; the whole section is 5.4 km. Wikipedia has 2,250 m with 22 towers"}
+  location: {lat: 40.43802, lon: 116.5619}
+  placed_in: China > Beijing
+  part_of: {value: great-wall-of-china, role: section, source: "https://en.wikipedia.org/wiki/Mutianyu"}
+  construction:
+    - {from: "0550", until: "0557", source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/mutianyu.htm", note: "the first wall here, of the Northern Qi"}
+    - {from: "1368", until: "1404", source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/mutianyu-history.htm", note: "built over the old line under the general Xu Da; the pass with its three towers was finished in 1404, Yongle 2 by the Chinese article"}
+    - {from: "1569", until: "1569", source: "https://en.wikipedia.org/wiki/Mutianyu", note: "rebuilt, under Qi Jiguang"}
+  use:
+    - {value: border defence, from: "1404", until: "1644", source: "https://en.wikipedia.org/wiki/Great_Wall_of_China", note: "the end is that of the whole wall"}
+    - {value: sight open to visitors, from: "1988-04-29", source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/mutianyu-history.htm", note: "after two years in which chosen visitors were let in (https://en.wikipedia.org/wiki/Mutianyu)"}
+  access: {value: open, source: "https://www.mutianyugreatwall.com/cnInformation", note: "read on 24 December 2026: from 16 November to 15 March 8:00-17:30; from 16 March to 15 November 7:30-18:00, Saturday and Sunday to 18:30. Booked by name up to 30 days ahead, one ticket for each passport or identity card, which opens the gate; no paper ticket. Tickets are sold until an hour before closing, and the last entry is half an hour before it. 40 yuan; half for foreign children over 6 and to 18, for Chinese undergraduates to 25 and for people from 60 from outside Beijing; Chinese children to 18 and people from 60 with Beijing's card free; under 6 free (https://www.travelchinaguide.com/china_great_wall/scene/beijing/mutianyu.htm, 9 December 2026). The shuttle bus from the car park, about 3 km, 15 yuan both ways. Cable car to Tower 14, or chairlift to Towers 5 and 6: 100 yuan one way, 140 both ways, nothing off for children or the old, under 1.2 m free. They belong to two firms and the tickets are not exchanged"}
+  closure:
+    - {from: "2026-07-10", until: "2026-07-12", source: "https://www.mutianyugreatwall.com/cnNotices", note: "for a storm; open again on the 12th at 14:00. All sights of Huairou, Miyun and Yanqing were shut then (https://english.beijing.gov.cn/latest/news/202607/t20260710_4756458.html)"}
+    - {from: "2026-08-11", until: "2026-08-13", source: "https://www.mutianyugreatwall.com/cnNotices", note: "from 18:00 on the 11th"}
+  visible: something
+  address: "Mutianyu Village, Bohai Town, Huairou District, Beijing"
+  website: "https://www.mutianyugreatwall.com"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mutianyu"
+  stood: {from: "1404", source: "https://www.travelchinaguide.com/china_great_wall/scene/beijing/mutianyu-history.htm", note: "the pass; the wall of today is mostly as it was made in 1569"}
+  picture: "Great Wall of China July 2006.JPG"
+  line: [{osm: way/85322145}, {osm: way/85322148}, {osm: way/80502613}]
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mutianyu"
+  - "https://zh.wikipedia.org/wiki/慕田峪长城"
+  - "https://de.wikipedia.org/wiki/Mutianyu"
+  - "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+  - "https://www.mutianyugreatwall.com/cnInformation"
+  - "https://www.mutianyugreatwall.com/cnNotices"
+  - "https://www.mutianyugreatwall.com/cndetailcon3407"
+  - "https://www.beijinghikers.com/hike-in-beijing/view/2260/jiankou-zhengbei-tower-great-wall-4/"
+  - "https://www.travelchinaguide.com/china_great_wall/scene/beijing/mutianyu.htm"
+  - "https://www.travelchinaguide.com/china_great_wall/scene/beijing/mutianyu-history.htm"
+  - "https://www.travelchinaguide.com/mutianyu-great-wall-toboggan-cable-car.htm"
+  - "https://news.bjd.com.cn/2026/11/06/12020404.shtml"
+  - "https://english.beijing.gov.cn/latest/news/202606/t20260630_4738683.html"
+  - "https://english.beijing.gov.cn/latest/news/202607/t20260710_4756458.html"
+unmodelled: []
+notes: |
+  A restored section in wooded hills, about 70 km from the centre, with battlements on both sides and a tower
+  about every 100 m. The pass, now Tower 4, is a rare form: three towers on one terrace.
+  The state approved its restoration in 1983: first about 2,000 m, Towers 1 to 14. A second campaign ran from 2022
+  to 2026. Its last part, the steep Hero Slope up to Tower 20, was told open again on 6 November 2026 by Beijing
+  Daily.
+  Towers 10 to 15 are lit on summer nights, in 2026 from 25 June; the visit costs 200 yuan with the bus and the
+  cable car, and bad weather calls it off, as on 25 August 2026. It is also open in the evening in the holidays of May
+  and October. The wall at Towers 16 and 17 was under repair from May 2026, by the notices of the sight.
+  One goes down by the toboggan, which has a file of its own. Beyond Tower 20 the wall is shut, and the way to
+  Jiankou is walled off.
+  A bus for visitors leaves Qianmen from 6:30 to 11:00, 80 yuan there and back; or bus 916 Express from Dongzhimen
+  to Huairou and on by H23, H24, H35 or H36.

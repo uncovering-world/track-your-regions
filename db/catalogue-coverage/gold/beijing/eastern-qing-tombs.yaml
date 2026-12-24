@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: eastern-qing-tombs
+ids: {wikidata: Q306978}
+statements:
+  name: Eastern Qing Tombs
+  alias: [Eastern Tombs of the Qing Dynasty, 清东陵, Qing Dongling]
+  shape: area
+  location: {value: {lat: 40.18578, lon: 117.64692}, source: "https://en.wikipedia.org/wiki/Eastern_Qing_tombs", note: "the Chinese article's point is 700 m further west; Wikidata's lies north-east of both"}
+  placed_in: China > Hebei > Tangshan
+  part_of: {value: imperial-tombs-of-the-ming-and-qing-dynasties, role: component, source: "https://en.wikipedia.org/wiki/Imperial_Tombs_of_the_Ming_and_Qing_Dynasties", note: "component 1004-002"}
+  construction:
+    - {from: "1663", until: "1668", source: "https://zh.wikipedia.org/wiki/清东陵", note: "Xiaoling, of the Shunzhi Emperor; mostly done in 1664"}
+    - {from: "1676", until: "1681", source: "https://zh.wikipedia.org/wiki/清东陵", note: "Jingling, of Kangxi"}
+    - {from: "1725", until: "1725", source: "https://zh.wikipedia.org/wiki/清东陵", note: "Zhaoxiling, of the Empress Dowager Xiaozhuang, out of a hall that kept her coffin"}
+    - {from: "1743", until: "1752", source: "https://zh.wikipedia.org/wiki/清东陵", note: "Yuling, of Qianlong; widened from 1755 to 1762 by the English article"}
+    - {from: "1859", until: "1866", source: "https://zh.wikipedia.org/wiki/清东陵", note: "Dingling, of Xianfeng; done in the twelfth month of 1866 after seven and a half years; the work was planned for 1858 and put off to the next year"}
+    - {from: "1873", until: "1879", source: "https://zh.wikipedia.org/wiki/清东陵", note: "the two tombs of Dingdongling, of the Empresses Dowager Ci'an and Cixi"}
+    - {from: "1875", until: "1878", source: "https://zh.wikipedia.org/wiki/清东陵", note: "Huiling, of Tongzhi"}
+    - {from: "1895", until: "1908", source: "https://zh.wikipedia.org/wiki/清东陵", note: "Cixi's own tomb pulled down and built again in gold; the page has the start and thirteen years"}
+  use:
+    - {value: burial ground of the Qing house, from: "1663", until: "1935", source: "https://zh.wikipedia.org/wiki/清东陵", note: "the last two were buried in 1935"}
+    - {value: sight open to visitors, from: "1978-01-29", source: "https://zh.wikipedia.org/wiki/清东陵", note: "the day the grave chamber of Yuling opened; Cixi's followed on 18 April 1979"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/beijing/qing_mausoleums/", note: "page of 23 July 2026: 108 yuan for all from April to October, 80 from November to March; Yuling or Dingdongling alone 60, in winter 40; free under 1.2 m and over 70. 8:30-17:00"}
+  visible: something
+  address: "Malanyu, Zunhua, Tangshan, Hebei"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Eastern_Qing_tombs"
+  stood: {from: "1664", source: "https://zh.wikipedia.org/wiki/清东陵", note: "Xiaoling, the first tomb, mostly done in the eighth month"}
+  picture: "Eastern Qing Tombs.jpg"
+  outline: {osm: way/1329598045}
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Eastern_Qing_tombs"
+  - "https://zh.wikipedia.org/wiki/清东陵"
+  - "https://en.wikipedia.org/wiki/Imperial_Tombs_of_the_Ming_and_Qing_Dynasties"
+  - "https://www.travelchinaguide.com/attraction/beijing/qing_mausoleums/"
+unmodelled:
+  - fact: "Of the Eastern Qing Tombs only six can be entered: Xiaoling, Jingling, Yuling, Zhaoxiling, Cixi's Dingdongling and the tomb of Yuling's concubines"
+    class: part-state
+    missing: "which part of a burial ground that is open is shut, where it has no file of its own"
+notes: |
+  The largest cemetery of the Qing, 125 km east of Beijing, not in Beijing but in Hebei. Five emperors lie here,
+  Shunzhi, Kangxi, Qianlong, Xianfeng and Tongzhi, with their empresses and more than a hundred concubines.
+  Two graves are the reason to come. Qianlong's Yuling is a cave of marble carved all over with Buddhas and
+  Tibetan and Sanskrit prayers. Cixi's hall is of yellow rosewood with more than 2,400 gilt dragons.
+  In June 1928 the troops of the warlord Sun Dianying, under the name of an exercise, robbed both and stripped the
+  gilding from the halls of others. He gave part of the loot as bribes and was never punished; Puyi had the bones
+  laid back. From September 1945 a local band, and by January 1946 more than a thousand people, robbed all the other
+  emperors' tombs but Shunzhi's, and most of the concubines'.
+  The great hall of Jingling burnt in 1905 and was built again; its stele pavilion burnt after lightning in 1952.
+  Some tombs of princes lie over the border in Tianjin and are not kept by the same office.
+  Coaches leave from Sihui in Beijing.
+  A national monument since 1961.

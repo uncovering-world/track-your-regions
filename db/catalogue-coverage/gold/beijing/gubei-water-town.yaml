@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gubei-water-town
+ids: {wikidata: Q54833281}
+statements:
+  name: Gubei Water Town
+  alias: [Beijing WTown, WTown, Gubeikou Water Town, 古北水镇, Gubei Shuizhen]
+  shape: area
+  location: {lat: 40.6515, lon: 117.2702}
+  placed_in: {value: China > Beijing, source: "https://www.travelchinaguide.com/attraction/beijing/gubei-water-town.htm"}
+  construction: {from: "2010", until: "2014", source: "https://www.thepaper.cn/newsDetail_forward_9270943", note: "on the ground of old villages, in the look of the last Qing years and the Republic"}
+  use: {value: holiday town, from: "2014", source: "https://www.thepaper.cn/newsDetail_forward_9270943"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/beijing/gubei-water-town.htm", note: "page of 29 September 2026: Sunday to Thursday 9:00-22:30, Friday and Saturday to 23:00; 140 yuan, 80 under 16, over 60, for students and, by the owner, for children of 1.2 to 1.5 m (https://www.wtown.com/pc/travel/question.html), free under 1.2 m; 170 with Simatai. **Free from 1 to 30 December 2026** for those who book on WeChat up to 3 days ahead, 10,000 a day; foreigners ask at the window of the visitor centre (https://www.bjnews.com.cn/detail/1796065924189309.html)"}
+  visible: something
+  address: "Gubeikou Town, Miyun District, Beijing"
+  website: "https://www.wtown.com"
+  stood: {from: "2014", source: "https://www.thepaper.cn/newsDetail_forward_9270943"}
+  picture: "Gubei Water Town 12.jpg"
+  outline: {osm: way/441960704}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.travelchinaguide.com/attraction/beijing/gubei-water-town.htm"
+  - "https://www.travelchinaguide.com/china_great_wall/scene/beijing/simatai.htm"
+  - "https://www.thepaper.cn/newsDetail_forward_9270943"
+  - "https://www.bjnews.com.cn/detail/1796065924189309.html"
+  - "https://www.wtown.com/pc/about/index.html"
+  - "https://www.wtown.com/pc/about/culture.html"
+  - "https://www.wtown.com/pc/travel/question.html"
+  - "https://cn.chinadaily.com.cn/a/202602/04/WS69832cdca310942cc499e4d0.html"
+  - "https://en.wikivoyage.org/wiki/Simatai"
+unmodelled: []
+notes: |
+  A made town, not an old one: canals, courtyard houses, workshops and inns at the foot of the Great Wall of
+  Simatai, by the owners of Wuzhen in Zhejiang. It is the way in to Simatai, whose lit wall is its evening view.
+  It covers 9 sq km with 430,000 sq m of buildings and cost 4.5 billion yuan. A distillery and a dye house show
+  their work; boats go from 80 yuan.
+  Its chief planner is Chen Xianghong, by the owner's site: a plan of the whole, so he is told here and is no
+  maker of a building.
+  At the New Year of 2026 it held lanterns, molten-iron fireworks and a drone show. A play of the soldiers of
+  Simatai, with actors in the streets, was to begin in stages in December 2026.
+  A bus leaves the hub at Wangjing West at 9:00 and 13:00 and goes back at 12:00 and 17:00; another leaves the CYTS
+  Building at Dongzhimen at 10:00 and goes back at 14:00, 48 yuan, by the guide's page on Simatai of 9 December
+  2026. Its page on the night visit still has Dongzhimen for the first.
