@@ -3,7 +3,7 @@ import { compareApproximate } from './approximateDates.js';
 import {
   bridgedStanding, comparePlaceDates, correctedMade, madeDateFrom, sameMadeDate, FURTHEST_YEARS_AHEAD, isValidPlaceDate, julianToGregorian, latestDayOnEarth,
   longGapsOf, periodsFault, positionOrder, positionsFault, conditionOrder, conditionsFault, isCondition, PLACE_RUINED, PLACE_SECULAR, samePlaceDate,
-  samePeriod, standsBy, startOrder, keyOfUse, type PlaceDate, type PlacePeriod,
+  isOpening, OPENING_PROPERTY, samePeriod, standsBy, startOrder, startWord, keyOfUse, withOpening, type PlaceDate, type PlacePeriod,
 } from './lifetime.js';
 
 const date = (year: number, rest: Partial<Omit<PlaceDate, 'year'>> = {}): PlaceDate =>
@@ -458,6 +458,37 @@ describe('a list of uses (#3133)', () => {
     expect(samePeriod(gone, { ...gone })).toBe(true);
     expect(samePeriod(gone, { ...gone, ending: 'destroyed' })).toBe(false);
     expect(samePeriod({ ...gone, ending: null }, { from: null, ended: true, until: date(1931) })).toBe(true);
+  });
+
+  it('tells a founding from an opening of the same day, and finds by its days one that does not say (#3355)', () => {
+    const since = (opening?: boolean) => ({ from: { ...date(1902), ...(opening === undefined ? {} : { opening }) }, ended: false, until: null });
+    expect(samePeriod(since(true), since(true))).toBe(true);
+    expect(samePeriod(since(true), since(false))).toBe(false);
+    expect(samePeriod(since(true), since())).toBe(true);
+    expect(samePeriod(since(), since(false))).toBe(true);
+  });
+});
+
+describe('the word for a start (#3355)', () => {
+  const stated = (property: string | null, span: PlaceDate['span'] = null) => ({ ...date(1902, { span }), property });
+
+  it('is an opening where it is stated as one, to a year at least and since 1700', () => {
+    // Galleria Borghese's 1902; Takht-e Soleyman's century is when it was made, whatever states it.
+    expect(isOpening(stated(OPENING_PROPERTY))).toBe(true);
+    expect((['decade', 'century', 'millennium'] as const).map((span) => isOpening(stated(OPENING_PROPERTY, span)))).toEqual([false, false, false]);
+    // Westminster Bridge opened in 1750. The tomb of Tughrul and the Arch of Constantine were built, though their items state an opening.
+    expect([1750, 1700, 1699, 1140, 315, -400].map((year) => isOpening({ ...date(year), property: OPENING_PROPERTY }))).toEqual([true, true, false, false, false, false]);
+    expect([isOpening(stated('P571')), isOpening(stated(null)), isOpening(null)]).toEqual([false, false, false]);
+    expect(withOpening({ from: stated(OPENING_PROPERTY), ended: false })).toEqual({ from: { ...stated(OPENING_PROPERTY), opening: true }, ended: false });
+    expect(withOpening({ from: null })).toEqual({ from: null });
+  });
+
+  it('is opened or reopened for an opening, else built, founded or, in a kind, always opened', () => {
+    const words = (of: Parameters<typeof startWord>[0]) =>
+      [startWord(of, { opening: false }), startWord(of, { opening: false }, true), startWord(of, { opening: true }), startWord(of, { opening: true }, true)];
+    expect(words('place')).toEqual(['Built', 'Rebuilt', 'Opened', 'Reopened']);
+    expect(words('founding')).toEqual(['Founded', 'Founded', 'Opened', 'Reopened']);
+    expect(words('kind')).toEqual(['Opened', 'Reopened', 'Opened', 'Reopened']);
   });
 });
 

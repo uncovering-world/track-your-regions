@@ -256,11 +256,11 @@ describe('a place its run reads as gone (#2584)', () => {
   });
 
   it("gives its card both periods of a place rebuilt: the Cathedral of Christ the Saviour's dates line (#2649)", async () => {
-    // The fixture's own place stands in for the cathedral: built 1883, destroyed on 5 December 1931, rebuilt 2000.
+    // The fixture's own place stands in for the cathedral: built 1883, destroyed on 5 December 1931, and, to read one, opened again in 2000 (#3355).
     const day = (y: number, m: number, d: number): SourcedDate => ({ ...year(y), month: m, day: d, property: 'P576' });
     await runSays(NELSON, [
       { from: year(1883), ended: true, until: day(1931, 12, 5), ending: 'destroyed', what: null },
-      { from: year(2000), ended: false, until: null, ending: null, what: null },
+      { from: { ...year(2000), property: 'P1619' }, ended: false, until: null, ending: null, what: null },
     ]);
 
     const { rows } = await pool.query<{ time: Parameters<typeof placeTimeOf>[0] }>(
@@ -268,8 +268,8 @@ describe('a place its run reads as gone (#2584)', () => {
     const at = (y: number, month: number | null = null, d: number | null = null) => ({ year: y, month, day: d, span: null, circa: false });
     expect(placeTimeOf(rows[0].time)).toEqual({
       stood: [
-        { from: at(1883), ended: true, until: at(1931, 12, 5), ending: 'destroyed' },
-        { from: at(2000), ended: false, until: null, ending: null },
+        { from: { ...at(1883), opening: false }, ended: true, until: at(1931, 12, 5), ending: 'destroyed' },
+        { from: { ...at(2000), opening: true }, ended: false, until: null, ending: null },
       ],
       sited: [],
       used: [],

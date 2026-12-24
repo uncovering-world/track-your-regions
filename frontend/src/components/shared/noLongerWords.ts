@@ -3,14 +3,14 @@
  * the mark of a place in its kind's section ("Destroyed in 1966", "Delisted
  * in 2021", "Closed in 2024", "Stood until 1505"), the section's heading, and
  * the card's dates line ("Built in 1883. Destroyed on 5 December 1931. Rebuilt
- * on 19 August 2000.", "In ruins since 22 November 1943."). A date is written to its precision, a day in the
+ * on 19 August 2000.", "Opened on 5 July 2012.", "In ruins since 22 November 1943."). A date is written to its precision, a day in the
  * reader's locale; "around" stands for circa, and a span reads as one ("the
  * 10th millennium BC"). How a standing ended is `endingWord`, over
  * `ENDING_WORDS` (`@tyr/shared/lifetime`), the one list both sides read.
  */
 
 import { readsAbout } from '@tyr/shared/dateWords';
-import { MEMBERSHIP_ENDING, periodOf, startOrder, type PlaceCondition, type PlaceEnding } from '@tyr/shared/lifetime';
+import { MEMBERSHIP_ENDING, periodOf, startOrder, startWord, type PlaceCondition, type PlaceEnding } from '@tyr/shared/lifetime';
 import { FAMOUS_PEOPLES_PLACES_KIND_ID, typeLabelOf } from '@tyr/shared/placeTypes';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 import type { ConditionMark, NoLongerMark, PlaceTime, WorkLeft } from '../../api/experiences';
@@ -68,7 +68,7 @@ function afterWord(word: string, date: EndDate): string {
  * its start is not known. A ruin is a condition of the place, never an end:
  * the place stands all that time.
  */
-export function ruinSentence(ruin: Period): string {
+export function ruinSentence(ruin: Dated): string {
   const { from, until } = ruin;
   if (!ruin.ended) return from ? `In ruins ${afterWord('since', from)}.` : 'In ruins.';
   const start = from ? ` ${afterWord('from', from)}` : '';
@@ -102,7 +102,7 @@ function readDays(year: number | null): { first: number; last: number } {
 }
 
 /** A named use or a span not in worship: its days, which the dates line weighs alike. */
-type Dated = Pick<Use, 'from' | 'ended' | 'until'>;
+type Dated = Pick<Use, 'ended' | 'until'> & { from: EndDate | null };
 
 /**
  * Whether a named use held within those days: begun by their end, or begun
@@ -294,11 +294,12 @@ export function noLongerSectionWords(
   return { heading: 'No longer listed', info: `${what} Opening this shows them on the map.` };
 }
 
-/** The sentences one list of standing periods says, under the words for its first start and a later one. */
-function standingSentences(periods: readonly Period[], first: string, again: string, ended: (p: Period) => string | null): string[] {
+/** The sentences one list of standing periods says, each start in its word (`startWord`), "Opened as an art museum" in a kind (`as`). */
+function standingSentences(periods: readonly Period[], as: string | null, ended: (p: Period) => string | null): string[] {
+  const asWhatItIs = as ? ` as ${as}` : '';
   return periods.flatMap((period, index) => {
     const out: string[] = [];
-    if (period.from) out.push(`${index === 0 ? first : again} ${whenWords(period.from)}.`);
+    if (period.from) out.push(`${startWord(as ? 'kind' : 'place', period.from, index > 0)}${asWhatItIs} ${whenWords(period.from)}.`);
     if (period.ended) {
       const sentence = ended(period);
       if (sentence) out.push(sentence);
@@ -318,6 +319,9 @@ const endsTheBuilding = (periods: readonly Period[]): boolean => {
  * standing, its uses, its ruins, and its standing in each kind it is offered
  * in, each event its own sentence. Null where the place holds no period, so
  * the card shows nothing.
+ *
+ * A start stated as an opening says so (#3355): "Opened on 5 July 2012." for
+ * The Shard, "Opened in 1902." for Galleria Borghese.
  *
  * A museum founded elsewhere says so (#3105): "Founded in 1830." Its standing
  * that starts on the founding says nothing more, since that start is the
@@ -346,12 +350,12 @@ export function datesLineParts(
   time: PlaceTime | undefined, kindNames: ReadonlyMap<number, string>, year: number | null = null,
 ): DatesPart[] | null {
   if (!time) return null;
-  const founded = time.founded ? [`Founded ${whenWords(time.founded)}.`] : [];
+  const founded = time.founded ? [`${startWord('founding', time.founded)} ${whenWords(time.founded)}.`] : [];
   // The standing's first start is the founding's, or when the museum came here, or its building's own date.
   const { arrived, stood } = besideFounding(time.founded, time.stood);
   const fromWhen = arrived && (time.stood[0].ended ? fromWords(arrived) : sinceWords(arrived));
   const here = fromWhen ? [`In this building ${fromWhen}.`] : [];
-  const own = [...here, ...standingSentences(stood, 'Built', 'Rebuilt', (period) => {
+  const own = [...here, ...standingSentences(stood, null, (period) => {
     if (period.until) return period.ending ? `${endingWord(period.ending)} ${whenWords(period.until)}.` : `Stood ${untilWords(period.until)}.`;
     return period.ending ? `${endingWord(period.ending)}.` : null;
   })];
@@ -360,7 +364,7 @@ export function datesLineParts(
   const spot = kindNames.has(FAMOUS_PEOPLES_PLACES_KIND_ID);
   const kinds = time.kinds.filter(({ periods }) => !spot || !endsTheBuilding(periods)).flatMap(({ kind_id: kindId, periods }) => {
     const as = asWhat(kindId, kindNames.get(kindId) ?? '');
-    return standingSentences(periods, `Opened as ${as}`, `Reopened as ${as}`, (period) => {
+    return standingSentences(periods, as, (period) => {
       const word = endingWord(period.ending ?? 'closed');
       return period.until ? `${word} ${whenWords(period.until)}.` : `${word}.`;
     });

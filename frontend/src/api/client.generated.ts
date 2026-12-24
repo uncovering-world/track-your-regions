@@ -4665,6 +4665,8 @@ export type PlaceTimeStoodItemFrom = {
   /** A decade, century or millennium stated by one of its years. */
   span: PlaceTimeStoodItemFromSpan;
   circa: boolean;
+  /** Whether the start is stated as an opening (#3355): The Shard opened on 5 July 2012, and Galleria Borghese in 1902. False on a start before 1700 or known to a decade or coarser. In a kind every start reads as an opening, whatever this says. */
+  opening: boolean;
 } | null;
 
 /**
@@ -4709,6 +4711,8 @@ export type PlaceTimeSitedItemPeriodFrom = {
   /** A decade, century or millennium stated by one of its years. */
   span: PlaceTimeSitedItemPeriodFromSpan;
   circa: boolean;
+  /** Whether the start is stated as an opening (#3355): The Shard opened on 5 July 2012, and Galleria Borghese in 1902. False on a start before 1700 or known to a decade or coarser. In a kind every start reads as an opening, whatever this says. */
+  opening: boolean;
 } | null;
 
 /**
@@ -4763,6 +4767,8 @@ export type PlaceTimeUsedItemFrom = {
   /** A decade, century or millennium stated by one of its years. */
   span: PlaceTimeUsedItemFromSpan;
   circa: boolean;
+  /** Whether the start is stated as an opening (#3355): The Shard opened on 5 July 2012, and Galleria Borghese in 1902. False on a start before 1700 or known to a decade or coarser. In a kind every start reads as an opening, whatever this says. */
+  opening: boolean;
 } | null;
 
 /**
@@ -4803,7 +4809,7 @@ export type PlaceTimeUsedItem = {
 };
 
 /**
- * When the institution the place is was founded, wherever it stood then (#3105): the Gemäldegalerie in 1830, in the Altes Museum. Null where the place is no institution, or its founding is not known.
+ * When the institution the place is was founded, or opened where that is what is stated (`opening`), wherever it stood then (#3105): the Gemäldegalerie in 1830, in the Altes Museum. Null where the place is no institution, or its founding is not known.
  */
 export type PlaceTimeFounded = {
   /**
@@ -4817,6 +4823,8 @@ export type PlaceTimeFounded = {
   /** A decade, century or millennium stated by one of its years. */
   span: PlaceTimeFoundedSpan;
   circa: boolean;
+  /** Whether the start is stated as an opening (#3355): The Shard opened on 5 July 2012, and Galleria Borghese in 1902. False on a start before 1700 or known to a decade or coarser. In a kind every start reads as an opening, whatever this says. */
+  opening: boolean;
 } | null;
 
 /**
@@ -4834,6 +4842,8 @@ export type PlaceTimeRuinedItemFrom = {
   /** A decade, century or millennium stated by one of its years. */
   span: PlaceTimeRuinedItemFromSpan;
   circa: boolean;
+  /** Whether the start is stated as an opening (#3355): The Shard opened on 5 July 2012, and Galleria Borghese in 1902. False on a start before 1700 or known to a decade or coarser. In a kind every start reads as an opening, whatever this says. */
+  opening: boolean;
 } | null;
 
 /**
@@ -4878,6 +4888,8 @@ export type PlaceTimeSecularItemFrom = {
   /** A decade, century or millennium stated by one of its years. */
   span: PlaceTimeSecularItemFromSpan;
   circa: boolean;
+  /** Whether the start is stated as an opening (#3355): The Shard opened on 5 July 2012, and Galleria Borghese in 1902. False on a start before 1700 or known to a decade or coarser. In a kind every start reads as an opening, whatever this says. */
+  opening: boolean;
 } | null;
 
 /**
@@ -4922,6 +4934,8 @@ export type PlaceTimeKindsItemPeriodsItemFrom = {
   /** A decade, century or millennium stated by one of its years. */
   span: PlaceTimeKindsItemPeriodsItemFromSpan;
   circa: boolean;
+  /** Whether the start is stated as an opening (#3355): The Shard opened on 5 July 2012, and Galleria Borghese in 1902. False on a start before 1700 or known to a decade or coarser. In a kind every start reads as an opening, whatever this says. */
+  opening: boolean;
 } | null;
 
 /**
@@ -4970,7 +4984,7 @@ export interface PlaceTime {
   sited: PlaceTimeSitedItem[];
   /** What it was used as and when, in time order (#3133): Hagia Sophia a mosque from 1453 until 1931 and since 2020; Göbekli Tepe in use until about 7000 BC. */
   used: PlaceTimeUsedItem[];
-  /** When the institution the place is was founded, wherever it stood then (#3105): the Gemäldegalerie in 1830, in the Altes Museum. Null where the place is no institution, or its founding is not known. */
+  /** When the institution the place is was founded, or opened where that is what is stated (`opening`), wherever it stood then (#3105): the Gemäldegalerie in 1830, in the Altes Museum. Null where the place is no institution, or its founding is not known. */
   founded: PlaceTimeFounded;
   /** When it stood in ruins, in time order, a condition and never an end (#3135): the Kaiser-Wilhelm-Gedächtniskirche since 1943. */
   ruined: PlaceTimeRuinedItem[];
@@ -7964,6 +7978,8 @@ export interface PeriodDate {
      * @nullable
      */
   statement: string | null;
+  /** On the start of a period: whether it is stated as an opening (#3355), so a founding of 1902 reads "Opened 1902". False on a start before 1700 or known to a decade or coarser. Not given on an end. */
+  opening?: boolean;
 }
 
 /**

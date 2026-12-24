@@ -150,6 +150,55 @@ export interface PlaceDate {
   circa: boolean;
 }
 
+/** Wikidata's date of official opening, as which a start read from one, or said to be one by a curator, is stored. */
+export const OPENING_PROPERTY = 'P1619';
+
+/**
+ * The first year a start reads as an opening (#3355). Westminster Bridge opened
+ * in 1750 and the Louvre in 1793, while an older place was built, though its
+ * item states an opening: the tomb of Tughrul (1140), the Selimiye Mosque (1574).
+ */
+const FIRST_OPENING_YEAR = 1700;
+
+/** Whether a place could have opened then: a day known to a year at least, as nobody opened Takht-e Soleyman in its century. */
+export const couldOpen = ({ year, span }: { year: number; span: DateSpan | null }): boolean => span === null && year >= FIRST_OPENING_YEAR;
+
+/** What says of a start whether it is an opening. */
+type StatedStart = { property: string | null; year: number; span: DateSpan | null };
+
+/**
+ * Whether a start is an opening (#3355): stated as one, of a day a place could
+ * open on (`couldOpen`). The Shard opened on 5 July 2012 and Galleria Borghese
+ * in 1902. Any other start is when the place was made, whatever states it.
+ */
+export const isOpening = (from: StatedStart | null): boolean => from?.property === OPENING_PROPERTY && couldOpen(from);
+
+/** A period as every answer gives it: beside its start's days, whether that is an opening, so that no reader compares a property. */
+export const withOpening = <D extends StatedStart, P extends { from: D | null }>(period: P & { from: D | null }) =>
+  ({ ...period, from: period.from && { ...period.from, opening: isOpening(period.from) } });
+
+/** Whose start is worded: the place's own standing, its standing in one kind, or the institution it is. */
+export type StartOf = 'place' | 'kind' | 'founding';
+
+/** The first start and a later one, in a pair for each word. */
+const START_WORDS = {
+  built: ['Built', 'Rebuilt'],
+  opened: ['Opened', 'Reopened'],
+  founded: ['Founded', 'Founded'],
+} as const;
+
+/**
+ * The one word for a start, on the card, in the curate dialog, on the review
+ * card and in the history alike (#3355): "Opened" where it is an opening, and
+ * else what the place is: a building was built, an institution founded, and a
+ * kind always opens (a museum opened in Art Museums). `again` is a later
+ * period's start: "Rebuilt", "Reopened".
+ */
+export function startWord(of: StartOf, from: { opening?: boolean } | null, again = false): string {
+  const made = of === 'founding' ? 'founded' : 'built';
+  return START_WORDS[of === 'kind' || from?.opening ? 'opened' : made][again ? 1 : 0];
+}
+
 const isWhole = (value: number | null, low: number, high: number): boolean =>
   value === null || (Number.isInteger(value) && value >= low && value <= high);
 
@@ -261,9 +310,9 @@ export function startOrder(a: { from: PlaceDate | null }, b: { from: PlaceDate |
   return left < right ? -1 : 1;
 }
 
-/** A use as it is told from another (#3133): what it says, a type, and its days as stated. */
+/** A use as it is told from another (#3133): what it says, a type, and its days as stated; and of a start, whether it is an opening. */
 interface UseShape {
-  from: PlaceDate | null;
+  from: PlaceDate & { opening?: boolean } | null;
   ended: boolean;
   until: PlaceDate | null;
   what?: string | null;
@@ -301,9 +350,16 @@ export function namesUse(use: { what?: string | null }): boolean {
  * from 1453 still open is another, and so is one from around 1453. How the
  * period a curator corrects is found from the one their form opened on
  * (#3353, ADR-0302).
+ *
+ * Whether a start is an opening is part of what a period says (#3355): readers
+ * see it as a word, so an answer on "Founded 1902" is not one on "Opened 1902",
+ * which another curator set meanwhile. It is compared where both say, so a
+ * period that does not say is found by its days.
  */
 export function samePeriod(a: UseShape, b: UseShape): boolean {
-  return keyOfUse(a) === keyOfUse(b) && (a.ending ?? null) === (b.ending ?? null);
+  const [opened, other] = [a.from?.opening, b.from?.opening];
+  return keyOfUse(a) === keyOfUse(b) && (a.ending ?? null) === (b.ending ?? null)
+    && (opened === undefined || other === undefined || opened === other);
 }
 
 /**

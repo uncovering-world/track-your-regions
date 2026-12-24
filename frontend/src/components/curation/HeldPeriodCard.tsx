@@ -20,6 +20,7 @@ import { useState } from 'react';
 import {
   Card, CardContent, Stack, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography,
 } from '@mui/material';
+import { startWord } from '@tyr/shared/lifetime';
 import { PERIOD_CONFIRM_REASON_CODES, PERIOD_REFUSE_REASON_CODES } from '@tyr/shared/curationLog';
 
 import { answerHeldPeriod, type HeldPeriod, type HeldPeriodAnswerBody } from '../../api/curation';
@@ -131,7 +132,7 @@ function listRows(held: HeldPeriod, periods: HeldPeriod['current']): DateRow[] {
 /** A later start's lines: when the place was built, and since when it is what the kind offers it as, "A memorial · since 2015". */
 function beginsRows(shape: Extract<DatesShape, { shape: 'begins' }>, role: string): { current: DateRow[]; proposed: DateRow[] } {
   const label = role.charAt(0).toUpperCase() + role.slice(1);
-  const built = shape.built ? [{ label: 'Built', when: periodDateWords(shape.built) }] : [];
+  const built = shape.built ? [{ label: startWord('place', shape.built), when: periodDateWords(shape.built) }] : [];
   return {
     current: [...built, { label, when: `since ${periodDateWords(shape.since)}` }],
     proposed: [...built, { label, when: `since ${periodDateWords(shape.from)}` }],

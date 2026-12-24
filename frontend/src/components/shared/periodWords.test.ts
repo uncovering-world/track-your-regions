@@ -11,7 +11,7 @@ describe('standingRows', () => {
       { from: on(1883), ended: true, until: on(1931, { month: 12, day: 5 }), ending: 'destroyed' },
       { from: on(2000), ended: false, until: null, ending: null },
     ];
-    expect(standingRows(periods)).toEqual([
+    expect(standingRows(periods)).toMatchObject([
       { label: 'Built', when: '1883' },
       { label: 'Destroyed', when: formatApproximateDate({ year: 1931, month: 12, day: 5 }) },
       { label: 'Rebuilt', when: '2000' },
@@ -31,6 +31,17 @@ describe('standingRows', () => {
 
 describe('placeDateRows (#3174)', () => {
   const open = (from: PeriodDate): Period => ({ from, ended: false, until: null, ending: null });
+  const opened = (year: number) => on(year, { opening: true });
+
+  it('says a start stated as an opening opened, and names the period whose start a curator may word (#3355)', () => {
+    const shard = open(opened(2012));
+    expect(placeDateRows([shard], null)).toEqual([{ label: 'Opened', when: '2012', starts: shard }]);
+    expect(placeDateRows([open(opened(1902))], opened(1902))).toEqual([{ label: 'Opened', when: '1902' }]);
+    // A century is when it was built, which no word changes; a building older than its museum was built then.
+    const century = open(on(400, { span: 'century' }));
+    expect(placeDateRows([century], null)).toEqual([{ label: 'Built', when: periodDateWords(century.from!) }]);
+    expect(placeDateRows([open(opened(1563))], on(1887))).toEqual([{ label: 'Founded', when: '1887' }, { label: 'Built', when: '1563' }]);
+  });
 
   it('reads the Gemäldegalerie, standing from its founding, as founded 1830 and never also built 1830', () => {
     expect(placeDateRows([open(on(1830))], on(1830))).toEqual([{ label: 'Founded', when: '1830' }]);
@@ -48,7 +59,7 @@ describe('placeDateRows (#3174)', () => {
   it('keeps a building older than the founding as built, and a place with no founding as its standing alone', () => {
     // The Uffizi's building of 1560, beside a gallery founded in 1581.
     expect(placeDateRows([open(on(1560))], on(1581))).toEqual([{ label: 'Founded', when: '1581' }, { label: 'Built', when: '1560' }]);
-    expect(placeDateRows([open(on(1560))], null)).toEqual([{ label: 'Built', when: '1560' }]);
+    expect(placeDateRows([open(on(1560))], null)).toMatchObject([{ label: 'Built', when: '1560' }]);
   });
 });
 

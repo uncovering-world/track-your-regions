@@ -14,7 +14,7 @@
  */
 
 import { readsAbout } from '@tyr/shared/dateWords';
-import type { PlaceEnding } from '@tyr/shared/lifetime';
+import { comparePlaceDates, isOpening, startWord, type PlaceEnding } from '@tyr/shared/lifetime';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 import type { EndDate, MisfitFacts } from '../../db/visits.js';
 import type { Refused } from '../../db/visitWriter.js';
@@ -32,6 +32,15 @@ const PLACE_ENDED: Record<PlaceEnding, string> = {
   destroyed: 'was destroyed', demolished: 'was demolished', removed: 'was removed', collapsed: 'collapsed', closed: 'closed',
 };
 
+/**
+ * How a standing began, as the verb after the place's name: "was built", "opened", "was rebuilt", "reopened". A
+ * start before the museum was founded is its building's, built and not opened, as the card says it (`besideFounding`).
+ */
+function begun({ from, property = null, founded = null }: NonNullable<MisfitFacts['begins']>, again: boolean): string {
+  const opening = isOpening({ ...from, property }) && (!founded || comparePlaceDates(from, founded) >= 0);
+  return `${opening ? '' : 'was '}${startWord('place', { opening }, again).toLowerCase()} ${whenWords(from)}`;
+}
+
 /** Why the place did not stand on the trip's days: "Nelson's Pillar was destroyed on 8 March 1966." */
 function placeWords(facts: MisfitFacts): string {
   const { place, ended, begins } = facts;
@@ -40,10 +49,11 @@ function placeWords(facts: MisfitFacts): string {
     : `stood until ${bareWords(ended.until)}`);
   // A trip may be dated up to next year, so the place may stand again only after today.
   if (end && begins?.ahead) return `${place} ${end}. It opens again ${whenWords(begins.from)}.`;
-  if (end && begins) return `${place} ${end} and ${end.startsWith('was ') ? '' : 'was '}rebuilt ${whenWords(begins.from)}.`;
+  // One "was" is enough: "was destroyed in 1931 and rebuilt in 2000".
+  if (end && begins) return `${place} ${end} and ${end.startsWith('was ') ? begun(begins, true).replace(/^was /, '') : begun(begins, true)}.`;
   if (end) return `${place} ${end}.`;
   if (begins?.ahead) return `${place} has not opened yet. It opens ${whenWords(begins.from)}.`;
-  if (begins) return `${place} was built ${whenWords(begins.from)}.`;
+  if (begins) return `${place} ${begun(begins, false)}.`;
   return `${place} did not stand then.`;
 }
 

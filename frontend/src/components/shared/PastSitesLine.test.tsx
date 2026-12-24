@@ -11,7 +11,7 @@ const auth = vi.hoisted(() => ({ isAuthenticated: true }));
 vi.mock('../../hooks/useAuth', () => ({ useAuth: () => auth }));
 
 const TODAY: [number, number] = [58.38, 37.8739];
-const day = (year: number, month: number | null = null, d: number | null = null) => ({ year, month, day: d, span: null as 'decade' | null, circa: false });
+const day = (year: number, month: number | null = null, d: number | null = null) => ({ year, month, day: d, span: null as 'decade' | null, circa: false, opening: false });
 const site = (from: number | null, until: number | null, at = { longitude: 58.38, latitude: 37.9369 }) => ({
   period: { from: from === null ? null : day(from), ended: true, until: until === null ? null : day(until), ending: null },
   at,
@@ -85,7 +85,7 @@ describe('PastSitesLine', () => {
   });
 
   it('names an end stated as a decade as the decade, and shows the site in a year before it', () => {
-    const decade = { ...site(1900, 1960), period: { ...site(1900, 1960).period, until: { year: 1960, month: null, day: null, span: 'decade' as const, circa: false } } };
+    const decade = { ...site(1900, 1960), period: { ...site(1900, 1960).period, until: { ...day(1960), span: 'decade' as const } } };
     render(<PastSitesLine details={arch([decade])} />);
     expect(screen.getByText(/Stood 7 km north of here until the 1960s\./)).toBeInTheDocument();
     expect(seenInYear(decade)).not.toBeNull();

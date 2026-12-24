@@ -30,6 +30,15 @@ describe('why a date does not fit (#2653)', () => {
     }))).toBe('Cathedral of Christ the Saviour was destroyed on 5 December 1931 and rebuilt in 2000.');
     expect(misfitWords(facts({ place: 'Sydney Opera House', begins: { from: day(1973), ahead: false } })))
       .toBe('Sydney Opera House was built in 1973.');
+    // A start stated as an opening is worded as the card words it (#3355).
+    const opened = { from: day(2012, 7, 5), property: 'P1619', ahead: false };
+    expect(misfitWords(facts({ place: 'The Shard', begins: opened }))).toBe('The Shard opened on 5 July 2012.');
+    // A museum in a railway station of 1900: the station's own opening is its building's, as the card reads.
+    const station = { from: day(1900), property: 'P1619', ahead: false };
+    expect(misfitWords(facts({ place: 'Musée d\'Orsay', begins: { ...station, founded: day(1986) } }))).toBe('Musée d\'Orsay was built in 1900.');
+    expect(misfitWords(facts({ place: 'Musée d\'Orsay', begins: { ...station, founded: day(1900) } }))).toBe('Musée d\'Orsay opened in 1900.');
+    expect(misfitWords(facts({ place: 'The Globe', ended: { until: day(1644), ending: 'demolished' }, begins: opened })))
+      .toBe('The Globe was demolished in 1644 and reopened on 5 July 2012.');
     expect(misfitWords(facts({ ended: { until: day(1960, null, null, { span: 'decade' }), ending: null } })))
       .toBe("Nelson's Pillar stood until the 1960s.");
     expect(misfitWords(facts({ ended: { until: day(1966, null, null, { circa: true }), ending: 'removed' } })))

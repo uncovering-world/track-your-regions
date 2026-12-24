@@ -13,7 +13,7 @@
  * to another.
  */
 
-import { samePeriod } from '@tyr/shared/lifetime';
+import { samePeriod, withOpening } from '@tyr/shared/lifetime';
 import { DATED_FACTS, type DatedFact } from '@tyr/shared/datedFacts';
 import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
@@ -82,7 +82,7 @@ export async function getDatedFacts(
     return {
       fact,
       ...(kind ? { of: await shownKind(experienceId, caller, kind) } : {}),
-      periods: await Promise.all(periods.map(async ({ from, ended, until, ending, what, by }) => ({
+      periods: await Promise.all(periods.map(withOpening).map(async ({ from, ended, until, ending, what, by }) => ({
         from, ended, until, ending, ...(what ? { what } : {}), ...(by ? { source: await rule.whose(pool, by) } : {}),
       }))),
       source: await rule.whose(pool, held),

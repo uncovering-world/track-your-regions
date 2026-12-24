@@ -587,7 +587,9 @@ export function misfitFactsSql(place: string, link: string, firstDay: string, la
                  WHERE pe.experience_id = mf.at AND pe.kind_id IS NULL AND ${stoodPeriodSql('pe')}
                    AND pe.ended AND pe.until_last < ${firstDay}
                  ORDER BY pe.until_last DESC LIMIT 1),
-      'begins', (SELECT json_build_object('from', ${periodEndJsonSql('pb', 'from')},
+      'begins', (SELECT json_build_object('from', ${periodEndJsonSql('pb', 'from')}, 'property', pb.from_property,
+                                          'founded', (SELECT ${periodEndJsonSql('pf', 'from')} FROM place_periods pf
+                                                       WHERE pf.experience_id = mf.at AND pf.says = 'founded' AND pf.from_year IS NOT NULL LIMIT 1),
                                           'ahead', pb.from_first > current_day_index())
                    FROM place_periods pb
                   WHERE pb.experience_id = mf.at AND pb.kind_id IS NULL AND ${stoodPeriodSql('pb')}
@@ -637,7 +639,8 @@ export interface MisfitFacts {
   place: string;
   work: string | null;
   ended: { until: EndDate; ending: PlaceEnding | null } | null;
-  begins: { from: EndDate; ahead: boolean } | null;
+  /** `property` says whether a place opened then (`isOpening`), and `founded` when its institution was founded; a region's has neither. */
+  begins: { from: EndDate; property?: string | null; founded?: EndDate | null; ahead: boolean } | null;
   left: { until: EndDate; ending: LinkEnding | null } | null;
   came: { from: EndDate } | null;
   closure: { from: EndDate; until: EndDate | { year: null }; ongoing: boolean; ahead: boolean } | null;

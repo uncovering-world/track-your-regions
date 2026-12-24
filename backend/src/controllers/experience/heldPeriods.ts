@@ -72,7 +72,7 @@ import {
 } from '@tyr/shared/curationLog';
 import {
   comparePlaceDates, latestDayOnEarth, longGapsOf, isCondition, periodsFault, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, PLACE_USED, namesUse, samePeriod,
-  startOrder, keyOfUse, type PeriodSays, type PlaceCondition,
+  startOrder, keyOfUse, withOpening, type PeriodSays, type PlaceCondition,
 } from '@tyr/shared/lifetime';
 import { addableUses } from '@tyr/shared/placeTypes';
 import { objectContextSelectSql } from './reviewQueueContext.js';
@@ -114,7 +114,7 @@ export interface HeldPeriodsContext {
  * what the source says, each in time order.
  */
 export async function queryHeldPeriods(ids: number[], ctx: HeldPeriodsContext): Promise<QueryResult> {
-  return pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
+  const read = await pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
     SELECT e.id, m.external_id, e.name, m.id AS membership_id, m.kind_id, kd.name AS kind_name, m.type AS kind_type,
            ${lifecycleSelectSql()}, ${objectContextSelectSql()},
            'held-periods' AS kind, NULL::jsonb AS proposed, NULL::int AS sync_log_id,
@@ -151,6 +151,10 @@ export async function queryHeldPeriods(ids: number[], ctx: HeldPeriodsContext): 
       AND ${ctx.membershipScopeFilter}
     ORDER BY e.id, kd.display_priority, l.of_membership, l.says
   `, [...ctx.params, ids]);
+  for (const { held_period: held } of read.rows) {
+    for (const list of ['current', 'proposed', 'placeStood']) held[list] = held[list].map(withOpening);
+  }
+  return read;
 }
 
 type HeldPeriodAnswer = z.output<typeof heldPeriodAnswerBodySchema>;

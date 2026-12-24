@@ -12,7 +12,7 @@ import { DatesLine } from './DatesLine';
 import { forgetPastYear, showYear } from './pastYear';
 
 type Day = NonNullable<PlaceTime['used'][number]['from']>;
-const on = (year: number): Day => ({ year, month: null, day: null, span: null, circa: false });
+const on = (year: number): Day => ({ year, month: null, day: null, span: null, circa: false, opening: false });
 const usedAs = (from: number, until: number | null, what: string) =>
   ({ from: on(from), ended: until !== null, until: until === null ? null : on(until), ending: null, what, useClass: 'Q1' });
 const HAGIA_SOPHIA: PlaceTime = {
