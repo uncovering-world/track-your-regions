@@ -49,8 +49,27 @@ export function renewed(result: SessionStarted | RefreshFailed): result is Sessi
   return !('failed' in result);
 }
 
+/** How long a tab waits for another's renewal. */
+const RENEWAL_WAIT_MS = 10_000;
+
 /**
- * Centralized token refresh — deduplicates concurrent calls across the entire app.
+ * Runs `renew` in one tab of the browser at a time. The tabs share the refresh
+ * cookie and each token renews once, so of two tabs renewing together the
+ * second would send a used one, which the server reads as a theft and ends the
+ * session in both. Waiting its turn, it sends the cookie the first was given.
+ * The wait has an end, so a request that stalls in one tab does not hold the
+ * others: a tab that gave up reads as one the server did not answer. Only the
+ * wait is cut short, since a renewal under way may already have spent the token.
+ * A page without the lock (one not served over HTTPS) renews as it did.
+ */
+async function oneTabAtATime<T>(renew: () => Promise<T>): Promise<T> {
+  const locks = (navigator as Partial<Navigator>).locks;
+  return locks ? locks.request('tyr-session-renewal', { signal: AbortSignal.timeout(RENEWAL_WAIT_MS) }, renew) : renew();
+}
+
+/**
+ * Centralized token refresh — deduplicates concurrent calls across the entire app,
+ * and takes its turn among the browser's tabs (`oneTabAtATime`).
  * Both apiFetch and useAuth must use this to prevent token rotation race conditions
  * (concurrent refreshes trigger reuse detection which revokes the entire token family).
  */
@@ -59,11 +78,11 @@ export async function refreshSession(): Promise<SessionStarted | RefreshFailed> 
 
   pendingRefresh = (async (): Promise<SessionStarted | RefreshFailed> => {
     try {
-      const response = await fetch(`${API_URL}/api/auth/refresh`, {
+      const response = await oneTabAtATime(() => fetch(`${API_URL}/api/auth/refresh`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
-      });
+      }));
       if (response.ok) {
         // The session the refresh cookie renewed, held to SessionStarted on the server.
         const data = await response.json() as SessionStarted;
