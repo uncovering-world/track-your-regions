@@ -13,6 +13,7 @@
     "cusco-region",
     "dakar",
     "delhi",
+    "havana",
     "istanbul",
     "kyoto",
     "lisbon",
@@ -25,8 +26,8 @@
   ],
   "causes": {
     "missing-famous-peoples-places": {
-      "facts": 47,
-      "subjects": 47,
+      "facts": 49,
+      "subjects": 49,
       "cities": {
         "addis-ababa": 1,
         "auckland": 2,
@@ -36,6 +37,7 @@
         "cape-town": 1,
         "dakar": 2,
         "delhi": 4,
+        "havana": 2,
         "istanbul": 5,
         "kyoto": 1,
         "lisbon": 1,
@@ -47,8 +49,8 @@
       }
     },
     "missing-works": {
-      "facts": 86,
-      "subjects": 86,
+      "facts": 90,
+      "subjects": 90,
       "cities": {
         "addis-ababa": 1,
         "auckland": 5,
@@ -60,6 +62,7 @@
         "cape-town": 1,
         "cusco-region": 3,
         "delhi": 1,
+        "havana": 4,
         "istanbul": 7,
         "kyoto": 18,
         "lisbon": 5,
@@ -71,8 +74,8 @@
       }
     },
     "missing-art-museums": {
-      "facts": 152,
-      "subjects": 152,
+      "facts": 160,
+      "subjects": 160,
       "cities": {
         "addis-ababa": 2,
         "auckland": 4,
@@ -85,6 +88,7 @@
         "cusco-region": 4,
         "dakar": 6,
         "delhi": 4,
+        "havana": 8,
         "istanbul": 8,
         "kyoto": 7,
         "lisbon": 10,
@@ -97,8 +101,8 @@
       }
     },
     "missing-places-of-worship": {
-      "facts": 85,
-      "subjects": 85,
+      "facts": 91,
+      "subjects": 91,
       "cities": {
         "addis-ababa": 7,
         "bali": 16,
@@ -110,6 +114,7 @@
         "cusco-region": 5,
         "dakar": 3,
         "delhi": 6,
+        "havana": 6,
         "istanbul": 3,
         "kyoto": 5,
         "mexico-city": 10,
@@ -138,8 +143,8 @@
       }
     },
     "missing-squares-and-streets": {
-      "facts": 72,
-      "subjects": 72,
+      "facts": 83,
+      "subjects": 83,
       "cities": {
         "addis-ababa": 3,
         "auckland": 3,
@@ -150,6 +155,7 @@
         "cape-town": 7,
         "dakar": 3,
         "delhi": 5,
+        "havana": 11,
         "istanbul": 2,
         "kyoto": 2,
         "lisbon": 6,
@@ -162,8 +168,8 @@
       }
     },
     "missing-monuments-and-public-art": {
-      "facts": 53,
-      "subjects": 53,
+      "facts": 66,
+      "subjects": 66,
       "cities": {
         "addis-ababa": 3,
         "auckland": 4,
@@ -175,6 +181,7 @@
         "cusco-region": 2,
         "dakar": 2,
         "delhi": 8,
+        "havana": 13,
         "istanbul": 1,
         "lisbon": 3,
         "mexico-city": 5,
@@ -185,30 +192,32 @@
       }
     },
     "missing-bridges": {
-      "facts": 7,
-      "subjects": 7,
+      "facts": 8,
+      "subjects": 8,
       "cities": {
         "addis-ababa": 1,
         "bali": 1,
+        "havana": 1,
         "moscow": 1,
         "sydney": 4
       }
     },
     "missing-towers": {
-      "facts": 7,
-      "subjects": 7,
+      "facts": 8,
+      "subjects": 8,
       "cities": {
         "bangkok": 1,
         "cape-town": 1,
         "delhi": 1,
+        "havana": 1,
         "istanbul": 1,
         "moscow": 2,
         "sydney": 1
       }
     },
     "missing-kinds": {
-      "facts": 3182,
-      "subjects": 3182,
+      "facts": 3319,
+      "subjects": 3319,
       "cities": {
         "addis-ababa": 88,
         "auckland": 205,
@@ -222,6 +231,7 @@
         "cusco-region": 63,
         "dakar": 87,
         "delhi": 146,
+        "havana": 137,
         "istanbul": 175,
         "kyoto": 135,
         "lisbon": 189,
@@ -252,8 +262,8 @@
       }
     },
     "name-is-the-wikidata-label": {
-      "facts": 167,
-      "subjects": 167,
+      "facts": 169,
+      "subjects": 169,
       "cities": {
         "addis-ababa": 2,
         "auckland": 4,
@@ -267,6 +277,7 @@
         "cusco-region": 4,
         "dakar": 2,
         "delhi": 12,
+        "havana": 2,
         "istanbul": 14,
         "kyoto": 52,
         "lisbon": 7,
@@ -279,8 +290,8 @@
       }
     },
     "facts-only-the-article-states": {
-      "facts": 1736,
-      "subjects": 744,
+      "facts": 1757,
+      "subjects": 754,
       "cities": {
         "addis-ababa": 19,
         "auckland": 14,
@@ -294,6 +305,7 @@
         "cusco-region": 47,
         "dakar": 12,
         "delhi": 76,
+        "havana": 21,
         "istanbul": 171,
         "kyoto": 98,
         "lisbon": 114,
@@ -306,8 +318,8 @@
       }
     },
     "ground-held-as-a-point": {
-      "facts": 994,
-      "subjects": 618,
+      "facts": 999,
+      "subjects": 623,
       "cities": {
         "addis-ababa": 7,
         "auckland": 2,
@@ -321,6 +333,7 @@
         "cusco-region": 20,
         "dakar": 6,
         "delhi": 50,
+        "havana": 5,
         "istanbul": 89,
         "kyoto": 129,
         "lisbon": 38,
@@ -387,8 +400,8 @@
       }
     },
     "kinds-of-a-place": {
-      "facts": 104,
-      "subjects": 104,
+      "facts": 105,
+      "subjects": 105,
       "cities": {
         "addis-ababa": 1,
         "bali": 1,
@@ -399,6 +412,7 @@
         "cape-town": 1,
         "cusco-region": 1,
         "delhi": 8,
+        "havana": 1,
         "istanbul": 8,
         "kyoto": 4,
         "lisbon": 9,
@@ -411,8 +425,8 @@
       }
     },
     "type-within-the-kind": {
-      "facts": 52,
-      "subjects": 52,
+      "facts": 53,
+      "subjects": 53,
       "cities": {
         "addis-ababa": 2,
         "auckland": 1,
@@ -423,6 +437,7 @@
         "cape-town": 2,
         "cusco-region": 3,
         "dakar": 1,
+        "havana": 1,
         "istanbul": 3,
         "kyoto": 5,
         "lisbon": 5,
@@ -444,8 +459,8 @@
       }
     },
     "pin-of-a-ground": {
-      "facts": 193,
-      "subjects": 193,
+      "facts": 199,
+      "subjects": 199,
       "cities": {
         "addis-ababa": 1,
         "auckland": 2,
@@ -458,6 +473,7 @@
         "cusco-region": 10,
         "dakar": 1,
         "delhi": 6,
+        "havana": 6,
         "istanbul": 7,
         "kyoto": 21,
         "lisbon": 15,
@@ -491,8 +507,8 @@
       }
     },
     "another-acceptable-value": {
-      "facts": 400,
-      "subjects": 333,
+      "facts": 406,
+      "subjects": 339,
       "cities": {
         "addis-ababa": 3,
         "bali": 8,
@@ -505,6 +521,7 @@
         "cusco-region": 16,
         "dakar": 2,
         "delhi": 24,
+        "havana": 6,
         "istanbul": 37,
         "kyoto": 9,
         "lisbon": 17,
@@ -530,8 +547,8 @@
       }
     },
     "no-page-of-its-own": {
-      "facts": 124,
-      "subjects": 123,
+      "facts": 126,
+      "subjects": 125,
       "cities": {
         "addis-ababa": 1,
         "auckland": 1,
@@ -544,6 +561,7 @@
         "cusco-region": 6,
         "dakar": 1,
         "delhi": 8,
+        "havana": 2,
         "istanbul": 4,
         "kyoto": 2,
         "lisbon": 5,
@@ -596,5 +614,5 @@
       }
     }
   },
-  "without_cause": 29
+  "without_cause": 31
 }
