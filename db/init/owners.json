@@ -1099,7 +1099,7 @@
    "table": "person_portraits",
    "writer": "db/personPortraitWriter.ts",
    "reader": "controllers/experience/personPortraits.ts",
-   "when": "the end of a run of either source of Famous people's places: the picture of each person a place names, where it differs, and the row of a person without one or whom no place names any more"
+   "when": "the end of a run of either source of Famous people's places: the picture of each person a place names, where it differs, and the row of a person without one or whom no place names any more, never a curator's; and a curator's choice, or its return to the runs, under the lock of the place it is made from"
   },
   {
    "table": "experience_time_proposals",
