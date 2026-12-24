@@ -151,6 +151,9 @@ export const OPEN_PLACE = '#c0563f';
  */
 export const PIN = { place: '#20241f', been: '#2e9b57' } as const;
 
+/** One of a crowded country's lesser-known places, until the map comes closer (`leadingPins`): there, and behind the ink. */
+export const SPECK = '#7d8079';
+
 /**
  * A place drawn as its own outline or line, which has no ring to stand on and so takes the ground's
  * colours. The two are three to one apart in lightness in either theme, as a pin's are, so a reader

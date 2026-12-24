@@ -9,7 +9,7 @@
  *
  * The pin, the highlight and the hover ring are not declared here
  * but in `scene.ts`, which Discover draws from as well (#1132). What this file
- * adds to them is Map mode's own: the heatmap they cross-fade with. The extent
+ * adds to them is the heat from afar, and the cross-fade with it on the world map and the queue's. The extent
  * outline is Map mode's alone and stays here whole.
  */
 
@@ -180,7 +180,8 @@ export const MARKER_FADE_IN: ExpressionSpecification = ['interpolate', ['linear'
   MARKER_FADE_START, 0, HEATMAP_MAX_ZOOM, 1];
 
 /**
- * The scene's pin (`scene.ts`), plus what only this map has: the cross-fade
+ * The scene's pin (`scene.ts`), plus what a map with a heat under it needs, the
+ * world's and the curator's queue (a region's draws the scene's as it is): the cross-fade
  * with the heatmap, as a `minzoom` at the start of the band and an opacity ramp
  * across it. Everything else — colour, radius, stroke — is the scene's, and
  * Discover draws the same definition.

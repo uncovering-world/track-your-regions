@@ -1,5 +1,5 @@
 /**
- * ExperienceMarkers - experience density and markers on the shared react-map-gl Map.
+ * ExperienceMarkers - a region's places on the shared react-map-gl Map.
  *
  * Uses react-map-gl's declarative <Source> and <Layer> components.
  *
@@ -14,7 +14,9 @@
  *   exp-markers   — a marker per in-region place, one for a point two listed
  *                   objects show, or one at a place's own coordinate while the
  *                   batch holds none of its points (never for an object made of
- *                   parts); drawn from HEATMAP_MAX_ZOOM
+ *                   parts); on a crowded map the lesser-known are specks until
+ *                   it comes closer, and the heat stands for them from afar
+ *                   (`leadingPins`)
  *   exp-heat      — the same places and those a cut list has no row for, each
  *                   weighing one; the heat below HEATMAP_MAX_ZOOM (`heatFeatures`)
  *   exp-highlight  — what the selected experience *shows* (`shownPlacesFor()`):
@@ -50,13 +52,16 @@ import { ownPoint } from '../utils/placePosition';
 import {
   SOURCE_MARKERS, SOURCE_HIGHLIGHT, SOURCE_HOVER, SOURCE_EXTENT,
   EMPTY_FC, buildPointHoverData, buildPointsHoverData,
-  heatmapLayer, markerLayer, SOURCE_HEAT,
+  heatmapLayer, onGround, placesInHeat, SOURCE_HEAT,
   hoverGlowLayer, hoverRingLayer, highlightRingLayer, highlightPointLayer,
-  extentFillLayer, extentLineLayer, onGround, placesInHeat,
+  extentFillLayer, extentLineLayer,
 } from './experienceMarkers/layers';
 import { usePastYear } from './shared/pastYear';
 import { heatFeatures } from './experienceMarkers/heatFeatures';
 import { buildHighlightData, buildMarkerFeatures, groundPinPlace } from './experienceMarkers/scene';
+import { bestFirst } from './ExperienceList/wallRows';
+import { sceneMarkerLayer } from './experienceMarkers/scene';
+import { leadingPins } from './experienceMarkers/leadingPins';
 import { useMarkerInteractions } from './experienceMarkers/useMarkerInteractions';
 import { useExtentLayer } from './experienceMarkers/useExtentLayer';
 import { usePassesFilter, useShownPlaces } from '../hooks/useShownPlaces';
@@ -271,6 +276,11 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     drawnAsItself,
   });
 
+  // Ranked as the list is, so the two open on the same places.
+  const leading = useMemo(
+    () => leadingPins(markers, bestFirst(shownPlaces, placeFilter.kindId)), [markers, shownPlaces, placeFilter.kindId],
+  );
+
   // Keep a ref so map callbacks can access the latest markers
   const markersRef = useRef(markers);
   markersRef.current = markers;
@@ -284,7 +294,8 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
       ? markers.filter(m => !m.experienceIds.includes(selectedExperienceId))
       : markers,
     isPinTicked,
-  ), [markers, selectedExperienceId, isPinTicked]);
+    leading,
+  ), [markers, selectedExperienceId, isPinTicked, leading]);
 
   /**
    * The places an object shows on the map, or `null` for "draw its own point":
@@ -449,10 +460,8 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
       longitude: marker.longitude,
       latitude: marker.latitude,
     });
-    // Straight onto the object's own points. With the source unclustered there is
-    // no aggregate standing in for them and nothing to resolve asynchronously, so
-    // the rings land where the markers are whether or not they are currently
-    // drawn — below HEATMAP_MAX_ZOOM the heat is what shows there instead.
+    // Straight onto the object's own points: with the source unclustered there is
+    // no aggregate standing in for them and nothing to resolve asynchronously.
     // A pin standing for its ground is ringed only while it is drawn (#2772).
     setHoverData(buildPointsHoverData(objectMarkers.map(m => ({
       coordinates: [m.longitude, m.latitude] as [number, number],
@@ -565,8 +574,8 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
           the outline answers for itself. */}
       <GroundChooser map={mapRef?.getMap()} open={openGround} choose={chooseGround} />
 
-      {/* The heat below the threshold, the markers above it. Points of its own:
-          it counts a place once and also those the list has no row for. */}
+      {/* The heat from afar, under the pins. Points of its own: it counts a
+          place once and also those the list has no row for. */}
       <Source id={SOURCE_HEAT} type="geojson" data={heatGeoJson}>
         <Layer {...onGround(heatmapLayer, mode, heatPlaces)} />
       </Source>
@@ -576,7 +585,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
         type="geojson"
         data={markersGeoJson}
       >
-        <Layer {...markerLayer} />
+        <Layer {...sceneMarkerLayer} />
       </Source>
 
       {/* Highlight source — selected experience locations (red dots/rings) */}

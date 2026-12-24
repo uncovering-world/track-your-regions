@@ -17,11 +17,11 @@
  * into the other's.
  */
 
-import type { CircleLayerSpecification } from 'maplibre-gl';
+import type { CircleLayerSpecification, ExpressionSpecification } from 'maplibre-gl';
 import type { HeldGround } from '../../api/experiences';
 import type { MarkerData } from './buildMarkers';
 import { UNTIL_ITS_GROUND } from './groundLayers';
-import { HOVERED_PLACE, OPEN_PLACE, PIN } from '../../theme/tokens';
+import { HOVERED_PLACE, OPEN_PLACE, PIN, SPECK } from '../../theme/tokens';
 
 /** The three GeoJSON sources the scene is drawn from, by role. */
 export const SCENE_SOURCES = {
@@ -41,6 +41,9 @@ export const LAYER_HIGHLIGHT_POINT = 'exp-highlight-point';
 
 // ── Layers ──
 
+/** The pin of one of a long list's lesser-known places (`buildMarkerFeatures`). */
+const MINOR: ExpressionSpecification = ['==', ['get', 'minor'], true];
+
 /**
  * One pin per place, until the place is drawn as its outline or line
  * (`UNTIL_ITS_GROUND`, `groundLayers.ts`). The source as Map mode holds it never
@@ -52,20 +55,31 @@ export const sceneMarkerLayer: CircleLayerSpecification = {
   type: 'circle',
   source: SCENE_SOURCES.markers,
   filter: UNTIL_ITS_GROUND,
-  // In a crowded centre the places the traveller has been to lie on top.
-  layout: { 'circle-sort-key': ['case', ['==', ['get', 'color'], PIN.been], 1, 0] },
+  // Where pins crowd, the places the traveller has been to lie on top, and the lesser-known under the rest.
+  layout: { 'circle-sort-key': ['case', ['==', ['get', 'color'], PIN.been], 1, MINOR, -1, 0] },
   paint: {
     // Ink, or green once the traveller has been (ADR-0314): the kind is the list's and the hover card's to say.
     //
     // A pin the source placed only roughly (#1853) is a ring in its colour
     // rather than a disc (#1912): "about here", so a traveller does not
     // navigate to it as if it were exact. The point's card says why.
-    'circle-color': ['case', ['==', ['get', 'approximate'], true], '#ffffff', ['get', 'color']],
-    // Small over a country, where hundreds stand side by side, and full size over a city.
-    'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 3.5, 8, 4.5, 11, 6],
+    'circle-color': ['interpolate', ['linear'], ['zoom'],
+      8, ['case', ['==', ['get', 'approximate'], true], '#ffffff', MINOR, SPECK, ['get', 'color']],
+      10, ['case', ['==', ['get', 'approximate'], true], '#ffffff', ['get', 'color']]],
+    // Small over a country, where hundreds stand side by side, and full size over a city. The
+    // lesser-known are specks over a country and catch up on the way in, so a country opens on
+    // the places it is known for with the rest still there. From afar, where the heat stands for
+    // them (`MARKER_FADE_START`), a speck has no size, so it neither shows nor answers the pointer.
+    'circle-radius': ['interpolate', ['linear'], ['zoom'],
+      2, ['case', MINOR, 0, 3], 4.5, ['case', MINOR, 0, 4.25], 5, ['case', MINOR, 2, 4.5], 8, ['case', MINOR, 3, 5], 11, 6],
     'circle-stroke-width': ['interpolate', ['linear'], ['zoom'],
-      5, ['case', ['==', ['get', 'approximate'], true], 2, 1], 11, ['case', ['==', ['get', 'approximate'], true], 3, 2]],
-    'circle-stroke-color': ['case', ['==', ['get', 'approximate'], true], ['get', 'color'], '#ffffff'],
+      4.5, ['case', MINOR, 0, ['==', ['get', 'approximate'], true], 2, 1.5],
+      5, ['case', ['==', ['get', 'approximate'], true], ['case', MINOR, 1, 2], MINOR, 0, 1.5], 11, ['case', ['==', ['get', 'approximate'], true], 3, 2]],
+    // A speck has no white edge: on the dark ground hundreds of them would be all edge. One placed only
+    // roughly is a small ring, as its pin is a ring, from the zoom a speck shows at.
+    'circle-stroke-color': ['interpolate', ['linear'], ['zoom'],
+      8, ['case', MINOR, SPECK, ['==', ['get', 'approximate'], true], ['get', 'color'], '#ffffff'],
+      10, ['case', ['==', ['get', 'approximate'], true], ['get', 'color'], '#ffffff']],
   },
 };
 
@@ -284,6 +298,8 @@ export function buildMarkerFeatures(
   markers: ReadonlyArray<MarkerData>,
   /** Whether the traveller has been to the place a pin stands for. */
   isBeen: (placeId: number) => boolean = () => false,
+  /** The pins drawn at full size over a country (`leadingPins`); left out where every one is. */
+  leading?: ReadonlySet<string>,
 ): GeoJSON.FeatureCollection<GeoJSON.Point> {
   return {
     type: 'FeatureCollection',
@@ -310,6 +326,8 @@ export function buildMarkerFeatures(
         name: m.locationName || m.experience.name,
         experienceName: m.experience.name,
         color: isBeen(m.locationId ?? m.experienceId) ? PIN.been : PIN.place,
+        // A place the traveller has been to is never one of the specks: it is what the map is read for.
+        ...(leading && !leading.has(m.id) && !isBeen(m.locationId ?? m.experienceId) ? { minor: true } : {}),
         // Whether the source placed the point only roughly (#1853), which the
         // pin shows as a ring rather than a disc (#1912).
         approximate: m.location?.approximate != null,

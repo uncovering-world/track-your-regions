@@ -183,6 +183,27 @@ describe('buildMarkerFeatures', () => {
     expect(ringed(sceneMarkerLayer.paint?.['circle-color'])).toBe(true);
     expect(ringed(sceneMarkerLayer.paint?.['circle-stroke-color'])).toBe(true);
   });
+
+  it('keeps a speck placed only roughly apart from an exact one: a small ring, and nothing before specks show', () => {
+    /** The value the style writes at one of its zoom stops for a speck, exact or not. */
+    const at = (name: 'circle-color' | 'circle-stroke-width' | 'circle-radius', stop: number, approximate: boolean) => {
+      const properties: Record<string, unknown> = { minor: true, approximate, color: PIN.place };
+      const read = (part: unknown): unknown => {
+        if (!Array.isArray(part)) return part;
+        if (part[0] === 'get') return properties[part[1] as string];
+        if (part[0] === '==') return read(part[1]) === read(part[2]);
+        const [, when, then, ...rest] = part;
+        if (read(when)) return read(then);
+        return read(rest.length === 1 ? rest[0] : ['case', ...rest]);
+      };
+      const stops = sceneMarkerLayer.paint![name] as unknown[];
+      return read(stops[stops.indexOf(stop, 3) + 1]);
+    };
+    expect(at('circle-color', 8, true)).not.toBe(at('circle-color', 8, false));
+    expect(at('circle-stroke-width', 5, true)).toBe(1);
+    expect(at('circle-stroke-width', 5, false)).toBe(0);
+    expect([at('circle-stroke-width', 4.5, true), at('circle-radius', 4.5, true)]).toEqual([0, 0]);
+  });
 });
 
 describe("a pin's colour", () => {
@@ -194,5 +215,11 @@ describe("a pin's colour", () => {
   it('is green for the place the traveller has been to, and ink for its neighbour of the same site (ADR-0314)', () => {
     const pins = buildMarkerFeatures([at(1187, 501), at(1187, 502), at(7, null)], id => id === 501 || id === 7).features;
     expect(pins.map(pin => pin.properties?.color)).toEqual([PIN.been, PIN.place, PIN.been]);
+  });
+
+  it('is a speck off the leading ones, unless the traveller has been there', () => {
+    const pins = [at(1, 501), at(2, 502), at(3, 503)];
+    const drawn = buildMarkerFeatures(pins, id => id === 502, new Set([pins[0].id])).features;
+    expect(drawn.map(pin => pin.properties?.minor ?? false)).toEqual([false, false, true]);
   });
 });
