@@ -90,6 +90,21 @@ describe('useNavigation world view fetching', () => {
     await waitFor(() => expect(mockFetchWorldViews).toHaveBeenCalled());
   });
 
+  it('tells a list that never came from one that is empty, and asks again when told to', async () => {
+    authState.isLoading = false;
+    mockFetchWorldViews.mockRejectedValueOnce(new Error('429'));
+    const { result } = renderHook(() => useNavigation(), { wrapper });
+
+    await waitFor(() => expect(result.current.worldViewsFailed).toBe(true));
+    expect(result.current.isLoading).toBe(false);
+
+    act(() => result.current.retryWorldViews());
+    await waitFor(() => expect(mockFetchWorldViews).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(result.current.worldViewsFailed).toBe(false);
+    expect(result.current.worldViews).toEqual([]);
+  });
+
   it('caches under a different key per identity, so one answer cannot serve another', async () => {
     // The bug this replaces: one shared key, so whichever answer arrived first
     // held the entry. Keyed by identity, an anonymous list and an admin list are

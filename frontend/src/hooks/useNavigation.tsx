@@ -45,6 +45,9 @@ interface NavigationContextType {
 
   // Loading states
   isLoading: boolean;
+  /** The list of world views was asked for and never came, so an empty `worldViews` says nothing of the server's. */
+  worldViewsFailed: boolean;
+  retryWorldViews: () => void;
   rootRegionsLoading: boolean;
 }
 
@@ -128,6 +131,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     isLoading: worldViewsQueryLoading,
     isSuccess: worldViewsLoaded,
     isFetching: worldViewsFetching,
+    isLoadingError: worldViewsFailed,
     refetch: refetchWorldViews,
   } = useQuery({
     // Keyed by who is asking, because that is what the answer depends on. One
@@ -146,6 +150,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   // A disabled query reports isLoading false, which would read as "loaded, and
   // there are none". The wait is part of loading from the UI's point of view.
   const worldViewsLoading = authLoading || worldViewsQueryLoading;
+  const retryWorldViews = useCallback(() => { void refetchWorldViews(); }, [refetchWorldViews]);
 
   // After an edit, take the tile version the database now holds (ADR-0075):
   // every write that changed a tile bumped it there, once per transaction. A
@@ -501,6 +506,8 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     tileVersion,
     invalidateTileCache,
     isLoading: worldViewsLoading,
+    worldViewsFailed,
+    retryWorldViews,
     rootRegionsLoading,
   }), [
     worldViews,
@@ -520,6 +527,8 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     tileVersion,
     invalidateTileCache,
     worldViewsLoading,
+    worldViewsFailed,
+    retryWorldViews,
     rootRegionsLoading,
   ]);
 

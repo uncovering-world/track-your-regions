@@ -21,8 +21,10 @@ const DENMARK = region(6854, 'Denmark', EUROPE.id, true);
 const PROVENCE = region(6893, "Provence-Alpes-Côte d'Azur", FRANCE.id);
 const CORSE = region(6888, 'Corse', FRANCE.id);
 
+let worldViewsFailed = false;
 vi.mock('../hooks/useNavigation', () => ({
   useNavigation: () => ({
+    worldViewsFailed,
     selectedWorldView: { id: 5, name: 'Administrative', isDefault: false },
     selectedDivision: null,
     setSelectedDivision: vi.fn(),
@@ -152,5 +154,13 @@ describe('the region list reads the visit state (#2653)', () => {
     expect(within(list).getAllByRole('menuitemcheckbox').map(item => item.textContent)).toEqual(['Sjælland', 'Syddanmark']);
     fireEvent.click(within(list).getByRole('menuitemcheckbox', { name: 'Syddanmark' }));
     expect(answerSides).toHaveBeenCalledWith(GREAT_BELT.experienceId, [6862]);
+  });
+
+  it('draws no list, and calls it empty in no words, where the list of world views never came (#3548)', () => {
+    worldViewsFailed = true;
+    const { container } = render(<RegionList />, { wrapper });
+    worldViewsFailed = false;
+
+    expect(container).toBeEmptyDOMElement();
   });
 });
