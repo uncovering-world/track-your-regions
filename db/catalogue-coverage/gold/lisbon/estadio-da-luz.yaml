@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: estadio-da-luz
+ids: {wikidata: Q7875112}
+statements:
+  name: Estádio da Luz
+  alias: [Estádio do Sport Lisboa e Benfica, Stadium of Light]
+  shape: area
+  location: {lat: 38.7527, lon: -9.1847}
+  placed_in: Portugal > Lisbon
+  construction:
+    - {from: "2003", until: "2003-10-25", source: "https://pt.wikipedia.org/wiki/Estádio_da_Luz", note: "the year of building in its infobox; beside the old stadium, which was pulled down for it"}
+    - {from: "2025-05", until: "2025-07-11", source: "https://pt.wikipedia.org/wiki/Estádio_da_Luz", note: "the stand by the pitch, the first of two stages: 68,100 seats"}
+  maker:
+    - {value: Damon Lavelle, role: architect, source: "https://en.wikipedia.org/wiki/Estádio_da_Luz"}
+    - {value: HOK Sport Venue Event, role: architect, source: "https://en.wikipedia.org/wiki/Estádio_da_Luz", note: "the firm, now Populous"}
+  use: {value: football stadium, from: "2003-10-25", source: "https://en.wikipedia.org/wiki/Estádio_da_Luz", note: "of the club Sport Lisboa e Benfica"}
+  access: {value: open, source: "https://www.slbenfica.pt/pt-pt/loja/bilhetes/estadio-e-museu", note: "on match days with a match ticket; at other times on a visit, 10:00-19:00 from 15 June to 15 September and 10:00-18:00 for the rest of the year, less on days of matches (page read in December 2026); it gives no price for the plain visit; a special one is from 17 EUR, one for children from 28.50 EUR"}
+  season_rule: {value: "no visits on 25 December and 1 January", source: "https://www.slbenfica.pt/pt-pt/loja/bilhetes/estadio-e-museu"}
+  visible: something
+  address: "Avenida Eusébio da Silva Ferreira, 1500-313 Lisboa"
+  website: "https://www.slbenfica.pt/pt-pt/instituicao/instalacoes/estadio"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Estádio_da_Luz"
+  stood: {from: "2003-10-25", source: "https://www.slbenfica.pt/pt-pt/instituicao/instalacoes/estadio", note: "the day it was opened"}
+  picture: "LuzLissabon.jpg"
+  outline: {osm: way/71229178}
+kinds:
+  sports-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Estádio_da_Luz"
+  - "https://pt.wikipedia.org/wiki/Estádio_da_Luz"
+  - "https://de.wikipedia.org/wiki/Estádio_da_Luz"
+  - "https://www.slbenfica.pt/pt-pt/instituicao/instalacoes/estadio"
+  - "https://www.slbenfica.pt/pt-pt/loja/bilhetes/estadio-e-museu"
+  - "https://www.visitlisboa.com/pt-pt/locais/museu-benfica-cosme-damiao"
+unmodelled:
+  - fact: "The first Estádio da Luz, opened on 1 December 1954, stood beside it and was pulled down when this one was built"
+    class: history
+    missing: "a place of the same name and purpose that stood on other ground before and is gone"
+notes: |
+  Benfica's stadium, the biggest in Portugal: 68,100 seats by the English article since the works that ended in July 2025, 68,118 by the club. Four steel arches hold up a clear roof that lets the sun in.
+  Luz is the name of the neighbourhood, after the church of Nossa Senhora da Luz, so Stadium of Light is arguably a mistranslation.
+  The first match was on 25 October 2003, against Nacional of Uruguay, and Benfica won 2-1. The final of Euro 2004 was played here, and those of the Champions League of 2014 and 2020.
+  A larger plan for the ground round it, the Benfica District, was shown in July 2025; if it goes on, it is to be done by the World Cup of 2030.
+  The club's museum stands outside it, with a file of its own.

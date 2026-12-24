@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: avenida-da-liberdade
+ids: {wikidata: Q790492}
+statements:
+  name: Avenida da Liberdade
+  alias: [Liberty Avenue]
+  shape: line
+  location: {lat: 38.72028, lon: -9.14583}
+  length_km: {value: 1.1, source: "https://pt.wikipedia.org/wiki/Avenida_da_Liberdade_(Lisboa)", note: "1,100 m, and about 90 m wide"}
+  placed_in: Portugal > Lisbon
+  construction:
+    - {from: "1879", until: "1886", source: "https://en.wikipedia.org/wiki/Avenida_da_Liberdade", note: "a first stretch was opened in 1882, by the German article"}
+    - {until: "1908", source: "https://pt.wikipedia.org/wiki/Avenida_da_Liberdade_(Lisboa)", note: "the monument to Pinheiro Chagas"}
+    - {until: "1931-11-22", source: "https://en.wikipedia.org/wiki/Avenida_da_Liberdade", note: "the monument to the dead of the First World War"}
+    - {until: "1936", source: "https://pt.wikipedia.org/wiki/Avenida_da_Liberdade_(Lisboa)", note: "the monument to Rosa Araújo"}
+    - {until: "1950", source: "https://pt.wikipedia.org/wiki/Avenida_da_Liberdade_(Lisboa)", note: "the statues of the writers Alexandre Herculano, Almeida Garrett and António Feliciano de Castilho"}
+    - {until: "1952", source: "https://pt.wikipedia.org/wiki/Avenida_da_Liberdade_(Lisboa)", note: "the statue of the historian Oliveira Martins"}
+    - {until: "1978", source: "https://pt.wikipedia.org/wiki/Avenida_da_Liberdade_(Lisboa)", note: "the statue of Simón Bolívar, a gift of the Portuguese of Venezuela"}
+  maker:
+    - {value: Frederico Ressano Garcia, role: designer, source: "https://en.wikipedia.org/wiki/Avenida_da_Liberdade", note: "chief engineer of the city, who designed it"}
+    - {value: Guilherme Rebelo de Andrade, role: architect, source: "https://en.wikipedia.org/wiki/Avenida_da_Liberdade", note: "of the war monument"}
+    - {value: Carlos Rebelo de Andrade, role: architect, source: "https://en.wikipedia.org/wiki/Avenida_da_Liberdade", note: "of the war monument"}
+    - {value: Maximiano Alves, role: artist, source: "https://en.wikipedia.org/wiki/Avenida_da_Liberdade", note: "sculptor of the war monument"}
+    - {value: Salvador Barata Feyo, role: artist, source: "https://pt.wikipedia.org/wiki/Avenida_da_Liberdade_(Lisboa)", note: "of the statues of Herculano and Garrett"}
+    - {value: Leopoldo de Almeida, role: artist, source: "https://pt.wikipedia.org/wiki/Avenida_da_Liberdade_(Lisboa)", note: "of the statues of Castilho and Oliveira Martins"}
+    - {value: Arturo Aguilero, role: artist, source: "https://pt.wikipedia.org/wiki/Avenida_da_Liberdade_(Lisboa)", note: "of the statue of Bolívar"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Avenida_da_Liberdade", note: "with no cars on Sundays and public holidays since 2022"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Avenida_da_Liberdade"
+  stood: {from: "1886", source: "https://en.wikipedia.org/wiki/Avenida_da_Liberdade", note: "the year it was ended"}
+  picture: "Avenida da Liberdade (22344060581) (cropped).jpg"
+  line: [{osm: way/23735325}, {osm: way/26478214}, {osm: way/96890774}, {osm: way/97684319}, {osm: way/98388893}, {osm: way/252732030}, {osm: way/307527131}, {osm: way/307527132}, {osm: way/308162565}, {osm: way/311132961}, {osm: way/311132962}, {osm: way/317022056}, {osm: way/383430787}, {osm: way/389737078}, {osm: way/389737079}, {osm: way/391640241}, {osm: way/392511597}, {osm: way/392511598}, {osm: way/392530401}, {osm: way/392530402}, {osm: way/392609650}, {osm: way/392609651}, {osm: way/392609652}, {osm: way/392609654}, {osm: way/392609655}, {osm: way/392609657}, {osm: way/392609658}, {osm: way/392609659}, {osm: way/392609661}, {osm: way/396435978}, {osm: way/827927989}, {osm: way/895177135}, {osm: way/974875592}, {osm: way/1010727123}, {osm: way/1010727124}, {osm: way/1010727127}, {osm: way/1010740763}, {osm: way/1010741446}, {osm: way/1010789433}, {osm: way/1010789434}, {osm: way/1010789868}, {osm: way/1010789869}, {osm: way/1010790868}, {osm: way/1010790869}, {osm: way/1010790870}, {osm: way/1233474520}, {osm: way/1233474523}, {osm: way/1340898804}, {osm: way/1340898805}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Avenida_da_Liberdade"
+  - "https://pt.wikipedia.org/wiki/Avenida_da_Liberdade_(Lisboa)"
+  - "https://de.wikipedia.org/wiki/Avenida_da_Liberdade_(Lissabon)"
+unmodelled:
+  - fact: "The Passeio Público, a walled public garden of 1764 by Reinaldo Manuel, lay where the lower avenue is until 1879"
+    class: history
+    missing: "a place that stood on the same ground before and is gone"
+  - fact: "The monuments to Pinheiro Chagas and Rosa Araújo are by Costa Motta, by the Portuguese article, which does not say whether it means the uncle or the nephew, both sculptors"
+    class: attributed-maker
+    missing: "a maker who is one of two people of one name"
+notes: |
+  The boulevard from Praça dos Restauradores up to the Marquês de Pombal, made after the Champs-Élysées in Paris, with trees, fountains and pavements laid in patterns. Shops of luxury brands line it today.
+  On the night of 12 to 13 June, the eve of Saint Anthony, the city's quarters march down it against each other for the best marcha.
+  It took the place of the Passeio Público, whose walls King João VI had taken down in 1821. Its two statues of the rivers Tagus and Douro still stand on the avenue.
+  It has been protected as a group of public interest since 18 June 2013.
+  The Portuguese article also gives 1879 to 1882 for the building. Many of the first houses made way for offices and hotels.

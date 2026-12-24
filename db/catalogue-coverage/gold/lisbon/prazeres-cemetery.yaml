@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: prazeres-cemetery
+ids: {wikidata: Q976850}
+statements:
+  name: Prazeres Cemetery
+  alias: [Cemitério dos Prazeres, Cemitério Ocidental de Lisboa, Museu - Cemitério dos Prazeres]
+  shape: area
+  location: {lat: 38.71402, lon: -9.16999}
+  placed_in: Portugal > Lisbon
+  within: {value: estrela, source: "https://en.wikipedia.org/wiki/Prazeres_Cemetery"}
+  founded: {from: "1833", source: "https://en.wikipedia.org/wiki/Prazeres_Cemetery", note: "after an outbreak of cholera"}
+  construction: {from: "1833", until: "1833", source: "https://pt.wikipedia.org/wiki/Cemitério_dos_Prazeres"}
+  maker:
+    - {value: Domingos Parente da Silva, role: architect, source: "https://pt.wikipedia.org/wiki/Cemitério_dos_Prazeres", note: "of the gate"}
+    - {value: Antonio Canova, role: artist, source: "https://pt.wikipedia.org/wiki/Cemitério_dos_Prazeres", note: "of a statue in the tomb of the Dukes of Palmela"}
+    - {value: Teixeira Lopes, role: artist, source: "https://pt.wikipedia.org/wiki/Cemitério_dos_Prazeres", note: "of a statue in the same tomb"}
+    - {value: Célestin Anatole Calmels, role: artist, source: "https://pt.wikipedia.org/wiki/Cemitério_dos_Prazeres", note: "of a statue in the same tomb; the page writes Calmels"}
+  use:
+    - {value: cemetery, from: "1833", source: "https://en.wikipedia.org/wiki/Prazeres_Cemetery"}
+    - {value: museum, from: "2001", source: "https://pt.wikipedia.org/wiki/Cemitério_dos_Prazeres", note: "in the chapel, with pieces from the tombs"}
+  access: {value: open, source: "https://www.visitlisboa.com/pt-pt/locais/museu-cemiterio-dos-prazeres", note: "every day 9:00-17:00 (page read in December 2026)"}
+  season_rule: {value: "9:00-17:00 in winter and 9:00-18:00 in summer", source: "https://pt.wikipedia.org/wiki/Cemitério_dos_Prazeres"}
+  visible: something
+  address: "Praça São João Bosco, 1350-297 Lisboa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Prazeres_Cemetery"
+  stood: {from: "1833", source: "https://en.wikipedia.org/wiki/Prazeres_Cemetery"}
+  picture: "Entrance to the Cemitério dos Prazeres 65.jpg"
+  outline: {osm: relation/9345270}
+kinds:
+  cemeteries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Prazeres_Cemetery"
+  - "https://pt.wikipedia.org/wiki/Cemitério_dos_Prazeres"
+  - "https://de.wikipedia.org/wiki/Cemitério_dos_Prazeres"
+  - "https://www.visitlisboa.com/en/places/prazeres-cemetery-and-museum"
+  - "https://www.visitlisboa.com/pt-pt/locais/museu-cemiterio-dos-prazeres"
+unmodelled:
+  - fact: "Fernando Pessoa was buried here on 2 December 1935 and moved to the Jerónimos Monastery in 1985; Amália Rodrigues and Aquilino Ribeiro lay here before the National Pantheon; Carlos Paredes, Alfredo Marceneiro and Cesário Verde are here still"
+    class: person-tie
+    missing: "a person's tie to the place of burial, and when it ended"
+notes: |
+  A cemetery like a small town: some 80 streets and alleys of family tombs built as houses, under rows of cypresses, at the last stop of tram 28. The rich families of western Lisbon had well-known architects and sculptors build for them here.
+  The tomb of the Dukes of Palmela, with about 200 of the family in it, is the largest private mausoleum in Europe; there are statues by Canova, Teixeira Lopes and Calmels inside.
+  Its cypresses are the largest and oldest group in the Iberian Peninsula. It covers 12 hectares and is the second largest cemetery of the city.
+  "Prazeres" means pleasures. The name is probably that of an estate that stood here and was a place for outings, by the German article.

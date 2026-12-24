@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-museu-amalia-rodrigues
+ids: {wikidata: Q106592864}
+statements:
+  name: Amália Rodrigues House Museum
+  alias: [Casa-Museu Amália Rodrigues, Fundação Amália Rodrigues, Casa Amália]
+  shape: point
+  location: {lat: 38.71542, lon: -9.15461}
+  placed_in: Portugal > Lisbon
+  founded: {from: "2001", source: "https://amaliarodrigues.pt/pt/casa-museu/", note: "open to visitors since this year"}
+  construction: {from: "17XX", until: "17XX", source: "https://amaliarodrigues.pt/pt/home/", note: "the house is of the 18th century"}
+  use:
+    - {value: house, until: "1999", source: "https://amaliarodrigues.pt/pt/home/", note: "of the singer Amália Rodrigues, for 44 years"}
+    - {value: house museum, from: "2001", source: "https://amaliarodrigues.pt/pt/casa-museu/"}
+  access: {value: open, source: "https://amaliarodrigues.pt/pt/casa-museu/visitas-a-casa/", note: "Tuesday to Sunday 10:00-18:00, always with a guide, about 40 minutes, last visit 17:20, in Portuguese, English or French; 9 EUR, 7 EUR over 65, 4.50 EUR for students up to 25, free up to 12 with an adult, 7.20 EUR with the Lisboa Card (page read in December 2026)"}
+  visible: something
+  address: "Rua de São Bento 193, 1250-219 Lisboa"
+  website: "https://amaliarodrigues.pt/"
+  stood: {from: "17XX", source: "https://amaliarodrigues.pt/pt/home/"}
+  picture: "Casa de Amália Rodrigue na Rua de São Bento, Lisboa - Amália Rodrigues' house on Rua de São Bento, Lisbon (51003544688).jpg"
+kinds:
+  famous-peoples-places: {type: residence}
+  historic-houses: {}
+sources:
+  - "https://amaliarodrigues.pt/pt/home/"
+  - "https://amaliarodrigues.pt/pt/casa-museu/"
+  - "https://amaliarodrigues.pt/pt/casa-museu/visitas-a-casa/"
+  - "https://amaliarodrigues.pt/pt/casa-museu/espacos-e-servicos/jardim/"
+unmodelled:
+  - fact: "Amália Rodrigues lived here for 44 years, and the rooms are as she left them"
+    class: person-tie
+    missing: "a person's tie to the place she lived in, with its years"
+notes: |
+  The home of the great singer of fado, left as it was: a drawing room with old tiles, a kitchen of the 1950s, her things.
+  She left it in her will of 1997 to a foundation, which was set up on 10 December 1999 and has its seat here.
+  From March to October there is live fado in the garden every Tuesday, Thursday and Saturday in the late afternoon.
+  No Wikipedia article of its own was found in English, Portuguese or German.

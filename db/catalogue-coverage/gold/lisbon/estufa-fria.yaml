@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: estufa-fria
+ids: {wikidata: Q8843624}
+statements:
+  name: Estufa Fria
+  alias: [Estufa Fria de Lisboa, Cold Greenhouse]
+  shape: area
+  location: {lat: 38.7293, lon: -9.1555}
+  placed_in: Portugal > Lisbon
+  within: {value: parque-eduardo-vii, source: "https://en.wikipedia.org/wiki/Estufa_Fria"}
+  founded: {from: "1933", source: "https://en.wikipedia.org/wiki/Estufa_Fria"}
+  construction:
+    - {from: "1926", until: "1933", source: "https://de.wikipedia.org/wiki/Estufa_Fria_de_Lisboa", note: "made out of a nursery greenhouse in an old basalt quarry; 1926 is the year Raul Carapinha took it up"}
+    - {until: "1945", source: "https://en.wikipedia.org/wiki/Estufa_Fria", note: "the entrance porch, the lake beside it and the large hall called the nave, when the park was laid out anew"}
+    - {from: "1947", until: "1949", source: "https://de.wikipedia.org/wiki/Estufa_Fria_de_Lisboa", note: "an annexe first, then the whole greenhouse built anew, much larger; the other two articles do not tell of it"}
+    - {from: "1975", until: "1975", source: "https://en.wikipedia.org/wiki/Estufa_Fria", note: "opened: the hot and the sweet greenhouse"}
+  maker:
+    - {value: Raul Carapinha, role: architect, source: "https://en.wikipedia.org/wiki/Estufa_Fria"}
+    - {value: Francisco Keil do Amaral, role: architect, source: "https://en.wikipedia.org/wiki/Estufa_Fria", note: "of the works of the 1940s"}
+    - {value: Alberto Pessoa, role: architect, source: "https://de.wikipedia.org/wiki/Estufa_Fria_de_Lisboa", note: "of the greenhouse of 1949, with Gandra, to Keil do Amaral's plans"}
+    - {value: Hernâni Gandra, role: architect, source: "https://de.wikipedia.org/wiki/Estufa_Fria_de_Lisboa", note: "of the greenhouse of 1949"}
+    - {value: Edgar Cardoso, role: designer, source: "https://de.wikipedia.org/wiki/Estufa_Fria_de_Lisboa", note: "engineer; of the nave"}
+  use:
+    - {value: city theatre, until: "1974", source: "https://de.wikipedia.org/wiki/Estufa_Fria_de_Lisboa", note: "the nave only; it is let for shows and events today"}
+    - {value: greenhouse, from: "1933", source: "https://en.wikipedia.org/wiki/Estufa_Fria"}
+  closure: {from: "2009-04-29", until: "2011-04-29", source: "https://pt.wikipedia.org/wiki/Estufa_Fria", note: "the steel frame of the roof was in danger of falling; the German article has it shut in July 2009"}
+  access: {value: open, source: "https://www.noticiasaominuto.com/pais/2877689/hora-mudou-parques-e-jardins-com-novos-horarios-em-lisboa-fique-a-par", note: "9:00-17:00 in winter (news of October 2025; no page of 2026 read gives hours or a price). Free with the Lisboa Card, by https://www.visitlisboa.com/pt-pt/locais/estufa-fria"}
+  visible: something
+  address: "Parque Eduardo VII, 1070-099 Lisboa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Estufa_Fria"
+  stood: {from: "1933", source: "https://en.wikipedia.org/wiki/Estufa_Fria"}
+  picture: "Estufa Fría (22181833839).jpg"
+  outline: {osm: relation/3327251}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Estufa_Fria"
+  - "https://pt.wikipedia.org/wiki/Estufa_Fria"
+  - "https://de.wikipedia.org/wiki/Estufa_Fria_de_Lisboa"
+  - "https://www.noticiasaominuto.com/pais/2877689/hora-mudou-parques-e-jardins-com-novos-horarios-em-lisboa-fique-a-par"
+  - "https://www.visitlisboa.com/pt-pt/locais/estufa-fria"
+unmodelled: []
+notes: |
+  A garden under a roof of wooden slats, in a corner of Parque Eduardo VII. It is called cold because nothing heats it: the slats keep out the worst of the sun and the cold. Azaleas, camellias and tree ferns grow among pools, falls and sculptures.
+  The cold house has about 8,100 square metres, the hot one 3,000, with coffee and mango; the small sweet one, of 400 by the German article, has cacti. Together they make 1.5 hectares.
+  From 1912 the quarry, given up when water broke in, sheltered delicate plants meant for the city's avenue. In the First World War it ran wild, and the plants grew on by themselves.

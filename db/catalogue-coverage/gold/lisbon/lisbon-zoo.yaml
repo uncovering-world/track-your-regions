@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lisbon-zoo
+ids: {wikidata: Q220063}
+statements:
+  name: Lisbon Zoo
+  alias: [Jardim Zoológico de Lisboa, Jardim Zoológico, Jardim Zoológico e de Aclimação em Portugal]
+  shape: area
+  location: {lat: 38.745, lon: -9.17139}
+  placed_in: Portugal > Lisbon
+  founded: {from: "1884-05-28", source: "https://en.wikipedia.org/wiki/Lisbon_Zoo", note: "in the park of São Sebastião da Pedreira; it moved to Palhavã in 1894 and to this place in 1905"}
+  construction:
+    - {from: "1912", until: "1927-05", source: "https://pt.wikipedia.org/wiki/Jardim_Zoológico_de_Lisboa", note: "new houses for the animals, the kangaroos' first, to the village of the monkeys"}
+    - {until: "1931-05-22", source: "https://pt.wikipedia.org/wiki/Jardim_Zoológico_de_Lisboa", note: "the lions' house, the Solar dos Leões; made larger in 1955"}
+    - {from: "1933", until: "1933", source: "https://pt.wikipedia.org/wiki/Jardim_Zoológico_de_Lisboa", note: "the bears' island and the elephants' yard"}
+    - {from: "1946", until: "1947", source: "https://pt.wikipedia.org/wiki/Jardim_Zoológico_de_Lisboa", note: "the giraffes' house and the ravens' tower"}
+    - {until: "1961-10", source: "https://pt.wikipedia.org/wiki/Jardim_Zoológico_de_Lisboa", note: "the big entrance towards Sete Rios"}
+    - {from: "1994", until: "1995-05-18", source: "https://pt.wikipedia.org/wiki/Jardim_Zoológico_de_Lisboa", note: "the cable car and the reptile house in 1994, then the dolphin house, the Baía dos Golfinhos"}
+    - {until: "2001", source: "https://pt.wikipedia.org/wiki/Jardim_Zoológico_de_Lisboa", note: "the Arco-Íris park, a cage of lories one walks into"}
+  maker: {value: Raul Lino, role: architect, source: "https://pt.wikipedia.org/wiki/Jardim_Zoológico_de_Lisboa", note: "of the houses for the animals from 1912 on, the village of the monkeys, the bears' island, the elephants' yard, the giraffes' house and the ravens' tower among them"}
+  use: {value: zoo, from: "1905-05-28", source: "https://pt.wikipedia.org/wiki/Jardim_Zoológico_de_Lisboa", note: "at this address"}
+  access: {value: open, source: "https://www.visitlisboa.com/pt-pt/locais/jardim-zoologico-de-lisboa", note: "every day, 10:00-18:00 from 21 September to 20 March and 10:00-20:00 from 21 March to 20 September (page read in December 2026); one ticket for all; it gives no price, and 15% off with the Lisboa Card"}
+  visible: something
+  address: "Praça Marechal Humberto Delgado, 1500-004 Lisboa"
+  website: {value: "https://www.zoo.pt/", source: "https://www.visitlisboa.com/pt-pt/locais/jardim-zoologico-de-lisboa", note: "as the page gives it; not opened, its robots file asks that no machine reads it for answers"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lisbon_Zoo"
+  stood: {from: "1905-05-28", source: "https://pt.wikipedia.org/wiki/Jardim_Zoológico_de_Lisboa", note: "the day it was opened at the Quinta das Laranjeiras"}
+  picture: "Jardim Zoologico Lisboa 1.JPG"
+  outline: {osm: way/30104081}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lisbon_Zoo"
+  - "https://pt.wikipedia.org/wiki/Jardim_Zoológico_de_Lisboa"
+  - "https://de.wikipedia.org/wiki/Zoo_Lissabon"
+  - "https://www.visitlisboa.com/pt-pt/locais/jardim-zoologico-de-lisboa"
+unmodelled: []
+notes: |
+  The first zoo of the Iberian Peninsula, at Sete Rios since 1905, with about 2,000 animals of some 300 species. The royal family gave some of the first ones.
+  It has a dolphin show in the Baía dos Golfinhos, a reptile house, a small farm and shows of birds. A cable car has run over the grounds since 1994, by the German article.
+  The Portuguese article has the dolphin house opened on 18 May 1995; the German one says 1955.
+  Of the zoo's second site, at Palhavã, the Portuguese article says it was where the Gulbenkian Foundation is now. The foundation's own page has the zoo there from 1883 for ten years, which is the time of the first site.

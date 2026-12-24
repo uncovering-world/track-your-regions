@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: estadio-jose-alvalade
+ids: {wikidata: Q287359}
+statements:
+  name: Estádio José Alvalade
+  alias: [Estádio de Alvalade, Estádio José Alvalade XXI, José Alvalade Stadium]
+  shape: area
+  location: {lat: 38.7611, lon: -9.16056}
+  placed_in: Portugal > Lisbon
+  construction:
+    - {from: "2001-01-15", until: "2003-08-06", source: "https://en.wikipedia.org/wiki/Estádio_José_Alvalade"}
+    - {until: "2025", source: "https://en.wikipedia.org/wiki/Estádio_José_Alvalade", note: "the moat round the pitch filled with about 2,000 more seats"}
+  maker: {value: Tomás Taveira, role: architect, source: "https://en.wikipedia.org/wiki/Estádio_José_Alvalade"}
+  use: {value: football stadium, from: "2003-08-06", source: "https://en.wikipedia.org/wiki/Estádio_José_Alvalade", note: "of the club Sporting CP"}
+  access: {value: open, source: "https://sportingexperience.pt/pt/visita-museu-estadio-sporting", note: "on match days with a match ticket; at other times on a guided visit of about an hour and a half that ends in the club's museum, which is open every day 10:00-18:00, except on match days (page read in December 2026); it gives no price. Visits begin at 10, 11, 12, 14, 15, 16 and 17 o'clock by https://sporting.pt/, and are 8 to 13% cheaper with the Lisboa Card by Visit Lisboa"}
+  visible: something
+  address: "Rua Professor Fernando da Fonseca, 1501-806 Lisboa"
+  website: "https://sporting.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Estádio_José_Alvalade"
+  stood: {from: "2003-08-06", source: "https://en.wikipedia.org/wiki/Estádio_José_Alvalade", note: "the day it was opened"}
+  picture: "Estádio José Alvalade antes do jogo Sporting - Arouca.jpg"
+  outline: {osm: way/657418772}
+kinds:
+  sports-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Estádio_José_Alvalade"
+  - "https://pt.wikipedia.org/wiki/Estádio_José_Alvalade"
+  - "https://de.wikipedia.org/wiki/Estádio_José_Alvalade_XXI"
+  - "https://sportingexperience.pt/pt/visita-museu-estadio-sporting"
+  - "https://sporting.pt/"
+  - "https://www.visitlisboa.com/pt-pt/locais/museu-sporting"
+unmodelled:
+  - fact: "The older Estádio José Alvalade, opened on 10 June 1956, stood beside it and is gone"
+    class: history
+    missing: "a place of the same name and purpose that stood on other ground before and is gone"
+notes: |
+  Sporting's stadium, named after the club's founder José Alvalade (1885-1918). The opening match, on 6 August 2003, was won 3-1 against Manchester United; Cristiano Ronaldo, then 18, played his last game for Sporting in it.
+  It was built bright and many-coloured, inside and out. The outer tiles are gone, and the seats have all been green since 2022.
+  The moat round the pitch was done away with for the season that began in 2025; the English article gives 52,707 seats since then, the German one 52,095.
+  It had the final of the UEFA Cup in 2005, which Sporting lost to CSKA Moscow, and that of the Women's Champions League in 2025.
+  The Sporting Museum is inside the stadium. Visit Lisboa shuts it on Mondays, the club's own page does not.

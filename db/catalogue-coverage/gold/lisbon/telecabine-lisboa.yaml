@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: telecabine-lisboa
+ids: {wikidata: Q2401546}
+statements:
+  name: Telecabine Lisboa
+  alias: [Teleférico do Parque das Nações, Teleférico da Expo, Nations Park Gondola Lift]
+  shape: line
+  location: {lat: 38.77339, lon: -9.09144}
+  length_km: {value: 1.23, source: "https://de.wikipedia.org/wiki/Teleférico_do_Parque_das_Nações", note: "1,230 m"}
+  placed_in: Portugal > Lisbon
+  within: {value: parque-das-nacoes, source: "https://de.wikipedia.org/wiki/Teleférico_do_Parque_das_Nações"}
+  construction: {until: "1998", source: "https://de.wikipedia.org/wiki/Teleférico_do_Parque_das_Nações"}
+  maker: {value: Doppelmayr, role: builder, source: "https://de.wikipedia.org/wiki/Teleférico_do_Parque_das_Nações", note: "of the cabins"}
+  use: {value: cable car, from: "1998", source: "https://de.wikipedia.org/wiki/Teleférico_do_Parque_das_Nações", note: "built for Expo '98"}
+  access: {value: open, source: "https://oceanario.pt/", note: "the aquarium sells a ticket for both, there and back, from 33.90 EUR for an adult (page of December 2026). The cable car's own site tells of no closure, and shows its hours and prices only to a browser that runs its scripts; Wikivoyage had 11:00-18:00 in winter and 8 EUR there and back in 2021, 5.50 EUR from 4 to 12 years. 10% off with the Lisboa Card, by https://www.visitlisboa.com/en/places/telecabine-lisboa"}
+  visible: something
+  address: "Passeio das Tágides, 1990-280 Lisboa"
+  website: "https://www.telecabinelisboa.pt/"
+  wikipedia_url: "https://de.wikipedia.org/wiki/Teleférico_do_Parque_das_Nações"
+  stood: {from: "1998", source: "https://de.wikipedia.org/wiki/Teleférico_do_Parque_das_Nações"}
+  picture: "Teleférico - terminal.jpg"
+  line: {osm: way/33235559}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Teleférico_do_Parque_das_Nações"
+  - "https://pt.wikipedia.org/wiki/Teleférico_do_Parque_das_Nações"
+  - "https://en.wikivoyage.org/wiki/Lisbon/Parque_das_Nações"
+  - "https://www.visitlisboa.com/en/places/telecabine-lisboa"
+  - "https://www.telecabinelisboa.pt/"
+  - "https://oceanario.pt/"
+unmodelled: []
+notes: |
+  Small closed cabins that hang along the riverside of Parque das Nações, over the water, between the Vasco da Gama Tower and the Oceanarium. A ride takes 8 to 12 minutes.
+  The point and the address given here are those of the northern station, by the tower.
+  Visit Lisboa counts 40 cabins of eight seats, the German article 44.

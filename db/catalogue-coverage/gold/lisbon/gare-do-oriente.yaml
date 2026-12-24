@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gare-do-oriente
+ids: {wikidata: Q801115}
+statements:
+  name: Gare do Oriente
+  alias: [Oriente Station, Lisbon Oriente Station, Estação do Oriente, Gare Intermodal de Lisboa]
+  shape: area
+  location: {lat: 38.76778, lon: -9.09917}
+  placed_in: Portugal > Lisbon
+  within: {value: parque-das-nacoes, source: "https://en.wikipedia.org/wiki/Gare_do_Oriente"}
+  construction: {until: "1998-05-19", source: "https://en.wikipedia.org/wiki/Gare_do_Oriente", note: "drawn in 1994 and 1995, by the Portuguese article"}
+  maker:
+    - {value: Santiago Calatrava, role: architect, source: "https://en.wikipedia.org/wiki/Gare_do_Oriente"}
+    - {value: Necso, role: builder, source: "https://en.wikipedia.org/wiki/Gare_do_Oriente"}
+  use: {value: railway station, from: "1998-05-19", source: "https://en.wikipedia.org/wiki/Gare_do_Oriente", note: "with a metro and a bus station"}
+  access: open
+  visible: something
+  address: "Avenida Dom João II, Lisboa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gare_do_Oriente"
+  stood: {from: "1998-05-19", source: "https://en.wikipedia.org/wiki/Gare_do_Oriente", note: "the day it was opened; the text of the Portuguese article has 18 May, its infobox the 19th"}
+  picture: "Lisboa (53852016990).jpg"
+  outline: {osm: way/1437052582}
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gare_do_Oriente"
+  - "https://pt.wikipedia.org/wiki/Gare_do_Oriente"
+  - "https://de.wikipedia.org/wiki/Bahnhof_Lisboa_Oriente"
+  - "https://observador.pt/especiais/como-mais-duas-linhas-ferroviarias-e-gare-do-oriente-ampliada-vao-mudar-a-zona-oriental-de-lisboa/"
+unmodelled: []
+notes: |
+  The station Santiago Calatrava built for Expo '98: a lattice of glass and metal over the platforms, which stand 19 metres above the road, 14 by the German article, on reinforced concrete. Under them are shops, buses and the metro.
+  Trains to Porto, to the Algarve and to the suburbs stop here, on eight tracks. It won the Brunel Award in October 1998.
+  An enlargement to the west, worked out with Calatrava, was before the public until 25 November 2026: three more tracks, eleven in all, two more platforms for long-distance trains and a bridge hung from a big arch. The work on the station is to take 20 months; no page read says when it begins.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ponte-vasco-da-gama
+ids: {wikidata: Q233737}
+statements:
+  name: Vasco da Gama Bridge
+  alias: [Ponte Vasco da Gama]
+  shape: line
+  location: {lat: 38.762, lon: -9.043}
+  length_km: {value: 12.345, source: "https://pt.wikipedia.org/wiki/Ponte_Vasco_da_Gama", note: "12,345 m of bridge and viaducts; 17,185 m with the roads that lead to it"}
+  placed_in:
+    - Portugal > Lisbon
+    - {value: Portugal > Lisbon > Loures, source: "https://pt.wikipedia.org/wiki/Ponte_Vasco_da_Gama", note: "at Sacavém"}
+    - {value: Portugal > Lisbon > Alcochete, source: "https://pt.wikipedia.org/wiki/Ponte_Vasco_da_Gama"}
+    - {value: Portugal > Lisbon > Montijo, source: "https://en.wikipedia.org/wiki/Vasco_da_Gama_Bridge", note: "its infobox has both towns for the southern end, and the toll plaza near Montijo"}
+  construction: {from: "1995-02", until: "1998-03-29", source: "https://en.wikipedia.org/wiki/Vasco_da_Gama_Bridge"}
+  maker:
+    - {value: Armando Rito, role: designer, source: "https://en.wikipedia.org/wiki/Vasco_da_Gama_Bridge"}
+    - {value: Michel Virlogeux, role: architect, source: "https://en.wikipedia.org/wiki/Vasco_da_Gama_Bridge"}
+    - {value: Charles Lavigne, role: architect, source: "https://en.wikipedia.org/wiki/Vasco_da_Gama_Bridge"}
+    - {value: Alain Montois, role: architect, source: "https://en.wikipedia.org/wiki/Vasco_da_Gama_Bridge"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Vasco_da_Gama_Bridge", note: "for cars, six lanes; a toll is taken on the way into Lisbon only, 3.20 EUR for a car in 2024"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Vasco_da_Gama_Bridge"
+  stood: {from: "1998-03-29", source: "https://en.wikipedia.org/wiki/Vasco_da_Gama_Bridge", note: "the day it was opened"}
+  picture: "Vasco da Gama Bridge 03.JPG"
+  line: [{osm: way/4247903}, {osm: way/4247904}, {osm: way/4319262}, {osm: way/8136817}, {osm: way/8136818}, {osm: way/22935272}, {osm: way/22935273}, {osm: way/22935281}, {osm: way/22935283}, {osm: way/24220329}, {osm: way/24220330}, {osm: way/24220333}, {osm: way/24220334}, {osm: way/24220345}, {osm: way/29104537}, {osm: way/29104538}, {osm: way/29104539}, {osm: way/29104540}, {osm: way/29104541}, {osm: way/29104542}, {osm: way/282895059}, {osm: way/282895062}, {osm: way/344078815}, {osm: way/344085224}, {osm: way/344085225}, {osm: way/344129179}, {osm: way/344129181}, {osm: way/344136712}, {osm: way/344136713}, {osm: way/344136714}, {osm: way/344136722}, {osm: way/344144711}, {osm: way/344144715}, {osm: way/344144716}, {osm: way/344144717}, {osm: way/344147051}, {osm: way/405180944}, {osm: way/405180945}, {osm: way/405180946}, {osm: way/405180954}, {osm: way/405180955}, {osm: way/405180956}, {osm: way/405348701}, {osm: way/405348704}, {osm: way/405348706}, {osm: way/405348709}, {osm: way/405372478}, {osm: way/405372480}, {osm: way/405372481}, {osm: way/405372482}, {osm: way/405372510}, {osm: way/405372511}, {osm: way/405372512}, {osm: way/405372513}, {osm: way/405372514}, {osm: way/405372515}, {osm: way/405372522}, {osm: way/440870864}, {osm: way/736366953}, {osm: way/890186084}, {osm: way/890186088}, {osm: way/890186089}, {osm: way/956462143}, {osm: way/956462144}, {osm: way/1014130725}, {osm: way/1014130726}, {osm: way/1037058825}, {osm: way/1037058826}, {osm: way/1330620356}, {osm: way/1330620357}, {osm: way/1330620361}, {osm: way/1589573048}, {osm: way/1589574363}]
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - "https://en.wikipedia.org/wiki/Vasco_da_Gama_Bridge"
+  - "https://pt.wikipedia.org/wiki/Ponte_Vasco_da_Gama"
+  - "https://de.wikipedia.org/wiki/Ponte_Vasco_da_Gama"
+unmodelled: []
+notes: |
+  A cable-stayed bridge between long viaducts over the wide Tagus east of the city. Its main span is 420 metres; the pylons are 150 metres high by the English article and 155 in the German one.
+  It was built so that traffic between north and south need not cross Lisbon, and opened two months before Expo '98. It is named after Vasco da Gama, who reached India by sea in May 1498.
+  It is the longest bridge of the European Union. The Crimean Bridge was longer; since a part of that one fell in 2026, this is again the longest road bridge in use in Europe, by the English and the Portuguese article.
+  On 10 April 1997 a metal scaffold came down and six workers died. About 300 families were moved from its northern end.
+  The lamps lean inwards so as not to light the river, whose estuary is a reserve for water birds.

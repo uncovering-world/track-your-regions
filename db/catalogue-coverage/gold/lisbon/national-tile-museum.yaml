@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-tile-museum
+ids: {wikidata: Q2313815}
+statements:
+  name: National Tile Museum
+  alias: [Museu Nacional do Azulejo, National Museum of the Azulejo, MNAz, Convento da Madre de Deus]
+  shape: point
+  location: {lat: 38.72444, lon: -9.11389}
+  placed_in: Portugal > Lisbon
+  founded: {from: "1965", source: "https://en.wikipedia.org/wiki/National_Museum_of_the_Azulejo", note: "from 18 December of that year an annexe of the National Museum of Ancient Art, by the Portuguese article; a national museum of its own since 26 September 1980. The German article has it opened in 1960"}
+  construction:
+    - {from: "1509", until: "", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_do_Azulejo", note: "the convent of Queen Leonor, on houses and a garden she bought; little of it is known today"}
+    - {from: "15XX", until: "15XX", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_do_Azulejo", note: "the church, the choir and the cloister, under King João III, after Queen Leonor died in 1525; no page read gives the years"}
+    - {from: "1670~", until: "1690~", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_do_Azulejo", note: "the painted ceilings, the gilded carving and the Dutch tiles, these put up in 1686, under King Pedro II"}
+    - {from: "1746", until: "1750", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_do_Azulejo", note: "the new sacristy"}
+    - {from: "1755", until: "", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_do_Azulejo", note: "after the earthquake of that year, at the cost of King José: a new tribune, new paintings and the gilded pulpit"}
+    - {from: "1896", until: "", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_do_Azulejo", note: "large works to make an asylum of the convent"}
+  maker:
+    - {value: Diogo de Torralva, role: architect, source: "https://pt.wikipedia.org/wiki/Museu_Nacional_do_Azulejo", note: "of the church of King João III"}
+    - {value: João Rebello de Campos, role: designer, source: "https://pt.wikipedia.org/wiki/Museu_Nacional_do_Azulejo", note: "of the works at the end of the 17th century"}
+    - {value: Marcos da Cruz, role: artist, source: "https://pt.wikipedia.org/wiki/Museu_Nacional_do_Azulejo", note: "his workshop, for the ceilings"}
+    - {value: Bento Coelho da Silveira, role: artist, source: "https://pt.wikipedia.org/wiki/Museu_Nacional_do_Azulejo", note: "for the ceilings"}
+    - {value: André Gonçalves, role: artist, source: "https://pt.wikipedia.org/wiki/Museu_Nacional_do_Azulejo", note: "painter of the new sacristy, and again after 1755"}
+    - {value: Félix Adauto da Cunha, role: artist, source: "https://pt.wikipedia.org/wiki/Museu_Nacional_do_Azulejo", note: "carver, in the new sacristy, and of the pulpit after 1755"}
+    - {value: José Maria Nepomuceno, role: architect, source: "https://de.wikipedia.org/wiki/Museu_Nacional_do_Azulejo", note: "of the front as it is now; the German article calls him João Maria, the Portuguese one José Maria"}
+  use:
+    - {value: convent, from: "1509", until: "1834", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_do_Azulejo", note: "of the barefoot nuns of Saint Clare"}
+    - {value: asylum, from: "1896", until: "", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_do_Azulejo", note: "the Asilo D. Maria Pia"}
+    - {value: tile museum, from: "1965", source: "https://en.wikipedia.org/wiki/National_Museum_of_the_Azulejo"}
+  closure: {from: "2025-11", source: "https://www.dnoticias.pt/2026/8/13/502375-mnaa-e-museu-da-terra-de-miranda-com-reabertura-prevista-para-o-ultimo-trimestre/", note: "for works on the fronts, the towers, the cloister, the upper choir and the tiles of the church; the museums' own page still has it shut in December 2026 and names no day of reopening"}
+  access: {value: none, source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/museu-nacional-do-azulejo", note: "shut to the public for works (page of December 2026). When it is open: Tuesday to Sunday 10:00-18:00, last entry 17:15, 10 EUR"}
+  season_rule: {value: "when it is open, shut on 1 January, Easter Sunday, 1 May, 13 June and 25 December", source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/museu-nacional-do-azulejo"}
+  visible: something
+  address: "Rua da Madre de Deus 4, 1900-312 Lisboa"
+  website: {value: "https://mnazulejo.gov.pt/", source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/museu-nacional-do-azulejo", note: "as the page gives it"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Museum_of_the_Azulejo"
+  stood: {from: "1509", source: "https://pt.wikipedia.org/wiki/Museu_Nacional_do_Azulejo", note: "the first convent, whose church became the chapter room when King João III had a larger one built. The earthquake of 1755 brought down walls beside the choir and the high altar by the Portuguese article, nearly the whole convent by the German one"}
+  picture: "Convento da Madre de Deus - Lisboa - Portugal (46913633574).jpg"
+kinds:
+  art-museums: {}
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Museum_of_the_Azulejo"
+  - "https://pt.wikipedia.org/wiki/Museu_Nacional_do_Azulejo"
+  - "https://de.wikipedia.org/wiki/Museu_Nacional_do_Azulejo"
+  - "https://www.museusemonumentos.pt/pt/museus-e-monumentos/museu-nacional-do-azulejo"
+  - "https://www.dnoticias.pt/2026/8/13/502375-mnaa-e-museu-da-terra-de-miranda-com-reabertura-prevista-para-o-ultimo-trimestre/"
+  - "https://www.visitlisboa.com/en/places/national-tile-museum"
+  - "https://echoboomer.pt/museu-nacional-do-azulejo-reabilitado-4-milhoes-euros/"
+unmodelled:
+  - fact: "The paintings of the life of Saint Anthony in the room before the choir are attributed to the workshop of André Gonçalves"
+    class: attributed-maker
+    missing: "a maker held by attribution only"
+notes: |
+  The museum of the azulejo, the painted tile of Portugal, from the second half of the 15th century to today, in the old convent of Madre de Deus. The convent's church, its chapels and its choir are a part of the show.
+  The German article counts two pieces as its most important: a long view of Lisbon in tiles as the city was 25 years before the earthquake of 1755, and the panel Nossa Senhora da Vida, of 1580 by the German article.
+  Worship ended here in 1834, when the religious orders were dissolved. Tiles from other places were brought in crates to decorate the asylum and stayed.
+  The Gulbenkian Foundation paid for restoring the cloister and the church for a show on Queen Leonor that ended on 7 January 1958, and the museum grew from it. It had 202,900 visits in 2022.

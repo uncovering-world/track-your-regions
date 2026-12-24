@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: altice-arena
+ids: {wikidata: Q1463929}
+statements:
+  name: MEO Arena
+  alias: [Altice Arena, Pavilhão Atlântico, Pavilhão da Utopia]
+  shape: area
+  location: {lat: 38.76848, lon: -9.09395}
+  placed_in: Portugal > Lisbon
+  within: {value: parque-das-nacoes, source: "https://de.wikipedia.org/wiki/MEO_Arena"}
+  construction: {from: "1996", until: "1998", source: "https://de.wikipedia.org/wiki/MEO_Arena"}
+  maker:
+    - {value: Regino Cruz, role: architect, source: "https://en.wikipedia.org/wiki/MEO_Arena"}
+    - {value: "Skidmore, Owings & Merrill", role: architect, source: "https://en.wikipedia.org/wiki/MEO_Arena"}
+    - {value: ECOP-Arnaldo de Oliveira, role: builder, source: "https://pt.wikipedia.org/wiki/MEO_Arena"}
+    - {value: Alberto Martins Mesquita, role: builder, source: "https://pt.wikipedia.org/wiki/MEO_Arena", note: "in the same consortium"}
+  use:
+    - {value: exhibition pavilion, from: "1998", until: "1998", source: "https://en.wikipedia.org/wiki/MEO_Arena", note: "of Expo '98, as the Pavilion of Utopia, with the show Oceans and Utopias"}
+    - {value: concert and sports hall, from: "1998", source: "https://de.wikipedia.org/wiki/MEO_Arena", note: "after the exhibition"}
+  access: {value: open, source: "https://arena.meo.pt/planear-visita/como-planear-visita/", note: "with a ticket for an event; it tells of no visits at other times (page of December 2026)"}
+  visible: something
+  address: "Rossio dos Olivais, Lote 2.13.01A, 1990-231 Lisboa"
+  website: "https://arena.meo.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/MEO_Arena"
+  stood: {from: "1998", source: "https://en.wikipedia.org/wiki/MEO_Arena"}
+  picture: "Pavilhão Atlântico - dynamosquito.jpg"
+  outline: {osm: way/821784762}
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/MEO_Arena"
+  - "https://pt.wikipedia.org/wiki/MEO_Arena"
+  - "https://de.wikipedia.org/wiki/MEO_Arena"
+  - "https://arena.meo.pt/"
+  - "https://arena.meo.pt/planear-visita/como-planear-visita/"
+  - "https://www.visitlisboa.com/en/places/meo-arena"
+unmodelled: []
+notes: |
+  The largest indoor hall in Portugal, for 20,000 people, shaped like a flying saucer or the shell of a sea turtle, by the English article; its roof rests on a grid of wood made after the hull of a carrack.
+  Its name goes with the sponsor: Pavilhão da Utopia at Expo '98, Pavilhão Atlântico until 2013, MEO Arena, Altice Arena from October 2017, and MEO Arena again since February 2024.
+  Live Nation took the hall over in 2024 and announced works to modernise it, by the German article.
+  The Eurovision Song Contest of 2018 was held here.

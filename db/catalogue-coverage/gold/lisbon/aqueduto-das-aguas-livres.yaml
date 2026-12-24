@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aqueduto-das-aguas-livres
+ids: {wikidata: Q623228}
+statements:
+  name: Águas Livres Aqueduct
+  alias: [Aqueduto das Águas Livres, Aqueduct of the Free Waters]
+  shape: line
+  location: {lat: 38.72667, lon: -9.16667}
+  length_km: {value: 14.174, source: "https://en.wikipedia.org/wiki/Águas_Livres_Aqueduct", note: "14,174 m from the spring near Belas to the reservoir of Amoreiras; the arches over the Alcântara valley run for 941 m. The whole net of galleries grew to about 58 km. The German article has 18.5 km for the way of the water"}
+  placed_in:
+    - Portugal > Lisbon
+    - {value: Portugal > Lisbon > Amadora, source: "https://pt.wikipedia.org/wiki/Aqueduto_das_Águas_Livres", note: "for about 8 km"}
+    - {value: Portugal > Lisbon > Sintra, source: "https://pt.wikipedia.org/wiki/Aqueduto_das_Águas_Livres", note: "where it begins, at Belas"}
+  part_of: {value: museu-da-agua, role: component, source: "https://pt.wikipedia.org/wiki/Museu_da_Água", note: "one of the museum's four houses, with a door of its own"}
+  construction:
+    - {from: "1731", until: "1748", source: "https://pt.wikipedia.org/wiki/Aqueduto_das_Águas_Livres", note: "the whole. Visit Lisboa has the building go on until 1799, and the infobox of the English article until 1834, the year of the reservoir at its end"}
+    - {from: "1740", until: "1744", source: "https://pt.wikipedia.org/wiki/Aqueduto_das_Águas_Livres", note: "the arches over the Alcântara valley, to the end of the Arco Grande"}
+    - {from: "1742", until: "1745", source: "https://pt.wikipedia.org/wiki/Aqueduto_das_Águas_Livres", note: "the four arches called Arco do Carvalhão"}
+  maker:
+    - {value: Antonio Canevari, role: architect, source: "https://en.wikipedia.org/wiki/Águas_Livres_Aqueduct", note: "of the first plan; taken off it in 1732"}
+    - {value: João Frederico Ludovice, role: architect, source: "https://en.wikipedia.org/wiki/Águas_Livres_Aqueduct", note: "named in 1729 with two others to draw up the plan"}
+    - {value: Manuel da Maia, role: designer, source: "https://en.wikipedia.org/wiki/Águas_Livres_Aqueduct", note: "engineer, who set the way it takes"}
+    - {value: Custódio Vieira, role: architect, source: "https://en.wikipedia.org/wiki/Águas_Livres_Aqueduct", note: "from about 1736, of the arches over the valley"}
+    - {value: Carlos Mardel, role: architect, source: "https://en.wikipedia.org/wiki/Águas_Livres_Aqueduct", note: "after Vieira's death in 1744; the two drew the Arco do Carvalhão"}
+  use:
+    - {value: water supply, from: "1748", until: "1967", source: "https://en.wikipedia.org/wiki/Águas_Livres_Aqueduct", note: "taken out of service for good in 1968"}
+    - {value: water museum, from: "1967", source: "https://pt.wikipedia.org/wiki/Museu_da_Água"}
+  access: {value: open, source: "https://www.visitlisboa.com/pt-pt/locais/museu-da-agua-aqueduto-das-aguas-livres", note: "the walk over the valley, between Campolide and Monsanto: Tuesday to Sunday 10:00-17:30, last entry 17:00 (page read in December 2026); it gives no price, and half off with the Lisboa Card"}
+  visible: something
+  address: "Calçada da Quintinha 6, 1070-225 Lisboa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Águas_Livres_Aqueduct"
+  stood: {from: "1748", source: "https://en.wikipedia.org/wiki/Águas_Livres_Aqueduct", note: "the year the water ran"}
+  picture: "Aqueduto das Águas Livres (1).jpg"
+  line: [{osm: way/95408860}, {osm: way/95408882}, {osm: way/95408888}, {osm: way/95408914}, {osm: way/95408922}, {osm: way/95408929}, {osm: way/95408961}, {osm: way/95408990}, {osm: way/199894677}, {osm: way/199894682}, {osm: way/199894683}, {osm: way/199894684}, {osm: way/199894692}, {osm: way/267324212}, {osm: way/383110978}, {osm: way/383110979}, {osm: way/383110981}, {osm: way/383110983}, {osm: way/383110984}, {osm: way/383110986}, {osm: way/383110990}, {osm: way/383116538}, {osm: way/383116540}, {osm: way/383116543}, {osm: way/383120565}, {osm: way/383120568}, {osm: way/383792369}, {osm: way/383804548}, {osm: way/384581531}, {osm: way/384581532}, {osm: way/384581533}, {osm: way/384581534}, {osm: way/384583263}, {osm: way/384583264}, {osm: way/384583983}, {osm: way/384588737}, {osm: way/394747384}, {osm: way/424865579}, {osm: way/424865580}, {osm: way/424865581}, {osm: way/425337360}, {osm: way/438082870}, {osm: way/607466694}, {osm: way/675995512}, {osm: way/683837995}, {osm: way/683839347}, {osm: way/683839348}, {osm: way/731556049}, {osm: way/731556068}, {osm: way/1320052412}, {osm: way/1320052413}, {osm: way/1320052414}, {osm: way/1413319261}]
+kinds:
+  bridges-and-engineering: {type: aqueduct}
+  historic-waterworks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Águas_Livres_Aqueduct"
+  - "https://pt.wikipedia.org/wiki/Aqueduto_das_Águas_Livres"
+  - "https://de.wikipedia.org/wiki/Aqueduto_das_Águas_Livres"
+  - "https://pt.wikipedia.org/wiki/Museu_da_Água"
+  - "https://www.visitlisboa.com/pt-pt/locais/museu-da-agua-aqueduto-das-aguas-livres"
+unmodelled: []
+notes: |
+  The aqueduct that brought spring water to a city whose river is salt. King João V had it built, and a tax on meat, wine and olive oil paid for it. It came through the earthquake of 1755 unharmed.
+  Its sight is the row of 35 arches over the Alcântara valley, 21 round and 14 pointed. The highest, the Arco Grande, is 65 metres high and spans nearly 29. One can walk across it, on a path beside the water's gallery.
+  The public way on top was shut in 1852. Diogo Alves, executed in February 1841, is said to have thrown people off the arches; the German article finds nothing of it in the files of his time, and the legend is younger than he.
+  It is a National Monument since 1910. Parts of it are seen in the towns on its way, among them 19 arches in the Amadora parish that is called Águas Livres.

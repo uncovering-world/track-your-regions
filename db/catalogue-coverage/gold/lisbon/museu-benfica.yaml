@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museu-benfica
+ids: {wikidata: Q15284280}
+statements:
+  name: Museu Benfica - Cosme Damião
+  alias: [Museu Benfica, Benfica Museum]
+  shape: point
+  location: {lat: 38.75259, lon: -9.18467}
+  placed_in: Portugal > Lisbon
+  founded: {from: "2013-07-26", source: "https://en.wikipedia.org/wiki/Museu_Benfica", note: "the day it was inaugurated; open to the public from 29 July"}
+  construction: {until: "2013-07-26", source: "https://en.wikipedia.org/wiki/Museu_Benfica", note: "begun a year and three months before it was opened to the public"}
+  use: {value: football club museum, from: "2013-07-29", source: "https://en.wikipedia.org/wiki/Museu_Benfica"}
+  access: {value: open, source: "https://www.slbenfica.pt/pt-pt/loja/bilhetes/estadio-e-museu", note: "every day 10:00-18:00 from 16 September to 14 June and 10:00-19:00 in summer; shut on days of matches at the stadium (page read in December 2026); it gives no price for the plain visit; 15% off with the Lisboa Card, by https://www.visitlisboa.com/pt-pt/locais/museu-benfica-cosme-damiao"}
+  season_rule: {value: "shut on 25 December and 1 January", source: "https://www.slbenfica.pt/pt-pt/loja/bilhetes/estadio-e-museu"}
+  visible: something
+  address: "Avenida Eusébio da Silva Ferreira, 1500-313 Lisboa"
+  website: "https://www.slbenfica.pt/pt-pt/instituicao/instalacoes/museu-benfica"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museu_Benfica"
+  stood: {from: "2013", source: "https://en.wikipedia.org/wiki/Museu_Benfica"}
+  picture: "Museum Benfica dome.JPG"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museu_Benfica"
+  - "https://pt.wikipedia.org/wiki/Museu_Benfica_-_Cosme_Damião"
+  - "https://www.slbenfica.pt/pt-pt/instituicao/instalacoes/museu-benfica"
+  - "https://www.slbenfica.pt/pt-pt/loja/bilhetes/estadio-e-museu"
+  - "https://www.visitlisboa.com/pt-pt/locais/museu-benfica-cosme-damiao"
+unmodelled: []
+notes: |
+  The museum of the sports club Benfica, outside the Estádio da Luz, named after Cosme Damião, one of the men who founded the club in 1904.
+  About 500 trophies stand in one tall glass case that runs through its three floors; the whole has 29 parts and tells the club's story beside that of Portugal and the world. There is a hologram of Eusébio, and a film in a dome on the roof.
+  The Portuguese museum association named it the best museum of 2014 in the country.

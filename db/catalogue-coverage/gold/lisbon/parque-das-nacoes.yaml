@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-das-nacoes
+ids: {wikidata: Q1428475}
+statements:
+  name: Parque das Nações
+  alias: [Park of the Nations, Expo]
+  shape: area
+  location: {lat: 38.768, lon: -9.094}
+  placed_in: Portugal > Lisbon
+  founded: {from: "1998", source: "https://en.wikipedia.org/wiki/Parque_das_Nações", note: "laid out as the ground of the world exhibition Expo '98"}
+  access: open
+  visible: something
+  website: {value: "https://www.jf-parquedasnacoes.pt/", source: "https://de.wikipedia.org/wiki/Parque_das_Nações", note: "the parish council's"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Parque_das_Nações"
+  picture: "Alameda dos Oceanos.jpg"
+  outline: {osm: relation/6427494}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Parque_das_Nações"
+  - "https://pt.wikipedia.org/wiki/Parque_das_Nações"
+  - "https://de.wikipedia.org/wiki/Parque_das_Nações"
+unmodelled: []
+notes: |
+  The new quarter in the east of the city, along the Tagus, on the ground of the world exhibition of 1998, whose theme was the oceans. Until then there were factories, warehouses, fuel tanks and dumps here.
+  It was planned from the start that the buildings would have a second life, and most of the big ones stand with a new use: the aquarium, the arena, the science museum, the casino, the station.
+  It has been a parish of its own since 29 September 2013, made of land of Lisbon and of Loures, with 5.44 square kilometres and 22,382 people in 2021.
+  At its northern end are a marina of 600 berths and the shore of the estuary, good for watching birds.

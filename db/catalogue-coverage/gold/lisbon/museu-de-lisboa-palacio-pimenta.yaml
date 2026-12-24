@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museu-de-lisboa-palacio-pimenta
+ids: {wikidata: Q65089575}
+statements:
+  name: Museum of Lisbon - Pimenta Palace
+  alias: [Museu de Lisboa - Palácio Pimenta, Palácio Pimenta, Museu da Cidade, Palácio Galvão Mexia, Casa da Madre Paula]
+  shape: point
+  location: {lat: 38.75845, lon: -9.15667}
+  placed_in: Portugal > Lisbon
+  founded: {from: "1942", source: "https://pt.wikipedia.org/wiki/Palácio_Pimenta", note: "the city museum, first opened at the Palácio da Mitra in Marvila; the city had voted for one on 15 July 1909"}
+  construction:
+    - {from: "1734", until: "1746", source: "https://pt.wikipedia.org/wiki/Palácio_Pimenta", note: "as a summer house for Diogo de Sousa Mexia; the same article also gives 1748 for the end"}
+    - {from: "1994", until: "1994", source: "https://pt.wikipedia.org/wiki/Palácio_Pimenta", note: "the Pavilhão Preto, for shows"}
+    - {from: "1995", until: "1995-07-26", source: "https://pt.wikipedia.org/wiki/Palácio_Pimenta", note: "the Pavilhão Branco, for shows"}
+  maker:
+    - {value: António de Oliveira Bernardes, role: artist, source: "https://pt.wikipedia.org/wiki/Palácio_Pimenta", note: "had a part in the decoration of 1744 to 1746"}
+    - {value: André Gonçalves, role: artist, source: "https://pt.wikipedia.org/wiki/Palácio_Pimenta", note: "had a part in the decoration of 1744 to 1746"}
+    - {value: Raul Lino, role: architect, source: "https://pt.wikipedia.org/wiki/Palácio_Pimenta", note: "of the first plan to make a museum of it, 1963"}
+    - {value: Duarte Nuno Simões, role: architect, source: "https://pt.wikipedia.org/wiki/Palácio_Pimenta", note: "of the museum, from 1977"}
+    - {value: Fezas Vital, role: architect, source: "https://pt.wikipedia.org/wiki/Palácio_Pimenta", note: "of the Pavilhão Preto, with João Guimarães"}
+    - {value: João Guimarães, role: architect, source: "https://pt.wikipedia.org/wiki/Palácio_Pimenta", note: "of the Pavilhão Preto, with Fezas Vital"}
+    - {value: Daniela Ernano, role: architect, source: "https://pt.wikipedia.org/wiki/Palácio_Pimenta", note: "of the Pavilhão Branco"}
+  use:
+    - {value: textile factory, from: "1793-01", until: "1831-12", source: "https://pt.wikipedia.org/wiki/Palácio_Pimenta", note: "Lefranc & Companhia, which wove cotton, wool and silk"}
+    - {value: city museum, from: "1979-05", source: "https://pt.wikipedia.org/wiki/Palácio_Pimenta", note: "at this address"}
+  access: {value: open, source: "https://www.visitlisboa.com/pt-pt/locais/museu-de-lisboa-palacio-pimenta", note: "Tuesday to Sunday 10:00-18:00, last entry 17:30, shut on Mondays (page read in December 2026); it gives no price, and says free with the Lisboa Card"}
+  visible: something
+  address: "Campo Grande 245, 1700 Lisboa"
+  website: {value: "https://museudelisboa.pt/", source: "https://www.visitlisboa.com/pt-pt/locais/museu-de-lisboa-palacio-pimenta", note: "as the page gives it"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pimenta_Palace"
+  stood: {from: "1746", source: "https://pt.wikipedia.org/wiki/Palácio_Pimenta"}
+  picture: "Exterior of Palácio Pimenta 78.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pimenta_Palace"
+  - "https://pt.wikipedia.org/wiki/Palácio_Pimenta"
+  - "https://www.visitlisboa.com/pt-pt/locais/museu-de-lisboa-palacio-pimenta"
+  - "https://egeac.pt/museu-de-lisboa-palacio-pimenta-reopening-of-the-permanent-exhibition/"
+unmodelled:
+  - fact: "Who designed the palace is not known; Manuel da Costa Negreiros, Mateus Vicente de Oliveira and João Frederico Ludovice or his school have been named"
+    class: attributed-maker
+    missing: "a maker that is only a guess, with the names put forward"
+  - fact: "The tile panels of 1744 to 1746, from the workshop of Bartolomeu Antunes, are by Valentim de Almeida or by Nicolau de Freitas"
+    class: attributed-maker
+    missing: "a maker who is one of two, with neither certain"
+notes: |
+  The main house of the Museum of Lisbon, which tells the city's story from prehistory on, in an 18th-century country house at Campo Grande. Its large model shows Lisbon as it was before the earthquake of 1755.
+  The museum has other houses in the city, the Roman theatre among them, each with a door of its own.
+  The story goes that King João V built the palace for Madre Paula, a nun of Odivelas and his mistress. The English article tells it as a fact, the Portuguese one says it was never proved.
+  The permanent show was ready on 18 May 1985. The city's company EGEAC, which runs the museum, announced on 30 August 2024 that the rooms on the first floor had opened again and the whole can be seen.
+  Peacocks walk in the garden, where ceramics by Rafael Bordalo Pinheiro have been set out since 2010 to a plan of Joana Vasconcelos.

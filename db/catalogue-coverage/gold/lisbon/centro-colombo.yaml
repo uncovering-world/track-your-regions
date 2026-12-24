@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: centro-colombo
+ids: {wikidata: Q1054260}
+statements:
+  name: Centro Colombo
+  alias: [Colombo Centre, Centro Comercial Colombo]
+  shape: area
+  location: {lat: 38.75444, lon: -9.18833}
+  placed_in: Portugal > Lisbon
+  construction:
+    - {from: "1995", until: "1997-09-15", source: "https://en.wikipedia.org/wiki/Colombo_Centre"}
+    - {from: "2007", until: "2009", source: "https://en.wikipedia.org/wiki/Colombo_Centre", note: "the inside done over"}
+  maker: {value: José Quintela, role: architect, source: "https://en.wikipedia.org/wiki/Colombo_Centre"}
+  use: {value: shopping centre, from: "1997-09-15", source: "https://en.wikipedia.org/wiki/Colombo_Centre"}
+  access: {value: open, source: "https://www.colombo.pt/visitar/horario/", note: "every day 8:00-24:00, the shops 10:00-24:00 (page of December 2026)"}
+  season_rule: {value: "shut on 25 December and 1 January, and from 18:00 on 24 December and 19:00 on 31 December", source: "https://www.colombo.pt/visitar/horario/"}
+  visible: something
+  address: "Avenida Lusíada, 1500-392 Lisboa"
+  website: "https://www.colombo.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Colombo_Centre"
+  stood: {from: "1997-09-15", source: "https://en.wikipedia.org/wiki/Colombo_Centre", note: "the day it was opened"}
+  picture: "Centro Comercial Colombo Novembro 2023.jpg"
+  outline: {osm: way/42645796}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Colombo_Centre"
+  - "https://pt.wikipedia.org/wiki/Centro_Colombo"
+  - "https://de.wikipedia.org/wiki/Centro_Colombo"
+  - "https://www.colombo.pt/"
+  - "https://www.colombo.pt/sobre-nos/"
+  - "https://www.colombo.pt/visitar/horario/"
+  - "https://www.visitlisboa.com/pt-pt/locais/centro-colombo"
+unmodelled: []
+notes: |
+  A shopping centre, and no market: more than 300 shops, some 60 places to eat and a cinema, near the Estádio da Luz. The articles call it the largest of the Iberian Peninsula by the number of its shops.
+  It is named after Christopher Columbus and was planned to open in 1992, five hundred years after his voyage. Its squares and halls still have names from the age of the discoveries, such as Avenida dos Descobrimentos and Praça Trópico de Câncer.
+  Two office towers were added beside it, of 2009 and 2011. On 26 June 2022 fire broke out in its car park.

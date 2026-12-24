@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pavilhao-do-conhecimento
+ids: {wikidata: Q10346955}
+statements:
+  name: Pavilion of Knowledge
+  alias: [Pavilhão do Conhecimento, Pavilhão do Conhecimento - Centro Ciência Viva, Knowledge Pavilion, Pavilhão do Conhecimento dos Mares]
+  shape: point
+  location: {lat: 38.76222, lon: -9.09561}
+  placed_in: Portugal > Lisbon
+  within: {value: parque-das-nacoes, source: "https://pt.wikipedia.org/wiki/Pavilhão_do_Conhecimento"}
+  founded: {from: "1999-07-25", source: "https://www.visitlisboa.com/en/places/pavilion-of-knowledge", note: "opened as a science centre"}
+  construction:
+    - {from: "1997", until: "1998", source: "https://pt.wikipedia.org/wiki/Pavilhão_do_Conhecimento", note: "for Expo '98"}
+    - {until: "1999-07", source: "https://pt.wikipedia.org/wiki/Pavilhão_do_Conhecimento", note: "made over for the science centre"}
+  maker:
+    - {value: João Luís Carrilho da Graça, role: architect, source: "https://pt.wikipedia.org/wiki/Pavilhão_do_Conhecimento"}
+    - {value: António Adão da Fonseca, role: designer, source: "https://pt.wikipedia.org/wiki/Pavilhão_do_Conhecimento", note: "engineer"}
+  use:
+    - {value: exhibition pavilion, from: "1998-05-22", until: "1998", source: "https://pt.wikipedia.org/wiki/Pavilhão_do_Conhecimento", note: "of Expo '98, about people and the sea"}
+    - {value: science museum, from: "1999-07-25", source: "https://www.visitlisboa.com/en/places/pavilion-of-knowledge"}
+  access: {value: open, source: "https://www.pavconhecimento.pt/pt/visite-nos/bilheteira", note: "15 EUR, 10 EUR from 3 to 17 years, 11 EUR for the old, 35 EUR for a family, free up to 2; half price from 17:00 on weekdays; free for all on 16 May, 25 July and 24 November; last entry 17:30 on weekdays and 18:30 at weekends and on holidays. Tuesday to Friday 10:00-18:00, weekends and holidays 10:00-19:00, shut on Mondays, by https://www.pavconhecimento.pt/ (pages of December 2026)"}
+  visible: something
+  address: "Largo José Mariano Gago 1, 1990-073 Lisboa"
+  website: "https://www.pavconhecimento.pt/"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Pavilhão_do_Conhecimento"
+  stood: {from: "1998-05-22", source: "https://pt.wikipedia.org/wiki/Pavilhão_do_Conhecimento"}
+  picture: "Pavilhão da Ciência e Conhecimento.jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Pavilhão_do_Conhecimento"
+  - "https://www.pavconhecimento.pt/"
+  - "https://www.pavconhecimento.pt/pt/visite-nos/bilheteira"
+  - "https://www.visitlisboa.com/en/places/pavilion-of-knowledge"
+unmodelled: []
+notes: |
+  A museum of science where everything is to be touched and tried, for children first of all. It is one of the 21 Ciência Viva centres across Portugal.
+  Its house was a pavilion of Expo '98 about how people have known the sea, with a full-size model of a submarine that Leonardo da Vinci thought up. It won the Valmor Prize of 1998.
+  Children up to 14 years come in with an adult. The show Floresta: Uma Experiência de Raiz opened on 24 October 2026 and stays until September 2027.

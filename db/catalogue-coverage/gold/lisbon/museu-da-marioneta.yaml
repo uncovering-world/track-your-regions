@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museu-da-marioneta
+ids: {wikidata: Q10333706}
+statements:
+  name: Museu da Marioneta
+  alias: [Puppet Museum, Museum of Puppetry, Marionette Museum, Convento das Bernardas]
+  shape: point
+  location: {lat: 38.70811, lon: -9.15596}
+  placed_in: Portugal > Lisbon
+  within: {value: madragoa, source: "https://pt.wikipedia.org/wiki/Museu_da_Marioneta"}
+  founded: {from: "1987", source: "https://pt.wikipedia.org/wiki/Museu_da_Marioneta", note: "by the puppet company of São Lourenço, near Graça; here since 28 November 2001"}
+  construction:
+    - {from: "1653", until: "", source: "https://en.wikipedia.org/wiki/Museu_da_Marioneta", note: "the convent, founded in 1653"}
+    - {from: "1758", until: "1786", source: "https://en.wikipedia.org/wiki/Museu_da_Marioneta", note: "built anew after the earthquake of 1755; the nuns came back in 1786"}
+    - {from: "1999-11", until: "2001-07", source: "https://en.wikipedia.org/wiki/Museu_da_Marioneta", note: "restored by the city; from 1998 to 2000 by the Portuguese article"}
+    - {from: "2007", until: "2008", source: "https://en.wikipedia.org/wiki/Museu_da_Marioneta", note: "the museum enlarged, with a new shop"}
+  maker:
+    - {value: Giacomo Azzolini, role: architect, source: "https://en.wikipedia.org/wiki/Museu_da_Marioneta", note: "of the rebuilding of 1758"}
+    - {value: António Viana, role: designer, source: "https://pt.wikipedia.org/wiki/Museu_da_Marioneta", note: "of the show of 2025"}
+  use:
+    - {value: convent, from: "1655", until: "1850", source: "https://pt.wikipedia.org/wiki/Museu_da_Marioneta", note: "of Cistercian nuns; the last three left in 1850"}
+    - {value: school, from: "1850", until: "", source: "https://pt.wikipedia.org/wiki/Museu_da_Marioneta"}
+    - {value: housing, source: "https://pt.wikipedia.org/wiki/Museu_da_Marioneta", note: "chiefly this in the 20th century, for about 700 people in 1997; since the works 34 families live on the floors above"}
+    - {value: cinema and theatre, from: "1924", until: "", source: "https://pt.wikipedia.org/wiki/Museu_da_Marioneta", note: "in one hall"}
+    - {value: museum, from: "2001-11-28", source: "https://pt.wikipedia.org/wiki/Museu_da_Marioneta", note: "round the cloister"}
+  closure: {from: "2024-12-01", until: "2025-06-28", source: "https://pt.wikipedia.org/wiki/Museu_da_Marioneta", note: "for works"}
+  access: {value: open, source: "https://www.museudamarioneta.pt/horarios-e-bilheteira/", note: "Tuesday to Sunday 10:00-18:00, last entry 17:30; 5 EUR, 2.50 EUR from 13 to 25 years, 4 EUR over 65; free up to 12, and for those who live in Lisbon up to 18, over 65, and on Sundays and holidays until 14:00 (page read in December 2026)"}
+  season_rule: {value: "shut on 1 January, 1 May, 24, 25 and 31 December", source: "https://www.museudamarioneta.pt/horarios-e-bilheteira/"}
+  visible: something
+  address: "Rua da Esperança 146, 1200-660 Lisboa"
+  website: "https://www.museudamarioneta.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museu_da_Marioneta"
+  stood: {from: "1653", source: "https://en.wikipedia.org/wiki/Museu_da_Marioneta", note: "the year of the convent's founding. The museum and the Portuguese article have it badly damaged on 1 November 1755, the English one almost wholly destroyed; the museum's word is followed"}
+  picture: "Museu da Marioneta.jpg"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museu_da_Marioneta"
+  - "https://pt.wikipedia.org/wiki/Museu_da_Marioneta"
+  - "https://www.museudamarioneta.pt/"
+  - "https://www.museudamarioneta.pt/breve-historia/"
+  - "https://www.museudamarioneta.pt/horarios-e-bilheteira/"
+unmodelled: []
+notes: |
+  The first museum in Portugal given wholly to puppets: on strings, on rods, on the hand and as shadows, from Portugal and from Europe, India, China and Burma, with masks from Asia and Africa. More than 500 of its 3,000 pieces are on show.
+  It is in an old convent of nuns, where about 700 people lived in bad conditions in 1997, when the city bought it. The chapel is a theatre, with puppet plays.
