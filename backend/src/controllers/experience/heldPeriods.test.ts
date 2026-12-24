@@ -55,6 +55,13 @@ describe('answeredList', () => {
     expect(answeredList([], { ending: 'destroyed' })).toBeNull();
   });
 
+  it('keeps an opening one where the curator gives its day: a museum its source opens in 2027 opened in 2025 (#3355)', () => {
+    const ahead = (property: string): SourcedPeriod[] => [{ from: { ...on(2027), property }, ended: false, until: null, ending: null, what: null }];
+    const opened = (property: string) => answeredList(ahead(property), { from: { year: 2025, month: null, day: null } })?.periods[0].from;
+    expect(opened('P1619')).toEqual({ ...on(2025), property: 'P1619', statement: null });
+    expect(opened('P571')).toEqual({ ...on(2025), property: null, statement: null });
+  });
+
   it('takes both days a curator gives a past position, and no ending, nor an end not known (#2893)', () => {
     // The Arch of Neutrality's old site: from 12 December 1998 until 2010, which a curator reads as 2011.
     const arch: SourcedPeriod[] = [{ from: on(1998, 12, 12), ended: true, until: on(2010), ending: null, what: null, at: { lat: 37.9369, lon: 58.38 } }];

@@ -72,13 +72,13 @@ import {
 } from '@tyr/shared/curationLog';
 import {
   comparePlaceDates, latestDayOnEarth, longGapsOf, isCondition, periodsFault, PLACE_RUINED, PLACE_SITED, PLACE_STOOD, PLACE_USED, namesUse, samePeriod,
-  startOrder, keyOfUse, withOpening, type PeriodSays, type PlaceCondition,
+  startOrder, isOpening, keyOfUse, withOpening, type PeriodSays, type PlaceCondition,
 } from '@tyr/shared/lifetime';
 import { addableUses } from '@tyr/shared/placeTypes';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { placeStandingsOf, writeStandingInKind } from '../../services/sync/lifetimeWrites.js';
 import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
-import { sourcedDay } from './kindListingController.js';
+import { sourcedDay, worded } from './kindListingController.js';
 import type { AnswerRefusal } from './lifecycleController.js';
 
 /**
@@ -178,7 +178,8 @@ export function answeredList(
     ...last,
     ...(answer.until !== undefined ? { until: sourcedDay(answer.until) } : {}),
     ...(answer.ending !== undefined ? { ending: answer.ending } : {}),
-    ...(answer.from !== undefined ? { from: sourcedDay(answer.from) } : {}),
+    // Another day of what the card asked about: an opening's is an opening (#3355).
+    ...(answer.from !== undefined ? { from: worded(sourcedDay(answer.from), isOpening(last.from)) } : {}),
   };
   return { periods: [...proposed.slice(0, -1), next], changed: JSON.stringify(next) !== JSON.stringify(last) };
 }

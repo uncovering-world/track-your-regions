@@ -39,11 +39,15 @@ const PERIOD = z.object({
   ending: ENDING.describe(`With a standing that ended, and only there: how, or null where that is not known; ${MEMBERSHIP_ENDING} only in a kind: a museum closes, its building does not.`),
   what: WHAT.optional()
     .describe('With a use, and only there: a type of a kind the place is in (`mosque`), one of the `choices` the read lists.'),
+  opening: z.boolean().optional()
+    .describe('With a founding, and with the place\'s own standing, whose end is then sent as it is held: whether the start is an opening, so '
+      + 'readers see "Opened 1902" and not "Founded 1902" or "Built 1902". True only of a start known to a year at least, 1700 or later. Absent, a start whose '
+      + 'day is left as it was stays what it is, and another day is one the place was founded on.'),
 }).describe('The period as the curator says it.');
 
 const SEEN = z.object({
-  from: shownDateSchema, ended: z.boolean(), until: shownDateSchema, ending: ENDING, what: WHAT.optional(),
-}).describe('The period the act is on, as the read gave it when the form opened: its days to their precision, whether it had ended and how, and a '
+  from: shownDateSchema.unwrap().extend({ opening: z.boolean().optional() }).nullable(), ended: z.boolean(), until: shownDateSchema, ending: ENDING, what: WHAT.optional(),
+}).describe('The period the act is on, as the read gave it when the form opened: its days to their precision, whether its start is an opening, whether it had ended and how, and a '
   + "use's name. The period held is found by it, and a list that no longer holds it answers 409.");
 
 const WHY = {
@@ -61,8 +65,8 @@ type SaidChange = z.output<typeof changeBodySchema>;
 
 /** What of the period sent its fact does not take, or lacks (`DATED_FACTS`). */
 function periodRefusals({ fact, of, period }: Exclude<SaidChange, { act: 'remove' }>): (readonly [refused: boolean, message: string, field: string])[] {
-  const { days, named, endsUnknown } = DATED_FACTS[fact];
-  const { from, ended, until, ending, what } = period;
+  const { days, named, endsUnknown, opens } = DATED_FACTS[fact];
+  const { from, ended, until, ending, what, opening } = period;
   return [
     [days === 'end' ? from !== undefined : from === undefined, days === 'end' ? 'An end alone is changed here' : 'Give the day it began, or none', 'from'],
     [days === 'start' && from === null, 'Give the day it began', 'from'],
@@ -72,8 +76,14 @@ function periodRefusals({ fact, of, period }: Exclude<SaidChange, { act: 'remove
     [ending != null && !(days === 'end' && ended), 'Only a standing that ended says how', 'ending'],
     [ending === MEMBERSHIP_ENDING && !of, 'Only a kind closes: the Rodin Gallery closed as a museum, and its building stands', 'ending'],
     [named !== (what !== undefined), named ? 'A use names what the place was' : 'Only a use names what the place was', 'what'],
+    [opening !== undefined && (!opens || of !== undefined), "Only a founding and the place's own start say whether it opened then", 'opening'],
   ];
 }
+
+type End = Pick<z.output<typeof PERIOD>, 'ended' | 'until' | 'ending'>;
+const endKey = ({ ended, until, ending }: End): string => JSON.stringify([ended, until && [until.year, until.month, until.day], ending ?? null]);
+/** Whether the period sent ends as the one the form opened on. */
+const sameEnd = (seen: End, period: End): boolean => endKey(seen) === endKey(period);
 
 export const datedFactChangeBodySchema = changeBodySchema.superRefine((body, ctx) => {
   const refuse = (message: string, path: string[]) => ctx.addIssue({ code: 'custom', message, path });
@@ -85,5 +95,9 @@ export const datedFactChangeBodySchema = changeBodySchema.superRefine((body, ctx
   }
   if (body.act === 'remove') return;
   for (const [refused, message, field] of periodRefusals(body)) if (refused) refuse(message, ['period', field]);
+  // A standing's start and its end are two answers, each with its own reasons.
+  if (body.act === 'change' && body.fact === 'stood' && body.period.opening !== undefined && !sameEnd(body.seen, body.period)) {
+    refuse('Say how it began and how it ended one at a time', ['period', 'opening']);
+  }
 });
 export type DatedFactChange = z.output<typeof datedFactChangeBodySchema>;

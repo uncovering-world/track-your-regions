@@ -10,10 +10,11 @@
  * The period an act is on is the one the curator's form opened on (`seen`),
  * found in the list by what it says to its precision (`samePeriod`): an act on
  * a period another curator or a run changed since is refused, never applied
- * to another.
+ * to another. Whether its start is an opening is part of what it says
+ * (#3355), stored as the property it was read from (`isOpening`).
  */
 
-import { samePeriod, withOpening } from '@tyr/shared/lifetime';
+import { isOpening, samePeriod, withOpening } from '@tyr/shared/lifetime';
 import { DATED_FACTS, type DatedFact } from '@tyr/shared/datedFacts';
 import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
@@ -30,7 +31,7 @@ import { statedByCurator } from '../../db/statedBy.js';
 import { DATED_FACT_RULES, type DatedFactMove, type DatedFactRefusal } from './datedFacts.js';
 import { answersKind, resolveExperienceScope } from './experienceScope.js';
 import { factKindsOf, NOTHING_DIFFERS, type FactKind } from './kindStart.js';
-import { sourcedDay } from './kindListingController.js';
+import { sourcedDay, worded } from './kindListingController.js';
 import { placeScope } from './pastPositionsController.js';
 
 /** The kinds the place is offered in, those its card and the curate dialog list. */
@@ -137,20 +138,22 @@ function keptEnd(sent: { year: number; month: number | null; day: number | null 
  * The act as the list takes it: the period it is on, `was`, and the period it
  * writes, `now`, which keeps each end the curator left as it was and, where
  * its name stays, the Wikidata class it was read as (`useClass`). A start the
- * act does not state is the held one, and an end alone is the last period's.
- * Null where the list no longer holds the period.
+ * act does not state is the held one, and an end alone is the last period's,
+ * while a standing's start is worded in any period (`worded`, #3355). Null
+ * where the list no longer holds the period.
  */
 export function moveOf(held: readonly SourcedPeriod[], body: DatedFactChange): DatedFactMove | null {
   const { act } = body;
-  const named = DATED_FACTS[body.fact].days === 'end' ? held.slice(-1) : held;
-  const was = act === 'add' ? undefined : named.find((one) => samePeriod(one, body.seen));
+  const opening = act === 'remove' ? undefined : body.period.opening;
+  const named = DATED_FACTS[body.fact].days === 'end' && opening === undefined ? held.slice(-1) : held;
+  const was = act === 'add' ? undefined : named.find((one) => samePeriod(withOpening(one), body.seen));
   if (act !== 'add' && !was) return null;
   if (act === 'remove') return { act, was };
   const { from, ended, until, ending = null, what = null } = body.period;
   return {
     act, was,
     now: {
-      from: from === undefined ? was?.from ?? null : keptEnd(from, was?.from), ended, until: keptEnd(until, was?.until), ending, what,
+      from: worded(from === undefined ? was?.from ?? null : keptEnd(from, was?.from), opening), ended, until: keptEnd(until, was?.until), ending, what,
       ...(was?.useClass && was.what === what ? { useClass: was.useClass } : {}),
     },
   };
@@ -168,6 +171,23 @@ export function listAfter(held: readonly SourcedPeriod[], { was, now }: DatedFac
 /** Refuse the act: nothing it wrote stays. */
 function refuse({ status, error }: DatedFactRefusal): never {
   throw new Refusal(status, { error });
+}
+
+/** Why the list does not take the act, whatever the fact: it changes nothing, or the list holds the period or its only one already. */
+function unfitMove(body: DatedFactChange, held: HeldPeriods | undefined, periods: readonly SourcedPeriod[], { was, now }: DatedFactMove): DatedFactRefusal | null {
+  const { one: called } = DATED_FACT_RULES[body.fact];
+  if (!was && holdsItsOne(body.fact, periods)) return { status: 409, error: `A ${called} is already there. Reload to see it` };
+  if (!now) return null;
+  const opening = body.act === 'remove' ? undefined : body.period.opening;
+  if (opening && !isOpening(now.from)) return { status: 400, error: 'Give the year it opened, 1700 or later. A decade, a century or an earlier year says when it was made' };
+  const saysNow = (one: SourcedPeriod) => samePeriod(withOpening(one), withOpening(now));
+  // A run's dates saved as they are become the curator's; a curator's own would only repeat themselves in the log,
+  // and so would the word a standing's start has already.
+  if (held && was && saysNow(was) && (statedByCurator(was.by ?? held) || (body.fact === 'stood' && opening !== undefined))) {
+    return { status: 409, error: NOTHING_DIFFERS };
+  }
+  // An act finds its period by what it says (`moveOf`), so a list never holds the same one twice.
+  return periods.some((one) => one !== was && saysNow(one)) ? { status: 409, error: `That ${called} is already there` } : null;
 }
 
 /**
@@ -190,16 +210,9 @@ export async function changeDatedFact(
     const periods = periodsOf(body.fact, held);
     const move = moveOf(periods, body);
     if (!move) return refuse({ status: 409, error: `That ${rule.one} is no longer there. Reload to see it` });
-    const { was, now } = move;
-    if (!was && holdsItsOne(body.fact, periods)) return refuse({ status: 409, error: `A ${rule.one} is already there. Reload to see it` });
-    // A run's dates saved as they are become the curator's; a curator's own would only repeat themselves in the log.
-    if (held && was && now && samePeriod(was, now) && statedByCurator(was.by ?? held)) {
-      return refuse({ status: 409, error: NOTHING_DIFFERS });
-    }
-    // An act finds its period by what it says (`moveOf`), so a list never holds the same one twice.
-    if (now && periods.some((one) => one !== was && samePeriod(one, now))) {
-      return refuse({ status: 409, error: `That ${rule.one} is already there` });
-    }
+    const { now } = move;
+    const unfit = unfitMove(body, held, periods, move);
+    if (unfit) return refuse(unfit);
     const barred = now && rule.barred(move, await kindsOf(client, experienceId));
     if (barred) return refuse(barred);
     const written = await rule.write(client, locked.lock, { periods: listAfter(periods, move), move, curatorId: caller.id, kind });

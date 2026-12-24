@@ -25,6 +25,7 @@ import { lockExperience } from '../../db/experienceWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { KINDS, MEMBERSHIPS } from '../../db/membership.js';
 import type { SourceMembership } from '@tyr/shared/lifecycle';
+import { isOpening, OPENING_PROPERTY } from '@tyr/shared/lifetime';
 import type { SourcedDate } from '../../db/placePeriodsWriter.js';
 import { answerListings, refuseOnMembership } from './membershipWriter.js';
 
@@ -38,6 +39,16 @@ export interface ListingDay {
 /** A day a curator gave as the end of a listing, as a listing stores it: read from no statement. */
 export const sourcedDay = (day: ListingDay | null | undefined): SourcedDate | null =>
   (day ? { ...day, span: null, circa: false, property: null, statement: null } : null);
+
+/**
+ * A start as the curator words it (#3355), an opening or not, kept with its
+ * source where that is what it was and where they do not say: a form that asks
+ * no word leaves an opening one, and dates a founding by another day.
+ */
+export function worded(from: SourcedDate | null, opening: boolean | undefined): SourcedDate | null {
+  if (!from || opening === undefined || opening === isOpening(from)) return from;
+  return { ...from, property: opening ? OPENING_PROPERTY : null, statement: null };
+}
 
 
 export interface KindListingAnswer {

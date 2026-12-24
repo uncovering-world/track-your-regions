@@ -35,14 +35,15 @@ import { sourcedDay } from './kindListingController.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import {
   closedStanding, heldPeriodsOf, membershipStandingsOf, PLACE_END_FIRST, refuseAskedStanding, setPlaceStanding, standingTakenBack, strandedWords,
-  type HeldPeriods, type SourcedPeriod, type StandingAnswer, type StandingFault,
+  writePlacePeriods, type HeldPeriods, type SourcedDate, type SourcedPeriod, type StandingAnswer, type StandingFault,
 } from '../../db/placePeriodsWriter.js';
 import { writeStandingInKind } from '../../services/sync/lifetimeWrites.js';
 import { placeScope } from './pastPositionsController.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import type { AnswerRefusal } from './lifecycleController.js';
 import type { DatedFactRefusal } from './datedFacts.js';
-import { factKindsOf, NOTHING_DIFFERS, type FactKind } from './kindStart.js';
+import { factKindsOf, loggedStarts, NOTHING_DIFFERS, type FactKind } from './kindStart.js';
+import { heldPeriodOpenSql } from './heldPeriodPredicates.js';
 import { GONE_REASON_CODES, type CurationReasonCode } from '@tyr/shared/curationLog';
 import { latestDayOnEarth, MEMBERSHIP_ENDING, periodsFault, PLACE_STOOD, type PlaceEnding } from '@tyr/shared/lifetime';
 
@@ -208,6 +209,25 @@ export async function writeStanding(
       ...(reopened.length > 0 ? { standsIn: reopened } : {}),
     },
   };
+}
+
+/**
+ * Write the place's standing with a start worded as a curator says, built or
+ * opened (#3355), as the curator's list. No run asks about a curator's
+ * standing, so a question on it that waits is answered first: it would
+ * otherwise be dropped unread by the next run.
+ */
+export async function writeStandingStart(
+  client: PoolClient, lock: LockedExperience, periods: readonly SourcedPeriod[],
+  start: { old: SourcedDate | null; now: SourcedDate | null }, decidedBy: number,
+): Promise<{ refusal: DatedFactRefusal } | { moved: Record<string, unknown> }> {
+  const { rows } = await client.query(
+    `SELECT 1 FROM record_period_questions q JOIN ${MEMBERSHIPS} m ON m.id = q.record_id
+      WHERE m.experience_id = $1 AND q.says = $2 AND NOT q.of_membership AND ${heldPeriodOpenSql('q', 'm')} LIMIT 1`, [lock.id, PLACE_STOOD],
+  );
+  if (rows.length > 0) return { refusal: { status: 409, error: 'A question about these dates waits on the review page. Answer it first' } };
+  await writePlacePeriods(client, lock, PLACE_STOOD, periods, { sourceId: CURATOR_SOURCE_ID, decidedBy });
+  return { moved: { stoodFrom: loggedStarts(start.old, start.now) } };
 }
 
 /** Why a kind's answer wrote nothing: a day or a site that does not fit, or a word that waits on another (409). */

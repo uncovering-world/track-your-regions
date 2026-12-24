@@ -28,7 +28,7 @@ const USER_UUID = '00000000-0000-4000-8000-000000009484';
 let userId = 0;
 let runSource = 0;
 
-const year = (y: number): SourcedDate => ({ year: y, month: null, day: null, span: null, circa: false, property: 'P571', statement: null });
+const year = (y: number, property = 'P571'): SourcedDate => ({ year: y, month: null, day: null, span: null, circa: false, property, statement: null });
 const open = (from: SourcedDate): SourcedPeriod => ({ from, ended: false, until: null, ending: null, what: null });
 const shown = (y: number) => ({ year: y, month: null, day: null, span: null, circa: false });
 
@@ -44,13 +44,13 @@ const setFounding = (id: number, now: number | null, saw: number, reasonCode: Da
 };
 
 /** The run reads the place's item: founded in one year and standing from it, or from its building's own, through the gate on a place readers see. */
-async function runReads(id: number, from: number, stoodFrom = from): Promise<void> {
+async function runReads(id: number, from: number, stoodFrom = from, property?: string): Promise<void> {
   await inTransaction(async (client) => {
     const locked = await lockExperience(client, id);
     const record = await client.query<{ id: number; kindId: number }>(
       'SELECT id, kind_id AS "kindId" FROM source_records WHERE experience_id = $1 AND source_id = $2', [id, runSource],
     );
-    await writeLifetime(client, locked!.lock, record.rows[0], { place: { stood: [open(year(stoodFrom))], founded: [open(year(from))] } }, {
+    await writeLifetime(client, locked!.lock, record.rows[0], { place: { stood: [open(year(stoodFrom, property))], founded: [open(year(from, property))] } }, {
       sourceId: runSource, gated: true, held: true,
     });
   });
@@ -135,6 +135,44 @@ describe("a curator's founding is the curator's, and the next run keeps it (#317
       action: 'edited', reason: 'place-history',
       details: { founded: { old: shown(1930), new: shown(1830) }, stoodFrom: { old: shown(1930), new: shown(1830) } },
     });
+  });
+
+  /** A start worded as an opening or not, the year left as it is, and what the read then says of the fact's start. */
+  const word = (fact: 'founded' | 'stood', y: number, opening: boolean) => changeDatedFact({
+    params: { id: GALLERY }, caller: caller(),
+    body: {
+      act: 'change', fact, seen: since({ ...shown(y), opening: !opening }), reasonCode: 'place-history',
+      period: { ...(fact === 'stood' ? {} : { from: { year: y, month: null, day: null } }), ended: false, until: null, opening },
+    } as DatedFactChange,
+  });
+  const startOf = async (fact: 'founded' | 'stood') => {
+    const { facts } = await getDatedFacts({ params: { id: GALLERY }, caller: caller() } as Parameters<typeof getDatedFacts>[0]);
+    const { periods, byCurator } = facts.find((one) => one.fact === fact && !one.of)!;
+    return [periods[0].from!.year, periods[0].from!.opening, byCurator];
+  };
+  const lastLog = async () => (await pool.query<{ details: Record<string, unknown> }>(
+    'SELECT details FROM experience_curation_log WHERE experience_id = $1 ORDER BY id DESC LIMIT 1', [GALLERY])).rows[0].details;
+
+  it("keeps a curator's word on a founding and on a standing's start over the next run, and logs both sides (#3355)", async () => {
+    await runReads(GALLERY, 1830, 1998, 'P1619');
+    expect([await startOf('founded'), await startOf('stood')]).toEqual([[1830, true, false], [1998, true, false]]);
+
+    await word('founded', 1830, false);
+    expect(await lastLog()).toEqual({ founded: { old: { ...shown(1830), opening: true }, new: { ...shown(1830), opening: false } } });
+    await word('stood', 1998, false);
+    expect(await lastLog()).toEqual({ stoodFrom: { old: { ...shown(1998), opening: true }, new: { ...shown(1998), opening: false } } });
+
+    await runReads(GALLERY, 1830, 1998, 'P1619');
+    expect([await startOf('founded'), await startOf('stood')]).toEqual([[1830, false, true], [1998, false, true]]);
+    expect(await standingAsked(GALLERY)).toBe(false);
+  });
+
+  it("words no standing's start while the run's view of it waits for a curator, which its write would drop unread", async () => {
+    await runReads(GALLERY, 1830, 1998, 'P1619');
+    await runReads(GALLERY, 1830, 1985, 'P1619');
+    expect(await asked(GALLERY, 'stood')).toBe(true);
+    await expect(word('stood', 1998, false)).rejects.toMatchObject({ statusCode: 409 });
+    expect(await startOf('stood')).toEqual([1998, true, false]);
   });
 
   it('leaves a building\'s own start where it is: the Uffizi stands from 1560 whichever year its gallery was founded', async () => {
