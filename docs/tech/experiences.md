@@ -4816,9 +4816,10 @@ The next run that reads a claimed fact otherwise leaves the stored value and rec
 a conflict (`decision.claimed` in `heritageWrites.ts`, filed into the change set's
 `curatedConflicts`), which the review page asks through today's conflict path: the membership's
 claims face the proposal (`claimsFacingSql`, generalised from the type to every claim of
-`MEMBERSHIP_CLAIMS`). For the stays the question is raised only where UNESCO states a stay the
-record does not hold: Cologne's 2004 to 2006, of which UNESCO says nothing, raises none, and a
-curator's 2012 against Aleppo's open stay from 2013 raises one. *Keep my answer* records the
+`MEMBERSHIP_CLAIMS`). For the stays the question is raised in two cases (`claimedStaysQuestion`).
+UNESCO states a stay the record does not hold: Cologne's 2004 to 2006, of which UNESCO says nothing,
+raises none, and a curator's 2012 against Aleppo's open stay from 2013 raises one. Or a curator's
+stay is open and UNESCO no longer reads the site in danger. *Keep my answer* records the
 refused reading (`experience_conflict_decisions`), so the same reading is not asked again. *Use
 UNESCO's* writes the reading (`acceptHeritage`: the stays become UNESCO's alone) and releases the
 claim, so the next run writes UNESCO's data again. The card's curator side is the value the record
