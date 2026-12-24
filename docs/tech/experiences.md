@@ -9857,12 +9857,14 @@ from (`region_bricks()`: its own members and those of every region under it), we
 but for 0.5 % of the brick's area (`brick_allowance()`, ADR-0225 decision 32), whole when it holds
 the brick's division or one above it; where it holds a cut of the brick, all it holds of the brick
 is measured as one union, and a cut of a division it holds whole adds nothing; against a cut
-brick, each division under it and each cut counts its overlap with the cut. `covering_region(region, view)` is the smallest region
+brick, each division under it and each cut counts its overlap with the cut. `covering_regions()` answers, for each region given, the smallest region of a view
 holding all of them, one per branch, or none. Measured on dev: the Wikivoyage Tuscany and the
 Administrative Toscana hold each other at 1.0000, matched to the region or to its provinces, and
 the Administrative Mali holds 0.9998 of the import's Mali, which left Bamako out. A region drawn by
 hand that holds no division is held by none, so a record placed there is listed in its own view
-only. A placement is refused on a region with neither bricks nor an outline
+only. Each row holds what it alone lists, the covering regions and those above them
+(`listed_region_ids`, `hand_placement_listings()`), and the place's `named` rows are what its rows
+hold together, less a region that is gone or closed. A placement is refused on a region with neither bricks nor an outline
 (`region_placeable()`): Casamance, under a Wikivoyage Senegal that holds the division, holds
 neither, and a record placed there would be on no ground.
 
@@ -9888,7 +9890,11 @@ the place in. It names where every other view lists the record now, the smallest
 that still holds it, neither removed from nor refused there, never one of the card's own view ("In the Administrative view it is still in Senegal.").
 A place folded into another by a merge is not asked about until the merge is undone. A row already asked about stays asked when its region then goes plainly, with the offers
 read again from the new S, so the region it is in is never offered as a move. Until the answer,
-readers find the record in S and every other view keeps listing it where it was; the answer keeps
+readers find the record in S and every other view keeps listing it where it was: the row keeps its
+own list, whatever another placement of the place comes to list. Thieboudienne, placed by hand in the
+Administrative Senegal too, leaves the Wikivoyage West Africa with Senegambia, while the placement asked
+about still lists it in the Administrative Senegal. Where a row asked about stands in S already, it takes over
+the list of the row that goes. The answer keeps
 it in S while S still holds ground (clearing a refusal of the place there), puts it in a region offered (never the region it is in, and
 clearing a refusal of the place there), or leaves it out of that view. The queue lists a row only to
 a curator who may answer it, by its region or the place's scope, in a world view readers may see,
@@ -9899,10 +9905,8 @@ region is still found there by that ground where readers find it there, not refu
 says so. A curator's placement, a redraw and a merge take the region
 before the place's keys, the order
 an edit takes them in, so an edit deleting it either moves the new row or finds none. A place merge
-that moves a manual row lists both places again, the survivor keeping the folded place's listings
-while a placement it took is asked about, and its undo gives each place back exactly the listings
-it had, even where the question was answered meanwhile, keeping a listing the survivor's own
-placements give (`place_named_regions()`); a removal from the region keeps out the automatic row the refresh would give back.
+that moves a manual row, or its undo, lists both places again: the row takes its list with it, asked
+about or not, so each place is listed where the rows it holds put it (#2836); a removal from the region keeps out the automatic row the refresh would give back.
 An edit that lists places again and a hand placement in another view are ordered on the view's tree
 (`VIEW_TREE_LOCK`, `db/locks.ts`, #2833), the outermost lock on both sides: an edit holds its own
 view's tree alone before it locks a region of it (`lockRegion`, `lockSubtree`, `setRegionParent`,
@@ -9957,7 +9961,7 @@ states the rule, one basis per row; a place a merge folded into another is place
 | `line` | every leaf holding at least 1% of its line (`experiences.path`, the line view it shows, read from the OpenStreetMap layer for the places Bridges & engineering marvels admits and the streets and promenades Squares & streets admits, ADR-0212, ADR-0235, ADR-0240), and every leaf its ends lie on, an end on no leaf in its nearest leaf within 25 km when no other lies within 1.5 times that distance (`place_line_end_regions()`, basis `nearest` for such an end) | the Øresund Bridge in Hovedstaden and Skåne, the Channel Tunnel in England and Hauts-de-France, Itaipu in Paraná as well as Alto Paraná; Confederation Bridge, under 1 % of whose line lies on land, in New Brunswick, where one end lies, and in Prince Edward Island, 20 m off whose coast the other ends |
 | `nearest` | for a place with a pin that none of its coordinate, outline or line puts in a region of the view, the leaf nearest its ground within 25 km, when no other leaf lies within 1.5 times that distance: its coordinate, its own outline and its line, each cut into pieces of at most 256 vertices and measured against the leaves' pieces, never a point a source reports for it (ADR-0252) | a coordinate of the Island of Gorée off Dakar, the Golden Gate Bridge in California, a reef's outline 10 km off a coast in the coast's leaf, an outline in a hole of the layer in the leaf around it; not the Øresund Bridge's coordinate, 3.1 km from Copenhagen and 4.5 km from Skåne (its line places it), nor Malpelo, 355 km from the nearest leaf |
 | `record` | for a record of shape none, which has no pin (a serial site whose parts are not read yet, a work cast more than once), the leaves holding the points its kind records report (`reported_location`) | Wudang, once its own point goes |
-| `named` | for a place a curator placed by hand in a region of another world view, the covering region of that region in this view and every region above it (`place_named_regions()`, below) | Thieboudienne, placed in the Wikivoyage Senegal, in the Administrative Senegal and Africa |
+| `named` | for a place a curator placed by hand in a region of another world view, the covering region of that region in this view and every region above it (`hand_placement_listings()`, below) | Thieboudienne, placed in the Wikivoyage Senegal, in the Administrative Senegal and Africa |
 
 `refresh_place_regions()` reads the table and still reads no geometry. The `point`, `area`, `line`
 and `nearest` rows of a place and of its leaves are its rows, listed as their holders are (a whole
@@ -11064,8 +11068,8 @@ statement and never stored (`regionVisitStates`, `db/regionVisits.ts`). A view c
 
 - a tick on a region of the view paints it and every region above it: counted when the region is on
   the layer, `somewhere` when it is above it (France ticked reads "somewhere in France", lighter).
-  A tick on a region of another view paints its covering region here (`covering_regions()`, the
-  set form of `covering_region()`, all of the traveller's ticks asked at once), and nothing where no
+  A tick on a region of another view paints its covering region here (`covering_regions()`, all of
+  the traveller's ticks asked at once), and nothing where no
   region here holds it: a whole Turkey of the Wikivoyage view paints nothing in the Administrative
   view, which splits Turkey between Europe and Asia (ADR-0224 decision 5);
 - a place ticked paints the region its own ground puts it in, its coordinate, outline, line or a

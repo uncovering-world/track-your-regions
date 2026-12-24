@@ -180,14 +180,7 @@ LANGUAGE sql STABLE AS $$
 $$;
 COMMENT ON FUNCTION covering_regions(integer[], integer) IS 'For each region given, the smallest region of a world view holding all of its bricks, one per branch, or none (ADR-0219 decision 4).';
 
--- Class (c): the covering region of `region` in `world_view`, covering_regions() asked of one region:
--- what a hand placement is listed in in every other view (place_named_regions()).
-CREATE OR REPLACE FUNCTION covering_region(region integer, world_view integer)
-RETURNS TABLE (region_id integer)
-LANGUAGE sql STABLE AS $$
-  SELECT c.cover FROM covering_regions(ARRAY[region], world_view) c
-$$;
-COMMENT ON FUNCTION covering_region(integer, integer) IS 'The smallest region of a world view holding all of the bricks of the region given, one per branch, or none (ADR-0219 decision 4).';
+DROP FUNCTION IF EXISTS covering_region(integer, integer);
 
 -- Class (c): whether the two regions hold the same bricks, each all of the other's but for
 -- brick_allowance() (ADR-0219 decision 4): where a hand placement's region goes, its row moves plainly
@@ -244,29 +237,42 @@ LANGUAGE sql STABLE AS $$
 $$;
 COMMENT ON FUNCTION region_offers(integer, integer[]) IS 'The regions a curator is offered for a hand placement moved into the region given: those under it, then those above it, each placeable (ADR-0219 decision 6).';
 
--- Class (c): the regions of every other world view a hand placement lists its record in (ADR-0219
--- decision 7, basis named): the covering region of each manual row's region in that view, and the
--- regions above it. Thieboudienne in the Wikivoyage Senegal is in the Administrative Senegal, West
--- Africa's continent and the root above; a wine in a hand-drawn Chianti that holds no division is in
--- no other view.
-CREATE OR REPLACE FUNCTION place_named_regions(places integer[])
-RETURNS TABLE (experience_id integer, region_id integer, basis text)
+DROP FUNCTION IF EXISTS place_named_regions(integer[]);
+
+-- Class (c): the regions of every other world view each hand placement of these places lists its
+-- record in (ADR-0219 decision 7, basis named): the covering region of its own region in that view, and
+-- the regions above it. Thieboudienne in the Wikivoyage Senegal is in the Administrative Senegal, West
+-- Africa's continent and the root above; a wine in a hand-drawn Chianti that holds no division is in no
+-- other view. A placement a curator is asked about lists what it listed when it was asked: Senegal went,
+-- and the row waits on Senegambia, which nobody said it is in. That list is the row's own, so another
+-- placement of the same place goes on following its region. A placement on a closed region
+-- lists nothing.
+CREATE OR REPLACE FUNCTION hand_placement_listings(places integer[])
+RETURNS TABLE (placement_id integer, experience_id integer, region_ids integer[])
 LANGUAGE sql STABLE AS $$
   WITH RECURSIVE placed AS MATERIALIZED (
-    SELECT er.experience_id, er.region_id, r.world_view_id
-      FROM experience_regions er JOIN regions r ON r.id = er.region_id AND NOT r.ended
+    SELECT er.id, er.experience_id, er.region_id, r.world_view_id, r.ended,
+           er.offered_region_ids IS NOT NULL AS asked, er.listed_region_ids
+      FROM experience_regions er JOIN regions r ON r.id = er.region_id
      WHERE er.assignment_type = 'manual' AND er.experience_id = ANY(places)),
-  named (experience_id, region_id) AS (
-    SELECT p.experience_id, c.region_id
-      FROM placed p
-      JOIN world_views w ON w.id <> p.world_view_id
-     CROSS JOIN LATERAL covering_region(p.region_id, w.id) c
+  listed (placed_in, region_id) AS (
+    SELECT c.region_id, c.cover
+      FROM world_views w
+     CROSS JOIN LATERAL covering_regions(
+       ARRAY(SELECT DISTINCT p.region_id FROM placed p WHERE p.world_view_id <> w.id AND NOT p.ended AND NOT p.asked),
+       w.id) c
     UNION
-    SELECT n.experience_id, r.parent_region_id
-      FROM named n JOIN regions r ON r.id = n.region_id WHERE r.parent_region_id IS NOT NULL)
-  SELECT n.experience_id, n.region_id, 'named' FROM named n
+    SELECT l.placed_in, r.parent_region_id
+      FROM listed l JOIN regions r ON r.id = l.region_id WHERE r.parent_region_id IS NOT NULL)
+  SELECT p.id, p.experience_id,
+         COALESCE(array_agg(l.region_id ORDER BY l.region_id) FILTER (WHERE l.region_id IS NOT NULL), '{}')
+    FROM placed p LEFT JOIN listed l ON l.placed_in = p.region_id
+   WHERE NOT p.asked
+   GROUP BY p.id, p.experience_id
+  UNION ALL
+  SELECT p.id, p.experience_id, p.listed_region_ids FROM placed p WHERE p.asked
 $$;
-COMMENT ON FUNCTION place_named_regions(integer[]) IS 'The regions of every other world view the hand placements of these places list them in, each covering region with the regions above (ADR-0219 decision 7).';
+COMMENT ON FUNCTION hand_placement_listings(integer[]) IS 'For each hand placement of these places, the regions of every other world view it lists the place in: the covering region of its own with the regions above, or, while a curator is asked about it, the list it had (ADR-0219 decision 7).';
 
 -- Class (c): the places a hand placement in a world view other than `world_view` puts on ground that
 -- shares a division with `divisions`: one of its bricks is one of them, lies under one or holds one.
@@ -302,32 +308,32 @@ LANGUAGE sql STABLE AS $$
 $$;
 COMMENT ON FUNCTION hand_placed_over(integer[], integer) IS 'The places a hand placement in another world view puts on ground sharing a division with those given, whose covering region an edit of this view may change (ADR-0219 decision 7).';
 
--- Class (b): rewrites the basis named rows of experience_shape_regions for the places `places` (NULL:
--- every place a manual row or a named row names), writing only what differs, then their
--- experience_regions rows (refresh_place_regions()), under their region keys, and returns how many
--- named rows it wrote or removed. A place with a hand placement a curator is asked about keeps the
--- rows it had until the answer: its region went, and the curator says where it goes ("In the
--- Administrative view it is still in Senegal"). Called by the curator's writes of a manual row, by the
--- region edits that move one, by the answer, and by a placement of every place.
+-- Class (b): writes what each hand placement of these places (NULL: every place a manual row or a named
+-- row names) lists on its row (hand_placement_listings()), then the places' basis named rows of
+-- experience_shape_regions from what their rows list, writing only what differs, then their
+-- experience_regions rows (refresh_place_regions()), under their region keys. Returns how many named
+-- rows it wrote or removed. A listed region that is gone or closed gives no row, and gives it again once
+-- an undo has put the region back under its id.
 CREATE OR REPLACE FUNCTION refresh_place_named_regions(places integer[]) RETURNS integer
 LANGUAGE plpgsql AS $$
 DECLARE
   affected integer[];
-  settled integer[];
   written integer;
 BEGIN
   affected := COALESCE(places, ARRAY(
     SELECT er.experience_id FROM experience_regions er WHERE er.assignment_type = 'manual'
     UNION SELECT esr.experience_id FROM experience_shape_regions esr WHERE esr.basis = 'named'));
   PERFORM lock_place_regions(affected);
-  settled := ARRAY(SELECT p FROM unnest(affected) AS p
-                    WHERE NOT EXISTS (SELECT 1 FROM experience_regions er
-                                       WHERE er.experience_id = p AND er.assignment_type = 'manual'
-                                         AND er.offered_region_ids IS NOT NULL));
-  WITH expected AS MATERIALIZED (SELECT x.experience_id, x.region_id FROM place_named_regions(settled) x),
+  UPDATE experience_regions er SET listed_region_ids = l.region_ids
+    FROM hand_placement_listings(affected) l
+   WHERE er.id = l.placement_id AND er.listed_region_ids IS DISTINCT FROM l.region_ids;
+  WITH expected AS MATERIALIZED (
+    SELECT DISTINCT er.experience_id, r.id AS region_id
+      FROM experience_regions er JOIN regions r ON r.id = ANY(er.listed_region_ids) AND NOT r.ended
+     WHERE er.assignment_type = 'manual' AND er.experience_id = ANY(affected)),
   removed AS (
     DELETE FROM experience_shape_regions esr
-     WHERE esr.basis = 'named' AND esr.experience_id = ANY(settled)
+     WHERE esr.basis = 'named' AND esr.experience_id = ANY(affected)
        AND NOT EXISTS (SELECT 1 FROM expected x
                         WHERE x.experience_id = esr.experience_id AND x.region_id = esr.region_id)
     RETURNING 1),
@@ -341,4 +347,4 @@ BEGIN
   RETURN written;
 END;
 $$;
-COMMENT ON FUNCTION refresh_place_named_regions(integer[]) IS 'Rewrites the basis named rows of these places (NULL: every place a hand placement or a named row names) and then their experience_regions rows; a place a curator is asked about keeps its rows until the answer (ADR-0219 decision 7).';
+COMMENT ON FUNCTION refresh_place_named_regions(integer[]) IS 'Writes what each hand placement of these places lists (NULL: every place a hand placement or a named row names), then the places'' basis named rows and their experience_regions rows from it (ADR-0219 decision 7).';

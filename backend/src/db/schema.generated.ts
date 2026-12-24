@@ -620,6 +620,7 @@ export interface ExperienceRegionsRow {
   former_region_name: string | null;
   former_change_id: number | null;
   offered_region_ids: number[] | null;
+  listed_region_ids: number[] | null;
 }
 
 /** The table `experience_rejections`. */
