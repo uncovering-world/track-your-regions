@@ -1,8 +1,7 @@
 /**
  * A place's subtitle: the one line under its name that says what the place is
  * (#1795), such as Wikidata's "museum in Saint Petersburg, Russia". Drawn
- * wherever the name heads the place — the list row, the Discover card, both
- * hover cards and the detail panel — on one line, cut with an ellipsis and
+ * under the name on the map's hover card, on one line, cut with an ellipsis and
  * whole in its tooltip. A line that says who a famous person was takes a second
  * one, since when they were there comes last (#3363), and so does the line
  * under an address in the list by the person, where a place's own name comes

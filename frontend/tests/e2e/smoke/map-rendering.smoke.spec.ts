@@ -37,7 +37,7 @@ async function expectPaintedMap(page: Page) {
 }
 
 test.describe('Map rendering @smoke', () => {
-  test('map mode paints a map canvas', async ({ page }) => {
+  test('the map screen paints a map canvas', async ({ page }) => {
     await page.goto('/wv/' + FIXTURE_WORLD_VIEW);
 
     await expectPaintedMap(page);
@@ -50,13 +50,6 @@ test.describe('Map rendering @smoke', () => {
     // test, not a stronger version of this one.
     await page.getByRole('button', { name: FIXTURE_REGION }).click();
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(FIXTURE_REGION);
-    await expectPaintedMap(page);
-  });
-
-  test('discover mode paints a map canvas', async ({ page }) => {
-    await page.goto('/discover/wv/' + FIXTURE_WORLD_VIEW);
-
-    await expect(page.getByText('Select a kind in the tree')).toBeVisible();
     await expectPaintedMap(page);
   });
 });

@@ -86,7 +86,7 @@ export function describe(lhr) {
   ].join(' | ');
 }
 
-/** `/wv/9001` becomes `wv-9001`, `/discover/wv/9001` becomes `discover-wv-9001`. */
+/** `/wv/9001` becomes `wv-9001`, `/wv/9001/r/9001` becomes `wv-9001-r-9001`. */
 export function slugOf(url) {
   const { pathname, search } = new URL(url);
   const route = pathname.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'root';

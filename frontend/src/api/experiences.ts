@@ -163,27 +163,18 @@ export async function fetchExperience(id: number): Promise<ExperienceDetail> {
  */
 export async function fetchExperiencesByRegion(
   regionId: number,
-  options?: {
-    includeChildren?: boolean;
-    limit?: number;
-    offset?: number;
+  options: {
+    limit: number;
     /** One kind's places, their count and its section; every kind's where absent. */
     kindId?: number;
     /** The places with a pin in this view, `west > east` across the antimeridian, and their count; the region's where absent. */
     box?: GroundsQuery['box'];
     /** How many places with a picture, the best known first, come with it and their line; every one where absent (`usePlaceCard` reads the rest). */
     cards?: number;
-  }
+  },
 ): Promise<ExperiencesByRegionResponse> {
-  // Each is sent only when it moves off the route's default.
-  const list = await getExperiencesByRegionByRegionId(regionId, {
-    includeChildren: options?.includeChildren === false ? 'false' : undefined,
-    limit: options?.limit || undefined,
-    offset: options?.offset || undefined,
-    kindId: options?.kindId,
-    bbox: options?.box && bboxOf(options.box),
-    cards: options?.cards,
-  });
+  const { box, ...asked } = options;
+  const list = await getExperiencesByRegionByRegionId(regionId, { includeChildren: 'false', ...asked, bbox: box && bboxOf(box) });
   return {
     ...list, experiences: list.experiences.map(withFilePage), noLonger: list.noLonger.map(withFilePage), ...heldPortraits(list),
   } as ExperiencesByRegionResponse;
@@ -206,9 +197,9 @@ export async function fetchPlaceCards(ids: readonly number[]): Promise<PlaceCard
  * not listed yet.
  */
 export async function fetchPastRegionList(
-  regionId: number, options: { includeChildren: boolean; limit: number; kindId?: number }, year: number,
+  regionId: number, options: { limit: number; kindId?: number }, year: number,
 ): Promise<PastRegionListResponse> {
-  const list = await postUsersMePastListsRegionsByRegionId(regionId, { year, ...options });
+  const list = await postUsersMePastListsRegionsByRegionId(regionId, { year, includeChildren: false, ...options });
   // A place that moved since is drawn where it stood then (#2893), in the list and in its sections.
   return {
     ...list,
@@ -222,16 +213,13 @@ export async function fetchPastRegionList(
 /**
  * The places a crowded city leaves out of a region's list (ADR-0172, #2201):
  * one kind's, or every kind's where `kindId` is null, the best known first
- * within each kind and type. Read over the list's own set, so it answers the
- * list's `crowdedOut` counts: the region alone for Map mode's list, with its
- * descendants for Discover's (#2224). With the session's token for the same
- * reason as the list.
+ * within each kind and type. Read over the list's own set, the region alone, so
+ * it answers the list's `crowdedOut` counts. With the session's token for the
+ * same reason as the list.
  */
-export async function fetchRegionTail(
-  regionId: number, kindId: number | null, includeChildren = false,
-): Promise<RegionTailResponse> {
+export async function fetchRegionTail(regionId: number, kindId: number | null): Promise<RegionTailResponse> {
   const tail = await getExperiencesByRegionByRegionIdTail(regionId, {
-    includeChildren: includeChildren ? 'true' : 'false',
+    includeChildren: 'false',
     kindId: kindId ?? undefined,
     limit: WHOLE_REGION_LIMIT,
   });
@@ -301,10 +289,7 @@ export async function fetchExperienceLocations(
  * Get all locations for all experiences in a region (batch)
  * Eliminates N+1 individual location fetches
  */
-export async function fetchRegionExperienceLocations(
-  regionId: number,
-  options?: { includeChildren?: boolean }
-): Promise<RegionExperienceLocationsResponse> {
+export async function fetchRegionExperienceLocations(regionId: number): Promise<RegionExperienceLocationsResponse> {
   // Follows the list and its sections (ADR-0217 decision 7): a row the list
   // is showing but this batch is not arrives with no markers and a confident
   // "0/N in region" — the denominator comes from the experience, the numerator
@@ -315,9 +300,7 @@ export async function fetchRegionExperienceLocations(
   // failed for every experience in the region at once, and each row rendered the
   // absence as `0/N in region` — the count comes from this response while the
   // total falls back to `experience.location_count`.
-  const batch = await getExperiencesByRegionByRegionIdLocations(regionId, {
-    includeChildren: options?.includeChildren === false ? 'false' : undefined,
-  });
+  const batch = await getExperiencesByRegionByRegionIdLocations(regionId, { includeChildren: 'false' });
   const locationsByExperience: Record<string, ListedRegionLocation[]> = {};
   for (const [id, pins] of Object.entries(batch.locationsByExperience)) locationsByExperience[id] = pins.map(withFilePage);
   return { ...batch, locationsByExperience } as RegionExperienceLocationsResponse;
@@ -340,10 +323,9 @@ export interface GroundsQuery {
 export async function fetchRegionGrounds(
   regionId: number,
   { box, zoom }: GroundsQuery,
-  options?: { includeChildren?: boolean },
 ): Promise<RegionGroundsResponse> {
   return getExperiencesByRegionByRegionIdGrounds(regionId, {
-    includeChildren: options?.includeChildren === false ? 'false' : undefined,
+    includeChildren: 'false',
     bbox: bboxOf(box),
     zoom,
   });
@@ -377,21 +359,21 @@ export async function fetchSiteFinds(experienceId: number): Promise<SiteFindsRes
 }
 
 /**
- * Get experience counts per region per kind for a world view
- * Used by Discover page tree navigation
+ * How many places of each kind every region of one level holds, for the counts
+ * on the map panel's region rows (`useKindCounts`).
  */
 export async function fetchExperienceRegionCounts(
   worldViewId: number,
   parentRegionId?: number
 ): Promise<RegionExperienceCounts> {
   // `worldViewId` is mandatory on this route and the visibility guard reads it,
-  // so on a hidden world view every anonymous call 404s and the Discover tree
-  // renders counts it never received.
+  // so on a hidden world view every anonymous call 404s and the region rows
+  // go without their counts.
   return getExperiencesRegionCounts({ worldViewId, parentRegionId: parentRegionId || undefined });
 }
 
 /**
- * The tree counts of one level as of a past `year` (#2653, ADR-0217 decision
+ * The counts of one level as of a past `year` (#2653, ADR-0217 decision
  * 8): a count runs over the list of the date shown. The traveller's own read,
  * as `fetchPastRegionList`'s.
  */

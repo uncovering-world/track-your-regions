@@ -256,7 +256,7 @@ export const experienceReadRoutes = [
     response: WorldPointsResponse,
     handler: getWorldPoints,
   }),
-  // Experience counts per region per kind (the Discover page's tree). `optional`
+  // Experience counts per region per kind (the region rows of the map's panel). `optional`
   // for the world view's own visibility, which an admin bypasses.
   defineRoute({
     method: 'get', path: '/region-counts', access: 'optional', cache: 'revalidate', limiter: publicReadLimiter,
@@ -518,7 +518,7 @@ export const experienceCurationRoutes = [
     handler: getReviewQueue,
   }),
   // The same open questions under the same chips, every one with its place's
-  // point and no page (#2477): what the review page draws in its map mode.
+  // point and no page (#2477): what the review page draws on its map.
   defineRoute({
     method: 'get', path: '/review/queue/map', access: 'curator', cache: 'no-store',
     summary: 'List every open review question under the queue\'s filters, grouped by place, with the place\'s point',

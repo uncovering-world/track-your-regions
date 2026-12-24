@@ -6,18 +6,15 @@ import type { WorldView } from '../api/worldViews';
 import { fetchWorldViews, fetchDivisionAncestors, fetchRootRegions } from '../api';
 import { useAuth } from './useAuth';
 import { useAppAddress } from './useAppAddress';
-import { useAddressedRegion, type SelectRegionOptions } from './useAddressedRegion';
+import { useAddressedRegion } from './useAddressedRegion';
 import { RegionHoverProvider } from './useRegionHover';
 import { queryKeys } from '../api/queryKeys';
 import { rememberWorldView } from '../utils/lastWorldView';
 
-export type { SelectRegionOptions } from './useAddressedRegion';
 
 interface NavigationContextType {
   // World View
   worldViews: WorldView[];
-  /** The world views this page can show and a picker on it offers (`worldViewsShownOn`, #466). */
-  worldViewsHere: WorldView[];
   selectedWorldView: WorldView | null;
   selectedWorldViewId: number | null; // Available immediately from URL before full object loads
   setSelectedWorldView: (worldView: WorldView) => void;
@@ -30,7 +27,7 @@ interface NavigationContextType {
   // Region (for custom world views). The selection is in the address — see
   // `useAddressedRegion` — so setting it writes the address too.
   selectedRegion: Region | null;
-  setSelectedRegion: (region: Region | null, options?: SelectRegionOptions) => void;
+  setSelectedRegion: (region: Region | null) => void;
   // The address names a region the selection does not hold yet (#2044).
   regionPending: boolean;
   rootRegions: Region[];
@@ -53,21 +50,6 @@ interface NavigationContextType {
 
 const NavigationContext = createContext<NavigationContextType | null>(null);
 
-
-/**
- * The world views a page can show (#466). Discover lists a world view's
- * regions, and the default one — GADM's division tree — owns none: picked
- * there, an admin got a blank picker over "No regions with experiences at
- * this level". So on Discover the default is no choice while a custom world
- * view exists. The map shows every one, the default first for an admin, which
- * is why the rule is the page's and not the list's. The reconciliation picks,
- * follows and keeps a selection only among these, and Discover's picker offers
- * these, so the two cannot disagree.
- */
-export function worldViewsShownOn(worldViews: WorldView[], mode: string | null): WorldView[] {
-  const custom = worldViews.filter((w) => !w.isDefault);
-  return mode === 'discover' && custom.length > 0 ? custom : worldViews;
-}
 
 /**
  * Which world view to show when the current one is absent from the visible list:
@@ -227,26 +209,22 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
    * them from state. `null` and the default world view both write no segment.
    * Off the map — the account and admin pages — there is no place to write.
    *
-   * Keyed on the mode alone rather than the whole address, so that every
+   * Keyed on whether there is one rather than on the whole address, so that every
    * callback built on this one keeps its identity across the addresses it
    * writes; the reconciliation effect depends on them.
    */
-  const mode = address?.mode ?? null;
-  // For the picker; the reconciliation computes its own from the list it reads
-  // when it runs, which a refetch keeping the same ids does not re-trigger.
-  const worldViewsHere = useMemo(() => worldViewsShownOn(worldViews, mode), [worldViews, mode]);
+  const onMap = address !== null;
 
   const writeWorldView = useCallback((worldView: WorldView | null, replace: boolean) => {
-    if (mode === null) return;
+    if (!onMap) return;
     go({
-      mode,
       worldViewId: !worldView || worldView.isDefault ? null : worldView.id,
       regionId: null,
       experienceId: null,
       pointId: null,
       kindId: null,
     }, { replace });
-  }, [mode, go]);
+  }, [onMap, go]);
 
   // Everything a world view *change* entails, in one place, so the automatic
   // reconciliation and the manual switch cannot drift apart. `write` says what
@@ -415,13 +393,12 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     // moves while the list is still in flight is still pending when it lands.
     // Read from the list as it is now, so a refetch that kept the ids hands the
     // world view on with its new tile version (ADR-0075).
-    const shownHere = worldViewsShownOn(worldViews, mode);
     const urlChanged = urlWorldViewId !== lastSeenUrlWorldViewId.current;
     lastSeenUrlWorldViewId.current = urlWorldViewId;
 
-    if (followUrlWorldView(shownHere, urlChanged)) return;
+    if (followUrlWorldView(worldViews, urlChanged)) return;
 
-    if (selectedWorldView && shownHere.some((w: WorldView) => w.id === selectedWorldView.id)) {
+    if (selectedWorldView && worldViews.some((w: WorldView) => w.id === selectedWorldView.id)) {
       // The selection stands — but the address has to name it wherever there is
       // an address to name it in, and two paths arrive here without one.
       //
@@ -443,7 +420,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    const worldView = pickWorldView(shownHere, urlWorldViewId, isAdmin);
+    const worldView = pickWorldView(worldViews, urlWorldViewId, isAdmin);
     if (!worldView) return;
 
     if (selectedWorldView) {
@@ -462,7 +439,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       adoptWorldView(worldView);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps -- worldViews by id, not identity
-  }, [worldViewsLoaded, worldViewsFetching, visibleWorldViewIds, mode, isAdmin, selectedWorldView,
+  }, [worldViewsLoaded, worldViewsFetching, visibleWorldViewIds, onMap, isAdmin, selectedWorldView,
       urlWorldViewId, address, writeWorldView, dropWorldView, followUrlWorldView, adoptWorldView]);
 
   // A switch the visitor made: pushed, so Back returns to the world view they left.
@@ -490,7 +467,6 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
 
   const value: NavigationContextType = useMemo(() => ({
     worldViews,
-    worldViewsHere,
     selectedWorldView: currentWorldView,
     selectedWorldViewId,
     setSelectedWorldView: handleSetSelectedWorldView,
@@ -511,7 +487,6 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     rootRegionsLoading,
   }), [
     worldViews,
-    worldViewsHere,
     currentWorldView,
     selectedWorldViewId,
     handleSetSelectedWorldView,

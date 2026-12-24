@@ -139,7 +139,7 @@
     },
     {
       "id": "lost-toggle",
-      "what": "the \"show what is gone\" toggle and the Lost and Former chips: a kind's places that no longer stand or are no longer listed are in its section at the end of its list (ADR-0217 decision 7, noLongerSql, NoLongerRow), and today's list, its count and its markers hold what stands and is listed",
+      "what": "the \"show what is gone\" toggle and the Lost and Former chips: a kind's places that no longer stand or are no longer listed are in its section at the end of its list (ADR-0217 decision 7, noLongerSql, useNoLonger), and today's list, its count and its markers hold what stands and is listed",
       "names": [
         "includeLost",
         "lostHidden",

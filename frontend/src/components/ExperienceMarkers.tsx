@@ -198,7 +198,7 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
   // And their grounds the same way: a tail card's square is drawn as its outline
   // once opened, as a listed one is (#2652). A listed place's outline or line
   // is read for the view (ADR-0241); a tail card's own read carries its own.
-  const shapesInView = useGroundsInView(mapRef?.getMap(), regionId, false);
+  const shapesInView = useGroundsInView(mapRef?.getMap(), regionId);
   const groundsByExperience = useMemo(
     () => ({ ...tailGrounds, ...withShapes(regionGrounds, shapesInView) }),
     [tailGrounds, regionGrounds, shapesInView],
@@ -220,7 +220,6 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
    * an object rings all of its places (93 for the Historic Centre of Saint
    * Petersburg), and the object's path also came back through React.
    *
-   * Discover's map has always drawn its ring this way (`useDiscoverHover`).
    * The ref is what the `<Source>` renders from, so a re-render for some other
    * reason recreates the source with the ring that is currently drawn rather
    * than with an empty collection.
@@ -281,7 +280,7 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
   const groundGeoJson = useMemo(
     () => buildGroundFeatures(
       buildGroundedPlaces(
-        drawnPlaces, groundsByExperience, locationsByExperience, placeFilter.kindId, kindNarrowings, null, selectedExperienceId,
+        drawnPlaces, groundsByExperience, locationsByExperience, placeFilter.kindId, kindNarrowings, selectedExperienceId,
       ),
       selectedExperienceId, { mode, isBeen: isPinTicked },
     ),

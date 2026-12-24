@@ -7,15 +7,12 @@
  * cannot run are mocked: MapLibre (via MainDisplay) and the network layer.
  */
 
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { ComponentProps } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('./components/MainDisplay', () => ({
   MainDisplay: () => <div data-testid="main-display" />,
-}));
-vi.mock('./components/discover/DiscoverPage', () => ({
-  DiscoverPage: () => <div data-testid="discover-page" />,
 }));
 vi.mock('./components/admin/AdminDashboard', () => ({
   AdminDashboard: ({ footer }: { footer: React.ReactNode }) => <div data-testid="admin-dashboard">{footer}</div>,
@@ -68,7 +65,6 @@ describe('App shell', () => {
     // screen has none: its bar is the panel's.
     expect(await screen.findByText('Track Your Regions')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Map' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Discover' })).toBeInTheDocument();
   });
 
   it('renders the map route by default', async () => {
@@ -81,7 +77,7 @@ describe('App shell', () => {
 describe('the line that ends every page', () => {
   afterEach(() => { window.history.replaceState(null, '', '/'); });
 
-  it.each(['/discover', '/account', '/review', '/admin', '/privacy', '/legal-notice', '/verify-email', '/reset-password', '/auth/callback'])('is on %s, once', async (path) => {
+  it.each(['/account', '/review', '/admin', '/privacy', '/legal-notice', '/verify-email', '/reset-password', '/auth/callback'])('is on %s, once', async (path) => {
     window.history.replaceState(null, '', path);
     render(<App />);
     expect(await screen.findByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy');
@@ -124,17 +120,16 @@ describe('a page whose code could not be loaded', () => {
   });
 });
 
-describe('the view the header underlines', () => {
+describe('the button to the map in the header', () => {
   afterEach(() => { window.history.replaceState(null, '', '/'); });
-  const underlinedViews = () => ['Map', 'Discover'].filter(name => getComputedStyle(screen.getByRole('button', { name })).borderBottomStyle === 'solid');
 
-  it.each([
-    ['/discover', ['Discover']],
-    ['/privacy', []], ['/legal-notice', []], ['/account', []], ['/review', []],
-  ])('on %s is %j', async (path, underlined) => {
+  it.each(['/privacy', '/legal-notice', '/account', '/review'])('leads there from %s, and is not underlined', async (path) => {
     window.history.replaceState(null, '', path);
     render(<App />);
-    await screen.findByRole('link', { name: 'Privacy' });
-    expect(underlinedViews()).toEqual(underlined);
+    const map = await screen.findByRole('button', { name: 'Map' });
+    expect(map).not.toHaveAttribute('aria-current');
+    fireEvent.click(map);
+    expect(await screen.findByTestId('main-display')).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/');
   });
 });

@@ -49,17 +49,6 @@
       }
     },
     {
-      "url": "http://frontend:5173/discover/wv/{worldView}",
-      "assertions": {
-        "requests-except:openfreemap.org:count": [
-          "error",
-          {
-            "maxNumericValue": 38
-          }
-        ]
-      }
-    },
-    {
       "url": "http://frontend:5173/wv/{worldView}/r/{region}",
       "expectRequestMatching": "/api/experiences/by-region/{region}?",
       "assertions": {

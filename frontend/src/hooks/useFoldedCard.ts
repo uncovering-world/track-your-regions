@@ -29,7 +29,7 @@ import { queryKeys } from '../api/queryKeys';
  * The place a folded card now is: its id, and its name for the address's
  * slug; for a part, the site's, with the part's pin to open it at.
  */
-export interface FoldedInto {
+interface FoldedInto {
   id: number;
   name: string;
   /** The part's pin, its place's id, which the site's card opens it at; null for a merge. */
@@ -40,11 +40,7 @@ export interface FoldedInto {
 
 const isNotFound = (error: unknown) => error instanceof ApiError && error.status === 404;
 
-/**
- * What a card's id answers with now, under a key of its own (above). Shared
- * with the read of a card the address names without a kind
- * (`useKindlessCard`), so one request answers both.
- */
+/** What a card's id answers with now, under a key of its own (above). Shared with a card past the end of a cut list. */
 export const survivorQuery = (id: number | null) => ({
   queryKey: queryKeys.experience.survivor(id ?? 0),
   queryFn: () => fetchExperience(id!),

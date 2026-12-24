@@ -41,10 +41,15 @@ test.describe('Addressable places @smoke', () => {
     await expect(page.getByRole('tab', { name: /Places/ })).toHaveAttribute('aria-selected', 'true');
   });
 
-  test('a legacy ?wv= link lands on the path form, and an unknown region degrades', async ({ page }) => {
+  test('links of older forms land on the path form, and an unknown region degrades', async ({ page }) => {
     await page.goto(`/?wv=${FIXTURE_WORLD_VIEW}`);
     await expect(page).toHaveURL(/\/wv\/9001$/);
     await expect(page.getByRole('heading', { level: 2 })).toHaveText('Track Your Regions');
+
+    // Discover's addresses open the same place on the map, the kind with it (ADR-0314).
+    await page.goto(`/discover/wv/${FIXTURE_WORLD_VIEW}/r/${FIXTURE_REGION_ID}?kind=1`);
+    await expect(page).toHaveURL(/\/wv\/9001\/r\/9001-testland\?kind=1$/);
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText(FIXTURE_REGION);
 
     // A region id the fixture does not hold degrades to the world view, silently.
     await page.goto(`/wv/${FIXTURE_WORLD_VIEW}/r/424242`);

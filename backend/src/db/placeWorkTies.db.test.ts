@@ -88,7 +88,7 @@ async function held(): Promise<{ places: number[]; works: number[] }> {
   };
 }
 
-/** Map mode's and Discover's read, kept to the fixture's places. */
+/** The traveller's own read, kept to the fixture's places. */
 async function visited() {
   const answer = await getVisitedIds({ query: {}, caller: traveller() });
   const mine = (ids: number[]) => ids.filter(id => PLACES.includes(id)).sort((a, b) => a - b);

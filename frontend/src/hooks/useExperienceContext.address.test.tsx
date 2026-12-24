@@ -292,7 +292,7 @@ describe('the list as of a past year', () => {
     act(() => showYear(2015));
     const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/7385-united-kingdom', 7385) });
     await waitFor(() => expect(result.current.ctx.experiences.map(e => e.name)).toEqual([LIVERPOOL.name]));
-    expect(mockFetchPast).toHaveBeenCalledWith(7385, { includeChildren: false, limit: expect.any(Number) }, 2015);
+    expect(mockFetchPast).toHaveBeenCalledWith(7385, { limit: expect.any(Number) }, 2015);
     expect(mockFetchByRegion).not.toHaveBeenCalled();
     expect(result.current.ctx.noLonger.rows.map(row => [row.name, row.no_longer.cause])).toEqual([['The Flow Country', 'not-yet']]);
     expect(result.current.at).toBe('/wv/5/r/7385-united-kingdom');

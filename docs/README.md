@@ -34,7 +34,7 @@ decided. § Where things live says what goes where.
 | [filling-a-kind.md](tech/filling-a-kind.md) | How a kind is filled in three tiers — what a source of each tier must provide, how a candidate is found, judged (the scorecard, the terms) and kept, the source families' verdicts, the rules tried on known places (ADR-0048, ADR-0178), and Wikipedia readership measured as a second world-tier door and a signal for the surroundings tier's cut (ADR-0055 and ADR-0056; ADR-0057 in draft) |
 | [dumps.md](tech/dumps.md) | Public dumps — the shared pipeline bulk reads go through: the catalog of dumps, how the newest complete file is found and verified, stream or local copy, the host's rules, the build ledger and the admin panel (ADR-0101) |
 | [external-services.md](tech/external-services.md) | Outside services: every service the backend, the browser or a script calls, its operator's rules, the code that calls it, whether it complies and the open issues (#1308, ADR-0148) |
-| [experience-map-ui.md](tech/experience-map-ui.md) | Map Mode + Discover Mode marker layers, hover/selection sync, multi-location behavior |
+| [experience-map-ui.md](tech/experience-map-ui.md) | The map screen: marker layers, hover and selection sync, places of several points |
 | [addresses.md](tech/addresses.md) | The URL grammar — what a link carries, ids vs slugs, push vs replace, silent degradation, where it is implemented |
 | [world-views.md](tech/world-views.md) | Custom regional hierarchies, geometry computation |
 | [custom-subdivision-map-tools.md](tech/custom-subdivision-map-tools.md) | Create Subregions map tab internals (`assign/split/cut`), geometry loading, pagination |

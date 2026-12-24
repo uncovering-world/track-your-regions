@@ -22,14 +22,10 @@ export function invalidateExperiences(
     queryClient.invalidateQueries({ queryKey: queryKeys.experiences.inRegion(opts.regionId) });
     // The location batch answers for the rows the list is showing, so anything
     // that changes which rows those are — a rejection, a lifecycle verdict or
-    // its correction — leaves it stale. The full key is region and
-    // `includeChildren`, and each is a separate entry; this prefix match reaches
-    // both, where naming more of the key would clear one and leave the other to
-    // answer the next question with the old set.
-    queryClient.invalidateQueries({ queryKey: queryKeys.experiences.regionLocationsIn(opts.regionId) });
+    // its correction — leaves it stale. The outlines read for a view sit under the same key.
+    queryClient.invalidateQueries({ queryKey: queryKeys.experiences.regionLocations(opts.regionId) });
   }
-  queryClient.invalidateQueries({ queryKey: queryKeys.discover.experiencesAll });
-  queryClient.invalidateQueries({ queryKey: queryKeys.discover.regionCountsAll });
+  queryClient.invalidateQueries({ queryKey: queryKeys.regions.placeCountsAll });
   queryClient.invalidateQueries({ queryKey: queryKeys.experiences.all });
   // The traveller's visit read holds each whole's count (`wholeProgress`), whose
   // N is the whole's offered leaves: a part taken out, published or refused
@@ -107,8 +103,8 @@ export function invalidateExperiences(
  * `queryKeys.experiences.regionLocationsAll` is here for the reason the object
  * form documents: the list refetches on its own because `queryKeys.experiences.all`
  * prefix-matches the by-region key, while the batch that draws the pins is held
- * for five minutes. Without it the curator releases forty museums and opens Map
- * mode onto forty rows with no pins.
+ * for five minutes. Without it the curator releases forty museums and opens the
+ * map onto forty rows with no pins.
  *
  * `queryKeys.curation.reviewQueueAll` is here because this is the one publication path
  * that does not start on that page. Every verdict taken *in* the queue invalidates
@@ -153,5 +149,4 @@ export function invalidateFindSiteLink(queryClient: QueryClient, siteId: number,
     queryClient.invalidateQueries({ queryKey: queryKeys.experience.contents(venueId) });
   }
   queryClient.invalidateQueries({ queryKey: queryKeys.experiences.all });
-  queryClient.invalidateQueries({ queryKey: queryKeys.discover.experiencesAll });
 }

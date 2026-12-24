@@ -19,13 +19,12 @@ import {
   type ReviewAddress,
 } from './appUrl';
 
-const MAP_ROOT: AppAddress = { mode: 'map', worldViewId: null, regionId: null, experienceId: null, pointId: null, kindId: null };
+const MAP_ROOT: AppAddress = { worldViewId: null, regionId: null, experienceId: null, pointId: null, kindId: null };
 
 /**
  * One grammar for every address the app writes and reads (#644). The path
  * carries what names a resource — the world view, the region, the open card —
- * and the query carries view state a visitor set deliberately: the kind, which
- * Discover reads under a region and the map reads where there is none.
+ * and the query carries view state a visitor set deliberately: the kind.
  * Slugs decorate; ids decide.
  */
 describe('parseAppUrl', () => {
@@ -35,25 +34,25 @@ describe('parseAppUrl', () => {
 
   it('reads world view, region and experience from the path, ignoring the slugs', () => {
     expect(parseAppUrl('/wv/5/r/6737-europe/e/1234-historic-centre-of-saint-petersburg', '')).toEqual({
-      mode: 'map', worldViewId: 5, regionId: 6737, experienceId: 1234, pointId: null, kindId: null,
+      worldViewId: 5, regionId: 6737, experienceId: 1234, pointId: null, kindId: null,
     });
   });
 
   it("reads one part of the open card's object (#1271), and no part without a card", () => {
     expect(parseAppUrl('/wv/2/r/7200-aargau/e/418-prehistoric-pile-dwellings-around-the-alps/p/8189-riesi', '')).toEqual({
-      mode: 'map', worldViewId: 2, regionId: 7200, experienceId: 418, pointId: 8189, kindId: null,
+      worldViewId: 2, regionId: 7200, experienceId: 418, pointId: 8189, kindId: null,
     });
     expect(parseAppUrl('/wv/2/r/7200-aargau/p/8189-riesi', '')?.pointId).toBeNull();
     expect(parseAppUrl('/wv/2/r/7200/e/418/p/riesi', '')?.pointId).toBeNull();
   });
 
-  it('reads Discover with its kind', () => {
+  it('reads the place an old link to Discover names, with its kind', () => {
     expect(parseAppUrl('/discover/wv/5/r/7120-france', '?kind=1')).toEqual({
-      mode: 'discover', worldViewId: 5, regionId: 7120, experienceId: null, pointId: null, kindId: 1,
+      worldViewId: 5, regionId: 7120, experienceId: null, pointId: null, kindId: 1,
     });
-    // The parameter was spelled `cat` until #819; a link shared before it still opens the list.
+    // The parameter was spelled `cat` until #819, in Discover alone.
     expect(parseAppUrl('/discover/wv/5/r/7120-france', '?cat=1')).toEqual({
-      mode: 'discover', worldViewId: 5, regionId: 7120, experienceId: null, pointId: null, kindId: 1,
+      worldViewId: 5, regionId: 7120, experienceId: null, pointId: null, kindId: 1,
     });
   });
 
@@ -84,25 +83,17 @@ describe('parseAppUrl', () => {
 
   it('reads the legacy ?wv= form when the path names no world view', () => {
     expect(parseAppUrl('/', '?wv=5')).toEqual({ ...MAP_ROOT, worldViewId: 5 });
-    expect(parseAppUrl('/discover', '?wv=5')).toEqual({ ...MAP_ROOT, mode: 'discover', worldViewId: 5 });
     expect(parseAppUrl('/wv/7', '?wv=5')).toEqual({ ...MAP_ROOT, worldViewId: 7 });
   });
 
   it('reads the map\u2019s world layer: a kind, and no region under it', () => {
-    // The map asks for a kind at the opposite end of the tree from Discover
-    // (#910): the world layer draws a kind across the whole world, and it
-    // exists only while no region is selected.
+    // The world layer draws a kind across the whole world (#910).
     expect(parseAppUrl('/wv/5', '?kind=5')).toEqual({ ...MAP_ROOT, worldViewId: 5, kindId: 5 });
     expect(parseAppUrl('/', '?kind=5')).toEqual({ ...MAP_ROOT, kindId: 5 });
   });
 
   it('reads the kind shown in a region of the map', () => {
     expect(parseAppUrl('/wv/5/r/6959-italy', '?kind=1')).toEqual({ ...MAP_ROOT, worldViewId: 5, regionId: 6959, kindId: 1 });
-  });
-
-  it('ignores a kind where it names nothing', () => {
-    // In Discover the kind is a list of a region, so it needs one.
-    expect(parseAppUrl('/discover/wv/5', '?kind=2')).toEqual({ ...MAP_ROOT, mode: 'discover', worldViewId: 5 });
   });
 
   it('reads the pre-#819 spelling only where it was ever written', () => {
@@ -112,7 +103,7 @@ describe('parseAppUrl', () => {
   });
 
   it('ignores a kind that does not parse', () => {
-    expect(parseAppUrl('/discover/wv/5/r/1', '?kind=x')).toEqual({ ...MAP_ROOT, mode: 'discover', worldViewId: 5, regionId: 1 });
+    expect(parseAppUrl('/wv/5/r/1', '?kind=x')).toEqual({ ...MAP_ROOT, worldViewId: 5, regionId: 1 });
   });
 
   it('tolerates a trailing slash', () => {
@@ -122,23 +113,18 @@ describe('parseAppUrl', () => {
 
 describe('buildAppUrl', () => {
   it('writes bare ids when no names are given', () => {
-    expect(buildAppUrl({ mode: 'map', worldViewId: 5, regionId: 6737, experienceId: 1234, pointId: null, kindId: null })).toBe('/wv/5/r/6737/e/1234');
+    expect(buildAppUrl({ worldViewId: 5, regionId: 6737, experienceId: 1234, pointId: null, kindId: null })).toBe('/wv/5/r/6737/e/1234');
   });
 
   it('decorates the ids with slugs when the names are known', () => {
     expect(buildAppUrl(
-      { mode: 'map', worldViewId: 5, regionId: 6737, experienceId: 1234, pointId: null, kindId: null },
+      { worldViewId: 5, regionId: 6737, experienceId: 1234, pointId: null, kindId: null },
       { region: 'Europe', experience: 'Historic Centre of Saint Petersburg and Related Groups of Monuments' },
     )).toBe('/wv/5/r/6737-europe/e/1234-historic-centre-of-saint-petersburg-and-related-groups-of-mo');
   });
 
-  it('writes Discover with its kind', () => {
-    expect(buildAppUrl({ mode: 'discover', worldViewId: 5, regionId: 7120, experienceId: null, pointId: null, kindId: 1 })).toBe('/discover/wv/5/r/7120?kind=1');
-  });
-
   it('writes the default world view as the bare root', () => {
     expect(buildAppUrl(MAP_ROOT)).toBe('/');
-    expect(buildAppUrl({ ...MAP_ROOT, mode: 'discover' })).toBe('/discover');
   });
 
   it('writes the map\u2019s world layer as the kind beside the world view', () => {
@@ -147,9 +133,8 @@ describe('buildAppUrl', () => {
     expect(buildAppUrl({ ...MAP_ROOT, worldViewId: 5, regionId: 6959, kindId: 1 }, { region: 'Italy' })).toBe('/wv/5/r/6959-italy?kind=1');
   });
 
-  it('drops what cannot stand alone: an experience without a region, a kind where it names nothing', () => {
+  it('drops an experience without a region, which cannot stand alone', () => {
     expect(buildAppUrl({ ...MAP_ROOT, worldViewId: 5, experienceId: 1234 })).toBe('/wv/5');
-    expect(buildAppUrl({ ...MAP_ROOT, mode: 'discover', worldViewId: 5, kindId: 2 })).toBe('/discover/wv/5');
   });
 
   it('writes nothing for a name whose slug is empty', () => {
@@ -160,17 +145,14 @@ describe('buildAppUrl', () => {
 describe('an address survives the round trip', () => {
   const addresses: AppAddress[] = [
     MAP_ROOT,
-    { ...MAP_ROOT, mode: 'discover' },
     { ...MAP_ROOT, worldViewId: 5 },
     { ...MAP_ROOT, worldViewId: 5, regionId: 6737 },
     { ...MAP_ROOT, worldViewId: 5, regionId: 6737, experienceId: 1234 },
     { ...MAP_ROOT, worldViewId: 2, regionId: 7200, experienceId: 418, pointId: 8189 },
     { ...MAP_ROOT, kindId: 5 },
     { ...MAP_ROOT, worldViewId: 5, kindId: 5 },
-    { ...MAP_ROOT, mode: 'discover', worldViewId: 5, regionId: 7120 },
-    { ...MAP_ROOT, mode: 'discover', worldViewId: 5, regionId: 7120, kindId: 1 },
-    { ...MAP_ROOT, mode: 'discover', worldViewId: 5, regionId: 7120, experienceId: 1234, pointId: null, kindId: 1 },
-    { ...MAP_ROOT, mode: 'discover', worldViewId: 5, regionId: 7120, experienceId: 1234, pointId: 8189, kindId: 1 },
+    { ...MAP_ROOT, worldViewId: 5, regionId: 7120, kindId: 1 },
+    { ...MAP_ROOT, worldViewId: 5, regionId: 7120, experienceId: 1234, pointId: 8189, kindId: 1 },
   ];
 
   it.each(addresses)('%j', (address) => {
@@ -182,7 +164,12 @@ describe('an address survives the round trip', () => {
 describe('legacyRedirect', () => {
   it('moves ?wv= into the path', () => {
     expect(legacyRedirect('/', '?wv=5')).toBe('/wv/5');
-    expect(legacyRedirect('/discover', '?wv=5')).toBe('/discover/wv/5');
+  });
+
+  it('sends a link to Discover to the same place on the map, slugs and kind with it', () => {
+    expect(legacyRedirect('/discover', '')).toBe('/');
+    expect(legacyRedirect('/discover', '?wv=5')).toBe('/wv/5');
+    expect(legacyRedirect('/discover/wv/5/r/7100-malta/e/1234-stonehenge', '?cat=1')).toBe('/wv/5/r/7100-malta/e/1234-stonehenge?kind=1');
   });
 
   it('drops a ?wv= that does not parse', () => {
@@ -192,7 +179,7 @@ describe('legacyRedirect', () => {
   it('leaves a canonical address alone', () => {
     expect(legacyRedirect('/', '')).toBeNull();
     expect(legacyRedirect('/wv/5/r/6737-europe', '')).toBeNull();
-    expect(legacyRedirect('/discover/wv/5/r/1', '?kind=2')).toBeNull();
+    expect(legacyRedirect('/wv/5/r/1', '?kind=2')).toBeNull();
   });
 
   it('leaves pages that are not places alone', () => {
@@ -203,7 +190,7 @@ describe('legacyRedirect', () => {
 describe('slugsOf', () => {
   it('reads the slugs an address carries', () => {
     expect(slugsOf('/wv/5/r/6737-europe/e/1234-stonehenge')).toEqual({ region: 'europe', experience: 'stonehenge', point: '' });
-    expect(slugsOf('/discover/wv/5/r/6737-europe-old-name')).toEqual({ region: 'europe-old-name', experience: '', point: '' });
+    expect(slugsOf('/wv/5/r/6737-europe-old-name')).toEqual({ region: 'europe-old-name', experience: '', point: '' });
     expect(slugsOf('/wv/5/r/6737')).toEqual({ region: '', experience: '', point: '' });
     expect(slugsOf('/account')).toEqual({ region: '', experience: '', point: '' });
     expect(slugsOf('/wv/2/r/7200-aargau/e/418-pile-dwellings/p/8189-riesi').point).toBe('riesi');

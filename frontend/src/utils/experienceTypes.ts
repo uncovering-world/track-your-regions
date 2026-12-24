@@ -180,10 +180,7 @@ const ARCHAEOLOGY_KIND_ID = 5;
  * museum's case of steles and pottery holds **finds**, every other kind holds
  * **works** (ADR-0058).
  *
- * One rule, because two surfaces say it. Map mode's list (`ArtworksList`) and
- * Discover's section (`ContentsSection`) describe the same British Museum, and a
- * reader who opens it in one and then the other must not be told it holds notable
- * finds and then notable works (#885). A kind absent here holds works: the noun
+ * A kind absent here holds works: the noun
  * is the art museums' and is what every kind but this one has always used.
  */
 export function holdingsNoun(kindId: number | null | undefined): 'finds' | 'works' {

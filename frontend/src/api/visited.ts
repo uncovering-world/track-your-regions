@@ -89,9 +89,9 @@ export async function answerPlaceSide(experienceId: number, regionId: number): P
 // Objects
 // =============================================================================
 
-/** The objects the reader has marked visited, optionally of one kind. */
-export async function fetchVisitedExperienceIds(kindId?: number): Promise<VisitedExperienceIds> {
-  return getUsersMeVisitedExperiencesIds(kindId ? { kindId } : undefined);
+/** The objects the reader has marked visited. */
+export async function fetchVisitedExperienceIds(): Promise<VisitedExperienceIds> {
+  return getUsersMeVisitedExperiencesIds();
 }
 
 /** Mark an object as visited, or renew its visit. */

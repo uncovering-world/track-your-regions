@@ -461,7 +461,7 @@ const carriesMarkup = (column: string) => `${column} ~ ${MARKUP}`;
  *
  * The World Heritage Centre's feed marks a foreign term in italics with inline
  * HTML, and a name stored as received is drawn with its tags, since every
- * screen escapes what it shows: Map mode listed "Via Appia. <em>Regina
+ * screen escapes what it shows: the list read "Via Appia. <em>Regina
  * Viarum</em>" under Lazio. The run reads the feed's names as plain text
  * (`feedText`, `services/sync/unescoText.ts`), and migration 128 brought what
  * was stored to it. Asked of the same columns as the whitespace check, so a

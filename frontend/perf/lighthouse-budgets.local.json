@@ -30,7 +30,6 @@
         ]
       }
     },
-    "http://localhost:{port}/discover/wv/{worldView}",
     {
       "url": "http://localhost:{port}/wv/{worldView}/r/{region}",
       "expectRequestMatching": "/api/experiences/by-region/{region}?",

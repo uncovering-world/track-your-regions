@@ -59,6 +59,10 @@ export const queryKeys = {
     geometry: (regionId: Id) => ['regionGeometry', regionId] as const,
     geometryAs: (regionId: Id, displayMode: string) => ['regionGeometry', regionId, displayMode] as const,
     ancestors: (regionId: Id) => ['regionAncestors', regionId] as const,
+    placeCountsAll: ['regionPlaceCounts'] as const,
+    /** How many places of each kind the regions of one level hold, today or as of a past year (#2653). */
+    placeCounts: (worldViewId: Id, parentId: Id, year: number | null = null) =>
+      ['regionPlaceCounts', worldViewId, parentId, ...(year === null ? [] : [year])] as const,
   },
 
   divisions: {
@@ -147,8 +151,7 @@ export const queryKeys = {
     byRegionInView: (regionId: Id, box: { west: number; south: number; east: number; north: number } | null) =>
       ['experiences', 'by-region', regionId, 'list', 'in-view', box] as const,
     /** What a crowded city leaves out of a region's list, one kind's or every kind's (`null`), under the list's prefix so a write that refetches the list refetches it (#2201). */
-    tail: (regionId: Id, kindId: Id, includeChildren = false) =>
-      ['experiences', 'by-region', regionId, 'tail', kindId, includeChildren ? 'with-children' : 'alone'] as const,
+    tail: (regionId: Id, kindId: Id) => ['experiences', 'by-region', regionId, 'tail', kindId] as const,
     /** The works a region's places show, all of them or as asked. */
     works: (regionId: Id, asked: { venueId: Id; search: string }) => ['experiences', 'by-region', regionId, 'works', asked] as const,
     tailCounts: (regionId: Id, query: GroundsQuery | null) =>
@@ -158,18 +161,16 @@ export const queryKeys = {
     search: (query: string) => ['experiences', 'search', query] as const,
     kinds: ['experience-kinds'] as const,
     regionLocationsAll: ['region-locations'] as const,
-    /** A region's location batch, both `includeChildren` variants of it. */
-    regionLocationsIn: (regionId: Id) => ['region-locations', regionId] as const,
-    regionLocations: (regionId: Id, includeChildren: boolean) =>
-      ['region-locations', regionId, includeChildren] as const,
+    /** A region's location batch. */
+    regionLocations: (regionId: Id) => ['region-locations', regionId] as const,
     /**
      * A region's outlines and lines in one view (ADR-0241), under its batch's
      * key, so every write that refetches the batch refetches them. The box is
      * snapped (`groundsView.ts`), which makes two views that ask the same
      * question one cache entry.
      */
-    regionGrounds: (regionId: Id, includeChildren: boolean, query: GroundsQuery) =>
-      ['region-locations', regionId, includeChildren, 'grounds', query.zoom, query.box] as const,
+    regionGrounds: (regionId: Id, query: GroundsQuery) =>
+      ['region-locations', regionId, 'grounds', query.zoom, query.box] as const,
     worldPointsAll: ['world-points'] as const,
     /**
      * The key a world-points answer is cached under: the whole question,
@@ -179,19 +180,6 @@ export const queryKeys = {
      */
     worldPoints: (query: WorldPointsQuery) =>
       ['world-points', query.kindId, query.detail, query.box] as const,
-  },
-
-  discover: {
-    experiencesAll: ['discover-experiences'] as const,
-    /** One kind's list in a region, today's or as of a past year (#2653). */
-    experiences: (regionId: Id, kindId: Id, year: number | null = null) =>
-      (year === null ? ['discover-experiences', regionId, kindId] as const
-        : ['discover-experiences', regionId, kindId, year] as const),
-    regionCountsAll: ['discover-region-counts'] as const,
-    /** One level of the tree's counts, today's or as of a past year. */
-    regionCounts: (worldViewId: Id, parentId: Id, year: number | null = null) =>
-      (year === null ? ['discover-region-counts', worldViewId, parentId] as const
-        : ['discover-region-counts', worldViewId, parentId, year] as const),
   },
 
   curation: {
@@ -256,7 +244,7 @@ export const queryKeys = {
   /** Per user: each key names the caller. */
   visited: {
     experiencesAll: ['visited-experiences'] as const,
-    experiences: (userId: Caller, kindId: Id) => ['visited-experiences', caller(userId), kindId] as const,
+    experiences: (userId: Caller) => ['visited-experiences', caller(userId)] as const,
     treasuresAll: ['viewed-treasures'] as const,
     treasures: (userId: Caller, experienceId: Id) => ['viewed-treasures', caller(userId), experienceId] as const,
     regionsAll: ['visited-regions'] as const,

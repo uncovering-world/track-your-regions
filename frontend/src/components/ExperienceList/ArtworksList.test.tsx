@@ -22,7 +22,7 @@ vi.mock('../shared/lazyVisitTrips', () => ({ LazyVisitDateLine: () => <p>the dat
 
 vi.mock('../../hooks/useVisitedExperiences', () => ({
   useViewedTreasures: () => ({
-    viewedIds: viewed, viewedCount: viewed.size, markViewed, unmarkViewed,
+    viewedIds: viewed, markViewed, unmarkViewed,
   }),
   useVisitWritePending: () => visitWritePending,
 }));
@@ -430,13 +430,13 @@ describe('the tick of a work', () => {
  * the art museum's noun borrowed for a room it does not describe (ADR-0058).
  */
 describe('what the box of holdings is called', () => {
-  const ARCHAEOLOGY = 5;
-  const ART_MUSEUMS = 2;
+  const ARCHAEOLOGY = { kind_id: 5, kind_name: 'Archaeology', type: 'museum' };
+  const ART_MUSEUMS = { kind_id: 2, kind_name: 'Art Museums', type: null };
 
   it('calls an archaeology museum\'s holdings finds, heading and control alike', () => {
     const finds = Array.from({ length: 16 }, (_, i) => work({ id: i + 1, name: `Find ${i + 1}` }));
     render(
-      <ArtworksList contents={finds} total={16} experienceId={7} kindId={ARCHAEOLOGY} />,
+      <ArtworksList contents={finds} total={16} experienceId={7} placeKinds={[ARCHAEOLOGY]} />,
     );
 
     expect(screen.getByRole('region', { name: 'Notable finds' })).toBeInTheDocument();
@@ -448,7 +448,7 @@ describe('what the box of holdings is called', () => {
 
   it('calls every other kind\'s holdings works, as it always has', () => {
     render(
-      <ArtworksList contents={[work()]} total={1} experienceId={7} kindId={ART_MUSEUMS} />,
+      <ArtworksList contents={[work()]} total={1} experienceId={7} placeKinds={[ART_MUSEUMS]} />,
     );
 
     expect(screen.getByRole('region', { name: 'Notable works' })).toBeInTheDocument();
@@ -485,17 +485,13 @@ describe('a place in several kinds lists its works once, chosen by kind (#1263)'
   const wolf = work({ id: 11, name: 'Capitoline Wolf', kind_ids: [2, 5], image_url: null, image_credit: null });
   const painting = work({ id: 12, name: 'The Fortune Teller', kind_ids: [2], image_url: null, image_credit: null });
 
-  function renderPlace(kindId: number | null) {
-    return render(
-      <ArtworksList
-        contents={[wolf, painting]} total={2} experienceId={6214}
-        kindId={kindId} placeKinds={[ART, ARCHAEOLOGY]}
-      />,
-    );
+  function renderPlace() {
+    return render(<ArtworksList contents={[wolf, painting]} total={2} experienceId={6214} placeKinds={[ART, ARCHAEOLOGY]} />);
   }
 
-  it('opened from Archaeology, lists its finds and says what Art Museums would add', () => {
-    renderPlace(5);
+  it('left with Archaeology alone, lists its finds and says what Art Museums would add', () => {
+    renderPlace();
+    fireEvent.click(screen.getByText('Art Museums · 2'));
 
     expect(screen.getByText('Capitoline Wolf')).toBeInTheDocument();
     expect(screen.queryByText('The Fortune Teller')).toBeNull();
@@ -509,8 +505,8 @@ describe('a place in several kinds lists its works once, chosen by kind (#1263)'
     expect(screen.getByText('Art Museums · 2')).toBeInTheDocument();
   });
 
-  it('opened from the pin, lists every work under every kind', () => {
-    renderPlace(null);
+  it('opens with every work, under every kind', () => {
+    renderPlace();
 
     expect(screen.getByText('Capitoline Wolf')).toBeInTheDocument();
     expect(screen.getByText('The Fortune Teller')).toBeInTheDocument();
@@ -518,7 +514,8 @@ describe('a place in several kinds lists its works once, chosen by kind (#1263)'
   });
 
   it('keeps the last chosen kind chosen', () => {
-    renderPlace(5);
+    renderPlace();
+    fireEvent.click(screen.getByText('Art Museums · 2'));
     fireEvent.click(screen.getByText('Archaeology · 1'));
     expect(screen.getByText('Archaeology · 1')).toBeInTheDocument();
     expect(screen.queryByText('The Fortune Teller')).toBeNull();
@@ -528,7 +525,8 @@ describe('a place in several kinds lists its works once, chosen by kind (#1263)'
     signedIn = true;
     viewed.add(11).add(12);
     try {
-      renderPlace(5);
+      renderPlace();
+      fireEvent.click(screen.getByText('Art Museums · 2'));
       expect(screen.getByText('You saw 1 of 1')).toBeInTheDocument();
     } finally {
       signedIn = false;
@@ -537,7 +535,7 @@ describe('a place in several kinds lists its works once, chosen by kind (#1263)'
   });
 
   it('draws no chip for a place in one kind', () => {
-    render(<ArtworksList contents={[painting]} total={1} experienceId={6229} kindId={2} placeKinds={[ART]} />);
+    render(<ArtworksList contents={[painting]} total={1} experienceId={6229} placeKinds={[ART]} />);
     expect(screen.queryByText(/Art Museums/)).toBeNull();
   });
 });
@@ -664,8 +662,9 @@ describe('the works that left (#2622)', () => {
     const ART = { kind_id: 2, kind_name: 'Art Museums', type: null };
     const ARCHAEOLOGY = { kind_id: 5, kind_name: 'Archaeology', type: 'museum' };
     const find = work({ id: 21, name: 'Capitoline Wolf', kind_ids: [5], image_url: null, image_credit: null });
-    // Opened from Archaeology: the departed paintings are Art Museums' and stay out until that kind is chosen.
-    render(<ArtworksList contents={[find]} total={1} noLonger={gone} experienceId={7} kindId={5} placeKinds={[ART, ARCHAEOLOGY]} />);
+    render(<ArtworksList contents={[find]} total={1} noLonger={gone} experienceId={7} placeKinds={[ART, ARCHAEOLOGY]} />);
+    // The departed paintings are Art Museums': dropping that kind takes them out.
+    fireEvent.click(screen.getByText(/^Art Museums/));
     expect(screen.queryByRole('button', { name: /No longer here/ })).not.toBeInTheDocument();
     fireEvent.click(screen.getByText(/^Art Museums/));
     expect(screen.getByRole('button', { name: /No longer here \(2\)/ })).toBeInTheDocument();
@@ -681,12 +680,9 @@ describe('the works that left (#2622)', () => {
   it('keeps the kinds to choose from where every work left, counting the works that left on them', () => {
     const ART = { kind_id: 2, kind_name: 'Art Museums', type: null };
     const ARCHAEOLOGY = { kind_id: 5, kind_name: 'Archaeology', type: 'museum' };
-    // Opened from Archaeology; both works that left are Art Museums' paintings.
-    render(
-      <ArtworksList
-        contents={[]} total={0} noLonger={gone} experienceId={7} kindId={5} placeKinds={[ART, ARCHAEOLOGY]}
-      />,
-    );
+    // Both works that left are Art Museums' paintings.
+    render(<ArtworksList contents={[]} total={0} noLonger={gone} experienceId={7} placeKinds={[ART, ARCHAEOLOGY]} />);
+    fireEvent.click(screen.getByText('Art Museums · 2'));
     expect(screen.queryByRole('button', { name: /No longer here/ })).not.toBeInTheDocument();
     fireEvent.click(screen.getByText('Art Museums +2'));
     fireEvent.click(screen.getByRole('button', { name: /No longer here \(2\)/ }));

@@ -2,10 +2,8 @@
  * The outlines and lines of a region's places in the view a map is drawing
  * (ADR-0241), read as the map comes to rest.
  *
- * Both experience maps draw their grounds from it, Map mode's and Discover's,
- * with the `includeChildren` of the points read they draw pins from, so a place
- * is drawn as its ground over the same set its pins come from. The region's
- * points read keeps where each ground stands and from which zoom it is drawn;
+ * Asked over the set the region's points read answers for, so a place is drawn
+ * as its ground where its pins come from. That read keeps where each ground stands and from which zoom it is drawn;
  * this brings the outline or line itself, for the grounds drawn at the zoom in
  * view only, so what a reader loads for them follows the screen rather than
  * the region's catalogue.
@@ -39,7 +37,6 @@ function boundsOf(map: maplibregl.Map): ViewportBounds {
 export function useGroundsInView(
   map: maplibregl.Map | null | undefined,
   regionId: number | null,
-  includeChildren: boolean,
 ): Readonly<Record<number, GroundShape>> {
   const [view, setView] = useState<GroundsQuery | null>(null);
 
@@ -63,7 +60,7 @@ export function useGroundsInView(
     };
   }, [map]);
 
-  return useGroundShapes(regionId, includeChildren, view);
+  return useGroundShapes(regionId, view);
 }
 
 /**
@@ -74,12 +71,11 @@ export function useGroundsInView(
  */
 export function useGroundShapes(
   regionId: number | null,
-  includeChildren: boolean,
   view: GroundsQuery | null,
 ): Readonly<Record<number, GroundShape>> {
   const { data } = useQuery({
-    queryKey: queryKeys.experiences.regionGrounds(regionId, includeChildren, view ?? { zoom: -1, box: { west: 0, south: 0, east: 0, north: 0 } }),
-    queryFn: () => fetchRegionGrounds(regionId!, view!, { includeChildren }),
+    queryKey: queryKeys.experiences.regionGrounds(regionId, view ?? { zoom: -1, box: { west: 0, south: 0, east: 0, north: 0 } }),
+    queryFn: () => fetchRegionGrounds(regionId!, view!),
     enabled: regionId != null && view != null,
     placeholderData: keepPreviousData,
     staleTime: 300_000,

@@ -1,5 +1,5 @@
 /**
- * The layers the review queue's map draws (#2477): Map mode's heat and pin over this map's
+ * The layers the review queue's map draws (#2477): the world map's heat and pin over this map's
  * sources (`experienceMarkers/layers.ts`), the heat below `HEATMAP_MAX_ZOOM` and the pin
  * fading in across the same band, spread with only their id and their source changed: a
  * question's colour rides on the feature as a kind's does there (#814), and the paint is
@@ -7,7 +7,7 @@
  * a place holds.
  *
  * The open question's place has a source of its own, without the fade: it is drawn as
- * selected at every zoom, the heat's included, as Map mode's highlight is.
+ * selected at every zoom, the heat's included, as the map's highlight is.
  */
 
 import type { LayerProps } from 'react-map-gl/maplibre';

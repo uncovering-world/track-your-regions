@@ -38,10 +38,6 @@ export interface WorkToCorrect {
 
 /**
  * A row of a museum's contents, as the dialog needs it.
- *
- * Map mode and Discover read the same endpoint and draw the same work two ways,
- * so the mapping from its row to this form is written once: a second copy is how
- * one surface comes to send a field the other does not.
  */
 export function workToCorrect(
   museum: { id: number; name: string },

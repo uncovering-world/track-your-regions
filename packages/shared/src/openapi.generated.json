@@ -33929,7 +33929,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "The kind the whole is shown under, which a link to it in Discover needs."
+                    "description": "The kind the whole is shown under, null where it is shown under none."
                   },
                   "regions": {
                     "type": "array",
@@ -34013,7 +34013,7 @@
                       "type": "null"
                     }
                   ],
-                  "description": "The kind it is shown under, which a link to it in Discover needs."
+                  "description": "The kind it is shown under, null where it is shown under none."
                 },
                 "regions": {
                   "type": "array",
@@ -34064,7 +34064,7 @@
                       "type": "null"
                     }
                   ],
-                  "description": "The kind it is shown under, which a link to it in Discover needs."
+                  "description": "The kind it is shown under, null where it is shown under none."
                 },
                 "regions": {
                   "type": "array",
@@ -40485,7 +40485,7 @@
                 "type": "null"
               }
             ],
-            "description": "The kind the place is shown under, which Discover's address needs."
+            "description": "The kind the place is shown under, null where it is shown under none."
           },
           "regions": {
             "type": "array",
@@ -51918,7 +51918,7 @@
           "kind_counts"
         ],
         "additionalProperties": false,
-        "description": "A region's counts per kind, for Discover's tree."
+        "description": "A region's counts per kind."
       },
       "RegionExperienceCounts": {
         "type": "array",
@@ -56599,7 +56599,7 @@
                 "type": "null"
               }
             ],
-            "description": "The kind the place is shown under, which Discover's address needs."
+            "description": "The kind the place is shown under, null where it is shown under none."
           },
           "regions": {
             "type": "array",

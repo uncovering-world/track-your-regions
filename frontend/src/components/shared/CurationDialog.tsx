@@ -13,9 +13,6 @@
  * what changed, what is sent and which field a refusal names. Ends with the
  * object's curation history (`CurationHistory`). Self-contained mutations that
  * invalidate the relevant query caches on success.
- *
- * Used from both Map mode (ExperienceList) and Discover mode
- * (ExperienceCard, ExperienceDetailPanel).
  */
 
 import { memo, useId, useState } from 'react';
@@ -342,7 +339,7 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
     region.press({
       send: () => removeExperienceFromRegion(experience.id, regionId, { reasonCode, note }),
       onSaved: () => {
-        queryClient.invalidateQueries({ queryKey: queryKeys.discover.regionCountsAll });
+        queryClient.invalidateQueries({ queryKey: queryKeys.regions.placeCountsAll });
         onClose();
       },
     });

@@ -2,10 +2,9 @@
  * Where a moved place stood before (#3044, ADR-0217 decision 11, mock V1): a
  * line under the card's dates line, "Stood 7 km north of here until 2010.",
  * for the Arch of Neutrality, measured from the pin the card shows. A
- * signed-in traveller in Map mode also reads "See it in 2009", which sets the
- * lists to the last year the place stood there all year and shows it at its
- * old site. The year comes
- * from the place's own dates, never from a trip. While the lists are read as
+ * signed-in traveller also reads "See it in 2009", which sets the lists to the
+ * last year the place stood there all year and shows it at its old site. The
+ * year comes from the place's own dates, never from a trip. While the lists are read as
  * of a year the place stood at its old site, the card's pin is that site, and
  * the line says "Moved 7 km south in 2010." with "See it today".
  *
@@ -20,7 +19,7 @@ import type { ExperienceDetail } from '../../api/experiences';
 import { useAuth } from '../../hooks/useAuth';
 import { offsetWords } from '../../utils/siteOffset';
 import { untilWords, whenWords } from './noLongerWords';
-import { showYear, usePastYear } from './pastYear';
+import { usePastYear } from './pastYear';
 
 type Sited = ExperienceDetail['time']['sited'][number];
 
@@ -56,7 +55,7 @@ export function seenInYear(site: Sited): number | null {
   return null;
 }
 
-/** The years the card offers, one a site where there is one: what Map mode reads ahead (`useSeeInYear`). */
+/** The years the card offers, one a site where there is one: whose lists are read ahead (`useSeeInYear`). */
 export function seenYears(details: Pick<ExperienceDetail, 'time'> | undefined): number[] {
   return (details?.time.sited ?? []).slice(-SITES_SHOWN).map(seenInYear).filter((year): year is number => year !== null);
 }
@@ -64,18 +63,17 @@ export function seenYears(details: Pick<ExperienceDetail, 'time'> | undefined): 
 interface PastSitesLineProps {
   /** The place as its own read answers it, or undefined while that read is on its way. */
   details: Pick<ExperienceDetail, 'time' | 'pin'> | undefined;
-  /** Set the lists' year, null for today, and show the place there; by default only the year is set. */
-  onSeeIn?: (year: number | null) => void;
+  /** Set the lists' year, null for today, and show the place there (`useSeeInYear`). */
+  onSeeIn: (year: number | null) => void;
   /**
    * Whether the lists as of a year show the place at its old site, or, for
-   * null, today's lists show it where it stands. By default
-   * none is offered: only a surface that reads the year's list ahead and flies
-   * to the place there (Map mode's `useSeeInYear`) can keep the card open.
+   * null, today's lists show it where it stands: a year is offered only there,
+   * so the card stays open.
    */
-  canSeeIn?: (year: number | null) => boolean;
+  canSeeIn: (year: number | null) => boolean;
 }
 
-export function PastSitesLine({ details, onSeeIn = showYear, canSeeIn = () => false }: PastSitesLineProps) {
+export function PastSitesLine({ details, onSeeIn, canSeeIn }: PastSitesLineProps) {
   const { isAuthenticated } = useAuth();
   const year = usePastYear();
   const pin = details?.pin;

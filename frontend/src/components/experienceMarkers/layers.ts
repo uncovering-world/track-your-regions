@@ -1,5 +1,5 @@
 /**
- * The sources, layers and zoom thresholds Map Mode's experience layer is made of.
+ * The sources, layers and zoom thresholds the map's experience layer is made of.
  *
  * Split out of `ExperienceMarkers` under the 800-line rule in
  * `docs/tech/development-guide.md`: these are declarations, and the component
@@ -7,10 +7,9 @@
  * specific failure, and those reasons are kept with the property rather than in
  * the component, so a future edit meets them where the value is.
  *
- * The pin, the highlight and the hover ring are not declared here
- * but in `scene.ts`, which Discover draws from as well (#1132). What this file
- * adds to them is the heat from afar, and the cross-fade with it on the world map and the queue's. The extent
- * outline is Map mode's alone and stays here whole.
+ * The pin, the highlight and the hover ring are declared in `scene.ts` (#1132).
+ * What this file adds to them is the heat from afar, the cross-fade with it on the
+ * world map and the queue's, and the extent outline.
  */
 
 import type { LayerProps } from 'react-map-gl/maplibre';
@@ -23,7 +22,7 @@ import {
   sceneHoverGlowLayer, sceneHoverRingLayer, sceneHighlightRingLayer, sceneHighlightPointLayer,
 } from './scene';
 
-// What the rest of Map mode imports from here, declared once in the scene.
+// Declared in the scene, imported from here with the layers.
 export {
   EMPTY_FC, buildPointHoverData, buildPointsHoverData,
   LAYER_MARKERS, MARKER_LAYERS, LAYER_HIGHLIGHT_POINT,
@@ -174,8 +173,8 @@ export const heatmapLayer: HeatmapLayerProps = {
 };
 
 /**
- * The pins fade in across the band the heat fades out over. The ramp is one
- * value for every pin layer, whatever another map draws on a pin included.
+ * The pins fade in across the band the heat fades out over: one ramp for
+ * every pin layer.
  */
 export const MARKER_FADE_IN: ExpressionSpecification = ['interpolate', ['linear'], ['zoom'],
   MARKER_FADE_START, 0, HEATMAP_MAX_ZOOM, 1];
@@ -184,13 +183,7 @@ export const MARKER_FADE_IN: ExpressionSpecification = ['interpolate', ['linear'
  * The scene's pin (`scene.ts`), plus what a map with a heat under it needs, the
  * world's and the curator's queue (a region's draws the scene's as it is): the cross-fade
  * with the heatmap, as a `minzoom` at the start of the band and an opacity ramp
- * across it. Everything else — colour, radius, stroke — is the scene's, and
- * Discover draws the same definition.
- *
- * No `point_count` filter on the marker layers. With `cluster` off the source
- * never produces an aggregate feature, so `['!', ['has', 'point_count']]` held
- * for every feature it would ever see — a filter that selected nothing and read
- * as if clustering were still in play.
+ * across it. Everything else — colour, radius, stroke — is the scene's.
  */
 export const markerLayer: CircleLayerProps = {
   ...sceneMarkerLayer,
@@ -203,7 +196,7 @@ export const markerLayer: CircleLayerProps = {
 };
 
 // The selection and the hover are the scene's as they stand: nothing about them
-// changes with the heatmap, so this map adds nothing to them.
+// changes with the heatmap.
 export const hoverGlowLayer: CircleLayerProps = sceneHoverGlowLayer;
 export const hoverRingLayer: CircleLayerProps = sceneHoverRingLayer;
 export const highlightRingLayer: LayerProps = sceneHighlightRingLayer;

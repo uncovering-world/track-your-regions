@@ -771,7 +771,7 @@ describe("a place's regions from its own geometry (ADR-0207)", () => {
   });
 
   it("lists a whole in a region's list and counts it in the region's count from the same rows, as Haghpat and Sanahin", async () => {
-    // Map mode's list and Discover's tree count read one table (ADR-0232
+    // A region's list and its row's count read one table (ADR-0232
     // decision 5): a published part puts its site in both, or in neither.
     await setRecord(PART_B, "curation_state = 'verified', published_at = NOW()");
     const counted = async (regionId: number) => {

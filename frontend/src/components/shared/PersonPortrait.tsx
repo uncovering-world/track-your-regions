@@ -1,6 +1,6 @@
 /**
  * A famous person's portrait beside their written name (ADR-0313): over their
- * places in Map mode's list, and by their line on a place's card.
+ * places in the region's list, and by their line on a place's card.
  *
  * A circle that holds their initials until the picture has arrived, and keeps
  * them where there is none or it did not load, so a list never shows a gap. The

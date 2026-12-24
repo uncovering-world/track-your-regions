@@ -9,12 +9,11 @@ import {
   groundSelectedEdgeLayer, groundSelectedLineLayer, groundSoftLayer,
 } from './groundLayers';
 import {
-  buildHighlightData, buildMarkerFeatures, buildPointsHoverData, groundPinPlace, SCENE_MARKER_ORDER, SCENE_OVERLAY_ORDER,
-  SCENE_SOURCES,
+  buildHighlightData, buildMarkerFeatures, buildPointsHoverData, groundPinPlace, sceneHighlightPointLayer, sceneHighlightRingLayer,
+  sceneHoverGlowLayer, sceneHoverRingLayer, sceneMarkerLayer,
 } from './scene';
 import { groundsUnderPointer } from './groundPointer';
 import { groundCreditWords } from './GroundCredit';
-import { POINTER_LAYERS } from './markerUnderPointer';
 
 /**
  * An area and a line drawn as what they are (ADR-0218 decision 5, #2652), on
@@ -246,10 +245,8 @@ describe('the grounds drawn', () => {
       .toEqual([['MultiPolygon', 'area', 11], ['MultiLineString', 'line', 7]]);
   });
 
-  it('stop every pin layer at its ground', () => {
-    for (const layer of SCENE_MARKER_ORDER) {
-      expect(JSON.stringify(layer.filter)).toContain(JSON.stringify(UNTIL_ITS_GROUND));
-    }
+  it('stop the pin layer at its ground', () => {
+    expect(sceneMarkerLayer.filter).toEqual(UNTIL_ITS_GROUND);
     expect(GROUND_ORDER.map(l => l.source)).toEqual(GROUND_ORDER.map(() => 'exp-ground'));
   });
 });
@@ -302,12 +299,11 @@ const valueOf = (layer: Drawn, key: string, properties: Record<string, unknown>,
   evaluate({ ...layer.layout, ...layer.paint }[key as never], properties, zoom, state);
 
 describe('the selected place on its own outline or line (#2763)', () => {
-  const highlightLayers = SCENE_OVERLAY_ORDER.filter(layer => layer.source === SCENE_SOURCES.highlight);
+  const highlightLayers = [sceneHighlightRingLayer, sceneHighlightPointLayer];
   const dotOf = (places: Parameters<typeof buildHighlightData>[0]) =>
     buildHighlightData(places).features[0].properties as Record<string, unknown>;
 
   it('keeps its ring and dot at its pin below its zoom, and none at its centre from it', () => {
-    expect(highlightLayers.map(layer => layer.id)).toEqual(['exp-highlight-ring', 'exp-highlight-point']);
     // Meidan Emam, its outline from zoom 11: ringed at 10, not at 16 over its name.
     const squareDot = dotOf([groundPinPlace(SQUARE_GROUND)]);
     // The Øresund Bridge, its line from zoom 7.
@@ -324,7 +320,7 @@ describe('the selected place on its own outline or line (#2763)', () => {
   });
 
   it('draws it whatever kind is chosen, and leaves the others of its kind out', () => {
-    const drawn = buildGroundedPlaces([square, bridge], grounds, {}, 4, new Map(), null, square.id);
+    const drawn = buildGroundedPlaces([square, bridge], grounds, {}, 4, new Map(), square.id);
     expect(drawn.map(each => each.experienceId)).toEqual([square.id]);
   });
 
@@ -435,7 +431,7 @@ describe('the ground under the pointer', () => {
     } as unknown as maplibregl.Map;
   }
 
-  const ids = (map: maplibregl.Map, above?: readonly string[]) => groundsUnderPointer(map, at, above).map(p => p.experienceId);
+  const ids = (map: maplibregl.Map) => groundsUnderPointer(map, at).map(p => p.experienceId);
 
   it('is the square, from inside its outline', () => {
     const map = mapWith([], [{ properties: { placeId: square.id, experienceId: square.id } }]);
@@ -452,7 +448,7 @@ describe('the ground under the pointer', () => {
       getLayer: (id: string) => (id === LAYER_GROUND_LINE ? {} : undefined),
       queryRenderedFeatures: vi.fn(() => [{ properties: { placeId: bridge.id, experienceId: bridge.id } }]),
     } as unknown as maplibregl.Map;
-    expect(ids(map, POINTER_LAYERS)).toEqual([bridge.id]);
+    expect(ids(map)).toEqual([bridge.id]);
     expect(map.queryRenderedFeatures).toHaveBeenCalledWith(at, { layers: [LAYER_GROUND_LINE] });
   });
 });
@@ -494,8 +490,7 @@ describe('a hovered place on its own outline or line (#2772, #2776)', () => {
   });
 
   it('rings a hovered pin only until its ground is drawn: Meidan Emam at 10, not at 16', () => {
-    const hoverLayers = SCENE_OVERLAY_ORDER.filter(layer => layer.source === SCENE_SOURCES.hover);
-    expect(hoverLayers).toHaveLength(2);
+    const hoverLayers = [sceneHoverGlowLayer, sceneHoverRingLayer];
     const [atPin] = buildPointsHoverData([{ coordinates: SQUARE_GROUND.pin, untilZoom: 11 }]).features;
     const [plain] = buildPointsHoverData([[51.6772, 32.6548]]).features;
     for (const layer of hoverLayers) {

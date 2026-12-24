@@ -216,7 +216,7 @@ const markers: MarkerData[] = [
   },
 ];
 
-describe("Map mode's hover of a ground (#2776)", () => {
+describe("the map's hover of a ground (#2776)", () => {
   const setHoverPreview = vi.fn();
   const setHoveredFromMarker = vi.fn();
   const setHoverData = vi.fn();
@@ -331,7 +331,7 @@ describe('a click where outlines overlap (#2776)', () => {
   it('selects the one place under the pointer, as its pin does', () => {
     const fake = fakeMap();
     const open = vi.fn();
-    render(<GroundChooser map={fake.map as unknown as maplibregl.Map} open={open} />);
+    render(<GroundChooser map={fake.map as unknown as maplibregl.Map} open={open} choose={vi.fn()} />);
     fake.under({ grounds: [groundFeature(MEIDAN_EMAM)] });
     act(() => fake.click(5, ON_THE_SQUARE));
     expect(open).toHaveBeenCalledWith(MEIDAN_EMAM.id, null);
@@ -372,7 +372,7 @@ describe('a click where outlines overlap (#2776)', () => {
   it("opens an estate's own card from its outline, as its pin does (ADR-0242)", () => {
     const fake = fakeMap();
     const open = vi.fn();
-    render(<GroundChooser map={fake.map as unknown as maplibregl.Map} open={open} />);
+    render(<GroundChooser map={fake.map as unknown as maplibregl.Map} open={open} choose={vi.fn()} />);
     fake.under({ grounds: [groundFeature(FALKENBERG)] });
     act(() => fake.click(7, [13.558, 52.4135]));
     expect(open).toHaveBeenCalledWith(BERLIN_ESTATES.id, 71);
@@ -381,7 +381,7 @@ describe('a click where outlines overlap (#2776)', () => {
   it('leaves a pin over the outline to answer its own click', () => {
     const fake = fakeMap();
     const open = vi.fn();
-    render(<GroundChooser map={fake.map as unknown as maplibregl.Map} open={open} />);
+    render(<GroundChooser map={fake.map as unknown as maplibregl.Map} open={open} choose={vi.fn()} />);
     fake.under({ pins: [pinFeature(14860, [51.6772, 32.6548])], grounds: [groundFeature(MEIDAN_EMAM)] });
     act(() => fake.click(7, [51.6772, 32.6548]));
     expect(open).not.toHaveBeenCalled();

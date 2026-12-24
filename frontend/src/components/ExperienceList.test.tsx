@@ -107,7 +107,7 @@ const STILL = {
   },
 };
 
-/** What the list reads of Map mode's context, with the reader's choices in a state. */
+/** What the list reads of the map's context, with the reader's choices in a state. */
 function Vienna({ experiences, viewBounds, kindId }: { experiences: Experience[]; viewBounds: MapView | null; kindId: number | null }) {
   const [selected, setSelected] = useState<number | null>(reader.opensOn);
   const [filter, setFilter] = useState<PlaceFilter>({ kindId, notSeen: false, onlyNew: false, name: '' });

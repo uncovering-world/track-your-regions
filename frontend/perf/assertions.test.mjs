@@ -139,7 +139,7 @@ describe('pageExpectations', () => {
       {
         urls: [
           { url: 'http://frontend:5173/wv/{worldView}', expectRequestMatching: '/tile_world_view_all_leaf_regions/' },
-          'http://frontend:5173/discover/wv/{worldView}',
+          'http://frontend:5173/wv/{worldView}/r/1',
         ],
         expectRequestMatching: '/api/world-views/{worldView}/',
       },
@@ -151,7 +151,7 @@ describe('pageExpectations', () => {
         url: 'http://frontend:5173/wv/9001',
         expects: ['/api/world-views/9001/', '/tile_world_view_all_leaf_regions/'],
       },
-      { url: 'http://frontend:5173/discover/wv/9001', expects: ['/api/world-views/9001/'] },
+      { url: 'http://frontend:5173/wv/9001/r/1', expects: ['/api/world-views/9001/'] },
     ]);
   });
 

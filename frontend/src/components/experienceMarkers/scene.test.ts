@@ -1,11 +1,8 @@
 /**
- * The scene both experience maps draw, and what Map mode adds to it.
- *
- * Map mode's layers are the scene's plus the cross-fade with its heatmap — a
- * `minzoom` and an opacity ramp on the pin layers — and nothing else. A paint
- * value changed in `layers.ts` rather than in `scene.ts` would put the two maps
- * back to disagreeing about what a pin looks like, which is what this spec
- * fails on. Discover's half is `discover/discoverMapLayers.test.ts`.
+ * The scene of a region's places, and what a map with a heat adds to it: the
+ * cross-fade, a `minzoom` and an opacity ramp on the pin, and nothing else. A
+ * paint value changed in `layers.ts` rather than in `scene.ts` would draw one
+ * place two ways, which is what this spec fails on.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -19,11 +16,11 @@ import {
   SOURCE_MARKERS, SOURCE_HIGHLIGHT, SOURCE_HOVER,
 } from './layers';
 import {
-  SCENE_SOURCES, SCENE_MARKER_ORDER, SCENE_OVERLAY_ORDER, MARKER_LAYERS,
+  SCENE_SOURCES,
   sceneMarkerLayer,
   sceneHoverGlowLayer, sceneHoverRingLayer, sceneHighlightRingLayer, sceneHighlightPointLayer,
-  EMPTY_FC, buildPointHoverData, buildPointsHoverData, buildSizedRing,
-  buildHighlightData, buildMarkerFeatures, featureShowsExperience,
+  EMPTY_FC, buildPointHoverData, buildPointsHoverData,
+  buildHighlightData, buildMarkerFeatures,
 } from './scene';
 import { PIN } from '../../theme/tokens';
 
@@ -45,7 +42,7 @@ const spec = (layer: LayerProps | object) => layer as Spec;
 const FADE_KEYS = ['circle-opacity', 'circle-stroke-opacity', 'text-opacity'];
 const FADE_IN = ['interpolate', ['linear'], ['zoom'], MARKER_FADE_START, 0, HEATMAP_MAX_ZOOM, 1];
 
-/** A layer with Map mode's cross-fade taken back off. */
+/** A layer with the cross-fade taken back off. */
 function withoutFade(layer: LayerProps): Spec {
   const { paint, ...rest } = spec(layer);
   delete rest.minzoom;
@@ -55,31 +52,21 @@ function withoutFade(layer: LayerProps): Spec {
   return { ...rest, paint: kept };
 }
 
-describe("Map mode's pin layers", () => {
-  const pairs: [string, LayerProps, object][] = [
-    ['the point', markerLayer, sceneMarkerLayer],
-  ];
-
-  it.each(pairs)('%s is the scene layer, and differs only by the cross-fade', (_name, mapMode, scene) => {
-    expect(withoutFade(mapMode)).toEqual(scene);
+describe('the pin over a heat', () => {
+  it('is the scene layer, and differs only by the cross-fade', () => {
+    expect(withoutFade(markerLayer)).toEqual(sceneMarkerLayer);
   });
 
-  it.each(pairs)('%s starts at the fade band and ramps its opacity across it', (_name, mapMode) => {
-    const layer = spec(mapMode);
+  it('starts at the fade band and ramps its opacity across it', () => {
+    const layer = spec(markerLayer);
     expect(layer.minzoom).toBe(MARKER_FADE_START);
     const ramps = Object.entries(layer.paint ?? {}).filter(([key]) => FADE_KEYS.includes(key));
     expect(ramps.length).toBeGreaterThan(0);
     for (const [, value] of ramps) expect(value).toEqual(FADE_IN);
   });
-
-  it('are the scene pin layers, in the scene order', () => {
-    expect([markerLayer].map(l => spec(l).id))
-      .toEqual(SCENE_MARKER_ORDER.map(l => l.id));
-    expect(SCENE_MARKER_ORDER.map(l => l.id)).toEqual([...MARKER_LAYERS]);
-  });
 });
 
-describe("Map mode's selection and hover", () => {
+describe('the selection and the hover over a heat', () => {
   it('are the scene layers as they stand', () => {
     expect(hoverGlowLayer).toBe(sceneHoverGlowLayer);
     expect(hoverRingLayer).toBe(sceneHoverRingLayer);
@@ -93,30 +80,12 @@ describe("Map mode's selection and hover", () => {
   });
 });
 
-describe('the overlay order', () => {
-  it('puts the selection under the hover, the ring over its glow', () => {
-    expect(SCENE_OVERLAY_ORDER.map(l => l.id)).toEqual([
-      'exp-highlight-ring', 'exp-highlight-point', 'exp-hover-glow', 'exp-hover-ring',
-    ]);
-  });
-});
-
 describe('the hover builders', () => {
-  it('ring a point with no properties, so the layers paint it at their defaults', () => {
+  it('ring a point by its geometry alone', () => {
     expect(buildPointHoverData(LOUVRE)).toEqual({
       type: 'FeatureCollection',
       features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: LOUVRE }, properties: {} }],
     });
-  });
-
-  it('size a ring to sit outside a drawn circle, and put it after the plain points', () => {
-    const sized = buildSizedRing([2.35, 48.85], 22);
-    expect(sized.properties).toEqual({ hoverRadius: 32, ringRadius: 26 });
-
-    const data = buildPointsHoverData([LOUVRE], [sized]);
-    expect(data.features).toHaveLength(2);
-    expect(data.features[0].properties).toEqual({});
-    expect(data.features[1]).toBe(sized);
   });
 
   it('clear to one shared empty collection', () => {
@@ -162,18 +131,6 @@ describe('buildMarkerFeatures', () => {
       color: PIN.place,
       approximate: false,
     });
-  });
-
-  it('names the other objects a point is a place of, and answers for each (#2122)', () => {
-    // Seville Cathedral's pin opens the cathedral and is a place of Seville's
-    // World Heritage site too.
-    const cathedral = { ...pin, id: '13223-13546', experienceId: 13223, experienceIds: [13223, 1175], locationId: 13546 };
-    const properties = buildMarkerFeatures([cathedral]).features[0].properties;
-    expect(properties).toMatchObject({ experienceId: 13223, alsoOf: '1175' });
-    expect(featureShowsExperience(properties, 13223)).toBe(true);
-    expect(featureShowsExperience(properties, 1175)).toBe(true);
-    expect(featureShowsExperience(properties, 117)).toBe(false);
-    expect(featureShowsExperience(buildMarkerFeatures([pin]).features[0].properties, 1175)).toBe(false);
   });
 
   it('marks a pin the source placed only roughly, drawn as a ring (#1912)', () => {

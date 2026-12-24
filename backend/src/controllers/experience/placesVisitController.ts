@@ -5,7 +5,7 @@
  * A visit is a row on a place (#2120, ADR-0232 decision 3): a tick on the
  * Temple of Karnak is the temple's visit, and nothing is written for the whole
  * it is a part of. Ancient Thebes reads the temple's visit through its part
- * (`db/visits.ts`), so Map mode and Discover read one record and agree. A tick
+ * (`db/visits.ts`). A tick
  * on one place is `experienceVisitController`'s; this marks the places an
  * object shows, its own pin and its leaves' (`placePinsSql`).
  */

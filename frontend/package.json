@@ -36,19 +36,19 @@
       "name": "startup shared chunk (gzip)",
       "path": "dist/assets/startup-*.js",
       "gzip": true,
-      "limit": "155 kB"
+      "limit": "152 kB"
     },
     {
       "name": "map shared chunk (gzip)",
       "path": "dist/assets/map-shared-*.js",
       "gzip": true,
-      "limit": "16 kB"
+      "limit": "17 kB"
     },
     {
       "name": "place shared chunk (gzip)",
       "path": "dist/assets/place-shared-*.js",
       "gzip": true,
-      "limit": "20 kB"
+      "limit": "10.3 kB"
     },
     {
       "name": "map library chunk (gzip)",

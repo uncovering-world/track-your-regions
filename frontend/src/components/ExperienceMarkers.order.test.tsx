@@ -22,7 +22,6 @@ import { render } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HoverProvider } from '../hooks/useHoverContext';
-import { SCENE_MARKER_ORDER, SCENE_OVERLAY_ORDER } from './experienceMarkers/scene';
 import { GROUND_ORDER } from './experienceMarkers/groundLayers';
 
 vi.mock('react-map-gl/maplibre', () => ({
@@ -78,7 +77,7 @@ function draw() {
   return { sources: order('data-source'), layers: order('data-layer') };
 }
 
-describe('the order Map mode mounts its sources in', () => {
+describe('the order the map mounts its sources in', () => {
   it('puts the extent first, so every pin and badge paints over it', () => {
     const { sources } = draw();
     expect(sources[0]).toBe('exp-extent');
@@ -110,12 +109,10 @@ describe('the order Map mode mounts its sources in', () => {
   });
 });
 
-describe('the scene layers Map mode mounts', () => {
-  it('are the pins, then the selection, then the hover — the order Discover adds them in', () => {
-    // `discover/discoverMapLayers.test.ts` holds Discover to the same two
-    // lists, so the maps cannot paint one over the other differently.
+describe('the scene layers the map mounts', () => {
+  it('are the pins, then the selection, then the hover, which answers a pointer over a selected place too', () => {
     const { layers } = draw();
-    const scene = [...SCENE_MARKER_ORDER, ...SCENE_OVERLAY_ORDER].map(l => l.id);
+    const scene = ['exp-markers-points', 'exp-highlight-ring', 'exp-highlight-point', 'exp-hover-glow', 'exp-hover-ring'];
     expect(layers.filter(id => id != null && scene.includes(id))).toEqual(scene);
   });
 });

@@ -6,9 +6,8 @@
  * of the Capitoline Museums' finds are among its 12 works of art, and 22 of
  * the Louvre's 29 finds among its 125. Two sub-lists, one per kind, would show
  * those collections twice, so the card lists each work once, with a chip per
- * kind of the place. A card opened from one kind's list selects that kind, and
- * the other chips say how many works they would add; a card opened from the
- * pin selects every kind.
+ * kind of the place. A card opens with every kind selected, and the chip of a
+ * kind the reader drops says how many works it would add.
  *
  * A work no offered membership places carries no kind (`kind_ids` empty): it
  * is the place's, and shown whichever kind is selected.
@@ -65,17 +64,6 @@ export function kindChips(
       selected: selected.has(kind.kind_id),
     };
   });
-}
-
-/**
- * The kinds chosen when the card opens: the kind of the list it was opened
- * from, where the place is in it, and every kind of the place otherwise.
- */
-export function kindsChosenOnArrival(placeKinds: WorkKind[], arrivalKindId: number | null): Set<number> {
-  if (arrivalKindId !== null && placeKinds.some(kind => kind.kind_id === arrivalKindId)) {
-    return new Set([arrivalKindId]);
-  }
-  return new Set(placeKinds.map(kind => kind.kind_id));
 }
 
 /**

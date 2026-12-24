@@ -8,7 +8,7 @@
  * reaches the shell's modules only through what it already imports. The
  * one import of `PlaceLink` from here made Rolldown cut `useAppAddress`, the
  * navigation context and a handful of icons out of the entry chunk into
- * chunks of their own — requests on the map view and Discover at startup,
+ * chunks of their own — requests on the map view at startup,
  * over the request budget — because a module's chunk follows the set of
  * screens that reach it. So this link is built from what the review chunk
  * already holds: the address grammar (`buildAppUrl`, which
@@ -37,7 +37,7 @@ export function ReviewPlaceLink({ place }: { place: LinkedPlace }) {
   const region = openableRegion(place.regions, lastWorldView()) ?? place.regions[0];
   if (!region) return <PlaceTitle name={place.name} />;
   const href = buildAppUrl(
-    { mode: 'map', worldViewId: region.world_view_id, regionId: region.id, experienceId: place.id, pointId: null, kindId: null },
+    { worldViewId: region.world_view_id, regionId: region.id, experienceId: place.id, pointId: null, kindId: null },
     { region: region.name, experience: place.name },
   );
   // A real link with an href, through the router: a plain click is a push,

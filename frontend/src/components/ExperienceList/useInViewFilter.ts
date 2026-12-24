@@ -29,7 +29,7 @@ export function useIdsInView(
     const timer = setTimeout(() => setGroundsQuery(held => (view ? questionForView(held, view.zoom, view) : null)), GROUNDS_SETTLE_MS);
     return () => clearTimeout(timer);
   }, [view]);
-  const shapes = useGroundShapes(regionId, false, groundsQuery);
+  const shapes = useGroundShapes(regionId, groundsQuery);
   const grounds = useMemo(() => withShapes(groundsByExperience, shapes), [groundsByExperience, shapes]);
   return useMemo(
     () => (view === null ? null : experienceIdsInView(places, locationsByExperience, view, grounds)), [view, places, locationsByExperience, grounds],

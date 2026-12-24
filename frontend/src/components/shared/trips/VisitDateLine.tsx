@@ -60,7 +60,7 @@ function GuessesMoved({ guesses, pending }: { guesses: Extract<GuessesLine, { ki
  * with the latest years as buttons. Never a dialog, and the tick never waits
  * for it. "Change" opens the quick choices in the same line, and Escape
  * closes them. Under an object's row for one of its parts, ticked in
- * Discover's panel, the line names the part. Every control waits while a
+ * its list of places, the line names the part. Every control waits while a
  * visit write is on its way.
  *
  * When the tick turned a trip into past travels, the line first asks once

@@ -87,7 +87,6 @@ It lies over nothing:
 | Screen | Where it stands |
 |---|---|
 | Map | the foot of the screen, under the part that scrolls, so the line stays where it is as the map arrives |
-| Discover | a row under the three panels, at the left, where the open card does not cover it |
 | Account, review, privacy, legal notice | the foot of the page |
 | Admin panel | the foot of the section, beside the menu |
 | The pages a sign-in or a letter's link lands on | the foot of the screen |

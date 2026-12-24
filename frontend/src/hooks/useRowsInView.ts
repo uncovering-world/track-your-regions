@@ -69,7 +69,7 @@ export function useRowsInView({ regionId, view, asked }: {
   const answers = useQueries({
     queries: boxes.map(asking => ({
       queryKey: queryKeys.experiences.byRegionInView(regionId, asking),
-      queryFn: () => fetchExperiencesByRegion(regionId!, { includeChildren: false, limit: WHOLE_REGION_LIMIT, box: asking, cards: CARDS_WITH_LIST }),
+      queryFn: () => fetchExperiencesByRegion(regionId!, { limit: WHOLE_REGION_LIMIT, box: asking, cards: CARDS_WITH_LIST }),
       staleTime: 300_000,
     })),
     combine,

@@ -15,7 +15,6 @@
  */
 
 import { Box, Link, Typography } from '@mui/material';
-import type { TypographyProps } from '@mui/material';
 import { paragraphsOf } from '@tyr/shared/paragraphs';
 import { TEXT_CREDITS, type TextSource } from '@tyr/shared/textCredits';
 import { safeHref } from '../../utils/safeHref';
@@ -55,19 +54,16 @@ interface DescriptionTextProps {
   text: string | null | undefined;
   source: TextSource | null | undefined;
   adapted?: boolean;
-  /** The space under the block, as the screen spaces its other lines. */
-  mb?: number;
-  variant?: TypographyProps['variant'];
 }
 
-export function DescriptionText({ text, source, adapted, mb = 1.5, variant = 'body2' }: DescriptionTextProps) {
+export function DescriptionText({ text, source, adapted }: DescriptionTextProps) {
   const paragraphs = paragraphsOf(text);
   if (paragraphs.length === 0) return null;
   return (
-    <Box sx={{ mb }}>
+    <Box sx={{ mb: 1.5 }}>
       {paragraphs.map((paragraph, index) => (
         // By position: two paragraphs alike may follow each other, and the list is never reordered.
-        <Typography key={index} variant={variant} color="text.secondary" sx={index > 0 ? { mt: 1 } : undefined}>
+        <Typography key={index} variant="body2" color="text.secondary" sx={index > 0 ? { mt: 1 } : undefined}>
           {paragraph}
         </Typography>
       ))}

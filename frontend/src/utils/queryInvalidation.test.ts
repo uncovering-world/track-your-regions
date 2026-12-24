@@ -2,9 +2,8 @@
  * The location batch is the cache most easily forgotten, because nothing about
  * it looks like a list: it answers "where are the pins", not "what is here".
  * But it answers for exactly the rows the list is showing, so anything that
- * changes that set leaves it wrong — and its key carries `includeChildren`,
- * so there are two entries to reach rather than one, and the prefix must not
- * depend on which of them happen to be cached.
+ * changes that set leaves it wrong, and the outlines read for a view, held
+ * under the same key, with it.
  */
 
 import { describe, it, expect, vi } from 'vitest';
@@ -70,38 +69,20 @@ describe('invalidateExperiences', () => {
     expect(keys).toContainEqual(['region-locations', 7]);
   });
 
-  it('stops at the region, so every variant of the key is covered', () => {
-    const { client, keys } = makeClient();
-
-    invalidateExperiences(client as never, { regionId: 7 });
-
-    // The full key is ['region-locations', regionId, includeChildren] — Map
-    // mode reads a region without its descendants, Discover reads it with them.
-    // A key naming the flag would invalidate one entry and leave the other to
-    // answer the next question from the pre-correction set.
-    const batch = keys.find(k => k[0] === 'region-locations');
-    expect(batch).toHaveLength(2);
-  });
-
-  it('marks every variant stale for real, and leaves another region alone', () => {
-    // The assertion above proves the *shape* of the key we send. It cannot prove
-    // the effect, because a captured call is not an invalidated cache — and the
-    // effect is the whole point: the key stops at the region precisely to lean on
-    // prefix matching. Asserted against a real client, so the guarantee is the
-    // library's actual behaviour rather than our reading of it.
+  it("marks the region's pins and outlines stale, and leaves another region alone", () => {
+    // Asserted against a real client: a captured call is not an invalidated cache.
     const client = new QueryClient();
-    // Both `includeChildren` variants: a prefix must not depend on which is cached.
-    client.setQueryData(['region-locations', 7, false], ['pin']);
-    client.setQueryData(['region-locations', 7, true], ['pin', 'descendant pin']);
-    client.setQueryData(['region-locations', 8, false], ['another region']);
+    const { regionLocations, regionGrounds } = queryKeys.experiences;
+    const outlines = regionGrounds(7, { zoom: 12, box: { west: 12.9, south: 52.3, east: 13.2, north: 52.5 } });
+    client.setQueryData(regionLocations(7), ['pin']);
+    client.setQueryData(outlines, ['outline']);
+    client.setQueryData(regionLocations(8), ['another region']);
 
     invalidateExperiences(client, { regionId: 7 });
 
-    expect(client.getQueryState(['region-locations', 7, false])?.isInvalidated).toBe(true);
-    expect(client.getQueryState(['region-locations', 7, true])?.isInvalidated).toBe(true);
-    // The other half of "prefix": broad enough to catch every variant, narrow
-    // enough that one region's edit does not refetch every region's pins.
-    expect(client.getQueryState(['region-locations', 8, false])?.isInvalidated).toBe(false);
+    expect(client.getQueryState(regionLocations(7))?.isInvalidated).toBe(true);
+    expect(client.getQueryState(outlines)?.isInvalidated).toBe(true);
+    expect(client.getQueryState(regionLocations(8))?.isInvalidated).toBe(false);
   });
 
   it("reaches the object's own points and works, which a publication is about", () => {
@@ -125,31 +106,31 @@ describe('invalidateExperiences', () => {
     // list that gained a museum next to a map that did not is the visible half
     // of this bug.
     const client = new QueryClient();
-    client.setQueryData(['region-locations', 7, false], ['pin']);
-    client.setQueryData(['region-locations', 8, true], ['another region']);
+    client.setQueryData(['region-locations', 7], ['pin']);
+    client.setQueryData(['region-locations', 8], ['another region']);
 
     invalidateExperiences(client, { experienceId: 42 });
 
-    expect(client.getQueryState(['region-locations', 7, false])?.isInvalidated).toBe(true);
-    expect(client.getQueryState(['region-locations', 8, true])?.isInvalidated).toBe(true);
+    expect(client.getQueryState(['region-locations', 7])?.isInvalidated).toBe(true);
+    expect(client.getQueryState(['region-locations', 8])?.isInvalidated).toBe(true);
   });
 
   it('stays narrow when the caller does name a region', () => {
     // The other side of the same rule: a region-scoped edit knows exactly which
     // batch it invalidated, so it must not refetch every other region's pins.
     const client = new QueryClient();
-    client.setQueryData(['region-locations', 7, false], ['pin']);
-    client.setQueryData(['region-locations', 8, false], ['another region']);
+    client.setQueryData(['region-locations', 7], ['pin']);
+    client.setQueryData(['region-locations', 8], ['another region']);
 
     invalidateExperiences(client, { regionId: 7, experienceId: 42 });
 
-    expect(client.getQueryState(['region-locations', 7, false])?.isInvalidated).toBe(true);
-    expect(client.getQueryState(['region-locations', 8, false])?.isInvalidated).toBe(false);
+    expect(client.getQueryState(['region-locations', 7])?.isInvalidated).toBe(true);
+    expect(client.getQueryState(['region-locations', 8])?.isInvalidated).toBe(false);
   });
 
   it("refreshes the traveller's count of a whole, whose N a curator's write can change", () => {
     const client = new QueryClient();
-    const visits = queryKeys.visited.experiences(7, undefined);
+    const visits = queryKeys.visited.experiences(7);
     client.setQueryData(visits, { wholeProgress: [{ experienceId: 847, visited: 1, total: 34 }] });
 
     invalidateExperiences(client, { experienceId: 847 });
@@ -191,7 +172,7 @@ describe('invalidateAfterBatchPublication', () => {
     client.setQueryData(['experience', 6206], { name: 'Prado' });
     client.setQueryData(['experience-locations', 6206], ['pin']);
     client.setQueryData(['experience-contents', 6206], ['work']);
-    client.setQueryData(['region-locations', 7, false], ['pin']);
+    client.setQueryData(['region-locations', 7], ['pin']);
 
     invalidateAfterBatchPublication(client);
 
@@ -201,7 +182,7 @@ describe('invalidateAfterBatchPublication', () => {
     // the way a list of 1272 ids can.
     for (const key of [
       ['experience', 6206], ['experience-locations', 6206],
-      ['experience-contents', 6206], ['region-locations', 7, false],
+      ['experience-contents', 6206], ['region-locations', 7],
     ]) {
       expect(client.getQueryState(key)?.isInvalidated).toBe(true);
     }
@@ -233,15 +214,17 @@ describe('invalidateAfterBatchPublication', () => {
     expect(client.getQueryState(['curation', 'reviewQueue', 0])?.isInvalidated).toBe(true);
   });
 
-  it('still refetches the lists, since a released object joins them', () => {
+  it('still refetches the lists and the counts beside the regions, since a released object joins them', () => {
     const client = new QueryClient();
-    client.setQueryData(['experiences', 'by-region', 7, false], []);
-    client.setQueryData(['discover-experiences'], []);
+    const list = queryKeys.experiences.byRegion(7);
+    const counts = queryKeys.regions.placeCounts(5, null);
+    client.setQueryData(list, []);
+    client.setQueryData(counts, []);
 
     invalidateAfterBatchPublication(client);
 
-    expect(client.getQueryState(['experiences', 'by-region', 7, false])?.isInvalidated).toBe(true);
-    expect(client.getQueryState(['discover-experiences'])?.isInvalidated).toBe(true);
+    expect(client.getQueryState(list)?.isInvalidated).toBe(true);
+    expect(client.getQueryState(counts)?.isInvalidated).toBe(true);
   });
 
   it('clears the map\'s world layer, whichever kind, tier or box it was drawn under', () => {
@@ -264,7 +247,7 @@ describe('invalidateAfterBatchPublication', () => {
 
   it("refreshes every traveller's count of a whole, since a batch can publish a whole's leaves", () => {
     const client = new QueryClient();
-    const visits = queryKeys.visited.experiences(7, 1);
+    const visits = queryKeys.visited.experiences(7);
     client.setQueryData(visits, { wholeProgress: [] });
 
     invalidateAfterBatchPublication(client);

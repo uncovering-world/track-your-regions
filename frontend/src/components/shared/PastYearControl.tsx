@@ -1,9 +1,8 @@
 /**
  * "Places as of: Today ▾" (#2653, mock V4): the control that reads the lists
- * as of a past year and returns them to today, at the head of Map mode's
- * Experiences panel and of Discover's kind list. One setting for the tab
- * (`pastYear.ts`): both lists, their counts, Discover's tree counts and the
- * map follow it; the traveller's visits do not change.
+ * as of a past year and returns them to today, under a region's choices of
+ * what to list. One setting for the tab (`pastYear.ts`): the list, its counts,
+ * the region rows' counts and the map follow it; the traveller's visits do not change.
  *
  * The menu holds Today, the years the traveller gave in this tab, each with
  * the place it was given for, and "Another year…", which opens a year field

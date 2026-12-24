@@ -342,7 +342,7 @@ describe('ReviewQueue', () => {
 
       // A publication changes the fields, points, works and counts every other
       // surface reads — including the object the curator just looked at from
-      // this card, whose cache key Discover and the curation dialog share. Left
+      // this card, whose cache key its page and the curation dialog share. Left
       // alone, a publish that succeeded is followed by the pre-publish snapshot
       // for as long as the global staleTime lasts.
       await waitFor(() => expect(mockedInvalidate).toHaveBeenCalledWith(

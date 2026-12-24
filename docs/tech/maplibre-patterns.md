@@ -52,13 +52,13 @@ map.off('click', onMarkerClick);   // cleanup takes the same shape
 
 ### The rule
 
-**One handler, one registration.** Registering the same handler across layers that can overlap is what runs it twice — a single-layer registration is one listener whatever the handler does, which is why `map.on('click', LAYER_CLUSTERS, …)` navigating on its own layer is fine. Where layers do overlap, only idempotent handlers may stay per layer: `mousemove` may, because painting the same ring twice is painting it once. Anything that toggles, counts, navigates or mutates must be registered once, on the map.
+**One handler, one registration.** Registering the same handler across layers that can overlap is what runs it twice — a single-layer registration is one listener whatever the handler does, which is why a click handler that navigates on its own layer is fine. Where layers do overlap, only idempotent handlers may stay per layer: `mousemove` may, because painting the same ring twice is painting it once. Anything that toggles, counts, navigates or mutates must be registered once, on the map.
 
 `mouseleave` is not one of them, and idempotency is not what makes it safe. Over overlapping layers it fires a *spurious* leave: moving from one layer onto another drawn over it can leave the first while the pointer is still on something that answers, and clearing there — once is already too many — takes the card and the hover ring off something the reader is still pointing at. A per-layer `mouseleave` over layers that overlap needs a condition of its own: that the thing under the point is not the thing the hover is already on. That means one leave handler across every overlapping layer, reading one key space — not one per layer, each blind to the others. `useMarkerInteractions.ts` carries that check for `MARKER_LAYERS` (the pins) and `LAYER_HIGHLIGHT_POINT` (the open place's dots), every layer it registers `onHoverLayerLeave` on: a leave arriving *after* a sibling layer's `mousemove` has set the hover would otherwise clear what the reader has just arrived at, and within one DOM move the handlers run in registration order.
 
-Two trackers over one visual are the accepted alternative, and `useDiscoverMap.ts` is the example: a marker hover and a highlight-dot hover mean different things and call different callbacks, so they cannot share a key. The price is that a leave which ends one of them must *hand the ring over* to the other rather than merely keep it, since each side dedupes on its own tracker and a ring left alone stays where the pointer no longer is. Hand over the visual only. Writing the other tracker's key is the trap: its own `mousemove` is registered later and runs later in the same DOM move, and a key already set makes it dedupe — so the visual moves and the callback that tells the rest of the app never fires.
+Two trackers over one visual, each deduping on its own key, need a hand-over: a leave that ends one of them must draw what the other still holds, since a ring left alone stays where the pointer no longer is. Hand over the visual only, never the other tracker's key: its own `mousemove` runs later in the same DOM move, and a key already set makes it dedupe, so the callback that tells the rest of the app never fires.
 
-A visual whose owner sets it from a one-shot `mouseenter` cannot be reset by anybody else, because nothing will put it back. `mouseenter` fires once and does not fire again while the pointer stays on the layer, so a sibling layer's leave that resets the cursor over a cluster leaves the default arrow on a bubble that is still clickable, until the pointer leaves the cluster too. This is not the same-target check in another form — a cluster is never the thing the hover is *on*; it owns the cursor and nothing else — so ask separately, and ask in the cluster's own leave as well, about the pins and dots its bubble covers. `useDiscoverMap.ts` does, in each of its leaves: the markers' `onMarkerMouseLeave`, the leave on `LAYER_CLUSTERS` and the leave on `LAYER_HIGHLIGHT_POINT` — layer ids that come from their declarations (`discoverMapLayers.ts` for the clusters, `experienceMarkers/scene.ts` for the rest), never from string literals. Map Mode gets away without it only because its source is unclustered and it has no `mouseenter`-set cursor to strand.
+A visual set from a one-shot `mouseenter` cannot be reset by another layer's leave, because nothing will put it back: `mouseenter` fires once while the pointer stays on the layer. Before resetting the cursor, ask whether the point is still over the layer that set it.
 
 Test it against both paths. MapLibre's delegated `mouseleave` fires from a `mousemove` that no longer hits the layer *and* from a `mouseout` when the pointer leaves the canvas — and only the first guarantees the point is off the feature. A `mouseout` carries the point the pointer left *from*, which is still on the pin whenever it left onto an overlay drawn above the map, and after it `mousein` is false, so no further leave arrives until a feature is entered again. A same-target check that trusts that point leaves the hover lit for good; check `e.originalEvent.type` before trusting it.
 
@@ -159,21 +159,20 @@ the world layer's builder in `api/worldPoints.ts` sets for markers. Both
 `geojson` and `vector` sources can use `promoteId` to lift a named property
 into that id: every source using it in `RegionMapVT.tsx` is a `vector`
 source, and the one `geojson` source using it is the outlines and lines of
-both experience maps (`exp-ground`, `GROUND_PROMOTE_ID` in
+a region's places (`exp-ground`, `GROUND_PROMOTE_ID` in
 `experienceMarkers/groundLayers.ts`), which holds one feature per place, so
-the place's id is unique there. `discover/discoverMapLayers.ts` deliberately
-omits `promoteId` for its GeoJSON points because their object-id property
-repeats across places.
+the place's id is unique there. The markers' source
+omits `promoteId`, because the object-id property of its points repeats
+across places.
 
 The two failures are opposite and are easy to mix up:
 
 - **No id at all** — `['feature-state', …]` reads `null` for every feature and
   `setFeatureState` with an undefined id errors. Nothing highlights, everywhere.
 - **An id that repeats** — every feature carrying it keys the same state, so one
-  write highlights all of them. `discoverMapLayers.ts` carries the measured
-  account: `promoteId` from the object's id property was one id per *object*,
-  and once a place became a feature that id repeated across every place of an
-  object, so the first feature-state written would be shared by forty pins.
+  write highlights all of them. Measured on a map that took `promoteId` from the
+  object's id property: once a place became a feature that id repeated across every
+  place of an object, so the first feature-state written was shared by forty pins.
 - **A string id is the second kind in disguise.** A `geojson` feature's string
   `id` is parsed to its leading integer, so the markers' place keys
   (`${experienceId}-${locationId}`, set by `buildMarkerFeatures` in
@@ -395,8 +394,7 @@ promised to someone it cannot help costs the rest of the sentence its credit.
 The throw lands inside whatever effect constructed the map — a `useEffect` for
 the imperative surfaces, react-map-gl's own effect for the declarative ones.
 There is no error boundary in the app, so it does not degrade the map: it
-unmounts the tree containing it. Discover took the entire page down this way,
-list and all.
+unmounts the tree containing it, list and all.
 
 The main map failed differently and worse. Its tile-state hook never saw a
 `sourcedata` event, so `tilesReady` stayed false, the stall timer elapsed, and
@@ -423,14 +421,13 @@ Two shapes, and the choice between them is not stylistic:
 - **An early return** in the component. Use where overlays, hover cards,
   legends or toolbars are positioned *over* the map — they describe or drive it,
   so they have to disappear with it rather than float above an explanation.
-  `RegionMapVT`, `CvMatchMap` and `GapContextMap` take this shape, and Discover
-  and `LocationPicker` do the equivalent for their imperative maps.
+  `RegionMapVT`, `CvMatchMap` and `GapContextMap` take this shape, and `LocationPicker`
+  does the equivalent for its imperative map.
 
 The same reasoning covers overlays that are *about* the map without driving it.
-Discover's "Click a source tag … to see experiences on the map" and the image
-dialog's "Upload an image to see preview" are both absolutely positioned over
-their pane and are the default state, so ungated they land on top of the
-explanation and advertise a map that is not there. Both are gated on
+The image dialog's "Upload an image to see preview" is absolutely positioned over
+its pane and is the default state, so ungated it lands on top of the
+explanation and advertises a map that is not there. It is gated on
 `isWebGLAvailable()`.
 
 ### Why the guard lives in the component and not at the call sites

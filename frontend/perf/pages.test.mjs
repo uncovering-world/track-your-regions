@@ -19,8 +19,8 @@ describe('placeholders', () => {
 
 describe('the name of a page', () => {
   it('is its address in a message and a file name in a report', () => {
-    const url = 'http://frontend:5173/discover/wv/9001?kind=museums';
-    expect(pathOf(url)).toBe('/discover/wv/9001?kind=museums');
-    expect(slugOf(url)).toBe('discover-wv-9001-kind-museums');
+    const url = 'http://frontend:5173/wv/9001/r/9001?kind=museums';
+    expect(pathOf(url)).toBe('/wv/9001/r/9001?kind=museums');
+    expect(slugOf(url)).toBe('wv-9001-r-9001-kind-museums');
   });
 });

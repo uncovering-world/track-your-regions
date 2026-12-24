@@ -1,7 +1,6 @@
 /**
- * One row of a windowed list, placed where the virtualiser says. Shared by the
- * map-mode experience list and Discover's — each owns its virtualiser and hands
- * this the placement.
+ * One row of a windowed list, placed where the virtualiser says. The list owns
+ * its virtualiser and hands this the placement.
  *
  * Measurement is the library's: the ref reports the element, and a `ResizeObserver`
  * reports changes. That observer runs *after* layout, which is one frame too late
@@ -14,7 +13,7 @@
  * has no state of its own, so React does not re-render it in the commit where a
  * card opens. A row that grows by itself measures itself in a layout effect and
  * hands the height to the virtualiser; `experience-list-layout.smoke.spec.ts`
- * samples every frame of Map mode's list to keep it honest.
+ * samples every frame of the region's list to keep it honest.
  * The one pre-paint measurement this component does make is on a change of its
  * own `index` — see the layout effect below (#1914).
  */

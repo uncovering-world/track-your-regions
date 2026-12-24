@@ -122,9 +122,7 @@ export function hasFailures(results) {
  * a worker parses, and a build in which that worker dies — maplibre-gl 6's
  * worker URL resolved against the entry chunk, #849 — still paints the raster
  * basemap, mounts a canvas and reads as a loaded page to every timing here.
- * Only a tile request answered 2xx says the map asked for its regions, and
- * only the map view asks: Discover draws no region tiles, so the fragment
- * sits on the one URL rather than on the file.
+ * Only a tile request answered 2xx says the map asked for its regions.
  */
 export function pageExpectations(budgets, fill) {
   const shared = asList(budgets.expectRequestMatching).map(fill);

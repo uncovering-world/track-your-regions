@@ -122,8 +122,7 @@ export async function unmarkVisited(
  * Get visited experience IDs for quick lookup
  * GET /api/users/me/visited-experiences/ids
  *
- * Every place the reader has a state in, read one way for Map mode and
- * Discover alike (`visitStatesSql`): `visitedIds` holds the places they
+ * Every place the reader has a state in (`visitStatesSql`): `visitedIds` holds the places they
  * ticked and every whole above one, at any depth, each of them visited
  * (ADR-0206 decision 1). The Struve Geodetic Arc after one station is
  * visited. `wholeTickedIds` holds the wholes ticked as a whole, which the

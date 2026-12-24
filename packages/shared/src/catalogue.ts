@@ -1,8 +1,8 @@
 /**
  * How many objects a region hands over at once.
  *
- * Neither surface that reads a region is paginated — there is no "load more"
- * in the map sidebar and none in Discover — so a `limit` below the region's
+ * A region's list is not paginated — there is no "load more" in the map's
+ * panel — so a `limit` below the region's
  * size is not a page, it is silent truncation, and the map builds its markers
  * from the same array, so a dropped row's pin goes too. The backend takes the
  * best known, whatever their kind, so what a cut drops is the least known.

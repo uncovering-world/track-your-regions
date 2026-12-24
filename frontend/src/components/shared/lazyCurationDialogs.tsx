@@ -14,7 +14,7 @@ const WorkPreviewDialogChunk = lazyChunk(() => import('./WorkPreviewDialog').the
 /**
  * The curation dialogs, loaded the first time a curator opens one (#643).
  *
- * Map mode and Discover mount them for curators, but a visitor never opens
+ * The map screen mounts them for curators, but a visitor never opens
  * one, so they are not part of the bundle the visitor downloads. Each wrapper
  * decides when its chunk is wanted and mounts it inside a `ChunkBoundary`, so a
  * call site mounts it as it would the dialog itself.

@@ -2,12 +2,10 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Box, IconButton, ListItemIcon, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
-import ExploreIcon from '@mui/icons-material/Explore';
 import FactCheckIcon from '@mui/icons-material/FactCheck';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import MenuIcon from '@mui/icons-material/Menu';
 import { useAuth } from '../hooks/useAuth';
-import { useGoToMode } from '../hooks/useGoToMode';
 import { useAppTheme } from '../theme';
 import { SCREEN_READER_ONLY } from '../theme/screenReaderOnly';
 import { UserMenu } from './auth/UserMenu';
@@ -31,7 +29,6 @@ export function PanelBar() {
 function SiteMenu() {
   const { isCurator } = useAuth();
   const { mode, toggleMode } = useAppTheme();
-  const goToMode = useGoToMode();
   const navigate = useNavigate();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const choose = (act: () => void) => () => { setAnchor(null); act(); };
@@ -41,10 +38,6 @@ function SiteMenu() {
         <MenuIcon />
       </IconButton>
       <Menu anchorEl={anchor} open={anchor !== null} onClose={() => setAnchor(null)}>
-        <MenuItem onClick={choose(() => goToMode('discover'))}>
-          <ListItemIcon><ExploreIcon fontSize="small" /></ListItemIcon>
-          <ListItemText>Discover</ListItemText>
-        </MenuItem>
         {isCurator && (
           <MenuItem onClick={choose(() => navigate('/review'))}>
             <ListItemIcon><FactCheckIcon fontSize="small" /></ListItemIcon>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  holdingsNounFor, isShownFor, kindChips, kindsChosenOnArrival, worksShown, type WorkKind,
+  holdingsNounFor, isShownFor, kindChips, worksShown, type WorkKind,
 } from './worksByKind';
 
 const ART: WorkKind = { kind_id: 2, kind_name: 'Art Museums', type: null };
@@ -41,17 +41,6 @@ describe('a place\'s works as one list (#1263)', () => {
     expect(kindChips([], [ART], new Set([2]), LEFT)[0].count).toBe(1);
     // From Art Museums, Archaeology adds nothing: every find is a work of art too.
     expect(kindChips(WORKS, [ART, ARCHAEOLOGY], new Set([2]))[1]).toMatchObject({ count: 2, adds: 0 });
-  });
-});
-
-describe('the kinds chosen when the card opens', () => {
-  it('chooses the kind of the list it was opened from', () => {
-    expect(kindsChosenOnArrival([ART, ARCHAEOLOGY], 5)).toEqual(new Set([5]));
-  });
-
-  it('chooses every kind from the pin, or from a kind the place is not in', () => {
-    expect(kindsChosenOnArrival([ART, ARCHAEOLOGY], null)).toEqual(new Set([2, 5]));
-    expect(kindsChosenOnArrival([ART, ARCHAEOLOGY], 4)).toEqual(new Set([2, 5]));
   });
 });
 

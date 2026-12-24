@@ -1,13 +1,13 @@
 /**
  * A place's outline or line answers the pointer as its pin does (#2652,
- * #2776), on either experience map: a hover shows the pin's hover card and
+ * #2776): a hover shows the pin's hover card and
  * marks the ground, and a click selects the place (`GroundChooser`).
  *
  * **A pin drawn over the ground answers for itself.** The Shah Mosque stands
  * on the edge of Naqsh-e Jahan Square, and the pointer on its pin is on the
  * mosque, not the square: every gesture asks what pin or dot is under the
- * pointer first (`markerUnderPointer`, and on Discover its cluster bubbles
- * too), and only where none is does the ground answer.
+ * pointer first (`markerUnderPointer`), and only where none is does the ground
+ * answer.
  *
  * **Where grounds overlap, every one under the pointer answers**, smallest
  * first. Red Square lies inside the Kremlin and Red Square's World Heritage
@@ -39,9 +39,9 @@ function present(map: QueryableMap, ids: readonly string[]): string[] {
   return ids.filter(id => map.getLayer(id));
 }
 
-/** Whether a pin, a dot or another layer drawn over the grounds is under `point`. */
-export function pinOver(map: QueryableMap, point: maplibregl.PointLike, above: readonly string[] = POINTER_LAYERS): boolean {
-  const pins = present(map, above);
+/** Whether a pin or a dot, drawn over the grounds, is under `point`. */
+function pinOver(map: QueryableMap, point: maplibregl.PointLike): boolean {
+  const pins = present(map, POINTER_LAYERS);
   return pins.length > 0 && map.queryRenderedFeatures(point, { layers: pins }).length > 0;
 }
 
@@ -49,10 +49,8 @@ export function pinOver(map: QueryableMap, point: maplibregl.PointLike, above: r
  * The places whose ground is under `point`, smallest first, each once; none
  * where a pin is over it or no ground is there.
  */
-export function groundsUnderPointer(
-  map: QueryableMap, point: maplibregl.PointLike, above: readonly string[] = POINTER_LAYERS,
-): GroundUnder[] {
-  if (pinOver(map, point, above)) return [];
+export function groundsUnderPointer(map: QueryableMap, point: maplibregl.PointLike): GroundUnder[] {
+  if (pinOver(map, point)) return [];
   const grounds = present(map, GROUND_LAYERS);
   if (grounds.length === 0) return [];
   const byPlace = new Map<number, GroundUnder & { size: number }>();
@@ -93,18 +91,13 @@ export interface GroundHover {
   off(): void;
 }
 
-/**
- * Wire the hover and the pointer cursor on `map`; answers the way to stop.
- * Each map's own hover code wires it, beside its pins'.
- */
-export function wireGroundHover(
-  map: maplibregl.Map, hover: GroundHover, above: readonly string[] = POINTER_LAYERS,
-): () => void {
+/** Wire the hover and the pointer cursor on `map`; answers the way to stop. */
+export function wireGroundHover(map: maplibregl.Map, hover: GroundHover): () => void {
   // Whether the cursor and the hover are this one's to take back: the pins'
   // own gestures set and clear theirs.
   let on = false;
   const onMove = (e: maplibregl.MapMouseEvent) => {
-    const places = groundsUnderPointer(map, e.point, above);
+    const places = groundsUnderPointer(map, e.point);
     if (places.length > 0) {
       map.getCanvas().style.cursor = 'pointer';
       on = true;
@@ -113,7 +106,7 @@ export function wireGroundHover(
     }
     if (!on) return;
     on = false;
-    if (!pinOver(map, e.point, above)) map.getCanvas().style.cursor = '';
+    if (!pinOver(map, e.point)) map.getCanvas().style.cursor = '';
     hover.off();
   };
   // Off the canvas no move arrives to say the pointer left, so the card would

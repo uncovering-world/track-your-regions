@@ -15,7 +15,7 @@ import { ChunkBoundary } from './shared/ChunkBoundary';
 import { lazyChunk } from '../utils/lazyChunk';
 import { MAP } from '../theme/tokens';
 
-// The map is of this screen alone: Discover and the pages of text load without it.
+// The map is of this screen alone: the pages of text load without it.
 const loadRegionMap = () => import('./RegionMapVT').then(m => ({ default: m.RegionMapVT }));
 const RegionMapVT = lazyChunk(loadRegionMap);
 
@@ -85,7 +85,7 @@ export function MainDisplay() {
   const { selectedRegion, worldViews, isLoading, worldViewsFailed } = useNavigation();
   const { isAuthenticated } = useAuth();
   const { address } = useAppAddress();
-  // Back from another page, the account or Discover, the region is on screen already: an address that
+  // Back from another page, the account, the region is on screen already: an address that
   // names one kind of its places opens on them, as the same link does.
   const [chosenTab, setTab] = useState<PanelTab>(
     address !== null && address.kindId !== null && address.regionId !== null && address.regionId === selectedRegion?.id ? 'places' : 'regions',

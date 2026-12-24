@@ -6,7 +6,7 @@
  * React state in a context it re-rendered every consumer of that context per
  * move. For regions that context was `NavigationContext`, whose twelve
  * consumers include `RegionMapVT` — so dragging the pointer across the region
- * map re-rendered the map itself, both lists, the breadcrumbs and the search
+ * map re-rendered the map itself, the list, the breadcrumbs and the search
  * box, at mousemove rate (#573).
  *
  * The state here is one primitive — the hovered region or division id — which

@@ -24,8 +24,8 @@
  * published. It answers *nothing* for an object whose every place the source
  * withdrew or a curator declared gone — the read offers what readers can be
  * sent to — and that is said as what it is rather than as a count of nothing.
- * Under the key Discover's panel reads, so a correction saved in the dialog
- * refetches both, and under the one `invalidateExperiences` names.
+ * Under a key `invalidateExperiences` names, so a correction saved in the dialog
+ * refetches it.
  *
  * Capped the way the review page caps its lists: the largest serial nomination
  * holds 758 places, and a dialog is not a place to read 758 of anything. The cap

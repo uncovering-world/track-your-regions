@@ -1,5 +1,5 @@
 /**
- * The review queue's map mode (#2477), as the page wires it: the toolbar's switch is a
+ * The review queue's map (#2477), as the page wires it: the toolbar's switch is a
  * push that keeps the filters and the open row, the map takes the list's column while
  * the card stays, a marker opens a card the way a row does, Back returns to the list, and
  * an answer on the map opens the nearest open question the map holds. What the map itself
@@ -82,7 +82,7 @@ function answeringSite77() {
   mockedFetchMap.mockResolvedValue(ROME);
 }
 
-describe('the review queue’s map mode', () => {
+describe('the review queue’s map', () => {
   it('switches to the map as a push that keeps the filters and the open row, and Back returns to the list', async () => {
     renderQueue(`/review?kind=conflict,missing&row=conflicts:${CONFLICT.id}`);
     await screen.findByRole('checkbox', { name: `Select ${CONFLICT.name}` });

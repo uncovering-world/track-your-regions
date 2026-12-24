@@ -1,5 +1,5 @@
 /**
- * A row hovered in Map mode's list marks its place where the map draws it
+ * A row hovered in the region's list marks its place where the map draws it
  * (#2772): Meidan Emam, Naqsh-e Jahan Square in Isfahan, is a pin below zoom
  * 11 and its outline from it. Its row's hover rings the pin only while the pin
  * is drawn, and marks the outline, so no ring stands at the square's centre at
@@ -113,7 +113,7 @@ beforeEach(() => {
   map.calls.setFeatureState = [];
 });
 
-describe("a row's hover in Map mode (#2772)", () => {
+describe("a row's hover on the map (#2772)", () => {
   it('rings the square\'s pin only until its outline is drawn, and marks the outline', () => {
     mount();
     act(() => actions.setHoveredFromList(MEIDAN_EMAM.id));

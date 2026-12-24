@@ -1,8 +1,8 @@
 /**
  * The marks of a place's closure, conditions and season (#2649, mock V3,
- * ADR-0267 and ADR-0274, decision 5 of each) on a list's row, a Discover card
- * a place's card and the map's hover card: "Closed until 2027", "In ruins since 1943" and "Not in
- * worship since 1958" (everywhere but a place's card), "Open from May to
+ * ADR-0267 and ADR-0274, decision 5 of each) on a list's row,
+ * a place's page and the map's hover card: "Closed until 2027", "In ruins since 1943" and "Not in
+ * worship since 1958" (everywhere but a place's page), "Open from May to
  * September". The closure is a reader's first question about going, so it
  * comes first and in the warning colour; a condition and a season are
  * information, since a ruin and a place not in worship are open to visit.

@@ -1,6 +1,5 @@
 /**
- * Whom a place commemorates, and what its marker says (ADR-0277), on Map
- * mode's card and Discover's panel alike.
+ * Whom a place commemorates, and what its marker says (ADR-0277), on its card.
  *
  * On a famous person's marker each person has a line of their own that says
  * what happened there and when: "Elin Pelin lived, worked and died here", "Ada
@@ -52,11 +51,11 @@ function LifeLine({ subject }: { subject: ExperienceDetail['commemorates'][numbe
 }
 
 /** What the marker says, quoted as it stands. */
-function Inscription({ text, mb }: { text: string; mb: number }) {
+function Inscription({ text }: { text: string }) {
   const [open, setOpen] = useState(false);
   const folded = foldedInscription(text);
   return (
-    <Box component="figure" sx={{ m: 0, mb }}>
+    <Box component="figure" sx={{ m: 0, mb: 1.5 }}>
       <Typography component="figcaption" variant="caption" color="text.secondary">Inscription</Typography>
       <Typography
         component="blockquote"
@@ -90,9 +89,8 @@ function Inscription({ text, mb }: { text: string; mb: number }) {
   );
 }
 
-export function MarkedLives({ details, mb = 1.5 }: {
+export function MarkedLives({ details }: {
   details: Pick<ExperienceDetail, 'id' | 'commemorates' | 'metadata' | 'inscription_typed'> | undefined;
-  mb?: number;
 }) {
   if (!details) return null;
   const lives = details.commemorates.filter(subject => subject.acts);
@@ -101,13 +99,13 @@ export function MarkedLives({ details, mb = 1.5 }: {
   return (
     <>
       {lives.length > 0 && (
-        <Box sx={{ mb: inscription ? 1 : mb }}>
+        <Box sx={{ mb: inscription ? 1 : 1.5 }}>
           {lives.map(subject => <LifeLine key={subject.qid} subject={subject} />)}
         </Box>
       )}
-      <CommemoratesLine subjects={others} mb={mb} />
+      <CommemoratesLine subjects={others} />
       {/* Keyed by the place: the panel is reused, and the next place's inscription opens folded. */}
-      {inscription && <Inscription key={details.id} text={inscription} mb={mb} />}
+      {inscription && <Inscription key={details.id} text={inscription} />}
     </>
   );
 }

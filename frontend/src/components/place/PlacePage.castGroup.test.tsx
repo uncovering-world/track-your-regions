@@ -14,7 +14,7 @@ import type { Experience, ExperienceLocation } from '../../api/experiences';
 import { HoverProvider } from '../../hooks/useHoverContext';
 import { PlacePage } from './PlacePage';
 
-// The card's "See it in 2009" flies through Map mode's context, which these cards are rendered without.
+// The card's "See it in 2009" flies through the map's context, which these cards are rendered without.
 vi.mock('../../hooks/useExperienceContext', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../hooks/useExperienceContext')>()),
   useExperienceContext: () => ({ getExperienceById: () => undefined, triggerFlyTo: () => {} }),

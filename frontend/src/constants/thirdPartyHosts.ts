@@ -33,7 +33,7 @@ export function chosenBasemap(styleUrl: string, own: string): ThirdParty[] {
   return [{
     name: host,
     hosts: [host],
-    what: 'The map on the Discover page and in the tools a curator or an administrator works with',
+    what: 'The map in the tools a curator or an administrator works with',
     when: 'When one of those maps is on screen',
   }];
 }
@@ -46,7 +46,7 @@ export const THIRD_PARTIES: readonly ThirdParty[] = [
   {
     name: 'OpenFreeMap',
     hosts: [OPENFREEMAP_HOST],
-    what: `The streets, water and buildings of the part of the map you are looking at${ALL_MAPS ? '. On the Discover page and in the tools of a curator or an administrator, the whole map' : ''}`,
+    what: `The streets, water and buildings of the part of the map you are looking at${ALL_MAPS ? '. In the tools of a curator or an administrator, the whole map' : ''}`,
     when: `When you bring the map near enough to see them${ALL_MAPS ? ', and when one of those other maps is on screen' : ''}`,
   },
   ...CHOSEN,
