@@ -5,7 +5,7 @@ statements:
   name: White Dagoba
   alias: [白塔, Baita, 永安寺白塔, White Pagoda]
   shape: point
-  location: {value: {lat: 39.92444, lon: 116.38306}, source: "https://en.wikipedia.org/wiki/Beihai_Park", note: "the point the article gives for the park, which lies on the top of the island; no article read is on the dagoba itself"}
+  location: {value: {lat: 39.92441, lon: 116.38302}, source: "https://www.openstreetmap.org/way/561193504", note: "the tower on the map, on the top of the island; the point the English article gives for the park lies beside it"}
   placed_in: China > Beijing
   within: {value: beihai-park, source: "https://en.wikipedia.org/wiki/Beihai_Park", note: "on the highest point of Jade Flower Island, behind the Temple of Everlasting Peace"}
   construction:
@@ -26,6 +26,7 @@ statements:
 kinds:
   places-of-worship: {type: temple}
 sources:
+  - "https://www.openstreetmap.org/way/561193504"
   - "https://en.wikipedia.org/wiki/Beihai_Park"
   - "https://zh.wikipedia.org/wiki/北海公园"
   - "https://zh.wikipedia.org/wiki/大钟寺"

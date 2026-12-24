@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nanluoguxiang
+ids: {wikidata: Q9529545}
+statements:
+  name: Nanluoguxiang
+  alias: [Nanluogu Xiang, South Luogu Lane, South Gong and Drum Lane, 南锣鼓巷]
+  shape: line
+  length_km: {value: 0.786, source: "https://zh.wikipedia.org/wiki/南锣鼓巷"}
+  location: {lat: 39.93518, lon: 116.39694}
+  placed_in: China > Beijing
+  use:
+    - {value: residential street, source: "https://zh.wikipedia.org/wiki/南锣鼓巷", note: "a quiet lane of homes until the 1990s; people live in it still"}
+    - {value: shopping street, from: "1999", source: "https://zh.wikipedia.org/wiki/南锣鼓巷", note: "the year of its first bar; from 2008 the shops grew from 50 or 60 to over a hundred"}
+  access: {value: open, source: judgement, note: "a street, open at any time. Tour groups were shut out in April 2016 (https://zh.wikipedia.org/wiki/南锣鼓巷); no page read says whether they are let in again"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nanluoguxiang"
+  stood: {from: "12XX", source: "https://en.wikipedia.org/wiki/Nanluoguxiang", note: "built under the Yuan; more than 700 years old by Beijing Daily"}
+  picture: "Nanluogu Xiang (6230757826).jpg"
+  line: {osm: way/4922662}
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Nanluoguxiang"
+  - "https://zh.wikipedia.org/wiki/南锣鼓巷"
+  - "https://news.bjd.com.cn/2025/04/16/11133038.shtml"
+  - "https://news.bjd.com.cn/2023/08/30/10547020.shtml"
+  - "https://news.bjd.com.cn/2026/02/23/11597144.shtml"
+  - "https://www.travelchinaguide.com/attraction/beijing/shichahai.htm"
+unmodelled:
+  - fact: "Hong Chengchou, by a book of the Qing, had his mansion on the western side of Nanluoguxiang in Beijing, at today's no. 59"
+    class: person-tie
+    missing: "who lived in a street that is in the catalogue for another reason"
+notes: |
+  A lane 8 m wide from Gulou East Street to Di'anmen East Street, with eight hutongs going off on either side: the plan of the Yuan capital, kept whole
+  here alone, by Beijing Daily. The lane sells snacks, souvenirs and crafts.
+  Under the Ming it was the hunchback's lane, Luoguo Xiang, because it is higher in the middle than at its ends. The name of today is on the
+  map of 1750; in the Cultural Revolution it was Huihuang Street for a time.
+  The first bar opened in 1999. At its peak 100,000 people came on a day, where 17,000 at once is the most it bears. It was left out of the first list of China's historic
+  streets in 2015, gave up its rank as a tourist sight in April 2016, and was repaired that winter with some 80 shops fewer; Beijing Evening News counted 166 in August 2023. Since September 2023 food may not be sold through windows
+  to the street.
+  Angela Merkel came in 2012. At the Spring Festival of 2026 it was among the ten busiest sights of the city.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ice-skating-on-the-lakes
+statements:
+  name: Ice skating on the lakes
+  alias: [Shichahai ice rink, Houhai ice rink, Kunming Lake ice rink, 什刹海冰场, 昆明湖冰场]
+  shape: none
+  is_class: true
+  placed_in: {value: China > Beijing, source: "https://news.bjd.com.cn/2026/01/20/11535017.shtml"}
+  held_at:
+    - {value: shichahai, source: "https://news.bjd.com.cn/2026/01/20/11535017.shtml", note: "Qianhai and Houhai"}
+    - {value: kunming-lake, source: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202601/t20260118_4442151.html", note: "ice sledges and ice bicycles; the page names no skates"}
+    - {value: old-summer-palace, source: "https://english.beijing.gov.cn/consuminginbeijing/onlyinbeijing/iceandsnow/updatesoficeandsnow/202601/t20260109_4413429.html", note: "on Fuhai and at Fenglinzhou"}
+    - {value: lianhuachi-park, source: "https://english.beijing.gov.cn/consuminginbeijing/onlyinbeijing/iceandsnow/updatesoficeandsnow/202601/t20260109_4413429.html"}
+    - {value: shougang-park, source: "https://english.beijing.gov.cn/consuminginbeijing/onlyinbeijing/iceandsnow/updatesoficeandsnow/202601/t20260109_4413429.html", note: "on Xiuchi Lake"}
+    - {value: longtan-park, source: "https://news.bjd.com.cn/2026/02/05/11567796.shtml", note: "in its ice and snow festival"}
+  season: {value: "open:01/02~", source: "https://news.bjd.com.cn/2026/01/10/11515643.shtml", note: "as the ice allows. In 2026 Qianhai opened on 10 January, Kunming Lake on 17 January, until 4 February, and Houhai on 20 January"}
+  season_rule: {value: "Once the natural ice is 15 cm thick, from about New Year's Day to early February", source: "https://news.bjd.com.cn/2026/01/19/11534001.shtml", note: "the thickness; the days are those of the last two winters"}
+  access: {value: open, source: "https://english.beijing.gov.cn/consuminginbeijing/onlyinbeijing/iceandsnow/updatesoficeandsnow/202601/t20260123_4458936.html", note: "in January 2026: Qianhai 8:00-21:00 and the general part of Houhai 8:00-17:00, 100 yuan; the speed skaters' part of Houhai 30 yuan, 40 at weekends and holidays, skates 30 with a deposit of 200. Tickets by a code on the spot. Kunming Lake 8:30-17:00, inside the Summer Palace. No page read by 24 December 2026 gives the terms of this winter"}
+  picture: "什刹海冰场 20240115.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://news.bjd.com.cn/2026/01/10/11515643.shtml"
+  - "https://news.bjd.com.cn/2026/01/19/11534001.shtml"
+  - "https://news.bjd.com.cn/2026/01/20/11535017.shtml"
+  - "https://english.beijing.gov.cn/consuminginbeijing/onlyinbeijing/iceandsnow/updatesoficeandsnow/202601/t20260109_4413429.html"
+  - "https://news.bjd.com.cn/2026/02/05/11567796.shtml"
+  - "https://english.beijing.gov.cn/consuminginbeijing/onlyinbeijing/iceandsnow/updatesoficeandsnow/202601/t20260123_4458936.html"
+  - "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202601/t20260118_4442151.html"
+  - "https://english.beijing.gov.cn/consuminginbeijing/onlyinbeijing/iceandsnow/updatesoficeandsnow/202412/t20241218_3968314.html"
+unmodelled:
+  - fact: "Ice rinks are laid out each winter in other parks of Beijing too, Xihaizi, Tuanjiehu and Changping Park among them"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole"
+notes: |
+  In January the lakes of the old city and of the Summer Palace are opened as rinks, for skates, small ice sledges and bicycles made for the ice. From Qianhai one sees the Drum Tower.
+  In the winter of 2025 to 2026 the rink of Shichahai had about 135,000 sq m: 35,000 on Qianhai, lit until 21:00, and 100,000 on Houhai with a part for fast skaters. The one on Kunming Lake had 160,000 sq m, the largest natural rink of the city.
+  The ice is measured several times a day.

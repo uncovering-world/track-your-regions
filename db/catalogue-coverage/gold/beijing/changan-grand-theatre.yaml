@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: changan-grand-theatre
+ids: {wikidata: Q5071558}
+statements:
+  name: Chang'an Grand Theatre
+  alias: [Chang'an Grand Theater, 长安大戏院, Chang'an Da Xiyuan]
+  shape: point
+  location: {value: {lat: 39.90826, lon: 116.4236}, source: "https://www.openstreetmap.org/way/442988995", note: "the house at no. 7 of the street, east of the International Hotel, by the map; the points of Wikidata and Wikivoyage lie west of the hotel"}
+  placed_in: China > Beijing
+  use:
+    - {value: theatre, from: "1996-09-27", source: "https://zh.wikipedia.org/wiki/長安大戲院", note: "in the house of today; the theatre of the same name at Xidan played from February 1937 to 6 April 1989"}
+  access: {value: open, source: "https://news.bjd.com.cn/2026/07/18/11872900.shtml", note: "for performances, with their ticket"}
+  visible: something
+  address: "7 Jianguomennei Street, Dongcheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chang'an_Grand_Theater"
+  founded: {from: "1937-02", source: "https://zh.wikipedia.org/wiki/長安大戲院", note: "at Xidan"}
+  stood: {from: "1996-09-27", source: "https://zh.wikipedia.org/wiki/長安大戲院", note: "in its house of today"}
+  picture: "长安大戏院.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://www.openstreetmap.org/way/442988995"
+  - "https://zh.wikipedia.org/wiki/建国门站"
+  - "https://zh.wikipedia.org/wiki/北京国际饭店"
+  - "https://en.wikipedia.org/wiki/Chinese_Academy_of_Social_Sciences"
+  - "https://en.wikipedia.org/wiki/Chang'an_Grand_Theater"
+  - "https://zh.wikipedia.org/wiki/長安大戲院"
+  - "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/theaters/updatesoftheaters/202104/t20210407_2346877.html"
+  - "https://news.bjd.com.cn/2026/07/18/11872900.shtml"
+unmodelled: []
+notes: |
+  One of the most popular stages for Peking opera, in the Guanghua Chang'an Building, with English titles above the stage and a museum of costumes and make-up on the second floor.
+  The first theatre stood at the south-eastern corner of the crossing of Xidan. It was shut in 1989 as a fire risk; in October 1990 the city agreed to pull it down for the underground and to build a new one on the same avenue.
+  In the summer of 2026 it opened a festival of famous scenes from operas of all China, held with the Mei Lanfang Grand Theatre.

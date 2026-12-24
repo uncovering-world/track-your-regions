@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hutong-rickshaw-tour
+statements:
+  name: Hutong rickshaw tour
+  alias: [Pedicab tour of the hutongs, 胡同三轮车游, 胡同游, Hutong You]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://news.bjd.com.cn/2026/01/17/11530077.shtml"}
+  held_at:
+    - {value: shichahai, source: "https://news.bjd.com.cn/2026/01/17/11530077.shtml", note: "where the licensed pedicabs run"}
+    - {value: hutongs, source: "https://www.travelchinaguide.com/cityguides/beijing/hutong/hutongtour.htm"}
+  access: {value: open, source: "https://www.travelchinaguide.com/cityguides/beijing/hutong/hutongtour.htm", note: "as of April 2026: 100-200 yuan by the length of the ride, agreed on before one gets in; hired near the Drum Tower or Nanluoguxiang"}
+  picture: "2014.09.04.15544 Rikshas Qianhai Xijie Beijing.jpg"
+kinds:
+  tours-and-cruises: {}
+  iconic-transport: {}
+sources:
+  - "https://news.bjd.com.cn/2026/01/17/11530077.shtml"
+  - "https://www.travelchinaguide.com/cityguides/beijing/hutong/hutongtour.htm"
+  - "https://www.chinanews.com.cn/m/cj/2016/12-12/8090592.shtml"
+  - "https://en.wikivoyage.org/wiki/Beijing/Dongcheng"
+unmodelled: []
+notes: |
+  A ride on the covered seat of a three-wheeler behind a driver on pedals, through the grey lanes round the lakes, past Prince Gong's Mansion and the old bridges. The driver tells stories on the way; not all are true.
+  In the Shichahai quarter it has been a licensed trade since 2008, on fixed routes. The 180 pedicabs were overhauled in January 2026, with new seats and brakes put right.
+  The price is haggled over. A reporter of 2016 was asked 120 yuan a head for a round of 40 minutes and paid 50. The licensed drivers wore a badge.
+  Wikivoyage warns that drivers press hard on any foreigner, and that the fare must be settled first.
+  A joint ticket for a ride and the ice of the lakes was planned in January 2026.

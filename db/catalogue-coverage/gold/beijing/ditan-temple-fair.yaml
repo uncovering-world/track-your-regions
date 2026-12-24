@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ditan-temple-fair
+ids: {wikidata: Q65047320}
+statements:
+  name: Ditan Temple Fair
+  alias: [Spring Festival temple fair at Ditan, 地坛庙会, 地坛春节文化庙会, Ditan Miaohui]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/地坛庙会"}
+  held_at: {value: ditan-park, source: "https://zh.wikipedia.org/wiki/地坛庙会"}
+  season: {value: "held:01/02~", source: "https://zh.wikipedia.org/wiki/地坛庙会", note: "it goes with the Chinese New Year"}
+  season_rule: {value: "In 2026 from the first to the seventh day of the first month of the Chinese calendar", source: "https://news.bjd.com.cn/2026/02/05/11567796.shtml", note: "in 2024 from the second day; the Chinese article has it begin on New Year's Eve"}
+  occurrence: {from: "2026-02-17", until: "2026-02-23", source: "https://news.bjd.com.cn/2026/02/05/11567796.shtml", note: "the 38th, 8:30-17:00"}
+  access: {value: open, source: "https://www.bjdch.gov.cn/zwgk/zcwj2024/202501/t20250117_3992053.html", note: "30 yuan since the fair of 2025 by order of the district, still in force; 15 yuan for students up to a first degree and those over 60, free for children up to 6 years or 1.2 m. The ticket is bought online and its code read at the gate, by a report on the fair of 2026 (https://news.bjd.com.cn/2026/02/05/11567796.shtml)"}
+  picture: "Red lanterns, Spring Festival, Ditan Park Beijing.JPG"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/地坛庙会"
+  - "https://news.bjd.com.cn/2026/02/05/11567796.shtml"
+  - "https://news.bjd.com.cn/2026/02/23/11596531.shtml"
+  - "https://news.bjd.com.cn/2026/02/17/11589018.shtml"
+  - "https://news.bjd.com.cn/2024/02/11/10700070.shtml"
+  - "https://www.bjnews.com.cn/detail/1797966244189304.html"
+  - "https://www.bjdch.gov.cn/zwgk/zcwj2024/202501/t20250117_3992053.html"
+unmodelled:
+  - fact: "The first Ditan temple fair was held at the Spring Festival of 1985"
+    class: first-date
+    missing: "the date a repeated event was first held; occurrence holds the days of one edition"
+notes: |
+  A New Year fair popular in Beijing: a week of stalls, snacks, stilt walkers, lion dances and crafts under red lanterns hung in the trees of the park.
+  Its own show is the emperor's offering to the Earth, played in Qing robes on the real altar at 9:00 each morning, in 2024 and in 2026 alike.
+  It was not held for four years before 2024.
+  In 2026 it shared over 500 stalls with the fair of Longtan Park, run by the same company in the same week.
+  The city said on 22 December 2026 that the fair will be held again at the Spring Festival of 2027; the days were not yet named.

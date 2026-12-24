@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: boating-on-the-lakes
+statements:
+  name: Boating on the lakes
+  alias: [Boat rental at Houhai, Beihai boating, 什刹海游船, 北海公园游船]
+  shape: none
+  is_class: true
+  placed_in: {value: China > Beijing, source: "https://news.bjd.com.cn/2026/03/14/11630716.shtml"}
+  held_at:
+    - {value: shichahai, source: "https://news.bjd.com.cn/2026/03/14/11630716.shtml"}
+    - {value: beihai-park, source: "https://english.beijing.gov.cn/latest/news/202506/t20250622_4118777.html"}
+    - {value: kunming-lake, source: "https://english.beijing.gov.cn/latest/news/202506/t20250622_4118777.html", note: "at the Summer Palace"}
+    - {value: old-summer-palace, source: "https://english.beijing.gov.cn/latest/news/202506/t20250622_4118777.html", note: "on Fuhai and by two other landings"}
+    - {value: taoranting-park, source: "https://english.beijing.gov.cn/latest/news/202506/t20250622_4118777.html"}
+    - {value: yuyuantan-park, source: "https://english.beijing.gov.cn/latest/news/202506/t20250622_4118777.html"}
+    - {value: purple-bamboo-park, source: "https://english.beijing.gov.cn/latest/news/202506/t20250622_4118777.html"}
+    - {value: longtan-park, source: "https://english.beijing.gov.cn/latest/news/202506/t20250622_4118777.html"}
+    - {value: chaoyang-park, source: "https://english.beijing.gov.cn/latest/news/202506/t20250622_4118777.html"}
+    - {value: zhongshan-park, source: "https://en.wikivoyage.org/wiki/Beijing/Dongcheng", note: "pedal boats on the moat of the Forbidden City"}
+    - {value: yuan-dadu-city-wall-ruins-park, source: "https://news.bjd.com.cn/2026/04/02/11666261.shtml", note: "boats rowed with a single oar, while the crab apples bloom"}
+  season: {value: "open:03/11~", source: "https://english.beijing.gov.cn/latest/news/202506/t20250622_4118777.html", note: "the Summer Palace from 12 March to the middle of November in 2025; Shichahai from 14 March 2026 \"until autumn\""}
+  season_rule: {value: "While the lakes are free of ice, from the middle of March until autumn", source: "https://news.bjd.com.cn/2026/03/14/11630716.shtml"}
+  access: {value: open, source: "https://news.bjd.com.cn/2026/03/14/11630716.shtml", note: "Shichahai in 2026: 9:00-18:00, tickets until 17:00, later in good weather; no price is given. In 2025 the boats of its Yeya Island pier went at night too, 18:00-24:00. The Summer Palace in 2025: tickets 8:30-16:30, boats until 17:30 (https://english.beijing.gov.cn/latest/news/202506/t20250622_4118777.html)"}
+  picture: "Beijinghouhaiboat.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://news.bjd.com.cn/2026/03/14/11630716.shtml"
+  - "https://news.bjd.com.cn/2026/04/02/11666261.shtml"
+  - "https://en.wikivoyage.org/wiki/Beijing/Dongcheng"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://en.wikivoyage.org/wiki/Beijing/Dongzhimen_and_Ditan"
+  - "https://english.beijing.gov.cn/latest/news/202506/t20250622_4118777.html"
+  - "https://english.beijing.gov.cn/consuminginbeijing/onlyinbeijing/iceandsnow/updatesoficeandsnow/202412/t20241218_3968314.html"
+unmodelled:
+  - fact: "Boats are let in other parks of Beijing too, Honglingjin and Qingnianhu Park among them"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole"
+notes: |
+  Pedal boats, small electric boats and rowing boats are let on the lakes of the old city and of the Summer Palace.
+  Shichahai has five piers, among them one at the Lotus Market and one by the house of Soong Ching-ling, and boats rowed by a boatman with a single oar. The lake is the northern end of the Grand Canal. Beihai has over 450 boats, some in the shape of a yellow duck or a lotus; the Summer Palace has 300, ten of them large.

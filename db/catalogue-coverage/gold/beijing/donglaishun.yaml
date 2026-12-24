@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: donglaishun
+ids: {wikidata: Q10870490}
+statements:
+  name: Donglaishun
+  alias: [Dong Lai Shun, 东来顺, 东来顺饭庄, Donglaishun Fanzhuang]
+  shape: point
+  location: {value: {lat: 39.9137, lon: 116.40566}, source: "https://zh.wikipedia.org/wiki/北京apm", note: "its head house, in the shopping centre Beijing APM, the former New Dong'an Market"}
+  placed_in: China > Beijing
+  use:
+    - {value: restaurant, from: "1903", source: "https://zh.wikipedia.org/wiki/东来顺", note: "first a stall at the Dong'an Market, a small house of its own three years later, a mutton house since 1914; a private firm until November 1955"}
+  access: {value: open, source: "https://www.bjdch.gov.cn/ywdt/dcyw/202412/t20241211_3963348.html", note: "as of December 2024. No page read gives the hours or the prices of the head house. Another house of the firm stands at 198 Wangfujing Street; Wikivoyage had it open 11:00-14:00 and 17:00-21:00 in September 2021"}
+  visible: something
+  address: "Beijing APM, fifth floor, 138 Wangfujing Street, Dongcheng District, Beijing"
+  website: {value: "http://www.donglaishun.com", source: "https://en.wikivoyage.org/wiki/Beijing/Dongcheng", note: "not opened: it did not answer"}
+  wikipedia_url: "https://zh.wikipedia.org/wiki/东来顺"
+  founded: {from: "1903", source: "https://zh.wikipedia.org/wiki/东来顺"}
+  stood: {from: "1998-03", source: "https://zh.wikipedia.org/wiki/东来顺", note: "opened again on the fifth floor of the New Dong'an Market, which was built on the ground of the old one and is Beijing APM since 2008"}
+  picture: {rule: "a photograph of the Donglaishun restaurant in Beijing APM", note: "Commons has only other houses of the firm, as looked up in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/东来顺"
+  - "https://zh.wikipedia.org/wiki/北京apm"
+  - "https://www.bjdch.gov.cn/ywdt/dcyw/202412/t20241211_3963348.html"
+  - "https://english.beijing.gov.cn/beijinginfo/culture/beijingfolklore/traditionalfood/202312/t20231210_3494419.html"
+  - "https://www.thepaper.cn/newsDetail_forward_8628585"
+  - "https://www.thepaper.cn/newsDetail_forward_12400572"
+  - "https://news.bjd.com.cn/2026/03/14/70001874.shtml"
+  - "https://en.wikivoyage.org/wiki/Beijing/Dongcheng"
+unmodelled:
+  - fact: "Donglaishun of Beijing has over 150 restaurants in China, and a new house of the firm opened in Beijing on 13 March 2026"
+    class: one-of-many-places
+    missing: "a house of food with branches; a file holds one address"
+notes: |
+  The old name for Beijing's mutton hotpot: slices thin as paper dipped for moments in a copper pot, then in a sauce with sesame. The food is halal.
+  Ding Deshan, a Muslim who carted yellow earth for a living, set up a stall in 1903, the year the Dong'an Market opened. The name means that all goes well for one who comes from the east gate, where he lived.
+  He sold bean drink and flat bread at first, or gruel by the Chinese article. After the market burned in 1912 a eunuch named Wei paid for the rebuilding, by the same article. In 1940 the house took on the two famous slicers of a rival that had closed.
+  Its way of slicing and serving is on the national list of living heritage since 2008.

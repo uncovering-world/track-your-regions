@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: drum-and-bell-towers
+ids: {wikidata: Q2741116}
+statements:
+  name: Drum and Bell Towers
+  alias: [Bell and Drum Towers, Gulou, 鼓楼, Zhonglou, 钟楼, 钟鼓楼, Zhonggulou]
+  shape: point
+  location: {lat: 39.94019, lon: 116.38964}
+  placed_in: China > Beijing
+  part_of: {value: beijing-central-axis, role: component, source: "https://zh.wikipedia.org/wiki/北京鼓楼和钟楼", note: "of the World Heritage property inscribed on 27 July 2024; the axis ends here in the north"}
+  construction:
+    - {until: "1272", source: "https://zh.wikipedia.org/wiki/北京鼓楼和钟楼", note: "both towers, burnt not long after"}
+    - {until: "1297", source: "https://zh.wikipedia.org/wiki/北京鼓楼和钟楼", note: "the Drum Tower rebuilt"}
+    - {until: "1420", source: "https://zh.wikipedia.org/wiki/北京鼓楼和钟楼", note: "both, the Drum Tower on a new site to the east and the Bell Tower on the base of the Yuan one; the Bell Tower soon burnt down again"}
+    - {from: "1539", until: "", source: "https://zh.wikipedia.org/wiki/北京鼓楼和钟楼", note: "the Drum Tower, destroyed by lightning in that year and rebuilt soon after"}
+    - {from: "1745", until: "", source: "https://zh.wikipedia.org/wiki/北京鼓楼和钟楼", note: "the Bell Tower of today, twelve years in building"}
+    - {until: "1800", source: "https://zh.wikipedia.org/wiki/北京鼓楼和钟楼", note: "the Drum Tower, which the article has destroyed in the reign of Qianlong and mended again in 1894; the English one calls the work of 1800 a renovation"}
+  use:
+    - {value: time-keeping, from: "1272", until: "1924", source: "https://en.wikipedia.org/wiki/Drum_Tower_and_Bell_Tower_of_Beijing", note: "until Puyi was driven out of the Forbidden City"}
+    - {value: house of public education, from: "1924", until: "1983", source: "https://zh.wikipedia.org/wiki/北京鼓楼和钟楼", note: "the Drum Tower: a library and a show on the invasion of 1900, from 1925 an education hall, after 1949 the culture house of the district; the Bell Tower was a cinema, then a store"}
+    - {value: sight open to visitors, from: "1987", source: "https://zh.wikipedia.org/wiki/北京鼓楼和钟楼", note: "the Drum Tower; the Bell Tower from 1989"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938357.html", note: "as of November 2026: 9:30-16:30 from 26 October to 25 April, last entry 16:20; 9:30-17:30 from 26 April to 25 October, last entry 17:20, all half an hour later in the holidays of the Spring Festival, May Day and the National Day. Drum Tower 20 yuan, Bell Tower 15, both 30; concessions 10, 7 and 15. The notice of July 2026 has the long hours from 26 March and the Bell Tower at 10 yuan (https://english.beijing.gov.cn/travellinginbeijing/events/202607/t20260728_4794062.html), and so has travelchinaguide in September 2026, which alone names a day off, Monday. Full tickets are sold on the WeChat account 北京钟鼓楼 too, the reduced ones only at the window of the Drum Tower, on showing the paper (https://news.bjd.com.cn/2025/10/23/11367195.shtml). One climbs a long flight of steps in each: 69 in the Drum Tower, 75 in the Bell Tower"}
+  visible: something
+  address: "9 Zhonglouwan Hutong, Dongcheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Drum_Tower_and_Bell_Tower_of_Beijing"
+  stood: {from: "1420", source: "https://zh.wikipedia.org/wiki/北京鼓楼和钟楼", note: "the Drum Tower on its site of today; the Bell Tower as it stands was begun in 1745, on the ground of the one of 1272. The span is not split, since each fire took one of the two"}
+  picture: "Beijing Drum Tower and Beijing Bell Tower 20160822.jpg"
+kinds:
+  towers: {type: tower}
+sources:
+  - "https://en.wikipedia.org/wiki/Drum_Tower_and_Bell_Tower_of_Beijing"
+  - "https://zh.wikipedia.org/wiki/北京鼓楼和钟楼"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938357.html"
+  - "https://english.beijing.gov.cn/travellinginbeijing/events/202607/t20260728_4794062.html"
+  - "https://news.bjd.com.cn/2025/10/23/11367195.shtml"
+  - "https://www.travelchinaguide.com/attraction/beijing/bell.htm"
+unmodelled: []
+notes: |
+  Two towers one behind the other that told the old city the time. The Drum Tower, 46.7 m high, is of wood on a brick base; the Bell Tower, about 100 m
+  north of it and 47.95 m high, is all of brick and stone and grey.
+  At the hour of the dog, in the evening, drum and bell were struck 108 times each, 18 fast and 18 slow, three times over, and again before dawn;
+  through the night the bell alone told the hours.
+  Of the 25 drums one old one is left, with sword cuts from 1900; those one hears are new. The drums are beaten for visitors several times a day: at 10, 11, 13, 14, 15 and
+  16 o'clock from the end of October 2025. The bell is not rung for visitors by any page read: by travelchinaguide it has sounded again since the New Year's Eve of 1990 and the
+  drum since that of 2001, and on that night both are struck 108 times.
+  The bell on show was cast under Yongle and hung here in 1983; the one of 1420, whose tone was poor, went to the museum of the Great Bell Temple.
+  The Chinese article gives it 5.4 m and some 42 tons, the guide 7.02 m and 63 tons.
+  The Bell Tower was shut for repairs in October 2025 and opened again on 27 July 2026.
+  The earthquake of 1976 damaged both towers. During the Olympic Games of 2008, three people were stabbed at the Drum Tower and one of them died.
+  A national monument since 1996.

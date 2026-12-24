@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: maitreya-buddha-lama-temple
+statements:
+  name: Maitreya Buddha of the Lama Temple
+  alias: [Great Buddha of the Lama Temple, 雍和宫弥勒大佛, 白檀木弥勒大佛]
+  held_at: {value: lama-temple, source: "https://www.bjdch.gov.cn/ywdt/dcyw/202401/t20240115_3535571.html", note: "in the Pavilion of Ten Thousand Happinesses, the last of its halls"}
+  iconic: true
+  work_type: statue
+  made: {from: "1744", until: "1796", source: "https://en.wikipedia.org/wiki/Yonghe_Temple", note: "no page read gives the year. It was a gift to Qianlong for the temple he founded in 1744; he reigned until 1796 (https://en.wikipedia.org/wiki/Beijing_Temple_of_Confucius), and the giver died in 1757 (https://en.wikipedia.org/wiki/7th_Dalai_Lama). The pavilion round it was brought here from 1748"}
+  depicts: [Q193461]
+  picture: "Statue of the Maitreya Buddha in the Pavilion of Ten Thousand Happinesses Yonghe Lama Temple.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://www.bjdch.gov.cn/ywdt/dcyw/202401/t20240115_3535571.html"
+  - "https://en.wikipedia.org/wiki/Yonghe_Temple"
+  - "https://zh.wikipedia.org/wiki/雍和宫"
+  - "https://en.wikipedia.org/wiki/Beijing_Temple_of_Confucius"
+  - "https://en.wikipedia.org/wiki/7th_Dalai_Lama"
+  - "https://de.wikipedia.org/wiki/Yonghe-Tempel"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/templesandancientpagodas/202611/t20261110_4940048.html"
+unmodelled: []
+notes: |
+  The Buddha to come, standing through three floors of the pavilion: 18 m above the ground and 8 m wide, on a marble throne, with the head up at the ceiling, and 8 m more of the same trunk under the ground. The body is one
+  trunk of white sandalwood, 26 m long; the arms and the folds of the robe are of other wood.
+  The seventh Dalai Lama gave the trunk to the Qianlong Emperor, and it was three years on the road from Tibet. By the district of Dongcheng the abbot of a monastery in Ar Horqin, in today's Inner Mongolia,
+  drew the plan and directed the carving at the emperor's order; the page does not name him.
+  It is in the Guinness book as the largest Buddha carved of one tree: since August 1990 by the district. The English article has three works of the temple, this one among them, entered in 1993.

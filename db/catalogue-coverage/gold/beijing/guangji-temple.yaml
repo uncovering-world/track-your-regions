@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: guangji-temple
+ids: {wikidata: Q1536965}
+statements:
+  name: Guangji Temple
+  alias: [广济寺, 弘慈广济寺, Guangji Si]
+  shape: area
+  location: {lat: 39.92361, lon: 116.36583}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1457", until: "145X", source: "https://zh.wikipedia.org/wiki/广济寺_(北京市)", note: "by monks from Shanxi on the ruins of an older temple, in two years"}
+    - {until: "1584", source: "https://zh.wikipedia.org/wiki/广济寺_(北京市)", note: "enlarged"}
+    - {until: "1694", source: "https://zh.wikipedia.org/wiki/广济寺_(北京市)", note: "enlarged again"}
+    - {until: "1698", source: "https://zh.wikipedia.org/wiki/广济寺_(北京市)", note: "the marble platform for ordinations, the oldest thing standing"}
+    - {until: "1924", source: "https://zh.wikipedia.org/wiki/广济寺_(北京市)", note: "rebuilt after the fire of 1921; the same article has another fire, of 1931, at its head"}
+    - {until: "1935", source: "https://zh.wikipedia.org/wiki/广济寺_(北京市)", note: "rebuilt after the fire of January 1934"}
+  use:
+    - {value: Buddhist temple, from: "145X", source: "https://zh.wikipedia.org/wiki/广济寺_(北京市)", note: "no page read says whether worship ceased in the Cultural Revolution"}
+    - {value: "seat of the Buddhist Association of China", from: "1953", source: "https://zh.wikipedia.org/wiki/广济寺_(北京市)"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/beijing/guangji_temple.htm", note: "as read in December 2026: free, 7:00-16:30, last entry 15:30. No page read tells how to dress or when the monks pray"}
+  visible: something
+  address: "25 Fuchengmen Inner Street, Xicheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Guangji_Temple_(Beijing)"
+  founded: {from: "1457", source: "https://zh.wikipedia.org/wiki/广济寺_(北京市)", note: "as the temple of today, named Hongci Guangji by the emperor in 1466; a temple of the Jin stood here before it and was lost in war"}
+  stood:
+    - {from: "145X", until: "1921", reason: destroyed, source: "https://zh.wikipedia.org/wiki/广济寺_(北京市)", note: "by fire; the platform of 1698 was spared"}
+    - {from: "1924", source: "https://zh.wikipedia.org/wiki/广济寺_(北京市)", note: "to the plan of the Ming; the main and the rear hall burnt once more in 1934 and are of 1935"}
+  picture: "Guangji Temple Main Garden.jpg"
+  outline: {osm: way/233219116}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Guangji_Temple_(Beijing)"
+  - "https://zh.wikipedia.org/wiki/广济寺_(北京市)"
+  - "https://de.wikipedia.org/wiki/Guangji_Si_(Peking)"
+  - "https://www.travelchinaguide.com/attraction/beijing/guangji_temple.htm"
+unmodelled: []
+notes: |
+  A living temple in the middle of the city, run by the Buddhist Association of China, which has its seat here; the abbot is the monk Yanjue.
+  Four halls stand one behind the other. In the main one sit three Buddhas made under the Ming, those of past, present and future, with eighteen bronze arhats; behind them is a picture of the Buddha preaching, 5 by 10 m, painted with the fingers in the
+  time of Qianlong. A bronze vessel of 1793, about 2 m high, stands before it.
+  The fire of 1934 burnt a white sandalwood Buddha and scriptures of the Ming. The library in the last building holds over 100,000 volumes, among them sutras written in blood under the Song and the Ming.
+  From 1955 to 1964 the temple kept the tooth of the Buddha that is now at Lingguang Temple in the Western Hills.
+  The state counts it among the chief Buddhist temples of the country since 1983. A national monument since 2006.

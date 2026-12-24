@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mei-lanfang-grand-theatre
+statements:
+  name: Mei Lanfang Grand Theatre
+  alias: [Mei Lanfang Grand Theater, 梅兰芳大剧院, Mei Lanfang Da Juyuan]
+  shape: point
+  location: {value: {lat: 39.932469, lon: 116.35636}, source: "https://commons.wikimedia.org/wiki/File:梅兰芳大剧院153141.jpg", note: "where the photograph was taken"}
+  placed_in: {value: China > Beijing, source: "https://govt.chinadaily.com.cn/s/201911/06/WS6433c964498ea274927b6016/mei-lanfang-grand-theater.html"}
+  construction:
+    - {from: "2004-10", until: "2007-11", source: "http://www.chinanews.com.cn/gn/news/2007/11-29/1090364.shtml"}
+  use:
+    - {value: theatre, from: "2007-11-28", source: "http://www.chinanews.com.cn/gn/news/2007/11-29/1090364.shtml", note: "of the China National Peking Opera Company"}
+  access: {value: open, source: "https://news.bjd.com.cn/2026/03/23/11646729.shtml", note: "for performances, with their ticket"}
+  visible: something
+  address: "32 Ping'anli West Avenue, Xicheng District, Beijing"
+  website: {value: "http://www.bjmlfdjy.cn", source: "https://govt.chinadaily.com.cn/s/201911/06/WS6433c964498ea274927b6016/mei-lanfang-grand-theater.html", note: "not opened"}
+  stood: {from: "2007-11", source: "http://www.chinanews.com.cn/gn/news/2007/11-29/1090364.shtml"}
+  picture: "梅兰芳大剧院153141.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "http://www.chinanews.com.cn/gn/news/2007/11-29/1090364.shtml"
+  - "https://govt.chinadaily.com.cn/s/201911/06/WS6433c964498ea274927b6016/mei-lanfang-grand-theater.html"
+  - "https://english.beijing.gov.cn/beijinginfo/culture/culturaltreasures/thecityofperformingarts/list/202401/t20240116_3536830.html"
+  - "https://news.bjd.com.cn/2026/03/23/11646729.shtml"
+  - "https://news.bjd.com.cn/2026/07/18/11872900.shtml"
+  - "https://commons.wikimedia.org/wiki/File:梅兰芳大剧院153141.jpg"
+unmodelled: []
+notes: |
+  The house of the national Peking opera company, named after the actor Mei Lanfang (1894-1961): a glass hall on a frame of steel, with red pillars and red walls set with gilded medallions inside.
+  It seats 980 by China Daily and over 1,000 by the city's page.
+  In the summer of 2026 it shared with the Chang'an Grand Theatre a festival of famous scenes from operas of all China, 81 pieces on 20 evenings.

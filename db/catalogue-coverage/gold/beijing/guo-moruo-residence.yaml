@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: guo-moruo-residence
+ids: {wikidata: Q4165193}
+statements:
+  name: Guo Moruo Residence
+  alias: [Former Residence of Guo Moruo, Guo Moruo Memorial Museum, 郭沫若故居, 郭沫若纪念馆, Guo Moruo Guju]
+  shape: point
+  location: {lat: 39.93321, lon: 116.3832}
+  placed_in: China > Beijing
+  within: {value: shichahai, source: "http://guomoruo.cssn.cn/zjjng/zjjng_jnggk/", note: "beside the lakes"}
+  use:
+    - {value: dwelling, from: "191X", until: "1949~", source: "http://guomoruo.cssn.cn/zjjng/zjjng_jnggk/", note: "of the Yue family, who owned the Darentang pharmacy"}
+    - {value: embassy, from: "1949~", until: "", source: "http://guomoruo.cssn.cn/zjjng/zjjng_jnggk/", note: "of Mongolia; the museum has it and the home of Soong Ching-ling here one after the other between 1949 and 1963"}
+    - {value: dwelling, until: "1978", source: "http://guomoruo.cssn.cn/zjjng/zjjng_jnggk/", note: "of Soong Ching-ling until 1963, then of Guo Moruo"}
+    - {value: memorial museum, from: "1988", source: "https://zh.wikipedia.org/wiki/郭沫若故居", note: "as his former residence; the Guo Moruo Memorial Museum was set up in it in 1994"}
+  access: {value: open, source: "http://guomoruo.cssn.cn/fwzn/fwzn_kfsj/", note: "as read in December 2026: 9:00-16:30, last entry 16:00; 20 yuan, students and visitors from 60 to 64 pay 10, free from 65 and up to 18 (http://guomoruo.cssn.cn/fwzn/fwzn_pwsm/). Groups of ten and more who come free book a week ahead"}
+  season: {value: "open:03/12", source: "http://guomoruo.cssn.cn/fwzn/fwzn_kfsj/", note: "in whole months; shut from 25 December until after the Spring Festival"}
+  season_rule: {value: "Closed on Mondays, and every winter from 25 December until after the Spring Festival", source: "http://guomoruo.cssn.cn/fwzn/fwzn_kfsj/"}
+  visible: something
+  address: "18 Qianhai West Street, Xicheng District, Beijing"
+  website: "http://guomoruo.cssn.cn"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Guo_Moruo_Residence"
+  stood: {from: "191X", source: "http://guomoruo.cssn.cn/zjjng/zjjng_jnggk/", note: "\"the early years of the Republic\""}
+  picture: "Gmrgj 1.JPG"
+kinds:
+  famous-peoples-places: {type: residence}
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Guo_Moruo_Residence"
+  - "https://zh.wikipedia.org/wiki/郭沫若故居"
+  - "http://guomoruo.cssn.cn/zjjng/zjjng_jnggk/"
+  - "http://guomoruo.cssn.cn/fwzn/fwzn_kfsj/"
+  - "http://guomoruo.cssn.cn/fwzn/fwzn_pwsm/"
+  - "https://www.beijing.gov.cn/renwen/rwzyd/qgzdwwbhdw/gmrgj/202210/t20221027_2846148.html"
+unmodelled:
+  - fact: "Guo Moruo lived in this house in Beijing from November 1963 to his death in June 1978"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Soong Ching-ling lived in the house that is now the Guo Moruo Residence in Beijing until 1963"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The last home of Guo Moruo, poet, historian and reader of the oldest Chinese writing, who held high office under Mao. He moved in with his family from another house in the west of the city.
+  His office, sitting room and bedroom, and the writing room of his wife Yu Liqun, are as they were in his life; the side rooms tell of his books and his history.
+  The ground was a garden of Heshen's, then the stables of Prince Gong next door; the houses are of the early Republic.
+  In the front court stands a ginkgo which the family called the mother tree and took along when it moved.
+  A national monument, since 1982 by the museum and since 1988 by the Chinese article.

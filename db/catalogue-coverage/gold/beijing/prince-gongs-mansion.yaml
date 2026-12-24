@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: prince-gongs-mansion
+ids: {wikidata: Q2666344}
+statements:
+  name: Prince Gong's Mansion
+  alias: [Prince Gong's Residence, Prince Kung's Mansion, Prince Kung's Palace Museum, 恭王府, Gongwangfu]
+  shape: area
+  location: {lat: 39.93664, lon: 116.37986}
+  placed_in: China > Beijing
+  within: {value: shichahai, source: "https://en.wikipedia.org/wiki/Shichahai"}
+  construction:
+    - {from: "1777", until: "1788~", source: "https://en.wikipedia.org/wiki/Prince_Gong's_Mansion", note: "for Heshen; the Chinese article has the part of the princess, his daughter-in-law, begun in 1780 and finished in the main in 1788"}
+  use:
+    - {value: residence of a minister and a princess, from: "1777~", until: "1799", source: "https://en.wikipedia.org/wiki/Prince_Gong's_Mansion", note: "of Heshen, until he was made to die and his goods were seized"}
+    - {value: "prince's residence", from: "1799", until: "1920~", source: "https://zh.wikipedia.org/wiki/恭王府", note: "of Yonglin, Prince Qing; from 1852 of Yixin, Prince Gong, whose grandson Puwei pledged it to a Catholic order, in 1921 by the English article"}
+    - {value: university, from: "1937", until: "1951", source: "https://zh.wikipedia.org/wiki/恭王府", note: "the Catholic Fu Jen University, which bought it in 1937; the English article has the priests sent out of the country in 1951"}
+    - {value: "schools, offices, a factory and homes", from: "1950", until: "2006", source: "https://zh.wikipedia.org/wiki/恭王府", note: "an art school, a maker of air conditioners, a kindergarten and 121 households among them; the last to leave, a music school, went in October 2006, by the museum (https://www.pgm.org.cn/pgm/guans/201808/be192d1cd37445199c924872fd7fcd53.shtml)"}
+    - {value: museum, from: "1988", source: "https://zh.wikipedia.org/wiki/恭王府", note: "the garden from 1988 by the museum too, by the English article from November 1996; the house with it from August 2008, on the 20th by the Chinese article and on the 24th by the English one"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/lifeintheoldcity/202611/t20261110_4939976.html", note: "as of November 2026: 8:00-17:00, last entry 16:10; 40 yuan, reduced 15. The museum's own page, of July 2023, has it open at 8:30 and half the price for ages 7 to 18, for students and from 60, young foreigners too, free up to 6 or 1.2 m, and booking by name on its site from ten days ahead; those with a passport fetch the ticket at the desk (https://www.pgm.org.cn/pgm/pwfw/202307/3cbdbeee2c9d4c6584c6a8afbab7b21a.shtml)"}
+  season_rule: {value: "Closed on Mondays, except public holidays", source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/lifeintheoldcity/202611/t20261110_4939976.html"}
+  visible: something
+  address: "17 Qianhai West Street, Xicheng District, Beijing"
+  website: "https://www.pgm.org.cn"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Prince_Gong's_Mansion"
+  stood: {from: "1777", source: "https://en.wikipedia.org/wiki/Prince_Gong's_Mansion", note: "the year the article has for the whole; the part of the princess is later"}
+  picture: "2014.08.17.163232 Prince Gong's Mansion Beijing.jpg"
+  outline: {osm: way/26514871}
+kinds:
+  historic-houses: {}
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Prince_Gong's_Mansion"
+  - "https://zh.wikipedia.org/wiki/恭王府"
+  - "https://en.wikipedia.org/wiki/Shichahai"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/lifeintheoldcity/202611/t20261110_4939976.html"
+  - "https://www.pgm.org.cn/pgm/pwfw/202307/3cbdbeee2c9d4c6584c6a8afbab7b21a.shtml"
+  - "https://www.pgm.org.cn/pgm/guans/201808/e609e9da4c964d0392e46231cc6d3cea.shtml"
+  - "https://www.pgm.org.cn/pgm/guans/201808/be192d1cd37445199c924872fd7fcd53.shtml"
+unmodelled:
+  - fact: "Heshen lived in Prince Gong's Mansion in Beijing until 1799, and Yixin, Prince Gong, from 1852"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  One of the best kept princes' mansions of Beijing: three rows of courtyards in the south, a two-storey building 160 m long across their end, and a garden with ponds and rocks behind it. About 6 ha, half of it garden.
+  Heshen, the favourite of Qianlong, is remembered as the most corrupt official of China. The next emperor took his house and his life in 1799.
+  In the garden stands a stone with the character fu, luck, after the hand of the Kangxi Emperor. The garden has an opera house of its own, where kunqu
+  is sung and the guqin played around the second Saturday of June.
+  By the museum it took 28 years, from 1978, to move out all who had come to live and work in it.
+  A national monument since 1982; the World Monuments Fund had it on its list of places at risk in 2018.

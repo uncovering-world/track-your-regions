@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cycling-the-hutongs
+statements:
+  name: Cycling the hutongs
+  alias: [Hutong bike tour, 胡同骑行]
+  shape: none
+  is_class: true
+  placed_in: {value: China > Beijing, source: "https://www.beijing.gov.cn/renwen/rwzyd/xltj/202408/t20240819_3776802.html"}
+  held_at:
+    - {value: hutongs, source: "https://www.travelchinaguide.com/cityguides/beijing/hutong/hutongtour.htm"}
+    - {value: shichahai, source: "https://www.beijing.gov.cn/renwen/rwzyd/xltj/202408/t20240819_3776802.html"}
+  access: {value: open, source: "https://www.travelchinaguide.com/cityguides/beijing/hutong/hutongtour.htm", note: "as of April 2026 bicycles are let at Qianhai Lake, in Banchang Hutong and in Qianmen Street; no page read names a price. Shared bicycles stand all over the city (https://en.wikivoyage.org/wiki/Beijing)"}
+  picture: {rule: "people riding bicycles for pleasure in a hutong of Beijing", note: "no fitting picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.beijing.gov.cn/renwen/rwzyd/xltj/202408/t20240819_3776802.html"
+  - "https://www.travelchinaguide.com/cityguides/beijing/hutong/hutongtour.htm"
+  - "https://en.wikivoyage.org/wiki/Beijing"
+  - "https://en.wikivoyage.org/wiki/Beijing/Dongcheng"
+unmodelled:
+  - fact: "one cycles through any of the lanes of old Beijing"
+    class: one-of-many-places
+    missing: "an activity done at an open set of places; held_at states its venues whole"
+notes: |
+  A guide finds a bicycle handy in the narrow lanes, and free to change its way; a walk through them takes at least half a day.
+  In August 2024 the city's tourism office laid out ten routes for night rides, one of them called a ramble through the hutongs. The opening ride went from the square of the Drum and Bell Towers past the Lama Temple, the Imperial Academy,
+  Ghost Street and Shichahai.
+  Wikivoyage advises to keep to the hutongs and the cycle lanes, and to watch for minibikes from behind, for cars that turn right across the lane and for people stepping out.

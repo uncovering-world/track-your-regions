@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: soong-ching-ling-residence
+ids: {wikidata: Q4165410}
+statements:
+  name: Former Residence of Soong Ching-ling
+  alias: [Soong Ching Ling Former Residence, Song Qingling Residence, 宋庆龄故居, 北京宋庆龄故居, Song Qingling Guju]
+  shape: area
+  location: {lat: 39.94432, lon: 116.37688}
+  placed_in: China > Beijing
+  within: {value: shichahai, source: "https://en.wikipedia.org/wiki/Former_residence_of_Soong_Ching-ling"}
+  construction:
+    - {from: "1791", until: "", source: "https://en.wikipedia.org/wiki/Former_residence_of_Soong_Ching-ling", note: "the garden for Yongxing, Prince Cheng, beside an older house"}
+    - {until: "1962", source: "https://en.wikipedia.org/wiki/Former_residence_of_Soong_Ching-ling", note: "the two-storey house she lived in, in the old style, and the rest of the garden done up"}
+    - {from: "2007-05-29", until: "2009", source: "https://en.wikipedia.org/wiki/Former_residence_of_Soong_Ching-ling", note: "the store for her things, with the exhibition of her life on its ground floor"}
+  maker:
+    - {value: Beijing Architectural Design and Research Institute, role: architect, source: "https://zh.wikipedia.org/wiki/北京宋庆龄故居", note: "the house of 1962"}
+    - {value: Beijing No. 5 Architectural Engineering Company, role: builder, source: "https://zh.wikipedia.org/wiki/北京宋庆龄故居", note: "the house of 1962"}
+  use:
+    - {value: "garden of princes' mansions", from: "1791", until: "1949", source: "https://en.wikipedia.org/wiki/Former_residence_of_Soong_Ching-ling", note: "of the Princes Cheng, from 1888 of the Princes Chun, the family of Puyi, the last emperor; sold in 1949 to a school of the ministry of heavy industry"}
+    - {value: dwelling, from: "1963-04", until: "1981-05-29", source: "https://www.sql.org.cn/gjjj/", note: "of Soong Ching-ling"}
+    - {value: memorial museum, from: "1982-05-29", source: "https://www.sql.org.cn/gjjj/"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/lifeintheoldcity/202611/t20261110_4939993.html", note: "as of November 2026: 9:00-17:00, tickets until 16:20, the rooms are cleared from 16:50; 20 yuan"}
+  season_rule: {value: "Closed on Mondays", source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/lifeintheoldcity/202611/t20261110_4939993.html"}
+  visible: something
+  address: "46 Houhai Beiyan, Xicheng District, Beijing"
+  website: "https://www.sql.org.cn"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Former_residence_of_Soong_Ching-ling"
+  stood: {from: "1791~", source: "https://en.wikipedia.org/wiki/Former_residence_of_Soong_Ching-ling", note: "the garden and its halls; her house is of 1962. The museum takes the place back to the mansion of Mingzhu under Kangxi, and has the two-storey tower on the south shore of the lake as of the Ming"}
+  picture: "Sqlgj men.JPG"
+  outline: {osm: way/30835241}
+kinds:
+  famous-peoples-places: {type: residence}
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Former_residence_of_Soong_Ching-ling"
+  - "https://zh.wikipedia.org/wiki/北京宋庆龄故居"
+  - "https://www.sql.org.cn/gjjj/"
+  - "https://www.sql.org.cn/yyfw/cgzl/"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/lifeintheoldcity/202611/t20261110_4939993.html"
+unmodelled:
+  - fact: "Soong Ching-ling lived in this house in Beijing from April 1963 to her death on 29 May 1981"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The house of the widow of Sun Yat-sen, who became vice-president of the People's Republic and, in her last days, its honorary president. It stands in what was a prince's garden on the
+  north shore of Houhai, with a lake of its own, covered walks and trees of centuries.
+  She had long put off having a house built for her; Zhou Enlai settled on this garden.
+  Her drawing room, dining room, kitchen, study and the bedroom in which she also worked are kept as they were. An exhibition of over 300 things tells her life.
+  A crab apple in the garden is among the ten finest trees of the city.
+  A national monument since 1982. She had another house in Shanghai.

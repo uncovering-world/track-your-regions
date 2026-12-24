@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hutong-cooking-class
+statements:
+  name: Hutong cooking class
+  alias: [Dumpling making class in a hutong, Chinese cooking class in Beijing]
+  shape: none
+  is_class: true
+  placed_in: {value: China > Beijing, source: "https://www.chinahighlights.com/day-tours/beijing/3-hour-hutong-dumpling-cooking-class.htm"}
+  held_at:
+    - {value: hutongs, source: "https://www.chinahighlights.com/day-tours/beijing/3-hour-hutong-dumpling-cooking-class.htm", note: "at a family's home in a lane near the Forbidden City"}
+    - {value: nanluoguxiang, source: "https://en.wikivoyage.org/wiki/Beijing/Dongcheng", note: "a few places round it"}
+  access: {value: open, source: "https://www.chinahighlights.com/day-tours/beijing/3-hour-hutong-dumpling-cooking-class.htm", note: "by booking; the dumpling class read in December 2026 costs from 88 US dollars a person and is in English"}
+  picture: {rule: "visitors making dumplings with a cook in a courtyard house of Beijing", note: "no fitting picture of it was found on Commons in December 2026"}
+kinds:
+  food-experiences: {}
+sources:
+  - "https://www.chinahighlights.com/day-tours/beijing/3-hour-hutong-dumpling-cooking-class.htm"
+  - "https://en.wikivoyage.org/wiki/Beijing"
+  - "https://en.wikivoyage.org/wiki/Beijing/Dongcheng"
+  - "https://en.wikivoyage.org/wiki/Beijing/Gulou"
+unmodelled:
+  - fact: "Several schools and families in the hutongs of Beijing give cooking classes"
+    class: one-of-many-places
+    missing: "an open set of hosts; held_at would have to state it whole, and the hosts have no file"
+notes: |
+  A few hours at a cook's home in the old lanes. The dumpling class of China Highlights meets at 17:30, shops at a local market, cooks from 18:00 to 19:00 and then eats what it has made.
+  Wikivoyage names Hutong Cuisine near Nanluoguxiang, run by an English-speaking chef in a small house: small classes, a market tour if one likes, and booking needed. It names Black Sesame Kitchen and The Hutong too, both in courtyard lanes of Dongcheng.

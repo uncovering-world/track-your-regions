@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shichahai
+ids: {wikidata: Q1136851}
+statements:
+  name: Shichahai
+  alias: [什刹海, Shichahai lakes]
+  shape: area
+  location: {lat: 39.93802, lon: 116.38706}
+  placed_in: China > Beijing
+  part_of: {value: grand-canal, role: component, source: "https://zh.wikipedia.org/wiki/什刹海", note: "the lakes, as the canal's stretch in the west of the old city; the article speaks of the national monument Grand Canal, listed in 2013. The article on the Tonghui River has them in the World Heritage property (https://zh.wikipedia.org/wiki/通惠河), and Beijing Daily calls the lakes the northern end of the World Heritage property (https://news.bjd.com.cn/2026/03/14/11630716.shtml)"}
+  construction:
+    - {from: "1285", until: "", source: "https://zh.wikipedia.org/wiki/万宁桥", note: "the Wanning Bridge in stone, in place of a wooden one"}
+    - {from: "2000", until: "2000-12", source: "https://zh.wikipedia.org/wiki/金锭桥", note: "the Jinding Bridge of three arches, where the water leaves the front lake; the bed of the Yuhe below it was opened again with it"}
+    - {from: "2010-12", until: "2011-07", source: "https://zh.wikipedia.org/wiki/银锭桥", note: "the Yinding Bridge between the front and the rear lake, pulled down and built anew; it had been rebuilt in 1984 and widened in 1989"}
+  use:
+    - {value: canal harbour, from: "1293", until: "", source: "https://zh.wikipedia.org/wiki/通惠河", note: "the end of the Grand Canal, once the Tonghui River was dug; under the Ming the waterways ran less well and the lakes became a place to stroll (https://www.travelchinaguide.com/attraction/beijing/shichahai.htm)"}
+    - {value: nightlife district, from: "200X", source: "https://en.wikipedia.org/wiki/Houhai", note: "houses on the shore of Houhai turned into bars, cafes and restaurants from the early 2000s"}
+  access: {value: open, source: judgement, note: "public streets and shores, open at any time; for the boats, from March to autumn, and for the ice in January one pays"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shichahai"
+  founded: {from: "12XX", source: "https://zh.wikipedia.org/wiki/什刹海", note: "the lanes round the lakes took shape under the Yuan; the English article takes the area back to the Jin"}
+  picture: "Beijing Shichahai 1.jpg"
+  outline: [{osm: relation/11518929}, {osm: relation/409777}, {osm: relation/12746173}]
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Shichahai"
+  - "https://zh.wikipedia.org/wiki/什刹海"
+  - "https://de.wikipedia.org/wiki/Shichahai"
+  - "https://en.wikipedia.org/wiki/Houhai"
+  - "https://zh.wikipedia.org/wiki/银锭桥"
+  - "https://zh.wikipedia.org/wiki/万宁桥"
+  - "https://zh.wikipedia.org/wiki/金锭桥"
+  - "https://zh.wikipedia.org/wiki/通惠河"
+  - "https://zh.wikipedia.org/wiki/烟袋斜街"
+  - "https://zh.wikipedia.org/wiki/后海_(北京)"
+  - "https://de.wikipedia.org/wiki/Houhai"
+  - "https://www.travelchinaguide.com/attraction/beijing/shichahai.htm"
+  - "https://news.bjd.com.cn/2026/03/14/11630716.shtml"
+unmodelled: []
+notes: |
+  Three lakes in a row north of Beihai Park, with willows, old lanes, temples and princes' mansions round them: Qianhai, the front lake, Houhai, the
+  rear and largest one, and Xihai, the western. The name is that of the ten temples round the water, by the Chinese article. The scenic area is 147 ha, the
+  water about 34; the city named it a historical and cultural scenic area in 1992.
+  Kublai Khan's planners set the axis of their new capital by these lakes, so that people say the Shichahai was there before Beijing. The boats of the Grand Canal
+  ended here.
+  The Yinding Bridge, named after the shape of a silver ingot, is the old place to see the Western Hills from. The Wanning Bridge, east of the front
+  lake, is on the Central Axis and belongs to both World Heritage properties; until 2000 all but its railings was buried.
+  Yandai Xiejie, a slanting lane of 232 m near the Drum Tower, once sold pipes and tobacco and now clothes and crafts. Prince Gong's Mansion and the homes
+  of Guo Moruo and Soong Ching-ling are close by.

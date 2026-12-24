@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zhihua-temple
+ids: {wikidata: Q197781}
+statements:
+  name: Zhihua Temple
+  alias: [Temple of Wisdom Attained, Temple of Cultivated Wisdom, Beijing Cultural Exchange Museum, 智化寺, 北京文博交流馆, Zhihua Si]
+  shape: area
+  location: {lat: 39.91611, lon: 116.42583}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1443", until: "1444", source: "https://zh.wikipedia.org/wiki/智化寺"}
+  use:
+    - {value: Buddhist temple, from: "1444", until: "", source: "https://zh.wikipedia.org/wiki/智化寺", note: "first the family temple of the eunuch Wang Zhen; lodgers filled it by the 1930s, and the city moved them out in 1955. No page read says when the monks' service ended"}
+    - {value: museum, from: "1992", source: "https://zh.wikipedia.org/wiki/智化寺", note: "the Beijing Cultural Exchange Museum"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/templesandancientpagodas/202611/t20261110_4940156.html", note: "as of November 2026: 9:00-17:00, last entry 16:30; 20 yuan. No booking needed, by a page of January 2025. The temple's music is played daily at 10:00 and 15:00, by a page of May 2025 (https://news.bjd.com.cn/2025/05/10/11159497.shtml)"}
+  season_rule: {value: "Closed on Mondays, public holidays aside", source: "https://news.bjd.com.cn/2025/01/04/11025076.shtml"}
+  closure: {from: "2024-06", until: "2025-01~", source: "https://news.bjd.com.cn/2025/01/04/11025076.shtml", note: "for works against fire"}
+  visible: something
+  not_in_worship: {source: "https://news.bjd.com.cn/2025/01/04/11025076.shtml", note: "a museum in the houses of the temple; no page read says since when no monks live and pray here"}
+  address: "5 Lumicang Hutong, Dongcheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zhihua_Temple"
+  stood: {from: "1444", source: "https://zh.wikipedia.org/wiki/智化寺"}
+  picture: "北京智化寺智化殿2021 (1).jpg"
+  outline: {osm: way/40542154}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Zhihua_Temple"
+  - "https://zh.wikipedia.org/wiki/智化寺"
+  - "https://de.wikipedia.org/wiki/Zhihua-Tempel"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/templesandancientpagodas/202611/t20261110_4940156.html"
+  - "https://news.bjd.com.cn/2025/01/04/11025076.shtml"
+  - "https://news.bjd.com.cn/2025/05/10/11159497.shtml"
+unmodelled: []
+notes: |
+  A temple of the Ming with black-glazed roofs, put up by the powerful eunuch Wang Zhen, which has kept its wooden halls while most of its age in Beijing were lost.
+  Its music came from the court in 1446 and has been handed on from monk to pupil since, on pipes, mouth organs, flutes, gongs and drums, written in an old Chinese notation. When only old monks knew it, six village boys
+  from Qujiaying in Hebei came to learn it in December 1991; they are the 27th generation. It is on the national list of living heritage since 2006.
+  In the hall of the sutras stands an eight-sided case for the scriptures over 4 m high, the only one of the Ming in the city. The monks sold two carved ceilings to America in the 1930s; they are in the Philadelphia Museum of Art and the Nelson museum.
+  The upper hall, Wanfo Ge, has little Buddhas over all its walls, 9,999 by tradition.
+  Foreign troops pulled down part of the temple in 1900, and of its three rows of courts the middle one is left. The Buddhas of the main hall went to Dajue Temple in the Western Hills in 1972.
+  Wang Zhen led the emperor into the disaster of Tumu and died there in 1449; his statue stood here until Qianlong let it be broken up in 1742.
+  A national monument since 1961.

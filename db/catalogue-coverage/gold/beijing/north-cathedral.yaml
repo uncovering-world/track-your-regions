@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: north-cathedral
+ids: {wikidata: Q2032749}
+statements:
+  name: North Cathedral
+  alias: [Church of the Saviour, Xishiku Church, Xishiku Cathedral, Beitang, 西什库天主堂, 北堂, 救世主堂]
+  shape: point
+  location: {value: {lat: 39.92389, lon: 116.3725}, source: "https://en.wikipedia.org/wiki/Church_of_the_Saviour,_Beijing", note: "the Chinese article has a point some 500 m further east, taken from Google Maps, whose map of China is shifted"}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1886~", until: "1888", source: "https://english.beijing.gov.cn/beijinginfo/facts/religion/202008/t20200828_1993089.html", note: "on this spot, with the bishop's house; the English article has the front of 1890"}
+  maker:
+    - {value: Alphonse Favier, role: architect, source: "https://en.wikipedia.org/wiki/Church_of_the_Saviour,_Beijing", note: "the missionary who became bishop"}
+    - {value: Alphonse De Moerloose, role: architect, source: "https://en.wikipedia.org/wiki/Church_of_the_Saviour,_Beijing", note: "the decoration inside, finished in 1909"}
+  use:
+    - {value: Catholic church, from: "1888", until: "1958~", source: "https://zh.wikipedia.org/wiki/西什库天主堂", note: "the bishop's seat; handed over to the state in 1958"}
+    - {value: school, until: "1985", source: "https://zh.wikipedia.org/wiki/西什库天主堂", note: "in the Cultural Revolution and after"}
+    - {value: Catholic church, from: "1985-12-24", source: "https://zh.wikipedia.org/wiki/西什库天主堂", note: "of the official Church; the cathedral again since the repairs that ended in 2018"}
+  access: {value: open, source: "https://de.wikipedia.org/wiki/Erlöserkirche_(Peking)", note: "daily 8:00-11:00 and 14:00-17:00 by the German article, which gives no date; no page of the church was read, nor one that gives the hours of Mass or how to dress"}
+  closure: {from: "2016-08", until: "2018-08-11", source: "https://english.beijing.gov.cn/beijinginfo/facts/religion/202008/t20200828_1993089.html", note: "the whole church under repair; the page says it was restored for use on that day"}
+  visible: something
+  not_in_worship: {from: "1958~", until: "1985-12-24", source: "https://zh.wikipedia.org/wiki/西什库天主堂", note: "handed over to the state in 1958, a school in the Cultural Revolution, and opened again on that day; no page read names the last Mass"}
+  address: "33 Xishiku Street, Xicheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Church_of_the_Saviour,_Beijing"
+  founded: {from: "1703-02-09", source: "https://en.wikipedia.org/wiki/Church_of_the_Saviour,_Beijing", note: "opened by the French Jesuits at another place, Canchikou"}
+  stood: {from: "1888", source: "https://english.beijing.gov.cn/beijinginfo/facts/religion/202008/t20200828_1993089.html"}
+  picture: "西什库教堂2019.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/Church_of_the_Saviour,_Beijing"
+  - "https://zh.wikipedia.org/wiki/西什库天主堂"
+  - "https://de.wikipedia.org/wiki/Erlöserkirche_(Peking)"
+  - "https://english.beijing.gov.cn/beijinginfo/facts/religion/202008/t20200828_1993089.html"
+unmodelled: []
+notes: |
+  A white Gothic church with eleven spires on a Chinese terrace with marble rails, between two yellow-roofed pavilions with the emperor's stone tablets: France and China on one plot. It is about 31 m high and holds some 2,000 people; the bishop's house stands in the yard to its west.
+  The Kangxi Emperor gave the Jesuits the land of the first church, at Canchikou beside the palace lakes, after two of them had cured him of an illness. The state seized that church in 1827 and gave it back after the
+  Second Opium War; a tall Gothic one took its place in 1864. As its towers looked into the palace, the court paid for a new church here; by another account it wanted the ground for its lake gardens.
+  From mid-June to 16 August 1900 over 3,000 people, most of them Chinese Catholics, held out in it against the Boxers and the troops of the court, with 41 French and Italian marines. About 400 died, many of them
+  children killed by mines dug under the walls.
+  The church was badly damaged and was repaired with money the court had to pay after the war.
+  In 1958 its library went to the national one; the great organ by Cavaille-Coll was taken away in 1965 and lost.
+  The text of the Chinese article gives the address as no. 27, its box as no. 33. A national monument since 2006.

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: deshengmen
+ids: {wikidata: Q1200624}
+statements:
+  name: Deshengmen
+  alias: [Gate of Virtuous Triumph, Deshengmen Arrow Tower, 德胜门, 德胜门箭楼]
+  shape: point
+  location: {lat: 39.94846, lon: 116.37337}
+  placed_in: China > Beijing
+  construction:
+    - {until: "1371", source: "https://zh.wikipedia.org/wiki/德胜门_(北京)", note: "the gate, when the north wall was moved south"}
+    - {from: "1436", until: "1439", source: "https://zh.wikipedia.org/wiki/德胜门_(北京)", note: "gate tower, arrow tower and barbican; the English article has 1437"}
+    - {from: "1679", until: "", source: "https://zh.wikipedia.org/wiki/德胜门_(北京)", note: "both towers rebuilt after an earthquake"}
+    - {until: "1992", source: "https://zh.wikipedia.org/wiki/德胜门_(北京)", note: "the Zhenwu Temple in the yard of the barbican, built anew"}
+  use:
+    - {value: city gate, from: "1371", until: "", source: "https://zh.wikipedia.org/wiki/德胜门_(北京)"}
+    - {value: museum, from: "1993-10-28", source: "https://zh.wikipedia.org/wiki/德胜门_(北京)", note: "of old coins, in the rebuilt Zhenwu Temple of the barbican; the arrow tower itself was opened to visitors after the repairs of the 1980s"}
+  access: {value: open, source: "https://r.visitbeijing.com.cn/museum/85", note: "the coin museum, as read in December 2026: 9:00-16:00. The page names no price. A repair of the arrow tower stands in Beijing's plan for 2026 to 2030 (https://news.bjd.com.cn/2026/10/28/12009120.shtml), with no date"}
+  season_rule: {value: "Closed on Mondays", source: "https://r.visitbeijing.com.cn/museum/85"}
+  visible: something
+  address: "Deshengmen Bridge, northern Second Ring Road, Xicheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Deshengmen"
+  stood: {from: "1439", source: "https://zh.wikipedia.org/wiki/德胜门_(北京)", note: "the arrow tower, all that is left; the gate itself is of 1371"}
+  picture: "Deshengmen Northeast View2022.jpg"
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Deshengmen"
+  - "https://zh.wikipedia.org/wiki/德胜门_(北京)"
+  - "https://de.wikipedia.org/wiki/Deshengmen"
+  - "https://r.visitbeijing.com.cn/museum/85"
+  - "https://news.bjd.com.cn/2026/10/28/12009120.shtml"
+unmodelled: []
+notes: |
+  The arrow tower of the northern gate through which the armies marched out; they came home by the Andingmen. One of the few pieces of the Inner City's fortifications left, 31.9 m high with its base, with 82 openings for
+  archers in four floors.
+  In 1449 Yu Qian held the city from here, and at the end of the Ming the rebel army of Li Zicheng came in by it.
+  The barbican went for a railway in 1915, but for a piece of its wall west of the arrow tower; the gate tower was pulled down in 1921 because its beams were rotten, its platform in 1955 and the walls in the 1960s for the underground.
+  The arrow tower was hurt by the soldiers of 1900 and mended in 1902, mended again in 1951, hurt by the earthquake of 1976 and put in order from 1979 to 1982.
+  Buses to the Great Wall at Badaling start at its foot.
+  A national monument since 2006.

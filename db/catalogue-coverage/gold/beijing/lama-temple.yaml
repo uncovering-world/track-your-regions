@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lama-temple
+ids: {wikidata: Q692723}
+statements:
+  name: Lama Temple
+  alias: [Yonghe Temple, Yonghegong, Yonghe Lamasery, 雍和宫, Palace of Peace and Harmony]
+  shape: area
+  location: {lat: 39.94709, lon: 116.41092}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1694", until: "", source: "https://zh.wikipedia.org/wiki/雍和宫", note: "the house of Prince Yinzhen, on the ground of an office of the Ming eunuchs; by the English article he moved in in May 1703, and Beijing Evening News has him given the ground when he was made a prince in 1698 (https://news.bjd.com.cn/2025/07/23/11244730.shtml)"}
+    - {from: "1744", until: "1745", source: "https://en.wikipedia.org/wiki/Yonghe_Temple", note: "the middle and eastern part made into a monastery, ordered in 1744; the English article has the statues consecrated in 1745"}
+    - {from: "1748", until: "", source: "https://zh.wikipedia.org/wiki/雍和宫", note: "the Pavilion of Ten Thousand Happinesses, taken down on Jingshan and set up here"}
+    - {until: "1792", source: "https://en.wikipedia.org/wiki/Yonghe_Temple", note: "the stele with Qianlong's Discourse on the Lamas, in four languages"}
+  use:
+    - {value: "prince's residence", from: "1694", until: "1725", source: "https://zh.wikipedia.org/wiki/雍和宫", note: "of Yinzhen, Prince Yong from 1709, who became the Yongzheng Emperor"}
+    - {value: imperial palace, from: "1725", until: "1744", source: "https://zh.wikipedia.org/wiki/雍和宫", note: "a palace for the emperor's stays, under its name of today; Yongzheng's coffin stood in it from 1735, until 1737 by the English article and until 1736 by Beijing Evening News, and the halls got their yellow tiles for it"}
+    - {value: Buddhist monastery, from: "1744", source: "https://zh.wikipedia.org/wiki/雍和宫", note: "of the Gelug school of Tibet"}
+    - {value: museum, from: "1995", source: "https://zh.wikipedia.org/wiki/雍和宫", note: "of the arts of Tibetan Buddhism, inside the working temple"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/templesandancientpagodas/202611/t20261110_4940048.html", note: "as of November 2026: 9:00-16:30 from November to March, tickets until 16:00; 9:00-17:00 from April to October, tickets until 16:30; 25 yuan, reduced 12; children up to 1.2 m free, by travelchinaguide in July 2026 (https://www.travelchinaguide.com/attraction/beijing/yonghe.htm). Booked on the WeChat account 雍和宫游客信众服务, for the morning or the afternoon, by the notice for the Spring Festival of 2026 (https://news.bjd.com.cn/2026/02/06/11569801.shtml); ten days ahead by one of January 2022 (https://www.chinanews.com.cn/cul/2022/01-04/9643795.shtml). Open to everybody, believers and visitors. Bags are checked; the temple gives out incense free, one is asked to burn three sticks at most, not to bring one's own and not to carry a lit one into a hall. No page read tells how to dress"}
+  season_rule: {value: "at the Spring Festival the hours change: in 2026 from 8:30 to 12:30 on the eve of the New Year and from 7:00 to 17:30 on its first day", source: "https://news.bjd.com.cn/2026/02/06/11569801.shtml"}
+  closure:
+    - {from: "1949~", until: "1981-02", source: "https://en.wikipedia.org/wiki/Yonghe_Temple", note: "\"closed for the following 32 years\" after the civil war; the month is the Chinese article's, which has the temple repaired from 1950 to 1952, with abbots in office until August 1965 and none until 1984; a sermon of 1954 was held inside"}
+    - {until: "", source: "https://news.bjd.com.cn/2022/02/28/10048160.shtml", note: "for the Covid epidemic: shut at the Spring Festival of 2022"}
+  visible: something
+  address: "12 Yonghegong Street, Dongcheng District, Beijing"
+  website: {value: "https://www.yonghegong.cn", source: "https://zh.wikipedia.org/wiki/雍和宫", note: "not opened: its site refuses programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yonghe_Temple"
+  founded: {from: "1744", source: "https://en.wikipedia.org/wiki/Yonghe_Temple", note: "as a monastery"}
+  stood: {from: "1694", source: "https://zh.wikipedia.org/wiki/雍和宫", note: "as a prince's house"}
+  picture: "Pavillon des dix mille bonheurs.jpg"
+  outline: {osm: way/24825312}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Yonghe_Temple"
+  - "https://zh.wikipedia.org/wiki/雍和宫"
+  - "https://news.bjd.com.cn/2025/07/23/11244730.shtml"
+  - "https://news.bjd.com.cn/2022/02/28/10048160.shtml"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/templesandancientpagodas/202611/t20261110_4940048.html"
+  - "https://news.bjd.com.cn/2026/02/06/11569801.shtml"
+  - "https://www.chinanews.com.cn/cul/2022/01-04/9643795.shtml"
+  - "https://de.wikipedia.org/wiki/Yonghe-Tempel"
+  - "https://www.travelchinaguide.com/attraction/beijing/yonghe.htm"
+unmodelled:
+  - fact: "The Qianlong Emperor was born in 1711 in the eastern court of the Lama Temple in Beijing, then the house of his father, Prince Yong"
+    class: person-tie
+    missing: "a person's tie to a place, with its date"
+notes: |
+  The largest temple of Tibetan Buddhism in Beijing: five halls one behind the other, the rear ones ever higher, under yellow tiles that were the emperor's own. Monks live and pray here; at the Spring
+  Festival they read the scriptures in the small hours of New Year's Day in the Hall of the Wheel of the Law.
+  Qianlong made his father's palace a monastery to honour him and to bind Tibet and Mongolia to the throne. From 1792 it had a hand in choosing the rebirths of high lamas.
+  Three carvings are its pride: the Maitreya of white sandalwood, the hill of five hundred arhats of red sandalwood, and a niche of golden-thread nanmu.
+  An armed revolt broke out here in 1929. The Dalai Lama and the Panchen Lama preached here in 1954. Zhou Enlai is said to have saved the temple in the Cultural Revolution.
+  The dance of masked monks, the cham, was taken up again in 1987, and at the Laba festival the temple gives out porridge.
+  A national monument since 1961.

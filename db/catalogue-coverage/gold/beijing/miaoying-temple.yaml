@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: miaoying-temple
+ids: {wikidata: Q2298526}
+statements:
+  name: Miaoying Temple
+  alias: [White Dagoba Temple, White Pagoda Temple, White Stupa Temple, Baita Temple, Baitasi, 妙应寺, 白塔寺, 妙应寺白塔]
+  shape: area
+  location: {lat: 39.924, lon: 116.357}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1271", until: "1279", source: "https://zh.wikipedia.org/wiki/妙应寺白塔", note: "the White Dagoba, on the site of a pagoda of the Liao"}
+    - {from: "1272", until: "1288", source: "https://zh.wikipedia.org/wiki/妙应寺", note: "the first temple round it, burnt by lightning in 1368"}
+    - {from: "1457", until: "1468", source: "https://zh.wikipedia.org/wiki/妙应寺", note: "the temple of today, smaller, under its new name; its halls were renewed under the Qing"}
+    - {until: "1998-10", source: "https://english.beijing.gov.cn/beijinginfo/facts/religion/202005/t20200518_1900210.html", note: "the gate and the bell and drum towers built again, after a food market had taken their place in 1969"}
+  maker:
+    - {value: Araniko, role: architect, source: "https://zh.wikipedia.org/wiki/妙应寺白塔", note: "of Nepal, called Anige in Chinese; the White Dagoba"}
+  use:
+    - {value: Buddhist temple, from: "1279~", until: "1965-05", source: "https://zh.wikipedia.org/wiki/妙应寺", note: "Tibetan Buddhist of the Sakya school under the Yuan, Chinese Buddhist under the Ming, Tibetan Buddhist of the Gelug school since the Qing"}
+    - {value: "children's centre and stores", from: "1965-07", until: "", source: "https://zh.wikipedia.org/wiki/妙应寺"}
+    - {value: museum, from: "1980-09-01", source: "https://zh.wikipedia.org/wiki/妙应寺"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/templesandancientpagodas/202611/t20261109_4938763.html", note: "as of November 2026: 9:00-17:00, last entry 16:30; 20 yuan. The dagoba is not climbed"}
+  season_rule: {value: "Closed on Mondays, in July and August on Tuesdays instead", source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/templesandancientpagodas/202611/t20261109_4938763.html"}
+  closure:
+    - {from: "1997-06", until: "1998-10-25", source: "https://english.beijing.gov.cn/beijinginfo/facts/religion/202005/t20200518_1900210.html", note: "under repair"}
+    - {from: "2013", until: "2015-12-06", source: "https://zh.wikipedia.org/wiki/妙应寺", note: "the dagoba under repair, from May by the article and from July by https://news.bjd.com.cn/2023/04/04/10387115.shtml"}
+    - {from: "2019-06", until: "2021-06-10", source: "https://news.bjd.com.cn/2023/04/04/10387115.shtml", note: "the halls under repair; the works ended in December 2020"}
+  visible: something
+  not_in_worship: {from: "1965-05", source: "https://zh.wikipedia.org/wiki/妙应寺", note: "when the Buddhist Association gave it up and lamas ceased to live here; Zhou Enlai wrote in 1972 that it was to be a monument and no temple"}
+  address: "171 Fuchengmen Inner Street, Xicheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Miaoying_Temple"
+  stood: {from: "1279", source: "https://zh.wikipedia.org/wiki/妙应寺白塔", note: "the White Dagoba; the halls are later"}
+  picture: "北京妙应寺白塔2021 (3).jpg"
+  outline: {osm: way/33614641}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Miaoying_Temple"
+  - "https://zh.wikipedia.org/wiki/妙应寺"
+  - "https://zh.wikipedia.org/wiki/妙应寺白塔"
+  - "https://en.wikipedia.org/wiki/Araniko"
+  - "https://zh.wikipedia.org/wiki/阿尼哥"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/templesandancientpagodas/202611/t20261109_4938763.html"
+  - "https://english.beijing.gov.cn/beijinginfo/facts/religion/202005/t20200518_1900210.html"
+  - "https://news.bjd.com.cn/2023/04/04/10387115.shtml"
+  - "https://news.bjd.com.cn/2025/08/10/11265795.shtml"
+unmodelled: []
+notes: |
+  A pagoda of 1096, of a temple of the Liao, stood on the spot before. The White Dagoba is the oldest and largest Tibetan stupa in China, and by the Beijing Daily the only whole relic of the Yuan in the city. It is 51 m high: a white upturned bowl of brick, thirteen rings, and a bronze canopy with 36 little bells.
+  Araniko, an artist from Nepal, was 27 when he began it. A statue of him given by Nepal in 2002 stands before the court of the stupa.
+  In 1978 men repairing the top, which the earthquake of 1976 had damaged, found what Qianlong had put there in 1753: a whole Buddhist canon in 724 cases, a sutra in his own hand, a robe and relics. The Capital Museum keeps them, and part has been shown in the temple.
+  Foreign troops looted the temple in 1900. From 1913 to about 1960 the temple held one of the four great fairs of the city. People still walk round the dagoba in prayer, as was the custom on the 25th day of the 10th month of the lunar calendar.
+  The dagoba is a national monument since 1961. The west side of the grounds is an office of the Buddhist Association since 2013-14; the association asked for the whole temple in 2005 and was refused.
