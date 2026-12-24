@@ -101,3 +101,7 @@ export function groupByPerson(places: readonly Experience[]): PlacesByPerson {
 export function peopleOfKind(places: readonly Experience[]): PlacesByPerson | null {
   return places[0]?.kind_id === FAMOUS_PEOPLES_PLACES_KIND_ID ? groupByPerson(places) : null;
 }
+
+/** Whether a row under a person shows an address read from OpenStreetMap, whose credit the list then carries (ADR-0312). A row under nobody shows no address. */
+export const showsMapAddress = (byPerson: PlacesByPerson | undefined): boolean =>
+  byPerson?.people.some(({ places }) => places.some(({ address }) => address?.from_map === true)) ?? false;

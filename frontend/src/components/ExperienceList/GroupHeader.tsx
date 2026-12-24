@@ -16,6 +16,8 @@ import type { ExperienceGroupLike } from './utils';
 import type { Narrowing, NarrowingOffer } from '../../utils/typeChoices';
 import { typeLabelFor } from '../../utils/experienceTypes';
 import { KnownWorldwideSwitch } from '../shared/KnownWorldwideSwitch';
+import { OsmCreditLink } from '../shared/OsmCreditLink';
+import { showsMapAddress } from '../../utils/personRows';
 
 interface GroupHeaderProps {
   group: ExperienceGroupLike;
@@ -94,29 +96,52 @@ export function GroupHeader({
       )}
     </ListItem>
   );
-  if (!expanded || !offer || !onNarrow || (offer.types.length === 0 && offer.worldwide === null)) return header;
-  const { types, size, worldwide, total, active } = offer;
-  const { type: activeType } = active;
-  const onType = (type: string | null) => onNarrow({ ...active, type });
-  // An open group of several types narrows to one, as Discover's list does (#589):
-  // the rows and the map's pins follow, and the choice resets with the region.
+  const narrows = offer && onNarrow && (offer.types.length > 0 || offer.worldwide !== null);
+  const owesCredit = showsMapAddress(group.byPerson);
+  if (!expanded || (!narrows && !owesCredit)) return header;
   return (
     <Box>
       {header}
-      <Box role="group" aria-label={`Narrow ${group.kindName}`}
-        sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, px: 2, py: 0.75, borderBottom: '1px solid', borderColor: 'divider' }}>
-        <KnownWorldwideSwitch count={worldwide} total={total} checked={active.worldwide} onChange={only => onNarrow({ ...active, worldwide: only })} />
-        {types.length > 0 && <Chip size="small" label={`All ${size}`}
-          variant={activeType === null ? 'filled' : 'outlined'} color={activeType === null ? 'primary' : 'default'}
-          onClick={() => onType(null)} aria-pressed={activeType === null} />}
-        {types.map(choice => (
-          <Chip key={choice.type} size="small" label={`${typeLabelFor(kindId, choice.type)} ${choice.count}`}
-            variant={activeType === choice.type ? 'filled' : 'outlined'}
-            color={activeType === choice.type ? 'primary' : 'default'}
-            onClick={() => onType(activeType === choice.type ? null : choice.type)}
-            aria-pressed={activeType === choice.type} />
-        ))}
-      </Box>
+      {narrows && <GroupNarrowing kindName={group.kindName} kindId={kindId} offer={offer} onNarrow={onNarrow} />}
+      {/* Once over the rows, which show the addresses the map gave (ADR-0312, ADR-0059). */}
+      {owesCredit && (
+        <Typography variant="caption" color="text.secondary" component="div" sx={{ px: 2, py: 0.5 }}>
+          <OsmCreditLink />
+        </Typography>
+      )}
+    </Box>
+  );
+}
+
+interface GroupNarrowingProps {
+  kindName: string;
+  kindId: number | null;
+  offer: NarrowingOffer;
+  onNarrow: (to: Narrowing) => void;
+}
+
+/**
+ * An open group of several types narrows to one, as Discover's list does (#589):
+ * the rows and the map's pins follow, and the choice resets with the region.
+ */
+function GroupNarrowing({ kindName, kindId, offer, onNarrow }: GroupNarrowingProps) {
+  const { types, size, worldwide, total, active } = offer;
+  const { type: activeType } = active;
+  const onType = (type: string | null) => onNarrow({ ...active, type });
+  return (
+    <Box role="group" aria-label={`Narrow ${kindName}`}
+      sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, px: 2, py: 0.75, borderBottom: '1px solid', borderColor: 'divider' }}>
+      <KnownWorldwideSwitch count={worldwide} total={total} checked={active.worldwide} onChange={only => onNarrow({ ...active, worldwide: only })} />
+      {types.length > 0 && <Chip size="small" label={`All ${size}`}
+        variant={activeType === null ? 'filled' : 'outlined'} color={activeType === null ? 'primary' : 'default'}
+        onClick={() => onType(null)} aria-pressed={activeType === null} />}
+      {types.map(choice => (
+        <Chip key={choice.type} size="small" label={`${typeLabelFor(kindId, choice.type)} ${choice.count}`}
+          variant={activeType === choice.type ? 'filled' : 'outlined'}
+          color={activeType === choice.type ? 'primary' : 'default'}
+          onClick={() => onType(activeType === choice.type ? null : choice.type)}
+          aria-pressed={activeType === choice.type} />
+      ))}
     </Box>
   );
 }

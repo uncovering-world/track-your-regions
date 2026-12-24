@@ -40,8 +40,8 @@ const VIENNA = [
     life('Q77204', 'Joseph Freiherr von Eichendorff', 1810, 1812, 'German poet and novelist'),
   ]),
   place(3, 'Franz Schubert: lived here', [schubert(1822, 1823)]),
-  place(4, 'Franz Schubert: lived here', [schubert(1801, 1808)]),
-  place(5, 'Sigmund Freud: spent time here', undefined, { person_known_worldwide: true }),
+  place(4, 'Franz Schubert: lived here', [schubert(1801, 1808)], { address: { text: 'Säulengasse 3', from_map: true } }),
+  place(5, 'Sigmund Freud: spent time here', undefined, { person_known_worldwide: true, address: { text: 'Berggasse 19', from_map: true } }),
 ];
 
 const visits = vi.hoisted(() => ({ ticked: new Set<number>(), mark: vi.fn(), select: (() => {}) as (id: number | null) => void }));
@@ -68,7 +68,9 @@ vi.mock('../../hooks/useRegionLocations', () => ({
 }));
 vi.mock('../../hooks/useExperienceCardReady', () => ({ useExperienceCardReady: () => true }));
 vi.mock('../../hooks/useNewBadgeImpressions', () => ({ useNewBadgeImpressions: () => {} }));
-vi.mock('./ExperienceExpandedDetails', () => ({ ExperienceExpandedDetails: () => <div data-testid="card" /> }));
+vi.mock('./ExperienceExpandedDetails', () => ({
+  ExperienceExpandedDetails: ({ addressInRow }: { addressInRow?: boolean }) => <div data-testid="card">{addressInRow && 'address in the row'}</div>,
+}));
 vi.mock('../shared/lazyVisitTrips', () => ({ LazyVisitDateLine: () => null, LazyVisitRemovedLine: () => null }));
 vi.mock('../shared/lazyCurationDialogs', () => ({
   LazyAddExperienceDialog: () => null, LazyCurationDialog: () => null, LazyPinCorrectionDialog: () => null, LazyWorkPreviewDialog: () => null,
@@ -136,12 +138,25 @@ describe('the list by the person', () => {
       'Franz GrillparzerAustrian dramatist and poet',
       'Lived here, 1812–1813',
       'Franz SchubertAustrian composer2 places',
-      'Lived here, 1801–1808',
+      // Its address first, where the place has one (ADR-0312).
+      'Säulengasse 3Lived here, 1801–1808',
       'Lived here, 1822–1823',
       'Joseph Freiherr von EichendorffGerman poet and novelist',
       'Lived here, 1810–1812',
       `Sigmund Freud: spent time here${BADGE}`,
     ]);
+  });
+
+  it('credits the map once for the addresses it gave, while the group is open and shows one', () => {
+    show();
+    const credits = () => screen.queryAllByRole('link', { name: '© OpenStreetMap contributors' });
+    expect(credits()).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${FAMOUS}`) }));
+    expect(credits()).toHaveLength(0);
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${FAMOUS}`) }));
+    // Narrowed to Einstein, whose place has no address, the list shows nothing of the map's.
+    fireEvent.click(screen.getByRole('checkbox', { name: /known worldwide/ }));
+    expect(credits()).toHaveLength(0);
   });
 
   it('folds the places of a person with several, and heads those of one with no control', () => {
@@ -158,7 +173,7 @@ describe('the list by the person', () => {
     expect(screen.getByRole('heading', { name: 'Albert Einstein' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /^Albert Einstein/ })).not.toBeInTheDocument();
     // A row's own control says whose place it is and when, alike for no two of them.
-    expect(screen.getByRole('button', { name: 'Open Franz Schubert: lived here, 1801–1808' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open Franz Schubert: lived here, 1801–1808, Säulengasse 3' })).toBeInTheDocument();
   });
 
   it('counts and ticks a place of two people once, on both of its rows', () => {
@@ -189,6 +204,18 @@ describe('the list by the person', () => {
     // And a click on the open row closes it.
     fireEvent.click(screen.getByText(/1812–1813/));
     expect(screen.queryByTestId('card')).not.toBeInTheDocument();
+  });
+
+  it('tells the card its row says the address, and only where it does (ADR-0312)', () => {
+    show();
+    fireEvent.click(screen.getByText('Säulengasse 3'));
+    expect(screen.getByTestId('card')).toHaveTextContent('address in the row');
+    // Opened by what they did there: that place has no address in the row.
+    fireEvent.click(screen.getByText('Lived here, 1822–1823'));
+    expect(screen.getByTestId('card')).toBeEmptyDOMElement();
+    // Under nobody a row is titled by the place's name, whatever address it has.
+    fireEvent.click(screen.getByText(/Sigmund Freud/));
+    expect(screen.getByTestId('card')).toBeEmptyDOMElement();
   });
 
   it('opens a folded person for a place chosen on the map', () => {

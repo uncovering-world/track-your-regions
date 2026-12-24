@@ -25,6 +25,18 @@ describe('PlaceMapCredit', () => {
     expect(render(<PlaceMapCredit details={named('living', 'place=city')} />).container).toBeEmptyDOMElement();
   });
 
+  it('credits a place whose address is the map\'s once, beside its extent or alone, and not one whose address is not (ADR-0312)', () => {
+    const at = (address: ExperienceDetail['address'], area_km2: number | null = null) =>
+      ({ ...place('Q1', { source_id: 6, external_id: 'Q1' }), address, area_km2 });
+    const fromMap = { text: 'Säulengasse 3', from_map: true as const };
+    for (const details of [at(fromMap), at(fromMap, 0.02)]) {
+      const card = render(<PlaceMapCredit details={details} />);
+      expect(card.getAllByRole('link', { name: '© OpenStreetMap contributors' })).toHaveLength(1);
+      card.unmount();
+    }
+    expect(render(<PlaceMapCredit details={at({ text: 'Säulengasse 3' })} />).container).toBeEmptyDOMElement();
+  });
+
   it("credits nothing for what the map was asked about a Wikidata item's place, nor before the place is read", () => {
     // Archaeology keeps in metadata.osm what the map answered of an item, or that it held nothing.
     const asked = { ...place('Q22647', { source_id: 5, external_id: 'Q22647' }), metadata: { osm: { object: null, verdict: 'none', extentFrom: null } } };
