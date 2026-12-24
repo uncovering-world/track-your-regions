@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baan-khanitha
+statements:
+  name: Baan Khanitha
+  alias: [Baan Khanitha & Gallery, Ban Khanitha, บ้านขนิษฐา]
+  shape: point
+  location: {value: {lat: 13.72308, lon: 100.53638}, source: "https://en.wikivoyage.org/wiki/Bangkok/Silom", note: "the house on South Sathorn Road; another is in Sukhumvit Soi 23"}
+  placed_in: Thailand > Bangkok
+  use: {value: restaurant, source: "https://www.bangkokpost.com/life/social-and-lifestyle/1104812/the-demure-allure-of-baan-khanitha"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Silom", note: "11:00-23:00 daily; a meal 1,000 to 1,500 baht (read in December 2026)"}
+  visible: something
+  address: "69 South Sathorn Road, Sathon, Bangkok"
+  website: {value: "http://www.baan-khanitha.com/", source: "https://en.wikivoyage.org/wiki/Bangkok/Silom", note: "not opened: its site refuses programs"}
+  founded: {from: "1993~", source: "https://www.bangkokpost.com/life/social-and-lifestyle/1104812/the-demure-allure-of-baan-khanitha", note: "the firm, \"some 23 years ago\" in October 2016; the house on Sathorn Road came later or then, no page says"}
+  stood: true
+  picture: {rule: "the old house on Sathorn Road with its garden tables and lights", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.bangkokpost.com/life/social-and-lifestyle/1104812/the-demure-allure-of-baan-khanitha"
+  - "https://www.bkmagazine.com/restaurants/news/riverside-chao-phraya-means-alfresco-terraces-sweeping-views-and-cool-drinks-sun/"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"
+unmodelled:
+  - fact: "Baan Khanitha is a small chain: in 2016 it had four houses, in Sukhumvit Soi 23, on South Sathorn Road, in Sukhumvit Soi 53 and at Asiatique, and in 2020 one in Iconsiam."
+    class: one-of-many-places
+    missing: "one name that stands for several places of equal rank"
+notes: |
+  Thai cooking in old houses full of art, on the mild side of spicy and much visited by foreigners. Its pomelo salad and its red curry with duck are the dishes people name. Most of the old-looking sculpture and handicraft in the rooms is copied.
+  The house on Sathorn Road is a small mansion of the time of King Rama V. The owner, Khanitha Akaranitkul, who once dealt in silk, hangs her collection of paintings in it.
+  Wikivoyage lists two of the houses in December 2026, this one and that in an old Thai house at 36/1 Sukhumvit Soi 23.
+  No page read dates the restaurant on Sathorn Road, or says which house was the first.

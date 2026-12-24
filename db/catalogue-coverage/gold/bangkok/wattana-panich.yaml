@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wattana-panich
+statements:
+  name: Wattana Panich
+  alias: [Wattanapanich, Wattana Panit, วัฒนาพานิช]
+  shape: point
+  location: {value: {lat: 13.73414, lon: 100.58770}, source: "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"}
+  placed_in: Thailand > Bangkok
+  within: {value: ekkamai, source: "https://www.eatingthaifood.com/restaurants/thai-beef-noodles-wattana-panich-ekkamai/"}
+  use: {value: noodle restaurant, from: "1974~", source: "https://en.wikipedia.org/wiki/Perpetual_stew", note: "the year since which the broth has cooked; by another English article it has been kept since the shop moved here"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/restaurants/bangkok/wattana-panich", note: "9:00-19:00 daily (October 2026); a bowl 150 to 200 baht (January 2025)"}
+  visible: something
+  address: "336-338 Ekkamai Road, near Ekkamai Soi 18, Khlong Tan Nuea, Watthana, Bangkok"
+  stood: true
+  picture: {rule: "the great pan of simmering beef at the door of the shophouse", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.eatingthaifood.com/restaurants/thai-beef-noodles-wattana-panich-ekkamai/"
+  - "https://www.visitthailandtoday.com/restaurants/bangkok/wattana-panich"
+  - "https://en.wikipedia.org/wiki/Perpetual_stew"
+  - "https://en.wikipedia.org/wiki/Master_stock"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"
+unmodelled: []
+notes: |
+  An old Chinese shophouse that sells beef noodle soup, and a kind with goat, from one huge pan of simmering meat, which greets the guests at the door. The third generation of the family runs it.
+  The broth is never emptied out, only strained and topped up. It has cooked since 1974 by one English article; another counts its years from the shop's move to this house.
+  No page read dates the shophouse, or the firm's beginning.

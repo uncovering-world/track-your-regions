@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: soi-cowboy
+ids: {wikidata: Q1343629}
+statements:
+  name: Soi Cowboy
+  alias: [ซอยคาวบอย]
+  shape: line
+  location: {lat: 13.73681, lon: 100.5625}
+  placed_in: Thailand > Bangkok
+  within: {value: sukhumvit, source: "https://en.wikipedia.org/wiki/Soi_Cowboy"}
+  use: {value: "go-go bars", from: "197X", source: "https://en.wikipedia.org/wiki/Soi_Cowboy", note: "the first bar early in the 1970s"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Soi_Cowboy", note: "a street for walkers, free; the bars live at night and are for adults"}
+  length_km: {value: 0.15, source: "https://en.wikipedia.org/wiki/Soi_Cowboy", note: "about 200 m by the German article"}
+  visible: something
+  address: "Between Asok Montri Road (Sukhumvit Soi 21) and Sukhumvit Soi 23, Watthana, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Soi_Cowboy"
+  stood: true
+  picture: "Soi Cowboy 2023 03.jpg"
+  line: {osm: way/156261355}
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Soi_Cowboy"
+  - "https://th.wikipedia.org/wiki/ซอยคาวบอย"
+  - "https://de.wikipedia.org/wiki/Soi_Cowboy"
+unmodelled: []
+notes: |
+  A short lane under a mass of neon, with about 40 bars, most of them go-go bars for tourists and foreigners who live here. Women in swimsuits dance on the stages and many of them sell sex; a guest pays the bar a fine to take one away. By the Thai article Thai men are mostly turned away unless a foreigner brings them.
+  It is named after T.G. Edwards, a retired American airman who often wore a cowboy hat and opened a bar here in 1977, the second in the lane by the English article and the first by the German one. He rented the room from Montri Singhasemanon, who had opened up the street. A newspaper writer on nightlife, Bernard Trink, gave the lane the name.
+  Scenes of the second Bridget Jones film and of Bangkok Dangerous were shot here.
+  No page read dates the lane itself.

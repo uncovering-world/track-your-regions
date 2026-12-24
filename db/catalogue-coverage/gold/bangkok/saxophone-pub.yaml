@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: saxophone-pub
+statements:
+  name: Saxophone Pub
+  alias: [Saxophone Pub & Restaurant, Saxophone, แซกโซโฟนผับ]
+  shape: point
+  location: {value: {lat: 13.763708, lon: 100.538061}, source: "https://en.wikivoyage.org/wiki/Bangkok/Pratunam"}
+  placed_in: Thailand > Bangkok
+  use: {value: music bar, from: "1987", source: "https://www.bkmagazine.com/nightlife/news/bangkok-oldest-bars/"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Pratunam", note: "18:00-2:00 daily (read in December 2026)"}
+  visible: something
+  address: "3/8 Phaya Thai Road, Ratchathewi, Bangkok"
+  website: {value: "http://saxophonepub.com/", source: "https://en.wikivoyage.org/wiki/Bangkok/Pratunam", note: "not opened: its certificate is for another name"}
+  founded: {from: "1987", source: "https://www.bkmagazine.com/nightlife/news/bangkok-oldest-bars/"}
+  stood: true
+  picture: {rule: "a band playing between the brick walls, or the front with the bar's name", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://www.bkmagazine.com/nightlife/news/bangkok-oldest-bars/"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Pratunam"
+unmodelled: []
+notes: |
+  A dark house of red brick in a lane off Victory Monument, where Bangkok's jazz and blues players have worked for decades, close to the tables. The draft beer comes in mugs shaped like a saxophone.
+  Its owner, Sakol Wongkumpu, first thought of a blues bar only and then let in jazz as well. The saxophonist Koh Mr. Saxman played here every Monday night (BK Magazine, 2017).
+  No page read dates the building.

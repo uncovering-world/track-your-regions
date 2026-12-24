@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: siam-center
+ids: {wikidata: Q913929}
+statements:
+  name: Siam Center
+  alias: [Siam Centre, สยามเซ็นเตอร์]
+  shape: point
+  location: {lat: 13.74639, lon: 100.5325}
+  placed_in: Thailand > Bangkok
+  construction: {until: "1973-01-29", source: "https://th.wikipedia.org/wiki/สยามเซ็นเตอร์", note: "the day it opened"}
+  use: {value: shopping mall, from: "1973-01-29", source: "https://th.wikipedia.org/wiki/สยามเซ็นเตอร์"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/siam-center", note: "10:00-22:00 daily, free (September 2026)"}
+  visible: something
+  address: "979 Rama I Road, Pathum Wan, Bangkok"
+  website: "https://www.siamcenter.co.th/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Siam_Center"
+  stood: {from: "1973-01-29", source: "https://th.wikipedia.org/wiki/สยามเซ็นเตอร์", note: "opened"}
+  picture: "Siam Center 20261105.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Siam_Center"
+  - "https://th.wikipedia.org/wiki/สยามเซ็นเตอร์"
+  - "https://de.wikipedia.org/wiki/Siam_Center"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/siam-center"
+unmodelled: []
+notes: |
+  The oldest of the malls by Siam station, of four floors, opened by the Princess Mother. It is known for young Thai fashion labels. The same firm, Siam Piwat, owns Siam Discovery beside it.
+  A fire burnt in it in the 1990s, in 1997 by the English article and in 1995 by the German one, and the repair took about two years. The inside was renewed in 1991, again in 2005, and once more from July to December 2012; it opened anew on 11 January 2013 under the motto The Ideaopolis.
+  No page read names the architect.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sea-life-bangkok
+ids: {wikidata: Q6636970}
+statements:
+  name: Sea Life Bangkok Ocean World
+  alias: [SEA LIFE Bangkok, Sea Life Bangkok, Siam Ocean World, "บางกอก ซี ไลฟ์ โอเชียนเวิลด์"]
+  shape: point
+  location: {lat: 13.7458, lon: 100.5353}
+  placed_in: Thailand > Bangkok
+  within: {value: siam-paragon, source: "https://www.visitsealife.com/bangkok/en/plan/before-you-visit/how-to-get-here/", note: "floors B1 and B2"}
+  use: {value: aquarium, from: "2005-12-09", source: "https://en.wikipedia.org/wiki/Sea_Life_Bangkok_Ocean_World"}
+  access: {value: open, source: "https://www.visitsealife.com/bangkok/en/tickets/", note: "10:00-20:00 daily, last entry 19:00. a child of 2 to 11 pays 1,199 baht at the door or from 799 baht online, with Madame Tussauds from 899 baht online (December 2026); the page names no price for an adult. Thais and foreigners who live here pay about half (the English article)"}
+  visible: something
+  address: "Floors B1 and B2, Siam Paragon, 991 Rama I Road, Pathum Wan, Bangkok"
+  website: "https://www.visitsealife.com/bangkok/en/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sea_Life_Bangkok_Ocean_World"
+  founded: {from: "2005-12-09", source: "https://en.wikipedia.org/wiki/Sea_Life_Bangkok_Ocean_World"}
+  stood: {from: "2005-12-09", source: "https://en.wikipedia.org/wiki/Sea_Life_Bangkok_Ocean_World", note: "opened as Siam Ocean World"}
+  picture: "Inside the Sea Life.jpg"
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sea_Life_Bangkok_Ocean_World"
+  - "https://de.wikipedia.org/wiki/Sea_Life_Bangkok_Ocean_World"
+  - "https://www.visitsealife.com/bangkok/en/"
+  - "https://www.visitsealife.com/bangkok/en/tickets/"
+  - "https://www.visitsealife.com/bangkok/en/plan/before-you-visit/how-to-get-here/"
+unmodelled: []
+notes: |
+  An aquarium of about 10,000 square metres under the mall, with some 30,000 creatures of hundreds of species. Visitors walk through tunnels under the sharks and rays, and there are penguins and a part for the rainforest.
+  It opened as Siam Ocean World. Merlin bought its owner in 2011, and it took the name Sea Life in 2014 by the German article.

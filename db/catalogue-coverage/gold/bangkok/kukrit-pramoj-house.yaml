@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kukrit-pramoj-house
+ids: {wikidata: Q6579813}
+statements:
+  name: M.R. Kukrit's Heritage Home
+  alias: [Kukrit Pramoj House, M.R. Kukrit's House, Baan Suan Phlu, Ban Soi Suan Phlu, บ้านซอยสวนพลู, "บ้านหม่อมราชวงศ์คึกฤทธิ์ ปราโมช"]
+  shape: point
+  location: {value: {lat: 13.720233, lon: 100.533413}, source: "https://yourthaiguide.com/bangkok-big-list-of-entry-fees/"}
+  placed_in: Thailand > Bangkok
+  construction: {from: "1960", source: "https://th.wikipedia.org/wiki/บ้านซอยสวนพลู", note: "old houses put up again here by carpenters from Phak Hai; he went on changing it for more than thirty years"}
+  use:
+    - {value: dwelling, from: "1960", until: "1995", source: "https://th.wikipedia.org/wiki/บ้านซอยสวนพลู", note: "Kukrit's home until his death"}
+    - {value: museum, source: "https://yourthaiguide.com/bangkok-big-list-of-entry-fees/"}
+  access: {value: open, source: "https://yourthaiguide.com/bangkok-big-list-of-entry-fees/", note: "10:00-16:00, 50 baht, children 20 baht (2026 and August 2025). Another guide has 10:00-17:00"}
+  season_rule: {value: "Saturdays, Sundays and public holidays; other days by appointment", source: "https://www.lovethailand.org/travel/en/17-Bangkok/847-Ban-Mom-Rajawongse-(M.R.)-Kukrit-Pramoj.html", note: "call before coming"}
+  visible: something
+  address: "19 Soi Phra Phinit, South Sathorn Road, Sathon, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/M.R._Kukrit's_House"
+  stood: {from: "1960", source: "https://th.wikipedia.org/wiki/บ้านซอยสวนพลู", note: "on this ground; the houses are older"}
+  picture: "Kuklid Pramod House Suarnpru - panoramio.jpg"
+kinds:
+  historic-houses: {}
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://en.wikipedia.org/wiki/M.R._Kukrit's_House"
+  - "https://th.wikipedia.org/wiki/บ้านซอยสวนพลู"
+  - "https://en.wikipedia.org/wiki/Kukrit_Pramoj"
+  - "https://yourthaiguide.com/bangkok-big-list-of-entry-fees/"
+  - "https://yourthaiguide.com/m-r-kukrits-heritage-home-see-how-a-former-prime-minster-and-one-of-thailands-favourite-sons-lived/"
+  - "https://www.lovethailand.org/travel/en/17-Bangkok/847-Ban-Mom-Rajawongse-(M.R.)-Kukrit-Pramoj.html"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+unmodelled:
+  - fact: "M.R. Kukrit Pramoj lived in the house from 1960 until he died in 1995."
+    class: person-tie
+    missing: "a person's tie to a place, with its years"
+notes: |
+  The home of M.R. Kukrit Pramoj, born in 1911, prime minister in 1975 and 1976 and the best known Thai writer of his time, author of the novel Four Reigns. He founded the newspaper Siam Rath and played a prime minister in the American film The Ugly American.
+  Five old teak houses on posts stand round open verandas in 0.8 ha of garden, with his books and antiques, and vases given by Mao Zedong. He bought the ground in 1941, the large middle house by the Giant Swing in 1947, and two others in Phak Hai in the province of Ayutthaya. In front is a large open pavilion with a stage for masked dance.
+  On 18 August 1975, while he was prime minister, policemen angry with him broke in and wrecked the house. He was out.
+  The Department of Fine Arts has it on its register as the home of an important person. A foundation in his name keeps it as a museum; no page read dates the opening.

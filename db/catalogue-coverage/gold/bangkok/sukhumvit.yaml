@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sukhumvit
+ids: {wikidata: Q1972305}
+statements:
+  name: Sukhumvit
+  alias: [Sukhumvit Road, Thanon Sukhumvit, Sukhumwit, สุขุมวิท, ถนนสุขุมวิท]
+  shape: area
+  location: {lat: 13.74278, lon: 100.55039}
+  placed_in: Thailand > Bangkok
+  use: {value: "quarter of homes, shops, hotels and nightlife", source: "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit", note: "streets, free at any hour; the Skytrain runs above the road"}
+  visible: something
+  address: "Around Sukhumvit Road, Khlong Toei and Watthana, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sukhumvit_Road"
+  founded: {from: "1936-09-08", source: "https://th.wikipedia.org/wiki/ถนนสุขุมวิท", note: "the opening of the road from Bangkok to Samut Prakan; a first stretch of 3 km, to what is now Soi 19, had opened in 1925: A.E. Nana collected the money for it from the landowners in 1923"}
+  picture: "Sukhumvit Road -03.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sukhumvit_Road"
+  - "https://th.wikipedia.org/wiki/ถนนสุขุมวิท"
+  - "https://de.wikipedia.org/wiki/Thanon_Sukhumvit"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"
+unmodelled: []
+notes: |
+  The long quarter of hotels, malls, restaurants and flats on both sides of Sukhumvit Road, where many foreigners live. Its side streets, the sois, are numbered, odd to the north and even to the south, and many have a life of their own: Arabs at Soi 3/1, Indians and Koreans round Soi 12, Japanese from Soi 21 on and most of all round Soi 55, go-go bars at Nana and Soi Cowboy.
+  The road itself is Highway 3. It begins at the railway where Phloen Chit Road ends, runs for more than ten kilometres through Bangkok, and goes on along the gulf to the Cambodian border in Trat, 488 km in all (the Thai article).
+  Farmland and suburb lay along it until well after the Second World War. It was first called the road from Bangkok to Samut Prakan; on 10 December 1950 it was named after Phra Phisan Sukhumwit, the fifth head of the highways office.

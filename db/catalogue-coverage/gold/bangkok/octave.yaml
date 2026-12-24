@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: octave
+statements:
+  name: Octave Rooftop Lounge & Bar
+  alias: [Octave, Octave Rooftop Bar]
+  shape: point
+  location: {value: {lat: 13.723251, lon: 100.580378}, source: "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"}
+  placed_in: Thailand > Bangkok
+  within: {value: sukhumvit, source: "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"}
+  use: {value: bar, from: "2013", source: "https://www.bkmagazine.com/nightlife/bangkok-bar-club/octave/"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/nightlife/bangkok/octave-rooftop-lounge-and-bar", note: "17:00-2:00 daily; at least 1,800 baht must be spent by each guest (October 2026). Smart casual dress"}
+  visible: something
+  address: "45th to 49th floor, Bangkok Marriott Hotel Sukhumvit, 2 Sukhumvit Soi 57, Watthana, Bangkok"
+  website: {value: "https://www.marriott.com/en-us/hotels/bkkms-bangkok-marriott-hotel-sukhumvit/dining", source: "https://www.visitthailandtoday.com/nightlife/bangkok/octave-rooftop-lounge-and-bar", note: "of the hotel; not opened"}
+  founded: {from: "2013", source: "https://www.bkmagazine.com/nightlife/bangkok-bar-club/octave/", note: "\"just introduced\" in a page of 23 May 2013"}
+  stood: {from: "2013", source: "https://www.bkmagazine.com/nightlife/bangkok-bar-club/octave/"}
+  picture: {rule: "the round bar on the open roof of the Marriott, with the city all round", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+  viewpoints: {}
+sources:
+  - "https://www.bkmagazine.com/nightlife/bangkok-bar-club/octave/"
+  - "https://www.bkmagazine.com/travel/bangkok-marriott-hotel-sukhumvit-now-open/"
+  - "https://www.visitthailandtoday.com/nightlife/bangkok/octave-rooftop-lounge-and-bar"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"
+unmodelled: []
+notes: |
+  A bar on several levels at the top of a hotel near Thonglor: dinner on the 45th floor, and above it an open roof with a round bar and a view in every direction.
+  The hotel opened in the same year, with 296 rooms.

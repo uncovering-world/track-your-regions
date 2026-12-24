@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pratunam-market
+ids: {wikidata: Q648038}
+statements:
+  name: Pratunam Market
+  alias: [Pratunam, Talat Pratunam, ตลาดประตูน้ำ]
+  shape: area
+  location: {lat: 13.75083, lon: 100.54139}
+  placed_in: Thailand > Bangkok
+  use: {value: market, source: "https://en.wikipedia.org/wiki/Pratunam_Market"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/pratunam-market", note: "9:00-20:00 daily, wholesale from 5:00 to 9:00, stalls in the street until about midnight; free (October 2026). By the Thai article the regular stalls, 10:00-20:00, close on Mondays"}
+  visible: something
+  address: "Soi Phetchaburi 21, corner of Phetchaburi and Ratchaprarop roads, Ratchathewi, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pratunam_Market"
+  stood: true
+  picture: "Pratunam market day.jpg"
+  outline: {osm: way/1363612934}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pratunam_Market"
+  - "https://th.wikipedia.org/wiki/ตลาดประตูน้ำ"
+  - "https://de.wikipedia.org/wiki/Pratunam-Markt"
+  - "https://th.wikipedia.org/wiki/ราชประสงค์"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/pratunam-market"
+unmodelled: []
+notes: |
+  A maze of covered lanes and street stalls full of clothes, cloth and cheap goods, sold singly and by the bundle to traders from many countries. The tower Baiyoke II rises behind it.
+  Pratunam means water gate: a lock was built in the Saen Saep canal here in 1905. Goods began to change hands by the bridge at the lock, built in 1909, and a market grew from that (the Thai article on Ratchaprasong).
+  Chinese cabbage was grown here before (the German article). No page read gives the market a year of its own.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nana-plaza
+ids: {wikidata: Q441839}
+statements:
+  name: Nana Plaza
+  alias: [Nana Entertainment Plaza, NEP, นานาพลาซ่า]
+  shape: point
+  location: {lat: 13.74136, lon: 100.55317}
+  placed_in: Thailand > Bangkok
+  within: {value: sukhumvit, source: "https://en.wikipedia.org/wiki/Nana_Plaza"}
+  use:
+    - {value: shopping centre, from: "1983", source: "https://en.wikipedia.org/wiki/Nana_Plaza", note: "what it was built as; its own page puts the first restaurants and shops in the late 1970s"}
+    - {value: "go-go bars", from: "198X", source: "https://en.wikipedia.org/wiki/Nana_Plaza", note: "about twenty by the middle of the 1980s"}
+  access: {value: open, source: "https://nanaplazabkk.com/", note: "19:00-2:00 daily (December 2026), adults only; the English article closes it at 3:00"}
+  visible: something
+  address: "3-3/1 Sukhumvit Soi 4, Khlong Toei, Bangkok"
+  website: "https://nanaplazabkk.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nana_Plaza"
+  stood: {from: "1983", source: "https://en.wikipedia.org/wiki/Nana_Plaza", note: "opened; its own page and the German article begin it in the late 1970s"}
+  picture: "Nana Plaza Bangkok November 2025.jpg"
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Nana_Plaza"
+  - "https://de.wikipedia.org/wiki/Nana_Plaza"
+  - "https://nanaplazabkk.com/"
+unmodelled: []
+notes: |
+  A red-light district in one building: three floors of go-go bars round a court, open to the street on one side only. It calls itself the largest adult playground in the world. With Soi Cowboy and Patpong it is one of the three places in Bangkok where foreigners go for paid sex.
+  Women, and in some bars transgender women, dance on stages; guests who pay the bar a fine may take one away. Rooms are let by the hour inside, and women also wait in the street outside, Soi 4.
+  Its own page counted 24 go-go bars and three beer bars in December 2026.
+  The name is that of the Nana family, who owned the land. Nana Partners took the plaza over in 2012, bought by the English article and leased by its own page, and a roof was put over the court in 2018.

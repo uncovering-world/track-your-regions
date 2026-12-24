@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: siam-square
+ids: {wikidata: Q1856401}
+statements:
+  name: Siam Square
+  alias: [Siam, Pathumwan Square, สยามสแควร์]
+  shape: area
+  location: {lat: 13.74442, lon: 100.53314}
+  placed_in: Thailand > Bangkok
+  maker:
+    - {value: Lert Urasyanan, role: architect, source: "https://th.wikipedia.org/wiki/สยามสแควร์", note: "with the engineer Rachot Kanchanavanit"}
+    - {value: Southeast Asia Construction, role: builder, source: "https://en.wikipedia.org/wiki/Siam_Square", note: "Seacon"}
+  construction:
+    - {from: "1962", until: "1963", source: "https://en.wikipedia.org/wiki/Siam_Square", note: "the first shop rows; by the Thai article ordered and finished in 1964, 550 units, later 610"}
+    - {until: "2014", source: "https://th.wikipedia.org/wiki/สยามสแควร์", note: "the mall Siam Square One, on the ground of the Siam cinema"}
+  use:
+    - {value: shopping quarter, from: "1965", source: "https://th.wikipedia.org/wiki/สยามสแควร์"}
+    - {value: "tutoring schools", from: "1991", source: "https://th.wikipedia.org/wiki/สยามสแควร์", note: "more than 30 of them"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Siam_Square"
+  founded: {from: "1962", source: "https://en.wikipedia.org/wiki/Siam_Square", note: "the first building; finished in 1963. By the Thai article the university gave out the work in 1964, it was finished that year and the quarter opened in 1965"}
+  picture: "Siam Sqaure 23-2-2008 P2.JPG"
+  outline: {osm: way/31972872}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Siam_Square"
+  - "https://th.wikipedia.org/wiki/สยามสแควร์"
+  - "https://de.wikipedia.org/wiki/Siam_Square"
+unmodelled: []
+notes: |
+  A quarter of shop rows of three and four storeys and the lanes between them, on 10 ha of land of Chulalongkorn University between Rama I, Phaya Thai and Henri Dunant roads. Vegetable gardens and a slum stood here until a fire, after which the university had shops built. It was called Pathumwan Square at first.
+  Students and young people come for its clothes, cafes and evening classes. The great malls of Siam stand across Rama I Road, and the name Siam is also used for the whole of that wider area.
+  Three cinemas once drew the crowds. The Siam, of 1966, burnt down on 19 May 2010 in the unrest of that spring, and the mall Siam Square One, opened in 2014, stands on its ground. The Lido, of 1968, closed in 2018 and has been Lido Connect since 1 August 2019. The Scala, of 1969 by the English article and 1967 by the German one, closed in 2020 and was pulled down in 2021; Central Pattana has announced a mall on its ground for 2027 that is to keep something of its look (the Thai article).

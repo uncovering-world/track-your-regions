@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sukhumvit-soi-11
+statements:
+  name: Sukhumvit Soi 11
+  alias: [Soi 11, ซอยสุขุมวิท 11]
+  shape: line
+  placed_in: Thailand > Bangkok
+  within: {value: sukhumvit, source: "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"}
+  use: {value: nightlife street, source: "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit", note: "a street, free to walk; Nana station is at its mouth"}
+  visible: something
+  address: "Off Sukhumvit Road, Khlong Toei Nuea, Watthana, Bangkok"
+  stood: true
+  picture: "Sukhumvit Soi 11 tuktuks.jpg"
+  line: [{osm: way/25655853}, {osm: way/156261409}, {osm: way/1550185955}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"
+  - "https://www.bkmagazine.com/city-living/news/sukhumvit-soi-11-where-next/"
+  - "https://lepetitjournal.com/bangkok/vie-nocturne-cest-bientot-fini-pour-le-bed-supperclub-125565"
+unmodelled: []
+notes: |
+  A side street of hotels, restaurants, clubs and roof bars near Nana station. Tuk-tuks wait in it for the guests of the night.
+  Two places that made its name had to go. Bed Supperclub, a club shaped like a tube, announced its end for 31 August 2013, a few days short of eleven years. Cheap Charlie's, a tiny bar hung with odds and ends that had sold cheap beer for 35 years, had to leave by 31 March 2017 with some ten others, when their lane was to be cleared for building.
+  No page read gives a point for the street, or dates it.

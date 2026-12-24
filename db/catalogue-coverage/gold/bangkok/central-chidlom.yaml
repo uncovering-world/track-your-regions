@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: central-chidlom
+ids: {wikidata: Q5060540}
+statements:
+  name: Central Chidlom
+  alias: [Central Chit Lom, "Central The Store @ Chidlom", เซ็นทรัล ชิดลม]
+  shape: point
+  location: {lat: 13.74444, lon: 100.54444}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {from: "1970", until: "1974-01-23", source: "https://th.wikipedia.org/wiki/เซ็นทรัล_ชิดลม", note: "the first building, of four floors, open in part from 23 January 1973; burnt down in 1995"}
+    - {until: "1997-11-21", source: "https://th.wikipedia.org/wiki/เซ็นทรัล_ชิดลม", note: "rebuilt after the fire, with seven floors; the day it opened again"}
+  maker: {value: Krisda Arunvongse na Ayudhya, role: architect, source: "https://th.wikipedia.org/wiki/เซ็นทรัล_ชิดลม", note: "the building of the 1970s"}
+  use: {value: department store, from: "1973-01-23", source: "https://th.wikipedia.org/wiki/เซ็นทรัล_ชิดลม"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/central-chidlom", note: "10:00-22:00 daily, free (October 2026)"}
+  visible: something
+  address: "1027 Phloen Chit Road, Pathum Wan, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Central_Chidlom"
+  stood:
+    - {from: "1973-01-23", until: "1995-11-22", reason: destroyed, source: "https://th.wikipedia.org/wiki/เซ็นทรัล_ชิดลม", note: "burnt down"}
+    - {from: "1997-11-21", source: "https://th.wikipedia.org/wiki/เซ็นทรัล_ชิดลม", note: "opened again"}
+  picture: "Central Chidlom.jpg"
+kinds:
+  shops: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Central_Chidlom"
+  - "https://th.wikipedia.org/wiki/เซ็นทรัล_ชิดลม"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/central-chidlom"
+unmodelled: []
+notes: |
+  The flagship department store of the Central group, by Chit Lom station.
+  A fire on 22 November 1995 killed four people and badly hurt eleven (the Thai article) and burnt for more than a day. The firm gave a short circuit as the cause; there was talk of arson.
+  It was refitted for 4 billion baht while open, and finished on 12 December 2024.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: thonglor-ekkamai
+ids: {wikidata: Q1016079}
+statements:
+  name: Thonglor
+  alias: [Thong Lo, Thong Lor, Soi Thong Lo, Thong Lo Road, Sukhumvit Soi 55, ทองหล่อ, ซอยทองหล่อ, ถนนทองหล่อ]
+  shape: area
+  location: {value: {lat: 13.73248, lon: 100.58209}, source: "https://en.wikipedia.org/wiki/Thong_Lo"}
+  placed_in: Thailand > Bangkok
+  within: {value: sukhumvit, source: "https://en.wikipedia.org/wiki/Thong_Lo"}
+  use: {value: "quarter of homes, restaurants, bars and shops", source: "https://en.wikipedia.org/wiki/Thong_Lo"}
+  access: {value: open, note: "streets, free at any hour, from Thong Lo station"}
+  visible: something
+  address: "Sukhumvit Soi 55, Watthana, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Thong_Lo"
+  picture: "Soi Thong Lor 26 Sep 2012.JPG"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Thong_Lo"
+  - "https://th.wikipedia.org/wiki/ถนนทองหล่อ"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"
+unmodelled: []
+notes: |
+  The smart quarter along a side road of Sukhumvit, 2.2 km long: cocktail bars, cafes, Japanese and Korean restaurants, wedding studios, boutiques and new towers of flats. Many Japanese live here. The road runs north from Sukhumvit Road over the Saen Saep canal to Phetchaburi Road.
+  Before the Second World War this was a half rural edge of the city, much of it held by the navy, and in the war the Japanese army had a camp here. In 1960 the road was still narrow, with a canal on either side. It was a street of car showrooms and plain shops until the early 2000s, when it became the fashion. In 2017 the city cracked down on its street food sellers.
+  It is named after a naval officer who had land here, Thonglo Khamhiran, who took part in the revolution of 1932, or, by the Thai article's other story, after a developer, Thonglo Thongbunrot.
+  The box of the Thai article has the road built in 1958, and its text has the Japanese army on it in the war; no page read settles its beginning.
+  The survey has it on one line with Ekkamai, the next such road to the east, which has a file of its own. Small lanes join the two.

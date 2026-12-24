@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: suan-pakkad-palace
+ids: {wikidata: Q493505}
+statements:
+  name: Suan Pakkad Palace
+  alias: [Suan Pakkad Palace Museum, Wang Suan Phakkat, Cabbage Farm Palace, วังสวนผักกาด]
+  shape: point
+  location: {lat: 13.75684, lon: 100.53712}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {until: "1952", source: "https://th.wikipedia.org/wiki/วังสวนผักกาด", note: "the first four houses, taken down elsewhere and put up here"}
+    - {until: "1959-03-08", source: "https://de.wikipedia.org/wiki/Wang_Suan_Pakkad", note: "the Lacquer Pavilion, brought from a temple and restored; the day it was opened"}
+  maker:
+    - {value: Sawang Panya-Ngam, role: artist, source: "https://de.wikipedia.org/wiki/Wang_Suan_Pakkad", note: "the lacquer paintings of the pavilion, restored"}
+    - {value: Udom Chuvanond, role: artist, source: "https://de.wikipedia.org/wiki/Wang_Suan_Pakkad", note: "the lacquer paintings of the pavilion, restored"}
+  use:
+    - {value: palace, source: "https://en.wikipedia.org/wiki/Suan_Pakkad_Palace", note: "home of Prince Chumbhot of Nagara Svarga and his wife M.R. Phanthip"}
+    - {value: museum, from: "1952", source: "https://en.wikipedia.org/wiki/Suan_Pakkad_Palace"}
+  access: {value: none, source: "https://www.suanpakkad.com/index2.htm", note: "\"closed for repairs, sorry for the inconvenience\" (the museum's own page in Thai, December 2026). Before that 9:00-16:00 daily, 100 baht"}
+  closure: {source: "https://www.suanpakkad.com/index2.htm", note: "for repairs; no page read says since when or until when"}
+  visible: something
+  address: "352-354 Si Ayutthaya Road, Ratchathewi, Bangkok"
+  website: "https://www.suanpakkad.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Suan_Pakkad_Palace"
+  stood: {from: "1952", source: "https://en.wikipedia.org/wiki/Suan_Pakkad_Palace", note: "a museum since then, when the first houses were put up"}
+  picture: "Bkkwangsuanpakkardlp03.jpg"
+kinds:
+  palaces-and-residences: {}
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Suan_Pakkad_Palace"
+  - "https://th.wikipedia.org/wiki/วังสวนผักกาด"
+  - "https://de.wikipedia.org/wiki/Wang_Suan_Pakkad"
+  - "https://www.suanpakkad.com/index2.htm"
+  - "https://www.lovethailand.org/travel/en/17-Bangkok/901-Suan-Pakkad-Palace-Museum.html"
+unmodelled:
+  - fact: "Prince Chumbhot of Nagara Svarga, who died in 1959, and his wife M.R. Phanthip Paribatra had this as their home at weekends and went on living in it while visitors were let in from 1952"
+    class: person-tie
+    missing: "a person's home, from when until when"
+notes: |
+  Old Thai teak houses, eight by the Thai article and five by the English one, in a garden that had been a Chinese cabbage field, with the art a prince and his wife collected: Buddha figures, Ban Chiang pots, khon masks and instruments. It is still named after the cabbages. By the German article it was the first house in Thailand that its owners opened to visitors as a museum.
+  The best of it is the Lacquer Pavilion, all black and gold inside with scenes from the life of the Buddha and the Ramakien. It came from the temple Wat Ban Kling on the river between Ayutthaya and Bang Pa-in, and its paintings are of the time of King Narai, three centuries ago; the English article makes it over 450 years old. It was opened here on 8 March 1959, the fiftieth birthday of M.R. Phanthip. A foundation set up about 1968 keeps the museum.

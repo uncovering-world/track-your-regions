@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gaggan
+ids: {wikidata: Q22080814}
+statements:
+  name: Gaggan
+  alias: [Gaggan Anand, Gaggan Anand Restaurant]
+  shape: point
+  placed_in: Thailand > Bangkok
+  within: {value: sukhumvit, source: "https://gaggan.com/"}
+  use: {value: restaurant, from: "2019", source: "https://en.wikipedia.org/wiki/Gaggan", note: "at this address, some months after the first house closed; called Gaggan Anand until 2024"}
+  access: {value: open, source: "https://gaggan.com/", note: "Thursday to Monday, by booking (December 2026). No page read gives a price"}
+  season_rule: {value: "closed on Tuesdays and Wednesdays", source: "https://gaggan.com/"}
+  visible: something
+  address: "68 Sukhumvit Soi 31, Khlong Toei Nuea, Watthana, Bangkok"
+  website: "https://gaggan.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gaggan"
+  founded: {from: "2010", source: "https://en.wikipedia.org/wiki/Gaggan", note: "by the chef Gaggan Anand, at 68/1 Soi Langsuan; that house closed on 24 August 2019"}
+  stood: true
+  picture: {rule: "the restaurant in Sukhumvit Soi 31, its counter or a course served there", note: "the only picture found on Commons in December 2026 is the cover of the menu of the first house"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gaggan"
+  - "https://gaggan.com/"
+  - "https://gaggan.com/about/"
+  - "https://en.wikipedia.org/wiki/List_of_Michelin-starred_restaurants_in_Thailand"
+  - "https://www.bkmagazine.com/food/restaurants/10-new-one-stars-three-new-two-stars-chiang-mais-first-star-and-more-at-the-michelin-guide-ceremony-thailand-2027-in-bangkok/"
+unmodelled: []
+notes: |
+  Indian food made into a show, which the chef himself calls a food opera. Gaggan Anand wanted Indian cooking in Bangkok to stand beside the French and the Japanese; in the first house he served 25 courses named only by emojis.
+  It was named the best restaurant of Asia four years running, from 2015 to 2018, third in Asia in 2025 and second in the world in 2026.
+  The first house, a townhouse of the nineteenth century, was left after a quarrel between the chef and his partners. It had two Michelin stars in the guides of 2018 and 2019. The one of today has one star in those of 2026 and 2027.
+  No page read dates the building in Soi 31 or gives its point; the point in Wikidata is that of the old one.

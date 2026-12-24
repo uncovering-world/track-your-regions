@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: central-embassy
+ids: {wikidata: Q13024979}
+statements:
+  name: Central Embassy
+  alias: [เซ็นทรัล เอ็มบาสซี]
+  shape: area
+  location: {lat: 13.74382, lon: 100.54641}
+  placed_in: Thailand > Bangkok
+  construction: {until: "2014-05-09", source: "https://en.wikipedia.org/wiki/Central_Embassy", note: "the day the mall opened; the hotel in the tower followed on 12 May 2017"}
+  maker: {value: Amanda Levete Architects, role: architect, source: "https://en.wikipedia.org/wiki/Central_Embassy", note: "AL_A"}
+  use:
+    - {value: shopping mall, from: "2014-05-09", source: "https://en.wikipedia.org/wiki/Central_Embassy"}
+    - {value: hotel, from: "2017-05-12", source: "https://th.wikipedia.org/wiki/เซ็นทรัล_เอ็มบาสซี", note: "the Park Hyatt, in the tower"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/central-embassy", note: "10:00-22:00 daily, free (October 2026)"}
+  visible: something
+  address: "1031 Phloen Chit Road, Pathum Wan, Bangkok"
+  website: "https://www.centralembassy.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Central_Embassy"
+  stood: {from: "2014-05-09", source: "https://en.wikipedia.org/wiki/Central_Embassy", note: "opened"}
+  picture: "Central Embassy Bangkok 20261106.jpg"
+  outline: {osm: way/244115004}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Central_Embassy"
+  - "https://th.wikipedia.org/wiki/เซ็นทรัล_เอ็มบาสซี"
+  - "https://de.wikipedia.org/wiki/Central_Embassy"
+  - "https://www.centralembassy.com/"
+  - "https://www.centralembassy.com/about/"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/central-embassy"
+unmodelled: []
+notes: |
+  A dear mall of six storeys with a hotel tower over it, 41 floors in all, on what had been the garden of the British embassy, sold in 2006.
+  Its top floor is Open House, a bookshop with cafes and wide views, open to all.
+  A second part with shops, offices and flats, 56 floors high, is being built beside it on more of the embassy's land; the Thai article names Tandem Architects, advised by the Bjarke Ingels Group.

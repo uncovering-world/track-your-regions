@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nahm
+ids: {wikidata: Q131314291}
+statements:
+  name: Nahm
+  alias: [nahm, น้ำ]
+  shape: point
+  location: {value: {lat: 13.723482, lon: 100.539392}, source: "https://en.wikivoyage.org/wiki/Bangkok/Silom"}
+  placed_in: Thailand > Bangkok
+  use: {value: restaurant, from: "2010-09", source: "https://en.wikipedia.org/wiki/Nahm"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Silom", note: "18:30-22:15 daily, lunch Monday to Friday 12:00-14:00; a dinner about 2,800 baht (read in December 2026)"}
+  visible: something
+  address: "COMO Metropolitan Bangkok, 27 South Sathorn Road, Sathon, Bangkok"
+  website: {value: "https://www.comohotels.com/thailand/como-metropolitan-bangkok/nahm-bangkok", source: "https://en.wikipedia.org/wiki/Nahm", note: "not opened: its site refuses programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nahm"
+  founded: {from: "2010-09", source: "https://en.wikipedia.org/wiki/Nahm", note: "in Bangkok. The first Nahm opened in London in 2001 and closed in December 2012"}
+  stood: true
+  picture: "Restaurant nahm Bangkok interior (2012).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Nahm"
+  - "https://en.wikipedia.org/wiki/List_of_Michelin-starred_restaurants_in_Thailand"
+  - "https://www.bkmagazine.com/restaurant/nahm/"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Silom"
+unmodelled: []
+notes: |
+  A dining room for old and fiery Thai cooking in a hotel by Lumphini. David Thompson, an Australian, had begun it in London, where in 2002 it was the first Thai restaurant with a Michelin star. He left in April 2018.
+  Pim Techamuanvivit, born in Bangkok and known for a Thai restaurant in San Francisco, has led the kitchen since then.
+  It was named the best restaurant of Asia in 2014 and has held one Michelin star in every guide to Thailand from that of 2018 to that of 2027.
+  No page read dates the hotel it is in.

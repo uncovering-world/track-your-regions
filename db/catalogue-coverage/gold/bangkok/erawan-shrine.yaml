@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: erawan-shrine
+ids: {wikidata: Q1235886}
+statements:
+  name: Erawan Shrine
+  alias: [Thao Maha Phrom Shrine, "San Thao Maha Phrom", Four-Faced Buddha, "ศาลท้าวมหาพรหม โรงแรมเอราวัณ"]
+  shape: point
+  location: {lat: 13.74436, lon: 100.54044}
+  placed_in: Thailand > Bangkok
+  within: {value: ratchaprasong, source: "https://en.wikipedia.org/wiki/Erawan_Shrine"}
+  construction: {until: "1956-11-09", source: "https://th.wikipedia.org/wiki/ศาลท้าวมหาพรหม_โรงแรมเอราวัณ", note: "the day the statue was set up"}
+  maker:
+    - {value: Rawi Chomseri, role: architect, source: "https://th.wikipedia.org/wiki/ศาลท้าวมหาพรหม_โรงแรมเอราวัณ", note: "the shrine"}
+    - {value: Mom Luang Pum Malakul, role: architect, source: "https://th.wikipedia.org/wiki/ศาลท้าวมหาพรหม_โรงแรมเอราวัณ", note: "the shrine"}
+    - {value: Jitr Phimkowit, role: artist, source: "https://th.wikipedia.org/wiki/ศาลท้าวมหาพรหม_โรงแรมเอราวัณ", note: "the first statue, broken in 2006; of the Fine Arts Department"}
+  use: {value: shrine, from: "1956-11-09", source: "https://en.wikipedia.org/wiki/Erawan_Shrine"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/bangkok/erawan-shrine", note: "6:00-22:00 daily, free (October 2026); another guide's list of 2026 has it open until midnight. People of any faith come; shoulders and knees covered. By the English article no incense or candles may be lit since March 2020, though the guide of October 2026 still writes of both"}
+  visible: something
+  address: "494 Ratchadamri Road, Pathum Wan, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Erawan_Shrine"
+  stood: {from: "1956-11-09", source: "https://en.wikipedia.org/wiki/Erawan_Shrine"}
+  picture: "Erawan statue restored.jpg"
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - "https://en.wikipedia.org/wiki/Erawan_Shrine"
+  - "https://th.wikipedia.org/wiki/ศาลท้าวมหาพรหม_โรงแรมเอราวัณ"
+  - "https://de.wikipedia.org/wiki/Erawan-Schrein"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/erawan-shrine"
+  - "https://yourthaiguide.com/bangkok-big-list-of-entry-fees/"
+unmodelled:
+  - fact: "The figure in the Erawan Shrine is a copy, set up on 21 May 2006 with pieces of the old one in it, of the plaster figure of 1956 by Jitr Phimkowit, which was smashed on 21 March 2006"
+    class: lost-original
+    missing: "the original a copy stands for, which no longer exists"
+notes: |
+  A small open shrine at the crossing of Ratchaprasong with a gilded four-faced figure of Phra Phrom, the Thai form of the Hindu god Brahma. People bring garlands and wooden elephants, and those whose wish came true pay a troupe in Thai costume to dance for the god.
+  It was set up for a hotel. The building of the government's Erawan Hotel was beset by accidents, and Rear Admiral Luang Suwichanphaet, a navy doctor known as a seer, advised a shrine to Brahma. The hotel was pulled down in 1987 by the English article and 1988 by the Thai one, and the Grand Hyatt Erawan opened on its ground in 1991; the shrine stayed.
+  In the night to 21 March 2006 a man who was mentally ill smashed the statue with a hammer, and bystanders beat him to death. A new one like it, with pieces of the old in it, was set up on 21 May 2006, and a second cast is kept in the National Museum.
+  On 17 August 2015, shortly before seven in the evening, a bomb hidden in the grounds killed 20 people and hurt 125 (the Thai article still has the first count, 16 dead and more than 70 hurt), Thais and visitors from Malaysia, China, Hong Kong, Indonesia and Singapore among them. The shrine was open again within two days. Two Uighur men from China were charged that November and said they were innocent.

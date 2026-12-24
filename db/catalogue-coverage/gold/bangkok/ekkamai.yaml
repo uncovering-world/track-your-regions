@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q64746804}
+statements:
+  name: Ekkamai
+  alias: [Ekamai, Ekkamai Road, Soi Ekkamai, Sukhumvit Soi 63, เอกมัย, ถนนเอกมัย]
+  shape: area
+  location: {lat: 13.72005, lon: 100.58442}
+  placed_in: Thailand > Bangkok
+  within: {value: sukhumvit, source: "https://en.wikipedia.org/wiki/Ekkamai_Road"}
+  use: {value: "quarter of homes, restaurants, bars and shops", source: "https://en.wikipedia.org/wiki/Ekkamai_Road"}
+  access: {value: open, note: "streets, free at any hour, from Ekkamai station"}
+  visible: something
+  address: "Sukhumvit Soi 63, Watthana, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ekkamai_Road"
+  picture: "Ekkamai road.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ekkamai_Road"
+  - "https://th.wikipedia.org/wiki/เอกมัย"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit"
+unmodelled: []
+notes: |
+  A quarter of cafes, bars, restaurants and flats along a side road of Sukhumvit 2.5 km long, older to the north, where shophouses, a temple and a mosque stand by the Saen Saep canal. The road runs over the canal to Phetchaburi Road.
+  People lived by the canal first, round the temple Wat Phasi of about 1847, where boats paid toll. Others came after the road to Samut Prakan opened in 1936. In the 1960s the women who kept house for American soldiers lived in rows of small rented houses here, and from the 1980s it had dear pubs and clubs.
+  On the last night of 2008 the Santika club here burnt, and 66 people died.
+  Seni Pramoj, prime minister and brother of Kukrit, had his house on the road; no page read gives the years. The bus station for the east of the country is at its mouth, across Sukhumvit Road.
+  The survey has it on one line with Thonglor, the next such road to the west, whose file is `thonglor-ekkamai`. The point is the road's south end. No page read dates the road.
