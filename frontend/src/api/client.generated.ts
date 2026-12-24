@@ -4231,57 +4231,6 @@ export interface PlaceCardsResponse {
 }
 
 /**
- * A page of the places a crowded city crowds out of a region's list (ADR-0172), the best known first within each kind, across its types, each row under the kind it is crowded out of.
- */
-export interface RegionTailResponse {
-  experiences: Experience[];
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  total: number;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  limit: number;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  offset: number;
-}
-
-export type RegionTailCountsResponseCountsItem = {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  kindId: number;
-  /** @nullable */
-  type: string | null;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  count: number;
-};
-
-/**
- * Shadowed places in a map view, counted by kind and type without loading their cards.
- */
-export interface RegionTailCountsResponse {
-  /** How many places each kind and type crowds out of this list (ADR-0172): ten places of the type that count above each lie within 10 km of it (the better known, and any a curator keeps in the list), or a curator keeps it in the shadow (ADR-0180). They are read on their own, ranked, from the region's tail; empty where none is. */
-  counts: RegionTailCountsResponseCountsItem[];
-  /**
-     * The distinct shadowed places meeting this view, for filtering loaded tail rows.
-     * @items.minimum -9007199254740991
-     * @items.maximum 9007199254740991
-     */
-  ids: number[];
-}
-
-/**
  * Why the source placed it only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912).
  */
 export type RegionExperienceLocationApproximate = typeof RegionExperienceLocationApproximate[keyof typeof RegionExperienceLocationApproximate] | null;
@@ -6053,6 +6002,125 @@ export interface SiteFindsResponse {
      * @maximum 9007199254740991
      */
   total: number;
+}
+
+/**
+ * A page of the places a crowded city crowds out of a region's list (ADR-0172), the best known first within each kind, across its types, each row under the kind it is crowded out of.
+ */
+export interface RegionTailResponse {
+  experiences: Experience[];
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  total: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  limit: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  offset: number;
+}
+
+export type RegionWorkShownAtItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+};
+
+/**
+ * A work a traveller can see in a region.
+ */
+export interface RegionWork {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  treasure_type: string;
+  /** Every maker the source names (#720). */
+  artists: string[];
+  attributed_artists: AttributedArtists;
+  /** Whether a curator has vouched for the order the makers are stored in (ADR-0040). */
+  artists_curated: boolean;
+  made: MadeDate | null;
+  /** @nullable */
+  image_url: string | null;
+  image_credit: ImageCredit | null;
+  image_shape?: ImageShape;
+  wikipedia_url: WorkArticle | null;
+  /** The region's places that show it, by name, never empty: The Great Wave in Vienna is at the MAK. A museum outside the region that shows it too is not named here. */
+  shown_at: RegionWorkShownAtItem[];
+}
+
+/**
+ * A place of a region that shows works.
+ */
+export interface RegionWorkVenue {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  /**
+     * How many works it shows.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  works: number;
+}
+
+/**
+ * A page of the works a region's places show, the best known first.
+ */
+export interface RegionWorksResponse {
+  works: RegionWork[];
+  /**
+     * How many works the question names, each once however many places show it.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  total: number;
+  /** Every place of the region that shows a work, the richest first, whatever was asked of the works. */
+  venues: RegionWorkVenue[];
+}
+
+export type RegionTailCountsResponseCountsItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  kindId: number;
+  /** @nullable */
+  type: string | null;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  count: number;
+};
+
+/**
+ * Shadowed places in a map view, counted by kind and type without loading their cards.
+ */
+export interface RegionTailCountsResponse {
+  /** How many places each kind and type crowds out of this list (ADR-0172): ten places of the type that count above each lie within 10 km of it (the better known, and any a curator keeps in the list), or a curator keeps it in the shadow (ADR-0180). They are read on their own, ranked, from the region's tail; empty where none is. */
+  counts: RegionTailCountsResponseCountsItem[];
+  /**
+     * The distinct shadowed places meeting this view, for filtering loaded tail rows.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  ids: number[];
 }
 
 /**
@@ -15821,55 +15889,6 @@ export type GetExperiencesCardsParams = {
   ids: string;
 };
 
-export type GetExperiencesByRegionByRegionIdTailParams = {
-  includeChildren?: GetExperiencesByRegionByRegionIdTailIncludeChildren;
-  /**
-   * @maximum 2147483647
-   * @exclusiveMinimum 0
-   */
-  kindId?: number;
-  /**
-   * @minimum 1
-   * @maximum 5000
-   */
-  limit?: number;
-  /**
-   * @minimum 0
-   * @maximum 9007199254740991
-   */
-  offset?: number;
-};
-
-export type GetExperiencesByRegionByRegionIdTailIncludeChildren = typeof GetExperiencesByRegionByRegionIdTailIncludeChildren[keyof typeof GetExperiencesByRegionByRegionIdTailIncludeChildren];
-
-
-export const GetExperiencesByRegionByRegionIdTailIncludeChildren = {
-  true: 'true',
-  false: 'false',
-} as const;
-
-export type GetExperiencesByRegionByRegionIdTailCountsParams = {
-  includeChildren?: GetExperiencesByRegionByRegionIdTailCountsIncludeChildren;
-  /**
-   * @maxLength 100
-   * @pattern ^-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?$
-   */
-  bbox: string;
-  /**
-   * @minimum 0
-   * @maximum 24
-   */
-  zoom: number;
-};
-
-export type GetExperiencesByRegionByRegionIdTailCountsIncludeChildren = typeof GetExperiencesByRegionByRegionIdTailCountsIncludeChildren[keyof typeof GetExperiencesByRegionByRegionIdTailCountsIncludeChildren];
-
-
-export const GetExperiencesByRegionByRegionIdTailCountsIncludeChildren = {
-  true: 'true',
-  false: 'false',
-} as const;
-
 export type GetExperiencesByRegionByRegionIdLocationsParams = {
   includeChildren?: GetExperiencesByRegionByRegionIdLocationsIncludeChildren;
 };
@@ -15919,6 +15938,81 @@ export type GetExperiencesByIdPictureParams = {
    */
   placeId?: number;
 };
+
+export type GetExperiencesByRegionByRegionIdTailParams = {
+  includeChildren?: GetExperiencesByRegionByRegionIdTailIncludeChildren;
+  /**
+   * @maximum 2147483647
+   * @exclusiveMinimum 0
+   */
+  kindId?: number;
+  /**
+   * @minimum 1
+   * @maximum 5000
+   */
+  limit?: number;
+  /**
+   * @minimum 0
+   * @maximum 9007199254740991
+   */
+  offset?: number;
+};
+
+export type GetExperiencesByRegionByRegionIdTailIncludeChildren = typeof GetExperiencesByRegionByRegionIdTailIncludeChildren[keyof typeof GetExperiencesByRegionByRegionIdTailIncludeChildren];
+
+
+export const GetExperiencesByRegionByRegionIdTailIncludeChildren = {
+  true: 'true',
+  false: 'false',
+} as const;
+
+export type GetExperiencesByRegionByRegionIdWorksParams = {
+  /**
+   * One place's works; every place's where absent.
+   * @maximum 2147483647
+   * @exclusiveMinimum 0
+   */
+  venueId?: number;
+  /**
+   * Words of the title or of a maker's name, accents and case aside.
+   * @minLength 0
+   * @maxLength 100
+   * @pattern ^[^\u0000]*$
+   */
+  search?: string;
+  /**
+   * @minimum 1
+   * @maximum 200
+   */
+  limit?: number;
+  /**
+   * @minimum 0
+   * @maximum 9007199254740991
+   */
+  offset?: number;
+};
+
+export type GetExperiencesByRegionByRegionIdTailCountsParams = {
+  includeChildren?: GetExperiencesByRegionByRegionIdTailCountsIncludeChildren;
+  /**
+   * @maxLength 100
+   * @pattern ^-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?$
+   */
+  bbox: string;
+  /**
+   * @minimum 0
+   * @maximum 24
+   */
+  zoom: number;
+};
+
+export type GetExperiencesByRegionByRegionIdTailCountsIncludeChildren = typeof GetExperiencesByRegionByRegionIdTailCountsIncludeChildren[keyof typeof GetExperiencesByRegionByRegionIdTailCountsIncludeChildren];
+
+
+export const GetExperiencesByRegionByRegionIdTailCountsIncludeChildren = {
+  true: 'true',
+  false: 'false',
+} as const;
 
 export type GetExperiencesCommemoratesSearchParams = {
   /**
@@ -19993,74 +20087,6 @@ export const getExperiencesCards = async (params: GetExperiencesCardsParams, opt
 
 
 
-export const getGetExperiencesByRegionByRegionIdTailUrl = (regionId: number,
-    params?: GetExperiencesByRegionByRegionIdTailParams,) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value))
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0 ? `/api/experiences/by-region/${encodeURIComponent(String(regionId))}/tail?${stringifiedParams}` : `/api/experiences/by-region/${encodeURIComponent(String(regionId))}/tail`
-}
-
-/**
- * A signed-in caller may get a different answer.
- * @summary List the places a crowded city crowds out of a region's list, the best known first
- */
-export const getExperiencesByRegionByRegionIdTail = async (regionId: number,
-    params?: GetExperiencesByRegionByRegionIdTailParams, options?: Parameters<typeof apiFetch>[1]): Promise<RegionTailResponse> => {
-
-  return apiFetch<RegionTailResponse>(getGetExperiencesByRegionByRegionIdTailUrl(regionId,params),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-export const getGetExperiencesByRegionByRegionIdTailCountsUrl = (regionId: number,
-    params: GetExperiencesByRegionByRegionIdTailCountsParams,) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value))
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0 ? `/api/experiences/by-region/${encodeURIComponent(String(regionId))}/tail-counts?${stringifiedParams}` : `/api/experiences/by-region/${encodeURIComponent(String(regionId))}/tail-counts`
-}
-
-/**
- * A signed-in caller may get a different answer.
- * @summary Count shadowed places by kind and type within a map view, without loading their cards
- */
-export const getExperiencesByRegionByRegionIdTailCounts = async (regionId: number,
-    params: GetExperiencesByRegionByRegionIdTailCountsParams, options?: Parameters<typeof apiFetch>[1]): Promise<RegionTailCountsResponse> => {
-
-  return apiFetch<RegionTailCountsResponse>(getGetExperiencesByRegionByRegionIdTailCountsUrl(regionId,params),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
 export const getGetExperiencesByRegionByRegionIdLocationsUrl = (regionId: number,
     params?: GetExperiencesByRegionByRegionIdLocationsParams,) => {
   const normalizedParams = new URLSearchParams();
@@ -20260,6 +20286,108 @@ export const getGetExperiencesByIdFindsUrl = (id: number,) => {
 export const getExperiencesByIdFinds = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<SiteFindsResponse> => {
 
   return apiFetch<SiteFindsResponse>(getGetExperiencesByIdFindsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getGetExperiencesByRegionByRegionIdTailUrl = (regionId: number,
+    params?: GetExperiencesByRegionByRegionIdTailParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/experiences/by-region/${encodeURIComponent(String(regionId))}/tail?${stringifiedParams}` : `/api/experiences/by-region/${encodeURIComponent(String(regionId))}/tail`
+}
+
+/**
+ * A signed-in caller may get a different answer.
+ * @summary List the places a crowded city crowds out of a region's list, the best known first
+ */
+export const getExperiencesByRegionByRegionIdTail = async (regionId: number,
+    params?: GetExperiencesByRegionByRegionIdTailParams, options?: Parameters<typeof apiFetch>[1]): Promise<RegionTailResponse> => {
+
+  return apiFetch<RegionTailResponse>(getGetExperiencesByRegionByRegionIdTailUrl(regionId,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getGetExperiencesByRegionByRegionIdWorksUrl = (regionId: number,
+    params?: GetExperiencesByRegionByRegionIdWorksParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/experiences/by-region/${encodeURIComponent(String(regionId))}/works?${stringifiedParams}` : `/api/experiences/by-region/${encodeURIComponent(String(regionId))}/works`
+}
+
+/**
+ * A signed-in caller may get a different answer.
+ * @summary List the works a region's places show, subregions included, the best known first
+ */
+export const getExperiencesByRegionByRegionIdWorks = async (regionId: number,
+    params?: GetExperiencesByRegionByRegionIdWorksParams, options?: Parameters<typeof apiFetch>[1]): Promise<RegionWorksResponse> => {
+
+  return apiFetch<RegionWorksResponse>(getGetExperiencesByRegionByRegionIdWorksUrl(regionId,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getGetExperiencesByRegionByRegionIdTailCountsUrl = (regionId: number,
+    params: GetExperiencesByRegionByRegionIdTailCountsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/experiences/by-region/${encodeURIComponent(String(regionId))}/tail-counts?${stringifiedParams}` : `/api/experiences/by-region/${encodeURIComponent(String(regionId))}/tail-counts`
+}
+
+/**
+ * A signed-in caller may get a different answer.
+ * @summary Count shadowed places by kind and type within a map view, without loading their cards
+ */
+export const getExperiencesByRegionByRegionIdTailCounts = async (regionId: number,
+    params: GetExperiencesByRegionByRegionIdTailCountsParams, options?: Parameters<typeof apiFetch>[1]): Promise<RegionTailCountsResponse> => {
+
+  return apiFetch<RegionTailCountsResponse>(getGetExperiencesByRegionByRegionIdTailCountsUrl(regionId,params),
   {
     ...options,
     method: 'GET'

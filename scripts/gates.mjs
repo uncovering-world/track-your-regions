@@ -396,7 +396,7 @@ const PERF_LOCAL = [
         ],
       },
       {
-        from: ['backend/src/routes/experienceRoutes.ts', 'backend/src/routes/worldViewRoutes.ts'],
+        from: ['backend/src/routes/experienceRoutes.ts', 'backend/src/routes/experienceRegionRoutes.ts', 'backend/src/routes/worldViewRoutes.ts'],
         beyond: ['backend/src/controllers/'],
       },
     ],

@@ -13690,181 +13690,6 @@
         }
       }
     },
-    "/api/experiences/by-region/{regionId}/tail": {
-      "get": {
-        "operationId": "getExperiencesByRegionByRegionIdTail",
-        "summary": "List the places a crowded city crowds out of a region's list, the best known first",
-        "tags": [
-          "experiences"
-        ],
-        "description": "A signed-in caller may get a different answer.",
-        "x-access": "optional",
-        "security": [
-          {},
-          {
-            "bearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "regionId",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            },
-            "required": true
-          },
-          {
-            "in": "query",
-            "name": "includeChildren",
-            "schema": {
-              "default": "true",
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
-            }
-          },
-          {
-            "in": "query",
-            "name": "kindId",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            }
-          },
-          {
-            "in": "query",
-            "name": "limit",
-            "schema": {
-              "default": 100,
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 5000
-            }
-          },
-          {
-            "in": "query",
-            "name": "offset",
-            "schema": {
-              "default": 0,
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 9007199254740991
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RegionTailResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/experiences/by-region/{regionId}/tail-counts": {
-      "get": {
-        "operationId": "getExperiencesByRegionByRegionIdTailCounts",
-        "summary": "Count shadowed places by kind and type within a map view, without loading their cards",
-        "tags": [
-          "experiences"
-        ],
-        "description": "A signed-in caller may get a different answer.",
-        "x-access": "optional",
-        "security": [
-          {},
-          {
-            "bearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "regionId",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            },
-            "required": true
-          },
-          {
-            "in": "query",
-            "name": "includeChildren",
-            "schema": {
-              "default": "true",
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
-            }
-          },
-          {
-            "in": "query",
-            "name": "bbox",
-            "schema": {
-              "type": "string",
-              "maxLength": 100,
-              "pattern": "^-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?,-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?,-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?,-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?$"
-            },
-            "required": true
-          },
-          {
-            "in": "query",
-            "name": "zoom",
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 24
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RegionTailCountsResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/experiences/by-region/{regionId}/locations": {
       "get": {
         "operationId": "getExperiencesByRegionByRegionIdLocations",
@@ -14255,6 +14080,275 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SiteFindsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/by-region/{regionId}/tail": {
+      "get": {
+        "operationId": "getExperiencesByRegionByRegionIdTail",
+        "summary": "List the places a crowded city crowds out of a region's list, the best known first",
+        "tags": [
+          "experiences"
+        ],
+        "description": "A signed-in caller may get a different answer.",
+        "x-access": "optional",
+        "security": [
+          {},
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "regionId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "includeChildren",
+            "schema": {
+              "default": "true",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "kindId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 100,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5000
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegionTailResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/by-region/{regionId}/works": {
+      "get": {
+        "operationId": "getExperiencesByRegionByRegionIdWorks",
+        "summary": "List the works a region's places show, subregions included, the best known first",
+        "tags": [
+          "experiences"
+        ],
+        "description": "A signed-in caller may get a different answer.",
+        "x-access": "optional",
+        "security": [
+          {},
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "regionId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "venueId",
+            "schema": {
+              "description": "One place's works; every place's where absent.",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "description": "One place's works; every place's where absent."
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "description": "Words of the title or of a maker's name, accents and case aside.",
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 100,
+              "pattern": "^[^\\u0000]*$"
+            },
+            "description": "Words of the title or of a maker's name, accents and case aside."
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 60,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegionWorksResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/by-region/{regionId}/tail-counts": {
+      "get": {
+        "operationId": "getExperiencesByRegionByRegionIdTailCounts",
+        "summary": "Count shadowed places by kind and type within a map view, without loading their cards",
+        "tags": [
+          "experiences"
+        ],
+        "description": "A signed-in caller may get a different answer.",
+        "x-access": "optional",
+        "security": [
+          {},
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "regionId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "includeChildren",
+            "schema": {
+              "default": "true",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "bbox",
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "pattern": "^-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?,-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?,-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?,-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?$"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "zoom",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegionTailCountsResponse"
                 }
               }
             }
@@ -52737,6 +52831,162 @@
         ],
         "additionalProperties": false,
         "description": "A region no longer marked visited."
+      },
+      "RegionWork": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string"
+          },
+          "treasure_type": {
+            "type": "string"
+          },
+          "artists": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Every maker the source names (#720)."
+          },
+          "attributed_artists": {
+            "$ref": "#/components/schemas/AttributedArtists"
+          },
+          "artists_curated": {
+            "type": "boolean",
+            "description": "Whether a curator has vouched for the order the makers are stored in (ADR-0040)."
+          },
+          "made": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MadeDate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "image_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_credit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageCredit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "image_shape": {
+            "$ref": "#/components/schemas/ImageShape"
+          },
+          "wikipedia_url": {
+            "$ref": "#/components/schemas/WorkArticle"
+          },
+          "shown_at": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The region's places that show it, by name, never empty: The Great Wave in Vienna is at the MAK. A museum outside the region that shows it too is not named here."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "treasure_type",
+          "artists",
+          "attributed_artists",
+          "artists_curated",
+          "made",
+          "image_url",
+          "image_credit",
+          "wikipedia_url",
+          "shown_at"
+        ],
+        "additionalProperties": false,
+        "description": "A work a traveller can see in a region."
+      },
+      "RegionWorkVenue": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string"
+          },
+          "works": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "How many works it shows."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "works"
+        ],
+        "additionalProperties": false,
+        "description": "A place of a region that shows works."
+      },
+      "RegionWorksResponse": {
+        "type": "object",
+        "properties": {
+          "works": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RegionWork"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "How many works the question names, each once however many places show it."
+          },
+          "venues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RegionWorkVenue"
+            },
+            "description": "Every place of the region that shows a work, the richest first, whatever was asked of the works."
+          }
+        },
+        "required": [
+          "works",
+          "total",
+          "venues"
+        ],
+        "additionalProperties": false,
+        "description": "A page of the works a region's places show, the best known first."
       },
       "Regions": {
         "type": "array",

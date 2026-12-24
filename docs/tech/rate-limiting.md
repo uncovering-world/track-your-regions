@@ -46,6 +46,7 @@ Unauthenticated endpoints serving the main UI. Applied to all `optionalAuth` and
 - `siteRoutes.ts` — `GET /api/site`
 - `worldViewRoutes.ts` — every `optional` read (the list, regions, geometries, members, hull params, and the `POST …/division-usage` read)
 - `experienceRoutes.ts` — `GET /kinds`, `GET /region-counts`, `GET /by-region/:id`, `GET /`, `GET /:id`, `GET /:id/locations`, `GET /:id/treasures`, `GET /:id/finds`
+- `experienceRegionRoutes.ts` — `GET /by-region/:id/tail`, `GET /by-region/:id/works`
 
 `pictureHoverLimiter` is a public read with a budget of its own: the world map's
 hover card asks for one place's picture each time the pointer rests on a pin
