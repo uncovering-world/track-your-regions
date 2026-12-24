@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: castelo-de-palmela
+ids: {wikidata: Q5049812}
+statements:
+  name: Palmela Castle
+  alias: [Castelo de Palmela]
+  shape: area
+  location: {lat: 38.56562, lon: -8.90168}
+  placed_in: Portugal > Lisbon > Palmela
+  construction:
+    - {from: "07XX", until: "11XX", source: "https://pt.wikipedia.org/wiki/Castelo_de_Palmela", note: "the Islamic fort, first built in the 8th or 9th century and made much larger from the 10th to the 12th"}
+    - {from: "11XX", until: "11XX", source: "https://pt.wikipedia.org/wiki/Castelo_de_Palmela", note: "the church of Santa Maria, built again in the Renaissance"}
+    - {from: "1166", until: "", source: "https://pt.wikipedia.org/wiki/Castelo_de_Palmela", note: "strengthened after King Afonso Henriques had taken it in 1165"}
+    - {from: "1323~", until: "", source: "https://pt.wikipedia.org/wiki/Castelo_de_Palmela", note: "the keep, thought to be of the time of King Dinis; Turismo de Lisboa gives it to the Master of Avis"}
+    - {from: "1423", until: "1443~", source: "https://pt.wikipedia.org/wiki/Castelo_de_Palmela", note: "made larger by King João I, with the church and the convent of the Order of Santiago"}
+    - {from: "16XX", until: "17XX", source: "https://pt.wikipedia.org/wiki/Castelo_de_Palmela", note: "the bastions of King Pedro II, who reigned until 1706"}
+  use:
+    - {value: castle, from: "07XX", source: "https://pt.wikipedia.org/wiki/Castelo_de_Palmela"}
+    - {value: seat of the Order of Santiago, from: "1443", until: "1834", source: "https://visitpalmela.pt/conhecer/galeria"}
+    - {value: barracks, from: "1834", until: "", source: "https://pt.wikipedia.org/wiki/Castelo_de_Palmela", note: "a garrison of the army came in when the Order left; no page read dates its end"}
+    - {value: hotel, from: "1945", source: "https://pt.wikipedia.org/wiki/Castelo_de_Palmela", note: "the convent, a pousada, in the chain Pousadas de Portugal since the 1970s"}
+    - {value: museum, source: "https://visitpalmela.pt/conhecer/galeria", note: "rooms of the municipal museum"}
+  access: {value: open, source: "https://visitpalmela.pt/conhecer/galeria", note: "the grounds hold the church of Santiago, the museum, the tourist office, shops and a tavern. No page read gives hours (page of December 2026)"}
+  visible: something
+  website: "https://visitpalmela.pt/conhecer/galeria"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Castelo_de_Palmela"
+  stood: {from: "07XX", source: "https://pt.wikipedia.org/wiki/Castelo_de_Palmela", note: "or the 9th century"}
+  picture: "PalmelaCastle1.jpg"
+  outline: {osm: way/1360479632}
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Castelo_de_Palmela"
+  - "https://visitpalmela.pt/conhecer/galeria"
+  - "https://en.wikipedia.org/wiki/Castle_of_Palmela"
+  - "https://www.visitlisboa.com/pt-pt/locais/castelo-de-palmela"
+  - "https://visitpalmela.pt/conhecer/castelo-de-palmela-7-novas-maravilhas-de-portugal"
+  - "https://en.wikivoyage.org/wiki/Palmela"
+unmodelled:
+  - fact: "Garcia de Meneses, bishop of Évora, was thrown into the cistern of the castle in 1484 for plotting against King João II, and died there"
+    class: person-tie
+    missing: "a person's tie to a place he went to"
+  - fact: "The explorer Brito Capelo was born in the castle in 1841, a son of the commander of its garrison"
+    class: person-tie
+    missing: "a person's tie to the place of his birth"
+notes: |
+  The castle on the last height of the Arrábida, with a view over both the Tagus and the Sado, to Lisbon on a clear day.
+  Portugal's first king took it in 1147. It was lost and taken again several times, for good in 1201, and was the seat of the knights of Santiago from 1443 until 1834.
+  The earthquake of 1755 did it grave damage, and the church of Santa Maria is still a ruin. Work of about 1940 cleared later buildings away.

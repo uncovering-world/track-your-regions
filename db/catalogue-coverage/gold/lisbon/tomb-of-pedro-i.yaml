@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: null
+statements:
+  name: Tomb of Pedro I
+  alias: [Túmulo de D. Pedro I, Tomb of Peter I of Portugal]
+  held_at: {value: monastery-of-alcobaca, from: "1361", source: "https://pt.wikipedia.org/wiki/Mosteiro_de_Alcobaça", note: "in the transept. After the damage of 1810 it stood in several places of the church, and since 1956 it faces the tomb of Inês again"}
+  commemorates: Q295824
+  work_type: tomb
+  iconic: true
+  picture: "Tomb of Peter I of Portugal 77.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Mosteiro_de_Alcobaça"
+  - "https://en.wikipedia.org/wiki/Alcobaça_Monastery"
+  - "https://de.wikipedia.org/wiki/Kloster_Alcobaça"
+  - "https://mosteiroalcobaca.gov.pt/unesco"
+  - "https://www.museusemonumentos.pt/pt/museus-e-monumentos/mosteiro-de-alcobaca"
+unmodelled:
+  - fact: "Ordered by King Pedro after he came to the throne in 1357, and ready in 1361"
+    class: work-date
+    missing: "when a work was made"
+notes: |
+  The tomb the king had made for himself, opposite that of Inês de Castro, whom his father had had killed in 1355. He lies among angels on a chest borne by lions, whose sides tell the life of Saint Bartholomew and scenes of his own life with Inês.
+  Its maker is unknown. With hers it is among the best Gothic sculpture of Portugal, and the World Heritage listing names the pair.
+  King Sebastião had both opened on 1 August 1569, and French soldiers broke them open in 1810. The damage was never made good.
+  Wikidata has no item of it, only one of the tomb of Inês.

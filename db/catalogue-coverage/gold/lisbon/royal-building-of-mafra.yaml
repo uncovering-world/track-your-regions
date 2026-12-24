@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: royal-building-of-mafra
+ids: {wikidata: Q599223, whc: "1573"}
+statements:
+  name: Royal Building of Mafra
+  alias: [Real Edifício de Mafra, Palácio Nacional de Mafra, Mafra National Palace, Palace of Mafra, Convento de Mafra]
+  shape: area
+  location: {lat: 38.93692, lon: -9.32639}
+  placed_in: Portugal > Lisbon > Mafra
+  construction:
+    - {from: "1717-11-17", until: "1730-10-22", source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "from the first stone to the consecration of the basilica on the king's 41st birthday"}
+    - {from: "1730-10-22", until: "1755", source: "https://en.wikipedia.org/wiki/Palace_of_Mafra", note: "the lantern of the cupola was finished in 1735; the men were called to Lisbon after the earthquake"}
+    - {from: "175X", until: "", source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "the stone altarpieces of the basilica, from the middle of the century"}
+    - {from: "1792", until: "1807", source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "the six organs of the basilica"}
+    - {from: "1796", until: "", source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "the state rooms painted for the Prince Regent João"}
+    - {from: "1855", until: "1858", source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "rooms of the south tower decorated anew when King Pedro V came to the throne and married"}
+  maker:
+    - {value: João Frederico Ludovice, role: architect, source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "born Johann Friedrich Ludwig. That the whole plan is his has been contested since Ayres de Carvalho did so in 1962"}
+    - {value: João Pedro Ludovice, role: architect, source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "his son, who shared the direction from 1730 and followed the works until 1744"}
+    - {value: Custódio Vieira, role: builder, source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "chief engineer, who built it to Ludovice's plan"}
+    - {value: Manuel da Maia, role: architect, source: "https://en.wikipedia.org/wiki/Palace_of_Mafra", note: "one of several who had a hand in it, by the English article alone"}
+    - {value: Carlos Baptista Garbo, role: builder, source: "https://en.wikipedia.org/wiki/Palace_of_Mafra", note: "from Milan"}
+    - {value: Cirilo Volkmar Machado, role: artist, source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "ceilings of the state rooms, from 1796"}
+    - {value: Alessandro Giusti, role: artist, source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "the stone altarpieces of the basilica, from the middle of the 18th century"}
+    - {value: António Xavier Machado e Cerveira, role: builder, source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "the six organs, 1792-1807, with Joaquim Peres Fontanes"}
+    - {value: Joaquim Peres Fontanes, role: builder, source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "the six organs"}
+    - {value: Domingos Sequeira, role: artist, source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "the eight royal virtues, painted on the walls of the Throne Room"}
+    - {value: Vieira Lusitano, role: artist, source: "https://en.wikipedia.org/wiki/Palace_of_Mafra", note: "wall paintings of the state rooms"}
+    - {value: Bernardo Oliveira Góis, role: artist, source: "https://en.wikipedia.org/wiki/Palace_of_Mafra", note: "wall paintings of the state rooms"}
+    - {value: Willem Witlockx, role: builder, source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "bell founder of Antwerp; a carillon"}
+    - {value: Nicolaus Levache, role: builder, source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "bell founder of Liège; a carillon"}
+  use:
+    - {value: friary, from: "1730", until: "1834-05-30", source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "of the Franciscans of Arrábida, who left in August 1833; Augustinian canons were in it in 1771-1791 and in its last months"}
+    - {value: school of sculpture, from: "1754", until: "", source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "led by Alessandro Giusti; no page read dates its end"}
+    - {value: royal residence, from: "1730", until: "1910-10-05", source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "a second home for hunting and feasts; lived in the whole year only in 1807, by the English article"}
+    - {value: parish church, from: "1835", source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "the basilica, of the parish of Santo André"}
+    - {value: barracks, from: "1841-03-24", source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "a part of the convent, given to the army that day; the English article says 1849"}
+    - {value: museum, from: "1911-03", source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "the palace; visits were already let in by 1904"}
+    - {value: music museum, from: "2025-11-22", source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "the Museu Nacional da Música, moved here from Lisbon"}
+  access: {value: open, source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/palacio-nacional-de-mafra", note: "the palace and the library by ticket, Wednesday to Monday 9:30-17:30, last entry 16:30, 15 EUR, free with the Lisboa Card by https://www.visitlisboa.com/pt-pt/locais/palacio-nacional-de-mafra; not on Tuesdays (page of December 2026). The music museum has a ticket of its own, 10 EUR, by https://www.museusemonumentos.pt/pt/museus-e-monumentos/museu-nacional-da-musica. The hunting park has its own gate"}
+  season_rule: {value: "shut on 1 January, Easter Sunday, 1 May, Ascension Thursday and 25 December", source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/palacio-nacional-de-mafra"}
+  visible: something
+  website: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/palacio-nacional-de-mafra"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Palace_of_Mafra"
+  stood: {from: "1730-10-22", source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "the basilica consecrated and the friars in; the building went on until 1755"}
+  picture: "Europa - Portugal - Lisboa - Mafra - Palacio (cropped).jpg"
+  outline: {osm: way/1594401454}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2019-07-07", source: "https://en.wikipedia.org/wiki/Palace_of_Mafra"}
+    criterion: [iv]
+    area_ha: {value: 1213.17, source: "https://en.wikipedia.org/wiki/Palace_of_Mafra"}
+    buffer_ha: {value: 693.239, source: "https://en.wikipedia.org/wiki/Palace_of_Mafra"}
+  palaces-and-residences: {}
+  places-of-worship: {type: church}
+sources:
+  - "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra"
+  - "https://en.wikipedia.org/wiki/Palace_of_Mafra"
+  - "https://www.museusemonumentos.pt/pt/museus-e-monumentos/palacio-nacional-de-mafra"
+  - "https://www.museusemonumentos.pt/pt/museus-e-monumentos/museu-nacional-da-musica"
+  - "https://de.wikipedia.org/wiki/Schloss_Mafra"
+  - "https://www.visitlisboa.com/pt-pt/locais/palacio-nacional-de-mafra"
+  - "https://observador.pt/2026/04/17/palacio-nacional-de-mafra-com-primeira-grande-requalificacao/"
+  - "https://observador.pt/seccao/sociedade/pais/lisboa/mafra/"
+  - "https://tapadademafra.pt/ingresso-unico-para-o-real-edificio-de-mafra/"
+  - "https://jornaldemafra.pt/basilica-de-mafra-reabre-ao-culto-apos-quase-dois-anos-de-reabilitacao/"
+  - "https://jornaldemafra.pt/basilica-de-mafra-reabriu-hoje-ao-culto-apos-obras-de-restauro-imagens/"
+  - "https://jornaldemafra.pt/palacio-nacional-de-mafra-sera-alvo-de-intervencao-urgente/"
+  - "https://jornaldemafra.pt/basilica-por-baixo-dos-andaimes-o-destino-incerto-dos-orgaos-de-mafra/"
+unmodelled:
+  - fact: "The basilica, closed for restoration since 9 January 2025, has held worship again since 6 December 2026, but is not yet open to visitors, while the palace round it is"
+    class: part-state
+    missing: "a closure of one part of a place while the rest is open; access and closure speak of the whole"
+  - fact: "Manuel II, the last king of Portugal, spent his last night in the country here and left for exile on 5 October 1910"
+    class: person-tie
+    missing: "a person's tie to a place he went to"
+notes: |
+  King João V had it built after a vow of 1711: a friary, if the queen bore him a child. What was planned for 13 friars grew into one building for a palace, a basilica and a friary of some 300, with about 1,200 rooms. The front hall that joins the king's and the queen's towers is 232 metres long.
+  The World Heritage property is the palace, the basilica, the convent, the Cerco garden and the hunting park together. The library and the Tapada have files of their own.
+  The basilica holds 58 statues by masters of Rome and Florence, six organs made to be played together, and two carillons cast in Antwerp and Liège, restored in 2018-2020.
+  The basilica opened again for worship on Sunday 6 December 2026, by Jornal de Mafra. The palace said that this was for worship only, and that the day for visitors would be told later. The page of Museus e Monumentos still has it closed, and the one of Turismo de Lisboa gives it hours, 9:30-13:00 and 14:00-17:30. No new concerts of the six organs were planned.
+  The storm Kristin of January 2026 damaged roofs and windows of the palace, and urgent repairs were ordered in December 2026.
+  The basilica is a parish church. No page read says how a visitor should dress.
+  One ticket for the palace, the music museum and the Tapada is sold online, 20 percent cheaper than the three.

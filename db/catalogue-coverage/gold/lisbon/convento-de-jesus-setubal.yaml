@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: convento-de-jesus-setubal
+ids: {wikidata: Q3137311}
+statements:
+  name: Convent of Jesus
+  alias: [Convento de Jesus, Monastery of Jesus of Setúbal, Igreja de Jesus]
+  shape: point
+  location: {lat: 38.52615, lon: -8.89491}
+  placed_in: Portugal > Lisbon > Setúbal
+  within: {value: setubal, source: "https://visitsetubal.com/atracoes-e-novidades/convento-e-igreja-de-jesus/"}
+  founded: {from: "1490~", source: "https://en.wikipedia.org/wiki/Monastery_of_Jesus_of_Setúbal", note: "by Justa Rodrigues Pereira, nurse of the later King Manuel I"}
+  construction:
+    - {from: "1490", until: "1496", source: "https://visitsetubal.com/atracoes-e-novidades/convento-e-igreja-de-jesus/", note: "the English article has the church built between 1490 and 1510: its stone vault is of after 1495, and the apse may have been built again in the 1510s"}
+    - {from: "16XX", until: "16XX", source: "https://en.wikipedia.org/wiki/Monastery_of_Jesus_of_Setúbal", note: "the blue and white tiles of the apse"}
+    - {from: "17XX", until: "17XX", source: "https://en.wikipedia.org/wiki/Monastery_of_Jesus_of_Setúbal", note: "the main altar and the pulpit"}
+  maker: {value: Diogo de Boitaca, role: architect, source: "https://visitsetubal.com/atracoes-e-novidades/convento-e-igreja-de-jesus/", note: "Diogo Boitaca on the page"}
+  use:
+    - {value: convent, from: "1496", until: "1888", source: "https://en.wikipedia.org/wiki/Monastery_of_Jesus_of_Setúbal", note: "of Poor Clares; the end is by https://visitsetubal.com/atracoes-e-novidades/convento-e-igreja-de-jesus/"}
+    - {value: church, source: "https://visitsetubal.com/atracoes-e-novidades/convento-e-igreja-de-jesus/", note: "services are still held in it"}
+    - {value: hospital, from: "1888", until: "1959", source: "https://visitsetubal.com/atracoes-e-novidades/convento-e-igreja-de-jesus/", note: "of the Misericórdia"}
+    - {value: museum, from: "1961", source: "https://visitsetubal.com/atracoes-e-novidades/convento-e-igreja-de-jesus/", note: "the Museum of Setúbal"}
+  access: {value: open, source: "https://visitsetubal.com/atracoes-e-novidades/convento-e-igreja-de-jesus/", note: "the church free, with limits during services; the museum 3 EUR, free under 12, over 65 and for school groups. Tuesday to Saturday 10:00-17:00, Sunday 14:00-17:00 from 1 October to 31 May and 15:00-19:00 in summer (page of December 2026)"}
+  season_rule: {value: "shut on Mondays and public holidays", source: "https://visitsetubal.com/atracoes-e-novidades/convento-e-igreja-de-jesus/"}
+  visible: something
+  website: "https://visitsetubal.com/atracoes-e-novidades/convento-e-igreja-de-jesus/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Monastery_of_Jesus_of_Setúbal"
+  stood: {from: "1496", source: "https://en.wikipedia.org/wiki/Monastery_of_Jesus_of_Setúbal", note: "the year the nuns were living in it"}
+  picture: "Convento de Jesús, Setúbal, Portugal, 2021-09-09, DD 75-77 HDR.jpg"
+kinds:
+  places-of-worship: {type: monastery}
+  art-museums: {}
+sources:
+  - "https://visitsetubal.com/atracoes-e-novidades/convento-e-igreja-de-jesus/"
+  - "https://en.wikipedia.org/wiki/Monastery_of_Jesus_of_Setúbal"
+  - "https://pt.wikipedia.org/wiki/Setúbal"
+  - "https://pt.wikipedia.org/wiki/Igreja_do_antigo_Mosteiro_de_Jesus"
+unmodelled:
+  - fact: "Its founder Justa Rodrigues Pereira and her family were buried in the crypt of the church"
+    class: person-tie
+    missing: "a person's tie to the place of burial"
+notes: |
+  The first building in the Manueline style: a hall church whose pillars are each three columns twisted together, by the architect who worked on the Jerónimos in Lisbon too.
+  The museum shows the church, the cloister, the upper choir and the chapter house, with some fifty works and an account of the three stages of the restoration.
+  The painted altarpiece of the church, 14 panels of about 1520 by Jorge Afonso, hangs in another house, the Galeria Municipal do Banco de Portugal.
+  Europa Nostra named it one of the seven most endangered monuments of Europe in 2013. No page read dates its opening again, gives the hours of services, or says how a visitor should dress.

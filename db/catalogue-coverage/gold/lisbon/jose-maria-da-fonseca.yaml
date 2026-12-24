@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jose-maria-da-fonseca
+ids: {wikidata: Q6293107}
+statements:
+  name: José Maria da Fonseca
+  alias: [Casa Museu José Maria da Fonseca]
+  shape: point
+  location: {value: {lat: 38.51803, lon: -9.01562}, source: "https://jmf.pt/index.php?id=95"}
+  placed_in: Portugal > Lisbon > Setúbal
+  within: {value: azeitao, source: "https://jmf.pt/index.php?id=95"}
+  founded: {from: "1834", source: "https://jmf.pt/index.php?id=95", note: "the firm, in this house"}
+  construction: {from: "18XX", until: "18XX", source: "https://jmf.pt/index.php?id=95", note: "the house"}
+  use:
+    - {value: winery, from: "1834", source: "https://jmf.pt/index.php?id=95"}
+    - {value: family home, until: "197X", source: "https://jmf.pt/index.php?id=95", note: "of the Soares Franco family"}
+    - {value: museum, source: "https://jmf.pt/index.php?id=95", note: "the house and the old cellars"}
+  access: {value: open, source: "https://jmf.pt/index.php?id=95", note: "by guided visit, daily: April to October 10:00-17:30, November to March 10:00-16:30, better booked ahead. The shop keeps longer hours, until 17:30 in winter and 19:00 in summer (page of December 2026)"}
+  visible: something
+  address: "Rua José Augusto Coelho 11/13, Vila Nogueira de Azeitão"
+  website: "https://www.jmf.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/José_Maria_da_Fonseca"
+  picture: "José Maria da Fonseca.jpg"
+kinds:
+  wineries-and-vineyards: {}
+sources:
+  - "https://jmf.pt/index.php?id=95"
+  - "https://jmf.pt/index.php?id=90"
+  - "https://pt.wikipedia.org/wiki/José_Maria_da_Fonseca"
+unmodelled: []
+notes: |
+  The oldest maker of table wine in Portugal, still held by its founder's family. The visit begins in the house and goes on to the cellars: the Mata and the Teares Novos, where the red Periquita ages in wood, and the Teares Velhos, with moscatels more than a hundred years old. It ends with a tasting.
+  The founder, José Maria da Fonseca, was born in Vilar Seco on 31 May 1804. The rosé Lancers, sold since 1944, is of the house too. The Swiss architect Ernesto Korrodi restored the house in 1923; no page read names who built it.
+  About 42,000 people came in 2023. The page gives no price.

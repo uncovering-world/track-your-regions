@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: setubal
+ids: {wikidata: Q173699}
+statements:
+  name: Setúbal
+  shape: area
+  location: {lat: 38.52431, lon: -8.89261}
+  placed_in: Portugal > Lisbon > Setúbal
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Setúbal", note: "by the Fertagus and CP trains from Lisbon. Ferries and catamarans cross to Tróia, in about 25 minutes by ferry"}
+  visible: something
+  website: "https://visitsetubal.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Setúbal"
+  picture: "Fuerte de San Felipe, Setúbal, Portugal, 2012-05-11, DD 13.JPG"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Setúbal"
+  - "https://en.wikipedia.org/wiki/Setúbal"
+  - "https://pt.wikipedia.org/wiki/Setúbal"
+  - "https://de.wikipedia.org/wiki/Setúbal"
+  - "https://www.mun-setubal.pt/mercado-livramento-150-anos/"
+unmodelled:
+  - fact: "The poet Manuel Maria Barbosa du Bocage was born here on 15 September 1765, a day the town keeps as its holiday"
+    class: person-tie
+    missing: "a person's tie to a place"
+notes: |
+  A working port on the mouth of the Sado, between the hills of Arrábida and the sands of Tróia. One comes for the fish, the market, the Convent of Jesus and the boats to the dolphins.
+  It got its charter in March 1249 from the Order of Santiago, its own territory in 1343, and was made a city in 1860. No page dates a founding, so it states none.
+  In the early 20th century it was Portugal's first town for canned sardines; none of those factories works today.
+  The Praça de Bocage is its middle, and the fort of São Filipe stands above it. No page read gives the state of the fort in December 2026.
+  The Wikidata item is of the municipality as well.

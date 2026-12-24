@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: praia-dos-galapinhos
+ids: {wikidata: Q49324260}
+statements:
+  name: Praia dos Galapinhos
+  alias: [Praia de Galapinhos, Galapinhos Beach]
+  shape: area
+  location: {lat: 38.48387, lon: -8.96835}
+  placed_in: Portugal > Lisbon > Setúbal
+  within: {value: arrabida-natural-park, source: "https://pt.wikipedia.org/wiki/Praia_de_Galapinhos"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Setúbal", note: "free. In the bathing season private cars may be kept off the road to the beaches between 7:00 and 20:00, and bus 4477 goes to and fro between Creiro and Galapos every half hour from 8:30 to 20:00, by https://echoboomer.pt/arrabida-sem-carros-setubal-mantem-restricoes-epoca-balnear-2026/. The page names Galapos, next to it, and not this beach"}
+  season_rule: {value: "road limits in the bathing season", source: "https://echoboomer.pt/arrabida-sem-carros-setubal-mantem-restricoes-epoca-balnear-2026/", note: "in 2026 from 4 June to 15 September"}
+  visible: something
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Praia_de_Galapinhos"
+  picture: "Praia de Galapinhos.jpg"
+  outline: {osm: way/208966021}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Praia_de_Galapinhos"
+  - "https://en.wikivoyage.org/wiki/Setúbal"
+  - "https://echoboomer.pt/arrabida-sem-carros-setubal-mantem-restricoes-epoca-balnear-2026/"
+  - "https://pt.wikipedia.org/wiki/Parque_Natural_da_Arrábida"
+  - "https://visitsetubal.com/roteiros/arrabida-e-praias/"
+unmodelled: []
+notes: |
+  A small white cove below wooded slopes, with calm and clear water. A vote held by the site European Best Destinations named it the finest beach of Europe in 2017.
+  It lies next to the beach of Galapos. No page read says that there are lifeguards.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ericeira
+ids: {wikidata: Q1351868}
+statements:
+  name: Ericeira
+  shape: area
+  location: {lat: 38.96278, lon: -9.41528}
+  placed_in: Portugal > Lisbon > Mafra
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Ericeira", note: "by bus from Lisbon, Mafra and Sintra. By bus from Campo Grande in Lisbon for under 7 EUR, all year round, by https://thesurfatlas.com/surfing-portugal/ericeira-surf/"}
+  season_rule: {value: "surfing all year: the biggest swells from November to March, for the advanced; the easiest waves from June to August; September and October are held to be the prime season", source: "https://thesurfatlas.com/surfing-portugal/ericeira-surf/"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ericeira"
+  picture: "Vista da Ericeira.jpg"
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Ericeira"
+  - "https://thesurfatlas.com/surfing-portugal/ericeira-surf/"
+  - "https://en.wikipedia.org/wiki/Ericeira"
+  - "https://pt.wikipedia.org/wiki/Ericeira"
+  - "https://de.wikipedia.org/wiki/Ericeira"
+unmodelled:
+  - fact: "Manuel II, the last king of Portugal, went into exile from the Praia dos Pescadores here on 5 October 1910"
+    class: person-tie
+    missing: "a person's tie to a place he went to"
+notes: |
+  A fishing town of white houses on a cliff above its beaches, 35 km north-west of Lisbon.
+  The coast to the north of it, with seven waves over reefs, Coxos and Ribeira d'Ilhas among them, was named a World Surfing Reserve in 2011. That reserve is a strip of coast and not the town. The beaches to the south, Foz do Lizandro among them, are of sand and suit beginners.
+  Its first charter dates from 1229 and a new one from 1513, and it had a municipality of its own until 1855. No page dates a founding of the town, so it states none.
+  The harbour was the busiest of Estremadura in the 19th century. The procession of Nossa Senhora da Boa Viagem, on the third Sunday of August, is one of its feasts.
+  The article and the Wikidata item are of the parish.

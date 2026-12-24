@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: obidos
+ids: {wikidata: Q275862}
+statements:
+  name: Óbidos
+  shape: area
+  location: {lat: 39.36195, lon: -9.15713}
+  placed_in: Portugal > Óbidos
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Óbidos", note: "free to walk in. The coach called Rápida Verde goes from Lisbon, 9.25 EUR, and is the fastest way. By car on the A8, about 80 km, with car parks outside the walls, by https://turismo.obidos.pt/como-chegar/"}
+  season_rule: {value: "a Christmas town in the castle grounds from the end of November to early January, by ticket", source: "https://turismo.obidos.pt/2026/11/14/do-mundo-de-pinocchio-e-das-marionetas-ao-acender-das-luzes-obidos-vila-natal-2026-promete-voltar-a-encantar/", note: "in 2026-2027 from 27 November to 3 January, 12 EUR, children of 3 to 11 years 8 EUR, and less for students, families and those over 65"}
+  visible: something
+  website: "https://turismo.obidos.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Óbidos,_Portugal"
+  picture: "Óbidos view592.jpg"
+  outline: {osm: way/64880896}
+kinds:
+  towns-and-villages: {}
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Óbidos"
+  - "https://turismo.obidos.pt/2026/11/14/do-mundo-de-pinocchio-e-das-marionetas-ao-acender-das-luzes-obidos-vila-natal-2026-promete-voltar-a-encantar/"
+  - "https://turismo.obidos.pt/como-chegar/"
+  - "https://en.wikipedia.org/wiki/Óbidos,_Portugal"
+  - "https://pt.wikipedia.org/wiki/Óbidos"
+  - "https://de.wikipedia.org/wiki/Óbidos_(Portugal)"
+  - "https://turismo.obidos.pt/a-vila/"
+  - "https://turismo.obidos.pt/2020/07/30/castelo/"
+  - "https://turismo.obidos.pt/2020/10/27/mercado-medieval-de-obidos/"
+  - "https://pt.wikipedia.org/wiki/Castelo_de_Óbidos"
+unmodelled:
+  - fact: "The painter Josefa de Óbidos, who died on 22 July 1684, is counted among its people"
+    class: person-tie
+    missing: "a person's tie to a place"
+notes: |
+  A small town of white houses within a full ring of medieval walls, below a castle. One can walk on the walls all the way round, 1,565 metres, up to 13 metres above the ground.
+  King Afonso Henriques took it from the Moors on 11 January 1148, which is the town's holiday. In 1210 it was given to Queen Urraca, and from 1282 it was part of the dowry of Portugal's queens, until 1834. No page dates a founding, so it states none; its first charter is of 1195 by the articles.
+  The castle got its keep about 1325, under King Dinis, and another tower in 1375. Its palace, rebuilt in the 16th century, was made into a pousada, a hotel, in 1948-1950.
+  The earthquake of 1755 damaged the walls and some churches.
+  UNESCO named it a City of Literature on 11 December 2015, and there is a bookshop in a church. The literary festival Fólio comes back in 2027. A medieval market has been held since 2002, in summer, and ginjinha, a cherry liqueur, is drunk from small cups of chocolate.
+  The article and the Wikidata item are of the municipality as well.

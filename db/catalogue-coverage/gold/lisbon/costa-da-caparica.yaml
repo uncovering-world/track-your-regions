@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: costa-da-caparica
+ids: {wikidata: Q598662}
+statements:
+  name: Costa da Caparica
+  alias: [Costa de Caparica]
+  shape: area
+  location: {lat: 38.64458, lon: -9.23556}
+  placed_in: Portugal > Lisbon > Almada
+  access: {value: open, source: "https://pt.wikipedia.org/wiki/Costa_da_Caparica", note: "free. Buses 3708 from Cais do Sodré, 3709 from Marquês de Pombal, 3710 from Areeiro, 3011 and 3022 from the ferry at Cacilhas. The little train along the beaches has not run since 2020"}
+  season_rule: {value: "bathing season from 1 June", source: "https://portugal.gov.pt/gc25/comunicacao/noticias/reposicao-de-areias-na-costa-da-caparica-concluida-antes-da-epoca-balnear", note: "the date of 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Costa_da_Caparica"
+  picture: "2010-03-07 14 02 24 Portugal-Costa de Caparica (cropped).jpg"
+  outline: {osm: relation/8058727}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Costa_da_Caparica"
+  - "https://portugal.gov.pt/gc25/comunicacao/noticias/reposicao-de-areias-na-costa-da-caparica-concluida-antes-da-epoca-balnear"
+  - "https://en.wikipedia.org/wiki/Costa_da_Caparica"
+  - "https://de.wikipedia.org/wiki/Costa_da_Caparica"
+  - "https://en.wikivoyage.org/wiki/Costa_da_Caparica"
+unmodelled: []
+notes: |
+  The long beach of Lisbon across the Tagus, about 30 kilometres of sand from the river's mouth to the lagoon of Albufeira, with a seaside town at its north end that became a city on 9 December 2004.
+  There are waves for surfers of every level, and schools. Behind the southern beaches runs a cliff full of fossils, a protected landscape since 1984. The Praia da Adiça has been a beach for naturists since 2015.
+  The sea eats the northern beaches. In 2026 a million cubic metres of sand were laid along 3.9 kilometres, from São João to the Praia da Saúde, which was to make them up to 40 metres wider by the start of the season.
+  The article and the Wikidata item are of the parish and the town.

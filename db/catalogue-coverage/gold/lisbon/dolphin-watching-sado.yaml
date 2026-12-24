@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dolphin-watching-sado
+statements:
+  name: Dolphin watching in the Sado
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: Portugal > Lisbon > Setúbal, source: "https://www.visitlisboa.com/pt-pt/locais/rotas-do-sal"}
+    - {value: Portugal > Grândola, source: "https://www.visitlisboa.com/pt-pt/locais/rotas-do-sal", note: "Tróia, with its marina"}
+  held_at:
+    - {value: setubal, source: "https://www.visitlisboa.com/pt-pt/locais/rotas-do-sal", note: "boats from the Doca das Fontainhas"}
+    - {value: troia, source: "https://www.visitlisboa.com/pt-pt/locais/rotas-do-sal", note: "boats from the marina"}
+  season_rule: {value: "the dolphins are there all year; in August boats may not watch them at the mouth of the estuary, nor anywhere in it from 13:00 to 15:00", source: "https://echoboomer.pt/proibida-observacao-golfinhos-entrada-estuario-do-sado/", note: "as ordered for 1 to 31 August 2025, the third year running; no page read tells of August 2026"}
+  access: {value: open, source: "https://www.visitlisboa.com/pt-pt/locais/rotas-do-sal", note: "by boat, with firms such as Rotas do Sal, Vertigem Azul and Dolphin Bay, the last two by https://en.wikivoyage.org/wiki/Setúbal"}
+  picture: "Golfinhos do Sado.jpg"
+kinds:
+  wildlife-encounters: {}
+sources:
+  - "https://www.visitlisboa.com/pt-pt/locais/rotas-do-sal"
+  - "https://echoboomer.pt/proibida-observacao-golfinhos-entrada-estuario-do-sado/"
+  - "https://en.wikivoyage.org/wiki/Setúbal"
+  - "https://postal.pt/nacional/proibida-observacao-de-golfinhos-na-entrada-do-estuario-do-sado-em-agosto/"
+  - "https://www.dn.pt/arquivo/diario-de-noticias/palavra-a-palavra-salvam-se-golfinhos-no-sado-14119512.html"
+  - "https://observador.pt/2026/01/20/bravo-e-o-mais-recente-golfinho-a-nascer-no-estuario-do-sado/"
+  - "https://www.noticiasaominuto.com/pais/2361395/proibida-observacao-de-golfinhos-no-sado-entre-sabado-e-30-de-agosto"
+unmodelled:
+  - fact: "Some thirty licensed boats of several firms take people to the dolphins"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  A family of bottlenose dolphins lives in the estuary all year, about 25 of them in January 2026, when a calf was named Bravo. It is the only one resident in Portugal. Each is known by its fin and has a name.
+  Rotas do Sal says that 98.6 percent of its trips in 2017 met them.
+  A boat may come no nearer than 30 metres and stay no longer than 30 minutes, with no more than three boats within 100 metres. Nobody may swim with the dolphins or feed them.
+  The limits were first tried from 15 July to 30 August 2023, to spare the animals from the crowd of boats in summer. No page read gives a price.

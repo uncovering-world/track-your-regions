@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: surfing
+statements:
+  name: Surfing on the Lisbon coast
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: Portugal > Lisbon, source: "https://en.wikipedia.org/wiki/Ericeira"}
+    - {value: Portugal > Nazaré, source: "https://en.wikipedia.org/wiki/Nazaré,_Portugal"}
+  held_at:
+    - {value: ribeira-d-ilhas, source: "https://en.wikipedia.org/wiki/Ericeira"}
+    - {value: ericeira, source: "https://thesurfatlas.com/surfing-portugal/ericeira-surf/"}
+    - {value: praia-do-guincho, source: "https://en.wikipedia.org/wiki/Praia_do_Guincho", note: "with strong currents; windy in summer"}
+    - {value: praia-grande, source: "https://pt.wikipedia.org/wiki/Praia_Grande_(Sintra)"}
+    - {value: praia-das-macas, source: "https://lisbonlisboaportugal.com/lisbon-beaches/Praia-das-Macas-beach-portugal.html", note: "good enough waves, though most go to Praia Grande next to it"}
+    - {value: praia-de-carcavelos, source: "https://pt.wikipedia.org/wiki/Praia_de_Carcavelos"}
+    - {value: costa-da-caparica, source: "https://en.wikivoyage.org/wiki/Costa_da_Caparica"}
+    - {value: nazare, source: "https://en.wikipedia.org/wiki/Nazaré,_Portugal", note: "contests on giant waves in winter, for the very best"}
+  season_rule: {value: "all year; the biggest swells from November to March, the easiest waves from June to August; September and October are held to be the prime season", source: "https://thesurfatlas.com/surfing-portugal/ericeira-surf/", note: "said of Ericeira"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Costa_da_Caparica", note: "the beaches are free. A group lesson cost 30 EUR and a private one 60 EUR at a school in Costa da Caparica in January 2024"}
+  picture: "Surfers at Carcavelos Portugal.jpg"
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ericeira"
+  - "https://thesurfatlas.com/surfing-portugal/ericeira-surf/"
+  - "https://en.wikipedia.org/wiki/Praia_do_Guincho"
+  - "https://pt.wikipedia.org/wiki/Praia_Grande_(Sintra)"
+  - "https://pt.wikipedia.org/wiki/Praia_de_Carcavelos"
+  - "https://en.wikivoyage.org/wiki/Costa_da_Caparica"
+  - "https://pt.wikipedia.org/wiki/Ericeira"
+  - "https://en.wikipedia.org/wiki/Nazaré,_Portugal"
+  - "https://lisbonlisboaportugal.com/lisbon-beaches/Praia-das-Macas-beach-portugal.html"
+unmodelled:
+  - fact: "People surf at many beaches of the coast, by some counts at more than 65 spots round Ericeira alone"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  The open Atlantic breaks on both sides of the mouth of the Tagus. Costa da Caparica, with its long beach of sand, has waves for every level. The reefs north of Ericeira, a World Surfing Reserve since 2011, are for the experienced; Foz do Lizandro, south of the town, is where its schools teach.
+  The giant waves of Nazaré lie further north; a few of the best ride them, and visitors watch; the file of Nazaré has them.

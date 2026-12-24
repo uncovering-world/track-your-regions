@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ribeira-d-ilhas
+ids: {wikidata: Q10352663, osm: way/27265003}
+statements:
+  name: Ribeira d'Ilhas
+  alias: [Praia de Ribeira d'Ilhas]
+  shape: area
+  location: {lat: 38.9878, lon: -9.4193}
+  placed_in: Portugal > Lisbon > Mafra
+  access: {value: open, source: "https://pt.wikipedia.org/wiki/Praia_da_Ribeira_d'Ilhas", note: "with bars by the car park that keep open all year. The waves break over rock, and one paddles out from the beach. Two kilometres north of Ericeira, by https://en.wikipedia.org/wiki/Ericeira"}
+  season_rule: {value: "lifeguards in the bathing season", source: "https://pt.wikipedia.org/wiki/Praia_da_Ribeira_d'Ilhas"}
+  visible: something
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Praia_da_Ribeira_d'Ilhas"
+  picture: "Praia de Ribeira d'Ilhas 01.jpg"
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Praia_da_Ribeira_d'Ilhas"
+  - "https://en.wikipedia.org/wiki/Ericeira"
+  - "https://thesurfatlas.com/surfing-portugal/ericeira-surf/"
+  - "https://pt.wikipedia.org/wiki/Ericeira"
+unmodelled: []
+notes: |
+  The beach of the great surfing contests of Ericeira, among them, for years, a round of the world tour. Its wave runs to the right over a reef, long and dependable, and suits those who already surf; schools bring their better pupils here in summer.
+  It is one of the seven waves of the World Surfing Reserve of 2011.
+  It flies the Blue Flag and is marked as an accessible beach, by the Portuguese article.
+  The town council took over the surf camp in August 2012 and put up new buildings, planned to open for the season of 2013.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: null
+ids: {wikidata: Q10386015}
+statements:
+  name: Tomb of Inês de Castro
+  alias: [Túmulo de Inês de Castro, Túmulo de D. Inês de Castro]
+  held_at: {value: monastery-of-alcobaca, from: "1361", source: "https://pt.wikipedia.org/wiki/Mosteiro_de_Alcobaça", note: "in the transept. After the damage of 1810 it stood in several places of the church, and since 1956 it faces the tomb of Pedro again"}
+  commemorates: Q234022
+  work_type: tomb
+  iconic: true
+  picture: "Túmulo de Inês de Castro, Igreja do Mosteiro de Alcobaça 01.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Mosteiro_de_Alcobaça"
+  - "https://en.wikipedia.org/wiki/Alcobaça_Monastery"
+  - "https://de.wikipedia.org/wiki/Kloster_Alcobaça"
+  - "https://mosteiroalcobaca.gov.pt/unesco"
+  - "https://www.museusemonumentos.pt/pt/museus-e-monumentos/mosteiro-de-alcobaca"
+unmodelled:
+  - fact: "Ordered by King Pedro after he came to the throne in 1357, and ready in 1361"
+    class: work-date
+    missing: "when a work was made"
+notes: |
+  The tomb King Pedro I had made for Inês de Castro, killed on his father's order in 1355. When it was ready in 1361 he had her brought from Coimbra with the honours of a queen. A legend, told by the English article as one, has the court made to kiss her hand.
+  She lies among angels on a chest borne by creatures half man and half beast. Its sides tell the life of Christ with the Crucifixion and the Last Judgement.
+  Its maker is unknown. King Sebastião had it opened on 1 August 1569, and French soldiers broke it open in 1810.

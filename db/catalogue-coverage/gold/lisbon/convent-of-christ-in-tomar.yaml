@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: convent-of-christ-in-tomar
+ids: {wikidata: Q736692, whc: "265"}
+statements:
+  name: Convent of Christ
+  alias: [Convento de Cristo, Convent of Christ in Tomar, Castle and Convent of Christ]
+  shape: area
+  location: {lat: 39.60364, lon: -8.41926}
+  placed_in: Portugal > Tomar
+  founded: {from: "1160", source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/convento-de-cristo", note: "the castle, with the town of Tomar, by the Templars under Gualdim Pais. The English article also has the castle founded in 1118"}
+  construction:
+    - {from: "1160~", until: "1190~", source: "https://pt.wikipedia.org/wiki/Convento_de_Cristo", note: "the castle and the first stage of the Charola, the Templars' round church"}
+    - {from: "1230~", until: "1250~", source: "https://pt.wikipedia.org/wiki/Convento_de_Cristo", note: "the Charola finished"}
+    - {from: "1420~", until: "1460~", source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/convento-de-cristo", note: "the Lavagem and the Cemitério cloisters, under Henry the Navigator"}
+    - {from: "1484", until: "1484", source: "https://en.wikipedia.org/wiki/Convent_of_Christ_(Tomar)", note: "a sacristy, now the Hall of Passage"}
+    - {from: "1499", until: "", source: "https://en.wikipedia.org/wiki/Convent_of_Christ_(Tomar)", note: "the Charola painted and set with statues, for King Manuel I"}
+    - {from: "1510", until: "1515", source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/convento-de-cristo", note: "the Manueline nave with the window of the chapter room: Diogo de Arruda until 1513, then João de Castilho"}
+    - {from: "1532~", until: "1552~", source: "https://pt.wikipedia.org/wiki/Convento_de_Cristo", note: "the new convent of King João III round five cloisters, under João de Castilho"}
+    - {from: "1557", until: "1591", source: "https://de.wikipedia.org/wiki/Convento_de_Cristo", note: "the main cloister, begun by Diogo de Torralva and finished by Filipe Terzi; the Portuguese article has Torralva at work after 1554"}
+    - {from: "1593", until: "1614", source: "https://en.wikivoyage.org/wiki/Tomar", note: "the aqueduct of the Pegões"}
+    - {from: "1618", until: "", source: "https://de.wikipedia.org/wiki/Convento_de_Cristo", note: "the royal gatehouse, its stairs and the Sala dos Reis"}
+    - {from: "1675~", until: "1700~", source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/convento-de-cristo", note: "the great infirmary and the new pharmacy, in the last quarter of the 17th century"}
+    - {from: "1835", until: "", source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/convento-de-cristo", note: "the west wing of the Corvos cloister made into a neoclassical house for Costa Cabral, some time after he bought it"}
+  maker:
+    - {value: Fernão Gonçalves, role: architect, source: "https://pt.wikipedia.org/wiki/Convento_de_Cristo", note: "the Cemitério cloister"}
+    - {value: Diogo de Arruda, role: architect, source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/convento-de-cristo", note: "the nave, 1510-1513"}
+    - {value: João de Castilho, role: architect, source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/convento-de-cristo", note: "the nave from 1513, and the convent of João III"}
+    - {value: Pedro Algorreta, role: architect, source: "https://pt.wikipedia.org/wiki/Convento_de_Cristo", note: "helped Castilho with the crossing of the dormitory corridors"}
+    - {value: Diogo de Torralva, role: architect, source: "https://pt.wikipedia.org/wiki/Convento_de_Cristo", note: "the main cloister"}
+    - {value: Francisco Lopes, role: builder, source: "https://pt.wikipedia.org/wiki/Convento_de_Cristo", note: "went on with the main cloister after Torralva died in 1566"}
+    - {value: Filippo Terzi, role: architect, source: "https://pt.wikipedia.org/wiki/Convento_de_Cristo", note: "the end of the main cloister, and the aqueduct; the page writes Filipe Terzi"}
+    - {value: Pedro Fernandes de Torres, role: artist, source: "https://pt.wikipedia.org/wiki/Convento_de_Cristo", note: "the fountain of the main cloister"}
+    - {value: Inácia da Encarnação, role: artist, source: "https://pt.wikipedia.org/wiki/Convento_de_Cristo", note: "the terracotta of the seated Christ, 1654"}
+    - {value: Diogo Marques Lucas, role: architect, source: "https://de.wikipedia.org/wiki/Convento_de_Cristo", note: "the royal gatehouse and the Sala dos Reis"}
+  use:
+    - {value: seat of the Knights Templar in Portugal, from: "1160", until: "1312", source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/convento-de-cristo"}
+    - {value: seat of the Order of Christ, from: "1357", until: "1834", source: "https://pt.wikipedia.org/wiki/Convento_de_Cristo", note: "a convent of monks under strict rule from the reform that began in 1529"}
+    - {value: private palace, from: "1835", until: "1939", source: "https://pt.wikipedia.org/wiki/Convento_de_Cristo", note: "a part, bought by Costa Cabral in 1835, by https://www.museusemonumentos.pt/pt/museus-e-monumentos/convento-de-cristo, and got back by the State from the heirs of the counts of Tomar"}
+    - {value: military hospital, from: "18XX", until: "", source: "https://pt.wikipedia.org/wiki/Convento_de_Cristo", note: "in the old infirmaries, from the end of the 19th century"}
+    - {value: barracks, from: "1917", until: "198X", source: "https://pt.wikipedia.org/wiki/Convento_de_Cristo", note: "all but the church held by the Ministry of War; the State had the whole back in the middle of the 1980s, by https://www.museusemonumentos.pt/pt/museus-e-monumentos/convento-de-cristo"}
+    - {value: monument open to visitors, source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/convento-de-cristo"}
+  access: {value: open, source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/convento-de-cristo", note: "by ticket, 15 EUR: October to May 9:00-17:30, last entry 17:00; June to September 9:00-18:30, last entry 18:00 (page of December 2026). By an hourly train from Lisbon, about two hours, by https://en.wikivoyage.org/wiki/Tomar"}
+  season_rule: {value: "shut on 1 January, 1 March, Easter Sunday, 1 May, 24 and 25 December", source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/convento-de-cristo"}
+  closure: {from: "2026-02~", until: "2026-02-27", source: "https://www.rtp.pt/noticias/cultura/mau-tempo-convento-de-cristo-e-mosteiro-da-batalha-reabrem-sexta-feira_n1721263", note: "after the storms of the winter; the page does not give the day it shut, which may have been at the end of January"}
+  visible: something
+  website: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/convento-de-cristo"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Convent_of_Christ_(Tomar)"
+  stood: {from: "1160~", source: "https://pt.wikipedia.org/wiki/Convento_de_Cristo", note: "the castle and the Charola, round which the rest grew"}
+  picture: "Casa do Capítulo, Convento de Cristo 81.jpg"
+  outline: {osm: relation/6826254}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1983", source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/convento-de-cristo"}
+    criterion: [i, vi]
+  places-of-worship: {type: monastery}
+  castles-and-fortresses: {}
+sources:
+  - "https://www.museusemonumentos.pt/pt/museus-e-monumentos/convento-de-cristo"
+  - "https://pt.wikipedia.org/wiki/Convento_de_Cristo"
+  - "https://en.wikipedia.org/wiki/Convent_of_Christ_(Tomar)"
+  - "https://de.wikipedia.org/wiki/Convento_de_Cristo"
+  - "https://en.wikivoyage.org/wiki/Tomar"
+  - "https://www.rtp.pt/noticias/cultura/mau-tempo-convento-de-cristo-e-mosteiro-da-batalha-reabrem-sexta-feira_n1721263"
+unmodelled:
+  - fact: "In December 2026 the south terrace with the way to the Horta dos Frades, the wax terrace of the main cloister, the Lavagem cloister, and the garden and forecourt are under limits of access for restoration works, while the rest is open"
+    class: part-state
+    missing: "a closure of one part of a place while the rest is open; access and closure speak of the whole"
+  - fact: "The paintings of the Charola are attributed to the workshop of Jorge Afonso, and its statues to Olivier de Gand and Hernán Muñoz"
+    class: attributed-maker
+    missing: "a maker held by attribution only"
+notes: |
+  The stronghold of the Templars above Tomar, and after them of the Order of Christ, which paid for Portugal's voyages. Five centuries of building stand side by side: a round church of the 12th century after the Holy Sepulchre, a Manueline nave with the famous window of ropes and corals, and a Renaissance convent.
+  The cortes of 1581 met in front of the church and hailed Philip II of Spain as king of Portugal.
+  French troops destroyed the choir stalls in 1811. In 1852 King Fernando had the upper floor of the Santa Bárbara cloister taken down, so that the window could be seen. The restoring of the Charola, ended in 2013, brought painted walls to light.
+  The property also takes in the wood of the Sete Montes, the chapel of the Conceição and the aqueduct of the Pegões, about 6 km long with 180 arches. The storms of early 2026 destroyed the little Charolinha in the wood.
+  Neither article nor the monument's page gives the area of the property. The convent still has a use of devotion by the Portuguese article; no page read tells of regular services or of how to dress.
