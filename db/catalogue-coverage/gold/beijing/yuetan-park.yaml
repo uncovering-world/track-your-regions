@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yuetan-park
+ids: {wikidata: Q680679}
+statements:
+  name: Yuetan Park
+  alias: [Temple of the Moon, Altar of the Moon, 月坛公园, 月坛, Yuetan Gongyuan, 夕月坛]
+  shape: area
+  location: {lat: 39.91587, lon: 116.34601}
+  placed_in: China > Beijing
+  construction:
+    - {until: "1530", source: "https://zh.wikipedia.org/wiki/月坛", note: "the altar with its halls"}
+    - {until: "1651", source: "https://zh.wikipedia.org/wiki/月坛", note: "built anew"}
+    - {until: "1755", source: "https://zh.wikipedia.org/wiki/月坛", note: "the inner wall, of earth till then, faced with brick"}
+    - {until: "1983", source: "https://zh.wikipedia.org/wiki/月坛", note: "the southern garden, with pavilions named after the moon"}
+    - {from: "2004", until: "", source: "https://zh.wikipedia.org/wiki/月坛", note: "580 m of the inner wall built again"}
+  use:
+    - {value: imperial altar, from: "1530", until: "191X", source: "https://zh.wikipedia.org/wiki/月坛", note: "the offering to the moon at the autumn equinox; given up by the first years of the Republic"}
+    - {value: "barracks and a school", from: "19XX", until: "", source: "https://zh.wikipedia.org/wiki/月坛", note: "under the Republic"}
+    - {value: television tower, from: "1968-01-30", source: "https://zh.wikipedia.org/wiki/月坛", note: "a mast 180 m high put up from 1966 on the spot of the altar, now in reserve"}
+    - {value: public park, from: "1955", source: "https://zh.wikipedia.org/wiki/月坛"}
+  access: {value: open, source: "https://www.beijing.gov.cn/gate/big5/www.beijing.gov.cn/renwen/rwzyd/qxdw/shsherhgdlk/ytgy/202309/t20230920_3262932.html", note: "a public park by the city's page of September 2023; 1 yuan, free up to 1.2 m, by a guide in July 2026 (https://www.travelchinaguide.com/attraction/beijing/yuetan-park.htm). No page read gives its hours. The part with the site of the altar is held by a television tower"}
+  visible: something
+  address: "Yuetan North Street, Xicheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Temple_of_the_Moon_(China)"
+  stood: {from: "1955", source: "https://zh.wikipedia.org/wiki/月坛", note: "as a park; its oldest halls go back to the altar of 1530"}
+  picture: "Bell Tower(Temple of Moon).JPG"
+  outline: {osm: way/232729260}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Temple_of_the_Moon_(China)"
+  - "https://zh.wikipedia.org/wiki/月坛"
+  - "https://de.wikipedia.org/wiki/Mondaltar"
+  - "https://en.wikipedia.org/wiki/Xidan"
+  - "https://www.travelchinaguide.com/attraction/beijing/yuetan-park.htm"
+  - "https://www.beijing.gov.cn/gate/big5/www.beijing.gov.cn/renwen/rwzyd/qxdw/shsherhgdlk/ytgy/202309/t20230920_3262932.html"
+unmodelled: []
+notes: |
+  The park round the altar where the emperors made their offering to the moon at the autumn equinox. The altar itself is gone: it was pulled down in the 1960s and a television tower of 180 m stands on the spot, as a reserve.
+  Of the old place one sees the robing hall, the bell tower with a new bell after the old one, a gate of the altar and red walls that were mostly built again from 2004.
+  The robing hall was repaired after an office had left it in 2006.
+  The southern half is a garden of 1983 made round the theme of the moon.
+  In December 1979, when the city forbade posters on the Democracy Wall at Xidan, it let them be put up here instead.
+  A national monument since 2006.

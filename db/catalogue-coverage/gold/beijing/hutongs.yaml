@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hutongs
+ids: {wikidata: Q1065367}
+statements:
+  name: Hutongs of Beijing
+  alias: [Hutong, Beijing hutongs, 胡同, 北京胡同, Beijing Hutong]
+  shape: none
+  is_class: true
+  placed_in: {value: China > Beijing, source: "https://en.wikipedia.org/wiki/Hutong"}
+  use:
+    - {value: residential lanes, source: "https://en.wikipedia.org/wiki/Hutong", note: "lived in today; those near the towers and the lakes are full of visitors too"}
+  access: {value: open, source: judgement, note: "public lanes, open at any time; the courtyards behind the gates are homes"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hutong"
+  picture: "Parked bicycles on Fangzhuanchang Hutong, Beijing.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hutong"
+  - "https://zh.wikipedia.org/wiki/北京胡同"
+  - "https://de.wikipedia.org/wiki/Hutong"
+  - "https://news.bjd.com.cn/2026/08/24/11929609.shtml"
+  - "https://news.bjd.com.cn/2026/04/11/11681841.shtml"
+unmodelled:
+  - fact: "The hutongs of Beijing were first laid out under the Yuan, in the 13th century, with the streets of their capital Dadu"
+    class: first-date
+    missing: "when a kind of street first appeared in a city"
+  - fact: "Hutongs run all over the old city of Beijing: Beijing Daily has more than 1,000 of them, with their names, under the protection of the city plan of 2016 to 2035"
+    class: one-of-many-places
+    missing: "a kind of street met at an open set of places, of which the gold names only the few it has files for"
+notes: |
+  The grey lanes of old Beijing, made by the walls and gates of courtyard houses, the siheyuan, set side by side. The houses face south, so most lanes
+  run from east to west, with narrower ones between them. They were laid out when the Yuan built their capital: a great street was
+  24 paces wide, a small one 12, a hutong 6, some 9.3 m.
+  The word is often said to be Mongolian for a well; the Chinese article tells of that and of the doubts about it.
+  The counts differ by what is counted. The Chinese article has 2,076 streets and lanes under the Qing, 978 of them called hutong, and 6,074 in 1949,
+  1,330 of them called so. Beijing Daily has some 3,250 hutongs in 1949 and 1,928 in the four old districts in 2003. Many were pulled down from
+  1989 to 2019, by the English article, for new roads and buildings; the city plan of 2016 to 2035 says that the old city may not be demolished any more, and a rule of the
+  city of 2021 forbids tearing down whole tracts of the old one-storey houses. In April 2026 the city counted on eighty lanes with no parked cars by the end of the year.
+  Qianshi Hutong, near Qianmen, is 40 cm wide at its narrowest, and Jiudaowan turns nineteen times. The oldest is Zhuanta Hutong, by the Chinese
+  article, whose name stands in a play of the Yuan.

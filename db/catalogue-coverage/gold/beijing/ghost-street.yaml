@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ghost-street
+ids: {wikidata: Q10870819}
+statements:
+  name: Ghost Street
+  alias: [Gui Jie, Guijie, 簋街, 鬼街, Dongzhimen Inner Street, 东直门内大街, Dongzhimen Nei Dajie]
+  shape: line
+  length_km: {value: 1.472, source: "https://news.bjd.com.cn/2025/12/20/11475092.shtml"}
+  location: {lat: 39.93977, lon: 116.41621}
+  placed_in: China > Beijing
+  construction:
+    - {from: "2001", until: "2002", source: "https://zh.wikipedia.org/wiki/东直门内大街", note: "the street remade; the shops east of the Xiaojie crossing were pulled down"}
+  use:
+    - {value: restaurant street, from: "1997~", source: "https://zh.wikipedia.org/wiki/东直门内大街"}
+  access: {value: open, source: "https://news.bjd.com.cn/2026/06/25/11828211.shtml", note: "a street, open at any time; at the busiest restaurants people queue until midnight on working days and until one or two in the morning at weekends in summer"}
+  visible: something
+  address: "Dongzhimen Inner Street, Dongcheng District, Beijing"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/东直门内大街"
+  stood: true
+  picture: "Guijie at night (20201011185902).jpg"
+  line: [{osm: way/26812214}, {osm: way/115714351}, {osm: way/701332263}, {osm: way/701332264}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://zh.wikipedia.org/wiki/东直门内大街"
+  - "https://news.bjd.com.cn/2025/12/20/11475092.shtml"
+  - "https://news.bjd.com.cn/2025/08/14/11271027.shtml"
+  - "https://news.bjd.com.cn/2026/06/25/11828211.shtml"
+  - "https://www.beijing.gov.cn/ywdt/gqrd/202503/t20250326_4045894.html"
+  - "https://en.wikivoyage.org/wiki/Beijing/Dongzhimen_and_Ditan"
+unmodelled: []
+notes: |
+  Beijing's street for eating late, under red lanterns: more than 130 restaurants, with crayfish in chilli, hotpot, stewed offal and quick-boiled tripe. At the main house of Huda some 700 tables of guests
+  were waiting at nine in the evening of 26 June 2026.
+  People called it the ghost street after its night market; by the district's page the stalls left leaves and bones that rustled in the wind under dim lamps. In 2000 the city made it an official food street and wrote it with another sign of the same sound, that of the gui,
+  a bronze vessel for food of antiquity. At first nobody knew what a gui looked like, and a wine vessel was set up at its eastern end; a copy of a real gui took its
+  place in 2008.
+  No page read dates the street itself. It runs from the Dongzhimen flyover to Jiaodaokou; the restaurants stand mostly in its western half, from Yonghegong Street to Dongzhimen Beixiaojie.
+  Every summer the merchants hold a festival of nights: the eighth ran from 29 May to 31 August 2026.

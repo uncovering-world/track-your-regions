@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: confucius-temple
+ids: {wikidata: Q1064580}
+statements:
+  name: Confucius Temple
+  alias: [Beijing Temple of Confucius, Temple of Confucius, 北京孔庙, 孔庙, Kongmiao, Confucian Temple]
+  shape: area
+  location: {lat: 39.94518, lon: 116.4083}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1302", until: "1306", source: "http://www.kmgzj.com/common/index.aspx?nodeid=58"}
+    - {until: "1411", source: "https://zh.wikipedia.org/wiki/北京孔庙", note: "rebuilt after the wars at the end of the Yuan, in which the Hall of Great Accomplishment was lost"}
+    - {until: "1530", source: "http://www.kmgzj.com/common/index.aspx?nodeid=212", note: "the shrine for the forebears of Confucius, Chongsheng Ci"}
+    - {from: "1906", until: "1916", source: "https://zh.wikipedia.org/wiki/北京孔庙", note: "the Hall of Great Accomplishment widened from seven bays to nine"}
+  use:
+    - {value: temple of the state cult of Confucius, from: "1306", until: "191X", source: "https://en.wikipedia.org/wiki/Beijing_Temple_of_Confucius", note: "until the revolution of 1911; the Chinese article has Yuan Shikai come once more as emperor"}
+    - {value: sight open to visitors, from: "1928", until: "", source: "https://zh.wikipedia.org/wiki/北京孔庙"}
+    - {value: school, from: "1949~", until: "", source: "https://zh.wikipedia.org/wiki/北京孔庙", note: "of the city's officials, of opera and of the book trade"}
+    - {value: museum, from: "1981", until: "2005", source: "https://en.wikipedia.org/wiki/Beijing_Temple_of_Confucius", note: "the Capital Museum, set up here after 1979 by the Chinese article"}
+    - {value: museum, from: "2008-06", source: "http://www.kmgzj.com/common/index.aspx?nodeid=58", note: "the Confucius Temple and Guozijian Museum, one with the academy next door"}
+  access: {value: open, source: "http://www.kmgzj.com/cgzn/index.aspx?nodeid=43", note: "one ticket with the Imperial Academy next door, as read in December 2026: 9:00-17:00, last entry 16:30; 30 yuan, students of China 15, free under 18 and from 60 for Chinese citizens and foreigners who live there for good. Bought up to three days ahead on the museum's WeChat account, or at the door. On Wednesdays 200 free places a day are given out on the same account"}
+  season_rule: {value: "Closed on Mondays, except public holidays; in the summer of 2026, from 6 July to 30 August, on Tuesdays instead", source: "http://www.kmgzj.com/common/index.aspx?nodeid=63&page=ContentPage&contentid=1497"}
+  visible: something
+  not_in_worship: {from: "191X", source: "https://en.wikipedia.org/wiki/Beijing_Temple_of_Confucius", note: "the rites of the state ended with the empire; what is shown now, music and dance in the rear shrine, is a performance"}
+  address: "Guozijian Street, Dongcheng District, Beijing"
+  website: "http://www.kmgzj.com"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beijing_Temple_of_Confucius"
+  stood: {from: "1306", source: "http://www.kmgzj.com/common/index.aspx?nodeid=58", note: "left to decay at the end of the Yuan and rebuilt in 1411; the English article has 1302, the year it was begun"}
+  picture: "BeijingConfuciusTemple2.jpg"
+  outline: {osm: way/24825402}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Beijing_Temple_of_Confucius"
+  - "https://zh.wikipedia.org/wiki/北京孔庙"
+  - "https://de.wikipedia.org/wiki/Konfuziustempel_(Peking)"
+  - "http://www.kmgzj.com/cgzn/index.aspx?nodeid=43"
+  - "http://www.kmgzj.com/common/index.aspx?nodeid=58"
+  - "http://www.kmgzj.com/common/index.aspx?nodeid=210"
+  - "http://www.kmgzj.com/common/index.aspx?nodeid=212"
+  - "http://www.kmgzj.com/common/index.aspx?nodeid=213"
+  - "http://www.kmgzj.com/common/index.aspx?nodeid=63&page=ContentPage&contentid=1497"
+unmodelled:
+  - fact: "Red Guards beat the writer Lao She in the Confucius Temple of Beijing on 23 August 1966, the day before he took his own life"
+    class: person-tie
+    missing: "what befell a person at a place, with its day"
+notes: |
+  The second largest temple of Confucius in China after that of his home town, Qufu, where the emperors of three dynasties honoured him.
+  In the front court stand 198 stone tablets with the names of 51,624 men who passed the highest examination: 3 of the Yuan, 77 of the Ming, 118 of the Qing. In the lane between temple and
+  academy are 189 more with the thirteen Confucian classics, after the handwriting of one man, Jiang Heng, who took twelve years over it.
+  The Hall of Great Accomplishment, 33 m high, is built to the same rank as the greatest hall of the Forbidden City. Since 1737 the halls carry yellow tiles, by order of the Qianlong Emperor, and the
+  shrine of the forebears green ones.
+  An old cypress before it is said to have knocked the hat off the corrupt minister Yan Song; it is called the tree that can tell good from evil.
+  A national monument since 1988.

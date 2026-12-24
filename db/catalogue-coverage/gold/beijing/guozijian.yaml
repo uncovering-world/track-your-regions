@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: guozijian
+ids: {wikidata: Q718582}
+statements:
+  name: Imperial Academy (Guozijian)
+  alias: [Guozijian, Beijing Guozijian, Imperial College, 国子监, 北京国子监]
+  shape: area
+  location: {lat: 39.9455, lon: 116.407}
+  placed_in: China > Beijing
+  construction:
+    - {until: "1306", source: "https://zh.wikipedia.org/wiki/北京国子监", note: "the academy of the Yuan, given up and in ruins early in the Ming"}
+    - {from: "14XX", until: "", source: "https://en.wikipedia.org/wiki/Beijing_Guozijian", note: "rebuilt on a large scale under Yongle and again under Zhengtong; most of the houses are of that time, mended since"}
+    - {until: "1528", source: "https://www.travelchinaguide.com/attraction/beijing/guozijian.htm", note: "the Jingyi Pavilion at the back"}
+    - {until: "1783", source: "https://zh.wikipedia.org/wiki/北京国子监", note: "the glazed archway"}
+    - {from: "1783", until: "1784", source: "http://www.kmgzj.com/common/index.aspx?nodeid=215", note: "Biyong, the hall in the round pond, from the spring of one year to the winter of the next"}
+  use:
+    - {value: imperial academy, from: "1306", until: "1905", source: "https://en.wikipedia.org/wiki/Beijing_Guozijian", note: "with a break early in the Ming, when a school of the prefecture took its place"}
+    - {value: museum offices, from: "1912", until: "1918", source: "https://zh.wikipedia.org/wiki/北京国子监", note: "where the National Museum of History was prepared"}
+    - {value: library, from: "1949~", until: "2003", source: "https://zh.wikipedia.org/wiki/北京国子监", note: "the Capital Library, with the city's library for children"}
+    - {value: museum, from: "2008-06", source: "http://www.kmgzj.com/common/index.aspx?nodeid=58", note: "the Confucius Temple and Guozijian Museum; by the Chinese article a museum of education had its seat here after the library left"}
+  access: {value: open, source: "http://www.kmgzj.com/cgzn/index.aspx?nodeid=43", note: "one ticket with the Confucius Temple next door, as read in December 2026: 9:00-17:00, last entry 16:30; 30 yuan, students of China 15, free under 18 and from 60 for Chinese citizens and foreigners who live there for good. Bought up to three days ahead on the museum's WeChat account, or at the door. The middle court is being repaired and shut piece by piece"}
+  season_rule: {value: "Closed on Mondays, except public holidays; in the summer of 2026, from 6 July to 30 August, on Tuesdays instead", source: "http://www.kmgzj.com/common/index.aspx?nodeid=63&page=ContentPage&contentid=1497"}
+  visible: something
+  address: "15 Guozijian Street, Dongcheng District, Beijing"
+  website: "http://www.kmgzj.com"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beijing_Guozijian"
+  founded: {from: "1306", source: "https://en.wikipedia.org/wiki/Beijing_Guozijian", note: "1287 by the museum itself, when the academy of the Yuan was set up; both articles have the house of 1306"}
+  stood: {from: "14XX", source: "https://en.wikipedia.org/wiki/Beijing_Guozijian", note: "as it stands; of the Yuan very little is left, by the Chinese article"}
+  picture: "Guozijian building 1.jpg"
+  outline: {osm: way/30784273}
+kinds:
+  historic-colleges: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beijing_Guozijian"
+  - "https://zh.wikipedia.org/wiki/北京国子监"
+  - "https://zh.wikipedia.org/wiki/国子监街"
+  - "https://de.wikipedia.org/wiki/Beijing_Guozijian"
+  - "http://www.kmgzj.com/cgzn/index.aspx?nodeid=43"
+  - "http://www.kmgzj.com/common/index.aspx?nodeid=58"
+  - "http://www.kmgzj.com/common/index.aspx?nodeid=215"
+  - "http://www.kmgzj.com/common/index.aspx?nodeid=63&page=ContentPage&contentid=1490"
+  - "http://www.kmgzj.com/common/index.aspx?nodeid=63&page=ContentPage&contentid=1497"
+  - "https://www.travelchinaguide.com/attraction/beijing/guozijian.htm"
+unmodelled:
+  - fact: "Since April 2026 the middle court of the Imperial Academy in Beijing, with Biyong, the Yilun Hall, the glazed archway and the Taixue Gate, has been under repair, each piece shut in its turn, with no day of the end named"
+    class: part-state
+    missing: "which part of a place is shut for works while the rest is open"
+notes: |
+  The highest school of the empire, west of the temple of Confucius as the old rule has it: the temple on the left, the school on the right. Students came from all China, and from Ryukyu, Japan, Korea, Vietnam,
+  Siam and Russia.
+  Biyong, 34 m high, stands on a square terrace in a round pond, for the square earth and the round heaven. The emperor taught here, once after coming to the throne. The great official Liu Yong
+  was in charge of building it; leaving out four pillars and laying slanting beams instead was the idea of Heshen.
+  The archway of glazed tiles is the only one in Beijing that belongs to no temple. The 33 rooms on both sides were the classrooms.
+  Guozijian Street outside, 680 m long, has four painted archways of its own, two of them rebuilt in 1935, and stones that tell riders to get off their horses.
+  A national monument since 1961.

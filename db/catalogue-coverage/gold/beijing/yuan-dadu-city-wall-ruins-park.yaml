@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yuan-dadu-city-wall-ruins-park
+ids: {wikidata: Q15908686}
+statements:
+  name: Yuan Dadu City Wall Ruins Park
+  alias: [Yuan Dynasty City Wall Relics Park, Tucheng, Earth Wall Park, 元大都城垣遗址公园, 土城]
+  shape: area
+  location: {lat: 39.97408, lon: 116.35258}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1267", until: "1276", source: "https://zh.wikipedia.org/wiki/元大都城垣遗址公园", note: "the wall of rammed earth"}
+    - {until: "2003", source: "https://zh.wikipedia.org/wiki/元大都城垣遗址公园", note: "the Chaoyang part of the park laid out anew, with sculptures and wetland"}
+  use:
+    - {value: city wall, from: "1276", until: "13XX", source: "https://zh.wikipedia.org/wiki/元大都城垣遗址公园", note: "until the first years of the Ming, when the north wall was moved south"}
+    - {value: public park, from: "1988-03-10", source: "https://zh.wikipedia.org/wiki/元大都城垣遗址公园"}
+  access: {value: open, source: "https://news.bjd.com.cn/2025/09/25/11323287.shtml", note: "one of the city's first \"borderless\" parks, whose fences were taken away"}
+  visible: something
+  address: "along the Xiaoyue River in Haidian and Chaoyang Districts, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yuan_Dadu_City_Wall_Ruins_Park"
+  stood: {from: "1988-03-10", source: "https://zh.wikipedia.org/wiki/元大都城垣遗址公园", note: "as a park; the wall is of the Yuan"}
+  picture: "元大都城垣遗址公园 - Yuan Dynasty City Wall Relics Park - 2015.09 - panoramio.jpg"
+  outline: [{osm: way/232724483}, {osm: way/232724485}, {osm: way/232724487}, {osm: way/232724490}, {osm: way/232724492}, {osm: way/990439597}, {osm: way/990439598}, {osm: way/990439599}, {osm: way/990439600}, {osm: way/990439601}, {osm: way/990439602}, {osm: way/1118949257}]
+kinds:
+  parks-and-gardens: {type: park}
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Yuan_Dadu_City_Wall_Ruins_Park"
+  - "https://zh.wikipedia.org/wiki/元大都城垣遗址公园"
+  - "https://news.bjd.com.cn/2025/09/25/11323287.shtml"
+  - "https://news.bjd.com.cn/2026/04/02/11666261.shtml"
+unmodelled: []
+notes: |
+  What is left of the walls of Dadu, the capital of Kublai Khan: long green mounds over 10 m high, with a stream beside them. The western and northern sides are kept; the eastern one was destroyed after 1949.
+  The park is a narrow band in two parts under two districts, 4.2 km in Haidian and 4.8 km in Chaoyang. Several stations of metro line 10 lie along it.
+  The ruins are a monument of the city since 1957 and of the nation since 2006.
+  It is best known for its crab apples: over 10,000 trees of 56 sorts, half of them planted in 2025, which bloom until the middle or end of April. A festival of 14 days goes with them.
+  At the southern end of the western part stands the stone of the Qianlong Emperor of 1750 with the words Jimen Yanshu, misty trees at the Ji Gate, one of the eight views of old Beijing.

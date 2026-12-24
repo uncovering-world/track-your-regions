@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wudaoying-hutong
+statements:
+  name: Wudaoying Hutong
+  alias: [五道营胡同, Wudaoying]
+  shape: line
+  length_km: {value: 0.632, source: "https://www.beijing.gov.cn/shipin/qushuobeijing/23970.html"}
+  location: {value: {lat: 39.94706, lon: 116.40574}, source: "https://en.wikivoyage.org/wiki/Beijing/Gulou", note: "the point of no. 67"}
+  placed_in: China > Beijing
+  use:
+    - {value: residential street, from: "17XX~", source: "https://www.beijing.gov.cn/shipin/qushuobeijing/23970.html", note: "people live here still (https://www.bjdch.gov.cn/ywdt/dcyw/202504/t20250410_4061611.html)"}
+    - {value: shopping street, from: "199X", source: "https://news.bjd.com.cn/2025/09/02/11293223.shtml", note: "cafes, restaurants, craft and design shops; named a tourism and leisure street of the city in September 2025"}
+  access: {value: open, source: judgement, note: "a street, open at any time"}
+  visible: something
+  address: "Between Yonghegong Street and Andingmen Inner Street, Dongcheng District, Beijing"
+  stood: {from: "17XX~", source: "https://www.beijing.gov.cn/shipin/qushuobeijing/23970.html", note: "it had the look of a hutong after Qianlong, the page says, with close-set homes on its southern side and mostly barracks on the northern; the garrison of the Ming was here before"}
+  picture: "Beijing hutong Wudaoying 1.jpg"
+  line: {osm: way/30662318}
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://www.beijing.gov.cn/shipin/qushuobeijing/23970.html"
+  - "https://www.bjdch.gov.cn/ywdt/dcyw/202504/t20250410_4061611.html"
+  - "https://news.bjd.com.cn/2025/09/02/11293223.shtml"
+  - "https://en.wikivoyage.org/wiki/Beijing/Gulou"
+unmodelled: []
+notes: |
+  A lane 6 m wide just inside the northern Second Ring Road, close to the Lama Temple: coffee, small restaurants and workshops in old courtyard houses, quieter than
+  Nanluoguxiang. King's Joy, a vegetarian restaurant with three Michelin stars by Beijing Daily, is one of its houses.
+  The name is what is left of Wude Wei Ying, the camp of a Ming garrison: when Xu Da had taken the Yuan capital he threw up an earth wall here against the army that had fled. The Manchu bannermen of the Qing turned it into Wudaoying, and it has been
+  Wudaoying Hutong since 1965.

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: xidan
+ids: {wikidata: Q839262}
+statements:
+  name: Xidan
+  alias: [Xidan Commercial Street, 西单, Xidan North Street]
+  shape: area
+  location: {lat: 39.90756, lon: 116.3678}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1998-03-21", until: "1999-08-28", source: "https://zh.wikipedia.org/wiki/西单文化广场", note: "the Culture Square at the crossing"}
+    - {from: "2007-04", until: "2009-09-14", source: "https://zh.wikipedia.org/wiki/西单文化广场", note: "the square remade, with the archway put up again in 2008 a little north of its old place"}
+    - {from: "2015", until: "2021-04-27", source: "https://zh.wikipedia.org/wiki/西单文化广场", note: "the shops under the square rebuilt as Xidan Gengxinchang, with a green square above"}
+  maker:
+    - {value: Beijing Architectural Design and Research Institute, role: architect, source: "https://zh.wikipedia.org/wiki/西单文化广场", note: "the Culture Square of 1999"}
+    - {value: Beijing Landscape Architecture Design Institute, role: designer, source: "https://zh.wikipedia.org/wiki/西单文化广场", note: "北京市园林设计院, the green of the Culture Square of 1999"}
+  use:
+    - {value: shopping district, from: "1902~", source: "https://zh.wikipedia.org/wiki/西单", note: "after the ban on trading centres in the Inner City was lifted"}
+  access: {value: open, source: judgement, note: "streets and a square, open at any time; the shops keep their own hours"}
+  visible: something
+  address: "crossing of West Chang'an Avenue and Xidan North Street, Xicheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Xidan"
+  picture: "Xidan Pailou (20211007134510).jpg"
+kinds:
+  neighbourhoods: {}
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Xidan"
+  - "https://zh.wikipedia.org/wiki/西单"
+  - "https://zh.wikipedia.org/wiki/西单文化广场"
+  - "https://zh.wikipedia.org/wiki/西单北大街"
+  - "http://www.news.cn/info/20220512/6034c3dbf00e4fe6a9e54e8e53ee2c60/c.html"
+  - "https://news.bjd.com.cn/2026/02/23/11597144.shtml"
+unmodelled: []
+notes: |
+  The shopping quarter of the west of the city, the counterpart of Wangfujing in the east: department stores and malls along Xidan North Street, which is 1,288 m long, about 80 ha in all by the English article. Unlike Wangfujing it lets buses and cars through.
+  It has its name from a single wooden archway that stood at the crossing, "west single"; the one of the east gave Dongdan its name. The old arch went after 1949, and a new one has stood on the square since 2008.
+  The Democracy Wall stood at the north-eastern corner of the crossing. From 1978 people put up posters on it that criticised China's leaders, which the English article
+  calls the beginning of the Beijing Spring. In December 1979 the city forbade them and allowed posters in Yuetan Park alone, to those who gave their names;
+  Wei Jingsheng, the best known of the writers, was sent to prison.
+  No page read gives a year for the founding of the quarter: the English article has traders settle here in the Ming, the Chinese one has a shopping quarter form after 1902.
+  At the Spring Festival of 2026 Xidan was among the ten places of Beijing with the most visitors.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ditan-park
+ids: {wikidata: Q615178}
+statements:
+  name: Ditan Park
+  alias: [Temple of Earth, Earth Altar, Altar of the Earth, 地坛, 地坛公园, Ditan Gongyuan, Fangze Altar]
+  shape: area
+  location: {lat: 39.95139, lon: 116.40972}
+  placed_in: China > Beijing
+  construction:
+    - {until: "1530", source: "https://zh.wikipedia.org/wiki/地坛", note: "the altar and its halls"}
+    - {until: "1730", source: "https://www.travelchinaguide.com/attraction/beijing/altar-earth.htm", note: "the house of the fast, built anew"}
+    - {from: "17XX", until: "", source: "https://www.travelchinaguide.com/attraction/beijing/altar-earth.htm", note: "rebuilt and enlarged on a large scale under Qianlong"}
+    - {until: "2000", source: "https://zh.wikipedia.org/wiki/地坛", note: "the bell tower, pulled down in 1965, built again as it was"}
+  use:
+    - {value: imperial altar, from: "1530", until: "1911", source: "https://zh.wikipedia.org/wiki/地坛", note: "the rite at the summer solstice, last held in 1911 by officials in the name of the child emperor"}
+    - {value: public park, from: "1925", until: "", source: "https://zh.wikipedia.org/wiki/地坛", note: "as Jingzhao Park, from 1928 Citizens' Park, then left to decay"}
+    - {value: public park, from: "1957", source: "https://zh.wikipedia.org/wiki/地坛", note: "as Ditan Park; with tickets since May 1984"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/beijing/altar-earth.htm", note: "as read in December 2026: 6:00-21:30 from May to October, 6:00-20:30 from November to April; 2 yuan. The inner house of the Earth God 8:30-17:00, 5 yuan more. The park shuts for two days after the New Year fair, on 24 and 25 February in 2026 (https://news.bjd.com.cn/2026/02/23/11596531.shtml)"}
+  visible: something
+  address: "Andingmenwai Street, Dongcheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Temple_of_Earth"
+  stood: {from: "1957", source: "https://zh.wikipedia.org/wiki/地坛", note: "as a park again; the altar in it has stood since 1530"}
+  picture: "地坛公园 1231.jpg"
+  outline: {osm: way/24825400}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Temple_of_Earth"
+  - "https://zh.wikipedia.org/wiki/地坛"
+  - "https://de.wikipedia.org/wiki/Erdaltar"
+  - "https://www.travelchinaguide.com/attraction/beijing/altar-earth.htm"
+  - "https://news.bjd.com.cn/2026/02/23/11596531.shtml"
+unmodelled: []
+notes: |
+  The altar where the emperors made their offering to the Earth each summer solstice, across the city from the Temple of Heaven and its counterpart: square where that one is round, with even numbers of steps and
+  slabs where that one has odd ones.
+  The Fangze altar, two low terraces of stone, had water round it, which is drained now. Round it stand the hall of the Earth God, which has been a show room of old things since 1986, the house of the fast and the slaughter pavilion.
+  The first time anybody could walk in was in 1923, when the deposed emperor Puyi opened it to raise money for the victims of the Tokyo earthquake.
+  Today the park belongs to joggers and tai chi, along paths lined with trees. The writer Shi Tiesheng made it famous with his essay I and the Temple of Earth.
+  A fair fills it at the Chinese New Year and a book market in autumn.
+  Since 1981 the state has paid for the repair of its old halls.
+  A national monument since 2006. Its size is given as 37.4 ha by the Chinese article and as 40 or 42.7 ha by the English one.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fangzhuanchang-zhajiangmian
+statements:
+  name: Fangzhuanchang No. 69 Zhajiangmian
+  alias: [No. 69 Fangzhuanchang Zhajiangmian, 方砖厂69号炸酱面, Fangzhuanchang Zhajiangmian]
+  shape: point
+  location: {value: {lat: 39.93686, lon: 116.39356}, source: "https://en.wikivoyage.org/wiki/Beijing/Gulou"}
+  placed_in: {value: China > Beijing, source: "https://www.bjnews.com.cn/detail/156759695514009.html"}
+  use:
+    - {value: restaurant, from: "2009~", source: "https://www.bjnews.com.cn/detail/156759695514009.html", note: "ten years old in September 2019; first in the owner's home at no. 69 of the lane, then at no. 1, where it had moved by that year"}
+  access: {value: open, source: "https://news.bjd.com.cn/2026/05/16/11747037.shtml", note: "as of May 2026. Wikivoyage has it open 10:00-19:00 in January 2026; its branch in Nanluoguxiang opens at 9:30 and has a queue an hour later (https://news.bjd.com.cn/2025/04/16/11133038.shtml). A bowl is 25 yuan by the same guide; it was 18 in 2019"}
+  visible: something
+  address: "1 Fangzhuanchang Hutong, Dongcheng District, Beijing"
+  founded: {from: "2009~", source: "https://www.bjnews.com.cn/detail/156759695514009.html"}
+  stood: true
+  picture: {rule: "a photograph of the noodle house at 1 Fangzhuanchang Hutong", note: "no picture of this house was found on Commons in December 2026"}
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.bjnews.com.cn/detail/156759695514009.html"
+  - "https://news.bjd.com.cn/2025/04/16/11133038.shtml"
+  - "https://news.bjd.com.cn/2026/05/16/11747037.shtml"
+  - "https://en.wikivoyage.org/wiki/Beijing/Gulou"
+unmodelled:
+  - fact: "The noodle house Fangzhuanchang No. 69 of Beijing has branches, two of them in Nanluoguxiang since 2020 and 2023"
+    class: one-of-many-places
+    missing: "a house of food with branches; a file holds one address"
+notes: |
+  A noodle house that serves one dish, zhajiangmian: noodles with diced pork in a paste fried for an hour and a half, and vegetables to mix in.
+  The Song family began it in their own home, and it keeps the number of that house in its name after moving to no. 1 of the lane. No page read dates the building. Customers queued from noon in 2019.
+  The star Nicholas Tse filmed in the first house for his food programme. In May 2026 Jensen Huang of Nvidia ate a bowl standing at the door of one of its houses in Nanluoguxiang, and orders jumped.
+  By Wikivoyage it has held the Bib Gourmand of Michelin for several years.

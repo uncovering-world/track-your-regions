@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mei-lanfang-residence
+ids: {wikidata: Q4165212}
+statements:
+  name: Mei Lanfang Memorial Museum
+  alias: [Former Residence of Mei Lanfang, Mei Lanfang Memorial, 梅兰芳故居, 梅兰芳纪念馆, Mei Lanfang Jinianguan]
+  shape: point
+  location: {lat: 39.93417, lon: 116.37318}
+  placed_in: China > Beijing
+  maker:
+    - {value: Liu Kaiqu, role: artist, source: "https://zh.wikipedia.org/wiki/北京梅兰芳故居", note: "the marble bust of Mei Lanfang at the entrance, with his pupil"}
+    - {value: Bai Lansheng, role: artist, source: "https://zh.wikipedia.org/wiki/北京梅兰芳故居", note: "the same bust"}
+  use:
+    - {value: dwelling, from: "1951", until: "1961", source: "https://zh.wikipedia.org/wiki/北京梅兰芳故居", note: "of Mei Lanfang, who came back to Beijing in 1950 and got the house from the state in 1951"}
+    - {value: memorial museum, from: "1986-10-22", source: "https://zh.wikipedia.org/wiki/北京梅兰芳故居"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/lifeintheoldcity/202611/t20261109_4938500.html", note: "as of November 2026: 9:00-16:30 from November to April, last entry 16:00; 9:00-17:00 from May to October, last entry 16:30; 10 yuan, reduced 5"}
+  season_rule: {value: "Closed on Mondays, except public holidays", source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/lifeintheoldcity/202611/t20261109_4938500.html"}
+  visible: something
+  address: "9 Huguosi Street, Xicheng District, Beijing"
+  website: {value: "https://www.meilanfang.com.cn", source: judgement, note: "opened, but its pages are built by a script and gave no text"}
+  wikipedia_url: "https://zh.wikipedia.org/wiki/北京梅兰芳故居"
+  founded: {from: "1986-10-22", source: "https://zh.wikipedia.org/wiki/北京梅兰芳故居", note: "as a museum, approved in 1983"}
+  stood: true
+  picture: "Mei Lanfang Memorial House.JPG"
+kinds:
+  famous-peoples-places: {type: residence}
+  historic-houses: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/北京梅兰芳故居"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/lifeintheoldcity/202611/t20261109_4938500.html"
+unmodelled:
+  - fact: "Mei Lanfang lived in this house in Beijing for the last ten years of his life, until 1961"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The last home of the most famous actor of Peking opera, who played women: a courtyard house of 700 sq m with two persimmon trees, an apple tree and a crab apple.
+  The sitting room, study and bedroom are set out as in his life. The other rooms show his costumes, playbills and paintings; a marble bust of him by Liu Kaiqu and his pupil Bai Lansheng stands at the
+  entrance. His last new play, Mu Guiying Takes Command, was made here. No page read dates the house itself.
+  It is a national monument since 2013.
+  In the Cultural Revolution his children were turned out and Red Guards took much of what was in the house. The papers and things of four generations of the family were saved, having been carried off to an institute the year before.

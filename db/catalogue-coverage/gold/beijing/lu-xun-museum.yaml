@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lu-xun-museum
+ids: {wikidata: Q4881160}
+statements:
+  name: Beijing Lu Xun Museum
+  alias: [Lu Xun Museum, Former Residence of Lu Xun, 北京鲁迅博物馆, 鲁迅故居, Lu Xun Bowuguan]
+  shape: point
+  location: {lat: 39.92445, lon: 116.35234}
+  placed_in: China > Beijing
+  construction:
+    - {until: "1924", source: "https://zh.wikipedia.org/wiki/北京鲁迅博物馆", note: "a small house with two courts, which the writer made over himself in the spring of that year"}
+    - {from: "1954", until: "1956", source: "https://zh.wikipedia.org/wiki/北京鲁迅博物馆", note: "the exhibition rooms beside the house"}
+  maker:
+    - {value: Lu Xun, role: architect, source: "https://zh.wikipedia.org/wiki/北京鲁迅博物馆", note: "drew the plans of the rebuilding of 1924 himself"}
+  use:
+    - {value: dwelling, from: "1924-05", until: "1947", source: "https://zh.wikipedia.org/wiki/北京鲁迅博物馆", note: "of Lu Xun until August 1926, and of his mother and his wife Zhu An, who died in 1947"}
+    - {value: memorial museum, from: "1949-10-19", source: "https://zh.wikipedia.org/wiki/北京鲁迅博物馆", note: "the house from that day; the museum beside it since 19 October 1956"}
+  access: {value: open, source: "http://www.luxunmuseum.com.cn/canguanxuzhi/", note: "as read in December 2026: 9:00-17:00, last entry 16:30. Everyone shows an identity card at the door, foreigners a passport. Free, by a page of the city of November 2026. Groups of 10-50 book three to seven days ahead"}
+  season_rule: {value: "Closed on Mondays", source: "http://www.luxunmuseum.com.cn/canguanxuzhi/"}
+  visible: something
+  address: "19 Gongmenkou Ertiao, Fuchengmen Inner Street, Xicheng District, Beijing"
+  website: "http://www.luxunmuseum.com.cn"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beijing_Lu_Xun_Museum"
+  founded: {from: "1956-10-19", source: "https://zh.wikipedia.org/wiki/北京鲁迅博物馆"}
+  stood: {from: "1924", source: "https://zh.wikipedia.org/wiki/北京鲁迅博物馆", note: "as he made it over"}
+  picture: "Luxunguju.JPG"
+kinds:
+  famous-peoples-places: {type: residence}
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beijing_Lu_Xun_Museum"
+  - "https://zh.wikipedia.org/wiki/北京鲁迅博物馆"
+  - "http://www.luxunmuseum.com.cn/canguanxuzhi/"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/lifeintheoldcity/202611/t20261110_4940002.html"
+unmodelled:
+  - fact: "Lu Xun lived in this house in Beijing from May 1924 to August 1926 and stayed in it again in 1929 and 1932"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A museum of the founder of modern Chinese literature, built round the best preserved of the houses he had in Beijing. In the courtyard house one sees the rooms of his mother and his first wife and the small one
+  he built on at the back for himself, the "tiger's tail". Wild Grass was written here with two books of essays, and parts of Wandering and of Dawn Blossoms Plucked at Dusk; a lilac he planted grows in the front court.
+  The two date trees of his famous line, "one is a date tree, the other is also a date tree", stood in a neighbour's yard and are gone.
+  Underground Communists had the house sealed by a court in 1947 to keep it safe. His widow Xu Guangping gave it to the state in 1950.
+  Since 2014 the museum is one with that of the New Culture Movement in the Red Building of the old university, which is at another address. It keeps over 70,000 things, among them his manuscripts, his books and his rubbings of old stones.
+  The house is a national monument since 2006.
