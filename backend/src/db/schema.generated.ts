@@ -1442,6 +1442,7 @@ export interface PlacePeriodsRow {
   created_at: Date;
   updated_at: Date;
   proposal_id: number | null;
+  part: string | null;
   location: string | null;
   use_class: string | null;
 }
@@ -1458,6 +1459,7 @@ export interface PlaceSeasonsRow {
   decided_at: Date;
   created_at: Date;
   updated_at: Date;
+  part: string | null;
 }
 
 /** The table `place_venues`. */

@@ -147,11 +147,13 @@ COMMENT ON FUNCTION link_held_within(integer, integer, integer) IS 'Whether the 
 -- Class (a): the rule a traveller's dated sighting is held to, asked inside the writing statement.
 -- Whether the venue was surely closed on the day: a closure whose start's last day is on or before it,
 -- with no end or an end whose first day is on or after it. A closure whose start is not known closes
--- no day surely. The Pergamon Museum, closed from 23 October 2023 until 2027: true all through 2025.
+-- no day surely, and one of a named part closes no venue (of_the_whole_place(), 05-time.sql). The
+-- Pergamon Museum, closed from 23 October 2023 until 2027: true all through 2025.
 CREATE OR REPLACE FUNCTION venue_closed_on(venue integer, day integer) RETURNS boolean
 LANGUAGE sql STABLE AS $$
   SELECT EXISTS (SELECT 1 FROM place_periods c
-                  WHERE c.experience_id = venue AND c.says = 'closed' AND c.from_year IS NOT NULL
+                  WHERE c.experience_id = venue AND c.says = 'closed' AND of_the_whole_place(c.part)
+                    AND c.from_year IS NOT NULL
                     AND date_last(c.from_year, c.from_month, c.from_day, c.from_span) <= day
                     AND (NOT c.ended
                          OR (c.until_year IS NOT NULL
@@ -179,7 +181,8 @@ LANGUAGE sql STABLE AS $$
                           WHERE s.experience_id = place AND s.kind_id IS NULL AND s.says = 'stood'
                    UNION SELECT date_first(c.until_year, c.until_month, c.until_day, c.until_span) + 1
                            FROM place_periods c
-                          WHERE c.experience_id = place AND c.says = 'closed' AND c.ended AND c.until_year IS NOT NULL) asked
+                          WHERE c.experience_id = place AND c.says = 'closed' AND of_the_whole_place(c.part)
+                            AND c.ended AND c.until_year IS NOT NULL) asked
      WHERE asked.d BETWEEN day_from AND day_until
        AND (NOT EXISTS (SELECT 1 FROM place_periods s
                          WHERE s.experience_id = place AND s.kind_id IS NULL AND s.says = 'stood')

@@ -1164,7 +1164,7 @@
    "table": "place_seasons",
    "writer": "db/seasonWriter.ts",
    "reader": "controllers/experience/closureMarks.ts",
-   "when": "a curator's yes to a proposed season, and a curator's correction or removal, under the place's lock"
+   "when": "a curator's yes to a proposed season, a season they enter by hand, and their correction or removal, under the place's lock"
   },
   {
    "table": "experience_sync_changes",
