@@ -551,7 +551,7 @@ keyed by `ANTHROPIC_API_KEY`, ADR-0201).
 - *Code:* only the first 5 hex characters of the SHA-1 leave the server, with `Add-Padding` (a padded
   line, counted 0, is no breach), under a 3 s timeout (`BREACH_CHECK_TIMEOUT_MS`), and the check fails
   open on a timeout, a refusal, an error or an answer past its size, so it never holds a
-  sign-up or a password change.
+  sign-up, a password change or a forgotten password's replacement.
 - *Complies.*
 
 **Google and Apple sign-in** (`auth/strategies/google.ts`, `apple.ts`).
@@ -561,9 +561,9 @@ keyed by `ANTHROPIC_API_KEY`, ADR-0201).
   ([privacy-page.md](privacy-page.md)). A deployment that offers the sign-in gives Google that
   address, and names who runs it (`OPERATOR_NAME`, `OPERATOR_EMAIL`).
 
-**SMTP** (`services/emailService.ts`, the letters of a sign-up and of an account asked to be deleted). The provider is a deployment's
-choice, and its terms join this register when one is chosen. With no SMTP configured, the
-development server prints the letters instead.
+**SMTP** (`services/emailService.ts`, the letters of a sign-up, of a forgotten password
+and of an account asked to be deleted). The provider is a deployment's choice, and its terms join this
+register when one is chosen. With no SMTP configured, the development server prints the letters instead.
 
 **LiteLLM's price list** (`raw.githubusercontent.com`, `services/ai/pricingService.ts`, an admin's
 *Update pricing*). One file, `userAgent({ purpose: 'model pricing update' })`, a 30 s timeout. An

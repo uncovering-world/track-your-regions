@@ -1,6 +1,6 @@
 # Email Setup
 
-This document covers email infrastructure for Track Your Regions. A person who signs up with an email address gets a letter whose link leads to choosing a name and a password (`docs/tech/authentication.md` § Signing Up).
+This document covers email infrastructure for Track Your Regions. A person who signs up with an email address gets a letter whose link leads to choosing a name and a password, and one who forgot the password gets a letter whose link leads to choosing another (`docs/tech/authentication.md` § Signing Up, § A Forgotten Password).
 
 ## Development
 
@@ -17,7 +17,7 @@ Copy the link from the terminal and paste it into your browser.
 
 ## Production Setup
 
-A production server does not start without `SMTP_HOST`, `SMTP_USER` and `SMTP_PASS` (`collectEnvIssues` in `backend/src/config/validateEnv.ts`): the console stand-in would print each one-time link into the log, and on a server that sends nothing no one could sign up with an email address.
+A production server does not start without `SMTP_HOST`, `SMTP_USER` and `SMTP_PASS` (`collectEnvIssues` in `backend/src/config/validateEnv.ts`): the console stand-in would print each one-time link into the log, and on a server that sends nothing no one could sign up with an email address or replace a forgotten password.
 
 ### Option 1: Resend (Recommended)
 
@@ -98,9 +98,12 @@ All are sent by `backend/src/services/emailService.ts`, as text and as HTML, and
 |---|---|---|
 | `sendSignUpEmail` | An address somebody asked to sign up with, which has no account (#3408) | Leads to choosing a name and a password. It works for 24 hours, until one of the address's links is used |
 | `sendAccountExistsEmail` | An address somebody asked to sign up with, which has an account already | The home page: it acts on nothing |
+| `sendPasswordResetEmail` | An address somebody asked for a new password with, whose account has a password (#640) | Leads to choosing another. It works for 1 hour, until the account's password changes |
+| `sendNoPasswordEmail` | The same, where the account signs in with Google or Apple, which the letter names | The home page: it acts on nothing |
+| `sendNoAccountEmail` | The same, where the address has no account | The home page: it acts on nothing |
 | `sendDeletionEmail` | A person who asked for their account to be deleted (#1176), with the day it is erased and how to keep it | The home page: it acts on nothing |
 
-The first two are why the sign-up form answers the same for every address: which one was sent is told in the mailbox alone, and each request sends one.
+The sign-up's letters and the forgotten password's are why both forms answer the same for every address. Which one was sent is told in the mailbox alone, and each request sends one.
 
 ## Troubleshooting
 

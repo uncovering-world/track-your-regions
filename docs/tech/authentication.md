@@ -144,6 +144,40 @@ The CHECK `users_local_address_proven` (`db/init/16-accounts.sql`) refuses a pas
 - **Production**: Standard SMTP via `nodemailer` (Resend, SendGrid, or any SMTP provider)
 - See `docs/tech/email-setup.md` for full setup instructions
 
+## A Forgotten Password
+
+A person who forgot the password chooses another by a letter (#640). Curators and admins do it the same way, and there is no script for it. An account with no password has none to replace: its letter says which provider signs the person in.
+
+### Flow
+
+1. *Forgot password?* on the sign-in form opens `ForgotPasswordDialog`, with the address typed so far. It sends the address to `POST /api/auth/forgot-password`.
+2. The address gets one letter. An account with a password gets a link (`sendPasswordResetEmail`), whose hash is a row of `password_reset_links`. An account with none is told its provider (`sendNoPasswordEmail`), and an address with no account is told that (`sendNoAccountEmail`).
+3. The link leads to `/reset-password#token=…` (`ResetPasswordPage`), which treats the token as the sign-up's page does (`LetterLink`) and asks `POST /api/auth/password-reset-link` whose it is.
+4. The person chooses a password, and `POST /api/auth/reset-password` changes it and signs the account out everywhere. No session starts: the page has the person sign in with the new one.
+
+The answer to step 1 is the same for every address and where the letter cannot be sent, after one statement and one awaited letter, as at sign-up (§ Anti-Enumeration).
+
+### The link and the change
+
+`backend/src/services/accountPassword.ts` is the one reader and writer of `password_reset_links`, and the one place that changes the password an account is signed in to with.
+
+- 32 random bytes, stored as a SHA-256 hash beside the account. It works for `PASSWORD_RESET_LINK_HOURS` (`@tyr/shared/auth`), 1.
+- Asking again leaves the earlier links good, as at sign-up.
+- `setPassword` stores the hash, ends every link of the account and revokes its refresh tokens in one transaction. A reset and a change in the account area both go through it, so a link left in the mailbox ends with either.
+- Each takes the account's row before the links, so of two requests at once one changes the password and the other is refused.
+- `changePasswordFrom` stores the new hash only while the account holds the one its current password was checked against. A person who knew the old password cannot undo a reset made meanwhile.
+- An unknown, expired or used link is refused with 400 and the code `PASSWORD_RESET_LINK_DEAD`, before the password is hashed or looked up. A breached password is refused without that code, and leaves the link good.
+- A reset refuses every access token of the account at once, by a cut written in its transaction (`cutAccessTokens`, § Token Lifecycle). A sign-in with the new password starts after that commit, so its token is always later than the cut.
+- A change in the account area makes no cut: this session gets a new token at once, and another device's access token works until it expires, 15 minutes at most.
+- A sign-in checked against the old password while the change is under way starts no session (`createRefreshToken`), and a refresh beside it leaves none alive (`rotateRefreshToken`).
+- The expired links are deleted at startup and every six hours (`bootWriters.ts`).
+
+An account that waits to be erased gets its link too, and the change leaves the deletion standing (ADR-0282 decision 5). Signing in with the new password then offers to keep the account. What a sign-in by the old password was offered, to keep the account or erase it now, is refused from then on (§ Asking, cancelling, erasing).
+
+### A browser that is signed in
+
+The page names the account this browser is signed in to before the change. One signed in to the same account is signed out by the page as well (`useAuth().resetPassword`). The server has ended the session, so the page ends the tab's own state and sends no sign-out: the refresh cookie is shared by every tab, and may be of another account that one of them signed in to. One signed in to another account stays so, and the page names both.
+
 ## Database Setup
 
 Auth tables are created automatically when running the init scripts (via `npm run db:create`).
@@ -155,6 +189,7 @@ The schema includes:
 - `user_auth_providers` table for linking multiple OAuth accounts
 - `refresh_tokens` table for JWT token rotation
 - `sign_up_links` table for sign-ups whose address is not proven yet
+- `password_reset_links` table for the links that let a person choose a new password
 
 ## First Admin and Role Bootstrap
 
@@ -274,6 +309,9 @@ selectors should reuse this directory rather than enumerate assignments.
 | POST | `/api/auth/sign-up-link` | Read which address a letter's link was sent to, without using it | No (takes the link's token) |
 | POST | `/api/auth/finish-sign-up` | Make the account with a name and a password, and sign in to it | No (takes the link's token) |
 | POST | `/api/auth/login` | Login with email/password | No |
+| POST | `/api/auth/forgot-password` | Ask for a new password: sends the address a letter (§ A Forgotten Password) | No |
+| POST | `/api/auth/password-reset-link` | Read whose password a letter's link changes, without using it | No (takes the link's token) |
+| POST | `/api/auth/reset-password` | Choose another password by the link, with no session started | No (takes the link's token) |
 | POST | `/api/auth/refresh` | Rotate tokens | No (uses httpOnly cookie) |
 | POST | `/api/auth/logout` | Invalidate refresh token | No |
 | POST | `/api/auth/change-password` | Change password (local accounts) | Yes |
@@ -294,7 +332,7 @@ Every answer above, `GET /api/users/me` and the preferences routes are declared 
 - **The OAuth code exchange** (`CodeExchanged`) carries the access token alone. The client reads the account afterwards through `GET /api/auth/me`.
 - **A sign-in to an account that waits to be erased** (`DeletionPending`), by the login or by the code exchange, carries no session: the moment it is erased after and a one-time `deletionToken` (§ Deleting an account). Both answers are a union (`SignInAnswer`, `CodeExchangeAnswer`), told apart by which of the two tokens is there.
 - **A password change** (`PasswordChanged`) carries the new access token and the sentence to show.
-- **Asking to sign up** (`AuthMessage`) carries one message, the same whether or not the address has an account. **A letter's link** (`SignUpLink`) carries the address it was sent to.
+- **Asking to sign up or for a new password** (`AuthMessage`) carries one message, the same whether or not the address has an account. **A letter's link** (`SignUpLink`, `PasswordResetLink`) carries the address it was sent to. **A password changed by a link** (`PasswordReset`) carries the sentence to show, and no token.
 - **The account read** (`MyAccount`, `GET /api/users/me`) carries the profile and, for a curator or an admin, what their assignments reach (`CuratorScope`).
 - **The visitor's own preferences** (`MyPreferences`, `GET` and `PUT /api/users/me/preferences`, #1604) carry the maps app places open in, null for *ask each time*, and the reading languages a Wikipedia link opens in, first choice first, null for the browser's (#2209); the `PUT` body names either or both and keeps the one it leaves out, and accepts only the values of `MAPS_APPS` or null, and at most `MAX_READING_LANGUAGES` distinct codes matching `READING_LANGUAGE`, English not among them since the list is what is read ahead of it, or null (`@tyr/shared/preferences`).
 - **The traveller's own data as a file** (`MyExport`, `GET /api/users/me/export`, and the CSV of `GET /api/users/me/export/csv`, #591) carries the account by name (never a hash, a token or a provider's id), the settings and every visit, for its owner alone ([data-export.md](data-export.md)).
@@ -365,11 +403,11 @@ curl -X POST http://localhost:3001/api/auth/refresh \
 1. **Access Token**: Short-lived (15 minutes), sent in `Authorization: Bearer <token>` header, kept in memory only. Exception: SSE endpoints (`EventSource`) pass JWT as `token` query parameter since `EventSource` can't send custom headers. The `requireAuth` middleware checks both `Authorization` header and `req.query.token`. A stream's `requireAuth` reads the token before the route's schema parses the query, and the schema names `token` so the parameters it documents are the ones sent
 2. **Refresh Token**: Long-lived (7 days), stored as httpOnly cookie (`tyr-refresh-token`, path `/api/auth`, SameSite=Strict in prod), hashed (SHA-256) in DB
 3. **Token Rotation**: Each refresh invalidates the old refresh token and issues a new one within the same token family, in one transaction that takes the account's row first (`rotateRefreshToken()`). Whatever ends every session of an account takes that row too, so a refresh beside it leaves no session alive
-4. **Token Family Tracking**: All rotated tokens share a `family_id`. If a revoked token is reused (indicating theft), the entire family is revoked, forcing re-login on all devices that shared that session chain. Two refreshes with one token at the same moment are a reuse as well: the second finds the token used
+4. **Token Family Tracking**: All rotated tokens share a `family_id`. If a revoked token is reused (indicating theft), the entire family is revoked, forcing re-login on all devices that shared that session chain. Two refreshes with one token at the same moment are a reuse as well: the second finds the token used. So the browser's tabs, which share the cookie, renew in turn (`oneTabAtATime` in `frontend/src/api/fetchUtils.ts`, a Web Lock), and the later one sends the token the earlier was given. A tab waits its turn for ten seconds, and then reads as one the server did not answer
    A sign-in's session is written only while the account still holds the password hash the sign-in was checked against (`createRefreshToken()`). One that lost to a change of the password is answered as a wrong password is
 5. **JWT Claims**: Tokens include `iss` (track-your-regions), `aud` (track-your-regions-app), and `jti` (unique token ID), verified on every request. Payload contains only `sub` (user ID), `uuid`, and `role` — no PII. `iat` is to the millisecond. A token a sign-in issues also says when that sign-in was (`auth_time`); one a refresh issues does not, so `signedInWithin()` never reads a refresh as a sign-in
 6. **Logout Blacklist**: On logout, the access token's `jti` is added to an in-memory blacklist. `verifyAccessToken()` checks this blacklist, immediately rejecting logged-out tokens instead of waiting for expiry. Blacklist entries auto-clean every 5 minutes. The server can only blacklist a token the logout request carries, so the web's `logout()` (`frontend/src/api/auth.ts`) sends the session's token as it stands. `useAuth` takes that token before it clears its own state, and never refreshes it first, since a refresh would rotate the cookie being revoked. Logout is a public route, so `blacklistAccessToken()` stores only a live token this server signed. It verifies the token as `verifyAccessToken()` does, and a forged or expired one adds no entry, which keeps the blacklist bounded by the tokens actually issued
-   The same function refuses every access token an account held before it was asked to be deleted: a cut per account (`refuseTokensIssuedBefore()`), kept as long as a token lives. The table `access_token_cuts` holds it too, and `restoreTokenCuts()` reads it at startup, so an account erased before a restart stays signed out
+   The same function refuses every access token an account held before its cut (`refuseTokensIssuedBefore()`), kept as long as a token lives. Two things make one, each in its own transaction through `cutAccessTokens()` (`accessTokenCuts.ts`): a request to delete the account, and a forgotten password replaced by a letter's link. The table `access_token_cuts` holds it too, and `restoreTokenCuts()` reads it at startup, so what a cut refused before a restart stays refused
 7. **Session Limits**: Max 10 concurrent refresh tokens per user. When the limit is exceeded, the oldest tokens are automatically revoked
 8. **Token Cleanup**: Expired and revoked refresh tokens are cleaned up every 6 hours via the `cleanup_refresh_tokens()` database function
 9. **A Failed Refresh**: `refreshSession()` (`frontend/src/api/fetchUtils.ts`) says why a refresh renewed nothing (`RefreshFailed`). **Refused** is a 401 from `/api/auth/refresh`: the cookie holds no session (none, revoked, expired), so the session is over. `useAuth`'s silent refresh then drops the token and signs the tab out through the same `auth:session-expired` path an expired session takes, `forgetIdentity()` included, and a call made under the `session` policy fires that event and answers its own 401. The tab never keeps a signed-in face with no session to write with. **Unreachable** is everything else: the network, the server failing, `refreshLimiter`'s 429. It says nothing of the session, so the tab keeps its traveller and the token in hand, which may still be good, and is not signed out over a blip. A call whose 401 could not be renewed that way is not sent again and answers `SESSION_UNREACHABLE` (503) with the sentence "Your session could not be renewed just now, so nothing was done. Try again in a moment." (#2506)
@@ -396,6 +434,8 @@ Auth endpoints are rate-limited per IP via `express-rate-limit`:
 - **Asking for a sign-up letter**, the first or another: 5 / hour
 - **Refresh**: 30 / minute
 - **Reading a sign-up link and finishing the sign-up**: 10 / minute together
+- **Asking for a new password**, the first letter or another: 5 / hour
+- **Reading a password link and changing the password by it**: 10 / minute together
 - **Exchange code** (OAuth): 10 / minute
 - **Asking for the account to be deleted**: the login's own limiter and bucket, so a password guessed there counts with those guessed at sign-in
 - **Cancelling a deletion and erasing now**: 10 / minute together
@@ -406,13 +446,13 @@ Uses `draft-7` standard headers (`RateLimit-Policy`, `RateLimit`).
 
 - **Minimum length**: 8 characters. **Maximum**: 128 characters. No composition rules (per ASVS V6.2.5).
 - **Checked whole** ([ADR-0215](../decisions/0215-a-password-is-digested-whole-before-bcrypt.md), `backend/src/services/passwordHash.ts`): bcrypt reads only the first 72 bytes of its input, so `hashPassword` gives it the base64 HMAC-SHA-256 of the whole password, keyed by a fixed label, and stores the result as `hmac-sha256-bcrypt$` + the bcrypt hash. Every byte of a 128-character password counts, in any script: 64 Cyrillic characters are 128 bytes. A stored hash without the label is bcrypt over the raw password, from before; `verifyPassword` matches it only for a password of at most 72 bytes, in the same one compare, and the local strategy (`auth/strategies/local.ts`) stores it again in the new scheme once its owner signs in, only while the account still holds the hash it checked (`replacePasswordHash`), so a password changed in between stays changed. A failed rewrite leaves the old hash and lets the sign-in through.
-- **Breached password check**: Passwords are checked against the [Have I Been Pwned](https://haveibeenpwned.com/API/v3#PwnedPasswords) breached password database when a sign-up is finished and on a password change. Uses the k-Anonymity API — only the first 5 characters of the SHA-1 hash are sent, so the full password never leaves the server — with `Add-Padding`, so the answer's size says nothing of the prefix; a padded line counts 0 and is no breach. The check is bounded by a 3 s timeout (`BREACH_CHECK_TIMEOUT_MS` in `authService.ts`) and fails open on it, as on any error, so a slow or absent service never holds a registration or a password change.
+- **Breached password check**: Passwords are checked against the [Have I Been Pwned](https://haveibeenpwned.com/API/v3#PwnedPasswords) breached password database when a sign-up is finished, on a password change and when a forgotten one is replaced. Uses the k-Anonymity API — only the first 5 characters of the SHA-1 hash are sent, so the full password never leaves the server — with `Add-Padding`, so the answer's size says nothing of the prefix; a padded line counts 0 and is no breach. The check is bounded by a 3 s timeout (`BREACH_CHECK_TIMEOUT_MS` in `authService.ts`) and fails open on it, as on any error, so a slow or absent service never holds a registration or a password change.
 - **Fails open**: If the HIBP API is unavailable, the sign-up or the change proceeds without the check (availability over security for a non-critical check).
-- **Password change** (`POST /api/auth/change-password`): Requires the current password, checks the new password against HIBP, then revokes all existing refresh tokens (forcing re-login on all other devices). Returns new tokens for the current session.
+- **Password change** (`POST /api/auth/change-password`): Requires the current password, checks the new password against HIBP, then revokes all existing refresh tokens (forcing re-login on all other devices) and ends the links of § A Forgotten Password. Returns new tokens for the current session.
 - **Where a person does it**: the account area at `/account` (`AccountPage`), reached from *Account* in the user menu. The form is offered only where there is a password to change — an account that signs in with Google or Apple is told so instead of being handed a form the endpoint refuses. An account whose profile names *no* provider still gets the form: `users.auth_provider` is nullable, and withholding it from someone who does hold a password is the worse of the two mistakes.
 - **The session survives the change**: the endpoint revokes every refresh token the account has and issues a new pair for the calling session, so `useAuth().changePassword` adopts the returned access token the way `login()` does, and the request carries `credentials: 'include'` so the browser stores the new refresh cookie. Skip either and a successful change reads as a silent logout at the next refresh. The success line shown to the user is the server's own sentence, which is what names the consequence (other devices signed out).
 - **Why the call's token policy is `strict`** (`changePassword` in `frontend/src/api/auth.ts`, through `apiFetch`, ADR-0073 decision 2): a wrong *current password* answers 401, the same status an expired access token gets. Under the default `session` policy, every wrong attempt would be read as a dead token: each would rotate the refresh family for nothing and be sent again, and once those refreshes met `refreshLimiter` (30/min) the form would say the session could not be renewed instead of "Current password is incorrect". The `strict` policy freshens the token first and reads 401 as the endpoint means it. The session can still be genuinely over — this feature is what makes that reachable, since changing the password on one device revokes the refresh tokens of every other — so that case is settled *before* the request: `requireFreshToken()` answers `null` when the access token is spent, and the `strict` policy then dispatches `auth:session-expired` instead of spending a round trip. It is strict about what is *spent*, not about what is merely *expiring* — a refresh runs a minute early and renews nothing on a rejected refresh, a `refreshLimiter` 429 and a network blip alike, so a token with seconds left is still sent: it gets the real answer, and refusing it would sign someone out of a live session over a blip. One case is left to the endpoint: a token that expires *in flight* collects `requireAuth`'s 401 and is shown as such — a race lost occasionally, against a false sign-out that would otherwise happen every time. That strictness is its own helper rather than a change to `ensureFreshToken`, which stays best-effort even for a spent token, since its SSE callers fail the same way either way. `api/auth.changePassword.test.ts` pins both readings of 401, `api/apiFetch.test.ts` pins the policy itself, and `api/fetchUtils.token.test.ts` pins where the two helpers part company.
-- **Both bounds live in the client too** (`frontend/src/constants/passwordRules.ts`): the schemas' 8 and 128 are mirrored by the two forms that set a password (`NewPasswordFields`, `newPasswordProblem`) because a value that reaches Zod comes back as the bare string "Validation error" (`errorHandler.ts`), which names nothing a person can act on.
+- **Both bounds live in the client too** (`frontend/src/constants/passwordRules.ts`): the schemas' 8 and 128 are mirrored by the forms that set a password (`NewPasswordFields`, `newPasswordProblem`) because a value that reaches Zod comes back as the bare string "Validation error" (`errorHandler.ts`), which names nothing a person can act on.
 
 ## Deleting an account
 
@@ -435,10 +475,12 @@ cancel that or to erase it now
   tokens issued so far, clears the cookie, and sends the person a letter with the date. The letter is
   not waited for, and one that fails is logged through `loggedError`, with every address masked.
 - **A right sign-in during the days** answers `{ deletionToken, erasedAfter }` and no cookie. The
-  token lives ten minutes, works once, and answers only the request it was given for.
+  token lives ten minutes, works once, and answers only the request it was given for. Where a password
+  made the sign-in, it answers only while the account holds that password.
 - **`POST /api/auth/cancel-deletion`**, body `{ deletionToken }`, clears the date and answers a
   session. **`POST /api/auth/erase-account`**, same body, deletes the row and answers
-  `{ erased: true }`. A token used, expired or from an earlier request gets 401.
+  `{ erased: true }`. A token used, expired, from an earlier request or by a password
+  replaced since gets 401.
 
 **No session starts beside a request.** `createRefreshToken` writes the token in one statement that
 holds the account's row `FOR SHARE` and asks whether it waits; the request updates that row first and
@@ -512,7 +554,8 @@ A new act still names its curator.
 
 The address is free to sign up with again once the row is gone. For at most an hour and a quarter after
 the request, `access_token_cuts` keeps the account's number and that moment, with no key to the
-account on purpose, so that its last access tokens stay refused.
+account on purpose, so that its last access tokens stay refused. A password reset leaves such a row
+for as long.
 
 ## Account Field Limits
 
