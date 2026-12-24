@@ -4,6 +4,7 @@ import { lockExperience } from '../../db/experienceWriter.js';
 import { closeListing, listingsOf, writeListings } from '../../db/listingWriter.js';
 import { UNESCO_SOURCE_ID } from '../../db/inscription.js';
 import { writeComponentLines, type ComponentLine } from '../../services/sync/componentLineWriter.js';
+import { datePartsOfExtendedSites } from '../../services/sync/partYears/pass.js';
 import { correctPartListing } from './partListingController.js';
 import { listPlaceParts } from './partRecordRead.js';
 
@@ -17,8 +18,8 @@ import { listPlaceParts } from './partRecordRead.js';
 const SITE = 9959;
 const UUID = '00000000-0000-4000-8000-00000000995';
 const LINES: ComponentLine[] = [
-  { name: 'Christiansfeld', ref: '1468bis-001', lon: 9.484, lat: 55.356, listedSince: 'with-site' },
-  { name: 'Gracehill', ref: '1468bis-002', lon: -6.319, lat: 54.853, listedSince: 2024 },
+  { name: 'Christiansfeld', ref: '1468-001', lon: 9.484, lat: 55.356 },
+  { name: 'Gracehill', ref: '1468bis-002', lon: -6.319, lat: 54.853 },
 ];
 const day = (year: number) => ({ year, month: null, day: null });
 const shown = (year: number) => ({ ...day(year), span: null, circa: false });
@@ -31,7 +32,11 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM users WHERE uuid::text LIKE $1', [`${UUID}%`]);
 }
 
-const runList = () => writeComponentLines(SITE, LINES, { sourceId: UNESCO_SOURCE_ID, syncLogId: null }, {});
+/** A run's list, and the year it reads off each part's number, `extended` being the decision after the inscription. */
+const runList = async (extended = 2024) => {
+  await writeComponentLines(SITE, LINES, { sourceId: UNESCO_SOURCE_ID, syncLogId: null }, {});
+  await datePartsOfExtendedSites(new Map([[String(SITE), { inscribed: 2015, later: [extended] }]]), { userAgent: 'spec' });
+};
 
 async function rowOf(name: string) {
   const { parts } = await listPlaceParts({ params: { id: SITE }, caller: admin });
@@ -134,13 +139,15 @@ describe('a part\'s dates on the List', () => {
   it('says a start no source knows is not known, which a run may leave', async () => {
     const { partId } = await rowOf('Gracehill');
     await pool.query(
-      `UPDATE record_listings SET from_year = NULL WHERE record_id = (SELECT id FROM source_records WHERE whole_id = $1 AND experience_id = $2)`, [SITE, partId]);
+      `UPDATE record_listings SET from_year = NULL, from_basis = NULL WHERE record_id = (SELECT id FROM source_records WHERE whole_id = $1 AND experience_id = $2)`, [SITE, partId]);
     expect((await rowOf('Gracehill')).dates).toMatchObject({ joined: null, with_site: false, by_curator: false });
   });
 
   it('keeps dates a curator confirmed as they stand over a run that dates the part otherwise, and once', async () => {
     await correct('Christiansfeld', { joined: null });
-    await writeComponentLines(SITE, [{ ...LINES[0], listedSince: 2020 }, LINES[1]], { sourceId: UNESCO_SOURCE_ID, syncLogId: null }, {});
+    await correct('Gracehill', { joined: day(2024) });
+    await runList(2020);
+    expect((await rowOf('Gracehill')).dates).toMatchObject({ joined: { year: 2024 }, joined_by: null, by_curator: true });
     expect((await rowOf('Christiansfeld')).dates).toMatchObject({ joined: { year: 2015 }, with_site: true, by_curator: true });
     await expect(correct('Christiansfeld', { joined: null })).rejects.toMatchObject({ statusCode: 409 });
   });

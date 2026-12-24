@@ -1845,7 +1845,10 @@ name (`GET /:id/part-candidates`). A visitor reads it on a part's own card: `par
 **When a line's part joined the List, as a curator corrects it** (#2662, `partListingController.ts`).
 A part's row says it under the list's line, from the record's listings and the first day of its site's
 (`lineDates`, `partListingDates.ts`): "Joined in 2024, after the site" on Gracehill, "Joined with the
-site, in 2015" on Christiansfeld, and "Set by a curator" after dates no run rewrites. *Change…* takes
+site, in 2015" on Christiansfeld, and "Set by a curator" after dates no run rewrites. A date a run worked
+out says by what (ADR-0322), since UNESCO's list does not: "Jev read this in the Wikipedia articles about the
+site and its parts", "UNESCO’s number for the part tells the decision", or that it was new on the list
+after that decision (`listingWords`). *Change…* takes
 the day it joined, or that it joined with the site, and, on a part judged former, the day it left;
 whether a part left stays the withdrawn card's question (ADR-0216). Dates no curator set can be saved
 as they stand, which keeps later runs from dating the part again. It is written on the line's record under both places' locks as the curator's listing,
@@ -2799,7 +2802,7 @@ Generic `getSyncStatus(sourceId)` and `cancelSync(sourceId)` replace per-service
 
 **A run starts only while no heavy job works** (#3285, [ADR-0276](../decisions/0276-a-heavy-job-and-a-sync-run-never-run-together-and-a-heavy-job-waits-for-memory.md)). A dump build or a world view's geometry computation in the dump worker, beside a pass, can run the host out of memory. The log row is written only while none works (`openRunLog` refuses with `HostBusy`), and until then the run waits before its log row (`openWhenHostIsFree`, `runStartWait.ts`). It asks again every 15 seconds, and its card names what it waits for: *Waiting to start until the dump worker finishes: OpenStreetMap layer (a build)*. Each kind of a pass starts that way. A Cancel ends the wait within a second, and the run leaves no log row. The other side, a build or a computation that waits for the runs, is `docs/tech/dumps.md` § A heavy job never runs beside a sync run.
 
-**A run asks Wikipedia and Commons at most fifty times** ([ADR-0303](../decisions/0303-a-run-asks-an-outside-service-only-what-was-not-read-before.md), `services/liveRequests.ts`). `orchestrateSync` counts what one run sends to each outside service, and the door to the Action API refuses the request after the run's last. A reader that can do without stops before that (`mayAskLive()`): the credits left unread are absent, and the leads left unread are named among the failed, so their places keep the line they have. The run then finishes, and its closing line says how often it asked. Every run logs its count by host as it ends, Jev's among them. Archaeology states a larger number (`liveRequestsPerRun`) until the articles its sites are found through are read from the copy (#3439).
+**A run asks Wikipedia and Commons at most fifty times** ([ADR-0303](../decisions/0303-a-run-asks-an-outside-service-only-what-was-not-read-before.md), `services/liveRequests.ts`). `orchestrateSync` counts what one run sends to each outside service, and the door to the Action API refuses the request after the run's last. A reader that can do without stops before that (`mayAskLive()`): the credits left unread are absent, and the leads left unread are named among the failed, so their places keep the line they have. The run then finishes, and its closing line says how often it asked. Every run logs its count by host as it ends, Jev's among them. Archaeology states a larger number (`liveRequestsPerRun`) until the articles its sites are found through are read from the copy (#3439), and so does World Heritage, since on a new database one run asks who took every picture and reads the articles that date the parts of extended sites (ADR-0322).
 
 ### Several kinds from one gather ([ADR-0132](../decisions/0132-several-kinds-are-filled-from-one-gather-each-by-a-source-of-its-own.md))
 
@@ -3129,7 +3132,7 @@ Common sync logic lives in shared utility files:
 - **`experienceUpsert.ts`** — The object upsert with curated_fields-aware conflict handling (`upsertExperienceRecord()`): one transaction per object that locks the place first (`lockSourcedExperience`, in a statement of its own), decides the hold and the `before` snapshot in the statement after it — a statement's snapshot predates the lock it waits for, `db/locks.ts` — writes the place and — in the same statement — its membership in the kind the run's source fills (#822), then the decay and the pointer on the same connection. Its preview (`dryRun`) asks the hold rule of the same memberships with one unlocked `SELECT`. Also the run's picture rule (`withShowablePicture`, ADR-0043). Re-exported from `syncUtils.ts`, so every sync service keeps one import.
 - **`syncUtils.ts`** — Sync log CRUD (`createSyncLog()`, `updateSyncLog()`), plus the progress a running run writes (`writeSyncLogProgress()`, which touches only a `running` row, so a write in flight at the close changes nothing), the startup sweep (`closeOrphanedSyncLogs()`) and the status endpoint's read of a source's newest run (`readLatestSyncLog()`, `lastLiveRunSql()` for its last live, closed one). Used by every sync service — `unescoSyncService`, `museumSyncService`, `landmarkSyncService`, `worshipSyncService` and Archaeology's `writer.ts`. It deletes nothing: the FK-ordered per-source cleanup that force sync used lived here and is gone with it. `recordComponentItemsReport()` writes a World Heritage run's account of its components (`component_items`).
 - **`componentLineWriter.ts`** — A World Heritage site's list lines as its records in World Heritage components, and the parts they make (`writeComponentLines()`, ADR-0198, ADR-0200): each line paired with the record it already has, the list's view written on the record, a new line a new part, a line the list no longer gives marked (§ A site's list lines). Returns what the write did, named as the list names it, the places whose coordinate it gave or moved, which the run then places, and the parts it created (`partsCreated`), which the run counts in its `created` and its closing line words beside the count: "174 created (parts of 85 sites)" (`recordItemOutcome`, `completionMessage`, #2652). The site's own row lists them among its added lines, so a part has no changeset row of its own. A line is paired with a record before a part is made, by its reference within the site first, so a part a kind offers, the Hildesheim Cathedral on its site's line 187bis-002, is the one the line finds again, and no second place is made beside it. `writeLineItems()` records each line's Wikidata item on its record (#1269). Lines read from Wikidata where the List gives a site none arrive unread whatever the source's gate (`LineArrival`, #3078), but for a line whose item a place readers are offered already claims.
-- **`partYears/`** — When each part of an extended World Heritage site joined, read from the parts' numbers and the site's articles and measured against the committed file (`planSite()`, `readPartYears()`, `startsOf()`, ADR-0322, § A site's list lines), over UNESCO's years (`decisionYears.ts`)
+- **`partYears/`** — When each part of an extended World Heritage site joined (`datePartsOfExtendedSites()`, ADR-0322, § A site's list lines), over UNESCO's years (`decisionYears.ts`)
 - **`componentContentWriter.ts`** — A serial site's part's own picture, credit, subtitle and article, from its component's item (`writeComponentContents()`, ADR-0156 decision 3, #1270, #1963), through `writePartPlaceFields` (`db/partFieldsWriter.ts`), behind the gate as a field of a part.
 - **`changeSet.ts`** — Pure diff between the stored row and the incoming record (`computeChangeSet()`). No database, no network. Normalises before comparing: JSONB by value rather than key order, country and tag arrays as sets, coordinates by distance (below 10 m is jitter, above 1 km is `major`), and every spelling of nothing — `null`, `''`, `[]`, absent — as one absence (`isEmptyValue`, `@tyr/shared/equality`). Two jsonb columns are reported **per part** rather than whole, because an answer is addressed to an entry: `metadata.<key>` for every metadata key that differs (ADR-0039), `nameLocal.<lang>` for every language of the local names that differs (#728). Also home to `claimKeyFor`, the one lookup its readers share — the queue (`reviewQueueConflicts.ts`, in its SQL spelling), `accept-source`, `decline-source` and publishing (`publishHeldFields.ts`) — for "which `curated_fields` entry protects this"
 - **`changeRecorder.ts`** — Batched persistence of the per-object changeset (`recordSyncChanges()`, 500 rows per statement)
@@ -3890,33 +3893,32 @@ part named for it ("Via Appia. Regina Viarum (1708-003)") at the site's next run
 part as behind (`partsBehindSql`).
 
 **When each part joined the List** (#2662, ADR-0217 decision 4) is its record's listing period
-(§ Every membership's listings). A part listed with its site holds none: its dates are the site's.
-One that came with an extension holds the year of that decision, and one that may have come later
-holds a period whose start is not known. UNESCO's dataset gives the years of a site's decisions
-(`secondary_dates`) and never which part came with which, so the past is committed data:
-`db/world-heritage-extensions/extensions.jsonl` holds one line for each of the 67 serial sites
-extended by December 2026, with its original parts, those each decision added, those no source
-dates, and the pages it was compiled from, Wikipedia's and the UNEP-WCMC datasheets. An original
-part that grew or was merged with a new one since counts as original. Of the 996 parts 567 joined
-later and 3 are not dated: two islands of Kakadu and one forest of the beech forests. A run reads
-the file before it fetches (`readSiteExtensions`, `services/sync/siteExtensions.ts`), stops on a
-line it refuses, and gives a line the start the file holds under the same reference and the same
-name (`startOfLine`); a list renumbered since then takes nothing from it, and the records keep what
-they hold. A line the file does not hold is dated only where it is new in a list the site already
-held, no line leaves in the same run, and the site's latest decision is of this year or the last;
-on any other extended site its start is not known (`startOfNewLine`, `componentListingStarts.ts`).
-A run corrects a start it wrote and never one a curator decided.
+(§ Every membership's listings). A part listed with a site of one decision holds none: its dates are the site's.
+A part of an extended site holds the year of the decision that brought it, the inscription's
+included, or a period whose start is not known. UNESCO's dataset gives the years of a site's
+decisions (`decisionYears`, `secondary_dates`) and never which part came with which, so the run works
+it out ([ADR-0322](../decisions/0322-when-a-part-of-an-extended-site-joined-is-worked-out-by-the-run.md)),
+and the listing says by what (`record_listings.from_basis`):
 
-**The parts' years can also be read from the parts' numbers and the site's articles** ([ADR-0322](../decisions/0322-when-a-part-of-an-extended-site-joined-is-worked-out-by-the-run.md),
-`services/sync/partYears/`). No run uses this reading yet. `npm run part-years:measure` weighs it against the
-file, for the sites the database holds and as a new database would read them.
+1. `arrival`: a line new in a list the site already held, where no line leaves in the same run and the
+   site's latest decision is of this year or the last (`startOfNewLine`, `componentListingStarts.ts`),
+   written with the line. On any other extended site a new line's start is not known until the steps
+   below. What the runs saw also bounds a part: one on the list before a decision did not come with it.
+2. `number`: the suffix of the part's number, where the site's parts carry different ones and the
+   highest counts as many decisions as UNESCO's years do (`yearsByNumber`, `partYears/numbering.ts`):
+   `598-007` was there before the extension that brought `598bis-008` to the Churches of Moldavia. One
+   part alone under the lowest suffix is the inscription's, unless a part of the site has left the list.
+3. `article`: the site's Wikipedia articles, read by Jev.
 
-What a curator or an earlier run settled of a part stands (`settledBefore`, `partYears/reading.ts`).
-Then the suffix of its number decides, where the site's parts carry different ones and the highest counts as many
-decisions as UNESCO's years do (`yearsByNumber`, `partYears/numbering.ts`): `598-007` was there before the
-extension that brought `598bis-008` to the Churches of Moldavia. One part alone under the lowest suffix is the
-inscription's, unless a part of the site has left the list. The site's Wikipedia articles, read by Jev,
-tell of the others.
+A year known by `arrival` or `number` stands while UNESCO still names it (`settledBefore`,
+`partYears/reading.ts`): the next decision may leave the numbers saying nothing, and the parts it did not
+bring are not asked about again.
+
+Steps 2 and 3 are the run's last (`lastStep`, `datePartsOfExtendedSites`,
+`services/sync/partYears/pass.ts`), after its changeset is kept, over every extended site of the
+database and not only those the run changed. A site decided on once is left out, and a year is written
+over another only where a step is sure of it: a part not sure enough keeps the year it has. A
+curator's word stands and tells of the part's neighbours.
 
 The articles of a site (`articlesToRead`, `partYears/articles.ts`) are up to five its Wikidata items and
 the catalogue's own link name, the most read editions first and never by country, and, on a list of
@@ -3933,10 +3935,22 @@ the inscription, which makes surer a year read of a part and never gives it anot
 say nothing of takes one only between two parts dated the same (`datedYears`).
 
 A call's answers are kept in `workbench.part_year_readings` by all it sent, the question's version and the
-model. The measurement prints how the reading agrees with the file at each line and chance, with each site
-judged by a setting the others chose, and names each part read otherwise. It weighs the answers the database
-keeps and asks nothing; `-- --ask` asks for what is missing, which a change of the question, the passages or
-the model makes all of them. Such a change is measured before it merges.
+model, so a later run asks only of a site whose list, years or passages changed. A list renumbered under
+the next suffix asks nothing. Without a key no article is fetched. That, the AI spending limit, an
+article Wikipedia did not give, a spent share of requests (ADR-0303), a refused answer or a Cancel leaves the
+parts only the articles tell of as they are, and the run's closing line says how many and why (`partYearsSentence`): "Parts of extended
+sites: 921 of 996 with the year they joined the List, 75 not known". What an arrival or a
+number tells is written all the same, after a Cancel too: it stops the reading, which takes minutes, and not
+the writes after it. A reading that fails as a whole leaves the numbers' years written, and one site's failed write leaves the others'; the line names both.
+
+`db/world-heritage-extensions/extensions.jsonl` is the reference this is measured against, and no run
+reads it. It holds one line for each of the serial sites extended by December 2026, with its original
+parts, those each decision added, those no source dates, and the pages it was compiled from, Wikipedia's
+and the UNEP-WCMC datasheets. An original part that grew or was merged with a new one since counts as
+original. `npm run part-years:measure` prints how the reading agrees with it at each line and chance, with
+each site judged by a setting the others chose, and names each part read otherwise. It weighs the answers
+the database keeps and asks nothing; `-- --ask` asks for what is missing, which a change of the question, the
+passages or the model makes all of them. Such a change is measured before it merges.
 
 **A line the list no longer gives keeps its record and its part**, marked (`missing_since`) with no
 view and no position, since the source has stopped saying anything about it; the part stays
@@ -10218,9 +10232,10 @@ the panel shows the name whenever it is non-empty. Its primary line is replaced 
 exit too — `Processed 1078/1078, tidying up...` — since `Processing N/N: <name>` would otherwise
 stand above the bar through missing detection, the admission sweep, the changeset and the log
 close, until the completion line is written (#850). `isCancellable` accepts a cancel only while
-there is an item loop left to interrupt, so that window is refused, with two exceptions: the run's
-questions about its offered places (`askingVisitQuestions`, #1770), which a Cancel stops on their
-own without cancelling the run, and the steps one *Start Sync* runs after the run (`continues`,
+there is an item loop left to interrupt, so that window is refused, with three exceptions: the run's
+questions about its offered places (`askingVisitQuestions`, #1770) and World Heritage's dating of the
+parts of extended sites (`datingParts`, #3562), which a Cancel stops on their own without cancelling
+the run, and the steps one *Start Sync* runs after the run (`continues`,
 #1805, `afterRun.ts`), which read the flag between their requests to Wikidata and between the runs
 they pair. The status endpoint reports that answer as `cancellable`, and the admin panel disables
 its button on it rather than re-deriving the rule.

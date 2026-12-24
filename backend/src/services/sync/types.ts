@@ -88,6 +88,8 @@ export interface SyncProgress {
    * after the items, which a Cancel stops on its own (`isCancellable`).
    */
   askingVisitQuestions?: boolean;
+  /** Whether the run is dating the parts of extended sites (#3562): a last step too, which a Cancel stops on its own. */
+  datingParts?: boolean;
   /**
    * What the run proposed of its offered places' closures and seasons from
    * OpenStreetMap's opening hours (#2649), once it has: nothing where no
@@ -98,6 +100,8 @@ export interface SyncProgress {
   lifeMarkers?: LifeMarkersTally;
   /** What Famous people's houses read of the places that may be a home, and could not (ADR-0293), once it has. */
   lifeHomes?: LifeHomesTally;
+  /** What the World Heritage run knows of when each part of an extended site joined (ADR-0322), once it has read it. */
+  partYears?: PartYearsTally;
   /**
    * The step the run is on, of how many, and how far through it (#1356), for
    * a run that reports through the shared shape: the component item finder
@@ -202,6 +206,26 @@ export interface LifeMarkersTally {
   actsUnread: number;
   /** Why any was; null where every one was read. */
   actsWhy: LifeMarkersTally['why'];
+}
+
+/** When the parts of the extended World Heritage sites joined the List, as a run left them (ADR-0322). */
+export interface PartYearsTally {
+  /** The parts those sites are listed with. */
+  parts: number;
+  /** Of them, those whose year is known, a curator's among them. */
+  known: number;
+  /** Of the others, those the run could not read of. */
+  unread: number;
+  /**
+   * Why; null where every one was read. Beside Jev's own reasons: Wikipedia did
+   * not give the articles, the run had no request of its share left for them, a
+   * Cancel stopped the reading, or it failed.
+   */
+  why: NonNullable<LifeMarkersTally['why']> | 'articles' | 'requests' | 'cancelled' | 'step' | null;
+  /** The years worked out that could not be written; the next run writes them. */
+  unwritten: number;
+  /** The step failed before it dated anything. */
+  failed?: true;
 }
 
 /**

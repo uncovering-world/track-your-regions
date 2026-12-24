@@ -3,7 +3,7 @@
  * #1272, #1249, #1768, #1913, #2342).
  * GET /api/admin/jev/usage
  *
- * Eight questions are asked of it, counted apart and added up. The sources
+ * Its questions are counted apart and added up. The sources
  * card's: the rows of `experience_view_suggestions`, one per call, and the
  * agreement compares each curator's choice of a source with the newest
  * suggestion made for the same views — a choice that kept the place's own
@@ -50,7 +50,9 @@
  * inscription says of a famous person (ADR-0277): the rows of
  * `life_marker_readings`, one per call, and what that person did there, for the
  * marker's card: the rows of `life_act_readings`, one per call of six questions.
- * A run applies both readings and asks no curator, so nothing is compared.
+ * And when the parts of an extended World Heritage site joined the List
+ * (ADR-0322): the rows of `part_year_readings`, one per call of up to thirty parts.
+ * A run applies these readings and asks no curator, so nothing is compared.
  */
 
 import type { JevUsage } from '../../api/responses/admin.js';
@@ -254,6 +256,9 @@ export async function getJevUsage(): Promise<JevUsage> {
   const homeActs = await pool.query<Pick<Counted, 'calls' | 'input_tokens'>>(`
     SELECT count(*)::int AS calls, COALESCE(sum(input_tokens), 0)::float8 AS input_tokens FROM life_home_act_readings
   `);
+  const partYears = await pool.query<Pick<Counted, 'calls' | 'input_tokens'>>(`
+    SELECT count(*)::int AS calls, COALESCE(sum(input_tokens), 0)::float8 AS input_tokens FROM part_year_readings
+  `);
   const visits = arrivals.rows[0];
   const asked = questions.rows[0];
   const byQuestion = [
@@ -264,6 +269,7 @@ export async function getJevUsage(): Promise<JevUsage> {
     figures('lifeActs', { ...acts.rows[0], compared: 0, agreed: 0 }),
     figures('lifeHomes', { ...homes.rows[0], compared: 0, agreed: 0 }),
     figures('lifeHomeActs', { ...homeActs.rows[0], compared: 0, agreed: 0 }),
+    figures('partYears', { ...partYears.rows[0], compared: 0, agreed: 0 }),
   ];
   const inputTokens = byQuestion.reduce((sum, q) => sum + q.inputTokens, 0);
   return {

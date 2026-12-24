@@ -13,7 +13,7 @@ import { sentenceFor } from '../../api/readerFacingError.js';
 import { recordSyncChanges, type ChangeRecord } from './changeRecorder.js';
 import { CHANGESET_LOST_MARKER } from './syncLogMarkers.js';
 import type { SyncServiceConfig } from './syncContract.js';
-import type { SyncProgress, RunVerdict, ErrorDetail, PinTally, VisitQuestionTally, KeptGatherNote, LifeHomesTally, LifeMarkersTally, LineCheckTally, TimeProposalTally } from './types.js';
+import type { SyncProgress, RunVerdict, ErrorDetail, PinTally, VisitQuestionTally, KeptGatherNote, LifeHomesTally, PartYearsTally, LifeMarkersTally, LineCheckTally, TimeProposalTally } from './types.js';
 
 /**
  * Persist the per-object changeset, or leave a marker saying it was lost.
@@ -138,6 +138,7 @@ export function completionMessage(
     + timeProposalsSentence(progress.timeProposals, progress.dryRun)
     + lifeMarkersSentence(progress.lifeMarkers)
     + lifeHomesSentence(progress.lifeHomes)
+    + partYearsSentence(progress.partYears)
     + lineChecksSentence(progress.lineChecks)
     + (progress.alone ? '; run alone, from the pass\'s whole gather: the pass\'s other kinds did not run' : '')
     + keptGatherSentence(progress.keptGather)
@@ -329,6 +330,32 @@ export function lifeHomesSentence(tally: LifeHomesTally | undefined): string {
   const posts = tally.posts === 0 ? '' : `. Times somebody on no list was left out, as there for a post alone: ${tally.posts}`;
   const unknown = tally.unknown === 0 ? '' : `. Linked articles not asked about, as the Wikidata copy does not hold them: ${tally.unknown}`;
   return `${read}${unknown}${namesakes}${posts}${studiedSentence(tally.studied)}${standing}${alone}${waiting}${noArticle}${acts}${jevCostSentence(tally)}`;
+}
+
+/** Why the parts of some extended sites were left unread. */
+const PARTS_UNREAD_AS: Readonly<Record<NonNullable<PartYearsTally['why']>, string>> = {
+  ...UNREAD_AS,
+  articles: 'Wikipedia did not give their articles',
+  requests: 'this run asked Wikipedia as often as it may',
+  cancelled: 'Cancel stopped the reading',
+  step: 'the reading failed, which the backend log explains',
+};
+
+/**
+ * What the World Heritage run knows of when each part of an extended site
+ * joined the List (ADR-0322), for its closing line, and what it left for the
+ * next run where it could not read of some or write what it read.
+ */
+export function partYearsSentence(tally: PartYearsTally | undefined): string {
+  if (tally?.failed) return '. Parts of extended sites: the years they joined the List were not worked out. The step failed, which the backend log explains, and the next run does it';
+  if (!tally || tally.parts === 0) return '';
+  const unwritten = tally.unwritten === 0 ? ''
+    : `. Years worked out and not written: ${tally.unwritten}. The backend log says why, and the next run writes them`;
+  const unknown = tally.parts - tally.known;
+  const known = `. Parts of extended sites: ${tally.known} of ${tally.parts} with the year they joined the List`;
+  if (unknown === 0) return known + unwritten;
+  const left = tally.unread > 0 && tally.why ? `. Left for the next run, as ${PARTS_UNREAD_AS[tally.why]}: ${tally.unread}` : '';
+  return `${known}, ${unknown} not known${left}${unwritten}`;
 }
 
 export async function recordSyncFailure(

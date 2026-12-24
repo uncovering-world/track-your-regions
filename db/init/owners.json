@@ -1355,13 +1355,13 @@
    "table": "article_texts",
    "writer": "services/sync/places/articleOpenings.ts",
    "reader": "services/sync/places/articleOpenings.ts",
-   "when": "the measurement of how well the years of the parts are read (npm run part-years:measure): one row per article of an extended site Wikipedia answered about, as each edition is read"
+   "when": "a run of World Heritage Sites, after its sites are written, and the measurement of its reading: one row per article of an extended site Wikipedia answered about, as each edition is read"
   },
   {
    "table": "part_year_readings",
    "writer": "services/sync/partYears/readingStore.ts",
    "reader": "services/sync/partYears/readingStore.ts",
-   "when": "the measurement of how well the years of the parts are read (npm run part-years:measure), where it is told to ask: one row per call to Jev about parts of one site"
+   "when": "a run of World Heritage Sites, after its sites are written, and the measurement of its reading where it is told to ask: one row per call to Jev about parts of one site"
   },
   {
    "table": "commons_credits",

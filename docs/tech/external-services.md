@@ -228,12 +228,13 @@ and is switched off in June 2027, and its hostname does not move over.
   `ai-input=no` signal would stop it, and enwiki states none; the robots check is asked of each
   edition's host it reads. Up to 1,500 characters of a house's opening, or 4,000 of its whole article,
   in the edition it is read in, are sent to Jev by a run of Famous people's houses (ADR-0293), read
-  from the search indexes on dumps.wikimedia.org and not from an edition's host (ADR-0300). The
-  measurement of when the parts of extended World Heritage sites joined reads up to five articles of a
-  site, whatever their editions, and one of each part of a short list, whole as wikitext
-  (`fetchWholeArticles`, 20 pages an ask, kept in `workbench.article_texts` and renewed as the leads
-  are), where it is told to ask, and sends the passages that tell when a part joined to Jev, at most
-  45,000 bytes a call (ADR-0322): about 45 requests the first time. An edition's `ai-input=no` keeps its articles out.
+  from the search indexes on dumps.wikimedia.org and not from an edition's host (ADR-0300). The World
+  Heritage run reads up to five articles of an extended site, whatever their editions, and one of each part of a short list, whole
+  as wikitext (`fetchWholeArticles`, 20 pages an ask, kept in `workbench.article_texts` and renewed as
+  the leads are), and sends the passages that tell when a part joined to Jev, at most 45,000 bytes a
+  call (ADR-0322). The first run asks about 45 times,
+  beside about 75 requests to Commons for the pictures' credits, so the source states a share of its own
+  (`liveRequestsPerRun`, `unescoSyncService.ts`). An edition's `ai-input=no` keeps its articles out.
 
 **Commons thumbnails** (`commons.wikimedia.org/wiki/Special:FilePath/…?width=N`, drawn by the
 reader's browser, `frontend/src/utils/imageUrl.ts` `toThumbnailUrl`).
@@ -491,9 +492,10 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
   calls of some 950 tokens (2026-12-23, scaled from 162 places), and one more call for each person admitted; the
   first preview made 17,682 calls in all, for 0.98 US dollars at the full price (2026-12-24). A
   later run asks only of a text that changed. The second call asks too whether the article means that person or a
-  namesake (ADR-0317), and a run stops asking at 0.50 US dollars (`RUN_LIMIT_USD`). The
-  measurement of when the parts of extended World Heritage sites joined asks of the parts (ADR-0322), some
-  770,000 tokens in 74 calls the first time, and writes no answer to the catalogue. A
+  namesake (ADR-0317), and a run stops asking at 0.50 US dollars (`RUN_LIMIT_USD`). A World Heritage run writes the year each part of an extended
+  site joined on its reading (ADR-0322), some 770,000 tokens in 74 calls on its first run and only what
+  changed after it. Its output was evaluated independently before that use, on 2026-12-24 against a
+  reference of 996 parts: 858 years right, 1 wrong, 75 left not known and 1 the reference is silent on, of the 935 asked about. A
   curator decides on every other reading (ADR-0087) but three kinds: the *Find component items* pass, and the same search after a World Heritage run
   and after each new Wikidata copy unless AI Settings turns those off (#3138), records a component
   candidate read as the same place at 0.9 or more (ADR-0264). Its output was evaluated independently

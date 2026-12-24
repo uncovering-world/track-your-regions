@@ -46,6 +46,11 @@ const CuratorWord = z.strictObject({
 export const ListLineDates = z.strictObject({
   joined: PeriodDate.nullable().describe('The day it joined; null where that is not known, for the part or for the site it joined with.'),
   with_site: z.boolean().describe('It joined with the site, not by a later extension.'),
+  joined_by: z.enum(['arrival', 'number', 'article']).nullable().describe(
+    'What a run knew the day by, since UNESCO\'s list does not say it of a part: the list first gave the part as the decision was taken '
+    + '(arrival), the part\'s number carries the decision (number), or Jev read it in the site\'s Wikipedia articles (article). '
+    + 'Null where a curator set it, and where no run said.',
+  ),
   site_joined: PeriodDate.nullable().describe('The first day of the site itself; null where it is not known.'),
   ended: z.boolean().describe('A curator judged it former: the List no longer gives it.'),
   left: PeriodDate.nullable().describe('The day a former part left; null where that is not known, and on a part still listed.'),

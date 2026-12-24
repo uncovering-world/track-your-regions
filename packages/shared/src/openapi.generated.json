@@ -38531,9 +38531,10 @@
                     "lifeMarkers",
                     "lifeActs",
                     "lifeHomes",
-                    "lifeHomeActs"
+                    "lifeHomeActs",
+                    "partYears"
                   ],
-                  "description": "What asked: the sources card (#1260), the component-items card (#1272), the near-places card (#1249), an arriving place's card on what a visitor finds (#1768), the Where is it? card's hints (#1913), an arriving place's card on which kind it belongs to (#2342), or a run of Famous people's markers on whether an inscription says a place was part of a person's life (`lifeMarkers`) and what they did there (`lifeActs`, #1884), or of Famous people's houses on whether an article says so of a house (`lifeHomes`) and what they did there (`lifeHomeActs`, #3349), none of which a curator answers, so their compared and agreed are 0."
+                  "description": "What asked: the sources card (#1260), the component-items card (#1272), the near-places card (#1249), an arriving place's card on what a visitor finds (#1768), the Where is it? card's hints (#1913), an arriving place's card on which kind it belongs to (#2342), or a run of Famous people's markers on whether an inscription says a place was part of a person's life (`lifeMarkers`) and what they did there (`lifeActs`, #1884), or of Famous people's houses on whether an article says so of a house (`lifeHomes`) and what they did there (`lifeHomeActs`, #3349), or of World Heritage Sites on when each part of an extended site joined the List (`partYears`, #3562), none of which a curator answers, so their compared and agreed are 0."
                 },
                 "calls": {
                   "type": "integer",
@@ -39408,6 +39409,22 @@
             "type": "boolean",
             "description": "It joined with the site, not by a later extension."
           },
+          "joined_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "arrival",
+                  "number",
+                  "article"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What a run knew the day by, since UNESCO's list does not say it of a part: the list first gave the part as the decision was taken (arrival), the part's number carries the decision (number), or Jev read it in the site's Wikipedia articles (article). Null where a curator set it, and where no run said."
+          },
           "site_joined": {
             "anyOf": [
               {
@@ -39442,6 +39459,7 @@
         "required": [
           "joined",
           "with_site",
+          "joined_by",
           "site_joined",
           "ended",
           "left",

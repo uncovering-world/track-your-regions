@@ -1,7 +1,7 @@
 /**
  * A World Heritage component's name as this project reads it, for the run that
- * writes it and for the committed file that dates it (`siteExtensions.ts`),
- * which holds the names as the list gives them.
+ * writes it and for the reference its parts' years are measured against
+ * (`partYears/reference.ts`), which holds the names as the list gives them.
  */
 
 import { capitalizedName, untypeset } from '@tyr/shared/labels';

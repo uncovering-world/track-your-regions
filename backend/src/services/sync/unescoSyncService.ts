@@ -27,7 +27,7 @@ import {
   type StoredCredit,
 } from './imageCredit.js';
 import { creditsForRun } from './commonsCredits.js';
-import { wikidataDoor, SPARQL_WAIT_BUDGET_MS } from './wikidataUtils.js';
+import { delay, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, waitMessage, WIKIDATA_USER_AGENT, wikidataDoor } from './wikidataUtils.js';
 import {
   factsForSite, fetchWorldHeritageFacts, indexWorldHeritageFacts, siteItems,
   type SiteFacts, type WorldHeritageIndex,
@@ -45,7 +45,8 @@ import type { UpsertOptions } from './experienceUpsert.js';
 import { readComponentAreas, recordComponentAreas, type StatedComponentAreas } from './componentAreas.js';
 import { delistedSites, type DelistedSite, type HeldDelistedSite } from './delistedSites.js';
 import { writeHeldHistory } from './heldHistory.js';
-import { latestExtension, readSiteExtensions, startOfLine, type Extension, type SiteExtensions } from './siteExtensions.js';
+import { decisionYears, latestExtension, type DecisionYears, type Extension } from './decisionYears.js';
+import { datePartsOfExtendedSites } from './partYears/pass.js';
 import { historyOfSite, readHeritageStatements, type HeritageStatements } from './heritageStatements.js';
 import { heritageReadingOf } from './unescoHeritage.js';
 import type {
@@ -538,19 +539,17 @@ export function transformRecord(
  * Whose lines the run writes for a site: the List's, or, where the List is
  * silent, Wikidata's (#3078), which arrive unread whatever the gate;
  * `lines: null` where Wikidata did not answer, and the site's lines are left
- * as they are rather than withdrawn. A list's lines come with what says when
- * each joined it (#2662): the committed file's word of the site's parts, and
- * the site's latest decision.
+ * as they are rather than withdrawn. A list's lines come with the site's
+ * latest decision, which dates a line new in a list already held (#2662).
  */
 export type SiteLines =
-  | { from: 'list'; dated?: SiteExtensions; extension?: Extension | null }
+  | { from: 'list'; extension?: Extension | null }
   | { from: 'wikidata'; lines: readonly WikidataLine[] | null };
 
 /** The lines the run writes for a site, or null where it writes none and the site keeps the lines it holds. */
 export function linesToWrite(siteLines: SiteLines, locations: readonly ParsedLocation[]): readonly ComponentLine[] | null {
   return siteLines.from === 'list'
-    ? locations.map(({ name, externalRef: ref, lon, lat }) =>
-      ({ name, ref, lon, lat, listedSince: startOfLine(siteLines.dated, { name, ref, lon, lat }) }))
+    ? locations.map(({ name, externalRef: ref, lon, lat }) => ({ name, ref, lon, lat }))
     : siteLines.lines;
 }
 
@@ -701,8 +700,8 @@ export function syncUnescoSites(
   let wikidataLines: Map<string, WikidataLine[]> | null = null;
   // The sites whose stored lines are Wikidata's, said again where this run read none.
   let storedWikidataSites = new Set<string>();
-  // When the parts of the extended sites joined, read before anything is fetched: a wrong file stops the run there.
-  let extensions = new Map<string, SiteExtensions>();
+  // The years UNESCO decided on each site whose parts the List names, for dating the parts once all are written (#3562).
+  let decisions = new Map<string, DecisionYears>();
   /** Ask Wikidata for the components of the sites the List is silent on, by their items. */
   const readSilentSites = async (records: UnescoApiRecord[], progress: SyncProgress, budget: WaitBudget): Promise<void> => {
     const sites = records.filter(record => silentSites.has(String(record.id_no).trim()))
@@ -758,10 +757,11 @@ export function syncUnescoSites(
     const items = factsAnswered ? siteItems(facts, String(record.id_no), record.name_en) : null;
     const history = statements ? historyOfSite(statements, site) : null;
     const reading = heritageReadingOf(record, isInDanger(record), history?.stays ?? null, history?.criteria ?? null);
+    const years = decisionYears(record);
+    if (years && !silent) decisions.set(site, years);
     const result = await upsertExperience(
-      processed, context, items, { heritage: reading }, silent ? { from: 'wikidata', lines: read } : {
-        from: 'list', dated: extensions.get(site), extension: latestExtension(record, Number(recordsReadAt.slice(0, 4))),
-      },
+      processed, context, items, { heritage: reading },
+      silent ? { from: 'wikidata', lines: read } : { from: 'list', extension: latestExtension(years, Number(recordsReadAt.slice(0, 4))) },
     );
     if (!context.dryRun && componentAreas && result.experienceId) {
       const refs = silent ? (read ?? []).map((line) => line.ref) : processed.locations.flatMap((line) => line.externalRef ?? []);
@@ -773,15 +773,39 @@ export function syncUnescoSites(
     return result;
   };
 
+  /** When each part of an extended site joined, worked out once every site is written; a Cancel stops this alone. */
+  const dateParts = async (progress: SyncProgress): Promise<void> => {
+    if (progress.dryRun) return;
+    const budget = new WaitBudget(SPARQL_WAIT_BUDGET_MS);
+    progress.datingParts = true;
+    try {
+      progress.partYears = await datePartsOfExtendedSites(decisions, {
+        userAgent: WIKIDATA_USER_AGENT, budget,
+        isCancelled: () => progress.cancel,
+        pause: () => delay(SPARQL_DELAY_MS),
+        onWait: (wait) => { progress.statusMessage = waitMessage('Wikipedia', wait, budget); },
+        onStep: (message) => { progress.statusMessage = message; },
+      });
+    } finally {
+      progress.datingParts = false;
+    }
+  };
+
   return orchestrateSync<UnescoItem>({
     sourceId: UNESCO_SOURCE_ID,
     logPrefix: '[UNESCO Sync]',
     // UNESCO publishes its whole list, so a site absent from a clean run really
     // is absent from the list.
     sourceCompleteness: 'authoritative',
+    // On a new database one run asks Commons who took some 3,500 pictures, fifty names a request at
+    // most and fewer where they are long, about 75 requests; Wikipedia for the articles of the
+    // extended sites, about 45, twenty a request in each of their editions; and Wikidata for a few
+    // parts' items. The rest is room for the requests asked again and for the List to grow. Every
+    // answer is kept, so a run after it asks a handful.
+    liveRequestsPerRun: 160,
     fetchItems: async (progress) => {
       recordsReadAt = todayUtc();
-      extensions = readSiteExtensions();
+      decisions = new Map();
       wikidataLines = null;
       storedWikidataSites = await sitesWithWikidataComponents();
       const fixture = await readFixtureRecords<UnescoApiRecord>('unesco.json');
@@ -862,6 +886,7 @@ export function syncUnescoSites(
         await recordComponentItemsReport(context.syncLogId, finishComponentReport(components));
       }
     },
+    lastStep: dateParts,
     // A site's lifetime from its one Wikidata item, the item its picture comes
     // from; a site of several items, or none, has no one lifetime, and its
     // view is emptied. Nothing is read where Wikidata did not answer, and World

@@ -11,6 +11,7 @@ import { heldPeriodsOf, writePlacePeriods, type SourcedDate, type SourcedPeriod 
 import { answerSeriesQuestionFromTheList } from '../../db/seriesQuestionWriter.js';
 import { writeComponentLines, type ComponentLine } from '../../services/sync/componentLineWriter.js';
 import { writeLifetime } from '../../services/sync/lifetimeWrites.js';
+import { datePartsOfExtendedSites } from '../../services/sync/partYears/pass.js';
 import { insertChange } from '../../testSupport/changes.js';
 import { editExperienceBodySchema, reviewQueueQuerySchema } from '../../types/index.js';
 import { getCurationActivity } from '../admin/curationActivityController.js';
@@ -43,8 +44,8 @@ const CHECK = 'fixture-912720';
 const WORK = 'Q912720001';
 const UUID = '00000000-0000-4000-8000-00000091272';
 const LINES: ComponentLine[] = [
-  { name: 'Christiansfeld', ref: '912720-001', lon: 9.484, lat: 55.356, listedSince: 'with-site' },
-  { name: 'Gracehill', ref: '912720-002', lon: -6.319, lat: 54.853, listedSince: 2024 },
+  { name: 'Christiansfeld', ref: '912720-001', lon: 9.484, lat: 55.356 },
+  { name: 'Gracehill', ref: '912720bis-002', lon: -6.319, lat: 54.853 },
 ];
 
 const on = (year: number): SourcedDate => ({ year, month: null, day: null, span: null, circa: false, property: null, statement: null });
@@ -163,7 +164,11 @@ describe("a deleted curator's answer another curator's replaced", () => {
 });
 
 describe("a part's dates on the List a deleted curator set", () => {
-  const list = (lines = LINES) => writeComponentLines(SITE, lines, { sourceId: UNESCO_SOURCE_ID, syncLogId: null }, {});
+  // A run's list, and the year it reads off Gracehill's number: of the decision after the inscription.
+  const list = async (extended = 2024) => {
+    await writeComponentLines(SITE, LINES, { sourceId: UNESCO_SOURCE_ID, syncLogId: null }, {});
+    await datePartsOfExtendedSites(new Map([[String(SITE), { inscribed: 2015, later: [extended] }]]), { userAgent: 'spec' });
+  };
   const lineOf = async (name: string) => {
     const { parts } = await listPlaceParts({ params: { id: SITE }, caller: ben });
     const { place: part, list: line } = parts.find((one) => one.place.name === name)!;
@@ -208,7 +213,7 @@ describe("a part's dates on the List a deleted curator set", () => {
     await under(SITE, (client, lock) => closeListing(client, lock, record, null, ana.id));
     await under(SITE, (client, lock) => reopenListing(client, lock, record, ana.id));
     await deleteAna();
-    await list([LINES[0], { ...LINES[1], listedSince: 2020 }]);
+    await list(2020);
     expect((await lineOf('Gracehill')).dates).toMatchObject({ joined: { year: 2024 }, by_curator: true });
   });
 

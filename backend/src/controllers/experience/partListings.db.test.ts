@@ -7,6 +7,7 @@ import { COMPONENT_SOURCE_ID, CURATOR_SOURCE_ID } from '../../db/membership.js';
 import { readRegionCounts, readRegionList } from './experienceQueryController.js';
 import { takeOutPart } from './partRecordController.js';
 import { writeComponentLines, type ComponentLine, type LineArrival } from '../../services/sync/componentLineWriter.js';
+import { datePartsOfExtendedSites } from '../../services/sync/partYears/pass.js';
 
 /**
  * When a serial site's parts joined the List, as the World Heritage run writes
@@ -20,10 +21,9 @@ import { writeComponentLines, type ComponentLine, type LineArrival } from '../..
 const SITE = 9958;
 const CURATOR = '00000000-0000-4000-8000-000000009958';
 const VIEW = 'Part listings fixture (#2662)';
-const CHRISTIANSFELD: ComponentLine = { name: 'Christiansfeld', ref: '1468bis-001', lon: 9.484, lat: 55.356, listedSince: 'with-site' };
-const GRACEHILL: ComponentLine = { name: 'Gracehill', ref: '1468bis-002', lon: -6.319, lat: 54.853, listedSince: 2024 };
-const HERRNHUT: ComponentLine = { name: 'Herrnhut', ref: '1468bis-003', lon: 14.744, lat: 51.016, listedSince: 2024 };
-const said = ({ listedSince: _said, ...line }: ComponentLine): ComponentLine => line;
+const CHRISTIANSFELD: ComponentLine = { name: 'Christiansfeld', ref: '1468-001', lon: 9.484, lat: 55.356 };
+const GRACEHILL: ComponentLine = { name: 'Gracehill', ref: '1468bis-002', lon: -6.319, lat: 54.853 };
+const HERRNHUT: ComponentLine = { name: 'Herrnhut', ref: '1468bis-003', lon: 14.744, lat: 51.016 };
 
 let run: { sourceId: number; syncLogId: number | null };
 let worldView = 0;
@@ -37,9 +37,10 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM users WHERE uuid = $1', [CURATOR]);
 }
 
-/** Write the site's list as a run does, and place what it wrote. */
-async function runList(lines: ComponentLine[], arrival: LineArrival = {}): Promise<void> {
+/** Write the site's list as a run does, dating its parts by their numbers where `later` names its later decisions, and place what it wrote. */
+async function runList(lines: ComponentLine[], { later = [], ...arrival }: LineArrival & { later?: number[] } = {}): Promise<void> {
   await writeComponentLines(SITE, lines, run, arrival);
+  await datePartsOfExtendedSites(new Map([[String(SITE), { inscribed: 2015, later }]]), { userAgent: 'spec' });
   await pool.query('SELECT refresh_place_shape_regions(NULL, $1)', [worldView]);
   await pool.query('SELECT refresh_place_regions(NULL, $1)', [worldView]);
 }
@@ -105,16 +106,16 @@ afterAll(async () => {
 });
 
 describe('what a run writes of when each part joined', () => {
-  it('dates the parts a source dates and leaves the part listed with its site to the site', async () => {
+  it('dates the parts of an extended site by their numbers, and those of a site of one decision by the site', async () => {
     await runList([CHRISTIANSFELD, GRACEHILL, HERRNHUT]);
-    expect(await starts()).toEqual({ Gracehill: 2024, Herrnhut: 2024 });
+    expect(await starts()).toEqual({});
+    await runList([CHRISTIANSFELD, GRACEHILL, HERRNHUT], { later: [2024] });
+    expect(await starts()).toEqual({ Christiansfeld: 2015, Gracehill: 2024, Herrnhut: 2024 });
   });
 
-  it('dates the records it already held, corrects its own date, and never a curator\'s', async () => {
-    await runList([CHRISTIANSFELD, GRACEHILL, HERRNHUT].map(said));
-    expect(await starts()).toEqual({});
-    await runList([CHRISTIANSFELD, { ...GRACEHILL, listedSince: 2023 }, HERRNHUT]);
-    expect(await starts()).toEqual({ Gracehill: 2023, Herrnhut: 2024 });
+  it('corrects its own date, and never a curator\'s', async () => {
+    await runList([CHRISTIANSFELD, GRACEHILL, HERRNHUT], { later: [2023] });
+    expect(await starts()).toEqual({ Christiansfeld: 2015, Gracehill: 2023, Herrnhut: 2023 });
 
     const herrnhut = await recordOf('Herrnhut');
     await inTransaction(async (client) => {
@@ -123,14 +124,14 @@ describe('what a run writes of when each part joined', () => {
       await writeListings(client, locked!.lock, herrnhut, [
         { ...held, from: { ...held.from!, year: 2020 }, sourceId: CURATOR_SOURCE_ID, decidedBy: curator }]);
     });
-    await runList([CHRISTIANSFELD, GRACEHILL, HERRNHUT]);
-    expect(await starts()).toEqual({ Gracehill: 2024, Herrnhut: 2020 });
+    await runList([CHRISTIANSFELD, GRACEHILL, HERRNHUT], { later: [2024] });
+    expect(await starts()).toEqual({ Christiansfeld: 2015, Gracehill: 2024, Herrnhut: 2020 });
   });
 
   it('dates a new line of a held list by a decision just taken, and a renumbering changes nothing', async () => {
-    await runList([said(CHRISTIANSFELD)], { extension: null });
+    await runList([CHRISTIANSFELD], { extension: null });
     const extension = { year: 2024, recent: true };
-    const second = [{ ...said(CHRISTIANSFELD), ref: '1468bis-002' }, { ...said(GRACEHILL), ref: '1468bis-001' }];
+    const second = [{ ...CHRISTIANSFELD, ref: '1468bis-002' }, { ...GRACEHILL, ref: '1468bis-001' }];
     await runList(second, { extension });
     expect(await starts()).toEqual({ Gracehill: 2024 });
 
@@ -139,13 +140,13 @@ describe('what a run writes of when each part joined', () => {
   });
 
   it('says the start is not known where a first run meets a site already extended', async () => {
-    await runList([said(CHRISTIANSFELD), said(GRACEHILL)], { extension: { year: 2024, recent: true } });
+    await runList([{ ...CHRISTIANSFELD, ref: '1468bis-001' }, GRACEHILL], { extension: { year: 2024, recent: true } });
     expect(await starts()).toEqual({ Christiansfeld: 'not-known', Gracehill: 'not-known' });
   });
 });
 
 describe('a serial site in the lists of a past year', () => {
-  beforeEach(() => runList([CHRISTIANSFELD, GRACEHILL, HERRNHUT]));
+  beforeEach(() => runList([CHRISTIANSFELD, GRACEHILL, HERRNHUT], { later: [2024] }));
 
   it('is listed as of 2015 where its part was, and not yet in the countries it was extended to in 2024', async () => {
     for (const includeChildren of [false, true]) {
@@ -168,7 +169,7 @@ describe('a serial site in the lists of a past year', () => {
   });
 
   it('stays in every region as of a year none of its parts was listed yet, since no part says where it stood', async () => {
-    await runList([{ ...CHRISTIANSFELD, listedSince: 2024 }, GRACEHILL, HERRNHUT]);
+    await pool.query('UPDATE record_listings SET from_year = 2024 WHERE record_id = $1', [await recordOf('Christiansfeld')]);
     for (const id of [region.europe, region.denmark, region.uk]) {
       expect(await read(id, 2015)).toMatchObject({ listed: true, later: null });
     }

@@ -12006,11 +12006,25 @@ export type PlacePartsCertification = {
   omitted: string[];
 };
 
+/**
+ * What a run knew the day by, since UNESCO's list does not say it of a part: the list first gave the part as the decision was taken (arrival), the part's number carries the decision (number), or Jev read it in the site's Wikipedia articles (article). Null where a curator set it, and where no run said.
+ */
+export type ListLineDatesJoinedBy = typeof ListLineDatesJoinedBy[keyof typeof ListLineDatesJoinedBy] | null;
+
+
+export const ListLineDatesJoinedBy = {
+  arrival: 'arrival',
+  number: 'number',
+  article: 'article',
+} as const;
+
 export interface ListLineDates {
   /** The day it joined; null where that is not known, for the part or for the site it joined with. */
   joined: PeriodDate | null;
   /** It joined with the site, not by a later extension. */
   with_site: boolean;
+  /** What a run knew the day by, since UNESCO's list does not say it of a part: the list first gave the part as the decision was taken (arrival), the part's number carries the decision (number), or Jev read it in the site's Wikipedia articles (article). Null where a curator set it, and where no run said. */
+  joined_by: ListLineDatesJoinedBy;
   /** The first day of the site itself; null where it is not known. */
   site_joined: PeriodDate | null;
   /** A curator judged it former: the List no longer gives it. */

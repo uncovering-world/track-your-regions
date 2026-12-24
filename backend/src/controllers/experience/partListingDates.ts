@@ -21,7 +21,8 @@ import { statedByCurator } from '../../db/statedBy.js';
 /**
  * A line's dates on the List as its row shows them, off its record's listings
  * and the first day of its site's: a line with no listing joined with its
- * site, and so did one whose first listing starts on the site's day. A start a
+ * site, and so did one whose first listing starts on the site's day, or in its
+ * year where a run knew the year alone. A start a
  * run could not tell is null on the run's own listing. On a curator's it is the
  * line with no listing they judged former (`closeListing`), which joined with
  * its site as before.
@@ -30,10 +31,13 @@ export function lineDates(listings: readonly StoredListing[], siteJoined: Source
   const first = listings[0];
   const last = listings.at(-1);
   const closedWithSite = first?.from === null && first.sourceId === CURATOR_SOURCE_ID;
-  const withSite = !first || closedWithSite || samePlaceDate(first.from, siteJoined);
+  const basis = first?.basis ?? null;
+  const withSite = !first || closedWithSite || samePlaceDate(first.from, siteJoined)
+    || (basis !== null && first.from?.year === siteJoined?.year);
   return {
     joined: withSite ? siteJoined : first.from,
     with_site: withSite,
+    joined_by: basis,
     site_joined: siteJoined,
     ended: last?.ended ?? false,
     left: last?.until ?? null,

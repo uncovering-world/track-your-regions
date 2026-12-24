@@ -427,6 +427,11 @@ async function runSource<T>(
       progress.visitQuestions = { read: 0, short: 0, asked: 0, failed: true };
     });
 
+    // The source's own last step, here for the same two reasons: the changeset is kept, and a Cancel stops the step alone.
+    await config.lastStep?.(progress).catch((error: unknown) => {
+      console.error('%s The run\'s last step failed:', logPrefix, error);
+    });
+
     await keepSubsetCopies(dryRun, logPrefix);
 
     // Computed after that attempt: a run whose per-object record never landed is
@@ -516,7 +521,8 @@ export function getSyncStatus(sourceId: number): SyncProgress | null {
  *
  * Only while there is an item loop left to interrupt — fetching, or
  * processing with items remaining — or while the run asks about its offered
- * places (#1770), a step that reads the flag and stops on it alone, or while
+ * places (#1770) or dates the parts of extended sites (#3562), steps that read
+ * the flag and stop on it alone, or while
  * the steps one Start Sync runs after the run go (`continues`, #1805), which
  * read it between their requests and between the runs they pair. Past the
  * last item nothing else reads it — detection, changeset recording and log
@@ -531,6 +537,7 @@ export function isCancellable(progress: SyncProgress): boolean {
   return progress.status === 'fetching'
     || (progress.status === 'processing' && progress.progress < progress.total)
     || progress.askingVisitQuestions === true
+    || progress.datingParts === true
     || progress.continues === true;
 }
 
@@ -553,7 +560,7 @@ function passEntryOf(sourceId: number): SyncProgress | undefined {
  *
  * Answers whether the press was acted on, not whether the run stopped: it sets
  * a flag the item loop reads, and refuses outright once there is no loop left,
- * save while the run asks about its offered places, which the flag stops alone.
+ * save while the run is at a last step the flag stops alone.
  *
  * A run that is part of a pass stops the pass (ADR-0132): the flag is set on
  * every source of it that can still read one, the waiting ones included, so
