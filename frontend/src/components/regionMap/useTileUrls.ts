@@ -6,6 +6,9 @@ import { useMemo } from 'react';
 import { useNavigation } from '../../hooks/useNavigation';
 import { MARTIN_URL } from '../../api';
 
+/** The zoom up to which the borders of the topmost regions, the continents, are drawn over the others. */
+export const ROOT_BORDER_TO = 9;
+
 export interface ContextLayer {
   /** Tile URL for this ancestor's siblings (= parent's children) */
   url: string;

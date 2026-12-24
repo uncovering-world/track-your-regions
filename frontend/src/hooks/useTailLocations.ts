@@ -28,15 +28,18 @@ import {
 } from '../api/experiences';
 import { queryKeys } from '../api/queryKeys';
 
+const NO_IDS: readonly number[] = [];
+
 /** Stable, so `useQueries` hands back the same array while no answer changes. */
-const answersOf = (results: Array<QueryObserverResult<ExperienceLocationsResponse>>) => results.map(r => r.data);
+const answersOf = (results: Array<QueryObserverResult<ExperienceLocationsResponse>>) =>
+  results.map(r => ({ answer: r.data, isPending: r.isPending }));
 
 /**
  * The pins a reader is shown, as the region batch carries them: no unread one,
  * and nothing only a card reads, which the card takes from this same answer
  * (`cardPlacesQuery`, #657).
  */
-function asRegionPins(answer: ExperienceLocationsResponse): ExperienceLocation[] {
+export function asRegionPins(answer: ExperienceLocationsResponse): ExperienceLocation[] {
   return answer.locations
     .filter(loc => !loc.unread)
     .map(loc => ({
@@ -58,6 +61,8 @@ function asRegionPins(answer: ExperienceLocationsResponse): ExperienceLocation[]
 export interface TailLocations {
   points: Readonly<Record<number, ExperienceLocation[]>>;
   grounds: Readonly<Record<number, DrawnGround>>;
+  /** The open card's read has answered or failed, so nothing more of where it stands is coming; true with none open. */
+  isCardSettled: boolean;
 }
 
 /** By place id, the pins of every tail card opened in this region; `cardId` is the one open now, or null. */
@@ -66,7 +71,7 @@ export function useTailLocations(
   cardId: number | null,
 ): TailLocations {
   const [opened, setOpened] = useState<{ regionId: number | null; ids: readonly number[] }>({ regionId, ids: [] });
-  const ids = opened.regionId === regionId ? opened.ids : [];
+  const ids = opened.regionId === regionId ? opened.ids : NO_IDS;
   // During render, as the list resets its groups: the card's pins are asked
   // for in the render that opens it.
   if (cardId !== null && !ids.includes(cardId)) setOpened({ regionId, ids: [...ids, cardId] });
@@ -84,13 +89,14 @@ export function useTailLocations(
   return useMemo(() => {
     const points: Record<number, ExperienceLocation[]> = {};
     const grounds: Record<number, DrawnGround> = {};
-    for (const answer of answers) {
+    for (const { answer } of answers) {
       if (!answer) continue;
       points[answer.experienceId] = asRegionPins(answer);
       if (answer.ground) grounds[answer.experienceId] = answer.ground;
       // A serial site's parts, each on its own ground (ADR-0242).
       for (const [placeId, part] of Object.entries(answer.partGrounds ?? {})) grounds[Number(placeId)] = part;
     }
-    return { points, grounds };
-  }, [answers]);
+    const card = answers[ids.indexOf(cardId ?? -1)];
+    return { points, grounds, isCardSettled: cardId === null || card?.isPending === false };
+  }, [answers, ids, cardId]);
 }

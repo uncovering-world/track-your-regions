@@ -78,6 +78,9 @@ interface ExperienceContextType {
   viewToShow: MapView | null;
   showView: (view: MapView | null) => void;
 
+  /** The address names another region, or none, and the map still shows this one. */
+  isLeavingRegion: boolean;
+
   // The open card: read from the address, written into it. Opening and closing
   // are steps the visitor took, so Back undoes them.
   selectedExperienceId: number | null;
@@ -94,9 +97,13 @@ interface ExperienceContextType {
   closePoint: () => void;
   dropPoint: () => void;
 
-  // Map fly-to trigger (set by list click, consumed by map)
+  // Map fly-to trigger (set by a click in the list or by the address, consumed by the map)
   flyToExperienceId: number | null;
-  triggerFlyTo: (id: number) => void;
+  /** The place came with the address, so the map frames its region first and then goes to it. */
+  fliesOnArrival: boolean;
+  /** Of a whole, the part the list or a link opened, by its pin's id: the map goes to that one. */
+  flyToPointId: number | null;
+  triggerFlyTo: (id: number, pointId?: number) => void;
   clearFlyTo: () => void;
 
   /** A place by id: one the list holds, or one a tail read holds (`useRegionTail`). */
@@ -127,6 +134,8 @@ interface ExperienceContextType {
   tailPoints: Readonly<Record<number, ExperienceLocation[]>>;
   /** By place id, the ground of an opened tail card's place that stands on its own outline or line (#2652). */
   tailGrounds: Readonly<Record<number, DrawnGround>>;
+  /** Whether where the open place of a tail stands has been read, as `locationsSettled` says it of the region's. */
+  isCardSettled: boolean;
 
   /** The portraits of the people the list names, by their Wikidata item (ADR-0313): a person without one has no key. */
   portraits: Readonly<Record<string, PersonPortrait>>;
@@ -181,10 +190,11 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   // the address, and this provider is still on the previous region, or on none:
   // its list must not be asked about a card of the region that is on its way.
   const onAddressedRegion = address !== null && address.regionId === regionId;
+  const isLeavingRegion = address !== null && !onAddressedRegion;
   const selectedExperienceId = onAddressedRegion ? address.experienceId : null;
   const selectedPointId = selectedExperienceId !== null ? (address?.pointId ?? null) : null;
   const [viewToShow, showView] = useState<MapView | null>(null);
-  const [flyToExperienceId, setFlyToExperienceId] = useState<number | null>(null);
+  const [flight, setFlight] = useState<{ to: number; point?: number; onArrival: boolean } | null>(null);
   // Held for the region it was set in, as the narrowings under it are.
   const [filterFor, setFilterFor] = useState<{ regionId: number | null; filter: PlaceFilter } | null>(null);
   const placeFilter = filterFor !== null && filterFor.regionId === regionId ? filterFor.filter : EVERY_PLACE;
@@ -259,7 +269,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   });
   const noLonger = useNoLonger({ regionId, rows: sections, selectedExperienceId, listHoldsSelected });
   const sectionCard = selectedExperienceId === null || listHoldsSelected ? undefined : noLonger.find(selectedExperienceId);
-  const { points: tailPoints, grounds: tailGrounds } = useTailLocations(regionId, tail.card?.id ?? null);
+  const { points: tailPoints, grounds: tailGrounds, isCardSettled } = useTailLocations(regionId, tail.card?.id ?? null);
   const past = useCardPastTheCut({
     regionId, year: listYear, id: selectedExperienceId,
     asked: regionCut && !listHoldsSelected && sectionCard === undefined
@@ -320,6 +330,8 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   );
   const placeByIdRef = useRef(placeById);
   placeByIdRef.current = placeById;
+  /** The place, and the part of it, the map has been taken to, or that was opened on it. */
+  const shownRef = useRef<{ id: number; part: number | null } | null>(null);
   const selectedRef = useRef(selectedExperienceId);
   selectedRef.current = selectedExperienceId;
 
@@ -330,6 +342,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     const at = addressRef.current;
     if (at === null) return;
     const name = id === null ? undefined : placeByIdRef.current(id)?.name;
+    shownRef.current = id === null ? null : { id, part: null };
     go(at2 => ({ ...at2, experienceId: id }), { names: { experience: name } });
   }, [go]);
   // A part's card is a step too (#1271): opened from its row or its pin, it
@@ -337,6 +350,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   const openPoint = useCallback((experienceId: number, pointId: number, pointName: string) => {
     if (addressRef.current === null) return;
     const name = placeByIdRef.current(experienceId)?.name;
+    shownRef.current = { id: experienceId, part: pointId };
     go(at2 => ({ ...at2, experienceId, pointId }), { names: { experience: name, point: pointName } });
   }, [go]);
   const closePoint = useCallback(() => {
@@ -368,12 +382,31 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     setSelectedExperienceId(selectedRef.current === id ? null : id);
   }, [setSelectedExperienceId]);
 
-  const triggerFlyTo = useCallback((id: number) => {
-    setFlyToExperienceId(id);
+  // A place the list or the map opened is already where the reader looks. One the address opened (a
+  // link somebody sent, a search, Back) may be a dot on all of Europe, so the map is taken to it.
+  const openId = openCard?.id ?? null;
+  useEffect(() => {
+    if (selectedExperienceId === null) shownRef.current = null;
+    // The map may still wait to go to a place closed meanwhile, or left for one pressed on it. Of a part
+    // closed, or that the place does not hold, the place is still open.
+    setFlight((held) => {
+      if (!held?.onArrival || (held.to === selectedExperienceId && (held.point ?? null) === selectedPointId)) return held;
+      return held.to === selectedExperienceId && selectedPointId === null ? { ...held, point: undefined } : null;
+    });
+    if (openId === null) return;
+    const shown = shownRef.current;
+    shownRef.current = { id: openId, part: selectedPointId };
+    // From a part back to its place the map goes by its own way back (`useWayBack`).
+    if (shown?.id === openId && (selectedPointId === null || shown.part === selectedPointId)) return;
+    setFlight({ to: openId, point: selectedPointId ?? undefined, onArrival: true });
+  }, [openId, selectedExperienceId, selectedPointId]);
+
+  const triggerFlyTo = useCallback((id: number, point?: number) => {
+    setFlight({ to: id, point, onArrival: false });
   }, []);
 
   const clearFlyTo = useCallback(() => {
-    setFlyToExperienceId(null);
+    setFlight(null);
   }, []);
 
   const value = useMemo<ExperienceContextType>(() => ({
@@ -386,6 +419,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     regionCut,
     noLonger,
     regionId,
+    isLeavingRegion,
     isExploring,
     viewBounds,
     setViewBounds,
@@ -398,7 +432,9 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     openPoint,
     closePoint,
     dropPoint,
-    flyToExperienceId,
+    flyToExperienceId: flight?.to ?? null,
+    flyToPointId: flight?.point ?? null,
+    fliesOnArrival: flight?.onArrival ?? false,
     triggerFlyTo,
     clearFlyTo,
     getExperienceById,
@@ -410,10 +446,11 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     tail,
     tailPoints,
     tailGrounds,
+    isCardSettled,
     portraits,
     artworkPreview,
     setArtworkPreview,
-  }), [data, isLoading, retryExperiences, experiences, noLonger, regionId, isExploring, viewBounds, setViewBounds, viewToShow, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, flyToExperienceId, triggerFlyTo, clearFlyTo, getExperienceById, placeFilter, setPlaceFilter, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, portraits, listCut, regionCut, artworkPreview]);
+  }), [data, isLoading, retryExperiences, experiences, noLonger, regionId, isLeavingRegion, isExploring, viewBounds, setViewBounds, viewToShow, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, flight, triggerFlyTo, clearFlyTo, getExperienceById, placeFilter, setPlaceFilter, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, isCardSettled, portraits, listCut, regionCut, artworkPreview]);
 
   return (
     <ExperienceContext.Provider value={value}>

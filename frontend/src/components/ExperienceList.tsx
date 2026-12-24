@@ -136,6 +136,7 @@ export function ExperienceList() {
     // A part the region lists by itself has the whole page of a place, as its dot opens.
     if (getExperienceById(part.id)) { setSelectedExperienceId(part.id); triggerFlyTo(part.id); return; }
     openPoint(whole.id, part.id, partName(part));
+    triggerFlyTo(whole.id, part.id);
   }, [getExperienceById, openPoint, setSelectedExperienceId, triggerFlyTo]);
   const placeProps = {
     ownName: kindId === null,

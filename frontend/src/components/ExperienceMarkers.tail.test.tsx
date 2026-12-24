@@ -42,6 +42,8 @@ vi.mock('../hooks/useExperienceContext', async (importOriginal) => ({
     selectedExperienceId: null,
     toggleSelectedExperience: () => {},
     flyToExperienceId: null,
+    flyToPointId: null,
+    selectedPointId: null,
     clearFlyTo: () => {},
     getExperienceById: (id: number) => state.tailPlaces.find(place => place.id === id),
     placeFilter: { kindId: null, notSeen: false, onlyNew: false, name: '' },

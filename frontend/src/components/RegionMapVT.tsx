@@ -23,7 +23,6 @@ import { Box, CircularProgress, Typography, IconButton, Tooltip, useTheme } from
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import { useNavigation } from '../hooks/useNavigation';
 import { useAppAddress } from '../hooks/useAppAddress';
-import { useAfterPaint } from '../hooks/useAfterPaint';
 import { useVisitedRegions } from '../hooks/useVisitedRegions';
 import { useExperienceContext } from '../hooks/useExperienceContext';
 import { HoverPreviewCard } from './regionMap/HoverPreviewCard';
@@ -39,9 +38,10 @@ import { ArtworkPreviewOverlay } from './regionMap/ArtworkPreviewOverlay';
 import { isWebGLAvailable } from '../utils/webgl';
 import { ATLAS_ATTRIBUTION_CONTROL, ATLAS_MAP_STYLES, PLACES_SLOT } from '../constants/atlasStyle';
 import { useRegionMetadata } from './regionMap/useRegionMetadata';
-import { useTileUrls } from './regionMap/useTileUrls';
+import { ROOT_BORDER_TO, useTileUrls } from './regionMap/useTileUrls';
 import { useMapFeatureState } from './regionMap/useMapFeatureState';
 import { openingView, useMapInteractions } from './regionMap/useMapInteractions';
+import { useMapStart, useOpenedOn } from './regionMap/openingPlace';
 import { useWorldLayer } from './regionMap/useWorldLayer';
 import { mapOverlaySurface } from '../theme/mapOverlay';
 import { MAP } from '../theme/tokens';
@@ -58,13 +58,6 @@ import {
   rootRegionBorderPaint,
   type ExploringParams,
 } from './regionMap/layerStyles';
-
-/**
- * How long the map waits for the addressed region's header before it is built
- * anyway (#2795): a region that never arrives (hidden, missing) still gets its
- * map. The region arrives in about 150 ms on the dev stack.
- */
-const MAP_START_DEADLINE_MS = 1000;
 
 /**
  * Which level the map is drawing: the selected thing's own children where it
@@ -115,7 +108,8 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
   // the addressed region's, never a selection kept from before: a map mounted again on a return to
   // another region waits for that region, not the one still selected.
   const addressedId = address?.regionId ?? null;
-  const mapMayStart = useAfterPaint(addressedId === null || selectedRegion?.id === addressedId, MAP_START_DEADLINE_MS);
+  const builtOn = useMapStart(addressedId === null || selectedRegion?.id === addressedId, selectedRegion?.id ?? null);
+  const { isOnPlace, openedOn, noteLoad } = useOpenedOn(builtOn, selectedRegion);
 
   // How the reader's visits paint the view's regions (only views of regions)
   const { visitStates } = useVisitedRegions(
@@ -172,6 +166,8 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
     metadataById,
     viewingRegionId,
     contextLayerCount: contextLayers.length,
+    isOnPlace,
+    isBuiltOnPlace: !!builtOn,
   });
 
   /**
@@ -211,10 +207,11 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
 
   const handleMapLoad = useCallback(() => {
     setMapLoaded(true);
+    noteLoad(mapRef.current?.getMap());
     // The first view, before any gesture: without it the list answers about the
     // whole region until the reader happens to move the map.
     publishViewBounds();
-  }, [publishViewBounds]);
+  }, [publishViewBounds, noteLoad]);
 
   // Asked before `<Map>` is mounted, not after it fails. react-map-gl builds
   // the map inside its own effect, where MapLibre's `Failed to initialize
@@ -355,9 +352,9 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
         </Box>
       )}
 
-      {mapMayStart && <Map
+      {builtOn !== undefined && <Map
         ref={mapRef}
-        initialViewState={openingView(areaRef.current, selectedRegion?.focusBbox, covered)}
+        initialViewState={openingView(areaRef.current, builtOn?.box ?? selectedRegion?.focusBbox, covered, builtOn?.maxZoom)}
         style={{ width: '100%', height: '100%', background: colours.space }}
         mapStyle={ATLAS_MAP_STYLES[mode]}
         attributionControl={ATLAS_ATTRIBUTION_CONTROL}
@@ -488,6 +485,8 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
               beforeId={PLACES_SLOT}
               id="root-region-border"
               type="line"
+              // Nearer than this no continent is pointed at, and its tiles are not asked for.
+              maxzoom={ROOT_BORDER_TO}
               source-layer={REGIONS_SOURCE_LAYER}
               paint={rootRegionBorderPaint(colours)}
             />
@@ -505,6 +504,8 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
         {/* Experience markers - only shown in explore mode */}
         {isCustomWorldView && selectedRegion && isExploring && (
           <ExperienceMarkers
+            isMapLoaded={mapLoaded}
+            openedOn={openedOn}
             regionId={selectedRegion.id}
           />
         )}

@@ -64,6 +64,7 @@ import { buildHighlightData, buildMarkerFeatures, groundPinPlace } from './exper
 import { bestFirst } from './ExperienceList/wallRows';
 import { sceneMarkerLayer } from './experienceMarkers/scene';
 import { leadingPins } from './experienceMarkers/leadingPins';
+import { afterTheFrame, canBeTold, type OpenedOn, useWayBack, zoomToTellApart } from './experienceMarkers/useTakeToPlace';
 import { useMarkerInteractions } from './experienceMarkers/useMarkerInteractions';
 import { useExtentLayer } from './experienceMarkers/useExtentLayer';
 import { usePassesFilter, useShownPlaces } from '../hooks/useShownPlaces';
@@ -126,9 +127,13 @@ function tryHoverSpecificLocation(
 
 interface ExperienceMarkersProps {
   regionId: number | null;
+  /** The map has drawn itself once, which is when it frames the region it opens on. */
+  isMapLoaded?: boolean;
+  /** The place the map was built on, until it is closed: the map need not be taken to it. */
+  openedOn?: OpenedOn | null;
 }
 
-export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
+export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = null }: ExperienceMarkersProps) {
   const { current: mapRef } = useMap();
   const { mode } = useTheme().palette;
   const { isPinTicked } = usePinVisits();
@@ -141,6 +146,11 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     toggleSelectedExperience,
     openPoint,
     flyToExperienceId,
+    flyToPointId,
+    fliesOnArrival,
+    isLeavingRegion,
+    selectedPointId,
+    isCardSettled,
     clearFlyTo,
     getExperienceById,
     regionCut,
@@ -160,7 +170,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
   // with the points of the tail's cards the reader opened, which the batch leaves
   // out: the list reads the same answer (`useTailLocations`), and a tail's place
   // made of parts is drawn by them, having no point of its own (#2122).
-  const { locationsByExperience: todaysPoints, groundsByExperience: todaysGrounds } = useRegionLocations(regionId);
+  const { locationsByExperience: todaysPoints, groundsByExperience: todaysGrounds, locationsSettled } = useRegionLocations(regionId);
   // As of a past year, a place that moved since is drawn at its row's point, where it stood then (#2893).
   const rowsRead = useMemo(() => [...experiences, ...noLonger.shown], [experiences, noLonger.shown]);
   // An object's own pin names and pictures nothing its row does (#657): each
@@ -503,24 +513,47 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
   // back to. A click on the map means "this one, here"; a click in the list
   // means "take me to it", and the fly-to below answers that one.
 
-  // ── Fly to experience when triggered from list click ──
+  // ── Fly to a place opened from the list or by the address ──
+  const leaveFor = useWayBack(mapRef?.getMap(), {
+    regionId, placeId: selectedExperienceId, partId: selectedPointId, isLeaving: isLeavingRegion,
+  }, openedOn);
   useEffect(() => {
-    if (flyToExperienceId && mapRef) {
-      const map = mapRef.getMap();
+    // A place the page opened with waits for the map, which frames the region first, and for the region's
+    // points: a street is framed by its line, which comes with them.
+    if (flyToExperienceId === null || !mapRef || (fliesOnArrival && !(locationsSettled && isCardSettled && isMapLoaded))) return;
+    const map = mapRef.getMap();
+    if (fliesOnArrival && openedOn?.placeId === flyToExperienceId && openedOn.partId === flyToPointId) {
+      clearFlyTo();
+      return;
+    }
+    const goThere = () => {
 
       // The same rule the highlight layer uses, so what a list click frames is
       // what the map is drawing. A map click frames nothing; see the comment
       // above this effect.
-      const flyLocs = shownPlacesFor(flyToExperienceId) ?? [];
+      const places = shownPlacesFor(flyToExperienceId) ?? [];
+      const part = flyToPointId === null ? undefined : places.find(loc => loc.id === flyToPointId);
+      const flyLocs = part ? [part] : places;
       // An area or a line is framed whole, through its anchor where its frame
       // crosses the antimeridian (#672, #2652), close enough to be drawn as itself.
-      const ground = groundsByExperience[flyToExperienceId];
+      const ground = groundsByExperience[part?.id ?? flyToExperienceId];
+
+      const closeUp = (point: [number, number]) => {
+        const others = markersRef.current.filter(pin => (part ? pin.locationId !== part.id : !pin.experienceIds.includes(flyToExperienceId)))
+          .map(pin => [pin.longitude, pin.latitude] as const);
+        // On its way back from another place the map shows this one only for a moment.
+        if (!fliesOnArrival && !map.isMoving() && canBeTold(map, point, others)) return;
+        leaveFor(part !== undefined);
+        map.flyTo({ center: point, zoom: zoomToTellApart(point, others, map.getZoom()), duration: 800 });
+      };
 
       if (ground) {
+        leaveFor(part !== undefined);
         smartFitBounds(map, ground.extent, {
           anchorPoint: ground.pin, padding: 80, duration: 800, minZoom: 0, maxZoom: Math.max(ground.shape_min_zoom, 12),
         });
       } else if (flyLocs.length > 1) {
+        leaveFor(part !== undefined);
         // Framed like any shape, so places either side of the dateline are a
         // window across it rather than the whole world (#672).
         frameGeoJson(map, {
@@ -532,11 +565,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
           })),
         }, { padding: 80, duration: 800, maxZoom: 12 });
       } else if (flyLocs.length === 1) {
-        map.flyTo({
-          center: [flyLocs[0].longitude, flyLocs[0].latitude],
-          zoom: Math.max(map.getZoom(), 8),
-          duration: 800,
-        });
+        closeUp([flyLocs[0].longitude, flyLocs[0].latitude]);
       } else {
         // Its places not loaded yet: a place flies to its own coordinate, and a
         // whole, which has none, is framed by the frame of its places the
@@ -544,14 +573,20 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
         const exp = getExperienceById(flyToExperienceId);
         const own = exp ? ownPoint(exp) : null;
         if (own) {
-          map.flyTo({ center: own, zoom: Math.max(map.getZoom(), 8), duration: 800 });
-        } else {
-          frameFocus(map, exp?.focus, { padding: 80, duration: 800, maxZoom: 12 });
+          closeUp(own);
+        } else if (exp?.focus) {
+          leaveFor(part !== undefined);
+          frameFocus(map, exp.focus, { padding: 80, duration: 800, maxZoom: 12 });
         }
       }
       clearFlyTo();
+    };
+    if (!fliesOnArrival) {
+      goThere();
+      return;
     }
-  }, [flyToExperienceId, mapRef, shownPlacesFor, getExperienceById, clearFlyTo, groundsByExperience]);
+    return afterTheFrame(map, goThere);
+  }, [flyToExperienceId, flyToPointId, fliesOnArrival, locationsSettled, isCardSettled, isMapLoaded, mapRef, shownPlacesFor, getExperienceById, clearFlyTo, groundsByExperience, leaveFor, openedOn]);
 
   // Don't render any DOM if no region or still loading
   if (!regionId || experiencesLoading) {
