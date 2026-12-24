@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cat-by-botero
+ids: {wikidata: Q16364187}
+statements:
+  name: Cat
+  alias: [Կատու, Black Cat, Botero's Cat]
+  shape: point
+  location: {lat: 40.18999, lon: 44.51565}
+  placed_in: Armenia > Yerevan
+  within: {value: yerevan-cascade, source: "https://visityerevan.am/places/details/167/en/", note: "in the garden at its foot"}
+  stood: {from: "2002-11-26", source: "https://visityerevan.am/places/details/167/en/", note: "the unveiling here"}
+  maker: {value: Fernando Botero, role: artist, source: "https://visityerevan.am/places/details/167/en/"}
+  access: open
+  visible: something
+  wikipedia_url: "https://hy.wikipedia.org/wiki/Կատու_(քանդակ,_Երևան)"
+  picture: "Botero's cat.jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://hy.wikipedia.org/wiki/Կատու_(քանդակ,_Երևան)"
+  - "https://visityerevan.am/places/details/167/en/"
+  - "https://en.wikipedia.org/wiki/Yerevan_Cascade"
+  - "https://cmf.am/en/visit-cca"
+unmodelled: []
+notes: |
+  A fat black bronze cat, 2.5 m high, in the garden before the Cascade. Botero made it in 1988 by Visit Yerevan and in 1998 by
+  the Armenian article; there are three copies of it. It came from the collection of Gerard Cafesjian. Two more of his bronzes
+  stand in the garden, the Roman Warrior and the Woman Smoking a Cigarette.
+  The Cafesjian Center, to which the garden belongs, forbids climbing on the works.

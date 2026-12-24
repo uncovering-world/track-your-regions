@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: katoghike-church
+ids: {wikidata: Q13053205}
+statements:
+  name: Katoghike Church
+  alias: [Կաթողիկե Սուրբ Աստվածածին եկեղեցի, Surp Astvatsatsin Katoghike, Holy Mother of God Church, Kathoghike]
+  shape: point
+  location: {lat: 40.18437, lon: 44.51898}
+  placed_in: Armenia > Yerevan
+  stood: {from: "12XX", source: "https://visityerevan.am/places/details/53/en/", note: "the small church; its oldest inscription is of 1264"}
+  construction:
+    - {from: "1609", until: "1609", source: "https://visityerevan.am/places/details/53/en/", note: "a chapel of Khoja Grigor beside it, lost in the earthquake of 1679"}
+    - {from: "1693", until: "1695", source: "https://visityerevan.am/places/details/53/en/", note: "the large church, joined to the west side of the small one, which became its altar; pulled down from December 1936 to March 1937"}
+  dedicated_to: {value: Q345, source: "https://visityerevan.am/places/details/53/en/", note: "the Holy Mother of God"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Yerevan", note: "free; Wikivoyage has the churches of the city open from early morning till late in the evening. It is so small that it serves only as a house of prayer. Women are expected to cover their knees and hair in Armenian churches, by Barev Armenia"}
+  visible: something
+  address: "15 Abovyan Street, Yerevan"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Katoghike_Church,_Yerevan"
+  picture: "Katoghike Church, Yerevan 2024-08-18.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://visityerevan.am/places/details/53/en/"
+  - "https://en.wikipedia.org/wiki/Katoghike_Church,_Yerevan"
+  - "https://hy.wikipedia.org/wiki/Սուրբ_Աստվածածին_Կաթողիկե_եկեղեցի_(Երևան)"
+  - "https://ru.wikipedia.org/wiki/Церковь_Святой_Богородицы_Катогике_(Ереван)"
+  - "https://qahana.am/churche/562838367"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://barevarmenia.com/faq/clothing-rules-in-armenia/"
+unmodelled: []
+notes: |
+  The oldest church in the centre of Yerevan, a tiny domed one of 5.4 by 7.6 m, and the only building there that stood through
+  the earthquake of 1679. For more than two centuries it was hidden, as the altar end of a large church without a dome, 16 by
+  28 m, which had the same name. That one was pulled down for new houses in the winter of 1936; the workers found the small
+  old church inside it, and scholars had it saved. Then it stood for decades in the yard of an institute, out of sight from
+  the street, until that house was cleared away.
+  The big cream-coloured church beside it is another one: Saint Anna, by the architect Vahagn
+  Movsisyan, a gift of Hrair and Anna Hovnanian. Its ground was blessed on 4 July 2009, it was built from 2011 to 2013, to
+  2014 by Visit Yerevan, and Catholicos Karekin II consecrated it on 30 April 2015. The Yerevan residence of the Catholicos
+  is in the same yard.
+  Paintings of 1819 with the apostles Paul and Peter and the virgins Hripsime and Gayane are on the west wall of the old
+  church.
+  The Armenian article gives other dates: the small church of the 10th century in one place and of the 13th in another, and the
+  large one of 1642, by the master Grigor.
+  The word katoghike means a cathedral.

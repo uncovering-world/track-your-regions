@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: blue-mosque
+ids: {wikidata: Q1979112}
+statements:
+  name: Blue Mosque
+  alias: [Կապույտ մզկիթ, Kapuyt Mzkit, مسجد کبود, Gök Jami, Goy Mosque]
+  shape: point
+  location: {lat: 40.1781, lon: 44.5056}
+  placed_in: Armenia > Yerevan
+  stood: {from: "1766", source: "https://en.wikipedia.org/wiki/Blue_Mosque,_Yerevan"}
+  construction:
+    - {from: "1765", until: "1766", source: "https://en.wikipedia.org/wiki/Blue_Mosque,_Yerevan"}
+    - {from: "1887~", until: "1888~", source: "https://en.wikipedia.org/wiki/Blue_Mosque,_Yerevan", note: "a new dress of tiles"}
+    - {from: "1907", until: "1910", source: "https://en.wikipedia.org/wiki/Blue_Mosque,_Yerevan", note: "a rebuilding"}
+  use:
+    - {value: mosque, from: "1766", until: "192X", source: "https://en.wikipedia.org/wiki/Blue_Mosque,_Yerevan", note: "the Friday mosque of the city, with a school; it ceased in the mid-1920s, by Absolute Armenia by 1931"}
+    - {value: museum, from: "193X", until: "1991~", source: "https://en.wikipedia.org/wiki/Blue_Mosque,_Yerevan", note: "in turn an anti-religious museum, the natural science museum with a planetarium in the prayer hall, from 1936, and the History Museum of Yerevan"}
+    - {value: mosque, from: "1996", source: "https://en.wikipedia.org/wiki/Blue_Mosque,_Yerevan"}
+    - {value: cultural centre, from: "2015-12-10", source: "https://en.wikipedia.org/wiki/Blue_Mosque,_Yerevan", note: "let to the embassy of Iran for 99 years"}
+  not_in_worship: {from: "192X", until: "1996", source: "https://en.wikipedia.org/wiki/Blue_Mosque,_Yerevan"}
+  access: {value: open, source: "https://absolutearmenia.com/yerevan-attractions/", note: "free, to people of any faith, daily 09:00-19:00 (2026); 10:00-18:00 by Hyur Service, read on 24 December 2026; the first site's page on the mosque has 10:00-13:00 and 15:00-18:00, with prayers at 13:00 and 19:00. Women cover up inside; Hyur Service asks for modest dress and silence near the prayer halls"}
+  visible: something
+  address: "12 Mashtots Avenue, Yerevan"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Blue_Mosque,_Yerevan"
+  picture: "Yerevan Blue mosque 2023 aerial.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Blue_Mosque,_Yerevan"
+  - "https://hy.wikipedia.org/wiki/Կապույտ_մզկիթ_(Երևան)"
+  - "https://ru.wikipedia.org/wiki/Голубая_мечеть_(Ереван)"
+  - "https://absolutearmenia.com/yerevan-attractions/"
+  - "https://absolutearmenia.com/blue-mosque-in-yerevan/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/blue-mosque-yerevan"
+unmodelled: []
+notes: |
+  The only mosque in use in Armenia, and the last of the eight that Yerevan had when Russia took it in 1827. Hoseyn Ali Khan,
+  the Iranian khan of Erivan, had it built.
+  It is a mosque of the Twelver Shia. Iranians who live in Yerevan or come as travellers pray in it.
+  The city gave Iran the right to use it on 13 October 1995, and Iran had it repaired from 1994 to 1998. Since 10 December 2015
+  it is let to the embassy of Iran for 99 years as a centre of culture. It has a Persian library and gives lessons in Persian.
+  The gate on Mashtots Avenue leads down steps into a court of old trees with a pool, 71 by 47 m, with 28 cells round it, 24
+  by the English article. The prayer hall with the tiled dome is on the south side, and one minaret of four, 24 m high, is
+  left: three were pulled down after 1945, by the Russian article. In Soviet years artists and writers met in the tea house
+  of the court, Saryan and Charents among them. Charents helped to save the mosque, and a hall in it has had his name since
+  2026.

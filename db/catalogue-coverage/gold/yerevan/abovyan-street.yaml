@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: abovyan-street
+ids: {wikidata: Q2742357}
+statements:
+  name: Abovyan Street
+  alias: [Աբովյան փողոց, Abovyan poghots, Astafyan Street]
+  shape: line
+  location: {lat: 40.1804, lon: 44.515}
+  placed_in: Armenia > Yerevan
+  length_km: {value: 1.8, source: "https://en.wikipedia.org/wiki/Abovyan_Street"}
+  line: [{osm: way/56992053}, {osm: way/56992057}, {osm: way/56992060}, {osm: way/119476963}, {osm: way/119476975}, {osm: way/133126033}, {osm: way/133153021}, {osm: way/134193294}, {osm: way/134194067}, {osm: way/134194074}, {osm: way/136617980}, {osm: way/136617981}, {osm: way/186407684}, {osm: way/223822291}, {osm: way/380344611}, {osm: way/380351868}, {osm: way/409155823}, {osm: way/423956929}, {osm: way/423956931}, {osm: way/440233369}, {osm: way/671338013}, {osm: way/748955839}, {osm: way/791826085}, {osm: way/1091883838}, {osm: way/1091883842}, {osm: way/1181288632}, {osm: way/1253192546}, {osm: way/1364266511}]
+  stood: {from: "1863", source: "https://en.wikipedia.org/wiki/Abovyan_Street"}
+  construction:
+    - {until: "1950", source: "https://ru.wikipedia.org/wiki/Улица_Абовяна_(Ереван)", note: "the statue of Khachatur Abovyan at the upper end"}
+    - {until: "1991", source: "https://hy.wikipedia.org/wiki/Աբովյան_փողոց_(Երևան)", note: "the statue of Karabala, a man who gave flowers to girls in the street"}
+    - {until: "2015", source: "https://ru.wikipedia.org/wiki/Улица_Абовяна_(Ереван)", note: "the group The Late Photograph"}
+  maker:
+    - {value: Vasily Nazarev, role: designer, source: "https://hy.wikipedia.org/wiki/Աբովյան_փողոց_(Երևան)", note: "the engineer of the city plan of 1856 by which the street was laid out"}
+    - {value: Suren Stepanyan, role: artist, source: "https://ru.wikipedia.org/wiki/Улица_Абовяна_(Ереван)", note: "the statue of Khachatur Abovyan"}
+    - {value: Levon Tokmajyan, role: artist, source: "https://hy.wikipedia.org/wiki/Աբովյան_փողոց_(Երևան)", note: "Karabala"}
+    - {value: Davit Minasyan, role: artist, source: "https://ru.wikipedia.org/wiki/Улица_Абовяна_(Ереван)", note: "The Late Photograph"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Abovyan_Street"
+  picture: "Abovyan street.jpg"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Abovyan_Street"
+  - "https://hy.wikipedia.org/wiki/Աբովյան_փողոց_(Երևան)"
+  - "https://ru.wikipedia.org/wiki/Улица_Абовяна_(Ереван)"
+unmodelled:
+  - fact: "The painter Stepan Aghajanyan lived at 42 Abovyan Street from 1930 to 1940"
+    class: person-tie
+    missing: "a person's tie to a place he lived in, with its years"
+notes: |
+  The first street of Yerevan built to a plan, by the English article, from Republic Square up to the statue of the writer
+  Khachatur Abovyan, whose name it has had since 1920. It was first called Krepostnaya, Fortress Street, and then Astafyan
+  after the governor Mikhail Astafyev, since 1868 by the English and the Russian article and since 1869 by the Armenian.
+  Horse trams ran in it from 1906 to 1918, and Yerevan's first electric tram in 1933. Tamanyan's plan drew it on from
+  Sayat-Nova Avenue to the Circular Park. A part of its old houses was pulled down in the 2000s for Northern Avenue.
+  Along it, from below: the concert hall Arno Babajanyan at no. 2, in the old boys' gymnasium; the house of the doctor
+  Hovhannes Hovhannisyan at no. 3, of 1915 by Boris Mehrabyan; the Stanislavski theatre at no. 7; the Hotel Yerevan of
+  Nikoghayos Buniatyan at no. 14, of 1926 by the Russian article and of 1928 by the Armenian; the Moscow Cinema at no. 18 on
+  Charles Aznavour Square, and the Katoghike church at the corner of Sayat-Nova Avenue.

@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: martiros-saryan-house-museum
+ids: {wikidata: Q13054028}
+statements:
+  name: Martiros Saryan House-Museum
+  alias: [Մարտիրոս Սարյանի տուն-թանգարան, Saryan Museum]
+  shape: point
+  location: {lat: 40.18689, lon: 44.50921}
+  placed_in: Armenia > Yerevan
+  founded: {from: "1967-11-26", source: "https://hy.wikipedia.org/wiki/Մարտիրոս_Սարյանի_տուն-թանգարան_(Երևան)", note: "the opening, in the painter's lifetime"}
+  stood: {from: "1932", source: "https://visityerevan.am/places/details/709/en/", note: "the house"}
+  construction:
+    - {until: "1932", source: "https://visityerevan.am/places/details/709/en/", note: "the house of two storeys"}
+    - {until: "1967", source: "https://visityerevan.am/places/details/709/en/", note: "the gallery of three storeys against it"}
+    - {from: "2013", until: "2016", source: "https://visityerevan.am/places/details/709/en/", note: "a fourth floor with a hall, and a lift"}
+  maker:
+    - {value: Alexander Tamanyan, role: architect, source: "https://visityerevan.am/places/details/709/en/", note: "the house"}
+    - {value: Mark Grigoryan, role: architect, source: "https://visityerevan.am/places/details/709/en/", note: "the gallery"}
+    - {value: Garnik Smbatyan, role: artist, source: "https://visityerevan.am/places/details/709/en/", note: "the mosaic high on the front, after a sketch by Saryan"}
+  use:
+    - {value: museum, from: "1967-11-26", source: "https://hy.wikipedia.org/wiki/Մարտիրոս_Սարյանի_տուն-թանգարան_(Երևան)"}
+    - {value: dwelling, from: "1932", until: "1972", source: "https://hy.wikipedia.org/wiki/Մարտիրոս_Սարյանի_տուն-թանգարան_(Երևան)", note: "Martiros Saryan's home and studio"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/martiros-saryan-house-museum", note: "every day but Thursday, 11:00-16:00; 4 euros a person, a guide 13 euros for up to 15 people, read on 24 December 2026; to 18:00 by Advantour, whose page is of 2024"}
+  visible: something
+  address: "3 Saryan Street, Yerevan"
+  wikipedia_url: "https://hy.wikipedia.org/wiki/Մարտիրոս_Սարյանի_տուն-թանգարան_(Երևան)"
+  picture: "Սարյանի տուն-թանգարանը 4.JPG"
+kinds:
+  art-museums: {}
+  famous-peoples-places: {type: residence}
+  historic-houses: {}
+sources:
+  - "https://visityerevan.am/places/details/709/en/"
+  - "https://hy.wikipedia.org/wiki/Մարտիրոս_Սարյանի_տուն-թանգարան_(Երևան)"
+  - "https://ru.wikipedia.org/wiki/Дом-музей_Мартироса_Сарьяна"
+  - "https://hyurservice.com/en/attractions-activities-armenia/martiros-saryan-house-museum"
+  - "https://www.advantour.com/armenia/yerevan/saryan-house-museum.htm"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+unmodelled:
+  - fact: "Martiros Saryan lived and worked in this house from 1932 to 1972"
+    class: person-tie
+    missing: "a person's tie to a place he lived in, with its years"
+notes: |
+  The house where the painter Martiros Saryan (1880-1972) lived and worked for the last forty years of his life, with a gallery
+  built against it while he was alive.
+  Over 300 of his works hang on three floors in the order of time, from the first drawings to his last years; fifty of them
+  were his own gift. His rooms and his studio are kept as they were in his day.
+  His granddaughter Ruzan Saryan has led the museum since 2004.
+  The museum's own page could not be read: the certificate of its site has run out. The price is a travel agency's.
+  No page read gives the hours of the holidays.

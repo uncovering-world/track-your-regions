@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: circular-park
+ids: {wikidata: Q15210687}
+statements:
+  name: Circular Park
+  alias: [Օղակաձև զբոսայգի, Oghakadzev Park, Ring Park, Youth Park]
+  shape: area
+  location: {lat: 40.17667, lon: 44.52306}
+  placed_in: Armenia > Yerevan
+  outline: [{osm: way/31823591}, {osm: way/31831913}, {osm: way/31624085}, {osm: way/31861369}]
+  stood: {from: "196X", source: "https://visityerevan.am/places/details/271/en/", note: "laid out from the early 1960s; the houses on its northern part were pulled down by the end of the decade"}
+  construction:
+    - {until: "1985", source: "https://visityerevan.am/places/details/210/en/", note: "the group Reborn Armenia"}
+    - {until: "2012-10", source: "https://en.wikipedia.org/wiki/Circular_Park", note: "the walk of the benefactors, with six statues"}
+    - {until: "2021-11-15", source: "https://hy.wikipedia.org/wiki/Օղակաձև_զբոսայգի", note: "the skate park, by the cathedral of Saint Gregory"}
+  maker:
+    - {value: Feniks Darbinyan, role: architect, source: "https://hy.wikipedia.org/wiki/Օղակաձև_զբոսայգի"}
+    - {value: Alexander Tamanyan, role: architect, source: "https://hy.wikipedia.org/wiki/Օղակաձև_զբոսայգի", note: "the ring of green in his city plan of 1924"}
+    - {value: Khoren Ter-Harutyan, role: artist, source: "https://visityerevan.am/places/details/210/en/", note: "the group Reborn Armenia"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Circular_Park"
+  picture: "Circular Park of Yerevan in November.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Circular_Park"
+  - "https://hy.wikipedia.org/wiki/Օղակաձև_զբոսայգի"
+  - "https://ru.wikipedia.org/wiki/Кольцевой_бульвар"
+  - "https://visityerevan.am/places/details/271/en/"
+  - "https://visityerevan.am/places/details/210/en/"
+unmodelled: []
+notes: |
+  A half ring of green round the east side of the old centre, some 2.5 km long and 120 m wide, 5 km by the Armenian article,
+  from the cathedral of Saint Gregory the Illuminator in the south to the pond Poplavok near Mashtots Avenue in the north. The
+  streets that lead out of the centre cut it into pieces.
+  Some twenty monuments stand in it, among them Vardan Mamikonyan, the poets Yeghishe Charents and Avetik Isahakyan, and
+  Mikayel Nalbandyan. In a pond near the cathedral is Reborn Armenia, a mother with a son and a daughter, 5 m high, in red
+  tuff.
+  Tamanyan's plan of 1924 had it, and Feniks Darbinyan's office built it. In the 1990s many of its trees were cut down, and in
+  the 2000s cafes were built over parts of its lawns. It was named the Youth Park in 2005; people go on calling it the Circular
+  Park.

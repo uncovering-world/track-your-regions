@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: swan-lake
+ids: {wikidata: Q20515955}
+statements:
+  name: Swan Lake
+  alias: [Կարապի լիճ, Karapi lich]
+  shape: area
+  location: {lat: 40.18444, lon: 44.51556}
+  placed_in: Armenia > Yerevan
+  outline: {osm: relation/1267678}
+  within: {value: freedom-square, source: "https://en.wikipedia.org/wiki/Freedom_Square,_Yerevan", note: "in the green on its eastern side"}
+  stood: {from: "1963-10", source: "https://mediamax.am/am/news/yerevan-XX-century/4401/"}
+  construction: {from: "1963-04", until: "1963-10", source: "https://mediamax.am/am/news/yerevan-XX-century/4401/"}
+  maker: {value: Gevorg Mushegyan, role: architect, source: "https://visityerevan.am/places/details/737/en/", note: "the page writes Musheghyan"}
+  use:
+    - {value: ice rink, from: "2005", source: "https://visityerevan.am/places/details/737/en/", note: "a part of it, in winter"}
+  access: {value: open, source: "https://www.yerevan.am/hy/news/bats-vets-karapi-lchi-sahadashte/", note: "a public park. The skating rink of this winter opened on 12 December 2026, with a winter market beside it; no page read gives its hours or prices of this season"}
+  visible: something
+  wikipedia_url: "https://hy.wikipedia.org/wiki/Կարապի_լիճ"
+  picture: "Swan lake with Yerevan panorama.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://hy.wikipedia.org/wiki/Կարապի_լիճ"
+  - "https://ru.wikipedia.org/wiki/Лебединое_озеро_(Ереван)"
+  - "https://visityerevan.am/places/details/737/en/"
+  - "https://mediamax.am/am/news/yerevan-XX-century/4401/"
+  - "https://www.yerevan.am/hy/news/bats-vets-karapi-lchi-sahadashte/"
+  - "https://golosarmenii.am/na-lebedinom-ozere-otkryvaetsya-zimni/"
+  - "https://en.wikipedia.org/wiki/Freedom_Square,_Yerevan"
+unmodelled: []
+notes: |
+  A pond of stone and concrete in the park by the opera, in the outline of Lake Sevan, 2,490 square metres large (3,000
+  by the Russian article), with an island reached by a bridge, and willows. It has its name from Tchaikovsky's ballet. Old
+  houses were cleared for it in the time of the mayor Grigor Hasratyan.
+  White and black swans lived on it in Soviet years and were gone by the early 1990s; two were brought from the zoo in October
+  2009.
+  In winter some 1,200 square metres of it are frozen for skating. The monument to Arno Babajanyan is on its shore.

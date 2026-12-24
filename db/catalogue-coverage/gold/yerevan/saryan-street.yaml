@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: saryan-street
+ids: {wikidata: Q20516578}
+statements:
+  name: Saryan Street
+  alias: [Սարյան փողոց, Saryan poghots, Martiros Saryan Street, Wine Street]
+  shape: line
+  location: {lat: 40.18397, lon: 44.5053}
+  placed_in: Armenia > Yerevan
+  length_km: {value: 1.1, source: "https://hy.wikipedia.org/wiki/Սարյան_փողոց_(Երևան)"}
+  line: [{osm: way/34956846}, {osm: way/1252769775}, {osm: way/1252771427}, {osm: way/1252771428}, {osm: way/1293796778}, {osm: way/1416108354}, {osm: way/1416109177}, {osm: way/1416109180}, {osm: way/1435164391}]
+  stood: true
+  access: open
+  visible: something
+  wikipedia_url: "https://hy.wikipedia.org/wiki/Սարյան_փողոց_(Երևան)"
+  picture: "Saryan street, Yerevan 1.jpg"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://hy.wikipedia.org/wiki/Սարյան_փողոց_(Երևան)"
+  - "https://ru.wikipedia.org/wiki/Улица_Сарьяна_(Ереван)"
+  - "https://absolutearmenia.com/yerevan-attractions/"
+  - "https://absolutearmenia.com/things-to-do-in-yerevan/"
+  - "https://www.advantour.com/armenia/yerevan/saryan-house-museum.htm"
+unmodelled: []
+notes: |
+  The street of Yerevan's wine bars, with tables on the pavement, called Wine Street by a guide of the city. In Vino at no. 6
+  was one of the first of them. The yearly festival Yerevan Wine Days is held in it, in June.
+  It runs from Tumanyan Street to Mashtots Avenue and was a part of Moskovyan Street before it was named after the painter
+  Martiros Saryan, who lived at no. 3, now his museum. A big wall picture after his My Courtyard is at the corner of Moskovyan
+  and Tumanyan.
+  No page read says when the street was laid out or when it had its name.

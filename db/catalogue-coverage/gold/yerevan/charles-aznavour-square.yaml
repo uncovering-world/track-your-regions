@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: charles-aznavour-square
+ids: {wikidata: Q20516854}
+statements:
+  name: Charles Aznavour Square
+  alias: [Շառլ Ազնավուրի հրապարակ, Sharl Aznavuri Hraparak]
+  shape: area
+  location: {lat: 40.1818, lon: 44.5172}
+  placed_in: Armenia > Yerevan
+  outline: {osm: way/84795434}
+  stood: {from: "193X", source: "https://hy.wikipedia.org/wiki/Աբովյան_փողոց_(Երևան)", note: "made when the houses beside the Hotel Yerevan were pulled down in the years after 1928; a statue was unveiled on it in 1933. The buildings round it are of 1927 to 1958"}
+  construction:
+    - {until: "1933", source: "https://hy.wikipedia.org/wiki/Աբովյան_փողոց_(Երևան)", note: "the statue of Khachatur Abovyan, made in Paris in 1913; it was later moved to Abovyan's house"}
+    - {until: "1983", source: "https://ru.wikipedia.org/wiki/Площадь_Шарля_Азнавура", note: "the fountain Signs of the Zodiac; 1987 by Visit Yerevan"}
+    - {from: "2007", until: "2008", source: "https://mediamax.am/ru/news/yerevan-XX-century/5055", note: "a bull and a spider put together of metal parts; two horses, a bull and a bear of the same make had stood here from 2005 and were sold"}
+    - {until: "2010-07-12", source: "https://ru.wikipedia.org/wiki/Площадь_Шарля_Азнавура", note: "the row of film stars' stars in the pavement; Aznavour's own was added on 8 July 2013"}
+    - {until: "2012-09-20", source: "https://ru.wikipedia.org/wiki/Площадь_Шарля_Азнавура", note: "the seated figures of Mher Mkrtchyan and Yeghishe Charents, both taken away since"}
+    - {until: "2025", source: "https://ru.wikipedia.org/wiki/Площадь_Шарля_Азнавура", note: "the statue of Charles Aznavour"}
+  maker:
+    - {value: Andreas Ter-Marukyan, role: artist, source: "https://hy.wikipedia.org/wiki/Աբովյան_փողոց_(Երևան)", note: "the statue of Abovyan"}
+    - {value: Arsen Melikyan, role: architect, source: "https://hy.wikipedia.org/wiki/Շառլ_Ազնավուրի_հրապարակ_(Երևան)", note: "the fountain"}
+    - {value: Ararat Hovsepyan, role: artist, source: "https://hy.wikipedia.org/wiki/Շառլ_Ազնավուրի_հրապարակ_(Երևան)", note: "the fountain"}
+    - {value: Vladimir Atanyan, role: artist, source: "https://hy.wikipedia.org/wiki/Շառլ_Ազնավուրի_հրապարակ_(Երևան)", note: "the fountain"}
+    - {value: Ara Alekyan, role: artist, source: "https://mediamax.am/ru/news/yerevan-XX-century/5055", note: "the bull and the spider"}
+    - {value: Suren Melkonyan, role: artist, source: "https://ru.wikipedia.org/wiki/Площадь_Шарля_Азнавура", note: "the figures of Mkrtchyan and Charents"}
+    - {value: Davit Minasyan, role: artist, source: "https://ru.wikipedia.org/wiki/Площадь_Шарля_Азнавура", note: "the statue of Aznavour"}
+  commemorates: {value: Q1785, source: "https://en.wikipedia.org/wiki/Charles_Aznavour_Square,_Yerevan", note: "the singer Charles Aznavour"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Charles_Aznavour_Square,_Yerevan"
+  picture: "Charles Aznavour Square and Grand Hotel Yerevan.jpg"
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Charles_Aznavour_Square,_Yerevan"
+  - "https://hy.wikipedia.org/wiki/Շառլ_Ազնավուրի_հրապարակ_(Երևան)"
+  - "https://hy.wikipedia.org/wiki/Աբովյան_փողոց_(Երևան)"
+  - "https://ru.wikipedia.org/wiki/Площадь_Шарля_Азнавура"
+  - "https://visityerevan.am/places/details/545/en/"
+  - "https://mediamax.am/ru/news/yerevan-XX-century/5055"
+unmodelled: []
+notes: |
+  A small square on Abovyan Street before the Moscow Cinema, the Artists' Union, the Hotel Yerevan and the Stanislavski
+  theatre, with twelve figures of the zodiac round a fountain. Its old name was that of the cinema's square; the city named
+  it after the French Armenian singer on 19 September 2001, shortly before he came for the tenth anniversary of independence.
+  A church of Saints Paul and Peter, a Russian church and a mosque once stood side by side here, by the architect Hamlet
+  Khachatryan.
+  The market Vernissage began here before it moved. The first four stars in the pavement are of Hamo Beknazaryan, Rouben
+  Mamoulian, Sergei Parajanov and Henri Verneuil. The figure of Mkrtchyan was badly damaged a week after its unveiling.

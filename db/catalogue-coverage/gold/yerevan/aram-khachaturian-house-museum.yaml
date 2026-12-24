@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aram-khachaturian-house-museum
+ids: {wikidata: Q5913529}
+statements:
+  name: Aram Khachaturian House-Museum
+  alias: [Արամ Խաչատրյանի տուն-թանգարան, Aram Khachaturian Museum]
+  shape: point
+  location: {lat: 40.19018, lon: 44.51341}
+  placed_in: Armenia > Yerevan
+  founded: {from: "1978", source: "https://akhachaturianmuseum.am/en/museum/about-museum/", note: "decided on 21 July 1976"}
+  stood: {from: "194X", source: "https://visityerevan.am/places/details/703/en/", note: "the house, given to the composer in 1945 by the museum and in 1947 by the Armenian article; no page gives the year when it was built"}
+  construction:
+    - {until: "1982", source: "https://visityerevan.am/places/details/703/en/", note: "the museum building of two storeys in the garden, joined to the house; begun by Mark Grigoryan, who died in 1978"}
+    - {until: "2008", source: "https://visityerevan.am/places/details/703/en/", note: "the spring-monument in the court"}
+  maker:
+    - {value: Mark Grigoryan, role: architect, source: "https://visityerevan.am/places/details/703/en/", note: "the house and the design of the museum building"}
+    - {value: Eduard Altunyan, role: architect, source: "https://visityerevan.am/places/details/703/en/", note: "the museum building, after Grigoryan's death"}
+    - {value: Sargis Gurzadyan, role: architect, source: "https://hy.wikipedia.org/wiki/Արամ_Խաչատրյանի_տուն-թանգարան", note: "the spring-monument, with S. Barseghyan"}
+  use:
+    - {value: museum, from: "1982", source: "https://visityerevan.am/places/details/703/en/", note: "the official opening; the first show opened on 23 January 1984"}
+    - {value: dwelling, from: "1945", until: "1978~", source: "https://akhachaturianmuseum.am/en/museum/about-museum/", note: "the composer's house for his stays in Yerevan"}
+  access: {value: open, source: "https://akhachaturianmuseum.am/en/museum/general-information/", note: "Monday to Friday 11:00-17:00, Saturday 11:00-16:30, closed on Sundays; 1,500 dram (AMD), students, pupils over 12 and pensioners 750, children under 12 free; free for Armenia's citizens on the last Saturday of the month; a guide 3,000 in Armenian and 5,000 in other tongues (page of July 2026)"}
+  visible: something
+  address: {value: "3 Zarobyan Street, Yerevan", source: "https://en.wikipedia.org/wiki/House-Museum_of_Aram_Khachaturian"}
+  website: "https://akhachaturianmuseum.am/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/House-Museum_of_Aram_Khachaturian"
+  picture: "Արամ Խաչատրյանի տուն-թանգարան (1).jpg"
+kinds:
+  history-museums: {}
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://akhachaturianmuseum.am/en/museum/about-museum/"
+  - "https://akhachaturianmuseum.am/en/museum/general-information/"
+  - "https://akhachaturianmuseum.am/en/museum/permanent-exhibition/"
+  - "https://visityerevan.am/places/details/703/en/"
+  - "https://en.wikipedia.org/wiki/House-Museum_of_Aram_Khachaturian"
+  - "https://hy.wikipedia.org/wiki/Արամ_Խաչատրյանի_տուն-թանգարան"
+unmodelled:
+  - fact: "Aram Khachaturian stayed in this house when he came to Armenia"
+    class: person-tie
+    missing: "a person's tie to a place he stayed in, with its years"
+notes: |
+  The museum of the composer of Gayane, Spartacus and the Sabre Dance. The government of Soviet Armenia gave him the house of
+  five rooms; when he came to Armenia he stayed here, had guests and wrote music. He saw the sketches of the museum himself and
+  asked for a concert hall in it.
+  The old house has been kept unchanged. The five tall arches of the new front stand for tuning forks. Ten rooms upstairs tell
+  of his life in order, with his own grand piano and two instruments that he played on his tour of South America in 1957. There
+  are a concert hall and a sound library where one may listen to records.
+  No page read gives the hours of the holidays.

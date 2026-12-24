@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zoravor-surp-astvatsatsin-church
+ids: {wikidata: Q42805960}
+statements:
+  name: Zoravor Surp Astvatsatsin Church
+  alias: [Զորավոր Սուրբ Աստվածածին եկեղեցի, Zoravor Church, Saint Zoravor]
+  shape: point
+  location: {lat: 40.1861, lon: 44.5095}
+  placed_in: Armenia > Yerevan
+  stood:
+    - {from: "1693", source: "https://visityerevan.am/places/details/47/en/", note: "the present church"}
+    - {from: "1637", until: "1679", reason: destroyed, source: "https://visityerevan.am/places/details/47/en/", note: "the monastery of stone put up by Catholicos Pilipos, lost in the earthquake of 1679; built in 1632 to 1635 by the parish's page"}
+    - {from: "162X", until: "1635~", reason: destroyed, source: "https://visityerevan.am/places/details/47/en/", note: "the first monastery, of wood, lost in the Turkish-Persian war in 1635 or 1636; the Armenian article has its school begin in 1620"}
+  construction:
+    - {until: "1693", source: "https://visityerevan.am/places/details/47/en/", note: "the church and its porch of three arches, paid for by Khoja Panos"}
+    - {from: "1889", until: "1889", source: "https://visityerevan.am/places/details/47/en/", note: "the domed chapel over the tomb of the Apostle Ananias"}
+    - {from: "1978", until: "1980", source: "https://visityerevan.am/places/details/47/en/", note: "the arches of the porch glazed and a gallery added for the choir"}
+  use:
+    - {value: monastery, from: "162X", until: "1835", source: "https://visityerevan.am/places/details/47/en/"}
+    - {value: parish church, from: "1835", source: "https://visityerevan.am/places/details/47/en/"}
+  not_in_worship: {from: "1938-05", until: "196X", source: "https://hy.wikipedia.org/wiki/Զորավոր_Սուրբ_Աստվածածին_եկեղեցի_(Երևան)", note: "the parish was gone and its priest gave up his post; the church served other ends. Catholicos Vazgen I began its restoration in 1961, by the parish's page, after it was given back. The English article has it given back in the 1970s"}
+  dedicated_to: {value: Q345, source: "https://visityerevan.am/places/details/47/en/", note: "the Holy Mother of God"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Yerevan", note: "free; Wikivoyage has the churches of the city open from early morning till late in the evening. The parish's own page tells of the liturgy of Saint Ananias's day, but gives no hours (December 2026). Women are expected to cover their knees and hair in Armenian churches, by Barev Armenia"}
+  visible: something
+  address: "71 Tumanyan Street, Yerevan"
+  website: "https://surbzoravor.am/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zoravor_Surp_Astvatsatsin_Church"
+  picture: "Holy Mother of God the Mighty Church, Yerevan, Armenia.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://surbzoravor.am/menu/view/zoravor-surb-astvatsatsin-ekegheci"
+  - "https://surbzoravor.am/menu/view/surb-anania-araqyali-matur-dambaran"
+  - "https://surbzoravor.am/site/contact"
+  - "https://visityerevan.am/places/details/47/en/"
+  - "https://en.wikipedia.org/wiki/Zoravor_Surp_Astvatsatsin_Church"
+  - "https://hy.wikipedia.org/wiki/Զորավոր_Սուրբ_Աստվածածին_եկեղեցի_(Երևան)"
+  - "https://qahana.am/churche/820767943"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://barevarmenia.com/faq/clothing-rules-in-armenia/"
+unmodelled:
+  - fact: "By tradition the Apostle Ananias is buried in the chapel beside the Zoravor church"
+    class: person-tie
+    missing: "a person's tie to the place of burial"
+notes: |
+  A low church without a dome, hidden in a yard among blocks of flats between Pushkin and Tumanyan streets, with old
+  cross-stones in its walls and tombstones of 1811, 1891 and 1918 beside it.
+  A chapel over the tomb of the Apostle Ananias was here first, outside the town. The monk Movses, later catholicos, founded a
+  monastery and a school at it.
+  Zoravor means mighty: the church had a Gospel book of the 13th century that was held to work wonders. It is now in the
+  Matenadaran under the number 4060. The painting over the door is by Naghash Hovnatan.
+  The feast of Ananias is kept here on the Tuesday after the fifth Sunday of the Cross, when his relic, the right hand, is
+  brought from Etchmiadzin.

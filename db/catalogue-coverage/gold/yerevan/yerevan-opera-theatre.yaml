@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yerevan-opera-theatre
+ids: {wikidata: Q2373326}
+statements:
+  name: Yerevan Opera Theatre
+  alias: [Ա. Սպենդիարյանի անվան օպերայի և բալետի ազգային ակադեմիական թատրոն, Alexander Spendiaryan National Academic Opera and Ballet Theatre, Armenian National Opera and Ballet Theatre, Yerevan Opera House]
+  shape: point
+  location: {lat: 40.1858, lon: 44.515}
+  placed_in: Armenia > Yerevan
+  founded: {from: "1932", source: "https://ru.wikipedia.org/wiki/Армянский_национальный_театр_оперы_и_балета", note: "the opera company, by decrees of 13 May and 5 August; its first night was on 20 January 1933"}
+  stood: {from: "1939", source: "https://hy.wikipedia.org/wiki/Ա._Սպենդիարյանի_անվան_օպերայի_և_բալետի_ազգային_ակադեմիական_թատրոն", note: "the southern, winter hall finished"}
+  construction:
+    - {from: "1930-11-28", until: "1939", source: "https://visityerevan.am/places/details/801/en/", note: "the southern half, the opera; the day is the laying of the foundation"}
+    - {until: "1953-05-17", source: "https://visityerevan.am/places/details/807/en/", note: "the northern half, opened as the Great Hall of the Philharmonic, since 1979 the Aram Khachaturian Concert Hall; the Armenian article has the hall at work since 1963"}
+    - {until: "1999-06-06", source: "https://visityerevan.am/places/details/807/en/", note: "the statue of Aram Khachaturian before the concert hall"}
+  maker:
+    - {value: Alexander Tamanyan, role: architect, source: "https://opera.am/en/about-us"}
+    - {value: Gevorg Tamanyan, role: architect, source: "https://visityerevan.am/places/details/801/en/", note: "the northern half, and with Julios and Gayane Tamanyan the rebuilding of 1978 to 1983"}
+    - {value: Yuri Petrosyan, role: artist, source: "https://visityerevan.am/places/details/807/en/", note: "the statue of Khachaturian"}
+  use:
+    - {value: opera house, from: "1940-01-12", source: "https://hy.wikipedia.org/wiki/Ա._Սպենդիարյանի_անվան_օպերայի_և_բալետի_ազգային_ակադեմիական_թատրոն", note: "the first night in this house, with Spendiaryan's Almast"}
+    - {value: concert hall, from: "1953-05-17", source: "https://visityerevan.am/places/details/807/en/", note: "the northern half"}
+  access: {value: open, source: "https://opera.am/en/contact-us", note: "to a performance with a ticket; the ticket office is open every day 11:00-20:00 with a break. A guided tour of the halls, backstage, balconies and workshops is for groups of 10 to 25, by the theatre's page of tours, which gives no price (December 2026)"}
+  visible: something
+  address: "54 Tumanyan Street, Yerevan"
+  website: "https://opera.am/en"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yerevan_Opera_Theatre"
+  picture: "Yerevan Opera House.jpg"
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+sources:
+  - "https://opera.am/en/about-us"
+  - "https://opera.am/en/contact-us"
+  - "https://opera.am/en/opera-tour"
+  - "https://opera.am/"
+  - "https://en.wikipedia.org/wiki/Yerevan_Opera_Theatre"
+  - "https://hy.wikipedia.org/wiki/Ա._Սպենդիարյանի_անվան_օպերայի_և_բալետի_ազգային_ակադեմիական_թատրոն"
+  - "https://ru.wikipedia.org/wiki/Армянский_национальный_театр_оперы_и_балета"
+  - "https://visityerevan.am/places/details/801/en/"
+  - "https://visityerevan.am/places/details/807/en/"
+unmodelled: []
+notes: |
+  A house with two halls back to back: the opera, with more than 1,070 seats, to the south, and the Aram Khachaturian
+  Concert Hall, with 1,276, to the north. Tamanyan drew it in 1926 as the People's House, with a winter and a summer hall that
+  could be thrown into one for 3,000 people. He died in 1936 and that was never done. The design had a gold medal at the Paris
+  exhibition of 1937.
+  The chapel of Gethsemane stood here, on the place of an older church that fell in the earthquake of 1679. Tamanyan had it
+  taken down in 1929, each stone numbered, to be put up elsewhere; after he had lost his post the stones went into another
+  building, and the graves round it were cleared.
+  The company first played in the house on Abovyan Street that is now the Stanislavski theatre. It has had Spendiaryan's name
+  since 1938 or 1939, by the Russian or the Armenian article. The opera was rebuilt inside from 1978 and opened again on 28
+  November 1980; its stage was fitted out anew from June 2012 to 31 January 2013.
+  A small concert hall was opened on 1 November 2026 where the Opera Club had been. At the turn of the year the theatre gives
+  The Nutcracker on 26, 27, 29, 30 and 31 December and again on 7 January.

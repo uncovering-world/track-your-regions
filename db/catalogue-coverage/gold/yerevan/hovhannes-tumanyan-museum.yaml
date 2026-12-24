@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hovhannes-tumanyan-museum
+ids: {wikidata: Q16388672}
+statements:
+  name: Hovhannes Tumanyan Museum
+  alias: [Հովհաննես Թումանյանի թանգարան, Hovhannes Toumanian Museum, Tumanyan House-Museum]
+  shape: point
+  location: {lat: 40.18778, lon: 44.50972}
+  placed_in: Armenia > Yerevan
+  founded: {from: "1953-04-05", source: "https://visityerevan.am/places/details/64/en/", note: "the opening; decided in 1949"}
+  stood: {from: "1953-04-05", source: "https://visityerevan.am/places/details/64/en/"}
+  construction:
+    - {from: "1949~", until: "1953-04-05", source: "https://visityerevan.am/places/details/64/en/"}
+    - {until: "1969", source: "https://ru.wikipedia.org/wiki/Дом-музей_Ованеса_Туманяна_(Ереван)", note: "enlarged for the poet's hundredth birthday"}
+    - {until: "1971", source: "https://visityerevan.am/places/details/64/en/", note: "the bronze relief of the poet beside the stair"}
+  maker:
+    - {value: Grigor Aghababyan, role: architect, source: "https://toumanian.am/en/museum/about_the_museum"}
+    - {value: Ghukas Chubaryan, role: artist, source: "https://visityerevan.am/places/details/64/en/", note: "the relief"}
+  use: {value: museum, from: "1953-04-05", source: "https://visityerevan.am/places/details/64/en/"}
+  closure: {from: "2023-09", source: "https://hy.wikipedia.org/wiki/Հովհաննես_Թումանյանի_թանգարան_(Երևան)", note: "for repair and rebuilding; the museum's own page has it shut still in December 2026"}
+  visible: something
+  address: "40 Moskovyan Street, Yerevan"
+  website: "https://toumanian.am/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hovhannes_Tumanyan_Museum"
+  picture: "Տուն-թանգարանի շենք. Հովհաննես Թումանյանի տուն-թանգարանը.JPG"
+kinds:
+  history-museums: {}
+sources:
+  - "https://toumanian.am/arm/museum/visit"
+  - "https://toumanian.am/en/museum/about_the_museum"
+  - "https://toumanian.am/arm/museum/about_the_museum"
+  - "https://visityerevan.am/places/details/64/en/"
+  - "https://en.wikipedia.org/wiki/Hovhannes_Tumanyan_Museum"
+  - "https://hy.wikipedia.org/wiki/Հովհաննես_Թումանյանի_թանգարան_(Երևան)"
+  - "https://ru.wikipedia.org/wiki/Дом-музей_Ованеса_Туманяна_(Ереван)"
+unmodelled: []
+notes: |
+  The museum of Hovhannes Tumanyan (1869-1923), whom Armenians call the poet of all Armenians, at the top of 54 steps, one for
+  each year of his life. He never lived here: his home was in Tiflis, in one house from 1900 until his death, and six rooms
+  of the museum were a copy of that last flat, with his library of some 8,000 books. His daughter Ashkhen founded it and led it
+  first.
+  The house is shut. On 18 November 2025 the city council voted to pull down its second block and to build a new one in its
+  place. No page read says when it will open again.
+  Meanwhile a part of the things is shown in the Hrant Matevosyan centre at 51/1 Abovyan Street, Tuesday to Saturday
+  10:30-17:00 and Sunday 10:30-16:00, closed on Mondays; 1,000 dram (AMD), pupils over 12 and students 500 (December 2026).

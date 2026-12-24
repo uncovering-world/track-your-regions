@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: stanislavski-russian-theatre
+ids: {wikidata: Q597341}
+statements:
+  name: Stanislavski Russian Theatre
+  alias: [Կ. Ստանիսլավսկու անվան ռուսական պետական դրամատիկական թատրոն, Stanislavski State Russian Drama Theatre]
+  shape: point
+  location: {lat: 40.1819, lon: 44.5167}
+  placed_in: Armenia > Yerevan
+  within: {value: charles-aznavour-square, source: "https://en.wikipedia.org/wiki/Charles_Aznavour_Square,_Yerevan"}
+  founded: {from: "1937-11-15", source: "https://ru.wikipedia.org/wiki/Ереванский_русский_драматический_театр_имени_Константина_Станиславского", note: "the first night"}
+  stood: {from: "1931", source: "https://visityerevan.am/places/details/31/en/", note: "the Builders' Club; 1929 by the Russian article on the theatre, 1927 by the Armenian one on the street"}
+  construction: {from: "1930", until: "1931", source: "https://visityerevan.am/places/details/31/en/"}
+  maker:
+    - {value: Karo Halabyan, role: architect, source: "https://visityerevan.am/places/details/31/en/", note: "Alabyan in the Russian article"}
+    - {value: Gevorg Kochar, role: architect, source: "https://visityerevan.am/places/details/31/en/"}
+    - {value: Mikayel Mazmanyan, role: architect, source: "https://visityerevan.am/places/details/31/en/"}
+  use:
+    - {value: theatre, from: "1937-11-15", source: "https://visityerevan.am/places/details/31/en/", note: "the Russian drama theatre"}
+    - {value: opera house, from: "1933-01", until: "1940", source: "https://visityerevan.am/places/details/31/en/", note: "the first performance here was Spendiaryan's opera Almast; the opera company moved to its own house in January 1940 by the Armenian article on it"}
+    - {value: clubhouse, from: "1931", source: "https://visityerevan.am/places/details/31/en/", until: "1937", note: "the Builders' Club, until the house was given to the theatre"}
+  access: {value: open, source: "https://stanislavski.am/ru/visit", note: "to a performance, most of them in Russian and some in Armenian; 2,000 to 5,000 dram (AMD) by the seat in the main hall, of 550 seats, and free for children under 3; the box office is open 11:00-19:00 from Tuesday to Sunday, with a break 14:00-15:00 (December 2026)"}
+  visible: something
+  address: "7 Abovyan Street, Yerevan"
+  website: "https://stanislavski.am/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Stanislavski_Russian_Theatre_of_Yerevan"
+  picture: "Stanislavski Russian Theatre of Yerevan - 2021-12-03.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://hy.wikipedia.org/wiki/Աբովյան_փողոց_(Երևան)"
+  - "https://stanislavski.am/ru/visit"
+  - "https://stanislavski.am/ru/contacts"
+  - "https://stanislavski.am/ru/history"
+  - "https://visityerevan.am/places/details/31/en/"
+  - "https://en.wikipedia.org/wiki/Stanislavski_Russian_Theatre_of_Yerevan"
+  - "https://en.wikipedia.org/wiki/Charles_Aznavour_Square,_Yerevan"
+  - "https://hy.wikipedia.org/wiki/Կ._Ստանիսլավսկու_անվան_ռուսական_պետական_դրամատիկական_թատրոն"
+  - "https://ru.wikipedia.org/wiki/Ереванский_русский_драматический_театр_имени_Константина_Станиславского"
+  - "https://hy.wikipedia.org/wiki/Ա._Սպենդիարյանի_անվան_օպերայի_և_բալետի_ազգային_ակադեմիական_թատրոն"
+unmodelled: []
+notes: |
+  The Russian theatre of Yerevan, named after Konstantin Stanislavski in 1938. Levon Kalantar was its first artistic director,
+  and Alexander Grigoryan led it from 1965 to 2017.
+  The film actor Armen Dzhigarkhanyan began here.
+  The house is one of the first of constructivism in Yerevan, on the place of a Russian church. In the 1960s its grey plaster
+  was covered with ochre stone and the front changed.

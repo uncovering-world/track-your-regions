@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yervand-kochar-museum
+ids: {wikidata: Q13052794}
+statements:
+  name: Yervand Kochar Museum
+  alias: [Երվանդ Քոչարի թանգարան, Ervand Kochar Museum]
+  shape: point
+  location: {lat: 40.18766, lon: 44.51471}
+  placed_in: Armenia > Yerevan
+  founded: {from: "1984-06-22", source: "https://hy.wikipedia.org/wiki/Երվանդ_Քոչարի_թանգարան_(Երևան)", note: "the opening"}
+  use:
+    - {value: museum, from: "1984-06-22", source: "https://hy.wikipedia.org/wiki/Երվանդ_Քոչարի_թանգարան_(Երևան)"}
+    - {value: dwelling, from: "1946", until: "1959", source: "https://hy.wikipedia.org/wiki/Երվանդ_Քոչարի_թանգարան_(Երևան)", note: "the artist's studio and home, now a part of the museum"}
+  access: {value: open, source: "https://www.kochar.am/hy/visit", note: "Tuesday to Saturday 11:00-17:00, Sunday 11:00-16:00, closed on Mondays; the English page has it open only from Wednesday. 1,600 dram (AMD), pupils, students and pensioners 800, children under school age free; free for Armenia's citizens on the last Saturday of the month; a guide 4,000 in Armenian and 5,000 in other tongues (December 2026)"}
+  visible: something
+  address: "39/12 Mashtots Avenue, Yerevan"
+  website: "https://www.kochar.am/en/visit"
+  wikipedia_url: "https://hy.wikipedia.org/wiki/Երվանդ_Քոչարի_թանգարան_(Երևան)"
+  picture: "Yervand Kochar Museum 1.jpg"
+kinds:
+  art-museums: {}
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://www.kochar.am/en/museum"
+  - "https://www.kochar.am/en/visit"
+  - "https://www.kochar.am/hy/visit"
+  - "https://visityerevan.am/places/details/710/en/"
+  - "https://hy.wikipedia.org/wiki/Երվանդ_Քոչարի_թանգարան_(Երևան)"
+  - "https://ru.wikipedia.org/wiki/Дом-музей_Ерванда_Кочара"
+unmodelled:
+  - fact: "Yervand Kochar lived and worked here from 1946 to 1959"
+    class: person-tie
+    missing: "a person's tie to a place he lived in, with its years"
+notes: |
+  The museum of the painter and sculptor Yervand Kochar (1899-1979). In Paris, from 1923 to 1936, he showed beside Picasso and
+  Braque and made what he called Painting in Space; such works can be seen only here and in the Pompidou Centre in Paris.
+  It is on the ground floor of a block of flats, in the studio that was for many years the only home he had after he came to
+  the Soviet Union, with three halls added.
+  No page read says when the block was built, or gives the hours of the holidays.

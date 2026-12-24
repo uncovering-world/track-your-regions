@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: history-museum-of-armenia
+ids: {wikidata: Q1138228}
+statements:
+  name: History Museum of Armenia
+  alias: [Հայաստանի պատմության թանգարան, Hayastani patmutyan tangaran, State History Museum of Armenia]
+  shape: point
+  location: {lat: 40.1787, lon: 44.5142}
+  placed_in: Armenia > Yerevan
+  within: {value: republic-square, source: "https://visityerevan.am/places/details/80/en/", note: "the Museums Building on its north side"}
+  founded: {from: "1919-09-09", source: "https://visityerevan.am/places/details/708/en/", note: "by law no. 439 of the parliament, as the Ethnographic-Anthropological Museum-Library"}
+  stood: {from: "1915", source: "https://visityerevan.am/places/details/562/en/", note: "the house, put up for the boys' gymnasium"}
+  construction:
+    - {from: "1911", until: "1915", source: "https://visityerevan.am/places/details/562/en/", note: "the gymnasium, of two storeys"}
+    - {from: "194X", until: "194X", source: "https://visityerevan.am/places/details/80/en/", note: "made over as the House of Culture; all its fronts but that on Abovyan Street were faced with white stone"}
+    - {from: "1954", until: "1954", source: "https://visityerevan.am/places/details/80/en/", note: "the third storey, and the open colonnade to the square"}
+  maker:
+    - {value: V. Simonson, role: architect, source: "https://hy.wikipedia.org/wiki/Հայաստանի_ազգային_պատկերասրահ", note: "the gymnasium"}
+    - {value: Mark Grigoryan, role: architect, source: "https://visityerevan.am/places/details/80/en/", note: "the rebuilding for the square"}
+    - {value: Eduard Sarapyan, role: architect, source: "https://visityerevan.am/places/details/80/en/", note: "the rebuilding for the square"}
+  use:
+    - {value: history museum, from: "1921-08-20", source: "https://visityerevan.am/places/details/708/en/"}
+    - {value: school, from: "1914", until: "1921", source: "https://visityerevan.am/places/details/562/en/", note: "the boys' gymnasium, which used the finished parts from 1914"}
+  access: {value: open, source: "https://historymuseum.am/en/hours-and-admission/", note: "11:00-18:00, on Sundays to 17:00, last entry 45 minutes before; 2,500 dram (AMD), 1,250 for Armenia's pensioners, students and pupils over 12 and for refugees who are its citizens, free under 12; for Armenia's citizens free on the last Saturday of the month; the exhibition Myths, Cults and Cosmology has a ticket of its own, 4,000, reduced 2,000; a guide 4,000 in Armenian, 5,000 in Russian, English or French (December 2026)"}
+  season_rule: {value: "Closed on Mondays, national holidays and memorial days", source: "https://historymuseum.am/en/hours-and-admission/", note: "shuts an hour earlier on the eve of a holiday"}
+  visible: something
+  address: "4 Republic Square, Yerevan"
+  website: "https://historymuseum.am/en/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/History_Museum_of_Armenia"
+  picture: "2014 Erywań, Narodowa Galeria Armenii i Muzeum Historii Armenii (02).jpg"
+kinds:
+  history-museums: {}
+  archaeology: {type: museum}
+sources:
+  - "https://historymuseum.am/en/hours-and-admission/"
+  - "https://historymuseum.am/en/history-and-mission/"
+  - "https://visityerevan.am/places/details/708/en/"
+  - "https://visityerevan.am/places/details/562/en/"
+  - "https://visityerevan.am/places/details/80/en/"
+  - "https://visityerevan.am/uinfo/details/15/en/"
+  - "https://en.wikipedia.org/wiki/History_Museum_of_Armenia"
+  - "https://hy.wikipedia.org/wiki/Հայաստանի_պատմության_թանգարան"
+  - "https://hy.wikipedia.org/wiki/Հայաստանի_ազգային_պատկերասրահ"
+  - "https://hyurservice.com/en/armenia-travel-blog/museums-of-yerevan"
+  - "https://absolutearmenia.com/museums-in-yerevan-armenia/"
+unmodelled: []
+notes: |
+  Armenia's national museum, with more than 400,000 things: archaeology, coins, costumes, carpets and papers from the first
+  people of the country to the present. The leather shoe from the Areni cave is here, by Absolute Armenia the world's oldest,
+  and a carved wooden door of the monastery of Saint Arakelots.
+  It shares the Museums Building with the National Gallery, which has floors 3 to 8 by Hyur Service, its own ticket and its
+  own file.
+  Its first director was Yervand Lalayan. Its names: State Central Museum of Armenia in 1922, Cultural-Historical Museum in
+  1931, Historical Museum in 1935, State History Museum in 1962, and the present one since 2003. The first show was laid out in
+  1925. In 1935 its collections were divided, and museums of their own were made from them, the art museum among them.
+  The state's days off that shut it in the turn of the year are 31 December, 1, 2, 6 and 7 January, by Visit Yerevan's list; 24
+  and 25 December are not on it.
