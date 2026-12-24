@@ -16,7 +16,7 @@
 import { IDENTIFIER_SHAPES, isOsmObject } from '@tyr/shared/identifiers';
 import { TYPE_VOCABULARIES } from '@tyr/shared/placeTypes';
 import { z } from 'zod';
-import { endsBeforeItStarts, isEdtf } from './edtf.js';
+import { endsBeforeItStarts, isEdtf, isOpenEnd } from './edtf.js';
 import type { GoldField, GoldRegistry } from './registry.js';
 
 /** A gold subject's slug, alone (same city) or under its city's folder or `world`. */
@@ -184,6 +184,12 @@ function qualifierProblems(statement: Statement, field: GoldField, window: RegEx
   return problems;
 }
 
+/** A place that stopped standing on a day says how: a dated end with no reason is most often the start's own uncertainty. */
+function endingProblems(name: string, statement: Statement): string[] {
+  if (name !== 'stood' || !statement.until || isOpenEnd(statement.until) || statement.reason !== undefined) return [];
+  return [`it ends (${statement.until}) with no reason; an uncertain start is a from alone`];
+}
+
 /** One statement of `name` written whole. */
 function statementObject(name: string, field: GoldField, seasonWindow: string) {
   const value = valueSchema(field);
@@ -195,6 +201,7 @@ function statementObject(name: string, field: GoldField, seasonWindow: string) {
       ...valueAndPeriodProblems(statement, field, value !== null),
       ...roleProblems(statement, field),
       ...qualifierProblems(statement, field, window),
+      ...endingProblems(name, statement),
     ];
     for (const problem of problems) ctx.addIssue({ code: 'custom', message: `${name}: ${problem}` });
   });

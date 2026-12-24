@@ -231,7 +231,7 @@ npm run gold:gaps                                   # the gap register tallied b
 database. `backend/src/services/goldStandard/validate.ts` reports every problem at once:
 - a file off its schema: an unknown or machinery field, a role the field does not take, a type its kind
   does not have, a World Heritage field under another kind;
-- a date outside the subset, or a period that ends before it starts;
+- a date outside the subset, a period that ends before it starts, or a `stood` that ends on a date with no reason;
 - a relation naming no gold file, or a work where a place stands;
 - a cycle of parts;
 - a Wikidata item, World Heritage reference or OpenStreetMap object identifying two subjects, save a dish, a drink
@@ -674,6 +674,7 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     states no `stood`, as a dish or a festival.
   - It ends with a reason from the model's list (`destroyed`, `demolished`, `removed`, `collapsed`,
     `closed`), dated where a page dates it. A place that stands today has an open end.
+    `gold:check` refuses a dated end with no reason: a building begun at some time between two years has a `from` alone.
   - A ruin still stands, and its `ruined` says how.
   - It is not written for what does not stand: a dish, a drink, a custom, an event, an activity, a tour
     or an itinerary, a hill, a lake, an island or a natural park, a town or a neighbourhood. Nor is it
