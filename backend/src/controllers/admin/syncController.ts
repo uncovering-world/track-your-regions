@@ -67,9 +67,11 @@ import {
   cancelSync as cancelServiceSync,
   assignExperiencesToRegions,
   getAssignmentStatus,
+  joinAssignment,
   cancelAssignment,
   getExperienceCountsByRegion,
 } from '../../services/sync/index.js';
+import { placementWait } from '../../services/sync/regionChangePlacement.js';
 import { badRequest, createError, notFound } from '../../middleware/errorHandler.js';
 import type {
   cacheKindParamSchema, cacheTtlBodySchema, clearCacheQuerySchema, experienceCountsQuerySchema, logIdParamSchema,
@@ -838,6 +840,13 @@ export async function startRegionAssignment(
 
   if (worldView.rows.length === 0) throw notFound('World view not found');
 
+  const answer = { worldViewId, worldViewName: worldView.rows[0].name, sourceId: sourceId || null };
+  // The backend places a world view whose regions changed by itself, so a press
+  // may find it at work: that run then places now, and the panel follows it.
+  if (joinAssignment(worldViewId)) {
+    return { started: false, ...answer, message: 'The places of this world view are being placed already.' };
+  }
+
   // Start assignment in background
   assignExperiencesToRegions(worldViewId, sourceId).catch((err) => {
     console.error('[Sync Controller] Region assignment error:', err);
@@ -845,9 +854,7 @@ export async function startRegionAssignment(
 
   return {
     started: true,
-    worldViewId,
-    worldViewName: worldView.rows[0].name,
-    sourceId: sourceId || null,
+    ...answer,
     message: 'Region assignment started. Poll /status endpoint for progress.',
   };
 }
@@ -860,12 +867,13 @@ export async function getRegionAssignmentStatus(
   { query: { worldViewId } }: { query: z.output<typeof regionAssignmentStatusQuerySchema> },
 ): Promise<AssignmentStatus> {
   const status = getAssignmentStatus(worldViewId);
-  if (!status) return { running: false };
-
-  const isRunning = !isTerminalSyncStatus(status.status);
+  const isRunning = status !== null && !isTerminalSyncStatus(status.status);
+  const waiting = isRunning ? undefined : await placementWait(worldViewId) ?? undefined;
+  if (!status) return { running: false, waiting };
 
   return {
     running: isRunning,
+    waiting,
     status: status.status,
     statusMessage: status.statusMessage,
     groundRows: status.groundRows,

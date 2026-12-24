@@ -392,7 +392,7 @@ export type SyncChanges = z.infer<typeof SyncChanges>;
 // ---------------------------------------------------------------------------
 
 export const AssignmentStarted = z.strictObject({
-  started: z.literal(true),
+  started: z.boolean().describe('False where the places of this world view were being placed already: the status follows that run.'),
   worldViewId: z.number().int(),
   worldViewName: z.string(),
   sourceId: z.number().int().nullable().describe('The one source placed, or null for every source.'),
@@ -400,8 +400,19 @@ export const AssignmentStarted = z.strictObject({
 }).describe('A placement of experiences into a world view\'s regions, started in the background.');
 export type AssignmentStarted = z.infer<typeof AssignmentStarted>;
 
+export const PlacementWait = z.strictObject({
+  reason: z.enum(['computing', 'outlines', 'empty', 'editing', 'due']).describe(
+    'What the placement waits for: `computing`, a computation of the outlines, queued or running; `outlines`, regions that '
+    + 'would hold places and have no outline; `empty`, no region has an outline; `editing`, the last change is under two '
+    + 'minutes old; `due`, nothing, and the backend places them at its next look, within five minutes.'),
+  regionsWithoutOutline: z.number().int().describe('How many regions hold it back under `outlines`, else 0.'),
+  regionNames: z.array(z.string()).describe('The first few of those regions, by name.'),
+}).describe('A world view whose regions changed since its places were last placed, and why they are not placed yet.');
+export type PlacementWait = z.infer<typeof PlacementWait>;
+
 export const AssignmentStatus = z.strictObject({
   running: z.boolean(),
+  waiting: PlacementWait.optional().describe('Sent while nothing runs and a change of the regions waits to be placed.'),
   status: z.enum(['assigning', 'denormalizing', 'complete', 'failed', 'cancelled']).optional()
     .describe('The step: where each place\'s ground lies found, then each place\'s regions written from there.'),
   statusMessage: z.string().optional(),
@@ -409,7 +420,7 @@ export const AssignmentStatus = z.strictObject({
   placeRows: z.number().int().optional().describe('Rows of the regions the places are in, written or removed.'),
   errors: z.number().int().optional(),
   operation: OperationProgressAnswer.optional().describe('The step the run is on, of how many, and how long it has run (#1356).'),
-}).describe('A world view\'s placement as it stands. Only `running` is sent while no run is known since the server started.');
+}).describe('A world view\'s placement as it stands. Only `running`, and `waiting` where a change waits, are sent while no run is known since the server started.');
 export type AssignmentStatus = z.infer<typeof AssignmentStatus>;
 
 export const AssignmentCancelled = z.strictObject({
