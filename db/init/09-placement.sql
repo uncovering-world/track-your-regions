@@ -960,7 +960,7 @@ COMMENT ON FUNCTION near_border_m(varchar) IS 'How near another leaf a point may
 -- import the base layer again beside it, at another depth, and two views' leaves near one point would
 -- be two answers to one question ("in Nakhchivan, or in Nakhchivan?"), so one view is asked, and the
 -- oldest stays the one asked until it is deleted. Declared here alone: placement writes the leaves of
--- this view only, and a curator's moved point refreshes them in it (borderAnswerWriter.ts).
+-- this view only.
 CREATE OR REPLACE FUNCTION border_ask_world_view() RETURNS integer
 LANGUAGE sql STABLE AS $$
   SELECT min(w.id) FROM world_views w WHERE w.source_type IN ('base_layer', 'base_layer_done')
@@ -1066,9 +1066,7 @@ COMMENT ON FUNCTION place_border_leaves_expected(integer[], integer) IS 'The lea
 -- the world view `world_view` when it is the view the border ask reads (border_ask_world_view()),
 -- writing only what differs, and returns how many rows it wrote or removed; in any other view, a
 -- second base-layer view included, it writes nothing. Called by
--- refresh_place_shape_regions() under the places' region keys, and by a curator's corrected point
--- before its answer is recorded (borderAnswerWriter.ts), so the answer holds the rows placement
--- will find.
+-- refresh_place_shape_regions() alone, under the places' region keys.
 CREATE OR REPLACE FUNCTION refresh_place_border_leaves(places integer[], world_view integer)
 RETURNS integer LANGUAGE plpgsql AS $$
 DECLARE
@@ -1103,4 +1101,4 @@ BEGIN
   RETURN written;
 END;
 $$;
-COMMENT ON FUNCTION refresh_place_border_leaves(integer[], integer) IS 'Rewrites the experience_border_leaves rows of these places (NULL: every place) in the world view the border ask reads (border_ask_world_view()), as place_border_leaves_expected() makes them; writes nothing in any other view (#2999). Called by refresh_place_shape_regions() and by a curator''s corrected point.';
+COMMENT ON FUNCTION refresh_place_border_leaves(integer[], integer) IS 'Rewrites the experience_border_leaves rows of these places (NULL: every place) in the world view the border ask reads (border_ask_world_view()), as place_border_leaves_expected() makes them; writes nothing in any other view (#2999). Called by refresh_place_shape_regions() alone.';

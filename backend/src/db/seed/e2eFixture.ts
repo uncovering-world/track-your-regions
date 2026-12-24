@@ -120,7 +120,7 @@ async function sourceNamed(client: PoolClient, name: string): Promise<Source> {
 }
 
 /**
- * One place, its membership, its point and its region rows.
+ * One place, its membership and its point; the commit writes its region rows.
  *
  * `curationState` is what the membership and the point say about whether a
  * person has looked: `auto` is a trusted source's arrival, published unread;
@@ -153,15 +153,6 @@ async function seedPlace(
     [exp.id, source.kind_id, source.id, externalId, curationState,
       curationState === 'auto' ? new Date() : null],
   );
-
-  // The place placed as placement places it, by its coordinate (ADR-0232
-  // decision 5), and its row written from there (ADR-0197): a pending
-  // arrival's says so, as a run's would. Without it experienceLocationController's
-  // `in_region` is false for every fixture place, ExperienceMarkers filters all
-  // three out, and the map renders no markers even though the region's list
-  // shows three.
-  await client.query('SELECT refresh_place_shape_regions(ARRAY[$1::int], $2)', [exp.id, E2E_WORLD_VIEW_ID]);
-  await client.query('SELECT refresh_place_regions(ARRAY[$1::int])', [exp.id]);
 }
 
 /**
@@ -267,6 +258,8 @@ async function seedRows(client: PoolClient): Promise<void> {
     [E2E_REGION_ID, E2E_WORLD_VIEW_ID, E2E_REGION_NAME],
   );
 
+  // Before the places, which the commit places where it stands
+  // (`settle_place_ground()`): a place in no region is on no map.
   // The geometry goes in by a second statement, still inside this
   // transaction: the BEFORE UPDATE OF geom trigger fires here and fills
   // anchor_point, focus_bbox and geom_area_km2. Never compute those here.
@@ -284,14 +277,6 @@ async function seedRows(client: PoolClient): Promise<void> {
   await seedLine(client, AQUEDUCT_LINE, 1);
   await seedLine(client, REFUSED_PART, 2, true);
   for (const [index, gate] of WALL_GATES.entries()) await seedLine(client, gate, index + 1);
-  // The parts placed where they stand, as Region Assignment places a run's
-  // parts, and their site with them.
-  const { rows: parts } = await client.query<{ part_id: number }>(
-    'SELECT part_id FROM experience_parts WHERE whole_id = ANY($1::int[])', [EXPERIENCES.map((e) => e.id)],
-  );
-  const placed = [...parts.map((row) => row.part_id), ...EXPERIENCES.map((e) => e.id)];
-  await client.query('SELECT refresh_place_shape_regions($1::int[], $2)', [placed, E2E_WORLD_VIEW_ID]);
-  await client.query('SELECT refresh_place_regions($1::int[])', [placed]);
   await seedCurator(client);
   await seedSignedInAccounts(client);
   await client.query('DELETE FROM users WHERE id = ANY($1::int[])', [formerAdmins.rows.map((row) => row.id)]);

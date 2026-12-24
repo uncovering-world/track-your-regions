@@ -349,6 +349,13 @@ describe('the three answers', () => {
     ]);
   });
 
+  it('does not ask again about a point the answer moved to another place near the line', async () => {
+    // 30 m nearer the line than the point that was asked: the answer holds the leaves near the new point.
+    await answer(PLACE.marmore, { answer: 'moved', regionId: leaves.Terni, latitude: 42.5524, longitude: 12.7077 });
+    expect(await placedIn(PLACE.marmore)).toEqual(['Terni']);
+    expect(await card(PLACE.marmore)).toBeUndefined();
+  });
+
   it('keeps the Marmore falls where their point is, and asks again once the point moves', async () => {
     await answer(PLACE.marmore, { answer: 'stands', regionId: leaves.Terni });
     expect(await card(PLACE.marmore)).toBeUndefined();

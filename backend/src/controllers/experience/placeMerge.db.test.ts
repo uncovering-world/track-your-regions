@@ -336,6 +336,15 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
       await assignExperiencesToRegions(ROME);
     });
 
+    it('leaves the folded place in no region, and in its own again once undone', async () => {
+      const placed = async () => (await rowsIn(ROTONDA)).map(row => row.experience_id);
+      expect(await placed()).toEqual([WORSHIP, SITE]);
+      const merged = await mergePlaces({ survivorId: WORSHIP, foldedId: SITE, mergedBy: null, reason: 'equal_wikidata_item' });
+      expect(await placed()).toEqual([WORSHIP]);
+      await undoMerge(merged.result!.mergeId, curatorId);
+      expect(await placed()).toEqual([WORSHIP, SITE]);
+    });
+
     it('moves the manual row, its id kept, and moves it back', async () => {
       // Neither place's ground puts it in Arco della Ciambella.
       expect(await rowsIn(CIAMBELLA)).toEqual([]);

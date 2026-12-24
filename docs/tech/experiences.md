@@ -14346,10 +14346,9 @@ what is wrong.
     offered) and the leaf whose line is off (`region_id`). The builds of the political territory set and the
     travel canon (#3045) read these rows.
   - *The point is off* moves the point with the coordinate correction's own writes
-    (`correctUnderLock`, `placeCorrectionController.ts`), which claims the coordinate, writes the
-    leaves near the new point again in the same transaction and records the answer there, so the
-    place is not asked again for the point just placed; its commit places it, as
-    any correction's does. Drobeta, moved 804 m north onto the castrum, is in
+    (`correctUnderLock`, `placeCorrectionController.ts`), which claims the coordinate, places the
+    place there before the commit would (`settle_place_ground()`) and records the answer with the
+    leaves near the new point, so the place is not asked again for the point just placed. Drobeta, moved 804 m north onto the castrum, is in
     Mehedinți.
 
   One history row, `border_answered`, names the answer, the leaf and, for a line, the side; a

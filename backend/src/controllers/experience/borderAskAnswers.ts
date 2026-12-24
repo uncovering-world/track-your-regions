@@ -5,11 +5,10 @@
  * - **stands**: the place is where its point is. The ask closes until the
  *   point or the line near it moves.
  * - **moved**: the point is off. The coordinate correction writes the new
- *   point (`correctUnderLock`, the place dialog's own), the leaves near it are
- *   written again in the same transaction, and the answer is recorded at the
- *   new point, so it is not asked again for the point just placed. The
- *   commit places it, as any correction's does: Drobeta, moved onto
- *   the castrum, is in Mehedinți.
+ *   point (`correctUnderLock`, the place dialog's own), the place is placed
+ *   there before the commit would (`settle_place_ground()`), and the answer is
+ *   recorded with the leaves near the new point, so it is not asked again for
+ *   the point just placed: Drobeta, moved onto the castrum, is in Mehedinți.
  * - **line**: the line is drawn off here. The place stays where its point
  *   lies, and the answer is the line report the canon reads: the leaf it is
  *   in and the leaf whose line is off. The Darresham chapel stays in
@@ -25,7 +24,7 @@ import type { BorderAnswered } from '../../api/responses/borderAsk.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { lockPlaces, type LockedExperience } from '../../db/experienceWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
-import { refreshBorderLeaves, writeBorderAnswer } from '../../db/borderAnswerWriter.js';
+import { writeBorderAnswer } from '../../db/borderAnswerWriter.js';
 import { pinRoughSql } from '../../db/placePins.js';
 import { shareViewTrees } from '../../db/regionWriter.js';
 import { createError, notFound } from '../../middleware/errorHandler.js';
@@ -93,7 +92,8 @@ async function answerUnderLock(
   if (body.answer === 'moved') {
     const move = { lon: body.longitude!, lat: body.latitude! };
     await correctUnderLock(client, { placeId, answeringId, edit: { move }, curatorId, logRegionId });
-    await refreshBorderLeaves(client, lock);
+    // Placed now rather than at the commit: the answer records the leaves near the point it moved to.
+    await client.query('SELECT settle_place_ground()');
   }
   const side = body.answer === 'line' ? asked.near.find((leaf) => leaf.id === body.sideRegionId)! : null;
   await writeBorderAnswer(client, lock, {
