@@ -1,7 +1,6 @@
 import { AppBar, Toolbar, Typography, Box, IconButton, Tooltip, Button } from '@mui/material';
 import PublicIcon from '@mui/icons-material/Public';
 import MapIcon from '@mui/icons-material/Map';
-import ExploreIcon from '@mui/icons-material/Explore';
 import FactCheckIcon from '@mui/icons-material/FactCheck';
 import { useAuth } from '../hooks/useAuth';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
@@ -10,7 +9,8 @@ import { useNavigate, useLocation } from 'react-router';
 import { UserMenu } from './auth/UserMenu';
 import { useAppTheme } from '../theme';
 import { useAppAddress } from '../hooks/useAppAddress';
-import { useGoToMode } from '../hooks/useGoToMode';
+import { useNavigation } from '../hooks/useNavigation';
+import { buildAppUrl } from '../utils/appUrl';
 import { SCREEN_READER_ONLY } from '../theme/screenReaderOnly';
 
 /** How a view's button looks: underlined where that view is the page on screen, and faded elsewhere. */
@@ -22,7 +22,9 @@ const tab = (current: boolean) => ({
 export function Header() {
   const { mode, toggleMode } = useAppTheme();
   const navigate = useNavigate();
-  const goToMode = useGoToMode();
+  const { selectedWorldView } = useNavigation();
+  // The world view on screen before: a bare `/` would read as the default one.
+  const worldViewId = selectedWorldView && !selectedWorldView.isDefault ? selectedWorldView.id : null;
   const location = useLocation();
   const { address } = useAppAddress();
   const { isCurator } = useAuth();
@@ -46,19 +48,10 @@ export function Header() {
             color="inherit"
             size="small"
             startIcon={<MapIcon />}
-            onClick={() => goToMode('map')}
-            {...tab(address?.mode === 'map')}
+            onClick={() => navigate(buildAppUrl({ worldViewId, regionId: null, experienceId: null, pointId: null, kindId: null }))}
+            {...tab(address !== null)}
           >
             Map
-          </Button>
-          <Button
-            color="inherit"
-            size="small"
-            startIcon={<ExploreIcon />}
-            onClick={() => goToMode('discover')}
-            {...tab(address?.mode === 'discover')}
-          >
-            Discover
           </Button>
           {/* Only curators can act on the queue, so only they are offered it —
               the API refuses everyone else regardless. */}

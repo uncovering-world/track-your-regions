@@ -1,8 +1,7 @@
 /**
  * What the "In Danger" badge says, and since when.
  *
- * Three surfaces draw the badge — the expanded list row, Discover's card and
- * Discover's detail panel — and each states the same fact about the same site.
+ * The list's row and the place's page both state it.
  * A site's inscription on the List of World Heritage in Danger is dated, and
  * the date is most of what it means on the ground: the Ancient City of Aleppo
  * has been on that list since 2013, which is a thirteen-year emergency and not

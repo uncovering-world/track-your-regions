@@ -171,11 +171,11 @@ export default defineConfig({
             { name: 'startup', tags: ['$initial'], minShareCount: 2, priority: 1, test: id => !STYLESHEET.test(id) },
             // What the map screen's map shares with another lazy screen is one
             // chunk beside it. The map is asked for on the screen most visits
-            // open, and Discover draws a map too: left automatic, their common
-            // modules are eight small files, a request each on both (#3658).
+            // open, and the curator's screens draw maps too: left automatic, each
+            // module they share is a small file and a request of its own (#3658).
             { debugName: 'map-shared', name: (id, graph) => (sharedWithTheMap(id, graph) ? 'map-shared' : null), priority: 1, test: id => ONE_BY_ONE.test(id) && !STYLESHEET.test(id) },
             // The same for the page of an open place, whose cards and credits the
-            // works' window, Discover and the curator's screens use too: left
+            // works' window and the curator's screens use too: left
             // automatic, a region's page asks for a small file per shared module.
             { debugName: 'place-shared', name: (id, graph) => (sharedWithAPlace(id, graph) ? 'place-shared' : null), priority: 1, includeDependenciesRecursively: false, test: id => ONE_BY_ONE.test(id) && !STYLESHEET.test(id) },
             // The icons only lazy screens share: a few hundred bytes each, and

@@ -51,17 +51,17 @@ describe('the outlines and lines a map reads for its view', () => {
   it('asks for the view it opens on, at its whole zoom, over the batch\'s places', async () => {
     fetchRegionGrounds.mockResolvedValue({ shapesByExperience: { 559: SANSSOUCI } });
     const { map } = stubMap({ zoom: 12.4, west: 12.98, south: 52.37, east: 13.12, north: 52.43 });
-    const { result } = renderHook(() => useGroundsInView(map, 6737, false), { wrapper });
+    const { result } = renderHook(() => useGroundsInView(map, 6737), { wrapper });
 
     await waitFor(() => expect(result.current).toEqual({ 559: SANSSOUCI }));
     expect(fetchRegionGrounds).toHaveBeenCalledTimes(1);
-    const [regionId, query, options] = fetchRegionGrounds.mock.calls[0];
-    expect([regionId, query.zoom, options]).toEqual([6737, 12, { includeChildren: false }]);
+    const [regionId, query] = fetchRegionGrounds.mock.calls[0];
+    expect([regionId, query.zoom]).toEqual([6737, 12]);
   });
 
   it('asks nothing without a map or a region', () => {
-    renderHook(() => useGroundsInView(undefined, 6737, false), { wrapper });
-    renderHook(() => useGroundsInView(stubMap({ zoom: 12, west: 13, south: 52, east: 13.1, north: 52.1 }).map, null, true), { wrapper });
+    renderHook(() => useGroundsInView(undefined, 6737), { wrapper });
+    renderHook(() => useGroundsInView(stubMap({ zoom: 12, west: 13, south: 52, east: 13.1, north: 52.1 }).map, null), { wrapper });
     expect(fetchRegionGrounds).not.toHaveBeenCalled();
   });
 
@@ -71,7 +71,7 @@ describe('the outlines and lines a map reads for its view', () => {
       .mockResolvedValueOnce({ shapesByExperience: { 559: SANSSOUCI } })
       .mockImplementationOnce(() => new Promise(resolve => { answer = resolve; }));
     const { map, moveTo } = stubMap({ zoom: 12.4, west: 12.98, south: 52.37, east: 13.12, north: 52.43 });
-    const { result } = renderHook(() => useGroundsInView(map, 6737, true), { wrapper });
+    const { result } = renderHook(() => useGroundsInView(map, 6737), { wrapper });
     await waitFor(() => expect(result.current).toEqual({ 559: SANSSOUCI }));
 
     // A short pan inside the box already read asks nothing, and nor does a
@@ -94,7 +94,7 @@ describe('the outlines and lines a map reads for its view', () => {
   it('stops listening to the map once it is gone', () => {
     fetchRegionGrounds.mockResolvedValue({ shapesByExperience: {} });
     const { map, listeners } = stubMap({ zoom: 12, west: 13, south: 52, east: 13.1, north: 52.1 });
-    const { unmount } = renderHook(() => useGroundsInView(map, 6737, false), { wrapper });
+    const { unmount } = renderHook(() => useGroundsInView(map, 6737), { wrapper });
     expect(listeners.size).toBe(1);
     unmount();
     expect(listeners.size).toBe(0);

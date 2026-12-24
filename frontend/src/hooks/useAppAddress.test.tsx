@@ -17,18 +17,18 @@ function useUnderTest() {
   return { address, go, at: `${location.pathname}${location.search}`, key: location.key, type: useNavigationType() };
 }
 
-/** Two instances of the hook in one tree, as the header and the navigation provider are. */
+/** Two instances of the hook in one tree, as the experience context and the navigation provider are. */
 function useTwoWriters() {
-  const header = useAppAddress();
+  const chooser = useAppAddress();
   const provider = useAppAddress();
   const location = useLocation();
-  return { header, provider, at: `${location.pathname}${location.search}` };
+  return { chooser, provider, at: `${location.pathname}${location.search}` };
 }
 
 describe('useAppAddress', () => {
   it('reads the address of the page', () => {
     const { result } = renderHook(useUnderTest, { wrapper: makeWrapper('/wv/5/r/6737-europe') });
-    expect(result.current.address).toEqual({ mode: 'map', worldViewId: 5, regionId: 6737, experienceId: null, pointId: null, kindId: null });
+    expect(result.current.address).toEqual({ worldViewId: 5, regionId: 6737, experienceId: null, pointId: null, kindId: null });
   });
 
   it('answers null on a page that is not a place', () => {
@@ -37,8 +37,15 @@ describe('useAppAddress', () => {
   });
 
   it('rewrites a legacy ?wv= address in place, without a history entry', async () => {
-    const { result } = renderHook(useUnderTest, { wrapper: makeWrapper('/discover?wv=5') });
-    await waitFor(() => expect(result.current.at).toBe('/discover/wv/5'));
+    const { result } = renderHook(useUnderTest, { wrapper: makeWrapper('/?wv=5') });
+    await waitFor(() => expect(result.current.at).toBe('/wv/5'));
+    expect(result.current.type).toBe('REPLACE');
+  });
+
+  it('opens an old link to Discover at the place it names on the map, without a history entry', async () => {
+    const { result } = renderHook(useUnderTest, { wrapper: makeWrapper('/discover/wv/5/r/7100-malta/e/1234?cat=1') });
+    expect(result.current.address).toEqual({ worldViewId: 5, regionId: 7100, experienceId: 1234, pointId: null, kindId: 1 });
+    await waitFor(() => expect(result.current.at).toBe('/wv/5/r/7100-malta/e/1234?kind=1'));
     expect(result.current.type).toBe('REPLACE');
   });
 
@@ -105,11 +112,11 @@ describe('useAppAddress', () => {
     const { result } = renderHook(useUnderTest, { wrapper: makeWrapper('/') });
 
     act(() => {
-      result.current.go({ mode: 'map', worldViewId: 5, regionId: null, experienceId: null, pointId: null, kindId: null }, { replace: true });
-      result.current.go(at => ({ ...at, mode: 'discover' }));
+      result.current.go({ worldViewId: 5, regionId: null, experienceId: null, pointId: null, kindId: null }, { replace: true });
+      result.current.go(at => ({ ...at, kindId: 1 }));
     });
 
-    await waitFor(() => expect(result.current.at).toBe('/discover/wv/5'));
+    await waitFor(() => expect(result.current.at).toBe('/wv/5?kind=1'));
   });
 
   it('writes nothing where a function target finds nothing to write (#2257)', async () => {
@@ -117,7 +124,7 @@ describe('useAppAddress', () => {
     // list is closed back to Europe before Malta's name arrives. Built on the
     // address the late render held, the correction would put the list back;
     // asked of the latest address, it finds another region there and stands down.
-    const { result } = renderHook(useUnderTest, { wrapper: makeWrapper('/discover/wv/5/r/7100?kind=1') });
+    const { result } = renderHook(useUnderTest, { wrapper: makeWrapper('/wv/5/r/7100?kind=1') });
     const malta = result.current.address!;
 
     act(() => {
@@ -125,24 +132,24 @@ describe('useAppAddress', () => {
       result.current.go(at => (at.regionId === malta.regionId ? at : null), { replace: true, names: { region: 'Malta' } });
     });
 
-    await waitFor(() => expect(result.current.at).toBe('/discover/wv/5/r/6737-europe'));
+    await waitFor(() => expect(result.current.at).toBe('/wv/5/r/6737-europe'));
     await new Promise(resolve => setTimeout(resolve, 20));
-    expect(result.current.at).toBe('/discover/wv/5/r/6737-europe');
+    expect(result.current.at).toBe('/wv/5/r/6737-europe');
   });
 
   it('brings the slug of the region it still names up to date, in place', async () => {
-    const { result } = renderHook(useUnderTest, { wrapper: makeWrapper('/discover/wv/5/r/7100?kind=1') });
+    const { result } = renderHook(useUnderTest, { wrapper: makeWrapper('/wv/5/r/7100?kind=1') });
 
     act(() => { result.current.go(at => (at.regionId === 7100 ? at : null), { replace: true, names: { region: 'Malta' } }); });
 
-    await waitFor(() => expect(result.current.at).toBe('/discover/wv/5/r/7100-malta?kind=1'));
+    await waitFor(() => expect(result.current.at).toBe('/wv/5/r/7100-malta?kind=1'));
     expect(result.current.type).toBe('REPLACE');
   });
 
   it("builds one instance's relative write on another instance's write, under the router's provider (#2308)", async () => {
-    // The header switches Malta's page to Discover through its own instance, and the
-    // slug correction follows through the navigation provider's, before React has
-    // rendered the first write: it must find Discover there, not put the map back.
+    // A kind is chosen on Malta's page through one instance, and the slug correction
+    // follows through the navigation provider's, before React has rendered the first
+    // write: it must find the kind there, not drop it.
     const { result } = renderHook(useTwoWriters, {
       wrapper: ({ children }: { children: ReactNode }) => (
         <MemoryRouter initialEntries={['/wv/5/r/7100']}><AppAddressProvider>{children}</AppAddressProvider></MemoryRouter>
@@ -150,18 +157,18 @@ describe('useAppAddress', () => {
     });
 
     act(() => {
-      result.current.header.go(at => ({ ...at, mode: 'discover' }));
+      result.current.chooser.go(at => ({ ...at, kindId: 1 }));
       result.current.provider.go(at => (at.regionId === 7100 ? at : null), { replace: true, names: { region: 'Malta' } });
     });
 
-    await waitFor(() => expect(result.current.at).toBe('/discover/wv/5/r/7100-malta'));
+    await waitFor(() => expect(result.current.at).toBe('/wv/5/r/7100-malta?kind=1'));
   });
 
   it('keeps a latest address of its own under a bare router, which another instance does not see', async () => {
     const { result } = renderHook(useTwoWriters, { wrapper: makeWrapper('/wv/5/r/7100') });
 
     act(() => {
-      result.current.header.go(at => ({ ...at, mode: 'discover' }));
+      result.current.chooser.go(at => ({ ...at, kindId: 1 }));
       result.current.provider.go(at => (at.regionId === 7100 ? at : null), { replace: true, names: { region: 'Malta' } });
     });
 
@@ -182,8 +189,8 @@ describe('useAppAddress', () => {
     act(() => { result.current.go(at => ({ ...at, regionId: null })); });
     await waitFor(() => expect(result.current.at).toBe('/wv/5'));
 
-    act(() => { result.current.go(at => ({ ...at, mode: 'discover' })); });
-    await waitFor(() => expect(result.current.at).toBe('/discover/wv/5'));
+    act(() => { result.current.go(at => ({ ...at, kindId: 1 })); });
+    await waitFor(() => expect(result.current.at).toBe('/wv/5?kind=1'));
   });
 
   it('does nothing for the address the page is already at', async () => {

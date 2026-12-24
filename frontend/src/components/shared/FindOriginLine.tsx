@@ -1,4 +1,4 @@
-import { Typography, type SxProps, type Theme } from '@mui/material';
+import { Typography } from '@mui/material';
 import type { ExperienceTreasure } from '../../api/experiences';
 import { PlaceLink } from './PlaceLink';
 
@@ -19,14 +19,13 @@ import { PlaceLink } from './PlaceLink';
  *
  * Nothing where neither holds: a painting has a maker, not a find spot.
  */
-export function FindOriginLine({ content, sx }: {
+export function FindOriginLine({ content }: {
   content: Partial<Pick<ExperienceTreasure, 'found_at' | 'found_at_site' | 'from_site'>>;
-  sx?: SxProps<Theme>;
 }) {
   const { found_at: findSpot, found_at_site: findSpotSite, from_site: fromSite } = content;
   if (!findSpot?.label && !fromSite) return null;
   return (
-    <Typography variant="caption" color="text.secondary" display="block" noWrap sx={sx}>
+    <Typography variant="caption" color="text.secondary" display="block" noWrap>
       {findSpot?.label
         ? <>found at {findSpotSite ? <PlaceLink place={findSpotSite} /> : findSpot.label}</>
         : fromSite && <>from <PlaceLink place={fromSite} /></>}

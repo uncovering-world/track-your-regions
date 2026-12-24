@@ -16,7 +16,7 @@ export interface KindCounts {
 function useLevelCounts(worldViewId: number | undefined, parentId: number | null, asks: boolean) {
   const year = usePastYear();
   return useQuery({
-    queryKey: queryKeys.discover.regionCounts(worldViewId, parentId, year),
+    queryKey: queryKeys.regions.placeCounts(worldViewId, parentId, year),
     queryFn: () => (year === null
       ? fetchExperienceRegionCounts(worldViewId!, parentId ?? undefined)
       : fetchPastRegionCounts(worldViewId!, parentId ?? undefined, year)),

@@ -27,8 +27,7 @@ const FIRST_FINDS = 9;
  * say "dug up". A curator answers where a find comes from in the place's
  * curation dialog (`SiteFindQuestions`), never on this list.
  *
- * Shared by Map mode's page and Discover's panel, so one site is not described
- * two ways. Renders nothing for an empty list rather than an empty heading: a
+ * Renders nothing for an empty list rather than an empty heading: a
  * site with no find above the finds' line says so by having nothing to list.
  */
 export function SiteFinds({ finds }: { finds: SiteFind[] }) {

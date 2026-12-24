@@ -3,8 +3,7 @@
  * of its works, "No longer here (2)", which opens the works that left on a
  * known day. The Gardner's ends with *The Concert* and *The Storm on the Sea of
  * Galilee*, each "Missing since 1990". A work its source merely stopped placing
- * is not here: only a dated departure is. Drawn by Map mode's card and by
- * Discover's panel.
+ * is not here: only a dated departure is.
  *
  * A traveller who saw one of them here may tick it, unless it left before 1900
  * (`left.tickable`), the year visits are recorded back to, or waits for a

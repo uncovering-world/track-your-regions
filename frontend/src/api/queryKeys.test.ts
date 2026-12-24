@@ -12,7 +12,7 @@ const startsWith = (key: readonly unknown[], prefix: readonly unknown[]) =>
 
 describe('queryKeys', () => {
   it('puts every single answer under its family prefix', () => {
-    const { experience, experiences, regions, discover, curation, visited, admin } = queryKeys;
+    const { experience, experiences, regions, curation, visited, admin } = queryKeys;
     const pairs: [readonly unknown[], readonly unknown[]][] = [
       [experience.one(1), experience.all],
       [experience.picture(1, 9), experience.one(1)],
@@ -23,15 +23,16 @@ describe('queryKeys', () => {
       [experiences.byRegion(7), experiences.inRegion(7)],
       [experiences.tail(7, 4), experiences.inRegion(7)],
       [experiences.inRegion(7), experiences.all],
-      [experiences.regionLocations(7, true), experiences.regionLocationsIn(7)],
-      [experiences.regionLocationsIn(7), experiences.regionLocationsAll],
+      [experiences.regionLocations(7), experiences.regionLocationsAll],
+      [experiences.regionGrounds(7, { zoom: 12, box: { west: 12.9, south: 52.3, east: 13.2, north: 52.5 } }), experiences.regionLocations(7)],
       [regions.geometryAs(5, 'hull'), regions.geometry(5)],
       [regions.geometry(5), regions.geometryAll],
       [regions.members(5), regions.membersAll],
       [regions.subregions('root'), regions.subregionsAll],
-      [discover.regionCounts(1, 2), discover.regionCountsAll],
+      [regions.placeCounts(1, 2, 1980), regions.placeCounts(1, 2)],
+      [regions.placeCounts(1, 2), regions.placeCountsAll],
       [curation.reviewQueue({ q: 'x' }, 0, 0, 0), curation.reviewQueueAll],
-      [visited.experiences(3, 1), visited.experiencesAll],
+      [visited.experiences(3), visited.experiencesAll],
       [admin.curatorActivity(7, {}), admin.curatorActivityAll],
       [admin.curationActivity({}), admin.curationActivityAll],
       [admin.syncLogs(0, 25), admin.syncLogsAll],
@@ -43,7 +44,7 @@ describe('queryKeys', () => {
   it('keys an answer that depends on the caller on the caller', () => {
     expect(queryKeys.worldViews.forCaller(undefined)).toEqual(['worldViews', 'anon']);
     expect(queryKeys.worldViews.forCaller(3)).not.toEqual(queryKeys.worldViews.forCaller(4));
-    expect(queryKeys.visited.experiences(3, 1)).not.toEqual(queryKeys.visited.experiences(4, 1));
+    expect(queryKeys.visited.experiences(3)).not.toEqual(queryKeys.visited.experiences(4));
     expect(queryKeys.visited.regions(null, 1)).toEqual(['visited-regions', 'anon', 1]);
   });
 

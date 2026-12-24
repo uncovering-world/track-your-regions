@@ -1,20 +1,12 @@
 /**
- * The one scene both experience maps draw: the sources, the layers and their
- * paint for a pin, the selected object's highlight and the hover ring, and the
- * builders of the data those sources hold (#1132).
+ * The scene of a region's places: the sources, the layers and their paint for a
+ * pin, the selected object's highlight and the hover ring, and the builders of
+ * the data those sources hold (#1132).
  *
- * Map mode declares its layers in react-map-gl JSX and Discover calls MapLibre
- * directly, so the two had each their own copy of every value here — the ring's
- * colour and radii, the highlight's red — and a change made
- * in one file and missed in the other failed nothing. Each map now takes these
- * definitions and adds only what is genuinely its own: Map mode the minzoom and
- * the opacity ramps of its cross-fade with the heatmap (`layers.ts`), Discover
- * its clustering (`discover/discoverMapLayers.ts`). The ids are shared as well:
- * the two are separate map instances, so the same id on both is no collision.
- *
+ * A map with a heat under its pins, the world's and the review queue's, takes
+ * the same definitions through `layers.ts`, which adds the cross-fade.
  * Declarations only, and at the bottom of the import graph: `layers.ts` imports
- * this file and never the other way, so neither map's own additions can leak
- * into the other's.
+ * this file and never the other way.
  */
 
 import type { CircleLayerSpecification, ExpressionSpecification } from 'maplibre-gl';
@@ -46,9 +38,7 @@ const MINOR: ExpressionSpecification = ['==', ['get', 'minor'], true];
 
 /**
  * One pin per place, until the place is drawn as its outline or line
- * (`UNTIL_ITS_GROUND`, `groundLayers.ts`). The source as Map mode holds it never
- * produces an aggregate feature, and Discover, whose source clusters, adds the
- * not-a-cluster test itself as its declared difference.
+ * (`UNTIL_ITS_GROUND`, `groundLayers.ts`).
  */
 export const sceneMarkerLayer: CircleLayerSpecification = {
   id: LAYER_MARKERS,
@@ -118,9 +108,7 @@ export const sceneHighlightPointLayer: CircleLayerSpecification = {
 };
 
 /**
- * The hover: a soft blue glow and a ring over it. Both radii are read off the
- * feature first, so a ring can be sized to sit outside a bubble it surrounds
- * (`buildSizedRing`); a plain point is ringed at the defaults. A ring at the pin
+ * The hover: a soft blue glow and a ring over it. A ring at the pin
  * of a place standing on its outline or line goes where its pin goes, as the
  * selection's does (#2772): from there the hovered ground is drawn stronger
  * instead (`groundLayers.ts`).
@@ -132,7 +120,7 @@ export const sceneHoverGlowLayer: CircleLayerSpecification = {
   filter: UNTIL_ITS_GROUND,
   paint: {
     'circle-color': HOVERED_PLACE,
-    'circle-radius': ['coalesce', ['get', 'hoverRadius'], 24],
+    'circle-radius': 24,
     'circle-opacity': 0.18,
     'circle-blur': 0.6,
   },
@@ -145,24 +133,12 @@ export const sceneHoverRingLayer: CircleLayerSpecification = {
   filter: UNTIL_ITS_GROUND,
   paint: {
     'circle-color': 'transparent',
-    'circle-radius': ['coalesce', ['get', 'ringRadius'], 18],
+    'circle-radius': 18,
     'circle-stroke-width': 3,
     'circle-stroke-color': HOVERED_PLACE,
     'circle-stroke-opacity': 1,
   },
 };
-
-/** A pin's layers, bottom to top. */
-export const SCENE_MARKER_ORDER = [sceneMarkerLayer] as const;
-
-/**
- * What is painted over the pins, bottom to top: the selection, then the hover.
- * The hover is on top because it answers the pointer, which can be over a
- * selected place as well as over a pin. Both maps add these in this order.
- */
-export const SCENE_OVERLAY_ORDER = [
-  sceneHighlightRingLayer, sceneHighlightPointLayer, sceneHoverGlowLayer, sceneHoverRingLayer,
-] as const;
 
 // ── Data ──
 
@@ -172,21 +148,6 @@ export const SCENE_OVERLAY_ORDER = [
  * clears it, and identical literals are things to keep in step for no gain.
  */
 export const EMPTY_FC: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] };
-
-/**
- * A ring sized to sit just outside a drawn circle of `radius` pixels — a
- * cluster bubble, which is bigger than the default ring and would swallow it.
- */
-export function buildSizedRing(
-  coordinates: [number, number],
-  radius: number,
-): GeoJSON.Feature<GeoJSON.Point> {
-  return {
-    type: 'Feature',
-    geometry: { type: 'Point', coordinates },
-    properties: { hoverRadius: radius + 10, ringRadius: radius + 4 },
-  };
-}
 
 /**
  * A point a ring is drawn at, and for the pin of a place standing on its
@@ -199,28 +160,23 @@ export interface RingPoint {
 
 /**
  * The ring's payload: points that carry nothing but the zoom a grounded pin
- * gives way at — the hover layers paint a plain point by geometry alone — then
- * any rings sized to a bubble. Every writer on both maps goes through here, so
- * a property the layers start reading is added once rather than at literals the
- * compiler cannot connect.
+ * gives way at, since the hover layers paint a plain point by geometry alone.
+ * Every writer goes through here, so a property the layers start reading is
+ * added once rather than at literals the compiler cannot connect.
  */
 export function buildPointsHoverData(
   points: ReadonlyArray<[number, number] | RingPoint>,
-  sizedRings: ReadonlyArray<GeoJSON.Feature<GeoJSON.Point>> = [],
 ): GeoJSON.FeatureCollection {
   return {
     type: 'FeatureCollection',
-    features: [
-      ...points.map(point => {
-        const { coordinates, untilZoom } = Array.isArray(point) ? { coordinates: point, untilZoom: undefined } : point;
-        return {
-          type: 'Feature' as const,
-          geometry: { type: 'Point' as const, coordinates },
-          properties: untilZoom != null ? { untilZoom } : {},
-        };
-      }),
-      ...sizedRings,
-    ],
+    features: points.map(point => {
+      const { coordinates, untilZoom } = Array.isArray(point) ? { coordinates: point, untilZoom: undefined } : point;
+      return {
+        type: 'Feature' as const,
+        geometry: { type: 'Point' as const, coordinates },
+        properties: untilZoom != null ? { untilZoom } : {},
+      };
+    }),
   };
 }
 
@@ -236,7 +192,7 @@ export function buildPointHoverData(coords: [number, number]): GeoJSON.FeatureCo
  * for the pin of a place standing on its outline or line, the zoom from which
  * the place is drawn as that ground and the dot goes (#2763).
  */
-export interface HighlightPlace {
+interface HighlightPlace {
   coordinates: [number, number];
   locationId: number | null;
   name: string | null;
@@ -247,7 +203,7 @@ export interface HighlightPlace {
  * The dot of a selected place standing on its outline or line: at its pin, the
  * point the database put on its ground, and only while the pin is drawn, so
  * the ground marks the selection from its zoom on. It stands for no one place
- * and is called nothing of its own. Both maps mark such a place through here.
+ * and is called nothing of its own.
  */
 export function groundPinPlace(ground: Pick<HeldGround, 'pin' | 'shape_min_zoom' | 'geometry'>): HighlightPlace {
   // Until its outline or line is read the place is its pin at every zoom
@@ -278,19 +234,6 @@ export function buildHighlightData(places: ReadonlyArray<HighlightPlace>): GeoJS
 }
 
 /**
- * Whether a feature of the markers source is a pin of this object: the place it
- * opens, or another object that lists the same point (`MarkerData.experienceIds`),
- * as Seville's World Heritage site lists Seville Cathedral's.
- */
-export function featureShowsExperience(
-  properties: GeoJSON.GeoJsonProperties | undefined, experienceId: number,
-): boolean {
-  if (properties?.experienceId === experienceId) return true;
-  const also = properties?.alsoOf;
-  return typeof also === 'string' && also.split(',').includes(String(experienceId));
-}
-
-/**
  * The markers source's payload: one feature per pin the builder made
  * (`buildExperienceMarkers`).
  */
@@ -318,10 +261,6 @@ export function buildMarkerFeatures(
         // marker, and nothing reads a property by that name — the handlers ask
         // for `experienceId`/`locationId`, the hover card for the names.
         experienceId: m.experienceId,
-        // The other objects that list the point, comma-joined, since a feature's
-        // property comes back from `queryRenderedFeatures` as a scalar
-        // (`featureShowsExperience`). Absent on the pin of one object.
-        ...(m.experienceIds.length > 1 ? { alsoOf: m.experienceIds.slice(1).join(',') } : {}),
         locationId: m.locationId,
         name: m.locationName || m.experience.name,
         experienceName: m.experience.name,

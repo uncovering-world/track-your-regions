@@ -3478,7 +3478,7 @@ export interface PastRegionCountsBody {
 export type RegionExperienceCountKindCounts = {[key: string]: number};
 
 /**
- * A region's counts per kind, for Discover's tree.
+ * A region's counts per kind.
  */
 export interface RegionExperienceCount {
   /**
@@ -4505,7 +4505,7 @@ export type ExperienceDetailPartOf = {
   places: number | null;
   /** Whether the whole reads a "k of N" over the places its list names, as a World Heritage serial site does, so the line counts them (#2125, #3073). A whole a Wikidata statement or a curator makes, as the marketplace of Bremen with its Roland, is named without a count. */
   listed: boolean;
-  /** The kind the whole is shown under, which a link to it in Discover needs. */
+  /** The kind the whole is shown under, null where it is shown under none. */
   kind_id: number | null;
   /** The regions a link to the whole is built from (ADR-0042). */
   regions: ExperienceRegionRef[];
@@ -4534,7 +4534,7 @@ export type ExperienceDetailLiesWithinItem = {
   square: boolean;
   /** How the place lies in it: its pin, its own outline or its own line inside the other's outline. */
   basis: ExperienceDetailLiesWithinItemBasis;
-  /** The kind it is shown under, which a link to it in Discover needs. */
+  /** The kind it is shown under, null where it is shown under none. */
   kind_id: number | null;
   /** The regions a link to it is built from (ADR-0042). */
   regions: ExperienceRegionRef[];
@@ -4549,7 +4549,7 @@ export type ExperienceDetailHoldsWithinItem = {
      */
   id: number;
   name: string;
-  /** The kind it is shown under, which a link to it in Discover needs. */
+  /** The kind it is shown under, null where it is shown under none. */
   kind_id: number | null;
   /** The regions a link to it is built from (ADR-0042). */
   regions: ExperienceRegionRef[];
@@ -5755,7 +5755,7 @@ export interface LinkedPlace {
      */
   id: number;
   name: string;
-  /** The kind the place is shown under, which Discover's address needs. */
+  /** The kind the place is shown under, null where it is shown under none. */
   kind_id: number | null;
   regions: ExperienceRegionRef[];
 }
@@ -7377,7 +7377,7 @@ export interface ShownAt {
      */
   id: number;
   name: string;
-  /** The kind the place is shown under, which Discover's address needs. */
+  /** The kind the place is shown under, null where it is shown under none. */
   kind_id: number | null;
   regions: ExperienceRegionRef[];
   /**

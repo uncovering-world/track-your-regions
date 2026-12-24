@@ -31,7 +31,7 @@ export function Search() {
   const [query, setQuery] = useState('');
   const debouncedQuery = useDebouncedValue(query, 300);
   const { selectedWorldView, isCustomWorldView, setSelectedDivision, setSelectedRegion } = useNavigation();
-  const { address, go } = useAppAddress();
+  const { go } = useAppAddress();
 
   // Search divisions (GADM worldview)
   const { data: divisionResults = [], isLoading: divisionsLoading } = useQuery({
@@ -102,7 +102,6 @@ export function Search() {
   const handleSelectExperience = useCallback(
     (result: ExperienceSearchResult, region: ExperienceRegionRef) => {
       go({
-        mode: address?.mode ?? 'map',
         worldViewId: region.world_view_id,
         regionId: region.id,
         experienceId: result.id,
@@ -111,7 +110,7 @@ export function Search() {
       }, { names: { region: region.name, experience: result.name } });
       setQuery('');
     },
-    [address?.mode, go],
+    [go],
   );
 
   /** The default world view owns no regions, so nothing is openable under it. */

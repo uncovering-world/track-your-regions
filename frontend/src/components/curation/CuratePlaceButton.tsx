@@ -1,6 +1,6 @@
 /**
  * A place a review card names, opened in its curation dialog (#2293): the
- * same dialog Map mode and Discover open, for a published place and a waiting
+ * same dialog the place's page opens, for a published place and a waiting
  * arrival alike.
  *
  * A curator reading a card often sees what is wrong with the place itself, a

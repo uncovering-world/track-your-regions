@@ -2,8 +2,7 @@ import type { RegionVisitHow, VisitedStatus, WholeProgress } from '@tyr/shared/v
 import { formatApproximateDate, type ApproximateDay } from '../../utils/dateFormat';
 
 /**
- * What a place's own visit button reads, in Map mode's card and Discover's
- * panel alike (#2120). It is a place of no parts, so it is visited or not.
+ * What a place's own visit button reads (#2120). It is a place of no parts, so it is visited or not.
  */
 export const VISIT_BUTTON_LABEL: Record<VisitedStatus, string> = {
   not_visited: 'I was here',
@@ -55,7 +54,7 @@ export function placesCount(total: number): VisitCount {
 }
 
 /**
- * A whole's count (ADR-0206), one wording for Map mode's row, Discover's card,
+ * A whole's count (ADR-0206), one wording for the list's row,
  * the open card's visit chip and its list of places: `leafCount` is the row's
  * `leaf_count`, `progress` the traveller's entry in the visit read, absent for a
  * whole they have not been to. The Struve Geodetic Arc reads "1 of 34" after
@@ -81,7 +80,7 @@ export function wholeCountLabel(
 }
 
 /**
- * The count on a place's open card, in Map mode and Discover alike: none for
+ * The count on a place's open card: none for
  * a work cast more than once, seen at any one cast (ADR-0232 decision 4); a
  * whole's over its leaves, from the visit read; and over its points for any
  * other place shown at more than one.

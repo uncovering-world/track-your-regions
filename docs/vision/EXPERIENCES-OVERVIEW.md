@@ -114,9 +114,7 @@ Typing is live where a kind has types (cultural/natural/mixed for World Heritage
 
 **Numbers**: 466 multi-location experiences with 6,519 individual locations (mostly UNESCO serial nominations). The same fame threshold decides both halves of the museum significance model: 326 works clear it, and the 100 museums holding at least one make up the kind — the global highlights list and region-scoped highlight browsing are planned.
 
-**Browsing**: two complementary views:
-- **Map mode** — select a region, see experiences grouped by kind below. Hover a marker for a preview card
-- **Discover mode** — tree-based navigation with breadcrumbs, map + card list side by side, slide-in detail panel
+**Browsing**: the map fills the screen, and one panel beside it lists a region's regions or its places, of every kind or of one. Hover a marker for a preview card, open a place to read its page in the panel.
 
 **Curation**: curators reject bad assignments, edit metadata, add missing treasures, and create new experiences with AI-assisted lookup. See [`experiences.md`](../tech/experiences.md) for implementation details.
 

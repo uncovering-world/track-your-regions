@@ -1,5 +1,5 @@
 /**
- * Map mode's "See it in 2009" (#3044): offered only where the open region's
+ * "See it in 2009" on a place's page (#3044): offered only where the open region's
  * list as of the year draws the place at its old site, and flown to once that
  * list holds the row.
  */

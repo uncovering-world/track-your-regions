@@ -16,8 +16,7 @@
  * (`subjectLineParts`). A line with a role is never folded, since folding
  * would cut a group from its role.
  *
- * One line for Map mode's expanded row and Discover's detail panel, so a place
- * says the same thing on both. Each subject is a link to its English Wikipedia
+ * Each subject is a link to its English Wikipedia
  * article where it has one, and its name alone where it has none. Every
  * address passes `safeHref` where it meets the DOM: a run writes the article
  * through no request schema. Nothing where the place names no one.
@@ -32,9 +31,8 @@ import { safeHref } from '../../utils/safeHref';
 /** How many names a folded line shows. A list one longer is shown whole, since "and 1 more" hides nothing. */
 export const SHOWN_FOLDED = 4;
 
-export function CommemoratesLine({ subjects, mb = 1.5, word = 'Commemorates' }: {
+export function CommemoratesLine({ subjects, word = 'Commemorates' }: {
   subjects: readonly CommemoratedSubject[] | null | undefined;
-  mb?: number;
   /** What the line says the place does with them. */
   word?: 'Commemorates' | 'Depicts';
 }) {
@@ -43,7 +41,7 @@ export function CommemoratesLine({ subjects, mb = 1.5, word = 'Commemorates' }: 
   const folded = !open && !subjects.some(subject => subject.role) && subjects.length > SHOWN_FOLDED + 1;
   const shown = folded ? subjects.slice(0, SHOWN_FOLDED) : subjects;
   return (
-    <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb }}>
+    <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.5 }}>
       {`${word}: `}
       {subjectLineParts(shown).map((part, i) => {
         if ('text' in part) return <Fragment key={`text-${i}`}>{part.text}</Fragment>;

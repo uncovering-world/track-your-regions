@@ -1,5 +1,5 @@
 /**
- * Map mode's frame is read in the dark theme (#2774).
+ * The map screen's frame is read in the dark theme (#2774).
  *
  * The list's folded rows, the map's attribution and the outline's credit, which
  * ADR-0059 decision 3 asks to be read without a click. Each surface here is rendered in both themes and its words are held to

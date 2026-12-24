@@ -241,7 +241,7 @@ describe('ReviewQueue', () => {
 
     // And the object's own caches, not only the queue's. An override makes the
     // row visible and publishes what arrived under it, so every other surface
-    // reading `['experience', id]` — Discover, `CurationDialog`, the page the
+    // reading `['experience', id]` — `CurationDialog`, the page the
     // curator may have just opened from this card — is now stale for as long as
     // the global 60s `staleTime` lasts. `docs/tech/experiences.md` described
     // this as what every card here does when it was true of one of them.

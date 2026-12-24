@@ -57,8 +57,8 @@ describe('parsePlaywrightResults', () => {
     const result = parsePlaywrightResults(
       report({
         specs: [
-          { title: 'map mode can open and close region explore panel', status: 'expected' },
-          { title: 'discover mode opens source workflow from region source tag', status: 'expected' },
+          { title: 'the panel of a region lists its places', status: 'expected' },
+          { title: 'a kind chosen on the map holds in a region', status: 'expected' },
         ],
         stats: { expected: 2 },
       }),
@@ -78,8 +78,8 @@ describe('parsePlaywrightResults', () => {
     const result = parsePlaywrightResults(
       report({
         specs: [
-          { title: 'map mode can open and close region explore panel', status: 'flaky' },
-          { title: 'discover mode opens source workflow from region source tag', status: 'expected' },
+          { title: 'the panel of a region lists its places', status: 'flaky' },
+          { title: 'a kind chosen on the map holds in a region', status: 'expected' },
         ],
         stats: { expected: 1, flaky: 1 },
       }),
@@ -88,7 +88,7 @@ describe('parsePlaywrightResults', () => {
     expect(result.ok).toBe(true);
     expect(result).toMatchObject({ total: 2, passed: 1, flaky: 1, failed: 0 });
     expect(result.flakyCases).toEqual([
-      `frontend/tests/e2e/${SPEC_FILE} :: Explore Workflows @smoke > map mode can open and close region explore panel`,
+      `frontend/tests/e2e/${SPEC_FILE} :: Explore Workflows @smoke > the panel of a region lists its places`,
     ]);
   });
 
@@ -96,8 +96,8 @@ describe('parsePlaywrightResults', () => {
     const result = parsePlaywrightResults(
       report({
         specs: [
-          { title: 'map mode can open and close region explore panel', status: 'unexpected' },
-          { title: 'discover mode opens source workflow from region source tag', status: 'flaky' },
+          { title: 'the panel of a region lists its places', status: 'unexpected' },
+          { title: 'a kind chosen on the map holds in a region', status: 'flaky' },
         ],
         stats: { expected: 0, unexpected: 1, flaky: 1 },
       }),
@@ -112,7 +112,7 @@ describe('parsePlaywrightResults', () => {
   it('fails a run where nothing actually ran', () => {
     const result = parsePlaywrightResults(
       report({
-        specs: [{ title: 'map mode can open and close region explore panel', status: 'skipped' }],
+        specs: [{ title: 'the panel of a region lists its places', status: 'skipped' }],
         stats: { skipped: 1 },
       }),
     );

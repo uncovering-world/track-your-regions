@@ -17,8 +17,8 @@
  * A maker held by attribution says so after the name, outside its link: "Sōami
  * (attributed)" at Shōren-in (ADR-0320).
  *
- * On the Map mode and Discover cards only: a hover card is a glance, and who
- * made a place is not glance information.
+ * On the place's page only: a hover card is a glance, and who made a place is
+ * not glance information.
  */
 
 import { Fragment } from 'react';

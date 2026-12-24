@@ -41,7 +41,7 @@ export interface GoOptions {
  * address parsed from the *previous* URL while the bar already reads the new
  * one. A handler firing there and spreading its rendered `address` would build
  * on the stale one and undo the write that just landed. The functional form is
- * handed the latest instead, so "the same place, in Discover" means that
+ * handed the latest instead, so "the same place, of this kind" means that
  * whenever it is asked. It answers null where the latest address leaves it
  * nothing to write: a correction meant for a place the reader has since left
  * (#2257).
@@ -53,8 +53,8 @@ export type GoTarget = AppAddress | ((current: AppAddress) => AppAddress | null)
  * (#2308). Every instance of the hook writes through one `go` of its own, and a
  * write moves the router's location only once React renders it; kept per
  * instance, the latest address of one instance lagged another's write, and a
- * relative write through it put back the address the other had just left (the
- * header's switch to Discover undone by the slug correction).
+ * relative write through it put back the address the other had just left (a
+ * chosen kind undone by the slug correction).
  */
 interface LatestAddress {
   /** What `go` last wrote, ahead of what any render is holding (`GoTarget`). */

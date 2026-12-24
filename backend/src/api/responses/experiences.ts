@@ -683,7 +683,7 @@ export const ExperienceDetail = z.strictObject({
       + ' line counts them (#2125, #3073). A whole a Wikidata statement or a curator makes, as the marketplace of Bremen'
       + ' with its Roland, is named without a count.',
     ),
-    kind_id: z.number().int().nullable().describe('The kind the whole is shown under, which a link to it in Discover needs.'),
+    kind_id: z.number().int().nullable().describe('The kind the whole is shown under, null where it is shown under none.'),
     regions: z.array(ExperienceRegionRef).describe('The regions a link to the whole is built from (ADR-0042).'),
   }).nullable()
     .describe('The site this place is a part of (ADR-0100): the Temple of Karnak of Ancient Thebes. A part with no kind of its own is shown under its whole\'s kind.'),
@@ -701,7 +701,7 @@ export const ExperienceDetail = z.strictObject({
     basis: z.enum(['point', 'outline', 'line']).describe(
       'How the place lies in it: its pin, its own outline or its own line inside the other\'s outline.',
     ),
-    kind_id: z.number().int().nullable().describe('The kind it is shown under, which a link to it in Discover needs.'),
+    kind_id: z.number().int().nullable().describe('The kind it is shown under, null where it is shown under none.'),
     regions: z.array(ExperienceRegionRef).describe('The regions a link to it is built from (ADR-0042).'),
     may_refuse: z.boolean().describe(
       'Whether the caller may say the place is not within it (POST /api/experiences/{id}/lies-within/{outerId}/refuse):'
@@ -714,7 +714,7 @@ export const ExperienceDetail = z.strictObject({
   holds_within: z.array(z.strictObject({
     id: z.number().int(),
     name: z.string(),
-    kind_id: z.number().int().nullable().describe('The kind it is shown under, which a link to it in Discover needs.'),
+    kind_id: z.number().int().nullable().describe('The kind it is shown under, null where it is shown under none.'),
     regions: z.array(ExperienceRegionRef).describe('The regions a link to it is built from (ADR-0042).'),
   })).describe(
     'The places that lie within this one, by name (#2125): Palace Square holds the Alexander Column. None of them is'
@@ -798,7 +798,7 @@ export type ExperienceKinds = z.infer<typeof ExperienceKinds>;
 export const LinkedPlace = z.strictObject({
   id: z.number().int(),
   name: z.string(),
-  kind_id: z.number().int().nullable().describe("The kind the place is shown under, which Discover's address needs."),
+  kind_id: z.number().int().nullable().describe('The kind the place is shown under, null where it is shown under none.'),
   regions: z.array(ExperienceRegionRef),
 }).describe('A place another card names, with the regions a link to it is built from (ADR-0042).');
 export type LinkedPlace = z.infer<typeof LinkedPlace>;
@@ -900,7 +900,7 @@ export const RegionExperienceCount = z.strictObject({
   region_color: z.string().nullable(),
   has_subregions: z.boolean(),
   kind_counts: z.record(z.string(), z.number().int()).describe('How many places each kind counts here, keyed by kind id.'),
-}).describe("A region's counts per kind, for Discover's tree.");
+}).describe("A region's counts per kind.");
 export type RegionExperienceCount = z.infer<typeof RegionExperienceCount>;
 
 export const RegionExperienceCounts = z.array(RegionExperienceCount);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  inNameOrder, kindToOpenIn, mayBeFindOrigin, nameHolds, nameInKind, placeHasExtent, placeKindNames, shownInKind,
+  cardAsksFinds, inNameOrder, mayBeFindOrigin, nameHolds, nameInKind, placeKindNames, shownInKind,
 } from './placeKinds';
 
 /** The Capitoline Museums once merged: one place, offered in Art Museums and Archaeology. */
@@ -31,21 +31,6 @@ describe('a place in one of its kinds', () => {
   });
 });
 
-describe('the kind a card opens under when the address names none', () => {
-  it('is the row\'s own kind where the place is offered in it', () => {
-    expect(kindToOpenIn(CAPITOLINE)).toBe(2);
-  });
-
-  it('is another kind the place is offered in where its own is not', () => {
-    // Art Museums refused it; Archaeology still offers it.
-    expect(kindToOpenIn({ ...CAPITOLINE, kinds: CAPITOLINE.kinds.slice(1) })).toBe(5);
-  });
-
-  it('is none where the place is offered in no kind', () => {
-    expect(kindToOpenIn({ ...CAPITOLINE, kinds: [] })).toBeNull();
-  });
-});
-
 describe('the names a hover card gives a place (#1262)', () => {
   it('names every kind it is offered in, in display order', () => {
     expect(placeKindNames(CAPITOLINE)).toBe('Art Museums · Archaeology');
@@ -71,13 +56,14 @@ describe("whether a place's card reads a site's finds (#1262)", () => {
     ],
   };
 
-  it('reads them on the page of a place, which stands over every kind', () => {
-    expect(placeHasExtent(PANTHEON, true)).toBe(true);
+  it('reads them for a site in any of its kinds', () => {
+    expect(cardAsksFinds(PANTHEON)).toBe(true);
+    expect(cardAsksFinds({ ...PANTHEON, kinds: PANTHEON.kinds.slice(0, 1) })).toBe(false);
   });
 
-  it("reads only the row's own kind in a kind's row", () => {
-    expect(placeHasExtent(PANTHEON, false)).toBe(false);
-    expect(placeHasExtent({ ...PANTHEON, kind_id: 5, type: 'site' }, false)).toBe(true);
+  it('reads them for a place finds are linked to, whatever its kind', () => {
+    expect(cardAsksFinds({ kind_id: 1, type: 'cultural', finds_count: 3 })).toBe(true);
+    expect(cardAsksFinds({ kind_id: 1, type: 'cultural', finds_count: 0 })).toBe(false);
   });
 });
 

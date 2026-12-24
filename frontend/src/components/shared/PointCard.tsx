@@ -54,7 +54,7 @@ import { useReaderEdition } from './WikipediaArticleLink';
 import { PlaceSidesOnCard } from './PlaceSidesOnCard';
 
 /** The object the part belongs to, as the surface that opened the card knows it. */
-export interface PointCardObject {
+interface PointCardObject {
   id: number;
   name: string;
   image_url?: string | null;

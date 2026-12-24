@@ -28,11 +28,6 @@ import type { AppAddress } from '../utils/appUrl';
 import type { GoOptions, GoTarget } from './useAppAddress';
 import { queryKeys } from '../api/queryKeys';
 
-export interface SelectRegionOptions {
-  /** Discover's open kind list, written beside the region. */
-  kindId?: number | null;
-}
-
 interface AddressedRegionInput {
   address: AppAddress | null;
   go: (target: GoTarget, options?: GoOptions) => void;
@@ -198,10 +193,10 @@ export function useAddressedRegion({ address, go, isCustomWorldView, authLoading
 
   /**
    * A selection made in the app: the object now, the address with it. A new
-   * region is a new panel, so the card goes. On the map the kind chosen stays:
+   * region is a new panel, so the card goes. The kind chosen stays:
    * whoever looks at the world's World Heritage sites reads Italy's next.
    */
-  const setSelectedRegion = useCallback((region: Region | null, options?: SelectRegionOptions) => {
+  const setSelectedRegion = useCallback((region: Region | null) => {
     setSelectedRegionState(region);
     if (!region) setRegionBreadcrumbs([]);
     // A click outranks a restore still in flight. Built on the latest address,
@@ -212,7 +207,6 @@ export function useAddressedRegion({ address, go, isCustomWorldView, authLoading
       ...at,
       regionId: region?.id ?? null,
       experienceId: null,
-      kindId: options?.kindId ?? (at.mode === 'map' ? at.kindId : null),
     }), { names: { region: region?.name } });
   }, [go]);
 

@@ -13,7 +13,6 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { WholeProgress } from '@tyr/shared/visits';
 import { HoverProvider } from '../../hooks/useHoverContext';
 import { CardLocationList } from '../ExperienceList/CardLocationList';
-import { LocationsSection } from '../discover/LocationsSection';
 import { offersWholeTick } from './visitWords';
 import { WholeVisitAsk } from './WholeVisitAsk';
 import { WholeVisitButton } from './WholeVisitButton';
@@ -46,10 +45,10 @@ const place = (id: number, name: string, regionPath: string | null, isVisited = 
 
 /**
  * The Arc's open card: the whole's own tick where `offersWholeTick` offers it,
- * the line under it and the list of places, Map mode's or Discover's. A tick
+ * the line under it and the list of places, as the place's page draws it. A tick
  * on the whole reads "Some of 34 places", a tick on Rudi "1 of 34".
  */
-function Card({ list, startTicked = false }: { list: 'map' | 'discover'; startTicked?: boolean }) {
+function Card({ startTicked = false }: { startTicked?: boolean }) {
   const [ticked, setTicked] = useState(startTicked);
   const [rudi, setRudi] = useState(false);
   let progress: WholeProgress | undefined;
@@ -63,38 +62,18 @@ function Card({ list, startTicked = false }: { list: 'map' | 'discover'; startTi
         <WholeVisitButton experienceId={STRUVE} ticked={ticked} onToggle={() => setTicked(!ticked)} />
       )}
       <WholeVisitAsk experienceId={STRUVE} />
-      {list === 'map'
-        ? (
-          <CardLocationList
-            experienceId={STRUVE}
-            objectName="Struve Geodetic Arc"
-            inRegionLocs={[place(RUDI, 'Rudi', null, rudi)]}
-            outOfRegionLocs={[place(202, 'Fuglenes', 'Europe > Norway > Finnmark')]}
-            showCheckbox
-            isAuthenticated
-            inRegionVisitedCount={rudi ? 1 : 0}
-            onLocationHover={vi.fn()}
-            onLocationVisitedToggle={toggleRudi}
-            registerRef={vi.fn()}
-          />
-        )
-        : (
-          <LocationsSection
-            experienceId={STRUVE}
-            objectName="Struve Geodetic Arc"
-            locations={Array.from({ length: 34 }, (_, i) => ({
-              id: RUDI + i, name: i === 0 ? 'Rudi' : `Station ${i + 1}`, latitude: 48, longitude: 28, ordinal: i,
-              isVisited: i === 0 && rudi,
-            }))}
-            totalCount={34}
-            visitCount={null}
-            isAuthenticated
-            onMarkLocation={toggleRudi}
-            onUnmarkLocation={toggleRudi}
-            onMarkAll={vi.fn()}
-            onUnmarkAll={vi.fn()}
-          />
-        )}
+      <CardLocationList
+        experienceId={STRUVE}
+        objectName="Struve Geodetic Arc"
+        inRegionLocs={[place(RUDI, 'Rudi', null, rudi)]}
+        outOfRegionLocs={[place(202, 'Fuglenes', 'Europe > Norway > Finnmark')]}
+        showCheckbox
+        isAuthenticated
+        inRegionVisitedCount={rudi ? 1 : 0}
+        onLocationHover={vi.fn()}
+        onLocationVisitedToggle={toggleRudi}
+        registerRef={vi.fn()}
+      />
     </HoverProvider>
   );
 }
@@ -117,7 +96,7 @@ afterEach(() => { forgetWholeAsks(); });
 
 describe('the question after a whole is ticked as a whole', () => {
   it('asks which places once the tick is pressed, and not before', () => {
-    render(<Card list="map" />);
+    render(<Card />);
     expect(asked()).toBe(false);
 
     pressWholeTick();
@@ -127,7 +106,7 @@ describe('the question after a whole is ticked as a whole', () => {
   });
 
   it('brings the list of places into view, with the keyboard taken to it', () => {
-    render(<Card list="map" />);
+    render(<Card />);
     pressWholeTick();
 
     fireEvent.click(screen.getByRole('button', { name: 'Mark them in the list' }));
@@ -139,7 +118,7 @@ describe('the question after a whole is ticked as a whole', () => {
   });
 
   it("goes once a place is named, turning \"Some of 34 places\" into \"1 of 34\", and the whole's own tick stays to be taken back", () => {
-    render(<Card list="map" />);
+    render(<Card />);
     pressWholeTick();
 
     fireEvent.click(screen.getByRole('checkbox'));
@@ -153,7 +132,7 @@ describe('the question after a whole is ticked as a whole', () => {
   });
 
   it('offers the whole tick no more once a place is named and that tick is taken back', () => {
-    render(<Card list="map" />);
+    render(<Card />);
     pressWholeTick();
     fireEvent.click(screen.getByRole('checkbox'));
 
@@ -163,24 +142,24 @@ describe('the question after a whole is ticked as a whole', () => {
   });
 
   it('goes when the tick is taken back', () => {
-    render(<Card list="map" />);
+    render(<Card />);
     pressWholeTick();
     pressWholeTick();
     expect(asked()).toBe(false);
   });
 
   it('goes with the card, so a later open does not ask again', () => {
-    const view = render(<Card list="map" />);
+    const view = render(<Card />);
     pressWholeTick();
     view.unmount();
 
-    render(<Card list="map" startTicked />);
+    render(<Card startTicked />);
     expect(held).toEqual({ ticked: true, progress: { visited: null, total: 34 } });
     expect(asked()).toBe(false);
   });
 
   it('still offers a way to name them on a later open, until one is named', () => {
-    render(<Card list="map" startTicked />);
+    render(<Card startTicked />);
     expect(screen.queryByText('Which places were you at?')).toBeNull();
     expect(screen.queryByRole('button', { name: "I don't remember" })).toBeNull();
 
@@ -193,7 +172,7 @@ describe('the question after a whole is ticked as a whole', () => {
 
 describe('"I don\'t remember"', () => {
   it('closes the line and leaves the whole ticked, at "Some of 34 places"', () => {
-    render(<Card list="map" />);
+    render(<Card />);
     pressWholeTick();
 
     fireEvent.click(screen.getByRole('button', { name: "I don't remember" }));
@@ -202,7 +181,7 @@ describe('"I don\'t remember"', () => {
   });
 
   it('is kept for the session: the same whole ticked again does not ask, another whole still does', () => {
-    render(<Card list="map" />);
+    render(<Card />);
     pressWholeTick();
     fireEvent.click(screen.getByRole('button', { name: "I don't remember" }));
 
@@ -217,7 +196,7 @@ describe('"I don\'t remember"', () => {
   });
 
   it('is forgotten with the traveller', () => {
-    render(<Card list="map" />);
+    render(<Card />);
     pressWholeTick();
     fireEvent.click(screen.getByRole('button', { name: "I don't remember" }));
     pressWholeTick();
@@ -229,21 +208,9 @@ describe('"I don\'t remember"', () => {
 });
 
 describe("the list a whole's question reveals", () => {
-  it("in Discover, opens the folded section of the Arc's 34 places", () => {
-    render(<Card list="discover" />);
-    const header = screen.getByRole('button', { name: /Locations \(34\)/ });
-    expect(header.getAttribute('aria-expanded')).toBe('false');
-
-    pressWholeTick();
-    fireEvent.click(screen.getByRole('button', { name: 'Mark them in the list' }));
-    expect(header.getAttribute('aria-expanded')).toBe('true');
-    expect(scrolled).toHaveBeenCalledTimes(1);
-  });
-
   it("is the asking whole's only: another whole's question moves nothing here", () => {
-    render(<Card list="discover" />);
+    render(<Card />);
     act(() => revealPlaces(OTHER_WHOLE));
-    expect(screen.getByRole('button', { name: /Locations \(34\)/ }).getAttribute('aria-expanded')).toBe('false');
     expect(scrolled).not.toHaveBeenCalled();
   });
 });

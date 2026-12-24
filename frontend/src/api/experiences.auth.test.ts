@@ -8,7 +8,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
  * admin. A read sent without the token is therefore indistinguishable from a missing
  * region, and react-query stores the rejection as `data: undefined` rather than
  * surfacing it. The batch that fell into this returned nothing for every
- * experience in the region, and the open place (`PlacePage`) reported `0/N in
+ * experience in the region, and the open card reported `0/N in
  * region` for all of them: the count comes from the batch and the total falls
  * back to `experience.location_count`, so an absent answer reads on screen as a
  * confident, wrong zero.
@@ -91,7 +91,7 @@ describe('experience reads whose response depends on world-view visibility', () 
   it('sends the token when batch-fetching a region\'s locations', async () => {
     // The one the bug was found through: Europe on the Administrative world
     // view, every row showing 0/N.
-    await fetchRegionExperienceLocations(6737, { includeChildren: false });
+    await fetchRegionExperienceLocations(6737);
 
     expect(fetchSpy).toHaveBeenCalled();
     expect(authHeaderOf(fetchSpy.mock.calls[0])).toBe(`Bearer ${token}`);
@@ -120,14 +120,14 @@ describe('experience reads whose response depends on world-view visibility', () 
   it('sends the token when fetching a region\'s experiences', async () => {
     // Predates this sweep and was already authenticated; asserted so it stays
     // that way, since nothing else records why.
-    await fetchExperiencesByRegion(6737, { includeChildren: false });
+    await fetchExperiencesByRegion(6737, { limit: 100 });
 
     expect(authHeaderOf(fetchSpy.mock.calls[0])).toBe(`Bearer ${token}`);
   });
 
   it('sends the token when fetching region counts for a world view', async () => {
     // Its `worldViewId` is mandatory and is its scope, so every call on a hidden
-    // world view 404s — the Discover tree renders those counts.
+    // world view 404s, and the panel's region rows go without them.
     await fetchExperienceRegionCounts(5);
 
     expect(authHeaderOf(fetchSpy.mock.calls[0])).toBe(`Bearer ${token}`);
@@ -155,8 +155,8 @@ describe('the locations batch follows what the list is showing', () => {
     setAccessToken(null);
   });
 
-  it('asks for the region alone unless told otherwise, the sections\' points with it', async () => {
-    await fetchRegionExperienceLocations(6737, { includeChildren: false });
+  it('asks for the region alone', async () => {
+    await fetchRegionExperienceLocations(6737);
 
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     expect(String(fetchSpy.mock.calls[0][0])).toContain('includeChildren=false');

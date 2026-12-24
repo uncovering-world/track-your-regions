@@ -7,8 +7,7 @@
  * `docs/tech/development-guide.md`. This is the imperative half — MapLibre
  * listeners registered on the map object rather than rendered — and it is the
  * half that reads least like the rest of that file, which is a tree of
- * `<Source>`/`<Layer>`. Discover's map is the prior art: `useDiscoverMap` and
- * `useDiscoverHover` sit beside their component the same way.
+ * `<Source>`/`<Layer>`.
  *
  * The hook re-registers only when the map itself changes. Everything else it
  * needs is read through a ref at call time, because these listeners outlive

@@ -9,7 +9,7 @@ import type { Experience } from '../../api/experiences';
 const asked = vi.hoisted(() => ({ queries: [] as unknown[] }));
 vi.mock('../../hooks/useGroundsInView', () => ({
   GROUNDS_SETTLE_MS: 150,
-  useGroundShapes: (_regionId: number | null, _children: boolean, query: unknown) => {
+  useGroundShapes: (_regionId: number | null, query: unknown) => {
     asked.queries.push(query);
     return {};
   },

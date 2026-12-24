@@ -10,18 +10,17 @@ const WORKS = [{ id: 11, kind_ids: [2, 5] }, { id: 12, kind_ids: [2] }];
 
 describe('useWorkKinds (#1263)', () => {
   it('starts each card over: another place opened the same way gets its own choice', () => {
-    // The Capitoline Museums and, once merged, the Louvre: both in Art Museums
-    // and Archaeology, both opened from Archaeology's list.
+    // The Capitoline Museums and the Louvre: both in Art Museums and Archaeology.
     const { result, rerender } = renderHook(
-      ({ placeId }) => useWorkKinds(placeId, WORKS, KINDS, 5),
+      ({ placeId }) => useWorkKinds(placeId, WORKS, KINDS),
       { initialProps: { placeId: 6214 } },
     );
     act(() => result.current.toggle(2));
-    expect(result.current.shown).toHaveLength(2);
+    expect(result.current.shown.map(work => work.id)).toEqual([11]);
 
     rerender({ placeId: 6187 });
 
-    expect(result.current.shown.map(work => work.id)).toEqual([11]);
-    expect(result.current.chips.find(chip => chip.kind.kind_id === 2)?.selected).toBe(false);
+    expect(result.current.shown).toHaveLength(2);
+    expect(result.current.chips.every(chip => chip.selected)).toBe(true);
   });
 });

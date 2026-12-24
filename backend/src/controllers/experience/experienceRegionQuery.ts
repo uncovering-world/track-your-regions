@@ -286,7 +286,7 @@ export function buildRegionQueries(opts: {
   curateAs?: 'admin' | 'curator';
   /** The year the list is read as of, a traveller's own; today's catalogue where absent. */
   year?: number;
-  /** The one kind whose places are read, as Discover's list opens one (#3410); every kind's where absent. */
+  /** The one kind whose places are read (#3410); every kind's where absent. */
   kindId?: number;
   /** The view whose places are read, as a map zoomed into a region too large for one list asks (#3658); the whole region's where absent. */
   bbox?: Bbox;

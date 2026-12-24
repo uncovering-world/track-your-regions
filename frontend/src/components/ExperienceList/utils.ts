@@ -12,9 +12,7 @@ export const OUT_OF_REGION_INITIAL = 3;
  * Twenty is more than any card a reader meets in one look and far below the
  * serial sites that made this necessary: the Historic Centre of Saint Petersburg
  * carries 112 places, and mounting them all cost 432 ms and left the card's
- * hover trailing the pointer by several rows. Discover's panel virtualises the
- * same list; here the card's height is measured by the list's own virtualiser,
- * so a cap with a way past it is the shape that fits.
+ * hover trailing the pointer by several rows.
  */
 export const IN_REGION_INITIAL = 20;
 
@@ -46,7 +44,7 @@ export function resolveLocationColor(isLocationHovered: boolean, isVisited: bool
 const noneListedThen = (year: number): string => `None was listed here in ${year}. Those listed later are below.`;
 
 /**
- * The line above a kind's sections, both lists' (#2653): as of a past year, a
+ * The line above a kind's sections (#2653): as of a past year, a
  * kind that listed none of its places then and holds what was listed later
  * says so; otherwise none.
  */

@@ -152,7 +152,7 @@ export function PlacePage({
   // list is in the card the frame it opens.
   const { data: findsData } = useQuery({
     ...siteFindsQuery(experience.id),
-    enabled: cardAsksFinds(experience, true),
+    enabled: cardAsksFinds(experience),
   });
 
   // Use batch locations from parent + global isLocationVisited
@@ -209,7 +209,7 @@ export function PlacePage({
   const inRegionCount = inRegionLocs.length;
   const inRegionVisitedCount = inRegionLocs.filter(l => l.isVisited).length;
 
-  // The place's own state, the one read its row and Discover draw from (#2120).
+  // The place's own state, the one read its row draws from too (#2120).
   const visitedLocations = locationsWithRegionInfo.filter(l => l.isVisited).length;
   const { visitedStatusOf, progressOf } = useVisitedExperiences();
   const visitedStatus: VisitedStatus = visitedStatusOf(experience.id);
@@ -219,7 +219,7 @@ export function PlacePage({
   );
 
   const ready = useExperienceCardReady(
-    experience.id, experience.image_url, true, locationsResolved, cardAsksFinds(experience, true), listsPlaces ? regionId : undefined, cardWaits,
+    experience.id, experience.image_url, true, locationsResolved, cardAsksFinds(experience), listsPlaces ? regionId : undefined, cardWaits,
   );
   const detailsFailed = detailsQuery.isError;
   const placesFailed = listsPlaces && placesQuery.isError;
@@ -353,7 +353,6 @@ export function PlacePage({
           total={contentsData.total}
           noLonger={contentsData.noLonger}
           experienceId={experience.id}
-          kindId={null}
           placeKinds={experience.kinds}
           onCorrect={onCorrectWork}
         />

@@ -75,8 +75,8 @@ export function useWorldLayer(): WorldLayerState {
    */
   const active = isCustomWorldView && !selectedRegion && !regionPending;
 
-  // The same key the list and Discover read the kinds under, so the control
-  // costs no request of its own wherever one of them has already asked — and
+  // The same key every reader of the kinds has, so the control costs no
+  // request of its own wherever one of them has already asked — and
   // none at all for a reader who arrives at a region with no kind chosen, where
   // this layer is not drawn. These reads sit under `publicReadLimiter` beside the ones that draw
   // the list itself, so a request nobody needs is one the list may not make.

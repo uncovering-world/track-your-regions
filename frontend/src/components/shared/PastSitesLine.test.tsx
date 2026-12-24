@@ -45,20 +45,20 @@ describe('PastSitesLine', () => {
 
   it("offers no way back to today where today's list would not hold the place", () => {
     act(() => showYear(2005));
-    render(<PastSitesLine details={arch()} canSeeIn={seen => seen !== null} />);
+    render(<PastSitesLine details={arch()} onSeeIn={vi.fn()} canSeeIn={seen => seen !== null} />);
     expect(screen.getByText('Moved 7 km south in 2010.')).toBeInTheDocument();
     expect(screen.queryByRole('button')).toBeNull();
   });
 
   it('says where it stood as of a year after the move, as today', () => {
     act(() => showYear(2015));
-    render(<PastSitesLine details={arch()} />);
+    render(<PastSitesLine details={arch()} onSeeIn={vi.fn()} canSeeIn={() => false} />);
     expect(screen.getByText(/Stood 7 km north of here until 2010\./)).toBeInTheDocument();
   });
 
   it('gives a visitor who is not signed in the fact without the link', () => {
     auth.isAuthenticated = false;
-    render(<PastSitesLine details={arch()} />);
+    render(<PastSitesLine details={arch()} onSeeIn={vi.fn()} canSeeIn={() => false} />);
     expect(screen.getByText('Stood 7 km north of here until 2010.')).toBeInTheDocument();
     expect(screen.queryByRole('button')).toBeNull();
   });
@@ -67,7 +67,7 @@ describe('PastSitesLine', () => {
     render(<PastSitesLine details={arch([
       site(null, 1961, { longitude: 58.38, latitude: 37.9189 }),
       site(1961, 1989, { longitude: 58.4027, latitude: 37.8739 }),
-    ])} canSeeIn={() => true} />);
+    ])} onSeeIn={vi.fn()} canSeeIn={() => true} />);
     expect(screen.getAllByText(/^Stood/).map(line => line.textContent)).toEqual([
       'Stood 2 km east of here until 1989. See it in 1988',
       'Stood 5 km north of here until 1961. See it in 1960',
@@ -79,26 +79,26 @@ describe('PastSitesLine', () => {
     render(<PastSitesLine details={arch([
       site(null, 1961, { longitude: 58.38, latitude: 37.9189 }),
       site(1961, 1989, { longitude: 58.4527, latitude: 37.9189 }),
-    ])} />);
+    ])} onSeeIn={vi.fn()} canSeeIn={() => false} />);
     // Today's site is 5 km south of the first; the second, which it moved to in 1961, is 6 km east.
     expect(screen.getByText(/^Moved 6 km east in 1961\./)).toBeInTheDocument();
   });
 
   it('names an end stated as a decade as the decade, and shows the site in a year before it', () => {
     const decade = { ...site(1900, 1960), period: { ...site(1900, 1960).period, until: { ...day(1960), span: 'decade' as const } } };
-    render(<PastSitesLine details={arch([decade])} />);
+    render(<PastSitesLine details={arch([decade])} onSeeIn={vi.fn()} canSeeIn={() => false} />);
     expect(screen.getByText(/Stood 7 km north of here until the 1960s\./)).toBeInTheDocument();
     expect(seenInYear(decade)).not.toBeNull();
     expect(seenInYear(decade)!).toBeLessThan(1960);
   });
 
   it('draws nothing for a place that never moved', () => {
-    const { container } = render(<PastSitesLine details={arch([])} />);
+    const { container } = render(<PastSitesLine details={arch([])} onSeeIn={vi.fn()} canSeeIn={() => false} />);
     expect(container).toBeEmptyDOMElement();
   });
 
-  it('offers no year on a surface that cannot keep the card at the old site, such as Discover, and says the fact', () => {
-    render(<PastSitesLine details={arch()} />);
+  it('offers no year whose list would not draw the place at its old site, and says the fact', () => {
+    render(<PastSitesLine details={arch()} onSeeIn={vi.fn()} canSeeIn={() => false} />);
     expect(screen.getByText('Stood 7 km north of here until 2010.')).toBeInTheDocument();
     expect(screen.queryByRole('button')).toBeNull();
   });
@@ -107,7 +107,7 @@ describe('PastSitesLine', () => {
     // London's first Waterloo Bridge site, as a place that left it in 1900 would read.
     expect(seenInYear(site(1850, 1900))).toBeNull();
     expect(seenInYear(site(1850, 1902))).toBe(1901);
-    render(<PastSitesLine details={arch([site(1850, 1900)])} canSeeIn={() => true} />);
+    render(<PastSitesLine details={arch([site(1850, 1900)])} onSeeIn={vi.fn()} canSeeIn={() => true} />);
     expect(screen.getByText('Stood 7 km north of here until 1900.')).toBeInTheDocument();
     expect(screen.queryByRole('button')).toBeNull();
   });

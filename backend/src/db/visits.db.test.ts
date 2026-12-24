@@ -11,9 +11,8 @@ import { getRegionVisitStates } from '../controllers/user/visitedRegions.js';
 
 /**
  * A traveller's visit is one row on the place they ticked, and a whole is read
- * through its parts (#2120), against PostgreSQL. Map mode and Discover read
- * the same state, so a serial site with one of its three monasteries visited
- * reads visited in both, as Haghpat and Sanahin does (ADR-0206).
+ * through its parts (#2120), against PostgreSQL. A serial site with one
+ * of its three monasteries visited reads visited, as Haghpat and Sanahin does (ADR-0206).
  *
  * The fixture: a serial site (9431) of three parts with no kind of their own
  * (9432–9434), one of them also a museum holding a work, as Antwerp Cathedral
@@ -114,7 +113,7 @@ async function nestSite(): Promise<void> {
   await place(GRAND, 'A whole above the serial site (visits fixture)', true, null);
   await pool.query(`INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'curator')`, [GRAND, SITE]);
 }
-/** Map mode's and Discover's read: the fixture's places visited. */
+/** The traveller's own read: the fixture's places visited. */
 async function states(): Promise<number[]> {
   const answer = await getVisitedIds({ query: {}, caller: traveller() });
   return answer.visitedIds.filter(id => PLACES.includes(id)).sort();

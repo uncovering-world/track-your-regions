@@ -17,24 +17,20 @@ import { noteRemovedVisits, noteTicked, pinRowKey, workRowKey, writeOrigin } fro
 import { refusedVisit } from '../components/shared/visitRefusals';
 import type { VisitedStatus, WholeProgress } from '@tyr/shared/visits';
 
-/**
- * Hook for managing experience-level visited status (backward compatible)
- */
-export function useVisitedExperiences(kindId?: number) {
+/** The places the traveller has been to, and the tick and untick of one. */
+export function useVisitedExperiences() {
   const { isAuthenticated, user } = useAuth();
   const queryClient = useQueryClient();
 
-  // Fetch visited experience IDs
-  const { data, isLoading, refetch } = useQuery({
-    queryKey: queryKeys.visited.experiences(user?.id, kindId),
-    queryFn: () => fetchVisitedExperienceIds(kindId),
+  const { data } = useQuery({
+    queryKey: queryKeys.visited.experiences(user?.id),
+    queryFn: fetchVisitedExperienceIds,
     enabled: isAuthenticated,
     staleTime: 60000, // 1 minute
   });
 
   // Convert to Set for O(1) lookup. `visitedIds` holds the places visited, a
-  // whole once one place below it is (ADR-0206): one read, which Map mode and
-  // Discover both draw from.
+  // whole once one place below it is (ADR-0206).
   const visitedIdsSet = useMemo(() => {
     return new Set(data?.visitedIds || []);
   }, [data?.visitedIds]);
@@ -94,20 +90,14 @@ export function useVisitedExperiences(kindId?: number) {
   });
 
   return {
-    visitedIds: visitedIdsSet,
     visitedStatusOf,
     isWholeTicked,
     progressOf,
     countedFromOf,
-    visitedCount: data?.total || 0,
-    isLoading,
     /** The visits have been read, so nothing ticked means nothing visited. */
     isRead: data !== undefined,
-    refetch,
     markVisited: markVisitedMutation.mutate,
     unmarkVisited: unmarkVisitedMutation.mutate,
-    isMarking: markVisitedMutation.isPending,
-    isUnmarking: unmarkVisitedMutation.isPending,
   };
 }
 
@@ -116,17 +106,15 @@ export function useVisitedExperiences(kindId?: number) {
  * the object's own or one of its places', and its checkbox is a tick on that
  * place, read from the same visit read as every other tick. A whole visited
  * only through one of its places is visited and its own pin unticked
- * (`pinTickedIds`): the City of Graz after one house. `lineAt` is the row the
- * date offered after a tick stands under, where it is not the pin's own
- * (#2120): Discover's list row of the object.
+ * (`pinTickedIds`): the City of Graz after one house.
  */
-export function usePinVisits(lineAt?: number) {
+export function usePinVisits() {
   const { isAuthenticated, user } = useAuth();
   const queryClient = useQueryClient();
 
   const { data } = useQuery({
-    queryKey: queryKeys.visited.experiences(user?.id, undefined),
-    queryFn: () => fetchVisitedExperienceIds(),
+    queryKey: queryKeys.visited.experiences(user?.id),
+    queryFn: fetchVisitedExperienceIds,
     enabled: isAuthenticated,
     staleTime: 60000,
   });
@@ -139,7 +127,7 @@ export function usePinVisits(lineAt?: number) {
     onMutate: () => writeOrigin(user?.id, user?.createdAt),
     onError: refusedVisit('place'),
     onSuccess: (answer, placeId, origin) => {
-      noteTicked(lineAt ?? pinRowKey(placeId), answer.ticked, queryClient, origin);
+      noteTicked(pinRowKey(placeId), answer.ticked, queryClient, origin);
       invalidateVisitedStatus(queryClient);
     },
   });
@@ -186,8 +174,6 @@ export function usePinVisits(lineAt?: number) {
     untickPin: untickMutation.mutate,
     markAllPlaces: markAllMutation.mutate,
     unmarkAllPlaces: unmarkAllMutation.mutate,
-    isMarking: tickMutation.isPending || markAllMutation.isPending,
-    isUnmarking: untickMutation.isPending || unmarkAllMutation.isPending,
   };
 }
 
@@ -198,7 +184,7 @@ export function useViewedTreasures(experienceId?: number) {
   const { isAuthenticated, user } = useAuth();
   const queryClient = useQueryClient();
 
-  const { data, isLoading } = useQuery({
+  const { data } = useQuery({
     queryKey: queryKeys.visited.treasures(user?.id, experienceId),
     queryFn: () => fetchViewedTreasureIds(experienceId),
     enabled: isAuthenticated,
@@ -239,12 +225,8 @@ export function useViewedTreasures(experienceId?: number) {
 
   return {
     viewedIds,
-    viewedCount: viewedIds.size,
-    isLoading,
     markViewed: markViewedMutation.mutate,
     unmarkViewed: unmarkViewedMutation.mutate,
-    isMarking: markViewedMutation.isPending,
-    isUnmarking: unmarkViewedMutation.isPending,
   };
 }
 

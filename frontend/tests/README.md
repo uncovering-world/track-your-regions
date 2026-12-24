@@ -86,6 +86,5 @@ Every `test*` command now prints an explicit final report including:
 - `full`: complete E2E suite (includes smoke + broader scenarios)
 
 Current smoke scenarios:
-- Shell navigation (`Map` <-> `Discover`, sign-in dialog open/close)
-- Map explore workflow (select region, open/close explore panel)
-- Discover kind workflow (click a region's kind tag and load the experience view)
+- Shell navigation (a bare address opens the map, sign-in dialog open/close)
+- Explore workflow (a region's two lists, and a kind chosen on the map holding in a region)

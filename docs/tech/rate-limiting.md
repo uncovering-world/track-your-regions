@@ -61,9 +61,9 @@ pictures of its rows a portion at a time as it is scrolled (`useCardsAhead`), an
 a place a map's pin or a link opens asks for its own. A read is one statement over
 at most `PLACE_CARDS_MAX` ids.
 
-`groundsInViewLimiter` is the same for a region's map: both experience maps ask
-for the outlines and lines in view as the map comes to rest
-(`useGroundsInView`), once per whole zoom and per pan past the box they hold,
+`groundsInViewLimiter` is the same for a region's map, which asks
+for the outlines and lines in view as it comes to rest
+(`useGroundsInView`), once per whole zoom and per pan past the box it holds,
 the one read in a region view that moving the map drives. Under
 `publicReadLimiter` a reader zooming and panning would spend the reads the
 region's list and its cards need. Each answer is a statement of tens of

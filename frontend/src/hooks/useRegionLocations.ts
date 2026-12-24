@@ -2,9 +2,7 @@
  * Shared hook for batch-fetching all experience locations in a region.
  *
  * Replaces N+1 individual fetchExperienceLocations calls with a single
- * batch request. Map mode's markers and list read a region alone, and
- * Discover's view and detail panel read it with its descendants — see
- * `includeChildren` below.
+ * batch request, for the region alone, as its list is read.
  */
 
 import { useMemo } from 'react';
@@ -28,25 +26,12 @@ import { queryKeys } from '../api/queryKeys';
  * aborted navigation — produces the same misleading chip unless the caller can
  * tell "no locations here" from "no answer yet".
  */
-export function useRegionLocations(
-  regionId: number | null,
-  /**
-   * Must match the list the caller draws. Map mode reads a region without its
-   * descendants and so defaults to `false`; Discover reads a region *and* its
-   * descendants, and a batch fetched without them leaves every object assigned to
-   * a descendant — which is what a curator's hand assignment writes — with no
-   * places at all, drawn as a single stand-in pin.
-   */
-  includeChildren = false,
-) {
+export function useRegionLocations(regionId: number | null) {
   const { data, isError } = useQuery({
-    // `includeChildren` is part of the key: each answer is a different set,
-    // and sharing a cache entry would leave a row without its markers until the
-    // batch happened to be refetched. It holds the points of each kind's
-    // section too (ADR-0217 decision 7), which the map draws while the section
-    // is open.
-    queryKey: queryKeys.experiences.regionLocations(regionId, includeChildren),
-    queryFn: () => fetchRegionExperienceLocations(regionId!, { includeChildren }),
+    // It holds the points of each kind's section too (ADR-0217 decision 7),
+    // which the map draws while the section is open.
+    queryKey: queryKeys.experiences.regionLocations(regionId),
+    queryFn: () => fetchRegionExperienceLocations(regionId!),
     enabled: regionId != null,
     staleTime: 300_000, // 5 min — locations don't change often
   });

@@ -20,13 +20,11 @@ import { AppAddressProvider } from './hooks/useAppAddress';
 
 // The admin panel and the review queue are a signed-in admin's and curator's
 // screens, and the account page one a visitor opens rarely: route-level
-// chunks, so the visitor who opens the map downloads none of them (#643), nor
-// Discover, which is a chunk of its own for whoever opens it. A new admin or
-// curator screen goes under one of these routes, or is lazy where it mounts,
-// and lands in a chunk of its own.
+// chunks, so the visitor who opens the map downloads none of them (#643).
+// A new admin or curator screen goes under one of these routes, or is lazy
+// where it mounts, and lands in a chunk of its own.
 const AdminDashboard = lazyChunk(() => import('./components/admin/AdminDashboard').then(m => ({ default: m.AdminDashboard })));
 const ReviewPage = lazyChunk(() => import('./components/curation/ReviewPage').then(m => ({ default: m.ReviewPage })));
-const DiscoverPage = lazyChunk(() => import('./components/discover/DiscoverPage').then(m => ({ default: m.DiscoverPage })));
 const AccountPage = lazyChunk(() => import('./components/auth/AccountPage').then(m => ({ default: m.AccountPage })));
 // A letter's link opens these two, and nothing else on the site does.
 const FinishSignUpPage = lazyChunk(() => import('./components/auth/FinishSignUpPage').then(m => ({ default: m.FinishSignUpPage })));
@@ -65,7 +63,7 @@ function TextPage({ children }: { children: ReactNode }) {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100vh', overflow: 'auto' }}>
       <Header />
-      <ChunkBoundary key={pathname} fallback={<LoadingSpinner />}>{children}</ChunkBoundary>
+      <ChunkBoundary key={pathname} isPage fallback={<LoadingSpinner />}>{children}</ChunkBoundary>
       <SiteFooter />
     </Box>
   );
@@ -81,7 +79,7 @@ function AccountContent() {
 function Landing({ children }: { children: ReactNode }) {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-      <ChunkBoundary fallback={<LoadingSpinner />}>{children}</ChunkBoundary>
+      <ChunkBoundary isPage fallback={<LoadingSpinner />}>{children}</ChunkBoundary>
       <SiteFooter />
     </Box>
   );
@@ -110,23 +108,6 @@ function CurationReview() {
   return <TextPage><ReviewPage /></TextPage>;
 }
 
-function DiscoverContent() {
-  return (
-    <Box
-      sx={{
-        display: 'flex',
-        flexDirection: 'column',
-        height: '100vh',
-        overflow: 'hidden',
-      }}
-    >
-      <Header />
-      <ChunkBoundary isPage fallback={<LoadingSpinner />}><DiscoverPage /></ChunkBoundary>
-      <SiteFooter />
-    </Box>
-  );
-}
-
 /** Reads the global mode and creates a reactive MUI theme */
 function ThemedApp() {
   const { mode } = useAppTheme();
@@ -146,8 +127,7 @@ function ThemedApp() {
               <Route path="/account" element={<AccountContent />} />
               <Route path="/privacy" element={<TextPage><PrivacyPage PageLink={Link} /></TextPage>} />
               <Route path="/legal-notice" element={<TextPage><LegalNoticePage PageLink={Link} /></TextPage>} />
-              <Route path="/admin/*" element={<ChunkBoundary fallback={<LoadingSpinner />}><AdminDashboard footer={<SiteFooter sx={{ pt: 3 }} />} /></ChunkBoundary>} />
-              <Route path="/discover/*" element={<DiscoverContent />} />
+              <Route path="/admin/*" element={<ChunkBoundary isPage fallback={<LoadingSpinner />}><AdminDashboard footer={<SiteFooter sx={{ pt: 3 }} />} /></ChunkBoundary>} />
               <Route path="/review" element={<CurationReview />} />
               <Route path="/*" element={<MainContent />} />
             </Routes>

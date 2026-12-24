@@ -1,6 +1,6 @@
 /**
  * An area and a line drawn as what they are (ADR-0218 decision 5, #2652): the
- * source, the layers and the data both experience maps draw a place's ground
+ * source, the layers and the data the region's map draws a place's ground
  * from, beside the scene's pins (`scene.ts`).
  *
  * A place that stands on its own outline or line in place of a coordinate is a
@@ -26,7 +26,7 @@ import type { ExpressionSpecification, FillLayerSpecification, LineLayerSpecific
 import type { DrawnGround } from '../../api/experiences';
 import { GROUND, OPEN_CASING, OPEN_PLACE } from '../../theme/tokens';
 
-/** The source both maps draw a place's ground from. */
+/** The source a place's ground is drawn from. */
 export const SOURCE_GROUND = 'exp-ground';
 
 /**
@@ -263,7 +263,7 @@ export const groundSelectedLineLayer: LineLayerSpecification = {
 
 /**
  * A place's ground, bottom to top: the areas, the streets, then the open place.
- * Both maps add these before the pins, so a place standing on the edge of a
+ * The map adds these before the pins, so a place standing on the edge of a
  * square keeps its pin over the outline.
  */
 export const GROUND_ORDER = [

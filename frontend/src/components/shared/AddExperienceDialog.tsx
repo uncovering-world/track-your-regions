@@ -22,9 +22,6 @@
  * Creating a place and adding one each say why, picked from an addition's
  * reasons on the button that does it (#863); the region the dialog adds to is
  * the log entry's region.
- *
- * Used from both Map mode (ExperienceList) and Discover mode
- * (DiscoverExperienceView).
  */
 
 import { memo, useId, useState, useRef, useEffect } from 'react';

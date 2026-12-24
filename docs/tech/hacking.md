@@ -92,7 +92,7 @@ since a sample pays the full load's per-geometry steps for each row it keeps.
 - Sync shared utils: `backend/src/services/sync/wikidataUtils.ts` (SPARQL), `backend/src/services/sync/experienceUpsert.ts` (the object upsert and its membership), `backend/src/services/sync/syncUtils.ts` (single-location write, sync log)
 - Frontend map/navigation shell: `frontend/src/components/MainDisplay.tsx`
 - Frontend shared utils: `frontend/src/utils/` (kindColors, dateFormat, imageUrl, coordinateParser, mapUtils)
-- Discover UI: `frontend/src/components/discover/*`
+- The region's list and the open place: `frontend/src/components/ExperienceList/*`, `frontend/src/components/place/*`
 - World View editor: `frontend/src/components/WorldViewEditor/*`
 
 ## Common Change Patterns

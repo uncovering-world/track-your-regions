@@ -1,5 +1,5 @@
 /**
- * Map mode's answer to the card's "See it in 2009" (#3044). The list is the
+ * The answer to the card's "See it in 2009" (#3044). The list is the
  * open region's, so a year is offered only where that region's list as of the
  * year draws the place at its old site (`canSeeIn`): the Arch of Neutrality's
  * old site is in Ashgabat too, while London Bridge as of 1967 is in no region

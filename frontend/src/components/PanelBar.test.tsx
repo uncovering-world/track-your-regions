@@ -3,10 +3,9 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const held = vi.hoisted(() => ({ isCurator: false, mode: 'light', toggleMode: vi.fn(), goToMode: vi.fn(), navigate: vi.fn() }));
+const held = vi.hoisted(() => ({ isCurator: false, mode: 'light', toggleMode: vi.fn(), navigate: vi.fn() }));
 vi.mock('react-router', () => ({ useNavigate: () => held.navigate }));
 vi.mock('../hooks/useAuth', () => ({ useAuth: () => ({ isCurator: held.isCurator }) }));
-vi.mock('../hooks/useGoToMode', () => ({ useGoToMode: () => held.goToMode }));
 vi.mock('../theme', () => ({ useAppTheme: () => ({ mode: held.mode, toggleMode: held.toggleMode }) }));
 vi.mock('./auth/UserMenu', () => ({ UserMenu: () => null }));
 vi.mock('./Search', () => ({ Search: () => null }));
@@ -26,12 +25,9 @@ describe('PanelBar', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Track Your Regions' })).toBeInTheDocument();
   });
 
-  it('leads to Discover, taking the place on screen along, and changes the theme', () => {
+  it('changes the theme', () => {
     openMenu();
-    expect(screen.getAllByRole('menuitem').map(item => item.textContent)).toEqual(['Discover', 'Dark theme']);
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Discover' }));
-    expect(held.goToMode).toHaveBeenCalledWith('discover');
-    fireEvent.click(screen.getByRole('button', { name: 'Menu', hidden: true }));
+    expect(screen.getAllByRole('menuitem').map(item => item.textContent)).toEqual(['Dark theme']);
     fireEvent.click(screen.getByRole('menuitem', { name: 'Dark theme' }));
     expect(held.toggleMode).toHaveBeenCalledOnce();
   });

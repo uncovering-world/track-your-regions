@@ -414,9 +414,8 @@ components/
 │   ├── WorkTile.tsx
 │   ├── WorkDialog.tsx        ← one work, large, and the way to the next
 │   ├── VisitedStatusButton.tsx
-│   ├── TailRow.tsx           ← Discover's row for a crowded city's tail
 │   └── utils.ts
-├── place/                    ← the open place, over the region in Map mode's panel
+├── place/                    ← the open place, over the region in the map's panel
 │   ├── PlaceView.tsx         ← the way back, the scroller, the wait for the page's code
 │   ├── OpenPlace.tsx         ← the page, or a part's card in its place
 │   ├── placePageAhead.ts     ← fetches that code once a region is open
@@ -445,7 +444,6 @@ components/
 │   ├── useMapFeatureState.ts
 │   └── useMapInteractions.ts
 ├── shared/                   ← reusable across features (see shared-frontend-patterns.md)
-├── discover/                 ← Discover mode UI
 ├── WorldViewEditor/          ← admin world-view editing
 │   └── components/
 │       └── dialogs/
@@ -524,15 +522,14 @@ Hooks in `frontend/src/hooks/` are app-wide concerns shared across many componen
 | `useNavigation` | World views, divisions, breadcrumbs, tile version |
 | `useAuth` | Authentication state, login/logout |
 | `useExperienceContext` | Experiences, selection (read from the address), what the map is showing, what the reader chose to list |
-| `useGoToMode` | Goes to the map or to Discover with the place on screen; read by the map panel's bar and `Header` |
-| `useShownPlaces` | The places the reader asked to see of a region, the same for Map mode's list and its map |
-| `useHoverContext` | What the pointer is over — a store, not state, and read where it is drawn. Map mode's provider is mounted by `ExperienceProvider`, Discover's by `DiscoverPage` |
+| `useShownPlaces` | The places the reader asked to see of a region, the same for the list and the map |
+| `useKindCounts` | How many places of the kind shown each region of one level holds |
+| `useHoverContext` | What the pointer is over — a store, not state, and read where it is drawn. The provider is mounted by `ExperienceProvider` |
 | `useRegionHover` | Which region the pointer is over — the same store shape, mounted by `NavigationProvider`. As context state it re-rendered every `useNavigation` consumer per mouse move |
 | `useSeenWindowIds` | Which rows a windowed list's viewport has held, accumulated and flushed on a timer — what New-badge impressions may honestly report |
 | `useVisitedRegions` | Region visit tracking |
 | `useVisitedExperiences` | Experience visit tracking, mutations, over the calls in `api/visited.ts` |
-| `useDiscoverExperiences` | Discover mode queries |
-| `useRegionLocations` | Batch location fetching, the sections' places with the list's; takes `includeChildren` so the markers follow the list they belong to — it is part of the query key |
+| `useRegionLocations` | Batch location fetching, the sections' places with the list's |
 | `useNewBadgeImpressions` | Reports which "New" chips actually rendered, so the reader's personal window starts from a real impression |
 | `useEditForm` | A dialog's fields, what changed, what is sent (an emptied field as `''`), and a refusal's reasons on the fields they name — the form layer every data-editing dialog declares its fields to — the curation dialog, the new-place dialog's Create tab, the world view dialogs, the header's inline editors and the region dialog (ADR-0076). Its spec is the one statement of those rules |
 
@@ -544,8 +541,8 @@ Shared utilities live in `frontend/src/utils/`, one module per concern:
 
 | Module | Purpose |
 |--------|---------|
-| `appUrl.ts` | The URL grammar: parse, build, slugs, the legacy `?wv=` redirect. One module, with a round-trip test |
-| `kindColors.ts` | The colour of a place's kind, refined by its type for World Heritage (`experienceColors`), on Discover's cards and a curator's outline previews; never on a traveller's map |
+| `appUrl.ts` | The URL grammar: parse, build, slugs, the redirect of older forms. One module, with a round-trip test |
+| `kindColors.ts` | The colour of a place's kind where a surface tells kinds by it (`experienceColor`, refined by the type for World Heritage) |
 | `experienceTypes.ts` | The closed vocabulary of types per kind (`typeOptionsFor`), and which vocabulary a value is from (`typeVocabularyOf`) |
 | `dateFormat.ts` | Date/time formatting helpers |
 | `imageUrl.ts` | Thumbnail URL generation |
@@ -1357,7 +1354,7 @@ says what the rule did to them, before it merges (ADR-0308). `/lists-compare` ma
 | A source added, or read in another way | Houses of famous people read from weekly files |
 | How records are matched, merged or parted | A wrong Wikidata entry is taken off a World Heritage part |
 | Which name, type, date, point, picture or relation is shown | Sacré-Cœur becomes a church and is no chapel |
-| What a list offers, or a crowded city hides | Discover's lists for Europe show every place |
+| What a list offers, or a crowded city hides | Europe's list of one kind shows every place of it |
 
 A change of a screen, a refactoring that moves no row and a change of the lists themselves owe none.
 `npm run gates -- run stack` names the comparison from the files the branch touches, and
@@ -1486,7 +1483,7 @@ A screen that has an address and needs no sign-in takes one command, from `front
 
 ```bash
 npx playwright screenshot --channel=chrome --viewport-size=1280,800 --wait-for-timeout=6000 \
-  'http://localhost:5181/discover' <scratch>/after.png    # add --load-storage <file> for the dark theme
+  'http://localhost:5181/wv/2' <scratch>/after.png    # add --load-storage <file> for the dark theme
 ```
 
 The theme is kept in the browser's storage, so the file for the dark one holds

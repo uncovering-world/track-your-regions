@@ -22,13 +22,7 @@ interface ArtworksListProps {
   /** The works that left on a known day, for the folded section after the list (#2622). */
   noLonger?: NoLongerWork[];
   experienceId: number;
-  /**
-   * The kind of the list the place was opened from, which decides what its
-   * holdings are called and, for a place in several kinds, which kinds' works
-   * are listed; null for a place opened from every kind, which lists them all.
-   */
-  kindId?: number | null;
-  /** Every kind of the place; with two or more, the works are chosen by kind (#1263). */
+  /** Every kind of the place, which decides what its holdings are called; with two or more, the works are chosen by kind (#1263). */
   placeKinds?: WorkKind[];
   /** A curator's way into correcting one of these works (#731); absent for everyone else. */
   onCorrect?: (work: ExperienceTreasure) => void;
@@ -38,14 +32,14 @@ interface ArtworksListProps {
  * What a place holds, by its pictures (ADR-0314): the best known first and larger, then the
  * works without a picture by name. A work opens large, with everything the catalogue says of it.
  */
-export function ArtworksList({ contents, total, noLonger = [], experienceId, kindId, placeKinds, onCorrect }: ArtworksListProps) {
+export function ArtworksList({ contents, total, noLonger = [], experienceId, placeKinds, onCorrect }: ArtworksListProps) {
   const { isAuthenticated } = useAuth();
   const { viewedIds, markViewed, unmarkViewed } = useViewedTreasures(experienceId);
   const waits = useVisitWritePending();
   const [showsAll, setShowsAll] = useState(false);
   const [typed, setTyped] = useState('');
   const [openId, setOpenId] = useState<number | null>(null);
-  const { severalKinds, chips, shown, noun, toggle, shownLeft: left } = useWorkKinds(experienceId, contents, placeKinds, kindId ?? null, noLonger);
+  const { severalKinds, chips, shown, noun, toggle, shownLeft: left } = useWorkKinds(experienceId, contents, placeKinds, noLonger);
 
   const listed = severalKinds ? shown.length : total;
   // Of what is listed: a work ticked before it left is counted under "No longer here", not here.

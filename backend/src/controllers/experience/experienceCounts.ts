@@ -6,9 +6,9 @@
  *
  * - **A kind's count is of memberships.** "12 art museums in Italy" counts
  *   Cologne Cathedral's art-museum membership, not the cathedral: a place in
- *   two kinds is in both lists and counts once in each. The group header, the
- *   Discover pill, the source panel's number and the tree's per-kind counts
- *   are all this count.
+ *   two kinds is in both lists and counts once in each. The list's
+ *   choice of kinds, the source panel's number and the region rows' counts are
+ *   all this count.
  * - **A region's count is of places.** The total above a region's list is the
  *   cards it offers — a place, or a serial site counted once in every region
  *   that holds one of its locations — and Cologne Cathedral is in it once.

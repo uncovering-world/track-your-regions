@@ -1,7 +1,7 @@
 # Addresses — a place a visitor can send
 
-Every region, every experience card and every Discover list is a place, and a
-place has an address. This is the grammar the app reads and writes, where it is
+Every region and every place's page can be opened by a link, with the kind of
+place shown. This is the grammar the app reads and writes, where it is
 implemented, and the rules that keep it honest. The decision behind it is
 [ADR-0034](../decisions/0034-a-place-has-an-address.md); the issue is #644.
 
@@ -16,12 +16,8 @@ implemented, and the rules that keep it honest. The decision behind it is
 | `/wv/2/r/7200-aargau/e/418-prehistoric-pile-dwellings-around-the-alps/p/35268-riesi` | …that object's part, Riesi, open on its own card in the object's place (#1271): `p` names the part's place, 35268 |
 | `/wv/5?kind=5` | Map, no region: that kind's places across the whole world |
 | `/wv/5/r/6959-italy?kind=5` | Map, Italy: its places of that kind, listed and drawn |
-| `/discover` | Discover, the default world view — replaced at once by the first world view Discover can show, since the default owns no regions (#466) |
-| `/discover/wv/5` | Discover, world view 5, the tree at its root |
-| `/discover/wv/5/r/7100-malta` | Discover, the tree standing at Malta |
-| `/discover/wv/5/r/7100-malta?kind=1` | Discover, Malta's UNESCO list open, the tree at Malta's parent |
-| `/discover/wv/5/r/7100-malta/e/1234-stonehenge?kind=1` | …that list, with the card open |
-| `/?wv=5`, `/discover?wv=5` | The form links carried before #644 — honoured, then rewritten in place |
+| `/?wv=5` | An older form of `/wv/5`, rewritten in place |
+| `/discover`, `/discover/wv/5/r/7100-malta/e/1234?kind=1` | An older form of the same address without `/discover` (ADR-0314 decision 2), rewritten in place with its slugs and its kind |
 | `/review` | The curator's review feed, nothing narrowed — a page rather than a place; see § The review page |
 | `/review?sort=question&q=cologne&source=1,3&kind=held&region=6737&run=98&aside=show&row=waiting:126` | …that feed's whole working set: the order, the search, the `source`, `kind`, `region` and `run` filters, the set-aside batches shown, and the question open on the right — on the catalogue of 2026-09-07, Cologne Cathedral's held proposal from run 98 |
 | `/review?region=6737&row=waiting:126&view=map` | The same questions on a map instead of listed (#2477), framed on the region, with the card of the question open beside it — see § The review page |
@@ -35,33 +31,17 @@ Two rules decide where a piece of state goes:
   open card. Each names a resource, and a path is what a copied link is expected
   to mean.
 - **View state the visitor set deliberately is a query parameter** — today the
-  kind, `?kind=` (spelled `?cat=` until #819; the old spelling is still read, never written,
-  and only in Discover, which is the only surface that ever wrote it). A filter does not
-  identify a resource.
+  kind, `?kind=`. A `/discover` link may spell it `?cat=`, which is read there and
+  written nowhere. A filter does not identify a resource.
 
-**The kind is the one shown**, and `namesAKind` in `appUrl.ts` is the one rule both the parse
-and the build read. On the map it holds at every address: `/wv/5?kind=5` draws that kind across
+**The kind is the one shown**, and it holds at every address: `/wv/5?kind=5` draws that kind across
 the whole world (#910), `/wv/5/r/6737-europe?kind=5` lists and draws it in the region. It goes
 with the reader from the world to a region and on to the next (`useAddressedRegion`), and a link
-that names it opens the region on its places. A Discover card opens inside its kind's list, which
-is a list *of a region*, so there the kind is meaningful exactly where a region is named.
+that names it opens the region on its places.
 
 **A part belongs to its card** (#1271). `p` is read only under an `e`, and `go` drops it from any write that changes the card without naming a part — opening another card, closing one, a folded card moving to its survivor — so one object's part is never named under another's address. Opening and closing a part's card are pushes. `p` is the part's place id, the id its pin carries (ADR-0232 decision 3), never a stored point's. A link written while `p` named a point's id is read as a place id like any other (`PointCard`): it is dropped like any other part the object does not show, unless the object shows a place under that number, whose card it then opens, since points and places are counted apart and the address cannot tell which was meant. A part the object's own pins do not hold (withdrawn, unread, or another object's) is dropped with a replace once that read has answered, in silence like a missing card.
 
-`r` is *the region in question*. In Discover with a kind's list open it is the
-region whose list it is, and the tree stands at its parent — which is exactly
-the state a chip click produces, since chips sit on the rows of a level. Without
-a list open, the tree stands at the region itself.
-
-The default world view writes no segment: `/` and `/discover` are its addresses.
-Discover cannot show it — it lists a world view's regions, and the default is
-GADM's division tree, which owns none — so on Discover the reconciliation in
-`useNavigation` picks, follows and keeps a selection only among the custom world
-views while one exists (`worldViewsShownOn`, #466), and Discover's picker offers the same list (`worldViewsHere`): an admin opening `/discover`, or
-carrying the default in from the map, lands on `/discover/wv/5` with a
-`replace`, and `/discover/wv/1` reads as a world view the page cannot show. The
-map is unchanged — the default stays an admin's first pick there — and the
-place stays shared, so the map then shows the world view Discover chose.
+The default world view writes no segment: `/` is its address.
 GADM administrative divisions are **not** addressed at all — the built-in
 administrative hierarchy is admin-only and appears in no visitor surface (see
 ADR-0034 § Alternatives).
@@ -83,17 +63,16 @@ and nothing rests on it:
   written on the latest address `go` knows, and only while that address still
   names the object (`useAddressedRegion`, a function target that answers null
   otherwise, #2257): a name arriving after the reader's next step would
-  otherwise put back the address they just left, a closed Discover list among
-  them. The same hook's other two writes, a region selected in the app and an
+  otherwise put back the address they just left. The same hook's other two writes, a region selected in the app and an
   address degraded when its region is not there, build on the latest address
   too, and the degradation writes only while the address still names the
   region it asked for. The latest address is one for the whole app, not one
   per instance of the hook (`AppAddressProvider`, mounted inside the router in
-  `App.tsx`, #2308): the switch to Discover and the navigation
+  `App.tsx`, #2308): the choice of a kind and the navigation
   provider's slug correction write through two instances, and the second
   builds on the first even before React has rendered it. A card's slug is
   corrected the same way, on the latest address and only while it still names
-  the card (`useExperienceContext`, `useDiscoverExperiences`): a part's card
+  the card (`useExperienceContext`): a part's card
   drops a part its object does not hold from an effect that runs before the
   correction's, in the commit that brings the list, and a correction built on
   the address that render held would write the dropped part back.
@@ -104,10 +83,9 @@ and nothing rests on it:
 ## History: push what the visitor did, replace what the app corrected
 
 - **`push`** — selecting a region (from the list, the map, search, a breadcrumb),
-  opening or closing a card, opening or closing a Discover kind list,
-  switching world view from a picker, Map ↔ Discover. Back undoes
-  each of them.
-- **`replace`** — the legacy `?wv=` redirect, slug canonicalisation, and every
+  opening or closing a card, choosing a kind, switching world view from a
+  picker. Back undoes each of them.
+- **`replace`** — the redirect of an older form, slug canonicalisation, and every
   degradation below. None of these is a step the visitor took.
 - **Nothing on hover**, and nothing on a map movement (the viewport is not in the
   address; see § What is not addressed).
@@ -125,34 +103,23 @@ what exists, and nothing personal goes in a URL.
 |---|---|
 | A world view that is hidden or gone | The existing world-view reconciliation replaces it; the region and card go with it |
 | A region that 404s, or belongs to another world view | → the world view alone (`/wv/5`) |
-| A card the region's list does not hold — hidden, rejected, elsewhere, of another kind | The `e` segment is dropped, once the list has answered and no tail holds it, once the tail has answered: a place a crowded city leaves out of the list is kept and opens in its kind's tail (`experience-map-ui.md` § A crowded city's tail, #2224, #2236) |
+| A card the region's list does not hold — hidden, rejected, elsewhere | The `e` segment is dropped, once the list has answered and no tail holds it, once the tail has answered: a place a crowded city leaves out of the list is kept and opens in its kind's tail (`experience-map-ui.md` § A crowded city's tail, #2224, #2236) |
 | A part its card's object does not hold — withdrawn, unread, another object's, or a stored point's id from before `p` named a place (#1271, #2652) | The `p` segment is dropped, once the object's own pins have answered (`PointCard`'s `onPointGone`) |
-| A Discover card with no `?kind=` | `kind` is written in place from the place's own read, and that kind's list, section or tail opens the card or drops it (`useKindlessCard`) |
 | A card a merge folded into another place (#1247, ADR-0086) | The `e` segment moves to the surviving place, in place — once the list has answered without it and the by-id read has named the survivor |
 | A card that is a part of a serial site (ADR-0100, #1425) | The `e` segment moves to the site and `p` names the part, in place — the same read, answering `part_of`; a part that holds a kind of its own keeps its card (#1250) |
-| A kind nobody knows | `?kind=` is dropped, once the kinds have answered — in Discover by `useDiscoverExperiences`, on the map by `useWorldLayer` |
+| A kind nobody knows | `?kind=` is dropped, once the kinds have answered (`useWorldLayer`) |
 | A segment that does not parse | Read as absent, and canonicalised away |
 
-"Once the list has answered" is load-bearing in both rows, and it means a
+"Once the list has answered" is load-bearing, and it means a
 *successful* answer: neither the empty list that stands in while the real one
 loads nor a failed read is an answer about what a region holds, and treating
 either as one would spend a shared link on a hiccup — and not give it back,
 since the retry would read an address the card had already been taken out of.
 
-**One asymmetry is a known consequence rather than a visibility rule.** Discover
-reads a region *and its descendants* (`includeChildren: true`); map mode reads
-the region alone (`docs/tech/experience-map-ui.md` § Shared state model). So a
-card opened in Discover on an object that belongs to a descendant region, carried
-to map mode by the switch between the two, is not in that region's list and is dropped by the row
-above. The card closes and the region stays. Carrying it is still the right
-default — it is the common case that works — and the alternative, dropping the
-card on every mode switch, would lose the card that *would* have opened.
-
 **A folded card is asked about, not dropped.** A link shared before a merge
 names the place that was folded, and that place is in no list. So before the
 `e` segment is dropped, the card the list answered without is read by id —
-`useFoldedCard` (`hooks/useFoldedCard.ts`), from map mode's
-`useExperienceContext` and Discover's `useDiscoverExperiences` alike — and
+`useFoldedCard` (`hooks/useFoldedCard.ts`), from `useExperienceContext` — and
 `GET /api/experiences/:id` follows `merged_into_id` to the place that stands:
 an answer under another id moves the address there, with that place's slug; an
 answer that names the site the card is a part of (`part_of`) moves it to the
@@ -176,7 +143,7 @@ have is a working set — the order, the search, the `source`, `kind`, `region`
 and `run` filters, whether
 set-aside batches are shown, and the question open on the right — and that is
 view state a curator set deliberately, so it goes in query parameters by the same
-rule Discover's `?kind=` does: [ADR-0034](../decisions/0034-a-place-has-an-address.md)
+rule the map's `?kind=` does: [ADR-0034](../decisions/0034-a-place-has-an-address.md)
 applied, by [ADR-0051](../decisions/0051-the-review-queue-is-one-list-of-dated-questions.md)
 decision 5.
 
@@ -345,14 +312,12 @@ questions above* does not ask: the curator asked for the top.
 |---|---|
 | `frontend/src/utils/appUrl.ts` | The grammar: `parseAppUrl`, `buildAppUrl`, `legacyRedirect`, `slugify`, `slugsOf`. Parse and build side by side — and the review page's sibling pair, `parseReviewUrl`/`buildReviewUrl`, with `isFilteredReview` for the one list of narrowing parameters |
 | `frontend/src/utils/appUrl.test.ts` | Its tests, including the **round trip** — state → URL → state for every shape, both grammars |
-| `frontend/src/hooks/useAppAddress.ts` | The one door: `{ address, go }`. `go` builds, no-ops on the current address and on a function target that answers null, pushes by default and replaces when asked; keeps the slugs already in the address for ids a write leaves alone; performs the legacy redirect. `AppAddressProvider` keeps the latest address `go` wrote once for every instance under the router; a hook outside it keeps its own |
+| `frontend/src/hooks/useAppAddress.ts` | The one door: `{ address, go }`. `go` builds, no-ops on the current address and on a function target that answers null, pushes by default and replaces when asked; keeps the slugs already in the address for ids a write leaves alone; redirects an older form (`legacyRedirect`). `AppAddressProvider` keeps the latest address `go` wrote once for every instance under the router; a hook outside it keeps its own |
 | `frontend/src/hooks/useReviewAddress.ts` | The second door, for `/review`: the same `{ address, go }` over the review grammar, with the same ref discipline, pushing what the curator did and replacing what the page corrected |
 | `frontend/src/hooks/useAddressedRegion.ts` | The selected region: the object, the ancestors read that restores and completes it, the follow, the degradation, the canonical rewrite |
 | `frontend/src/hooks/useNavigation.tsx` | The world view: reads it from the address, writes it with `push` / `replace` / `none` per case |
-| `frontend/src/hooks/useExperienceContext.tsx` | Map mode's open card and open part, derived from the address |
-| `frontend/src/hooks/useDiscoverExperiences.ts` | Discover's level, kind, card and part, all derived from the shared region and the address |
+| `frontend/src/hooks/useExperienceContext.tsx` | The open card, the open part and the kind shown, derived from the address |
 | `frontend/src/components/regionMap/useWorldLayer.ts` | The map's world layer: whether it is drawn, and the kind it draws (from the address, degraded there) |
-| `frontend/src/hooks/useGoToMode.ts` | Carries the place across Map ↔ Discover, for `Header` and the map panel's bar (`PanelBar`) |
 
 Nothing else reads `useSearchParams` or calls `navigate` for app state. The
 review feed's own state goes through the second door above, which reads
@@ -371,10 +336,10 @@ round trip. The test is what stops a parameter being added in one direction only
 ## What the address enables
 
 - The document `<title>` names the place — `useDocumentTitle`, wired by
-  `MainDisplay` and `DiscoverPage` — so share previews and history entries read
+  `MainDisplay` — so share previews and history entries read
   it. (Open Graph tags need a server-rendered head and are not here.)
-- A card offers its own address to send (#1192): *Share* on Map mode's card (`ShareButton`, `components/shared/`) hands `navigator.share` the address and the place's name, or copies the address and says "Link copied" where the browser has no share sheet. The address is built by `cardUrl` in `utils/appUrl.ts` — the page's region, the card's id and slug, no part, never the viewport or anything personal (§ What is not addressed) — and the button is not offered where the page names no region of a world view, since no address there could name the card. A cancelled share says nothing; one that fails otherwise says "Could not share" and offers *Copy link* as a fresh click, because the sheet has spent the click's activation that Safari's clipboard asks for.
-- Focus lands in the card a link named, once it opens: in Map mode it takes the panel over the
+- A card offers its own address to send (#1192): *Share* on a place's page (`ShareButton`, `components/shared/`) hands `navigator.share` the address and the place's name, or copies the address and says "Link copied" where the browser has no share sheet. The address is built by `cardUrl` in `utils/appUrl.ts` — the page's region, the card's id and slug, no part, never the viewport or anything personal (§ What is not addressed) — and the button is not offered where the page names no region of a world view, since no address there could name the card. A cancelled share says nothing; one that fails otherwise says "Could not share" and offers *Copy link* as a fresh click, because the sheet has spent the click's activation that Safari's clipboard asks for.
+- Focus lands in the card a link named, once it opens: it takes the panel over the
   region's list and its name takes the focus (`PlacePage`, and `PointCard` for a part of it), so a keyboard or screen-reader visitor
   is put in what the link named rather than at the top of the page. It opens whatever the list is
   narrowed to.
@@ -385,11 +350,11 @@ round trip. The test is what stops a parameter being added in one direction only
   [ADR-0042](../decisions/0042-a-search-answers-about-the-catalogue-and-opens-where-the-reader-is.md).
 - The smoke specs open the fixture region directly (`/wv/9001/r/9001`), and
   `addresses.smoke.spec.ts` covers the deep link, the canonical rewrite, Back,
-  the legacy form and the silent degradation; `places.smoke.spec.ts` opens a
+  the older forms and the silent degradation; `places.smoke.spec.ts` opens a
   part of the fixture's Testland Walls under its place's address, steps to the
   next place, and drops a `p` naming no place of the site.
-- The performance lane loads a region page and a card page as well as the map view and
-  Discover shells (#669, `docs/tech/performance.md` § The region and card pages), and
+- The performance lane loads a region page and a card page as well as the map view's
+  shell (#669, `docs/tech/performance.md` § The region and card pages), and
   `perf:use` opens the same addresses to use the screen behind them; #647 builds on them too.
 
 ## What is not addressed

@@ -1,18 +1,17 @@
 /**
  * The one grammar for the app's addresses (#644, ADR-0034).
  *
- *   /                                       map, default world view
- *   /wv/5                                   map, world view 5
- *   /wv/5/r/6737-europe                     map, region 6737 selected
- *   /wv/5/r/6737-europe/e/1234-stonehenge   map, card 1234 open in the explore panel
- *   /wv/5?kind=5                            map, that kind across the world
- *   /wv/5/r/6737-europe?kind=5              map, that kind in the region and its list
- *   /discover[/wv/5[/r/7120-france[/e/9]]][?kind=1]
+ *   /                                       the default world view
+ *   /wv/5                                   world view 5
+ *   /wv/5/r/6737-europe                     region 6737 open
+ *   /wv/5/r/6737-europe/e/1234-stonehenge   place 1234 open in it
+ *   /wv/5?kind=5                            that kind of place across the world
+ *   /wv/5/r/6737-europe?kind=5              that kind in the region and its list
  *
  * What names a resource — the world view, the region, the open card — is a
  * path segment, because it must survive being pasted into another browser.
  * View state a visitor set deliberately is a query parameter; today that is the
- * kind of place shown (`namesAKind`). Ids decide and slugs decorate: a segment is digits
+ * kind of place shown. Ids decide and slugs decorate: a segment is digits
  * followed by `-` or its end, and whatever follows that `-` is ignored — so a
  * renamed region keeps every link that was ever shared, and `useAppAddress`
  * rewrites the slug in place once the name is known. Deliberately stricter than
@@ -31,10 +30,7 @@
 import { QueueKind, WaitingSub } from '../api/client.generated';
 import { ROW_KINDS } from '../components/curation/queueRowTypes';
 
-export type AppMode = 'map' | 'discover';
-
 export interface AppAddress {
-  mode: AppMode;
   /** `null` is the default world view, which writes no segment. */
   worldViewId: number | null;
   regionId: number | null;
@@ -45,11 +41,7 @@ export interface AppAddress {
    * (#1271). Only meaningful under a card; dropped by `buildAppUrl` without one.
    */
   pointId: number | null;
-  /**
-   * The one kind of place shown: on the map, over the whole world or in the
-   * region; in Discover, the open kind list. `namesAKind` is the rule, and the
-   * kind is dropped wherever it does not hold.
-   */
+  /** The one kind of place shown, over the whole world or in the region. */
   kindId: number | null;
 }
 
@@ -59,17 +51,10 @@ const NOT_A_PLACE = ['account', 'admin', 'review', 'auth', 'verify-email', 'rese
 const SLUG_MAX = 60;
 
 /**
- * Whether `?kind=` says anything at this address — the one rule the parse and
- * the build both read, so the parameter cannot be written where it would not be
- * read back.
- *
- * On the map it always does: one kind across the whole world (#910), or in the
- * region and its list. A Discover card opens inside its kind's list, which is a
- * list *of a region*, so there it is meaningful exactly where a region is named.
+ * The first segment of the addresses of Discover, a second screen of the same regions and places
+ * that the map took in. A link to it is read for the place it names (`legacyRedirect`).
  */
-function namesAKind(mode: AppMode, regionId: number | null): boolean {
-  return mode === 'map' || regionId !== null;
-}
+const DISCOVER = 'discover';
 
 /**
  * A positive integer, or null. Segments and parameters are untrusted text:
@@ -116,8 +101,7 @@ export function parseAppUrl(pathname: string, search: string): AppAddress | null
 
   const params = new URLSearchParams(search);
   let i = 0;
-  const mode: AppMode = segments[0] === 'discover' ? 'discover' : 'map';
-  if (mode === 'discover') i += 1;
+  if (segments[0] === DISCOVER) i += 1;
 
   let worldViewId: number | null = null;
 
@@ -134,13 +118,9 @@ export function parseAppUrl(pathname: string, search: string): AppAddress | null
     ? { regionId: null, experienceId: null, pointId: null }
     : readPlace(segments, i);
 
-  // `cat` is Discover's spelling of the parameter until #819; a link shared
-  // before it still opens the list. The map's world layer is younger than the
-  // rename, so no address has ever carried `?cat=` to it.
-  const legacyKind = mode === 'discover' ? params.get('cat') : null;
-  const kindId = namesAKind(mode, regionId) ? readId(params.get('kind') ?? legacyKind) : null;
-
-  return { mode, worldViewId, regionId, experienceId, pointId, kindId };
+  // `cat` is the spelling Discover wrote until #819, and no other address ever carried it.
+  const legacyKind = segments[0] === DISCOVER ? params.get('cat') : null;
+  return { worldViewId, regionId, experienceId, pointId, kindId: readId(params.get('kind') ?? legacyKind) };
 }
 
 /**
@@ -165,13 +145,10 @@ export function buildAppUrl(
   names?: { region?: string | null; experience?: string | null; point?: string | null },
 ): string {
   const parts: string[] = [];
-  if (address.mode === 'discover') parts.push('discover');
 
-  let regionId: number | null = null;
   if (address.worldViewId !== null) {
     parts.push('wv', String(address.worldViewId));
     if (address.regionId !== null) {
-      regionId = address.regionId;
       parts.push('r', withSlug(address.regionId, names?.region));
       if (address.experienceId !== null) {
         parts.push('e', withSlug(address.experienceId, names?.experience));
@@ -182,14 +159,8 @@ export function buildAppUrl(
     }
   }
 
-  const path = `/${parts.join('/')}`;
-  // `regionId`, not `address.regionId`: a region the path did not write — one
-  // named under the default world view, which writes no `wv` segment — is not
-  // in the address, so the kind is read back as the world layer's.
-  const query = namesAKind(address.mode, regionId) && address.kindId !== null
-    ? `?kind=${address.kindId}`
-    : '';
-  return `${path}${query}`;
+  const query = address.kindId === null ? '' : `?kind=${address.kindId}`;
+  return `/${parts.join('/')}${query}`;
 }
 
 /**
@@ -229,15 +200,14 @@ export function slugsOf(pathname: string): { region: string; experience: string;
 }
 
 /**
- * Where a legacy `?wv=` address should be sent, or `null` where the address is
- * already canonical or is not a place at all.
+ * Where an address of an older form should be sent, `?wv=5` or Discover's, or
+ * `null` where it is already canonical or is not a place at all.
  */
 export function legacyRedirect(pathname: string, search: string): string | null {
   const params = new URLSearchParams(search);
-  if (!params.has('wv')) return null;
+  if (!params.has('wv') && pathname.split('/').find(Boolean) !== DISCOVER) return null;
   const address = parseAppUrl(pathname, search);
-  if (!address) return null;
-  return buildAppUrl(address);
+  return address && buildAppUrl(address, slugsOf(pathname));
 }
 
 /**

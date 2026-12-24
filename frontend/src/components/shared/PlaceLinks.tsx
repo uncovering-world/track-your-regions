@@ -4,10 +4,7 @@
  * An official website that stands at an address for each of its languages opens in the
  * reader's (#1799, `readerWebsite`).
  *
- * Map mode's card drew them as a bare book and a bare globe, which a visitor
- * could open but not read without hovering, and Discover's panel spelled the
- * same three in words. One component now draws them for both. They stay links,
- * so the browser's own *Copy link address* copies them; no copy button is
+ * They are links and no buttons, so the browser's own *Copy link address* copies them; no copy button is
  * needed for a link.
  *
  * Every address passes `safeHref` where it meets the DOM: a sync writes these

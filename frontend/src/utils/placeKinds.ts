@@ -2,9 +2,9 @@
  * A place in one of its kinds (ADR-0084, #1245).
  *
  * A place belongs to no kind; each row carries every kind it is offered in
- * (`kinds`), none of them the primary one. A surface that shows one kind — a
- * Discover list of Archaeology, say — shows the place as that kind sees it: in
- * that kind's colour and with that kind's type, since the Capitoline Museums
+ * (`kinds`), none of them the primary one. A surface that shows one kind — the
+ * list of Archaeology, say — shows the place as that kind sees it, with that
+ * kind's type, since the Capitoline Museums
  * are a museum in Archaeology and have no type in Art Museums. A kind may call
  * the place by a name of its own too (`nameInKind`).
  */
@@ -34,21 +34,9 @@ interface WithKinds {
 }
 
 /**
- * The kind a card is opened under when the address names none: the row's own
- * kind where the place is offered in it, otherwise the first it is offered in,
- * and null where it is offered in none. Read off `kinds`, as the kind filter is,
- * so the kind written into the address is one whose list holds the card.
- */
-export function kindToOpenIn(row: Pick<WithKinds, 'kind_id' | 'kinds'>): number | null {
-  const kinds = row.kinds ?? [];
-  if (kinds.some(entry => entry.kind_id === row.kind_id)) return row.kind_id;
-  return kinds[0]?.kind_id ?? null;
-}
-
-/**
  * The row as `kindId` shows it, or null where the place is not offered in that
  * kind. The row's own kind fields are replaced by that kind's, so everything
- * that reads them — the colour, the type chip, the group — reads the kind the
+ * that reads them — the type, the group — reads the kind the
  * reader is looking at. A kind that no longer lists the place shows it in that
  * kind's section instead (ADR-0217 decision 7), a row of its own.
  */
@@ -76,8 +64,8 @@ interface KindNamed {
  * What the row's kind calls the place: its own name, `row.name`, save that Famous
  * people's places makes afresh a name that says only what happened there, "Ada
  * Lovelace: lived here" (ADR-0331). Asked by every surface that
- * shows a place under one kind. A surface over all of a place's kinds (Map
- * mode's pins, the search) and a curator's screen read `row.name`, and a row
+ * shows a place under one kind. A surface over all of a place's kinds (the
+ * map's pins, the search) and a curator's screen read `row.name`, and a row
  * that may stand for either says so with `ownName`. The server makes the name;
  * nothing here words one, and `PlaceTitle` draws it.
  */
@@ -126,16 +114,11 @@ export function placeKindNames(row: Pick<WithKinds, 'kind_name'> & { kinds?: Pla
 }
 
 /**
- * Whether the place's card reads a site's finds (#894): the row's own kind
- * where the card is one kind's row, any kind of the place on its own page,
- * which stands over all of them (#1262) — the Pantheon, a site in
- * Archaeology, shows its finds there whichever kind its row is first listed in.
+ * Whether the place is a site in any of its kinds (#1262): the Pantheon, a site in
+ * Archaeology, is one whichever kind its row is first listed in.
  */
-export function placeHasExtent(
-  row: Pick<WithKinds, 'kind_id' | 'type'> & { kinds?: PlaceKind[] },
-  everyKind: boolean,
-): boolean {
-  if (everyKind && row.kinds?.length) return row.kinds.some(kind => hasExtent(kind.kind_id, kind.type));
+function placeHasExtent(row: Pick<WithKinds, 'kind_id' | 'type'> & { kinds?: PlaceKind[] }): boolean {
+  if (row.kinds?.length) return row.kinds.some(kind => hasExtent(kind.kind_id, kind.type));
   return hasExtent(row.kind_id, row.type);
 }
 
@@ -148,9 +131,8 @@ export function placeHasExtent(
  */
 export function cardAsksFinds(
   row: Pick<WithKinds, 'kind_id' | 'type'> & { kinds?: PlaceKind[]; finds_count?: number },
-  everyKind: boolean,
 ): boolean {
-  return placeHasExtent(row, everyKind) || (row.finds_count ?? 0) > 0;
+  return placeHasExtent(row) || (row.finds_count ?? 0) > 0;
 }
 
 /** World Heritage: any of its places may be where a find came from (#2242). */

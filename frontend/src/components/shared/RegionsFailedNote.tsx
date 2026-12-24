@@ -1,6 +1,6 @@
 /**
- * The list of world views never came, so a screen of regions has none to show:
- * said as a failure on Map mode and on Discover, in the same words (#3548).
+ * The list of world views never came, so the map screen has no region to show:
+ * said as a failure, with a way to ask again (#3548).
  */
 
 import { useNavigation } from '../../hooks/useNavigation';

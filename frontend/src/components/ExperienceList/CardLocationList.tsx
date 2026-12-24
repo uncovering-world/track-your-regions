@@ -100,10 +100,8 @@ interface InRegionVisitsProps {
 /**
  * How many of the places in this region are visited, and for a whole the two
  * buttons that mark or unmark them together, each shown only where it would
- * change one (#2120). Said in words and reaching only this region's places:
- * Discover's panel, which reaches every place, says *Mark all* and *Unmark
- * all*. Each accessible name starts with the words on screen and names the
- * place.
+ * change one (#2120). They reach only this region's places. Each accessible name
+ * starts with the words on screen and names the place.
  */
 function InRegionVisits({ objectName, visited, total, onMarkAll, onUnmarkAll, disabled = false }: InRegionVisitsProps) {
   return (
@@ -334,11 +332,8 @@ export function CardLocationList({
         {/* In-region locations. Capped until asked, because a serial site mounts
             every one of them into an open card: the Historic Centre of Saint
             Petersburg carries 112, and mounting them cost 432 ms and made
-            hovering the card feel stuck. Discover's panel answers the same
-            problem by virtualising; here the card's height is measured by the
-            list's own virtualiser, so a cap with a way past it is the honest
-            version — the out-of-region list below has used exactly this shape
-            all along. */}
+            hovering the card feel stuck. The out-of-region list below has the
+            same cap with a way past it. */}
         {(castGroup ? castRows : shownInRegionLocs).map((loc) => (
           <LocationRow
             key={loc.id}

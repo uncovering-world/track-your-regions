@@ -6,7 +6,7 @@ const FIXTURE_REGION_ID = 9001;
 const FIXTURE_REGION = 'Testland';
 
 /**
- * Map mode on a phone (#2784): below the phone breakpoint the panel is a sheet over
+ * The map screen on a phone (#2784): below the phone breakpoint the panel is a sheet over
  * the map at the page's width, where side by side the two ran off a 390 px screen.
  *
  * What is asserted is what the reader meets: nothing on the page scrolls
@@ -25,7 +25,7 @@ async function sidewaysScrollers(page: Page): Promise<string[]> {
 }
 
 for (const viewport of [{ width: 390, height: 844 }, { width: 360, height: 740 }]) {
-  test.describe(`Map mode at ${viewport.width} px @smoke`, () => {
+  test.describe(`The map screen at ${viewport.width} px @smoke`, () => {
     test.use({ viewport, hasTouch: true });
 
     test('lays the panel over the map as a sheet and never scrolls sideways', async ({ page }) => {

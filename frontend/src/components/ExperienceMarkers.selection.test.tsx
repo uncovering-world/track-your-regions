@@ -1,5 +1,5 @@
 /**
- * How Map mode marks a selected place standing on its own outline (#2763):
+ * How the map marks a selected place standing on its own outline (#2763):
  * Meidan Emam, Naqsh-e Jahan Square in Isfahan, is a pin below zoom 11 and its
  * outline from it. Its selection is a ring at its pin while the pin is drawn,
  * and its outline drawn stronger from there, with no ring over its name. Its

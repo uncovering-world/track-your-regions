@@ -438,7 +438,7 @@ describe('what a change means, in one line', () => {
   });
 
   it('knows which facts no reader surface shows, so a card can say what publishing changes', () => {
-    // Measured against the expanded row, Discover's card and its detail panel: they read
+    // Measured against the list's row and the place's page: they read
     // the date, the badge, the two links, the picture and its credit — and nothing else.
     ['heritage.criteria', 'heritage.area', 'metadata.sitelinksCount', 'tags', 'metadata.someNewField']
       .forEach(field => expect(meaningOf(field).unseen, field).toBe(true));

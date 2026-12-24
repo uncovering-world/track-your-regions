@@ -5,9 +5,7 @@
  * opens a small menu at the pointer naming both, smallest first. Picking one
  * selects it; Escape or a click outside closes the menu and selects nothing.
  *
- * One component for both maps, handed the map the way the ground's credit is
- * (`GroundCredit`): Map mode renders it beside its sources, Discover beside its
- * map. A pin, a dot or a bubble drawn over the ground answers its own click
+ * A pin or a dot drawn over the ground answers its own click
  * (`groundsUnderPointer`).
  */
 
@@ -15,7 +13,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Box, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
 import type * as maplibregl from 'maplibre-gl';
 import { groundsUnderPointer, type GroundUnder } from './groundPointer';
-import { POINTER_LAYERS } from './markerUnderPointer';
 import { PlaceTitleLine } from '../shared/PlaceTitle';
 import type { PlaceHere } from '../../hooks/useHoverContext';
 
@@ -23,10 +20,8 @@ interface GroundChooserProps {
   map: maplibregl.Map | null | undefined;
   /** A click on one place's ground: what its pin's click does; `locationId` names one of the object's places. */
   open: (experienceId: number, locationId: number | null) => void;
-  /** A place picked from the menu; `open` where the map has no other answer. */
-  choose?: (experienceId: number, locationId: number | null) => void;
-  /** The layers drawn over the grounds that answer a click themselves; a stable array. */
-  above?: readonly string[];
+  /** A place picked from the menu. */
+  choose: (experienceId: number, locationId: number | null) => void;
 }
 
 /** Where the menu stands, in the page's coordinates, and what it offers. */
@@ -36,17 +31,17 @@ interface Asked {
   places: GroundUnder[];
 }
 
-export function GroundChooser({ map, open, choose, above = POINTER_LAYERS }: GroundChooserProps) {
+export function GroundChooser({ map, open, choose }: GroundChooserProps) {
   const [asked, setAsked] = useState<Asked | null>(null);
   const openRef = useRef(open);
   openRef.current = open;
-  const chooseRef = useRef(choose ?? open);
-  chooseRef.current = choose ?? open;
+  const chooseRef = useRef(choose);
+  chooseRef.current = choose;
 
   useEffect(() => {
     if (!map) return undefined;
     const onClick = (e: maplibregl.MapMouseEvent) => {
-      const places = groundsUnderPointer(map, e.point, above);
+      const places = groundsUnderPointer(map, e.point);
       if (places.length === 1) {
         openRef.current(places[0].experienceId, places[0].locationId ?? null);
       } else if (places.length > 1) {
@@ -55,7 +50,7 @@ export function GroundChooser({ map, open, choose, above = POINTER_LAYERS }: Gro
     };
     map.on('click', onClick);
     return () => { map.off('click', onClick); };
-  }, [map, above]);
+  }, [map]);
 
   const close = () => setAsked(null);
   return (
@@ -104,7 +99,7 @@ export const PLACES_LISTED = 5;
 /**
  * The hover card's body where the pointer is over several grounds: each place
  * with its colour, its name and its kinds, smallest first, then how many more,
- * then what a click does. Both maps' hover cards draw it.
+ * then what a click does.
  */
 export function GroundPlacesList({ places }: { places: ReadonlyArray<PlaceHere> }) {
   const listed = places.slice(0, PLACES_LISTED);

@@ -13,7 +13,7 @@ import { useRowsInView } from './useRowsInView';
  * One kind's own list where `kindId` names it.
  */
 export function regionListQuery(regionId: number | null, year: number | null, kindId: number | null = null) {
-  const options = { includeChildren: false, limit: WHOLE_REGION_LIMIT, ...(kindId === null ? {} : { kindId }) };
+  const options = { limit: WHOLE_REGION_LIMIT, ...(kindId === null ? {} : { kindId }) };
   return {
     queryKey: queryKeys.experiences.byRegion(regionId, year, kindId),
     queryFn: () => (year === null

@@ -20,11 +20,9 @@
  * unseen`, go back to a curator as one held question per place. Nothing does
  * that yet; the change that flips a mark builds it.
  *
- * Measured on 2026-10-23 against every surface a visitor reads a place on: the
- * place's page in Map mode (`PlacePage`), Discover's card and
- * detail panel (`ExperienceCard`, `ExperienceDetailPanel`), the hover cards
- * (`HoverPreviewCard`, `DiscoverHoverCard`), the point card (`PointCard`), the
- * place's links (`PlaceLinks`), the picture's credit (`ImageCreditLine`), the
+ * Read off every surface a visitor reads a place on: the list's row
+ * (`PlaceTile`), the place's page (`PlacePage`), the hover card
+ * (`HoverPreviewCard`), the point card (`PointCard`), the place's links (`PlaceLinks`), the picture's credit (`ImageCreditLine`), the
  * extent (`ExtentLine`), and what the server derives for them from the stored
  * rows (`in_danger` and `danger_since` from the stays on the Danger List,
  * `date_inscribed` from the listing, `db/inscription.ts`). A field none of
@@ -80,7 +78,7 @@ export const PLACE_FIELDS: Readonly<Record<string, PlaceField>> = {
   // with the outline it describes (ADR-0146).
   'metadata.osm': place('unseen'),
   // What a marker of a famous person's life says, as the map writes it
-  // (ADR-0277), quoted on its card in Map mode and in Discover (`MarkedLives`).
+  // (ADR-0277), quoted on its page (`MarkedLives`).
   'metadata.inscription': place('shown'),
   // The OpenStreetMap object that marker was read from, its tag and the day
   // (ADR-0059 decision 2).
@@ -92,7 +90,7 @@ export const PLACE_FIELDS: Readonly<Record<string, PlaceField>> = {
   // places no World Heritage membership holds keep too (ADR-0138).
   'metadata.unescoUrl': place('shown'),
   // Whom or what the place commemorates, the line "Commemorates: Abraham
-  // Lincoln" on its card in Map mode and in Discover (#2144): the place's,
+  // Lincoln" on its page (#2144): the place's,
   // whichever kind's run read it, so a memorial church keeps it under Places of
   // worship. Only Public art's and Monuments & memorials' runs read it, as rows
   // of its own (`@tyr/shared/commemorates`, #2650); another run takes it off

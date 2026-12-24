@@ -2,8 +2,8 @@
  * What to call one of an object's points, and its full name (#1268).
  *
  * Every screen that names a point asks here: the card's places and its
- * out-of-region section, the map's markers and hover card, Discover's panel and
- * the curator's dialogs.
+ * out-of-region section, the map's markers and hover card, and the
+ * curator's dialogs.
  *
  * **A point is called by its own name, else by its component reference, else by
  * where it is.** Prehistoric Pile Dwellings around the Alps names its parts

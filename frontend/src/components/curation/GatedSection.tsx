@@ -415,7 +415,7 @@ function useSectionAnswers(group: GatedGroup, item: ReviewQueueItem, heading: st
   // One answer for the section, whichever call it makes (#2718). Every one re-reads the
   // object's own caches, not only this queue: a publication changes the fields, the points,
   // the works and the counts every other surface reads, and the object's own read
-  // (`experience.one`) shares its cache key with Discover and `CurationDialog`.
+  // (`experience.one`) shares its cache key with the place's page and `CurationDialog`.
   //
   // Either answer in flight disables *every* button on the card, the object-level ones
   // included. Both endpoints take OBJECT_LOCK, and an object publish with no selection writes

@@ -1,5 +1,5 @@
 /**
- * What Map mode shows while it holds no world view: the setup steps of a fresh
+ * What the map screen shows while it holds no world view: the setup steps of a fresh
  * installation only where the server answered that it has none, and a failure
  * said as one where the list never came (#3548).
  */
@@ -29,7 +29,7 @@ const open = (failed: boolean) => {
   render(<MemoryRouter initialEntries={['/']}><MainDisplay /></MemoryRouter>);
 };
 
-describe('Map mode with no world view to show', () => {
+describe('the map screen with no world view to show', () => {
   it('says that the regions did not load, with no administrator command, and asks again', () => {
     open(true);
     expect(screen.getByRole('alert')).toHaveTextContent('The regions did not load');

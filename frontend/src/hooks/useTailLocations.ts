@@ -5,7 +5,7 @@
  * the list shows, and a crowded-out place is not one (ADR-0172). A tail row
  * still needs its pins: they are what its visited box and its card's places
  * are read over, and what the map draws a place made of parts by, since such a
- * place has no pin of its own (#2122). Map mode's experience provider holds
+ * place has no pin of its own (#2122). The experience provider holds
  * them, so the list and the map read one answer.
  *
  * A tail place standing on its own outline or line (#2652) is drawn as it too:

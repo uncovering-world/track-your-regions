@@ -2,8 +2,8 @@
  * One work, opened where a curator may correct it.
  *
  * In `shared/` because the same dialog is asked for from every surface that
- * shows a curator a work — the museum's contents on an open card in Map mode
- * and in Discover, the works waiting to be published on the review page, and
+ * shows a curator a work — the museum's contents on its page,
+ * the works waiting to be published on the review page, and
  * the held card's proposal about one — and the rule for where a work may be
  * corrected is the same on all of them: wherever a curator whose scope reaches
  * its place is looking at one (#731, the sibling of #583 one level over; #613).

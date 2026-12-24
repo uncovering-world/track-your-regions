@@ -86,7 +86,7 @@ logs each integration's status at startup.
 | **Email (SMTP)** | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | any SMTP provider | In development, letters print to the backend logs, their links included; a production server does not start without it |
 | **Apple Sign-In** | `APPLE_CLIENT_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` | Apple Developer Console (see `docs/tech/authentication.md`) | Apple button disabled (untested) |
 | **Who runs the site** | `OPERATOR_NAME`, `OPERATOR_ADDRESS`, `OPERATOR_EMAIL`, `HOST_LOG_DAYS` | yours to write ([privacy-page.md](docs/tech/privacy-page.md)) | No legal notice, and the privacy page gives no contact. A public deployment usually needs them |
-| **Another basemap** | `BASEMAP_STYLE_URL`, `BASEMAP_ATTRIBUTION` | the address of a MapLibre style and its provider's credit | OpenFreeMap's Positron under Discover and the curators' and administrators' maps |
+| **Another basemap** | `BASEMAP_STYLE_URL`, `BASEMAP_ATTRIBUTION` | the address of a MapLibre style and its provider's credit | OpenFreeMap's Positron under the curators' and administrators' maps |
 
 ## Documentation
 
@@ -113,7 +113,7 @@ loaded is bound by them:
 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Licensing) | Every picture, linked and never copied | Each file under its own licence, credited under the picture |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Site extents and site verdicts; the data under OpenFreeMap's map | ODbL, "© OpenStreetMap contributors". What the catalogue takes is kept separable and offered under ODbL |
 | [Wikivoyage](https://en.wikivoyage.org/wiki/Wikivoyage:Copyleft) | The region hierarchy of the Wikivoyage world view | CC BY-SA 4.0 |
-| [OpenFreeMap](https://openfreemap.org/) | The streets of the travellers' map near a city, and the map under Discover and the curators' and administrators' tools, unless `BASEMAP_STYLE_URL` names another | Free, with no key and no limit, commercial use included, and no promise of uptime. "OpenFreeMap © OpenMapTiles © OpenStreetMap contributors" is shown on the map |
+| [OpenFreeMap](https://openfreemap.org/) | The streets of the travellers' map near a city, and the map under the curators' and administrators' tools, unless `BASEMAP_STYLE_URL` names another | Free, with no key and no limit, commercial use included, and no promise of uptime. "OpenFreeMap © OpenMapTiles © OpenStreetMap contributors" is shown on the map |
 
 This project runs the product as a public, **non-commercial** service. It asks GADM's
 permission before any public host is set up. Anyone who runs their own public instance

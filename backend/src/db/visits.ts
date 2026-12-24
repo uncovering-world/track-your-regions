@@ -1,6 +1,6 @@
 /**
- * A traveller's visits, read one way everywhere (#2120): Map mode's ticks and
- * row state, Discover's list and button, a place's progress and a curator's
+ * A traveller's visits, read one way everywhere (#2120): the list's ticks, the
+ * page's button, a place's progress and a curator's
  * question whether anyone had been there.
  *
  * A visit is one row of `user_visits` (#2653, ADR-0219 decision 1): on a

@@ -1,5 +1,5 @@
 /**
- * What Map mode draws for an open tail's places (ADR-0172, #2122). The region's
+ * What the map draws for an open tail's places (ADR-0172, #2122). The region's
  * batch leaves a crowded-out place out, so a tail's place of its own is one pin
  * at its own point, and a tail's place made of parts, which has no point of its
  * own, is drawn by the points of its card once the reader has opened it — the

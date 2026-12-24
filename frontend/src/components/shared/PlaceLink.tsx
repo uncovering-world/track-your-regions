@@ -21,8 +21,7 @@ import { openableRegion } from '../../utils/openableRegion';
  * is worded as a phrase there, "Within the place where Franz Kafka lived"
  * (`docs/tech/interface-writing.md` § 14).
  *
- * In Discover the address carries the place's kind, since a Discover card
- * opens inside its kind's list; on the map there is no kind to name.
+ * It names no kind: a museum reached from a site among World Heritage Sites is not one of them.
  */
 export function PlaceLink({ place }: { place: LinkedPlace }) {
   const { selectedWorldView, isCustomWorldView } = useNavigation();
@@ -33,7 +32,6 @@ export function PlaceLink({ place }: { place: LinkedPlace }) {
 
   if (!region || address === null) return <>{name}</>;
 
-  const mode = address.mode;
   return (
     <Link
       component="button"
@@ -44,12 +42,11 @@ export function PlaceLink({ place }: { place: LinkedPlace }) {
       onClick={(event) => {
         event.stopPropagation();
         go({
-          mode,
           worldViewId: region.world_view_id,
           regionId: region.id,
           experienceId: place.id,
           pointId: null,
-          kindId: mode === 'discover' ? place.kind_id : null,
+          kindId: null,
         }, { names: { region: region.name, experience: place.name } });
       }}
       sx={{ verticalAlign: 'baseline', textAlign: 'inherit', font: 'inherit' }}

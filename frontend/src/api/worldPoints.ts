@@ -115,8 +115,7 @@ export async function fetchWorldPoints(query: WorldPointsQuery): Promise<WorldPo
  * so no feature state is involved — and it is set anyway because that is the
  * only place MapLibre would look if any ever were: `['feature-state', …]` is
  * keyed on `feature.id` and never on a property. The place's id rather than the
- * object's, for the reason `discover/discoverMapLayers.ts` records about
- * `promoteId`: an object's id repeats across every place of a serial site, and
+ * object's: an object's id repeats across every place of a serial site, and
  * one feature-state write against it would highlight all of them.
  *
  * There is no id at the overview and no hover either — the heat is not a thing

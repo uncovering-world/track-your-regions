@@ -64,7 +64,7 @@ the policy page is the authority.
 | Nominatim | live, interactive; the API contract lane reads two routes once a run | yes | — |
 | Overpass API and its mirrors | live, fallback | yes | — |
 | QLever (OSM planet) | live, small batches | yes | — |
-| tiles.openfreemap.org | browser: near on the traveller's map, always on Discover's and the curators' and administrators' | yes | — |
+| tiles.openfreemap.org | browser: near on the traveller's map, always on the curators' and administrators' maps | yes | — |
 | tiles.maps.eox.at (EOxCloudless) | browser, on a curator's switch | yes (non-commercial, credited) | — |
 | planet.openstreetmap.org | dump | yes | — |
 | data.unesco.org (`whc001`) | dump: one export a week, kept as a local copy | yes | — |
@@ -370,8 +370,8 @@ reader's browser, `frontend/src/utils/imageUrl.ts` `toThumbnailUrl`).
   its streets, waters, woods, buildings and local names from it from zoom 8; the ground before that is ours
   (ADR-0315). Only the tiles are asked for: the style, the letters and the colours are our own.
 - `/styles/positron`, `BASEMAP_STYLE_URL` in `frontend/src/constants/mapStyles.ts`, fetched by
-  `frontend/src/utils/basemap.ts`: the default basemap of Discover's map and of every curator's and
-  administrator's (ADR-0343). The style leads to the same tiles, and to a shaded relief
+  `frontend/src/utils/basemap.ts`: the default basemap of every curator's and
+  administrator's map (ADR-0343). The style leads to the same tiles, and to a shaded relief
   (`/natural_earth`), a sprite and Noto Sans letters (`/fonts`) on the same host. A deployment that sets
   `BASEMAP_STYLE_URL` asks its own provider instead, and answers for that provider's rules.
 
@@ -386,7 +386,7 @@ What holds for both:
   (30 at most in a security incident). Served from Germany and Finland, delivered through Cloudflare.
 - *Credit:* `OPENFREEMAP_ATTRIBUTION`, linked to all three and in the corner from the map's creation
   (`ATLAS_ATTRIBUTION_CONTROL`, `BASEMAP_ATTRIBUTION_CONTROL`, #2364). It is shown in full on the
-  traveller's map, on Discover and in the location picker, and at MapLibre's responsive default on the
+  traveller's map and in the location picker, and at MapLibre's responsive default on the
   other react-map-gl maps, which folds the credit behind its ⓘ on a map 640 px wide or less after the
   first drag (#2350). `mapStyles.test.ts` holds that every map on the basemap names it and that none
   turns the control off.

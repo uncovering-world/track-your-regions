@@ -80,14 +80,12 @@ describe('PlaceLink', () => {
     expect(screen.getByText('the place where Franz Kafka lived')).toBeInTheDocument();
   });
 
-  it('carries the place\'s kind in Discover, where a card opens inside its kind\'s list', () => {
-    renderAt('/discover/wv/5/r/6922-peloponnese/e/14730-mycenae?kind=5');
+  it('names no kind, since a museum is not one of the World Heritage Sites the site was chosen from', () => {
+    renderAt('/wv/5/r/6922-peloponnese/e/14730-mycenae?kind=1');
 
     fireEvent.click(screen.getByRole('button', { name: 'National Archaeological Museum of Athens' }));
 
-    expect(screen.getByTestId('location')).toHaveTextContent(
-      '/discover/wv/5/r/6918-attica/e/14551-national-archaeological-museum-of-athens?kind=5',
-    );
+    expect(screen.getByTestId('location').textContent).toBe('/wv/5/r/6918-attica/e/14551-national-archaeological-museum-of-athens');
   });
 
   it('answers for its own press and not the row it sits on', () => {

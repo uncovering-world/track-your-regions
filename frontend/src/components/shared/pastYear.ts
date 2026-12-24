@@ -1,9 +1,8 @@
 /**
  * The year the lists are read as of (#2653, ADR-0217 decision 6, mock V4): a
  * traveller filling in a trip to Peru in 1980 sets "Places as of: 1980", and
- * Map mode's list, Discover's kind list, their counts, Discover's tree counts
- * and the map show what stood and was listed then. One setting for the tab,
- * both modes reading it; none means today.
+ * the region's list, its counts, the region rows' counts and the map show what
+ * stood and was listed then. One setting for the tab; none means today.
  *
  * **Held in the tab's memory only.** The year a traveller was somewhere is
  * their own data: it is in no address, no `localStorage` and no

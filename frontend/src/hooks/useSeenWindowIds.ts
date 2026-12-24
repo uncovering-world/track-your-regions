@@ -7,7 +7,7 @@
  * server keeps the *first* impression — so those rows spent the reader's
  * personal week unseen, which is precisely what that week exists to prevent.
  * Accumulated rather than "in view now", because scrolling away does not unsee
- * a row. Shared by the map-mode experience list and Discover's (#573).
+ * a row (#573).
  *
  * State rather than a ref, so callers' memos have something real to depend on:
  * a ref mutated in place tells React nothing, and the impressions call would
@@ -27,7 +27,7 @@
  * committed fiber, so it would keep the new key across a discard while the
  * queued reset went with the discarded tree; state is queued on the same
  * work-in-progress tree as the reset, so the two are discarded and replayed
- * together. The reset runs during render for the same reason the map-mode list
+ * together. The reset runs during render for the same reason the region's list
  * resets during render: one commit carrying region B's rows against region A's
  * seen-set would report impressions for rows nobody has seen, and the server
  * keeps the first one.

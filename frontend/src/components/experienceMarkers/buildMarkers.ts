@@ -260,7 +260,6 @@ export function buildGroundedPlaces(
   locationsByExperience: Readonly<Record<number, ExperienceLocation[]>>,
   onlyKindId: number | null = null,
   kindNarrowings: ReadonlyMap<string, Narrowing> = NOT_ONE_NARROWED,
-  wholly: number | null = null,
   selectedId: number | null = null,
 ): GroundedPlace[] {
   const drawn = new Map<number, GroundedPlace>();
@@ -285,10 +284,7 @@ export function buildGroundedPlaces(
     const name = onlyKindId === null ? exp.name : nameInKind(exp);
     draw({ placeId: exp.id, experienceId: exp.id, locationId: null, name, kindName }, grounds[exp.id]);
     if (!exp.has_parts) continue;
-    // The object `wholly` names, Discover's open card, draws every one of its
-    // places, as its dots mark every one; another the places its region shows.
-    const places = exp.id === wholly ? locationsByExperience[exp.id] ?? [] : representablePlaces(locationsByExperience[exp.id]);
-    for (const loc of places) {
+    for (const loc of representablePlaces(locationsByExperience[exp.id])) {
       if (loc.id === exp.id) continue;
       draw({ placeId: loc.id, experienceId: exp.id, locationId: loc.id, name: locationLabel(loc), kindName }, grounds[loc.id]);
     }

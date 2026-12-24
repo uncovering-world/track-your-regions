@@ -7,7 +7,7 @@
  * - **What it reads.** `fetchReviewQueueMap` under the address's chips (`useQueueMapRead`,
  *   which the page shares to walk on after an answer), keyed under `reviewQueueAll`, so the
  *   refresh an answer makes takes the answered question off the map as it takes it off the list.
- * - **What it draws** (`queueMapLayers.ts`). Map mode's own layers: heat below
+ * - **What it draws** (`queueMapLayers.ts`). The world map's own layers: heat below
  *   `HEATMAP_MAX_ZOOM`, a pin per place above it in its first question's colour, a badge
  *   counting a place's questions where it has more than one, and the open question's
  *   place drawn as selected at every zoom.

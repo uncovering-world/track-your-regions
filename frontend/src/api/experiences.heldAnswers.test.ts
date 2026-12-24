@@ -28,7 +28,7 @@ describe("a credit's file page, put back from its picture", () => {
       ],
       noLonger: [{ id: 4, name: 'Gone', image_url: PICTURE, image_credit: CREDIT }],
     });
-    const list = await fetchExperiencesByRegion(7);
+    const list = await fetchExperiencesByRegion(7, { limit: 5000 });
     expect(list.experiences.map(row => row.image_credit?.detailsUrl ?? null))
       .toEqual([FILE_PAGE, 'https://example.org/alcazar', null]);
     expect(list.noLonger[0].image_credit).toEqual({ ...CREDIT, detailsUrl: FILE_PAGE });
@@ -38,10 +38,10 @@ describe("a credit's file page, put back from its picture", () => {
     const list = { experiences: [], noLonger: [], notYet: [] };
     answering({ ...list, portraits: { Q7312: { image_url: PICTURE, image_credit: CREDIT } } });
     const held = { Q7312: { image_url: PICTURE, image_credit: { ...CREDIT, detailsUrl: FILE_PAGE } } };
-    expect((await fetchExperiencesByRegion(7)).portraits).toEqual(held);
-    expect((await fetchPastRegionList(7, { includeChildren: false, limit: 10 }, 1980)).portraits).toEqual(held);
+    expect((await fetchExperiencesByRegion(7, { limit: 10 })).portraits).toEqual(held);
+    expect((await fetchPastRegionList(7, { limit: 10 }, 1980)).portraits).toEqual(held);
     answering(list);
-    expect(await fetchExperiencesByRegion(7)).not.toHaveProperty('portraits');
+    expect(await fetchExperiencesByRegion(7, { limit: 10 })).not.toHaveProperty('portraits');
   });
 
   it("on a part's pin", async () => {

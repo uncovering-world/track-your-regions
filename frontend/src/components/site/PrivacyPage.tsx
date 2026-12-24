@@ -65,7 +65,7 @@ export function PrivacyPage({ PageLink }: { PageLink: typeof RouterLink }) {
       <Typography variant="h5" component="h1" gutterBottom>Privacy</Typography>
       <Text>
         This page says what this site records about you, why, for how long, and who else sees it.
-        You can use the map and Discover without an account, and the site then records only what is under <em>Recorded for everybody</em>.
+        You can use the map without an account, and the site then records only what is under <em>Recorded for everybody</em>.
       </Text>
       <Text>There are no ads here and no visitor statistics.</Text>
       {isError && (

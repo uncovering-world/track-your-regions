@@ -54,7 +54,7 @@ describe("a card past the end of the region's list", () => {
     const { result } = open(BORGUND.id);
 
     await waitFor(() => expect(result.current.ctx.getExperienceById(BORGUND.id)).toBe(BORGUND));
-    expect(ofOneKind()).toEqual([[EUROPE, { includeChildren: false, limit: WHOLE_REGION_LIMIT, kindId: WORSHIP, cards: CARDS_WITH_LIST }]]);
+    expect(ofOneKind()).toEqual([[EUROPE, { limit: WHOLE_REGION_LIMIT, kindId: WORSHIP, cards: CARDS_WITH_LIST }]]);
     expect(result.current.ctx.experiences).toHaveLength(WHOLE_REGION_LIMIT + 1);
     await waitFor(() => expect(result.current.at).toBe(`/wv/2/r/${EUROPE}/e/${BORGUND.id}-borgund-stave-church`));
 

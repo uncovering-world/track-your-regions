@@ -79,11 +79,11 @@ Newly added keys take effect on the next `npm run dev` (restart the stack).
   the site says without it are in [privacy-page.md](privacy-page.md) § Who runs the
   site is the deployment's. A production server with neither a name nor an email
   starts, and warns once.
-- The map under Discover and under the curators' and administrators' tools is
+- The map under the curators' and administrators' tools is
   OpenFreeMap's, which asks for no key. `BASEMAP_STYLE_URL` and
   `BASEMAP_ATTRIBUTION` name another provider's MapLibre style and its credit
   (ADR-0343); both are read when the frontend is built. The provider then sees
-  the address of each visitor to Discover, as the privacy page says.
+  the address of whoever opens one of those maps, as the privacy page says.
 
 ## Building the project in one command
 

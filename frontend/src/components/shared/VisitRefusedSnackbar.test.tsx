@@ -73,7 +73,7 @@ describe('a tick the server refuses says so (#2856)', () => {
     act(() => result.current.markVisited(BASILICA));
 
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(OLD_ST_PETERS));
-    expect(result.current.visitedIds.has(BASILICA)).toBe(false);
+    expect(result.current.visitedStatusOf(BASILICA)).toBe('not_visited');
   });
 
   it('says a work taken off the list is no longer offered, never "Treasure not found"', async () => {

@@ -1,6 +1,6 @@
 /**
- * A curator's correction of a place from its pin, on a card's list of places
- * (#583): Map mode's card and Discover's panel open it alike.
+ * A curator's correction of a place from its pin, on its page's list of places
+ * (#583).
  *
  * A reader's pin names its place (ADR-0232 decision 3), and a place holds one
  * coordinate, so the correction is written on the place the pin names
