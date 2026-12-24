@@ -28,7 +28,7 @@ import type { z } from 'zod/v4';
 import type {
   CrowdedGroups, CrowdingGroup, CrowdingGroupPlace, CrowdingPlaceView,
 } from '../../api/responses/crowding.js';
-import type { ImageCredit } from '../../api/responses/experiences.js';
+import type { ImageCredit } from '../../api/responses/imageCredit.js';
 import { pool } from '../../db/index.js';
 import {
   CROWDING, FAME, KINDS, kindRecordSql, MEMBERSHIPS, membershipCandidateSql, membershipCrowdedSql,

@@ -15,7 +15,7 @@ import type {
   PinQuestion, ProposedField, QuietField, RefusedPoint, RefusedWork, ReviewQueueItem, SourceViewField,
   HeldPeriod, TimeProposal, VisitQuestion, WithdrawnPoint,
 } from '../../api/responses/reviewQueue.js';
-import type { ImageCredit } from '../../api/responses/experiences.js';
+import type { ImageCredit } from '../../api/responses/imageCredit.js';
 import type { SitePoint } from '../../api/responses/sitePoint.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import type { QueueItemKind } from './reviewQueueVocabulary.js';

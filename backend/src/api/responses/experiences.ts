@@ -13,6 +13,7 @@ import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { TEXT_SOURCES } from '@tyr/shared/textCredits';
 import { CLOSURE_REASONS, DATE_SPANS, LINK_ENDINGS, LISTING_ENDINGS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
+import { ImageCredit, ListedImageCredit } from './imageCredit.js';
 import { CommemoratedSubject, InscriptionTyped, MarkedLife, PersonKnownWorldwide, PlaceMaker } from './placePeople.js';
 import { ListedKind, PlaceKind } from './placeKind.js';
 import { PlaceAddress } from './placeAddress.js';
@@ -30,35 +31,6 @@ const DescriptionAdapted = z.boolean().describe(
 
 /** A timestamp as the wire carries it: the handler converts the driver's `Date`. */
 const timestamp = z.iso.datetime({ offset: true }).nullable();
-
-// The line under a picture: a Commons file credits a photographer and a licence
-// with a URL, and every half of that can be missing from the file page.
-export const ImageCredit = z.strictObject({
-  author: z.string().nullable().describe('The photographer or uploader, as plain text.'),
-  license: z.string().nullable().describe('The licence in the words its own name uses: "CC BY-SA 3.0", "Public domain".'),
-  licenseUrl: z.string().nullable(),
-  detailsUrl: z.string().nullable()
-    .describe("The file page or the site's own page for the object: where the full terms are."),
-  attributionRequired: z.boolean().nullable().optional()
-    .describe('Whether the licence asks for the author to be named (Commons\' `AttributionRequired`): false for public'
-      + ' domain and CC0, which show no credit. Absent on a credit stored before it was read, and null where Commons'
-      + ' did not say; the licence\'s name decides then.'),
-}).describe('Who a picture is credited to, as `ImageCreditLine` draws it (ADR-0043, ADR-0182).');
-export type ImageCredit = z.infer<typeof ImageCredit>;
-
-/**
- * A credit as a region's list and pins send it, the reads that answer for a
- * whole region (#657): without `detailsUrl` where it is the Commons page of the
- * picture beside it (`commonsFilePage`, `@tyr/shared/pictures`), which the web
- * puts back from that picture, and with it otherwise.
- */
-export const ListedImageCredit = ImageCredit.extend({
-  detailsUrl: ImageCredit.shape.detailsUrl.optional().describe(
-    "The file page or the site's own page for the object: where the full terms are. Absent where it is the Commons"
-    + ' page of the picture the credit is beside, which a reader derives from that picture (`commonsFilePage`).',
-  ),
-}).describe('Who a picture is credited to, as a region\'s list and pins send it (#657).');
-export type ListedImageCredit = z.infer<typeof ListedImageCredit>;
 
 /**
  * One place's picture and its credit, for a card that shows nothing else of it

@@ -7,7 +7,7 @@
 
 import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
-import { ImageCredit } from './experiences.js';
+import { ImageCredit } from './imageCredit.js';
 import { PeriodDate } from './periods.js';
 
 /**

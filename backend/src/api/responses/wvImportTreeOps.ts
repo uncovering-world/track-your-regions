@@ -15,7 +15,7 @@
  */
 
 import { z } from 'zod/v4';
-import { ImageCredit } from './experiences.js';
+import { ImageCredit } from './imageCredit.js';
 import { AreaGeometry } from './regions.js';
 import { SpatialAnomaly } from './wvImportCvMatch.js';
 

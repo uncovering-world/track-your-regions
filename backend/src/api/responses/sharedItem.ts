@@ -4,7 +4,7 @@
  */
 
 import { z } from 'zod/v4';
-import { ImageCredit } from './experiences.js';
+import { ImageCredit } from './imageCredit.js';
 
 const SharedItemPart = z.strictObject({
   id: z.number().int(),

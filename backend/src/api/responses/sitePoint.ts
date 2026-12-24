@@ -7,7 +7,7 @@
  */
 
 import { z } from 'zod/v4';
-import { ImageCredit } from './experiences.js';
+import { ImageCredit } from './imageCredit.js';
 
 export const SitePoint = z.strictObject({
   placeId: z.number().int().describe('The place: the site itself, or one of its parts.'),

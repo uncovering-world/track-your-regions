@@ -6,7 +6,7 @@
  */
 
 import { z } from 'zod/v4';
-import { ImageCredit } from './experiences.js';
+import { ImageCredit } from './imageCredit.js';
 import { SharedItem } from './sharedItem.js';
 import { SitePoint } from './sitePoint.js';
 
