@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: miaofeng-mountain
+ids: {wikidata: Q15895800}
+statements:
+  name: Miaofeng Mountain
+  alias: [Mount Miaofeng, 妙峰山, Miaofengshan, 金顶妙峰山]
+  shape: area
+  location: {value: {lat: 40.06822, lon: 116.02541}, source: "https://en.wikipedia.org/wiki/Mount_Miaofeng", note: "at the temples on top; Wikidata's point, 40.0724, 116.0142, lies about a kilometre to the north-west"}
+  placed_in: China > Beijing
+  access: {value: open, source: "https://xinwen.bjd.com.cn/content/s67fbc374e4b08edd28f784ab.html", note: "notice of April 2025: from 8:30, tickets until 16:00, on weekends and holidays until 16:30; 40 yuan, by the district's list of 2019 (https://www.bjmtg.gov.cn/bjmtg/c103054/201909/1034943.shtml). From 15 July to 15 October 2026 also 17:00-21:00 on Fridays, Saturdays and holidays at half price (https://www.bjnews.com.cn/detail/1784251553129897.html). It is shut in bad weather, as before 14 April 2025"}
+  visible: something
+  wikipedia_url: "https://zh.wikipedia.org/wiki/妙峰山"
+  picture: "金顶妙峰山 - panoramio.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mount_Miaofeng"
+  - "https://zh.wikipedia.org/wiki/妙峰山"
+  - "https://xinwen.bjd.com.cn/content/s67fbc374e4b08edd28f784ab.html"
+  - "https://www.bjmtg.gov.cn/bjmtg/c103054/201909/1034943.shtml"
+  - "https://www.bjnews.com.cn/detail/1784251553129897.html"
+  - "https://news.bjd.com.cn/2026/05/12/11740196.shtml"
+  - "https://xinwen.bjd.com.cn/content/s6a0fc910e4b03fa51a7ea0a9.html"
+  - "https://xinwen.bjd.com.cn/content/s6a09481ae4b0e45f3fd19a84.html"
+  - "https://xinwen.bjd.com.cn/content/s6924ff2ae4b0221b9bf0155b.html"
+  - "https://news.bjd.com.cn/2026/03/31/11662612.shtml"
+unmodelled: []
+notes: |
+  A mountain of 1,291 m about 55 km from the city, with a temple of the goddess Bixia Yuanjun, the Lady of the Golden Summit, on a ledge of its top: for centuries the great pilgrimage of Beijing and the country round.
+  The spring fair keeps the first half of the fourth month of the Chinese calendar. By the Chinese article it goes back to the Chongzhen years of the Ming, by a newspaper to the middle or late Ming. Hundreds of guilds went up along old paths with tea, porridge, lion dances and stilts. In 1925 Gu Jiegang and others of Peking University studied it, which counts as the beginning of folklore field work in China.
+  Under the Qianlong Emperor pilgrims paid for a larger temple of the goddess; the Chinese article gives the 25th year of his reign and writes 1750 beside it.
+  The temples were badly damaged in the Japanese war, and the fair was stopped after 1949. The temples were put up again in part by 1985 and opened in 1987, and the fair has been held again since 1990; another passage of the same article has 1993. No monks or priests live there. It is on the state's list of living heritage since 2008.
+  The 33rd of the new fairs ran from 17 to 31 May 2026; it was broken off on its first day at noon for the weather.
+  Miaofeng Mountain Forest Park, opened on 31 March 2026 with a ticket of 20 yuan, is another place.

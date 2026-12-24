@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yuyuantan-park
+ids: {wikidata: Q12011122}
+statements:
+  name: Yuyuantan Park
+  alias: [Jade Lake Park, Jade Deep Pool Park, 玉渊潭公园, 玉渊潭, Yuyuantan Gongyuan]
+  shape: area
+  location: {lat: 39.91569, lon: 116.31399}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1773", until: "", source: "https://en.wikipedia.org/wiki/Yuyuantan_Park", note: "the lake, with a small palace beside it, for the Qianlong Emperor"}
+    - {from: "1960", until: "", source: "https://en.wikipedia.org/wiki/Yuyuantan_Park", note: "the dried-up lake filled again from the Yongding River, a second one dug south of it (https://zh.wikipedia.org/wiki/玉渊潭公园), and the park laid out"}
+    - {until: "1983", source: "https://www.travelchinaguide.com/attraction/beijing/yuyuantan-park.htm", note: "Liuchun Garden"}
+    - {from: "1989", until: "", source: "https://zh.wikipedia.org/wiki/玉渊潭公园", note: "the cherry garden, of 25 ha"}
+  use:
+    - {value: imperial palace for short stays, from: "1773", until: "", source: "https://en.wikipedia.org/wiki/Yuyuantan_Park", note: "given up little by little in the second half of the Qing"}
+    - {value: public park, from: "1960", source: "https://en.wikipedia.org/wiki/Yuyuantan_Park"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/ticketing/index.html", note: "read in December 2026: 6:00-21:30, last entry 21:00; from June to August to 22:30, last entry 21:30. Tickets can be booked one to seven days ahead. 2 yuan, during the cherry weeks 10, and half of that for those from 7 to 18 (https://www.travelchinaguide.com/attraction/beijing/yuyuantan-park.htm)"}
+  visible: something
+  address: "10 West Third Ring Middle Road, Haidian District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yuyuantan_Park"
+  stood: {from: "1960", source: "https://en.wikipedia.org/wiki/Yuyuantan_Park"}
+  picture: "20211001 Yuyuantan Gongyuan.jpg"
+  outline: {osm: way/29222903}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Yuyuantan_Park"
+  - "https://zh.wikipedia.org/wiki/玉渊潭公园"
+  - "https://www.travelchinaguide.com/attraction/beijing/yuyuantan-park.htm"
+  - "https://english.beijing.gov.cn/specials/ticketing/index.html"
+  - "https://www.bjnews.com.cn/detail/1774348829129616.html"
+unmodelled: []
+notes: |
+  A big park round two lakes between the state guest house Diaoyutai and the television tower: 132.38 ha, 59.72 of them water, by the city's page. It is the best-known place in Beijing for cherry blossom, which has a file of its own.
+  The ground was a sight outside the town under the Liao and the Jin already.
+  Cherry trees from Japan, 180 of them, were planted in spring 1973, by one guide. The city's page counts nearly 2,000 trees today, a newspaper of March 2026 nearly 3,000 (https://www.bjnews.com.cn/detail/1774348829129616.html).

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-library-of-china
+ids: {wikidata: Q732353}
+statements:
+  name: National Library of China
+  alias: [中国国家图书馆, 国家图书馆, Guojia Tushuguan, 北京图书馆]
+  shape: area
+  location: {lat: 39.94283, lon: 116.31742}
+  placed_in: China > Beijing
+  construction:
+    - {until: "1987", source: "https://zh.wikipedia.org/wiki/中国国家图书馆", note: "the south complex"}
+    - {from: "2003", until: "2008-09", source: "https://zh.wikipedia.org/wiki/中国国家图书馆", note: "the north complex; the year of the beginning is that of its approval; another passage and the English article have November 2001"}
+  use:
+    - {value: library, from: "1987-10", source: "https://en.wikipedia.org/wiki/National_Library_of_China", note: "in this house; the older ones are in the notes"}
+    - {value: museum of old books, from: "2014", source: "https://en.wikipedia.org/wiki/National_Library_of_China", note: "the National Museum of Classic Books, in the library: rare books and maps, rubbings, oracle bones"}
+  access: {value: open, source: "https://zh.wikipedia.org/wiki/中国国家图书馆", note: "readers from 13 years up, with a passport or identity card, get a free card. The Chinese books in the north complex Tuesday to Sunday 9:00-21:00, from 1 March 2026 as summer hours (https://news.bjd.com.cn/2026/02/24/11598594.shtml)"}
+  season_rule: {value: "Its hall of Chinese books is closed on Mondays; public holidays have hours of their own", source: "https://news.bjd.com.cn/2026/02/24/11598594.shtml"}
+  visible: something
+  address: "33 Zhongguancun South Street, Haidian District, Beijing"
+  website: {value: "https://www.nlc.cn/", source: "https://zh.wikipedia.org/wiki/中国国家图书馆", note: "no page of it is used: its notice forbids programs that gather what it holds"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Library_of_China"
+  founded: {from: "1909-09-09", source: "https://zh.wikipedia.org/wiki/中国国家图书馆", note: "as the Capital Library; the German article has 24 April 1909"}
+  stood: {from: "1987", source: "https://zh.wikipedia.org/wiki/中国国家图书馆"}
+  closure:
+    - {from: "2011-05-10", until: "", source: "https://zh.wikipedia.org/wiki/中国国家图书馆", note: "the south complex alone, for repairs; books were lent again, in the north complex, from 25 August 2014"}
+  picture: "North wing of the National Library of China (20230318082607).jpg"
+  outline: {osm: way/625701993}
+kinds:
+  universities-and-libraries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Library_of_China"
+  - "https://zh.wikipedia.org/wiki/中国国家图书馆"
+  - "https://de.wikipedia.org/wiki/Chinesische_Nationalbibliothek"
+  - "https://news.bjd.com.cn/2026/02/24/11598594.shtml"
+unmodelled: []
+notes: |
+  The country's library beside Purple Bamboo Park, in two big houses, of 1987 and of 2008.
+  By the articles it had 46,145,326 items in December 2025. Among its treasures is the copy of the Complete Library of the Four Treasuries from Chengde.
+  Its first house was the temple Guanghua by Shichahai, opened to readers on 27 August 1912 and given up in 1914. It moved on to the old Imperial College's south school, to Beihai in 1925 and to Zhongnanhai in 1928, joined with the Beihai Library in 1929, and in 1931 got its own house in Wenjin Street, which now holds the old books and is another address.
+  Named Beijing Library in 1951 and National Library in 1998.

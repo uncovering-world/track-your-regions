@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: yongle-bell
+ids: {wikidata: Q11132313}
+statements:
+  name: Yongle Bell
+  alias: [Yongle Big Bell, Great Bell of Yongle, 永乐大钟, Yongle Dazhong, 华严钟]
+  held_at:
+    - {value: big-bell-temple, from: "1743", source: "https://zh.wikipedia.org/wiki/大钟寺", note: "in the bell tower at the back"}
+    - {value: wanshou-temple, from: "1607", until: "1743", source: "https://zh.wikipedia.org/wiki/万寿寺_(北京)", note: "in a bell tower of its own; the article on the Big Bell Temple has it there from 1577"}
+  iconic: true
+  work_type: bell
+  made: {from: "1420~", until: "1424", source: "https://zh.wikipedia.org/wiki/大钟寺", note: "cast at the foundry by the drum and bell towers; the bell's own article has 1424"}
+  picture: "永乐大钟正面.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Big_Bell_Temple"
+  - "https://zh.wikipedia.org/wiki/永樂大鐘"
+  - "https://zh.wikipedia.org/wiki/大钟寺"
+  - "https://zh.wikipedia.org/wiki/万寿寺_(北京)"
+unmodelled:
+  - fact: "The monk and minister Yao Guangxiao is said to have had charge of casting the Yongle Bell in Beijing, and the calligrapher Shen Du to have written its text"
+    class: attributed-maker
+    missing: "a maker by tradition only"
+notes: |
+  The largest old bronze bell in China: 46.5 t, 6.75 m high and 3.3 m wide at the mouth, covered inside and out with 230,184 characters of Buddhist texts in Chinese and Sanskrit. Its sound lasts up to three minutes.
+  It was first kept in the Hanjing Chang, a house for scriptures by the Forbidden City. It then hung in Wanshou Temple, from 1577 by the article on the Big Bell Temple and from 1607 by that on Wanshou Temple; in the 1620s it lay on the ground there.
+  In the eighth year of Qianlong it came to the temple of today. That is 1743; the bell's own article writes 1751 beside the same year of the reign. It is told that wells were dug along the road and the bell was dragged over ice, and that the tower was put up after it was hung.
+  It was struck when the emperor prayed for rain. By the articles it is struck 108 times at the turn of the year, and on the first three days of the Chinese year.

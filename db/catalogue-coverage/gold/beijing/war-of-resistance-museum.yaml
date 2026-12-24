@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: war-of-resistance-museum
+ids: {wikidata: Q700376}
+statements:
+  name: Museum of the War of Chinese People's Resistance Against Japanese Aggression
+  alias: [Memorial Hall of the War of Resistance, Anti-Japanese War Museum, 中国人民抗日战争纪念馆, 抗战馆, Kangzhan Jinianguan]
+  shape: point
+  location: {lat: 39.85082, lon: 116.2199}
+  placed_in: China > Beijing
+  within: {value: wanping-fortress, source: "https://zh.wikipedia.org/wiki/中国人民抗日战争纪念馆"}
+  construction:
+    - {until: "1987-07-06", source: "https://zh.wikipedia.org/wiki/中国人民抗日战争纪念馆"}
+    - {until: "1997-05", source: "https://zh.wikipedia.org/wiki/中国人民抗日战争纪念馆", note: "the second part; the English article has it finished on 7 July 1997"}
+    - {from: "2005", until: "2005-07", source: "https://zh.wikipedia.org/wiki/中国人民抗日战争纪念馆", note: "made larger, with the square before it"}
+  use:
+    - {value: museum, from: "1987-07-07", source: "https://zh.wikipedia.org/wiki/中国人民抗日战争纪念馆"}
+  access: {value: open, source: "https://www.1937china.com/views/cgzn/cgzn.html", note: "read in December 2026: free, with an identity card or passport; 9:00-16:30, last entry 16:00. One part of the page says no booking is needed, another that one books one to three days ahead in the museum's WeChat account. The hall with the painting is booked apart"}
+  season_rule: {value: "Closed on Mondays, public holidays and days of remembrance of the war aside", source: "https://www.1937china.com/views/cgzn/cgzn.html"}
+  closure: {from: "2024-09-29", until: "2025-07-08", source: "https://zh.wikipedia.org/wiki/中国人民抗日战争纪念馆"}
+  visible: something
+  address: "101 Wanping Inner Street, Lugouqiao, Fengtai District, Beijing"
+  website: "https://www.1937china.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_of_the_War_of_Chinese_People's_Resistance_Against_Japanese_Aggression"
+  founded: {from: "1987-07-07", source: "https://zh.wikipedia.org/wiki/中国人民抗日战争纪念馆"}
+  stood: {from: "1987-07-06", source: "https://zh.wikipedia.org/wiki/中国人民抗日战争纪念馆"}
+  picture: "AntijapaneseWarMemorialMuseum.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_of_the_War_of_Chinese_People's_Resistance_Against_Japanese_Aggression"
+  - "https://zh.wikipedia.org/wiki/中国人民抗日战争纪念馆"
+  - "https://www.1937china.com/views/cgzn/cgzn.html"
+  - "https://www.bjnews.com.cn/detail/1751976303129120.html"
+unmodelled:
+  - fact: "The hall of the half-round painting in Beijing's museum of the war against Japan is shown four times a day to 50 people at a time, booked by name"
+    class: part-state
+    missing: "a rule of entry of a part of a museum that has no file of its own"
+notes: |
+  The state's museum of the war with Japan, in the walled town where the fighting of July 1937 began, on the site of the county office of the time. It opened on the fiftieth anniversary of that day.
+  It shows the war from 1931 to 1945 as the whole people's, with the Communist Party as its mainstay, in its own words. A half-round painting with objects before it, in a hall of 7 July 1988 by the English article, shows the fight at the Marco Polo Bridge. The last hall honours the dead, with a statue of the unknown martyr.
+  Leaders of China come here on anniversaries of the war. The Japanese prime minister Murayama Tomiichi was the first in office to visit, on 2 May 1995; Ma Ying-jeou came in 2024.

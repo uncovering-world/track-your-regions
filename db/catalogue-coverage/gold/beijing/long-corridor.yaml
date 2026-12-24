@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: long-corridor
+ids: {wikidata: Q3378518}
+statements:
+  name: Long Corridor
+  alias: [颐和园长廊, 长廊, Changlang, Chang Lang, 千柱廊]
+  shape: point
+  location: {lat: 39.99711, lon: 116.27083}
+  placed_in: {value: China > Beijing, source: "https://en.wikipedia.org/wiki/Long_Corridor"}
+  part_of: {value: summer-palace, role: feature, source: "https://en.wikipedia.org/wiki/Long_Corridor", note: "along the north shore of the lake, at the foot of Longevity Hill"}
+  construction:
+    - {from: "1750", until: "", source: "https://zh.wikipedia.org/wiki/颐和园长廊", note: "so that Qianlong's mother could walk out of the rain and the snow"}
+    - {until: "1888", source: "https://zh.wikipedia.org/wiki/颐和园长廊", note: "built again under Cixi; the English article has 1886"}
+  access: {value: open, source: "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562531.html", note: "with the ticket of the Summer Palace, 30 yuan from April to October and 20 from November to March, concessions half; the gates of the park let in 6:00-19:00, from November to March 6:30-18:00"}
+  visible: something
+  address: "Summer Palace, 19 Xinjian Gongmen Road, Haidian District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Long_Corridor"
+  stood:
+    - {from: "1750", until: "1860-10-18", reason: destroyed, source: "https://zh.wikipedia.org/wiki/颐和园长廊", note: "burnt with the garden by British and French troops; the day is the German article's on the palace (https://de.wikipedia.org/wiki/Neuer_Sommerpalast_(Peking))"}
+    - {from: "1888", source: "https://zh.wikipedia.org/wiki/颐和园长廊"}
+  length_km: {value: 0.728, source: "https://zh.wikipedia.org/wiki/颐和园长廊", note: "752 m with its four pavilions"}
+  picture: "Summer Palace at Beijing 21.jpg"
+  line: {osm: way/43978818}
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Long_Corridor"
+  - "https://en.wikipedia.org/wiki/Summer_Palace"
+  - "https://zh.wikipedia.org/wiki/颐和园长廊"
+  - "https://zh.wikipedia.org/wiki/颐和园"
+  - "https://de.wikipedia.org/wiki/Neuer_Sommerpalast_(Peking)"
+  - "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562531.html"
+unmodelled: []
+notes: |
+  A covered walk of 273 bays between the lake and the hill, painted on every beam. Four eight-sided pavilions stand on it for the four seasons, two on either side of the gate to the Hall of Dispelling Clouds.
+  There are over 14,000 paintings by both articles on it, 17,000 by the Chinese article on the palace: views of the West Lake, birds and flowers, and scenes from the Journey to the West, the Three Kingdoms and other tales.
+  Repaired in 1902 under Cixi, in 1959, in 1979 and in 2006. In 1966 the staff brushed some of the paintings over with white to save them; those that were spoilt were painted anew in 1979.
+  In the Guinness book since 1990 as the longest wooden gallery in the world, by the Chinese article.

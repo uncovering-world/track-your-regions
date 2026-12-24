@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dabaotai
+ids: {wikidata: Q10937871}
+statements:
+  name: Dabaotai Western Han Tomb Museum
+  alias: [Beijing Dabaotai Site Museum, 大葆台西汉墓博物馆, 大葆台汉墓, 北京大葆台遗址博物馆, Dabaotai Hanmu]
+  shape: area
+  location: {lat: 39.805, lon: 116.291}
+  placed_in: China > Beijing
+  construction:
+    - {until: "1983", source: "https://zh.wikipedia.org/wiki/大葆台汉墓", note: "the first museum building over the tomb"}
+    - {from: "2015~", until: "2025", source: "https://zh.wikipedia.org/wiki/大葆台汉墓", note: "the new house, planned at a meeting of October 2015; the date of the opening is on https://wwj.beijing.gov.cn/bjww/362679/362680/482911/743621451/index.html"}
+  use:
+    - {value: tomb of a king and his queen, from: "-0045?", source: "https://zh.wikipedia.org/wiki/大葆台汉墓", note: "the death of Liu Jian, whom the English article has in it; Liu Dan, the other name put forward, died in 80 BC"}
+    - {value: museum, from: "1983-12-01", source: "https://zh.wikipedia.org/wiki/大葆台汉墓"}
+  access: {value: open, source: "https://wwj.beijing.gov.cn/bjww/362679/362680/482911/743621451/index.html", note: "page of May 2025: 9:00-17:00, last entry 16:30; the lasting exhibition free and without booking"}
+  season_rule: {value: "Closed on Mondays, public holidays aside", source: "https://wwj.beijing.gov.cn/bjww/362679/362680/482911/743621451/index.html"}
+  closure: {from: "2012-07-01", until: "2025-05-20", source: "https://zh.wikipedia.org/wiki/大葆台汉墓", note: "by the English article it opened for a short time in September 2012 between"}
+  visible: something
+  wikipedia_url: "https://zh.wikipedia.org/wiki/大葆台汉墓"
+  founded: {from: "1983-12-01", source: "https://zh.wikipedia.org/wiki/大葆台汉墓", note: "the museum"}
+  address: {value: "707 Guogongzhuang, Fengtai District, Beijing", source: "https://wwj.beijing.gov.cn/bjww/362679/362680/482911/743621451/index.html"}
+  stood: {from: "-0045?", source: "https://zh.wikipedia.org/wiki/大葆台汉墓", note: "the tomb, robbed and burnt in old times; the year as above"}
+  picture: {rule: "the burial chamber with its wall of cypress beams in the new museum, opened in 2025", note: "no picture of the new house was found on Commons in December 2026; the two there are of 2011"}
+  outline: {osm: way/1012672989}
+kinds:
+  archaeology: {type: museum}
+  tombs-and-mausoleums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dabaotai_Western_Han_Dynasty_Mausoleum"
+  - "https://zh.wikipedia.org/wiki/大葆台汉墓"
+  - "https://wwj.beijing.gov.cn/bjww/362679/362680/482911/743621451/index.html"
+unmodelled: []
+notes: |
+  A royal tomb of the Han found under a mound in June 1974 and dug out until June 1975, with the queen's beside it. Its chamber stands inside a wall of about 15,880 beams of cypress laid with their ends inwards, a form kept for emperors and kings, seen whole here for the first time in China. Three painted carriages and the bones of eleven horses lay in the passages.
+  Who lies in it is disputed: Liu Dan, King of Yan, who died in 80 BC, or his son Liu Jian, King of Guangyang, who died in 45 BC. The English article has only Liu Jian. So no person is stated.
+  Robbers had been in both tombs; some 400 things were left.
+  The first museum was shut in July 2012 for its building, which was not safe; the English article tells of a flood after heavy rain. The new one has 7,600 square metres.
+  A city monument since October 1995. An old brick well between the tombs and traces of a house of the Jin were found too.

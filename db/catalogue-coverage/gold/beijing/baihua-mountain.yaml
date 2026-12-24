@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baihua-mountain
+ids: {wikidata: Q113481826}
+statements:
+  name: Mount Baihua
+  alias: [Baihua Mountain, Baihuashan, Hundred Flowers Mountain, 百花山]
+  shape: area
+  location: {lat: 39.85677, lon: 115.61047}
+  placed_in: China > Beijing
+  access: {value: open, source: "https://www.bjmtg.gov.cn/bjmtg/c104898/202507/627654d13822464392d62e986a7efbb5.shtml", note: "the season of the side of Mentougou is below; 40 yuan by the district's list of 2019 (https://www.bjmtg.gov.cn/bjmtg/c103054/201909/1034943.shtml). It is shut before storms, as on 11 August 2026 (https://xinwen.bjd.com.cn/content/s6a79a4e3e4b03fa51a82bf3b.html). The side of Fangshan has an entrance of its own"}
+  season_rule: {value: "Closed from the middle of October until spring against forest fires; in 2026 from 19 October", source: "https://www.bjmtg.gov.cn/bjmtg/c104898/202507/627654d13822464392d62e986a7efbb5.shtml", note: "2026 by https://www.bjnews.com.cn/detail/1792394571129447.html; in 2025 the side of Fangshan was opened on 26 April (https://xinwen.bjd.com.cn/content/s680ad560e4b0380e186b52a0.html)"}
+  season: {value: "closed:10/04~", source: "https://www.bjmtg.gov.cn/bjmtg/c104898/202507/627654d13822464392d62e986a7efbb5.shtml"}
+  visible: something
+  wikipedia_url: "https://zh.wikipedia.org/wiki/百花山"
+  picture: "百花山之晨 - Warm Morning Light - 2012.08 - panoramio.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/百花山"
+  - "https://www.bjmtg.gov.cn/bjmtg/c104898/202507/627654d13822464392d62e986a7efbb5.shtml"
+  - "https://www.bjmtg.gov.cn/bjmtg/c103054/201909/1034943.shtml"
+  - "https://xinwen.bjd.com.cn/content/s6a79a4e3e4b03fa51a82bf3b.html"
+  - "https://www.bjnews.com.cn/detail/1792394571129447.html"
+  - "https://xinwen.bjd.com.cn/content/s680ad560e4b0380e186b52a0.html"
+unmodelled: []
+notes: |
+  The Mountain of a Hundred Flowers, 1,991 m, between the districts of Mentougou and Fangshan, known for its flowery meadows near the top, its old trees and sunrises over clouds. Woods cover over 70 per cent of it.
+  Two scenic areas share it, one on the north side and one, of 819 ha, on the south, from which a road goes up to the top. A radar station of the air traffic control has stood on the summit since June 2008.
+  Protected by the district of Mentougou since 12 December 1981, a nature reserve of the city since 1985 and of the state since 14 January 2008.

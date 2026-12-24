@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: purple-bamboo-park
+ids: {wikidata: Q7261399}
+statements:
+  name: Purple Bamboo Park
+  alias: [Zizhuyuan Park, Zizhuyuan, 紫竹院公园, 紫竹院, Black Bamboo Park]
+  shape: area
+  location: {lat: 39.94137, lon: 116.31314}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1577", until: "", source: "https://en.wikipedia.org/wiki/Purple_Bamboo_Park", note: "a garden of the Wanli Emperor on the bank of the lake"}
+    - {from: "1953", until: "1954", source: "https://zh.wikipedia.org/wiki/紫竹院公园", note: "the park; opened in 1954 by the English article"}
+  use:
+    - {value: imperial garden, from: "1577", until: "", source: "https://en.wikipedia.org/wiki/Purple_Bamboo_Park", note: "no page read has the year of its end"}
+    - {value: public park, from: "1954", source: "https://en.wikipedia.org/wiki/Purple_Bamboo_Park"}
+  access: {value: open, source: "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562540.html", note: "page of March 2026: free, every day 6:00-22:00 from April to October and to 21:30 from November to March, last entry 21:00"}
+  visible: something
+  address: "35 Zhongguancun South Street, Haidian District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Purple_Bamboo_Park"
+  stood: {from: "1954", source: "https://en.wikipedia.org/wiki/Purple_Bamboo_Park"}
+  picture: "Zizhuyuan Park (20240731155035).jpg"
+  outline: {osm: way/30725406}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Purple_Bamboo_Park"
+  - "https://zh.wikipedia.org/wiki/紫竹院公园"
+  - "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562540.html"
+  - "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202603/t20260314_4557263.html"
+unmodelled: []
+notes: |
+  A park of bamboo and water, 47.35 ha, a third of it lakes: three of them, with two islands, and tens of thousands of bamboos of many kinds. The three lakes were formed in 1159, by the English article.
+  It is named after a temple in its north-west, Fuyin Zizhu Yuan.
+  The Chang River, the old way of the court to the Summer Palace, runs through it, and the boats between the zoo and the palace change here.
+  Since 2004 parents have met here to look for husbands and wives for their grown children. In the Olympic summer of 2008 it was one of three parks named for protests.

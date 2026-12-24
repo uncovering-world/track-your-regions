@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cherry-blossom-at-yuyuantan
+statements:
+  name: Cherry blossom at Yuyuantan Park
+  alias: [Yuyuantan Cherry Blossom Festival, Yuyuantan Cherry Blossom Culture Event, 玉渊潭樱花节, 玉渊潭公园樱花文化活动]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/玉渊潭公园"}
+  held_at: {value: yuyuantan-park, source: "https://www.bjnews.com.cn/detail/1774348829129616.html"}
+  season: {value: "held:03/05~", source: "https://www.bjnews.com.cn/detail/1773716270129333.html"}
+  season_rule: {value: "When the cherries bloom, the first from the middle of March, the late double ones last", source: "https://www.bjnews.com.cn/detail/1774348829129616.html", note: "the park's event of 2026 ran to the middle of May, its end left to the blossom (https://www.bjnews.com.cn/detail/1773716270129333.html)"}
+  occurrence: {from: "2026-03-18", until: "2026-05", source: "https://www.beijing.gov.cn/fwcj/calendar/yyhd/69b903c67d7ffc388a48c4cc.html", note: "the 37th cherry blossom event, to the middle of May"}
+  access: {value: open, source: "https://www.bjnews.com.cn/detail/1773716270129333.html", note: "2026: with the park's ticket, 10 yuan instead of 2 while the event lasts, half price 5; sold in the WeChat programmes 畅游公园 and 北京市玉渊潭公园5G"}
+  picture: {rule: "cherry trees in blossom in Yuyuantan Park, with the lake or the television tower", note: "no picture that surely shows them was found on Commons in December 2026"}
+kinds:
+  seasonal-phenomena: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/玉渊潭公园"
+  - "https://www.bjnews.com.cn/detail/1774348829129616.html"
+  - "https://www.bjnews.com.cn/detail/1773716270129333.html"
+  - "https://www.beijing.gov.cn/fwcj/calendar/yyhd/69b903c67d7ffc388a48c4cc.html"
+  - "https://xinwen.bjd.com.cn/content/s69be0745e4b0cd719e9f4edf.html"
+  - "https://www.travelchinaguide.com/attraction/beijing/yuyuantan-park.htm"
+unmodelled: []
+notes: |
+  Nearly 3,000 trees of over 40 kinds in the west of the park, by a newspaper of March 2026; the city's page counts fewer. The first to open is an early kind from Hangzhou, the last are the Kanzan and Fugenzo with their double flowers.
+  Over 100 trees brought on in a warm house and set out in March make the beginning earlier than nature would; some were shown at the Spring Festival of 2026.

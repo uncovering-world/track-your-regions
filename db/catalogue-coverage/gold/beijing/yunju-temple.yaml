@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yunju-temple
+ids: {wikidata: Q1528443}
+statements:
+  name: Yunju Temple
+  alias: [云居寺, 房山云居寺, Yunju Si]
+  shape: area
+  location: {lat: 39.60806, lon: 115.76778}
+  placed_in: China > Beijing
+  construction:
+    - {from: "0631", until: "", source: "https://zh.wikipedia.org/wiki/房山云居寺", note: "the lower temple, by the monk Jingwan"}
+    - {from: "1984", until: "1999-07", source: "https://zh.wikipedia.org/wiki/房山云居寺", note: "the halls built again after the rules of the Qing for building"}
+    - {from: "2009-09-09", until: "2014-09-09", source: "https://zh.wikipedia.org/wiki/房山云居寺", note: "the south pagoda, of the Liao, lost to Japanese shells in 1942"}
+  use:
+    - {value: temple, from: "0631", until: "194X", source: "https://zh.wikipedia.org/wiki/房山云居寺", note: "its halls were bombed from 1939 to 1940 and lost"}
+    - {value: sight open to visitors, from: "1987-10-01", source: "https://zh.wikipedia.org/wiki/房山云居寺"}
+    - {value: temple, from: "1999-05-13", source: "https://zh.wikipedia.org/wiki/房山云居寺", note: "given back to worship"}
+  access: {value: open, source: "https://xinwen.bjd.com.cn/content/s69f1a26fe4b0cd719ea14bb0.html", note: "page of April 2026: 9:00-16:30, last entry 16:00, for the temple and Shijing Mountain. 40 yuan, children, students and older people 20, by a page of December 2021 (https://www.beijing.gov.cn/renwen/whrl/rdtj/202112/t20211207_2555555.html). Free with a ticket of the exhibition of its stones in the city's archive, to the end of 2026 (https://xinwen.bjd.com.cn/content/s6a2a1f81e4b03fa51a7faa39.html). No page read says how to dress"}
+  visible: something
+  not_in_worship: {from: "194X", until: "1999-05-13", source: "https://zh.wikipedia.org/wiki/房山云居寺"}
+  address: {value: "Shuitou Village, Dashiwo Town, Fangshan District, Beijing", source: "https://xinwen.bjd.com.cn/content/s69f1a26fe4b0cd719ea14bb0.html"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yunju_Temple"
+  founded: {from: "0611~", source: "https://en.wikipedia.org/wiki/Yunju_Temple", note: "the time of Jingwan's vow to cut the scriptures in stone. By this article building began under the Northern Qi, 550 to 570; the Chinese one traces the temple to the Daye years of the Sui"}
+  stood:
+    - {from: "0631", until: "194X", reason: destroyed, source: "https://zh.wikipedia.org/wiki/房山云居寺", note: "the halls, by Japanese bombs and shells; the north pagoda and smaller ones were left"}
+    - {from: "1987", source: "https://zh.wikipedia.org/wiki/房山云居寺", note: "the first halls built again were ready in 1985"}
+  picture: "Pagoda built in Liao Dynasty of Yunju Temple, 2016-09-08.jpg"
+  outline: {osm: way/313092717}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Yunju_Temple"
+  - "https://zh.wikipedia.org/wiki/房山云居寺"
+  - "https://de.wikipedia.org/wiki/Yunju-Tempel"
+  - "https://xinwen.bjd.com.cn/content/s69f1a26fe4b0cd719ea14bb0.html"
+  - "https://www.beijing.gov.cn/renwen/whrl/rdtj/202112/t20211207_2555555.html"
+  - "https://xinwen.bjd.com.cn/content/s6a2a1f81e4b03fa51a7faa39.html"
+  - "https://www.beijing.gov.cn/gate/big5/www.beijing.gov.cn/renwen/rwzyd/lyjq/4A/yjs/202210/t20221018_2838656.html"
+  - "https://news.bjd.com.cn/2025/07/27/11249094.shtml"
+unmodelled: []
+notes: |
+  The temple of the stone scriptures, called the Dunhuang of Beijing: a whole Buddhist canon cut in stone so that it would outlive any persecution. The monk Jingwan began it about 611, and others went on for over a thousand years, to 14,278 slabs with 1,122 texts.
+  Slabs of the Sui and the Tang lie in nine caves on Shijing Mountain above. Those of the Liao and the Jin lay under the temple; they were dug out from 1957 and put back below ground on 9 September 1999 to keep them safe. Over 77,000 wooden printing blocks of the Qing and over 22,000 scrolls are kept here too.
+  Seven pagodas of the Tang and five of the Liao stand here; the north pagoda was repaired in 1989. Two relics held to be the Buddha's were found in the cave Leiyin on 27 November 1981.
+  A national monument since 4 March 1961. It was shut in July 2025 for a flood alert, like other sights of Fangshan.

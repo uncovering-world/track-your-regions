@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kunming-lake
+ids: {wikidata: Q2281986}
+statements:
+  name: Kunming Lake
+  alias: [昆明湖, Kunming Hu]
+  shape: area
+  location: {lat: 39.99167, lon: 116.27222}
+  placed_in: {value: China > Beijing, source: "https://en.wikipedia.org/wiki/Kunming_Lake"}
+  part_of: {value: summer-palace, role: feature, source: "https://en.wikipedia.org/wiki/Kunming_Lake", note: "three quarters of its ground"}
+  construction:
+    - {until: "1291", source: "https://en.wikipedia.org/wiki/Kunming_Lake", note: "a pond at the foot of the hill made by Guo Shoujing into a reservoir for the capital of the Yuan; the article on the palace has his works begin about 1271"}
+    - {from: "1750", until: "1764", source: "https://en.wikipedia.org/wiki/Kunming_Lake", note: "dug wider by almost 10,000 workers, when the garden was made for the Qianlong Emperor"}
+  access: {value: open, source: "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562531.html", note: "with the ticket of the Summer Palace, 30 yuan from April to October and 20 from November to March, concessions half. Boats from the middle of March: in 2026 19 docks, 11 routes and 290 boats (https://english.beijing.gov.cn/latest/news/202603/t20260314_4557269.html)"}
+  visible: something
+  address: "Summer Palace, 19 Xinjian Gongmen Road, Haidian District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kunming_Lake"
+  picture: "Kunming Lake of Summer Palace (20240706140421).jpg"
+  outline: {osm: relation/2308772}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/清华大学"
+  - "https://en.wikipedia.org/wiki/Kunming_Lake"
+  - "https://en.wikipedia.org/wiki/Summer_Palace"
+  - "https://zh.wikipedia.org/wiki/昆明湖"
+  - "https://zh.wikipedia.org/wiki/颐和园"
+  - "https://de.wikipedia.org/wiki/Kunming_Hu"
+  - "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562531.html"
+  - "https://english.beijing.gov.cn/latest/news/202603/t20260314_4557269.html"
+  - "https://gygl.beijing.gov.cn/xxgk/xxgk_ywdt/202601/t20260126_4465736.html"
+  - "https://www.bjnews.com.cn/detail/1768611730129799.html"
+unmodelled:
+  - fact: "The scholar Wang Guowei drowned himself in Kunming Lake in Beijing in June 1927"
+    class: person-tie
+    missing: "a person's death at a place that is not his memorial"
+notes: |
+  A lake of 2.2 square km, on average 1.5 m deep, dug by hand. Three islands in it stand for the isles of the immortals, and a causeway with six bridges copies the one on the West Lake of Hangzhou. The Seventeen-Arch Bridge, 150 m long, leads to the southern island; by its eastern end lies a bronze ox cast in 1755 against floods.
+  It was called Jar Hill Pond and West Lake before Qianlong named it after a pool where an emperor of the Han had trained his navy.
+  Dredged in 1990 and 1991, by the article for the first time in 240 years: 652,600 cubic metres of mud came out, and 205 Japanese bombs of the war. A canal of 1965 brings it water, and since 2014 the South-North Water Transfer.
+  In winter it is the largest natural rink of the city, by The Beijing News. In 2026 it was open from 17 January, 8:30-17:00 with the last entry at 16:30, planned until 4 February; there are ice carts and ice bicycles.
+  It was made by hand, though the kind is of natural sights; no `stood` is written for a lake.

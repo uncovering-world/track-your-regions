@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beijing-botanical-garden
+ids: {wikidata: Q894657}
+statements:
+  name: China National Botanical Garden
+  alias: [Beijing Botanical Garden, 国家植物园, Guojia Zhiwuyuan, 北京植物园, Beijing Zhiwuyuan]
+  shape: area
+  location: {lat: 39.99279, lon: 116.20934}
+  placed_in: China > Beijing
+  within: {value: western-hills, source: "https://de.wikipedia.org/wiki/Botanischer_Garten_Peking"}
+  construction:
+    - {from: "1956", until: "", source: "https://zh.wikipedia.org/wiki/国家植物园_(北京)"}
+    - {until: "1981", source: "https://en.wikipedia.org/wiki/China_National_Botanical_Garden", note: "the peony garden, 10 ha"}
+    - {from: "1998-03", until: "2000-01", source: "https://www.chnbg.cn/about_us.html", note: "the big greenhouse"}
+  use:
+    - {value: botanical garden, from: "1956", source: "https://zh.wikipedia.org/wiki/国家植物园_(北京)"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/ticketing/index.html", note: "read in December 2026: the north garden 6:00-20:00, from 16 November to 15 March 6:30-18:00; the south garden 8:00-17:00, in winter to 16:30; 10 yuan"}
+  visible: something
+  address: "Wofosi Road, Xiangshan, Haidian District, Beijing"
+  website: "https://www.chnbg.cn/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/China_National_Botanical_Garden"
+  founded: {from: "1956", source: "https://zh.wikipedia.org/wiki/国家植物园_(北京)", note: "national garden under its new name since 18 April 2022"}
+  stood: {from: "1956", source: "https://zh.wikipedia.org/wiki/国家植物园_(北京)"}
+  picture: "Beijing Botanical Garden - Oct 09 - IMG 1193.jpg"
+  outline: {osm: relation/8758747}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://en.wikipedia.org/wiki/China_National_Botanical_Garden"
+  - "https://zh.wikipedia.org/wiki/国家植物园_(北京)"
+  - "https://de.wikipedia.org/wiki/Botanischer_Garten_Peking"
+  - "https://www.chnbg.cn/about_us.html"
+  - "https://english.beijing.gov.cn/specials/ticketing/index.html"
+  - "https://www.chnbg.cn/detail/5180.html"
+unmodelled:
+  - fact: "The peony gardens of Beijing's botanical garden are closed for rebuilding from 16 November 2026"
+    class: part-state
+    missing: "a closing of a part of a garden that has no file of its own"
+  - fact: "Puyi, the last emperor, worked in Beijing's botanical garden for more than a year in the early 1960s"
+    class: person-tie
+    missing: "a person's work at a place that was not made for his memory"
+notes: |
+  Two gardens on two sides of a road at the foot of the Western Hills, one name since 2022: the north one, the old Beijing Botanical Garden, with the big greenhouse, peonies, peaches and roses, and the south one of the Academy's Institute of Botany. The State Council allowed the national garden on 28 December 2021. It is planned for nearly 600 ha.
+  In the north garden stand Wofo Temple, the Temple of the Reclining Buddha, a museum of the novelist Cao Xueqin and the graves of the reformer Liang Qichao and the warlord Sun Chuanfang.
+  A dawn redwood is among its rare trees, a kind found alive in the 1940s that had been thought long extinct.

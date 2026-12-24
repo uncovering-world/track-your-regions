@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lingshan
+ids: {wikidata: Q20984061}
+statements:
+  name: Mount Ling
+  alias: [Lingshan, Dongling Mountain, Donglingshan, 灵山, 东灵山, 北京灵山]
+  shape: area
+  location: {lat: 40.03091, lon: 115.45423}
+  placed_in: China > Beijing
+  access: {value: none, source: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202605/t20260506_4636633.html", note: "page of 6 May 2026: still shut, and nobody may climb it. The firm that runs it is mending roads and houses for an opening under rules, with no date; night climbs will stay forbidden. A newspaper page of 2 October 2026 has a festival in the villages at its foot and no word of an opening (https://www.bjnews.com.cn/detail/1790913080019004.html)"}
+  within: {value: western-hills, source: "https://en.wikipedia.org/wiki/Mount_Ling_(Beijing)"}
+  closure: {from: "2019", source: "https://xinwen.bjd.com.cn/content/s68cb7785d5dee3918d3e7497.html", note: "by the district, to spare its meadows and woods"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mount_Ling_(Beijing)"
+  picture: "灵山美景 - Scenery of Lingshan Mountain - 2016.08 - panoramio.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mount_Ling_(Beijing)"
+  - "https://zh.wikipedia.org/wiki/灵山_(北京)"
+  - "https://zh.wikipedia.org/wiki/东灵山"
+  - "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202605/t20260506_4636633.html"
+  - "https://xinwen.bjd.com.cn/content/s68cb7785d5dee3918d3e7497.html"
+  - "https://www.bjnews.com.cn/detail/1790913080019004.html"
+  - "https://news.bjd.com.cn/2026/04/30/11719362.shtml"
+  - "https://news.bjd.com.cn/2026/05/07/11730923.shtml"
+unmodelled: []
+notes: |
+  The highest mountain of Beijing, 2,303 m, on the border with Hebei about 120 km west of the city, with meadows on its upper slopes. Over 100 kinds of birds have been seen on it.
+  When it opens it is to keep a season from 1 April to 15 November, by the same page of May 2026.
+  Before 2019 one could drive up to about 1,650 m and take a chair lift from June to October; the summit was an hour's walk from its upper end.
+  Hikers go up all the same and are turned back or rescued: on the night of 6 May 2026 firemen brought down three young men caught in a storm.
+  Part of the nature reserve of Baihua Mountain since 1985, by the Chinese article.

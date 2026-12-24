@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wanping-fortress
+ids: {wikidata: Q1538571}
+statements:
+  name: Wanping Fortress
+  alias: [Wanping Castle, Wanping City, 宛平城, Wanping Cheng, 拱极城, Gongji Cheng]
+  shape: area
+  location: {lat: 39.85, lon: 116.22}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1638", until: "1640", source: "https://en.wikipedia.org/wiki/Wanping_Fortress", note: "the Chinese article has it begun in 1640"}
+    - {until: "1986", source: "https://zh.wikipedia.org/wiki/宛平城", note: "the two gate towers, built again as they had been"}
+    - {from: "2001", until: "2002", source: "https://zh.wikipedia.org/wiki/宛平城", note: "four corner towers and others built again"}
+    - {from: "2004", until: "2005", source: "https://zh.wikipedia.org/wiki/宛平城", note: "inside the walls the county office of 2004, and the posting station and part of the barracks of 2005, built again in the old manner; a temple and a stage for opera were added in the same works, which began in 2003"}
+  use:
+    - {value: fortress, from: "1640", until: "1928", source: "https://zh.wikipedia.org/wiki/宛平城"}
+    - {value: county seat, from: "1928-12", until: "1937", source: "https://zh.wikipedia.org/wiki/宛平城", note: "of Wanping, whose name it took"}
+    - {value: pedestrian street of shops and small museums, from: "2002", source: "https://zh.wikipedia.org/wiki/宛平城", note: "most of those who lived inside had moved out"}
+  access: {value: open, source: "https://xinwen.bjd.com.cn/content/s68d77b35e4b0221b9bed7330.html", note: "page of 27 September 2025: the walls 9:00-19:00 from April to October and to 18:00 from November to March, tickets in the WeChat account 卢沟桥文化公园; 30 yuan (https://xinwen.bjd.com.cn/content/s69918fade4b0cd719e9dbdc6.html). The streets inside are a quarter with a gate at each end"}
+  visible: something
+  address: "Wanping, Fengtai District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wanping_Fortress"
+  stood: {from: "1640", source: "https://zh.wikipedia.org/wiki/宛平城"}
+  picture: "Wanping Castle 10.jpg"
+  outline: {osm: way/27035588}
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wanping_Fortress"
+  - "https://zh.wikipedia.org/wiki/宛平城"
+  - "https://zh.wikipedia.org/wiki/卢沟桥"
+  - "https://de.wikipedia.org/wiki/Wanping-Festung"
+  - "https://xinwen.bjd.com.cn/content/s68d77b35e4b0221b9bed7330.html"
+  - "https://xinwen.bjd.com.cn/content/s69918fade4b0cd719e9dbdc6.html"
+  - "https://xinwen.bjd.com.cn/content/s686cd194e4b0aabe0a035c3e.html"
+  - "https://www.bjft.gov.cn/xwdt/jcdt/bmdt/202608/t20260817_221981.shtml"
+  - "https://news.bjd.com.cn/2026/02/21/11594513.shtml"
+  - "https://news.bjd.com.cn/2026/01/31/11557834.shtml"
+unmodelled:
+  - fact: "Of the walls of Wanping in Beijing only the stretch south of the two gates is open to visitors"
+    class: part-state
+    missing: "a closing of a part of a sight that has no file of its own"
+notes: |
+  A small walled town of the end of the Ming, 640 m by 320 m, with one gate to the east and one to the west, by the Marco Polo Bridge. It was built to guard Beijing against the rebel Li Zicheng; the eunuch Wu Jun had charge of the works.
+  The Japanese shelled it in July 1937, and the marks are still to be seen in the south wall. Many temples round it were lost then.
+  The towers fell to ruin, and the inner doors of the gates were taken down in 1958 for the traffic. It is protected with the bridge since 1961. After works the bridge, the town and the park of sculptures south of it were opened again on 8 July 2025, and the wall was opened to walkers on 27 September 2025.
+  The museum of the war against Japan inside has a file of its own; a museum of the bridge was opened on 10 September 2008. A festival of the Mid-Autumn moon is held here every year since then, and at the Spring Festival of 2026 there was a fair with opera, from 15 to 23 February, and by the city's list a market with lights at night until 3 March.

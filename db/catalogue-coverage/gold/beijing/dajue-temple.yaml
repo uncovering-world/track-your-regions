@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dajue-temple
+ids: {wikidata: Q250002}
+statements:
+  name: Dajue Temple
+  alias: [Temple of Great Enlightenment, 大觉寺, Dajue Si, 清水院]
+  shape: area
+  location: {lat: 40.05111, lon: 116.09917}
+  placed_in: China > Beijing
+  within: {value: western-hills, source: "https://zh.wikipedia.org/wiki/西山_(北京)"}
+  construction:
+    - {until: "1068", source: "https://zh.wikipedia.org/wiki/大觉寺_(北京)", note: "as the Court of Clear Water, under the Liao; a stele of the time tells it"}
+    - {from: "1428", until: "", source: "https://zh.wikipedia.org/wiki/大觉寺_(北京)", note: "built again and given the name of today"}
+    - {from: "1720", until: "", source: "https://zh.wikipedia.org/wiki/大觉寺_(北京)", note: "Siyi Hall and other rooms, by the prince who became the Yongzheng Emperor"}
+    - {until: "1747", source: "https://zh.wikipedia.org/wiki/大觉寺_(北京)", note: "the white pagoda of the monk Jialing; by the English article built soon after he died in 1728"}
+  use:
+    - {value: imperial travelling palace, from: "11XX", until: "", source: "https://zh.wikipedia.org/wiki/大觉寺_(北京)", note: "under the Jin, one of the eight water courts of the Zhangzong Emperor in the Western Hills"}
+    - {value: temple, from: "1068", until: "", source: "https://zh.wikipedia.org/wiki/大觉寺_(北京)", note: "no page read has its end"}
+    - {value: forestry college, from: "1952", until: "", source: "https://zh.wikipedia.org/wiki/大觉寺_(北京)", note: "for a time"}
+    - {value: sight open to visitors, from: "1992-04-10", source: "https://zh.wikipedia.org/wiki/大觉寺_(北京)"}
+  access: {value: open, source: "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1727765/1727766/index.html", note: "read in December 2026: 9:00-17:00 all the year, tickets until 16:30; 20 yuan, students half, free for pupils, from 60 years up and, on Wednesdays, for the first 200"}
+  visible: something
+  not_in_worship: {source: "https://zh.wikipedia.org/wiki/大觉寺_(北京)", note: "kept by the city's heritage bureau since 1988; no page read says when worship ended"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dajue_Temple"
+  founded: {from: "1068", source: "https://zh.wikipedia.org/wiki/大觉寺_(北京)"}
+  stood: {from: "1428", source: "https://zh.wikipedia.org/wiki/大觉寺_(北京)", note: "as built again; the Chinese article has it wrecked at the end of the Ming, the English one the temple of today go back to 1428"}
+  picture: "Gate of Dajue Temple (20260521164759).jpg"
+  outline: {osm: way/161864303}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Dajue_Temple"
+  - "https://zh.wikipedia.org/wiki/西山_(北京)"
+  - "https://zh.wikipedia.org/wiki/大觉寺_(北京)"
+  - "https://de.wikipedia.org/wiki/Dajue_Si"
+  - "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1727765/1727766/index.html"
+  - "https://xinwen.bjd.com.cn/content/s67287007d5de417e57f1fa1d.html"
+unmodelled: []
+notes: |
+  An old temple on a slope of the Western Hills facing east, towards the sunrise, as the Khitans of the Liao built. A spring runs through its courts. Guides know it for its magnolia, over 300 years old and by tradition planted by the monk Jialing, and for a ginkgo said to be of the Liao; a magnolia festival is held every April. A tea house has been in it since 1997.
+  Repaired in 1446, 1478 and 1747. The front gate was lost to lightning in the 1930s, and a fire on 15 November 1986 burnt one room of the Dragon King Hall.
+  The three big Buddhas came in 1972 from Zhihua Temple. The 24 lost statues of the Hall of Heavenly Kings and others were made anew in 2003.
+  A city monument since 1979, a national one since 2006.

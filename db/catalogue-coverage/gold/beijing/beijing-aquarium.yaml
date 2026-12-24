@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beijing-aquarium
+ids: {wikidata: Q15897512}
+statements:
+  name: Beijing Aquarium
+  alias: [北京海洋馆, Beijing Haiyangguan]
+  shape: area
+  location: {lat: 39.9433, lon: 116.33471}
+  placed_in: China > Beijing
+  within: {value: beijing-zoo, source: "https://zh.wikipedia.org/wiki/北京海洋馆", note: "on the north bank of the Chang River, in the zoo's grounds"}
+  construction: {until: "1999", source: "https://zh.wikipedia.org/wiki/北京海洋馆"}
+  use:
+    - {value: aquarium, from: "1999-03-27", source: "https://zh.wikipedia.org/wiki/北京海洋馆"}
+  access: {value: open, source: "https://www.bj-sea.com/openinghours", note: "read in December 2026: from April to October 9:00-17:30, tickets until 17:00; from November to March 10:00-17:00, tickets until 16:30, by the notice of December until 16:00. 160 yuan; 115 for children over 1.2 m or from 7 years up, pupils, students, soldiers and people from 60 up; free under 3 years or 1 m. The ticket does not cover the zoo or its pandas"}
+  closure:
+    - {from: "2026-07-10", until: "2026-07-12", source: "https://www.bj-sea.com/news-503.html", note: "for a rainstorm"}
+    - {until: "2026-12-21", source: "https://www.bj-sea.com/news-503.html", note: "the notice of its opening says neither since when nor why"}
+  visible: something
+  address: "Beijing Zoo, 137 Xizhimen Outer Street, Beijing"
+  website: "https://www.bj-sea.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beijing_Aquarium"
+  founded: {from: "1999", source: "https://zh.wikipedia.org/wiki/北京海洋馆"}
+  stood: {from: "1999", source: "https://zh.wikipedia.org/wiki/北京海洋馆"}
+  picture: "North gate of Beijing Aquarium (20190626174439).jpg"
+  outline: {osm: way/25375821}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beijing_Aquarium"
+  - "https://en.wikipedia.org/wiki/Beijing_Zoo"
+  - "https://zh.wikipedia.org/wiki/北京海洋馆"
+  - "https://www.bj-sea.com/openinghours"
+  - "https://www.bj-sea.com/news-503.html"
+  - "https://www.bj-sea.com/about.html"
+  - "https://www.travelchinaguide.com/attraction/beijing/zoo.htm"
+  - "https://english.beijing.gov.cn/specials/ticketing/index.html"
+unmodelled: []
+notes: |
+  A big inland aquarium in the north of the zoo, 42,000 square metres of building on 12 ha, with halls of a rainforest, sharks, a walk under the sea and the Chinese sturgeon. By its own page it keeps nearly a thousand kinds and nearly ten thousand animals.
+  Dolphins and sea lions are shown in performances at fixed hours, which the house calls shows of the animals' behaviour.
+  The Chinese article calls it the largest inland aquarium in the world; its own page says only one of the best known in the country. The zoo and a firm of Hong Kong put nearly 100 million dollars into it; a private firm runs it.
+  The city's page and a guide have dearer tickets, 175 yuan; the price above is the house's own.

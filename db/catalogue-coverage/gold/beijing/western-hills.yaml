@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: western-hills
+ids: {wikidata: Q2501459}
+statements:
+  name: Western Hills
+  alias: [西山, 北京西山, Xishan, Beijing Xishan]
+  shape: area
+  location: {lat: 39.9908, lon: 116.1725}
+  placed_in: China > Beijing
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Western_Hills", note: "a range with villages, roads and parks; the parks and temples in it have hours and tickets of their own"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Western_Hills"
+  picture: "Xianglufeng.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Western_Hills"
+  - "https://zh.wikipedia.org/wiki/西山_(北京)"
+unmodelled: []
+notes: |
+  The mountains that close Beijing in to the west, the end of the Taihang range: about 17 per cent of the municipality, from 100 m to over 1,900 m high, with leafy and pine woods and high meadows. They are in sight from the city on clear days.
+  A traveller goes to pieces of them: Fragrant Hills, the botanical garden, Badachu, Dajue Temple, Tanzhe Temple and Mount Ling have files of their own and lie in it. The point is the English article's, by Fragrant Hills; the Chinese article sets its own some 15 km further west.
+  Coal was dug in Mentougou and Fangshan. A mountain-bike race of the Olympic Games of 2008 was held on Laoshan. By the English article a command centre of the army lies under the hills.

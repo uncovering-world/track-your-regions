@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: imperial-waterway-cruise
+statements:
+  name: Imperial waterway cruise to the Summer Palace
+  alias: [Imperial Waterway, 皇家御河游船, 长河游船]
+  shape: none
+  is_class: true
+  placed_in: {value: China > Beijing, source: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202603/t20260314_4557263.html"}
+  held_at:
+    - {value: beijing-zoo, source: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202603/t20260314_4557263.html", note: "from the wharf on its Haidian side"}
+    - {value: purple-bamboo-park, source: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202603/t20260314_4557263.html", note: "one changes boats at its Ziyuwan wharf"}
+    - {value: summer-palace, source: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202603/t20260314_4557263.html", note: "to the wharf outside its South Ruyi Gate"}
+  season: {value: "open:03-14/11~", source: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202603/t20260314_4557263.html", note: "in 2026 from 14 March to the end of October or the beginning of November, by the notice of the day"}
+  access: {value: open, source: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202603/t20260314_4557263.html", note: "2026: from the zoo every hour 10:30-15:30, 120 yuan, children between 1.2 and 1.4 m 60; from Purple Bamboo Park every hour 10:00-16:00, 100 and 50. A card for the stretch between Purple Bamboo Park and the Summer Palace 198 yuan a season. Tickets at the wharves or online. The zoo and the palace ask for tickets of their own, booked ahead"}
+  picture: "Kunyu River Pier at Zizhuyuan park.jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202603/t20260314_4557263.html"
+  - "https://english.beijing.gov.cn/latest/news/202603/t20260314_4557269.html"
+unmodelled: []
+notes: |
+  A boat trip on the Chang River, the way by which the Qing court went to the Summer Palace: about an hour one way by the city's English page, past the Five Pagoda Temple and Wanshou Temple.
+  The boat ties up outside the south gate of the palace, and one can walk in from there.
+  It rests in winter. No page read has the days of 2027.
