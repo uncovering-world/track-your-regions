@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kalguksu
+ids: {wikidata: Q909013}
+statements:
+  name: Kalguksu
+  alias: [Kal-guksu, Knife-cut noodles, 칼국수]
+  shape: none
+  placed_in: {value: South Korea, source: "https://ko.wikipedia.org/wiki/칼국수"}
+  held_at:
+    - {value: namdaemun-market, source: "https://english.visitseoul.net/editorspicks/namdaemunkalguksu/ENN015313", note: "in Kalguksu Alley, near exit 5 of Hoehyeon Station, where the noodles are made by hand (page of June 2026)"}
+    - {value: myeongdong, source: "https://english.visitseoul.net/shopping/Myeong-dong/ENP000067", note: "at Myeongdong Kyoja (page of November 2026)"}
+    - {value: jeongdong-gil, source: "https://english.visitseoul.net/attractions/Jeongdong-gil/ENP000889", note: "at Jeongdong Guksi (page of September 2026)"}
+  season_rule: {value: "by custom a food of the summer", source: "https://en.wikipedia.org/wiki/Kalguksu"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kalguksu"
+  picture: {value: "Haemul-kal-guksu.jpg", note: "the kind with seafood"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/칼국수"
+  - "https://english.visitseoul.net/editorspicks/namdaemunkalguksu/ENN015313"
+  - "https://english.visitseoul.net/shopping/Myeong-dong/ENP000067"
+  - "https://english.visitseoul.net/attractions/Jeongdong-gil/ENP000889"
+  - "https://en.wikipedia.org/wiki/Kalguksu"
+  - "https://english.visitseoul.net/shopping/NamdaemunKalguksuAlley/ENP041950"
+  - "https://www.koreatimes.co.kr/economy/others/20251123/knife-cut-noodle-soup-tops-list-of-biggest-price-hikes-in-seouls-dining-out-staples"
+  - "https://english.visitseoul.net/editorspicks/seoul-food-market/ENN041924"
+unmodelled:
+  - fact: "Recipes for noodles cut with a knife stand in cookbooks of 1924 and 1934; the noodles of the second were rinsed in cold water, as they are not today"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Kalguksu is eaten all over South Korea, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Restaurants all over Seoul serve kalguksu"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  "Knife noodles": wheat dough rolled thin and cut into strips, boiled in a broth of anchovies, shellfish, chicken or beef bones with vegetables, and served in a large bowl.
+  Noodles were a rare treat in old Korea, where wheat was dear. The dish spread over the country with the flour that the United States sent as aid in the Korean War.
+  In the alley at Namdaemun Market, which took shape after the Korean War, scores of small eateries stand side by side. The noodles come in a broth, of anchovies by one page of the city's guide and of meat by another, under fried tofu, laver and sesame, and whoever orders them gets a small dish of cold noodles for nothing. At lunchtime it is hard to find a seat.
+  In Seoul a bowl cost 9,846 won on average in October 2025, against 6,545 in October 2015, by the Korea Consumer Agency.

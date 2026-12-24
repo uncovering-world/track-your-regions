@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: galbi
+ids: {wikidata: Q682384}
+statements:
+  name: Galbi
+  alias: [Kalbi, Galbi-gui, 갈비, 갈비구이]
+  shape: none
+  placed_in: {value: South Korea, source: "https://en.wikipedia.org/wiki/Galbi"}
+  held_at:
+    - {value: seochon, source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=222532", note: "of pork, on Sejong Village Food Street (page of April 2025)"}
+    - {value: seongsu-dong, source: "https://english.visitseoul.net/editorspicks/seoul-food-market/ENN041924", note: "a whole alley of galbi restaurants (page of August 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Galbi"
+  picture: "Korean.food-Galbi-03.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Galbi"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=222532"
+  - "https://ko.wikipedia.org/wiki/갈비구이"
+  - "https://de.wikipedia.org/wiki/Galbi"
+  - "https://english.visitseoul.net/editorspicks/seoul-food-market/ENN041924"
+unmodelled:
+  - fact: "The word galbi first stands in texts of the 19th century, among them a dictionary of 1895"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Galbi is eaten all over South Korea, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Restaurants all over Seoul grill galbi"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Grilled ribs, beef short ribs unless the name says otherwise: dwaeji-galbi is of pork. They come raw and are cooked on the grill in the table, usually by the guests, plain or marinated in soy sauce, garlic and sugar.
+  The LA cut, thin and across the bones, is widely believed to be the work of Korean butchers in Los Angeles; two other stories explain the letters otherwise.
+  Dak-galbi, of chicken, is another dish: there the word means a way of cooking, and no rib is in it.
+  The German article passes on that the best galbi comes from Suwon, south of Seoul.
+  In Seoul the city's guide sends its readers to the galbi alley of Seongsu-dong, near exit 8 of Seongsu Station, a row of old restaurants that began when a racetrack was built there in the 1970s (page of August 2026).

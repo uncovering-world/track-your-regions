@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seoul-fireworks-festival
+ids: {wikidata: Q862790}
+statements:
+  name: Seoul International Fireworks Festival
+  alias: [Seoul Fireworks Festival, 서울세계불꽃축제]
+  shape: none
+  placed_in: {value: South Korea > Seoul, source: "https://ko.wikipedia.org/wiki/서울세계불꽃축제"}
+  held_at:
+    - {value: yeouido-hangang-park, source: "https://www.koreatimes.co.kr/lifestyle/people-events/20260830/seoul-international-fireworks-festival-2026-guide-everything-you-need-to-know", note: "the main ground, before the 63 Building"}
+  season: {value: "held:09/10", source: "https://en.wikipedia.org/wiki/Seoul_International_Fireworks_Festival", note: "one Saturday; early in September in 2026, because of the Chuseok holidays later that month (https://www.koreatimes.co.kr/southkorea/20260906/fireworks-show-lights-up-seoul-skies). The day of 2027 was not found"}
+  occurrence: {from: "2026-09-05", until: "2026-09-05", source: "https://www.koreatimes.co.kr/southkorea/20260906/fireworks-show-lights-up-seoul-skies", note: "teams of Britain, the United States and Korea; planned for 20:00-21:10, with the ground open 13:00-22:00 and a smaller programme on the Friday before (https://www.koreatimes.co.kr/lifestyle/people-events/20260830/seoul-international-fireworks-festival-2026-guide-everything-you-need-to-know)"}
+  access: {value: open, source: "https://english.visitseoul.net/events/2025fireworks/ENPiypjiu", note: "free, by the page of the festival of 2025; some seats have been sold since 2024, then at about 130,000 won (https://ko.wikipedia.org/wiki/서울세계불꽃축제)"}
+  website: "https://hanwhafireworks.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Seoul_International_Fireworks_Festival"
+  picture: {value: "2026 Seoul International Fireworks Festival on September 5 at Ichon Hangang Park, Seoul, Republic of Korea - 3.jpg", note: "seen from the park at Ichon, across the river"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/서울세계불꽃축제"
+  - "https://www.koreatimes.co.kr/lifestyle/people-events/20260830/seoul-international-fireworks-festival-2026-guide-everything-you-need-to-know"
+  - "https://en.wikipedia.org/wiki/Seoul_International_Fireworks_Festival"
+  - "https://www.koreatimes.co.kr/southkorea/20260906/fireworks-show-lights-up-seoul-skies"
+  - "https://english.visitseoul.net/events/2025fireworks/ENPiypjiu"
+  - "https://www.koreatimes.co.kr/lifestyle/trends/20260906/seoul-fireworks-show-attracts-1-million-spectators"
+unmodelled:
+  - fact: "The Seoul International Fireworks Festival was first held in 2000"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Fireworks over the Han, in 2026 by three teams, one from Korea and two from abroad, for a little over an hour, with music. The company Hanwha pays for it.
+  Hanwha and the police counted about 530,000 people in 2026; the organisers spoke the next day of some 1 million. The Korea Times advises coming before 14:00 for a good place.
+  Trains of line 5 were not to stop at Yeouinaru, the station of the park: Yeouido station is the one to use. Wonhyo Bridge was shut from 9:00 until 3:00 in the night and Yeouidong-ro, the road by the park, from 15:00 to midnight. Tents are not allowed.
+  From the park at Ichon, across the river, and from Nodeul Island one sees it in less of a crush, but does not hear the music; in 2026 an app played it, and Nodeul Island had to be booked.
+  It fell out in 2001, 2006, 2009, 2020 and 2021.

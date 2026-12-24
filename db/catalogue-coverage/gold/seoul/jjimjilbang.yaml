@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jjimjilbang
+ids: {wikidata: Q490815}
+statements:
+  name: Jjimjilbang
+  alias: [Korean spa, Korean bathhouse, Jimjilbang, 찜질방]
+  shape: none
+  is_class: true
+  placed_in: {value: South Korea, source: "https://en.wikipedia.org/wiki/Jjimjilbang"}
+  access: {value: open, source: "https://english.visitseoul.net/entertainment/Riverside-Spa-Land-EN/ENP009576", note: "Riverside Spa Land by Gangbyeon station, at any hour: 15,000 won by day, 17,000 by night, the baths alone 13,000 by day (page of October 2026). Venue G Aqua 24 in Gangseo: 12,000 by day, 14,000 from 20:00 to 6:00, and 2,000 for the clothes (https://english.visitseoul.net/entertainment/venue-G-aqua24/ENPi88tyg, page of November 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jjimjilbang"
+  picture: {value: "2020-03-11 20.39.31 찜질방 불가마.jpg", note: "in March 2020, in a house at Wonju by the coordinates of the picture"}
+kinds:
+  local-customs: {}
+  wellness: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jjimjilbang"
+  - "https://english.visitseoul.net/entertainment/Riverside-Spa-Land-EN/ENP009576"
+  - "https://english.visitseoul.net/entertainment/venue-G-aqua24/ENPi88tyg"
+  - "https://ko.wikipedia.org/wiki/찜질방"
+  - "https://english.visitseoul.net/entertainment/Bongil-Spa-Land/ENP028036"
+unmodelled:
+  - fact: "The first house that joined a bath to heated rooms in the modern way opened in Busan in 1993; the word began to spread about 1995"
+    class: first-date
+    missing: "the first record of a custom; construction is a building's period, and a custom has no field for when it began"
+  - fact: "The jjimjilbang is a custom of all South Korea, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Riverside Spa Land, Venue G Aqua 24 and Bongil Spa Land are three of those open in Seoul in 2026, and none of them has a file"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  A bath house with heated rooms to lie about in. First the baths, men and women apart; then, in the shirt and shorts of the house, the warm hall for everybody, with rooms of different heat, some clad in jade or salt, an ice room, a heated floor to lie on, and a snack bar.
+  One key is for the shoes, another for the clothes. Many are open all night, and men who work away from home or have stayed out late sleep there. Telephones are sometimes stolen.
+  The snack bar sells iced sikhye and smoked eggs with a little salt.
+  Sweating as a cure is old: the Annals of King Sejong, of the 15th century, know kilns for it, kept by monks.
+  Dragon Hill Spa by Yongsan Station, which the guides name, has a file of its own; whether it is open no page read settles, and it is not stated here.
+  A class object: a tick on it is "I went to one".

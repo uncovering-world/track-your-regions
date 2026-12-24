@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bulgogi
+ids: {wikidata: Q683682}
+statements:
+  name: Bulgogi
+  alias: [불고기]
+  shape: none
+  placed_in:
+    - {value: South Korea > Seoul, source: "https://ko.wikipedia.org/wiki/불고기", note: "in a way of its own, Seoul-style bulgogi, simmered in broth"}
+    - {value: South Korea, source: "https://en.wikipedia.org/wiki/Bulgogi"}
+    - {value: North Korea, source: "https://en.wikipedia.org/wiki/Bulgogi", note: "a delicacy of Pyongan Province, from whose dialect the word comes"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bulgogi"
+  picture: "Bulgogi 2.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bulgogi"
+  - "https://ko.wikipedia.org/wiki/불고기"
+unmodelled:
+  - fact: "Bulgogi is traced to maekjeok, a grilled meat of the Goguryeo era; the word stands in a dictionary of the Korean language of 1947"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Restaurants all over South Korea serve bulgogi, and supermarkets sell it ready for the pan"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, none of which has a file that a page ties to it"
+notes: |
+  "Fire meat": thin slices of meat, beef for the most part, marinated in soy sauce, sugar, sesame oil, garlic and pepper, often with pear to make them tender, and grilled, or cooked in a pan.
+  It is eaten with rice, or wrapped in lettuce with a dab of ssamjang.
+  Seoul has a way of its own, which the Korean article derives from the food of the court: the meat is grilled on a dome of thin metal whose rim holds broth, with mushrooms, onions and glass noodles. The bulgogi of Gwangyang and Eonyang is grilled on a gridiron, and so is bassak bulgogi, which came up near Yongsan Station in Seoul in the 1960s.
+  Refugees from Pyongan brought the dish to Seoul, by the English article.
+  The common line of descent runs from maekjeok of Goguryeo through seoryamyeok of the late Goryeo years to neobiani of Joseon. A book of the 19th century, Dongguksesigi, tells of a custom of Seoul, nallohoe, whose dish was much like the bulgogi of today.

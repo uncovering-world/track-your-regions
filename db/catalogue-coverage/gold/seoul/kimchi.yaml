@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kimchi
+ids: {wikidata: Q141898}
+statements:
+  name: Kimchi
+  alias: [Gimchi, 김치]
+  shape: none
+  placed_in:
+    - {value: South Korea, source: "https://en.wikipedia.org/wiki/Kimchi"}
+    - {value: North Korea, source: "https://en.wikipedia.org/wiki/Kimchi", note: "less spicy and less red there"}
+  held_at:
+    - {value: insadong, source: "https://english.visitseoul.net/attractions/Museum-Kimchikan/ENP019924", note: "at Museum Kimchikan, which shows it and lets it be tasted"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kimchi"
+  picture: "Various kimchi.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kimchi"
+  - "https://english.visitseoul.net/attractions/Museum-Kimchikan/ENP019924"
+  - "https://ko.wikipedia.org/wiki/김치"
+  - "https://mediahub.seoul.go.kr/archives/2012730"
+unmodelled:
+  - fact: "A poem in a book of Yi Gyubo of 1241 tells of radish salted for the winter; the chilli pepper that reddens kimchi is first told of in Korea in 1614"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Kimchi is eaten in both Koreas, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Kimchi stands on the table of every Korean restaurant in Seoul"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Vegetables, cabbage and radish above all, salted and fermented with chilli, garlic, ginger, green onion and salted seafood. There are over 180 kinds. It comes with nearly every Korean meal.
+  It was a way to keep vegetables through the winter, in jars sunk into the ground; many homes now have a refrigerator for it alone.
+  The making of the winter's stock, kimjang, has a file of its own here.
+  Museum Kimchikan in Insadong, on floors 4 to 6 of the house at Insadong-gil 35-4, is open from Tuesday to Sunday, 10:00 to 18:00, for 5,000 won, those from 8 to 18 for 3,000, those from 3 to 7 for 2,000 (page of September 2026), with the last entry at 17:30. It is shut on Mondays, on Lunar New Year, at Chuseok and at Christmas, and by the city's magazine of November 2024 also on 1 January.

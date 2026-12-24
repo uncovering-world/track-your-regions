@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gimbap
+ids: {wikidata: Q495360}
+statements:
+  name: Gimbap
+  alias: [Kimbap, 김밥]
+  shape: none
+  placed_in:
+    - {value: South Korea > Seoul, source: "https://ko.wikipedia.org/wiki/꼬마김밥", note: "the little rolls, kkoma gimbap, said to have been first sold at Gwangjang Market"}
+    - {value: South Korea, source: "https://ko.wikipedia.org/wiki/김밥"}
+  held_at:
+    - {value: gwangjang-market, source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1595642", note: "kkoma gimbap, small rolls with a dip (page of November 2026)"}
+    - {value: seochon, source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=222532", note: "in Tongin Market"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gimbap"
+  picture: "Gimbap (pixabay).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/김밥"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1595642"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=222532"
+  - "https://en.wikipedia.org/wiki/Gimbap"
+  - "https://ko.wikipedia.org/wiki/꼬마김밥"
+  - "https://english.visitseoul.net/area/Gwangjang-Market/ENP000286"
+  - "https://www.koreatimes.co.kr/economy/others/20251123/knife-cut-noodle-soup-tops-list-of-biggest-price-hikes-in-seouls-dining-out-staples"
+unmodelled:
+  - fact: "The word gimbap stands in the Dong-A Ilbo of 15 January 1935; rice and fillings rolled in laver are told of, as bokssam, in 1819"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Snack bars and convenience stores all over Seoul sell gimbap"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Rice seasoned with sesame oil and salt, spread on a sheet of laver with pickled radish, egg, carrot, spinach, ham or fish cake, rolled up and sliced. It is the food of picnics and journeys.
+  Most hold that it came of the Japanese norimaki in the colonial years; another view, passed on by the Encyclopedia of Korean Culture, takes it back to the old custom of wrapping rice in laver.
+  Gwangjang Market has a kind of its own, rolls smaller than the common ones, eaten whole, with a mustard sauce. They are said to have been first sold there at the end of the 1970s, when the wholesalers had them for breakfast, and became known as mayak gimbap, "drug gimbap", since one cannot stop. The name is being given up for kkoma, "little", gimbap; the city's guide still writes the old one.
+  Another kind, Chungmu gimbap of Tongyeong, is rice alone in laver, with radish kimchi and squid beside it.
+  In Seoul a roll cost 3,646 won on average in October 2025, by the Korea Consumer Agency.

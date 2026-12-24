@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: samgyetang
+ids: {wikidata: Q1335219}
+statements:
+  name: Samgyetang
+  alias: [Samgye-tang, Gyesamtang, Ginseng chicken soup, 삼계탕, 계삼탕]
+  shape: none
+  placed_in: {value: South Korea, source: "https://en.wikipedia.org/wiki/Samgye-tang"}
+  season_rule: {value: "Eaten in the heat of summer above all, on the three boknal, Chobok, Jungbok and Malbok, days of the lunar calendar", source: "https://en.wikipedia.org/wiki/Samgye-tang"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Samgye-tang"
+  picture: "Samgye-tang 2.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Samgye-tang"
+  - "https://ko.wikipedia.org/wiki/삼계탕"
+  - "https://english.visitseoul.net/editorspicks/korean-summer-food/ENN041339"
+  - "https://www.koreatimes.co.kr/economy/others/20251123/knife-cut-noodle-soup-tops-list-of-biggest-price-hikes-in-seouls-dining-out-staples"
+unmodelled:
+  - fact: "A cookbook of 1917 has chicken stuffed with glutinous rice and powdered ginseng; the dish with a whole root, under the name samgyetang, is of the 1960s"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Samgyetang is eaten all over South Korea, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Many restaurants of Seoul serve samgyetang, some of them nothing else"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, none of which has a file that a page ties to it"
+notes: |
+  A whole young chicken filled with glutinous rice, garlic, jujube and ginseng, simmered and served in its broth.
+  Koreans eat it in the greatest heat to win back the strength that sweat takes.
+  The custom is younger than it looks: by the Korean article it seems to have settled only since the 1960s, when refrigerators let ginseng be kept whole. Under the Joseon dynasty common people ate dog soup on those days, and the gentry a soup of beef.
+  Restaurants sold it from the 1940s; in the 1950s it was called gyesamtang, the chicken named before the ginseng.
+  In Seoul a bowl cost some 18,000 won on average in October 2025, by the Korea Consumer Agency.

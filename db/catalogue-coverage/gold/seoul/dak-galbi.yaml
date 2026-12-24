@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dak-galbi
+ids: {wikidata: Q1154164}
+statements:
+  name: Dakgalbi
+  alias: [Dak-galbi, 닭갈비]
+  shape: none
+  placed_in: {value: South Korea > Gangwon Province > Chuncheon, source: "https://ko.wikipedia.org/wiki/닭갈비"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dak-galbi"
+  picture: "Korean cuisine-Dakgalbi-01.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/닭갈비"
+  - "https://en.wikipedia.org/wiki/Dak-galbi"
+unmodelled:
+  - fact: "Dakgalbi was first made in Chuncheon in the 1960s"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Dakgalbi is laid to Kim Yeong-seok, who kept a tavern in Jungang-ro in Chuncheon and took chicken when he could get no pork"
+    class: attributed-maker
+    missing: "the maker of a dish, by a story"
+  - fact: "Dakgalbi is the dish of Chuncheon, and a traveller in Seoul expects it too"
+    class: belongs-elsewhere
+    missing: "a dish of another town that a city's travellers expect: placed in Chuncheon it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Restaurants all over South Korea fry dakgalbi"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, none of which has a file that a page ties to it"
+notes: |
+  Pieces of chicken in a marinade of chilli paste, soy sauce, garlic and ginger, fried with cabbage, sweet potato, green onion and rice cake on a round iron plate let into the table, and wrapped in lettuce or perilla leaves. No rib is in it, for all its name.
+  At first it was grilled over charcoal and called dakbulgogi, and one can still have it so. In the 1970s it spread through Myeong-dong, the busy quarter of Chuncheon, not the one of Seoul: cheap and plentiful, it was the "students' galbi" and the food of soldiers on leave.
+  Chuncheon has dozens of restaurants for it in one street, and a festival each year for it and for makguksu, noodles of buckwheat. The drama Winter Sonata of 2002, filmed there, made it known abroad.

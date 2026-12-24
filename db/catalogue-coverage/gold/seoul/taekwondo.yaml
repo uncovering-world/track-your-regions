@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taekwondo
+ids: {wikidata: Q36389}
+statements:
+  name: Taekwondo
+  alias: [Tae kwon do, Taekwon-Do, 태권도, 跆拳道]
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: South Korea, source: "https://en.wikipedia.org/wiki/Taekwondo"}
+    - {value: North Korea, source: "https://ko.wikipedia.org/wiki/태권도", note: "a committee for it was founded after a visit of Choi Hong-hi, the head of the older federation, in 1980"}
+  held_at:
+    - {value: namsangol-hanok-village, source: "https://english.visitseoul.net/events/2026SeoulCityTaekwondo/ENPd5mmfg", note: "the city's shows, on the stage by the pavilion Cheonugak"}
+    - {value: dongdaemun-design-plaza, source: "https://english.visitseoul.net/events/2026SeoulCityTaekwondo/ENPd5mmfg", note: "in the open, on six days from 18 April to 9 October 2026"}
+  season_rule: {value: "the city's shows on most weekends from May to October, 14:00 and 16:00, none in July and August", source: "https://www.koreatimes.co.kr/lifestyle/travel-food/20260616/tourists-in-seoul-trade-world-cup-fever-for-taekwondo", note: "in 2026 from 9 May to 18 October; the days of 2027 were not found"}
+  access: {value: open, source: "https://english.visitseoul.net/events/2026SeoulCityTaekwondo/ENPd5mmfg", note: "the city's shows are free (page of November 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taekwondo"
+  picture: {value: "KOCIS Korea Taekwondo Namsan 12 (7628125294).jpg", note: "the team of Kukkiwon at Namsangol Hanok Village on 21 July 2012"}
+kinds:
+  regional-sports-and-games: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Taekwondo"
+  - "https://ko.wikipedia.org/wiki/태권도"
+  - "https://english.visitseoul.net/events/2026SeoulCityTaekwondo/ENPd5mmfg"
+  - "https://www.koreatimes.co.kr/lifestyle/travel-food/20260616/tourists-in-seoul-trade-world-cup-fever-for-taekwondo"
+  - "https://www.koreatimes.co.kr/lifestyle/people-events/20260904/seouls-taekwondo-performance-series-returns-for-fall-season-after-summer-break"
+  - "https://mediahub.seoul.go.kr/archives/2018266"
+  - "https://en.wikipedia.org/wiki/Kukkiwon"
+  - "https://visitgangnam.net/en/places/kukkiwon"
+unmodelled:
+  - fact: "Taekwondo took shape in the 1940s and 1950s, from the schools that opened round 1945; the association took the name in 1965"
+    class: first-date
+    missing: "the first record of a custom; construction is a building's period, and a custom has no field for when it began"
+  - fact: "Taekwondo is the sport of a whole country, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a sport of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Kukkiwon, the headquarters of the sport at 32 Teheran-ro 7-gil in Gangnam, has no file"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  The Korean art of fighting with the feet and hands, known for its high, spinning kicks. A show has forms, boards broken in the air, and often music and a story.
+  The city has given free shows since 2007. After those at Namsangol a visitor may try the first kicks on the mat, and a class for foreigners, to be booked, lends the uniform and gives a certificate.
+  Its founders had learnt karate in Japan or the arts of China, and most now see its root there; the older account has it come down from the Korea of old. Who found its name is disputed too.
+  It was shown at the Olympic Games in Seoul in 1988 and has been a full sport of the Games since 2000. South Korea named it the national martial art in 2018.
+  A class object: a tick on it is "I saw or tried it".

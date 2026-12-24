@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yukhoe
+ids: {wikidata: Q717113}
+statements:
+  name: Yukhoe
+  alias: [Korean beef tartare, 육회]
+  shape: none
+  placed_in:
+    - {value: South Korea, source: "https://ko.wikipedia.org/wiki/육회"}
+    - {value: North Korea, source: "https://ko.wikipedia.org/wiki/육회", note: "mostly of goat there"}
+  held_at:
+    - {value: gwangjang-market, source: "https://www.koreatimes.co.kr/lifestyle/travel-food/20251023/how-gwangjang-market-is-attracting-new-generation-of-shoppers", note: "the market is known for it; at a stall at its eastern end it comes under an egg yolk and slices of pear (October 2025)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yukhoe"
+  picture: {value: "2020-10-20 육회.jpeg", note: "taken in October 2020 near Gwangjang Market"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/육회"
+  - "https://www.koreatimes.co.kr/lifestyle/travel-food/20251023/how-gwangjang-market-is-attracting-new-generation-of-shoppers"
+  - "https://en.wikipedia.org/wiki/Yukhoe"
+  - "https://english.visitseoul.net/area/Gwangjang-Market/ENP000286"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1595642"
+unmodelled:
+  - fact: "A recipe for yukhoe is in Siuijeonseo, a cookbook of the 19th century"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Yukhoe is eaten all over South Korea, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Restaurants all over Seoul serve yukhoe"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Raw beef of a lean cut, sliced into thin strips and dressed with salt or soy sauce, sugar, sesame oil, pepper and garlic. Pear, the yolk of an egg and pine nuts go with it. Over rice with vegetables it is yukhoe bibimbap.
+  The state of Joseon kept a strict hand on the slaughter of cattle, and yukhoe was a dish of the banquets of the court more than of the people.
+  On Jeju it is made of horse, and there is one of pheasant.

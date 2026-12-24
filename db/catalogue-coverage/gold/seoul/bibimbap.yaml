@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bibimbap
+ids: {wikidata: Q648352}
+statements:
+  name: Bibimbap
+  alias: [비빔밥]
+  shape: none
+  placed_in:
+    - {value: South Korea, source: "https://en.wikipedia.org/wiki/Bibimbap", note: "Jeonju, Jinju and Tongyeong are known for theirs"}
+    - {value: North Korea, source: "https://en.wikipedia.org/wiki/Bibimbap", note: "Pyongyang is famous for one of vegetables; by the Korean article it has fried beef and mung bean sprouts, and Haeju has a kind of its own"}
+  held_at:
+    - {value: myeongdong, source: "https://english.visitseoul.net/shopping/Myeong-dong/ENP000067", note: "with raw beef, in a grill restaurant (page of November 2026)"}
+    - {value: namdaemun-market, source: "https://english.visitseoul.net/editorspicks/namdaemunkalguksu/ENN015313", note: "in Kalguksu Alley, with barley or glutinous rice"}
+    - {value: seochon, source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=222532", note: "on Sejong Village Food Street (page of April 2025)"}
+    - {value: namsan, source: "https://english.visitseoul.net/area/NamsanPark/ENP003631", note: "in a restaurant in a hanok in the park (page of October 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bibimbap"
+  picture: {value: "Dolsot-bibimbap.jpg", note: "in a stone pot"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bibimbap"
+  - "https://english.visitseoul.net/shopping/Myeong-dong/ENP000067"
+  - "https://english.visitseoul.net/editorspicks/namdaemunkalguksu/ENN015313"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=222532"
+  - "https://english.visitseoul.net/area/NamsanPark/ENP003631"
+  - "https://ko.wikipedia.org/wiki/비빔밥"
+  - "https://www.koreatimes.co.kr/economy/others/20251123/knife-cut-noodle-soup-tops-list-of-biggest-price-hikes-in-seouls-dining-out-staples"
+unmodelled:
+  - fact: "Rice mixed with fish and vegetables is told of, as hondon-ban, in a book that Bak Dongnyang wrote about 1590; a recipe stands in Siuijeonseo of the late 19th century"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Bibimbap is eaten in both Koreas, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Restaurants all over Seoul serve bibimbap"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  "Mixed rice": a bowl of warm rice with seasoned vegetables, an egg and mostly some beef on it, and gochujang, a chilli paste. One stirs it all together before eating.
+  Where it comes from is not known. Some hold that it began with the food of an ancestral rite, mixed in one bowl; others with the rites held out of doors, where there were few dishes, or with the meals of farmers in the field.
+  In Seoul a bowl cost over 11,500 won on average in October 2025, by the Korea Consumer Agency.

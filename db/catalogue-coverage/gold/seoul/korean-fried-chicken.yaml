@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: korean-fried-chicken
+ids: {wikidata: Q626723}
+statements:
+  name: Korean fried chicken
+  alias: [Chikin, 치킨]
+  shape: none
+  placed_in: {value: South Korea, source: "https://en.wikipedia.org/wiki/Korean_fried_chicken"}
+  held_at:
+    - {value: hangang-park, source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=226730", note: "with beer, from the chains that have a shop in the parks (page of May 2025)"}
+    - {value: yeouido-hangang-park, source: "https://english.visitseoul.net/mvp/SeoulLocalLifeCourse/ENN034904", note: "brought to the delivery zone near exit 2 of Yeouinaru Station (page of December 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Korean_fried_chicken"
+  picture: {value: "Iksan City 48 Korean Style Fried chicken.jpg", note: "plain, with soy sauce and with chilli sauce, and beer; at Iksan in April 2015"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Korean_fried_chicken"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=226730"
+  - "https://english.visitseoul.net/mvp/SeoulLocalLifeCourse/ENN034904"
+  - "https://ko.wikipedia.org/wiki/치킨_(한국_음식)"
+  - "https://en.wikipedia.org/wiki/Chimaek"
+  - "https://ko.wikipedia.org/wiki/치맥"
+  - "https://english.visitseoul.net/editorspicks/seoul-food-market/ENN041924"
+  - "https://english.visitseoul.net/editorspicks/Autumn--Season-of-Baseball/ENN026414"
+unmodelled:
+  - fact: "A cookbook of about 1450 has chicken cooked in oil, pogye; the first modern chain, Lims Chicken, opened in the basement of the Shinsegae store in Seoul in 1977"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "The sweet and hot yangnyeom chicken is laid to Yun Jonggye of Daegu, in 1982"
+    class: attributed-maker
+    missing: "the maker of a dish, by one article"
+  - fact: "Fried chicken is eaten all over South Korea, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Fried chicken is sold all over Seoul"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Chicken in small pieces, fried twice in a thin batter, so that the crust is crisp and light. It comes plain or brushed with a sauce, of chilli paste, garlic and sugar or of soy sauce, with cubes of pickled radish.
+  With beer it is chimaek, from chikin and maekju. Koreans have it in the evening, at the baseball and on the grass by the Han, where a courier brings it. The word grew common with the World Cup of 2002, a television drama of 2013 carried it to China, and the Oxford English Dictionary took it in in 2021.
+  In the 1960s chicken was roasted whole, as at Yeongyang Center in Myeong-dong. It came to be fried in the 1970s, when cooking oil was to be had everywhere. After the crisis of 1997 many who had lost their work opened a chicken shop.
+  Two counts of the shops stand side by side: some 81,000 in 2022 in the Korean article, 40,000 in 2026 in the English one.
+  In Seoul the city's guide has an alley of old-fashioned ones by Cheongnyangni Station (page of August 2026).

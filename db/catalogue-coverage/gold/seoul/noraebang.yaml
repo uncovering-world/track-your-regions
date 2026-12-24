@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: noraebang
+ids: {wikidata: Q93962230}
+statements:
+  name: Noraebang
+  alias: [Korean karaoke, Karaoke, Singing room, Coin noraebang, 노래방, 노래연습장, 코인노래방]
+  shape: none
+  is_class: true
+  placed_in: {value: South Korea, source: "https://www.koreatimes.co.kr/southkorea/society/20241009/korea-sees-significant-decline-in-karaoke-rooms-amid-changing-social-trends"}
+  held_at:
+    - {value: hongdae, source: "https://en.wikipedia.org/wiki/Hongdae_(area)", note: "karaoke parlours on its Red Road"}
+  access: {value: open, source: "https://www.koreatimes.co.kr/www/culture/2022/08/316_204440.html", note: "a room 20,000 won or more an hour, a booth for coins 300 won a song: prices of May 2016, the latest found"}
+  picture: {rule: "people singing in a room of a noraebang", note: "the only one found on Commons in December 2026 is a still from a song's video"}
+kinds:
+  local-customs: {}
+sources:
+  - "https://www.koreatimes.co.kr/southkorea/society/20241009/korea-sees-significant-decline-in-karaoke-rooms-amid-changing-social-trends"
+  - "https://en.wikipedia.org/wiki/Hongdae_(area)"
+  - "https://www.koreatimes.co.kr/www/culture/2022/08/316_204440.html"
+  - "https://en.wikipedia.org/wiki/Karaoke"
+  - "https://ko.wikipedia.org/wiki/노래방"
+  - "https://en.wikipedia.org/wiki/Karaoke_box"
+  - "https://english.visitseoul.net/mvp/SeoulLocalLifeCourse/ENN034904"
+unmodelled:
+  - fact: "Korea's first karaoke machine stood in an arcade in Busan in 1991, and the first house of singing rooms opened at Haeundae in the same city later"
+    class: first-date
+    missing: "the first record of a custom; construction is a building's period, and a custom has no field for when it began"
+  - fact: "The noraebang is a custom of all South Korea, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Singing rooms are found all over Seoul"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Karaoke in a room of one's own. Friends or colleagues take a small soundproof room by the hour, often after dinner, with microphones, a large screen, couches and tambourines.
+  The coin noraebang is the cheap kind: a booth for one or two, paid by the song.
+  By law a singing room of the plain sort sells no alcohol; the houses that do have another licence.
+  The custom came from Japan. It is on the wane: 25,990 houses in the country in July 2024, against 33,000 at the end of 2017.
+  It has no article of its own: the English encyclopedia tells of it under karaoke, and the Korean article is of the karaoke box of all Asia.
+  A class object: a tick on it is "I sang in one".

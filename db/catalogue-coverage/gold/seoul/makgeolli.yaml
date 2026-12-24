@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: makgeolli
+ids: {wikidata: Q696911}
+statements:
+  name: Makgeolli
+  alias: [Makkoli, Takju, 막걸리]
+  shape: none
+  placed_in: {value: South Korea, source: "https://ko.wikipedia.org/wiki/막걸리"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Makgeolli"
+  picture: "Makgeolli 2.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/막걸리"
+  - "https://en.wikipedia.org/wiki/Makgeolli"
+  - "https://english.visitseoul.net/editorspicks/seoul-food-market/ENN041924"
+unmodelled:
+  - fact: "Rice wine has been brewed in Korea since the time of the Three Kingdoms, from the 1st century BC to the 7th century; the word makgeolli in Korean letters stands in books of the Joseon dynasty"
+    class: first-date
+    missing: "a drink's first recorded date; construction is a building's period, and a drink has no field for when it was first made or named"
+  - fact: "Makgeolli is drunk all over South Korea, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Taverns all over Seoul serve makgeolli, a whole alley of them with green onion pancakes near Hoegi Station"
+    class: one-of-many-places
+    missing: "a drink served at an open set of places, none of which has a file that a page ties to it"
+notes: |
+  A cloudy, lightly sparkling rice wine of six to nine per cent, sweet, sour and a little bitter. It is made of steamed grain, water and nuruk, a cake of cereal left to ferment, and strained; unpasteurised it goes on working in the bottle and does not keep.
+  Both articles call it the oldest drink of Korea. Farmers drank it in the fields, hence its other name nongju, farmers' wine.
+  From 1965 the state forbade making it of rice, and it was brewed of wheat flour and maize; the ban ended in 1990.
+  The making of makgeolli was listed as national intangible heritage in 2021, the first entry that citizens had proposed.
+  In Seoul the city's guide has an alley for it by Hoegi Station, with pajeon, pancakes of green onion, since the 1970s and best on a rainy day (page of August 2026).

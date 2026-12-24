@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kimjang
+ids: {wikidata: Q5562697}
+statements:
+  name: Kimjang
+  alias: [Gimjang, Making and sharing kimchi, 김장]
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: South Korea, source: "https://ko.wikipedia.org/wiki/김장"}
+    - {value: North Korea, source: "https://ko.wikipedia.org/wiki/김장"}
+  held_at:
+    - {value: insadong, source: "https://english.visitseoul.net/entertainment/SeoulKimchiAcademy/ENP75ls3r", note: "in the classes of Seoul Kimchi Academy, at 20 Insadong 5-gil; Museum Kimchikan has classes too (https://english.visitseoul.net/attractions/Museum-Kimchikan/ENP019924)"}
+  season_rule: {value: "in the homes in November, when the cabbage is in; the classes run all year", source: "https://en.wikipedia.org/wiki/Gimjang", note: "the custom is of the tenth month of the old calendar"}
+  access: {value: open, source: "https://english.visitseoul.net/entertainment/SeoulKimchiAcademy/ENP75ls3r", note: "a class by booking, 48,000 won, in English or Japanese, at 9:30 and 14:00, not on Tuesdays (page of November 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gimjang"
+  picture: {value: "Korean cuisine-Gimjang-Preparation for making kimchi-01.jpg", note: "taken in South Korea in May 2006"}
+kinds:
+  food-experiences: {}
+  intangible-heritage:
+    listed: {from: "2013", source: "https://en.wikipedia.org/wiki/Gimjang", note: "UNESCO's Representative List, for the South; the custom of the North was listed in 2015"}
+sources:
+  - "https://ko.wikipedia.org/wiki/김장"
+  - "https://english.visitseoul.net/entertainment/SeoulKimchiAcademy/ENP75ls3r"
+  - "https://english.visitseoul.net/attractions/Museum-Kimchikan/ENP019924"
+  - "https://en.wikipedia.org/wiki/Gimjang"
+  - "https://mediahub.seoul.go.kr/archives/2012730"
+unmodelled:
+  - fact: "A poem of Yi Gyubo, who died in 1241, tells of radish kept in soybean sauce or salted; kimchi laid in at the start of winter as today is told of in books of the 19th century"
+    class: first-date
+    missing: "the first record of a custom; construction is a building's period, and a custom has no field for when it began"
+  - fact: "Kimjang is a custom of all Korea, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Several schools and a museum of Seoul teach visitors to make kimchi"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at names the quarter that two pages tie to it, and no source closes the list of the schools"
+notes: |
+  The making of the winter's kimchi. In November family and neighbours come together, salt the cabbages, wash them, rub a paste of chilli, garlic, ginger and salted fish between the leaves and put them up in jars, and the kimchi is shared with the neighbours.
+  The jars used to stand in the ground up to the neck, so that they did not freeze; now there are special refrigerators. Households are smaller, more kimchi is bought, and schools and towns keep the custom up by making it for those in need.
+  UNESCO listed it in 2013 for the South and in 2015 for the North.
+  A visitor can join a class at any time of the year.
+  A class object: a tick on it is "I made kimchi".

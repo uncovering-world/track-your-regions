@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bamdokkaebi-night-market
+statements:
+  name: Seoul Bamdokkaebi Night Market
+  alias: [Bamdokkaebi Night Market, Hangang Moonlight Market, 서울밤도깨비야시장, 한강달빛야시장]
+  shape: none
+  placed_in: {value: South Korea > Seoul, source: "https://ko.wikipedia.org/wiki/서울밤도깨비야시장"}
+  held_at:
+    - {value: yeouido-hangang-park, source: "https://mediahub.seoul.go.kr/archives/920614", note: "the first, in October 2015, and again in October 2022 (https://mediahub.seoul.go.kr/archives/2005407)"}
+    - {value: dongdaemun-design-plaza, source: "https://mediahub.seoul.go.kr/archives/2005448", note: "2019"}
+  season: {value: "held:05/10", source: "https://mediahub.seoul.go.kr/archives/2005407", note: "until 2023: late August to October in 2022, May and June in 2023 (https://english.visitseoul.net/events/HangangMoonlightMarket/ENPpfo1tq)"}
+  occurrence: {from: "2023-05-07", until: "2023-06-11", source: "https://english.visitseoul.net/events/HangangMoonlightMarket/ENPpfo1tq", note: "on Sundays, 16:00-21:00, in the park at Banpo, as the Hangang Moonlight Market; the last that was found"}
+  picture: {value: "Seoul_Bamdokkaebi_Night_Market_20190608_001.jpg", note: "taken on 8 June 2019"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/서울밤도깨비야시장"
+  - "https://mediahub.seoul.go.kr/archives/920614"
+  - "https://mediahub.seoul.go.kr/archives/2005407"
+  - "https://mediahub.seoul.go.kr/archives/2005448"
+  - "https://english.visitseoul.net/events/HangangMoonlightMarket/ENPpfo1tq"
+  - "https://www.koreatimes.co.kr/southkorea/20261207/moonlight-night-markets-to-expand-to-25-neighborhoods-by-2028"
+unmodelled:
+  - fact: "The night market was first held in October 2015"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "Before the pandemic it was held in four parts of Seoul, and in the late summer of 2022 and in 2023 on the square of the park at Banpo, which has no file"
+    class: one-of-many-places
+    missing: "the other places of a festival, which held_at would have to name whole"
+notes: |
+  A market of food trucks and stalls of handmade things by the river after dark, with music. The name is of a goblin of the night: a market that is there in the evening and gone in the morning.
+  More than 3 million people a year came to it before the pandemic, by the city. It came back in 2022 as the Hangang Moonlight Market, with some 40 trucks and 60 stalls.
+  No market after 11 June 2023 was found in December 2026, and no page read says that it has ended; so the file states no access. Do not plan an evening on it without looking first.
+  The city now puts its night markets into the neighbourhoods. In September 2026 it chose six streets of shops for a Seoul Moonlight Night Market; three had begun on trial by December, one of them at Garosu-gil.
+  There is no English article and no Wikidata item was found.

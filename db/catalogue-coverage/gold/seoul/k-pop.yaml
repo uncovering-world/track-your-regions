@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: k-pop
+ids: {wikidata: Q213665}
+statements:
+  name: K-pop
+  alias: [Korean pop music, K-Pop, 케이팝]
+  shape: none
+  is_class: true
+  placed_in: {value: South Korea, source: "https://en.wikipedia.org/wiki/K-pop"}
+  held_at:
+    - {value: gocheok-sky-dome, source: "https://english.visitseoul.net/entertainment/Gocheok-Skydome/ENP015402", note: "concerts and award shows"}
+    - {value: hongdae, source: "https://en.wikipedia.org/wiki/Hongdae_(area)", note: "groups that hope for a career sing and dance in the street"}
+  access: {value: open, source: "https://english.visitseoul.net/entertainment/REAL-K-POP-DANCE/ENP015408", note: "a dance class near Hapjeong station, by booking, 50 dollars for 90 minutes on Monday, Wednesday and Friday at 13:00 (page of October 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/K-pop"
+  picture: {value: "Korea Sale Festa 71 (29974832371).jpg", note: "the group Apink on a stage in the street in Gangnam on 30 September 2016"}
+kinds: {}
+sources:
+  - "https://en.wikipedia.org/wiki/K-pop"
+  - "https://english.visitseoul.net/entertainment/Gocheok-Skydome/ENP015402"
+  - "https://en.wikipedia.org/wiki/Hongdae_(area)"
+  - "https://english.visitseoul.net/entertainment/REAL-K-POP-DANCE/ENP015408"
+  - "https://english.visitseoul.net/walking-tour/K-POP-HANGANG/ENN5h154u"
+  - "https://english.visitseoul.net/entertainment/K-pop-Recording-HEMA-studio/ENP3wv0j4"
+unmodelled:
+  - fact: "Seo Taiji and Boys, with whom the article sees the modern kind begin, first sang on television on 11 April 1992; the word is first known from Billboard of 9 October 1999"
+    class: first-date
+    missing: "the first record of a custom; construction is a building's period, and a custom has no field for when it began"
+  - fact: "K-pop is the music of a whole country, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Concerts, dance classes and the houses of the agencies are spread over Seoul; the headquarters of Hybe at Yongsan has no file"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Pop songs with tight group dances, made by agencies that train their singers for years. Four companies lead: SM, YG, JYP and Hybe.
+  What a visitor can do: see a concert, watch young groups dance at Hongdae, learn a dance in an afternoon, or record a song and a video in a studio in Gangnam. No experience is asked for in the dance class, which is held in English.
+  The headquarters of Hybe have been at Yongsan since March 2021, and a walk of the city's guides passes it; only those who work there may go in.
+  A class object: a tick on it is "I went to a concert or a class".

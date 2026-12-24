@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bingsu
+ids: {wikidata: Q493784}
+statements:
+  name: Bingsu
+  alias: [Patbingsu, Bingsoo, Korean shaved ice, 빙수, 팥빙수]
+  shape: none
+  placed_in: {value: South Korea, source: "https://en.wikipedia.org/wiki/Bingsu"}
+  held_at:
+    - {value: seoul-forest, source: "https://english.visitseoul.net/editorspicks/korean-summer-food/ENN041339", note: "with fresh fruit, at Rafre Fruit by the entrance (page of November 2026)"}
+  season_rule: {value: "in summer above all", source: "https://english.visitseoul.net/editorspicks/korean-summer-food/ENN041339"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bingsu"
+  picture: "Patbingsu.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bingsu"
+  - "https://english.visitseoul.net/editorspicks/korean-summer-food/ENN041339"
+  - "https://ko.wikipedia.org/wiki/빙수_(한국_음식)"
+  - "https://english.visitseoul.net/editorspicks/Bingsu-at-Seoul%E2%80%99s-Luxury-Hotels/ENN038225"
+unmodelled:
+  - fact: "Officials of Joseon shared crushed ice with fruit on it; the kind with sweet red beans is of the years 1910 to 1945"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Bingsu is eaten all over South Korea, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Street stalls, cafes and hotels all over Seoul sell bingsu"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  A heap of shaved ice, today often of frozen milk, under a sweet topping. The classic, patbingsu, has red beans; others have rice cake, green tea, ice cream or fruit, and the ones with fruit are the most liked in Seoul.
+  It is a food of the summer.
+  The luxury hotels bring out a bowl with mango for the summer, and the city's guide has it at 85,000 to 130,000 won (page of November 2026).

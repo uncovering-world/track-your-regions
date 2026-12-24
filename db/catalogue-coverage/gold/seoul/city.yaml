@@ -1,4 +1,21 @@
-complete: false
+notes: |
+  Every line of the survey has a file, and none is skipped. The World Heritage property of the dolmens has one too,
+  since those of Ganghwa are a part of it.
+  The outlines and lines are read from OpenStreetMap's planet data of December 2026, and the point of a place whose
+  pages give none too. Twenty-five grounds have no outline: quarters, hills and islands without a bound of their own on the
+  map, the two fortresses and the tomb at Taereung, whose walls or tombs alone are drawn, and grounds the map draws
+  otherwise than their pages describe. Three routes have no line: the round trip to the border and two lanes of
+  Itaewon. The city wall is drawn where it stands, 13.7 of its 18.6 km.
+  Three places were shut to visitors in December 2026: the Blue House, where the president works again, the baseball
+  stadium of Jamsil, which is to be pulled down, and the Joint Security Area on the border. Their files say since when.
+  A dish or a custom of all Korea is placed in the country, and in Seoul too only where a page tells of a way of the
+  city's own.
+  Kings, halls and places are written in the Revised Romanisation, without hyphens in a person's name of the court.
+  A day of the lunar calendar is stated as ours only where a page converts it, as for the end of Hwaseong's walls.
+  Else the year is stated, and the note names the month.
+  Many houses' own sites refuse programs, answer to a script alone or have a certificate that fails. What only they
+  say is not told. Prices and hours are of December 2026 or of the page named beside them.
+complete: true
 # The fields Seoul's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
 # every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
 # description, subtitle, stops, arrival points, buffer outline and classifications.

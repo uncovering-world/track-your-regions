@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hangang-cruise
+statements:
+  name: Hangang River cruise
+  alias: [A cruise on the Han, Han River cruise, E-Land Cruise, 한강유람선, 이랜드크루즈]
+  shape: none
+  is_class: true
+  placed_in: {value: South Korea > Seoul, source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=80429"}
+  held_at:
+    - {value: yeouido-hangang-park, source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=80429", note: "the pier at 290 Yeouidong-ro"}
+  access: {value: open, source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=80429", note: "Monday 15:00-22:00, Tuesday to Sunday 11:30-22:00, by the national tourist office's page, which bears no date; no page that may be read gives the fares. Bring your ID, without which it is hard to board (https://english.visitseoul.net/editorspicks/Romance-in-Seoul/ENN032415, page of October 2026)"}
+  website: {value: "http://www.elandcruise.com/", source: "https://english.visitseoul.net/editorspicks/Romance-in-Seoul/ENN032415", note: "not opened: its certificate fails"}
+  picture: {value: "Yeouido Skyscrapers 2019.jpg", note: "from the deck of a cruise boat on 21 April 2019"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=80429"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=226730"
+  - "https://english.visitseoul.net/attractions/HanRiverBus/ENPmluo32"
+  - "https://en.wikipedia.org/wiki/Hangang_Bus"
+  - "https://www.koreatimes.co.kr/southkorea/others/20261216/hangang-bus-links-seouls-winter-attractions-from-christmas-markets-to-sledding-hills"
+  - "https://mediahub.seoul.go.kr/archives/2018687"
+  - "https://english.visitseoul.net/editorspicks/Romance-in-Seoul/ENN032415"
+unmodelled:
+  - fact: "The boats also sail from a pier at Jamsil, which has no file"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  A boat on the Han for the bridges and the towers from the water. By day there is a plain tour; in the evening one for the sunset, one with live music, and lunch or dinner from a buffet on board. The evening boats on a Saturday take in the rainbow fountain of Banpo Bridge.
+  Those who only want to be on the river can take the Hangang River Bus, since 18 September 2025 a ferry of the city's transport: 3,000 won, 1,800 from 13 to 18 years, 1,100 for children, daily from 11:00 (page of October 2026). It calls at Magok, Mangwon, Yeouido, Apgujeong, Oksu, Seoul Forest, Ttukseom and Jamsil, with a change at Yeouido, and it runs through the winter.
+  No Wikidata item: it is a class of activity.
+  A class object: a tick on it is "I took one".

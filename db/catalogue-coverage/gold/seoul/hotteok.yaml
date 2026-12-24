@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hotteok
+ids: {wikidata: Q496999}
+statements:
+  name: Hotteok
+  alias: [호떡]
+  shape: none
+  placed_in: {value: South Korea, source: "https://en.wikipedia.org/wiki/Hotteok"}
+  held_at:
+    - {value: myeongdong, source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1595642", note: "from the street stalls near exits 6 and 8 of Myeongdong Station (page of November 2026)"}
+    - {value: namdaemun-market, source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1595642", note: "filled with glass noodles and vegetables, at Namdaemun Yachae Hotteok outside Gate 2 of the underground shopping centre"}
+    - {value: gwangjang-market, source: "https://www.koreatimes.co.kr/lifestyle/travel-food/20251023/how-gwangjang-market-is-attracting-new-generation-of-shoppers", note: "a common snack of its alleys (October 2025)"}
+    - {value: hongdae, source: "https://en.wikipedia.org/wiki/Hongdae_(area)", note: "among the foods of its street stalls"}
+  season_rule: {value: "in winter above all", source: "https://en.wikipedia.org/wiki/Hotteok"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hotteok"
+  picture: "Hotteok.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hotteok"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1595642"
+  - "https://www.koreatimes.co.kr/lifestyle/travel-food/20251023/how-gwangjang-market-is-attracting-new-generation-of-shoppers"
+  - "https://ko.wikipedia.org/wiki/호떡"
+  - "https://en.wikipedia.org/wiki/Hongdae_(area)"
+unmodelled:
+  - fact: "Hotteok came to Korea with merchants of Qing China in the late 19th century, by a common story after the Imo Incident"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Hotteok is eaten all over South Korea, and a traveller in Seoul expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"
+  - fact: "Street stalls all over Seoul fry hotteok"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  A flat cake of yeast dough filled with brown sugar, cinnamon and crushed nuts, pressed and fried on an oiled plate. The sugar turns to a hot syrup, and the first bite can burn the mouth.
+  It is a snack of the winter above all; most such snacks cost from 1,000 to 5,000 won at a stall (page of November 2026).
+  The Chinese of Korea sold several cakes of dough; Koreans called them all hotteok, and the sweet filling was made to their taste.

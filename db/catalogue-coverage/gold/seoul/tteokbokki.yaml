@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tteokbokki
+ids: {wikidata: Q1190475}
+statements:
+  name: Tteokbokki
+  alias: [Topokki, Ddeokbokki, 떡볶이]
+  shape: none
+  placed_in:
+    - {value: South Korea > Seoul, source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=183429", note: "the red kind with chilli paste, made in Sindang-dong since 1953 and there cooked at the table"}
+    - {value: South Korea, source: "https://ko.wikipedia.org/wiki/떡볶이"}
+  held_at:
+    - {value: seochon, source: "https://english.visitseoul.net/attractions/SeochonHanokVillage/ENPhyd9ee", note: "rice cakes fried in oil in the lid of an iron pot, at an old stall (page of October 2026); such ones are sold in Tongin Market too"}
+    - {value: gwangjang-market, source: "https://english.visitseoul.net/area/Gwangjang-Market/ENP000286", note: "at the food stalls (page of November 2026)"}
+    - {value: hongdae, source: "https://en.wikipedia.org/wiki/Hongdae_(area)", note: "among the foods of its street stalls"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tteokbokki"
+  picture: "Tteok-bokki 3.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/떡볶이"
+  - "https://english.visitseoul.net/attractions/SeochonHanokVillage/ENPhyd9ee"
+  - "https://en.wikipedia.org/wiki/Tteokbokki"
+  - "https://en.wikipedia.org/wiki/Hongdae_(area)"
+  - "https://english.visitseoul.net/area/Gwangjang-Market/ENP000286"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=222532"
+  - "https://english.visitseoul.net/editorspicks/A-journey-through-time-in-Tongin-Market/ENN033191"
+  - "https://english.visitseoul.net/area/Sindang-dong-Tteokbokki-Town/ENN032615"
+  - "https://www.koreatimes.co.kr/www/culture/2024/10/141_383038.html"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=183429"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1595642"
+unmodelled:
+  - fact: "A recipe for tteokbokki, with soy sauce, first stands in Jusik bangmun, a cookbook of about the middle of the 19th century, by the Korean article, and in Siuijeonseo, another of that century, by the English one; the red one with chilli paste is laid to the year 1953"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "The red tteokbokki is laid to Ma Bok-rim of Sindang-dong in Seoul, who is said to have dropped rice cake into black bean noodles in 1953"
+    class: attributed-maker
+    missing: "the maker of a dish, by a story"
+  - fact: "Snack bars and street stalls all over Seoul sell tteokbokki, and a street of restaurants in Sindang-dong lives by it"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Short sticks of rice cake or wheat cake simmered in a red, sweet and hot sauce of chilli paste, with fish cake and green onion. It is food of the street and of the snack bar by the school gate.
+  The older kind has soy sauce, beef and mushrooms and no chilli; it goes now by the name of the royal court.
+  The red kind has its home in Seoul. Ma Bok-rim opened her stall in Sindang-dong in 1953, and the street round it became Tteokbokki Town, known for the dish since the second half of the 1970s. The guests cook it themselves in a pot on the table, with fish cake, noodles and dumplings. Her house, Granny Ma Bok-lim, at 5 Dasan-ro 35-gil, is open on weekdays from 9:00 to 22:50, but for the second and fourth Monday of a month (page of October 2026).
+  A third kind is fried in oil with hardly any sauce; Tongin Market in Seochon is famous for it.
+  The dish reached North Korea in 2017, and in 2024 its restaurants were forbidden to sell it, as a dish of the South, by the English article.
+  The city settled on the spelling tteokbokki in December 2024, and in the same month the Oxford English Dictionary took the word in.
