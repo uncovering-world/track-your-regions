@@ -731,7 +731,7 @@
   },
   {
    "function": "refresh_place_named_regions",
-   "does": "rewrites the basis named rows of the places given, the regions of every other world view their hand placements list them in, and then their experience_regions rows; a place a curator is asked about keeps its rows until the answer",
+   "does": "rewrites the basis named rows of the places given, the regions of every other world view their hand placements list them in, from what each placement lists, which it writes on the placement's row first, and then their experience_regions rows; a placement a curator is asked about keeps its list until the answer",
    "called_by": [
     "backend/src/controllers/experience/curationRegionController.ts (a curator placing a place by hand, withdrawing that placement, or removing it)",
     "backend/src/controllers/experience/manualExperienceController.ts (a place a curator creates in a region)",
@@ -745,13 +745,6 @@
    "does": "answers the places a hand placement in another world view puts on ground sharing a division with those given, and writes nothing",
    "called_by": [
     "backend/src/db/regionWriter.ts (retireRegions and relistAfterReparent: the places a region edit may list elsewhere)"
-   ]
-  },
-  {
-   "function": "place_named_regions",
-   "does": "answers the regions of every other world view the places' hand placements list them in, and writes nothing",
-   "called_by": [
-    "backend/src/controllers/experience/placeMerge.ts (an undone merge keeps a listing the survivor's own hand placements give)"
    ]
   },
   {
@@ -1052,7 +1045,7 @@
    "table": "experience_regions",
    "writer": "refresh_place_regions",
    "reader": "db/readerPredicates.ts",
-   "when": "placement and the triggers that follow a whole's leaves and a kind record's gate write the automatic rows; a curator's manual row is written by curationRegionController.ts and manualExperienceController.ts; a region edit moves a manual row to the region that takes its region's place, keeping the name of the region it was made on and the change that moved it, and a region's closing asks where each manual row on it goes, keeping it there meanwhile (db/regionWriter.ts), and a curator's answer about it, which empties both, is written by handPlacements.ts"
+   "when": "placement and the triggers that follow a whole's leaves and a kind record's gate write the automatic rows; a curator's manual row is written by curationRegionController.ts and manualExperienceController.ts; a region edit moves a manual row to the region that takes its region's place, keeping the name of the region it was made on and the change that moved it, and a region's closing asks where each manual row on it goes, keeping it there meanwhile (db/regionWriter.ts), and a curator's answer about it, which empties both, is written by handPlacements.ts; refresh_place_named_regions writes on each manual row what it lists in the other views"
   },
   {
    "table": "experience_shape_regions",

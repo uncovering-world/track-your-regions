@@ -630,6 +630,16 @@
         "PLACEMENT_FAILED_MARKER"
       ],
       "issue": 3351
+    },
+    {
+      "id": "listings-kept-beside-the-placement",
+      "what": "the regions a hand placement gives in other world views, copied by a merge and noted on its record, and read for one region at a time; each placement holds its own list (experience_regions.listed_region_ids, hand_placement_listings())",
+      "names": [
+        "namedAdded",
+        "place_named_regions",
+        "covering_region"
+      ],
+      "issue": 3351
     }
   ],
   "allow": [
@@ -674,6 +684,23 @@
       "entry": "places-waiting-for-placement",
       "path": "backend/src/db/unplacedListFill.db.test.ts",
       "why": "the spec of migration 357: it gives a log row the column back, runs the migration and holds that the places are placed and the column is gone"
+    },
+    {
+      "entry": "listings-kept-beside-the-placement",
+      "path": "db/init/11-hand-placement.sql",
+      "text": "DROP FUNCTION IF EXISTS covering_region(integer, integer);",
+      "why": "the file is applied again to a database that holds the function, and drops it there"
+    },
+    {
+      "entry": "listings-kept-beside-the-placement",
+      "path": "db/init/11-hand-placement.sql",
+      "text": "DROP FUNCTION IF EXISTS place_named_regions(integer[]);",
+      "why": "the file is applied again to a database that holds the function, and drops it there"
+    },
+    {
+      "entry": "listings-kept-beside-the-placement",
+      "path": "backend/src/db/listedRegionsFill.db.test.ts",
+      "why": "the spec of migration 360: it writes a merge's record as one made before it did, runs the migration and undoes the merge"
     }
   ]
 }

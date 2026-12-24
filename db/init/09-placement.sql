@@ -41,6 +41,12 @@ CREATE TABLE IF NOT EXISTS experience_regions (
     former_change_id integer
         CONSTRAINT experience_regions_former_change_id_fkey REFERENCES region_changes(id) ON DELETE SET NULL,
     offered_region_ids integer[],
+    -- On a manual row, the regions of the other world views this placement lists the place in, while a
+    -- curator is asked about it too: the edit that asked moved the row, and it lists the place where it
+    -- did before (11-hand-placement.sql). An id of a region since deleted stays, and lists nothing.
+    listed_region_ids integer[],
+    CONSTRAINT experience_regions_listed_by_hand
+        CHECK (listed_region_ids IS NULL OR assignment_type IS NOT DISTINCT FROM 'manual'),
     CONSTRAINT experience_regions_experience_id_region_id_key UNIQUE (experience_id, region_id),
     CONSTRAINT experience_regions_manual_offered_check
         CHECK (assignment_type IS DISTINCT FROM 'manual' OR listing = 'offered')
@@ -48,6 +54,7 @@ CREATE TABLE IF NOT EXISTS experience_regions (
 COMMENT ON TABLE experience_regions IS 'The regions a place is in, its parts'' regions included (ADR-0197, ADR-0232 decision 5): automatic rows written by refresh_place_regions() from where the place''s ground lies, and a curator''s manual rows written by curationRegionController.ts and manualExperienceController.ts.';
 COMMENT ON COLUMN experience_regions.assignment_type IS 'auto: written by refresh_place_regions(); manual: a curator put the place here.';
 COMMENT ON COLUMN experience_regions.listing IS 'offered: a holder a reader is shown puts the place here, and readers list it here. fallback: nothing of the place is shown to a reader anywhere, and its ground puts it here. scope: only a holder a reader is not shown puts it here while one a reader is shown puts it elsewhere. fallback and scope are for curators only. A manual row is offered (ADR-0197).';
+COMMENT ON COLUMN experience_regions.listed_region_ids IS 'On a manual row, the regions of every other world view this one placement lists the place in (ADR-0219 decision 7), written by refresh_place_named_regions(). A placement a curator is asked about keeps the list it had, so it lists the place nowhere new and drops it nowhere until the answer. Null: not read yet, or an automatic row.';
 CREATE INDEX IF NOT EXISTS idx_experience_regions_experience ON experience_regions USING btree (experience_id);
 -- A region's rows with the columns a reader's test reads, so a read that starts from a region reads
 -- none of them from the table (#2283).

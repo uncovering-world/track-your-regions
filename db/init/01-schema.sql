@@ -1291,7 +1291,7 @@ CREATE OR REPLACE TRIGGER trg_regions_geom_insert_pieces
 -- database can check that claim against its own rows.
 --
 -- It measures the division's area too (geom_area_km2), the weight of a brick when one
--- region's bricks are compared with another's (covering_region(), ADR-0219 decision 4).
+-- region's bricks are compared with another's (covering_regions(), ADR-0219 decision 4).
 --
 -- Disabled during the bulk GADM load, like the two geometry triggers beside it:
 -- init-db.py computes the columns in one pass afterwards (step 4 of its derived

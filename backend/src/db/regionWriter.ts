@@ -265,8 +265,8 @@ export async function restoreRegions(
  * decision 7, #2836): those placed by hand in it, in a region under it or one
  * above it, those another view's hand placement lists there, and those another
  * view's hand placement puts on its bricks or on `divisions` (the members it
- * held before the undo). A place a curator is asked about keeps its listings
- * until the answer, as after the edit (`refresh_place_named_regions()`).
+ * held before the undo). A placement a curator is asked about keeps its own list
+ * (`listed_region_ids`) until the answer, as after the edit (`hand_placement_listings()`).
  */
 export async function relistAfterRestore(tx: RegionTx, regionId: number, divisions: readonly number[] = []): Promise<void> {
   const listed = await tx.query<{ places: number[] }>(`
@@ -853,7 +853,8 @@ export async function retireRegions(
 /**
  * Delete the regions `retireRegions` read. Each hand placement on them moves
  * to its S first, in this transaction, so the cascade never takes it: a
- * place already placed by hand in S keeps that one row, and a row that is not
+ * place already placed by hand in S keeps that one row, which lists what both
+ * did while it is asked about, and a row that is not
  * a plain move keeps the name of the region it was made on, the change that
  * moved it, and the regions
  * now offered in its place (`region_offers()`), read once the regions are
@@ -862,19 +863,25 @@ export async function retireRegions(
  * its offers read again from S, so S is never offered as a move into itself.
  * Their children, if any are left, become roots (ON DELETE SET NULL). The
  * places moved, and those another view's hand placement listed in a region
- * deleted, are listed again (`refresh_place_named_regions()`); one a curator
- * is asked about keeps its rows there until the answer.
+ * deleted, are listed again (`refresh_place_named_regions()`); a placement a
+ * curator is asked about keeps its own list (`listed_region_ids`) until the answer.
  */
 export async function deleteRegions(tx: RegionTx, retiring: RetiringRegions): Promise<void> {
   const ids = [...retiring.ids];
   await moveTicks(tx, await tickMovesOf(tx, retiring.ticks, ids), ids);
   const asked: number[] = [];
   for (const move of retiring.moves) {
+    // One the curator is asked about in S answers for both, so it goes on
+    // listing the place where the row that goes did.
     await tx.query(`
-      DELETE FROM experience_regions old
-       WHERE old.region_id = $1 AND old.assignment_type = 'manual'
-         AND EXISTS (SELECT 1 FROM experience_regions er
-                      WHERE er.experience_id = old.experience_id AND er.region_id = $2 AND er.assignment_type = 'manual')
+      WITH gone AS (
+        DELETE FROM experience_regions old USING experience_regions er
+         WHERE old.region_id = $1 AND old.assignment_type = 'manual'
+           AND er.experience_id = old.experience_id AND er.region_id = $2 AND er.assignment_type = 'manual'
+        RETURNING er.id AS kept, old.listed_region_ids AS listed)
+      UPDATE experience_regions er
+         SET listed_region_ids = ARRAY(SELECT DISTINCT r FROM unnest(er.listed_region_ids || gone.listed) AS r ORDER BY r)
+        FROM gone WHERE er.id = gone.kept AND er.offered_region_ids IS NOT NULL
     `, [move.regionId, move.successorId]);
     await tx.query(`
       DELETE FROM experience_regions er

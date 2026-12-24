@@ -51,7 +51,7 @@ export function unplaceableRegion(name: string): string {
 
 /**
  * Why a place cannot be placed by hand in a closed region (#2891): placement
- * lists a hand placement on none (`place_named_regions()`), so the place
+ * lists a hand placement on none (`hand_placement_listings()`), so the place
  * would be in no region of today.
  */
 export function closedRegion(name: string): string {

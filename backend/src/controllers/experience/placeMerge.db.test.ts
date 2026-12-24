@@ -254,9 +254,9 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
     // The folded place's hand placement went with an edit of its view and waits
     // for a curator; another view still lists it where it was.
     await pool.query(
-      `INSERT INTO experience_regions (experience_id, region_id, assignment_type, assigned_by, former_region_name, offered_region_ids)
-       VALUES ($1, $2, 'manual', $3, 'Senegal', '{}')`,
-      [SITE, asked, curatorId],
+      `INSERT INTO experience_regions (experience_id, region_id, assignment_type, assigned_by, former_region_name, offered_region_ids, listed_region_ids)
+       VALUES ($1, $2, 'manual', $3, 'Senegal', '{}', ARRAY[$4::int])`,
+      [SITE, asked, curatorId, listed],
     );
     await pool.query(`INSERT INTO experience_shape_regions (experience_id, region_id, basis) VALUES ($1, $2, 'named')`, [SITE, listed]);
     const named = async (id: number) => (await pool.query<{ region_id: number }>(
@@ -272,9 +272,9 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
       [ownAsked, asked],
     );
     await pool.query(
-      `INSERT INTO experience_regions (experience_id, region_id, assignment_type, assigned_by, former_region_name, offered_region_ids)
-       VALUES ($1, $2, 'manual', $3, 'Dakar', '{}')`,
-      [WORSHIP, ownAsked, curatorId],
+      `INSERT INTO experience_regions (experience_id, region_id, assignment_type, assigned_by, former_region_name, offered_region_ids, listed_region_ids)
+       VALUES ($1, $2, 'manual', $3, 'Dakar', '{}', ARRAY[$4::int])`,
+      [WORSHIP, ownAsked, curatorId, own],
     );
     await pool.query(`INSERT INTO experience_shape_regions (experience_id, region_id, basis) VALUES ($1, $2, 'named')`, [WORSHIP, own]);
 
@@ -283,13 +283,14 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
       expect(await named(WORSHIP)).toEqual([own, listed].sort((a, b) => a - b));
       expect(await named(SITE)).toEqual([]);
       if (answered) {
-        // A curator leaves the moved placement out before the undo: no row
-        // moves back, and the survivor's own question keeps its listings.
+        // A curator leaves the moved placement out before the undo: what it
+        // listed goes, no row moves back, and the survivor's own question
+        // keeps its listing.
         await pool.query(
           "DELETE FROM experience_regions WHERE experience_id = $1 AND region_id = $2 AND assignment_type = 'manual'", [WORSHIP, asked],
         );
         await pool.query('SELECT refresh_place_named_regions(ARRAY[$1::int])', [WORSHIP]);
-        expect(await named(WORSHIP)).toEqual([own, listed].sort((a, b) => a - b));
+        expect(await named(WORSHIP)).toEqual([own]);
       }
       // Undone, each takes back its own listings and nothing of the other's;
       // a placement left out lists the folded place nowhere.
