@@ -12,7 +12,6 @@
 
 import type { Experience, ExperienceLocation, HeldGround } from '../../api/experiences';
 import type { GroundedPlace } from './groundLayers';
-import { experienceColor } from '../../utils/kindColors';
 import { locationLabel, pinLabel } from '../../utils/locationLabel';
 import { ownPoint } from '../../utils/placePosition';
 import { nameInKind, placeKindNames } from '../../utils/placeKinds';
@@ -63,14 +62,6 @@ export interface MarkerData {
   /** The batch's row a pin draws, for its own picture (#1270); null for a stand-in at the object's coordinate. */
   location?: ExperienceLocation | null;
   /**
-   * The colour of each kind this pin shows, in the kinds' display order: the
-   * place's kinds among those the surface is showing (#1262), and the kinds of
-   * every object the pin is a place of. One colour is a plain pin; two or more
-   * different ones draw a disc split into one slice per kind (`scene.ts`,
-   * `splitPinIconFor`).
-   */
-  kindColors?: string[];
-  /**
    * The outline or line the place stands on in place of a coordinate (#2652):
    * the pin is drawn below its zoom and the ground from it, once the view has
    * read the outline or line (ADR-0241). The object's own, or the one of its
@@ -80,38 +71,19 @@ export interface MarkerData {
 }
 
 /**
- * The kinds of a place a pin shows, in display order: those among the kinds the
- * surface is showing: the one the reader chose, or every one. A row with no `kinds` field, cached from before the field, shows
- * its own; one with an empty list is on no map (#1275) and shows none.
+ * Whether the map draws a place: while one of its kinds is on screen, the one the reader chose or
+ * any, and is not narrowed to a type the place is not of there (#589, #3361). A row cached from
+ * before the `kinds` field is judged by its own; one with an empty list is on no map (#1275).
  */
-export function shownKinds(
-  exp: Experience,
-  onlyKindId: number | null,
-  kindNarrowings: ReadonlyMap<string, Narrowing>,
-): ShownKind[] {
-  const kinds = exp.kinds ?? [{
-    kind_id: exp.kind_id, kind_name: exp.kind_name || 'Experiences', kind_priority: exp.kind_priority, type: exp.type,
-  }];
-  // A kind narrowed in the list (#589, #3361) shows only the places it keeps there.
-  const keptThere = (kind: { kind_id: number; kind_name: string; type: string | null }) => {
+export function isPlaceShown(
+  exp: Experience, onlyKindId: number | null, kindNarrowings: ReadonlyMap<string, Narrowing>,
+): boolean {
+  const kinds = exp.kinds ?? [{ kind_id: exp.kind_id, kind_name: exp.kind_name || 'Experiences', type: exp.type }];
+  return kinds.some((kind) => {
     if (onlyKindId !== null && kind.kind_id !== onlyKindId) return false;
     const by = kindNarrowings.get(kind.kind_name);
     return by === undefined || keeps(by, { ...kind, marked_lives: exp.marked_lives, person_known_worldwide: exp.person_known_worldwide });
-  };
-  return kinds.filter(keptThere);
-}
-
-/** A kind as a pin shows it: which kind, its type there, and where it stands in the kinds' order. */
-interface ShownKind {
-  kind_id: number;
-  kind_priority: number;
-  type: string | null;
-}
-
-/** The kinds of a pin two objects draw: each once, in the kinds' order. */
-function mergedKinds(kinds: readonly ShownKind[]): ShownKind[] {
-  const byKind = new Map(kinds.map(kind => [kind.kind_id, kind]));
-  return [...byKind.values()].sort((a, b) => a.kind_priority - b.kind_priority || a.kind_id - b.kind_id);
+  });
 }
 
 /**
@@ -123,7 +95,7 @@ function mergedKinds(kinds: readonly ShownKind[]): ShownKind[] {
  * None for a whole: it has no coordinate a traveller can go to (#2122), only
  * its places, and they are drawn once the batch holds them.
  */
-function standInMarkers(exp: Experience): Omit<MarkerData, 'kindColors'>[] {
+function standInMarkers(exp: Experience): MarkerData[] {
   const own = ownPoint(exp);
   if (!own) return [];
   return [{
@@ -151,7 +123,7 @@ function standInMarkers(exp: Experience): Omit<MarkerData, 'kindColors'>[] {
  */
 function placeMarkers(
   exp: Experience, places: ExperienceLocation[], objectPoints: number, grounds: Readonly<Record<number, HeldGround>>,
-): Omit<MarkerData, 'kindColors'>[] {
+): MarkerData[] {
   return places.map(loc => {
     const ground = loc.id === exp.id ? undefined : grounds[loc.id];
     return {
@@ -177,7 +149,7 @@ function placeMarkers(
  * (`own_pin`) folds into it, and it is never "about here": it stands on the
  * place's own ground.
  */
-function groundPin(exp: Experience, ground: HeldGround, locations: ExperienceLocation[] | undefined): Omit<MarkerData, 'kindColors'> {
+function groundPin(exp: Experience, ground: HeldGround, locations: ExperienceLocation[] | undefined): MarkerData {
   const own = locations?.find(loc => loc.own_pin) ?? (locations?.length === 1 ? locations[0] : undefined);
   return {
     id: String(exp.id),
@@ -193,39 +165,27 @@ function groundPin(exp: Experience, ground: HeldGround, locations: ExperienceLoc
   };
 }
 
-/** A pin as the builder gathers it, before its kinds become colours. */
-interface DrawnPin {
-  pin: Omit<MarkerData, 'kindColors'>;
-  kinds: ShownKind[];
-  merged: boolean;
-}
-
 /**
  * Adds a pin, or folds it into the pin already drawn for its place. One place
  * two listed objects show — a part that is a place of its own kind too — is one
- * pin with both their kinds, and it opens the place itself (#2122): the object
+ * pin, and it opens the place itself (#2122): the object
  * the region's batch lists it under as its own pin (`own_pin`), not the one
  * that lists it for a place below it (#2534). Whether either is made of parts
  * does not tell them apart once a part is a whole itself. Where neither row
  * says it is the owner, the pin opens the object drawn first.
  */
-function drawOnce(
-  drawn: DrawnPin[], byPlace: Map<number, DrawnPin>, pin: Omit<MarkerData, 'kindColors'>, kinds: ShownKind[],
-): DrawnPin {
-  const earlier = pin.locationId === null ? undefined : byPlace.get(pin.locationId);
+function drawOnce(byPlace: Map<number | string, MarkerData>, pin: MarkerData): void {
+  // A stand-in at the object's own coordinate names no place, so nothing else is its pin.
+  const key = pin.locationId ?? pin.id;
+  const earlier = byPlace.get(key);
   if (!earlier) {
-    const entry = { pin, kinds: [...kinds], merged: false };
-    drawn.push(entry);
-    if (pin.locationId !== null) byPlace.set(pin.locationId, entry);
-    return entry;
+    byPlace.set(key, pin);
+    return;
   }
-  const ownFirst = pin.location?.own_pin === true && earlier.pin.location?.own_pin !== true;
-  earlier.pin = ownFirst
-    ? { ...pin, experienceIds: [pin.experienceId, ...earlier.pin.experienceIds] }
-    : { ...earlier.pin, experienceIds: [...earlier.pin.experienceIds, pin.experienceId] };
-  earlier.kinds.push(...kinds);
-  earlier.merged = true;
-  return earlier;
+  const ownFirst = pin.location?.own_pin === true && earlier.location?.own_pin !== true;
+  byPlace.set(key, ownFirst
+    ? { ...pin, experienceIds: [pin.experienceId, ...earlier.experienceIds] }
+    : { ...earlier, experienceIds: [...earlier.experienceIds, pin.experienceId] });
 }
 
 export function buildExperienceMarkers(
@@ -244,13 +204,9 @@ export function buildExperienceMarkers(
   // threshold; above it every place is drawn as its own marker. Hover costs one
   // scan of this array either way — it resolves markers directly rather than
   // searching what the map currently draws.
-  const drawn: DrawnPin[] = [];
-  const byPlace = new Map<number, DrawnPin>();
+  const byPlace = new Map<number | string, MarkerData>();
   for (const exp of experiences) {
-    // One pin per place, drawn while any of its kinds is shown, in the colours
-    // of the kinds it shows (#1245, #1262).
-    const kinds = shownKinds(exp, onlyKindId, kindNarrowings);
-    if (kinds.length === 0) continue;
+    if (!isPlaceShown(exp, onlyKindId, kindNarrowings)) continue;
 
     const locations = locationsByExperience[exp.id];
     // A place standing on its own ground is one pin there; a whole of parts
@@ -258,32 +214,21 @@ export function buildExperienceMarkers(
     // on its own ground where it does (ADR-0242).
     const ground = exp.has_parts ? undefined : grounds[exp.id];
     if (ground) {
-      drawOnce(drawn, byPlace, groundPin(exp, ground, locations), kinds);
+      drawOnce(byPlace, groundPin(exp, ground, locations));
       continue;
     }
     const pins = locations?.length
       ? placeMarkers(exp, representablePlaces(locations), locations.length, grounds)
       : standInMarkers(exp);
-    for (const pin of pins) drawOnce(drawn, byPlace, pin, kinds);
+    for (const pin of pins) drawOnce(byPlace, pin);
   }
 
-  return drawn.map(({ pin, kinds, merged }) => ({
-    ...pin,
-    kindColors: (merged ? mergedKinds(kinds) : kinds).map(kind => experienceColor(kind.kind_id, kind.type)),
-  }));
-}
-
-/** The kind a place takes its colour from: the first shown, or, for the selected place, the first it has. */
-function kindDrawnAs(
-  exp: Experience, onlyKindId: number | null, kindNarrowings: ReadonlyMap<string, Narrowing>, isSelected: boolean,
-): ShownKind | undefined {
-  const [shown] = shownKinds(exp, onlyKindId, kindNarrowings);
-  return shown ?? (isSelected ? shownKinds(exp, null, NOT_ONE_NARROWED)[0] : undefined);
+  return [...byPlace.values()];
 }
 
 /**
  * The places drawn as their outline or line (#2652), under the same rule as
- * their pins: while one of their kinds is shown, in the colour their pin takes.
+ * their pins (`isPlaceShown`).
  * A whole of parts is drawn as its own outline where it holds one, its parts'
  * pins over it, and each of its places standing on its own outline as that
  * outline, among the places its pins are drawn for (ADR-0242): the Berlin
@@ -317,20 +262,18 @@ export function buildGroundedPlaces(
     drawn.set(place.placeId, { ...place, ...(alsoOf.length > 0 ? { alsoOf } : {}), ground: { ...ground, geometry: ground.geometry } });
   };
   for (const exp of experiences) {
-    const first = kindDrawnAs(exp, onlyKindId, kindNarrowings, exp.id === selectedId);
-    if (!first) continue;
-    const color = experienceColor(first.kind_id, first.type);
+    if (exp.id !== selectedId && !isPlaceShown(exp, onlyKindId, kindNarrowings)) continue;
     const kindName = placeKindNames(exp);
     // On a map of one kind the place is called what that kind calls it.
     const name = onlyKindId === null ? exp.name : nameInKind(exp);
-    draw({ placeId: exp.id, experienceId: exp.id, locationId: null, name, kindName, color }, grounds[exp.id]);
+    draw({ placeId: exp.id, experienceId: exp.id, locationId: null, name, kindName }, grounds[exp.id]);
     if (!exp.has_parts) continue;
     // The object `wholly` names, Discover's open card, draws every one of its
     // places, as its dots mark every one; another the places its region shows.
     const places = exp.id === wholly ? locationsByExperience[exp.id] ?? [] : representablePlaces(locationsByExperience[exp.id]);
     for (const loc of places) {
       if (loc.id === exp.id) continue;
-      draw({ placeId: loc.id, experienceId: exp.id, locationId: loc.id, name: locationLabel(loc), kindName, color }, grounds[loc.id]);
+      draw({ placeId: loc.id, experienceId: exp.id, locationId: loc.id, name: locationLabel(loc), kindName }, grounds[loc.id]);
     }
   }
   return [...drawn.values()];

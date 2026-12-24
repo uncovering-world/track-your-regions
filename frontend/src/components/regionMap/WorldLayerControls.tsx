@@ -1,84 +1,28 @@
 /**
- * The world layer's chrome: which kind the map draws (#910).
+ * Which kind of place the world map draws (#910), top left on the map until a region is chosen.
  *
- * A file of its own, because `RegionMapVT` is already the map's chrome, its
- * four tile sources and its loading states.
- *
- * The question the world layer exists to answer is "where in the world is this
- * kind of place", so the control is the kinds themselves rather than a menu:
- * each chip carries the colour its pins are drawn in, which is what makes *All
- * kinds* readable — a map of five colours is a map of five kinds, and the
- * legend is the control.
- *
- * The count beside a name is the kind's own (`GET /api/experiences/kinds`) and
- * is the number of **objects**, which is what the catalogue is counted in
- * everywhere a reader meets a count. The map draws places, and a serial site is
- * one object and hundreds of them; the two numbers are different questions and
- * the chip answers the one the rest of the product answers.
- *
- * Top left; choosing a region takes this layer, and the band with it, off the map.
+ * The count beside a kind is of its **places** as the catalogue counts them everywhere (`GET
+ * /api/experiences/kinds`); the map draws a serial site at each of its parts, so it shows more pins.
  */
 
 import { useEffect, useRef } from 'react';
-import { Box, Chip } from '@mui/material';
-import type { ExperienceKind } from '../../api/experiences';
-import { kindColor, shortKindName } from '../../utils/kindColors';
+import { Box } from '@mui/material';
 import { mapOverlaySurface } from '../../theme/mapOverlay';
+import { ChoiceMenu } from '../shared/ChoiceMenu';
 import type { WorldLayerState } from './useWorldLayer';
 
-export function WorldLayerControls({ world }: { world: WorldLayerState }) {
-  return <WorldKindControl kinds={world.kinds} selected={world.kindId} onSelect={world.setKind} />;
-}
-
 /**
- * How far down the map's own chrome reaches, as a CSS variable on the map pane.
- *
- * The hover preview card places itself in the top-left corner whenever the
- * pointer is in the bottom-right one, and this band wraps to as many rows as the
- * kinds take: at a height agreed on beforehand the card would land on the row
- * that says which kind is on the map.
- *
- * Published rather than agreed on, so neither side carries the other's number:
- * the band measures itself and the card reads whatever is there, or takes the
- * corner itself when nothing is.
+ * How far down the map's own chrome reaches, as a CSS variable on the map pane. The hover preview
+ * card takes this corner when the pointer is in the opposite one, and stands below what is here.
  */
 const CHROME_BOTTOM_VAR = '--tyr-map-chrome-bottom';
 
-/**
- * The one band the world layer's controls sit in: top left.
- *
- * It wraps, and everything in it wraps with it, which keeps the controls from
- * overlapping each other however narrow the map pane is. On a phone, where the
- * wrapped band would cover the map, it is one line that scrolls sideways. What is
- * held back on the right is the zoom controls' corner.
- */
-const CONTROL_BAND = {
-  position: 'absolute',
-  top: 16,
-  left: 16,
-  zIndex: 2,
-  maxWidth: { xs: 'calc(100% - 80px)', sm: 'min(340px, calc(100% - 96px))' },
-  display: 'flex',
-  flexWrap: { xs: 'nowrap', sm: 'wrap' },
-  overflowX: { xs: 'auto', sm: 'visible' },
-  '& > *': { flexShrink: 0 },
-  gap: 0.5,
-} as const;
+export function WorldLayerControls({ world: { kinds, kindId, setKind } }: { world: WorldLayerState }) {
+  const control = useRef<HTMLDivElement>(null);
+  const isDrawn = kinds.length > 0;
 
-interface WorldKindControlProps {
-  kinds: ExperienceKind[];
-  /** null is every kind at once. */
-  selected: number | null;
-  onSelect: (kindId: number | null) => void;
-}
-
-function WorldKindControl({ kinds, selected, onSelect }: WorldKindControlProps) {
-  const band = useRef<HTMLDivElement>(null);
-
-  // Measured rather than computed: the band's height follows the kind count,
-  // the pane's width and the chips' own text, none of which this file decides.
   useEffect(() => {
-    const element = band.current;
+    const element = control.current;
     const pane = element?.offsetParent as HTMLElement | null;
     if (!element || !pane) return undefined;
     const publish = () => {
@@ -89,68 +33,25 @@ function WorldKindControl({ kinds, selected, onSelect }: WorldKindControlProps) 
     observer.observe(element);
     return () => {
       observer.disconnect();
-      // Nothing stands here once a region is chosen; leaving this behind would
-      // hold the hover card down for it.
       pane.style.removeProperty(CHROME_BOTTOM_VAR);
     };
-  }, [kinds.length]);
+  }, [isDrawn]);
 
   // Nothing to choose between until the kinds have answered.
-  if (kinds.length === 0) return null;
+  if (!isDrawn) return null;
 
   return (
-    <Box ref={band} role="group" aria-label="Kinds of place on the map" sx={CONTROL_BAND}>
-      <KindChip
-        label="All kinds"
-        color="#475569"
-        selected={selected === null}
-        onClick={() => onSelect(null)}
+    <Box ref={control} role="group" aria-label="Places on the map" sx={{ position: 'absolute', top: 16, left: 16, zIndex: 2 }}>
+      <ChoiceMenu
+        label={kinds.find(kind => kind.id === kindId)?.name ?? 'All kinds of places'}
+        options={[
+          { key: 'all', label: 'All kinds of places', on: kindId === null, pick: () => setKind(null) },
+          ...kinds.map(kind => ({
+            key: String(kind.id), label: kind.name, count: Number(kind.experience_count), on: kind.id === kindId, pick: () => setKind(kind.id),
+          })),
+        ]}
+        sx={{ bgcolor: mapOverlaySurface(0.95), '&:hover': { bgcolor: 'background.paper' } }}
       />
-      {kinds.map(kind => (
-        <KindChip
-          key={kind.id}
-          label={`${shortKindName(kind.name)} ${kind.experience_count}`}
-          color={kindColor(kind.id)}
-          selected={selected === kind.id}
-          onClick={() => onSelect(kind.id)}
-        />
-      ))}
     </Box>
-  );
-}
-
-interface KindChipProps {
-  label: string;
-  color: string;
-  selected: boolean;
-  onClick: () => void;
-}
-
-/**
- * One chip. Selected, it is filled in its kind's colour; unselected, it is the
- * map's own translucent white with that colour as its border — so the palette
- * is legible whichever chip is on, and the unselected chips never compete with
- * the pins underneath them.
- */
-function KindChip({ label, color, selected, onClick }: KindChipProps) {
-  return (
-    <Chip
-      label={label}
-      size="small"
-      onClick={onClick}
-      aria-pressed={selected}
-      sx={{
-        cursor: 'pointer',
-        fontWeight: selected ? 700 : 500,
-        color: selected ? '#fff' : 'text.primary',
-        backgroundColor: selected ? color : mapOverlaySurface(0.95),
-        border: 1,
-        borderColor: selected ? color : 'divider',
-        borderLeft: `3px solid ${color}`,
-        backdropFilter: 'blur(8px)',
-        boxShadow: '0 2px 8px rgba(0,0,0,0.10)',
-        '&:hover': { backgroundColor: selected ? color : 'background.paper' },
-      }}
-    />
   );
 }

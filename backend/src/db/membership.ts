@@ -690,7 +690,7 @@ export function admissionAnsweredSql(alias = 'm'): string {
 
 /**
  * The membership a place is shown under where the reader names no kind: its
- * group, its pin colour, the chip beside its name (ADR-0143 decision 6, #1893).
+ * group and the chip beside its name (ADR-0143 decision 6, #1893).
  * The first of the place's kinds in the kinds' display order, a shown one
  * before one crowded out of a crowded city (ADR-0172) and an offered one before
  * one a reader is not shown, then the kind's id, so the answer is total.

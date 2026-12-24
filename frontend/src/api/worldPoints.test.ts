@@ -47,9 +47,11 @@ const markers: WorldPointsResponse = {
   type: ['site', null],
 };
 
+const ink = () => '#000';
+
 describe('worldPointsCollection', () => {
   it('gives an overview point a coordinate and the weight of its cell, and no identity (#3100)', () => {
-    const features = worldPointsCollection(overview).features;
+    const features = worldPointsCollection(overview, ink).features;
     expect(features).toHaveLength(2);
     expect(features[0].geometry.coordinates).toEqual([1, 3]);
     expect(features.map(feature => feature.properties)).toEqual([{ w: 1 }, { w: 3 }]);
@@ -60,39 +62,35 @@ describe('worldPointsCollection', () => {
     // The top-level id is MapLibre's handle for feature state; the first build
     // of this layer had the id in one place and the hover reading the other, so
     // every pin of a serial site highlighted at once.
-    const features = worldPointsCollection(markers).features;
+    const features = worldPointsCollection(markers, ink).features;
     expect(features[0].id).toBe(10);
     expect(features[0].properties.locationId).toBe(10);
     expect(features[0].properties.experienceName).toBe('Sybaris');
     expect(features[1].properties.name).toBeNull();
   });
 
-  it("carries every kind of a place in several as text, and the icon the layer names (#1262)", () => {
+  it('carries every kind of a place in several as text (#1262)', () => {
     const merged = { ...markers, kinds: [[{ kindId: 2, type: null }, { kindId: 5, type: 'museum' }], null] };
-    const features = worldPointsCollection(merged, kinds => `split:${kinds.length}`).features;
+    const features = worldPointsCollection(merged, ink).features;
     expect(features[0].properties.kindIds).toBe('2,5');
-    expect(features[0].properties.icon).toBe('split:2');
     expect(features[1].properties).not.toHaveProperty('kindIds');
-    expect(features[1].properties).not.toHaveProperty('icon');
   });
 
-  it('draws no split disc where the layer names none — a map of one kind', () => {
-    const merged = { ...markers, kinds: [[{ kindId: 2, type: null }, { kindId: 5, type: 'museum' }], null] };
-    const features = worldPointsCollection(merged).features;
-    expect(features[0].properties.kindIds).toBe('2,5');
-    expect(features[0].properties).not.toHaveProperty('icon');
+  it('colours a pin by its place, which is what a traveller ticks', () => {
+    const features = worldPointsCollection(markers, placeId => (placeId === 11 ? 'green' : 'ink')).features;
+    expect(features.map(feature => feature.properties.color)).toEqual(['ink', 'green']);
   });
 });
 
 describe('isAnswerablePin', () => {
   it('answers no for every feature the overview tier builds', () => {
-    for (const feature of worldPointsCollection(overview).features) {
+    for (const feature of worldPointsCollection(overview, ink).features) {
       expect(isAnswerablePin(feature.properties)).toBe(false);
     }
   });
 
   it('answers yes for every feature the markers tier builds', () => {
-    for (const feature of worldPointsCollection(markers).features) {
+    for (const feature of worldPointsCollection(markers, ink).features) {
       expect(isAnswerablePin(feature.properties)).toBe(true);
     }
   });

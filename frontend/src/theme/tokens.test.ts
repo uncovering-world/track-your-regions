@@ -5,7 +5,7 @@
 
 import { getContrastRatio } from '@mui/material/styles';
 import { describe, expect, it } from 'vitest';
-import { DARK, HOVERED_PLACE, LIGHT, MAP, OPEN_PLACE, PHOTO_SCRIM } from './tokens';
+import { DARK, GROUND, HOVERED_PLACE, LIGHT, MAP, OPEN_PLACE, PHOTO_SCRIM, PIN } from './tokens';
 
 describe.each([['light', LIGHT], ['dark', DARK]] as const)('in the %s theme', (_, t) => {
   const surfaces = [t.ground, t.panel, t.raised, t.wash, t.washStrong];
@@ -45,6 +45,11 @@ describe.each(['light', 'dark'] as const)('on the %s map', (mode) => {
     for (const mark of [OPEN_PLACE, HOVERED_PLACE, MAP[mode].been, MAP[mode].ink]) {
       expect([mark, getContrastRatio(mark, MAP[mode].land) >= 3]).toEqual([mark, true]);
     }
+  });
+
+  it('a visited place is told from the others by its lightness, not by its colour alone', () => {
+    for (const { place, been } of [PIN, GROUND[mode]]) expect(getContrastRatio(place, been)).toBeGreaterThanOrEqual(3);
+    expect(getContrastRatio(GROUND[mode].been, MAP[mode].land)).toBeGreaterThanOrEqual(3);
   });
 
   it('each step of the heat stands farther from the ground than the one before', () => {

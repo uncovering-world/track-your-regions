@@ -50,18 +50,19 @@ import { ownPoint } from '../utils/placePosition';
 import {
   SOURCE_MARKERS, SOURCE_HIGHLIGHT, SOURCE_HOVER, SOURCE_EXTENT,
   EMPTY_FC, buildPointHoverData, buildPointsHoverData,
-  heatmapLayer, markerLayer, markerSplitLayer, SOURCE_HEAT,
+  heatmapLayer, markerLayer, SOURCE_HEAT,
   hoverGlowLayer, hoverRingLayer, highlightRingLayer, highlightPointLayer,
   extentFillLayer, extentLineLayer, onGround, placesInHeat,
 } from './experienceMarkers/layers';
 import { usePastYear } from './shared/pastYear';
 import { heatFeatures } from './experienceMarkers/heatFeatures';
-import { addSplitPinImages, buildHighlightData, buildMarkerFeatures, groundPinPlace } from './experienceMarkers/scene';
+import { buildHighlightData, buildMarkerFeatures, groundPinPlace } from './experienceMarkers/scene';
 import { useMarkerInteractions } from './experienceMarkers/useMarkerInteractions';
 import { useExtentLayer } from './experienceMarkers/useExtentLayer';
 import { usePassesFilter, useShownPlaces } from '../hooks/useShownPlaces';
 import { useExperienceContext } from '../hooks/useExperienceContext';
 import { tailPins } from '../hooks/useRegionTail';
+import { usePinVisits } from '../hooks/useVisitedExperiences';
 import { subscribeToHoverTarget, useHoverActions, type HoverPreview } from '../hooks/useHoverContext';
 import { useRegionLocations } from '../hooks/useRegionLocations';
 import { movedPlaceIds, pinsWhereTheyStood, withoutMovedPlaces } from '../utils/pastSites';
@@ -120,10 +121,8 @@ interface ExperienceMarkersProps {
 export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
   const { current: mapRef } = useMap();
   const { mode } = useTheme().palette;
+  const { isPinTicked } = usePinVisits();
 
-  // The split disc of a place that shows several kinds is drawn when the map
-  // first asks for it (#1262).
-  useEffect(() => (mapRef ? addSplitPinImages(mapRef.getMap()) : undefined), [mapRef]);
   const {
     experiences,
     experiencesLoading,
@@ -254,9 +253,9 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
       buildGroundedPlaces(
         drawnPlaces, groundsByExperience, locationsByExperience, placeFilter.kindId, kindNarrowings, null, selectedExperienceId,
       ),
-      selectedExperienceId,
+      selectedExperienceId, { mode, isBeen: isPinTicked },
     ),
-    [drawnPlaces, groundsByExperience, locationsByExperience, placeFilter.kindId, kindNarrowings, selectedExperienceId],
+    [drawnPlaces, groundsByExperience, locationsByExperience, placeFilter.kindId, kindNarrowings, selectedExperienceId, mode, isPinTicked],
   );
 
   // The outline of whichever place the reader is looking at, written straight
@@ -284,7 +283,8 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     selectedExperienceId != null
       ? markers.filter(m => !m.experienceIds.includes(selectedExperienceId))
       : markers,
-  ), [markers, selectedExperienceId]);
+    isPinTicked,
+  ), [markers, selectedExperienceId, isPinTicked]);
 
   /**
    * The places an object shows on the map, or `null` for "draw its own point":
@@ -577,7 +577,6 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
         data={markersGeoJson}
       >
         <Layer {...markerLayer} />
-        <Layer {...markerSplitLayer} />
       </Source>
 
       {/* Highlight source — selected experience locations (red dots/rings) */}

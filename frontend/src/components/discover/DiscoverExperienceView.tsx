@@ -36,7 +36,7 @@ import { nameHolds } from '../../utils/placeKinds';
 import { DiscoverExperienceList } from './DiscoverExperienceList';
 import { DiscoverHoverCard } from './DiscoverHoverCard';
 import { useAuth } from '../../hooks/useAuth';
-import { useVisitedExperiences, useVisitWritePending } from '../../hooks/useVisitedExperiences';
+import { usePinVisits, useVisitedExperiences, useVisitWritePending } from '../../hooks/useVisitedExperiences';
 import { LazyAddExperienceDialog, LazyCurationDialog } from '../shared/lazyCurationDialogs';
 import { MapUnavailable } from '../shared/MapUnavailable';
 import { isWebGLAvailable } from '../../utils/webgl';
@@ -294,6 +294,7 @@ export function DiscoverExperienceView({
   const mapRef = useRef<maplibregl.Map | null>(null);
   const { isAuthenticated, isCurator } = useAuth();
   const { visitedIds, progressOf, markVisited, unmarkVisited } = useVisitedExperiences();
+  const { isPinTicked } = usePinVisits();
   const visitWritePending = useVisitWritePending();
   const [search, setSearch] = useState('');
 
@@ -481,17 +482,18 @@ export function DiscoverExperienceView({
         // A kind's view draws every pin in that kind's colour (#1262).
         activeView?.kindId ?? null, undefined, drawnGrounds.grounds);
       // An area or a line as itself from its zoom (#2652), the selected one too,
-      // stronger: its outline is what the reader selected (#2763).
+      // stronger: its outline is what the reader selected (#2763). In the light
+      // theme's colours in both, since this map's ground is light in both.
       const ground = map.getSource(SOURCE_GROUND) as maplibregl.GeoJSONSource | undefined;
       ground?.setData(buildGroundFeatures(buildGroundedPlaces(
         drawnGrounds.rows, drawnGrounds.grounds, groundPlaces, activeView?.kindId ?? null,
         undefined, selectedExperienceId,
-      ), selectedExperienceId));
+      ), selectedExperienceId, { isBeen: isPinTicked }));
 
       // The features Map mode builds from the same markers: the handlers
       // resolve an object through `properties.experienceId`, and the layer
       // expressions read `color` and `point_count`.
-      const markerData = buildMarkerFeatures(markers);
+      const markerData = buildMarkerFeatures(markers, isPinTicked);
       source.setData(markerData);
 
       // Fit to a *new* set, not to every rebuild of one: the batch arriving
@@ -536,7 +538,7 @@ export function DiscoverExperienceView({
     // own snapshot and each evaluating the fit.
     map.on('load', updateData);
     return () => { map.off('load', updateData); };
-  }, [typedExperiences, noLonger.shown, experienceSet, selectedExperienceId, locationsByExperience, locationsResolved, activeView?.kindId, drawnGrounds, groundPlaces]);
+  }, [typedExperiences, noLonger.shown, experienceSet, selectedExperienceId, locationsByExperience, locationsResolved, activeView?.kindId, drawnGrounds, groundPlaces, isPinTicked]);
 
   // The frame of the selected whole's places, for a selection whose places
   // did not arrive (#2122): the list's row or the tail's carries it.

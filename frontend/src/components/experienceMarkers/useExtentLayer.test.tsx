@@ -12,6 +12,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useCallback, type ReactNode } from 'react';
+import { HOVERED_PLACE, OPEN_PLACE } from '../../theme/tokens';
 import { useExtentLayer } from './useExtentLayer';
 import { HoverProvider, useHoverActions } from '../../hooks/useHoverContext';
 import type { Experience, ExperienceDetail } from '../../api/experiences';
@@ -85,7 +86,7 @@ const lastWrite = (setData: ReturnType<typeof vi.fn>) =>
   setData.mock.calls.at(-1)?.[0] as GeoJSON.FeatureCollection;
 
 describe('useExtentLayer', () => {
-  it('draws the selected place\'s extent, in the colour of its pin', async () => {
+  it('draws the selected place\'s extent, in the red of the open place', async () => {
     const { setData, mapRef, wrapper } = harness((client) => {
       client.setQueryData(['experience', 7], detail(7, POLYGON));
     });
@@ -101,8 +102,7 @@ describe('useExtentLayer', () => {
     await waitFor(() => {
       const last = lastWrite(setData);
       expect(last.features).toHaveLength(1);
-      // Archaeology's amber-brown, off the answer's own kind and type.
-      expect(last.features[0].properties).toEqual({ color: '#B45309' });
+      expect(last.features[0].properties).toEqual({ color: OPEN_PLACE });
     });
   });
 
@@ -149,6 +149,25 @@ describe('useExtentLayer', () => {
     await waitFor(() => expect(lastWrite(setData).features).toEqual([]));
   });
 
+  it('takes the red off a place closed under the pointer', async () => {
+    const { setData, mapRef, wrapper } = harness((client) => {
+      client.setQueryData(['experience', 7], detail(7, POLYGON));
+    });
+    const { result, rerender } = renderHook(
+      ({ selected }: { selected: number | null }) => {
+        const actions = useHoverActions();
+        useExtentLayer({ mapRef, hoverStore: actions.store, selectedExperienceId: selected, placeOf });
+        return actions;
+      },
+      { wrapper, initialProps: { selected: 7 as number | null } },
+    );
+    act(() => { result.current.setHoveredFromList(7, null); });
+    await waitFor(() => expect(lastWrite(setData).features[0]?.properties).toEqual({ color: OPEN_PLACE }));
+
+    rerender({ selected: null });
+    await waitFor(() => expect(lastWrite(setData).features[0]?.properties).toEqual({ color: HOVERED_PLACE }));
+  });
+
   it('draws the outline that arrived before the style did, once the source exists', async () => {
     // A deep link: the address already names the selected place, the read
     // answers in a few hundred milliseconds, and the map's style may still be
@@ -177,7 +196,7 @@ describe('useExtentLayer', () => {
     act(() => fire('styledata'));
 
     expect(lastWrite(setData).features).toHaveLength(1);
-    expect(lastWrite(setData).features[0].properties).toEqual({ color: '#B45309' });
+    expect(lastWrite(setData).features[0].properties).toEqual({ color: OPEN_PLACE });
 
     // And a second event does not re-write what is already drawn.
     setData.mockClear();

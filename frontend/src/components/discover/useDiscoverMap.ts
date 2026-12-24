@@ -23,7 +23,7 @@ import { isWebGLAvailable } from '../../utils/webgl';
 import { MAP_STYLE, OSM_ATTRIBUTION_CONTROL } from '../../constants/mapStyles';
 import { addDiscoverMapLayers, LAYER_CLUSTERS, OVER_THE_GROUNDS } from './discoverMapLayers';
 import {
-  SCENE_SOURCES, LAYER_MARKERS, LAYER_HIGHLIGHT_POINT, MARKER_LAYERS, addSplitPinImages,
+  SCENE_SOURCES, LAYER_MARKERS, LAYER_HIGHLIGHT_POINT, MARKER_LAYERS,
   EMPTY_FC, buildPointHoverData,
 } from '../experienceMarkers/scene';
 import {
@@ -100,8 +100,6 @@ export function useDiscoverMap({
     map.on('load', () => {
       // ── Sources ──
       addDiscoverMapLayers(map);
-      // The split disc of a place that shows several kinds, drawn on first use (#1262).
-      addSplitPinImages(map);
 
       // ── Cluster click → zoom ──
       map.on('click', LAYER_CLUSTERS, async (e) => {
@@ -144,8 +142,8 @@ export function useDiscoverMap({
         onSelectExperience(id);
       };
       // Once, not once per layer: maplibre creates a delegated listener per
-      // registration, so a click on a pin and the split disc over it ran this
-      // twice and undid itself. The handler queries `MARKER_LAYERS` itself.
+      // registration, so a click under two of them would run this
+      // twice and undo itself. The handler queries `MARKER_LAYERS` itself.
       // See `docs/tech/maplibre-patterns.md` § One listener per registration.
       map.on('click', onMarkerClick);
 
@@ -256,9 +254,8 @@ export function useDiscoverMap({
         return map.queryRenderedFeatures(point, { layers: [LAYER_HIGHLIGHT_POINT] })[0] ?? null;
       };
 
-      // A pin and its split disc are two layers over one place: moving from one
-      // onto the other makes MapLibre report a leave for the layer walked off,
-      // and clearing there takes the ring, the list highlight and the hover card
+      // MapLibre reports a leave for the layer walked off even where another
+      // layer of the same place lies under the pointer, and clearing there takes the ring, the list highlight and the hover card
       // off a pin the pointer is still on. Only a leave delivered by a move
       // may be trusted with its point: the other path is `mouseout`, which
       // carries the point the pointer left *from*. Map Mode's

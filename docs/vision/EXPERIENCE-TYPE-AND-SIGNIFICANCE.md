@@ -6,7 +6,7 @@ The words this document uses are the ones [ADR-0045](../decisions/0045-a-travell
 
 | Word | Meaning |
 |---|---|
-| **Kind** | What a traveller browses by — what they would call the thing in front of them: a World Heritage site, an art museum, an archaeology museum, a monument. Each kind is its own list, pin colour and count |
+| **Kind** | What a traveller browses by — what they would call the thing in front of them: a World Heritage site, an art museum, an archaeology museum, a monument. Each kind is its own list and count |
 | **Source** | A list we read to fill a kind — the UNESCO API, a Wikidata query. Not something a visitor sees |
 | **Type** | A distinction *inside* a kind whose members a traveller still browses together — cultural, natural or mixed for a World Heritage site; sculpture, religious statue, equestrian statue, fountain, street art, clock, installation and land art or roadside giant for public art; cathedral, church, chapel, baptistery, monastery, mosque, temple, shrine, synagogue, sacred mountain or holy site for a place of worship (`@tyr/shared/placeTypes` holds every kind's list); site or museum for archaeology. A kind whose members a traveller would want as separate lists has no types: they are kinds |
 | **Treasure type** | What kind of thing a treasure inside a venue is — an artwork, a species. Independent of the venue's kind and type |
@@ -47,7 +47,7 @@ A type is a distinction *inside* a kind whose members a traveller still browses 
 
 ### Kinds of museum
 
-What an earlier version of this document listed as museum *types* are museum **kinds**: each is a list of its own to a traveller who collects one of them, with its own sync, its own rule of completeness, its own pin colour and count. The labels are kept because they are the right names for the lists:
+What an earlier version of this document listed as museum *types* are museum **kinds**: each is a list of its own to a traveller who collects one of them, with its own sync, its own rule of completeness, its own count. The labels are kept because they are the right names for the lists:
 
 | Kind | What the visitor gets | Status |
 |---|---|---|
@@ -135,7 +135,7 @@ These thresholds are starting points — they will be calibrated as data is popu
 
 ### Kind → List; Type → Filter
 
-Kinds are siblings: art museums, archaeology museums and World Heritage sites are three lists, three pin colours and three counts, and a traveller chooses between them the way they choose between a museum and a cathedral. A type filters *inside* one of those lists, where the kind has types:
+Kinds are siblings: art museums, archaeology museums and World Heritage sites are three lists and three counts, and a traveller chooses between them the way they choose between a museum and a cathedral. A type filters *inside* one of those lists, where the kind has types:
 
 ```text
 World Heritage sites   [All] [Cultural] [Natural] [Mixed]

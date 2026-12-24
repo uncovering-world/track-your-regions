@@ -14,7 +14,7 @@ Each colour is a token named for its meaning, in both themes. The table of which
 
 - **Green is "I was here".** A ticked place, a visited region, nothing else on a traveller's screen: not a saved form, not a main button, not an open museum.
 - **The main button is ink**, dark on light and light on dark. A screen has one.
-- **A kind of place has no colour in a list.** It is said in words. On the map a pin and an outline take the kind's colour (`experienceColor`).
+- **A kind of place has no colour in a list, nor on a traveller's map.** It is said in words. On the map a pin, an outline and a line are ink, green where the traveller has been and red for the place that is open (`PIN`, `GROUND`, `OPEN_PLACE`). A curator's outline previews still tell kinds by colour (`experienceColor`).
 - **Red, amber and blue** say that something failed, needs a look, or is worth knowing. Always with words, never by the colour alone.
 
 ## Type

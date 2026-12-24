@@ -1,22 +1,8 @@
 /**
- * The colour an object is drawn in — its pin, its row, its card's edge, its
- * type chip — decided once (#814).
- *
- * A colour says which *kind* of place this is: a World Heritage site, an art
- * museum, a monument (ADR-0045). World Heritage is the one kind whose types a
- * traveller tells apart on the map — a natural site is green where a cultural
- * one is purple — so there the type refines the colour; every other kind is one
- * colour. Keyed on the type value alone, as this file was, a museum's blue hung
- * on the literal `art` every museum row carried, and a monument — whose types
- * no map knew — fell into the cultural purple in the list while its pin was the
- * map's teal fallback: the same object two colours depending on where you
- * looked at it.
- *
- * Used across ExperienceList, ExperienceCard, ExperienceDetailPanel, the two
- * marker layers and the Discover pages.
+ * The colour of a kind on the surfaces that still tell kinds by it: Discover's cards and counts and
+ * the curator's outline previews (#814). No map of a traveller's does (ADR-0314, `PIN` in
+ * `theme/tokens.ts`). World Heritage's three types are told apart; every other kind is one colour.
  */
-
-import type { ExpressionSpecification } from 'maplibre-gl';
 
 export interface KindColorSet {
   /** Primary/border color */
@@ -150,44 +136,6 @@ export function experienceColor(
   type: string | null | undefined,
 ): string {
   return experienceColors(kindId, type).primary;
-}
-
-/**
- * The same rule as a MapLibre expression, for a layer whose features carry the
- * kind and the type rather than a colour (#910).
- *
- * The map's region markers are built in JavaScript, so each one is given
- * `experienceColor`'s answer as a property. The world layer's features carry
- * the kind and the type instead — `GET /api/experiences/points` answers those
- * and never a colour — so what decides their colour has to be something
- * MapLibre can evaluate. Answering the colour server-side would put a second
- * answer to "what colour is a monument" outside this file, which is the failure
- * #814 was: a museum's blue hung on a literal every museum row carried, and the
- * same object read two colours depending on where you looked at it. So the
- * expression is *generated* from the two tables above, and
- * `kindColors.test.ts` evaluates it against `experienceColor` for every pair.
- *
- * Typed through a cast for the reason `clusterRadiusExpression` is: the style
- * spec's types cannot describe a `case` or a `match` whose arms are computed,
- * and writing the colours out again here is the duplication this exists to
- * remove.
- */
-export function kindColorExpression(): ExpressionSpecification {
-  const byKind = [
-    'match', ['coalesce', ['get', 'kindId'], -1],
-    ...Object.entries(KIND_COLORS).flatMap(([id, set]) => [Number(id), set.primary]),
-    UNKNOWN.primary,
-  ];
-  // Type first, kind second — `experienceColors`' own order, and the reason it
-  // has one: World Heritage's three types are told apart on the map, and every
-  // other kind is one colour.
-  const expr = [
-    'case',
-    ...Object.entries(TYPE_COLORS).flatMap(
-      ([type, set]) => [['==', ['get', 'type'], type], set.primary]),
-    byKind,
-  ];
-  return expr as unknown as ExpressionSpecification;
 }
 
 // =============================================================================

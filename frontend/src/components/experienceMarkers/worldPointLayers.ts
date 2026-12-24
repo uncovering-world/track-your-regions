@@ -6,21 +6,14 @@
  * `layers.ts` rather than restated — the heatmap's tuned paint, the marker's
  * radius and its cross-fade with the heat.
  * Two point layers on one map that disagreed about any of those would read as
- * two different things being shown. What this file changes is only what has to
- * change when the features come from the catalogue's own endpoint: the
- * **colour** of a pin, which the region layer is handed as a property per marker
- * and this one derives from the kind and the type (`kindColorExpression`,
- * generated from the one palette — #814).
+ * two different things being shown.
  */
 
 import type { LayerProps } from 'react-map-gl/maplibre';
-import type { CircleLayerSpecification } from 'maplibre-gl';
-import type { WorldPointKinds, WorldPointsResponse } from '../../api/worldPoints';
+import type { WorldPointsResponse } from '../../api/worldPoints';
 import {
-  heatmapLayer, hoverGlowLayer, hoverRingLayer, markerLayer, markerSplitLayer,
+  heatmapLayer, hoverGlowLayer, hoverRingLayer, markerLayer,
 } from './layers';
-import { splitPinIconFor } from './scene';
-import { experienceColor, kindColorExpression } from '../../utils/kindColors';
 
 /** The map source the world layer's points are attached as. */
 export const SOURCE_WORLD_POINTS = 'world-points';
@@ -45,7 +38,6 @@ export const worldHoverRingLayer: LayerProps = {
 
 const LAYER_WORLD_HEAT = 'world-points-heat';
 const LAYER_WORLD_MARKERS = 'world-points-markers';
-const LAYER_WORLD_SPLIT = 'world-points-split';
 const LAYER_WORLD_CAPPED = 'world-points-capped';
 
 /**
@@ -66,7 +58,7 @@ const LAYER_WORLD_CAPPED = 'world-points-capped';
  * with the tier already requires. So the rule is to list every pin layer this
  * module can produce, drawn or not.
  */
-export const WORLD_MARKER_LAYERS = [LAYER_WORLD_MARKERS, LAYER_WORLD_SPLIT, LAYER_WORLD_CAPPED] as const;
+export const WORLD_MARKER_LAYERS = [LAYER_WORLD_MARKERS, LAYER_WORLD_CAPPED] as const;
 
 /** What a layer of this source needs beyond the region layer's own definition. */
 const onSource = { source: SOURCE_WORLD_POINTS };
@@ -74,44 +66,12 @@ const onSource = { source: SOURCE_WORLD_POINTS };
 /** The heat of the whole catalogue, the region layer's own: a step means as many places on either map. */
 export const worldHeatmapLayer: LayerProps = { ...heatmapLayer, id: LAYER_WORLD_HEAT, ...onSource };
 
-/**
- * A pin's colours, read off its kind rather than off a `color` property: a disc,
- * or the scene's ring for a point placed only roughly (#1912). A point the
- * overview tier carries has no `approximate`, so it is always a disc there.
- */
-const KIND_PIN_COLOURS: NonNullable<CircleLayerSpecification['paint']> = {
-  'circle-color': ['case', ['==', ['get', 'approximate'], true], '#ffffff', kindColorExpression()],
-  'circle-stroke-color': ['case', ['==', ['get', 'approximate'], true], kindColorExpression(), '#ffffff'],
-};
-
 /** One pin per place: a serial site is its parts, never a pin of its own. */
 export const worldMarkerLayer: LayerProps = {
   ...markerLayer,
   id: LAYER_WORLD_MARKERS,
   ...onSource,
-  paint: { ...markerLayer.paint, ...KIND_PIN_COLOURS },
 };
-
-/**
- * The split disc of a place in several kinds, over its plain pin (#1262): the
- * region layer's, on this source. Its image is named by the feature's `icon`,
- * which only a map of every kind gives a point (`worldSplitIconFor`).
- */
-export const worldSplitMarkerLayer: LayerProps = {
-  ...markerSplitLayer,
-  id: LAYER_WORLD_SPLIT,
-  ...onSource,
-};
-
-/**
- * The split disc a point is drawn with on a map of every kind: one slice per
- * kind of the place, in the kinds' display order, each in its kind's colour for
- * the place's type there (`splitPinIconFor`, the region layer's rule).
- * A map of one kind passes none, so every pin there is that kind's colour.
- */
-export function worldSplitIconFor(kinds: NonNullable<WorldPointKinds>): string | undefined {
-  return splitPinIconFor(kinds.map(kind => experienceColor(kind.kindId, kind.type)));
-}
 
 /**
  * The pins, at every zoom, for a marker read the endpoint had to cap.
@@ -130,8 +90,7 @@ export function worldSplitIconFor(kinds: NonNullable<WorldPointKinds>): string |
  *
  * Never for the overview (#3100): the overview answers cells of a grid that
  * stays a fixed size as the catalogue grows, and its points carry no identity,
- * so pins drawn from it would be flat dots in the unknown colour that answer no
- * pointer.
+ * so pins drawn from it would be colourless dots that answer no pointer.
  */
 export const worldCappedMarkerLayer: LayerProps = {
   ...markerLayer,
@@ -140,7 +99,6 @@ export const worldCappedMarkerLayer: LayerProps = {
   minzoom: 0,
   paint: {
     ...markerLayer.paint,
-    ...KIND_PIN_COLOURS,
     // Flat rather than the band's ramp: below the band that ramp is zero, which
     // is exactly the blankness this layer exists to avoid.
     'circle-opacity': 0.85,
@@ -171,7 +129,7 @@ export type DrawableAnswer = Pick<WorldPointsResponse, 'detail' | 'truncated'>;
  *   of what is on screen.
  * - **A pin can only draw the markers tier**, because a pin is a claim about a
  *   named place and the overview carries no identity, only its cell's weight. Mounted against
- *   overview features it would be pins in the unknown colour that answer no
+ *   overview features it would be colourless pins that answer no
  *   pointer — which is the state the capped layer had to be taught to avoid.
  * - **A capped marker read replaces the heat with its own pins**, for the
  *   reason that layer's docblock gives. The overview always draws the heat.
@@ -182,7 +140,7 @@ export function worldLayersFor(answer: DrawableAnswer | undefined): LayerProps[]
     answer.truncated && answer.detail === 'markers' ? worldCappedMarkerLayer : worldHeatmapLayer,
   ];
   if (answer.detail === 'markers') {
-    layers.push(worldMarkerLayer, worldSplitMarkerLayer);
+    layers.push(worldMarkerLayer);
   }
   return layers;
 }
