@@ -39,8 +39,8 @@ function refusal(error: unknown, fallback: string): Error {
   return error instanceof Error ? error : new Error(fallback);
 }
 
-/** What a sign-up's failed call says: what is wrong with what was typed, the server's own sentence, or that it could not be asked. */
-export function signUpFailure(error: unknown): string {
+/** What a letter's failed call says, the asking for it or the form behind its link: what is wrong with what was typed, the server's own sentence, or that it could not be asked. */
+export function authFailure(error: unknown): string {
   return (error instanceof ApiError && (error.fieldIssues[0]?.message || error.sentence)) || 'The server could not be reached. Check your connection and try again.';
 }
 

@@ -1,10 +1,8 @@
 import { Container, Paper, Typography } from '@mui/material';
+import { takeFocus } from '../../utils/takeFocus';
 import { ErasureDay } from './ErasureDay';
 
-/** Takes the focus the dialog that asked had, so the statement is read out. */
-const takeFocus = (element: HTMLElement | null) => { element?.focus(); };
-
-/** What the Account page is once its account is asked to be deleted (#1176). */
+/** What the Account page is once its account is asked to be deleted (#1176). Its heading takes the focus the dialog that asked had. */
 export function DeletionAsked({ erasedAfter }: { erasedAfter: string }) {
   return (
     <Container maxWidth="sm" sx={{ py: 4 }}>
