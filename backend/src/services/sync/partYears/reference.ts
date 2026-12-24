@@ -2,7 +2,7 @@
  * The reference the reading of the parts' years is measured against (#3562,
  * ADR-0322): `db/world-heritage-extensions/extensions.jsonl`, the parts of the
  * serial sites extended by December 2026, each dated by a person's and an
- * agent's reading of the sources its line names.
+ * agent's reading of the sources its line names. No run reads it.
  */
 
 import { readFileSync } from 'node:fs';

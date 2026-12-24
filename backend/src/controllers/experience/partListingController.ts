@@ -6,13 +6,12 @@
  * PUT /api/experiences/:id/parts/listing
  *
  * UNESCO's dataset never says which part came with which decision, so a run
- * writes the years a compiled file gives and none where the file is silent
- * (`services/sync/componentListingStarts.ts`). A curator who knows better, by
+ * reads it (`services/sync/partYears/`) and writes none where it is not sure. A curator who knows better, by
  * UNESCO's own page or the state party's notice, says so here: Gracehill
  * joined Moravian Church Settlements in 2024, Christiansfeld with the site.
  *
  * The word is written on the line's own record under the site's lock, as the
- * curator's, which no later run rewrites (`HeldStart.start_settled`). A part
+ * curator's, which no later run rewrites (`HeldStart.settled`). A part
  * that joined with its site takes the site's own first day: a record with no
  * listing says the same and names no curator, so a run would date it again.
  * The day the part left is asked only where a curator judged it former

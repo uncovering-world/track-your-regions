@@ -245,6 +245,13 @@ export interface SyncServiceConfig<T> {
    */
   recomputesMembership?: boolean;
   /**
+   * What the source does last, once the run's changeset is kept: World
+   * Heritage's dating of the parts of extended sites (ADR-0322). A failure of it
+   * is logged and the run ends as it would have. A step a Cancel is to stop
+   * says so on the progress while it goes (`isCancellable`).
+   */
+  lastStep?: (progress: SyncProgress) => Promise<void>;
+  /**
    * How often a run of this source may ask Wikipedia and Commons, where the
    * fifty of every run (`LIVE_REQUESTS_PER_RUN`, ADR-0303) are not enough.
    */

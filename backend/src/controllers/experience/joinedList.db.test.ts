@@ -4,6 +4,7 @@ import { lockExperience } from '../../db/experienceWriter.js';
 import { closeListing, writeListings } from '../../db/listingWriter.js';
 import { UNESCO_SOURCE_ID } from '../../db/inscription.js';
 import { writeComponentLines, type ComponentLine } from '../../services/sync/componentLineWriter.js';
+import { datePartsOfExtendedSites } from '../../services/sync/partYears/pass.js';
 import { getExperience } from './experienceQueryController.js';
 import { correctPartListing } from './partListingController.js';
 import { getExperienceLocations } from './experienceLocationController.js';
@@ -21,8 +22,8 @@ const TOWN = 9937;
 const OTHER = 9939;
 const UUID = '00000000-0000-4000-8000-000000009928';
 const LINES: ComponentLine[] = [
-  { name: 'Christiansfeld', ref: '1468bis-001', lon: 9.484, lat: 55.356, listedSince: 'with-site' },
-  { name: 'Gracehill', ref: '1468bis-002', lon: -6.319, lat: 54.853, listedSince: 2024 },
+  { name: 'Christiansfeld', ref: '1468-001', lon: 9.484, lat: 55.356 },
+  { name: 'Gracehill', ref: '1468bis-002', lon: -6.319, lat: 54.853 },
 ];
 
 let admin: Express.User;
@@ -35,7 +36,11 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM users WHERE uuid = $1', [UUID]);
 }
 
-const runList = (lines: ComponentLine[]) => writeComponentLines(SITE, lines, { sourceId: UNESCO_SOURCE_ID, syncLogId: null }, {});
+/** Write the site's list as a run does, its parts dated by their numbers. */
+async function runList(lines: ComponentLine[]): Promise<void> {
+  await writeComponentLines(SITE, lines, { sourceId: UNESCO_SOURCE_ID, syncLogId: null }, { extension: { year: 2024, recent: false } });
+  await datePartsOfExtendedSites(new Map([['9928', { inscribed: 2015, later: [2024] }]]), { userAgent: 'spec' });
+}
 
 /** The place the site's list names `name`, and its record in the site. */
 async function lineOf(name: string): Promise<{ id: number; record: number }> {
@@ -110,7 +115,7 @@ describe("a part's card says when it joined the World Heritage List (#3560)", ()
   });
 
   it('says nothing where no source knows the year', async () => {
-    await pool.query('UPDATE record_listings SET from_year = NULL WHERE record_id = $1', [(await lineOf('Gracehill')).record]);
+    await pool.query('UPDATE record_listings SET from_year = NULL, from_basis = NULL WHERE record_id = $1', [(await lineOf('Gracehill')).record]);
     expect(await cardSays('Gracehill')).toBeNull();
   });
 
@@ -167,7 +172,7 @@ describe("a part's card says when it joined the World Heritage List (#3560)", ()
   it("leaves the site's card its own inscription, and reads its own list line as no part's", async () => {
     const site = await getExperience({ params: { id: SITE }, caller: undefined });
     expect(site).toMatchObject({ date_inscribed: '2015', joined_list: null });
-    await pool.query("INSERT INTO source_records (experience_id, whole_id, source_id, external_id) VALUES ($1, $1, 10, '1468-001')", [SITE]);
+    await pool.query("INSERT INTO source_records (experience_id, whole_id, source_id, external_id) VALUES ($1, $1, 10, '1468-003')", [SITE]);
     expect(await joinedOf(SITE)).toBeNull();
   });
 });

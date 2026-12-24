@@ -301,8 +301,8 @@ describe('a place that is in no list for another reason than its dates (#3352)',
   it("shows a part of Liverpool in no list, count or section of its own, though it stands and is listed", async () => {
     const before = await Promise.all([2015, 2022, undefined].map(counted));
     await writeComponentLines(LIVERPOOL, [
-      { name: 'Pier Head (past fixture)', ref: '1150-001', lon: 10, lat: 50, listedSince: 'with-site' },
-      { name: 'Albert Dock (past fixture)', ref: '1150-002', lon: 10.01, lat: 50, listedSince: 'with-site' },
+      { name: 'Pier Head (past fixture)', ref: '1150-001', lon: 10, lat: 50 },
+      { name: 'Albert Dock (past fixture)', ref: '1150-002', lon: 10.01, lat: 50 },
     ], { sourceId: (await sourceOf('UNESCO World Heritage Sites')).id, syncLogId: null }, {});
     const [{ part }] = (await pool.query<{ part: number }>('SELECT part_id AS part FROM experience_parts WHERE whole_id = $1 ORDER BY part_id', [LIVERPOOL])).rows;
     await pool.query(

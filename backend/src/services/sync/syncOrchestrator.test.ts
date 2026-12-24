@@ -191,6 +191,22 @@ describe('orchestrateSync', () => {
     expect(updateSyncLog).toHaveBeenCalledWith(42, 'success', expect.anything(), undefined);
   });
 
+  it('does the source\'s last step once the changeset is kept, and ends as it would have where a Cancel stops it or it fails', async () => {
+    const order: string[] = [];
+    vi.mocked(recordSyncChanges).mockImplementationOnce(async () => { order.push('changeset'); });
+    const lastStep = vi.fn(async (progress: SyncProgress) => {
+      progress.datingParts = true;
+      order.push(`last step, stopped ${cancelSync(TEST_SOURCE_ID)}`);
+      progress.datingParts = false;
+      throw new Error('statement timeout');
+    });
+    await orchestrateSync(makeConfig({ lastStep }), null);
+
+    expect(order).toEqual(['changeset', 'last step, stopped true']);
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success', expect.anything(), undefined);
+    expect(getSyncStatus(TEST_SOURCE_ID)?.status).toBe('complete');
+  });
+
   it('should clean up runningSyncs after 30s delay', async () => {
     const config = makeConfig();
     await orchestrateSync(config, null);
@@ -374,6 +390,10 @@ describe('isCancellable', () => {
 
   it('accepts while the run asks about its offered places, which a Cancel stops alone (#1770)', () => {
     expect(isCancellable({ ...at('processing', 10, 10), askingVisitQuestions: true })).toBe(true);
+  });
+
+  it('accepts while the run dates the parts of extended sites, which a Cancel stops alone (#3562)', () => {
+    expect(isCancellable({ ...at('processing', 10, 10), datingParts: true })).toBe(true);
   });
 
   it('accepts while the steps after the run go, which read the flag themselves (#1805)', () => {

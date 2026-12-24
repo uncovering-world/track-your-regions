@@ -12,8 +12,6 @@
  *    together with the order of the numbers (`cuts.ts`).
  *
  * A part none of them dates surely enough is not known, never guessed.
- *
- * No run uses this yet: `npm run part-years:measure` does.
  */
 
 import { askJevChoices, JEV_MODEL } from '../../jev/jevClient.js';

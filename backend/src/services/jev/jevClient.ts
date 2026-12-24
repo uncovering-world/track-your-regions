@@ -15,7 +15,8 @@
  * as the same place, sure of it, with nothing against it. A marker's
  * inscription and a house's article are the exception: a run reads them as it
  * reads its source, and the reading admits the place with no curator asked
- * (ADR-0277 decision 5, ADR-0293 decision 3).
+ * (ADR-0277 decision 5, ADR-0293 decision 3), or dates a World Heritage
+ * site's part (ADR-0322).
  *
  * One ask carries one question or many (`askJevChoices`): the service's own
  * guidance is to batch the questions of one decision into one call, which is

@@ -68,13 +68,11 @@ import { followTheirRecords, partsBehindSql } from '../../db/partFieldsWriter.js
 import { shortMovePassesSql } from '../../db/shortMove.js';
 import type { FieldChange } from './changeSet.js';
 import { heldIn, lineChanges } from './contentsChangeSet.js';
-import {
-  HELD_START_COLUMNS, HELD_START_JOIN, startOfNewLine, startToWrite, writeStarts, type HeldStart, type StartToWrite,
-} from './componentListingStarts.js';
+import { startOfNewLine, writeStarts, type StartToWrite } from './componentListingStarts.js';
 import { retirePassAfterNewContent } from './curationDecay.js';
+import type { Extension } from './decisionYears.js';
 import { proposeHeldParts } from './heldProposalPointer.js';
 import { sameTypographySql } from './labelFold.js';
-import type { Extension, ListingStart } from './siteExtensions.js';
 import type { ContentItem, ContentsDelta } from './types.js';
 
 /** One line of a site's list: the component's name, reference and coordinate. */
@@ -85,8 +83,6 @@ export interface ComponentLine {
   lat: number;
   /** The line's one Wikidata item, where the reading that gave the line names it (#3078). */
   item?: string | null;
-  /** When the part joined the List, where a source says (`startOfLine`, #2662). */
-  listedSince?: ListingStart;
 }
 
 /**
@@ -110,7 +106,7 @@ interface Line extends ComponentLine {
 }
 
 /** A record of the site's list line, as stored. */
-interface StoredLine extends HeldStart {
+interface StoredLine {
   id: number;
   part_id: number;
   external_id: string;
@@ -169,10 +165,8 @@ async function storedLines(client: PoolClient | typeof pool, siteId: number): Pr
     `SELECT rec.id, rec.experience_id AS part_id, rec.external_id, rec.reported_name,
             rec.missing_since IS NOT NULL AS missing, rec.experience_id = rec.whole_id AS own,
             (rec.listing_ordinal IS NULL AND rec.reported_name IS NULL AND rec.reported_location IS NULL
-             AND rec.reported_location_rough IS NULL) AS viewless,
-            ${HELD_START_COLUMNS}
+             AND rec.reported_location_rough IS NULL) AS viewless
        FROM ${MEMBERSHIPS} rec
-       ${HELD_START_JOIN}
       WHERE rec.source_id = ${COMPONENT_SOURCE_ID} AND rec.whole_id = $1
       ORDER BY rec.id`,
     [siteId],
@@ -374,8 +368,6 @@ interface Plan {
   leaving: StoredLine[];
   /** The site's record of its own line, where the site has become serial. */
   ownBecomesPart: StoredLine | null;
-  /** The starts to write on the parts' records the list still gives (#2662). */
-  redated: StartToWrite[];
   serial: boolean;
 }
 
@@ -397,13 +389,12 @@ async function planLines(
     leaving: stored.filter(record => !pairedRecords.has(record.id) && !record.missing
       && !(record.own && record.viewless)),
     ownBecomesPart: serial && own && pairedRecords.has(own.id) ? own : null,
-    redated: serial ? pairs.flatMap(({ line, record }) => startToWrite(record.id, record, line.listedSince)) : [],
     serial,
   };
 }
 
 function planWrites(plan: Plan): boolean {
-  return plan.fresh.length > 0 || plan.leaving.length > 0 || plan.ownBecomesPart !== null || plan.redated.length > 0
+  return plan.fresh.length > 0 || plan.leaving.length > 0 || plan.ownBecomesPart !== null
     || plan.views.some(view => view.differs);
 }
 
@@ -519,7 +510,6 @@ async function writePlan(
     }
   }
   await reopenDropped(client, site, plan.views.filter(view => view.relists).map(view => view.record_id));
-  await writeStarts(client, site, plan.redated);
 
   // The lines the list gives no more: their records keep their parts, with
   // no view and no position (the module note says why). What the part's item
@@ -619,8 +609,7 @@ async function insertLines(
       [holder, siteId, line.ref, held ? 'pending' : 'auto', line.name, line.lon, line.lat, line.ordinal,
         run.syncLogId, plan.lines.length, line.rough],
     );
-    const start = line.listedSince ?? joined;
-    if (plan.serial && start !== 'with-site') starts.push({ recordId: record.id, start });
+    if (plan.serial && joined) starts.push({ recordId: record.id, start: joined });
   }
   return { parts, starts };
 }
