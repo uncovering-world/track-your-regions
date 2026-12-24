@@ -778,6 +778,9 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - An event that people remember in two ways is told from both sides, and a crime by its name: the rising of 1857
     round Delhi's Mutiny Memorial, a tower of the besiegers to which India added a tablet for those they fought. What
     one quarter's file tells of such a day, the files of the other quarters it reached tell too.
+  - A place whose keeper is in dispute is told by who holds its doors on the day of writing, by both sides' words with
+    their dates, and by whether a visitor is let in: Hovhannavank, kept by a priest his church has defrocked. The newest
+    page is looked for on the day the file is closed.
   - Hours are those of the doors a visitor goes through, not of an information desk or an office that shares the page: the
     page of Seoul's Arts Center gives those of its service desk alone.
   - A closing announced for a day still ahead stands in the note of `access`, and is a `closure` from the day it begins:
@@ -855,6 +858,9 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     The city itself is a place of the dish only where a page gives it a way of its own, as Delhi's golgappa filled with
     potato and black chickpeas. Biryani, which Delhi sells and no page calls Delhi's, is `held_at` its houses, with a gap
     of the class `belongs-elsewhere`.
+    A sight looked at from the city and standing in another country is placed there alone, and its notes say from where in the
+    city it is seen: Mount Ararat, which is `placed_in` Turkey. It files no gap, since `belongs-elsewhere` is of customs,
+    dishes and products.
   - An origin that two houses claim is told as each one's claim, with the state of the dispute: butter chicken, over
     which two restaurant firms went to the Delhi High Court.
   - A dish on two cities' lists has a file in each, with one Wikidata item: döner in Berlin and in Istanbul. Each file
