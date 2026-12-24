@@ -394,6 +394,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0316](0316-a-curator-chooses-a-persons-portrait-for-all-their-places-and-no-run-changes-it.md) | A curator chooses a person's portrait for all their places, and no run changes it | Accepted | 2026-12-24 |
 | [0317](0317-a-house-is-given-to-a-person-only-where-its-article-means-them-and-no-namesake.md) | A house is given to a person only where its article means them and no namesake | Accepted | 2026-12-24 |
 | [0318](0318-a-place-of-worships-type-follows-its-rule-without-a-curator.md) | A place of worship's type follows its rule without a curator | Accepted | 2026-12-24 |
+| [0319](0319-the-register-names-the-kinds-the-product-will-not-have.md) | The register names the kinds the product will not have | Accepted | 2026-12-24 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR

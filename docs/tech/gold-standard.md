@@ -128,7 +128,7 @@ notes: |
 
 - **`statements`** holds the subject's own fields, under the registry's names. A place takes the fields
   scoped `place`, `any`, `place_or_kind` and `any_or_kind`; a work takes `work`, `any` and `any_or_kind`.
-- **`kinds`** files the subject under kinds of the register (`kinds.jsonl`), live or proposed. Under a
+- **`kinds`** files the subject under kinds of the register (`kinds.jsonl`), live, proposed or declined. Under a
   place's kind stand the membership's fields:
   - `type`, taken only from the kind's vocabulary in `@tyr/shared/placeTypes`. A kind with no vocabulary
     takes no type.
@@ -302,7 +302,7 @@ steps:
    - A withdrawn statement is not compared, and an end written `..` is as open as one not written.
    - A subject's live kinds are compared too, and each kind both hold, field by field.
 4. **The report.** It gives found, held in another shape and missing, per group: places in a live kind,
-   places in proposed kinds only, and works. Then come the fields, with each difference. Last come the
+   places in no live kind, and works. Then come the fields, with each difference. Last come the
    fields the city has not annotated and the declared fields the live model does not hold yet.
 
 Every difference is adjudicated: a gold that was wrong is corrected with a source (decision 3).
@@ -332,9 +332,9 @@ transaction, and sorts the differences by the causes written in `gold/findings.y
   names a field and its outcomes, and may name kinds, the sort, whether the product has one of the subject's
   kinds (`live`), words on either side, or single subjects. `found` stands for a subject the catalogue lacks or
   holds in another shape. The differences are an agreement's opposite in § The comparison, step 3.
-- **A verdict** says what became of the cause. `asked`: the issues named own it. `kinds`: its places wait for a
-  kind that is only proposed, which the coverage report ranks (`docs/tech/catalogue-coverage.md`). `accepted`:
-  nothing is done, with the reason.
+- **A verdict** says what became of the cause. `asked`: the issues named own it. `kinds`: no kind of its
+  places is live. The coverage report ranks the proposed ones and counts the declined (`docs/tech/catalogue-coverage.md`).
+  `accepted`: nothing is done, with the reason.
 - **A group is owed a cause** when no cause takes five or more differences in one field with one outcome, and they
   come from two cities or more (`GROUP_FACTS`, `GROUP_CITIES` in `review.ts`). A smaller group is single records.
   `--write` refuses while a group is owed one.

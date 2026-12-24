@@ -46,7 +46,9 @@ import {
  *   or a curator keeps it in the shadow (ADR-0180);
  * - `held`: it holds it and a reader does not: waiting for a curator, refused, lost;
  * - `unsorted`: absent, and filed under no kind yet;
- * - `missing_proposed`: absent, and every kind it is filed under is only proposed;
+ * - `missing_proposed`: absent, no kind it is filed under exists, and at least one is proposed;
+ * - `declined`: absent, and every kind it is filed under is one the product will not have
+ *   (ADR-0319), so it is counted and never missed;
  * - `same_spot`: absent by identifier from a kind that exists, while an offered
  *   place stands at its spot. A person judges whether that is the same place under
  *   another item, a named point of a serial World Heritage row, or a neighbour; it
@@ -54,7 +56,7 @@ import {
  * - `missing_live`: absent, a kind it is filed under exists, and nothing stands
  *   at its spot.
  */
-export const VERDICTS = ['offered', 'shadowed', 'held', 'same_spot', 'missing_live', 'missing_proposed', 'unsorted', 'tail'] as const;
+export const VERDICTS = ['offered', 'shadowed', 'held', 'same_spot', 'missing_live', 'missing_proposed', 'declined', 'unsorted', 'tail'] as const;
 export type Verdict = (typeof VERDICTS)[number];
 
 /** One offered catalogue point at an expectation's spot. */
@@ -359,7 +361,9 @@ function verdictOf(entry: ExpectationRow, matches: MatchRow[], nearby: NearbyRow
   if (matches.some(match => match.shadowed)) return 'shadowed';
   if (matches.length > 0) return 'held';
   if (entry.kinds.length === 0) return 'unsorted';
-  if (!entry.kinds.some(slug => kinds.get(slug)?.status === 'live')) return 'missing_proposed';
+  const statuses = entry.kinds.map(slug => kinds.get(slug)?.status);
+  if (statuses.every(status => status === 'declined')) return 'declined';
+  if (!statuses.includes('live')) return 'missing_proposed';
   // What stands at the spot is asked only of a place a live kind should hold:
   // there a neighbour may be the place itself under another item. A square
   // beside a fountain the catalogue holds is a neighbour and nothing else, a

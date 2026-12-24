@@ -37,7 +37,7 @@ const kindSchema = z.strictObject({
   form: z.enum(FORMS),
   /** One sentence: what a traveller files under this kind. */
   definition: text,
-  /** `live`: the product has it. `proposed`: it is a record and nothing else yet. */
+  /** `live`: the product has it. `proposed`: it is a record and nothing else yet. `declined`: the product will not have it (ADR-0319). */
   status: z.enum(STATUSES),
   /** The `experience_kinds` row of a live kind of place; a live kind of work has none. */
   experience_kind_id: z.number().int().positive().nullable(),
@@ -251,8 +251,8 @@ function readLines<T>(dir: string, file: string, schema: z.ZodType<T>, problems:
 /** What one record of the register says against itself. */
 function checkKind(kind: CoverageKind): string[] {
   const found: string[] = [];
-  if (kind.status === 'proposed' && kind.experience_kind_id !== null) {
-    found.push(`${kind.slug} is proposed and names experience_kind_id ${kind.experience_kind_id}`);
+  if (kind.status !== 'live' && kind.experience_kind_id !== null) {
+    found.push(`${kind.slug} is ${kind.status} and names experience_kind_id ${kind.experience_kind_id}`);
   }
   if (kind.status === 'live' && kind.form === 'place' && kind.experience_kind_id === null) {
     found.push(`${kind.slug} is a live kind of place and names no experience_kind_id`);
@@ -260,8 +260,11 @@ function checkKind(kind: CoverageKind): string[] {
   if (kind.status === 'live' && kind.form !== 'place' && kind.experience_kind_id !== null) {
     found.push(`${kind.slug} holds a ${kind.form} and names experience_kind_id ${kind.experience_kind_id}: only a kind of place has a catalogue kind`);
   }
-  if (kind.status === 'live' && (kind.waits_for ?? kind.pipeline ?? kind.covered_by) !== undefined) {
-    found.push(`${kind.slug} is live and says how it would be built: waits_for, pipeline and covered_by are a proposed kind's`);
+  if (kind.status !== 'proposed' && (kind.waits_for ?? kind.pipeline ?? kind.covered_by) !== undefined) {
+    found.push(`${kind.slug} is ${kind.status} and says how it would be built: waits_for, pipeline and covered_by are a proposed kind's`);
+  }
+  if (kind.status === 'declined' && kind.issue !== null) {
+    found.push(`${kind.slug} is declined and names #${kind.issue}: no issue builds a kind the product will not have`);
   }
   if (kind.status === 'proposed' && kind.form !== 'place' && kind.form !== 'work' && kind.waits_for === undefined) {
     found.push(`${kind.slug} holds a ${kind.form} and names no issue it waits_for: no kind of what is neither a place nor a work is built yet`);
@@ -385,7 +388,7 @@ function checkJudgedEntry(judgement: CoverageJudgement, kinds: Map<string, Cover
   if (judgement.kind === null) return [`${judgement.entry} names no kind: a gap is an entry and the live kind that does not offer it`];
   const kind = kinds.get(judgement.kind);
   if (!kind) return [`${judgement.entry} is judged under ${judgement.kind}, which the register does not have`];
-  if (kind.status !== 'live') return [`${judgement.entry} is judged under ${judgement.kind}, which is only proposed: a gap is a live kind's`];
+  if (kind.status !== 'live') return [`${judgement.entry} is judged under ${judgement.kind}, which is ${kind.status}: a gap is a live kind's`];
   if (!entry.kinds.includes(judgement.kind)) return [`${judgement.entry} is not filed under ${judgement.kind}`];
   return [];
 }

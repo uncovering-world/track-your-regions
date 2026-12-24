@@ -2975,7 +2975,7 @@ export const CHECK_VALUES = {
   },
   coverage_kinds: {
     form: ["place", "work", "food", "drink", "event", "route", "activity", "title", "person", "species", "object", "sound"],
-    status: ["live", "proposed"],
+    status: ["live", "proposed", "declined"],
   },
   curator_assignments: {
     scope_type: ["region", "source", "global"],

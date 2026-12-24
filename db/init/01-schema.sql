@@ -5992,7 +5992,7 @@ CREATE TABLE IF NOT EXISTS coverage_kinds (
     name VARCHAR(255) NOT NULL,
     form VARCHAR(20) NOT NULL CHECK (form IN ('place', 'work', 'food', 'drink', 'event', 'route', 'activity', 'title', 'person', 'species', 'object', 'sound')),
     definition TEXT NOT NULL,
-    status VARCHAR(10) NOT NULL CHECK (status IN ('live', 'proposed')),
+    status VARCHAR(10) NOT NULL CHECK (status IN ('live', 'proposed', 'declined')),
     experience_kind_id INTEGER REFERENCES experience_kinds(id),
     issue_number INTEGER,
     vision_heading TEXT,

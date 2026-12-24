@@ -30,8 +30,9 @@ const WHERE: Record<Verdict, string> = {
   held: 'the catalogue holds it and no reader sees it: it waits for a curator, was refused, or no longer stands',
   same_spot: 'something else stands at its spot, which may be the same place under another Wikidata item',
   missing_live: 'the catalogue does not hold it',
-  // Never on a finding: an entry of a live kind is never only proposed or unsorted.
+  // Never on a finding: an entry of a live kind is never only proposed, declined or unsorted.
   missing_proposed: 'the catalogue does not hold it',
+  declined: 'the catalogue does not hold it',
   unsorted: 'the catalogue does not hold it',
   // Never on a finding: an entry in every kind's tail is reported missing by none.
   tail: 'it is in the list\'s tail',

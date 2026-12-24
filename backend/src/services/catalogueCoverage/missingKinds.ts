@@ -42,6 +42,7 @@ const byDemand = (a: MissingKind, b: MissingKind) =>
 
 /** Why the rule leaves a kind off; null where it does not. */
 function leftOffBecause(row: MissingKind, names: ReadonlyMap<string, string>): string | null {
+  if (row.kind.status === 'declined') return 'declined: the product will not have it';
   if (row.kind.covered_by !== undefined) return `${names.get(row.kind.covered_by)} covers it`;
   if (row.regions < FLOOR_REGIONS) return `asked for in ${row.regions} region${row.regions === 1 ? '' : 's'}, fewer than ${FLOOR_REGIONS}`;
   return null;
@@ -71,7 +72,7 @@ export function rankMissingKinds({ kinds, expectations }: Pick<CoverageFiles, 'k
   const missing = [...expectations].flatMap(([region, entries]) =>
     entries.filter(entry => !entry.kinds.some(slug => live.has(slug))).map(entry => ({ region, entry })));
 
-  const rows = kinds.filter(kind => kind.status === 'proposed').map((kind): MissingKind => {
+  const rows = kinds.filter(kind => kind.status !== 'live').map((kind): MissingKind => {
     const filed = missing.filter(({ entry }) => entry.kinds.includes(kind.slug));
     return {
       kind,
