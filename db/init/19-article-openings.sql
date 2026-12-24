@@ -31,6 +31,24 @@ CREATE TABLE IF NOT EXISTS workbench.article_plain_openings (
 
 COMMENT ON TABLE workbench.article_plain_openings IS 'The opening of a Wikipedia article in plain words, its first 1,500 characters, a run read to check what a place commemorates, by edition and title (#3365, ADR-0303): read once, renewed a few at a time after ninety days. A row with no revision is an answer too: the edition has no such article, or one without an opening.';
 
+-- A whole Wikipedia article as wikitext, for the reading of when each part of an extended World
+-- Heritage site joined the List (#3562, ADR-0322): the sentence that names a part's decision stands
+-- anywhere in the article, often in a table of the parts. Kept so that it is asked for once, and so
+-- that a site whose parts changed is read again without asking Wikipedia. Writer and reader:
+-- services/sync/places/articleOpenings.ts.
+CREATE TABLE IF NOT EXISTS workbench.article_texts (
+    wiki      text NOT NULL CONSTRAINT article_texts_wiki_check CHECK (wiki <> ''),   -- the edition: en, ja
+    title     text NOT NULL CONSTRAINT article_texts_title_check CHECK (title <> ''), -- as the run asked it
+    -- the revision read and its wikitext; both NULL where the edition has no such article
+    revid     bigint,
+    wikitext  text,
+    read_at   timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT article_texts_pkey PRIMARY KEY (wiki, title),
+    CONSTRAINT article_texts_read_whole_check CHECK ((revid IS NULL) = (wikitext IS NULL))
+);
+
+COMMENT ON TABLE workbench.article_texts IS 'A whole Wikipedia article, as wikitext, read to date the parts of an extended World Heritage site, by edition and title (#3562, ADR-0303): read once, renewed a few at a time after ninety days. A row with no revision is an answer too: the edition has no such article.';
+
 -- Which Wikidata item an article a run asked an edition about is of (#3439, ADR-0303). Asked only
 -- where the local copies do not say it: the article Монумент is of no item the copy keeps.
 -- Writer and reader: services/sync/places/articleItems.ts.

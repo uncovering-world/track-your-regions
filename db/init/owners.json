@@ -1312,6 +1312,18 @@
    "when": "the check of a Commemorates line against its article: one row per article whose opening it asked for, as each edition is read"
   },
   {
+   "table": "article_texts",
+   "writer": "services/sync/places/articleOpenings.ts",
+   "reader": "services/sync/places/articleOpenings.ts",
+   "when": "the measurement of how well the years of the parts are read (npm run part-years:measure): one row per article of an extended site Wikipedia answered about, as each edition is read"
+  },
+  {
+   "table": "part_year_readings",
+   "writer": "services/sync/partYears/readingStore.ts",
+   "reader": "services/sync/partYears/readingStore.ts",
+   "when": "the measurement of how well the years of the parts are read (npm run part-years:measure), where it is told to ask: one row per call to Jev about parts of one site"
+  },
+  {
    "table": "commons_credits",
    "writer": "services/sync/commonsCredits.ts",
    "reader": "services/sync/commonsCredits.ts",
