@@ -184,7 +184,8 @@ Clacton Spear's 400,000 BC "about 400,000 BC"), and a year under 1000 with its e
 date, and an end may have no date either, for a place known gone with no date. A `stood` period
 that ended may say how (`ending`: `destroyed`, `demolished`, `removed`, `collapsed`, and `closed`
 for a membership's own standing only: Frick Madison closed as a museum), and a use or
-a closure may carry words (`what`). A named use carries what the place was: a type of a kind it
+a closure may carry words (`what`). A closure may also name the part of the place it holds for
+(`part`, § A place's closures and seasons). A named use carries what the place was: a type of a kind it
 is in (`@tyr/shared/placeTypes`), with the Wikidata class a run read it from (`use_class`, #3133;
 only on a named use, `place_periods_use_class_of_use` and `record_periods_use_class_of_use`),
 Hagia Sophia's mosque of 1453 to 1931 `mosque` and `Q32815`. A use a curator adds names no
@@ -1389,9 +1390,21 @@ whatever kind it sits in), with its reason in `what` from a closed list (`CLOSUR
 `@tyr/shared/lifetime`: renovation, repair, safety, other) and the proposal it was confirmed from
 (`proposal_id`). A season is a row of `place_seasons`: the months of every year the place can be
 visited, from one to another and wrapping over the new year where they do, and whether they shift
-from year to year (`shifts`). Neither is written by a run. A source proposes them, and only a
-curator's yes writes one (decision 13): both are claims about the place on the day a traveller
+from year to year (`shifts`). Neither is written by a run. A source proposes them, and a curator's
+yes writes one (decision 13), or their own entry in the curate dialog (ADR-0321 decision 4): both are claims about the place on the day a traveller
 goes, and an `opening_hours` tag is a mapper's word, not a fact a run may publish.
+
+**Of the whole place or of a named part of it** (#3378,
+[ADR-0321](../decisions/0321-a-closure-or-a-season-may-be-of-a-named-part-of-a-place.md)). The Pyramid of
+Menkaure is open and its inside is closed. Each row may hold the part it is of in a curator's words
+(`place_periods.part` on a closure of the place alone, `place_seasons.part`; at most `PART_WORDS_MAX`
+characters), empty for the whole place. One of a part says nothing of the place. The question is one
+function of the schema, `of_the_whole_place()` (`db/init/05-time.sql`), which `venue_closed_on()` and
+`seen_within()` ask, and the backend's statements through `wholePlaceSql()` and `placeClosedSql()`
+(`db/readerPredicates.ts`): the marks today and as of a past year, what a refused trip is told of
+(`misfitFactsSql`), the season a confirmed proposal replaces, and the comparison with the reference cities.
+A new reader of "closed" composes from the same two. The closures of a place are numbered together, its
+parts' among them.
 
 **The proposal pass** (`services/sync/timeProposals.ts`, `osm/openingHours.ts`). After every run
 of any source, the orchestrator reads the `opening_hours` of the OpenStreetMap objects in the
@@ -1422,6 +1435,8 @@ layer is in place; a dry run only counts. The run's message says what it propose
 and a failure of the pass is said there and leaves the run as it ended. Wikivoyage is not read,
 and neither are Wikidata's P3027/P3028 (open and closed periods): 11 offered places carry them,
 every one with opening hours by season, and every window covers the whole year, which is no season.
+The value is read as of the whole place, since none of the three shapes names a part of it. So a
+closure or a season of a part neither answers nor hides a proposal, and the pass leaves it as it is.
 
 **The proposal card** (`timeProposals.ts`, `TimeProposalCard`, queue kind `time-proposals`). Each
 open proposal on a place readers see is a question on the review page, in the scope of the place's
@@ -1448,19 +1463,26 @@ the next place: the list's next row (`skipTarget`), or on the map the nearest op
 (`experience-map-ui.md` § The review queue on a map). `POST /api/experiences/:id/time-proposals` answers one proposal under the
 place's lock; a proposal no longer open is a 409. A yes to a closure writes it as the curator's
 (`writeClosure`), with the end OpenStreetMap stated or the curator's, refusing an end already
-past; a yes to a season replaces the place's season (`writeSeason`); a no marks the proposal
+past; a yes to a season replaces the place's season as a whole (`writeSeason`) and leaves its parts'; a no marks the proposal
 refused. Each answer gives its reason from its own list (`CLOSURE_CONFIRM_REASON_CODES`,
 `SEASON_CONFIRM_REASON_CODES`, `TIME_PROPOSAL_REFUSE_REASON_CODES`) and is logged as
 `time_proposal_answered`. A batch answer is refused: the end and the months are read off each card.
 
 **The curate dialog's Closures and seasons** (`closuresController.ts`, `ClosuresSection`, mock
-C7). `GET /api/experiences/:id/closures` lists the place's closures and seasons, each with where it
+C7). The section stands on every place, with *+ Add a closure* and *+ Add a season* (`ClosureForms.tsx`,
+one form each to add and to correct). The form asks first *What is closed?* or *What opens only in some
+months?*, *The whole place* or *A part of it*, and the part in words; then the dates or the months, why
+it is closed, and *How do you know?*. An entry (`act: 'add'`) whose end has already passed is refused
+(400), and so is a second season of the whole place or of one part (409), since the one held is
+corrected. `GET /api/experiences/:id/closures` lists the place's closures and seasons, each with where it
 was read, who confirmed it and when, and whether a closure is in force or has not begun ("Closed
 from March 2027 until June 2027", which readers see from its first day). `POST /:id/closures` ends a
 closure (reopened or another reason: its end becomes yesterday; never closed: it is taken off, the
-one end a closure not begun takes) or corrects its reason and end, keeping the stated day where the
-curator leaves the year and month as they were; `POST /:id/seasons` corrects a season's months or removes it. Each is
-logged (`closure_changed`, `season_changed`) with its reason.
+one end a closure not begun takes) or corrects its reason and end, and its part and start where they
+change, keeping the stated day where the curator leaves the year and month as they were;
+`POST /:id/seasons` corrects a season's part and months or removes it. Each is logged
+(`closure_changed`, `season_changed`) with its reason and its part, which the history reads back in
+words: "Closure added for the south wing: closed until March 2027" (`closureLogWords.ts`).
 
 **The marks** (`closureMarks.ts`, `OpeningMarks`, mock V3). A closure in force reads "Closed until
 2027" on the Pergamon Museum, "Closed until December 2028" on Turku Cathedral, "Closed for now"
@@ -1494,10 +1516,20 @@ condition, over `idx_place_periods_ruins` and `idx_place_periods_secular`), and 
 in two, without the conditions (`marksOfPlace`), so the list's own statement is untouched; a
 place with none carries no field on a list's row and null on its card.
 
+**A part's closure and season are lines, not marks** (ADR-0321 decision 3). The place's card reads them
+apart (`partTimesOfPlace`, the answer's `part_closures` and `part_seasons`), and `OpeningMarksLine`
+draws each under the marks in plain text: "Closed: the inside of the pyramid", "Closed until March
+2027: the south wing", "Usually open from June to October: the terrace", a closure's reason on hover.
+A part's closure is the one in force today, one line a part, so a card read as of a past year draws
+none; a season is of every year. No list's row carries either.
+
+**A merge moves neither.** A place's own closures and seasons stay on the folded place's row, their
+parts with them, and the undo reads them again; the surviving place does not take them over.
+
 **A closure with no end is checked again.** One with an end stops showing on its own; one with
 none stays until a curator ends it. Catalogue Checks' `closure-with-no-end-unchecked` lists every
 closure with no end that has begun (its first day, where it states one, is not after today) and
-that a curator confirmed more than six months ago.
+that a curator confirmed more than six months ago, a part's among them, named by its part.
 
 ### Location model
 
