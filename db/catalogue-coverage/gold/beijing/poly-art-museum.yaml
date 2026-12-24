@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: poly-art-museum
+ids: {wikidata: Q18651572}
+statements:
+  name: Poly Art Museum
+  alias: [Poly Museum, 保利艺术博物馆, Baoli Yishu Bowuguan]
+  shape: point
+  location: {value: {lat: 39.93151, lon: 116.42634}, source: "https://www.openstreetmap.org/node/5821294053", note: "the museum in the New Poly Plaza, at the south-west corner of the Dongsishitiao crossing. The point in the Chinese article on that tower lies 500 m east of it; those of Wikidata and of the museum's article are the old Poly Plaza's, at the north-east corner"}
+  placed_in: China > Beijing
+  construction:
+    - {from: "2003-05-18", until: "2006-10-20", source: "https://zh.wikipedia.org/wiki/新保利大厦", note: "the tower that holds the museum"}
+  maker:
+    - {value: "Skidmore, Owings & Merrill", role: architect, source: "https://zh.wikipedia.org/wiki/新保利大厦", note: "the tower"}
+    - {value: Beijing Special Engineering Design Institute, role: architect, source: "https://zh.wikipedia.org/wiki/新保利大厦", note: "北京特种工程设计研究院, the tower, with the American firm"}
+    - {value: China State Construction Engineering Corporation, role: builder, source: "https://zh.wikipedia.org/wiki/新保利大厦", note: "the tower"}
+  use:
+    - {value: art museum, from: "2006~", source: "https://zh.wikipedia.org/wiki/新保利大厦", note: "in this house; before, from 1999, in the old Poly Plaza"}
+  access: {value: open, source: "https://news.bjd.com.cn/2026/05/18/11749462.shtml", note: "as of May 2026: 9:00-17:00, booked in its mini-programme on WeChat. A ticket costs 20 yuan by Wikivoyage, February 2026 (https://en.wikivoyage.org/wiki/Beijing/Dongzhimen_and_Ditan)"}
+  season_rule: {value: "Closed on Sundays", source: "https://news.bjd.com.cn/2026/05/18/11749462.shtml"}
+  visible: something
+  address: {value: "Floors 9 and 10, New Poly Plaza, 1 Chaoyangmen North Street, Dongcheng District, Beijing", source: "https://zh.wikipedia.org/wiki/保利艺术博物馆"}
+  wikipedia_url: "https://zh.wikipedia.org/wiki/保利艺术博物馆"
+  founded: {from: "1998-12", source: "https://zh.wikipedia.org/wiki/保利艺术博物馆", note: "allowed that month, opened in December 1999"}
+  stood: {from: "2006", source: "https://zh.wikipedia.org/wiki/新保利大厦", note: "the tower"}
+  picture: "New Poly Plaza (20200425093330).jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/保利艺术博物馆"
+  - "https://zh.wikipedia.org/wiki/新保利大厦"
+  - "https://zh.wikipedia.org/wiki/保利大厦"
+  - "https://en.wikivoyage.org/wiki/Beijing/Dongzhimen_and_Ditan"
+  - "https://news.bjd.com.cn/2026/05/18/11749462.shtml"
+  - "https://english.beijing.gov.cn/beijinginfo/culture/culturaltreasures/cityofmuseums/list/202604/t20260423_4605919.html"
+unmodelled: []
+notes: |
+  A small museum of the state firm China Poly Group, which buys back Chinese works of art abroad. One hall shows more than 100 bronzes from the early Shang to the Tang, the other over 30 Buddhist figures of stone from the Northern Dynasties to the Tang.
+  It is best known for heads from the water clock of the Old Summer Palace: the ox, the monkey and the tiger were bought at auction in May 2000. They have travelled a great deal, and no page read says whether they are on show now.
+  It was the first museum in China founded by a large state firm. It moved with the group from the old Poly Plaza, where the Poly Theatre still is, to the glass tower across the crossing after October 2006. The tower is 105 metres high, and behind a wall of glass 90 metres high, held by cables alone, a block some 50 metres high hangs in its hall, shaped after a Chinese lantern. Wikivoyage still gives the old address. The city's page has it on floors 9 to 15.

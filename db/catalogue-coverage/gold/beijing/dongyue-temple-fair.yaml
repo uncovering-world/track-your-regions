@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dongyue-temple-fair
+statements:
+  name: Dongyue Temple Fair
+  alias: [Beijing Dongyue Temple Fair, 东岳庙庙会, 北京东岳庙庙会, Dongyue Miao Miaohui]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/北京东岳庙"}
+  held_at: {value: dongyue-temple, source: "https://zh.wikipedia.org/wiki/北京东岳庙"}
+  season: {value: "held:01/02~", source: "https://zh.wikipedia.org/wiki/北京东岳庙", note: "it goes with the Chinese New Year; until 1949 it was in the third month of the Chinese calendar, about the god's birthday"}
+  season_rule: {value: "In 2026 from the first to the fifth day of the first month of the Chinese calendar", source: "https://news.bjd.com.cn/2026/02/07/11570953.shtml"}
+  occurrence: {from: "2026-02-17", until: "2026-02-21", source: "https://news.bjd.com.cn/2026/02/07/11570953.shtml", note: "the 28th by the fair's own count (https://news.bjd.com.cn/2026/02/10/11576277.shtml)"}
+  access: {value: open, source: "https://news.bjd.com.cn/2026/02/07/11570953.shtml", note: "the fair of 2026: with a ticket bought at the gate by scanning a code; 10 yuan (https://www.travelchinaguide.com/cityguides/beijing/temple-fairs.htm)"}
+  picture: {rule: "a scene of the fair in the courts of the temple at the Spring Festival", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/北京东岳庙"
+  - "https://www.bjnews.com.cn/detail/1738130073129367.html"
+  - "https://www.ihchina.cn/project_details/15121"
+  - "https://news.bjd.com.cn/2026/01/15/11525252.shtml"
+  - "https://news.bjd.com.cn/2026/02/07/11570953.shtml"
+  - "https://news.bjd.com.cn/2026/02/10/11576277.shtml"
+  - "https://news.bjd.com.cn/2026/02/17/11588811.shtml"
+  - "https://news.bjd.com.cn/2026/02/19/11591387.shtml"
+  - "https://www.travelchinaguide.com/cityguides/beijing/temple-fairs.htm"
+  - "https://www.bjchy.gov.cn/UserFiles/File/%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B9%9D%E7%BC%96%20%E6%96%87%E5%8C%96.doc"
+unmodelled:
+  - fact: "The Dongyue Temple had its fair since the Tianli years of the Yuan, 1328 to 1330; it broke off about 1949 and was taken up again at the Spring Festival of 1999"
+    class: first-date
+    missing: "the date a repeated event was first held, and the gap in its history; occurrence holds the days of one edition"
+notes: |
+  A New Year fair inside a temple: people pray for luck in the year to come and watch drums, flags, lion dances and shows of old crafts. In 2026 there were also the Yingge dance of Guangdong, face changing from Sichuan and horse-head fiddles from Inner Mongolia.
+  Until the 1940s it was the great fair of the eastern suburb. It lasted from the 15th to the 28th day of the third month, the birthday of the god of Mount Tai. In the 1930s the temple opened 44 days a year, with 131 stalls, and no storyteller might tell the tale of Yue Fei, because he is worshipped here.
+  The city put the fair on its list of living heritage in June 2007, the state in June 2008.
+  It came back in 1999, when the temple opened again, and the fair of 2026, held for the first time together with the Beiding Niangniang Temple, was called the 28th: the count takes one for every year, though the temple was shut for repair from 2021 to August 2023. The Chinese article has the fair back in 2002 only.

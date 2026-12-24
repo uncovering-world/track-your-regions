@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cctv-headquarters
+ids: {wikidata: Q754321}
+statements:
+  name: CCTV Headquarters
+  alias: [CMG Headquarters, China Central Television Headquarters, 中央广播电视总台光华路办公区, 中央电视台总部大楼, Zhongyang Dianshitai Zongbu Dalou, Big Pants, 大裤衩]
+  shape: area
+  location: {lat: 39.91384, lon: 116.45798}
+  placed_in: China > Beijing
+  construction:
+    - {from: "2004-06-01", until: "2012-05-16", source: "https://en.wikipedia.org/wiki/CCTV_Headquarters", note: "the Chinese article has the first stone laid on 22 September 2004; the two towers were joined at the top on 30 May 2007 by the English article, on 26 December 2007 by the Chinese one; the front was done in January 2008"}
+  maker:
+    - {value: Rem Koolhaas, role: architect, source: "https://en.wikipedia.org/wiki/CCTV_Headquarters", note: "of the Office for Metropolitan Architecture, which won the competition of 2002"}
+    - {value: Ole Scheeren, role: architect, source: "https://en.wikipedia.org/wiki/CCTV_Headquarters", note: "of the same office"}
+    - {value: East China Architectural Design and Research Institute, role: architect, source: "https://en.wikipedia.org/wiki/CCTV_Headquarters", note: "the Chinese partner"}
+    - {value: Cecil Balmond, role: designer, source: "https://en.wikipedia.org/wiki/CCTV_Headquarters", note: "engineer, at Arup"}
+    - {value: Arup, role: designer, source: "https://en.wikipedia.org/wiki/CCTV_Headquarters", note: "engineer"}
+    - {value: China State Construction Engineering Corporation, role: builder, source: "https://zh.wikipedia.org/wiki/中央广播电视总台光华路办公区", note: "the main building"}
+  use:
+    - {value: television centre, from: "2012", source: "https://zh.wikipedia.org/wiki/中央广播电视总台光华路办公区", note: "the sports channel moved in for the London Olympics; all channels but one have gone on air from here since 17 June 2013"}
+  access: {value: none, source: judgement, note: "the offices and studios of the state television, seen from the street; no page read tells of a tour or a day for visitors"}
+  visible: something
+  address: {value: "A1 Guanghua Road, on East Third Ring Road Middle, Chaoyang District, Beijing", source: "https://zh.wikipedia.org/wiki/中央广播电视总台光华路办公区", note: "光华路甲1号"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/CCTV_Headquarters"
+  stood: {from: "2012", source: "https://en.wikipedia.org/wiki/CCTV_Headquarters", note: "handed over on 16 May; the shape has stood since the end of 2007"}
+  picture: "Guanghua Road Office Area of CMG (20240907141412).jpg"
+  outline: {osm: relation/7820447}
+kinds:
+  architecture: {}
+  skyscrapers: {type: skyscraper}
+sources:
+  - "https://en.wikipedia.org/wiki/CCTV_Headquarters"
+  - "https://zh.wikipedia.org/wiki/中央广播电视总台光华路办公区"
+  - "https://de.wikipedia.org/wiki/China_Central_Television_Headquarters"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+unmodelled: []
+notes: |
+  Two leaning towers joined below and high above the ground into one bent loop, 234 m high, with 51 floors by the English article, 54 by the German one and 47 by the Chinese one. Beijingers call it the Big Pants. The Council on Tall Buildings named it the best tall building in the world in 2013.
+  The towers were joined early in the morning, when the steel of both was equally cool.
+  The building next to it, the Television Cultural Center by the same architects, burnt out on 9 February 2009, the night of the Lantern Festival, set alight by fireworks. A fireman died and twenty people went to prison. It was repaired, but the Chinese article calls it still unused.
+  Since 19 April 2018 the building belongs to the China Media Group, which joins television and radio, and its Chinese name is the group's office on Guanghua Road.
+  It is best seen whole from across the Third Ring Road. It is not the Central Television Tower in the west of the city, which has a viewing floor.

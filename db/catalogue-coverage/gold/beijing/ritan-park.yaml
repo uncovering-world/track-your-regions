@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ritan-park
+ids: {wikidata: [Q964720, Q49550558]}
+statements:
+  name: Ritan Park
+  alias: [Temple of the Sun, Altar of the Sun, 日坛公园, 日坛, Ritan Gongyuan, 朝日坛]
+  shape: area
+  location: {lat: 39.91442, lon: 116.43811}
+  placed_in: China > Beijing
+  construction:
+    - {until: "1530", source: "https://zh.wikipedia.org/wiki/日坛", note: "the altar with its halls"}
+    - {until: "1742", source: "https://www.travelchinaguide.com/attraction/beijing/ritan-park.htm", note: "the hall where the emperor changed his robes, moved from the south side to the north-west"}
+    - {until: "198X", source: "https://en.wikipedia.org/wiki/Ritan_(Beijing)", note: "the southern garden with a mural of the sun, and the altar built again in 1985 (https://www.travelchinaguide.com/attraction/beijing/ritan-park.htm)"}
+  use:
+    - {value: imperial altar, from: "1530", until: "1911", source: "https://en.wikipedia.org/wiki/Ritan_(Beijing)", note: "the offering to the sun at the spring equinox"}
+    - {value: public park, from: "1956", source: "https://zh.wikipedia.org/wiki/日坛", note: "the city chose the ground for a park in 1951"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/beijing/ritan-park.htm", note: "free, 6:00-22:00, by a guide's page as read in December 2026; to 21:00 in winter by the city's page of 2020 (https://english.beijing.gov.cn/travellinginbeijing//focus/202005/t20200515_1898554.html)"}
+  visible: something
+  address: "6 Ritan North Road, Chaoyang District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ritan_(Beijing)"
+  stood: {from: "1956", source: "https://zh.wikipedia.org/wiki/日坛", note: "as a park; its altar goes back to 1530"}
+  picture: "Sonnenaltar.jpg"
+  outline: {osm: way/24476204}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Ritan_(Beijing)"
+  - "https://zh.wikipedia.org/wiki/日坛"
+  - "https://de.wikipedia.org/wiki/Sonnenaltar"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://www.travelchinaguide.com/attraction/beijing/ritan-park.htm"
+  - "https://english.beijing.gov.cn/travellinginbeijing//focus/202005/t20200515_1898554.html"
+  - "https://news.bjd.com.cn/2026/12/03/12052994.shtml"
+unmodelled: []
+notes: |
+  A quiet park among the embassies, 20.6 ha with a pond, rocks, a café in a stone boat and people at tai chi in the morning. In its middle stands the round-walled altar of the sun, one of the altars about the old city, the counterpart of the altar of the moon in the west.
+  The emperors made their offering here at the spring equinox, in person every other year, and sent an official in the years between. The altar was red under the Ming, for the sun, and grey brick under the Qing. After 1911 much of it was destroyed. Since 2000 restaurants, clubs and offices have been let into the park, so that less of it is open.
+  The English article has the temple open to the public in 1556, which no other page has, and the park open in 1951.
+  In the park is the tomb of Ma Jun, a Communist of the Hui people whom a warlord's men seized and put to death on 15 February 1928; a small museum on him was built beside it in 1997. In the summer of 2008 it was one of three places where protests were allowed during the Olympic Games.
+  Two items of Wikidata mean this one ground, with the same point and picture: the altar and the park.

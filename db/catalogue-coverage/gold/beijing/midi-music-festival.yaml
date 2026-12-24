@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: midi-music-festival
+ids: {wikidata: Q750126}
+statements:
+  name: Midi Music Festival
+  alias: [Midi Festival, Midi Modern Music Festival, 迷笛音乐节, Midi Yinyuejie]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://en.wikipedia.org/wiki/Midi_Music_Festival", note: "where it was founded and the school that runs it is; most of its editions are in other cities now"}
+  season: {value: "held:05/05~", source: "https://en.wikipedia.org/wiki/Midi_Music_Festival", note: "in Beijing at the Labour Day holiday; in October in 2003, 2004 and 2008"}
+  occurrence:
+    - {from: "2013", until: "2013", source: "https://news.bjd.com.cn/2023/02/28/10351128.shtml", note: "the latest edition in Beijing that a page read speaks of, on the ground Beijing Music Valley; the page names no days"}
+  picture: "2007 Midi Music Festival Performance.jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Midi_Music_Festival"
+  - "https://zh.wikipedia.org/wiki/迷笛音乐节"
+  - "https://de.wikipedia.org/wiki/Midi_Modern_Music_Festival"
+  - "https://news.bjd.com.cn/2023/02/28/10351128.shtml"
+  - "https://news.bjd.com.cn/2025/05/06/11154130.shtml"
+  - "https://www.chinanews.com.cn/cul/2023/07-22/10047862.shtml"
+  - "https://www.jiemian.com/article/1294829.html"
+unmodelled:
+  - fact: "The Midi Music Festival was first held on 30 April 2000 by the Chinese pages, in 1997 by the English and German articles"
+    class: first-date
+    missing: "the date a repeated event was first held; occurrence holds the days of one edition"
+notes: |
+  The oldest rock festival of China, begun by the Midi School of Music for its pupils and their bands. The first was held in the school's hall on 30 April and 1 May 2000, with 33 bands and no ticket. It moved out of doors in 2002, on the school's ground at the foot of the Fragrant Hills. In 2004 it first left the school, for the International Sculpture Park, sold its first tickets, at 10 yuan, and drew 80,000 people. In 2005 and 2006 it was in the Haidian Park, and the edition of 2008 was called off a week before the day.
+  Do not plan a trip to Beijing for it. Since 2009 it has gone to other cities, Shanghai, Shenzhen, Suzhou, Haikou and more, and the last edition in Beijing that a page read speaks of is that of 2013. A report on the four music festivals of the holiday of May 2025 in Beijing does not name it. In May 2017 it was missing from Beijing too, for want of a permit. The English article says that Beijing still has one each year, without a date.

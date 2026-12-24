@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sanlitun
+ids: {wikidata: Q1203969}
+statements:
+  name: Sanlitun
+  alias: [三里屯]
+  shape: area
+  location: {lat: 39.93472, lon: 116.44986}
+  placed_in: China > Beijing
+  construction:
+    - {until: "2008-07", source: "https://en.wikipedia.org/wiki/Taikoo_Li_Sanlitun", note: "The Village, now Taikoo Li Sanlitun: the southern part; the Chinese article has it open in August"}
+    - {until: "2010", source: "https://zh.wikipedia.org/wiki/三里屯太古里", note: "the northern part of Taikoo Li"}
+    - {until: "2010-05", source: "https://en.wikipedia.org/wiki/Sanlitun", note: "the towers of Sanlitun SOHO"}
+  maker:
+    - {value: The Oval Partnership, role: architect, source: "https://zh.wikipedia.org/wiki/三里屯太古里", note: "Taikoo Li, above all its southern part"}
+    - {value: Kengo Kuma, role: architect, source: "https://en.wikipedia.org/wiki/Sanlitun", note: "Sanlitun SOHO, and Taikoo Li with the Oval Partnership"}
+    - {value: SHoP Architects, role: architect, source: "https://zh.wikipedia.org/wiki/三里屯太古里", note: "the house of the Adidas shop at the entrance to Taikoo Li"}
+  use:
+    - {value: embassy quarter, from: "196X", source: "https://en.wikipedia.org/wiki/Sanlitun", note: "the city's second, after Jianguomen"}
+    - {value: nightlife quarter, from: "198X", source: "https://en.wikipedia.org/wiki/Sanlitun", note: "the Chinese article has the first bar in 1983, on the south street; others have it in 1995, the year of the first on the north street"}
+    - {value: shopping district, from: "2008", source: "https://en.wikipedia.org/wiki/Sanlitun"}
+  access: {value: open, source: judgement, note: "streets, open at any time; the shops of Taikoo Li open daily 10:00-22:00 (https://en.wikivoyage.org/wiki/Beijing/Chaoyang)"}
+  visible: something
+  address: "around Sanlitun Road and Gongti North Road, Chaoyang District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sanlitun"
+  founded: {from: "196X", source: "https://en.wikipedia.org/wiki/Sanlitun", note: "as the embassy quarter, in the early 1960s"}
+  picture: "Taikoo Li Sanlitun South (20200808170437).jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sanlitun"
+  - "https://zh.wikipedia.org/wiki/三里屯酒吧街"
+  - "https://de.wikipedia.org/wiki/Sanlitun"
+  - "https://en.wikipedia.org/wiki/Taikoo_Li_Sanlitun"
+  - "https://zh.wikipedia.org/wiki/三里屯太古里"
+  - "https://zh.wikipedia.org/wiki/北京工人体育场"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://www.thepaper.cn/newsDetail_forward_21757344"
+  - "https://news.bjd.com.cn/2023/02/01/10319958.shtml"
+  - "https://news.bjd.com.cn/2024/01/26/10687781.shtml"
+  - "https://news.bjd.com.cn/2025/05/07/11155686.shtml"
+unmodelled: []
+notes: |
+  The quarter where foreigners and young Beijingers go out and shop: embassies under trees, the open lanes and glass boxes of Taikoo Li, and bars and restaurants between them. The name means the village three li, some 1.5 km, from the old city.
+  Schools moved here in 1952, and the embassies made it lively from the early 1960s. The bars came with the foreigners, and at the peak more than 60 in 100 of Beijing's stood within about a square kilometre. The south street was pulled down from the end of 2004, and much of the north street before the Games of 2008.
+  Guides still praise the Sanlitun Bar Street, but it is not what it was. The last dozen or so bars, on the eastern side of Sanlitun Road, had to leave by 31 January 2023, because the houses were found unsafe. The row was rebuilt and was open again in January 2024 as a street for strolling, with restaurants, coffee and some bars; Swing58 and the Jazz-ya are old names that stayed. Dirty Street, a lane of cheap bars and stalls, was cleared in 2017.
+  Taikoo Li was called The Village until 26 April 2013. Apple opened its first shop in China there on 19 July 2008, and a western part followed on 3 December 2021 in the old Yashow clothes market.
+  The Workers' Stadium next door, first built in 1959, was pulled down in 2020 and opened anew in April 2023.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: panjiayuan-market
+ids: {wikidata: [Q4881099, Q10902349]}
+statements:
+  name: Panjiayuan Market
+  alias: [Panjiayuan Antique Market, Panjiayuan Flea Market, 潘家园旧货市场, 北京潘家园旧货市场, Panjiayuan Jiuhuo Shichang, Dirt Market]
+  shape: area
+  location: {lat: 39.874, lon: 116.452}
+  placed_in: China > Beijing
+  use:
+    - {value: flea market, from: "1992", source: "https://en.wikipedia.org/wiki/Panjiayuan_antique_market", note: "from the early 1980s without a permit, before dawn, as a ghost market"}
+  access: {value: open, source: "https://news.bjd.com.cn/2025/04/26/11144426.shtml", note: "free, every day of the year since April 2025, with a night market on Wednesday and Friday 11:00-23:00 and on Saturday 14:00-23:00. By day 8:30-18:00, from 4:30 on Saturday and Sunday, by a guide's page (https://www.travelchinaguide.com/cityguides/beijing/shopping/panjiayuan-market.htm)"}
+  visible: something
+  address: {value: "18 Huaweili, Panjiayuan, Chaoyang District, Beijing", source: "https://www.travelchinaguide.com/cityguides/beijing/shopping/panjiayuan-market.htm"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Panjiayuan_antique_market"
+  founded: {from: "1992", source: "https://en.wikipedia.org/wiki/Panjiayuan_antique_market"}
+  picture: "Panjiayuan Market Beijing China.jpg"
+  outline: {osm: way/25053110}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Panjiayuan_antique_market"
+  - "https://zh.wikipedia.org/wiki/北京潘家园旧货市场"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://www.travelchinaguide.com/cityguides/beijing/shopping/panjiayuan-market.htm"
+  - "https://news.bjd.com.cn/2025/04/26/11144426.shtml"
+  - "https://news.bjd.com.cn/2025/06/11/11195497.shtml"
+unmodelled:
+  - fact: "The shops of Panjiayuan open every day, but the stalls of its open middle part are laid out only on Saturday and Sunday"
+    class: part-state
+    missing: "on which days a part of a place without a file of its own is open"
+notes: |
+  The largest flea market of Beijing: books and scrolls, Mao badges, jade, beads, masks, porcelain, furniture, and stone lions sold from trucks, at some 4,000 stalls and shops on 48,500 square metres. Come early on a Saturday or a Sunday, when the open stalls are out.
+  Most of the antiques are copies, though old papers are often real, by the English article. At first it was held at weekends only; the shops open daily now, and since 2020 there are night markets. It was made over in the middle of the 2000s, before the Olympic Games.
+  Two items of Wikidata mean this one market.

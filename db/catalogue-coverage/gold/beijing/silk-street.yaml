@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: silk-street
+ids: {wikidata: Q3435628}
+statements:
+  name: Silk Street
+  alias: [Silk Market, Xiushui Market, Xiushui Street, Silk Alley, 秀水街, Xiushui Jie]
+  shape: point
+  location: {lat: 39.90822, lon: 116.44342}
+  placed_in: China > Beijing
+  construction:
+    - {until: "2005-03-19", source: "https://en.wikipedia.org/wiki/Silk_Street", note: "the house of today, opened that day"}
+  use:
+    - {value: shopping centre, from: "2005-03-19", source: "https://en.wikipedia.org/wiki/Silk_Street"}
+  access: {value: open, source: "https://www.travelchinaguide.com/cityguides/beijing/shopping/xiushui-street/", note: "daily 9:30-21:00 by the guide's page of 2026, free; Wikivoyage has 10:00-21:00 (https://en.wikivoyage.org/wiki/Beijing/Chaoyang)"}
+  visible: something
+  address: "8 Xiushui East Street, Jianguomenwai, Chaoyang District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Silk_Street"
+  founded: {from: "1985", source: "https://zh.wikipedia.org/wiki/秀水街", note: "as an open-air market, allowed at the end of that year; traders had sold clothes in the lane since 1982"}
+  stood: {from: "2005", source: "https://en.wikipedia.org/wiki/Silk_Street"}
+  picture: "秀水街 2022.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Silk_Street"
+  - "https://zh.wikipedia.org/wiki/秀水街"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://www.travelchinaguide.com/cityguides/beijing/shopping/xiushui-street/"
+  - "https://news.bjd.com.cn/2022/03/21/10058013.shtml"
+  - "https://news.bjd.com.cn/2026/09/04/11945789.shtml"
+unmodelled: []
+notes: |
+  A shopping house of five floors above ground by the metro station Yong'anli, with silk, tailors, tea, porcelain, scarves and suitcases. A suit can be measured one day and fetched the next, in 18 hours at the fastest (September 2026). At many stalls one still bargains.
+  Travellers' tales of Silk Street mean the lane next door: more than 400 stalls along 500 metres, three metres wide, known all over the world for false watches and brand names. The city closed it on 6 January 2005 as a danger of fire, against the protests of the traders, some of whom were arrested, and opened the house on 19 March with some 1,500 stalls.
+  The United States listed it among the world's markets of counterfeits from 2011. In 2021 and 2022 the house was made over floor by floor for Chinese brands, and three in four of the traders changed. It is not in the American list published in March 2026, though the review of 2023 still found false goods in the basement.

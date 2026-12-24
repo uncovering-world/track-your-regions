@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chaoyang-theatre
+statements:
+  name: Chaoyang Theatre
+  alias: [Chaoyang Theater, 朝阳剧场, Chaoyang Juchang]
+  shape: point
+  location: {value: {lat: 39.9210, lon: 116.4560}, source: "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"}
+  placed_in: {value: China > Beijing, source: "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"}
+  use:
+    - {value: theatre, from: "1984", source: "https://www.bjchy.gov.cn/UserFiles/File/%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B9%9D%E7%BC%96%20%E6%96%87%E5%8C%96.doc", note: "music, dance and opera at first; acrobatics became its lasting theme later"}
+  access: {value: open, source: "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html", note: "for performances, with their ticket. On 21-27 December 2026 an acrobatic show every day at 16:00 and 17:30. A guide's page without a date has seats at 280-880 yuan (https://www.travelchinaguide.com/acrobatic-shows-in-beijing.htm), Wikivoyage at 180-680"}
+  visible: something
+  address: "36 East Third Ring Road North, Chaoyang District, Beijing"
+  stood: {from: "1984", source: "https://www.bjchy.gov.cn/UserFiles/File/%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B9%9D%E7%BC%96%20%E6%96%87%E5%8C%96.doc"}
+  picture: "Chaoyang Theatre Beijing China.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://www.bjchy.gov.cn/UserFiles/File/%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B9%9D%E7%BC%96%20%E6%96%87%E5%8C%96.doc"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://govt.chinadaily.com.cn/s/201907/05/WS5d1eaf33498e054923eaf882/chaoyang-theatre-amazes-audiences-with-aerial-acrobatics.html"
+  - "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html"
+  - "https://www.beijing.gov.cn/fwcj/calendar/whyc/69afe5636af271571526d359.html"
+  - "https://www.travelchinaguide.com/acrobatic-shows-in-beijing.htm"
+  - "https://news.bjd.com.cn/2025/06/20/11206050.shtml"
+  - "https://news.bjd.com.cn/2025/06/30/11217573.shtml"
+unmodelled: []
+notes: |
+  The house where most visitors see Chinese acrobats: people piled on one bicycle, towers of chairs, girls with spinning tops, tricks high in the air. It has 1,300 seats on two levels, on the Third Ring Road by the metro station Hujialou.
+  In 1986 the city named it a theatre for tourists. In July 2019 it gave some 1,000 shows a year, up to four a day from May to October, and the Deyang troupe from Sichuan had played its show Flying here for almost 20 years.
+  The troupe on the stage changes. In June 2025 the China National Acrobatic Troupe played a show of its prize-winning pieces; in March and in December 2026 it was a troupe from Suining in Sichuan.

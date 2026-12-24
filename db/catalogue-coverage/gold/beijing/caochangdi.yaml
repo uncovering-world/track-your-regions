@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: caochangdi
+ids: {wikidata: Q3809571}
+statements:
+  name: Caochangdi
+  alias: [Caochangdi Art District, 草场地, Caochangdi Village, 草场地艺术区]
+  shape: area
+  location: {lat: 39.99806, lon: 116.49917}
+  placed_in: China > Beijing
+  use:
+    - {value: village, source: "https://en.wikipedia.org/wiki/Caochangdi", note: "a people's commune in the Cultural Revolution, later a village swallowed by the city, whose farmers let houses to workers from elsewhere, firms and artists"}
+    - {value: art quarter, from: "2000~", source: "https://en.wikipedia.org/wiki/Caochangdi"}
+  access: {value: open, source: judgement, note: "village lanes, open at any time. The galleries keep their own hours: Three Shadows opens from Wednesday to Sunday, 10:00-18:00 (https://www.threeshadows.cn/privacy-policy/, December 2026)"}
+  visible: something
+  address: "Caochangdi, north-east of Wuyuan Bridge on the Fifth Ring Road, Chaoyang District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Caochangdi"
+  founded: {from: "2000~", source: "https://en.wikipedia.org/wiki/Caochangdi", note: "as a quarter of artists; no page read dates the village"}
+  picture: "3shadowsct.JPG"
+  outline: {osm: way/987659177}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Caochangdi"
+  - "https://zh.wikipedia.org/wiki/草场地"
+  - "https://en.wikipedia.org/wiki/Three_Shadows_Photography_Art_Centre"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://www.threeshadows.cn/exhibitions/"
+  - "https://www.threeshadows.cn/privacy-policy/"
+  - "https://news.bjd.com.cn/2025/05/27/11176999.shtml"
+  - "https://www.bjnews.com.cn/detail/1780388826169058.html"
+unmodelled:
+  - fact: "Part of Caochangdi was pulled down from July 2018, Ai Weiwei's studio with it, while Three Shadows and other galleries still work there"
+    class: part-state
+    missing: "which part of a quarter is gone and since when, where the parts have no files of their own"
+  - fact: "Ai Weiwei moved to Caochangdi in 2000 and had his studio there until it was pulled down in 2018"
+    class: person-tie
+    missing: "that a person lived and worked in a place, with the years"
+notes: |
+  A village beyond the Fifth Ring Road, some way north-east of the 798 Art District, where artists and galleries moved for lower rents and more room. The galleries lie scattered along the lanes and in yards of grey brick, so one goes to a certain house rather than strolls.
+  The best reason to come today is the Three Shadows Photography Art Centre at no. 155A, which the photographers RongRong and inri opened in June 2007 in a house Ai Weiwei designed: its show of autumn 2026 ran from 5 September to 8 November. Galerie Urs Meile is at no. 104. The Gallery Weekend counted the quarter among its places in 2025 and again in May 2026.
+  The ground was once an imperial hunting ground, then graves and gardens. The village lived under the threat of being cleared for years: in May 2011, after petitions, it was told that it would be spared, but in July 2018 evictions began and Ai Weiwei's studio came down. The English article writes of the quarter in the past tense since; Wikivoyage finds it less prominent, yet with several respected galleries.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: red-gate-gallery
+ids: {wikidata: Q7304183}
+statements:
+  name: Red Gate Gallery
+  alias: [红门画廊, Hongmen Hualang]
+  shape: point
+  location: {lat: 39.98414, lon: 116.49352}
+  placed_in: China > Beijing
+  within: {value: 798-art-district, source: "https://www.theworldofchinese.com/2026/11/history-china-artist-residencies", note: "since 2017"}
+  use:
+    - {value: art gallery, from: "2017", source: "https://www.theworldofchinese.com/2026/11/history-china-artist-residencies", note: "in its present house"}
+  access: {value: open, source: "https://www.theworldofchinese.com/2026/11/history-china-artist-residencies", note: "as of November 2026 it shows and sells in its house in the 798 Art District. The one page read with days for this house has a show of autumn 2024 open from Tuesday to Sunday (https://www.thatsmags.com/beijing/event/detail/80389), and none gives the hours; at its old address it opened every day and asked for no ticket (https://en.wikipedia.org/wiki/Red_Gate_Gallery)"}
+  visible: something
+  address: {value: "798 Art District, 2 Jiuxianqiao Road, Chaoyang District, Beijing", source: "https://www.thatsmags.com/beijing/post/39168/the-history-and-highlights-of-the-798-art-district", note: "as of June 2025; no page read gives the number of the house within the quarter"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Red_Gate_Gallery"
+  founded: {from: "1991-07", source: "https://en.wikipedia.org/wiki/Red_Gate_Gallery", note: "by the Australian Brian Wallace, in the watchtower at Dongbianmen"}
+  stood: true
+  picture: {rule: "a view of the gallery's rooms or door in the 798 Art District", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Red_Gate_Gallery"
+  - "https://www.theworldofchinese.com/2026/11/history-china-artist-residencies"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chongwen"
+  - "https://www.thatsmags.com/beijing/event/detail/80389"
+  - "https://www.thatsmags.com/beijing/post/39168/the-history-and-highlights-of-the-798-art-district"
+unmodelled: []
+notes: |
+  The first private gallery of new art in Beijing, which sells the work of Chinese painters, printmakers and sculptors. Outside its door stands a vending machine with small originals for up to 999 yuan.
+  Brian Wallace had shown his friends' pictures on the Ancient Observatory in 1988. In 1991 he rented rooms in the south-eastern corner tower of the Ming city wall, and the gallery took its name from the tower's red doors. It moved to the 798 Art District for good in 2017. The English article and travel guides still send people to the tower.
+  From 2001 to 2020 it lent studios to artists from abroad, over 70 a year at its peak. A show on those years marked its 35th anniversary from 11 October to 1 November 2026.

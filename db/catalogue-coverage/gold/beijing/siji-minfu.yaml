@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: siji-minfu
+statements:
+  name: Siji Minfu
+  alias: [Siji Minfu Peking Roast Duck Restaurant, 四季民福, 四季民福烤鸭店, Siji Minfu Kaoyadian, Peking Chamber]
+  shape: point
+  location: {value: {lat: 39.913233, lon: 116.396789}, source: "https://commons.wikimedia.org/wiki/File:Peking_Chamber_restaurant_at_Nanchizi_St_(20201211124909).jpg", note: "where a photograph of its door in Nanchizi Street was taken"}
+  placed_in: {value: China > Beijing, source: "https://english.beijing.gov.cn/specials/centralaxis/sightseeingalongthecentralaxis/202206/t20220602_2728696.html"}
+  use:
+    - {value: restaurant, source: "https://english.beijing.gov.cn/specials/centralaxis/sightseeingalongthecentralaxis/202206/t20220602_2728696.html", note: "no page read says since when it has been in this house"}
+  access: {value: open, source: "https://www.chinahighlights.com/beijing/best-roast-duck.htm", note: "about 200 yuan a head in 2026. On weekends one may wait two or three hours; a table can be booked in the Chinese apps Dianping and Meituan. In July 2023 numbers were given out from 9:00 (https://news.bjd.com.cn/2023/07/10/10491203.shtml)"}
+  visible: something
+  address: {value: "11 Nanchizi Street, Dongcheng District, Beijing", source: "https://english.beijing.gov.cn/specials/centralaxis/sightseeingalongthecentralaxis/202206/t20220602_2728696.html"}
+  founded: {from: "2008", source: "https://www.thepaper.cn/newsDetail_forward_16515762", note: "when the house of the restaurant Minfuju at Dengshikou took the name"}
+  stood: true
+  picture: "Peking Chamber restaurant at Nanchizi St (20201211124909).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://english.beijing.gov.cn/specials/centralaxis/sightseeingalongthecentralaxis/202206/t20220602_2728696.html"
+  - "https://www.chinahighlights.com/beijing/best-roast-duck.htm"
+  - "https://news.bjd.com.cn/2023/07/10/10491203.shtml"
+  - "https://www.thepaper.cn/newsDetail_forward_16515762"
+  - "https://www.thepaper.cn/newsDetail_forward_27632152"
+  - "https://en.wikipedia.org/wiki/Peking_duck"
+  - "https://commons.wikimedia.org/wiki/File:Peking_Chamber_restaurant_at_Nanchizi_St_(20201211124909).jpg"
+unmodelled:
+  - fact: "Siji Minfu has several houses in Beijing, the one by Dong'anmen in Wangfujing among them, and one in Shanghai since 2021"
+    class: one-of-many-places
+    missing: "the other houses of a restaurant whose file means one of them"
+notes: |
+  Roast duck at a price most can pay, and the house most often named to visitors who ask where to eat it. The duck is roasted over the wood of date trees and carved at the table; noodles with soybean paste and other dishes of Beijing go with it.
+  This file means the house by the eastern moat of the Forbidden City, whose tables at the window look at the palace. Those tables are so much wanted that touts sold numbers for them at 400 to 800 yuan in the summer of 2023; since then the restaurant gives one number a day to a telephone.
+  It is a young firm, not an old one; in January 2022 it had 20 houses. The founder Ji Hongsheng and the head of its dishes, Cui Baohua, are both cooks.

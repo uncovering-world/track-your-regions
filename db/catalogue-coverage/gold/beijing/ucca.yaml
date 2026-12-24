@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ucca
+ids: {wikidata: Q605463}
+statements:
+  name: UCCA Center for Contemporary Art
+  alias: [UCCA, Ullens Center for Contemporary Art, 尤伦斯当代艺术中心, Youlunsi Dangdai Yishu Zhongxin, UCCA Beijing]
+  shape: point
+  location: {value: {lat: 39.98276, lon: 116.48919}, source: "https://www.openstreetmap.org/node/5930548986", note: "the point of Wikidata and of the Chinese article, 39.9891, 116.488, lies 700 m further north, outside the quarter"}
+  placed_in: China > Beijing
+  within: {value: 798-art-district, source: "https://en.wikipedia.org/wiki/UCCA_Center_for_Contemporary_Art"}
+  construction:
+    - {from: "2007", source: "https://en.wikipedia.org/wiki/UCCA_Center_for_Contemporary_Art", note: "the factory hall made into a museum by Wilmotte and Ma Qingyun"}
+    - {from: "2018", until: "2019", source: "https://en.wikipedia.org/wiki/UCCA_Center_for_Contemporary_Art", note: "new entrance, café and exhibition halls by the Office for Metropolitan Architecture"}
+  maker:
+    - {value: Dessau Design Institute, role: architect, source: "https://en.wikipedia.org/wiki/UCCA_Center_for_Contemporary_Art", note: "the factory hall of 1957"}
+    - {value: Jean-Michel Wilmotte, role: architect, source: "https://en.wikipedia.org/wiki/UCCA_Center_for_Contemporary_Art", note: "made the hall a museum in 2007, with Ma Qingyun"}
+    - {value: Ma Qingyun, role: architect, source: "https://en.wikipedia.org/wiki/UCCA_Center_for_Contemporary_Art", note: "with Wilmotte, 2007"}
+    - {value: Office for Metropolitan Architecture, role: architect, source: "https://en.wikipedia.org/wiki/UCCA_Center_for_Contemporary_Art", note: "the new entrance, café and halls, 2018 to 2019"}
+  use:
+    - {value: factory, from: "1957", until: "199X", source: "https://en.wikipedia.org/wiki/798_Art_Zone", note: "part of Factory 798"}
+    - {value: art museum, from: "2007-11", source: "https://en.wikipedia.org/wiki/UCCA_Center_for_Contemporary_Art"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Beijing/Chaoyang", note: "from Tuesday to Sunday; the exhibitions mostly have a ticket. The hours were 10:00-19:00, last entry 18:30, by the city's page of April 2021, which had it open every day (https://english.beijing.gov.cn/travellinginbeijing/entertainment/exhibitions/202104/t20210401_2342817.html). No page read gives the prices of 2026"}
+  season_rule: {value: "Closed on Mondays", source: "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"}
+  visible: something
+  address: {value: "798 Art District, 4 Jiuxianqiao Road, Chaoyang District, Beijing", source: "https://english.beijing.gov.cn/travellinginbeijing/entertainment/exhibitions/202104/t20210401_2342817.html"}
+  website: {value: "https://ucca.org.cn/en", source: "https://en.wikipedia.org/wiki/UCCA_Center_for_Contemporary_Art", note: "only its terms were read: they ask for a permission in writing"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/UCCA_Center_for_Contemporary_Art"
+  founded: {from: "2007-11", source: "https://en.wikipedia.org/wiki/UCCA_Center_for_Contemporary_Art", note: "by the Belgian collectors Guy and Myriam Ullens"}
+  stood: {from: "1957", source: "https://en.wikipedia.org/wiki/UCCA_Center_for_Contemporary_Art", note: "the factory hall"}
+  picture: "UCCA Center for Contemporary Art, Beijing.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/UCCA_Center_for_Contemporary_Art"
+  - "https://zh.wikipedia.org/wiki/尤伦斯当代艺术中心"
+  - "https://en.wikipedia.org/wiki/798_Art_Zone"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://english.beijing.gov.cn/travellinginbeijing/entertainment/exhibitions/202104/t20210401_2342817.html"
+  - "https://english.beijing.gov.cn/whatson/events/exhibition/202609/t20260903_4848926.html"
+  - "https://news.bjd.com.cn/2025/05/27/11176999.shtml"
+unmodelled: []
+notes: |
+  The largest house of the 798 Art District: 8,000 square metres in the halls of the old factory, the Great Hall alone 1,800, with an auditorium of 150 seats, a shop and rooms for children. It keeps to changing exhibitions of artists from China and abroad.
+  It opened with a show on the Chinese New Wave of 1985. Jérôme Sans was its first director, from 2008, and Philip Tinari has led it since 2012. On 30 June 2016 Guy Ullens, at 80, put the house up for sale, and in June 2017 a group of investors based in China took it over and split its trade from its charity; since then it goes by the name UCCA. By 2026 it had shown more than 200 exhibitions to more than ten million visitors.
+  It has two sister houses, UCCA Dune by the sea in Beidaihe, since 2018, and UCCA Edge in Shanghai, since 2021.
+  In May 2014 Ai Weiwei took his works out of a show here on the day of its opening, because the house had left his name out of its announcement.
+  Carsten Höller: Two runs from 14 July 2026 to 31 January 2027.

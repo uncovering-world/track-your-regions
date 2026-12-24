@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: china-railway-museum
+ids: {wikidata: Q1074280}
+statements:
+  name: China Railway Museum
+  alias: [中国铁道博物馆, Zhongguo Tiedao Bowuguan, China Railway Museum Dongjiao Branch, 中国铁道博物馆东郊展馆]
+  shape: area
+  location: {lat: 39.9963, lon: 116.5103}
+  placed_in: China > Beijing
+  construction:
+    - {from: "2002", until: "2002-11-02", source: "https://zh.wikipedia.org/wiki/中国铁道博物馆东郊展馆", note: "the hall of the locomotives"}
+    - {until: "2018", source: "https://zh.wikipedia.org/wiki/中国铁道博物馆东郊展馆", note: "the hall of the fast trains, made of the general exhibition hall and opened in July 2025"}
+  use:
+    - {value: museum, from: "2002-11-02", source: "https://zh.wikipedia.org/wiki/中国铁道博物馆东郊展馆"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/ticketing/museums/202409/t20240929_3909670.html", note: "as of September 2024: 9:00-16:00, last tickets 15:30; at weekends and on national holidays until 17:30, last entry 17:00, where a page of August 2024 has 16:30 (https://govt.chinadaily.com.cn/s/202408/21/WS66c59ca4498ed2d7b7eb7536/the-china-railway-museum.html). No newer page with hours was found. 20 yuan; children over 1.2 m, students, teachers and those from 60 to 65 pay 10; smaller children and those over 65 free"}
+  season_rule: {value: "Closed on Mondays", source: "https://english.beijing.gov.cn/specials/ticketing/museums/202409/t20240929_3909670.html"}
+  visible: something
+  address: {value: "4 Nanchun Road, Chaoyang District, Beijing", source: "https://govt.chinadaily.com.cn/s/202408/21/WS66c59ca4498ed2d7b7eb7536/the-china-railway-museum.html"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/China_Railway_Museum"
+  founded: {from: "1978", source: "https://zh.wikipedia.org/wiki/中国铁道博物馆东郊展馆", note: "as the science and technology museum of the Ministry of Railways, without a house; it has had its name of today since September 2003"}
+  stood: {from: "2002", source: "https://zh.wikipedia.org/wiki/中国铁道博物馆东郊展馆"}
+  picture: "Entrance of China Railway Museum (20250213152553).jpg"
+  outline: {osm: way/1115654896}
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/China_Railway_Museum"
+  - "https://zh.wikipedia.org/wiki/中国铁道博物馆东郊展馆"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://english.beijing.gov.cn/specials/ticketing/museums/202409/t20240929_3909670.html"
+  - "https://govt.chinadaily.com.cn/s/202408/21/WS66c59ca4498ed2d7b7eb7536/the-china-railway-museum.html"
+  - "https://english.beijing.gov.cn/beijinginfo/culture/culturaltreasures/cityofmuseums/news/202607/t20260703_4746372.html"
+  - "https://news.bjd.com.cn/2026/07/18/11873100.shtml"
+unmodelled: []
+notes: |
+  A great shed with some 140 locomotives and carriages in the far north-east, beside the ring track where China tests its trains. Among them are the little engine number 0, brought from Scotland in 1882, and the engines named after Mao Zedong and Zhu De. A hall on the fast trains opened in July 2025.
+  The museum has three houses, and this file means the big one, Dongjiao, "the eastern suburb". The second is the old Zhengyangmen East station by Tiananmen Square, with models, pictures and small things of the railway: it opened as a railway museum of the city in 2008, joined this one in 2009 and opened again after a rebuilding on 1 July 2026; it is free, 9:00-17:00, shut on Mondays. The third is the memorial of the engineer Zhan Tianyou at Badaling.
+  Those who want to see engines must come out here, some 15 km from the middle of the city.

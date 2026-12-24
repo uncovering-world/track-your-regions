@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: olympic-forest-park
+ids: {wikidata: Q7089073}
+statements:
+  name: Olympic Forest Park
+  alias: [Beijing Olympic Forest Park, 奥林匹克森林公园, Aolinpike Senlin Gongyuan, 奥森]
+  shape: area
+  location: {lat: 40.0177, lon: 116.38606}
+  placed_in: China > Beijing
+  part_of: {value: olympic-green, role: component, source: "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260320_4562517.html", note: "its northern part"}
+  construction: {from: "2005-06-30", until: "2008-07-03", source: "https://zh.wikipedia.org/wiki/奧林匹克森林公園"}
+  maker:
+    - {value: Sasaki, role: designer, source: "https://zh.wikipedia.org/wiki/奧林匹克森林公園", note: "the plan that won the competition"}
+    - {value: Beijing Tsinghua Urban Planning and Design Institute, role: designer, source: "https://zh.wikipedia.org/wiki/奧林匹克森林公園", note: "won with Sasaki and drew the final plan of 2005"}
+  use:
+    - {value: public park, from: "2008-10-26", source: "https://zh.wikipedia.org/wiki/奧林匹克森林公園", note: "the southern half; the northern since the autumn of 2009. It was shut during the Games"}
+  access: {value: open, source: "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260320_4562517.html", note: "as of March 2026: free; from 15 March to 15 November entry 6:00-21:00, shut at 22:00; from 16 November to 14 March entry 6:00-20:00, shut at 21:00"}
+  visible: something
+  address: "33 Kehui Road, Chaoyang District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Olympic_Forest_Park"
+  stood: {from: "2008", source: "https://zh.wikipedia.org/wiki/奧林匹克森林公園"}
+  picture: "Olmypic Forest Park in Summer, riverbank, Beijing, Jun 2016.jpg"
+  outline: {osm: way/33616744}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Olympic_Forest_Park"
+  - "https://zh.wikipedia.org/wiki/奧林匹克森林公園"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260320_4562517.html"
+  - "https://news.bjd.com.cn/2026/05/18/11751664.shtml"
+unmodelled: []
+notes: |
+  A park of 680 ha, the largest in the city when it was made, of planted woods and water where the northern end of Beijing's axis fades into trees. The earth dug out for the lake, Aohai, was heaped up into the hill Yangshan, which has a viewing platform on its top.
+  The North Fifth Ring Road cuts it in two, and a bridge planted with trees joins the halves. The southern one has the lake, a walk under water through a marsh, running paths, rides for children and the tennis centre of the Games. The northern one is left wilder, for plants and birds, and has fields of sunflowers in their season.
+  The lakes are filled with cleaned waste water. In the south-west of the park are a temple of the Dragon King and the stone tablets of the tombs of four noble families of the Qing; those of Zhaohui, a man of Qianlong's time, stand at the oval of speed skating next door.
+  In the open-air theatre by the south gate there are music weekends in the warm season; two were held in May 2026.

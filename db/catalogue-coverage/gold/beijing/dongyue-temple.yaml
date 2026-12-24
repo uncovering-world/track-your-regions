@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dongyue-temple
+ids: {wikidata: Q814721}
+statements:
+  name: Dongyue Temple
+  alias: [Temple of the Eastern Peak, 东岳庙, 北京东岳庙, Dongyue Miao, Beijing Folk Customs Museum, 北京民俗博物馆]
+  shape: area
+  location: {lat: 39.92361, lon: 116.43778}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1322", until: "1323", source: "https://zh.wikipedia.org/wiki/北京东岳庙", note: "the great hall and the gate, then the side halls; the ground was bought in 1319"}
+    - {from: "1325", until: "1328", source: "https://zh.wikipedia.org/wiki/北京东岳庙", note: "the rear hall, a gift of a princess of Lu"}
+    - {from: "1592", until: "1593", source: "https://zh.wikipedia.org/wiki/北京东岳庙", note: "side halls, the long house at the back and two wooden arches over the street, by order of the Wanli Emperor"}
+    - {until: "1607", source: "https://zh.wikipedia.org/wiki/北京东岳庙", note: "the arch of glazed tiles across the street, whose own inscription has this year; a guide dates it to 1602"}
+    - {from: "1700", until: "1702", source: "https://zh.wikipedia.org/wiki/北京东岳庙", note: "the middle row built again after the fire of 1698"}
+    - {from: "1836", source: "https://zh.wikipedia.org/wiki/北京东岳庙", note: "new halls in the western row and the eastern row joined to the middle, by the priest Ma Yilin"}
+  use:
+    - {value: Taoist temple, from: "1323", until: "195X", source: "https://zh.wikipedia.org/wiki/北京东岳庙", note: "worship ended in the first years of the People's Republic, when offices and schools took the temple over"}
+    - {value: "police offices, a school and homes", from: "195X", until: "2002", source: "https://zh.wikipedia.org/wiki/北京东岳庙", note: "the middle row was cleared in 1995, the western one, where the district's police sat, in 2002; the homes by the English article"}
+    - {value: museum, from: "1997-06", source: "https://zh.wikipedia.org/wiki/北京东岳庙", note: "of the folk customs of Beijing; open to all since the Spring Festival of 1999"}
+    - {value: Taoist temple, from: "2008-05-03", source: "https://zh.wikipedia.org/wiki/北京东岳庙", note: "the middle row alone, given back to the Taoists that January"}
+  closure:
+    - {from: "2021", until: "2023-08-01", source: "https://www.beijing.gov.cn/renwen/cshd/202308/t20230802_3212877.html", note: "for the repair of the middle row, nearly 8,000 square metres"}
+  access: {value: open, source: "https://news.bjd.com.cn/2026/04/27/11713924.shtml", note: "8:30-16:30, last entry 16:00; tickets at the gate or on WeChat, and no booking needed (May 2026). 10 yuan (https://en.wikivoyage.org/wiki/Beijing/Chaoyang, February 2026), free under 18 with a passport or card (https://news.bjd.com.cn/2023/08/04/10519216.shtml). Visitors of any faith come in; no page read tells how to dress"}
+  season_rule: {value: "Closed on Mondays, public holidays aside", source: "https://news.bjd.com.cn/2023/08/04/10519216.shtml"}
+  visible: something
+  address: "141 Chaowai Street, Chaoyang District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beijing_Dongyue_Temple"
+  stood: {from: "1323", source: "https://zh.wikipedia.org/wiki/北京东岳庙"}
+  picture: "Second door of Beijing Dongyue Temple.jpg"
+  outline: {osm: way/263608113}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Beijing_Dongyue_Temple"
+  - "https://zh.wikipedia.org/wiki/北京东岳庙"
+  - "https://de.wikipedia.org/wiki/Beijing_Dongyue_Miao"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://www.travelchinaguide.com/attraction/beijing/dongyue-temple.htm"
+  - "https://news.bjd.com.cn/2023/08/04/10519216.shtml"
+  - "https://news.bjd.com.cn/2026/04/27/11713924.shtml"
+  - "https://www.beijing.gov.cn/renwen/cshd/202308/t20230802_3212877.html"
+unmodelled: []
+notes: |
+  The largest temple in Beijing of the Zhengyi school of Taoism, for the god of Mount Tai, who rules over life and death. Round the main court runs a gallery of 76 small rooms, the offices through which the god judges the dead, each with its painted clay figures.
+  Zhang Liusun, head of a Taoist school under the Yuan, bought the ground outside the city gate in 1319 and died before the works began; his pupil Wu Quanjie built it. It has had its present name since the Zhengtong Emperor's repair of 1447. The later Ming repairs, of 1560, 1570 and 1576, were paid for by a eunuch, by townspeople and by the mother of the Wanli Emperor. A neighbour's carelessness burnt down the middle row in 1698, and the Kangxi Emperor had it built again; his and Qianlong's steles stand in yellow-roofed pavilions.
+  Soldiers of Germany, France and Japan robbed it in 1900. In 1947 students smashed many of the figures in search of treasure, and the rest went in the Cultural Revolution. The clay figures of today were made in 1995 by pupils of the Zhang family of clay modellers. In the rear hall stand painted Ming figures of the three gods of heaven, earth and water, carved in nanmu wood, from another temple of the city. Of the stone tablets 89 stand in the court again; one is in the hand of Zhao Mengfu.
+  The entrance is a gate that once stood inside: the outer gate was pulled down in 1988 for the wider street, and a blast in a gunpowder works threw down the wooden arches in 1950. The arch of green and yellow tiles is on the other side of the street. In 2003 a developer pulled down old halls of the western row, to an outcry; the rest of that row was repaired and first opened at the Spring Festival of 2017. The eastern row was repaired from 2008 to January 2011.
+  Beiding Niangniang Temple by the Olympic Green is a branch of the museum.

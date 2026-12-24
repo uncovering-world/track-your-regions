@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: puppet-show
+ids: {wikidata: Q3382156}
+statements:
+  name: Shadow puppet and puppet shows
+  alias: [Chinese shadow puppetry, Shadow play, 皮影戏, Piyingxi, 木偶戏, Muouxi]
+  shape: none
+  is_class: true
+  placed_in: {value: China, source: "https://zh.wikipedia.org/wiki/皮影戏", note: "played in almost every province; Beijing has a school of its own"}
+  held_at: {value: lao-she-teahouse, source: "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html", note: "shadow plays for children and parents, several times every day from 13:30, December 2026"}
+  access: {value: open, source: "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html", note: "by ticket; as of December 2026 shadow plays daily at the Lao She Teahouse, and puppet plays at weekends in the China Puppet Art Theatre, where seats cost 100-680 yuan in June 2025 (https://news.bjd.com.cn/2025/05/26/11176231.shtml)"}
+  wikipedia_url: "https://zh.wikipedia.org/wiki/皮影戏"
+  picture: "Shadow puppet beijing (4046584466).jpg"
+kinds:
+  shows-and-performances: {}
+  intangible-heritage:
+    listed: {from: "2011", source: "https://www.wikidata.org/wiki/Q3382156", note: "UNESCO's Representative List, as Chinese shadow puppetry"}
+sources:
+  - "https://zh.wikipedia.org/wiki/皮影戏"
+  - "https://en.wikipedia.org/wiki/Shadow_play"
+  - "https://www.wikidata.org/wiki/Q3382156"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html"
+  - "https://news.bjd.com.cn/2026/03/08/11620180.shtml"
+  - "https://news.bjd.com.cn/2026/02/13/11583565.shtml"
+  - "https://news.bjd.com.cn/2025/05/26/11176231.shtml"
+unmodelled:
+  - fact: "Puppet plays are given in the three halls of the China Puppet Art Theatre on the northern Third Ring Road, which has no file, and shadow plays in other houses of Beijing"
+    class: one-of-many-places
+    missing: "the open set of houses that give such plays; held_at would have to state it whole"
+  - fact: "Shadow play is an art of the whole of China that a traveller in Beijing expects to see there"
+    class: belongs-elsewhere
+    missing: "an art of a whole country that a city's travellers expect: placed in China it is not listed in Beijing, and placing it in Beijing too would claim it as Beijing's"
+notes: |
+  Two arts under one heading. In a shadow play flat figures cut from leather, painted and jointed, are moved with sticks behind a lit screen, while the players sing and tell the story. Puppet plays use figures on strings, on rods or on the hand.
+  Shadow plays were much loved under the Song; in the Ming 40 to 50 troupes worked in the city of Beijing alone.
+  The China Puppet Art Theatre is the house that looks like a toy castle in red and yellow. It turned 70 in 2026. Its Havoc in Heaven of 1959 made the Monkey King a puppet before the cartoon film did, and its museum shows over 500 puppets, from the Qing on. The plays are for children and in Chinese.

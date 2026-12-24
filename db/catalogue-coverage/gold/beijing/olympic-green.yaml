@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: olympic-green
+ids: {wikidata: Q912817}
+statements:
+  name: Olympic Green
+  alias: [Beijing Olympic Park, Olympic Park, 奥林匹克公园, Aolinpike Gongyuan]
+  shape: area
+  location: {lat: 40.00303, lon: 116.38667}
+  placed_in: China > Beijing
+  construction:
+    - {from: "2003-06-07", until: "2008-06-28", source: "https://zh.wikipedia.org/wiki/奥林匹克公园_(北京)", note: "from the first road to the stadium; the sports centre in its south is of the Asian Games of 1990"}
+    - {from: "2011", until: "2014", source: "https://en.wikipedia.org/wiki/Beijing_Olympic_Tower", note: "the Olympic Tower; the Chinese article on the park has it done in 2015, the year it opened"}
+  maker:
+    - {value: Sasaki, role: designer, source: "https://zh.wikipedia.org/wiki/奥林匹克公园_(北京)", note: "the plan of the whole that won first prize in July 2002"}
+    - {value: Tianjin Huahui Engineering Architectural Design, role: designer, source: "https://zh.wikipedia.org/wiki/奥林匹克公园_(北京)", note: "the plan of the whole, with Sasaki"}
+  use:
+    - {value: olympic park, from: "2008", source: "https://en.wikipedia.org/wiki/Olympic_Green", note: "of the Summer Games of 2008 and the Winter Games of 2022"}
+    - {value: public park, from: "2008-10", source: "https://zh.wikipedia.org/wiki/奥林匹克公园_(北京)"}
+  access: {value: open, source: "https://zh.wikipedia.org/wiki/奥林匹克公园_(北京)", note: "the avenue, the squares and the water free and without a ticket; the halls and the tower each with their own"}
+  visible: something
+  address: "between the North Fourth Ring Road and the Qing River, Chaoyang District, Beijing"
+  website: {value: "https://www.bopac.gov.cn/", source: "https://zh.wikipedia.org/wiki/奥林匹克公园_(北京)", note: "not opened: it did not answer"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Olympic_Green"
+  stood: {from: "2008", source: "https://zh.wikipedia.org/wiki/奥林匹克公园_(北京)"}
+  picture: "Beijing Olympic Green.jpg"
+  outline: {osm: relation/14549539}
+kinds:
+  sports-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Olympic_Green"
+  - "https://zh.wikipedia.org/wiki/奥林匹克公园_(北京)"
+  - "https://de.wikipedia.org/wiki/Olympic_Green"
+  - "https://en.wikipedia.org/wiki/Beijing_Olympic_Tower"
+  - "https://en.wikipedia.org/wiki/Olympic_Green_Convention_Center"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chaoyang"
+  - "https://english.beijing.gov.cn/latest/news/202512/t20251210_4331499.html"
+unmodelled: []
+notes: |
+  The ground of the Games, laid out along the old axis of the city as it runs on to the north. A paved avenue 3.7 km long, with nothing built on it, leads from the south past the Bird's Nest and the Water Cube to the gate of the forest park, with a winding artificial river on its east side. In its middle a sunken garden of seven courts, each on a theme of old China, leads to the metro and the shops below ground.
+  By the Chinese article the whole is 11.59 square kilometres in three parts: the forest park, which has a file of its own, the middle with the halls, and in the south the sports centre of 1990. People who say Olympic Park mostly mean the middle.
+  Also here are the National Indoor Stadium, the oval of speed skating built for 2022 where the hockey and archery fields of 2008 had been, the convention centre, the small Linglong tower of the television of 2008 and the Olympic Tower, a bunch of five discs on stalks open to visitors since 8 August 2015. The English pages give its height as 246.8 m and as 258 m, the Chinese one as 248.6 m.
+  An old temple of the Lady of the northern summit stands between the halls and was kept when the ground was cleared.
+  Come towards evening, when the halls are lit.
