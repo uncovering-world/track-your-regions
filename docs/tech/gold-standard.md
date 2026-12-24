@@ -573,6 +573,10 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   Bali's Jatiluwih is the rice terraces, not the village beside them. Of a district and a village of one name, the
   file is the one the line's item is: Sidemen the district. A thing of its own the line joins to it gets a file
   too, as the bridge on a drive does.
+  - A quarter whose only item is its main road's is the quarter where the guides mean the quarter: Bangkok's Silom keeps
+    the item of Silom Road, is an `area`, and its notes say that the item is the road.
+- **A region path names each level once, a town of its province's name included**: `Thailand > Nonthaburi > Nonthaburi` is
+  the town, `Thailand > Nonthaburi` the province. A thing of several provinces names each of them.
 - **A whole the survey does not name is still written** when the ground makes it one, with `expectation:
   null`. Its parts name it. A World Heritage property wider than the place the survey names is such a
   whole: the inscription and its hectares are the Historic Sanctuary's, and Machu Picchu is part of it. A
@@ -616,6 +620,10 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - Two pages a few years apart can be one year in two calendars, copied without its name: the note gives both.
   - A feast fixed in such a calendar can move by a day before a leap year. Its `season` is wide enough for both days, and
     `season_rule` says when it moves: Enkutatash is on 11 September, and on the 12th in 2027.
+  - The Buddhist era of a Thai page is the one that is worked out, since its distance is fixed: 543 years, so 2569 is 2026.
+    Before 1941 the Thai year began in April or at an older New Year in the spring. A year with no month may then be either
+    of two, so it is written with `~`, and a day of January to March falls in the later one: Wat Ratchabophit in Bangkok
+    was founded on 22 January 2412, which is `1870-01-22`, and pages that subtract alone print 1869.
 - **A place built in phases states each phase as a construction period of its own.** The Quirinal Palace
   has eight, from Mascherino's wing of 1583–1585 to Fuga's end of the Manica Lunga in 1730–1732. A phase
   whose end no source gives ends `''`. A restoration that rebuilt nothing is no phase, and neither is a
@@ -788,6 +796,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - A business a guide names is looked for at its address. Where another trades there today, the file is of the
     house as it trades now: today's name is its `name`, the guide's an `alias`, and each is a `use` with its
     years. The Manly Wharf Bar of Sydney's guides is Felons Manly since October 2024.
+  - A company whose house of today no page settles has no `held_at` and no `address`. Its houses are `use` periods, the last
+    with an `until` of `''`, and the notes say that it is not known where it plays: Bangkok's Joe Louis Puppet Theatre.
   - A business in an older house carries the house's phases, makers and `stood`, unless the house has a file of
     its own: Cafe Sydney is `within` the Customs House and states its own rooms alone. Those are a phase only
     where a page names who designed them; a refit with no designer stands in the notes.
