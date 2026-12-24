@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: galeria-krakowska
+ids: {wikidata: Q5518441}
+statements:
+  name: Galeria Krakowska
+  shape: area
+  location: {lat: 50.0673, lon: 19.946}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Pawia 5, Kraków"
+  outline: {osm: way/87527970}
+  stood: {from: "2006", source: "https://pl.wikipedia.org/wiki/Galeria_Krakowska", note: "opened on 28 September"}
+  construction:
+    - {from: "2004-10-12", until: "2006-09-28", source: "https://pl.wikipedia.org/wiki/Galeria_Krakowska"}
+    - {until: "2013-05-07", source: "https://pl.wikipedia.org/wiki/Galeria_Krakowska", note: "the mural on the east wall"}
+  maker:
+    - {value: ECE Europa Bau- und Projektmanagement Polska, role: architect, source: "https://pl.wikipedia.org/wiki/Galeria_Krakowska"}
+    - {value: IMB Asymetria, role: architect, source: "https://pl.wikipedia.org/wiki/Galeria_Krakowska"}
+    - {value: Strabag, role: builder, source: "https://pl.wikipedia.org/wiki/Galeria_Krakowska"}
+    - {value: Justyna Posiecz-Polkowska, role: artist, source: "https://pl.wikipedia.org/wiki/Galeria_Krakowska", note: "the mural of 2013"}
+  use:
+    - {value: shopping mall, from: "2006-09-28", source: "https://pl.wikipedia.org/wiki/Galeria_Krakowska"}
+  access: {value: open, source: "https://www.galeriakrakowska.pl/pl/godziny-otwarcia,54", note: "Monday-Saturday 9:00-22:00, and 10:00-21:00 on the few Sundays when shops may trade; on other Sundays only some places to eat and services are open. Shut on public holidays and on 24 December; 9:00-17:00 on 31 December 2026 (page read in December 2026)"}
+  visible: something
+  website: "https://www.galeriakrakowska.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Galeria_Krakowska"
+  picture: "Galeria Krakowska w Krakowie 2019.jpg"
+kinds:
+  shopping-centres: {}
+sources:
+  - "https://pl.wikipedia.org/wiki/Galeria_Krakowska"
+  - "https://en.wikipedia.org/wiki/Galeria_Krakowska"
+  - "https://de.wikipedia.org/wiki/Galeria_Krakowska"
+  - "https://www.galeriakrakowska.pl/pl/godziny-otwarcia,54"
+  - "https://www.inyourpocket.com/poland/krakow/venues/galeria-krakowska"
+unmodelled: []
+notes: |
+  A mall of about 270 shops on three floors beside the main railway station, north of the Old Town, on the ground where the bus station had been. Tunnels lead from it to the trains,
+  the trams and the buses. Two arcades about 270 metres long run through it.
+  The society Archi-Szopa named it the worst building of 2007, for a dull form that draws the life of the street inside; in 2008 it won a European award
+  for shopping centres. The glass of its south front was taken off in 2009, after accidents had shown a fault in its fixing, and put back from June 2011 in another way.

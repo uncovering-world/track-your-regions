@@ -8,11 +8,12 @@ notes: |
   stands are small, so each is a point.
   The camps are the German Nazi camps of occupied Poland, and are named so. Oświęcim, Wieliczka, Bochnia, Wadowice, Kalwaria
   Zebrzydowska, Ojców and Zator are trips from the city, and stand on its list as such.
-  Shut on the day of writing were the Town Hall Tower, with no date of reopening, the Saltworks Castle in Wieliczka, to the
-  end of 2028, and what shuts for the winter: each such file says when it opens again. Whether the bookshop Massolit and Jan Matejko's manor are open no page of 2025 or 2026 says,
-  so their files leave `access` out. The prices of the Museum of Kraków rise on 1 March 2027.
+  Shut on the day of writing were the Town Hall Tower, with no date of reopening, the Saltworks Castle in Wieliczka,
+  to the end of 2028, and what shuts for the winter: each such file says when it opens again. Whether the bookshop
+  Massolit, Jan Matejko's manor and the restaurant Cyrano de Bergerac are open no page of 2025 or 2026 says, so their
+  files leave `access` out. The prices of the Museum of Kraków rise on 1 March 2027.
   Polish spellings of names lead only where the guides in English use them; the others are aliases.
-complete: false
+complete: true
 # The fields Kraków's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
 # every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
 # description, subtitle, stops, arrival points, buffer outline and classifications.

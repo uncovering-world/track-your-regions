@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hamsa
+statements:
+  name: Hamsa
+  alias: [Hamsa Hummus and Happiness Israeli Restobar]
+  shape: point
+  location: {value: {lat: 50.053129, lon: 19.9476}, source: "https://www.openstreetmap.org/node/4291232689", note: "OpenStreetMap's node of the restaurant"}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Szeroka 2, Kraków"
+  within: {value: szeroka-street, source: "https://www.jta.org/2012/12/31/global/israeli-restaurant-opens-in-krakows-old-jewish-quarter"}
+  founded: {from: "2012", source: "https://www.jta.org/2012/12/31/global/israeli-restaurant-opens-in-krakows-old-jewish-quarter", note: "opened recently, by a report of 31 December 2012"}
+  stood: {from: "17XX", source: "https://pl.wikipedia.org/wiki/Dom_Landauów_w_Krakowie", note: "the house of the Landau family, in its present shape"}
+  construction:
+    - {from: "17XX", until: "17XX", source: "https://pl.wikipedia.org/wiki/Dom_Landauów_w_Krakowie", note: "three houses of the 17th century joined into one; of the 16th, by the Polish article on the street"}
+  use:
+    - {value: restaurant, from: "2012", source: "https://www.jta.org/2012/12/31/global/israeli-restaurant-opens-in-krakows-old-jewish-quarter", note: "Israeli and Middle Eastern cooking"}
+  access: {value: open, source: "https://zjedz.my/hamsa", note: "every day 12:00-22:00, by a booking site that took tables for 26 December 2026 on the 24th; In Your Pocket has earlier and later hours on a page without a date"}
+  visible: something
+  website: {value: "http://www.hamsa.pl", source: "https://www.inyourpocket.com/poland/krakow/venues/hamsa", note: "not opened: its certificate is for another name"}
+  picture: "Krakau-Kazimierz-Restaurant Hamsa-02-2014-gje.jpg"
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://www.jta.org/2012/12/31/global/israeli-restaurant-opens-in-krakows-old-jewish-quarter"
+  - "https://www.krakowpost.com/6412/2013/03/drop-in-hamsa-hummus-and-happiness-israeli-restobar"
+  - "https://zjedz.my/hamsa"
+  - "https://www.inyourpocket.com/poland/krakow/venues/hamsa"
+  - "https://pl.wikipedia.org/wiki/Dom_Landauów_w_Krakowie"
+  - "https://pl.wikipedia.org/wiki/Ulica_Szeroka_w_Krakowie"
+  - "https://www.openstreetmap.org/node/4291232689"
+unmodelled:
+  - fact: "The garden of the Hamsa restaurant in Kraków, on the side of Miodowa Street, is open only in spring and summer"
+    class: part-state
+    missing: "a season of one part of a place"
+notes: |
+  A bright, plain restaurant on the main street of the old Jewish quarter, with hummus and small plates to share. It was called the first Israeli restaurant in the city, and has
+  none of the pre-war air of its neighbours.
+  The house stands at the corner of Miodowa Street and has a Wikidata item; the restaurant has none.

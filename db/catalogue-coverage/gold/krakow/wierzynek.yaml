@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wierzynek
+ids: {wikidata: Q9373377}
+statements:
+  name: Wierzynek
+  alias: [Pod Wierzynkiem]
+  shape: point
+  location: {lat: 50.0603, lon: 19.9373}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "Rynek Główny 16, Kraków"
+  within: {value: main-market-square, source: "https://wierzynek.pl/en/contact/", note: "16 Main Market Square"}
+  founded: {from: "1945", source: "https://krakow.pl/instcbi/306312/inst/144504/2751/Wierzynek.html", note: "by Kazimierz Książek, as Pod Wierzynkiem; the Polish article on the house has him open it there in 1947"}
+  stood: true
+  construction:
+    - {from: "18XX", until: "18XX", source: "https://pl.wikipedia.org/wiki/Kamienica_Morsztynowska_w_Krakowie", note: "No. 16 rebuilt for its owner Antoni Morbitzer at the beginning of the century, which gave it its present look"}
+    - {from: "1975", until: "1979", source: "https://pl.wikipedia.org/wiki/Kamienica_Pinocińska_w_Krakowie", note: "Nos. 15, 16 and 17 joined for the restaurant"}
+  use:
+    - {value: restaurant, from: "1945", source: "https://krakow.pl/instcbi/306312/inst/144504/2751/Wierzynek.html"}
+  access: {value: open, source: "https://wierzynek.pl/en/contact/", note: "every day 13:00-22:00, by the contact page read in December 2026; the foot of the same page has Tuesday-Thursday 17:00-22:00, Friday-Saturday 13:00-23:00 and Sunday 13:00-22:00. Main courses 86-198 złoty (PLN) in December 2026"}
+  visible: something
+  website: "https://wierzynek.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wierzynek"
+  picture: "Wierzynek Restaurant in Kraków, Poland in April 2022.jpg"
+kinds:
+  historic-cafes-and-bars: {}
+sources:
+  - "https://krakow.pl/instcbi/306312/inst/144504/2751/Wierzynek.html"
+  - "https://pl.wikipedia.org/wiki/Wierzynek"
+  - "https://en.wikipedia.org/wiki/Wierzynek"
+  - "https://pl.wikipedia.org/wiki/Uczta_u_Wierzynka"
+  - "https://pl.wikipedia.org/wiki/Kamienica_Morsztynowska_w_Krakowie"
+  - "https://pl.wikipedia.org/wiki/Kamienica_Pinocińska_w_Krakowie"
+  - "https://wierzynek.pl/en/contact/"
+  - "https://wierzynek.pl/en/menu-en/"
+  - "https://wierzynek.pl/en/our-legend/"
+unmodelled: []
+notes: |
+  A restaurant of the main square, on several floors of three old houses. Its rooms have names: the Clock, the Tatra, the Column, the Knights' and the
+  Pompeian Rooms.
+  The feast and the restaurant are two things. In September 1364, when King Casimir III the Great had Emperor Charles IV and other rulers in Kraków, the town councillor
+  Mikołaj Wierzynek gave them a banquet, told of by the chronicler Jan Długosz. That it was held is certain, by the Polish article on the house; where is not known, and this house may never have been Wierzynek's.
+  The city's page calls it a legend: historians have found that Długosz made one meeting of three. The restaurant's own page calls the feast a wedding and counts its age from it.
+  The restaurant took the name in 1945, on the advice of Jerzy Dobrzycki, who led the city's Historical Museum. The state took it over, four years after 1947 by the article on the house;
+  it received foreign guests under communism, and has been private since. Charles de Gaulle and Fidel Castro ate here.
+  It fills No. 16, the Morsztynowska house, with No. 15 and a floor of No. 17. No page read dates the building of No. 16: it is named after the Morsztyns, who owned
+  it in the 15th century, and has a Pompeian room painted in the late 18th and ceilings of the 16th; the Knights' Room, in No. 17, has carved heads of the 14th.

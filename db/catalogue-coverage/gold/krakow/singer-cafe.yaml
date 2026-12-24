@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: singer-cafe
+statements:
+  name: Singer
+  alias: [Café Singer]
+  shape: point
+  location: {value: {lat: 50.051235, lon: 19.945789}, source: "https://www.openstreetmap.org/node/8830114335", note: "OpenStreetMap's node of Singer Klub"}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Estery 20, Kraków"
+  within: {value: plac-nowy, source: "https://www.inyourpocket.com/krakow/plac-nowy_50382v"}
+  founded: {from: "199X", source: "https://krakow.travel/37029-krakow-singer", note: "at work without a break since the 1990s; it was open by July 1999, when In Your Pocket listed it"}
+  stood: {from: "1912", source: "https://pl.wikipedia.org/wiki/Ulica_Izaaka_w_Krakowie", note: "the house, at the corner of Izaaka Street"}
+  construction:
+    - {until: "1912", source: "https://pl.wikipedia.org/wiki/Ulica_Izaaka_w_Krakowie"}
+  use:
+    - {value: bar, from: "199X", source: "https://krakow.travel/37029-krakow-singer", note: "a café by day"}
+  access: {value: open, source: "https://www.inyourpocket.com/poland/krakow/articles/lets-party-like-its-1999-13-krakow-bars-that", note: "one of the bars of 1999 that remain open, by an article changed on 27 July 2026; In Your Pocket has 11:00-24:00 on a page without a date, and OpenStreetMap, checked in 2026, from 9:00 until 20:00 or later"}
+  visible: something
+  picture: {rule: "the front of Singer at the corner of Estery and Izaaka streets with its sign, or a room of it with the sewing-machine tables", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://krakow.travel/37029-krakow-singer"
+  - "https://www.inyourpocket.com/poland/krakow/articles/lets-party-like-its-1999-13-krakow-bars-that"
+  - "https://www.inyourpocket.com/poland/krakow/venues/singer"
+  - "https://www.inyourpocket.com/krakow/plac-nowy_50382v"
+  - "https://news.krakow.pl/ja-nie-mam-nic-ty-nie-masz-nic-razem-mamy-alchemie"
+  - "https://pl.wikipedia.org/wiki/Ulica_Izaaka_w_Krakowie"
+  - "https://www.openstreetmap.org/node/8830114335"
+unmodelled: []
+notes: |
+  A bar of coloured wallpaper, candles, cracked mirrors and old furniture, whose tables are the stands of Singer sewing machines; the name is the maker's. It was
+  one of the first bars of Kazimierz, opened when the quarter had a bad name, and its look was copied all over it.
+  In the late 2000s it was known for dancing on the tables until dawn. In Your Pocket finds that it has grown quieter.
+  Marta Madera and Irek Grin have written of it, and Adam Wiedemann wrote a poem, "Sobota knajpa Singer".
+  No Wikidata item.

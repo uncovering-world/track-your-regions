@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bagelmama
+statements:
+  name: Bagelmama
+  shape: point
+  location: {value: {lat: 50.0516, lon: 19.949415}, source: "https://www.openstreetmap.org/node/2976666782", note: "OpenStreetMap's node of the café"}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Dajwór 10, Kraków"
+  within: {value: kazimierz, source: "https://www.krakowpost.com/2512/2011/03"}
+  founded: {from: "2001", source: "https://www.inyourpocket.com/poland/krakow/venues/bagelmama", note: "Nava DeKime, an American, ran it in 2011; no page read says who began it"}
+  stood: {from: "19XX", source: "https://pl.wikipedia.org/wiki/Ulica_Dajwór_w_Krakowie", note: "the building, a hall of a machine factory"}
+  construction:
+    - {from: "19XX", until: "19XX", source: "https://pl.wikipedia.org/wiki/Ulica_Dajwór_w_Krakowie"}
+  use:
+    - {value: factory, until: "", source: "https://pl.wikipedia.org/wiki/Ulica_Dajwór_w_Krakowie", note: "Molitor, a maker of machines"}
+    - {value: café, source: "https://www.local-life.com/krakow/restaurants/1494-Bagelmama", note: "moved to a newer address not long before, by a guest's review of 22 June 2010"}
+  access: {value: open, source: "https://www.inyourpocket.com/poland/krakow/articles/breakfast-brunch-the-best-places-in-krakow", note: "among the places for breakfast in an article changed on 15 November 2026; In Your Pocket has 9:00-16:00 on a page without a date"}
+  visible: something
+  website: {value: "http://www.bagelmama.com", source: "https://www.local-life.com/krakow/restaurants/1494-Bagelmama", note: "not opened: its certificate is for another name"}
+  picture: {rule: "the front of Bagelmama in Dajwór Street with its sign, or its room with the counter", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://www.inyourpocket.com/poland/krakow/venues/bagelmama"
+  - "https://www.inyourpocket.com/poland/krakow/articles/breakfast-brunch-the-best-places-in-krakow"
+  - "https://www.krakowpost.com/2512/2011/03"
+  - "https://www.local-life.com/krakow/restaurants/1494-Bagelmama"
+  - "https://pl.wikipedia.org/wiki/Ulica_Dajwór_w_Krakowie"
+  - "https://www.openstreetmap.org/node/2976666782"
+unmodelled: []
+notes: |
+  A bright café that sells New York bagels in the city where, by one story, the bagel was first made. It stands near the Old Synagogue. The filled bagels are eaten all day,
+  with soups, cakes and coffee.
+  No Wikidata item.
