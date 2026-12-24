@@ -30,11 +30,13 @@ interface LoginDialogProps {
   open: boolean;
   onClose: () => void;
   onSwitchToRegister: () => void;
+  /** Asks for a new password, with the address typed so far. */
+  onForgotPassword: (email: string) => void;
   /** A sign-in already made to an account that waits to be erased, to open on. */
   waiting?: DeletionPending;
 }
 
-export function LoginDialog({ open, onClose, onSwitchToRegister, waiting: arrivedWaiting }: LoginDialogProps) {
+export function LoginDialog({ open, onClose, onSwitchToRegister, onForgotPassword, waiting: arrivedWaiting }: LoginDialogProps) {
   const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -96,14 +98,14 @@ export function LoginDialog({ open, onClose, onSwitchToRegister, waiting: arrive
     window.location.href = getAppleAuthUrl();
   };
 
-  const handleClose = () => {
+  const leave = () => {
     attempt.current += 1;
     setError(null);
     setEmail('');
     setPassword('');
     setWaiting(null);
-    onClose();
   };
+  const handleClose = () => { leave(); onClose(); };
 
   if (open && waiting) {
     return (
@@ -149,6 +151,11 @@ export function LoginDialog({ open, onClose, onSwitchToRegister, waiting: arrive
             onChange={(e) => setPassword(e.target.value)}
             disabled={isLoading}
           />
+          <Box sx={{ textAlign: 'right' }}>
+            <Link component="button" type="button" variant="body2" onClick={() => { leave(); onForgotPassword(email); }}>
+              Forgot password?
+            </Link>
+          </Box>
 
           <Box sx={{ mt: 3, mb: 2 }}>
             <Divider>
@@ -215,11 +222,7 @@ export function LoginDialog({ open, onClose, onSwitchToRegister, waiting: arrive
               <Link
                 component="button"
                 type="button"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleClose();
-                  onSwitchToRegister();
-                }}
+                onClick={() => { leave(); onSwitchToRegister(); }}
               >
                 Sign up
               </Link>

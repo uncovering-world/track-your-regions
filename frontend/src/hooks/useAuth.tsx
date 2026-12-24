@@ -19,11 +19,13 @@ import {
   finishSignUp as apiFinishSignUp,
   changePassword as apiChangePassword,
   deleteAccount as apiDeleteAccount,
+  resetPassword as apiResetPassword,
   cancelDeletion as apiCancelDeletion,
   setLastGoogleEmail,
   clearLastGoogleEmail,
   type ChangePasswordInput,
   type FinishSignUpInput,
+  type ResetPasswordInput,
 } from '../api/auth';
 import {
   getAccessToken as getGlobalAccessToken, getHeldAccount, setAccessToken as setGlobalAccessToken, refreshSession, renewed,
@@ -56,6 +58,8 @@ interface AuthContextType extends AuthState {
   /** Makes the account behind a sign-up letter's link, and signs in to it. */
   finishSignUp: (input: FinishSignUpInput) => Promise<void>;
   changePassword: (input: ChangePasswordInput) => Promise<string>;
+  /** Changes the forgotten password of the account at `email` by a letter's link, which ends every session of it. Signs a tab that is in that account out (#640). */
+  resetPassword: (input: ResetPasswordInput, email: string) => Promise<void>;
   logout: () => Promise<void>;
   /** Asks for the account to be deleted and signs this tab out; answers the moment it is erased after (#1176). */
   deleteAccount: (password: string | undefined) => Promise<string>;
@@ -312,6 +316,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return erasedAfter;
   }, [endSession]);
 
+  const resetPassword = useCallback(async (input: ResetPasswordInput, email: string): Promise<void> => {
+    const asked = user?.email === email ? user.id : null;
+    await apiResetPassword(input);
+    // The server has ended the account's sessions, so only this tab's own state is left to end. It is
+    // told nothing: the cookie is every tab's, and may be of another account signed in to in one of them.
+    if (asked !== null && getHeldAccount() === asked) endSession();
+  }, [endSession, user]);
+
   const cancelDeletion = useCallback(async (deletionToken: string): Promise<void> => {
     const session = await apiCancelDeletion(deletionToken);
     adoptSession(session);
@@ -420,6 +432,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     register: apiRegister,
     finishSignUp,
     changePassword,
+    resetPassword,
     logout,
     deleteAccount,
     cancelDeletion,

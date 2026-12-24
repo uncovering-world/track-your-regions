@@ -54,7 +54,7 @@ export interface AppAddress {
 }
 
 /** Route prefixes that are pages of their own, not places on the map. */
-const NOT_A_PLACE = ['account', 'admin', 'review', 'auth', 'verify-email', 'privacy', 'legal-notice'];
+const NOT_A_PLACE = ['account', 'admin', 'review', 'auth', 'verify-email', 'reset-password', 'privacy', 'legal-notice'];
 
 const SLUG_MAX = 60;
 

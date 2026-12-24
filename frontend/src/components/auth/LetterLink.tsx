@@ -104,7 +104,7 @@ export function WayIn({ title, another, email, children }: {
   const navigate = useNavigate();
   const [dialog, setDialog] = useState<SignInDialog | null>(null);
   const [opened, setOpened] = useState(false);
-  const show = (next: SignInDialog | null) => { setDialog(next); if (next) setOpened(true); };
+  const show = (next: SignInDialog | null) => { setDialog(next); if (next && !user) setOpened(true); };
 
   // Signed in from the dialog opened here, the person has nothing left to do on this page.
   useEffect(() => {
@@ -121,8 +121,16 @@ export function WayIn({ title, another, email, children }: {
       );
     }
     return (
-      <Middle key="in" title={title} text={<>You are signed in as {holder}, so there is nothing to do here.</>}>
-        <Button variant="contained" component={RouterLink} to="/">Go to the map</Button>
+      <Middle
+        key="in" title={title}
+        // A session does not say the password, so a new one can still be needed (#640).
+        text={<>You are signed in as {holder}{another === 'forgot' ? '. If you still need a new password, get a new link.' : ', so there is nothing to do here.'}</>}
+      >
+        <Stack direction="row" spacing={1}>
+          <Button variant="contained" component={RouterLink} to="/">Go to the map</Button>
+          {another === 'forgot' && <Button variant="outlined" onClick={() => show('forgot')}>Get a new link</Button>}
+        </Stack>
+        <SignInDialogs showing={dialog} onShow={show} />
       </Middle>
     );
   }

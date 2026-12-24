@@ -82,7 +82,7 @@ describe('App shell', () => {
 describe('the line that ends every page', () => {
   afterEach(() => { window.history.replaceState(null, '', '/'); });
 
-  it.each(['/', '/discover', '/account', '/review', '/admin', '/privacy', '/legal-notice', '/verify-email', '/auth/callback'])('is on %s, once', async (path) => {
+  it.each(['/', '/discover', '/account', '/review', '/admin', '/privacy', '/legal-notice', '/verify-email', '/reset-password', '/auth/callback'])('is on %s, once', async (path) => {
     window.history.replaceState(null, '', path);
     render(<App />);
     expect(await screen.findByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy');
@@ -93,6 +93,17 @@ describe('the line that ends every page', () => {
     window.history.replaceState(null, '', '/privacy');
     render(<App />);
     expect(await screen.findByRole('heading', { level: 1, name: 'Privacy' })).toBeInTheDocument();
+  });
+});
+
+// A path no route names is the map, whose footer the list above finds too.
+describe('the page a letter’s link leads to', () => {
+  afterEach(() => { window.history.replaceState(null, '', '/'); });
+
+  it.each(['/verify-email', '/reset-password'])('stands at %s', async (path) => {
+    window.history.replaceState(null, '', path);
+    render(<App />);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Open the link in your letter' })).toBeInTheDocument();
   });
 });
 

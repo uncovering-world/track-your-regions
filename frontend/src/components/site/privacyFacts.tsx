@@ -75,6 +75,14 @@ export const ACCOUNT_FACTS: readonly Fact[] = [
     ],
   },
   {
+    name: 'Forgotten password',
+    cells: [
+      'A hash of the link we sent you to choose a new password, and when we sent it',
+      'To know the link when you open it',
+      'Until your password changes, or 7 hours at most',
+    ],
+  },
+  {
     name: 'Google or Apple account',
     cells: [
       'The number Google or Apple knows you by, and the address of your Google picture',
@@ -154,7 +162,7 @@ export const SENT_FACTS: readonly Fact[] = [
     name: 'The mail service',
     cells: [
       'Your email and the letter itself',
-      'When you sign up, or ask for your account to be deleted',
+      'When you sign up, ask for a new password, or ask for your account to be deleted',
     ],
   },
   {

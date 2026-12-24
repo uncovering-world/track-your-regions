@@ -421,8 +421,8 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       // an address to name it in, and two paths arrive here without one.
       //
       // A world view adopted on a page that carries no place — `/verify-email`,
-      // the OAuth callback, `/admin` bouncing a non-admin — had nowhere to write
-      // itself, and all three then navigate to `/`. Arriving there is not a
+      // `/reset-password`, the OAuth callback, `/admin` bouncing a non-admin —
+      // had nowhere to write itself, and each then navigates to `/`. Arriving there is not a
       // change of world view, so nothing else would ever write it, and the
       // session would be left with nothing under the world view addressable at
       // all.

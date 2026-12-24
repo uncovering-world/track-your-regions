@@ -1,10 +1,9 @@
 /**
- * What a new password is held to, kept in one place for both forms that set
- * one: finishing a sign-up and changing a password.
+ * What a new password is held to, kept in one place for every form that sets
+ * one: finishing a sign-up, changing a password and replacing a forgotten one.
  *
- * The bounds mirror the server's schemas (`finishSignUpSchema`,
- * `changePasswordSchema` in backend `types/auth.ts`), and the mirror is not
- * decoration: a value the form lets through reaches Zod, whose rejection the
+ * The bounds mirror the server's schemas (`newPassword` in backend
+ * `types/auth.ts`), and the mirror is not decoration: a value the form lets through reaches Zod, whose rejection the
  * error handler renders as the bare string "Validation error" — the one case
  * where deferring to the server's own words yields words naming nothing a
  * person can act on.
