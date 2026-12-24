@@ -618,27 +618,39 @@ the shape through `settle_place_shapes()`, which fires it. An outline is the pla
 `hasPinSql` and `shownByPartsSql` (`backend/src/db/readerPredicates.ts`); crowding, the near-place
 searches and the distance checks measure the pin, through its GiST index `idx_experiences_pin`.
 
-**A write that moves a place places it at its commit** (`db/init/19-derived-at-commit.sql`, #3351,
+**What hangs on a row is derived at the commit of the write that changed it**
+(`db/init/19-derived-at-commit.sql`, #3351,
 [ADR-0283](../decisions/0283-the-target-models-ideas-are-taken-where-one-thing-has-several-writers-and-its-storage-is-not.md) decision 2.3).
-A new place, a changed coordinate, outline, line, pin or shape, and a place folded into another each mark
-the place in `place_ground_marks`. A place without a pin is marked by its kind records too, since it
-stands where they report it: by a record added, deleted or moved to another place, a changed point, and
-a kind that refuses the record or takes it back. The first deferred trigger of the commit runs `settle_place_ground()`:
-where the ground of every place marked lies, in every world view with geometry, and from there the
-regions each is listed in. However often a transaction moves a place before that, it is placed once.
+A writer writes its row. A trigger on the row marks what the write reaches, and the first deferred
+trigger of the commit derives for everything marked, once, however often the transaction moved it:
 
-- The same settling lists again the hand placements the transaction wrote, and those around the
-  regions whose tree it edited (`hand_placement_marks`, `experiences.md` § A hand placement moves with
-  its region), so each place's regions are written once from both.
-- No writer calls it. One that reads the regions before its commit may ask for it early, and the commit
-  then places only what moved after that.
+| A write | Marks | The commit derives |
+|---|---|---|
+| adds a place, changes its coordinate, outline, line, pin or shape, or folds it into another | the place (`place_ground_marks`, by `mark_place_ground()`) | where its ground lies in every world view with geometry, the leaves near its point, the regions it is listed in |
+| changes what a kind's record reports for a place without a pin: a record added, deleted or moved to another place, a changed point, a kind that refuses the record or takes it back | the place (`mark_place_of_record()`), which stands where its records report it | the same |
+| closes a region, or opens it again | every place whose ground lies in it or as near as a nearest leaf is looked for, and every one listed in it or asked about its border (`mark_region_ground()`, `places_around_region()`) | the same, in the region's own world view alone |
+| makes, moves, answers or takes away a hand placement, or edits a world view's tree | the place, or the region, division or branch edited (`hand_placement_marks`, `experiences.md` § A hand placement moves with its region) | what each hand placement around it lists, and the regions of its place |
+| gives a curator's answer to a pair of near places, or takes one back | nothing: a deferred trigger on the pair (`pair_answer_derives()`) | what lies within what for the two places (`experiences.md` § What lies within what) |
+
+- **`settle_place_ground()` settles the marks**, each place's regions written once from all of them.
+  One that reads the regions before its commit asks for it early: a curator's withdrawal and
+  answers about a place's regions (`curationRegionController.ts`, `handPlacements.ts`) and the
+  border ask (`borderAskAnswers.ts`), which records the leaves near the point it moved the place to.
+  The commit then places only what changed after that.
+- **No writer calls a derivation itself.** The backend lint refuses a statement that names one
+  (`PLACEMENT_CALL_RULES`, `LIES_WITHIN_CALL_RULES`, `DERIVATION_CALL_RULES` in
+  `backend/eslint.config.mjs`), but for the two that derive where no row changed or for many at once:
+  Region Assignment, which places every place of a view again (`regionAssignmentService.ts`), and the
+  near-places drain, which derives what lies within what for all it paired (`mergeProposalFinder.ts`).
+  The answers the drain gives itself derive nothing at its commit.
 - A placement that fails fails the commit, so an outline and the regions it gives are written together
   or not at all.
 - Every view's tree is shared before the first region key (`share_view_trees()`), inside the two
   functions that take those keys, so a writer and a region edit never wait for each other in a cycle
   (`backend/src/db/locks.ts`). The key of the crowding recount comes after the region keys:
   `recount_crowding()` places what the transaction moved before it takes its own.
-- A change of a region's own outline marks no place: Region Assignment places every place of the view.
+- A change of a region's own outline, or of the region above it, marks no place by its ground: Region
+  Assignment places every place of the view.
 
 ## Tile cache busting
 

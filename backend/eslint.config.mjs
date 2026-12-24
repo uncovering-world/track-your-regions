@@ -692,6 +692,37 @@ const OUTSIDE_ANSWER_RULES = [{
 }];
 
 /**
+ * A derivation of the catalogue asked by hand (ADR-0283 decision 2.3, #3351).
+ * What hangs on a row is derived by the commit of the write that changed it:
+ * the trigger on the row marks, and the commit derives once, whatever the
+ * writer. A call beside the write is work done twice, and the writer that
+ * forgets it is a stale row, so a statement naming one is refused. Two modules
+ * are left out, each of its own family: Region Assignment
+ * (`regionAssignmentService.ts`), which places a whole world view again though
+ * no row of it changed, and the near-places drain (`mergeProposalFinder.ts`),
+ * which derives what lies within what for all the places it paired at once.
+ * Read by the call's name and its bracket, in a string or a template: a
+ * comment and a message's prose may name one. A name put together from parts is
+ * out of a selector's reach.
+ */
+function derivationCallRules(names) {
+  const text = `/\\b(${names.join('|')})\\s*\\(/i`;
+  const message = 'What hangs on a row is derived at the commit of the write that changed it (ADR-0283, docs/tech/geometry-columns.md § A place\'s ground): '
+    + 'write the row and leave the derivation to its triggers. Where the same transaction reads what a place\'s regions become, ask for the commit\'s work early with settle_place_ground().';
+  return [
+    { selector: `TemplateElement[value.raw=${text}]`, message },
+    { selector: `Literal[value=${text}]`, message },
+  ];
+}
+const PLACEMENT_CALL_RULES = derivationCallRules([
+  'refresh_place_shape_regions', 'refresh_place_regions', 'refresh_place_named_regions', 'refresh_place_border_leaves',
+]);
+const LIES_WITHIN_CALL_RULES = derivationCallRules(['refresh_lies_within']);
+const DERIVATION_CALL_RULES = derivationCallRules([
+  'refresh_whole_leaves', 'recount_crowding', 'settle_shown_values', 'mark_pairing_due',
+]);
+
+/**
  * Every family of `no-restricted-syntax` entries a source file answers to, in
  * one list. ESLint's flat config replaces a rule's options block by block and
  * never merges them, so a module exempt from one family has to restate every
@@ -710,6 +741,7 @@ const SOURCE_RULE_FAMILIES = [
   VISIT_SUGGESTION_WRITE_RULES, VISIT_QUESTION_WRITE_RULES, FIND_SITE_LINK_WRITE_RULES,
   KIND_SUGGESTION_WRITE_RULES, PLANNED_KIND_ANSWER_WRITE_RULES, CURATION_LOG_WRITE_RULES, VISIT_WRITE_RULES,
   ROUTE_REGISTRY_RULES, OUTSIDE_ANSWER_RULES,
+  PLACEMENT_CALL_RULES, LIES_WITHIN_CALL_RULES, DERIVATION_CALL_RULES,
 ];
 
 /** Every family that closes a table's list of writers, for the seed, which writes them all. */
@@ -1069,9 +1101,23 @@ export default [
     },
   },
   {
-    files: ['src/controllers/experience/mergeProposalAnswers.ts', 'src/services/sync/mergeProposalFinder.ts'],
+    files: ['src/controllers/experience/mergeProposalAnswers.ts'],
     rules: {
       'no-restricted-syntax': restrictedSyntaxWithout(MERGE_PROPOSAL_WRITE_RULES),
+    },
+  },
+  // The pass that proposes, and derives what lies within what for all it paired.
+  {
+    files: ['src/services/sync/mergeProposalFinder.ts'],
+    rules: {
+      'no-restricted-syntax': restrictedSyntaxWithout(MERGE_PROPOSAL_WRITE_RULES, LIES_WITHIN_CALL_RULES),
+    },
+  },
+  // Region Assignment places a whole world view again, though no row of it changed.
+  {
+    files: ['src/services/sync/regionAssignmentService.ts'],
+    rules: {
+      'no-restricted-syntax': restrictedSyntaxWithout(PLACEMENT_CALL_RULES),
     },
   },
   {
