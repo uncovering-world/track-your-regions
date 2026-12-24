@@ -44,13 +44,12 @@ const queryClient = new QueryClient({
   },
 });
 
-/** The map screen: the header, and under it the panel and the map in all the height there is (`MainDisplay`). */
+/** The map screen: the panel and the map in all the height there is (`MainDisplay`). The site's bar is the panel's (`PanelBar`). */
 function MainContent() {
   return (
     // The dynamic viewport: on a phone `100vh` is the height with the browser's
     // bars hidden, which puts the panel's last rows under them.
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100dvh', overflow: 'hidden' }}>
-      <Header />
       <MainDisplay />
     </Box>
   );

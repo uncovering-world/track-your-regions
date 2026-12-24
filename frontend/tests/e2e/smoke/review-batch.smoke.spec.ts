@@ -15,9 +15,10 @@ async function signIn(page: Page) {
   await page.getByRole('button', { name: 'Sign In', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Sign In' })).not.toBeVisible();
 
-  // The header offers the review page once the session is a curator's; a
+  // The menu offers the review page once the session is a curator's; a
   // `goto('/review')` would reload the app and race the session's restore.
-  await page.getByRole('button', { name: 'Review' }).click();
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Review' }).click();
   await expect(page).toHaveURL(url => new URL(url).pathname === '/review');
 }
 
@@ -27,8 +28,8 @@ async function signIn(page: Page) {
  * holding, accept them all, and read the line that says what happened.
  *
  * Signing in goes through the dialog a person uses rather than the API, so the
- * spec exercises the same door, and the review page through the header's own
- * button, which appears once the session is a curator's.
+ * spec exercises the same door, and the review page through the map screen's
+ * menu, which holds it once the session is a curator's.
  */
 test.describe('Review batch @smoke', () => {
   // The one smoke spec that writes catalogue state, and a write cannot be

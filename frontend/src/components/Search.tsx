@@ -121,11 +121,11 @@ export function Search() {
   const hasResults = regionRows.length > 0 || experienceResults.length > 0;
 
   return (
-    <Paper elevation={0} sx={{ mb: 2, position: 'relative' }}>
+    <Paper elevation={0} sx={{ position: 'relative' }}>
       <TextField
         fullWidth
         size="small"
-        placeholder="Search regions and experiences..."
+        placeholder="Find a region or a place"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         InputProps={{

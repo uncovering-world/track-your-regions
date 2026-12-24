@@ -35,7 +35,7 @@ export function ListTabs({ label, tabs, value, onChange, id }: ListTabsProps) {
   };
 
   return (
-    <Box role="tablist" aria-label={label} onKeyDown={move} sx={{ display: 'flex', flexShrink: 0, borderBottom: 1, borderColor: 'divider' }}>
+    <Box role="tablist" aria-label={label} onKeyDown={move} sx={{ display: 'flex', flexShrink: 0, px: { xs: 0.5, sm: 1.5 }, borderBottom: 1, borderColor: 'divider' }}>
       {tabs.map(tab => {
         const chosen = tab.value === value;
         return (
@@ -48,7 +48,7 @@ export function ListTabs({ label, tabs, value, onChange, id }: ListTabsProps) {
             tabIndex={chosen ? 0 : -1}
             onClick={() => onChange(tab.value)}
             sx={{
-              flex: 1, minHeight: 44, px: 1.5, whiteSpace: 'nowrap', typography: 'button', fontSize: '1rem', textTransform: 'none',
+              minHeight: 44, px: 1.5, whiteSpace: 'nowrap', typography: 'button', fontSize: '1rem', textTransform: 'none',
               color: chosen ? 'primary.main' : 'text.secondary',
               boxShadow: theme => (chosen ? `inset 0 -2px ${theme.palette.primary.main}` : 'none'),
             }}

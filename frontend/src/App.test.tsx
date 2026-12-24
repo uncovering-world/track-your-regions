@@ -57,11 +57,15 @@ vi.mock('./api/fetchUtils', () => ({
 import App from './App';
 
 describe('App shell', () => {
+  afterEach(() => { window.history.replaceState(null, '', '/'); });
+
   it('mounts and renders the shell chrome', async () => {
+    window.history.replaceState(null, '', '/privacy');
     render(<App />);
 
     // The header is rendered by the real component tree, so reaching it proves
-    // BrowserRouter, the theme and both context providers all composed.
+    // BrowserRouter, the theme and both context providers all composed. The map
+    // screen has none: its bar is the panel's.
     expect(await screen.findByText('Track Your Regions')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Map' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Discover' })).toBeInTheDocument();
@@ -123,12 +127,6 @@ describe('a page whose code could not be loaded', () => {
 describe('the view the header underlines', () => {
   afterEach(() => { window.history.replaceState(null, '', '/'); });
   const underlinedViews = () => ['Map', 'Discover'].filter(name => getComputedStyle(screen.getByRole('button', { name })).borderBottomStyle === 'solid');
-
-  it('is the map on /', async () => {
-    render(<App />);
-    await screen.findByTestId('main-display');
-    expect(underlinedViews()).toEqual(['Map']);
-  });
 
   it.each([
     ['/discover', ['Discover']],
