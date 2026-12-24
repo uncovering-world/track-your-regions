@@ -1,0 +1,182 @@
+/**
+ * Whom a house is given to once its article is asked whether it means the
+ * person or a namesake (ADR-0317). The places and the people are real ones of
+ * the preview of 2026-12-24; the openings are cut short.
+ */
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ListedPerson } from '../../famousPeople/people.js';
+import { askJevChoices, JEV_MODEL, jevConfigured, type JevChoiceAsked } from '../../jev/jevClient.js';
+import type { UnreadWhy } from '../../jev/askPairs.js';
+import type { WhoTheyWere } from '../places/whoTheyWere.js';
+import type { ArticleLives, HomePlace } from './choice.js';
+import { chooseCheckedHomes } from './namesakes.js';
+import type { AskedHomeActs, HomeReadingStore } from './readingStore.js';
+
+vi.mock('../../jev/jevClient.js', async importOriginal => ({
+  ...await importOriginal<typeof import('../../jev/jevClient.js')>(), jevConfigured: vi.fn(), askJevChoices: vi.fn(),
+}));
+vi.mock('../../../db/index.js', () => ({ pool: {} }));
+
+const [PRINCE, WILLIAM_IV, GAGARIN, VICTORIA, FREDERICK_WILLIAM_IV] = ['Q7542', 'Q130822', 'Q7327', 'Q9439', 'Q57180'];
+const LISTED = new Map<string, ListedPerson>([
+  [PRINCE, { wikidata: PRINCE, name: 'Prince', list: 'world' }],
+  [WILLIAM_IV, { wikidata: WILLIAM_IV, name: 'William IV', list: 'world' }],
+  [GAGARIN, { wikidata: GAGARIN, name: 'Yuri Gagarin', list: 'world' }],
+  [VICTORIA, { wikidata: VICTORIA, name: 'Queen Victoria', list: 'world' }],
+]);
+const WORDS: Record<string, string> = {
+  [PRINCE]: 'American musician (1958–2016)', [WILLIAM_IV]: 'King of the United Kingdom and Hanover (1765–1837)',
+  [GAGARIN]: 'Soviet cosmonaut (1934–1968)', [VICTORIA]: 'Queen of the United Kingdom (1819–1901)',
+  [FREDERICK_WILLIAM_IV]: 'King of Prussia (1795–1861)',
+};
+const ARTICLES = {
+  Kensington: { place: 'Kensington Palace', text: 'Queen Victoria was born here in 1819. Diana, Princess of Wales, lived here; Prince Philip did too.' },
+  Paisley: { place: 'Paisley Park', text: 'The estate where Prince lived from 1987 until he died there in 2016.' },
+  Sanssouci: { place: 'Sanssouci', text: 'Built for Frederick the Great. Frederick William IV lived here from 1840.' },
+  Clarence: { place: 'Clarence House', text: 'Built in 1827 for the Duke of Clarence, the future king William IV, who lived here.' },
+  Gagarin: { place: 'Gagarin museum', text: 'The house where Yuri Gagarin lived as a boy.' },
+};
+type Name = keyof typeof ARTICLES;
+/** The person and the article that speak of a namesake, as Jev reads them. */
+const NAMESAKES: Array<[string, string]> = [['Prince', 'Kensington Palace'], ['William IV', 'Sanssouci']];
+
+const place = (item: Name, more: Partial<HomePlace> = {}): HomePlace => ({
+  item, titles: Object.fromEntries(['enwiki', 'dewiki', 'frwiki'].map(wiki => [wiki, ARTICLES[item].place])), tomb: false, museum: false, statements: [], ...more,
+});
+const says = (item: Name, ...people: Array<[person: string, name: string]>): [string, ArticleLives] =>
+  [item, people.map(([person, name]) => ({ person, name, article: ARTICLES[item] }))];
+
+const kept: AskedHomeActs[] = [];
+const asked = () => vi.mocked(askJevChoices).mock.calls.map(([state]) => `${state.person} at ${state.place}`).sort();
+const store: HomeReadingStore = {
+  kept: async () => [], keep: async () => undefined,
+  keptActs: async () => kept.flatMap(({ person, key, reading }) => (reading ? [{ person, key, reading }] : [])),
+  keepActs: async (row) => { kept.push(row); },
+};
+const describedBy = (words: Record<string, string>) => vi.fn(async (people: readonly string[]) =>
+  new Map(people.map((person): [string, WhoTheyWere] => [person, { articleUrl: null, description: words[person] ?? null }])));
+
+async function choose(
+  places: HomePlace[], read: Array<[string, ArticleLives]>,
+  { held = [], words = WORDS, unread = null }: { held?: string[]; words?: Record<string, string>; unread?: UnreadWhy | null } = {},
+) {
+  const homes = { read: new Map(read), listed: LISTED, held: new Map(held.map(item => [item, [PRINCE]])), unknown: new Set<string>(), why: unread };
+  const { chosen, standing, ...rest } = await chooseCheckedHomes(places, homes, { store, whoTheyWere: describedBy(words) });
+  return { ...rest, whose: Object.fromEntries(chosen.map(home => [home.place.item, home.lives.map(({ name }) => name)])), standing: standing.map(({ item }) => item) };
+}
+
+/** Answers as the articles above read: a namesake where one stands, and that they lived there. */
+const answering = (confidence = 0.9) => async (state: Record<string, unknown>, questions: Record<string, JevChoiceAsked>) => {
+  const another = NAMESAKES.some(([name, title]) => name === state.person && title === state.place);
+  const choiceOf = (key: string) => {
+    if (key === 'whom') return another ? 'another' : 'them';
+    if (['from', 'until'].includes(key)) return 'none';
+    return key === 'lived' ? 'yes' : 'no';
+  };
+  return {
+    answers: Object.fromEntries(Object.keys(questions).map(key => [key, { choice: choiceOf(key), confidence, probabilities: {} }])),
+    model: JEV_MODEL, inputTokens: 1200,
+  };
+};
+
+beforeEach(() => {
+  kept.length = 0;
+  vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  vi.mocked(jevConfigured).mockReturnValue(true);
+  vi.mocked(askJevChoices).mockImplementation(answering());
+});
+afterEach(() => { vi.resetAllMocks(); vi.restoreAllMocks(); });
+
+describe('a namesake at a house (ADR-0317)', () => {
+  it('keeps the musician Prince out of Kensington Palace and in at Paisley Park', async () => {
+    const { whose, namesakes, acts, who } = await choose(
+      [place('Kensington'), place('Paisley')],
+      [says('Kensington', [PRINCE, 'Prince'], [VICTORIA, 'Queen Victoria']), says('Paisley', [PRINCE, 'Prince'])],
+    );
+    expect(whose).toEqual({ Kensington: ['Queen Victoria'], Paisley: ['Prince'] });
+    expect(namesakes).toBe(1);
+    expect(acts.size).toBe(3);
+    expect(who.get(PRINCE)?.description).toBe('American musician (1958–2016)');
+  });
+
+  it('gives the house to somebody on no list where the listed one was a namesake, and asks what they did there', async () => {
+    const { whose } = await choose(
+      [place('Sanssouci'), place('Clarence')],
+      [says('Sanssouci', [WILLIAM_IV, 'William IV'], [FREDERICK_WILLIAM_IV, 'Frederick William IV']), says('Clarence', [WILLIAM_IV, 'William IV'])],
+    );
+    expect(whose).toEqual({ Sanssouci: ['Frederick William IV'], Clarence: ['William IV'] });
+    // In a turn of its own: nobody else is asked about while a listed person stands.
+    expect(asked()).toEqual(['Frederick William IV at Sanssouci', 'William IV at Clarence House', 'William IV at Sanssouci']);
+  });
+
+  it('gives it to nobody on no list where fewer than three Wikipedias write about it', async () => {
+    const read = [says('Sanssouci', [WILLIAM_IV, 'William IV'], [FREDERICK_WILLIAM_IV, 'Frederick William IV'])];
+    expect((await choose([place('Sanssouci', { titles: { enwiki: 'Sanssouci' } })], read)).whose).toEqual({});
+  });
+
+  it('lets a held house go whose only person was a namesake', async () => {
+    expect(await choose([place('Kensington')], [says('Kensington', [PRINCE, 'Prince'])], { held: ['Kensington'] }))
+      .toMatchObject({ whose: {}, standing: [], waiting: 0, namesakes: 1 });
+  });
+
+  it('keeps Gagarin at the museum whose article does not link him', async () => {
+    expect((await choose([place('Gagarin')], [says('Gagarin', [GAGARIN, 'Yuri Gagarin'])])).whose).toEqual({ Gagarin: ['Yuri Gagarin'] });
+  });
+
+  it('takes nobody for a namesake whose own statement names the house', async () => {
+    const statements = [{ person: PRINCE, act: 'lived' as const, statement: `${PRINCE}$1` }];
+    expect(await choose([place('Kensington', { statements })], [says('Kensington', [PRINCE, 'Prince'])]))
+      .toMatchObject({ whose: { Kensington: ['Prince'] }, namesakes: 0 });
+  });
+
+  it('asks nothing of a person a statement alone brings', async () => {
+    const statements = [{ person: PRINCE, act: 'lived' as const, statement: `${PRINCE}$1` }];
+    expect(await choose([place('Paisley', { statements })], [])).toMatchObject({ whose: { Paisley: ['Prince'] }, actsUnread: 0, why: null });
+    expect(askJevChoices).not.toHaveBeenCalled();
+  });
+
+  it('believes no answer less sure than the bar', async () => {
+    vi.mocked(askJevChoices).mockImplementation(answering(0.59));
+    expect((await choose([place('Kensington')], [says('Kensington', [PRINCE, 'Prince'])])).whose).toEqual({ Kensington: ['Prince'] });
+  });
+});
+
+describe('a house whose people could not be checked', () => {
+  const read = [says('Kensington', [PRINCE, 'Prince']), says('Paisley', [PRINCE, 'Prince'])];
+  const both = [place('Kensington'), place('Paisley')];
+
+  it('waits where it is new and stands where it is held, and is never read as a no', async () => {
+    vi.mocked(askJevChoices).mockRejectedValue(new Error('Jev answered 500'));
+    expect(await choose(both, read, { held: ['Paisley'] })).toMatchObject({ whose: {}, standing: ['Paisley'], waiting: 1, why: 'failed' });
+  });
+
+  it('enters all the same where the person\'s own statement names it, and says their acts were not read', async () => {
+    vi.mocked(askJevChoices).mockRejectedValue(new Error('Jev answered 500'));
+    const statements = [{ person: PRINCE, act: 'lived' as const, statement: `${PRINCE}$1` }];
+    expect(await choose([place('Paisley', { statements })], [read[1]])).toMatchObject({ whose: { Paisley: ['Prince'] }, waiting: 0, actsUnread: 1 });
+  });
+
+  it('is given to the others where it is new, and stands whole where it is held', async () => {
+    vi.mocked(askJevChoices).mockImplementation(async (state, questions) => {
+      if (state.person === 'Prince') throw new Error('Jev answered 500');
+      return answering()(state, questions);
+    });
+    const said = [says('Kensington', [PRINCE, 'Prince'], [VICTORIA, 'Queen Victoria'])];
+    expect(await choose([both[0]], said)).toMatchObject({ whose: { Kensington: ['Queen Victoria'] }, standing: [], waiting: 0, why: 'failed' });
+    expect(await choose([both[0]], said, { held: ['Kensington'] })).toMatchObject({ whose: {}, standing: ['Kensington'], waiting: 0 });
+  });
+
+  it('gives why the articles were left unread where every person is checked', async () => {
+    expect((await choose(both, read, { unread: 'failed' })).why).toBe('failed');
+  });
+
+  it('enters where nothing is known of who the person was, and is checked once something is', async () => {
+    const once = await choose([both[0]], [read[0]], { words: {} });
+    expect(once).toMatchObject({ whose: { Kensington: ['Prince'] }, namesakes: 0, why: null });
+    expect(vi.mocked(askJevChoices).mock.calls[0][1]).not.toHaveProperty('whom');
+    expect(await choose([both[0]], [read[0]])).toMatchObject({ whose: {}, namesakes: 1 });
+    // Known by now, so nothing is asked a third time.
+    await choose([both[0]], [read[0]]);
+    expect(askJevChoices).toHaveBeenCalledTimes(2);
+  });
+});

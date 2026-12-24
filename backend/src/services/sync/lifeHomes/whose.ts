@@ -34,6 +34,7 @@ export interface WhoseHomes {
   articles: number;
   /** Linked items the Wikidata copy does not hold and no list names, which nobody was asked about. */
   unknown: ReadonlySet<string>;
+  /** Why anybody was left unread: the latest cause, so the limit that ended the asking and not a call that failed before it. */
   why: UnreadWhy | null;
 }
 
@@ -162,5 +163,5 @@ export async function whoseHomes(places: readonly HomePlace[], options: WhoseOpt
     ...jev, ...asking('the articles say further', onPhase),
   }, read);
   if (jev.isCancelled?.()) throw new Error('Sync cancelled');
-  return { read, articles: articles.size, unknown: whose.unknown, why: why ?? furtherWhy };
+  return { read, articles: articles.size, unknown: whose.unknown, why: furtherWhy ?? why };
 }

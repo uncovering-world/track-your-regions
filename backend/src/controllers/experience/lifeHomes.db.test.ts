@@ -82,7 +82,10 @@ async function answerByWord({ state }: JevChoiceQuestion) {
   return { choice, confidence: 0.9, probabilities: { [choice]: 0.9 }, model: JEV_MODEL, inputTokens: 600 };
 }
 
-/** A yes to each act the text holds the word of, and no year. */
+/** The people an article means somebody else by, as "Prince at Kensington Palace". */
+const namesakes = new Set<string>();
+
+/** A yes to each act the text holds the word of, no year, and a namesake where one is set. */
 async function actsByWord(state: Record<string, unknown>, questions: Record<string, JevChoiceAsked>) {
   // An article's own question: of each person it names, whether the place was part of their life.
   if (state.people) {
@@ -92,7 +95,8 @@ async function actsByWord(state: Record<string, unknown>, questions: Record<stri
   const answers = Object.fromEntries(Object.keys(questions).map((key) => {
     // By the whole word: "studied" holds "died".
     const said = textOf(state).split(/\W+/).includes(key) ? 'yes' : 'no';
-    const choice = ['from', 'until'].includes(key) ? 'none' : said;
+    const whom = namesakes.has(`${state.person} at ${state.place}`) ? 'another' : 'them';
+    const choice = { from: 'none', until: 'none', whom }[key] ?? said;
     return [key, { choice, confidence: 0.9, probabilities: { [choice]: 0.9 } }];
   }));
   return { answers, model: JEV_MODEL, inputTokens: 1180 };
@@ -219,6 +223,7 @@ beforeEach(async () => {
   vi.mocked(askJevChoice).mockReset().mockImplementation(answerByWord);
   vi.mocked(askJevChoices).mockReset().mockImplementation(actsByWord);
   vi.mocked(buildingsOfLives).mockReset().mockResolvedValue(new Map());
+  namesakes.clear();
   await clearPlaces();
   await subsetOf(HOUSES);
 });
@@ -364,6 +369,48 @@ describe("a run of famous people's houses (ADR-0293)", () => {
     await keepOutUnderLock(house.experience_id, adminId, null, { membershipId: house.id, reasonCode: 'not-worth-a-visit' });
     await runHomes();
     expect((await kindHolds())[KLUSHINO].admission).toBe('refused');
+  });
+});
+
+describe('a namesake at a house (ADR-0317)', () => {
+  const [KENSINGTON, PAISLEY] = ['Q207385', 'Q2380643'];
+  const [PRINCE, VICTORIA] = ['Q7542', 'Q9439'];
+  const at = { words: 'royal residence', lat: 51.505, lon: -0.188 };
+  const RESIDENCES: House[] = [
+    { ...at, item: KENSINGTON, label: 'Kensington Palace', titles: { enwiki: 'Kensington Palace', dewiki: 'Kensington Palace', frwiki: 'Palais de Kensington' }, opening: 'The home of the Prince Regent, where Queen Victoria was born and lived.' },
+    { item: PAISLEY, label: 'Paisley Park', words: 'estate in Minnesota', lat: 44.8615, lon: -93.5605, titles: { enwiki: 'Paisley Park', dewiki: 'Paisley Park', frwiki: 'Paisley Park' }, opening: 'The estate where the musician Prince lived and died in 2016.' },
+  ];
+  const sayWho = () => pool.query(
+    `INSERT INTO wikidata_labels (id, language, label, description) VALUES
+       ($1, 'en', 'Prince', 'American musician (1958–2016)'), ($2, 'en', 'Victoria', 'Queen of the United Kingdom (1819–1901)')`, [PRINCE, VICTORIA],
+  );
+  const peopleAt = async (item: string) => (await pool.query<{ item: string }>(
+    `SELECT s.item FROM experience_subjects s JOIN source_records m ON m.experience_id = s.experience_id
+      WHERE m.external_id = $1 AND s.line = 'commemorates' ORDER BY s.item`, [item],
+  )).rows.map(row => row.item);
+
+  it('gives Kensington Palace to Queen Victoria alone and Paisley Park to Prince, and asks no more the second time', async () => {
+    await subsetOf(RESIDENCES);
+    await sayWho();
+    namesakes.add('Prince at Kensington Palace');
+    expect(await runHomes()).toMatch(/2 created.*\. Times an article meant somebody else of a person's name: 1/);
+    expect([await peopleAt(KENSINGTON), await peopleAt(PAISLEY)]).toEqual([[VICTORIA], [PRINCE]]);
+    const asked = vi.mocked(askJevChoices).mock.calls;
+    expect(asked.find(([state]) => state.person === 'Prince')?.[0]).toMatchObject({ who: 'American musician (1958–2016)' });
+    // From the answers kept.
+    expect(await runHomes()).toMatch(/0 created, 0 updated, 2 unchanged.*somebody else of a person's name: 1/);
+  });
+
+  it('takes off a house held for a namesake alone, and one asked about before anything said who the person was', async () => {
+    await subsetOf([{ ...RESIDENCES[0], opening: 'The home where the Prince Regent lived.' }, RESIDENCES[1]]);
+    await runHomes();
+    expect(await peopleAt(KENSINGTON)).toEqual([PRINCE]);
+    await sayWho();
+    namesakes.add('Prince at Kensington Palace');
+    await runHomes();
+    const { [KENSINGTON]: left, [PAISLEY]: stays } = await kindHolds();
+    expect(left.admission).not.toBe('admitted');
+    expect(stays.admission).toBe('admitted');
   });
 });
 

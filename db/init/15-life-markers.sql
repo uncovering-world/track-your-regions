@@ -254,7 +254,8 @@ ALTER TABLE workbench.life_home_readings ADD CONSTRAINT life_home_readings_readi
 CREATE INDEX IF NOT EXISTS life_home_readings_person ON workbench.life_home_readings (person, asked_at DESC);
 
 -- What Jev read a person did at the house, for a pair life_home_readings holds as life: which of the
--- five acts the article says of them there, and in which years. One row per call, as life_act_readings
+-- five acts the article says of them there, and in which years, and, in answers under whom, whether
+-- it means that person or a namesake (ADR-0317). One row per call, as life_act_readings
 -- holds a marker's; an article speaks of the house itself, so nothing here is near it. Writer and
 -- reader: services/sync/lifeHomes/readingStore.ts; services/jev/jevSpend.ts sums what the calls cost.
 CREATE TABLE IF NOT EXISTS workbench.life_home_act_readings (

@@ -311,15 +311,15 @@ export function lifeHomesSentence(tally: LifeHomesTally | undefined): string {
   const read = `. Articles read of places that may be a home: ${tally.articles}`;
   const standing = tally.standing === 0 ? '' : `. Houses left as they are, as this run could not tell whose they were: ${tally.standing}`;
   const why = tally.why === null ? '' : `, as ${UNREAD_AS[tally.why]}`;
-  // The reason stands with the new places it left unread, and by itself where there are none.
-  const alone = why === '' || tally.waiting > 0 ? '' : `. Articles left unread${why}`;
+  // The reason stands with what it left for the next run, and by itself where that is nothing.
+  const alone = why === '' || tally.waiting + tally.actsUnread > 0 ? '' : `. Articles left unread${why}`;
   const waiting = tally.waiting === 0 ? '' : `. New places left unread${why}: ${tally.waiting}, which the next run reads`;
   const noArticle = tally.noArticle === 0 ? '' : `. New places whose article the copy does not hold: ${tally.noArticle}. `
     + 'They wait for a newer copy';
-  const acts = tally.actsWhy === null ? '' : `. What the people did at the houses left unread, as ${UNREAD_AS[tally.actsWhy]}: `
-    + `${tally.actsUnread}, which the next run reads`;
+  const acts = tally.actsUnread === 0 ? '' : `. What the people did at the houses left unread${why}: ${tally.actsUnread}, which the next run reads`;
+  const namesakes = tally.namesakes === 0 ? '' : `. Times an article meant somebody else of a person's name: ${tally.namesakes}`;
   const unknown = tally.unknown === 0 ? '' : `. Linked articles not asked about, as the Wikidata copy does not hold them: ${tally.unknown}`;
-  return `${read}${unknown}${studiedSentence(tally.studied)}${standing}${alone}${waiting}${noArticle}${acts}`;
+  return `${read}${unknown}${namesakes}${studiedSentence(tally.studied)}${standing}${alone}${waiting}${noArticle}${acts}`;
 }
 
 export async function recordSyncFailure(

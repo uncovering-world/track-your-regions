@@ -458,7 +458,8 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
   visit reading and a kind reading, the kind reading with the catalogue's kinds and the coverage
   register's planned place kinds and their definitions. For Famous people's markers, a person's name
   and up to 900 characters of a marker's inscription as OpenStreetMap holds it; for Famous people's
-  houses, a person's name and up to 4,000 characters of the house's Wikipedia article. No user's data.
+  houses, a person's name, Wikidata's English description of them and up to 4,000 characters of the
+  house's Wikipedia article. No user's data.
 - *Rules:* the [Master Customer Agreement](https://typesafe.ai/legal/mca) and the acceptable use
   policy, updated 2026-09-23:
   - the customer holds the rights to what it sends;
@@ -480,8 +481,10 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
   decision 3), in one call an article that asks of everybody it names. At 0.5 the rule lets in 28 of the 42
   homes among 120 places read by hand and 11 of the other 78, three of which are homes too; 13 of the 14 left
   out are known to one or two Wikipedias and belong to nobody on the lists. Its first run is estimated at 8,400
-  calls of some 950 tokens (2026-12-23, scaled from 162 places), and one more call for each person admitted; a
-  later run asks only of a text that changed. A
+  calls of some 950 tokens (2026-12-23, scaled from 162 places), and one more call for each person admitted; the
+  first preview made 17,682 calls in all, for 0.98 US dollars at the full price (2026-12-24). A
+  later run asks only of a text that changed. The second call asks too whether the article means that person or a
+  namesake (ADR-0317). A
   curator decides on every other reading (ADR-0087) but three kinds: the *Find component items* pass, and the same search after a World Heritage run
   and after each new Wikidata copy unless AI Settings turns those off (#3138), records a component
   candidate read as the same place at 0.9 or more (ADR-0264). Its output was evaluated independently

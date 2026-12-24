@@ -7055,8 +7055,27 @@ code `famous-life` with the people and their list, `none` where nobody is on one
 badge. A held house whose article went unread is left as it is, and a new one waits for the next run, as a
 marker does; the closing line counts both and says why.
 
+**Whether the article means them** (`chooseCheckedHomes` in `namesakes.ts`,
+[ADR-0317](../decisions/0317-a-house-is-given-to-a-person-only-where-its-article-means-them-and-no-namesake.md)). A listed person is found by
+their name, and the first question gives the name alone, so it lets the musician Prince into the palaces of princes and the
+emperor Augustus into the house of a Dr. Julius Augustus Davies. The call about what each admitted person did there is told who they
+were, in Wikidata's words (`whoTheyWere`: "American musician (1958–2016)"), and asks too whether the text speaks of them or of
+somebody else of the name. *Somebody else* at 0.6 or more (`NAMESAKE_AT`) takes the house from them. The bar is laid
+over the kept answer, so moving it asks nothing again.
+
+- The house then goes to whoever else it was read for, by the rule of `chooseHomes`, and they are asked the same.
+  Where nobody is left it is no home, and a held one leaves by the ordinary sweep, under the sweep's own guards.
+- Somebody whose own statement names the house is no namesake.
+- An answer that did not come is neither a yes nor a no: a held house stands as it is, and a new one is given to the
+  others it was read for, or waits where there are none. One whose person a statement names enters all the same,
+  and the closing line counts them.
+- Of somebody Wikidata has no words about, only what they did there is asked, and the article is taken to mean them.
+  Whether it does is asked once a later copy has words. On 2026-12-24 it had them for all 1,269 people of the preview's houses, with the years for 1,177.
+
+The closing line says how many times an article meant somebody else.
+
 **What they did there** (`readHomeActs`, `services/jev/homeActsQuestion.ts`) is the markers' question asked
-of the article that admitted the person: the five acts, and the first and last year among those the text
+in the same call: the five acts, and the first and last year among those the text
 writes. It asks of nothing near, since the place is the house. An act a person's statement names counts
 too. The answers are rows of `workbench.life_home_act_readings`. A house where the people only studied is left
 out as a marker is (`withoutStudies`, ADR-0294 decision 6), unless it is the museum of one of them

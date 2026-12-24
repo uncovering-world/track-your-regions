@@ -10,7 +10,7 @@
 import { pool } from '../../../db/index.js';
 import type { CheckValue, LifeHomeActReadingsRow, LifeHomeReadingsRow } from '../../../db/schema.generated.js';
 import type { HomeReading } from '../../jev/homeQuestion.js';
-import type { ActsReading } from '../../jev/actsQuestion.js';
+import { namesakeOf, WHOM, type HomeActsReading } from '../../jev/homeActsQuestion.js';
 import type { JevChoiceOutcome } from '../../jev/jevClient.js';
 
 /** One person asked about in a call, and one text. */
@@ -34,12 +34,12 @@ export interface AskedHome extends Asked {
 
 /** A call's answers as they are kept; `reading` is null where the client refused one of them. */
 export interface AskedHomeActs extends Asked {
-  reading: ActsReading | null;
+  reading: HomeActsReading | null;
   answers: Record<string, JevChoiceOutcome>;
 }
 
 export interface KeptHome { person: string; key: string; reading: HomeReading; confidence: number }
-export interface KeptHomeActs { person: string; key: string; reading: ActsReading }
+export interface KeptHomeActs { person: string; key: string; reading: HomeActsReading }
 
 export interface HomeReadingStore {
   /** The newest reading of each text about `people`, as this version of the question was answered by this model. */
@@ -51,7 +51,7 @@ export interface HomeReadingStore {
 
 type HomeRow = Pick<LifeHomeReadingsRow, 'person' | 'text_sha256' | 'confidence'> & { reading: HomeReading };
 type ActsRow = Pick<LifeHomeActReadingsRow, 'person' | 'text_sha256' | 'from_year' | 'until_year'>
-  & { acts: CheckValue<'life_home_act_readings', 'acts'>[] };
+  & { acts: CheckValue<'life_home_act_readings', 'acts'>[]; whom: JevChoiceOutcome | null };
 
 export const databaseHomeReadings: HomeReadingStore = {
   async kept(people, question, model) {
@@ -74,15 +74,16 @@ export const databaseHomeReadings: HomeReadingStore = {
   },
   async keptActs(people, question, model) {
     const { rows } = await pool.query<ActsRow>(
-      `SELECT DISTINCT ON (person, text_sha256) person, text_sha256, acts, from_year, until_year
+      `SELECT DISTINCT ON (person, text_sha256) person, text_sha256, acts, from_year, until_year, answers->$4::text AS whom
          FROM life_home_act_readings
         WHERE person = ANY($1::text[]) AND question = $2 AND model = $3 AND acts IS NOT NULL
         ORDER BY person, text_sha256, asked_at DESC, id DESC`,
-      [people, question, model],
+      [people, question, model, WHOM],
     );
     // An article is of the house itself, so nothing it says is of somewhere near.
     return rows.map(row => ({
-      person: row.person, key: row.text_sha256, reading: { acts: row.acts, near: false, fromYear: row.from_year, untilYear: row.until_year },
+      person: row.person, key: row.text_sha256,
+      reading: { acts: row.acts, near: false, fromYear: row.from_year, untilYear: row.until_year, namesake: namesakeOf(row.whom) },
     }));
   },
   async keepActs(asked) {

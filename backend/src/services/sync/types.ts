@@ -213,8 +213,10 @@ export interface LifeHomesTally {
   articles: number;
   /** Held houses left as they are, unread. */
   standing: number;
-  /** New places Jev did not answer of, left for the next run. */
+  /** New places Jev did not answer of, left for the next run: whose home they were, or whether the article means that person. */
   waiting: number;
+  /** How many times a person was refused a house whose article means somebody else of their name (ADR-0317). */
+  namesakes: number;
   /** Houses left out because the person only studied there (ADR-0294). */
   studied: number;
   /** New places whose article the copy does not hold, left for a build of it that does. */
@@ -222,11 +224,9 @@ export interface LifeHomesTally {
   /** Linked items the Wikidata copy does not hold, which nobody was asked about. */
   unknown: number;
   /** Why Jev left any unread; null where it answered of every person. */
-  why: LifeMarkersTally['why'];
-  /** People of the houses written of whom it was not read what they did there. */
+  why: UnreadWhy | null;
+  /** People of the houses written, there by their own statement, of whom the article was not read for what they did. */
   actsUnread: number;
-  /** Why any was; null where every one was read. */
-  actsWhy: LifeMarkersTally['why'];
 }
 
 /** When each of the place pass's shared steps a dry run read back was kept, and the builds its key names. */
