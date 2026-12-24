@@ -1,4 +1,4 @@
-/** The bar of the map's panel: the site's other pages behind one button, and who sees which. */
+/** The bar of the map's panel: the theme for everybody, and a menu for whoever has another page to go to. */
 
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -25,16 +25,17 @@ describe('PanelBar', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Track Your Regions' })).toBeInTheDocument();
   });
 
-  it('changes the theme', () => {
-    openMenu();
-    expect(screen.getAllByRole('menuitem').map(item => item.textContent)).toEqual(['Dark theme']);
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Dark theme' }));
+  it('changes the theme by one button for a traveller, who has no menu', () => {
+    render(<PanelBar />);
+    fireEvent.click(screen.getByRole('button', { name: 'Dark theme' }));
     expect(held.toggleMode).toHaveBeenCalledOnce();
+    expect(screen.queryByRole('button', { name: 'Menu' })).toBeNull();
   });
 
-  it('leads a curator to the review queue', () => {
+  it('leads a curator to the review queue, from the menu that holds the theme too', () => {
     held.isCurator = true;
     openMenu();
+    expect(screen.getAllByRole('menuitem').map(item => item.textContent)).toEqual(['Review', 'Dark theme']);
     fireEvent.click(screen.getByRole('menuitem', { name: 'Review' }));
     expect(held.navigate).toHaveBeenCalledWith('/review');
   });

@@ -528,7 +528,7 @@ its two tabs, the list, and a foot with the site's own pages. At the top of the 
 
 **A map that could not be read says so.** Where the world views do not arrive, `MainDisplay` draws `RegionsFailedNote` under the header; the setup steps are for a server that answered with none.
 
-**The site's bar is the panel's** (`PanelBar`): a menu, the search and the traveller's account. The menu goes to the review page, for a curator, and changes the theme. The bar stays over an open place. The other pages, and the map screen of a catalogue with no world view (`SetupInstructions`), have `Header` across the window.
+**The site's bar is the panel's** (`PanelBar`): the search, the theme and the traveller's account. A curator has a menu before the search instead of the theme's button, with the review page and the theme in it. The bar stays over an open place. The other pages, and the map screen of a catalogue with no world view (`SetupInstructions`), have `Header` across the window.
 
 **The two tabs are the region's two lists**, *Regions* (`RegionList`) and *Places* (`PlacesTab`), in one place. A card in the address opens on *Places*, and so does a link that names a kind. With one kind chosen, each row of *Regions* says how many places of it the region holds (`useKindCounts`); with every kind there is no number, since a place of two kinds is counted in each. The tab is the reader's: it stays as they go from Italy to Toscana, and the whole world lists its regions only. The map draws the regions under *Regions* and the places under *Places* (`isExploring`).
 

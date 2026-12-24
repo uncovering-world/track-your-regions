@@ -394,7 +394,7 @@ components/
 ├── MainDisplay.tsx           ← shell: map + navigation
 ├── RegionMapVT.tsx           ← map rendering (uses extracted hooks)
 ├── MapPanel.tsx              ← the panel beside the map: its bar, the region, its two lists
-├── PanelBar.tsx              ← the site's menu, the search and the account, on the map screen
+├── PanelBar.tsx              ← the search, the theme and the account, on the map screen; a curator's menu
 ├── ExperienceList.tsx        ← a region's places: one windowed list
 ├── ExperienceList/           ← its rows, what narrows it, and the open card's lists
 │   ├── wallRows.ts           ← which rows the list has, and in what order
