@@ -202,8 +202,13 @@ export function waitingFor(pr) {
   return running.length ? `running: ${running.join(', ')}` : `the review summary (merge state ${pr.mergeStateStatus.toLowerCase()})`;
 }
 
-export function read(number) {
-  const out = execFileSync('gh', ['api', 'graphql', '-F', `n=${number}`, '-f', `query=${QUERY}`, '--jq', '.data.repository.pullRequest'],
+/** gh's arguments for the one read `assess()` needs. */
+export function readArgs(number) {
+  return ['api', 'graphql', '-F', `n=${number}`, '-f', `query=${QUERY}`, '--jq', '.data.repository.pullRequest'];
+}
+
+function read(number) {
+  const out = execFileSync('gh', readArgs(number),
     { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
   return JSON.parse(out);
 }

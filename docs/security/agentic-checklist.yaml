@@ -11,7 +11,7 @@
 meta:
   standard: "OWASP Top 10 for Agentic Applications 2026"
   last_audit: "2026-12-08"
-  last_update: "2026-12-22, #1505"
+  last_update: "2026-12-24, #3554"
   report: agentic-top10-2026-12.md
   result: "30 rows: 21 pass, 2 partial, 6 fail, 1 n/a. Every partial and fail names its issue. The App token's contents: read narrowing (A1, A2 ASI03) narrows contents alone; the PR reviewer's tool audit fails a run whose token may write contents (#2897). Both reviewers reach their pull request through review-pr, bound to it, and no command either is given lets a --jq expression that names the environment reach gh (#2917)."
 
@@ -68,7 +68,7 @@ items:
       notes: "A Bash list of review-pr alone, which views, diffs and comments on its own PR in this repository (#2917); the git wrappers, the shell's grep and rg, and the raw gh pr, gh issue and gh api forms denied."
     A3_coding_sessions:
       status: fail
-      notes: "No permission model is tracked: the allow list sits in the gitignored settings.local.json (Bash(gh pr *) covers gh pr merge, and scripts/pr-enqueue.sh, which merges through the merge queue, is a GraphQL mutation no tracked rule names) and auto mode decides the rest. The project's helper definitions (.claude/agents/) narrow the roles that only read: change-reviewer is given no Edit or Write tool, though its Bash runs under the session's rules like the others', and plain-reader, which reads a text as a stranger would, is given no tool."
+      notes: "No permission model is tracked: the allow list sits in the gitignored settings.local.json (Bash(gh pr *) covers gh pr merge, and scripts/pr-enqueue.sh, which merges through the merge queue, is a GraphQL mutation no tracked rule names) and auto mode decides the rest. The project's helper definitions (.claude/agents/) narrow the roles that only read: change-reviewer is given no Edit or Write tool, though its Bash runs under the session's rules like the others', and plain-reader, which reads a text as a stranger would, is given no tool. The coordinating session (/syncer) runs its commands on the dev stack's machine, over ssh where that is another one; no tracked rule bounds what it may run there."
       issue: "#2899"
 
   ASI03_identity_privilege:
@@ -81,7 +81,7 @@ items:
       notes: "The job's GITHUB_TOKEN reads (issues: write dropped, pull-requests read); the subprocess scrub set. Only the App token's contents is narrowed to read, confirmed by the next Dependabot run; the issues and pull-requests write it keeps are reached only through its comment tools, since its Bash list has no gh api. The token is in gh's environment; review-pr, the one command it is given, refuses a --jq expression that names it (env, $ENV), a --template and any --body-file, and the raw gh forms are denied; Read, which Grep and Glob follow, is denied /proc and /sys, where the session's own environment holds the token, and the checkout's .git, whose config holds it in origin's URL for the PR reviewer; every git command is denied, since git diff --no-index and git remote -v print past the Read deny (#2917)."
     A3_coding_sessions:
       status: fail
-      notes: "Sessions act under the maintainer's gh login (admin:org among the scopes). The merge queue's ruleset holds an admin to the required checks, and the same login can switch that ruleset off (cicd-checklist.yaml, SEC01)."
+      notes: "Sessions act under the maintainer's gh login (admin:org among the scopes), and the coordinating session (/syncer) under the maintainer's ssh key where the dev stack is on another machine. The merge queue's ruleset holds an admin to the required checks, and the same login can switch that ruleset off (cicd-checklist.yaml, SEC01)."
       issue: "#2898"
 
   ASI04_supply_chain:
@@ -133,7 +133,7 @@ items:
       notes: "It reads no other agent's messages, only the diff and Dependabot's body."
     A3_coding_sessions:
       status: pass
-      notes: "pr-comments-analyze and pr-create § 8 weigh a comment only from the PR's author, an account whose effective permission is write or above (collaborators/<login>/permission), or a named bot; any other comment is data, listed under From outside the review and on the round's Outside: line (#2900)."
+      notes: "pr-comments-analyze and pr-create § 8 weigh a comment only from the PR's author, an account whose effective permission is write or above (collaborators/<login>/permission), or a named bot; any other comment is data, listed under From outside the review and on the round's Outside: line (#2900). The coordinating session (/syncer § Whose word counts) acts on a request for the dev stack only from a session of the maintainer's or an account with write access, being a pull request's author is not enough there, and no branch of a fork is checked out on the stack; scripts/syncer-look.mjs marks a pull request from a fork."
 
   ASI08_cascading_failures:
     desc: "One agent's failure cannot carry past the checks that follow it"
