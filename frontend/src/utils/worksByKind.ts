@@ -47,10 +47,17 @@ export function worksShown<T extends KindHeld>(works: T[], selected: ReadonlySet
   return works.filter(work => isShownFor(work, selected));
 }
 
-/** A chip per kind of the place, in the kinds' display order. */
-export function kindChips(works: KindHeld[], placeKinds: WorkKind[], selected: ReadonlySet<number>): KindChip[] {
+/**
+ * A chip per kind of the place, in the kinds' display order. It counts the works there now, as the
+ * heading does; the works that left are counted only for a kind that has no other, so it can be chosen.
+ */
+export function kindChips(
+  works: KindHeld[], placeKinds: WorkKind[], selected: ReadonlySet<number>, left: KindHeld[] = [],
+): KindChip[] {
   return placeKinds.map(kind => {
-    const held = works.filter(work => work.kind_ids.includes(kind.kind_id));
+    const ofKind = (work: KindHeld) => work.kind_ids.includes(kind.kind_id);
+    const here = works.filter(ofKind);
+    const held = here.length > 0 ? here : left.filter(ofKind);
     return {
       kind,
       count: held.length,
