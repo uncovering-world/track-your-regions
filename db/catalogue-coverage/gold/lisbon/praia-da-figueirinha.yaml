@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: praia-da-figueirinha
+ids: {wikidata: Q10352598}
+statements:
+  name: Praia da Figueirinha
+  alias: [Figueirinha Beach]
+  shape: area
+  location: {lat: 38.48428, lon: -8.94458}
+  placed_in: Portugal > Lisbon > Setúbal
+  within: {value: arrabida-natural-park, source: "https://pt.wikipedia.org/wiki/Praia_da_Figueirinha"}
+  access: {value: open, source: "https://echoboomer.pt/arrabida-sem-carros-setubal-mantem-restricoes-epoca-balnear-2026/", note: "free. In the bathing season no private car may drive here from 7:00 to 20:00; bus 4474 comes from Setúbal. Taxis, two-wheelers and cars with a disabled badge may pass. The rest of the year there is a car park with 277 places, for a fee, by https://pt.wikipedia.org/wiki/Praia_da_Figueirinha"}
+  season_rule: {value: "closed to private cars, 7:00-20:00, in the bathing season", source: "https://echoboomer.pt/arrabida-sem-carros-setubal-mantem-restricoes-epoca-balnear-2026/", note: "in 2026 from 4 June to 15 September"}
+  visible: something
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Praia_da_Figueirinha"
+  picture: "Figueirinha.jpg"
+  outline: {osm: way/228371554}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Praia_da_Figueirinha"
+  - "https://echoboomer.pt/arrabida-sem-carros-setubal-mantem-restricoes-epoca-balnear-2026/"
+  - "https://en.wikivoyage.org/wiki/Setúbal"
+  - "https://visitsetubal.com/roteiros/arrabida-e-praias/"
+unmodelled: []
+notes: |
+  The easiest of the Arrábida beaches to reach from Setúbal, wide and sandy, with calm water. At low tide a long bank of sand comes up, which children like. It has a restaurant and lifeguards, and has flown the Blue Flag for more than ten years.
+  Tróia lies across the water.

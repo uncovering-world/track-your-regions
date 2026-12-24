@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arrabida-natural-park
+ids: {wikidata: Q3049849}
+statements:
+  name: Arrábida Natural Park
+  alias: [Parque Natural da Arrábida]
+  shape: area
+  location: {lat: 38.48139, lon: -8.98917}
+  placed_in:
+    - {value: Portugal > Lisbon > Setúbal, source: "https://pt.wikipedia.org/wiki/Parque_Natural_da_Arrábida"}
+    - {value: Portugal > Lisbon > Sesimbra, source: "https://pt.wikipedia.org/wiki/Parque_Natural_da_Arrábida"}
+    - {value: Portugal > Lisbon > Palmela, source: "https://pt.wikipedia.org/wiki/Parque_Natural_da_Arrábida"}
+  founded: {from: "1976-07-28", source: "https://en.wikipedia.org/wiki/Arrábida_Natural_Park", note: "by Decree 622/76; a smaller reserve had protected the southern slopes since 16 August 1971"}
+  access: {value: open, source: "https://echoboomer.pt/arrabida-sem-carros-setubal-mantem-restricoes-epoca-balnear-2026/", note: "free. In the bathing season private cars are kept off the coast road: to Albarquel and Figueirinha none may drive from 7:00 to 20:00, and the way to Portinho, Creiro and Galapos may be shut in those hours when the car parks are full; Observador wrote in June 2026 that it is shut to them every day, by https://observador.pt/2026/06/13/camara-de-setubal-quer-transporte-maritimo-para-as-praias-da-arrabida-em-2027/. Taxis, two-wheelers and cars with a disabled badge may pass on the way to Figueirinha. Buses go from Setúbal, 4474 to Figueirinha and 4470 to Creiro by Vila Nogueira de Azeitão, and 4477 goes to and fro between Creiro and Galapos, with the Navegante pass"}
+  season_rule: {value: "cars restricted in the bathing season", source: "https://echoboomer.pt/arrabida-sem-carros-setubal-mantem-restricoes-epoca-balnear-2026/", note: "in 2026 from 4 June to 15 September"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Arrábida_Natural_Park"
+  picture: "Arrabida vista do convento.jpg"
+  outline: {osm: relation/9976449}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Parque_Natural_da_Arrábida"
+  - "https://en.wikipedia.org/wiki/Arrábida_Natural_Park"
+  - "https://echoboomer.pt/arrabida-sem-carros-setubal-mantem-restricoes-epoca-balnear-2026/"
+  - "https://de.wikipedia.org/wiki/Parque_Natural_da_Arrábida"
+  - "https://observador.pt/2026/06/13/camara-de-setubal-quer-transporte-maritimo-para-as-praias-da-arrabida-em-2027/"
+  - "https://visitsetubal.com/roteiros/arrabida-e-praias/"
+  - "https://www.visitsesimbra.pt/home/atualidade/671/arr-bida-reserva-da-biosfera"
+unmodelled:
+  - fact: "The road between the tunnel of Figueirinha and Galapos has been closed to people and vehicles since 8 February 2023 because of falling rock, while the rest of the park is open"
+    class: part-state
+    missing: "a closure of one part of a place while the rest is open; access and closure speak of the whole"
+notes: |
+  A chain of limestone hills that falls green to the sea, up to 501 metres at the Formosinho, with white coves and clear water below. Some 1,400 kinds of plants grow in its woods and scrub.
+  It covers 176.41 square kilometres, 53.11 of them sea, a marine reserve since 1998. UNESCO made Arrábida a biosphere reserve on 27 September 2025.
+  On the slope stands the white convent of Arrábida, of 1542. The Romans salted fish at Creiro.
+  The storms of early 2026 made the cliffs less stable, and stretches of the road were under limits; the town of Setúbal wants to bring bathers by boat from 2027.
+  The hills called Serra da Arrábida are the heart of the park, not all of it.

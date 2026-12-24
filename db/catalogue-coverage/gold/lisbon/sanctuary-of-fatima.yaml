@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sanctuary-of-fatima
+ids: {wikidata: Q2627029}
+statements:
+  name: Sanctuary of Fátima
+  alias: [Santuário de Fátima, Shrine of Fátima, Santuário de Nossa Senhora do Rosário de Fátima]
+  shape: area
+  location: {lat: 39.63243, lon: -8.67154}
+  placed_in: Portugal > Ourém
+  construction:
+    - {from: "1919-04-28", until: "1919-06-15", source: "https://www.fatima.pt/pt/pages/lugares-das-aparicoes", note: "the Chapel of the Apparitions, by local people. It was blown up on 6 March 1922, restored, and opened again on 13 January 1923"}
+    - {from: "1928-05-13", until: "1953-10-07", source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the Basilica of Our Lady of the Rosary, from the first stone to the dedication"}
+    - {from: "1949", until: "1954", source: "https://en.wikipedia.org/wiki/Sanctuary_of_Fátima", note: "the colonnade"}
+    - {from: "1959-06-21", until: "1964-05-12", source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the stations of the Hungarian Calvary on the way to Valinhos and its chapel of Saint Stephen, whose first stone was laid on 11 August 1962; all were blessed on the last day"}
+    - {until: "1956-08-12", source: "https://pt.wikipedia.org/wiki/Santuário_de_Fátima", note: "the monument at Valinhos, where the fourth apparition is told of"}
+    - {until: "1992-10-13", source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the fifteenth station of the Hungarian Calvary"}
+    - {until: "1994-08-13", source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the monument with a block of the Berlin Wall"}
+    - {until: "1982-05-12", source: "https://www.fatima.pt/pt/pages/lugares-das-aparicoes", note: "the porch over the Chapel of the Apparitions; the Paul VI pastoral centre was opened the next day, by https://en.wikipedia.org/wiki/Sanctuary_of_Fátima"}
+    - {from: "1982-05-12~", until: "1987-01-01", source: "https://en.wikipedia.org/wiki/Sanctuary_of_Fátima", note: "the chapel of perpetual adoration, now of the Angel of Peace; the adoration has been held in the Basilica of the Most Holy Trinity since 13 July 2008"}
+    - {from: "2004-06-06", until: "2007-10-12", source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the Basilica of the Most Holy Trinity, from the first stone to the dedication"}
+  maker:
+    - {value: Joaquim Barbeiro, role: builder, source: "https://pt.wikipedia.org/wiki/Santuário_de_Fátima", note: "mason; the Chapel of the Apparitions, 1919"}
+    - {value: Gerardus Samuel van Krieken, role: architect, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the Basilica of the Rosary"}
+    - {value: João Antunes, role: architect, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "carried on the Basilica of the Rosary"}
+    - {value: José Carlos Loureiro, role: architect, source: "https://pt.wikipedia.org/wiki/Santuário_de_Fátima", note: "the porch over the Chapel of the Apparitions, and the setting of the Berlin Wall monument"}
+    - {value: Ladislau Marec, role: architect, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the stations of the Hungarian Calvary and their chapel"}
+    - {value: Erich Corsepius, role: architect, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the chancel of the Basilica of the Rosary, made anew in 1995"}
+    - {value: António Lino, role: architect, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the colonnade; the niche at Valinhos too, by https://www.fatima.pt/pt/pages/lugares-das-aparicoes"}
+    - {value: Alexandros Tombazis, role: architect, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the Basilica of the Most Holy Trinity, by a competition of 1997"}
+    - {value: José Mota Freitas, role: designer, source: "https://pt.wikipedia.org/wiki/Santuário_de_Fátima", note: "engineer; the structure of the Basilica of the Most Holy Trinity"}
+    - {value: José Ferreira Thedim, role: artist, source: "https://www.fatima.pt/pt/pages/lugares-das-aparicoes", note: "the statue of Our Lady in the Chapel of the Apparitions, given in 1920"}
+    - {value: Robert Schad, role: artist, source: "https://pt.wikipedia.org/wiki/Santuário_de_Fátima", note: "the High Cross, 34 metres"}
+    - {value: Álvaro Siza Vieira, role: artist, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the tiles of the hall below the Basilica of the Most Holy Trinity"}
+    - {value: Maria Amélia Carvalheira da Silva, role: artist, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the reliefs of the Hungarian stations, and statues at Valinhos, the Cabeço and on the colonnade"}
+    - {value: Domingos Soares Branco, role: artist, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the sculptures of the Hungarian Calvary"}
+    - {value: Pedro Prokop, role: artist, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the windows and ceiling mosaics of the Hungarian chapel"}
+    - {value: Thomas McGlynn, role: artist, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the statue in the niche of the tower, blessed on 13 May 1958"}
+    - {value: João de Sousa Araújo, role: artist, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the altarpiece and the side windows of the Basilica of the Rosary"}
+    - {value: Fred Pittino, role: artist, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the mosaic stations in the Basilica of the Rosary, 1998"}
+    - {value: Clara Menéres, role: artist, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the statue of Jacinta"}
+    - {value: José Rodrigues, role: artist, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the statue of Francisco"}
+    - {value: Fratelli Ruffatti, role: builder, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the organ of 1952"}
+    - {value: Mascioni, role: builder, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the same organ, built anew in 2015"}
+    - {value: Lino António, role: artist, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the ceramic stations of the colonnade, drawn by him"}
+    - {value: Manuel Cargaleiro, role: artist, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the ceramic stations of the colonnade, with Lino António"}
+    - {value: Marko Ivan Rupnik, role: artist, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the great mosaic behind the altar of the Basilica of the Most Holy Trinity"}
+    - {value: Catherine Greene, role: artist, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "its crucifix"}
+    - {value: Benedetto Pietrogrande, role: artist, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "its statue of Our Lady"}
+    - {value: Pedro Calapez, role: artist, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "its main door"}
+    - {value: Maria Loizidou, role: artist, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the hanging work of steel mesh at its entrance"}
+    - {value: Czeslaw Dzwigaj, role: artist, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the statue of John Paul II"}
+    - {value: Joaquim Correia, role: artist, source: "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao", note: "the statue of Paul VI"}
+    - {value: Rolando Sá Nogueira, role: artist, source: "https://pt.wikipedia.org/wiki/Santuário_de_Fátima", note: "the windows of the chapel of perpetual adoration of 1987"}
+  use: {value: shrine, from: "1919", source: "https://pt.wikipedia.org/wiki/Santuário_de_Fátima", note: "from the first chapel; mass was first said there on 13 October 1921"}
+  access: {value: open, source: "https://www.fatima.pt/pt/schedule", note: "free. Mass every day in the basilicas and the chapels, and the rosary at the Chapel of the Apparitions (page of December 2026). Coaches from Lisbon take an hour and a half, by https://en.wikivoyage.org/wiki/Fátima"}
+  season_rule: {value: "great international pilgrimages on the 12th and 13th of each month from May to October, greatest on 13 May and 13 October", source: "https://www.fatima.pt/pt/pages/organizar-uma-peregrinacao", note: "that the crowds near a million on those two days is said by https://en.wikipedia.org/wiki/Sanctuary_of_Fátima"}
+  visible: something
+  website: "https://www.fatima.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sanctuary_of_Fátima"
+  stood: {from: "1919-06-15", source: "https://www.fatima.pt/pt/pages/lugares-das-aparicoes", note: "the first chapel, set up again after 1922"}
+  picture: "Panoramas of Santuário de Fátima 32.jpg"
+  outline: {osm: way/77344557}
+kinds:
+  places-of-worship: {type: shrine}
+sources:
+  - "https://www.fatima.pt/pt/pages/lugares-das-aparicoes"
+  - "https://www.fatima.pt/pt/pages/lugares-de-culto-e-oracao"
+  - "https://en.wikipedia.org/wiki/Sanctuary_of_Fátima"
+  - "https://pt.wikipedia.org/wiki/Santuário_de_Fátima"
+  - "https://www.fatima.pt/pt/schedule"
+  - "https://www.fatima.pt/pt/pages/organizar-uma-peregrinacao"
+  - "https://en.wikivoyage.org/wiki/Fátima"
+  - "https://www.fatima.pt/pt/pages/museu-do-santuario-de-fatima"
+  - "https://www.dn.pt/sociedade/ftima-mais-peregrinos-em-2026-mesmo-aps-estragos-causados-pela-tempestade-kristin"
+unmodelled:
+  - fact: "Jacinta and Francisco Marto and Lúcia dos Santos, the three children who told of the apparitions, are buried in the Basilica of the Rosary"
+    class: person-tie
+    missing: "a person's tie to the place of burial"
+notes: |
+  The place where three shepherd children said that the Virgin Mary spoke to them, six times from 13 May to 13 October 1917. A small chapel, a basilica with a tower of 65 metres between colonnades, and a round church with 8,633 seats stand round a wide open ground, which a procession of candles crosses on the eve of 13 May.
+  The basilica of the Rosary was given that title on 11 November 1954, the other on 19 June 2012. The statue's crown, which holds the bullet that struck Pope John Paul II in 1981, is worn on the 13th of each month from May to October, on 15 August and on 8 December; on others it is in the museum, open daily 9:00-12:15 and 14:00-17:15 (last entries), 3 EUR.
+  From 1 January to 11 May 2026 the sanctuary counted 1,127,762 pilgrims. The storm Kristin tore out many of its trees early in 2026, and works went on in May; no page read says that a building was shut in December.
+  The pages read ask for respect and silence and give no rule of dress.
+  Statues by many hands stand on the colonnade.
+  The town of Fátima has grown round it. It is in the municipality of Ourém.

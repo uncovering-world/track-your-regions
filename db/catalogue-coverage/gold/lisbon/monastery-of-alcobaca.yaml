@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: monastery-of-alcobaca
+ids: {wikidata: Q593147, whc: "505"}
+statements:
+  name: Alcobaça Monastery
+  alias: [Mosteiro de Alcobaça, Monastery of Alcobaça, Abbey of Alcobaça, Mosteiro de Santa Maria de Alcobaça]
+  shape: area
+  location: {lat: 39.54859, lon: -8.97863}
+  placed_in: Portugal > Alcobaça
+  founded: {from: "1153-04-08", source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/mosteiro-de-alcobaca", note: "the charter of King Afonso Henriques to Bernard of Clairvaux"}
+  construction:
+    - {from: "1178", until: "1252", source: "https://pt.wikipedia.org/wiki/Mosteiro_de_Alcobaça", note: "the church and the first cloister, mostly built by 1240; the church was consecrated in 1252, and the monks had moved in in 1223, by https://en.wikipedia.org/wiki/Alcobaça_Monastery"}
+    - {from: "1308", until: "1311", source: "https://pt.wikipedia.org/wiki/Mosteiro_de_Alcobaça", note: "the Cloister of Silence of King Dinis"}
+    - {from: "15XX", until: "15XX", source: "https://pt.wikipedia.org/wiki/Mosteiro_de_Alcobaça", note: "its upper floor, for King Manuel I, early in the century"}
+    - {from: "1495~", until: "1521~", source: "https://pt.wikipedia.org/wiki/Mosteiro_de_Alcobaça", note: "the new sacristy, in the reign of Manuel I, 1495-1521; it fell in 1755 and was built again round its old doorway"}
+    - {from: "1567~", until: "1636", source: "https://pt.wikipedia.org/wiki/Mosteiro_de_Alcobaça", note: "the Levada cloister, begun in the last third of the 16th century, probably by Cardinal Henrique"}
+    - {until: "1632", source: "https://pt.wikipedia.org/wiki/Mosteiro_de_Alcobaça", note: "the north front of the dormitory; the German article has it of 1716"}
+    - {until: "1712~", source: "https://pt.wikipedia.org/wiki/Mosteiro_de_Alcobaça", note: "the new kitchen, thought to be of the 17th century, with 1712 written on a wall"}
+    - {from: "16XX", until: "1755", source: "https://de.wikipedia.org/wiki/Kloster_Alcobaça", note: "the Rachadouro cloister, ended with the library"}
+    - {from: "1702", until: "1725", source: "https://pt.wikipedia.org/wiki/Mosteiro_de_Alcobaça", note: "the west front, with the two towers of the church"}
+    - {from: "1716", until: "1716", source: "https://pt.wikipedia.org/wiki/Mosteiro_de_Alcobaça", note: "the chapel of Nossa Senhora do Desterro"}
+    - {from: "1762", until: "1762", source: "https://pt.wikipedia.org/wiki/Mosteiro_de_Alcobaça", note: "the tiles of the kitchen"}
+    - {from: "17XX", until: "17XX", source: "https://en.wikipedia.org/wiki/Alcobaça_Monastery", note: "the royal pantheon, at the end of the century, an early work of the Gothic revival"}
+    - {until: "2022-11-19", source: "https://pt.wikipedia.org/wiki/Mosteiro_de_Alcobaça", note: "the Rachadouro cloister made into a hotel, to the design of Souto de Moura"}
+  maker:
+    - {value: Domingos Domingues, role: architect, source: "https://en.wikipedia.org/wiki/Alcobaça_Monastery", note: "the Cloister of Silence"}
+    - {value: Eduardo Souto de Moura, role: architect, source: "https://pt.wikipedia.org/wiki/Mosteiro_de_Alcobaça", note: "the hotel in the Rachadouro cloister"}
+  use:
+    - {value: Cistercian monastery, from: "1153", until: "1834", source: "https://en.wikipedia.org/wiki/Alcobaça_Monastery"}
+    - {value: theatre, from: "1840", until: "1929", source: "https://de.wikipedia.org/wiki/Kloster_Alcobaça", note: "in the refectory"}
+    - {value: bullring, from: "1866~", until: "", source: "https://de.wikipedia.org/wiki/Kloster_Alcobaça", note: "in the Rachadouro cloister"}
+    - {value: parish church, source: "https://pt.wikipedia.org/wiki/Mosteiro_de_Alcobaça", note: "the church, of the parish of Alcobaça"}
+    - {value: hotel, from: "2022-11-19", source: "https://pt.wikipedia.org/wiki/Mosteiro_de_Alcobaça", note: "in the Rachadouro cloister, with 91 rooms"}
+  access: {value: open, source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/mosteiro-de-alcobaca", note: "by ticket, 15 EUR: November to March 9:00-17:30, last entry 17:00; April to October 9:00-18:30, last entry 18:00 (page of December 2026)"}
+  season_rule: {value: "shut on 1 January, Easter Sunday, 1 May, 20 August and 25 December", source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/mosteiro-de-alcobaca"}
+  visible: something
+  website: "https://mosteiroalcobaca.gov.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Alcobaça_Monastery"
+  stood: {from: "1223", source: "https://en.wikipedia.org/wiki/Alcobaça_Monastery", note: "the year the monks moved into the new buildings; the church was consecrated in 1252"}
+  picture: "Alcobaça October 2021-1.jpg"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1989", source: "https://mosteiroalcobaca.gov.pt/unesco"}
+    criterion: [i, iv]
+  places-of-worship: {type: monastery}
+sources:
+  - "https://www.museusemonumentos.pt/pt/museus-e-monumentos/mosteiro-de-alcobaca"
+  - "https://pt.wikipedia.org/wiki/Mosteiro_de_Alcobaça"
+  - "https://de.wikipedia.org/wiki/Kloster_Alcobaça"
+  - "https://en.wikipedia.org/wiki/Alcobaça_Monastery"
+  - "https://mosteiroalcobaca.gov.pt/unesco"
+  - "https://en.wikivoyage.org/wiki/Alcobaça"
+unmodelled:
+  - fact: "Kings Afonso II and Afonso III and the queens Urraca and Beatriz were buried here"
+    class: person-tie
+    missing: "a person's tie to the place of burial"
+notes: |
+  The first fully Gothic building of Portugal and its largest church, 106 metres long and 20 high, and bare within. In its transept the tombs of Pedro I and Inês de Castro face each other; each has a file of its own.
+  The kitchen, clad in tiles in 1762, has a chimney 25 metres high and a branch of the river led through it.
+  The monks taught the farming of the lands round it and opened a public school in 1269. French troops plundered it in 1810.
+  No page names the architect of the church, who was probably French.
+  The church serves the parish. No page read says how a visitor should dress, or that the church is free. The area of the property is on none of the pages read.

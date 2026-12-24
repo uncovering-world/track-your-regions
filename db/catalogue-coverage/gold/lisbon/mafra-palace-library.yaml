@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mafra-palace-library
+ids: {wikidata: Q20919348}
+statements:
+  name: Library of the Mafra Palace
+  alias: [Biblioteca do Palácio Nacional de Mafra]
+  shape: point
+  location: {lat: 38.93705, lon: -9.32585}
+  placed_in: Portugal > Lisbon > Mafra
+  part_of: {value: royal-building-of-mafra, role: feature, source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "the room is seen on the palace's round, with its ticket"}
+  construction: {from: "1771", until: "1776", source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "the shelves begun in 1771 and made in 1773-1776, in a hall that was still being built in 1730. The gilding and the busts of writers planned for them were never done"}
+  maker: {value: Manuel Caetano de Sousa, role: architect, source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "the shelves"}
+  use: {value: library, from: "1794", source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "the year the books were moved in; the article also has the move begin in 1792"}
+  access: {value: open, source: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/palacio-nacional-de-mafra", note: "with the palace's ticket, Wednesday to Monday 9:30-17:30, last entry 16:30, 15 EUR, free with the Lisboa Card (page of December 2026). Readers are let in on weekdays but Tuesday, by https://www.visitlisboa.com/pt-pt/locais/palacio-nacional-de-mafra"}
+  closure: {from: "2025-08-20", until: "2026-01-09", source: "https://observador.pt/2025/08/21/biblioteca-do-palacio-nacional-de-mafra-encerrada-ate-ao-final-do-ano-para-obras/", note: "for restoration; it opened again on the Friday before 12 January 2026, with new lighting, by https://observador.pt/2026/01/12/biblioteca-do-palacio-nacional-de-mafra-reabre-apos-obras-de-restauro/"}
+  visible: something
+  website: "https://www.museusemonumentos.pt/pt/museus-e-monumentos/palacio-nacional-de-mafra"
+  stood: {from: "1776", source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra", note: "the shelves in place"}
+  picture: "Mafra 08 (11906175704).jpg"
+kinds:
+  universities-and-libraries: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Mafra"
+  - "https://www.museusemonumentos.pt/pt/museus-e-monumentos/palacio-nacional-de-mafra"
+  - "https://observador.pt/2025/08/21/biblioteca-do-palacio-nacional-de-mafra-encerrada-ate-ao-final-do-ano-para-obras/"
+  - "https://www.visitlisboa.com/pt-pt/locais/palacio-nacional-de-mafra"
+  - "https://observador.pt/2026/01/12/biblioteca-do-palacio-nacional-de-mafra-reabre-apos-obras-de-restauro/"
+  - "https://en.wikipedia.org/wiki/Palace_of_Mafra"
+  - "https://de.wikipedia.org/wiki/Schloss_Mafra"
+unmodelled: []
+notes: |
+  The friars' library: a hall in the shape of a cross, 83.60 metres long and 9.24 wide, with white shelves on two floors under a barrel vault. The dome where its arms cross is 13 metres above the floor. The English and the German article give 88 metres.
+  It holds some 30,000 volumes by the Portuguese article and the palace's page, 36,000 by the English. The pope let it keep forbidden books, by a bull of 1745. Friar João de Santana's catalogue of 1809 still orders the shelves.
+  Bats live in it and eat the insects that would eat the books. It was the emperor's war room in the film Gulliver's Travels of 1996.
+  It is a hall one walks into, so it is a place and a part of the palace; the shelves are its fittings.

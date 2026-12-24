@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sesimbra
+ids: {wikidata: Q1006408}
+statements:
+  name: Sesimbra
+  shape: area
+  location: {lat: 38.44372, lon: -9.09964}
+  placed_in: Portugal > Lisbon > Sesimbra
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Sesimbra", note: "by the buses of Carris Metropolitana from Lisbon and Cacilhas. The castle above the town is free and has a car park"}
+  visible: something
+  website: "https://www.visitsesimbra.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sesimbra"
+  picture: "View onto Sesimbra (Portugal) witch Ocean in the Background.jpg"
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Sesimbra"
+  - "https://en.wikipedia.org/wiki/Sesimbra"
+  - "https://pt.wikipedia.org/wiki/Sesimbra"
+  - "https://de.wikipedia.org/wiki/Sesimbra"
+  - "https://www.visitsesimbra.pt/to-visit/20/castelo-de-sesimbra"
+  - "https://www.visitsesimbra.pt/to-visit/4/fortaleza-de-santiago"
+  - "https://www.visitsesimbra.pt/to-visit/6/museu-mar-timo-de-sesimbra"
+  - "https://www.visitsesimbra.pt/experiences/31/-propostas-para-conhecer-sesimbra"
+unmodelled: []
+notes: |
+  A fishing town in a sheltered bay below the hills, with two beaches, Ouro and Califórnia, one to each side of a fort by the water. It is a town for fish and for diving.
+  The people first lived in the castle on the hill, taken from the Moors in 1165, lost in 1191 and won back in 1199, and had their charter on 15 August 1201. From the 15th century they moved down to the bay. No page dates a founding.
+  The castle, begun in the 9th century, was a ruin until it was restored in 1933-1945. One can walk its walls and see two exhibitions.
+  The fort of Santiago, of the 17th century, has been open since July 2014 and holds the museum of the sea since 2016: Tuesday to Sunday 9:30-13:00 and 14:30-18:00 from 16 September to 15 June, 3 EUR; from 16 June to 15 September 15:30-19:00 and 20:30-23:00. The fort itself is free. The castle is open daily, 10:00-20:00 in summer and 7:00-19:00 in winter.
+  The feast of Nosso Senhor Jesus das Chagas is on 4 May. Farinha torrada is the town's own sweet.
+  The article and the Wikidata item are of the municipality as well.

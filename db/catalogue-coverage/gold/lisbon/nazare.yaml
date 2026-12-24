@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nazare
+ids: {wikidata: Q497179}
+statements:
+  name: Nazaré
+  shape: area
+  location: {value: {lat: 39.60111, lon: -9.07056}, source: "https://en.wikipedia.org/wiki/Nazaré,_Portugal"}
+  placed_in: Portugal > Nazaré
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Nazaré", note: "by coach from Sete Rios in Lisbon, 12 EUR in March 2021. A funicular climbs from the beach to the Sítio; it was stopped for repairs in the autumn of 2025 and has run again since 27 October of that year, at 2.50 EUR one way and 4 EUR return by the Wikivoyage page, by https://echoboomer.pt/ascensor-da-nazare-funcionamento-obras-manutencao/. On days of giant waves the road up is shut to all but residents, as on 24 December 2026, by https://www.cm-nazare.pt/autarquia/noticias/noticia/condicionamento-do-transito-no-acesso-ao-sitio-na-vespera-de-natal-devido-a-previsao-de-ondas-gigantes"}
+  season_rule: {value: "giant waves at the Praia do Norte from October through the winter", source: "https://thesurfatlas.com/surfing-portugal/ericeira-surf/", note: "the first of the season of 2026-2027, over 15 metres, was forecast in the middle of December 2026, by https://www.cm-nazare.pt/autarquia/noticias/noticia/praia-do-norte-prepara-se-para-a-primeira-ondulacao-gigante-da-epoca"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nazaré,_Portugal"
+  picture: "La grande plage de Nazaré - panoramio (20).jpg"
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Nazaré,_Portugal"
+  - "https://en.wikivoyage.org/wiki/Nazaré"
+  - "https://thesurfatlas.com/surfing-portugal/ericeira-surf/"
+  - "https://echoboomer.pt/ascensor-da-nazare-funcionamento-obras-manutencao/"
+  - "https://www.cm-nazare.pt/autarquia/noticias/noticia/condicionamento-do-transito-no-acesso-ao-sitio-na-vespera-de-natal-devido-a-previsao-de-ondas-gigantes"
+  - "https://www.cm-nazare.pt/autarquia/noticias/noticia/praia-do-norte-prepara-se-para-a-primeira-ondulacao-gigante-da-epoca"
+  - "https://pt.wikipedia.org/wiki/Nazaré_(Portugal)"
+  - "https://de.wikipedia.org/wiki/Nazaré_(Portugal)"
+  - "https://observador.pt/2026/01/15/forte-da-nazare-ultrapassa-os-tres-milhoes-de-visitantes/"
+  - "https://pt.wikipedia.org/wiki/Forte_de_São_Miguel_Arcanjo"
+unmodelled: []
+notes: |
+  A fishing town in three parts: the Praia behind a long beach, the Sítio on a cliff 110 metres above it, and the old Pederneira on its hill. The municipality was called Pederneira until 1912, with a charter of 1514.
+  At the Praia do Norte, below the Sítio, the winter swell rises over a deep canyon of the sea floor to the highest waves ever surfed: Garrett McNamara's in November 2011, and Sebastian Steudtner's of 26.2 metres in October 2020, the record still in 2026. The town warns people to keep off the water's edge and the cliffs. They are watched from the fort of São Miguel Arcanjo with its lighthouse, open to visitors since 2014 and all year since 2015. The fort was begun in 1577 for King Sebastião and got its shape of today in 1644, under João IV; the light has burned since 1 December 1903. It holds shows on the sea canyon and the boards of the surfers, and had passed three million visitors by January 2026. No page read gives its hours of December 2026.
+  A legend tells that in 1182 the Virgin saved the knight Fuas Roupinho from riding over the cliff in the fog, and the church of the Sítio keeps her statue. Its feast begins about 8 September.
+  The quieter main beach is for bathing in summer.

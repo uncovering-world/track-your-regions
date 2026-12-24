@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: portinho-da-arrabida
+ids: {wikidata: Q2105119}
+statements:
+  name: Portinho da Arrábida
+  shape: area
+  location: {lat: 38.47536, lon: -8.98436}
+  placed_in: Portugal > Lisbon > Setúbal
+  within: {value: arrabida-natural-park, source: "https://pt.wikipedia.org/wiki/Portinho_da_Arrábida"}
+  access: {value: open, source: "https://echoboomer.pt/arrabida-sem-carros-setubal-mantem-restricoes-epoca-balnear-2026/", note: "free. In the bathing season the road may be shut to private cars between 7:00 and 20:00 when the car parks are full; Observador wrote in June 2026 that it is shut to them every day, by https://observador.pt/2026/06/13/camara-de-setubal-quer-transporte-maritimo-para-as-praias-da-arrabida-em-2027/. Bus 4470 from Setúbal by Vila Nogueira de Azeitão stops at the beach of Creiro next to it: weekends in June, daily from July to 11 September, and on 12, 13 and 15 September. The car park of Creiro has about 140 places, for a fee"}
+  season_rule: {value: "road limits in the bathing season", source: "https://echoboomer.pt/arrabida-sem-carros-setubal-mantem-restricoes-epoca-balnear-2026/", note: "in 2026 from 4 June to 15 September"}
+  visible: something
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Portinho_da_Arrábida"
+  picture: "PORTINHO DA ARRABIDA 2.jpg"
+  outline: {osm: way/935106661}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Portinho_da_Arrábida"
+  - "https://echoboomer.pt/arrabida-sem-carros-setubal-mantem-restricoes-epoca-balnear-2026/"
+  - "https://de.wikipedia.org/wiki/Portinho_da_Arrábida"
+  - "https://visitsetubal.com/roteiros/arrabida-e-praias/"
+  - "https://observador.pt/2026/06/13/camara-de-setubal-quer-transporte-maritimo-para-as-praias-da-arrabida-em-2027/"
+unmodelled: []
+notes: |
+  A hamlet and a beach in a sheltered bay at the foot of the hills, 13 km west of Setúbal, with calm and clear water that is good for diving. The beach is stony by the houses and wide and sandy towards Creiro. Two restaurants stand partly over the water. It is crowded in summer.
+  It was named one of the seven natural wonders of Portugal in 2010. Fishing under water is forbidden, and the rock Pedra da Anicha, a hundred metres off, is a reserve for its sea life.
+  In the fort of Santa Maria is a small museum of the sea; no page read gives its state in December 2026. The remains of a Roman fish-salting works at Creiro are free to see. A cave by the sea, the Lapa de Santa Margarida, holds a chapel of the 17th century.

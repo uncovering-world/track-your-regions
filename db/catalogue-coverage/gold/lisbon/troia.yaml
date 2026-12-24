@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: troia
+ids: {wikidata: Q1482884}
+statements:
+  name: Tróia
+  alias: [Tróia Peninsula, Península de Tróia]
+  shape: area
+  location: {value: {lat: 38.46556, lon: -8.87222}, source: "https://en.wikipedia.org/wiki/Tróia_Peninsula"}
+  placed_in: Portugal > Grândola
+  access: {value: open, source: "https://echoboomer.pt/bilhetes-catamaras-ferrias-troia-aumento-preco/", note: "the beaches are free. From Setúbal by catamaran, 4.90 EUR each way, or by car ferry, 21 EUR for a car and its driver, both of 2025; by road it is an hour and a quarter"}
+  visible: something
+  website: "https://www.troiaresort.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tróia_Peninsula"
+  picture: "Portugal Tróia (23476809751).jpg"
+  outline: {osm: relation/11627846}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tróia_Peninsula"
+  - "https://echoboomer.pt/bilhetes-catamaras-ferrias-troia-aumento-preco/"
+  - "https://pt.wikipedia.org/wiki/Península_de_Troia"
+  - "https://de.wikipedia.org/wiki/Tróia"
+  - "https://www.troiaresort.pt/como-chegar/"
+  - "https://www.troiaresort.pt/ruinas-romanas-de-troia/"
+unmodelled:
+  - fact: "The Roman ruins on the inner shore are shut to single visitors outside June to September, while the beaches are open all year"
+    class: part-state
+    missing: "a closure of one part of a place while the rest is open; access and closure speak of the whole"
+notes: |
+  A spit of sand more than 25 kilometres long, between the ocean and the mouth of the Sado, with white beaches and clear water on its outer side. At its tip stand hotels, a casino, a marina and a golf course.
+  On the inner shore lie the ruins of the greatest fish-salting works of the Roman world, at work from the 1st to the 6th century, with baths, houses and graves. From June to September they open 10:00-13:00 and 14:30-18:00, for 6 EUR, 5 EUR for students and those over 65, free up to 12 years: Wednesday to Saturday in June and September, Tuesday to Saturday in July and August. The rest of the year they open to groups. The days are of a page of 2024.
+  The two landings are apart: the catamaran comes to the marina by the beaches, the car ferry further in.
+  It is not in the old metropolitan area of Lisbon, though its boats leave from Setúbal.

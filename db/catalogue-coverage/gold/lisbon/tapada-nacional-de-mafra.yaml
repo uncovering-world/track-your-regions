@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tapada-nacional-de-mafra
+ids: {wikidata: Q7684407}
+statements:
+  name: Tapada Nacional de Mafra
+  alias: [Tapada de Mafra, Mafra National Hunting Park]
+  shape: area
+  location: {lat: 38.9644, lon: -9.30288}
+  placed_in: Portugal > Lisbon > Mafra
+  part_of: {value: royal-building-of-mafra, role: component, source: "https://en.wikipedia.org/wiki/Tapada_Nacional_de_Mafra", note: "of the World Heritage property"}
+  founded: {from: "1744-07-18", source: "https://tapadademafra.pt/historia/", note: "the day King João V decreed that the land be bought; the English and Portuguese articles have the park created in 1747"}
+  construction:
+    - {from: "1738", until: "1738", source: "https://tapadademafra.pt/historia/", note: "the waterworks that fed the palace from here"}
+    - {from: "1885", until: "1885", source: "https://tapadademafra.pt/historia/", note: "the great fountain behind the hunting lodge"}
+    - {from: "1893", until: "1893", source: "https://tapadademafra.pt/historia/", note: "the hunting lodge of King Carlos, rebuilt on a small palace of the late 18th century"}
+  maker: {value: Manuel da Maia, role: designer, source: "https://tapadademafra.pt/historia/", note: "a military engineer; the waterworks"}
+  use:
+    - {value: royal hunting ground, from: "1744", until: "1910", source: "https://tapadademafra.pt/historia/"}
+    - {value: hunting reserve, from: "1910", until: "1974", source: "https://tapadademafra.pt/historia/", note: "of the Republic; a National Hunting Park under the forestry services from July 1941"}
+    - {value: nature park, from: "1998", source: "https://tapadademafra.pt/quem_somos/", note: "run by a cooperative set up that year"}
+  access: {value: open, source: "https://tapadademafra.pt/horarios-programa-atual/", note: "by ticket, 9:00-17:30, last entry for walkers, runners and cyclists 15:30 (page of December 2026). On weekdays the ticket 3 Mais, 5 EUR, lets one walk, ride or run on four marked ways, by https://tapadademafra.pt/outono-na-tapada-nacional-de-mafra-novo-programa-novas-experincias/. The gate is the Portão do Codeçal"}
+  season_rule: {value: "evening walks to the rut of the deer in the second half of September", source: "https://tapadademafra.pt/outono-na-tapada-nacional-de-mafra-novo-programa-novas-experincias/", note: "in 2026 on six evenings from 18 to 27 September, 12.50 EUR, children of 10 to 12 years 10 EUR, none younger"}
+  visible: something
+  website: "https://tapadademafra.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tapada_Nacional_de_Mafra"
+  picture: "Tapada de Mafra Porta do Codeçal.jpg"
+  outline: {osm: way/27266287}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tapada_Nacional_de_Mafra"
+  - "https://tapadademafra.pt/historia/"
+  - "https://tapadademafra.pt/quem_somos/"
+  - "https://tapadademafra.pt/horarios-programa-atual/"
+  - "https://tapadademafra.pt/outono-na-tapada-nacional-de-mafra-novo-programa-novas-experincias/"
+  - "https://pt.wikipedia.org/wiki/Tapada_Nacional_de_Mafra"
+  - "https://tapadademafra.pt/ingresso-unico-para-o-real-edificio-de-mafra/"
+  - "https://tapadademafra.pt/noticias/"
+unmodelled:
+  - fact: "The first third of the old park, 360 hectares, is under military administration, while the rest is open to visitors"
+    class: part-state
+    missing: "a rule of access that holds for one part of a place"
+notes: |
+  The walled forest where Portugal's kings hunted, with fallow deer, red deer and wild boar among cork oaks and pines. Falcons and other birds of prey are shown, and beekeeping.
+  It was 1,187 hectares within a wall of 21 kilometres, and has been in three parts since 1828; the park of today is 833 hectares by its own page, 819 by the Portuguese article.
+  It was shut to the public for a time after 1974; no page read dates its opening again. It was shut for a time after the storm Kristin of 28 January 2026 too.
