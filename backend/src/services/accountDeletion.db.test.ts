@@ -5,7 +5,7 @@ import {
   cancelDeletion, eraseAccount, eraseDueAccounts, LastAdminError, requestDeletion, waitingAccount,
 } from './accountDeletion.js';
 import {
-  createRefreshToken, createVerificationToken, findUserById, generateAccessToken, rotateRefreshToken, verifyAccessToken, verifyRefreshToken,
+  createRefreshToken, findUserById, generateAccessToken, rotateRefreshToken, verifyAccessToken, verifyRefreshToken,
 } from './authService.js';
 
 /**
@@ -71,10 +71,9 @@ afterAll(async () => {
 });
 
 describe('asking for an account to be deleted', () => {
-  it('ends every session and verification link, and names the moment 14 days later', async () => {
+  it('ends every session, and names the moment 14 days later', async () => {
     const refresh = await createRefreshToken(traveller);
     const otherRefresh = await createRefreshToken(other);
-    await createVerificationToken(traveller);
     const access = generateAccessToken((await findUserById(traveller))!);
     const otherAccess = generateAccessToken((await findUserById(other))!);
     const before = Date.now();
@@ -85,7 +84,6 @@ describe('asking for an account to be deleted', () => {
     expect(Math.abs(asked!.erasedAfter.getTime() - before - 14 * 86_400_000)).toBeLessThan(60_000);
     expect(await verifyRefreshToken(refresh!)).toBeNull();
     expect(verifyAccessToken(access)).toBeNull();
-    expect((await pool.query('SELECT 1 FROM email_verification_tokens WHERE user_id = $1', [traveller])).rowCount).toBe(0);
     expect(await verifyRefreshToken(otherRefresh!)).not.toBeNull();
     expect(verifyAccessToken(otherAccess)).not.toBeNull();
     expect(await waitingAccount(traveller)).toMatchObject({ requestedAt: asked!.requestedAt });
@@ -108,10 +106,8 @@ describe('asking for an account to be deleted', () => {
     await pool.query(
       `INSERT INTO refresh_tokens (user_id, token_hash, expires_at) VALUES ($1, 'after-1176', now() + interval '7 days')`, [traveller],
     );
-    await createVerificationToken(traveller);
     expect(await requestDeletion(traveller)).toBeNull();
     expect(await liveTokens(traveller)).toBe(1);
-    expect((await pool.query('SELECT 1 FROM email_verification_tokens WHERE user_id = $1', [traveller])).rowCount).toBe(1);
   });
 
   it('lets a refresh under way beside the request start nothing', async () => {
@@ -161,14 +157,11 @@ describe('the last admin', () => {
     await expect(pool.query('DELETE FROM users WHERE id = $1', [admin])).rejects.toMatchObject({ constraint: 'keep_one_admin' });
   });
 
-  it('is last beside an admin nobody can sign in as, by an unverified address included, and beside one waiting to be erased', async () => {
+  it('is last beside an admin nobody can sign in as, and beside one waiting to be erased', async () => {
     const second = await account(SECOND_ADMIN, 'Second admin 1176', 'admin', null);
     await expect(requestDeletion(admin)).rejects.toBeInstanceOf(LastAdminError);
 
-    await pool.query('UPDATE users SET password_hash = $2, email_verified = false WHERE id = $1', [second, 'a hash']);
-    await expect(requestDeletion(admin)).rejects.toBeInstanceOf(LastAdminError);
-
-    await pool.query('UPDATE users SET email_verified = true WHERE id = $1', [second]);
+    await pool.query('UPDATE users SET password_hash = $2 WHERE id = $1', [second, 'a hash']);
     expect(await requestDeletion(second)).not.toBeNull();
     await expect(requestDeletion(admin)).rejects.toBeInstanceOf(LastAdminError);
   });

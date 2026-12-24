@@ -1,40 +1,36 @@
 import { describe, expect, it } from 'vitest';
-import { loginSchema, refreshSchema, registerSchema } from './auth.js';
+import { finishSignUpSchema, loginSchema, refreshSchema, registerSchema } from './auth.js';
 
 describe('registerSchema', () => {
-  it('accepts valid register payload', () => {
-    const result = registerSchema.safeParse({
+  it('takes an address alone, and keeps nothing else it is sent', () => {
+    expect(registerSchema.parse({
       email: 'user@example.com',
       password: 'StrongPass123', // gitleaks:allow -- a test password
       displayName: 'Test User',
-    });
-    expect(result.success).toBe(true);
+    })).toEqual({ email: 'user@example.com' });
   });
 
-  it('rejects invalid email and short password', () => {
-    const result = registerSchema.safeParse({
-      email: 'not-an-email',
-      password: '123',
-      displayName: '',
-    });
-    expect(result.success).toBe(false);
+  it('rejects what is no address', () => {
+    expect(registerSchema.safeParse({ email: 'not-an-email' }).success).toBe(false);
+  });
+});
+
+describe('finishSignUpSchema', () => {
+  const chosen = (displayName: string, password = 'StrongPass123') => // gitleaks:allow -- a test password
+    finishSignUpSchema.safeParse({ token: 'f'.repeat(64), displayName, password });
+
+  it('rejects a password out of bounds at either end', () => {
+    expect(chosen('Ada', 'x'.repeat(7)).success).toBe(false);
+    expect(chosen('Ada', 'x'.repeat(8)).success).toBe(true);
+    expect(chosen('Ada', 'x'.repeat(129)).success).toBe(false);
   });
 
   it('refuses a display name of spaces, which would show as a blank curator (#998)', () => {
-    const result = registerSchema.safeParse({
-      email: 'user@example.com',
-      password: 'StrongPass123', // gitleaks:allow -- a test password
-      displayName: '   ',
-    });
-    expect(result.success).toBe(false);
+    expect(chosen('   ').success).toBe(false);
   });
 
   it('stores the display name trimmed', () => {
-    const result = registerSchema.safeParse({
-      email: 'user@example.com',
-      password: 'StrongPass123', // gitleaks:allow -- a test password
-      displayName: '  Ada Lovelace ',
-    });
+    const result = chosen('  Ada Lovelace ');
     expect(result.success && result.data.displayName).toBe('Ada Lovelace');
   });
 });

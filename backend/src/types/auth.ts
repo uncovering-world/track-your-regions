@@ -84,11 +84,23 @@ export interface AuthTokens {
 // Zod Schemas for Validation
 // =============================================================================
 
+/** `POST /api/auth/register`: the address alone. No name and no password before it is proven (ADR-0310). */
 export const registerSchema = z.object({
   // 254 is the longest address SMTP will carry (RFC 5321 § 4.5.3.1.3), and it
   // is the value stored in users.email — VARCHAR(255) — so the tighter of the
   // two bounds is the real one and stays a literal on purpose.
-  email: z.string().email('Invalid email address').max(254, 'Email must be at most 254 characters'),
+  email: z.string().email('Check the email address. It should look like name@example.com.').max(254, 'Email must be at most 254 characters'),
+});
+
+/** The token of a sign-up letter's link, 64 hex characters. */
+const signUpToken = z.string().min(1, 'Token is required').max(128);
+
+/** `POST /api/auth/sign-up-link`: whose link it is. */
+export const signUpLinkSchema = z.object({ token: signUpToken });
+
+/** `POST /api/auth/finish-sign-up`: the link, and what its holder chose (#3408). */
+export const finishSignUpSchema = z.object({
+  token: signUpToken,
   password: z.string()
     .min(8, 'Password must be at least 8 characters')
     .max(128, 'Password must be at most 128 characters'),
@@ -116,14 +128,6 @@ export const changePasswordSchema = z.object({
     .max(128, 'Password must be at most 128 characters'),
 });
 
-export const verifyEmailSchema = z.object({
-  token: z.string().min(1, 'Token is required'),
-});
-
-export const resendVerificationSchema = z.object({
-  email: z.string().email('Invalid email address'),
-});
-
 /** `POST /api/auth/exchange-code`: the one-time code an OAuth callback put in the address, 64 hex characters. */
 export const exchangeCodeSchema = z.object({
   code: z.string().min(1, 'Authorization code is required').max(128),
@@ -148,8 +152,6 @@ export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type RefreshInput = z.infer<typeof refreshSchema>;
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
-export type VerifyEmailInput = z.infer<typeof verifyEmailSchema>;
-export type ResendVerificationInput = z.infer<typeof resendVerificationSchema>;
 
 // =============================================================================
 // Express Augmentation

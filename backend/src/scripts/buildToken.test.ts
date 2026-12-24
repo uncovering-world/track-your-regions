@@ -20,7 +20,7 @@ describe('buildToken', () => {
     findUserByEmail.mockResolvedValue(null);
     createUser.mockResolvedValue({ id: 7, role: 'admin', authProvider: null });
     expect(await buildToken()).toBe('TOKEN');
-    expect(createUser).toHaveBeenCalledWith({ email: BUILD_ADMIN_EMAIL, displayName: 'Build', emailVerified: true, role: 'admin' });
+    expect(createUser).toHaveBeenCalledWith({ email: BUILD_ADMIN_EMAIL, displayName: 'Build', role: 'admin' });
     expect(createUser.mock.calls[0][0]).not.toHaveProperty('passwordHash');
     expect(generateAccessToken).toHaveBeenCalledWith(expect.objectContaining({ id: 7 }));
   });

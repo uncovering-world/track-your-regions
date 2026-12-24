@@ -129,17 +129,22 @@ export async function startBootWriters(pool: Pool, env: NodeJS.ProcessEnv = proc
   void eraseDueAccounts();
   repeat(eraseDueAccounts, ERASURE_EVERY_MS);
 
-  // Schedule periodic cleanup of expired/revoked tokens (every 6 hours)
-  repeat(async () => {
+  // The expired and revoked refresh tokens and the expired sign-up links, at
+  // boot and every six hours: a link holds the address of somebody who has no
+  // account, so a server restarted often must not keep it longer (ADR-0310).
+  const { deleteExpiredSignUpLinks } = await import('./services/signUpLinks.js');
+  const cleanUpTokens = async () => {
     try {
       await pool.query('SELECT cleanup_refresh_tokens()');
-      await pool.query('SELECT cleanup_verification_tokens()');
+      await deleteExpiredSignUpLinks();
       // Log only in development
       if (env.NODE_ENV !== 'production') {
         console.log('🧹 Auth token cleanup completed');
       }
     } catch (err) {
-      console.error('Auth token cleanup failed:', err);
+      console.error('Auth token cleanup failed:', loggedError(err));
     }
-  }, 6 * 60 * 60 * 1000);
+  };
+  void cleanUpTokens();
+  repeat(cleanUpTokens, 6 * 60 * 60 * 1000);
 }

@@ -29,7 +29,7 @@ export async function buildAdmin(): Promise<User> {
     }
     return existing;
   }
-  return createUser({ email: BUILD_ADMIN_EMAIL, displayName: 'Build', emailVerified: true, role: 'admin' });
+  return createUser({ email: BUILD_ADMIN_EMAIL, displayName: 'Build', role: 'admin' });
 }
 
 /** An access token for the build's account. */

@@ -2,8 +2,8 @@
  * What the sign-in and account calls answer (ADR-0066): the success bodies of
  * the endpoints `frontend/src/api/auth.ts` calls, and of the session refresh
  * `frontend/src/api/fetchUtils.ts` makes, declared once. That is a session
- * started, refreshed or exchanged for, a password changed, the messages the
- * registration flow answers with, and the signed-in account.
+ * started, refreshed or exchanged for, a password changed, what a sign-up
+ * answers on its way to an account, and the signed-in account.
  *
  * These describe the shape of what the body carries and nothing else. A body
  * that starts a session carries the access token and nothing more secret: the
@@ -46,7 +46,7 @@ const accessToken = z.string()
 export const SessionStarted = z.strictObject({
   accessToken,
   user: PublicUser,
-}).describe('A session started by signing in or verifying an email, or renewed from the refresh cookie.');
+}).describe('A session started by signing in or finishing a sign-up, or renewed from the refresh cookie.');
 export type SessionStarted = z.infer<typeof SessionStarted>;
 
 export const CodeExchanged = z.strictObject({
@@ -89,8 +89,13 @@ export type PasswordChanged = z.infer<typeof PasswordChanged>;
 
 export const AuthMessage = z.strictObject({
   message: z.string(),
-}).describe('What registration and a resent verification answer, the same whether or not the address has an account.');
+}).describe('What asking to sign up answers, the same whether or not the address has an account.');
 export type AuthMessage = z.infer<typeof AuthMessage>;
+
+export const SignUpLink = z.strictObject({
+  email: z.string().describe('The address the letter was sent to, which the account will have.'),
+}).describe('A sign-up letter\'s link that still works. Asking uses nothing up.');
+export type SignUpLink = z.infer<typeof SignUpLink>;
 
 export const LoggedOut = z.strictObject({
   success: z.literal(true),

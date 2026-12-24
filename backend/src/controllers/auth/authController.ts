@@ -1,6 +1,7 @@
 /**
  * Email/password sign-in, the session's tokens, and the account's password
- * (ADR-0071: each handler takes its parsed input and returns its body).
+ * (ADR-0071: each handler takes its parsed input and returns its body). Signing
+ * up is `signUpController.ts`.
  *
  * A handler that decides a session sets or clears the refresh cookie on the
  * exchange's response; the access token goes in the body, whose route declares
@@ -11,14 +12,12 @@ import passport from 'passport';
 import type { z } from 'zod/v4';
 import type { RouteExchange } from '../../api/route.js';
 import type {
-  AuthMessage, CodeExchangeAnswer, LoggedOut, PasswordChanged, PublicUser, SessionStarted, SignInAnswer,
+  CodeExchangeAnswer, LoggedOut, PasswordChanged, PublicUser, SessionStarted, SignInAnswer,
 } from '../../api/responses/auth.js';
 import { badRequest, createError, failure, notFound } from '../../middleware/errorHandler.js';
 import {
   hashPassword,
   verifyPassword,
-  findUserByEmail,
-  createUser,
   generateAccessToken,
   generateTokenPair,
   rotateRefreshToken,
@@ -31,88 +30,21 @@ import {
   updatePasswordHash,
   checkBreachedPassword,
   blacklistAccessToken,
-  createVerificationToken,
-  verifyEmailToken,
-  deleteVerificationTokensForUser,
 } from '../../services/authService.js';
-import { sendVerificationEmail } from '../../services/emailService.js';
-import type {
-  changePasswordSchema, exchangeCodeSchema, loginSchema, registerSchema, resendVerificationSchema, verifyEmailSchema,
-} from '../../types/auth.js';
+import type { changePasswordSchema, exchangeCodeSchema, loginSchema } from '../../types/auth.js';
+import { breachedPassword } from './breachedPassword.js';
 import { authCodes, clearRefreshCookie, getRefreshToken, setRefreshCookie } from './sessionTokens.js';
 import { answerSignIn } from './signIn.js';
 import { loggedError } from '../../middleware/loggedError.js';
-
-/** The sentence a breached password is refused with, naming how often it leaked. */
-function breachedPassword(breachCount: number): Error {
-  return badRequest(
-    `This password has appeared in ${breachCount.toLocaleString()} data breaches. Please choose a different password.`,
-  );
-}
 
 // =============================================================================
 // Email/Password Authentication
 // =============================================================================
 
 /**
- * POST /api/auth/register
- * Register a new user with email/password.
- * Always returns the same response regardless of whether the email exists
- * (credential enumeration resistance — OWASP ASVS V6.3.8).
- * No auto-login; user must verify email first.
- */
-export async function register(
-  { body: { email, password, displayName } }: { body: z.output<typeof registerSchema> },
-): Promise<AuthMessage> {
-  let breachCount = 0;
-  try {
-    const existingUser = await findUserByEmail(email);
-
-    if (existingUser) {
-      // If existing user is unverified and local, silently resend verification
-      if (!existingUser.emailVerified && existingUser.authProvider === 'local') {
-        try {
-          await deleteVerificationTokensForUser(existingUser.id);
-          const token = await createVerificationToken(existingUser.id);
-          await sendVerificationEmail(email, token);
-        } catch {
-          // Silently fail — don't leak that the account exists
-        }
-      }
-      // Always return the same response (no 409, no leak), below
-    } else {
-      // Check against breached password database (HIBP k-Anonymity)
-      breachCount = await checkBreachedPassword(password);
-      if (breachCount === 0) {
-        const passwordHash = await hashPassword(password);
-        const user = await createUser({
-          email,
-          passwordHash,
-          displayName,
-          authProvider: 'local',
-          emailVerified: false,
-        });
-
-        // Create verification token and send email
-        const token = await createVerificationToken(user.id);
-        await sendVerificationEmail(email, token);
-      }
-    }
-  } catch (error) {
-    console.error('Registration error:', loggedError(error));
-    throw failure('Registration failed', 500);
-  }
-  if (breachCount > 0) throw breachedPassword(breachCount);
-
-  return { message: 'Check your email to verify your account' };
-}
-
-/**
  * POST /api/auth/login
  * Login with email/password. An account waiting to be erased is answered with
  * that and no session (`answerSignIn`), once its password was right.
- * Rejects unverified local accounts with a specific error code so the
- * frontend can show a "resend verification email" option.
  */
 export async function login(
   _input: { body: z.output<typeof loginSchema> },
@@ -143,70 +75,7 @@ export async function login(
   });
   if (!fullUser) throw failure('User not found', 500);
 
-  // Block login for unverified local accounts
-  if (!fullUser.emailVerified && fullUser.authProvider === 'local') {
-    throw failure('Please verify your email before logging in', 403, 'EMAIL_NOT_VERIFIED');
-  }
-
   return answerSignIn(fullUser, res, Date.now() / 1000);
-}
-
-// =============================================================================
-// Email Verification
-// =============================================================================
-
-/**
- * POST /api/auth/verify-email
- * Verify email address using the token from the verification link.
- * On success: auto-logs in the user (generates token pair).
- */
-export async function verifyEmail(
-  { body: { token } }: { body: z.output<typeof verifyEmailSchema> },
-  { res }: RouteExchange,
-): Promise<SessionStarted> {
-  let user: Awaited<ReturnType<typeof verifyEmailToken>>;
-  try {
-    user = await verifyEmailToken(token);
-  } catch (error) {
-    console.error('Email verification error:', loggedError(error));
-    throw failure('Email verification failed', 500);
-  }
-
-  // Generate tokens (auto-login after verification)
-  const tokens = user && await generateTokenPair(user).catch((error: unknown) => {
-    console.error('Email verification error:', loggedError(error));
-    throw failure('Email verification failed', 500);
-  });
-  // No tokens: the account was asked to be deleted since the link was read,
-  // which ends its links with its sessions.
-  if (!user || !tokens) throw badRequest('Invalid or expired verification link');
-  setRefreshCookie(res, tokens.refreshToken);
-  return { accessToken: tokens.accessToken, user: toPublicUser(user) };
-}
-
-/**
- * POST /api/auth/resend-verification
- * Resend verification email. Always returns the same response regardless
- * of whether the email exists (credential enumeration resistance).
- */
-export async function resendVerification(
-  { body: { email } }: { body: z.output<typeof resendVerificationSchema> },
-): Promise<AuthMessage> {
-  try {
-    const user = await findUserByEmail(email);
-
-    // Only resend for unverified local accounts
-    if (user && !user.emailVerified && user.authProvider === 'local') {
-      await deleteVerificationTokensForUser(user.id);
-      const token = await createVerificationToken(user.id);
-      await sendVerificationEmail(email, token);
-    }
-  } catch (error) {
-    console.error('Resend verification error:', loggedError(error));
-    throw failure('Failed to resend verification email', 500);
-  }
-  // Always return the same response (credential enumeration resistance)
-  return { message: 'If an account exists with this email, a verification link has been sent' };
 }
 
 // =============================================================================

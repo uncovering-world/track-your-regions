@@ -24,7 +24,7 @@ describe('runCreateAdmin', () => {
     expect(res.created).toBe(true);
     expect(hashPassword).toHaveBeenCalledWith('StrongPass123');
     expect(createUser).toHaveBeenCalledWith(expect.objectContaining({
-      email: 'a@b.com', role: 'admin', emailVerified: true, passwordHash: 'HASH', authProvider: 'local',
+      email: 'a@b.com', role: 'admin', passwordHash: 'HASH', authProvider: 'local',
     }));
   });
 

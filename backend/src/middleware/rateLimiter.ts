@@ -50,12 +50,17 @@ export const loginLimiter = rateLimit({
   message: { error: 'Too many login attempts, please try again later' },
 });
 
+/**
+ * Asking for a sign-up letter, the first or another. Whoever asks names the
+ * address, so this is also how many letters one IP can have us send to
+ * somebody else: enough for a sign-up whose letter goes astray, and no more.
+ */
 export const registerLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, // 1 hour
-  max: 5, // 5 registrations per hour per IP
+  max: 5, // 5 letters per hour per IP
   standardHeaders: 'draft-7',
   legacyHeaders: false,
-  message: { error: 'Too many registration attempts, please try again later' },
+  message: { error: 'Too many sign-up letters asked for. Try again in an hour.' },
 });
 
 export const refreshLimiter = rateLimit({
@@ -66,7 +71,8 @@ export const refreshLimiter = rateLimit({
   message: { error: 'Too many requests, please try again later' },
 });
 
-export const verifyEmailLimiter = rateLimit({
+/** Reading a sign-up link and finishing the sign-up with it, one budget for both: each takes a token of 32 random bytes. */
+export const signUpLinkLimiter = rateLimit({
   windowMs: 60 * 1000, // 1 minute
   max: 10, // 10 attempts per minute per IP
   standardHeaders: 'draft-7',
@@ -86,14 +92,6 @@ export const exchangeCodeLimiter = rateLimit({
 export const deletionChoiceLimiter = rateLimit({
   windowMs: 60 * 1000, // 1 minute
   max: 10, // 10 attempts per minute per IP
-  standardHeaders: 'draft-7',
-  legacyHeaders: false,
-  message: { error: 'Too many requests, please try again later' },
-});
-
-export const resendLimiter = rateLimit({
-  windowMs: 60 * 60 * 1000, // 1 hour
-  max: 3, // 3 resend attempts per hour per IP
   standardHeaders: 'draft-7',
   legacyHeaders: false,
   message: { error: 'Too many requests, please try again later' },

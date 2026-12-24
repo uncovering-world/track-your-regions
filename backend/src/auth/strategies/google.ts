@@ -83,7 +83,6 @@ export function configureGoogleStrategy(): void {
             authProvider: 'google',
             providerId,
             avatarUrl: avatarUrl || undefined,
-            emailVerified: true, // Google emails are verified
           });
           let promoted = false;
           try {
