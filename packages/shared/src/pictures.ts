@@ -132,6 +132,44 @@ export function commonsFilePage(pictureUrl: string | null | undefined): string |
 }
 
 /**
+ * A Commons file's address as the catalogue stores one, its `Special:FilePath`
+ * URL as Wikidata's query service writes it: every character but the
+ * unreserved ones escaped. `file` is the name with its spaces, as an item states it.
+ */
+export function commonsPictureUrl(file: string): string {
+  const escaped = encodeURIComponent(file).replace(/[!'()*]/g, c => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+  return `http://commons.wikimedia.org/wiki/Special:FilePath/${escaped}`;
+}
+
+/** The hosts of a file's page, the second as a phone opens it. */
+const COMMONS_PAGE_HOSTS = new Set(['commons.wikimedia.org', 'commons.m.wikimedia.org']);
+
+/**
+ * The Commons picture an address a person pastes is of, as the catalogue
+ * stores one, or null where it is of none: the file's own address on either of
+ * the hosts that serve it, or the page about it, which is what the browser
+ * shows of a file. Only the file's name is taken, so a port, a query or a
+ * fragment never reaches what is stored.
+ */
+export function commonsPictureAt(address: string): string | null {
+  const [, host, path] = /^https?:\/\/([^/?#@:]+)(?::\d+)?(\/[^?#]*)/i.exec(address.trim()) ?? [];
+  if (host === undefined) return null;
+  const hostname = host.toLowerCase();
+  const uploaded = commonsUploadFileName(hostname, path);
+  if (uploaded === null && !COMMONS_PAGE_HOSTS.has(hostname)) return null;
+  let title: string;
+  try {
+    title = decodeURIComponent(uploaded ?? path).replace(/^\/wiki\/(?:File:|Special:FilePath\/)/i, '');
+  } catch {
+    return null;
+  }
+  const name = title.replaceAll('_', ' ').trim();
+  // A title holds no slash, so what still has one is the path of another page.
+  if (name === '' || name.includes('/') || !namesAPictureFile(encodeURIComponent(name))) return null;
+  return commonsPictureUrl(name);
+}
+
+/**
  * The field a held picture is answered together with (ADR-0039, #1034).
  *
  * A picture and its credit are one answer: publishing or declining one reaches

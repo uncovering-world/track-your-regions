@@ -7,12 +7,9 @@
  * parted by semicolons the first that counts is taken.
  */
 
-import { commonsFileName } from '../imageCredit.js';
-import { pictureUrl } from '../subset/values.js';
+import { commonsPictureAt, commonsPictureUrl } from '@tyr/shared/pictures';
 import { isCommonsPictureUrl } from '../../../types/urlSafety.js';
 import type { LifeMarker } from './candidates.js';
-
-const FILE_PAGE_HOSTS = new Set(['commons.wikimedia.org', 'commons.m.wikimedia.org']);
 
 /**
  * A title with its percent escapes read. MediaWiki allows none in a title, so
@@ -23,18 +20,6 @@ function decoded(title: string): string {
     return decodeURIComponent(title);
   } catch {
     return title;
-  }
-}
-
-/** The file a page of Commons is about, or null for any other address. */
-function fileOfPage(value: string): string | null {
-  let page: URL;
-  try {
-    page = new URL(value);
-    if (!FILE_PAGE_HOSTS.has(page.hostname)) return null;
-    return fileOfTitle(decodeURIComponent(page.pathname.replace(/^\/wiki\//, '')));
-  } catch {
-    return null;
   }
 }
 
@@ -49,8 +34,8 @@ const partsOf = (value: string | null): string[] => (value ?? '').split(';').map
 /** The marker's picture as the catalogue stores one, or null. */
 export function pictureOf(marker: Pick<LifeMarker, 'wikimediaCommons' | 'image'>): string | null {
   for (const part of [...partsOf(marker.wikimediaCommons), ...partsOf(marker.image)]) {
-    const file = fileOfTitle(part) ?? commonsFileName(part) ?? fileOfPage(part);
-    const url = file === null ? null : pictureUrl(file);
+    const file = fileOfTitle(part);
+    const url = file === null ? commonsPictureAt(part) : commonsPictureUrl(file);
     if (url !== null && isCommonsPictureUrl(url)) return url;
   }
   return null;

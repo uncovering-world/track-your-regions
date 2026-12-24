@@ -7,6 +7,7 @@
  * exception kept on purpose: a year before the common era (`yearOf`).
  */
 
+import { commonsPictureUrl } from '@tyr/shared/pictures';
 import type { CompactStatement, CompactValue } from '../../dumps/wikidata/compactEntity.js';
 import { preferredPicture } from '../wikidataUtils.js';
 
@@ -60,18 +61,12 @@ export function itemsOf(statements: CompactStatement[]): string[] {
   return statements.map(statement => itemOf(statement.value)).filter((id): id is string => id !== null);
 }
 
-/** A Commons file's `Special:FilePath` URL as WDQS writes it: every character but the unreserved ones escaped. */
-export function pictureUrl(file: string): string {
-  const escaped = encodeURIComponent(file).replace(/[!'()*]/g, c => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
-  return `http://commons.wikimedia.org/wiki/Special:FilePath/${escaped}`;
-}
-
 /**
- * Every picture of an item's best-ranked `P18` statements, as `pictureUrl` writes them,
+ * Every picture of an item's best-ranked `P18` statements, as `commonsPictureUrl` writes them,
  * deduplicated and in URL order, the order `preferredPicture` keeps the first of (#1778).
  */
 export function picturesOf(statements: CompactStatement[] | undefined): string[] {
-  const urls = bestStatements(statements).map(s => textOf(s.value)).filter((f): f is string => f !== null).map(pictureUrl);
+  const urls = bestStatements(statements).map(s => textOf(s.value)).filter((f): f is string => f !== null).map(commonsPictureUrl);
   // By UTF-16 code unit, the order `preferredPicture`'s `<` compares in.
   return [...new Set(urls)].sort();
 }

@@ -7,10 +7,11 @@
  * tells them apart, since no statement says what a picture shows.
  */
 
+import { commonsPictureUrl } from '@tyr/shared/pictures';
 import { isCommonsPictureUrl } from '../../../types/urlSafety.js';
 import type { CompactStatement } from '../../dumps/wikidata/compactEntity.js';
 import { statementId } from '../statedDate.js';
-import { pictureUrl, textOf } from '../subset/values.js';
+import { textOf } from '../subset/values.js';
 
 /** A person's picture as the catalogue writes one, and the statement it was read from. */
 export interface PortraitChoice {
@@ -45,7 +46,7 @@ export function portraitOf(statements: readonly CompactStatement[]): PortraitCho
     const file = textOf(value);
     const statement = statementId(id);
     if (file === null || statement === null || names(file, NOT_THE_PERSON)) continue;
-    const imageUrl = pictureUrl(file);
+    const imageUrl = commonsPictureUrl(file);
     // A P18 may name a PDF or a film, which no page can draw.
     if (!isCommonsPictureUrl(imageUrl)) continue;
     if (!names(file, A_LIKENESS)) return { imageUrl, statement };
