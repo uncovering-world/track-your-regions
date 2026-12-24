@@ -1,5 +1,15 @@
+# What every service gives up (#3386): no process gains rights through a setuid
+# binary of its image, and none holds a kernel capability. A service that needs
+# one adds it back beside its reason. `pids_limit`, on each service, stops a
+# runaway of processes and threads; the ones on Node have the most room, since a
+# test run starts a worker for each core, each with threads of its own.
+x-least-privilege: &least-privilege
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+
 services:
   db:
+    <<: *least-privilege
     # PostgreSQL 18 and PostGIS 3.7 on Debian, pinned by digest (ADR-0285).
     image: postgis/postgis:18-3.7@sha256:5444531ee802df86c55f9c9b36f95b1c56b99768278c48105e9e927fe8359a7a
     container_name: ${STACK_NAME:-tyr-ng}-db
@@ -30,6 +40,14 @@ services:
       timeout: 5s
       retries: 5
       start_period: 120s
+    # The entrypoint starts as root, takes the volume for postgres and becomes
+    # postgres, which holds none of these.
+    cap_add: [CHOWN, DAC_OVERRIDE, SETGID, SETUID]
+    # Written beside the volume: the socket and its lock, and what an init
+    # script or a psql session leaves in /tmp. Sorts spill to the volume.
+    read_only: true
+    tmpfs: [/run/postgresql, /tmp]
+    pids_limit: 512
     # Memory (#3285, ADR-0276): each service `up` starts is held to a limit,
     # so a runaway process is killed inside its own container rather than
     # freezing the host. The limits add up past the host's RAM on purpose;
@@ -53,6 +71,7 @@ services:
     stop_grace_period: 2m
 
   backend:
+    <<: *least-privilege
     build:
       context: ./backend
       dockerfile: Dockerfile
@@ -181,6 +200,7 @@ services:
     # About 1.5 GB during a places pass (#3285).
     mem_limit: 10g
     memswap_limit: 12g
+    pids_limit: 2048
 
   # The dump worker (ADR-0106): runs the public dump builds the admin panel
   # queues, in a process of its own with no file watcher, so an edit, a pull or
@@ -214,6 +234,7 @@ services:
     memswap_limit: 18g
 
   frontend:
+    <<: *least-privilege
     build:
       context: ./frontend
       dockerfile: Dockerfile
@@ -273,12 +294,14 @@ services:
     # A preview rebuild runs `vite build` here (#3285).
     mem_limit: 4g
     memswap_limit: 4g
+    pids_limit: 2048
 
   # Martin Vector Tile Server
   # Serves MVT tiles directly from PostGIS for fast map rendering. Pinned by tag
   # and digest, so the image is the one the tiles were compared on; moving it
   # follows martin/README.md (the 1.x line's tags carry no "v").
   martin:
+    <<: *least-privilege
     image: ghcr.io/maplibre/martin:1.16.1@sha256:59902019bf9038926ff0c71174237d6852e64c457830a6349abe7090be8818ca
     container_name: ${STACK_NAME:-tyr-ng}-martin
     environment:
@@ -292,13 +315,19 @@ services:
       db:
         condition: service_healthy
     command: ["--config", "/config.yaml"]
+    # The image names no user and would run as root. This is its `nobody`: it
+    # reads one file, writes none and listens above port 1024.
+    user: "65534:65534"
+    read_only: true
     mem_limit: 2g
     memswap_limit: 2g
+    pids_limit: 512
     # No restart policy on purpose: with `unless-stopped`, a docker daemon
     # restart resurrects Martin without the db (which has no policy), causing
     # an endless crash-loop whose log backlog floods the next `compose up`.
 
   cv-python:
+    <<: *least-privilege
     build:
       context: ./cv-python
       dockerfile: Dockerfile
@@ -313,19 +342,29 @@ services:
     volumes:
       - ./cv-python/app:/app/app:ro,z
       - ${DATA_DIR:-./data}:/app/data:z
+      # EasyOCR downloads its two models here the first time a map is read, and
+      # checks each against the checksum it carries. A volume, so that a new
+      # container does not download them again.
+      - cv_models:/home/appuser/.EasyOCR
     environment:
       - PYTHONUNBUFFERED=1
       - CV_LOG_LEVEL=${CV_LOG_LEVEL:-INFO}
       # Empty keeps the middleware's own cap (`DEFAULT_MAX_BODY_BYTES`, 100 MB).
       - CV_MAX_BODY_BYTES=${CV_MAX_BODY_BYTES:-}
+    # An uploaded map past 1 MB is held in /tmp while it is read.
+    read_only: true
+    tmpfs: [/tmp]
     mem_limit: 4g
     memswap_limit: 4g
+    # Eight requests at once, each with a thread for each core in torch and OpenCV.
+    pids_limit: 1024
     # No restart policy on purpose — see the note on the martin service.
 
   # One-off GADM loader (GDAL + psycopg2 + shapely). Not started by
   # `docker compose up` (tools profile); invoked by `npm run db:load-gadm` via
   # `docker compose run --rm db-loader ...`, so the host needs no Python/GDAL.
   db-loader:
+    <<: *least-privilege
     build:
       context: ./db
       dockerfile: Dockerfile
@@ -340,9 +379,16 @@ services:
     volumes:
       - ./db:/app/db:ro,z
     working_dir: /app
+    # A load writes to the database, and an extracted GeoPackage under data/.
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 4g
+    memswap_limit: 4g
+    pids_limit: 512
     depends_on:
       db:
         condition: service_healthy
 
 volumes:
   postgres18_data:
+  cv_models:

@@ -16,7 +16,10 @@ RUN sed -i 's|^URIs: http:|URIs: https:|' /etc/apt/sources.list.d/*.sources \
     && apt-get update && apt-get upgrade -y \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 COPY app/ ./app/
-RUN useradd --create-home --shell /usr/sbin/nologin appuser && chown -R appuser:appuser /app
+# The models' folder exists here, appuser's, so that the volume compose mounts on
+# it starts as appuser's too.
+RUN useradd --create-home --shell /usr/sbin/nologin appuser && chown -R appuser:appuser /app \
+    && install -d -o appuser -g appuser /home/appuser/.EasyOCR
 USER appuser
 EXPOSE 8000
 # `--limit-concurrency 8` caps in-flight requests; excess connections get a

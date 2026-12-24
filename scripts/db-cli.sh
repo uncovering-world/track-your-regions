@@ -430,7 +430,9 @@ hold_gadm_copy() {
 
 # GADM's GeoPackage as the loader container reads it. Sets GADM_LOADER_GPKG to
 # its path and GADM_DATA_MOUNT to the mount that reaches it, as the container
-# sees them. Called in the script's own shell, never in a $(...), whose exit
+# sees them, and GADM_LOADER_USER to the user that may read it: the operator for
+# a file of the operator's own, which may be closed to everybody else, and the
+# image's user for the copy it extracts itself. Called in the script's own shell, never in a $(...), whose exit
 # would fire the trap at once.
 #
 # A GeoPackage of the release already on this machine is read first (#2961):
@@ -465,6 +467,7 @@ extract_gadm_gpkg() {
         echo -e "${BLUE}Using the GeoPackage on this machine: $local_gpkg${NC}"
         GADM_LOADER_GPKG=/app/gadm/gadm_410.gpkg
         GADM_DATA_MOUNT="$local_gpkg:$GADM_LOADER_GPKG:ro,z"
+        GADM_LOADER_USER="$(id -u):$(id -g)"
         return
     fi
 
@@ -483,6 +486,7 @@ extract_gadm_gpkg() {
     # and inside the dumps directory, and removed when the command ends.
     local work="$dumps/.gadm-load-$$"
     GADM_DATA_MOUNT="$(host_data_dir):/app/data:z"
+    GADM_LOADER_USER=ubuntu
     # Expanded now, since the trap runs after this function's locals are gone,
     # and quoted by printf %q, so a path with a quote in it still parses.
     local cleanup
@@ -561,7 +565,7 @@ cmd_load_gadm() {
     echo -e "${BLUE}Step 1/2: Loading leaf division geometries from GADM...${NC}"
     docker compose run --rm -T \
         -e DB_NAME="$active" -e DB_HOST=db -e DB_PORT=5432 \
-        -v "$data_mount" \
+        -v "$data_mount" --user "$GADM_LOADER_USER" \
         db-loader python3 /app/db/init-db.py "${loader_args[@]}"
 
     # Step 2: Compute parent geometries (countries, continents, etc.)
@@ -614,7 +618,7 @@ cmd_gadm_attributions() {
     extract_gadm_gpkg "$active"
     docker compose run --rm -T \
         -e DB_NAME="$active" -e DB_HOST=db -e DB_PORT=5432 \
-        -v "$GADM_DATA_MOUNT" \
+        -v "$GADM_DATA_MOUNT" --user "$GADM_LOADER_USER" \
         db-loader python3 /app/db/init-db.py -s "$GADM_LOADER_GPKG" --attributions
     echo -e "${GREEN}Countries written.${NC}"
 }

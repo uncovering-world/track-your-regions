@@ -32,3 +32,7 @@ RUN python3 /tmp/image-pins/check_image_versions.py /tmp/image-pins/requirements
  && rm -rf /tmp/image-pins
 
 WORKDIR /app
+
+# The base's own unprivileged user, uid 1000 as the backend's `node`, whose copy
+# of GADM the load extracts beside the zip.
+USER ubuntu
