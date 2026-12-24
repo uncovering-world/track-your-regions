@@ -1,7 +1,7 @@
 # ADR-0314: A traveller's screen is the map and one still panel, and green says only "I was here"
 
 **Date:** 2026-12-24
-**Status:** Accepted
+**Status:** Accepted — decision 7 replaced by [ADR-0324](0324-the-interface-is-set-in-alegreya-sans-and-titles-in-charis.md): the interface is set in Alegreya Sans and titles in Charis
 
 ---
 

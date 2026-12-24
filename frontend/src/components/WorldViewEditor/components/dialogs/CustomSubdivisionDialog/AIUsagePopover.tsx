@@ -167,7 +167,7 @@ export function AIUsagePopover({
                 </Typography>
               )}
             </Box>
-            <Typography variant="h5" fontWeight="bold">
+            <Typography variant="h6" component="div">
               ${totalStats.totalCost.toFixed(4)}
             </Typography>
           </Box>

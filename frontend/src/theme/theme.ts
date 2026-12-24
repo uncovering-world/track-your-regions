@@ -33,7 +33,7 @@ declare module '@mui/material/styles' {
 
 // ── Font tokens (shared) ───────────────────────────────────────
 const font = {
-  ui:      '"Overpass", sans-serif',
+  ui:      '"Alegreya Sans", sans-serif',
   mono:    '"JetBrains Mono", monospace',
 } as const;
 
@@ -169,7 +169,9 @@ export type SxTokens = ReturnType<typeof createSx>;
 
 export type ThemeMode = 'light' | 'dark';
 
-const FACE = '"Overpass", "Helvetica", "Arial", sans-serif';
+const FACE = '"Alegreya Sans", "Helvetica", "Arial", sans-serif';
+/** The face of a page's title: the region or the place that is open (ADR-0324). It has one weight. */
+const TITLE = { fontFamily: '"Atlas Serif", "Georgia", serif', fontWeight: 400 } as const;
 
 /** Create a full MUI theme that reacts to the current mode */
 export function createAppTheme(mode: ThemeMode) {
@@ -203,17 +205,15 @@ export function createAppTheme(mode: ThemeMode) {
       success: { main: t.been, light: t.beenTint, dark: t.beenHover, contrastText: t.onBeen },
     },
     typography: {
-      // One face for the whole app (#2700): a heading is Overpass at a weight,
-      // never a second family.
       fontFamily: FACE,
       fontWeightRegular: 500,
       fontWeightMedium: 600,
       fontWeightBold: 700,
-      h1: { fontWeight: 700 },
-      h2: { fontWeight: 700 },
-      h3: { fontWeight: 700 },
-      h4: { fontWeight: 700 },
-      h5: { fontWeight: 700 },
+      h1: TITLE,
+      h2: TITLE,
+      h3: TITLE,
+      h4: TITLE,
+      h5: TITLE,
       h6: { fontWeight: 700 },
       body2: { fontSize: '0.9375rem', lineHeight: 1.35 },
       caption: { fontSize: '0.8125rem', lineHeight: 1.4 },
