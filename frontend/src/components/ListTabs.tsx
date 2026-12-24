@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from 'react';
 import { Box, ButtonBase } from '@mui/material';
-import type { PanelTab } from './MapPanel';
+import type { PanelTab } from './panelTabs';
 
 interface ListTabsProps {
   /** What the row is a choice of, for a reader who does not see it. */

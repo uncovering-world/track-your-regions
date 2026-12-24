@@ -471,7 +471,9 @@ many places the catalogue holds of it, and *No places* under them.
 over them, and the points are not read at all. The choice is kept in this browser (`tyr.worldPlaces`)
 and not in the address, since it says how one traveller reads their own map; an address that names a
 kind shows that kind whatever is kept. Inside a region the panel's tab is the same choice: *Regions*
-draws the regions, *Places* the places.
+draws the regions, *Places* the places. A region that holds no regions, Vienna, has no *Regions* tab
+and opens on its places (`hasRegions`, `panelTabs.ts`); the reader's own tab is kept, so a step up to
+Austria lists the regions again.
 
 **A click is a way in rather than a selection**, because there is no list to select into. It
 asks the object's own read which regions will hold it and opens it at the smallest one in the
@@ -911,7 +913,7 @@ below, and each is scoped to the level on screen (`useRegionMetadata`):
 |-------|-----------|---------------|
 | World-view root | `tile_world_view_all_leaf_regions`, with the root-region borders overlaid | none — the root regions are already in hand, from `useNavigation` |
 | A region with subregions | `tile_region_subregions` | its children, `GET /api/world-views/regions/:id/subregions` |
-| A leaf region | `tile_region_subregions` of its parent | its siblings — the same read, under the same React Query key `RegionList` uses, so one request answers both |
+| A leaf region | `tile_region_subregions` of its parent | its siblings, `GET /api/world-views/regions/:id/subregions` of its parent |
 | GADM root / a division | `tile_root_divisions` / `tile_division_subdivisions` | the divisions at that level |
 
 The root row is the one worth stating. Drawing *every* leaf region of the world
@@ -948,8 +950,7 @@ Three consequences worth keeping in mind when touching this path:
   #666 that rule was `turf.bbox`, which framed the whole globe.
 - **`tile_region_islands` carries no `parent_region_id`.** A click on the real
   coastline of a hull region therefore arrives parentless, and the same
-  completion fills it in; without it the map would stay at the level above and
-  the list would show root regions where the region's siblings belong.
+  completion fills it in; without it the map would stay at the level above.
 - **No region layer draws unscoped**: each names either the world view or a
   parent id inside one. The two GADM layers in the table above are not an
   exception to it — they draw administrative divisions, which belong to no world
@@ -1063,7 +1064,7 @@ When a context feature is clicked, `parentRegionId` is taken from the feature's 
 
 **Hover name fallback**: `metadataById` only contains current-level children. For ancestor/sibling regions, `hoveredRegionName` falls back to querying tile feature properties (`name` field) from context sources.
 
-Context layers are hidden during exploration mode (added to the visibility toggle list in `useMapFeatureState.ts`).
+Context layers are hidden while the places have the map (`areRegionsHidden`, `RegionMapVT.tsx`; the toggle list is in `useMapFeatureState.ts`).
 
 ### Stale hover clearing
 
@@ -1071,9 +1072,11 @@ A native `mouseleave` listener is attached to the map container in `useMapIntera
 
 ### Region outline during exploration
 
-When exploring a region (viewing experience markers), fill layers, island layers, and context layers are hidden, but the `region-outline` and `hull-outline` layers remain visible in the map's ink for geographic context:
+A region that holds no regions has no *Regions* tab, so its map keeps the regions round it beside its places while none of them is open: Lower Austria lies round Vienna, is named under the pointer and is gone to by a press. A dot or a place's own outline answers before the region under it (`onAPlace`), and the open region itself answers nothing, so a dot just missed opens nothing. Its own outline is the open region's, as on the *Regions* tab.
 
-- **Leaf region** (no subregions): only the selected region's outline is visible (1.8px, 0.75 opacity); sibling outlines are hidden (width 0)
+Everywhere else, when exploring a region (viewing experience markers), fill layers, island layers, and context layers are hidden, but the `region-outline` and `hull-outline` layers remain visible in the map's ink for geographic context:
+
+- **Leaf region** (no subregions), with a place open: only the selected region's outline is visible (1.8px, 0.75 opacity); sibling outlines are hidden (width 0)
 - **Non-leaf region** (has subregions): all children outlines are shown (1.5px, 0.6 opacity), collectively tracing the parent boundary
 
 Style configuration lives in `layerStyles.ts` — `regionOutlinePaint()` and `hullOutlinePaint()` both delegate to a shared `outlinePaint()` function that accepts an optional `ExploringParams` object. Visibility toggling lives in `useMapFeatureState.ts`.

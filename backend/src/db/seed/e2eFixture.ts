@@ -106,6 +106,16 @@ const REFUSED_PART = {
 const REGION_WKT =
   'MULTIPOLYGON(((10 50, 10.5 50, 10.5 50.5, 10 50.5, 10 50)))';
 
+/**
+ * A region that holds one, beside Testland, which holds none: the panel of the first lists its regions, of the second
+ * its places. The child goes in after its parent and gets its outline before it, since a child's outline written
+ * clears the parent's.
+ */
+const NESTED_REGIONS = [
+  { id: 9003, name: 'Northmark', parentId: 9002, wkt: 'MULTIPOLYGON(((12 50.25, 12.5 50.25, 12.5 50.5, 12 50.5, 12 50.25)))' },
+  { id: 9002, name: 'Outermark', parentId: null, wkt: 'MULTIPOLYGON(((12 50, 12.5 50, 12.5 50.5, 12 50.5, 12 50)))' },
+];
+
 type Source = Pick<ExperienceSourcesRow, 'id' | 'kind_id'>;
 
 async function sourceNamed(client: PoolClient, name: string): Promise<Source> {
@@ -267,6 +277,12 @@ async function seedRows(client: PoolClient): Promise<void> {
     'UPDATE regions SET geom = ST_GeomFromText($1, 4326) WHERE id = $2',
     [REGION_WKT, E2E_REGION_ID],
   );
+  for (const { id, name, parentId } of [...NESTED_REGIONS].reverse()) {
+    await client.query('INSERT INTO regions (id, world_view_id, name, parent_region_id) VALUES ($1, $2, $3, $4)', [id, E2E_WORLD_VIEW_ID, name, parentId]);
+  }
+  for (const { id, wkt } of NESTED_REGIONS) {
+    await client.query('UPDATE regions SET geom = ST_GeomFromText($1, 4326) WHERE id = $2', [wkt, id]);
+  }
 
   // Each under an id of its source's scheme: a World Heritage site's number, a Wikidata item.
   for (const exp of EXPERIENCES) await seedPlace(client, exp, unesco, 'auto', String(exp.id));

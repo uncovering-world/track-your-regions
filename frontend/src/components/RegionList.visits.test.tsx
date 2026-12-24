@@ -72,8 +72,6 @@ vi.mock('../hooks/usePlaceSides', async (importOriginal) => ({
 vi.mock('../hooks/useVisitedExperiences', () => ({ useVisitWritePending: () => false }));
 // The date line and the trips are the offer's own, specced beside it.
 vi.mock('./shared/lazyVisitTrips', () => ({ LazyVisitDateLine: () => null, LazyTripsSection: () => null }));
-// A moved tick's card above the list is specced beside it (`MovedVisitCards.test.tsx`).
-vi.mock('./MovedVisitCards', () => ({ MovedVisitCards: () => null }));
 
 // Two kinds; Europe's countries hold 5, 61 and 0 of the second.
 const countsAsked = vi.fn();

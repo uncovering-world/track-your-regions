@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import type { PanelTab } from './MapPanel';
+import type { PanelTab } from './panelTabs';
 import { ListTabs } from './ListTabs';
 
 const TABS = [{ value: 'regions', label: 'Regions' }, { value: 'places', label: 'Places (12)' }] as const;

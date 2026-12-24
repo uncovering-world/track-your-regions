@@ -11,6 +11,8 @@ import { BreadcrumbNavigation } from './BreadcrumbNavigation';
 import { HierarchySwitcher } from './HierarchySwitcher';
 import { ListTabs } from './ListTabs';
 import { PanelBar } from './PanelBar';
+import { hasRegions, type PanelTab } from './panelTabs';
+import { MovedVisitCards } from './MovedVisitCards';
 import { PlacesTab } from './PlacesTab';
 import { usePlacePageAhead } from './place/placePageAhead';
 import { PlaceView } from './place/PlaceView';
@@ -27,9 +29,6 @@ import { RegionCreditLine } from './shared/ViewCreditLine';
 // Fetched when somebody asks for the works: the map opens on regions and places.
 const WorksTab = lazyChunk(() => import('./works/WorksTab').then(m => ({ default: m.WorksTab })));
 
-/** What the panel lists: the regions of the level on screen, the places of the selected one, or the works they show. */
-export type PanelTab = 'regions' | 'places' | 'works';
-
 interface MapPanelProps {
   tab: PanelTab;
   onTab: (tab: PanelTab) => void;
@@ -41,7 +40,7 @@ interface MapPanelProps {
  * the one place: its regions, its places, or the works they show.
  */
 export function MapPanel({ tab, onTab }: MapPanelProps) {
-  const { selectedRegion, selectedDivision } = useNavigation();
+  const { selectedRegion, selectedDivision, selectedWorldView, isCustomWorldView } = useNavigation();
   const { address } = useAppAddress();
   const { selectedExperienceId, worksTotal } = useExperienceContext();
   const placesHere = usePlacesHere();
@@ -62,13 +61,19 @@ export function MapPanel({ tab, onTab }: MapPanelProps) {
             {!awaited && <BreadcrumbNavigation />}
             {!awaited && <PanelTitle />}
           </Box>
+          {!awaited && isCustomWorldView && (
+            // They scroll by themselves past half the height, so the list under them is always there.
+            <Box sx={{ flexShrink: 0, maxHeight: '50%', overflowY: 'auto' }}>
+              <MovedVisitCards worldViewId={selectedWorldView?.id} regionIds={selectedRegion ? [selectedRegion.id] : null} />
+            </Box>
+          )}
           {awaited && <RegionOnItsWay />}
           {!awaited && (selectedRegion ? (
             <>
               <ListTabs
                 label={`What to list of ${selectedRegion.name}`}
                 tabs={[
-                  { value: 'regions', label: 'Regions' },
+                  ...(hasRegions(selectedRegion) ? [{ value: 'regions', label: 'Regions' } as const] : []),
                   { value: 'places', label: placesHere > 0 ? `Places (${placesHere.toLocaleString()})` : 'Places' },
                   { value: 'works', label: worksTotal === undefined ? 'Works' : `Works (${worksTotal.toLocaleString()})` },
                 ]}

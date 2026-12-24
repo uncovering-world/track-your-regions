@@ -20,9 +20,8 @@ import { useVirtualizer } from '@tanstack/react-virtual';
 import { useNavigation } from '../hooks/useNavigation';
 import { useRegionHoverActions, useRegionHoverSelector } from '../hooks/useRegionHover';
 import { useVisitedRegions } from '../hooks/useVisitedRegions';
-import { fetchRootDivisions, fetchSubdivisions, fetchSubregions, fetchRootRegions } from '../api';
+import { fetchRootDivisions, fetchSubdivisions, fetchSubregions } from '../api';
 import { LoadingSpinner } from './shared/LoadingSpinner';
-import { MovedVisitCards } from './MovedVisitCards';
 import { LazyTripsSection, LazyVisitDateLine } from './shared/lazyVisitTrips';
 import { regionRowKey } from './shared/visitRemovals';
 import { closedRegionWords, regionVisitCount, regionVisitWords } from './shared/visitWords';
@@ -45,31 +44,6 @@ async function fetchDivisionsForView(
   if (!worldView) return [];
   if (selectedDivision) return fetchSubdivisions(selectedDivision.id, worldView.id);
   return fetchRootDivisions();
-}
-
-function pickLoadingFlag(args: {
-  isCustomWorldView: boolean;
-  selectedRegion: Region | null;
-  divisionsLoading: boolean;
-  rootRegionsLoading: boolean;
-  subregionsLoading: boolean;
-  siblingsLoading: boolean;
-}): boolean {
-  if (!args.isCustomWorldView) return args.divisionsLoading;
-  if (!args.selectedRegion) return args.rootRegionsLoading;
-  return args.selectedRegion.hasSubregions === true ? args.subregionsLoading : args.siblingsLoading;
-}
-
-function pickRegions(args: {
-  isCustomWorldView: boolean;
-  selectedRegion: Region | null;
-  rootRegions: Region[];
-  subregions: Region[];
-  siblings: Region[];
-}): Region[] {
-  if (!args.isCustomWorldView) return [];
-  if (!args.selectedRegion) return args.rootRegions;
-  return args.selectedRegion.hasSubregions === true ? args.subregions : args.siblings;
 }
 
 function emptyListMessage(
@@ -148,8 +122,6 @@ function DivisionRow({ division, placement, onClick, onHoverChange }: DivisionRo
 
 interface RegionRowProps {
   region: Region;
-  /** The region the traveller has open, in the list of its neighbours. */
-  current: boolean;
   placement: RowPlacement & { index: number };
   /** The traveller's own tick is on it. */
   visited: boolean;
@@ -191,7 +163,7 @@ function regionRowBackground(how: RegionVisitHow | null, isHovered: boolean) {
  * date line a tick opens, the row growing to hold them.
  */
 function RegionRow({
-  region, current, placement, visited, how, inside, holds, narrow, tripsOpen, onClick, onHoverChange, onToggleVisited, onToggleTrips, measure,
+  region, placement, visited, how, inside, holds, narrow, tripsOpen, onClick, onHoverChange, onToggleVisited, onToggleTrips, measure,
 }: RegionRowProps) {
   const isHovered = useRegionHoverSelector(id => id === region.id);
   return (
@@ -207,13 +179,11 @@ function RegionRow({
         onMouseEnter={() => onHoverChange(region.id)}
         onMouseLeave={() => onHoverChange(null)}
         selected={isHovered}
-        aria-current={current || undefined}
         sx={{
           height: `${ROW_HEIGHT}px`,
           backgroundColor: regionRowBackground(how, isHovered),
           transition: 'none', // In step with the region on the map, which lights up at once.
           // A line at the row's start, as the open place's row has: the ground is the visit's.
-          boxShadow: current ? theme => `inset 3px 0 0 ${theme.palette.text.primary}` : 'none',
         }}
       >
         <ListItemText
@@ -227,7 +197,7 @@ function RegionRow({
             : inside?.names.join(', ') ?? regionVisitWords(how, region.name)}
           primaryTypographyProps={{
             noWrap: true,
-            sx: { fontSize: '1rem', fontWeight: current ? 700 : 500 },
+            sx: { fontSize: '1rem', fontWeight: 500 },
           }}
           secondaryTypographyProps={{ noWrap: true, variant: 'caption', sx: { display: 'block', lineHeight: 1.3 } }}
           sx={{ my: 0 }}
@@ -314,15 +284,6 @@ function listLines(regions: Region[]): ListLine[] {
   return lines;
 }
 
-/**
- * The regions whose moved ticks ask above the list: the selected region and
- * the one whose list it is shown in; none selected, every one of the view.
- */
-function movedCardRegions(selected: Region | null): number[] | null {
-  if (!selected) return null;
-  return selected.parentRegionId ? [selected.id, selected.parentRegionId] : [selected.id];
-}
-
 export function RegionList() {
   const {
     selectedWorldView,
@@ -346,11 +307,7 @@ export function RegionList() {
   // Which side of a place lying in two regions the traveller was on (#2892).
   const { askedOn, answerSides } = usePlaceSides(isCustomWorldView ? selectedWorldView?.id : undefined);
   const visitWritePending = useVisitWritePending();
-  // The regions listed are the open one's own, or its neighbours where it has none.
-  const kindCounts = useKindCounts(
-    isCustomWorldView ? selectedWorldView?.id : undefined,
-    (selectedRegion?.hasSubregions === true ? selectedRegion.id : selectedRegion?.parentRegionId) ?? null,
-  );
+  const kindCounts = useKindCounts(isCustomWorldView ? selectedWorldView?.id : undefined, selectedRegion?.id ?? null);
   // The one region whose trips are open under its row.
   const [tripsOf, setTripsOf] = useState<number | null>(null);
   const toggleTrips = useCallback((regionId: number) => {
@@ -366,42 +323,18 @@ export function RegionList() {
     enabled: !!selectedWorldView && !isCustomWorldView,
   });
 
-  // Fetch subregions for selected region (only if it has subregions)
   const { data: subregions = [], isLoading: subregionsLoading } = useQuery({
     queryKey: queryKeys.regions.subregions(selectedRegion?.id),
     queryFn: () => fetchSubregions(selectedRegion!.id),
-    enabled: isCustomWorldView && !!selectedRegion && selectedRegion.hasSubregions === true,
+    enabled: isCustomWorldView && !!selectedRegion,
   });
 
-  // Fetch siblings for leaf regions (regions with same parent)
-  // Also runs if hasSubregions is undefined (treat as no subregions)
-  const { data: siblings = [], isLoading: siblingsLoading } = useQuery({
-    queryKey: queryKeys.regions.subregions(selectedRegion?.parentRegionId ?? 'root'),
-    queryFn: () => selectedRegion?.parentRegionId
-      ? fetchSubregions(selectedRegion.parentRegionId)
-      : fetchRootRegions(selectedWorldView!.id),
-    enabled: isCustomWorldView && !!selectedRegion && selectedRegion.hasSubregions !== true,
-  });
-
-  // For custom world views:
-  // - If no region selected: show root regions (for navigation)
-  // - If region with subregions selected: show subregions
-  // - If leaf region selected: show siblings
-  const isLoading = pickLoadingFlag({
-    isCustomWorldView,
-    selectedRegion,
-    divisionsLoading,
-    rootRegionsLoading,
-    subregionsLoading,
-    siblingsLoading,
-  });
-  const regions = pickRegions({
-    isCustomWorldView,
-    selectedRegion,
-    rootRegions,
-    subregions,
-    siblings,
-  });
+  // The whole world lists its top regions, and a region the ones under it. One that has none lists its
+  // places instead (`MainDisplay`).
+  const listed = selectedRegion ? subregions : rootRegions;
+  const regions = isCustomWorldView ? listed : [];
+  const regionsLoading = selectedRegion ? subregionsLoading : rootRegionsLoading;
+  const isLoading = isCustomWorldView ? regionsLoading : divisionsLoading;
 
   const lines = listLines(regions);
   // Virtual list for performance
@@ -428,29 +361,17 @@ export function RegionList() {
     return <LoadingSpinner />;
   }
 
-  // A tick an edit moved asks above the list of the region it moved to (#2653).
-  // The cards scroll by themselves past half the height, so the list under them is always there.
-  const moved = isCustomWorldView && (
-    <Box sx={{ flexShrink: 0, maxHeight: '50%', overflowY: 'auto' }}>
-      <MovedVisitCards worldViewId={selectedWorldView?.id} regionIds={movedCardRegions(selectedRegion)} />
-    </Box>
-  );
-
   // Show message if no items
   if (itemCount === 0) {
     return (
-      <>
-        {moved}
-        <Typography color="text.secondary" align="center" sx={{ p: 2 }}>
-          {emptyListMessage(isCustomWorldView, selectedRegion, selectedDivision)}
-        </Typography>
-      </>
+      <Typography color="text.secondary" align="center" sx={{ p: 2 }}>
+        {emptyListMessage(isCustomWorldView, selectedRegion, selectedDivision)}
+      </Typography>
     );
   }
 
   return (
     <>
-      {moved}
       {/* What the traveller has been to of the level on screen (ADR-0219
           decision 3): "Visited 2 of 48 · 1 not yet placed" in Europe. */}
       {isCustomWorldView && (canToggle || kindCounts) && (
@@ -493,7 +414,6 @@ export function RegionList() {
                 <RegionRow
                   key={region.id}
                   region={region}
-                  current={region.id === selectedRegion?.id}
                   placement={virtualRow}
                   visited={isVisited(region.id)}
                   how={howOf(region.id)}

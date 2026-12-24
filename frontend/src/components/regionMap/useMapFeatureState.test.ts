@@ -62,7 +62,7 @@ function renderState(
         mapRef: mapRef as React.RefObject<MapRef | null>,
         mapLoaded,
         isCustomWorldView: true,
-        isExploring: false,
+        areRegionsHidden: false,
         visitPaint: states,
         sourceLayerName: 'regions',
         tileUrl: url,
