@@ -19670,7 +19670,7 @@
       },
       "post": {
         "operationId": "postExperiencesByIdClosures",
-        "summary": "End one of a place's closures, or correct its reason and end",
+        "summary": "Add a closure of a place or of a named part of it, end one, or correct it",
         "tags": [
           "experiences"
         ],
@@ -19730,7 +19730,7 @@
     "/api/experiences/{id}/seasons": {
       "post": {
         "operationId": "postExperiencesByIdSeasons",
-        "summary": "Correct the months of one of a place's seasons, or remove it",
+        "summary": "Add a season of a place or of a named part of it, correct one, or remove it",
         "tags": [
           "experiences"
         ],
@@ -24545,6 +24545,66 @@
                 "maximum": 9007199254740991,
                 "description": "The closure, as the closures read names it."
               },
+              "part": {
+                "description": "The part of the place it holds for, or null for the whole place; absent to keep the one it has.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "from": {
+                "description": "Its first day, or null where that is not known; absent to keep the one it has.",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9999
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 31
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "why": {
                 "anyOf": [
                   {
@@ -24631,6 +24691,165 @@
             "required": [
               "act",
               "closureId",
+              "why",
+              "until",
+              "reasonCode"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "act": {
+                "type": "string",
+                "const": "add"
+              },
+              "part": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The part of the place it holds for, in words: \"the inside of the pyramid\". Null for the whole place."
+              },
+              "from": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9999
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 31
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Its first day, or null where that is not known."
+              },
+              "why": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "renovation",
+                      "repair",
+                      "safety",
+                      "other"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "until": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9999
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 31
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Its last day, or null where no end is known."
+              },
+              "reasonCode": {
+                "type": "string",
+                "enum": [
+                  "own-website",
+                  "official-notice",
+                  "other"
+                ],
+                "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionId": {
+                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "act",
+              "part",
+              "from",
               "why",
               "until",
               "reasonCode"
@@ -33063,6 +33282,20 @@
               }
             ],
             "description": "Its season, or null where it is open all year or no curator confirmed one."
+          },
+          "part_closures": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartClosure"
+            },
+            "description": "The closures in force today of its named parts, by the part. Not in a list's rows."
+          },
+          "part_seasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartSeason"
+            },
+            "description": "The seasons of its named parts, by the part. Not in a list's rows."
           }
         },
         "required": [
@@ -33116,7 +33349,9 @@
           "square",
           "time",
           "closure",
-          "season"
+          "season",
+          "part_closures",
+          "part_seasons"
         ],
         "additionalProperties": false,
         "description": "One object, as its own page reads it."
@@ -43344,6 +43579,87 @@
         "additionalProperties": false,
         "description": "Places a curator may add as a part of a place, or wholes to add it to, nearest first (#2118); or the place it is the same place as (#2126)."
       },
+      "PartClosure": {
+        "type": "object",
+        "properties": {
+          "part": {
+            "type": "string",
+            "description": "The part it holds for, in the words a curator gave it: \"the inside of the pyramid\"."
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Its last day, to the precision a curator confirmed: \"Closed until 2027\" on the Pergamon Museum, \"Closed until December 2028\" on Turku Cathedral. Null on a closure with no end known: \"Closed for now\"."
+          },
+          "why": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "renovation",
+                  "repair",
+                  "safety",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why it is closed, where a curator said: renovation, repair, safety."
+          }
+        },
+        "required": [
+          "part",
+          "until",
+          "why"
+        ],
+        "additionalProperties": false,
+        "description": "A closure in force today of a named part of the place (#3378, ADR-0321). The place itself is open, and its card says so in a line of its own: \"Closed: the inside of the pyramid\"."
+      },
       "PartItemBody": {
         "type": "object",
         "properties": {
@@ -44207,6 +44523,39 @@
         ],
         "additionalProperties": false,
         "description": "A part's line the list withdrew, as a curator's verdict on its record left it."
+      },
+      "PartSeason": {
+        "type": "object",
+        "properties": {
+          "part": {
+            "type": "string",
+            "description": "The part it holds for, in the words a curator gave it: \"the inside of the pyramid\"."
+          },
+          "from_month": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The first month it is open, 1 to 12: May on Verla."
+          },
+          "until_month": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The last month it is open: September on Verla."
+          },
+          "shifts": {
+            "type": "boolean",
+            "description": "The months move from year to year, and the mark reads \"Usually open from …\"."
+          }
+        },
+        "required": [
+          "part",
+          "from_month",
+          "until_month",
+          "shifts"
+        ],
+        "additionalProperties": false,
+        "description": "The months of every year a named part of the place can be visited (#3378, ADR-0321): \"Open from April to October: the palace\"."
       },
       "PartWordAnswered": {
         "type": "object",
@@ -45774,6 +46123,13 @@
             "maximum": 9007199254740991,
             "description": "Names the closure in an end or a correction; never reused."
           },
+          "part": {
+            "description": "The named part of the place it holds for (#3378): \"the inside of the pyramid\". Null for the whole place.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "from": {
             "anyOf": [
               {
@@ -45850,7 +46206,7 @@
                 "type": "null"
               }
             ],
-            "description": "Null on one a curator entered without a proposal."
+            "description": "Null on one a curator entered by hand."
           },
           "decidedBy": {
             "description": "The curator who confirmed or last corrected it, by name, or that their account is deleted; null where unknown.",
@@ -45877,6 +46233,7 @@
         },
         "required": [
           "id",
+          "part",
           "from",
           "until",
           "why",
@@ -45897,7 +46254,7 @@
             "items": {
               "$ref": "#/components/schemas/PlaceClosure"
             },
-            "description": "Its closures, the latest first."
+            "description": "Its closures and those of its named parts, the latest entered first."
           },
           "seasons": {
             "type": "array",
@@ -46891,6 +47248,13 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
+          "part": {
+            "description": "The named part of the place it holds for (#3378): \"the inside of the pyramid\". Null for the whole place.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "fromMonth": {
             "type": "integer",
             "minimum": -9007199254740991,
@@ -46935,7 +47299,7 @@
                 "type": "null"
               }
             ],
-            "description": "Null on one a curator entered without a proposal."
+            "description": "Null on one a curator entered by hand."
           },
           "decidedBy": {
             "description": "The curator who confirmed or last corrected it, by name, or that their account is deleted; null where unknown.",
@@ -46962,6 +47326,7 @@
         },
         "required": [
           "id",
+          "part",
           "fromMonth",
           "untilMonth",
           "shifts",
@@ -54079,6 +54444,19 @@
                 "exclusiveMinimum": 0,
                 "maximum": 2147483647
               },
+              "part": {
+                "description": "The part of the place it holds for, or null for the whole place; absent to keep the one it has.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "fromMonth": {
                 "type": "integer",
                 "minimum": 1,
@@ -54155,6 +54533,67 @@
             "required": [
               "act",
               "seasonId",
+              "reasonCode"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "act": {
+                "type": "string",
+                "const": "add"
+              },
+              "part": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The part of the place it holds for, in words: \"the inside of the pyramid\". Null for the whole place."
+              },
+              "fromMonth": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "untilMonth": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "shifts": {
+                "type": "boolean"
+              },
+              "reasonCode": {
+                "type": "string",
+                "enum": [
+                  "own-website",
+                  "other"
+                ],
+                "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionId": {
+                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "act",
+              "part",
+              "fromMonth",
+              "untilMonth",
+              "shifts",
               "reasonCode"
             ]
           }

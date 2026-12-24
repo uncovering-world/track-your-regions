@@ -12,13 +12,14 @@
 import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { TEXT_SOURCES } from '@tyr/shared/textCredits';
-import { CLOSURE_REASONS, DATE_SPANS, LINK_ENDINGS, LISTING_ENDINGS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
+import { DATE_SPANS, LINK_ENDINGS, LISTING_ENDINGS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
 import { ImageCredit, ListedImageCredit } from './imageCredit.js';
 import {
   AttributedArtists, CommemoratedSubject, InscriptionTyped, ListedPersonPortrait, MarkedLife, PersonKnownWorldwide, PersonPortrait, PlaceMaker, PortraitChoice,
 } from './placePeople.js';
 import { ListedKind, PlaceKind } from './placeKind.js';
 import { PlaceAddress } from './placeAddress.js';
+import { ClosureMark, PartClosure, PartSeason, SeasonMark } from './openingMarks.js';
 
 /** Whose text the description is, which the reader is shown beside it (ADR-0149). */
 export const DescriptionSource = z.enum(TEXT_SOURCES).nullable().describe(
@@ -304,29 +305,6 @@ export const PlaceFocus = z.strictObject({
   + ' the Struve Geodetic Arc from Hammerfest to the Black Sea. A whole has no coordinate of its own.',
 );
 export type PlaceFocus = z.infer<typeof PlaceFocus>;
-
-export const ClosureMark = z.strictObject({
-  until: z.strictObject({
-    year: z.number().int(),
-    month: z.number().int().nullable(),
-    day: z.number().int().nullable(),
-  }).nullable().describe(
-    'Its last day, to the precision a curator confirmed: "Closed until 2027" on the Pergamon Museum, "Closed until'
-    + ' December 2028" on Turku Cathedral. Null on a closure with no end known: "Closed for now".',
-  ),
-  why: z.enum(CLOSURE_REASONS).nullable().describe('Why it is closed, where a curator said: renovation, repair, safety.'),
-}).describe(
-  'A closure in force today (ADR-0217 decision 9, #2649): the place stays in every list and every count, greyed with'
-  + ' this mark. One past its end is not sent.',
-);
-export type ClosureMark = z.infer<typeof ClosureMark>;
-
-export const SeasonMark = z.strictObject({
-  from_month: z.number().int().describe('The first month it is open, 1 to 12: May on Verla.'),
-  until_month: z.number().int().describe('The last month it is open: September on Verla.'),
-  shifts: z.boolean().describe('The months move from year to year, and the mark reads "Usually open from …".'),
-}).describe('The months of every year a place can be visited (ADR-0217 decision 9, #2649).');
-export type SeasonMark = z.infer<typeof SeasonMark>;
 
 /** The day an end falls on, to its precision: a place's or a listing's (`@tyr/shared/lifetime`). */
 const EndDay = z.strictObject({
@@ -719,6 +697,8 @@ export const ExperienceDetail = z.strictObject({
   time: PlaceTime,
   closure: ClosureMark.nullable().describe('The closure in force today for every kind the place is in, or null.'),
   season: SeasonMark.nullable().describe('Its season, or null where it is open all year or no curator confirmed one.'),
+  part_closures: z.array(PartClosure).describe('The closures in force today of its named parts, by the part. Not in a list\'s rows.'),
+  part_seasons: z.array(PartSeason).describe('The seasons of its named parts, by the part. Not in a list\'s rows.'),
 }).describe('One object, as its own page reads it.');
 export type ExperienceDetail = z.infer<typeof ExperienceDetail>;
 

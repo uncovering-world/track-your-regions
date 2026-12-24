@@ -24,17 +24,30 @@
  * and one whose start is not known shows in no past year (#3310). A condition
  * shows where it meets a day of the year: Hagia Sophia as of 1950 reads "Not in
  * worship since 1935" and today none.
+ *
+ * A closure or a season of a named part of the place (#3378, ADR-0321) is no
+ * mark: the Pyramid of Menkaure is open while its inside is closed. Only the
+ * place's own card reads them, a line each (`partTimesOfPlace`), and the marks
+ * leave them out by the one question of `db/readerPredicates.ts`.
  */
 
 import { pool } from '../../db/index.js';
-import type { ClosureMark, ConditionMark, SeasonMark } from '../../api/responses/experiences.js';
-import { PLACE_CONDITIONS, PLACE_RUINED, type ClosureReason, type DateSpan, type PlaceCondition } from '@tyr/shared/lifetime';
-import { yearDaysSql } from '../../db/readerPredicates.js';
+import type { ConditionMark } from '../../api/responses/experiences.js';
+import type { ClosureMark, PartClosure, PartSeason, SeasonMark } from '../../api/responses/openingMarks.js';
+import {
+  latestDayOnEarth, periodOf, PLACE_CONDITIONS, PLACE_RUINED, type ClosureReason, type DateSpan, type PlaceCondition, type PlaceDate,
+} from '@tyr/shared/lifetime';
+import { placeClosedSql, wholePlaceSql, yearDaysSql } from '../../db/readerPredicates.js';
 
 /** A period (`p`, a `place_periods` row: a closure or a condition) in force today: begun, and not past its last day. */
 export function periodInForceSql(p = 'p'): string {
   return `(${p}.from_first IS NULL OR ${p}.from_first <= current_day_index())
       AND (NOT ${p}.ended OR ${p}.until_last >= current_day_index())`;
+}
+
+/** Whether an end a curator gives lies wholly before today: a closure that holds no more, and marks nothing. */
+export function endHasPassed(until: PlaceDate): boolean {
+  return periodOf(until).last < periodOf({ ...latestDayOnEarth(new Date()), span: null, circa: false }).first;
 }
 
 /** The marks of one place. */
@@ -50,6 +63,15 @@ export const NO_MARKS: PlaceMarks = Object.freeze({ closure: null, season: null,
 
 /** The field of `PlaceMarks` each condition's mark is carried in. */
 const MARK_OF: Record<PlaceCondition, 'ruin' | 'secular'> = { [PLACE_RUINED]: 'ruin', secular: 'secular' };
+
+/** What a place's card says of its named parts (#3378): the closures in force today and the seasons, by the part's name. */
+export interface PartTimes {
+  closures: PartClosure[];
+  seasons: PartSeason[];
+}
+
+/** A place none of whose parts is closed or seasonal. */
+export const NO_PART_TIMES: PartTimes = Object.freeze({ closures: [], seasons: [] });
 
 interface ClosureRow {
   experience_id: number;
@@ -91,7 +113,7 @@ export function closureMarksSql(asOfYear: boolean): string {
   return `
   SELECT c.experience_id, c.until_year, c.until_month, c.until_day, c.what
     FROM place_periods c
-   WHERE c.experience_id = ANY($1::int[]) AND c.says = 'closed' AND c.kind_id IS NULL AND ${onDate}
+   WHERE c.experience_id = ANY($1::int[]) AND ${placeClosedSql('c')} AND c.kind_id IS NULL AND ${onDate}
    ORDER BY c.experience_id, c.ended, c.until_last DESC`;
 }
 
@@ -113,12 +135,33 @@ export function conditionMarksSql(asOfYear: boolean): string {
     .join('\n  UNION ALL') + '\n   ORDER BY experience_id, says, ordinal DESC';
 }
 
-/** The seasons of these places, the first written first. */
+/** The seasons of these places as a whole, the first written first. */
 export const SEASON_MARKS_SQL = `
   SELECT s.experience_id, s.from_month, s.until_month, s.shifts
     FROM place_seasons s
-   WHERE s.experience_id = ANY($1::int[])
+   WHERE s.experience_id = ANY($1::int[]) AND ${wholePlaceSql('s')}
    ORDER BY s.experience_id, s.id`;
+
+/** The closures in force today of the place's named parts, one a part, chosen as the place's own is (`closureMarksSql`). */
+const PART_CLOSURES_SQL = `
+  SELECT DISTINCT ON (lower(c.part)) c.experience_id, c.part, c.until_year, c.until_month, c.until_day, c.what
+    FROM place_periods c
+   WHERE c.experience_id = $1 AND c.says = 'closed' AND NOT ${wholePlaceSql('c')} AND ${periodInForceSql('c')}
+   ORDER BY lower(c.part), c.ended, c.until_last DESC`;
+
+/** The seasons of the place's named parts. */
+const PART_SEASONS_SQL = `
+  SELECT s.experience_id, s.part, s.from_month, s.until_month, s.shifts
+    FROM place_seasons s
+   WHERE s.experience_id = $1 AND NOT ${wholePlaceSql('s')}
+   ORDER BY lower(s.part), s.id`;
+
+const closureMark = (row: ClosureRow): ClosureMark => ({
+  until: row.until_year === null ? null : { year: row.until_year, month: row.until_month, day: row.until_day },
+  why: row.what,
+});
+
+const seasonMark = (row: SeasonRow): SeasonMark => ({ from_month: row.from_month, until_month: row.until_month, shifts: row.shifts });
 
 /**
  * The marks of each of these places that holds one, read in three small
@@ -146,13 +189,10 @@ export async function marksOf(
     return held;
   };
   for (const row of closures.rows) {
-    of(row.experience_id).closure ??= {
-      until: row.until_year === null ? null : { year: row.until_year, month: row.until_month, day: row.until_day },
-      why: row.what,
-    };
+    of(row.experience_id).closure ??= closureMark(row);
   }
   for (const row of seasons.rows) {
-    of(row.experience_id).season ??= { from_month: row.from_month, until_month: row.until_month, shifts: row.shifts };
+    of(row.experience_id).season ??= seasonMark(row);
   }
   for (const row of conditions.rows) {
     of(row.experience_id)[MARK_OF[row.says]] ??= {
@@ -169,6 +209,22 @@ export async function marksOfPlace(placeId: number): Promise<PlaceMarks> {
   // The card says a ruin and a span not in worship in its dates line
   // (`time.ruined`, `time.secular`), so it reads neither here.
   return (await marksOf([placeId], { withConditions: false })).get(placeId) ?? NO_MARKS;
+}
+
+/**
+ * What the place's card says of its named parts (#3378): "Closed: the inside of
+ * the pyramid", "Open from April to October: the palace". A closure is read on
+ * today alone, as a card read as of a past year says none.
+ */
+export async function partTimesOfPlace(placeId: number): Promise<PartTimes> {
+  const [closures, seasons] = await Promise.all([
+    pool.query<ClosureRow & { part: string }>(PART_CLOSURES_SQL, [placeId]),
+    pool.query<SeasonRow & { part: string }>(PART_SEASONS_SQL, [placeId]),
+  ]);
+  return {
+    closures: closures.rows.map((row) => ({ part: row.part, ...closureMark(row) })),
+    seasons: seasons.rows.map((row) => ({ part: row.part, ...seasonMark(row) })),
+  };
 }
 
 /** Each row with the marks of its place `marksOf` read, keyed only where it carries one. */

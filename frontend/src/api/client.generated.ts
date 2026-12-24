@@ -5128,6 +5128,66 @@ export interface PlaceTime {
 }
 
 /**
+ * Why it is closed, where a curator said: renovation, repair, safety.
+ */
+export type PartClosureWhy = typeof PartClosureWhy[keyof typeof PartClosureWhy] | null;
+
+
+export const PartClosureWhy = {
+  renovation: 'renovation',
+  repair: 'repair',
+  safety: 'safety',
+  other: 'other',
+} as const;
+
+/**
+ * Its last day, to the precision a curator confirmed: "Closed until 2027" on the Pergamon Museum, "Closed until December 2028" on Turku Cathedral. Null on a closure with no end known: "Closed for now".
+ */
+export type PartClosureUntil = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+/**
+ * A closure in force today of a named part of the place (#3378, ADR-0321). The place itself is open, and its card says so in a line of its own: "Closed: the inside of the pyramid".
+ */
+export interface PartClosure {
+  /** The part it holds for, in the words a curator gave it: "the inside of the pyramid". */
+  part: string;
+  /** Its last day, to the precision a curator confirmed: "Closed until 2027" on the Pergamon Museum, "Closed until December 2028" on Turku Cathedral. Null on a closure with no end known: "Closed for now". */
+  until: PartClosureUntil;
+  /** Why it is closed, where a curator said: renovation, repair, safety. */
+  why: PartClosureWhy;
+}
+
+/**
+ * The months of every year a named part of the place can be visited (#3378, ADR-0321): "Open from April to October: the palace".
+ */
+export interface PartSeason {
+  /** The part it holds for, in the words a curator gave it: "the inside of the pyramid". */
+  part: string;
+  /**
+     * The first month it is open, 1 to 12: May on Verla.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  from_month: number;
+  /**
+     * The last month it is open: September on Verla.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  until_month: number;
+  /** The months move from year to year, and the mark reads "Usually open from …". */
+  shifts: boolean;
+}
+
+/**
  * One object, as its own page reads it.
  */
 export interface ExperienceDetail {
@@ -5245,6 +5305,10 @@ export interface ExperienceDetail {
   closure: ClosureMark | null;
   /** Its season, or null where it is open all year or no curator confirmed one. */
   season: SeasonMark | null;
+  /** The closures in force today of its named parts, by the part. Not in a list's rows. */
+  part_closures: PartClosure[];
+  /** The seasons of its named parts, by the part. Not in a list's rows. */
+  part_seasons: PartSeason[];
 }
 
 /**
@@ -14207,7 +14271,7 @@ export const PlaceClosureWhy = {
 } as const;
 
 /**
- * Null on one a curator entered without a proposal.
+ * Null on one a curator entered by hand.
  */
 export type PlaceClosureReadFrom = {
   /** The OpenStreetMap object, `way/313659704`. */
@@ -14228,6 +14292,11 @@ export interface PlaceClosure {
      * @maximum 9007199254740991
      */
   id: number;
+  /**
+     * The named part of the place it holds for (#3378): "the inside of the pyramid". Null for the whole place.
+     * @nullable
+     */
+  part: string | null;
   from: PeriodDate | null;
   /** Its last day; null where no end is known. */
   until: PeriodDate | null;
@@ -14236,7 +14305,7 @@ export interface PlaceClosure {
   inForce: boolean;
   /** Whether it has not begun yet: confirmed today for a renovation from 1 March 2027, shown to readers from that day. */
   ahead: boolean;
-  /** Null on one a curator entered without a proposal. */
+  /** Null on one a curator entered by hand. */
   readFrom: PlaceClosureReadFrom;
   /**
      * The curator who confirmed or last corrected it, by name, or that their account is deleted; null where unknown.
@@ -14248,7 +14317,7 @@ export interface PlaceClosure {
 }
 
 /**
- * Null on one a curator entered without a proposal.
+ * Null on one a curator entered by hand.
  */
 export type PlaceSeasonReadFrom = {
   /** The OpenStreetMap object, `way/313659704`. */
@@ -14269,6 +14338,11 @@ export interface PlaceSeason {
      */
   id: number;
   /**
+     * The named part of the place it holds for (#3378): "the inside of the pyramid". Null for the whole place.
+     * @nullable
+     */
+  part: string | null;
+  /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
@@ -14279,7 +14353,7 @@ export interface PlaceSeason {
      */
   untilMonth: number;
   shifts: boolean;
-  /** Null on one a curator entered without a proposal. */
+  /** Null on one a curator entered by hand. */
   readFrom: PlaceSeasonReadFrom;
   /**
      * The curator who confirmed or last corrected it, by name, or that their account is deleted; null where unknown.
@@ -14294,7 +14368,7 @@ export interface PlaceSeason {
  * A place's closures and seasons as the curate dialog shows them (#2649, mock C7).
  */
 export interface PlaceClosuresAndSeasons {
-  /** Its closures, the latest first. */
+  /** Its closures and those of its named parts, the latest entered first. */
   closures: PlaceClosure[];
   seasons: PlaceSeason[];
 }
@@ -14325,6 +14399,53 @@ export type ClosureChangeBody = {
      * @maximum 9007199254740991
      */
   closureId: number;
+  /** The part of the place it holds for, or null for the whole place; absent to keep the one it has. */
+  part?: string | null;
+  /** Its first day, or null where that is not known; absent to keep the one it has. */
+  from?: {
+  /**
+     * @minimum 1
+     * @maximum 9999
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+  why: 'renovation' | 'repair' | 'safety' | 'other' | null;
+  /** Its last day, or null where no end is known. */
+  until: {
+  /**
+     * @minimum 1
+     * @maximum 9999
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
+  reasonCode: 'own-website' | 'official-notice' | 'other';
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+} | {
+  act: 'add';
+  /** The part of the place it holds for, in words: "the inside of the pyramid". Null for the whole place. */
+  part: string | null;
+  /** Its first day, or null where that is not known. */
+  from: {
+  /**
+     * @minimum 1
+     * @maximum 9999
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
   why: 'renovation' | 'repair' | 'safety' | 'other' | null;
   /** Its last day, or null where no end is known. */
   until: {
@@ -14366,6 +14487,8 @@ export type SeasonChangeBody = {
      * @exclusiveMinimum 0
      */
   seasonId: number;
+  /** The part of the place it holds for, or null for the whole place; absent to keep the one it has. */
+  part?: string | null;
   /**
      * @minimum 1
      * @maximum 12
@@ -14396,6 +14519,31 @@ export type SeasonChangeBody = {
   seasonId: number;
   /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
   reasonCode: 'no-longer-seasonal' | 'never-seasonal' | 'other';
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+} | {
+  act: 'add';
+  /** The part of the place it holds for, in words: "the inside of the pyramid". Null for the whole place. */
+  part: string | null;
+  /**
+     * @minimum 1
+     * @maximum 12
+     */
+  fromMonth: number;
+  /**
+     * @minimum 1
+     * @maximum 12
+     */
+  untilMonth: number;
+  shifts: boolean;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
+  reasonCode: 'own-website' | 'other';
   /** @maxLength 1000 */
   note?: string;
   /**
@@ -22869,7 +23017,7 @@ export const getPostExperiencesByIdClosuresUrl = (id: number,) => {
 
 /**
  * Requires a curator or an admin.
- * @summary End one of a place's closures, or correct its reason and end
+ * @summary Add a closure of a place or of a named part of it, end one, or correct it
  */
 export const postExperiencesByIdClosures = async (id: number,
     closureChangeBody: ClosureChangeBody, options?: Parameters<typeof apiFetch>[1]): Promise<ClosuresChanged> => {
@@ -22909,7 +23057,7 @@ export const getPostExperiencesByIdSeasonsUrl = (id: number,) => {
 
 /**
  * Requires a curator or an admin.
- * @summary Correct the months of one of a place's seasons, or remove it
+ * @summary Add a season of a place or of a named part of it, correct one, or remove it
  */
 export const postExperiencesByIdSeasons = async (id: number,
     seasonChangeBody: SeasonChangeBody, options?: Parameters<typeof apiFetch>[1]): Promise<ClosuresChanged> => {

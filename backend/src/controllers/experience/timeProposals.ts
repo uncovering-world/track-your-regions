@@ -18,7 +18,7 @@ import type { TimeProposalAnswered } from '../../api/responses/reviewQueue.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { CURATOR_SCOPED_REGIONS_CTE, loggedRegion } from '../../middleware/auth.js';
 import { KINDS, MEMBERSHIPS, membershipOfferedSql } from '../../db/membership.js';
-import { lifecycleSelectSql } from '../../db/readerPredicates.js';
+import { lifecycleSelectSql, wholePlaceSql } from '../../db/readerPredicates.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import { writeClosure, type SourcedDate } from '../../db/placePeriodsWriter.js';
 import { removeSeason, writeSeason } from '../../db/seasonWriter.js';
@@ -29,9 +29,10 @@ import type { idParamSchema, timeProposalAnswerBodySchema } from '../../types/in
 import {
   CLOSURE_CONFIRM_REASON_CODES, SEASON_CONFIRM_REASON_CODES, TIME_PROPOSAL_REFUSE_REASON_CODES,
 } from '@tyr/shared/curationLog';
-import { isSeason, latestDayOnEarth, periodOf } from '@tyr/shared/lifetime';
+import { isSeason } from '@tyr/shared/lifetime';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
+import { endHasPassed } from './closureMarks.js';
 import { timeProposalOpenSql } from './timeProposalPredicates.js';
 import type { AnswerRefusal } from './lifecycleController.js';
 
@@ -142,8 +143,7 @@ async function confirmClosure(
   const until = answer.until === undefined
     ? dayOf(proposal.until_year, proposal.until_month, proposal.until_day)
     : answer.until && dayOf(answer.until.year, answer.until.month, answer.until.day);
-  const today = latestDayOnEarth(new Date());
-  if (until && periodOf(until).last < periodOf({ ...today, span: null, circa: false }).first) {
+  if (until && endHasPassed(until)) {
     return { error: 'That end has passed. If it has reopened, answer that it is not closed' };
   }
   const closure = await writeClosure(client, lock, null, {
@@ -154,7 +154,10 @@ async function confirmClosure(
   return { written: { why: answer.why ?? null, until: until && { year: until.year, month: until.month, day: until.day } } };
 }
 
-/** A yes to a season: the months proposed or the curator's. A place keeps one season, so it replaces any it held. */
+/**
+ * A yes to a season: the months proposed or the curator's. A place keeps one season as a whole, so it replaces the one
+ * it held; the seasons of its named parts stay (#3378).
+ */
 async function confirmSeason(
   client: PoolClient, lock: LockedExperience, proposal: ProposalRow, answer: TimeProposalAnswer, userId: number,
 ): Promise<Confirmed> {
@@ -164,9 +167,9 @@ async function confirmSeason(
     shifts: answer.shifts ?? false,
   };
   if (!isSeason(months.fromMonth, months.untilMonth)) return { error: 'A season leaves some months closed' };
-  const { rows: held } = await client.query<{ id: number }>('SELECT id FROM place_seasons WHERE experience_id = $1', [lock.id]);
+  const { rows: held } = await client.query<{ id: number }>(`SELECT s.id FROM place_seasons s WHERE s.experience_id = $1 AND ${wholePlaceSql('s')}`, [lock.id]);
   for (const season of held) await removeSeason(client, lock, season.id);
-  await writeSeason(client, lock, months, answer.proposalId, userId);
+  await writeSeason(client, lock, { part: null, ...months }, answer.proposalId, userId);
   return { written: months };
 }
 

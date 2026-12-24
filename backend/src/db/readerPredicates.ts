@@ -399,6 +399,26 @@ export function linkStoodOnSql(alias: string, day: string): string {
 }
 
 /**
+ * Whether the closure or the season `alias` is of the whole place, and not of a
+ * named part of it (#3378, ADR-0321 decision 2): a `place_periods` or a
+ * `place_seasons` row. The rule is the schema's (`of_the_whole_place()`,
+ * `db/init/05-time.sql`), which its own functions ask it by too.
+ */
+export function wholePlaceSql(alias: string): string {
+  return `of_the_whole_place(${alias}.part)`;
+}
+
+/**
+ * A period that says the place is closed: what marks it in a list and on its
+ * card, and what a dated trip is held to. The inside of the Pyramid of Menkaure
+ * is closed and the pyramid is not, so a closure of a part is none. `alias` is
+ * the `place_periods` alias.
+ */
+export function placeClosedSql(alias: string): string {
+  return `${alias}.says = 'closed' AND ${wholePlaceSql(alias)}`;
+}
+
+/**
  * Every day of the year bound as `param`, a placeholder such as `$5`: 1
  * January to 31 December. A trip's year is the traveller's own data, so it is
  * always a bound parameter and never text of a statement.

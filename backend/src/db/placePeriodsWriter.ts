@@ -30,9 +30,13 @@
  * `place_periods_of_membership`).
  *
  * A closure is written one at a time (`writeClosure`, `removeClosure`, #2649),
- * the place's, on a curator's yes to a proposal or their end or correction of
- * one: each keeps who decided it, its reason from `CLOSURE_REASONS` and the
+ * the place's, on a curator's yes to a proposal, their own entry or their end
+ * or correction of one: each keeps who decided it, its reason from `CLOSURE_REASONS` and the
  * proposal it came from (`proposal_id`), and no run writes one.
+ *
+ * A closure may be of a named part of the place (`part`, #3378, ADR-0321):
+ * the inside of the Pyramid of Menkaure. The closures of a place are numbered
+ * together, its parts' among them.
  *
  * A place's conditions, its ruins (#3135, ADR-0267) and its spans not in
  * worship (#3254, ADR-0274), are written whole, one condition at a time
@@ -114,6 +118,12 @@ export interface SourcedPeriod {
    */
   proposalId?: number | null;
   /**
+   * The part of the place a closure holds for, in a curator's words (#3378):
+   * "the inside of the pyramid"; null or absent for the whole place, and on
+   * any other period.
+   */
+  part?: string | null;
+  /**
    * Where the place stood, on a past position (`sited`, #2893) and on nothing
    * else: the Arch of Neutrality's old site in central Ashgabat.
    */
@@ -187,16 +197,23 @@ function checked(says: PeriodSays, periods: readonly SourcedPeriod[]): readonly 
     if (period.what !== null && (!['used', 'closed'].includes(says) || period.what.trim() === '')) {
       throw new RangeError('placePeriodsWriter: only a use or a closure is named, and not with nothing');
     }
-    if (says === 'closed' && period.what !== null && !(CLOSURE_REASONS as readonly string[]).includes(period.what)) {
-      throw new RangeError(`placePeriodsWriter: a closure says why from its list, not ${period.what}`);
-    }
+    checkedClosure(says, period);
     checkedUse(says, period);
-    if ((period.proposalId ?? null) !== null && says !== 'closed') {
-      throw new RangeError('placePeriodsWriter: only a closure names the proposal it was confirmed from');
-    }
     checkedSite(says, period);
   }
   return periods;
+}
+
+/** Refuse a closure's reason that is not on its list, and a proposal or a part named by any period but a closure (#2649, #3378). */
+function checkedClosure(says: PeriodSays, period: SourcedPeriod): void {
+  if (says === 'closed') {
+    if (period.what !== null && !(CLOSURE_REASONS as readonly string[]).includes(period.what)) {
+      throw new RangeError(`placePeriodsWriter: a closure says why from its list, not ${period.what}`);
+    }
+    return;
+  }
+  if ((period.proposalId ?? null) !== null) throw new RangeError('placePeriodsWriter: only a closure names the proposal it was confirmed from');
+  if ((period.part ?? null) !== null) throw new RangeError('placePeriodsWriter: only a closure holds for a part of the place');
 }
 
 /**
@@ -238,6 +255,7 @@ function rowsOf(says: PeriodSays, periods: readonly SourcedPeriod[]): Record<str
       until_span: until?.span ?? null, until_circa: until?.circa ?? false,
       until_property: until?.property ?? null, until_statement: until?.statement ?? null,
       ending: period.ending, what: period.what, use_class: period.useClass ?? null, proposal_id: period.proposalId ?? null,
+      part: period.part ?? null,
       lat: period.at?.lat ?? null, lon: period.at?.lon ?? null, class_label: period.classLabel ?? null,
     };
   });
@@ -483,19 +501,19 @@ async function writeList(
   if (rows.length === 0) return;
   const decided = statedByCurator(by);
   await client.query(
-    `INSERT INTO place_periods (experience_id, kind_id, says, ordinal, ${COLUMN_NAMES.join(', ')}, location, proposal_id,
+    `INSERT INTO place_periods (experience_id, kind_id, says, ordinal, ${COLUMN_NAMES.join(', ')}, location, proposal_id, part,
                                 source_id, decided_by, decided_at)
-     SELECT $1, $5::int, p.says, p.ordinal, ${columnsOf('p')}, ${pointOf('p')}, p.proposal_id, $3, $4,
+     SELECT $1, $5::int, p.says, p.ordinal, ${columnsOf('p')}, ${pointOf('p')}, p.proposal_id, p.part, $3, $4,
             CASE WHEN $6::boolean THEN COALESCE($7::timestamptz, clock_timestamp()) END
-       FROM jsonb_to_recordset($2::jsonb) AS p(says text, ordinal smallint, ${COLUMN_TYPES}, proposal_id integer)
+       FROM jsonb_to_recordset($2::jsonb) AS p(says text, ordinal smallint, ${COLUMN_TYPES}, proposal_id integer, part text)
       ORDER BY p.ordinal
      ON CONFLICT (experience_id, kind_id, says, ordinal) DO UPDATE
-        SET ${SET_FROM_EXCLUDED}, proposal_id = EXCLUDED.proposal_id,
+        SET ${SET_FROM_EXCLUDED}, proposal_id = EXCLUDED.proposal_id, part = EXCLUDED.part,
             source_id = EXCLUDED.source_id, decided_by = EXCLUDED.decided_by, decided_at = EXCLUDED.decided_at,
             updated_at = clock_timestamp()
       WHERE ${differs('place_periods')}
-         OR (place_periods.proposal_id, place_periods.source_id, place_periods.decided_by, place_periods.decided_at IS NULL)
-            IS DISTINCT FROM (EXCLUDED.proposal_id, EXCLUDED.source_id, EXCLUDED.decided_by, EXCLUDED.decided_at IS NULL)`,
+         OR (place_periods.proposal_id, place_periods.part, place_periods.source_id, place_periods.decided_by, place_periods.decided_at IS NULL)
+            IS DISTINCT FROM (EXCLUDED.proposal_id, EXCLUDED.part, EXCLUDED.source_id, EXCLUDED.decided_by, EXCLUDED.decided_at IS NULL)`,
     [lock.id, JSON.stringify(rows), by.sourceId, by.decidedBy, kindId, decided, by.decidedAt ?? null],
   );
 }
@@ -722,7 +740,7 @@ interface PeriodRow {
   until_property: string | null; until_statement: string | null;
   ending: SourcedPeriod['ending']; what: string | null; use_class: string | null;
   lat: number | null; lon: number | null; class_label?: string | null;
-  source_id: number; decided_by: number | null; decided_text?: string | null; proposal_id?: number | null;
+  source_id: number; decided_by: number | null; decided_text?: string | null; proposal_id?: number | null; part?: string | null;
 }
 
 const endOf = (
@@ -748,6 +766,7 @@ const periodOfRow = (row: PeriodRow): SourcedPeriod => ({
   ...(row.use_class != null ? { useClass: row.use_class } : {}),
   ...(row.class_label != null ? { classLabel: row.class_label } : {}),
   ...(row.proposal_id != null ? { proposalId: row.proposal_id } : {}),
+  ...(row.part != null ? { part: row.part } : {}),
   ...(row.lat != null && row.lon != null ? { at: { lat: row.lat, lon: row.lon } } : {}),
 });
 
@@ -761,7 +780,7 @@ export async function heldPeriodsOf(
   client: Pick<PoolClient, 'query'>, placeId: number, kindId: number | null = null,
 ): Promise<Partial<Record<PeriodSays, HeldPeriods>>> {
   const { rows } = await client.query<PeriodRow>(
-    `SELECT ${PERIOD_SELECT}, source_id, decided_by, ${DECIDED_TEXT}, proposal_id
+    `SELECT ${PERIOD_SELECT}, source_id, decided_by, ${DECIDED_TEXT}, proposal_id, part
        FROM place_periods WHERE experience_id = $1 AND kind_id IS NOT DISTINCT FROM $2 ORDER BY says, ordinal`,
     [placeId, kindId],
   );
@@ -948,9 +967,10 @@ export async function setPlaceFounding(
 /**
  * Write one of the place's closures on a curator's word (#2649, ADR-0217
  * decisions 9 and 13): a new one after the others (`closureId` null), from the
- * proposal it confirms where there is one, or a correction of the one whose
- * row is `closureId`, an id never reused, so a word sent for a closure since
- * taken off never lands on the one confirmed after it. A closure is the place's, never a kind's, and each keeps who
+ * proposal it confirms or as they enter it by hand, or a correction of the one
+ * whose row is `closureId`, an id never reused, so a word sent for a closure
+ * since taken off never lands on the one confirmed after it. A closure is the
+ * place's or a named part's of it (`part`), never a kind's, and each keeps who
  * decided it and when on its own row, so one curator's correction of the
  * Pergamon Museum's end does not restamp another closure. Returns the
  * closure's id, or what is wrong with it (`periodsFault`), writing nothing;
@@ -962,19 +982,19 @@ export async function writeClosure(
   const fault = periodsFault('closed', [closure], latestDayOnEarth(new Date()));
   if (fault) return { fault };
   const [row] = rowsOf('closed', checked('closed', [closure]));
+  const closureRow = `jsonb_to_recordset($2::jsonb) AS p(says text, ordinal smallint, ${COLUMN_TYPES}, proposal_id integer, part text)`;
   const result = await client.query<{ id: number }>(
     closureId === null
-      ? `INSERT INTO place_periods (experience_id, kind_id, says, ordinal, ${COLUMN_NAMES.join(', ')}, proposal_id,
+      ? `INSERT INTO place_periods (experience_id, kind_id, says, ordinal, ${COLUMN_NAMES.join(', ')}, proposal_id, part,
                                     source_id, decided_by, decided_at)
          SELECT $1, NULL, 'closed',
                 COALESCE((SELECT max(c.ordinal) FROM place_periods c
                            WHERE c.experience_id = $1 AND c.kind_id IS NULL AND c.says = 'closed'), 0) + 1,
-                ${columnsOf('p')}, p.proposal_id, $3, $4, clock_timestamp()
-           FROM jsonb_to_recordset($2::jsonb) AS p(says text, ordinal smallint, ${COLUMN_TYPES}, proposal_id integer)
+                ${columnsOf('p')}, p.proposal_id, p.part, $3, $4, clock_timestamp()
+           FROM ${closureRow}
          RETURNING id`
       : `UPDATE place_periods c
-            SET (${COLUMN_NAMES.join(', ')}) = (SELECT ${columnsOf('p')}
-                 FROM jsonb_to_recordset($2::jsonb) AS p(says text, ordinal smallint, ${COLUMN_TYPES}, proposal_id integer)),
+            SET (${COLUMN_NAMES.join(', ')}, part) = (SELECT ${columnsOf('p')}, p.part FROM ${closureRow}),
                 source_id = $3, decided_by = $4, decided_at = clock_timestamp(), updated_at = clock_timestamp()
           WHERE c.experience_id = $1 AND c.kind_id IS NULL AND c.says = 'closed' AND c.id = $5
          RETURNING c.id`,

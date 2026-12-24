@@ -23,6 +23,11 @@
  * Anything else proposes nothing: a timetable, a holiday, free words
  * ("Closed till renovated"), a schedule of a past year, and a closing rule
  * that a later rule of opening hours may open again.
+ *
+ * What is read is of the whole place (#3378, ADR-0321): the tag is of the
+ * object that is the place, and none of the three shapes names a part of it.
+ * A closure or a season of one part, the inside of a pyramid, is a curator's
+ * to write.
  */
 
 import type { CalendarDay } from '@tyr/shared/lifetime';

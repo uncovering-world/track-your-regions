@@ -189,12 +189,12 @@ export const GOLD_FIELDS: Readonly<Record<string, FieldLine>> = {
   closure: {
     datatype: 'none', scope: 'place_or_kind', many: false, timed: true,
     goldClass: 'strict', model: 'stores', gold: 'shape', version: 1,
-    live: 'place_periods of says \'closed\'',
+    live: 'place_periods of says \'closed\', the whole place\'s (part null)',
   },
   season: {
     datatype: 'code', scope: 'place_or_kind', many: true, timed: true, domain: { pattern: '^(open|held|closed):(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?/(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?~?$' },
     goldClass: 'strict', model: 'stores', gold: 'shape', version: 1,
-    live: 'place_seasons: windows of months a place is open in, with no period',
+    live: 'place_seasons: windows of months the whole place (part null) is open in, with no period',
   },
   season_rule: {
     datatype: 'text', scope: 'place_or_kind', many: false, timed: true,

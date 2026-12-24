@@ -58,7 +58,7 @@ export const experienceTimeRoutes = [
   }),
   defineRoute({
     method: 'post', path: '/:id/closures', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
-    summary: "End one of a place's closures, or correct its reason and end",
+    summary: "Add a closure of a place or of a named part of it, end one, or correct it",
     params: idParamSchema,
     body: closureChangeBodySchema,
     response: ClosuresChanged,
@@ -66,7 +66,7 @@ export const experienceTimeRoutes = [
   }),
   defineRoute({
     method: 'post', path: '/:id/seasons', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
-    summary: "Correct the months of one of a place's seasons, or remove it",
+    summary: "Add a season of a place or of a named part of it, correct one, or remove it",
     params: idParamSchema,
     body: seasonChangeBodySchema,
     response: ClosuresChanged,

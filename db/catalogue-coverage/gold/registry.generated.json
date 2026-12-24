@@ -349,7 +349,7 @@
       "model": "stores",
       "gold": "shape",
       "version": 1,
-      "live": "place_periods of says 'closed'"
+      "live": "place_periods of says 'closed', the whole place's (part null)"
     },
     "season": {
       "datatype": "code",
@@ -363,7 +363,7 @@
       "model": "stores",
       "gold": "shape",
       "version": 1,
-      "live": "place_seasons: windows of months a place is open in, with no period"
+      "live": "place_seasons: windows of months the whole place (part null) is open in, with no period"
     },
     "season_rule": {
       "datatype": "text",

@@ -34,7 +34,7 @@ import { inscribedYearSql } from '../../db/inscription.js';
 import { countedMembershipSql, countedMembershipsSql, kindCountSql } from './experienceCounts.js';
 import { buildRegionQueries } from './experienceRegionQuery.js';
 import { noLongerMarkSql, noLongerQuery } from './noLongerSection.js';
-import { marksOf, marksOfPlace, withMarks } from './closureMarks.js';
+import { marksOf, marksOfPlace, partTimesOfPlace, withMarks } from './closureMarks.js';
 import { placeTimeSql } from './placeTime.js';
 import { shownAddressSql } from './shownAddress.js';
 import { regionTailCountsQuery } from './experienceTailQuery.js';
@@ -265,13 +265,15 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
     ORDER BY wv.name, r.name
   `, [id, isAdmin, maySeeUnread]);
 
-  // A closure in force and a season, its subject lines, its makers and, on a part, when it joined the List with the
-  // site its card names, read by the place's id beside its card (#2649, #2650, #2651, #3560).
+  // A closure in force and a season, those of its named parts, its subject lines, its makers and, on a part of a site,
+  // when it joined the List with the site its card names, read by the place's id beside its card (#2649, #3378, #2650,
+  // #2651, #3560).
   const partOf = result.rows[0].part_of_id;
   const detail = experienceDetailOf(
     result.rows[0], regionsResult.rows, await marksOfPlace(id), await placeSubjectLines(pool, id), await placeMakers(pool, id),
     await notWithinAnswerable(caller, id, result.rows[0].lies_within.map(outer => outer.id)),
     partOf === null ? null : (await joinedListsOf(pool, partOf, id)).get(id) ?? null,
+    await partTimesOfPlace(id),
   );
   return { ...detail, commemorates: await withPortraits(detail.commemorates, { forCurator: maySeeUnread }) };
 }

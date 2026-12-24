@@ -28,7 +28,7 @@ import type { Maker } from '@tyr/shared/makers';
 import { nameInKind, type NamingLife } from '../../db/lifePlaceNames.js';
 import { placeTimeOf, type StoredTime } from './placeTime.js';
 import { addressOf, type AddressRow } from './shownAddress.js';
-import { NO_MARKS, type PlaceMarks } from './closureMarks.js';
+import { NO_MARKS, NO_PART_TIMES, type PartTimes, type PlaceMarks } from './closureMarks.js';
 
 type Membership = CheckValue<'experiences', 'source_membership'>;
 
@@ -380,6 +380,7 @@ export function experienceDetailOf(
   row: ExperienceDetailRow, regions: ExperienceRegionRef[], marks: PlaceMarks = NO_MARKS,
   lines: HeldLines = {}, makers: readonly Maker[] = [], notWithin: ReadonlySet<number> = new Set(),
   joinedList: JoinedList | null = null,
+  partTimes: PartTimes = NO_PART_TIMES,
 ): ExperienceDetail {
   return {
     id: row.id,
@@ -442,6 +443,8 @@ export function experienceDetailOf(
     time: placeTimeOf(row.time),
     closure: marks.closure,
     season: marks.season,
+    part_closures: partTimes.closures,
+    part_seasons: partTimes.seasons,
   };
 }
 
