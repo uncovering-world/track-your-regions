@@ -71,7 +71,7 @@ describe("whether a place's card reads a site's finds (#1262)", () => {
     ],
   };
 
-  it('reads them above the groups, where the card stands over every kind', () => {
+  it('reads them on the page of a place, which stands over every kind', () => {
     expect(placeHasExtent(PANTHEON, true)).toBe(true);
   });
 

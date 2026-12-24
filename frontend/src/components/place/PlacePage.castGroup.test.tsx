@@ -12,13 +12,15 @@ import { MemoryRouter } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { Experience, ExperienceLocation } from '../../api/experiences';
 import { HoverProvider } from '../../hooks/useHoverContext';
-import { ExperienceExpandedDetails } from './ExperienceExpandedDetails';
+import { PlacePage } from './PlacePage';
 
 // The card's "See it in 2009" flies through Map mode's context, which these cards are rendered without.
 vi.mock('../../hooks/useExperienceContext', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../hooks/useExperienceContext')>()),
   useExperienceContext: () => ({ getExperienceById: () => undefined, triggerFlyTo: () => {} }),
 }));
+// What the page waits for before its text is another spec's.
+vi.mock('../../hooks/useExperienceCardReady', () => ({ useExperienceCardReady: () => true }));
 vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: false, user: null }) }));
 
 const place = (id: number, name: string, inRegion: boolean) => ({
@@ -33,7 +35,7 @@ function card(experience: Experience) {
     <MemoryRouter>
       <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
         <HoverProvider>
-          <ExperienceExpandedDetails
+          <PlacePage
             experience={experience}
             locations={casts}
             locationsResolved
@@ -56,14 +58,14 @@ const whole = (castGroup: boolean, name: string) => ({
   has_parts: true, cast_group: castGroup,
 }) as unknown as Experience;
 
-describe('the region chip on an open card', () => {
-  it('says nothing of the casts in the region on a work cast more than once: Maman, never "1/4 in region"', () => {
+describe('how many of its parts a place has in the region', () => {
+  it('says nothing of the casts in the region on a work cast more than once: Maman, never "1 of its 4 places"', () => {
     card(whole(true, 'Maman'));
-    expect(screen.queryByText(/in region$/)).toBeNull();
+    expect(screen.queryByText(/in this region$/)).toBeNull();
   });
 
   it('counts the places in the region on any other place of several', () => {
     card(whole(false, 'Struve Geodetic Arc'));
-    expect(screen.getByText('1/4 in region')).toBeTruthy();
+    expect(screen.getByText('1 of its 4 places is in this region')).toBeTruthy();
   });
 });

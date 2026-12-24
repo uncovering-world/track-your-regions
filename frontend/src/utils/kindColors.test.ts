@@ -96,7 +96,7 @@ describe('experienceColors', () => {
     expect(new Set(primaries).size).toBe(primaries.length);
     // The tints too, not the line colours alone: `bg` and `text` are what the
     // type chip is drawn in (`discover/ExperienceCard.tsx`,
-    // `ExperienceDetailPanel.tsx`, `ExperienceExpandedDetails.tsx`), so two
+    // `discover/ExperienceDetailPanel.tsx`), so two
     // kinds sharing a background put an archaeology museum's "Museum" chip on
     // the tint a mixed World Heritage site's chip already sits on — the same
     // "which kind is this" confusion the primaries are kept apart to prevent.

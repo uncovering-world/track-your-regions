@@ -119,8 +119,8 @@ export function placeKindNames(row: Pick<WithKinds, 'kind_name'> & { kinds?: Pla
 
 /**
  * Whether the place's card reads a site's finds (#894): the row's own kind
- * where the card is one kind's row, any kind of the place where the card
- * stands above the groups over all of them (#1262) — the Pantheon, a site in
+ * where the card is one kind's row, any kind of the place on its own page,
+ * which stands over all of them (#1262) — the Pantheon, a site in
  * Archaeology, shows its finds there whichever kind its row is first listed in.
  */
 export function placeHasExtent(

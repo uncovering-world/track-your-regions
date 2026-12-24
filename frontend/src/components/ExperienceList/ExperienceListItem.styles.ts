@@ -29,30 +29,19 @@ import PlaceIcon from '@mui/icons-material/Place';
  * the `.Mui-checked` rule that turns a ticked box green.
  *
  * What varies per *state* goes through data attributes, so the class stays one
- * class: `data-selected`, `data-marked`, `data-visited`, `data-under-person`,
- * and the `data-hovered` the row writes on itself.
+ * class: `data-visited`, `data-under-person`, and the `data-hovered` the row
+ * writes on itself.
  */
 // The generic re-declares `component`, which `styled()` drops from MUI's
 // polymorphic props: this row renders a `div` for the reason given at its use.
 export const RowItem = styled(ListItem)<{ component?: React.ElementType }>(({ theme }) => ({
   paddingLeft: theme.spacing(2),
   cursor: 'pointer',
-  borderLeft: '0 solid',
-  borderLeftColor: theme.palette.primary.main,
   borderBottom: '1px solid',
   borderBottomColor: theme.palette.divider,
   // A place under its person stands in from the person's name (#3462).
   '&[data-under-person="true"]': { paddingLeft: theme.spacing(4), backgroundColor: theme.palette.background.shade50 },
   '&:hover, &[data-hovered="true"]': { backgroundColor: theme.palette.action.hover },
-  // No background of its own: the row has always been marked by the border
-  // alone. The `sx` it replaced asked for `primary.50`, which this theme does
-  // not define — `palette.primary` carries `main` only — so it resolved to
-  // nothing and the selected row was already transparent. Kept as it looks
-  // today rather than quietly given a colour it never had.
-  '&[data-selected="true"]': { borderLeftWidth: 4, borderBottom: 0 },
-  // An echo of the selected place, whose card is open elsewhere: the same mark,
-  // with its divider kept, since no card opens under it (#1262).
-  '&[data-marked="true"]': { borderLeftWidth: 4 },
 }));
 
 export const VisitIcon = styled(ListItemIcon)({
@@ -80,7 +69,6 @@ export const TitleText = styled(Typography)(({ theme }) => ({
   color: theme.palette.text.primary,
   // What a person did there, under their name in bold.
   '&[data-under-person="true"]': { fontWeight: 400 },
-  '&[data-selected="true"]': { fontWeight: 600 },
   '&[data-visited="true"]': {
     textDecoration: 'line-through',
     color: theme.palette.text.secondary,

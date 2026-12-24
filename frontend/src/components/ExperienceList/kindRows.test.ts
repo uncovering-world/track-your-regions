@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Experience } from '../../api/experiences';
 import { nameInKind } from '../../utils/placeKinds';
-import { cardAboveGroups, echoRows, groupByEveryKind, homeGroupsOf, homeKindOf, rowsByKindName, rowsOf, withPeople } from './kindRows';
+import { groupByEveryKind, rowsByKindName, withPeople } from './kindRows';
 
 /** The Capitoline Museums once merged, beside a museum in one kind. */
 const CAPITOLINE = {
@@ -46,53 +46,10 @@ describe('a place in the group of every kind it is offered in', () => {
     ]);
   });
 
-  it('opens the card in the first kind, and keeps the other row folded', () => {
-    const groups = groupByEveryKind([CAPITOLINE]);
-    const echoes = echoRows(groups, 6214, null);
-
-    expect(echoes.has(groups[0].experiences[0])).toBe(false);
-    expect(echoes.has(groups[1].experiences[0])).toBe(true);
-  });
-
-  it('moves the card to the kind the reader opened it from, for the open place only', () => {
-    const groups = groupByEveryKind([CAPITOLINE]);
-    const opened = echoRows(groups, 6214, 5);
-    expect(opened.has(groups[1].experiences[0])).toBe(false);
-    expect(opened.has(groups[0].experiences[0])).toBe(true);
-
-    // Another place is open: the Capitoline Museums keep their first kind as home.
-    expect(echoRows(groups, 6229, 5).has(groups[0].experiences[0])).toBe(false);
-  });
-
-  it('opens the card above the groups for a place in several kinds opened from its pin (#1262)', () => {
-    expect(cardAboveGroups([CAPITOLINE, DORIA], 6214, null)).toBe(CAPITOLINE);
-    // Opened from a row: the card is in that kind's row instead.
-    expect(cardAboveGroups([CAPITOLINE, DORIA], 6214, 5)).toBeNull();
-    // A place in one kind opens in its row, as it always has.
-    expect(cardAboveGroups([CAPITOLINE, DORIA], 6229, null)).toBeNull();
-    expect(cardAboveGroups([CAPITOLINE, DORIA], null, null)).toBeNull();
-  });
-
-  it('makes every row of that place an echo, and leaves the other places alone', () => {
-    const groups = groupByEveryKind([CAPITOLINE, DORIA]);
-    const echoes = echoRows(groups, 6214, null, true);
-    const capitolineRows = groups.flatMap(group => group.experiences).filter(row => row.id === 6214);
-
-    expect(capitolineRows).toHaveLength(2);
-    for (const row of capitolineRows) expect(echoes.has(row)).toBe(true);
-    expect(echoes.has(groups[0].experiences[1])).toBe(false);
-  });
-
-  it('opens in the first kind where the place is not offered in the one asked for', () => {
-    expect(homeKindOf(CAPITOLINE, 4)).toBe(2);
-    expect(homeKindOf(CAPITOLINE, 5)).toBe(5);
-  });
-
   it('lists a row that carries no kinds under its own, as before the field', () => {
     const cached = { ...DORIA, kinds: undefined } as unknown as Experience;
     const groups = groupByEveryKind([cached]);
     expect(names(groups[0].experiences)).toEqual(['Galleria Doria Pamphilj:2']);
-    expect(echoRows(groups, null, null).size).toBe(0);
   });
 
   it('keeps every row the same object across rebuilds, the place\'s own where the kind is its own', () => {
@@ -150,42 +107,13 @@ describe('a place of two people, a row under each (#3462)', () => {
 
   const groups = withPeople(groupByEveryKind([HERRENGASSE, GRUENANGERGASSE, DORIA]));
   const famousGroup = groups.find(group => group.kindName === FAMOUS)!;
-  const homes = (echoes: Set<Experience>) => rowsOf(famousGroup).filter(row => !echoes.has(row)).map(row => `${row.id}:${row.under_person}`);
-
   it('counts the place once and draws it under each', () => {
     expect(famousGroup.experiences.map(({ id }) => id)).toEqual([500, 501]);
-    expect(rowsOf(famousGroup).map(row => `${row.id}:${row.under_person}`))
+    expect(famousGroup.byPerson!.people.flatMap(person => person.places).map(row => `${row.id}:${row.under_person}`))
       .toEqual([`500:${GRILLPARZER}`, `501:${GRILLPARZER}`, `500:${EICHENDORFF}`]);
   });
 
   it('leaves every other kind as it was', () => {
     expect(groups.find(group => group.kindName === 'Art Museums')?.byPerson).toBeUndefined();
-  });
-
-  it('opens the card under the first person, and under the one it was opened from', () => {
-    expect(homes(echoRows(groups, null, null))).toEqual([`500:${GRILLPARZER}`, `501:${GRILLPARZER}`]);
-    expect(homes(echoRows(groups, 500, null))).toEqual([`500:${GRILLPARZER}`, `501:${GRILLPARZER}`]);
-    expect(homes(echoRows(groups, 500, 11, false, EICHENDORFF))).toEqual([`501:${GRILLPARZER}`, `500:${EICHENDORFF}`]);
-    // Another place is open: this one keeps its home.
-    expect(homes(echoRows(groups, 501, 11, false, EICHENDORFF))).toEqual([`500:${GRILLPARZER}`, `501:${GRILLPARZER}`]);
-    // The place no longer names the person it was opened under.
-    expect(homes(echoRows(groups, 500, 11, false, 'Q41390'))).toEqual([`500:${GRILLPARZER}`, `501:${GRILLPARZER}`]);
-  });
-
-  it('finds the group of a card opened under the second person', () => {
-    const home = homeGroupsOf(groups, echoRows(groups, 500, 11, false, EICHENDORFF));
-    expect(home.find(group => group.experiences.some(({ id }) => id === 500))?.kindName).toBe(FAMOUS);
-  });
-
-  it('has every row an echo while the place\'s card stands above the groups', () => {
-    const both = { ...HERRENGASSE, kinds: [{ ...famous, kind_id: 6, kind_name: 'Monuments & memorials', kind_priority: 6 }, famous] } as unknown as Experience;
-    const inBoth = withPeople(groupByEveryKind([both]));
-    expect(inBoth.flatMap(rowsOf)).toHaveLength(3);
-    const above = echoRows(inBoth, 500, null, true);
-    expect(above.size).toBe(3);
-    // So no group holds the card, and none is unfolded for it.
-    expect(homeGroupsOf(inBoth, above).flatMap(group => group.experiences)).toEqual([]);
-    // Its card's home is its first kind, so no person's row is one until it is opened there.
-    expect(echoRows(inBoth, null, null).size).toBe(2);
   });
 });

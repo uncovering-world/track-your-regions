@@ -105,14 +105,6 @@ describe("the panel's two lists", () => {
     expect(listed()).toBe('regions');
   });
 
-  it('closes the open card when the reader goes back to the regions', async () => {
-    navState.selectedRegion = TESTLAND;
-    openAt('/wv/5/r/9001-testland/e/1-somewhere');
-    await openTab(/Regions/);
-    expect(listed()).toBe('regions');
-    expect(screen.getByTestId('address').textContent).toBe('/wv/5/r/9001-testland');
-  });
-
   it('keeps listing the places when the reader moves on to another region', async () => {
     navState.selectedRegion = TESTLAND;
     const { show } = openAt('/wv/5/r/9001-testland');

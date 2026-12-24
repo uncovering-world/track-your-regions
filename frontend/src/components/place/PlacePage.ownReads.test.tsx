@@ -19,7 +19,7 @@ import {
 } from '../../api/experiences';
 import { queryKeys } from '../../api/queryKeys';
 import { HoverProvider } from '../../hooks/useHoverContext';
-import { ExperienceExpandedDetails } from './ExperienceExpandedDetails';
+import { PlacePage } from './PlacePage';
 
 // The card's "See it in 2009" flies through Map mode's context, which these cards are rendered without.
 vi.mock('../../hooks/useExperienceContext', async (importOriginal) => ({
@@ -60,12 +60,12 @@ const written = (location: ExperienceLocation, regionPath: string): ExperienceLo
   wikidata_item: null, is_part: true, unread: false, refused: false, joined_list: null,
 });
 
-function card(client: QueryClient, onCurate?: () => void, addressInRow?: boolean) {
+function card(client: QueryClient, onCurate?: () => void) {
   render(
     <MemoryRouter>
       <QueryClientProvider client={client}>
         <HoverProvider>
-          <ExperienceExpandedDetails
+          <PlacePage
             experience={SITE_ROW}
             locations={PINS}
             locationsResolved
@@ -78,7 +78,6 @@ function card(client: QueryClient, onCurate?: () => void, addressInRow?: boolean
             onLocationVisitedToggle={() => {}}
             onLocationHover={() => {}}
             onCurate={onCurate}
-            addressInRow={addressInRow}
           />
         </HoverProvider>
       </QueryClientProvider>
@@ -139,21 +138,12 @@ describe('when the place joined the World Heritage List (#3560)', () => {
   });
 });
 
-describe('the address on the open card (ADR-0312)', () => {
-  const addressed = (addressInRow?: boolean) => {
+describe('the address on the page (ADR-0312)', () => {
+  it('is a line of its own', () => {
     const client = answeredClient();
     client.setQueryData(queryKeys.experience.one(SITE), { ...DETAILS, address: { text: 'Säulengasse 3', from_map: true } });
-    card(client, undefined, addressInRow);
-    return screen.queryByText('Säulengasse 3');
-  };
-
-  it('is a line of its own under a row titled otherwise', () => {
-    expect(addressed()).toBeInTheDocument();
-  });
-
-  it('is not said again under a row that has it for its title', () => {
-    expect(addressed(true)).not.toBeInTheDocument();
-    expect(screen.getByText(PARAGRAPH)).toBeInTheDocument();
+    card(client);
+    expect(screen.getByText('Säulengasse 3')).toBeInTheDocument();
   });
 });
 

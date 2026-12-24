@@ -12,7 +12,7 @@
  * shows its tick, to be taken back from here too.
  */
 
-import { useLayoutEffect, useState } from 'react';
+import { useState } from 'react';
 import { Box, ButtonBase, Checkbox, Chip, Tooltip, Typography } from '@mui/material';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
@@ -28,8 +28,6 @@ interface NoLongerWorksProps {
   onToggleViewed: (treasureId: number) => void;
   /** A visit write of the traveller is on its way: seeing a work writes its venue's visit (#2120). */
   toggleDisabled?: boolean;
-  /** Told before paint when opening or shutting changes the height, for a virtualised list's row. */
-  onHeightChange?: () => void;
 }
 
 /** One work that left: its name, its makers and date, and when and how it left. */
@@ -94,14 +92,9 @@ function LeftWork({ work, isAuthenticated, isViewed, onToggle, toggleDisabled }:
 }
 
 export function NoLongerWorks({
-  works, isAuthenticated, viewedIds, onToggleViewed, toggleDisabled = false, onHeightChange,
+  works, isAuthenticated, viewedIds, onToggleViewed, toggleDisabled = false,
 }: NoLongerWorksProps) {
   const [open, setOpen] = useState(false);
-  // Before paint, so the row below a virtualised card never draws over it for a frame:
-  // on opening or shutting, and when a choice of kinds changes how many works it lists.
-  useLayoutEffect(() => {
-    onHeightChange?.();
-  }, [open, works.length, onHeightChange]);
   if (works.length === 0) return null;
   return (
     <Box sx={{ mt: 1, border: '1px solid', borderColor: 'divider', borderRadius: 1, bgcolor: 'background.paper' }}>

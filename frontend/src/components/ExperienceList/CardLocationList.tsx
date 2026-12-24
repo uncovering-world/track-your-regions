@@ -1,16 +1,15 @@
 /**
  * The places of one object, as an open card lists them.
  *
- * Split out of `ExperienceExpandedDetails`, which had grown past the size rule
- * in `docs/tech/development-guide.md`. This is the part that stands on its own:
- * two lists, two caps, and the state that lifts them.
+ * A part of `PlacePage` that stands on its own: two lists, two caps, and the
+ * state that lifts them.
  *
  * It owns that state rather than taking it, because the card above has no use
  * for it — and one of the two lifts happens without anyone clicking, when a
  * hover from the map names a place the cap is hiding.
  */
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Box, Button, Chip, List, TextField, Typography } from '@mui/material';
 import { CastGroupHint } from '../shared/CastGroupNote';
 import ExpandMore from '@mui/icons-material/ExpandMore';
@@ -153,11 +152,6 @@ export interface CardLocationListProps {
   onLocationHover: (locationId: number | null) => void;
   onLocationVisitedToggle: (locationId: number, isVisited: boolean) => void;
   registerRef: (locationId: number, element: HTMLElement | null) => void;
-  /**
-   * Said in the layout phase whenever a cap is lifted, so the list's virtualiser
-   * hears about the card's new height before the browser paints it.
-   */
-  onHeightChange?: () => void;
   /** Open a place on a card of its own (#1271), handed to every row unchanged. */
   onOpen?: (pointId: number, pointName: string) => void;
   /** A curator's way into correcting a place, handed to every row unchanged. */
@@ -183,7 +177,6 @@ export function CardLocationList({
   onLocationHover,
   onLocationVisitedToggle,
   registerRef,
-  onHeightChange,
   onOpen,
   onCorrect,
   castGroup,
@@ -238,16 +231,6 @@ export function CardLocationList({
       }
     });
   }, [hoverStore, inRegionLocs]);
-
-  // Lifting either cap changes the card's height, and the row that holds the
-  // card cannot see this state — so the report is made from here.
-  useLayoutEffect(() => {
-    onHeightChange?.();
-    // The visited count too: a button coming or going beside it can wrap the
-    // line on a narrow card. So can a work cast more than once once seen,
-    // whose hint drops its second sentence.
-  }, [inRegionExpanded, outOfRegionExpanded, search, photoOnly, openGroups, allShownGroups, inRegionVisitedCount,
-    castGroup?.seen, onHeightChange]);
 
   /**
    * Where an out-of-region place is, minus what every one of them shares: if all

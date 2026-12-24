@@ -121,6 +121,24 @@ describe('PointCard', () => {
     expect(details.asked).toEqual([418]);
   });
 
+  it('takes the focus on its name where it is asked to, and only then', async () => {
+    renderCard(8189, { takesFocus: true });
+    expect(await screen.findByRole('heading', { name: 'Riesi' })).toHaveFocus();
+  });
+
+  it('leaves the focus alone where it is not asked to take it', async () => {
+    renderCard(8189);
+    await screen.findByRole('heading', { name: 'Riesi' });
+    expect(document.body).toHaveFocus();
+  });
+
+  it('offers no step while the parts it goes through are not known', async () => {
+    renderCard(8189, { stepsPending: true });
+    await screen.findByRole('heading', { name: 'Riesi' });
+    expect(screen.getByRole('button', { name: 'Next place' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Previous place' })).toBeDisabled();
+  });
+
   it('says nothing of the List on a part whose year is not known (#3560)', async () => {
     renderCard(8192);
     await screen.findByRole('heading', { name: 'Spitz' });

@@ -76,7 +76,7 @@ describe("a whole's places in the region", () => {
   function renderArc(
     visited: number,
     actions: { mark?: () => void; unmark?: () => void },
-    extra: { pending?: boolean; onHeightChange?: () => void } = {},
+    extra: { pending?: boolean } = {},
   ) {
     return render(
       <HoverProvider>
@@ -91,7 +91,6 @@ describe("a whole's places in the region", () => {
           onMarkAllInRegion={actions.mark}
           onUnmarkAllInRegion={actions.unmark}
           visitWritePending={extra.pending}
-          onHeightChange={extra.onHeightChange}
           onLocationHover={vi.fn()}
           onLocationVisitedToggle={vi.fn()}
           registerRef={vi.fn()}
@@ -124,32 +123,6 @@ describe("a whole's places in the region", () => {
     expect(screen.getByRole('button', { name: 'Mark all in region: Struve Geodetic Arc' })).toBeDisabled();
     // And the places' own checkboxes, so a tick never races a bulk write.
     expect(screen.getByRole('checkbox')).toBeDisabled();
-  });
-
-  it('reports its height when the visited count changes, since a button may come or go', () => {
-    const onHeightChange = vi.fn();
-    const view = renderArc(0, { mark: vi.fn(), unmark: vi.fn() }, { onHeightChange });
-    onHeightChange.mockClear();
-    view.rerender(
-      <HoverProvider>
-        <CardLocationList
-          experienceId={847}
-          objectName="Struve Geodetic Arc"
-          inRegionLocs={[{ ...place(1, 'Rudi', null), isVisited: true }]}
-          outOfRegionLocs={[place(10, 'Fuglenes', 'Europe > Norway > Finnmark')]}
-          showCheckbox
-          isAuthenticated
-          inRegionVisitedCount={1}
-          onMarkAllInRegion={vi.fn()}
-          onUnmarkAllInRegion={vi.fn()}
-          onHeightChange={onHeightChange}
-          onLocationHover={vi.fn()}
-          onLocationVisitedToggle={vi.fn()}
-          registerRef={vi.fn()}
-        />
-      </HoverProvider>,
-    );
-    expect(onHeightChange).toHaveBeenCalled();
   });
 
   it('offers neither for a place of no parts, which is ticked from its row', () => {

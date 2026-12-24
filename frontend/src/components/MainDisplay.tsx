@@ -1,7 +1,7 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Box } from '@mui/material';
 import { RegionMapVT } from './RegionMapVT';
-import { MapPanel, type PanelTab } from './MapPanel';
+import { MapPanel } from './MapPanel';
 import { SetupInstructions } from './SetupInstructions';
 import { SiteFooter } from './shared/SiteFooter';
 import { useNavigation } from '../hooks/useNavigation';
@@ -33,9 +33,9 @@ const PHONE_MAP_HEIGHT = '36svh';
 export function MainDisplay() {
   const { selectedRegion, worldViews, isLoading, worldViewsFailed } = useNavigation();
   const { isAuthenticated } = useAuth();
-  const { address, go } = useAppAddress();
+  const { address } = useAppAddress();
   const [listsPlaces, setListsPlaces] = useState(false);
-  // A card in the address is open in the places' list, so a link to a card lands on the card.
+  // A place in the address opens over the panel with the places listed under it, so its way back lands on them.
   //
   // Scoped to the region the card belongs to, the way `ExperienceProvider`
   // scopes the selection it derives. A selection made in the app sets the region
@@ -64,12 +64,6 @@ export function MainDisplay() {
     if (selectedRegion?.id === undefined && !openedOnCardRef.current) setListsPlaces(false);
   }, [selectedRegion?.id, isWorld]);
   const isExploring = selectedRegion !== null && (listsPlaces || arrivedAtCard);
-
-  // Leaving the places closes the card their list holds, as a step: Back reopens it.
-  const chooseTab = useCallback((tab: PanelTab) => {
-    setListsPlaces(tab === 'places');
-    if (tab === 'regions' && address !== null && address.experienceId !== null) go(at => ({ ...at, experienceId: null }));
-  }, [address, go]);
 
   if (worldViewsFailed) {
     return (
@@ -101,7 +95,7 @@ export function MainDisplay() {
             borderStyle: 'solid', borderColor: 'divider', borderWidth: { xs: '1px 0 0', sm: '0 1px 0 0' },
           }}
         >
-          <MapPanel tab={isExploring ? 'places' : 'regions'} onTab={chooseTab} />
+          <MapPanel tab={isExploring ? 'places' : 'regions'} onTab={tab => setListsPlaces(tab === 'places')} />
         </Box>
         <Box data-map-area="" sx={{ position: 'relative', flex: { xs: `0 0 ${PHONE_MAP_HEIGHT}`, sm: '1 1 0' }, minWidth: 0 }}>
           {!isLoading && <RegionMapVT />}

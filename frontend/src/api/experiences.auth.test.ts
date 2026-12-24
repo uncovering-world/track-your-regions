@@ -8,7 +8,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
  * admin. A read sent without the token is therefore indistinguishable from a missing
  * region, and react-query stores the rejection as `data: undefined` rather than
  * surfacing it. The batch that fell into this returned nothing for every
- * experience in the region, and `ExperienceExpandedDetails` reported `0/N in
+ * experience in the region, and the open place (`PlacePage`) reported `0/N in
  * region` for all of them: the count comes from the batch and the total falls
  * back to `experience.location_count`, so an absent answer reads on screen as a
  * confident, wrong zero.

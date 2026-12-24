@@ -72,8 +72,6 @@ export type FlatRow =
   | { kind: 'experience'; exp: ListedPlace }
   /** A person of Famous people's places, over the rows of theirs (`utils/personRows.ts`, #3462). */
   | { kind: 'person'; group: ExperienceGroupLike; person: PersonGroup }
-  /** The selected place's card, above the groups (`kindRows.ts` `cardAboveGroups`). */
-  | { kind: 'card'; exp: Experience }
   /** The folded row that ends a group whose kind leaves places out (`tailRows.ts`, #2201). */
   | { kind: 'tail'; group: ExperienceGroupLike; section: TailSection }
   /** One place of an open tail, under that row and apart from the group's own rows. */
@@ -91,7 +89,6 @@ export function rowKey(row: FlatRow): string {
   switch (row.kind) {
     case 'header': return `h:${row.group.kindName}`;
     case 'tail': return `t:${row.group.kindName}`;
-    case 'card': return `c:${row.exp.id}`;
     case 'tail-place': return `p:${row.exp.id}:${row.exp.kind_id}`;
     case 'gone': return `g:${row.group.kindName}:${row.section.key}`;
     case 'gone-place': return `n:${row.exp.id}:${row.exp.kind_id}`;
@@ -114,9 +111,7 @@ export function rowKey(row: FlatRow): string {
  * where the title wraps to two or three lines); a tail's folded row is one line
  * of caption. A person's head is summed from its style (`PersonHeader`): 16 px
  * of padding, the portrait's 40 px, which the name and the line for who they
- * were do not reach, and its border. `measureElement` still corrects each row as it renders, and an
- * expanded row is five to fifteen times taller — no estimate could cover both,
- * which is what the measuring is for.
+ * were do not reach, and its border. `measureElement` still corrects each row as it renders.
  */
 export function rowEstimate(row: FlatRow | undefined): number {
   if (row?.kind === 'header') return 46;
@@ -150,11 +145,12 @@ export interface GroupExpansion {
  * only a section or a tail holds — arrives open, with its kind's pins on the
  * map.
  *
- * One rule remains: **a card the selection names is opened**. A card inside a
- * folded group is not open, whatever the address says, so the holding group's
- * fold is undone and every other fold stands. That is the path a search result
- * takes for a reader already standing in the region (#592): an address change
- * with no region change, which resets nothing.
+ * One rule remains: **the group of the open place is opened**, since a folded
+ * kind's pins are off the map and its rows off the list the way back lands on.
+ * Where every group that holds the place is folded, the first one's fold is
+ * undone and every other fold stands. That is the path a search result takes
+ * for a reader already standing in the region (#592): an address change with
+ * no region change, which resets nothing.
  *
  * `forCard` is what keeps this from fighting the reader: a card is answered
  * once, so folding its group afterwards stands. Returns null where there is
@@ -172,11 +168,11 @@ export function expansionForSelection<T extends ExperienceGroupLike>(opts: {
 }): GroupExpansion | null {
   const { groups, selectedExperienceId, folded, openedForCard } = opts;
   if (selectedExperienceId === null || openedForCard === selectedExperienceId) return null;
-  const holding = groups.find(group => group.experiences.some(exp => exp.id === selectedExperienceId));
-  if (!holding) return null;
-  if (!folded.has(holding.kindName)) return { folded: null, forCard: selectedExperienceId };
+  const holding = groups.filter(group => group.experiences.some(exp => exp.id === selectedExperienceId));
+  if (holding.length === 0) return null;
+  if (holding.some(group => !folded.has(group.kindName))) return { folded: null, forCard: selectedExperienceId };
   const next = new Set(folded);
-  next.delete(holding.kindName);
+  next.delete(holding[0].kindName);
   return { folded: next, forCard: selectedExperienceId };
 }
 
@@ -194,7 +190,6 @@ export function openGroups(groups: readonly ExperienceGroupLike[], folded: Reado
 export function flattenGroups(
   groups: ExperienceGroupLike[],
   expandedGroups: Set<string>,
-  cardAbove: Experience | null = null,
   /** Each group's tail by its name (`tailSections`): a row after its places, and the tail's places under it while open. */
   tails: ReadonlyMap<string, TailSection> = new Map(),
   /** Each group's sections by its name (`noLongerSections`): the last rows of the group, each one's places under it while open. */
@@ -206,7 +201,7 @@ export function flattenGroups(
   /** The people whose heads are open, by their item; every one where none is said. */
   openPeople: ReadonlySet<string> | null = null,
 ): FlatRow[] {
-  const rows: FlatRow[] = cardAbove ? [{ kind: 'card', exp: cardAbove }] : [];
+  const rows: FlatRow[] = [];
   for (const group of groups) {
     rows.push({ kind: 'header', group });
     if (!expandedGroups.has(group.kindName)) continue;
@@ -269,23 +264,14 @@ export function sectionsLead(
 }
 
 /**
- * Where each experience sits in the flat list.
- *
- * Every movement of the list needs it — they live in `useListScrollAnchor` —
- * because windowing means the row a map marker points at usually has no element:
- * `itemRefs` holds nothing for it, so the virtualiser has to be asked for an
- * index instead. A movement that must not answer a change of rows reads it
- * through a ref; one that depends on it carries a guard that keeps a group
- * toggled from reaching it — the arrival of a selection is brought in once per
- * selection (#917), and the re-aim after a click only inside that click's
- * flight (#553).
+ * Where each experience sits in the flat list, which the way back to its row
+ * asks (`useWayBack`): windowing means that row may have no element. A place
+ * with a row in several kinds, or under several people, is at its first one.
  */
-export function rowIndexByExperienceId(rows: FlatRow[], echoes?: ReadonlySet<unknown>): Map<number, number> {
+export function rowIndexByExperienceId(rows: FlatRow[]): Map<number, number> {
   const m = new Map<number, number>();
   rows.forEach((row, i) => {
-    // A place in several kinds is aimed at by its home row, never an echo (#1245),
-    // and by its card where that stands above the groups (#1262).
-    if (row.kind === 'card' || (row.kind === 'experience' && !echoes?.has(row.exp))) m.set(row.exp.id, i);
+    if (row.kind === 'experience' && !m.has(row.exp.id)) m.set(row.exp.id, i);
   });
   // A tail's place only where the list has no row of it: a place crowded out of
   // one kind and shown in another is aimed at by its shown row (#2201).

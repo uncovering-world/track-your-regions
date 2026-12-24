@@ -1572,7 +1572,7 @@ gets for the bytes is the tail: a crowded city's lesser places a click away
 and a shadowed search answer that opens, which the root page's own code
 carries because the region list has no lazy boundary) and a request count of
 60 as errors, the region and card pages' own byte lines (1 220 000 B and 58
-requests for Europe, 1 780 000 B and 104 for the Prado's card: their
+requests for Europe, 1 930 000 B and 104 for the Prado's card: their
 heaviest runs + ~5 %, and the shells' quarter of headroom on the counts;
 1 140 000 B and 1 585 000 B until 2026-10-25, when the run after #2010
 measured 1 161 038 B and 1 604 673 B — Europe's list had grown to 1 977
@@ -1581,7 +1581,11 @@ place's description source and whether it is an adaptation; the card's was
 1 685 000 B until 2026-12-22, when the runs on the new database measured up
 to 1 694 530 B: Famous people's places (#1884) had put 586 of its 612 places
 in Europe, and Europe's locations answer grew from 360 to 373 kB, which is
-what draws them as pins),
+what draws them as pins; and 1 780 000 B until 2026-12-24, when the run on the
+wide place page measured 1 863 105 B: the Prado's photograph is asked for at
+960 px rather than 330, 189 kB instead of 34, because the panel that shows it
+is up to 640 px wide. The line is 5 % over that run less the 23 kB of tiles of
+the whole world, which the map no longer asks for on its way to a region),
 and every timing at `warn` set wide for a laptop (LCP 2.5 s,
 TBT 1.2 s, CLS 0.02, TTI 3.5 s, score 0.5): the local run's bytes gate, its
 timings inform. Every one of these lines was set on the database the dev stack

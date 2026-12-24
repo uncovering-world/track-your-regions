@@ -3,7 +3,7 @@ import {
   flattenGroups, expansionForSelection, openGroups, rowIndexByExperienceId, experienceIdsAtIndices,
   experienceIdsInVisibleRange, rowEstimate, rowKey,
 } from './utils';
-import { echoRows, withPeople } from './kindRows';
+import { withPeople } from './kindRows';
 import type { Experience } from '../../api/experiences';
 import { PORTRAIT_SIZE } from '../shared/PersonPortrait';
 
@@ -61,27 +61,16 @@ describe('the windowed experience list', () => {
 
   describe('rowIndexByExperienceId', () => {
     it('finds an experience by the row it occupies', () => {
-      // This is what the list's movements ask instead of the DOM. A marker's
-      // row is usually outside the window, so `itemRefs` holds no element for
-      // it — before windowing that path existed and worked; after it, a hover
-      // from the map would silently scroll nowhere without this.
+      // The row of the place that was closed may be outside the window, with no
+      // element to look for: the way back asks the virtualiser by index.
       const rows = flattenGroups([group('UNESCO', [7, 8, 9])], new Set(['UNESCO']));
       const index = rowIndexByExperienceId(rows);
       expect(index.get(7)).toBe(1);
       expect(index.get(9)).toBe(3);
     });
 
-    it('finds a place whose card stands above the groups at the top, collapsed groups or not (#1262)', () => {
-      const card = exp(6214, 'Capitoline Museums');
-      const rows = flattenGroups([group('Art Museums', [6214, 6229])], new Set(), card);
-      expect(rows[0]).toEqual({ kind: 'card', exp: card });
-      expect(rowIndexByExperienceId(rows).get(6214)).toBe(0);
-      expect(experienceIdsAtIndices(rows, [0, 1])).toEqual([6214]);
-    });
-
     it('knows nothing of an experience whose group is collapsed', () => {
-      // Correct rather than unfortunate: a collapsed row has no position to
-      // scroll to, and the caller falls back to the element path.
+      // Correct rather than unfortunate: a collapsed row has no position to scroll to.
       const rows = flattenGroups([group('UNESCO', [7])], new Set());
       expect(rowIndexByExperienceId(rows).has(7)).toBe(false);
     });
@@ -138,10 +127,9 @@ describe('the windowed experience list', () => {
  * What the list opens by itself (#592, #2777).
  *
  * Every group is open unless the reader folded it, so a region arrives with
- * every kind open and nothing to decide. What is left is a card: a link to a
- * card in a group the reader folded, or a search result for a reader already
- * standing in the region — no region change, so nothing resets — must not land
- * on a folded card.
+ * every kind open and nothing to decide. What is left is the open place: a
+ * search result for a reader already standing in the region — no region change,
+ * so nothing resets — must not leave its kind folded, its pin off the map.
  */
 describe('what the list opens by itself', () => {
   const groups = [
@@ -191,6 +179,15 @@ describe('what the list opens by itself', () => {
     expect(decision?.forCard).toBe(11);
   });
 
+  it('undoes no fold for a place that another open group holds', () => {
+    // The Capitoline Museums opened from Archaeology, with Art Museums folded.
+    const inBoth = [...groups, group('Archaeology', [11])];
+    expect(expansionForSelection({ ...base, groups: inBoth, selectedExperienceId: 11, folded: new Set(['Art Museums']) })?.folded)
+      .toBeNull();
+    expect(expansionForSelection({ ...base, groups: inBoth, selectedExperienceId: 11, folded: new Set(['Art Museums', 'Archaeology']) })?.folded)
+      .toEqual(new Set(['Archaeology']));
+  });
+
   it('leaves a card it has already answered alone, so a fold stands', () => {
     expect(expansionForSelection({
       ...base,
@@ -219,7 +216,7 @@ describe('the list by the person', () => {
     kindName: "Famous people's places", kindPriority: 14, experiences: [place(1, [LENIN]), place(2, [LENIN, KRUPSKAYA]), place(3, [LENIN]), place(4, [])],
   }]);
   const flat = (openPeople: ReadonlySet<string> | null = null) =>
-    flattenGroups(groups, new Set(["Famous people's places"]), null, new Map(), new Map(), null, new Map(), openPeople);
+    flattenGroups(groups, new Set(["Famous people's places"]), new Map(), new Map(), null, new Map(), openPeople);
   const shape = (rows: ReturnType<typeof flat>) => rows.map(row => {
     if (row.kind === 'person') return row.person.name;
     return 'exp' in row ? row.exp.id : 'H';
@@ -238,11 +235,8 @@ describe('the list by the person', () => {
     expect(new Set(keys).size).toBe(keys.length);
   });
 
-  it('aims at a place of two people where its card opens', () => {
-    const rows = flat();
-    const under = (person?: string) => rowIndexByExperienceId(rows, echoRows(groups, 2, 11, false, person)).get(2);
-    expect(under()).toBe(5);
-    expect(under('Q215637')).toBe(2);
+  it('finds a place of two people under the first of them', () => {
+    expect(rowIndexByExperienceId(flat()).get(2)).toBe(2);
   });
 
   it('reports no place for a person in view, and expects a head lower than a row', () => {

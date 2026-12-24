@@ -47,7 +47,7 @@ const shape = (rows: ReturnType<typeof flattenGroups>) => rows.map(row => {
 describe('the tail in the region list', () => {
   it('ends an open group with its folded row, after the group\'s own places', () => {
     const tails = new Map([['Places of worship', sectionFor(false)!]]);
-    expect(shape(flattenGroups([worship], new Set(['Places of worship']), null, tails))).toEqual([
+    expect(shape(flattenGroups([worship], new Set(['Places of worship']), tails))).toEqual([
       'H Places of worship',
       "e St. Peter's Basilica",
       'e Pantheon',
@@ -57,7 +57,7 @@ describe('the tail in the region list', () => {
 
   it('lists the open tail\'s places under its row, apart from the group\'s', () => {
     const tails = new Map([['Places of worship', sectionFor(true)!]]);
-    expect(shape(flattenGroups([worship], new Set(['Places of worship']), null, tails))).toEqual([
+    expect(shape(flattenGroups([worship], new Set(['Places of worship']), tails))).toEqual([
       'H Places of worship',
       "e St. Peter's Basilica",
       'e Pantheon',
@@ -70,7 +70,7 @@ describe('the tail in the region list', () => {
 
   it('offers nothing of a collapsed group\'s tail', () => {
     const tails = new Map([['Places of worship', sectionFor(true)!]]);
-    expect(shape(flattenGroups([worship], new Set(), null, tails))).toEqual(['H Places of worship']);
+    expect(shape(flattenGroups([worship], new Set(), tails))).toEqual(['H Places of worship']);
   });
 
   it('counts and lists only the type the group is narrowed to', () => {
@@ -115,7 +115,7 @@ describe('the tail in the region list', () => {
   it('aims at a tail\'s place, and at a shown row before a tail\'s row of the same place', () => {
     const tails = new Map([['Places of worship', sectionFor(true)!]]);
     const shownElsewhere: KindGroup = { kindName: 'Towers', kindPriority: 7, experiences: [{ ...SANTA_SABINA, kind_id: 7 }] };
-    const rows = flattenGroups([worship, shownElsewhere], new Set(['Places of worship', 'Towers']), null, tails);
+    const rows = flattenGroups([worship, shownElsewhere], new Set(['Places of worship', 'Towers']), tails);
     const index = rowIndexByExperienceId(rows);
     expect(index.get(SAN_CLEMENTE.id)).toBe(5);
     expect(rows[index.get(SANTA_SABINA.id)!].kind).toBe('experience');
@@ -123,7 +123,7 @@ describe('the tail in the region list', () => {
 
   it('keys a tail\'s rows apart from the group\'s', () => {
     const tails = new Map([['Places of worship', sectionFor(true)!]]);
-    const keys = flattenGroups([worship], new Set(['Places of worship']), null, tails).map(rowKey);
+    const keys = flattenGroups([worship], new Set(['Places of worship']), tails).map(rowKey);
     expect(new Set(keys).size).toBe(keys.length);
     expect(keys).toContain('t:Places of worship');
     expect(keys).toContain(`p:${SANTA_SABINA.id}:${WORSHIP}`);

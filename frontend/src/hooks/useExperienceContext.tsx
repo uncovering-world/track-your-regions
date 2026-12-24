@@ -86,14 +86,6 @@ interface ExperienceContextType {
   closePoint: () => void;
   dropPoint: () => void;
 
-  /**
-   * The card the page arrived with, until its row has settled it: the list
-   * puts the focus in that card once it opens, so a reader who followed a link
-   * with a keyboard or a screen reader lands in what the link named.
-   */
-  arrivedAtExperienceId: number | null;
-  settleArrival: () => void;
-
   // Map fly-to trigger (set by list click, consumed by map)
   flyToExperienceId: number | null;
   triggerFlyTo: (id: number) => void;
@@ -287,17 +279,6 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     go(at => (at.experienceId === openCard.id ? at : null), { replace: true, names: { experience: name } });
   }, [address, openCard, go]);
 
-  // The card the page arrived with, forgotten once its row has settled it, or
-  // once the reader has moved to another card before it could open.
-  const [arrivedAtExperienceId, setArrivedAtExperienceId] = useState<number | null>(
-    () => address?.experienceId ?? null,
-  );
-  const settleArrival = useCallback(() => setArrivedAtExperienceId(null), []);
-  useEffect(() => {
-    if (arrivedAtExperienceId === null || !onAddressedRegion) return;
-    if (selectedExperienceId !== arrivedAtExperienceId) setArrivedAtExperienceId(null);
-  }, [arrivedAtExperienceId, onAddressedRegion, selectedExperienceId]);
-
   // Written through refs so the two setters keep one identity across
   // addresses and lists: ExperienceMarkers and the list build their handlers
   // on them, and rebuild everything they draw when those change.
@@ -387,8 +368,6 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     openPoint,
     closePoint,
     dropPoint,
-    arrivedAtExperienceId,
-    settleArrival,
     flyToExperienceId,
     triggerFlyTo,
     clearFlyTo,
@@ -404,7 +383,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     portraits: data?.portraits ?? NO_PORTRAITS,
     artworkPreview,
     setArtworkPreview,
-  }), [data, isLoading, experiences, noLonger, regionId, isExploring, viewBounds, setViewBounds, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, arrivedAtExperienceId, settleArrival, flyToExperienceId, triggerFlyTo, clearFlyTo, getExperienceById, foldedKindNames, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, artworkPreview]);
+  }), [data, isLoading, experiences, noLonger, regionId, isExploring, viewBounds, setViewBounds, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, flyToExperienceId, triggerFlyTo, clearFlyTo, getExperienceById, foldedKindNames, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, artworkPreview]);
 
   return (
     <ExperienceContext.Provider value={value}>

@@ -20,13 +20,13 @@ export function PlacesTab() {
   if (!selectedRegion) return null;
 
   return (
-    <Box data-experience-panel="" sx={{ flex: '1 1 0', minHeight: 0, display: 'flex', flexDirection: 'column' }}>
+    <Box sx={{ flex: '1 1 0', minHeight: 0, display: 'flex', flexDirection: 'column' }}>
       <CutListLine shown={experiences.length} total={totalExperiences} />
 
       {isAuthenticated && <PastYearControl />}
 
       {/* Positioned, so that it is the offset parent the list measures its scroll margin against. */}
-      <Box ref={scrollContainerRef} sx={{ flex: 1, overflowY: 'auto', minHeight: 0, position: 'relative' }}>
+      <Box ref={scrollContainerRef} tabIndex={-1} sx={{ flex: 1, overflowY: 'auto', minHeight: 0, position: 'relative', outline: 'none' }}>
         <ExperienceList scrollContainerRef={scrollContainerRef} />
       </Box>
     </Box>

@@ -34,8 +34,6 @@ The files that were over 800 on the day the ceiling was set (#530) were listed b
 
 Exceptions: files with dense, non-decomposable JSX can exceed the ~500 target if splitting would only add prop-drilling overhead without clarity gain. Use judgment — if a file has distinct responsibilities, it should be split. The 800 ceiling has no such exception for a hand-written file.
 
-`ExperienceList.tsx` used to stand here as that exception, at ~1,300 lines. It is comfortably under 700 now, and what moved out was never JSX depth: the windowed rows (#552), then the kind header, the notice lines, the curator's rejected section and every movement of the list itself (#553). Each had a responsibility of its own, and the prop-drilling the exception warns about did not materialise — the pieces take what they render and the handlers they call. The exception stands; that file is no longer an example of it.
-
 ### 3. Keep Docs in Sync
 
 **Every code change must update relevant documentation.** This is non-negotiable — do it in the same work session, not as a follow-up.
@@ -396,10 +394,9 @@ components/
 ├── MainDisplay.tsx           ← shell: map + navigation
 ├── RegionMapVT.tsx           ← map rendering (uses extracted hooks)
 ├── ExperienceList.tsx        ← assembles the list: groups, filtering, curator actions
-├── ExperienceList/           ← what came out of it: rows, headers, notices, scroll
+├── ExperienceList/           ← what came out of it: rows, headers, notices, and the open card's lists
 │   ├── ExperienceListItem.tsx
 │   ├── ExperienceListItem.styles.ts ← the row's chrome as classes made once
-│   ├── ExperienceExpandedDetails.tsx
 │   ├── ArtworksList.tsx
 │   ├── CardLocationList.tsx  ← the open card's lists of places, and their caps
 │   ├── GroupHeader.tsx
@@ -407,9 +404,15 @@ components/
 │   ├── RejectedSection.tsx
 │   ├── VisitedStatusButton.tsx
 │   ├── useInViewFilter.ts    ← which rows the map's view leaves
-│   ├── useListScrollAnchor.ts ← every movement of the list
+│   ├── useWayBack.ts         ← the keyboard back on the row a place was opened from
 │   ├── inView.ts
 │   └── utils.ts
+├── place/                    ← the open place, over the region in Map mode's panel
+│   ├── PlaceView.tsx         ← the way back, the scroller, a part's card in place of the page
+│   ├── PlacePage.tsx         ← everything a place says
+│   ├── PlaceActions.tsx
+│   ├── kindWords.ts
+│   └── usePlaceDialogs.tsx   ← the curator's dialogs over it
 ├── ExperienceMarkers.tsx     ← a region's markers: sources, layers, list→map hover
 ├── WorldExperiencePoints.tsx ← the catalogue's own points, before a region is chosen
 ├── experienceMarkers/        ← what came out of ExperienceMarkers: the pins and the pointer

@@ -3,12 +3,12 @@
  * draws from too. A place of no parts is ticked from its row: a visit to the
  * Cave of Altamira's museum ticks the cave on every list. A whole is ticked by
  * its parts, so its row shows the state and ticks nothing; its places are
- * marked on its card. A work cast more than once is such a whole: a visit to
+ * marked on its page. A work cast more than once is such a whole: a visit to
  * *Maman* in Bilbao reads Maman seen on Canada's list (ADR-0232 decision 4).
  */
 
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HoverProvider } from '../../hooks/useHoverContext';
 import type { Experience, ExperienceLocation } from '../../api/experiences';
@@ -16,18 +16,9 @@ import type { VisitedStatus } from '@tyr/shared/visits';
 import type { WholeProgress } from '@tyr/shared/visits';
 import type { SectionMark } from '../shared/sectionMarks';
 import { ExperienceListItem } from './ExperienceListItem';
-import { askWhichPlaces, forgetWholeAsks } from '../shared/wholeAsk';
 
 // The date line under a row reads who is signed in: no one, here.
 vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: false, user: null }) }));
-// The question under a whole's row reads the visit read: the Arc ticked as a whole, "? of 34".
-vi.mock('../../hooks/useVisitedExperiences', () => ({
-  useVisitedExperiences: () => ({
-    isWholeTicked: () => true,
-    progressOf: () => ({ visited: null, total: 34 }),
-  }),
-}));
-
 const BILBAO = 101;
 const OTTAWA = 102;
 const CAVE = 301;
@@ -61,7 +52,6 @@ interface RowOptions {
   signedIn?: boolean;
   /** Maman, a work cast more than once: a whole of its casts in Bilbao and Ottawa. */
   castGroup?: boolean;
-  visited?: number[];
   /** Liverpool – Maritime Mercantile City, under its kind's *No longer listed*. */
   delisted?: boolean;
   onTogglePlace?: (id: number, tick: boolean) => void;
@@ -69,7 +59,7 @@ interface RowOptions {
 }
 
 function renderRow(visitedStatus: VisitedStatus, options: RowOptions = {}) {
-  const { whole = false, castGroup = false, leafCount = 34, visited = [CAVE] } = options;
+  const { whole = false, castGroup = false, leafCount = 34 } = options;
   const row = { location_count: 2, kinds: [] };
   let experience = { ...row, id: 1490, name: 'Cave of Altamira', kind_id: 5, type: 'cave', cast_group: false, has_parts: false, leaf_count: null } as unknown as Experience;
   let locations = altamira;
@@ -96,23 +86,14 @@ function renderRow(visitedStatus: VisitedStatus, options: RowOptions = {}) {
         <ExperienceListItem
           experience={experience}
           locations={locations}
-          locationsResolved
-          isLocationVisited={(id) => visited.includes(id)}
           visitedStatus={visitedStatus}
           progress={options.progress}
-          isSelected={false}
-          locationRefs={{ current: new Map() }}
-          itemRefs={{ current: new Map() }}
           showCheckbox={options.signedIn ?? true}
-          regionId={7}
           isLoading={false}
           onHover={() => {}}
           onLeave={() => {}}
           onClick={options.onClick ?? (() => {})}
-          onLocationVisitedToggle={() => {}}
-          onToggleAllLocations={() => {}}
           onTogglePlace={options.onTogglePlace ?? (() => {})}
-          onLocationHover={() => {}}
           mark={mark}
         />
       </HoverProvider>
@@ -128,7 +109,7 @@ describe("the row of a place of no parts", () => {
 
   it('ticks an unvisited place as itself', () => {
     const toggle = vi.fn();
-    renderRow('not_visited', { visited: [], onTogglePlace: toggle });
+    renderRow('not_visited', { onTogglePlace: toggle });
     fireEvent.click(screen.getByRole('checkbox'));
     expect(toggle).toHaveBeenCalledWith(1490, true);
   });
@@ -144,7 +125,7 @@ describe("the row of a place of no parts", () => {
 describe('the row of a place that left its list (R16)', () => {
   it('ticks Liverpool under No longer listed as any place, and asks no question of when it was there', () => {
     const toggle = vi.fn();
-    renderRow('not_visited', { delisted: true, visited: [], onTogglePlace: toggle });
+    renderRow('not_visited', { delisted: true, onTogglePlace: toggle });
 
     fireEvent.click(screen.getByRole('checkbox'));
 
@@ -158,7 +139,7 @@ describe("the row of a whole", () => {
   it('shows its state by name, with no checkbox to click', () => {
     const toggle = vi.fn();
     const open = vi.fn();
-    renderRow('visited', { whole: true, visited: [FUGLENES], onTogglePlace: toggle, onClick: open });
+    renderRow('visited', { whole: true, onTogglePlace: toggle, onClick: open });
 
     expect(screen.queryByRole('checkbox')).toBeNull();
     const mark = screen.getByRole('img', { name: 'Visited' });
@@ -169,48 +150,48 @@ describe("the row of a whole", () => {
   });
 
   it('names each state, visited after one of its places as after all of them (ADR-0206)', () => {
-    renderRow('visited', { whole: true, visited: [FUGLENES], progress: { visited: 1, total: 34 } });
+    renderRow('visited', { whole: true, progress: { visited: 1, total: 34 } });
     expect(screen.getByRole('img', { name: 'Visited' })).toBeTruthy();
     expect(screen.getByText('Struve Geodetic Arc').dataset.visited).toBe('true');
     cleanup();
-    renderRow('not_visited', { whole: true, visited: [] });
+    renderRow('not_visited', { whole: true });
     expect(screen.getByRole('img', { name: 'Not visited' })).toBeTruthy();
   });
 
-  it('offers no button beside the mark: its places are marked on its card', () => {
-    renderRow('visited', { whole: true, visited: [FUGLENES] });
+  it('offers no button beside the mark: its places are marked on its page', () => {
+    renderRow('visited', { whole: true });
     expect(screen.queryAllByRole('button', { name: /all/ })).toHaveLength(0);
   });
 });
 
 describe("the count on a row (ADR-0206)", () => {
   it("reads the whole's own count in every region's list: the Struve Arc in Moldova's after a station in Finland", () => {
-    renderRow('visited', { whole: true, visited: [FUGLENES], progress: { visited: 1, total: 34 } });
+    renderRow('visited', { whole: true, progress: { visited: 1, total: 34 } });
     expect(screen.getByText('1 of 34')).toBeTruthy();
     expect(screen.getByLabelText('1 of 34 places visited')).toBeTruthy();
     expect(screen.queryByText('1/2')).toBeNull();
   });
 
   it('reads "?" for a whole ticked without naming a place', () => {
-    renderRow('visited', { whole: true, visited: [], progress: { visited: null, total: 34 } });
+    renderRow('visited', { whole: true, progress: { visited: null, total: 34 } });
     expect(screen.getByText('? of 34')).toBeTruthy();
   });
 
   it('reads 0 of N where the traveller has not been, and N places to a visitor signed out', () => {
-    renderRow('not_visited', { whole: true, visited: [] });
+    renderRow('not_visited', { whole: true });
     expect(screen.getByText('0 of 34')).toBeTruthy();
     cleanup();
-    renderRow('not_visited', { whole: true, visited: [], signedIn: false });
+    renderRow('not_visited', { whole: true, signedIn: false });
     expect(screen.getByText('34 places')).toBeTruthy();
   });
 
   it('shows none on a whole of one offered place', () => {
-    renderRow('not_visited', { whole: true, leafCount: 1, visited: [] });
+    renderRow('not_visited', { whole: true, leafCount: 1 });
     expect(screen.queryByText(/ of |places/)).toBeNull();
   });
 
   it('counts no visit on a work cast more than once: every cast is the work (ADR-0232 decision 4)', () => {
-    renderRow('visited', { castGroup: true, visited: [BILBAO], progress: { visited: 1, total: 2 } });
+    renderRow('visited', { castGroup: true, progress: { visited: 1, total: 2 } });
     expect(screen.queryByText('1 of 2')).toBeNull();
     expect(screen.getByText('2 places')).toBeTruthy();
     expect(screen.queryByRole('checkbox')).toBeNull();
@@ -221,27 +202,5 @@ describe("the count on a row (ADR-0206)", () => {
     renderRow('visited');
     expect(screen.getByText('2 places')).toBeTruthy();
     expect(screen.queryByText('1/2')).toBeNull();
-  });
-});
-
-/**
- * The question after "Visited, not sure which part" on the open card (#2121)
- * stands under the row, below the line offering a date for that tick, so
- * nothing comes between the date and the card.
- */
-describe("the question under a whole's row", () => {
-  afterEach(() => { forgetWholeAsks(); });
-
-  it('stands under the row once its card asked', () => {
-    renderRow('visited', { whole: true, visited: [], progress: { visited: null, total: 34 } });
-    expect(screen.queryByText('Which places were you at?')).toBeNull();
-    act(() => askWhichPlaces(1093));
-    expect(screen.getByText('Which places were you at?')).toBeTruthy();
-  });
-
-  it('never stands under a place of no parts', () => {
-    renderRow('visited');
-    act(() => askWhichPlaces(1581));
-    expect(screen.queryByText('Which places were you at?')).toBeNull();
   });
 });
