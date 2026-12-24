@@ -88,6 +88,7 @@ export const TABLE_TIERS: Record<RelationName, Tier> = {
   password_reset_links: 'serving',
   place_seasons: 'serving',
   points_of_view: 'serving',
+  record_addresses: 'serving',
   record_danger_periods: 'serving',
   record_geometries: 'serving',
   record_heritage_inscriptions: 'serving',

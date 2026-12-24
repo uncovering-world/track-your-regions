@@ -151,6 +151,8 @@ export const CLAIM_FIELDS = {
   experiences: [
     'name', 'name_local', 'subtitle', 'description', 'tags', 'location', 'boundary', 'path',
     'image_url',
+    // Both its texts, the English one too (ADR-0312).
+    'address',
     'metadata.website', 'metadata.wikipediaUrl', 'metadata.imageCredit', 'metadata.descriptionAdaptedFrom',
     'metadata.unescoUrl',
     // What a famous person's marker says, typed whole where the map cut it (ADR-0279).

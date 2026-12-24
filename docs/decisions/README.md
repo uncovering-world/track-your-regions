@@ -365,7 +365,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0284](0284-a-month-of-readership-is-a-partition-swapped-in-whole.md) | A month of readership is a partition, folded into a table of its own and swapped in whole | Accepted | 2026-12-22 |
 | [0285](0285-the-database-runs-on-debians-postgresql-18-and-orders-text-by-code-point.md) | The database runs on Debian's PostgreSQL 18 and PostGIS 3.7, and orders text by code point | Accepted | 2026-12-22 |
 | [0286](0286-an-area-with-the-sites-number-and-the-parts-own-item-is-the-parts-at-any-distance.md) | An area with the site's number and the part's own item is the part's, at any distance | Accepted | 2026-12-22 |
-| [0287](0287-a-places-shown-value-follows-the-fields-order-of-sources-over-accepted-views.md) | A place's shown value follows the field's order of sources, over views that are accepted | Accepted — decision 3 is read with [0037](0037-a-part-field-readers-see-is-held-like-the-objects.md) decision 1 | 2026-12-22 |
+| [0287](0287-a-places-shown-value-follows-the-fields-order-of-sources-over-accepted-views.md) | A place's shown value follows the field's order of sources, over views that are accepted | Accepted — decision 3 is read with [0037](0037-a-part-field-readers-see-is-held-like-the-objects.md) decision 1; extended with a sixth field, the address, by [0312](0312-a-places-address-is-one-line-shown-as-the-order-of-its-sources-gives-it.md) | 2026-12-22 |
 | [0288](0288-an-object-over-fifteen-times-a-parts-own-inscribed-area-is-not-the-parts.md) | An object over fifteen times a part's own inscribed area is not the part's | Accepted | 2026-12-22 |
 | [0289](0289-a-famous-persons-place-is-titled-by-the-person-then-what-they-did-there.md) | A famous person's place is titled by the person, then what they did there | Accepted | 2026-12-22 |
 | [0290](0290-a-famous-persons-place-says-who-they-were-in-wikidatas-words.md) | A famous person's place says who they were, in Wikidata's words | Accepted | 2026-12-22 |
@@ -386,6 +386,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0307](0307-the-kinds-the-catalogue-lacks-stand-in-one-order-the-survey-lists-give.md) | The kinds the catalogue lacks stand in one order, which the survey lists give | Accepted | 2026-12-23 |
 | [0309](0309-a-markers-address-is-read-by-the-layers-build-from-the-house-it-hangs-on.md) | A marker's address is read by the layer's build from the house it hangs on | Accepted | 2026-12-23 |
 | [0310](0310-an-account-exists-only-once-its-address-is-proven.md) | An account exists only once its address is proven | Accepted | 2026-12-24 |
+| [0312](0312-a-places-address-is-one-line-shown-as-the-order-of-its-sources-gives-it.md) | A place's address is one line, shown as the order of its sources gives it | Accepted | 2026-12-24 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR

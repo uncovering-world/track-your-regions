@@ -654,6 +654,41 @@
    "adr": "ADR-0287 d7"
   },
   {
+   "trigger": "trg_address_follows_reading_write",
+   "table": "record_addresses",
+   "function": "address_follows_readings",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0312 d4"
+  },
+  {
+   "trigger": "trg_address_follows_reading_change",
+   "table": "record_addresses",
+   "function": "address_follows_readings",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0312 d4"
+  },
+  {
+   "trigger": "trg_address_follows_record_write",
+   "table": "source_records",
+   "function": "address_follows_records",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0312 d4"
+  },
+  {
+   "trigger": "trg_address_follows_record_change",
+   "table": "source_records",
+   "function": "address_follows_records",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0312 d4"
+  },
+  {
+   "trigger": "trg_address_follows_claim",
+   "table": "experiences",
+   "function": "address_follows_claim",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0312 d4"
+  },
+  {
    "trigger": "trg_place_marks_ground_new",
    "table": "experiences",
    "function": "mark_place_ground",
@@ -967,6 +1002,12 @@
    "writer": "db/listingWriter.ts",
    "reader": "db/inscription.ts",
    "when": "a run's write of a membership or a part's record, and a curator's former or present, under the place's lock"
+  },
+  {
+   "table": "record_addresses",
+   "writer": "db/recordAddressWriter.ts",
+   "reader": "settle_shown_addresses()",
+   "when": "a run of Famous people's places, once a marker's record is written: the address the map gives it, where it differs"
   },
   {
    "table": "experience_time_proposals",
@@ -1288,6 +1329,17 @@
    ],
    "writer": "place_ground_views",
    "why": "a place's outline, its area and its line are copies of the view it shows, one source's record_geometries row (ADR-0232 decision 2); experiences_outline_has_view and experiences_line_has_view refuse an outline or a line held without its view"
+  },
+  {
+   "table": "experiences",
+   "columns": [
+    "address",
+    "address_en",
+    "address_origin",
+    "address_read_from"
+   ],
+   "writer": "settle_shown_addresses",
+   "why": "the address a place shows is derived from the ones its records hold, in the order of their sources (ADR-0312 decision 4), and never over a curator's own"
   }
  ]
 }

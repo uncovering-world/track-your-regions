@@ -1063,6 +1063,10 @@ export interface ExperiencesRow {
   claimed_location: string | null;
   boundary_view_id: number | null;
   path_view_id: number | null;
+  address: string | null;
+  address_en: string | null;
+  address_origin: string | null;
+  address_read_from: string | null;
 }
 
 /** The table `find_site_links`. */
@@ -1460,6 +1464,16 @@ export interface ReadershipStagingRow {
   views: number;
   mobile: number;
   daily: number[] | null;
+}
+
+/** The table `record_addresses`. */
+export interface RecordAddressesRow {
+  record_id: number;
+  text: string;
+  text_en: string | null;
+  origin: string;
+  read_from: string;
+  read_at: Date;
 }
 
 /** The table `record_danger_periods`. */
@@ -2332,6 +2346,7 @@ export const RELATION_SCHEMAS = {
   readership_month_files: "workbench",
   readership_months: "workbench",
   readership_staging: "workbench",
+  record_addresses: "public",
   record_danger_periods: "public",
   record_geometries: "public",
   record_heritage_inscriptions: "public",
@@ -2685,6 +2700,7 @@ export const COLUMN_WIDTHS = {
     unesco_url: 1000,
     wikipedia_url: 1000,
     shape: 5,
+    address_read_from: 40,
   },
   geometry_computations: {
     status: 20,
@@ -2762,6 +2778,9 @@ export const COLUMN_WIDTHS = {
   points_of_view: {
     key: 60,
     kind: 8,
+  },
+  record_addresses: {
+    read_from: 40,
   },
   record_danger_periods: {
     from_span: 10,
@@ -3074,7 +3093,7 @@ export const CHECK_VALUES = {
     reading: ["visit", "part", "object", "gone", "nothing", "not-a-place", "group", "other-kind"],
   },
   experiences: {
-    curated_fields: ["name", "name_local", "subtitle", "description", "tags", "location", "boundary", "path", "image_url", "metadata.website", "metadata.wikipediaUrl", "metadata.imageCredit", "metadata.descriptionAdaptedFrom", "metadata.unescoUrl", "metadata.inscription", "subjects.commemorates", "subjects.depicts", "makers", "founded", "ruined", "secular"],
+    curated_fields: ["name", "name_local", "subtitle", "description", "tags", "location", "boundary", "path", "image_url", "address", "metadata.website", "metadata.wikipediaUrl", "metadata.imageCredit", "metadata.descriptionAdaptedFrom", "metadata.unescoUrl", "metadata.inscription", "subjects.commemorates", "subjects.depicts", "makers", "founded", "ruined", "secular"],
     shape: ["point", "area", "line", "none"],
     source_membership: ["present", "former"],
     status: ["active", "draft", "archived"],
@@ -3119,6 +3138,9 @@ export const CHECK_VALUES = {
   },
   points_of_view: {
     kind: ["canon", "party", "provider"],
+  },
+  record_addresses: {
+    origin: ["wikidata", "osm"],
   },
   record_danger_periods: {
     from_span: ["decade", "century", "millennium"],
