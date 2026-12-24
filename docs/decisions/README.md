@@ -388,6 +388,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0310](0310-an-account-exists-only-once-its-address-is-proven.md) | An account exists only once its address is proven | Accepted | 2026-12-24 |
 | [0312](0312-a-places-address-is-one-line-shown-as-the-order-of-its-sources-gives-it.md) | A place's address is one line, shown as the order of its sources gives it | Accepted | 2026-12-24 |
 | [0313](0313-a-famous-persons-portrait-is-their-picture-in-wikidata-held-once-for-all-their-places.md) | A famous person's portrait is their picture in Wikidata, held once for all their places | Accepted | 2026-12-24 |
+| [0314](0314-a-travellers-screen-is-the-map-and-one-still-panel-and-green-says-only-i-was-here.md) | A traveller's screen is the map and one still panel, and green says only "I was here" | Accepted | 2026-12-24 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR
