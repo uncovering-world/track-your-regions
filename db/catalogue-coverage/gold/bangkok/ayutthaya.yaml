@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ayutthaya
+ids: {wikidata: Q1025100, whc: "576"}
+statements:
+  name: Historic City of Ayutthaya
+  alias: [Ayutthaya, Ayutthaya Historical Park, Geschichtspark Ayutthaya, อุทยานประวัติศาสตร์พระนครศรีอยุธยา, นครประวัติศาสตร์พระนครศรีอยุธยา]
+  shape: area
+  location: {lat: 14.35163, lon: 100.55751}
+  placed_in: Thailand > Ayutthaya > Ayutthaya
+  founded: {from: "1351-03-04", source: "https://de.wikipedia.org/wiki/Geschichtspark_Ayutthaya", note: "the city, by King Ramathibodi I, called U Thong; https://en.wikipedia.org/wiki/Wat_Phra_Si_Sanphet has his palace ordered in 1350 and finished in 1351"}
+  stood: {from: "1351", source: "https://en.wikipedia.org/wiki/Wat_Phra_Si_Sanphet", note: "the year the first palace was finished; what is seen today is of the temples founded from 1374 on, each dated in its own file"}
+  ruined: {from: "1767", source: "https://de.wikipedia.org/wiki/Geschichtspark_Ayutthaya", note: "taken, looted and burnt by the Burmese in April. Bricks of its walls and temples went into the building of Bangkok (https://www.ayutthaya-history.com/historical-park.html)"}
+  use: {value: capital of Siam, from: "1351", until: "1767", source: "https://de.wikipedia.org/wiki/Geschichtspark_Ayutthaya"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Ayutthaya", note: "no gate round the whole: one walks in free, and each great ruin sells its ticket, 80 baht for foreigners (August 2026) and 10 for Thais (https://www.visitthailandtoday.com/temples-culture/ayutthaya/wat-phra-si-sanphet, October 2026). One ticket of 300 baht lets a foreigner into seven within seven days: Wat Phra Si Sanphet, Mahathat, Ratchaburana, Phra Ram, Chaiwatthanaram, Maheyong and Kudi Dao. Most open daily 8:00-18:30, and on some evenings of the cool season a few ruins open again, last from 26 December 2025 to 1 February 2026, 16:30-21:30; shoulders and knees covered"}
+  visible: something
+  address: "196 Mu 4, Khlong Tho Road, Pratu Chai, Phra Nakhon Si Ayutthaya"
+  website: "https://www.finearts.go.th/ayutthayahistoricalpark"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ayutthaya_Historical_Park"
+  picture: "Ayutthaya Historical Park (44638637840).jpg"
+  outline: {osm: way/786197170}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1991-12-13", source: "https://www.finearts.go.th/ayutthayahistoricalpark/categorie/history", note: "at Carthage in Tunisia"}
+    criterion: [iii]
+    area_ha: {value: 289, source: "https://en.wikipedia.org/wiki/Ayutthaya_Historical_Park", note: "the infobox; the Fine Arts Department has the 1,810 rai of the zone of 1976"}
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Ayutthaya_Historical_Park"
+  - "https://th.wikipedia.org/wiki/อุทยานประวัติศาสตร์พระนครศรีอยุธยา"
+  - "https://de.wikipedia.org/wiki/Geschichtspark_Ayutthaya"
+  - "https://en.wikipedia.org/wiki/Phra_Nakhon_Si_Ayutthaya_(city)"
+  - "https://en.wikipedia.org/wiki/Wat_Phra_Si_Sanphet"
+  - "https://en.wikipedia.org/wiki/Wat_Na_Phra_Men"
+  - "https://en.wikivoyage.org/wiki/Ayutthaya"
+  - "https://www.finearts.go.th/ayutthayahistoricalpark"
+  - "https://www.finearts.go.th/ayutthayahistoricalpark/categorie/history"
+  - "https://www.ayutthaya-history.com/historical-park.html"
+  - "https://www.visitthailandtoday.com/temples-culture/ayutthaya/wat-phra-si-sanphet"
+  - "https://www.visitthailandtoday.com/temples-culture/ayutthaya/wat-na-phra-meru-rachikaram"
+unmodelled:
+  - fact: "The Ayutthaya Historical Study Centre, the exhibition that explains the ruined city, has been shut to the public since 2019"
+    class: part-state
+    missing: "the closing of one house of a site that is open, where it has no file of its own"
+notes: |
+  The capital of Siam for four centuries, on an island where the Chao Phraya, the Lopburi and the Pa Sak meet, about 64 km north of Bangkok. The Burmese took it in 1569 and again in 1767, when they burnt it for good, and the court went south.
+  **The city, the park and the listed zone are not the same.** The Fine Arts Department declared 1,810 rai of the old city a monument in July 1976 and set up the historical park for it in 1982. That zone alone is World Heritage. In January 1997 the department added 3,000 rai, so that the monument is now 4,810 rai, the whole island and ground round it; the listing was not enlarged with it, as the Thai article says outright. This file is of the listed zone.
+  Inside it, by the English article, the Thai one and ayutthaya-history.com alike, are Wat Phra Si Sanphet with the ground of the old palace, Wat Mahathat, Wat Ratchaburana, Wat Phra Ram and Wihan Phra Mongkhon Bophit. Wat Lokayasutharam is inside by the English article and ayutthaya-history.com, and among the later additions by the Thai one. Outside, across the rivers, lie Wat Chaiwatthanaram, Wat Yai Chai Mongkhon, Wat Phanan Choeng and Wat Phu Khao Thong, which their pages often call parts of the park or of the World Heritage. The English article files those four under a buffer zone, of which no page read gives the size.
+  **Without a file of its own:** Wat Phra Ram; and Wat Na Phra Men, north of the island, which the Burmese did not burn, by one account because they had their headquarters there. It is in use, with a crowned Buddha in its hall and a green stone Buddha of the Dvaravati age in a small one; 20 baht for foreigners by Wikivoyage, free by visitthailandtoday.com, both of autumn 2026.
+  The department registered the first 69 monuments in 2478 of the Buddhist era, on 8 March 1936 by the articles on the temples; the great restorations began in 1956. A World Heritage fair with light and sound is held for a week in December. The floods of 2011 stood for weeks in much of the park.

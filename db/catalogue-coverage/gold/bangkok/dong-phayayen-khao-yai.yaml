@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q16963852, whc: "590"}
+statements:
+  name: Dong Phayayen–Khao Yai Forest Complex
+  alias: [Dong Phayayen-Khao Yai]
+  shape: none
+  placed_in: [Thailand > Nakhon Ratchasima, Thailand > Prachin Buri, Thailand > Nakhon Nayok, Thailand > Saraburi, Thailand > Sa Kaeo, Thailand > Buri Ram]
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dong_Phayayen–Khao_Yai_Forest_Complex"
+  picture: "Asian elephant near the UNESCO World Heritage marker in Khao Yai National Park.jpg"
+kinds:
+  world-heritage:
+    type: natural
+    listed: {from: "2005-07-14", source: "https://www.khaoyainationalpark.com/en/about/heritage-site", note: "at Durban in South Africa"}
+    criterion: [x]
+    area_ha: {value: 615500, source: "https://en.wikipedia.org/wiki/Dong_Phayayen–Khao_Yai_Forest_Complex", note: "the infobox; the park's page has 3,845,082.53 rai, or 6,152.13 km²"}
+sources:
+  - "https://en.wikipedia.org/wiki/Dong_Phayayen–Khao_Yai_Forest_Complex"
+  - "https://www.khaoyainationalpark.com/en/about/heritage-site"
+  - "https://en.wikipedia.org/wiki/Pang_Sida_National_Park"
+  - "https://en.wikipedia.org/wiki/Ta_Phraya_National_Park"
+  - "https://en.wikipedia.org/wiki/Thap_Lan_National_Park"
+unmodelled: []
+notes: |
+  The World Heritage property 590, five protected areas in a chain of 230 km from Khao Yai to the border of Cambodia: the national parks Khao Yai (590-001), Thap Lan, Pang Sida and Ta Phraya, and the wildlife sanctuary Dong Yai. A traveller meets it at its parts, so its shape is none; Khao Yai has a file, and the other four, which are far less visited, have none. The first four provinces are those of Khao Yai; Pang Sida and Ta Phraya lie in Sa Kaeo, and Thap Lan reaches into Buri Ram.
+  It is listed for its wildlife: 112 kinds of mammals, 392 of birds, and tigers, whose breeding here was confirmed in March 2017. The World Heritage Committee has warned of illegal logging of rosewood and of roads. No page read gives a buffer zone.

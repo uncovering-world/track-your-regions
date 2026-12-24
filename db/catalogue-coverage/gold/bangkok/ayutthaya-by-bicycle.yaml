@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ayutthaya-by-bicycle
+statements:
+  name: Ayutthaya by bicycle
+  alias: [Cycling round the ruins of Ayutthaya, ปั่นจักรยานเที่ยวอยุธยา]
+  shape: none
+  placed_in: Thailand > Ayutthaya > Ayutthaya
+  held_at: {value: ayutthaya, source: "https://en.wikivoyage.org/wiki/Ayutthaya"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/guides/ayutthaya-day-trip-from-bangkok", note: "a bicycle for the day 60-100 baht (December 2026), from about 40 by Wikivoyage, opposite the railway station, by the ferry landing on the island and on Naresuan Soi 2"}
+  picture: {rule: "a visitor on a bicycle before a ruin of Ayutthaya", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Ayutthaya"
+  - "https://www.visitthailandtoday.com/guides/ayutthaya-day-trip-from-bangkok"
+  - "https://www.visitthailandtoday.com/guides/ayutthaya-travel-guide"
+unmodelled: []
+notes: |
+  The island is flat, its paths are paved and the great temples lie close together, so a bicycle is the common way round. Check brakes, wheels and saddle before leaving the shop, and take its lock.
+  There is little shade: a hat, water and an early start help, most of all from March to May. Wat Chaiwatthanaram is a long ride, over the bridge on the west bank.
+  There is no one signed route, so none is drawn.

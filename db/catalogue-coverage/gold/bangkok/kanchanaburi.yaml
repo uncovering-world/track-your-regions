@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kanchanaburi
+ids: {wikidata: Q239121}
+statements:
+  name: Kanchanaburi
+  alias: [Kanchanaburi town, Kan, Kan Buri, กาญจนบุรี, เทศบาลเมืองกาญจนบุรี]
+  shape: area
+  location: {lat: 14.01944, lon: 99.53111}
+  placed_in: Thailand > Kanchanaburi > Kanchanaburi
+  founded: {from: "1831", source: "https://th.wikipedia.org/wiki/เทศบาลเมืองกาญจนบุรี", note: "the year King Rama III moved the town 16 km down the river to where it is; the English article gives 1831 and 1833, the German one 1833. The older town, at Lat Ya, was an outpost against Burma"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Kanchanaburi"}
+  visible: something
+  website: {value: "https://www.muangkancity.go.th", source: "https://th.wikipedia.org/wiki/เทศบาลเมืองกาญจนบุรี", note: "the municipality; not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kanchanaburi"
+  picture: "Kanchanaburi, Kwai River and River Kwai bridge, Thailand.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kanchanaburi"
+  - "https://th.wikipedia.org/wiki/เทศบาลเมืองกาญจนบุรี"
+  - "https://de.wikipedia.org/wiki/Kanchanaburi"
+  - "https://en.wikipedia.org/wiki/Burma_Railway"
+  - "https://en.wikivoyage.org/wiki/Kanchanaburi"
+  - "https://www.visitthailandtoday.com/guides/kanchanaburi-travel-guide"
+  - "https://www.visitthailandtoday.com/guides/bangkok-to-kanchanaburi"
+unmodelled: []
+notes: |
+  A river town about 130 km west of Bangkok, where the Khwae Yai and the Khwae Noi meet and become the Mae Klong. A town by rank since 25 March 1936, in the year 2478 of the Buddhist era, which the English and the German article print as 1935; its area, 2.08 km² at first, is 9.16 since 1974. The pages count 25,651 people and 29,420, both for 2017.
+  Travellers come for the war: the camps of the men who built the Burma railway stood here. The bridge is at its north end, the war cemetery and the Thailand–Burma Railway Centre in its middle, the JEATH museum in its south; all have files. So have Erawan Falls, Hellfire Pass and Mueang Sing, which lie out in the province.
+  Without a file: the war cemetery of Chungkai over the river, with 1,693 graves; Wat Thaworn Wararam, where the Asian labourers lie; the glass walk over the river, 60 baht, and the walking street beside it.
+  In late November and early December the River Kwai Bridge Week shows the bombing of the bridge with light and sound; in 2025 it ran from 27 November to 7 December.
+  Buses from Bangkok's Southern Terminal take 2 hours, about 110 baht (December 2026); the trains are told in the file of the bridge.

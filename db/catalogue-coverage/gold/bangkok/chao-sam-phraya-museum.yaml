@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chao-sam-phraya-museum
+ids: {wikidata: Q1062477}
+statements:
+  name: Chao Sam Phraya National Museum
+  alias: ["พิพิธภัณฑสถานแห่งชาติ เจ้าสามพระยา", พิพิธภัณฑ์เจ้าสามพระยา]
+  shape: point
+  location: {lat: 14.35104, lon: 100.56178}
+  placed_in: Thailand > Ayutthaya > Ayutthaya
+  founded: {from: "1961-12-26", source: "https://en.wikipedia.org/wiki/Chao_Sam_Phraya_National_Museum", note: "opened by the king and the queen (https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_เจ้าสามพระยา)"}
+  construction:
+    - {until: "1961", source: "https://en.wikipedia.org/wiki/Chao_Sam_Phraya_National_Museum", note: "the first building; the pages give only its opening"}
+    - {from: "1970", until: "1970", source: "https://en.wikipedia.org/wiki/Chao_Sam_Phraya_National_Museum", note: "the second building"}
+    - {from: "1984", until: "1984", source: "https://en.wikipedia.org/wiki/Chao_Sam_Phraya_National_Museum", note: "the third building"}
+    - {from: "2017-08-02", until: "", source: "https://en.wikipedia.org/wiki/Chao_Sam_Phraya_National_Museum", note: "the two-storey Ayutthaya Gold building, from its first stone; no page read gives the day it opened"}
+  stood: {from: "1961", source: "https://en.wikipedia.org/wiki/Chao_Sam_Phraya_National_Museum"}
+  use: {value: museum, from: "1961-12-26", source: "https://en.wikipedia.org/wiki/Chao_Sam_Phraya_National_Museum"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Ayutthaya", note: "200 baht for foreigners (30 August 2026), the rate the government approved in 2023 for national museums that had taken 100 to 150 (https://www.khaosodenglish.com/featured/2023/07/26/thailand-charges-foreigners-higher-fees-to-enter-historical-sites/); 150, likely the older price, by the Thai article and https://www.visitthailandtoday.com/temples-culture/ayutthaya/chao-sam-phraya-national-museum, October 2026. 30 baht for Thais. Tuesday to Sunday 9:00-16:00, to 16:30 by the Thai article. Free for members of ICOM and ICOMOS, and of Thais students, the disabled, veterans, monks and those over 60"}
+  season_rule: {value: "Closed on Mondays", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_เจ้าสามพระยา", note: "open on public holidays"}
+  visible: something
+  address: "108 Mu 2, Pridi Banomyong (Rojana) Road, Pratu Chai, Phra Nakhon Si Ayutthaya"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chao_Sam_Phraya_National_Museum"
+  picture: "Chao Sam Phraya Museum - 2017-02-13 (033).jpg"
+kinds:
+  archaeology: {type: museum}
+sources:
+  - "https://en.wikipedia.org/wiki/Chao_Sam_Phraya_National_Museum"
+  - "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_เจ้าสามพระยา"
+  - "https://en.wikivoyage.org/wiki/Ayutthaya"
+  - "https://www.khaosodenglish.com/featured/2023/07/26/thailand-charges-foreigners-higher-fees-to-enter-historical-sites/"
+  - "https://www.ayutthaya-history.com/chao-sam-phraya-museum.html"
+  - "https://www.visitthailandtoday.com/temples-culture/ayutthaya/chao-sam-phraya-national-museum"
+  - "https://www.visitthailandtoday.com/temples-culture/ayutthaya/ayutthaya-gold-treasure-exhibition-building"
+unmodelled:
+  - fact: "Part of the Chao Sam Phraya museum is shut for renovation in October 2026, while its treasure halls are open"
+    class: part-state
+    missing: "the closing of some halls of a museum that is open"
+notes: |
+  The museum for what the temples of Ayutthaya hid: above all the gold of the crypt of Wat Ratchaburana, saved from looters in 1957, and the relic caskets of Wat Mahathat. It was paid for with votive tablets from that crypt, which went to those who gave money, and it bears the name of the prince who built the temple.
+  One goes for the royal sword in its gold sheath, 115 cm long, a gold elephant, a coronet and a gold bonnet; and for a great stone Buddha of the Dvaravati age, sitting as on a chair. Small Buddhas found inside the image of Wihan Phra Mongkhon Bophit are here too.
+  The Ayutthaya Gold building shows 2,244 objects. Guides list it as open, Tuesday to Sunday 9:00-16:00, in October 2026.
+  No page of the museum's own was found.

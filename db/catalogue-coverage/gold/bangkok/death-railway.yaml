@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: death-railway
+ids: {wikidata: Q11718}
+statements:
+  name: Death Railway
+  alias: [Burma Railway, Thailand–Burma Railway, Siam–Burma Railway, Thailand-Burma-Eisenbahn, ทางรถไฟสายมรณะ, ทางรถไฟสายน้ำตก]
+  shape: line
+  length_km: {value: 415, source: "https://en.wikipedia.org/wiki/Burma_Railway", note: "of which 304 in Thailand and 111 in Burma. In use today are 130"}
+  location: {lat: 14.04083, lon: 99.50306}
+  placed_in: [Thailand > Kanchanaburi, Thailand > Ratchaburi, Myanmar > Mon State]
+  construction:
+    - {from: "1942-09-16", until: "1943-10-17", source: "https://en.wikipedia.org/wiki/Burma_Railway", note: "from both ends; the two gangs met at Konkoita, south of the Three Pagodas Pass. The German article has its zero stone set at Nong Pladuk on 5 July 1942"}
+    - {from: "2003", until: "2003", source: "https://de.wikipedia.org/wiki/Thailand-Burma-Eisenbahn", note: "1.4 km from Nam Tok to the falls of Sai Yok Noi"}
+  stood: {from: "1943-10-17", source: "https://en.wikipedia.org/wiki/Burma_Railway", note: "opened on 25 October 1943"}
+  use:
+    - {value: military railway, from: "1943-10-25", until: "1945-06-24", source: "https://en.wikipedia.org/wiki/Burma_Railway", note: "of the Japanese army; by the German article it ran over its whole length only until 24 June 1944"}
+    - {value: railway, from: "1949-06-24", source: "https://en.wikipedia.org/wiki/Burma_Railway", note: "of the Thai state, which had bought the Thai part from Britain in October 1946: to Kanchanaburi, from 1 April 1952 to Wang Pho, from 1 July 1958 to Nam Tok (the last by https://de.wikipedia.org/wiki/Thailand-Burma-Eisenbahn)"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/guides/bangkok-to-kanchanaburi", note: "by train from Bangkok's Thon Buri station, 7:45 and 13:55, to Nam Tok, 12:05 and 18:15; 100 baht for foreigners, 25 for Thais (December 2026). At weekends and holidays an excursion train from Hua Lamphong, 6:30, 120 or 240 baht return"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Burma_Railway"
+  picture: "Burma Railway (I).jpg"
+  line: [{osm: way/1416456125}, {osm: way/1416456126}, {osm: way/150571886}, {osm: way/376022254}, {osm: way/950096004}, {osm: way/950096005}, {osm: way/376022255}, {osm: way/519453233}, {osm: way/25031221}, {osm: way/519453232}, {osm: way/519453231}, {osm: way/25031222}, {osm: way/1313291235}, {osm: way/1313291234}, {osm: way/83425170}, {osm: way/1313289714}, {osm: way/1313289713}, {osm: way/965684386}, {osm: way/965684385}, {osm: way/262666845}, {osm: way/965824929}, {osm: way/172463888}, {osm: way/965824928}, {osm: way/966217569}, {osm: way/966217568}, {osm: way/871891072}, {osm: way/1530982862}, {osm: way/1357168310}, {osm: way/1357168311}, {osm: way/184846008}, {osm: way/680269698}, {osm: way/335741611}, {osm: way/335740772}, {osm: way/1025852052}, {osm: way/335740716}]
+kinds:
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Burma_Railway"
+  - "https://th.wikipedia.org/wiki/ทางรถไฟสายมรณะ"
+  - "https://de.wikipedia.org/wiki/Thailand-Burma-Eisenbahn"
+  - "https://en.wikivoyage.org/wiki/Kanchanaburi"
+  - "https://www.visitthailandtoday.com/guides/bangkok-to-kanchanaburi"
+unmodelled:
+  - fact: "Past Nam Tok the Death Railway is gone: Britain had 4 km at the border pulled up in 1946, Burma's part was taken away after that, and from 1985 a reservoir covered some 40 km in Thailand"
+    class: part-state
+    missing: "which stretches of a line still stand and which were lost, and when"
+  - fact: "The cartoonist Ronald Searle and the painter Arie Smit were among the prisoners who worked on the Death Railway"
+    class: person-tie
+    missing: "who was held and worked at a place, and in which years"
+notes: |
+  The line the Japanese army built to supply its war in Burma, from Ban Pong in Thailand to Thanbyuzayat, in little more than a year, by forced labour.
+  **Whose work and whose deaths.** The pages count from 180,000 to over 250,000 civilians of Southeast Asia, Burmese, Malayan Tamils, Malays, Chinese and Javanese, and some 60,000 Allied prisoners of war: British, Dutch, Australian, American. By the English article more than 90,000 of the civilians and about 12,000 prisoners died; the German one has estimates from 40,000 to 90,000 for all the dead together, and another German article 100,000 labourers and 16,000 prisoners. They died of hunger, disease, beatings and exhaustion, most of them in the months of 1943 the guards called "Speedo". Of the prisoners the German article counts 6,540 British, 2,830 Dutch, 2,710 Australians and 131 Americans. Some 12,000 soldiers of the Japanese army worked on it too, 800 of them Koreans; about 1,000 died.
+  The prisoners lie in war cemeteries at Kanchanaburi, Chungkai and Thanbyuzayat, each under a name where one is known. The civilians' mass graves were opened in the 1950s and the dead laid at Wat Thaworn Wararam in Kanchanaburi, their names unknown; a memorial to them was opened there on 3 June 2023.
+  After the war 111 men were tried for crimes on the railway and 32 sentenced to death.
+  **What one sees.** Trains still run to Nam Tok, over the bridge at Kanchanaburi and along the trestle viaduct of Tham Krasae, some 400 m on a cliff over the river. Floods closed the line past Tha Kilen in late September 2026; it was open again on 3 October. Hellfire Pass, on the dead part, is walked. The bridge and the pass have files and are its sections.

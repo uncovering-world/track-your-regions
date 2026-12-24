@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-phanan-choeng
+ids: {wikidata: Q2552345}
+statements:
+  name: Wat Phanan Choeng
+  alias: [Wat Phananchoeng, วัดพนัญเชิงวรวิหาร, วัดพนัญเชิง, วัดเจ้าพระนางเชิง]
+  shape: area
+  location: {lat: 14.34417, lon: 100.57889}
+  placed_in: Thailand > Ayutthaya > Ayutthaya
+  founded: {from: "1324~", source: "https://en.wikipedia.org/wiki/Wat_Phanan_Choeng", note: "1324 or 1325, when the oldest chronicle has its great Buddha set up, 26 or 27 years before the city; the Northern Chronicle has a legendary king found it in 1044"}
+  stood: true
+  use: {value: temple, from: "1324~", source: "https://en.wikipedia.org/wiki/Wat_Phanan_Choeng"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Ayutthaya", note: "40 baht for foreigners, Thais free (23 August 2026); 20 baht by the English article and by https://www.visitthailandtoday.com/guides/ayutthaya-travel-guide, November 2026. Monday to Friday 8:00-17:00, Saturday and Sunday 7:00-17:30 (https://www.visitthailandtoday.com/temples-culture/ayutthaya/wat-phanan-choeng-worawihan, October 2026). Shoulders and knees covered, shoes off in the halls. No page read keeps out visitors of other faiths"}
+  visible: something
+  address: "2 Mu 12, Ayothaya Road, Kamang, Phra Nakhon Si Ayutthaya"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Phanan_Choeng"
+  picture: "Watpanuncheung.jpg"
+  outline: {osm: relation/11117964}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Phanan_Choeng"
+  - "https://th.wikipedia.org/wiki/วัดพนัญเชิงวรวิหาร"
+  - "https://de.wikipedia.org/wiki/Wat_Phanan_Choeng"
+  - "https://en.wikipedia.org/wiki/Ayutthaya_Historical_Park"
+  - "https://en.wikivoyage.org/wiki/Ayutthaya"
+  - "https://www.ayutthaya-history.com/wat-phanan-choeng.html"
+  - "https://www.visitthailandtoday.com/temples-culture/ayutthaya/wat-phanan-choeng-worawihan"
+  - "https://www.visitthailandtoday.com/guides/ayutthaya-travel-guide"
+unmodelled: []
+notes: |
+  Where the Pa Sak meets the Chao Phraya, south of the island: a temple older than the city and in worship today. No page read dates the halls that stand.
+  The great hall holds Luang Pho To, a seated Buddha of stucco and gold about 19 m high, the protector of sailors; Thais of Chinese descent call it Sam Pao Kong. It is dear to them also for the visit of the admiral Zheng He in 1407, and for the shrine of Soi Dok Mak, a Chinese princess of legend who held her breath and died when her prince did not come to meet her ship.
+  The image was hurt in the sack of 1767 and always mended. King Mongkut had it restored and gave it the name Phra Phuttha Trai Rattana Nayok, in 1854 by the English article, 1851 by the Thai one. Fire damaged temple and image on 21 December 1901, and its jaw broke on 15 March 1928. In the ordination hall sit two older Buddhas, one of gold, which stucco hid until 1963.
+  A royal temple of the second class. It lies outside the listed city, in the wider park.

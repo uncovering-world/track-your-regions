@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bridge-over-the-river-kwai
+ids: {wikidata: Q2282230}
+statements:
+  name: Bridge over the River Kwai
+  alias: [Bridge on the River Kwai, River Kwai Bridge, Bridge 277, สะพานข้ามแม่น้ำแคว]
+  shape: point
+  length_km: {value: 0.3229, source: "https://th.wikipedia.org/wiki/สะพานข้ามแม่น้ำแคว", note: "322.90 m; the German article has 320"}
+  location: {lat: 14.0409, lon: 99.5036}
+  placed_in: Thailand > Kanchanaburi > Kanchanaburi
+  part_of: {value: death-railway, role: section, source: "https://en.wikipedia.org/wiki/Burma_Railway", note: "the railway's crossing of the Khwae Yai"}
+  within: {value: kanchanaburi, source: "https://www.visitthailandtoday.com/temples-culture/kanchanaburi/bridge-over-the-river-kwai", note: "at the north end of the town"}
+  construction:
+    - {from: "1942-10-26", until: "1943-02", source: "https://en.wikipedia.org/wiki/Burma_Railway", note: "the first, wooden bridge, from the day the prisoners came to the camp of Tamarkan; the German article has it finished in the summer of 1943. Taken down in 1946"}
+    - {until: "1943-06", source: "https://en.wikipedia.org/wiki/Burma_Railway", note: "the bridge that stands, of steel on concrete piers, with eleven curved spans the Japanese brought from Java; from Malaya by the Thai article and from Japan by a German one. The Thai article has the bridge opened on 25 December 1943"}
+    - {from: "1946", until: "1946", source: "https://th.wikipedia.org/wiki/สะพานข้ามแม่น้ำแคว", note: "two straight spans in place of the three that bombs had destroyed. Whose work they are is told in three ways: the Thai government's, a Japanese firm's by https://de.wikipedia.org/wiki/Thailand-Burma-Eisenbahn, or Japan's, as reparations, by the English article"}
+  stood: {from: "1943-06", source: "https://en.wikipedia.org/wiki/Burma_Railway", note: "broken from 24 June 1945 until its repair"}
+  use:
+    - {value: railway bridge, from: "1943-06", until: "1945-06-24", source: "https://en.wikipedia.org/wiki/Burma_Railway", note: "of the Japanese army; from a bombing by the Royal Air Force on the railway lay idle for the rest of the war"}
+    - {value: railway bridge, from: "1952-04-01", source: "https://en.wikipedia.org/wiki/Burma_Railway", note: "the day the line past it, from Kanchanaburi to Wang Pho, was open again"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/kanchanaburi/bridge-over-the-river-kwai", note: "free, on foot, at any hour (October 2026). When a train comes one steps onto the small platforms at the side"}
+  visible: something
+  address: "Mae Nam Khwae Road, Tha Makham, Mueang Kanchanaburi"
+  wikipedia_url: "https://de.wikipedia.org/wiki/Brücke_über_den_Kwai"
+  picture: "Bridge of the River Kwai.JPG"
+  outline: {osm: way/965057705}
+kinds:
+  bridges-and-engineering: {type: bridge}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Burma_Railway"
+  - "https://en.wikipedia.org/wiki/Khwae_Yai_River"
+  - "https://th.wikipedia.org/wiki/สะพานข้ามแม่น้ำแคว"
+  - "https://de.wikipedia.org/wiki/Brücke_über_den_Kwai"
+  - "https://en.wikivoyage.org/wiki/Kanchanaburi"
+  - "https://www.visitthailandtoday.com/temples-culture/kanchanaburi/bridge-over-the-river-kwai"
+  - "https://www.visitthailandtoday.com/guides/bangkok-to-kanchanaburi"
+  - "https://de.wikipedia.org/wiki/Thailand-Burma-Eisenbahn"
+unmodelled:
+  - fact: "Colonel Philip Toosey led the British prisoners who built the bridge, from the camp of Tamarkan beside it"
+    class: person-tie
+    missing: "who was held and worked at a place, and in which years"
+notes: |
+  The best known piece of the Death Railway. British prisoners of war came to Tamarkan on 26 October 1942, a thousand of them at first; a thousand Dutch joined them in February 1943, and Chinese, Malay and Tamil labourers worked beside them.
+  **Two bridges.** A wooden one was ready first; the pages put it 100 or 200 m from the steel one. The curved spans of today are those of the war, the two straight ones in the middle came after it. The JEATH museum shows a piece of the wooden bridge.
+  **The bombing.** The Royal Air Force hit both bridges on 13 February 1945, an American plane the wooden one on 3 April, the Royal Air Force both again on 24 June; the Thai article has raids from November 1944. Each time prisoners and labourers had to mend them.
+  **The name.** The river here was the Mae Klong. The railway followed the Khwae Noi, the "Kwai" of the British, and Pierre Boulle's novel and the film of 1957 put the bridge over it. To match them the river was renamed Khwae Yai, in 1960 by one English article, in the 1960s by the others. The film tells an invented story.
+  **Trains of December 2026.** From Bangkok's Thon Buri station at 7:45 and 13:55, at the bridge 10:37 and 16:28, on to Nam Tok; back over it at 6:59 and 14:34. 100 baht for foreigners, 25 for Thais. At weekends and holidays an excursion train leaves Hua Lamphong at 6:30 and stops at the bridge for half an hour.

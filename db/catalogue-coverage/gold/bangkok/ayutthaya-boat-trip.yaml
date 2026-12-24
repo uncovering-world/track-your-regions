@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ayutthaya-boat-trip
+statements:
+  name: Boat trip round Ayutthaya
+  alias: [Ayutthaya boat trip, Boat tour round the island of Ayutthaya, ล่องเรือรอบเกาะเมืองอยุธยา]
+  shape: none
+  is_class: true
+  placed_in: Thailand > Ayutthaya > Ayutthaya
+  held_at: {value: ayutthaya, source: "https://en.wikivoyage.org/wiki/Ayutthaya", note: "on the rivers round the island"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Ayutthaya", note: "a longtail boat is chartered at the pier before the Chantharakasem museum, at Pom Phet pier or at Wat Phanan Choeng, and the fare goes by route and time; no page read names it. One service sails daily 6:00-18:00 (https://www.visitthailandtoday.com/activities-tours/ayutthaya/boat-trip, September 2026), another, from U Thong Road, daily 8:30-18:00 (https://www.visitthailandtoday.com/activities-tours/ayutthaya/aunt-uan-pier-boat-ride-service)"}
+  picture: {rule: "a longtail boat with visitors on the river off a temple of Ayutthaya", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Ayutthaya"
+  - "https://www.visitthailandtoday.com/activities-tours/ayutthaya/boat-trip"
+  - "https://www.visitthailandtoday.com/activities-tours/ayutthaya/aunt-uan-pier-boat-ride-service"
+  - "https://www.visitthailandtoday.com/activities-tours/ayutthaya/ayutthaya-boat-and-travel"
+  - "https://www.visitthailandtoday.com/guides/ayutthaya-travel-guide"
+  - "https://www.visitthailandtoday.com/guides/ayutthaya-day-trip-from-bangkok"
+unmodelled:
+  - fact: "Several firms and single boatmen take visitors round the island of Ayutthaya, from three piers and more"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only those with files"
+notes: |
+  The old city is an island in three rivers, and its temples were built to be reached by boat. A longtail goes round it past the ruins and temples on the banks, best late in the afternoon. Agree on the fare, the route and the stops before stepping in.
+  One firm, Ayutthaya Boat and Travel, sells boat trips, dinner cruises and a ride that joins boat and bicycle; its office is shut on Sundays (September 2026).
+  Not the same thing is the river cruise from Bangkok, a whole day by coach and boat with lunch, from about 1,850 baht in December 2026.

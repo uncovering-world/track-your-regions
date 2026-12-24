@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-ratchaburana-ayutthaya
+ids: {wikidata: Q2552379}
+statements:
+  name: Wat Ratchaburana, Ayutthaya
+  alias: [Wat Rat Burana, Wat Ratcha Burana, วัดราชบูรณะ, "วัดราชบูรณะ พระนครศรีอยุธยา"]
+  shape: area
+  location: {lat: 14.35861, lon: 100.56722}
+  placed_in: Thailand > Ayutthaya > Ayutthaya
+  part_of:
+    - {value: ayutthaya, role: component, source: "https://th.wikipedia.org/wiki/อุทยานประวัติศาสตร์พระนครศรีอยุธยา", note: "in the zone of 1976, the listed one; it has its own gate and ticket"}
+    - {value: ayutthaya-day-trip-by-train, role: member, ordinal: 2, source: "https://www.visitthailandtoday.com/guides/ayutthaya-day-trip-from-bangkok"}
+  founded: {from: "1424", source: "https://en.wikipedia.org/wiki/Wat_Ratchaburana,_Ayutthaya", note: "by King Borommarachathirat II, for his two elder brothers, who had killed each other in a duel on elephants for the throne; the Thai article has it on the ground where he burnt their father. Two old chronicles name other founders, by the German article"}
+  stood: {from: "1424~", source: "https://en.wikipedia.org/wiki/Wat_Ratchaburana,_Ayutthaya", note: "the great prang; no page read says when it was finished"}
+  use: {value: temple, from: "1424", until: "1767", source: "https://www.ayutthaya-history.com/wat-ratcha-burana.html"}
+  not_in_worship: {from: "1767", source: "https://www.ayutthaya-history.com/wat-ratcha-burana.html"}
+  ruined: {from: "1766-12", source: "https://www.ayutthaya-history.com/wat-ratcha-burana.html", note: "a fire during the siege reached it, and the city fell the next spring. The prang stands nearly whole; of the halls only walls are left"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/ayutthaya/wat-ratchaburana", note: "daily 8:00-18:30 (October 2026); 80 baht for foreigners (https://www.visitthailandtoday.com/guides/ayutthaya-day-trip-from-bangkok, December 2026), or the 300-baht ticket for seven ruins; 10 for Thais at the sister ruins. Shoulders and knees covered"}
+  visible: something
+  address: "Naresuan Road, Tha Wasukri, Phra Nakhon Si Ayutthaya"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Ratchaburana,_Ayutthaya"
+  picture: "Wat Ratchaburana, Ayutthaya 20231230.jpg"
+  outline: {osm: way/79265224}
+kinds:
+  archaeology: {type: site}
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Ratchaburana,_Ayutthaya"
+  - "https://th.wikipedia.org/wiki/วัดราชบูรณะ_(จังหวัดพระนครศรีอยุธยา)"
+  - "https://de.wikipedia.org/wiki/Wat_Ratchaburana_(Ayutthaya)"
+  - "https://th.wikipedia.org/wiki/อุทยานประวัติศาสตร์พระนครศรีอยุธยา"
+  - "https://en.wikivoyage.org/wiki/Ayutthaya"
+  - "https://www.ayutthaya-history.com/wat-ratcha-burana.html"
+  - "https://www.visitthailandtoday.com/temples-culture/ayutthaya/wat-ratchaburana"
+  - "https://www.visitthailandtoday.com/guides/ayutthaya-day-trip-from-bangkok"
+unmodelled:
+  - fact: "The princes Chao Ai Phraya and Chao Yi Phraya were burnt here and their ashes laid in the crypt of Wat Ratchaburana"
+    class: person-tie
+    missing: "the burial of a person at a place, with its date"
+notes: |
+  North of Wat Mahathat, one of the finest prangs of the city, with Garudas and serpents of stucco. A steep, narrow stair, built in 1958, goes down into its crypt, whose paintings, faded now, are among the few left of early Ayutthaya.
+  **The crypt's gold.** Looters broke into the crypt on 23 September 1957. The police got part of their haul back, and the Fine Arts Department then dug out three rooms one over the other, with some 2,000 offerings, over 100,000 votive tablets and more than 100 kg of gold. What was saved fills a hall of the Chao Sam Phraya museum. The Thai article dates the break-in both to 1956 and to the year after.
+  Whether one may go down is told in two ways: the Thai article has the crypt closed, as Wikivoyage had it in January 2020, and visitthailandtoday.com, in October 2026 the newest of them, sends its readers down.
+  The floods of 2011 stood a metre deep here for weeks; Thai and German conservators worked on its stucco until 2013.

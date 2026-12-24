@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-chaiwatthanaram
+ids: {wikidata: Q2063779}
+statements:
+  name: Wat Chaiwatthanaram
+  alias: [Wat Chai Watthanaram, วัดไชยวัฒนาราม, วัดชัยวัฒนาราม]
+  shape: area
+  location: {lat: 14.34306, lon: 100.54194}
+  placed_in: Thailand > Ayutthaya > Ayutthaya
+  part_of: {value: ayutthaya-day-trip-by-train, role: member, ordinal: 4, source: "https://www.visitthailandtoday.com/guides/ayutthaya-day-trip-from-bangkok"}
+  founded: {from: "1630", source: "https://en.wikipedia.org/wiki/Wat_Chaiwatthanaram", note: "by King Prasat Thong, where his mother had lived; his foster mother, by https://www.ayutthaya-history.com/wat-chai-watthanaram.html"}
+  construction: {from: "1630", until: "1649~", source: "https://www.ayutthaya-history.com/wat-chai-watthanaram.html", note: "it may have taken twenty years: a gold tablet from behind one of its Buddhas is dated 1649, and Van Vliet saw it being built in 1637 or 1638"}
+  stood: {from: "1649~", source: "https://www.ayutthaya-history.com/wat-chai-watthanaram.html"}
+  use:
+    - {value: royal temple, from: "1630", until: "1767", source: "https://en.wikipedia.org/wiki/Wat_Chaiwatthanaram", note: "the kings held their rites here, and princes and princesses were cremated"}
+    - {value: army camp, from: "1767~", until: "1767", source: "https://th.wikipedia.org/wiki/วัดไชยวัฒนาราม", note: "a stronghold before the fall of the city, lost after nine days"}
+  not_in_worship: {from: "1767", source: "https://en.wikipedia.org/wiki/Wat_Chaiwatthanaram", note: "deserted after the fall of the city"}
+  ruined: {from: "1767", source: "https://en.wikipedia.org/wiki/Wat_Chaiwatthanaram", note: "the prangs and chapels stand; the gallery lost its roof, the halls are down to their floors, and thieves took most heads of the Buddhas"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Ayutthaya", note: "80 baht for foreigners, or the 300-baht ticket for seven ruins (30 August 2026), daily 8:30-18:30; 10 baht for Thais and from 8:00 by https://www.visitthailandtoday.com/temples-culture/ayutthaya/wat-chaiwatthanaram, October 2026. On some evenings of the cool season it opens again, last from 26 December 2025 to 1 February 2026, 16:30-21:30. Shoulders and knees covered"}
+  visible: something
+  address: "Ban Pom, Phra Nakhon Si Ayutthaya"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Chaiwatthanaram"
+  picture: "Wat Chaiwatthanaram by drone.jpg"
+  outline: {osm: way/40152529}
+kinds:
+  archaeology: {type: site}
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Chaiwatthanaram"
+  - "https://th.wikipedia.org/wiki/วัดไชยวัฒนาราม"
+  - "https://en.wikipedia.org/wiki/Ayutthaya_Historical_Park"
+  - "https://en.wikivoyage.org/wiki/Ayutthaya"
+  - "https://www.ayutthaya-history.com/wat-chai-watthanaram.html"
+  - "https://www.visitthailandtoday.com/temples-culture/ayutthaya/wat-chaiwatthanaram"
+  - "https://www.visitthailandtoday.com/guides/ayutthaya-day-trip-from-bangkok"
+unmodelled:
+  - fact: "Prince Thammathibet, the poet, was cremated at Wat Chaiwatthanaram with two women of the court, Sangwan and Nim, and a chedi built for him"
+    class: person-tie
+    missing: "the cremation and burial of a person at a place, with their dates"
+notes: |
+  A temple in the Khmer manner on the west bank of the river, across from the island: a prang 35 m high with four smaller ones, and eight chapels joined by a gallery where 120 Buddhas sat. The English article has the ashes of the king's mother in two chedis by the river; ayutthaya-history.com says nobody knows whose they are. By Prince Damrong the temple may also mark a victory over the Khmer.
+  **It is not World Heritage**, though the Thai article says so: the English one has it outside the listed city, in the wider historical park.
+  The Fine Arts Department worked on it from 1987 and opened it in 1992. In 2011 the river stood 2 m deep in it. The repair, with a budget of 200 million baht by the English article, was shared by the department, the United States and the World Monuments Fund, and ended in November 2024.
+  It lies apart from the other ruins, over a bridge, best seen towards evening.

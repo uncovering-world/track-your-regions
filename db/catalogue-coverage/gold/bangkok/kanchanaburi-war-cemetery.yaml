@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kanchanaburi-war-cemetery
+ids: {wikidata: Q2020595}
+statements:
+  name: Kanchanaburi War Cemetery
+  alias: [Don Rak War Cemetery, Don-Rak War Cemetery, สุสานทหารสัมพันธมิตรดอนรัก, ป่าช้าอังกฤษ]
+  shape: area
+  location: {lat: 14.03167, lon: 99.52556}
+  placed_in: Thailand > Kanchanaburi > Kanchanaburi
+  within: {value: kanchanaburi, source: "https://en.wikipedia.org/wiki/Kanchanaburi_War_Cemetery", note: "on the main road through the town"}
+  founded: {from: "1946", source: "https://en.wikipedia.org/wiki/Burma_Railway", note: "the year most of the dead were brought from the camps along the line; the Thai article dates it from the agreement of Thailand and the Allies of 24 August 1954"}
+  stood: {from: "1956-02", source: "https://en.wikipedia.org/wiki/Kanchanaburi_War_Cemetery", note: "in its present form, by the infobox"}
+  maker: {value: Colin St Clair Oakes, role: architect, source: "https://en.wikipedia.org/wiki/Kanchanaburi_War_Cemetery"}
+  use: {value: war cemetery, from: "1946", source: "https://en.wikipedia.org/wiki/Burma_Railway"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/kanchanaburi/kanchanaburi-war-cemetery", note: "free, daily 8:00-17:00, the office on weekdays and Saturday mornings (October 2026); Wikivoyage had 7:00-14:00 in 2019. One behaves as at any war grave"}
+  visible: something
+  address: "284/66 Saeng Chuto Road, Ban Tai, Mueang Kanchanaburi"
+  website: {value: "https://www.cwgc.org", source: "https://en.wikivoyage.org/wiki/Kanchanaburi", note: "the Commonwealth War Graves Commission, which keeps the cemetery; not opened: its site refuses programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kanchanaburi_War_Cemetery"
+  picture: "Kanchanaburi cemetery.jpg"
+  commemorates: {value: Q11718, source: "https://en.wikipedia.org/wiki/Kanchanaburi_War_Cemetery", note: "the prisoners of war who died building the Burma railway"}
+  outline: {osm: relation/7375853}
+kinds:
+  cemeteries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kanchanaburi_War_Cemetery"
+  - "https://en.wikipedia.org/wiki/Burma_Railway"
+  - "https://th.wikipedia.org/wiki/สุสานทหารสัมพันธมิตรดอนรัก"
+  - "https://de.wikipedia.org/wiki/Thailand-Burma-Eisenbahn"
+  - "https://en.wikivoyage.org/wiki/Kanchanaburi"
+  - "https://www.visitthailandtoday.com/temples-culture/kanchanaburi/kanchanaburi-war-cemetery"
+unmodelled: []
+notes: |
+  Long rows of small bronze plates on a lawn: the largest burial ground of the prisoners of war who died on the Death Railway, those of its southern part, between Bangkok and Nieke. Each plate has a name, an age, a country and often a line from home.
+  6,982 graves by the English article: 5,085 of the Commonwealth, 1,896 Dutch and one not of the war; 6,858 of the dead are known by name. Another article splits the Commonwealth's into 3,585 British, 1,362 Australians 12 of the Indian army, 8 Canadians, 2 New Zealanders and 2 Danes; the German one on the railway counts 6,991 dead, 4,946 of them known by name. Two graves hold the ashes of 300 men who died of cholera at Nieke, and a memorial names 11 soldiers of India who lie in Muslim cemeteries. The Americans were taken home.
+  The labourers of Asia, who died in far greater numbers, are not here; many lie at Wat Thaworn Wararam in the town.
+  Services are held on 25 April by Australians and New Zealanders, on 5 May by the Dutch, on 11 November by the British.

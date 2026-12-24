@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-yai-chai-mongkhon
+ids: {wikidata: Q2552414}
+statements:
+  name: Wat Yai Chai Mongkhon
+  alias: [Wat Yai Chaimongkol, Wat Pa Kaeo, Wat Chao Phraya Thai, วัดใหญ่ชัยมงคลวรวิหาร, วัดใหญ่ชัยมงคล, วัดป่าแก้ว, วัดเจ้าไท]
+  shape: area
+  location: {lat: 14.34528, lon: 100.5925}
+  placed_in: Thailand > Ayutthaya > Ayutthaya
+  founded: {from: "1357", source: "https://en.wikipedia.org/wiki/Wat_Yai_Chai_Mongkhon", note: "by King U Thong, as Wat Pa Kaeo, for monks who had studied in Ceylon. The Thai article calls this a legend; the oldest chronicle has 1363"}
+  construction:
+    - {from: "1592?", until: "1592?", source: "https://en.wikipedia.org/wiki/Wat_Yai_Chai_Mongkhon", note: "the great chedi, by King Naresuan after his victory over the crown prince of Burma. No chronicle says so: that is Prince Damrong's guess, says the German article; the scholar Piriya Krairiksh gives it to King Narai, between 1656 and 1666"}
+    - {from: "1590", until: "1605", source: "https://www.ayutthaya-history.com/wat-yai-chai-mongkhon.html", note: "the hall of the reclining Buddha, under King Naresuan"}
+    - {from: "1979", until: "1979", source: "https://www.ayutthaya-history.com/wat-yai-chai-mongkhon.html", note: "a new ordination hall on the floor of the old one, by the abbot and the Fine Arts Department"}
+    - {until: "2001", source: "https://th.wikipedia.org/wiki/วัดใหญ่ชัยมงคลวรวิหาร", note: "the shrine of King Naresuan"}
+  stood: {from: "1592?", source: "https://en.wikipedia.org/wiki/Wat_Yai_Chai_Mongkhon", note: "the great chedi, which still stands"}
+  use:
+    - {value: temple, from: "1357", until: "1767", source: "https://th.wikipedia.org/wiki/วัดใหญ่ชัยมงคลวรวิหาร"}
+    - {value: temple, from: "1957", source: "https://th.wikipedia.org/wiki/วัดใหญ่ชัยมงคลวรวิหาร", note: "monks had cleared the ground and moved in before that; in 1957 it was made a temple again"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Ayutthaya", note: "20 baht for foreigners, Thais free; the 300-baht ticket does not hold here. Daily 8:00-17:00 (https://www.visitthailandtoday.com/temples-culture/ayutthaya/wat-yai-chai-mongkhon, October 2026). Shoulders and knees covered, shoes off in the halls. No page read keeps out visitors of other faiths"}
+  visible: something
+  address: "40/3 Ayothaya Road, Khlong Suan Phlu, Phra Nakhon Si Ayutthaya"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Yai_Chai_Mongkhon"
+  picture: "Ayutthaya Wat Yai Chai Mongkhon 2.jpg"
+  outline: {osm: way/737820372}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Yai_Chai_Mongkhon"
+  - "https://th.wikipedia.org/wiki/วัดใหญ่ชัยมงคลวรวิหาร"
+  - "https://de.wikipedia.org/wiki/Wat_Yai_Chai_Mongkon"
+  - "https://en.wikipedia.org/wiki/Ayutthaya_Historical_Park"
+  - "https://en.wikivoyage.org/wiki/Ayutthaya"
+  - "https://www.ayutthaya-history.com/wat-yai-chai-mongkhon.html"
+  - "https://www.visitthailandtoday.com/temples-culture/ayutthaya/wat-yai-chai-mongkhon"
+unmodelled:
+  - fact: "Two young princes, Kaeo and Thai, dead of cholera, were cremated on the ground where King U Thong then founded Wat Yai Chai Mongkhon"
+    class: person-tie
+    missing: "the cremation of a person at a place, with its date"
+notes: |
+  Southeast of the island, a ruin and a living temple at once: monks live here, people pray, and over them stands the great chedi, 80 m high by the German article, some 60 by ayutthaya-history.com, with steps up to its chamber and rows of seated Buddhas round it.
+  The Burmese sacked it in 1767, and it lay empty until the 20th century. The reclining image was broken by treasure hunters and made anew in 1965. On 23 March 2025 the king made it a royal temple of the third class.
+  It lies outside the listed city, in the wider park.
