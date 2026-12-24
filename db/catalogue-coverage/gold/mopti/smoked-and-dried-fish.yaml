@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: smoked-and-dried-fish
+statements:
+  name: Smoked and dried fish of the Niger
+  alias: [Poisson fumé, Poisson séché]
+  shape: none
+  is_class: true
+  placed_in: {value: Mali > Mopti Region > Mopti, source: "https://de.wikipedia.org/wiki/Mopti", note: "sent from here to the rest of the country and abroad"}
+  held_at:
+    - {value: grand-marche-de-mopti, source: "https://www.routard.com/fr/guide/afrique/mali/regions-de-segou-et-mopti/mopti/grand-marche-marche-aux-poissons", note: "at its fish market"}
+    - {value: bozo-quarter, source: "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/", note: "on the racks where it is cured"}
+  picture: {value: "Dried fish at a market in Mali, Mopti region. (30474308078).jpg", note: "in April 2009"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.routard.com/fr/guide/afrique/mali/regions-de-segou-et-mopti/mopti/grand-marche-marche-aux-poissons"
+  - "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/"
+  - "https://en.wikipedia.org/wiki/Mopti"
+  - "https://de.wikipedia.org/wiki/Mopti"
+unmodelled: []
+notes: |
+  The catch of the river, dried in the sun or smoked by the Bozo so that it keeps on the way to the markets of the whole country and of much of West Africa. One smells it before one sees it.
+  When René Caillié stopped here in April 1828, dried fish of the place was already sold at Djenné and other markets.

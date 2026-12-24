@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bogolan
+ids: {wikidata: Q890628}
+statements:
+  name: Bogolan
+  alias: [Bògòlanfini, Mud cloth, Bogolanfini]
+  shape: none
+  is_class: true
+  placed_in: {value: Mali, source: "https://fr.wikipedia.org/wiki/Bogolan", note: "a craft of the Bamana, from Ségou and the Bélédougou"}
+  held_at:
+    - {value: grand-marche-de-mopti, source: "https://www.routard.com/fr/guide/afrique/mali/regions-de-segou-et-mopti/mopti/grand-marche-marche-aux-poissons"}
+    - {value: artisan-market, source: "https://www.routard.com/fr/guide/afrique/mali/regions-de-segou-et-mopti/mopti/grand-marche-marche-aux-poissons"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bògòlanfini"
+  picture: "BogolanMali4.JPG"
+kinds:
+  regional-crafts: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bògòlanfini"
+  - "https://fr.wikipedia.org/wiki/Bogolan"
+  - "https://www.routard.com/fr/guide/afrique/mali/regions-de-segou-et-mopti/mopti/grand-marche-marche-aux-poissons"
+unmodelled:
+  - fact: "Bogolan is a cloth of all Mali, which a traveller to Mopti meets on its market"
+    class: belongs-elsewhere
+    missing: "a craft of a whole country that a city's travellers expect: placed in the country it is not listed in Mopti"
+notes: |
+  Handwoven cotton painted with river mud that has been left to ferment: the iron in it turns the cloth black where a dye of leaves has prepared it. Hunters wore it, and it is now known all over the world.
+  About Mopti and Djenné a simpler way is used, by the English article: the cloth is dyed yellow and painted over with black. It is quicker, and those who use it are held to be of less skill; the best cloth comes from the town of San.
+  By the French article it was put on UNESCO's list of living heritage in 2026.

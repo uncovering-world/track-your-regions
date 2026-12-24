@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: port-of-mopti
+ids: {osm: node/2178057293}
+statements:
+  name: Port of Mopti
+  alias: [Port de Mopti, Port fluvial de Mopti]
+  shape: area
+  location: {value: {lat: 14.49391, lon: -4.20021}, source: "https://www.openstreetmap.org/node/2178057293"}
+  placed_in: Mali > Mopti Region > Mopti
+  stood: {source: "https://en.wikipedia.org/wiki/Mopti", note: "the trading district by the river had grown up by the 1930s; no page read says when the harbour itself was made"}
+  access: {value: open, source: "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/", note: "free to watch, busiest from early to mid-morning, by that page of 14 December 2026. The British government advises against all travel to the whole of Mali, for its 'unpredictable security conditions', by its page changed on 10 July 2026 and read in December 2026 (https://www.gov.uk/foreign-travel-advice/mali)"}
+  visible: something
+  picture: {value: "Mopti Fishing Boats.jpg", note: "in 2001"}
+kinds:
+  harbours-and-marinas: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mopti"
+  - "https://fr.wikipedia.org/wiki/Mopti"
+  - "https://en.wikivoyage.org/wiki/Mopti"
+  - "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/"
+  - "https://www.routard.com/fr/guide/afrique/mali/regions-de-segou-et-mopti/mopti/grand-marche-marche-aux-poissons"
+  - "https://bamada.net/le-manque-de-carburant-freine-le-trafic-fluvial-entre-mopti-et-le-nord"
+  - "https://bamada.net/lensablement-du-fleuve-niger-menace-le-trafic-fluvial-au-mali"
+  - "https://www.gov.uk/foreign-travel-advice/mali"
+  - "https://www.openstreetmap.org/node/2178057293"
+unmodelled: []
+notes: |
+  The river harbour on the Bani, just above its meeting with the Niger, and the most important of Mali by the English article. Long painted boats, the pinasses, and small pirogues bring slabs of salt, dried fish, rice, firewood, pots and animals, and take people and goods on to Timbuktu and Gao.
+  It is what travellers came to Mopti for: one sits on the bank and watches. Guides and sellers are many and do not give up easily.
+  In November 2025 many boats lay at the quay for want of fuel. In low water, as in May 2025, few leave, and sand is filling the river.

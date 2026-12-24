@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grand-marche-de-mopti
+statements:
+  name: Grand Marché of Mopti
+  alias: [Grand marché de Mopti, Marché aux poissons]
+  shape: area
+  placed_in: Mali > Mopti Region > Mopti
+  stood: {source: "https://www.routard.com/fr/guide/afrique/mali/regions-de-segou-et-mopti/mopti/grand-marche-marche-aux-poissons", note: "no page read says since when"}
+  access: {value: open, source: "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/", note: "free, best in the morning, by that page of 14 December 2026; Thursday is the great day, by Routard. The British government advises against all travel to the whole of Mali, for its 'unpredictable security conditions', by its page changed on 10 July 2026 and read in December 2026 (https://www.gov.uk/foreign-travel-advice/mali)"}
+  visible: something
+  picture: {value: "Mopti Market (6439387).jpg", note: "on 13 March 2005"}
+kinds:
+  markets: {}
+sources:
+  - "https://www.routard.com/fr/guide/afrique/mali/regions-de-segou-et-mopti/mopti/grand-marche-marche-aux-poissons"
+  - "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/"
+  - "https://fr.wikipedia.org/wiki/Mopti"
+  - "https://www.gov.uk/foreign-travel-advice/mali"
+unmodelled: []
+notes: |
+  Not one building but a string of trading grounds along the harbour, each kind of goods in its own place, and many stalls handed down in the family. On Thursdays the villages round about come in: Bozo fishers, Fulani herders, Dogon farmers.
+  Its heart is the fish market, where the catch of the river is dried and smoked to be sent all over the country. There are cloth, spices, kola nuts, pots, vegetables, silver and slabs of salt from the desert.
+  Pickpockets work in its crowds, by the backpackers' guide.
+  No page read gives its point; it stretches along the harbour, by Routard.

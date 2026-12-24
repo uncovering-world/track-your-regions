@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bissap
+ids: {wikidata: Q20855190}
+statements:
+  name: Bissap
+  alias: [Jus de bissap, Dableni, Hibiscus juice, Roselle juice]
+  shape: none
+  placed_in:
+    - {value: Mali, source: "https://fr.wikipedia.org/wiki/Hibiscus_sabdariffa", note: "a national drink"}
+    - {value: Senegal, source: "https://en.wikipedia.org/wiki/Hibiscus_tea", note: "as bissap"}
+    - {value: Burkina Faso, source: "https://en.wikipedia.org/wiki/Hibiscus_tea", note: "as bissap"}
+    - {value: Guinea, source: "https://fr.wikipedia.org/wiki/Hibiscus_sabdariffa", note: "a national drink"}
+    - {value: Benin, source: "https://fr.wikipedia.org/wiki/Hibiscus_sabdariffa", note: "in its north"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hibiscus_tea"
+  picture: {value: "Bissap jus 00.jpg", note: "a jug of it beside the dried calyces, in Senegal in April 2025"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hibiscus_tea"
+  - "https://fr.wikipedia.org/wiki/Hibiscus_sabdariffa"
+  - "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/"
+unmodelled:
+  - fact: "Bissap is drunk in all of West Africa, and a traveller in Mopti expects it there"
+    class: belongs-elsewhere
+    missing: "a drink of several countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
+notes: |
+  The red calyces of the roselle, a hibiscus, steeped in water, sweetened and drunk cold. In Mopti it is sold chilled in plastic bags; the backpackers' guide advises to drink only water that is sealed or filtered.
+  The file has the item, the countries and the picture of Dakar's.

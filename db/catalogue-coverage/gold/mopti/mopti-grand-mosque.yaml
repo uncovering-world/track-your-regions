@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mopti-grand-mosque
+ids: {wikidata: Q2383511, osm: way/203992560}
+statements:
+  name: Grand Mosque of Mopti
+  alias: [Great Mosque of Mopti, Komoguel Mosque, Grande Mosquée de Mopti, Mosquée de Komoguel]
+  shape: point
+  location: {value: {lat: 14.49378, lon: -4.19674}, source: "https://www.openstreetmap.org/way/203992560"}
+  placed_in: Mali > Mopti Region > Mopti
+  within: {value: old-quarter-komoguel, source: "https://artsandculture.google.com/story/dgWxrqhDMt5JyA"}
+  stood: {from: "1908", source: "https://fr.wikipedia.org/wiki/Grande_Mosquée_de_Mopti", note: "the first mosque on the spot, which the present one replaced in the 1930s"}
+  construction:
+    - {from: "1933", until: "1935", source: "https://en.wikipedia.org/wiki/Grand_Mosque_of_Mopti", note: "the present mosque; 1936 to 1943 by the Aga Khan network"}
+    - {from: "2004-11", until: "2006-06", source: "https://the.akdn/en/resources-media/whats-new/news-release/restoration-moptis-great-mosque-completed", note: "the roof, the parapet and the pinnacles, built anew"}
+  use: {value: mosque, from: "1908", source: "https://fr.wikipedia.org/wiki/Grande_Mosquée_de_Mopti", note: "the Friday mosque today"}
+  access: {value: restricted, source: "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/", note: "seen from outside; whether someone who is not a Muslim may go in depends on the day and the guardian, by that page of 14 December 2026, which counts a gift of 1-3 euros to a local guide. Routard says that it is in principle for the faithful, and that others can as a rule visit between the prayers. The British government advises against all travel to the whole of Mali, for its 'unpredictable security conditions', by its page changed on 10 July 2026 and read in December 2026 (https://www.gov.uk/foreign-travel-advice/mali)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Grand_Mosque_of_Mopti"
+  picture: "Mosque Mopti.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Grand_Mosque_of_Mopti"
+  - "https://fr.wikipedia.org/wiki/Grande_Mosquée_de_Mopti"
+  - "https://de.wikipedia.org/wiki/Große_Moschee_von_Mopti"
+  - "https://en.wikipedia.org/wiki/Mopti"
+  - "https://artsandculture.google.com/story/dgWxrqhDMt5JyA"
+  - "https://the.akdn/en/resources-media/whats-new/news-release/restoration-moptis-great-mosque-completed"
+  - "https://www.trtafrika.com/article/17979573"
+  - "https://www.routard.com/fr/guide/afrique/mali/regions-de-segou-et-mopti/mopti/mosquee-de-komoguel"
+  - "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/"
+  - "https://www.gov.uk/foreign-travel-advice/mali"
+  - "https://www.openstreetmap.org/way/203992560"
+unmodelled: []
+notes: |
+  A mosque of mud brick after the model of Djenné's, 31 by 17 metres and some 15 high, built by masons from Djenné (the German article), its walls bristling with palm beams that serve as the scaffold for the yearly plastering. Its two long fronts are alike, each with a central tower and two lower ones, which is put down to the influence of the French, whose colonial government began the rebuilding. Two ostrich eggs crown its tower.
+  Every year the people of the town, and some who have moved away, put on a new coat of earth and rice straw amid prayers and songs (TRT Afrika, May 2024).
+  A cement skin of 1978 nearly ruined it. The Aga Khan Trust for Culture took it off and rebuilt the roof and the upper walls from November 2004 to June 2006, and trained local masons at the work. Gisèle Taxil was the architect in charge on the spot.
+  It has been national heritage since 2005 and on Mali's tentative list for the World Heritage List since 2009; it is not inscribed. For a small sum one can sometimes look at it from the roof of a neighbouring house (Routard). Near it is a centre of earth architecture opened in 2010, with a display on how such houses are built.

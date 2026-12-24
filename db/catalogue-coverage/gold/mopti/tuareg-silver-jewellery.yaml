@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tuareg-silver-jewellery
+statements:
+  name: Tuareg silver jewellery
+  alias: [Bijoux touaregs en argent, Bijoux touaregs]
+  shape: none
+  is_class: true
+  placed_in: {value: Mali > Mopti Region > Mopti, source: "https://www.routard.com/fr/guide/afrique/mali/regions-de-segou-et-mopti/mopti/grand-marche-marche-aux-poissons", note: "where it is sold; no page read says where it is made"}
+  held_at:
+    - {value: grand-marche-de-mopti, source: "https://www.routard.com/fr/guide/afrique/mali/regions-de-segou-et-mopti/mopti/grand-marche-marche-aux-poissons"}
+    - {value: artisan-market, source: "https://www.routard.com/fr/guide/afrique/mali/regions-de-segou-et-mopti/mopti/grand-marche-marche-aux-poissons"}
+  picture: {rule: "Tuareg silver jewellery on sale in Mopti", note: "no picture of it was found on Commons in December 2026; its two of the jewellery market in 1993 show no silver one could make out"}
+kinds:
+  regional-crafts: {}
+sources:
+  - "https://www.routard.com/fr/guide/afrique/mali/regions-de-segou-et-mopti/mopti/grand-marche-marche-aux-poissons"
+  - "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/"
+unmodelled:
+  - fact: "The silver jewellery sold at Mopti is the Tuareg's, and no page read says where it is made"
+    class: belongs-elsewhere
+    missing: "a craft of another land that a city's travellers expect to buy: placed where it is made it is not listed in Mopti"
+notes: |
+  Silver of the Tuareg, sold beside cloth and leather at the Grand Marché and in the artisans' village. Routard names it among the things Mopti's market is known for, and tells no more of it.

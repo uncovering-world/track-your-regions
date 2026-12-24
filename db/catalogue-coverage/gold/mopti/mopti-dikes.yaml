@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mopti-dikes
+statements:
+  name: Dike of Mopti
+  alias: [Digue de Mopti, Digue Mopti-Sévaré, Mopti causeway]
+  shape: line
+  location: {value: {lat: 14.5102, lon: -4.16799}, source: "https://www.openstreetmap.org/way/444953683", note: "a point of the causeway about halfway along it"}
+  length_km: {value: 12, source: "https://en.wikipedia.org/wiki/Mopti", note: "13 and 15 in the French articles on Mopti and Sévaré"}
+  placed_in: Mali > Mopti Region > Mopti
+  stood: {from: "1912", source: "https://en.wikipedia.org/wiki/Mopti", note: "the end of the building"}
+  construction: {from: "1905", until: "1912", source: "https://en.wikipedia.org/wiki/Mopti", note: "by the French colonial forces"}
+  access: {value: open, source: "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/", note: "one walks along the water by day, free, by that page of 14 December 2026; the road on it was being rebuilt in April 2025 (https://fr.apanews.net/news/mali-la-route-sevare-mopti-un-axe-strategique-en-pleine-rehabilitation/). The British government advises against all travel to the whole of Mali, for its 'unpredictable security conditions', by its page changed on 10 July 2026 and read in December 2026 (https://www.gov.uk/foreign-travel-advice/mali)"}
+  visible: something
+  picture: {value: "ASC Leiden - van Achterberg Collection - 03 - 94 - La digue de la ville et la grande mosquée. Des piétons avec des balles - Mopti, Mali - novembre-décembre 1993.tif", note: "the dike by the town, with the mosque"}
+  line: [{osm: way/29896270}, {osm: way/444953683}, {osm: way/871096458}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Mopti"
+  - "https://fr.wikipedia.org/wiki/Mopti"
+  - "https://de.wikipedia.org/wiki/Mopti"
+  - "https://fr.wikipedia.org/wiki/Sévaré"
+  - "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/"
+  - "https://fr.apanews.net/news/mali-la-route-sevare-mopti-un-axe-strategique-en-pleine-rehabilitation/"
+  - "https://www.gov.uk/foreign-travel-advice/mali"
+  - "https://www.openstreetmap.org/way/29896270"
+  - "https://www.openstreetmap.org/way/444953683"
+  - "https://www.openstreetmap.org/way/871096458"
+unmodelled: []
+notes: |
+  The raised road that ties Mopti to Sévaré and the rest of the land. In the flood, from August to December, it is the only way in, with water on both sides.
+  The town itself is built on islands that smaller dikes join. The backpackers' guide sends one along them for an hour in the morning, and advises against walking them alone after dark.
+  When the French came Mopti was some small settlements on ground above the flood, and in 1902 a French officer called it a miserable village with a few huts. It grew fast in the years when the dike was built.

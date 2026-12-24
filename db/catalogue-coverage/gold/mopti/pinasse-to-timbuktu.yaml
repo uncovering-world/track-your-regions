@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pinasse-to-timbuktu
+statements:
+  name: Pinasse down the Niger from Mopti to Timbuktu
+  alias: [Pinasse Mopti-Tombouctou]
+  shape: none
+  placed_in: {value: Mali, source: "https://bamada.net/lensablement-du-fleuve-niger-menace-le-trafic-fluvial-au-mali", note: "from Mopti through Lake Débo to Timbuktu"}
+  held_at: {value: port-of-mopti, source: "https://bamada.net/le-manque-de-carburant-freine-le-trafic-fluvial-entre-mopti-et-le-nord", note: "where the boats leave from"}
+  season: {value: "open:06/12~", source: "https://en.wikivoyage.org/wiki/Mopti", note: "when the river is high; in low water boats still go, slowly"}
+  access: {value: open, source: "https://mali24.info/mopti-linterdiction-de-navigation-nocturne-des-pinasses-et-pirogues-prolongee-dun-mois/", note: "pinasses were going in September 2026, but by day only, 7:00 to 18:00, by an order of the governor that ran from 5 May to 22 September. Armed groups have shot at boats, robbed and abducted people on this stretch (https://lesoirdebamako.com/2025/02/20/trafic-fluvial-reliant-le-centre-au-nord-sous-pression-des-groupes-terroristes-les-usagers-appellent-a-prendre-les-menaces-des-hommes-armes-au-serieux/). The British government advises against all travel to the whole of Mali, for its 'unpredictable security conditions', by its page changed on 10 July 2026 and read in December 2026 (https://www.gov.uk/foreign-travel-advice/mali)"}
+  picture: {value: "Transport en commun sur le lac Débo.jpg", note: "a public boat on Lake Débo in July 2007"}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Mopti"
+  - "https://bamada.net/lensablement-du-fleuve-niger-menace-le-trafic-fluvial-au-mali"
+  - "https://bamada.net/le-manque-de-carburant-freine-le-trafic-fluvial-entre-mopti-et-le-nord"
+  - "https://mali24.info/mopti-linterdiction-de-navigation-nocturne-des-pinasses-et-pirogues-prolongee-dun-mois/"
+  - "https://lesoirdebamako.com/2025/02/20/trafic-fluvial-reliant-le-centre-au-nord-sous-pression-des-groupes-terroristes-les-usagers-appellent-a-prendre-les-menaces-des-hommes-armes-au-serieux/"
+  - "https://fr.madar.mr/actualites/sahel/mali-bamako-kayes-train-kassaro-bridge-niger-river-navigation-mopti-timbuktu-2026-2027"
+  - "https://www.maliweb.net/echos-de-nos-regions/mali-une-dizaine-de-morts-dans-le-chavirement-dune-pinasse-sur-le-troncon-mopti-gao-3084011.html"
+  - "https://en.wikipedia.org/wiki/Mopti"
+  - "https://www.gov.uk/foreign-travel-advice/mali"
+unmodelled: []
+notes: |
+  Days on a long wooden boat among goods and passengers, through the inland delta and across Lake Débo. Guides once sent travellers on it; today it is how people and goods get north, since armed groups often block the one road, which is in bad repair, and the state's ferry has not run since the boat Tombouctou was attacked on 7 September 2023.
+  In low water the way took five or six days in May 2025, and some boats more than a week. Boats carry dozens of people and goods and follow no safety standard: some ten people died when one on the way between Mopti and Gao overturned at night in November 2024.
+  At the end of November 2026 the minister of transport said that the government thinks of starting the ferries again between Mopti and Timbuktu in the season of 2026-2027; no day was given.

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: salt-market
+statements:
+  name: Salt market of Mopti
+  alias: [Marché du sel]
+  shape: point
+  placed_in: Mali > Mopti Region > Mopti
+  within: {value: port-of-mopti, source: "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/", note: "the slabs are unloaded on the quay and sold there and along the dikes"}
+  stood: {source: "https://en.wikipedia.org/wiki/Mopti", note: "no page read says since when"}
+  access: {value: open, source: "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/", note: "free, in the morning, by that page of 14 December 2026. The British government advises against all travel to the whole of Mali, for its 'unpredictable security conditions', by its page changed on 10 July 2026 and read in December 2026 (https://www.gov.uk/foreign-travel-advice/mali)"}
+  visible: something
+  picture: {value: "Mopti sel.jpg", note: "slabs on the quay on 23 May 2005"}
+kinds:
+  markets: {}
+sources:
+  - "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/"
+  - "https://en.wikipedia.org/wiki/Mopti"
+  - "https://www.routard.com/fr/guide/afrique/mali/regions-de-segou-et-mopti/mopti/grand-marche-marche-aux-poissons"
+  - "https://en.wikivoyage.org/wiki/Mopti"
+  - "https://en.wikipedia.org/wiki/Taoudenni"
+  - "https://www.peterfraenkel.co.uk/43-bar-bozo-mopti/"
+  - "https://www.gov.uk/foreign-travel-advice/mali"
+unmodelled: []
+notes: |
+  Grey-white slabs of rock salt, almost as big as doors, by a traveller's page. They are cut by hand in the mines of Taoudenni in the Sahara, brought to Timbuktu by camel or lorry and up the river to Mopti by boat. One can buy a slab at the harbour.
+  A slab measures some 110 by 45 by 5 centimetres and weighs about 30 kilograms.

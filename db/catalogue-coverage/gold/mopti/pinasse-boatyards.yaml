@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pinasse-boatyards
+statements:
+  name: Pinasse boatyards of Mopti
+  alias: [Chantiers de pinasses, Fabrique de pirogues]
+  shape: area
+  placed_in: Mali > Mopti Region > Mopti
+  within: {value: port-of-mopti, source: "https://fr.wikipedia.org/wiki/Mopti"}
+  stood: {source: "https://fr.wikipedia.org/wiki/Mopti", note: "no page read says since when"}
+  visible: something
+  picture: {rule: "a pinasse being built on the bank at Mopti", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  farms-and-workshops: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Mopti"
+  - "https://de.wikipedia.org/wiki/Mopti"
+unmodelled: []
+notes: |
+  The yards on the river bank where craftsmen build pirogues and pinasses of wood by hand, up to 50 tons by the German article. The French one calls it a great shipyard with several workshops.
+  No dated page of 2025 or 2026 tells of the yards at work or of visitors there. Whether one can visit them in December 2026 is not known, so access is not stated.

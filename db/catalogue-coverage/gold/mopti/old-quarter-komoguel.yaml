@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: old-quarter-komoguel
+statements:
+  name: Komoguel
+  alias: [Old quarter of Mopti, Vieux quartier de Mopti, Komoguel I]
+  shape: area
+  location: {value: {lat: 14.49505, lon: -4.19445}, source: "https://www.openstreetmap.org/node/552370584", note: "Komoguel I on the map, the part with the mosque"}
+  placed_in: Mali > Mopti Region > Mopti
+  founded: {from: "19XX", source: "https://de.wikipedia.org/wiki/Mopti", note: "at the beginning of the century, when the people of the place were moved here; Charlotville, the oldest part, was the quarter of the Europeans"}
+  access: {value: open, source: "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/", note: "quiet lanes and views of the river at dusk, by that page of 14 December 2026. The British government advises against all travel to the whole of Mali, for its 'unpredictable security conditions', by its page changed on 10 July 2026 and read in December 2026 (https://www.gov.uk/foreign-travel-advice/mali)"}
+  visible: something
+  picture: "Mopti Houses (6439539).jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Mopti"
+  - "https://en.wikipedia.org/wiki/Mopti"
+  - "https://artsandculture.google.com/story/dgWxrqhDMt5JyA"
+  - "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/"
+  - "https://www.gov.uk/foreign-travel-advice/mali"
+  - "https://www.openstreetmap.org/node/552370584"
+unmodelled: []
+notes: |
+  The old town about the great mosque: mud houses of one and two storeys with flat roofs, close together along narrow lanes, for ground above the flood is scarce. The islands it stands on were raised and joined over the years, often with the town's own rubbish.
+  The backpackers' guide finds it pleasant for a slow beer or tea by the river, with little to see.
+  The commune has two quarters of the name, Komoguel I, with the mosque and the town hall, and Komoguel II.

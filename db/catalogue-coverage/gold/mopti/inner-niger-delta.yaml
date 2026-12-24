@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: inner-niger-delta
+ids: {wikidata: Q1426627}
+statements:
+  name: Inner Niger Delta
+  alias: [Delta intérieur du Niger, Inland Niger Delta, Macina, Masina]
+  shape: area
+  location: {value: {lat: 15.2, lon: -4.1}, source: "https://en.wikipedia.org/wiki/Inner_Niger_Delta", note: "by Lake Débo, which the French article puts at its centre; that article's own point, 14.61667, -4.5, is in the south"}
+  placed_in:
+    - {value: Mali > Mopti Region, source: "https://en.wikipedia.org/wiki/Mopti"}
+    - {value: Mali, source: "https://fr.wikipedia.org/wiki/Delta_intérieur_du_Niger", note: "390 km from Ké-Macina and San in the south to Timbuktu in the north"}
+  access: {value: open, source: judgement, note: "a land of open water and grass, seen from the river. The British government advises against all travel to the whole of Mali, for its 'unpredictable security conditions', by its page changed on 10 July 2026 and read in December 2026 (https://www.gov.uk/foreign-travel-advice/mali)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Inner_Niger_Delta"
+  picture: {value: "Inland Niger Delta 2007.jpg", note: "in 2007"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Inner_Niger_Delta"
+  - "https://fr.wikipedia.org/wiki/Delta_intérieur_du_Niger"
+  - "https://en.wikipedia.org/wiki/Mopti"
+  - "https://www.gov.uk/foreign-travel-advice/mali"
+unmodelled: []
+notes: |
+  Where the Niger, on the edge of the Sahara, falls apart into arms, lakes and marshes before it becomes one river again: the largest wetland of West Africa, 64,000 km² by the French article. Rains far up the rivers, in Guinea and the south of Mali above all, bring the flood, highest between the end of September and the middle of October at the entrance and some two months later at the lower end.
+  Each people has its own share in it: the Bozo and Somono fish, the Fulani and Tuareg herd, the Marka grow rice, the Bambara millet. Hundreds of thousands of ducks and waders winter in it, herons, ibises and spoonbills breed there, and the manatee lives in its rivers.
+  It has been on the Ramsar list of wetlands since 1 February 2004 (the French article); the English one calls it largely unprotected.
+  Since 1970 the flood has covered about half the ground it did before the drought.

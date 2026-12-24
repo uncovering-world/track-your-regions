@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bar-bozo
+ids: {osm: node/552321877}
+statements:
+  name: Bar Bozo
+  alias: [Bozo Bar]
+  shape: point
+  location: {value: {lat: 14.49892, lon: -4.1992}, source: "https://www.openstreetmap.org/node/552321877"}
+  placed_in: Mali > Mopti Region > Mopti
+  stood: {source: "https://fr.wikipedia.org/wiki/Mopti", note: "it was there at the end of 1993, when a photograph now on Commons shows it; no page read says since when"}
+  visible: something
+  picture: {value: "ASC Leiden - van Achterberg Collection - 04 - 38 - Un groupe d'hommes près du Bar Bozo - Mopti, Mali - Novembre-décembre 1993.jpg", note: "men beside the bar"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Mopti"
+  - "https://en.wikivoyage.org/wiki/Mopti"
+  - "https://www.peterfraenkel.co.uk/43-bar-bozo-mopti/"
+  - "https://www.openstreetmap.org/node/552321877"
+unmodelled: []
+notes: |
+  A bar and restaurant at the end of the harbour, with a terrace under a thatched roof from which one looks down on the boats, and the meeting place of foreigners in Mopti by Wikivoyage. A traveller's page tells of cold beer, grilled chicken and a view busier than the Via Veneto.
+  Wikivoyage, which gives no date, finds it good for a meal and no place to hire a guide.
+  Whether it is open in December 2026 is not known: no dated page of these years names it, so access is not stated.

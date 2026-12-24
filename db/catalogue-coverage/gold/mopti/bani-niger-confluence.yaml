@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bani-niger-confluence
+statements:
+  name: Confluence of the Bani and the Niger
+  alias: [Confluent du Niger et du Bani]
+  shape: point
+  location: {value: {lat: 14.51315, lon: -4.19833}, source: "https://www.openstreetmap.org/way/853504167", note: "the end of the Bani on the map"}
+  placed_in: Mali > Mopti Region > Mopti
+  access: {value: open, source: "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/", note: "seen from the bank or from a hired boat, by that page of 14 December 2026. The British government advises against all travel to the whole of Mali, for its 'unpredictable security conditions', by its page changed on 10 July 2026 and read in December 2026 (https://www.gov.uk/foreign-travel-advice/mali)"}
+  visible: something
+  picture: {value: "View of the Bani (6447631).jpg", note: "the Bani in 2005"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mopti"
+  - "https://fr.wikipedia.org/wiki/Mopti"
+  - "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/"
+  - "https://www.gov.uk/foreign-travel-advice/mali"
+  - "https://www.openstreetmap.org/way/853504167"
+unmodelled: []
+notes: |
+  The meeting of the Niger and its tributary the Bani, a few hundred metres below the town, which owes its harbour to it. In the flood, from August to December, the water spreads over the plain and leaves Mopti a group of islands. The backpackers' guide sends one round the meeting of the rivers in a hired boat, an hour in the late afternoon.

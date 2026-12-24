@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: artisan-market
+statements:
+  name: Artisan market of Mopti
+  alias: [Village artisanal de Mopti, Marché de l'Artisanat, Mopti Artisan Quarter]
+  shape: point
+  placed_in: Mali > Mopti Region > Mopti
+  stood: {source: "https://www.routard.com/fr/guide/afrique/mali/regions-de-segou-et-mopti/mopti/grand-marche-marche-aux-poissons", note: "no page read says since when"}
+  access: {value: open, source: "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/", note: "free, some 45 minutes in the morning, by that page of 14 December 2026. The British government advises against all travel to the whole of Mali, for its 'unpredictable security conditions', by its page changed on 10 July 2026 and read in December 2026 (https://www.gov.uk/foreign-travel-advice/mali)"}
+  visible: something
+  picture: {rule: "a workshop or a stall of the artisans' market of Mopti", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  markets: {}
+sources:
+  - "https://www.routard.com/fr/guide/afrique/mali/regions-de-segou-et-mopti/mopti/grand-marche-marche-aux-poissons"
+  - "https://www.takeyourbackpack.com/backpacking-in-mali/visit-mopti/"
+  - "https://www.gov.uk/foreign-travel-advice/mali"
+unmodelled: []
+notes: |
+  Workshops and stalls near the Grand Marché, where weavers, dyers and blacksmiths work before the visitor's eyes and sell cloth, painted pots, Tuareg silver, leather and wood. How good things are varies, so one looks and talks first.
+  No page read gives its point.
