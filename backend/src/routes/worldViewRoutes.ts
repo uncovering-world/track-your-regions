@@ -32,6 +32,7 @@ import {
   RegionMembers,
   RegionSubdivisionGroups,
   Regions,
+  Subregions,
   RegionSearchResults,
   SubregionFlattened,
   SubregionsExpanded,
@@ -263,7 +264,7 @@ export const worldViewRoutes = [
     summary: 'List the direct subregions of a region',
     params: regionIdParamSchema,
     scope: ({ params }) => ({ regionId: params.regionId }),
-    response: Regions,
+    response: Subregions,
     handler: getSubregions,
   }),
   defineRoute({
