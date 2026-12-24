@@ -704,8 +704,11 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     So the field is `acceptable`, and a quarter's founding is held to nothing yet.
 - **A work states when it was made (`made`)**, as its museum or another page dates it: `from` alone for one date, `from`
   and `until` for a range. The *Pietà* of 1498-1499 is `{from: "1498", until: "1499"}`. The range says neither how long
-  the making took nor how sure the date is (ADR-0306). A work made again later states its first making, and the rest is prose.
-  - A city's files state it once the city declares the field. The date of a work written before is prose of the class `work-date`.
+  the making took nor how sure the date is (ADR-0306). Two dates a page leaves open, 1439 or 1491, are no range: the one it
+  prefers is stated, or else the first, and the `note` names the other. A work made again later states its first making,
+  and the rest is prose.
+  - A fossil, a person's remains and a relic of a body were not made: they state no `made`, and the notes say so.
+  - The date of a work told in the file of the place that holds it, with no file of its own, is prose of the class `work-date`.
 - **A place that stands only as remains states its ruin.** A ruin is a period of the place (ADR-0267):
   - `ruined` runs from the date a page gives, or from one not known, and stays open while the remains stand.
     The Colosseum is in ruins since the earthquake of 1349, and Tusculum since the Romans destroyed it on
