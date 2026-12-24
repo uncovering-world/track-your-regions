@@ -6,6 +6,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ListedPerson } from '../../famousPeople/people.js';
 import { askJevChoices, JEV_MODEL, jevConfigured, type JevChoiceAsked } from '../../jev/jevClient.js';
+import { runSpend, type RunSpend } from '../../jev/jevSpend.js';
 import type { UnreadWhy } from '../../jev/askPairs.js';
 import type { WhoTheyWere } from '../places/whoTheyWere.js';
 import type { ArticleLives, HomePlace } from './choice.js';
@@ -58,10 +59,10 @@ const describedBy = (words: Record<string, string>) => vi.fn(async (people: read
 
 async function choose(
   places: HomePlace[], read: Array<[string, ArticleLives]>,
-  { held = [], words = WORDS, unread = null }: { held?: string[]; words?: Record<string, string>; unread?: UnreadWhy | null } = {},
+  { held = [], words = WORDS, spend, unread = null }: { held?: string[]; words?: Record<string, string>; spend?: RunSpend; unread?: UnreadWhy | null } = {},
 ) {
   const homes = { read: new Map(read), listed: LISTED, held: new Map(held.map(item => [item, [PRINCE]])), unknown: new Set<string>(), why: unread };
-  const { chosen, standing, ...rest } = await chooseCheckedHomes(places, homes, { store, whoTheyWere: describedBy(words) });
+  const { chosen, standing, ...rest } = await chooseCheckedHomes(places, homes, { store, spend, whoTheyWere: describedBy(words) });
   return { ...rest, whose: Object.fromEntries(chosen.map(home => [home.place.item, home.lives.map(({ name }) => name)])), standing: standing.map(({ item }) => item) };
 }
 
@@ -166,7 +167,15 @@ describe('a house whose people could not be checked', () => {
     expect(await choose([both[0]], said, { held: ['Kensington'] })).toMatchObject({ whose: {}, standing: ['Kensington'], waiting: 0 });
   });
 
-  it('gives why the articles were left unread where every person is checked', async () => {
+  it('waits or stands so once the run has spent all it may', async () => {
+    const spend = runSpend(0);
+    expect(await choose(both, read, { held: ['Paisley'], spend })).toMatchObject({ whose: {}, standing: ['Paisley'], waiting: 1, why: 'run-limit' });
+    expect(spend.calls).toBe(0);
+  });
+
+  it('names the limit that ended the asking, and not a call that failed before it', async () => {
+    expect(await choose(both, read, { spend: runSpend(0), unread: 'failed' })).toMatchObject({ waiting: 2, why: 'run-limit' });
+    // Every person checked: what the articles were left unread for stands.
     expect((await choose(both, read, { unread: 'failed' })).why).toBe('failed');
   });
 

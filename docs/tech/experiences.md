@@ -7081,6 +7081,13 @@ too. The answers are rows of `workbench.life_home_act_readings`. A house where t
 out as a marker is (`withoutStudies`, ADR-0294 decision 6), unless it is the museum of one of them
 (`isTheirMuseum`): a museum by its class with a word of their name in an article's title. The closing line counts those left out.
 
+**What a run spends.** It stops asking Jev at 0.50 US dollars, at the full price, over both calls (`RUN_LIMIT_USD` in `service.ts`,
+`RunSpend` in `services/jev/jevSpend.ts`), beside the AI spending limit. `askPairs` counts each call and, once the sum is spent,
+asks nothing more: what was answered is kept, new houses left unread wait, held ones stand, and the next run goes on from there.
+The dozen calls under way at that moment are still paid for. The closing line says how many calls the run made and what they
+cost, or that Jev was asked nothing. The first preview, over the whole copy, made 17,682 calls for 0.98 US dollars, so a first
+reading takes two runs or three.
+
 **What is written** (`service.ts`). *Commemorates* names the people, `via` `life-house`, each `read_from`
 `article` or `statement`. The name, the point, the picture and the article come from the subset, as any
 Wikidata place's do; a house with no English label is called by its article's title. A house another kind

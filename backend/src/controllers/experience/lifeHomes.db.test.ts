@@ -84,13 +84,15 @@ async function answerByWord({ state }: JevChoiceQuestion) {
 
 /** The people an article means somebody else by, as "Prince at Kensington Palace". */
 const namesakes = new Set<string>();
+/** What a call about whose home an article says it was costs, in tokens. */
+let openingTokens = 600;
 
 /** A yes to each act the text holds the word of, no year, and a namesake where one is set. */
 async function actsByWord(state: Record<string, unknown>, questions: Record<string, JevChoiceAsked>) {
   // An article's own question: of each person it names, whether the place was part of their life.
   if (state.people) {
     const choice = /lived|studied/.test(textOf(state)) ? 'yes' : 'no';
-    return { answers: Object.fromEntries(Object.keys(questions).map(key => [key, { choice, confidence: 0.9, probabilities: { [choice]: 0.9 } }])), model: JEV_MODEL, inputTokens: 600 };
+    return { answers: Object.fromEntries(Object.keys(questions).map(key => [key, { choice, confidence: 0.9, probabilities: { [choice]: 0.9 } }])), model: JEV_MODEL, inputTokens: openingTokens };
   }
   const answers = Object.fromEntries(Object.keys(questions).map((key) => {
     // By the whole word: "studied" holds "died".
@@ -224,6 +226,7 @@ beforeEach(async () => {
   vi.mocked(askJevChoices).mockReset().mockImplementation(actsByWord);
   vi.mocked(buildingsOfLives).mockReset().mockResolvedValue(new Map());
   namesakes.clear();
+  openingTokens = 600;
   await clearPlaces();
   await subsetOf(HOUSES);
 });
@@ -320,7 +323,7 @@ describe("a run of famous people's houses (ADR-0293)", () => {
   it('asks nothing it has asked and changes nothing the second time', async () => {
     await runHomes();
     const asked = [askJevChoice, askJevChoices].map(ask => vi.mocked(ask).mock.calls.length);
-    expect(await runHomes()).toMatch(/0 created, 0 updated, 3 unchanged/);
+    expect(await runHomes()).toMatch(/0 created, 0 updated, 3 unchanged.*\. Jev was asked nothing/);
     expect([askJevChoice, askJevChoices].map(ask => vi.mocked(ask).mock.calls.length)).toEqual(asked);
   });
 
@@ -393,12 +396,12 @@ describe('a namesake at a house (ADR-0317)', () => {
     await subsetOf(RESIDENCES);
     await sayWho();
     namesakes.add('Prince at Kensington Palace');
-    expect(await runHomes()).toMatch(/2 created.*\. Times an article meant somebody else of a person's name: 1/);
+    expect(await runHomes()).toMatch(/2 created.*\. Times an article meant somebody else of a person's name: 1.*\. Jev was asked 5 times for less than \$0\.01/);
     expect([await peopleAt(KENSINGTON), await peopleAt(PAISLEY)]).toEqual([[VICTORIA], [PRINCE]]);
     const asked = vi.mocked(askJevChoices).mock.calls;
     expect(asked.find(([state]) => state.person === 'Prince')?.[0]).toMatchObject({ who: 'American musician (1958–2016)' });
     // From the answers kept.
-    expect(await runHomes()).toMatch(/0 created, 0 updated, 2 unchanged.*somebody else of a person's name: 1/);
+    expect(await runHomes()).toMatch(/0 created, 0 updated, 2 unchanged.*somebody else of a person's name: 1.*Jev was asked nothing/);
   });
 
   it('takes off a house held for a namesake alone, and one asked about before anything said who the person was', async () => {
@@ -411,6 +414,32 @@ describe('a namesake at a house (ADR-0317)', () => {
     const { [KENSINGTON]: left, [PAISLEY]: stays } = await kindHolds();
     expect(left.admission).not.toBe('admitted');
     expect(stays.admission).toBe('admitted');
+  });
+});
+
+describe("the houses' own spending limit (ADR-0317)", () => {
+  /** Tokens four calls of which cost more than a run may spend, and three less. */
+  const DEAR = 3_500_000;
+
+  it('leaves new houses for the next run, which goes on from what was answered', async () => {
+    openingTokens = DEAR;
+    const line = await runHomes({}, 'partial');
+    // The four openings; not what the station's article says further, nor what anybody did.
+    expect(line).toMatch(/0 created.*\. New places left unread, as this run spent all it may: 4, which the next run reads\. Jev was asked 4 times for \$0\.59, of the \$0\.50/);
+    expect(await kindHolds()).toEqual({});
+    openingTokens = 600;
+    expect(await runHomes()).toMatch(/3 created.*\. Jev was asked 4 times for less than \$0\.01/);
+  });
+
+  it('leaves held houses as they are where it is reached before what the people did is read', async () => {
+    await runHomes();
+    const before = await kindHolds();
+    await articlesOf(HOUSES.map(house => ({ ...house, opening: `${house.opening} It has a garden.` })));
+    openingTokens = DEAR;
+    expect(await runHomes({}, 'partial')).toContain('. Houses left as they are, as this run could not tell whose they were: 3');
+    expect(await kindHolds()).toEqual(before);
+    openingTokens = 600;
+    expect(await runHomes()).toMatch(/0 created, 0 updated, 3 unchanged/);
   });
 });
 

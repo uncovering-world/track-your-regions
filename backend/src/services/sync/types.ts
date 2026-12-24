@@ -227,6 +227,10 @@ export interface LifeHomesTally {
   why: UnreadWhy | null;
   /** People of the houses written, there by their own statement, of whom the article was not read for what they did. */
   actsUnread: number;
+  /** The calls the run made to Jev, what they cost in US dollars, and the most a run may spend. */
+  calls: number;
+  usd: number;
+  limitUsd: number;
 }
 
 /** When each of the place pass's shared steps a dry run read back was kept, and the builds its key names. */

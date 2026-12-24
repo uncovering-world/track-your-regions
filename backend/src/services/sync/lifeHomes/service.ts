@@ -16,7 +16,8 @@
  *
  * The articles come from the copy cut from Wikimedia's weekly search indexes
  * (ADR-0300), and without a whole one the run does not start. Every answer is
- * kept as it comes, so a run cancelled or cut off goes on from there the next time.
+ * kept as it comes, so a run cancelled, cut off or stopped by its own limit
+ * (`RUN_LIMIT_USD`) goes on from there the next time.
  *
  * A house another kind already holds is the same place with one more record
  * (ADR-0143), and a person's marker within 150 m becomes the house
@@ -29,6 +30,7 @@
 import { pool } from '../../../db/index.js';
 import { readFamousPeople, type ListedPerson } from '../../famousPeople/people.js';
 import type { ActsReading } from '../../jev/actsQuestion.js';
+import { runSpend, usdOfTokens, type RunSpend } from '../../jev/jevSpend.js';
 import { withPlaceArticles } from '../articleChoice.js';
 import { creditsForRun } from '../commonsCredits.js';
 import { creditToWrite, readStoredCredits, type ImageCredit, type StoredCredit } from '../imageCredit.js';
@@ -64,6 +66,13 @@ import { whoseHomes, type WhoseHomes } from './whose.js';
 
 const LOG_PREFIX = '[Famous People\'s Houses Sync]';
 
+/**
+ * The most one run spends on Jev, in US dollars at the full price. Reading every
+ * article of the copy cost 0.98 (2026-12-24), so the first reading of a new copy
+ * takes a run or two more, and a later run asks only of what changed.
+ */
+export const RUN_LIMIT_USD = 0.5;
+
 const TYPES = typeValues('famous-peoples-places');
 
 /** What the subset says of a house: its name, where it stands, its picture. */
@@ -79,6 +88,7 @@ export interface HomeRun {
   articles: ArticleStore;
   readings: HomeReadingStore;
   wikidata: QueryRunner;
+  spend: RunSpend;
   isCancelled: () => boolean;
   onPhase: (message: string) => void;
 }
@@ -87,8 +97,8 @@ export interface HomeRun {
 export async function readAndChoose(
   places: readonly HomePlace[], listed: ReadonlyMap<string, ListedPerson>, held: HeldHomes, run: HomeRun,
 ): Promise<CheckedHomes & Omit<WhoseHomes, 'read' | 'why'>> {
-  const { isCancelled, onPhase } = run;
-  const jev = { store: run.readings, isCancelled };
+  const { isCancelled, onPhase, spend } = run;
+  const jev = { store: run.readings, isCancelled, spend };
   const { read, why: articlesUnread, ...rest } = await whoseHomes(places, {
     store: run.articles, listed, onPhase, namesIn: languages => namesOfPeople(run.wikidata, [...listed.keys()], languages), jev,
   });
@@ -162,6 +172,7 @@ function runOf(progress: SyncProgress): HomeRun {
         await delay(SPARQL_DELAY_MS);
       },
     },
+    spend: runSpend(RUN_LIMIT_USD),
     isCancelled: () => progress.cancel,
     onPhase: (message) => { progress.statusMessage = message; },
   };
@@ -192,6 +203,7 @@ async function fetchHomes(state: RunState, progress: SyncProgress): Promise<Fetc
   progress.lifeHomes = {
     articles, standing: standing.length, waiting, noArticle, unknown: unknown.size, why: unreadWhy, actsUnread, namesakes,
     studied: homes.length - items.length,
+    calls: run.spend.calls, usd: usdOfTokens(run.spend.inputTokens), limitUsd: run.spend.mostUsd,
   };
   return {
     items,

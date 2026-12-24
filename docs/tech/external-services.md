@@ -484,7 +484,7 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
   calls of some 950 tokens (2026-12-23, scaled from 162 places), and one more call for each person admitted; the
   first preview made 17,682 calls in all, for 0.98 US dollars at the full price (2026-12-24). A
   later run asks only of a text that changed. The second call asks too whether the article means that person or a
-  namesake (ADR-0317). A
+  namesake (ADR-0317), and a run stops asking at 0.50 US dollars (`RUN_LIMIT_USD`). A
   curator decides on every other reading (ADR-0087) but three kinds: the *Find component items* pass, and the same search after a World Heritage run
   and after each new Wikidata copy unless AI Settings turns those off (#3138), records a component
   candidate read as the same place at 0.9 or more (ADR-0264). Its output was evaluated independently
