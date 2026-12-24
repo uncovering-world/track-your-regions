@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parreirinha-de-alfama
+statements:
+  name: Parreirinha de Alfama
+  shape: point
+  location: {value: {lat: 38.71156, lon: -9.12805}, source: "https://lojascomhistoria.pt/lojas/parreirinha-de-alfama"}
+  placed_in: Portugal > Lisbon
+  within: {value: alfama, source: "https://www.visitlisboa.com/pt-pt/locais/parreirinha-de-alfama"}
+  founded: {from: "1939", source: "https://www.parreirinhadealfama.com/", note: "the house's own year, when it began to ask the city for its licence. The tourist board has it made by the singer Argentina Santos in 1950, https://www.visitlisboa.com/pt-pt/locais/parreirinha-de-alfama, which is the opening year of the state's list of shops too, https://www.comerciocomhistoria.gov.pt/en/listings/parreirinha-de-alfama-3878/"}
+  use:
+    - {value: charcoal shop and tavern, until: "", source: "https://www.parreirinhadealfama.com/", note: "no page read gives its years"}
+    - {value: fado house, from: "1939", source: "https://www.parreirinhadealfama.com/", note: "from 1950 by the tourist board"}
+  access: {value: open, source: "https://www.comerciocomhistoria.gov.pt/en/listings/parreirinha-de-alfama-3878/", note: "Tuesday to Sunday 20:00-01:00, shut on Mondays; dinner with the fado in it at 68 EUR a person, by https://www.parreirinhadealfama.com/ (pages read in December 2026)"}
+  visible: something
+  address: "Beco do Espírito Santo 1, 1100-222 Lisboa"
+  website: "https://www.parreirinhadealfama.com/"
+  stood: true
+  picture: {rule: "the house's door on Beco do Espírito Santo or its room", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://www.parreirinhadealfama.com/"
+  - "https://www.visitlisboa.com/pt-pt/locais/parreirinha-de-alfama"
+  - "https://lojascomhistoria.pt/lojas/parreirinha-de-alfama"
+  - "https://www.comerciocomhistoria.gov.pt/en/listings/parreirinha-de-alfama-3878/"
+unmodelled: []
+notes: |
+  The fado house of the singer Argentina Santos. The tourist board has it as the house of Alberto Rodrigues and, since 1963, hers. Amália Rodrigues, Alfredo Marceneiro, Berta Cardoso
+  and Lucília do Carmo sang here. In 2014 it passed to the musicians Paulo Valentim and Bruno Costa, and since January 2025 Bruno Costa runs it alone.
+  No page read gives the year of the building, so it is stated as standing with no date.
+  It has the city's label Lojas com História.

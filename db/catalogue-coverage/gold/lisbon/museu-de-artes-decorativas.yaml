@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museu-de-artes-decorativas
+ids: {wikidata: Q66814317}
+statements:
+  name: Museum of Portuguese Decorative Arts
+  alias: [Museu de Artes Decorativas Portuguesas, Museu Escola de Artes Decorativas, Museu de Artes Decorativas]
+  shape: point
+  location: {lat: 38.71204, lon: -9.13061}
+  placed_in: Portugal > Lisbon
+  within: {value: alfama, source: "https://pt.wikipedia.org/wiki/Museu_Escola_de_Artes_Decorativas"}
+  founded: {from: "1953~", source: "https://pt.wikipedia.org/wiki/Fundação_Ricardo_do_Espírito_Santo", note: "the year of the foundation that runs the museum, set up on 27 April 1953 with the collection of the banker Ricardo do Espírito Santo Silva"}
+  use: {value: museum, from: "1953~", source: "https://pt.wikipedia.org/wiki/Museu_Escola_de_Artes_Decorativas", note: "the year of the foundation; no page read gives the day the museum opened"}
+  access: {value: open, source: "https://www.fress.pt/en/museum/visit/", note: "every day but Tuesday, 10:00-17:00 from October to May and 10:00-18:00 from June to September; 10 EUR, 5 EUR over 65 and for students from 15 to 25, free up to 14; guided tours at 11:00 and 15:00 for 12 EUR (page read in December 2026)"}
+  season_rule: {value: "shut on 1 January, 1 May and 25 December", source: "https://www.fress.pt/en/museum/visit/", note: "a notice on the same page in December 2026 has it shut on 24 and 31 December too"}
+  visible: something
+  address: "Largo das Portas do Sol 2, 1100-411 Lisboa"
+  website: "https://www.fress.pt/"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Museu_Escola_de_Artes_Decorativas"
+  stood: {from: "15XX", source: "https://www.fress.pt/en/foundation/palace/", note: "a palace of the 16th century by the foundation that owns it; of the 17th by https://pt.wikipedia.org/wiki/Fundação_Ricardo_do_Espírito_Santo and https://en.wikipedia.org/wiki/Alfama"}
+  picture: "Museu Artes Decorativas.jpg"
+kinds:
+  art-museums: {}
+  historic-houses: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Museu_Escola_de_Artes_Decorativas"
+  - "https://pt.wikipedia.org/wiki/Fundação_Ricardo_do_Espírito_Santo"
+  - "https://en.wikipedia.org/wiki/Alfama"
+  - "https://www.fress.pt/en/museum/visit/"
+  - "https://www.fress.pt/en/foundation/palace/"
+unmodelled: []
+notes: |
+  Portuguese furniture, silver, porcelain, tiles, textiles and painting, shown room by room as an aristocratic house of the 18th century. It is in the Azurara Palace, beside
+  the viewpoint Portas do Sol, which Ricardo do Espírito Santo Silva bought in 1947 for a part of his collection. The architect Raul Lino helped with the restoration.
+  The foundation also has workshops where the old crafts are taught and practised.
+  The item is of the palace, and the museum's article is tied to it; Q9264468 is of the foundation.

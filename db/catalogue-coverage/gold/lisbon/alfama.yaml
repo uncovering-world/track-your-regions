@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: alfama
+ids: {wikidata: Q985517}
+statements:
+  name: Alfama
+  shape: area
+  location: {value: {lat: 38.71222, lon: -9.13}, source: "https://en.wikipedia.org/wiki/Alfama", note: "the point of the English and the Portuguese article, in the middle of the quarter; Wikidata's (38.71066, -9.13238) is on its western edge by the cathedral"}
+  placed_in: Portugal > Lisbon
+  founded: {from: "07XX", source: "https://pt.wikipedia.org/wiki/Alfama", note: "the 8th century of the infobox, under Moorish rule; the English infobox has 1200 BC"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Alfama"
+  picture: "Alfama-CCBY.jpg"
+  outline: {osm: way/945061630}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Alfama"
+  - "https://pt.wikipedia.org/wiki/Alfama"
+  - "https://de.wikipedia.org/wiki/Alfama"
+unmodelled: []
+notes: |
+  The oldest quarter of Lisbon, on the slope between the castle and the Tagus, in the parishes Santa Maria Maior and São Vicente. Its name comes from the Arabic for hot springs.
+  Under Moorish rule it was the whole of the city, by the English article. The earthquake of 1755 did not destroy it: the narrow streets and small squares of before are still there,
+  and by the Portuguese article most of the houses came through.
+  The springs fed public baths from the 17th century at least until the first decades of the 20th.
+  It is known for its fado houses and for the night of Saint Anthony, from 12 to 13 June.
+  Its area is 0.78 km² in the Portuguese infobox.

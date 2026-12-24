@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: roman-theatre-museum
+ids: {wikidata: Q11780, osm: relation/11699003}
+statements:
+  name: Roman Theatre of Lisbon
+  alias: [Museu de Lisboa - Teatro Romano, Teatro Romano, Ruínas do teatro romano de Lisboa]
+  shape: point
+  location: {lat: 38.71059, lon: -9.13241}
+  placed_in: Portugal > Lisbon
+  within: {value: alfama, source: "https://www.visitlisboa.com/pt-pt/locais/museu-de-lisboa-teatro-romano", note: "on the south slope of the castle hill"}
+  construction:
+    - {from: "-0027", until: "0014", source: "https://pt.wikipedia.org/wiki/Ruínas_do_teatro_romano_de_Lisboa", note: "in the time of Augustus: the years of his reign the article prints"}
+    - {from: "0057", until: "0057", source: "https://pt.wikipedia.org/wiki/Ruínas_do_teatro_romano_de_Lisboa", note: "rebuilt under Nero, by the infobox"}
+  use: {value: theatre, until: "03XX", source: "https://www.visitlisboa.com/pt-pt/locais/museu-de-lisboa-teatro-romano", note: "abandoned in the 4th century"}
+  ruined: {from: "03XX", source: "https://www.visitlisboa.com/pt-pt/locais/museu-de-lisboa-teatro-romano", note: "abandoned in the 4th century and buried until 1798; partly taken apart under Constantine, by https://pt.wikipedia.org/wiki/Ruínas_do_teatro_romano_de_Lisboa"}
+  access: {value: open, source: "https://www.visitlisboa.com/pt-pt/locais/museu-de-lisboa-teatro-romano", note: "Tuesday to Sunday 10:00-18:00, last entry 17:30, shut on Mondays (page read in December 2026); it gives no price"}
+  visible: something
+  address: "Rua de São Mamede 3 A, 1100-532 Lisboa"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Ruínas_do_teatro_romano_de_Lisboa"
+  stood: {from: "0014~", source: "https://pt.wikipedia.org/wiki/Ruínas_do_teatro_romano_de_Lisboa", note: "built in the time of Augustus, who reigned until AD 14; its remains stand"}
+  picture: "Lisboa - Ruínas do Teatro Romano.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://pt.wikipedia.org/wiki/Ruínas_do_teatro_romano_de_Lisboa"
+  - "https://www.visitlisboa.com/pt-pt/locais/museu-de-lisboa-teatro-romano"
+unmodelled: []
+notes: |
+  The theatre of Roman Olisipo, on the south slope of the castle hill. It was found in 1798 under the rubble of the earthquake of 1755, and archaeologists have worked on it since 1967; one sees the foot of the stage wall
+  and a part of the orchestra, where the notables sat, and by the Portuguese article a part of the tiers.
+  A museum of the finds, a branch of the Museum of Lisbon, is beside it in two buildings of different times, one of them of the 17th century, with pieces from the Iron Age onwards. No page read says when it opened.
+  The article's infobox prints the years of Augustus as 27 and 14 BC, its text as 27 BC to AD 14; the text is followed.

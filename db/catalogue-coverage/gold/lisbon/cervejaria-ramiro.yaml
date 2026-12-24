@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cervejaria-ramiro
+statements:
+  name: Cervejaria Ramiro
+  shape: point
+  location: {value: {lat: 38.72013, lon: -9.13575}, source: "https://www.cervejariaramiro.com/contatos?lang=en", note: "of the map on the house's own page"}
+  placed_in: Portugal > Lisbon
+  founded: {from: "1956-04-07", source: "https://www.cervejariaramiro.com/hist%C3%B3ria?lang=en", note: "by the father of Mr Ramiro, as a small eating house"}
+  use: {value: restaurant, from: "1956-04-07", source: "https://www.cervejariaramiro.com/hist%C3%B3ria?lang=en"}
+  access: {value: open, source: "https://www.cervejariaramiro.com/?lang=en", note: "Tuesday to Saturday 12:00-24:00, Sunday 12:00-23:00, shut on Mondays (page read in December 2026)"}
+  visible: something
+  address: "Avenida Almirante Reis 1-H, 1150-007 Lisboa"
+  website: "https://www.cervejariaramiro.com/"
+  stood: true
+  picture: "Cervejaria Ramiro (42262921054).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.cervejariaramiro.com/?lang=en"
+  - "https://www.cervejariaramiro.com/hist%C3%B3ria?lang=en"
+  - "https://www.cervejariaramiro.com/contatos?lang=en"
+unmodelled: []
+notes: |
+  A beer house that serves seafood only. Mr Ramiro brought the seafood in little by little, and with his wife made the house larger.
+  No page read gives the year of the building, so it is stated as standing with no date. The page does not say that the house was always at this address.
+  The picture shows a panel of tiles with sea creatures inside.

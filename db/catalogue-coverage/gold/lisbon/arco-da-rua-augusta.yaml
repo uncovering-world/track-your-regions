@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arco-da-rua-augusta
+ids: {wikidata: Q637590, osm: way/41683195}
+statements:
+  name: Rua Augusta Arch
+  alias: [Arco da Rua Augusta, Arco do Triunfo da Rua Augusta, Arco Triunfal da Rua Augusta]
+  shape: point
+  location: {lat: 38.7084, lon: -9.1368}
+  placed_in: Portugal > Lisbon
+  within: {value: praca-do-comercio, source: "https://en.wikipedia.org/wiki/Praça_do_Comércio", note: "on its north side, where Rua Augusta begins"}
+  construction:
+    - {from: "1775", until: "1777", source: "https://pt.wikipedia.org/wiki/Arco_da_Rua_Augusta", note: "a first version, planned in 1759 and pulled down when the Marquis of Pombal had fallen"}
+    - {from: "1815", until: "1815", source: "https://pt.wikipedia.org/wiki/Arco_da_Rua_Augusta", note: "the columns; until 1843 the arch rose no higher than the cornice"}
+    - {from: "1873", until: "1875", source: "https://pt.wikipedia.org/wiki/Arco_da_Rua_Augusta", note: "the arch ended to the design approved in 1844; another passage of the same article, and the English one, have it done in 1873"}
+  maker:
+    - {value: Eugénio dos Santos, role: architect, source: "https://pt.wikipedia.org/wiki/Arco_da_Rua_Augusta", note: "of the plan of 1759"}
+    - {value: Veríssimo José da Costa, role: architect, source: "https://pt.wikipedia.org/wiki/Arco_da_Rua_Augusta", note: "of the arch that stands; the English article on the square names Santos de Carvalho"}
+    - {value: Célestin Anatole Calmels, role: artist, source: "https://www.visitlisboa.com/pt-pt/locais/arco-da-rua-augusta", note: "Glory crowning Genius and Valour, at the top"}
+    - {value: Victor Bastos, role: artist, source: "https://www.visitlisboa.com/pt-pt/locais/arco-da-rua-augusta", note: "the other statues"}
+  use: {value: viewing platform, from: "2013-08-09", source: "https://www.visitlisboa.com/pt-pt/locais/arco-da-rua-augusta"}
+  access: {value: open, source: "https://www.visitlisboa.com/pt-pt/locais/arco-da-rua-augusta", note: "the top every day 10:00-19:00, last entry 18:30, with a ticket (page read in December 2026); by a lift and two flights of steep stairs, by https://pt.wikipedia.org/wiki/Arco_da_Rua_Augusta"}
+  visible: something
+  address: "Rua Augusta 2, 1100-053 Lisboa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rua_Augusta_Arch"
+  stood: {from: "1875", source: "https://pt.wikipedia.org/wiki/Arco_da_Rua_Augusta", note: "the year of its inauguration; the English article has it finished in 1873"}
+  picture: "Lisbon Praça do Comércio BW 2018-10-03 13-33-44 s.jpg"
+kinds:
+  monuments-and-memorials: {type: arch}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rua_Augusta_Arch"
+  - "https://pt.wikipedia.org/wiki/Arco_da_Rua_Augusta"
+  - "https://de.wikipedia.org/wiki/Arco_da_Rua_Augusta"
+  - "https://en.wikipedia.org/wiki/Praça_do_Comércio"
+  - "https://www.visitlisboa.com/pt-pt/locais/arco-da-rua-augusta"
+unmodelled: []
+notes: |
+  A triumphal arch that celebrates the rebuilding of Lisbon after the earthquake of 1755. The statues show the Marquis of Pombal, Vasco da Gama, Viriatus and Nuno Álvares Pereira.
+  From the top one sees the streets of the Baixa and the Tagus. A room with the clock has a display on the arch.
+  In 2021 it passed from the state to the city.

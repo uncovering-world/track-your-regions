@@ -1,0 +1,66 @@
+complete: true
+# The fields Lisbon's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
+# every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
+# description, subtitle, stops, arrival points, buffer outline and classifications.
+notes: |
+  Every line of the survey has a file, and none is skipped. Three files stand beside it: the museum of modern art in the
+  Belém Cultural Centre, and the tombs of Pedro I and Inês de Castro at Alcobaça.
+  The outlines and lines are read from OpenStreetMap's planet data of December 2026, and the point of a place whose pages
+  give none too. Sixteen areas have no outline, since the map draws no ground of theirs or draws another: the older
+  quarters without a bound of their own, the towns of the coast and of Sintra, the flea market, the surfing beach of
+  Ribeira d'Ilhas, and the monastery of Alcobaça, which it draws only in pieces. The quarter of Príncipe Real, the fado house Senhor Vinho and the
+  raccoon by Bordalo II, which is gone, have no point either.
+  The earthquake of 1 November 1755 is a date in many files. What it felled has two periods of standing, what it damaged
+  has one. Where pages disagree on which it was, the owner's word is followed and the note names the other.
+  The state's heritage registers, several museums and part of the press refuse programs. What only they say is not told,
+  and a museum's own address is written without its pages having been opened.
+  Prices and hours are of December 2026, and many change on 1 January 2027: a note says which year its figure is of.
+fields:
+  name: 1
+  stood: 1
+  founded: 1
+  alias: 1
+  picture: 1
+  wikipedia_url: 1
+  website: 1
+  address: 1
+  shape: 1
+  location: 1
+  outline: 1
+  line: 1
+  length_km: 1
+  placed_in: 1
+  hidden_in: 1
+  held_in: 1
+  claimed_by: 1
+  closure: 1
+  season: 1
+  season_rule: 1
+  occurrence: 1
+  construction: 1
+  use: 1
+  access: 1
+  visible: 1
+  replaced_by: 1
+  replica_of: 1
+  is_class: 1
+  part_of: 1
+  within: 1
+  commemorates: 1
+  depicts: 1
+  dedicated_to: 1
+  listed: 1
+  danger: 1
+  criterion: 1
+  area_ha: 1
+  buffer_ha: 1
+  type: 1
+  held_at: 1
+  maker: 1
+  work_type: 1
+  copy_of: 1
+  iconic: 1
+  found_at: 1
+  found_at_item: 1
+  ruined: 1
+  not_in_worship: 1

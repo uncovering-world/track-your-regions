@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fado
+ids: {wikidata: Q185676}
+statements:
+  name: Fado
+  shape: none
+  placed_in: Portugal > Lisbon
+  held_at:
+    - {value: clube-de-fado, source: "https://www.clubedefado.pt/sobre-nos/", note: "every night, from 20:30, with dinner"}
+    - {value: parreirinha-de-alfama, source: "https://www.comerciocomhistoria.gov.pt/en/listings/parreirinha-de-alfama-3878/", note: "Tuesday to Sunday from 20:00, with dinner"}
+    - {value: senhor-vinho, source: "https://www.srvinho.com/sobre-nos-2/", note: "Monday to Saturday from 19:30 by its page of the menu, with dinner"}
+    - {value: tasca-do-chico, source: "https://www.museudofado.pt/", note: "Monday and Wednesday, sung by amateurs"}
+    - {value: casa-museu-amalia-rodrigues, source: "https://amaliarodrigues.pt/pt/casa-museu/espacos-e-servicos/jardim/", note: "in the garden, on Tuesday, Thursday and Saturday in the late afternoon, from March to October"}
+  access: {value: open, source: "https://www.clubedefado.pt/", note: "in a fado house it comes with dinner, at 78 EUR a person here and 68 EUR at Parreirinha de Alfama by https://www.parreirinhadealfama.com/ ; the room keeps silent while it is sung (pages of December 2026)"}
+  website: "https://www.museudofado.pt/historia-do-fado"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fado"
+  picture: "Old Portuguese Tiles O Fado (2861589727).jpg"
+kinds:
+  intangible-heritage:
+    listed: {from: "2011-11-27", source: "https://en.wikipedia.org/wiki/Fado", note: "UNESCO's Representative List of the Intangible Cultural Heritage of Humanity; the Portuguese article has only the session in Bali, from 22 to 29 November 2011"}
+  shows-and-performances: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Fado"
+  - "https://pt.wikipedia.org/wiki/Fado"
+  - "https://de.wikipedia.org/wiki/Fado"
+  - "https://www.museudofado.pt/historia-do-fado"
+  - "https://www.clubedefado.pt/"
+  - "https://www.clubedefado.pt/sobre-nos/"
+  - "https://www.parreirinhadealfama.com/"
+  - "https://www.comerciocomhistoria.gov.pt/en/listings/parreirinha-de-alfama-3878/"
+  - "https://www.srvinho.com/sobre-nos-2/"
+  - "https://www.museudofado.pt/"
+  - "https://amaliarodrigues.pt/pt/casa-museu/espacos-e-servicos/jardim/"
+unmodelled:
+  - fact: "Fado can be traced in Lisbon to the 1820s, and probably has much earlier origins, by the English article"
+    class: first-date
+    missing: "the time a custom began; a custom that is no building states no stood"
+  - fact: "Fado is sung on an ordinary night in many houses of Alfama, Mouraria, Bairro Alto and Madragoa"
+    class: one-of-many-places
+    missing: "a custom held at many houses, each with its own days"
+notes: |
+  A song for one singer, the fadista, with a Portuguese guitar and a classical one, which fado people call viola. The museum of fado has it born
+  in the popular quarters of the Lisbon of the 19th century: in taverns, in the street, at the bullfights.
+  Where it came from is disputed: Rui Vieira Nery and José Ramos Tinhorão place its origin in Brazil, José Alberto Sardinha in the old Portuguese
+  ballads, and the Portuguese article says that the essential of it is still unknown.
+  Maria Severa Onofriana (1820-1846), who sang in Mouraria, is the first singer known by name; Amália Rodrigues made fado known across the world.
+  Under Salazar a singer needed a licence and the words went through the censor.
+  The fado of Coimbra is another variety, sung by men in the academic dress.

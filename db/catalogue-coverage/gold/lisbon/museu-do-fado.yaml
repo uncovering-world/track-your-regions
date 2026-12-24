@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museu-do-fado
+ids: {wikidata: Q1954395, osm: way/1101604733}
+statements:
+  name: Fado Museum
+  alias: [Museu do Fado, Casa do Fado e da Guitarra Portuguesa]
+  shape: point
+  location: {lat: 38.71109, lon: -9.12762}
+  placed_in: Portugal > Lisbon
+  within: {value: alfama, source: "https://en.wikipedia.org/wiki/Fado_Museum", note: "on Largo do Chafariz de Dentro"}
+  founded: {from: "1998-09-25", source: "https://en.wikipedia.org/wiki/Fado_Museum"}
+  construction:
+    - {from: "1868", until: "1868", source: "https://en.wikipedia.org/wiki/Fado_Museum", note: "the pumping station of Alfama; the page has it built in this year"}
+    - {from: "1995", until: "1998", source: "https://en.wikipedia.org/wiki/Fado_Museum", note: "adapted and extended to house the museum"}
+  maker:
+    - {value: Joaquim Pires de Sousa Gomes, role: designer, source: "https://en.wikipedia.org/wiki/Fado_Museum", note: "of the pumping station"}
+    - {value: Paiva Couceiro, role: designer, source: "https://en.wikipedia.org/wiki/Fado_Museum", note: "of the pumping station"}
+    - {value: João Santa-Rita, role: architect, source: "https://en.wikipedia.org/wiki/Fado_Museum", note: "of the works of 1995-1998"}
+    - {value: José Daniel Santa-Rita, role: architect, source: "https://en.wikipedia.org/wiki/Fado_Museum", note: "of the works of 1995-1998"}
+  use:
+    - {value: water pumping station, from: "1868", until: "", source: "https://en.wikipedia.org/wiki/Fado_Museum"}
+    - {value: party office, from: "1974", until: "1990", source: "https://en.wikipedia.org/wiki/Fado_Museum", note: "a local office of the Portuguese Communist Party"}
+    - {value: museum, from: "1998-09-25", source: "https://en.wikipedia.org/wiki/Fado_Museum", note: "first under the name Casa do Fado e da Guitarra Portuguesa"}
+  access: {value: open, source: "https://www.museudofado.pt/visitar", note: "Tuesday to Sunday 10:00-18:00, last entry 17:30; 5 EUR, 2.50 EUR from 13 to 25 years, 4 EUR over 65, free up to 12 (page read in December 2026)"}
+  season_rule: {value: "shut on 1 January, 1 May, 24, 25 and 31 December", source: "https://www.museudofado.pt/visitar"}
+  visible: something
+  address: "Largo do Chafariz de Dentro 1, 1100-139 Lisboa"
+  website: "https://www.museudofado.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fado_Museum"
+  stood: {from: "1868", source: "https://en.wikipedia.org/wiki/Fado_Museum"}
+  picture: "Museu do Fado Lisbon Portugal 01.png"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Fado_Museum"
+  - "https://pt.wikipedia.org/wiki/Museu_do_Fado"
+  - "https://de.wikipedia.org/wiki/Museu_do_Fado"
+  - "https://www.museudofado.pt/visitar"
+  - "https://www.museudofado.pt/museu/historia"
+unmodelled: []
+notes: |
+  The museum of fado and of the Portuguese guitar, in the old pumping station of Alfama; the German article calls that the Estação Elevatória do Recinto da Praia.
+  It reopened in early October 2008 with a new programme; no page read says when it had shut. The city's company EGEAC runs it.
+  José Malhoa's painting O Fado, of 1910, was on display in 2025, on loan from the city's museum. The museum has a school, a guitar workshop and
+  an auditorium of 90 seats, and it helped to prepare the bid that put fado on UNESCO's list in 2011.
+  In July 2024 the city announced that the museum would grow into the west wing, with works to begin in 2025. No page read says how far that has come; the
+  museum's own page has it open.

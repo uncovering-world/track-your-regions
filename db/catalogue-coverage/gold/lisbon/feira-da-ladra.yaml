@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: feira-da-ladra
+ids: {wikidata: Q3068026}
+statements:
+  name: Feira da Ladra
+  shape: area
+  location: {lat: 38.7158, lon: -9.12417}
+  placed_in: Portugal > Lisbon
+  founded: {from: "1272~", source: "https://pt.wikipedia.org/wiki/Feira_da_Ladra", note: "probably; then below the castle"}
+  use: {value: flea market, from: "1882", source: "https://en.wikipedia.org/wiki/Feira_da_Ladra", note: "on this ground, Campo de Santa Clara, since then"}
+  access: {value: open, source: "https://www.visitlisboa.com/pt-pt/locais/feira-da-ladra", note: "Tuesdays and Saturdays 9:00-18:00; by the German article the traders begin at 5:00 and end in the afternoon (page read in December 2026)"}
+  visible: something
+  address: "Campo de Santa Clara, Lisboa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Feira_da_Ladra"
+  picture: "Feira da ladra.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Feira_da_Ladra"
+  - "https://pt.wikipedia.org/wiki/Feira_da_Ladra"
+  - "https://de.wikipedia.org/wiki/Feira_da_Ladra"
+  - "https://www.visitlisboa.com/pt-pt/locais/feira-da-ladra"
+unmodelled: []
+notes: |
+  The flea market of Lisbon, twice a week on Campo de Santa Clara, the ground behind the National Pantheon. It has moved many times: from the castle gate to Rossio, where it is first told of in 1552 (in 1430 by others),
+  after the earthquake of 1755 to Praça da Alegria, and in 1835 to Campo dos Mártires da Pátria. The name Feira da Ladra is first found in 1610. Until 1903 it was held on Tuesdays only.
+  In 2020 it was shut and opened again several times for the pandemic, by the German article.
+  The police warn of pickpockets.

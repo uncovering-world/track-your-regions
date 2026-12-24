@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: conserveira-de-lisboa
+statements:
+  name: Conserveira de Lisboa
+  alias: [Mercearia do Minho]
+  shape: point
+  location: {value: {lat: 38.70925, lon: -9.13472}, source: "https://lojascomhistoria.pt/lojas/conserveira-de-lisboa"}
+  placed_in: Portugal > Lisbon
+  within: {value: baixa, source: "https://www.dn.pt/arquivo/diario-de-noticias/na-conserveira-ha-tempo-para-conversar-com-muita-lata-a-mistura-12870420.html"}
+  founded: {from: "1930", source: "https://lojascomhistoria.pt/lojas/conserveira-de-lisboa", note: "as a grocery, called Mercearia do Minho by the Diário de Notícias; the name of today came twelve years later, when it had turned almost wholly to tinned fish"}
+  use: {value: shop, from: "1930", source: "https://lojascomhistoria.pt/lojas/conserveira-de-lisboa"}
+  access: {value: open, source: "https://lojascomhistoria.pt/lojas/conserveira-de-lisboa", note: "every day 9:00-19:00 by the city's list of shops, read in December 2026; the page has no date of its own"}
+  visible: something
+  address: "Rua dos Bacalhoeiros 34, 1100-071 Lisboa"
+  stood: true
+  picture: "Conseveira de Lisboa selling sardines (4224620809).jpg"
+kinds:
+  shops: {}
+sources:
+  - "https://lojascomhistoria.pt/lojas/conserveira-de-lisboa"
+  - "https://www.comerciocomhistoria.gov.pt/en/listings/conserveira-de-lisboa-3243/"
+  - "https://www.dn.pt/arquivo/diario-de-noticias/na-conserveira-ha-tempo-para-conversar-com-muita-lata-a-mistura-12870420.html"
+unmodelled: []
+notes: |
+  A shop of tinned fish whose tins are wrapped in paper by hand in front of the buyer. In 2020 it was in the hands of the family Ferreira; Fernando da Silva Ferreira had come to it as an employee.
+  A long wooden bench of the grocer's time is kept in it, and under the floor lies a Roman tank for salting fish, covered over.
+  No page read gives the year of the building, so it is stated as standing with no date.
+  Its own site did not open to us, so no page of 2026 of the shop itself was read. It has the city's label Lojas com História.

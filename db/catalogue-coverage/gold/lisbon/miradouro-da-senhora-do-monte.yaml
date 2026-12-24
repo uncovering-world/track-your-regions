@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: miradouro-da-senhora-do-monte
+ids: {wikidata: Q6813351}
+statements:
+  name: Miradouro da Senhora do Monte
+  alias: [Miradouro de Nossa Senhora do Monte]
+  shape: point
+  location: {lat: 38.71889, lon: -9.13278}
+  placed_in: Portugal > Lisbon
+  within: {value: graca, source: "https://pt.wikipedia.org/wiki/Miradouro_da_Senhora_do_Monte", note: "the highest point of the quarter"}
+  access: open
+  visible: something
+  address: "Rua da Senhora do Monte, Lisboa"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Miradouro_da_Senhora_do_Monte"
+  stood: true
+  picture: "Miradouro Nossa Senhora do Monte II.jpg"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Miradouro_da_Senhora_do_Monte"
+  - "https://www.visitlisboa.com/pt-pt/locais/miradouro-da-senhora-do-monte"
+  - "https://toponimialisboa.wordpress.com/2017/03/13/a-senhora-do-monte-de-s-gens-em-5-arterias/"
+unmodelled: []
+notes: |
+  A garden terrace with pines on the hill once called Monte de São Gens. From it one sees the castle, a part of the Baixa and the Tagus, and to the west as far as the park of Monsanto.
+  The chapel Nossa Senhora do Monte beside it was founded in 1147; here King Afonso Henriques had his camp before he took the city, by the Portuguese article.
+  The earthquake of 1755 harmed the chapel, and it was built again to a design by Honorato José Correia; the monks planted trees on the square before it in 1815.
+  The terrace is the forecourt of the chapel and was remodelled twice in the 20th century; no page read gives a year, so it is stated as standing with no date.

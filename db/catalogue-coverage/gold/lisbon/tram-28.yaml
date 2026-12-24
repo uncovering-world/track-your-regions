@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tram-28
+ids: {wikidata: Q63034669, osm: relation/274460}
+statements:
+  name: Tram 28
+  alias: [Elétrico 28, 28E, Linie 28E]
+  shape: line
+  length_km: {value: 6.973, source: "https://de.wikipedia.org/wiki/Linie_28E_(Straßenbahn_Lissabon)", note: "from Martim Moniz to Campo Ourique; 7.551 km the other way, by other streets. The pages of Carris give no length"}
+  placed_in: Portugal > Lisbon
+  access: {value: open, source: "https://www.carris.pt/en/travel/carreiras/28e/", note: "every day between Martim Moniz and Campo Ourique (Prazeres); on 24 December 2026 from 6:45. Trams were replaced by buses west of Praça Luís de Camões from 13 April to 11 May 2026, by https://www.carris.pt/en/travel/alteracoes-de-servico/os0812026"}
+  visible: something
+  website: "https://www.carris.pt/en/travel/carreiras/28e/"
+  wikipedia_url: "https://de.wikipedia.org/wiki/Linie_28E_(Straßenbahn_Lissabon)"
+  picture: "Le tram 28.jpg"
+  line: {osm: relation/6552489}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Linie_28E_(Straßenbahn_Lissabon)"
+  - "https://pt.wikipedia.org/wiki/28E_CCFL"
+  - "https://www.carris.pt/en/travel/carreiras/28e/"
+  - "https://www.carris.pt/en/travel/alteracoes-de-servico/os0812026"
+  - "https://www.carris.pt/en/carris/history/"
+unmodelled:
+  - fact: "Line 28 was brought in in 1928, by the German article"
+    class: first-date
+    missing: "the date a line began; a line that is no building states no stood"
+notes: |
+  An ordinary line of the city's transport that is a sight of its own: small trams of an old build climb and wind through Graça, Alfama, the Baixa, Chiado and Estrela. In December 2026 it runs its whole way.
+  It stops 34 times on the way to Campo Ourique and 36 times on the way back, both ends counted: at Graça, Portas do Sol, Santa Luzia, the cathedral, Praça Luís de Camões and the basilica of Estrela among others.
+  The line of 1928 went from Rossio to Estrela only; it has had its full way since 1984, and the E since 1994. The infobox of the Portuguese
+  article has it opened in 1901, the year the first electric trams ran in Lisbon by Carris, and 9 km long.

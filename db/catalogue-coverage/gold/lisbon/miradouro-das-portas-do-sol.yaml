@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: miradouro-das-portas-do-sol
+ids: {wikidata: Q6826194}
+statements:
+  name: Miradouro das Portas do Sol
+  alias: [Largo das Portas do Sol]
+  shape: point
+  location: {lat: 38.71193, lon: -9.13003}
+  placed_in: Portugal > Lisbon
+  within: {value: alfama, source: "https://pt.wikipedia.org/wiki/Largo_das_Portas_do_Sol"}
+  construction: {until: "1949", source: "https://pt.wikipedia.org/wiki/Largo_das_Portas_do_Sol", note: "the statue of Saint Vincent, put up in that year"}
+  maker: {value: Raul Xavier, role: artist, source: "https://pt.wikipedia.org/wiki/Largo_das_Portas_do_Sol", note: "of the statue of Saint Vincent"}
+  access: open
+  visible: something
+  address: "Largo das Portas do Sol, Lisboa"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Largo_das_Portas_do_Sol"
+  stood: true
+  picture: "Largo das Portas do Sol.jpg"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Largo_das_Portas_do_Sol"
+  - "https://www.visitlisboa.com/pt-pt/lisbon-stories/22-statuary-route/pois"
+unmodelled: []
+notes: |
+  A square like a balcony over the roofs of Alfama, with the church of São Vicente de Fora and the Tagus in view. Its name is of the Porta do Sol, a gate of the Moorish wall that stood here and that
+  the earthquake of 1755 ruined. A statue of Saint Vincent, patron of Lisbon, by the sculptor Raul Xavier was put up here in 1949.
+  No page read says when the terrace was laid out, so it is stated as standing with no date.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: martinho-da-arcada
+ids: {wikidata: Q10326949}
+statements:
+  name: Martinho da Arcada
+  alias: [Café Martinho da Arcada, Café-Restaurante Martinho da Arcada]
+  shape: point
+  location: {lat: 38.7087, lon: -9.13589}
+  placed_in: Portugal > Lisbon
+  within: {value: praca-do-comercio, source: "https://www.martinhodaarcada.pt/acerca.html", note: "under the arcade on the north-east"}
+  founded: {from: "1782-01-07", source: "https://www.martinhodaarcada.pt/acerca.html", note: "the day of its official opening by the house, as Casa da Neve, after a small shop of drinks and ice of 1778; the Portuguese article also has 2 January 1782"}
+  use: {value: café, from: "1782-01-07", source: "https://www.martinhodaarcada.pt/acerca.html", note: "Café Martinho since 1829 and Martinho da Arcada sixteen years later; a restaurant too"}
+  access: {value: open, source: "https://www.visitlisboa.com/en/places/cafe-martinho-da-arcada", note: "Monday to Saturday 12:00-15:00 and 19:00-22:00, 20 to 50 EUR (page read in December 2026, when the house took bookings for the last night of 2026, https://www.martinhodaarcada.pt/jantarfimdeano.html )"}
+  visible: something
+  address: "Praça do Comércio 3, 1100-148 Lisboa"
+  website: "https://www.martinhodaarcada.pt/"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Martinho_da_Arcada"
+  stood: true
+  picture: "Café Martinho da Arcada - 2014 (3).JPG"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Martinho_da_Arcada"
+  - "https://www.martinhodaarcada.pt/acerca.html"
+  - "https://www.martinhodaarcada.pt/contact.html"
+  - "https://www.martinhodaarcada.pt/jantarfimdeano.html"
+  - "https://www.visitlisboa.com/en/places/cafe-martinho-da-arcada"
+unmodelled:
+  - fact: "Fernando Pessoa was one of its most constant guests, and a table is kept for him"
+    class: person-tie
+    missing: "a person's tie to a place he went to"
+notes: |
+  The oldest café of Lisbon still at work, by the Portuguese article. It had many names: the Italian coffee house, Café do Comércio, Café dos Jacobinos. Martinho Bartolomeu Rodrigues, whose name it bears,
+  took it over in 1829 by the house and in 1845 by the article.
+  Fernando Pessoa is said to have had a last coffee here three days before he died on 30 November 1935. A table is kept for José Saramago too.
+  It was remodelled by the architect Raul Hestnes Ferreira and opened again on 22 February 1990.
+  The arcades belong to the square built after 1755; no page read gives the year of this wing, so it is stated as standing with no date.
+  It has the city's label Lojas com História.

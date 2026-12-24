@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nucleo-arqueologico-da-rua-dos-correeiros
+ids: {wikidata: Q90314784}
+statements:
+  name: Núcleo Arqueológico da Rua dos Correeiros
+  alias: [NARC, Archaeological Nucleus in Rua do Correeiros]
+  shape: point
+  location: {lat: 38.70999, lon: -9.13721}
+  placed_in: Portugal > Lisbon
+  within: {value: baixa, source: "https://www.visitlisboa.com/en/places/archaeological-nucleus-in-rua-do-correeiros"}
+  closure: {from: "2019-06", until: "2021-11-24", source: "https://echoboomer.pt/nucleo-arqueologico-da-rua-dos-correeiros-reabre/", note: "for the new display by the Atelier Brückner of Stuttgart"}
+  access: {value: open, source: "https://www.visitlisboa.com/en/places/archaeological-nucleus-in-rua-do-correeiros", note: "Monday to Saturday 10:00-12:00 and 14:00-17:00, free, with guided tours of 45 minutes or alone (page read in December 2026); shut on Sundays and holidays, and tours are booked with the Fundação Millennium bcp, by https://echoboomer.pt/nucleo-arqueologico-da-rua-dos-correeiros-reabre/"}
+  visible: something
+  address: "Rua dos Correeiros 21, 1100-061 Lisboa"
+  stood: true
+  picture: "Mosaico em Olisipo.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://www.visitlisboa.com/en/places/archaeological-nucleus-in-rua-do-correeiros"
+  - "https://echoboomer.pt/nucleo-arqueologico-da-rua-dos-correeiros-reabre/"
+unmodelled: []
+notes: |
+  What lies under the Baixa, seen in the ground where it was dug out: walls of a Phoenician house of the Iron Age, Roman tanks in which fish was salted and made into garum, and a baker's oven that was in use until the 19th century.
+  A piece of pottery of the 3rd century BC with a boat on it is on show. It opened again to the public on 24 November 2021.
+  Layers of many times, from the Punic to the rebuilding after the earthquake of 1755, are here, so it is stated as standing with no one date. No page read says when it first opened to visitors.

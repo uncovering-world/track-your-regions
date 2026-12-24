@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: castelo-de-sao-jorge
+ids: {wikidata: Q636780, osm: way/1382432568}
+statements:
+  name: São Jorge Castle
+  alias: [Castelo de São Jorge, St George's Castle, Saint George's Castle]
+  shape: point
+  location: {lat: 38.71389, lon: -9.13333}
+  placed_in: Portugal > Lisbon
+  construction:
+    - {from: "1248", until: "1325", source: "https://castelodesaojorge.pt/en/castle/national-monument/the-castelo-de-sao-jorge/", note: "the Gothic castle seen today: changes made in the reign of Afonso III (1248-1279) and/or of Denis (1279-1325); the years are those of the two reigns"}
+    - {from: "1373", until: "1375", source: "https://en.wikipedia.org/wiki/São_Jorge_Castle", note: "King Ferdinand's wall round the grown city; the stretch down the western slope and the one north of the square Praça Nova are of it, by https://castelodesaojorge.pt/en/castle/national-monument/the-walls/"}
+    - {from: "1448", until: "1452", source: "https://en.wikipedia.org/wiki/São_Jorge_Castle", note: "the palace made more of a royal residence"}
+    - {from: "1569", until: "", source: "https://en.wikipedia.org/wiki/São_Jorge_Castle", note: "the royal apartments built again for King Sebastian"}
+    - {from: "1648", until: "1733", source: "https://en.wikipedia.org/wiki/São_Jorge_Castle", note: "a new fortification round the castle and the city walls: Langres was called in November 1648, walls went up in 1652, and work followed Couto's plans from 1657"}
+    - {from: "1831", until: "1846", source: "https://castelodesaojorge.pt/en/castle/national-monument/the-castelo-de-sao-jorge/", note: "the main gate, Porta de São Jorge, built again; its keystone bears 1846"}
+    - {from: "1939", until: "1940", source: "https://castelodesaojorge.pt/en/castle/national-monument/the-walls/", note: "a large rebuilding: most of the walls put up again and many towers made higher, in the 1940s by https://pt.wikipedia.org/wiki/Castelo_de_São_Jorge"}
+  maker:
+    - {value: João Fernandes, role: builder, source: "https://en.wikipedia.org/wiki/São_Jorge_Castle", note: "of the wall of 1373-1375"}
+    - {value: Vasco Brás, role: builder, source: "https://en.wikipedia.org/wiki/São_Jorge_Castle", note: "of the wall of 1373-1375"}
+    - {value: Gil Pires, role: builder, source: "https://en.wikipedia.org/wiki/São_Jorge_Castle", note: "master builder named on 9 December 1448, for the works on the palace"}
+    - {value: Nicolau de Langres, role: architect, source: "https://en.wikipedia.org/wiki/São_Jorge_Castle", note: "of the new fortification, from 1648"}
+    - {value: João Gillot, role: builder, source: "https://en.wikipedia.org/wiki/São_Jorge_Castle", note: "of the walls of 1652"}
+    - {value: Mateus do Couto, role: architect, source: "https://en.wikipedia.org/wiki/São_Jorge_Castle", note: "master builder from 1650; the work of 1657-1733 followed his plans"}
+    - {value: Teodósio de Frias the Younger, role: builder, source: "https://en.wikipedia.org/wiki/São_Jorge_Castle", note: "master builder from 30 December 1642, after his father and his grandfather"}
+    - {value: Custódio Vieira, role: builder, source: "https://en.wikipedia.org/wiki/São_Jorge_Castle", note: "of the new projects of 1733"}
+  use:
+    - {value: royal residence, from: "1255", until: "1505~", source: "https://en.wikipedia.org/wiki/São_Jorge_Castle", note: "King Manuel decided in 1505 to move down to the river, and the palace was given up for good at the end of the 16th century, by https://castelodesaojorge.pt/en/castle/national-monument/the-royal-palace/"}
+    - {value: archive, from: "1378", until: "1755-11-01", source: "https://en.wikipedia.org/wiki/São_Jorge_Castle", note: "the kingdom's records, in the tower Torre do Tombo, now called the Tower of Ulysses"}
+    - {value: barracks, from: "1580~", until: "1940~", source: "https://castelodesaojorge.pt/en/castle/national-monument/history/buildings-which-have-disappeared/", note: "believed to have begun after the union with Spain; the barracks built after 1755 were pulled down in 1938-1940"}
+    - {value: hospital, from: "1587~", until: "1755-11-01", source: "https://castelodesaojorge.pt/en/castle/national-monument/history/buildings-which-have-disappeared/", note: "for soldiers; 1587 is its first mention"}
+    - {value: children's home, from: "1780", until: "1807", source: "https://en.wikipedia.org/wiki/São_Jorge_Castle", note: "the Casa Pia, for poor children"}
+    - {value: observatory, from: "1779", until: "", source: "https://castelodesaojorge.pt/en/castle/national-monument/the-castelo-de-sao-jorge/", note: "the geodetic observatory of Lisbon, set up by José Anastácio da Cunha; the English article has 1788 and calls it the first of Portugal"}
+    - {value: prison, from: "1580~", until: "", source: "https://castelodesaojorge.pt/en/castle/national-monument/history/origins-and-development/", note: "one of the roles it took on with the union of the crowns in 1580"}
+    - {value: museum, from: "1998", source: "https://en.wikipedia.org/wiki/São_Jorge_Castle", note: "in rooms left of the palace, as Olissipónia; the castle's Museum Centre with the finds is there now, by https://castelodesaojorge.pt/en/castle/national-monument/the-royal-palace/"}
+  access: {value: open, source: "https://castelodesaojorge.pt/en/plan-your-visit/schedules/", note: "every day, 9:00-18:00 from November to February and 9:00-21:00 from March to October, last entry half an hour before; the towers and wall-walks may shut from 18:00 in summer. 17 EUR, 8.50 EUR from 13 to 25 years, 14 EUR from 65, free up to 12, by https://castelodesaojorge.pt/en/plan-your-visit/choose-your-ticket/ (pages read in December 2026)"}
+  season_rule: {value: "shut on 1 January, 1 May, 24, 25 and 31 December", source: "https://castelodesaojorge.pt/en/plan-your-visit/schedules/"}
+  visible: something
+  address: "Rua de Santa Cruz do Castelo, 1100-129 Lisboa"
+  website: "https://castelodesaojorge.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/São_Jorge_Castle"
+  stood: {from: "1300~", source: "https://en.wikipedia.org/wiki/São_Jorge_Castle", note: "extensively renovated around 1300 by King Denis; the castle's own page has no more than the two reigns, 1248-1325. Severely damaged on 1 November 1755, not destroyed: the walls of the old castle stayed; the German article has it largely destroyed"}
+  picture: "Castelo Sao Jorge Lisboa 1.JPG"
+kinds:
+  castles-and-fortresses: {}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/São_Jorge_Castle"
+  - "https://pt.wikipedia.org/wiki/Castelo_de_São_Jorge"
+  - "https://de.wikipedia.org/wiki/Castelo_de_São_Jorge"
+  - "https://castelodesaojorge.pt/en/plan-your-visit/schedules/"
+  - "https://castelodesaojorge.pt/en/plan-your-visit/choose-your-ticket/"
+  - "https://castelodesaojorge.pt/en/castle/national-monument/history/origins-and-development/"
+  - "https://castelodesaojorge.pt/en/castle/national-monument/the-castelo-de-sao-jorge/"
+  - "https://castelodesaojorge.pt/en/castle/national-monument/the-royal-palace/"
+  - "https://castelodesaojorge.pt/en/castle/national-monument/the-walls/"
+  - "https://castelodesaojorge.pt/en/castle/national-monument/history/buildings-which-have-disappeared/"
+  - "https://castelodesaojorge.pt/en/castle/collections/other-collections/statuary/"
+unmodelled: []
+notes: |
+  The castle on the highest hill of the old town. The castle's own page says that when it was founded and what the fortress of the Moors looked like is not known; the oldest record is an
+  Arabic inscription of 985 on a repair of the city wall. Afonso Henriques took Lisbon on 25 October 1147, with crusaders. It was dedicated to Saint George by King John I.
+  The earthquake of 1755 severely damaged the castle and left the soldiers' hospital in ruins; the palace was completely destroyed by the fire after it, by one of the castle's pages, and severely damaged by another.
+  Parts of the palace remain, with the museum of finds in them.
+  By the 1930s barracks hid it from the city; they were pulled down and the walls and towers raised again.
+  The bronze of Afonso Henriques is a copy after Soares dos Reis, put here on 25 October 1947. A periscope of 1999 in the Tower of Ulysses shows the city by guided visit, and so does the dig on the square
+  Praça Nova, with layers of the Iron Age and of the Moorish town.
+  The city has run it since 1942.
