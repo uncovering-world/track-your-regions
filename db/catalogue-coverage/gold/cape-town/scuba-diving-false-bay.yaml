@@ -11,7 +11,6 @@ statements:
     - {value: simons-town, source: "https://en.wikivoyage.org/wiki/Diving_the_Cape_Peninsula_and_False_Bay", note: "a dive centre stands in the Goods Shed on Main Road"}
   season_rule: {value: "All year when the sea allows; best in winter, for the south-easter of summer spoils many days and the view under water", source: "https://en.wikivoyage.org/wiki/Diving_the_Cape_Peninsula_and_False_Bay"}
   access: {value: open, source: "https://www.aquarium.co.za/experiences/boat-dives", note: "by booking with a dive centre, when the sea allows; divers need a certificate, and beginners can take a trial day. Two dives by boat cost R3840 with the gear and R3260 with one's own (page of the aquarium). A permit is asked for in the marine protected area"}
-  visible: something
   website: "https://piscesdivers.co.za/"
   picture: {value: "Divers in wheelhouse 2.jpg", note: "in the wreck of the Orotava in Smitswinkel Bay"}
 kinds:

@@ -9,7 +9,6 @@ statements:
   placed_in: {value: South Africa > Western Cape > Cape Town, source: "https://www.helicopterscapetown.co.za/"}
   held_at: {value: victoria-and-alfred-waterfront, source: "https://www.helicopterscapetown.co.za/", note: "the take-off"}
   access: {value: open, source: "https://sporthelicopterscapetown.co.za/", note: "by booking; 12 minutes over the city centre from R2,900 a person, to Cape Point and back from R10,070 (page of December 2026)"}
-  visible: something
   website: "https://www.helicopterscapetown.co.za/"
   picture: {rule: "a helicopter of these flights at the Waterfront or over the Cape Peninsula", note: "no picture of it was found on Commons in December 2026"}
 kinds:

@@ -9,7 +9,6 @@ statements:
     - {value: lake-ziway, source: "https://en.wikivoyage.org/wiki/Ziway", note: "from the jetty at the end of Jetty Road in the town of Ziway, 7.9254, 38.7240"}
     - {value: tullu-gudo, source: "https://www.brilliant-ethiopia.com/lake-ziway", note: "an island of the lake that boats go to, with the monastery"}
   access: {value: open, source: "https://gowithguide.com/ethiopia/tour/addis-ababa-lake-ziway-22818", note: "boats and guides are found at the jetty, by day only. A guide from Addis Ababa asked 300 dollars for two in 2026 for a day of 12 hours, with the car, the entrance, the boat and food; at the jetty itself a boat cost from 650 birr and a guide 100 in 2015, and no newer price there was found. Wind and rain may stop the boats, and one dresses modestly for the monastery. The British government's advice, read on 23 December 2026, is against all but essential travel to East Shewa this far south"}
-  visible: something
   picture: "Pelicans on Lake Zway.jpg"
 kinds:
   tours-and-cruises: {}

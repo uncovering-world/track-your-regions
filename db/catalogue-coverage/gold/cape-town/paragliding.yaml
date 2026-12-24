@@ -11,7 +11,6 @@ statements:
     - {value: lions-head, source: "https://iol.co.za/capeargus/news/2025-11-26-safety-concerns-rise-after-second-fatal-paragliding-crash-in-cape-town/", note: "a start of pilots who fly alone; no page read tells of tandem flights from it"}
     - {value: sea-point-promenade, source: "https://www.wesgro.co.za/travel/blog/tandem-paragliding-from-signal-hill", note: "the landing, on the grass"}
   access: {value: open, source: "https://www.capetownmagazine.com/paraglide", note: "by booking, when the wind is right; about R1,900 for ten minutes in the air, from the age of 14 and up to about 105 kg"}
-  visible: something
   website: "https://www.parapax.co.za/"
   picture: {value: "Paragliding, Cape Town (P1050339).jpg", note: "a paraglider over Lion's Head and Signal Hill"}
 kinds:

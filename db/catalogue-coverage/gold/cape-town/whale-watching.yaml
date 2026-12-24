@@ -12,7 +12,6 @@ statements:
     - {value: false-bay, source: "https://www.boatcompany.co.za/whale-dolphin-watching/", note: "by boat from Simon's Town"}
   season: {value: "held:06/11", source: "https://hermanus-tourism.co.za/things-to-do/whale-and-shark-viewing/", note: "most whales from August to October, by https://novanews.co.za/?p=346102; other pages have the last ones leave early in December"}
   access: {value: open, source: "https://hermanus-tourism.co.za/things-to-do/whale-and-shark-viewing/", note: "from the shore free and at any hour; by boat for a ticket, when the weather allows"}
-  visible: something
   website: "https://hermanus-tourism.co.za/things-to-do/whale-and-shark-viewing/"
   picture: "Hermanus whale watchers old harbour.jpg"
 kinds:

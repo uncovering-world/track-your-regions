@@ -10,7 +10,6 @@ statements:
   season: {value: "held:08/09", source: "https://www.westcoastway.co.za/cape-west-coast-wildflowers/", note: "the prime months; the first flowers come in late July and the last go in early October"}
   season_rule: {value: "After the winter rains, and better after a wet winter than a dry one; the flowers open in the sun, from about 10:30 to 15:30, and stay shut on a cloudy day", source: "https://www.westcoastway.co.za/cape-west-coast-wildflowers/"}
   access: {value: open, source: "https://www.westcoastway.co.za/cape-west-coast-wildflowers/", note: "from public roads and in the reserves; Postberg is open to visitors only in August and September"}
-  visible: something
   website: "https://www.westcoastway.co.za/cape-west-coast-wildflowers/"
   picture: "2 Postberg Flower snowfall West Coast National Park.jpg"
 kinds:

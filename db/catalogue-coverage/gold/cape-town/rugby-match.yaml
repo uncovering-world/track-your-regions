@@ -12,7 +12,6 @@ statements:
   season: {value: "held:09/06", source: "https://en.wikipedia.org/wiki/2026–27_United_Rugby_Championship", note: "the months of this league alone, whose season of 2026/27 runs from 19 September to 19 June"}
   season_rule: {value: "On days when the Stormers play at home; the league breaks for the matches of the national teams", source: "https://en.wikipedia.org/wiki/2026–27_United_Rugby_Championship"}
   access: {value: open, source: "https://en.wikipedia.org/wiki/Cape_Town_Stadium", note: "by ticket"}
-  visible: something
   picture: {rule: "A crowd and a match of the Stormers or of South Africa in Cape Town Stadium", note: "no picture of a match there was found on Commons in December 2026"}
 kinds:
   regional-sports-and-games: {}

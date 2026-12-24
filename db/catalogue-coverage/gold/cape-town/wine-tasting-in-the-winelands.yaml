@@ -17,7 +17,6 @@ statements:
     - {value: fairview, source: "https://en.wikipedia.org/wiki/Fairview_Wine_and_Cheese"}
     - {value: kwv, source: "https://kwv.co.za/experience-kwv/experience-emporium/"}
   access: {value: open, source: "https://winetram.co.za/faq/", note: "most tastings cost R60 to R260 a person (page of December 2026); hours and booking differ from farm to farm"}
-  visible: something
   website: "https://www.visitstellenbosch.org/wine/"
   picture: "Wine tasting at Warwick Wine Estate, Stellenbosch, Western Cape, South Africa (20512767871).jpg"
 kinds:

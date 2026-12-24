@@ -9,7 +9,6 @@ statements:
     - {value: debre-libanos, source: "https://fr.wikipedia.org/wiki/Monastère_de_Debré_Libanos", note: "on the cliffs near the monastery"}
     - {value: portuguese-bridge, source: "https://boundlessethiopia.com/destinations/addis-ababa-and-around/the-gojjam-road/", note: "round the bridge and on the way to it"}
   access: {value: open, source: "https://gowithguide.com/ethiopia/tour/addis-ababa-debre-libanos-monastery-12393", note: "on a day out from Addis Ababa, for which a guide asked 250 dollars for two; no page read tells of a guide or a fee on the spot. The animals are wild, and nobody can promise them. The British government's advice, read on 23 December 2026, is against all travel on the A3 road in North Shewa, which is the road here, and to the country south and west of it"}
-  visible: something
   picture: {value: "Gelada Baboons, Debre Libanos, Ethiopia,2002 - panoramio.jpg", note: "in 2002"}
 kinds:
   wildlife-encounters: {}

@@ -9,7 +9,6 @@ statements:
   held_at: {value: hout-bay, source: "https://citysightseeing.co.za/en/cape-town/drumbeat-charters-seal-colony-cruise", note: "from the harbour"}
   season_rule: {value: "Several times a day at fixed hours; whales may be seen from June to November", source: "https://citysightseeing.co.za/en/cape-town/drumbeat-charters-seal-colony-cruise"}
   access: {value: open, source: "https://citysightseeing.co.za/en/cape-town/drumbeat-charters-seal-colony-cruise", note: "by ticket, 40 minutes; with Drumbeat Charters R139 online and R75 for a child, at hours such as 10:00, 12:00 and 14:00 (page of December 2026)"}
-  visible: something
   website: "https://citysightseeing.co.za/en/cape-town/drumbeat-charters-seal-colony-cruise"
   picture: "Fur Seals on Duiker Island.JPG"
 kinds:

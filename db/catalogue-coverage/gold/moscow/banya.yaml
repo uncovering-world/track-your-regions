@@ -11,7 +11,6 @@ statements:
   held_at:
     - {value: sanduny, source: "https://en.wikipedia.org/wiki/Banya_(sauna)", note: "the most renowned of the public ones, in the article's words"}
   access: {value: open, source: "https://travel2moscow.com/building/sandunovskie-bani-razryady-ceny/", note: "public baths let in anybody with a ticket, men and women apart; at Sanduny from 3,500 RUB for two hours in October 2026. A room to oneself is hired by the hour"}
-  visible: something
   wikipedia_url: "https://en.wikipedia.org/wiki/Banya_(sauna)"
   picture: "Typical Russian Banya.jpg"
 kinds:

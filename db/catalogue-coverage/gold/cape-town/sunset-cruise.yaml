@@ -10,7 +10,6 @@ statements:
   held_at: {value: victoria-and-alfred-waterfront, source: "https://citysightseeing.co.za/en/cape-town/waterfront-charters-sunset-champagne-cruise", note: "from Quay 5"}
   season_rule: {value: "Every evening if wind and sea allow; the hour changes with the season", source: "https://citysightseeing.co.za/en/cape-town/waterfront-charters-sunset-champagne-cruise"}
   access: {value: open, source: "https://citysightseeing.co.za/en/cape-town/waterfront-charters-sunset-champagne-cruise", note: "by ticket, R750 for an adult and R375 for a child; check in 30 minutes before (page of December 2026)"}
-  visible: something
   website: "https://citysightseeing.co.za/en/cape-town/waterfront-charters-sunset-champagne-cruise"
   picture: {rule: "a boat with passengers off Cape Town at sunset, with Table Mountain behind", note: "no picture of it was found on Commons in December 2026"}
 kinds:
