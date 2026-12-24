@@ -14,11 +14,13 @@
     "dakar",
     "delhi",
     "havana",
+    "higuey",
     "istanbul",
     "krakow",
     "kyoto",
     "lisbon",
     "mexico-city",
+    "mopti",
     "moscow",
     "rome",
     "samarkand",
@@ -27,8 +29,8 @@
   ],
   "causes": {
     "missing-famous-peoples-places": {
-      "facts": 53,
-      "subjects": 53,
+      "facts": 54,
+      "subjects": 54,
       "cities": {
         "addis-ababa": 1,
         "auckland": 2,
@@ -39,6 +41,7 @@
         "dakar": 2,
         "delhi": 4,
         "havana": 2,
+        "higuey": 1,
         "istanbul": 5,
         "krakow": 4,
         "kyoto": 1,
@@ -51,8 +54,8 @@
       }
     },
     "missing-works": {
-      "facts": 93,
-      "subjects": 93,
+      "facts": 94,
+      "subjects": 94,
       "cities": {
         "addis-ababa": 1,
         "auckland": 5,
@@ -65,6 +68,7 @@
         "cusco-region": 3,
         "delhi": 1,
         "havana": 4,
+        "higuey": 1,
         "istanbul": 7,
         "krakow": 3,
         "kyoto": 18,
@@ -77,8 +81,8 @@
       }
     },
     "missing-art-museums": {
-      "facts": 166,
-      "subjects": 166,
+      "facts": 167,
+      "subjects": 167,
       "cities": {
         "addis-ababa": 2,
         "auckland": 4,
@@ -92,6 +96,7 @@
         "dakar": 6,
         "delhi": 4,
         "havana": 8,
+        "higuey": 1,
         "istanbul": 8,
         "krakow": 6,
         "kyoto": 7,
@@ -105,8 +110,8 @@
       }
     },
     "missing-places-of-worship": {
-      "facts": 93,
-      "subjects": 93,
+      "facts": 95,
+      "subjects": 95,
       "cities": {
         "addis-ababa": 7,
         "bali": 16,
@@ -119,6 +124,7 @@
         "dakar": 3,
         "delhi": 6,
         "havana": 6,
+        "higuey": 2,
         "istanbul": 3,
         "krakow": 2,
         "kyoto": 5,
@@ -130,8 +136,8 @@
       }
     },
     "missing-archaeology": {
-      "facts": 53,
-      "subjects": 53,
+      "facts": 54,
+      "subjects": 54,
       "cities": {
         "auckland": 5,
         "bangkok": 1,
@@ -139,6 +145,7 @@
         "cairo": 4,
         "cusco-region": 12,
         "delhi": 8,
+        "higuey": 1,
         "istanbul": 4,
         "krakow": 2,
         "lisbon": 2,
@@ -149,8 +156,8 @@
       }
     },
     "missing-squares-and-streets": {
-      "facts": 86,
-      "subjects": 86,
+      "facts": 88,
+      "subjects": 88,
       "cities": {
         "addis-ababa": 3,
         "auckland": 3,
@@ -162,11 +169,13 @@
         "dakar": 3,
         "delhi": 5,
         "havana": 11,
+        "higuey": 1,
         "istanbul": 2,
         "krakow": 3,
         "kyoto": 2,
         "lisbon": 6,
         "mexico-city": 6,
+        "mopti": 1,
         "moscow": 3,
         "rome": 2,
         "samarkand": 1,
@@ -225,8 +234,8 @@
       }
     },
     "missing-kinds": {
-      "facts": 3397,
-      "subjects": 3397,
+      "facts": 3427,
+      "subjects": 3427,
       "cities": {
         "addis-ababa": 88,
         "auckland": 205,
@@ -241,11 +250,13 @@
         "dakar": 87,
         "delhi": 146,
         "havana": 137,
+        "higuey": 9,
         "istanbul": 175,
         "krakow": 78,
         "kyoto": 135,
         "lisbon": 189,
         "mexico-city": 153,
+        "mopti": 21,
         "moscow": 122,
         "rome": 158,
         "samarkand": 58,
@@ -273,8 +284,8 @@
       }
     },
     "name-is-the-wikidata-label": {
-      "facts": 188,
-      "subjects": 188,
+      "facts": 189,
+      "subjects": 189,
       "cities": {
         "addis-ababa": 2,
         "auckland": 4,
@@ -294,6 +305,7 @@
         "kyoto": 52,
         "lisbon": 7,
         "mexico-city": 4,
+        "mopti": 1,
         "moscow": 8,
         "rome": 8,
         "samarkand": 3,
@@ -302,8 +314,8 @@
       }
     },
     "facts-only-the-article-states": {
-      "facts": 1874,
-      "subjects": 797,
+      "facts": 1879,
+      "subjects": 799,
       "cities": {
         "addis-ababa": 19,
         "auckland": 14,
@@ -318,11 +330,13 @@
         "dakar": 12,
         "delhi": 76,
         "havana": 21,
+        "higuey": 3,
         "istanbul": 171,
         "krakow": 117,
         "kyoto": 98,
         "lisbon": 114,
         "mexico-city": 81,
+        "mopti": 2,
         "moscow": 141,
         "rome": 237,
         "samarkand": 34,
@@ -331,8 +345,8 @@
       }
     },
     "ground-held-as-a-point": {
-      "facts": 1033,
-      "subjects": 650,
+      "facts": 1034,
+      "subjects": 651,
       "cities": {
         "addis-ababa": 7,
         "auckland": 2,
@@ -352,6 +366,7 @@
         "kyoto": 129,
         "lisbon": 38,
         "mexico-city": 36,
+        "mopti": 1,
         "moscow": 40,
         "rome": 182,
         "samarkand": 10,
@@ -569,8 +584,8 @@
       }
     },
     "no-page-of-its-own": {
-      "facts": 137,
-      "subjects": 136,
+      "facts": 138,
+      "subjects": 137,
       "cities": {
         "addis-ababa": 1,
         "auckland": 1,
@@ -584,6 +599,7 @@
         "dakar": 1,
         "delhi": 8,
         "havana": 2,
+        "higuey": 1,
         "istanbul": 4,
         "krakow": 11,
         "kyoto": 2,
