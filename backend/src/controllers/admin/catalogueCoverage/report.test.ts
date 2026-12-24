@@ -119,6 +119,14 @@ describe('where an expectation stands', () => {
     expect(verdictOf(report, 'dome-climb')).toBe('unsorted');
   });
 
+  it('is declined when the product will have none of its kinds, and proposed when one may still come (ADR-0319)', () => {
+    const kinds = [...KINDS, kind({ slug: 'restaurants', name: 'Restaurants', status: 'declined', experience_kind_id: null, enter_sitelinks: null })];
+    const read = buildCoverageReport(facts({ kinds, expectations: [entry('pujol', { kinds: ['restaurants'] }), entry('food-hall', { kinds: ['restaurants', 'markets'] })] }));
+    expect(verdictOf(read, 'pujol')).toBe('declined');
+    expect(verdictOf(read, 'food-hall')).toBe('missing_proposed');
+    expect(read.proposedKinds.map(demand => demand.slug)).toEqual(['markets']);
+  });
+
   it('counts each region by verdict', () => {
     expect(report.regions[0]).toMatchObject({
       total: 9,

@@ -40,7 +40,7 @@ For each group under *Owed a cause*, read its cases, then find what makes them: 
 Write the cause in `db/catalogue-coverage/gold/findings.yaml`, narrow causes above wide ones, with a `finding` a person who knows no code understands, and its verdict:
 
 - `asked`: an issue owns it. Search the open **and the closed** issues and the ADRs by the finding's words and by the field's. An open issue that covers it gets a comment with the count, the cities and three named places. A closed one says why it was closed: a decision to leave it so makes the cause `accepted`. With no owner, file one with `/issue-create`.
-- `kinds`: the places are missing because their kind is only proposed. `/coverage-check kinds` ranks those; nothing is filed here.
+- `kinds`: the places are missing because no kind of theirs is live. `/coverage-check kinds` ranks the proposed ones, and a declined kind is not built (ADR-0319); nothing is filed here.
 - `accepted`: nothing is done, with the reason.
 
 The websites under `another-acceptable-value` are held against the lapsed domains of `docs/sources/site-access.md`: one that somebody else has taken over goes to `website-taken-over` by its subject.

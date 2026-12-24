@@ -56,7 +56,7 @@ export interface FieldReport { name: string; goldClass: string; counts: Record<O
 export interface CityReport {
   city: string;
   alignment: Alignment;
-  /** the register's live kinds, which tell a place the catalogue can hold from one only proposed kinds file */
+  /** the register's live kinds, which tell a place the catalogue can hold from one filed under no live kind */
   liveKinds: LiveKinds;
   kinds: FieldReport;
   fields: FieldReport[];
@@ -290,7 +290,7 @@ export function table(header: string[], body: string[][]): string {
 export function renderCityReport(report: CityReport): string {
   const { alignment } = report;
   const label = (subject: GoldSubject): string => subject.key.replace(`${report.city}/`, '');
-  const groups = ['places in a live kind', 'places in proposed kinds only', 'works'];
+  const groups = ['places in a live kind', 'places in no live kind', 'works'];
   const groupOf = (subject: GoldSubject): string => {
     if (subject.data.subject === 'work') return 'works';
     return Object.keys(subject.data.kinds ?? {}).some((kind) => report.liveKinds.place.has(kind)) ? groups[0]! : groups[1]!;

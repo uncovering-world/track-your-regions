@@ -328,7 +328,7 @@ const selectorSchema = z.strictObject({
   outcome: z.array(z.enum(DIFFERENCES)).min(1),
   /** one of the subject's kinds, or for a kind's own field the kind it is stated under */
   kinds: z.array(z.string().regex(SLUG)).min(1).optional(),
-  /** a subject the product has a kind for (true), or one of proposed kinds only (false) */
+  /** a subject the product has a kind for (true), or one filed under no live kind (false) */
   live: z.boolean().optional(),
   sort: z.enum(['place', 'work']).optional(),
   /** words the gold's or the catalogue's side of the difference holds */

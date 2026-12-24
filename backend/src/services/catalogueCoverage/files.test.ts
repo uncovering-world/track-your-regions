@@ -177,7 +177,7 @@ describe('the judgement ledger', () => {
       'judgements.jsonl line 1: moray names no kind: a gap is an entry and the live kind that does not offer it',
     ]);
     expect(problemsOf(files({ judgements: [judgement({ kind: 'markets' })] }))).toEqual([
-      'judgements.jsonl line 1: moray is judged under markets, which is only proposed: a gap is a live kind\'s',
+      'judgements.jsonl line 1: moray is judged under markets, which is proposed: a gap is a live kind\'s',
     ]);
     expect(problemsOf(files({ judgements: [judgement({ kind: 'world-heritage' })] }))).toEqual([
       'judgements.jsonl line 1: moray is not filed under world-heritage',
@@ -438,6 +438,15 @@ describe('the register', () => {
       `kinds.jsonl line 1: ${KINDS[0].slug} is live and says how it would be built: waits_for, pipeline and covered_by are a proposed kind's`,
       'kinds.jsonl line 4: regional-food holds a food and names no issue it waits_for: no kind of what is neither a place nor a work is built yet',
       'kinds.jsonl line 3: markets is covered_by bazaars, which is not in the register',
+    ]);
+  });
+
+  it('takes a declined kind, and refuses one that says how or by which issue it would be built (ADR-0319)', () => {
+    const declined = (over: object) => files({ kinds: [...KINDS.slice(0, 2), { ...KINDS[2], status: 'declined', ...over }, ...KINDS.slice(3)] });
+    expect(problemsOf(declined({ issue: null }))).toEqual([]);
+    expect(problemsOf(declined({ issue: 2016, pipeline: 'place-pass' }))).toEqual([
+      "kinds.jsonl line 3: markets is declined and says how it would be built: waits_for, pipeline and covered_by are a proposed kind's",
+      'kinds.jsonl line 3: markets is declined and names #2016: no issue builds a kind the product will not have',
     ]);
   });
 

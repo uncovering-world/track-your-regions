@@ -18,6 +18,7 @@ const VERDICT_WORDS: Record<Verdict, string> = {
   same_spot: 'something else at its spot',
   missing_live: 'absent, kind exists',
   missing_proposed: 'absent, kind proposed',
+  declined: 'of a kind the product will not have',
   unsorted: 'absent, not sorted',
   tail: 'in the list\'s tail, beyond what the map shows of its kind and type',
 };
@@ -38,10 +39,10 @@ function tailLine(report: CoverageReport, regionSlug: string): string {
 function regionLines(report: CoverageReport): string[] {
   const lines = ['By region', ''];
   for (const region of report.regions) {
-    const demanded = region.total - region.counts.tail;
+    const demanded = region.total - region.counts.tail - region.counts.declined;
     lines.push(`${region.name}, ${region.country} (surveyed ${region.surveyed}): ${region.total} expected, ${demanded} demanded, `
       + `${region.counts.offered} offered (${share(region.counts.offered, demanded)})`);
-    for (const verdict of ['shadowed', 'held', 'same_spot', 'missing_live', 'missing_proposed', 'unsorted'] as const) {
+    for (const verdict of ['shadowed', 'held', 'same_spot', 'missing_live', 'missing_proposed', 'unsorted', 'declined'] as const) {
       if (region.counts[verdict] > 0) lines.push(`    ${String(region.counts[verdict]).padStart(4)}  ${VERDICT_WORDS[verdict]}`);
     }
     if (region.counts.tail > 0) lines.push(tailLine(report, region.slug));

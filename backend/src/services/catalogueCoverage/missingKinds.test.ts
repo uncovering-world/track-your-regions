@@ -60,6 +60,15 @@ describe('the order of the missing kinds', () => {
   });
 });
 
+describe('a kind the product will not have (ADR-0319)', () => {
+  it('stands off the order with its reason, and passes nobody', () => {
+    const kinds = [kind('restaurants', { status: 'declined' }), kind('cafes')];
+    const { ranked, leftOff } = rankMissingKinds({ kinds, expectations: lists({ slug: 'restaurants', demand: 30 }, { slug: 'cafes', demand: 4 }) });
+    expect(ranked.map(row => row.kind.slug)).toEqual(['cafes']);
+    expect(leftOff.map(row => [row.kind.slug, row.entries, row.reason])).toEqual([['restaurants', 30, 'declined: the product will not have it']]);
+  });
+});
+
 describe('the committed file', () => {
   const kinds = [kind('food', { form: 'food', waits_for: 1676, issue: 1677 }), kind('markets', { name: 'Markets | bazaars' })];
   const expectations = lists({ slug: 'food', demand: 9 }, { slug: 'markets', demand: 4 });

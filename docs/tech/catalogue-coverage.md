@@ -47,7 +47,7 @@ kind like any other and has its own record.
 | `name` | The kind's name as a person reads it |
 | `form` | What a member of the kind is: `place`, `work` (an object shown inside a venue), `food`, `drink`, `event`, `route`, `activity`, `title`, `person`, `species`, `object`, `sound` |
 | `definition` | One sentence: what a traveller files under this kind |
-| `status` | `live` when the product has the kind, `proposed` when the record is all there is |
+| `status` | `live` when the product has the kind, `proposed` when the record is all there is, `declined` when the product will not have it ([ADR-0319](../decisions/0319-the-register-names-the-kinds-the-product-will-not-have.md)): its entries stay on the lists, and it names no issue |
 | `experience_kind_id` | The `experience_kinds` row of a live kind of place; `null` otherwise |
 | `issue` | The issue that owns building the kind, or `null` |
 | `vision` | The heading that describes the kind in `docs/vision/PROPOSED-EXPERIENCE-CATEGORIES.md`, or `null` |
@@ -359,8 +359,8 @@ one place that applies the rule, over the lists and the register alone:
 2. **Reuse second.** Among kinds within 10 % of each other, one with a `pipeline` goes before one
    without. Parks & gardens (283 entries) stands ahead of Historic hotels, cafes & restaurants (309).
    The 10 % are taken from the first kind of the group.
-3. **Left off**, with the reason: a kind fewer than three regions ask for, and one another kind
-   covers.
+3. **Left off**, with the reason: a kind the product will not have, one fewer than three regions
+   ask for, and one another kind covers.
 
 A kind that waits for something keeps its place and names the issue it waits for. The sentence above
 the table says which kind is the next that can be built: the first that waits for nothing.
@@ -530,7 +530,8 @@ ten better-named temples within 10 km of it.
 | shadowed | A kind admits it, a curator has passed it, and the kind crowds it out of its city: ten better-known places of its kind and type stand within 10 km (ADR-0172), or a curator keeps it in the shadow (ADR-0180), so no list, map or count holds it, and search and its card still find it. A crowded place still waiting for a curator reads `held` |
 | held | The catalogue holds it and a reader does not: it waits for a curator, was refused, or no longer stands |
 | unsorted | Absent, and filed under no kind yet |
-| missing, kind proposed | Absent, and every kind it is filed under is only proposed |
+| declined | Absent, and every kind it is filed under is one the product will not have (ADR-0319). It is counted, never missed, and stays out of what the region demands |
+| missing, kind proposed | Absent, no kind it is filed under exists, and at least one is proposed |
 | something else at its spot | Absent by identifier from a kind that exists, while an offered place stands within `SAME_SPOT_METRES` of it |
 | missing, kind exists | Absent, a kind it is filed under exists, and nothing stands at its spot |
 
