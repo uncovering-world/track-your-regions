@@ -640,6 +640,20 @@ describe('typeToday', () => {
       held([CHURCH, MOSQUE, ORTHODOX_CHURCH], [CHURCH, ORTHODOX_CHURCH]), trees)).toBe('church');
   });
 
+  it('calls a church a cathedral where its name does (ADR-0318)', () => {
+    const former = (name: string, now = ORTHODOX_CHURCH) =>
+      typeToday([CATHEDRAL, now], 'cathedral', held([CATHEDRAL, now], [now]), trees, [], name);
+    expect(former('Peter and Paul Cathedral')).toBe('cathedral');
+    expect(former('Garðar Cathedral ruins', CHURCH)).toBe('cathedral');
+    expect(former('Westminster Abbey', CHURCH)).toBe('church');
+    // Q129846, St Basil's: Wikidata states an Orthodox church and no cathedral, ended or not.
+    expect(typeToday([ORTHODOX_CHURCH], 'church', held([ORTHODOX_CHURCH]), trees, [], "St. Basil's Cathedral")).toBe('cathedral');
+    expect(typeToday([ORTHODOX_CHURCH], 'church', undefined, trees, [], "St. Basil's Cathedral")).toBe('cathedral');
+    // Another faith's building is that faith's, whatever it is called.
+    expect(typeToday([MOSQUE], 'mosque', held([MOSQUE]), trees, [], 'Moscow Cathedral Mosque')).toBe('mosque');
+    expect(former('Saint Sophia Cathedral', MOSQUE)).toBe('mosque');
+  });
+
   it('calls Hagia Sophia a mosque, its best-rank classes the mosque and the museum that hold', () => {
     // Q12506: a mosque since 2020 and a museum since 2024, at preferred rank.
     expect(typeToday([MOSQUE, MUSEUM], 'mosque', held([MOSQUE, MUSEUM]), trees)).toBe('mosque');

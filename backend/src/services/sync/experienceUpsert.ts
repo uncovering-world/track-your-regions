@@ -93,7 +93,7 @@ import { previewMakers, reportedMakers, writeUpsertMakers, type UpsertedPlace } 
 import type { Maker } from '@tyr/shared/makers';
 import {
   computeChangeSet, keptByTheGate, nothingProposed, passesAsUnseen,
-  type BoundarySnapshot, type ChangeSetResult, type ExperienceSnapshot, type RefusedValues,
+  type BoundarySnapshot, type ChangeSetResult, type ExperienceSnapshot, type RefusedValues, type TypeVocabulary,
 } from './changeSet.js';
 import { tidiedParams } from './upsertParamsTidy.js';
 import { shortMovePasses } from './shortMovePasses.js';
@@ -140,7 +140,7 @@ export interface ExperienceUpsertParams {
    * stored type was (`type-outside-vocabulary`, ADR-0135; `type-within-vocabulary`, ADR-0193).
    * Absent, a type is held as any change is.
    */
-  typeVocabulary?: readonly string[];
+  typeVocabulary?: TypeVocabulary;
   tags: string[];
   /** The record's coordinate, both null on a record that reports none (`ProcessedExperience.lat`, #3068). */
   lon: number | null;

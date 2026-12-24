@@ -74,7 +74,7 @@ export interface ExperienceSnapshot {
    * the gate (`type-outside-vocabulary`, `type-within-vocabulary`). Absent on a stored row, and
    * from a source whose kind declares none.
    */
-  typeVocabulary?: readonly string[];
+  typeVocabulary?: TypeVocabulary;
   imageUrl: string | null;
   metadata: Record<string, unknown> | null;
   /**
@@ -89,6 +89,9 @@ export interface ExperienceSnapshot {
    */
   refused?: RefusedValues | null;
 }
+
+/** The words a kind files its places under. `null` stands among them where no type is an answer of the kind's rule too (ADR-0318). */
+export type TypeVocabulary = readonly (string | null)[];
 
 /** What a curator refused of a place's own fields: the value, by the field as the diff names it. */
 export type RefusedValues = Readonly<Record<string, unknown>>;
@@ -691,13 +694,14 @@ function nameLocalChanges(
  * The class a type passes the gate as, where the kind declares a vocabulary
  * and the incoming type is a word of it: `type-outside-vocabulary` where the
  * stored type is none or no word of it (ADR-0135), `type-within-vocabulary`
- * where it moves from one word to another (ADR-0193). Null otherwise: a kind
- * with no vocabulary, or a record that proposes no type or a word outside it.
+ * where it moves from one word to another (ADR-0193). No type passes the same
+ * way where the kind's vocabulary holds `null` (ADR-0318). Null otherwise: a
+ * kind with no vocabulary, or a type, or none, that is not in it.
  * The run's record of a put-back's type reads the same rule (`recordPutBackTypes`).
  */
-export function typePass(stored: string | null, incoming: string | null, vocabulary: readonly string[] | undefined): GatePass | null {
-  if (!vocabulary || incoming === null || !vocabulary.includes(incoming)) return null;
-  return stored === null || !vocabulary.includes(stored) ? 'type-outside-vocabulary' : 'type-within-vocabulary';
+export function typePass(stored: string | null, incoming: string | null, vocabulary: TypeVocabulary | undefined): GatePass | null {
+  if (!vocabulary?.includes(incoming)) return null;
+  return vocabulary.includes(stored) ? 'type-within-vocabulary' : 'type-outside-vocabulary';
 }
 
 /**
@@ -708,7 +712,8 @@ export function typePass(stored: string | null, incoming: string | null, vocabul
  * A subtitle replaced or removed stays a question. A type its kind's vocabulary
  * has no word for, or none, replaced by one it has, is written past the gate
  * the same way (ADR-0135), and so is a type moved inside the vocabulary
- * (ADR-0193).
+ * (ADR-0193), or taken off where the kind counts none among its answers
+ * (ADR-0318).
  * A name, subtitle or description rewritten only in its typesetting passes as
  * `typography` (ADR-0139).
  */

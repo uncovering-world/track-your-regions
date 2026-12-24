@@ -58,6 +58,15 @@ describe('a type outside the kind\'s vocabulary (#1807)', () => {
       .heldFields.map(f => f.field)).toEqual(['type']);
   });
 
+  it('writes no type past the gate only where the kind counts none among its answers (ADR-0318)', () => {
+    // The Beatles Ashram, once a chapel: a place of worship no word of the kind fits.
+    const untyped = (typeVocabulary: readonly (string | null)[]) =>
+      computeChangeSet(snapshot({ type: 'chapel' }), snapshot({ type: null, typeVocabulary }), [], HELD);
+    expect(untyped(['church', 'chapel', null]).changedFields.map(f => [f.field, f.held, f.passedTheGate]))
+      .toEqual([['type', false, 'type-within-vocabulary']]);
+    expect(untyped(['church', 'chapel']).heldFields.map(f => f.field)).toEqual(['type']);
+  });
+
   it("keeps a curator's claim on a type outside the vocabulary", () => {
     const result = computeChangeSet(snapshot(), snapshot({ type: 'arch', typeVocabulary: MONUMENTS }), ['type'], HELD);
     expect(result.curatedConflicts.map(f => [f.field, f.passedTheGate])).toEqual([['type', undefined]]);

@@ -63,11 +63,16 @@ import { attachMakers, worksBeside } from './places/attachMakers.js';
 import { worldHistory } from './places/worldMemory.js';
 import { typeOf, typeToday, worshipVerdict } from './worship/worshipTest.js';
 import type { WorshipTrees } from './worship/classes.js';
+import { typeValues } from '@tyr/shared/placeTypes';
+import type { TypeVocabulary } from './changeSet.js';
 import { worshipUses } from './worship/uses.js';
 
 export const WORSHIP_SOURCE_ID = 4;
 
 const LOG_PREFIX = '[Worship Sync]';
+/** The words of the kind, and none for a place of worship no word fits: a new type passes the gate (ADR-0318). */
+const WORDS = typeValues('places-of-worship');
+const TYPES: TypeVocabulary = [...WORDS, null];
 
 /**
  * Places of worship in the surroundings tier (ADR-0171, #2178): every item of the
@@ -280,7 +285,9 @@ async function fetchWorshipItems(
   // the Lala Mustafa Pasha Mosque, a cathedral until 1571, is a mosque.
   const standing = await fetchStandingFacts(sparql, items.map((place) => place.qid));
   const { trees, facts } = shareOf(gathered, WORSHIP_KIND);
-  for (const place of items) place.type = typeToday(place.classes, place.type, standing.get(place.qid), trees, facts.get(place.qid)?.religions);
+  for (const place of items) {
+    place.type = typeToday(place.classes, place.type, standing.get(place.qid), trees, facts.get(place.qid)?.religions, place.label);
+  }
   // A place Wikidata says was never built is refused whichever door or tier admitted it (#2259);
   // one that stood and went is not: its periods say it ended (#2649).
   await refuseNeverBuilt(items, filtered, standing, { id: (place) => place.qid, name: (place) => place.label, type: (place) => place.type }, LOG_PREFIX);
@@ -333,7 +340,7 @@ async function fetchWorshipItems(
   // own: either one on the subset leaves what the subset does not hold unread.
   const { sparql: placesDoor } = await gather(progress);
   const unread = readsSubset(sparql) || readsSubset(placesDoor) ? await unreadOnSubset(WORSHIP_SOURCE_ID) : undefined;
-  return { items, fetchedCount: fetched, filtered, refusedContents, withdrawalSkippedReason, unread, ...(spareTier ? { spareTier } : {}) };
+  return { items, fetchedCount: fetched, filtered, typeVocabulary: WORDS, refusedContents, withdrawalSkippedReason, unread, ...(spareTier ? { spareTier } : {}) };
 }
 
 // =============================================================================
@@ -377,6 +384,7 @@ async function processPlace(
     subtitle: place.description,
     description: null,
     type: place.type,
+    typeVocabulary: TYPES,
     tags: place.type ? ['worship', place.type] : ['worship'],
     lon: place.lon,
     lat: place.lat,
