@@ -46,8 +46,8 @@ function makeRes() {
 }
 
 /** The local strategy's verdict, as passport hands it to the handler's callback. */
-function strategyAnswers(user: Express.User | false): void {
-  mocked(passport.authenticate).mockImplementation((_name: string, _opts: unknown, callback: (err: null, u: unknown) => void) => () => callback(null, user));
+function strategyAnswers(user: Express.User | false, checked: object = { verifiedHash: 'hash' }): void {
+  mocked(passport.authenticate).mockImplementation((_name: string, _opts: unknown, callback: (err: null, u: unknown, c: object) => void) => () => callback(null, user, checked));
 }
 
 const LOGIN = { body: { email: 'traveller@example.org', password: 'long enough' } };
@@ -69,11 +69,33 @@ describe('login', () => {
 });
 
 describe('a sign-in whose session could not start', () => {
+  it('is answered as a wrong password is where the password was changed since, and says nothing of a deletion', async () => {
+    strategyAnswers({ id: 7 } as Express.User);
+    mocked(findUserById).mockResolvedValue({ id: 7 });
+    mocked(generateTokenPair).mockResolvedValue(null);
+    mocked(getPasswordHash).mockResolvedValue('another hash');
+    const res = makeRes();
+    await answerRoute(postLogin, { ...LOGIN }, res);
+    expect(generateTokenPair).toHaveBeenCalledWith({ id: 7 }, 'hash', expect.any(Number));
+    expect(res.status).toHaveBeenCalledWith(401);
+    expect(res.json).toHaveBeenCalledWith({ error: 'Invalid email or password' });
+    expect(waitingAccount).not.toHaveBeenCalled();
+  });
+
+  it('is not tried where the strategy named no hash for the session to ask for', async () => {
+    strategyAnswers({ id: 7 } as Express.User, {});
+    const res = makeRes();
+    await answerRoute(postLogin, { ...LOGIN }, res);
+    expect(res.status).toHaveBeenCalledWith(401);
+    expect(generateTokenPair).not.toHaveBeenCalled();
+  });
+
   it('answers that the account changed where it no longer waits to be erased either', async () => {
     strategyAnswers({ id: 7 } as Express.User);
     mocked(findUserById).mockResolvedValue({ id: 7, emailVerified: true, authProvider: 'local' });
     mocked(generateTokenPair).mockResolvedValue(null);
     mocked(waitingAccount).mockResolvedValue(null);
+    mocked(getPasswordHash).mockResolvedValue('hash');
     const res = makeRes();
     await answerRoute(postLogin, { ...LOGIN }, res);
     expect(res.status).toHaveBeenCalledWith(409);

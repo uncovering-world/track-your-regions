@@ -59,9 +59,8 @@ export async function finishSignUpByLink(
   if (await signUpLinkEmail(token).catch(stop) === null) throw deadLink('SIGN_UP_LINK_DEAD');
   await refuseBreached(password);
 
-  const finished = await hashPassword(password)
-    .then(passwordHash => finishSignUp({ token, displayName, passwordHash }))
-    .catch(stop);
+  const passwordHash = await hashPassword(password).catch(stop);
+  const finished = await finishSignUp({ token, displayName, passwordHash }).catch(stop);
   if ('refused' in finished) {
     throw finished.refused === 'dead link'
       ? deadLink('SIGN_UP_LINK_DEAD')
@@ -69,7 +68,7 @@ export async function finishSignUpByLink(
   }
 
   const notSignedIn = 'Your account is made, but we could not sign you in. Sign in with your new password.';
-  const session = await startSession(finished.user, res, Date.now() / 1000)
+  const session = await startSession(finished.user, res, { signedInAt: Date.now() / 1000, verifiedHash: passwordHash })
     .catch(failed('Signing in after a sign-up failed', notSignedIn));
   if (!session) throw failure(notSignedIn, 500);
   return session;

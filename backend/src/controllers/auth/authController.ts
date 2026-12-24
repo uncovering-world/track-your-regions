@@ -30,8 +30,9 @@ import {
   updatePasswordHash,
   blacklistAccessToken,
 } from '../../services/authService.js';
+import type { CheckedPassword } from '../../auth/strategies/local.js';
 import type { changePasswordSchema, exchangeCodeSchema, loginSchema } from '../../types/auth.js';
-import { refuseBreached } from './refusals.js';
+import { refuseBreached, wrongCredentials } from './refusals.js';
 import { authCodes, clearRefreshCookie, getRefreshToken, setRefreshCookie } from './sessionTokens.js';
 import { answerSignIn } from './signIn.js';
 import { loggedError } from '../../middleware/loggedError.js';
@@ -52,9 +53,11 @@ export async function login(
   // The local strategy reads the body passport sees; the schema has already
   // held it to an email and a password.
   let user: Express.User | false;
+  let verifiedHash: string | null = null;
   try {
     user = await new Promise<Express.User | false>((resolve, reject) => {
-      passport.authenticate('local', { session: false }, (err: Error | null, found: Express.User | false) => {
+      passport.authenticate('local', { session: false }, (err: Error | null, found: Express.User | false, checked?: Partial<CheckedPassword>) => {
+        verifiedHash = checked?.verifiedHash ?? null;
         if (err) reject(err);
         else resolve(found);
       })(req, res, reject);
@@ -66,7 +69,8 @@ export async function login(
 
   // The strategy says the same of every refusal, so as not to tell which
   // part was wrong; a fixed sentence keeps it that way whatever it passes.
-  if (!user) throw createError('Invalid email or password', 401);
+  // It names the hash of every password it takes: without one the session would ask for none.
+  if (!user || verifiedHash === null) throw wrongCredentials();
 
   const fullUser = await findUserById(user.id).catch((error: unknown) => {
     console.error('Login error:', loggedError(error));
@@ -74,7 +78,7 @@ export async function login(
   });
   if (!fullUser) throw failure('User not found', 500);
 
-  return answerSignIn(fullUser, res, Date.now() / 1000);
+  return answerSignIn(fullUser, res, { signedInAt: Date.now() / 1000, verifiedHash });
 }
 
 // =============================================================================
@@ -193,8 +197,8 @@ export async function changePassword(
 
   await refuseBreached(newPassword);
 
+  const newHash = await hashPassword(newPassword).catch(changeFailed);
   try {
-    const newHash = await hashPassword(newPassword);
     await updatePasswordHash(userId, newHash);
 
     // Revoke all refresh tokens (forces re-login on all devices)
@@ -207,8 +211,8 @@ export async function changePassword(
   const user = await findUserById(userId).catch(changeFailed);
   if (!user) throw failure('User not found', 500);
 
-  const tokens = await generateTokenPair(user).catch(changeFailed);
-  // The account was asked to be deleted meanwhile, which ended this session too.
+  const tokens = await generateTokenPair(user, newHash).catch(changeFailed);
+  // The account was asked to be deleted meanwhile, or its password changed again, which ended this session too.
   if (!tokens) throw createError('Invalid or expired token', 401);
   setRefreshCookie(res, tokens.refreshToken);
   return {
@@ -243,6 +247,6 @@ export async function exchangeCode(
   });
   if (!signIn || !user) throw createError('Invalid or expired authorization code', 401);
 
-  const answer = await answerSignIn(user, res, signIn.signedInAt);
+  const answer = await answerSignIn(user, res, { signedInAt: signIn.signedInAt, verifiedHash: null });
   return 'accessToken' in answer ? { accessToken: answer.accessToken } : answer;
 }
