@@ -15,7 +15,7 @@ import { TEXT_SOURCES } from '@tyr/shared/textCredits';
 import { CLOSURE_REASONS, DATE_SPANS, LINK_ENDINGS, LISTING_ENDINGS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
 import { ImageCredit, ListedImageCredit } from './imageCredit.js';
 import {
-  CommemoratedSubject, InscriptionTyped, ListedPersonPortrait, MarkedLife, PersonKnownWorldwide, PersonPortrait, PlaceMaker,
+  CommemoratedSubject, InscriptionTyped, ListedPersonPortrait, MarkedLife, PersonKnownWorldwide, PersonPortrait, PlaceMaker, PortraitChoice,
 } from './placePeople.js';
 import { ListedKind, PlaceKind } from './placeKind.js';
 import { PlaceAddress } from './placeAddress.js';
@@ -589,6 +589,9 @@ export const ExperienceDetail = z.strictObject({
     .describe('The year UNESCO inscribed the site, off its World Heritage membership: null for a site no membership holds, one a curator judged former (delisted), or one refused (#2068).'),
   commemorates: z.array(CommemoratedSubject.extend({
     portrait: PersonPortrait.optional().describe('Beside `acts`: the person\'s portrait. Absent where they have none.'),
+    portrait_choice: PortraitChoice.optional().describe(
+      'Beside `acts`, and only to a curator whose scope reaches the place: that a curator chose the portrait, or that there is none.',
+    ),
   })).describe(
     'Whom or what the place commemorates, off its subject line (#2144, #2650): the Lincoln Memorial names Abraham'
     + ' Lincoln. Empty where the runs of Public art and Monuments & memorials name nobody.',

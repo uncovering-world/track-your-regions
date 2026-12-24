@@ -2318,6 +2318,7 @@ export const CuratorActivityEntryAction = {
   past_position_changed: 'past_position_changed',
   ruin_changed: 'ruin_changed',
   worship_changed: 'worship_changed',
+  portrait_changed: 'portrait_changed',
 } as const;
 
 /**
@@ -6525,6 +6526,7 @@ export const GetAdminCuratorsByUserIdActivityAction = {
   past_position_changed: 'past_position_changed',
   ruin_changed: 'ruin_changed',
   worship_changed: 'worship_changed',
+  portrait_changed: 'portrait_changed',
 } as const;
 
 export type GetAdminCurationActivityParams = {
@@ -6622,6 +6624,7 @@ export const GetAdminCurationActivityAction = {
   past_position_changed: 'past_position_changed',
   ruin_changed: 'ruin_changed',
   worship_changed: 'worship_changed',
+  portrait_changed: 'portrait_changed',
 } as const;
 
 export type GetAdminUsersSearchParams = {

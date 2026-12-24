@@ -2593,7 +2593,7 @@ export interface ListedImageCredit {
  * A famous person's portrait as a region's list sends it: its credit without the file page a reader derives (#657).
  */
 export interface ListedPersonPortrait {
-  /** A file on Wikimedia Commons, which the person's Wikidata item states as their image. */
+  /** A file on Wikimedia Commons: the image the person's Wikidata item states, or another a curator chose (ADR-0316). */
   image_url: string;
   image_credit: ListedImageCredit;
 }
@@ -4280,9 +4280,29 @@ export const ExperienceDetailCommemoratesItemActsItem = {
  * A famous person's portrait (ADR-0313): the person's own picture and not a place's, so the same one at each of their places.
  */
 export interface PersonPortrait {
-  /** A file on Wikimedia Commons, which the person's Wikidata item states as their image. */
+  /** A file on Wikimedia Commons: the image the person's Wikidata item states, or another a curator chose (ADR-0316). */
   image_url: string;
   image_credit: ImageCredit;
+}
+
+/**
+ * The place it was chosen from, by the name it has now: the one that stayed, where that place was merged into another. Null where it was deleted since.
+ */
+export type PortraitChoicePlace = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+} | null;
+
+/**
+ * A curator chose the person's portrait, or that they are shown with none (ADR-0316). No run changes it.
+ */
+export interface PortraitChoice {
+  /** The place it was chosen from, by the name it has now: the one that stayed, where that place was merged into another. Null where it was deleted since. */
+  place: PortraitChoicePlace;
 }
 
 export type ExperienceDetailCommemoratesItem = {
@@ -4319,6 +4339,8 @@ export type ExperienceDetailCommemoratesItem = {
   until_year?: number;
   /** Beside `acts`: the person's portrait. Absent where they have none. */
   portrait?: PersonPortrait;
+  /** Beside `acts`, and only to a curator whose scope reaches the place: that a curator chose the portrait, or that there is none. */
+  portrait_choice?: PortraitChoice;
 };
 
 export type ExperienceDetailSourceMembership = typeof ExperienceDetailSourceMembership[keyof typeof ExperienceDetailSourceMembership];
@@ -6191,6 +6213,7 @@ export const CurationLogEntryAction = {
   past_position_changed: 'past_position_changed',
   ruin_changed: 'ruin_changed',
   worship_changed: 'worship_changed',
+  portrait_changed: 'portrait_changed',
 } as const;
 
 /**
@@ -14783,6 +14806,27 @@ export interface BorderAnswered {
   answer: BorderAnsweredAnswer;
 }
 
+export type PersonPortraitBody = {
+  show: 'picture';
+  /** @maxLength 2000 */
+  imageUrl: string;
+} | {
+  show: 'none';
+} | {
+  show: 'wikidata';
+};
+
+/**
+ * What a curator's choice of a famous person's portrait did (ADR-0316).
+ */
+export interface PersonPortraitResult {
+  success: true;
+  /** The person's Wikidata item. */
+  item: string;
+  /** What readers see of the person now, at each of their places. Null where they are shown with their initials: a curator said so, or the portrait is Wikidata's again and the copy held of it states none. */
+  portrait: PersonPortrait | null;
+}
+
 /**
  * One place found by name.
  */
@@ -23032,6 +23076,48 @@ return apiFetch<BorderAnswered>(getPostExperiencesByIdBorderAskUrl(id),
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(borderAnswerBody)
+  }
+);}
+
+
+
+export const getPutExperiencesByIdPeopleByItemPortraitUrl = (id: number,
+    item: string,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/people/${encodeURIComponent(String(item))}/portrait`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Choose a famous person's portrait, or none, or give it back to Wikidata, at every place of theirs
+ */
+export const putExperiencesByIdPeopleByItemPortrait = async (id: number,
+    item: string,
+    personPortraitBody: PersonPortraitBody, options?: Parameters<typeof apiFetch>[1]): Promise<PersonPortraitResult> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<PersonPortraitResult>(getPutExperiencesByIdPeopleByItemPortraitUrl(id,item),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(personPortraitBody)
   }
 );}
 

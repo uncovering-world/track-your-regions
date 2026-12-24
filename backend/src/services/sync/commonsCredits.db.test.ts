@@ -7,12 +7,12 @@
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('./imageCredit.js', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('./imageCredit.js')>()), askCommonsCredits: vi.fn(),
+  ...(await importOriginal<typeof import('./imageCredit.js')>()), askCommonsCredits: vi.fn(), creditForOneImage: vi.fn(),
 }));
 
 import { pool } from '../../db/index.js';
-import { creditsForRun, CREDITS_RENEWED_PER_RUN, CREDIT_KEPT_DAYS } from './commonsCredits.js';
-import { askCommonsCredits, type ImageCredit } from './imageCredit.js';
+import { creditForSave, creditsForRun, CREDITS_RENEWED_PER_RUN, CREDIT_KEPT_DAYS } from './commonsCredits.js';
+import { askCommonsCredits, creditForOneImage, creditOnFilePage, type ImageCredit } from './imageCredit.js';
 import { makeProgress } from './syncOrchestrator.fixtures.js';
 
 const at = (file: string) => `http://commons.wikimedia.org/wiki/Special:FilePath/${file}`;
@@ -38,6 +38,7 @@ const ageBy = (url: string, days: number) => pool.query(
 beforeEach(async () => {
   await pool.query('DELETE FROM workbench.commons_credits');
   door.mockReset();
+  vi.mocked(creditForOneImage).mockReset();
   vi.spyOn(console, 'log').mockImplementation(() => undefined);
 });
 
@@ -105,5 +106,38 @@ describe('who took a run\'s pictures', () => {
     await creditsForRun(files.slice(0, 1), run);
     await creditsForRun(files.slice(1), run);
     expect(asked().map(urls => urls.length)).toEqual([1, CREDITS_RENEWED_PER_RUN - 1]);
+  });
+});
+
+describe('whose the picture is that a curator saves (ADR-0316)', () => {
+  const one = vi.mocked(creditForOneImage);
+
+  it('is what was read before, with Commons not asked', async () => {
+    commonsSays({ [FINCA]: by('Lisa Brown') });
+    await creditsForRun([FINCA], makeProgress({}));
+    expect(await creditForSave(FINCA)).toEqual(by('Lisa Brown'));
+    expect(one).not.toHaveBeenCalled();
+  });
+
+  it('is asked of Commons once and kept for the next run and the next save', async () => {
+    one.mockResolvedValue(by('Lisa Brown'));
+    expect(await creditForSave(FINCA)).toEqual(by('Lisa Brown'));
+    expect(await creditForSave(FINCA)).toEqual(by('Lisa Brown'));
+    expect(one).toHaveBeenCalledTimes(1);
+    commonsSays({});
+    await creditsForRun([FINCA], makeProgress({}));
+    expect(asked()).toEqual([[]]);
+  });
+
+  it('is the file\'s own page while Commons is silent, which is not kept as an answer', async () => {
+    one.mockResolvedValue(null);
+    expect(await creditForSave(FINCA)).toEqual(creditOnFilePage(FINCA));
+    one.mockResolvedValue(by('Lisa Brown'));
+    expect(await creditForSave(FINCA)).toEqual(by('Lisa Brown'));
+  });
+
+  it('is the file\'s own page where Commons states neither an author nor a licence', async () => {
+    one.mockResolvedValue({ author: null, license: null, licenseUrl: null, detailsUrl: null });
+    expect(await creditForSave(FINCA)).toEqual(creditOnFilePage(FINCA));
   });
 });

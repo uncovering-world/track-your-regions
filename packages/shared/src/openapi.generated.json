@@ -7609,7 +7609,8 @@
                 "border_answered",
                 "past_position_changed",
                 "ruin_changed",
-                "worship_changed"
+                "worship_changed",
+                "portrait_changed"
               ]
             }
           },
@@ -7793,7 +7794,8 @@
                 "border_answered",
                 "past_position_changed",
                 "ruin_changed",
-                "worship_changed"
+                "worship_changed",
+                "portrait_changed"
               ]
             }
           },
@@ -20121,6 +20123,76 @@
         }
       }
     },
+    "/api/experiences/{id}/people/{item}/portrait": {
+      "put": {
+        "operationId": "putExperiencesByIdPeopleByItemPortrait",
+        "summary": "Choose a famous person's portrait, or none, or give it back to Wikidata, at every place of theirs",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "item",
+            "schema": {
+              "type": "string",
+              "maxLength": 16,
+              "pattern": "^Q[1-9]\\d*$"
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonPortraitBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonPortraitResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/geocode/search": {
       "get": {
         "operationId": "getGeocodeSearch",
@@ -27978,7 +28050,8 @@
               "border_answered",
               "past_position_changed",
               "ruin_changed",
-              "worship_changed"
+              "worship_changed",
+              "portrait_changed"
             ]
           },
           "region_id": {
@@ -28322,7 +28395,8 @@
               "border_answered",
               "past_position_changed",
               "ruin_changed",
-              "worship_changed"
+              "worship_changed",
+              "portrait_changed"
             ]
           },
           "created_at": {
@@ -32502,6 +32576,10 @@
                 "portrait": {
                   "description": "Beside `acts`: the person's portrait. Absent where they have none.",
                   "$ref": "#/components/schemas/PersonPortrait"
+                },
+                "portrait_choice": {
+                  "description": "Beside `acts`, and only to a curator whose scope reaches the place: that a curator chose the portrait, or that there is none.",
+                  "$ref": "#/components/schemas/PortraitChoice"
                 }
               },
               "required": [
@@ -39368,7 +39446,7 @@
         "properties": {
           "image_url": {
             "type": "string",
-            "description": "A file on Wikimedia Commons, which the person's Wikidata item states as their image."
+            "description": "A file on Wikimedia Commons: the image the person's Wikidata item states, or another a curator chose (ADR-0316)."
           },
           "image_credit": {
             "$ref": "#/components/schemas/ListedImageCredit"
@@ -44989,7 +45067,7 @@
         "properties": {
           "image_url": {
             "type": "string",
-            "description": "A file on Wikimedia Commons, which the person's Wikidata item states as their image."
+            "description": "A file on Wikimedia Commons: the image the person's Wikidata item states, or another a curator chose (ADR-0316)."
           },
           "image_credit": {
             "$ref": "#/components/schemas/ImageCredit"
@@ -45001,6 +45079,86 @@
         ],
         "additionalProperties": false,
         "description": "A famous person's portrait (ADR-0313): the person's own picture and not a place's, so the same one at each of their places."
+      },
+      "PersonPortraitBody": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "show": {
+                "type": "string",
+                "const": "picture"
+              },
+              "imageUrl": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "show",
+              "imageUrl"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "show": {
+                "type": "string",
+                "const": "none"
+              }
+            },
+            "required": [
+              "show"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "show": {
+                "type": "string",
+                "const": "wikidata"
+              }
+            },
+            "required": [
+              "show"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "type": "object"
+      },
+      "PersonPortraitResult": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true
+          },
+          "item": {
+            "type": "string",
+            "description": "The person's Wikidata item."
+          },
+          "portrait": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PersonPortrait"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What readers see of the person now, at each of their places. Null where they are shown with their initials: a curator said so, or the portrait is Wikidata's again and the copy held of it states none."
+          }
+        },
+        "required": [
+          "success",
+          "item",
+          "portrait"
+        ],
+        "additionalProperties": false,
+        "description": "What a curator's choice of a famous person's portrait did (ADR-0316)."
       },
       "PictureClassResult": {
         "type": "object",
@@ -48481,6 +48639,42 @@
         ],
         "additionalProperties": false,
         "description": "An area in one piece, in GeoJSON."
+      },
+      "PortraitChoice": {
+        "type": "object",
+        "properties": {
+          "place": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The place it was chosen from, by the name it has now: the one that stayed, where that place was merged into another. Null where it was deleted since."
+          }
+        },
+        "required": [
+          "place"
+        ],
+        "additionalProperties": false,
+        "description": "A curator chose the person's portrait, or that they are shown with none (ADR-0316). No run changes it."
       },
       "PredefinedRule": {
         "type": "object",
