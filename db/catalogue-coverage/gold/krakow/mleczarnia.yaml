@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mleczarnia
+statements:
+  name: Mleczarnia
+  shape: point
+  location: {value: {lat: 50.051361, lon: 19.943933}, source: "https://www.openstreetmap.org/node/2026934622", note: "OpenStreetMap's node of the café"}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Meiselsa 20, Kraków"
+  within: {value: kazimierz, source: "https://www.mle.pl/krakow/"}
+  founded: {from: "2000", source: "https://www.mle.pl/historia/", note: "by Ewa Mruk and Artur Witkowski"}
+  stood: {from: "1912", source: "https://pl.wikipedia.org/wiki/Ulica_Meiselsa_w_Krakowie", note: "the house"}
+  construction:
+    - {until: "1912", source: "https://pl.wikipedia.org/wiki/Ulica_Meiselsa_w_Krakowie"}
+  maker: {value: Jozue Oberleder, role: architect, source: "https://pl.wikipedia.org/wiki/Ulica_Meiselsa_w_Krakowie"}
+  use:
+    - {value: café, from: "2000", source: "https://www.mle.pl/historia/", note: "with concerts, cabaret and dancing in the cellar"}
+  access: {value: open, source: "https://www.mle.pl/krakow/", note: "every day from 10:00 until the last guest leaves; 10:00-15:00 on 24 December 2026, 10:30-22:00 on the 25th and 10:00-24:00 on the 26th"}
+  visible: something
+  website: "https://www.mle.pl/"
+  picture: "Kraków-Kazimierz pub Mleczarnia ogrodek.jpg"
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://www.mle.pl/historia/"
+  - "https://www.mle.pl/krakow/"
+  - "https://www.inyourpocket.com/poland/krakow/venues/mleczarnia"
+  - "https://pl.wikipedia.org/wiki/Ulica_Meiselsa_w_Krakowie"
+  - "https://www.openstreetmap.org/node/2026934622"
+unmodelled:
+  - fact: "The garden of the Mleczarnia café in Kraków, across the street from it, is open only in summer, 9:00-23:30"
+    class: part-state
+    missing: "a season of one part of a place"
+notes: |
+  A café of old photographs in gilt frames, worn furniture and candles in Kazimierz, with a beer garden across the street. The first furniture was lent by a dealer in antiques. The
+  name, "the dairy", was found a year after the opening, as a sign from before the war on an old door.
+  The garden is beside a place where Steven Spielberg filmed "Schindler's List". Drinks are fetched from the bar. The same people have had a second Mleczarnia in Wrocław since 2004.
+  No Wikidata item.

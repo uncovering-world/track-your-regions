@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kielbasa-van
+statements:
+  name: Kiełbaski z Niebieskiej Nyski
+  alias: [Niebieska Nyska]
+  shape: point
+  location: {value: {lat: 50.058461, lon: 19.94861}, source: "https://www.openstreetmap.org/node/2910306864", note: "OpenStreetMap's node of the stand"}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Grzegórzecka 3, Kraków"
+  founded: {from: "1991", source: "https://lovekrakow.pl/aktualnosci/przypadek-stworzyl-legende-czyli-o-kielbaskach-z-niebieskiej-nyski_4864.html", note: "by two taxi drivers, Aleksander Malik and Marek Dyląg"}
+  use:
+    - {value: sausage stand, from: "1991", source: "https://lovekrakow.pl/aktualnosci/przypadek-stworzyl-legende-czyli-o-kielbaskach-z-niebieskiej-nyski_4864.html"}
+  access: {value: open, source: "https://commons.wikimedia.org/wiki/File:2025_Kraków_Kiełbaski_z_Niebieskiej_Nyski_01.jpg", note: "Monday-Saturday 19:00-3:00, by the board on the van in a photograph of 29 December 2025; OpenStreetMap has the same hours, checked on 21 December 2026. In Your Pocket, changed on 31 March 2026, has it there every evening except Sundays, and a sausage with a roll at 15 złoty (PLN), or 20 on a page without a date"}
+  visible: something
+  picture: "Kiełbaski z rožna pod Halą Targową, 2024 (02).jpg"
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://lovekrakow.pl/aktualnosci/przypadek-stworzyl-legende-czyli-o-kielbaskach-z-niebieskiej-nyski_4864.html"
+  - "https://commons.wikimedia.org/wiki/File:2025_Kraków_Kiełbaski_z_Niebieskiej_Nyski_01.jpg"
+  - "https://www.inyourpocket.com/poland/krakow/articles/7-essential-eating-experiences-in-krakow"
+  - "https://www.inyourpocket.com/poland/krakow/venues/kielbaski-z-niebieskiej-nyski"
+  - "https://krakow.pl/aktualnosci/26821,31,komunikat,kielbaska_z_nyski_zawstydzila_obwarzanka.html"
+  - "https://en.wikivoyage.org/wiki/Kraków"
+  - "https://www.openstreetmap.org/node/2910306864"
+unmodelled: []
+notes: |
+  A blue Nysa, a Polish van of the communist years, parked at night before the Market Hall, and beside it a grate where men in white smocks roast sausages over beech wood.
+  One eats standing, with a roll and mustard. Orangeade was sold with them in glass bottles.
+  The two men began with a trailer and two cars and bought a van later; the one of 2013 was their second. It keeps off on public holidays, they said that year.
+  In 2013 the sausages won the city's vote for the most Cracovian taste, ahead of the obwarzanek. The van is in the film "Anioł w Krakowie" (Angel in Kraków).
+  Wikivoyage has it from 20:00, which were its hours in 2013. No Wikidata item.

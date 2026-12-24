@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chimera
+statements:
+  name: Chimera
+  alias: [Chimera Salad Bar]
+  shape: point
+  location: {value: {lat: 50.061809, lon: 19.934991}, source: "https://www.openstreetmap.org/node/2573342866", note: "OpenStreetMap's node of the restaurant"}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. św. Anny 3, Kraków"
+  within: {value: historic-centre-of-krakow, source: "https://pl.wikipedia.org/wiki/Ulica_św._Anny_w_Krakowie"}
+  founded: {from: "1991", source: "https://chimera.com.pl/bar-salatkowy", note: "in the spring, by a married couple, the Wrońskis"}
+  stood: {from: "14XX", source: "https://pl.wikipedia.org/wiki/Ulica_św._Anny_w_Krakowie", note: "the house, the Goryszowskich; of the 14th century by https://nowareforma.pl/, the restaurant in its cellar"}
+  construction:
+    - {from: "14XX", until: "14XX", source: "https://pl.wikipedia.org/wiki/Ulica_św._Anny_w_Krakowie"}
+  use:
+    - {value: newspaper office, from: "1893", until: "1928", source: "https://nowareforma.pl/", note: "of the daily Nowa Reforma, in the basement"}
+    - {value: restaurant, from: "1991", source: "https://chimera.com.pl/bar-salatkowy", note: "a salad bar"}
+  access: {value: open, source: "https://chimera.com.pl/kontakt", note: "every day 10:00-22:00 (page read in December 2026)"}
+  visible: something
+  website: "https://chimera.com.pl/"
+  picture: "Interior of Chimera Restaurant, Kraków, 2019.jpg"
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://chimera.com.pl/bar-salatkowy"
+  - "https://chimera.com.pl/kontakt"
+  - "https://chimera.com.pl/"
+  - "https://www.inyourpocket.com/poland/krakow/venues/chimera"
+  - "https://nowareforma.pl/"
+  - "https://pl.wikipedia.org/wiki/Ulica_św._Anny_w_Krakowie"
+  - "https://www.openstreetmap.org/node/2573342866"
+unmodelled: []
+notes: |
+  A salad bar in a yard among green plants and painted walls: one takes a plate for four or six helpings and points. Most of it is without meat; some hot dishes
+  have it.
+  The yard has had a roof, heating and cooling since 2008, so that the bar is there all year. For many years before that it went down into the cellar in autumn and winter.
+  The cellar is now another restaurant, Nowa Reforma, named after a newspaper once made in the house; it says that it carries on one run in the same block since 1995.
+  The picture shows the painted entrance, not the bar. No Wikidata item.

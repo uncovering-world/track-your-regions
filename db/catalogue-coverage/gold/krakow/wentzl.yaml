@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wentzl
+ids: {wikidata: [Q11734158, Q111401075]}
+statements:
+  name: Wentzl
+  alias: [Hotel Wentzl, Kamienica Pod Obrazem]
+  shape: point
+  location: {lat: 50.06075, lon: 19.93706}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "Rynek Główny 19, Kraków"
+  within: {value: main-market-square, source: "https://pl.wikipedia.org/wiki/Kamienica_Pod_Obrazem_w_Krakowie", note: "19 Main Market Square"}
+  stood: {from: "15XX", source: "https://wentzl.pl/en/hotel/history/", note: "in its present shape, from the beginning of the century; the two houses it was made of were of the 14th and 15th"}
+  construction:
+    - {from: "15XX", until: "15XX", source: "https://wentzl.pl/en/hotel/history/", note: "two older houses joined by the merchant Paweł Kaufman, at the beginning of the century"}
+    - {from: "1580", until: "1595", source: "https://ru.wikipedia.org/wiki/Дом_под_иконой", note: "a rebuilding, by the Russian article alone"}
+    - {until: "1633", source: "https://pl.wikipedia.org/wiki/Kamienica_Pod_Obrazem_w_Krakowie", note: "rebuilt for Paweł Cellari"}
+    - {until: "1851", source: "https://pl.wikipedia.org/wiki/Kamienica_Pod_Obrazem_w_Krakowie", note: "renewed after the fire of 1850, with an altogether new front; the hotel's own page says that the fire spared the house"}
+    - {from: "1901", until: "1904", source: "https://ru.wikipedia.org/wiki/Дом_под_иконой", note: "the last rebuilding, by the Russian article alone"}
+  use:
+    - {value: shop, from: "1796", until: "", source: "https://wentzl.pl/hotel/historia/", note: "of Baltazar Haller, for spices and beer, and then of the Wentzls, who traded in iron goods; the Polish article has Haller own the house by 1764"}
+    - {value: restaurant, from: "18XX", until: "197X", source: "https://pl.wikipedia.org/wiki/Kamienica_Pod_Obrazem_w_Krakowie", note: "opened by Jan Wentzl, who bought the house in that century; the region's page alone has him open it in 1792. After the Second World War it was the state's, under the name Pod Obrazem"}
+    - {value: restaurant, source: "https://pl.wikipedia.org/wiki/Kamienica_Pod_Obrazem_w_Krakowie", note: "opened again after that; no page read gives the year"}
+    - {value: hotel, source: "https://wentzl.pl/en/hotel/", note: "no page read gives the year it opened"}
+  access: {value: open, source: "https://www.wentzlcafebistro.pl/", note: "the café and restaurant on the ground floor, Sunday-Thursday 9:00-22:00, Friday-Saturday 9:00-23:00 (page read in December 2026); LoveKraków names the restaurant among those to visit on 12 November 2026, and the hotel sells rooms"}
+  visible: something
+  website: "https://wentzl.pl/"
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Kamienica_Pod_Obrazem_w_Krakowie"
+  picture: "A-140 kamienica Pod Obrazem Kraków Rynek Główny 19 MM.JPG"
+kinds:
+  historic-hotels: {}
+sources:
+  - "https://wentzl.pl/en/hotel/history/"
+  - "https://wentzl.pl/hotel/historia/"
+  - "https://wentzl.pl/en/hotel/"
+  - "https://pl.wikipedia.org/wiki/Kamienica_Pod_Obrazem_w_Krakowie"
+  - "https://ru.wikipedia.org/wiki/Дом_под_иконой"
+  - "https://visitmalopolska.pl/en_GB/obiekt/-/poi/restauracja-wentzl-krakow"
+  - "https://www.wentzlcafebistro.pl/"
+  - "https://lovekrakow.pl/last-call-te-restauracje-warto-odwiedzic-przed-koncem-restaurantweek-w-krakowie"
+unmodelled: []
+notes: |
+  A hotel and a restaurant on the main square, in a house with a picture of Our Lady painted on its front in 1718. "Under the Picture" is what the house is called.
+  An old saying has the best "trumpeting" of the town done in two places: on St Mary's Tower above the picture, and at Wentzl's under it.
+  The pages do not agree how old the restaurant is. The region's tourist page has it opened as early as 1792. By the hotel's own history the house was then not yet the Wentzls', who married
+  into it at the turn of the 18th and 19th centuries and kept a shop. The restaurant of today began anew after the state's was shut in the 1970s, and the café and bistro
+  on the ground floor calls itself a new place.
+  The poet Konstanty Ildefons Gałczyński, the painter Vlastimil Hofman and Marshal Edward Rydz-Śmigły were guests of the old one, by the region's page.
+  The Russian article has the house built in the 13th century. It has been on the register of monuments since 29 September 1947.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bottiglieria-1881
+statements:
+  name: Bottiglieria 1881
+  shape: point
+  location: {value: {lat: 50.048672, lon: 19.946234}, source: "https://www.openstreetmap.org/node/7111055305", note: "OpenStreetMap's node of the restaurant"}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Bocheńska 5, Kraków"
+  within: {value: kazimierz, source: "https://visitmalopolska.pl/en_GB/obiekt/-/poi/restauracja-piwniczka-z-winami-restauracja-bottiglieria-1881-krakow"}
+  founded: {from: "2014", source: "https://visitmalopolska.pl/en_GB/obiekt/-/poi/restauracja-piwniczka-z-winami-restauracja-bottiglieria-1881-krakow"}
+  stood: {from: "1903", source: "https://pl.wikipedia.org/wiki/Ulica_Bocheńska_w_Krakowie", note: "the house"}
+  construction:
+    - {until: "1903", source: "https://pl.wikipedia.org/wiki/Ulica_Bocheńska_w_Krakowie"}
+  use:
+    - {value: warehouse, until: "", source: "https://visitmalopolska.pl/en_GB/obiekt/-/poi/restauracja-piwniczka-z-winami-restauracja-bottiglieria-1881-krakow", note: "of wine, on the spot a century ago"}
+    - {value: restaurant, from: "2014", source: "https://visitmalopolska.pl/en_GB/obiekt/-/poi/restauracja-piwniczka-z-winami-restauracja-bottiglieria-1881-krakow"}
+  access: {value: open, source: "https://1881.com.pl/kontakt/", note: "Tuesday-Saturday from 17:00, shut on Sunday and Monday (page read in December 2026); a set dinner costs 940 or 990 złoty (PLN) and 12.5% for service, and children are let in from the age of 12"}
+  visible: something
+  website: "https://1881.com.pl/"
+  picture: "Kamienica-UlicaBocheńska5-POL, Kraków.jpg"
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://visitmalopolska.pl/en_GB/obiekt/-/poi/restauracja-piwniczka-z-winami-restauracja-bottiglieria-1881-krakow"
+  - "https://1881.com.pl/kontakt/"
+  - "https://1881.com.pl/nasze-menu/"
+  - "https://1881.com.pl/o-nas/"
+  - "https://notesfrompoland.com/2026/05/28/michelin-launches-first-nationwide-restaurant-guide-for-poland/"
+  - "https://www.inyourpocket.com/poland/krakow/venues/bottiglieria-1881"
+  - "https://pl.wikipedia.org/wiki/Ulica_Bocheńska_w_Krakowie"
+  - "https://www.openstreetmap.org/node/7111055305"
+unmodelled: []
+notes: |
+  A small restaurant of modern Polish cooking in Kazimierz, with an open kitchen and a cellar of over 500 wines. The chef is Przemysław Klima.
+  It had its first Michelin star in 2020 and the second in 2023, and in May 2026 it was still the only restaurant in Poland with two.
+  No page read explains the 1881 of the name: the house is younger.
+  No Wikidata item.

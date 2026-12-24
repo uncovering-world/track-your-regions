@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: alchemia
+ids: {wikidata: Q141973777}
+statements:
+  name: Alchemia
+  shape: point
+  location: {value: {lat: 50.052147, lon: 19.944934}, source: "https://www.openstreetmap.org/node/773107379", note: "OpenStreetMap's node of the bar"}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Estery 5, Kraków"
+  within: {value: plac-nowy, source: "https://www.inyourpocket.com/krakow/plac-nowy_50382v"}
+  founded: {from: "1999", source: "https://news.krakow.pl/ja-nie-mam-nic-ty-nie-masz-nic-razem-mamy-alchemie", note: "run since that year by Aleksander Wityński and Jacek Żakowski"}
+  stood: {from: "1909", source: "https://pl.wikipedia.org/wiki/Ulica_Estery_w_Krakowie", note: "the house, Estery 5-7"}
+  construction:
+    - {until: "1909", source: "https://pl.wikipedia.org/wiki/Ulica_Estery_w_Krakowie"}
+  maker: {value: Leopold Tlachna, role: architect, source: "https://pl.wikipedia.org/wiki/Ulica_Estery_w_Krakowie"}
+  use:
+    - {value: workshops, until: "", source: "https://news.krakow.pl/ja-nie-mam-nic-ty-nie-masz-nic-razem-mamy-alchemie", note: "an upholsterer's and a goldsmith's, in the first rooms of the bar"}
+    - {value: bar, from: "1999", source: "https://news.krakow.pl/ja-nie-mam-nic-ty-nie-masz-nic-razem-mamy-alchemie"}
+    - {value: music club, source: "https://news.krakow.pl/ja-nie-mam-nic-ty-nie-masz-nic-razem-mamy-alchemie", note: "most concerts are in the cellars, which were added to the bar later, in a year the page does not give"}
+  access: {value: open, source: "https://alchemia.com.pl/program/", note: "a concert almost every week, and a New Year's Eve on 31 December 2026; tickets for concerts of January 2027 cost 60-75 złoty (PLN). In Your Pocket has the bar open from 9:00, on Mondays from 10:00, until 2:00-4:00, on a page without a date"}
+  visible: something
+  website: "https://alchemia.com.pl/"
+  picture: "Kraków - fotopolska.eu (253411).jpg"
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://news.krakow.pl/ja-nie-mam-nic-ty-nie-masz-nic-razem-mamy-alchemie"
+  - "https://alchemia.com.pl/program/"
+  - "https://alchemia.com.pl/"
+  - "https://www.inyourpocket.com/poland/krakow/venues/alchemia"
+  - "https://www.inyourpocket.com/krakow/plac-nowy_50382v"
+  - "https://krakow.travel/wycieczki/37030"
+  - "https://pl.wikipedia.org/wiki/Ulica_Estery_w_Krakowie"
+  - "https://www.openstreetmap.org/node/773107379"
+  - "https://www.inyourpocket.com/poland/krakow/venues/alchemia-od-kuchni"
+unmodelled: []
+notes: |
+  A dim bar lit by candles at the corner of Plac Nowy, with old photographs, odd chairs and a wardrobe one walks through into the next room. The counter was a
+  baker's table and the floor is of old bricks. It grew into a former shop for eggs and one
+  where television sets were mended.
+  The club's foundation holds the Kraków Jazz Autumn (Krakowska Jesień Jazzowa), which began in 2006; Ken Vandermark, Peter Brötzmann and Mats Gustafsson have
+  played in it. Concerts were once given on the roof of the market hall in the middle of the square.
+  Alchemia od Kuchni, at the same address, is the bar's restaurant.

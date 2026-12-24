@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jama-michalika
+ids: {wikidata: Q672804}
+statements:
+  name: Jama Michalika
+  alias: [Michalik's Den, Michalik's Cave, Cukiernia Lwowska]
+  shape: point
+  location: {lat: 50.06413, lon: 19.94094}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Floriańska 45, Kraków"
+  within: {value: florianska-street, source: "https://pl.wikipedia.org/wiki/Jama_Michalika"}
+  founded: {from: "1895", source: "https://pl.wikipedia.org/wiki/Jama_Michalika", note: "by Jan Apolinary Michalik from Lwów, as Cukiernia Lwowska, the Lwów Confectionery"}
+  closure: {from: "1956", until: "1958-12-06", source: "https://pl.wikipedia.org/wiki/Jama_Michalika", note: "two years of repairs"}
+  stood: {from: "14XX", source: "https://pl.wikipedia.org/wiki/Kamienica_Bełzińska_w_Krakowie", note: "the house, the Bełzińska"}
+  construction:
+    - {from: "14XX", until: "14XX", source: "https://pl.wikipedia.org/wiki/Kamienica_Bełzińska_w_Krakowie"}
+    - {until: "1540~", source: "https://pl.wikipedia.org/wiki/Kamienica_Bełzińska_w_Krakowie", note: "rebuilt and enlarged for the Bełza family"}
+    - {from: "15XX", until: "16XX", source: "https://pl.wikipedia.org/wiki/Kamienica_Bełzińska_w_Krakowie", note: "a stair, at the turn of the centuries"}
+    - {from: "16XX", until: "16XX", source: "https://pl.wikipedia.org/wiki/Kamienica_Bełzińska_w_Krakowie", note: "a second floor, in the middle of the century"}
+    - {until: "1830", source: "https://pl.wikipedia.org/wiki/Kamienica_Bełzińska_w_Krakowie", note: "rebuilt in classicist style, with a third floor"}
+    - {until: "1833", source: "https://pl.wikipedia.org/wiki/Kamienica_Bełzińska_w_Krakowie", note: "a rear wing"}
+    - {until: "1880", source: "https://pl.wikipedia.org/wiki/Kamienica_Bełzińska_w_Krakowie", note: "rebuilt, with a side wing that was pulled down for the café's large room"}
+    - {from: "1910", until: "1910", source: "https://pl.wikipedia.org/wiki/Kamienica_Bełzińska_w_Krakowie", note: "the café's rooms: the ground floor rebuilt, and the yard made into the large room under a glass roof"}
+    - {from: "1929", until: "1930", source: "https://pl.wikipedia.org/wiki/Kamienica_Bełzińska_w_Krakowie", note: "the front of the ground floor"}
+    - {from: "195X", until: "195X", source: "https://pl.wikipedia.org/wiki/Kamienica_Bełzińska_w_Krakowie", note: "a cellar under the large room, for the café, in the second half of the 1950s"}
+  maker:
+    - {value: Jacek Matusiński, role: architect, source: "https://pl.wikipedia.org/wiki/Kamienica_Bełzińska_w_Krakowie", note: "the rebuilding of 1880"}
+    - {value: Franciszek Mączyński, role: architect, source: "https://pl.wikipedia.org/wiki/Jama_Michalika", note: "the rebuilding of 1910 and the front of 1929-1930"}
+    - {value: Karol Frycz, role: designer, source: "https://pl.wikipedia.org/wiki/Jama_Michalika", note: "the rooms of 1910"}
+    - {value: Henryk Uziembło, role: artist, source: "https://jamamichalika.pl/historia-2/", note: "the stained glass of the Muse in the passage"}
+    - {value: Kazimierz Sichulski, role: artist, source: "https://jamamichalika.pl/historia-2/", note: "the main paintings on the walls"}
+  use:
+    - {value: café, from: "1895", source: "https://pl.wikipedia.org/wiki/Jama_Michalika", note: "a confectioner's at first"}
+    - {value: cabaret, from: "1905-10-07", until: "1912", source: "https://pl.wikipedia.org/wiki/Zielony_Balonik", note: "the Green Balloon (Zielony Balonik), with a show now and then until 1915; the Polish article on the café has it begin on 7 June 1904"}
+    - {value: cabaret, from: "1960-01-30", until: "1981", source: "https://pl.wikipedia.org/wiki/Kabaret_Jama_Michalika", note: "the Kabaret Jama Michalika, stopped by martial law"}
+    - {value: cabaret, from: "1985", until: "1990-04", source: "https://pl.wikipedia.org/wiki/Kabaret_Jama_Michalika", note: "the same cabaret, after a break of four years; the article on the café has it end in 1991"}
+  access: {value: open, source: "https://jamamichalika.pl/kontakt/", note: "every day 9:00-22:00, on Fridays and Saturdays until 23:00 (page read in December 2026)"}
+  visible: something
+  website: "https://jamamichalika.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jama_Michalika"
+  picture: "Kawiarnia Jama Michalika 01 AB.jpg"
+kinds:
+  historic-cafes-and-bars: {}
+sources:
+  - "https://pl.wikipedia.org/wiki/Jama_Michalika"
+  - "https://en.wikipedia.org/wiki/Jama_Michalika"
+  - "https://pl.wikipedia.org/wiki/Kamienica_Bełzińska_w_Krakowie"
+  - "https://pl.wikipedia.org/wiki/Zielony_Balonik"
+  - "https://pl.wikipedia.org/wiki/Kabaret_Jama_Michalika"
+  - "https://jamamichalika.pl/historia-2/"
+  - "https://jamamichalika.pl/kontakt/"
+  - "https://jamamichalika.pl/folkshowkrakow/"
+  - "https://krakow.travel/en/222-krakow-jama-michalika"
+unmodelled:
+  - fact: "Tadeusz Boy-Żeleński wrote for the Green Balloon cabaret in Jama Michalika in Kraków from 1906"
+    class: person-tie
+    missing: "a person's work done in a place, and its years"
+  - fact: "Jan August Kisielewski began the Green Balloon cabaret in Jama Michalika in Kraków in 1905 with his friends and was its first compère"
+    class: person-tie
+    missing: "a person's work done in a place, and its years"
+notes: |
+  A café of Young Poland, the Art Nouveau of the city, with green benches, stained glass and thick door frames. The first back room had no window, and so was
+  called a jama, a den. Painters and students of the nearby Academy came, drew on the walls and paid with pictures.
+  The Green Balloon, the first literary cabaret in Poland, met here for invited guests. It mocked the town and its worthies, and at New Year gave a puppet play in the
+  shape of the Kraków crib; puppets of it are shown in a case.
+  Stanisław Przybyszewski, Stanisław Wyspiański and Kazimierz Przerwa-Tetmajer came here too, by the city's tourist page.
+  Michalik sold the café on 1 March 1918, and it went bankrupt in 1935. After the war Tadeusz Kwiatkowski, Bruno Miecugow and Jacek Stwora began the second cabaret.
+  A folk show with dinner is given on Wednesdays and Saturdays at 19:00.
+  The house over it has been on the register of monuments since 15 July 1930.

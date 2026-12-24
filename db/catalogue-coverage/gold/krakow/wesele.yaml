@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wesele
+statements:
+  name: Wesele
+  shape: point
+  location: {value: {lat: 50.060631, lon: 19.938004}, source: "https://www.openstreetmap.org/node/475613644", note: "OpenStreetMap's node of the restaurant"}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "Rynek Główny 10, Kraków"
+  within: {value: main-market-square, source: "https://weselerestauracja.pl/en/contact/", note: "10 Main Market Square"}
+  stood: {from: "13XX", source: "https://pl.wikipedia.org/wiki/Kamienica_Pod_Złotym_Karpiem_w_Krakowie", note: "the house, At the Golden Carp, of the first half of the century"}
+  construction:
+    - {from: "13XX", until: "13XX", source: "https://pl.wikipedia.org/wiki/Kamienica_Pod_Złotym_Karpiem_w_Krakowie", note: "in the first half of the century"}
+    - {from: "14XX", until: "14XX", source: "https://pl.wikipedia.org/wiki/Kamienica_Pod_Złotym_Karpiem_w_Krakowie", note: "a second floor"}
+    - {from: "15XX", until: "15XX", source: "https://pl.wikipedia.org/wiki/Kamienica_Pod_Złotym_Karpiem_w_Krakowie", note: "a third floor at the beginning of the century, and a large rebuilding at its end"}
+    - {until: "1830~", source: "https://pl.wikipedia.org/wiki/Kamienica_Pod_Złotym_Karpiem_w_Krakowie", note: "wall paintings with landscapes on the first floor"}
+    - {until: "1851", source: "https://pl.wikipedia.org/wiki/Kamienica_Pod_Złotym_Karpiem_w_Krakowie", note: "the wings, rebuilt after the fire of 1850"}
+    - {from: "187X", until: "187X", source: "https://pl.wikipedia.org/wiki/Kamienica_Pod_Złotym_Karpiem_w_Krakowie", note: "the ground floor, the roof and the front changed for the Hess family"}
+    - {until: "1930", source: "https://pl.wikipedia.org/wiki/Kamienica_Pod_Złotym_Karpiem_w_Krakowie", note: "shop windows on the ground floor"}
+    - {from: "1973", until: "1975", source: "https://pl.wikipedia.org/wiki/Kamienica_Pod_Złotym_Karpiem_w_Krakowie", note: "the wings rebuilt as part of the Bielak passage"}
+  maker:
+    - {value: Jan Wincenty Kopff, role: artist, source: "https://pl.wikipedia.org/wiki/Kamienica_Pod_Złotym_Karpiem_w_Krakowie", note: "the wall paintings of about 1830"}
+    - {value: Jacek Matusiński, role: architect, source: "https://pl.wikipedia.org/wiki/Kamienica_Pod_Złotym_Karpiem_w_Krakowie", note: "the rebuilding of the 1870s"}
+    - {value: Jerzy Struszkiewicz, role: designer, source: "https://pl.wikipedia.org/wiki/Kamienica_Pod_Złotym_Karpiem_w_Krakowie", note: "the shop windows of 1930"}
+  use:
+    - {value: restaurant, source: "https://weselerestauracja.pl/en/contact/", note: "Polish cooking; no page read gives the year it opened, and guests write of it from November 2008"}
+  access: {value: open, source: "https://weselerestauracja.pl/en/contact/", note: "Monday-Wednesday 18:00-22:00, Thursday-Friday 13:00-22:00, Saturday 12:00-22:00, Sunday 12:00-21:30 (page read in December 2026)"}
+  visible: something
+  website: "https://weselerestauracja.pl/"
+  picture: "2025, Kraków, Rynek Główny 10 (2).jpg"
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://weselerestauracja.pl/en/contact/"
+  - "https://weselerestauracja.pl/en/our-offer/"
+  - "https://visitmalopolska.pl/en_GB/obiekt/-/poi/wesele-krakow"
+  - "https://www.inyourpocket.com/poland/krakow/venues/wesele"
+  - "https://pl.wikipedia.org/wiki/Kamienica_Pod_Złotym_Karpiem_w_Krakowie"
+  - "https://www.openstreetmap.org/node/475613644"
+unmodelled:
+  - fact: "The royal painter Tomasz Dolabella lived in the house Pod Złotym Karpiem, 10 Main Market Square in Kraków, in 1602"
+    class: person-tie
+    missing: "a person's dwelling in a place, and its years"
+notes: |
+  A restaurant of Polish cooking on two floors of an old house, hung with flowers, lace and folk ornament. Its name means "the wedding", and is that of the play by Stanisław Wyspiański.
+  On the first floor are old wooden ceilings with painted flowers and pieces of wall painting; the region's page calls the ceilings of the 14th century.
+  A golden carp hangs over the door. No Wikidata item.

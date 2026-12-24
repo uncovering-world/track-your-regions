@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wedel-cafe
+statements:
+  name: Pijalnia Czekolady E.Wedel
+  alias: [E. Wedel Chocolate Lounge]
+  shape: point
+  location: {value: {lat: 50.062259, lon: 19.938828}, source: "https://www.openstreetmap.org/node/475613715", note: "OpenStreetMap's node of the café"}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "Rynek Główny 46, Kraków"
+  within: {value: main-market-square, source: "https://wedelpijalnie.pl/lokale", note: "46 Main Market Square"}
+  stood: {from: "13XX", source: "https://pl.wikipedia.org/wiki/Kamienica_Czerwona_w_Krakowie", note: "the Red House, of the second half of the century"}
+  construction:
+    - {from: "13XX", until: "13XX", source: "https://pl.wikipedia.org/wiki/Kamienica_Czerwona_w_Krakowie", note: "in the second half of the century, with two storeys"}
+    - {from: "15XX", until: "15XX", source: "https://pl.wikipedia.org/wiki/Kamienica_Czerwona_w_Krakowie", note: "the front house renewed in Renaissance style and a rear wing built, in the second half of the century"}
+    - {from: "16XX", until: "17XX", source: "https://pl.wikipedia.org/wiki/Kamienica_Czerwona_w_Krakowie", note: "the front house wholly rebuilt for the Morsztyn family, between the last quarter of the 17th century and the beginning of the 18th"}
+    - {until: "1827", source: "https://pl.wikipedia.org/wiki/Kamienica_Czerwona_w_Krakowie", note: "a classicist renewal, before that year"}
+    - {until: "1867", source: "https://pl.wikipedia.org/wiki/Kamienica_Czerwona_w_Krakowie", note: "rebuilt for the grocer Antoni Czerny"}
+  maker: {value: Teofil Zamojski, role: architect, source: "https://pl.wikipedia.org/wiki/Kamienica_Czerwona_w_Krakowie", note: "the rebuilding of 1867"}
+  use:
+    - {value: shop, from: "1876", until: "", source: "https://pl.wikipedia.org/wiki/Kamienica_Czerwona_w_Krakowie", note: "Antoni Hawełka's Pod Palmą, with a room behind it where gentlemen drank beer standing at marble desks"}
+    - {value: café, source: "https://wedelpijalnie.pl/lokale", note: "for drinking chocolate; no page read gives the year it opened here"}
+  access: {value: open, source: "https://wedelpijalnie.pl/lokale", note: "Sunday-Thursday 9:00-22:00, Friday-Saturday 9:00-23:00; 12:00-21:00 on 25 and 26 December 2026 and on 1 January 2027, 9:00-16:00 on 31 December"}
+  visible: something
+  website: "https://wedelpijalnie.pl/lokale"
+  picture: "2025, Kraków, Rynek Główny 46 (2).jpg"
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://wedelpijalnie.pl/lokale"
+  - "https://www.inyourpocket.com/poland/krakow/venues/e-wedel-chocolate-lounge"
+  - "https://pl.wikipedia.org/wiki/Kamienica_Czerwona_w_Krakowie"
+  - "https://www.openstreetmap.org/node/475613715"
+unmodelled:
+  - fact: "The chocolate cafés of E. Wedel are at some thirty addresses in Poland, and the one on Kraków's main square is one of them"
+    class: one-of-many-places
+    missing: "a house of one name at an open set of addresses"
+notes: |
+  A chocolate café of the Warsaw maker E. Wedel, with thick hot chocolate, cakes and pralines, under a glass ceiling, with a balcony and portraits of the
+  founders.
+  A confectioner had a shop in the same house at the turn of the 18th and 19th centuries.
+  In the picture a tree hides part of the café's sign. No Wikidata item.

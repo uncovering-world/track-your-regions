@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cyrano-de-bergerac
+statements:
+  name: Cyrano de Bergerac
+  shape: point
+  location: {value: {lat: 50.064966, lon: 19.938342}, source: "https://www.openstreetmap.org/node/490986223", note: "OpenStreetMap's node of the restaurant"}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Sławkowska 26, Kraków"
+  within: {value: historic-centre-of-krakow, source: "https://www.inyourpocket.com/poland/krakow/venues/cyrano-de-bergerac", note: "in the Old Town"}
+  founded: {from: "1997", source: "https://www.inyourpocket.com/poland/krakow/venues/cyrano-de-bergerac"}
+  stood: true
+  use:
+    - {value: restaurant, from: "1997", source: "https://www.inyourpocket.com/poland/krakow/venues/cyrano-de-bergerac", note: "French cooking"}
+  visible: something
+  website: {value: "http://www.cyranodebergerac.com.pl", source: "https://www.inyourpocket.com/poland/krakow/venues/cyrano-de-bergerac", note: "not opened: its certificate is for another name"}
+  picture: "Cyrano de Bergerac Restaurant at 26 Sławkowska Street in Kraków, 2022.jpg"
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://www.inyourpocket.com/poland/krakow/venues/cyrano-de-bergerac"
+  - "https://www.local-life.com/krakow/restaurants/894-Cyrano_de_Bergerac"
+  - "https://www.openstreetmap.org/node/490986223"
+unmodelled: []
+notes: |
+  A dear French restaurant in high brick cellars of the Old Town, lit by candles, with old furniture and tapestries and a second level put in under the vaults.
+  Whether it is open in December 2026 is not known: In Your Pocket has 12:00-22:00 on a page without a date, and the newest dated word found is a photograph of its door of 2022.
+  No page read dates the house over it. No Wikidata item.
