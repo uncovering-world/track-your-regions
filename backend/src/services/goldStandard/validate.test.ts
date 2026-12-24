@@ -166,6 +166,18 @@ describe('validateGold', () => {
     expect(problemsWith({ 'currywurst.yaml': withdrawn })).toEqual([]);
   });
 
+  it('refuses a standing that ends on a date with no reason, and takes a named, an unknown and an open end', () => {
+    const standing = (stood: string) => problemsWith({
+      'city.yaml': `complete: false\n${DECLARED.replace('shape: 1', 'shape: 1, stood: 1')}`,
+      'neues-museum.yaml': BERLIN['neues-museum.yaml']?.replace('  shape: point', `  shape: point\n  stood: ${stood}`) ?? '',
+    });
+    expect(standing('{from: "05XX~", until: "07XX~"}').join('\n')).toMatch(/stood: it ends \(07XX~\) with no reason/);
+    expect(standing('{from: "1843", until: "1945", reason: destroyed}')).toEqual([]);
+    expect(standing("{from: \"1843\", until: ''}")).toEqual([]);
+    expect(standing('{from: "1843", until: ".."}')).toEqual([]);
+    expect(standing('{from: "1843"}')).toEqual([]);
+  });
+
   it('refuses a file that is no <slug>.yaml, and a skipped slug that is no survey line', () => {
     const problems = problemsWith({ 'Neues_Museum.yaml': BERLIN['currywurst.yaml'] ?? '', 'notes.yml': 'x: 1\n' }).join('\n');
     expect(problems).toMatch(/berlin\/Neues_Museum\.yaml: a gold folder holds <slug>\.yaml files and shapes\/ only/);

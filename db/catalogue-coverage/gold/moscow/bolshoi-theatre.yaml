@@ -10,7 +10,7 @@ statements:
   placed_in: Russia > Moscow
   founded: {from: "1776-03-28", source: "https://en.wikipedia.org/wiki/Bolshoi_Theatre", note: "the company; the house of today is later"}
   stood:
-    - {from: "1825-01-18", until: "1853-03-23", source: "https://ru.wikipedia.org/wiki/Здание_Большого_театра", note: "burnt down to its outer walls and the columns of the porch"}
+    - {from: "1825-01-18", until: "1853-03-23", reason: destroyed, source: "https://ru.wikipedia.org/wiki/Здание_Большого_театра", note: "burnt down to its outer walls and the columns of the porch"}
     - {from: "1856-08-20", source: "https://ru.wikipedia.org/wiki/Здание_Большого_театра", note: "opened again, by the old calendar"}
   construction:
     - {from: "1821", until: "1824", source: "https://en.wikipedia.org/wiki/Bolshoi_Theatre", note: "part of the footings and a wall of the burnt Petrovsky Theatre went into it; the Russian article has the building begun in July 1820"}
