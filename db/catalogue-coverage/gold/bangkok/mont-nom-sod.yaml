@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mont-nom-sod
+statements:
+  name: Mont Nomsod
+  alias: [Mont Nom Sod, Mon Nom Sod, มนต์นมสด]
+  shape: point
+  location: {value: {lat: 13.75414, lon: 100.50116}, source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin", note: "in Dinso Road, across from the city hall, listed by the guide in that district"}
+  use: {value: milk bar, source: "https://www.bkmagazine.com/restaurants/news/best-restaurants-dinsor-road/", note: "whether at this address since 1964 no page read says"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin", note: "14:00-24:00 daily; 14:00-23:00 in BK Magazine's guide of 2017. No page of 2026 was found"}
+  visible: something
+  address: "160/1-3 Dinso Road, Phra Nakhon, Bangkok"
+  founded: {from: "1964", source: "https://www.bkmagazine.com/restaurants/news/best-restaurants-dinsor-road/", note: "it has served its toast since then; whether at this address the page does not say"}
+  stood: true
+  picture: "Mont nomsod.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+  - "https://www.bkmagazine.com/restaurants/news/best-restaurants-dinsor-road/"
+unmodelled: []
+notes: |
+  A milk bar of the old town: two-inch slices of buttered white toast with egg custard, peanut butter or chocolate, and milk from Saraburi and Ayutthaya only. By Wikivoyage it is mostly people of the city who come, and little English is spoken.
+  In 2017 it had three branches in Bangkok and one in Chiang Mai. Its own site could not be read.
+  No page read dates the building in Dinso Road.

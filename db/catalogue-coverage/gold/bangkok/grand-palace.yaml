@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grand-palace
+ids: {wikidata: Q873769}
+statements:
+  name: Grand Palace
+  alias: [Phra Borom Maha Ratcha Wang, พระบรมมหาราชวัง]
+  shape: area
+  location: {lat: 13.75014, lon: 100.49203}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://en.wikipedia.org/wiki/Rattanakosin_Island", note: "\"the island is the site of the Grand Palace\"; the Thai article on the palace puts it on the inner island"}
+  part_of: {value: rattanakosin-walk, role: member, ordinal: 2, source: "https://en.wikivoyage.org/wiki/Rattanakosin_Tour", note: "the tour's first attraction, entered after a look at the City Pillar Shrine"}
+  construction:
+    - {from: "1782-05-06", until: "1785", source: "https://th.wikipedia.org/wiki/พระบรมมหาราชวัง", note: "the palace of Rama I, at first of wood and rebuilt in brick from 1783; the permanent buildings were ready in 1785. The first day is the English article's"}
+    - {from: "1785", until: "", source: "https://en.wikipedia.org/wiki/Grand_Palace", note: "the first halls of the Phra Maha Monthien group, the Chakraphat Phiman and the Phaisan Thaksin, begun in 1785"}
+    - {from: "1809", until: "1824", source: "https://en.wikipedia.org/wiki/Grand_Palace", note: "the Amarin Winitchai Throne Hall and other additions of Rama II, whose years https://en.wikipedia.org/wiki/Rama_II gives; he also carried palace and walls further south"}
+    - {from: "1789", until: "", source: "https://en.wikipedia.org/wiki/Grand_Palace", note: "the Dusit Maha Prasat and the Phiman Rattaya, built where the Amarinthara Phisek Maha Prasat of 1782-1784 had been struck by lightning and burnt in 1789"}
+    - {from: "1824", until: "1851", source: "https://en.wikipedia.org/wiki/Grand_Palace", note: "of the reign of Rama III, whose years https://en.wikipedia.org/wiki/Nangklao gives: the Suthaisawan Prasat on the eastern wall, in brick and mortar for a wooden pavilion of Rama I"}
+    - {from: "1851", until: "1868", source: "https://en.wikipedia.org/wiki/Grand_Palace", note: "of the reign of Rama IV, whose years https://en.wikipedia.org/wiki/Mongkut gives: the Phra Buddha Rattanasathan and the Mahisorn Prasat by the Siwalai Garden, and the Chai Chumpol pavilion on the wall"}
+    - {until: "1857", source: "https://en.wikipedia.org/wiki/Grand_Palace", note: "the Royal Mint, burnt and rebuilt under Rama V; it now holds the Museum of the Emerald Buddha Temple"}
+    - {until: "1868", source: "https://en.wikipedia.org/wiki/Grand_Palace", note: "the Sommuthi Thevaraj Uppabat Hall"}
+    - {until: "1869", source: "https://en.wikipedia.org/wiki/Grand_Palace", note: "the Moon Satharn Borom Ard Hall"}
+    - {from: "1876-05-07", until: "1882", source: "https://en.wikipedia.org/wiki/Grand_Palace", note: "the Chakri Maha Prasat Throne Hall"}
+    - {until: "1878", source: "https://en.wikipedia.org/wiki/Grand_Palace", note: "the Siwalai Maha Prasat"}
+    - {from: "1897", until: "1903", source: "https://en.wikipedia.org/wiki/Grand_Palace", note: "the Boromphiman Throne Hall"}
+    - {from: "1910", until: "1925", source: "https://en.wikipedia.org/wiki/Grand_Palace", note: "the Racharuedee pavilion, of the reign of Rama VI, whose years https://en.wikipedia.org/wiki/Vajiravudh gives"}
+    - {from: "1996", until: "2006", source: "https://en.wikipedia.org/wiki/Grand_Palace", note: "the Borom Ratchasathit Mahoran Hall, a banqueting hall in place of two pulled down; the works stopped in the crisis of 1997, went on from 1 April 2004, and the hall was in use on 13 June 2006"}
+  maker:
+    - {value: John Clunich, role: architect, source: "https://en.wikipedia.org/wiki/Grand_Palace", note: "the Chakri Maha Prasat, with Henry C. Rose as his helper"}
+    - {value: C. Sandreczki, role: architect, source: "https://en.wikipedia.org/wiki/Grand_Palace", note: "the Boromphiman Throne Hall"}
+  use:
+    - {value: royal residence, from: "1782-06-10", until: "1925", source: "https://en.wikipedia.org/wiki/Grand_Palace", note: "the king moved in on 10 June 1782; by 1925 the royal family had moved to other palaces. It is still the kings' official residence"}
+    - {value: seat of government, from: "1782", until: "1932", source: "https://en.wikipedia.org/wiki/Grand_Palace", note: "the last agencies moved out after absolute monarchy ended in 1932"}
+    - {value: place of royal ceremonies, from: "1782", source: "https://en.wikipedia.org/wiki/Grand_Palace"}
+    - {value: museum, source: "https://en.wikipedia.org/wiki/Grand_Palace", note: "\"partially open to the public as a museum\"; since when it does not say"}
+  access: {value: open, source: "https://www.royalgrandpalace.th/en/visit/faq", note: "as of 24 December 2026: daily 8:30-16:30, tickets sold 8:30-15:30; 500 baht for foreigners, with Wat Phra Kaew and the Queen Sirikit Museum of Textiles; free for Thais, who show an identity card, and for children under 120 cm; an audio guide 200 baht. Visitors enter by the Mani Noppharat Gate. No sleeveless, short, torn, tight or see-through clothes, and no drones (https://www.royalgrandpalace.th/en/visit/practical-information)"}
+  closure:
+    - {from: "2026-12-06", until: "2026-12-07", source: "https://lepetitjournal.com/thailande/quelques-hauts-lieux-bangkok-resteront-fermes-dimanche-6-decembre-2026-461182", note: "for a rehearsal of the cremation of Queen Sirikit, the Queen Mother"}
+    - {from: "2026-12-12", until: "2026-12-21", source: "https://www.pattayamail.com/thailandnews/grand-palace-and-wat-phra-kaew-close-december-12-20-for-royal-cremation-preparations-574552", note: "shut from 12 to 20 December for the cremation of Queen Sirikit, the Queen Mother"}
+  visible: something
+  address: "Na Phra Lan Road, Phra Nakhon, Bangkok"
+  website: "https://www.royalgrandpalace.th/en/home"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Grand_Palace"
+  stood: {from: "1782-06", source: "https://en.wikipedia.org/wiki/Grand_Palace", note: "the king took up residence on 10 June 1782 and was crowned in it on 13 June, in halls still of wood"}
+  picture: "Grand Palace Bangkok, Thailand.jpg"
+  outline: {osm: way/23482754}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Grand_Palace"
+  - "https://th.wikipedia.org/wiki/พระบรมมหาราชวัง"
+  - "https://en.wikipedia.org/wiki/Rattanakosin_Island"
+  - "https://en.wikipedia.org/wiki/Rama_II"
+  - "https://en.wikivoyage.org/wiki/Rattanakosin_Tour"
+  - "https://www.royalgrandpalace.th/en/visit/faq"
+  - "https://www.royalgrandpalace.th/en/visit/practical-information"
+  - "https://www.royalgrandpalace.th/en/schedules"
+  - "https://lepetitjournal.com/thailande/quelques-hauts-lieux-bangkok-resteront-fermes-dimanche-6-decembre-2026-461182"
+  - "https://www.pattayamail.com/thailandnews/grand-palace-and-wat-phra-kaew-close-december-12-20-for-royal-cremation-preparations-574552"
+  - "https://www.khaosodenglish.com/news/2026/11/28/princess-bajrakitiyabhas-royal-cremation-set-for-1-5-february-2027/"
+  - "https://en.wikipedia.org/wiki/Nangklao"
+  - "https://en.wikipedia.org/wiki/Mongkut"
+  - "https://en.wikipedia.org/wiki/Vajiravudh"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/the-temple-of-the-emerald-buddha-museum-wat-phra-keo-museum"
+unmodelled:
+  - fact: "At the Grand Palace visitors walk through the courts and may enter two throne halls, the Amarin Winitchai and the Dusit Maha Prasat; the rooms of the Chakri Maha Prasat, the Boromphiman, the Inner Court and the rest of the Maha Monthien group are shut to them"
+    class: part-state
+    missing: "which buildings of a palace can be entered, where they have no files of their own"
+  - fact: "King Ananda Mahidol, Rama VIII, was found shot dead in the Boromphiman Throne Hall of the Grand Palace on 9 June 1946"
+    class: person-tie
+    missing: "the death of a person at a place, with its date"
+  - fact: "The Museum of the Emerald Buddha Temple, in the old mint of the Grand Palace, has been shut for repairs since 5 August 2024; in October 2026 no day was set for its opening"
+    class: part-state
+    missing: "the closing of one house of a palace, from when to when, where it has no file of its own"
+  - fact: "King Vajiravudh, Rama VI, died in the Chakraphat Phiman Hall of the Grand Palace in 1925"
+    class: person-tie
+    missing: "the death of a person at a place, with its date"
+  - fact: "King Chulalongkorn, Rama V, was born and lived as a child in the Grand Palace, where the Moon Satharn Borom Ard Hall now stands"
+    class: person-tie
+    missing: "the birth of a person at a place, with its date"
+notes: |
+  The walled palace of the Chakri kings, begun by Rama I when he moved the capital over the river from Thonburi. The
+  Thai article counts 132 rai at first and 152 rai 2 ngan since Rama II carried it south; the walls are 1,910 m round. It
+  lies in quarters: the Temple of the Emerald Buddha, which has a file, the Outer, Middle and Inner Courts and the
+  Siwalai Gardens. One gate and one ticket serve palace and temple.
+  The name Phra Borom Maha Ratcha Wang is of the reign of Rama IV. Bricks came from the ruins of Ayutthaya.
+  The mourning: Queen Sirikit, the Queen Mother, died in October 2025 and was cremated on Sanam Luang on 16 December 2026.
+  On 24 December the palace's calendar has temple, palace and chapel open all day. Princess Bajrakitiyabha, who died on
+  11 June 2026, lies in the Phiman Rattaya; her cremation is announced for 1 to 5 February 2027, with rites in the
+  Dusit Maha Prasat (Khaosod English, 28 November 2026), and no page read says whether the palace will shut for it.
+  The palace's own pages give the last hour both as 15:30, when the tickets end, and as 16:30.

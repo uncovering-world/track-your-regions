@@ -1,0 +1,71 @@
+complete: true
+# The fields Bangkok's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
+# every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
+# description, subtitle, stops, arrival points, buffer outline and classifications.
+notes: |
+  Every line of the survey has a file, and none is skipped. Six files stand beside it: the palace of Bang Khun Phrom,
+  where the central bank's museum is, the forest inscribed as Dong Phayayen-Khao Yai, the quarter of Ekkamai and the
+  shopping centre Emporium, each half of a line that names two, Queen Sirikit Park, and the Buddha image Luang Pho
+  Sothon.
+  The outlines and lines are read from OpenStreetMap's planet data of December 2026, and the point of a place whose
+  pages give none too. Sixteen subjects have none: the quarters without a bound of their own, the towns of
+  Kanchanaburi and Phetchaburi, the national park of Khao Yai, which the inscribed forest contains, the flower market
+  and the night market by the Memorial Bridge, and three walks and trips that follow no published line. The restaurant
+  Gaggan and Ko Kret's pottery museum have no point: the map has neither.
+  Thai pages count the years from the Buddha, 543 ahead. Before 1941 such a year began in the spring, so a year
+  without its month may be either of two, and is written with `~`.
+  Two members of the royal house were mourned in 2026. Queen Sirikit was cremated on Sanam Luang on 16 December, and
+  the cremation of Princess Bajrakitiyabha is announced there for 1 to 5 February 2027. What this shuts or changes is
+  in the files of the places, as it stood in December 2026.
+  Several state offices, newspapers and hotels refuse programs. What only they say is not told, and a house's own
+  address is written without its pages having been opened.
+  Prices and hours are of December 2026.
+fields:
+  name: 1
+  stood: 1
+  founded: 1
+  alias: 1
+  picture: 1
+  wikipedia_url: 1
+  website: 1
+  address: 1
+  shape: 1
+  location: 1
+  outline: 1
+  line: 1
+  length_km: 1
+  placed_in: 1
+  hidden_in: 1
+  held_in: 1
+  claimed_by: 1
+  closure: 1
+  season: 1
+  season_rule: 1
+  occurrence: 1
+  construction: 1
+  use: 1
+  access: 1
+  visible: 1
+  replaced_by: 1
+  replica_of: 1
+  is_class: 1
+  part_of: 1
+  within: 1
+  commemorates: 1
+  depicts: 1
+  dedicated_to: 1
+  listed: 1
+  danger: 1
+  criterion: 1
+  area_ha: 1
+  buffer_ha: 1
+  type: 1
+  held_at: 1
+  maker: 1
+  work_type: 1
+  copy_of: 1
+  iconic: 1
+  found_at: 1
+  found_at_item: 1
+  ruined: 1
+  not_in_worship: 1

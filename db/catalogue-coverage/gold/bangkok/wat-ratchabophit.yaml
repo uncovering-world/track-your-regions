@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-ratchabophit
+ids: {wikidata: Q1513232}
+statements:
+  name: Wat Ratchabophit
+  alias: [Wat Rajabopit, Wat Ratchabophit Sathit Mahasimaram, วัดราชบพิธ, วัดราชบพิธสถิตมหาสีมารามราชวรวิหาร]
+  shape: area
+  location: {lat: 13.74912, lon: 100.49732}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "in Wat Ratchabophit subdistrict, which the page counts to the outer island"}
+  construction:
+    - {from: "1870-01-22", until: "", source: "https://de.wikipedia.org/wiki/Wat_Ratchabophit", note: "chedi, round gallery, ordination hall and assembly hall (wihan). The article has it built from 1869 over about 20 years; the day of the foundation is the Thai article's, 22 January 2412 by the old calendar, which it gives as 2413 by the new (https://th.wikipedia.org/wiki/วัดราชบพิธสถิตมหาสีมารามราชวรวิหาร)"}
+    - {until: "2025", source: "https://th.wikipedia.org/wiki/วัดราชบพิธสถิตมหาสีมารามราชวรวิหาร", note: "the mosaics of the life of Rama V on the walls of the ordination hall, wished for by Rama VII"}
+  maker:
+    - {value: Phra Achan Daeng, role: designer, source: "https://th.wikipedia.org/wiki/วัดราชบพิธสถิตมหาสีมารามราชวรวิหาร", note: "a monk of Wat Hong Rattanaram; the pattern of the porcelain tiles, which were made in China"}
+    - {value: Prince Narisara Nuwattiwong, role: designer, source: "https://th.wikipedia.org/wiki/วัดราชบพิธสถิตมหาสีมารามราชวรวิหาร", note: "the pattern on the walls inside the ordination hall, under Rama VII"}
+  use:
+    - {value: temple, from: "1870", source: "https://th.wikipedia.org/wiki/วัดราชบพิธสถิตมหาสีมารามราชวรวิหาร", note: "the temple of the reigns of Rama V, VII and IX, seat of three Supreme Patriarchs"}
+    - {value: royal cemetery, source: "https://en.wikipedia.org/wiki/Wat_Ratchabophit", note: "at the western end of the grounds, for members of the royal family; no page read dates its start"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin", note: "5:00-20:00 daily, free; 6:00-18:00 by a listing of October 2026, which warns that the ordination hall is not always open (https://www.visitthailandtoday.com/temples-culture/bangkok/wat-ratchabophit). The infobox of the Thai article has 8:00-13:30, perhaps of the halls (https://th.wikipedia.org/wiki/วัดราชบพิธสถิตมหาสีมารามราชวรวิหาร); the city guide of 30 June 2026 asks at every temple for covered shoulders and knees of men and women, and for shoes off before any temple building (https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide). No page read says that visitors of other faiths are kept out"}
+  visible: something
+  address: "2 Fueang Nakhon Road, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Ratchabophit"
+  founded: {from: "1870-01-22", source: "https://th.wikipedia.org/wiki/วัดราชบพิธสถิตมหาสีมารามราชวรวิหาร", note: "the foundation ceremony; 1869 by the old Thai year, which ran on into the spring"}
+  stood: true
+  picture: "Bangkok- Wat Ratcha Bophit from a third floor วัดราขบพิธ มุมสูง (2025) - img 04.jpg"
+  outline: {osm: way/138947464}
+kinds:
+  places-of-worship: {type: temple}
+  cemeteries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Ratchabophit"
+  - "https://th.wikipedia.org/wiki/วัดราชบพิธสถิตมหาสีมารามราชวรวิหาร"
+  - "https://de.wikipedia.org/wiki/Wat_Ratchabophit"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+  - "https://www.khaosodenglish.com/news/2026/11/28/princess-bajrakitiyabhas-royal-cremation-set-for-1-5-february-2027/"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/wat-ratchabophit"
+unmodelled: []
+notes: |
+  The temple Rama V built for his reign, across the old moat from Wat Ratchapradit. A gilded chedi 43 m high stands in a round gallery, and the halls open into it on the four sides, a plan
+  the German article likens to Nakhon Pathom's. Walls and pillars are clad in Bencharong porcelain tiles, designed by the monk Phra Achan Daeng of Wat Hong Rattanaram and made in China. The ordination hall is Thai
+  outside and gilded Italian Gothic within; its doors show the orders of the kingdom in mother-of-pearl.
+  Three nobles directed the building, Prince Pradit Worakan first among them; as overseers they are no makers.
+  The chief Buddha, Phra Phuttha Angkhirot, was set in the ordination hall on 12 September 1872. A registered ancient monument since 22 November 1949.
+  In the Royal Cemetery stand chedis, Khmer towers and a mausoleum like a church. The Rangsi Vadhana Memorial holds the ashes of Prince Mahidol, father of two kings, and of the Princess
+  Mother; those of Princess Bajrakitiyabha are to be laid there after her cremation, announced for February 2027 (Khaosod English).
+  The present Supreme Patriarch is its abbot. Pope John Paul II came here in May 1984 and Pope Francis on 21 November 2019.
+  Built over about 20 years; no page read gives the year a hall was finished.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-pho-massage
+statements:
+  name: Thai massage at Wat Pho
+  alias: [Wat Pho Thai Traditional Medical and Massage School, โรงเรียนแพทย์แผนโบราณวัดพระเชตุพน]
+  shape: none
+  placed_in: Thailand > Bangkok
+  held_at: {value: wat-pho, source: "https://en.wikipedia.org/wiki/Wat_Pho", note: "in two pavilions at the eastern edge of the temple's compound"}
+  access: {value: open, source: "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide", note: "about 420 baht an hour for a Thai or a foot massage (June 2026). By Wikivoyage massages are given 8:30-18:00 daily, and the school teaches a course of five days for 8,700 baht at the same hours, in its house outside the temple, 392/25-28 Soi Pen Phat 1 (https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin). The pavilions stand inside the temple, for which foreigners pay 300 baht; no page read says whether a guest of the massage alone pays it"}
+  website: {value: "http://www.watpomassage.com/", source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin", note: "it answers, but its text is filled in by a script and was not read"}
+  address: "Wat Pho, 2 Sanam Chai Road, Phra Nakhon, Bangkok"
+  founded: {from: "1955", source: "https://en.wikipedia.org/wiki/Traditional_Thai_massage", note: "the school opened inside Wat Pho"}
+  picture: "Watphomedpavillon0408a.jpg"
+kinds:
+  wellness: {}
+  on-site-activities: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Pho"
+  - "https://en.wikipedia.org/wiki/Traditional_Thai_massage"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+unmodelled: []
+notes: |
+  Massage by the school of the temple where Rama III had the pressure points of the body cut in stone from 1832 on. By the English article on the temple
+  it was the first school of Thai medicine the Ministry of Education approved. It teaches pharmacy, medical practice, midwifery and massage.
+  A visitor either has a massage in the pavilions or takes a course. The article on Wat Pho has the school set up in 1955 and, in another line, a private school
+  founded in 1957. The picture shows the temple's medicine pavilion with its plaques, not a massage. No Wikidata item.

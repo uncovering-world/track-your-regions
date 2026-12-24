@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rattanakosin-island
+ids: {wikidata: Q2132910}
+statements:
+  name: Rattanakosin Island
+  alias: [Ko Rattanakosin, Old City, Rattanakosin, เกาะรัตนโกสินทร์]
+  shape: area
+  location: {lat: 13.74917, lon: 100.49167}
+  placed_in: Thailand > Bangkok
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Rattanakosin_Island", note: "a quarter of the city, open at all times"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rattanakosin_Island"
+  founded: {from: "1782", source: "https://en.wikipedia.org/wiki/Rattanakosin_Island", note: "as the capital of Rama I"}
+  picture: "Bangkok GrandPalace from River.jpg"
+  outline: {osm: relation/14038954}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rattanakosin_Island"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://de.wikipedia.org/wiki/Rattanakosin"
+unmodelled: []
+notes: |
+  The walled city of Rama I, made an island by moats dug from a bend of the Chao Phraya. Inner Rattanakosin lies between the river and the old moat, Khlong Khu Mueang Doem, with the palace, Wat Pho, Sanam Luang and the museums;
+  outer Rattanakosin lies between that and Khlong Rop Krung, with the Giant Swing, Wat Suthat and the Democracy Monument.
+  By the Thai article the two make 4.142 square km, 1.647 the inner and 2.495 the outer. The name is modern: it was set in 1977 for the conservation of the old town.
+  Rules of 2021 stretch the protected town to the third moat, Khlong Phadung Krung Kasem, 8.883 square km in all. This file keeps to the old bound, so Wat Saket, across Khlong Rop Krung, is not within it.
+  Before 1782 the bank held a settlement of Chinese and Vietnamese, who were moved to what is now Chinatown.

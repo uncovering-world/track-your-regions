@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ratchadamnoen-avenue
+ids: {wikidata: Q1398390}
+statements:
+  name: Ratchadamnoen Avenue
+  alias: [Rajdamnern Avenue, Thanon Ratchadamnoen, ถนนราชดำเนิน]
+  shape: line
+  location: {lat: 13.7571, lon: 100.50039}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://en.wikipedia.org/wiki/Ratchadamnoen_Avenue", note: "its inner and middle parts, as far as the outer moat"}
+  construction:
+    - {from: "1899", until: "1903", source: "https://en.wikipedia.org/wiki/Ratchadamnoen_Avenue", note: "the outer stretch first; the middle one was ordered in 1901, the inner one ended the work"}
+    - {from: "1939", until: "1941-06-24", source: "https://en.wikipedia.org/wiki/Ratchadamnoen_Avenue", note: "the middle stretch, Ratchadamnoen Klang, widened, its mahogany trees felled and ten buildings of several storeys raised along it"}
+  use:
+    - {value: street, from: "1903", source: "https://en.wikipedia.org/wiki/Ratchadamnoen_Avenue"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Ratchadamnoen_Avenue", note: "a main road, open at all times"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ratchadamnoen_Avenue"
+  stood: {from: "1903", source: "https://en.wikipedia.org/wiki/Ratchadamnoen_Avenue"}
+  picture: "Thanon Ratchadamnoen Nok viewedfrom Phan Fa Lilat Bridge.jpg"
+  line: [{osm: way/24681047}, {osm: way/25715078}, {osm: way/25715079}, {osm: way/25715083}, {osm: way/25715087}, {osm: way/32809639}, {osm: way/134010893}, {osm: way/152825549}, {osm: way/152825551}, {osm: way/156420649}, {osm: way/162363628}, {osm: way/162639456}, {osm: way/162669720}, {osm: way/169343042}, {osm: way/169343049}, {osm: way/169343050}, {osm: way/175803643}, {osm: way/175803646}, {osm: way/175803660}, {osm: way/175803662}, {osm: way/175803676}, {osm: way/175803677}, {osm: way/176753954}, {osm: way/176753955}, {osm: way/176753956}, {osm: way/176753959}, {osm: way/176753960}, {osm: way/176753968}, {osm: way/176763275}, {osm: way/183996296}, {osm: way/183996300}, {osm: way/351091866}, {osm: way/610099362}, {osm: way/626368194}, {osm: way/672630026}, {osm: way/675633757}, {osm: way/684292613}, {osm: way/684292614}, {osm: way/684292615}, {osm: way/747276279}, {osm: way/747276280}, {osm: way/747276282}, {osm: way/1010193159}, {osm: way/1039863985}, {osm: way/1041412594}, {osm: way/1055342152}, {osm: way/1155039455}, {osm: way/1155039456}, {osm: way/1161098501}, {osm: way/1161098504}, {osm: way/1161155532}, {osm: way/1173503699}, {osm: way/1196683282}, {osm: way/1196683284}, {osm: way/1232069718}, {osm: way/1232069719}, {osm: way/1232069720}, {osm: way/1232069721}, {osm: way/1232069722}, {osm: way/1350347641}, {osm: way/1550753744}, {osm: way/1550753745}, {osm: way/1550753746}, {osm: way/1550753747}, {osm: way/1550753748}, {osm: way/1550753749}, {osm: way/1550780553}, {osm: way/1550780554}, {osm: way/1550780555}, {osm: way/1550780556}, {osm: way/1550791259}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Ratchadamnoen_Avenue"
+  - "https://th.wikipedia.org/wiki/ถนนราชดำเนิน_(กรุงเทพมหานคร)"
+  - "https://de.wikipedia.org/wiki/Thanon_Ratchadamnoen"
+unmodelled: []
+notes: |
+  The royal way from the Grand Palace to the Dusit Palace, 3.3 km in the German article, which Rama V ordered after his journey to Europe of 1897. Three stretches: Ratchadamnoen Nai along Sanam Luang, Klang from
+  the old moat to the Phan Fa Lilat Bridge with the Democracy Monument in its middle, and Nok, north to the Royal Plaza. The first two lie on Rattanakosin Island, the third beyond it, so no
+  container is stated.
+  The art deco blocks of the middle stretch are of the time of the People's Party; no page read names their architect. In January 2020 the Crown Property Bureau's plan to rebuild or pull down ten of them was announced.
+  The avenue was the scene of the risings of 1973 and 1992 and of the crackdown of 2010, with over 20 dead on Ratchadamnoen Klang.
+  On the king's birthday it is dressed with lights and portraits.

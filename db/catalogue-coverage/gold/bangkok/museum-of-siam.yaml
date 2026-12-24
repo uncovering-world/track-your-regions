@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-of-siam
+ids: {wikidata: Q6584164}
+statements:
+  name: Museum Siam
+  alias: [Museum of Siam, มิวเซียมสยาม]
+  shape: point
+  location: {lat: 13.74414, lon: 100.49413}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "in Phra Borom Maha Ratchawang subdistrict, which the page counts to the inner island"}
+  construction:
+    - {from: "1921", until: "1922", source: "https://en.wikipedia.org/wiki/Museum_Siam", note: "as the Ministry of Commerce"}
+  maker:
+    - {value: Mario Tamagno, role: architect, source: "https://en.wikipedia.org/wiki/Museum_Siam"}
+    - {value: Guadrelli, role: architect, source: "https://en.wikipedia.org/wiki/Museum_Siam"}
+    - {value: Vittorio Novi, role: artist, source: "https://en.wikipedia.org/wiki/Museum_Siam", note: "the decoration"}
+  use:
+    - {value: ministry, from: "1922", until: "1999", source: "https://en.wikipedia.org/wiki/Museum_Siam", note: "of commerce, for a time of transport, and of commerce again from 1972"}
+    - {value: museum, from: "2008-04-02", source: "https://th.wikipedia.org/wiki/มิวเซียมสยาม", note: "open to visitors; the inauguration was on 23 December 2007 by the English article, whose infobox has 2 April 2007"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/bangkok/museum-siam", note: "10:00-18:00; 100 baht for Thais and foreigners alike, students from 15 on 50, free under 15 and over 60, by a listing of October 2026 that quotes the museum's own price list; the same in June 2020 (https://www.thairath.co.th/lifestyle/travel/1862738). A guide's list of 2026 has 200 baht (https://yourthaiguide.com/bangkok-big-list-of-entry-fees/), Wikivoyage 300 for foreigners and free entry from 16:00. The museum's own site could not be read"}
+  season_rule: {value: "Closed on Mondays", source: "https://www.inyourpocket.com/thailand/bangkok/venues/museum-siam"}
+  visible: something
+  address: "4 Sanam Chai Road, Phra Nakhon, Bangkok"
+  website: {value: "https://www.museumsiam.org/", source: "https://www.inyourpocket.com/thailand/bangkok/venues/museum-siam"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_Siam"
+  founded: {from: "2007", source: "https://en.wikipedia.org/wiki/Museum_Siam", note: "\"established in 2007\""}
+  stood: {from: "1922", source: "https://en.wikipedia.org/wiki/Museum_Siam"}
+  picture: "มิวเซียมสยาม พิพิธภัณฑ์การเรียนรู้ 3.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_Siam"
+  - "https://th.wikipedia.org/wiki/มิวเซียมสยาม"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://www.inyourpocket.com/thailand/bangkok/venues/museum-siam"
+  - "https://www.thairath.co.th/lifestyle/travel/1862738"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/museum-siam"
+  - "https://yourthaiguide.com/bangkok-big-list-of-entry-fees/"
+unmodelled: []
+notes: |
+  A hands-on museum that asks what it means to be Thai, in the old Ministry of Commerce behind Wat Pho. Its lasting show, Decoding Thainess, of 2018, fills 14 rooms; labels are in Thai and English.
+  Before the ministry the ground held a palace of sons of Rama III. Its engineer was E. G. Gollo. The building was made of concrete with an eye to fire, and is a registered ancient monument since 2005.
+  Sanam Chai station of the underground lies at the door.

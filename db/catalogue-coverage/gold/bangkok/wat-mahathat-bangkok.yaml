@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-mahathat-bangkok
+ids: {wikidata: Q1477677}
+statements:
+  name: Wat Mahathat
+  alias: [Wat Mahathat Yuwaratrangsarit, Wat Salak, วัดมหาธาตุยุวราชรังสฤษฎิ์, วัดมหาธาตุยุวราชรังสฤษฎิ์ราชวรมหาวิหาร]
+  shape: area
+  location: {lat: 13.75536, lon: 100.49}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://de.wikipedia.org/wiki/Wat_Mahathat_(Bangkok)", note: "in the old town, the Rattanakosin Island, between the Grand Palace and the old Front Palace"}
+  construction:
+    - {from: "1783", until: "1788", source: "https://de.wikipedia.org/wiki/Wat_Mahathat_(Bangkok)", note: "burnt down in 1802: the old temple built anew by the Front Palace prince Maha Sura Singhanat, together with his palace; the council of monks opened in it on 12 November 1788"}
+    - {from: "1802", until: "", source: "https://de.wikipedia.org/wiki/Wat_Mahathat_(Bangkok)", note: "the Mondop, in its plain form of today, the ordination hall, made larger, and the assembly hall (wihan), after the fire of 2 April 1802. By the Thai article the fire took the roof of the Mondop, in 2344 of the Buddhist era, 1801 or 1802"}
+    - {from: "1844", until: "1851", source: "https://de.wikipedia.org/wiki/Wat_Mahathat_(Bangkok)", note: "the works of Rama III: porches before and behind the assembly hall and brick houses for about 1000 monks; nearly done when he died in April 1851"}
+    - {from: "1896", until: "1916-01-06", source: "https://de.wikipedia.org/wiki/Wat_Mahathat_(Bangkok)", note: "the building on Sanam Luang begun for the cremation of the crown prince Vajirunhis and meant to serve as a school of monks; Rama VI opened the National Library in it. Today it is called Thawon Watthu. By the Thai article it was ordered in 2437 of the Buddhist era, 1894 or 1895"}
+  use:
+    - {value: temple, from: "1788", source: "https://de.wikipedia.org/wiki/Wat_Mahathat_(Bangkok)", note: "as rebuilt by the Front Palace prince; a temple stood here before Bangkok was founded"}
+    - {value: library, from: "1916-01-06", until: "", source: "https://de.wikipedia.org/wiki/Wat_Mahathat_(Bangkok)", note: "the National Library, in the building on Sanam Luang; no page read dates its leaving"}
+    - {value: school for monks, from: "1889", source: "https://en.wikipedia.org/wiki/Wat_Mahathat_Yuwaratrangsarit", note: "today Mahachulalongkornrajavidyalaya University, whose first class was admitted in 1889"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin", note: "the International Buddhist Meditation Centre, in section 5, holds sessions open to foreigners at 7:00-10:00, 13:00-16:00 and 18:00-20:00 daily, free, with gifts welcome; those who stay the night keep eight precepts and wear white. The city guide of 30 June 2026 asks at every temple for covered shoulders and knees of men and women, and for shoes off before any temple building (https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide). The temple is open 8:00-18:00 daily by a listing of October 2026 (https://www.visitthailandtoday.com/temples-culture/bangkok/wat-maha-that-yuvarat-rangsarit-ratchaworamahawihan)"}
+  visible: something
+  address: "3 Maharat Road, Phra Nakhon, Bangkok"
+  website: {value: "http://www.watmahathat.com/", source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin", note: "of the meditation centre; not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Mahathat_Yuwaratrangsarit"
+  stood:
+    - {from: "1788", until: "1802-04-02", reason: destroyed, source: "https://de.wikipedia.org/wiki/Wat_Mahathat_(Bangkok)", note: "burnt down to the ground by this page; by the Thai article only the Mondop lost its roof"}
+    - {from: "180X", source: "https://de.wikipedia.org/wiki/Wat_Mahathat_(Bangkok)", note: "raised again at once; no page read gives the year the halls were done"}
+  picture: "Wat mahathat bkk 05.jpg"
+  outline: {osm: way/178329987}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Mahathat_Yuwaratrangsarit"
+  - "https://th.wikipedia.org/wiki/วัดมหาธาตุยุวราชรังสฤษฎิ์ราชวรมหาวิหาร"
+  - "https://de.wikipedia.org/wiki/Wat_Mahathat_(Bangkok)"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/wat-maha-that-yuvarat-rangsarit-ratchaworamahawihan"
+unmodelled:
+  - fact: "Prince Mongkut, later Rama IV, entered Wat Mahathat as a novice on 24 May 1817 and studied Pali there after 1824"
+    class: person-tie
+    missing: "a person's life at a place, with its dates"
+notes: |
+  A royal temple of the first class, chief temple of the Maha Nikaya order, between the Grand Palace and the former Front Palace. It was Wat Salak in the Ayutthaya period, at a date no page gives.
+  The Front Palace prince renamed it Wat Nibbanaram; it was Wat Phra Si Sanphet for the council of 1788, which put the Buddhist scriptures in order again after the
+  fall of Ayutthaya, and Wat Mahathat from 1803, 1804 by the German article. The present name honours the crown prince Vajirunhis; the Thai article has it given in 1896.
+  By the German article the prince laid a curse on whoever altered his temple, so nothing was repaired for some 40 years, until Rama III.
+  The English article puts the last renaming in 1996, against the 1896 of the Thai one.
+  A registered ancient monument since 22 November 1949.

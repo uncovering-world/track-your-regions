@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: democracy-monument
+ids: {wikidata: Q1186076}
+statements:
+  name: Democracy Monument
+  alias: [Anusawari Prachathipatai, อนุสาวรีย์ประชาธิปไตย]
+  shape: point
+  location: {lat: 13.75667, lon: 100.50167}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "in Bowon Niwet subdistrict, which the page counts to the outer island"}
+  construction:
+    - {from: "1939-07", until: "1940-06-24", source: "https://th.wikipedia.org/wiki/อนุสาวรีย์ประชาธิปไตย", note: "the first stone was laid on 24 June 1939, and it was opened on the eighth anniversary of the revolution"}
+  maker:
+    - {value: Mom Luang Pum Malakul, role: architect, source: "https://th.wikipedia.org/wiki/อนุสาวรีย์ประชาธิปไตย", note: "his design won the competition by this page, and the infobox of the English article agrees"}
+    - {value: Silpa Bhirasri, role: artist, source: "https://en.wikipedia.org/wiki/Democracy_Monument", note: "the reliefs; the page writes him by the name he was born with, Corrado Feroci"}
+    - {value: Sitthidet Saenghiran, role: artist, source: "https://th.wikipedia.org/wiki/อนุสาวรีย์ประชาธิปไตย", note: "sculptor; the infobox names him with Feroci"}
+    - {value: Christiani & Nielsen, role: builder, source: "https://en.wikipedia.org/wiki/Democracy_Monument"}
+  commemorates: {value: Q2120252, source: "https://en.wikipedia.org/wiki/Democracy_Monument", note: "the Siamese revolution of 1932"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Democracy_Monument", note: "in a traffic circle, seen from the pavements at any time; the article finds the island all but out of reach on foot in heavy traffic"}
+  visible: something
+  address: "Ratchadamnoen Klang Road, at Dinso Road, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Democracy_Monument"
+  stood: {from: "1940-06-24", source: "https://th.wikipedia.org/wiki/อนุสาวรีย์ประชาธิปไตย"}
+  picture: "010-Democracy Monument.jpg"
+kinds:
+  monuments-and-memorials: {type: monument}
+sources:
+  - "https://en.wikipedia.org/wiki/Democracy_Monument"
+  - "https://th.wikipedia.org/wiki/อนุสาวรีย์ประชาธิปไตย"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://de.wikipedia.org/wiki/Demokratiedenkmal"
+unmodelled:
+  - fact: "The Democracy Monument is laid to another architect as well: the German article and the text of the English one name Chitrasen Aphaiwong, called Mew, brother of the minister Khuang"
+    class: attributed-maker
+    missing: "two rival makers, apart from one known for certain"
+notes: |
+  Four wings 24 m high round a turret that carries the constitution of 1932 on two offering bowls. The measures stand for the date of the revolution, 24 June 2475 of the Buddhist era:
+  the wings for the day, the turret of 3 m for June, then the third month, and 75 small cannon for the year.
+  Field Marshal Phibun, then a military ruler, had it built as the middle of a new boulevard; people living there were given 60 days to leave.
+  It marks kilometre zero of Thailand's roads, by the Thai article. It was the rallying point of the student rising of 1973, of the protests of 1992, when soldiers killed scores of people
+  here, and of those of 2010, 2013-2014 and 2020. An underground station beside it is being built. Registered as an ancient monument on 12 July 2018.
+  The German article has it opened on 22 June 1940.

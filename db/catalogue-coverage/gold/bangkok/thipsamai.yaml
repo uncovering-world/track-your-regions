@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: thipsamai
+ids: {wikidata: Q130535616}
+statements:
+  name: Thipsamai
+  alias: [Thip Samai, Pad Thai Pratu Phi, ทิพย์สมัย, ผัดไทยประตูผี]
+  shape: point
+  location: {lat: 13.75282, lon: 100.50479}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "in Samran Rat subdistrict, which the page counts to the outer island"}
+  use:
+    - {value: restaurant, from: "1966", source: "https://th.wikipedia.org/wiki/ทิพย์สมัย", note: "as a shop and under this name; a street stall before"}
+  access: {value: open, source: "https://thipsamai.com/", note: "9:00-24:00, by its own page of December 2026"}
+  season_rule: {value: "Closed on Tuesdays", source: "https://thipsamai.com/"}
+  visible: something
+  address: "313-315 Maha Chai Road, Phra Nakhon, Bangkok"
+  website: {value: "https://thipsamai.com/", source: "https://thipsamai.com/"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Thipsamai"
+  founded: {from: "1950", source: "https://th.wikipedia.org/wiki/ทิพย์สมัย", note: "as a stall, in 2493 of the Buddhist era; the English article says only the 1950s"}
+  stood: true
+  picture: "Thipsamai (September 2016).jpeg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Thipsamai"
+  - "https://th.wikipedia.org/wiki/ทิพย์สมัย"
+  - "https://thipsamai.com/"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://www.inyourpocket.com/thailand/bangkok/venues/thipsamai"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+unmodelled: []
+notes: |
+  A house of pad thai, called by many the best in Bangkok, by the old Ghost Gate, Pratu Phi. Samai Baisamut sold the noodles with her mother from a boat before she set up here; the house bears her name and is her son's.
+  It is known for noodles from Chanthaburi fried in oil of prawns, and for a pad thai wrapped in a thin omelette.
+  The house tells that Prime Minister Phibun called its pad thai the true one; the historian Siripote Laomanacharoen holds such tales for unproven.
+  It has branches in the shopping centres Iconsiam, Siam Paragon and King Power Rangnam and at Phutthamonthon Sai 4.
+  Wikivoyage's hours, 19:00-3:00, are out of date.
+  No page read dates the building it is in.

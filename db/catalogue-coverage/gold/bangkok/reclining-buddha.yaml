@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: reclining-buddha
+ids: {wikidata: Q13017529}
+statements:
+  name: Reclining Buddha
+  alias: [Phra Phutthasaiyat, พระพุทธไสยาส, พระนอนวัดโพธิ์]
+  held_at: {value: wat-pho, source: "https://en.wikipedia.org/wiki/Wat_Pho", note: "in a hall of its own, built round it"}
+  iconic: true
+  wikipedia_url: "https://th.wikipedia.org/wiki/พระพุทธไสยาส_วัดพระเชตุพนวิมลมังคลารามราชวรมหาวิหาร"
+  picture: "พระพุทธไสยาสวัดพระเชตุพน.jpg"
+  work_type: sculpture
+  depicts: [Q9441]
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Pho"
+  - "https://th.wikipedia.org/wiki/พระพุทธไสยาส_วัดพระเชตุพนวิมลมังคลารามราชวรมหาวิหาร"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+unmodelled: []
+notes: |
+  A Buddha 46 m long and 15 m high, lying on its right side with the head on its arm: a core of brick, shaped in plaster and gilded.
+  Rama III had it made in his great works at Wat Pho, in 1832 by the English article; no page read names who made it.
+  It shows the Buddha entering Nirvana by the English article; the Thai one names the posture for his teaching of the giant Asurinthrahu,
+  and calls it the third longest reclining Buddha in the country.
+  The soles of the feet are inlaid with mother-of-pearl in 108 signs: 3 m high and 4.5 m long by the English article, 1.5 by 5 m each by the Thai one. Along the wall stand 108
+  bronze bowls for coins. The hall barely holds the statue, so it is seen from end to end and never whole. It is honoured each year about Songkran, in April.

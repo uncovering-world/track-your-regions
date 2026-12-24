@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khon
+ids: {wikidata: Q915953}
+statements:
+  name: Khon
+  alias: [Khon masked dance drama, โขน]
+  shape: none
+  placed_in: {value: Thailand, source: "https://en.wikipedia.org/wiki/Khon", note: "\"a dance drama genre from Thailand\", older than Bangkok"}
+  held_at:
+    - {value: national-theatre, source: "https://www.thaipost.net/news-update/998885/", note: "a khon of the Ramakien was on the bill of the trial shows of May 2026, after four years of works"}
+    - {value: sala-chalermkrung, source: "https://th.wikipedia.org/wiki/ศาลาเฉลิมกรุง", note: "khon has been staged there since the house was rebuilt in 1993; a short show of 25 minutes is given Monday to Friday at 13:00, 14:30 and 16:00, by the article, which dates the bill to no year"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khon"
+  picture: "Khon Thammasat 20090306 01.jpg"
+kinds:
+  shows-and-performances: {}
+  intangible-heritage:
+    listed: {from: "2018-11-29", source: "https://th.wikipedia.org/wiki/โขน", note: "UNESCO's Representative List, as Khon, masked dance drama in Thailand"}
+sources:
+  - "https://en.wikipedia.org/wiki/Khon"
+  - "https://th.wikipedia.org/wiki/โขน"
+  - "https://de.wikipedia.org/wiki/Khon"
+  - "https://th.wikipedia.org/wiki/ศาลาเฉลิมกรุง"
+  - "https://th.wikipedia.org/wiki/โรงละครแห่งชาติ_(ประเทศไทย)"
+  - "https://www.thaipost.net/news-update/998885/"
+unmodelled:
+  - fact: "Khon is a theatre of the whole country that a traveller in Bangkok expects to see there"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in Thailand it is not listed in Bangkok, and placing it in Bangkok too would claim it as Bangkok's"
+notes: |
+  A dance drama on the Ramakien, the Thai Ramayana, once of the royal court. The dancers of demons and monkeys wear masks and do not speak: narrators tell and sing the
+  story to a piphat orchestra. Men alone danced it once; women dance in it today. Simon de la Loubere saw it in Ayutthaya in 1687 and described its masks.
+  The Fine Arts Department took over khon, drama and music from the royal household in 2475 of the Buddhist era, 1932 or 1933 (the Thai article on the National Theatre).

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-suthat
+ids: {wikidata: Q2166761}
+statements:
+  name: Wat Suthat
+  alias: [Wat Suthat Thepphawararam, วัดสุทัศน์, วัดสุทัศนเทพวราราม]
+  shape: area
+  location: {lat: 13.75105, lon: 100.50107}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://en.wikipedia.org/wiki/Wat_Suthat", note: "\"within the Inner Rattanakosin area\"; the Thai article on the island counts its subdistrict, Wat Ratchabophit, to the outer island"}
+  construction:
+    - {from: "1807-02-01", until: "1809", source: "https://de.wikipedia.org/wiki/Wat_Suthat", note: "under Rama I: the first stone, on a Sunday, and by the Thai article no more than the foundations of the great assembly hall (wihan). The Thai article has the temple begun in 2350 of the Buddhist era, 1807 or 1808"}
+    - {from: "1809", until: "1824", source: "https://th.wikipedia.org/wiki/วัดสุทัศนเทพวรารามราชวรมหาวิหาร", note: "the assembly hall carried on under Rama II, whose years https://en.wikipedia.org/wiki/Rama_II gives, with its carved doors"}
+    - {from: "1824", until: "1847", source: "https://de.wikipedia.org/wiki/Wat_Suthat", note: "under Rama III, who reigned from 1824 (https://en.wikipedia.org/wiki/Nangklao): the ordination hall, ordered in 1843, the preaching hall, the houses of the monks and the wall; opened with a great feast in 1847"}
+    - {until: "1854~", source: "https://th.wikipedia.org/wiki/วัดสุทัศนเทพวรารามราชวรมหาวิหาร", note: "the preaching hall (sala kan parian) in the monks' quarter, of 2397 in the Buddhist era, 1854 or 1855"}
+  maker:
+    - {value: Rama II, role: artist, source: "https://en.wikipedia.org/wiki/Wat_Suthat", note: "carved doors of the assembly hall with his own hand"}
+  use:
+    - {value: temple, from: "1843", source: "https://de.wikipedia.org/wiki/Wat_Suthat", note: "the year the first abbot took his office; a royal temple of the first class"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/bangkok/wat-suthat-thepwararam-ratchaworamahawihan", note: "8:30-20:00 daily, 100 baht for foreigners, free for Thais, by a listing of October 2026; 9:30-17:00 by a guide's list of 2026 (https://yourthaiguide.com/bangkok-big-list-of-entry-fees/), 8:30-21:00 in Wikivoyage. The city guide of 30 June 2026 asks at every temple for covered shoulders and knees of men and women, and for shoes off before any temple building (https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide). No page read says that visitors of other faiths are kept out"}
+  visible: something
+  address: "146 Bamrung Mueang Road, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Suthat"
+  founded: {from: "1807-02-01", source: "https://de.wikipedia.org/wiki/Wat_Suthat", note: "the first stone"}
+  stood: {from: "1847", source: "https://en.wikipedia.org/wiki/Wat_Suthat", note: "finished in the reign of Rama III; the article's lead has 1847 or 1848"}
+  picture: "2016 Bangkok, Dystrykt Phra Nakhon, Wat Suthat (34).jpg"
+  outline: {osm: way/32011053}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Suthat"
+  - "https://th.wikipedia.org/wiki/วัดสุทัศนเทพวรารามราชวรมหาวิหาร"
+  - "https://de.wikipedia.org/wiki/Wat_Suthat"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+  - "https://en.wikipedia.org/wiki/Rama_II"
+  - "https://en.wikipedia.org/wiki/Nangklao"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/wat-suthat-thepwararam-ratchaworamahawihan"
+  - "https://yourthaiguide.com/bangkok-big-list-of-entry-fees/"
+unmodelled: []
+notes: |
+  A royal temple behind the Giant Swing. Its assembly hall was raised for Phra Si Sakyamuni, a great bronze Buddha of Sukhothai that Rama I had brought down from Wat Mahathat there. On the back of the
+  Buddha's throne is a limestone relief of the Dvaravati period, once gilded and now bare stone, 2.4 m high, of the 7th or 8th century. Twenty-eight Chinese pagodas stand round the lower terrace.
+  The doors at the front burnt on 13 November 1959, and the carved leaves are now in the National Museum.
+  The ordination hall is held to be the longest in Thailand, and has murals of the reign of Rama III.
+  Part of the ashes of King Ananda Mahidol, Rama VIII, was laid in the throne of Phra Si Sakyamuni in 1950, and he is remembered here each 9 June.
+  An old saying, the ghost of Wat Suthat, tells of a tall hungry ghost seen before the temple at night.

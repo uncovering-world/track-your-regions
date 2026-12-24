@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: thai-massage
+ids: {wikidata: [Q965389, Q97306888]}
+statements:
+  name: Thai massage
+  alias: [Traditional Thai massage, Nuad Thai, Nuat Thai, นวดไทย, นวดแผนโบราณ, การนวดแผนไทย]
+  shape: none
+  is_class: true
+  placed_in: {value: Thailand, source: "https://th.wikipedia.org/wiki/การนวดแผนไทย", note: "a practice of the whole country, kept both at court and in villages"}
+  held_at: {value: wat-pho, source: "https://en.wikipedia.org/wiki/Wat_Pho", note: "taught and given in the temple"}
+  access: {value: open, source: "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide", note: "about 420 baht an hour at Wat Pho's school in 2026; one stays dressed in light, loose clothes, and oil is mostly not used (https://en.wikipedia.org/wiki/Traditional_Thai_massage)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Traditional_Thai_massage"
+  picture: "Thaimassage.jpg"
+kinds:
+  wellness: {}
+  intangible-heritage:
+    listed: {from: "2019-12-12", source: "https://th.wikipedia.org/wiki/การนวดแผนไทย", note: "UNESCO's Representative List, as Nuad Thai, traditional Thai massage; the day is Thailand's, one in the morning"}
+sources:
+  - "https://en.wikipedia.org/wiki/Traditional_Thai_massage"
+  - "https://th.wikipedia.org/wiki/การนวดแผนไทย"
+  - "https://de.wikipedia.org/wiki/Thai-Massage"
+  - "https://en.wikipedia.org/wiki/Wat_Pho"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+unmodelled:
+  - fact: "Thai massage is given in parlours, hotels and temples all over Bangkok and the country"
+    class: one-of-many-places
+    missing: "the open set of places that offer a treatment; held_at would have to state it whole"
+  - fact: "Thai massage is a practice of the whole country that a traveller in Bangkok expects to try there"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in Thailand it is not listed in Bangkok, and placing it in Bangkok too would claim it as Bangkok's"
+notes: |
+  A treatment on a mat, with pressure along lines of the body called sen, stretching and postures like those of yoga. Tradition names Jivaka, physician of the Buddha,
+  as its father. An inscription of the Sukhothai period speaks of healing by massage, and the court of Ayutthaya had a department of masseurs.
+  The Thai article tells the court style, with hands and fingers alone, from the common style, which uses elbows, knees and feet, and treatment by a licensed practitioner from
+  massage for rest, given after a course of 150 hours.
+  Wat Pho gathered the knowledge on 60 stone plaques under Rama III. Q97306888 is the item of UNESCO's inscription, of the same practice.

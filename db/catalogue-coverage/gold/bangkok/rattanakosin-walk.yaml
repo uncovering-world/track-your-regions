@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rattanakosin-walk
+ids: {wikidata: Q14230747}
+statements:
+  name: Rattanakosin Tour
+  alias: [Rattanakosin walk]
+  shape: line
+  placed_in: Thailand > Bangkok
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Rattanakosin_Tour", note: "through the streets, free; the palace and the museums on the way have tickets, hours and closing days of their own"}
+  visible: something
+  picture: {rule: "a picture of the walk's first stops, the City Pillar Shrine and the Grand Palace, seen from Sanam Luang", note: "no picture of the walk itself was found on Commons in December 2026"}
+kinds:
+  hiking-trails-and-walks: {}
+  day-trips-and-itineraries: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Rattanakosin_Tour"
+unmodelled: []
+notes: |
+  Wikivoyage's day on foot through the old town. Its stops in order: the City Pillar Shrine, the Grand Palace with Wat Phra Kaew, the Amulet Market, the National Museum, Thammasat University,
+  the National Gallery, Santichaiprakan Park with Phra Sumen Fort, and Khao San Road. The page gives no length.
+  Another route is as common in guides: the Grand Palace, Wat Pho and, across the river by ferry, Wat Arun; In Your Pocket's guide to the temples tells it. Neither is waymarked.

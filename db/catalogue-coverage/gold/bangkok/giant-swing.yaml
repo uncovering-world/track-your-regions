@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: giant-swing
+ids: {wikidata: Q1279344}
+statements:
+  name: Giant Swing
+  alias: [Sao Chingcha, Sao Ching Cha, เสาชิงช้า]
+  shape: point
+  location: {lat: 13.75183, lon: 100.50127}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "in Sao Chingcha subdistrict, which the page counts to the outer island"}
+  construction:
+    - {until: "1784-04", source: "https://th.wikipedia.org/wiki/เสาชิงช้า", note: "the first swing, of Rama I, before the Brahmin shrine and not on today's spot (https://en.wikipedia.org/wiki/Giant_Swing). The infobox has 8 April 1784, a Thursday, where the text says a Wednesday"}
+    - {until: "1920-04-12", source: "https://th.wikipedia.org/wiki/เสาชิงช้า", note: "a new swing of teak given by the firm of Louis T. Leonowens; the English article has it moved to its present place then"}
+    - {until: "1970", source: "https://th.wikipedia.org/wiki/เสาชิงช้า", note: "new posts, true to the old form"}
+    - {from: "2006-10", until: "2006-12", source: "https://en.wikipedia.org/wiki/Giant_Swing", note: "the swing of today, of six teak trunks; it was dedicated in September 2007"}
+  use:
+    - {value: Brahmin swing ceremony, from: "1784", until: "", source: "https://en.wikipedia.org/wiki/Giant_Swing", note: "it lapsed under Rama II, who reigned from 1809 to 1824, when lightning had damaged the swing"}
+    - {value: Brahmin swing ceremony, from: "1920", until: "1935", source: "https://en.wikipedia.org/wiki/Giant_Swing", note: "taken up again on the new swing and given up after several deaths; the Thai article says only in the reign of Rama VII"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin", note: "seen from the street at any time, free; it stands on an island in the traffic of Bamrung Mueang Road"}
+  visible: something
+  address: "Bamrung Mueang Road, before Wat Suthat, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Giant_Swing"
+  stood: {from: "1920-04-12", source: "https://th.wikipedia.org/wiki/เสาชิงช้า", note: "on its present spot; the swing of 1784 stood elsewhere"}
+  picture: "Giant swing - Sao Chingcha crop 2013-05-20.jpg"
+kinds:
+  monuments-and-memorials: {type: monument}
+sources:
+  - "https://en.wikipedia.org/wiki/Giant_Swing"
+  - "https://th.wikipedia.org/wiki/เสาชิงช้า"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+unmodelled: []
+notes: |
+  A red frame of teak, 21.15 m high, before Wat Suthat and the city hall. Court Brahmins once held the Triyamphawai ceremony here, in which Brahmins on the swing reached for a bag of coins hung on a post.
+  The first swing, of 1784, made room for a gas plant. The frame of 1920 was repaired in 1959 and its timbers renewed in 1970 and 2006 on the same spot, so it counts as one monument since 1920.
+  The Thai article has the swing moved to its present place under Rama V already. In 1947 a fire from incense sticks burnt the posts; those of 1970 were in iron bands by 1996, and
+  rot was found in them again in 2005. The timbers taken down in 2006 went to the National Museum. A registered ancient monument since 22 November 1949.
+  Pages differ on the end of the ceremony: 1935 in the English article, 1932 in Wikivoyage. The swing itself is gone: what stands is the frame.

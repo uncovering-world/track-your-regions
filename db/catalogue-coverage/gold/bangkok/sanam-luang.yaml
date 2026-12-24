@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sanam-luang
+ids: {wikidata: Q767544}
+statements:
+  name: Sanam Luang
+  alias: [Thong Sanam Luang, Thung Phra Men, Royal Field, สนามหลวง, ท้องสนามหลวง, ทุ่งพระเมรุ]
+  shape: area
+  location: {lat: 13.755, lon: 100.49306}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "named among the sights of the island"}
+  use:
+    - {value: royal cremation ground, from: "1784", source: "https://en.wikipedia.org/wiki/Sanam_Luang", note: "for kings, queens and high princes since Rama I; Queen Sirikit was cremated here on 16 December 2026 (https://www.pattayamail.com/thailandnews/bangkok-opens-queen-mothers-royal-crematorium-to-public-december-20-22-575372)"}
+    - {value: weekend market, from: "1948", until: "1949", source: "https://th.wikipedia.org/wiki/ท้องสนามหลวง", note: "it went to Saranrom Park when the ground was wanted for the cremation of Rama VIII"}
+    - {value: weekend market, from: "1958", until: "1982-01-02", source: "https://th.wikipedia.org/wiki/ท้องสนามหลวง", note: "until it moved to Chatuchak"}
+    - {value: public park, source: "https://th.wikipedia.org/wiki/ท้องสนามหลวง", note: "for rest and sport, and for royal and state ceremonies such as the Ploughing Ceremony in May"}
+  access: {value: restricted, source: "https://www.thaipost.net/x-cite-news/1133174/", note: "in December 2026 part of the ground is a building site: since 23 December the royal crematorium of Queen Sirikit is being changed for the cremation of Princess Bajrakitiyabha, to be ready by the end of January 2027. Otherwise free, 5:00-22:00 daily, the road across it day and night; no selling, parking, sleeping or political rallies (https://th.wikipedia.org/wiki/ท้องสนามหลวง)"}
+  closure: {from: "2010-02-01", until: "2011-08-09", source: "https://th.wikipedia.org/wiki/ท้องสนามหลวง", note: "for the renewal of the ground, whose works ended in April 2011"}
+  visible: something
+  address: "Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sanam_Luang"
+  stood: {from: "1784", source: "https://en.wikipedia.org/wiki/Sanam_Luang", note: "the year of its infobox, under Rama I"}
+  picture: "Sanam Luang Bangkok.jpg"
+  outline: {osm: way/23630232}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Sanam_Luang"
+  - "https://th.wikipedia.org/wiki/ท้องสนามหลวง"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://www.thaipost.net/x-cite-news/1133174/"
+  - "https://www.pattayamail.com/thailandnews/bangkok-opens-queen-mothers-royal-crematorium-to-public-december-20-22-575372"
+  - "https://www.khaosodenglish.com/news/2026/11/28/princess-bajrakitiyabhas-royal-cremation-set-for-1-5-february-2027/"
+unmodelled: []
+notes: |
+  The open field between the Grand Palace and the old Front Palace, 74 rai 63 square wah, about 11.94 ha, ringed with tamarind trees. Rama IV renamed it Thong Sanam Luang in 1855, since
+  the old name, the field of the royal pyre, was held to be ill-omened. Rama V enlarged it with ground of the Front Palace and gave it its oval.
+  The crematorium of Queen Sirikit was opened to the public from 20 to 22 December 2026. The cremation of Princess Bajrakitiyabha is announced for 1 to 5 February 2027, the pyre on 2 February.
+  From 1955 the field was the "Hyde Park" of political meetings. On 6 October 1976 police and right-wing militia killed left-wing protesters here and in Thammasat University beside it.
+  Since the works of 2010-2011 rallies are barred.
+  A registered ancient monument: on 24 October 1977 by the Thai article, 13 December 1977 by the English infobox.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: corrections-museum
+ids: {wikidata: Q4855198}
+statements:
+  name: Corrections Museum
+  alias: [Bangkok Corrections Museum, พิพิธภัณฑ์ราชทัณฑ์]
+  shape: point
+  location: {lat: 13.84828, lon: 100.49012}
+  placed_in: Thailand > Nonthaburi > Nonthaburi
+  within: {value: nonthaburi, source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์ราชทัณฑ์", note: "in Suan Yai, the middle of the town"}
+  construction:
+    - {until: "2019", source: "https://en.wikipedia.org/wiki/Bangkok_Corrections_Museum", note: "the three new buildings at Nonthaburi, handed over to the Department of Corrections that year"}
+  use:
+    - {value: museum, from: "2023-05-19", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์ราชทัณฑ์", note: "at this address; from 17 August 1999 to 2014 it was in the old Bangkok prison, now Rommaninat Park, on Maha Chai Road"}
+  access: {value: open, source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์ราชทัณฑ์", note: "open to the public since 19 May 2023; no page read gives hours or a price for the new house. Those in Wikivoyage are of the old one"}
+  visible: something
+  address: "222 Nonthaburi 1 Road, Suan Yai, Mueang Nonthaburi, Nonthaburi"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bangkok_Corrections_Museum"
+  founded: {from: "1939", source: "https://en.wikipedia.org/wiki/Bangkok_Corrections_Museum", note: "in Bang Kwang Central Prison"}
+  stood: {from: "2019", source: "https://en.wikipedia.org/wiki/Bangkok_Corrections_Museum"}
+  picture: "Corrections Museum sign, Nonthaburi.jpg"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bangkok_Corrections_Museum"
+  - "https://th.wikipedia.org/wiki/พิพิธภัณฑ์ราชทัณฑ์"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin"
+unmodelled: []
+notes: |
+  The museum of Thai prisons and punishments, with shackles, instruments of torture and scenes of execution by sword, gun and injection. It left Bangkok: guides still send
+  visitors to Maha Chai Road in the old town, where it closed in 2014 by the Thai article and in 2015 by the English one. The old house has since become
+  a museum of crime and justice of the Ministry of Justice, another thing than this.
+  Begun by the head of the Corrections Department, Chalo Srithanakon, it went from the prison of Bang Kwang to the officers' training centre across from it on 21 April 1972, then to
+  Bangkok, and back beside that centre in 2023. A shop of goods made by prisoners and a café they serve in stand by the river.

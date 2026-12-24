@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-gallery
+ids: {wikidata: Q1968373}
+statements:
+  name: National Gallery
+  alias: [National Gallery of Thailand, Hor Silp Chao Fa, Hor Sinlapa, "พิพิธภัณฑสถานแห่งชาติ หอศิลป", หอศิลป์เจ้าฟ้า]
+  shape: point
+  location: {lat: 13.75895, lon: 100.49384}
+  placed_in: Thailand > Bangkok
+  within: {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "in Chana Songkhram subdistrict, which the page counts to the outer island"}
+  part_of: {value: rattanakosin-walk, role: member, ordinal: 6, source: "https://en.wikivoyage.org/wiki/Rattanakosin_Tour"}
+  construction:
+    - {until: "1902-02-04", source: "https://en.wikipedia.org/wiki/National_Gallery_(Thailand)", note: "built as the Royal Mint and opened that day"}
+  maker:
+    - {value: Carlo Allegri, role: architect, source: "https://en.wikipedia.org/wiki/National_Gallery_(Thailand)", note: "Italian engineer in the king's service"}
+  use:
+    - {value: mint, from: "1902-02-04", until: "1968", source: "https://en.wikipedia.org/wiki/National_Gallery_(Thailand)"}
+    - {value: art museum, from: "1978-05-05", source: "https://www.finearts.go.th/museumnationalgallery/categorie/history", note: "the museum's own date of opening to the public; on 8 August 1977 Princess Sirindhorn had opened it by the German article, and the English infobox keeps that day"}
+  access: {value: open, source: "https://www.finearts.go.th/museumnationalgallery/categorie/history", note: "Wednesday to Sunday 9:00-16:00. 240 baht for foreigners, 30 for Thais, by the fees decided in 2023 (https://www.thairath.co.th/news/politic/2712442), in force since 2025. By a listing of August 2026 the main building was under repair and only a few halls were open (https://www.visitthailandtoday.com/temples-culture/bangkok/the-national-gallery)"}
+  season_rule: {value: "Closed on Mondays and Tuesdays", source: "https://www.finearts.go.th/museumnationalgallery/categorie/history", note: "older listings add the public holidays"}
+  visible: something
+  address: "4 Chao Fa Road, Phra Nakhon, Bangkok"
+  website: {value: "https://www.finearts.go.th/museumnationalgallery", source: "https://www.finearts.go.th/museumnationalgallery/categorie/history"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Gallery_(Thailand)"
+  founded: {from: "1978-05-05", source: "https://www.finearts.go.th/museumnationalgallery/categorie/history", note: "opened to the public; the building was handed over for it on 19 April 1974"}
+  stood: {from: "1902-02-04", source: "https://en.wikipedia.org/wiki/National_Gallery_(Thailand)"}
+  picture: "Bangkok NationalGallery1.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Gallery_(Thailand)"
+  - "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_หอศิลป"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://www.finearts.go.th/museumnationalgallery/categorie/history"
+  - "https://www.thairath.co.th/news/politic/2712442"
+  - "https://www.khaosod.co.th/special-stories/news_9779190"
+  - "https://en.wikivoyage.org/wiki/Rattanakosin_Tour"
+  - "https://de.wikipedia.org/wiki/Nationalgalerie_Bangkok"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/the-national-gallery"
+unmodelled:
+  - fact: "In 2026 the main building of the National Gallery in Bangkok was under repair, and visitors saw a few halls only, on 23 January two; no page read gives the end"
+    class: part-state
+    missing: "which halls of a museum are shut, and from when to when"
+notes: |
+  The state's gallery of Thai art, traditional and modern, in the old Royal Mint on the north side of Sanam Luang. The mint was modelled on a factory in Birmingham.
+  Rama V had residences of princes of the Front Palace pulled down for it. The gallery was enlarged on 15 September 1983. A registered ancient monument since 19 September 1978.
+  The German article has the mint work here until 1974, the English one until 1968.
+  Wikivoyage still gives 30 baht, the price for Thais. The new fees came into force by a ministerial regulation published on 28 May 2025.
