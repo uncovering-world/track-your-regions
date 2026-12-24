@@ -1011,6 +1011,12 @@
    "when": "a run of Famous people's places, once a marker's record is written: the address the map gives it, where it differs"
   },
   {
+   "table": "person_portraits",
+   "writer": "db/personPortraitWriter.ts",
+   "reader": "controllers/experience/personPortraits.ts",
+   "when": "the end of a run of either source of Famous people's places: the picture of each person a place names, where it differs, and the row of a person without one or whom no place names any more"
+  },
+  {
    "table": "experience_time_proposals",
    "writer": "db/timeProposalWriter.ts",
    "reader": "controllers/experience/timeProposals.ts",

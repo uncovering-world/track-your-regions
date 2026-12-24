@@ -387,6 +387,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0309](0309-a-markers-address-is-read-by-the-layers-build-from-the-house-it-hangs-on.md) | A marker's address is read by the layer's build from the house it hangs on | Accepted | 2026-12-23 |
 | [0310](0310-an-account-exists-only-once-its-address-is-proven.md) | An account exists only once its address is proven | Accepted | 2026-12-24 |
 | [0312](0312-a-places-address-is-one-line-shown-as-the-order-of-its-sources-gives-it.md) | A place's address is one line, shown as the order of its sources gives it | Accepted | 2026-12-24 |
+| [0313](0313-a-famous-persons-portrait-is-their-picture-in-wikidata-held-once-for-all-their-places.md) | A famous person's portrait is their picture in Wikidata, held once for all their places | Accepted | 2026-12-24 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR

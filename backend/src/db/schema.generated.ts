@@ -1334,6 +1334,15 @@ export interface PasswordResetLinksRow {
   created_at: Date;
 }
 
+/** The table `person_portraits`. */
+export interface PersonPortraitsRow {
+  item: string;
+  image_url: string;
+  image_credit: unknown;
+  statement: string;
+  read_at: Date;
+}
+
 /** The table `place_ground_marks`. */
 export interface PlaceGroundMarksRow {
   id: string;
@@ -2336,6 +2345,7 @@ export const RELATION_SCHEMAS = {
   osm_layer_builds: "workbench",
   osm_objects: "workbench",
   password_reset_links: "public",
+  person_portraits: "public",
   place_ground_marks: "public",
   place_identifier_verdicts: "public",
   place_identifiers: "public",
@@ -2757,6 +2767,10 @@ export const COLUMN_WIDTHS = {
   },
   osm_objects: {
     osm_type: 1,
+  },
+  person_portraits: {
+    item: 16,
+    statement: 80,
   },
   place_identifier_verdicts: {
     scheme: 12,
