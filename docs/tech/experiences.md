@@ -3082,7 +3082,7 @@ Common sync logic lives in shared utility files:
 - **`syncProgressWriter.ts`** — A running run's progress written to its log row as it goes (`startProgressWriter()`, #1131): once a second it looks at the run and writes on a change of phase, at most every two seconds while the figures move, and every fifteen seconds while they do not, so `progress_at` says a long collection is alive. One write in flight at a time, the newest of what came up meanwhile waiting behind it; a failed write is logged, never thrown. The orchestrator starts it beside `runningSyncs.set`, writes at once after the row is created, and closes it before either path closes the row. Dry runs write too; the picture repairs keep no row
 - **`runLog.ts`** — The run's log row: the changeset recorded or marked lost (`recordChangesetOrMark()`), the status it is closed with (`computeFinalStatus()`, where the three things called `partial` are told apart), its counters (`runCounters()`), the panel's completion line (`completionMessage()`), and the close of a failed or cancelled run (`recordSyncFailure()`)
 - **`commonsCredits.ts`** — Who took a run's pictures (`creditsForRun()`), answered from `workbench.commons_credits` and asked of Commons only where nobody has asked yet or the answer is old (§ Picture credits)
-- **`places/articleOpenings.ts`** — The openings of articles a run reads to say what a place commemorates (`openingsOfRun()`), answered from `workbench.article_openings` and asked of Wikipedia only where nobody has asked yet or the answer is old
+- **`places/articleOpenings.ts`** — The openings of articles a run reads to say what a place commemorates (`openingsOfRun()`), and to check it in plain words (`plainOpeningsOfRun()`), answered from `workbench.article_openings` and `workbench.article_plain_openings` and asked of Wikipedia only where nobody has asked yet or the answer is old
 - **`wikidataUtils.ts`** — SPARQL query execution with retry/backoff (`sparqlQuery()`), QID extraction, WKT point parsing, delay helper, and constants (endpoint URL, user agent, timeouts). Used by museum and landmark services.
 - **`experienceUpsert.ts`** — The object upsert with curated_fields-aware conflict handling (`upsertExperienceRecord()`): one transaction per object that locks the place first (`lockSourcedExperience`, in a statement of its own), decides the hold and the `before` snapshot in the statement after it — a statement's snapshot predates the lock it waits for, `db/locks.ts` — writes the place and — in the same statement — its membership in the kind the run's source fills (#822), then the decay and the pointer on the same connection. Its preview (`dryRun`) asks the hold rule of the same memberships with one unlocked `SELECT`. Also the run's picture rule (`withShowablePicture`, ADR-0043). Re-exported from `syncUtils.ts`, so every sync service keeps one import.
 - **`syncUtils.ts`** — Sync log CRUD (`createSyncLog()`, `updateSyncLog()`, and `annotateClosedSyncLog()` for the narrow status/`error_details` write of the log a follow-up step needs, one UPDATE of the log), plus the progress a running run writes (`writeSyncLogProgress()`, which touches only a `running` row, so a write in flight at the close changes nothing), the startup sweep (`closeOrphanedSyncLogs()`) and the status endpoint's read of a source's newest run (`readLatestSyncLog()`, `lastLiveRunSql()` for its last live, closed one). Used by every sync service — `unescoSyncService`, `museumSyncService`, `landmarkSyncService`, `worshipSyncService` and Archaeology's `writer.ts`. It deletes nothing: the FK-ordered per-source cleanup that force sync used lived here and is gone with it. `recordComponentItemsReport()` writes a World Heritage run's account of its components (`component_items`).
@@ -7191,7 +7191,7 @@ admission pin, no question yet and not kept as a whole (`offeredPlaces`, `servic
   it is asked as on an arriving place's card (`readVisit`, `services/sync/visit/readVisit.ts`, recorded in
   `experience_visit_suggestions`), with the lead of the place's article read beforehand for all of them
   together: `LEADS_AT_ONCE` (20) titles per ask, one ask at a time, each retried as Wikipedia asks within
-  the run's wait budget (`articleLeads`, `visitReading.ts`). A place whose lead was not read is not read
+  the run's wait budget (`fetchPlainLeads`, `plainLeads.ts`, which `articleLeads` calls). A place whose lead was not read is not read
   by Jev and not asked. Run 185 on 2026-10-21, which asked for each lead on its own, four at once and
   never again, lost 48 of its 240 places to Wikipedia's 429, Eboracum among them.
 - **The question.** It is raised where the reading is *nothing*, *not-a-place* or *object* at
@@ -9277,6 +9277,19 @@ for a lead nobody has read, and then for at most `OPENINGS_RENEWED_PER_RUN` of t
 `OPENING_KEPT_DAYS`, the oldest first, 50 articles an ask (`fetchLeads`, `rvsection=0`). A lead the run
 did not reach is among the failed, so its place keeps the line it has, and the next run asks for it. A
 kept lead goes to a model only where the edition's `robots.txt` allows that on the day of the run.
+The check of a line (ADR-0295) reads the same leads in plain words and asks `plainOpeningsOfRun`,
+which keeps them in `workbench.article_plain_openings` by the same rules, 20 articles an ask.
+
+**The check of a line against its article** (`places/lineCheck.ts`, #3365,
+[ADR-0295](../decisions/0295-a-monuments-line-is-checked-against-its-article-and-one-refusal-drops-the-models-own-pick.md))
+puts a place's whole *Commemorates* line to the lead step's two models, its subjects numbered, over
+the first 1,500 characters of the article in plain words. Each answers every subject *fits*,
+*narrower*, *says nothing*, *not this* or *silent*, and `drops` says which answers take a subject
+off, by who named it. An answer is kept in `workbench.subject_line_checks` by edition, article, set
+of subjects, model and version of the question, with the revision it was read from
+(`lineCheckStore.ts`), so a model is asked again only once the article or the line has changed.
+`settledLines` (`curatorLines.ts`) names the lines a curator wrote or confirmed, which are not asked
+about. No run asks the check yet.
 
 **A war narrowed to what the memorial is for** (`warNarrowing.ts`, #2404, #2412). Wikidata's
 *commemorates* or a category often names the whole war where a memorial is one event's. Where a

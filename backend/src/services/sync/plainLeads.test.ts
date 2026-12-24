@@ -2,7 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { RobotsRefusal } from '../robots/robotsSignals.js';
 import { WaitBudget } from './sourceRetry.js';
-import { fetchPlainLeads, LEAD_CHARS } from './plainLeads.js';
+import { countingLiveRequests } from '../liveRequests.js';
+import { fetchPlainLeads, LEAD_CHARS, LEADS_AT_ONCE } from './plainLeads.js';
 
 const answering = (body: unknown, status = 200) => vi.fn(async () => new Response(JSON.stringify(body), {
   status, headers: { 'Content-Type': 'application/json' },
@@ -37,6 +38,13 @@ describe('the leads of articles in plain words (#3365)', () => {
     const refusing = vi.fn(async () => { throw new RobotsRefusal('en.wikipedia.org', 'ai-input=no'); }) as unknown as typeof fetch;
     const refused = await fetchPlainLeads(['Lincoln Memorial'], options(refusing), new WaitBudget(0));
     expect([[...refused.failed], [...refused.refused]]).toEqual([[], ['Lincoln Memorial']]);
+  });
+
+  it('stops where the run has spent its share of requests, and names what is left as failed', async () => {
+    const fetchImpl = answering({ query: { pages: [] } });
+    const titles = Array.from({ length: LEADS_AT_ONCE + 1 }, (_, n) => `Memorial ${n}`);
+    const leads = await countingLiveRequests(() => fetchPlainLeads(titles, options(fetchImpl), new WaitBudget(0)), 0);
+    expect([leads.failed.size, vi.mocked(fetchImpl).mock.calls.length]).toEqual([titles.length, 0]);
   });
 
   it('passes a Cancel on rather than calling the articles unread', async () => {

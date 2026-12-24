@@ -1160,6 +1160,12 @@
    "when": "a run of Public art or Monuments and memorials, a dry run included: one row per article Wikipedia answered about, as each edition is read"
   },
   {
+   "table": "article_plain_openings",
+   "writer": "services/sync/places/articleOpenings.ts",
+   "reader": "services/sync/places/articleOpenings.ts",
+   "when": "the check of a Commemorates line against its article: one row per article whose opening it asked for, as each edition is read"
+  },
+  {
    "table": "commons_credits",
    "writer": "services/sync/commonsCredits.ts",
    "reader": "services/sync/commonsCredits.ts",

@@ -7,13 +7,15 @@
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('./warNarrowing.js', async (actual) => ({ ...(await actual<typeof import('./warNarrowing.js')>()), fetchLeads: vi.fn() }));
+vi.mock('../plainLeads.js', async (actual) => ({ ...(await actual<typeof import('../plainLeads.js')>()), fetchPlainLeads: vi.fn() }));
 vi.mock('../../robots/robotsSignals.js', async (actual) => ({
   ...(await actual<typeof import('../../robots/robotsSignals.js')>()), assertRobotsAllow: vi.fn(),
 }));
 
 import { pool } from '../../../db/index.js';
 import { assertRobotsAllow, RobotsRefusal } from '../../robots/robotsSignals.js';
-import { OPENING_KEPT_DAYS, OPENINGS_RENEWED_PER_RUN, openingsOfRun } from './articleOpenings.js';
+import { fetchPlainLeads, PlainLeads, type PlainLead } from '../plainLeads.js';
+import { OPENING_KEPT_DAYS, OPENINGS_RENEWED_PER_RUN, openingsOfRun, plainOpeningsOfRun } from './articleOpenings.js';
 import { fetchLeads, LeadsRead, type Lead } from './warNarrowing.js';
 
 const SHAHEED = 'Shaheed Minar, Dhaka';
@@ -36,7 +38,10 @@ const wikipediaSays = (answers: Record<string, Lead | null>) => door.mockImpleme
 });
 const asked = () => door.mock.calls.map(([titles]) => titles);
 const ageAll = (days: number) => pool.query('UPDATE workbench.article_openings SET read_at = now() - make_interval(days => $1)', [days]);
-const clear = () => pool.query('DELETE FROM workbench.article_openings');
+const clear = async () => {
+  await pool.query('DELETE FROM workbench.article_openings');
+  await pool.query('DELETE FROM workbench.article_plain_openings');
+};
 
 beforeEach(async () => {
   await clear();
@@ -126,5 +131,45 @@ describe('the openings of a run', () => {
     const refused = await openingsOfRun(options)([SHAHEED], true);
     expect([refused.size, refused.failed.size]).toEqual([0, 0]);
     expect((await openingsOfRun(options)([SHAHEED])).get(SHAHEED)).toEqual(shaheed);
+  });
+});
+
+describe('the openings of a run in plain words (#3365)', () => {
+  const plainly: PlainLead = { text: 'Shaheed Minar commemorates the Bengali language movement.', revid: 1356230814 };
+  const plainDoor = vi.mocked(fetchPlainLeads);
+  /** Wikipedia answers these: an opening, or null for none; it does not get to the rest. */
+  const wikipediaTells = (answers: Record<string, PlainLead | null>) => plainDoor.mockImplementation(async (titles) => {
+    const read = new PlainLeads();
+    for (const title of titles) {
+      if (title in answers) read.set(title, answers[title]);
+      else read.failed.add(title);
+    }
+    return read;
+  });
+  beforeEach(() => { plainDoor.mockReset(); });
+
+  it('asks for each once, always for a model, and answers the next run from what was kept, "there is none" too', async () => {
+    wikipediaTells({ [SHAHEED]: plainly, [DEMOCRACY]: null });
+    const first = await plainOpeningsOfRun(options)([SHAHEED, DEMOCRACY, 'Lincoln Memorial']);
+    expect([new Map(first), [...first.failed]]).toEqual([new Map([[SHAHEED, plainly], [DEMOCRACY, null]]), ['Lincoln Memorial']]);
+    const again = await plainOpeningsOfRun(options)([SHAHEED, DEMOCRACY]);
+    expect([new Map(again), again.failed.size]).toEqual([new Map([[SHAHEED, plainly], [DEMOCRACY, null]]), 0]);
+    expect(plainDoor.mock.calls).toEqual([[[SHAHEED, DEMOCRACY, 'Lincoln Memorial'], { ...options, modelInput: true }]]);
+  });
+
+  it('is kept apart from the wikitext of the same opening', async () => {
+    wikipediaSays({ [SHAHEED]: shaheed });
+    await openingsOfRun(options)([SHAHEED]);
+    wikipediaTells({ [SHAHEED]: plainly });
+    expect((await plainOpeningsOfRun(options)([SHAHEED])).get(SHAHEED)).toEqual(plainly);
+    expect((await openingsOfRun(options)([SHAHEED])).get(SHAHEED)).toEqual(shaheed);
+  });
+
+  it('keeps no opening whose revision the answer does not name', async () => {
+    wikipediaTells({ [SHAHEED]: { ...plainly, revid: null } });
+    const read = await plainOpeningsOfRun(options)([SHAHEED]);
+    expect([read.size, [...read.failed]]).toEqual([0, [SHAHEED]]);
+    await plainOpeningsOfRun(options)([SHAHEED]);
+    expect(plainDoor).toHaveBeenCalledTimes(2);
   });
 });

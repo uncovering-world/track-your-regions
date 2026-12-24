@@ -165,7 +165,9 @@ and is switched off in June 2027, and its hostname does not move over.
     `scripts/catalogueCoverageLookup.ts` `apiGet` (`wbgetentities`, 50 ids a call: `facts`, and
     `statements` with a second call for the labels of the items its statements name, #3183).
   - Wikipedia: `sync/wikipediaCategories.ts` `askWikipediaOnce` → `postWikipedia` (categories,
-    articles, extracts), `sync/visit/visitReading.ts` `articleLeads` (also behind a review card's first two sentences,
+    articles, extracts), `sync/plainLeads.ts` `fetchPlainLeads` (extracts with each article's
+    revision, twenty titles an ask, one ask at a time), which `sync/visit/visitReading.ts`
+    `articleLeads` calls (also behind a review card's first two sentences,
     `controllers/experience/reviewArticleLeads.ts`: a curator opening any review card, the articles
     not read in the last day, twenty titles an ask, waiting at most 5 s) and `articleLead`, and
     `services/wikipediaCoordinate.ts`. A run of Famous people's houses asks no Wikipedia: the articles
