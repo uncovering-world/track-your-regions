@@ -21,7 +21,7 @@ The next kind that can be built: **Parks & gardens**.
 | 9 | Towns & villages `towns-and-villages` | 200 | 31 | Katoomba; Jiufen; Kuta; Kizimkazi | none |  | demand |
 | 10 | History museums `history-museums` | 149 | 33 | Museo de la Revolución; Palace of São Paulo and the Museum of the Island of Mozambique; State Historical Museum; Oskar Schindler's Enamel Factory | [#882](https://github.com/uncovering-world/track-your-regions/issues/882) |  | demand |
 | 11 | Regional drinks `regional-drinks` | 136 | 34 | Matcha and Uji tea; Espresso at the historic coffee bars; Ethiopian coffee (buna); Hunter Valley wine | none | [#1676](https://github.com/uncovering-world/track-your-regions/issues/1676) | demand |
-| 12 | Architecture `architecture` | 134 | 30 | El Capitolio; Gran Teatro de La Habana Alicia Alonso; Moscow Metro; Reichstag building | none |  | demand |
+| 12 | Architecture `architecture` | 135 | 30 | El Capitolio; Gran Teatro de La Habana Alicia Alonso; Moscow Metro; Reichstag building | none |  | demand |
 | 13 | Palaces & residences `palaces-and-residences` | 99 | 23 | Ali Qapu Palace; Grand Palace; Moscow Kremlin; Castel Sant'Angelo | [#1664](https://github.com/uncovering-world/track-your-regions/issues/1664) |  | demand |
 | 14 | Entertainment venues `entertainment-venues` | 97 | 27 | Gran Teatro de La Habana Alicia Alonso; Bolshoi Theatre; Yerevan Opera Theatre; Cairo Opera House | none |  | demand |
 | 15 | Viewpoints & panoramas `viewpoints` | 94 | 29 | Table Mountain; Janiculum Hill; Luhuitou Park; Sky Bar at Lebua State Tower | none |  | demand |
@@ -57,7 +57,7 @@ The next kind that can be built: **Parks & gardens**.
 | 45 | Regional sports & games `regional-sports-and-games` | 20 | 16 | Watching a Muay Thai fight night; Lucha libre; A baseball game at the Latinoamericano; A KBO baseball game | none | [#1676](https://github.com/uncovering-world/track-your-regions/issues/1676) | demand |
 | 46 | Observatories & planetariums `observatories-and-planetariums` | 17 | 14 | Ulugh Beg Observatory; Byurakan Observatory; Jantar Mantar; Sydney Observatory | none |  | demand |
 | 47 | Harbours & marinas `harbours-and-marinas` | 17 | 13 | Victoria & Alfred Waterfront; Port of Mopti; Hout Bay; Viaduct Harbour | none |  | demand |
-| 48 | Universities & libraries `universities-and-libraries` | 16 | 10 | Universidad de La Habana; State Library of New South Wales; Peking University; Stellenbosch University | none |  | demand |
+| 48 | Universities & libraries `universities-and-libraries` | 17 | 11 | Universidad de La Habana; State Library of New South Wales; Peking University; Stellenbosch University | none |  | demand |
 | 49 | Lighthouses `lighthouses` | 14 | 9 | Farol da Barra (Forte de Santo Antônio da Barra); Barrenjoey Lighthouse; Mamelles Lighthouse; Hornby Lighthouse | [#1811](https://github.com/uncovering-world/track-your-regions/issues/1811) |  | demand |
 | 50 | Cultural landscapes `cultural-landscapes` | 12 | 7 | Xochimilco (canals and chinampas); Jatiluwih rice terraces; Maokong; Tegallalang rice terraces | none | [#2623](https://github.com/uncovering-world/track-your-regions/issues/2623) | demand |
 | 51 | Wellness `wellness` | 11 | 7 | Traditional Thai massage; Thai massage at the Wat Pho massage school; Ayurvedic treatment; Jjimjilbang | none | [#1676](https://github.com/uncovering-world/track-your-regions/issues/1676) | demand |
