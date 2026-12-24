@@ -1,4 +1,4 @@
-FROM node:22-alpine
+FROM node:26-alpine
 
 # Alpine's security patches at build time, rather than the package set Docker
 # Hub last baked into the base (#3013). A cached layer keeps the patches of the

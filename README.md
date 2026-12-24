@@ -35,7 +35,7 @@ See the full [Vision document](docs/vision/vision.md) for details on user roles,
 
 ## Getting Started
 
-**Prerequisites:** Docker + Docker Compose, Node.js 22+
+**Prerequisites:** Docker + Docker Compose, Node.js 24+
 
 ```bash
 npm run setup   # interactive: writes .env, generates JWT secret,

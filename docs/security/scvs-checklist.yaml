@@ -171,7 +171,7 @@ chapters:
       desc: "Application build pipeline prohibits alteration of package management settings"
       level: 2
       status: pass
-      notes: "No job changes a registry or a setting of a package manager. The .npmrc files turn install scripts off and name no registry. They also hold back a version younger than seven days, which npm 11.10 and later obey, where a person adds a library; npm 10, in the images and CI, ignores it and installs from the lockfile alone; the one second index, PyTorch's, is named in cv-python's lockfile."
+      notes: "No job changes a registry or a setting of a package manager. The .npmrc files turn install scripts off and name no registry. They also hold back a version younger than seven days, which npm 11.10 and later obey where a library is added or raised. `npm ci`, in the images and CI, installs from the lockfile whatever the age; the one second index, PyTorch's, is named in cv-python's lockfile."
     "3.6":
       desc: "Application build pipeline prohibits the execution of arbitrary code outside of the context of a jobs build script"
       level: 2
