@@ -162,7 +162,7 @@ export function actWords(acts: readonly LifeAct[]): string {
 type NamedLife = Pick<CommemoratedSubject, 'label' | 'acts' | 'near'>;
 
 /** What a title says of somebody whose life the place was part of, where nobody has read how. */
-const SPENT_TIME = 'spent time';
+export const SPENT_TIME = 'spent time';
 
 /** People who did the same there, and what: "Paul Cézanne and Paul Signac: lived and worked here", "Ada Lovelace: lived near here". */
 function deedsOf(lives: readonly NamedLife[]): string {
