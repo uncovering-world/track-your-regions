@@ -24,7 +24,7 @@ import { unplacedAssertions } from '../controllers/admin/dataAssertions/unplaced
  * Brazil's Paraná at Iguazu; and Denmark's Hovedstaden and Sweden's Skåne either
  * side of the Øresund, 0.2° of water between them; Queensland's coast, with the
  * reef off it; and Dublin, with a hole in its middle where GADM's layer has none,
- * as it has over College Green. Places 9260–9272, divisions' GADM row ids 926000
+ * as it has over College Green; and two islands off Norway's north coast, at 71° N. Places 9260–9273, divisions' GADM row ids 926000
  * on; all are deleted before and after.
  */
 
@@ -33,7 +33,7 @@ const UID_FROM = 926000;
 const CURATOR = '00000000-0000-4000-8000-000000002973';
 const PLACE = {
   victoriaFalls: 9260, iguazu: 9261, sliver: 9262, strait: 9263, nearSkane: 9264, nshima: 9265,
-  reef: 9266, collegeGreen: 9267, straitOutline: 9268, openSea: 9269, seaPark: 9270, bridge: 9271, seaParkDk: 9272,
+  reef: 9266, collegeGreen: 9267, straitOutline: 9268, openSea: 9269, seaPark: 9270, bridge: 9271, seaParkDk: 9272, northernSea: 9273,
 } as const;
 
 type Box = [number, number, number, number];
@@ -48,6 +48,8 @@ const LEAVES: Leaf[] = [
   ['Hovedstaden', 'DK', 12.3, 55.5, 12.6, 56.0],
   ['Skåne', 'SE', 12.8, 55.5, 13.2, 56.0],
   ['Queensland', 'AU', 145.0, -17.5, 146.0, -16.5],
+  ['Magerøya', 'NO', 25.5, 70.8, 26.0, 71.2],
+  ['Hjelmsøya', 'NO', 24.4, 71.3, 25.4, 71.5],
   ['Dublin', 'IE', -6.4, 53.3, -6.1, 53.4, [-6.27, 53.34, -6.25, 53.35]],
 ];
 
@@ -236,6 +238,11 @@ describe('what ground does not place, a curator places by a region (ADR-0252 dec
     await place(PLACE.nearSkane, 'A lighthouse off Skåne', [12.78, 55.75]);
     expect(await placedIn(PLACE.nearSkane)).toEqual(['Skåne']);
     expect(await heldByNoRegion(PLACE.nearSkane)).toBe(false);
+  });
+
+  it('measures the nearest shore in metres, not degrees: 0.5° of longitude at 71° N is 18 km, 0.3° of latitude 33', async () => {
+    await place(PLACE.northernSea, 'A wreck off Magerøya', [25.0, 71.0]);
+    expect(await placedIn(PLACE.northernSea)).toEqual(['Magerøya']);
   });
 
   it('answers the strait pin with a curator\'s region, which a new placement keeps, and reads its country', async () => {

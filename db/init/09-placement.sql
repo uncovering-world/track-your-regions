@@ -185,7 +185,9 @@ COMMENT ON FUNCTION past_position_regions(integer, integer, integer) IS 'The reg
 -- pin: an area that traded its coordinate for its outline is pinned on it, ADR-0218 decision 11), so
 -- the Pergamon Altar's outline, the ancient city's in Turkey, places nothing. The Theban Necropolis
 -- is in Luxor and Qina, the Øresund Bridge in Hovedstaden and Skåne. A share is of area or length in
--- square degrees or degrees, and no country a source names holds a share back (ADR-0252): Preah
+-- square degrees or degrees, measured between pieces of the outline and of the leaf, since the Great
+-- Barrier Reef's 30,000 vertices read again for each of 2,000 pieces are most of the time a whole
+-- catalogue's outlines take; and no country a source names holds a share back (ADR-0252): Preah
 -- Vihear's outline is in Si Sa Ket by the 14.8 % of it GADM's line puts there, until the canon's line
 -- says otherwise.
 CREATE OR REPLACE FUNCTION place_drawn_regions(places integer[], world_view integer)
@@ -197,14 +199,16 @@ LANGUAGE sql STABLE AS $$
       FROM experiences e
      WHERE (places IS NULL OR e.id = ANY(places)) AND e.merged_into_id IS NULL
        AND (e.boundary IS NOT NULL OR e.path IS NOT NULL)),
-  leaves AS (SELECT r.id FROM regions r WHERE r.world_view_id = world_view AND r.is_leaf AND NOT r.ended),
-  held AS (
-    SELECT s.id, p.region_id, sum(ST_Area(ST_Intersection(p.geom, s.boundary))) AS area, max(s.outline_area) AS whole
+  cut AS MATERIALIZED (
+    SELECT s.id, s.outline_area, ST_Subdivide(s.boundary, 1024) AS geom
       FROM scope s
-      JOIN region_geom_pieces p ON p.geom && s.boundary AND ST_Intersects(p.geom, s.boundary)
-      JOIN leaves l ON l.id = p.region_id
-     WHERE s.boundary IS NOT NULL AND outline_reaches_place(s.boundary, s.location)
-     GROUP BY s.id, p.region_id)
+     WHERE s.boundary IS NOT NULL AND outline_reaches_place(s.boundary, s.location)),
+  held AS (
+    SELECT c.id, p.region_id, sum(ST_Area(ST_Intersection(p.geom, c.geom))) AS area, max(c.outline_area) AS whole
+      FROM cut c
+      JOIN region_geom_pieces p ON p.geom && c.geom AND ST_Intersects(p.geom, c.geom)
+      JOIN regions l ON l.id = p.region_id AND l.world_view_id = world_view AND l.is_leaf AND NOT l.ended
+     GROUP BY c.id, p.region_id)
   SELECT shares.id, shares.region_id, 'area'
     FROM (SELECT held.id, held.region_id, held.area, held.whole,
                  sum(held.area) OVER (PARTITION BY held.id) AS land,
@@ -216,7 +220,7 @@ LANGUAGE sql STABLE AS $$
   SELECT s.id, p.region_id, 'line'
     FROM scope s
     JOIN region_geom_pieces p ON p.geom && s.path AND ST_Intersects(p.geom, s.path)
-    JOIN leaves l ON l.id = p.region_id
+    JOIN regions l ON l.id = p.region_id AND l.world_view_id = world_view AND l.is_leaf AND NOT l.ended
    WHERE s.path IS NOT NULL
    GROUP BY s.id, p.region_id
   HAVING sum(ST_Length(ST_Intersection(p.geom, s.path))) >= 0.01 * max(s.path_length)
@@ -231,6 +235,46 @@ CREATE OR REPLACE FUNCTION nearest_leaf_reach(latitude double precision) RETURNS
 LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$ SELECT 37500 / 110000.0 / greatest(cos(radians(latitude)), 0.05) $$;
 COMMENT ON FUNCTION nearest_leaf_reach(double precision) IS 'How far, in degrees at this latitude, a leaf may lie from a place''s ground and still decide which leaf is nearest it: 37.5 km (ADR-0207, ADR-0252).';
 
+-- Class (c): how far, in metres on the sphere, each ground lies from the leaves of one world view that
+-- may be nearest it: 0 where a leaf touches it. A key's grounds are the pieces of one place's ground.
+-- Every leaf that is the nearest to a key within 25 km, or lies within 1.5 times the nearest one's
+-- distance, is given with its distance; a leaf farther off may be left out, or given a distance above
+-- that. A distance on the sphere costs forty times one in degrees, and some hundred pieces of a coast
+-- lie within reach of a ground, so the pieces are first told apart in degrees, their longitudes scaled
+-- to the ground's latitude. Within 0.35 degrees of the ground (38 km) a kilometre is between near and
+-- far of what those say, by how much a degree of longitude shrinks there (110.5 to 111.7 km a degree
+-- of latitude), and one kilometre is given for a long straight edge, which bends on the sphere.
+CREATE OR REPLACE FUNCTION leaves_in_reach(keys integer[], grounds geometry[], world_view integer)
+RETURNS TABLE (key integer, region_id integer, metres double precision)
+LANGUAGE sql STABLE AS $$
+  WITH ground AS MATERIALIZED (
+    SELECT g.key, g.geom, lat.scale, nearest_leaf_reach(ST_Y(ST_PointOnSurface(g.geom))) AS reach,
+           110.5 * least(1, cos(radians(least(lat.most, 90))) / lat.scale) AS near_km,
+           111.7 * greatest(1, cos(radians(lat.least)) / lat.scale) AS far_km
+      FROM unnest(keys, grounds) AS g(key, geom)
+     CROSS JOIN LATERAL (
+       SELECT greatest(abs(ST_YMin(g.geom)), abs(ST_YMax(g.geom))) + 0.35 AS most,
+              greatest(greatest(ST_YMin(g.geom), -ST_YMax(g.geom)) - 0.35, 0) AS least,
+              greatest(cos(radians(ST_YMin(g.geom) + ST_YMax(g.geom)) / 2), 0.05) AS scale) lat),
+  apart AS MATERIALIZED (
+    SELECT g.key, p.region_id, g.geom AS ground, p.geom AS piece, g.near_km * d.degrees AS near, g.far_km * d.degrees AS far
+      FROM ground g
+      JOIN region_geom_pieces p ON ST_DWithin(p.geom, g.geom, g.reach)
+      JOIN regions l ON l.id = p.region_id AND l.world_view_id = world_view AND l.is_leaf AND NOT l.ended
+     CROSS JOIN LATERAL (
+       SELECT ST_Distance(ST_Scale(p.geom, g.scale, 1), ST_Scale(g.geom, g.scale, 1)) AS degrees) d),
+  nearest AS (
+    SELECT a.*, min(a.far) OVER (PARTITION BY a.key, a.region_id) AS leaf_far, min(a.far) OVER (PARTITION BY a.key) AS key_far
+      FROM apart a)
+  SELECT n.key, n.region_id,
+         min(CASE WHEN ST_Intersects(n.piece, n.ground) THEN 0
+                  ELSE ST_Distance(n.ground::geography, n.piece::geography) END)
+    FROM nearest n
+   WHERE n.near <= n.leaf_far + 1 AND n.near <= 1.5 * n.key_far + 1
+   GROUP BY n.key, n.region_id
+$$;
+COMMENT ON FUNCTION leaves_in_reach(integer[], geometry[], integer) IS 'How far, in metres, each ground (its pieces share a key) lies from each leaf of the world view that may be the nearest to it or within 1.5 times the nearest one''s distance; 0 where the leaf touches it (ADR-0207, ADR-0252). What place_line_end_regions() and place_nearest_regions() rank.';
+
 -- Class (c): the leaves of one world view the ends of the places' own lines lie on (line), and an end
 -- on no leaf in the leaf nearest it within 25 km when no other leaf lies within 1.5 times that
 -- distance (nearest), as the nearest leaf of other ground (ADR-0207, ADR-0252). A bridge's line
@@ -238,34 +282,31 @@ COMMENT ON FUNCTION nearest_leaf_reach(double precision) IS 'How far, in degrees
 -- in New Brunswick, where one end lies, and in Prince Edward Island, 20 m off whose coast GADM leaves
 -- the other. An end as near two leaves places nothing. The ends are the boundary of the line, so two
 -- lines meeting end to end make no end where they meet; a stop a source states would place the line
--- the same way, and no source states one yet.
+-- the same way, and no source states one yet. An end that touches a leaf is looked for no farther:
+-- nearly every end does, and the nearest leaves of each would cost most of the time.
 CREATE OR REPLACE FUNCTION place_line_end_regions(places integer[], world_view integer)
 RETURNS TABLE (experience_id integer, region_id integer, basis text)
 LANGUAGE sql STABLE AS $$
   WITH ends AS MATERIALIZED (
-    SELECT e.id, line_end.path[1] AS n, line_end.geom
+    SELECT e.id, row_number() OVER ()::integer AS n, line_end.geom
       FROM experiences e
      CROSS JOIN LATERAL ST_Dump(ST_Boundary(e.path)) line_end
      WHERE (places IS NULL OR e.id = ANY(places)) AND e.path IS NOT NULL AND e.merged_into_id IS NULL),
-  reach AS (
-    SELECT ends.id, ends.n, p.region_id,
-           min(CASE WHEN ST_Intersects(p.geom, ends.geom) THEN 0
-                    ELSE ST_Distance(ends.geom::geography, p.geom::geography) END) AS metres
+  touched AS MATERIALIZED (
+    SELECT DISTINCT ends.id, ends.n, p.region_id
       FROM ends
-      JOIN region_geom_pieces p
-        ON ST_DWithin(p.geom, ends.geom, nearest_leaf_reach(ST_Y(ends.geom)))
-      JOIN regions l ON l.id = p.region_id AND l.world_view_id = world_view AND l.is_leaf AND NOT l.ended
-     GROUP BY ends.id, ends.n, p.region_id),
+      JOIN region_geom_pieces p ON p.geom && ends.geom AND ST_Intersects(p.geom, ends.geom)
+      JOIN regions l ON l.id = p.region_id AND l.world_view_id = world_view AND l.is_leaf AND NOT l.ended),
   ranked AS (
-    SELECT reach.id, reach.region_id, reach.metres,
-           lead(reach.metres) OVER (PARTITION BY reach.id, reach.n ORDER BY reach.metres) AS next_metres,
-           row_number() OVER (PARTITION BY reach.id, reach.n ORDER BY reach.metres) AS k
-      FROM reach)
-  SELECT DISTINCT ranked.id, ranked.region_id, CASE WHEN ranked.metres = 0 THEN 'line' ELSE 'nearest' END
-    FROM ranked
-   WHERE ranked.metres = 0
-      OR (ranked.k = 1 AND ranked.metres <= 25000
-          AND (ranked.next_metres IS NULL OR ranked.next_metres > 1.5 * ranked.metres))
+    SELECT ends.id, near.region_id, near.metres,
+           lead(near.metres) OVER (PARTITION BY near.key ORDER BY near.metres) AS next_metres,
+           row_number() OVER (PARTITION BY near.key ORDER BY near.metres) AS k
+      FROM (SELECT array_agg(e.n) AS keys, array_agg(e.geom) AS grounds FROM ends e WHERE e.n NOT IN (SELECT t.n FROM touched t)) off
+     CROSS JOIN LATERAL leaves_in_reach(off.keys, off.grounds, world_view) near
+      JOIN ends ON ends.n = near.key)
+  SELECT touched.id, touched.region_id, 'line' FROM touched UNION
+  SELECT ranked.id, ranked.region_id, 'nearest' FROM ranked
+   WHERE ranked.k = 1 AND ranked.metres <= 25000 AND (ranked.next_metres IS NULL OR ranked.next_metres > 1.5 * ranked.metres)
 $$;
 COMMENT ON FUNCTION place_line_end_regions(integer[], integer) IS 'The leaves of one world view the ends of these places'' own lines lie on (line), else each end''s nearest leaf within 25 km, when no other lies within 1.5 times that distance (nearest) (ADR-0207, ADR-0252).';
 
@@ -290,7 +331,10 @@ LANGUAGE sql STABLE AS $$
            e.path
       FROM experiences e
      WHERE (places IS NULL OR e.id = ANY(places)) AND e.pin IS NOT NULL AND e.merged_into_id IS NULL
-       AND e.id NOT IN (SELECT unnest(placed))),
+       AND e.id NOT IN (SELECT unnest(placed))
+       AND EXISTS (SELECT 1 FROM unnest(ARRAY[e.location, e.boundary, e.path]) AS g(geom)
+                     JOIN regions l ON l.geom && ST_Expand(g.geom, nearest_leaf_reach(greatest(ST_YMax(g.geom), -ST_YMin(g.geom))))
+                    WHERE l.world_view_id = world_view AND l.is_leaf AND NOT l.ended)),
   ground AS MATERIALIZED (
     SELECT unheld.id, piece.geom
       FROM unheld
@@ -299,14 +343,9 @@ LANGUAGE sql STABLE AS $$
        UNION ALL SELECT ST_Subdivide(unheld.outline, 256) WHERE unheld.outline IS NOT NULL
        UNION ALL SELECT ST_Subdivide(unheld.path, 256) WHERE unheld.path IS NOT NULL) piece),
   reach AS (
-    SELECT ground.id, p.region_id,
-           min(CASE WHEN ST_Intersects(p.geom, ground.geom) THEN 0
-                    ELSE ST_Distance(ground.geom::geography, p.geom::geography) END) AS metres
-      FROM ground
-      JOIN region_geom_pieces p
-        ON ST_DWithin(p.geom, ground.geom, nearest_leaf_reach(ST_Y(ST_PointOnSurface(ground.geom))))
-      JOIN regions l ON l.id = p.region_id AND l.world_view_id = world_view AND l.is_leaf AND NOT l.ended
-     GROUP BY ground.id, p.region_id),
+    SELECT near.key AS id, near.region_id, near.metres
+      FROM (SELECT array_agg(ground.id) AS keys, array_agg(ground.geom) AS grounds FROM ground) asked
+     CROSS JOIN LATERAL leaves_in_reach(asked.keys, asked.grounds, world_view) near),
   ranked AS (
     SELECT reach.id, reach.region_id, reach.metres,
            lead(reach.metres) OVER (PARTITION BY reach.id ORDER BY reach.metres) AS next_metres,
@@ -1017,11 +1056,10 @@ CREATE INDEX IF NOT EXISTS idx_experience_border_answers_line ON experience_bord
 
 -- Class (c): the leaves near the point places `places` (NULL: every place) in the world view
 -- `world_view`, as experience_border_leaves holds them, geometry over many points. The leaf a
--- coordinate lies in is read by point_regions(), as placement reads it, so the rows hold for a point
--- moved within a curator's transaction before placement runs; a point in two leaves or in none is not
--- asked (no leaf, or a strait, is the held-by-no-region check's). A point place whose own line or
--- outline places it (an area or line row of experience_shape_regions in the view, which placement
--- writes before it calls this) is not asked either: it is in every leaf its ground and its point place
+-- coordinate lies in is the point row of experience_shape_regions in the view, which placement writes
+-- before it calls this; a point in two leaves or in none is not asked (no leaf, or a strait, is the
+-- held-by-no-region check's). A point place whose own line or outline places it (an area or line row
+-- there) is not asked either: it is in every leaf its ground and its point place
 -- it in, and a line over the border puts it on both sides. Glienicke Bridge, whose 333 m line spans the
 -- Havel, is in Berlin and in Brandenburg by that line, so "Berlin or Brandenburg?" asks nothing a curator
 -- could settle; Sarasin Bridge is in Phuket by its point and in Phang Nga by its line. An outline that
@@ -1039,11 +1077,11 @@ LANGUAGE sql STABLE AS $$
                         WHERE ground.experience_id = e.id AND ground.basis IN ('area', 'line')
                           AND ground_leaf.world_view_id = world_view)),
   home AS MATERIALIZED (
-    SELECT pr.point_id AS id, min(pr.region_id) AS leaf
-      FROM (SELECT array_agg(own.id) AS ids, array_agg(own.location) AS points FROM own) asked
-     CROSS JOIN LATERAL point_regions(asked.ids, asked.points, world_view) pr
-      JOIN regions l ON l.id = pr.region_id AND l.is_leaf
-     GROUP BY pr.point_id
+    SELECT own.id, min(held.region_id) AS leaf
+      FROM own
+      JOIN experience_shape_regions held ON held.experience_id = own.id AND held.basis = 'point'
+      JOIN regions l ON l.id = held.region_id AND l.world_view_id = world_view AND l.is_leaf
+     GROUP BY own.id
     HAVING count(*) = 1),
   near AS MATERIALIZED (
     SELECT h.id, p.region_id, min(ST_Distance(own.location::geography, p.geom::geography)) AS m
