@@ -571,6 +571,9 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     (`OPEN_LICENCES` in `fileSchema.ts`): one it lacks is added once its terms are read, and never spelled freely.
   - The feature is the place a traveller means. A district ten times the size of the quarter that gave it its name is
     another ground. A mountain with no published bounds keeps its `location` alone.
+  - An outline is set beside the area a page gives before it is taken. A commune on a coast is often drawn with the sea
+    before it, and a reserve can share the name of the forest round it: Dakar's Ngor is 13 km² on the map and 4.5 on land,
+    and the Réserve de Bandia 11,000 hectares there and 3,500 behind its fence. Such a drawing is not the place's.
   - A place no source draws has no outline, and the city's notes say so.
 - **Where a survey line is wider than one place, the file is the place its sights send a traveller to**, and its
   notes say what else the name covers. Where the line's Wikidata item is another thing's, the file takes its own:
@@ -669,6 +672,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     15 July 1823 and was reconsecrated in 1854.
     A house only damaged keeps one period, as Lisbon's castle and cathedral do after the earthquake of 1 November
     1755. Where one page has it fallen and another damaged, the owner's word is followed and the note names the other.
+    A market whose hall was pulled down while the trade goes on in the streets round it still stands. The hall is told
+    in the note and as a `part-state` gap: Dakar's Sandaga, whose hall went in August 2020.
   - A thing brought from elsewhere starts when it was set up here: the Lateran obelisk in 1588.
   - It starts at the present site. A temple founded elsewhere and moved, or lapsed and founded again on
     the same ground, starts here; its own beginning is its `founded`, and its earlier house is prose.
@@ -857,6 +862,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     Delhi's Jama Masjid.
   - A feast of a whole country on a city's list is written as that city keeps it: its grounds, its latest edition there,
     how a visitor joins. That an edition took place is taken from a page written after its day.
+    An item of the feast as the whole world keeps it is not the file's, nor the survey line's: Dakar's Tabaski, Korité and
+    Tamkharit name none, as Samarkand's Qurbon Hayit.
     A festival no longer held keeps its last edition as `occurrence`, with an open `closure` and the `access` `none`:
     Moscow's Circle of Light, last held in 2019.
   - A route has the shape `line`, given by OpenStreetMap, and its stops.
