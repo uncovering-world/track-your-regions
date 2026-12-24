@@ -25,11 +25,10 @@ test.describe('Search @smoke', () => {
     await expect(page.getByText('Experiences', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: new RegExp(FIXTURE_EXPERIENCE) }).click();
 
-    // The region that holds it, the card open on top of it, and an address that
-    // names both — the same one a link would carry.
+    // The place has the panel, over the region that holds it, and the address
+    // names both, as a link would.
     await expect(page).toHaveURL(/\/wv\/9001\/r\/9001-testland\/e\/9002-testland-cathedral$/);
-    await expect(page.getByRole('heading', { level: 2 })).toHaveText(FIXTURE_REGION);
-    await expect(page.getByRole('tab', { name: /Places/ })).toHaveAttribute('aria-selected', 'true');
-    await expect(page.getByRole('button', { name: `Close ${FIXTURE_EXPERIENCE}` })).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText(FIXTURE_EXPERIENCE);
+    await expect(page.getByRole('button', { name: FIXTURE_REGION, exact: true })).toBeVisible();
   });
 });

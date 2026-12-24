@@ -17,7 +17,7 @@
  * map's credit. A long one is folded (`foldedInscription`).
  */
 
-import { useLayoutEffect, useState } from 'react';
+import { useState } from 'react';
 import { Box, Link, Typography } from '@mui/material';
 import type { ExperienceDetail } from '../../api/experiences';
 import { foldedInscription, inscriptionText } from '../../utils/inscription';
@@ -52,10 +52,8 @@ function LifeLine({ subject }: { subject: ExperienceDetail['commemorates'][numbe
 }
 
 /** What the marker says, quoted as it stands. */
-function Inscription({ text, mb, onHeightChange }: { text: string; mb: number; onHeightChange?: () => void }) {
+function Inscription({ text, mb }: { text: string; mb: number }) {
   const [open, setOpen] = useState(false);
-  // Before paint, so the rows under an open card in the list never overlap it.
-  useLayoutEffect(() => { onHeightChange?.(); }, [open, text, onHeightChange]);
   const folded = foldedInscription(text);
   return (
     <Box component="figure" sx={{ m: 0, mb }}>
@@ -92,11 +90,9 @@ function Inscription({ text, mb, onHeightChange }: { text: string; mb: number; o
   );
 }
 
-export function MarkedLives({ details, mb = 1.5, onHeightChange }: {
+export function MarkedLives({ details, mb = 1.5 }: {
   details: Pick<ExperienceDetail, 'id' | 'commemorates' | 'metadata' | 'inscription_typed'> | undefined;
   mb?: number;
-  /** Told before paint when the inscription opens or folds, where the card stands in a measured row. */
-  onHeightChange?: () => void;
 }) {
   if (!details) return null;
   const lives = details.commemorates.filter(subject => subject.acts);
@@ -111,7 +107,7 @@ export function MarkedLives({ details, mb = 1.5, onHeightChange }: {
       )}
       <CommemoratesLine subjects={others} mb={mb} />
       {/* Keyed by the place: the panel is reused, and the next place's inscription opens folded. */}
-      {inscription && <Inscription key={details.id} text={inscription} mb={mb} onHeightChange={onHeightChange} />}
+      {inscription && <Inscription key={details.id} text={inscription} mb={mb} />}
     </>
   );
 }

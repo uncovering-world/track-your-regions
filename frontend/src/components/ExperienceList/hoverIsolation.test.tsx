@@ -1,18 +1,17 @@
 import { describe, it, expect } from 'vitest';
 import { hoverRevealsCappedPlace, outsideViewLabel } from './utils';
 import { ExperienceListItem } from './ExperienceListItem';
-import { ExperienceExpandedDetails } from './ExperienceExpandedDetails';
 import { LocationRow } from './LocationRow';
 
 const isMemo = (component: unknown) =>
   (component as { $$typeof: symbol }).$$typeof === Symbol.for('react.memo');
 
 /**
- * The three wrappers that keep a hover from re-rendering the whole region's list.
+ * The two wrappers that keep a hover from re-rendering the whole region's list.
  *
  * Which value each of them reads is guarded by `hooks/hoverStore.test.tsx`;
- * these guard the memos that make reading it locally worth anything. Unwrap any
- * one of them and the hover reaches everything below it again — measured at 200
+ * these guard the memos that make reading it locally worth anything. Unwrap either
+ * of them and the hover reaches everything below it again — measured at 200
  * rows, one hover cost a 2460 ms frame — while every test in this suite still
  * passes, because the rendered output is identical either way.
  */
@@ -21,14 +20,7 @@ describe('hover isolation in the experience list', () => {
     expect(isMemo(ExperienceListItem)).toBe(true);
   });
 
-  it('memoises the open card, the tallest thing the list draws', () => {
-    // 1749 px on the Historic Centre of Saint Petersburg. Its row re-renders
-    // whenever the pointer enters or leaves it, and without this the card was
-    // rebuilt with it — picture, chips, works list and every place inside.
-    expect(isMemo(ExperienceExpandedDetails)).toBe(true);
-  });
-
-  it('memoises the place row, of which one card holds up to 112', () => {
+  it('memoises the place row, of which one place holds up to 112', () => {
     expect(isMemo(LocationRow)).toBe(true);
   });
 });

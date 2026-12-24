@@ -6,8 +6,8 @@ import { formatApproximateDate, type ApproximateDay } from '../../utils/dateForm
  * panel alike (#2120). It is a place of no parts, so it is visited or not.
  */
 export const VISIT_BUTTON_LABEL: Record<VisitedStatus, string> = {
-  not_visited: 'Mark Visited',
-  visited: 'Visited',
+  not_visited: 'I was here',
+  visited: 'Been here',
 };
 
 /**

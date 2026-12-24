@@ -28,12 +28,12 @@
 
 import { extractImageUrl, toThumbnailUrl } from './imageUrl';
 
-/** The width an expanded card asks Wikimedia's CDN for, through `Special:FilePath?width=`. */
-const CARD_IMAGE_WIDTH = 330;
+/** The width the open place asks Wikimedia's CDN for, through `Special:FilePath?width=`. */
+const CARD_IMAGE_WIDTH = 960;
 
 /**
- * The url an expanded card renders — and therefore the only one worth fetching
- * early. Defined here so the row that preloads and the card that draws cannot
+ * The url the open place renders — and therefore the only one worth fetching
+ * early. Defined here so the tile that preloads and the page that draws cannot
  * drift onto different widths, which would preload one file and render another.
  */
 export function cardImageUrl(rawImageUrl: string | null | undefined): string {

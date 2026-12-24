@@ -45,16 +45,16 @@ describe("a kind's section in the region list", () => {
 
   it("ends the kind's open group, after its own places, and opens its places under it", () => {
     const groups = [{ kindName: 'Monuments & memorials', kindPriority: 6, experiences: [SPIRE] }];
-    const folded = flattenGroups(groups, new Set(['Monuments & memorials']), null, new Map(), noLongerSections([PILLAR], new Set()));
+    const folded = flattenGroups(groups, new Set(['Monuments & memorials']), new Map(), noLongerSections([PILLAR], new Set()));
     expect(shape(folded)).toEqual(['H Monuments & memorials', 'e Spire of Dublin', 'G No longer there 1']);
-    const open = flattenGroups(groups, new Set(['Monuments & memorials']), null, new Map(), noLongerSections([PILLAR], new Set(['6:no-longer'])));
+    const open = flattenGroups(groups, new Set(['Monuments & memorials']), new Map(), noLongerSections([PILLAR], new Set(['6:no-longer'])));
     expect(shape(open)).toEqual(['H Monuments & memorials', 'e Spire of Dublin', 'G No longer there 1', "n Nelson's Pillar"]);
     expect(rowIndexByExperienceId(open).get(2)).toBe(3);
   });
 
   it('draws nothing of a section under a folded group', () => {
     const groups = [{ kindName: 'Monuments & memorials', kindPriority: 6, experiences: [SPIRE] }];
-    const rows = flattenGroups(groups, new Set(), null, new Map(), noLongerSections([PILLAR], new Set(['6:no-longer'])));
+    const rows = flattenGroups(groups, new Set(), new Map(), noLongerSections([PILLAR], new Set(['6:no-longer'])));
     expect(shape(rows)).toEqual(['H Monuments & memorials']);
   });
 
@@ -88,7 +88,7 @@ describe("a kind's sections in a list read as of a past year", () => {
       ['No longer listed', false, 'Sites UNESCO delisted, or listed under another site. Opening this shows them on the map.'],
       ['Not yet listed', true, 'Sites UNESCO listed here after 2023. Opening this shows them on the map.'],
     ]);
-    expect(shape(flattenGroups(groups, new Set(['World Heritage Sites']), null, new Map(), sections, 2023))).toEqual([
+    expect(shape(flattenGroups(groups, new Set(['World Heritage Sites']), new Map(), sections, 2023))).toEqual([
       'H World Heritage Sites', 'e Tower of London', 'G No longer listed 1', 'G Not yet listed 1', 'n The Flow Country',
     ]);
   });
@@ -104,7 +104,7 @@ describe("a kind's sections in a list read as of a past year", () => {
   it('says above its sections that a kind listed none of its places in the year read', () => {
     const groups = withNoLongerGroups([], sectionRows({ noLonger: [], notYet: [MACHU] }));
     const sections = noLongerSections(sectionRows({ noLonger: [], notYet: [MACHU] }), new Set(), 1980);
-    expect(shape(flattenGroups(groups, new Set(['World Heritage Sites']), null, new Map(), sections, 1980))).toEqual([
+    expect(shape(flattenGroups(groups, new Set(['World Heritage Sites']), new Map(), sections, 1980))).toEqual([
       'H World Heritage Sites',
       'G (None was listed here in 1980. Those listed later are below.) Not yet listed 1',
     ]);
@@ -116,7 +116,7 @@ describe("a kind's sections in a list read as of a past year", () => {
     const groups = [{ kindName: 'World Heritage Sites', kindPriority: 1, experiences: [] }];
     const sections = noLongerSections(sectionRows({ noLonger: [], notYet: [FLOW] }), new Set(), 2023);
     const inWholeRegion = new Map([['World Heritage Sites', 1]]);
-    expect(shape(flattenGroups(groups, new Set(['World Heritage Sites']), null, new Map(), sections, 2023, inWholeRegion))).toEqual([
+    expect(shape(flattenGroups(groups, new Set(['World Heritage Sites']), new Map(), sections, 2023, inWholeRegion))).toEqual([
       'H World Heritage Sites', 'G Not yet listed 1',
     ]);
   });

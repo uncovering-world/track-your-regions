@@ -1,10 +1,10 @@
 /**
- * A card's title can be selected without the card closing (#1190).
+ * A place's name can be selected in its row without opening the place (#1190).
  *
- * Dragging across "Groeningemuseum" on its row selected the name and toggled
- * the card in the same gesture, since a click that ends a selection is still a
- * click on the row. The row now leaves the card as it is when the click ends a
- * selection inside it, and the chevron is the row's named toggle.
+ * A click that ends a selection is still a click on the row, so dragging across
+ * "Groeningemuseum" would open its page in the same gesture. The row does
+ * nothing when the click ends a selection inside it, and the button at its end
+ * is its named way in.
  */
 
 import type { ComponentProps } from 'react';
@@ -20,7 +20,7 @@ const groeningemuseum = {
   id: 6237, name: 'Groeningemuseum', kind_id: 2, type: 'museum', location_count: 1, kinds: [],
 } as unknown as Experience;
 
-function renderRow(isSelected = false, more: Partial<ComponentProps<typeof ExperienceListItem>> = {}) {
+function renderRow(more: Partial<ComponentProps<typeof ExperienceListItem>> = {}) {
   const onClick = vi.fn();
   render(
     <QueryClientProvider client={new QueryClient()}>
@@ -28,22 +28,13 @@ function renderRow(isSelected = false, more: Partial<ComponentProps<typeof Exper
         <ExperienceListItem
           experience={groeningemuseum}
           locations={[]}
-          locationsResolved
-          isLocationVisited={() => false}
           visitedStatus="not_visited"
-          isSelected={isSelected}
-          locationRefs={{ current: new Map() }}
-          itemRefs={{ current: new Map() }}
           showCheckbox={false}
-          regionId={7}
           isLoading={false}
           onHover={() => {}}
           onLeave={() => {}}
           onClick={onClick}
-          onLocationVisitedToggle={() => {}}
-          onToggleAllLocations={() => {}}
           onTogglePlace={() => {}}
-          onLocationHover={() => {}}
           {...more}
         />
       </HoverProvider>
@@ -54,8 +45,8 @@ function renderRow(isSelected = false, more: Partial<ComponentProps<typeof Exper
 
 afterEach(() => window.getSelection()?.removeAllRanges());
 
-describe('the title row of a card', () => {
-  it('leaves the card as it is when a drag selected the name', () => {
+describe('the row of a place', () => {
+  it('opens nothing when a drag selected the name', () => {
     const { onClick } = renderRow();
     const title = screen.getByText('Groeningemuseum');
     const range = document.createRange();
@@ -68,7 +59,7 @@ describe('the title row of a card', () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
-  it('still toggles on a plain click', () => {
+  it('opens the place on a plain click', () => {
     const { onClick } = renderRow();
 
     fireEvent.click(screen.getByText('Groeningemuseum'));
@@ -76,7 +67,7 @@ describe('the title row of a card', () => {
     expect(onClick).toHaveBeenCalledWith(groeningemuseum);
   });
 
-  it('toggles on a selection elsewhere on the page', () => {
+  it('opens it with a selection elsewhere on the page', () => {
     const { onClick } = renderRow();
     const elsewhere = document.body.appendChild(document.createElement('p'));
     elsewhere.textContent = 'Dijver 12';
@@ -90,12 +81,9 @@ describe('the title row of a card', () => {
     elsewhere.remove();
   });
 
-  it('names its chevron as the toggle, and says whether the card is open', () => {
+  it('holds a button named by the place, which opens it', () => {
     const { onClick } = renderRow();
-    const toggle = screen.getByRole('button', { name: 'Open Groeningemuseum' });
-
-    expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    fireEvent.click(toggle);
+    fireEvent.click(screen.getByRole('button', { name: 'Open Groeningemuseum' }));
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 });
@@ -108,7 +96,7 @@ describe("the name of a row in Famous people's places (ADR-0281)", () => {
   } as unknown as Experience;
 
   it('is what happened there, with its own name in brackets', () => {
-    renderRow(false, { experience: manor });
+    renderRow({ experience: manor });
     // The person in bold, and the whole title as it reads (`PlaceTitle`).
     expect(screen.getByText('Isaac Newton', { selector: 'strong' }).parentElement).toHaveTextContent('Isaac Newton: born here (Woolsthorpe Manor)');
     expect(screen.getByRole('button', { name: 'Open Isaac Newton: born here (Woolsthorpe Manor)' })).toBeTruthy();
@@ -116,10 +104,9 @@ describe("the name of a row in Famous people's places (ADR-0281)", () => {
 
   it.each([
     ['on its row in another kind', { experience: { ...manor, kind_id: 6 } }],
-    ['on the card above the groups', { experience: manor, isAboveGroups: true }],
     ["among a curator's rejected places", { experience: manor, isRejected: true }],
   ])('is its own name %s', (_where, more) => {
-    renderRow(false, more);
+    renderRow(more);
     expect(screen.getByText('Woolsthorpe Manor')).toBeTruthy();
   });
 });

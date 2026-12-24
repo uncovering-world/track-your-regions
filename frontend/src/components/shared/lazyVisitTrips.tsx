@@ -20,8 +20,8 @@ const VisitTripsChunk = lazyChunk(loadVisitTrips);
  * so the trips editor's carries nothing of it. A closed line unmounts this
  * before it reads the empty offer, so the year is forgotten on the way out,
  * and the next line's offer never opens on the last one's year. Only once the
- * line is gone: a place in two kinds draws it under its echo row as well, and
- * one copy folded away leaves the other's offer standing.
+ * line is gone: a place in two kinds has two rows in Discover's list, each
+ * with the line, and one copy folded away leaves the other's offer standing.
  */
 function LineYear() {
   const offer = useDateLine();

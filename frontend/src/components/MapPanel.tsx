@@ -7,6 +7,7 @@ import { BreadcrumbNavigation } from './BreadcrumbNavigation';
 import { HierarchySwitcher } from './HierarchySwitcher';
 import { ListTabs } from './ListTabs';
 import { PlacesTab } from './PlacesTab';
+import { PlaceView } from './place/PlaceView';
 import { RegionList } from './RegionList';
 import { Search } from './Search';
 import { SiteFooter } from './shared/SiteFooter';
@@ -28,14 +29,17 @@ interface MapPanelProps {
 export function MapPanel({ tab, onTab }: MapPanelProps) {
   const { selectedRegion } = useNavigation();
   const { address } = useAppAddress();
-  const { totalExperiences } = useExperienceContext();
+  const { totalExperiences, selectedExperienceId } = useExperienceContext();
   const id = useId();
   // The address names a region that has not arrived: its place is held, not the whole world's list shown.
   const awaited = !selectedRegion && address?.regionId != null;
   const list = tab === 'places' ? <PlacesTab /> : <Box sx={{ px: 1, pt: 1, ...FILL }}><RegionList /></Box>;
 
+  const placeIsOpen = selectedRegion !== null && selectedExperienceId !== null;
   return (
-    <Box component="section" aria-label="Regions and places" data-map-panel="" sx={{ ...FILL, height: '100%', bgcolor: 'background.paper' }}>
+    <Box component="section" aria-label="Regions and places" data-map-panel="" sx={{ ...FILL, position: 'relative', height: '100%', bgcolor: 'background.paper' }}>
+      {/* Under an open place the region keeps its scroll, and nothing in it can be reached. */}
+      <Box inert={placeIsOpen} sx={{ ...FILL, visibility: placeIsOpen ? 'hidden' : 'visible' }}>
       <Box sx={{ px: 2, pt: { xs: 1, sm: 2 }, flexShrink: 0 }}>
         <Search />
         {!awaited && <BreadcrumbNavigation />}
@@ -61,6 +65,8 @@ export function MapPanel({ tab, onTab }: MapPanelProps) {
         <HierarchySwitcher />
         <SiteFooter sx={{ mt: 0, px: 0 }} />
       </PanelFoot>
+      </Box>
+      {placeIsOpen && <PlaceView />}
     </Box>
   );
 }

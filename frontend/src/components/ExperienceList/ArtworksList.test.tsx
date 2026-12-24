@@ -652,30 +652,18 @@ describe('the works that left (#2622)', () => {
   it('keeps the kinds to choose from where every work left, counting the works that left on them', () => {
     const ART = { kind_id: 2, kind_name: 'Art Museums', type: null };
     const ARCHAEOLOGY = { kind_id: 5, kind_name: 'Archaeology', type: 'museum' };
-    const onHeightChange = vi.fn();
     // Opened from Archaeology; both works that left are Art Museums' paintings.
     render(
       <ArtworksList
         contents={[]} total={0} noLonger={gone} experienceId={7} kindId={5} placeKinds={[ART, ARCHAEOLOGY]}
-        onHeightChange={onHeightChange}
       />,
     );
     expect(screen.queryByRole('button', { name: /No longer here/ })).not.toBeInTheDocument();
     fireEvent.click(screen.getByText('Art Museums +2'));
     fireEvent.click(screen.getByRole('button', { name: /No longer here \(2\)/ }));
-    // Dropping Art Museums again takes the fold's rows away, and the row is told before paint.
-    const before = onHeightChange.mock.calls.length;
+    // Dropping Art Museums again takes the fold's rows away.
     fireEvent.click(screen.getByText(/^Art Museums/));
     expect(screen.queryByRole('button', { name: /No longer here/ })).not.toBeInTheDocument();
-    expect(onHeightChange.mock.calls.length).toBeGreaterThan(before);
-  });
-
-  it('tells a virtualised list before paint when the works that left open', () => {
-    const onHeightChange = vi.fn();
-    render(<ArtworksList contents={[work()]} total={1} noLonger={gone} experienceId={7} onHeightChange={onHeightChange} />);
-    const before = onHeightChange.mock.calls.length;
-    fireEvent.click(screen.getByRole('button', { name: /No longer here/ }));
-    expect(onHeightChange.mock.calls.length).toBeGreaterThan(before);
   });
 
   it('draws nothing where no work left on a known day: a work its source merely stopped placing is not listed', () => {

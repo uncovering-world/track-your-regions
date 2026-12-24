@@ -11,7 +11,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { Experience } from '../../api/experiences';
 import { queryKeys } from '../../api/queryKeys';
@@ -52,29 +51,21 @@ vi.mock('../../hooks/useExperienceContext', async (importOriginal) => ({
 }));
 vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: true, isCurator: false, user: null }) }));
 vi.mock('../../hooks/useNavigation', () => ({
-  useNavigation: () => ({ selectedRegion: { id: REGION, name: 'Vienna' }, selectedWorldView: null, isCustomWorldView: false }),
+  useNavigation: () => ({ selectedRegion: { id: REGION, name: 'Vienna' } }),
 }));
 vi.mock('../../hooks/useVisitedExperiences', () => ({
   useVisitedExperiences: () => ({
     visitedStatusOf: (id: number) => (visits.ticked.has(id) ? 'visited' : 'not_visited'), progressOf: () => undefined,
-    markVisited: visits.mark, unmarkVisited: () => {}, isWholeTicked: () => false,
+    markVisited: visits.mark, unmarkVisited: () => {},
   }),
-  usePinVisits: () => ({ tickPin: () => {}, untickPin: () => {}, markAllPlaces: () => {}, unmarkAllPlaces: () => {}, isPinTicked: () => false }),
-  useViewedTreasures: () => ({ isViewed: () => false }),
   useVisitWritePending: () => false,
 }));
 vi.mock('../../hooks/useRegionLocations', () => ({
-  useRegionLocations: () => ({ locationsByExperience: {}, groundsByExperience: {}, locationsResolved: true }),
+  useRegionLocations: () => ({ locationsByExperience: {}, groundsByExperience: {} }),
 }));
-vi.mock('../../hooks/useExperienceCardReady', () => ({ useExperienceCardReady: () => true }));
 vi.mock('../../hooks/useNewBadgeImpressions', () => ({ useNewBadgeImpressions: () => {} }));
-vi.mock('./ExperienceExpandedDetails', () => ({
-  ExperienceExpandedDetails: ({ addressInRow }: { addressInRow?: boolean }) => <div data-testid="card">{addressInRow && 'address in the row'}</div>,
-}));
 vi.mock('../shared/lazyVisitTrips', () => ({ LazyVisitDateLine: () => null, LazyVisitRemovedLine: () => null }));
-vi.mock('../shared/lazyCurationDialogs', () => ({
-  LazyAddExperienceDialog: () => null, LazyCurationDialog: () => null, LazyPinCorrectionDialog: () => null, LazyWorkPreviewDialog: () => null,
-}));
+vi.mock('../shared/lazyCurationDialogs', () => ({ LazyAddExperienceDialog: () => null }));
 
 import { ExperienceList } from '../ExperienceList';
 
@@ -92,7 +83,7 @@ afterAll(() => {
 });
 beforeEach(() => { visits.ticked.clear(); visits.mark.mockClear(); });
 
-/** What the list reads of Map mode's context, with the open card and the narrowing in a state. */
+/** What the list reads of Map mode's context, with the open place and the narrowing in a state. */
 function Vienna({ narrowing }: { narrowing: Narrowing }) {
   const [selected, setSelected] = useState<number | null>(null);
   const [chosen, setChosen] = useState<ReadonlyMap<string, Narrowing>>(new Map([[FAMOUS, narrowing]]));
@@ -101,17 +92,17 @@ function Vienna({ narrowing }: { narrowing: Narrowing }) {
   const scroller = useRef<HTMLDivElement>(null);
   visits.select = setSelected;
   context = useMemo(() => ({
-    ...STILL, selectedExperienceId: selected, toggleSelectedExperience: (id: number) => setSelected(open => (open === id ? null : id)),
+    ...STILL, selectedExperienceId: selected, setSelectedExperienceId: setSelected,
     kindTypeIndex: index, kindNarrowings: narrowings, narrowKind: (name: string, to: Narrowing) => setChosen(new Map([[name, to]])),
   }), [selected, index, narrowings]);
   return <div ref={scroller}><ExperienceList scrollContainerRef={scroller} /></div>;
 }
 const nothing = () => {};
 const STILL = {
-  experiences: VIENNA, experiencesLoading: false, curatesRegion: false, regionId: REGION, viewBounds: null, selectedPointId: null,
-  noLonger: { rows: [], open: new Set(), toggle: nothing, find: () => undefined }, arrivedAtExperienceId: null,
+  experiences: VIENNA, experiencesLoading: false, curatesRegion: false, regionId: REGION, viewBounds: null,
+  noLonger: { rows: [], open: new Set(), toggle: nothing, find: () => undefined },
   tail: { counts: [], open: new Set(), places: new Map(), failed: new Set(), card: null, toggle: nothing }, tailPoints: {}, tailGrounds: {},
-  openPoint: nothing, closePoint: nothing, dropPoint: nothing, settleArrival: nothing, triggerFlyTo: nothing, setFoldedKindNames: nothing,
+  triggerFlyTo: nothing, setFoldedKindNames: nothing,
   portraits: {
     Q7312: {
       image_url: 'http://commons.wikimedia.org/wiki/Special:FilePath/Schubert.jpg',
@@ -124,9 +115,7 @@ const STILL = {
 function show(narrowing: Narrowing = ALL) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
   client.setQueryData(queryKeys.experiences.kinds, []);
-  render(
-    <MemoryRouter><QueryClientProvider client={client}><HoverProvider><Vienna narrowing={narrowing} /></HoverProvider></QueryClientProvider></MemoryRouter>,
-  );
+  render(<QueryClientProvider client={client}><HoverProvider><Vienna narrowing={narrowing} /></HoverProvider></QueryClientProvider>);
 }
 
 /** The list as a reader is told it, a line a row: without the initials of a portrait, which stand beside the name. */
@@ -136,7 +125,6 @@ const lines = () => screen.getAllByRole('listitem').map((item) => {
   return said.textContent;
 });
 const row = (says: string) => screen.getAllByRole('listitem').find(item => item.textContent?.includes(says))!;
-const selected = (item: HTMLElement) => item.querySelector('[data-selected="true"]') !== null;
 
 describe('the list by the person', () => {
   it('names each person once over their places, which say what they did and when', () => {
@@ -213,34 +201,18 @@ describe('the list by the person', () => {
     expect(visits.mark).toHaveBeenCalledExactlyOnceWith(4);
   });
 
-  it('opens the card in the row clicked, and the other row says it is selected', () => {
+  it.each([['1810–1812'], ['1812–1813']])('puts the keyboard back on the row the place was opened from, %s of its two', (years) => {
     show();
-    const [grillparzer, eichendorff] = ['1812–1813', '1810–1812'];
-    fireEvent.click(screen.getByText(/1810–1812/));
-    expect(within(row(eichendorff)).getByTestId('card')).toBeInTheDocument();
-    expect(selected(row(eichendorff))).toBe(true);
-    expect(row(grillparzer).querySelector('[data-marked="true"]')).not.toBeNull();
-    expect(screen.getAllByTestId('card')).toHaveLength(1);
-
-    // A click on the other row moves the card there and closes nothing.
-    fireEvent.click(screen.getByText(/1812–1813/));
-    expect(within(row(grillparzer)).getByTestId('card')).toBeInTheDocument();
-    expect(screen.getAllByTestId('card')).toHaveLength(1);
-    // And a click on the open row closes it.
-    fireEvent.click(screen.getByText(/1812–1813/));
-    expect(screen.queryByTestId('card')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText(`Lived here, ${years}`));
+    act(() => visits.select(null));
+    expect(within(row(years)).getByRole('button', { name: /^Open / })).toHaveFocus();
   });
 
-  it('tells the card its row says the address, and only where it does (ADR-0312)', () => {
+  it('puts it on the first row of a place opened from the map', () => {
     show();
-    fireEvent.click(screen.getByText('Säulengasse 3'));
-    expect(screen.getByTestId('card')).toHaveTextContent('address in the row');
-    // Opened by what they did there: that place has no address in the row.
-    fireEvent.click(screen.getByText('Lived here, 1822–1823'));
-    expect(screen.getByTestId('card')).toBeEmptyDOMElement();
-    // Under nobody a row is titled by the place's name, whatever address it has.
-    fireEvent.click(screen.getByText(/Sigmund Freud/));
-    expect(screen.getByTestId('card')).toBeEmptyDOMElement();
+    act(() => visits.select(2));
+    act(() => visits.select(null));
+    expect(within(row('1812–1813')).getByRole('button', { name: /^Open / })).toHaveFocus();
   });
 
   it('opens a folded person for a place chosen on the map', () => {
@@ -248,7 +220,7 @@ describe('the list by the person', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Franz Schubert/ }));
     expect(screen.queryByText('Lived here, 1822–1823')).not.toBeInTheDocument();
     act(() => visits.select(3));
-    expect(within(row('1822–1823')).getByTestId('card')).toBeInTheDocument();
+    expect(screen.getByText('Lived here, 1822–1823')).toBeInTheDocument();
   });
 
   it('says that a person is known worldwide while everybody is listed, and leaves it to the ticked box otherwise', () => {

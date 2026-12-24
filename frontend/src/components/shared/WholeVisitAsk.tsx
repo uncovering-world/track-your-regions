@@ -6,8 +6,6 @@ import { declineAsk, revealPlaces, stopAsking, useAsking } from './wholeAsk';
 
 interface WholeVisitAskProps {
   experienceId: number;
-  /** Drawn under a row of Map mode's list, indented as the date line is; Discover's panel holds its own margins. */
-  inset?: boolean;
 }
 
 /**
@@ -19,11 +17,11 @@ interface WholeVisitAskProps {
  * and no place of it is named: naming one turns "? of 34" into "1 of 34", and
  * the question has its answer.
  */
-export function WholeVisitAsk({ experienceId, inset = false }: WholeVisitAskProps) {
-  return useAsking(experienceId) && <AskLine experienceId={experienceId} inset={inset} />;
+export function WholeVisitAsk({ experienceId }: WholeVisitAskProps) {
+  return useAsking(experienceId) && <AskLine experienceId={experienceId} />;
 }
 
-function AskLine({ experienceId, inset }: Required<WholeVisitAskProps>) {
+function AskLine({ experienceId }: WholeVisitAskProps) {
   const { isWholeTicked, progressOf } = useVisitedExperiences();
   // A place named is the answer: the question goes, and taking that place
   // back later does not bring it back.
@@ -32,7 +30,7 @@ function AskLine({ experienceId, inset }: Required<WholeVisitAskProps>) {
   if (!isWholeTicked(experienceId) || named) return null;
   return (
     <Box
-      sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 0.5, ...(inset ? { px: 2, py: 0.5 } : { mt: 1 }) }}
+      sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 0.5, mt: 1 }}
       onClick={e => e.stopPropagation()}
     >
       <Typography role="status" variant="body2" sx={{ flex: 1 }}>Which places were you at?</Typography>

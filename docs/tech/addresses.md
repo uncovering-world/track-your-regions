@@ -350,7 +350,7 @@ questions above* does not ask: the curator asked for the top.
 | `frontend/src/hooks/useReviewAddress.ts` | The second door, for `/review`: the same `{ address, go }` over the review grammar, with the same ref discipline, pushing what the curator did and replacing what the page corrected |
 | `frontend/src/hooks/useAddressedRegion.ts` | The selected region: the object, the ancestors read that restores and completes it, the follow, the degradation, the canonical rewrite |
 | `frontend/src/hooks/useNavigation.tsx` | The world view: reads it from the address, writes it with `push` / `replace` / `none` per case |
-| `frontend/src/hooks/useExperienceContext.tsx` | Map mode's open card and open part, derived from the address, and the arrival the list focuses |
+| `frontend/src/hooks/useExperienceContext.tsx` | Map mode's open card and open part, derived from the address |
 | `frontend/src/hooks/useDiscoverExperiences.ts` | Discover's level, kind, card and part, all derived from the shared region and the address |
 | `frontend/src/components/regionMap/useWorldLayer.ts` | The map's world layer: whether it is drawn, and the kind it draws (from the address, degraded there) |
 | `frontend/src/components/Header.tsx` | Carries the place across Map ↔ Discover |
@@ -375,15 +375,11 @@ round trip. The test is what stops a parameter being added in one direction only
   `MainDisplay` and `DiscoverPage` — so share previews and history entries read
   it. (Open Graph tags need a server-rendered head and are not here.)
 - A card offers its own address to send (#1192): *Share* on Map mode's card (`ShareButton`, `components/shared/`) hands `navigator.share` the address and the place's name, or copies the address and says "Link copied" where the browser has no share sheet. The address is built by `cardUrl` in `utils/appUrl.ts` — the page's region, the card's id and slug, no part, never the viewport or anything personal (§ What is not addressed) — and the button is not offered where the page names no region of a world view, since no address there could name the card. A cancelled share says nothing; one that fails otherwise says "Could not share" and offers *Copy link* as a fresh click, because the sheet has spent the click's activation that Safari's clipboard asks for.
-- Focus lands in the card a link named, once it opens: `ExperienceList` focuses
-  the arriving row, so a keyboard or screen-reader visitor is put in what the
-  link named rather than at the top of the page. The group holding that card
-  opens for it, too, where the reader had folded it — a card inside a folded
-  kind is not open, whatever the address says (`expansionForSelection`, #592). And the row
-  is brought into the list's window even when it sits far down that group: the
-  list is windowed, so a row outside the first screen is not mounted and cannot
-  open until it is scrolled to, which the list does once the row's index is
-  known (`useListScrollAnchor.ts`, #917).
+- Focus lands in the card a link named, once it opens: in Map mode it takes the panel over the
+  region's list and its name takes the focus (`PlacePage`, and `PointCard` for a part of it), so a keyboard or screen-reader visitor
+  is put in what the link named rather than at the top of the page. It opens whatever kinds the
+  reader had folded in the list, and the group that holds it unfolds for it (`expansionForSelection`,
+  #592), so its row is there when the card is closed.
 - A name typed in the map's panel is a way *into* the grammar: a search
   result writes the whole address in one `go()` — world view, region, card —
   and the region it names is the smallest one holding the object in the world

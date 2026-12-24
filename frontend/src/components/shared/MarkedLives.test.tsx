@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { CommemoratedSubject, ExperienceDetail } from '../../api/experiences';
 import { MarkedLives } from './MarkedLives';
@@ -90,15 +90,12 @@ describe('MarkedLives', () => {
     expect(screen.queryByRole('button')).toBeNull();
   });
 
-  it('folds a long inscription, and tells the list each time its height changes', () => {
-    const onHeightChange = vi.fn();
-    render(<MarkedLives details={marker([SIGNAC], LONG)} onHeightChange={onHeightChange} />);
+  it('folds a long inscription until asked for the whole of it', () => {
+    render(<MarkedLives details={marker([SIGNAC], LONG)} />);
     expect(screen.queryByText(LONG)).toBeNull();
-    const before = onHeightChange.mock.calls.length;
 
     fireEvent.click(screen.getByRole('button', { name: 'Show the whole inscription' }));
     expect(screen.getByText(LONG)).toBeTruthy();
-    expect(onHeightChange).toHaveBeenCalledTimes(before + 1);
 
     fireEvent.click(screen.getByRole('button', { name: 'Show less' }));
     expect(screen.queryByText(LONG)).toBeNull();

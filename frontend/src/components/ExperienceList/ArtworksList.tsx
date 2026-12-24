@@ -218,19 +218,17 @@ interface ArtworksListProps {
   /**
    * The kind of the list the card was opened from, which decides what its
    * holdings are called and, for a place in several kinds, which kinds' works
-   * are listed; null on the card above the groups, which lists them all.
+   * are listed; null on the place's page, which lists them all.
    */
   kindId?: number | null;
   /** Every kind of the place; with two or more, the works are chosen by kind (#1263). */
   placeKinds?: WorkKind[];
   /** A curator's way into correcting one of these works (#731); absent for everyone else. */
   onCorrect?: (work: ExperienceTreasure) => void;
-  /** Told before paint when the works that left open or shut, for the virtualised list's row. */
-  onHeightChange?: () => void;
 }
 
 export function ArtworksList({
-  contents, total, noLonger = [], experienceId, kindId, placeKinds, onCorrect, onHeightChange,
+  contents, total, noLonger = [], experienceId, kindId, placeKinds, onCorrect,
 }: ArtworksListProps) {
   const { setArtworkPreview } = useExperienceContext();
   const { isAuthenticated } = useAuth();
@@ -334,7 +332,6 @@ export function ArtworksList({
         viewedIds={viewedIds}
         onToggleViewed={(treasureId) => (viewedIds.has(treasureId) ? unmarkViewed(treasureId) : markViewed({ treasureId, experienceId }))}
         toggleDisabled={visitWritePending}
-        onHeightChange={onHeightChange}
       />
     </Box>
   );

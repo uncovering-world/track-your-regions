@@ -21,7 +21,7 @@
  * that yet; the change that flips a mark builds it.
  *
  * Measured on 2026-10-23 against every surface a visitor reads a place on: the
- * expanded row in Map mode (`ExperienceExpandedDetails`), Discover's card and
+ * place's page in Map mode (`PlacePage`), Discover's card and
  * detail panel (`ExperienceCard`, `ExperienceDetailPanel`), the hover cards
  * (`HoverPreviewCard`, `DiscoverHoverCard`), the point card (`PointCard`), the
  * place's links (`PlaceLinks`), the picture's credit (`ImageCreditLine`), the

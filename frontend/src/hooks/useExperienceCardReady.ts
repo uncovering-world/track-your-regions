@@ -88,9 +88,8 @@ export function useExperienceCardReady(
   const imageSettled = !imageUrl || settledUrl === imageUrl || isImageSettled(imageUrl);
   useEffect(() => {
     if (!imageUrl || isImageSettled(imageUrl)) return;
-    // The fetch waits for the card to be asked for: starting it here regardless
-    // would preload every row the window holds, which is the request storm the
-    // hover-rest rule in `ExperienceListItem` avoids.
+    // The fetch waits for the page to be asked for: starting it here regardless
+    // would read a picture nobody may look at.
     if (!enabled) return;
     let cancelled = false;
     preloadImage(imageUrl).finally(() => { if (!cancelled) setSettledUrl(imageUrl); });

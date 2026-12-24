@@ -12,9 +12,9 @@
  *
  * The pre-paint measurement that closes *that* cannot live here: this component
  * has no state of its own, so React does not re-render it in the commit where a
- * card opens — only `ExperienceListItem`, which owns the readiness the card waits
- * on. It measures its own row in a layout effect and hands it to the virtualiser,
- * and `experience-list-layout.smoke.spec.ts` samples every frame to keep it honest.
+ * card opens. A row that grows by itself measures itself in a layout effect and
+ * hands the height to the virtualiser; `experience-list-layout.smoke.spec.ts`
+ * samples every frame of Map mode's list to keep it honest.
  * The one pre-paint measurement this component does make is on a change of its
  * own `index` — see the layout effect below (#1914).
  */
@@ -34,9 +34,7 @@ interface VirtualRowProps {
 /**
  * Places one row at the offset the virtualiser holds for it, registers it with
  * the library's own `measureElement`, and measures it again, before paint, when
- * it moves to another index. The pre-paint measurement a card opening needs is
- * driven from `ExperienceListItem` — see the note at the top of the file for why
- * it cannot be done here.
+ * it moves to another index.
  */
 export function VirtualRow({ virtualizer, index, start, children }: VirtualRowProps) {
   /**
@@ -64,8 +62,8 @@ export function VirtualRow({ virtualizer, index, start, children }: VirtualRowPr
   // under the key of whatever row holds the element's `data-index` at the
   // moment it reads it, and `useVirtualizer` hands it the new row order during
   // render, before this commit writes the new `data-index`. A render the
-  // router's `startTransition` lets yield — a card opening above the groups
-  // shifts every row below it — leaves a window in which a `ResizeObserver`
+  // router's `startTransition` lets yield — a filter that takes rows out
+  // shifts every row below them — leaves a window in which a `ResizeObserver`
   // report for one row (a header whose chips re-wrap) is filed under its
   // neighbour's key, and nothing later corrects either: the header keeps its
   // closed height and the first place of its kind is drawn across its chips.

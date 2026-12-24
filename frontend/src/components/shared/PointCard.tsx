@@ -25,7 +25,7 @@
  * caller drops it from the address.
  */
 
-import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Box, Button, Checkbox, FormControlLabel, IconButton, Link, Stack, Typography } from '@mui/material';
 import ArrowBack from '@mui/icons-material/ArrowBack';
 import ChevronLeft from '@mui/icons-material/ChevronLeft';
@@ -72,6 +72,10 @@ export interface PointCardProps {
    * through every part a visitor sees.
    */
   steps?: { ids: readonly number[]; within: string } | null;
+  /** The caller does not know yet which parts the steps go through, so there is no step to take. */
+  stepsPending?: boolean;
+  /** The part's name takes the focus once it is drawn. A step leaves the focus on its button. */
+  takesFocus?: boolean;
   /** Said once the object's points have answered without this part, so the caller drops it from the address. */
   onPointGone: () => void;
   /** Whether the visitor has been there, and the way to say so; absent for a visitor who is not signed in. */
@@ -81,14 +85,12 @@ export interface PointCardProps {
     /** A visit write of the traveller is on its way: the checkbox waits for it (#2120). */
     disabled?: boolean;
   } | null;
-  /** Said in the layout phase whenever the card's height may have changed, for a list that measures its rows. */
-  onHeightChange?: () => void;
   /** The world view on screen, where a visited part on two of its regions asks which side (#2892); undefined where it holds no visits. */
   sidesIn?: number;
 }
 
 export function PointCard({
-  object, pointId, onBack, onOpenPoint, onPointGone, visited, onHeightChange, steps, sidesIn,
+  object, pointId, onBack, onOpenPoint, onPointGone, visited, steps, stepsPending = false, takesFocus = false, sidesIn,
 }: PointCardProps) {
   // Held as *which* picture failed, so a step to the next part tries its own.
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
@@ -128,9 +130,11 @@ export function PointCard({
     if (points.isSuccess && point === null) onPointGone();
   }, [points.isSuccess, point, onPointGone]);
 
-  useLayoutEffect(() => {
-    onHeightChange?.();
-  }, [point, onHeightChange]);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const isDrawn = point !== null;
+  useEffect(() => {
+    if (takesFocus && isDrawn) titleRef.current?.focus({ preventScroll: true });
+  }, [takesFocus, isDrawn]);
 
   if (!point) {
     return (
@@ -186,13 +190,13 @@ export function PointCard({
           </Box>
         </Button>
         <Stack direction="row" alignItems="center" sx={{ flexShrink: 0 }}>
-          <IconButton size="small" aria-label="Previous place" disabled={at <= 0} onClick={() => step(-1)}>
+          <IconButton size="small" aria-label="Previous place" disabled={stepsPending || at <= 0} onClick={() => step(-1)}>
             <ChevronLeft fontSize="small" />
           </IconButton>
           <Typography variant="caption" color="text.secondary" sx={{ fontVariantNumeric: 'tabular-nums' }}>
             {at === -1 ? `${route.length} places` : `${at + 1} of ${route.length}`}{narrowed && steps ? ` ${steps.within}` : ''}
           </Typography>
-          <IconButton size="small" aria-label="Next place" disabled={at === -1 || at === route.length - 1} onClick={() => step(1)}>
+          <IconButton size="small" aria-label="Next place" disabled={stepsPending || at === -1 || at === route.length - 1} onClick={() => step(1)}>
             <ChevronRight fontSize="small" />
           </IconButton>
         </Stack>
@@ -226,7 +230,7 @@ export function PointCard({
 
         <Box>
           <Stack direction="row" alignItems="center" sx={{ gap: 0.5 }}>
-            <Typography variant="h6" component="h2" sx={{ fontWeight: 700, lineHeight: 1.25 }}>
+            <Typography ref={titleRef} tabIndex={-1} variant="h6" component="h2" sx={{ fontWeight: 700, lineHeight: 1.25, outline: 'none' }}>
               {label}
             </Typography>
             <CopyNameButton fullName={pointFullName(object.name, point)} />

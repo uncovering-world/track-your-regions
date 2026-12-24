@@ -224,27 +224,6 @@ describe('the open card is in the address', () => {
     expect(result.current.ctx.selectedExperienceId).toBeNull();
   });
 
-  it('remembers the card the page arrived with, until it is settled', () => {
-    const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/6737/e/1234', null) });
-    expect(result.current.ctx.arrivedAtExperienceId).toBe(1234);
-
-    act(() => { result.current.ctx.settleArrival(); });
-    expect(result.current.ctx.arrivedAtExperienceId).toBeNull();
-  });
-
-  it('forgets the arrival once the reader has moved to another card', async () => {
-    const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/6737/e/1234') });
-    await waitFor(() => expect(result.current.ctx.experiences).toHaveLength(1));
-
-    act(() => { result.current.ctx.setSelectedExperienceId(null); });
-
-    await waitFor(() => expect(result.current.ctx.arrivedAtExperienceId).toBeNull());
-  });
-
-  it('arrives at no card from a region address', () => {
-    const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/6737') });
-    expect(result.current.ctx.arrivedAtExperienceId).toBeNull();
-  });
 });
 
 // The United Kingdom as of 2015 (#2653): Liverpool still listed, the Flow Country not yet.

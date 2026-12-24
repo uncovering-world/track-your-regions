@@ -16,7 +16,7 @@ export function useFoldedGroups(opts: {
   regionId: number | null;
   /** The groups the list draws. */
   groups: readonly ExperienceGroupLike[];
-  /** The groups a card is looked for in: each place's home row, with a card only a tail or a section holds. */
+  /** The groups the open place is looked for in: the list's, with a place only a tail or a section holds. */
   cardGroups: ExperienceGroupLike[];
   /** The card the address names, or null. */
   selectedExperienceId: number | null;

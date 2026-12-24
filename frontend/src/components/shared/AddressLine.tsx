@@ -1,7 +1,7 @@
 /**
  * A card's address line (ADR-0312): where the place is, as a person says it,
- * "Palais Wilczek, Herrengasse 5", on a line of its own after the chips. Map
- * mode's card and Discover's draw it alike. The credit an address of the map's
+ * "Palais Wilczek, Herrengasse 5", on a line of its own. The place's page and
+ * Discover's panel draw it alike. The credit an address of the map's
  * owes is `PlaceMapCredit`'s, lower on the same card.
  *
  * As of a past year a place that moved since is where it stood then (#2893), and
