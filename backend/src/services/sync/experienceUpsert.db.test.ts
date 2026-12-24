@@ -538,6 +538,52 @@ describe('a rewrite a visitor would not notice passes the gate (#1353)', () => {
     }
   });
 
+  it('takes off a website on a domain a stranger has taken, and asks about the loss of another (#3542)', async () => {
+    // The African Renaissance Monument's, which Wikidata still states and which opens a gambling site.
+    const TAKEN = 'https://monuraf.net';
+    const OWN = 'https://example.org/monument';
+    const created = await upsertExperienceRecord(site({}));
+    const stored = (await pool.query<{ metadata: Record<string, unknown> }>(
+      'SELECT metadata FROM experiences WHERE id = $1', [created.experienceId],
+    )).rows[0].metadata;
+    const holds = (website: string) =>
+      pool.query('UPDATE experiences SET metadata = $2 WHERE id = $1', [created.experienceId, { ...stored, website }]);
+    const website = async () => (await pool.query<{ website: string | null }>(
+      `SELECT metadata->>'website' AS website FROM experiences WHERE id = $1`, [created.experienceId],
+    )).rows[0].website;
+    await pool.query(
+      `UPDATE source_records SET curation_state = 'verified', published_at = NOW()
+        WHERE experience_id = $1 AND source_id = $2`,
+      [created.experienceId, archaeology],
+    );
+    const log = (await pool.query<{ id: number }>(
+      `INSERT INTO experience_sync_logs (source_id, status, started_at, mode)
+       VALUES ($1, 'running', NOW(), 'live') RETURNING id`, [archaeology],
+    )).rows[0].id;
+    try {
+      await holds(TAKEN);
+      const gone = await upsertExperienceRecord(site({ ...stored, website: TAKEN }), { syncLogId: log });
+      expect(gone.changeSet.heldFields).toEqual([]);
+      expect(gone.changeSet.changedFields.map(f => [f.field, f.passedTheGate])).toEqual([['metadata.website', 'taken-over-website']]);
+      expect(await website()).toBeNull();
+      const { rows } = await pool.query(
+        `SELECT f.field, f.passed_as FROM experience_sync_change_fields f JOIN experience_sync_changes c ON c.id = f.change_id
+          WHERE c.sync_log_id = $1`, [log],
+      );
+      expect(rows).toEqual([{ field: 'metadata.website', passed_as: 'taken-over-website' }]);
+
+      await holds(OWN);
+      const asked = await upsertExperienceRecord(site(stored), { syncLogId: log });
+      expect(asked.changeSet.heldFields.map(f => f.field)).toEqual(['metadata.website']);
+      expect(await website()).toBe(OWN);
+    } finally {
+      await pool.query('UPDATE source_records SET pending_change_sync_log_id = NULL WHERE experience_id = $1', [created.experienceId]);
+      await pool.query('UPDATE experiences SET metadata = $2 WHERE id = $1', [created.experienceId, stored]);
+      await pool.query('DELETE FROM experience_sync_changes WHERE sync_log_id = $1', [log]);
+      await pool.query('DELETE FROM experience_sync_logs WHERE id = $1', [log]);
+    }
+  });
+
   it('writes a field no reader is shown and a typographic rewrite, and asks about the rest (#1834)', async () => {
     // Gondwana Rainforests of Australia's description, one apostrophe apart, beside
     // a local name no reader is shown.

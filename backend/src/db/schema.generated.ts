@@ -3071,7 +3071,7 @@ export const CHECK_VALUES = {
     signal: ["editions", "readers", "guided_readers"],
   },
   experience_sync_change_fields: {
-    passed_as: ["qualifier", "same-file-credit", "remeasured", "own-item", "first-subtitle", "type-outside-vocabulary", "type-within-vocabulary", "unseen", "typography", "short-move", "first-date", "first-makers", "named-object", "first-name", "first-article", "unstated-maker", "first-commemorates", "commemorates-checked"],
+    passed_as: ["qualifier", "same-file-credit", "remeasured", "own-item", "first-subtitle", "type-outside-vocabulary", "type-within-vocabulary", "unseen", "typography", "short-move", "first-date", "first-makers", "named-object", "first-name", "first-article", "unstated-maker", "first-commemorates", "commemorates-checked", "taken-over-website"],
     significance: ["major", "minor"],
   },
   experience_sync_changes: {

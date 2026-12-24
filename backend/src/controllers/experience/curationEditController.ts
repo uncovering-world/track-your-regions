@@ -25,7 +25,7 @@ import { CURATOR_SOURCE_ID, MEMBERSHIPS, shownMembershipSql } from '../../db/mem
 import { TODAY } from '../../db/readDays.js';
 import { setTypeOnSourceMembership, typeClaimedBy } from './membershipWriter.js';
 import { followLives } from './lifeFollow.js';
-import { refusalFor } from './curatedUrlRefusal.js';
+import { refusalFor, websiteRefusal } from './curatedUrlRefusal.js';
 import { heldSettledDetails, settleHeldByEdit } from './heldSettledByEdit.js';
 import { recordConflictRefusals } from './conflictDecisions.js';
 import { CURATED_KEY_BY_FIELD } from '../../services/sync/changeSet.js';
@@ -112,7 +112,7 @@ function parseEditPayload(body: Record<string, unknown>): EditPayload {
 function validateEditPayload(payload: EditPayload): string | null {
   const { websiteUrl, wikipediaUrl, updates, hasWebsiteUpdate, hasWikipediaUpdate } = payload;
   const imageUrl = updates.find(u => u.column === 'image_url')?.value;
-  const refusal = refusalFor(websiteUrl, isStorableHttpUrl, STORABLE_HTTP_URL_MESSAGE)
+  const refusal = websiteRefusal(websiteUrl)
     ?? refusalFor(wikipediaUrl, isStorableHttpUrl, STORABLE_HTTP_URL_MESSAGE)
     ?? refusalFor(imageUrl, isDisplayablePictureUrl, DISPLAYABLE_PICTURE_URL_MESSAGE);
   if (refusal) return refusal;

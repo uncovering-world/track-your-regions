@@ -71,6 +71,7 @@ import { queryKeys } from '../../api/queryKeys';
 import type { Reasoned } from './reasonList';
 import { ReasonedButton } from './ReasonPick';
 import { ADDITION_REASON_CODES } from '@tyr/shared/curationLog';
+import { takenOverWords } from '@tyr/shared/links';
 
 /** Why a place is created or added by hand (#863). */
 type Addition = Reasoned<typeof ADDITION_REASON_CODES>;
@@ -786,7 +787,7 @@ function AddExperienceDialogComponent({ open, onClose, regionId, regionName, def
             />
             <TextField
               label="Website URL (optional)"
-              {...form.field('websiteUrl', { helperText: 'The place’s own website (a UNESCO site’s World Heritage page is kept apart)' })}
+              {...form.field('websiteUrl', { helperText: takenOverWords(form.values.websiteUrl) ?? 'The place’s own website (a UNESCO site’s World Heritage page is kept apart)' })}
               fullWidth
               size="small"
               placeholder="https://..."

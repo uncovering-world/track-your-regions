@@ -3,6 +3,9 @@
  * shared by the edit and the manual creation of a place.
  */
 
+import { takenOverWords } from '@tyr/shared/links';
+import { isStorableHttpUrl, STORABLE_HTTP_URL_MESSAGE } from '../../types/urlSafety.js';
+
 /**
  * The same rule the request schema applied, asked again where the value is
  * written. Both routes that call it parse their body with that schema first, so this
@@ -17,5 +20,11 @@
  */
 export function refusalFor(value: unknown, isStorable: (url: string) => boolean, message: string): string | null {
   return typeof value === 'string' && value && !isStorable(value) ? message : null;
+}
+
+/** Why a place's website may not be stored: the link rule, then a domain a stranger has taken (#3542). */
+export function websiteRefusal(value: unknown): string | null {
+  return refusalFor(value, isStorableHttpUrl, STORABLE_HTTP_URL_MESSAGE)
+    ?? (typeof value === 'string' ? takenOverWords(value) : null);
 }
 

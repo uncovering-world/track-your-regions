@@ -24,7 +24,7 @@ import {
   CLOSURE_CONFIRM_REASON_CODES, SEASON_CONFIRM_REASON_CODES, TIME_PROPOSAL_REFUSE_REASON_CODES,
 } from '@tyr/shared/curationLog';
 import { isSeason, type ClosureReason } from '@tyr/shared/lifetime';
-import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
+import { isOwnWebsite } from '@tyr/shared/links';
 
 import { answerTimeProposal, type TimeProposal, type TimeProposalAnswerBody } from '../../api/closures';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
@@ -59,7 +59,7 @@ const withNote = (note?: string) => (note ? { note } : {});
 
 /** "Check smb.museum ↗", with whether the site answers, on the answers' line. */
 function CheckSite({ item }: { item: ReviewQueueItem }) {
-  const url = item.website_url && !isWorldHeritageCentreUrl(item.website_url) ? item.website_url : null;
+  const url = item.website_url && isOwnWebsite(item.website_url) ? item.website_url : null;
   const href = safeHref(url);
   const name = url ? siteName(url) : null;
   if (!url || !href || !name) return null;

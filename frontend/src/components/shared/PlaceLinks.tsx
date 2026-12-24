@@ -13,15 +13,16 @@
  * stored row, and a refused value offers no link at all. The site's own page is
  * left out where it is the Wikipedia article or the UNESCO page again, under
  * any scheme: a World Heritage Centre address is never the site's own
- * (`isWorldHeritageCentreUrl`, #1851), and Gelati Monastery's `http://` copy
- * of its `https://` UNESCO page would otherwise be a second link to it.
+ * (#1851), and Gelati Monastery's `http://` copy of its `https://` UNESCO page
+ * would otherwise be a second link to it. Nor is an address on a domain a
+ * stranger has taken (`isOwnWebsite`, #3542).
  */
 
 import { Button } from '@mui/material';
 import WikiIcon from '@mui/icons-material/MenuBook';
 import WebsiteIcon from '@mui/icons-material/Language';
 import HeritagePageIcon from '@mui/icons-material/AccountBalance';
-import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
+import { isOwnWebsite } from '@tyr/shared/links';
 import { safeHref } from '../../utils/safeHref';
 import { useReaderEdition } from './WikipediaArticleLink';
 import { wikipediaWords } from '../../utils/wikidataLinks';
@@ -57,7 +58,7 @@ export function PlaceLinks({ metadata }: { metadata: Record<string, unknown> | n
   return (
     <>
       <PlaceLink stored={edition?.url ?? wikiUrl} icon={<WikiIcon />} words={wikipediaWords(edition, wikiUrl)} />
-      <PlaceLink stored={websiteUrl !== wikiUrl && websiteUrl !== unescoUrl && !isWorldHeritageCentreUrl(websiteUrl ?? '') ? websiteUrl : null}
+      <PlaceLink stored={websiteUrl !== wikiUrl && websiteUrl !== unescoUrl && isOwnWebsite(websiteUrl ?? '') ? websiteUrl : null}
         icon={<WebsiteIcon />} words="Official website" />
       <PlaceLink stored={unescoUrl} icon={<HeritagePageIcon />} words="UNESCO page" />
     </>

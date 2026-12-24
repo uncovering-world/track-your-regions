@@ -33,6 +33,13 @@ describe('PlaceLinks', () => {
     expect(screen.queryByRole('link', { name: 'Official website' })).toBeNull();
   });
 
+  it('offers no website on a domain a stranger has taken (#3542)', () => {
+    // The African Renaissance Monument: Wikidata's website opens a gambling site.
+    render(<PlaceLinks metadata={{ website: 'https://monuraf.net', wikipediaUrl: 'https://en.wikipedia.org/wiki/African_Renaissance_Monument' }} />);
+    expect(screen.queryByRole('link', { name: 'Official website' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Wikipedia' })).toBeInTheDocument();
+  });
+
   it("offers no website that is a World Heritage Centre page under another scheme (#1851)", () => {
     // Gelati Monastery: Wikidata's website is its UNESCO page over http.
     render(<PlaceLinks metadata={{ website: 'http://whc.unesco.org/en/list/710', unescoUrl: 'https://whc.unesco.org/en/list/710' }} />);

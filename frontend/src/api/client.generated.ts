@@ -6780,6 +6780,7 @@ export const ProposedFieldPassedTheGate = {
   'unstated-maker': 'unstated-maker',
   'first-commemorates': 'first-commemorates',
   'commemorates-checked': 'commemorates-checked',
+  'taken-over-website': 'taken-over-website',
 } as const;
 
 /**
@@ -6957,6 +6958,7 @@ export const ChangedFieldPassedTheGate = {
   'unstated-maker': 'unstated-maker',
   'first-commemorates': 'first-commemorates',
   'commemorates-checked': 'commemorates-checked',
+  'taken-over-website': 'taken-over-website',
 } as const;
 
 /**

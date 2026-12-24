@@ -20,7 +20,7 @@ import { insertManualMembership } from './membershipWriter.js';
 import { closedRegion, unplaceableRegion } from './curationRegionController.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import type { CurationReasonCode } from '@tyr/shared/curationLog';
-import { refusalFor } from './curatedUrlRefusal.js';
+import { refusalFor, websiteRefusal } from './curatedUrlRefusal.js';
 import { shareViewTrees } from '../../db/regionWriter.js';
 
 interface CreateManualBody {
@@ -43,7 +43,7 @@ function validateCreateManualInput(body: CreateManualBody): string | null {
   if (!body.name || body.longitude == null || body.latitude == null) {
     return 'name, longitude, and latitude are required';
   }
-  const refusal = refusalFor(body.websiteUrl, isStorableHttpUrl, STORABLE_HTTP_URL_MESSAGE)
+  const refusal = websiteRefusal(body.websiteUrl)
     ?? refusalFor(body.wikipediaUrl, isStorableHttpUrl, STORABLE_HTTP_URL_MESSAGE)
     ?? refusalFor(body.imageUrl, isDisplayablePictureUrl, DISPLAYABLE_PICTURE_URL_MESSAGE);
   if (refusal) return refusal;

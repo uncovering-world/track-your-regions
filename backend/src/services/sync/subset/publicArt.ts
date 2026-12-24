@@ -25,7 +25,7 @@ import {
   wktOf, yearOf,
 } from './values.js';
 import type { CompactStatement } from '../../dumps/wikidata/compactEntity.js';
-import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
+import { isOwnWebsite } from '@tyr/shared/links';
 import { creatorRoleOf, makersOfStatements, type MakerStatement } from '../places/makers.js';
 
 /**
@@ -105,7 +105,7 @@ function poolEntity(
     sitelinks: kept.sitelinks,
     ...(casts ? { casts } : {}),
     articleUrl: enwiki ? articleUrl(enwiki) : null,
-    website: bestStatements(claims.P856).map(s => textOf(s.value)).find(url => url && !isWorldHeritageCentreUrl(url)) ?? null,
+    website: bestStatements(claims.P856).map(s => textOf(s.value)).find(url => url && isOwnWebsite(url)) ?? null,
   };
 }
 

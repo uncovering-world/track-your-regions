@@ -22,7 +22,7 @@ import { isQid, parseWktPoint, preferredCoordinate } from '../wikidataUtils.js';
 import { BEST, entitiesOf, STANDING, termsOf, type Kept, type Terms } from './entities.js';
 import { namedTermsOf } from './names.js';
 import { subsetClassTree } from './kit.js';
-import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
+import { isOwnWebsite } from '@tyr/shared/links';
 import {
   articleUrl, bestStatements, hasEnded, isNoValue, itemOf, itemsOf, pictureOf, picturesOf, standingStatements, textOf,
   wktOf,
@@ -220,7 +220,7 @@ export async function subsetEntityDetails(qids: string[]): Promise<Map<string, E
       lon: at?.lon ?? null,
       imageUrl: pictureOf(claims.P18),
       itemPictures: picturesOf(claims.P18),
-      website: bestStatements(claims.P856).map(s => textOf(s.value)).find(url => url && !isWorldHeritageCentreUrl(url)) ?? null,
+      website: bestStatements(claims.P856).map(s => textOf(s.value)).find(url => url && isOwnWebsite(url)) ?? null,
       articleUrl: entity.sitelinks.enwiki ? articleUrl(entity.sitelinks.enwiki) : null,
       sitelinks,
     });

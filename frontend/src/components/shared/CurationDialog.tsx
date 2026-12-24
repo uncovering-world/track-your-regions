@@ -87,6 +87,7 @@ import { ReasonedButton } from './ReasonPick';
 import { REGION_REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 import { typeOptionsFor } from '../../utils/experienceTypes';
 import { tidyLabel } from '@tyr/shared/labels';
+import { takenOverWords } from '@tyr/shared/links';
 import { SUBJECT_LINE_SOURCE_IDS } from '@tyr/shared/commemorates';
 import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import { queryKeys } from '../../api/queryKeys';
@@ -507,7 +508,7 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
           />
           <TextField
             label="Website URL"
-            {...form.field('websiteUrl', { helperText: 'The place’s own website (a UNESCO site’s World Heritage page is kept apart)' })}
+            {...form.field('websiteUrl', { helperText: takenOverWords(form.values.websiteUrl) ?? 'The place’s own website (a UNESCO site’s World Heritage page is kept apart)' })}
             fullWidth
             size="small"
             placeholder="https://..."

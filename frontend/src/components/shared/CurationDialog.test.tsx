@@ -693,6 +693,17 @@ describe('CurationDialog through the form layer', () => {
     expect(screen.getByLabelText(/^Description/)).toBeEnabled();
   });
 
+  it('says why a website on a domain a stranger has taken is no website of the place (#3542)', async () => {
+    mockedDetail.mockResolvedValue({ ...bamiyan, ...BAMIYAN_TEXT, ...SHAPE_READ, metadata: { website: PORTAL_PAGE } });
+    renderDialog();
+    await screen.findByDisplayValue(PORTAL_PAGE);
+    const box = screen.getByLabelText(/^Website URL/);
+    fireEvent.change(box, { target: { value: 'https://monuraf.net' } });
+    expect(box).toHaveAccessibleDescription(/The domain has a new owner: it showed a gambling site on 24 Dec 2026/);
+    fireEvent.change(box, { target: { value: 'https://www.bamiyan.example/' } });
+    expect(box).toHaveAccessibleDescription(/The place’s own website/);
+  });
+
   it('keeps a website typed before the detail read arrives', async () => {
     let answer: (detail: unknown) => void = () => {};
     mockedDetail.mockReturnValue(new Promise(resolve => { answer = resolve; }));

@@ -6,7 +6,7 @@
  */
 
 import { capitalizedName, tidyLabel } from '@tyr/shared/labels';
-import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
+import { isOwnWebsite } from '@tyr/shared/links';
 import { isCommonsPictureUrl } from '../../types/urlSafety.js';
 import type { ExperienceUpsertParams } from './experienceUpsert.js';
 
@@ -20,11 +20,12 @@ export function tidiedParams(params: ExperienceUpsertParams): ExperienceUpsertPa
  * below: never the World Heritage Centre's page about it (#1851), which is
  * `unescoUrl` and UNESCO's run's to write. Wikidata gives some heritage items
  * that page as their official website (P856), and the card would show it twice.
+ * Nor a domain somebody else has taken over (`TAKEN_OVER_DOMAINS`, #3542).
  * The collectors take another of the item's websites where there is one.
  */
 function withOwnWebsite(params: ExperienceUpsertParams): ExperienceUpsertParams {
   const website = params.metadata.website;
-  if (typeof website !== 'string' || !isWorldHeritageCentreUrl(website)) return params;
+  if (typeof website !== 'string' || isOwnWebsite(website)) return params;
   const metadata = { ...params.metadata };
   delete metadata.website;
   return { ...params, metadata };

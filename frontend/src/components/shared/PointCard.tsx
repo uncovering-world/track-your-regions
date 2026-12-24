@@ -44,7 +44,7 @@ import { pinRowKey } from './visitRemovals';
 import { ApproximateLocationNote } from './ApproximateLocationNote';
 import { ImageCreditLine } from './ImageCreditLine';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
-import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
+import { isOwnWebsite } from '@tyr/shared/links';
 import { useReaderEdition } from './WikipediaArticleLink';
 import { PlaceSidesOnCard } from './PlaceSidesOnCard';
 
@@ -162,8 +162,8 @@ export function PointCard({
   const article = safeHref(edition?.url ?? point.wikipedia_url ?? null);
   const unescoPage = safeHref(unescoUrl);
   // Some items give UNESCO's page as their official website, under any scheme
-  // or page of it: never a second link to it (`isWorldHeritageCentreUrl`, #1851).
-  const official = safeHref(officialUrl && !isWorldHeritageCentreUrl(officialUrl) ? officialUrl : null);
+  // or page of it: never a second link to it, nor one to a domain a stranger took (`isOwnWebsite`).
+  const official = safeHref(officialUrl && isOwnWebsite(officialUrl) ? officialUrl : null);
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column' }}>

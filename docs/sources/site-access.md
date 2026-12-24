@@ -12,7 +12,9 @@ it and takes the verdict it finds. A site the table does not hold is judged by t
 [`/coverage-survey`](../../.claude/skills/coverage-survey/SKILL.md) § Ground rules, and the
 survey or the annotation adds its line, with the date it read the site, in the same change as its
 list or its gold. A site
-whose publisher has since opened or closed it is judged again and its line replaced.
+whose publisher has since opened or closed it is judged again and its line replaced. A domain that
+was a place's own and is a stranger's now gets a second line, in `TAKEN_OVER_DOMAINS`
+(`packages/shared/src/links.ts`), so that no card links it as the place's website (#3542).
 
 A **refused** site counts for nothing: no page of it is read, and a search result on it is not a
 reading of it. A site is refused for what it refuses the survey's agent, which reads a page because

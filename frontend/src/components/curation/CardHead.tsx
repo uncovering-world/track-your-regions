@@ -32,7 +32,7 @@ import { DescriptionCreditLine } from '../shared/DescriptionText';
 import { PointPreviewDialog } from '../shared/PointPreviewDialog';
 import { ReaderEditionBeside } from '../shared/WikipediaArticleLink';
 import { wikipediaWords } from '../../utils/wikidataLinks';
-import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
+import { isOwnWebsite } from '@tyr/shared/links';
 import { proposedPoint } from './MoveFact';
 import { CheckedWebsite } from './CheckedWebsite';
 import { CuratePlaceButton } from './CuratePlaceButton';
@@ -199,8 +199,8 @@ export function CardHead({ item, kinds = [item] }: {
   const partsHref = safeHref((item.parts_total ?? 0) > 0
     ? worldHeritagePartsHref(item.external_id) ?? worldHeritagePartsHref(item.unesco_url)
     : null);
-  // UNESCO's page given as the official website is no official site of the place (#1851).
-  const officialSiteHref = safeHref(item.website_url && !isWorldHeritageCentreUrl(item.website_url) ? item.website_url : null);
+  // UNESCO's page (#1851) and a domain a stranger took (#3542) are no official site of the place.
+  const officialSiteHref = safeHref(item.website_url && isOwnWebsite(item.website_url) ? item.website_url : null);
   const madeOf = madeOfLabel(item.offered_locations, item.counted_works_total ?? undefined);
   const description = lead ? [lead.sentence, lead.next].filter(Boolean).join(' ') : (item.object_description?.trim() || null);
   const kindWords = [kindsLine(kinds), madeOf].filter(Boolean).join(' · ');
