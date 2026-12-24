@@ -6,7 +6,7 @@
  */
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fetchExperiencesByRegion, fetchRegionExperienceLocations, listedPinsBy, type RegionExperienceLocation } from './experiences';
+import { fetchExperiencesByRegion, fetchPastRegionList, fetchRegionExperienceLocations, listedPinsBy, type RegionExperienceLocation } from './experiences';
 
 const PICTURE = 'http://commons.wikimedia.org/wiki/Special:FilePath/Catedral%20de%20Sevilla%2C%20Espa%C3%B1a.jpg';
 const FILE_PAGE = 'https://commons.wikimedia.org/wiki/File:Catedral_de_Sevilla%2C_Espa%C3%B1a.jpg';
@@ -32,6 +32,16 @@ describe("a credit's file page, put back from its picture", () => {
     expect(list.experiences.map(row => row.image_credit?.detailsUrl ?? null))
       .toEqual([FILE_PAGE, 'https://example.org/alcazar', null]);
     expect(list.noLonger[0].image_credit).toEqual({ ...CREDIT, detailsUrl: FILE_PAGE });
+  });
+
+  it("on the portraits of a list's people, today's and a past year's, and adds none where the list has none", async () => {
+    const list = { experiences: [], noLonger: [], notYet: [] };
+    answering({ ...list, portraits: { Q7312: { image_url: PICTURE, image_credit: CREDIT } } });
+    const held = { Q7312: { image_url: PICTURE, image_credit: { ...CREDIT, detailsUrl: FILE_PAGE } } };
+    expect((await fetchExperiencesByRegion(7)).portraits).toEqual(held);
+    expect((await fetchPastRegionList(7, { includeChildren: false, limit: 10 }, 1980)).portraits).toEqual(held);
+    answering(list);
+    expect(await fetchExperiencesByRegion(7)).not.toHaveProperty('portraits');
   });
 
   it("on a part's pin", async () => {

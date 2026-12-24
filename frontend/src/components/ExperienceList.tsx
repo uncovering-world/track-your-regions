@@ -103,6 +103,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
     tail,
     tailPoints: tailLocations,
     tailGrounds,
+    portraits,
     getExperienceById,
   } = useExperienceContext();
   // Hover is a store, not state, and this component reads none of its values:
@@ -685,6 +686,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
               {row.kind === 'person' && (
                 <PersonHeader
                   person={row.person}
+                  portrait={portraits[row.person.qid]}
                   expanded={openPeople.has(row.person.qid)}
                   onToggle={togglePerson}
                   worldwideOnly={worldwideOnly(row.group.kindName)}

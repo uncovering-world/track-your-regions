@@ -20,7 +20,7 @@ import { createContext, useContext, useState, useMemo, useCallback, useEffect, u
 import { useQuery } from '@tanstack/react-query';
 import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
 import {
-  fetchExperiencesByRegion, fetchPastRegionList, type Experience, type DrawnGround, type ImageCredit, type ExperienceLocation,
+  fetchExperiencesByRegion, fetchPastRegionList, type Experience, type DrawnGround, type ImageCredit, type ExperienceLocation, type PersonPortrait,
 } from '../api/experiences';
 import { sectionRows } from '../components/shared/sectionMarks';
 import { usePastYear } from '../components/shared/pastYear';
@@ -128,6 +128,9 @@ interface ExperienceContextType {
   /** By place id, the ground of an opened tail card's place that stands on its own outline or line (#2652). */
   tailGrounds: Readonly<Record<number, DrawnGround>>;
 
+  /** The portraits of the people the list names, by their Wikidata item (ADR-0313): a person without one has no key. */
+  portraits: Readonly<Record<string, PersonPortrait>>;
+
   /**
    * The artwork the pointer is over, shown as an overlay on the map.
    *
@@ -145,6 +148,9 @@ export interface ArtworkPreview {
   url: string;
   credit?: ImageCredit | null;
 }
+
+/** Nobody's portrait: one shared instance, as for the narrowings below. */
+const NO_PORTRAITS: Readonly<Record<string, PersonPortrait>> = {};
 
 /** No kind narrowed: one shared instance, so an unchanged choice keeps its identity. */
 const NO_NARROWINGS: ReadonlyMap<string, Narrowing> = new Map();
@@ -395,6 +401,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     tail,
     tailPoints,
     tailGrounds,
+    portraits: data?.portraits ?? NO_PORTRAITS,
     artworkPreview,
     setArtworkPreview,
   }), [data, isLoading, experiences, noLonger, regionId, isExploring, viewBounds, setViewBounds, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, arrivedAtExperienceId, settleArrival, flyToExperienceId, triggerFlyTo, clearFlyTo, getExperienceById, foldedKindNames, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, artworkPreview]);

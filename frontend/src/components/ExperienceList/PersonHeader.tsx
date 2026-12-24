@@ -1,34 +1,49 @@
 /**
- * A person over their places in Famous people's places (#3462): the name, who
- * they were, and with several places how many and the chevron that folds them.
+ * A person over their places in Famous people's places (#3462): their
+ * portrait, the name, who they were, and with several places how many and the chevron that folds them.
  * With one place it is a heading and no control, since there is nothing to fold.
  *
  * It says that the person is known worldwide while the list holds everybody,
  * once for all their rows. A list narrowed to such people says so by its box.
+ *
+ * The portrait lies over the head and beside its words, never inside the
+ * control: its © is a button of its own. A click anywhere else on it falls
+ * through to the head.
  */
 
 import { Box, ListItemButton, Typography } from '@mui/material';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
+import type { PersonPortrait as Portrait } from '../../api/experiences';
 import type { PersonGroup } from '../../utils/personRows';
 import { plural } from '../../utils/plural';
 import { KnownWorldwideChip } from '../shared/KnownWorldwideChip';
 import { whoWords } from '../shared/lifeWords';
+import { PersonPortrait, PORTRAIT_SIZE } from '../shared/PersonPortrait';
 import { foldsPlaces } from './utils';
 
 interface PersonHeaderProps {
   person: PersonGroup;
+  /** Their portrait, off the region's list; none where they have none. */
+  portrait: Portrait | undefined;
   expanded: boolean;
   onToggle: (qid: string) => void;
   /** The list is narrowed to people known worldwide. */
   worldwideOnly: boolean;
 }
 
-/** `rowEstimate` sums the head's height from this and the two lines below. */
-const HEAD = { px: 2, py: 1, gap: 1, display: 'flex', alignItems: 'center', borderBottom: '1px solid', borderColor: 'divider' } as const;
+/** `rowEstimate` sums the head's height from this, the portrait and the two lines below. The words begin past the portrait. */
+const HEAD = {
+  pl: `${16 + PORTRAIT_SIZE + 12}px`, pr: 2, py: 1, gap: 1, minHeight: 8 + PORTRAIT_SIZE + 8 + 1,
+  display: 'flex', alignItems: 'center', borderBottom: '1px solid', borderColor: 'divider',
+} as const;
+/** The portrait over the head's left end: it takes no click but on its credit. */
+const OVER_HEAD = {
+  position: 'absolute', left: 16, top: 0, bottom: 0, display: 'flex', alignItems: 'center', pointerEvents: 'none', '& button': { pointerEvents: 'auto' },
+} as const;
 
-export function PersonHeader({ person, expanded, onToggle, worldwideOnly }: PersonHeaderProps) {
+export function PersonHeader({ person, portrait, expanded, onToggle, worldwideOnly }: PersonHeaderProps) {
   const folds = foldsPlaces(person);
   const words = (
     <Box sx={{ flex: 1, minWidth: 0 }}>
@@ -43,12 +58,16 @@ export function PersonHeader({ person, expanded, onToggle, worldwideOnly }: Pers
       )}
     </Box>
   );
-  if (!folds) return <Box sx={HEAD}>{words}</Box>;
   return (
-    <ListItemButton onClick={() => onToggle(person.qid)} aria-expanded={expanded} sx={HEAD}>
-      {words}
-      <Typography variant="caption" color="text.secondary" sx={{ flexShrink: 0 }}>{plural(person.places.length, 'place')}</Typography>
-      {expanded ? <ExpandLess fontSize="small" color="action" /> : <ExpandMore fontSize="small" color="action" />}
-    </ListItemButton>
+    <Box sx={{ position: 'relative' }}>
+      {folds ? (
+        <ListItemButton onClick={() => onToggle(person.qid)} aria-expanded={expanded} sx={HEAD}>
+          {words}
+          <Typography variant="caption" color="text.secondary" sx={{ flexShrink: 0 }}>{plural(person.places.length, 'place')}</Typography>
+          {expanded ? <ExpandLess fontSize="small" color="action" /> : <ExpandMore fontSize="small" color="action" />}
+        </ListItemButton>
+      ) : <Box sx={HEAD}>{words}</Box>}
+      <Box sx={OVER_HEAD}><PersonPortrait name={person.name} portrait={portrait} /></Box>
+    </Box>
   );
 }

@@ -5,6 +5,7 @@ import {
 } from './utils';
 import { echoRows, withPeople } from './kindRows';
 import type { Experience } from '../../api/experiences';
+import { PORTRAIT_SIZE } from '../shared/PersonPortrait';
 
 const exp = (id: number, name = `E${id}`) => ({ id, name } as Experience);
 const group = (kindName: string, ids: number[]) => ({
@@ -248,5 +249,11 @@ describe('the list by the person', () => {
     const rows = flat();
     expect(experienceIdsAtIndices(rows, [1, 2, 3])).toEqual([2]);
     expect(rowEstimate(rows[1])).toBeLessThan(rowEstimate(rows[2]));
+  });
+
+  it('expects a head as high as the portrait in it with its padding and border', () => {
+    const head = flat()[1];
+    expect(head.kind).toBe('person');
+    expect(rowEstimate(head)).toBe(PORTRAIT_SIZE + 17);
   });
 });

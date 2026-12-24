@@ -112,6 +112,12 @@ const STILL = {
   noLonger: { rows: [], open: new Set(), toggle: nothing, find: () => undefined }, arrivedAtExperienceId: null,
   tail: { counts: [], open: new Set(), places: new Map(), failed: new Set(), card: null, toggle: nothing }, tailPoints: {}, tailGrounds: {},
   openPoint: nothing, closePoint: nothing, dropPoint: nothing, settleArrival: nothing, triggerFlyTo: nothing, setFoldedKindNames: nothing,
+  portraits: {
+    Q7312: {
+      image_url: 'http://commons.wikimedia.org/wiki/Special:FilePath/Schubert.jpg',
+      image_credit: { author: 'A photographer', license: 'CC BY 4.0', licenseUrl: null, detailsUrl: 'https://commons.wikimedia.org/wiki/File:Schubert.jpg', attributionRequired: true },
+    },
+  },
   getExperienceById: (id: number) => VIENNA.find(exp => exp.id === id),
 };
 
@@ -123,8 +129,12 @@ function show(narrowing: Narrowing = ALL) {
   );
 }
 
-/** The list as a reader meets it, a line a row. */
-const lines = () => screen.getAllByRole('listitem').map(row => row.textContent);
+/** The list as a reader is told it, a line a row: without the initials of a portrait, which stand beside the name. */
+const lines = () => screen.getAllByRole('listitem').map((item) => {
+  const said = item.cloneNode(true) as HTMLElement;
+  said.querySelectorAll('[aria-hidden="true"]').forEach(hidden => hidden.remove());
+  return said.textContent;
+});
 const row = (says: string) => screen.getAllByRole('listitem').find(item => item.textContent?.includes(says))!;
 const selected = (item: HTMLElement) => item.querySelector('[data-selected="true"]') !== null;
 
@@ -174,6 +184,21 @@ describe('the list by the person', () => {
     expect(screen.queryByRole('button', { name: /^Albert Einstein/ })).not.toBeInTheDocument();
     // A row's own control says whose place it is and when, alike for no two of them.
     expect(screen.getByRole('button', { name: 'Open Franz Schubert: lived here, 1801–1808, Säulengasse 3' })).toBeInTheDocument();
+  });
+
+  it('heads a person with their portrait, whose credit is no part of the fold, and with initials where they have none (ADR-0313)', () => {
+    show();
+    expect(within(row('Albert Einstein')).getByText('AE')).toBeInTheDocument();
+    const head = screen.getByRole('button', { name: /^Franz Schubert/ });
+    const pictures = document.querySelectorAll('img[src*="Schubert.jpg"]');
+    // Once over his two places, and on neither of their rows.
+    expect(pictures).toHaveLength(1);
+    fireEvent.load(pictures[0]);
+    const credit = screen.getByRole('button', { name: /^Picture credit: © A photographer/ });
+    expect(head).not.toContainElement(credit);
+    fireEvent.click(credit);
+    expect(head).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('link', { name: 'A photographer', hidden: true })).toBeInTheDocument();
   });
 
   it('counts and ticks a place of two people once, on both of its rows', () => {

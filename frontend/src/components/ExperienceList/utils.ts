@@ -113,14 +113,14 @@ export function rowKey(row: FlatRow): string {
  * Measured live on Europe: a header is 46 px, a collapsed row 59 px (65 or 85
  * where the title wraps to two or three lines); a tail's folded row is one line
  * of caption. A person's head is summed from its style (`PersonHeader`): 16 px
- * of padding, a name of 20 px, a line of 16 px for who they were, and its
- * border. `measureElement` still corrects each row as it renders, and an
+ * of padding, the portrait's 40 px, which the name and the line for who they
+ * were do not reach, and its border. `measureElement` still corrects each row as it renders, and an
  * expanded row is five to fifteen times taller — no estimate could cover both,
  * which is what the measuring is for.
  */
 export function rowEstimate(row: FlatRow | undefined): number {
   if (row?.kind === 'header') return 46;
-  if (row?.kind === 'person') return row.person.who === null ? 37 : 53;
+  if (row?.kind === 'person') return 57;
   if (row?.kind === 'tail' || row?.kind === 'gone') return 40;
   return 62;
 }

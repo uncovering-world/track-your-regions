@@ -36,7 +36,7 @@ export type {
   ExperienceLocationDetail, ExperienceRegionRef, ExperienceSearch, ExperienceSearchResult,
   ExperiencesByRegionResponseCrowdedOutItem, ExperienceTreasure,
   ExperienceTreasuresResponse, GroundShape, ImageCredit, LinkedPlace, MadeDate, NewBadgesSeen, NoLongerMark,
-  PlaceGround, PlaceMaker,
+  PersonPortrait, PlaceGround, PlaceMaker,
   PlaceTime,
   ClosureMark, ConditionMark, SeasonMark,
   RegionExperienceCount,
@@ -68,6 +68,12 @@ function withFilePage<R extends { image_url?: string | null; image_credit?: List
   const credit = row.image_credit;
   if (!credit || credit.detailsUrl !== undefined) return row;
   return { ...row, image_credit: { ...credit, detailsUrl: commonsFilePage(row.image_url) } };
+}
+
+/** The portraits of a list's people, each credit with its file page as a row's is; no field where the list has none. */
+function heldPortraits({ portraits }: Pick<ListedRegionResponse, 'portraits'>): Pick<ListedRegionResponse, 'portraits'> {
+  if (!portraits) return {};
+  return { portraits: Object.fromEntries(Object.entries(portraits).map(([qid, portrait]) => [qid, withFilePage(portrait)])) };
 }
 
 /**
@@ -173,7 +179,7 @@ export async function fetchExperiencesByRegion(
     kindId: options?.kindId,
   });
   return {
-    ...list, experiences: list.experiences.map(withFilePage), noLonger: list.noLonger.map(withFilePage),
+    ...list, experiences: list.experiences.map(withFilePage), noLonger: list.noLonger.map(withFilePage), ...heldPortraits(list),
   } as ExperiencesByRegionResponse;
 }
 
@@ -194,6 +200,7 @@ export async function fetchPastRegionList(
     experiences: drawnWhereTheyStood(list.experiences.map(withFilePage)),
     noLonger: drawnWhereTheyStood(list.noLonger.map(withFilePage)),
     notYet: drawnWhereTheyStood(list.notYet.map(withFilePage)),
+    ...heldPortraits(list),
   } as PastRegionListResponse;
 }
 
