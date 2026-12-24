@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: south-cathedral
+ids: {wikidata: Q1188864}
+statements:
+  name: Cathedral of the Immaculate Conception
+  alias: [South Cathedral, Nantang, South Church, Xuanwumen Church, 南堂, 宣武门天主堂]
+  shape: point
+  location: {lat: 39.89946, lon: 116.36929}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1650", until: "1652", source: "https://zh.wikipedia.org/wiki/宣武门天主堂", note: "a large church under Adam Schall in place of Ricci's chapel"}
+    - {from: "1703", until: "1713", source: "https://zh.wikipedia.org/wiki/宣武门天主堂", note: "the first on this spot in a European style; another church of the city was before it"}
+    - {until: "1904", source: "https://zh.wikipedia.org/wiki/宣武门天主堂", note: "the church of today"}
+  use:
+    - {value: Catholic church, from: "1605", until: "1838", source: "https://zh.wikipedia.org/wiki/宣武门天主堂", note: "the bishop's seat from 1690 until 1888 by the English article"}
+    - {value: Catholic church, from: "1860", source: "https://zh.wikipedia.org/wiki/宣武门天主堂", note: "the bishop's seat again from 1979; now the North Cathedral is"}
+  access: {value: open, source: "https://www.travelchinaguide.com/cityguides/beijing/churches.htm", note: "as of August 2024, 6:00-9:00 by a guide's page. Mass on Sunday at 6:00 in Latin, 7:00, 8:30, 16:00 and 18:00 in Chinese, 10:30 in English and 12:30 in Italian; on weekdays at 6:00, 6:30 and 7:15, on Saturday at 18:30. No page read tells how to dress"}
+  closure: {until: "2022-07-16", source: "https://en.wikipedia.org/wiki/Cathedral_of_the_Immaculate_Conception,_Beijing", note: "for several years of repairs, and then for six months in the epidemic"}
+  visible: something
+  not_in_worship: {from: "1838", until: "1860", source: "https://zh.wikipedia.org/wiki/宣武门天主堂", note: "taken by the state. Worship ceased once more before 21 December 1979, and no page read says when"}
+  address: "141 Qianmen West Street, Xicheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cathedral_of_the_Immaculate_Conception,_Beijing"
+  founded: {from: "1605", source: "https://zh.wikipedia.org/wiki/宣武门天主堂"}
+  stood:
+    - {from: "1605", until: "1720", reason: destroyed, source: "https://zh.wikipedia.org/wiki/宣武门天主堂", note: "by an earthquake; Ricci's chapel had given way to Schall's church in 1650, and that one to a third from 1703 on"}
+    - {from: "1721", until: "1775", reason: destroyed, source: "https://zh.wikipedia.org/wiki/宣武门天主堂", note: "rebuilt in the year after the earthquake, and lost to fire; harmed by the earthquake of 1730 too"}
+    - {from: "1776", until: "1900-06-14", reason: destroyed, source: "https://en.wikipedia.org/wiki/Cathedral_of_the_Immaculate_Conception,_Beijing", note: "burnt by the Boxers; the day is in the Chinese article"}
+    - {from: "1904", source: "https://zh.wikipedia.org/wiki/宣武门天主堂"}
+  picture: "Beijinglifepic3.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/Cathedral_of_the_Immaculate_Conception,_Beijing"
+  - "https://zh.wikipedia.org/wiki/宣武门天主堂"
+  - "https://de.wikipedia.org/wiki/Kathedrale_der_Unbefleckten_Empfängnis_(Peking)"
+  - "https://www.travelchinaguide.com/cityguides/beijing/churches.htm"
+unmodelled:
+  - fact: "Matteo Ricci lived in a house on the spot of the South Cathedral of Beijing, where he built a chapel in 1605"
+    class: person-tie
+    missing: "a home of a person on the spot of a church that is in the catalogue for another reason"
+notes: |
+  The oldest Catholic church in Beijing, on the spot where Matteo Ricci had his house and a small chapel in Chinese style in 1605. The front with its three carved doors of brick is Baroque and of 1904; inside there are round vaults and coloured windows. One enters through a Chinese gate and a yard.
+  Adam Schall, who made the emperor's calendar, built the second church, with an observatory and a library beside it; the Shunzhi Emperor came to see him here 24 times. He gave a board with his writing; the Yongzheng and Qianlong emperors gave money for the repairs after the earthquake of 1730 and the fire of 1775.
+  Michael Fu Tieshan was ordained bishop here on 21 December 1979 without leave of Rome, the first in China after the Cultural Revolution. His successor Joseph Li Shan was ordained on 21 September 2007 with it.
+  A national monument since 1996.

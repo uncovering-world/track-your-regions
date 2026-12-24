@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: neiliansheng
+ids: {wikidata: Q10894767}
+statements:
+  name: Neiliansheng
+  alias: [Nei Lian Sheng, Nei Lian Sheng shoe shop, 内联升, 內聯陞, 北京布鞋文化博物馆]
+  shape: point
+  placed_in: China > Beijing
+  use:
+    - {value: shoe shop, from: "1956", source: "https://zh.wikipedia.org/wiki/内联升", note: "the year the firm became half the state's and moved to Dashilar"}
+    - {value: museum of cloth shoes, from: "2023-09-28", source: "https://www.beijing.gov.cn/renwen/cshd/202310/t20231009_3272637.html", note: "on the third floor, in rooms done up in that year"}
+  access: {value: open, source: "https://www.bjnews.com.cn/detail/1797927684129444.html", note: "as of December 2026; the museum of cloth shoes on the third floor is free (https://www.beijing.gov.cn/renwen/cshd/202310/t20231009_3272637.html, October 2023). No page read gives the hours"}
+  visible: something
+  address: {value: "Dashilar Street, Xicheng District, Beijing", source: "https://www.bjnews.com.cn/detail/1797927684129444.html", note: "no page read gives the number"}
+  wikipedia_url: "https://zh.wikipedia.org/wiki/内联升"
+  founded: {from: "1853", source: "https://zh.wikipedia.org/wiki/内联升"}
+  stood: true
+  picture: "Neiliansheng Footwear Store Qian Men Beijing.JPG"
+kinds:
+  shops: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/内联升"
+  - "https://www.beijing.gov.cn/renwen/cshd/202310/t20231009_3272637.html"
+  - "https://www.bjnews.com.cn/detail/1797927684129444.html"
+  - "https://news.bjd.com.cn/2025/09/23/11320290.shtml"
+  - "https://xinwen.bjd.com.cn/content/s65e99007e4b0c8f199b171f1.html"
+unmodelled: []
+notes: |
+  Cloth shoes with a sole of many layers, stitched by hand with hemp thread in more than 90 steps. A pair can be made to measure.
+  Zhao Ting, from Wuqing by Tianjin, began in 1853 with boots for officials. The name wishes the buyer a rise of three ranks at court.
+  The first shop, in the lane that is now Dongjiaominxiang, burned in 1900 when the armies of the eight powers came. A new one opened in 1910 at Naizifu and was looted two years later by mutinous soldiers; the founder died of it, and his son moved to Langfang Toutiao.
+  The master works on the second floor, where there is also a coffee house with a terrace over Dashilar. Museum: over 300 pieces, shoes of the Qing and the Republic, old advertisements, boxes and tools.
+  The craft is on the national list of living heritage since 2008. No page read dates the building.

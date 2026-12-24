@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tianxingju
+ids: {wikidata: Q10939155}
+statements:
+  name: Tianxingju
+  alias: [Tian Xing Ju, 天兴居, 天兴居炒肝店, 会仙居]
+  shape: point
+  location: {value: {lat: 39.89483, lon: 116.39362}, source: "https://www.openstreetmap.org/node/14233141870", note: "the restaurant on the map"}
+  placed_in: China > Beijing
+  use:
+    - {value: restaurant, from: "2011", source: "https://xinwen.bjd.com.cn/content/s63d08125e4b0ed71f9283534.html", note: "in the house of today, when the street was opened anew; it served its neighbours there shortly before 8 May 2011"}
+    - {value: restaurant, from: "1933", until: "200X", source: "https://zh.wikipedia.org/wiki/天兴居", note: "in the old house, pulled down at the beginning of 2000 or of the 2000s, which one the page leaves open (https://www.thepaper.cn/newsDetail_forward_15410110); beside Huixianju, a wine shop of 1862 on the same street, where chaogan was first made in 1894; the two were made one in 1956"}
+  access: {value: open, source: "https://xinwen.bjd.com.cn/content/s67f78c1fd5de19abdf274088.html", note: "as of April 2025. No page read gives the hours; a bowl of the dish without meat cost 10 yuan in August 2020 (https://m.bjnews.com.cn/detail/159773857115714.html)"}
+  visible: something
+  address: {value: "81-83 Xianyukou Street, Dongcheng District, Beijing", source: "https://xinwen.bjd.com.cn/content/s67f78c1fd5de19abdf274088.html", note: "81 by the page of the group that owns it (https://www.bianyifang.com/aboutUs.html)"}
+  website: {value: "https://www.bianyifang.com", source: "https://www.bianyifang.com/ShopSign/c-_detailId=天兴居.html", note: "of the Bianyifang group, which owns it"}
+  wikipedia_url: "https://zh.wikipedia.org/wiki/天兴居"
+  founded: {from: "1933", source: "https://zh.wikipedia.org/wiki/天兴居", note: "the firm counts from 1862, when Huixianju opened (https://www.bianyifang.com/ShopSign/c-_detailId=天兴居.html)"}
+  stood: {from: "2011", source: "https://xinwen.bjd.com.cn/content/s63d08125e4b0ed71f9283534.html", note: "the house of today; the one before it was pulled down when the quarter was rebuilt"}
+  picture: "Tianxingju.JPG"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.openstreetmap.org/node/14233141870"
+  - "https://zh.wikipedia.org/wiki/天兴居"
+  - "https://xinwen.bjd.com.cn/content/s67f78c1fd5de19abdf274088.html"
+  - "https://m.bjnews.com.cn/detail/159773857115714.html"
+  - "https://www.bianyifang.com/ShopSign/c-_detailId=天兴居.html"
+  - "https://www.bianyifang.com/aboutUs.html"
+  - "https://www.thepaper.cn/newsDetail_forward_15410110"
+  - "https://xinwen.bjd.com.cn/content/s63d08125e4b0ed71f9283534.html"
+unmodelled:
+  - fact: "Tianxingju of Beijing has six houses, run by the Bianyifang group"
+    class: one-of-many-places
+    missing: "a house of food with branches; a file holds one address"
+notes: |
+  The house of chaogan, pig's liver and gut in a thick clear sauce with garlic, which old Beijingers drink from the bowl, turning it on the palm, with no spoon and no chopsticks. One has small steamed buns with it, and it is a breakfast.
+  Liu Yongkui opened Huixianju in 1862 for wine and cold dishes. His successors sold a broth of offal, left out the heart and the lung, thickened it, and had chaogan. Tianxingju opened across the street in 1933 with better cleaned gut, soy sauce in place of bean paste, and a telephone, and took the customers over.
+  The old house was pulled down when the quarter was rebuilt, and Tianxingju came back to the street once the works were over. The street was opened anew on 8 May 2011.

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: circular-mound-altar
+ids: {wikidata: Q5121648}
+statements:
+  name: Circular Mound Altar
+  alias: [圜丘坛, Huanqiu, Huanqiu Tan, 圜丘, Circular Mound]
+  shape: point
+  location: {value: {lat: 39.87531, lon: 116.40722}, source: "https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_-_Circular_Mound_Altar_01.jpg", note: "where the photograph was taken, on the terraces; the point of the articles and of Wikidata, 39.88224, 116.40647, is that of the Hall of Prayer, some 800 m further north"}
+  placed_in: China > Beijing
+  part_of: {value: temple-of-heaven, role: feature, source: "https://en.wikipedia.org/wiki/Circular_Mound_Altar", note: "in the south of the grounds"}
+  construction:
+    - {until: "1530", source: "https://en.wikipedia.org/wiki/Circular_Mound_Altar", note: "in the 9th year of the Jiajing Emperor"}
+    - {until: "1749", source: "https://zh.wikipedia.org/wiki/天坛", note: "rebuilt, by the English article enlarged, and laid with hard blue stone in the place of blue glazed tiles; the article on the temple in English has 1740"}
+  use:
+    - {value: imperial altar, from: "1530", until: "1912", source: "https://zh.wikipedia.org/wiki/天坛", note: "where the emperor made the offering to Heaven at the winter solstice"}
+    - {value: monument shown to visitors, from: "1918", source: "https://zh.wikipedia.org/wiki/天坛", note: "since the grounds became a park"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938467.html", note: "as of November 2026, in the hours of the park's old buildings: Tuesday to Sunday 8:00-18:00 from April to October, last entry 17:30, 8:00-17:00 from November to March, last entry 16:30; with the combined ticket, 34 yuan or from November to March 28, concessions half; booked as the Hall of Prayer (https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562532.html)"}
+  season_rule: {value: "Closed on Mondays, except public holidays", source: "https://english.beijing.gov.cn/specials/parktours/informationvisitors/focus/202609/t20260904_4850656.html", note: "in the summer of 2026 it was open on Mondays too, until the end of August"}
+  visible: something
+  not_in_worship: {from: "1912", source: "https://zh.wikipedia.org/wiki/天坛"}
+  address: "Temple of Heaven, A1 Tiantan Road, Dongcheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Circular_Mound_Altar"
+  stood: {from: "1530", source: "https://en.wikipedia.org/wiki/Circular_Mound_Altar"}
+  picture: "Circular Mound Altar, Beijing.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Circular_Mound_Altar"
+  - "https://en.wikipedia.org/wiki/Temple_of_Heaven"
+  - "https://zh.wikipedia.org/wiki/天坛"
+  - "https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_-_Circular_Mound_Altar_01.jpg"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938467.html"
+  - "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562532.html"
+  - "https://english.beijing.gov.cn/specials/parktours/informationvisitors/focus/202609/t20260904_4850656.html"
+unmodelled: []
+notes: |
+  The altar itself, open to the sky: three round terraces with rails of white marble, 5.2 m high and 534 m round, inside a round wall and a square one. The emperor prayed for rain here too in a drought. The count is by nine, the highest of the odd numbers, which belong to heaven: nine rings of slabs lie round the middle stone of the top terrace, nine slabs in the first
+  and nine more in each that follows, and the rails of the three terraces have 72, 108 and 180 panels, 360 in all.
+  Who speaks on the middle stone hears his own voice louder, as the rails throw it back.
+  A furnace for the burnt offering stands in the south-east; of the three high lamp stands in the south-west one is whole and two are stumps.
+  In 1900 the foreign armies set guns on it to fire on the Zhengyangmen and the palace.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maliandao-tea-street
+ids: {wikidata: Q31887914}
+statements:
+  name: Maliandao Tea Street
+  alias: [Maliandao, Malian Dao, Maliandao Road, 马连道, 马连道茶叶街, 马连道茶城]
+  shape: line
+  length_km: {value: 1.432, source: "https://www.beijing.gov.cn/renwen/sy/whkb/202008/t20200827_1991914.html", note: "the street rebuilt under the plan of 2020, from Guang'anmenwai Street to Honglian South Road"}
+  location: {lat: 39.8838, lon: 116.3204}
+  placed_in: China > Beijing
+  use:
+    - {value: tea market, source: "https://www.beijing.gov.cn/renwen/sy/whkb/202008/t20200827_1991914.html", note: "no page read says since when; the Maliandao tea hall was 23 years old in 2023 (https://news.bjd.com.cn/2023/06/12/10461092.shtml)"}
+  access: {value: open, source: "https://www.bjnews.com.cn/detail/1779439008129067.html", note: "a street, open at any time, as of May 2026; the tea market 8:30-18:00 by Wikivoyage"}
+  visible: something
+  address: {value: "Maliandao Road, Guang'anmenwai, Xicheng District, Beijing", source: "https://www.beijing.gov.cn/renwen/sy/whkb/202008/t20200827_1991914.html"}
+  stood: true
+  picture: "Maliandao Rd, central (20210914102938).jpg"
+  line: [{osm: way/42491029}, {osm: way/194291840}, {osm: way/194291841}, {osm: way/209727274}, {osm: way/1061573062}, {osm: way/1071649281}, {osm: way/1071649282}, {osm: way/1091840786}, {osm: way/1268325187}]
+kinds:
+  markets: {}
+  squares-and-streets: {type: street}
+sources:
+  - "https://www.beijing.gov.cn/renwen/sy/whkb/202008/t20200827_1991914.html"
+  - "https://www.bjnews.com.cn/detail/1779439008129067.html"
+  - "https://en.wikivoyage.org/wiki/Beijing/Xicheng"
+  - "https://www.bjnews.com.cn/detail/1688373571129325.html"
+  - "https://xinwen.bjd.com.cn/content/s6a1045d2d5de97bd7458af65.html"
+  - "https://news.bjd.com.cn/2023/06/12/10461092.shtml"
+  - "https://www.chinanews.com.cn/m/cul/2016/06-26/7917891.shtml"
+unmodelled: []
+notes: |
+  The largest place for tea in the north of China: a street of tea halls, where more than 1,500 traders from over ten provinces sell leaf, with pots and cups beside it. A small museum of tea opened at number 14 in June 2016.
+  Its fair of tea is held every year; in 2026 it ran from 22 to 25 May, with a market on the square and a trail of stamps through the halls.
+  The city wants wholesale trade and stores out of the street and data firms in, by plans of 2020 and 2023.
+  The Maliandao tea hall dates from about 2000; no open page tells when the first tea traders came.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baiyun-temple-fair
+statements:
+  name: White Cloud Temple Fair
+  alias: [Baiyun Temple Fair, Baiyun Guan temple fair, 白云观庙会, Baiyunguan Miaohui, Yanjiu Festival, 燕九节]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/白云观"}
+  held_at: {value: white-cloud-temple, source: "https://zh.wikipedia.org/wiki/白云观"}
+  season: {value: "held:01/02~", source: "https://www.bjnews.com.cn/detail/1707438115129478.html", note: "it goes with the Chinese New Year"}
+  season_rule: {value: "The first days of the first month of the Chinese calendar; the old fair went on to the nineteenth, the birthday of Qiu Chuji", source: "https://zh.wikipedia.org/wiki/白云观"}
+  occurrence: {from: "2024-02-10", until: "2024-02-15", source: "https://www.bjnews.com.cn/detail/1707438115129478.html", note: "customs of the New Year in the temple, no fair with stalls. They were kept in 2025 too, on 2 February among other days (https://www.bjnews.com.cn/detail/1738484843129368.html), and in 2026 the streets at the temple were shut to cars for them from 17 to 21 February (https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202602/t20260214_4516205.html)"}
+  access: {value: open, source: "https://xinwen.bjd.com.cn/content/s679ec178e4b068c68f0f4842.html", note: "as of February 2025, in the hours of the temple and with its ticket; one queues from eight in the morning, most of all on the fifth day of the month"}
+  picture: {rule: "a photograph of the New Year crowd at the White Cloud Temple in Beijing", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/White_Cloud_Temple"
+  - "https://zh.wikipedia.org/wiki/白云观"
+  - "https://www.bjnews.com.cn/detail/1707438115129478.html"
+  - "https://www.bjnews.com.cn/detail/1738484843129368.html"
+  - "https://xinwen.bjd.com.cn/content/s679ec178e4b068c68f0f4842.html"
+  - "https://xinwen.bjd.com.cn/content/s698ffacbd5dedd6a22e1a082.html"
+  - "https://news.bjd.com.cn/2026/02/13/11583691.shtml"
+  - "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202602/t20260214_4516205.html"
+  - "https://www.travelchinaguide.com/attraction/beijing/white-cloud-temple.htm"
+unmodelled: []
+notes: |
+  At the New Year Beijingers queue at the White Cloud Temple to rub a stone monkey by the gate, worn smooth, and to throw coins at a small bell under the bridge: who hits it will have luck.
+  The fair with stalls round the temple is over. The city's district had brought it back in 1987 and held it 21 times, until 2007; then it stopped it, for the streets are narrow. A paper of February 2026 counts it among the vanished fairs of Beijing; a guide of July 2026 still speaks of a fair, and means these customs. On the nineteenth day the temple holds a service for the birthday of Qiu Chuji.
+  From the Qing to the early 1950s it ran for nineteen days. On the eve of the last one an immortal was said to walk among the people as a beggar or a guest, and who met him was healed.

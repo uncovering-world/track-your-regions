@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: liqun
+statements:
+  name: Liqun
+  alias: [Liqun Roast Duck Restaurant, Li Qun Roast Duck Restaurant, 利群烤鸭店]
+  shape: point
+  location: {value: {lat: 39.89631, lon: 116.3999}, source: "https://www.openstreetmap.org/node/4196580493", note: "the restaurant on the map"}
+  placed_in: China > Beijing
+  use:
+    - {value: restaurant, from: "1991~", source: "https://news.bjd.com.cn/2022/03/17/10056582.shtml", note: "Zhang Liqun lost his job in 1991 and opened it in his family's own courtyard; it was thirty years old by an article of March 2022 (https://news.bjd.com.cn/2022/03/29/10061671.shtml)"}
+  access: {value: open, source: "https://news.bjd.com.cn/2022/03/29/10061671.shtml", note: "as of March 2022; no later page read that is of its day tells of it, and it was searched for in December 2026. About 120 yuan a head by a guide's page of April 2026 (https://www.travelchinaguide.com/cityguides/beijing/dinning/roastduck/bianyifang.htm); no page read gives the hours"}
+  visible: something
+  address: {value: "11 Beixiangfeng Hutong, Qianmen East Street, Dongcheng District, Beijing", source: "https://www.travelchinaguide.com/cityguides/beijing/dinning/roastduck/bianyifang.htm"}
+  stood: true
+  picture: "LiQun Roast Duck Restaurant - Flickr - treegrow (2).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.openstreetmap.org/node/4196580493"
+  - "https://news.bjd.com.cn/2022/03/29/10061671.shtml"
+  - "https://news.bjd.com.cn/2022/03/17/10056582.shtml"
+  - "https://www.travelchinaguide.com/cityguides/beijing/dinning/roastduck/bianyifang.htm"
+unmodelled: []
+notes: |
+  Roast duck in a small family courtyard, down a lane so narrow that it was once called the lane of the crack in the wall. A duck painted on the wall and an arrow show the way.
+  Zhang Liqun, as old as the People's Republic, had lost his job in 1991 and had learnt to roast ducks in a large hotel. He had no money for an oven and built it of old firebricks from a glass factory that was being pulled down. In the first month he sold four ducks, three of them to neighbours, and then rode about the city with an empty box marked with the name of the house.
+  The ducks hang over the wood of fruit trees, as at Quanjude. His daughter Zhang Xin came in 2005, put the menu into English and brought in set meals for two and for four; foreigners are many among the guests.
+  No page read dates the courtyard.

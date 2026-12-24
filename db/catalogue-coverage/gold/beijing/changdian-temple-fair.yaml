@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: changdian-temple-fair
+ids: {wikidata: Q10910823}
+statements:
+  name: Changdian Temple Fair
+  alias: [厂甸庙会, Changdian Miaohui]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/厂甸庙会"}
+  held_at: {value: liulichang, source: "https://zh.wikipedia.org/wiki/琉璃厂"}
+  season: {value: "held:01/02~", source: "https://www.bjnews.com.cn/detail/1770283305129349.html", note: "it goes with the Chinese New Year"}
+  season_rule: {value: "In 2026 from the first to the seventh day of the first month of the Chinese calendar, in 2024 from the first to the fifth", source: "https://www.bjnews.com.cn/detail/1770283305129349.html", note: "2024 by https://www.bjnews.com.cn/detail/1706880275129599.html; from 1918 the city had it run from the first to the fifteenth"}
+  occurrence: {from: "2026-02-17", until: "2026-02-23", source: "https://www.bjnews.com.cn/detail/1770283305129349.html", note: "in both halves of Liulichang, with 125 stalls"}
+  access: {value: open, source: "https://zh.wikipedia.org/wiki/厂甸庙会", note: "free and with no gate or ticket; in 2024 it was open 9:00-18:00 every day (https://www.bjnews.com.cn/detail/1706880275129599.html), and no page read gives the hours of 2026, only that it was opened at ten in the morning"}
+  wikipedia_url: "https://zh.wikipedia.org/wiki/厂甸庙会"
+  picture: "Liulichang East St during Changdian Temple Fair (20240210144753).jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/厂甸庙会"
+  - "https://zh.wikipedia.org/wiki/琉璃厂"
+  - "https://www.bjnews.com.cn/detail/1770283305129349.html"
+  - "https://www.bjnews.com.cn/detail/1706880275129599.html"
+  - "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202602/t20260218_4524403.html"
+  - "https://www.bjnews.com.cn/detail/1797966244189304.html"
+  - "https://news.bjd.com.cn/2026/01/31/11557834.shtml"
+unmodelled:
+  - fact: "The Changdian temple fair of Beijing arose under the Qianlong Emperor and was made the city's official New Year fair in 1918"
+    class: first-date
+    missing: "the date a repeated event was first held; occurrence holds the days of one edition"
+notes: |
+  The New Year fair of books, paintings and brushes, the best known of the old fairs of Beijing. It had its place round three small temples, of the God of Fire, of Lü Dongbin and of the God of Earth, which are gone or put to other use.
+  Its sign was the giant stick of candied haws, some five feet long, with a paper flag on its tip, and haws on a string worn round the neck.
+  Even in 1945, its poorest year, 200,000 people came in a day. There was no fair for three years from 1960, in the famine; the one of 1963 drew four million. The Cultural Revolution ended it, and it came back in 2001, or in 2000 by the article on Liulichang.
+  Since 2018, the article says, there have been no food stalls: the fair shows and sells what a scholar has on his desk. The city's list of the fairs of 2026 offers candied haws there again.
+  The article has it begin under the Qianlong Emperor, the newspaper gives it more than 400 years. On the first national list of living heritage, of 2006. At a press meeting on 22 December 2026 the city said that the fair will be held at the Spring Festival of 2027 too; no day was given.

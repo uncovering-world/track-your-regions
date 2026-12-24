@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bianyifang
+ids: {wikidata: Q1049599}
+statements:
+  name: Bianyifang
+  alias: [Bian Yi Fang, 便宜坊, 便宜坊烤鸭店, 鲜鱼口便宜坊]
+  shape: point
+  location: {value: {lat: 39.89506, lon: 116.39435}, source: "https://www.openstreetmap.org/node/4337234189", note: "the restaurant on the map"}
+  placed_in: China > Beijing
+  use:
+    - {value: restaurant, from: "1855", source: "https://zh.wikipedia.org/wiki/便宜坊", note: "opened in Xianyukou by a merchant named Wang, who took the cooks of the older Bianyifang in Mishi Hutong"}
+  access: {value: open, source: "https://xinwen.bjd.com.cn/content/s695b6ac1d5dedd6a22ca2e6a.html", note: "as of January 2026; at noon on 7 October 2025 people waited here with numbers for a table (https://xinwen.bjd.com.cn/content/s68e4e9cce4b02424b0c13c03.html). This house 11:00-21:00, about 120 to 140 yuan a head, by a guide's page of April 2026 (https://www.travelchinaguide.com/cityguides/beijing/dinning/roastduck/bianyifang.htm)"}
+  visible: something
+  address: {value: "65-77 Xianyukou Street, Dongcheng District, Beijing", source: "https://www.bianyifang.com/aboutUs.html"}
+  website: "https://www.bianyifang.com"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bianyifang"
+  founded: {from: "1855", source: "https://zh.wikipedia.org/wiki/便宜坊", note: "the house in Xianyukou, from which the firm of today grew. The firm counts from 1416, the year told of the older one (https://www.bianyifang.com/ShopSign/c-_detailId=便宜坊.html)"}
+  stood: true
+  picture: "Bianyifang Roast Duck (QianMen Xian YuKou).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.openstreetmap.org/node/4337234189"
+  - "https://en.wikipedia.org/wiki/Bianyifang"
+  - "https://zh.wikipedia.org/wiki/便宜坊"
+  - "https://xinwen.bjd.com.cn/content/s695b6ac1d5dedd6a22ca2e6a.html"
+  - "https://www.travelchinaguide.com/cityguides/beijing/dinning/roastduck/bianyifang.htm"
+  - "https://www.bianyifang.com/aboutUs.html"
+  - "https://www.bianyifang.com/ShopSign/c-_detailId=便宜坊.html"
+  - "https://xinwen.bjd.com.cn/content/s63d08125e4b0ed71f9283534.html"
+  - "https://xinwen.bjd.com.cn/content/s68e4e9cce4b02424b0c13c03.html"
+unmodelled:
+  - fact: "The brand Bianyifang of Beijing has six restaurants run by the firm itself, five with partners and 23 more under its licence"
+    class: one-of-many-places
+    missing: "a house of food with branches; a file holds one address"
+notes: |
+  The other school of Peking duck: roasted in a closed oven heated beforehand, so that no flame touches the bird, which stays soft and juicy under a crisp skin. Quanjude hangs its ducks over an open fire.
+  The name is read bianyi, handy and fitting, and not pianyi, cheap, though the first customers may well have meant the price. Zhou Enlai, who ate at Bianyifang in June 1958, read the two signs as handy for the people and fitting for the home, and the firm keeps to that.
+  The older Bianyifang in Mishi Hutong, near Caishikou, sold killed and dressed poultry, then roast duck. By the story it began in 1416, under the Yongle Emperor; a man from Shandong took it over in 1827. So many houses borrowed the name that it called itself the Old Bianyifang. It closed in 1937, when the Japanese had come to
+  the city, and its owner went home.
+  The official Yang Jisheng is said to have written the name for it in 1552, the year before he was put to death. Lu Xun ate at the one in Xianyukou.
+  From the 1950s the house in Xianyukou was the only one in Beijing that still roasted ducks in a closed oven the proper way; between the 1980s and the first years of this century three did in all China. Its craft is on the national list of living heritage since 2008. Xianyukou was opened anew as a street of old food houses on 8 May 2011; no page read dates the building.

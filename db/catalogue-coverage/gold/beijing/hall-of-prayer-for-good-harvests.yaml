@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hall-of-prayer-for-good-harvests
+statements:
+  name: Hall of Prayer for Good Harvests
+  alias: [祈年殿, Qinian Dian, 大享殿, 大祈殿]
+  shape: point
+  location: {value: {lat: 39.88225, lon: 116.40662}, source: "https://www.openstreetmap.org/way/43921139", note: "the hall on the map; the English article's point of the whole temple stands on it too"}
+  placed_in: {value: China > Beijing, source: "https://zh.wikipedia.org/wiki/天坛"}
+  part_of: {value: temple-of-heaven, role: feature, source: "https://zh.wikipedia.org/wiki/天坛", note: "in the middle of the altar for the harvest, in the north of the grounds"}
+  construction:
+    - {until: "1420", source: "https://zh.wikipedia.org/wiki/天坛", note: "the first hall on the spot, then the great hall of the Altar of Heaven and Earth"}
+    - {from: "1540", until: "1545-08", source: "https://zh.wikipedia.org/wiki/天坛", note: "a new hall, called Daxiang Dian, after the first had been ordered down in 1538"}
+    - {from: "1890", until: "1896", source: "https://zh.wikipedia.org/wiki/天坛", note: "the hall of today, after the old pattern; the German article has it up again in 1890"}
+  use:
+    - {value: imperial altar, from: "1420", until: "1912", source: "https://zh.wikipedia.org/wiki/天坛", note: "where the emperor prayed in spring for a good harvest"}
+    - {value: monument shown to visitors, from: "1918", source: "https://zh.wikipedia.org/wiki/天坛", note: "since the grounds became a park"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938467.html", note: "as of November 2026: Tuesday to Sunday 8:00-18:00 from April to October, last entry 17:30, 8:00-17:00 from November to March, last entry 16:30; with the park's combined ticket, 34 yuan or in the cold half of the year 28, concessions half. A timed place is booked one to seven days ahead on the park's WeChat account, or bought on the day by the code at the gate if any are left (https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562532.html)"}
+  season_rule: {value: "Closed on Mondays, except public holidays", source: "https://english.beijing.gov.cn/specials/parktours/informationvisitors/focus/202609/t20260904_4850656.html", note: "in the summer of 2026 it was open on Mondays too, until the end of August"}
+  visible: something
+  not_in_worship: {from: "1912", source: "https://zh.wikipedia.org/wiki/天坛"}
+  address: "Temple of Heaven, A1 Tiantan Road, Dongcheng District, Beijing"
+  stood:
+    - {from: "1420", until: "1538", reason: demolished, source: "https://zh.wikipedia.org/wiki/天坛", note: "given up when heaven and earth got altars of their own, and ordered down"}
+    - {from: "1545-08", until: "1889", reason: destroyed, source: "https://zh.wikipedia.org/wiki/天坛", note: "burnt by lightning"}
+    - {from: "1896", source: "https://zh.wikipedia.org/wiki/天坛"}
+  picture: "Temple of Heaven - Hall of Prayer for Good Harvests 01.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://www.openstreetmap.org/way/43921139"
+  - "https://en.wikipedia.org/wiki/Temple_of_Heaven"
+  - "https://zh.wikipedia.org/wiki/天坛"
+  - "https://de.wikipedia.org/wiki/Himmelstempel"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938467.html"
+  - "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562532.html"
+  - "https://english.beijing.gov.cn/specials/parktours/informationvisitors/focus/202609/t20260904_4850656.html"
+unmodelled: []
+notes: |
+  A landmark of Beijing: a round hall with three blue roofs, 38 m high, on a marble terrace of three steps. The Chinese article makes it 32.72 m across, the English and the German one 36 m.
+  The Qianlong Emperor gave it its name in 1751, and in 1752 the roofs, till then blue, yellow and green, were all laid with blue tiles.
+  It is all of wood, without a nail and without great beams. Twenty-eight pillars carry the roofs: four with dragons in the middle, 19.2 m high, for the seasons, twelve for the months and twelve for the hours of the day, together the twenty-eight mansions of the moon's way.
+  In the middle of the floor lies a round marble slab whose veins are read as a dragon and a phoenix.

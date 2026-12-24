@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lao-she-teahouse
+ids: {wikidata: Q10483705}
+statements:
+  name: Lao She Teahouse
+  alias: [Laoshe Teahouse, 老舍茶馆, Laoshe Chaguan, 北京大茶馆]
+  shape: point
+  location: {lat: 39.898496, lon: 116.387283}
+  placed_in: China > Beijing
+  use:
+    - {value: teahouse, from: "1988-12-15", source: "https://zh.wikipedia.org/wiki/老舍茶馆"}
+  access: {value: open, source: "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html", note: "as of December 2026: an evening of mixed acts at 19:50 and crosstalk at 16:30 every day, shadow plays several times a day, and Lao She's Teahouse itself on 25-27 December. By a guide's page of August 2025 seats in the evening cost 80-580 yuan (https://www.travelchinaguide.com/attraction/beijing/laoshe-teahouse.htm); the hours of the rooms differ, 9:00-21:00 by Wikivoyage"}
+  visible: something
+  address: "Building 3, Zhengyang Market, Qianmen West Street, Xicheng District, Beijing"
+  website: {value: "http://www.laosheteahouse.com", source: "https://en.wikivoyage.org/wiki/Beijing/Xicheng", note: "not opened: its certificate had run out"}
+  wikipedia_url: "https://zh.wikipedia.org/wiki/老舍茶馆"
+  founded: {from: "1988-12-15", source: "https://zh.wikipedia.org/wiki/老舍茶馆", note: "it grew from a tea stall of 1979"}
+  stood: {from: "1988", source: "https://zh.wikipedia.org/wiki/老舍茶馆", note: "built that year as a shopping house, with the teahouse on its third floor"}
+  picture: "Laoshe Teahouse (20200904130159).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+  entertainment-venues: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/老舍茶馆"
+  - "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html"
+  - "https://www.travelchinaguide.com/attraction/beijing/laoshe-teahouse.htm"
+  - "https://en.wikivoyage.org/wiki/Beijing/Xicheng"
+  - "https://www.travelchinaguide.com/cityguides/beijing/teahouse.htm"
+unmodelled: []
+notes: |
+  A large teahouse on three floors, in the taste of old Beijing: wooden windows, furniture of hardwood, tea with sweets and snacks, and a stage. In one evening one sees a piece of opera, magic, acrobatics, the face changing of Sichuan, crosstalk, kung fu and a show of tea pouring.
+  Yin Shengxi left his post in the subdistrict in 1979 and sold tea in large bowls at two fen each by the arrow tower of the Zhengyangmen, with some twenty young people come back from the countryside. The large-bowl tea is still sold at the door.
+  The house bears the name of the writer Lao She and of his play Teahouse. It lost money for three years, until 1992; Henry Kissinger's visit in December of that year made it known, and other statesmen followed.
+  On the second floor are a courtyard house for tea, since 25 April 2004, and a small museum of the old trades of Beijing, since 3 December 2011. Two shops of the house in other districts sell tea only.

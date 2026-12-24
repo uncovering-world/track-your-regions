@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: longtan-temple-fair
+statements:
+  name: Longtan Temple Fair
+  alias: [Longtan Lake Temple Fair, 龙潭庙会, 龙潭湖庙会, Longtanhu Temple Fair]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202602/t20260218_4524403.html"}
+  held_at: {value: longtan-park, source: "https://english.beijing.gov.cn/specials/beijinglifeonthesubway/landmarksalongthesubwaylines/line5/202206/t20220624_2750374.html"}
+  season: {value: "held:01/02~", source: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202602/t20260218_4524403.html", note: "it goes with the Chinese New Year"}
+  season_rule: {value: "In 2026 and in 2024 from the first to the seventh day of the first month of the Chinese calendar", source: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202602/t20260218_4524403.html", note: "2024 by https://news.bjd.com.cn/2024/02/02/10693810.shtml"}
+  occurrence: {from: "2026-02-17", until: "2026-02-23", source: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202602/t20260218_4524403.html", note: "the 40th, 8:30-17:00"}
+  access: {value: open, source: "https://www.bjdch.gov.cn/zwgk/zcwj2024/202501/t20250117_3992053.html", note: "30 yuan since the fair of 2025 by order of the district, which is still in force; 15 yuan for students up to a first degree and those over 60, free for children up to 6 years or 1.2 m. In 2024 it was 10 and 5 yuan"}
+  picture: {rule: "a photograph of the New Year fair in Longtan Park in Beijing", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/龙潭公园_(北京)"
+  - "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202602/t20260218_4524403.html"
+  - "https://english.beijing.gov.cn/specials/beijinglifeonthesubway/landmarksalongthesubwaylines/line5/202206/t20220624_2750374.html"
+  - "https://news.bjd.com.cn/2024/02/02/10693810.shtml"
+  - "https://www.bjdch.gov.cn/zwgk/zcwj2024/202501/t20250117_3992053.html"
+  - "https://www.bjnews.com.cn/detail/1797966244189304.html"
+unmodelled:
+  - fact: "The Longtan temple fair of Beijing was held for the 40th time in 2026"
+    class: first-date
+    missing: "the date a repeated event was first held; occurrence holds the days of one edition"
+notes: |
+  The New Year fair for sport and play. In 2024 one could challenge masters at chess, as at nearly thirty fairs before, slide on snow and ice, and watch wrestling and judo; in 2026 there was a parade of dragon kings as giant robots. Old houses of food had stalls in 2024, among them Bianyifang, Duyichu and Tianxingju.
+  It was not held for four years before 2024.
+  At a press meeting on 22 December 2026 the city said that the fair will be held at the Spring Festival of 2027 too, with buses of its own; no day was given.
+  It has no temple of its own; it is a fair of the park.

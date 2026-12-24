@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fayuan-temple
+ids: {wikidata: Q1399104}
+statements:
+  name: Fayuan Temple
+  alias: [Fayuan Monastery, Fayuan Si, 法源寺, Minzhong Temple, 悯忠寺, 崇福寺, Temple of the Origin of the Dharma]
+  shape: area
+  location: {lat: 39.88333, lon: 116.36361}
+  placed_in: China > Beijing
+  construction:
+    - {from: "0645", until: "0696", source: "https://zh.wikipedia.org/wiki/法源寺_(北京)", note: "the first temple"}
+    - {until: "1437", source: "https://zh.wikipedia.org/wiki/法源寺_(北京)", note: "built anew after the wars at the end of the Yuan"}
+  use:
+    - {value: Buddhist temple, from: "0696", source: "https://zh.wikipedia.org/wiki/法源寺_(北京)"}
+    - {value: "seat of the Buddhist Academy of China", from: "1956", source: "https://zh.wikipedia.org/wiki/法源寺_(北京)"}
+    - {value: museum of Buddhist books and relics, from: "1979", source: "https://zh.wikipedia.org/wiki/法源寺_(北京)", note: "the year after worship began again"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Beijing/Xicheng", note: "8:30-16:00 and free by Wikivoyage, which gives no date; lilacs in April 2026 (https://www.bjnews.com.cn/detail/1774335290129354.html). Free tours at 10:00 and 14:00 by the same page. No page read tells how to dress"}
+  visible: something
+  not_in_worship: {until: "1978", source: "https://zh.wikipedia.org/wiki/法源寺_(北京)", note: "wrecked in the Cultural Revolution and given back to worship in that year; no page read says since when it was shut"}
+  address: {value: "7 Fayuansi Front Street, Xicheng District, Beijing", source: "https://news.bjd.com.cn/2025/04/16/11133158.shtml"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fayuan_Temple"
+  founded: {from: "0645", source: "https://zh.wikipedia.org/wiki/法源寺_(北京)", note: "the year the emperor ordered it; ready in 696"}
+  stood:
+    - {from: "0696", until: "0882", reason: destroyed, source: "https://zh.wikipedia.org/wiki/法源寺_(北京)", note: "by fire"}
+    - {from: "089X", until: "1057", reason: destroyed, source: "https://zh.wikipedia.org/wiki/法源寺_(北京)", note: "by an earthquake"}
+    - {from: "1070", until: "13XX", reason: destroyed, source: "https://zh.wikipedia.org/wiki/法源寺_(北京)", note: "in the wars between the Yuan and the Ming"}
+    - {from: "1437", source: "https://zh.wikipedia.org/wiki/法源寺_(北京)", note: "all that stands is of the Ming and the Qing"}
+  picture: "Fa yuan temple02.jpg"
+  outline: {osm: way/30834367}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Fayuan_Temple"
+  - "https://zh.wikipedia.org/wiki/法源寺_(北京)"
+  - "https://de.wikipedia.org/wiki/Fayuan_Si"
+  - "https://en.wikivoyage.org/wiki/Beijing/Xicheng"
+  - "https://www.bjnews.com.cn/detail/1774335290129354.html"
+  - "https://news.bjd.com.cn/2025/04/16/11133158.shtml"
+unmodelled:
+  - fact: "The Song emperor Qinzong, taken captive by the Jin, was held for a time in the Fayuan Temple of Beijing, then called Minzhong"
+    class: person-tie
+    missing: "a stay of a person at a temple that is in the catalogue for another reason"
+notes: |
+  The oldest Buddhist temple in the city, a quiet one with monks in training, and the place for lilacs: they flower among the six courts in April, and under the Qing people came here for a lilac feast.
+  The Tang emperor Taizong had it built for the soldiers who fell in his war against Goguryeo; its first name, Minzhong, is pity for the loyal. The Yongzheng Emperor had it repaired and gave it the present one in 1734; there was another large repair from 1778 to 1780.
+  Look for the five bronze Buddhas of the Ming, 5.65 m high together, on a throne of a thousand petals, which came from another temple, for the large stone bowl of 1749 carved with waves and sea beasts, and for a lying Buddha of wood, 7.4 m long, in the library.
+  The Song emperor Qinzong was held here as a prisoner. Under the Republic coffins were kept here before their burial.
+  Much was broken in the Cultural Revolution, stones, statues and books alike; the statues of the first hall came from another temple. Li Ao wrote a novel with the name of the temple. A national monument since 2001.

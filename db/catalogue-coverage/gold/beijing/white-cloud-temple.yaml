@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: white-cloud-temple
+ids: {wikidata: Q804054}
+statements:
+  name: White Cloud Temple
+  alias: [Baiyun Guan, Baiyun Temple, White Cloud Abbey, 白云观, 天长观, 长春宫]
+  shape: area
+  location: {lat: 39.8989, lon: 116.338}
+  placed_in: China > Beijing
+  construction:
+    - {until: "1428", source: "https://zh.wikipedia.org/wiki/白云观", note: "the pavilion of the Three Pure Ones, when the temple was built anew at the beginning of the Ming"}
+    - {until: "1438", source: "https://zh.wikipedia.org/wiki/白云观", note: "the Hall of the Jade Emperor; 1661 by the English article"}
+    - {until: "1443", source: "https://zh.wikipedia.org/wiki/白云观", note: "the gate of wood, the Hall of the Guardian and the Hall of Qiu; the last is of 1228 by the English article"}
+    - {until: "1706", source: "https://zh.wikipedia.org/wiki/白云观", note: "the bridge without water, built again in 1988"}
+    - {until: "1887", source: "https://zh.wikipedia.org/wiki/白云观", note: "the Hall of Lü Dongbin"}
+  use:
+    - {value: Taoist monastery, from: "1227", source: "https://zh.wikipedia.org/wiki/白云观"}
+    - {value: "seat of the Taoist Association of China", from: "1957", source: "https://zh.wikipedia.org/wiki/白云观"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/beijing/white-cloud-temple.htm", note: "as of July 2026: 8:30-16:30 from May to September, 8:30-16:00 from October to April, 10 yuan; Wikivoyage has each half an hour longer, with no date. One may not bring incense of one's own at the New Year; the temple gives some free (2016, https://www.chinanews.com.cn/m/cul/2016/02-05/7750186.shtml). No page read tells how to dress; the monks sing their office twice a day in the Hall of the Old Rules"}
+  visible: something
+  address: {value: "9 Baiyunguan Street, Xicheng District, Beijing", source: "https://zh.wikipedia.org/wiki/白云观", note: "Wikivoyage has 6"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/White_Cloud_Temple"
+  founded: {from: "0741", source: "https://zh.wikipedia.org/wiki/白云观", note: "as the Temple of Heavenly Perpetuity; burnt and moved a little to the west, it became the palace whose eastern court is the temple of today"}
+  stood: {from: "1227", source: "https://zh.wikipedia.org/wiki/白云观", note: "begun as the lower court of the older temple, for the grave of Qiu Chuji; built anew under the Ming and the Qing"}
+  picture: "WhiteCloudpic1.jpg"
+  outline: {osm: way/232729444}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/White_Cloud_Temple"
+  - "https://zh.wikipedia.org/wiki/白云观"
+  - "https://de.wikipedia.org/wiki/Baiyun_Guan"
+  - "https://en.wikivoyage.org/wiki/Beijing/Xicheng"
+  - "https://xinwen.bjd.com.cn/content/s679ec178e4b068c68f0f4842.html"
+  - "https://www.travelchinaguide.com/attraction/beijing/white-cloud-temple.htm"
+  - "https://www.chinanews.com.cn/m/cul/2016/02-05/7750186.shtml"
+unmodelled:
+  - fact: "Qiu Chuji, the Taoist master whom Genghis Khan had called to him, lived from 1224 in the Taoist palace of Beijing whose eastern court is the White Cloud Temple, and died there in 1227"
+    class: person-tie
+    missing: "a tie of a person to a temple that is in the catalogue for another reason, with its years"
+notes: |
+  The first monastery of the Quanzhen school of Taoism, one of its three mother houses. Halls stand one behind another: the Guardian, the Jade Emperor, the Seven Perfect Ones, Qiu Chuji, whose bones lie under a bowl carved from a root, and the Three Pure Ones at the end, with a garden behind.
+  Three small stone monkeys hide in it, and one rubs them for luck, above all at the New Year. In the hall of the sixty year gods one looks for the god of one's own birth year.
+  The older temple, founded by the Tang emperor Xuanzong in 741, burnt in the war of 1160 and again in 1192. Genghis Khan gave Qiu Chuji the rule over all Taoists in 1227; he died in the same year, and his pupils built the White Cloud Temple beside it for his grave.
+  In November 1946 monks and their helpers burnt their abbot and his steward alive.
+  In the Cultural Revolution, from 1966 to 1976, the temple was badly harmed; the Taoist Association ceased its work. The state paid for repairs in 1981, and the statues of the year gods were made anew in 1983 and again in 2014. In 1989 monks were ordained for the first time since the People's Republic began. A national monument since 2001.

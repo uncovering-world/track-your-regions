@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tea-in-a-teahouse
+statements:
+  name: Tea at a Beijing teahouse
+  alias: [北京茶馆, Beijing teahouse, 大碗茶]
+  shape: none
+  is_class: true
+  placed_in: {value: China > Beijing, source: "https://www.travelchinaguide.com/cityguides/beijing/teahouse.htm"}
+  held_at:
+    - {value: lao-she-teahouse, source: "https://www.travelchinaguide.com/attraction/beijing/laoshe-teahouse.htm"}
+    - {value: huguang-guild-hall, source: "https://peking.bjd.com.cn/content/s699f9790e4b0cd719e9e2cc7.html", note: "in the teahouse Dianjiangchun beside its stage"}
+    - {value: liyuan-theatre, source: "https://www.travelchinaguide.com/cityguides/beijing/opera-theaters.htm", note: "at square tables before the stage"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/beijing/laoshe-teahouse.htm", note: "in August 2025 the Lao She Teahouse sold large-bowl tea at its door 10:00-16:00 and tea in its courtyard house from 10:00. By another page of the same guide tea there costs from 20 yuan (https://www.travelchinaguide.com/cityguides/beijing/teahouse.htm)"}
+  picture: "Performance hall of Laoshe Teahouse (20200907152721).jpg"
+kinds:
+  local-customs: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/老舍茶馆"
+  - "https://www.travelchinaguide.com/cityguides/beijing/teahouse.htm"
+  - "https://www.travelchinaguide.com/attraction/beijing/laoshe-teahouse.htm"
+  - "https://peking.bjd.com.cn/content/s699f9790e4b0cd719e9e2cc7.html"
+  - "https://www.travelchinaguide.com/cityguides/beijing/opera-theaters.htm"
+unmodelled:
+  - fact: "There are about 170 teahouses in Beijing, the Zhang Yiyuan Tianqiao Teahouse among them"
+    class: one-of-many-places
+    missing: "a custom kept at an open set of places; held_at states its venues whole"
+notes: |
+  Tea with sweets and a show. In the old kind of teahouse people come for storytelling, drum songs and crosstalk as much as for the tea.
+  Other houses are for the tea alone, with oolong poured in small cups.
+  Large-bowl tea is the kind of the street: jasmine tea from broken leaves, sold in the street for two fen a bowl in 1979.

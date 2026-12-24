@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: quanjude
+ids: {wikidata: Q3269017}
+statements:
+  name: Quanjude
+  alias: [Quan Ju De, 全聚德, 全聚德烤鸭店, Quanjude Qianmen]
+  shape: point
+  location: {value: {lat: 39.89509, lon: 116.3923}, source: "https://commons.wikimedia.org/wiki/File:Quanjude_Origin_Roast_Duck_Restaurant_(20250323150059).jpg", note: "where a photograph of its first house on Qianmen Street was taken"}
+  placed_in: China > Beijing
+  use:
+    - {value: restaurant, from: "1864", source: "https://zh.wikipedia.org/wiki/全聚德", note: "Yang Quanren bought a grocer's shop called Dejuquan on Qianmen Street and turned its name round; the article says that this is the first house. The English article puts Dejuquan in a hutong near by"}
+  access: {value: open, source: "https://xinwen.bjd.com.cn/content/s695b6ac1d5dedd6a22ca2e6a.html", note: "as of January 2026. Tables have stood in the open air too since 2025 (https://xinwen.bjd.com.cn/content/s697ccf3ee4b0687a28908930.html). Hours 11:00-13:30 and 16:30-20:00, about 190 yuan a head, by a guide's page of April 2026 (https://www.travelchinaguide.com/cityguides/beijing/dinning/roastduck/bianyifang.htm); Wikivoyage has 11:30-14:30 and 16:30-20:00 and a duck at 199 yuan, half a duck at 99"}
+  visible: something
+  address: {value: "30 Qianmen Street, Dongcheng District, Beijing", source: "https://www.quanjude.com.cn/article/df495d582c324ac49bd1fb719b201d36.html", note: "Wikivoyage has 32"}
+  website: "https://www.quanjude.com.cn"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Quanjude"
+  founded: {from: "1864", source: "https://zh.wikipedia.org/wiki/全聚德"}
+  stood: true
+  picture: "Quanjude Qianmen Dajie Store 2010.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Quanjude"
+  - "https://zh.wikipedia.org/wiki/全聚德"
+  - "https://commons.wikimedia.org/wiki/File:Quanjude_Origin_Roast_Duck_Restaurant_(20250323150059).jpg"
+  - "https://xinwen.bjd.com.cn/content/s695b6ac1d5dedd6a22ca2e6a.html"
+  - "https://www.travelchinaguide.com/cityguides/beijing/dinning/roastduck/bianyifang.htm"
+  - "https://www.quanjude.com.cn/article/df495d582c324ac49bd1fb719b201d36.html"
+  - "https://en.wikivoyage.org/wiki/Beijing/Xicheng"
+  - "https://xinwen.bjd.com.cn/content/s697ccf3ee4b0687a28908930.html"
+  - "https://xinwen.bjd.com.cn/content/s67f78c1fd5de19abdf274088.html"
+unmodelled:
+  - fact: "The Quanjude brand of Beijing had 92 restaurants at the end of 2022"
+    class: one-of-many-places
+    missing: "a house of food with branches; a file holds one address"
+notes: |
+  The best-known name for Peking duck, and this is its first house. The duck hangs in an open oven over the wood of fruit trees, which gives it a smoky taste, and is cut into thin slices; one rolls it in thin pancakes with sweet sauce and strips of cucumber. Duck feet in mustard and duck hearts in flaming spirit are the other old dishes.
+  Each guest gets a card that says which duck, counted since 1864, he has eaten.
+  The restaurant tells that its way of roasting came from the palace, with a cook named Sun. Zhou Enlai brought foreign guests to the firm's restaurants 27 times.
+  The state joined the firm on 1 June 1952. Its craft is on the national list of living heritage since 2008, and the old shop front is a protected monument of the city.
+  The large house of seven floors at Hepingmen is another one, chosen by Zhou Enlai. No page read dates the building on Qianmen Street.

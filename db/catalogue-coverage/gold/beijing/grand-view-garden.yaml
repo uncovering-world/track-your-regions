@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grand-view-garden
+ids: {wikidata: Q10902197}
+statements:
+  name: Grand View Garden
+  alias: [Beijing Grand View Garden, Daguanyuan, Prospect Garden, 北京大观园, 大观园, 南菜园公园]
+  shape: area
+  location: {lat: 39.87021, lon: 116.35002}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1984", until: "1988", source: "https://zh.wikipedia.org/wiki/北京大观园", note: "a park begun in 1980 on the ground of a tree nursery, changed into the garden of the novel for the television series, in three stages"}
+  use:
+    - {value: film set, from: "1984", until: "1987~", source: "https://zh.wikipedia.org/wiki/红楼梦_(1987年电视剧)", note: "for the series Dream of the Red Chamber, whose shooting ended in the first half of 1987"}
+    - {value: public garden, from: "1986-10", source: "https://zh.wikipedia.org/wiki/北京大观园", note: "on trial from July 1985"}
+  access: {value: open, source: "https://news.bjd.com.cn/2026/06/15/11807847.shtml", note: "as of June 2026, with a play for the guests on Saturdays, Sundays and holidays 13:30-17:30. By Wikivoyage 7:30-17:00 and 40 yuan, with no date; at the fair of February 2026 it was 40 yuan too, half for students, the young under 18 and those over 60 (https://xinwen.bjd.com.cn/content/s698ff637d5de6b42d6d46c6e.html)"}
+  visible: something
+  address: "12 Nancaiyuan West Street, Xicheng District, Beijing"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/北京大观园"
+  stood: {from: "1986-10", source: "https://zh.wikipedia.org/wiki/北京大观园", note: "the month it opened to the public"}
+  picture: "Grand Sight Garden - panoramio.jpg"
+  outline: {osm: way/24825443}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://en.wikipedia.org/wiki/Daguanyuan"
+  - "https://zh.wikipedia.org/wiki/北京大观园"
+  - "https://zh.wikipedia.org/wiki/红楼梦_(1987年电视剧)"
+  - "https://news.bjd.com.cn/2026/06/15/11807847.shtml"
+  - "https://xinwen.bjd.com.cn/content/s698ff637d5de6b42d6d46c6e.html"
+  - "https://en.wikivoyage.org/wiki/Beijing/Xicheng"
+  - "https://english.beijing.gov.cn/specials/cyclingroutes/route4/along/202306/t20230609_3129286.html"
+unmodelled: []
+notes: |
+  The garden of a novel, built to be walked through: courts, ponds and pavilions as Cao Xueqin described them in Dream of the Red Chamber, in the eighteenth century. One finds the red court of Jia Baoyu, Lin Daiyu's small house among bamboos, and the hall where the emperor's wife was received by her family.
+  Nothing in it is older than the 1980s. It was laid out with the help of scholars of the novel for the television series of 1987, a great success all over China. The great houses of the family stand in Zhengding in Hebei, built for the same series.
+  Over 40 sights on 12.5 ha. At the Spring Festival it holds a fair with a procession out of the novel.

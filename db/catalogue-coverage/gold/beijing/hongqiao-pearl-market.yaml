@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hongqiao-pearl-market
+ids: {wikidata: Q28417843}
+statements:
+  name: Hongqiao Pearl Market
+  alias: [Hongqiao Market, Hong Qiao Market, Hong Qiao Pearl Market, Pearl Market, 红桥市场, 红桥珍珠市场]
+  shape: point
+  location: {lat: 39.88475, lon: 116.41438}
+  placed_in: China > Beijing
+  use:
+    - {value: market, from: "1979-09", source: "https://zh.wikipedia.org/wiki/红桥市场", note: "a morning market of farmers at Ciqikou first, by the wall of the Temple of Heaven from 1980, in this house since 28 January 1995"}
+  access: {value: open, source: "https://www.chinanews.com.cn/cul/2026/09-24/10702839.shtml", note: "as of September 2026, when its festival of pearls began. Hours 10:00-19:30 by a guide's page of May 2026, which still tells of the fish of former years (https://www.travelchinaguide.com/cityguides/beijing/shopping/hongqiao-market/)"}
+  visible: something
+  address: "9 Tiantan Road, Dongcheng District, Beijing"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/红桥市场"
+  stood: {from: "1995-01-28", source: "https://zh.wikipedia.org/wiki/红桥市场", note: "the day the new house opened"}
+  picture: "Hongqiao Market (20200803133253).jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/红桥市场"
+  - "https://www.beijing.gov.cn/ywdt/gqrd/202602/t20260224_4537252.html"
+  - "https://www.chinanews.com.cn/cul/2026/09-24/10702839.shtml"
+  - "https://www.travelchinaguide.com/cityguides/beijing/shopping/hongqiao-market/"
+  - "https://peking.bjd.com.cn/content/s6720c829e4b020cee4823d25.html"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chongwen"
+unmodelled: []
+notes: |
+  Pearls of rivers and seas, by the string or made up to order, over several floors, across the road from the Temple of Heaven; from the fourth floor one looks out over the park. Jade, silver, silk dresses and small things are sold as well.
+  It grew from farmers who sold greens and live chickens in the street. Along the wall of the temple it was the city's first roofed market in 1986, and it moved out in 1995 so that the wall could be seen.
+  The cellar was known for fish and seafood until the Olympic Games of 2008, and small goods, bags and clothes were cleared out from 2015. What guides tell of cheap copies on the lower floors is of that older market.
+  Margaret Thatcher bought pearls here, and guests of state have come ever since; the market holds a festival of pearls each year. In February 2026 half of the buyers were Chinese, where seven in ten had been foreigners.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: liulichang
+ids: {wikidata: Q2480126}
+statements:
+  name: Liulichang
+  alias: [Liulichang Cultural Street, 琉璃厂, 琉璃厂文化街, 海王村]
+  shape: line
+  length_km: {value: 0.4, source: "https://zh.wikipedia.org/wiki/琉璃厂", note: "both halves together"}
+  location: {lat: 39.89375, lon: 116.37837}
+  placed_in: China > Beijing
+  construction:
+    - {until: "1917", source: "https://zh.wikipedia.org/wiki/琉璃厂", note: "Haiwangcun Park, a market with lawns and a fountain behind a wall"}
+    - {until: "1986", source: "https://zh.wikipedia.org/wiki/琉璃厂", note: "new houses in the old style along both halves, when the city restored it as an old culture street"}
+  use:
+    - {value: glazed-tile works, until: "17XX", source: "https://zh.wikipedia.org/wiki/琉璃厂", note: "a kiln of the state since the Yuan, one of the five great works of the Ming. One passage has it moved out after the Outer City was built in 1553, another under the Qianlong Emperor"}
+    - {value: street of booksellers and art dealers, from: "17XX", until: "196X", source: "https://zh.wikipedia.org/wiki/琉璃厂", note: "by this article under the Qianlong Emperor, when the scholars of the Four Treasuries lodged near by; the English one has it flourish by the time of the Kangxi Emperor. By the 1960s it was a common street with a few shops left"}
+    - {value: street of booksellers and art dealers, from: "1986", source: "https://zh.wikipedia.org/wiki/琉璃厂"}
+  access: {value: open, source: "https://zh.wikipedia.org/wiki/琉璃厂", note: "a pedestrian street, open at any time; the shops keep their own hours"}
+  visible: something
+  address: "Liulichang East Street and West Street, Xicheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Liulichang"
+  stood: true
+  picture: "Beijing-Liulichang Dongjie-02-gje.jpg"
+  line: [{osm: way/30752927}, {osm: way/33616333}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Liulichang"
+  - "https://zh.wikipedia.org/wiki/琉璃厂"
+  - "https://de.wikipedia.org/wiki/Liulichang"
+  - "https://en.wikivoyage.org/wiki/Beijing/Xicheng"
+  - "https://english.beijing.gov.cn/travellinginbeijing/routes/202609/t20260901_4844980.html"
+unmodelled: []
+notes: |
+  The street of old books, paintings, seals, rubbings, brushes and ink, some 8 m wide. Rongbaozhai and the China Bookstore are the two names that lasted through the years when the other shops had gone.
+  The name means tile works: here the glazed tiles for the palaces were burnt. The village before it was called Haiwangcun, under the Liao.
+  Officials and candidates for the examinations lodged south of the Xuanwumen, and the trade in books and antiques grew up round them. In his diary Lu Xun wrote its name with other signs.
+  South Xinhua Street cut the street in two in 1926; the halves have been called East and West since 1965. The Changdian Temple Fair is held in both at the Spring Festival.
+  After the Japanese had taken the city in 1937 business fell off, and in the 1950s many of the old shops closed as the state joined the firms.
+  No page read dates the street itself.

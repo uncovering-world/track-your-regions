@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zhengyici
+ids: {wikidata: Q4570093}
+statements:
+  name: Zhengyici Peking Opera Theatre
+  alias: [Zhengyici, Zhengyici Theatre, 正乙祠, 正乙祠戏楼, 银号会馆, 浙江银业会馆]
+  shape: point
+  location: {lat: 39.8974, lon: 116.37985}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1710", until: "1712", source: "https://zh.wikipedia.org/wiki/正乙祠", note: "made larger, with a hall, galleries and the stage house"}
+  use:
+    - {value: guild hall, from: "1667", source: "https://zh.wikipedia.org/wiki/正乙祠", note: "of the silver-shop keepers from Zhejiang, with a shrine of the god of wealth; no page read says when it ended"}
+    - {value: hostel, from: "1954~", until: "1994", source: "https://zh.wikipedia.org/wiki/正乙祠", note: "of the city's education office. In the war with Japan it had been a store of the army, later a coal shop"}
+    - {value: theatre, from: "1995", until: "1998-10-08", source: "https://zh.wikipedia.org/wiki/正乙祠", note: "given back to the office of education by order of the court"}
+    - {value: theatre, from: "2006~", until: "2018-12-31", source: "https://zh.wikipedia.org/wiki/正乙祠", note: "under a foundation of the city's office of culture, at first with shows without tickets only; repaired anew after 2009"}
+    - {value: theatre, from: "2022-04-19", source: "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202204/t20220420_2682051.html", note: "of the Northern Kunqu Opera Theatre"}
+  access: {value: open, source: "https://news.bjd.com.cn/2026/04/19/11697877.shtml", note: "as of April 2026, for performances and open days; open to everybody with a ticket since 19 April 2023 (https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202304/t20230420_3061056.html). No page read gives prices"}
+  closure: {from: "2019-01-01", until: "2022-04-19", source: "https://zh.wikipedia.org/wiki/正乙祠", note: "handed to a new troupe, repaired, and opened with a play on the evening of the last day (https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202204/t20220420_2682051.html)"}
+  visible: something
+  address: "220 Qianmen Xiheyan Street, Xicheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zhengyici_Peking_Opera_Theatre"
+  stood: {from: "1667", source: "https://zh.wikipedia.org/wiki/正乙祠", note: "the house; the stage house since 1712. The English article has 1688"}
+  picture: "正乙祠楼 梅兰芳华 1.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Zhengyici_Peking_Opera_Theatre"
+  - "https://zh.wikipedia.org/wiki/正乙祠"
+  - "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202204/t20220420_2682051.html"
+  - "https://news.bjd.com.cn/2026/04/19/11697877.shtml"
+  - "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202304/t20230420_3061056.html"
+  - "https://m.bjnews.com.cn/detail/1689074963129144.html"
+  - "https://www.beijing.gov.cn/renwen/rwzyd/qxdw/lywhgczl/zhycxl/202309/t20230918_3261610.html"
+unmodelled: []
+notes: |
+  One of the oldest theatres of wood in China, and a small one: a stage open on three sides, two floors of galleries round a covered court, and room for a hundred people or two. The nearest guest sits a metre from the actors.
+  Bankers from Ningbo and round about, who had their silver shops in Beijing, built it for their meetings, for the god of wealth, whom they called Zhengyi, and for plays at the feasts. A Buddhist temple of the Ming had stood there.
+  The fathers of Peking opera sang here, Cheng Changgeng and Tan Xinpei among them; Mei Lanfang played in 1919 and in 1936.
+  Wang Yuming paid for the repairs of 1995 and put on some 700 shows in three years, but could not pay the rent and lost the house in court in 1998. In October 2010 a set of Mei Lanfang's best scenes began a run here.
+  It was given in 2019 to the Northern Kunqu troupe, which had never had a stage of its own. Now one sees kunqu above all, with some Peking opera, music and dance; over 300 shows in four years. In July 2023 it was shut once more to be strengthened; no page read says for how long. The house is a monument of the city since 2001.
