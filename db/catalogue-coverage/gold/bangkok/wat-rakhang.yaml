@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-rakhang
+ids: {wikidata: Q1395072}
+statements:
+  name: Wat Rakhang
+  alias: [Wat Rakhang Khositaram, Wat Rakhang Kositaram, Wat Rakhangkhositaram, Temple of the Bells, Wat Bang Wa Yai, วัดระฆังโฆสิตาราม]
+  shape: area
+  location: {lat: 13.7527, lon: 100.4854}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {from: "1782", until: "1809", source: "https://th.wikipedia.org/wiki/วัดระฆังโฆสิตารามวรมหาวิหาร", note: "the prang and the belfry, by Rama I, whose years https://en.wikipedia.org/wiki/Phutthayotfa_Chulalok gives"}
+    - {from: "1824", until: "1851", source: "https://th.wikipedia.org/wiki/วัดระฆังโฆสิตารามวรมหาวิหาร", note: "the ordination hall of today, new in the reign of Rama III, whose years https://en.wikipedia.org/wiki/Nangklao gives. The hall before it, of the late Ayutthaya time, stands as the wihan. Three princes of the Rear Palace built the three chedis beside it at the same time"}
+  maker: {value: Phra Wannawat Wichit (Thong Charuwichit), role: artist, source: "https://th.wikipedia.org/wiki/วัดระฆังโฆสิตารามวรมหาวิหาร", note: "the wall paintings of the ordination hall, about 2465 of the Buddhist era, 1922 or 1923"}
+  use: {value: temple, source: "https://en.wikipedia.org/wiki/Wat_Rakhangkhositaram", note: "royal, of the second class"}
+  access: {value: open, source: "https://th.wikipedia.org/wiki/วัดระฆังโฆสิตารามวรมหาวิหาร", note: "8:00-17:00 daily; free by Wikivoyage. Shoulders and knees covered, shoes off before any hall, as at every temple of the city (https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide). No page read speaks of photographs or says that visitors of other faiths are kept out"}
+  visible: something
+  address: "250/1 Arun Amarin Road, Siriraj, Bangkok Noi, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Rakhangkhositaram"
+  stood: true
+  picture: "Wat Rakhang (II).jpg"
+  outline: {osm: way/333227704}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Rakhangkhositaram"
+  - "https://th.wikipedia.org/wiki/วัดระฆังโฆสิตารามวรมหาวิหาร"
+  - "https://de.wikipedia.org/wiki/Wat_Rakhang"
+  - "https://en.wikipedia.org/wiki/Phutthayotfa_Chulalok"
+  - "https://en.wikipedia.org/wiki/Nangklao"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Thonburi"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+unmodelled:
+  - fact: "The monk Somdej Toh was abbot of Wat Rakhang from 1852 to 1872"
+    class: person-tie
+    missing: "who lived and worked at a place, from when until when"
+notes: |
+  The Temple of the Bells, on the river across from the Grand Palace. It is of the Ayutthaya period, and no page read gives its year. King Taksin restored the older Wat Bang Wa Yai, near his palace, and made it a royal temple; the scriptures were gathered and revised here.
+  Under Rama I a bell of rare sound was dug up in its ground. He took it to the Temple of the Emerald Buddha and gave five new ones in its place, which hang in the belfry, and with them the name. People ring them for luck.
+  The scripture hall, three wooden houses under one platform, was by the German article the house of Rama I before he was king. It is painted inside.
+  Its former abbot Somdej Toh is revered in all Thailand; a wihan of 1960 holds his image. The Phra Somdej amulets he made here are among the dearest there are.
+  Prince Narisara held its prang to be the best proportioned in the country. Rama V said that its Buddha is the one that smiles at him each time he comes in.

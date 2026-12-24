@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wang-lang-market
+ids: {wikidata: Q55637381}
+statements:
+  name: Wang Lang Market
+  alias: [Talat Wang Lang, ตลาดวังหลัง]
+  shape: point
+  location: {lat: 13.7555, lon: 100.48508}
+  placed_in: Thailand > Bangkok
+  use: {value: market, source: "https://en.wikipedia.org/wiki/Wang_Lang_Market"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/markets-shopping/bangkok/wang-lang-market", note: "9:00-18:00 daily, free (updated in October 2026), but many stalls pack up in the early afternoon; 10:00-19:00 by Wikivoyage"}
+  visible: something
+  address: "Soi Wang Lang, Siriraj, Bangkok Noi, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wang_Lang_Market"
+  stood: true
+  picture: "Street food at Wang Lung.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wang_Lang_Market"
+  - "https://th.wikipedia.org/wiki/ตลาดวังหลัง"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Thonburi"
+  - "https://www.visitthailandtoday.com/markets-shopping/bangkok/wang-lang-market"
+unmodelled: []
+notes: |
+  A lane of 300 m from the ferry pier beside Siriraj Hospital to Arun Amarin Road, full of nurses, students and patients' families. It sells cheap clothes, bakery, sushi and above all the hot cooking of the south.
+  Its name means the rear palace: here lived Prince Anurak Devesh, the nephew whom Rama I made his third in rank. Pieces of the palace wall are left near the market.
+  No page read says when it began.
+  Ferries cross from Tha Chang and Tha Phra Chan by the Grand Palace. In the morning and at noon it is at its fullest.

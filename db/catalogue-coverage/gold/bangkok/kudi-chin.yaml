@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kudi-chin
+ids: {wikidata: Q13014491}
+statements:
+  name: Kudi Chin
+  alias: [Kudi Jeen, Kadi Chin, Kudee Jeen, Kudeejeen, กุฎีจีน, กะดีจีน]
+  shape: area
+  location: {lat: 13.73889, lon: 100.49306}
+  placed_in: Thailand > Bangkok
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Kudi_Chin", note: "open lanes and a promenade along the river; people live in the houses"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kudi_Chin"
+  picture: "Kudi Chin community - 2017-02-25 (004).jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kudi_Chin"
+  - "https://th.wikipedia.org/wiki/ชุมชนกุฎีจีน"
+  - "https://yourthaiguide.com/baan-kudichin-museum-tourist-faq/"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/baan-kudichin-museum"
+unmodelled: []
+notes: |
+  A quarter of narrow lanes on the Thonburi bank where Catholics, Buddhists, Chinese and Muslims have lived side by side for two and a half centuries: six communities, by the English article, which has it date from the time of Ayutthaya; by the Thai one people came here from the kingdom of Thonburi on. After the fall of Ayutthaya in 1767 King Taksin gave land here to Portuguese who had fought for him,
+  and their descendants still live round the Church of Santa Cruz. The church owns most of the ground, which may not be sold.
+  The name means the dwelling of the Chinese monks. The article tells it of the church, or of a Chinese shrine by the river that was older than the Kuan An Keng shrine of today.
+  Within a walk stand the church, Wat Kalayanamit, that shrine and the Kudi Khao mosque. The rooster of the quarter is that of Barcelos in Portugal.
+  Families bake khanom farang, a small cake of Portuguese descent topped with fruit. The Baan Kudichin Museum in an old house tells of the settlers and has a cafe; it is free and shut on Mondays and public holidays, and opens at 9:30 (a page of February 2026) or 10:00 (October 2026).
+  About 1,850 people lived in the Catholic part in 2014. Work to keep and revive the quarter began in 2008.

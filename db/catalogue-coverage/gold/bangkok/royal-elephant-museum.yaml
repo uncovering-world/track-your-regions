@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: royal-elephant-museum
+ids: {wikidata: Q7374139}
+statements:
+  name: Royal Elephant National Museum
+  alias: [Changton National Museum, พิพิธภัณฑสถานแห่งชาติ ช้างต้น]
+  shape: point
+  location: {lat: 13.77375, lon: 100.51445}
+  placed_in: Thailand > Bangkok
+  part_of: {value: dusit-palace, role: feature, source: "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_ช้างต้น", note: "inside the ground of the palace, by U-Thong Nai Road"}
+  construction:
+    - {until: "1906~", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_ช้างต้น", note: "the first stable, built by Rama V for the white elephant Phra Sawet Udomwaran, raised to its rank in 2449 of the Buddhist era, 1906 or 1907"}
+    - {until: "1927~", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_ช้างต้น", note: "the second stable, beside it, for an elephant given to Rama VII in 2470 of the Buddhist era"}
+  use:
+    - {value: stable of the royal white elephants, from: "1906~", until: "1945", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_ช้างต้น", note: "empty after its two last elephants died"}
+    - {value: museum, from: "1988-01-12", until: "2018", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_ช้างต้น", note: "a national museum by decree of that day; visitors were let in from 1992"}
+  access: {value: none, source: "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_ช้างต้น", note: "closed for good; on the ground of the palace, itself \"PERMANENTLY CLOSED!\" (https://en.wikivoyage.org/wiki/Bangkok/Dusit, listing of 16 December 2025)"}
+  closure: {from: "2018", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_ช้างต้น", note: "\"closed permanently\" in 2561 of the Buddhist era"}
+  visible: something
+  address: "16 U-Thong Nai Road, Dusit, Bangkok"
+  website: "https://www.finearts.go.th/museumchangton"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Royal_Elephant_National_Museum"
+  founded: {from: "1988-01-12", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_ช้างต้น"}
+  stood: {from: "1906~", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_ช้างต้น"}
+  picture: "โรงช้าง.jpg"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Royal_Elephant_National_Museum"
+  - "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_ช้างต้น"
+  - "https://de.wikipedia.org/wiki/Dusit-Palast"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Dusit"
+  - "https://www.finearts.go.th/museumchangton"
+unmodelled: []
+notes: |
+  Two stables of the white elephants that the kings of Siam kept, turned into a museum of elephant lore: tusks, the tools of the catchers, amulets, and a life-size model of a white elephant in its ceremony.
+  When the parliament house was built behind the Ananta Samakhom hall, the stables were to be pulled down. The Fine Arts Department had them kept, and they were registered as an ancient monument on 28 March 1974.
+  In 1959 the first stable was repaired for the ceremony of King Bhumibol's first white elephant, held on 11 November.
+  The page of the Fine Arts Department still gives the museum's address and says nothing of its closing.

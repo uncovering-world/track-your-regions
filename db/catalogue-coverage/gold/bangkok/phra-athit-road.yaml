@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: phra-athit-road
+ids: {wikidata: Q13015235}
+statements:
+  name: Phra Athit Road
+  alias: [Phra Arthit Road, Thanon Phra Athit, ถนนพระอาทิตย์]
+  shape: line
+  location: {value: {lat: 13.76278, lon: 100.49455}, source: "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road", note: "the point of a house the page lists at number 96, half way along; the point of the English article and of Wikidata lies 700 m off, by Wat Bowonniwet"}
+  length_km: {value: 0.77, source: "https://en.wikipedia.org/wiki/Phra_Athit_Road", note: "from the gate of Thammasat University to Phra Sumen Fort"}
+  placed_in: Thailand > Bangkok
+  within:
+    - {value: banglamphu, source: "https://en.wikipedia.org/wiki/Bang_Lamphu", note: "the quarter stretches from it to Samsen Road"}
+    - {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/ถนนพระอาทิตย์", note: "in Phra Borom Maha Ratchawang and Chana Songkhram subdistricts, which https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์ counts to the inner and the outer island"}
+  construction: {from: "1868", until: "1910", source: "https://en.wikipedia.org/wiki/Phra_Athit_Road", note: "\"built in the reign of King Rama V\", whose years https://en.wikipedia.org/wiki/Chulalongkorn gives"}
+  use: {value: street, source: "https://en.wikipedia.org/wiki/Phra_Athit_Road"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road", note: "a street, free at any hour; Phra Athit pier of the express boat lies on it"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Phra_Athit_Road"
+  stood: {from: "1900~", source: "https://th.wikipedia.org/wiki/บางลำพู", note: "cut under Rama V when the Dusit Palace was built, which was begun in 1898 (https://de.wikipedia.org/wiki/Dusit-Palast); no page read gives the year"}
+  picture: "Thanon Phra Athit 01.jpg"
+  line: [{osm: way/24790107}, {osm: way/162175613}, {osm: way/300803475}, {osm: way/300803478}, {osm: way/1387174662}, {osm: way/1387174663}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Phra_Athit_Road"
+  - "https://th.wikipedia.org/wiki/ถนนพระอาทิตย์"
+  - "https://th.wikipedia.org/wiki/บางลำพู"
+  - "https://en.wikipedia.org/wiki/Bang_Lamphu"
+  - "https://de.wikipedia.org/wiki/Dusit-Palast"
+  - "https://en.wikipedia.org/wiki/Chulalongkorn"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road"
+unmodelled: []
+notes: |
+  The street along the river from Thammasat University to Phra Sumen Fort, with old mansions, cafes, and small bars where pop, rock and jazz are played in the evening.
+  It is named for Phra Athit Fort, one of the fourteen forts of Rama I, since pulled down; phra athit is the sun.
+  Among its houses are Ban Phra Athit, once let to the Goethe Institute and now the seat of a media group; Ban Chao Phraya, a prince's palace that Rama V bought for the police;
+  and Ban Maliwan, built by the Italian architect Ercole Manfredi and now an office of the United Nations' Food and Agriculture Organization.
+  The Council of State and UNICEF have offices in the street too.

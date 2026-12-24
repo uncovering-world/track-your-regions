@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chao-phraya-express-boat
+ids: {wikidata: Q2270057}
+statements:
+  name: Chao Phraya Express Boat
+  alias: [Ruea Duan Chao Phraya, Riva Express, เรือด่วนเจ้าพระยา]
+  shape: line
+  length_km: {value: 32, source: "https://th.wikipedia.org/wiki/เรือด่วนเจ้าพระยา", note: "from Pak Kret to Wat Rajsingkhon; the English article has a route of 21 km"}
+  placed_in: Thailand > Bangkok
+  access: {value: open, source: "https://www.chaophrayaexpressboat.com/chaophrayaexpressboat", note: "by the timetable from 23 November 2026, four lines, each shown as running Monday to Friday: orange flag, Nonthaburi to Wat Rajsingkhon, 18 baht whatever the distance; yellow flag, Nonthaburi to Sathorn, 23; green and yellow flag, Pak Kret to Sathorn, 16 to 35 by distance; red flag, air-conditioned, Nonthaburi to Sathorn, 32 in place of 50. The head of the same page speaks of service from Monday to Sunday and on holidays. The boats without a flag are suspended, and the Oriental pier is closed for repair. In Your Pocket has the same 18 baht for the orange flag, and says that fares follow the price of diesel (https://www.inyourpocket.com/thailand/bangkok/articles/bangkok-by-boat, December 2026)"}
+  visible: something
+  website: "https://www.chaophrayaexpressboat.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chao_Phraya_Express_Boat"
+  picture: "Chao Phraya Express Orange Flag Boat.jpg"
+  line: [{osm: relation/2403873}, {osm: relation/2403874}, {osm: relation/2403872}, {osm: relation/2403875}]
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chao_Phraya_Express_Boat"
+  - "https://th.wikipedia.org/wiki/เรือด่วนเจ้าพระยา"
+  - "https://www.chaophrayaexpressboat.com/chaophrayaexpressboat"
+  - "https://www.chaophrayaexpressboat.com/aboutus"
+  - "https://www.visitthailandtoday.com/activities-tours/bangkok/chao-phraya-tourist-boat-hop-on-hop-off-bangkok"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkok-by-boat"
+  - "https://en.wikivoyage.org/wiki/Bangkok"
+unmodelled:
+  - fact: "The Chao Phraya Express Boat Company took the river service over in 1971; a state body had begun it"
+    class: first-date
+    missing: "the date an activity or a line began; a line that is no building states no stood"
+notes: |
+  The boats that carry some 40,000 people a day up and down the river, to work and to the temples; a flag at the stern tells the line. They stop at Tha Chang for the Grand Palace, at Tha Tien for Wat Pho and at Phra Arthit for Khao San Road.
+  The company was founded by Khunying Supatra Singholka. In 2023 it had 65 boats and 38 piers, by the Thai article. The air-conditioned red line, Riva Express, began in 2020.
+  Of the river boats only the blue tourist boat calls at Wat Arun; from the others one lands at Tha Tien and takes the ferry across.
+  The blue boat is another service, daily from 8:30 to 19:00 (August 2026), 40 baht a ride or 150 for the day (December 2026). One pays the conductor on board or, at the bigger piers, before boarding.

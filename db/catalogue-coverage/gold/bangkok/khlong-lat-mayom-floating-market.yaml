@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khlong-lat-mayom-floating-market
+ids: {wikidata: Q64737922}
+statements:
+  name: Khlong Lat Mayom Floating Market
+  alias: [Lat Mayom Floating Market, ตลาดน้ำคลองลัดมะยม]
+  shape: point
+  location: {lat: 13.76186, lon: 100.41558}
+  placed_in: Thailand > Bangkok
+  use: {value: weekend market, from: "2004-11-20", source: "https://en.wikipedia.org/wiki/Khlong_Lat_Mayom_Floating_Market"}
+  season_rule: {value: "Saturdays, Sundays and public holidays only", source: "https://th.wikipedia.org/wiki/ตลาดน้ำคลองลัดมะยม"}
+  access: {value: open, source: "https://th.wikipedia.org/wiki/ตลาดน้ำคลองลัดมะยม", note: "8:00-17:00; from 9:00 by the English article, 9:30-16:00 by Wikivoyage. No page read names a price for walking in"}
+  visible: something
+  address: "30/15 Moo 11, Bang Ramat Road, Taling Chan, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khlong_Lat_Mayom_Floating_Market"
+  founded: {from: "2004-11-20", source: "https://en.wikipedia.org/wiki/Khlong_Lat_Mayom_Floating_Market", note: "opened that day; begun by the farmer Chuan Chuchan"}
+  picture: "ตลาดน้ำคลองลัดมะยม 01.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Khlong_Lat_Mayom_Floating_Market"
+  - "https://th.wikipedia.org/wiki/ตลาดน้ำคลองลัดมะยม"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Thonburi"
+unmodelled: []
+notes: |
+  A shaded market along both sides of a small canal in Taling Chan, once a land of orchards. Most stalls are on land, with a few boats; people eat at low tables by the water: grilled fish, satay, noodles, and sweets that have become rare.
+  Chuan Chuchan, a farmer, had led neighbours in fishing rubbish out of the canal, and thought of a market as a reason to keep it clean. It began with about twenty of them selling in their front yards.
+  Around it are a farm garden, a small museum of model boats and short trips by boat. The English article counts 404 stalls, the Thai one more than 600.

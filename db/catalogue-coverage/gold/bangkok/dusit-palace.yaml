@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dusit-palace
+ids: {wikidata: Q2089016}
+statements:
+  name: Dusit Palace
+  alias: [Phra Ratchawang Dusit, Wang Suan Dusit, Dusit Garden Palace, พระราชวังดุสิต]
+  shape: area
+  location: {lat: 13.774, lon: 100.512}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {from: "1898-02-16", until: "1899-03-01", source: "https://de.wikipedia.org/wiki/Dusit-Palast", note: "the garden palace: canals, roads, gardens and wooden houses, until the king took up residence"}
+    - {until: "1907-02", source: "https://th.wikipedia.org/wiki/พระราชวังดุสิต", note: "the Amphorn Sathan Residential Hall, carried out by the public works officer Phra Sathit Nimankan; its feast was kept from 18 to 22 February of the year 125 of the Bangkok era, and the English article has 1906. It was begun in 2445 of the Buddhist era, 1902 or 1903, by https://th.wikipedia.org/wiki/พระที่นั่งวิมานเมฆ"}
+    - {until: "1913", source: "https://en.wikipedia.org/wiki/Dusit_Palace", note: "the Chitralada Royal Villa of Rama VI, in a garden of its own that was made part of the palace in 1925"}
+  use:
+    - {value: royal residence, from: "1899-03-01", source: "https://de.wikipedia.org/wiki/Dusit-Palast", note: "of King Chulalongkorn and the kings after him; King Vajiralongkorn lives in the Amphorn Sathan hall (https://en.wikipedia.org/wiki/Dusit_Palace)"}
+    - {value: museums, until: "2018", source: "https://de.wikipedia.org/wiki/Dusit-Palast", note: "in several halls, among them Vimanmek since 1985; most shut in 2016 and 2017, the elephant museum in 2018 (https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_ช้างต้น)"}
+  access: {value: none, source: "https://en.wikivoyage.org/wiki/Bangkok/Dusit", note: "\"PERMANENTLY CLOSED!\" (listing of 16 December 2025). It is fenced; the marble front of the Ananta Samakhom hall is seen from the Royal Plaza, whose statue people are still let in to honour"}
+  closure: {from: "2016~", source: "https://de.wikipedia.org/wiki/Dusit-Palast", note: "after the death of King Bhumibol in 2016 and the accession of King Vajiralongkorn, the public parts were shut and the whole ground was fenced off"}
+  visible: something
+  address: "Between Ratchawithi, Si Ayutthaya, Ratchasima and U-Thong Nai Roads, Dusit, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dusit_Palace"
+  stood: {from: "1899-03-01", source: "https://de.wikipedia.org/wiki/Dusit-Palast", note: "the king took up residence, in wooden houses; the English article has the palace built between 1897 and 1901"}
+  picture: "Canal dans le parc du palais Vimanmek.JPG"
+  outline: {osm: relation/12822616}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dusit_Palace"
+  - "https://th.wikipedia.org/wiki/พระราชวังดุสิต"
+  - "https://de.wikipedia.org/wiki/Dusit-Palast"
+  - "https://th.wikipedia.org/wiki/พระที่นั่งวิมานเมฆ"
+  - "https://th.wikipedia.org/wiki/พิพิธภัณฑสถานแห่งชาติ_ช้างต้น"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Dusit"
+unmodelled:
+  - fact: "King Chulalongkorn, Rama V, died in the Amphorn Sathan Residential Hall of the Dusit Palace on 23 October 1910"
+    class: person-tie
+    missing: "the death of a person at a place, with its date"
+  - fact: "King Vajiralongkorn and Princess Sirindhorn were born in the Amphorn Sathan Residential Hall of the Dusit Palace, by the Thai article"
+    class: person-tie
+    missing: "the birth of a person at a place, with its date"
+notes: |
+  The garden palace north of the old town that King Chulalongkorn laid out on farmland after his journey to Europe in 1897, away from the heat and the crowding of the Grand Palace.
+  Its first name was Suan Dusit, the celestial garden; Rama VI gave it the present one in 1916. The works were overseen by Prince Narisara and the German architect C. Sandreczki.
+  Canals and gardens, not walls, part its courts. The English article gives it an area of 64,749 square metres, and 768,902 at its greatest extent.
+  Four of its places have files: Vimanmek, the Ananta Samakhom and Abhisek Dusit halls and the elephant museum. All are shut, and several of the smaller houses are homes of the court again (the Thai article).
+  After 1932 a part went to the state. The gardens of Khao Din became the zoo in 1938; it closed in 2018, and the ground went back to the palace.
+  The parliament house behind the Ananta Samakhom hall was pulled down after the assembly moved out in 2019.
+  Older guides describe a park of a dozen small museums on one ticket, of clocks, cloth, royal photographs and Ban Chiang pots. None of it can be seen now.

@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vimanmek-mansion
+ids: {wikidata: Q1479428}
+statements:
+  name: Vimanmek Mansion
+  alias: [Vimanmek Palace, Vimanmek Teak Mansion, พระที่นั่งวิมานเมฆ]
+  shape: point
+  location: {lat: 13.77389, lon: 100.51278}
+  placed_in: Thailand > Bangkok
+  part_of: {value: dusit-palace, role: feature, source: "https://en.wikipedia.org/wiki/Dusit_Palace", note: "among the main edifices of the palace, inside its closed ground"}
+  construction:
+    - {from: "1900-08-31", until: "1901-03-27", source: "https://th.wikipedia.org/wiki/พระที่นั่งวิมานเมฆ", note: "set up here from the timber of the Munthatu Rattanaroj residence, begun on the island of Ko Sichang in 1892 or 1893 and never finished"}
+    - {from: "2018", until: "", source: "https://www.khaosodenglish.com/featured/2019/07/25/khaosod-english-visits-demolished-vimanmek-palace/", note: "taken apart whole, to be put up again as it was on a new foundation; seen dismantled in July 2019. Its roof was on a satellite picture of 2022 (https://www.naewna.com/likesara/667079), and the infobox of the Thai article has the works finished"}
+  maker:
+    - {value: Prince Narisara Nuwattiwong, role: architect, source: "https://th.wikipedia.org/wiki/พระที่นั่งวิมานเมฆ"}
+    - {value: Phraya Ratchasongkhram (Kon Hongsakun), role: builder, source: "https://th.wikipedia.org/wiki/พระที่นั่งวิมานเมฆ", note: "foreman of the taking down on Ko Sichang and of the building here"}
+  use:
+    - {value: royal residence, from: "1901-03-27", until: "1906", source: "https://en.wikipedia.org/wiki/Vimanmek_Mansion", note: "of King Chulalongkorn, until the Amphorn Sathan hall was ready"}
+    - {value: royal residence, from: "1925", until: "1925-11-25", source: "https://th.wikipedia.org/wiki/พระที่นั่งวิมานเมฆ", note: "of Queen Indrasakdi Sachi, who left when Rama VI died; princes and ladies of the court had lived here to the end of the reign of Rama V"}
+    - {value: storehouse of the royal household, from: "1932", until: "1982", source: "https://en.wikipedia.org/wiki/Vimanmek_Mansion"}
+    - {value: museum, from: "1985-08-12", until: "2016-07-21", source: "https://th.wikipedia.org/wiki/พระที่นั่งวิมานเมฆ", note: "of King Chulalongkorn's photographs, art and handicrafts; the last day is the English article's"}
+  access: {value: none, source: "https://nashaplaneta.net/asia/thai/bangkok-dostoprimechatelnosti-dvorec-vimanmek", note: "\"closed as of 2026\", and whether it will open again is not known. In 2019 the king's private secretariat said that it would not be opened to the public any more (https://www.khaosodenglish.com/featured/2019/07/25/khaosod-english-visits-demolished-vimanmek-palace/). It stands inside the closed ground of the palace"}
+  closure: {from: "2016-07-21", source: "https://en.wikipedia.org/wiki/Vimanmek_Mansion", note: "at first for repairs, then for good"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Vimanmek_Mansion"
+  stood: {from: "1901-03-27", source: "https://en.wikipedia.org/wiki/Vimanmek_Mansion", note: "inaugurated, by the German article too; the Thai one has it finished in March 2444 of the Buddhist era and the feast on 27 March 2445, a year later. It lay dismantled for some years from 2018; no page read gives the day it was up again"}
+  picture: "Vimanmek Mansion.JPG"
+kinds:
+  palaces-and-residences: {}
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Vimanmek_Mansion"
+  - "https://th.wikipedia.org/wiki/พระที่นั่งวิมานเมฆ"
+  - "https://de.wikipedia.org/wiki/Wimanmek-Palast"
+  - "https://en.wikipedia.org/wiki/Dusit_Palace"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Dusit"
+  - "https://www.khaosodenglish.com/featured/2019/07/25/khaosod-english-visits-demolished-vimanmek-palace/"
+  - "https://www.naewna.com/likesara/667079"
+  - "https://nashaplaneta.net/asia/thai/bangkok-dostoprimechatelnosti-dvorec-vimanmek"
+unmodelled:
+  - fact: "King Chulalongkorn, Rama V, lived in Vimanmek Mansion from 27 March 1901 until 1906"
+    class: person-tie
+    missing: "a person's home, from when until when"
+notes: |
+  The first permanent house of the Dusit Palace, of golden teak on a ground floor of brick, L-shaped, each wing 60 m long. It has three storeys, four in the eight-sided part where the king lived.
+  It was called the largest building of golden teak in the world. The English article counts 72 rooms, the German one 81.
+  Queen Sirikit had it repaired in 1982 for the city's bicentenary, and it was opened as a museum three years later.
+  Guides still send readers here. The guided tour, the show of Thai dance and the ticket shared with the Grand Palace that they tell of ended in 2016.
+  When satellite pictures of 2018 showed an empty plot, people asked where the house had gone. In July 2019 the king's private secretariat told Khaosod English that rotten piles were
+  being replaced, that it would be rebuilt exactly as it looked, at a cost of 81 million baht, and that the public would not be let in again.
+  A palace of the same king's on Ko Sichang still shows the foundation it was taken from.

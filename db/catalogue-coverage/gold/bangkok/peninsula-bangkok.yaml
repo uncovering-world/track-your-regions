@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: peninsula-bangkok
+ids: {wikidata: Q7756548}
+statements:
+  name: The Peninsula Bangkok
+  alias: [Peninsula Hotel Bangkok, เดอะ เพนนินซูลา กรุงเทพฯ]
+  shape: point
+  location: {lat: 13.72556, lon: 100.51636}
+  placed_in: Thailand > Bangkok
+  construction: {until: "1998", source: "https://www.skyscrapercenter.com/pdf/complex/3928"}
+  maker:
+    - {value: Brennan Beer Gorman, role: architect, source: "https://www.skyscrapercenter.com/pdf/complex/3928"}
+    - {value: RMJM, role: architect, source: "https://www.skyscrapercenter.com/pdf/complex/3928"}
+    - {value: Philipp Holzmann AG, role: builder, source: "https://www.skyscrapercenter.com/pdf/complex/3928", note: "main contractor"}
+  use: {value: hotel, from: "1998-11", source: "https://en.wikipedia.org/wiki/The_Peninsula_Bangkok"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/hotels-resorts/bangkok/the-peninsula-bangkok", note: "a hotel; who does not stay comes for afternoon tea in the lobby or to its restaurants, by booking. Its own boats cross from Sathorn pier (updated in October 2026)"}
+  visible: something
+  address: "333 Charoen Nakhon Road, Khlong San, Bangkok"
+  website: "https://www.peninsula.com/en/bangkok/5-star-luxury-hotel-riverside"
+  wikipedia_url: "https://en.wikipedia.org/wiki/The_Peninsula_Bangkok"
+  founded: {from: "1998-11", source: "https://en.wikipedia.org/wiki/The_Peninsula_Bangkok", note: "opened"}
+  stood: {from: "1998", source: "https://www.skyscrapercenter.com/pdf/complex/3928"}
+  picture: "The Peninsula Bangkok (2022) - IMG 11.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Peninsula_Bangkok"
+  - "https://th.wikipedia.org/wiki/โรงแรมเพนนินซูล่า"
+  - "https://www.skyscrapercenter.com/pdf/complex/3928"
+  - "https://www.hshgroup.com/our-businesses/hotels/the-peninsula-bangkok"
+  - "https://www.peninsula.com/en/bangkok/5-star-luxury-hotel-riverside"
+  - "https://www.visitthailandtoday.com/hotels-resorts/bangkok/the-peninsula-bangkok"
+unmodelled: []
+notes: |
+  A tower on the Thonburi bank whose plan is bent like a wave, so that every one of its 370 rooms looks at the river; the English article counts 367. It has 37 storeys by the hotel's owners, 40 by the Skyscraper Center, and is 151 m high.
+  The spa is in a house of three storeys in the Thai manner, and the pool by the river is in three tiers.
+  It belonged in halves to Hongkong and Shanghai Hotels and the Phataraprasit family until 2020, when the group bought the family's half.
+  Beside the Oriental across the river, more than 150 years old, it is young: what makes it known is its view and its service, not its age.

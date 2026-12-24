@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-prayoon
+ids: {wikidata: Q16004329}
+statements:
+  name: Wat Prayoon
+  alias: [Wat Prayurawongsawat, Wat Prayurawongsawas, Wat Prayun, วัดประยุรวงศาวาส, วัดรั้วเหล็ก]
+  shape: area
+  location: {lat: 13.7372, lon: 100.4958}
+  placed_in: Thailand > Bangkok
+  construction:
+    - {from: "1828~", until: "1837-01-13", source: "https://th.wikipedia.org/wiki/วัดประยุรวงศาวาสวรวิหาร", note: "the temple, eight years in the building, to the feast held at its finish"}
+    - {until: "1855~", source: "https://th.wikipedia.org/wiki/วัดประยุรวงศาวาสวรวิหาร", note: "the great white chedi, which the founder left unfinished and his son completed under Rama IV"}
+    - {until: "1885", source: "https://en.wikipedia.org/wiki/Wat_Prayurawongsawat", note: "the hall for the study of scripture, today a museum of Buddha images"}
+  use: {value: temple, from: "1828~", source: "https://th.wikipedia.org/wiki/วัดประยุรวงศาวาสวรวิหาร", note: "a royal temple since 2375 of the Buddhist era, 1832 or 1833; of the second class"}
+  access: {value: open, source: "https://www.visitthailandtoday.com/temples-culture/bangkok/wat-prayurawongsawas-worawihan", note: "7:00-20:00 daily, free (updated in October 2026); 9:00-16:30 and 30 baht by Wikivoyage, undated. One can go up on the chedi; two buildings were under repair. Shoulders and knees covered, shoes off before any hall, as at every temple of the city (https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide). No page read says that visitors of other faiths are kept out"}
+  visible: something
+  address: "24 Prajadhipok Road, Wat Kanlaya, Thon Buri, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Prayurawongsawat"
+  founded: {from: "1828~", source: "https://th.wikipedia.org/wiki/วัดประยุรวงศาวาสวรวิหาร", note: "by Dit Bunnag, later Somdet Chao Phraya Prayurawong, on his coffee garden, in 2371 of the Buddhist era"}
+  stood: {from: "1837-01-13", source: "https://th.wikipedia.org/wiki/วัดประยุรวงศาวาสวรวิหาร", note: "the feast of its finish, a Friday"}
+  picture: "Wat Prayurawongsawat in Bangkok (2026) 03.jpg"
+  outline: {osm: way/304092138}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Prayurawongsawat"
+  - "https://th.wikipedia.org/wiki/วัดประยุรวงศาวาสวรวิหาร"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Thonburi"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/wat-prayurawongsawas-worawihan"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+unmodelled: []
+notes: |
+  A temple at the foot of the Memorial Bridge with a great white chedi in the shape of a bell, by the Thai article the first in the Ceylonese manner built in the Bangkok age, 60.5 m high. Lightning broke its spire in 1871, and it was mended only in 1918. Its repair won UNESCO's regional award of excellence for conservation in 2013. Relics of the Buddha were found in it in 2007.
+  The Sukhothai Buddha of the wihan, Phra Phuttha Nak, was brought here in 1831 or 1832.
+  In the pond by the gate stands Khao Mo, a small mountain of rocks set with tiny shrines and full of turtles, which children feed; a bag of food is 20 baht. It is a registered monument since 1979.
+  A monument of three cannon barrels, muzzle down, remembers the feast of January 1837, when a gun used for fireworks burst and killed seven people. The American missionary Dan Beach Bradley cut off the arm of one of the hurt: the first modern operation in Siam.
+  The iron fence, with rails like spears, swords and axes, gave the temple its byname, the temple of the iron fence. In 1916 its study hall became the first public library in Thailand.

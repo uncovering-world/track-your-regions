@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: royal-plaza
+ids: {wikidata: [Q4922582, Q16305109]}
+statements:
+  name: Royal Plaza
+  alias: [Dusit Palace Plaza, Equestrian Statue Plaza, Lan Phra Ratchawang Dusit, ลานพระราชวังดุสิต, ลานพระบรมรูปทรงม้า]
+  shape: area
+  location: {lat: 13.76924, lon: 100.51202}
+  placed_in: Thailand > Bangkok
+  within: {value: dusit-palace, source: "https://en.wikipedia.org/wiki/Royal_Plaza_(Bangkok)", note: "fenced in 2022 and \"included as part of the Dusit Palace\""}
+  construction:
+    - {from: "1907~", until: "1908~", source: "https://th.wikipedia.org/wiki/ลานพระราชวังดุสิต", note: "the square, 2450 to 2451 of the Buddhist era in the infobox"}
+    - {until: "1908-11-11", source: "https://en.wikipedia.org/wiki/Equestrian_statue_of_King_Chulalongkorn", note: "the bronze equestrian statue of King Chulalongkorn, cast in Paris and unveiled by the king himself on the 40th anniversary of his accession"}
+  maker:
+    - {value: Georges Saulo, role: artist, source: "https://en.wikipedia.org/wiki/Equestrian_statue_of_King_Chulalongkorn", note: "the statue, at the foundry of Susse Freres"}
+    - {value: Clovis-Edmond Masson, role: artist, source: "https://en.wikipedia.org/wiki/Equestrian_statue_of_King_Chulalongkorn", note: "the statue"}
+  use:
+    - {value: square, source: "https://en.wikipedia.org/wiki/Royal_Plaza_(Bangkok)", note: "for parades, royal ceremonies and rallies"}
+  commemorates: {value: Q158861, source: "https://en.wikipedia.org/wiki/Royal_Plaza_(Bangkok)", note: "King Chulalongkorn, Rama V: the statue"}
+  season_rule: {value: "On 23 October, Chulalongkorn Day, wreaths and flowers are laid at the statue, the king and queen coming in the late afternoon", source: "https://lepetitjournal.com/thailande/bangkok-thailandais-rendent-hommage-roi-rama-v-456959"}
+  access: {value: restricted, source: "https://th.wikipedia.org/wiki/ลานพระราชวังดุสิต", note: "a fence parts it from Si Ayutthaya Road and U-Thong Road is shut to traffic, since it lies by the king's residence; people may still go in to honour the statue. On 23 October 2026 they were let in through security gates, while tourists took pictures from the railing (https://lepetitjournal.com/thailande/bangkok-thailandais-rendent-hommage-roi-rama-v-456959)"}
+  visible: something
+  address: "U-Thong Nai Road, Dusit, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Royal_Plaza_(Bangkok)"
+  stood: {from: "1908~", source: "https://th.wikipedia.org/wiki/ลานพระราชวังดุสิต", note: "laid out with the Dusit Palace under Rama V; the statue was set up on it in 1908"}
+  picture: "King Rama V Equestrian Monument.jpg"
+  outline: {osm: relation/2347395}
+kinds:
+  squares-and-streets: {type: square}
+  monuments-and-memorials: {type: monument}
+sources:
+  - "https://en.wikipedia.org/wiki/Royal_Plaza_(Bangkok)"
+  - "https://en.wikipedia.org/wiki/Equestrian_statue_of_King_Chulalongkorn"
+  - "https://th.wikipedia.org/wiki/ลานพระราชวังดุสิต"
+  - "https://lepetitjournal.com/thailande/bangkok-thailandais-rendent-hommage-roi-rama-v-456959"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Dusit"
+unmodelled: []
+notes: |
+  The great square at the northern end of Ratchadamnoen Avenue, about 500 m by 150 m, before the Ananta Samakhom Throne Hall. In its middle King Chulalongkorn sits on horseback in a field marshal's uniform:
+  5 m of bronze on a marble pedestal of 6 m, paid for by public gifts. He sat for it at the foundry in Paris on 22 August 1907. What was left of the money built Chulalongkorn University.
+  People honour him as a protector and bring flowers all the year round.
+  The royal guards swore their oath and marched past the king here nearly every December from 1953 until the years after 2008, and again on 3 December 2024 (the Thai article).
+  On 24 June 1932 the first manifesto of the People's Party was read here, and absolute monarchy ended. A small brass plaque in the paving marked the spot; it vanished in April 2017,
+  a plaque in praise of the monarchy took its place, and the government gave no explanation.
+  On 6 October 1976 some 30,000 right-wing Village Scouts rallied here on the day of the massacre at Thammasat University. The square saw mass protests in May 1992 and February 2006,
+  and in June 2006 up to a million people for the 60 years of King Bhumibol's reign.

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-intharawihan
+ids: {wikidata: Q1545430}
+statements:
+  name: Wat Intharawihan
+  alias: [Wat Intharavihan, Wat In, Wat Luang Pho To, วัดอินทรวิหาร]
+  shape: area
+  location: {lat: 13.76691, lon: 100.50295}
+  placed_in: Thailand > Bangkok
+  within: {value: banglamphu, source: "https://en.wikipedia.org/wiki/Wat_Intharawihan", note: "\"at the northern edge of the Banglamphu area\""}
+  construction: {from: "1867", until: "1927~", source: "https://en.wikipedia.org/wiki/Wat_Intharawihan", note: "the standing Buddha Luang Pho To, 32 m high, of brick and stucco; work stopped when Somdej Toh died, with the image built to the navel. Finished in 2467 of the Buddhist era, 1924 or 1925, by the Thai article, and in March 1928 by the German one"}
+  use: {value: temple, source: "https://en.wikipedia.org/wiki/Wat_Intharawihan", note: "a royal temple of the third class, older than Bangkok as a capital"}
+  season_rule: {value: "The temple's yearly fair is held from 1 to 10 March", source: "https://th.wikipedia.org/wiki/วัดอินทรวิหาร"}
+  access: {value: open, source: "https://www.lovethailand.org/travel/en/17-Bangkok/929-Wat-Intharawihan.html", note: "8:30-20:00 daily (page of about January 2026); free by https://en.wikivoyage.org/wiki/Bangkok/Dusit. In all the city's temples shoulders and knees are to be covered and shoes taken off (https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide). Stairs at the back lead up to where gold leaf is laid on the image. No page read says that visitors of other faiths are kept out"}
+  visible: something
+  address: "144 Wisut Kasat Road, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Intharawihan"
+  stood: true
+  picture: "Wat Intharawihan (1).jpg"
+  outline: {osm: way/342343926}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Intharawihan"
+  - "https://th.wikipedia.org/wiki/วัดอินทรวิหาร"
+  - "https://de.wikipedia.org/wiki/Wat_Intharawihan"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Dusit"
+  - "https://www.lovethailand.org/travel/en/17-Bangkok/929-Wat-Intharawihan.html"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+unmodelled:
+  - fact: "Somdej Toh, abbot and the man who began the standing Buddha of Wat Intharawihan, died at its foot in 1871, or in 1872 by the German article"
+    class: person-tie
+    missing: "the death of a person at a place, with its date"
+notes: |
+  A temple known for its gilded standing Buddha, Luang Pho To, who holds an alms bowl. In 1982, for the city's bicentenary, it was faced with golden mosaic from Italy. A relic of the Buddha
+  given by Sri Lanka lies in the topknot, set there in 1978, or 1980 by the Thai article. People bring mackerel, a boiled egg and flowers.
+  It was the tallest statue in Bangkok until Wat Paknam Phasi Charoen finished its Buddha of 69 m in 2021 (the Thai article).
+  No page read dates the temple: it is supposed to be older than the city of 1782, and the English article names both the start and the end of the Ayutthaya kingdom.
+  Once it was called Wat Rai Phrik, the temple by the chilli field, and Wat Bang Khun Phrom Nok. Rama I settled captives from Vientiane here, and one of them, the king's son Chao Inthawong, restored it.
+  People called it Wat In after him, and Rama VI gave it the present name.
+  The ordination hall was refurbished in 1982, with Italian marble at its base and murals inside.
+  Wikivoyage warns that it lies on the round of the gem scam: a stranger's cheap tuk-tuk tour that ends at a jeweller's.

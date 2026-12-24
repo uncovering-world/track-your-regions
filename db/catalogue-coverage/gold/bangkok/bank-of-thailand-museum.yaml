@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bank-of-thailand-museum
+ids: {wikidata: Q4856189}
+statements:
+  name: Bank of Thailand Museum
+  alias: [Bank of Thailand Learning Center, พิพิธภัณฑ์ธนาคารแห่งประเทศไทย, ศูนย์การเรียนรู้ธนาคารแห่งประเทศไทย]
+  shape: point
+  location: {value: {lat: 13.76761, lon: 100.49809}, source: "https://commons.wikimedia.org/wiki/File:Bank_of_Thailand_Museum_(2019)_09.jpg", note: "where a photograph of its rooms was taken in 2019; the articles' point is that of the palace next door"}
+  placed_in: Thailand > Bangkok
+  use:
+    - {value: banknote printing works, until: "", source: "https://www.bot.or.th/en/our-services/bank-of-thailand-learning-center.html", note: "\"formerly the bank of Thailand banknote printing house building\""}
+    - {value: museum and library, from: "2017", source: "https://en.wikipedia.org/wiki/Bang_Khun_Phrom_Palace", note: "the main exhibition was moved here from the palace that year; reopened in June (https://en.wikipedia.org/wiki/Bank_of_Thailand_Museum)"}
+  access: {value: open, source: "https://www.bot.or.th/th/faqs/faqs-06.html", note: "museum 9:30-16:30; the page names no price for it (read in December 2026). The exhibition of banknote printing takes groups of 50 to 80 on working days, booked ahead, free"}
+  season_rule: {value: "Closed on Mondays and bank holidays", source: "https://www.bot.or.th/th/faqs/faqs-06.html"}
+  visible: something
+  address: "273 Samsen Road, Wat Sam Phraya, Phra Nakhon, Bangkok"
+  website: "https://www.bot.or.th/en/our-services/bank-of-thailand-learning-center.html"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bank_of_Thailand_Museum"
+  founded: {from: "1982", source: "https://th.wikipedia.org/wiki/พิพิธภัณฑ์ธนาคารแห่งประเทศไทย", note: "2525 of the Buddhist era; a magazine has it opened in 1992 (https://thaiwaysmagazine.com/13-bangkok/282-bang-khunphrom-palace-a-palace-turned-museum.html)"}
+  stood: true
+  picture: "Bank of Thailand Museum (2019) 09.jpg"
+kinds:
+  history-museums: {}
+  specialty-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bank_of_Thailand_Museum"
+  - "https://th.wikipedia.org/wiki/พิพิธภัณฑ์ธนาคารแห่งประเทศไทย"
+  - "https://en.wikipedia.org/wiki/Bang_Khun_Phrom_Palace"
+  - "https://www.bot.or.th/en/our-services/bank-of-thailand-learning-center.html"
+  - "https://www.bot.or.th/th/faqs/faqs-06.html"
+  - "https://thaiwaysmagazine.com/13-bangkok/282-bang-khunphrom-palace-a-palace-turned-museum.html"
+unmodelled: []
+notes: |
+  The central bank's museum of money, from the coins of Funan and Srivijaya and the bullet-shaped silver of Siam to the banknotes of today, in the bank's old printing works on the river at the foot of the Rama VIII Bridge.
+  No page read dates the printing house; it is older than the museum in it.
+  Its shows are on the printing of notes, on money through the ages and on the work of the bank. The house also holds the library and the archive of the bank.
+  Until 2017 it was shown in the Bang Khun Phrom Palace next door, which has a file of its own, and which older guides and both articles still give as its house. The palace is now seen on guided rounds that start from here.
+  Another museum of the bank is in Chiang Mai.

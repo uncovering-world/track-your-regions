@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: thonburi-khlong-tour
+statements:
+  name: Boat tour of the Thonburi canals
+  alias: [Thonburi khlong tour, Longtail boat tour of the khlongs, Bangkok canal tour]
+  shape: none
+  is_class: true
+  placed_in: Thailand > Bangkok
+  held_at:
+    - {value: wat-arun, source: "https://en.wikivoyage.org/wiki/Bangkok/Thonburi", note: "a stop of the tours from Tha Chang"}
+    - {value: royal-barges-museum, source: "https://en.wikivoyage.org/wiki/Bangkok/Thonburi", note: "a stop of the tours from Tha Chang"}
+    - {value: taling-chan-floating-market, source: "https://en.wikivoyage.org/wiki/Bangkok/Thonburi", note: "at weekends"}
+    - {value: khlong-lat-mayom-floating-market, source: "https://en.wikivoyage.org/wiki/Bangkok/Thonburi", note: "the weekend tour of one company"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Thonburi", note: "from Tha Chang pier 800 baht for an hour, 1,000 for 90 minutes, 1,200 for two hours; a boat of one's own for two hours, after bargaining, 1,000 to 1,500. The page does not date its prices. One company, Pandan, takes bookings only, daily (https://www.visitthailandtoday.com/activities-tours/bangkok/pandan-small-longtail-boat-tour-reservation-only, updated in September 2026)"}
+  picture: "Bangkok canals Khlongs in the Thon Buri district - panoramio (3).jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Bangkok/Thonburi"
+  - "https://www.visitthailandtoday.com/activities-tours/bangkok/pandan-small-longtail-boat-tour-reservation-only"
+unmodelled:
+  - fact: "Several firms and single boatmen take visitors round the canals of Thonburi, from Tha Chang, Tha Tien, Si Phraya and other piers and from near Wutthakat station"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Thonburi keeps what Bangkok filled in: canals with houses on stilts, small temples and monitor lizards on the banks. A longtail boat goes in from the river by the Bangkok Noi, Mon or Bangkok Yai canal.
+  The great tours stop at the barge museum and a floating market; smaller boats turn into side canals and stop at the Artists' House for a puppet show, or at an orchid farm. On weekdays the "Thonburi Floating Market" of the big tours is a show for visitors.
+  Agree on the price, the time and the stops before stepping in. Wikivoyage warns of a snake farm on some tours, where the animals live in small cages.

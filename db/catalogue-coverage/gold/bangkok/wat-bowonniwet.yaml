@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-bowonniwet
+ids: {wikidata: Q1477699}
+statements:
+  name: Wat Bowonniwet
+  alias: [Wat Bowon, Wat Bowonniwet Vihara, Wat Bowaniwet Wihan Ratchaworawihan, วัดบวรนิเวศวิหาร, วัดบวรนิเวศ]
+  shape: area
+  location: {lat: 13.76033, lon: 100.49986}
+  placed_in: Thailand > Bangkok
+  within:
+    - {value: rattanakosin-island, source: "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์", note: "in Bowon Niwet subdistrict, which the page counts to the outer island"}
+    - {value: banglamphu, source: "https://en.wikipedia.org/wiki/Bang_Lamphu", note: "the quarter reaches into Bowon Niwet subdistrict, and Sip Sam Hang Road opposite the temple is counted to it"}
+  construction:
+    - {from: "1824", until: "1837~", source: "https://de.wikipedia.org/wiki/Wat_Bowonniwet", note: "the ordination hall, the preaching hall and the scripture hall of the viceroy Mahasakti Polsep, who died before the temple was finished (https://th.wikipedia.org/wiki/วัดบวรนิเวศราชวรวิหาร); Rama III finished it, and Mongkut was installed as abbot on 11 January 1837"}
+    - {from: "1836", until: "1851", source: "https://th.wikipedia.org/wiki/วัดบวรนิเวศราชวรวิหาร", note: "Mongkut's works on the ordination hall while he was abbot, years which https://de.wikipedia.org/wiki/Wat_Bowonniwet gives: the front porch with columns of Italian marble and the gables with his crown and sword"}
+    - {from: "1851", until: "1868", source: "https://th.wikipedia.org/wiki/วัดบวรนิเวศราชวรวิหาร", note: "the golden chedi, of which only the base stood when the viceroy died, finished in the reign of Rama IV, whose years https://en.wikipedia.org/wiki/Mongkut gives"}
+    - {until: "1864~", source: "https://th.wikipedia.org/wiki/วัดบวรนิเวศราชวรวิหาร", note: "the hall of Phra Si Satsada, nearly finished when the image was moved in, in 2407 of the Buddhist era"}
+    - {from: "1868", until: "1910", source: "https://de.wikipedia.org/wiki/Wat_Bowonniwet", note: "under Rama V, whose years https://en.wikipedia.org/wiki/Chulalongkorn gives: two houses, the Phra Tamnak Chan, in memory of a daughter, and the Phra Tamnak Lang, for his brother, the later abbot"}
+    - {from: "1914", until: "", source: "https://de.wikipedia.org/wiki/Wat_Bowonniwet", note: "the Phra Tamnak Phet, ordered by Rama VI for the third abbot; the council of the monks' order meets in it"}
+  maker: {value: Khrua In Khong, role: artist, source: "https://en.wikipedia.org/wiki/Wat_Bowonniwet_Vihara", note: "a monk, who painted the murals of the ordination hall and brought in the Western style"}
+  use:
+    - {value: temple, from: "1824", source: "https://en.wikipedia.org/wiki/Wat_Bowonniwet_Vihara", note: "a royal temple of the first class and a centre of the Thammayut order; it has been the residence of four supreme patriarchs (the Thai article)"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road", note: "8:00-17:00 daily, free; 6:30-16:00 by a guide of September 2026 (https://www.visitthailandtoday.com/temples-culture/bangkok/wat-bowonniwetwiharn-ratchaworawiharn), which asks for covered shoulders and knees, a low voice and a discreet camera. Shoes are taken off. No page read says that visitors of other faiths are kept out"}
+  visible: something
+  address: "248 Phra Sumen Road, Phra Nakhon, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Bowonniwet_Vihara"
+  founded: {from: "1824", source: "https://en.wikipedia.org/wiki/Wat_Bowonniwet_Vihara", note: "under Rama III; 1826 by the guide, and Wikivoyage has it built in 1829"}
+  stood: {from: "1830~", source: "https://th.wikipedia.org/wiki/วัดบวรนิเวศราชวรวิหาร", note: "Phra Phuttha Chinnasi was brought and set in the back porch of the ordination hall in about 2373 of the Buddhist era; 1829 by the German article. The temple was finished later, under Rama III"}
+  picture: "Bkkwatboworn05a.jpg"
+  outline: {osm: way/233810865}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Bowonniwet_Vihara"
+  - "https://th.wikipedia.org/wiki/วัดบวรนิเวศราชวรวิหาร"
+  - "https://de.wikipedia.org/wiki/Wat_Bowonniwet"
+  - "https://th.wikipedia.org/wiki/เกาะรัตนโกสินทร์"
+  - "https://en.wikipedia.org/wiki/Bang_Lamphu"
+  - "https://en.wikipedia.org/wiki/Mongkut"
+  - "https://en.wikipedia.org/wiki/Chulalongkorn"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Khao_San_Road"
+  - "https://www.visitthailandtoday.com/temples-culture/bangkok/wat-bowonniwetwiharn-ratchaworawiharn"
+unmodelled:
+  - fact: "The two viharas of Wat Bowonniwet are closed to the public, by the English article, and the stairs to the golden chedi are opened on one day a year, by the German one"
+    class: part-state
+    missing: "which halls of a temple are shut while the rest is open"
+  - fact: "Prince Mongkut, later Rama IV, came to Wat Bowonniwet in 1836, was its first abbot and stayed until he took the throne in 1851"
+    class: person-tie
+    missing: "who lived and worked in a place, and in which years"
+  - fact: "King Bhumibol lived as a monk at Wat Bowonniwet for 15 days in 1956, and King Vajiralongkorn in 1978"
+    class: person-tie
+    missing: "a person's stay at a place, with its date"
+  - fact: "Ashes of Rama VI, of King Bhumibol and of Queen Sirikit lie in the base of Phra Phuttha Chinnasi in Wat Bowonniwet"
+    class: person-tie
+    missing: "whose remains a place holds"
+notes: |
+  A royal temple in Banglamphu, the seat of the Thammayut order that Mongkut founded here as a monk. At first it was called Wat Mai, the new temple (the Thai article).
+  In the T-shaped ordination hall sit two great Buddhas, one before the other: in front Phra Phuttha Chinnasi, of Sukhothai style, brought from Phitsanulok about 1830,
+  and behind it Phra Suwannakhet, from Wat Sa Taphan in Phetchaburi. The English article dates Phra Phuttha Chinnasi to about 1357 and, further down, speaks of a Buddha of the hall cast in 1257.
+  Mongkut, while abbot, had the hall altered: gables with his crown and sword, a porch with columns of Italian marble.
+  The golden chedi is bell-shaped; over its doorways stand an elephant, a lion, an eagle and a horse, for the northern Lan Chang and Lanna, Britain, the United States and France.
+  The Phra Tamnak Panya is older than the temple: Rama II built it in the Grand Palace, and Rama III had it taken down and put up here for Mongkut (the German article). The chedi has been faced with golden mosaic since 1964.
+  In 1915 the neighbouring Wat Rangsi Sutthawat was merged into it. The Buddhist university Mahamakut has its seat here.
+  In October 1976 the former dictator Thanom Kittikachorn came back from exile as a novice and entered this temple; the protests against it ended in the massacre at Thammasat University on 6 October.

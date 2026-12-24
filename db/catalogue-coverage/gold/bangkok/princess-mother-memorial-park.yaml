@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: princess-mother-memorial-park
+ids: {wikidata: Q740984}
+statements:
+  name: Princess Mother Memorial Park
+  alias: [Suan Somdet Ya, Somdet Phra Srinagarindra Memorial Park, สวนสมเด็จย่า]
+  shape: area
+  location: {lat: 13.73667, lon: 100.49944}
+  placed_in: Thailand > Bangkok
+  construction: {from: "1993", until: "1997-01-21", source: "https://en.wikipedia.org/wiki/Princess_Mother_Memorial_Park"}
+  use:
+    - {value: public park, from: "1997-01-21", source: "https://en.wikipedia.org/wiki/Princess_Mother_Memorial_Park"}
+    - {value: museum, from: "1997-01-21", source: "https://en.wikipedia.org/wiki/Princess_Mother_Memorial_Park", note: "two halls on her life and the neighbourhood"}
+  commemorates: {value: Q449433, source: "https://en.wikipedia.org/wiki/Princess_Mother_Memorial_Park", note: "Srinagarindra, the Princess Mother, mother of the kings Rama VIII and Rama IX"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Thonburi", note: "garden 6:00-18:00 daily, museum 8:30-16:30, closed on holidays; free (https://www.visitthailandtoday.com/activities-tours/bangkok/princess-mother-memorial-park, updated in August 2026)"}
+  visible: something
+  address: "Soi Somdet Chao Phraya 3, Khlong San, Bangkok"
+  website: {value: "http://www.theprincessmothermemorialpark.org", source: "https://en.wikipedia.org/wiki/Princess_Mother_Memorial_Park"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Princess_Mother_Memorial_Park"
+  stood: {from: "1997-01-21", source: "https://en.wikipedia.org/wiki/Princess_Mother_Memorial_Park", note: "opened by King Bhumibol"}
+  picture: "Princess Srinagarindra Statue.jpg"
+  outline: {osm: relation/16179381}
+kinds:
+  parks-and-gardens: {type: park}
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Princess_Mother_Memorial_Park"
+  - "https://de.wikipedia.org/wiki/Princess_Mother_Memorial_Park"
+  - "https://th.wikipedia.org/wiki/อุทยานเฉลิมพระเกียรติสมเด็จพระศรีนครินทราบรมราชชนนี"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Thonburi"
+  - "https://www.visitthailandtoday.com/activities-tours/bangkok/princess-mother-memorial-park"
+unmodelled:
+  - fact: "Srinagarindra, the Princess Mother, was born on the ground of the Princess Mother Memorial Park and spent her childhood there, by the Thai article"
+    class: person-tie
+    missing: "the birth and the childhood home of a person at a place"
+notes: |
+  A small shady park of about 6,400 square metres near Wat Anongkharam, where the mother of two kings grew up as a commoner; the German article has her house only near by. King Bhumibol wished for a house like her childhood home; the owners of old buildings near it gave them to him with the ground.
+  A house furnished as she had known hers can be entered; it is a likeness, not the house itself. Two storehouses of the fifth reign are the exhibition halls, and the residence of a master of the royal stores is a gallery of art.
+  Also here are her statue in a pavilion, a long sandstone relief of scenes from her life, an old well, and the ruins of small houses left as they were.

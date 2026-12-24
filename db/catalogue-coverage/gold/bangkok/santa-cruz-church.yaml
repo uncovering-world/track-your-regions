@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santa-cruz-church
+ids: {wikidata: Q19884805}
+statements:
+  name: Santa Cruz Church
+  alias: [Kudi Chin Church, Wat Kudi Chin, โบสถ์ซางตาครู้ส, วัดซางตาครู้ส]
+  shape: point
+  location: {lat: 13.73889, lon: 100.49389}
+  placed_in: Thailand > Bangkok
+  within: {value: kudi-chin, source: "https://en.wikipedia.org/wiki/Santa_Cruz_Church,_Bangkok", note: "\"in the neighbourhood known as Kudi Chin\""}
+  construction: {from: "1913", until: "1916-09-17", source: "https://th.wikipedia.org/wiki/วัดซางตาครู้ส", note: "the third church on the ground; begun in 1913 by the English article"}
+  use: {value: church, from: "1916-09-17", source: "https://th.wikipedia.org/wiki/วัดซางตาครู้ส", note: "Roman Catholic, a parish of the Archdiocese of Bangkok"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Thonburi", note: "a parish church; the page names neither hours nor a price, and none was found on a page that could be read. No page read says who may enter or when mass is said; a guide advises to cover shoulders and knees in the churches here (https://yourthaiguide.com/baan-kudichin-museum-tourist-faq/, February 2026)"}
+  visible: something
+  address: "112 Soi Kudi Chin, Wat Kanlaya, Thon Buri, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Santa_Cruz_Church,_Bangkok"
+  founded: {from: "1770~", source: "https://en.wikipedia.org/wiki/Santa_Cruz_Church,_Bangkok", note: "the first church here, of wood"}
+  stood: {from: "1916-09-17", source: "https://th.wikipedia.org/wiki/วัดซางตาครู้ส", note: "the church of today; the first burnt in 1833 and the second, of 1845, had grown too small and old"}
+  picture: "Santacruise Church, BKK (IV).jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Santa_Cruz_Church,_Bangkok"
+  - "https://th.wikipedia.org/wiki/วัดซางตาครู้ส"
+  - "https://en.wikipedia.org/wiki/Kudi_Chin"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Thonburi"
+  - "https://yourthaiguide.com/baan-kudichin-museum-tourist-faq/"
+unmodelled: []
+notes: |
+  The church of the Portuguese of Bangkok, cream and red, its domed tower facing the river. King Taksin gave the ground to Portuguese Catholics who had fought beside him against the Burmese after the fall of Ayutthaya in 1767.
+  Until Assumption Cathedral was finished in 1821 it was the chief Catholic church of the city and the seat of the Apostolic Vicariate of Siam.
+  The present building is in the style of the Renaissance, on the plan of a Roman cross, with a dome that is likened to that of Florence. No architect is known from the pages read: the Thai infobox names two priests, Father Perros and Father Gulielmo Kinh da Cruz, and its text has the second oversee the works. It was thoroughly repaired in 1996.
+  A wooden pavilion beside it, of about 1910, with gingerbread trimming, was badly damaged on 23 December 2015, when a crane at work on the river path struck it.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wat-kalayanamit
+ids: {wikidata: Q4919979}
+statements:
+  name: Wat Kalayanamit
+  alias: [Wat Kanlayanamit, Wat Kalayanamitr, วัดกัลยาณมิตร, วัดกัลยาณมิตรวรมหาวิหาร]
+  shape: area
+  location: {lat: 13.73994, lon: 100.49123}
+  placed_in: Thailand > Bangkok
+  within: {value: kudi-chin, source: "https://en.wikipedia.org/wiki/Kudi_Chin", note: "\"the wider neighbourhood also includes the areas around Wat Kanlayanamit\""}
+  construction:
+    - {until: "1835~", source: "https://th.wikipedia.org/wiki/วัดกัลยาณมิตรวรมหาวิหาร", note: "the ordination hall, on the ground of the founder's house, about 2378 of the Buddhist era"}
+    - {from: "1837-05-18", until: "", source: "https://th.wikipedia.org/wiki/วัดกัลยาณมิตรวรมหาวิหาร", note: "the great wihan and the Buddha in it, begun by Rama III himself that day; no page read gives its end"}
+    - {until: "1864~", source: "https://th.wikipedia.org/wiki/วัดกัลยาณมิตรวรมหาวิหาร", note: "the marble chedi with the ashes of the founder, built by Chaophraya Rattanabodin (Rot), in 2407 of the Buddhist era"}
+    - {until: "1865~", source: "https://th.wikipedia.org/wiki/วัดกัลยาณมิตรวรมหาวิหาร", note: "the scripture hall of Rama IV, in place of an older one"}
+  use: {value: temple, from: "1825", source: "https://en.wikipedia.org/wiki/Wat_Kanlayanamit", note: "royal, of the second class"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Thonburi", note: "the page names neither hours nor a price, and none was found on a page that could be read. Shoulders and knees covered, shoes off before any hall, as at every temple of the city (https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide). No page read says that visitors of other faiths are kept out"}
+  visible: something
+  address: "371 Soi Arun Amarin 6, Wat Kanlaya, Thon Buri, Bangkok"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wat_Kanlayanamit"
+  founded: {from: "1825", source: "https://en.wikipedia.org/wiki/Wat_Kanlayanamit", note: "by a nobleman of Chinese descent, Chaophraya Nikonbodin, on the ground of his own house"}
+  stood: {from: "1835~", source: "https://th.wikipedia.org/wiki/วัดกัลยาณมิตรวรมหาวิหาร", note: "the ordination hall, the first building a page dates; the great wihan was begun in 1837"}
+  picture: "(2022) วัดกัลยาณมิตรวรมหาวิหาร เขตธนบุรี กรุงเทพมหานคร (6).jpg"
+  outline: {osm: way/342355805}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Wat_Kanlayanamit"
+  - "https://th.wikipedia.org/wiki/วัดกัลยาณมิตรวรมหาวิหาร"
+  - "https://en.wikipedia.org/wiki/Kudi_Chin"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Thonburi"
+  - "https://www.inyourpocket.com/thailand/bangkok/articles/bangkoks-temples-a-practical-guide"
+unmodelled: []
+notes: |
+  A temple at the mouth of the Bangkok Yai canal, dear above all to Thais of Chinese descent. Its wihan, held to be the tallest of its kind in the city, was built round one great seated Buddha, Luang Pho To,
+  11.75 m wide and 15.45 m high. The Chinese call him Sam Po Kong. Rama III wished the new capital to have a great Buddha outside its walls, as Ayutthaya had at Wat Phanan Choeng.
+  The ordination hall has gables of brick and stucco in the Chinese taste, and holds a rare Buddha seated with an elephant and a monkey at his feet. Its walls show the life of people of the third reign.
+  Before the wihan, in a new belfry, hangs what is held to be the largest bell in Thailand.

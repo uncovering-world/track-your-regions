@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: thewet-flower-market
+statements:
+  name: Thewet Flower Market
+  alias: [Thewet Market, Thewes flower market, Thewet plant market, ตลาดเทเวศร์]
+  shape: point
+  location: {value: {lat: 13.76962, lon: 100.50373}, source: "https://www.wikidata.org/wiki/Q50253522", note: "the Thewet Naruemit Bridge, where Samsen Road crosses the canal and the row of stalls begins; no page read gives the market's own point"}
+  placed_in: Thailand > Bangkok
+  use: {value: market of plants and flowers, source: "https://en.wikivoyage.org/wiki/Bangkok/Dusit"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Bangkok/Dusit", note: "8:00-18:00 daily, free to walk through. No page of 2025 or 2026 on it was found to read"}
+  visible: something
+  address: "Krung Kasem Road, before the Thewet pier, Bangkok"
+  stood: true
+  picture: {rule: "The stalls of plants and pots along the canal of Phadung Krung Kasem at Thewet", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Bangkok/Dusit"
+  - "https://www.bangkokpost.com/life/social-and-lifestyle/376590/visiting-thewet-forgotten-delights"
+  - "https://www.penang-traveltips.com/thailand/bangkok/thewet-flower-market.htm"
+  - "https://www.wikidata.org/wiki/Q50253522"
+unmodelled: []
+notes: |
+  A row of about 20 shops of garden plants, earthen pots, seeds and tools on the bank of the Phadung Krung Kasem canal, from Samsen Road to near the Thewet pier. People come for a rose bush or a desert rose, not for cut flowers:
+  those are sold at Pak Khlong Talat.
+  No page read dates the market; one seller had been there since 1976 (Bangkok Post).
+  A writer of the Bangkok Post found it quiet and past its best in October 2013, since the plant sellers of Chatuchak draw the crowd on Wednesdays and Thursdays. The old customers kept to it for its small size and low prices.

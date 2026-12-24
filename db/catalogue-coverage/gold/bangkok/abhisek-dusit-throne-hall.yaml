@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: abhisek-dusit-throne-hall
+ids: {wikidata: Q7475804}
+statements:
+  name: Abhisek Dusit Throne Hall
+  alias: [Thai Handicraft Museum, พระที่นั่งอภิเศกดุสิต]
+  shape: point
+  location: {lat: 13.77361, lon: 100.51306}
+  placed_in: Thailand > Bangkok
+  part_of: {value: dusit-palace, role: feature, source: "https://en.wikipedia.org/wiki/Abhisek_Dusit_Throne_Hall", note: "\"located within Dusit Palace\", east of Vimanmek"}
+  construction: {from: "1903", until: "1904-04-16", source: "https://th.wikipedia.org/wiki/พระที่นั่งอภิเศกดุสิต", note: "the last day is that of its inauguration"}
+  maker: {value: Mario Tamagno, role: architect, source: "https://en.wikipedia.org/wiki/Abhisek_Dusit_Throne_Hall"}
+  use:
+    - {value: throne hall and banqueting hall, from: "1904-04-16", until: "", source: "https://en.wikipedia.org/wiki/Abhisek_Dusit_Throne_Hall", note: "for state occasions such as the reception of ambassadors"}
+    - {value: museum, from: "1993-01-20", until: "2017~", source: "https://th.wikipedia.org/wiki/พระที่นั่งอภิเศกดุสิต", note: "of handicrafts by members of Queen Sirikit's SUPPORT foundation; the end by https://de.wikipedia.org/wiki/Dusit-Palast, which has the palace's buildings used as museums until 2016 or 2017"}
+  access: {value: none, source: "https://en.wikivoyage.org/wiki/Bangkok/Dusit", note: "the whole palace is \"PERMANENTLY CLOSED!\" (listing of 16 December 2025). The English article on the hall still speaks of the museum as open"}
+  closure: {from: "2016~", source: "https://de.wikipedia.org/wiki/Dusit-Palast", note: "with the other museums of the palace, after 2016; no page read gives the hall's own day"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Abhisek_Dusit_Throne_Hall"
+  stood: {from: "1904-04-16", source: "https://th.wikipedia.org/wiki/พระที่นั่งอภิเศกดุสิต", note: "inaugurated"}
+  picture: "Abhisek Dusit Throne Hall.jpg"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Abhisek_Dusit_Throne_Hall"
+  - "https://th.wikipedia.org/wiki/พระที่นั่งอภิเศกดุสิต"
+  - "https://de.wikipedia.org/wiki/Dusit-Palast"
+  - "https://en.wikivoyage.org/wiki/Bangkok/Dusit"
+unmodelled: []
+notes: |
+  A hall of one storey with porches of fretted wood in the Moorish manner and stained glass, a fine example of the gingerbread style of the reign of Rama V.
+  He had it built after his first journey to Europe, as a throne hall and banqueting hall for the new palace.
+  The museum showed weaving, mudmee silk, wood carving and ceramics. The Thai infobox has the hall restored in 1982 and in 2018, and the article says that it is now the home of a lady of the court.

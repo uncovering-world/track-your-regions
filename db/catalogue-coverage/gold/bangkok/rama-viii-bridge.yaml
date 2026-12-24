@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rama-viii-bridge
+ids: {wikidata: Q1092231}
+statements:
+  name: Rama VIII Bridge
+  alias: [Saphan Phra Ram Paet, สะพานพระราม 8]
+  shape: point
+  location: {lat: 13.76917, lon: 100.49681}
+  length_km: {value: 0.475, source: "https://en.wikipedia.org/wiki/Rama_VIII_Bridge"}
+  placed_in: Thailand > Bangkok
+  construction: {from: "1999", until: "2002", source: "https://en.wikipedia.org/wiki/Rama_VIII_Bridge", note: "the Thai article has the works begin on 26 August 1998"}
+  maker:
+    - {value: Buckland & Taylor, role: designer, source: "https://en.wikipedia.org/wiki/Rama_VIII_Bridge", note: "Don Bergman was its chief engineer for the design"}
+    - {value: Yee Associates, role: architect, source: "https://en.wikipedia.org/wiki/Rama_VIII_Bridge"}
+    - {value: PPD Construction, role: designer, source: "https://en.wikipedia.org/wiki/Rama_VIII_Bridge", note: "the viaducts"}
+    - {value: China State Construction Engineering Corporation, role: builder, source: "https://en.wikipedia.org/wiki/Rama_VIII_Bridge"}
+  use: {value: road bridge, from: "2002-05-07", source: "https://en.wikipedia.org/wiki/Rama_VIII_Bridge"}
+  commemorates: {value: Q248893, source: "https://en.wikipedia.org/wiki/Rama_VIII_Bridge", note: "King Ananda Mahidol, Rama VIII; it was inaugurated on his birthday"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Rama_VIII_Bridge", note: "a public road, with shared ways for walkers and cyclists along both sides"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rama_VIII_Bridge"
+  stood: {from: "2002-05-07", source: "https://en.wikipedia.org/wiki/Rama_VIII_Bridge", note: "opened to traffic; inaugurated by King Bhumibol on 20 September 2002"}
+  picture: "Rama VIII Bridge at night.jpg"
+  outline: {osm: way/965040447}
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - "https://en.wikipedia.org/wiki/Rama_VIII_Bridge"
+  - "https://th.wikipedia.org/wiki/สะพานพระราม_8"
+unmodelled:
+  - fact: "The glass observation deck on the pylon of the Rama VIII Bridge, reached by a lift inside it, is not open to the public, by the English article"
+    class: part-state
+    missing: "which part of a place is shut while the rest is open"
+notes: |
+  A cable-stayed bridge over the Chao Phraya, hung from a single pylon of 160 m on the Thonburi bank, so that nothing stands in the river: an upturned Y with 84 gold-sheathed cables. The main span is 300 m.
+  When finished it was one of the largest asymmetrical cable-stayed bridges in the world. It was built, at the king's wish, to take traffic off the Phra Pinklao Bridge.
+  Mott MacDonald and two Thai firms made the preliminary designs. The tender of 1996 was halted by the crisis of 1997 and taken up in 1998. BBR Systems made and set the cables.
+  Under the pylon is a public park with a statue of Ananda Mahidol, unveiled on 9 June 2012, three times life size by the Thai article.
+  A table in the Thai article names Sino-Thai Engineering as builder and a length of 662 m, against its own text and the English article.
+  The bridge is on the back of the 20-baht notes of series 15. In September 2017 damage to its cables was reported and repairs were announced.
