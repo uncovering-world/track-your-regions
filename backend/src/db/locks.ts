@@ -76,15 +76,20 @@
  *   (`standingIn`). The object lock holds off another curator's act and the
  *   keys another writer's placement (`refresh_place_regions()`), so the standing a row
  *   records as `before` is the one its write replaces (#863).
- * - `assignExperiencesToRegions` — the admin's full rebuild of a world view —
- *   takes no object lock and reaches no point row: it shares every view's tree
- *   first (`VIEW_TREE_LOCK` below), then takes every place's keys
+ * - `assignExperiencesToRegions` — the full rebuild of a world view, an
+ *   admin's or the backend's own after a change of its regions — takes no
+ *   object lock and reaches no point row: it shares every view's tree first
+ *   (`VIEW_TREE_LOCK` below), then deletes the marks of the view's changes it
+ *   sees (`region_change_marks`, ADR-0323), then takes every place's keys
  *   (`refresh_place_shape_regions()` calls `lock_place_regions()`), then
  *   writes where their ground lies (`experience_shape_regions`, which only
  *   placement writes, ADR-0207) and their `experience_regions` rows
  *   (`refresh_place_regions()`), in one transaction (#1152), seconds on the
  *   largest world view. Its reach into `experiences` is a key share,
- *   compatible with the mode below.
+ *   compatible with the mode below. A write of a region only ever adds a mark,
+ *   so it waits for no rebuild and no other writer over it; the one other
+ *   statement that deletes them, a world view's deletion, holds that view's
+ *   tree alone, so it and the rebuild take turns before either has a mark.
  * - `settle_place_ground()` runs the same two statements at the commit of any
  *   write that moved a place, wrote a hand placement, closed or opened a
  *   region, or changed a world view's tree (#3351, `db/init/19-derived-at-commit.sql`), over the places it

@@ -2,7 +2,8 @@
  * What the backend writes as it boots, and the timers that keep writing
  * (#2966): the closers of what a previous process left running, the mark
  * that the review queue's kept admin keys are stale (ADR-0262), the
- * near-places pairing's drain, the component search over a new Wikidata copy
+ * near-places pairing's drain, the placement of the world views whose regions
+ * changed (#494), the component search over a new Wikidata copy
  * (#3138), the admin promotion, the standing sweep, the token cleanup and the
  * erasure of the accounts whose 14 days have passed (#1176). A read-only preview of a branch starts none of them
  * (`isReadOnlyPreview`): against the dev stack's database, a second process
@@ -84,6 +85,12 @@ export async function startBootWriters(pool: Pool, env: NodeJS.ProcessEnv = proc
   };
   void drainAndSay();
   repeat(drainAndSay, PAIRING_DRAIN_MS);
+
+  // The places of a world view whose regions changed are placed again once its
+  // outlines stand (ADR-0323). Not awaited, and it logs its own failures.
+  const { REGION_CHANGES_EVERY_MS, placeChangedWorldViews } = await import('./services/sync/regionChangePlacement.js');
+  void placeChangedWorldViews();
+  repeat(placeChangedWorldViews, REGION_CHANGES_EVERY_MS);
 
   // A new Wikidata copy the dump worker swapped in is searched for the
   // components still without an item, once a copy (#3138). Not awaited, and

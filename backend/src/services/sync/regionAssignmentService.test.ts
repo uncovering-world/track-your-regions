@@ -29,7 +29,7 @@ vi.mock('../../db/index.js', () => ({
 import { pool } from '../../db/index.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
 import {
-  assignExperiencesToRegions, cancelAssignment, getAssignmentStatus,
+  assignExperiencesToRegions, cancelAssignment, getAssignmentStatus, joinAssignment,
   regionsHoldingPoints,
 } from './regionAssignmentService.js';
 import { madeOfSql } from '../../db/placeWholes.js';
@@ -65,6 +65,29 @@ describe('assignExperiencesToRegions', () => {
     vi.spyOn(console, 'log').mockImplementation(() => {});
   });
 
+  it('leaves nothing where its own question says no, and places now where an admin pressed meanwhile', async () => {
+    const own = async (press: () => void) => {
+      const { client, statements } = fakeClient();
+      mockedConnect.mockResolvedValue(client);
+      await assignExperiencesToRegions(4343, undefined, async () => { press(); return false; });
+      return statements.some(sql => /refresh_place_regions/.test(sql));
+    };
+    expect(joinAssignment(4343)).toBe(false);
+    expect(await own(() => {})).toBe(false);
+    expect(getAssignmentStatus(4343)).toBeNull();
+
+    expect(await own(() => { expect(joinAssignment(4343)).toBe(true); })).toBe(true);
+    expect(getAssignmentStatus(4343)?.status).toBe('complete');
+  });
+
+  it('starts a run of its own for a press while a run that is not due rolls back', async () => {
+    let joined: boolean | undefined;
+    const { client } = fakeClient(sql => { if (sql === 'ROLLBACK') joined = joinAssignment(4344); });
+    mockedConnect.mockResolvedValue(client);
+    await assignExperiencesToRegions(4344, undefined, async () => false);
+    expect(joined).toBe(false);
+  });
+
   it('narrows a source\'s rebuild to the places it has a membership on, and their parts', async () => {
     // Never the place's own source_id, which names only the source that first
     // brought the row (ADR-0084).
@@ -78,6 +101,8 @@ describe('assignExperiencesToRegions', () => {
     expect(ground?.sql).toContain(`refresh_place_shape_regions(${places}, $1)`);
     expect(ground?.params).toEqual([4242, 7]);
     expect(calls.find(c => /refresh_place_regions/.test(c.sql))?.sql).toContain(`refresh_place_regions(${places}, $1)`);
+    // One source's places are not the view's: a change of its regions still waits.
+    expect(calls.some(c => /region_change_marks/.test(c.sql))).toBe(false);
   });
 
   it('places and writes in one transaction on one client, and stamps the world view inside it', async () => {
@@ -98,6 +123,9 @@ describe('assignExperiencesToRegions', () => {
     expect(statements.map(s => s.trim().split(/\s+/).slice(0, 3).join(' '))).toEqual([
       'BEGIN',
       'SELECT share_view_trees()',
+      // The changes of regions it answers are read before the first outline (ADR-0323).
+      'SELECT id FROM',
+      'DELETE FROM region_change_marks',
       'SELECT refresh_place_shape_regions(NULL, $1)',
       'SELECT refresh_place_named_regions(NULL) AS',
       'SELECT refresh_place_regions(NULL, $1)',
@@ -179,7 +207,7 @@ describe('assignExperiencesToRegions', () => {
       status: 'cancelled', statusMessage: 'Cancelled; the assignments from before stand.',
     });
     expect(statements.map(head)).toEqual([
-      'BEGIN', 'SELECT share_view_trees()', 'SELECT refresh_place_shape_regions(NULL,',
+      'BEGIN', 'SELECT share_view_trees()', 'SELECT id', 'DELETE FROM', 'SELECT refresh_place_shape_regions(NULL,',
       'SELECT refresh_place_named_regions(NULL)', 'ROLLBACK',
     ]);
     // The panel says the press was taken while the step in flight ends (#1356).
