@@ -1,5 +1,5 @@
 /**
- * Which kind of place the world map draws (#910), top left on the map until a region is chosen.
+ * Which kind of place the world map draws (#910), or that it draws none (#3101), top left on the map until a region is chosen.
  *
  * The count beside a kind is of its **places** as the catalogue counts them everywhere (`GET
  * /api/experiences/kinds`); the map draws a serial site at each of its parts, so it shows more pins.
@@ -17,7 +17,7 @@ import type { WorldLayerState } from './useWorldLayer';
  */
 const CHROME_BOTTOM_VAR = '--tyr-map-chrome-bottom';
 
-export function WorldLayerControls({ world: { kinds, kindId, setKind } }: { world: WorldLayerState }) {
+export function WorldLayerControls({ world: { kinds, kindId, setKind, hidden, hide } }: { world: WorldLayerState }) {
   const control = useRef<HTMLDivElement>(null);
   const isDrawn = kinds.length > 0;
 
@@ -43,13 +43,14 @@ export function WorldLayerControls({ world: { kinds, kindId, setKind } }: { worl
   return (
     <Box ref={control} role="group" aria-label="Places on the map" sx={{ position: 'absolute', top: 16, left: 16, zIndex: 2 }}>
       <ChoiceMenu
-        label={kinds.find(kind => kind.id === kindId)?.name ?? 'All kinds of places'}
+        label={hidden ? 'No places' : kinds.find(kind => kind.id === kindId)?.name ?? 'All kinds of places'}
         options={[
-          { key: 'all', label: 'All kinds of places', on: kindId === null, pick: () => setKind(null) },
+          { key: 'all', label: 'All kinds of places', on: kindId === null && !hidden, pick: () => setKind(null) },
           ...kinds.map(kind => ({
             key: String(kind.id), label: kind.name, count: Number(kind.experience_count), on: kind.id === kindId, pick: () => setKind(kind.id),
           })),
         ]}
+        last={{ key: 'none', label: 'No places', on: hidden, pick: hide }}
         sx={{ bgcolor: mapOverlaySurface(0.95), '&:hover': { bgcolor: 'background.paper' } }}
       />
     </Box>

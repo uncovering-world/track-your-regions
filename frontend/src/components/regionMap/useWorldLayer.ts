@@ -12,20 +12,48 @@
  * id in an address does — silently, once the kinds have answered, and only then:
  * an empty list is what stands in while the read is in flight, and treating it
  * as an answer would spend a shared link on a hiccup.
+ *
+ * **No places is a choice too** (#3101), so the visited regions can be read
+ * without the heat over them. It is kept in this browser and not in the address:
+ * it says how this traveller reads their own map. An address that names a kind
+ * shows it whatever is kept, so a shared link still opens on what it names.
  */
 
-import { useCallback, useEffect, useMemo } from 'react';
+import { startTransition, useCallback, useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigation } from '../../hooks/useNavigation';
 import { useAppAddress } from '../../hooks/useAppAddress';
 import { fetchExperienceKinds, type ExperienceKind } from '../../api/experiences';
 import { queryKeys } from '../../api/queryKeys';
 
+const STORAGE_KEY = 'tyr.worldPlaces';
+
+function storedHidden(): boolean {
+  try {
+    return localStorage.getItem(STORAGE_KEY) === 'hidden';
+  } catch {
+    return false;
+  }
+}
+
+function storeHidden(hidden: boolean): void {
+  try {
+    if (hidden) localStorage.setItem(STORAGE_KEY, 'hidden');
+    else localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Storage refused: the choice lasts this page.
+  }
+}
+
 export interface WorldLayerState {
-  /** Whether the map draws the catalogue's points instead of a region's markers. */
+  /** Whether the map stands on the whole world, where the catalogue's points are drawn instead of a region's markers. */
   active: boolean;
+  /** The traveller chose to see no places there. */
+  hidden: boolean;
+  hide: () => void;
   /** The kind on the map, or null for every kind at once. */
   kindId: number | null;
+  /** Show one kind, or every one; either brings hidden places back. */
   setKind: (kindId: number | null) => void;
   kinds: ExperienceKind[];
   /** The kind's own name, for the hover card; a point carries only the id. */
@@ -69,8 +97,22 @@ export function useWorldLayer(): WorldLayerState {
   // catalogue across the one screen this layer is measured on.
   const kindId = !kindsAnswered || addressKindId === null || known ? addressKindId : null;
 
+  const [keptHidden, setKeptHidden] = useState(storedHidden);
+  const hidden = keptHidden && kindId === null;
+
   const setKind = useCallback((next: number | null) => {
-    go(current => ({ ...current, kindId: next }));
+    storeHidden(false);
+    // In the router's own transition, so no render shows the places before the kind reaches the address:
+    // it would read every kind's places first, to throw them away.
+    startTransition(() => {
+      setKeptHidden(false);
+      go(current => ({ ...current, kindId: next }));
+    });
+  }, [go]);
+  const hide = useCallback(() => {
+    storeHidden(true);
+    setKeptHidden(true);
+    go(current => (current.kindId === null ? null : { ...current, kindId: null }));
   }, [go]);
 
   // A kind nobody knows leaves the address, in place: the visitor did not ask
@@ -87,7 +129,7 @@ export function useWorldLayer(): WorldLayerState {
   );
 
   return useMemo(
-    () => ({ active, kindId, setKind, kinds, kindNameOf }),
-    [active, kindId, setKind, kinds, kindNameOf],
+    () => ({ active, hidden, hide, kindId, setKind, kinds, kindNameOf }),
+    [active, hidden, hide, kindId, setKind, kinds, kindNameOf],
   );
 }

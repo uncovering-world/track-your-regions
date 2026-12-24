@@ -463,7 +463,13 @@ spot in the heat and at city zoom its three places, each its own pin.
 **Which kind is on the map is in the address** (`?kind=`, [addresses.md](addresses.md)), so a
 link to the world map of Archaeology opens on Archaeology. The control is
 `WorldLayerControls`, one menu at the top left (`ChoiceMenu`): *All kinds of places*, then each kind with how
-many places the catalogue holds of it.
+many places the catalogue holds of it, and *No places* under them.
+
+**No places leaves the regions alone on the map** (#3101), so the visited ones read without the heat
+over them, and the points are not read at all. The choice is kept in this browser (`tyr.worldPlaces`)
+and not in the address, since it says how one traveller reads their own map; an address that names a
+kind shows that kind whatever is kept. Inside a region the panel's tab is the same choice: *Regions*
+draws the regions, *Places* the places.
 
 **A click is a way in rather than a selection**, because there is no list to select into. It
 asks the object's own read which regions will hold it and opens it at the smallest one in the
