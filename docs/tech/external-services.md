@@ -176,7 +176,8 @@ and is switched off in June 2027, and its hostname does not move over.
   - Commons: `sync/imageCredit.ts` (`extmetadata`, 50 titles a call; a run asks through
     `sync/commonsCredits.ts`, about the pictures it has no answer for and at most 250 answers older than
     90 days, [ADR-0303](../decisions/0303-a-run-asks-an-outside-service-only-what-was-not-read-before.md); a run of Famous
-    people's places asks so about its people's portraits too, ADR-0313), `sync/visit/commonsPhotos.ts`
+    people's places asks so about its people's portraits too, ADR-0313, and a curator who chooses a portrait about that
+    one file, once and briefly, where no answer is kept, ADR-0316), `sync/visit/commonsPhotos.ts`
     (one category a place, each answer kept two years, what a run's fifty requests leave out read by the next),
     `pictureClass/pictureClasses.ts`, `sync/commonsNearby.ts`, `worldViewImport/geoshapeCache.ts`
     (a Commons `.map` file) and `services/pictureFetch.ts`.
