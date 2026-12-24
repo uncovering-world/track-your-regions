@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ghapama
+ids: {wikidata: Q3104777}
+statements:
+  name: Ghapama
+  alias: [Ղափամա]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Ghapama"}
+  held_at:
+    - {value: lavash-restaurant, source: "https://www.advantour.com/armenia/yerevan.htm"}
+    - {value: tavern-yerevan, source: "https://hyurservice.com/en/armenia-travel-blog/where-to-eat-in-yerevan", note: "that of Erzurum, with beef, vegetables and beans"}
+  season_rule: {value: "In autumn, when the pumpkins are ripe, and at New Year, Christmas and Easter", source: "https://en.wikipedia.org/wiki/Ghapama"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ghapama"
+  picture: {value: "Ghapama.jpg", note: "in November 2020"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ghapama"
+  - "https://hy.wikipedia.org/wiki/Ղափամա"
+  - "https://absolutearmenia.com/cucina-armena/"
+  - "https://hyurservice.com/en/armenia-travel-blog/armenian-cuisine-traditional-dishes-to-try"
+  - "https://hyurservice.com/en/armenia-travel-blog/where-to-eat-in-yerevan"
+  - "https://www.advantour.com/armenia/yerevan.htm"
+unmodelled:
+  - fact: "Ghapama is a dish of all Armenia that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  A whole pumpkin filled with rice, dried apricots, plums and raisins, nuts, butter and honey, baked until it is soft and cut in slices at the table. Some fill it with lamb or chicken. It is a dish of the harvest and of feasts: New Year, Christmas and weddings.
+  A song praises it, "Hey Jan Ghapama", known from the singer Harout Pamboukjian. The song is sung while the pumpkin is cut.

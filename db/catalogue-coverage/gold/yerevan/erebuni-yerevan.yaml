@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: erebuni-yerevan
+statements:
+  name: Erebuni-Yerevan
+  alias: [Yerevan Day, "Yerevan's Birthday", Էրեբունի-Երևան]
+  shape: none
+  placed_in: Armenia > Yerevan
+  held_at:
+    - {value: victory-park, source: "https://armenpress.am/en/article/1262470", note: "the fireworks that ended the feast of 2026"}
+    - {value: republic-square, source: "https://www.yerevan.am/en/news/siraharvelow-k-aghak-erebowni-erewan-2807/", note: "the closing concert of 2025, as announced"}
+  season: {value: "held:10-08/10-14", source: "https://en.wikivoyage.org/wiki/Yerevan", note: "one Saturday between these days, and often the day beside it"}
+  season_rule: {value: "The second Saturday of October", source: "https://en.wikivoyage.org/wiki/Yerevan", note: "usually, by the guide; in 2025 the closing day was a Sunday, the 12th"}
+  occurrence: {from: "2026-10-09", until: "2026-10-10", source: "https://armenpress.am/en/article/1262470", note: "written on the second day, while it was going on"}
+  access: {value: open, source: "https://armenpress.am/en/article/1262470", note: "concerts and feasts in the districts of the city in 2026"}
+  website: "https://www.yerevan.am/en/erebuni-yerevan/"
+  picture: {value: "Erebuni-Yerevan-2794, Northern Avenue, 2012 08.jpg", note: "a clown on Northern Avenue on 14 October 2012"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://armenpress.am/en/article/1262470"
+  - "https://www.yerevan.am/en/erebuni-yerevan/"
+  - "https://www.yerevan.am/en/news/siraharvelow-k-aghak-erebowni-erewan-2807/"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+unmodelled:
+  - fact: "Erebuni-Yerevan was first held in October 1968, for the city's 2750 years"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "Erebuni-Yerevan is held on stages in all the districts of the city"
+    class: one-of-many-places
+    missing: "a feast held at an open set of places, of which held_at names only those with a file"
+notes: |
+  The city's birthday. Its years are counted from 782 BC, when King Argishti I founded the fortress of Erebuni, and the count is part of the name: 2026 was Erebuni-Yerevan 2808. The centre is closed to cars, and there are stages for folk music, jazz, rock and theatre; it ends with fireworks.
+  The first was in October 1968, for 2750 years, and lasted about a week. A choir of 2750 sang the hymn Erebuni-Yerevan for the first time, a park with 2750 fountains was opened, and so was the museum at the foot of the hill Arin Berd.

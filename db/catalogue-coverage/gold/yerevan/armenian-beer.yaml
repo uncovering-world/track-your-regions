@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: armenian-beer
+statements:
+  name: Armenian beer
+  alias: [Հայկական գարեջուր]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Beer_in_Armenia"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beer_in_Armenia"
+  picture: {value: "Kilikia, pale lager beer from Yerevan Beer Brewery, Armenia.jpg", note: "in September 2018"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beer_in_Armenia"
+  - "https://en.wikipedia.org/wiki/Armenian_cuisine"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://www.yerevan.am/en/festivals-of-yerevan/"
+unmodelled:
+  - fact: "Armenian beer is a drink of all Armenia that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  Kilikia from Yerevan, Kotayk, and Gyumri from Gyumri. Most restaurants sell plain pilsners, by Wikivoyage, and a few houses brew their own. Dargett has brewed craft beer in Yerevan since 2016.
+  Xenophon wrote in the 5th century BC of a strong barley wine drunk through reeds from a jar in an Armenian village. The first brewery of modern times opened in 1892 in the Hrazdan gorge. The Yerevan Beer Fest has been held in August by Swan Lake since 2014; the city's page calls it Beer Days too and says that it has grown every year since 2021.

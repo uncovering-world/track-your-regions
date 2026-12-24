@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: byorek
+ids: {wikidata: Q8196212}
+statements:
+  name: Byorek
+  alias: [Բյորեկ, Borek, Panirov byorek]
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Börek", note: "a whole class of dishes, by shape, filling and region"}
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Börek", note: "as byorek, often a triangle"}
+    - {value: Israel, source: "https://en.wikipedia.org/wiki/Börek", note: "as burekas, brought by Sephardic Jews"}
+    - {value: Greece, source: "https://en.wikipedia.org/wiki/Börek", note: "as boureki"}
+    - {value: Cyprus, source: "https://en.wikipedia.org/wiki/Börek", note: "as poureki"}
+    - {value: Albania, source: "https://en.wikipedia.org/wiki/Börek", note: "as byrek"}
+    - {value: Kosovo, source: "https://en.wikipedia.org/wiki/Börek", note: "also called pite"}
+    - {value: Bosnia and Herzegovina, source: "https://en.wikipedia.org/wiki/Börek", note: "a spiral filled with meat"}
+    - {value: Serbia, source: "https://en.wikipedia.org/wiki/Börek", note: "round; Niš holds a burek festival"}
+    - {value: Montenegro, source: "https://en.wikipedia.org/wiki/Börek", note: "in layers"}
+    - {value: North Macedonia, source: "https://en.wikipedia.org/wiki/Börek", note: "in layers"}
+    - {value: Croatia, source: "https://en.wikipedia.org/wiki/Börek", note: "in layers"}
+    - {value: Slovenia, source: "https://en.wikipedia.org/wiki/Börek", note: "in layers; a fast food of students"}
+    - {value: Hungary, source: "https://en.wikipedia.org/wiki/Börek", note: "in layers"}
+    - {value: Bulgaria, source: "https://en.wikipedia.org/wiki/Börek", note: "as byurek, with cheese and eggs"}
+    - {value: Romania, source: "https://en.wikipedia.org/wiki/Börek", note: "rolled into a spiral"}
+    - {value: Moldova, source: "https://en.wikipedia.org/wiki/Börek", note: "rolled into a spiral"}
+    - {value: Algeria, source: "https://en.wikipedia.org/wiki/Börek", note: "as bourek, a roll served on Ramadan evenings"}
+    - {value: Tunisia, source: "https://en.wikipedia.org/wiki/Börek", note: "as brik, fried with a whole egg inside"}
+    - {value: Libya, source: "https://en.wikipedia.org/wiki/Börek", note: "as brik"}
+    - {value: Saudi Arabia, source: "https://en.wikipedia.org/wiki/Börek", note: "in the Hejaz, during Ramadan"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Börek"
+  picture: {value: "Armenian (cheese) beurek, April 2020 (cropped).jpg", note: "with cheese, in April 2020"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Börek"
+  - "https://hy.wikipedia.org/wiki/Բյորեկ"
+  - "https://en.wikipedia.org/wiki/Armenian_cuisine"
+unmodelled:
+  - fact: "Byorek is a dish of Armenia and other countries that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  Thin dough folded round cheese with herbs, minced meat or spinach, and baked or fried, mostly in triangles. The cheese one is the most common in homes and bakeries. Su byorek is boiled sheets of dough in layers, like a lasagne.
+  Eastern Armenians call the cheese one khachapuri, the name of the Georgian bread.

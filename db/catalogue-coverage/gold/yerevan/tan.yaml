@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tan
+statements:
+  name: Tan
+  alias: [Թան, Tahn]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://hy.wikipedia.org/wiki/Թան_(ըմպելիք)", note: "of matsun"}
+  wikipedia_url: "https://hy.wikipedia.org/wiki/Թան_(ըմպելիք)"
+  picture: {value: "Armenian tan.jpg", note: "bottles in a shop in April 2017"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://hy.wikipedia.org/wiki/Թան_(ըմպելիք)"
+  - "https://ru.wikipedia.org/wiki/Тан_(напиток)"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://en.wikipedia.org/wiki/Armenian_cuisine"
+unmodelled:
+  - fact: "Tan is a drink of all Armenia that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  Matsun beaten with water and salt, sometimes with cucumber, mint or parsley. It takes getting used to, by Wikivoyage, and is very refreshing; the bottled one can be fizzy.
+  Turkey's ayran and Iran's doogh are close to it.

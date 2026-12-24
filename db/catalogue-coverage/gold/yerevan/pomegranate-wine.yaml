@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pomegranate-wine
+ids: {wikidata: Q107246707}
+statements:
+  name: Pomegranate wine
+  alias: [Նռան գինի, Nran gini]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Armenian_wine"}
+  picture: {rule: "a bottle or a glass of Armenian pomegranate wine", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Armenian_wine"
+  - "https://en.wikipedia.org/wiki/Armenian_cuisine"
+  - "https://en.wikivoyage.org/wiki/Armenia"
+unmodelled:
+  - fact: "Pomegranate wine is a drink of all Armenia that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  Wine made of pomegranates in place of grapes, at times fortified. The winery of Ijevan in Tavush is known for it, and several houses of Vayots Dzor make it too; wines of apricot and quince stand beside it.

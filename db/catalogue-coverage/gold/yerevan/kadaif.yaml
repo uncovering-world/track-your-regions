@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kadaif
+ids: {wikidata: Q14552200}
+statements:
+  name: Kadaif
+  alias: [Ghadaif, Kadayif, Kataifi]
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Kadayif", note: "as tel kadayıf"}
+    - {value: Armenia, source: "https://en.wikivoyage.org/wiki/Armenia", note: "as ghataif, with cream, cheese or walnuts"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kadayif"
+  picture: {value: "CAM00479-1.jpg", note: "the raw threads"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kadayif"
+  - "https://en.wikivoyage.org/wiki/Armenia"
+  - "https://ru.wikipedia.org/wiki/Кадайф"
+unmodelled:
+  - fact: "Kadaif is a dish of Armenia and other countries that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  Dough drawn in threads as thin as hair, baked round cream, cheese or chopped walnuts and soaked in syrup. The word means the threads, which are sold by themselves, as well as the sweet made of them.
+  It is a sweet of all the Near East, best known from Turkey.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khashlama
+ids: {wikidata: Q3196097}
+statements:
+  name: Khashlama
+  alias: [Խաշլամա]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Khashlama", note: "lamb or beef in layers with vegetables"}
+    - {value: Georgia, source: "https://en.wikipedia.org/wiki/Khashlama", note: "plain boiled beef, without the vegetables, by the Russian article"}
+    - {value: Azerbaijan, source: "https://en.wikipedia.org/wiki/Khashlama"}
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Khashlama", note: "as haşlama, with an egg and lemon sauce"}
+  held_at: {value: dolmama, source: "https://dolmama.am/", note: "of lamb, in sweet vermouth and cream"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khashlama"
+  picture: {value: "Beef Khashlama.jpg", note: "on 7 March 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Khashlama"
+  - "https://hy.wikipedia.org/wiki/Խաշլամա"
+  - "https://ru.wikipedia.org/wiki/Хашлама"
+  - "https://absolutearmenia.com/cucina-armena/"
+  - "https://dolmama.am/"
+unmodelled:
+  - fact: "Khashlama is a dish of Armenia and other countries that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  Lamb or beef stewed slowly in its own juice with tomatoes, peppers, onions and potatoes laid between, sometimes with beer or wine. It is eaten with lavash, in two parts by custom, the meat and the broth.
+  In Gegharkunik by Lake Sevan a lamb is still cooked so at Vardavar.

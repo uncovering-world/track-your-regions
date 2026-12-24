@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ishkhan
+ids: {wikidata: Q2416197}
+statements:
+  name: Ishkhan
+  alias: [Իշխան, Sevan trout]
+  shape: none
+  placed_in:
+    - {value: "Armenia > Gegharkunik", source: "https://en.wikipedia.org/wiki/Armenian_cuisine", note: "the trout of Lake Sevan"}
+  held_at:
+    - {value: lake-sevan, source: "https://absolutearmenia.com/lake-sevan-things-to-do/", note: "at the restaurant Ashot Erkat below Sevanavank"}
+    - {value: dolmama, source: "https://dolmama.am/", note: "as a carpaccio"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sevan_trout"
+  picture: {value: "Stamp of Armenia m176.jpg", note: "the fish on a stamp of 2000; no picture of the dish was found"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sevan_trout"
+  - "https://en.wikipedia.org/wiki/Armenian_cuisine"
+  - "https://hy.wikipedia.org/wiki/Սևանի_իշխան"
+  - "https://absolutearmenia.com/lake-sevan-things-to-do/"
+  - "https://dolmama.am/"
+unmodelled:
+  - fact: "Ishkhan is a dish of all Armenia that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  The "prince" of Lake Sevan, a trout, poached with red pepper, filled with dried fruit, or in a walnut sauce.
+  In the lake it is all but gone: foreign fish were let in and the water sank in Soviet years, and fishing it for sale was forbidden in 1976. The English article calls it extinct and says that hatcheries rear it, so a trout on a menu is a reared one.
+  The item, Q2416197, is of the fish and not of the dish, for which there is none.

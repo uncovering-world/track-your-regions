@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: khash
+ids: {wikidata: Q1142836}
+statements:
+  name: Khash
+  alias: [Խաշ, Khashi]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Khash_(dish)", note: "its origin; with garlic, dried lavash and vodka"}
+    - {value: Georgia, source: "https://en.wikipedia.org/wiki/Khash_(dish)", note: "as khashi"}
+    - {value: Azerbaijan, source: "https://en.wikipedia.org/wiki/Khash_(dish)"}
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Khash_(dish)", note: "as paça"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Khash_(dish)", note: "as kalle-pache"}
+    - {value: Iraq, source: "https://en.wikipedia.org/wiki/Khash_(dish)", note: "as pacha"}
+    - {value: Afghanistan, source: "https://en.wikipedia.org/wiki/Khash_(dish)"}
+    - {value: Albania, source: "https://en.wikipedia.org/wiki/Khash_(dish)", note: "as paçe"}
+    - {value: Greece, source: "https://en.wikipedia.org/wiki/Khash_(dish)", note: "as patsás"}
+    - {value: Bulgaria, source: "https://en.wikipedia.org/wiki/Khash_(dish)"}
+    - {value: Bosnia and Herzegovina, source: "https://en.wikipedia.org/wiki/Khash_(dish)"}
+    - {value: North Macedonia, source: "https://en.wikipedia.org/wiki/Khash_(dish)"}
+    - {value: Mongolia, source: "https://en.wikipedia.org/wiki/Khash_(dish)"}
+  season_rule: {value: "From the first cold days of late autumn until it grows warm again, early in the morning", source: "https://absolutearmenia.com/cucina-armena/"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Khash_(dish)"
+  picture: "Khash (dish).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Khash_(dish)"
+  - "https://hy.wikipedia.org/wiki/Խաշ"
+  - "https://ru.wikipedia.org/wiki/Хаш"
+  - "https://absolutearmenia.com/cucina-armena/"
+  - "https://en.wikivoyage.org/wiki/Armenia"
+  - "https://hyurservice.com/en/armenia-travel-blog/armenian-cuisine-traditional-dishes-to-try"
+unmodelled:
+  - fact: "Khash is a dish of Armenia and other countries that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+  - fact: "Khash is first named, as khashoy, by Grigor Magistros in the 11th century"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  Cow's feet, often with tripe, boiled for long to a thick broth. No salt goes into the pot: each guest adds salt and crushed garlic, crumbles dried lavash into the bowl and covers it. Vodka, radishes, pickles and herbs stand beside it.
+  It is a meal of the early morning, of men above all, and is held to cure the night before. A medical book of 1184 already recommends it.
+  Its season is from late autumn to early spring. Many restaurants hold khash mornings then, from 7 on, and those round Mount Aragats are known for it.

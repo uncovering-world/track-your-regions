@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vardavar
+ids: {wikidata: Q1427947}
+statements:
+  name: Vardavar
+  alias: [Vartavar, Վարդավառ, Transfiguration]
+  shape: none
+  placed_in: {value: Armenia, source: "https://en.wikipedia.org/wiki/Vardavar"}
+  held_at:
+    - {value: republic-square, source: "https://massispost.com/2026/07/vardavar-celebrations-fill-yerevans-streets-with-water-and-festivity/", note: "one of the main centres in 2026, with a concert and water zones"}
+    - {value: swan-lake, source: "https://massispost.com/2026/07/vardavar-celebrations-fill-yerevans-streets-with-water-and-festivity/", note: "in 2026"}
+  season: {value: "held:06-28/08-01", source: "https://hy.wikipedia.org/wiki/Վարդավառ", note: "one Sunday between these days"}
+  season_rule: {value: "The fourteenth Sunday after Easter, 98 days after it", source: "https://hy.wikipedia.org/wiki/Վարդավառ", note: "in Tavush and Lori the Sunday after 20 July"}
+  occurrence: {from: "2026-07-12", until: "2026-07-12", source: "https://massispost.com/2026/07/vardavar-celebrations-fill-yerevans-streets-with-water-and-festivity/", note: "told the day after as held on Sunday"}
+  access: {value: open, source: "https://massispost.com/2026/07/vardavar-celebrations-fill-yerevans-streets-with-water-and-festivity/", note: "in the streets, for whoever is there; strangers and tourists are drenched too"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Vardavar"
+  picture: {value: "Вардавар8.jpg", note: "in 2011"}
+kinds:
+  festivals-and-events: {}
+  intangible-heritage:
+    listed: {from: "2026-12-02", source: "https://armenpress.am/en/article/1267172", note: "UNESCO's Representative List, entered with Iran as the tradition of honouring water and rain, Tirgan-Vardavar"}
+sources:
+  - "https://en.wikipedia.org/wiki/Vardavar"
+  - "https://hy.wikipedia.org/wiki/Վարդավառ"
+  - "https://massispost.com/2026/07/vardavar-celebrations-fill-yerevans-streets-with-water-and-festivity/"
+  - "https://armenpress.am/en/article/1253691"
+  - "https://armenpress.am/en/article/1267172"
+  - "https://www.yerevan.am/en/festivals-of-yerevan/"
+  - "https://hyurservice.com/en/armenia-travel-blog/armenian-national-holidays"
+unmodelled:
+  - fact: "Vardavar is a feast of all Armenia that a traveller in Yerevan expects to see there"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in Armenia it is not listed in Yerevan"
+notes: |
+  The day when anyone may drench anyone. From the early morning people pour water from buckets, bottles and balconies on whoever walks by; strangers and tourists are drenched like everybody else. The city sends round lorries with water.
+  By the city's page a procession walks on the eve from Saint Sarkis to the Children's Park, led by people dressed as Noah and his family. In 2026 the city held it in a new form: a concert with singers and DJs on Republic Square from noon, and water zones, some for children only.
+  The Church keeps the Transfiguration on this day, one of its five great feasts. Before that it was a feast of Astghik, goddess of love, beauty and water, to whom roses were offered; vard is a rose. Another tale has Noah bid his children sprinkle one another in memory of the Flood.
+  A festival with dances and national dress is held at Garni.

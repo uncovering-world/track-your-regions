@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: harissa
+ids: {wikidata: Q1585409}
+statements:
+  name: Harissa
+  alias: [Հարիսա, Harisa, Herisa, Keshkek]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://hy.wikipedia.org/wiki/Հարիսա", note: "held to be its national dish; with chicken, lamb or beef"}
+  wikipedia_url: "https://hy.wikipedia.org/wiki/Հարիսա"
+  picture: {value: "Armenian Harisa.JPG", note: "at the restaurant Kilikia in Yerevan on 12 September 2013"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://hy.wikipedia.org/wiki/Հարիսա"
+  - "https://ru.wikipedia.org/wiki/Хариса_(блюдо)"
+  - "https://en.wikipedia.org/wiki/Armenian_cuisine"
+  - "https://absolutearmenia.com/cucina-armena/"
+  - "https://en.wikivoyage.org/wiki/Armenia"
+unmodelled:
+  - fact: "Harissa is a dish of all Armenia that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  Husked wheat and chicken, lamb or beef stirred for hours until they are one thick porridge, with melted butter on top. It was left in the tonir overnight for the Sunday morning, and for weddings and feasts; Wikivoyage has it eaten on Easter day.
+  A legend has Gregory the Illuminator feed the poor with it at Vagharshapat: "harek", stir it, he told the men at the cauldrons. For the people of Musa Dagh it is the food of their siege in 1915, and on the third Sunday of September it is cooked in great pots at their memorial near Etchmiadzin and given to all who come.
+  A dish of the name is eaten from the Maghreb to India, by the Russian article; the file is of the Armenian one, which has the item. The red pepper paste of North Africa is another thing.

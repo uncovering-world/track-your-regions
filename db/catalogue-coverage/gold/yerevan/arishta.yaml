@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arishta
+statements:
+  name: Arishta
+  alias: [Արիշտա, Arshta, Rshta]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://hy.wikipedia.org/wiki/Արշտա"}
+  wikipedia_url: "https://hy.wikipedia.org/wiki/Արշտա"
+  picture: {value: "Armenian Cusine - Arishta, traditional pasta, and spelt with trout.jpg", note: "the noodles in the upper bowl, on 5 August 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://hy.wikipedia.org/wiki/Արշտա"
+  - "https://absolutearmenia.com/cucina-armena/"
+unmodelled:
+  - fact: "Arishta is served in nearly every restaurant of Yerevan"
+    class: one-of-many-places
+    missing: "a food sold at an open set of places, of which held_at names only those with a file"
+  - fact: "Arishta is a dish of all Armenia that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  Home-made noodles, thicker and darker than Italian ones: a stiff dough of flour, water and salt rolled out like lavash, cut in ribbons, dried in the sun and roasted golden. It was laid up for the winter, and is eaten with butter, matsun and garlic, or in a pilaf. Without egg it is a food for Lent; a guide of September 2025 has egg in it.
+  Turks and Azerbaijanis have noodles of the same name, made with milk, by the Armenian article. Nearly every restaurant in Yerevan has it, by the same guide.

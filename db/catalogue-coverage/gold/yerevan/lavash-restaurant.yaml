@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lavash-restaurant
+ids: {wikidata: Q53175552}
+statements:
+  name: Lavash
+  alias: [Lavash Restaurant, Լավաշ]
+  shape: point
+  location: {lat: 40.18295, lon: 44.51632}
+  placed_in: Armenia > Yerevan
+  address: "21 Tumanyan Street, Yerevan"
+  founded: {from: "2017-04-02", source: "https://www.yeremyanprojects.com/en/restaurants/lavash"}
+  stood: true
+  use: {value: restaurant, from: "2017-04-02", source: "https://www.yeremyanprojects.com/en/restaurants/lavash", note: "and a shop of the firm's food on the ground floor"}
+  access: {value: open, source: "https://www.advantour.com/armenia/yerevan.htm", note: "among the places to eat on that page of November 2026; dearer than most of the city, by Hyur Service in July 2025. OpenStreetMap has 8:30-24:00 every day"}
+  visible: something
+  website: "https://www.yeremyanprojects.com/en/restaurants/lavash"
+  picture: {value: "Lavash Restaurant in Yerevan (Armenia).JPG", note: "its tables on the street on 11 May 2018"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://hyurservice.com/en/armenia-travel-blog/where-to-eat-in-yerevan"
+  - "https://www.tomsarkgh.am/en/restro/show/2599/Lavash"
+  - "https://www.openstreetmap.org/node/5299505621"
+  - "https://www.yeremyanprojects.com/en/restaurants/lavash"
+  - "https://www.advantour.com/armenia/yerevan.htm"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+unmodelled: []
+notes: |
+  A restaurant of Armenian cooking, one of the most popular in the city. On the ground floor guests can watch lavash, gata and other bread being baked in a tonir, the clay oven. There are tables on the street too, and a hall for parties upstairs. For a weekend evening one books, by Wikivoyage.
+  It cooks with farm products brought to the chef's order, and ghapama, the stuffed pumpkin, is on its table. It is known for its breakfasts too.
+  It belongs to the firm that keeps Tavern Yerevan. No page read dates the house. It is not the bread of the same name, which has a file of its own.

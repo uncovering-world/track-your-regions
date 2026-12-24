@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gum-market
+ids: {wikidata: Q141666476}
+statements:
+  name: GUM Market
+  alias: [Market No. 2, Gumi Shuka]
+  shape: point
+  location: {value: {lat: 40.167181, lon: 44.51498}, source: "https://www.openstreetmap.org/way/31651862", note: "the middle of the hall on the map; it covers less than a hectare"}
+  placed_in: Armenia > Yerevan
+  address: "35 Khorenatsi Street, Yerevan"
+  stood: true
+  use: {value: market, source: "https://visityerevan.am/places/details/409/en"}
+  access: {value: open, source: "https://visityerevan.am/places/details/409/en", note: "the city's tourist page, read in December 2026, gives no hours; Advantour sends its readers there in August 2026. OpenStreetMap has 11:00-18:00 every day, checked on 23 June 2026"}
+  visible: something
+  website: {value: "https://visityerevan.am/places/details/409/en", source: "https://visityerevan.am/places/details/409/en", note: "the city's page; the market has none of its own that was found"}
+  picture: {value: "Honey and herbs at GUM market in Yerevan.jpg", note: "on 17 March 2024"}
+kinds:
+  markets: {}
+sources:
+  - "https://visityerevan.am/places/details/409/en"
+  - "https://www.civilnet.am/en/news/384938/photostory-bushels-of-hope-in-yerevans-gum-market/"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://www.openstreetmap.org/way/31651862"
+  - "https://www.advantour.com/armenia/yerevan/attractions.htm"
+  - "https://hyurservice.com/en/armenia-travel-blog/how-armenia-celebrates-the-new-year"
+unmodelled: []
+notes: |
+  An indoor market for food: fruit and vegetables, cheese and other milk foods, spices, pickles, nuts, coffee, honey and big sheets of lavash. Dried apricots, pears and figs lie in rows, and over them hang strings of walnuts dipped in thickened grape juice. Other stalls sell clothes, shoes and things for the house. Some sellers had stood there for decades in 2018.
+  Its name comes from the department store near it: GUM is short for the Russian for State Department Store. It is about a kilometre from Republic Square.
+  No page read says when the hall was built.

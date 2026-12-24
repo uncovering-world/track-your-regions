@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: matsun
+ids: {wikidata: Q2632883}
+statements:
+  name: Matsun
+  alias: [Մածուն, Matzoon, Matsoni]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Matzoon", note: "its origin"}
+    - {value: Georgia, source: "https://en.wikipedia.org/wiki/Matzoon", note: "as matsoni, a protected name there since 24 January 2012"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Matzoon"
+  picture: {value: "Շալոտով մածուն նանայով.JPG", note: "with shallot and mint"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Matzoon"
+  - "https://hy.wikipedia.org/wiki/Մածուն"
+  - "https://ru.wikipedia.org/wiki/Мацони"
+  - "https://en.wikipedia.org/wiki/Armenian_cuisine"
+unmodelled:
+  - fact: "Matsun is a dish of Armenia and other countries that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+  - fact: "Matsun is first named by Grigor Magistros in the 11th century"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Matsoni has been a protected geographical indication of Georgia since 24 January 2012"
+    class: product-label
+    missing: "a protected name of a food and when it was granted"
+notes: |
+  Armenia's soured milk, much like yoghurt, made of the milk of cows, goats, sheep or buffaloes. It goes with dolma and manti, and spas and tan are made of it.
+  The name comes from an Armenian word for sour. Georgia stopped Armenian matsun on its way to Russia in 2022 over the protected name; in 2025 Armenia applied to protect its own.

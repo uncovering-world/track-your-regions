@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cafe-culture
+statements:
+  name: Café life of Yerevan
+  alias: [Yerevan cafe culture]
+  shape: none
+  is_class: true
+  placed_in: {value: Armenia > Yerevan, source: "https://en.wikivoyage.org/wiki/Yerevan"}
+  held_at:
+    - {value: saryan-street, source: "https://evnreport.com/?p=36665", note: "its bars and cafés stood shoulder to shoulder in December 2024"}
+  season_rule: {value: "The tables outside are at their best in summer, late into the night", source: "https://en.wikivoyage.org/wiki/Yerevan"}
+  access: {value: open, source: "https://hyurservice.com/en/armenia-travel-blog/where-to-eat-in-yerevan", note: "for the price of a coffee; no smoking inside or out, by the law, though some houses are lax (Wikivoyage)"}
+  picture: {value: "Yerevan, Cafe culture, Tamanyan Square at night, Armenia.jpg", note: "on Tamanyan Street at the foot of the Cascade on 18 June 2014"}
+kinds:
+  local-customs: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://en.wikivoyage.org/wiki/Armenia"
+  - "https://evnreport.com/?p=36665"
+  - "https://hyurservice.com/en/armenia-travel-blog/where-to-eat-in-yerevan"
+unmodelled:
+  - fact: "The cafés of Yerevan stand all over the centre, by the Opera and at the foot of the Cascade"
+    class: one-of-many-places
+    missing: "a custom met at an open set of places, of which held_at names only those with a file"
+notes: |
+  To sit outside over a coffee and watch the street go by is a habit of all Armenia, and in Yerevan it goes on late into the summer nights. The cafés round the Opera are the liveliest, and there are others at the foot of the Cascade. A chain called Jazzve makes coffee and tea of many sorts.

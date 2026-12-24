@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tavern-yerevan
+ids: {wikidata: Q53451693}
+statements:
+  name: Tavern Yerevan
+  alias: [Pandok Yerevan, Պանդոկ Երևան]
+  shape: point
+  location: {value: {lat: 40.18896, lon: 44.52139}, source: "https://www.openstreetmap.org/node/3651477802", note: "OpenStreetMap's node of the house at 91 Teryan Street, the one the guide lists"}
+  placed_in: Armenia > Yerevan
+  address: "91 Teryan Street, Yerevan"
+  stood: true
+  use: {value: restaurant, source: "https://en.wikivoyage.org/wiki/Yerevan"}
+  access: {value: open, source: "https://www.advantour.com/armenia/yerevan.htm", note: "the chain is among the places to eat on that page of November 2026, and this house on Hyur Service's of July 2025, at fair prices. OpenStreetMap has 9:30-24:00"}
+  visible: something
+  website: "https://www.yeremyanprojects.com/en/restaurants/tavern-yerevan"
+  picture: {value: "Tavern Yerevan Teryan10.jpg", note: "a room of the house on Teryan Street on 21 March 2014"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://hyurservice.com/en/armenia-travel-blog/where-to-eat-in-yerevan"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://www.openstreetmap.org/node/3651477802"
+  - "https://www.advantour.com/armenia/yerevan.htm"
+  - "https://www.yeremyanprojects.com/en/restaurants/tavern-yerevan"
+unmodelled:
+  - fact: "Tavern Yerevan has more houses, at 5 Pap Tagavor Street, 7 Paronyan Street and 29/2 Khorenatsi Street, and one called Riverside"
+    class: one-of-many-places
+    missing: "a business told as one subject with a list of the addresses it trades at"
+notes: |
+  A chain of taverns for Armenian cooking, founded in 2006, where weddings and coach parties come too; this file is of its house on Teryan Street, the largest. The menu is long. Known on it are putuk, lamb soup in a small pot closed with dough, tolma, tzhvzhik, and ghapama of Erzurum, a pumpkin with beef, vegetables and beans.
+  The waiters are all men. There is live music from 19:30, by a guide's entry of 2018. One guide gives the street of the second house as Amiryan and another as Pap Tagavor.
+  No page read dates the house or says when this one opened; it was at work in March 2014.

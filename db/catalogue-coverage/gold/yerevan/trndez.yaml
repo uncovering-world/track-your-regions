@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: trndez
+ids: {wikidata: Q4455592}
+statements:
+  name: Trndez
+  alias: [Tyarndaraj, Tyarnndarach, Տրնդեզ, Տյառնընդառաջ, Derendez]
+  shape: none
+  placed_in: {value: Armenia, source: "https://en.wikipedia.org/wiki/Trndez", note: "in the churches of all the country; the Armenian Catholic Church keeps it on 2 February"}
+  held_at:
+    - {value: zoravor-surp-astvatsatsin-church, source: "https://news.am/en/news/311556", note: "the diocese's bonfire in its yard, in 2016"}
+    - {value: etchmiadzin-cathedral, source: "https://news.am/en/news/930476", note: "the Catholicos lit the fire in the courtyard in 2026"}
+  season: {value: "held:02-13/02-14", source: "https://hy.wikipedia.org/wiki/Տյառնընդառաջ", note: "the feast is on 14 February, forty days after 6 January, and the fires are lit after the evening service of the 13th"}
+  occurrence: {from: "2026-02-13", until: "2026-02-14", source: "https://news.am/en/news/930476", note: "written on the evening of the 13th, after the fire; the blessing of the newlyweds was to follow on the 14th in all churches"}
+  access: {value: open, source: "https://news.am/en/news/930476", note: "numerous worshippers stood round the fire in the cathedral's courtyard in February 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Trndez"
+  picture: {value: "Trndez preparations.jpg", note: "the sweets made ready for it, on 13 February 2024"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Trndez"
+  - "https://hy.wikipedia.org/wiki/Տյառնընդառաջ"
+  - "https://news.am/en/news/930476"
+  - "https://news.am/en/news/311556"
+  - "https://www.civilnet.am/en/news/649957/trndez-an-ancient-pagan-festival-continues-to-thrive-in-armenia/"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://hyurservice.com/en/armenia-travel-blog/armenian-national-holidays"
+unmodelled:
+  - fact: "Trndez is a feast of all Armenia that a traveller in Yerevan expects to see there"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in Armenia it is not listed in Yerevan"
+  - fact: "Trndez fires are lit in church yards and house yards all over Yerevan"
+    class: one-of-many-places
+    missing: "a feast kept at an open set of places, of which held_at names only those with a file"
+notes: |
+  The feast of fire. On the evening of 13 February a bonfire is lit in the yard of a church, with fire taken from inside, and in the yards of houses. Newlyweds jump over it, and the crowd after them. A couple that keeps hold of hands over the flames will stay together, it is said.
+  The Church keeps it as the Presentation of the Lord, when the child Jesus was brought to the temple. Its roots are pagan: a rite of the sun and of fire, tied to the god Vahagn, for the coming of spring and a good harvest.
+  Couples eat aghandz, toasted wheat and hemp with raisins and sesame, and pokhind, ground grain with honey or fruit syrup. The ashes were scattered over the fields for a good year.

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fruit-vodka
+ids: {wikidata: Q7080013}
+statements:
+  name: Fruit vodka
+  alias: [Oghi, Օղի, Aragh, Tuti oghi]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Oghi_(drink)", note: "distilled at home all over the country"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Oghi_(drink)"
+  picture: {rule: "a bottle or a glass of Armenian fruit spirit", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Oghi_(drink)"
+  - "https://en.wikipedia.org/wiki/Armenian_cuisine"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+unmodelled:
+  - fact: "Fruit vodka is a drink of all Armenia that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  A clear spirit distilled from the fruit itself: mulberries, tuti oghi, the best known; cornelian cherries, honi oghi; apricots, pears, plums or grapes. Many families make their own, and a guest is met with a glass of it. It is not flavoured vodka, though Soviet times gave it that name.
+  Among Armenians abroad oghi can mean the aniseed spirit arak.

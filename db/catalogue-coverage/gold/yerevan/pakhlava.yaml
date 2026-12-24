@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pakhlava
+ids: {wikidata: Q187495}
+statements:
+  name: Pakhlava
+  alias: [Փախլավա, Baklava]
+  shape: none
+  placed_in:
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Baklava", note: "with pistachios, walnuts, hazelnuts or almonds by region; Gaziantep is famous for it"}
+    - {value: Greece, source: "https://en.wikipedia.org/wiki/Baklava", note: "mostly with walnuts or almonds and cinnamon"}
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Baklava", note: "as pakhlava; Gavar has its own"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Baklava", note: "with rose water, saffron or cardamom; Yazd, Tabriz and Qazvin are known for it"}
+    - {value: Azerbaijan, source: "https://en.wikipedia.org/wiki/Baklava", note: "as paxlava, made mostly for feasts such as Nowruz"}
+    - {value: Syria, source: "https://en.wikipedia.org/wiki/Baklava"}
+    - {value: Lebanon, source: "https://en.wikipedia.org/wiki/Baklava"}
+    - {value: Algeria, source: "https://en.wikipedia.org/wiki/Baklava", note: "as baklawa, of another dough and with almonds"}
+    - {value: Albania, source: "https://en.wikipedia.org/wiki/Baklava", note: "made for religious feasts and the New Year"}
+    - {value: Bosnia and Herzegovina, source: "https://en.wikipedia.org/wiki/Baklava", note: "as ružice"}
+    - {value: Bulgaria, source: "https://en.wikipedia.org/wiki/Baklava", note: "in the winter holidays"}
+    - {value: Romania, source: "https://en.wikipedia.org/wiki/Baklava"}
+    - {value: Uzbekistan, source: "https://en.wikipedia.org/wiki/Baklava", note: "a sweet and salty pastry of 10 to 12 layers"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Baklava"
+  picture: {value: "Pakhlava from Gavar, Armenia.jpg", note: "in December 2022"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Baklava"
+  - "https://hy.wikipedia.org/wiki/Փախլավա"
+  - "https://en.wikipedia.org/wiki/Armenian_cuisine"
+  - "https://absolutearmenia.com/cucina-armena/"
+  - "https://hyurservice.com/en/armenia-travel-blog/armenian-cuisine-traditional-dishes-to-try"
+unmodelled:
+  - fact: "Pakhlava is sold in nearly every restaurant and cafe of Yerevan"
+    class: one-of-many-places
+    missing: "a food sold at an open set of places, of which held_at names only those with a file"
+  - fact: "Pakhlava is a dish of Armenia and other countries that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  Thin sheets of dough with chopped walnuts and cinnamon, cut in lozenges with a nut on each and soaked in syrup or honey. It belongs to Christmas, Easter and weddings, and nearly every cafe in Yerevan has it.
+  Gavar by Lake Sevan has its own: 25 layers, with honey poured over at the end. Its people brought it from Bayazet when they moved in 1830, and its making is on Armenia's list of living heritage.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: armenian-brandy
+statements:
+  name: Armenian brandy
+  alias: [Հայկական կոնյակ, Konyak, Armenian cognac, Arbun]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Armenian_cuisine", note: "of white grapes of the Ararat valley"}
+  held_at:
+    - {value: yerevan-brandy-company, source: "https://en.wikivoyage.org/wiki/Yerevan", note: "with a tour and a tasting"}
+    - {value: noy-brandy-factory, source: "https://en.wikivoyage.org/wiki/Yerevan", note: "with a tour and a tasting"}
+  picture: {value: "Ararat brandy (cognac) bottles.jpg", note: "in the museum of the Yerevan Brandy Company on 26 May 2018"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Armenian_cuisine"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://ru.wikipedia.org/wiki/Армянский_коньяк"
+unmodelled:
+  - fact: "Armenian brandy is a drink of all Armenia that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+  - fact: "Brandy was first made in Armenia in 1887 by Nerses Tairyan in Yerevan"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  A spirit of Armenian white grapes aged in oak, by the stars: three of them for the youngest. At home it is called konyak; abroad only the French may use the name, and a law of 2010 offered "arbun" in its place.
+  Nerses Tairyan began it in Yerevan in 1887, in the wineworks he had built ten years before; the English article counts from 1877, the year of the wineworks. The Russian firm of Shustov leased them in 1898 or 1899 and bought them soon after. Two factories of Yerevan go by his beginnings today, the Yerevan Brandy Company, whose name for it is Ararat, and that of Noy.
+  Churchill is said to have liked it above all others. Russia forbade its import in May 2026, on sanitary grounds by its own word; many took it for pressure before Armenia's elections.

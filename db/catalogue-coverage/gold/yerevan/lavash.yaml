@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lavash
+ids: {wikidata: Q909438}
+statements:
+  name: Lavash
+  alias: [Լավաշ, Lavosh, Armenian cracker bread]
+  shape: none
+  placed_in:
+    - {value: Armenia, source: "https://en.wikipedia.org/wiki/Lavash", note: "a staple food"}
+    - {value: Georgia, source: "https://en.wikipedia.org/wiki/Lavash", note: "thick and round, a staple in the east"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Lavash", note: "very thin"}
+    - {value: Azerbaijan, source: "https://ru.wikipedia.org/wiki/Лаваш"}
+    - {value: Turkey, source: "https://en.wikipedia.org/wiki/Lavash"}
+  held_at:
+    - {value: lavash-restaurant, source: "https://www.yeremyanprojects.com/en/restaurants/lavash", note: "baked before the guests on the ground floor"}
+    - {value: gum-market, source: "https://www.advantour.com/armenia/yerevan/attractions.htm", note: "in large sheets, softened with water before they are sold"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lavash"
+  picture: {value: "Lavash stacked at GUM market in Yerevan, Armenia.jpg", note: "on 16 May 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Lavash"
+  - "https://ru.wikipedia.org/wiki/Лаваш"
+  - "https://hy.wikipedia.org/wiki/Լավաշ"
+  - "https://hyurservice.com/en/armenia-travel-blog/armenian-cuisine-traditional-dishes-to-try"
+  - "https://www.yeremyanprojects.com/en/restaurants/lavash"
+  - "https://www.advantour.com/armenia/yerevan/attractions.htm"
+unmodelled:
+  - fact: "Lavash is a dish of Armenia and other countries that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  The thin bread of every Armenian table: wheat dough rolled out wide, slapped on to the hot wall of a clay oven, the tonir, and baked in less than a minute. Fresh, it is wrapped round cheese, herbs or grilled meat; dried, it keeps for months and is made soft again with water, or broken into khash.
+  Women bake it together. UNESCO put its making in Armenia on the list of living heritage in 2014. Azerbaijan, Iran, Turkey and Georgia objected, by the English article, and in 2016 a second entry followed for lavash and the other flatbreads of Iran, Azerbaijan, Kazakhstan, Kyrgyzstan and Turkey.
+  Where the bread and its name come from is disputed.
+  At a wedding a sheet of it is laid on the shoulders of bride and groom, a blessing for plenty.

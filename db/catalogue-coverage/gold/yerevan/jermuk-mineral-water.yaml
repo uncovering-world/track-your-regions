@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jermuk-mineral-water
+ids: {wikidata: Q5796738}
+statements:
+  name: Jermuk mineral water
+  alias: [Ջերմուկ, Jermuk]
+  shape: none
+  placed_in:
+    - {value: "Armenia > Vayots Dzor > Jermuk", source: "https://en.wikipedia.org/wiki/Jermuk_(brand)", note: "where it springs and is bottled"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jermuk_(brand)"
+  picture: {value: "Jermuk Water.jpg", note: "in August 2022"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jermuk_(brand)"
+  - "https://hy.wikipedia.org/wiki/Ջերմուկ_(հանքային_ջուր)"
+  - "https://jermukgroup.am/en/"
+unmodelled:
+  - fact: "Jermuk mineral water is a drink of all Armenia that a traveller in Yerevan expects"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country at home in a city: placed in Armenia it is not listed in Yerevan, and placing it in Yerevan would claim it as Yerevan's"
+notes: |
+  Armenia's mineral water in the green bottle, fizzy or mildly so. It comes from the hot springs of Jermuk, a spa town in the mountains, and has been bottled since 1951; Jermuk Group, founded in 1999, opened a new plant in 2016.
+  In May 2007 the American food authority warned against it: a litre held more than 500 micrograms of arsenic, where 10 are allowed. The Armenian article has 450 in 2019, and says that the United States and Hong Kong barred its sale.
