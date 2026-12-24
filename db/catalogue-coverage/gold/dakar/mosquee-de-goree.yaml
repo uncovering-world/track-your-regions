@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mosquee-de-goree
+ids: {wikidata: Q91794202}
+statements:
+  name: Gorée Mosque
+  alias: [Mosquée de Gorée]
+  shape: point
+  location: {lat: 14.66569, lon: -17.39898}
+  placed_in: Senegal > Dakar
+  within: {value: ile-de-goree, source: "https://www.au-senegal.com/mosquee-de-goree,2914.html?lang=fr"}
+  stood: {from: "1890", source: "https://fr.wikipedia.org/wiki/Île_de_Gorée", note: "the guide Au Sénégal has it built early in the 19th century"}
+  construction: {from: "1890", until: "1890", source: "https://fr.wikipedia.org/wiki/Île_de_Gorée"}
+  use: {value: mosque, source: "https://www.au-senegal.com/mosquee-de-goree,2914.html?lang=fr"}
+  access: {value: open, source: "https://www.au-senegal.com/mosquee-de-goree,2914.html?lang=fr", note: "for the daily prayers (page changed in November 2025). Shoes come off in every mosque, by the French Wikivoyage's page of Senegal; no page read says whether visitors of other faiths may go in, when, or how else to dress. By custom the island's priest prays in it at Tabaski (https://fr.wikipedia.org/wiki/Île_de_Gorée)"}
+  visible: something
+  picture: "Gorée - Mosquée (3).JPG"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://fr.wikipedia.org/wiki/Île_de_Gorée"
+  - "https://www.au-senegal.com/mosquee-de-goree,2914.html?lang=fr"
+  - "https://lesoleil.sn/actualites/arts-et-culture/ile-de-goree-une-memoire-en-danger/"
+  - "https://lesoleil.sn/actualites/environnement/goree-face-au-defi-du-changement-climatique/"
+  - "https://fr.wikivoyage.org/wiki/Sénégal"
+unmodelled: []
+notes: |
+  A modest mosque with a white front and a minaret, by the sea at the western foot of the Castel, one of the oldest stone mosques of the country by the French article.
+  The sea is eating at the shore before it: the mayor called it threatened in April 2025, and Le Soleil counted it in March 2025 among the island's decaying old buildings, though people pray in it.

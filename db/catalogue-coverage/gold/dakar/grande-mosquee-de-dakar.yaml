@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grande-mosquee-de-dakar
+ids: {wikidata: Q2477297}
+statements:
+  name: Grand Mosque of Dakar
+  alias: [Grande Mosquée de Dakar, Dakar Grand Mosque]
+  shape: point
+  location: {lat: 14.67822, lon: -17.44219}
+  placed_in: Senegal > Dakar
+  within: {value: plateau, source: "https://fr.wikipedia.org/wiki/Dakar-Plateau", note: "the English article puts it in the Médina"}
+  stood: {from: "1964", source: "https://fr.wikipedia.org/wiki/Grande_mosquée_de_Dakar", note: "the year of its inauguration"}
+  use: {value: mosque, from: "1964", source: "https://fr.wikipedia.org/wiki/Grande_mosquée_de_Dakar"}
+  access: {value: open, source: "https://afrique.le360.ma/culture/offerte-par-le-maroc-la-grande-mosquee-de-dakar-veritable-creuset-de-la-foi-et-du-partage-durant-le_5Q5CMTBS65GR7HVZBDEMSPCFXY/", note: "for prayer (March 2025). Shoes come off in every mosque, by the French Wikivoyage's page of Senegal; no page read says whether visitors who are not Muslims may go in, or how else to dress"}
+  visible: something
+  address: "Allée Pape Gueye Fall"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Grand_Mosque_of_Dakar"
+  picture: "Grande mosquée de Dakar.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://fr.wikipedia.org/wiki/Grande_mosquée_de_Dakar"
+  - "https://en.wikipedia.org/wiki/Grand_Mosque_of_Dakar"
+  - "https://fr.wikipedia.org/wiki/Dakar-Plateau"
+  - "https://www.au-senegal.com/grande-mosquee-de-dakar,2810.html"
+  - "https://afrique.le360.ma/culture/offerte-par-le-maroc-la-grande-mosquee-de-dakar-veritable-creuset-de-la-foi-et-du-partage-durant-le_5Q5CMTBS65GR7HVZBDEMSPCFXY/"
+  - "https://lesoleil.sn/actualites/grande-mosquee-de-dakar-vers-la-creation-dun-comite-de-gestion-senegalomarocain/"
+  - "https://fr.wikivoyage.org/wiki/Sénégal"
+unmodelled: []
+notes: |
+  A mosque in the North African style with a minaret of 67 metres, richly decorated inside and out, a gift of King Hassan II of Morocco. He and President Léopold Sédar Senghor opened it. Moroccan and French architects drew it, and no page read names them.
+  The man in charge of it says that it belongs to the whole country, unlike the many that are of a brotherhood or a quarter. In Ramadan meals are given out in its court at sunset. An Islamic institute with a library stands in its grounds.
+  The same man said in March 2025 that Morocco would soon renovate it; no page read says that the works have begun.

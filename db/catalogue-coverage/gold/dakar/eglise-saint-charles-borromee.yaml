@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: eglise-saint-charles-borromee
+ids: {wikidata: Q3581156}
+statements:
+  name: Church of Saint Charles Borromeo
+  alias: [Église Saint-Charles-Borromée, Église de Gorée]
+  shape: point
+  location: {lat: 14.667, lon: -17.3979}
+  placed_in: Senegal > Dakar
+  within: {value: ile-de-goree, source: "https://fr.wikipedia.org/wiki/Église_Saint-Charles-Borromée_de_Gorée"}
+  stood: {from: "1830", source: "https://fr.wikipedia.org/wiki/Église_Saint-Charles-Borromée_de_Gorée"}
+  construction: {until: "1830", source: "https://fr.wikipedia.org/wiki/Église_Saint-Charles-Borromée_de_Gorée"}
+  dedicated_to: {value: Q216946, source: "https://fr.wikipedia.org/wiki/Église_Saint-Charles-Borromée_de_Gorée"}
+  use: {value: Catholic church, from: "1830", source: "https://fr.wikipedia.org/wiki/Église_Saint-Charles-Borromée_de_Gorée"}
+  access: {value: open, source: "https://fr.wikipedia.org/wiki/Église_Saint-Charles-Borromée_de_Gorée", note: "no page read gives the hours of its doors or its masses, or a rule of dress"}
+  visible: something
+  address: "Rue du Chevalier de Boufflers, Gorée"
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Église_Saint-Charles-Borromée_de_Gorée"
+  picture: "EgliseGorée.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://fr.wikipedia.org/wiki/Église_Saint-Charles-Borromée_de_Gorée"
+  - "https://fr.wikipedia.org/wiki/Île_de_Gorée"
+  - "https://lesoleil.sn/actualites/traversee-dakar-goree-une-parenthese-hors-du-temps/"
+unmodelled: []
+notes: |
+  A church with an iron cross and a clock, which the branches of a tree before it partly hide, in the middle of the island. The signares, the wealthy women traders of Gorée, paid for it.
+  Soldiers burnt the earlier church on Christmas night 1799, when the English took the island back, and until 1830 Catholics met in the house of Anna Colas Pépin. The iron stair of its gallery was cast in the workshops of the French navy.
+  The island's patronal feast is kept in it on 4 November or on the Sunday after, and the imam comes to the mass by custom, as the priest goes to the mosque at Tabaski (the French article on the island).
+  A page of 2026 passes it (Le Soleil, 27 September) and does not go in: nothing read says when a visitor finds it open.

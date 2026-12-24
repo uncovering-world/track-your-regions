@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: musee-de-la-mer
+ids: {wikidata: Q16665634}
+statements:
+  name: Musée de la Mer
+  alias: [Museum of the Sea, Musée de la mer de Gorée]
+  shape: point
+  location: {lat: 14.66842, lon: -17.39981}
+  placed_in: Senegal > Dakar
+  within: {value: ile-de-goree, source: "https://musee-delamer.sn/presentation-du-musee-de-la-mer"}
+  stood: {from: "17XX", source: "https://fr.wikipedia.org/wiki/Île_de_Gorée", note: "the house, of the 18th century; the English article on Gorée has 1835"}
+  founded: {from: "1958", source: "https://musee-delamer.sn/presentation-du-musee-de-la-mer", note: "by Théodore Monod"}
+  use:
+    - {value: house of the French East India Company, until: "", source: "https://musee-delamer.sn/presentation-du-musee-de-la-mer"}
+    - {value: museum, from: "1959-12", source: "https://musee-delamer.sn/presentation-du-musee-de-la-mer", note: "inaugurated then, open to the public from January 1960"}
+  closure: {source: "https://musee-delamer.sn/agenda/evenement/renovation-du-musee", note: "shut for some years already when its renovation began, first for Covid-19 and then because water had weakened the building; no page read gives the day it was shut or a day of opening. Its calendar has the renovation from 1 January 2025 to 31 December 2026"}
+  access: {value: none, source: "https://musee-delamer.sn/agenda/evenement/renovation-du-musee", note: "closed for renovation (its site, read on 24 December 2026). The hours of Tuesday to Sunday 10:00-17:30 that a guide's page prints are of before"}
+  visible: something
+  address: "Rue du Gouvernement, Gorée"
+  website: "https://musee-delamer.sn/"
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Musée_de_la_Mer_(Gorée)"
+  picture: "Musée de la mer de l'île de Gorée.jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://musee-delamer.sn/"
+  - "https://musee-delamer.sn/presentation-du-musee-de-la-mer"
+  - "https://musee-delamer.sn/agenda/evenement/renovation-du-musee"
+  - "https://musee-delamer.sn/venir-au-musee"
+  - "https://fr.wikipedia.org/wiki/Musée_de_la_Mer_(Gorée)"
+  - "https://en.wikipedia.org/wiki/Musée_de_la_Mer"
+  - "https://fr.wikipedia.org/wiki/Île_de_Gorée"
+  - "https://en.wikipedia.org/wiki/Gorée"
+  - "https://www.au-senegal.com/musee-de-la-mer-de-goree,2774.html"
+unmodelled: []
+notes: |
+  A museum of the sea beside the town hall of the island, of the institute IFAN, known for its 750 species of fish and 700 of molluscs; the English article counts 6,000 species in all. It is in the old house of the East India Company, 20 metres long and 8 deep. In December 2026 one sees it from outside only.
+  It was the first museum of its kind on the west coast of Africa, by its own page. It was restored in 1995 (the French article).
+  The foundation ALIPH pays for the works. The first part, a survey and urgent repairs, ended in July 2025, and the main works were to begin at the end of that year; no page read says how far they are.

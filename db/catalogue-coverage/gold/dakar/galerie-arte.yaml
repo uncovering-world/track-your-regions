@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: galerie-arte
+ids: {wikidata: Q28528752}
+statements:
+  name: Galerie Arte
+  alias: [Arte]
+  shape: point
+  location: {value: {lat: 14.70667, lon: -17.47444}, source: "https://fr.wikipedia.org/wiki/Galerie_Arte", note: "the house in Mermoz"}
+  placed_in: Senegal > Dakar
+  stood: {source: "https://partcours.art/lieu/galerie-arte/", note: "the house in Mermoz; no page read dates it, or says when the gallery moved there"}
+  founded: {from: "1996", source: "https://partcours.art/lieu/galerie-arte/", note: "by Joëlle le Bussy, in the Plateau"}
+  use: {value: gallery of art and design, from: "1996", source: "https://partcours.art/lieu/galerie-arte/"}
+  access: {value: open, source: "https://partcours.art/lieu/galerie-arte/", note: "9:00-13:30 and 15:00-19:00, closed on Sundays and public holidays; Saturdays 9:00-19:00 in November and December (2026). No page read gives a price"}
+  visible: something
+  address: "Mz 81, Mermoz Pyrotechnique, Immeuble Kër Diaba Gaye"
+  website: "https://artedakar.com/"
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Galerie_Arte"
+  picture: "Façade extérieur de la galerie Arte.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://partcours.art/lieu/galerie-arte/"
+  - "https://artedakar.com/"
+  - "https://fr.wikipedia.org/wiki/Galerie_Arte"
+unmodelled: []
+notes: |
+  A gallery of African painting, sculpture and design, with furniture in precious wood drawn by its founder, Joëlle le Bussy, and made by Senegalese craftsmen. It turned 30 in 2026, and shows the Beninese painter Dominique Zinkpè from 19 November 2026 to 31 January 2027.
+  It began in the Plateau and is now in Mermoz. It has had a branch in Saint-Louis since 2009.

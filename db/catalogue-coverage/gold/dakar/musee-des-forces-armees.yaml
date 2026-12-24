@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: musee-des-forces-armees
+ids: {wikidata: Q16886977}
+statements:
+  name: Senegalese Armed Forces Museum
+  alias: [Musée des Forces armées, Musée des Forces armées sénégalaises]
+  shape: point
+  location: {lat: 14.66704, lon: -17.44192}
+  placed_in: Senegal > Dakar
+  stood: {source: "https://www.au-senegal.com/quelques-musees-du-senegal-a-visiter,072.html?lang=fr", note: "no page read dates the house"}
+  founded: {from: "1997", source: "https://www.au-senegal.com/musee-des-forces-armees-du-senegal,2781.html"}
+  use: {value: museum, from: "1997", source: "https://www.au-senegal.com/musee-des-forces-armees-du-senegal,2781.html"}
+  access: {value: open, source: "https://www.au-senegal.com/quelques-musees-du-senegal-a-visiter,072.html?lang=fr", note: "free, Monday to Friday 8:00-17:00 (page changed in December 2025); another page of the same guide, changed in November 2025, has 9:00-16:00. No page of 2026 read says that it is open"}
+  visible: something
+  address: "75, Boulevard de la République"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Musée_des_Forces_Armées_Senegalaise"
+  picture: {rule: "the museum's entrance or a room with uniforms and arms", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  history-museums: {}
+sources:
+  - "https://www.au-senegal.com/musee-des-forces-armees-du-senegal,2781.html"
+  - "https://www.au-senegal.com/quelques-musees-du-senegal-a-visiter,072.html?lang=fr"
+  - "https://en.wikipedia.org/wiki/Musée_des_Forces_Armées_Senegalaise"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+unmodelled: []
+notes: |
+  The army's museum: the old armies of West Africa, the Senegalese tirailleurs, the colonial troops, the forces of independent Senegal and their work for the United Nations. It has a memorial to Captain Mbaye Diagne, the Senegalese hero of the genocide in Rwanda.
+  It works with the Cheikh Anta Diop university and the national archives, and has a documentation centre.

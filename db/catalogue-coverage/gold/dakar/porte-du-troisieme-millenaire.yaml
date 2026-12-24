@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: porte-du-troisieme-millenaire
+ids: {wikidata: Q3399194}
+statements:
+  name: Gate of the Third Millennium
+  alias: [Porte du Troisième Millénaire, Porte du Millénaire, Monument du Millénaire]
+  shape: point
+  location: {lat: 14.6732, lon: -17.4504}
+  placed_in: Senegal > Dakar
+  stood: {from: "2001-04-03", source: "https://fr.wikipedia.org/wiki/Porte_du_Troisième_millénaire", note: "the day of its inauguration"}
+  maker: {value: "Pierre Goudiaby Atepa", role: architect, source: "https://fr.wikipedia.org/wiki/Porte_du_Troisième_millénaire"}
+  access: {value: open, source: "https://afrique.le360.ma/societe/dakar-la-porte-du-millenaire-vieillit-mal-fait-craindre-le-pire_E7HRFLCYBZHWVBKYCHOQLX36OU/", note: "an open esplanade by the sea, with walkers every day (15 December 2025)"}
+  visible: something
+  address: "Corniche Ouest"
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Porte_du_Troisième_millénaire"
+  picture: {rule: "the three gates of growing height with the sea behind them", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  monuments-and-memorials: {type: monument}
+sources:
+  - "https://fr.wikipedia.org/wiki/Porte_du_Troisième_millénaire"
+  - "https://afrique.le360.ma/societe/dakar-la-porte-du-millenaire-vieillit-mal-fait-craindre-le-pire_E7HRFLCYBZHWVBKYCHOQLX36OU/"
+  - "https://www.au-senegal.com/porte-du-troisieme-millenaire,2808.html"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+unmodelled: []
+notes: |
+  Three gates, each larger than the last, on an esplanade of 15,000 square metres that faces the sea; the highest is 16.50 metres. The smallest stands for the first millennium, the largest for the age of communication. On the second is a woman with a flute, called "Yaye Boye", dear mother.
+  Round it are three baobabs, and date palms given by King Fahd of Saudi Arabia. President Abdoulaye Wade inaugurated it with King Mohammed VI of Morocco. It was built in six months for 300 million CFA francs, a price his opponents called too high, and
+  some Muslims objected to the statue.
+  In December 2025 the monument was wearing out, and people of the city feared that the place would be made private and shut to them.

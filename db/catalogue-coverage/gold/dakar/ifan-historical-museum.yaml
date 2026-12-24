@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ifan-historical-museum
+ids: {wikidata: Q10283605}
+statements:
+  name: Historical Museum of Senegal
+  alias: [Musée historique du Sénégal, IFAN Historical Museum, "Fort d'Estrées"]
+  shape: point
+  location: {lat: 14.67074, lon: -17.39961}
+  placed_in: Senegal > Dakar
+  within: {value: ile-de-goree, source: "https://musee-historiquedusenegal.sn/presentation"}
+  stood: {from: "1856", source: "https://musee-historiquedusenegal.sn/presentation", note: "the fort"}
+  founded: {from: "1954-06", source: "https://musee-historiquedusenegal.sn/presentation", note: "as the Musée historique de l'AOF, in another house of the island"}
+  construction: {from: "1852", until: "1856", source: "https://musee-historiquedusenegal.sn/presentation", note: "the English article on Gorée has 1852-1865"}
+  use:
+    - {value: fort, from: "1856", until: "", source: "https://musee-historiquedusenegal.sn/presentation"}
+    - {value: prison, until: "1976", source: "https://musee-historiquedusenegal.sn/actualite/histoire-du-musee-historique", note: "after the Second World War, by the English article, which has it closed in 1977"}
+    - {value: museum, from: "1989-03-03", source: "https://musee-historiquedusenegal.sn/actualite/histoire-du-musee-historique"}
+  access: {value: open, source: "https://musee-historiquedusenegal.sn/venir-au-musee", note: "Tuesday to Sunday 10:30-16:30; its first page says to 17:00. 3,000 CFA francs, residents 1,500, children to 15 and students 500, children to 7 free, school groups 500 a child (read in December 2026)"}
+  visible: something
+  website: "https://musee-historiquedusenegal.sn/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Historical_Museum_of_Senegal_in_Gorée"
+  picture: "GoréeMuséeHistorique2.JPG"
+kinds:
+  history-museums: {}
+  castles-and-fortresses: {}
+sources:
+  - "https://musee-historiquedusenegal.sn/"
+  - "https://musee-historiquedusenegal.sn/presentation"
+  - "https://musee-historiquedusenegal.sn/venir-au-musee"
+  - "https://musee-historiquedusenegal.sn/actualite/histoire-du-musee-historique"
+  - "https://en.wikipedia.org/wiki/Historical_Museum_of_Senegal_in_Gorée"
+  - "https://fr.wikipedia.org/wiki/Musée_historique_du_Sénégal_à_Gorée"
+  - "https://en.wikipedia.org/wiki/Gorée"
+  - "https://lesoleil.sn/actualites/traversee-dakar-goree-une-parenthese-hors-du-temps/"
+  - "https://lesoleil.sn/actualites/environnement/goree-face-au-defi-du-changement-climatique/"
+unmodelled:
+  - fact: "The anthropologist Guy Thilmans led the repairs of the fort and the making of the museum from 1977 to 1989"
+    class: person-tie
+    missing: "a person's work at a place, and its years"
+  - fact: "Abdoulaye Camara was the keeper of the Historical Museum of Senegal from 1989 to 2005"
+    class: person-tie
+    missing: "a person's work at a place, and its years"
+notes: |
+  The round fort at the northern tip of Gorée, which the ferry passes before it lands. Its rooms round the yard tell the history of Senegal from prehistory to today: finds from digs, the stone circles, the kingdoms, the slave trade, the resistance to
+  colonial rule and independence. The museum counts 11 rooms on one of its pages and 12 on another, and close to 500 pieces; both articles count 13 rooms.
+  The French built the fort to guard the roadstead, with Émile Pinet-Laprade in charge (the English article, which spells him Pinet-Laparde), first as the "northern battery", and named it after Vice-Admiral Jean d'Estrées, who took the island from the Dutch in 1677. Its guns fired on the Allies who tried to land in 1940.
+  The first museum was from 1954 to 1969 in the house of the signare Victoria Albis, and soon had too little room. The state gave the fort to the institute IFAN in 1977, and the anthropologist Guy Thilmans led twelve years of repairs.
+  A reporter of Le Soleil found it and the slave house shut on a day of September 2026; a guide he quotes says that the slave house shuts on Mondays. The mayor said in April 2025 that a part by the museum had sunk under the sea's blows.

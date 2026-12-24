@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: musee-des-civilisations-noires
+ids: {wikidata: Q59521062}
+statements:
+  name: Museum of Black Civilisations
+  alias: [Musée des civilisations noires, MCN]
+  shape: point
+  location: {lat: 14.67751, lon: -17.4351}
+  placed_in: Senegal > Dakar
+  within: {value: plateau, source: "https://de.wikipedia.org/wiki/Musée_des_civilisations_noires", note: "the commune; the French article has it a little away from the Plateau"}
+  stood: {from: "2015-12", source: "https://fr.wikipedia.org/wiki/Musée_des_civilisations_noires", note: "the building finished; its keys were handed over on 26 January 2016"}
+  founded: {from: "2018-12-06", source: "https://fr.wikipedia.org/wiki/Musée_des_civilisations_noires", note: "the day of its inauguration"}
+  construction: {from: "2013-12", until: "2015-12", source: "https://fr.wikipedia.org/wiki/Musée_des_civilisations_noires", note: "the first stone was laid on 20 December 2011"}
+  maker:
+    - {value: Beijing Institute of Architecture, role: architect, source: "https://de.wikipedia.org/wiki/Musée_des_civilisations_noires"}
+    - {value: Shanghai Construction Group, role: builder, source: "https://fr.wikipedia.org/wiki/Musée_des_civilisations_noires"}
+  use: {value: museum, from: "2018-12-06", source: "https://fr.wikipedia.org/wiki/Musée_des_civilisations_noires", note: "the German article has the public let in a month later"}
+  access: {value: open, source: "https://lesoleil.sn/actualites/arts-et-culture/culture-le-musee-des-civilisations-noires-un-portrait-de-la-negritude/", note: "2,000 CFA francs, students 500 (17 October 2026). Tuesday to Sunday 10:00-19:00 by a page of 2022 (https://lepetitjournal.com/dakar/annuaire/art/le-musee-des-civilisations-noires)"}
+  visible: something
+  address: "Place de la Gare, Autoroute prolongée"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_of_Black_Civilisations"
+  picture: "Musée des civilisations noires 01.jpg"
+kinds:
+  history-museums: {}
+  art-museums: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Musée_des_civilisations_noires"
+  - "https://en.wikipedia.org/wiki/Museum_of_Black_Civilisations"
+  - "https://de.wikipedia.org/wiki/Musée_des_civilisations_noires"
+  - "https://lesoleil.sn/actualites/arts-et-culture/culture-le-musee-des-civilisations-noires-un-portrait-de-la-negritude/"
+  - "https://aps.sn/le-musee-des-civilisations-noires-va-accueillir-une-retrospective-des-oeuvres-dousmane-sow-a-partir-du-25-avril/"
+  - "https://lepetitjournal.com/dakar/annuaire/art/le-musee-des-civilisations-noires"
+  - "https://www.au-senegal.com/quelques-musees-du-senegal-a-visiter,072.html?lang=fr"
+unmodelled: []
+notes: |
+  A round brown building behind the station, after the round houses of Casamance that gather rain in the middle. It has four floors and 13,785 square metres. A giant baobab by the Haitian artist Édouard Duval-Carrié meets the visitor. The rooms show
+  the sciences and writing of Africa, black figures of politics, music and sport, and art of today, some of it on slavery.
+  Léopold Sédar Senghor had the idea after the World Festival of Black Arts of 1966. China paid for the building.
+  About fifty works of the sculptor Ousmane Sow, among them Toussaint Louverture and the Nuba wrestlers, were to be shown for three years from 25 April 2026, and were there in October.

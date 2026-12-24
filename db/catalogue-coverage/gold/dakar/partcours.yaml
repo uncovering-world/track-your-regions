@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: partcours
+statements:
+  name: Partcours
+  alias: [Partcours Dakar]
+  shape: none
+  placed_in: {value: Senegal > Dakar, source: "https://partcours.art/"}
+  held_at:
+    - {value: galerie-arte, source: "https://partcours.art/lieu/galerie-arte/"}
+    - {value: institut-francais-de-dakar, source: "https://partcours.art/lieu/institut-francais-du-senegal-galerie-le-manege/", note: "its gallery, Le Manège"}
+    - {value: musee-theodore-monod, source: "https://partcours.art/", note: "shows of the Espace Artcanes and the Laboratoire Agit'Art, by the programme of 2026"}
+    - {value: gare-de-dakar, source: "https://partcours.art/", note: "a show of the Galerie Kemboury, by the programme of 2026"}
+  season: {value: "held:11/12", source: "https://partcours.art/", note: "by the editions of 2020 (https://www.partcours.art/wp-content/uploads/2020/11/partcours-9-_-catalogue-web.pdf) and 2026"}
+  occurrence: {from: "2026-11-24", until: "2026-12-13", source: "https://partcours.art/", note: "announced, the 15th, by the first and last day of its programme; the page of the gallery Le Manège has the opening on 27 November. A page of 20 December 2026 names one exhibition as part of it (https://senego.com/dakart-2026-plus-de-300-expositions-annoncees-dans-le-programme-off_2036818.html); no page read tells how it went. The last a page reports as held is the 9th, which opened in late November 2020 (https://contemporaryand.com/fr/magazines/art-in-the-year-of-the-biennale-that-was-not)"}
+  access: {value: open, source: "https://partcours.art/", note: "each house has its own hours; no page read gives a price"}
+  website: "https://partcours.art/"
+  picture: {rule: "visitors at an opening in one of its galleries", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://partcours.art/"
+  - "https://partcours.art/lieu/galerie-arte/"
+  - "https://partcours.art/lieu/institut-francais-du-senegal-galerie-le-manege/"
+  - "https://www.partcours.art/wp-content/uploads/2020/11/partcours-9-_-catalogue-web.pdf"
+  - "https://contemporaryand.com/fr/magazines/art-in-the-year-of-the-biennale-that-was-not"
+  - "https://senego.com/dakart-2026-plus-de-300-expositions-annoncees-dans-le-programme-off_2036818.html"
+unmodelled:
+  - fact: "Partcours was first held in November 2012"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "Partcours is held at once in galleries, workshops and art houses over the whole city"
+    class: one-of-many-places
+    missing: "an event held at an open set of places; held_at can name only some of them"
+notes: |
+  Some weeks at the end of the year when Dakar's galleries, workshops and art houses open their new shows one after another, quarter by quarter, with talks and walks. The houses make it together.
+  Koyo Kouoh and Mauro Petroni signed the text that opened its first booklet; sixteen houses took part then. The ninth edition, in 2020, was held although the biennale of that year was not.
+  The programme of 2026 ran beside the biennale Dak'Art, with walks to the buildings of the Plateau, the Médina and the Point E, and was to end with a feast of its 15 years at Keur Massar.

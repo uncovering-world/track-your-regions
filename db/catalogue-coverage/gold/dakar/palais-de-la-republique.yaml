@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palais-de-la-republique
+ids: {wikidata: Q3361056}
+statements:
+  name: Palace of the Republic
+  alias: [Palais de la République, Presidential Palace]
+  shape: point
+  location: {value: {lat: 14.66421, lon: -17.43279}, source: "https://fr.wikipedia.org/wiki/Palais_de_la_République_(Sénégal)"}
+  placed_in: Senegal > Dakar
+  within: {value: plateau, source: "https://fr.wikipedia.org/wiki/Palais_de_la_République_(Sénégal)"}
+  stood: {from: "1907-06-28", source: "https://fr.wikipedia.org/wiki/Palais_de_la_République_(Sénégal)", note: "the day of its inauguration; ordered in 1902, the year the guide Au Sénégal and the English article give for the building"}
+  construction: {from: "1902", until: "1907", source: "https://fr.wikipedia.org/wiki/Palais_de_la_République_(Sénégal)"}
+  maker: {value: "Henri Deglane", role: architect, source: "https://fr.wikipedia.org/wiki/Palais_de_la_République_(Sénégal)"}
+  use:
+    - {value: residence of the governor-general of French West Africa, from: "1907", until: "1959", source: "https://fr.wikipedia.org/wiki/Palais_de_la_République_(Sénégal)", note: "Ernest Roume was the first to live in it, Pierre Messmer the last"}
+    - {value: residence of the president of Senegal, from: "1960", source: "https://fr.wikipedia.org/wiki/Palais_de_la_République_(Sénégal)"}
+  access: {value: none, source: "https://en.wikipedia.org/wiki/Palace_of_the_Republic,_Dakar", note: "the president lives in it, and no page read speaks of visits"}
+  visible: something
+  website: "https://www.presidence.sn/"
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Palais_de_la_République_(Sénégal)"
+  picture: "Palais de la République of Senegel 2020.jpg"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Palais_de_la_République_(Sénégal)"
+  - "https://en.wikipedia.org/wiki/Palace_of_the_Republic,_Dakar"
+  - "https://fr.wikipedia.org/wiki/Dakar-Plateau"
+  - "https://www.au-senegal.com/palais-presidentiel,2920.html"
+  - "https://www.au-senegal.com/dakar-ville-cosmopolite,022.html?lang=fr"
+  - "https://www.au-senegal.com/monuments-historiques-et-sites-classes-du-senegal,1598.html?lang=fr"
+unmodelled: []
+notes: |
+  The palace of Senegal's president, called "la Maison blanche", the White House, in a park that faces the ocean.
+  Gaston Doumergue, then minister of the colonies, had it built for the governor-general of French West Africa. It was neoclassical, with a tower after the Trocadéro of Paris; later works gave it the plain and monumental lines of today, and no page read dates them.
+  All five presidents have lived in it, from Léopold Sédar Senghor to Bassirou Diomaye Faye, president since 2024. It is on the national list of historic monuments.

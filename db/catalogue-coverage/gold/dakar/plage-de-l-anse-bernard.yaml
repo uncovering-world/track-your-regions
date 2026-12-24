@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plage-de-l-anse-bernard
+statements:
+  name: Plage de l'Anse Bernard
+  alias: [Anse Bernard, Terrou Baye Sogui]
+  shape: area
+  location: {value: {lat: 14.65679, lon: -17.43375}, source: "https://en.wikivoyage.org/wiki/Dakar"}
+  placed_in: Senegal > Dakar
+  access: {value: open, source: "https://www.dakaractu.com/Anse-Bernard-disparu-pendant-une-baignade-un-mecanicien-de-21-ans-retrouve-sans-vie_a274182.html", note: "people bathed there in July 2026, with lifeguards. In July 2024 a news site wrote that the parcelling-out of the shore had left ordinary people almost no way to it, and the prime minister promised to give it back"}
+  visible: something
+  picture: "Plage de Anse Bernard à Dakar.jpg"
+  outline: {osm: relation/7001558}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Dakar"
+  - "https://afrique.le360.ma/societe/senegal-la-plage-danse-bernard-une-belle-vue-sur-dakar-qui-nechappe-pas-a-la-predation-fonciere_J2MUGPOJFFDFRLNFZEWKAO34GU/"
+  - "https://www.dakaractu.com/Anse-Bernard-disparu-pendant-une-baignade-un-mecanicien-de-21-ans-retrouve-sans-vie_a274182.html"
+  - "https://lepetitjournal.com/dakar/a-voir-a-faire/ou-se-baigner-dakar-343017"
+unmodelled: []
+notes: |
+  The beach of the city centre, quiet, with a fine view of Dakar. Wikivoyage finds its small waves right for a swim (2020), and a visitor quoted in 2022 calls the water clean. A man of 21 went missing here while bathing on 20 July 2026 and was found dead the next day.
+  Its older name, Terrou Baye Sogui, is the landing place of Baye Sogui, a master fisherman of the 17th century. In June 2024 Prime Minister Ousmane Sonko came and ordered an urgent plan to lay out the shore for the public; no page read says what came of it.

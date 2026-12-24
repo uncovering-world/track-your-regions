@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: marche-tilene
+statements:
+  name: Marché Tilène
+  alias: [Tilène Market]
+  shape: point
+  location: {value: {lat: 14.68171, lon: -17.44967}, source: "https://www.openstreetmap.org/way/207728483", note: "the middle of the market on the map"}
+  placed_in: Senegal > Dakar
+  within: {value: medina, source: "https://www.au-senegal.com/les-marches-du-senegal,064.html"}
+  stood: {source: "https://lesoleil.sn/actualites/economie/le-calvaire-des-commercants-et-usagers-a-tilene-et-aux-hlm/", note: "at work in August 2026; no page read says since when"}
+  access: {value: open, source: "https://lesoleil.sn/actualites/economie/le-calvaire-des-commercants-et-usagers-a-tilene-et-aux-hlm/", note: "trading on Friday 28 August 2026 at 11:00; no page read gives its hours"}
+  visible: something
+  address: "Avenue Blaise Diagne"
+  picture: {rule: "the stalls or an alley of the Tilène market", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  markets: {}
+sources:
+  - "https://www.openstreetmap.org/way/207728483"
+  - "https://www.au-senegal.com/les-marches-du-senegal,064.html"
+  - "https://lesoleil.sn/actualites/economie/le-calvaire-des-commercants-et-usagers-a-tilene-et-aux-hlm/"
+  - "https://senego.com/marches-tilene-et-hlm-les-commercants-face-a-la-boue-et-aux-clients-absents_2002236.html"
+  - "https://fr.allafrica.com/stories/202601120402.html"
+unmodelled: []
+notes: |
+  The market of the Médina, which the guide Au Sénégal calls the most authentic of the city: fruit and vegetables outside; food, spices, jewellery, fabrics, second-hand clothes, kitchen things and incense inside.
+  In the rainy season its alleys fill with mud, and many customers stay away (Le Soleil, 13 September 2026). It caught fire in March 2017. No page read says when it was opened.

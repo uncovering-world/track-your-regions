@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: marche-sandaga
+ids: {wikidata: Q119520206}
+statements:
+  name: Marché Sandaga
+  alias: [Sandaga Market]
+  shape: point
+  location: {value: {lat: 14.67022, lon: -17.43753}, source: "https://en.wikivoyage.org/wiki/Dakar"}
+  placed_in: Senegal > Dakar
+  within: {value: plateau, source: "https://fr.wikipedia.org/wiki/Dakar-Plateau"}
+  stood: {from: "1935?", source: "https://www.au-senegal.com/marche-sandaga,2794.html", note: "the first hall, which the guide has built between 1933 and 1935; the news sites Senego and Le360 have 1933. The hall was pulled down on 2 August 2020, and the market goes on in the streets round it"}
+  construction:
+    - {from: "1933", until: "1935", source: "https://www.au-senegal.com/marche-sandaga,2794.html"}
+    - {source: "https://senego.com/mouhamadou-makhtar-cisse-ambitionne-de-faire-du-marche-sandaga-un-modele-de-securite_1981270.html", note: "a new hall of the same look, being built in July and September 2026 and not finished; no page read gives the day the work began, and in April 2025 the traders still waited for it"}
+  access: {value: open, source: "https://fr.allafrica.com/stories/202609290352.html", note: "the stalls in the streets round the site, 28 September 2026; the hall is a building site"}
+  visible: something
+  address: "Avenue Lamine Guèye, at the corner of Avenue Émile Badiane"
+  picture: {value: "DakarSandaga.jpg", note: "the old hall, in 2007; it was pulled down in 2020"}
+kinds:
+  markets: {}
+sources:
+  - "https://www.au-senegal.com/marche-sandaga,2794.html"
+  - "https://www.au-senegal.com/vers-la-rehabilitation-du-marche-de-sandaga,15725.html"
+  - "https://www.au-senegal.com/les-marches-du-senegal,064.html"
+  - "https://afrique.le360.ma/societe/dakar-qui-pour-demeler-lecheveau-du-marche-sandaga-demoli-et-qui-attend-toujours-sa-reconstruction_LYLG36G6FVEKFMMLGHNWY4EQXQ/"
+  - "https://senego.com/mouhamadou-makhtar-cisse-ambitionne-de-faire-du-marche-sandaga-un-modele-de-securite_1981270.html"
+  - "https://fr.allafrica.com/stories/202609290352.html"
+  - "https://fr.wikipedia.org/wiki/Dakar-Plateau"
+  - "https://en.wikivoyage.org/wiki/Dakar"
+unmodelled:
+  - fact: "The hall of the Sandaga market is being rebuilt, while the trade goes on in the streets round it"
+    class: part-state
+    missing: "a closure of a part of a place: closure and access speak of the whole"
+notes: |
+  The great market of the city centre, which the guide Au Sénégal calls the most classic of Dakar. A fire struck it on 25 October 2013, and its hall, in the neo-Sudanese style, was pulled down in August 2020 as old and unsafe, although it was a listed monument. The new one was promised within 24 months. In September 2026 it was still being built, and
+  traders in shoes, clothes and telephone parts filled the pavements round it.
+  The old hall sold food on two floors by the guide, and on three levels by Wikivoyage: meat and vegetables, fish in the basement, food stalls on the roof. The name is said to come from a tree, "dang ga", that marked its centre. Wikivoyage warns of pickpockets and pushy sellers.
