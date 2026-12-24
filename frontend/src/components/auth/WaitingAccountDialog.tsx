@@ -3,6 +3,7 @@ import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, Typog
 import { eraseAccount, type DeletionPending } from '../../api/auth';
 import { ApiError } from '../../api/fetchUtils';
 import { useAuth } from '../../hooks/useAuth';
+import { takeFocus } from '../../utils/takeFocus';
 import { ErasureDay } from './ErasureDay';
 
 type Step = 'choice' | 'erase' | 'erased';
@@ -12,8 +13,6 @@ const TITLE: Record<Step, string> = {
   erase: 'Erase your account now?',
   erased: 'Your account is erased',
 };
-
-const takeFocus = (element: HTMLElement | null) => { element?.focus(); };
 
 /**
  * What a right sign-in to an account that waits to be erased opens, whichever

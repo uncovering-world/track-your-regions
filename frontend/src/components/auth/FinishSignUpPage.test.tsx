@@ -39,7 +39,8 @@ function open(answers: Record<string, Answer>, at = LETTER) {
 }
 const made = (route: string) => calls.filter(call => call.route === route);
 const address = () => screen.getByRole('status', { name: 'address' }).textContent;
-const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+/** Presses the button as a person does, the focus on it. */
+const press = (name: string) => { const button = screen.getByRole('button', { name }); button.focus(); fireEvent.click(button); };
 const button = (name: string) => screen.findByRole('button', { name });
 
 async function fill({ name = 'Marta', password = 'warsaw-1998', confirm }: { name?: string; password?: string; confirm?: string } = {}) {
@@ -58,6 +59,7 @@ describe('a link that works', () => {
   it('asks for a name and a password, shows whose account it will be, and makes nothing by being opened', async () => {
     open({ 'POST /sign-up-link': GOOD });
     expect(await screen.findByRole('heading', { name: 'Create your account' })).toBeInTheDocument();
+    expect(screen.getByLabelText(/display name/i)).toHaveFocus();
     const email = screen.getByLabelText('Email');
     expect(email).toHaveValue(marta.email);
     expect(email).toHaveAttribute('readonly');
@@ -172,7 +174,10 @@ describe('a link that works', () => {
     });
     await fill();
     press('Create account');
-    expect(await screen.findByRole('heading', { name: 'You already have an account' })).toBeInTheDocument();
+    // The pressed button is gone: the heading takes the focus, read with the words under it.
+    const heading = await screen.findByRole('heading', { name: 'You already have an account' });
+    expect(heading).toHaveFocus();
+    expect(heading).toHaveAccessibleDescription(/^It was made with this address/);
     expect(screen.queryByRole('button', { name: 'Get a new link' })).toBeNull();
     press('Sign in');
     expect(await screen.findByRole('dialog', { name: 'Sign In' })).toBeInTheDocument();
@@ -189,6 +194,7 @@ describe('a link that works', () => {
     press('Sign out');
     expect(await button('Sign in')).toBeEnabled();
     expect(getAccessToken()).toBeNull();
+    expect(screen.getByRole('heading', { name: 'You already have an account' })).toHaveFocus();
   });
 });
 
@@ -207,7 +213,7 @@ describe('a link that no longer works', () => {
     open({ 'POST /sign-up-link': GOOD, 'POST /finish-sign-up': DEAD });
     await fill();
     press('Create account');
-    expect(await screen.findByRole('heading', { name: 'This link no longer works' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'This link no longer works' })).toHaveFocus();
     expect(getAccessToken()).toBeNull();
   });
 
