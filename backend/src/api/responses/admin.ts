@@ -21,7 +21,7 @@ import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { CuratorScope, UserRole } from './auth.js';
 import { OperationProgressAnswer } from './operation.js';
 import { ChangedField } from './reviewQueue.js';
-import { ImageCredit } from './experiences.js';
+import { ImageCredit } from './imageCredit.js';
 
 /** A timestamp as the wire carries it: the handler converts the driver's `Date`. */
 const timestamp = z.iso.datetime({ offset: true });

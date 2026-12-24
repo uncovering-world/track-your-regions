@@ -14,7 +14,7 @@
 
 import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
-import { ImageCredit } from './experiences.js';
+import { ImageCredit } from './imageCredit.js';
 
 const CrowdingPin = z.enum(CHECK_VALUES.source_records.crowding_pin)
   .describe("A curator's answer: list keeps the place among what a reader is shown and counts it as one of the ten; "

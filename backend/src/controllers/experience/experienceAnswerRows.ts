@@ -14,10 +14,10 @@ import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import type { MadeDate } from '@tyr/shared/lifetime';
 import { commonsFilePage } from '@tyr/shared/pictures';
 import type {
-  Experience, ExperienceDetail, NoLongerExperience, NoLongerMark, NotYetExperience, ExperienceRegionRef, ExperienceSearchResult, ExperienceTreasure, ImageCredit,
-  ListedImageCredit,
+  Experience, ExperienceDetail, NoLongerExperience, NoLongerMark, NotYetExperience, ExperienceRegionRef, ExperienceSearchResult, ExperienceTreasure,
   LinkedPlace, PlaceFocus, SiteFind, WorkLeft, WorkVenue,
 } from '../../api/responses/experiences.js';
+import type { ImageCredit, ListedImageCredit } from '../../api/responses/imageCredit.js';
 import type { CommemoratedSubject, MarkedLife } from '../../api/responses/placePeople.js';
 import type { ListedKind, PlaceKind } from '../../api/responses/placeKind.js';
 import type { CheckValue } from '../../db/schema.generated.js';

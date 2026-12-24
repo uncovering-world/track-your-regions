@@ -23,7 +23,8 @@ import { WEBSITE_OUTCOMES, WEBSITE_REASONS } from '../../services/websiteCheck/c
 import { PICTURE_CLASSES } from '../../services/pictureClass/classifyPicture.js';
 import { AdmissionWhy } from './admission.js';
 import { PartsAnItemHolds } from './parts.js';
-import { ImageCredit, LinkedPlace, MadeDate } from './experiences.js';
+import { LinkedPlace, MadeDate } from './experiences.js';
+import { ImageCredit } from './imageCredit.js';
 import { CLAIM_FIELDS } from '@tyr/shared/placeFields';
 
 export const ContentKind = z.enum(CONTENT_KINDS)

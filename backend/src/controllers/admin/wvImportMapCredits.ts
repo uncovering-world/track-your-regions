@@ -10,7 +10,7 @@
  */
 
 import type { z } from 'zod/v4';
-import type { ImageCredit } from '../../api/responses/experiences.js';
+import type { ImageCredit } from '../../api/responses/imageCredit.js';
 import type { MapImageCredits } from '../../api/responses/wvImportTreeOps.js';
 import { userAgent } from '../../config/userAgent.js';
 import { pool } from '../../db/index.js';

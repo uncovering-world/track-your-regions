@@ -35,7 +35,8 @@ import {
 import { CURATION_REASON_CODES } from '@tyr/shared/curationLog';
 import { AdmissionWhy } from './admission.js';
 import { CardCrowding, ContentKind } from './curation.js';
-import { DescriptionSource, ImageCredit, LinkedPlace, MadeDate, WorkArticle, WorkVenue } from './experiences.js';
+import { DescriptionSource, LinkedPlace, MadeDate, WorkArticle, WorkVenue } from './experiences.js';
+import { ImageCredit } from './imageCredit.js';
 
 export const RegionCrossing = z.strictObject({
   worldView: z.string().describe('The hierarchy whose regions the move crosses.'),
