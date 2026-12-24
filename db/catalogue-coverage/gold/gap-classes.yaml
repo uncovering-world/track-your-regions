@@ -21,8 +21,8 @@
 - class: work-date
   verdict: prose
   definition: >-
-    When a work was made, in a file written before a work had the field `made`. A city that declares the field
-    states the date there.
+    When a work with no file of its own was made, told in the file of the place that holds it. A work that has
+    a file states the date there, as `made`.
 - class: first-date
   verdict: asked
   issues: [1676]
