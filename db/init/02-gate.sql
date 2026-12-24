@@ -104,7 +104,7 @@ CREATE INDEX IF NOT EXISTS idx_curation_log_batch ON experience_curation_log (ba
 -- each table in 01-schema.sql, and a work's list with its table (db/init/06-works.sql).
 ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_curated_fields_check;
 ALTER TABLE experiences ADD CONSTRAINT experiences_curated_fields_check CHECK (curated_fields <@ ARRAY[
-    'name', 'name_local', 'subtitle', 'description', 'tags', 'location', 'boundary', 'path', 'image_url',
+    'name', 'name_local', 'subtitle', 'description', 'tags', 'location', 'boundary', 'path', 'image_url', 'address',
     'metadata.website', 'metadata.wikipediaUrl', 'metadata.imageCredit', 'metadata.descriptionAdaptedFrom',
     'metadata.unescoUrl', 'metadata.inscription',
     'subjects.commemorates', 'subjects.depicts', 'makers', 'founded', 'ruined', 'secular']::varchar[]);
