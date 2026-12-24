@@ -266,11 +266,11 @@ export function AssignmentPanel() {
               )}
               <Box sx={{ display: 'flex', gap: 3, mt: 2 }}>
                 <Box>
-                  <Typography variant="h5">{status.groundRows || 0}</Typography>
+                  <Typography variant="h6" component="div">{status.groundRows || 0}</Typography>
                   <Typography variant="caption" color="text.secondary">Ground rows</Typography>
                 </Box>
                 <Box>
-                  <Typography variant="h5">{status.placeRows || 0}</Typography>
+                  <Typography variant="h6" component="div">{status.placeRows || 0}</Typography>
                   <Typography variant="caption" color="text.secondary">Place rows</Typography>
                 </Box>
               </Box>
