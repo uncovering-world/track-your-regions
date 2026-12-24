@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tianqiao-theatre
+ids: {wikidata: Q15934839}
+statements:
+  name: Tianqiao Theatre
+  alias: [Tianqiao Theater, 天桥剧场, Tianqiao Juchang, 和平剧场, 红卫兵剧场]
+  shape: point
+  location: {lat: 39.88156, lon: 116.38998}
+  placed_in: China > Beijing
+  use:
+    - {value: theatre, from: "1954-01-16", until: "1991", source: "https://zh.wikipedia.org/wiki/天桥剧场", note: "in the first house"}
+    - {value: theatre, from: "2001", source: "https://zh.wikipedia.org/wiki/天桥剧场", note: "of the National Ballet of China"}
+  access: {value: open, source: "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html", note: "for performances, with their ticket: the ballet Three Dreams on 24-26 December 2026 at 19:30. Wikivoyage has tickets at 100-600 yuan and gives no date"}
+  visible: something
+  address: "30 Beiwei Road, Xicheng District, Beijing"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/天桥剧场"
+  stood:
+    - {from: "1954-01-16", until: "1991", reason: demolished, source: "https://zh.wikipedia.org/wiki/天桥剧场", note: "begun in 1953; built anew on the same ground from 1991"}
+    - {from: "2001", source: "https://zh.wikipedia.org/wiki/天桥剧场"}
+  picture: "Tianqiao Theatre (20230302095601).jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/天桥剧场"
+  - "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html"
+  - "https://en.wikivoyage.org/wiki/Beijing/Xicheng"
+unmodelled: []
+notes: |
+  The home stage of the National Ballet of China, for ballet, opera and symphonies, with some 1,200 seats on three floors.
+  It opened as the Peace Theatre and soon took the name of the Heavenly Bridge; in the Cultural Revolution it was the Red Guards' Theatre for a time.
+  It is not the Tianqiao Acrobatics Theatre near by, nor the large Tianqiao Performing Arts Centre across the street to its east, nor the teahouse stage where the crosstalk club Deyunshe plays.

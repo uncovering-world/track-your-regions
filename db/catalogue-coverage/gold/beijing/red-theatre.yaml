@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: red-theatre
+statements:
+  name: Red Theatre
+  alias: [Red Theater, 红剧场, Hong Juchang, Chongwen Workers' Cultural Palace theatre, 崇文工人文化宫]
+  shape: point
+  location: {value: {lat: 39.884327, lon: 116.4260016}, source: "https://en.wikivoyage.org/wiki/Beijing/Chongwen"}
+  placed_in: {value: China > Beijing, source: "https://en.wikivoyage.org/wiki/Beijing/Chongwen"}
+  use:
+    - {value: theatre, source: "https://en.wikivoyage.org/wiki/Beijing/Chongwen", note: "in the Workers' Palace of the former Chongwen District; no page read says since when"}
+  access: {value: open, source: "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html", note: "for performances, with their ticket. On 21-27 December 2026 an acrobatic show of the Suining troupe from Sichuan two times on most days, 16:10 and 17:40. By a page of 18 December 2026 a seat has a price of 380 yuan in the back rows of the middle, and agents sell from 169 yuan; children by their age and height (https://wildgreatwall.com/red-theatre/)"}
+  visible: something
+  address: {value: "44 Xingfu Street, Dongcheng District, Beijing", source: "https://www.chinabeijingprivatetour.com/tickets/show/legend-of-kung-fu-show-beijing.htm"}
+  stood: true
+  picture: "Red theatre, Beijing.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Beijing/Chongwen"
+  - "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html"
+  - "https://www.chinabeijingprivatetour.com/tickets/show/legend-of-kung-fu-show-beijing.htm"
+  - "https://www.tour-beijing.com/tickets/beijing/kung_fu_show.php"
+  - "https://wildgreatwall.com/red-theatre/"
+unmodelled: []
+notes: |
+  The house where the show The Legend of Kung Fu was played every evening from 15 July 2004: a boy comes to a monastery and grows up to be a master, told with fights, acrobatics and dance.
+  In December 2026 the city's list of shows has another one here twice a day, acrobatics on the heroes of the kingdom of Shu, and no kung fu; an agent who took a group there that month calls the show Splendid China, about an hour long. One of the agencies that sold seats for the Legend has closed the booking, while another still offers it.
+  It was the theatre of the Chongwen Workers' Cultural Palace, and was refitted and given its name for the Legend. No page read dates the house.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: liubiju
+ids: {wikidata: Q10893271}
+statements:
+  name: Liubiju
+  alias: [Liu Bi Ju, 六必居, 六必居酱园, 源升号]
+  shape: point
+  placed_in: China > Beijing
+  use:
+    - {value: pickle shop, source: "https://zh.wikipedia.org/wiki/六必居", note: "perhaps a wine shop first. By this article wine came before pickles; no page read dates the change"}
+  access: {value: open, source: "https://news.bjd.com.cn/2026/11/13/12029961.shtml", note: "as of November 2026. Every day 8:30-19:30 when it opened again after repairs, on 8 September 2016 (https://m.bjnews.com.cn/detail/155150887814033.html); no page read gives later hours"}
+  closure: {from: "2014~", until: "2016-09-08", source: "https://m.bjnews.com.cn/detail/155150887814033.html", note: "two years of repairs"}
+  visible: something
+  address: {value: "3 Liangshidian Street, Xicheng District, Beijing", source: "https://xinwen.bjd.com.cn/content/s621c9c6ae4b054a95574dac0.html"}
+  website: {value: "http://www.liubiju.com.cn", source: "https://en.wikivoyage.org/wiki/Beijing/Xicheng", note: "not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Liubiju"
+  founded: {from: "1680~", until: "1720~", source: "https://zh.wikipedia.org/wiki/六必居", note: "by the account books and deeds that Deng Tuo read in 1965. The firm told of 1530 and now tells of 1436, from an old photograph taken for its five hundredth year"}
+  stood: true
+  picture: {rule: "a photograph of the Liubiju shop in Liangshidian Street", note: "Commons has none in December 2026, only its pickles at a fair of September 2025"}
+kinds:
+  shops: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Liubiju"
+  - "https://zh.wikipedia.org/wiki/六必居"
+  - "https://news.bjd.com.cn/2026/11/13/12029961.shtml"
+  - "https://m.bjnews.com.cn/detail/155150887814033.html"
+  - "https://xinwen.bjd.com.cn/content/s621c9c6ae4b054a95574dac0.html"
+  - "https://en.wikivoyage.org/wiki/Beijing/Xicheng"
+  - "https://xinwen.bjd.com.cn/content/s69d0a9eae4b0687a2893860a.html"
+unmodelled: []
+notes: |
+  The pickle shop of old Beijing: cucumbers, melons, radish and ginger shoots in sweet bean sauce, and the sauces themselves ladled out of large jars. One smells it from the door.
+  The name means the place of the six musts, and there are several stories of what they are: the six rules of a brewer, for good grain, good yeast, clean work, good water, good jars and the right fire; or the six daily needs that the shop sold, all but tea. By a third one six partners asked Yan Song, the minister of the Ming, for a signboard with "six hearts", and he put one more stroke on it. A scholar gives the old board to Jiang Ligang, a calligrapher of the Ming.
+  The books name the shop Yuanshenghao in 1728 and Liubiju for the first time in 1741.
+  Its museum of pickles, a few steps south of the shop, opened on 8 November 2019 and keeps the old board; the shop's lost well, which experts date to the Ming, came to light when it was built. Its craft is on the national list of living heritage.

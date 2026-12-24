@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: niujie
+ids: {wikidata: Q15554799}
+statements:
+  name: Niujie
+  alias: [Ox Street, Oxen Street, 牛街, Niu Jie, 礼拜寺街, Beijing's Muslim quarter]
+  shape: area
+  location: {lat: 39.88514, lon: 116.35744}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1997", source: "https://zh.wikipedia.org/wiki/牛街", note: "the lanes on both sides pulled down in two stages, the second begun in 2000, with a road 40 m wide and blocks of flats in their place"}
+  access: {value: open, source: "https://www.chinabeijingprivatetour.com/attractions/show/niujie-mosque.htm", note: "streets with food shops and markets, open at any time; at noon and in the evening one queues"}
+  visible: something
+  address: "Niujie, Xicheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Niujie"
+  picture: "North start of Niujie St (20201125145623).jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Niujie"
+  - "https://zh.wikipedia.org/wiki/牛街"
+  - "https://www.chinabeijingprivatetour.com/attractions/show/niujie-mosque.htm"
+  - "https://peking.bjd.com.cn/content/s69b77030e4b0687a28929b53.html"
+unmodelled: []
+notes: |
+  The quarter of the Hui, the Chinese Muslims, round the oldest mosque of Beijing: halal butchers, pressed rice cakes, braised beef by the pound, and mutton hotpot at Jubaoyuan.
+  Hardly a house is old. The lanes went from 1997 on; the new flats are painted green and white, some with arches and domes. The old road is a cycle path now, and a screen wall and old trees stand between the lanes of the new one. Most of the families came back, and more than half of those in the heart of the quarter were Hui in 2000.
+  The name means Ox Street, for the beef sold in it under the Ming; by another story it was Pomegranate Street, for the trees the Muslims grew. The Hui of old were known for three knives: the mason's, the butcher's and the one for cutting cakes.
+  No page read gives a year for its beginning. A quarter of Muslims is told of since the Yuan, when they came with the Mongol armies and the tile works.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: natural-history-museum
+ids: {wikidata: Q846583}
+statements:
+  name: National Natural History Museum of China
+  alias: [Beijing Museum of Natural History, Beijing Natural History Museum, 国家自然博物馆, 北京自然博物馆, NNHM]
+  shape: point
+  location: {lat: 39.88165, lon: 116.39365}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1956-10", until: "1958-05", source: "https://zh.wikipedia.org/wiki/国家自然博物馆"}
+    - {until: "1992-09", source: "https://zh.wikipedia.org/wiki/国家自然博物馆", note: "the Tian Jiabing Building"}
+  use:
+    - {value: museum, from: "1959-01", source: "https://zh.wikipedia.org/wiki/国家自然博物馆"}
+  access: {value: open, source: "https://www.nnhm.org.cn/cgzx/wap_index.shtml", note: "9:00-17:00, last entry 16:30, closed on Mondays except public holidays, as read in December 2026. Free since 1 July 2008. Booking with a passport or an identity card up to three days ahead on its website or on WeChat; none at the door, and children and the old need it too"}
+  visible: something
+  address: "126 Tianqiao South Street, Dongcheng District, Beijing"
+  website: "https://www.nnhm.org.cn"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Natural_History_Museum_of_China"
+  founded: {from: "1951-04-02", source: "https://zh.wikipedia.org/wiki/国家自然博物馆", note: "as the office that prepared a central museum"}
+  stood: {from: "1958-05", source: "https://zh.wikipedia.org/wiki/国家自然博物馆"}
+  picture: "Beijing Museum of Natural History 2.jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Natural_History_Museum_of_China"
+  - "https://zh.wikipedia.org/wiki/国家自然博物馆"
+  - "https://de.wikipedia.org/wiki/Naturhistorisches_Museum_Peking"
+  - "https://www.nnhm.org.cn/cgzx/wap_index.shtml"
+  - "https://news.bjd.com.cn/2026/01/14/11523798.shtml"
+  - "http://www.news.cn/local/20250103/760d8f0791bc4a0facfc743d38fb0bd5/c.html"
+unmodelled: []
+notes: |
+  Dinosaurs of China: Mamenchisaurus, 26 m long, small feathered ones from Liaoning, and nests of eggs. There are also a skull of a Yellow River elephant, an aquarium in the basement, moving models of dinosaurs, and rooms on the human body with real specimens.
+  It was planned as the central museum of the country, was handed to the city, whose museum it still is, and was called the Beijing Museum of Natural History from 1962. It took its present name on 5 June 2023, and many guides have the old one.
+  A new house is being built in Fengtai, in the south of the city, and is to open for trial in October 2029.

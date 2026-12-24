@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: longtan-park
+ids: {wikidata: Q130899}
+statements:
+  name: Longtan Park
+  alias: [Longtan Lake Park, Dragon Pool Park, Dragon Pond Park, 龙潭公园, 龙潭湖公园]
+  shape: area
+  location: {lat: 39.87694, lon: 116.43556}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1952", source: "https://zh.wikipedia.org/wiki/龙潭公园_(北京)", note: "foul water led off and a lake made"}
+  maker: {value: Liang Sicheng, role: architect, source: "https://en.wikipedia.org/wiki/Longtan_Lake_Park", note: "asked to plan the ground as a park"}
+  use:
+    - {value: public park, from: "1952", source: "https://zh.wikipedia.org/wiki/龙潭公园_(北京)", note: "founded in 1984 by the city's page (https://www.beijing.gov.cn/renwen/rwzyd/lyjq/4A/ltgy/202210/t20221019_2839413.html)"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Beijing/Chongwen", note: "6:00-20:30 and 2 yuan by Wikivoyage, which gives no date; a page of the city of June 2022 has 2 yuan too (https://english.beijing.gov.cn/specials/beijinglifeonthesubway/landmarksalongthesubwaylines/line5/202206/t20220624_2750374.html)"}
+  visible: something
+  address: "8 Longtan Road, Dongcheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Longtan_Lake_Park"
+  stood: {from: "1952", source: "https://zh.wikipedia.org/wiki/龙潭公园_(北京)"}
+  picture: "Longtan Park pic 6.jpg"
+  outline: {osm: way/33607759}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Longtan_Lake_Park"
+  - "https://zh.wikipedia.org/wiki/龙潭公园_(北京)"
+  - "https://www.beijing.gov.cn/renwen/rwzyd/lyjq/4A/ltgy/202210/t20221019_2839413.html"
+  - "https://en.wikivoyage.org/wiki/Beijing/Chongwen"
+  - "https://english.beijing.gov.cn/specials/beijinglifeonthesubway/landmarksalongthesubwaylines/line5/202206/t20220624_2750374.html"
+unmodelled: []
+notes: |
+  A park of the neighbourhood east of the Temple of Heaven, with a lake, bridges and a great many dragons: on gates, on rocks and in the name, which means dragon pool: the lake was thought of as the head of the Dragon Beard Ditch. There are boats for hire, a climbing wall and a bird market; a temple fair with games and sports is held at the Spring Festival.
+  The hollow is where clay was dug for the bricks of the Outer City's wall under the Jiajing Emperor, and it filled with foul water later.
+  In the west stands the temple of Commander Yuan Chonghuan, a monument of the city, with a name board by Kang Youwei.
+  A hall in the south, opened on 26 October 2009, is given to Shi Chuanxiang, a carrier of night soil whom the head of state received in 1959 as a model worker.

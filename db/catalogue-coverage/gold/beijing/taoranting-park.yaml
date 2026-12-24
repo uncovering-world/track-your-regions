@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taoranting-park
+ids: {wikidata: Q835886}
+statements:
+  name: Taoranting Park
+  alias: [Taoran Pavilion Park, Joyous Pavilion Park, 陶然亭公园, Taoranting, 江亭]
+  shape: area
+  location: {lat: 39.87244, lon: 116.37546}
+  placed_in: China > Beijing
+  construction:
+    - {until: "1695", source: "https://zh.wikipedia.org/wiki/陶然亭公园", note: "the pavilion, inside a nunnery founded under the Yuan; Jiang Zao soon made a hall of three bays out of it, and in 1978 and 1979 the nunnery was put in order again"}
+    - {from: "1952-04", until: "1952-10", source: "https://zh.wikipedia.org/wiki/陶然亭公园", note: "lakes dug and hills heaped up from the earth"}
+    - {until: "1985", source: "https://zh.wikipedia.org/wiki/陶然亭公园", note: "the Garden of Famous Pavilions, copies in full size of over ten from all over China"}
+  use:
+    - {value: public park, from: "1955", source: "https://zh.wikipedia.org/wiki/陶然亭公园"}
+  access: {value: open, source: "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562538.html", note: "as of March 2026: 6:00-22:00 from April to October, 6:00-21:30 from November to March, last entry 21:00; the nunnery 8:00-18:00 and 8:30-17:30. 2 yuan, half price 1 yuan"}
+  visible: something
+  address: "19 Taiping Street, Xicheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taoranting_Park"
+  stood: {from: "1952-10", source: "https://zh.wikipedia.org/wiki/陶然亭公园", note: "the lakes and hills; open to the public since 1955"}
+  picture: "Taoranting Park 1.jpg"
+  outline: {osm: way/30784976}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Taoranting_Park"
+  - "https://zh.wikipedia.org/wiki/陶然亭公园"
+  - "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562538.html"
+unmodelled:
+  - fact: "Li Dazhao rented two rooms of the Cibei Nunnery in Taoranting Park of Beijing for the secret work of the Communist Party, from 1921 to 1923"
+    class: person-tie
+    missing: "a person's work at a place that is in the catalogue for another reason, with its years"
+notes: |
+  A park of lakes and pavilions, some old, more of them copies of famous ones from all over China. Boats are let on the water.
+  The one that gave the name stands on the island, a hall open to the air in the small Cibei Nunnery. Jiang Zao, the officer over the emperor's tile kilns, built it in 1695 and named it with a line of Bai Juyi, on drinking together once the chrysanthemums are yellow. Most gardens of the capital were for the emperor's family then, so writers and officials came here to drink and make verses.
+  In 1920 young Mao Zedong and Zhou Enlai took part in meetings in the nunnery; one of the two rooms rented there for Li Dazhao is shown as it was.
+  Under the pines are the graves of Gao Junyu, one of the first Communists of China, and of the writer Shi Pingmei, who loved each other; couples come to them. His ashes have been at the Babaoshan cemetery since 1973.
+  It was the first new park that the People's Republic made in Beijing. The land had been clay pits, reeds and graves. The Yunhui Tower and the Qingyin Pavilion, of the eighteenth century, were taken down in Zhongnanhai in 1954 and put up again here.

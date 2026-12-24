@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dashilar
+ids: {wikidata: Q2791717}
+statements:
+  name: Dashilar
+  alias: [Dashilan, Dazhalan, Dashilan Street, 大栅栏, 廊房四条, Dashilar Commercial Street]
+  shape: line
+  length_km: {value: 0.275, source: "https://zh.wikipedia.org/wiki/大栅栏"}
+  location: {value: {lat: 39.89453, lon: 116.38998}, source: "https://en.wikivoyage.org/wiki/Beijing/Xicheng", note: "the point of the Chinese article and of Wikidata, 39.8941, 116.3944, lies east of Qianmen Street, and Dashilar runs west from it"}
+  placed_in: China > Beijing
+  construction:
+    - {until: "2000", source: "https://zh.wikipedia.org/wiki/大栅栏", note: "the iron gate at its mouth, in the place of the wooden one"}
+  use:
+    - {value: shopping street, from: "1421~", source: "https://xinwen.bjd.com.cn/content/s65e931c0e4b0641781565dda.html", note: "since the Yongle Emperor had some 800 shop houses built outside the Qianmen after the court had moved to Beijing"}
+  access: {value: open, source: "https://zh.wikipedia.org/wiki/大栅栏", note: "a street, open at any time; no page read gives a rule. The shops keep their own hours"}
+  visible: something
+  address: "Dashilar Street, west of Qianmen Street, Xicheng District, Beijing"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/大栅栏"
+  stood: {from: "1421~", source: "https://xinwen.bjd.com.cn/content/s65e931c0e4b0641781565dda.html", note: "as Langfang Sitiao, the fourth of the shop lanes built under the Yongle Emperor after the court had moved to Beijing, in 1421 (https://en.wikipedia.org/wiki/Zhongnanhai)"}
+  picture: "Dashilanr.jpg"
+  line: {osm: way/30680703}
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Dashilan"
+  - "https://zh.wikipedia.org/wiki/大栅栏"
+  - "https://zh.wikipedia.org/wiki/瑞蚨祥"
+  - "https://en.wikipedia.org/wiki/Zhongnanhai"
+  - "https://en.wikivoyage.org/wiki/Beijing/Xicheng"
+  - "https://xinwen.bjd.com.cn/content/s65e931c0e4b0641781565dda.html"
+  - "https://english.beijing.gov.cn/latest/news/202602/t20260204_4490881.html"
+unmodelled: []
+notes: |
+  A short lane of old firms: silk at Ruifuxiang, cloth shoes at Neiliansheng, tea at Zhang Yiyuan, medicine at Tongrentang. "On the head Majuyuan, on the feet Neiliansheng, on the body the eight Xiang, at the waist the four Heng" was how a rich man was dressed; of the eight silk houses with
+  Xiang in their name only Ruifuxiang is left.
+  The name means a large fence. From 1488, the first year of the Hongzhi Emperor, the lanes of Beijing were shut at night with wooden gates against thieves; the merchants here paid for a very large one. People of the city say Dashilar, not Dazhalan, as the signs are read.
+  A fire burnt the gate in 1899 by the Chinese article. In the year of the Boxers a fire that burnt for a day and a night took over 1,800 shops here and round about, up to the arrow tower of the Zhengyangmen; most were open again in 1902.
+  Five opera houses stood in and near the lane, and Daguanlou, the city's first cinema; there were many brothels and opium dens too. The English article warns of poor goods sold cheaply and of cheats.
+  The old fronts of Ruifuxiang, Qianxiangyi and Xiangyihao and the Quanyechang house were made a national monument in 2006.
+  The name is used for the quarter too. Several old houses of the quarter had been restored and opened by February 2026: the Wudao Temple, the Huguo Guanyin Temple, and the house where Mei Lanfang was born, with a show on his life, opera every day and a café.

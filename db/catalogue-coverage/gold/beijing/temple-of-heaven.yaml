@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: temple-of-heaven
+ids: {wikidata: Q125445, whc: "881"}
+statements:
+  name: Temple of Heaven
+  alias: [Altar of Heaven, 天坛, Tiantan, 天坛公园, Tiantan Gongyuan, Temple of Heaven Park, "Temple of Heaven: an Imperial Sacrificial Altar in Beijing", 天地坛]
+  shape: area
+  location: {lat: 39.8822, lon: 116.4066}
+  placed_in: China > Beijing
+  part_of: {value: beijing-central-axis, role: component, source: "https://zh.wikipedia.org/wiki/天坛", note: "of the World Heritage property inscribed on 27 July 2024"}
+  construction:
+    - {from: "1406", until: "1420", source: "https://de.wikipedia.org/wiki/Himmelstempel", note: "as the Altar of Heaven and Earth, after the pattern of the altar in Nanjing (https://zh.wikipedia.org/wiki/天坛); the Chinese article has only the end, Yongle 18"}
+    - {from: "1530", until: "", source: "https://zh.wikipedia.org/wiki/天坛", note: "the Circular Mound and the vault north of it, when the earth got an altar of its own north of the city"}
+    - {until: "1532", source: "https://zh.wikipedia.org/wiki/天坛", note: "the altar for rain, Chongyu Tan, east of the mound; pulled down in 1747"}
+    - {from: "1540", until: "1545-08", source: "https://zh.wikipedia.org/wiki/天坛", note: "the round hall in the place of the first great hall, which had been given up in 1538"}
+    - {until: "1749", source: "https://zh.wikipedia.org/wiki/天坛", note: "the Circular Mound rebuilt; the English article on the temple has 1740, the one on the mound 1749"}
+    - {until: "1752", source: "https://zh.wikipedia.org/wiki/天坛", note: "the vault rebuilt, and the roofs of the Hall of Prayer, its gate and its side halls laid with blue tiles"}
+    - {from: "1890", until: "1896", source: "https://zh.wikipedia.org/wiki/天坛", note: "the Hall of Prayer for Good Harvests, burnt by lightning in 1889"}
+  use:
+    - {value: imperial altar, from: "1420", until: "1912", source: "https://zh.wikipedia.org/wiki/天坛", note: "for the offering to Heaven at the winter solstice and the prayers for the harvest and for rain. Yuan Shikai, president of the Republic, held the winter rite once more, in 1913 by this article and in 1914 by the English one"}
+    - {value: public park, from: "1918", source: "https://zh.wikipedia.org/wiki/天坛"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938467.html", note: "as of November 2026: the park every day 6:00-22:00 from April to October and 6:30-22:00 from November to March, last entry 21:00. The old buildings with their own ticket Tuesday to Sunday 8:00-18:00, last entry 17:30, from November to March 8:00-17:00, last entry 16:30. The park 15 yuan from April to October and 10 from November to March; with the Hall of Prayer, the Echo Wall and the Circular Mound 34 and 28; concessions half. With a passport or a foreigner's residence card admission is 20 yuan, concession 10, by https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562532.html, which says too that one books by name one to seven days ahead on the park's WeChat account, foreigners as well, or buys at the ticket office"}
+  season_rule: {value: "The old buildings are closed on Mondays, except public holidays; the park is open every day", source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938467.html", note: "in the summer of 2026 they were open on Mondays too, until the end of August (https://english.beijing.gov.cn/specials/parktours/informationvisitors/focus/202609/t20260904_4850656.html)"}
+  visible: something
+  not_in_worship: {from: "1912", source: "https://zh.wikipedia.org/wiki/天坛", note: "no rite of the state since the founding of the Republic, save Yuan Shikai's"}
+  address: "A1 Tiantan Road, Dongcheng District, Beijing"
+  website: {value: "http://www.tiantanpark.com", source: "https://en.wikipedia.org/wiki/Temple_of_Heaven", note: "not opened: its certificate is made out to another name"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Temple_of_Heaven"
+  stood: {from: "1420", source: "https://zh.wikipedia.org/wiki/天坛"}
+  picture: "Temple of Heaven 20160323 01.jpg"
+  outline: {osm: way/24824550}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1998", source: "https://en.wikipedia.org/wiki/Temple_of_Heaven"}
+    criterion: [i, ii, iii]
+    area_ha: {value: 215, source: "https://zh.wikipedia.org/wiki/天坛"}
+    buffer_ha: {value: 3155.75, source: "https://zh.wikipedia.org/wiki/天坛"}
+  places-of-worship: {type: temple}
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Temple_of_Heaven"
+  - "https://en.wikipedia.org/wiki/Circular_Mound_Altar"
+  - "https://zh.wikipedia.org/wiki/天坛"
+  - "https://de.wikipedia.org/wiki/Himmelstempel"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938467.html"
+  - "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562532.html"
+  - "https://www.beijing.gov.cn/renwen/rwzyd/qxdw/shsherhgdlk/ttgy/202309/t20230920_3262901.html"
+  - "https://gygl.beijing.gov.cn/xxgk/xxgk_gyxx/202311/t20231115_3302035.html"
+  - "https://english.beijing.gov.cn/specials/parktours/informationvisitors/focus/202609/t20260904_4850656.html"
+  - "https://www.bjnews.com.cn/detail/1770628625129337.html"
+unmodelled:
+  - fact: "The Fasting Palace, the northern Divine Kitchen, the northern Sacrifice Pavilion of the Temple of Heaven in Beijing and, since it opened again on 10 February 2026, the Music Office are closed on Mondays except public holidays, while the park is open every day"
+    class: part-state
+    missing: "a weekly closing of parts of a park that have no file of their own"
+notes: |
+  Where the emperors of the Ming and the Qing prayed to Heaven: 273 ha, much of it a wood of old cypresses, with an altar in the south and a round hall in the north, joined by a raised way 360 m long. It was the Altar of Heaven and Earth until 1530, by the English article until 1534. The walls are round in the north and square in the
+  south, since heaven was held to be round and the earth square. Twice a year the emperor came out from the palace with all his court, and no common person was allowed to watch.
+  The Fasting Palace, where he cleansed himself before the rite, lies by the west gate of the inner wall, with a moat round it; its hall has no beams. In the Divine Music Office, west of it, the musicians and the dancers of the rites
+  were trained. Shown since 2005 and then shut for five years of repairs and new rooms, it has been open again since 10 February 2026 with an exhibition on that music, 10 yuan, 8:00-17:00 in the cold half of the year and closed on Mondays; nothing is played in it, to spare the building.
+  British and French troops held the ground in the Second Opium War. In 1900 the Eight-Nation Alliance had its headquarters here for a year, set guns on the altar to fire on the Zhengyangmen and the palace, and carried off nearly all the vessels of the rites. When the empire had fallen nobody looked after the halls, and several collapsed. In the
+  Japanese war the Music Office was the seat of Unit 1855, which the newspaper calls a unit for germ warfare. The Cultural Revolution did damage too.
+  People of the city come in the morning to dance and to sing.
+  A national monument since March 1961. The tales told of the altar have been on the country's list of living heritage since 2011, the music of its rites since 2021.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ruifuxiang
+ids: {wikidata: Q4181276}
+statements:
+  name: Ruifuxiang
+  alias: [Rui Fu Xiang, Rui Fu Xiang silk store, 瑞蚨祥, 瑞蚨祥绸布店, Ruifuxiang Silk Store]
+  shape: point
+  location: {value: {lat: 39.89461, lon: 116.39066}, source: "https://commons.wikimedia.org/wiki/File:老字号瑞蚨祥_-_panoramio.jpg", note: "where a photograph of its front was taken"}
+  placed_in: China > Beijing
+  use:
+    - {value: silk and cloth shop, from: "1893", source: "https://zh.wikipedia.org/wiki/瑞蚨祥", note: "after a stall of 1890 in a lane near by. In the Cultural Revolution it traded as Rongchang, and then took its name again"}
+  access: {value: open, source: "https://news.bjd.com.cn/2025/06/18/11203666.shtml", note: "as of June 2025: the rooms on silk upstairs may be seen free and without booking at 10:30-11:30 and 14:30-15:30, with a talk of 20 minutes at the start of each. Cloth is sold on the ground floor and clothes are cut to measure upstairs (https://news.bjd.com.cn/2024/02/21/10705543.shtml). No page read gives the hours of the shop"}
+  visible: something
+  address: {value: "5 Dashilar Street, Xicheng District, Beijing", source: "https://wwj.beijing.gov.cn/bjww/362771/362779/dlpqgzdwwbhdw/523415/index.html"}
+  wikipedia_url: "https://zh.wikipedia.org/wiki/瑞蚨祥"
+  founded: {from: "1862", source: "https://zh.wikipedia.org/wiki/瑞蚨祥", note: "the firm, in Jinan. The English article has the branch in Beijing a year later"}
+  stood: {from: "1910", source: "https://wwj.beijing.gov.cn/bjww/362771/362779/dlpqgzdwwbhdw/523415/index.html"}
+  picture: "老字号瑞蚨祥 - panoramio.jpg"
+kinds:
+  shops: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rui_Fu_Xiang"
+  - "https://zh.wikipedia.org/wiki/瑞蚨祥"
+  - "https://commons.wikimedia.org/wiki/File:老字号瑞蚨祥_-_panoramio.jpg"
+  - "https://news.bjd.com.cn/2024/02/21/10705543.shtml"
+  - "https://news.bjd.com.cn/2025/06/18/11203666.shtml"
+  - "https://wwj.beijing.gov.cn/bjww/362771/362779/dlpqgzdwwbhdw/523415/index.html"
+  - "https://xinwen.bjd.com.cn/content/s65e931c0e4b0641781565dda.html"
+unmodelled:
+  - fact: "Ruifuxiang of Beijing has other shops at the Drum Tower and on Wangfujing, and one in Jinan"
+    class: one-of-many-places
+    missing: "a shop with branches; a file holds one address"
+notes: |
+  Silk by the metre, and jackets and qipao cut to measure, in a two-storey wooden house of 1910. The firm gave cloth for the first flag of the People's Republic, raised on Tiananmen Square on 1 October 1949; by one page the yellow of its stars.
+  The Meng family of Zhangqiu in Shandong sold coarse homespun cloth first. The shop in Beijing burned down in 1900 with the whole of Dashilar. By 1918 the firm had five shops here, two of them for tea and one for furs, and it led the eight silk houses with Xiang in their name.
+  The name is that of a winged insect in an old book of wonders: coins smeared with its blood fly back to their owner.
+  The five shops were made one in 1954, when the state joined. The house is a national monument since 2006 together with those of two other silk shops and a department store of the same quarter.

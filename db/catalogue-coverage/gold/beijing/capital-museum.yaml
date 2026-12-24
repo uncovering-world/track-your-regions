@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: capital-museum
+ids: {wikidata: Q1189666}
+statements:
+  name: Capital Museum
+  alias: [Beijing Capital Museum, 首都博物馆, Shoudu Bowuguan]
+  shape: area
+  location: {lat: 39.905, lon: 116.336}
+  placed_in: China > Beijing
+  construction:
+    - {from: "2001-12-25", until: "2005-12", source: "https://zh.wikipedia.org/wiki/首都博物馆"}
+  maker:
+    - {value: Jean-Marie Duthilleul, role: architect, source: "https://en.wikipedia.org/wiki/Capital_Museum"}
+    - {value: Cui Kai, role: architect, source: "https://en.wikipedia.org/wiki/Capital_Museum"}
+  use:
+    - {value: museum, from: "2005-12-16", source: "https://zh.wikipedia.org/wiki/首都博物馆", note: "on trial until 18 May 2006"}
+  access: {value: open, source: "https://capitalmuseum.org.cn/visit", note: "9:00-17:00, last entry 16:00, closed on Tuesdays, from 24 October 2026. One signs in with a passport or an identity card at the north gate; under 14 only with an adult. Free for the lasting displays, by the Chinese article; they had been made anew by then. The museum will stay open longer for a time around the New Year of 2027 (https://www.bjnews.com.cn/detail/1797966244189304.html). Wikivoyage has it closed on Mondays and booked three days ahead"}
+  visible: something
+  address: "16 Fuxingmenwai Street, Xicheng District, Beijing"
+  website: "https://capitalmuseum.org.cn"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Capital_Museum"
+  founded: {from: "1981-10-01", source: "https://zh.wikipedia.org/wiki/首都博物馆", note: "opened to the public in the Confucius Temple"}
+  stood: {from: "2005-12", source: "https://zh.wikipedia.org/wiki/首都博物馆"}
+  picture: "Capital Museum in Beijing.jpg"
+  outline: {osm: way/136998797}
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Capital_Museum"
+  - "https://zh.wikipedia.org/wiki/首都博物馆"
+  - "https://de.wikipedia.org/wiki/Hauptstadtmuseum"
+  - "https://capitalmuseum.org.cn/visit"
+  - "https://www.bjnews.com.cn/detail/1797966244189304.html"
+  - "https://en.wikivoyage.org/wiki/Beijing/Xicheng"
+unmodelled: []
+notes: |
+  The city's own museum, for how Beijing became a capital and how its people lived: bronzes of the state of Yan, porcelain of the Yuan, Buddhas, jade, and a show of old customs. Most of its 200,000 pieces come from the ground of Beijing or were handed down here.
+  A bronze drum leans out of a front of stone, like a vessel coming out of the earth. The great roof takes after the eaves of old halls, and an archway of the Ming from Jingde Street stands inside.
+  Two earlier tries to found it failed, in 1960 and in 1969. The first museum was in the Confucius Temple from 1981 to 2005, cold and too small.
+  Its eastern branch, by the Grand Canal, is the Grand Canal Museum.

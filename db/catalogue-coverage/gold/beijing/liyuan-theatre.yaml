@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: liyuan-theatre
+statements:
+  name: Liyuan Theatre
+  alias: [Li Yuan Theatre, Liyuan Theater, 梨园剧场, 前门建国饭店梨园剧场, Liyuan Juchang]
+  shape: point
+  location: {value: {lat: 39.88548, lon: 116.37953}, source: "https://www.openstreetmap.org/way/477923929", note: "the hotel the theatre is in"}
+  placed_in: China > Beijing
+  use:
+    - {value: theatre, from: "1990-10", source: "https://govt.chinadaily.com.cn/s/201911/06/WS6433c922498ea274927b6014/liyuan-theater.html", note: "founded by the hotel and the Beijing Jingju Theatre Company"}
+  access: {value: open, source: "https://xinwen.bjd.com.cn/content/s6ab5d52de4b039a8e2f18f24.html", note: "as of October 2026: Peking opera at 19:30 on most evenings. Tickets 380, 480 and 580 yuan by a guide's page of January 2026, which has a show of one hour every day but New Year's Eve of the Chinese calendar (https://www.travelchinaguide.com/cityguides/beijing/opera-theaters.htm)"}
+  visible: something
+  address: {value: "Ground floor of the Qianmen Jianguo Hotel, 175 Yong'an Road, Xicheng District, Beijing", source: "https://xinwen.bjd.com.cn/content/s6953df7fe4b0687a288f0dd8.html"}
+  website: {value: "http://liyuantheatre.com.cn", source: "https://govt.chinadaily.com.cn/s/201911/06/WS6433c922498ea274927b6014/liyuan-theater.html", note: "not opened"}
+  founded: {from: "1990-10", source: "https://govt.chinadaily.com.cn/s/201911/06/WS6433c922498ea274927b6014/liyuan-theater.html"}
+  stood: {from: "1956", source: "https://zh.wikipedia.org/wiki/前门饭店", note: "the year the hotel opened; the theatre was its hall for meetings, later a storeroom"}
+  picture: "Peking opera Liyuan Theatre 2.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://www.openstreetmap.org/way/477923929"
+  - "https://zh.wikipedia.org/wiki/前门饭店"
+  - "https://govt.chinadaily.com.cn/s/201911/06/WS6433c922498ea274927b6014/liyuan-theater.html"
+  - "https://xinwen.bjd.com.cn/content/s6ab5d52de4b039a8e2f18f24.html"
+  - "https://www.travelchinaguide.com/cityguides/beijing/opera-theaters.htm"
+  - "https://xinwen.bjd.com.cn/content/s6953df7fe4b0687a288f0dd8.html"
+  - "https://liyuantheatre.cn/"
+  - "https://news.bjd.com.cn/2025/12/31/11497235.shtml"
+  - "https://en.wikivoyage.org/wiki/Beijing/Xicheng"
+unmodelled: []
+notes: |
+  Peking opera for those who do not know it: short scenes chosen for their fights, dances and dress, with English subtitles, in an hour. The Farewell of the King and His Concubine, the Heavenly Maid Scattering Flowers and the Autumn River are often on.
+  One may sit at a square table for eight and drink tea, and watch the actors paint their faces before the play. There are 800 seats, or 1,000 by a ticket seller.
+  The players are those of the Beijing Jingju Theatre Company, which planned 150 evenings here for 2026, over the whole year. A showroom tells of 200 years of the art.
+  The hotel is one of the large ones of the 1950s and has taken the opera as its theme; its corridors hang full of old photographs of the stage.

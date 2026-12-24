@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grand-view-garden-temple-fair
+statements:
+  name: Grand View Garden Temple Fair
+  alias: [Daguanyuan Temple Fair, 大观园红楼庙会, 北京大观园红楼文化庙会, Red Mansion Temple Fair]
+  shape: none
+  placed_in: {value: China > Beijing, source: "https://xinwen.bjd.com.cn/content/s698ff637d5de6b42d6d46c6e.html"}
+  held_at: {value: grand-view-garden, source: "https://xinwen.bjd.com.cn/content/s698ff637d5de6b42d6d46c6e.html"}
+  season: {value: "held:01/02~", source: "https://xinwen.bjd.com.cn/content/s698ff637d5de6b42d6d46c6e.html", note: "it goes with the Chinese New Year"}
+  season_rule: {value: "In 2026 from the first to the seventh day of the first month of the Chinese calendar, in 2024 from the first to the fifth", source: "https://xinwen.bjd.com.cn/content/s6997ad25d5de6b42d6d6c477.html", note: "2024 by https://www.bjnews.com.cn/detail/1706880275129599.html"}
+  occurrence: {from: "2026-02-17", until: "2026-02-23", source: "https://xinwen.bjd.com.cn/content/s698ff637d5de6b42d6d46c6e.html", note: "the 27th, 9:00-17:30"}
+  access: {value: open, source: "https://xinwen.bjd.com.cn/content/s698ff637d5de6b42d6d46c6e.html", note: "in 2026 40 yuan, half price for the young under 18, students up to a first degree and those over 60, free for children up to 6 years or 1.2 m; the last tickets at 17:00. The parks' year ticket did not count during the fair"}
+  picture: {rule: "a photograph of the New Year fair in the Grand View Garden in Beijing", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://xinwen.bjd.com.cn/content/s698ff637d5de6b42d6d46c6e.html"
+  - "https://xinwen.bjd.com.cn/content/s6997ad25d5de6b42d6d6c477.html"
+  - "https://www.bjnews.com.cn/detail/1706880275129599.html"
+  - "https://www.bjnews.com.cn/detail/1797966244189304.html"
+unmodelled:
+  - fact: "The temple fair of the Grand View Garden in Beijing was held for the 27th time in 2026"
+    class: first-date
+    missing: "the date a repeated event was first held; occurrence holds the days of one edition"
+notes: |
+  A New Year fair out of Dream of the Red Chamber. Twice a day, at 10:00 and 14:00 in 2026, the emperor's wife Yuanchun comes to visit her family: a train of nearly a hundred players in old dress, with banners, fans and censers, from the south gate to the great hall.
+  Players as Baoyu, Daiyu and Wang Xifeng walk among the guests and set them tasks. There are opera and conjuring on the stage, riddles, crafts, food, and robots that do tai chi.
+  At a press meeting on 22 December 2026 the city said that the fair will be held at the Spring Festival of 2027 too; no day was given.
+  No temple belongs to it.

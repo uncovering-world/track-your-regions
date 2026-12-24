@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lianhuachi-park
+ids: {wikidata: Q15939948}
+statements:
+  name: Lianhuachi Park
+  alias: [Lotus Pond Park, Lianhuachi, Lotus Pond, 莲花池公园, 莲花池, 西湖]
+  shape: area
+  location: {lat: 39.8909, lon: 116.3094}
+  placed_in: China > Beijing
+  construction:
+    - {from: "1998-06", until: "2000-12", source: "https://zh.wikipedia.org/wiki/莲花池", note: "the dried-out lake dug, filled with water from Yuyuantan and planted with lotus, with a landing for boats, a gallery and a square"}
+  use:
+    - {value: public park, from: "2000-12-21", source: "https://zh.wikipedia.org/wiki/莲花池", note: "works for a park had begun on 1 January 1981 by the city's garden office (https://yllhj.beijing.gov.cn/ggfw/bjsggml/lsmy/lsmy2/202206/t20220620_2746574.shtml)"}
+  access: {value: open, source: "https://yllhj.beijing.gov.cn/ggfw/bjsggml/lsmy/lsmy2/202206/t20220620_2746574.shtml", note: "free since 1 May 2018, not open round the clock, and to be booked ahead by the city's list of parks of 2022. No page read gives the hours; the lotus show of 2026 was on until the end of August (https://www.bjnews.com.cn/detail/1783580931129205.html), and there was a rink on the lake in January 2026 (https://english.beijing.gov.cn/consuminginbeijing/onlyinbeijing/iceandsnow/updatesoficeandsnow/202601/t20260109_4413429.html)"}
+  visible: something
+  address: {value: "48 Lianhuachi Road, Fengtai District, Beijing", source: "https://zh.wikipedia.org/wiki/莲花池", note: "at the southern side of the Beijing West Railway Station; the park office has 38 West Third Ring Road Middle"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lotus_Pond_Park"
+  stood: {from: "2000-12-21", source: "https://zh.wikipedia.org/wiki/莲花池", note: "the day the park opened; the lake is older than the city"}
+  picture: "Lianhuachi from the east (20170225084011).jpg"
+  outline: {osm: way/33658131}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Lotus_Pond_Park"
+  - "https://zh.wikipedia.org/wiki/莲花池"
+  - "https://yllhj.beijing.gov.cn/ggfw/bjsggml/lsmy/lsmy2/202206/t20220620_2746574.shtml"
+  - "https://www.bjnews.com.cn/detail/1783580931129205.html"
+  - "https://english.beijing.gov.cn/consuminginbeijing/onlyinbeijing/iceandsnow/updatesoficeandsnow/202601/t20260109_4413429.html"
+  - "https://www.beijing.gov.cn/renwen/rwzyd/lyjq/2A/lhcgy/202210/t20221021_2841266.html"
+  - "https://gygl.beijing.gov.cn/mlgy/mlgy/lsmy/201911/t20191129_733721.html"
+  - "https://en.wikivoyage.org/wiki/Beijing/Fengtai"
+unmodelled: []
+notes: |
+  "First came the Lotus Pond, then the city of Beijing": this lake gave water to the town of Ji, to the southern capital of the Liao and to the Middle Capital of the Jin, whose garden it was. Under the Yuan it was too little, the city moved northeast to other lakes, and this one was left to itself.
+  Its old name is West Lake; a book of the Northern Wei describes it.
+  In the 1980s it was nearly dry, a place for ducks and sand diggers, and by one plan the new West Railway Station was to be built on it. The geographer Hou Renzhi pleaded for it, and the station was moved some 100 m to the northeast.
+  Now one comes for the lotus in July and August, some 380 sorts of it in 2026, one of them grown from a seed about 800 years old. The trains of the station pass close by.
+  A monument of the city since 1984.

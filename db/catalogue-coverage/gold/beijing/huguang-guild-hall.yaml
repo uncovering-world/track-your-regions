@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: huguang-guild-hall
+ids: {wikidata: Q2067818}
+statements:
+  name: Huguang Guild Hall
+  alias: [Huguang Huiguan, 湖广会馆, 北京湖广会馆, 湖廣會館, 北京戏曲博物馆, Beijing Opera Museum, Huguang Theatre]
+  shape: point
+  location: {lat: 39.88748, lon: 116.37768}
+  placed_in: China > Beijing
+  construction:
+    - {until: "1830", source: "https://zh.wikipedia.org/wiki/北京湖广会馆", note: "the theatre added"}
+    - {until: "1849", source: "https://zh.wikipedia.org/wiki/北京湖广会馆", note: "pavilions added in the course of repairs called for by Zeng Guofan and others"}
+  use:
+    - {value: guild hall, from: "1807", until: "1956", source: "https://zh.wikipedia.org/wiki/北京湖广会馆", note: "of the people of Hubei and Hunan in the capital"}
+    - {value: theatre, from: "1996-05", source: "https://zh.wikipedia.org/wiki/北京湖广会馆", note: "after a restoration of the whole house begun in 1994"}
+    - {value: opera museum, from: "1997", source: "https://zh.wikipedia.org/wiki/北京湖广会馆", note: "in the hall of the god of letters; the year is in the table of the article"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Beijing/Xicheng", note: "the house and its museum 9:30-17:00, closed on Mondays, free, by Wikivoyage as of 22 December 2026; plays with their ticket. On 25-27 December 2026 there are acrobatics, storytelling and a play for a walking audience (https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html)"}
+  closure: {from: "2022-04", until: "2024-01-05", source: "https://zh.wikipedia.org/wiki/北京湖广会馆", note: "for repairs; by the newspaper of the city it was shut for a year and a half"}
+  visible: something
+  address: "3 Hufang Road, Xicheng District, Beijing"
+  website: {value: "http://www.beijinghuguang.com", source: "https://en.wikivoyage.org/wiki/Beijing/Xicheng", note: "not opened: it did not answer"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Huguang_Guild_Hall"
+  stood: {from: "1807", source: "https://zh.wikipedia.org/wiki/北京湖广会馆"}
+  picture: "East gate of Beijing Huguang Huiguan (20261214104120).jpg"
+kinds:
+  entertainment-venues: {}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Huguang_Guild_Hall"
+  - "https://zh.wikipedia.org/wiki/北京湖广会馆"
+  - "https://de.wikipedia.org/wiki/Pekinger_Huguang-Gildenhalle"
+  - "https://en.wikivoyage.org/wiki/Beijing/Xicheng"
+  - "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html"
+  - "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202401/t20240106_3527813.html"
+  - "https://peking.bjd.com.cn/content/s699f9790e4b0cd719e9e2cc7.html"
+unmodelled: []
+notes: |
+  A guild hall with a painted theatre, red, green and gold: a stage with a roof on columns, tables on the stone floor, galleries on three sides. It has 212 seats now.
+  Hubei and Hunan had been one province, Huguang; their officials in Beijing met here, feasted at the New Year and had the best singers play. Zeng Guofan kept his sixtieth birthday here in 1870. Repairs of four years, begun in 1892, gave the house the plan it still has. In 1900 the commander of the American troops had his quarters in the house.
+  The Kuomintang was founded here on 25 August 1912, with Sun Yat-sen at its head; he came to the house five times in those weeks.
+  In the court is the well of Zi and Wu, whose water was said to be sweet at midnight and at noon only; it was filled in the 1970s and dug out again in 1996. The rear court went when the street was widened in those years.
+  A national monument since 7 October 2019. Since the end of 2024 a musical has been played that leads its guests from the stage to the dressing rooms and the courts.

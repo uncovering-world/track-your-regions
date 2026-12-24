@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: niujie-mosque
+ids: {wikidata: Q603256}
+statements:
+  name: Niujie Mosque
+  alias: [Ox Street Mosque, Oxen Street Mosque, 牛街礼拜寺, 牛街清真寺, Niujie Libaisi, 明寺]
+  shape: area
+  location: {lat: 39.88444, lon: 116.35806}
+  placed_in: China > Beijing
+  construction:
+    - {until: "1427", source: "https://zh.wikipedia.org/wiki/牛街礼拜寺", note: "enlarged"}
+    - {until: "1443", source: "https://en.wikipedia.org/wiki/Niujie_Mosque", note: "built anew by the English article; the Chinese one has it repaired in 1442, with the hall opposite the prayer hall added"}
+    - {from: "1695", until: "1696", source: "https://zh.wikipedia.org/wiki/牛街礼拜寺", note: "enlarged to about its plan of today"}
+    - {from: "2005", until: "2006", source: "https://zh.wikipedia.org/wiki/牛街礼拜寺", note: "the women's mosque in its yard"}
+  use:
+    - {value: mosque, from: "0996?", source: "https://zh.wikipedia.org/wiki/牛街礼拜寺", note: "by tradition"}
+  access: {value: none, source: "https://zh.wikipedia.org/wiki/牛街礼拜寺", note: "shut for repairs since 19 August 2024. Before that 5 yuan for Chinese, 10 yuan for foreigners and nothing for Muslims (https://www.travelchinaguide.com/attraction/beijing/niujie.htm); no shorts and no skirts, and the prayer hall for Muslims only"}
+  closure: {from: "2024-08-19", source: "https://zh.wikipedia.org/wiki/牛街礼拜寺", note: "for some three years; an agency tells of 2027"}
+  visible: something
+  not_in_worship:
+    - {until: "1980", source: "https://zh.wikipedia.org/wiki/牛街礼拜寺", note: "shut in the Cultural Revolution; no page read gives the day it began"}
+    - {from: "2024-08-19", source: "https://zh.wikipedia.org/wiki/牛街礼拜寺", note: "no services while the works last"}
+  address: {value: "18 Niujie, Xicheng District, Beijing", source: "https://zh.wikipedia.org/wiki/牛街礼拜寺", note: "88 by the German article and Wikivoyage"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Niujie_Mosque"
+  founded: {from: "0996?", source: "https://zh.wikipedia.org/wiki/牛街礼拜寺", note: "by tradition, by Nasuruddin, a preacher from the west, so the mosque's own chronicle. The oldest graves in its court are of 1280 and 1283"}
+  stood: {from: "0996?", source: "https://zh.wikipedia.org/wiki/牛街礼拜寺", note: "by tradition; the niche room of the prayer hall is held to be of the Liao still, and the rest is of the Ming and later. By another tradition the armies of Genghis Khan destroyed the mosque in 1215 (https://en.wikipedia.org/wiki/Niujie_Mosque)"}
+  picture: "Niujie Mosque - CIMG3716.JPG"
+  outline: {osm: way/30784907}
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://en.wikipedia.org/wiki/Niujie_Mosque"
+  - "https://zh.wikipedia.org/wiki/牛街礼拜寺"
+  - "https://de.wikipedia.org/wiki/Niujie-Moschee"
+  - "https://www.travelchinaguide.com/attraction/beijing/niujie.htm"
+  - "https://wwj.beijing.gov.cn/bjww/362679/362680/482911/326030115/index.html"
+  - "https://www.chinabeijingprivatetour.com/attractions/show/niujie-mosque.htm"
+  - "https://peking.bjd.com.cn/content/s69b77030e4b0687a28929b53.html"
+  - "https://en.wikivoyage.org/wiki/Beijing/Xicheng"
+unmodelled: []
+notes: |
+  Shut now: until the works end one sees the screen wall and the street front only. Then it is a mosque in the shape of a Chinese temple, with curved roofs, red columns and beams painted with Arabic script; the court is entered from behind, for the prayer hall must look west.
+  The hall holds over a thousand people. The six-sided tower by the gate, over 10 m high, was for watching the new moon that begins Ramadan. Two teachers, one from Ghazni and one from Bukhara, lie in the yard.
+  Nasuruddin is said to have built it in 996, under the Liao, at the emperor's order. The small six-sided room at the west end of the hall, which shows the way to Mecca, is held to be of that time; the scholar of old buildings Liang Sicheng saw the manner of the Song in it. In 1474 the emperor gave it the name House of Worship. In 1694 a false report that the Muslims were plotting was cleared up, and the Kangxi Emperor's edict on it is kept here.
+  It was shut in the Cultural Revolution, after students came on 22 August 1966 and gave orders that the Korans be handed over, and opened again in 1980; no page read gives the day of its shutting.
+  All its 33 old buildings are under repair now, for the first time so thoroughly since 1949. It was repaired before in 1496, 1613, 1676, 1921, 1955, 1979, 1996 and 2003.
+  A women's mosque of 1922, pulled down when the quarter was rebuilt, was put up anew in its yard and finished in 2006. A national monument since 13 January 1988.

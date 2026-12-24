@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beijing-concert-hall
+ids: {wikidata: Q4881118}
+statements:
+  name: Beijing Concert Hall
+  alias: [北京音乐厅, Beijing Yinyueting, 中央电影院]
+  shape: point
+  location: {lat: 39.90466, lon: 116.3764}
+  placed_in: China > Beijing
+  construction:
+    - {until: "1960", source: "https://zh.wikipedia.org/wiki/北京音乐厅", note: "a cinema of 1927 made into a concert hall"}
+    - {from: "1978", until: "1986", source: "https://zh.wikipedia.org/wiki/北京音乐厅", note: "built anew with the state's money; the same article has 1983 too, and the German one has it remodelled in the 1980s"}
+  maker: {value: Zhang Jinqiu, role: architect, source: "https://de.wikipedia.org/wiki/Konzerthalle_Peking", note: "named by the German article only, which does not say of which of the works"}
+  use:
+    - {value: cinema, from: "1927", until: "1960", source: "https://zh.wikipedia.org/wiki/北京音乐厅"}
+    - {value: concert hall, from: "1960", source: "https://zh.wikipedia.org/wiki/北京音乐厅", note: "of the Central Philharmonic, now the China National Symphony Orchestra"}
+  access: {value: open, source: "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html", note: "for concerts, with their ticket: New Year concerts on 25-27 December 2026. By its rules the doors open an hour before, and children under 1.2 m are let in to children's concerts only (https://www.bjconcerthall.cn/bjyyt/gpzn/gpzn.shtml, read in December 2026). Wikivoyage has tickets at 30-698 yuan and gives no date"}
+  closure: {from: "2003-11", until: "2004", source: "https://zh.wikipedia.org/wiki/北京音乐厅", note: "wholly refitted; opened again at the end of 2004 by the German article"}
+  visible: something
+  address: {value: "1 Beixinhua Street, Xicheng District, Beijing", source: "https://en.wikivoyage.org/wiki/Beijing/Xicheng"}
+  website: "https://www.bjconcerthall.cn"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beijing_Concert_Hall"
+  stood: {from: "1927", source: "https://zh.wikipedia.org/wiki/北京音乐厅", note: "as a cinema; built anew by 1986, and no page read says how much of the old house was kept"}
+  picture: "Beijing concert hall 04 sep 2010.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beijing_Concert_Hall"
+  - "https://zh.wikipedia.org/wiki/北京音乐厅"
+  - "https://de.wikipedia.org/wiki/Konzerthalle_Peking"
+  - "https://whlyj.beijing.gov.cn/ggfw/wh/202009/t20200904_1997492.html"
+  - "https://www.bjconcerthall.cn/bjyyt/gpzn/gpzn.shtml"
+  - "https://en.wikivoyage.org/wiki/Beijing/Xicheng"
+  - "https://www.bjconcerthall.cn/"
+unmodelled: []
+notes: |
+  The first hall in China built for concerts, a little south of Chang'an Avenue: 1,019 seats and an organ of 4,859 pipes, the first of its kind in China. It is the home of the China National Symphony Orchestra.
+  A cinema of 1927 stood here; it was made into a hall in 1960 and belonged to the Central Philharmonic. After the Cultural Revolution it was built anew.
+  Yehudi Menuhin, Seiji Ozawa, Yo-Yo Ma and Plácido Domingo have played or sung here.

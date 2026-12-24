@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: qianmen-street
+ids: {wikidata: Q10899082}
+statements:
+  name: Qianmen Street
+  alias: [Qianmen Dajie, 前门大街, Qianmen Dajie Pedestrian Street]
+  shape: line
+  length_km: {value: 0.845, source: "https://zh.wikipedia.org/wiki/前門大街", note: "the pedestrian street, from the arrow tower to Zhushikou; the street itself goes on south to the Tianqiao crossing"}
+  location: {lat: 39.89521, lon: 116.39183}
+  placed_in: China > Beijing
+  construction:
+    - {from: "2007-05-09", until: "2008-05-28", source: "https://zh.wikipedia.org/wiki/前門大街", note: "the northern part made into a pedestrian street in the look of the late Qing and the early Republic, with the emperor's way in its middle and the five-bay arch of the Zhengyang Bridge put up again"}
+  use:
+    - {value: shopping street, source: "https://zh.wikipedia.org/wiki/前門大街", note: "one of the old trading streets of the city; no page read says since when. A pedestrian street since 7 August 2008"}
+  access: {value: open, source: "https://zh.wikipedia.org/wiki/前門大街", note: "a street, open at any time, on foot since 7 August 2008. Old-style trams run on it for the ride (https://news.bjd.com.cn/2025/04/14/11130060.shtml, April 2025); Wikivoyage has a ride at 50 yuan and gives no date"}
+  visible: something
+  address: "Qianmen Street, Dongcheng District, Beijing"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/前門大街"
+  stood: true
+  picture: "Qianmen Dajie View1 2010.jpg"
+  line: {osm: way/9779112}
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://zh.wikipedia.org/wiki/前門大街"
+  - "https://news.bjd.com.cn/2025/04/14/11130060.shtml"
+  - "https://en.wikivoyage.org/wiki/Beijing/Xicheng"
+  - "https://english.beijing.gov.cn/travellinginbeijing/routes/202609/t20260901_4844980.html"
+unmodelled: []
+notes: |
+  The street that runs south from the Zhengyangmen along the Central Axis, with houses of old firms on both sides and in the lanes behind: Quanjude for duck, Zhang Yiyuan for tea, Tongrentang for medicine.
+  What one sees is mostly of 2007 and 2008, when the district had the street rebuilt for the Olympic Games; works had gone on since 2004. Until then many of its shops sold forged goods. The property firm SOHO China took part and later owned some of the houses. Shops of world
+  brands came in, and business was poor at first: in 2013 some 30 of the 110 shops stood shut.
+  The trams are a memory of the electric ones that ran in Beijing for 42 years, until 1966; they came back on New Year's Day of 2009, for the ride.
+  No page read dates the street itself. Wikivoyage gives it a history of 500 years.

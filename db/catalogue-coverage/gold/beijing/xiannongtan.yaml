@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: xiannongtan
+ids: {wikidata: [Q341718, Q85735233]}
+statements:
+  name: Xiannongtan
+  alias: [先农坛, Xiannong Altar, Temple of Agriculture, Altar of Agriculture, Altar of the God of Agriculture, 山川坛, 北京古代建筑博物馆, Beijing Ancient Architecture Museum]
+  shape: area
+  location: {lat: 39.87685, lon: 116.38623}
+  placed_in: China > Beijing
+  part_of: {value: beijing-central-axis, role: component, source: "https://zh.wikipedia.org/wiki/先农坛", note: "of the World Heritage property inscribed on 27 July 2024"}
+  construction:
+    - {until: "1420", source: "https://zh.wikipedia.org/wiki/先农坛", note: "as the Altar of Mountains and Rivers, Yongle 18"}
+    - {until: "1458", source: "https://zh.wikipedia.org/wiki/先农坛", note: "the Fasting Palace, called Qingcheng Gong since 1755, where the emperor feasted his officials after the ploughing"}
+    - {until: "1530", source: "https://zh.wikipedia.org/wiki/先农坛", note: "the altars of the gods of heaven and of earth"}
+    - {until: "1752", source: "https://zh.wikipedia.org/wiki/先农坛", note: "the court of the Divine Granary, for the grain the emperor had sown"}
+  use:
+    - {value: imperial altar, from: "1420", until: "", source: "https://zh.wikipedia.org/wiki/先农坛", note: "of the god of farming, the god of the year and the gods of heaven and earth; no page read dates the last rite"}
+    - {value: public park, from: "1916", until: "", source: "https://zh.wikipedia.org/wiki/先农坛", note: "as the South City Park"}
+    - {value: school, from: "1949-07", source: "https://zh.wikipedia.org/wiki/先农坛", note: "the Yucai School, in part of the grounds; it held the Hall of the God of the Year and left the Hall of Robes in 1997. The city's plan for 2026 has a new use for its old rooms (https://www.bjnews.com.cn/detail/1773750021129885.html)"}
+    - {value: museum, from: "1991-09-25", source: "https://zh.wikipedia.org/wiki/先农坛", note: "the Beijing Ancient Architecture Museum"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938477.html", note: "as of November 2026, the museum with the halls round it: Tuesday to Sunday 9:00-17:00, last entry 16:30; 15 yuan, students 8, and free on Wednesdays for the first 200 who come. In 2020 one had to book on the museum's WeChat account (https://govt.chinadaily.com.cn/s/202012/11/WS6433abee498ea274927b5faf/beijing-ancient-architecture-museum.html)"}
+  season_rule: {value: "Closed on Mondays, on the eve of the Chinese New Year and on New Year's Day", source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938477.html", note: "in the summer of 2026 it was open on Mondays too, and late on Saturdays, until the first week of September (https://english.beijing.gov.cn/specials/parktours/informationvisitors/focus/202609/t20260904_4850656.html)"}
+  visible: something
+  not_in_worship: {source: "https://zh.wikipedia.org/wiki/先农坛", note: "the rites were the emperors' own; no page read dates the last one, and the grounds were a public park from 1916"}
+  address: "21 Dongjing Road, Xicheng District, Beijing"
+  website: {value: "http://www.bjgjg.com/", source: "https://en.wikivoyage.org/wiki/Beijing/Xicheng", note: "not opened: its certificate is made out to another name"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Temple_of_Agriculture"
+  stood: {from: "1420", source: "https://zh.wikipedia.org/wiki/先农坛"}
+  picture: "Xiannongtan pic 1.jpg"
+  outline: {osm: way/42676002}
+kinds:
+  places-of-worship: {type: temple}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Temple_of_Agriculture"
+  - "https://zh.wikipedia.org/wiki/先农坛"
+  - "https://zh.wikipedia.org/wiki/先农坛体育场"
+  - "https://de.wikipedia.org/wiki/Ackerbaualtar"
+  - "https://www.bjnews.com.cn/detail/1773750021129885.html"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938477.html"
+  - "https://govt.chinadaily.com.cn/s/202012/11/WS6433abee498ea274927b5faf/beijing-ancient-architecture-museum.html"
+  - "https://en.wikivoyage.org/wiki/Beijing/Xicheng"
+  - "https://english.beijing.gov.cn/specials/parktours/informationvisitors/focus/202609/t20260904_4850656.html"
+  - "https://news.bjd.com.cn/2026/07/28/11889773.shtml"
+  - "https://news.bjd.com.cn/2026/07/24/11884000.shtml"
+unmodelled: []
+notes: |
+  Across the axis from the Temple of Heaven: the altar where the emperor prayed in spring to the god of farming and then ploughed a plot with his own hands. "One mu and three fen", the size of that plot, is a saying in
+  China for one's own small patch. From a terrace he watched his ministers go on with the ploughing, and the grain went to the altars of the city.
+  The museum in the hall of the god of the year shows how old China built. It is famous for two carved ceilings of the Longfu Temple; one, a palace of heaven of the Ming, was shown again in 2026 after years of repair. Volunteers show visitors round for nothing, mornings and afternoons (Wikivoyage, February 2026).
+  Many of its buildings were pulled down under the Republic. In 1936 a stadium was built in its south-east corner; after 1949 a school and an institute of medicines had the halls. The World Monuments Fund put the place on its watch lists of 1998 and 2000 and helped to pay for the repairs.
+  The page of November 2026 gives the address as 2 Dongjing Road, China Daily and Wikivoyage as no. 21.
+  A national monument since 2001.

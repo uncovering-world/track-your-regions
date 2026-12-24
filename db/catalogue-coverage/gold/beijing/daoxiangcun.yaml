@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: daoxiangcun
+ids: {wikidata: Q15934678}
+statements:
+  name: Beijing Daoxiangcun
+  alias: [Daoxiangcun, 北京稻香村, 稻香村, 稻香村零号店, Daoxiangcun No. 0 Store]
+  shape: point
+  location: {value: {lat: 39.93346, lon: 116.41093}, source: "https://commons.wikimedia.org/wiki/File:Beijing_Daoxiangcun_No._0_Store_(20240726151959).jpg", note: "where a photograph of the No. 0 Store was taken"}
+  placed_in: China > Beijing
+  use:
+    - {value: pastry shop, from: "1984-01", source: "https://xinwen.bjd.com.cn/content/s61270f7de4b0637be8b2f061.html", note: "the first shop of the firm come to life again; since August 2021 it is called the No. 0 Store, with an open bakery and a tea bar"}
+  access: {value: open, source: "https://www.bjnews.com.cn/detail/1707199612168995.html", note: "as of February 2024. Hours 8:30-20:00 in January 2024 (https://www.bjdch.gov.cn/ywdt/dcyw/202401/t20240105_3527484.html)"}
+  visible: something
+  address: {value: "152 Dongsi North Street, Dongcheng District, Beijing", source: "https://xinwen.bjd.com.cn/content/s61270f7de4b0637be8b2f061.html"}
+  website: "https://www.daoxiangcun.com"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/北京稻香村"
+  founded: {from: "1895", source: "https://zh.wikipedia.org/wiki/北京稻香村", note: "closed in 1926; a new firm took the name and the old masters in 1983"}
+  stood: true
+  picture: "Beijing Daoxiangcun No. 0 Store (20240726151959).jpg"
+kinds:
+  shops: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/北京稻香村"
+  - "https://commons.wikimedia.org/wiki/File:Beijing_Daoxiangcun_No._0_Store_(20240726151959).jpg"
+  - "https://xinwen.bjd.com.cn/content/s61270f7de4b0637be8b2f061.html"
+  - "https://www.bjnews.com.cn/detail/1707199612168995.html"
+  - "https://www.bjdch.gov.cn/ywdt/dcyw/202401/t20240105_3527484.html"
+  - "https://en.wikivoyage.org/wiki/Beijing/Xicheng"
+  - "https://www.daoxiangcun.com/aboutus/introduction.html"
+unmodelled:
+  - fact: "Beijing Daoxiangcun had 231 shops in July 2025"
+    class: one-of-many-places
+    missing: "a shop with branches; a file holds one address"
+notes: |
+  The pastry shop that Beijingers queue at before every feast: flaky date cakes, sweet and salty ox-tongue cakes, mooncakes, and the gift box with the eight pastries of Beijing.
+  This is one of its shops, on the spot where the name came back in January 1984. Pastry is baked in sight, in shapes that play on the city: opera masks, walnuts, the house's own number plate.
+  Guo Yusheng, from Nanjing, opened the first shop in 1895 by the Guanyin Temple outside the Qianmen, with sweet and savoury cakes of the south. Lu Xun came at least 15 times from 1913 to 1915. War and rivals shut it in 1926.
+  Liu Zhenying brought the name back in 1983 with the old shop's masters and young people without work, in a former sewing factory. Suzhou has a Daoxiangcun of its own, and the two have fought in court over the name for years.

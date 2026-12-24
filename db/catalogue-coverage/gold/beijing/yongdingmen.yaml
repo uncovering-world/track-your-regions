@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yongdingmen
+ids: {wikidata: [Q1808040, Q58045691]}
+statements:
+  name: Yongdingmen
+  alias: [永定门, Yongding Gate, Yongdingmen Gate]
+  shape: point
+  location: {lat: 39.87097, lon: 116.393}
+  placed_in: China > Beijing
+  part_of: {value: beijing-central-axis, role: component, source: "https://zh.wikipedia.org/wiki/永定门", note: "its southern end, of the World Heritage property inscribed on 27 July 2024"}
+  construction:
+    - {until: "1553", source: "https://zh.wikipedia.org/wiki/永定门", note: "the gate, in the south wall of the Outer City"}
+    - {until: "1564", source: "https://xinwen.bjd.com.cn/content/s62f18f29e4b0f80526936bee.html", note: "the barbican; the Chinese article prints 1544, before the gate was there"}
+    - {until: "1766", source: "https://xinwen.bjd.com.cn/content/s62f18f29e4b0f80526936bee.html", note: "the gate tower made larger and an archery tower set on the barbican; the Chinese article has 1767"}
+    - {from: "2004-03-10", until: "2005", source: "https://xinwen.bjd.com.cn/content/s62f18f29e4b0f80526936bee.html", note: "the gate tower alone, on the old spot, in wood as it had been; the shell stood by September 2004 and the painting was done in 2005 (https://zh.wikipedia.org/wiki/永定门)"}
+  maker:
+    - {value: Han Yang, role: architect, source: "https://xinwen.bjd.com.cn/content/s62f18f29e4b0f80526936bee.html", note: "the plans of the rebuilding"}
+    - {value: Beijing Cultural Relics and Ancient Architecture Engineering Company, role: builder, source: "https://xinwen.bjd.com.cn/content/s62f18f29e4b0f80526936bee.html", note: "of the rebuilt tower; in Chinese 北京市文物古建工程公司"}
+  use:
+    - {value: city gate, from: "1553", until: "", source: "https://zh.wikipedia.org/wiki/永定门", note: "the chief gate of the Outer City; its barbican and the walls beside it came down in 1951"}
+    - {value: exhibition hall, from: "2005-09", source: "https://zh.wikipedia.org/wiki/永定门", note: "in the rebuilt tower, on the gate and the axis; no page read says whether it can be seen while the scaffolding stands"}
+  access: {value: open, source: "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938483.html", note: "the ground about it, Yongdingmen Park, 6:00-22:00, free, as of November 2026. The tower was shown inside to groups that booked (https://m.bjnews.com.cn/detail/1752149749129516.html); it has been in scaffolding since March 2026, its first thorough repair in 20 years (https://www.bjnews.com.cn/detail/1773750021129885.html), and no page read says that one can go up again"}
+  visible: something
+  address: "Yongdingmen Park, Yongdingmen East Binhe Road, Dongcheng District, Beijing"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yongdingmen"
+  stood:
+    - {from: "1553", until: "1957", reason: demolished, source: "https://zh.wikipedia.org/wiki/永定门", note: "pulled down for the traffic; by another account that the German article tells, only in 1971"}
+    - {from: "2005", source: "https://www.bjnews.com.cn/detail/1773750021129885.html"}
+  picture: "Yongdinggate.jpg"
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Yongdingmen"
+  - "https://zh.wikipedia.org/wiki/永定门"
+  - "https://de.wikipedia.org/wiki/Yongding-Tor"
+  - "https://xinwen.bjd.com.cn/content/s62f18f29e4b0f80526936bee.html"
+  - "https://www.bjnews.com.cn/detail/1773750021129885.html"
+  - "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938483.html"
+  - "https://m.bjnews.com.cn/detail/1752149749129516.html"
+unmodelled:
+  - fact: "The gate tower of Yongdingmen in Beijing has been in scaffolding for repairs since March 2026, while the park round it is open"
+    class: part-state
+    missing: "the closing for repairs of the building in a place whose ground stays open"
+notes: |
+  The southern end of the Central Axis, and a new building: the gate of 1553 was pulled down in the 1950s and its tower was put up again in 2005, on the old spot, whose footing the archaeologists had found in 2003. It has some 4000 bricks of the old walls in its north side, and a copy of the old stone with its name. Neither the barbican nor the archery tower came back, as the ring road and the moat
+  lie over their ground.
+  Wang Canchi, a historian of the city, to whom the axis was like a broken string that could play no tune, moved to rebuild it in 1999. Those against called it a sham antique; those for it said that it made the axis whole.
+  Near the old gate Sugiyama Akira, secretary of the Japanese legation, was killed on 11 June 1900 by the soldiers of General Dong Fuxiang. When the foreign armies had taken the city, they broke the wall west of the gate and led the railway from Tianjin through it to the Temple of Heaven.
+  The square south of it, across the moat and the ring road, was finished in September 2009.
