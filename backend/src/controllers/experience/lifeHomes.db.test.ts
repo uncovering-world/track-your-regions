@@ -176,6 +176,7 @@ async function clearPlaces(): Promise<void> {
   await pool.query('UPDATE experiences SET merged_into_id = NULL WHERE id = ANY($1::int[])', [ids]);
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [ids]);
   await clearArticles();
+  await pool.query('DELETE FROM person_portraits');
   await pool.query('TRUNCATE life_home_readings, life_home_act_readings, life_marker_readings, life_act_readings');
 }
 
@@ -281,6 +282,22 @@ describe("a run of famous people's houses (ADR-0293)", () => {
     await pool.query('DELETE FROM wikidata_entities WHERE id = $1', [DAUGHTER]);
     expect(await runHomes()).toContain('. Houses left as they are, as this run could not tell whose they were: 1');
     expect((await kindHolds())[FINCA].admission).toBe('admitted');
+  });
+
+  it('brings its people\'s portraits up to date, as a run of the markers does (ADR-0313)', async () => {
+    const pictured = (file: string) => pool.query(
+      `INSERT INTO wikidata_entities (id, sitelink_count, entity) VALUES ($1, 1, $2) ON CONFLICT (id) DO UPDATE SET entity = EXCLUDED.entity`,
+      [GAGARIN, JSON.stringify({ claims: { P18: [{ id: `${GAGARIN}$1`, value: file }] } })],
+    );
+    const portrait = async () => (await pool.query('SELECT image_url FROM person_portraits WHERE item = $1', [GAGARIN])).rows[0]?.image_url;
+    await pictured('Yuri Gagarin.jpg');
+    await runHomes({ dryRun: true });
+    expect(await portrait()).toBeUndefined();
+    await runHomes();
+    expect(await portrait()).toBe('http://commons.wikimedia.org/wiki/Special:FilePath/Yuri%20Gagarin.jpg');
+    await pictured('Gagarin in Sweden.jpg');
+    await runMarkers();
+    expect(await portrait()).toBe('http://commons.wikimedia.org/wiki/Special:FilePath/Gagarin%20in%20Sweden.jpg');
   });
 
   it('leaves out a school the person only studied at, and keeps their museum in one (ADR-0294)', async () => {

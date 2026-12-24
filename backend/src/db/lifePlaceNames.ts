@@ -9,6 +9,7 @@
 import { LIFE_MARKERS_SOURCE_ID, LIVES_NAME_PATTERN, nameInLives, type LifeAct } from '@tyr/shared/commemorates';
 import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import { claimedSql } from './claims.js';
+import { namesALifeSql } from './lifeSubjects.js';
 import { MEMBERSHIPS, membershipAdmittedSql } from './membership.js';
 
 /** One life the name is made of, as `namingLivesSql` builds it. */
@@ -29,7 +30,7 @@ export interface NamingLife {
 export function namingLivesSql(experience = 'e'): string {
   return `(SELECT jsonb_agg(jsonb_build_object('label', nl.label, 'acts', nl.acts, 'near', nl.near) ORDER BY nl.ordinal)
             FROM experience_subjects nl
-           WHERE nl.experience_id = ${experience}.id AND nl.line = 'commemorates' AND nl.acts IS NOT NULL
+           WHERE nl.experience_id = ${experience}.id AND ${namesALifeSql('nl')}
              AND (NOT ${claimedSql(experience, 'name')}
                   OR EXISTS (SELECT 1 FROM ${MEMBERSHIPS} own
                               WHERE own.experience_id = ${experience}.id AND ${membershipAdmittedSql('own')}

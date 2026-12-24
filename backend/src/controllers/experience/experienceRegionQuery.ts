@@ -32,6 +32,7 @@ import { shownAddressSql } from './shownAddress.js';
 import { pinsShownSql, readerPositionSql } from '../../db/placePins.js';
 import { castGroupSql, leafCountSql, showsPartsSql } from '../../db/visits.js';
 import { namingLivesSql } from '../../db/lifePlaceNames.js';
+import { namesALifeSql } from '../../db/lifeSubjects.js';
 import { placedOnDaysInReaderRegionsSql, placementsOnDaysSql, stoodAtOnDaysSql } from '../../db/pastPositions.js';
 
 /**
@@ -71,7 +72,7 @@ const markedLivesSql = (experience: string): string =>
   `(SELECT jsonb_agg(jsonb_build_object('qid', s.item, 'label', s.label, 'description', s.description, 'acts', s.acts, 'near', s.near,
                                       'from_year', s.from_year, 'until_year', s.until_year) ORDER BY s.ordinal)
       FROM experience_subjects s
-     WHERE s.experience_id = ${experience}.id AND s.line = 'commemorates' AND s.acts IS NOT NULL)`;
+     WHERE s.experience_id = ${experience}.id AND ${namesALifeSql('s')})`;
 
 /**
  * The rejection columns of a read that includes children: aggregated where the

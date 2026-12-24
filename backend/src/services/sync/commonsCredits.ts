@@ -27,6 +27,9 @@ export const CREDIT_KEPT_DAYS = 90;
 /** How many old answers one run renews: five requests. */
 export const CREDITS_RENEWED_PER_RUN = 250;
 
+/** How many each run has renewed so far: a run that asks twice, for its places and for its people, renews no more than one that asks once. */
+const renewedInRun = new WeakMap<SyncProgress, number>();
+
 type Held = Pick<CommonsCreditsRow, 'image_url'> & { credit: ImageCredit | null; old: boolean };
 
 async function readHeld(urls: readonly string[]): Promise<Held[]> {
@@ -62,7 +65,9 @@ export async function creditsForRun(
   const held = await readHeld(wanted);
   const known = new Map(held.map(({ image_url, credit }) => [image_url, credit && resent(credit)]));
   const unread = wanted.filter((url) => !known.has(url));
-  const renewed = held.filter(({ old }) => old).slice(0, CREDITS_RENEWED_PER_RUN).map(({ image_url }) => image_url);
+  const before = renewedInRun.get(progress) ?? 0;
+  const renewed = held.filter(({ old }) => old).slice(0, CREDITS_RENEWED_PER_RUN - before).map(({ image_url }) => image_url);
+  renewedInRun.set(progress, before + renewed.length);
 
   if (unread.length + renewed.length > 0) progress.statusMessage = 'Asking Commons who took the pictures...';
   const answers = await askCommonsCredits([...unread, ...renewed], {
