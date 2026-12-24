@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tamales
+ids: {wikidata: Q1147853}
+statements:
+  name: Tamales
+  alias: [Tamal, Tamale, Tallullo, Hayaca]
+  shape: none
+  placed_in:
+    - {value: Mexico, source: "https://en.wikipedia.org/wiki/Tamale"}
+    - {value: Mexico > Mexico City, source: "https://es.wikipedia.org/wiki/Tamal", note: "in a maize husk, with green or red salsa, pork, chicken, cheese and chilli strips, or sweet"}
+    - {value: Mexico > Michoacán, source: "https://es.wikipedia.org/wiki/Tamal", note: "corundas, and uchepos of young maize"}
+    - {value: Mexico > Oaxaca, source: "https://es.wikipedia.org/wiki/Tamal", note: "in banana leaf"}
+    - {value: Mexico > Chiapas, source: "https://es.wikipedia.org/wiki/Tamal", note: "in banana leaf; with the herb chipilín in the north"}
+    - {value: Mexico > Tabasco, source: "https://es.wikipedia.org/wiki/Tamal", note: "with chipilín"}
+    - {value: Mexico > Yucatán, source: "https://es.wikipedia.org/wiki/Tamal", note: "in banana leaf, with pork or cochinita pibil"}
+    - {value: Mexico > Jalisco, source: "https://es.wikipedia.org/wiki/Tamal", note: "in Guadalajara"}
+    - {value: Mexico > Sinaloa, source: "https://es.wikipedia.org/wiki/Tamal", note: "tontos, and the barbones of Escuinapa, with shrimp"}
+    - {value: Mexico > Sonora, source: "https://es.wikipedia.org/wiki/Tamal"}
+    - {value: Mexico > San Luis Potosí, source: "https://es.wikipedia.org/wiki/Tamal", note: "the zacahuil of the Huasteca"}
+    - {value: Mexico > Tamaulipas, source: "https://es.wikipedia.org/wiki/Tamal", note: "the zacahuil of the Huasteca"}
+    - {value: Mexico > Veracruz, source: "https://es.wikipedia.org/wiki/Tamal", note: "the zacahuil of the Huasteca"}
+    - {value: Mexico > Hidalgo, source: "https://es.wikipedia.org/wiki/Tamal", note: "the zacahuil of the Huasteca"}
+    - {value: Mexico > Querétaro, source: "https://es.wikipedia.org/wiki/Tamal", note: "the zacahuil of the Huasteca"}
+    - {value: Guatemala, source: "https://es.wikipedia.org/wiki/Tamal", note: "red, black and sweet ones, at Christmas and on Saturdays"}
+    - {value: Belize, source: "https://es.wikipedia.org/wiki/Tamal"}
+    - {value: Honduras, source: "https://es.wikipedia.org/wiki/Tamal"}
+    - {value: El Salvador, source: "https://en.wikipedia.org/wiki/Tamale"}
+    - {value: Nicaragua, source: "https://es.wikipedia.org/wiki/Tamal", note: "the nacatamal is the national dish"}
+    - {value: Costa Rica, source: "https://en.wikipedia.org/wiki/Tamale", note: "at Christmas"}
+    - {value: Panama, source: "https://es.wikipedia.org/wiki/Tamal"}
+    - {value: Cuba, source: "https://es.wikipedia.org/wiki/Tamal", note: "of fresh young maize"}
+    - {value: Colombia, source: "https://es.wikipedia.org/wiki/Tamal"}
+    - {value: Ecuador, source: "https://es.wikipedia.org/wiki/Tamal"}
+    - {value: Peru, source: "https://es.wikipedia.org/wiki/Tamal"}
+    - {value: Bolivia, source: "https://es.wikipedia.org/wiki/Tamal", note: "above all in Tupiza"}
+    - {value: Argentina, source: "https://es.wikipedia.org/wiki/Tamal", note: "in the northwest"}
+    - {value: United States, source: "https://en.wikipedia.org/wiki/Tamale", note: "the hot tamale of the Mississippi Delta, and the tamales of Louisiana and the Southwest"}
+    - {value: Philippines, source: "https://en.wikipedia.org/wiki/Tamale", note: "of ground rice"}
+    - {value: Guam, source: "https://en.wikipedia.org/wiki/Tamale"}
+  held_at:
+    - {value: la-guarida, source: "https://www.alamesacuba.com/en/la-habana/restaurant/la-guarida", note: "a Cuban tamal with a sauce of cachucha pepper, on its card by the guide A la Mesa, whose page bears no date. Whether the house is open in December 2026 is not known"}
+  season_rule: {value: "all year, mostly for breakfast or supper; above all on 2 February, Candlemas", source: "https://es.wikipedia.org/wiki/Tamal"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tamale"
+  picture: {value: "La Havane (2) Tamales dépliés.jpg", note: "in Havana, in January 2015"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tamale"
+  - "https://es.wikipedia.org/wiki/Tamal"
+  - "https://www.ecured.cu/Tamal"
+  - "https://havanatimes.org/opinion/street-food-in-cuba-for-here-or-to-go/"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/la-guarida"
+unmodelled:
+  - fact: "Tamales were eaten in Mesoamerica as early as 8000 to 5000 BC; the oldest picture of them is of about AD 100 by the English article, 100 BC by the Spanish one"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Tamales of young maize are eaten all over Cuba, and a traveller in Havana expects them there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in it, it is not listed in Havana"
+  - fact: "Tamales are sold at street stands and in restaurants all over Havana"
+    class: one-of-many-places
+    missing: "a food sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  The Cuban tamal is of young maize, ground fresh and not dried and boiled first as in Mexico, wrapped in the leaves of its own cob and cooked. Pork may be mixed in or fill it, and it is
+  not hot unless one asks. Hayaca is a word for it in the middle of the island and tallullo, for one without a filling, in the east, by EcuRed. Tamal en cazuela, a Cuban invention, is the same dough as a soft stew without a leaf.
+  Street sellers offered them before 1959. The best known was Olga, who sold hers around the corner of Prado and Neptuno and of whom the Orquesta Aragón sang in Los Tamalitos de Olga. The
+  English article has the dish come from Mexico after the 1920s;
+  EcuRed counts it among what was left to Cuba by the Taíno and passed on by slaves and freedmen.
+  Stands still sell them, by Havana Times in October 2025. No page read gives a price of 2026.

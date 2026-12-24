@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: feria-del-libro
+ids: {wikidata: Q5858770}
+statements:
+  name: Havana International Book Fair
+  alias: [Feria Internacional del Libro de La Habana, Feria Internacional del Libro de Cuba, Feria del Libro]
+  shape: none
+  placed_in: {value: Cuba > Havana, source: "https://es.wikipedia.org/wiki/Feria_Internacional_del_Libro_de_Cuba", note: "it goes on to the provinces after Havana"}
+  held_at: {value: fortaleza-de-la-cabana, source: "https://oncubanews.com/cultura/literatura/una-feria-del-libro-de-la-habana-en-pequena-escala-para-sobrevivir-en-medio-de-la-crisis/", note: "its usual home; not in 2026, when it was held at the Estación Cultural de Línea y 18 in Vedado"}
+  season: {value: "held:02/03", source: "https://es.wikipedia.org/wiki/Feria_Internacional_del_Libro_de_Cuba", note: "put off to August in 2026"}
+  occurrence: {from: "2026-08-10", until: "2026-08-16", source: "https://oncubanews.com/cultura/literatura/una-feria-del-libro-de-la-habana-en-pequena-escala-para-sobrevivir-en-medio-de-la-crisis/", note: "the 34th, by a page of 14 August, while it was on; the last day is in the announcement, https://www.prensa-latina.cu/2026/06/04/cuba-celebrara-su-feria-del-libro-pese-a-asedio-de-eeuu/"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Feria_Internacional_del_Libro_de_Cuba"
+  picture: {value: "Havana's International Book Fair Esperanto stand 2018.jpg", note: "a stand of the fair of 2018"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Feria_Internacional_del_Libro_de_Cuba"
+  - "https://en.cibercuba.com/noticias/2026-02-07-u1-e208512-s27061-nid320289-posponen-feria-internacional-libro-habana-debido"
+  - "https://www.prensa-latina.cu/2026/06/04/cuba-celebrara-su-feria-del-libro-pese-a-asedio-de-eeuu/"
+  - "https://oncubanews.com/cultura/literatura/la-feria-del-libro-de-la-habana-ofrecera-1300-novedades-con-rusia-como-pais-invitado/"
+  - "https://oncubanews.com/cultura/literatura/una-feria-del-libro-de-la-habana-en-pequena-escala-para-sobrevivir-en-medio-de-la-crisis/"
+unmodelled:
+  - fact: "The fair was first held in 1982, in the Museo Nacional de Bellas Artes"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "In 2026 the fair was held at the Estación Cultural de Línea y 18, with rooms in other houses"
+    class: one-of-many-places
+    missing: "a venue of a festival that has no file"
+notes: |
+  By OnCuba no event in the arts draws more people in Cuba: families come for cheap books from the state's publishers, new titles and prizes, in most years to the old fortress across the harbour. Each fair honours a
+  country and one or more Cuban writers. It is yearly since 2000 and has gone on to the provinces since 2002.
+  The 34th was due from 12 to 22 February 2026. On 7 February it was put off by the Cuban Institute of the Book, because of "the extraordinary situation" of the country, which it laid to the blockade of the
+  United States; fuel had run short. It opened on 10 August, smaller, and in Vedado because transport to the fortress had become hard. Russia was the guest.
+  Books of the state's houses were cheap, by a visitor OnCuba spoke to; another complained of a book at 18,000 pesos, or 40 US dollars.
+  No page read gives the days of the fair of 2027.

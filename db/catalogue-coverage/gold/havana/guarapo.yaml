@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: guarapo
+ids: {wikidata: Q115804034}
+statements:
+  name: Guarapo
+  alias: [Sugar cane juice, Guarapo de caña]
+  shape: none
+  placed_in:
+    - {value: Cuba, source: "https://es.wikipedia.org/wiki/Guarapo"}
+    - {value: Panama, source: "https://es.wikipedia.org/wiki/Guarapo"}
+    - {value: Puerto Rico, source: "https://es.wikipedia.org/wiki/Guarapo"}
+    - {value: Dominican Republic, source: "https://es.wikipedia.org/wiki/Guarapo"}
+    - {value: Mexico > Tabasco, source: "https://es.wikipedia.org/wiki/Guarapo", note: "fermented, for the Day of the Dead"}
+    - {value: Colombia, source: "https://es.wikipedia.org/wiki/Guarapo", note: "often fermented, in clay jars"}
+    - {value: Venezuela, source: "https://www.ecured.cu/Guarapo", note: "in the streets, of raw cane sugar with lemon or pineapple, by the Spanish article; watery coffee and herb teas have the name too"}
+    - {value: Ecuador, source: "https://es.wikipedia.org/wiki/Guarapo", note: "among the Chachi, who held the drink sacred and gave it its name"}
+    - {value: Peru > Amazonas Region, source: "https://es.wikipedia.org/wiki/Guarapo", note: "fermented, for field work and for feasts"}
+    - {value: Argentina, source: "https://es.wikipedia.org/wiki/Guarapo", note: "in the northwest, at the cane harvest and the carnival"}
+    - {value: Brazil, source: "https://en.wikipedia.org/wiki/Guarapo_(drink)", note: "as garapa or caldo de cana, not fermented"}
+  held_at:
+    - {value: acuario-nacional, source: "https://en.cibercuba.com/noticias/2026-08-17-u1-e208512-s27061-nid338043-cubana-sorprendida-precios-durante-visita-al-acuario", note: "from 400 Cuban pesos in August 2026"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Guarapo"
+  picture: {value: "Frita and guarapo.jpg", note: "a glass of it behind a frita, in April 2006"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Guarapo"
+  - "https://en.wikipedia.org/wiki/Guarapo_(drink)"
+  - "https://www.ecured.cu/Guarapo"
+  - "https://en.cibercuba.com/noticias/2025-05-24-u1-e199370-s32479-nid303297-estas-son-guaraperas-populares-vedado-segun-jovenes"
+  - "https://en.cibercuba.com/noticias/2026-08-17-u1-e208512-s27061-nid338043-cubana-sorprendida-precios-durante-visita-al-acuario"
+  - "https://www.14ymedio.com/cuba/guarapo-vuelve-lujo-sancti-spiritus_1_1124630.html"
+unmodelled:
+  - fact: "Guarapo is drunk all over Cuba, and a traveller in Havana expects it there"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in it, it is not listed in Havana"
+  - fact: "Guarapo is pressed at stands, the guaraperas, all over Havana; a video of 2025 named three in Vedado, in F, 14 and 24 streets"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  The juice of sugar cane, pressed in a mill called a trapiche and drunk fresh, with ice or without. In the countryside some let it ferment, and spirit is made from it. The word came into Spanish from
+  Quechua. Elsewhere other drinks have the name: in Cochabamba in Bolivia one fermented from grapes or raisins, in the Canary Islands the sap of the Canary palm, above all on
+  La Gomera and La Palma, and in the Peruvian region of Ayacucho the sap of an agave.
+  The stands of Vedado that CiberCuba named in May 2025 are in F between 27 and 29, in 14 between 19 and 21 and in 24 between 15 and 17. A glass cost from
+  20 Cuban pesos then, a bottle up to 180. By August 2026 a guarapo was 150 or 200 pesos in the city, by the same paper.
+  Guaraperas have grown fewer, since little cane is cut, ice is hard to find and power cuts stop the mills, as 14ymedio told in
+  March 2026 of the town of Sancti Spíritus.

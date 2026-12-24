@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-particular
+ids: {wikidata: Q5047962}
+statements:
+  name: Staying in a casa particular
+  alias: [Casa particular, Casas particulares, Cuban homestay]
+  shape: none
+  is_class: true
+  placed_in: {value: Cuba, source: "https://en.wikipedia.org/wiki/Casa_particular"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Casa_particular"
+  picture: {value: "AJM 062 Havana casa particular.JPG", note: "the sign on a balcony in Havana, in March 2015"}
+kinds:
+  traditional-stays: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Casa_particular"
+  - "https://es.wikipedia.org/wiki/Casa_particular_(Cuba)"
+  - "https://en.wikivoyage.org/wiki/Cuba"
+  - "https://en.wikivoyage.org/wiki/Havana"
+  - "https://havanatimes.org/features/airbnb-pauses-services-in-cuba-impacting-hosts-and-tourism/"
+  - "https://en.cibercuba.com/noticias/2026-02-16-u1-e208933-s27061-nid321015-dueno-airbnb-habana-cuando-hablo-clientes-todos"
+  - "https://www.gov.uk/foreign-travel-advice/cuba"
+  - "https://www.gov.uk/foreign-travel-advice/cuba/safety-and-security"
+unmodelled:
+  - fact: "Cubans have been allowed to let rooms to visitors since 1997"
+    class: first-date
+    missing: "the time a custom began; a custom that is no building states no stood"
+  - fact: "Casas particulares are found all over Cuba, and a traveller in Havana expects to stay in one there"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in it, it is not listed in Havana"
+  - fact: "Rooms are let in private homes all over Havana"
+    class: one-of-many-places
+    missing: "a custom kept at many houses, of which none has a file"
+notes: |
+  A room or a flat in a Cuban's own home, much like a bed and breakfast; many hosts cook dinner too. A small sign on the door, two blue
+  triangles like roofs on white, marks a house that pays the yearly tax for its rooms. Most have room for five or six guests at most.
+  Vedado has the quieter and greener ones, by Wikivoyage; Old Havana is the liveliest quarter to stay in, and Centro Habana lies between.
+  Prices in the English article, which gives them no date, are 15 euros or less for longer stays out of season and over 30 from November to April. Ask whether breakfast is in the price.
+  Pay in cash: the houses take no cards, by Wikivoyage, and by the British government's advice, current on 24 December 2026, Visa and Mastercard no
+  longer work in Cuba, while US dollars and euros are widely taken. The same advice warns of theft from private guest houses.
+  Since early 2025 hosts who were paid inside Cuba cannot take new bookings through Airbnb; the firm asks them for another way of payment, by Havana Times. In February 2026, when fuel ran out and flights
+  were cut, a host in Havana said that every client cancelled, by CiberCuba. No page read says how many houses still let rooms in December 2026.

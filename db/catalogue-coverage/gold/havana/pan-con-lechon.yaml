@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pan-con-lechon
+ids: {}
+statements:
+  name: Pan con lechón
+  alias: [Cuban roast pork sandwich]
+  shape: none
+  placed_in: {value: Cuba, source: "https://havanatimes.org/opinion/street-food-in-cuba-for-here-or-to-go/"}
+  picture: {rule: "A bread roll filled with chopped roast pork, at a street stand in Havana", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://diariodecuba.com/cuba/1671978204_44235.html"
+  - "https://en.cibercuba.com/noticias/2026-07-21-u1-e135253-s27061-nid335693-pan-lechon-mil-pesos-brochetas-1600-precios-acuario"
+  - "https://havanatimes.org/opinion/street-food-in-cuba-for-here-or-to-go/"
+  - "https://oncubanews.com/canaldigital/galerias/miradas/el-callejon-de-hamel-autentico-a-pesar-de-todo/"
+unmodelled:
+  - fact: "Pan con lechón is street food of all Cuba, which a traveller in Havana expects there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in it, it is not listed in Havana"
+  - fact: "Pan con lechón is sold at stands and fairs all over Havana"
+    class: one-of-many-places
+    missing: "a food sold at an open set of places: held_at could name only those with a file, and none is known to sell it in December 2026"
+notes: |
+  Bread with chopped roast pork, lean and fat and crisp skin together.
+  A woman born in Havana in 1942 remembers in Diario de Cuba how stands for it went up in every quarter a week before Christmas Eve, before 1959: one man chopped, another filled
+  the bread, and a sandwich cost 15 centavos.
+  Private stands were banned in 1968 and came back in the 1990s, with roast pork among the fillings, by Havana Times. People ate it at the Sunday rumba in the Callejón de Hamel, by
+  OnCuba in February 2020.
+  At a summer festival in the National Aquarium, from 5 June to 19 July 2026, one cost 1,000 Cuban pesos, about 14 % of an average worker's monthly
+  income, by CiberCuba.

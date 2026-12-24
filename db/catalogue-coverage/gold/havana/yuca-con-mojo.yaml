@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yuca-con-mojo
+ids: {wikidata: Q8060137}
+statements:
+  name: Yuca con mojo
+  shape: none
+  placed_in: {value: Cuba, source: "https://en.wikipedia.org/wiki/Yuca_con_mojo", note: "\"a traditional Cuban side dish\""}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yuca_con_mojo"
+  picture: {rule: "A plate of boiled cassava with garlic and sour orange sauce poured over it", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Yuca_con_mojo"
+  - "https://es.wikipedia.org/wiki/Mojo_(salsa)"
+  - "https://en.cibercuba.com/noticias/2026-11-05-u1-e13-s32479-nid344960-10-platos-tipicos-cocina-cubana-recetas-faciles-preparar"
+  - "https://en.cibercuba.com/noticias/2026-04-26-u1-e2-s27061-nid327219-dia-hoy-inaugura-habana-vieja-restaurante-bodeguita-medio"
+  - "https://www.ecured.cu/Puerco_asado"
+unmodelled:
+  - fact: "Yuca con mojo is a side dish of all Cuba, which a traveller in Havana expects there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in it, it is not listed in Havana"
+  - fact: "Yuca con mojo is served in homes and restaurants all over Havana"
+    class: one-of-many-places
+    missing: "a dish met at an open set of places: held_at could name only those with a file, and no page read has it on the card of one today"
+notes: |
+  Cassava boiled soft, with a hot mojo of garlic, oil and sour orange or lemon poured over it, often with onion. It goes with roast pork above
+  all, at Christmas too. The sauces of the Canary Islands bear the name mojo too, from the Portuguese word for sauce.
+  It was among the dishes that the cook Silvia Torres made for the guests of La Bodeguita del Medio at the end of the 1940s, by CiberCuba.

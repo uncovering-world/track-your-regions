@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bienal-de-la-habana
+ids: {wikidata: Q2901930}
+statements:
+  name: Havana Biennial
+  alias: [Bienal de La Habana]
+  shape: none
+  placed_in: {value: Cuba > Havana, source: "https://en.wikipedia.org/wiki/Havana_Biennial"}
+  held_at:
+    - {value: centro-wifredo-lam, source: "https://www.prensa-latina.cu/?p=1528172", note: "which organises it; the 15th was closed here on 28 February 2025"}
+    - {value: museo-nacional-de-bellas-artes, source: "https://www.prensa-latina.cu/?p=1528172", note: "the lectures of the 15th"}
+  season_rule: {value: "every three years since the middle of the 1990s", source: "https://es.wikipedia.org/wiki/Bienal_de_La_Habana"}
+  occurrence: {from: "2024-11", until: "2025-02-28", source: "https://www.prensa-latina.cu/?p=1528172", note: "the 15th, by a page of its last day. The next is announced for 2027 by the same page, with no days"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Havana_Biennial"
+  picture: {value: "Bienal de La Habana 2015 (35038568583).jpg", note: "a sculpture by the Malecón, in May 2015"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Havana_Biennial"
+  - "https://es.wikipedia.org/wiki/Bienal_de_La_Habana"
+  - "https://www.prensa-latina.cu/?p=1528172"
+  - "https://www.prensa-latina.cu/2025/02/07/bienal-internacional-de-la-habana-integradora-y-comunitaria/"
+unmodelled:
+  - fact: "The Havana Biennial was first held in 1984"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The 15th biennial had more than 200 exhibitions, in half of the city's municipalities and in six provinces"
+    class: one-of-many-places
+    missing: "a venue of a festival that has no file"
+notes: |
+  Contemporary art in galleries, old houses and streets, with artists of the poorer half of the world put first. The first, in 1984, showed 800 artists from 22 countries of Latin America and the
+  Caribbean; the second, in 1986, took in Africa, the Middle East and Asia.
+  It keeps the name of biennial, though it has come every three years since the middle of the 1990s. The English article still calls it an event of every second year.
+  The 15th, called Horizontes Compartidos, marked its 40 years. More than 250 artists from abroad, of 57 countries, came at their own cost, and its
+  organisers count more than half a million visits. The next is to be called Para reimaginar el Sur.
+  Before the 14th many artists in Cuba and abroad signed a call to stay away, on 14 October 2021, because of the people jailed after the marches of 11 July.

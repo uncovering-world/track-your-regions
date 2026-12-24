@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: langosta
+ids: {}
+statements:
+  name: Lobster
+  alias: [Langosta]
+  shape: none
+  placed_in: {value: Cuba, source: "https://en.cibercuba.com/noticias/2025-10-03-u65722-e65722-s27065-nid312163-mayoria-cubanos-han-probado-sorprende-al-cocinar"}
+  held_at:
+    - {value: el-floridita, source: "https://www.barfloridita.com/drinks-and-food", note: "with shrimp and fish: on skewers at 11.25 US dollars, and as The Old Man and the Sea at 15, on the card read in December 2026"}
+    - {value: palacio-de-los-marqueses-de-aguas-claras, source: "https://www.alamesacuba.com/en/la-habana/restaurant/el-patio", note: "at El Patio, grilled or in rings with curry, on its card by the guide A la Mesa, whose page bears no date. Whether the house is open in December 2026 is not known"}
+    - {value: la-guarida, source: "https://www.alamesacuba.com/en/la-habana/restaurant/la-guarida", note: "grilled, with creamy rice, by the same guide, undated. Whether the house is open in December 2026 is not known"}
+    - {value: paladar-san-cristobal, source: "https://www.alamesacuba.com/en/la-habana/restaurant/san-cristobal", note: "grilled, or stewed in the style of Batabanó, by the same guide, undated. Whether the house is open in December 2026 is not known"}
+    - {value: la-terraza-de-cojimar, source: "https://alamesacuba.com/en/la-habana/restaurant/la-terraza-de-cojimar", note: "in the ranchito de mariscos, with shrimp and fish in Cuban sauce, by the same guide, undated"}
+  picture: {value: "Lobster supper -- Palacio de Valle, Cienfuegos, Cuba (11805471705).jpg", note: "two tails with rice at Cienfuegos, in December 2013"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.cibercuba.com/noticias/2025-10-03-u65722-e65722-s27065-nid312163-mayoria-cubanos-han-probado-sorprende-al-cocinar"
+  - "https://en.cibercuba.com/noticias/2026-07-22-u1-e199894-s27061-nid335860-regimen-abre-temporada-langostas-revitalizar"
+  - "https://oncubanews.com/cuba/economia/el-sector-privado-cubano-bajo-nuevas-reglas-del-juego/"
+  - "https://en.wikivoyage.org/wiki/Cuba"
+  - "https://www.barfloridita.com/drinks-and-food"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/el-patio"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/la-guarida"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/san-cristobal"
+  - "https://alamesacuba.com/en/la-habana/restaurant/la-terraza-de-cojimar"
+unmodelled:
+  - fact: "Lobster is served to visitors all over Cuba, and a traveller in Havana expects it there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in it, it is not listed in Havana"
+  - fact: "Lobster is served in hotels and restaurants all over Havana"
+    class: one-of-many-places
+    missing: "a dish sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  Lobster, grilled, or enchilada, in a sauce of tomato and spices, with white rice.
+  A dish for visitors more than for Cubans. The state controls the catch, and 80 % of it goes abroad, a figure CiberCuba takes from France 24; the chief firm,
+  EPICOL, sells mostly to China and the European Union. In October 2025 CiberCuba wrote that Cubans may not buy or sell lobster and may eat it only in hotels and tourist restaurants. The season
+  of 2026 opened on 22 July.
+  Private restaurants were forbidden to serve it until the reform of 2010 and 2011, by OnCuba.

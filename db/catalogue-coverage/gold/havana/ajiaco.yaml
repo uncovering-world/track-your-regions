@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ajiaco
+ids: {}
+statements:
+  name: Ajiaco
+  alias: [Ajiaco criollo]
+  shape: none
+  placed_in:
+    - {value: Cuba, source: "https://www.ecured.cu/Ajiaco"}
+    - {value: Cuba > Camagüey Province > Camagüey, source: "https://www.ecured.cu/Ajiaco", note: "one of several towns that call it their own; cooked in the street from 24 June, at the San Juan"}
+  picture: {rule: "A bowl of Cuban ajiaco: a thick soup with several meats, maize, plantain and root vegetables", note: "no picture of the Cuban dish was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.ecured.cu/Ajiaco"
+  - "https://en.wikipedia.org/wiki/Ajiaco"
+  - "https://es.wikipedia.org/wiki/Gastronomía_de_Cuba"
+unmodelled:
+  - fact: "Ajiaco is a dish of all Cuba, which a traveller in Havana may expect to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in it, it is not listed in Havana"
+  - fact: "Ajiaco is cooked in homes and at street feasts in several towns of Cuba"
+    class: one-of-many-places
+    missing: "a dish met at an open set of places: held_at could name only those with a file, and no page read ties one of them to it"
+  - fact: "Ajiaco is believed to have become popular in Cuba in the 16th century"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  A thick soup of dried beef and other meats with young maize, cassava, plantain, malanga, yam, sweet potato and pumpkin, sharpened with lime and chilli. It is
+  eaten with casabe, the flat cassava bread of the island's first people.
+  Alfredo Zayas derived the name from ají, the Taíno word for chilli. Fernando Ortiz, the ethnologist, took the dish, into which everything goes, for a picture of Cuba itself.
+  At Camagüey neighbours fill a common pot at the feast of San Juan, each with something from home.
+  Other countries have dishes of the same name: the ajiaco of Bogotá, of chicken, three kinds of potato and the herb guasca, and those of Peru and Chile.
+  No page read names a restaurant of Havana that serves it.

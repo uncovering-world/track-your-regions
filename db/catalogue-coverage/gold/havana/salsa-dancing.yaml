@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: salsa-dancing
+ids: {wikidata: Q1744659}
+statements:
+  name: Dancing casino, the Cuban salsa
+  alias: [Casino, Cuban salsa, Salsa cubana, Rueda de casino]
+  shape: none
+  is_class: true
+  placed_in: {value: Cuba > Havana, source: "https://www.ecured.cu/Rueda_de_casino", note: "born in the clubs of Havana in the 1950s"}
+  held_at:
+    - {value: casa-de-la-musica-de-galiano, source: "https://oncubanews.com/cartelera/ruta-de-finde-trova-timba-jazz-y-mas/", note: "a salsa band was announced for 24 and 25 April 2026 at 23:00, at 3,000 Cuban pesos"}
+    - {value: casa-de-la-musica, source: "https://oncubanews.com/cartelera/oferta-musical/maykel-blanco-y-su-salsa-mayor-en-la-casa-de-la-musica-de-miramar/", note: "the same band was announced for 23 October 2026, doors at 21:00"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cuban_salsa"
+  access: {value: open, source: "https://oncubanews.com/cartelera/oferta-musical/maykel-blanco-y-su-salsa-mayor-en-la-casa-de-la-musica-de-miramar/", note: "in the music halls, by ticket: 3,000 Cuban pesos at Galiano in April 2026, by https://oncubanews.com/cartelera/ruta-de-finde-trova-timba-jazz-y-mas/; a class is booked ahead"}
+  picture: {rule: "couples dancing casino in Havana", note: "no picture of it that fits was found on Commons in December 2026"}
+kinds:
+  intangible-heritage: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cuban_salsa"
+  - "https://es.wikipedia.org/wiki/Rueda_de_casino"
+  - "https://www.ecured.cu/Rueda_de_casino"
+  - "https://oncubanews.com/cartelera/ruta-de-finde-trova-timba-jazz-y-mas/"
+  - "https://oncubanews.com/cartelera/oferta-musical/maykel-blanco-y-su-salsa-mayor-en-la-casa-de-la-musica-de-miramar/"
+  - "https://www.civitatis.com/es/la-habana/clase-baile/"
+unmodelled:
+  - fact: "Casino was first danced in the clubs of Havana in the 1950s"
+    class: first-date
+    missing: "the time a custom began; a custom that is no building states no stood"
+  - fact: "Casino is danced and taught in halls, schools and homes all over Havana"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  A dance for couples, turning round each other in a circle and not up and down a line as in the salsa of North America. It comes from the son, with figures of the mambo, the cha-cha-cha,
+  the rumba and the jive. Its name is that of the casinos deportivos, the clubs where better-off white Cubans danced in the 1950s.
+  In the rueda de casino several couples stand in a ring and change partners as one dancer calls the figures. The Spanish article has it first danced at the Club Casino
+  Deportivo in about 1956; EcuRed has it at the end of the 1950s and the beginning of the 1960s. In the 1970s it spread to schools, parks and street parties.
+  Civitatis sells a class of an hour and a half at a dance school in Playa, at Avenida 15 and Calle 42, from 26 euros, booked by the day before; its page bears no
+  date, and the newest review seen there is of July 2025. Concerts begin late.

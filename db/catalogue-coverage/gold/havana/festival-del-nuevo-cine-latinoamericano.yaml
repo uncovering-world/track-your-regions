@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: festival-del-nuevo-cine-latinoamericano
+ids: {wikidata: Q951793}
+statements:
+  name: Havana Film Festival
+  alias: [Festival Internacional del Nuevo Cine Latinoamericano, International Festival of New Latin American Cinema]
+  shape: none
+  placed_in: {value: Cuba > Havana, source: "https://en.wikipedia.org/wiki/Havana_Film_Festival"}
+  held_at: {value: cine-yara, source: "https://oncubanews.com/cultura/cine/feito-pipa-y-estres-acaparan-corales-del-festival-del-nuevo-cine-latinoamericano/", note: "one of its cinemas, with a queue outside it in December 2026"}
+  season: {value: "held:12/12", source: "https://en.wikipedia.org/wiki/Havana_Film_Festival"}
+  occurrence: {from: "2026-12-03", until: "2026-12-13", source: "https://diariodecuba.com/cultura/1797075533_70222.html", note: "the 47th, held; the prizes were given on Friday 11 December, by https://oncubanews.com/cultura/cine/feito-pipa-y-estres-acaparan-corales-del-festival-del-nuevo-cine-latinoamericano/"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Havana_Film_Festival"
+  picture: {value: "Sabrina Fidalgo no Festival de Havana.png", note: "a film-maker before the wall of the 47th festival, on 13 December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Havana_Film_Festival"
+  - "https://es.wikipedia.org/wiki/Festival_Internacional_del_Nuevo_Cine_Latinoamericano_de_La_Habana"
+  - "https://oncubanews.com/cultura/cine/feito-pipa-y-estres-acaparan-corales-del-festival-del-nuevo-cine-latinoamericano/"
+  - "https://oncubanews.com/cultura/cine/festival-de-cine-de-la-habana-mira-a-brasil-desde-una-isla-en-crisis/"
+  - "https://diariodecuba.com/cultura/1797075533_70222.html"
+  - "https://www.prensa-latina.cu/2026/11/17/la-habana-a-las-puertas-de-la-mayor-fiesta-del-cine-latinoamericano/"
+  - "https://www.prensa-latina.cu/2025/12/14/festival-de-cine-de-la-habana-culmina-su-edicion-46/"
+unmodelled:
+  - fact: "The festival was first held from 3 December 1979"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The cinema Charles Chaplin, where the prizes of 2026 were given, and the cinema 23 y 12 show the films too"
+    class: one-of-many-places
+    missing: "a venue of a festival that has no file"
+notes: |
+  Some ten days of new films from Latin America, in the cinemas of Havana. The main prize is the Coral.
+  The film institute ICAIC called the first one, and more than 600 film-makers came; among its founders were Alfredo Guevara, Julio García Espinosa and Pastor Vega.
+  The edition of 2026 went ahead with power cuts of more than 20 hours a day in the country, by Diario de Cuba. Prensa Latina had announced 130 films from 28 countries, with Brazil as the
+  guest. The Brazilian Feito Pipa won the Coral for the best feature, and people queued for the Cuban Estrés.
+  The one before, the 46th, ran to 14 December 2025.
+  Its own site, habanafilmfestival.com, did not answer in December 2026. No page read gives the price of a ticket.

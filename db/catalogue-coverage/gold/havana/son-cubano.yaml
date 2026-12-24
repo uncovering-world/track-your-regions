@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: son-cubano
+ids: {wikidata: Q4428744}
+statements:
+  name: Son cubano
+  alias: [Cuban son, El son]
+  shape: none
+  placed_in:
+    - {value: Cuba > Guantánamo Province > Guantánamo, source: "https://www.ecured.cu/Son_cubano", note: "one of the four towns where the page has the son arise"}
+    - {value: Cuba > Guantánamo Province > Baracoa, source: "https://www.ecured.cu/Son_cubano"}
+    - {value: Cuba > Granma Province > Manzanillo, source: "https://www.ecured.cu/Son_cubano"}
+    - {value: Cuba > Santiago de Cuba Province > Santiago de Cuba, source: "https://www.ecured.cu/Son_cubano"}
+    - {value: Cuba > Havana, source: "https://en.wikipedia.org/wiki/Son_cubano", note: "with a way of its own, the son habanero; the first recordings were made here in 1917"}
+  held_at: {value: hotel-inglaterra, source: "https://en.cibercuba.com/noticias/2026-02-20-u1-e199370-s27061-nid321314-turismo-esfuma-cuba-habana-paga-precio", note: "musicians played on its terrace, to few guests, in February 2026; OnCuba in January 2024 has the traditional son in the bars of the old hotels, https://oncubanews.com/canaldigital/galerias/enfoco/antiguos-hoteles-de-la-habana-entre-el-esplendor-y-la-ruina/"}
+  access: {value: open, source: "https://oncubanews.com/cultura/cuba-rendira-homenaje-al-son-este-8-de-mayo/", note: "in bars and halls; the concert of 8 May 2026 at the Teatro América was announced as free"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Son_cubano"
+  picture: {value: "Havana Cuba 20170128 104749 Nevit.jpg", note: "musicians in a street of Old Havana, on 28 January 2017"}
+kinds:
+  intangible-heritage:
+    listed: {from: "2025-12-10", source: "https://www.ecured.cu/Son_cubano", note: "UNESCO's Representative List of the Intangible Cultural Heritage of Humanity, as the practice of Cuban son, for Cuba alone"}
+sources:
+  - "https://en.wikipedia.org/wiki/Son_cubano"
+  - "https://es.wikipedia.org/wiki/Son_cubano"
+  - "https://www.ecured.cu/Son_cubano"
+  - "https://oncubanews.com/cultura/cuba-rendira-homenaje-al-son-este-8-de-mayo/"
+  - "https://oncubanews.com/cartelera/oferta-musical/cesar-jazz-club-17-22-de-noviembre/"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/antiguos-hoteles-de-la-habana-entre-el-esplendor-y-la-ruina/"
+  - "https://en.cibercuba.com/noticias/2026-02-20-u1-e199370-s27061-nid321314-turismo-esfuma-cuba-habana-paga-precio"
+unmodelled:
+  - fact: "The son arose in the east of Cuba at the end of the 19th century"
+    class: first-date
+    missing: "the time a custom began; a custom that is no building states no stood"
+  - fact: "Son is played in bars, hotels and halls all over Havana"
+    class: one-of-many-places
+    missing: "a custom held at many houses, each with its own days"
+notes: |
+  Song and dance in one, of Spanish and African parents: the guitar and its Cuban cousin the tres with verses in the Spanish manner, and
+  bongo, maracas and claves with a singer whom the chorus answers. The salsa and the cha-cha-cha come from it.
+  Most scholars have it begin in the mountains of eastern Cuba at the end of the 19th century, though the Spanish article finds no firm proof of it. Around 1909 it reached Havana, some say with soldiers; others hold
+  that it was there before. In the 1920s the sextets of Havana, and later septets with a trumpet, made it the music of the whole island. EcuRed says that the better-off detested it and that the
+  government even banned it as immoral, before it won over the finest ballrooms.
+  Cuba keeps its Day of the Son on 8 May. For that of 2026 a free concert was announced at the Teatro América. The Septeto Ignacio Piñeiro, named after the bandleader of the 1920s, was
+  announced at the César Jazz Club, Avenida del Puerto 52, for 22 November 2026 at 19:30.

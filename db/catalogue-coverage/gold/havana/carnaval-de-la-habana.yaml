@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: carnaval-de-la-habana
+ids: {}
+statements:
+  name: Havana Carnival
+  alias: [Carnaval de La Habana, Carnaval habanero]
+  shape: none
+  placed_in: {value: Cuba > Havana, source: "https://www.ecured.cu/Carnaval_de_La_Habana"}
+  held_at: {value: malecon, source: "https://www.ecured.cu/Carnaval_de_La_Habana", note: "since the Revolution of 1959; before that on the Paseo del Prado"}
+  season: {value: "held:07/08", source: "https://www.ecured.cu/Carnaval_de_La_Habana", note: "in the years when it is held"}
+  occurrence: {from: "2019-08-17", until: "2019-08-25", source: "https://www.cibercuba.com/noticias/2019-08-17-u1-e199556-s27061-comienza-este-sabado-carnaval-habana", note: "by a page of its first day, over two weekends, the second from 22 August. The latest edition that a page read tells of; that of 2022 was announced and then called off"}
+  picture: {value: "Comparsa de Los Marqueses de Atarés 01.jpg", note: "the comparsa of Los Marqueses de Atarés, in November 2024"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.ecured.cu/Carnaval_de_La_Habana"
+  - "https://www.cibercuba.com/noticias/2019-08-17-u1-e199556-s27061-comienza-este-sabado-carnaval-habana"
+  - "https://oncubanews.com/cultura/la-habana-de-carnaval-por-sus-500-anos"
+  - "https://www.cibercuba.com/noticias/2022-06-04-u208347-e208347-s27061-vuelven-carnavales-habana-este-verano"
+  - "https://www.directoriocubano.info/cuba/suspenden-el-carnaval-de-la-habana"
+unmodelled:
+  - fact: "The cabildos, the societies of Africans, were allowed to go through the streets of the city in 1823, which EcuRed calls the beginning of the carnival's official history"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Comparsas, the dancing companies of the old quarters, and floats go by along the sea wall at night to the drums of the conga, each company with its farola, the lantern in its colours that is swung with skill.
+  Seven are the traditional ones: Los Dandys de Belén, El Alacrán, La Jardinera, Los Marqueses de Atarés, Los Componedores de Batea, Las Bolleras and Villa San Cristóbal.
+  It grew from the processions of the enslaved Africans' societies. Under the republic it was held on the three days before Ash Wednesday; after 1959 it was moved to July and August.
+  In 2019 18 comparsas and 14 floats were announced for each night, from 21:00, between Vedado and Centro Habana.
+  The pandemic stopped it in 2020 and 2021. It was called for 19 to 21 and 26 to 28 August 2022, and then the city gave it up for want of power and fuel and announced smaller popular feasts on the Malecón for 26 to 28
+  August. No page was found that tells of a carnival in 2023, 2024, 2025 or 2026, so whether the city still holds it is not known. No Wikidata item.

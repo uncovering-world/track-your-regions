@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mojito
+ids: {wikidata: Q487338}
+statements:
+  name: Mojito
+  shape: none
+  placed_in: {value: Cuba > Havana, source: "https://en.wikipedia.org/wiki/Mojito", note: "\"the birthplace of the mojito, although its exact origin is a subject of debate\""}
+  held_at:
+    - {value: la-bodeguita-del-medio, source: "https://en.cibercuba.com/noticias/2026-04-26-u1-e2-s27061-nid327219-dia-hoy-inaugura-habana-vieja-restaurante-bodeguita-medio", note: "at around 5 US dollars in April 2026"}
+    - {value: el-floridita, source: "https://www.barfloridita.com/drinks-and-food", note: "at 6.25 US dollars on the card read in December 2026"}
+    - {value: museo-del-ron-havana-club, source: "https://oncubanews.com/en/cuba/society-cuba/cuban-traditions/great-museum-for-great-rum/", note: "where a guest can mix one, by OnCuba in 2018"}
+    - {value: dona-eutimia, source: "https://www.alamesacuba.com/en/la-habana/restaurant/dona-eutimia", note: "plain or frappé, on its card by the guide A la Mesa, whose page bears no date. Whether the house is open in December 2026 is not known"}
+    - {value: la-guarida, source: "https://www.alamesacuba.com/en/la-habana/restaurant/la-guarida", note: "by the same guide, undated. Whether the house is open in December 2026 is not known"}
+    - {value: paladar-san-cristobal, source: "https://www.alamesacuba.com/en/la-habana/restaurant/san-cristobal", note: "by the same guide, undated. Whether the house is open in December 2026 is not known"}
+    - {value: palacio-de-los-marqueses-de-aguas-claras, source: "https://www.alamesacuba.com/en/la-habana/restaurant/el-patio", note: "at El Patio, by the same guide, undated. Whether the house is open in December 2026 is not known"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mojito"
+  picture: {value: "Bodeguita del Medio, Havana, Cuba 6.jpg", note: "a row of them on the bar of La Bodeguita del Medio, in August 2005"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mojito"
+  - "https://es.wikipedia.org/wiki/Mojito"
+  - "https://de.wikipedia.org/wiki/Mojito"
+  - "https://en.cibercuba.com/noticias/2026-04-26-u1-e2-s27061-nid327219-dia-hoy-inaugura-habana-vieja-restaurante-bodeguita-medio"
+  - "https://www.excelenciascuba.com/generales/la-bodeguita-del-medio-sigue-siendo-un-icono-cultural-de-la-habana"
+  - "https://www.barfloridita.com/drinks-and-food"
+  - "https://oncubanews.com/en/cuba/society-cuba/cuban-traditions/great-museum-for-great-rum/"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/dona-eutimia"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/la-guarida"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/san-cristobal"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/el-patio"
+unmodelled:
+  - fact: "The mojito is traced to the draque, a drink said to have been made by or for Francis Drake or his man Richard Drake in the 16th century"
+    class: attributed-maker
+    missing: "a maker by tradition, with nothing to prove it: the maker statement would say it flatly"
+  - fact: "The mojito first appeared in print under its name in 1910, by the German article, and was called so from the 1860s, by the Spanish one"
+    class: first-date
+    missing: "when a drink was first recorded; construction is a building's period, and a drink has no field for its beginning"
+  - fact: "Mojitos are mixed in bars and restaurants all over Havana"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  White rum, sugar, lime juice, soda water and mint, over ice. The leaves are pressed lightly, not torn. The mint of Cuba is the herb called there
+  hierbabuena, milder than the spearmint used abroad.
+  Its forerunner is the draque or draquecito, of raw cane spirit with sugar, lime and mint, named after the English privateer Drake, whom the Spaniards called El Draque. Ramón
+  de Palma wrote in 1838, in a story of the cholera in Havana, that he took one every day at eleven. The German article, after Ciro Bianchi Ross and
+  Miguel Bonera, has the mojito served at La Concha in Havana around 1910. Excelencias repeats that it is said to have been invented at La
+  Bodeguita del Medio, which opened in 1942.
+  The name may come from mojo, a word for a charm or for a seasoning with lime, or from mojado, wet.
+  The line on the wall of the Bodeguita, in which Ernest Hemingway has his mojito there and his daiquiri at El Floridita, is
+  doubted by his biographers, by the English article, and called apocryphal by historians, by CiberCuba.

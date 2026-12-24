@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: festival-de-ballet
+ids: {wikidata: Q5793269}
+statements:
+  name: Havana International Ballet Festival
+  alias: [Festival Internacional de Ballet de La Habana, "Festival Internacional de Ballet de La Habana Alicia Alonso"]
+  shape: none
+  placed_in: {value: Cuba > Havana, source: "https://en.wikipedia.org/wiki/International_Ballet_Festival_of_Havana"}
+  season: {value: "held:10-28/11-10", source: "https://oncubanews.com/cultura/danza/el-mundo-bailo-en-la-habana-a-pesar-de-todo/", note: "every second year, in the even ones"}
+  occurrence: {from: "2024-10-28", until: "2024-11", source: "https://oncubanews.com/cultura/danza/el-mundo-bailo-en-la-habana-a-pesar-de-todo/", note: "the 28th, held, by a page of December 2024, which has the festival last from 28 October to 10 November as a rule and does not give the last day of this one. That of 2026 was called off, by the company's word of 18 October 2026, https://en.cibercuba.com/noticias/2026-10-19-u1-e208512-s27061-nid343289-crisis-tumba-festival-internacional-ballet-habana"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/International_Ballet_Festival_of_Havana"
+  picture: {rule: "dancers on the stage at the Havana International Ballet Festival", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/International_Ballet_Festival_of_Havana"
+  - "https://es.wikipedia.org/wiki/Festival_Internacional_de_Ballet_de_La_Habana"
+  - "https://oncubanews.com/cultura/danza/el-mundo-bailo-en-la-habana-a-pesar-de-todo/"
+  - "https://en.cibercuba.com/noticias/2026-10-19-u1-e208512-s27061-nid343289-crisis-tumba-festival-internacional-ballet-habana"
+  - "https://en.cibercuba.com/noticias/2025-10-12-u1-e209363-s27061-nid312823-reparan-nuevamente-gran-teatro-habana-tras"
+unmodelled:
+  - fact: "The festival was first held in 1960"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The festival has been danced at the Teatro Mella, the Teatro Karl Marx and the Teatro Lázaro Peña besides the Gran Teatro"
+    class: one-of-many-places
+    missing: "a venue of a festival that has no file"
+notes: |
+  Companies and stars from abroad dance beside the Ballet Nacional de Cuba, with no contest and no prizes. Alicia Alonso founded it, and it opens on 28 October, the birthday of the
+  company. After 1960 it was held in 1966, 1967 and 1974, and every second year since.
+  Dancers of more than twenty countries came in 2024, in a time of power cuts and a hurricane.
+  The company told the agency EFE on 18 October 2026 that there would be no festival that year, because of "the difficulties the country is facing". It gave notice of galas at the Teatro Nacional from 20 to 28
+  October instead. The pandemic had stopped the festival of 2020, the only other gap by CiberCuba. No page read says when the next will be.
+  The Gran Teatro, long its main house, has been shut since February 2023.

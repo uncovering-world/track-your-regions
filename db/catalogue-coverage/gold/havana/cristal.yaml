@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cristal
+ids: {wikidata: Q85866353}
+statements:
+  name: Cristal
+  alias: [Cerveza Cristal, Palma Cristal]
+  shape: none
+  placed_in:
+    - {value: Cuba > Holguín Province > Holguín, source: "https://es.wikipedia.org/wiki/Cerveza_Cristal_(Cuba)", note: "where it is brewed"}
+    - {value: Cuba, source: "https://es.wikipedia.org/wiki/Cerveza_Cristal_(Cuba)", note: "sold in all provinces"}
+  held_at:
+    - {value: paladar-san-cristobal, source: "https://www.alamesacuba.com/en/la-habana/restaurant/san-cristobal", note: "on its card by the guide A la Mesa, whose page bears no date. Whether the house is open in December 2026 is not known"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Cerveza_Cristal_(Cuba)"
+  picture: {value: "Cerveza Cristal (Cuba).jpg", note: "a can of it before a Cuban flag, in January 2020"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Cerveza_Cristal_(Cuba)"
+  - "https://es.wikipedia.org/wiki/Cervecería_Bucanero_S.A."
+  - "https://de.wikipedia.org/wiki/Cervecería_Bucanero"
+  - "https://en.wikivoyage.org/wiki/Cuba"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/san-cristobal"
+  - "https://en.cibercuba.com/noticias/2026-12-03-u1-e74-s27061-nid347277-miles-latas-envasar-cerveza-cristal-llegan-costas"
+  - "https://translatingcuba.com/in-holguin-cuba-unlimited-beer-for-leaders-and-their-relatives-amid-blackouts-and-shortages/"
+unmodelled:
+  - fact: "Cristal has been brewed since the second half of the 20th century"
+    class: first-date
+    missing: "when a drink was first made; construction is a building's period, and a brand has no field for its beginning"
+  - fact: "Cristal is brewed at Holguín and drunk in all Cuba, and a traveller in Havana expects it there"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in it, it is not listed in Havana"
+  - fact: "Cristal is sold in bars, restaurants and shops all over Havana"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  A light lager made by the brewery Cervecería Bucanero at Holguín, whose Bucanero is the darker and
+  stronger one.
+  In Europe it is sold as Palma Cristal. The Cerveza Palma of the United States looks much like it but comes from another brewer, by the German article.
+  The brewery had hardly any production in July 2025, since power cuts stopped the pumping of water too, by a source of 14ymedio in Holguín. In early December 2026
+  thousands of empty Cristal cans from the wreck of the ship Halima washed up on the coast of Artemisa.

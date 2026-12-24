@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moros-y-cristianos
+ids: {wikidata: Q1639853}
+statements:
+  name: Moros y cristianos
+  alias: [Arroz moro, Moros, Congrí]
+  shape: none
+  placed_in:
+    - {value: Cuba, source: "https://en.wikipedia.org/wiki/Moros_y_Cristianos_(dish)"}
+    - {value: Dominican Republic, source: "https://es.wikipedia.org/wiki/Moros_y_cristianos_(gastronomía)", note: "as moro, with beans or pigeon peas"}
+  held_at:
+    - {value: palacio-de-los-marqueses-de-aguas-claras, source: "https://www.alamesacuba.com/en/la-habana/restaurant/el-patio", note: "at El Patio, on its card by the guide A la Mesa, whose page bears no date. Whether the house is open in December 2026 is not known"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Moros_y_Cristianos_(dish)"
+  picture: {value: "Arroz Congrí.jpg", note: "beside pork, in October 2021"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Moros_y_Cristianos_(dish)"
+  - "https://es.wikipedia.org/wiki/Moros_y_cristianos_(gastronomía)"
+  - "https://en.wikipedia.org/wiki/Cuban_cuisine"
+  - "https://en.cibercuba.com/noticias/2026-11-05-u1-e13-s32479-nid344960-10-platos-tipicos-cocina-cubana-recetas-faciles-preparar"
+  - "https://en.cibercuba.com/noticias/2024-09-13-u102582-e102582-s32479-nid288369-ropa-vieja-plato-nacional-cuba"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/el-patio"
+unmodelled:
+  - fact: "Moros y cristianos is a dish of all Cuba, which a traveller in Havana expects to eat there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in it, it is not listed in Havana"
+  - fact: "Moros y cristianos is served in homes and restaurants all over Havana"
+    class: one-of-many-places
+    missing: "a dish sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  "Moors and Christians": black beans and white rice cooked in one pot, in the water of the beans, with onion, garlic, green pepper, cumin and
+  oregano. Beans and rice cooked apart are plain arroz con frijoles.
+  Congrí is by rights the same with red beans, the way of the east of the island, but in many homes both have the name. Fernando Ortiz derived that word from the
+  Creole of Haiti. The name of the dish itself recalls the wars of the Spanish Reconquista.
+  The Spanish article calls its origin unclear in one place and Spanish in another. Dishes of beans and rice are eaten all over the Caribbean, in the south of the United States and in Brazil too.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: marabana
+ids: {wikidata: Q1892219}
+statements:
+  name: Marabana
+  alias: [Havana Marathon, Maratón de La Habana]
+  shape: none
+  placed_in: {value: Cuba > Havana, source: "https://en.wikipedia.org/wiki/Marabana"}
+  season: {value: "held:11/11", source: "https://en.wikipedia.org/wiki/Marabana", note: "on the third Sunday of November"}
+  occurrence: {from: "2026-11-15", until: "2026-11-15", source: "https://oncubanews.com/deportes/atletismo/sin-adidas-y-con-mensajes-de-solidaridad-el-marabana-celebra-su-edicion-40-con-dominio-cubano/", note: "the 40th, held"}
+  access: {value: open, source: "https://www.maratondelahabana.com/informacion-general/index.html", note: "to runners who enter, by the race's own site; in 2026 they fetched their numbers at the Hotel Habana Libre on 11 to 14 November. The race is run in the streets"}
+  website: "https://www.maratondelahabana.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Marabana"
+  picture: {rule: "runners of the Marabana in the streets of Havana", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Marabana"
+  - "https://de.wikipedia.org/wiki/Marabana"
+  - "https://www.maratondelahabana.com/informacion-general/index.html"
+  - "https://oncubanews.com/deportes/atletismo/sin-adidas-y-con-mensajes-de-solidaridad-el-marabana-celebra-su-edicion-40-con-dominio-cubano/"
+  - "https://www.directoriocubano.info/?p=159830"
+  - "https://www.prensa-latina.cu/2025/11/14/casi-tres-mil-corredores-y-caminantes-animaran-maraton-marabana/"
+unmodelled:
+  - fact: "The race was first run in 1987"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  A marathon through the middle of Havana, with a half marathon and races of 10 and 5 km on the same morning. The name joins maratón and Habana. The marathon is two rounds of the course of the half.
+  It starts in the dark, at 6:00 in 2025 by Prensa Latina, on the Avenida Independencia beside the Plaza de la Revolución, and
+  ends there too, before the hall Ramón Font.
+  By the German article only half marathons were run until 1990.
+  Some 3,000 runners from 15 countries took part in 2026, by OnCuba, with only about 70 from abroad; in 2025 at least 275 foreigners had entered by Prensa Latina, more than 300 by OnCuba, and before the pandemic more than a thousand came. Adidas, for years the sponsor, stayed away in 2026, and no reason was given in
+  public.

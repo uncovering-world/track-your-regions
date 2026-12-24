@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bolero
+ids: {wikidata: Q15830404}
+statements:
+  name: Bolero
+  alias: [Cuban bolero, Bolero cubano]
+  shape: none
+  placed_in:
+    - {value: Cuba > Santiago de Cuba Province > Santiago de Cuba, source: "https://en.wikipedia.org/wiki/Bolero", note: "where Pepe Sánchez wrote the first one, Tristezas, in 1883"}
+    - {value: Cuba > Havana, source: "https://en.wikipedia.org/wiki/Bolero", note: "with a way of its own, the filin, from the English word feeling"}
+    - {value: Mexico, source: "https://es.wikipedia.org/wiki/Bolero", note: "with a way of its own, which came in by the Yucatán"}
+  held_at:
+    - {value: teatro-nacional-de-cuba, source: "https://www.granma.cu/cultura/2025-10-05/festival-internacional-boleros-de-oro-concluye-hoy-en-cuba", note: "the festival Boleros de Oro, in October 2025"}
+    - {value: legendarios-del-guajirito, source: "https://www.civitatis.com/es/la-habana/buena-vista-social-club/", note: "in a dinner show that mixes it with other kinds"}
+  access: {value: open, source: "https://www.civitatis.com/es/la-habana/buena-vista-social-club/", note: "in halls and shows, by ticket: 55 euros for this dinner show, read in December 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bolero"
+  picture: {rule: "a trio with guitars singing boleros in Havana", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  intangible-heritage:
+    listed: {from: "2023-12-04", source: "https://www.ecured.cu/Bolero", note: "UNESCO's Representative List of the Intangible Cultural Heritage of Humanity, as Bolero: identity, emotion and poetry turned into song, for Cuba and Mexico together"}
+sources:
+  - "https://en.wikipedia.org/wiki/Bolero"
+  - "https://es.wikipedia.org/wiki/Bolero"
+  - "https://de.wikipedia.org/wiki/Bolero_(Musikstil)"
+  - "https://www.ecured.cu/Bolero"
+  - "https://www.granma.cu/cultura/2025-10-05/festival-internacional-boleros-de-oro-concluye-hoy-en-cuba"
+  - "https://www.acn.cu/cultura/festival-boleros-de-oro-arriba-a-sus-primeros-37-anos-de-pasion-fotos"
+  - "https://oncubanews.com/cultura/musica/boleros-de-oro-cuba/"
+  - "https://www.civitatis.com/es/la-habana/buena-vista-social-club/"
+unmodelled:
+  - fact: "The first bolero is held to be Tristezas, written in Santiago de Cuba in 1883"
+    class: first-date
+    missing: "the time a custom began; a custom that is no building states no stood"
+  - fact: "Boleros are sung in bars, hotels and theatres all over Havana"
+    class: one-of-many-places
+    missing: "a custom held at many houses, each with its own days"
+notes: |
+  A slow song of love, first for one voice and a guitar, later for trios and for whole orchestras. It has the name of the older Spanish dance and, by the English article, nothing else of it; EcuRed calls
+  it that dance's heir with a character of its own.
+  Wandering singers of Santiago, the trovadores, made it, Pepe Sánchez first. Sindo Garay and Alberto Villalón brought it to Havana, at the beginning of the 20th century by EcuRed. In Havana
+  the composers of the filin later met to write and improvise. It spread through all of Spanish America, helped by radio and the Mexican cinema, by the Spanish article, and in Mexico it grew kinds of its own.
+  The festival Boleros de Oro, founded in 1987, was held for the 37th time from 2 to 5 October 2025, at the Teatro Nacional and the Teatro América. No page read tells of one in 2026.

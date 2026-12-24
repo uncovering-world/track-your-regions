@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: picadillo
+ids: {wikidata: Q166128}
+statements:
+  name: Picadillo
+  shape: none
+  placed_in:
+    - {value: Cuba > Havana, source: "https://en.cibercuba.com/noticias/2026-11-05-u1-e13-s32479-nid344960-10-platos-tipicos-cocina-cubana-recetas-faciles-preparar", note: "picadillo a la habanera, of beef, pork and ham, with olives, capers and raisins"}
+    - {value: Cuba, source: "https://en.wikipedia.org/wiki/Picadillo"}
+    - {value: Mexico, source: "https://en.wikipedia.org/wiki/Picadillo", note: "with carrots and potatoes"}
+    - {value: Costa Rica, source: "https://en.wikipedia.org/wiki/Picadillo", note: "of chopped vegetables, at times with meat"}
+    - {value: Dominican Republic, source: "https://en.wikipedia.org/wiki/Picadillo"}
+    - {value: Puerto Rico, source: "https://en.wikipedia.org/wiki/Picadillo"}
+    - {value: Peru, source: "https://en.wikipedia.org/wiki/Picadillo"}
+    - {value: Philippines, source: "https://en.wikipedia.org/wiki/Picadillo", note: "as giniling too"}
+    - {value: Spain, source: "https://es.wikipedia.org/wiki/Picadillo", note: "of cooked meats, mostly as a filling"}
+  held_at:
+    - {value: dona-eutimia, source: "https://www.alamesacuba.com/en/la-habana/restaurant/dona-eutimia", note: "a la habanera, with raisins and olives, on its card by the guide A la Mesa, whose page bears no date. Whether the house is open in December 2026 is not known"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Picadillo"
+  picture: {value: "Picadillo a la habanera (edit).jpg", note: "cooked by Cubans in Barcelona, in January 2021"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Picadillo"
+  - "https://es.wikipedia.org/wiki/Picadillo"
+  - "https://en.cibercuba.com/noticias/2026-11-05-u1-e13-s32479-nid344960-10-platos-tipicos-cocina-cubana-recetas-faciles-preparar"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/dona-eutimia"
+unmodelled:
+  - fact: "Picadillo is cooked in homes and restaurants all over Havana"
+    class: one-of-many-places
+    missing: "a dish met at an open set of places, of which held_at names only those with a file"
+notes: |
+  Minced meat stewed with onion, garlic, peppers, tomato, oregano and cumin. The Cuban one has olives and capers, raisins where people like them, and often white wine. It is eaten with white rice, and with black beans or fried ripe
+  plantain; it also fills empanadas, pastries and stuffed potatoes.
+  The dish was common in the Spanish-speaking world before the 19th century, by the English article; which country had it first is on no page read.
+  In the hunger of the 1990s, the Special Period, Cubans made a picadillo of plantain peel.

@@ -1,4 +1,24 @@
-complete: false
+notes: |
+  Every line of the survey has a file, and none is skipped. Two files have no line of their own: the World Heritage
+  property, apart from the quarter Old Havana, and the second Casa de la Música, on Galiano.
+  The outlines and lines are read from OpenStreetMap's planet data of December 2026, and the point of a place whose
+  pages give none too. The quarters are drawn by the wards of the city: Old Havana by the five that make its historic
+  centre, as far as the Paseo del Prado, and Vedado by the five between the Calzada de Infanta and the Almendares.
+  Eleven grounds have no outline: villages, beaches and a valley without a bound of their own, the marina and the
+  Club Habana, which the map has as a point, the fortress of La Cabaña, whose walls it does not draw as one ground, and
+  Guanabacoa, whose municipality of 130 square kilometres is far more than the town. Commons holds bounds of Cuba's
+  provinces only, and the state's map firms Geocuba and Geotech gave no readable page.
+  Cuba was short of fuel, power and visitors in 2026, and many of its restaurants stood shut. Where no page of 2025
+  or 2026 says that a place is open, its file leaves `access` out and tells the last dated word. So it is with thirty
+  places, the Museo de la Revolución, the Hotel Sevilla and La Guarida among them: ask before going.
+  Six were shut: the Gran Teatro, the Teatro Amadeo Roldán, the Hotel Riviera, the Jardín Botánico Nacional, La Zorra y
+  el Cuervo and the railway to Hershey. The garden's reopening was announced for 22 December 2026, and no page read
+  says that it was held.
+  The state's papers and those written abroad often differ; each statement names its page, and the notes say whose
+  word it is.
+  A dish or a custom of all Cuba is placed in the country, and in Havana too only where a page tells of a way of the
+  city's own.
+complete: true
 # The fields Havana's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
 # every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
 # description, subtitle, stops, arrival points, buffer outline and classifications.

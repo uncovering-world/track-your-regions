@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tostones
+ids: {wikidata: Q2412544}
+statements:
+  name: Tostones
+  alias: [Chatinos, Tachinos, Patacones]
+  shape: none
+  placed_in:
+    - {value: Cuba, source: "https://en.wikipedia.org/wiki/Tostones", note: "as tachinos and chatinos too"}
+    - {value: Puerto Rico, source: "https://en.wikipedia.org/wiki/Tostones"}
+    - {value: Dominican Republic, source: "https://en.wikipedia.org/wiki/Tostones", note: "as fritos too, by the Spanish article"}
+    - {value: Haiti, source: "https://en.wikipedia.org/wiki/Tostones", note: "as bannann peze"}
+    - {value: Honduras, source: "https://en.wikipedia.org/wiki/Tostones"}
+    - {value: Nicaragua, source: "https://en.wikipedia.org/wiki/Tostones", note: "often with fried cheese, by the Spanish article"}
+    - {value: Costa Rica, source: "https://en.wikipedia.org/wiki/Tostones", note: "as patacones"}
+    - {value: Panama, source: "https://en.wikipedia.org/wiki/Tostones", note: "as patacones"}
+    - {value: Colombia, source: "https://en.wikipedia.org/wiki/Tostones", note: "as patacones"}
+    - {value: Venezuela, source: "https://en.wikipedia.org/wiki/Tostones", note: "as tostones and patacones"}
+    - {value: Ecuador, source: "https://en.wikipedia.org/wiki/Tostones", note: "as patacones"}
+  held_at:
+    - {value: la-bodeguita-del-medio, source: "https://www.excelenciascuba.com/generales/la-bodeguita-del-medio-sigue-siendo-un-icono-cultural-de-la-habana", note: "on its menu, by a page of April 2026"}
+    - {value: palacio-de-los-marqueses-de-aguas-claras, source: "https://www.alamesacuba.com/en/la-habana/restaurant/el-patio", note: "at El Patio, with garlic, on its card by the guide A la Mesa, whose page bears no date. Whether the house is open in December 2026 is not known"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tostones"
+  picture: {value: "Tostones.JPG", note: "in June 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tostones"
+  - "https://es.wikipedia.org/wiki/Patacón_(gastronomía)"
+  - "https://en.cibercuba.com/noticias/2026-11-05-u1-e13-s32479-nid344960-10-platos-tipicos-cocina-cubana-recetas-faciles-preparar"
+  - "https://www.excelenciascuba.com/generales/la-bodeguita-del-medio-sigue-siendo-un-icono-cultural-de-la-habana"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/el-patio"
+unmodelled:
+  - fact: "Tostones are a side dish of all Cuba and most of the Caribbean, which a traveller in Havana expects there"
+    class: belongs-elsewhere
+    missing: "a dish of whole countries that a city's travellers expect: placed in them it is not listed in Havana"
+  - fact: "Tostones are served in homes and restaurants all over Havana"
+    class: one-of-many-places
+    missing: "a dish met at an open set of places, of which held_at names only those with a file"
+notes: |
+  Slices of green plantain fried once, pressed flat and fried again until crisp, then salted. They are eaten like potato chips, or beside pork, picadillo or beans, in some places with
+  a garlic mojo to dip them in. They are known in Mexico and Peru too, by the English article.
