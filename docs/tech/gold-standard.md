@@ -766,6 +766,10 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - An event that people remember in two ways is told from both sides, and a crime by its name: the rising of 1857
     round Delhi's Mutiny Memorial, a tower of the besiegers to which India added a tablet for those they fought. What
     one quarter's file tells of such a day, the files of the other quarters it reached tell too.
+  - Hours are those of the doors a visitor goes through, not of an information desk or an office that shares the page: the
+    page of Seoul's Arts Center gives those of its service desk alone.
+  - A closing announced for a day still ahead stands in the note of `access`, and is a `closure` from the day it begins:
+    N Seoul Tower, to be shut from January to March 2027.
   - `access` states what holds on the day of writing. Where an exhibition or a festival replaces the ordinary ticket for
     a time, the note gives the last day of that and the ordinary price: seven monuments of Delhi let visitors in only on
     the pass of the India Biennale until 21 March 2027.
@@ -797,6 +801,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - A museum that has shut for good keeps its file, with an open `closure` and the `access` `none`. The museum that
     follows it in the same house is another place, told in the notes: Moscow's Museum of Memory, after the Gulag
     History Museum.
+    A house shut to be pulled down is written so too, with an `until` on its `use`, and its `stood` ends only where a page
+    says that it is gone: Seoul's Jamsil Baseball Stadium, after its farewell game of 14 November 2026.
   - Patrons, assistants and those who only oversaw the works are not makers. An infobox's "architect" is
     often one of them, so the text decides: Hassan Bey Nur al-Din, who oversaw the building of Cairo's
     Gezirah Palace, stands in its notes.
