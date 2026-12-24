@@ -15,6 +15,22 @@ CREATE TABLE IF NOT EXISTS workbench.article_openings (
 
 COMMENT ON TABLE workbench.article_openings IS 'The opening (section 0, as wikitext) of a Wikipedia article a run read to say what a place commemorates, by edition and title (#3439, ADR-0303): read once, renewed a few at a time after ninety days. A row with no revision is an answer too: the edition has no such article.';
 
+-- The same opening in plain words, as the check of a Commemorates line sends it to two models (#3365,
+-- ADR-0295): cut to what was measured, and kept so that a run asks for it once. Writer and reader:
+-- services/sync/places/articleOpenings.ts.
+CREATE TABLE IF NOT EXISTS workbench.article_plain_openings (
+    wiki      text NOT NULL CONSTRAINT article_plain_openings_wiki_check CHECK (wiki <> ''),   -- the edition: en, th
+    title     text NOT NULL CONSTRAINT article_plain_openings_title_check CHECK (title <> ''), -- as the run asked it
+    -- the revision read and its opening; both NULL where the edition has no such article, or one without an opening
+    revid     bigint,
+    plain     text,
+    read_at   timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT article_plain_openings_pkey PRIMARY KEY (wiki, title),
+    CONSTRAINT article_plain_openings_read_whole_check CHECK ((revid IS NULL) = (plain IS NULL))
+);
+
+COMMENT ON TABLE workbench.article_plain_openings IS 'The opening of a Wikipedia article in plain words, its first 1,500 characters, a run read to check what a place commemorates, by edition and title (#3365, ADR-0303): read once, renewed a few at a time after ninety days. A row with no revision is an answer too: the edition has no such article, or one without an opening.';
+
 -- Which Wikidata item an article a run asked an edition about is of (#3439, ADR-0303). Asked only
 -- where the local copies do not say it: the article Монумент is of no item the copy keeps.
 -- Writer and reader: services/sync/places/articleItems.ts.

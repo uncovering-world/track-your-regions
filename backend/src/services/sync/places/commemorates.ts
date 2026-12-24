@@ -111,9 +111,9 @@ import { latestStructure } from '../../dumps/wikipedia/structureTables.js';
 import { structureArticleItems, structureCategories } from '../wikipediaStructure.js';
 import { enwikiTitleOf, fetchWikipediaCategories, type CategoryOptions } from '../wikipediaCategories.js';
 import { articleItemsOfRun } from './articleItems.js';
-import { openingsOfRun } from './articleOpenings.js';
+import { openingsOfRun, plainOpeningsOfRun } from './articleOpenings.js';
 import { narrowWarReadings, type Lead, type Span } from './warNarrowing.js';
-import { fetchPlainLeads, type PlainLeads } from '../plainLeads.js';
+import type { PlainLeads } from '../plainLeads.js';
 import { namedInPlace } from './placeNames.js';
 import { readLeadDedications, type LeadDedicationReader } from './leadDedication.js';
 import { fetchOwnLanguageArticles } from './ownLanguage.js';
@@ -804,7 +804,7 @@ export function structureWiki(options: CategoryOptions): CommemorationWiki {
       ? onEdition(titles, host)
       : new Map((await structureArticleItems(titles)).map((a) => [a.title, { item: a.item, redirected: a.redirected }]))),
     leads: openingsOfRun(options),
-    plainLeads: (titles, host) => fetchPlainLeads(titles, host && host !== 'en' ? { ...options, endpoint: `https://${host}.wikipedia.org/w/api.php` } : options),
+    plainLeads: plainOpeningsOfRun(options),
   };
 }
 
@@ -821,7 +821,7 @@ function liveWiki(options: CategoryOptions): CommemorationWiki {
     categories: (titles) => fetchWikipediaCategories(titles, options),
     articleItems: (titles, host) => onEdition(titles, host ?? 'en'),
     leads: openingsOfRun(options),
-    plainLeads: (titles, host) => fetchPlainLeads(titles, host && host !== 'en' ? { ...options, endpoint: `https://${host}.wikipedia.org/w/api.php` } : options),
+    plainLeads: plainOpeningsOfRun(options),
   };
 }
 

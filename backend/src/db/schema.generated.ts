@@ -96,6 +96,15 @@ export interface ArticleOpeningsRow {
   read_at: Date;
 }
 
+/** The table `article_plain_openings`. */
+export interface ArticlePlainOpeningsRow {
+  wiki: string;
+  title: string;
+  revid: string | null;
+  plain: string | null;
+  read_at: Date;
+}
+
 /** The table `attributions`. */
 export interface AttributionsRow {
   pov_id: number;
@@ -2219,6 +2228,7 @@ export const RELATION_SCHEMAS = {
   ai_usage_log: "workbench",
   article_items: "workbench",
   article_openings: "workbench",
+  article_plain_openings: "workbench",
   attributions: "public",
   commons_credits: "workbench",
   countries: "public",
