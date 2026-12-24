@@ -576,36 +576,6 @@ $$ LANGUAGE plpgsql;
 COMMENT ON FUNCTION cleanup_refresh_tokens IS 'Call periodically to remove expired/revoked tokens';
 
 -- =============================================================================
--- Email Verification Tokens
--- =============================================================================
--- One-time tokens sent via email to verify user email addresses.
--- Tokens are hashed (SHA-256) before storage; raw token is sent in the email link.
-
-CREATE TABLE IF NOT EXISTS email_verification_tokens (
-    id SERIAL PRIMARY KEY,
-    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    token_hash VARCHAR(255) NOT NULL UNIQUE,
-    expires_at TIMESTAMPTZ NOT NULL,
-    created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
-CREATE INDEX IF NOT EXISTS idx_evt_user ON email_verification_tokens(user_id);
-CREATE INDEX IF NOT EXISTS idx_evt_hash ON email_verification_tokens(token_hash);
-
-COMMENT ON TABLE email_verification_tokens IS 'One-time tokens for email address verification (hashed with SHA-256)';
-COMMENT ON COLUMN email_verification_tokens.token_hash IS 'SHA-256 hash of the verification token (never store plain tokens)';
-
--- Cleanup function for expired verification tokens
-CREATE OR REPLACE FUNCTION cleanup_verification_tokens()
-RETURNS void AS $$
-BEGIN
-    DELETE FROM email_verification_tokens WHERE expires_at < NOW();
-END;
-$$ LANGUAGE plpgsql;
-
-COMMENT ON FUNCTION cleanup_verification_tokens IS 'Call periodically to remove expired email verification tokens';
-
--- =============================================================================
 -- Functions: Geometry Simplification
 -- =============================================================================
 

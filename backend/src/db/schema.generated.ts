@@ -280,15 +280,6 @@ export interface DumpSchedulesRow {
   updated_at: Date;
 }
 
-/** The table `email_verification_tokens`. */
-export interface EmailVerificationTokensRow {
-  id: number;
-  user_id: number;
-  token_hash: string;
-  expires_at: Date;
-  created_at: Date | null;
-}
-
 /** The table `enwiki_categories`. */
 export interface EnwikiCategoriesRow {
   id: number;
@@ -1829,6 +1820,14 @@ export interface SettlementsRow {
   loaded_at: Date;
 }
 
+/** The table `sign_up_links`. */
+export interface SignUpLinksRow {
+  token_hash: string;
+  email: string;
+  expires_at: Date;
+  created_at: Date;
+}
+
 /** The table `source_records`. */
 export interface SourceRecordsRow {
   id: number;
@@ -2218,7 +2217,6 @@ export const RELATION_SCHEMAS = {
   dump_builds: "workbench",
   dump_newest_on_host: "workbench",
   dump_schedules: "workbench",
-  email_verification_tokens: "public",
   enwiki_categories: "workbench",
   enwiki_category_links: "workbench",
   enwiki_page_items: "workbench",
@@ -2330,6 +2328,7 @@ export const RELATION_SCHEMAS = {
   separated_visit_questions: "public",
   settlement_names: "public",
   settlements: "public",
+  sign_up_links: "public",
   source_records: "public",
   treasures: "public",
   user_auth_providers: "public",
@@ -2451,9 +2450,6 @@ export const COLUMN_WIDTHS = {
   },
   dump_schedules: {
     dump: 40,
-  },
-  email_verification_tokens: {
-    token_hash: 255,
   },
   experience_border_answers: {
     answer: 6,
@@ -2811,6 +2807,9 @@ export const COLUMN_WIDTHS = {
   settlements: {
     name: 200,
     country_code: 2,
+  },
+  sign_up_links: {
+    email: 255,
   },
   source_records: {
     external_id: 255,

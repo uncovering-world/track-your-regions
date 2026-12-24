@@ -5,9 +5,8 @@ COMMENT ON COLUMN users.deletion_requested_at IS 'When the owner asked for the a
 
 -- Class (a): somebody can always administer the catalogue. It refuses the change that would leave no
 -- admin a person can sign in as: a demotion, a deletion asked for, or the delete of the last one. An
--- admin waiting to be erased is not one who remains, and neither is one no sign-in accepts: with no
--- password and no sign-in provider, such as the build's own account (ADR-0257), or with a password
--- alone and an address never verified, which the sign-in by password refuses.
+-- admin waiting to be erased is not one who remains, and neither is one no sign-in accepts, with no
+-- password and no sign-in provider, such as the build's own account (ADR-0257).
 -- The key orders two admins who ask at once: the second waits here for the first to commit, and its
 -- read below, a statement of its own, then sees that the first is going. It is taken with the
 -- admin's own row held and nothing is taken after it, so it closes no cycle.
@@ -23,7 +22,7 @@ BEGIN
     SELECT bool_or(u.id = OLD.id), bool_or(u.id <> OLD.id) INTO administers, another_does
       FROM users u
      WHERE u.role = 'admin' AND u.deletion_requested_at IS NULL
-       AND ((u.password_hash IS NOT NULL AND u.email_verified) OR u.provider_id IS NOT NULL
+       AND (u.password_hash IS NOT NULL OR u.provider_id IS NOT NULL
             OR EXISTS (SELECT 1 FROM user_auth_providers p WHERE p.user_id = u.id));
     IF administers AND NOT another_does THEN
       RAISE EXCEPTION 'user % is the last admin: make another account an admin first', OLD.id
@@ -53,3 +52,27 @@ CREATE TABLE IF NOT EXISTS access_token_cuts (
 COMMENT ON TABLE access_token_cuts IS 'The accounts whose access tokens issued up to a moment are refused, since the account was asked to be deleted then (#1176, ADR-0282). Written by services/accountDeletion.ts in the request''s own transaction, read by it when the server starts, and deleted by its hourly pass once a token of that moment has expired.';
 COMMENT ON COLUMN access_token_cuts.user_id IS 'The account, by its number alone: no key, since the row stays when the account is erased.';
 COMMENT ON COLUMN access_token_cuts.cut_at IS 'The moment of the request by the server''s clock, which dates its tokens too: one issued at it or before is refused.';
+
+-- An account exists only once its address is proven (#3408, ADR-0310). An account that signs in by
+-- password with an address nobody proved is what a stranger makes by signing up with another person's
+-- address, and the password on it is theirs. Google and Apple name the address themselves.
+ALTER TABLE users DROP CONSTRAINT IF EXISTS users_local_address_proven;
+ALTER TABLE users ADD CONSTRAINT users_local_address_proven
+    CHECK (auth_provider IS DISTINCT FROM 'local' OR email_verified);
+
+-- What a sign-up holds before there is an account: the address asked with and a hash of the link sent
+-- to it. It references no account, since there is none, and several links to one address stand at once:
+-- whoever asks again must not end the link its owner was sent. No name and no password is here, because
+-- whoever asked is not known to be the address's owner.
+CREATE TABLE IF NOT EXISTS sign_up_links (
+    token_hash TEXT PRIMARY KEY,
+    email VARCHAR(255) NOT NULL,
+    expires_at TIMESTAMPTZ NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_sign_up_links_email ON sign_up_links(email);
+
+COMMENT ON TABLE sign_up_links IS 'The links sent to an address somebody asked to sign up with, each good for a day and for one account (#3408, ADR-0310). Written and read by services/signUpLinks.ts: using one deletes every link of its address, and the token cleanup deletes the expired ones.';
+COMMENT ON COLUMN sign_up_links.token_hash IS 'SHA-256 of the token in the link, in hex. The token itself is only in the letter.';
+COMMENT ON COLUMN sign_up_links.email IS 'The address the link was sent to, in lower case as users.email is.';

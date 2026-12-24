@@ -828,6 +828,12 @@
    "when": "an account is asked to be deleted, in the request's transaction; read when the server starts, deleted by the hourly erasure once no token of that moment lives"
   },
   {
+   "table": "sign_up_links",
+   "writer": "services/signUpLinks.ts",
+   "reader": "services/signUpLinks.ts",
+   "when": "somebody asks to sign up with an address no account holds; deleted with every link of its address when one makes the account, and by the token cleanup once expired"
+  },
+  {
    "table": "group_certifications",
    "writer": "db/groupCertificationWriter.ts",
    "reader": "whole_counted_expected()",
