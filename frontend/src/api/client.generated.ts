@@ -2689,6 +2689,18 @@ export interface MarkedLife {
   until_year?: number;
 }
 
+/**
+ * Where a place is, as a person says it (ADR-0312).
+ */
+export interface PlaceAddress {
+  /** The address as it is written there, one line with no town and no country: `Palais Wilczek, Herrengasse 5`, `53 Mortimer Street`, `Галерная улица 53`. */
+  text: string;
+  /** The same in English, which a reader is shown first: `Elene Akhvlediani Street 39`. Absent where the source has no English name for it. */
+  text_en?: string;
+  /** Only on an address read from OpenStreetMap: the surface that shows it says "© OpenStreetMap contributors" (ADR-0059). */
+  from_map?: true;
+}
+
 export type ExperienceSourceMembership = typeof ExperienceSourceMembership[keyof typeof ExperienceSourceMembership];
 
 
@@ -2877,6 +2889,8 @@ export interface Experience {
   person_known_worldwide?: PersonKnownWorldwide;
   /** Only on a place of a famous person's life, whichever of its kinds the row is under: whose, in the marker's order. */
   marked_lives?: MarkedLife[];
+  /** Its address, where one is known (ADR-0312). Absent in a list read as of a year it stood at another site. */
+  address?: PlaceAddress;
   /** Only for a curator whose scope reaches the region. */
   is_rejected?: boolean;
   /** Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613). */
@@ -3067,6 +3081,8 @@ export interface NoLongerExperience {
   person_known_worldwide?: PersonKnownWorldwide;
   /** Only on a place of a famous person's life, whichever of its kinds the row is under: whose, in the marker's order. */
   marked_lives?: MarkedLife[];
+  /** Its address, where one is known (ADR-0312). Absent in a list read as of a year it stood at another site. */
+  address?: PlaceAddress;
   /** Only for a curator whose scope reaches the region. */
   is_rejected?: boolean;
   /** Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613). */
@@ -3221,6 +3237,8 @@ export interface NotYetExperience {
   person_known_worldwide?: PersonKnownWorldwide;
   /** Only on a place of a famous person's life, whichever of its kinds the row is under: whose, in the marker's order. */
   marked_lives?: MarkedLife[];
+  /** Its address, where one is known (ADR-0312). Absent in a list read as of a year it stood at another site. */
+  address?: PlaceAddress;
   /** Only for a curator whose scope reaches the region. */
   is_rejected?: boolean;
   /** Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613). */
@@ -5030,6 +5048,8 @@ export interface ExperienceDetail {
   /** The source's metadata, as an open record until #574 settles its model. */
   metadata: ExperienceDetailMetadata;
   inscription_typed?: InscriptionTyped;
+  /** Its address, where one is known (ADR-0312): most often on a famous person's place. */
+  address?: PlaceAddress;
   /**
      * The year UNESCO inscribed the site, off its World Heritage membership: null for a site no membership holds, one a curator judged former (delisted), or one refused (#2068).
      * @nullable

@@ -15,6 +15,7 @@ import { TEXT_SOURCES } from '@tyr/shared/textCredits';
 import { CLOSURE_REASONS, DATE_SPANS, LINK_ENDINGS, LISTING_ENDINGS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
 import { CommemoratedSubject, InscriptionTyped, MarkedLife, PersonKnownWorldwide, PlaceMaker } from './placePeople.js';
 import { ListedKind, PlaceKind } from './placeKind.js';
+import { PlaceAddress } from './placeAddress.js';
 
 /** Whose text the description is, which the reader is shown beside it (ADR-0149). */
 export const DescriptionSource = z.enum(TEXT_SOURCES).nullable().describe(
@@ -414,6 +415,7 @@ export const Experience = z.strictObject({
     .describe('Finds dug up at this place, or taken from it by a confirmed link (#2242), and on view in a museum a reader may be sent to — the length of GET /:id/finds. Zero on a row with neither.'),
   person_known_worldwide: PersonKnownWorldwide.optional(),
   marked_lives: z.array(MarkedLife).optional().describe('Only on a place of a famous person\'s life, whichever of its kinds the row is under: whose, in the marker\'s order.'),
+  address: PlaceAddress.optional().describe('Its address, where one is known (ADR-0312). Absent in a list read as of a year it stood at another site.'),
   is_rejected: z.boolean().optional().describe('Only for a curator whose scope reaches the region.'),
   can_curate: z.boolean().optional()
     .describe('Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613).'),
@@ -604,6 +606,7 @@ export const ExperienceDetail = z.strictObject({
   metadata: z.record(z.string(), z.unknown()).nullable()
     .describe("The source's metadata, as an open record until #574 settles its model."),
   inscription_typed: InscriptionTyped.optional(),
+  address: PlaceAddress.optional().describe('Its address, where one is known (ADR-0312): most often on a famous person\'s place.'),
   date_inscribed: z.string().nullable()
     .describe('The year UNESCO inscribed the site, off its World Heritage membership: null for a site no membership holds, one a curator judged former (delisted), or one refused (#2068).'),
   commemorates: z.array(CommemoratedSubject).describe(

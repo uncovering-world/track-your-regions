@@ -31,6 +31,7 @@ const ACROPOLIS: ExperienceDetailRow = {
   holds_within: [],
   square: false,
   time: null,
+  address: null, address_en: null, address_from_map: false,
 };
 
 describe('experienceDetailOf', () => {
@@ -143,6 +144,7 @@ const ACROPOLIS_ROW: ExperienceListRow = {
   image_url: null, image_credit: null, latitude: 37.9715, longitude: 23.7263, focus: null,
   in_danger: false, danger_since: null, location_count: 1, cast_group: false, has_parts: false, leaf_count: null, treasure_count: 0, finds_count: 6,
   person_known_worldwide: false, marked_lives: null, source_membership: 'present', gone: false, missing_since: null, is_new: false,
+  address: null, address_en: null, address_from_map: false,
 };
 
 /** A place Famous people's places holds, on its row under another kind: a house that is a museum too. */
@@ -168,6 +170,26 @@ describe('experienceOf', () => {
     expect(marker.marked_lives).toEqual([{ qid: 'Q7312', label: 'Franz Schubert', acts: ['died'], near: false, until_year: 1828 }]);
     expect(Experience.safeParse(JSON.parse(JSON.stringify(marker))).success).toBe(true);
     expect(experienceOf({ ...LIFE_ROW, marked_lives: null })).not.toHaveProperty('marked_lives');
+  });
+
+  it('gives the address on the row and on the card alike, in English and as the map\'s only where it is (ADR-0312)', () => {
+    const pushkin = { address: 'Галерная улица 53', address_en: null, address_from_map: true };
+    const pirosmani = { address: 'ნიკო ფიროსმანის ქუჩა 29', address_en: 'Niko Pirosmani Street 29', address_from_map: false };
+    for (const [held, sent] of [
+      [pushkin, { text: 'Галерная улица 53', from_map: true }],
+      [pirosmani, { text: 'ნიკო ფიროსმანის ქუჩა 29', text_en: 'Niko Pirosmani Street 29' }],
+    ] as const) {
+      const row = experienceOf({ ...LIFE_ROW, ...held });
+      const card = experienceDetailOf({ ...ACROPOLIS, ...held }, []);
+      expect(row.address).toStrictEqual(sent);
+      expect(card.address).toStrictEqual(sent);
+      expect(Experience.safeParse(JSON.parse(JSON.stringify(row))).success).toBe(true);
+      expect(ExperienceDetail.safeParse(JSON.parse(JSON.stringify(card))).success).toBe(true);
+    }
+    expect(experienceOf(LIFE_ROW)).not.toHaveProperty('address');
+    expect(experienceDetailOf(ACROPOLIS, [])).not.toHaveProperty('address');
+    // As of a year it stood elsewhere, today's address is another place's.
+    expect(experienceOf({ ...LIFE_ROW, ...pushkin, stood_at: { longitude: 30.3, latitude: 59.9 } })).not.toHaveProperty('address');
   });
 
   it('says nothing of a life on a place Famous people\'s places does not hold', () => {
