@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sukiennice-gallery
+ids: {wikidata: Q7635861}
+statements:
+  name: Gallery of 19th-Century Polish Art in the Sukiennice
+  alias: [Sukiennice Museum, Sukiennice Gallery, Galeria Sztuki Polskiej XIX wieku w Sukiennicach]
+  shape: point
+  location: {lat: 50.061667, lon: 19.937222}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: cloth-hall, source: "https://en.wikipedia.org/wiki/Sukiennice_Museum", note: "the upper floor"}
+  founded: {from: "1879-10-07", source: "https://en.wikipedia.org/wiki/Sukiennice_Museum", note: "the National Museum in Kraków, which began in these rooms; its first permanent show opened in 1884 by the Polish article"}
+  use: {value: art museum, from: "1884", source: "https://pl.wikipedia.org/wiki/Galeria_Sztuki_Polskiej_XIX_wieku_w_Sukiennicach"}
+  closure: {from: "2006-08-31", until: "2010-09-03", source: "https://pl.wikipedia.org/wiki/Galeria_Sztuki_Polskiej_XIX_wieku_w_Sukiennicach", note: "for rebuilding; closed from October 2006 by the English article"}
+  access: {value: open, source: "https://mnk.pl/en/practical-information/price-list-and-tickets/", note: "10:00-18:00, last entry 20 minutes before; 35 złoty (PLN), 25 reduced, 70 a family, 1 for those aged 7 to 26; free on Tuesdays (December 2026). On 26 December and 6 January 10:00-16:00, on 31 December 10:00-14:00, by the page of festive hours"}
+  season_rule: {value: "Closed on Mondays, on 24 and 25 December and on 1 January", source: "https://mnk.pl/en/mnk-opening-hours-over-the-festive-period/", note: "the weekly day from the museum's page of opening hours"}
+  address: "Rynek Główny 3, Kraków"
+  website: "https://mnk.pl/en/branches/mnk-sukiennice/"
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sukiennice_Museum"
+  picture: "Galeria Sztuki Polskiej XIX wieku w Sukiennicach - sala Siemiradzkiego.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sukiennice_Museum"
+  - "https://pl.wikipedia.org/wiki/Galeria_Sztuki_Polskiej_XIX_wieku_w_Sukiennicach"
+  - "https://mnk.pl/en/practical-information/price-list-and-tickets/"
+  - "https://mnk.pl/en/practical-information/opening-hours/"
+  - "https://mnk.pl/en/branches/mnk-sukiennice/"
+  - "https://mnk.pl/en/mnk-opening-hours-over-the-festive-period/"
+unmodelled: []
+notes: |
+  The oldest branch of the National Museum in Kraków, on the upper floor of the Cloth Hall. Four halls show Polish painting and sculpture of the 18th and
+  19th centuries, named after Bacciarelli, Michałowski, Siemiradzki and Chełmoński. Among the pictures are Siemiradzki's Nero's Torches,
+  the gift that began the museum, Matejko's Prussian Homage, Chełmoński's Four-in-hand and Podkowiński's Frenzy.
+  The museum has its other houses under their own names; its main building has a file of its own.

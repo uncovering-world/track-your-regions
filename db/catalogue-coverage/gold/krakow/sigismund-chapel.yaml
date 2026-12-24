@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sigismund-chapel
+ids: {wikidata: Q143915}
+statements:
+  name: Sigismund's Chapel
+  alias: [Kaplica Zygmuntowska, Sigismund Chapel]
+  shape: point
+  location: {lat: 50.054478, lon: 19.935589}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  part_of: {value: wawel-cathedral, role: feature, source: "https://en.wikipedia.org/wiki/Sigismund's_Chapel"}
+  stood: {from: "1531", source: "https://pl.wikipedia.org/wiki/Kaplica_Zygmuntowska_na_Wawelu", note: "consecrated in 1533"}
+  construction:
+    - {from: "1519", until: "1531", source: "https://pl.wikipedia.org/wiki/Kaplica_Zygmuntowska_na_Wawelu", note: "the foundations in 1519, in the place of a 14th-century chapel of Casimir III the Great; the copper dome in 1526"}
+    - {from: "1527", until: "1529", source: "https://pl.wikipedia.org/wiki/Kaplica_Zygmuntowska_na_Wawelu", note: "the royal bench"}
+    - {from: "1530", until: "1532", source: "https://pl.wikipedia.org/wiki/Kaplica_Zygmuntowska_na_Wawelu", note: "the bronze grille at the entrance"}
+    - {from: "1531", until: "1538", source: "https://pl.wikipedia.org/wiki/Kaplica_Zygmuntowska_na_Wawelu", note: "the silver altar, made in Nuremberg"}
+    - {until: "1583~", source: "https://pl.wikipedia.org/wiki/Kaplica_Zygmuntowska_na_Wawelu", note: "the tomb of Sigismund II Augustus, set below his father's after his death, and about 1583 the slab of Anna Jagiellon"}
+  maker:
+    - {value: Bartolomeo Berrecci, role: architect, source: "https://pl.wikipedia.org/wiki/Kaplica_Zygmuntowska_na_Wawelu", note: "signed in the lantern; the figure of Sigismund I the Old and the royal bench are his too"}
+    - {value: Hans Vischer, role: artist, source: "https://de.wikipedia.org/wiki/Sigismundkapelle_(Krakau)", note: "the bronze grille, from his workshop; the English article names Hermann Vischer"}
+    - {value: Santi Gucci, role: artist, source: "https://pl.wikipedia.org/wiki/Kaplica_Zygmuntowska_na_Wawelu", note: "the figures of Sigismund II Augustus and Anna Jagiellon"}
+    - {value: Hans Dürer, role: designer, source: "https://pl.wikipedia.org/wiki/Kaplica_Zygmuntowska_na_Wawelu", note: "the altar"}
+    - {value: Peter Flötner, role: artist, source: "https://pl.wikipedia.org/wiki/Kaplica_Zygmuntowska_na_Wawelu", note: "the wooden models of the altar's reliefs"}
+    - {value: Melchior Baier, role: artist, source: "https://pl.wikipedia.org/wiki/Kaplica_Zygmuntowska_na_Wawelu", note: "the silver reliefs of the altar"}
+    - {value: Georg Pencz, role: artist, source: "https://pl.wikipedia.org/wiki/Kaplica_Zygmuntowska_na_Wawelu", note: "the painted wings of the altar"}
+  use:
+    - {value: chapel, from: "1533", source: "https://pl.wikipedia.org/wiki/Kaplica_Zygmuntowska_na_Wawelu"}
+    - {value: royal mausoleum, from: "1533", source: "https://en.wikipedia.org/wiki/Sigismund's_Chapel", note: "of Sigismund I the Old, Sigismund II Augustus and Anna Jagiellon"}
+  dedicated_to: [Q162691]
+  access: {value: open, source: "https://wawel.krakow.pl/en/wystawa/lost-wawel", note: "seen from the cathedral through its bronze grille only, with the cathedral's ticket and hours; the castle's Lost Wawel shows casts of its carvings"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sigismund's_Chapel"
+  picture: "Church of St. Stanislaus and St. Wenceslaus, Sigismund chapel, Wawel 1, Old Town, Kraków, Poland.jpg"
+kinds:
+  places-of-worship: {type: chapel}
+sources:
+  - "https://en.wikipedia.org/wiki/Sigismund's_Chapel"
+  - "https://pl.wikipedia.org/wiki/Kaplica_Zygmuntowska_na_Wawelu"
+  - "https://de.wikipedia.org/wiki/Sigismundkapelle_(Krakau)"
+  - "https://en.wikipedia.org/wiki/Wawel_Cathedral"
+  - "https://wawel.krakow.pl/en/wystawa/lost-wawel"
+unmodelled: []
+notes: |
+  A square chapel under a gilded dome on the south side of the cathedral. It is a room of its own, looked into through its grille, so it is
+  a place and a part of the cathedral, not a work kept there. Its dedication has three names: the Assumption of the Virgin, St Sigismund
+  and St Barbara; only the second has an item that is certain. The English article counts its building to the consecration of 1533,
+  the Polish one to 1531. The Vasa Chapel beside it copies its outside.
+  Berrecci worked with other Italians, Antonio and Filippo of Fiesole, Niccolò Castiglione, Bernardino de Gianotis, Giovanni Cini of Siena and Giovanni
+  Maria Padovano among them; their shares are not told apart, so they are not makers here.

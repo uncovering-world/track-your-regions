@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: main-market-square
+ids: {wikidata: Q770631}
+statements:
+  name: Main Market Square
+  alias: [Main Square, Rynek Główny, Rynek]
+  shape: area
+  location: {lat: 50.061663, lon: 19.937217}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: historic-centre-of-krakow, source: "https://en.wikipedia.org/wiki/Main_Square,_Kraków"}
+  part_of: {value: royal-route, role: member, source: "https://en.wikipedia.org/wiki/Royal_Road,_Kraków"}
+  stood: {from: "1257", source: "https://en.wikipedia.org/wiki/Main_Square,_Kraków"}
+  construction:
+    - {until: "1257", source: "https://pl.wikipedia.org/wiki/Rynek_Główny_w_Krakowie", note: "laid out under the town charter of 5 June 1257; first paved in the second half of the 14th century"}
+    - {until: "1898-06", source: "https://en.wikipedia.org/wiki/Adam_Mickiewicz_Monument,_Kraków", note: "the monument to Adam Mickiewicz; the Germans destroyed it on 17 August 1940"}
+    - {until: "1955-11-26", source: "https://pl.wikipedia.org/wiki/Pomnik_Adama_Mickiewicza_w_Krakowie", note: "the monument put up again, of parts found on a scrap heap in Hamburg in 1946"}
+  maker: {value: Teodor Rygier, role: artist, source: "https://en.wikipedia.org/wiki/Adam_Mickiewicz_Monument,_Kraków", note: "the monument to Adam Mickiewicz"}
+  use: {value: market square, from: "1257", source: "https://en.wikipedia.org/wiki/Main_Square,_Kraków", note: "a Christmas fair in December and an Easter fair now"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Main_Square,_Kraków"
+  picture: "Krakow - Cloth Hall from Basilica - 1.jpg"
+  outline: {osm: way/201133718}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Main_Square,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Rynek_Główny_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Ringplatz_(Krakau)"
+  - "https://en.wikipedia.org/wiki/Royal_Road,_Kraków"
+  - "https://en.wikipedia.org/wiki/Adam_Mickiewicz_Monument,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Pomnik_Adama_Mickiewicza_w_Krakowie"
+unmodelled: []
+notes: |
+  A square of 200 by 200 m, about 4 ha, with three streets leaving each side at even steps and the older Grodzka askew at the south-east corner. The Cloth
+  Hall, the Town Hall Tower, St Adalbert's Church and the monument to the poet Adam Mickiewicz stand on it; St Mary's stands beside it, on a small
+  square of its own. A sculpture by Igor Mitoraj and a figure of
+  Piotr Skrzynecki stand here too; no page read dates them. The town hall was pulled down in 1817-1820, its tower left. The ground has risen by more than 5 m in places since it was laid out.
+  Tadeusz Kościuszko swore his oath here and began the uprising on 24 March 1794. Albrecht of Prussia did homage to Sigismund I the Old here on 10 April 1525. Walenty Badylak burnt himself here on 21 March 1980 in protest at the
+  silence about Katyn. The German occupiers called the square Adolf-Hitler-Platz from 1940 to 18 January 1945. Trams crossed it from 1882 to 1953, and cars have
+  been kept out since 4 January 1979. A gunman killed six people here on 7 November 2026.
+  The two articles differ on the day the monument was unveiled: 16 June 1898 in the English one, 26 June in the Polish.

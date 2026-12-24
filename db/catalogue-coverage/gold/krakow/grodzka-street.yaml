@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grodzka-street
+ids: {wikidata: Q9365213}
+statements:
+  name: Grodzka Street
+  alias: [Ulica Grodzka]
+  shape: line
+  location: {lat: 50.05767, lon: 19.93808}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: historic-centre-of-krakow, source: "https://pl.wikipedia.org/wiki/Ulica_Grodzka_w_Krakowie", note: "from the Main Market Square to the foot of Wawel"}
+  part_of: {value: royal-route, role: member, source: "https://en.wikipedia.org/wiki/Grodzka_Street,_Kraków"}
+  stood: {from: "12XX", source: "https://pl.wikipedia.org/wiki/Ulica_Grodzka_w_Krakowie", note: "the name is in papers of the second half of the 13th century; the road itself is older than the town of 1257"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Grodzka_Street,_Kraków"
+  picture: "UlicaGrodzka-WidokWKierunkuPołudniowym-POL, Kraków.jpg"
+  line: [{osm: way/23700115}, {osm: way/37836679}, {osm: way/45085230}, {osm: way/47938480}, {osm: way/234875340}, {osm: way/244620139}, {osm: way/368325416}, {osm: way/699357843}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Grodzka_Street,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Ulica_Grodzka_w_Krakowie"
+unmodelled:
+  - fact: "Veit Stoss had his workshop at 39 Grodzka Street in Kraków in the second half of the 15th century, and the actress Helena Modrzejewska was born at no. 22 in 1840"
+    class: person-tie
+    missing: "who was born or worked at a place, and when"
+notes: |
+  The old trade road from Hungary and Bohemia to the north, which runs from the south-east corner of the Main Market Square to the hill of Wawel. The fire of
+  1850 burnt the houses of its first stretch, and the east side was built up again further back: before the fire the street was a third narrower.
+  Along it stand the churches of Saints Peter and Paul, of St Andrew, of St Martin and of St Giles, and at no. 53 a college of the university's lawyers since 1403.
+  Veit Stoss had his workshop at no. 39, and the actress Helena Modrzejewska was born at no. 22 in 1840. The gate at its
+  south end is gone.

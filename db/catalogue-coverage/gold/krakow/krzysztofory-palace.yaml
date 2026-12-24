@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: krzysztofory-palace
+ids: {wikidata: Q11749876}
+statements:
+  name: Krzysztofory Palace
+  alias: [Pałac Krzysztofory, Pałac Pod Krzysztofory, Pod Krzysztofory Palace]
+  shape: point
+  location: {lat: 50.06278, lon: 19.93653}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: historic-centre-of-krakow, source: "https://en.wikipedia.org/wiki/Krzysztofory_Palace", note: "35 Main Market Square, on the corner of Szczepańska"}
+  stood: {from: "164X", source: "https://en.wikipedia.org/wiki/Krzysztofory_Palace", note: "the palace, made of three Gothic houses for Adam Kazanowski, who bought them in 1644 by the Polish article"}
+  construction:
+    - {from: "1644~", until: "1649~", source: "https://pl.wikipedia.org/wiki/Pałac_„Pod_Krzysztofory”", note: "the Baroque palace; the English article has Kazanowski as owner from 1640 to 1649"}
+    - {from: "1682", until: "1684", source: "https://pl.wikipedia.org/wiki/Pałac_„Pod_Krzysztofory”", note: "rebuilt for the Wodzicki family after the Swedish war, with the stucco of the late 17th century"}
+    - {from: "1726~", until: "17XX", source: "https://pl.wikipedia.org/wiki/Pałac_„Pod_Krzysztofory”", note: "the stone front and the Baroque portal, after 1726"}
+  maker:
+    - {value: Wawrzyniec Senes, role: architect, source: "https://pl.wikipedia.org/wiki/Pałac_„Pod_Krzysztofory”", note: "the palace of Kazanowski"}
+    - {value: Jakub Solari, role: architect, source: "https://en.wikipedia.org/wiki/Krzysztofory_Palace", note: "the rebuilding of 1682-1684"}
+    - {value: Baldassare Fontana, role: artist, source: "https://en.wikipedia.org/wiki/Krzysztofory_Palace", note: "the stucco"}
+  use:
+    - {value: theatre, from: "1961", until: "1980", source: "https://pl.wikipedia.org/wiki/Pałac_„Pod_Krzysztofory”", note: "Tadeusz Kantor's Cricot 2, in the cellars"}
+    - {value: museum, from: "1965", source: "https://pl.wikipedia.org/wiki/Pałac_„Pod_Krzysztofory”", note: "the seat of the Museum of Kraków; its show of today, of 2021, is called \"Kraków from the beginning, to no end\""}
+  access: {value: open, source: "https://muzeumkrakowa.pl/en/opening-hours-and-ticket-prices", note: "10:00-18:00, last entry 17:00; 34 złoty (PLN), 29 reduced, 68 a family; with the show of the year's nativity scenes, from 9 December 2026 to 28 February 2027, 45, 35 and 90. Free on Tuesdays (December 2026). On 26 December 10:00-18:00, on 31 December 10:00-15:00. From 1 March 2027 35, 29 and 70, with all its shows 50, 35 and 100"}
+  season_rule: {value: "The lasting show is closed on Mondays, on 24 and 25 December, on 1 January, on Holy Saturday and on Easter Sunday", source: "https://muzeumkrakowa.pl/en/opening-hours-and-ticket-prices", note: "the page gives the Easter days as 27 and 28 March 2027"}
+  address: "Rynek Główny 35, Kraków"
+  website: "https://muzeumkrakowa.pl/en/branches/krzysztofory-palace"
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Krzysztofory_Palace"
+  picture: "Pod Krzysztofory Palace, 35 Main Market square, Old Town, Kraków, Poland.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Krzysztofory_Palace"
+  - "https://en.wikipedia.org/wiki/Krzysztofory_Palace_Museum"
+  - "https://pl.wikipedia.org/wiki/Pałac_„Pod_Krzysztofory”"
+  - "https://pl.wikipedia.org/wiki/Muzeum_Historyczne_Miasta_Krakowa"
+  - "https://muzeumkrakowa.pl/en/opening-hours-and-ticket-prices"
+  - "https://muzeumkrakowa.pl/aktualnosci/planowana-zmiana-cennikow-biletow-na-wystawach-stalych-w-oddzialach-muzeum-krakowa"
+unmodelled:
+  - fact: "King John II Casimir lived in the Krzysztofory Palace in Kraków after he gave up the throne, and King Michał Korybut Wiśniowiecki after him"
+    class: person-tie
+    missing: "who lived at a place, and when"
+notes: |
+  The main house of the Museum of Kraków, which was founded in 1899 and has many branches, the Rynek Underground, the Town Hall Tower, the
+  Barbican and Schindler's factory among them. The museum as a whole is not an alias of this house. Its show tells the city's history and has the dress
+  of the Lajkonik and the nativity scenes of Kraków; the scenes entered for each year's contest are shown here too.
+  The name comes from a stone St Christopher that stood on the corner house from about 1380. The palace was nearly pulled down in 1912; public
+  protest saved it. King John II Casimir lived here after he gave up the throne. The house was
+  under repair from 2001 to 2021.

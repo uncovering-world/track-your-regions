@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rynek-underground
+ids: {wikidata: Q5420576}
+statements:
+  name: Rynek Underground
+  alias: [Podziemia Rynku, Podziemia Rynku Głównego, Rynek Underground Museum]
+  shape: point
+  location: {value: {lat: 50.06202, lon: 19.93776}, source: "https://en.wikipedia.org/wiki/Rynek_Underground"}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: main-market-square, source: "https://en.wikipedia.org/wiki/Rynek_Underground", note: "under it"}
+  stood: {from: "2010-09-24", source: "https://en.wikipedia.org/wiki/Rynek_Underground", note: "the museum; what it shows is of the 11th to the 19th century"}
+  construction: {from: "2005~", until: "2010", source: "https://pl.wikipedia.org/wiki/Podziemia_Rynku_w_Krakowie", note: "work underground from the middle of 2005, first as a dig; the English article has the work on the museum begin in 2009"}
+  maker:
+    - {value: Andrzej Kadłuczka, role: architect, source: "https://pl.wikipedia.org/wiki/Podziemia_Rynku_w_Krakowie", note: "with his office Archecon"}
+    - {value: Mieczysław Bielawski, role: designer, source: "https://pl.wikipedia.org/wiki/Podziemia_Rynku_w_Krakowie", note: "the visitors' way, with Pietuch and Salwierz"}
+    - {value: Marcin Pietuch, role: designer, source: "https://pl.wikipedia.org/wiki/Podziemia_Rynku_w_Krakowie", note: "the visitors' way"}
+    - {value: Tomasz Salwierz, role: designer, source: "https://pl.wikipedia.org/wiki/Podziemia_Rynku_w_Krakowie", note: "the visitors' way"}
+  founded: {from: "2010-09-24", source: "https://pl.wikipedia.org/wiki/Podziemia_Rynku_w_Krakowie"}
+  use: {value: museum, from: "2010-09-24", source: "https://pl.wikipedia.org/wiki/Podziemia_Rynku_w_Krakowie"}
+  access: {value: open, source: "https://muzeumkrakowa.pl/en/opening-hours-and-ticket-prices", note: "Monday, Wednesday and Thursday 10:00-19:00, Tuesday 10:00-15:00, Friday to Sunday 10:00-20:00, last entry 75 minutes before; 45 złoty (PLN), 35 reduced, 90 a family. Free on Tuesdays, with a limited number of tickets at the desk that day (December 2026). On 26 December 10:00-18:00, on 31 December 10:00-15:00. From 1 March 2027 55, 40 and 110"}
+  season_rule: {value: "Closed on the second Monday of the month, on 24 and 25 December, on 1 and 6 January and on Easter Sunday", source: "https://muzeumkrakowa.pl/en/opening-hours-and-ticket-prices", note: "the page lists 28 March 2027, which is Easter Sunday, and 9 and 10 March 2027 too"}
+  address: "Rynek Główny 1, Kraków"
+  website: "https://muzeumkrakowa.pl/en/branches/rynek-underground"
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Rynek_Underground"
+  picture: "Rynek Underground, 2010.jpg"
+kinds:
+  archaeology: {type: museum}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Rynek_Underground"
+  - "https://pl.wikipedia.org/wiki/Podziemia_Rynku_w_Krakowie"
+  - "https://muzeumkrakowa.pl/en/opening-hours-and-ticket-prices"
+  - "https://muzeumkrakowa.pl/en/branches/rynek-underground"
+  - "https://muzeumkrakowa.pl/aktualnosci/planowana-zmiana-cennikow-biletow-na-wystawach-stalych-w-oddzialach-muzeum-krakowa"
+unmodelled: []
+notes: |
+  A branch of the Museum of Kraków under the eastern part of the square, entered from the Cloth Hall. Glass walks pass over the paving,
+  the stalls and the waterworks of the medieval market, the remains of a settlement burnt before the town was chartered and a graveyard of the
+  11th century. The lasting show is called "In the footsteps of Kraków's European identity"; its rarest thing is a loaf of
+  lead of 693 kg. The museum covers more than 6,000 square metres, of which nearly 4,000 are the archaeological reserve.

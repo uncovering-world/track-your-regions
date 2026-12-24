@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: planty
+ids: {wikidata: Q1945780}
+statements:
+  name: Planty
+  alias: [Planty Park, Planty Krakowskie, Planty Garden Ring]
+  shape: area
+  location: {lat: 50.065556, lon: 19.94}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  stood: {from: "1830", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie"}
+  construction:
+    - {from: "1822", until: "1830", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "laid out where the walls and the moat had been"}
+    - {until: "1874", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the obelisk to Florian Straszewski; the year is on its base, and it was unveiled on 4 August 1875"}
+    - {until: "1884", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the statue of Grażyna and Litawor"}
+    - {until: "1885", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the statue of Lilla Weneda, in bronze since 1897"}
+    - {until: "1886", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the monument to Jadwiga and Władysław II Jagiełło, and the Harpist"}
+    - {until: "1890", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the first monument to Tadeusz Rejtan, made in 1856-1859; a storm broke it in February 1946"}
+    - {until: "1903", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the monument to Artur Grottger, made in 1901"}
+    - {until: "1904", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the pond with its little bridge"}
+    - {until: "1911", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the monument to Michał Bałucki"}
+    - {until: "1941", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the figure of Our Lady of Grace, of 1771, moved here from Kapucyńska Street"}
+    - {until: "1953", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the monument to Copernicus, of 1900, brought from the court of the Collegium Maius"}
+    - {until: "1961", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the Owls"}
+    - {until: "1976", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the monument to Cardinal Sapieha"}
+    - {until: "1985", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the monument to Tadeusz Boy-Żeleński"}
+    - {until: "1992", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the monument to Narcyz Wiatr"}
+    - {until: "2006-10-02", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the fountain Chopin's Piano"}
+    - {until: "2007-06-09", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the monument to Tadeusz Rejtan made again"}
+    - {until: "2008-11-18", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the monument to the victims of the famine in Ukraine"}
+    - {until: "2013-11-12", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the monument to Jan Matejko"}
+    - {until: "2016-10-14", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the bench of the mathematicians Banach and Nikodym"}
+  maker:
+    - {value: Feliks Radwański, role: designer, source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the surveys and plans, until he died in 1826"}
+    - {value: Florian Straszewski, role: builder, source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "led the works after him"}
+    - {value: Edward Stehlik, role: artist, source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the obelisk to Straszewski"}
+    - {value: Alfred Daun, role: artist, source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "Grażyna and Litawor, Lilla Weneda"}
+    - {value: Karol Knaus, role: designer, source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "Jadwiga and Jagiełło"}
+    - {value: Oskar Sosnowski, role: artist, source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "Jadwiga and Jagiełło"}
+    - {value: Pius Weloński, role: artist, source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the Harpist"}
+    - {value: Cyprian Godebski, role: artist, source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "Copernicus"}
+    - {value: Wacław Szymanowski, role: artist, source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "Grottger"}
+    - {value: Tadeusz Błotnicki, role: artist, source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "Bałucki"}
+    - {value: Bronisław Chromy, role: artist, source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the Owls, and Wiatr"}
+    - {value: August Zamoyski, role: artist, source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "Sapieha"}
+    - {value: Edward Krzak, role: artist, source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "Boy-Żeleński"}
+    - {value: Maria Jarema, role: designer, source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "Chopin's Piano, from her design of 1949"}
+    - {value: Wanda Czełkowska, role: artist, source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "Chopin's Piano"}
+    - {value: Czesław Dźwigaj, role: artist, source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the Rejtan of 2007"}
+    - {value: Teodor Zakrzewski, role: artist, source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "the Rejtan of 1890, lost"}
+    - {value: Jan Tutaj, role: artist, source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "Matejko"}
+    - {value: Stefan Dousa, role: artist, source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie", note: "Banach and Nikodym"}
+  use: {value: park, from: "1830", source: "https://pl.wikipedia.org/wiki/Planty_Krakowskie"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Planty_Park_(Kraków)"
+  picture: "Planty Garden, pavilion, Old Town, Krakow, Poland.JPG"
+  outline: {osm: way/1221128266}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Planty_Park_(Kraków)"
+  - "https://pl.wikipedia.org/wiki/Planty_Krakowskie"
+  - "https://de.wikipedia.org/wiki/Planty-Park_(Krakau)"
+unmodelled: []
+notes: |
+  A ring of green round the Old Town, 21 ha and about 4 km long, on the ground of the walls, the moat and the banks before them. The Polish article counts eight
+  gardens in it, the English one thirty smaller ones. Chestnuts, maples, limes and ash trees shade the walks, and low stone lines trace
+  the old walls and towers. The Barbican stands in it. A monument to
+  Chopin by Władysław Marcinkowski stood here from 1890 to 1931. By other articles Boy-Żeleński is of 1980 and Lilla Weneda of 1884.
+  The German occupiers cut the shrubs and took the iron railings; the park was made good from 1989, to a design by Janusz Bogdanowski. No page read says whether it lies inside
+  the World Heritage property, so it is `within` nothing. More than a hundred benches bear the names of writers.

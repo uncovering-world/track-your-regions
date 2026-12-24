@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wawel-state-rooms
+ids: {}
+statements:
+  name: State Rooms of Wawel Castle
+  alias: [State Rooms, Castle Second Floor, Reprezentacyjne Komnaty Królewskie]
+  shape: none
+  placed_in: {value: Poland > Lesser Poland Voivodeship > Kraków, source: judgement, note: "the castle's"}
+  held_at: {value: wawel-castle, source: "https://wawel.krakow.pl/en/wystawa/state-rooms", note: "on the second floor"}
+  access: {value: open, source: "https://wawel.krakow.pl/en/zwiedzanie", note: "in December 2026 09:00-17:00, on some days from 08:30, last entry 16:10; on Mondays 10:00-16:00, last entry 15:10. The ticket Castle 2nd floor is 57 złoty (PLN), 43 reduced; the ticket Castle, for both floors, 95 and 71. Free on Mondays, by the castle's page of free Mondays"}
+  season_rule: {value: "Shut on 24 and 25 December", source: "https://wawel.krakow.pl/en/zwiedzanie"}
+  website: "https://wawel.krakow.pl/en/wystawa/state-rooms"
+  picture: "Sala Senatorska na Wawelu.jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://wawel.krakow.pl/en/wystawa/state-rooms"
+  - "https://wawel.krakow.pl/en/zwiedzanie"
+  - "https://wawel.krakow.pl/en/strona/11834-free-mondays"
+  - "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu"
+unmodelled: []
+notes: |
+  The main round of the castle: the high rooms of the second floor where the diet and the senate sat, and where kings gave audiences, weddings and balls.
+  Among them are the Envoys Hall, whose ceiling keeps 30 carved heads of the first 193, the Tournament Room with a frieze by Hans Dürer and Anton Wiedt, the Bird
+  Room, the chapel of 1602 and the Senators' Hall. The tapestries of Sigismund II Augustus hang here in part.
+  The rooms were made anew in 1905-1939 after fires and a barracks, with the furniture of the time and not of the house. The Ottoman tents are on the same floor, and
+  the castle counts them with the rooms on its free Mondays. The castle is the place; this is a round in it, so it has no point.

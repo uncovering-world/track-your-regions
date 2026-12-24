@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: holy-cross-chapel-wawel
+ids: {wikidata: Q11735230}
+statements:
+  name: Holy Cross Chapel
+  alias: [Kaplica Świętokrzyska, Chapel of the Holy Cross]
+  shape: point
+  location: {lat: 50.054503, lon: 19.935011}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  part_of: {value: wawel-cathedral, role: feature, source: "https://pl.wikipedia.org/wiki/Kaplica_Świętokrzyska_na_Wawelu"}
+  stood: {from: "1477", source: "https://pl.wikipedia.org/wiki/Kaplica_Świętokrzyska_na_Wawelu"}
+  construction:
+    - {from: "1467", until: "1477", source: "https://pl.wikipedia.org/wiki/Kaplica_Świętokrzyska_na_Wawelu", note: "the walls painted in 1470; the article on the cathedral dates the building 1447-1492"}
+    - {until: "1492", source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the tomb of Casimir IV Jagiellon"}
+    - {until: "1789", source: "https://pl.wikipedia.org/wiki/Kaplica_Świętokrzyska_na_Wawelu", note: "the tomb of Bishop Kajetan Sołtyk; 1788 in the article on the cathedral"}
+    - {until: "1905", source: "https://pl.wikipedia.org/wiki/Kaplica_Świętokrzyska_na_Wawelu", note: "the stained glass with the story of the Holy Cross"}
+  maker:
+    - {value: Veit Stoss, role: artist, source: "https://pl.wikipedia.org/wiki/Kaplica_Świętokrzyska_na_Wawelu", note: "the tomb of Casimir IV Jagiellon"}
+    - {value: Jörg Huber, role: artist, source: "https://pl.wikipedia.org/wiki/Kaplica_Świętokrzyska_na_Wawelu", note: "of Passau, Stoss's helper: the capitals of the tomb"}
+    - {value: Piotr Aigner, role: artist, source: "https://pl.wikipedia.org/wiki/Kaplica_Świętokrzyska_na_Wawelu", note: "the tomb of Bishop Sołtyk"}
+    - {value: Józef Mehoffer, role: designer, source: "https://pl.wikipedia.org/wiki/Kaplica_Świętokrzyska_na_Wawelu", note: "the stained glass"}
+    - {value: Sławomir Odrzywolski, role: artist, source: "https://pl.wikipedia.org/wiki/Kaplica_Świętokrzyska_na_Wawelu", note: "made the stained glass after Mehoffer's design"}
+  use:
+    - {value: chapel, source: "https://pl.wikipedia.org/wiki/Kaplica_Świętokrzyska_na_Wawelu"}
+    - {value: royal mausoleum, from: "1492", source: "https://de.wikipedia.org/wiki/Wawel-Kathedrale", note: "of Casimir IV Jagiellon, who died that year and had it built for this, and of Queen Elisabeth, who died in 1505"}
+  access: {value: open, source: "https://pl.wikipedia.org/wiki/Kaplica_Świętokrzyska_na_Wawelu", note: "opened to visitors in 2008; the cathedral's page of tickets and hours has no line of its own for it (December 2026)"}
+  visible: something
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Kaplica_Świętokrzyska_na_Wawelu"
+  picture: "KaplicaŚwiętokrzyska-KatedraWawelska-POL, Kraków.jpg"
+kinds:
+  places-of-worship: {type: chapel}
+sources:
+  - "https://pl.wikipedia.org/wiki/Kaplica_Świętokrzyska_na_Wawelu"
+  - "https://de.wikipedia.org/wiki/Heilig-Kreuz-Kapelle_(Wawel)"
+  - "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Wawel-Kathedrale"
+  - "https://www.katedra-wawelska.pl/katedra-wawelska/zaplanuj-wizyte/"
+unmodelled: []
+notes: |
+  The chapel at the west end of the south aisle, dedicated to the Holy Cross and the Holy Spirit. Its Gothic vault carries paintings in the
+  Byzantine manner, by Ruthenian painters without a name, repainted in the 16th century, whitewashed in the 18th and uncovered in 1870, 1904-1905 and 1947-1951. Two carved
+  triptychs of the 15th century stand in it, that of the Holy Trinity dated 1467.

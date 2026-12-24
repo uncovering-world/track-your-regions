@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wawel-castle
+ids: {wikidata: Q18820}
+statements:
+  name: Wawel Castle
+  alias: [Wawel Royal Castle, Zamek Królewski na Wawelu, Zamek na Wawelu, "Wawel Royal Castle – State Art Collection", "Zamek Królewski na Wawelu – Państwowe Zbiory Sztuki"]
+  shape: point
+  location: {lat: 50.0544, lon: 19.9366}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: wawel-hill, source: "https://pl.wikipedia.org/wiki/Wawel"}
+  stood: {from: "13XX", source: "https://en.wikipedia.org/wiki/Wawel_Castle", note: "the castle that stands today; parts of a stone residence of the 11th and 12th centuries lie under it"}
+  construction:
+    - {from: "1333~", until: "1370~", source: "https://en.wikipedia.org/wiki/Wawel_Castle", note: "the Gothic castle of Casimir III the Great, who reigned in these years"}
+    - {until: "13XX", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "the square tower of Władysław I Łokietek, of the beginning of the century, where the Danish Tower stands"}
+    - {from: "13XX", until: "14XX", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "the Danish Tower and the Hen's Foot, under Jadwiga and Władysław II Jagiełło; the German article dates the Hen's Foot about 1360-1380"}
+    - {from: "1504", until: "1507", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "the west wing by the gate, the first in the Renaissance style"}
+    - {from: "1507", until: "1516", source: "https://wawel.krakow.pl/en/the-history-of-the-royal-palace", note: "the north wing; until 1515 by the Polish article"}
+    - {from: "1520", until: "1529", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "the east wing; its rooms were finished by 1535 and the whole residence in 1536"}
+    - {from: "1537", until: "1549", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "the east wing and the south wall rebuilt after the fire of 1536"}
+    - {until: "1540~", source: "https://wawel.krakow.pl/en/wystawa/state-rooms", note: "the carved heads in the ceiling of the Envoys Hall; the painted friezes of the second floor are of the 1530s and 1540s"}
+    - {from: "1595", until: "1603", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "the north wing rebuilt in the early Baroque after the fire of 1595, with the Senators' Staircase; the royal chapel in 1602, the tower of Sigismund III about 1603"}
+    - {until: "1620~", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "the Sobieski Tower"}
+    - {until: "1787", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "three rooms of the first floor in the classical style, the Silver Hall among them, for a visit of King Stanisław August"}
+    - {from: "1929", until: "1934", source: "https://wawel.krakow.pl/en/wystawa/state-rooms", note: "new ceilings and friezes of the second floor, painted by artists of the day"}
+    - {from: "1940", until: "1943", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "the building of the Royal Kitchens, made of the ruins of the kitchens and the coach house under the German occupation"}
+  maker:
+    - {value: Francesco Fiorentino, role: architect, source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "Franciszek Florentczyk in Polish: the west and north wings, until his death in 1516"}
+    - {value: Benedykt of Sandomierz, role: architect, source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "the east wing, in Berrecci's place"}
+    - {value: Bartolomeo Berrecci, role: architect, source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "the galleries of the east wing from 1530, and the rebuilding begun in 1537, the year he died"}
+    - {value: Niccolò Castiglione, role: architect, source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "Mikołaj Castiglione in Polish: the rebuilding, 1537-1545"}
+    - {value: Mateusz Włoch, role: architect, source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "Matthew the Italian: the rebuilding, 1545-1549"}
+    - {value: Sebastian Tauerbach, role: artist, source: "https://wawel.krakow.pl/en/wystawa/state-rooms", note: "of Breslau: the carved heads of the Envoys Hall"}
+    - {value: Hans the Woodcarver, role: artist, source: "https://wawel.krakow.pl/en/wystawa/state-rooms", note: "of Breslau: the heads, with Tauerbach"}
+    - {value: Hans Dürer, role: artist, source: "https://wawel.krakow.pl/en/wystawa/state-rooms", note: "painted friezes, that of the Tournament Room among them, 1540s"}
+    - {value: Anton Wiedt, role: artist, source: "https://wawel.krakow.pl/en/wystawa/state-rooms", note: "of Breslau: friezes, with Dürer and alone"}
+    - {value: Dionizy Stuba, role: artist, source: "https://wawel.krakow.pl/en/wystawa/state-rooms", note: "the frieze of the History of Human Life"}
+    - {value: Giovanni Trevano, role: architect, source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "the rebuilding after the fire of 1595"}
+    - {value: Tommaso Dolabella, role: artist, source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "Tomasz Dolabella in Polish: ceilings and wall paintings after the fire of 1595"}
+    - {value: Kasper Kurcz, role: artist, source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "wall paintings after the fire, with Dolabella"}
+    - {value: Dominik Merlini, role: architect, source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "the classical rooms of 1787"}
+    - {value: Leonard Pękalski, role: artist, source: "https://wawel.krakow.pl/en/wystawa/state-rooms", note: "friezes of 1929 and a ceiling of 1933-1934"}
+    - {value: Felicjan Szczęsny Kowarski, role: artist, source: "https://wawel.krakow.pl/en/wystawa/state-rooms", note: "a ceiling of 1929"}
+    - {value: Józef Pankiewicz, role: artist, source: "https://wawel.krakow.pl/en/wystawa/state-rooms", note: "paintings of the chapel, 1931"}
+    - {value: Józef Jarema, role: artist, source: "https://wawel.krakow.pl/en/wystawa/state-rooms", note: "a ceiling of the 1930s, with helpers"}
+  use:
+    - {value: royal residence, from: "13XX", until: "1606", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "the court then moved to Warsaw; the article on the hill gives 1609, the English one 1596"}
+    - {value: barracks, from: "1796", until: "", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "of the Austrian army, which rebuilt it for that in 1803-1807; the page does not say when it left"}
+    - {value: barracks, from: "1846", until: "1905", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "of the Austrian army again, after the Free City of Kraków"}
+    - {value: residence of the head of state, from: "1920", until: "1939", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "President Ignacy Mościcki stayed here at times; the function was ended by law in 1945"}
+    - {value: museum, from: "1930", until: "1939", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu_–_Państwowe_Zbiory_Sztuki", note: "a branch of the State Art Collections"}
+    - {value: residence and offices of the German governor-general, from: "1939", until: "1945", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "Hans Frank"}
+    - {value: museum, from: "1945", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu_–_Państwowe_Zbiory_Sztuki", note: "since then an institution of its own"}
+  founded: {from: "1930", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu_–_Państwowe_Zbiory_Sztuki", note: "the museum"}
+  access:
+    - {value: open, source: "https://wawel.krakow.pl/en/zwiedzanie", note: "in December 2026 09:00-17:00, on some days from 08:30 or to 14:30, on Mondays 10:00-16:00. Each round has a ticket, full and reduced: both floors 95 and 71 złoty (PLN), one floor 57 and 43, the Crown Treasury, the Armoury or the Castle Underground 47 and 35, Between the Walls 29 and 22"}
+    - {value: open, source: "https://wawel.krakow.pl/en/strona/2356-faq", note: "children under 7 free. One adult with a child under 18, or two adults with two children, pay the reduced price; from the fourth child on, those aged 7-18 go free. Places are limited, sold up to 60 days ahead. Chosen exhibitions are free on Mondays and in November, with a ticket fetched at the desk that day"}
+    - {value: open, source: "https://wawel.krakow.pl/en/strona/11834-free-mondays", note: "free on Mondays: the second floor with the Ottoman tents, last entry 15:10, and the Crown Treasury, last entry 15:20, while tickets last"}
+  season_rule: {value: "Shut on 24 and 25 December", source: "https://wawel.krakow.pl/en/zwiedzanie", note: "by the calendar of 2026, which sells only the Castle Underground on 26 December, and of the permanent rounds only the second floor and the Crown Treasury on 31 December"}
+  visible: something
+  address: "Wawel 5, Kraków"
+  website: "https://wawel.krakow.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wawel_Castle"
+  picture: "Wawel Royal Castle courtyard (N), 4 Wawel, Old Town, Krakow, Poland.jpg"
+kinds:
+  palaces-and-residences: {}
+  art-museums: {}
+sources:
+  - "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu"
+  - "https://en.wikipedia.org/wiki/Wawel_Castle"
+  - "https://de.wikipedia.org/wiki/Wawel-Schloss"
+  - "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu_–_Państwowe_Zbiory_Sztuki"
+  - "https://en.wikipedia.org/wiki/Wawel_Royal_Castle_–_State_Art_Collection"
+  - "https://de.wikipedia.org/wiki/Königsschloss_auf_dem_Wawel_–_Staatliche_Kunstsammlung"
+  - "https://pl.wikipedia.org/wiki/Wawel"
+  - "https://wawel.krakow.pl/en/zwiedzanie"
+  - "https://wawel.krakow.pl/en/strona/2356-faq"
+  - "https://wawel.krakow.pl/en/strona/11834-free-mondays"
+  - "https://wawel.krakow.pl/en/wystawa/state-rooms"
+  - "https://wawel.krakow.pl/en/node/10596"
+  - "https://wawel.krakow.pl/en/the-history-of-the-royal-palace"
+unmodelled:
+  - fact: "The Royal Gardens of Wawel Castle in Kraków are open from 23 April to 30 September, the Sandomierz Tower from 1 April and the viewing platform from 23 April to 31 October, by the castle's dates for 2027"
+    class: part-state
+    missing: "the season of one part of a place"
+notes: |
+  The residence of the kings of Poland, three wings and a south wall round a court with arcades on three floors, and the State
+  Art Collection that is shown in it: one house, one keeper. The state rooms are on the second floor, the private ones on the first.
+  The English article calls it the most visited art museum in Poland, with over 3.47 million visitors in 2025. Its
+  exhibitions have tickets of their own; the State Rooms, the Private Apartments, the Crown Treasury and the Armoury, and the Lost Wawel
+  have files, and so have the tapestries. The museum's other rooms to see are the Ottoman tents, the Porcelain Cabinet, Wawel Recovered, the
+  Lapidarium of 2024 and Between the Walls of 2025.
+  Work after the Austrian army left was a restoration: Zygmunt Hendel led it in 1905-1914 and Adolf Szyszko-Bohusz in 1916-1939 and 1945-1946.
+  Earlier repairs were those of 1689-1692 under John III Sobieski and of 1726-1730 by Kacper Bażanka, after a fire of 1702 lit by Swedish
+  soldiers. The crown jewels were broken out of the treasury by the Prussian army in 1795 and melted down in Berlin; the coronation sword Szczerbiec came
+  back. The museum also keeps the castle of Pieskowa Skała and the manor at Stryszów.

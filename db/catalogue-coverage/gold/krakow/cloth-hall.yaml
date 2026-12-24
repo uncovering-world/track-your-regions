@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cloth-hall
+ids: {wikidata: Q1072350}
+statements:
+  name: Cloth Hall
+  alias: [Sukiennice, Kraków Cloth Hall]
+  shape: point
+  location: {lat: 50.06168, lon: 19.93738}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: main-market-square, source: "https://en.wikipedia.org/wiki/Kraków_Cloth_Hall"}
+  stood: {from: "1358~", source: "https://pl.wikipedia.org/wiki/Sukiennice_w_Krakowie", note: "the hall of Casimir III the Great was ready before 1358; it burnt in 1555, and the hall that stands was raised on it in 1556-1559"}
+  construction:
+    - {until: "1300~", source: "https://pl.wikipedia.org/wiki/Sukiennice_w_Krakowie", note: "two rows of stone stalls promised by the charter of 1257, with a roof about 1300"}
+    - {until: "1358~", source: "https://pl.wikipedia.org/wiki/Sukiennice_w_Krakowie", note: "the Gothic hall, 108 m long"}
+    - {from: "1556", until: "1559", source: "https://pl.wikipedia.org/wiki/Sukiennice_w_Krakowie", note: "the Renaissance hall with its vault, the attic with carved masks and the loggias, after the fire of 1555"}
+    - {until: "1601", source: "https://pl.wikipedia.org/wiki/Sukiennice_w_Krakowie", note: "the passage across the middle"}
+    - {from: "1875", until: "1879", source: "https://pl.wikipedia.org/wiki/Sukiennice_w_Krakowie", note: "the arcades along the sides, the projecting middles and the museum rooms upstairs; 1878 in the German article"}
+    - {until: "1895", source: "https://pl.wikipedia.org/wiki/Sukiennice_w_Krakowie", note: "the lower hall decorated with the arms of Polish towns and the signs of the guilds"}
+  maker:
+    - {value: Pankracy, role: builder, source: "https://pl.wikipedia.org/wiki/Sukiennice_w_Krakowie", note: "the master of the works of 1556-1559"}
+    - {value: Santi Gucci, role: designer, source: "https://pl.wikipedia.org/wiki/Sukiennice_w_Krakowie", note: "the attic and its masks"}
+    - {value: Giovanni Maria Padovano, role: architect, source: "https://pl.wikipedia.org/wiki/Sukiennice_w_Krakowie", note: "the loggias; he is called Il Mosca too"}
+    - {value: Tomasz Pryliński, role: architect, source: "https://en.wikipedia.org/wiki/Kraków_Cloth_Hall", note: "the rebuilding of 1875-1879"}
+    - {value: Jan Matejko, role: designer, source: "https://de.wikipedia.org/wiki/Krakauer_Tuchhallen", note: "the capitals of the arcades, and by the Polish article the two masks of mayors and the group Day and Night on the west side"}
+    - {value: Walery Gadomski, role: artist, source: "https://pl.wikipedia.org/wiki/Sukiennice_w_Krakowie", note: "the masks of the mayors Dietl and Zyblikiewicz, after Matejko"}
+  use:
+    - {value: cloth market, from: "1358~", until: "", source: "https://pl.wikipedia.org/wiki/Sukiennice_w_Krakowie"}
+    - {value: market, source: "https://pl.wikipedia.org/wiki/Sukiennice_w_Krakowie", note: "two rows of stalls with jewellery, souvenirs and handicrafts"}
+    - {value: museum, from: "1879", source: "https://en.wikipedia.org/wiki/Sukiennice_Museum", note: "of the National Museum, upstairs"}
+  access: {value: open, source: "https://mnk.pl/en/branches/mnk-sukiennice/", note: "the gallery upstairs with its terraces, by a door and a ticket of its own (December 2026). The passage with the stalls is on the ground floor; no page read gives its hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kraków_Cloth_Hall"
+  picture: "Sukiennice and Main Market Square Krakow Poland.JPG"
+kinds:
+  architecture: {}
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kraków_Cloth_Hall"
+  - "https://pl.wikipedia.org/wiki/Sukiennice_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Krakauer_Tuchhallen"
+  - "https://en.wikipedia.org/wiki/Sukiennice_Museum"
+  - "https://mnk.pl/en/branches/mnk-sukiennice/"
+unmodelled: []
+notes: |
+  The long market hall in the middle of the square. It has three things for a traveller, each with a door of its own: the stalls on the ground
+  floor, the gallery of 19th-century Polish art upstairs, and the entrance to the museum under the square. The gallery and the museum
+  have files. The Noworolski café, on the ground floor, is told in the article too.
+  Cloth was sold on the spot from the charter of 1257, in stone stalls of which nothing is seen above ground.
+  How much of the Gothic hall is in the walls of today is not said. The Polish article counts the hall of 1358 as standing until the
+  fire, so the year of the start is the older one.

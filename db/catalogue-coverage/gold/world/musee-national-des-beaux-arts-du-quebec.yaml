@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q2338135}
+statements:
+  name: Musée national des beaux-arts du Québec
+  shape: area
+  location: {lat: 46.798889, lon: -71.224722}
+  placed_in: Canada > Quebec > Quebec City
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Musée_national_des_beaux-arts_du_Québec"
+  - "https://pl.wikipedia.org/wiki/Arrasy_wawelskie"
+notes: |
+  In the gold for the tapestries of Wawel, which the province of Quebec kept in it from 1948 to 1960. It was then the museum of the province.

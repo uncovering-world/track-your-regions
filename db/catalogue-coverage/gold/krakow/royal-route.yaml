@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: royal-route
+ids: {wikidata: Q2491449}
+statements:
+  name: Royal Route
+  alias: [Royal Road, Droga Królewska]
+  shape: line
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  use: {value: processional way of the kings, until: "1734", source: "https://pl.wikipedia.org/wiki/Droga_Królewska_(Kraków)", note: "entries, coronations and funerals"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Royal_Road,_Kraków"
+  picture: "Droga Krolewska Krakow 0080.JPG"
+  line: [{osm: way/24215577}, {osm: way/359169341}, {osm: way/234974342}, {osm: way/3989492}, {osm: way/180931997}, {osm: way/234875262}, {osm: way/304542178}, {osm: way/23700115}, {osm: way/45085230}, {osm: way/37836679}, {osm: way/368325416}, {osm: way/25118564}, {osm: way/890234566}, {osm: way/25118565}, {osm: way/234876445}]
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Royal_Road,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Droga_Królewska_(Kraków)"
+unmodelled: []
+notes: |
+  The way the kings of Poland took from the north gate to Wawel, for entries, coronations and funerals. It is a string of streets and
+  squares, free to walk at any hour; a board with its map is on the picture. It starts in Kleparz, at St Florian's Church by the
+  English article, crosses Matejko Square and passes the Barbican and St Florian's Gate, and goes by Floriańska Street, the Main Market Square and Grodzka Street to the hill. The Polish article turns it by
+  Senacka into Kanonicza Street for the last part.
+  Its members say so from their own side: the Barbican, the gate, Floriańska, the square, Grodzka and Kanonicza. What it only passes, St Mary's or the
+  Cloth Hall, is no member. No page read measures its length.

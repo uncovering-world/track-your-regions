@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: barbican
+ids: {wikidata: Q807309}
+statements:
+  name: Kraków Barbican
+  alias: [Barbican, Barbakan, Rondel]
+  shape: point
+  location: {lat: 50.06553, lon: 19.94166}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: planty, source: "https://pl.wikipedia.org/wiki/Barbakan_w_Krakowie"}
+  part_of:
+    - {value: city-walls, role: feature, source: "https://pl.wikipedia.org/wiki/Mury_miejskie_w_Krakowie"}
+    - {value: royal-route, role: member, source: "https://en.wikipedia.org/wiki/Royal_Road,_Kraków"}
+  stood: {from: "1499", source: "https://pl.wikipedia.org/wiki/Barbakan_w_Krakowie"}
+  construction: {from: "1498", until: "1499", source: "https://pl.wikipedia.org/wiki/Barbakan_w_Krakowie", note: "under King Jan Olbracht, for fear of a Turkish attack"}
+  use:
+    - {value: fortification, from: "1499", until: "", source: "https://pl.wikipedia.org/wiki/Barbakan_w_Krakowie"}
+    - {value: museum, source: "https://pl.wikipedia.org/wiki/Barbakan_w_Krakowie", note: "a branch of the Museum of Kraków; shows, fencing and films in summer too"}
+  access: {value: open, source: "https://muzeumkrakowa.pl/en/branches/visiting-regulations-for-the-barbican-and-the-city-defence-walls-in-2026", note: "shut for the winter in December 2026; in 2026 from 10 May to 30 October 10:30-18:00, last entry half an hour before. One ticket for the Barbican and the way along the walls, good for 3 days, and no free day; by the branch's own page 22 złoty (PLN), 16 reduced, 44 a family"}
+  season: {value: "open:05-10/10-30", source: "https://muzeumkrakowa.pl/en/branches/visiting-regulations-for-the-barbican-and-the-city-defence-walls-in-2026", note: "of 2026"}
+  season_rule: {value: "Open from May to October, Tuesday to Sunday", source: "https://muzeumkrakowa.pl/en/branches/visiting-regulations-for-the-barbican-and-the-city-defence-walls-in-2026"}
+  address: "ul. Basztowa, Kraków"
+  website: "https://muzeumkrakowa.pl/en/branches/barbican"
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kraków_Barbican"
+  picture: "Barbican, Florian Gate and Planty Park, Basztowa Street, Old Town, Kraków, Poland.jpg"
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kraków_Barbican"
+  - "https://pl.wikipedia.org/wiki/Barbakan_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Barbakan_(Krakau)"
+  - "https://pl.wikipedia.org/wiki/Mury_miejskie_w_Krakowie"
+  - "https://en.wikipedia.org/wiki/Royal_Road,_Kraków"
+  - "https://muzeumkrakowa.pl/en/branches/visiting-regulations-for-the-barbican-and-the-city-defence-walls-in-2026"
+  - "https://muzeumkrakowa.pl/en/branches/barbican"
+unmodelled: []
+notes: |
+  A round outwork of brick before the Florian Gate, 24.4 m across inside, with walls 3 m thick, seven turrets and 130 loopholes. A walled
+  neck joined it to the gate over the moat; the neck and the moat are gone. The English article calls it one of three such outworks left in Europe and
+  the best kept. It was to be pulled down early in the 19th century; the senators Feliks Radwański and Jan Librowski spoke for it, and in 1817 the Senate kept it.
+  A tablet on its wall is for Marcin Oracewicz, a townsman, who by the legend shot a Russian commander with a button of his coat during the Bar Confederation. No builder is named.

@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: city-walls
+ids: {wikidata: Q11786728}
+statements:
+  name: City Walls of Kraków
+  alias: [Mury Obronne, Mury miejskie, Kraków city walls, Defensive Walls]
+  shape: point
+  location: {lat: 50.06484, lon: 19.9415}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: historic-centre-of-krakow, source: "https://de.wikipedia.org/wiki/Historisches_Zentrum_von_Krakau"}
+  stood: {from: "130X", source: "https://en.wikipedia.org/wiki/City_walls_of_Kraków", note: "finished between 1300 and 1305; what is left is the stretch along Pijarska Street with three towers and the gate"}
+  construction:
+    - {from: "1285~", until: "1305~", source: "https://en.wikipedia.org/wiki/City_walls_of_Kraków", note: "the inner wall, after Duke Leszek the Black gave the right to build it in 1285"}
+    - {until: "13XX", source: "https://en.wikipedia.org/wiki/City_walls_of_Kraków", note: "joined under Casimir III with the walls of Wawel and of Okół into one ring"}
+    - {from: "1404~", until: "14XX", source: "https://en.wikipedia.org/wiki/City_walls_of_Kraków", note: "a second, lower wall outside it"}
+    - {until: "1533", source: "https://en.wikipedia.org/wiki/City_walls_of_Kraków", note: "the royal arsenal by the Grodzka Gate"}
+    - {from: "1565", until: "1566", source: "https://en.wikipedia.org/wiki/St._Florian's_Gate", note: "the municipal arsenal by the Florian Gate"}
+  use:
+    - {value: city wall, until: "18XX", source: "https://en.wikipedia.org/wiki/City_walls_of_Kraków", from: "130X"}
+    - {value: museum, from: "2007", source: "https://pl.wikipedia.org/wiki/Mury_miejskie_w_Krakowie", note: "the visitors' way along the wall, with the Florian Gate, a branch of the Museum of Kraków"}
+  access: {value: open, source: "https://muzeumkrakowa.pl/en/branches/visiting-regulations-for-the-barbican-and-the-city-defence-walls-in-2026", note: "the wall is seen from Pijarska Street at any hour; the way along the top is shut for the winter in December 2026; in 2026 from 10 May to 30 October 10:30-18:00, last entry half an hour before. One ticket for the Barbican and the way along the walls, good for 3 days, and no free day; by the branch's own page 22 złoty (PLN), 16 reduced, 44 a family"}
+  season: {value: "open:05-10/10-30", source: "https://muzeumkrakowa.pl/en/branches/visiting-regulations-for-the-barbican-and-the-city-defence-walls-in-2026", note: "of 2026"}
+  season_rule: {value: "Open from May to October, Tuesday to Sunday", source: "https://muzeumkrakowa.pl/en/branches/visiting-regulations-for-the-barbican-and-the-city-defence-walls-in-2026"}
+  website: "https://muzeumkrakowa.pl/en/branches/city-defence-walls"
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/City_walls_of_Kraków"
+  picture: "Preserved part of the city walls, Pijarska Street, Old Town, Kraków, Poland.jpg"
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://en.wikipedia.org/wiki/City_walls_of_Kraków"
+  - "https://pl.wikipedia.org/wiki/Mury_miejskie_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Stadtmauer_(Krakau)"
+  - "https://de.wikipedia.org/wiki/Historisches_Zentrum_von_Krakau"
+  - "https://en.wikipedia.org/wiki/St._Florian's_Gate"
+  - "https://pl.wikipedia.org/wiki/Muzeum_Historyczne_Miasta_Krakowa"
+  - "https://muzeumkrakowa.pl/en/branches/visiting-regulations-for-the-barbican-and-the-city-defence-walls-in-2026"
+  - "https://muzeumkrakowa.pl/en/branches/city-defence-walls"
+unmodelled: []
+notes: |
+  The ring of about 3,400 m that went round the medieval town, with a moat, and in the end 47 towers. It was pulled down in 1810-1814
+  by order of Emperor Francis I, and on 13 January 1817 the Senate voted to keep what was left by the Florian Gate. A short stretch stands on the north side: the
+  Florian Gate, the towers of the Joiners, the Carpenters and the Haberdashers, the old arsenal, and before the gate the Barbican. The gate and
+  the Barbican have files and are its parts. The Planty lie where the rest stood, and low stone lines in the grass, laid in the 1990s, trace it.
+  The Barbican is not within the walls but before them. What stands is short, so the file has a point. Feliks Radwański, a professor and
+  senator, won the vote that saved it. The gate of the Butchers is still made out in the convent on Gródek.

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-adalberts-church
+ids: {wikidata: Q898260}
+statements:
+  name: St. Adalbert's Church
+  alias: [Church of St. Adalbert, Church of St. Wojciech, Kościół św. Wojciecha]
+  shape: point
+  location: {lat: 50.060833, lon: 19.937778}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: main-market-square, source: "https://en.wikipedia.org/wiki/Church_of_St._Adalbert,_Kraków"}
+  stood: {from: "10XX", source: "https://pl.wikipedia.org/wiki/Kościół_św._Wojciecha_w_Krakowie_(Rynek_Główny)", note: "the end of the 11th century; the turn of the 11th and 12th by the English article"}
+  construction:
+    - {until: "10XX", source: "https://pl.wikipedia.org/wiki/Kościół_św._Wojciecha_w_Krakowie_(Rynek_Główny)", note: "a first stone church, early in the 11th century, whose remains lie under this one"}
+    - {until: "10XX", source: "https://pl.wikipedia.org/wiki/Kościół_św._Wojciecha_w_Krakowie_(Rynek_Główny)", note: "the Romanesque church, whose walls are seen in the lower part"}
+    - {from: "1611", until: "1618", source: "https://en.wikipedia.org/wiki/Church_of_St._Adalbert,_Kraków", note: "rebuilt in the Baroque style: the walls raised, a dome and a new west door"}
+    - {until: "1711", source: "https://pl.wikipedia.org/wiki/Kościół_św._Wojciecha_w_Krakowie_(Rynek_Główny)", note: "the sacristy"}
+    - {until: "1778", source: "https://pl.wikipedia.org/wiki/Kościół_św._Wojciecha_w_Krakowie_(Rynek_Główny)", note: "the chapel of Wincenty Kadłubek"}
+    - {until: "1967", source: "https://wojciechnarynku.pl/kosciol/zwiedzanie/", note: "the angels painted under the dome"}
+  maker: {value: Eugeniusz Cuchrowski, role: artist, source: "https://wojciechnarynku.pl/kosciol/zwiedzanie/", note: "the paintings of 1967; Czuhorski in the Polish article"}
+  use:
+    - {value: church, from: "10XX", source: "https://en.wikipedia.org/wiki/Church_of_St._Adalbert,_Kraków"}
+    - {value: museum, source: "https://en.wikipedia.org/wiki/Church_of_St._Adalbert,_Kraków", note: "the crypt, where the Archaeological Museum shows the history of the square"}
+  dedicated_to: [Q243427]
+  access: {value: open, source: "https://wojciechnarynku.pl/", note: "a working church with masses every Sunday at 12:15, 19:00 and 21:37 (page of 22 December 2026). Whether the crypt is open in December 2026 is not known"}
+  visible: something
+  website: "https://wojciechnarynku.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Church_of_St._Adalbert,_Kraków"
+  picture: "Church of St. Wojciech (St. Adalbert), 2 Main Market Square, Old Town, Kraków, Poland.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Church_of_St._Adalbert,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Kościół_św._Wojciecha_w_Krakowie_(Rynek_Główny)"
+  - "https://de.wikipedia.org/wiki/Adalbertkirche_(Krakau)"
+  - "https://wojciechnarynku.pl/"
+  - "https://wojciechnarynku.pl/kosciol/zwiedzanie/"
+unmodelled: []
+notes: |
+  A small domed church at the south-east corner of the square, older than the square itself. The ground outside has risen by 2 to 2.6 m by the English
+  article, so the floor lies below it. By tradition St Adalbert preached here in 997, before he went to Prussia, and a wooden church kept the memory. The
+  Baroque rebuilding was directed by Walenty Fontana, a professor, and Father Sebastian Mirosz; no architect is named. No page read says when a visitor may look in outside the masses, or how one is to dress. The
+  chapel of 1778 was first of St John of Nepomuk and took the name of Wincenty Kadłubek in 1781.

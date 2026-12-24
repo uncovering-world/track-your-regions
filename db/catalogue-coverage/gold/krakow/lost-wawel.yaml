@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lost-wawel
+ids: {wikidata: Q9371575}
+statements:
+  name: The Lost Wawel
+  alias: [Wawel Zaginiony, Castle Underground]
+  shape: point
+  location: {lat: 50.05406, lon: 19.93631}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  part_of: {value: wawel-castle, role: feature, source: "https://wawel.krakow.pl/en/the-history-of-the-royal-palace", note: "under the building of the former royal kitchens"}
+  stood: {from: "1000~", source: "https://pl.wikipedia.org/wiki/Wawel_Zaginiony", note: "the rotunda in its middle, of about the year 1000; the walls round it are later"}
+  construction:
+    - {until: "1000~", source: "https://pl.wikipedia.org/wiki/Wawel_Zaginiony", note: "the Rotunda of the Virgin Mary, or of Saints Felix and Adauctus"}
+    - {from: "15XX", until: "15XX", source: "https://wawel.krakow.pl/en/wystawa/lost-wawel", note: "the royal kitchens"}
+    - {from: "1917", until: "1918", source: "https://wawel.krakow.pl/en/wystawa/lost-wawel", note: "the rotunda dug out and built up in part"}
+    - {from: "1940", until: "1943", source: "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu", note: "the house above it, made of the kitchens and the coach house"}
+  maker: {value: Adolf Szyszko-Bohusz, role: architect, source: "https://wawel.krakow.pl/en/wystawa/lost-wawel", note: "found the rotunda and proposed how it had looked"}
+  ruined: {source: "https://wawel.krakow.pl/en/wystawa/lost-wawel", note: "walls 3 to 7 m high of the rotunda, and foundations of the kitchens; at a date no page gives"}
+  use: {value: museum, from: "1975", source: "https://wawel.krakow.pl/en/wystawa/lost-wawel"}
+  access: {value: open, source: "https://wawel.krakow.pl/en/zwiedzanie", note: "in December 2026 09:00-17:00, on some days from 08:30, last entry 16:00. The ticket Castle Underground is 47 złoty (PLN), 35 reduced; an audio guide is in the price by the castle's booking page"}
+  season_rule: {value: "Closed on Mondays and on 24 and 25 December", source: "https://wawel.krakow.pl/en/zwiedzanie", note: "read from the calendar of December 2026"}
+  visible: something
+  website: "https://wawel.krakow.pl/en/wystawa/lost-wawel"
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Wawel_Zaginiony"
+  picture: "Versunkener Wawel - 04.jpg"
+kinds:
+  archaeology: {type: museum}
+sources:
+  - "https://wawel.krakow.pl/en/wystawa/lost-wawel"
+  - "https://wawel.krakow.pl/en/node/10825"
+  - "https://wawel.krakow.pl/en/zwiedzanie"
+  - "https://wawel.krakow.pl/en/the-history-of-the-royal-palace"
+  - "https://wawel.krakow.pl/en/booking-guides-audio-guides"
+  - "https://pl.wikipedia.org/wiki/Wawel_Zaginiony"
+  - "https://de.wikipedia.org/wiki/Der_verschollene_Wawel"
+  - "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu"
+unmodelled: []
+notes: |
+  Digs under a roof, and so a place and not only a round of the castle: the walls of a church with four apses of about the year 1000, up to 7 m high, graves, a Gothic
+  wall, and the ovens and brick floor of the royal kitchens, with the finds of the hill, models of what is gone and the stove tiles of the castle.
+  The Lapidarium, opened in the cellars of the east wing in 2024, belongs to the same show
+  and ticket. Between the Walls, of 2025, is another dig with a ticket of its own. The point is that of the German article.

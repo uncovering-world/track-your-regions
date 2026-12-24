@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: florianska-street
+ids: {wikidata: Q9365137}
+statements:
+  name: Floriańska Street
+  alias: [Ulica Floriańska, St. Florian's Street]
+  shape: line
+  location: {lat: 50.0633, lon: 19.9402}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: historic-centre-of-krakow, source: "https://pl.wikipedia.org/wiki/Ulica_Floriańska_w_Krakowie", note: "from the Main Market Square to St. Florian's Gate"}
+  part_of: {value: royal-route, role: member, source: "https://pl.wikipedia.org/wiki/Droga_Królewska_(Kraków)"}
+  length_km: {value: 0.335, source: "https://pl.wikipedia.org/wiki/Ulica_Floriańska_w_Krakowie"}
+  stood: {from: "1257", source: "https://pl.wikipedia.org/wiki/Ulica_Floriańska_w_Krakowie", note: "laid out with the chartered town"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Floriańska_Street,_Kraków"
+  picture: "Floriańska street (view from N), Old Town, Krakow, Poland.jpg"
+  line: [{osm: way/3989492}, {osm: way/234974342}, {osm: way/359169341}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Floriańska_Street,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Ulica_Floriańska_w_Krakowie"
+  - "https://pl.wikipedia.org/wiki/Droga_Królewska_(Kraków)"
+unmodelled: []
+notes: |
+  The street from the corner of the Main Market Square to St. Florian's Gate, 335 m long, with the gate at one end of the view and the towers of St Mary's at the
+  other. Its houses were Gothic at first and have fronts of every style since; most of them were of brick by the end of the 15th century. Among them are the Matejko House, the
+  painter's own, at no. 41, the Pharmacy Museum at no. 25, and the hotel Pod Różą at no. 14. A horse tram ran here from
+  1882 and an electric one from 1901 to 1952.

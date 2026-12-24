@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: sigismund-bell
+ids: {wikidata: Q218547}
+statements:
+  name: Sigismund Bell
+  alias: [Dzwon Zygmunt, Dzwon Zygmunta, Zygmunt]
+  made: {from: "1520", source: "https://en.wikipedia.org/wiki/The_Sigismund_Bell", note: "the year is on the bell; first rung on 13 July 1521"}
+  maker: {value: Hans Behem, role: creator, source: "https://en.wikipedia.org/wiki/The_Sigismund_Bell", note: "of Nuremberg, signed on the bell as Hans Beham; he cast it in Kraków"}
+  held_at: {value: wawel-cathedral, from: "1521-07-09", source: "https://pl.wikipedia.org/wiki/Dzwon_Zygmunt", note: "in the Sigismund Tower"}
+  depicts: [Q162691, Q351635]
+  iconic: true
+  work_type: bell
+  wikipedia_url: "https://en.wikipedia.org/wiki/The_Sigismund_Bell"
+  picture: "The Sigismund Bell, Archcathedral Basilica of St. Stanislaus and St. Wenceslaus, Wawel 1, Old Town, Kraków, Poland.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Sigismund_Bell"
+  - "https://pl.wikipedia.org/wiki/Dzwon_Zygmunt"
+  - "https://de.wikipedia.org/wiki/Sigismund-Glocke_(Krakau)"
+  - "https://www.katedra-wawelska.pl/katedra-wawelska/zaplanuj-wizyte/"
+unmodelled: []
+notes: |
+  The body weighs 9,650 kg and is 242 cm across; twelve ringers swing it by hand. It was the largest bell of Poland until 1999. It is
+  rung on about thirty occasions a year by the Polish article, New Year, Easter, 3 May, 11 November and Christmas among them, and on days of national joy or mourning.
+  King Sigismund I the Old gave it. The relief portraits are of St Sigismund and St Stanislaus. The clapper is not the first: it broke in 1859, 1865,
+  1876 and at Christmas 2000, and the one of that year is shown at the foot of the tower stairs. Four older or smaller bells hang in the same tower. A
+  tale that it was cast of cannon taken at Orsha in 1514 is told in the English article.

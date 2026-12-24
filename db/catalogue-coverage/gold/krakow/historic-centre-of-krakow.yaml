@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: historic-centre-of-krakow
+ids: {wikidata: Q136785685, whc: "29"}
+statements:
+  name: Historic Centre of Kraków
+  alias: [Historyczne Centrum Krakowa]
+  shape: area
+  location: {lat: 50.05481, lon: 19.93621}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Historic_Centre_of_Kraków"
+  picture: "Krakow - Wawel and Old Town from balloon.jpg"
+  outline: {osm: relation/14348348}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1978", source: "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Poland", note: "with Wieliczka the first in Poland; its bounds were changed a little in 2010"}
+    criterion: [iv]
+    area_ha: {value: 149.65, source: "https://de.wikipedia.org/wiki/Historisches_Zentrum_von_Krakau"}
+    buffer_ha: {value: 907.35, source: "https://de.wikipedia.org/wiki/Historisches_Zentrum_von_Krakau"}
+sources:
+  - "https://en.wikipedia.org/wiki/Historic_Centre_of_Kraków"
+  - "https://de.wikipedia.org/wiki/Historisches_Zentrum_von_Krakau"
+  - "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Poland"
+  - "https://en.wikipedia.org/wiki/Kraków_Old_Town"
+  - "https://pl.wikipedia.org/wiki/Stare_Miasto_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Altstadt_von_Krakau"
+unmodelled: []
+notes: |
+  The World Heritage property 29 (29bis since 2010). It has three grounds that touch one another: the medieval town, chartered in
+  1257, the hill of Wawel with the royal castle and the cathedral, and the once separate town of Kazimierz with its suburb of
+  Stradom. The English article counts four former quarters, Stradom by itself. The German one calls the whole a continuous
+  urban ensemble, so it is an area here and not a group met at its parts.
+  Within it stands what a page puts in the Old Town inside the Planty, on Wawel, in Kazimierz or in Stradom. The remains of the
+  town's walls belong to it: the German article counts them among what the property is listed for. Podgórze, Kleparz and
+  Zabłocie are not named in it. No page read says whether the ring of the Planty lies inside its bounds.
+  The Old Town itself, whose bounds are the Planty and Wawel, has the item Q652634, which carries the number of the property too;
+  it has no file. It has been protected as a town plan since 22 May 1933. A wider ground, with Podgórze, Nowy Świat and Piasek, has
+  been a Historic Monument of Poland since September 1994.

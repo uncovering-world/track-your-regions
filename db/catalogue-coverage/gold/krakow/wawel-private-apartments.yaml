@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wawel-private-apartments
+ids: {}
+statements:
+  name: Royal Private Apartments of Wawel Castle
+  alias: [Royal Private Apartments, Castle First Floor, Prywatne Apartamenty Królewskie]
+  shape: none
+  placed_in: {value: Poland > Lesser Poland Voivodeship > Kraków, source: judgement, note: "the castle's"}
+  held_at: {value: wawel-castle, source: "https://wawel.krakow.pl/en/wystawa/royal-private-apartments", note: "on the first floor"}
+  access: {value: open, source: "https://wawel.krakow.pl/en/zwiedzanie", note: "in December 2026 09:00-17:00, on some days from 08:30, last entry 16:00. The ticket Castle 1st floor is 57 złoty (PLN), 43 reduced, and is good for the show Wawel Recovered too; the ticket Castle, for both floors, 95 and 71"}
+  season_rule: {value: "Closed on Mondays and on 24 and 25 December", source: "https://wawel.krakow.pl/en/zwiedzanie", note: "read from the calendar of December 2026; on Mondays the castle shows its second floor and the Crown Treasury only"}
+  website: "https://wawel.krakow.pl/en/wystawa/royal-private-apartments"
+  picture: "02023 0111A Presidential private apartment in Wawel Castle.jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://wawel.krakow.pl/en/wystawa/royal-private-apartments"
+  - "https://wawel.krakow.pl/en/wystawa/wawel-recovered"
+  - "https://wawel.krakow.pl/en/zwiedzanie"
+  - "https://wawel.krakow.pl/en/strona/11834-free-mondays"
+  - "https://pl.wikipedia.org/wiki/Zamek_Królewski_na_Wawelu"
+unmodelled: []
+notes: |
+  The rooms of the first floor, where the king and the queen lived with their household and lodged their guests. South of the stairs some keep the wooden ceilings of 1524-1526
+  and friezes of the 1530s, which no fire reached. The Italian pictures are the gift of Karolina Lanckorońska.
+  The bedroom and bathroom made in 1927-1939 for President Ignacy Mościcki, in Art Deco, are part of the round, and so is the Hen's Foot, a rest of the Gothic castle.
+  The Porcelain Cabinet is a show of its own beside it.
