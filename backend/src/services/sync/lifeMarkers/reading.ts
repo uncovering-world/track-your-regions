@@ -38,11 +38,11 @@ async function askLife(pair: Pair, store: ReadingStore): Promise<Answered<PairRe
     const { choice, confidence, probabilities, model, inputTokens } = await askJevChoice(lifeQuestion(pair.name, pair.inscription));
     // As the table keeps it, to three places, so a kept answer admits what the new one did.
     const reading = { reading: choice as LifeReading, confidence: Math.round(confidence * 1000) / 1000 };
-    return { readings: [reading], keep: () => store.keep({ ...asked, model, ...reading, probabilities, inputTokens }) };
+    return { readings: [reading], inputTokens, keep: () => store.keep({ ...asked, model, ...reading, probabilities, inputTokens }) };
   } catch (error) {
     if (!(error instanceof JevAnswerRefused)) throw error;
     const { model, inputTokens } = error;
-    return { readings: [null], keep: () => store.keep({ ...asked, model, reading: null, confidence: 0, probabilities: {}, inputTokens }) };
+    return { readings: [null], inputTokens, keep: () => store.keep({ ...asked, model, reading: null, confidence: 0, probabilities: {}, inputTokens }) };
   }
 }
 

@@ -19,6 +19,28 @@ import { pool } from '../../db/index.js';
 /** What one million input tokens cost, in US dollars (docs.typesafe.ai/models). */
 export const JEV_USD_PER_MILLION_INPUT_TOKENS = 0.042;
 
+/** What so many input tokens cost, in US dollars. */
+export const usdOfTokens = (tokens: number): number => tokens * JEV_USD_PER_MILLION_INPUT_TOKENS / 1_000_000;
+
+/**
+ * What one run has asked Jev and may spend on it, in US dollars, every question
+ * of the run together. It is the run's own limit, beside the AI spending limit,
+ * which is every model's and may be unset. `askPairs` counts in it and asks
+ * nothing more once it is spent; the dozen calls then under way are still paid for.
+ */
+export interface RunSpend {
+  readonly mostUsd: number;
+  /** Calls made, one that failed included. */
+  calls: number;
+  /** What the answered calls cost. */
+  inputTokens: number;
+}
+
+/** A run that has asked nothing yet. */
+export const runSpend = (mostUsd: number): RunSpend => ({ mostUsd, calls: 0, inputTokens: 0 });
+
+export const isSpent = ({ mostUsd, inputTokens }: RunSpend): boolean => usdOfTokens(inputTokens) >= mostUsd;
+
 /**
  * The tables Jev's answers are kept in, each row with its `input_tokens` and
  * `asked_at`. `aiUsage.db.test.ts` holds every such table of the schema to
@@ -49,6 +71,5 @@ export async function getJevSpendSoFar(): Promise<{ today: number; thisMonth: nu
       ${asked}
       ) AS asked
   `);
-  const usd = (tokens: number) => tokens * JEV_USD_PER_MILLION_INPUT_TOKENS / 1_000_000;
-  return { today: usd(rows[0].today), thisMonth: usd(rows[0].this_month) };
+  return { today: usdOfTokens(rows[0].today), thisMonth: usdOfTokens(rows[0].this_month) };
 }
