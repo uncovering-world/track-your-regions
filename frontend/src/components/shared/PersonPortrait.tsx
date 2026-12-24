@@ -10,6 +10,9 @@
  * for everybody, and is drawn only with the picture on screen
  * (`ImageCreditLine`). That © is a button, so the portrait never goes inside
  * another button.
+ *
+ * `onSettled` tells a form that previews an address whether its picture came:
+ * a file nobody holds draws as the initials, which look like an answer.
  */
 
 import { useState } from 'react';
@@ -25,11 +28,20 @@ export const PORTRAIT_SIZE = 40;
 /** The © on the circle's edge and half outside it, where it leaves the face alone. */
 const CREDIT_CORNER = { position: 'absolute', right: -6, bottom: -6, width: 20, height: 20 } as const;
 
-export function PersonPortrait({ name, portrait }: { name: string; portrait: Portrait | undefined }) {
+export function PersonPortrait({ name, portrait, onSettled }: {
+  name: string;
+  portrait: Portrait | undefined;
+  /** Told once a picture has arrived, or has not loaded. */
+  onSettled?: (whole: boolean) => void;
+}) {
   // Which address arrived or failed, never that one did: a row is reused for another person.
   const [came, setCame] = useState<{ src: string; whole: boolean } | null>(null);
   const src = portrait ? toThumbnailUrl(portrait.image_url, 120) : '';
   const whole = came?.src === src ? came.whole : null;
+  const settle = (arrived: boolean) => {
+    setCame({ src, whole: arrived });
+    onSettled?.(arrived);
+  };
   return (
     <Box sx={{ position: 'relative', flexShrink: 0, width: PORTRAIT_SIZE, height: PORTRAIT_SIZE }}>
       <Box
@@ -48,8 +60,8 @@ export function PersonPortrait({ name, portrait }: { name: string; portrait: Por
             src={src}
             alt=""
             loading="lazy"
-            onLoad={() => setCame({ src, whole: true })}
-            onError={() => setCame({ src, whole: false })}
+            onLoad={() => settle(true)}
+            onError={() => settle(false)}
             sx={{ position: 'absolute', inset: 0, width: 1, height: 1, objectFit: 'cover', objectPosition: '50% 15%' }}
           />
         )}

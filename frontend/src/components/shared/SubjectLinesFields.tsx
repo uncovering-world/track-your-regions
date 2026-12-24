@@ -9,7 +9,7 @@
 import type { CommemoratedSubject } from '../../api/experiences';
 import { CommemoratesField, type CommemoratedSubjectValue, type SubjectLine } from './CommemoratesField';
 import type { FieldProps } from '../../hooks/useEditForm';
-import { LifeMarkerFields, withLives } from './LifeMarkerFields';
+import { LifeMarkerFields, withLives, type PlaceOfLives } from './LifeMarkerFields';
 
 type Lines = Record<SubjectLine, CommemoratedSubjectValue[]>;
 
@@ -52,8 +52,8 @@ export function SubjectLinesFields({ lines, errors, onChange, showsDepicts, mark
   onChange: (line: SubjectLine, subjects: CommemoratedSubjectValue[]) => void;
   /** Whether the card can carry the *Depicts* line, and so the dialog corrects it. */
   showsDepicts: boolean;
-  /** On a place of a famous person's life: a marker's inscription, corrected under the people with what each did there. */
-  marker?: { house: boolean; inscription: FieldProps<string>; cut: boolean };
+  /** On a place of a famous person's life: a marker's inscription, corrected under the people with what each did there, and their portraits. */
+  marker?: { place: PlaceOfLives; house: boolean; inscription: FieldProps<string>; cut: boolean };
   disabled: boolean;
 }) {
   // A person who joins a marker's list, found or moved from *Depicts*, joins it as one whose life it marks.
@@ -77,6 +77,7 @@ export function SubjectLinesFields({ lines, errors, onChange, showsDepicts, mark
       {marker && (
         <LifeMarkerFields
           subjects={lines.commemorates}
+          place={marker.place}
           onChange={subjects => onChange('commemorates', subjects)}
           house={marker.house}
           inscription={marker.inscription}

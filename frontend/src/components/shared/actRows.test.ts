@@ -64,6 +64,12 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
     expect(row).toMatchObject({ before: null, after: 'World War I' });
   });
 
+  it('lays a changed portrait out by the person, before and after (ADR-0316)', () => {
+    const stamp = { imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Khariton%20stamp.jpg', chosen: false };
+    expect(actRows(act('portrait_changed', { item: 'Q559844', person: 'Yulii Khariton', portrait: { old: stamp, new: { imageUrl: null, chosen: true } } })))
+      .toEqual([{ fact: 'Portrait of Yulii Khariton', before: 'Khariton stamp.jpg from Wikidata', after: 'no portrait' }]);
+  });
+
   it('says why the other subject line changed when the act moved a subject off it (#2476)', () => {
     // Republic Monument, Istanbul: Depicts taken with İnönü, so the dedication gave him up.
     const ataturk = { via: 'commemorates', subjects: [{ item: 'Q5152', label: 'Mustafa Kemal Atatürk' }] };

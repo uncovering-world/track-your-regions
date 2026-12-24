@@ -17,6 +17,7 @@ import { admissionLine, recordedWhy } from '../curation/admissionWords';
 import { typeLabelFor } from '../../utils/experienceTypes';
 import { heritageValueText } from '../../utils/heritageWords';
 import { FOUNDING_FIELDS, datedEndLine, datedValueWords, formatLogDetails, logValue as clippedValue, partListingLabel, reconciledLines, releasedContents } from './curationLog';
+import { portraitChange } from './portraitLogWords';
 import { placeInSentence } from '@tyr/shared/commemorates';
 
 /** A value whole: an audit table compares two values, and a clipped pair can read the same. */
@@ -214,6 +215,12 @@ function lineMoved(_act: Act, d: Record<string, unknown>): ActRow[] | null {
   return rows;
 }
 
+/** A famous person's portrait before and after, which changed at each of their places. */
+function portraitChanged(_act: Act, d: Record<string, unknown>): ActRow[] | null {
+  const change = portraitChange(d);
+  return change && [change];
+}
+
 /** Each action that lays a fact out, and how; every other keeps its History sentence. */
 const ROWS: Partial<Record<CurationLogAction, RowsOf>> = {
   edited: (_act, d) => editRows(d),
@@ -235,6 +242,7 @@ const ROWS: Partial<Record<CurationLogAction, RowsOf>> = {
   part_put_back: partWord,
   part_taken_out: partWord,
   part_replaced: lineMoved,
+  portrait_changed: portraitChanged,
 };
 
 /** An act's sentence in the History's words, from the details given. */
