@@ -56366,6 +56366,13 @@
               "null"
             ]
           },
+          "closing_line": {
+            "description": "What the run said as it completed: its counts, what it left unread and why, and what the steps after it did. Null on a run that failed, was cancelled or is still going.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "triggered_by": {
             "anyOf": [
               {
@@ -56489,6 +56496,7 @@
           "detection_skipped_reason",
           "withdrawal_skipped_reason",
           "admission_sweep_skipped_reason",
+          "closing_line",
           "triggered_by",
           "triggered_by_name",
           "has_changeset",
@@ -56621,6 +56629,13 @@
           },
           "admission_sweep_skipped_reason": {
             "description": "Why the run's admission sweep delisted nothing its own rule would have: cancelled, errors, nothing admitted, or an admitted set below half the previous one (ADR-0024).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "closing_line": {
+            "description": "What the run said as it completed: its counts, what it left unread and why, and what the steps after it did. Null on a run that failed, was cancelled or is still going.",
             "type": [
               "string",
               "null"
@@ -56772,6 +56787,7 @@
           "detection_skipped_reason",
           "withdrawal_skipped_reason",
           "admission_sweep_skipped_reason",
+          "closing_line",
           "triggered_by",
           "triggered_by_name",
           "has_changeset",

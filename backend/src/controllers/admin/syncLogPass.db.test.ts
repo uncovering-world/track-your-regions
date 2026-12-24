@@ -1,5 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
+import { writeClosingLine } from '../../services/sync/syncUtils.js';
 import { getSyncLogs } from './syncController.js';
 
 /**
@@ -54,5 +55,20 @@ describe('the run history', () => {
 
     expect(second).toMatchObject({ pass_log_id: ids.first, pass_source_name: 'Public art' });
     expect(first).toMatchObject({ pass_log_id: null, pass_source_name: null });
+  });
+
+  it('gives the closing line of a run that completed, and none for one that was cancelled (#3556)', async () => {
+    await pool.query("UPDATE experience_sync_logs SET status = 'cancelled', status_message = 'Cancelling...' WHERE id = $1", [ids.between]);
+    await writeClosingLine(ids.second, 'Complete: 0 created; answered 85 near pairs');
+    await writeClosingLine(ids.between, 'Sync cancelled.; answered 85 near pairs');
+
+    const { logs } = await getSyncLogs({ query: { limit: 10, offset: 0 } as never });
+    const line = (id: number) => logs.find((log) => log.id === id)?.closing_line;
+
+    expect(line(ids.second)).toBe('Complete: 0 created; answered 85 near pairs');
+    expect(line(ids.between)).toBeNull();
+    // A cancelled run's row keeps the line it closed on.
+    const { rows } = await pool.query('SELECT status_message FROM experience_sync_logs WHERE id = $1', [ids.between]);
+    expect(rows[0].status_message).toBe('Cancelling...');
   });
 });

@@ -26,7 +26,7 @@ export interface SourceRun extends Pick<SyncStatusPolling, 'status' | 'lostTouch
   /** How the last run this card followed ended, when it ended badly. */
   endedBadly: { status: string; message: string } | null;
   dismissEndedBadly: () => void;
-  /** A real sync this card followed has just completed. */
+  /** A run this card followed has just completed, a preview as well as a sync that wrote. */
   justCompleted: boolean;
   dismissCompleted: () => void;
   /** Follow a run another card's start began, as a pass's later sources do. */
@@ -78,9 +78,7 @@ export function useSourceRun(sourceId: number, onStarted?: () => void): SourceRu
   // history; one that ends a run this card was following also says how it
   // ended.
   const onIdle = useCallback((idle: SyncStatus, wasRunning: boolean) => {
-    // Only a real sync earns the hint: a dry run creates no experiences, so
-    // telling the admin to go and assign them would be nonsense.
-    if (wasRunning && idle.status === 'complete' && !idle.dryRun) setJustCompleted(true);
+    if (wasRunning && idle.status === 'complete') setJustCompleted(true);
     if (wasRunning && (idle.status === 'failed' || idle.status === 'cancelled')) {
       setEndedBadly({ status: idle.status, message: idle.statusMessage ?? '' });
     }

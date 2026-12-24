@@ -1281,6 +1281,11 @@ export interface SyncLog {
      * @nullable
      */
   admission_sweep_skipped_reason: string | null;
+  /**
+     * What the run said as it completed: its counts, what it left unread and why, and what the steps after it did. Null on a run that failed, was cancelled or is still going.
+     * @nullable
+     */
+  closing_line: string | null;
   /** The admin who started the run; null once they asked for their account to be deleted. */
   triggered_by: number | null;
   /** @nullable */
@@ -1522,6 +1527,11 @@ export interface SyncLogDetail {
      * @nullable
      */
   admission_sweep_skipped_reason: string | null;
+  /**
+     * What the run said as it completed: its counts, what it left unread and why, and what the steps after it did. Null on a run that failed, was cancelled or is still going.
+     * @nullable
+     */
+  closing_line: string | null;
   /** The admin who started the run; null once they asked for their account to be deleted. */
   triggered_by: number | null;
   /** @nullable */

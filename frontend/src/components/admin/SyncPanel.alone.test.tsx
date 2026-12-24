@@ -68,7 +68,7 @@ beforeEach(() => {
   });
 });
 
-describe('a preview of one kind of a pass alone (#2424)', () => {
+describe('a preview, of a whole pass or of one kind alone (#2424)', () => {
   it('starts the pass through its first source with the one kind named', async () => {
     vi.mocked(getSources).mockResolvedValue([source(3, 'Public art', [3, 9]), source(9, 'Squares & streets', [3, 9])]);
     renderPanel();
@@ -78,6 +78,20 @@ describe('a preview of one kind of a pass alone (#2424)', () => {
     fireEvent.click(screen.getByRole('menuitem', { name: /Preview Squares & streets alone/ }));
 
     await waitFor(() => expect(startSync).toHaveBeenCalledWith(3, { dryRun: true, alone: [9] }));
+  });
+
+  it('ends on the card with its closing line, and says that it wrote nothing (#3556)', async () => {
+    vi.mocked(getSources).mockResolvedValue([source(1, 'UNESCO World Heritage Sites', [])]);
+    vi.mocked(getSyncStatus)
+      .mockResolvedValueOnce({ ...idle, running: true, status: 'processing', dryRun: true })
+      .mockResolvedValue({ ...idle, dryRun: true, statusMessage: 'Complete (partial): 0 created, 3 updated. The reading of dedications failed' });
+    renderPanel();
+
+    expect(await screen.findByText('Previewing...')).toBeInTheDocument();
+    expect(await screen.findByText(
+      'Preview completed. It wrote nothing. Complete (partial): 0 created, 3 updated. The reading of dedications failed.',
+      {}, { timeout: 4000 },
+    )).toBeInTheDocument();
   });
 
   it('offers no such preview on the card of a source outside a pass', async () => {

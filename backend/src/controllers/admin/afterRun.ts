@@ -94,6 +94,7 @@ import { placesOutlinesSentence, readPlacesOutlines } from '../../services/sync/
 import { drainPairing, pairingSentence } from '../../services/sync/mergeProposalFinder.js';
 import { PLACE_KIND_SOURCES } from '../../services/sync/passes.js';
 import { askSeriesQuestions, seriesSentence } from '../../services/sync/seriesCandidates.js';
+import { writeClosingLine } from '../../services/sync/syncUtils.js';
 import { isTerminalSyncStatus, runningSyncs, type SyncProgress } from '../../services/sync/types.js';
 import { joinPlacesClaimingOneItem } from '../experience/equalItemMerges.js';
 import { settleHeldItems } from '../experience/heldItemStep.js';
@@ -368,6 +369,18 @@ async function guarded(name: string, logId: SyncProgress['logId'], step: () => P
 }
 
 /**
+ * Put the line the card shows on the run's row, where the history reads it.
+ * Nothing waits on it: a line that did not land is a poorer history, not a
+ * failed run.
+ */
+function keepClosingLine({ logId, statusMessage }: SyncProgress): void {
+  if (!logId) return;
+  writeClosingLine(logId, statusMessage).catch((error: unknown) => {
+    console.error('%s The closing line did not reach the run history:', LOG_PREFIX, error);
+  });
+}
+
+/**
  * Run the after-steps for the pass `pass` started from `startedId`, on the
  * entry the card is still following, and release every entry of the pass when
  * they end. `accept` is the catalogue's own answer to the exact candidates
@@ -457,6 +470,7 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
     // The run's own verdict stands; the steps only add to its line.
     shown.status = isTerminalSyncStatus(ended) ? ended : 'complete';
     shown.statusMessage = said.length > 0 ? `${closing}; ${said.join('; ')}` : closing;
+    if (said.length > 0) keepClosingLine(shown);
     for (const run of runs) run.progress.continues = false;
     setTimeout(() => {
       for (const run of runs) {

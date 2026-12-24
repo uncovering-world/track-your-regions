@@ -121,6 +121,8 @@ describe('the steps after a run', () => {
     expect(second.status).toBe('complete');
     expect(second.statusMessage).toBe('Sync completed: 102; 2 changed places paired again with near places, 1 near pair open among them; 124 places crowded out of crowded cities; asked whether 2 places are groups of places, and answered that 1 place is a group of places from the World Heritage list');
     expect(first.statusMessage).toBe('Sync completed: 101');
+    // The run history reads the line the card shows, the steps' part included (#3556).
+    expect(mockedQuery).toHaveBeenCalledWith(expect.stringContaining('SET status_message = $2'), [102, second.statusMessage]);
     expect(first.continues).toBe(false);
     expect(second.continues).toBe(false);
     // Readable for a while, then released, as a writer's entry is.

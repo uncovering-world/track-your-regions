@@ -107,6 +107,18 @@ export async function writeSyncLogProgress(logId: number, snapshot: SyncLogProgr
   return (result.rowCount ?? 0) > 0;
 }
 
+/**
+ * Put the closing line of a completed run back on its closed row, once the
+ * steps after the run have added what they did to it (`afterRun`). A run that
+ * failed or was cancelled closed on a line of its progress, and keeps it.
+ */
+export async function writeClosingLine(logId: number, line: string): Promise<void> {
+  await pool.query(
+    "UPDATE experience_sync_logs SET status_message = $2 WHERE id = $1 AND status IN ('success', 'partial')",
+    [logId, line],
+  );
+}
+
 export interface SyncLogStats {
   fetched: number;
   created: number;

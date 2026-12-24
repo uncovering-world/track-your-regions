@@ -91,7 +91,8 @@ export function experienceSourceOf(
 /** A run as the log reads select it (`SYNC_LOG_COLUMNS_SQL` in `syncController.ts`). */
 export type SyncLogRow = Pick<ExperienceSyncLogsRow,
   'id' | 'source_id' | 'started_at' | 'completed_at' | 'status' | 'detection_skipped_reason'
-  | 'withdrawal_skipped_reason' | 'admission_sweep_skipped_reason' | 'triggered_by' | 'pass_log_id' | 'copies_read'> & {
+  | 'withdrawal_skipped_reason' | 'admission_sweep_skipped_reason' | 'triggered_by' | 'pass_log_id' | 'copies_read'
+  | 'status_message'> & {
   /** The CHECK makes the stored text one of the modes. */
   mode: SyncRunMode;
   /** Read through `COALESCE(…, 0)`: nullable columns that no writer leaves null. */
@@ -144,6 +145,8 @@ export function syncLogOf(row: SyncLogRow): SyncLog {
     detection_skipped_reason: row.detection_skipped_reason,
     withdrawal_skipped_reason: row.withdrawal_skipped_reason,
     admission_sweep_skipped_reason: row.admission_sweep_skipped_reason,
+    // A run that did not complete closed on the last line of its progress ("Cancelling..."), which says nothing of how it ended.
+    closing_line: row.status === 'success' || row.status === 'partial' ? row.status_message : null,
     triggered_by: row.triggered_by,
     triggered_by_name: row.triggered_by_name,
     has_changeset: row.has_changeset,
