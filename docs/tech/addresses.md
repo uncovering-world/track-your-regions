@@ -12,7 +12,7 @@ implemented, and the rules that keep it honest. The decision behind it is
 | `/` | Map, the default (GADM) world view, nothing selected |
 | `/wv/5` | Map, world view 5 |
 | `/wv/5/r/6737-europe` | Map, region 6737 selected |
-| `/wv/5/r/6737-europe/e/1234-stonehenge` | Map, that region, card 1234 open in the explore panel |
+| `/wv/5/r/6737-europe/e/1234-stonehenge` | Map, that region, card 1234 open among its places |
 | `/wv/2/r/7200-aargau/e/418-prehistoric-pile-dwellings-around-the-alps/p/35268-riesi` | …that object's part, Riesi, open on its own card in the object's place (#1271): `p` names the part's place, 35268 |
 | `/wv/5?kind=5` | Map, no region: that kind's places across the whole world |
 | `/discover` | Discover, the default world view — replaced at once by the first world view Discover can show, since the default owns no regions (#466) |
@@ -384,7 +384,7 @@ round trip. The test is what stops a parameter being added in one direction only
   list is windowed, so a row outside the first screen is not mounted and cannot
   open until it is scrolled to, which the list does once the row's index is
   known (`useListScrollAnchor.ts`, #917).
-- A name typed in the navigation pane is a way *into* the grammar: a search
+- A name typed in the map's panel is a way *into* the grammar: a search
   result writes the whole address in one `go()` — world view, region, card —
   and the region it names is the smallest one holding the object in the world
   view already open. The search never writes another world view's address; see

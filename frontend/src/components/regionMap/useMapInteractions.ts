@@ -8,25 +8,31 @@ import { useNavigation } from '../../hooks/useNavigation';
 import { useRegionHoverActions } from '../../hooks/useRegionHover';
 import { useExperienceContext } from '../../hooks/useExperienceContext';
 import { fetchDivision } from '../../api';
-import { smartFitBounds } from '../../utils/mapUtils';
+import { boxToFrame, settleFrame, smartFitBounds } from '../../utils/mapUtils';
 import { WORLD_MARKER_LAYERS } from '../experienceMarkers/worldPointLayers';
 import { isAnswerablePin } from '../../api/worldPoints';
 import type { Region } from '../../types';
 import type { AnchorPoint, FocusBbox } from '../../api/regions';
 
-/** The zoom the map opens on, and returns to at a world view's root: the whole world. */
+/** The least zoom the whole world is shown at. */
 export const WORLD_ZOOM = 1;
 
-/** The height of the whole world at zoom 0, in CSS pixels: MapLibre's tile size. */
-const WORLD_HEIGHT_AT_ZOOM_0 = 512;
+/** The side of the whole world at zoom 0, in CSS pixels: MapLibre's tile size. */
+const WORLD_SIZE_AT_ZOOM_0 = 512;
 
 /**
- * The zoom at which the map shows the whole world: `WORLD_ZOOM`, or more on a
- * container taller than the world drawn at that zoom, since MapLibre zooms in
- * until the world fills the height (1 024 px at zoom 1, doubling per level).
+ * The zoom at which the map shows the whole world once: `WORLD_ZOOM`, or more on
+ * a container wider or taller than the world drawn at that zoom (1 024 px at zoom
+ * 1, doubling per level), so a wide screen shows no continent twice.
  */
-function wholeWorldZoom(map: Pick<MapRef, 'getContainer'>): number {
-  return Math.max(WORLD_ZOOM, Math.log2(map.getContainer().clientHeight / WORLD_HEIGHT_AT_ZOOM_0));
+export function wholeWorldZoom({ clientWidth, clientHeight }: Pick<HTMLElement, 'clientWidth' | 'clientHeight'>): number {
+  return Math.max(WORLD_ZOOM, Math.log2(Math.max(clientWidth, clientHeight) / WORLD_SIZE_AT_ZOOM_0));
+}
+
+/** The room left round a framed selection: the usual 60 or 100 px, and less on a phone's low map, where it would take most of it. */
+export function framePadding(map: Pick<MapRef, 'getContainer'>, room: number): number {
+  const { clientWidth, clientHeight } = map.getContainer();
+  return Math.min(room, Math.round(Math.min(clientWidth, clientHeight) * 0.09));
 }
 
 /**
@@ -41,7 +47,21 @@ function wholeWorldZoom(map: Pick<MapRef, 'getContainer'>): number {
  */
 export function selectionDuration(map: Pick<MapRef, 'getZoom' | 'getContainer'>, flight: number): number {
   // A hundredth of a level absorbs the float the clamp leaves behind.
-  return map.getZoom() <= wholeWorldZoom(map) + 0.01 ? 0 : flight;
+  return map.getZoom() <= wholeWorldZoom(map.getContainer()) + 0.01 ? 0 : flight;
+}
+
+/**
+ * The view the map is built with: the addressed region's own frame where its box
+ * is known, the whole world otherwise.
+ *
+ * It is given to the map's constructor because the basemap asks for its tiles as
+ * soon as the style is read. A region framed at `load` was framed after the whole
+ * world had been drawn and its tiles fetched for nobody.
+ */
+export function openingView(area: HTMLElement | null, box: FocusBbox | null | undefined) {
+  if (!area || !box) return { longitude: 0, latitude: 15, zoom: area ? wholeWorldZoom(area) : WORLD_ZOOM };
+  const { bounds, maxZoom } = boxToFrame(box);
+  return { bounds, fitBoundsOptions: { padding: framePadding({ getContainer: () => area }, 60), maxZoom } };
 }
 
 interface ClickMeta {
@@ -81,7 +101,7 @@ function flyToClickedFeature(
   // exactly as a region does.
   lastMapClickIdRef.current = id;
   smartFitBounds(map, meta.focusBbox, {
-    padding: 60,
+    padding: framePadding(map, 60),
     duration: 400,
     anchorPoint: meta.anchorPoint,
   });
@@ -180,6 +200,10 @@ export function useMapInteractions({
   // Track if the last selection was from a map click (to avoid double fly-to)
   const lastMapClickIdRef = useRef<number | null>(null);
 
+  // The map opens on the addressed region (`openingView`), so the framing at its load only settles
+  // that view and is never a flight. Cleared below the framing effects, which run in order.
+  const openingRef = useRef(true);
+
   // Clear hover state when entering exploration mode
   useEffect(() => {
     if (isExploring) {
@@ -196,10 +220,12 @@ export function useMapInteractions({
       return;
     }
 
-    if (selectedRegion.focusBbox) {
+    if (selectedRegion.focusBbox && openingRef.current) {
+      settleFrame(mapRef.current, selectedRegion.focusBbox, framePadding(mapRef.current, 60));
+    } else if (selectedRegion.focusBbox) {
       console.log('[RegionMapVT] Flying to region using pre-computed focusBbox:', selectedRegion.name);
       smartFitBounds(mapRef.current, selectedRegion.focusBbox, {
-        padding: 60,
+        padding: framePadding(mapRef.current, 60),
         duration: selectionDuration(mapRef.current, 400),
         anchorPoint: selectedRegion.anchorPoint,
       });
@@ -235,7 +261,7 @@ export function useMapInteractions({
     const map = mapRef.current;
     const fly = (bbox: FocusBbox, anchor: AnchorPoint | null | undefined) => {
       console.log('[RegionMapVT] Flying to division from list selection:', id, name);
-      smartFitBounds(map, bbox, { padding: 100, duration: selectionDuration(map, 500), anchorPoint: anchor });
+      smartFitBounds(map, bbox, { padding: framePadding(map, 100), duration: selectionDuration(map, 500), anchorPoint: anchor });
     };
     if (focusBbox) {
       fly(focusBbox, anchorPoint);
@@ -251,6 +277,8 @@ export function useMapInteractions({
   // eslint-disable-next-line react-hooks/exhaustive-deps -- only trigger on division ID change; the box is a property of that id
   }, [selectedDivision?.id, isCustomWorldView, mapLoaded]);
 
+  useEffect(() => { if (mapLoaded) openingRef.current = false; }, [mapLoaded]);
+
   // Reset to world view when navigating back to root
   const prevRegionIdRef = useRef<number | null | undefined>(undefined);
 
@@ -262,7 +290,7 @@ export function useMapInteractions({
     if (isCustomWorldView && prevRegionIdRef.current !== undefined && currentRegionId === null) {
       mapRef.current.flyTo({
         center: [0, 15],
-        zoom: WORLD_ZOOM,
+        zoom: wholeWorldZoom(mapRef.current.getContainer()),
         duration: 500,
       });
     }

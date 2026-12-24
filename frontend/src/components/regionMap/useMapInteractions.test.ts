@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { renderHook } from '@testing-library/react';
 import type { MapRef } from 'react-map-gl/maplibre';
-import { selectionDuration, useMapInteractions, WORLD_ZOOM } from './useMapInteractions';
+import { openingView, selectionDuration, useMapInteractions, wholeWorldZoom, WORLD_ZOOM } from './useMapInteractions';
 
 const mockNavigation = {
   selectedDivision: null,
@@ -17,32 +17,34 @@ vi.mock('../../hooks/useNavigation', () => ({ useNavigation: () => mockNavigatio
 vi.mock('../../hooks/useRegionHover', () => ({ useRegionHoverActions: () => ({ setHoveredRegionId: vi.fn() }) }));
 vi.mock('../../hooks/useExperienceContext', () => ({ useExperienceContext: () => ({ isExploring: false }) }));
 vi.mock('../../api', () => ({ fetchDivision: vi.fn() }));
-vi.mock('../../utils/mapUtils', () => ({ smartFitBounds: vi.fn() }));
+vi.mock('../../utils/mapUtils', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../utils/mapUtils')>()), smartFitBounds: vi.fn(),
+}));
 
 import { smartFitBounds } from '../../utils/mapUtils';
 
 const mockedFit = smartFitBounds as unknown as ReturnType<typeof vi.fn>;
 
-/** A map whose camera stands at `zoom` in a container `height` CSS pixels tall. */
-const at = (zoom: number, height = 800) => ({
+/** A map whose camera stands at `zoom` in a container of these CSS pixels. */
+const at = (zoom: number, height = 800, width = 900) => ({
   getZoom: () => zoom,
-  getContainer: () => ({ clientHeight: height }) as HTMLElement,
+  getContainer: () => ({ clientHeight: height, clientWidth: width }) as HTMLElement,
 });
 
 /** The map the hook is handed, with the listeners its hover effect adds. */
 function mapAt(zoom: number, height = 800): MapRef {
   const container = { addEventListener: vi.fn(), removeEventListener: vi.fn() };
-  return { ...at(zoom, height), getMap: () => ({ getContainer: () => container }), flyTo: vi.fn() } as unknown as MapRef;
+  return { ...at(zoom, height), getMap: () => ({ getContainer: () => container }), flyTo: vi.fn(), fitBounds: vi.fn() } as unknown as MapRef;
 }
 
 /** Open the map on Testland, as a page opened on its address does. */
-function openOnRegion(map: MapRef): void {
+function openOnRegion(map: MapRef, mapLoaded = true) {
   mockNavigation.selectedRegion = {
     id: 9001, name: 'Testland', focusBbox: [10, 40, 20, 50], anchorPoint: [15, 45],
   };
-  renderHook(() => useMapInteractions({
-    mapRef: { current: map }, mapLoaded: true, metadataById: {}, viewingRegionId: 9001, contextLayerCount: 0,
-  }));
+  return renderHook(({ loaded }) => useMapInteractions({
+    mapRef: { current: map }, mapLoaded: loaded, metadataById: {}, viewingRegionId: 9001, contextLayerCount: 0,
+  }), { initialProps: { loaded: mapLoaded } });
 }
 
 beforeEach(() => {
@@ -62,17 +64,69 @@ describe('the flight to a selection (#1842)', () => {
     expect(selectionDuration(at(2, 1440), 400)).toBe(400);
   });
 
+  it('opens a map wider than the world at zoom 1 where the world is shown once', () => {
+    expect(wholeWorldZoom({ clientWidth: 390, clientHeight: 300 })).toBe(WORLD_ZOOM);
+    expect(wholeWorldZoom({ clientWidth: 2048, clientHeight: 900 })).toBe(2);
+    expect(selectionDuration(at(2, 900, 2048), 400)).toBe(0);
+  });
+
   it('flies from a region, so the movement says where the next one lies', () => {
     expect(selectionDuration(at(4.2), 400)).toBe(400);
     expect(selectionDuration(at(WORLD_ZOOM + 0.1), 500)).toBe(500);
   });
 
   it('is the duration the region selection is framed with', () => {
-    openOnRegion(mapAt(WORLD_ZOOM));
-    expect(mockedFit).toHaveBeenCalledWith(expect.anything(), [10, 40, 20, 50], expect.objectContaining({ duration: 0 }));
+    for (const [zoom, duration] of [[WORLD_ZOOM, 0], [5, 400]]) {
+      mockedFit.mockReset();
+      mockNavigation.selectedRegion = null;
+      const { rerender } = renderHook(() => useMapInteractions({
+        mapRef: { current: mapAt(zoom) }, mapLoaded: true, metadataById: {}, viewingRegionId: 9001, contextLayerCount: 0,
+      }));
+      mockNavigation.selectedRegion = { id: 9001, name: 'Testland', focusBbox: [10, 40, 20, 50], anchorPoint: [15, 45] };
+      rerender();
+      expect(mockedFit).toHaveBeenCalledWith(expect.anything(), [10, 40, 20, 50], expect.objectContaining({ duration }));
+    }
+  });
+});
 
-    mockedFit.mockReset();
-    openOnRegion(mapAt(5));
-    expect(mockedFit).toHaveBeenCalledWith(expect.anything(), [10, 40, 20, 50], expect.objectContaining({ duration: 400 }));
+describe('the region a page is opened on', () => {
+  const area = { clientWidth: 780, clientHeight: 870 } as HTMLElement;
+
+  it('is the view the map is built with, so no tile of the whole world is asked for', () => {
+    expect(openingView(area, [10, 40, 20, 50])).toEqual({
+      bounds: [[10, 40], [20, 50]], fitBoundsOptions: { padding: 60, maxZoom: 12 },
+    });
+  });
+
+  it('is measured the short way round where it crosses the antimeridian', () => {
+    expect(openingView(area, [170, -20, -170, -10])).toMatchObject({ bounds: [[170, -20], [190, -10]] });
+  });
+
+  it('settles Fiji, over the dateline, by the frame it was built with and not by its anchor', () => {
+    const map = mapAt(7);
+    mockNavigation.selectedRegion = { id: 3505, name: 'Fiji', focusBbox: [177, -21, -178, -12], anchorPoint: [179.5, -16.5] };
+    renderHook(() => useMapInteractions({
+      mapRef: { current: map }, mapLoaded: true, metadataById: {}, viewingRegionId: 3505, contextLayerCount: 0,
+    }));
+    expect(map.fitBounds).toHaveBeenCalledExactlyOnceWith([[177, -21], [182, -12]], expect.objectContaining({ duration: 0 }));
+    expect(mockedFit).not.toHaveBeenCalled();
+  });
+
+  it('leaves the whole world where the address names no region, or its box is not known', () => {
+    expect(openingView(area, null)).toEqual({ longitude: 0, latitude: 15, zoom: wholeWorldZoom(area) });
+    expect(openingView(null, [10, 40, 20, 50])).toEqual({ longitude: 0, latitude: 15, zoom: WORLD_ZOOM });
+  });
+
+  it('is settled at the load without a flight, and the next region is flown to', () => {
+    const map = mapAt(5);
+    const { rerender } = openOnRegion(map, false);
+    expect(mockedFit).not.toHaveBeenCalled();
+    rerender({ loaded: true });
+    expect(map.fitBounds).toHaveBeenCalledExactlyOnceWith([[10, 40], [20, 50]], { padding: 60, maxZoom: 12, duration: 0 });
+    expect(mockedFit).not.toHaveBeenCalled();
+
+    mockNavigation.selectedRegion = { id: 9002, name: 'Otherland', focusBbox: [30, 40, 40, 50], anchorPoint: [35, 45] };
+    rerender({ loaded: true });
+    expect(mockedFit).toHaveBeenLastCalledWith(map, [30, 40, 40, 50], expect.objectContaining({ duration: 400 }));
   });
 });

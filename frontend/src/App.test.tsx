@@ -13,10 +13,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('./components/MainDisplay', () => ({
   MainDisplay: () => <div data-testid="main-display" />,
-  setExplorationModeListener: () => {},
-}));
-vi.mock('./components/NavigationPane', () => ({
-  NavigationPane: () => <div data-testid="navigation-pane" />,
 }));
 vi.mock('./components/discover/DiscoverPage', () => ({
   DiscoverPage: () => <div data-testid="discover-page" />,
@@ -75,14 +71,13 @@ describe('App shell', () => {
     render(<App />);
 
     expect(await screen.findByTestId('main-display')).toBeInTheDocument();
-    expect(screen.getByTestId('navigation-pane')).toBeInTheDocument();
   });
 });
 
 describe('the line that ends every page', () => {
   afterEach(() => { window.history.replaceState(null, '', '/'); });
 
-  it.each(['/', '/discover', '/account', '/review', '/admin', '/privacy', '/legal-notice', '/verify-email', '/reset-password', '/auth/callback'])('is on %s, once', async (path) => {
+  it.each(['/discover', '/account', '/review', '/admin', '/privacy', '/legal-notice', '/verify-email', '/reset-password', '/auth/callback'])('is on %s, once', async (path) => {
     window.history.replaceState(null, '', path);
     render(<App />);
     expect(await screen.findByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy');
@@ -96,7 +91,7 @@ describe('the line that ends every page', () => {
   });
 });
 
-// A path no route names is the map, whose footer the list above finds too.
+// A path no route names is the map, which `MainDisplay` stands in for here.
 describe('the page a letter’s link leads to', () => {
   afterEach(() => { window.history.replaceState(null, '', '/'); });
 
@@ -127,15 +122,21 @@ describe('a page whose code could not be loaded', () => {
 
 describe('the view the header underlines', () => {
   afterEach(() => { window.history.replaceState(null, '', '/'); });
+  const underlinedViews = () => ['Map', 'Discover'].filter(name => getComputedStyle(screen.getByRole('button', { name })).borderBottomStyle === 'solid');
+
+  it('is the map on /', async () => {
+    render(<App />);
+    await screen.findByTestId('main-display');
+    expect(underlinedViews()).toEqual(['Map']);
+  });
 
   it.each([
-    ['/', ['Map']], ['/discover', ['Discover']],
+    ['/discover', ['Discover']],
     ['/privacy', []], ['/legal-notice', []], ['/account', []], ['/review', []],
   ])('on %s is %j', async (path, underlined) => {
     window.history.replaceState(null, '', path);
     render(<App />);
     await screen.findByRole('link', { name: 'Privacy' });
-    const views = ['Map', 'Discover'].filter(name => getComputedStyle(screen.getByRole('button', { name })).borderBottomStyle === 'solid');
-    expect(views).toEqual(underlined);
+    expect(underlinedViews()).toEqual(underlined);
   });
 });

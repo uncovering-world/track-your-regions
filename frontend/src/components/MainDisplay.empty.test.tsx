@@ -19,7 +19,7 @@ const navState = vi.hoisted(() => ({
 vi.mock('../hooks/useNavigation', () => ({ useNavigation: () => navState }));
 vi.mock('../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: false }) }));
 vi.mock('./RegionMapVT', () => ({ RegionMapVT: () => null }));
-vi.mock('./RegionDescriptionSection', () => ({ RegionDescriptionSection: () => null }));
+vi.mock('./shared/SiteFooter', () => ({ SiteFooter: () => null }));
 
 import { MainDisplay } from './MainDisplay';
 

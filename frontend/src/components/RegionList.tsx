@@ -4,7 +4,6 @@ import {
   ListItemButton,
   ListItemText,
   ListItemIcon,
-  Paper,
   Typography,
   Box,
   IconButton,
@@ -145,6 +144,8 @@ function DivisionRow({ division, placement, onClick, onHoverChange }: DivisionRo
 
 interface RegionRowProps {
   region: Region;
+  /** The region the traveller has open, in the list of its neighbours. */
+  current: boolean;
   placement: RowPlacement & { index: number };
   /** The traveller's own tick is on it. */
   visited: boolean;
@@ -182,7 +183,7 @@ function regionRowBackground(how: RegionVisitHow | null, isHovered: boolean) {
  * date line a tick opens, the row growing to hold them.
  */
 function RegionRow({
-  region, placement, visited, how, narrow, tripsOpen, onClick, onHoverChange, onToggleVisited, onToggleTrips, measure,
+  region, current, placement, visited, how, narrow, tripsOpen, onClick, onHoverChange, onToggleVisited, onToggleTrips, measure,
 }: RegionRowProps) {
   const isHovered = useRegionHoverSelector(id => id === region.id);
   return (
@@ -198,9 +199,12 @@ function RegionRow({
         onMouseEnter={() => onHoverChange(region.id)}
         onMouseLeave={() => onHoverChange(null)}
         selected={isHovered}
+        aria-current={current || undefined}
         sx={{
           height: `${ROW_HEIGHT}px`,
           backgroundColor: regionRowBackground(how, isHovered),
+          // A line at the row's start, as the open place's row has: the ground is the visit's.
+          boxShadow: current ? theme => `inset 3px 0 0 ${theme.palette.text.primary}` : 'none',
         }}
       >
         <ListItemText
@@ -213,7 +217,7 @@ function RegionRow({
             : regionVisitWords(how, region.name)}
           primaryTypographyProps={{
             noWrap: true,
-            sx: { fontSize: '0.9rem' },
+            sx: { fontSize: '1rem', fontWeight: current ? 700 : 500 },
           }}
           secondaryTypographyProps={{ noWrap: true, variant: 'caption', sx: { display: 'block', lineHeight: 1.3 } }}
           sx={{ my: 0 }}
@@ -306,7 +310,6 @@ export function RegionList() {
     setSelectedRegion,
     rootRegions,
     rootRegionsLoading,
-    worldViewsFailed,
   } = useNavigation();
   // The setter alone: this component renders none of the hover, so a mouse
   // move across its rows — or across the map, which writes the same store —
@@ -393,16 +396,16 @@ export function RegionList() {
     setSelectedRegion(region);
   }, [setSelectedRegion]);
 
-  // An empty list here is one nobody read. The page beside it says so (`RegionsFailedNote`).
-  if (worldViewsFailed) return null;
-
   if (isLoading) {
     return <LoadingSpinner />;
   }
 
   // A tick an edit moved asks above the list of the region it moved to (#2653).
+  // The cards scroll by themselves past half the height, so the list under them is always there.
   const moved = isCustomWorldView && (
-    <MovedVisitCards worldViewId={selectedWorldView?.id} regionIds={movedCardRegions(selectedRegion)} />
+    <Box sx={{ flexShrink: 0, maxHeight: '50%', overflowY: 'auto' }}>
+      <MovedVisitCards worldViewId={selectedWorldView?.id} regionIds={movedCardRegions(selectedRegion)} />
+    </Box>
   );
 
   // Show message if no items
@@ -410,11 +413,9 @@ export function RegionList() {
     return (
       <>
         {moved}
-        <Paper sx={{ p: 2 }}>
-          <Typography color="text.secondary" align="center">
-            {emptyListMessage(isCustomWorldView, selectedRegion, selectedDivision)}
-          </Typography>
-        </Paper>
+        <Typography color="text.secondary" align="center" sx={{ p: 2 }}>
+          {emptyListMessage(isCustomWorldView, selectedRegion, selectedDivision)}
+        </Typography>
       </>
     );
   }
@@ -425,19 +426,11 @@ export function RegionList() {
       {/* What the traveller has been to of the level on screen (ADR-0219
           decision 3): "Visited 2 of 48 · 1 not yet placed" in Europe. */}
       {isCustomWorldView && canToggle && (
-        <Typography variant="body2" color="text.secondary" sx={{ px: 0.5, pb: 0.5 }}>
+        <Typography variant="body2" color="text.secondary" sx={{ px: 1, py: 0.5 }}>
           {regionVisitCount(regions.filter(region => !region.closed).map(region => howOf(region.id)))}
         </Typography>
       )}
-      <Paper
-        ref={parentRef}
-        sx={{
-          height: 400,
-          overflow: 'auto',
-          border: 1,
-          borderColor: 'divider',
-        }}
-      >
+      <Box ref={parentRef} sx={{ flex: '1 1 0', minHeight: 0, overflow: 'auto' }}>
         <List
           sx={{
             height: `${virtualizer.getTotalSize()}px`,
@@ -468,6 +461,7 @@ export function RegionList() {
                 <RegionRow
                   key={region.id}
                   region={region}
+                  current={region.id === selectedRegion?.id}
                   placement={virtualRow}
                   visited={isVisited(region.id)}
                   how={howOf(region.id)}
@@ -513,7 +507,7 @@ export function RegionList() {
             );
           })}
         </List>
-      </Paper>
+      </Box>
     </>
   );
 }

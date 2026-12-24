@@ -188,7 +188,8 @@ describe('the antimeridian is decided in two places, and nowhere else', () => {
       { label: 'LngLatBounds', pattern: /new\s+(maplibregl\.)?LngLatBounds\s*\(/ },
       // Anchored on the property name, not its position in the object literal, and
       // across one nested literal -- `fitBoundsOptions: { padding }` accompanies
-      // `bounds` and may precede it.
+      // `bounds` and may precede it. One map is built with bounds, Map mode's: `openingView` hands it
+      // a stored box through `boxToFrame`, which shifts a crossing one, and no literal to match here.
       { label: 'initialViewState.bounds', pattern: /initialViewState\s*=\s*\{\{(?:[^{}]|\{[^{}]*\})*\bbounds\s*:/s },
       // The helper's own body, written out by hand: measure, then fly with the box.
       { label: 'focusFromGeoJson + smartFitBounds', pattern: /smartFitBounds\s*\([^;]*\bfocus\.bbox/s, allowed: 'frontend/src/utils/mapUtils.ts' },

@@ -1,0 +1,114 @@
+import { useId, type ReactNode } from 'react';
+import { Box, Skeleton, Typography } from '@mui/material';
+import { useNavigation } from '../hooks/useNavigation';
+import { useAppAddress } from '../hooks/useAppAddress';
+import { useExperienceContext } from '../hooks/useExperienceContext';
+import { BreadcrumbNavigation } from './BreadcrumbNavigation';
+import { HierarchySwitcher } from './HierarchySwitcher';
+import { ListTabs } from './ListTabs';
+import { PlacesTab } from './PlacesTab';
+import { RegionList } from './RegionList';
+import { Search } from './Search';
+import { SiteFooter } from './shared/SiteFooter';
+import { RegionCreditLine } from './shared/ViewCreditLine';
+
+/** What the panel lists: the regions of the level on screen, or the places of the selected one. */
+export type PanelTab = 'regions' | 'places';
+
+interface MapPanelProps {
+  tab: PanelTab;
+  onTab: (tab: PanelTab) => void;
+}
+
+/**
+ * The one panel beside the map (ADR-0314): the search, where the traveller is, and a list that
+ * fills the rest of the height. Nothing in it moves when the map does, and a region's two lists
+ * share the one place: its regions, or its places.
+ */
+export function MapPanel({ tab, onTab }: MapPanelProps) {
+  const { selectedRegion } = useNavigation();
+  const { address } = useAppAddress();
+  const { totalExperiences } = useExperienceContext();
+  const id = useId();
+  // The address names a region that has not arrived: its place is held, not the whole world's list shown.
+  const awaited = !selectedRegion && address?.regionId != null;
+  const list = tab === 'places' ? <PlacesTab /> : <Box sx={{ px: 1, pt: 1, ...FILL }}><RegionList /></Box>;
+
+  return (
+    <Box component="section" aria-label="Regions and places" data-map-panel="" sx={{ ...FILL, height: '100%', bgcolor: 'background.paper' }}>
+      <Box sx={{ px: 2, pt: { xs: 1, sm: 2 }, flexShrink: 0 }}>
+        <Search />
+        {!awaited && <BreadcrumbNavigation />}
+        {!awaited && <PanelTitle />}
+      </Box>
+      {awaited && <RegionOnItsWay />}
+      {!awaited && (selectedRegion ? (
+        <>
+          <ListTabs
+            label={`What to list of ${selectedRegion.name}`}
+            tabs={[
+              { value: 'regions', label: 'Regions' },
+              { value: 'places', label: totalExperiences > 0 ? `Places (${totalExperiences.toLocaleString()})` : 'Places' },
+            ]}
+            value={tab}
+            onChange={onTab}
+            id={id}
+          />
+          <Box role="tabpanel" id={`${id}-list`} aria-labelledby={`${id}-${tab}`} sx={FILL}>{list}</Box>
+        </>
+      ) : list)}
+      <PanelFoot>
+        <HierarchySwitcher />
+        <SiteFooter sx={{ mt: 0, px: 0 }} />
+      </PanelFoot>
+    </Box>
+  );
+}
+
+/** A column that takes the height its parent leaves and lets a child of it scroll. */
+const FILL = { flex: '1 1 0', minHeight: 0, minWidth: 0, display: 'flex', flexDirection: 'column' } as const;
+
+/** Where the traveller is: the region, what its author says of it and whose work it is. */
+function PanelTitle() {
+  const { selectedRegion, selectedDivision, selectedWorldView } = useNavigation();
+  return (
+    <Box sx={{ pb: 1 }}>
+      <Typography variant="h5" component="h2" sx={{ overflowWrap: 'anywhere' }}>
+        {selectedRegion?.name ?? selectedDivision?.name ?? 'Select a region'}
+      </Typography>
+      {selectedRegion?.description && (
+        // A long one scrolls, so on a phone it leaves the tabs and the list their room.
+        <Typography variant="body2" color="text.secondary" sx={{ maxHeight: '6em', overflowY: 'auto' }}>{selectedRegion.description}</Typography>
+      )}
+      {/* Whose work the region is, its own article where it has one (#2086, ADR-0248). */}
+      {selectedRegion && <RegionCreditLine credit={selectedWorldView?.credit} sourceUrl={selectedRegion.sourceUrl} />}
+    </Box>
+  );
+}
+
+/** The way to the region, its name and its tabs, at their own heights, while the region loads (#1639). */
+function RegionOnItsWay() {
+  return (
+    <Box data-testid="region-on-its-way" aria-busy sx={FILL}>
+      <Box sx={{ px: 2, pb: 1 }}>
+        <Skeleton width="60%" height={20} sx={{ mb: 0.5 }} />
+        <Skeleton width="45%" height={32} />
+      </Box>
+      <Box sx={{ height: 45, borderBottom: 1, borderColor: 'divider' }} />
+    </Box>
+  );
+}
+
+/** What is changed rarely: which division of the world is on the map, and the site's own pages. */
+function PanelFoot({ children }: { children: ReactNode }) {
+  return (
+    <Box
+      sx={{
+        display: 'flex', alignItems: 'center', gap: 2, flexShrink: 0, px: 2, py: 1, borderTop: 1, borderColor: 'divider',
+        '& > :first-of-type': { flex: 1, minWidth: 0 },
+      }}
+    >
+      {children}
+    </Box>
+  );
+}

@@ -16,9 +16,7 @@
  * one object and hundreds of them; the two numbers are different questions and
  * the chip answers the one the rest of the product answers.
  *
- * Top left, where a region's own card sits once one is selected — the two are
- * never on screen together, because choosing a region is what takes this layer
- * off the map.
+ * Top left; choosing a region takes this layer, and the band with it, off the map.
  */
 
 import { useEffect, useRef } from 'react';
@@ -36,25 +34,22 @@ export function WorldLayerControls({ world }: { world: WorldLayerState }) {
  * How far down the map's own chrome reaches, as a CSS variable on the map pane.
  *
  * The hover preview card places itself in the top-left corner whenever the
- * pointer is in the bottom-right one, and the number it cleared was the region
- * card's fixed height. This band is not fixed: seven small chips capped at
- * 340 px wrap to three rows at *every* pane width, so its bottom edge is 96 px
- * where the region card's is 78 — and the card, at the higher z-index, landed
- * on the row that says which kind is on the map.
+ * pointer is in the bottom-right one, and this band wraps to as many rows as the
+ * kinds take: at a height agreed on beforehand the card would land on the row
+ * that says which kind is on the map.
  *
  * Published rather than agreed on, so neither side carries the other's number:
- * the band measures itself and the card reads whatever is there, falling back
- * to the region card's height when nothing is.
+ * the band measures itself and the card reads whatever is there, or takes the
+ * corner itself when nothing is.
  */
 const CHROME_BOTTOM_VAR = '--tyr-map-chrome-bottom';
 
 /**
- * The one band the world layer's controls sit in: top left, where a region's own
- * card sits once one is selected — the two are never on screen together, because
- * choosing a region is what takes this layer off the map.
+ * The one band the world layer's controls sit in: top left.
  *
- * It wraps, and everything in it wraps with it, which is what keeps the controls
- * from ever overlapping each other however narrow the map pane is. The 96 px
+ * It wraps, and everything in it wraps with it, which keeps the controls from
+ * overlapping each other however narrow the map pane is. On a phone, where the
+ * wrapped band would cover the map, it is one line that scrolls sideways. What is
  * held back on the right is the zoom controls' corner.
  */
 const CONTROL_BAND = {
@@ -62,9 +57,11 @@ const CONTROL_BAND = {
   top: 16,
   left: 16,
   zIndex: 2,
-  maxWidth: 'min(340px, calc(100% - 96px))',
+  maxWidth: { xs: 'calc(100% - 80px)', sm: 'min(340px, calc(100% - 96px))' },
   display: 'flex',
-  flexWrap: 'wrap',
+  flexWrap: { xs: 'nowrap', sm: 'wrap' },
+  overflowX: { xs: 'auto', sm: 'visible' },
+  '& > *': { flexShrink: 0 },
   gap: 0.5,
 } as const;
 
@@ -92,8 +89,8 @@ function WorldKindControl({ kinds, selected, onSelect }: WorldKindControlProps) 
     observer.observe(element);
     return () => {
       observer.disconnect();
-      // The region card is what stands here once a region is chosen, and it has
-      // its own height; leaving this behind would hold the card down for it.
+      // Nothing stands here once a region is chosen; leaving this behind would
+      // hold the hover card down for it.
       pane.style.removeProperty(CHROME_BOTTOM_VAR);
     };
   }, [kinds.length]);

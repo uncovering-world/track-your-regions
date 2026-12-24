@@ -1,11 +1,7 @@
 /**
- * Map mode's frame at a phone's width and at a laptop's (#2784).
- *
- * At 390 px the map and the experience panel sat side by side as on a laptop:
- * the map shrank to about 190 px and the panel's 280 px floor ran off the
- * screen. Below the phone breakpoint they stack, the panel under the map at the
- * page's width; above it they stay side by side. Read off the styles the page
- * computes at each width, since the layout is the media query's to choose.
+ * The map screen's frame at a phone's width and at a laptop's (#2784, ADR-0314): the map above the
+ * panel at 390 px, each across the page, and the panel beside the map above the phone breakpoint.
+ * Read off the styles the page computes at each width, since the layout is the media query's.
  */
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -27,7 +23,7 @@ const { navState } = vi.hoisted(() => ({
 vi.mock('../hooks/useNavigation', () => ({ useNavigation: () => navState }));
 vi.mock('../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: false }) }));
 vi.mock('./RegionMapVT', () => ({ RegionMapVT: () => <div data-testid="map" /> }));
-vi.mock('./RegionDescriptionSection', () => ({ RegionDescriptionSection: () => <div data-testid="panel" /> }));
+vi.mock('./MapPanel', () => ({ MapPanel: () => <div data-testid="panel" /> }));
 vi.mock('../api/experiences', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../api/experiences')>();
   return { ...actual, fetchExperiencesByRegion: vi.fn().mockResolvedValue({ experiences: [], total: 0, noLonger: [] }) };
@@ -37,38 +33,33 @@ import { MainDisplay } from './MainDisplay';
 
 type HappyWindow = Window & { happyDOM: { setViewport: (size: { width: number; height: number }) => void } };
 
-/** The page at a width, opened on a card so the panel is open. */
 function openAt(width: number) {
   (window as unknown as HappyWindow).happyDOM.setViewport({ width, height: 844 });
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <ThemeProvider theme={createAppTheme('light')}>
-      <MemoryRouter initialEntries={['/wv/5/r/9001-testland/e/1-somewhere']}>
-        <QueryClientProvider client={client}>
-          <MainDisplay />
-        </QueryClientProvider>
+      <MemoryRouter initialEntries={['/wv/5/r/9001-testland']}>
+        <QueryClientProvider client={new QueryClient()}><MainDisplay /></QueryClientProvider>
       </MemoryRouter>
     </ThemeProvider>,
   );
-  const panel = screen.getByTestId('panel').closest('[data-experience-panel]') as HTMLElement;
-  const row = panel.parentElement as HTMLElement;
-  return { row: getComputedStyle(row), panel: getComputedStyle(panel) };
+  const panel = screen.getByTestId('panel').parentElement as HTMLElement;
+  return { frame: getComputedStyle(panel.parentElement as HTMLElement), panel: getComputedStyle(panel) };
 }
 
-describe('Map mode at a phone width', () => {
+describe('the map screen', () => {
   afterEach(() => {
     (window as unknown as HappyWindow).happyDOM.setViewport({ width: 1024, height: 768 });
   });
 
-  it('stacks the panel under the map, with no width floor to run off the screen', () => {
-    const { row, panel } = openAt(390);
-    expect(row.flexDirection).toBe('column');
-    expect(panel.minWidth).not.toBe('280px');
+  it('puts the map above the panel on a phone, and the panel across the page', () => {
+    const { frame, panel } = openAt(390);
+    expect(frame.flexDirection).toBe('column-reverse');
+    expect(panel.width).toBe('100%');
   });
 
-  it('keeps the two side by side on a laptop', () => {
-    const { row, panel } = openAt(1280);
-    expect(row.flexDirection).toBe('row');
-    expect(panel.minWidth).toBe('280px');
+  it('puts the panel beside the map on a laptop, at a width of its own', () => {
+    const { frame, panel } = openAt(1280);
+    expect(frame.flexDirection).toBe('row');
+    expect(panel.width).not.toBe('100%');
   });
 });

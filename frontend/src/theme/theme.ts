@@ -261,6 +261,7 @@ export function createAppTheme(mode: ThemeMode) {
           outlined: { borderColor: t.controlLine },
         },
       },
+      MuiTab: { styleOverrides: { root: { textTransform: 'none', fontSize: '1rem', fontWeight: 600 } } },
       // MUI lightens a dark paper by its elevation; here a surface is a token.
       MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
       MuiDialog: { styleOverrides: { paper: { backgroundColor: t.raised } } },

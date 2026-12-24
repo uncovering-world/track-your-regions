@@ -11,7 +11,7 @@ import { useLayoutEffect, useState } from 'react';
  * Measured whenever the box holding what stands above the list changes size,
  * observed rather than listed: a new element above the list moves the
  * measurement by being there. `offsetTop` counts from the nearest positioned
- * ancestor, which is why `RegionDescriptionSection` makes the scroll
+ * ancestor, which is why `PlacesTab` makes the scroll
  * container `position: relative`, and it is read when the box resizes rather
  * than during render, so a hover's re-render forces no layout. The two
  * elements are held as state, set by their refs, since the list is not drawn

@@ -46,7 +46,7 @@ test.describe('Experience list layout @smoke', () => {
     // rather than clicking the fixture region's button after a bare goto.
     await page.goto('/wv/' + FIXTURE_WORLD_VIEW + '/r/' + FIXTURE_REGION_ID);
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(FIXTURE_REGION);
-    await page.getByRole('button', { name: 'Explore experiences in this region' }).click();
+    await page.getByRole('tab', { name: /Places/ }).click();
     await expect(page.getByText(/World Heritage Sites \(\d+\)/)).toBeVisible();
 
     const rows = page.locator('[data-index]');

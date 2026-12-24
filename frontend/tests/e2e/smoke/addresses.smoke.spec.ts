@@ -18,8 +18,8 @@ test.describe('Addressable places @smoke', () => {
   test('a link to a card opens it on its region, under its canonical address', async ({ page }) => {
     await page.goto(`/wv/${FIXTURE_WORLD_VIEW}/r/${FIXTURE_REGION_ID}/e/${FIXTURE_EXPERIENCE_ID}`);
 
-    // The card is open in the explore panel, on top of the region.
-    await expect(page.getByRole('button', { name: 'Close exploration' })).toBeVisible();
+    // The card is open among the region's places.
+    await expect(page.getByRole('tab', { name: /Places/ })).toHaveAttribute('aria-selected', 'true');
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(FIXTURE_REGION);
 
     // Both slugs are filled in place, each by whoever learns the name: the
@@ -31,7 +31,7 @@ test.describe('Addressable places @smoke', () => {
     // Back is asserted from a card opened *here* rather than from a deep link:
     // a link opened cold has nothing behind it, and Back would leave the site.
     await page.goto(`/wv/${FIXTURE_WORLD_VIEW}/r/${FIXTURE_REGION_ID}`);
-    await page.getByRole('button', { name: 'Explore experiences in this region' }).click();
+    await page.getByRole('tab', { name: /Places/ }).click();
     await expect(page.getByText(/World Heritage Sites \(\d+\)/)).toBeVisible();
 
     // By name, not by row index: index 0 is the kind header, and the row
@@ -42,7 +42,7 @@ test.describe('Addressable places @smoke', () => {
     await page.goBack();
     await expect(page).toHaveURL(/\/wv\/9001\/r\/9001-testland$/);
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(FIXTURE_REGION);
-    await expect(page.getByRole('button', { name: 'Close exploration' })).toBeVisible();
+    await expect(page.getByRole('tab', { name: /Places/ })).toHaveAttribute('aria-selected', 'true');
   });
 
   test('a legacy ?wv= link lands on the path form, and an unknown region degrades', async ({ page }) => {
