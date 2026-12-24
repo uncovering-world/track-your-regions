@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaszow
+ids: {wikidata: Q160408}
+statements:
+  name: Kraków-Płaszów concentration camp
+  alias: [KL Plaszow, KL Plaszow Memorial Site, Miejsce Pamięci KL Plaszow]
+  shape: area
+  location: {lat: 50.0327, lon: 19.9618}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: podgorze, source: "https://plaszow.org/en/history-of-the-camp", note: "in the parts of the city called Podgórze and Wola Duchacka"}
+  construction:
+    - {from: "1942-10", until: "1944", source: "https://plaszow.org/en/history-of-the-camp", note: "the German camp: about 200 structures by the middle of 1944, on about 80 hectares"}
+    - {until: "1964", source: "https://pl.wikipedia.org/wiki/Pomnik_Ofiar_Faszyzmu_w_Krakowie", note: "the Monument to the Victims of Fascism, 7 m high"}
+    - {from: "2023", until: "2024-03-15", source: "https://plaszow.org/o-muzeum/budowa-muzeum", note: "the paths, the marked bounds of the cemeteries and the open-air show, opened that day: 14 stands, 41 points in the ground and three windows on what archaeologists found"}
+  maker:
+    - {value: Witold Cęckiewicz, role: architect, source: "https://pl.wikipedia.org/wiki/Pomnik_Ofiar_Faszyzmu_w_Krakowie", note: "the monument"}
+    - {value: Ryszard Szczypiński, role: artist, source: "https://pl.wikipedia.org/wiki/Pomnik_Ofiar_Faszyzmu_w_Krakowie", note: "the figures of the monument"}
+    - {value: Grupa Projektowa GPP, role: architect, source: "https://plaszow.org/o-muzeum/budowa-muzeum", note: "the laying out of the ground of 2023-2024, by Borysław Czarakcziew and Sławomir Kogut"}
+    - {value: Koza Nostra Studio, role: designer, source: "https://plaszow.org/wystawy/kl-plaszow-miejsce-po-miejsce-bez", note: "the open-air show"}
+    - {value: Leniva Studio, role: designer, source: "https://plaszow.org/wystawy/kl-plaszow-miejsce-po-miejsce-bez", note: "the open-air show, with Koza Nostra"}
+  use:
+    - {value: cemetery, from: "1887", until: "1942", source: "https://plaszow.org/o-muzeum/faq", note: "two Jewish cemeteries, of the Podgórze community since 1887 and of the Kraków community since 1932, dug up and levelled by the prisoners for the camp"}
+    - {value: forced labour camp, from: "1942-10", until: "1944-01", source: "https://plaszow.org/en/history-of-the-camp", note: "a German Nazi camp in occupied Poland, for the Jews of the Kraków ghetto, and from July 1943 with a part for Poles"}
+    - {value: concentration camp, from: "1944-01-10", until: "1945-01-14", source: "https://plaszow.org/o-muzeum/faq", note: "German Nazi, until the last 600 or so prisoners were marched off to Auschwitz"}
+    - {value: memorial, from: "1964", source: "https://pl.wikipedia.org/wiki/Pomnik_Ofiar_Faszyzmu_w_Krakowie", note: "with its own museum, an institution of the city, since 1 January 2021"}
+  commemorates: {value: Q2763, source: "https://plaszow.org/en/history-of-the-camp", note: "the Holocaust: most of the camp's prisoners were Jews. Poles and Roma were held here too"}
+  access: {value: open, source: "https://plaszow.org/miejsce-pamieci/upamietnienie", note: "free and with no ticket, at any hour, from Swoszowicka or Jerozolimska Street; the way through the open-air show takes about an hour (December 2026). Visitors keep silence, stay on the paths and hold dogs on a lead; sport is not allowed"}
+  visible: something
+  website: "https://plaszow.org/en"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kraków-Płaszów_concentration_camp"
+  picture: "Płaszów Monument in Kraków (2007)b.jpg"
+kinds:
+  historical-sites: {}
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://plaszow.org/en/history-of-the-camp"
+  - "https://plaszow.org/o-muzeum/faq"
+  - "https://plaszow.org/miejsce-pamieci/upamietnienie"
+  - "https://plaszow.org/wystawy/kl-plaszow-miejsce-po-miejsce-bez"
+  - "https://plaszow.org/dla-zwiedzajacych/zasady-zwiedzania"
+  - "https://plaszow.org/o-muzeum/budowa-muzeum"
+  - "https://plaszow.org/wydarzenia/konferencja-prasowa-w-muzeum-kl-plaszow"
+  - "https://plaszow.org/aktualnosc/umowa-na-realizacje-nowej-wystawy-stalej-podpisana"
+  - "https://plaszow.org/aktualnosc/prace-adaptacyjne-w-szarym-domu-postepy"
+  - "https://pl.wikipedia.org/wiki/Pomnik_Ofiar_Faszyzmu_w_Krakowie"
+  - "https://en.wikipedia.org/wiki/Kraków-Płaszów_concentration_camp"
+  - "https://pl.wikipedia.org/wiki/Plaszow"
+  - "https://de.wikipedia.org/wiki/KZ_Plaszow"
+  - "https://pl.wikipedia.org/wiki/Podgórze_(Kraków)"
+  - "https://krakow.travel/en/22735-krakow-liban-quarry"
+unmodelled:
+  - fact: "The Memorial building of the KL Plaszow Museum in Kraków, on Kamieńskiego Street, is finished but not yet open in December 2026: its lasting show is being made and the opening is planned for early 2027"
+    class: part-state
+    missing: "the state of one part of a place, not yet open"
+  - fact: "The Grey House at 3 Jerozolimska Street in the former camp at Płaszów is under works in December 2026, to be a part of the museum"
+    class: part-state
+    missing: "the state of one part of a place, under works"
+notes: |
+  The ground of a German Nazi camp in occupied Poland, set up on two Jewish cemeteries in October 1942. Little is seen of it: grass and scrub, the
+  camp's roads, a wall of its bakery and a path laid with pieces of Jewish gravestones. The museum estimates that about 35,000 people were held here
+  in all, and that 5,000 to 6,000 were murdered; it can only estimate, since the camp's papers were destroyed. Others count otherwise: about 40,000
+  held in the Polish article, about 8,000 murdered in the German one, and 80,000 dead in the Polish article on Podgórze, which no other page has. In
+  the middle of 1944 more than 20,000 were held at once.
+  Jews of Kraków's ghetto were sent here when the Germans cleared it in March 1943, and later Jews from other towns, with Poles and Roma. In 1944 Jews
+  from Hungary passed through on the way to Auschwitz. The prisoners worked in two quarries and in workshops, and some in factories outside, Oskar
+  Schindler's among them. The Germans shot people in three places, two of them old Austrian earthworks; the monument of 1964, five figures bowed under
+  a block of stone, stands on one, and a cross on the other. The Gestapo also brought prisoners from the city's prisons to be shot here.
+  The commandant Amon Göth was hanged in Kraków on 13 September 1946. The Red Army held the ground from 19 January 1945 to the end of that year. A
+  plaque of 2000 behind the monument remembers the Jewish women from Hungary who were sent on to Auschwitz and murdered.
+  The dead lie in the ground, so the rules ask visitors to behave as in a cemetery. The camp of Schindler's List was a set in the Liban Quarry close
+  by.

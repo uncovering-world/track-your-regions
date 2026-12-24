@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kazimierz
+ids: {wikidata: Q93706}
+statements:
+  name: Kazimierz
+  shape: area
+  location: {lat: 50.05167, lon: 19.94472}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: historic-centre-of-krakow, source: "https://en.wikipedia.org/wiki/Kazimierz", note: "part of the World Heritage property, as its infobox has it"}
+  founded: {from: "1335", source: "https://pl.wikipedia.org/wiki/Kazimierz_(Kraków)", note: "the charter of King Casimir III the Great, of 27 February; the English article has 27 March"}
+  construction:
+    - {from: "1362", until: "", source: "https://en.wikipedia.org/wiki/Kazimierz", note: "the town walls, which the king ordered in 1362"}
+    - {until: "1553", source: "https://en.wikipedia.org/wiki/Kazimierz", note: "the inner walls of the Jewish town"}
+    - {until: "1608", source: "https://en.wikipedia.org/wiki/Kazimierz", note: "the walls of the Jewish town moved out"}
+    - {from: "1878", until: "1880", source: "https://de.wikipedia.org/wiki/Kazimierz", note: "the old arm of the Vistula filled in, now Dietla Street"}
+  access: {value: open, source: judgement, note: "streets, open at any time"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kazimierz"
+  picture: "Kazimierz (view from S), Krakow, Poland.jpg"
+  outline: {osm: relation/3228454}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kazimierz"
+  - "https://pl.wikipedia.org/wiki/Kazimierz_(Kraków)"
+  - "https://de.wikipedia.org/wiki/Kazimierz"
+  - "https://pl.wikipedia.org/wiki/Plac_Wolnica_w_Krakowie"
+  - "https://krakow.travel/en/wycieczki/22736"
+  - "https://krakow.travel/en/22733-krakow-jozefa-12"
+unmodelled: []
+notes: |
+  A town of its own from 1335 to about 1800, on an island between the Vistula and an arm of it that is now a broad street. Two great
+  churches, Corpus Christi and St Catherine's, were begun soon after. The market place was almost as large as Kraków's, and Wolnica Square, with the
+  old town hall, is what is left of it. A fountain there with Bronisław Chromy's Three Musicians is of 1970.
+  In 1495 King Jan Olbracht ordered the Jews of Kraków to move here. The Jewish town round Szeroka Street had walls of its own and became the
+  spiritual and cultural centre of Polish Jews. The walls came down in 1822, and the richer families moved out; about 120 synagogues and houses of
+  prayer stood in Kraków in the 1930s.
+  In March 1941 the Germans drove the Jews from here over the river to the ghetto in Podgórze, and murdered most of them later. On 11 August 1945 a
+  Polish mob attacked Jews who had come back and set the Kupa Synagogue on fire. The quarter was run down for decades. Since the 1990s its old
+  buildings have been restored, and restaurants, bars and bookshops with Jewish themes have opened.
+  Steven Spielberg shot much of Schindler's List here in 1993, though little of the story happened in Kazimierz: Szeroka Street stood in for the
+  ghetto's square, and Germans drive people from their homes in the courtyard of 12 Józefa Street.

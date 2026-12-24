@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: john-paul-ii-sanctuary
+ids: {wikidata: Q9186292}
+statements:
+  name: Saint John Paul II Sanctuary
+  alias: [Sanktuarium św. Jana Pawła II, Kościół św. Jana Pawła II, "John Paul II Centre \"Have No Fear!\"", "Centrum Jana Pawła II \"Nie lękajcie się!\""]
+  shape: area
+  location: {lat: 50.013485, lon: 19.93645}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Totus Tuus 32, 30-610 Kraków"
+  stood: {from: "2011-06-11", source: "https://sjanpawel2.pl/historia-budowy/", note: "the lower church, blessed that day; the upper one was blessed on 23 June 2013"}
+  construction:
+    - {from: "2008-10-11", until: "2013-06-23", source: "https://sjanpawel2.pl/historia-budowy/", note: "the church on its two levels"}
+    - {until: "2013-08", source: "https://sjanpawel2.pl/historia-budowy/", note: "the bronze doors of the upper church"}
+    - {until: "2016-04-02", source: "https://sjanpawel2.pl/wieza-widokowa/", note: "the Fatima Tower, 68 m high, opened that day after a year and a half of work"}
+    - {until: "2016-06-12", source: "https://sjanpawel2.pl/historia-budowy/", note: "the bronze statue of John Paul II in the square before the church, 3.5 m high, blessed that day"}
+    - {until: "2019-07", source: "https://sjanpawel2.pl/historia-budowy/", note: "the mosaics; those of the three chapels behind the choir were done by June, and one of the lower church was blessed on 1 July"}
+  maker:
+    - {value: Andrzej Mikulski, role: architect, source: "https://sjanpawel2.pl/projekt-architektoniczny/"}
+    - {value: Marko Ivan Rupnik, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_św._Jana_Pawła_II_w_Krakowie", note: "the mosaics of the upper church"}
+    - {value: Albano Poli, role: artist, source: "https://sjanpawel2.pl/historia-budowy/", note: "mosaics of the lower church"}
+    - {value: Władysław Dudek, role: artist, source: "https://sjanpawel2.pl/historia-budowy/", note: "the statue in the square"}
+  use:
+    - {value: church, from: "2011-06-11", source: "https://sjanpawel2.pl/historia-budowy/", note: "a shrine from that day; the upper church was consecrated on 16 October 2016"}
+    - {value: museum, from: "2013-06-23", source: "https://sjanpawel2.pl/historia-budowy/", note: "of John Paul II, beside the church; its show Our Pope opened on 16 October 2018"}
+  dedicated_to: [Q989]
+  access: {value: open, source: "https://sjanpawel2.pl/godziny-otwarcia/", note: "daily 7:30-19:00, on Sundays and feasts to 21:00 by the foot of the same page. The museum beside it daily 9:00-17:00, one show 20 złoty (PLN), 15 reduced, 30 a family, two shows 25, 20 and 35, three 35, 25 and 45; reduced for those to 18, students to 26, pensioners and groups of more than 10 (December 2026)"}
+  visible: something
+  website: "https://sjanpawel2.pl/"
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Kościół_św._Jana_Pawła_II_w_Krakowie"
+  picture: "Centrum Jana Pawła II „Nie lękajcie się” 2.jpg"
+  outline: {osm: way/208714686}
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://pl.wikipedia.org/wiki/Kościół_św._Jana_Pawła_II_w_Krakowie"
+  - "https://pl.wikipedia.org/wiki/Centrum_Jana_Pawła_II_„Nie_lękajcie_się”"
+  - "https://sjanpawel2.pl/historia-budowy/"
+  - "https://sjanpawel2.pl/godziny-otwarcia/"
+  - "https://sjanpawel2.pl/wieza-widokowa/"
+  - "https://sjanpawel2.pl/projekt-architektoniczny/"
+  - "https://mjanpawel2.pl/muzeum/"
+  - "https://mjanpawel2.pl/cennik/"
+  - "https://mjanpawel2.pl/godziny-otwarcia/"
+unmodelled:
+  - fact: "The Fatima Tower of the Saint John Paul II Sanctuary in Kraków is open in winter only to groups of more than ten who have booked, daily 9:00-17:00, for 5 złoty"
+    class: part-state
+    missing: "a season and a rule of access of one part of a place"
+  - fact: "Cardinals Andrzej Maria Deskur (2011) and Stanisław Nagy (2013) are buried in the lower church of the Saint John Paul II Sanctuary in Kraków"
+    class: person-tie
+    missing: "a person's burial in a church, with the year"
+notes: |
+  A brick church of eight sides after the Byzantine churches of Ravenna, built as the nation's thanks for the time of John Paul II as pope. A phial of
+  his blood lies in the altar of the lower church, and the stone from his first tomb in St Peter's in a chapel. In the upper church, bright with
+  mosaics, is the cassock he wore when he was shot on 13 May 1981.
+  It stands on the "White Seas", the waste ground of the Solvay works, where Karol Wojtyła worked in the war. Pope Benedict XVI blessed its foundation
+  stone in Kraków on 27 May 2006, and Pope Francis said mass here on 30 July 2016. A glazed platform about 50 m up the tower is reached by 272 steps
+  or a lift. The museum shows gifts the pope was given on his travels and a copy of the Shroud of Turin.
+  No page read says how one is to dress. A footbridge, the Bridge of Mercy, blessed on 14 July 2016, leads to the Divine Mercy Sanctuary, which has a
+  taller tower of its own.

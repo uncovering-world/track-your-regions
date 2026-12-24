@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zablocie
+ids: {wikidata: Q9385548}
+statements:
+  name: Zabłocie
+  shape: area
+  location: {lat: 50.048333, lon: 19.965556}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: podgorze, source: "https://pl.wikipedia.org/wiki/Zabłocie_(Kraków)", note: "the eastern part of the town of Podgórze since 1784"}
+  construction:
+    - {from: "1890~", until: "193X", source: "https://pl.wikipedia.org/wiki/Zabłocie_(Kraków)", note: "the works: wire and iron, soap, spirits, glass, matches, enamelware"}
+    - {from: "2013", until: "2019", source: "https://pl.wikipedia.org/wiki/Zabłocie_(Kraków)", note: "the housing estates Pasaż Podgórski and Zabłocie Concept House, with more than 700 flats"}
+  access: {value: open, source: judgement, note: "streets, open at any time"}
+  visible: something
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Zabłocie_(Kraków)"
+  picture: "Zabłocie, pejzaż przemysłowy, fot Rafał Sosin.jpg"
+  outline: {osm: relation/14476544}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://pl.wikipedia.org/wiki/Zabłocie_(Kraków)"
+unmodelled: []
+notes: |
+  The old factory quarter of Podgórze, between the river and the railway. The name means "behind the mud" and is first found in 1334, for a royal
+  wood. Salt from Wieliczka was stored and shipped here, and works came at the turn of the 19th and 20th centuries. The goods station Podgórze-Wisła
+  opened in 1911.
+  In the German occupation, from 1942, the works were made to run on the forced labour of prisoners: first people led here in groups from the ghetto,
+  then prisoners of Płaszów, held from May 1943 in a branch of the camp among the factories, Oskar Schindler's among them.
+  Many state firms closed in and after 1989, and the quarter was run down. Its renewal has gone on since the end of the 1990s, by a programme of the
+  city since 2006; the Kotlarski Bridge has joined it to Grzegórzki since 2001. Schindler's Factory and MOCAK stand side by side on Lipowa Street.

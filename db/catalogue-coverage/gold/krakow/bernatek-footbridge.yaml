@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bernatek-footbridge
+ids: {wikidata: Q11752074}
+statements:
+  name: Father Bernatek Footbridge
+  alias: [Bernatek Footbridge, Kładka Ojca Bernatka, Kładka Bernatka]
+  shape: point
+  location: {lat: 50.0465, lon: 19.9476}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  stood: {from: "2010-09-30", source: "https://pl.wikipedia.org/wiki/Kładka_Ojca_Bernatka", note: "the day it was opened"}
+  construction: {from: "2009", until: "2010", source: "https://pl.wikipedia.org/wiki/Kładka_Ojca_Bernatka", note: "built on the bank and swung over the river with barges and cranes on 19 June 2010"}
+  maker:
+    - {value: Andrzej Getter, role: architect, source: "https://pl.wikipedia.org/wiki/Kładka_Ojca_Bernatka", note: "his studio"}
+    - {value: Jerzy Kędziora, role: artist, source: "https://pl.wikipedia.org/wiki/Kładka_Ojca_Bernatka", note: "the balancing figures, Between Heaven and Earth"}
+  use: {value: footbridge, from: "2010-09-30", source: "https://pl.wikipedia.org/wiki/Kładka_Ojca_Bernatka", note: "and for bicycles"}
+  access: {value: open, source: judgement, note: "a public bridge, for people on foot and on bicycles"}
+  visible: something
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Kładka_Ojca_Bernatka"
+  picture: "Bernatek footbridge (view from E), Krakow, Poland.jpg"
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - "https://pl.wikipedia.org/wiki/Kładka_Ojca_Bernatka"
+unmodelled: []
+notes: |
+  A steel arch of 145 m over the Vistula between Kazimierz and Podgórze, on the abutments of the old Podgórski Bridge. Two decks of some 130 m hang
+  from it, one for those on foot and one for bicycles. Balancing figures by Jerzy Kędziora hang over it. Couples leave padlocks on the railings. It
+  bears the name of Laetus Bernatek, a friar who had the hospital of the Brothers Hospitallers in Kraków built at the turn of the 19th and 20th
+  centuries. It cost 38 million złoty, 15 million of them from the European Union. The bridge brought life to the streets that lead to it on both
+  banks, and some feared that it would turn Podgórze into a quarter for visitors and the well-off.

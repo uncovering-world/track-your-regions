@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ghetto-wall-lwowska
+ids: {wikidata: Q104643626}
+statements:
+  name: Ghetto wall fragment on Lwowska Street
+  alias: [Fragment muru getta przy ulicy Lwowskiej]
+  shape: point
+  location: {lat: 50.044665, lon: 19.957549}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: podgorze, source: "https://pl.wikipedia.org/wiki/Fragmenty_muru_getta_w_Krakowie", note: "between the houses of 25-29 Lwowska Street"}
+  stood: {from: "1941", source: "https://pl.wikipedia.org/wiki/Fragmenty_muru_getta_w_Krakowie"}
+  construction: {from: "1941-04", until: "", source: "https://pl.wikipedia.org/wiki/Fragmenty_muru_getta_w_Krakowie"}
+  use: {value: ghetto wall, from: "1941", until: "1943-03", source: "https://pl.wikipedia.org/wiki/Fragmenty_muru_getta_w_Krakowie", note: "the ghetto was cleared on 13 and 14 March 1943, and most of the wall was taken down"}
+  commemorates: {value: Q2763, source: "https://pl.wikipedia.org/wiki/Fragmenty_muru_getta_w_Krakowie", note: "a plaque on it, in Polish and Yiddish, remembers the Jews shut in behind it"}
+  access: {value: open, source: judgement, note: "seen from the street at any time"}
+  visible: something
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Fragmenty_muru_getta_w_Krakowie"
+  picture: "Ghetto wall. Lwowska Street in Kraków 2014 bk1.jpg"
+kinds:
+  historical-sites: {}
+sources:
+  - "https://pl.wikipedia.org/wiki/Fragmenty_muru_getta_w_Krakowie"
+  - "https://pl.wikipedia.org/wiki/Getto_krakowskie"
+  - "https://en.wikipedia.org/wiki/Kraków_Ghetto"
+unmodelled: []
+notes: |
+  A piece of the high wall the German occupiers had put round the ghetto of Kraków. Its top is a row of half circles, in the shape of Jewish
+  gravestones. By the Polish article Polish masons built the wall; by the English one Jews were forced to.
+  More than 15,000 people were shut in behind it in March 1941, and about 20,000 later. An order of Governor Hans Frank of 15 October 1941
+  set death as the penalty for a Jew who left without a pass, and for a Pole who helped one.
+  With another piece behind 62 Limanowskiego Street, some 50 m of the wall are left. They were conserved in 2000, 2013 and 2021.

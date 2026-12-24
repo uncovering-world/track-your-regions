@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ghetto-heroes-square
+ids: {wikidata: [Q11819019, Q134445262]}
+statements:
+  name: Ghetto Heroes Square
+  alias: [Plac Bohaterów Getta, Plac Zgody, Mały Rynek]
+  shape: point
+  location: {lat: 50.0467, lon: 19.9542}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: podgorze, source: "https://pl.wikipedia.org/wiki/Plac_Bohaterów_Getta_w_Krakowie"}
+  stood: {from: "18XX", source: "https://pl.wikipedia.org/wiki/Plac_Bohaterów_Getta_w_Krakowie", note: "its outline is seen on the land plans of the first half of the century"}
+  construction:
+    - {from: "1930", until: "1931", source: "https://pl.wikipedia.org/wiki/Plac_Bohaterów_Getta_w_Krakowie", note: "the bus station"}
+    - {until: "2005", source: "https://pl.wikipedia.org/wiki/Plac_Bohaterów_Getta_w_Krakowie", note: "the square made anew: the bus station taken down and built again, and the memorial set up"}
+  maker:
+    - {value: Adolf Siódmak, role: architect, source: "https://pl.wikipedia.org/wiki/Plac_Bohaterów_Getta_w_Krakowie", note: "the bus station"}
+    - {value: Piotr Lewicki, role: architect, source: "https://pl.wikipedia.org/wiki/Pomnik_na_Placu_Bohaterów_Getta_w_Krakowie", note: "the memorial"}
+    - {value: Kazimierz Łatak, role: architect, source: "https://pl.wikipedia.org/wiki/Pomnik_na_Placu_Bohaterów_Getta_w_Krakowie", note: "the memorial"}
+  use:
+    - {value: riding school, until: "187X", source: "https://pl.wikipedia.org/wiki/Plac_Bohaterów_Getta_w_Krakowie", note: "of the uhlans quartered nearby; probably gone by the end of the decade"}
+    - {value: market, from: "188X", until: "", source: "https://pl.wikipedia.org/wiki/Plac_Bohaterów_Getta_w_Krakowie", note: "pigs at first, then cattle"}
+    - {value: bus station, from: "1930", until: "1939", source: "https://pl.wikipedia.org/wiki/Plac_Bohaterów_Getta_w_Krakowie", note: "its house held a post of the Polish police in the ghetto's time"}
+    - {value: assembly point for deportations, from: "1942", until: "1943", source: "https://pl.wikipedia.org/wiki/Plac_Bohaterów_Getta_w_Krakowie", note: "of the ghetto's people, before the Germans sent them to the camps"}
+    - {value: memorial, from: "2005", source: "https://pl.wikipedia.org/wiki/Pomnik_na_Placu_Bohaterów_Getta_w_Krakowie"}
+  commemorates: {value: Q2763, source: "https://pl.wikipedia.org/wiki/Pomnik_na_Placu_Bohaterów_Getta_w_Krakowie", note: "the Holocaust: the people of the Kraków ghetto"}
+  access: {value: open, source: judgement, note: "a square, open at any time"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bohaterów_Getta_Square"
+  picture: "Ghetto Heroes Square IMG 7544.jpg"
+kinds:
+  squares-and-streets: {type: square}
+  monuments-and-memorials: {type: memorial}
+  historical-sites: {}
+sources:
+  - "https://pl.wikipedia.org/wiki/Plac_Bohaterów_Getta_w_Krakowie"
+  - "https://pl.wikipedia.org/wiki/Pomnik_na_Placu_Bohaterów_Getta_w_Krakowie"
+  - "https://pl.wikipedia.org/wiki/Getto_krakowskie"
+unmodelled: []
+notes: |
+  Seventy empty chairs stand on the grey stones of the square, 43 of them, and at the tram stops beside it. They remember what Tadeusz Pankiewicz saw
+  from his pharmacy when the ghetto had been emptied: the furniture and the goods its people had been made to leave lying in the square. Thirty-three
+  of them, 150 cm high, are all of metal, an alloy of bronze; the other 37 are 120 cm high and made with rough boards by the article. People sit on
+  them to rest.
+  From March 1941 to March 1943 this was the middle of the ghetto, then called Plac Zgody, and one of its gates stood here. The Germans gathered the
+  Jews on the square before each deportation. By the Polish article they shot at least 111 people here at the first selection, on 4 June 1942. The
+  last selection was held here on 13 March 1943, when the ghetto was cleared; the dead were buried in a mass grave in the camp at Płaszów.
+  The square was called Mały Rynek from about 1880 and Plac Zgody from 1917; it got its present name in 1948. The Eagle Pharmacy is at no. 18.

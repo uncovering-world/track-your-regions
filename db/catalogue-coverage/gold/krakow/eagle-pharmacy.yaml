@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: eagle-pharmacy
+ids: {wikidata: Q5101454}
+statements:
+  name: Eagle Pharmacy
+  alias: [Apteka pod Orłem, Pharmacy under the Eagle]
+  shape: point
+  location: {lat: 50.0462, lon: 19.9543}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "plac Bohaterów Getta 18, 30-547 Kraków"
+  within: {value: ghetto-heroes-square, source: "https://pl.wikipedia.org/wiki/Apteka_Pod_Orłem_w_Krakowie", note: "18 Bohaterów Getta Square, at the corner of Targowa Street"}
+  founded: {from: "1983-04-22", source: "https://pl.wikipedia.org/wiki/Apteka_Pod_Orłem_w_Krakowie", note: "the day the museum opened; the pharmacy was founded in 1909, by the English article in 1910"}
+  stood: true
+  use:
+    - {value: pharmacy, from: "1909", until: "1967-04", source: "https://pl.wikipedia.org/wiki/Apteka_Pod_Orłem_w_Krakowie", note: "founded by Józef Pankiewicz, nationalised in 1951, and moved to no. 11 on the square in 1967"}
+    - {value: bar, from: "1967", until: "1981", source: "https://pl.wikipedia.org/wiki/Apteka_Pod_Orłem_w_Krakowie"}
+    - {value: museum, from: "1983-04-22", source: "https://pl.wikipedia.org/wiki/Apteka_Pod_Orłem_w_Krakowie", note: "a branch of the Museum of Kraków since 2003, with the present show since 2013"}
+  access: {value: open, source: "https://muzeumkrakowa.pl/en/branches/eagle-pharmacy", note: "Wednesday to Sunday 9:00-17:00; 22 złoty (PLN), 16 reduced, 44 a family, free on Wednesdays (December 2026), and the same from 1 March 2027. A ticket of Schindler's Factory lets one in within 7 days"}
+  season_rule: {value: "Closed on Mondays and Tuesdays, on 24, 25, 26 and 31 December and on 1 and 6 January", source: "https://muzeumkrakowa.pl/en/branches/eagle-pharmacy", note: "and on 28 and 29 March 2027; on 27 March 10:00-14:00"}
+  visible: something
+  website: "https://muzeumkrakowa.pl/en/branches/eagle-pharmacy"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Eagle_Pharmacy"
+  picture: "Pharmacy Pod Orlem (under the Eagle), 18 Bohaterow Getta (Ghetto Heroes) square, Podgórze, Krakow, Poland.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://pl.wikipedia.org/wiki/Apteka_Pod_Orłem_w_Krakowie"
+  - "https://en.wikipedia.org/wiki/Eagle_Pharmacy"
+  - "https://pl.wikipedia.org/wiki/Plac_Bohaterów_Getta_w_Krakowie"
+  - "https://muzeumkrakowa.pl/en/branches/eagle-pharmacy"
+  - "https://muzeumkrakowa.pl/oddzialy/apteka-pod-orlem"
+  - "https://muzeumkrakowa.pl/aktualnosci/planowana-zmiana-cennikow-biletow-na-wystawach-stalych-w-oddzialach-muzeum-krakowa"
+unmodelled:
+  - fact: "Tadeusz Pankiewicz worked in the Eagle Pharmacy in Kraków from 1930 to 1953, was its manager from 1934, and lived in it through the ghetto's time, from 1941 to 1943"
+    class: person-tie
+    missing: "a person's life and work in a place kept as a museum of the ghetto, with the years"
+notes: |
+  The one pharmacy inside the Kraków ghetto. Tadeusz Pankiewicz, a Pole, had the Germans' leave to keep it open and was the only Pole to live there.
+  He and three women who worked with him, Irena Droździkowska, Aurelia Danek and Helena Krywaniuk, gave medicine and shelter, brought food and letters
+  through the wall, and hid Torah scrolls. The ghetto's doctors, artists and scholars met here at night.
+  Pankiewicz wrote a book about what he saw from its windows. The museum's show is called
+  Tadeusz Pankiewicz's Pharmacy in the Kraków Ghetto.
+  No page read says when the corner house itself was built.

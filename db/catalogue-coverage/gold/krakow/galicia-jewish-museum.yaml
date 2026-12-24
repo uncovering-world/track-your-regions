@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: galicia-jewish-museum
+ids: {wikidata: Q326670}
+statements:
+  name: Galicia Jewish Museum
+  alias: [Żydowskie Muzeum Galicja]
+  shape: point
+  location: {lat: 50.050839, lon: 19.949647}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Dajwór 18, 31-052 Kraków"
+  within: {value: kazimierz, source: "https://en.wikipedia.org/wiki/Galicia_Jewish_Museum", note: "18 Dajwór Street"}
+  founded: {from: "2004-04", source: "https://galiciajewishmuseum.org/en/museum/", note: "the Polish article has the opening on 27 June 2004"}
+  stood: true
+  use:
+    - {value: mill, until: "", source: "https://galiciajewishmuseum.org/en/museum/", note: "before the war; a Jewish furniture factory by the Polish article"}
+    - {value: museum, from: "2004", source: "https://galiciajewishmuseum.org/en/museum/"}
+  access: {value: open, source: "https://galiciajewishmuseum.org/en/visit/practical-information/", note: "daily 10:00-18:00; 35 złoty (PLN), 25 for seniors and students, 55 a family, free for children to 6; dogs may come in (December 2026). On 26 December and 1 January 12:00-18:00, on 31 December 10:00-15:00"}
+  season_rule: {value: "Closed on 24 and 25 December", source: "https://galiciajewishmuseum.org/en/holiday-opening-hours-2/"}
+  visible: something
+  website: "https://galiciajewishmuseum.org/en/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Galicia_Jewish_Museum"
+  picture: "Galicia Jewish Museum, 18 Dajwór Street, Kazimierz, Kraków, Poland.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Galicia_Jewish_Museum"
+  - "https://pl.wikipedia.org/wiki/Żydowskie_Muzeum_Galicja_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Jüdisches_Museum_Galizien"
+  - "https://galiciajewishmuseum.org/en/visit/practical-information/"
+  - "https://galiciajewishmuseum.org/en/holiday-opening-hours-2/"
+  - "https://galiciajewishmuseum.org/en/museum/"
+  - "https://galiciajewishmuseum.org/en/"
+unmodelled: []
+notes: |
+  A show of 140 large colour photographs of what is left of Jewish life in the towns and villages of Polish Galicia. The British photographer Chris
+  Schwarz took them over some twelve years with the scholar Jonathan Webber, for whose research they were meant, and founded the museum to show them;
+  the show is called Traces of Memory. He died in 2007. Other shows change through the year; one lasting room is for children.
+  The museum remembers the victims of the Holocaust and tells of those who saved Jews. It has a bookshop and a café, runs walks through Kazimierz and
+  holds meetings with witnesses of the war.
+  No page read dates the building.

@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-catherines-church
+ids: {wikidata: Q11746976}
+statements:
+  name: St. Catherine's Church
+  alias: [Church of St. Catherine of Alexandria and St. Margaret, Augustinian Church, Kościół św. Katarzyny Aleksandryjskiej i św. Małgorzaty]
+  shape: point
+  location: {lat: 50.0494, lon: 19.9411}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  address: "ul. Augustiańska 7, 31-064 Kraków"
+  within: {value: kazimierz, source: "https://en.wikipedia.org/wiki/Church_of_St._Catherine_of_Alexandria_and_St._Margaret,_Kraków", note: "on Augustiańska Street"}
+  stood: {from: "1378", source: "https://pl.wikipedia.org/wiki/Kościół_św._Katarzyny_Aleksandryjskiej_i_św._Małgorzaty_w_Krakowie", note: "the chancel, consecrated that year; the nave was finished for the most part in 1426"}
+  construction:
+    - {from: "1342", until: "1378", source: "https://pl.wikipedia.org/wiki/Kościół_św._Katarzyny_Aleksandryjskiej_i_św._Małgorzaty_w_Krakowie", note: "the monastery's east wing with the chapels of St Thomas and St Dorothy, and the chancel"}
+    - {until: "1426", source: "https://pl.wikipedia.org/wiki/Kościół_św._Katarzyny_Aleksandryjskiej_i_św._Małgorzaty_w_Krakowie", note: "the nave, planned longer than it was built"}
+    - {from: "1402~", until: "1422~", source: "https://pl.wikipedia.org/wiki/Kościół_św._Katarzyny_Aleksandryjskiej_i_św._Małgorzaty_w_Krakowie", note: "the chapel of St Monica at the west end, called the Hungarian chapel, paid for by Ścibor of Ściborzyce as his tomb"}
+    - {until: "1448", source: "https://pl.wikipedia.org/wiki/Kościół_św._Katarzyny_Aleksandryjskiej_i_św._Małgorzaty_w_Krakowie", note: "the south aisle and the porch with its carved stone doorways"}
+    - {until: "14XX", source: "https://pl.wikipedia.org/wiki/Kościół_św._Katarzyny_Aleksandryjskiej_i_św._Małgorzaty_w_Krakowie", note: "the bell tower, which stands by itself"}
+    - {from: "1443", until: "1505", source: "https://de.wikipedia.org/wiki/Augustinerkirche_(Krakau)", note: "the vault, built again after an earthquake brought part of the old one down in 1443; over the chancel a star vault, paid for by Jan Ligęza"}
+    - {until: "1634", source: "https://pl.wikipedia.org/wiki/Kościół_św._Katarzyny_Aleksandryjskiej_i_św._Małgorzaty_w_Krakowie", note: "the early Baroque high altar"}
+    - {until: "1728", source: "https://pl.wikipedia.org/wiki/Kościół_św._Katarzyny_Aleksandryjskiej_i_św._Małgorzaty_w_Krakowie", note: "the covered passage over Skałeczna Street to the convent of the Augustinian nuns"}
+    - {until: "1766", source: "https://pl.wikipedia.org/wiki/Kościół_św._Katarzyny_Aleksandryjskiej_i_św._Małgorzaty_w_Krakowie", note: "the chapel of Izajasz Boner"}
+    - {until: "18XX", source: "https://pl.wikipedia.org/wiki/Kościół_św._Katarzyny_Aleksandryjskiej_i_św._Małgorzaty_w_Krakowie", note: "the vault of the nave as it is now, a copy in wood of the older one"}
+  maker: {value: Andrzej Wenesta, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_św._Katarzyny_Aleksandryjskiej_i_św._Małgorzaty_w_Krakowie", note: "the painting of the high altar, of 1674 by this article; the German one gives him the altar of 1634"}
+  use:
+    - {value: church, from: "1378", until: "", source: "https://pl.wikipedia.org/wiki/Kościół_św._Katarzyny_Aleksandryjskiej_i_św._Małgorzaty_w_Krakowie", note: "of the Augustinians, until Kraków fell to the Austrians and they closed the monastery"}
+    - {value: warehouse, source: "https://pl.wikipedia.org/wiki/Kościół_św._Katarzyny_Aleksandryjskiej_i_św._Małgorzaty_w_Krakowie", note: "under the Austrians: arms first, then straw and hay"}
+    - {value: church, source: "https://pl.wikipedia.org/wiki/Kościół_św._Katarzyny_Aleksandryjskiej_i_św._Małgorzaty_w_Krakowie", note: "again, after a committee of 1833 had it renewed; a parish church since 1942"}
+    - {value: monastery, from: "1342", until: "", source: "https://pl.wikipedia.org/wiki/Kościół_św._Katarzyny_Aleksandryjskiej_i_św._Małgorzaty_w_Krakowie", note: "of the Augustinians, called from Prague by King Casimir III the Great; closed by the Austrians"}
+    - {value: monastery, from: "1814", until: "", source: "https://pl.wikipedia.org/wiki/Kościół_św._Katarzyny_Aleksandryjskiej_i_św._Małgorzaty_w_Krakowie", note: "the friars back, until the Communist state dissolved their order"}
+    - {value: monastery, from: "1993", source: "https://pl.wikipedia.org/wiki/Kościół_św._Katarzyny_Aleksandryjskiej_i_św._Małgorzaty_w_Krakowie", note: "the order set up again"}
+    - {value: student hostel, source: "https://pl.wikipedia.org/wiki/Kościół_św._Katarzyny_Aleksandryjskiej_i_św._Małgorzaty_w_Krakowie", note: "in the monastery, for a time between the two world wars"}
+  dedicated_to: [Q179718, Q297742]
+  access: {value: open, source: "https://www.kazimierz.augustianie.pl/gablota-parafialna/msze-swiete/", note: "a parish church with mass on Sundays at 9:00, 11:00, 12:15 and 18:00, on weekdays at 7:00, 8:00 and 18:00, but not at 8:00 in July and August (December 2026). Free to enter by the city's guide, which has no hours for visitors"}
+  visible: something
+  website: "https://www.kazimierz.augustianie.pl/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Church_of_St._Catherine_of_Alexandria_and_St._Margaret,_Kraków"
+  picture: "Church of St. Catherine of Alexandria and St. Margaret, 7-9 Augustiańska Street, Kazimierz, Kraków, Poland.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Church_of_St._Catherine_of_Alexandria_and_St._Margaret,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Kościół_św._Katarzyny_Aleksandryjskiej_i_św._Małgorzaty_w_Krakowie"
+  - "https://de.wikipedia.org/wiki/Augustinerkirche_(Krakau)"
+  - "https://www.kazimierz.augustianie.pl/gablota-parafialna/msze-swiete/"
+  - "https://www.kazimierz.augustianie.pl/"
+  - "https://krakow.travel/en/231-krakow-church-of-st-catherine-and-st-margaret"
+unmodelled: []
+notes: |
+  A tall Gothic church without a tower, which King Casimir III the Great gave to the Augustinians in his new town of Kazimierz, as a penance for having
+  the priest Marcin Baryczka drowned by the story the city's guide tells, and one of the best
+  works of medieval stone carving in Poland by the Polish article. It has little furniture. The tomb of Wawrzyniec Spytek Jordan, of about 1603, came
+  from the workshop of Santi Gucci. The first high altar, the Augustinian polyptych, is in the National Museum.
+  In the cloister, on the north side, are Gothic and Renaissance wall paintings. One of them, Our Lady of Consolation, is prayed to as a miraculous
+  image. The convent's nuns have prayed in St Monica's chapel since 1727.
+  The Swedes' war of the 17th century made the church a hospital. A second earthquake cracked the vault in 1786. In 1827 the Senate of the Free City
+  wanted to pull the church down. Karol Knaus and Karol Kremer led the renewal that followed. Under the German occupation nearly all the friars were
+  sent to concentration camps.
+  On the 22nd of each month roses are blessed at masses in honour of St Rita. No page read says how one is to dress, or whether the cloister is open
+  to visitors.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: szeroka-street
+ids: {wikidata: Q9366047}
+statements:
+  name: Szeroka Street
+  alias: [ulica Szeroka, Wide Street, Plac Żydowski]
+  shape: point
+  location: {lat: 50.052449, lon: 19.948204}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  within: {value: kazimierz, source: "https://en.wikipedia.org/wiki/Szeroka_Street,_Kraków", note: "the middle of its old Jewish town"}
+  stood: true
+  access: {value: open, source: judgement, note: "a street, open at any time"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Szeroka_Street,_Kraków"
+  picture: "Szeroka street, view from S, Kazimierz, Kraków, Poland.jpg"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Szeroka_Street,_Kraków"
+  - "https://pl.wikipedia.org/wiki/Ulica_Szeroka_w_Krakowie"
+  - "https://krakow.travel/en/17810-krakow-szeroka-street"
+  - "https://krakow.travel/en/wycieczki/22736"
+  - "https://jewishfestival.pl/en/blog/2026/05/10/concerts-of-the-35thjcf/"
+unmodelled:
+  - fact: "Helena Rubinstein, who made her name in cosmetics, was born at 14 Szeroka Street in Kraków"
+    class: person-tie
+    missing: "a person's birth in a house with no file of its own"
+  - fact: "The painter and printmaker Jerzy Panek lived and worked at 27 Szeroka Street in Kraków from 1962 to 2001"
+    class: person-tie
+    missing: "a person's stay and work in a house with no file of its own, with the years"
+notes: |
+  More a long square than a street, and the heart of Jewish Kazimierz. It was first the middle of a village, Bawół, which joined Kazimierz in 1340; no
+  page gives the year the street was laid out. In the later 19th century and the earlier 20th it was called the Jewish Square.
+  Four synagogues stood on it. The Old Synagogue closes its southern end and the Remuh Synagogue stands at no. 40 with its cemetery; the Popper
+  Synagogue at no. 16 is no longer one, and the one at no. 22 was lost to the war. The house at no. 6 held the great ritual bath.
+  The small green in the north, fenced with metal in the shape of seven-branched candlesticks, is probably the oldest Jewish burial ground of
+  Kazimierz. A stone there remembers the 65,000 Jews of Kraków and its surroundings whom the Germans murdered. Jan Karski sits in bronze on a bench by
+  the Remuh Synagogue. A monument before the Old Synagogue remembers 30 Poles whom the Germans shot there on 28 October 1943.
+  In Schindler's List the street plays the ghetto's Plac Zgody: the film's makers put up the wall and the gate at its narrow southern end. The great
+  closing concert of the Jewish Culture Festival has its name from the street; in 2026 it was given on Wąska Street.

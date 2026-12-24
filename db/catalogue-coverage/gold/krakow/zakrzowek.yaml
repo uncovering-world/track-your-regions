@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zakrzowek
+ids: {wikidata: Q86660117}
+statements:
+  name: Zakrzówek
+  alias: [Lake Zakrzówek, Zalew Zakrzówek, Park Zakrzówek]
+  shape: area
+  location: {lat: 50.0367546, lon: 19.9103753}
+  placed_in: Poland > Lesser Poland Voivodeship > Kraków
+  construction: {from: "2019", until: "2023", source: "https://pl.wikipedia.org/wiki/Zalew_Zakrzówek", note: "the park and its floating pools, for some 60 million złoty"}
+  use:
+    - {value: quarry, until: "1990", source: "https://pl.wikipedia.org/wiki/Zakrzówek_(Kraków)", note: "of limestone, cut here since the Middle Ages by the German article"}
+    - {value: diving centre, from: "1999", source: "https://pl.wikipedia.org/wiki/Zalew_Zakrzówek", note: "the Kraken centre, on ground lent by the city; its base was to stay until July 2019, and no page read says whether it came back"}
+    - {value: bathing place, from: "2023-06", source: "https://de.wikipedia.org/wiki/Zalew_Zakrzówek", note: "in the pools alone"}
+  access: {value: open, source: "https://zakrzowek.krakow.pl/kapielisko/regulamin", note: "swimming only in the pools of the floating piers, under lifeguards, free, Monday 14:00-19:00 and Tuesday to Sunday 8:00-19:00 in the season; the piers are open 6:00-22:00. Children under 13 come in only with an adult, and dogs not at all. No more than 600 people at once, and 300 in 2026, since the water stood low"}
+  season_rule: {value: "Bathing from 1 June to 30 September", source: "https://zakrzowek.krakow.pl/", note: "the season of 2026; it began on 27 June that year"}
+  season: {value: "open:06-01/09-30", source: "https://zakrzowek.krakow.pl/"}
+  visible: something
+  website: "https://zakrzowek.krakow.pl/"
+  wikipedia_url: "https://pl.wikipedia.org/wiki/Zalew_Zakrzówek"
+  picture: "Zakrzówek (39343814235).jpg"
+  outline: {osm: relation/7487050}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://pl.wikipedia.org/wiki/Zalew_Zakrzówek"
+  - "https://de.wikipedia.org/wiki/Zalew_Zakrzówek"
+  - "https://zakrzowek.krakow.pl/"
+  - "https://zakrzowek.krakow.pl/kapielisko/regulamin"
+  - "https://www.krakow.pl/aktualnosci/328584,202,komunikat,kapielisko_zakrzowek__otwarcie_w_najblizszy_weekend.html"
+  - "https://pl.wikipedia.org/wiki/Zakrzówek_(Kraków)"
+unmodelled:
+  - fact: "The lake of Zakrzówek in Kraków rose in an old quarry about 1990-1992, when the pumps were stopped"
+    class: first-date
+    missing: "the start of a lake, which states no stood"
+  - fact: "Karol Wojtyła, later Pope John Paul II, worked in the quarry of Zakrzówek in Kraków during the Second World War"
+    class: person-tie
+    missing: "a person's work in a place"
+notes: |
+  A clear green-blue lake up to 32 m deep between the white cliffs of an old limestone quarry. Five pools hang in it from floating wooden piers, one
+  of them 40 cm deep for children; to swim outside them is forbidden. The cliffs drop as much as 30 m to the water.
+  A granite tablet under the water remembers that Karol Wojtyła worked here. For years bathing was forbidden after many accidents, and
+  people bathed all the same, by the German article. Divers swim round a sunken car, a bus and boats.
+  The beginning of the bathing season of 2026 slipped to 27 June. No page read gives the season of 2027.
