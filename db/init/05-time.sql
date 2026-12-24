@@ -40,7 +40,8 @@
 --
 -- A closure and a season are proposed by a source and written only on a curator's word (ADR-0217
 -- decisions 9 and 13): experience_time_proposals holds what OpenStreetMap's opening_hours proposes,
--- and a curator's yes writes a closed period (place_periods) or a season (place_seasons).
+-- and a curator's yes writes a closed period (place_periods) or a season (place_seasons). A curator
+-- enters one by hand too, of the whole place or of a named part of it (#3378, ADR-0321).
 
 -- Class (a): whether date a is stated later than date b: wholly after it, or under a later year. The twin of
 -- statedAfter() (@tyr/shared/lifetime), held to it by backend/src/db/lifetimeTwin.db.test.ts. NULL
@@ -254,6 +255,25 @@ ALTER TABLE place_periods ADD CONSTRAINT place_periods_closure_why
 ALTER TABLE place_periods DROP CONSTRAINT IF EXISTS place_periods_proposal_of_closure;
 ALTER TABLE place_periods ADD CONSTRAINT place_periods_proposal_of_closure CHECK (proposal_id IS NULL OR says = 'closed');
 CREATE INDEX IF NOT EXISTS idx_place_periods_proposal ON place_periods (proposal_id) WHERE proposal_id IS NOT NULL;
+
+-- Class (a): whether a closure or a season is of the whole place (#3378, ADR-0321): it names no part.
+-- The Pyramid of Menkaure stands open while "the inside of the pyramid" is closed. The one owner of
+-- that question for both tables: a reader that asks whether the place is closed, or when it is open,
+-- asks it here (venue_closed_on() and seen_within(), 12-visits.sql; wholePlaceSql(),
+-- backend/src/db/readerPredicates.ts), so a part's closure marks no place and refuses no trip.
+CREATE OR REPLACE FUNCTION of_the_whole_place(part text) RETURNS boolean
+LANGUAGE sql IMMUTABLE AS $$
+  SELECT part IS NULL
+$$;
+COMMENT ON FUNCTION of_the_whole_place(text) IS 'Whether a closure or a season is of the whole place: it names no part (#3378, ADR-0321).';
+
+-- The part of the place a closure holds for, in a curator's words, or NULL for the whole place (#3378,
+-- ADR-0321): "the inside of the pyramid". A field of its own and no text in the reason. A closure of
+-- one kind's membership names none, and 100 characters are PART_WORDS_MAX in @tyr/shared/lifetime.
+ALTER TABLE place_periods ADD COLUMN IF NOT EXISTS part text;
+ALTER TABLE place_periods DROP CONSTRAINT IF EXISTS place_periods_part_of_closure;
+ALTER TABLE place_periods ADD CONSTRAINT place_periods_part_of_closure
+    CHECK (part IS NULL OR (says = 'closed' AND kind_id IS NULL AND btrim(part) <> '' AND char_length(part) <= 100));
 
 -- A past position (#2893, ADR-0217 decision 11, ADR-0225 decision 19): a period saying the place
 -- stood at a point it has since left (sited), with that point. The Arch of Neutrality stood in the
@@ -496,8 +516,8 @@ COMMENT ON TABLE record_listings IS 'The periods a membership, or a part''s reco
 -- A place's seasons (ADR-0217 decision 9): the months of every year in which it can be visited,
 -- from one month to another, which may wrap over the new year. Verla Groundwood and Board Mill
 -- opens from May to September. A season whose months move from year to year (shifts) reads
--- "usually". A season is written only on a curator's yes to a proposal (decision 13), whose
--- provenance it names. Writer: db/seasonWriter.ts, under the place's lock. Readers: the marks of a
+-- "usually". A season is written only on a curator's word (decision 13): a yes to a proposal, whose
+-- provenance it names, or a season they enter by hand. Writer: db/seasonWriter.ts, under the place's lock. Readers: the marks of a
 -- list's page and of the card (controllers/experience/closureMarks.ts) and the curate dialog
 -- (controllers/experience/closuresController.ts).
 CREATE TABLE IF NOT EXISTS place_seasons (
@@ -518,7 +538,13 @@ CREATE INDEX IF NOT EXISTS idx_place_seasons_of ON place_seasons (experience_id)
 CREATE INDEX IF NOT EXISTS idx_place_seasons_proposal ON place_seasons (proposal_id) WHERE proposal_id IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_place_seasons_decided_by ON place_seasons (decided_by) WHERE decided_by IS NOT NULL;
 
-COMMENT ON TABLE place_seasons IS 'A place''s seasons (#2649, ADR-0217 decision 9): the months of every year it can be visited, written on a curator''s yes to a proposal. Written by db/seasonWriter.ts alone (ADR-0069); read by controllers/experience/closureMarks.ts and controllers/experience/closuresController.ts.';
+-- The part of the place the season holds for, or NULL for the whole place (#3378, ADR-0321): the
+-- palace on Peacock Island opens from April to October and the island is open all year.
+ALTER TABLE place_seasons ADD COLUMN IF NOT EXISTS part text;
+ALTER TABLE place_seasons DROP CONSTRAINT IF EXISTS place_seasons_part_named;
+ALTER TABLE place_seasons ADD CONSTRAINT place_seasons_part_named CHECK (part IS NULL OR (btrim(part) <> '' AND char_length(part) <= 100));
+
+COMMENT ON TABLE place_seasons IS 'A place''s seasons (#2649, #3378, ADR-0217 decision 9, ADR-0321): the months of every year it, or the part of it named, can be visited, written on a curator''s word. Written by db/seasonWriter.ts alone (ADR-0069); read by controllers/experience/closureMarks.ts and controllers/experience/closuresController.ts.';
 
 -- Class (b): what a record's listing periods say of it today, the value the derivation below keeps
 -- and the refusal after it compares: 'present' where the record holds no listing or an open one,
