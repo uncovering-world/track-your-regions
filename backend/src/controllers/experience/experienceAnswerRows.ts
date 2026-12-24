@@ -19,6 +19,7 @@ import type {
 } from '../../api/responses/experiences.js';
 import type { WebsiteAddress } from '../../api/responses/website.js';
 import type { ImageCredit, ListedImageCredit } from '../../api/responses/imageCredit.js';
+import type { RegionWork } from '../../api/responses/regionWorks.js';
 import type { CommemoratedSubject, MarkedLife } from '../../api/responses/placePeople.js';
 import type { ListedKind, PlaceKind } from '../../api/responses/placeKind.js';
 import type { CheckValue } from '../../db/schema.generated.js';
@@ -593,6 +594,15 @@ export function treasureOf(row: TreasureRow): ExperienceTreasure {
     wikipedia_url: row.wikipedia_url,
     tickable: row.tickable,
   };
+}
+
+/** One work of a region, as the region's works read selects it. */
+export type RegionWorkRow = Pick<TreasureRow,
+  'id' | 'name' | 'treasure_type' | 'artists' | 'attributed_artists' | 'artists_curated' | 'made' | 'image_url' | 'image_credit' | 'image_shape' | 'wikipedia_url'>
+  & Pick<RegionWork, 'shown_at'>;
+
+export function regionWorkOf({ image_shape: shape, ...row }: RegionWorkRow): RegionWork {
+  return { ...row, image_credit: creditOf(row.image_credit), ...(shape ? { image_shape: shape } : {}) };
 }
 
 /** One find of a site, as the finds read selects it. */

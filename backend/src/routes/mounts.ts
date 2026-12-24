@@ -22,6 +22,7 @@ import { experienceTimeRoutes } from './experienceTimeRoutes.js';
 import { experiencePlacementRoutes } from './experiencePlacementRoutes.js';
 import { experiencePeopleRoutes } from './experiencePeopleRoutes.js';
 import { experienceUnplacedWorkRoutes } from './experienceUnplacedWorkRoutes.js';
+import { experienceRegionRoutes } from './experienceRegionRoutes.js';
 import { geocodeRoutes } from './geocodeRoutes.js';
 import { healthRoutes } from './healthRoutes.js';
 import { siteRoutes } from './siteRoutes.js';
@@ -46,6 +47,6 @@ export const MOUNTS: readonly Mount[] = [
   // The reads first: none of them is a route of a method and a shape a
   // curation route shares, and `routerOf` refuses any order in which one would
   // answer for another.
-  { prefix: '/api/experiences', routes: [...experienceReadRoutes, ...experienceCurationRoutes, ...experiencePartRoutes, ...experienceUnplacedWorkRoutes, ...experienceSuggestionRoutes, ...experienceEvidenceRoutes, ...experienceHistoryRoutes, ...experienceHeritageRoutes, ...experienceTimeRoutes, ...experiencePlacementRoutes, ...experiencePeopleRoutes] },
+  { prefix: '/api/experiences', routes: [...experienceReadRoutes, ...experienceRegionRoutes, ...experienceCurationRoutes, ...experiencePartRoutes, ...experienceUnplacedWorkRoutes, ...experienceSuggestionRoutes, ...experienceEvidenceRoutes, ...experienceHistoryRoutes, ...experienceHeritageRoutes, ...experienceTimeRoutes, ...experiencePlacementRoutes, ...experiencePeopleRoutes] },
   { prefix: '/api/geocode', routes: geocodeRoutes },
 ];
