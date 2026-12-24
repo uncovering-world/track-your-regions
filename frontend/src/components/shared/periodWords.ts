@@ -1,7 +1,8 @@
 /**
  * A place's periods in words (#2649): the dates the curate dialog's Dates
- * section and the held-period card print. "Built 1808", "Destroyed
- * 8 March 1966", "Rebuilt 19 August 2000"; a date the source states by its
+ * section and the held-period card print. "Built 1808", "Opened 5 July 2012"
+ * (`startWord`, `@tyr/shared/lifetime`), "Destroyed 8 March 1966", "Rebuilt
+ * 19 August 2000"; a date the source states by its
  * span reads as one ("1880s", "12th century"), an approximate one with "c.",
  * a year before the common era with "BC" and one under 1000 with "AD"; a
  * span the year does not fit reads "about" the year (`readsAbout`, all of it
@@ -11,7 +12,7 @@
  */
 
 import { madeDateWords, readsAbout, spanWords, type MadeDateSaid } from '@tyr/shared/dateWords';
-import { comparePlaceDates, ENDING_WORDS, samePlaceDate, type PlaceDate, type PlaceEnding } from '@tyr/shared/lifetime';
+import { comparePlaceDates, ENDING_WORDS, samePlaceDate, startWord, type PlaceDate, type PlaceEnding, type StartOf } from '@tyr/shared/lifetime';
 import type { HeldPeriod } from '../../api/curation';
 import { dayWords } from './DayChoice';
 
@@ -48,27 +49,27 @@ export function endingWord(ending: PlaceEnding | null): string {
   return ending ? ENDING_WORDS[ending] : 'Ended';
 }
 
-/** One line of a place's dates: what happened, and when. */
-export interface DateRow { label: string; when: string }
-
-/** Whose periods a list of lines reads: the place's standing, its standing in one kind, or an institution's founding. */
-type RowsOf = 'place' | 'kind' | 'founding';
-
-const STARTS: Record<RowsOf, readonly [string, string]> = {
-  place: ['Built', 'Rebuilt'], kind: ['Opened', 'Reopened'], founding: ['Founded', 'Founded'],
-};
+/**
+ * One line of a place's dates: what happened, and when. `starts` is, on the
+ * start of the place's own standing, the period that starts then, where a
+ * curator may say whether it is an opening (#3355): not one known to a decade
+ * or coarser, which never is.
+ */
+export interface DateRow { label: string; when: string; starts?: Period }
 
 /**
  * A place's standing periods as lines: its first start is when it was built,
- * or, for its standing in one kind (a museum in Art Museums), when it opened,
- * a later one when it was rebuilt, and each end says how it ended. An
- * institution's founding (#3105) reads as when it was founded. A date not
- * known reads as "No date"; a start not known is left out.
+ * or opened, a later one when it was rebuilt, or reopened (`startWord`), and
+ * each end says how it ended. An institution's founding (#3105) reads as when
+ * it was founded, or opened. A date not known reads as "No date"; a start not
+ * known is left out.
  */
-export function standingRows(periods: readonly Period[], of: RowsOf = 'place'): DateRow[] {
-  const [first, again] = STARTS[of];
+export function standingRows(periods: readonly Period[], of: StartOf = 'place'): DateRow[] {
   return periods.flatMap((period, index) => [
-    ...(period.from ? [{ label: index === 0 ? first : again, when: periodDateWords(period.from) }] : []),
+    ...(period.from ? [{
+      label: startWord(of, period.from, index > 0), when: periodDateWords(period.from),
+      ...(of === 'place' && period.from.span === null ? { starts: period } : {}),
+    }] : []),
     ...(period.ended ? [{ label: endingWord(period.ending), when: period.until ? periodDateWords(period.until) : 'No date' }] : []),
   ]);
 }
@@ -78,34 +79,42 @@ export function standingRows(periods: readonly Period[], of: RowsOf = 'place'): 
  * #3174), as the card's dates line and the curate dialog's Dates section
  * both read it: a first start that is the founding's says nothing more, one
  * later than the founding is when the museum came to this building
- * (`arrived`), and one earlier is its building's own date and stays a start.
+ * (`arrived`), and every one earlier is its building's own date and stays a
+ * start, of when it was built: the Albertinum, a museum founded in 1887 in an
+ * arsenal of 1563, did not open in 1563 (#3355). Two openings that may be the same day
+ * are one: a museum that opened in 1902 does not open again on 5 May 1902.
  * The Gemäldegalerie, founded in 1830 and at the Kulturforum since 1998,
  * reads "Founded in 1830. In this building since 1998."; founded in 1830 and
  * standing from 1830, it reads "Founded in 1830." alone. `stood` is the
  * standing with that first start left out.
  */
-export function besideFounding<D extends PlaceDate, P extends { from: D | null }>(
+export function besideFounding<D extends PlaceDate & { opening?: boolean }, P extends { from: D | null }>(
   founded: D | null | undefined, stood: readonly P[],
 ): { arrived: D | null; stood: readonly P[] } {
   const [first] = stood;
-  if (!founded || !first?.from) return { arrived: null, stood };
-  const arrived = comparePlaceDates(first.from, founded) > 0 ? first.from : null;
-  if (!arrived && !samePlaceDate(first.from, founded)) return { arrived: null, stood };
+  const ofBuilding = (one: P): P => (founded && one.from && comparePlaceDates(one.from, founded) < 0 ? { ...one, from: { ...one.from, opening: false } } : one);
+  const apart = { arrived: null, stood: stood.map(ofBuilding) };
+  if (!founded || !first?.from) return apart;
+  const order = comparePlaceDates(first.from, founded);
+  const arrived = order > 0 ? first.from : null;
+  const oneEvent = samePlaceDate(first.from, founded) || (first.from.opening && founded.opening && order === 0);
+  if (!arrived && !oneEvent) return apart;
   return { arrived, stood: [{ ...first, from: null }, ...stood.slice(1)] };
 }
 
 /**
  * The place's own dates as the Dates section's lines (#3174): the founding
- * of the institution it is first ("Founded 1830"), then its standing as it
- * reads beside the founding (`besideFounding`): "In this building since
- * 1998" where the museum came later, and no "Built 1830" where the standing
- * starts on the founding.
+ * of the institution it is first ("Founded 1830", "Opened 1902"), then its
+ * standing as it reads beside the founding (`besideFounding`): "In this
+ * building since 1998" where the museum came later, and no "Built 1830" where
+ * the standing starts on the founding. The founding words the start beside
+ * it, so that one is no curator's to word.
  */
 export function placeDateRows(periods: readonly Period[], founded: PeriodDate | null): DateRow[] {
   const { arrived, stood } = besideFounding(founded, periods);
   return [
-    ...(founded ? [{ label: STARTS.founding[0], when: periodDateWords(founded) }] : []),
+    ...(founded ? [{ label: startWord('founding', founded), when: periodDateWords(founded) }] : []),
     ...(arrived ? [{ label: periods[0].ended ? 'In this building from' : 'In this building since', when: periodDateWords(arrived) }] : []),
-    ...standingRows(stood),
+    ...standingRows(stood).map(({ starts, ...row }) => (starts && periods.includes(starts) ? { ...row, starts } : row)),
   ];
 }

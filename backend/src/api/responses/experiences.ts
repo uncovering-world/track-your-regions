@@ -546,8 +546,15 @@ export const RegionTailCountsResponse = z.strictObject({
 }).describe('Shadowed places in a map view, counted by kind and type without loading their cards.');
 export type RegionTailCountsResponse = z.infer<typeof RegionTailCountsResponse>;
 
+/** The day a period starts on, and whether the place opened then. */
+const StartDay = EndDay.extend({
+  opening: z.boolean().describe('Whether the start is stated as an opening (#3355): The Shard opened on 5 July 2012, and'
+    + ' Galleria Borghese in 1902. False on a start before 1700 or known to a decade or coarser. In a kind every start reads as an'
+    + ' opening, whatever this says.'),
+});
+
 const ReadPeriod = z.strictObject({
-  from: EndDay.nullable().describe('When it began, to its precision; null where that is not known.'),
+  from: StartDay.nullable().describe('When it began, to its precision; null where that is not known.'),
   ended: z.boolean(),
   until: EndDay.nullable().describe('When it ended; null on an open period and on one that ended on a day not known.'),
   ending: z.enum(PLACE_ENDINGS).nullable().describe('How a standing period ended, where its source says.'),
@@ -563,9 +570,9 @@ export const PlaceTime = z.strictObject({
   stood: z.array(ReadPeriod).describe('The periods the place itself stood, in time order (ADR-0217 decision 5).'),
   sited: z.array(z.strictObject({ period: ReadPeriod, at: z.strictObject({ longitude: z.number(), latitude: z.number() }) })).describe('The sites it stood at before today\'s, each with its days, in time order (#2893): the Arch of Neutrality in central Ashgabat until 2010.'),
   used: z.array(UsePeriod).describe('What it was used as and when, in time order (#3133): Hagia Sophia a mosque from 1453 until 1931 and since 2020; Göbekli Tepe in use until about 7000 BC.'),
-  founded: EndDay.nullable().describe(
-    'When the institution the place is was founded, wherever it stood then (#3105): the Gemäldegalerie in 1830, in the'
-    + ' Altes Museum. Null where the place is no institution, or its founding is not known.',
+  founded: StartDay.nullable().describe(
+    'When the institution the place is was founded, or opened where that is what is stated (`opening`), wherever it stood'
+    + ' then (#3105): the Gemäldegalerie in 1830, in the Altes Museum. Null where the place is no institution, or its founding is not known.',
   ),
   ruined: z.array(ReadPeriod).describe('When it stood in ruins, in time order, a condition and never an end (#3135): the Kaiser-Wilhelm-Gedächtniskirche since 1943.'),
   secular: z.array(ReadPeriod).describe('When a place of worship was not in worship, in time order, a condition and never an end (#3254): Hagia Sophia from 1935 until 2020.'),

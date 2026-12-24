@@ -16,7 +16,7 @@ import { commonsFilePage } from '@tyr/shared/pictures';
 import type {
   Experience, ExperienceDetail, NoLongerExperience, NoLongerMark, NotYetExperience, ExperienceRegionRef, ExperienceSearchResult, ExperienceTreasure, ImageCredit,
   ListedImageCredit,
-  LinkedPlace, PlaceFocus, PlaceTime, SiteFind, WorkLeft, WorkVenue,
+  LinkedPlace, PlaceFocus, SiteFind, WorkLeft, WorkVenue,
 } from '../../api/responses/experiences.js';
 import type { CommemoratedSubject, MarkedLife } from '../../api/responses/placePeople.js';
 import type { ListedKind, PlaceKind } from '../../api/responses/placeKind.js';
@@ -26,7 +26,7 @@ import { namesALife, type Commemorates } from '@tyr/shared/commemorates';
 import type { HeldLines } from '../../db/subjectWriter.js';
 import type { Maker } from '@tyr/shared/makers';
 import { nameInKind, type NamingLife } from '../../db/lifePlaceNames.js';
-import { placeTimeOf } from './placeTime.js';
+import { placeTimeOf, type StoredTime } from './placeTime.js';
 import { NO_MARKS, type PlaceMarks } from './closureMarks.js';
 
 type Membership = CheckValue<'experiences', 'source_membership'>;
@@ -370,7 +370,7 @@ export interface ExperienceDetailRow extends PlacePosition {
   lies_within: Omit<ExperienceDetail['lies_within'][number], 'may_refuse'>[];
   holds_within: ExperienceDetail['holds_within'];
   square: boolean;
-  time: PlaceTime | null;
+  time: StoredTime | null;
 }
 
 export function experienceDetailOf(

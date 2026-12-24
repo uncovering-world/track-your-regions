@@ -4,16 +4,19 @@ import { formatApproximateDate } from '../../utils/dateFormat';
 import { datesLine, datesLineParts, noLongerSectionWords, noLongerWords, conditionLabel, ruinSentence, workLeftWords } from './noLongerWords';
 
 type Day = NonNullable<NoLongerMark['until']>;
-const on = (year: number, rest: Partial<Day> = {}): Day => ({ year, month: null, day: null, span: null, circa: false, ...rest });
+type Start = NonNullable<PlaceTime['founded']>;
+const on = (year: number, rest: Partial<Start> = {}): Start => ({ year, month: null, day: null, span: null, circa: false, opening: false, ...rest });
+/** A start stated as an opening. */
+const opened = (year: number, rest: Partial<Start> = {}): Start => on(year, { opening: true, ...rest });
 const mark = (rest: Partial<NoLongerMark>): NoLongerMark =>
   ({ cause: 'place', ending: null, until: null, tickable: true, kept_outside: false, ...rest });
-const period = (from: Day | null, until: Day | null, ending: PlaceTime['stood'][number]['ending'] = null, ended = until !== null) =>
+const period = (from: Start | null, until: Day | null, ending: PlaceTime['stood'][number]['ending'] = null, ended = until !== null) =>
   ({ from, ended, until, ending });
 /** A use as the place holds it: unnamed, or named by its words and class (#3133). */
-const use = (from: Day | null, until: Day | null, what: string | null = null, ended = until !== null) =>
+const use = (from: Start | null, until: Day | null, what: string | null = null, ended = until !== null) =>
   ({ ...period(from, until, null, ended), what, useClass: what ? 'Q1' : null });
 /** A span not in worship, a condition the place holds beside its uses (#3254). */
-const span = (from: Day | null, until: Day | null, ended = until !== null) => period(from, until, null, ended);
+const span = (from: Start | null, until: Day | null, ended = until !== null) => period(from, until, null, ended);
 const noTime: PlaceTime = { stood: [], sited: [], used: [], founded: null, ruined: [], secular: [], kinds: [] };
 const kindNames = new Map([[2, 'Art Museums'], [6, 'Monuments & memorials']]);
 
@@ -249,6 +252,40 @@ describe('datesLine', () => {
     expect(datesLine(time, kindNames)).toBe('Founded in 1830.');
   });
 
+  it('says a start stated as an opening opened: The Shard, Park Güell, Galleria Nazionale delle Marche (#3355)', () => {
+    const line = (from: Start) => datesLine({ ...noTime, stood: [period(from, null)] }, kindNames);
+    expect(line(opened(2012, { month: 7, day: 5 }))).toBe(`Opened on ${formatApproximateDate({ year: 2012, month: 7, day: 5 })}.`);
+    expect(line(opened(1926))).toBe('Opened in 1926.');
+    expect(line(opened(1912))).toBe('Opened in 1912.');
+    expect(line(on(1163))).toBe('Built in 1163.');
+  });
+
+  it('says a later opening reopened, beside a building\'s own beginning and end (#3355)', () => {
+    const stood = [period(opened(1883), on(1931), 'destroyed'), period(opened(2000), null)];
+    expect(datesLine({ ...noTime, stood }, kindNames)).toBe('Opened in 1883. Destroyed in 1931. Reopened in 2000.');
+    expect(datesLine({ ...noTime, stood: [stood[0], period(on(2000), null)] }, kindNames)).toBe('Opened in 1883. Destroyed in 1931. Rebuilt in 2000.');
+  });
+
+  it('says a museum dated by its opening opened, once, whatever its standing starts on (#3355)', () => {
+    const line = (founded: Start, stands: Start) => datesLine({ ...noTime, founded, stood: [period(stands, null)] }, kindNames);
+    // Galleria Borghese, its standing read from the same opening.
+    expect(line(opened(1902), opened(1902))).toBe('Opened in 1902.');
+    // Two openings whose days may be one are one.
+    expect(line(opened(1902), opened(1902, { month: 5, day: 5 }))).toBe('Opened in 1902.');
+    // Founded and opened in one year are two events, the day of the second known.
+    expect(line(on(1902), opened(1902, { month: 5, day: 5 }))).toBe(`Founded in 1902. Opened on ${formatApproximateDate({ year: 1902, month: 5, day: 5 })}.`);
+    expect(line(opened(1830), opened(1998))).toBe('Opened in 1830. In this building since 1998.');
+  });
+
+  it('never opens a museum before it was founded: an earlier start is its building\'s (#3355)', () => {
+    // The Albertinum: an arsenal of 1563, a museum founded in 1887.
+    expect(datesLine({ ...noTime, founded: on(1887), stood: [period(opened(1563), null)] }, kindNames)).toBe('Founded in 1887. Built in 1563.');
+    // Each start of the building before the museum is its own, a later one too: a cinema rebuilt in 2000, a museum since 2010.
+    const cinema: PlaceTime = { ...noTime, founded: on(2010), stood: [period(opened(1883), on(1931), 'destroyed'), period(opened(2000), null)] };
+    expect(datesLine(cinema, kindNames)).toBe('Founded in 2010. Built in 1883. Destroyed in 1931. Rebuilt in 2000.');
+    expect(datesLine({ ...cinema, stood: [{ ...cinema.stood[0], from: null }, cinema.stood[1]] }, kindNames)).toBe('Founded in 2010. Destroyed in 1931. Rebuilt in 2000.');
+  });
+
   it('says since when a museum founded elsewhere is in its building, where its standing starts later (#3105)', () => {
     const time: PlaceTime = { ...noTime, founded: on(1830), stood: [period(on(1998), null)] };
     expect(datesLine(time, kindNames)).toBe('Founded in 1830. In this building since 1998.');
@@ -341,7 +378,7 @@ describe('workLeftWords', () => {
 describe('conditionLabel (#3135, #3254)', () => {
   const day = (year: number, rest: Partial<{ month: number; day: number; span: 'decade' | 'century' | 'millennium'; circa: boolean }> = {}) =>
     ({ year, month: rest.month ?? null, day: rest.day ?? null, span: rest.span ?? null, circa: rest.circa ?? false });
-  const line = (from: ReturnType<typeof day>) => ruinSentence({ from, ended: false, until: null, ending: null });
+  const line = (from: ReturnType<typeof day>) => ruinSentence({ from, ended: false, until: null });
 
   it('says the year a ruin began, whatever day the dates line holds', () => {
     expect(conditionLabel('ruined', { since: day(1943, { month: 11, day: 22 }) })).toBe('In ruins since 1943');

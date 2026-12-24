@@ -8,8 +8,7 @@ import { assignRegionsForExperiences } from '../services/sync/regionAssignmentSe
 import { assignExperienceToRegion } from '../controllers/experience/curationRegionController.js';
 import { readRegionList } from '../controllers/experience/experienceQueryController.js';
 import { addPart, takeOutPart } from '../controllers/experience/partRecordController.js';
-import { placeTimeOf, placeTimeSql } from '../controllers/experience/placeTime.js';
-import type { PlaceTime } from '../api/responses/experiences.js';
+import { placeTimeOf, placeTimeSql, type StoredTime } from '../controllers/experience/placeTime.js';
 
 /**
  * The schema holds a catalogue beyond a point (#2458, ADR-0217, ADR-0218,
@@ -355,7 +354,7 @@ describe('a dish placed in a region in every world view', () => {
 
 describe("the gap in the Cathedral of Christ the Saviour's lifetime", () => {
   it('holds two standing periods, the first ended by its destruction on 5 December 1931, the second open', async () => {
-    const card = await pool.query<{ time: PlaceTime }>(
+    const card = await pool.query<{ time: StoredTime }>(
       `SELECT ${placeTimeSql('e')} AS time FROM experiences e WHERE e.id = $1`, [SAVIOUR],
     );
     const { stood } = placeTimeOf(card.rows[0].time);

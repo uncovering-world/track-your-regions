@@ -72,11 +72,11 @@ async function place(id: number, name: string, source: string): Promise<void> {
   );
 }
 
-/** The place's standing periods, as a curator writes them. */
-async function standing(id: number, periods: SourcedPeriod[]): Promise<void> {
+/** The place's standing periods, or its founding, as a curator writes them. */
+async function standing(id: number, periods: SourcedPeriod[], says: 'stood' | 'founded' = 'stood'): Promise<void> {
   await inTransaction(async (client) => {
     const locked = await lockExperience(client, id);
-    await writePlacePeriods(client, locked!.lock, 'stood', periods, { sourceId: CURATOR_SOURCE_ID, decidedBy: travellerId });
+    await writePlacePeriods(client, locked!.lock, says, periods, { sourceId: CURATOR_SOURCE_ID, decidedBy: travellerId });
   });
 }
 
@@ -163,6 +163,15 @@ describe('a trip on a place is held to what stood (ADR-0224 decision 6, ADR-0225
     await tripOn(CATHEDRAL, date(1931));
     await tripOn(CATHEDRAL, date(2010));
     expect(await yearsOn(CATHEDRAL)).toEqual([2010, 1931]);
+  });
+
+  it('says a museum opened then, and that a building older than the museum was built, as the card does (#3355)', async () => {
+    const opened = (year: number) => stood({ ...on(year), property: 'P1619' }, null);
+    await standing(OPERA, [opened(1973)]);
+    await expect(tripOn(OPERA, date(1965))).rejects.toMatchObject(refusal('Sydney Opera House opened in 1973. When were you there?'));
+    // The Musée d'Orsay's case: a railway station of 1900, the museum in it founded in 1986.
+    await standing(OPERA, [opened(1986)], 'founded');
+    await expect(tripOn(OPERA, date(1965))).rejects.toMatchObject(refusal('Sydney Opera House was built in 1973. When were you there?'));
   });
 
   it('refuses the Sydney Opera House in 1965, before it was built, and a date changed to it', async () => {

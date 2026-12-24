@@ -570,7 +570,9 @@ its start and a day ahead are refused (400), and so is a use already held with t
 (409). A use names no kind, so no list moves.
 
 - The beginning is the earliest inception (`P571`) or official opening (`P1619`), so Notre-Dame's
-  reopening of 7 December 2024 never reads as its beginning (1163).
+  reopening of 7 December 2024 never reads as its beginning (1163). The start keeps the property
+  it was read from (`from_property`), and one read from an opening reads "Opened", not "Built"
+  (`isOpening`, `startWord`).
 - An item that is a designation of ground has no beginning (#2850): its inception, opening or
   start time is the day the ground was declared, not the day it began to stand. Such an item has
   a class under *protected area*, *group of protected areas*, *natural heritage*, *cultural
@@ -621,7 +623,7 @@ its start and a day ahead are refused (400), and so is a use already held with t
   states 1830, when it opened in the Altes Museum, and has stood at the Kulturforum since 1998.
   Such an item reports its beginning a second time, as a founding (`founded`, `PLACE_FOUNDED` in
   `@tyr/shared/lifetime`): one open period from that date, which the card's dates line names
-  ("Founded in 1830."). The founding also stays the start of the standing the run reads, because
+  ("Founded in 1830.", or "Opened in 1902." for Galleria Borghese, whose item states an opening). The founding also stays the start of the standing the run reads, because
   a museum was nowhere before it was founded. Neither designation rule above takes it away: a
   museum typed with a designation's class, or listed on the day it was founded, keeps its
   founding as its beginning. Tate Modern, founded in 2000, is not offered as of 1990. No item
@@ -640,7 +642,7 @@ its start and a day ahead are refused (400), and so is a use already held with t
   and the Scrovegni Chapel. A founding is gated as a use is (`listAction` in
   `lifetimeWrites.ts`). The first a source reports passes as a fill, and a curator's founding is kept.
   On a place readers see, a gated source's other founding, or one it no longer reports, is asked on
-  the dates card (`HeldPeriodCard`), whose table says "Founded". It takes no place on or off a list.
+  the dates card (`HeldPeriodCard`), whose table says "Founded" or "Opened". It takes no place on or off a list.
 
   A curator sets, changes or takes off a founding unasked from the curate dialog's Dates section
   (#3174, `FoundingEdit`): a year a museum's item misstates, or the founding of a place read as an
@@ -10882,8 +10884,24 @@ one sentence per event: "Built in 1883. Destroyed on 5 December 1931. Rebuilt on
 A museum founded elsewhere reads "Founded in 1830." (#3105): a standing that starts on the
 founding says nothing more, and one that starts later is when it came here, "Founded in 1830.
 In this building since 1998.", or "from 1998" where that building's standing ended. One that
-starts earlier is the building's own date: "Founded in 1830. Built in 1700." A ruin is one
-sentence of its own (`ruinSentence`, #3135): "In ruins since 22 November 1943.", "In ruins from
+starts earlier is the building's own date: "Founded in 1830. Built in 1700."
+
+A start is worded by one function on every surface, the card, the Dates section, the dates card of
+the review page, the form and the history (`startWord`, `@tyr/shared/lifetime`): an institution was
+founded, a building built or, a second time, rebuilt, and in a kind a place opens as what the kind
+offers. A start stated as an official opening (`P1619`, `isOpening`) says so instead (#3355):
+"Opened on 5 July 2012." for The Shard, "Opened in 1902." for Galleria Borghese, "Reopened" for a
+later one. A start known only to a decade, a century or a millennium keeps "Built" or "Founded",
+since nobody opens a citadel in a century, and so does one before 1700 (`couldOpen`): Wikidata states
+an opening of the tomb of Tughrul in 1140. Every answer that gives a start says whether it is one
+(`opening`, `withOpening`), so no screen compares a property. Beside a founding, a
+standing that starts on the same date says nothing more, and neither does one whose opening is the
+founding's to another precision (1902 and 5 May 1902); one that starts before the founding is
+the building's, "Built" whatever its property says, since no museum opens before it is founded
+(`besideFounding`). The refusal of a visit dated too early uses the same words, a start
+before the founding included: "The Shard opened on 5 July 2012. When were you there?" (`tripMisfit.ts`).
+
+A ruin is one sentence of its own (`ruinSentence`, #3135): "In ruins since 22 November 1943.", "In ruins from
 1945 until 2005.", or "In ruins." where its start is not known. The named uses (#3133) are each
 one that held at some time since `FIRST_VISIT_YEAR` (`@tyr/shared/visits`), with its true
 dates, in the kind's type word, and the place's spans not in worship (`time.secular`, #3254) among

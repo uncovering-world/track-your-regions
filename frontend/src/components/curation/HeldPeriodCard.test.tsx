@@ -168,6 +168,15 @@ describe('an institution\'s founding a source reads otherwise (#3105)', () => {
     expect(within(row).getAllByRole('cell').map((cell) => cell.textContent)).toEqual(['Founded', '1830', '1998']);
     expect(screen.queryByRole('row', { name: /Built/ })).toBeNull();
   });
+
+  it('sets an opening and a founding apart, each a fact of its own (#3355)', () => {
+    show(heldItem(308, 'Albertinum', {
+      ofMembership: false, says: 'founded', current: [open({ ...on(1563), opening: true })], proposed: [open({ ...on(1887), opening: false })],
+    }));
+    const cells = (name: RegExp) => within(screen.getByRole('row', { name })).getAllByRole('cell').map((cell) => cell.textContent);
+    expect(cells(/^Opened/)).toEqual(['Opened', '1563', 'None']);
+    expect(cells(/^Founded/)).toEqual(['Founded', 'None', '1887']);
+  });
 });
 
 describe('a gap in a place\'s standing', () => {

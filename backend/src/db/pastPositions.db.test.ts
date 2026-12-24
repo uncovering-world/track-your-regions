@@ -145,7 +145,7 @@ describe('the Arch of Neutrality, moved 7 km south in 2010 (#2893)', () => {
       `SELECT ${placeTimeSql('e')} AS time FROM experiences e WHERE e.id = $1`, [ARCH]);
     expect(placeTimeOf(rows[0].time).sited).toEqual([{
       period: {
-        from: { year: 1998, month: 12, day: 12, span: null, circa: false }, ended: true,
+        from: { year: 1998, month: 12, day: 12, span: null, circa: false, opening: false }, ended: true,
         until: { year: 2010, month: null, day: null, span: null, circa: false }, ending: null,
       },
       at: { longitude: OLD_SITE.lon, latitude: OLD_SITE.lat },

@@ -10,19 +10,20 @@
  * condition it stood in (#3135, ADR-0267): "In ruins since 22 November 1943."
  * Its uses carry what it was used as (#3133): "A mosque since 2020." A place
  * of worship not in worship is a condition too (#3254, ADR-0274): "Not in
- * worship 1935–2020."
+ * worship 1935–2020." Every start says whether it is an opening (#3355), so
+ * the card of The Shard reads "Opened on 5 July 2012."
  */
 
 import { KINDS, MEMBERSHIPS, membershipOfferedSql } from '../../db/membership.js';
 import { stoodPeriodSql } from '../../db/readDays.js';
 import type { PlaceTime } from '../../api/responses/experiences.js';
-import { PLACE_FOUNDED, PLACE_RUINED, PLACE_SECULAR, PLACE_SITED } from '@tyr/shared/lifetime';
+import { isOpening, PLACE_FOUNDED, PLACE_RUINED, PLACE_SECULAR, PLACE_SITED } from '@tyr/shared/lifetime';
 
-/** One period as `json`, over the `place_periods` alias `p`: its ends to their precision, and how it ended. */
+/** One period as `json`, over the `place_periods` alias `p`: its ends to their precision with the property each was read from, and how it ended. */
 function periodJsonSql(p: string): string {
   const end = (side: 'from' | 'until') => `CASE WHEN ${p}.${side}_year IS NULL THEN NULL ELSE json_build_object(
       'year', ${p}.${side}_year, 'month', ${p}.${side}_month, 'day', ${p}.${side}_day,
-      'span', ${p}.${side}_span, 'circa', ${p}.${side}_circa) END`;
+      'span', ${p}.${side}_span, 'circa', ${p}.${side}_circa, 'property', ${p}.${side}_property) END`;
   return `json_build_object('from', ${end('from')}, 'ended', ${p}.ended, 'until', ${end('until')}, 'ending', ${p}.ending)`;
 }
 
@@ -67,26 +68,36 @@ export function placeTimeSql(place = 'e'): string {
                 '[]'::json))`;
 }
 
-type Stored = PlaceTime['stood'][number];
-type StoredUse = PlaceTime['used'][number];
+type Read = PlaceTime['stood'][number];
+type StoredDay = NonNullable<Read['until']> & { property: string | null };
+type Stored = Omit<Read, 'from' | 'until'> & { from: StoredDay | null; until: StoredDay | null };
+type StoredUse = Stored & Pick<PlaceTime['used'][number], 'what' | 'useClass'>;
 
-/** One stored period, key by key: stored JSON reaches a reader only through the keys its schema names. */
-function periodOf(period: Stored): Stored {
-  const day = (end: Stored['from']) => (end
-    ? { year: end.year, month: end.month, day: end.day, span: end.span, circa: end.circa }
-    : null);
-  return { from: day(period.from), ended: period.ended, until: day(period.until), ending: period.ending };
+/** What `placeTimeSql` gives: the answer's lists, each day with the property it was read from. */
+export interface StoredTime {
+  stood: Stored[]; ruined: Stored[]; secular: Stored[]; used: StoredUse[]; founded: StoredDay | null;
+  sited: { period: Stored; at: PlaceTime['sited'][number]['at'] }[];
+  kinds: { kind_id: number; periods: Stored[] }[];
 }
 
+/** One stored day, key by key: stored JSON reaches a reader only through the keys its schema names. */
+const dayOf = (day: StoredDay) => ({ year: day.year, month: day.month, day: day.day, span: day.span, circa: day.circa });
+
+/** A stored start, which reads as an opening or not in place of the property it was read from. */
+const startOf = (day: StoredDay | null): Read['from'] => day && { ...dayOf(day), opening: isOpening(day) };
+
+/** One stored period as a reader reads it. */
+const periodOf = ({ from, ended, until, ending }: Stored): Read => ({ from: startOf(from), ended, until: until && dayOf(until), ending });
+
 /** The place's time as `placeTimeSql` builds it, in the answer's shape. */
-export function placeTimeOf(time: PlaceTime | null): PlaceTime {
+export function placeTimeOf(time: StoredTime | null): PlaceTime {
   return {
     stood: (time?.stood ?? []).map(periodOf),
     sited: (time?.sited ?? []).map(site => ({
       period: periodOf(site.period), at: { longitude: site.at.longitude, latitude: site.at.latitude },
     })),
-    used: (time?.used ?? []).map((use: StoredUse) => ({ ...periodOf(use), what: use.what ?? null, useClass: use.useClass ?? null })),
-    founded: time?.founded ? periodOf({ from: time.founded, ended: false, until: null, ending: null }).from : null,
+    used: (time?.used ?? []).map((use) => ({ ...periodOf(use), what: use.what ?? null, useClass: use.useClass ?? null })),
+    founded: startOf(time?.founded ?? null),
     ruined: (time?.ruined ?? []).map(periodOf),
     secular: (time?.secular ?? []).map(periodOf),
     kinds: (time?.kinds ?? []).map(kind => ({ kind_id: kind.kind_id, periods: kind.periods.map(periodOf) })),

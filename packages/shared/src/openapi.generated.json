@@ -44824,6 +44824,10 @@
               "string",
               "null"
             ]
+          },
+          "opening": {
+            "description": "On the start of a period: whether it is stated as an opening (#3355), so a founding of 1902 reads \"Opened 1902\". False on a start before 1700 or known to a decade or coarser. Not given on an end.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -46771,6 +46775,10 @@
                         },
                         "circa": {
                           "type": "boolean"
+                        },
+                        "opening": {
+                          "type": "boolean",
+                          "description": "Whether the start is stated as an opening (#3355): The Shard opened on 5 July 2012, and Galleria Borghese in 1902. False on a start before 1700 or known to a decade or coarser. In a kind every start reads as an opening, whatever this says."
                         }
                       },
                       "required": [
@@ -46778,7 +46786,8 @@
                         "month",
                         "day",
                         "span",
-                        "circa"
+                        "circa",
+                        "opening"
                       ],
                       "additionalProperties": false
                     },
@@ -46951,6 +46960,10 @@
                             },
                             "circa": {
                               "type": "boolean"
+                            },
+                            "opening": {
+                              "type": "boolean",
+                              "description": "Whether the start is stated as an opening (#3355): The Shard opened on 5 July 2012, and Galleria Borghese in 1902. False on a start before 1700 or known to a decade or coarser. In a kind every start reads as an opening, whatever this says."
                             }
                           },
                           "required": [
@@ -46958,7 +46971,8 @@
                             "month",
                             "day",
                             "span",
-                            "circa"
+                            "circa",
+                            "opening"
                           ],
                           "additionalProperties": false
                         },
@@ -47151,6 +47165,10 @@
                         },
                         "circa": {
                           "type": "boolean"
+                        },
+                        "opening": {
+                          "type": "boolean",
+                          "description": "Whether the start is stated as an opening (#3355): The Shard opened on 5 July 2012, and Galleria Borghese in 1902. False on a start before 1700 or known to a decade or coarser. In a kind every start reads as an opening, whatever this says."
                         }
                       },
                       "required": [
@@ -47158,7 +47176,8 @@
                         "month",
                         "day",
                         "span",
-                        "circa"
+                        "circa",
+                        "opening"
                       ],
                       "additionalProperties": false
                     },
@@ -47339,6 +47358,10 @@
                   },
                   "circa": {
                     "type": "boolean"
+                  },
+                  "opening": {
+                    "type": "boolean",
+                    "description": "Whether the start is stated as an opening (#3355): The Shard opened on 5 July 2012, and Galleria Borghese in 1902. False on a start before 1700 or known to a decade or coarser. In a kind every start reads as an opening, whatever this says."
                   }
                 },
                 "required": [
@@ -47346,7 +47369,8 @@
                   "month",
                   "day",
                   "span",
-                  "circa"
+                  "circa",
+                  "opening"
                 ],
                 "additionalProperties": false
               },
@@ -47354,7 +47378,7 @@
                 "type": "null"
               }
             ],
-            "description": "When the institution the place is was founded, wherever it stood then (#3105): the Gemäldegalerie in 1830, in the Altes Museum. Null where the place is no institution, or its founding is not known."
+            "description": "When the institution the place is was founded, or opened where that is what is stated (`opening`), wherever it stood then (#3105): the Gemäldegalerie in 1830, in the Altes Museum. Null where the place is no institution, or its founding is not known."
           },
           "ruined": {
             "type": "array",
@@ -47414,6 +47438,10 @@
                         },
                         "circa": {
                           "type": "boolean"
+                        },
+                        "opening": {
+                          "type": "boolean",
+                          "description": "Whether the start is stated as an opening (#3355): The Shard opened on 5 July 2012, and Galleria Borghese in 1902. False on a start before 1700 or known to a decade or coarser. In a kind every start reads as an opening, whatever this says."
                         }
                       },
                       "required": [
@@ -47421,7 +47449,8 @@
                         "month",
                         "day",
                         "span",
-                        "circa"
+                        "circa",
+                        "opening"
                       ],
                       "additionalProperties": false
                     },
@@ -47591,6 +47620,10 @@
                         },
                         "circa": {
                           "type": "boolean"
+                        },
+                        "opening": {
+                          "type": "boolean",
+                          "description": "Whether the start is stated as an opening (#3355): The Shard opened on 5 July 2012, and Galleria Borghese in 1902. False on a start before 1700 or known to a decade or coarser. In a kind every start reads as an opening, whatever this says."
                         }
                       },
                       "required": [
@@ -47598,7 +47631,8 @@
                         "month",
                         "day",
                         "span",
-                        "circa"
+                        "circa",
+                        "opening"
                       ],
                       "additionalProperties": false
                     },
@@ -47778,6 +47812,10 @@
                               },
                               "circa": {
                                 "type": "boolean"
+                              },
+                              "opening": {
+                                "type": "boolean",
+                                "description": "Whether the start is stated as an opening (#3355): The Shard opened on 5 July 2012, and Galleria Borghese in 1902. False on a start before 1700 or known to a decade or coarser. In a kind every start reads as an opening, whatever this says."
                               }
                             },
                             "required": [
@@ -47785,7 +47823,8 @@
                               "month",
                               "day",
                               "span",
-                              "circa"
+                              "circa",
+                              "opening"
                             ],
                             "additionalProperties": false
                           },
