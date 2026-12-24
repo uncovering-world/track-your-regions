@@ -9,6 +9,10 @@
  * - **in plain words** (`workbench.article_plain_openings`), which the check of
  *   a line sends to two models (`lineCheck.ts`), as it was measured.
  *
+ * An article is kept whole, as wikitext, by the same rules
+ * (`workbench.article_texts`), where a run needs more than its opening: when
+ * each part of a World Heritage site joined (`partYears/`, ADR-0322).
+ *
  * Wikipedia is asked for an opening nobody has read yet, and then for a few of
  * the oldest: an article about a monument is seldom rewritten. An opening the
  * run did not reach is among the failed, so its place keeps the line it has.
@@ -23,7 +27,7 @@ import type { ArticleOpeningsRow } from '../../../db/schema.generated.js';
 import { assertRobotsAllow, RobotsRefusal } from '../../robots/robotsSignals.js';
 import { fetchPlainLeads, PlainLeads } from '../plainLeads.js';
 import { LOG_PREFIX, type CategoryOptions } from '../wikipediaCategories.js';
-import { fetchLeads, LeadsRead } from './warNarrowing.js';
+import { fetchLeads, fetchWholeArticles, LeadsRead } from './warNarrowing.js';
 
 /** An opening older than this is read again, a few each run. */
 export const OPENING_KEPT_DAYS = 90;
@@ -43,21 +47,26 @@ const nothingRead = (): Read => ({ found: new Map(), absent: new Set(), failed: 
 
 /** A form an opening is kept in: its table, the column of its text, and how Wikipedia is asked for it. */
 interface Form {
-  table: 'article_openings' | 'article_plain_openings';
+  table: 'article_openings' | 'article_plain_openings' | 'article_texts';
   text: 'wikitext' | 'plain';
   named: string;
   ask: (titles: string[], options: CategoryOptions) => Promise<Read>;
 }
 
+/** What an ask for wikitext came to, as every form tells it. */
+const asRead = (read: LeadsRead): Read => ({
+  found: new Map([...read].map(([title, { wikitext, revid }]) => [title, { text: wikitext, revid }])),
+  absent: read.absent, failed: read.failed,
+});
+
 const WIKITEXT: Form = {
   table: 'article_openings', text: 'wikitext', named: 'openings',
-  ask: async (titles, options) => {
-    const read = await fetchLeads(titles, options);
-    return {
-      found: new Map([...read].map(([title, { wikitext, revid }]) => [title, { text: wikitext, revid }])),
-      absent: read.absent, failed: read.failed,
-    };
-  },
+  ask: async (titles, options) => asRead(await fetchLeads(titles, options)),
+};
+
+const WHOLE: Form = {
+  table: 'article_texts', text: 'wikitext', named: 'whole articles',
+  ask: async (titles, options) => asRead(await fetchWholeArticles(titles, options)),
 };
 
 const PLAIN: Form = {
@@ -161,8 +170,13 @@ function keptOfRun(form: Form, options: CategoryOptions) {
 export type Openings = (titles: readonly string[], forModel?: boolean, host?: string) => Promise<LeadsRead>;
 
 /** A run's door to the openings as wikitext. */
-export function openingsOfRun(options: CategoryOptions): Openings {
-  const kept = keptOfRun(WIKITEXT, options);
+export const openingsOfRun = (options: CategoryOptions): Openings => wikitextOfRun(WIKITEXT, options);
+
+/** A run's door to whole articles as wikitext. */
+export const wholeArticlesOfRun = (options: CategoryOptions): Openings => wikitextOfRun(WHOLE, options);
+
+function wikitextOfRun(form: Form, options: CategoryOptions): Openings {
+  const kept = keptOfRun(form, options);
   return async (titles, forModel = false, host = 'en') => {
     const read = await kept(titles, forModel, host);
     const out = new LeadsRead();

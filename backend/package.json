@@ -21,6 +21,7 @@
     "catalogue:coverage:load": "tsx src/scripts/loadCatalogueCoverage.ts",
     "catalogue:coverage": "tsx src/scripts/catalogueCoverageReport.ts",
     "catalogue:coverage:lookup": "tsx src/scripts/catalogueCoverageLookup.ts",
+    "part-years:measure": "tsx src/scripts/measurePartYears.ts",
     "gold:check": "tsx src/scripts/goldStandardCheck.ts",
     "kinds:rank": "tsx src/scripts/rankMissingKinds.ts",
     "gold:gaps": "tsx src/scripts/goldStandardGaps.ts",

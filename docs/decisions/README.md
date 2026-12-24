@@ -396,6 +396,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0318](0318-a-place-of-worships-type-follows-its-rule-without-a-curator.md) | A place of worship's type follows its rule without a curator | Accepted | 2026-12-24 |
 | [0319](0319-the-register-names-the-kinds-the-product-will-not-have.md) | The register names the kinds the product will not have | Accepted | 2026-12-24 |
 | [0320](0320-a-maker-held-by-attribution-is-marked-and-the-mark-asks-no-curator.md) | A maker held by attribution is marked, and the mark asks no curator | Accepted | 2026-12-24 |
+| [0322](0322-when-a-part-of-an-extended-site-joined-is-worked-out-by-the-run.md) | When a part of an extended World Heritage site joined is worked out by the run | Accepted | 2026-12-24 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR

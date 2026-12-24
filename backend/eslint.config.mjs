@@ -154,6 +154,7 @@ const LISTING_READERS = {
   'src/db/inscription.ts': 'the year a listed site was inscribed',
   'src/db/shownReading.ts': 'whether a run listing the record again reopens a listing another entry took in',
   'src/services/sync/componentListingStarts.ts': 'the start a part\'s record holds, which the run compares with its own',
+  'src/services/sync/partYears/heldStart.ts': 'the start a part\'s record holds, which the run compares with its own',
   'src/services/goldStandard/compare/catalogue.ts': 'every listing with its dates, compared with the gold standard\'s',
 };
 

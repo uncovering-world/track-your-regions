@@ -94,6 +94,15 @@ describe('a part\'s dates on the List', () => {
     });
   });
 
+  it('leaves on a day a curator confirms nothing a run knew it by', async () => {
+    const { partId } = await rowOf('Gracehill');
+    const { rows: [line] } = await pool.query<{ id: number }>('SELECT id FROM source_records WHERE whole_id = $1 AND experience_id = $2', [SITE, partId]);
+    await pool.query(
+      `UPDATE record_listings SET from_basis = 'article', source_id = $2, decided_by = NULL, decided_at = NULL WHERE record_id = $1`, [line.id, UNESCO_SOURCE_ID]);
+    await correct('Gracehill', { joined: day(2023) });
+    expect((await pool.query('SELECT from_year, from_basis FROM record_listings WHERE record_id = $1', [line.id])).rows).toEqual([{ from_year: 2023, from_basis: null }]);
+  });
+
   it('keeps a curator\'s word that a part joined with the site over a run that dates it later', async () => {
     await correct('Gracehill', { joined: null });
     await runList();

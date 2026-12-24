@@ -24,7 +24,7 @@ import { RobotsRefusal } from '../../robots/robotsSignals.js';
 import type { SubjectKind } from './commemorates.js';
 import { countingLiveRequests, spendLiveRequest } from '../../liveRequests.js';
 import {
-  BIOGRAPHY_CATEGORY, dedicationLinks, fetchLeads, leadLinks, LEADS_PER_ASK, markedLead, narrowWars, overlaps, within, type WarEvidence,
+  BIOGRAPHY_CATEGORY, dedicationLinks, fetchLeads, fetchWholeArticles, leadLinks, LEADS_PER_ASK, markedLead, narrowWars, overlaps, within, type WarEvidence,
 } from './warNarrowing.js';
 
 const WW2 = 'Q362';
@@ -276,6 +276,25 @@ describe('reading the leads', () => {
     await expect(fetchLeads([...fiftyOf('Basra Memorial'), 'Dunkirk Memorial'], { userAgent: 'test', isCancelled: () => cancelled }))
       .rejects.toThrow('cancelled');
     expect(askWikipediaOnce).toHaveBeenCalledTimes(1);
+  });
+
+  it('names what a Cancel left unreached as failed, not as articles there are none of', async () => {
+    let cancelled = false;
+    door.mockImplementation(async (params) => {
+      cancelled = true;
+      return answersAll(params);
+    });
+    const leads = await fetchLeads([...fiftyOf('Memorial'), 'Dunkirk Memorial'], { userAgent: 'test', isCancelled: () => cancelled });
+    expect([leads.size, leads.absent.size, [...leads.failed]]).toEqual([LEADS_PER_ASK, 0, ['Dunkirk Memorial']]);
+  });
+
+  it('reads whole articles by the same rules, twenty an ask and no section named', async () => {
+    door.mockImplementation(answersAll);
+    const articles = await fetchWholeArticles(fiftyOf('Site'), { userAgent: 'test' });
+    expect(articles.size).toBe(50);
+    expect(door.mock.calls.map(([params]) => params.titles.split('|').length)).toEqual([20, 20, 10]);
+    expect(door.mock.calls[0][0]).toMatchObject({ prop: 'revisions', rvprop: 'content|ids' });
+    expect(door.mock.calls[0][0]).not.toHaveProperty('rvsection');
   });
 });
 
