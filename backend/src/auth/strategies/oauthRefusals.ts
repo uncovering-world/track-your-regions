@@ -9,8 +9,7 @@
  * would show that text on our page, under our name.
  */
 export const OAUTH_REFUSALS = {
-  emailTaken: 'An account with this email already exists. Please log in with your password.',
-  emailRequired: 'Email is required for registration',
+  emailNotProven: 'Your Google or Apple account has no confirmed email. Sign up with your email address instead.',
 } as const;
 
 const KNOWN_REFUSALS = new Set<string>(Object.values(OAUTH_REFUSALS));
