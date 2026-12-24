@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: senhor-vinho
+statements:
+  name: Senhor Vinho
+  alias: [Sr. Vinho]
+  shape: point
+  placed_in: Portugal > Lisbon
+  within: {value: lapa, source: "https://www.srvinho.com/sobre-nos-2/"}
+  founded: {from: "1975", source: "https://www.srvinho.com/sobre-nos-2/", note: "by José Luís Gordo, the singer Maria da Fé and António Melo Correia"}
+  use: {value: fado house, from: "1975", source: "https://www.srvinho.com/sobre-nos-2/"}
+  access: {value: open, source: "https://www.srvinho.com/menu-especial/", note: "Monday to Saturday from 19:30; the set dinner costs 67.50 EUR a person without drinks (page of December 2026)"}
+  visible: something
+  address: "Rua do Meio à Lapa 18, 1200-723 Lisboa"
+  website: "https://www.srvinho.com/"
+  stood: true
+  picture: {rule: "the door or the room of the house, with a singer", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://www.srvinho.com/"
+  - "https://www.srvinho.com/sobre-nos-2/"
+  - "https://www.srvinho.com/menu-especial/"
+  - "https://www.srvinho.com/fim-de-ano-2/"
+unmodelled: []
+notes: |
+  A fado house in Lapa, for up to 80 people, where one dines while fado is sung. Maria da Fé, who helped to found it, still chooses who sings.
+  By its own page Mariza, Camané, Ana Moura and António Zambujo sang here, and people call it the university of fado. The city has named it a Loja com História, a shop with a history.
+  On New Year's Eve it gives a dinner with fado. No page read dates the building, so it is stated as standing with no date, and none gives it a point.

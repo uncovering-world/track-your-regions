@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vinho-verde
+ids: {wikidata: Q1067753}
+statements:
+  name: Vinho verde
+  shape: none
+  placed_in: {value: Portugal > Minho, source: "https://en.wikipedia.org/wiki/Vinho_Verde", note: "from the far north-west, between the Douro and the Minho"}
+  held_at:
+    - {value: cervejaria-trindade, source: "https://www.cervejariatrindade.pt/ementa/", note: "several on its wine list"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Vinho_Verde"
+  picture: {value: "Minho Vinho Verde Vineyards.jpg", note: "the vineyards in the Minho in September 2009"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Vinho_Verde"
+  - "https://pt.wikipedia.org/wiki/Vinho_verde"
+  - "https://de.wikipedia.org/wiki/Vinho_Verde"
+  - "https://culinarybackstreets.com/food-tours/lisbon/song-of-the-sea-fish-seafood-and-tradition-in-lisbons-port-zone"
+  - "https://www.cervejariatrindade.pt/ementa/"
+unmodelled:
+  - fact: "The region of vinho verde was demarcated on 18 September 1908 and has the classification DOC, controlled designation of origin, since 1984"
+    class: product-label
+    missing: "a protected designation of a product's origin, and when it was granted"
+  - fact: "Vinho verde is drunk all over Portugal, and a traveller in Lisbon expects it beside fish and shellfish"
+    class: belongs-elsewhere
+    missing: "a drink of another region that a city's travellers expect: placed in the Minho it is not listed in Lisbon"
+  - fact: "Restaurants all over Lisbon pour it"
+    class: one-of-many-places
+    missing: "a drink served at an open set of places, of which held_at names only those with a file"
+notes: |
+  A light young wine, sold three to six months after the harvest. Most of it is white, fresh and a little sparkling, of 8.5 to 11 percent. The name means green wine, for its youth and not its colour; there is red and rosé too.
+  Its home is the rainy north, where the vines were once trained high up trees and fences, with vegetables grown under them.
+  The strongest kind, of 11.5 to 14 percent, is of the grape Alvarinho, from Monção and Melgaço.

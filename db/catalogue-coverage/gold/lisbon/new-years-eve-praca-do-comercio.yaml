@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: new-years-eve-praca-do-comercio
+statements:
+  name: New Year's Eve on Praça do Comércio
+  alias: [Passagem de ano no Terreiro do Paço]
+  shape: none
+  placed_in: Portugal > Lisbon
+  held_at:
+    - {value: praca-do-comercio, source: "https://www.visitlisboa.com/pt-pt/eventos/new-year-s-eve-lisboa-1"}
+  season: {value: "held:12-31/01-01", source: "https://www.visitlisboa.com/pt-pt/eventos/new-year-s-eve-lisboa-1"}
+  occurrence: {from: "2026-12-31", until: "2027-01-01", source: "https://www.visitlisboa.com/pt-pt/eventos/new-year-s-eve-lisboa-1", note: "announced, from 21:30. That of 2025 was announced for the same square two days before, by https://www.dn.pt/local-geral/passagem-de-ano-em-lisboa-com-dispositivo-de-segurana-muito-robusto ; no page written after it was read"}
+  access: {value: open, source: "https://www.visitlisboa.com/pt-pt/eventos/new-year-s-eve-lisboa-1", note: "an open party, with no ticket named"}
+  website: "https://www.visitlisboa.com/pt-pt/eventos/new-year-s-eve-lisboa-1"
+  picture: {rule: "fireworks over the Tagus seen from the crowd on Praça do Comércio", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.visitlisboa.com/pt-pt/eventos/new-year-s-eve-lisboa-1"
+  - "https://www.dn.pt/local-geral/passagem-de-ano-em-lisboa-com-dispositivo-de-segurana-muito-robusto"
+unmodelled: []
+notes: |
+  The city's own party for the new year, on the great square by the river. For the night to 2027 it has pop classics from 21:30, 300 drones in the sky at 23:55, fireworks over the Tagus at midnight and a DJ after them.
+  On the night to 2026 the square was to open at 19:30, by six gates where bags were searched. Rules for this year were not on the pages read.

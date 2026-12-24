@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: festas-de-lisboa-santo-antonio
+statements:
+  name: "Festas de Lisboa – Santo António"
+  alias: [Festas de Lisboa]
+  shape: none
+  placed_in: Portugal > Lisbon
+  held_at:
+    - {value: avenida-da-liberdade, source: "https://observador.pt/2026/06/12/lisboa-celebra-esta-sexta-feira-o-santo-antonio-com-marchas-casamentos-e-arraiais/", note: "the parade of the quarters, on the evening of 12 June"}
+    - {value: lisbon-cathedral, source: "https://observador.pt/2026/06/12/lisboa-celebra-esta-sexta-feira-o-santo-antonio-com-marchas-casamentos-e-arraiais/", note: "the weddings of Santo António in church, on 12 June"}
+    - {value: praca-do-municipio, source: "https://observador.pt/2026/06/12/lisboa-celebra-esta-sexta-feira-o-santo-antonio-com-marchas-casamentos-e-arraiais/", note: "the civil weddings in the town hall, on 12 June"}
+    - {value: estufa-fria, source: "https://observador.pt/2026/06/12/lisboa-celebra-esta-sexta-feira-o-santo-antonio-com-marchas-casamentos-e-arraiais/", note: "the wedding feast, on 12 June"}
+    - {value: altice-arena, source: "https://egeac.pt/wp-content/uploads/2026/05/festas-de-lisboa-2026-web.pdf", note: "the marches are shown first, 29 to 31 May"}
+    - {value: castelo-de-sao-jorge, source: "https://egeac.pt/wp-content/uploads/2026/05/festas-de-lisboa-2026-web.pdf", note: "concerts, from 5 June"}
+    - {value: mouraria, source: "https://egeac.pt/wp-content/uploads/2026/05/festas-de-lisboa-2026-web.pdf", note: "a street party"}
+    - {value: graca, source: "https://egeac.pt/wp-content/uploads/2026/05/festas-de-lisboa-2026-web.pdf", note: "the street party of Vila Berta, 31 May to 13 June"}
+    - {value: parque-das-nacoes, source: "https://egeac.pt/wp-content/uploads/2026/05/festas-de-lisboa-2026-web.pdf", note: "the street party of the Navegantes, 5 to 7 June"}
+    - {value: praca-do-comercio, source: "https://egeac.pt/wp-content/uploads/2026/05/festas-de-lisboa-2026-web.pdf", note: "the old boats of the Tagus, on 20 June"}
+    - {value: belem, source: "https://egeac.pt/wp-content/uploads/2026/05/festas-de-lisboa-2026-web.pdf", note: "concerts in the gardens by the Tower, on 21 and 26 June; the second is the closing one, with fireworks"}
+  season: {value: "held:05/06", source: "https://egeac.pt/wp-content/uploads/2026/05/festas-de-lisboa-2026-web.pdf", note: "nearly all of it in June"}
+  season_rule: {value: "Its height is the night from 12 to 13 June, the eve of the city's own holiday", source: "https://observador.pt/2026/06/12/lisboa-celebra-esta-sexta-feira-o-santo-antonio-com-marchas-casamentos-e-arraiais/"}
+  occurrence: {from: "2026-05-29", until: "2026-06-28", source: "https://egeac.pt/wp-content/uploads/2026/05/festas-de-lisboa-2026-web.pdf", note: "the days of the street parties, by the programme of the city. No page read has the dates of 2027"}
+  access: {value: open, source: "https://observador.pt/2026/06/12/lisboa-celebra-esta-sexta-feira-o-santo-antonio-com-marchas-casamentos-e-arraiais/", note: "most of it is free"}
+  website: "https://egeac.pt/evento/arraial-santo-antonio/"
+  picture: {value: "Marchas Populares de Lisboa.JPG", note: "marchers of one quarter in June 2009"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://egeac.pt/wp-content/uploads/2026/05/festas-de-lisboa-2026-web.pdf"
+  - "https://egeac.pt/evento/arraial-santo-antonio/"
+  - "https://observador.pt/2026/06/12/lisboa-celebra-esta-sexta-feira-o-santo-antonio-com-marchas-casamentos-e-arraiais/"
+  - "https://www.dn.pt/sociedade/alfama-vence-as-marchas-populares-de-lisboa"
+  - "https://en.wikivoyage.org/wiki/Lisbon"
+  - "https://toponimialisboa.wordpress.com/2019/06/07/a-avenida-sonhada-por-rosa-araujo-e-as-marchas-populares-criadas-por-leitao-de-barros/"
+unmodelled:
+  - fact: "The marches of the quarters were first held in 1932, in the Parque Mayer, and on the avenue from 1934, by the city's page on street names; Diário de Notícias called them 96 years old in 2026. The weddings go back to 13 June 1958"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "Street parties, the arraiais, are held in many quarters, of which held_at names three"
+    class: one-of-many-places
+    missing: "a feast kept at an open set of places, each with its own days"
+notes: |
+  The month in which Lisbon lives in the street, in honour of Saint Anthony. The old quarters grill sardines, play popular music and dance until late, and pots of basil are on sale.
+  On the evening of 12 June the quarters march down Avenida da Liberdade in costumes and with songs of their own, before a jury. In 2026 there were 20 in the contest and Alfama won, for the first time in eight years; Alcântara came second and Madragoa third.
+  The saint is held to be a maker of matches. On the same day the city holds the weddings of Santo António, 16 of them in 2026, eleven at the cathedral.
+  In 2026 the closing concert was on 26 June, but street parties went on until the 28th and films in the open air until 11 July.

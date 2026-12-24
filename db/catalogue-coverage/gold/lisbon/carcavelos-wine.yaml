@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: carcavelos-wine
+ids: {wikidata: Q2937990}
+statements:
+  name: Carcavelos wine
+  alias: [Vinho de Carcavelos]
+  shape: none
+  placed_in:
+    - {value: Portugal > Lisbon > Cascais, source: "https://en.wikipedia.org/wiki/Carcavelos_DOC"}
+    - {value: Portugal > Lisbon > Oeiras, source: "https://en.wikipedia.org/wiki/Carcavelos_DOC"}
+  held_at:
+    - {value: palacio-marques-de-pombal-oeiras, source: "https://www.euronews.com/2026/12/15/carcavelos-wine-portugals-resilient-historic-fortified-wine-back-from-the-brink-of-extinct", note: "in the tasting room of the estate"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Carcavelos_DOC"
+  picture: {value: "Vinhas de Carcavelos.jpg", note: "the vineyards at Carcavelos in February 2009"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Carcavelos_DOC"
+  - "https://pt.wikipedia.org/wiki/Carcavelos_DOC"
+  - "https://de.wikipedia.org/wiki/Carcavelos_(Wein)"
+  - "https://www.euronews.com/2026/12/15/carcavelos-wine-portugals-resilient-historic-fortified-wine-back-from-the-brink-of-extinct"
+  - "https://www.visitlisboa.com/en/p/lisbon-flavours/wine/carcavelos"
+unmodelled:
+  - fact: "Carcavelos has been a demarcated region since 1908 and has the classification DOC, controlled designation of origin"
+    class: product-label
+    missing: "a protected designation of a product's origin, and when it was granted"
+  - fact: "Several houses of Oeiras and Cascais make it and sell it"
+    class: one-of-many-places
+    missing: "a drink served at an open set of places, of which held_at names only those with a file"
+notes: |
+  A strong wine the colour of topaz, with a taste of nuts, for after a meal. Grape spirit brings it to between 18 and 20 percent, and it stays for years in oak.
+  The Marquis of Pombal made it known in the 18th century, on his estate at Oeiras. In the 19th it fetched high prices in London. Then the suburbs of Lisbon grew over the vines: of nearly 200 hectares in 1939 little was left forty years later.
+  The council of Oeiras has brought it back, on the marquis's old estate, under the name Villa Oeiras since 2014. It is the smallest wine region of the country.

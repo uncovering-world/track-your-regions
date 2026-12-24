@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bacalhau
+ids: {wikidata: Q541392}
+statements:
+  name: Bacalhau à Brás
+  alias: [Bacalhau à Braz]
+  shape: none
+  placed_in: {value: Portugal, source: "https://pt.wikipedia.org/wiki/Bacalhau_à_Brás", note: "said to be first made in Bairro Alto, in Lisbon"}
+  held_at:
+    - {value: cervejaria-trindade, source: "https://www.cervejariatrindade.pt/ementa/", note: "on the menu as Brás de bacalhau, a traditional recipe of Lisbon"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bacalhau_à_Brás"
+  picture: {value: "Bacalhau a Bras.jpg", note: "where it was taken is not said"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bacalhau_à_Brás"
+  - "https://pt.wikipedia.org/wiki/Bacalhau_à_Brás"
+  - "https://www.cervejariatrindade.pt/ementa/"
+  - "https://culinarybackstreets.com/stories/lisbon/fall-recipes-bacalhau-a-bras-ultimate-seasonal-comfort"
+unmodelled:
+  - fact: "It is said to go back to the second half of the 19th century"
+    class: first-date
+    missing: "the time a dish was first made"
+  - fact: "It is one of the best loved cod dishes of all Portugal, and a traveller in Lisbon expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Portugal it is not listed in Lisbon"
+  - fact: "Restaurants all over Lisbon serve it"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Salt cod pulled into shreds, with onion and matchsticks of fried potato, bound with egg just set, and black olives and parsley on top.
+  It is said to be the dish of a tavern-keeper of Bairro Alto named Brás, or Braz as it was then written; both articles call its origin uncertain. The same way of cooking is used for chicken and vegetables.

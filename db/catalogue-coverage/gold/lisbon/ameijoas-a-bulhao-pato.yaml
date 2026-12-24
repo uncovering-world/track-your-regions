@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ameijoas-a-bulhao-pato
+ids: {wikidata: Q9611817}
+statements:
+  name: Amêijoas à Bulhão Pato
+  shape: none
+  placed_in: {value: Portugal, source: "https://en.wikipedia.org/wiki/Amêijoas_à_Bulhão_Pato", note: "eaten in the whole country, above all round Lisbon"}
+  held_at:
+    - {value: cervejaria-ramiro, source: "https://www.cervejariaramiro.com/menu-2?lang=en"}
+    - {value: cervejaria-trindade, source: "https://www.cervejariatrindade.pt/ementa/"}
+    - {value: martinho-da-arcada, source: "https://www.martinhodaarcada.pt/martinho.html"}
+    - {value: casa-do-alentejo, source: "https://casadoalentejo.pt/wp-content/uploads/2025/10/Menu-Taberna-Outubro-2025-PT-EN.pdf", note: "in its tavern, menu of October 2025"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Amêijoas_à_Bulhão_Pato"
+  picture: {value: "Amêijoas à Bulhão Pato.jpg", note: "where it was taken is not said"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Amêijoas_à_Bulhão_Pato"
+  - "https://pt.wikipedia.org/wiki/Amêijoas_à_Bulhão_Pato"
+  - "https://www.cervejariaramiro.com/menu-2?lang=en"
+  - "https://www.cervejariatrindade.pt/ementa/"
+  - "https://www.martinhodaarcada.pt/martinho.html"
+  - "https://casadoalentejo.pt/wp-content/uploads/2025/10/Menu-Taberna-Outubro-2025-PT-EN.pdf"
+unmodelled:
+  - fact: "The dish is known all over Portugal, and a traveller in Lisbon expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Portugal it is not listed in Lisbon"
+  - fact: "Seafood houses and beer houses all over Lisbon serve it"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Clams opened in olive oil, garlic and fresh coriander, with lemon or a little white wine, and bread to wipe up the sauce.
+  It bears the name of the poet Raimundo António de Bulhão Pato, of the 19th century. Nothing proves that he made it. Some give it to the cook João da Mata, who is said to have made it in the poet's honour. The Portuguese article looks for its origin at Almada, across the river.

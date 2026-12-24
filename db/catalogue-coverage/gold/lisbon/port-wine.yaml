@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: port-wine
+ids: {wikidata: Q191034}
+statements:
+  name: Port wine
+  alias: [Vinho do Porto]
+  shape: none
+  placed_in: {value: Portugal > Douro, source: "https://pt.wikipedia.org/wiki/Vinho_do_Porto", note: "from the valley of the Douro, in the north"}
+  held_at:
+    - {value: casa-macario, source: "https://lojascomhistoria.pt/lojas/casa-macario", note: "sells old and new ports by the bottle"}
+    - {value: garrafeira-nacional, source: "https://www.visitlisboa.com/pt-pt/locais/garrafeira-nacional", note: "sells one of the largest choices of port"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Port_wine"
+  picture: {value: "Port bottles - Lisbon, Portugal - DSC07059.JPG", note: "in Lisbon in October 2014"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Vinho_do_Porto"
+  - "https://yellowexperiences.com/en/lisbon/taylors-lisbon-tasting-room"
+  - "https://yellowexperiences.com/en/gastronomy"
+  - "https://en.wikipedia.org/wiki/Carcavelos_DOC"
+  - "https://lojascomhistoria.pt/lojas/casa-macario"
+  - "https://www.visitlisboa.com/pt-pt/locais/garrafeira-nacional"
+unmodelled:
+  - fact: "Port may be made only of grapes from the demarcated region of the Douro, under rules that go back to 1756"
+    class: product-label
+    missing: "a protected designation of a product's origin, and when it was granted"
+  - fact: "Port is a wine of the north that is drunk all over Portugal, and a traveller in Lisbon expects to taste it"
+    class: belongs-elsewhere
+    missing: "a drink of another region that a city's travellers expect: placed in the Douro it is not listed in Lisbon"
+  - fact: "Bars and wine shops all over Lisbon pour it; the firm Taylor's has a tasting room at Rua Cais de Santarém 8 in Alfama, open every day, with three ports for 20 EUR (page of December 2026)"
+    class: one-of-many-places
+    missing: "a drink served at an open set of places, of which held_at names only those with a file"
+notes: |
+  A sweet strong wine of 19 to 22 percent. Grape spirit is poured in after two or three days, before all the sugar has turned to alcohol.
+  There are three main sorts. Ruby is young, dark and full of fruit; tawny has aged in small casks, has gone lighter and tastes of nuts; white is drunk cool.
+  The grapes grow along the upper Douro, about 100 kilometres east of Porto. The wine ages in the cellars of Vila Nova de Gaia and has its name from the city it was shipped from.

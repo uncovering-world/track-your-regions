@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cais-do-sodre
+ids: {wikidata: Q122688193}
+statements:
+  name: Cais do Sodré
+  shape: area
+  location: {lat: 38.70734, lon: -9.14411}
+  placed_in: Portugal > Lisbon
+  founded: {from: "17XX", source: "https://toponimialisboa.wordpress.com/2013/11/14/a-pombalina-rua-nova-do-carvalho-ao-cais-do-sodre/", note: "given its grid of streets after the earthquake of 1755, under the Marquis of Pombal"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cais_do_Sodré"
+  picture: "Cais do Sodré (30239289670).jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cais_do_Sodré"
+  - "https://pt.wikipedia.org/wiki/Cais_do_Sodré"
+  - "https://toponimialisboa.wordpress.com/2013/11/14/a-pombalina-rua-nova-do-carvalho-ao-cais-do-sodre/"
+unmodelled: []
+notes: |
+  The quarter on the river west of the Baixa, once of sailors and now of the night. Its old name was Bairro dos Remolares.
+  From 1855 on works turned an unhealthy bank into a busy port quarter, with warehouses and trading houses. At the end of the 19th century writers, artists and rich men met here, above all at the Hotel Central, which Eça de Queirós put into his novel Os Maias.
+  Trains to Cascais, the metro and the ferries to Cacilhas, Seixal and Montijo leave from its stations.

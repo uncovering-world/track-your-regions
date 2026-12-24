@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tuk-tuk-tour
+statements:
+  name: Tuk-tuk tour
+  shape: none
+  is_class: true
+  placed_in: {value: Portugal > Lisbon, source: "https://en.wikivoyage.org/wiki/Lisbon"}
+  held_at:
+    - {value: miradouro-da-senhora-do-monte, source: "https://observador.pt/2026/04/03/tuk-tuk-continuam-a-ser-dor-de-cabeca-para-moradores-de-sao-vicente-um-ano-apos-novas-regras-em-lisboa/", note: "where they stop for the view"}
+    - {value: miradouro-da-graca, source: "https://observador.pt/2026/04/03/tuk-tuk-continuam-a-ser-dor-de-cabeca-para-moradores-de-sao-vicente-um-ano-apos-novas-regras-em-lisboa/", note: "where they stop for the view; barred at night"}
+    - {value: miradouro-das-portas-do-sol, source: "https://www.rtp.pt/noticias/pais/lisboa-multou-em-media-quase-90-tuk-tuk-por-dia-ate-final-de-2025-desde-as-novas-regras_n1731204"}
+    - {value: praca-do-comercio, source: "https://www.rtp.pt/noticias/pais/lisboa-multou-em-media-quase-90-tuk-tuk-por-dia-ate-final-de-2025-desde-as-novas-regras_n1731204"}
+  access: {value: open, source: "https://yellowexperiences.com/en/lisbon/tuk-tuk-sitway-tours", note: "by booking or in the street; 100 EUR at one firm for a tour of one or two hours, not advised for children under 7 (page of December 2026, which does not say if the price is for the whole tuk-tuk)"}
+  website: "https://yellowexperiences.com/en/lisbon/tuk-tuk-sitway-tours"
+  picture: {value: "2025-Lisbonne - 2 (54887893505).jpg", note: "waiting in Lisbon in October 2025"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://yellowexperiences.com/en/lisbon/tuk-tuk-sitway-tours"
+  - "https://en.wikivoyage.org/wiki/Lisbon"
+  - "https://observador.pt/2026/04/03/tuk-tuk-continuam-a-ser-dor-de-cabeca-para-moradores-de-sao-vicente-um-ano-apos-novas-regras-em-lisboa/"
+  - "https://www.rtp.pt/noticias/pais/lisboa-multou-em-media-quase-90-tuk-tuk-por-dia-ate-final-de-2025-desde-as-novas-regras_n1731204"
+unmodelled:
+  - fact: "Tuk-tuks wait at most of the sights of the city"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  A ride in a small three-wheeler up the hills and through the narrow streets, with a driver who tells of what one sees and stops at the viewpoints.
+  Since 1 April 2025 they are barred from 337 streets and have 250 places of their own to park. The police gave 88 fines a day between April and December of that year.
+  People who live by the viewpoints of Senhora do Monte and Graça still complain of the noise and of tuk-tuks on the pavements. In 2026 the city was working on stricter rules.

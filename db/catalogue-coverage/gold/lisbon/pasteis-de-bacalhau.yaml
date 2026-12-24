@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pasteis-de-bacalhau
+ids: {wikidata: Q891358}
+statements:
+  name: Pastéis de bacalhau
+  alias: [Bolinhos de bacalhau]
+  shape: none
+  placed_in: {value: Portugal, source: "https://pt.wikipedia.org/wiki/Bolinho_de_bacalhau", note: "thought to come from the Minho, in the north"}
+  held_at:
+    - {value: cervejaria-trindade, source: "https://www.cervejariatrindade.pt/ementa/"}
+    - {value: confeitaria-nacional, source: "https://www.confeitarianacional.com/a-nossa-oferta/"}
+    - {value: martinho-da-arcada, source: "https://www.martinhodaarcada.pt/martinho.html"}
+    - {value: casa-do-alentejo, source: "https://casadoalentejo.pt/wp-content/uploads/2025/10/Menu-Taberna-Outubro-2025-PT-EN.pdf", note: "in its tavern, menu of October 2025"}
+    - {value: solar-dos-presuntos, source: "https://observador.pt/2021/08/23/solar-dos-presuntos-reabre-com-esplanada-o-dobro-da-lotacao-e-uma-academia-de-formacao/", note: "on its terrace"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bolinhos_de_bacalhau"
+  picture: {value: "Lisboa L1190823 (25230848575).jpg", note: "in Lisbon in February 2016"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bolinhos_de_bacalhau"
+  - "https://pt.wikipedia.org/wiki/Bolinho_de_bacalhau"
+  - "https://de.wikipedia.org/wiki/Bolinhos_de_Bacalhau"
+  - "https://www.cervejariatrindade.pt/ementa/"
+  - "https://www.confeitarianacional.com/a-nossa-oferta/"
+  - "https://www.martinhodaarcada.pt/martinho.html"
+  - "https://casadoalentejo.pt/wp-content/uploads/2025/10/Menu-Taberna-Outubro-2025-PT-EN.pdf"
+  - "https://observador.pt/2021/08/23/solar-dos-presuntos-reabre-com-esplanada-o-dobro-da-lotacao-e-uma-academia-de-formacao/"
+unmodelled:
+  - fact: "The first modern recipe was printed in 1904, in a book by Carlos Bandeira de Melo, who wrote as Carlos Bento da Maia"
+    class: first-date
+    missing: "the time a dish was first made"
+  - fact: "The cod cake is eaten all over Portugal, and a traveller in Lisbon expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Portugal it is not listed in Lisbon"
+  - fact: "Cafés and snack bars all over Lisbon sell them"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Salt cod and mashed potato with egg, onion and parsley, shaped with two spoons and fried. They are eaten hot or cold, as a bite with a drink or as a meal with rice and salad.
+  In Lisbon and the south they are pastéis; in the north the same thing is called bolinhos. Pataniscas are another dish, cod fried in a batter of flour.

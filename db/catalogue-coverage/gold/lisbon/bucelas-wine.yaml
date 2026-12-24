@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bucelas-wine
+ids: {wikidata: Q2927430}
+statements:
+  name: Bucelas wine
+  alias: [Bucelas DOC]
+  shape: none
+  placed_in: {value: Portugal > Lisbon > Loures, source: "https://en.wikipedia.org/wiki/Bucelas_DOC", note: "from Bucelas, in the municipality of Loures north of Lisbon"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bucelas_DOC"
+  picture: {rule: "a bottle of white Bucelas, or the vines of Arinto above the village", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bucelas_DOC"
+  - "https://de.wikipedia.org/wiki/Bucelas_(Weinbaugebiet)"
+  - "https://www.visitlisboa.com/en/p/lisbon-flavours/wine/bucelas"
+  - "https://www.visitlisboa.com/pt-pt/locais/museu-do-vinho-e-da-vinha-bucelas"
+unmodelled:
+  - fact: "Bucelas has been a demarcated region since 1911, for white wine only, and has the classification DOC, controlled designation of origin"
+    class: product-label
+    missing: "a protected designation of a product's origin, and when it was granted"
+  - fact: "It is poured on the farms round Bucelas that make it"
+    class: one-of-many-places
+    missing: "a drink served at an open set of places, of which held_at names only those with a file"
+notes: |
+  A dry, sharp white wine of the grape Arinto, drunk well chilled; the best of it keeps for years.
+  The English liked it. It was probably the Charneco of Shakespeare's Henry VI, called after a hamlet in the region. The Duke of Wellington had much of it sent home after the Peninsular War, and Victorian London drank it as Portuguese Hock.
+  In the 1980s a single house was left that made it; now there are several again, with some 200 hectares of vines, by the German article.
+  Bucelas has a museum of wine and vines, on Rua D. Afonso Henriques.

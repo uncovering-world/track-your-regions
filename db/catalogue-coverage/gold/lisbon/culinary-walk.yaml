@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: culinary-walk
+statements:
+  name: Petiscos and food walk
+  shape: none
+  is_class: true
+  placed_in: {value: Portugal > Lisbon, source: "https://culinarybackstreets.com/city-guides/lisbon"}
+  held_at:
+    - {value: mouraria, source: "https://culinarybackstreets.com/food-tours/lisbon/hidden-flavors-of-the-hillside-mouraria-graca"}
+    - {value: graca, source: "https://culinarybackstreets.com/food-tours/lisbon/hidden-flavors-of-the-hillside-mouraria-graca"}
+    - {value: feira-da-ladra, source: "https://culinarybackstreets.com/food-tours/lisbon/hidden-flavors-of-the-hillside-mouraria-graca", note: "on the afternoon walk of Tuesday and Saturday"}
+    - {value: time-out-market, source: "https://culinarybackstreets.com/food-tours/lisbon/song-of-the-sea-fish-seafood-and-tradition-in-lisbons-port-zone", note: "at the fish stalls of the old market"}
+    - {value: cais-do-sodre, source: "https://culinarybackstreets.com/food-tours/lisbon/song-of-the-sea-fish-seafood-and-tradition-in-lisbons-port-zone"}
+    - {value: alcantara, source: "https://culinarybackstreets.com/food-tours/lisbon/song-of-the-sea-fish-seafood-and-tradition-in-lisbons-port-zone"}
+  season_rule: {value: "Tuesday to Saturday, by the walks of one firm", source: "https://culinarybackstreets.com/food-tours/lisbon/hidden-flavors-of-the-hillside-mouraria-graca"}
+  access: {value: open, source: "https://culinarybackstreets.com/city-guides/lisbon", note: "by booking; at the firm Culinary Backstreets 150 US dollars a person with the food in it (page of December 2026)"}
+  website: "https://culinarybackstreets.com/city-guides/lisbon"
+  picture: {rule: "a small group with its guide at the counter of a tavern of Lisbon", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  food-experiences: {}
+sources:
+  - "https://culinarybackstreets.com/city-guides/lisbon"
+  - "https://culinarybackstreets.com/food-tours/lisbon/hidden-flavors-of-the-hillside-mouraria-graca"
+  - "https://culinarybackstreets.com/food-tours/lisbon/song-of-the-sea-fish-seafood-and-tradition-in-lisbons-port-zone"
+unmodelled:
+  - fact: "The walks stop at taverns and small shops of the quarters, most of which the pages do not name"
+    class: one-of-many-places
+    missing: "an activity held at an open set of places, of which held_at names only those with a file"
+notes: |
+  Some hours on foot with a guide, from tavern to tavern, eating a little at each and hearing of the people who cook. One should come hungry.
+  The firm Culinary Backstreets has four such walks. One climbs in the afternoon through Mouraria and Graça; one spends the morning on fish in the old port quarter, with a pastel de nata and a bica to begin with; one follows the cooking of Portugal's old colonies. The fish walk makes between 9 and 12 stops to eat.

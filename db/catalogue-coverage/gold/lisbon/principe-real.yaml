@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: principe-real
+statements:
+  name: Príncipe Real
+  shape: area
+  placed_in: Portugal > Lisbon
+  access: open
+  visible: something
+  website: "https://www.visitlisboa.com/en/places/principe-real"
+  picture: "Lisbon Kiosque (48374728291).jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.visitlisboa.com/en/places/principe-real"
+  - "https://www.visitlisboa.com/en/places/fairs-and-markets-of-principe-real"
+  - "https://en.wikivoyage.org/wiki/Lisbon"
+  - "https://pt.wikipedia.org/wiki/Jardim_do_Príncipe_Real"
+  - "https://toponimialisboa.wordpress.com/2015/09/30/ramalho-foi-do-principe-real-a-praca-rio-de-janeiro/"
+unmodelled: []
+notes: |
+  A quarter on the hill between the viewpoint of São Pedro de Alcântara and São Bento, round the garden of the same name: restaurants, big old houses, small antique shops and kiosks in a Moorish taste. For Wikivoyage it is the trendy district with all the fancy shops.
+  The name is that of the eldest son of Queen Maria II; the square has borne it since 1859, but from 1910 to 1948 it was Praça do Rio de Janeiro.
+  Wikidata has no item of the quarter, only of the garden, and no page read gives it a point or an edge.

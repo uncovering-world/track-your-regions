@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jazz-em-agosto
+ids: {wikidata: Q138098042}
+statements:
+  name: Jazz em Agosto
+  shape: none
+  placed_in: Portugal > Lisbon
+  held_at:
+    - {value: gulbenkian-garden, source: "https://pt.wikipedia.org/wiki/Jazz_em_Agosto", note: "in the open-air amphitheatre; some concerts are in the halls of the foundation"}
+  season: {value: "held:07/08", source: "https://www.dn.pt/cultura/jazz-em-agosto-na-gulbenkian-arranca-com-joachim-khn-a-solo-uma-raridade", note: "about ten days, mostly in August"}
+  occurrence: {from: "2026-07-31", until: "2026-08-09", source: "https://www.dn.pt/cultura/jazz-em-agosto-na-gulbenkian-arranca-com-joachim-khn-a-solo-uma-raridade", note: "the 42nd, by a paper of its first day. For August 2027 the tourist office has it with the dates still to be confirmed, https://www.visitlisboa.com/en/events/jazz-em-agosto-"}
+  website: "https://www.visitlisboa.com/en/events/jazz-em-agosto-"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Jazz_em_Agosto"
+  picture: {rule: "a concert at night in the open-air amphitheatre of the Gulbenkian garden", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Jazz_em_Agosto"
+  - "https://www.dn.pt/cultura/jazz-em-agosto-na-gulbenkian-arranca-com-joachim-khn-a-solo-uma-raridade"
+  - "https://www.visitlisboa.com/en/events/jazz-em-agosto-"
+  - "https://en.wikivoyage.org/wiki/Lisbon"
+unmodelled:
+  - fact: "It was first held in 1984, with concerts on Wednesday nights"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  New and daring jazz on summer nights, among the trees of the Gulbenkian garden by its lake. The Gulbenkian Foundation gives it; musicians come from Portugal, the rest of Europe and America.
+  Sun Ra, the Art Ensemble of Chicago and Ornette Coleman played here in past years. In 2026 there were 14 concerts, nine of them in the open.
+  No page read gives the price of a ticket.

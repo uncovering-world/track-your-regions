@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sardinhas-assadas
+ids: {wikidata: Q10368446}
+statements:
+  name: Sardinhas assadas
+  alias: [Sardinha assada, Grilled sardines]
+  shape: none
+  placed_in: {value: Portugal, source: "https://pt.wikipedia.org/wiki/Sardinha_assada", note: "a dish of the popular feasts of the whole country"}
+  held_at:
+    - {value: martinho-da-arcada, source: "https://www.martinhodaarcada.pt/", note: "with boiled potatoes and a salad of peppers"}
+    - {value: ponto-final, source: "https://postal.pt/nacional/este-e-um-dos-melhores-restaurantes-de-portugal/", note: "at Cacilhas, across the river; by a page of March 2024"}
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Sardinha_assada"
+  picture: {value: "A Tasquinha Sardines.jpg", note: "in Lisbon in October 2011"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Sardinha_assada"
+  - "https://www.martinhodaarcada.pt/"
+  - "https://egeac.pt/evento/arraial-santo-antonio/"
+  - "https://www.dn.pt/sociedade/alfama-vence-as-marchas-populares-de-lisboa"
+  - "https://en.wikivoyage.org/wiki/Lisbon/Bairro_Alto"
+  - "https://postal.pt/nacional/este-e-um-dos-melhores-restaurantes-de-portugal/"
+unmodelled:
+  - fact: "Grilled sardines are eaten all over Portugal, and a traveller in Lisbon expects them, above all in June"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Portugal it is not listed in Lisbon"
+  - fact: "In June they are grilled at the street parties of the old quarters, and restaurants all over the city serve them"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Whole sardines with coarse salt, grilled over charcoal and served with boiled potatoes and roasted peppers. At a street party they come on a thick slice of bread that takes up the fat.
+  Their high time is the feast of Santo António in June, when the old quarters smell of them.
+  They are one of the Seven Wonders of Portuguese Gastronomy. On 15 January 2010 the Portuguese sardine became the first fish of the European Union with the blue label of the Marine Stewardship Council for careful fishing.

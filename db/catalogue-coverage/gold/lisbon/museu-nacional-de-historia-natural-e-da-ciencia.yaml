@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museu-nacional-de-historia-natural-e-da-ciencia
+ids: {wikidata: Q10333586}
+statements:
+  name: National Museum of Natural History and Science
+  alias: [Museu Nacional de História Natural e da Ciência, MUHNAC]
+  shape: point
+  location: {lat: 38.71787, lon: -9.15074}
+  placed_in: Portugal > Lisbon
+  founded: {from: "2011-10", source: "https://www.museus.ulisboa.pt/historia", note: "out of the Natural History Museum, whose collections came here in 1858, and the Science Museum of the university, of 1985"}
+  construction: {from: "1857", until: "", source: "https://toponimialisboa.wordpress.com/2019/10/29/escola-politecnica/", note: "a new house after the fire of 22 April 1843, which destroyed the old one; built in phases, and no page read has the end"}
+  maker: {value: Pedro José Pézerat, role: architect, source: "https://pt.wikipedia.org/wiki/Escola_Politécnica_de_Lisboa", note: "the article says that the design is his"}
+  use:
+    - {value: polytechnic school, from: "18XX", until: "1911", source: "https://pt.wikipedia.org/wiki/Escola_Politécnica_de_Lisboa", note: "founded in 1837 in the older house, and in this one once it was built, from 1857 on"}
+    - {value: faculty of sciences, from: "1911", until: "2002", source: "https://www.museus.ulisboa.pt/historia", note: "the last lesson was in 1998"}
+    - {value: museum, from: "1858", source: "https://www.museus.ulisboa.pt/historia"}
+  access: {value: open, source: "https://www.museus.ulisboa.pt/horarios-e-precos", note: "Tuesday to Sunday 10:00-17:00, last entry half an hour before, closed on Monday; 6 EUR, 8 EUR with the botanical garden, free on Sunday from 10:00 to 13:00 (page and price table of 2026)"}
+  season_rule: {value: "Closed on public holidays", source: "https://www.museus.ulisboa.pt/horarios-e-precos"}
+  visible: something
+  address: "Rua da Escola Politécnica 58, Lisboa"
+  website: "https://www.museus.ulisboa.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Museum_of_Natural_History_and_Science,_Lisbon"
+  stood: {from: "18XX", source: "https://toponimialisboa.wordpress.com/2019/10/29/escola-politecnica/", note: "begun in 1857; the year it was finished is on no page read"}
+  picture: "Escola Politécnica de Lisboa.jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://www.museus.ulisboa.pt/historia"
+  - "https://www.museus.ulisboa.pt/horarios-e-precos"
+  - "https://www.museus.ulisboa.pt/colecoes"
+  - "https://en.wikipedia.org/wiki/National_Museum_of_Natural_History_and_Science,_Lisbon"
+  - "https://pt.wikipedia.org/wiki/Museu_Nacional_de_História_Natural_e_da_Ciência"
+  - "https://toponimialisboa.wordpress.com/2019/10/29/escola-politecnica/"
+  - "https://pt.wikipedia.org/wiki/Escola_Politécnica_de_Lisboa"
+unmodelled: []
+notes: |
+  The university's museum in the old Polytechnic School: animals, minerals and fossils, old instruments, and the chemistry laboratory and lecture room of the 19th century. The riding hall of the nobles' college, with its fine wooden ceiling, is here too.
+  It counts more than three million objects in its collections.
+  In March 1978 a fire destroyed much of the main building, with the zoological collections and a part of the geological ones. The house had burned before: on 22 April 1843 fire destroyed the one that had been a Jesuit novitiate from 1609 to 1759 and a college for young nobles from 1761 to 1837. Of the college the riding hall is left.
+  The botanical garden behind it, the astronomical observatory in Ajuda and the tropical garden in Belém belong to the museum.

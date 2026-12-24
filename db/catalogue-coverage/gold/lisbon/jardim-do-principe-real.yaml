@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jardim-do-principe-real
+ids: {wikidata: Q1107447}
+statements:
+  name: Jardim do Príncipe Real
+  alias: [Jardim França Borges, Príncipe Real Garden]
+  shape: area
+  location: {lat: 38.71627, lon: -9.14881}
+  placed_in: Portugal > Lisbon
+  within: {value: principe-real, source: "https://www.visitlisboa.com/en/places/fairs-and-markets-of-principe-real"}
+  construction:
+    - {from: "1861", until: "1869", source: "https://pt.wikipedia.org/wiki/Jardim_do_Príncipe_Real", note: "from the first earthworks"}
+    - {from: "1860", until: "1864", source: "https://pt.wikipedia.org/wiki/Reservatório_da_Patriarcal", note: "the reservoir under it, planned in 1856"}
+  maker:
+    - {value: João Francisco da Silva, role: designer, source: "https://pt.wikipedia.org/wiki/Jardim_do_Príncipe_Real", note: "gardener"}
+    - {value: Louis-Charles Mary, role: designer, source: "https://pt.wikipedia.org/wiki/Reservatório_da_Patriarcal", note: "of the reservoir; engineer"}
+  access: open
+  visible: something
+  address: "Praça do Príncipe Real, Lisboa"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Jardim_do_Príncipe_Real"
+  stood: {from: "1869", source: "https://pt.wikipedia.org/wiki/Jardim_do_Príncipe_Real", note: "the year it was planted and lit; the infobox of the article has it opened in 1853, the year of the plan"}
+  picture: "Patriarcal Reservoir 01.jpg"
+  outline: {osm: way/160122832}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://pt.wikipedia.org/wiki/Jardim_do_Príncipe_Real"
+  - "https://de.wikipedia.org/wiki/Jardim_do_Príncipe_Real"
+  - "https://www.visitlisboa.com/en/places/fairs-and-markets-of-principe-real"
+  - "https://www.visitlisboa.com/en/places/principe-real-organic-produce-fair"
+  - "https://www.visitlisboa.com/en/articles/the-century-old-tree-of-principe-real"
+  - "https://pt.wikipedia.org/wiki/Reservatório_da_Patriarcal"
+  - "https://toponimialisboa.wordpress.com/2015/09/30/ramalho-foi-do-principe-real-a-praca-rio-de-janeiro/"
+unmodelled: []
+notes: |
+  A small garden in the romantic taste, round a cypress whose branches spread flat over an iron frame, with benches in its shade. People call the tree the cedar of Buçaco; its crown is 23 metres across by the German article, and it is thought to have been planted when the garden was finished.
+  On Saturdays from 7:00 to 14:00 farmers sell organic food here. On the last Saturday and the last Monday of the month there is a fair of antiques and handicrafts, on the second Friday and Saturday one of handicrafts, and on the first Friday and Saturday one of fine foods.
+  Under the garden is the Patriarcal reservoir, an eight-sided cistern with 31 pillars of 9.25 metres, now a part of the Water Museum.
+  Much was begun on this ground and lost: a palace left unfinished, a Jesuit college that fell in the earthquake of 1755, a patriarchal church that burned, and a royal treasury given up in 1797.
+  From 5 November 1910 to 23 December 1948 the square was named Praça do Rio de Janeiro, by the city's own page on street names; the Portuguese article has 1911 to 1919.

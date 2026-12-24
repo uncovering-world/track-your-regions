@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bifana
+ids: {wikidata: Q9657134}
+statements:
+  name: Bifana
+  shape: none
+  placed_in: {value: Portugal, source: "https://en.wikipedia.org/wiki/Bifana", note: "eaten all across the country"}
+  held_at:
+    - {value: casa-do-alentejo, source: "https://casadoalentejo.pt/wp-content/uploads/2025/10/Menu-Taberna-Outubro-2025-PT-EN.pdf", note: "in its tavern, menu of October 2025"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bifana"
+  picture: {value: "Lisboa L1190473 (24935863390).jpg", note: "in Lisbon in February 2016"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bifana"
+  - "https://pt.wikipedia.org/wiki/Bifana"
+  - "https://amensagem.pt/2025/07/11/bifanas-do-afonso-rua-da-madalena-onde-cliente-do-costume-tem-prioridade/"
+  - "https://casadoalentejo.pt/wp-content/uploads/2025/10/Menu-Taberna-Outubro-2025-PT-EN.pdf"
+unmodelled:
+  - fact: "The Portuguese article has it made first in the 1960s, at the Café Boavista in Vendas Novas"
+    class: first-date
+    missing: "the time a dish was first made"
+  - fact: "The bifana is eaten all over Portugal, and a traveller in Lisbon expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Portugal it is not listed in Lisbon"
+  - fact: "Snack bars all over Lisbon serve it, As Bifanas do Afonso on Rua da Madalena among them"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Thin slices of pork cooked in garlic and white wine and put hot into a roll, with mustard or a hot sauce. In the south the meat is one light cutlet; in the north it is pulled to shreds and comes in a sauce.
+  At As Bifanas do Afonso, in the Baixa since 1975, people queue at the counter. In July 2025 a plain one cost 3 EUR there and only cash was taken.

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: queijadas-de-sintra
+ids: {wikidata: Q124301857}
+statements:
+  name: Queijadas de Sintra
+  alias: [Queijada de Sintra]
+  shape: none
+  placed_in: {value: Portugal > Lisbon > Sintra, source: "https://pt.wikipedia.org/wiki/Queijada_de_Sintra", note: "a cake of Sintra, west of Lisbon"}
+  held_at:
+    - {value: casa-piriquita, source: "https://piriquita.pt/", note: "the bakery at Sintra, which King Carlos I encouraged to make them"}
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Queijada_de_Sintra"
+  picture: {value: "Travesseiro de Sintra and Queijada de Sintra bakery pastries in Sintra, Portugal (55139884975).jpg", note: "the small round one, beside a travesseiro; in Sintra in May 2025"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Queijada_de_Sintra"
+  - "https://piriquita.pt/"
+  - "https://www.sintra-portugal.com/guides/sintra-free-inexpensive-cheap-low-cost.html"
+unmodelled:
+  - fact: "The article takes them back to the 13th century, to the reign of Sancho II"
+    class: first-date
+    missing: "the time a dish was first made"
+  - fact: "Other bakeries of Sintra make them too"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  A small round cake of fresh cheese, sugar, eggs and cinnamon in a thin crisp shell.
+  Until the middle of the 18th century they were made at home, and were used as a means of payment; papers in the national archive tell of it. A guide of Sintra has it that Maria Sapa was the first to make them for sale, in 1756. By the Portuguese article they were made on a larger scale only from the 19th century on. They come into Os Maias, the novel by Eça de Queirós.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: petiscos
+statements:
+  name: Petiscos
+  shape: none
+  placed_in: {value: Portugal, source: "https://www.cervejariatrindade.pt/petiscaria/", note: "small dishes of the whole country"}
+  held_at:
+    - {value: cervejaria-trindade, source: "https://www.cervejariatrindade.pt/petiscaria/", note: "from its own petiscos menu"}
+    - {value: casa-do-alentejo, source: "https://casadoalentejo.pt/taberna/", note: "those of the Alentejo, in its tavern"}
+    - {value: martinho-da-arcada, source: "https://www.martinhodaarcada.pt/martinho.html"}
+    - {value: solar-dos-presuntos, source: "https://observador.pt/2021/08/23/solar-dos-presuntos-reabre-com-esplanada-o-dobro-da-lotacao-e-uma-academia-de-formacao/", note: "on its terrace"}
+  picture: {rule: "a table with several small dishes to share, in a tavern of Lisbon", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.cervejariatrindade.pt/petiscaria/"
+  - "https://www.cervejariatrindade.pt/ementa/"
+  - "https://casadoalentejo.pt/taberna/"
+  - "https://www.martinhodaarcada.pt/martinho.html"
+  - "https://de.wikipedia.org/wiki/Bolinhos_de_Bacalhau"
+  - "https://en.wikipedia.org/wiki/Amêijoas_à_Bulhão_Pato"
+  - "https://observador.pt/2021/08/23/solar-dos-presuntos-reabre-com-esplanada-o-dobro-da-lotacao-e-uma-academia-de-formacao/"
+unmodelled:
+  - fact: "Petiscos are eaten all over Portugal, and a traveller in Lisbon expects them"
+    class: belongs-elsewhere
+    missing: "a way of eating of a whole country that a city's travellers expect: placed in Portugal it is not listed in Lisbon"
+  - fact: "Taverns and beer houses all over Lisbon serve them"
+    class: one-of-many-places
+    missing: "a way of eating served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Small dishes to share over a drink, before a meal or in place of one. Cod cakes, clams in garlic, small steaks in a roll, croquettes, and boards of ham and cheese are all petiscos.
+  No Wikidata item of them was found, and no article of their own.

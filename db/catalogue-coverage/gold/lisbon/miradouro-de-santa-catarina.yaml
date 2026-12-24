@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: miradouro-de-santa-catarina
+ids: {wikidata: Q10306318}
+statements:
+  name: Miradouro de Santa Catarina
+  alias: [Adamastor, Jardim do Alto de Santa Catarina, Jardim do Adamastor]
+  shape: point
+  location: {lat: 38.70955, lon: -9.14778}
+  placed_in: Portugal > Lisbon
+  construction:
+    - {until: "1877", source: "https://pt.wikipedia.org/wiki/Jardim_do_Alto_de_Santa_Catarina", note: "the garden; the city had refused a man grown rich in Brazil who wanted to build a big house here"}
+    - {until: "1927-06-10", source: "https://pt.wikipedia.org/wiki/Jardim_do_Alto_de_Santa_Catarina", note: "the monument to Adamastor"}
+  maker: {value: Júlio Vaz Júnior, role: artist, source: "https://pt.wikipedia.org/wiki/Jardim_do_Alto_de_Santa_Catarina", note: "of the monument to Adamastor"}
+  access: open
+  visible: something
+  address: "Alto de Santa Catarina, Lisboa"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Jardim_do_Alto_de_Santa_Catarina"
+  stood: {from: "1877", source: "https://pt.wikipedia.org/wiki/Jardim_do_Alto_de_Santa_Catarina"}
+  picture: "Miradouro de Santa Catarina - Lisboa - Portugal (49395973113).jpg"
+kinds:
+  viewpoints: {}
+  parks-and-gardens: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Jardim_do_Alto_de_Santa_Catarina"
+  - "https://www.visitlisboa.com/en/places/miradouro-de-santa-catarina"
+unmodelled: []
+notes: |
+  A wide terrace with a small garden, where young people sit in the evening with music and beer to watch the sun go down over the mouth of the Tagus and the bridge.
+  In the middle is Adamastor, the giant of the Cape of Good Hope in the Lusiads of Camões, in blue marble on piled rocks. Lisboners call the place after him; the tourist office says that few of them know its real name.

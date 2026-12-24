@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bolo-rei
+statements:
+  name: Bolo-rei
+  alias: [Bolo Rei]
+  shape: none
+  placed_in: {value: Portugal, source: "https://pt.wikipedia.org/wiki/Bolo-rei", note: "the Christmas cake of the whole country"}
+  held_at:
+    - {value: confeitaria-nacional, source: "https://www.confeitarianacional.com/a-nossa-oferta/", note: "the house that brought it to Portugal"}
+    - {value: pasteis-de-belem, source: "https://pasteisdebelem.pt/en/", note: "at Christmas time"}
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Bolo-rei"
+  picture: {value: "Bolo Rei - Natal.JPG", note: "of Portugal at Christmas 2010"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Bolo-rei"
+  - "https://www.confeitarianacional.com/a-nossa-oferta/"
+  - "https://www.confeitarianacional.com/sobre-nos/"
+  - "https://lojascomhistoria.pt/lojas/confeitaria-nacional"
+  - "https://pasteisdebelem.pt/en/"
+unmodelled:
+  - fact: "It was first sold in Portugal by the Confeitaria Nacional about 1870"
+    class: first-date
+    missing: "the time a dish was first made"
+  - fact: "Bolo-rei is eaten all over Portugal at Christmas, and a traveller in Lisbon at that time expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Portugal it is not listed in Lisbon"
+  - fact: "Bakeries all over Lisbon sell it"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  A crown of soft yeast dough with raisins, nuts and candied fruit, eaten from November to Kings' Day on 6 January. Its name is of the three kings.
+  Baltazar Castanheiro Júnior of the Confeitaria Nacional went to Paris for the recipe, and the confectioner Gregório fitted it to Portugal. The house also has it, on another page, that the founder, his father, brought the cake nearly 200 years ago.
+  When the republic came in 1910 the word king was unwelcome, and bakers sold it as bolo nacional or bolo-presidente, among other names.
+  Once there was a dried bean in it, and whoever found it had to pay for the next cake, and a small present of metal as well.

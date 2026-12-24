@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jardim-botanico-de-lisboa
+ids: {wikidata: Q943407}
+statements:
+  name: Lisbon Botanical Garden
+  alias: [Jardim Botânico de Lisboa, Jardim Botânico da Universidade de Lisboa]
+  shape: area
+  location: {lat: 38.7181, lon: -9.14895}
+  placed_in: Portugal > Lisbon
+  part_of: {value: museu-nacional-de-historia-natural-e-da-ciencia, role: component, source: "https://www.museus.ulisboa.pt/historia", note: "a part of the museum's estate, with hours and a ticket of its own"}
+  founded: {from: "1878", source: "https://www.museus.ulisboa.pt/historia"}
+  construction: {from: "1873", until: "1878", source: "https://pt.wikipedia.org/wiki/Jardim_Botânico_de_Lisboa", note: "the ground had been chosen in 1859"}
+  maker:
+    - {value: Edmund Goeze, role: designer, source: "https://pt.wikipedia.org/wiki/Jardim_Botânico_de_Lisboa", note: "of the upper part, from 1873"}
+    - {value: Jules Daveau, role: designer, source: "https://pt.wikipedia.org/wiki/Jardim_Botânico_de_Lisboa", note: "of the lower part, from 1876, with the avenue of palms"}
+  closure: {from: "2016-10", until: "2018-04-07", source: "https://pt.wikipedia.org/wiki/Jardim_Botânico_de_Lisboa", note: "for works on the watering, the lights and the paths"}
+  access: {value: open, source: "https://www.museus.ulisboa.pt/horarios-e-precos", note: "every day 10:00-17:00 from 1 October to 31 March and 9:00-20:00 from 1 April to 30 September, last entry half an hour before, though the tourist office still has it shut for works; 5 EUR, 8 EUR with the museum, free on Sunday from 10:00 to 13:00 (page and price table of 2026)"}
+  season_rule: {value: "Closed on 25 December and 1 January", source: "https://www.museus.ulisboa.pt/horarios-e-precos"}
+  visible: something
+  address: "Rua da Escola Politécnica, Lisboa"
+  website: "https://www.museus.ulisboa.pt/"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Jardim_Botânico_de_Lisboa"
+  stood: {from: "1878", source: "https://www.museus.ulisboa.pt/historia"}
+  picture: "Jardim Botânico de Lisboa - álea.jpg"
+  outline: {osm: way/40705510}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://www.museus.ulisboa.pt/historia"
+  - "https://www.museus.ulisboa.pt/horarios-e-precos"
+  - "https://pt.wikipedia.org/wiki/Jardim_Botânico_de_Lisboa"
+  - "https://en.wikipedia.org/wiki/National_Museum_of_Natural_History_and_Science,_Lisbon"
+unmodelled: []
+notes: |
+  A garden on a slope behind the old Polytechnic School, made to teach botany there. Plants from New Zealand, Australia, China, Japan and South America grow in the open, and a long avenue of palms runs through its lower part.
+  It belongs to the National Museum of Natural History and Science next door. The tropical garden in Belém is another garden of the same museum.
+  It has been a National Monument since 2010 and was on the World Monuments Watch in 2012. The butterfly house has given way to a garden of the senses.

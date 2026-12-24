@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: acorda
+ids: {wikidata: Q7309432}
+statements:
+  name: Açorda
+  shape: none
+  placed_in: {value: Portugal, source: "https://en.wikipedia.org/wiki/Açorda", note: "a dish of the Alentejo first of all"}
+  held_at:
+    - {value: casa-do-alentejo, source: "https://casadoalentejo.pt/wp-content/uploads/2026/11/Rest-Nov-PT-EN-2026-A4.pdf", note: "açorda à alentejana, with a poached egg, 9.50 EUR in November 2026"}
+    - {value: a-brasileira, source: "https://lojascomhistoria.pt/lojas/a-brasileira", note: "the kind with prawns, açorda de marisco"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Açorda"
+  picture: {value: "Açorda à Alentejana.jpg", note: "the kind of the Alentejo; where it was taken is not said"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Açorda"
+  - "https://pt.wikipedia.org/wiki/Açorda_à_alentejana"
+  - "https://de.wikipedia.org/wiki/Açorda"
+  - "https://casadoalentejo.pt/wp-content/uploads/2026/11/Rest-Nov-PT-EN-2026-A4.pdf"
+  - "https://lojascomhistoria.pt/lojas/a-brasileira"
+unmodelled:
+  - fact: "Gil Vicente names it in a play of the 16th century"
+    class: first-date
+    missing: "the time a dish was first made"
+  - fact: "Açorda is eaten all over Portugal, and a traveller in Lisbon expects it, above all with prawns"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Portugal it is not listed in Lisbon"
+  - fact: "Restaurants all over Lisbon serve it"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Stale bread made into a meal with garlic, coriander, olive oil and poached eggs. In the Alentejo it is a soup, with the hot broth poured over the bread; other kinds are as thick as porridge.
+  The one with prawns, açorda de marisco, is much liked in Lisbon.
+  The word is from Arabic, and the dish is said to go back to the time of Arab rule.

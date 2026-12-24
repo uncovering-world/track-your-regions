@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ginjinha
+ids: {wikidata: Q1525038}
+statements:
+  name: Ginjinha
+  alias: [Ginja]
+  shape: none
+  placed_in: {value: Portugal, source: "https://en.wikipedia.org/wiki/Ginjinha", note: "above all in Lisbon and in the west, round Óbidos and Alcobaça"}
+  held_at:
+    - {value: a-ginjinha, source: "https://lojascomhistoria.pt/lojas/a-ginjinha", note: "the bar where it was first sold, since 1840"}
+    - {value: casa-do-alentejo, source: "https://casadoalentejo.pt/wp-content/uploads/2025/10/Menu-Taberna-Outubro-2025-PT-EN.pdf", note: "that of Marvão, in its tavern, menu of October 2025"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ginjinha"
+  picture: {value: "Ginjinha Cherry Brandy Lisbon (5439781258).jpg", note: "in Lisbon in June 2010"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ginjinha"
+  - "https://pt.wikipedia.org/wiki/Ginjinha"
+  - "https://de.wikipedia.org/wiki/Ginjinha"
+  - "https://lojascomhistoria.pt/lojas/a-ginjinha"
+  - "https://ginjinhaespinheira.com/en/pages/historia"
+  - "https://casadoalentejo.pt/wp-content/uploads/2025/10/Menu-Taberna-Outubro-2025-PT-EN.pdf"
+unmodelled:
+  - fact: "The bar A Ginjinha has sold it since 1840"
+    class: first-date
+    missing: "the time a drink was first made"
+  - fact: "The ginja of the Serra da Estrela has a protected designation of origin; for that of Óbidos and Alcobaça a protected indication was applied for in 2013"
+    class: product-label
+    missing: "a protected designation of a product's origin, and when it was granted"
+  - fact: "Ginjinha is drunk all over Portugal, and a traveller in Lisbon expects it"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in Portugal it is not listed in Lisbon"
+  - fact: "Small bars near Rossio sell it by the glass, among them Sem Rival, of 1890, and Rubi, of 1931"
+    class: one-of-many-places
+    missing: "a drink served at an open set of places, of which held_at names only those with a file"
+notes: |
+  A sweet red liqueur of sour cherries steeped in spirit with sugar and cinnamon, of 17 to 20 percent. One drinks it standing, from a tiny glass or cup.
+  The question at the counter is com elas or sem elas: with or without cherries in the glass. The stones go on the ground.
+  By the story of the bar, a monk gave its founder Espinheira, a Galician, the recipe. In Óbidos it comes in a small cup of chocolate, which is eaten after it.
