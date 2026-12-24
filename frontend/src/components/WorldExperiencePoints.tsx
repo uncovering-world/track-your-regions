@@ -27,7 +27,7 @@
  *                  map's sources and layers)
  *
  * Mounted inside `<Map>`, so what it renders is sources and layers; the
- * control that belongs to it — the kind chips — is rendered by `RegionMapVT`
+ * control that belongs to it — the kind menu — is rendered by `RegionMapVT`
  * beside the map's other chrome.
  */
 
@@ -38,17 +38,18 @@ import { useTheme } from '@mui/material/styles';
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   SOURCE_WORLD_POINTS, SOURCE_WORLD_HOVER,
-  worldLayersFor, worldSplitIconFor,
+  worldLayersFor,
   worldHoverGlowLayer, worldHoverRingLayer,
 } from './experienceMarkers/worldPointLayers';
 import { EMPTY_FC, onGround, placesInHeat } from './experienceMarkers/layers';
-import { addSplitPinImages } from './experienceMarkers/scene';
 import {
   queryForView, sameQuestion, type ViewportBounds,
 } from './experienceMarkers/worldPointsView';
 import {
   useWorldPointInteractions, type WorldPoint,
 } from './experienceMarkers/useWorldPointInteractions';
+import { usePinVisits } from '../hooks/useVisitedExperiences';
+import { PIN } from '../theme/tokens';
 import { fetchWorldPoints, worldPointsCollection, type WorldPointsQuery } from '../api/worldPoints';
 import { useHoverActions } from '../hooks/useHoverContext';
 import { useAppAddress } from '../hooks/useAppAddress';
@@ -82,6 +83,7 @@ export function WorldExperiencePoints({ kindId, kindNameOf }: WorldExperiencePoi
   const { go } = useAppAddress();
   const { selectedWorldView, isCustomWorldView } = useNavigation();
   const queryClient = useQueryClient();
+  const { isPinTicked } = usePinVisits();
 
   /**
    * Where the map is looking, sampled when it stops.
@@ -127,7 +129,7 @@ export function WorldExperiencePoints({ kindId, kindNameOf }: WorldExperiencePoi
   /**
    * The FeatureCollection MapLibre wants, built once per answer.
    *
-   * Memoised on the answer itself rather than on the query key, because the
+   * Memoised on the answer itself and on what is ticked, because the
    * build is the expensive half of this layer — a feature per cell of the
    * overview, or per pin of a marker read — and a rebuild on any other render would re-parse the whole collection
    * for a picture that has not changed.
@@ -140,7 +142,7 @@ export function WorldExperiencePoints({ kindId, kindNameOf }: WorldExperiencePoi
    * style churn the mount gate below exists to avoid, paid per crossing rather
    * than once per load.
    *
-   * So a **chip switch keeps the previous kind on screen for the round trip**,
+   * So a **switch of kind keeps the previous kind on screen for the round trip**,
    * the way a pan keeps the previous box. Nothing here could do otherwise: an
    * answer echoes the tier it was built for but never the kind it
    * was asked for, so a stale kind is not detectable from one — and the pins it
@@ -149,13 +151,8 @@ export function WorldExperiencePoints({ kindId, kindNameOf }: WorldExperiencePoi
    */
   const collection = useMemo(() => {
     if (!answer) return EMPTY_FC;
-    // A map of one kind draws every pin in that kind's colour: no split disc.
-    return worldPointsCollection(answer, kindId === null ? worldSplitIconFor : undefined);
-  }, [answer, kindId]);
-
-  // The split discs' images, drawn the first time the map asks for one; the
-  // region layer registers its own, and neither is mounted with the other.
-  useEffect(() => (mapRef ? addSplitPinImages(mapRef.getMap()) : undefined), [mapRef]);
+    return worldPointsCollection(answer, id => (isPinTicked(id) ? PIN.been : PIN.place));
+  }, [answer, isPinTicked]);
 
   // The ring, written straight to its source rather than held as state — see
   // `ExperienceMarkers`, where the same ref exists for the same reason: this

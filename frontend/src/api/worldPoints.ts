@@ -44,6 +44,7 @@ export interface WorldPointProperties {
   experienceName: string;
   kindId: number | null;
   type: string | null;
+  color: string;
   /** Whether the source placed the point only roughly (#1912), drawn as a ring. */
   approximate?: boolean;
   /**
@@ -58,8 +59,6 @@ export interface WorldPointProperties {
    * (`worldHeatmapLayer`). Absent on a pin, which is one place.
    */
   w?: number;
-  /** The split disc's image, for a place drawn in several kinds (`worldSplitMarkerLayer`). */
-  icon?: string;
 }
 
 /** One point's kinds as the answer carries them: every kind of a place in more than one, else null. */
@@ -125,13 +124,11 @@ export async function fetchWorldPoints(query: WorldPointsQuery): Promise<WorldPo
  * stands for: a site counts once, shared over its parts that are no places of a
  * kind of their own. Names and identity are populated only for the markers tier.
  *
- * `iconFor` names the split disc of a place in several kinds; the layer that
- * draws it decides when there is one (`worldSplitIconFor`), since a map of one
- * kind draws every pin in that kind's colour.
+ * `colorOf` gives a pin its colour by its place: green where the traveller has been.
  */
 export function worldPointsCollection(
   answer: WorldPointsResponse,
-  iconFor?: (kinds: NonNullable<WorldPointKinds>) => string | undefined,
+  colorOf: (placeId: number) => string,
 ): GeoJSON.FeatureCollection<GeoJSON.Point, Partial<WorldPointProperties>> {
   const { count, lng, lat, weight } = answer;
   // An overview point's only property: how many places its cell stands for (#3100).
@@ -141,8 +138,6 @@ export function worldPointsCollection(
   for (let index = 0; index < count; index += 1) {
     const geometry: GeoJSON.Point = { type: 'Point', coordinates: [lng[index], lat[index]] };
     const kinds = answer.kinds?.[index] ?? null;
-    // A point placed only roughly keeps its ring rather than a split disc over it (#1912).
-    const icon = kinds && answer.approximate?.[index] !== true ? iconFor?.(kinds) : undefined;
     features[index] = labelled
       ? {
         type: 'Feature',
@@ -155,10 +150,10 @@ export function worldPointsCollection(
           experienceName: answer.experienceName![index],
           kindId: answer.kindId![index],
           type: answer.type![index],
+          color: colorOf(answer.placeId![index]),
           // The scene's pin paint reads it: a ring for a point placed only roughly (#1912).
           approximate: answer.approximate?.[index] === true,
           ...(kinds ? { kindIds: kinds.map(kind => kind.kindId).join(',') } : {}),
-          ...(icon ? { icon } : {}),
         },
       }
       : { type: 'Feature', geometry, properties: weighed(index) };

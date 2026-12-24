@@ -84,7 +84,7 @@ export function GroundChooser({ map, open, choose, above = POINTER_LAYERS }: Gro
   );
 }
 
-/** The kind's colour, as the place's pin and outline are drawn in. */
+/** The mark the place has on the map: ink, green where the traveller has been, red while it is open. */
 export function PlaceSwatch({ color }: { color: string }) {
   return (
     <Box

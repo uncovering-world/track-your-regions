@@ -17,12 +17,11 @@
  * into the other's.
  */
 
-import type { CircleLayerSpecification, SymbolLayerSpecification } from 'maplibre-gl';
+import type { CircleLayerSpecification } from 'maplibre-gl';
 import type { HeldGround } from '../../api/experiences';
 import type { MarkerData } from './buildMarkers';
 import { UNTIL_ITS_GROUND } from './groundLayers';
-import { HOVERED_PLACE, OPEN_PLACE } from '../../theme/tokens';
-import { experienceColor } from '../../utils/kindColors';
+import { HOVERED_PLACE, OPEN_PLACE, PIN } from '../../theme/tokens';
 
 /** The three GeoJSON sources the scene is drawn from, by role. */
 export const SCENE_SOURCES = {
@@ -33,14 +32,8 @@ export const SCENE_SOURCES = {
 
 // Layer ids
 export const LAYER_MARKERS = 'exp-markers-points';
-/** The split disc drawn over a pin that shows several kinds (#1262). */
-export const LAYER_MARKERS_SPLIT = 'exp-markers-split';
-/**
- * The layers one pin is drawn with: its point and the split disc over a pin
- * that shows several kinds. Queried together, because a pointer over either is
- * a pointer over the same pin.
- */
-export const MARKER_LAYERS = [LAYER_MARKERS, LAYER_MARKERS_SPLIT] as const;
+/** The layers a pin is drawn with, which a pointer over it is asked of. */
+export const MARKER_LAYERS = [LAYER_MARKERS] as const;
 export const LAYER_HOVER_GLOW = 'exp-hover-glow';
 export const LAYER_HOVER_RING = 'exp-hover-ring';
 export const LAYER_HIGHLIGHT_RING = 'exp-highlight-ring';
@@ -59,18 +52,19 @@ export const sceneMarkerLayer: CircleLayerSpecification = {
   type: 'circle',
   source: SCENE_SOURCES.markers,
   filter: UNTIL_ITS_GROUND,
+  // In a crowded centre the places the traveller has been to lie on top.
+  layout: { 'circle-sort-key': ['case', ['==', ['get', 'color'], PIN.been], 1, 0] },
   paint: {
-    // Decided once, in `experienceColor` (the kind's colour, refined by the type
-    // where the types are told apart), and carried on the feature: a `match` on
-    // the type value here has no literal to key a museum's blue on and drops a
-    // monument into the fallback (#814).
+    // Ink, or green once the traveller has been (ADR-0314): the kind is the list's and the hover card's to say.
     //
-    // A pin the source placed only roughly (#1853) is a ring in that colour
+    // A pin the source placed only roughly (#1853) is a ring in its colour
     // rather than a disc (#1912): "about here", so a traveller does not
     // navigate to it as if it were exact. The point's card says why.
     'circle-color': ['case', ['==', ['get', 'approximate'], true], '#ffffff', ['get', 'color']],
-    'circle-radius': 6,
-    'circle-stroke-width': ['case', ['==', ['get', 'approximate'], true], 3, 2],
+    // Small over a country, where hundreds stand side by side, and full size over a city.
+    'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 3.5, 8, 4.5, 11, 6],
+    'circle-stroke-width': ['interpolate', ['linear'], ['zoom'],
+      5, ['case', ['==', ['get', 'approximate'], true], 2, 1], 11, ['case', ['==', ['get', 'approximate'], true], 3, 2]],
     'circle-stroke-color': ['case', ['==', ['get', 'approximate'], true], ['get', 'color'], '#ffffff'],
   },
 };
@@ -144,103 +138,8 @@ export const sceneHoverRingLayer: CircleLayerSpecification = {
   },
 };
 
-/**
- * A pin that shows several kinds of a place, drawn over its plain disc as a disc
- * split into one slice per kind (#1262): the Capitoline Museums half blue for
- * Art Museums and half brown for Archaeology. The image is drawn on first use
- * from the colours its name carries (`addSplitPinImages`). The split disc is one
- * of the pin's interactive layers (`MARKER_LAYERS`); the plain disc under it is
- * what shows if the image cannot be drawn.
- */
-export const sceneSplitMarkerLayer: SymbolLayerSpecification = {
-  id: LAYER_MARKERS_SPLIT,
-  type: 'symbol',
-  source: SCENE_SOURCES.markers,
-  filter: ['all', ['has', 'icon'], UNTIL_ITS_GROUND],
-  layout: {
-    'icon-image': ['get', 'icon'],
-    'icon-allow-overlap': true,
-    'icon-ignore-placement': true,
-  },
-};
-
-/** A pin's layers, bottom to top: the point, then its split disc over it. */
-export const SCENE_MARKER_ORDER = [sceneMarkerLayer, sceneSplitMarkerLayer] as const;
-
-/** The image name of a split pin: its colours, in the kinds' display order. */
-const SPLIT_PIN_PREFIX = 'pin-split:';
-export function splitPinIcon(colors: readonly string[]): string {
-  return `${SPLIT_PIN_PREFIX}${colors.join(',')}`;
-}
-
-/**
- * The split disc of a pin whose kinds have these colours, one slice per kind,
- * on both maps; undefined where every slice would be one colour, so the plain
- * disc is drawn.
- */
-export function splitPinIconFor(colors: readonly string[]): string | undefined {
-  return new Set(colors).size > 1 ? splitPinIcon(colors) : undefined;
-}
-
-/** The disc's radius and stroke, the plain pin's (`sceneMarkerLayer`). */
-const PIN_RADIUS = 6;
-const PIN_STROKE = 2;
-const PIXEL_RATIO = 2;
-
-/**
- * A split disc as MapLibre takes an image, or null where no canvas can be had
- * (a test's DOM, a browser that refuses one): the plain disc under it stays.
- */
-export function drawSplitPin(colors: readonly string[]): { width: number; height: number; data: Uint8ClampedArray } | null {
-  const size = (PIN_RADIUS + PIN_STROKE) * 2 * PIXEL_RATIO;
-  const canvas = typeof document === 'undefined' ? null : document.createElement('canvas');
-  const ctx = canvas?.getContext('2d');
-  if (!canvas || !ctx) return null;
-  canvas.width = size;
-  canvas.height = size;
-  const centre = size / 2;
-  const radius = PIN_RADIUS * PIXEL_RATIO;
-  colors.forEach((color, i) => {
-    const from = -Math.PI / 2 + (2 * Math.PI * i) / colors.length;
-    const to = -Math.PI / 2 + (2 * Math.PI * (i + 1)) / colors.length;
-    ctx.beginPath();
-    ctx.moveTo(centre, centre);
-    ctx.arc(centre, centre, radius, from, to);
-    ctx.closePath();
-    ctx.fillStyle = color;
-    ctx.fill();
-  });
-  // MapLibre draws a circle's stroke outside its radius, so the ring is centred
-  // half a stroke out: a split pin is the plain pin's size, not a smaller disc.
-  ctx.beginPath();
-  ctx.arc(centre, centre, (PIN_RADIUS + PIN_STROKE / 2) * PIXEL_RATIO, 0, 2 * Math.PI);
-  ctx.lineWidth = PIN_STROKE * PIXEL_RATIO;
-  ctx.strokeStyle = '#ffffff';
-  ctx.stroke();
-  return { width: size, height: size, data: ctx.getImageData(0, 0, size, size).data };
-}
-
-/** The part of a map this needs, so a test can hand in a stand-in. */
-interface ImageHost {
-  on(type: 'styleimagemissing', listener: (e: { id: string }) => void): unknown;
-  off(type: 'styleimagemissing', listener: (e: { id: string }) => void): unknown;
-  hasImage(id: string): boolean;
-  addImage(id: string, image: { width: number; height: number; data: Uint8ClampedArray }, options: { pixelRatio: number }): unknown;
-}
-
-/**
- * Draw a split pin's image the first time the map asks for it, on either map
- * (#1262). Returns the way to stop.
- */
-export function addSplitPinImages(map: ImageHost): () => void {
-  const onMissing = (e: { id: string }) => {
-    if (!e.id.startsWith(SPLIT_PIN_PREFIX) || map.hasImage(e.id)) return;
-    const image = drawSplitPin(e.id.slice(SPLIT_PIN_PREFIX.length).split(','));
-    if (image) map.addImage(e.id, image, { pixelRatio: PIXEL_RATIO });
-  };
-  map.on('styleimagemissing', onMissing);
-  return () => { map.off('styleimagemissing', onMissing); };
-}
+/** A pin's layers, bottom to top. */
+export const SCENE_MARKER_ORDER = [sceneMarkerLayer] as const;
 
 /**
  * What is painted over the pins, bottom to top: the selection, then the hover.
@@ -364,12 +263,6 @@ export function buildHighlightData(places: ReadonlyArray<HighlightPlace>): GeoJS
   };
 }
 
-/** A marker's `icon` property, present only where its kinds split the disc. */
-function splitIconProperty(colors: readonly string[] | undefined): { icon?: string } {
-  const icon = colors ? splitPinIconFor(colors) : undefined;
-  return icon ? { icon } : {};
-}
-
 /**
  * Whether a feature of the markers source is a pin of this object: the place it
  * opens, or another object that lists the same point (`MarkerData.experienceIds`),
@@ -389,6 +282,8 @@ export function featureShowsExperience(
  */
 export function buildMarkerFeatures(
   markers: ReadonlyArray<MarkerData>,
+  /** Whether the traveller has been to the place a pin stands for. */
+  isBeen: (placeId: number) => boolean = () => false,
 ): GeoJSON.FeatureCollection<GeoJSON.Point> {
   return {
     type: 'FeatureCollection',
@@ -414,14 +309,7 @@ export function buildMarkerFeatures(
         locationId: m.locationId,
         name: m.locationName || m.experience.name,
         experienceName: m.experience.name,
-        // The pin's colour, decided once for every surface (`experienceColor`):
-        // the kind's, refined by the type where the types are told apart.
-        color: m.kindColors?.[0] ?? experienceColor(m.experience.kind_id, m.experience.type),
-        // A pin that shows several kinds of the place draws them as a split disc
-        // (#1262), except a point placed only roughly, whose ring the disc would
-        // cover: its card says so either way, and the ring is what a traveller
-        // navigating by the map needs (#1912).
-        ...(m.location?.approximate != null ? {} : splitIconProperty(m.kindColors)),
+        color: isBeen(m.locationId ?? m.experienceId) ? PIN.been : PIN.place,
         // Whether the source placed the point only roughly (#1853), which the
         // pin shows as a ring rather than a disc (#1912).
         approximate: m.location?.approximate != null,

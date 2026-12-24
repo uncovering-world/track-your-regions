@@ -34,9 +34,9 @@ describe('buildExtentData', () => {
 });
 
 describe('the extent layers', () => {
-  it('paint in the feature\'s own colour, so two kinds are never one wash', () => {
-    expect(spec(extentFillLayer).paint?.['fill-color']).toEqual(['coalesce', ['get', 'color'], '#B45309']);
-    expect(spec(extentLineLayer).paint?.['line-color']).toEqual(['coalesce', ['get', 'color'], '#B45309']);
+  it('paint in the feature\'s own colour, which says whether the place is open or under the pointer', () => {
+    expect(spec(extentFillLayer).paint?.['fill-color']).toEqual(['get', 'color']);
+    expect(spec(extentLineLayer).paint?.['line-color']).toEqual(['get', 'color']);
   });
 
   it('is a wash under the pin rather than a shape over it', () => {

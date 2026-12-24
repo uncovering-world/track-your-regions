@@ -18,7 +18,7 @@ import type { ExpressionSpecification } from 'maplibre-gl';
 import { MAP } from '../../theme/tokens';
 import {
   SCENE_SOURCES, EMPTY_FC,
-  sceneMarkerLayer, sceneSplitMarkerLayer,
+  sceneMarkerLayer,
   sceneHoverGlowLayer, sceneHoverRingLayer, sceneHighlightRingLayer, sceneHighlightPointLayer,
 } from './scene';
 
@@ -29,7 +29,7 @@ export {
 } from './scene';
 
 /**
- * The three shapes of layer this file declares, named so that a definition can
+ * The two shapes of layer this file declares, named so that a definition can
  * be *spread* into another one. `LayerProps` is a union over every layer type,
  * and spreading a value typed as the union loses the discriminant, so the world
  * layer — which is these layers over its own GeoJSON source (`worldPointLayers.ts`) —
@@ -37,7 +37,6 @@ export {
  */
 type CircleLayerProps = Extract<LayerProps, { type: 'circle' }>;
 type HeatmapLayerProps = Extract<LayerProps, { type: 'heatmap' }>;
-type SymbolLayerProps = Extract<LayerProps, { type: 'symbol' }>;
 
 export const SOURCE_MARKERS = SCENE_SOURCES.markers;
 const LAYER_HEAT = 'exp-heatmap';
@@ -82,13 +81,8 @@ export const SOURCE_HOVER = SCENE_SOURCES.hover;
 export const SOURCE_EXTENT = 'exp-extent';
 
 /**
- * The extent source's payload: one feature carrying the colour its pin is drawn
- * in, so the outline and the marker read as the same object.
- *
- * The colour rides on the feature rather than on the layer for the reason the
- * markers' does (#814): a paint expression keyed on a literal hangs a kind's
- * colour on a value some other kind also carries, and the same object then
- * reads two colours depending on where you look at it.
+ * The extent source's payload: one feature carrying the colour that says why it is drawn, the open
+ * place's or that of the place under the pointer, as their rings do.
  */
 export function buildExtentData(
   boundary: GeoJSON.Geometry | null | undefined,
@@ -180,8 +174,7 @@ export const heatmapLayer: HeatmapLayerProps = {
 
 /**
  * The pins fade in across the band the heat fades out over. The ramp is one
- * value for every pin layer, so the point and its split disc arrive together,
- * and so does whatever another map draws on a pin.
+ * value for every pin layer, whatever another map draws on a pin included.
  */
 export const MARKER_FADE_IN: ExpressionSpecification = ['interpolate', ['linear'], ['zoom'],
   MARKER_FADE_START, 0, HEATMAP_MAX_ZOOM, 1];
@@ -207,13 +200,6 @@ export const markerLayer: CircleLayerProps = {
   },
 };
 
-/** The split disc of a pin that shows several kinds (#1262), fading in with the pin under it. */
-export const markerSplitLayer: SymbolLayerProps = {
-  ...sceneSplitMarkerLayer,
-  minzoom: MARKER_FADE_START,
-  paint: { 'icon-opacity': MARKER_FADE_IN },
-};
-
 // The selection and the hover are the scene's as they stand: nothing about them
 // changes with the heatmap, so this map adds nothing to them.
 export const hoverGlowLayer: CircleLayerProps = sceneHoverGlowLayer;
@@ -229,16 +215,14 @@ const LAYER_EXTENT_LINE = 'exp-extent-line';
  *
  * 15%, and the number is against a specific failure: at 30% the basemap's own
  * place names stopped being readable inside Pompeii, and a traveller reading a
- * site's outline is usually reading the streets under it at the same time. The
- * fallback colour is Archaeology's amber-brown, which is the only kind with an
- * extent today; the feature's own colour is what actually paints.
+ * site's outline is usually reading the streets under it at the same time.
  */
 export const extentFillLayer: LayerProps = {
   id: LAYER_EXTENT_FILL,
   type: 'fill',
   source: SOURCE_EXTENT,
   paint: {
-    'fill-color': ['coalesce', ['get', 'color'], '#B45309'],
+    'fill-color': ['get', 'color'],
     'fill-opacity': 0.15,
   },
 };
@@ -257,7 +241,7 @@ export const extentLineLayer: LayerProps = {
   type: 'line',
   source: SOURCE_EXTENT,
   paint: {
-    'line-color': ['coalesce', ['get', 'color'], '#B45309'],
+    'line-color': ['get', 'color'],
     'line-width': 2,
     'line-opacity': 0.9,
   },

@@ -1917,11 +1917,11 @@ CREATE INDEX IF NOT EXISTS idx_regions_world_view_id ON regions(world_view_id);
 -- =============================================================================
 -- What a traveller browses by, and what they would call the thing in front of
 -- them: a World Heritage site, an art museum, a monument. Each kind is its own
--- list, pin colour and count, and it is offered to readers only once a sync
+-- list and count, and it is offered to readers only once a sync
 -- fills it on its own terms (decision 2). A *source* -- a row of
 -- experience_sources below -- is a list we read to fill a kind: a kind may
 -- have several, and one source may feed several kinds (decision 3). The kinds
--- are seeded under the ids of the sources that fill them, so a colour or an
+-- are seeded under the ids of the sources that fill them, so an
 -- order keyed on those ids reads the same through the membership's kind_id
 -- as it did through the source row (#819).
 CREATE TABLE IF NOT EXISTS experience_kinds (
@@ -1931,7 +1931,7 @@ CREATE TABLE IF NOT EXISTS experience_kinds (
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
-COMMENT ON TABLE experience_kinds IS 'A kind of place a traveller browses by (ADR-0045 decision 1): its own list, pin colour and count. Filled by one or more sources (experience_sources); a place''s membership in it is a row of source_records.';
+COMMENT ON TABLE experience_kinds IS 'A kind of place a traveller browses by (ADR-0045 decision 1): its own list and count. Filled by one or more sources (experience_sources); a place''s membership in it is a row of source_records.';
 COMMENT ON COLUMN experience_kinds.name IS 'What a traveller calls the thing in front of them -- World Heritage Sites, Art Museums -- never a source''s name for a selection rule (ADR-0045 decision 8).';
 COMMENT ON COLUMN experience_kinds.display_priority IS 'Display order of the kind''s list and pills (lower = shown first).';
 

@@ -144,5 +144,22 @@ export const MAP: Record<'light' | 'dark', MapTokens> = {
  */
 export const OPEN_PLACE = '#c0563f';
 
+/**
+ * A place on the map: ink, and green once the traveller has been. One value for both themes, since
+ * every pin stands on a white ring of its own; the green is lighter than a visited region's, so
+ * the two states are told apart at a pin's size and a pin is told from the land under it.
+ */
+export const PIN = { place: '#20241f', been: '#2e9b57' } as const;
+
+/**
+ * A place drawn as its own outline or line, which has no ring to stand on and so takes the ground's
+ * colours. The two are three to one apart in lightness in either theme, as a pin's are, so a reader
+ * who sees no green still tells them; a street, drawn half through, is told by its width as well.
+ */
+export const GROUND: Record<'light' | 'dark', { place: string; been: string }> = {
+  light: { place: '#20241f', been: '#2e9b57' },
+  dark: { place: '#f0ede2', been: '#2e9b57' },
+};
+
 /** The ring round the place under the pointer, read on either ground. */
 export const HOVERED_PLACE = '#4f7f99';

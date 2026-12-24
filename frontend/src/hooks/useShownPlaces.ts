@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import type { Experience } from '../api/experiences';
-import { shownKinds } from '../components/experienceMarkers/buildMarkers';
+import { isPlaceShown } from '../components/experienceMarkers/buildMarkers';
 import { nameHolds, shownInKind } from '../utils/placeKinds';
 import { useExperienceContext } from './useExperienceContext';
 import { useVisitedExperiences } from './useVisitedExperiences';
@@ -28,5 +28,5 @@ export function useShownPlaces(places: readonly Experience[]): Experience[] {
   const { placeFilter, kindNarrowings, selectedExperienceId } = useExperienceContext();
   const passes = usePassesFilter();
   return useMemo(() => places.filter(place => place.id === selectedExperienceId
-    || (shownKinds(place, placeFilter.kindId, kindNarrowings).length > 0 && passes(place))), [places, placeFilter.kindId, kindNarrowings, selectedExperienceId, passes]);
+    || (isPlaceShown(place, placeFilter.kindId, kindNarrowings) && passes(place))), [places, placeFilter.kindId, kindNarrowings, selectedExperienceId, passes]);
 }

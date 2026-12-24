@@ -10,17 +10,14 @@
 import { MAP } from '../../theme/tokens';
 import { describe, it, expect } from 'vitest';
 import {
-  SOURCE_WORLD_POINTS, WORLD_MARKER_LAYERS,
+  WORLD_MARKER_LAYERS,
   worldCappedMarkerLayer, worldHeatmapLayer, worldLayersFor,
   worldMarkerLayer, worldHoverGlowLayer, worldHoverRingLayer,
-  worldSplitMarkerLayer, worldSplitIconFor,
 } from './worldPointLayers';
 import {
   MARKER_FADE_START,
-  heatmapLayer, markerLayer, markerSplitLayer, onGround, placesInHeat,
+  heatmapLayer, markerLayer, onGround, placesInHeat,
 } from './layers';
-import { splitPinIcon } from './scene';
-import { experienceColor } from '../../utils/kindColors';
 
 /**
  * A layer read as a plain record.
@@ -36,17 +33,8 @@ describe('the world layer borrows the region layer\'s paint', () => {
     expect(asRecord(worldHeatmapLayer).paint).toEqual(asRecord(heatmapLayer).paint);
   });
 
-  it('keeps the marker\'s radius and fade, changing only the colours it has to derive', () => {
-    const shared = asRecord(asRecord(markerLayer).paint);
-    const world = asRecord(asRecord(worldMarkerLayer).paint);
-    const derived = ['circle-color', 'circle-stroke-color'];
-    for (const property of Object.keys(shared)) {
-      if (derived.includes(property)) continue;
-      expect(world[property]).toEqual(shared[property]);
-    }
-    expect(world['circle-color']).not.toEqual(shared['circle-color']);
-    // The ring of a point placed only roughly, in the kind's colour (#1912).
-    expect(JSON.stringify(world['circle-stroke-color'])).toContain('"approximate"');
+  it('draws a pin as the region layer does, colour and all', () => {
+    expect(asRecord(worldMarkerLayer).paint).toEqual(asRecord(markerLayer).paint);
   });
 
   it('takes the heat\'s steps from the ground it is drawn on', () => {
@@ -107,7 +95,7 @@ describe('the layer ids', () => {
     // layer, so every pin would have fallen through to the region under it.
     // `useMapInteractions` returns false when nothing listed here is drawn,
     // which is what lets a click reach the map.
-    const pinLayers = [worldMarkerLayer, worldSplitMarkerLayer, worldCappedMarkerLayer]
+    const pinLayers = [worldMarkerLayer, worldCappedMarkerLayer]
       .map(layer => String(asRecord(layer).id));
     expect([...WORLD_MARKER_LAYERS].sort()).toEqual(pinLayers.sort());
   });
@@ -138,12 +126,6 @@ describe('what a capped read draws', () => {
   });
 
   it('asks the colour the same way as the ordinary pins, and the radius too', () => {
-    // The *expression* is shared, which is all this can assert: below the band
-    // the features carry no `kindId` — a coordinate is the whole of an overview
-    // point — so the same expression resolves to the unknown colour there and
-    // to the kind's colour above the band. The comment beside the layer says
-    // so; a test claiming "the same colours" would be claiming the tier's data
-    // rather than the layer's definition.
     const capped = asRecord(asRecord(worldCappedMarkerLayer).paint);
     const world = asRecord(asRecord(worldMarkerLayer).paint);
     expect(capped['circle-color']).toEqual(world['circle-color']);
@@ -162,7 +144,6 @@ describe('worldLayersFor', () => {
     worldLayersFor(answer).map(layer => String(asRecord(layer).id));
   const heat = String(asRecord(worldHeatmapLayer).id);
   const pins = String(asRecord(worldMarkerLayer).id);
-  const split = String(asRecord(worldSplitMarkerLayer).id);
   const capped = String(asRecord(worldCappedMarkerLayer).id);
 
   it('draws an overview through the heat alone — its features have no identity to pin', () => {
@@ -172,11 +153,11 @@ describe('worldLayersFor', () => {
   it('draws a markers answer through the heat and the pins, so the band cross-fades', () => {
     // Both span MARKER_FADE_START → HEATMAP_MAX_ZOOM on purpose; dropping either
     // inside the band makes the handover a cutoff instead of a fade.
-    expect(ids({ detail: 'markers' })).toEqual([heat, pins, split]);
+    expect(ids({ detail: 'markers' })).toEqual([heat, pins]);
   });
 
   it('replaces the heat with the capped pins when a marker read was capped, never an overview (#3100)', () => {
-    expect(ids({ detail: 'markers', truncated: true })).toEqual([capped, pins, split]);
+    expect(ids({ detail: 'markers', truncated: true })).toEqual([capped, pins]);
     // The overview's points carry no identity, only their cell's weight, so a pin drawn from one would answer nothing.
     expect(ids({ detail: 'overview', truncated: true })).toEqual([heat]);
   });
@@ -196,25 +177,5 @@ describe('worldLayersFor', () => {
     for (const truncated of [undefined, true as const]) {
       expect(ids({ detail: 'overview', truncated })).toEqual([heat]);
     }
-  });
-});
-
-describe('a place in several kinds on the world map (#1262)', () => {
-  it("draws its split disc with the region layer's own layer, on this source", () => {
-    const { id, source, ...rest } = asRecord(worldSplitMarkerLayer);
-    const { id: regionId, source: regionSource, ...regionRest } = asRecord(markerSplitLayer);
-    expect(source).toBe(SOURCE_WORLD_POINTS);
-    expect(id).not.toBe(regionId);
-    expect(regionSource).not.toBe(SOURCE_WORLD_POINTS);
-    expect(rest).toEqual(regionRest);
-  });
-
-  it('splits the Capitoline Museums by their kinds, each in its colour for the type there', () => {
-    const icon = worldSplitIconFor([{ kindId: 2, type: null }, { kindId: 5, type: 'museum' }]);
-    expect(icon).toBe(splitPinIcon([experienceColor(2, null), experienceColor(5, 'museum')]));
-  });
-
-  it('draws no split where every slice would be one colour', () => {
-    expect(worldSplitIconFor([{ kindId: 5, type: 'museum' }, { kindId: 5, type: 'museum' }])).toBeUndefined();
   });
 });

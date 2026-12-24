@@ -36,7 +36,7 @@ export const NOT_CLUSTER: maplibregl.FilterSpecification = ['!', ['has', 'point_
 
 /**
  * A scene pin layer as this map draws it: the same layer, kept off the
- * clusters. A layer with a filter of its own (the split disc's) keeps it, joined
+ * clusters. A layer with a filter of its own keeps it, joined
  * to the not-a-cluster test.
  */
 export function unclustered<L extends maplibregl.CircleLayerSpecification | maplibregl.SymbolLayerSpecification>(
@@ -135,7 +135,7 @@ export function addDiscoverMapLayers(map: maplibregl.Map): void {
     paint: { 'text-color': '#ffffff' },
   });
 
-  // The pins and their split discs, then the selection and the hover over them —
+  // The pins, then the selection and the hover over them —
   // the scene's layers in the scene's order, the same as Map mode's.
   for (const layer of SCENE_MARKER_ORDER) map.addLayer(unclustered(layer));
   for (const layer of SCENE_OVERLAY_ORDER) map.addLayer(layer);

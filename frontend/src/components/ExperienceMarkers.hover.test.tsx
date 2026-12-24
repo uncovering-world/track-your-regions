@@ -37,7 +37,9 @@ vi.mock('react-map-gl/maplibre', () => ({
 }));
 vi.mock('./experienceMarkers/useMarkerInteractions', () => ({ useMarkerInteractions: () => {} }));
 vi.mock('./experienceMarkers/GroundCredit', () => ({ GroundCredit: () => null }));
-vi.mock('../hooks/useVisitedExperiences', () => ({ useVisitedExperiences: () => ({ visitedStatusOf: () => 'not_visited' }) }));
+vi.mock('../hooks/useVisitedExperiences', () => ({
+  useVisitedExperiences: () => ({ visitedStatusOf: () => 'not_visited' }), usePinVisits: () => ({ isPinTicked: () => false }),
+}));
 vi.mock('../hooks/useExperienceContext', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../hooks/useExperienceContext')>()),
   useExperienceContext: () => ({

@@ -539,7 +539,7 @@ Shared utilities live in `frontend/src/utils/`, one module per concern:
 | Module | Purpose |
 |--------|---------|
 | `appUrl.ts` | The URL grammar: parse, build, slugs, the legacy `?wv=` redirect. One module, with a round-trip test |
-| `kindColors.ts` | The colour an object is drawn in (`experienceColors`: its kind's, refined by its type for World Heritage), source palette, shared colour constants |
+| `kindColors.ts` | The colour of a place's kind, refined by its type for World Heritage (`experienceColors`), on Discover's cards and a curator's outline previews; never on a traveller's map |
 | `experienceTypes.ts` | The closed vocabulary of types per kind (`typeOptionsFor`), and which vocabulary a value is from (`typeVocabularyOf`) |
 | `dateFormat.ts` | Date/time formatting helpers |
 | `imageUrl.ts` | Thumbnail URL generation |

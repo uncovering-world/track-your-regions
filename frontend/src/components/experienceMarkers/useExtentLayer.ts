@@ -40,7 +40,7 @@ import { buildExtentData, EMPTY_FC, SOURCE_EXTENT } from './layers';
 import { experienceDetailsQuery } from '../../api/experienceCardQueries';
 import { subscribeToHoverTarget, type HoverStore } from '../../hooks/useHoverContext';
 import type { Experience } from '../../api/experiences';
-import { experienceColor } from '../../utils/kindColors';
+import { HOVERED_PLACE, OPEN_PLACE } from '../../theme/tokens';
 import { hasExtent } from '../../utils/experienceTypes';
 
 /**
@@ -148,6 +148,8 @@ export function useExtentLayer({
    */
   const drawnAnswer = useRef<{ target: number | null; drawn: boolean } | null>(null);
 
+  const selectedRef = useRef(selectedExperienceId);
+  selectedRef.current = selectedExperienceId;
   const show = useCallback(async (experienceId: number | null) => {
     showing.current = experienceId;
     drawnAnswer.current = { target: experienceId, drawn: experienceId != null && drawnRef.current(experienceId) };
@@ -164,7 +166,7 @@ export function useExtentLayer({
       // an outline another source left on the whole (ADR-0242).
       write(buildExtentData(
         detail.shape === 'none' ? null : detail.boundary_geojson,
-        experienceColor(detail.kind_id, detail.type),
+        experienceId === selectedRef.current ? OPEN_PLACE : HOVERED_PLACE,
       ));
     } catch {
       // A read that failed is no outline, and nothing to say about it: the
@@ -179,8 +181,6 @@ export function useExtentLayer({
   // for nothing, so the selection is drawn under it; and a selection that
   // changes while such a row is under the pointer is drawn too, rather than
   // the previous place's outline staying up until the pointer moves.
-  const selectedRef = useRef(selectedExperienceId);
-  selectedRef.current = selectedExperienceId;
   const placeOfRef = useRef(placeOf);
   placeOfRef.current = placeOf;
   const settling = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -209,12 +209,17 @@ export function useExtentLayer({
     void show(target);
   }, [drawnAsItself, hoverStore, show, targetOf]);
 
-  // The selected place, whenever the hover is not answering for one.
+  // The selected place, whenever the hover is not answering for one; and the place just closed
+  // while the pointer is still on it, whose outline is no longer the open place's red.
+  const wasSelected = useRef(selectedExperienceId);
   useEffect(() => {
-    if (targetOf(hoverStore.getState().hoveredExperienceId) !== selectedExperienceId) return;
+    const target = targetOf(hoverStore.getState().hoveredExperienceId);
+    const closed = wasSelected.current;
+    wasSelected.current = selectedExperienceId;
+    if (target !== selectedExperienceId && target !== closed) return;
     // A fallback still settling was aimed at the previous selection.
     clearTimeout(settling.current);
-    void show(selectedExperienceId);
+    void show(target);
   }, [selectedExperienceId, hoverStore, show, targetOf]);
 
   // And the hovered one, straight from the store. Subscribed rather than

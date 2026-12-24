@@ -24,6 +24,7 @@
 
 import type { ExpressionSpecification, FillLayerSpecification, LineLayerSpecification } from 'maplibre-gl';
 import type { DrawnGround } from '../../api/experiences';
+import { GROUND, OPEN_PLACE } from '../../theme/tokens';
 
 /** The source both maps draw a place's ground from. */
 export const SOURCE_GROUND = 'exp-ground';
@@ -81,6 +82,8 @@ const SELECTED: ExpressionSpecification = ['==', ['get', 'selected'], true];
  */
 const HOVERED: ExpressionSpecification = ['boolean', ['feature-state', 'hovered'], false];
 
+const IS_BEEN: ExpressionSpecification = ['in', ['get', 'color'], ['literal', [GROUND.light.been, GROUND.dark.been]]];
+
 /**
  * The order outlines are drawn in, within a layer: the selected place on top,
  * and otherwise the smaller over the larger, so the Villa dei Misteri's outline
@@ -89,11 +92,10 @@ const HOVERED: ExpressionSpecification = ['boolean', ['feature-state', 'hovered'
 const SMALLER_ABOVE: ExpressionSpecification = ['case', SELECTED, 1, ['-', ['get', 'size']]];
 
 /**
- * The wash inside an outline: the kind's colour at 15 %, the figure the extent
- * of an archaeology site is drawn at (`layers.ts`), where 30 % hid the basemap's
- * own names inside Pompeii; the selected square at 30 %, which still leaves
- * the basemap's streets readable through it, over an outline it overlaps. The
- * colour rides on the feature, as a pin's does.
+ * The wash inside an outline: a tenth of its colour, faint enough that the
+ * basemap's own names are read inside Pompeii; a quarter for the open or the
+ * hovered one, over an outline it overlaps. The colour rides on the feature, as
+ * a pin's does.
  */
 export const groundFillLayer: FillLayerSpecification = {
   id: LAYER_GROUND_FILL,
@@ -105,7 +107,7 @@ export const groundFillLayer: FillLayerSpecification = {
   },
   paint: {
     'fill-color': ['get', 'color'],
-    'fill-opacity': ['case', SELECTED, 0.3, HOVERED, 0.3, 0.15],
+    'fill-opacity': ['case', SELECTED, 0.25, HOVERED, 0.25, 0.1],
   },
 };
 
@@ -121,13 +123,14 @@ export const groundEdgeLayer: LineLayerSpecification = {
   paint: {
     'line-color': ['get', 'color'],
     'line-width': ['case', HOVERED, 4, 2],
-    'line-opacity': 0.9,
   },
 };
 
 /**
- * A line, 5 px with round ends, wide enough to take a pointer and read as the
- * bridge rather than a road; 8 px hovered, as selected.
+ * A line, 3 px with round ends and half through, so a boulevard reads as the
+ * street itself and not as the region's edge; 6 px hovered, as selected. One
+ * the traveller has been to is whole and 4.5 px: half through, ink is as light
+ * as the green, so the width tells the two apart where the colour cannot.
  */
 export const groundLineLayer: LineLayerSpecification = {
   id: LAYER_GROUND_LINE,
@@ -140,13 +143,13 @@ export const groundLineLayer: LineLayerSpecification = {
   },
   paint: {
     'line-color': ['get', 'color'],
-    'line-width': ['case', HOVERED, 8, 5],
-    'line-opacity': 0.9,
+    'line-width': ['case', HOVERED, 6, IS_BEEN, 4.5, 3],
+    'line-opacity': ['case', ['any', HOVERED, IS_BEEN], 1, 0.55],
   },
 };
 
 /**
- * The selected outline's edge at 4 px and the selected line at 8 px, drawn
+ * The selected outline's edge at 4 px and the selected line at 6 px, drawn
  * again over the plain ones: layers of their own after every unselected
  * stroke, since a sort key orders features within one layer only, and a
  * selected square's edge would otherwise lie under a bridge's line that
@@ -174,7 +177,7 @@ export const groundSelectedLineLayer: LineLayerSpecification = {
   },
   paint: {
     'line-color': ['get', 'color'],
-    'line-width': 8,
+    'line-width': 6,
   },
 };
 
@@ -189,7 +192,7 @@ export const GROUND_ORDER = [
 
 /**
  * A place drawn as its ground: which place, the object whose card it opens,
- * its name and kinds, the colour its pin takes, and its ground. The name and
+ * its name and kinds, and its ground. The name and
  * the kinds are what a list of the places under the pointer reads, where
  * outlines overlap.
  */
@@ -204,7 +207,6 @@ export interface GroundedPlace {
   locationId: number | null;
   name: string;
   kindName: string | null;
-  color: string;
   ground: DrawnGround;
 }
 
@@ -253,7 +255,14 @@ function ringArea(ring: ReadonlyArray<ReadonlyArray<number>>, scale: number): nu
 export function buildGroundFeatures(
   places: ReadonlyArray<GroundedPlace>,
   selectedExperienceId: number | null = null,
+  { mode = 'light', isBeen = () => false }: { mode?: keyof typeof GROUND; isBeen?: (placeId: number) => boolean } = {},
 ): GeoJSON.FeatureCollection {
+  const isSelected = (place: GroundedPlace) => selectedExperienceId != null
+    && (place.experienceId === selectedExperienceId || (place.alsoOf?.includes(selectedExperienceId) ?? false));
+  const colorOf = (place: GroundedPlace) => {
+    if (isSelected(place)) return OPEN_PLACE;
+    return isBeen(place.placeId) ? GROUND[mode].been : GROUND[mode].place;
+  };
   return {
     type: 'FeatureCollection',
     features: places.map(place => ({
@@ -266,11 +275,10 @@ export function buildGroundFeatures(
         ...(place.locationId != null ? { locationId: place.locationId } : {}),
         name: place.name,
         kindName: place.kindName ?? '',
-        color: place.color,
+        color: colorOf(place),
         shape: place.ground.shape,
         fromZoom: place.ground.shape_min_zoom,
-        selected: selectedExperienceId != null
-          && (place.experienceId === selectedExperienceId || (place.alsoOf?.includes(selectedExperienceId) ?? false)),
+        selected: isSelected(place),
         size: groundSize(place.ground.geometry),
       },
     })),

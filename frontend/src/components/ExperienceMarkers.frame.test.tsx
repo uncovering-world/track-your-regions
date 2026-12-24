@@ -42,11 +42,9 @@ vi.mock('react-map-gl/maplibre', () => ({
 }));
 vi.mock('./experienceMarkers/useMarkerInteractions', () => ({ useMarkerInteractions: () => {} }));
 vi.mock('./experienceMarkers/useExtentLayer', () => ({ useExtentLayer: () => ({ extentDataRef: { current: null } }) }));
-vi.mock('./experienceMarkers/scene', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('./experienceMarkers/scene')>()),
-  addSplitPinImages: () => undefined,
+vi.mock('../hooks/useVisitedExperiences', () => ({
+  useVisitedExperiences: () => ({ visitedStatusOf: () => 'not_visited' }), usePinVisits: () => ({ isPinTicked: () => false }),
 }));
-vi.mock('../hooks/useVisitedExperiences', () => ({ useVisitedExperiences: () => ({ visitedStatusOf: () => 'not_visited' }) }));
 vi.mock('../hooks/useExperienceContext', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../hooks/useExperienceContext')>()),
   useExperienceContext: () => ({

@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { buildExperienceMarkers } from './buildMarkers';
 import type { Experience, ExperienceLocation } from '../../api/experiences';
-import { experienceColor } from '../../utils/kindColors';
 
 /**
  * The marker set is what the list-to-map hover resolves an experience against:
@@ -102,15 +101,13 @@ describe('a place two listed objects show', () => {
   const alcazar = makeLocation(12007, { longitude: -5.9910, latitude: 37.3833 });
   const locations = { 1175: [point, alcazar], 13223: [{ ...point, own_pin: true as const }] };
 
-  it('is one pin, opening the place it is the pin of, with both kinds', () => {
+  it('is one pin, opening the place it is the pin of', () => {
     for (const order of [[site, cathedral], [cathedral, site]]) {
       const markers = buildExperienceMarkers(order, locations);
       const atPoint = markers.filter(m => m.locationId === 13223);
       expect(atPoint).toHaveLength(1);
       expect(atPoint[0].experienceId).toBe(13223);
       expect([...atPoint[0].experienceIds].sort((a, b) => a - b)).toEqual([1175, 13223]);
-      // In the kinds' order, whichever row came first.
-      expect(atPoint[0].kindColors).toEqual([experienceColor(1, 'cultural'), experienceColor(4, 'cathedral')]);
     }
     expect(buildExperienceMarkers([site, cathedral], locations)).toHaveLength(2);
   });
@@ -258,25 +255,7 @@ describe('a place in several kinds', () => {
     expect(markers.map(m => m.experienceId)).toEqual([6214]);
     expect(buildExperienceMarkers([capitoline], {}, 4)).toEqual([]);
   });
-
-  it('shows the colours of the kinds the surface is showing (#1262)', () => {
-    const capitoline = makeExperience(6214, {
-      kind_id: 2, kind_name: 'Art Museums', type: null,
-      kinds: [
-        { kind_id: 2, kind_name: 'Art Museums', kind_priority: 2, type: null, source_id: 2, source_membership: 'present' },
-        { kind_id: 5, kind_name: 'Archaeology', kind_priority: 5, type: 'museum', source_id: 5, source_membership: 'present' },
-      ],
-    });
-    const art = experienceColor(2, null);
-    const archaeology = experienceColor(5, 'museum');
-
-    // Every kind shown: a split pin.
-    expect(buildExperienceMarkers([capitoline], {})[0].kindColors).toEqual([art, archaeology]);
-    // One of them chosen: that kind's colour.
-    expect(buildExperienceMarkers([capitoline], {}, 5)[0].kindColors).toEqual([archaeology]);
-  });
 });
-
 
 describe('a kind narrowed to one type in the list (#589)', () => {
   const site = (id: number, type: string) => makeExperience(id, {
@@ -318,7 +297,7 @@ describe('a kind narrowed to one type in the list (#589)', () => {
     expect(markers.map(m => m.experienceId)).toEqual([1]);
   });
 
-  it("keeps a place another open kind shows, in that kind's colour", () => {
+  it("keeps a place another kind of it still shows", () => {
     const capitoline = makeExperience(6214, {
       kind_id: 2, kind_name: 'Art Museums', type: null,
       kinds: [
@@ -330,7 +309,7 @@ describe('a kind narrowed to one type in the list (#589)', () => {
       [capitoline], {}, null,
       new Map([['Archaeology', { type: 'site', worldwide: false }]]),
     );
-    expect(markers[0].kindColors).toEqual([experienceColor(2, null)]);
+    expect(markers.map(m => m.experienceId)).toEqual([6214]);
   });
 });
 
