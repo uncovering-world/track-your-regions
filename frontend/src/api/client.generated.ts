@@ -833,6 +833,96 @@ export interface RegenerateDisplayGeometriesResult {
 }
 
 /**
+ * When the region existed. A dated trip outside it is refused.
+ */
+export type SubregionsItemPeriod = {
+  /** When it began; null where no beginning is said. */
+  from: RegionPeriodEnd | null;
+  /** When it ended; null on a region that exists today. */
+  until: RegionPeriodEnd | null;
+};
+
+export type SubregionsItemNameSpotRowsItem = {
+  text: string;
+  /** What the row runs along, from its first letter to its last: a parallel, or an arc where the land is long and slants or bends. */
+  line: AnchorPoint[];
+};
+
+/**
+ * Where the region's name is written on a map: inside its largest land, as an atlas sets it. Null while it has no outline, or where the land is too narrow to write on.
+ */
+export type SubregionsItemNameSpot = {
+  point: AnchorPoint;
+  /**
+     * The size of the letters, spread as they are and inside the land, in Web Mercator metres.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  size: number;
+  /** How far apart the letters stand, beside their size. */
+  spacing: number;
+  /** The name in the rows it is set in, one to three, the uppermost first. */
+  rows: SubregionsItemNameSpotRowsItem[];
+} | null;
+
+/**
+ * A region, with where its name goes on a map.
+ */
+export type SubregionsItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  worldViewId: number;
+  name: string;
+  /** @nullable */
+  description: string | null;
+  parentRegionId: number | null;
+  /** @nullable */
+  color: string | null;
+  /** Its outline was drawn by hand rather than made of its members. */
+  isCustomBoundary: boolean;
+  /** Drawn as the hull around its members, as for an archipelago. */
+  usesHull: boolean;
+  /** Null while the region has neither a geometry nor a hull. A region drawn as a hull keeps its frame while its geometry waits to be recomputed. */
+  focusBbox: FocusBbox | null;
+  anchorPoint: AnchorPoint | null;
+  hasSubregions: boolean;
+  /** At least one of its subregions is drawn as a hull. */
+  hasHullChildren: boolean;
+  /** A traveller may mark it visited: it holds a division, itself or through a region under it, or an outline (ADR-0219 decision 3). */
+  tickable: boolean;
+  /**
+     * The page the region was imported from, where it was imported.
+     * @nullable
+     */
+  sourceUrl: string | null;
+  /**
+     * The map image that import read, where it read one.
+     * @nullable
+     */
+  regionMapUrl: string | null;
+  /** When the region existed. A dated trip outside it is refused. */
+  period: SubregionsItemPeriod;
+  /** Closed as an entity, replaced by a change of country or power: kept with its visits, drawn on no map of today and counted nowhere. */
+  closed: boolean;
+  /** When the closing was recorded in the editor; null on an open region. */
+  closingRecordedAt: string | null;
+  /** Where the region's name is written on a map: inside its largest land, as an atlas sets it. Null while it has no outline, or where the land is too narrow to write on. */
+  nameSpot: SubregionsItemNameSpot;
+};
+
+/**
+ * The regions directly under one, by name.
+ */
+export type Subregions = SubregionsItem[];
+
+/**
  * When the region began; null where no beginning is said.
  */
 export type UpdateRegionBodyPeriodFrom = {
@@ -17239,9 +17329,9 @@ export const getGetWorldViewsRegionsByRegionIdSubregionsUrl = (regionId: number,
  * A signed-in caller may get a different answer.
  * @summary List the direct subregions of a region
  */
-export const getWorldViewsRegionsByRegionIdSubregions = async (regionId: number, options?: Parameters<typeof apiFetch>[1]): Promise<Regions> => {
+export const getWorldViewsRegionsByRegionIdSubregions = async (regionId: number, options?: Parameters<typeof apiFetch>[1]): Promise<Subregions> => {
 
-  return apiFetch<Regions>(getGetWorldViewsRegionsByRegionIdSubregionsUrl(regionId),
+  return apiFetch<Subregions>(getGetWorldViewsRegionsByRegionIdSubregionsUrl(regionId),
   {
     ...options,
     method: 'GET'

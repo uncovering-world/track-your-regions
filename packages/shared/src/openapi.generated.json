@@ -2158,7 +2158,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Regions"
+                  "$ref": "#/components/schemas/Subregions"
                 }
               }
             }
@@ -56429,6 +56429,236 @@
         ],
         "additionalProperties": false,
         "description": "A subregion folded into its parent: its divisions, and its descendants', moved up, and the subregion deleted."
+      },
+      "Subregions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "worldViewId": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "parentRegionId": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "color": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "isCustomBoundary": {
+              "type": "boolean",
+              "description": "Its outline was drawn by hand rather than made of its members."
+            },
+            "usesHull": {
+              "type": "boolean",
+              "description": "Drawn as the hull around its members, as for an archipelago."
+            },
+            "focusBbox": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/FocusBbox"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Null while the region has neither a geometry nor a hull. A region drawn as a hull keeps its frame while its geometry waits to be recomputed."
+            },
+            "anchorPoint": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/AnchorPoint"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "hasSubregions": {
+              "type": "boolean"
+            },
+            "hasHullChildren": {
+              "type": "boolean",
+              "description": "At least one of its subregions is drawn as a hull."
+            },
+            "tickable": {
+              "type": "boolean",
+              "description": "A traveller may mark it visited: it holds a division, itself or through a region under it, or an outline (ADR-0219 decision 3)."
+            },
+            "sourceUrl": {
+              "description": "The page the region was imported from, where it was imported.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "regionMapUrl": {
+              "description": "The map image that import read, where it read one.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "period": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/RegionPeriodEnd"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "When it began; null where no beginning is said."
+                },
+                "until": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/RegionPeriodEnd"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "When it ended; null on a region that exists today."
+                }
+              },
+              "required": [
+                "from",
+                "until"
+              ],
+              "additionalProperties": false,
+              "description": "When the region existed. A dated trip outside it is refused."
+            },
+            "closed": {
+              "type": "boolean",
+              "description": "Closed as an entity, replaced by a change of country or power: kept with its visits, drawn on no map of today and counted nowhere."
+            },
+            "closingRecordedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "When the closing was recorded in the editor; null on an open region."
+            },
+            "nameSpot": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "point": {
+                      "$ref": "#/components/schemas/AnchorPoint"
+                    },
+                    "size": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "The size of the letters, spread as they are and inside the land, in Web Mercator metres."
+                    },
+                    "spacing": {
+                      "type": "number",
+                      "description": "How far apart the letters stand, beside their size."
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "text": {
+                            "type": "string"
+                          },
+                          "line": {
+                            "type": "array",
+                            "items": {
+                              "$ref": "#/components/schemas/AnchorPoint"
+                            },
+                            "description": "What the row runs along, from its first letter to its last: a parallel, or an arc where the land is long and slants or bends."
+                          }
+                        },
+                        "required": [
+                          "text",
+                          "line"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "The name in the rows it is set in, one to three, the uppermost first."
+                    }
+                  },
+                  "required": [
+                    "point",
+                    "size",
+                    "spacing",
+                    "rows"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Where the region's name is written on a map: inside its largest land, as an atlas sets it. Null while it has no outline, or where the land is too narrow to write on."
+            }
+          },
+          "required": [
+            "id",
+            "worldViewId",
+            "name",
+            "description",
+            "parentRegionId",
+            "color",
+            "isCustomBoundary",
+            "usesHull",
+            "focusBbox",
+            "anchorPoint",
+            "hasSubregions",
+            "hasHullChildren",
+            "tickable",
+            "sourceUrl",
+            "regionMapUrl",
+            "period",
+            "closed",
+            "closingRecordedAt",
+            "nameSpot"
+          ],
+          "additionalProperties": false,
+          "description": "A region, with where its name goes on a map."
+        },
+        "description": "The regions directly under one, by name."
       },
       "SubregionsExpanded": {
         "type": "object",

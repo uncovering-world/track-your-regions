@@ -4,7 +4,7 @@
 
 import type {
   ChildDivisionsAdded, DescendantMemberGeometries, DivisionsAdded, DivisionsRemoved, DivisionUsageCounts, MemberGeometries,
-  MemberMoved, Region, RegionGeometry, RegionImageOverlay, RegionMembers, Regions, RegionSearchResults,
+  MemberMoved, Region, RegionGeometry, RegionImageOverlay, RegionMembers, Regions, RegionSearchResults, Subregions,
   RegionSubdivisionGroups, SubregionFlattened, SubregionsExpanded,
 } from './client.generated';
 import {
@@ -57,7 +57,7 @@ export async function fetchRootRegions(worldViewId: number): Promise<Regions> {
   return getWorldViewsByWorldViewIdRegionsRoot(worldViewId);
 }
 
-export async function fetchSubregions(regionId: number): Promise<Regions> {
+export async function fetchSubregions(regionId: number): Promise<Subregions> {
   return getWorldViewsRegionsByRegionIdSubregions(regionId);
 }
 
