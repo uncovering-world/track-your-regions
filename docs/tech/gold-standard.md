@@ -556,6 +556,10 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - **`none` is a place met only at its parts**: a group of places, and a World Heritage site of listed
     components such as the Etruscan Necropolises of Cerveteri and Tarquinia (ADR-0255 decision 1). It holds no
     `location`, and no `outline` either: each part holds its own (ADR-0242).
+- **A point stands on the place, so it is set beside a second page's.** Wikidata's point of Jiankou lay 5 km from that
+  stretch of the Great Wall. Maps made in China are shifted by law, some 550 m in Beijing, and points in the Chinese
+  Wikipedia often come from one: the one it gives for the North Cathedral lies 500 m east of the church. The note says
+  which point was off. A part of a ground takes its own point from the map, not the ground's.
 - **An outline comes from OpenStreetMap where it draws the place, and from another open source where it does not**
   (#3430). The gold is not tied to what the catalogue reads.
   - What counts: open data of a city, region or state, a statistics office's bounds of a town or a quarter, a register
@@ -598,6 +602,7 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   Heritage property 91 through the historic centre, its first component.
   A street that runs through several quarters is `within` each that a page names. A river, a bridge or a walk
   that only crosses or touches an area is not `within` it: the walk from the Spit to Manly is not in the harbour.
+  A range of hills is no set of parts: the parks and temples in Beijing's Western Hills are `within` them.
 - **An area is drawn as travellers know it**, where its official bounds leave out what stands inside it.
   Nara Park's official 502 ha leave out every temple and shrine precinct in it. The park is written as
   the 660 ha that travellers and the prefecture call Nara Park, with the official figures in its notes, so
@@ -723,7 +728,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - A span with no end is today's. The Temple of Saturn has been out of worship since late antiquity, at a
     date no page gives, so its span has neither start nor end.
   - A place of worship with no span is in worship today.
-    A former church that is a museum or a hall has its open span too: Berlin's Friedrichswerder Church.
+    A former church that is a museum or a hall has its open span too: Berlin's Friedrichswerder Church. Where no
+    page says since when, the span has no start: Beijing's Zhihua Temple.
   - An undated gap between two worships is not written. The Pantheon was a temple until 609 and a church
     after it, and no page says when the temple's cult stopped, so the gold would invent the gap's bounds.
     The model, too, holds a past span only where a dated class sets it or a curator dates it (ADR-0274
