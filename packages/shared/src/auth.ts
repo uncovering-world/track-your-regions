@@ -31,3 +31,12 @@ export const ACCOUNT_DELETION_DAYS = 14;
  * letter and the sign-up dialog say it, and the server refuses it after.
  */
 export const SIGN_UP_LINK_HOURS = 24;
+
+/**
+ * How many hours the link of a letter to a person who forgot the password works
+ * (#640). Shorter than a sign-up's, since it opens an account that holds something.
+ */
+export const PASSWORD_RESET_LINK_HOURS = 1;
+
+/** How long a letter's link works, in the words the letter and the dialog share. */
+export const inHours = (hours: number): string => (hours === 1 ? '1 hour' : `${hours} hours`);

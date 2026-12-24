@@ -36,3 +36,26 @@ it('tells an address with an account how to sign in, with no link that acts', as
   expect(letter()).toContain('sign in the way you did before: with your password, or with Google or Apple');
   expect(letter().match(/https?:\/\/\S+/g)).toEqual(['https://regions.example']);
 });
+
+it('gives a person who forgot the password a link and how long it works, and says what to do with a letter nobody asked for', async () => {
+  const { sendPasswordResetEmail } = await import('./emailService.js');
+  await sendPasswordResetEmail('traveller@example.org', 'f00d');
+  expect(letter().match(/https?:\/\/\S+/g)).toEqual(['https://regions.example/reset-password#token=f00d']);
+  expect(letter()).toContain('The link works for 1 hour.');
+  expect(letter()).toContain('If it was not you, do nothing. Your password stays as it is');
+});
+
+it.each([['google', 'Google'], ['apple', 'Apple'], [null, 'Google or Apple']] as const)(
+  'tells the owner of an account with no password that %s signs them in, with no link that acts', async (provider, name) => {
+    const { sendNoPasswordEmail } = await import('./emailService.js');
+    await sendNoPasswordEmail('traveller@example.org', provider);
+    expect(letter()).toContain(`The account has no password: you sign in to it with ${name}.`);
+    expect(letter().match(/https?:\/\/\S+/g)).toEqual(['https://regions.example']);
+  });
+
+it('tells an address with no account so, with no link that acts', async () => {
+  const { sendNoAccountEmail } = await import('./emailService.js');
+  await sendNoAccountEmail('traveller@example.org');
+  expect(letter()).toContain('you may have signed up with another address');
+  expect(letter().match(/https?:\/\/\S+/g)).toEqual(['https://regions.example']);
+});

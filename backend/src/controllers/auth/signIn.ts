@@ -40,7 +40,7 @@ export async function answerSignIn(user: User, res: Response, proof: SignInProof
     const waiting = changed ? null : await waitingAccount(user.id);
     if (waiting) {
       return {
-        deletionToken: deletionTokens.issue({ userId: user.id, requestedAt: waiting.requestedAt, signedInAt }),
+        deletionToken: deletionTokens.issue({ userId: user.id, requestedAt: waiting.requestedAt, signedInAt, verifiedHash }),
         erasedAfter: waiting.erasedAfter.toISOString(),
       };
     }

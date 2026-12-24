@@ -22,14 +22,13 @@ import {
   generateTokenPair,
   rotateRefreshToken,
   revokeRefreshToken,
-  revokeAllUserRefreshTokens,
   findUserById,
   toPublicUser,
   verifyRefreshToken,
   getPasswordHash,
-  updatePasswordHash,
   blacklistAccessToken,
 } from '../../services/authService.js';
+import { changePasswordFrom } from '../../services/accountPassword.js';
 import type { CheckedPassword } from '../../auth/strategies/local.js';
 import type { changePasswordSchema, exchangeCodeSchema, loginSchema } from '../../types/auth.js';
 import { refuseBreached, wrongCredentials } from './refusals.js';
@@ -171,7 +170,8 @@ export async function getProfile({ caller }: { caller: Express.User }): Promise<
 /**
  * POST /api/auth/change-password
  * Change password for local-auth users. Requires current password.
- * Revokes all existing refresh tokens (forces re-login on other devices).
+ * Revokes all existing refresh tokens (forces re-login on other devices) and
+ * ends the links a forgotten password's letters hold (`accountPassword.ts`).
  *
  * A wrong current password is a 401, which the web's call reads apart from an
  * expired token (`docs/tech/authentication.md` § Password Security).
@@ -188,8 +188,9 @@ export async function changePassword(
   const currentHash = await getPasswordHash(userId).catch(changeFailed);
   if (!currentHash) throw badRequest('Password change is not available for OAuth accounts');
 
+  const incorrect = () => createError('Current password is incorrect', 401);
   const isValid = await verifyPassword(currentPassword, currentHash).catch(changeFailed);
-  if (!isValid) throw createError('Current password is incorrect', 401);
+  if (!isValid) throw incorrect();
 
   if (currentPassword === newPassword) {
     throw badRequest('New password must be different from current password');
@@ -198,14 +199,8 @@ export async function changePassword(
   await refuseBreached(newPassword);
 
   const newHash = await hashPassword(newPassword).catch(changeFailed);
-  try {
-    await updatePasswordHash(userId, newHash);
-
-    // Revoke all refresh tokens (forces re-login on all devices)
-    await revokeAllUserRefreshTokens(userId);
-  } catch (error) {
-    changeFailed(error);
-  }
+  // False where another password was chosen while this one was being hashed.
+  if (!await changePasswordFrom(userId, currentHash, newHash).catch(changeFailed)) throw incorrect();
 
   // Issue new tokens for the current session
   const user = await findUserById(userId).catch(changeFailed);

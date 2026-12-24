@@ -84,26 +84,32 @@ export interface AuthTokens {
 // Zod Schemas for Validation
 // =============================================================================
 
-/** `POST /api/auth/register`: the address alone. No name and no password before it is proven (ADR-0310). */
-export const registerSchema = z.object({
-  // 254 is the longest address SMTP will carry (RFC 5321 § 4.5.3.1.3), and it
-  // is the value stored in users.email — VARCHAR(255) — so the tighter of the
-  // two bounds is the real one and stays a literal on purpose.
-  email: z.string().email('Check the email address. It should look like name@example.com.').max(254, 'Email must be at most 254 characters'),
-});
+/**
+ * The address a letter is asked for. 254 is the longest one SMTP will carry
+ * (RFC 5321 § 4.5.3.1.3), and it is the value stored in users.email —
+ * VARCHAR(255) — so the tighter of the two bounds is the real one and stays a
+ * literal on purpose.
+ */
+const letterAddress = z.string().email('Check the email address. It should look like name@example.com.').max(254, 'Email must be at most 254 characters');
 
-/** The token of a sign-up letter's link, 64 hex characters. */
-const signUpToken = z.string().min(1, 'Token is required').max(128);
+/** The token of a letter's link, 64 hex characters. */
+const linkToken = z.string().min(1, 'Token is required').max(128);
+
+/** A password a person chooses. */
+const newPassword = z.string()
+  .min(8, 'Password must be at least 8 characters')
+  .max(128, 'Password must be at most 128 characters');
+
+/** `POST /api/auth/register`: the address alone. No name and no password before it is proven (ADR-0310). */
+export const registerSchema = z.object({ email: letterAddress });
 
 /** `POST /api/auth/sign-up-link`: whose link it is. */
-export const signUpLinkSchema = z.object({ token: signUpToken });
+export const signUpLinkSchema = z.object({ token: linkToken });
 
 /** `POST /api/auth/finish-sign-up`: the link, and what its holder chose (#3408). */
 export const finishSignUpSchema = z.object({
-  token: signUpToken,
-  password: z.string()
-    .min(8, 'Password must be at least 8 characters')
-    .max(128, 'Password must be at most 128 characters'),
+  token: linkToken,
+  password: newPassword,
   // Trimmed first, so a name of spaces is refused rather than stored and
   // later shown as a blank curator (#998).
   displayName: z.string()
@@ -123,10 +129,17 @@ export const refreshSchema = z.object({
 
 export const changePasswordSchema = z.object({
   currentPassword: z.string().min(1, 'Current password is required'),
-  newPassword: z.string()
-    .min(8, 'Password must be at least 8 characters')
-    .max(128, 'Password must be at most 128 characters'),
+  newPassword,
 });
+
+/** `POST /api/auth/forgot-password`: the address alone (#640). */
+export const forgotPasswordSchema = z.object({ email: letterAddress });
+
+/** `POST /api/auth/password-reset-link`: whose password the link changes. */
+export const passwordResetLinkSchema = z.object({ token: linkToken });
+
+/** `POST /api/auth/reset-password`: the link, and the password its holder chose. */
+export const resetPasswordSchema = z.object({ token: linkToken, password: newPassword });
 
 /** `POST /api/auth/exchange-code`: the one-time code an OAuth callback put in the address, 64 hex characters. */
 export const exchangeCodeSchema = z.object({

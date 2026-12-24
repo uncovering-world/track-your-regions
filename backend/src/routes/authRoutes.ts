@@ -10,26 +10,29 @@
 
 import { defineRoute, REDIRECT } from '../api/route.js';
 import {
-  AccountErased, AuthMessage, CodeExchangeAnswer, DeletionRequested, LoggedOut, PasswordChanged, PublicUser, SessionStarted,
-  SignInAnswer, SignUpLink,
+  AccountErased, AuthMessage, CodeExchangeAnswer, DeletionRequested, LoggedOut, PasswordChanged, PasswordReset, PasswordResetLink,
+  PublicUser, SessionStarted, SignInAnswer, SignUpLink,
 } from '../api/responses/auth.js';
 import { cancelAccountDeletion, deleteAccount, eraseAccountNow } from '../controllers/auth/accountDeletionController.js';
 import {
   changePassword, exchangeCode, getProfile, login, logout, refresh,
 } from '../controllers/auth/authController.js';
 import { finishApple, finishGoogle, startApple, startGoogle } from '../controllers/auth/oauthController.js';
+import { forgotPassword, readPasswordResetLink, resetPassword } from '../controllers/auth/passwordResetController.js';
 import { finishSignUpByLink, readSignUpLink, register } from '../controllers/auth/signUpController.js';
 import {
   loginLimiter,
   registerLimiter,
   refreshLimiter,
   signUpLinkLimiter,
+  forgotPasswordLimiter,
+  passwordResetLinkLimiter,
   exchangeCodeLimiter,
   deletionChoiceLimiter,
 } from '../middleware/rateLimiter.js';
 import {
-  changePasswordSchema, deleteAccountSchema, deletionTokenSchema, exchangeCodeSchema, finishSignUpSchema, googleStartQuerySchema,
-  loginSchema, registerSchema, signUpLinkSchema,
+  changePasswordSchema, deleteAccountSchema, deletionTokenSchema, exchangeCodeSchema, finishSignUpSchema, forgotPasswordSchema,
+  googleStartQuerySchema, loginSchema, passwordResetLinkSchema, registerSchema, resetPasswordSchema, signUpLinkSchema,
 } from '../types/auth.js';
 
 export const authRoutes = [
@@ -105,6 +108,31 @@ export const authRoutes = [
     body: changePasswordSchema,
     response: PasswordChanged,
     handler: changePassword,
+  }),
+
+  // ===========================================================================
+  // A forgotten password (#640): a link by letter, and no session from it
+  // ===========================================================================
+  defineRoute({
+    method: 'post', path: '/forgot-password', access: 'public', cache: 'no-store', limiter: forgotPasswordLimiter,
+    summary: 'Ask for a new password: send the address a letter with a link, or one saying why it holds none',
+    body: forgotPasswordSchema,
+    response: AuthMessage,
+    handler: forgotPassword,
+  }),
+  defineRoute({
+    method: 'post', path: '/password-reset-link', access: 'public', cache: 'no-store', limiter: passwordResetLinkLimiter,
+    summary: 'Read whose password a letter\'s link changes, without using it',
+    body: passwordResetLinkSchema,
+    response: PasswordResetLink,
+    handler: readPasswordResetLink,
+  }),
+  defineRoute({
+    method: 'post', path: '/reset-password', access: 'public', cache: 'no-store', limiter: passwordResetLinkLimiter,
+    summary: 'Change the password to the one a link\'s holder chose, and sign the account out everywhere',
+    body: resetPasswordSchema,
+    response: PasswordReset,
+    handler: resetPassword,
   }),
 
   // ===========================================================================

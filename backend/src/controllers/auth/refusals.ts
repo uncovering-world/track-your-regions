@@ -11,7 +11,7 @@ export const failed = (what: string, sentence: string) => (error: unknown): neve
 };
 
 /** The refusal of a link that is unknown, used or expired; the web tells it from a refused password by its code. */
-export const deadLink = (code: 'SIGN_UP_LINK_DEAD'): Error =>
+export const deadLink = (code: 'SIGN_UP_LINK_DEAD' | 'PASSWORD_RESET_LINK_DEAD'): Error =>
   failure('This link has expired or was already used. Ask for a new one.', 400, code);
 
 /** Refuses a password known from a breach, naming how often it leaked. */

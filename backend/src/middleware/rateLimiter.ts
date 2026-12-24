@@ -63,6 +63,15 @@ export const registerLimiter = rateLimit({
   message: { error: 'Too many sign-up letters asked for. Try again in an hour.' },
 });
 
+/** Asking for a letter to a person who forgot the password (#640), for the reason `registerLimiter` gives and in a bucket of its own. */
+export const forgotPasswordLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, // 1 hour
+  max: 5, // 5 letters per hour per IP
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'Too many letters asked for. Try again in an hour.' },
+});
+
 export const refreshLimiter = rateLimit({
   windowMs: 60 * 1000, // 1 minute
   max: 30, // 30 refreshes per minute
@@ -73,6 +82,15 @@ export const refreshLimiter = rateLimit({
 
 /** Reading a sign-up link and finishing the sign-up with it, one budget for both: each takes a token of 32 random bytes. */
 export const signUpLinkLimiter = rateLimit({
+  windowMs: 60 * 1000, // 1 minute
+  max: 10, // 10 attempts per minute per IP
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'Too many requests, please try again later' },
+});
+
+/** Reading the link of a letter about a forgotten password and choosing another password with it, one budget for both, as a sign-up's. */
+export const passwordResetLinkLimiter = rateLimit({
   windowMs: 60 * 1000, // 1 minute
   max: 10, // 10 attempts per minute per IP
   standardHeaders: 'draft-7',

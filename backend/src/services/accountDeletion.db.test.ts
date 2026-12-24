@@ -185,21 +185,21 @@ describe('the last admin', () => {
   it('may be erased once another took over, though they were an admin', async () => {
     await account(SECOND_ADMIN, 'Second admin 1176', 'admin');
     const asked = await requestDeletion(admin);
-    expect(await eraseAccount(admin, asked!.requestedAt)).toBe(true);
+    expect(await eraseAccount(admin, asked!.requestedAt, null)).toBe(true);
   });
 });
 
 describe('cancelling and erasing at once', () => {
   it('answer the request they were given for, and no other', async () => {
     const first = (await requestDeletion(traveller))!;
-    expect(await cancelDeletion(traveller, first.requestedAt)).toBe(true);
+    expect(await cancelDeletion(traveller, first.requestedAt, null)).toBe(true);
     expect(await createRefreshToken(traveller)).not.toBeNull();
-    expect(await eraseAccount(traveller, first.requestedAt)).toBe(false);
+    expect(await eraseAccount(traveller, first.requestedAt, null)).toBe(false);
 
     const second = (await requestDeletion(traveller))!;
-    expect(await cancelDeletion(traveller, first.requestedAt)).toBe(false);
-    expect(await eraseAccount(traveller, first.requestedAt)).toBe(false);
-    expect(await eraseAccount(traveller, second.requestedAt)).toBe(true);
+    expect(await cancelDeletion(traveller, first.requestedAt, null)).toBe(false);
+    expect(await eraseAccount(traveller, first.requestedAt, null)).toBe(false);
+    expect(await eraseAccount(traveller, second.requestedAt, null)).toBe(true);
     expect(await findUserById(traveller)).toBeNull();
   });
 });
@@ -221,7 +221,7 @@ describe('the access tokens from before a request, once the server has restarted
   it('stay refused where the account is erased by then', async () => {
     const access = generateAccessToken((await findUserById(traveller))!);
     const asked = await requestDeletion(traveller);
-    await eraseAccount(traveller, asked!.requestedAt);
+    await eraseAccount(traveller, asked!.requestedAt, null);
     await restarted(async ({ auth, cuts }) => {
       expect(auth.verifyAccessToken(access)).not.toBeNull();
       await cuts.restoreTokenCuts();
@@ -233,7 +233,7 @@ describe('the access tokens from before a request, once the server has restarted
   it('stay refused where the owner cancelled, and those of the session since do not', async () => {
     const access = generateAccessToken((await findUserById(traveller))!);
     const asked = await requestDeletion(traveller);
-    await cancelDeletion(traveller, asked!.requestedAt);
+    await cancelDeletion(traveller, asked!.requestedAt, null);
     // A token of the request's own millisecond is refused with those from before it, so this one waits for a later one.
     const cancelledAt = Date.now();
     await vi.waitUntil(() => Date.now() > cancelledAt, { interval: 1 });

@@ -846,7 +846,7 @@
    "table": "access_token_cuts",
    "writer": "services/accessTokenCuts.ts",
    "reader": "services/accessTokenCuts.ts",
-   "when": "an account is asked to be deleted, in the request's transaction; read when the server starts, deleted by the hourly erasure once no token of that moment lives"
+   "when": "an account is asked to be deleted, or its forgotten password is replaced by a letter's link, in that transaction; read when the server starts, deleted by the hourly erasure once no token of that moment lives"
   },
   {
    "table": "sign_up_links",
