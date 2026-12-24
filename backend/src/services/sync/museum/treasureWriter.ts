@@ -13,7 +13,7 @@ import { inTransaction, pool } from '../../../db/index.js';
 import { creditToWrite, type ImageCredit, type StoredCredit } from '../imageCredit.js';
 import { retirePassAfterNewContent } from '../curationDecay.js';
 import { proposeHeldParts, type WriteRun } from '../heldProposalPointer.js';
-import { keptOfWork, workChanges } from '../contentsChangeSet.js';
+import { keptOfWork, makersToWrite, workChanges, type WorkMakers } from '../contentsChangeSet.js';
 import { tidyLabel } from '@tyr/shared/labels';
 import { jsonEquals } from '@tyr/shared/equality';
 import { type FieldChange } from '../changeSet.js';
@@ -264,13 +264,17 @@ function withShowablePicture(offered: ProcessedContent): ProcessedContent {
  * kept apart cannot make them one.
  */
 function withTidyNames(offered: ProcessedContent): ProcessedContent {
-  return { ...offered, name: tidyLabel(offered.name), artists: offered.artists.map(tidyLabel) };
+  return {
+    ...offered, name: tidyLabel(offered.name), artists: offered.artists.map(tidyLabel),
+    attributedArtists: offered.attributedArtists?.map(tidyLabel),
+  };
 }
 
 /** A work as the run found it, under its lock (`lockStoredWork`). */
 interface StoredWork {
   name: string | null;
   artists: string[];
+  attributedArtists: string[];
   made: MadeDate | null;
   imageUrl: string | null;
   imageCredit: ImageCredit | null;
@@ -285,7 +289,8 @@ interface StoredWork {
 
 /**
  * What this run would change of a work it already held, through the gate, and
- * the columns that therefore stay the work's own (`keptOfWork`).
+ * the columns that therefore stay the work's own (`keptOfWork`), and the
+ * makers to write where they do not (`makersToWrite`).
  *
  * The "after" is the source's offer, not a row read back: a claimed or a held
  * field written over itself compares equal, and exactly the refusals worth
@@ -296,16 +301,17 @@ function rewriteOf(
   was: StoredWork,
   artwork: ProcessedContent,
   patch: { imageCredit?: ImageCredit | null },
-): { change: ContentItemChange | null; kept: string[] } {
-  const fields = workChanges(was, {
-    name: artwork.name, artists: artwork.artists, made: artwork.made, imageUrl: artwork.imageUrl,
-  }, was.curatedFields, was.held, was.madeAnswered);
+): { change: ContentItemChange | null; kept: string[]; makers: WorkMakers } {
+  const fields = workChanges(was, artwork, was.curatedFields, was.held, was.madeAnswered);
   const kept = keptOfWork(fields, was.curatedFields);
   const credit = creditChange(fields, was.imageCredit, patch);
   if (credit) fields.push(credit);
   const spot = findSpotChange(was.findSpot, artwork);
   if (spot) fields.push(spot);
-  return { change: fields.length === 0 ? null : { item: { name: was.name, ref: artwork.externalId }, fields }, kept };
+  return {
+    change: fields.length === 0 ? null : { item: { name: was.name, ref: artwork.externalId }, fields },
+    kept, makers: makersToWrite(was, artwork),
+  };
 }
 
 /**
@@ -316,7 +322,7 @@ function rewriteOf(
  */
 async function lockStoredWork(client: PoolClient, externalId: string, sourceId: number): Promise<StoredWork | null> {
   const { rows: [row] } = await client.query(
-    `SELECT name, artists, ${MADE_COLUMNS.join(', ')}, image_url, curated_fields,
+    `SELECT name, artists, attributed_artists, ${MADE_COLUMNS.join(', ')}, image_url, curated_fields,
             metadata->'imageCredit' AS image_credit, found_at_item, found_at_label, ${HELD_WORK} AS held,
             EXISTS (SELECT 1 FROM experience_held_decisions d WHERE d.treasure_id = treasures.id AND d.field = 'made') AS made_answered
        FROM treasures WHERE external_id = $1 FOR UPDATE`,
@@ -324,7 +330,7 @@ async function lockStoredWork(client: PoolClient, externalId: string, sourceId: 
   );
   if (!row) return null;
   return {
-    name: row.name, artists: row.artists ?? [], made: madeOfRow(row),
+    name: row.name, artists: row.artists ?? [], attributedArtists: row.attributed_artists ?? [], made: madeOfRow(row),
     imageUrl: row.image_url, imageCredit: row.image_credit ?? null,
     findSpot: row.found_at_item ? { qid: row.found_at_item, label: row.found_at_label ?? row.found_at_item } : null,
     curatedFields: row.curated_fields ?? [], held: Boolean(row.held), madeAnswered: Boolean(row.made_answered),
@@ -554,18 +560,20 @@ async function writeWork(
     const was = await lockStoredWork(client, artwork.externalId, run.sourceId);
     // A work nobody held is written whole. One another run stores between the
     // read and this statement was not asked about, so it keeps its own.
-    const { change, kept } = was ? rewriteOf(was, artwork, patch) : { change: null, kept: ASKED_ABOUT };
+    const { change, kept, makers } = was
+      ? rewriteOf(was, artwork, patch)
+      : { change: null, kept: ASKED_ABOUT, makers: makersToWrite(null, artwork) };
     const { rows: [stored] } = await client.query<{ id: number; name: string }>(
       `INSERT INTO treasures (
         external_id, name, treasure_type, artists, made_year,
         image_url, sitelinks_count, is_iconic, metadata, curation_state, created_at, updated_at,
         wikipedia_url, made_month, made_day, made_span, made_circa,
-        found_at_item, found_at_label, ${MADE_UNTIL.join(', ')}
+        found_at_item, found_at_label, ${MADE_UNTIL.join(', ')}, attributed_artists
       ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb,
         CASE WHEN ${workArrivesHeldSql('$17::int', '$12', '$18::int', '$26::boolean')} THEN 'pending' ELSE 'auto' END,
         NOW(), NOW(),
         $14, $19, $20, $21, $22,
-        $24, $25, $27, $28, $29, $30, $31)
+        $24, $25, $27, $28, $29, $30, $31, $32)
       ON CONFLICT (external_id) DO UPDATE SET
         -- Four of these are things a curator can be right about, and stay the
         -- work's own where the gate held the run's value or a curator claimed
@@ -575,6 +583,7 @@ async function writeWork(
         name = CASE WHEN ${KEPT('name')} THEN treasures.name ELSE EXCLUDED.name END,
         treasure_type = EXCLUDED.treasure_type,
         artists = CASE WHEN ${KEPT('artists')} THEN treasures.artists ELSE EXCLUDED.artists END,
+        attributed_artists = CASE WHEN ${KEPT('artists')} THEN treasures.attributed_artists ELSE EXCLUDED.attributed_artists END,
         -- When it was made, its first date and its last, columns that move together as one claim.
         ${MADE_COLUMNS.map((column) => `${column} = CASE WHEN ${KEPT('made')} THEN treasures.${column} ELSE EXCLUDED.${column} END`).join(',\n        ')},
         image_url = CASE WHEN ${KEPT('image_url')} THEN treasures.image_url ELSE EXCLUDED.image_url END,
@@ -619,7 +628,7 @@ async function writeWork(
         artwork.externalId,
         artwork.name,
         artwork.treasureType,
-        artwork.artists,
+        makers.artists,
         made[0],
         artwork.imageUrl,
         artwork.sitelinksCount,
@@ -644,6 +653,7 @@ async function writeWork(
         artwork.findSpot?.label ?? null,
         firstWorks,
         ...made.slice(-MADE_UNTIL.length),
+        makers.attributedArtists,
       ]
     );
     return { ...stored, change };

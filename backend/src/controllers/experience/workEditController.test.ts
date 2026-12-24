@@ -84,6 +84,7 @@ function makeClient(stored: Record<string, unknown> = {}) {
             rows: stored.missing === true ? [] : [{
               name: 'Borghese Gladiator',
               artists: ['Agasias of Ephesus', 'Nicolas Cordier'],
+              attributed_artists: [],
               made: { year: -100, month: null, day: null, span: null, circa: true },
               curated_fields: [],
               ...stored,
@@ -263,6 +264,19 @@ describe('editWork', () => {
     expect(Object.keys(details)).not.toContain('made');
   });
 
+  it('writes which of the makers are held by attribution, and says so in the trail (ADR-0320)', async () => {
+    foundAndPermitted();
+    const { client, queries } = makeClient();
+    mockedConnect.mockResolvedValueOnce(client);
+
+    await answerRoute(patchWorksEdit, request({ artists: ['Agasias of Ephesus'], attributedArtists: ['Agasias of Ephesus'] }) as never, makeRes() as never);
+
+    expect(only(queries, 'UPDATE treasures').params.slice(20)).toEqual([['Agasias of Ephesus']]);
+    expect(JSON.parse(String(only(queries, 'experience_curation_log').params[4])).artists).toEqual({
+      old: ['Agasias of Ephesus', 'Nicolas Cordier'], new: ['Agasias of Ephesus'], attributed: { old: [], new: ['Agasias of Ephesus'] },
+    });
+  });
+
   it('dates a work as precisely as the curator knows, and never as a span or about', async () => {
     // The Borghese Gladiator is stored about 100 BC; a curator who knows the year
     // sets the year, which is no longer "about": the date goes whole, as one claim.
@@ -275,7 +289,7 @@ describe('editWork', () => {
     const write = only(queries, 'UPDATE treasures');
     expect(write.params[4]).toBe(true);
     // The held range's last date, had it one, would go with it: a date sent alone is one date.
-    expect(write.params.slice(10)).toEqual([-100, null, null, null, false, null, null, null, null, false]);
+    expect(write.params.slice(10, 20)).toEqual([-100, null, null, null, false, null, null, null, null, false]);
     expect(write.params[6]).toEqual(['made']);
     const details = JSON.parse(String(only(queries, 'experience_curation_log').params[4]));
     expect(details.made).toEqual({
@@ -292,7 +306,7 @@ describe('editWork', () => {
     await answerRoute(patchWorksEdit, request({ made: { year: -100, month: null, day: null, kept: true, until: { year: -90, month: null, day: null } } }) as never, makeRes() as never);
 
     const write = only(queries, 'UPDATE treasures');
-    expect(write.params.slice(10)).toEqual([-100, null, null, null, true, -90, null, null, null, false]);
+    expect(write.params.slice(10, 20)).toEqual([-100, null, null, null, true, -90, null, null, null, false]);
     expect(write.params[6]).toEqual(['made']);
     expect(JSON.parse(String(only(queries, 'experience_curation_log').params[4])).made.new).toEqual({
       year: -100, month: null, day: null, span: null, circa: true, until: { year: -90, month: null, day: null, span: null, circa: false },

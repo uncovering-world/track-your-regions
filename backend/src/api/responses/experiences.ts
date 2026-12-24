@@ -15,7 +15,7 @@ import { TEXT_SOURCES } from '@tyr/shared/textCredits';
 import { CLOSURE_REASONS, DATE_SPANS, LINK_ENDINGS, LISTING_ENDINGS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
 import { ImageCredit, ListedImageCredit } from './imageCredit.js';
 import {
-  CommemoratedSubject, InscriptionTyped, ListedPersonPortrait, MarkedLife, PersonKnownWorldwide, PersonPortrait, PlaceMaker, PortraitChoice,
+  AttributedArtists, CommemoratedSubject, InscriptionTyped, ListedPersonPortrait, MarkedLife, PersonKnownWorldwide, PersonPortrait, PlaceMaker, PortraitChoice,
 } from './placePeople.js';
 import { ListedKind, PlaceKind } from './placeKind.js';
 import { PlaceAddress } from './placeAddress.js';
@@ -806,6 +806,7 @@ export const ExperienceTreasure = z.strictObject({
   name: z.string(),
   treasure_type: z.string(),
   artists: z.array(z.string()).describe('Every maker the source names (#720).'),
+  attributed_artists: AttributedArtists,
   artists_curated: z.boolean().describe('Whether a curator has vouched for the order the makers are stored in (ADR-0040).'),
   curated_fields: z.array(z.string()).describe('The columns a curator has claimed on the work.'),
   venue_count: z.number().int().describe('How many museums hang this work (ADR-0025 decision 2).'),

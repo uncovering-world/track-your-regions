@@ -175,6 +175,7 @@ export function changedFieldOf(f: StoredProposal): ChangedField {
     significance: f.significance,
     curatedConflict: f.curatedConflict,
     held: f.held,
+    ...(f.attributed ? { attributed: f.attributed } : {}),
     ...(f.passedTheGate ? { passedTheGate: f.passedTheGate } : {}),
     ...(f.evidence ? { evidence: f.evidence } : {}),
   };
@@ -202,6 +203,7 @@ function heldPartOf(part: StoredPart): HeldPart {
     ordinal: part.ordinal,
     treasureId: part.treasureId,
     artists: part.artists,
+    attributedArtists: part.attributedArtists,
     artistsCurated: part.artistsCurated,
     workCuratedFields: part.workCuratedFields,
     venueCount: part.venueCount,

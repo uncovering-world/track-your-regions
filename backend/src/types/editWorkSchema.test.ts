@@ -31,6 +31,14 @@ describe('editWorkBodySchema', () => {
     expect(out.success && out.data.artists).toEqual([]);
   });
 
+  it('takes which of the makers are held by attribution, and only of the makers it names (ADR-0320)', () => {
+    const out = parse({ artists: ['Jan van Eyck', 'Hubert  van Eyck'], attributedArtists: [' Hubert van Eyck'] });
+    expect(out.success && out.data.attributedArtists).toEqual(['Hubert van Eyck']);
+    expect(parse({ artists: ['Jan van Eyck'], attributedArtists: ['Hubert van Eyck'] }).success).toBe(false);
+    // A mark belongs to a list the same request states.
+    expect(parse({ attributedArtists: ['Hubert van Eyck'] }).success).toBe(false);
+  });
+
   it('refuses the same maker twice, however it is typed', () => {
     expect(parse({ artists: ['Edward Savage', 'Edward Savage'] }).success).toBe(false);
     // Folded, because that is the question the importer asks of the source.

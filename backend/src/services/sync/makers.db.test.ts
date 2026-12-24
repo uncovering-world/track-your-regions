@@ -188,6 +188,35 @@ describe("a place's makers (#2651)", () => {
     expect(await placeMakers()).toEqual([{ maker_item: BUILDER.item, maker_label: BUILDER.label, role: 'architect' }]);
   });
 
+  const marksOf = async () => (await pool.query<{ maker_item: string; attributed: boolean }>(
+    'SELECT maker_item, attributed FROM experience_makers WHERE experience_id = $1 ORDER BY ordinal', [PLACE],
+  )).rows.map((row) => [row.maker_item, row.attributed]);
+
+  it('marks a maker held by attribution on a place a reader sees with nobody asked, filed as passed (ADR-0320)', async () => {
+    // Shōren-in's case: the makers a visitor reads as certain are "allegedly" on Wikidata.
+    await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [BUILDER, SCULPTOR] });
+    const doubted = [{ ...SCULPTOR, attributed: true as const }, BUILDER];
+    const marked = await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: doubted });
+    expect(heldOf(marked)).not.toContain('makers');
+    expect(marked.changeSet.changedFields).toEqual(expect.arrayContaining([expect.objectContaining({
+      field: 'makers', old: [BUILDER, SCULPTOR], new: [BUILDER, { ...SCULPTOR, attributed: true }], passedTheGate: 'maker-attribution',
+    })]));
+    expect(await marksOf()).toEqual([[BUILDER.item, false], [SCULPTOR.item, true]]);
+    const again = await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: doubted });
+    expect(again.changeSet.changedFields.map(f => f.field)).not.toContain('makers');
+  });
+
+  it('keeps the marks of a list a curator claimed, and files nothing for them (ADR-0320)', async () => {
+    await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [{ ...BUILDER, attributed: true }] });
+    await pool.query(`UPDATE experiences SET curated_fields = ARRAY['makers']::varchar[] WHERE id = $1`, [PLACE]);
+    // An article still arrives, and leaves the mark as it is.
+    const result = await upsertExperienceRecord({
+      ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [{ ...BUILDER, article: 'https://en.wikipedia.org/wiki/Fixture_Builder' }],
+    });
+    expect([...result.changeSet.changedFields, ...result.changeSet.curatedConflicts].map(f => f.field)).not.toContain('makers');
+    expect(await marksOf()).toEqual([[BUILDER.item, true]]);
+  });
+
   it('holds a change to a shown list, and its removal, for a curator', async () => {
     await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [BUILDER] });
     const changed = await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [SCULPTOR] });

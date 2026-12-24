@@ -101,6 +101,7 @@ export function heldPartsSelectSql(changes = 'ch', experience = 'e'): string {
                         'recordId', loc.id, 'placeId', loc.place_id, 'latitude', loc.latitude, 'longitude', loc.longitude,
                         'ordinal', loc.ordinal, 'curatedFields', loc.curated_fields,
                         'treasureId', work.id, 'artists', work.artists,
+                        'attributedArtists', work.attributed_artists,
                         'artistsCurated', work.artists_curated, 'made', work.made,
                         'imageUrl', work.image_url, 'imageCredit', work.image_credit,
                         -- The two the correction needs beside the values it is
@@ -268,6 +269,7 @@ export async function queryContents(
                'id', id,
                'name', name,
                'artists', artists,
+               'attributedArtists', attributed_artists,
                'artistsCurated', artists_curated,
                'made', made,
                'imageUrl', image_url,
@@ -304,7 +306,7 @@ export async function queryContents(
         -- says the work is here, the work says it is a work, and either being unread
         -- is a question. A work turned down globally leaves every venue at once,
         -- which is why the two are separate columns (ADR-0025).
-        SELECT t.id, t.name, t.artists, ${claimedSql('t', 'artists')} AS artists_curated,
+        SELECT t.id, t.name, t.artists, t.attributed_artists, ${claimedSql('t', 'artists')} AS artists_curated,
                ${madeJsonSql('t')} AS made, t.image_url, t.is_iconic, t.sitelinks_count, t.external_id,
                t.wikipedia_url, t.treasure_type, t.curated_fields,
                t.metadata->'imageCredit' AS image_credit,

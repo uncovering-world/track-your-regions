@@ -1703,6 +1703,8 @@ export type ExportedVisit = {
   on: 'work';
   name: string;
   makers: string[];
+  /** Those of the makers who are named by attribution alone. */
+  makersByAttribution: string[];
   wikidata: string;
   /**
      * When the tick was made, not when the traveller was there: that is a trip's.
@@ -4524,6 +4526,8 @@ export interface PlaceMaker {
      * @nullable
      */
   article_url: string | null;
+  /** Named by attribution alone (ADR-0320): Sōami at Shōren-in. */
+  attributed: boolean;
 }
 
 /**
@@ -5415,6 +5419,11 @@ export interface ExperiencePicture {
 }
 
 /**
+ * Those of the makers the source or a curator holds by attribution alone (ADR-0320): Francisco Goya for The Colossus.
+ */
+export type AttributedArtists = string[];
+
+/**
  * A museum that hangs a work, as a curator correcting the work is told of it.
  */
 export interface WorkVenue {
@@ -5538,6 +5547,7 @@ export interface ExperienceTreasure {
   treasure_type: string;
   /** Every maker the source names (#720). */
   artists: string[];
+  attributed_artists: AttributedArtists;
   /** Whether a curator has vouched for the order the makers are stored in (ADR-0040). */
   artists_curated: boolean;
   /** The columns a curator has claimed on the work. */
@@ -5653,6 +5663,7 @@ export interface NoLongerWork {
   treasure_type: string;
   /** Every maker the source names (#720). */
   artists: string[];
+  attributed_artists: AttributedArtists;
   /** Whether a curator has vouched for the order the makers are stored in (ADR-0040). */
   artists_curated: boolean;
   /** The columns a curator has claimed on the work. */
@@ -5986,6 +5997,7 @@ export type EditExperienceBodyMakersItem = {
   item?: string;
   label: string;
   role: EditExperienceBodyMakersItemRole;
+  attributed?: true;
 };
 
 export type EditExperienceBodyShape = typeof EditExperienceBodyShape[keyof typeof EditExperienceBodyShape];
@@ -6793,7 +6805,7 @@ export const ProposedFieldSignificance = {
 } as const;
 
 /**
- * On a row the gate holds, a rewrite it let through unasked, and why (#1353): a qualifier added to a name, a credit re-read for the same picture or arriving for it where the place holds none (ADR-0151), an area re-measured by under a tenth, a Wikidata item arriving where the place held none (ADR-0129), a subtitle arriving where the place held none (ADR-0133), a type its kind has no word for, replaced by one it has (ADR-0135), a type moved to another word of its kind (ADR-0193), a field no reader is shown, a text rewritten in its typesetting alone (ADR-0139), or a coordinate moved under 250 m, in the same division and no nearer another place (ADR-0140).
+ * On a row the gate holds, a rewrite it let through unasked, and why (#1353): a qualifier added to a name, a credit re-read for the same picture or arriving for it where the place holds none (ADR-0151), an area re-measured by under a tenth, a Wikidata item arriving where the place held none (ADR-0129), a subtitle arriving where the place held none (ADR-0133), a type its kind has no word for, replaced by one it has (ADR-0135), a type moved to another word of its kind (ADR-0193), a field no reader is shown, a text rewritten in its typesetting alone (ADR-0139), a coordinate moved under 250 m, in the same division and no nearer another place (ADR-0140), or how sure the same makers are (ADR-0320).
  */
 export type ProposedFieldPassedTheGate = typeof ProposedFieldPassedTheGate[keyof typeof ProposedFieldPassedTheGate];
 
@@ -6817,6 +6829,7 @@ export const ProposedFieldPassedTheGate = {
   'unstated-maker': 'unstated-maker',
   'first-commemorates': 'first-commemorates',
   'commemorates-checked': 'commemorates-checked',
+  'maker-attribution': 'maker-attribution',
 } as const;
 
 /**
@@ -6921,6 +6934,14 @@ export interface EarlierAnswer {
 }
 
 /**
+ * On a work's `artists`: the names of `old` and of `new` held by attribution (ADR-0320). Absent where nobody is in doubt.
+ */
+export type ProposedFieldAttributed = {
+  old: string[];
+  new: string[];
+};
+
+/**
  * One of the object's own fields a run proposed, as its card asks about it.
  */
 export interface ProposedField {
@@ -6934,7 +6955,9 @@ export interface ProposedField {
   curatedConflict?: boolean;
   /** The source's gate kept the write out of a row readers see, so a verdict is waiting (ADR-0025). */
   held?: boolean;
-  /** On a row the gate holds, a rewrite it let through unasked, and why (#1353): a qualifier added to a name, a credit re-read for the same picture or arriving for it where the place holds none (ADR-0151), an area re-measured by under a tenth, a Wikidata item arriving where the place held none (ADR-0129), a subtitle arriving where the place held none (ADR-0133), a type its kind has no word for, replaced by one it has (ADR-0135), a type moved to another word of its kind (ADR-0193), a field no reader is shown, a text rewritten in its typesetting alone (ADR-0139), or a coordinate moved under 250 m, in the same division and no nearer another place (ADR-0140). */
+  /** On a work's `artists`: the names of `old` and of `new` held by attribution (ADR-0320). Absent where nobody is in doubt. */
+  attributed?: ProposedFieldAttributed;
+  /** On a row the gate holds, a rewrite it let through unasked, and why (#1353): a qualifier added to a name, a credit re-read for the same picture or arriving for it where the place holds none (ADR-0151), an area re-measured by under a tenth, a Wikidata item arriving where the place held none (ADR-0129), a subtitle arriving where the place held none (ADR-0133), a type its kind has no word for, replaced by one it has (ADR-0135), a type moved to another word of its kind (ADR-0193), a field no reader is shown, a text rewritten in its typesetting alone (ADR-0139), a coordinate moved under 250 m, in the same division and no nearer another place (ADR-0140), or how sure the same makers are (ADR-0320). */
   passedTheGate?: ProposedFieldPassedTheGate;
   /** On a `location` field of a card: every hierarchy where the move places the place in other regions. Empty where it keeps them. */
   regionCrossings?: RegionCrossing[];
@@ -6970,7 +6993,7 @@ export const ChangedFieldSignificance = {
 } as const;
 
 /**
- * On a row the gate holds, a rewrite it let through unasked, and why (#1353): a qualifier added to a name, a credit re-read for the same picture or arriving for it where the place holds none (ADR-0151), an area re-measured by under a tenth, a Wikidata item arriving where the place held none (ADR-0129), a subtitle arriving where the place held none (ADR-0133), a type its kind has no word for, replaced by one it has (ADR-0135), a type moved to another word of its kind (ADR-0193), a field no reader is shown, a text rewritten in its typesetting alone (ADR-0139), or a coordinate moved under 250 m, in the same division and no nearer another place (ADR-0140).
+ * On a row the gate holds, a rewrite it let through unasked, and why (#1353): a qualifier added to a name, a credit re-read for the same picture or arriving for it where the place holds none (ADR-0151), an area re-measured by under a tenth, a Wikidata item arriving where the place held none (ADR-0129), a subtitle arriving where the place held none (ADR-0133), a type its kind has no word for, replaced by one it has (ADR-0135), a type moved to another word of its kind (ADR-0193), a field no reader is shown, a text rewritten in its typesetting alone (ADR-0139), a coordinate moved under 250 m, in the same division and no nearer another place (ADR-0140), or how sure the same makers are (ADR-0320).
  */
 export type ChangedFieldPassedTheGate = typeof ChangedFieldPassedTheGate[keyof typeof ChangedFieldPassedTheGate];
 
@@ -6994,7 +7017,16 @@ export const ChangedFieldPassedTheGate = {
   'unstated-maker': 'unstated-maker',
   'first-commemorates': 'first-commemorates',
   'commemorates-checked': 'commemorates-checked',
+  'maker-attribution': 'maker-attribution',
 } as const;
+
+/**
+ * On a work's `artists`: the names of `old` and of `new` held by attribution (ADR-0320). Absent where nobody is in doubt.
+ */
+export type ChangedFieldAttributed = {
+  old: string[];
+  new: string[];
+};
 
 /**
  * One field a run proposed to change.
@@ -7010,7 +7042,9 @@ export interface ChangedField {
   curatedConflict?: boolean;
   /** The source's gate kept the write out of a row readers see, so a verdict is waiting (ADR-0025). */
   held?: boolean;
-  /** On a row the gate holds, a rewrite it let through unasked, and why (#1353): a qualifier added to a name, a credit re-read for the same picture or arriving for it where the place holds none (ADR-0151), an area re-measured by under a tenth, a Wikidata item arriving where the place held none (ADR-0129), a subtitle arriving where the place held none (ADR-0133), a type its kind has no word for, replaced by one it has (ADR-0135), a type moved to another word of its kind (ADR-0193), a field no reader is shown, a text rewritten in its typesetting alone (ADR-0139), or a coordinate moved under 250 m, in the same division and no nearer another place (ADR-0140). */
+  /** On a work's `artists`: the names of `old` and of `new` held by attribution (ADR-0320). Absent where nobody is in doubt. */
+  attributed?: ChangedFieldAttributed;
+  /** On a row the gate holds, a rewrite it let through unasked, and why (#1353): a qualifier added to a name, a credit re-read for the same picture or arriving for it where the place holds none (ADR-0151), an area re-measured by under a tenth, a Wikidata item arriving where the place held none (ADR-0129), a subtitle arriving where the place held none (ADR-0133), a type its kind has no word for, replaced by one it has (ADR-0135), a type moved to another word of its kind (ADR-0193), a field no reader is shown, a text rewritten in its typesetting alone (ADR-0139), a coordinate moved under 250 m, in the same division and no nearer another place (ADR-0140), or how sure the same makers are (ADR-0320). */
   passedTheGate?: ChangedFieldPassedTheGate;
   /** On a `location` field of a card: every hierarchy where the move places the place in other regions. Empty where it keeps them. */
   regionCrossings?: RegionCrossing[];
@@ -7057,6 +7091,7 @@ export interface HeldPart {
   ordinal?: number | null;
   treasureId?: number | null;
   artists?: string[] | null;
+  attributedArtists?: AttributedArtists | null;
   /** @nullable */
   artistsCurated?: boolean | null;
   /** The fields a curator has claimed on the stored work. */
@@ -7082,6 +7117,7 @@ export interface CountedWork {
   /** @nullable */
   type: string | null;
   artists: string[];
+  attributedArtists: AttributedArtists;
   artistsCurated: boolean;
   /** @nullable */
   imageUrl: string | null;
@@ -7151,6 +7187,7 @@ export interface PendingWork {
   /** @nullable */
   name: string | null;
   artists: string[];
+  attributedArtists: AttributedArtists;
   artistsCurated: boolean;
   made: MadeDate | null;
   /** @nullable */
@@ -7326,6 +7363,7 @@ export interface RefusedWork {
   /** @nullable */
   name: string | null;
   artists: string[];
+  attributedArtists: AttributedArtists;
   artistsCurated: boolean;
   made: MadeDate | null;
   externalId?: string;
@@ -10135,6 +10173,8 @@ export interface EditWorkBody {
   name?: string;
   /** @maxItems 20 */
   artists?: string[];
+  /** @maxItems 20 */
+  attributedArtists?: string[];
   made?: EditWorkBodyMade;
   imageUrl?: string;
 }

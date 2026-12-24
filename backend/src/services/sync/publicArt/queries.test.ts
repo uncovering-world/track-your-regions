@@ -271,6 +271,22 @@ describe('fetchEntityFacts', () => {
     expect(facts.get('Q2')?.makers).toEqual([{ item: 'Q3', label: 'Pierre Fontaine', role: 'architect' }]);
   });
 
+  it('marks a maker held by attribution, and leaves out one whose attribution another row takes back (ADR-0320)', async () => {
+    // Shōren-in (Q377386) names Sōami (Q2746002) "allegedly" (Q32188232); the architects are the fixture's own.
+    const architect = (statement: string, item: string, nature?: string): SparqlBinding => ({
+      e: ref('Q377386'), architectStatement: { value: statement }, architect: ref(item), architectLabel: { value: `Architect ${item}` },
+      ...(nature ? { architectNature: ref(nature) } : {}),
+    });
+    const facts = await fetchEntityFacts(answer([
+      { e: ref('Q377386'), creatorStatement: { value: 's1' }, creator: ref('Q2746002'), creatorLabel: { value: 'Sōami' }, creatorNature: ref('Q32188232') },
+      architect('a1', 'Q9450201', 'Q230768'), architect('a2', 'Q9450202', 'Q230768'), architect('a2', 'Q9450202', 'Q70918737'),
+    ]), ['Q377386']);
+    expect(facts.get('Q377386')?.makers).toEqual([
+      { item: 'Q2746002', label: 'Sōami', role: 'creator', attributed: true },
+      { item: 'Q9450201', label: 'Architect Q9450201', role: 'architect', attributed: true },
+    ]);
+  });
+
   it('lists the Arc de Triomphe\'s architects in the order they worked, whatever order the answer has (#2651)', async () => {
     // Q64436's four P84 statements, each with its start (P580): Chalgrin 1806, Goust 1811, Huyot 1823, Blouet 1832.
     const architect = (statement: string, item: string, label: string, start: string): SparqlBinding => ({
@@ -289,7 +305,7 @@ describe('fetchEntityFacts', () => {
     ]);
   });
 
-  it('asks each creator statement for its role qualifiers, and each maker statement for its start', async () => {
+  it('asks each creator statement for its role qualifiers, and each maker statement for its start and how sure it is', async () => {
     let sent = '';
     const sparql: SparqlFn = (q) => { sent = q; return Promise.resolve([]); };
     await fetchEntityFacts(sparql, ['Q1']);
@@ -299,6 +315,9 @@ describe('fetchEntityFacts', () => {
     expect(flat).toContain('OPTIONAL { ?creatorStatement pq:P580 ?creatorStart }');
     expect(flat).toContain('?e p:P84 ?architectStatement . ?architectStatement ps:P84 ?architect ; a wikibase:BestRank .');
     expect(flat).toContain('OPTIONAL { ?architectStatement pq:P580 ?architectStart }');
+    expect(flat).toContain('OPTIONAL { ?creatorStatement pq:P5102|pq:P1480 ?creatorNature }');
+    expect(flat).toContain('OPTIONAL { ?architectStatement pq:P5102|pq:P1480 ?architectNature }');
+    expect(flat).toMatch(/SELECT[^{]*\?creatorNature[^{]*\?architectNature/);
   });
 
   it('answers for every entity asked about, facts or none', async () => {

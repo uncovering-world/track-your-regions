@@ -36,7 +36,7 @@ describe('visitsCsv', () => {
     const rows = [
       place({ trips: [{ date: '2022-08-14' }, { date: '2019-03' }, { date: '2015' }, { date: null }], rating: 5 }),
       {
-        on: 'work', name: 'Mona Lisa', makers: ['Leonardo da Vinci'], wikidata: 'Q12418', markedAt: '2026-11-02T09:30:00.000Z',
+        on: 'work', name: 'Mona Lisa', makers: ['Leonardo da Vinci'], makersByAttribution: [], wikidata: 'Q12418', markedAt: '2026-11-02T09:30:00.000Z',
         notes: null, rating: null, trips: [{ date: '2015', seenAt: 'Louvre Museum' }, { date: null, seenAt: null }],
       },
       {

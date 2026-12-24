@@ -23135,6 +23135,13 @@
         "additionalProperties": false,
         "description": "A world view's placement as it stands. Only `running` is sent while no run is known since the server started."
       },
+      "AttributedArtists": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Those of the makers the source or a curator holds by attribution alone (ADR-0320): Francisco Goya for The Colossus."
+      },
       "AuthMessage": {
         "type": "object",
         "properties": {
@@ -23908,8 +23915,31 @@
             "description": "The source's gate kept the write out of a row readers see, so a verdict is waiting (ADR-0025).",
             "type": "boolean"
           },
+          "attributed": {
+            "description": "On a work's `artists`: the names of `old` and of `new` held by attribution (ADR-0320). Absent where nobody is in doubt.",
+            "type": "object",
+            "properties": {
+              "old": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "new": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "old",
+              "new"
+            ],
+            "additionalProperties": false
+          },
           "passedTheGate": {
-            "description": "On a row the gate holds, a rewrite it let through unasked, and why (#1353): a qualifier added to a name, a credit re-read for the same picture or arriving for it where the place holds none (ADR-0151), an area re-measured by under a tenth, a Wikidata item arriving where the place held none (ADR-0129), a subtitle arriving where the place held none (ADR-0133), a type its kind has no word for, replaced by one it has (ADR-0135), a type moved to another word of its kind (ADR-0193), a field no reader is shown, a text rewritten in its typesetting alone (ADR-0139), or a coordinate moved under 250 m, in the same division and no nearer another place (ADR-0140).",
+            "description": "On a row the gate holds, a rewrite it let through unasked, and why (#1353): a qualifier added to a name, a credit re-read for the same picture or arriving for it where the place holds none (ADR-0151), an area re-measured by under a tenth, a Wikidata item arriving where the place held none (ADR-0129), a subtitle arriving where the place held none (ADR-0133), a type its kind has no word for, replaced by one it has (ADR-0135), a type moved to another word of its kind (ADR-0193), a field no reader is shown, a text rewritten in its typesetting alone (ADR-0139), a coordinate moved under 250 m, in the same division and no nearer another place (ADR-0140), or how sure the same makers are (ADR-0320).",
             "type": "string",
             "enum": [
               "qualifier",
@@ -23929,7 +23959,8 @@
               "first-article",
               "unstated-maker",
               "first-commemorates",
-              "commemorates-checked"
+              "commemorates-checked",
+              "maker-attribution"
             ]
           },
           "regionCrossings": {
@@ -26270,6 +26301,9 @@
               "type": "string"
             }
           },
+          "attributedArtists": {
+            "$ref": "#/components/schemas/AttributedArtists"
+          },
           "artistsCurated": {
             "type": "boolean"
           },
@@ -26311,6 +26345,7 @@
           "name",
           "type",
           "artists",
+          "attributedArtists",
           "artistsCurated",
           "imageUrl",
           "made",
@@ -31840,6 +31875,10 @@
                     "engineer",
                     "cast_by"
                   ]
+                },
+                "attributed": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -31867,6 +31906,13 @@
             "type": "string"
           },
           "artists": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "attributedArtists": {
             "maxItems": 20,
             "type": "array",
             "items": {
@@ -34046,6 +34092,9 @@
             },
             "description": "Every maker the source names (#720)."
           },
+          "attributed_artists": {
+            "$ref": "#/components/schemas/AttributedArtists"
+          },
           "artists_curated": {
             "type": "boolean",
             "description": "Whether a curator has vouched for the order the makers are stored in (ADR-0040)."
@@ -34180,6 +34229,7 @@
           "name",
           "treasure_type",
           "artists",
+          "attributed_artists",
           "artists_curated",
           "curated_fields",
           "venue_count",
@@ -34593,6 +34643,13 @@
                   "type": "string"
                 }
               },
+              "makersByAttribution": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Those of the makers who are named by attribution alone."
+              },
               "wikidata": {
                 "type": "string"
               },
@@ -34659,6 +34716,7 @@
               "on",
               "name",
               "makers",
+              "makersByAttribution",
               "wikidata",
               "markedAt",
               "notes",
@@ -36521,6 +36579,16 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "attributedArtists": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AttributedArtists"
               },
               {
                 "type": "null"
@@ -42394,6 +42462,9 @@
             },
             "description": "Every maker the source names (#720)."
           },
+          "attributed_artists": {
+            "$ref": "#/components/schemas/AttributedArtists"
+          },
           "artists_curated": {
             "type": "boolean",
             "description": "Whether a curator has vouched for the order the makers are stored in (ADR-0040)."
@@ -42531,6 +42602,7 @@
           "name",
           "treasure_type",
           "artists",
+          "attributed_artists",
           "artists_curated",
           "curated_fields",
           "venue_count",
@@ -44804,6 +44876,9 @@
               "type": "string"
             }
           },
+          "attributedArtists": {
+            "$ref": "#/components/schemas/AttributedArtists"
+          },
           "artistsCurated": {
             "type": "boolean"
           },
@@ -44929,6 +45004,7 @@
           "id",
           "name",
           "artists",
+          "attributedArtists",
           "artistsCurated",
           "made",
           "imageUrl",
@@ -46305,13 +46381,18 @@
               "string",
               "null"
             ]
+          },
+          "attributed": {
+            "type": "boolean",
+            "description": "Named by attribution alone (ADR-0320): Sōami at Shōren-in."
           }
         },
         "required": [
           "qid",
           "label",
           "role",
-          "article_url"
+          "article_url",
+          "attributed"
         ],
         "additionalProperties": false,
         "description": "One person or firm who made a place, in the role they had (#2651)."
@@ -48798,8 +48879,31 @@
             "description": "The source's gate kept the write out of a row readers see, so a verdict is waiting (ADR-0025).",
             "type": "boolean"
           },
+          "attributed": {
+            "description": "On a work's `artists`: the names of `old` and of `new` held by attribution (ADR-0320). Absent where nobody is in doubt.",
+            "type": "object",
+            "properties": {
+              "old": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "new": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "old",
+              "new"
+            ],
+            "additionalProperties": false
+          },
           "passedTheGate": {
-            "description": "On a row the gate holds, a rewrite it let through unasked, and why (#1353): a qualifier added to a name, a credit re-read for the same picture or arriving for it where the place holds none (ADR-0151), an area re-measured by under a tenth, a Wikidata item arriving where the place held none (ADR-0129), a subtitle arriving where the place held none (ADR-0133), a type its kind has no word for, replaced by one it has (ADR-0135), a type moved to another word of its kind (ADR-0193), a field no reader is shown, a text rewritten in its typesetting alone (ADR-0139), or a coordinate moved under 250 m, in the same division and no nearer another place (ADR-0140).",
+            "description": "On a row the gate holds, a rewrite it let through unasked, and why (#1353): a qualifier added to a name, a credit re-read for the same picture or arriving for it where the place holds none (ADR-0151), an area re-measured by under a tenth, a Wikidata item arriving where the place held none (ADR-0129), a subtitle arriving where the place held none (ADR-0133), a type its kind has no word for, replaced by one it has (ADR-0135), a type moved to another word of its kind (ADR-0193), a field no reader is shown, a text rewritten in its typesetting alone (ADR-0139), a coordinate moved under 250 m, in the same division and no nearer another place (ADR-0140), or how sure the same makers are (ADR-0320).",
             "type": "string",
             "enum": [
               "qualifier",
@@ -48819,7 +48923,8 @@
               "first-article",
               "unstated-maker",
               "first-commemorates",
-              "commemorates-checked"
+              "commemorates-checked",
+              "maker-attribution"
             ]
           },
           "regionCrossings": {
@@ -49974,6 +50079,9 @@
               "type": "string"
             }
           },
+          "attributedArtists": {
+            "$ref": "#/components/schemas/AttributedArtists"
+          },
           "artistsCurated": {
             "type": "boolean"
           },
@@ -50060,6 +50168,7 @@
           "id",
           "name",
           "artists",
+          "attributedArtists",
           "artistsCurated",
           "made",
           "refusedAt",

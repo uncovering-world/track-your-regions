@@ -17,7 +17,7 @@
 import { distanceMeters, LOCATION_MAJOR_METERS, LOCATION_UNCHANGED_METERS } from '@tyr/shared/moves';
 import type { FieldChange, GatePass } from './changeSet.js';
 import { filedAs, gateVerdict, type StatedChange } from './gate.js';
-import { sameLabel } from '@tyr/shared/labels';
+import { foldLabel, sameLabel } from '@tyr/shared/labels';
 import { sameLabelSet } from './labelFold.js';
 import { comparePlaceDates, sameMadeDate, type MadeDate } from '@tyr/shared/lifetime';
 
@@ -33,6 +33,8 @@ export interface WorkSnapshot {
   name: string | null;
   /** Every maker the source names, in no asserted order. Empty where none is recorded (#720). */
   artists: string[];
+  /** The names of `artists` held by attribution alone (ADR-0320); absent where nobody is in doubt. */
+  attributedArtists?: readonly string[];
   /** When it was made, as precisely as the source states it (`treasures.made_*`, #2651). */
   made: MadeDate | null;
   imageUrl: string | null;
@@ -130,6 +132,41 @@ function madePass(before: MadeDate | null, after: MadeDate | null, answered: boo
   return comparePlaceDates(before, after) >= 0 && comparePlaceDates(before, after.until) <= 0 ? 'first-date' : undefined;
 }
 
+/** The names of `artists` that `attributed` holds by attribution, spelled as `artists` spells them. */
+function attributedAmong(artists: readonly string[], attributed: readonly string[] = []): string[] {
+  const doubted = new Set(attributed.map(foldLabel));
+  return artists.filter((name) => doubted.has(foldLabel(name)));
+}
+
+/** A work's makers and those of them held by attribution, as its two columns are written together. */
+export type WorkMakers = Required<Pick<WorkSnapshot, 'artists' | 'attributedArtists'>>;
+
+/**
+ * The makers the run writes of a work whose list it may write: the source's
+ * offer, or, where the source names the same people, the stored names in their
+ * stored order (#720) with the marks the source gives them (ADR-0320).
+ */
+export function makersToWrite(before: WorkSnapshot | null, after: WorkSnapshot): WorkMakers {
+  const artists = before && sameLabelSet(before.artists, after.artists) ? before.artists : after.artists;
+  return { artists, attributedArtists: attributedAmong(artists, after.attributedArtists) };
+}
+
+/**
+ * What the run would change of a work's makers, or null for nothing: the names
+ * (`major`), or how sure the same names are, which is no curator's question
+ * (`maker-attribution`) and no change of a list a curator claimed.
+ */
+function makersChange(before: WorkSnapshot, after: WorkSnapshot, claimed: boolean): StatedChange | null {
+  const marked = attributedAmong(before.artists, before.attributedArtists);
+  const next = makersToWrite(before, after);
+  const renamed = !sameLabelSet(before.artists, after.artists);
+  if (!renamed && (claimed || sameLabelSet(marked, next.attributedArtists))) return null;
+  return {
+    ...plain('artists', before.artists, next.artists, renamed ? 'major' : 'minor'),
+    ...(marked.length > 0 || next.attributedArtists.length > 0 ? { attributed: { old: marked, new: [...next.attributedArtists] } } : {}),
+  };
+}
+
 /**
  * What a run would change about one work it already holds.
  *
@@ -145,6 +182,8 @@ function madePass(before: MadeDate | null, after: MadeDate | null, answered: boo
  * "Savitsky and Shishkin" is right is a card about nothing. A name added or
  * dropped is a real change and is reported. The writer's guard asks the same
  * question of the same pair, so the row cannot move while the record says it did.
+ * How sure the same names are is written unasked and filed as passed
+ * (`makersChange`, ADR-0320).
  *
  * `held` as on `lineChanges`: whether a reader sees the work under a gated source.
  * `madeAnswered`: a curator answered a proposed date of it (`madePass`).
@@ -161,9 +200,8 @@ export function workChanges(
   if (!sameLabel(before.name, after.name)) {
     changes.push(plain('name', before.name, after.name, 'minor'));
   }
-  if (!sameLabelSet(before.artists, after.artists)) {
-    changes.push(plain('artists', before.artists, after.artists, 'major'));
-  }
+  const makers = makersChange(before, after, curatedFields.includes('artists'));
+  if (makers) changes.push(makers);
   if (!sameMadeDate(before.made ?? null, after.made ?? null)) {
     changes.push(plain('made', before.made ?? null, after.made ?? null, 'minor'));
   }
@@ -171,14 +209,17 @@ export function workChanges(
     changes.push(plain('image_url', before.imageUrl, after.imageUrl, 'minor'));
   }
 
-  return underClaims(changes, curatedFields, held, { made: madePass(before.made, after.made, madeAnswered) });
+  return underClaims(changes, curatedFields, held, {
+    made: madePass(before.made, after.made, madeAnswered),
+    artists: makers && sameLabelSet(before.artists, after.artists) ? 'maker-attribution' : undefined,
+  });
 }
 
 /**
  * The columns a work keeps of its own when the run's offer is written: what a
- * curator claimed, and what the gate held (`changes`). Its makers stay too where
- * the source names the same people in another order (#720), so that the row
- * does not move while the record says it did not.
+ * curator claimed, and what the gate held (`changes`). Its makers, marks
+ * included, stay too where the source names the same people in another order
+ * (#720), so that the row does not move while the record says it did not.
  */
 export function keptOfWork(changes: readonly FieldChange[], curatedFields: readonly string[]): string[] {
   const moved = changes.some(change => change.field === 'artists');

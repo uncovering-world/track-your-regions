@@ -7,6 +7,7 @@
  * exception kept on purpose: a year before the common era (`yearOf`).
  */
 
+import { ATTRIBUTION_QUALIFIER_PROPERTIES } from '@tyr/shared/makers';
 import { commonsPictureUrl } from '@tyr/shared/pictures';
 import type { CompactStatement, CompactValue } from '../../dumps/wikidata/compactEntity.js';
 import { preferredPicture } from '../wikidataUtils.js';
@@ -60,6 +61,15 @@ export function itemOf(value: CompactValue): string | null {
 export function itemsOf(statements: CompactStatement[]): string[] {
   return statements.map(statement => itemOf(statement.value)).filter((id): id is string => id !== null);
 }
+
+/** The items a statement's qualifiers of `properties` name, in the properties' order. */
+export function qualifierItemsOf(statement: CompactStatement, properties: readonly string[]): string[] {
+  return properties.flatMap((property) => (statement.qualifiers?.[property] ?? []).map(itemOf))
+    .filter((id): id is string => id !== null);
+}
+
+/** What a maker statement says of how sure it is (`makerStanding`). */
+export const natureOf = (statement: CompactStatement): string[] => qualifierItemsOf(statement, ATTRIBUTION_QUALIFIER_PROPERTIES);
 
 /**
  * Every picture of an item's best-ranked `P18` statements, as `commonsPictureUrl` writes them,

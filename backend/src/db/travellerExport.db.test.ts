@@ -147,7 +147,7 @@ describe('the file a traveller downloads', () => {
         latitude: 60.2, longitude: 26.5, wikidata: null, worldHeritage: '9582-001', credit: null,
       },
       {
-        on: 'work', ...common(7), name: 'Mona Lisa (export fixture)', makers: ['Leonardo da Vinci'], wikidata: WORK,
+        on: 'work', ...common(7), name: 'Mona Lisa (export fixture)', makers: ['Leonardo da Vinci'], makersByAttribution: [], wikidata: WORK,
         trips: [{ date: '2015', seenAt: 'Louvre (export fixture)' }],
       },
       {

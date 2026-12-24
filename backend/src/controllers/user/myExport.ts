@@ -57,7 +57,8 @@ function visitOf(row: ExportVisitRow, regions: TravellerExportRows['regions']): 
   }
   if (row.treasure_id !== null) {
     return {
-      on: 'work', ...common, makers: row.makers ?? [], wikidata: row.wikidata as string,
+      on: 'work', ...common, makers: row.makers ?? [], makersByAttribution: row.makers_by_attribution ?? [],
+      wikidata: row.wikidata as string,
       trips: row.trips.map(trip => ({ date: dateOf(trip), seenAt: trip.seen_at })),
     };
   }

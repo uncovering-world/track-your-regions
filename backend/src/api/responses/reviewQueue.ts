@@ -37,6 +37,7 @@ import { AdmissionWhy } from './admission.js';
 import { CardCrowding, ContentKind } from './curation.js';
 import { DescriptionSource, LinkedPlace, MadeDate, WorkArticle, WorkVenue } from './experiences.js';
 import { ImageCredit } from './imageCredit.js';
+import { AttributedArtists } from './placePeople.js';
 
 export const RegionCrossing = z.strictObject({
   worldView: z.string().describe('The hierarchy whose regions the move crosses.'),
@@ -85,13 +86,17 @@ const changedField = {
   curatedConflict: z.boolean().optional().describe('A curator had claimed the field, so the stored value won on purpose.'),
   held: z.boolean().optional()
     .describe("The source's gate kept the write out of a row readers see, so a verdict is waiting (ADR-0025)."),
+  attributed: z.strictObject({ old: z.array(z.string()), new: z.array(z.string()) }).optional().describe(
+    'On a work\'s `artists`: the names of `old` and of `new` held by attribution (ADR-0320). Absent where nobody is in doubt.',
+  ),
   passedTheGate: z.enum(GATE_PASSES).optional().describe(
     'On a row the gate holds, a rewrite it let through unasked, and why (#1353): a qualifier added to a name, a credit'
     + ' re-read for the same picture or arriving for it where the place holds none (ADR-0151), an area re-measured by'
     + ' under a tenth, a Wikidata item arriving where the place'
     + ' held none (ADR-0129), a subtitle arriving where the place held none (ADR-0133), a type its kind has no word'
     + ' for, replaced by one it has (ADR-0135), a type moved to another word of its kind (ADR-0193), a field no reader is shown, a text rewritten in its typesetting'
-    + ' alone (ADR-0139), or a coordinate moved under 250 m, in the same division and no nearer another place (ADR-0140).',
+    + ' alone (ADR-0139), a coordinate moved under 250 m, in the same division and no nearer another place (ADR-0140),'
+    + ' or how sure the same makers are (ADR-0320).',
   ),
   regionCrossings: z.array(RegionCrossing).optional().describe(
     'On a `location` field of a card: every hierarchy where the move places the place in other regions. Empty where it keeps them.',
@@ -146,6 +151,7 @@ export const HeldPart = z.strictObject({
   ordinal: z.number().int().nullable().optional(),
   treasureId: z.number().int().nullable().optional(),
   artists: z.array(z.string()).nullable().optional(),
+  attributedArtists: AttributedArtists.nullable().optional(),
   artistsCurated: z.boolean().nullable().optional(),
   workCuratedFields: z.array(z.string()).nullable().optional().describe('The fields a curator has claimed on the stored work.'),
   venueCount: z.number().int().nullable().optional().describe('How many museums hang the work.'),
@@ -165,6 +171,7 @@ export const CountedWork = z.strictObject({
   name: z.string(),
   type: z.string().nullable(),
   artists: z.array(z.string()),
+  attributedArtists: AttributedArtists,
   artistsCurated: z.boolean(),
   imageUrl: z.string().nullable(),
   imageCredit: ImageCredit.nullable().optional(),
@@ -194,6 +201,7 @@ export const PendingWork = z.strictObject({
   id: z.number().int(),
   name: z.string().nullable(),
   artists: z.array(z.string()),
+  attributedArtists: AttributedArtists,
   artistsCurated: z.boolean(),
   made: MadeDate.nullable(),
   imageUrl: z.string().nullable(),
@@ -276,6 +284,7 @@ export const RefusedWork = z.strictObject({
   id: z.number().int().describe('The treasure id, which the take-back takes.'),
   name: z.string().nullable(),
   artists: z.array(z.string()),
+  attributedArtists: AttributedArtists,
   artistsCurated: z.boolean(),
   made: MadeDate.nullable(),
   externalId: z.string().optional(),

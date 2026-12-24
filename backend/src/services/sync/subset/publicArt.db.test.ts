@@ -184,6 +184,20 @@ describe('Public Art read from the subset (#1459)', () => {
     });
   });
 
+  it('marks a maker held by attribution, and leaves out one whose attribution was taken back (ADR-0320)', async () => {
+    const read = async (qualifiers: Record<string, string[]> | null) => {
+      await pool.query(`UPDATE wikidata_entities SET entity = jsonb_set(entity, '{claims,P170,0}', $2::jsonb) WHERE id = $1`,
+        [MONA_LISA, JSON.stringify(statement('M4', LEONARDO, qualifiers ? { qualifiers } : {}))]);
+      return (await fetchEntityFacts(door, [MONA_LISA])).get(MONA_LISA)!.makers;
+    };
+    try {
+      expect(await read({ P5102: ['Q230768'] })).toEqual([{ item: LEONARDO, label: 'Leonardo da Vinci', role: 'creator', attributed: true }]);
+      expect(await read({ P1480: ['Q230768'], P5102: ['Q70918737'] })).toEqual([]);
+    } finally {
+      await read(null);
+    }
+  });
+
   it('reads the makers a work names, items only, and nothing of one that names none (#2037)', async () => {
     const makers = await fetchItemStatements(door, [MONA_LISA, KAILASH], 'P170');
     expect([...makers]).toEqual([[MONA_LISA, [LEONARDO]]]);

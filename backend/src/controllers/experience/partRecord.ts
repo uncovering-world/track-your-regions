@@ -105,7 +105,7 @@ export function recordedLineSql(
 export function recordedTreasureSql(
   { experienceId, ref }: { experienceId: string; ref: string },
 ): string {
-  return `SELECT t.id, t.name, t.artists, ${claimedSql('t', 'artists')} AS artists_curated,
+  return `SELECT t.id, t.name, t.artists, t.attributed_artists, ${claimedSql('t', 'artists')} AS artists_curated,
                  ${madeJsonSql('t')} AS made, t.image_url, t.treasure_type, t.wikipedia_url,
                  t.curated_fields, t.metadata->'imageCredit' AS image_credit,
                  ${venueCountSql('t')} AS venue_count,

@@ -49,7 +49,7 @@ export async function getExperienceTreasures(
 
   const result = await pool.query<TreasureRow>(`
     SELECT
-      t.id, t.external_id, t.name, t.treasure_type, t.artists,
+      t.id, t.external_id, t.name, t.treasure_type, t.artists, t.attributed_artists,
       -- Whether anyone has vouched for the order the makers are stored in. The
       -- stored order is a query planner's, not the source's (ADR-0040), so a row
       -- leads with a name only where a curator claimed the column.

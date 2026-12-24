@@ -21,8 +21,8 @@ import { parseWktPoint, preferredCoordinate, withCoordinate } from '../wikidataU
 import { BEST, entitiesOf, termsOf, type Kept, type Terms } from './entities.js';
 import { namedTermsOf } from './names.js';
 import {
-  articleUrl, bestStatements, itemOf, itemsOf, outrankedStatements, pictureOf, picturesOf, standingStatements, textOf,
-  wktOf, yearOf,
+  articleUrl, bestStatements, itemOf, itemsOf, natureOf, outrankedStatements, pictureOf, picturesOf, qualifierItemsOf,
+  standingStatements, textOf, wktOf, yearOf,
 } from './values.js';
 import type { CompactStatement } from '../../dumps/wikidata/compactEntity.js';
 import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
@@ -109,12 +109,6 @@ function poolEntity(
   };
 }
 
-/** The items a creator statement's role qualifiers name, as the live reader asks them (`ROLE_QUALIFIER_PROPERTIES`). */
-function rolesOf(statement: CompactStatement): string[] {
-  return ROLE_QUALIFIER_PROPERTIES.flatMap((property) => (statement.qualifiers?.[property] ?? []).map(itemOf))
-    .filter((id): id is string => id !== null);
-}
-
 /** A maker statement's start time (`pq:P580`) as the dump spells it, where it states one. */
 function startOf(statement: CompactStatement): string | undefined {
   const value = statement.qualifiers?.P580?.[0];
@@ -125,7 +119,7 @@ function startOf(statement: CompactStatement): string | undefined {
 
 /** The items a coordinate statement says it applies to (`pq:P518`). */
 function partsOf(statement: CompactStatement): string[] {
-  return (statement.qualifiers?.P518 ?? []).map(itemOf).filter((id): id is string => id !== null);
+  return qualifierItemsOf(statement, ['P518']);
 }
 
 async function poolOf(ids: string[], placeless: boolean): Promise<PoolEntity[]> {
@@ -190,8 +184,8 @@ export async function subsetEntityFacts(ids: string[]): Promise<Map<string, Enti
     const claims = kept.get(id)?.entity.claims ?? {};
     const read = (property: 'P170' | 'P84') => bestStatements(claims[property]).flatMap((statement): MakerStatement[] => {
       const item = itemOf(statement.value);
-      const role = property === 'P84' ? 'architect' : creatorRoleOf(rolesOf(statement));
-      return item ? [{ item, label: terms.get(item)?.label, role, start: startOf(statement) }] : [];
+      const role = property === 'P84' ? 'architect' : creatorRoleOf(qualifierItemsOf(statement, ROLE_QUALIFIER_PROPERTIES));
+      return item ? [{ item, label: terms.get(item)?.label, role, start: startOf(statement), nature: natureOf(statement) }] : [];
     });
     const makers = makersOfStatements([...read('P170'), ...read('P84')]);
     const religions = itemsOf(bestStatements(claims.P140));

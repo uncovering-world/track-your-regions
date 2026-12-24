@@ -48,6 +48,7 @@ export const ADMIN = { id: 1, role: 'admin' as const };
  */
 export interface Proposed {
   field: string; old?: unknown; new?: unknown; curatedConflict?: boolean; held?: boolean;
+  attributed?: { old: string[]; new: string[] };
 }
 
 /**

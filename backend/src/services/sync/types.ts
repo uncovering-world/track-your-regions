@@ -365,6 +365,8 @@ export interface ProcessedContent {
   treasureType: string;
   /** Every maker the source names, in no asserted order. Empty where none is recorded (#720). */
   artists: string[];
+  /** The names of `artists` held by attribution alone (ADR-0320); absent where nobody is in doubt. */
+  attributedArtists?: string[];
   /** When it was made, as precisely as the source states it (`treasures.made_*`, #2651); null where none is stated. */
   made: MadeDate | null;
   imageUrl: string | null;

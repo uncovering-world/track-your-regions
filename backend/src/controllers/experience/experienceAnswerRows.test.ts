@@ -295,7 +295,7 @@ describe('creditOf', () => {
 describe('treasureOf', () => {
   it('serves a stored credit by its declared keys only, and the made date and find spot as read', () => {
     const work = treasureOf({
-      id: 3452, external_id: 'Q1126741', name: 'Mask of Agamemnon', treasure_type: 'funerary mask', artists: [],
+      id: 3452, external_id: 'Q1126741', name: 'Mask of Agamemnon', treasure_type: 'funerary mask', artists: [], attributed_artists: [],
       artists_curated: false, made: { year: -1600, month: null, day: null, span: null, circa: true }, curated_fields: [], venue_count: 1, venues: null, image_url: null, sitelinks_count: 40,
       is_iconic: true,
       image_credit: { author: 'A photographer', license: 'CC BY 2.0', licenseUrl: null, detailsUrl: null, fetchedAt: '2026-09-13' },

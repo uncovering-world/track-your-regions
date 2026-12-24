@@ -6,10 +6,10 @@ import type { GatheredPlaces } from './gather.js';
 import type { SparqlFn } from '../wikidataQueries.js';
 
 // The Arc de Triomphe's (Q64436) four architects, with each P84 statement's start (P580) as the dump spells it.
-const CHALGRIN: MakerStatement = { item: 'Q525487', label: 'Jean-François Chalgrin', role: 'architect', start: '+1806-00-00T00:00:00Z' };
-const GOUST: MakerStatement = { item: 'Q3260862', label: 'Louis-Robert Goust', role: 'architect', start: '+1811-00-00T00:00:00Z' };
-const HUYOT: MakerStatement = { item: 'Q3168208', label: 'Jean-Nicolas Huyot', role: 'architect', start: '+1823-00-00T00:00:00Z' };
-const BLOUET: MakerStatement = { item: 'Q3119629', label: 'Guillaume Abel Blouet', role: 'architect', start: '+1832-00-00T00:00:00Z' };
+const CHALGRIN: MakerStatement = { item: 'Q525487', label: 'Jean-François Chalgrin', role: 'architect', start: '+1806-00-00T00:00:00Z', nature: [] };
+const GOUST: MakerStatement = { item: 'Q3260862', label: 'Louis-Robert Goust', role: 'architect', start: '+1811-00-00T00:00:00Z', nature: [] };
+const HUYOT: MakerStatement = { item: 'Q3168208', label: 'Jean-Nicolas Huyot', role: 'architect', start: '+1823-00-00T00:00:00Z', nature: [] };
+const BLOUET: MakerStatement = { item: 'Q3119629', label: 'Guillaume Abel Blouet', role: 'architect', start: '+1832-00-00T00:00:00Z', nature: [] };
 
 const labels = (statements: MakerStatement[]) => makersOfStatements(statements).map(maker => maker.label);
 
@@ -21,15 +21,15 @@ describe('makersOfStatements (#2651)', () => {
   });
 
   it('puts a statement with no start after the dated ones, in the order it was read', () => {
-    const undated = (item: string, label: string): MakerStatement => ({ item, label, role: 'architect', start: undefined });
+    const undated = (item: string, label: string): MakerStatement => ({ item, label, role: 'architect', start: undefined, nature: [] });
     expect(labels([undated('Q9450201', 'Second Read'), GOUST, undated('Q9450202', 'Third Read'), CHALGRIN]))
       .toEqual(['Jean-François Chalgrin', 'Louis-Robert Goust', 'Second Read', 'Third Read']);
   });
 
   it('orders within a role only, and keeps one maker once per role', () => {
     // The Lincoln Memorial (Q213559): Daniel Chester French its sculptor, Henry Bacon its architect, read twice.
-    const french: MakerStatement = { item: 'Q720910', label: 'Daniel Chester French', role: 'creator', start: undefined };
-    const bacon: MakerStatement = { item: 'Q2530379', label: 'Henry Bacon', role: 'architect', start: undefined };
+    const french: MakerStatement = { item: 'Q720910', label: 'Daniel Chester French', role: 'creator', start: undefined, nature: [] };
+    const bacon: MakerStatement = { item: 'Q2530379', label: 'Henry Bacon', role: 'architect', start: undefined, nature: [] };
     expect(makersOfStatements([french, bacon, bacon])).toEqual([
       { item: 'Q720910', label: 'Daniel Chester French', role: 'creator' },
       { item: 'Q2530379', label: 'Henry Bacon', role: 'architect' },
@@ -43,6 +43,31 @@ const PAINTER = 'Q1028181';
 const SCULPTOR = 'Q1281618';
 const CIVIL_ENGINEER = 'Q13582652';
 const MONARCH = 'Q116';
+
+describe('a maker held by attribution (ADR-0320)', () => {
+  // Shōren-in (Q377386) names Sōami "allegedly".
+  const soami: MakerStatement = { item: 'Q2746002', label: 'Sōami', role: 'creator', start: undefined, nature: ['Q32188232'] };
+  const certain: Maker = { item: 'Q2746002', label: 'Sōami', role: 'creator' };
+
+  it('is marked, and is left out where the attribution was taken back', () => {
+    expect(makersOfStatements([soami])).toEqual([{ ...certain, attributed: true }]);
+    expect(makersOfStatements([{ ...soami, nature: ['Q32188232', 'Q70918737'] }])).toEqual([]);
+  });
+
+  it('is certain where another statement of the role names them for certain, whichever was read first', () => {
+    const sure = { ...soami, nature: [] };
+    expect(makersOfStatements([soami, sure])).toEqual([certain]);
+    expect(makersOfStatements([sure, soami])).toEqual([certain]);
+    expect(makersOfStatements([soami, { ...sure, role: 'architect' }]))
+      .toEqual([{ ...certain, attributed: true }, { ...certain, role: 'architect' }]);
+  });
+
+  it('keeps the mark under the role a building\'s creator is given', () => {
+    const trades = new Map([['Q2746002', [ARCHITECT]]]);
+    expect(makersOfBuilding([{ ...certain, attributed: true }], trades)).toEqual([{ ...certain, role: 'architect', attributed: true }]);
+    expect(makersOfBuilding([{ ...certain, attributed: true }, { ...certain, role: 'architect' }], trades)).toEqual([{ ...certain, role: 'architect' }]);
+  });
+});
 
 describe('a building\'s creators (#3376)', () => {
   it('are named by the trade that says what they did, and by no other', () => {

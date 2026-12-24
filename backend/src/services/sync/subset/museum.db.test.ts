@@ -151,6 +151,24 @@ const monaLisaRow = {
 };
 
 describe('Art Museums read from the subset (#1460)', () => {
+  it('marks a maker held by attribution, and leaves out one whose attribution was taken back (ADR-0320)', async () => {
+    const creator = (qualifiers: Record<string, string[]>) => JSON.stringify([statement('M7', LEONARDO, { qualifiers })]);
+    const read = async (creators: string) => {
+      await pool.query(`UPDATE wikidata_entities SET entity = jsonb_set(entity, '{claims,P170}', $2::jsonb) WHERE id = $1`, [MONA_LISA, creators]);
+      const [work] = await fetchClassPool(door, [PAINTING]);
+      return [work.creators, work.attributedCreators];
+    };
+    const { rows: [{ creators: stored }] } = await pool.query<{ creators: string }>(
+      `SELECT entity->'claims'->>'P170' AS creators FROM wikidata_entities WHERE id = $1`, [MONA_LISA]);
+    try {
+      expect(await read(creator({ P5102: ['Q230768'] }))).toEqual([['Leonardo da Vinci'], ['Leonardo da Vinci']]);
+      expect(await read(creator({ P1480: ['Q18122778'] }))).toEqual([['Leonardo da Vinci'], ['Leonardo da Vinci']]);
+      expect(await read(creator({ P1480: ['Q230768'], P5102: ['Q70918737'] }))).toEqual([[], undefined]);
+    } finally {
+      await read(stored);
+    }
+  });
+
   it('pools the works of a broad root and of narrow classes, held to Wikipedia editions', async () => {
     // A pool row carries every class the item is, for a gather several kinds share
     // (`PoolWork.classes`, #1821): labelled where a narrow question asked it, and not

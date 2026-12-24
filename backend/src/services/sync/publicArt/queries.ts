@@ -17,7 +17,7 @@ import {
   applyPreferred, extractQid, foldPreferred, isQid, parseWktPoint, preferredCoordinate, statementIdOf, withCoordinate, LABEL_LANGS,
   type PreferredValues, type SparqlBinding,
 } from '../wikidataUtils.js';
-import { ROLE_QUALIFIER_PROPERTIES, type Maker } from '@tyr/shared/makers';
+import { ATTRIBUTION_QUALIFIER_PROPERTIES, ROLE_QUALIFIER_PROPERTIES, type Maker } from '@tyr/shared/makers';
 import {
   ENTITY_PREFIX,
   HINT_PREFIX,
@@ -512,7 +512,8 @@ function pushEntity(into: string[], binding: SparqlBinding[string]): void {
 
 /**
  * A creator or architect statement of one entity as the answer's rows name it:
- * the maker, its start time, and every role a creator's qualifiers state.
+ * the maker, its start time, every role a creator's qualifiers state, and every
+ * value that says how sure the statement is.
  */
 interface MakerRowStatement {
   qid: string;
@@ -521,23 +522,24 @@ interface MakerRowStatement {
   architect: boolean;
   start: string | undefined;
   roles: string[];
+  nature: string[];
 }
 
 /** The makers one answer names, by statement, gathered across the rows that repeat one. */
 type MakerRows = Map<string, MakerRowStatement>;
 
-/** Add one row's creator or architect statement, its role qualifiers and its start gathered across the rows that repeat it. */
+/** Add one row's creator or architect statement, its qualifiers gathered across the rows that repeat it. */
 function addMakerRow(into: MakerRows, qid: string, row: SparqlBinding): void {
   const architect = row.architectStatement !== undefined;
   const key = (architect ? row.architectStatement : row.creatorStatement)?.value;
   const item = extractQid((architect ? row.architect : row.creator)?.value ?? '');
   if (!key || !isQid(item)) return;
   const label = (architect ? row.architectLabel : row.creatorLabel)?.value;
-  const statement = into.get(key) ?? { qid, item, label, architect, start: undefined, roles: [] };
+  const statement = into.get(key) ?? { qid, item, label, architect, start: undefined, roles: [], nature: [] };
   into.set(key, statement);
   statement.start ??= (architect ? row.architectStart : row.creatorStart)?.value;
-  const role = row.creatorRole ? extractQid(row.creatorRole.value) : '';
-  if (isQid(role) && !statement.roles.includes(role)) statement.roles.push(role);
+  pushEntity(statement.roles, row.creatorRole);
+  pushEntity(statement.nature, architect ? row.architectNature : row.creatorNature);
 }
 
 /** File each entity's makers in the order they worked (`makersOfStatements`), each under the role its statement states. */
@@ -546,7 +548,7 @@ function fileMakers(out: Map<string, EntityFacts>, rows: MakerRows): void {
   for (const statement of rows.values()) {
     const role = statement.architect ? 'architect' : creatorRoleOf(statement.roles);
     const read = byEntity.get(statement.qid) ?? [];
-    read.push({ item: statement.item, label: statement.label, role, start: statement.start });
+    read.push({ item: statement.item, label: statement.label, role, start: statement.start, nature: statement.nature });
     byEntity.set(statement.qid, read);
   }
   for (const [qid, read] of byEntity) {
@@ -563,6 +565,9 @@ export function yearOfLiteral(literal: string | undefined): number | null {
   return match[1] === '-' ? -year : year;
 }
 
+/** The qualifiers that say how sure a maker statement is, as one path. */
+const NATURE = ATTRIBUTION_QUALIFIER_PROPERTIES.map((property) => `pq:${property}`).join('|');
+
 export async function fetchEntityFacts(
   sparql: SparqlFn,
   qids: string[],
@@ -578,8 +583,8 @@ export async function fetchEntityFacts(
   // has left says nothing about where it is today — the Horses of Saint Mark
   // carry nine ended locations and one collection that stands.
   const rows = await sparql(`
-    SELECT ?e ?cls ?normalCls ?loc ?parent ?coll ?creatorStatement ?creator ?creatorLabel ?creatorRole ?creatorStart
-           ?architectStatement ?architect ?architectLabel ?architectStart
+    SELECT ?e ?cls ?normalCls ?loc ?parent ?coll ?creatorStatement ?creator ?creatorLabel ?creatorRole ?creatorStart ?creatorNature
+           ?architectStatement ?architect ?architectLabel ?architectStart ?architectNature
            ?commemorates ?depicts ?genre ?religion ?found ?made WHERE {
       VALUES ?e { ${values(qids)} }
       { ?e wdt:P31 ?cls } UNION {
@@ -595,10 +600,12 @@ export async function fetchEntityFacts(
         FILTER(STRSTARTS(STR(?creator), "${ENTITY_PREFIX}Q"))
         OPTIONAL { ?creatorStatement pq:${ROLE_QUALIFIER_PROPERTIES[0]}|pq:${ROLE_QUALIFIER_PROPERTIES[1]} ?creatorRole }
         OPTIONAL { ?creatorStatement pq:P580 ?creatorStart }
+        OPTIONAL { ?creatorStatement ${NATURE} ?creatorNature }
       } UNION {
         ?e p:P84 ?architectStatement . ?architectStatement ps:P84 ?architect ; a wikibase:BestRank .
         FILTER(STRSTARTS(STR(?architect), "${ENTITY_PREFIX}Q"))
         OPTIONAL { ?architectStatement pq:P580 ?architectStart }
+        OPTIONAL { ?architectStatement ${NATURE} ?architectNature }
       } UNION {
         ?e wdt:P547 ?commemorates
       } UNION {
