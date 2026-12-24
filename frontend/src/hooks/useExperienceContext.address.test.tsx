@@ -72,6 +72,19 @@ describe('the open card is in the address', () => {
     expect(result.current.ctx.selectedExperienceId).toBe(1234);
   });
 
+  it('takes the map to a place the address opened, and not to one the reader opened on it', async () => {
+    const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/6737-europe/e/1234') });
+    await waitFor(() => expect(result.current.ctx.flyToExperienceId).toBe(1234));
+    expect(result.current.ctx.fliesOnArrival).toBe(true);
+    act(() => { result.current.ctx.clearFlyTo(); });
+
+    act(() => { result.current.ctx.toggleSelectedExperience(1234); });
+    await waitFor(() => expect(result.current.ctx.selectedExperienceId).toBeNull());
+    act(() => { result.current.ctx.toggleSelectedExperience(1234); });
+    await waitFor(() => expect(result.current.ctx.selectedExperienceId).toBe(1234));
+    expect(result.current.ctx.flyToExperienceId).toBeNull();
+  });
+
   it('closes a card by taking it out of the address, pushed', async () => {
     const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/6737-europe/e/1234-stonehenge') });
 

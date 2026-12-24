@@ -39,7 +39,7 @@ export function useRegionLocations(
    */
   includeChildren = false,
 ) {
-  const { data } = useQuery({
+  const { data, isError } = useQuery({
     // `includeChildren` is part of the key: each answer is a different set,
     // and sharing a cache entry would leave a row without its markers until the
     // batch happened to be refetched. It holds the points of each kind's
@@ -86,5 +86,7 @@ export function useRegionLocations(
      * complete and correct — it is only stale.
      */
     locationsResolved: data != null,
+    /** The read is over, with a batch or without one. */
+    locationsSettled: data != null || isError,
   };
 }

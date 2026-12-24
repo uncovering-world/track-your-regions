@@ -96,6 +96,8 @@ interface ExperienceContextType {
 
   // Map fly-to trigger (set by list click, consumed by map)
   flyToExperienceId: number | null;
+  /** The place came with the address, so the map frames its region first and then goes to it. */
+  fliesOnArrival: boolean;
   triggerFlyTo: (id: number) => void;
   clearFlyTo: () => void;
 
@@ -184,7 +186,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   const selectedExperienceId = onAddressedRegion ? address.experienceId : null;
   const selectedPointId = selectedExperienceId !== null ? (address?.pointId ?? null) : null;
   const [viewToShow, showView] = useState<MapView | null>(null);
-  const [flyToExperienceId, setFlyToExperienceId] = useState<number | null>(null);
+  const [flight, setFlight] = useState<{ to: number; onArrival: boolean } | null>(null);
   // Held for the region it was set in, as the narrowings under it are.
   const [filterFor, setFilterFor] = useState<{ regionId: number | null; filter: PlaceFilter } | null>(null);
   const placeFilter = filterFor !== null && filterFor.regionId === regionId ? filterFor.filter : EVERY_PLACE;
@@ -320,6 +322,8 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   );
   const placeByIdRef = useRef(placeById);
   placeByIdRef.current = placeById;
+  /** The place the map has been taken to, or that was opened on it. */
+  const shownIdRef = useRef<number | null>(null);
   const selectedRef = useRef(selectedExperienceId);
   selectedRef.current = selectedExperienceId;
 
@@ -330,6 +334,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     const at = addressRef.current;
     if (at === null) return;
     const name = id === null ? undefined : placeByIdRef.current(id)?.name;
+    shownIdRef.current = id;
     go(at2 => ({ ...at2, experienceId: id }), { names: { experience: name } });
   }, [go]);
   // A part's card is a step too (#1271): opened from its row or its pin, it
@@ -337,6 +342,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   const openPoint = useCallback((experienceId: number, pointId: number, pointName: string) => {
     if (addressRef.current === null) return;
     const name = placeByIdRef.current(experienceId)?.name;
+    shownIdRef.current = experienceId;
     go(at2 => ({ ...at2, experienceId, pointId }), { names: { experience: name, point: pointName } });
   }, [go]);
   const closePoint = useCallback(() => {
@@ -368,12 +374,22 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     setSelectedExperienceId(selectedRef.current === id ? null : id);
   }, [setSelectedExperienceId]);
 
+  // A place the list or the map opened is already where the reader looks. One the address opened (a
+  // link somebody sent, a search, Back) may be a dot on all of Europe, so the map is taken to it.
+  const openId = openCard?.id ?? null;
+  useEffect(() => {
+    if (selectedExperienceId === null) shownIdRef.current = null;
+    if (openId === null || shownIdRef.current === openId) return;
+    shownIdRef.current = openId;
+    setFlight({ to: openId, onArrival: true });
+  }, [openId, selectedExperienceId]);
+
   const triggerFlyTo = useCallback((id: number) => {
-    setFlyToExperienceId(id);
+    setFlight({ to: id, onArrival: false });
   }, []);
 
   const clearFlyTo = useCallback(() => {
-    setFlyToExperienceId(null);
+    setFlight(null);
   }, []);
 
   const value = useMemo<ExperienceContextType>(() => ({
@@ -398,7 +414,8 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     openPoint,
     closePoint,
     dropPoint,
-    flyToExperienceId,
+    flyToExperienceId: flight?.to ?? null,
+    fliesOnArrival: flight?.onArrival ?? false,
     triggerFlyTo,
     clearFlyTo,
     getExperienceById,
@@ -413,7 +430,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     portraits,
     artworkPreview,
     setArtworkPreview,
-  }), [data, isLoading, retryExperiences, experiences, noLonger, regionId, isExploring, viewBounds, setViewBounds, viewToShow, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, flyToExperienceId, triggerFlyTo, clearFlyTo, getExperienceById, placeFilter, setPlaceFilter, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, portraits, listCut, regionCut, artworkPreview]);
+  }), [data, isLoading, retryExperiences, experiences, noLonger, regionId, isExploring, viewBounds, setViewBounds, viewToShow, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, flight, triggerFlyTo, clearFlyTo, getExperienceById, placeFilter, setPlaceFilter, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, portraits, listCut, regionCut, artworkPreview]);
 
   return (
     <ExperienceContext.Provider value={value}>

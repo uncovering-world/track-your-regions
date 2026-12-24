@@ -475,6 +475,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
         {/* Experience markers - only shown in explore mode */}
         {isCustomWorldView && selectedRegion && isExploring && (
           <ExperienceMarkers
+            isMapLoaded={mapLoaded}
             regionId={selectedRegion.id}
           />
         )}
