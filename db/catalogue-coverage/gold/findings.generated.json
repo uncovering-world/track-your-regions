@@ -5,6 +5,7 @@
     "auckland",
     "bali",
     "bangkok",
+    "beijing",
     "berlin",
     "bobo-dioulasso",
     "cairo",
@@ -22,13 +23,14 @@
   ],
   "causes": {
     "missing-famous-peoples-places": {
-      "facts": 41,
-      "subjects": 41,
+      "facts": 45,
+      "subjects": 45,
       "cities": {
         "addis-ababa": 1,
         "auckland": 2,
         "bali": 2,
         "bangkok": 2,
+        "beijing": 4,
         "cape-town": 1,
         "delhi": 4,
         "istanbul": 5,
@@ -42,13 +44,14 @@
       }
     },
     "missing-works": {
-      "facts": 83,
-      "subjects": 83,
+      "facts": 86,
+      "subjects": 86,
       "cities": {
         "addis-ababa": 1,
         "auckland": 5,
         "bali": 2,
         "bangkok": 2,
+        "beijing": 3,
         "berlin": 3,
         "cairo": 7,
         "cape-town": 1,
@@ -65,13 +68,14 @@
       }
     },
     "missing-art-museums": {
-      "facts": 133,
-      "subjects": 133,
+      "facts": 141,
+      "subjects": 141,
       "cities": {
         "addis-ababa": 2,
         "auckland": 4,
         "bali": 9,
         "bangkok": 8,
+        "beijing": 8,
         "berlin": 14,
         "cairo": 8,
         "cape-town": 5,
@@ -88,12 +92,13 @@
       }
     },
     "missing-places-of-worship": {
-      "facts": 79,
-      "subjects": 79,
+      "facts": 81,
+      "subjects": 81,
       "cities": {
         "addis-ababa": 7,
         "bali": 16,
         "bangkok": 6,
+        "beijing": 2,
         "bobo-dioulasso": 3,
         "cairo": 4,
         "cape-town": 3,
@@ -108,11 +113,12 @@
       }
     },
     "missing-archaeology": {
-      "facts": 49,
-      "subjects": 49,
+      "facts": 51,
+      "subjects": 51,
       "cities": {
         "auckland": 5,
         "bangkok": 1,
+        "beijing": 2,
         "cairo": 4,
         "cusco-region": 12,
         "delhi": 8,
@@ -125,13 +131,14 @@
       }
     },
     "missing-squares-and-streets": {
-      "facts": 62,
-      "subjects": 62,
+      "facts": 66,
+      "subjects": 66,
       "cities": {
         "addis-ababa": 3,
         "auckland": 3,
         "bali": 2,
         "bangkok": 9,
+        "beijing": 4,
         "bobo-dioulasso": 2,
         "cape-town": 7,
         "delhi": 5,
@@ -189,13 +196,14 @@
       }
     },
     "missing-kinds": {
-      "facts": 2790,
-      "subjects": 2790,
+      "facts": 2959,
+      "subjects": 2959,
       "cities": {
         "addis-ababa": 88,
         "auckland": 205,
         "bali": 236,
         "bangkok": 177,
+        "beijing": 169,
         "berlin": 147,
         "bobo-dioulasso": 37,
         "cairo": 109,
@@ -213,11 +221,12 @@
       }
     },
     "held-through-the-whole": {
-      "facts": 66,
-      "subjects": 66,
+      "facts": 71,
+      "subjects": 71,
       "cities": {
         "addis-ababa": 1,
         "auckland": 1,
+        "beijing": 5,
         "cairo": 15,
         "cusco-region": 12,
         "delhi": 4,
@@ -230,13 +239,14 @@
       }
     },
     "name-is-the-wikidata-label": {
-      "facts": 157,
-      "subjects": 157,
+      "facts": 161,
+      "subjects": 161,
       "cities": {
         "addis-ababa": 2,
         "auckland": 4,
         "bali": 3,
         "bangkok": 11,
+        "beijing": 4,
         "berlin": 9,
         "bobo-dioulasso": 1,
         "cairo": 13,
@@ -254,13 +264,14 @@
       }
     },
     "facts-only-the-article-states": {
-      "facts": 1547,
-      "subjects": 673,
+      "facts": 1690,
+      "subjects": 721,
       "cities": {
         "addis-ababa": 19,
         "auckland": 14,
         "bali": 21,
         "bangkok": 182,
+        "beijing": 143,
         "berlin": 168,
         "bobo-dioulasso": 3,
         "cairo": 90,
@@ -278,13 +289,14 @@
       }
     },
     "ground-held-as-a-point": {
-      "facts": 909,
-      "subjects": 568,
+      "facts": 972,
+      "subjects": 602,
       "cities": {
         "addis-ababa": 7,
         "auckland": 2,
         "bali": 29,
         "bangkok": 96,
+        "beijing": 63,
         "berlin": 79,
         "bobo-dioulasso": 2,
         "cairo": 75,
@@ -302,12 +314,13 @@
       }
     },
     "parts-not-tied-to-their-whole": {
-      "facts": 145,
-      "subjects": 145,
+      "facts": 152,
+      "subjects": 152,
       "cities": {
         "addis-ababa": 2,
         "bali": 1,
         "bangkok": 16,
+        "beijing": 7,
         "berlin": 7,
         "cairo": 24,
         "cape-town": 1,
@@ -324,11 +337,12 @@
       }
     },
     "pin-in-the-wrong-spot": {
-      "facts": 11,
-      "subjects": 11,
+      "facts": 14,
+      "subjects": 14,
       "cities": {
         "bali": 1,
         "bangkok": 1,
+        "beijing": 3,
         "berlin": 2,
         "cairo": 2,
         "cusco-region": 1,
@@ -337,10 +351,11 @@
       }
     },
     "no-picture": {
-      "facts": 12,
-      "subjects": 12,
+      "facts": 13,
+      "subjects": 13,
       "cities": {
         "bali": 3,
+        "beijing": 1,
         "cairo": 1,
         "cape-town": 2,
         "delhi": 3,
@@ -350,12 +365,13 @@
       }
     },
     "kinds-of-a-place": {
-      "facts": 90,
-      "subjects": 90,
+      "facts": 100,
+      "subjects": 100,
       "cities": {
         "addis-ababa": 1,
         "bali": 1,
         "bangkok": 12,
+        "beijing": 10,
         "berlin": 5,
         "cairo": 3,
         "cape-town": 1,
@@ -372,12 +388,13 @@
       }
     },
     "type-within-the-kind": {
-      "facts": 46,
-      "subjects": 46,
+      "facts": 50,
+      "subjects": 50,
       "cities": {
         "addis-ababa": 2,
         "auckland": 1,
         "bangkok": 2,
+        "beijing": 4,
         "berlin": 5,
         "cairo": 1,
         "cape-town": 2,
@@ -402,13 +419,14 @@
       }
     },
     "pin-of-a-ground": {
-      "facts": 173,
-      "subjects": 173,
+      "facts": 185,
+      "subjects": 185,
       "cities": {
         "addis-ababa": 1,
         "auckland": 2,
         "bali": 2,
         "bangkok": 15,
+        "beijing": 12,
         "berlin": 17,
         "cairo": 11,
         "cape-town": 2,
@@ -425,9 +443,10 @@
       }
     },
     "maker-by-tradition": {
-      "facts": 26,
-      "subjects": 26,
+      "facts": 28,
+      "subjects": 28,
       "cities": {
+        "beijing": 2,
         "berlin": 1,
         "cairo": 2,
         "istanbul": 3,
@@ -437,12 +456,13 @@
       }
     },
     "another-acceptable-value": {
-      "facts": 359,
-      "subjects": 298,
+      "facts": 384,
+      "subjects": 320,
       "cities": {
         "addis-ababa": 3,
         "bali": 8,
         "bangkok": 36,
+        "beijing": 25,
         "berlin": 41,
         "bobo-dioulasso": 1,
         "cairo": 26,
@@ -460,13 +480,14 @@
       }
     },
     "no-page-of-its-own": {
-      "facts": 108,
-      "subjects": 107,
+      "facts": 114,
+      "subjects": 113,
       "cities": {
         "addis-ababa": 1,
         "auckland": 1,
         "bali": 7,
         "bangkok": 7,
+        "beijing": 6,
         "berlin": 21,
         "cairo": 18,
         "cape-town": 3,
@@ -523,5 +544,5 @@
       }
     }
   },
-  "without_cause": 22
+  "without_cause": 25
 }
