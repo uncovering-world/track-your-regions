@@ -41,6 +41,9 @@ export const RegionVisitState = z.strictObject({
     + ' another view that this view holds only above the layer, or a place in two counted regions whose side is'
     + ' not said (the Øresund Bridge paints the region holding Hovedstaden and Skåne, and neither of them).',
   ),
+  name: z.string(),
+  parent_region_id: z.number().int().nullable().describe('The region it stands under in the view, or null at the top.'),
+  parts: z.number().int().describe('How many regions of today stand directly under it: 20 for Italy, 0 for a leaf.'),
   tick: z.strictObject({
     marked_at: timestamp.describe('When the tick was made, not when the traveller was there: that is a trip\'s.'),
     notes: z.string().nullable(),

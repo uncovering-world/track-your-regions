@@ -95,7 +95,9 @@ describe("the downloads of a traveller's own data", () => {
       visits: [row, { ...row, name: 'A site of parts', longitude: null, latitude: null }, artsakh],
       views: [{
         id: 1, name: 'Our own', source_credit: null, source_licence: null, source_adapted: false,
-        states: [{ region_id: 5, how: 'closed', marked_at: row.marked_at, notes: null, ticked: true }],
+        states: [{
+          region_id: 5, how: 'closed', marked_at: row.marked_at, notes: null, ticked: true, name: 'Artsakh', parent_region_id: 4, parts: 0,
+        }],
       }],
       regions: new Map([[5, { id: 5, name: 'Artsakh', within: ['Asia'] }]]),
     });

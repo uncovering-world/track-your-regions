@@ -60,6 +60,9 @@ export async function getRegionVisitStates(
   return rows.map(row => ({
     region_id: row.region_id,
     how: row.how,
+    name: row.name,
+    parent_region_id: row.parent_region_id,
+    parts: row.parts,
     tick: row.ticked ? { marked_at: row.marked_at?.toISOString() ?? null, notes: row.notes } : null,
   }));
 }

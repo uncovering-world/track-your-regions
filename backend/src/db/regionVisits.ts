@@ -24,6 +24,11 @@ export interface RegionVisitStateRow {
   marked_at: UserVisitsRow['marked_at'] | null;
   notes: UserVisitsRow['notes'];
   ticked: boolean;
+  /** The region as a list names it, and where it stands in the view's tree. */
+  name: string;
+  parent_region_id: number | null;
+  /** How many regions of today stand directly under it: 20 for Italy, none for Toscana. */
+  parts: number;
 }
 
 /**
@@ -121,14 +126,18 @@ const REGION_VISIT_STATES_SQL = `
       FROM tick_ground tg JOIN regions g ON g.id = tg.region_id JOIN up ON up.region_id = tg.region_id
     UNION ALL
     SELECT holds.ancestor, reach.grounds = 1 AND reach.on_layer
-      FROM holds JOIN reach ON reach.place_id = holds.place_id AND reach.grounds = holds.grounds)
+      FROM holds JOIN reach ON reach.place_id = holds.place_id AND reach.grounds = holds.grounds),
+  states AS (
   SELECT p.region_id, CASE WHEN bool_or(p.counted) THEN 'counted' ELSE 'somewhere' END AS how,
          t.marked_at, t.notes, t.region_id IS NOT NULL AS ticked
     FROM painted p LEFT JOIN ticks t ON t.region_id = p.region_id
    GROUP BY p.region_id, t.region_id, t.marked_at, t.notes
   UNION ALL
-  SELECT t.region_id, 'closed', t.marked_at, t.notes, true FROM ticks t WHERE t.here AND t.ended
-   ORDER BY 1`;
+  SELECT t.region_id, 'closed', t.marked_at, t.notes, true FROM ticks t WHERE t.here AND t.ended)
+  SELECT s.*, r.name, r.parent_region_id,
+         (SELECT count(*)::int FROM regions part WHERE part.parent_region_id = r.id AND NOT part.ended) AS parts
+    FROM states s JOIN regions r ON r.id = s.region_id
+   ORDER BY s.region_id`;
 
 /**
  * How each region of the world view `worldViewId` reads visited for the
@@ -136,7 +145,9 @@ const REGION_VISIT_STATES_SQL = `
  * `closed` for a tick kept on a region of the view that no longer exists, from
  * their ticks on regions of any view and the places they ticked, read in one
  * statement and never stored (`REGION_VISIT_STATES_SQL`). A region the
- * traveller has not visited is not listed. The traveller's own data: the
+ * traveller has not visited is not listed. Each carries its name, its parent and how many regions it
+ * holds, so a list says "Toscana, Umbria" and "2 of 20" beside Italy without reading Italy's own
+ * list. The traveller's own data: the
  * caller asks it of its own caller only.
  */
 export async function regionVisitStates(

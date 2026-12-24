@@ -129,8 +129,8 @@ describe('a region closed as an entity', () => {
     expect((await pool.query(
       'SELECT kind, act, successor_region_id, decided_by, division_ids FROM region_changes WHERE region_id = $1', [r.Artsakh],
     )).rows).toEqual([{ kind: 'replaced', act: 'closed', successor_region_id: null, decided_by: admin.id, division_ids: [D.ARTSAKH] }]);
-    expect(await regionVisitStates(traveller.id, CAUCASUS)).toEqual([
-      { region_id: r.Artsakh, how: 'closed', marked_at: expect.any(Date), notes: null, ticked: true },
+    expect(await regionVisitStates(traveller.id, CAUCASUS)).toMatchObject([
+      { region_id: r.Artsakh, name: 'Artsakh', how: 'closed', marked_at: expect.any(Date), notes: null, ticked: true },
     ]);
   });
 

@@ -223,11 +223,7 @@ const tickRegion = (regionId: number, caller = traveller) =>
 /** The traveller's regions of a view by name, each with how it reads and whether they ticked it there. */
 async function states(view: number, caller = traveller): Promise<Record<string, string>> {
   const rows = await regionVisitStates(caller.id, view);
-  const names = await pool.query<{ id: number; name: string }>(
-    'SELECT id, name FROM regions WHERE id = ANY($1::int[])', [rows.map(row => row.region_id)],
-  );
-  const nameOf = new Map(names.rows.map(row => [row.id, row.name]));
-  return Object.fromEntries(rows.map(row => [nameOf.get(row.region_id), row.ticked ? `${row.how}, ticked` : row.how]));
+  return Object.fromEntries(rows.map(row => [row.name, row.ticked ? `${row.how}, ticked` : row.how]));
 }
 
 describe("a region's visited state, read (ADR-0219 decision 9)", () => {
@@ -326,15 +322,18 @@ describe("a region's visited state, read (ADR-0219 decision 9)", () => {
     expect(await visited()).toEqual(undatedPlaces);
   });
 
-  it("reads the caller's own visits alone, and answers each region once with the caller's own tick", async () => {
+  it("reads the caller's own visits alone, and answers each region once with its place in the tree and the caller's own tick", async () => {
     await tickRegion(A.TOSCANA, otherTraveller);
     await tickPlace(AAVASAKSA, otherTraveller);
     await tickRegion(A.UMBRIA);
 
     expect(await getRegionVisitStates({ params: { worldViewId: ADMIN }, caller: traveller })).toEqual([
-      { region_id: A.EUROPE, how: 'counted', tick: null },
-      { region_id: A.ITALY, how: 'counted', tick: null },
-      { region_id: A.UMBRIA, how: 'counted', tick: { marked_at: expect.any(String), notes: null } },
+      { region_id: A.EUROPE, how: 'counted', name: 'Europe', parent_region_id: null, parts: 7, tick: null },
+      { region_id: A.ITALY, how: 'counted', name: 'Italy', parent_region_id: A.EUROPE, parts: 2, tick: null },
+      {
+        region_id: A.UMBRIA, how: 'counted', name: 'Umbria', parent_region_id: A.ITALY, parts: 0,
+        tick: { marked_at: expect.any(String), notes: null },
+      },
     ]);
   });
 });
