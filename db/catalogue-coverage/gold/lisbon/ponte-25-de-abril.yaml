@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ponte-25-de-abril
+ids: {wikidata: Q721152}
+statements:
+  name: 25 de Abril Bridge
+  alias: [Ponte 25 de Abril, Ponte Salazar, Salazar Bridge, Ponte sobre o Tejo]
+  shape: line
+  location: {lat: 38.68917, lon: -9.17694}
+  length_km: {value: 2.277, source: "https://pt.wikipedia.org/wiki/Ponte_25_de_Abril", note: "2,277 m; the German article has 2,278 m"}
+  placed_in:
+    - Portugal > Lisbon
+    - {value: Portugal > Lisbon > Almada, source: "https://en.wikipedia.org/wiki/25_de_Abril_Bridge"}
+  construction:
+    - {from: "1962-11-05", until: "1966-08-06", source: "https://en.wikipedia.org/wiki/25_de_Abril_Bridge"}
+    - {from: "1996", until: "1999-06-30", source: "https://de.wikipedia.org/wiki/Ponte_25_de_Abril", note: "widened to six lanes, opened on 6 November 1998, and given a second set of cables and the railway deck, in use since 30 June 1999; the Portuguese article says 29 July"}
+  maker:
+    - {value: "Steinman, Boynton, Gronquist & London", role: designer, source: "https://en.wikipedia.org/wiki/25_de_Abril_Bridge"}
+    - {value: Tudor Engineering Company, role: designer, source: "https://en.wikipedia.org/wiki/25_de_Abril_Bridge"}
+    - {value: United States Steel, role: builder, source: "https://en.wikipedia.org/wiki/25_de_Abril_Bridge"}
+    - {value: Morrison-Knudsen, role: builder, source: "https://en.wikipedia.org/wiki/25_de_Abril_Bridge"}
+    - {value: American Bridge Company, role: builder, source: "https://en.wikipedia.org/wiki/25_de_Abril_Bridge", note: "both times"}
+  use:
+    - {value: road bridge, from: "1966-08-06", source: "https://en.wikipedia.org/wiki/25_de_Abril_Bridge"}
+    - {value: railway bridge, from: "1999-06-30", source: "https://en.wikipedia.org/wiki/25_de_Abril_Bridge", note: "on the lower deck"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/25_de_Abril_Bridge", note: "for cars, with a toll northbound only, and for trains; on foot only in the half-marathon once a year. At its Lisbon end the centre Pilar 7 takes visitors up one pillar to a viewing point, 10:00-18:00 (Visit Lisboa, read in December 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/25_de_Abril_Bridge"
+  stood: {from: "1966-08-06", source: "https://en.wikipedia.org/wiki/25_de_Abril_Bridge", note: "the day it was opened"}
+  picture: "25 De Abril Bridge (226290561).jpeg"
+  line: [{osm: way/10073105}, {osm: way/22286596}, {osm: way/231906618}, {osm: way/267438279}, {osm: way/393135509}]
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - "https://en.wikipedia.org/wiki/25_de_Abril_Bridge"
+  - "https://pt.wikipedia.org/wiki/Ponte_25_de_Abril"
+  - "https://de.wikipedia.org/wiki/Ponte_25_de_Abril"
+  - "https://www.visitlisboa.com/en/places/pilar-7-bridge-experience"
+  - "https://www.dn.pt/sociedade/ponte-25-de-abril-é-objeto-de-inspeção-e-manutenção-permanente"
+unmodelled: []
+notes: |
+  The suspension bridge over the Tagus between Lisbon and Almada, with a main span of 1,013 metres, six lanes above and a railway below. Cars hum on the metal grating of the two inner lanes.
+  It was opened as the Salazar Bridge, named after the dictator who had it built. After the revolution of 25 April 1974 people took the letters of his name off a pillar and painted the new one in their place.
+  Four of the 3,000 workers died in the building of it.

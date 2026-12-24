@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: belem-palace
+ids: {wikidata: Q1144592}
+statements:
+  name: Belém Palace
+  alias: [Palácio de Belém, Palácio Nacional de Belém]
+  shape: point
+  location: {lat: 38.69799, lon: -9.2006}
+  placed_in: Portugal > Lisbon
+  within: {value: belem, source: "https://en.wikipedia.org/wiki/Belém_Palace"}
+  construction:
+    - {from: "1559", until: "", source: "https://en.wikipedia.org/wiki/Belém_Palace", note: "the first house, of the diplomat and poet Manuel of Portugal"}
+    - {from: "1726", until: "", source: "https://en.wikipedia.org/wiki/Belém_Palace", note: "rebuilt as a summer house for King João V"}
+    - {from: "1770~", until: "", source: "https://en.wikipedia.org/wiki/Belém_Palace", note: "the whole estate made over"}
+    - {from: "1886", until: "", source: "https://en.wikipedia.org/wiki/Belém_Palace", note: "made over as the home of Prince Carlos and Amélie of Orléans"}
+    - {from: "1902", until: "1903", source: "https://en.wikipedia.org/wiki/Belém_Palace", note: "the rooms remodelled and a house for foreign guests added"}
+    - {from: "1936", until: "", source: "https://en.wikipedia.org/wiki/Belém_Palace", note: "the main staircase enlarged"}
+    - {from: "1951", until: "", source: "https://en.wikipedia.org/wiki/Belém_Palace", note: "the Arrábida wing made into the president's home, in the term that began that year"}
+    - {from: "1998", until: "", source: "https://en.wikipedia.org/wiki/Belém_Palace", note: "the documentation centre"}
+  maker:
+    - {value: Mateus Vicente de Oliveira, role: architect, source: "https://en.wikipedia.org/wiki/Belém_Palace", note: "the works of about 1770"}
+    - {value: Rafael Silva e Castro, role: architect, source: "https://en.wikipedia.org/wiki/Belém_Palace", note: "the works of 1886; the page writes Rafael de Silva Castro"}
+    - {value: Rosendo Carvalheira, role: architect, source: "https://en.wikipedia.org/wiki/Belém_Palace", note: "the works of 1902-1903"}
+    - {value: António Lino, role: architect, source: "https://en.wikipedia.org/wiki/Belém_Palace", note: "the staircase of 1936"}
+    - {value: Luís Cristino da Silva, role: architect, source: "https://en.wikipedia.org/wiki/Belém_Palace", note: "who finished the staircase of 1936"}
+    - {value: Leandro Braga, role: artist, source: "https://en.wikipedia.org/wiki/Belém_Palace", note: "the rooms, 1886"}
+    - {value: Columbano, role: artist, source: "https://en.wikipedia.org/wiki/Belém_Palace", note: "the rooms, 1886"}
+    - {value: João Vaz, role: artist, source: "https://en.wikipedia.org/wiki/Belém_Palace", note: "the rooms, 1886"}
+    - {value: Paula Rego, role: artist, source: "https://en.wikipedia.org/wiki/Belém_Palace", note: "the paintings of the chapel, asked for in 2002"}
+    - {value: João Luís Carrilho da Graça, role: architect, source: "https://en.wikipedia.org/wiki/Belém_Palace", note: "the documentation centre"}
+  use:
+    - {value: royal residence, from: "1726", until: "1910", source: "https://en.wikipedia.org/wiki/Belém_Palace", note: "with breaks; from the reign of Luís I it also received the crown's foreign guests, as the Portuguese article tells"}
+    - {value: seat of the president, from: "1911-08-24", source: "https://en.wikipedia.org/wiki/Belém_Palace"}
+    - {value: museum, from: "2004-10-05", source: "https://en.wikipedia.org/wiki/Belém_Palace", note: "the Museum of the Presidency, in the old coach houses"}
+  access: {value: restricted, source: "https://www.visitlisboa.com/pt-pt/locais/palacio-de-belem", note: "the palace on Saturdays only, 10:30-16:30, on tours led by the museum. The Museum of the Presidency is open Tuesday to Sunday 10:00-18:00, last entry 17:30 (Visit Lisboa, read in December 2026)"}
+  season_rule: {value: "the guard is changed with ceremony on the third Sunday of each month", source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Belém"}
+  visible: something
+  address: "Praça Afonso de Albuquerque, 1349-022 Lisboa"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Belém_Palace"
+  stood: {from: "15XX", source: "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Belém", note: "the article has the house built in 1559, the year the English one has the ground bought"}
+  picture: "Palacio Belem Lisboa.JPG"
+kinds:
+  palaces-and-residences: {}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Belém_Palace"
+  - "https://pt.wikipedia.org/wiki/Palácio_Nacional_de_Belém"
+  - "https://de.wikipedia.org/wiki/Schloss_Belém"
+  - "https://www.visitlisboa.com/pt-pt/locais/palacio-de-belem"
+  - "https://www.visitlisboa.com/pt-pt/locais/museu-da-presidencia-do-republica"
+unmodelled:
+  - fact: "The last kings' sons Luís Filipe and Manuel were born here, in 1887 and 1889"
+    class: person-tie
+    missing: "a person's tie to the place of birth"
+notes: |
+  The pink palace is the official residence of the president of Portugal. King João V bought the estate from the Counts of Aveiras in 1726.
+  On 1 November 1755 the royal family was on this side of the city and lived through the earthquake; the palace had only surface damage. Repairs under João Pedro Ludovice followed in 1755-1756.
+  Its riding school became the first house of the National Coach Museum.
+  Several presidents have only worked here and lived at home.

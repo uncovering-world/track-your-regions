@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cristo-rei
+ids: {wikidata: Q805446}
+statements:
+  name: Cristo Rei
+  alias: [Sanctuary of Christ the King, Santuário Nacional de Cristo Rei, Christ the King]
+  shape: point
+  location: {lat: 38.67861, lon: -9.17139}
+  placed_in: Portugal > Lisbon > Almada
+  construction:
+    - {from: "1949-12-18", until: "1959-05-17", source: "https://cristorei.pt/o-santuario/a-historia/", note: "from the first stone; the foundations were built from 1952"}
+    - {from: "1984", until: "", source: "https://pt.wikipedia.org/wiki/Santuário_Nacional_de_Cristo_Rei", note: "the year of the plan for the grounds, from which came the shrine's reception building with its chapel and halls"}
+  maker:
+    - {value: Francisco Franco, role: artist, source: "https://cristorei.pt/o-santuario/o-monumento/exterior/", note: "the statue"}
+    - {value: António Lino, role: architect, source: "https://cristorei.pt/o-santuario/o-monumento/interior/"}
+    - {value: Francisco de Mello e Castro, role: builder, source: "https://cristorei.pt/o-santuario/a-historia/", note: "engineer"}
+    - {value: Leopoldo de Almeida, role: artist, source: "https://cristorei.pt/o-santuario/a-historia/", note: "the image of Our Lady of Peace in the chapel"}
+    - {value: João de Sousa Araújo, role: artist, source: "https://cristorei.pt/o-santuario/o-monumento/interior/", note: "architect; the paintings of the chapel and of the hall of John XXIII"}
+    - {value: Marcos Augusto Dueñas, role: artist, source: "https://cristorei.pt/o-santuario/o-monumento/interior/", note: "a sculpture in the chapel, 2018, and the four evangelists round the pedestal"}
+    - {value: Luiz Cunha, role: architect, source: "https://en.wikipedia.org/wiki/Christ_the_King_(Almada)", note: "the plan of 1984, with Domingos Ávila Gomes"}
+    - {value: Domingos Ávila Gomes, role: architect, source: "https://en.wikipedia.org/wiki/Christ_the_King_(Almada)", note: "the plan of 1984, with Luiz Cunha"}
+    - {value: OPCA, role: builder, source: "https://cristorei.pt/o-santuario/a-historia/"}
+  use: {value: shrine, from: "1959-05-17", source: "https://cristorei.pt/o-santuario/o-monumento/interior/"}
+  access: {value: open, source: "https://cristorei.pt/visitas/bilheteira/", note: "10:00-18:00 from October to March and 10:00-19:00 from April to September. The grounds, the chapel of Our Lady of Peace and the viewpoint at the foot are free; the lift to the terrace is 10 EUR, 3 EUR from 8 to 12 years, free under 8, last ride 20 minutes before closing. Dress is to be decent and respectful (page of December 2026)"}
+  visible: something
+  depicts: Q302
+  address: "Avenida Cristo Rei, 2800-058 Almada"
+  website: "https://cristorei.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Christ_the_King_(Almada)"
+  stood: {from: "1959-05-17", source: "https://cristorei.pt/o-santuario/o-monumento/interior/", note: "the day it was opened"}
+  picture: "Cristo Rei (36211699613) (cropped).jpg"
+kinds:
+  monuments-and-memorials: {type: monument}
+  viewpoints: {}
+  places-of-worship: {type: shrine}
+sources:
+  - "https://en.wikipedia.org/wiki/Christ_the_King_(Almada)"
+  - "https://pt.wikipedia.org/wiki/Santuário_Nacional_de_Cristo_Rei"
+  - "https://de.wikipedia.org/wiki/Cristo_Rei_(Almada)"
+  - "https://cristorei.pt/"
+  - "https://cristorei.pt/o-santuario/a-historia/"
+  - "https://cristorei.pt/o-santuario/o-monumento/exterior/"
+  - "https://cristorei.pt/o-santuario/o-monumento/interior/"
+  - "https://cristorei.pt/visitas/bilheteira/"
+unmodelled:
+  - fact: "The last part of the way up to the terrace is a narrow winding stair of 74 steps, so that no wheelchair reaches it"
+    class: part-state
+    missing: "a rule of access that holds for one part of a place"
+notes: |
+  A statue of Christ 28 metres high on a pedestal of 82 metres, facing Lisbon from the south bank. The idea came after the Patriarch of Lisbon, Cardinal Cerejeira, had seen the Christ of Rio de Janeiro in 1934.
+  On 20 April 1940 the bishops vowed to build it if Portugal were spared the war. Children gave money for it from 1939 to 1958.
+  Mass is said in its chapel at 17:00 on working days, 12:00 and 17:00 on Saturdays, 11:30 and 17:00 on Sundays. The shrine has belonged to the Diocese of Setúbal since 1999. It was shut for a storm on 11 November 2026.

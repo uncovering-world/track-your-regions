@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q115977993}
+statements:
+  name: MAC/CCB – Museum of Contemporary Art and Architecture Centre
+  alias: [MAC/CCB, "Museu de Arte Contemporânea e Centro de Arquitetura"]
+  shape: point
+  location: {lat: 38.69552, lon: -9.20838}
+  placed_in: Portugal > Lisbon
+  part_of: {value: centro-cultural-de-belem, role: component, source: "https://www.ccb.pt/sobreoccb/", note: "in its exhibition centre, with a door and a ticket of its own"}
+  founded: {from: "2023", source: "https://www.ccb.pt/sobreoccb/"}
+  use: {value: art museum, from: "2023-10-28", source: "https://www.ccb.pt/museu-de-arte-contemporanea-mac-ccb/", note: "the official opening; the rooms were open before it. The Portuguese article on the museum says 27 October 2022"}
+  access: {value: open, source: "https://www.ccb.pt/bilheteira-ccb/", note: "Tuesday to Sunday 10:00-18:30, last entry 18:00; 15 EUR, a fifth less for those of 7 to 18 and over 65, free up to 6, and for residents of Portugal on Sundays until 14:00 (page of December 2026)"}
+  season_rule: {value: "shut on Mondays", source: "https://www.ccb.pt/museu-de-arte-contemporanea-mac-ccb/"}
+  visible: something
+  address: "Praça do Império, 1449-003 Lisboa"
+  website: "https://www.ccb.pt/macccb/"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Museu_de_Arte_Contemporânea_do_Centro_Cultural_de_Belém"
+  stood: {from: "1993", source: "https://www.ccb.pt/sobreoccb/", note: "the exhibition centre"}
+  picture: {rule: "the exhibition centre of the Centro Cultural de Belém or a room of the museum, since October 2023", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  art-museums: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Museu_de_Arte_Contemporânea_do_Centro_Cultural_de_Belém"
+  - "https://de.wikipedia.org/wiki/Museu_de_Arte_Contemporânea_e_Centro_de_Arquitetura"
+  - "https://pt.wikipedia.org/wiki/Centro_Cultural_de_Belém"
+  - "https://www.ccb.pt/sobreoccb/"
+  - "https://www.ccb.pt/macccb/"
+  - "https://www.ccb.pt/museu-de-arte-contemporanea-mac-ccb/"
+  - "https://www.ccb.pt/bilheteira-ccb/"
+unmodelled: []
+notes: |
+  It followed the Berardo Collection Museum in the same rooms. It shows three collections left with it: Berardo's, the state's Ellipse collection and Teixeira de Freitas's.
+  The museum has 9,000 square metres, its architecture centre 2,125 of them for exhibitions of architecture.

@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tagus-riverside-cycle-path
+statements:
+  name: Tagus riverside cycle path
+  alias: [Ciclovia ribeirinha de Lisboa]
+  shape: line
+  length_km: {value: 22, source: "https://www.dn.pt/local/emel-pretende-gastar-25-milhoes-de-euros-na-requalificacao-da-ciclovia-ribeirinha-de-lisboa-16695084.html", note: "from Algés to the footbridge over the Trancão, as the city's company EMEL measured the whole in 2023; the eastern 12 km of it run from the Trancão to Terreiro do Paço"}
+  placed_in: Portugal > Lisbon
+  access: {value: open, source: "https://observador.pt/2024/10/17/ciclovia-entre-parque-tejo-trancao-e-terreiro-do-paco-em-lisboa-inaugurada-esta-quinta-feira/", note: "free; without a break from the Trancão to Terreiro do Paço since 17 October 2024. The city promised the rest to Algés for early 2025, and no page read says that it was done"}
+  visible: something
+  picture: "Lisboa, Ciclovia da Frente Ribeirinha.jpg"
+  line: {osm: relation/8700784}
+kinds:
+  cycling-routes: {}
+sources:
+  - "https://www.dn.pt/local/emel-pretende-gastar-25-milhoes-de-euros-na-requalificacao-da-ciclovia-ribeirinha-de-lisboa-16695084.html"
+  - "https://observador.pt/2024/10/17/ciclovia-entre-parque-tejo-trancao-e-terreiro-do-paco-em-lisboa-inaugurada-esta-quinta-feira/"
+  - "https://www.dn.pt/local-geral/peti%C3%A7%C3%A3o-pede-ciclovia-segregada-na-avenida-da-%C3%ADndia-em-lisboa"
+unmodelled: []
+notes: |
+  The way for bicycles along the Tagus, from Algés past Belém along the Avenida Brasília to the city's centre and on to the Parque Tejo in the east.
+  On the parallel Avenida da Índia the way is a pavement shared with people on foot. A petition of January 2025 asked for a path of its own there, after a car had killed the publisher Pedro Sobral on his bicycle on 21 December 2024;
+  another cyclist, Patrizia Paradiso, had been killed on the avenue on 26 June 2021.

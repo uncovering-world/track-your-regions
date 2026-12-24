@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ajuda
+ids: {wikidata: Q413311}
+statements:
+  name: Ajuda
+  shape: area
+  location: {lat: 38.7075, lon: -9.19833}
+  placed_in: Portugal > Lisbon
+  access: open
+  visible: something
+  website: {value: "https://www.jf-ajuda.pt/", source: "https://www.jf-ajuda.pt/", note: "the parish council's"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ajuda"
+  picture: "Main façade of Palácio Nacional da Ajuda 043.jpg"
+  outline: {osm: relation/6427486}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ajuda"
+  - "https://pt.wikipedia.org/wiki/Ajuda_(Lisboa)"
+  - "https://de.wikipedia.org/wiki/Ajuda_(Lissabon)"
+  - "https://www.jf-ajuda.pt/"
+unmodelled: []
+notes: |
+  The quarter on the slope between Belém and the hills of Monsanto. It grew round a chapel of the Virgin, where a legend has a shepherd see her, and became a parish in 1551.
+  After the earthquake of 1755 the royal family lived here in wooden buildings, the Real Barraca, and the court and many others came after it; in the village the people grew from 1059 to 4748.
+  The stone palace that took the wooden one's place, the National Palace of Ajuda, was begun in 1795.
+  The parish has 2.88 square kilometres and had 14,306 people in 2021. No page dates a laying out of the quarter.

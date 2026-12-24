@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jeronimos-monastery
+ids: {wikidata: Q272781}
+statements:
+  name: Jerónimos Monastery
+  alias: [Mosteiro dos Jerónimos, Hieronymites Monastery, Mosteiro de Santa Maria de Belém]
+  shape: area
+  location: {lat: 38.69785, lon: -9.2056}
+  placed_in: Portugal > Lisbon
+  part_of: {value: monastery-of-the-hieronymites-and-tower-of-belem, role: component, source: "https://de.wikipedia.org/wiki/Hieronymuskloster_und_Turm_von_Belém_in_Lissabon"}
+  within: {value: belem, source: "https://en.wikipedia.org/wiki/Jerónimos_Monastery"}
+  founded: {from: "1496", source: "https://pt.wikipedia.org/wiki/Mosteiro_dos_Jerónimos", note: "the bull Eximiae devotionis of Pope Alexander VI, of 23 June, that let King Manuel I raise a monastery here"}
+  construction:
+    - {from: "1501", until: "1516", source: "https://mosteirojeronimos.torrebelem.gov.pt/en/mosteiro-dos-jeronimos", note: "under Diogo Boitaca. The monastery's own page has the foundation stone laid on 6 January of 1501 or 1502; the English article gives 1501, the Portuguese and the German 1502"}
+    - {from: "1517", until: "1528", source: "https://mosteirojeronimos.torrebelem.gov.pt/en/mosteiro-dos-jeronimos", note: "under João de Castilho: the south portal, the sacristy, the refectory, the vaults of the church and the upper cloister begun; the Portuguese article has him leave the works in 1530"}
+    - {from: "1540", until: "1551", source: "https://pt.wikipedia.org/wiki/Mosteiro_dos_Jerónimos", note: "under Diogo de Torralva; the English article has him begin in 1550"}
+    - {from: "1557", until: "1601", source: "https://mosteirojeronimos.torrebelem.gov.pt/en/mosteiro-dos-jeronimos", note: "under Jerónimo de Ruão, with the new main chapel that Queen Catherine ordered, which the page dates to 1557-1562; the Portuguese article has him begin in 1563 and the chapel ordered in 1571"}
+    - {from: "1625", until: "1625", source: "https://en.wikipedia.org/wiki/Jerónimos_Monastery", note: "a new portal, the cloister door, a staircase and the hall before the upper choir"}
+    - {from: "1640", until: "", source: "https://en.wikipedia.org/wiki/Jerónimos_Monastery", note: "the library, ordered by the prior Bento de Siqueira"}
+    - {from: "1863", until: "1865", source: "https://en.wikipedia.org/wiki/Jerónimos_Monastery", note: "the second storey of the old dormitory"}
+    - {from: "1867", until: "1868", source: "https://en.wikipedia.org/wiki/Jerónimos_Monastery", note: "the annex and the front of the church as it is today"}
+    - {from: "1886", until: "", source: "https://mosteirojeronimos.torrebelem.gov.pt/en/mosteiro-dos-jeronimos", note: "the vault and the inside of the chapter house, which the monks had never finished"}
+    - {from: "1895", until: "", source: "https://en.wikipedia.org/wiki/Jerónimos_Monastery", note: "the central annex, in a simpler form after the fall of 1878"}
+  maker:
+    - {value: Diogo de Boitaca, role: architect, source: "https://mosteirojeronimos.torrebelem.gov.pt/en/mosteiro-dos-jeronimos", note: "the plan and the first works"}
+    - {value: João de Castilho, role: architect, source: "https://pt.wikipedia.org/wiki/Mosteiro_dos_Jerónimos", note: "from 1517"}
+    - {value: Nicolau Chanterene, role: artist, source: "https://en.wikipedia.org/wiki/Jerónimos_Monastery", note: "sculptor; the axial portal"}
+    - {value: Leonardo Vaz, role: builder, source: "https://mosteirojeronimos.torrebelem.gov.pt/en/mosteiro-dos-jeronimos", note: "the refectory, 1517-1518"}
+    - {value: Rodrigo de Pontezilha, role: artist, source: "https://mosteirojeronimos.torrebelem.gov.pt/en/mosteiro-dos-jeronimos", note: "the door of the chapter house, 1517-1518"}
+    - {value: Diogo de Torralva, role: architect, source: "https://pt.wikipedia.org/wiki/Mosteiro_dos_Jerónimos"}
+    - {value: Diogo de Sarça, role: artist, source: "https://mosteirojeronimos.torrebelem.gov.pt/en/mosteiro-dos-jeronimos", note: "the carved stalls of the upper choir, to Torralva's design"}
+    - {value: Philippe de Vries, role: artist, source: "https://mosteirojeronimos.torrebelem.gov.pt/en/mosteiro-dos-jeronimos", note: "the Christ on the Cross in the upper choir, 1551"}
+    - {value: Jerónimo de Ruão, role: architect, source: "https://pt.wikipedia.org/wiki/Mosteiro_dos_Jerónimos", note: "the main chapel"}
+    - {value: Lourenço de Salzedo, role: artist, source: "https://pt.wikipedia.org/wiki/Mosteiro_dos_Jerónimos", note: "the paintings of the high altar"}
+    - {value: Teodósio de Frias, role: architect, source: "https://en.wikipedia.org/wiki/Jerónimos_Monastery", note: "the works of 1625; the page writes Teodósio Frias"}
+    - {value: Valentim José Correia, role: architect, source: "https://en.wikipedia.org/wiki/Jerónimos_Monastery", note: "the works of 1863-1865"}
+    - {value: Samuel Barret, role: architect, source: "https://en.wikipedia.org/wiki/Jerónimos_Monastery", note: "the towers at the western end of the dormitories"}
+    - {value: Achille Rambois, role: designer, source: "https://en.wikipedia.org/wiki/Jerónimos_Monastery", note: "with Cinatti, the works of 1867-1868"}
+    - {value: Giuseppe Cinatti, role: designer, source: "https://en.wikipedia.org/wiki/Jerónimos_Monastery", note: "with Rambois, the works of 1867-1868"}
+    - {value: Raimundo Valadas, role: builder, source: "https://mosteirojeronimos.torrebelem.gov.pt/en/mosteiro-dos-jeronimos", note: "engineer; the annex after the fall of 1878, with Rafael Silva e Castro"}
+    - {value: Rafael Silva e Castro, role: architect, source: "https://mosteirojeronimos.torrebelem.gov.pt/en/mosteiro-dos-jeronimos", note: "the annex after the fall of 1878, with Valadas; Rafael de Castro on the page"}
+    - {value: Domingos Parente da Silva, role: architect, source: "https://en.wikipedia.org/wiki/Jerónimos_Monastery", note: "the central annex, 1895"}
+    - {value: Eduardo Augusto da Silva, role: designer, source: "https://mosteirojeronimos.torrebelem.gov.pt/en/mosteiro-dos-jeronimos", note: "the tomb of Alexandre Herculano, 1888"}
+    - {value: Abel Manta, role: artist, source: "https://en.wikipedia.org/wiki/Jerónimos_Monastery", note: "the stained glass of the south front, 1938, made by Ricardo Leone; the monastery's own page names João Abel Manta"}
+    - {value: Lagoa Henriques, role: artist, source: "https://mosteirojeronimos.torrebelem.gov.pt/en/mosteiro-dos-jeronimos", note: "the tomb of Fernando Pessoa, 1985"}
+  use:
+    - {value: monastery, until: "1833-12-28", source: "https://en.wikipedia.org/wiki/Jerónimos_Monastery", note: "of the Order of Saint Jerome, until it was made secular by a decree of that day; the Portuguese article says 1834"}
+    - {value: children's home, from: "1833-12-28", until: "1940", source: "https://en.wikipedia.org/wiki/Jerónimos_Monastery", note: "the Real Casa Pia, which took in and taught orphans, in the rooms round the cloister"}
+    - {value: parish church, from: "1833-12-28", source: "https://en.wikipedia.org/wiki/Jerónimos_Monastery", note: "the church, of the parish of Santa Maria de Belém"}
+    - {value: royal burial place, source: "https://mosteirojeronimos.torrebelem.gov.pt/en/mosteiro-dos-jeronimos", note: "of the house of Avis: Manuel I, João III, Sebastian and Cardinal Henry, who was king"}
+    - {value: national pantheon, from: "2016", source: "https://pt.wikipedia.org/wiki/Mosteiro_dos_Jerónimos"}
+  access: {value: open, source: "https://mosteirojeronimos.torrebelem.gov.pt/en/visitar", note: "the cloister by ticket, Tuesday to Sunday 9:30-17:30, last entry 17:00, 18 EUR, half for those of 13 to 24 and over 65, free up to 12; not on Mondays. The church is free: Tuesday to Saturday 10:30-17:00, Sundays and religious holidays 14:00-17:00 for visitors, and it stays open for worship. At most 3,500 visitors a day (page of December 2026)"}
+  season_rule: {value: "shut on 1 January, Easter Sunday, 1 May, 13 June and 25 December", source: "https://mosteirojeronimos.torrebelem.gov.pt/en/visitar"}
+  visible: something
+  address: "Praça do Império, 1400-206 Lisboa"
+  website: "https://mosteirojeronimos.torrebelem.gov.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jerónimos_Monastery"
+  stood: {from: "1601", source: "https://en.wikipedia.org/wiki/Jerónimos_Monastery", note: "the article has it completed a hundred years after 1501; the Portuguese one has its last master of works die in 1601. Its church and cloister served the monks long before that"}
+  picture: "1502 legte König Manuel I. den Grundstein für das Hieronymus Kloster in Lissabon. 06.jpg"
+  outline: {osm: way/974618750}
+kinds:
+  places-of-worship: {type: monastery}
+sources:
+  - "https://en.wikipedia.org/wiki/Jerónimos_Monastery"
+  - "https://pt.wikipedia.org/wiki/Mosteiro_dos_Jerónimos"
+  - "https://de.wikipedia.org/wiki/Mosteiro_dos_Jerónimos"
+  - "https://de.wikipedia.org/wiki/Hieronymuskloster_und_Turm_von_Belém_in_Lissabon"
+  - "https://mosteirojeronimos.torrebelem.gov.pt/en/mosteiro-dos-jeronimos"
+  - "https://mosteirojeronimos.torrebelem.gov.pt/en/visitar"
+  - "https://mosteirojeronimos.torrebelem.gov.pt/regulamento-interno"
+  - "https://mosteirojeronimos.torrebelem.gov.pt/post/12-anos-de-restauro-celebrados-com-mozart"
+  - "https://www.museusemonumentos.pt/pt/museus-e-monumentos/mosteiro-dos-jeronimos-e-capela-de-sao-jeronimo"
+unmodelled:
+  - fact: "The upper cloister cannot be reached in a wheelchair, while the lower one can"
+    class: part-state
+    missing: "a rule of access that holds for one part of a place"
+  - fact: "Kings Manuel I and João III, the historian Alexandre Herculano and, since 1985, the poet Fernando Pessoa are buried here"
+    class: person-tie
+    missing: "a person's tie to the place of burial"
+  - fact: "The fourteen paintings of the sacristy, of 1600-1610, are attributed to Simão Rodrigues"
+    class: attributed-maker
+    missing: "a maker held by attribution only"
+notes: |
+  The church and monastery that King Manuel I had built where a chapel of Henry the Navigator stood, whose monks were to pray for the king and to help the
+  seafarers. It was paid for with a tax of five percent on the trade with Africa and the Orient. The earthquake of 1755 did it little harm.
+  In 1878 the central body of the new annex fell while it was being built, and ten workers were killed.
+  The church of Santa Maria is still a parish church. No page read says how a visitor should dress. The house's rules bar loud behaviour and flash.
+  The western wing holds two museums with doors and tickets of their own, the Archaeology Museum and the Maritime Museum, written in files of their own.
+  In the church are the tombs of Vasco da Gama and Luís de Camões, in the cloister that of Fernando Pessoa, moved here in 1985. The Treaty of Lisbon was signed here on 13 December 2007.
+  Museus e Monumentos de Portugal runs it. In December 2026 the monastery marked the end of twelve years of restoring the church.

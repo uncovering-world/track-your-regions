@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: alcantara
+ids: {wikidata: Q1017927}
+statements:
+  name: Alcântara
+  shape: area
+  location: {lat: 38.70639, lon: -9.17417}
+  placed_in: Portugal > Lisbon
+  access: open
+  visible: something
+  website: {value: "https://www.jf-alcantara.pt/", source: "https://pt.wikipedia.org/wiki/Alcântara_(Lisboa)", note: "the parish council's"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Alcântara,_Lisbon"
+  picture: "Ponte 25 de Abril 01.jpg"
+  outline: {osm: relation/6427487}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Alcântara,_Lisbon"
+  - "https://pt.wikipedia.org/wiki/Alcântara_(Lisboa)"
+  - "https://de.wikipedia.org/wiki/Alcântara_(Lissabon)"
+unmodelled: []
+notes: |
+  The quarter below the northern end of the 25 de Abril Bridge, long one of factories and docks. Its name is from the Arabic al-qantara, the bridge, after a Roman one over the stream that ran here.
+  In the battle of Alcântara, on 25 August 1580, the Duke of Alba's army beat that of António, Prior of Crato, and Philip II of Spain became king of Portugal.
+  A parish since 1770, by the German article, it has 5.07 square kilometres and had 13,850 people in 2021. No page dates a laying out of the quarter.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lx-factory
+ids: {wikidata: Q112628482}
+statements:
+  name: LX Factory
+  alias: [LXFactory]
+  shape: area
+  location: {lat: 38.70351, lon: -9.17882}
+  placed_in: Portugal > Lisbon
+  within: {value: alcantara, source: "https://pt.wikipedia.org/wiki/LXFactory"}
+  founded: {from: "2008", source: "https://pt.wikipedia.org/wiki/LXFactory", note: "under this name, in a disused factory"}
+  use:
+    - {value: textile mill, from: "1846", until: "", source: "https://pt.wikipedia.org/wiki/LXFactory", note: "of the Companhia de Fiação e Tecidos Lisbonense; a food company and printing houses followed"}
+    - {value: "shops, restaurants and studios", from: "2008", source: "https://pt.wikipedia.org/wiki/LXFactory"}
+  access: {value: open, source: "https://www.visitlisboa.com/en/events/lx-market", note: "nothing to pay to walk in; each shop keeps its own hours. The market of second-hand and handmade things is on Sundays 10:00-18:00 (page read in December 2026)"}
+  season_rule: {value: "LX Market every Sunday, 10:00 to 18:00", source: "https://www.visitlisboa.com/en/events/lx-market"}
+  visible: something
+  address: "Rua Rodrigues de Faria 103, 1300-501 Lisboa"
+  website: "https://lxfactory.com/"
+  wikipedia_url: "https://pt.wikipedia.org/wiki/LXFactory"
+  stood: {from: "18XX", source: "https://pt.wikipedia.org/wiki/LXFactory", note: "the first factory came here in 1846; no page read dates the halls that stand"}
+  picture: "LX Factory (22379332901).jpg"
+  outline: {osm: way/221960606}
+kinds:
+  markets: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/LXFactory"
+  - "https://lxfactory.com/"
+  - "https://www.visitlisboa.com/en/events/lx-market"
+  - "https://observador.pt/2022/08/09/lx-factory-muda-de-maos-discreta-familia-arie-esta-no-grupo-comprador/"
+unmodelled: []
+notes: |
+  About 50 shops with cafés, restaurants and offices in old factory halls on 23,000 square metres, near the bridge. A property company, Mainside, bought the ground in 2005 and let it to people of the arts first.
+  It was sold in 2017 to the French group Keys and in August 2022 to a venture of the Arié and Europi groups, who said that they would keep it as it is.

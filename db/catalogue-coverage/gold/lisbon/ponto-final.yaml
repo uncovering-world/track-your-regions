@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ponto-final
+statements:
+  name: Ponto Final
+  shape: point
+  location: {value: {lat: 38.68502, lon: -9.1577}, source: "https://www.openstreetmap.org/node/1575691436", note: "by the map"}
+  placed_in: Portugal > Lisbon > Almada
+  use: {value: restaurant, source: "https://www.cm-almada.pt/saborear/cozinha-tradicional-portuguesa/ponto-final"}
+  access: {value: open, source: "https://www.cm-almada.pt/saborear/cozinha-tradicional-portuguesa/ponto-final", note: "Wednesday to Monday 12:00-23:00, about 22.50 EUR a head (the town's page, with no date on it, read in December 2026). The town advises coming by the Boca do Vento lift; the way along the quay of Ginjal was damaged in the storms of early 2026"}
+  season_rule: {value: "shut on Tuesdays", source: "https://www.cm-almada.pt/saborear/cozinha-tradicional-portuguesa/ponto-final"}
+  visible: something
+  address: "Rua do Ginjal 72, 2800-285 Almada"
+  stood: true
+  picture: "Restaurante Ponto Final - Ginjal - Portugal (52610637245).jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://www.openstreetmap.org/node/1575691436"
+  - "https://www.cm-almada.pt/saborear/cozinha-tradicional-portuguesa/ponto-final"
+  - "https://postal.pt/nacional/este-e-um-dos-melhores-restaurantes-de-portugal/"
+  - "https://almadense.sapo.pt/cidade/cais-do-ginjal-reabre-ao-publico-apos-demolicoes/"
+  - "https://observador.pt/2026/02/16/mau-tempo-elevador-da-boca-do-vento-em-almada-voltou-esta-segunda-feira-a-funcionar/"
+unmodelled: []
+notes: |
+  A restaurant of traditional Portuguese cooking at the end of the quay of Ginjal, with tables outside at the water's edge and Lisbon across the river. Monkfish rice is one of its dishes.
+  The quay was barred from 1 April to 31 July 2025, when most of the ruined buildings on it were pulled down. No page read says when the restaurant or its house began.

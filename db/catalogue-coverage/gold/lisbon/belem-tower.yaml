@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: belem-tower
+ids: {wikidata: Q215003}
+statements:
+  name: Belém Tower
+  alias: [Torre de Belém, Tower of Saint Vincent, Torre de São Vicente]
+  shape: point
+  location: {lat: 38.69139, lon: -9.21583}
+  placed_in: Portugal > Lisbon
+  part_of: {value: monastery-of-the-hieronymites-and-tower-of-belem, role: component, source: "https://de.wikipedia.org/wiki/Hieronymuskloster_und_Turm_von_Belém_in_Lissabon"}
+  within: {value: belem, source: "https://pt.wikipedia.org/wiki/Torre_de_Belém"}
+  construction: {from: "1514", until: "1519", source: "https://mosteirojeronimos.torrebelem.gov.pt/en/torre-de-belem", note: "the monument's own page has it all but finished by 1519; the Portuguese article says 1520, the German one 1515 to 1521"}
+  maker:
+    - {value: Francisco de Arruda, role: architect, source: "https://mosteirojeronimos.torrebelem.gov.pt/en/torre-de-belem"}
+  use:
+    - {value: fortress, from: "1521", until: "", source: "https://mosteirojeronimos.torrebelem.gov.pt/en/torre-de-belem", note: "the year its first captain was named"}
+    - {value: barracks, from: "1589", until: "18XX", source: "https://mosteirojeronimos.torrebelem.gov.pt/en/torre-de-belem", note: "on the terrace of the bastion, until the beginning of the 19th century"}
+    - {value: prison, from: "1580", until: "1830", source: "https://en.wikipedia.org/wiki/Belém_Tower", note: "in the dungeons; the monument's page tells of political prisoners in 1580-1598 and 1640-1656"}
+    - {value: customs post, until: "1833", source: "https://en.wikipedia.org/wiki/Belém_Tower"}
+    - {value: lighthouse, from: "1865", until: "", source: "https://en.wikipedia.org/wiki/Belém_Tower", note: "a beacon on the south-east terrace, put up in 1865-1867, with a telegraph service"}
+  closure: {from: "2025-04", until: "2026-05-27", source: "https://www.dn.pt/cultura/torre-de-belm-reabre-com-acesso-limitado-a-900-visitantes-por-dia", note: "for restoration; it shut in April 2025 (RTP) and let visitors in again on Wednesday 27 May 2026, the day after a ceremony"}
+  access: {value: open, source: "https://mosteirojeronimos.torrebelem.gov.pt/en/visitar", note: "by ticket, Tuesday to Sunday 9:30-17:30, last entry 17:00, 15 EUR, half for those of 13 to 24 and over 65, free up to 12; not on Mondays. It lets in at most 960 people a day and 60 at a time (its rules), by half-hour slots (Diário de Notícias, which wrote of 900 a day). It may shut in bad weather (page of December 2026)"}
+  season_rule: {value: "shut on 1 January, Easter Sunday, 1 May, 13 June and 25 December", source: "https://mosteirojeronimos.torrebelem.gov.pt/en/visitar"}
+  visible: something
+  address: "Avenida Brasília, 1400-038 Lisboa"
+  website: "https://mosteirojeronimos.torrebelem.gov.pt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Belém_Tower"
+  stood: {from: "1519", source: "https://en.wikipedia.org/wiki/Belém_Tower", note: "the year it was finished; 1520 in the Portuguese article"}
+  picture: "Belem Tower - April 2019 (2).jpg"
+kinds:
+  towers: {type: fortified-tower}
+  castles-and-fortresses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Belém_Tower"
+  - "https://pt.wikipedia.org/wiki/Torre_de_Belém"
+  - "https://de.wikipedia.org/wiki/Torre_de_Belém"
+  - "https://de.wikipedia.org/wiki/Hieronymuskloster_und_Turm_von_Belém_in_Lissabon"
+  - "https://mosteirojeronimos.torrebelem.gov.pt/en/torre-de-belem"
+  - "https://mosteirojeronimos.torrebelem.gov.pt/en/visitar"
+  - "https://mosteirojeronimos.torrebelem.gov.pt/regulamento-interno"
+  - "https://www.museusemonumentos.pt/pt/museus-e-monumentos/torre-de-belem"
+  - "https://www.rtp.pt/noticias/cultura/torre-de-belem-encerra-para-obras-com-prazo-de-um-ano_n1650104"
+  - "https://www.rtp.pt/noticias/pais/a-torre-de-belem-como-nunca-a-viu-reabre-apos-obras-de-um-milhao-de-euros_n1743350"
+  - "https://www.dn.pt/cultura/torre-de-belm-reabre-com-acesso-limitado-a-900-visitantes-por-dia"
+unmodelled:
+  - fact: "A wheelchair reaches only the ground floor, the main hall of the bastion; the floors above are reached by a spiral stair of 93 steps"
+    class: part-state
+    missing: "a rule of access that holds for one part of a place"
+notes: |
+  A tower of four storeys and a bastion with room for 17 cannon, 30 metres high by the English article. It was built on a small island close to the bank;
+  the shore has since grown out to it, and the story that the earthquake of 1755 moved the river is wrong, as the same article says.
+  Diogo Boitaca is named beside Francisco de Arruda: the Portuguese article has him in charge of the works.
+  Barracks built on the bastion late in the 16th century were pulled down in the restoring of 1845-1846, which also added battlements and a niche with the Virgin.
+  From 1889 to 1949 a gasworks stood beside it. A carved rhinoceros sits under one of the turrets.
+  Museus e Monumentos de Portugal runs it with the monastery.

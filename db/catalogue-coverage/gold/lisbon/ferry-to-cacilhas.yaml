@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ferry-to-cacilhas
+statements:
+  name: Ferry to Cacilhas
+  alias: [Cacilhas ferry]
+  shape: line
+  placed_in:
+    - Portugal > Lisbon
+    - {value: Portugal > Lisbon > Almada, source: "https://ttsl.pt/passageiros/horarios-de-ligacoes-fluviais/ligacao-cacilhas-cais-do-sodre/"}
+  access: {value: open, source: "https://ttsl.pt/passageiros/tarifario/", note: "from Cais do Sodré to Cacilhas in about ten minutes, every day; 2.00 EUR a trip, 1.60 with a travel card on which money is loaded, free for children up to 5 and for a bicycle. New fares from 1 January 2027. It ran on 23 December 2026, with boarding in Lisbon moved to one room for a time"}
+  visible: something
+  website: "https://ttsl.pt/passageiros/horarios-de-ligacoes-fluviais/ligacao-cacilhas-cais-do-sodre/"
+  picture: "Cacilheiros (Lisbon-cacilhas ferry boats) (7617646782).jpg"
+  line: {osm: relation/18019610}
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://ttsl.pt/passageiros/horarios-de-ligacoes-fluviais/ligacao-cacilhas-cais-do-sodre/"
+  - "https://ttsl.pt/passageiros/tarifario/"
+  - "https://ttsl.pt/avisos/tarifario-2027/"
+  - "https://ttsl.pt/avisos/cacilhas-cais-do-sodre-a-partir-de-23-dez/"
+  - "https://ttsl.pt/terminais-e-frota/frota/"
+  - "https://ttsl.pt/terminais-e-frota/terminais-e-estacoes/"
+  - "https://en.wikipedia.org/wiki/Cacilhas"
+  - "https://en.wikivoyage.org/wiki/Lisbon"
+  - "https://pt.wikipedia.org/wiki/Cacilhas"
+unmodelled:
+  - fact: "The first regular line of boats between Cacilhas and Lisbon was set up in 1836, with steamers"
+    class: first-date
+    missing: "the date a line began; a line that is no building states no stood"
+notes: |
+  The boats that carry commuters across the Tagus between Cais do Sodré and Cacilhas in Almada. Wikivoyage names the trip as a good way to see Lisbon from the water.
+  The name cacilheiro was given to the steamers of 1836; the company TTSL still counts four cacilheiros in its fleet of 30, most of which are catamarans.

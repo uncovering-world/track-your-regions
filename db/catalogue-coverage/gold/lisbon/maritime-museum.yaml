@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maritime-museum
+ids: {wikidata: Q1540177}
+statements:
+  name: Maritime Museum
+  alias: [Museu de Marinha, Navy Museum]
+  shape: point
+  location: {lat: 38.6971, lon: -9.20814}
+  placed_in: Portugal > Lisbon
+  within: {value: belem, source: "https://en.wikipedia.org/wiki/Navy_Museum_(Portugal)", note: "in the western wing of the Jerónimos Monastery and a modern annex, with a door and a ticket of its own"}
+  founded: {from: "1863-07-22", source: "https://cultura.marinha.pt/pt/museu/sobrenos/omuseu", note: "by a decree of King Luís"}
+  construction: {from: "195X", until: "1962", source: "https://pt.wikipedia.org/wiki/Museu_de_Marinha", note: "the hall of the royal barges, the Pavilhão das Galeotas, which the page dates to the end of the 1950s; the museum was opened here in 1962"}
+  maker: {value: Frederico George, role: architect, source: "https://pt.wikipedia.org/wiki/Museu_de_Marinha", note: "of the hall of the royal barges"}
+  use: {value: maritime museum, from: "1962-08-15", source: "https://cultura.marinha.pt/pt/museu/sobrenos/omuseu", note: "the English article says 1963"}
+  access: {value: open, source: "https://cultura.marinha.pt/pt/museu/planearvisita/horarios", note: "daily 10:00-18:00 from May to September, last entry 17:30, and 10:00-17:00 from October to April, last entry 16:30; shut on Monday mornings from 1 October to 31 May. 8 EUR, 4 EUR for those of 4 to 12 and over 65, free under 4; with the planetarium 12 and 6 EUR; free on the first Sunday of the month until 14:00 (price list of 2026)"}
+  season_rule: {value: "shut on 1 January, Easter Sunday, 1 May and 25 December, and in 2026 on 24 and 31 December too", source: "https://cultura.marinha.pt/pt/museu/planearvisita/horarios"}
+  visible: something
+  address: "Praça do Império, 1400-206 Lisboa"
+  website: "https://cultura.marinha.pt/pt/museu"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Navy_Museum_(Portugal)"
+  stood: {from: "18XX", source: "https://pt.wikipedia.org/wiki/Mosteiro_dos_Jerónimos", note: "the neo-Manueline wing, of the 19th century"}
+  picture: "Museu de Marinha Lissabon Eingang September 2014.jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Navy_Museum_(Portugal)"
+  - "https://pt.wikipedia.org/wiki/Museu_de_Marinha"
+  - "https://de.wikipedia.org/wiki/Museu_de_Marinha"
+  - "https://pt.wikipedia.org/wiki/Mosteiro_dos_Jerónimos"
+  - "https://cultura.marinha.pt/pt/museu"
+  - "https://cultura.marinha.pt/pt/museu/sobrenos/omuseu"
+  - "https://cultura.marinha.pt/pt/museu/sobrenos/comochegar"
+  - "https://cultura.marinha.pt/pt/museu/planearvisita/horarios"
+  - "https://cultura.marinha.pt/pt/Documents/precarios_2026.pdf"
+unmodelled: []
+notes: |
+  The Portuguese Navy's museum of seafaring: ship models, charts, instruments, royal barges, and the seaplane Santa Cruz, which crossed the Atlantic.
+  It began beside the naval school, where a fire on 18 April 1916 took much of the collection, and was in the palace of the Count of Farrobo at Laranjeiras from April 1949.
+  The gift of Henrique Maufroy de Seixas's collection in 1948 brought about both moves. The building works of the wing are told in the monastery's file.
+  Tickets of the planetarium next to it are sold at its desk.

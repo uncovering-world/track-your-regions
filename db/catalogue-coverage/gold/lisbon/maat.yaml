@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maat
+ids: {wikidata: Q27522479}
+statements:
+  name: MAAT – Museum of Art, Architecture and Technology
+  alias: [MAAT, "Museu de Arte, Arquitetura e Tecnologia"]
+  shape: point
+  location: {lat: 38.69591, lon: -9.1935}
+  placed_in: Portugal > Lisbon
+  within: {value: belem, source: "https://pt.wikipedia.org/wiki/Museu_de_Arte,_Arquitetura_e_Tecnologia"}
+  founded: {from: "2016-06-30", source: "https://pt.wikipedia.org/wiki/Museu_de_Arte,_Arquitetura_e_Tecnologia", note: "the day its programme began, in rooms of the old power station"}
+  construction: {until: "2017-03-09", source: "https://de.wikipedia.org/wiki/Museu_de_Arte,_Arquitetura_e_Tecnologia", note: "the new building, opened before it was finished; the power station has a file of its own"}
+  maker:
+    - {value: Amanda Levete, role: architect, source: "https://en.wikipedia.org/wiki/Museum_of_Art,_Architecture_and_Technology", note: "of the new building, with her office AL_A"}
+    - {value: Vladimir Djurovic, role: designer, source: "https://pt.wikipedia.org/wiki/Museu_de_Arte,_Arquitetura_e_Tecnologia", note: "of the garden between the two buildings"}
+  use: {value: art museum, from: "2016-10-05", source: "https://en.wikipedia.org/wiki/Museum_of_Art,_Architecture_and_Technology", note: "the new building"}
+  access: {value: open, source: "https://www.visitlisboa.com/pt-pt/eventos/venus", note: "Wednesday to Monday 10:00-19:00, shut on Tuesdays; an exhibition runs there from 2 October 2026 to 22 February 2027. One ticket is good for the new building and the power station (Wikivoyage)"}
+  season_rule: {value: "shut on Tuesdays, 1 January, 1 May and 25 December; until 15:00 on 24 and 31 December", source: "https://www.visitlisboa.com/pt-pt/eventos/venus"}
+  visible: something
+  address: "Avenida Brasília, 1300-598 Lisboa"
+  website: {value: "https://www.maat.pt/", source: "https://en.wikipedia.org/wiki/Museum_of_Art,_Architecture_and_Technology", note: "not opened: the site's terms refuse programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_of_Art,_Architecture_and_Technology"
+  stood: {from: "2016-10-05", source: "https://en.wikipedia.org/wiki/Museum_of_Art,_Architecture_and_Technology", note: "the new building, opened that day"}
+  picture: "Exterior of Museu de Arte, Arquitetura e Tecnologia 67.jpg"
+  outline: {osm: relation/11381632}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_of_Art,_Architecture_and_Technology"
+  - "https://pt.wikipedia.org/wiki/Museu_de_Arte,_Arquitetura_e_Tecnologia"
+  - "https://de.wikipedia.org/wiki/Museu_de_Arte,_Arquitetura_e_Tecnologia"
+  - "https://en.wikivoyage.org/wiki/Lisbon/Belém"
+  - "https://www.visitlisboa.com/pt-pt/eventos/venus"
+  - "https://www.visitlisboa.com/pt-pt/eventos/expor-publicar-o-maat-impresso-20162026"
+  - "https://www.dn.pt/cultura/no-ano-em-que-faz-dez-anos-maat-expe-coleo-de-arte-da-fundao-edp"
+unmodelled: []
+notes: |
+  The museum of the foundation of the power company EDP, on 38,000 square metres of river bank with two buildings, the old Tejo Power Station and Amanda Levete's long low one, and a garden between them.
+  The new building has four rooms for exhibitions, the Oval Gallery the first of them.

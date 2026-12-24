@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: quake-lisbon-earthquake-centre
+ids: {wikidata: Q136039814}
+statements:
+  name: Quake – Lisbon Earthquake Centre
+  alias: [Quake, Quake – Centro do Terramoto de Lisboa]
+  shape: point
+  location: {lat: 38.697324, lon: -9.197069}
+  placed_in: Portugal > Lisbon
+  within: {value: belem, source: "https://lisbonquake.com/en-GB/plan-your-visit", note: "next to the National Coach Museum"}
+  founded: {from: "2022", source: "https://www.noticiasaominuto.com/cultura/1979296/lisboa-viver-terramoto-de-1755-e-possivel-a-partir-de-hoje-em-novo-museu"}
+  use: {value: history museum, from: "2022-04-20", source: "https://www.noticiasaominuto.com/cultura/1979296/lisboa-viver-terramoto-de-1755-e-possivel-a-partir-de-hoje-em-novo-museu", note: "the day the mayor opened it, after a first week with visitors"}
+  access: {value: open, source: "https://lisbonquake.com/en-GB/tickets", note: "daily from 10:00 to 18:00, in timed groups of at most 19, about an hour and a half; 23.50 to 29.50 EUR, over 65 20 to 25 EUR, children from 6 to 12 years 17.50 to 22 EUR. Children of 4 and 5 come in free and may not sit in the simulator (page of December 2026)"}
+  season_rule: {value: "shut on 24 and 25 December; until 15:30 on 31 December, from 14:00 on 1 January", source: "https://lisbonquake.com/en-GB/plan-your-visit/faqs"}
+  visible: something
+  address: "Rua Cais da Alfândega Velha 39, 1300-598 Lisboa"
+  website: "https://lisbonquake.com/en-GB"
+  stood: {from: "2022", source: "https://www.dn.pt/local/quake-museum-uma-experiencia-unica-que-volta-a-fazer-lisboa-tremer-14779008.html", note: "ready after two years of building"}
+  picture: {rule: "the front of the centre or one of its rooms", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  history-museums: {}
+sources:
+  - "https://lisbonquake.com/en-GB"
+  - "https://lisbonquake.com/en-GB/plan-your-visit"
+  - "https://lisbonquake.com/en-GB/plan-your-visit/faqs"
+  - "https://lisbonquake.com/en-GB/tickets"
+  - "https://www.dn.pt/local/quake-museum-uma-experiencia-unica-que-volta-a-fazer-lisboa-tremer-14779008.html"
+  - "https://www.noticiasaominuto.com/cultura/1979296/lisboa-viver-terramoto-de-1755-e-possivel-a-partir-de-hoje-em-novo-museu"
+  - "https://en.wikivoyage.org/wiki/Lisbon/Belém"
+unmodelled: []
+notes: |
+  A private museum of the earthquake, the sea wave and the fires of 1 November 1755, in ten rooms with film, light, smells and a simulator of the shaking in a church at mass.
+  Ricardo Clemente and Maria João Cruz Marques thought of it; the seismologists Susana Custódio and Luís Matias and the historian André Canhoto Costa checked it.
+  It tells also of the earthquakes of San Francisco in 1906 and Tohoku in 2011.

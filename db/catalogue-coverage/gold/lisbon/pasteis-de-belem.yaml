@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pasteis-de-belem
+ids: {wikidata: Q3091352}
+statements:
+  name: Pastéis de Belém
+  alias: [Antiga Confeitaria de Belém]
+  shape: point
+  location: {lat: 38.69751, lon: -9.20323}
+  placed_in: Portugal > Lisbon
+  within: {value: belem, source: "https://en.wikivoyage.org/wiki/Lisbon/Belém"}
+  founded: {from: "1837", source: "https://pasteisdebelem.pt/en/"}
+  use: {value: pastry shop, from: "1837", source: "https://www.visitlisboa.com/en/places/pasteis-de-belem", note: "in buildings beside a sugar refinery"}
+  access: {value: open, source: "https://pasteisdebelem.pt/contactos/", note: "every day 8:00-21:00, until 22:00 from July to September and until 19:00 on 24, 25 and 31 December and 1 January; nothing to pay to come in (the shop's own page, read in December 2026)"}
+  visible: something
+  address: "Rua de Belém 84 a 92, 1300-085 Lisboa"
+  website: "https://pasteisdebelem.pt/en/"
+  stood: true
+  picture: "Pasteis de Belem, Lisbon, Portugal.JPG"
+kinds:
+  historic-hotels-and-restaurants: {}
+  shops: {}
+sources:
+  - "https://pasteisdebelem.pt/en/"
+  - "https://pasteisdebelem.pt/contactos/"
+  - "https://www.visitlisboa.com/en/places/pasteis-de-belem"
+  - "https://en.wikivoyage.org/wiki/Lisbon/Belém"
+unmodelled: []
+notes: |
+  The shop of the custard tart that carries its name, by a recipe it says came from the Jerónimos Monastery. When the monasteries were closed in 1834, somebody from it
+  offered the tarts for sale in a shop beside a sugar cane refinery, as Visit Lisboa tells it. The recipe is kept a secret in the house.
+  No page read dates the building, so it is stated as standing with no year.
