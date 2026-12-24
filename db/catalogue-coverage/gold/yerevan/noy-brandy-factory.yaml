@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: noy-brandy-factory
+ids: {wikidata: Q1687645}
+statements:
+  name: Noy Brandy Factory
+  alias: [Երևանի Արարատ կոնյակի-գինու-օղու կոմբինատ, Yerevan Ararat Brandy-Wine-Vodka Factory]
+  shape: point
+  location: {value: {lat: 40.17363, lon: 44.50118}, source: "https://en.wikipedia.org/wiki/Yerevan_Ararat_Brandy_Factory", note: "the item has no point"}
+  placed_in: Armenia > Yerevan
+  stood: {from: "1877", source: "https://visityerevan.am/places/details/669/en/", note: "the cellar, the oldest part left; the house on the gorge is of 1937 and 1961"}
+  founded: {from: "1877", source: "https://en.wikipedia.org/wiki/Yerevan_Ararat_Brandy_Factory", note: "as a wineworks; brandy since 1887"}
+  construction:
+    - {until: "1877", source: "https://visityerevan.am/places/details/669/en/", note: "the old cellar"}
+    - {from: "1887", until: "1910", source: "https://visityerevan.am/places/details/669/en/", note: "the works of Tairyan and Shustov"}
+    - {until: "1937", source: "https://visityerevan.am/places/details/669/en/", note: "the first part of the great cellar house, where the Sardar's Palace had stood; 1938 by the English article"}
+    - {until: "1961", source: "https://visityerevan.am/places/details/669/en/", note: "its second part"}
+  maker:
+    - {value: Mikhail von der Nonne, role: architect, source: "https://visityerevan.am/places/details/669/en/", note: "the works of 1887-1910"}
+    - {value: Rafael Israelyan, role: architect, source: "https://visityerevan.am/places/details/669/en/", note: "the cellar house, both parts"}
+    - {value: Gevorg Kochar, role: architect, source: "https://visityerevan.am/places/details/669/en/", note: "the cellar house, 1937"}
+    - {value: Ara Harutyunyan, role: artist, source: "https://visityerevan.am/places/details/669/en/", note: "sculptor, 1961"}
+    - {value: A. Martirosyan, role: designer, source: "https://visityerevan.am/places/details/669/en/", note: "engineer of the structure"}
+  use:
+    - {value: winery, from: "1877", source: "https://visityerevan.am/places/details/669/en/", note: "wine is no longer made here, by Eurasia Travel"}
+    - {value: brandy factory, from: "1887", source: "https://visityerevan.am/places/details/669/en/"}
+  access: {value: open, source: "https://eurasia.travel/armenia/yerevan/noy-brandy-factory/", note: "by tour, every hour, about an hour long, 10 dollars with a tasting, by Eurasia Travel's page read on 24 December 2026; 3,500 dram (AMD) without and 5,000 with a tasting by Wikivoyage in September 2024"}
+  visible: something
+  address: "9 Argishti Street, Yerevan"
+  website: {value: "https://www.brandy.am/", source: "https://visityerevan.am/places/details/477/en/", note: "it asks one's age before anything can be read"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yerevan_Ararat_Brandy_Factory"
+  picture: "Yerevan Noy Ararat Brandy Wine Vodka Factory.jpg"
+kinds:
+  farms-and-workshops: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Yerevan_Ararat_Brandy_Factory"
+  - "https://hy.wikipedia.org/wiki/Երևանի_Արարատ_կոնյակի-գինու-օղու_կոմբինատ"
+  - "https://ru.wikipedia.org/wiki/Ереванский_коньячно-винно-водочный_комбинат_«Арарат»"
+  - "https://visityerevan.am/places/details/669/en/"
+  - "https://visityerevan.am/places/details/477/en/"
+  - "https://visityerevan.am/places/details/518/en/"
+  - "https://eurasia.travel/armenia/yerevan/noy-brandy-factory/"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+unmodelled: []
+notes: |
+  The oldest brandy works of Yerevan, on the left bank of the Hrazdan opposite the City Hall. Its long house stands over the gorge like a fortress wall, and
+  with reason: here was the Erivan Fortress, whose palace of the Persian governors made room for it.
+  Nerses Tairyan made wine here from 1877 and brandy from 1887. Shustov of Moscow leased the works in 1899 and bought them a year later, or in 1898 and 1899 by
+  the Russian article, and sold their brandy to the court of the tsar. The Soviet state took them in 1920 and called them Ararat. In 1953 the making of brandy
+  moved to the new factory across the river, today's Yerevan Brandy Company.
+  The works were rebuilt in 1980 and stood still in the 1990s. Multi Group, the concern of Gagik Tsarukyan, has had them since 2002 and calls its brandy Noy,
+  after Noah.
+  A tour shows the old cellars with their barrels and a museum. It recalls the play Woe from Wit, which Russian officers acted in the fortress in 1827 before
+  its author, Griboyedov.

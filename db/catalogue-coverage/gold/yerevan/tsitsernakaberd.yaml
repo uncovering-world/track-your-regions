@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tsitsernakaberd
+ids: {wikidata: Q154775}
+statements:
+  name: Tsitsernakaberd
+  alias: [Ծիծեռնակաբերդ, Armenian Genocide Memorial]
+  shape: area
+  location: {lat: 40.18582, lon: 44.48811}
+  outline: {osm: way/1168573628}
+  placed_in: Armenia > Yerevan
+  stood: {from: "1967-11-29", source: "http://www.genocide-museum.am/eng/Description_and_history.php", note: "the opening of the memorial"}
+  construction:
+    - {from: "1966", until: "1967", source: "https://hy.wikipedia.org/wiki/Հայոց_ցեղասպանության_զոհերի_հուշահամալիր", note: "the memorial; its museum's page says the works took two and a half years"}
+    - {from: "1988", until: "1990", source: "https://visityerevan.am/places/details/78/en/", note: "the cross-stones for the dead of Sumgait, Kirovabad and Baku"}
+    - {until: "1995", source: "https://visityerevan.am/places/details/78/en/", note: "the museum"}
+    - {until: "2002", source: "https://visityerevan.am/places/details/78/en/", note: "the sculpture Mother Rising from the Ashes, a copy of one in Los Angeles, and a column for the recognition of the genocide by France"}
+    - {from: "2011", until: "2015", source: "http://www.genocide-museum.am/eng/museum_info.php", note: "the library, the conference hall and the archives were built, and the museum rebuilt inside"}
+  maker:
+    - {value: Arthur Tarkhanyan, role: architect, source: "http://www.genocide-museum.am/eng/Description_and_history.php", note: "the memorial; the museum too, by its page"}
+    - {value: Sashur Kalashyan, role: architect, source: "http://www.genocide-museum.am/eng/Description_and_history.php", note: "the memorial; the museum too, by its page"}
+    - {value: Van Khachatur, role: artist, source: "https://visityerevan.am/places/details/78/en/", note: "of the memorial; his name was Vanik Khachatryan by Visit Yerevan, Hovhannes Khachatryan by the English article"}
+    - {value: Lyudmila Mkrtchyan, role: architect, source: "http://www.genocide-museum.am/eng/museum_info.php", note: "the museum"}
+    - {value: Ferdinand Arakelyan, role: artist, source: "http://www.genocide-museum.am/eng/museum_info.php", note: "sculptor, for the museum"}
+    - {value: Rustam Avetisyan, role: artist, source: "https://visityerevan.am/places/details/78/en/", note: "Mother Rising from the Ashes"}
+  use:
+    - {value: museum, from: "1995-09-29", source: "http://www.genocide-museum.am/eng/museum_info.php", note: "the first exhibition; the one of today since 21 April 2015"}
+  commemorates: {value: Q80034, source: "https://en.wikipedia.org/wiki/Tsitsernakaberd"}
+  access: {value: open, source: "http://www.genocide-museum.am/eng/plan_a_visit.php", note: "the museum, read on 24 December 2026: Tuesday to Saturday 10:00-17:00 from 15 February to 15 November and 11:00-16:45 in winter, Sunday 11:00-15:00, closed on Monday and on public holidays, longer on 24 April. Free; a guide for up to ten people is 5,000 dram (AMD) in Armenian and 7,000 in Russian, English, French or German, booked by telephone. The memorial outside is always open and free, by Wikivoyage"}
+  visible: something
+  address: "8/8 Tsitsernakaberd Highway, Yerevan"
+  website: "http://www.genocide-museum.am/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tsitsernakaberd"
+  picture: "Genocide Memorial complex from air on a sunny day, September 2017.jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+  history-museums: {}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tsitsernakaberd"
+  - "https://hy.wikipedia.org/wiki/Հայոց_ցեղասպանության_զոհերի_հուշահամալիր"
+  - "https://ru.wikipedia.org/wiki/Цицернакаберд"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "http://www.genocide-museum.am/eng/Description_and_history.php"
+  - "http://www.genocide-museum.am/eng/museum_info.php"
+  - "http://www.genocide-museum.am/eng/plan_a_visit.php"
+  - "https://visityerevan.am/places/details/71/en/"
+  - "https://visityerevan.am/places/details/78/en/"
+  - "https://visityerevan.am/places/details/506/en/"
+  - "https://absolutearmenia.com/how-to-visit-tsitsernakaberd-armenian-genocide-memorial-in-yerevan/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/tsitsernakaberd-memorial"
+unmodelled: []
+notes: |
+  Armenia's memorial to the victims of the Armenian genocide of 1915, on a hill over the Hrazdan. It remembers 1.5 million dead: the number the city, the
+  memorial's museum and the English article give.
+  Twelve slabs of stone lean inward round an eternal flame that burns below the level of the ground. Beside them a pointed column split in two stands for the
+  rebirth of the people: 44 m by the English and the Russian article, 40 m by Visit Yerevan. A wall 100 m long carries the names of towns and villages in Turkey
+  where Armenians were massacred or driven out. Behind it are jars with earth from the graves of foreigners who raised their voices, among them Anatole France,
+  Armin Wegner and Fridtjof Nansen.
+  It is a place for a quiet visit: people go down the broad steps and lay flowers round the flame. In the museum eating, drinking and smoking are forbidden, and
+  children under 13 are not taken on its guided tours.
+  The museum lies under a flat roof on the slope beside the memorial, with twelve halls. Its page has the first exhibition opened on 29 September 1995; Visit
+  Yerevan says April.
+  The memorial was decided on 16 March 1965, for the fiftieth year, and built after a competition. Five fighters who fell in 1990-1992 are buried before the
+  wall, and cross-stones stand for the Armenians killed in Sumgait, Kirovabad and Baku in 1988-1990.
+  The hill's name means Swallows' Fortress: in the legend swallows carried messages between the god Vahagn and the goddess Astghik. Remains of the walls of an
+  old fortress are on a spur above the gorge. On a clear day Ararat is seen.

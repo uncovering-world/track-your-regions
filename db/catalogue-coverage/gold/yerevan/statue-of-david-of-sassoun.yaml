@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: statue-of-david-of-sassoun
+ids: {wikidata: Q16364238}
+statements:
+  name: Statue of David of Sassoun
+  alias: ["«Սասունցի Դավիթ» արձան", Sasuntsi Davit]
+  shape: point
+  location: {lat: 40.15528, lon: 44.50944}
+  placed_in: Armenia > Yerevan
+  stood: {from: "1959-12-03", source: "https://en.wikipedia.org/wiki/David_of_Sassoun_(statue)", note: "the unveiling; the Russian article has 3 October"}
+  construction: {from: "1957", until: "1959-12-03", source: "https://en.wikipedia.org/wiki/David_of_Sassoun_(statue)", note: "the figure itself was finished in 1957, by the article"}
+  maker:
+    - {value: Yervand Kochar, role: artist, source: "https://visityerevan.am/places/details/72/en/", note: "sculptor"}
+    - {value: Mikayel Mazmanyan, role: architect, source: "https://visityerevan.am/places/details/72/en/"}
+  depicts: {value: Q2389038, source: "https://visityerevan.am/places/details/72/en/"}
+  access: open
+  visible: something
+  address: "Sasuntsi Davit Square, Yerevan"
+  wikipedia_url: "https://en.wikipedia.org/wiki/David_of_Sassoun_(statue)"
+  picture: "Հուշարձան «Սասունցի Դավիթ» (9).JPG"
+kinds:
+  public-art: {type: equestrian-statue}
+  monuments-and-memorials: {type: monument}
+sources:
+  - "https://en.wikipedia.org/wiki/David_of_Sassoun_(statue)"
+  - "https://hy.wikipedia.org/wiki/Սասունցի_Դավիթ_(արձան,_Երևան)"
+  - "https://ru.wikipedia.org/wiki/Памятник_Давиду_Сасунскому"
+  - "https://visityerevan.am/places/details/72/en/"
+  - "https://visityerevan.am/places/details/346/en/"
+unmodelled: []
+notes: |
+  The hero of the Armenian epic on his horse Kurkik Jalali, sword drawn, on a base of basalt like a wild rock in the middle of a round pool. It greets those who
+  come out of the railway station, and it has become a symbol of Yerevan. The figure is of beaten copper, 6.5 m high by the English and the Armenian article;
+  with its base the Russian one gives 12 m.
+  Water runs from an overturned bowl under the hooves: the cup of the people's patience is full. The face is that of Vanush Khanamiryan, a People's Artist of
+  Armenia.
+  Kochar made a first statue in plaster in 18 days, or in up to three months by other sources of the English article, for the thousandth birthday of the epic in
+  1939. In June 1941 he was arrested, and the statue was destroyed within days. The one that stands today is not a copy: he changed it much. In 1967 he was
+  given a State Prize for it, of the USSR by Visit Yerevan and of Soviet Armenia by the English article.

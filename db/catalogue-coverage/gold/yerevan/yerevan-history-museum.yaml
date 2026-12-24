@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yerevan-history-museum
+ids: {wikidata: Q8052580}
+statements:
+  name: Yerevan History Museum
+  alias: [Երևանի պատմության թանգարան, History Museum of Yerevan]
+  shape: point
+  location: {lat: 40.17433, lon: 44.50345}
+  placed_in: Armenia > Yerevan
+  stood: {from: "2005", source: "https://en.wikipedia.org/wiki/Yerevan_History_Museum", note: "the present house, built as one with the City Hall; Wikivoyage has the City Hall finished in 2004"}
+  founded: {from: "1931", source: "https://visityerevan.am/places/details/56/en/", note: "as the Communal Museum"}
+  maker:
+    - {value: Jim Torosyan, role: architect, source: "https://visityerevan.am/places/details/56/en/"}
+    - {value: Romik Martirosyan, role: architect, source: "https://visityerevan.am/places/details/56/en/"}
+    - {value: Henzel Hakobyan, role: designer, source: "https://visityerevan.am/places/details/56/en/", note: "engineer of the structure"}
+  use: {value: museum, from: "2005", source: "https://visityerevan.am/places/details/56/en/"}
+  access: {value: open, source: "https://visityerevan.am/places/details/56/en/", note: "Monday to Saturday 11:00-17:30, closed on Sundays. 1,500 dram (AMD), students 1,000, schoolchildren 500; a tour 2,000 in Armenian and 5,000 in English or Russian, by Visit Yerevan's page read on 24 December 2026"}
+  visible: something
+  address: "1/1 Argishti Street, Yerevan"
+  website: {value: "http://yhm.am/", source: "https://en.wikivoyage.org/wiki/Yerevan", note: "not opened: the certificate of its site has run out"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yerevan_History_Museum"
+  picture: "Yerevan History Museum 21 (cropped).jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Yerevan_History_Museum"
+  - "https://hy.wikipedia.org/wiki/Երևանի_պատմության_թանգարան"
+  - "https://visityerevan.am/places/details/56/en/"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+unmodelled: []
+notes: |
+  The museum of the city itself, not to be confused with the History Museum of Armenia on Republic Square. It stands beside the City Hall and is joined to it.
+  Its three floors go from the cave dwellers of the Hrazdan Gorge, Shengavit and the Urartian fortresses through the Persian and Russian town to Tamanyan's Yerevan and the metro.
+  Old maps and pictures of the vanished town are what Wikivoyage praises most, and a model of the city is on show.
+  The museum moved four times: from the fire company's house, where it began, to the Blue Mosque in 1936, to a former girls' school in 1994, to another school in 1997
+  and here in 2005. Its present exhibition was opened on 3 April 2007. It has about 100,000 objects by Visit Yerevan, 94,000 by the English article.
+  There is a lift, and sloping floors for people who use wheelchairs.

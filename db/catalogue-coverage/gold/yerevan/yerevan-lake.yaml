@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yerevan-lake
+ids: {wikidata: Q2395906}
+statements:
+  name: Yerevan Lake
+  alias: [Երևանյան լիճ, Yerevanyan Lich, Yerevan Reservoir]
+  shape: area
+  location: {lat: 40.15982, lon: 44.4779}
+  outline: {osm: relation/15674125}
+  placed_in: Armenia > Yerevan
+  within: {value: hrazdan-gorge, source: "https://hy.wikipedia.org/wiki/Երևանյան_լիճ"}
+  stood: {from: "1970", source: "https://hy.wikipedia.org/wiki/Երևանյան_լիճ", note: "1966 by the Russian article"}
+  construction:
+    - {from: "1963", until: "1970", source: "https://hy.wikipedia.org/wiki/Երևանյան_լիճ", note: "the dam and the lake"}
+    - {until: "2022", source: "https://hy.wikipedia.org/wiki/Երևանյան_լիճ", note: "the park on the shore"}
+  access: open
+  visible: something
+  wikipedia_url: "https://hy.wikipedia.org/wiki/Երևանյան_լիճ"
+  picture: "Երևանյան լիճ վերևից.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://hy.wikipedia.org/wiki/Երևանյան_լիճ"
+  - "https://ru.wikipedia.org/wiki/Ереванское_водохранилище"
+  - "https://visityerevan.am/places/details/294/en/"
+  - "https://armenpress.am/hy/article/1119394"
+unmodelled: []
+notes: |
+  A reservoir in the south-west of the city, made by a dam 480 m long and 29 m high across the Hrazdan. It covers 0.65 square kilometres and is up to 18 m deep.
+  The water goes to fields, and the lake cools the city in summer. It has a fountain with three jets, a rowing school, artificial beaches and a park of 2022.
+  The village of Nor Koghb stood here before. Its people were moved to another part of Yerevan, and when the water is low the rest of its old bridge can be
+  seen.
+  On the evening of 16 September 1976 a trolleybus with about ninety people ran off the road into the water. The champion swimmer Shavarsh Karapetyan, who was
+  training on the shore, dived again and again to the bottom and pulled out 37 people, of whom 22 lived, by the Armenian article; the Russian article has 46 and
+  20. Forty-six people died, by the Armenian article.
+  Gulls, storks, coots and grebes live here, and ducks pass through in spring and autumn. It seldom freezes by the Armenian article; the Russian says it freezes
+  in winter.
+  Beside it are the settlement of Shengavit and the embassy of the United States. Since September 2023 a small solar power station has floated on it.

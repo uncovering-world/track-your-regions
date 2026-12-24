@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: charents-arch
+ids: {wikidata: Q20507956}
+statements:
+  name: Charents Arch
+  alias: [Չարենցի կամար, Arch of Charents, Arch of Ararat]
+  shape: point
+  location: {lat: 40.17368, lon: 44.63667}
+  placed_in: {value: Armenia > Kotayk > Voghjaberd, source: "https://en.wikipedia.org/wiki/Charents_Arch"}
+  stood: {from: "1957", source: "https://en.wikipedia.org/wiki/Charents_Arch", note: "for the 60th birthday of Charents, by Hyur Service"}
+  maker: {value: Rafael Israelyan, role: architect, source: "https://en.wikipedia.org/wiki/Charents_Arch"}
+  commemorates: {value: Q739413, source: "https://en.wikipedia.org/wiki/Charents_Arch"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/charents-arch", note: "free, by Hyur Service's page read on 24 December 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Charents_Arch"
+  picture: "Charent's Arch Armenia msu-2018-3105.jpg"
+kinds:
+  monuments-and-memorials: {type: arch}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Charents_Arch"
+  - "https://hy.wikipedia.org/wiki/Չարենցի_կամար_հուշարձան_(Ողջաբերդ)"
+  - "https://ru.wikipedia.org/wiki/Арка_Чаренца"
+  - "https://hyurservice.com/en/attractions-activities-armenia/charents-arch"
+unmodelled: []
+notes: |
+  A stone arch alone on a hill by the road from Yerevan to Garni, 1,500 m up, made to frame Mount Ararat. It is of basalt outside and orange tuff inside, 5.5 by
+  10 m and 5 m high, with a bench of stone in it. It has been a listed monument since 2003.
+  The architect Rafael Israelyan saw the view from his car, climbed the hill and chose to build here. On a sketch he called it the temple of Masis, which is the
+  Armenian name of the mountain.
+  Lines of the poet Yeghishe Charents are cut in it: "There is no summit as snow-white as that of lofty Ararat; like an inaccessible path to glory, I love my
+  Mount Masis!"
+  Charents, whose works were banned, was arrested in Stalin's terror and died in prison in 1937. It is said that he loved this place; that he was shot and
+  buried here is a legend.
+  Visitors to Garni and Geghard stop here on the way. The mountain shows on clear days.

@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mother-armenia
+ids: {wikidata: Q2389195}
+statements:
+  name: Mother Armenia
+  alias: [Մայր Հայաստան, Mayr Hayastan]
+  shape: point
+  location: {lat: 40.19525, lon: 44.52482}
+  placed_in: Armenia > Yerevan
+  within: {value: victory-park, source: "https://visityerevan.am/places/details/116/en/"}
+  stood: {from: "1967", source: "https://visityerevan.am/places/details/116/en/", note: "the statue of today; its pedestal is of 1950"}
+  construction:
+    - {until: "1950-11-29", source: "https://visityerevan.am/places/details/70/en/", note: "the pedestal, opened with a statue of Stalin on it"}
+    - {until: "1967", source: "https://visityerevan.am/places/details/70/en/", note: "the statue of Mother Armenia"}
+  maker:
+    - {value: Rafael Israelyan, role: architect, source: "https://visityerevan.am/places/details/116/en/", note: "the pedestal"}
+    - {value: Ara Harutyunyan, role: artist, source: "https://visityerevan.am/places/details/116/en/", note: "the statue of Mother Armenia"}
+    - {value: Sergey Merkurov, role: artist, source: "https://visityerevan.am/places/details/116/en/", note: "the statue of Stalin that stood here before"}
+  use:
+    - {value: museum, from: "1970", source: "https://visityerevan.am/places/details/116/en/", note: "in the pedestal; the Mother Armenia Military Museum since 1995, a branch of the History Museum of Armenia in 2025"}
+  commemorates: {value: Q189266, source: "https://visityerevan.am/places/details/70/en/", note: "the Soviet victory in the war of 1941-1945"}
+  access: {value: open, source: "https://visityerevan.am/places/details/70/en/", note: "the museum Tuesday to Friday 10:00-17:00, Saturday and Sunday 10:00-15:00, free, read on 24 December 2026; Hyur Service has 10:00-17:00 from Tuesday to Sunday"}
+  visible: something
+  address: "2 Azatutyan Avenue, Yerevan"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mother_Armenia"
+  picture: "Մայր Հայաստան հուշարձան.jpg"
+kinds:
+  monuments-and-memorials: {type: monument}
+  public-art: {type: sculpture}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mother_Armenia"
+  - "https://hy.wikipedia.org/wiki/Մայր_Հայաստան_հուշահամալիր"
+  - "https://visityerevan.am/places/details/70/en/"
+  - "https://visityerevan.am/places/details/116/en/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/mother-armenia-military-museum"
+  - "https://www.advantour.com/armenia/yerevan/victory-park.htm"
+unmodelled: []
+notes: |
+  A woman of hammered copper, 22 m high, stands over the city with a sheathed sword in her hands; a shield lies at her feet. She is on a pedestal of black tuff,
+  51 m with it. Advantour gives 43.5 m.
+  The pedestal is older than she is. It was opened on 29 November 1950, thirty years after Armenia became Soviet, under a statue of Stalin 17 m high. Israelyan
+  drew it as an Armenian church of three naves outside, with a domed room within that recalls Saint Hripsime at Etchmiadzin. "Knowing that the glory of
+  dictators is temporary, I have built a simple three-nave Armenian basilica", he said many years later.
+  Stalin was taken down in the spring of 1962 by the English article, which says one soldier was killed; Visit Yerevan has 1962 on one page and 1961 on another,
+  and the Armenian article 1961. Mother Armenia took his place in 1967. A girl of seventeen was the model.
+  Round the pedestal stand Soviet arms, among them a T-34 tank, a MiG-19 aircraft, a Katyusha and an S-75 missile system. The museum inside tells of the
+  Armenians in the Second World War on its first floor and of the war in Karabakh on its second.
+  On 9 May people come with flowers for the fallen of the Second World War.

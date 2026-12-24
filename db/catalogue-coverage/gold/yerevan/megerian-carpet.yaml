@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: megerian-carpet
+ids: {wikidata: Q55425820}
+statements:
+  name: Megerian Carpet
+  alias: [Megerian Carpet Factory, Megerian Carpet Factory-Museum]
+  shape: point
+  location: {value: {lat: 40.15494, lon: 44.49381}, source: "https://www.openstreetmap.org/node/2256019359", note: "the item has no point"}
+  placed_in: Armenia > Yerevan
+  stood: true
+  founded: {from: "200X", source: "https://megeriancarpet.am/about-us/", note: "the family's return to Armenia, 2000 by the English article on Armenian carpets; the firm itself was founded in New York in 1917"}
+  use:
+    - {value: carpet factory, from: "200X", source: "https://megeriancarpet.am/about-us/"}
+    - {value: museum, from: "2014", source: "https://www.advantour.com/armenia/yerevan/megerian-carpet.htm"}
+  access: {value: open, source: "https://megeriancarpet.am/contacts/", note: "Monday to Saturday 10:00-17:30, by its own page read on 24 December 2026. Hyur Service has it from 9:30, at 8 euros; Homo Faber says by appointment only, at 2,500 dram (AMD) for the museum. One can book on its site; lessons are booked by letter"}
+  visible: something
+  address: "9 Madoyan Street, Yerevan"
+  website: "https://megeriancarpet.am/"
+  picture: "Pazyryk carpet restored sample by Megerian Carpet 01.jpg"
+kinds:
+  farms-and-workshops: {}
+sources:
+  - "https://megeriancarpet.am/contacts/"
+  - "https://megeriancarpet.am/about-us/"
+  - "https://megeriancarpet.am/masterclasses/"
+  - "https://megeriancarpet.am/book-an-appointment/"
+  - "https://www.advantour.com/armenia/yerevan/megerian-carpet.htm"
+  - "https://www.homofaber.com/en/artisans/megerian-carpets-manufactory-xj9tuz"
+  - "https://hyurservice.com/en/attractions-activities-armenia/megerian-carpet-factory-museum"
+  - "https://hyurservice.com/en/armenia-travel-blog/armenian-carpets/"
+  - "https://en.wikipedia.org/wiki/Armenian_carpet"
+  - "https://www.openstreetmap.org/node/2256019359"
+unmodelled: []
+notes: |
+  A carpet factory where a visitor watches the weavers at their looms, sees how wool is dyed with plants and may tie a knot himself. A museum of old carpets, a
+  shop and a restaurant are in the same house. Some of the carpets are over 400 years old by its own page; Advantour has the oldest of the 17th century.
+  The Megerians, Armenians who went to America, have mended, sold and made carpets since 1917. In the 2000s they came back, took over the Hye Gorg rug factories
+  and brought back the Armenian double knot.
+  In the collection is a carpet that a mother cut in two in the genocide, a half for each of her daughters, so that they might find each other by it. They did,
+  and the halves were sewn together again.
+  Lessons in weaving, national dance, cooking and baking lavash are given by booking.
+  No page read says when the house was built.

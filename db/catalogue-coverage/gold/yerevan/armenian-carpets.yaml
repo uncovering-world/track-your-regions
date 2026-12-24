@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: armenian-carpets
+ids: {wikidata: Q2067009}
+statements:
+  name: Armenian carpets
+  alias: [Հայկական գորգ, gorg, Armenian rugs]
+  shape: none
+  placed_in: {value: Armenia, source: "https://en.wikipedia.org/wiki/Armenian_carpet"}
+  held_at:
+    - {value: megerian-carpet, source: "https://hyurservice.com/en/armenia-travel-blog/armenian-carpets/", note: "one sees the dyeing and may tie a knot"}
+    - {value: tufenkian-carpets, source: "https://www.homofaber.com/en/artisans/tufenkian-carpet-manufacturer-vqrt42", note: "weavers at work, and lessons"}
+    - {value: history-museum-of-armenia, source: "https://hyurservice.com/en/armenia-travel-blog/armenian-carpets/", note: "old carpets"}
+    - {value: etchmiadzin-cathedral, source: "https://hyurservice.com/en/armenia-travel-blog/armenian-carpets/", note: "carpets given to the cathedral, among its treasures"}
+    - {value: vernissage, source: "https://en.wikivoyage.org/wiki/Yerevan", note: "old carpets for sale"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Armenian_carpet"
+  picture: "Armenian rug Gohar-2.jpg"
+kinds:
+  regional-crafts: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Armenian_carpet"
+  - "https://hy.wikipedia.org/wiki/Հայկական_գորգ"
+  - "https://ru.wikipedia.org/wiki/Армянский_ковёр"
+  - "https://hyurservice.com/en/armenia-travel-blog/armenian-carpets/"
+  - "https://www.homofaber.com/en/artisans/tufenkian-carpet-manufacturer-vqrt42"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+unmodelled:
+  - fact: "The word gorg for a carpet first stands in an inscription of 1242-1243 at the church of Kaptavan"
+    class: first-date
+    missing: "when a custom, a drink or a craft was first recorded"
+  - fact: "Carpets are woven all over Armenia, and travellers in Yerevan look for them in its workshops, museums and markets"
+    class: belongs-elsewhere
+    missing: "a craft of a whole country that a city's travellers expect, and where in the city it is met"
+notes: |
+  Wool carpets knotted by hand with the double knot called Armenian, once made in every home, mostly by women. The red comes from a small insect, the Armenian
+  cochineal, and other colours from plants and minerals.
+  Their figures are crosses, dragons and eagles beside patterns shared with the khachkars and the painted books.
+  The oldest whole knotted carpet of the world, found in a frozen tomb at Pazyryk in Siberia and now in the Hermitage, is held by many scholars to be Armenian;
+  others claim it too.
+  In the genocide many of the weavers died. Orphan girls saved by American relief learnt the craft in the north of Beirut, and one of their carpets was given to
+  the White House in 1925.
+  For an old carpet the seller must get a paper from the ministry of culture, and without it the carpet may be confiscated, by Wikivoyage. A new one needs only
+  the maker's certificate.
+  No page read has it on UNESCO's lists.

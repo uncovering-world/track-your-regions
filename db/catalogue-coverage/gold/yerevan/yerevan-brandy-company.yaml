@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yerevan-brandy-company
+ids: {wikidata: Q1974145}
+statements:
+  name: Yerevan Brandy Company
+  alias: [Երևանի կոնյակի գործարան, Ararat brandy factory, Yerevan Brandy Factory]
+  shape: point
+  location: {value: {lat: 40.17667, lon: 44.49718}, source: "https://en.wikipedia.org/wiki/Yerevan_Brandy_Company", note: "the item has no point"}
+  placed_in: Armenia > Yerevan
+  stood: {from: "1952", source: "https://visityerevan.am/places/details/670/en/", note: "the main house was finished; the English article has 1953"}
+  founded: {from: "1953", source: "https://visityerevan.am/places/details/670/en/", note: "when it was split from the old works across the river; the company counts its history from 1887, when Nerses Tairyan first made brandy there"}
+  construction:
+    - {from: "1949", until: "1952", source: "https://visityerevan.am/places/details/670/en/", note: "the main house"}
+    - {until: "1975", source: "https://visityerevan.am/places/details/670/en/", note: "the house of the laboratory and the tasting rooms"}
+    - {until: "1989", source: "https://visityerevan.am/places/details/670/en/", note: "the blending shops"}
+  maker:
+    - {value: Hovhannes Margaryan, role: architect, source: "https://visityerevan.am/places/details/670/en/", note: "the main house"}
+    - {value: Artashes Hovsepyan, role: artist, source: "https://visityerevan.am/places/details/670/en/", note: "the reliefs on the walls"}
+    - {value: Hripsime Simonyan, role: artist, source: "https://visityerevan.am/places/details/670/en/", note: "works of pottery in the grounds"}
+    - {value: Sergey Nersisyan, role: architect, source: "https://visityerevan.am/places/details/670/en/", note: "the later houses"}
+    - {value: Baghdasar Arzoumanian, role: architect, source: "https://visityerevan.am/places/details/670/en/", note: "the later houses"}
+    - {value: Ashot Aleksanyan, role: architect, source: "https://visityerevan.am/places/details/670/en/", note: "the later houses"}
+  use: {value: brandy factory, from: "1953", source: "https://visityerevan.am/places/details/670/en/"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/ararat-brandy-factory", note: "by guided tour with a tasting, Monday to Friday 10:00-18:00: 12, 20 or 26 euros by the brandies tasted, and nobody under 18 may taste, by Hyur Service's page read on 24 December 2026"}
+  visible: something
+  address: "2 Admiral Isakov Avenue, Yerevan"
+  website: {value: "https://araratbrandy.com/en/", source: "https://en.wikipedia.org/wiki/Yerevan_Brandy_Company", note: "not opened: its site refuses programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yerevan_Brandy_Company"
+  picture: "Yerevan Brandy Company building in the night.jpg"
+kinds:
+  farms-and-workshops: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Yerevan_Brandy_Company"
+  - "https://hy.wikipedia.org/wiki/Երևանի_կոնյակի_գործարան"
+  - "https://ru.wikipedia.org/wiki/Ереванский_коньячный_завод"
+  - "https://visityerevan.am/places/details/670/en/"
+  - "https://visityerevan.am/places/details/303/en/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/ararat-brandy-factory"
+  - "https://eurasia.travel/armenia/yerevan/noy-brandy-factory/"
+unmodelled: []
+notes: |
+  The house where the brandy sold as ARARAT is made, high on the right bank of the Hrazdan by Victory Bridge. It is of red tuff chosen to be like the colour of
+  brandy.
+  It is one of two brandy houses that face each other over the gorge, and they are easily confused. The older works, on the ground of the Erivan Fortress, make
+  Noy brandy. Until 1953 the two were one, so that both go back to Nerses Tairyan's brandy of 1887. The French group Pernod Ricard bought this one in 1998.
+  A tour goes through the museum and a cellar where brandy ages in oak, and ends with a tasting. A Peace Barrel was laid down here in 2001, when the mediators
+  of the OSCE came.
+  In the grounds stand a khachkar of 1579 from the lost Armenian cemetery of Old Julfa and a monument of 1975 to the brandy master Margar Sedrakyan.

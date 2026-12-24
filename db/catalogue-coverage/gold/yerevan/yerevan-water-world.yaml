@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yerevan-water-world
+ids: {wikidata: Q15229585}
+statements:
+  name: Yerevan Water World
+  alias: [Ջրաշխարհ, Jrashkharh]
+  shape: area
+  location: {lat: 40.2049, lon: 44.5582}
+  outline: {osm: way/49001190}
+  placed_in: Armenia > Yerevan
+  stood: {from: "2001", source: "https://visityerevan.am/places/details/743/en/", note: "the opening"}
+  construction:
+    - {until: "2001", source: "https://en.wikipedia.org/wiki/Yerevan_Water_World", note: "the open-air park"}
+    - {until: "2008", source: "https://en.wikipedia.org/wiki/Yerevan_Water_World", note: "the indoor park, Aquatek"}
+  visible: something
+  address: "40 Myasnikyan Avenue, Yerevan"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yerevan_Water_World"
+  picture: "WaterWorld Yerevan.jpg"
+kinds:
+  theme-parks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Yerevan_Water_World"
+  - "https://hy.wikipedia.org/wiki/Ջրաշխարհ_(Երևան)"
+  - "https://visityerevan.am/places/details/743/en/"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+unmodelled: []
+notes: |
+  A water park on the road between the zoo and the Botanical Garden, in two parts. The open-air park of 2.5 ha is for the summer: large pools, a children's pool and pools with slides, and
+  a restaurant. In winter its largest pool becomes an ice rink of 500 square metres.
+  The indoor park, Aquatek, has two large pools, a children's pool, slides and a hotel, and is open all year by the English article.
+  Whether both parts were at work in 2026 is not known: the last dated word is Wikivoyage's of October 2024, which has it open 12:00-21:00. No page read gives the days on which the
+  summer park opens and shuts, or its prices.

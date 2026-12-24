@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: karen-demirchyan-complex
+ids: {wikidata: Q1124949}
+statements:
+  name: Karen Demirchyan Complex
+  alias: [Կարեն Դեմիրճյանի անվան մարզահամերգային համալիր, Hamalir, Demirchyan Arena]
+  shape: point
+  location: {lat: 40.18806, lon: 44.48333}
+  placed_in: Armenia > Yerevan
+  stood: {from: "1983-10-31", source: "https://en.wikipedia.org/wiki/Karen_Demirchyan_Complex", note: "the first opening; the second, on 31 October 2008, was exactly 25 years later by the article"}
+  construction:
+    - {until: "1983", source: "https://visityerevan.am/places/details/812/en/", note: "the sports hall"}
+    - {until: "1984-10-13", source: "https://hy.wikipedia.org/wiki/Կարեն_Դեմիրճյանի_անվան_մարզահամերգային_համալիր", note: "the concert hall"}
+    - {until: "1984", source: "https://visityerevan.am/places/details/812/en/", note: "the relief Renaissance over the entrance"}
+    - {until: "2023-09-09", source: "https://visityerevan.am/places/details/413/en/", note: "the statue of Karen Demirchyan before the steps"}
+  maker:
+    - {value: Koryun Hakobyan, role: architect, source: "https://visityerevan.am/places/details/812/en/"}
+    - {value: Arthur Tarkhanyan, role: architect, source: "https://visityerevan.am/places/details/812/en/"}
+    - {value: Spartak Khachikyan, role: architect, source: "https://visityerevan.am/places/details/812/en/"}
+    - {value: Hrachya Poghosyan, role: architect, source: "https://visityerevan.am/places/details/812/en/"}
+    - {value: Gurgen Musheghyan, role: architect, source: "https://visityerevan.am/places/details/812/en/"}
+    - {value: M. Aharonyan, role: architect, source: "https://visityerevan.am/places/details/812/en/", note: "architect-technologist"}
+    - {value: Igor Tsaturyan, role: designer, source: "https://visityerevan.am/places/details/812/en/", note: "engineer of the structure"}
+    - {value: Grigor Azizyan, role: designer, source: "https://visityerevan.am/places/details/812/en/", note: "engineer of the structure"}
+    - {value: Ferdinand Arakelyan, role: artist, source: "https://visityerevan.am/places/details/812/en/", note: "the relief over the entrance, 1984"}
+    - {value: Grigor Khanjyan, role: artist, source: "https://visityerevan.am/places/details/812/en/", note: "sketches of the tapestry curtain in the concert hall, 1987"}
+    - {value: Sargis Babayan, role: artist, source: "https://visityerevan.am/places/details/413/en/", note: "the statue of Karen Demirchyan"}
+    - {value: Levon Arakelyan, role: architect, source: "https://visityerevan.am/places/details/413/en/", note: "the statue of Karen Demirchyan"}
+  use:
+    - {value: sports arena, from: "1983", source: "https://visityerevan.am/places/details/812/en/"}
+    - {value: concert hall, from: "1984-10-13", source: "https://hy.wikipedia.org/wiki/Կարեն_Դեմիրճյանի_անվան_մարզահամերգային_համալիր"}
+  closure:
+    - {from: "1985", until: "1987", source: "https://en.wikipedia.org/wiki/Karen_Demirchyan_Complex", note: "after a fire"}
+    - {from: "2005~", until: "2008-10-31", source: "https://en.wikipedia.org/wiki/Karen_Demirchyan_Complex", note: "for a rebuilding of nearly three years after the sale of 9 October 2005; Visit Yerevan has the works in 2007-2008"}
+  access: {value: open, source: "https://armenpress.am/en/article/1249147", note: "for its concerts, matches and gatherings; the European Political Community met in it on 4 May 2026"}
+  visible: something
+  address: "1 Tsitsernakaberd Park, Yerevan"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Karen_Demirchyan_Complex"
+  picture: "Karen Demirchyan Sports and Concerts Complex shot from air, May 2019.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Karen_Demirchyan_Complex"
+  - "https://hy.wikipedia.org/wiki/Կարեն_Դեմիրճյանի_անվան_մարզահամերգային_համալիր"
+  - "https://ru.wikipedia.org/wiki/Спортивно-концертный_комплекс_имени_Карена_Демирчяна"
+  - "https://visityerevan.am/places/details/812/en/"
+  - "https://visityerevan.am/places/details/413/en/"
+  - "https://news.am/en/news/937408"
+  - "https://armenpress.am/en/article/1248588"
+  - "https://armenpress.am/en/article/1249147"
+unmodelled: []
+notes: |
+  A Soviet hall for sport and concerts on the hill of Tsitsernakaberd, in the shape of a great bird opening its wings. A stair of 184 steps climbs to it beside
+  a cascade of fountains.
+  Inside a stand of 1,008 seats, 1,200 by the English article, turns, so that the seats serve the sports hall, the concert hall or both. Its makers were given
+  the State Prize of the USSR in 1987. Over the entrance runs a relief of red tuff 60 m long, Renaissance.
+  It burnt in 1985 and was at work again at the end of 1987. In 1999 it was named after Karen Demirchyan, once the head of Soviet Armenia, who was killed that
+  year in the shooting in parliament. His statue of 2023 stands before the steps.
+  In 2005 the state sold it to a Russian company, which rebuilt it and opened it again on 31 October 2008. Because of the owners' debts it went to the Ministry
+  of Defence in 2014. A second buyer's plan for hotels, a water park and a casino failed, and the state took it back. In the pandemic it was a hospital for a
+  time.
+  Today a company of its own name runs it, to which the government gave 350 million dram (AMD) in March 2026 for work before the summit of that May.

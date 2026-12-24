@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: victory-park
+ids: {wikidata: Q3364237}
+statements:
+  name: Victory Park
+  alias: [Հաղթանակի զբոսայգի, Haghtanak Park, Monument]
+  shape: area
+  location: {lat: 40.1961, lon: 44.5216}
+  outline: {osm: way/28321440}
+  placed_in: Armenia > Yerevan
+  stood: {from: "1950-11-29", source: "https://en.wikipedia.org/wiki/Victory_Park,_Yerevan", note: "the opening; the works began in the late 1930s"}
+  construction:
+    - {from: "193X~", until: "1950-11-29", source: "https://visityerevan.am/places/details/821/en/", note: "the park and the war memorial"}
+    - {until: "1957", source: "https://visityerevan.am/places/details/272/en/", note: "the restaurant Aragil, the Stork; 1959 by the English and the Russian article"}
+    - {from: "1958", until: "1961", source: "https://visityerevan.am/places/details/272/en/", note: "Lake Arevik"}
+    - {until: "1970", source: "https://visityerevan.am/places/details/739/en/", note: "the Tomb of the Unknown Soldier"}
+    - {until: "1983", source: "https://visityerevan.am/places/details/676/en/", note: "the entrance arch; 1982 by the Armenian article"}
+    - {from: "1983", until: "1985-05-09", source: "https://en.wikipedia.org/wiki/Victory_Park,_Yerevan", note: "Heroes' Alley was made and the tomb rebuilt, with the park closed"}
+  maker:
+    - {value: Rafael Israelyan, role: architect, source: "https://visityerevan.am/places/details/821/en/", note: "the park, the memorial, the first tomb and the restaurant Aragil; he sketched the entrance arch"}
+    - {value: Hovhannes Hakobyan, role: architect, source: "https://visityerevan.am/places/details/272/en/", note: "Lake Arevik"}
+    - {value: Areg Israelyan, role: architect, source: "https://visityerevan.am/places/details/676/en/", note: "the entrance arch, finished from his father's sketches"}
+    - {value: Ashot Aleksanyan, role: architect, source: "https://visityerevan.am/places/details/738/en/", note: "Heroes' Alley and the tomb of 1985"}
+    - {value: Anahit Navasardyan, role: architect, source: "https://visityerevan.am/places/details/738/en/", note: "Heroes' Alley and the tomb of 1985"}
+    - {value: Hrach Stepanyan, role: artist, source: "https://visityerevan.am/places/details/272/en/", note: "the stork of the restaurant"}
+  commemorates: {value: Q189266, source: "https://visityerevan.am/places/details/821/en/", note: "the Soviet victory in the war of 1941-1945"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/victory-park", note: "free, by Hyur Service's page read on 24 December 2026"}
+  visible: something
+  address: "2 Azatutyan Avenue, Yerevan"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Victory_Park,_Yerevan"
+  picture: "Parc victoire1.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Victory_Park,_Yerevan"
+  - "https://hy.wikipedia.org/wiki/Հաղթանակի_զբոսայգի_(Երևան)"
+  - "https://ru.wikipedia.org/wiki/Парк_Победы_(Ереван)"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://visityerevan.am/places/details/272/en/"
+  - "https://visityerevan.am/places/details/676/en/"
+  - "https://visityerevan.am/places/details/738/en/"
+  - "https://visityerevan.am/places/details/739/en/"
+  - "https://visityerevan.am/places/details/821/en/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/victory-park"
+  - "https://hyurservice.com/en/armenia-travel-blog/mount-ararat-viewpoints"
+  - "https://www.advantour.com/armenia/yerevan/victory-park.htm"
+unmodelled: []
+notes: |
+  A park on a height in the north of the city, in Kanaker-Zeytun. People still call it, and the quarter round it, Monument, after the huge statue it was opened
+  with. It began as the city park of Arabkir and took its present name after the war.
+  From the gate on Azatutyan Avenue a wide avenue leads to the statue of Mother Armenia, and from the forecourt before it the city lies open below. On a clear
+  day Ararat is seen too.
+  Heroes' Alley, 300 m of slabs beside a basalt wall, carries the names of the Heroes of the Soviet Union and the Knights of the Order of Glory on stones of
+  yellowish tuff. It ends at the Tomb of the Unknown Soldier, whose remains were brought from Mozdok in 1970, and its flame.
+  Lake Arevik copies the outline of Lake Sevan and is up to 8.5 m deep; people swam in it until 1969 and hire boats on it today, by the Armenian and the Russian
+  article. Beside it are cafés and rides: the first carousel came in 1955-1956, the first Ferris wheel in 1967 and the second in 1989.
+  The restaurant Aragil was built to look like a stork over the city. By the Russian article it is closed and in a poor state.
+  The English and the Armenian article give the park 34 ha; Visit Yerevan says it once covered 110 ha. Visit Yerevan also names Vahan Khachikyan among the
+  sculptors of the memorial, without saying what he made.

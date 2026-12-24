@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kond
+ids: {wikidata: Q6428914}
+statements:
+  name: Kond
+  alias: [Կոնդ, Tepebashi, Tappebashi]
+  shape: area
+  location: {lat: 40.18222, lon: 44.50172}
+  outline: {osm: way/1177704856}
+  placed_in: Armenia > Yerevan
+  founded: {from: "16XX", source: "https://en.wikipedia.org/wiki/Kond", note: "one of the three first quarters of the city since then; the first mention is of 1655 by the Armenian article"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kond"
+  picture: "View of Kond.JPG"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kond"
+  - "https://hy.wikipedia.org/wiki/Կոնդ"
+  - "https://visityerevan.am/places/details/414/en/"
+  - "https://visityerevan.am/places/details/722/en/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/old-district-yerevan-kond"
+  - "https://yerevan.am/en/news/kondi-zargats-owme-ditarkvowm-e-petowt-yown-masnavor-nerdrogh-hamaynk-hamagortsakts-owt-yan-modelov/"
+unmodelled: []
+notes: |
+  A quarter of old Yerevan left on a hill in the middle of the new city. Its name means a long or rounded hill. Lanes a metre or so wide wind between low houses
+  of clay and stone that come down the slope like steps and share their yards, with old painted doors of wood.
+  In the seventeenth century it was one of the three quarters of the city. After 1915 many Armenians who had fled the genocide settled here, some of them in the
+  mosque of 1687; its main dome has fallen. Visit Yerevan says that people still live in it, and the English article counts five families, but says as well,
+  with the Armenian one, that it serves today as a museum and a place to taste wine. The Church of Saint John the Baptist stands at the north end.
+  It is a place people live in, free to walk.
+  Plans to rebuild it have come and gone since the 1980s, and new blocks of flats stand where old houses were pulled down. On 27 June 2026 the city told of a
+  new plan for 10 of its 16 hectares, to be carried out in phases with the people who live there, on the example of Plaka in Athens. It names four monuments of
+  national weight and eight of local weight in the quarter.

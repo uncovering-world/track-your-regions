@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sergei-parajanov-museum
+ids: {wikidata: Q7453721}
+statements:
+  name: Sergei Parajanov Museum
+  alias: [Սերգեյ Փարաջանովի թանգարան, Sergey Parajanov Museum]
+  shape: point
+  location: {lat: 40.17877, lon: 44.50012}
+  placed_in: Armenia > Yerevan
+  stood: {from: "1991", source: "https://parajanovmuseum.am/about-museum", note: "the works were begun by 1988, stopped by the earthquake of that December and taken up again in the spring of 1990"}
+  founded: {from: "1988", source: "https://hy.wikipedia.org/wiki/Սերգեյ_Փարաջանովի_թանգարան", note: "by decision of the government; opened in June 1991"}
+  maker: {value: Arshak Ghazaryan, role: architect, source: "https://visityerevan.am/places/details/701/en/"}
+  use: {value: museum, from: "1991-06", source: "https://hy.wikipedia.org/wiki/Սերգեյ_Փարաջանովի_թանգարան"}
+  commemorates: {value: Q311311, source: "https://parajanovmuseum.am/about-museum"}
+  access: {value: open, source: "https://parajanovmuseum.am/tickets", note: "daily 10:30-18:00, last entry 17:15. 1,500 dram (AMD); for people who live in Armenia children, students and pensioners pay 750 and children under 12 nothing; the last Saturday of the month is free for citizens. A guide costs 2,000 in Armenian and 5,000 in other tongues, by the museum's page of tickets read on 24 December 2026; another page of its site has 10:00-17:30"}
+  visible: something
+  address: "1 Parajanov Street, Yerevan"
+  website: "https://parajanovmuseum.am/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sergei_Parajanov_Museum"
+  picture: "Sergei Parajanov Museum.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://parajanovmuseum.am/about-museum"
+  - "https://parajanovmuseum.am/tickets"
+  - "https://en.wikipedia.org/wiki/Sergei_Parajanov_Museum"
+  - "https://hy.wikipedia.org/wiki/Սերգեյ_Փարաջանովի_թանգարան"
+  - "https://visityerevan.am/places/details/701/en/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/sergey-parajanov-museum"
+unmodelled: []
+notes: |
+  The museum of the film director and artist Sergei Parajanov (1924-1990). It shows less of his films than of what his hands made: collages, assemblages, dolls,
+  hats and drawings, some of them made in prison, with his own things from his house in Tbilisi and letters from Fellini and Tarkovsky.
+  The house was meant to be his home and his museum together. He chose the place himself, above the Hrazdan in the quarter of Dzoragyugh, but the earthquake of
+  1988 stopped the building, and he died in 1990, before it was finished. He never lived in it.
+  It has two floors, wooden balconies and an inner courtyard, after the old houses of the people. His friend Zaven Sargsyan founded it.
+  Hyur Service's page has it open 10:00-18:00, at 4 euros.

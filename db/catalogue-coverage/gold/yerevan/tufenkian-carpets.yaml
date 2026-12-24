@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tufenkian-carpets
+statements:
+  name: Tufenkian Carpets
+  alias: [Tufenkian Artisan Carpets]
+  shape: point
+  location: {value: {lat: 40.176485, lon: 44.516553}, source: "https://en.wikivoyage.org/wiki/Yerevan", note: "of the hotel at the same address, 48 Hanrapetutyan Street, which holds the showroom"}
+  placed_in: Armenia > Yerevan
+  stood: true
+  founded: {from: "2003", source: "https://www.homofaber.com/en/artisans/tufenkian-carpet-manufacturer-vqrt42", note: "the Armenian firm; 1994 by the English article on Armenian carpets. James Tufenkian began in Nepal in 1985"}
+  access: {value: open, source: "https://www.homofaber.com/en/artisans/tufenkian-carpet-manufacturer-vqrt42", note: "daily 9:30-19:30, by Homo Faber's page read on 24 December 2026"}
+  visible: something
+  address: "48 Hanrapetutyan Street, Yerevan"
+  picture: "Tufenkian Artisan Carpets (1).jpg"
+kinds:
+  shops: {}
+sources:
+  - "https://www.homofaber.com/en/artisans/tufenkian-carpet-manufacturer-vqrt42"
+  - "https://tufenkianheritage.com/"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://en.wikipedia.org/wiki/Armenian_carpet"
+unmodelled: []
+notes: |
+  The showroom of the carpet maker James Tufenkian, in the house of his hotel near Republic Square and the Vernissage. A part of the factory is joined to it: weavers show how a carpet is knotted and give lessons.
+  The carpets are made by hand of Tibetan and Armenian wool, in new patterns as well as old ones. Wikivoyage calls the firm more upscale than Megerian, and says that both will weave a name into
+  a carpet to order.
+  It has a shop of its own in another street by Wikivoyage, on Tumanyan near Abovyan; the maker's page at Homo Faber and the hotel give this one.
+  No page read says when the house was built or the shop opened.

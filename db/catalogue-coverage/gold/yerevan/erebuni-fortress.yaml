@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: erebuni-fortress
+ids: {wikidata: Q733610}
+statements:
+  name: Erebuni Fortress
+  alias: [Էրեբունի ամրոց, Arin Berd]
+  shape: area
+  location: {lat: 40.14065, lon: 44.53795}
+  outline: {osm: way/445380061}
+  placed_in: Armenia > Yerevan
+  stood: {from: "-0782", source: "https://visityerevan.am/places/details/407/en/", note: "the fifth year of King Argishti I, by his own inscription"}
+  construction:
+    - {until: "-0782", source: "https://visityerevan.am/places/details/407/en/", note: "the citadel; later kings of Urartu went on with it"}
+    - {from: "-04XX", until: "-03XX", source: "https://visityerevan.am/places/details/407/en/", note: "the temple that Visit Yerevan calls Hro, which took in the older temple of Susi; only its foundations are left"}
+  ruined: {source: "https://visityerevan.am/places/details/407/en/", note: "the town lived until the second half of the 4th century BC by Visit Yerevan, until the 1st century BC at least by the American University of Armenia's page"}
+  access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/erebuni-museum-fortress", note: "with the museum at its foot, Tuesday to Sunday 10:30-16:30, 4 euros, by Hyur Service's page read on 24 December 2026; one ticket is for both, by Eurasia Travel; Visit Yerevan has the museum open until 17:00 and a tour of both at 2,500 dram (AMD) in Armenian and 6,000 in other tongues"}
+  visible: something
+  address: "38 Erebuni Street, Yerevan"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Erebuni_Fortress"
+  picture: "Erebuni.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Erebuni_Fortress"
+  - "https://hy.wikipedia.org/wiki/Էրեբունի_ամրոց"
+  - "https://visityerevan.am/places/details/407/en/"
+  - "https://visityerevan.am/places/details/57/en/"
+  - "https://armeniahiddengems.aua.am/monument/erebuni/"
+  - "https://hyurservice.com/en/attractions-activities-armenia/erebuni-museum-fortress"
+  - "https://eurasia.travel/?p=46584"
+unmodelled: []
+notes: |
+  The place Yerevan began, and, scholars think, the source of its name: a fortress of the kingdom of Urartu on the hill of Arin Berd, some 60 m high, in the
+  south-east of the city.
+  King Argishti I founded it in 782 BC and settled 6,600 men here, soldiers by Visit Yerevan and prisoners of war by the English article. The stone that says so
+  was dug up in 1950 and is called the birth certificate of Yerevan.
+  On the hill are strong walls of basalt, tuff and raw brick, the rooms of a palace of 60 by 80 m, the temples of Khaldi and of Susi and the storerooms where
+  great jars stood in the ground.
+  Wall paintings of gods and holy beasts were found in them. The ramparts and some of the rooms were rebuilt in 1968 and in the 1980s.
+  A hall of thirty columns was built after Urartu had fallen, at the end of the 7th or in the first half of the 6th century BC, by the American University of
+  Armenia's page.
+  From the top there is a wide view over the Ararat plain. The finds are in the Erebuni Museum at the foot of the hill, a place of its own.

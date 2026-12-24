@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hrazdan-gorge
+statements:
+  name: Hrazdan Gorge
+  alias: [Հրազդանի կիրճ]
+  shape: line
+  placed_in: Armenia > Yerevan
+  length_km: {value: 15, source: "https://visityerevan.am/places/details/294/en/", note: "about, the part of the river that runs through Yerevan"}
+  access: open
+  visible: something
+  picture: "Hrazdan gorge, Yerevan 12.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://visityerevan.am/places/details/294/en/"
+  - "https://en.wikivoyage.org/wiki/Yerevan"
+  - "https://hy.wikipedia.org/wiki/Երևանի_մանկական_երկաթուղի"
+  - "https://absolutearmenia.com/hrazdan-gorge-yerevan/"
+  - "https://www.yerevan.am/en/news/hrazdani-kirchowm-ksteghtsvi-hangsti-bazmafownkts-ional-goti/"
+  - "https://armenpress.am/en/article/1246890"
+unmodelled: []
+notes: |
+  The deep valley of the river Hrazdan, which comes from Lake Sevan and runs through Yerevan below its houses. In Soviet times people spent their holidays
+  here; part of what was built then is still used and part stands empty.
+  The easy way down is a tunnel from the end of the park at Saryan Street: ten minutes on foot by Visit Yerevan, 460 m by Absolute Armenia, with graffiti on the
+  walls. It comes out by the Children's Railway. Another way is a stair on the right of Victory Bridge.
+  In the gorge are walking paths, an amusement park, the Hrazdan Stadium, an open-air sports ground the people call Bidzu Gyol, and restaurants that grill
+  meat and cook crayfish. A zip line about 870 m long passes under the Davtashen Bridge: 14,000 dram (AMD), 10:30-18:30 daily, by Absolute Armenia on 16 June 2025.
+  Three high bridges cross it: Davtashen, Kievyan and Victory Bridge. Before them people used the Red Bridge, of red tuff and 80 m long. Farther down, where Yerevan
+  Lake fills the valley, are the Yerevan-1 cave, the Early Bronze Age settlement of Shengavit and Karmir Blur, the Urartian city of Teishebaini.
+  In April 2026 the government gave 172 million dram for a place of rest in the Arabkir part, with an open-air cinema and a café.
