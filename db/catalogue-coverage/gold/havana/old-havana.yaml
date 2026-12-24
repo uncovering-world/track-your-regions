@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: old-havana
+ids: {wikidata: Q1165566}
+statements:
+  name: Old Havana
+  alias: [La Habana Vieja, Habana Vieja]
+  shape: area
+  location: {lat: 23.13594, lon: -82.35833}
+  placed_in: Cuba > Havana
+  part_of: {value: old-havana-and-its-fortification-system, role: component, source: "https://es.wikipedia.org/wiki/La_Habana_Vieja", note: "the first component of the property, 204-001"}
+  founded: {from: "1519-11-16", source: "https://en.wikipedia.org/wiki/Old_Havana", note: "the town on this harbour, by the Spaniards; the municipality of the name is of 1963 by the Spanish article"}
+  access: {value: open, source: "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/", note: "a quarter of public streets and squares. On 27 September 2026 OnCuba showed it nearly empty of visitors, with the hotels Manzana, Parque Central and Raquel, La Bodeguita del Medio and a restaurant shut; on 23 November 2026 Prensa Latina wrote that it remains the anchor of Cuban tourism, whatever the economic hardship"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Old_Havana"
+  picture: "Habana Vieja de noche.jpg"
+  outline: [{osm: relation/15747115}, {osm: relation/15747252}, {osm: relation/15747326}, {osm: relation/15747453}, {osm: relation/15746954}]
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Old_Havana"
+  - "https://es.wikipedia.org/wiki/La_Habana_Vieja"
+  - "https://de.wikipedia.org/wiki/La_Habana_Vieja"
+  - "https://www.excelenciascuba.com/generales/la-habana-vieja-44-anos-como-patrimonio-de-la-humanidad"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/"
+  - "https://www.14ymedio.com/cuba/gas-electricidad-cocinas-habana-vieja_1_1133237.html"
+  - "https://www.prensa-latina.cu/2026/11/23/la-habana-vieja-el-corazon-patrimonial-de-cuba/"
+unmodelled: []
+notes: |
+  The oldest part of Havana, on the west side of its harbour, laid out inside a wall whose pulling down began in 1863.
+  Five squares are its chief ones by the Spanish article, each made for a purpose of its own: de Armas, de San
+  Francisco, Vieja, del Cristo and de la Catedral.
+  The item is that of the municipality, 4.32 km2 by the Spanish article, with the Paseo del Prado as its western edge
+  by the English one. The historic centre is about half of it, 2.14 km2. 79,845 people lived in the
+  municipality in 2022, by the English article.
+  The French corsair Jacques de Sores burnt the town in 1555, and the fortresses and the wall came after that. Many
+  houses fell into ruin in the second half of the 20th century. The Office of the City Historian, which
+  Eusebio Leal directed, began to restore them in the 1990s.
+  The World Heritage property 204 also holds the forts across the harbour and along the shore, so it has a file of its
+  own, old-havana-and-its-fortification-system. What stands in the quarter states `within` this file.
+  On 14 November 2026 14ymedio found many restaurants and cafés of these streets shut, or selling only drinks and
+  sandwiches, for want of gas and power.

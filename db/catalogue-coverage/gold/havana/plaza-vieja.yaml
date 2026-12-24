@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-vieja
+ids: {wikidata: Q4499680}
+statements:
+  name: Plaza Vieja
+  alias: [Old Square, Plaza Nueva]
+  shape: area
+  location: {lat: 23.13608, lon: -82.35006}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/Plaza_Vieja_(La_Habana)"}
+  construction:
+    - {until: "1709", source: "https://www.ecured.cu/Plaza_Vieja_(Habana_Vieja)", note: "the first fountain, for the water of the market; a copy stands in its place today"}
+    - {until: "1835", source: "https://www.ecured.cu/Plaza_Vieja_(Habana_Vieja)", note: "the market hall, Mercado de la Reina Cristina, pulled down in 1908 for a park"}
+    - {until: "1952", source: "https://www.ecured.cu/Plaza_Vieja_(Habana_Vieja)", note: "an underground car park, taken out in the restoration that began in the 1980s; the English article has it built in the 1930s"}
+  maker:
+    - {value: Pedro Menéndez Márquez, role: designer, source: "https://www.ecured.cu/Plaza_Vieja_(Habana_Vieja)", note: "the fountain of 1709; the page writes Marques"}
+  stood: {from: "1559", source: "https://es.wikipedia.org/wiki/Plaza_Vieja_(La_Habana)", note: "let out in plots from 1577 or 1578 and taken back in 1587, by https://www.ecured.cu/Plaza_Vieja_(Habana_Vieja)"}
+  use:
+    - {value: market, from: "17XX", until: "1908", source: "https://www.ecured.cu/Plaza_Vieja_(Habana_Vieja)"}
+    - {value: park, from: "1908", until: "1952", source: "https://www.ecured.cu/Plaza_Vieja_(Habana_Vieja)"}
+    - {value: car park, from: "1952", until: "", source: "https://www.ecured.cu/Plaza_Vieja_(Habana_Vieja)", note: "until the restoration that began in the 1980s"}
+    - {value: public square, source: "https://es.wikipedia.org/wiki/Plaza_Vieja_(La_Habana)"}
+  access: {value: open, source: "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/", note: "a public square; OnCuba showed it with hardly anybody on it on 27 September 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Plaza_Vieja,_Havana"
+  picture: "Plaza Vieja in Havana.jpg"
+  outline: {osm: way/34966687}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://es.wikipedia.org/wiki/Plaza_Vieja_(La_Habana)"
+  - "https://en.wikipedia.org/wiki/Plaza_Vieja,_Havana"
+  - "https://www.ecured.cu/Plaza_Vieja_(Habana_Vieja)"
+  - "https://www.excelenciascuba.com/habana-500-culturales/las-esculturas-andantes-de-la-habana-vieja"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/"
+unmodelled: []
+notes: |
+  The square of the town's rich families, with no church and no fort on it. They watched its markets, feasts, bullfights
+  and executions from their balconies. Laid out as the Plaza Nueva, the new square, it became the old one in 1814,
+  when a new market opened on the Plaza del Cristo.
+  Its houses run from the 17th century to the early 20th. The best kept of the arcaded ones is that of the Counts of
+  Jaruco, of 1733-1737, where the writer known as the Condesa de Merlin was born. The Palacio Cueto and the
+  Cámara Oscura, on two of its corners, have files of their own.
+  Members of the beaten expedition of Narciso López were executed here in 1851. Bands of marble in the paving show where
+  the stalls of the market stood. The figure of a woman riding a cock is by Roberto Fabelo; no page read says when it was
+  put here.

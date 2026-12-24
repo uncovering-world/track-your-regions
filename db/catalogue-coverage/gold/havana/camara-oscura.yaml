@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: camara-oscura
+ids: {}
+statements:
+  name: Cámara Oscura
+  alias: [Camera Obscura Havana]
+  shape: point
+  location: {value: {lat: 23.1363895, lon: -82.3496753}, source: "https://en.wikivoyage.org/wiki/Havana"}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://habanacultural.ohc.cu/directorio/camara-oscura/", note: "on top of the Edificio Gómez Vila, on the Plaza Vieja"}
+  founded: {from: "2001-04", source: "https://cuba-explore.com/Attractions/Camara-Oscura", note: "a gift of the province of Cádiz"}
+  construction: {until: "1909", source: "https://cubadecentel.com/havanaENG/camara_oscura/camara_oscuraENG1.htm", note: "the Edificio Gómez Vila"}
+  maker: {value: Sinden Optical Company, role: builder, source: "https://cubadecentel.com/havanaENG/camara_oscura/camara_oscuraENG1.htm", note: "the camera"}
+  stood: {from: "1909", source: "https://cubadecentel.com/havanaENG/camara_oscura/camara_oscuraENG1.htm", note: "the building; the camera is of 2001"}
+  use:
+    - {value: Ministry of Foreign Trade, until: "", source: "https://cuba-explore.com/Attractions/Camara-Oscura", note: "the building; cubadecentel.com has it built for the ministry"}
+    - {value: camera obscura, from: "2001-04", source: "https://cuba-explore.com/Attractions/Camara-Oscura", note: "on the top floor"}
+  access: {value: open, source: "https://habanacultural.ohc.cu/directorio/camara-oscura/", note: "8:30-18:00, no days given; the price on the page is in convertible pesos, which are no longer used, 2 of them for foreigners and 2 Cuban pesos for Cubans over 12 (the Office's directory page, last changed on 24 November 2025). The last dated word is the Office's offer of Tuesdays in August 2026, a carriage ride with the bell tower of San Francisco and the camera, 5,000 Cuban pesos for a group of five. The programme for December 2026 lists it among the Office's houses"}
+  visible: something
+  address: "Edificio Gómez Vila, Mercaderes, esquina a Teniente Rey"
+  website: "https://habanacultural.ohc.cu/directorio/camara-oscura/"
+  picture: "Habana - Edificio Gomez Vila.jpg"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://habanacultural.ohc.cu/directorio/camara-oscura/"
+  - "https://cubadecentel.com/havanaENG/camara_oscura/camara_oscuraENG1.htm"
+  - "https://cuba-explore.com/Attractions/Camara-Oscura"
+  - "https://en.wikivoyage.org/wiki/Havana"
+  - "https://habanacultural.ohc.cu/storage/2026/07/Agosto-2026.-Programa-Cultural.pdf"
+  - "https://habanacultural.ohc.cu/storage/2026/12/Agenda-Cultural-Diciembre.pdf"
+unmodelled: []
+notes: |
+  Havana seen live and moving on a white dish in a dark room. A periscope on the roof, with two lenses and a mirror, turns
+  all the way round and reaches about five kilometres; the dish is 1.8 metres across. It is turned by a rope, and guides
+  explain what is seen. It works best on clear days.
+  Behind the room is a terrace with a view over the Plaza Vieja and the bay. The building, of seven storeys and 35
+  metres, is the tallest on the square.
+  No Wikidata item.

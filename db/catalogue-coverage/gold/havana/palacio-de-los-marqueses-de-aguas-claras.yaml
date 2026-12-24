@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palacio-de-los-marqueses-de-aguas-claras
+ids: {}
+statements:
+  name: Palacio de los Marqueses de Aguas Claras
+  alias: [Palacio del Marqués de Aguas Claras, Casa del Marqués de Aguas Claras]
+  shape: point
+  location: {value: {lat: 23.14088, lon: -82.35198}, source: "https://www.openstreetmap.org/node/5100015121", note: "the house on the map"}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/Plaza_de_la_Catedral_(La_Habana)", note: "on the Plaza de la Catedral"}
+  construction: {from: "1751", until: "1775", source: "https://cubadecentel.com/havanaENG/social_life/el_patio/el_patioENG1.htm", note: "for Sebastián Peñalver, by https://www.encirclephotos.com/image/palacio-del-marques-de-aguas-claras-in-havana-cuba/"}
+  stood: {from: "1775", source: "https://cubadecentel.com/havanaENG/social_life/el_patio/el_patioENG1.htm"}
+  use:
+    - {value: residence, until: "", source: "https://www.encirclephotos.com/image/palacio-del-marques-de-aguas-claras-in-havana-cuba/", note: "of Sebastián Peñalver, later of Antonio Ponce de León, first Marqués de Aguas Claras"}
+    - {value: restaurant, source: "https://cubadecentel.com/havanaENG/social_life/el_patio/el_patioENG1.htm", note: "El Patio, with a café under the arcade; no page read gives the year it opened"}
+  visible: something
+  address: "San Ignacio 54, esquina a Empedrado"
+  picture: "Casa del marqués de Aguas Claras.JPG"
+kinds:
+  architecture: {}
+sources:
+  - "https://www.openstreetmap.org/node/5100015121"
+  - "https://cubadecentel.com/havanaENG/social_life/el_patio/el_patioENG1.htm"
+  - "https://www.encirclephotos.com/image/palacio-del-marques-de-aguas-claras-in-havana-cuba/"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/el-patio"
+  - "https://es.wikipedia.org/wiki/Plaza_de_la_Catedral_(La_Habana)"
+unmodelled: []
+notes: |
+  The town palace on the west side of the Plaza de la Catedral, with a wide portico behind an arcade of Doric columns,
+  and balconies with stained glass over it. Inside, galleries run round a courtyard with a fountain, palms and, by
+  the guide Cuba de Central, tortoises.
+  Three guides have the house as the restaurant El Patio, with a café under the arcade, tables in the courtyard and a band
+  playing.
+  Whether El Patio is open in December 2026 is not known: the pages that list it bear no date. The front and its arcade
+  are seen from the square.
+  No Wikidata item. No page read gives its architect.

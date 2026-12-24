@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-arte-colonial
+ids: {wikidata: Q132187087}
+statements:
+  name: Museo de Arte Colonial
+  alias: [Museum of Colonial Art, Casa Bayona, Palacio de los Condes de Casa Bayona]
+  shape: point
+  location: {lat: 23.14089, lon: -82.35164}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Colonial_de_La_Habana", note: "opposite the cathedral, on the Plaza de la Catedral"}
+  construction: {until: "1720", source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Colonial_de_La_Habana", note: "for Luis Chacón, then governor of Cuba"}
+  stood: {from: "1720", source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Colonial_de_La_Habana"}
+  founded: {from: "1969", source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Colonial_de_La_Habana", note: "the museum"}
+  use:
+    - {value: residence, from: "1726", source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Colonial_de_La_Habana", until: "", note: "of Luis Chacón and his heirs; his grandson was the first Count of Casa Bayona"}
+    - {value: religious house of the Jesuits, until: "", source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Colonial_de_La_Habana", note: "for a short time, before the house was fought over between the Dominicans and the count's heirs; no year is given"}
+    - {value: offices of the newspaper La Discusión, until: "", source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Colonial_de_La_Habana", note: "no year is given"}
+    - {value: seat of the Arechabala liquor firm, until: "", source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Colonial_de_La_Habana", note: "no year is given"}
+    - {value: college of notaries, from: "1931", until: "", source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Colonial_de_La_Habana", note: "the Colegio de Escribanos, for which the architect Enrique Gil Castellanos altered the house in that year"}
+    - {value: museum, from: "1969", source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Colonial_de_La_Habana"}
+  access: {value: open, source: "https://habanacultural.ohc.cu/directorio/museo-de-arte-colonial-casa-del-marques-de-arcos-palacio-de-lombillo/", note: "Tuesday to Sunday 9:30-15:00; 50 Cuban pesos for Cubans, 600 for foreigners, with a guide 80 and 960 (the Office's directory page, last changed on 25 November 2025). The Office's programme for December 2026 announced an open rehearsal in its theatre on the 12th and 13th and a reading club on the 19th, to close a show open since 1 August"}
+  visible: something
+  website: "https://habanacultural.ohc.cu/directorio/museo-de-arte-colonial-casa-del-marques-de-arcos-palacio-de-lombillo/"
+  address: "San Ignacio 61, entre Empedrado y O'Reilly"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Museo_de_Arte_Colonial_de_La_Habana"
+  picture: "Museu de Arte Colonial (525533741).jpg"
+kinds:
+  art-museums: {}
+  historic-houses: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Museo_de_Arte_Colonial_de_La_Habana"
+  - "https://es.wikipedia.org/wiki/Plaza_de_la_Catedral_(La_Habana)"
+  - "https://habanacultural.ohc.cu/directorio/museo-de-arte-colonial-casa-del-marques-de-arcos-palacio-de-lombillo/"
+  - "https://habanacultural.ohc.cu/storage/2026/12/Agenda-Cultural-Diciembre.pdf"
+unmodelled: []
+notes: |
+  Furniture, china, glass and ornaments of the 18th and 19th centuries in the rooms of a governor's house of 1720, set
+  round a courtyard: eight of its nine rooms are laid out to show how people lived in the colony. There is
+  a quitrín, the light carriage of the time.
+  The Spanish article calls the house the oldest still standing in Havana, and one of the oldest in another sentence.
+  It is two storeys of plain shell stone under a tiled roof. It was put back to its old look for the museum in 1969.
+  An old tale made it the seat of the Inquisition, which the article calls a mistake.
+  The Office of the City Historian runs it, and shows a part of the collection, among it Cuban tableware, in the
+  Palacio de Lombillo on the same square.
+  The point is that of the square, since the item gives no other.

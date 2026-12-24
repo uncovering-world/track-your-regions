@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-del-cristo
+ids: {}
+statements:
+  name: Plaza del Cristo
+  alias: [Parque del Cristo, Plaza Nueva, Plaza de las Lavanderas]
+  shape: area
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://oncubanews.com/cuba/la-plaza-del-cristo-en-el-corazon-de-la-habana/"}
+  construction: {until: "1975", source: "https://www.ecured.cu/Plaza_del_Cristo", note: "laid out anew: a paved space at the side door of the church, and the monument to Plácido moved"}
+  stood: {from: "1640", source: "https://www.ecured.cu/Plaza_del_Cristo"}
+  use:
+    - {value: market, from: "1814", until: "1850~", source: "https://www.ecured.cu/Plaza_Vieja_(Habana_Vieja)", note: "trade began on the square at the end of the 18th century and ended about the middle of the 19th, by https://www.ecured.cu/Iglesia_del_Santo_Cristo_del_Buen_Viaje_(La_Habana)"}
+    - {value: public square, source: "https://www.ecured.cu/Plaza_del_Cristo"}
+  access: {value: open, source: "https://habanacultural.ohc.cu/storage/2026/05/cartelera-junio.pdf", note: "a public square; the Office's programme for June 2026 announced a concert on it for the 2nd"}
+  visible: something
+  address: "Between Villegas, Teniente Rey, Bernaza and Lamparilla"
+  picture: "Iglesia Santo Cristo del Buen Viaje, Havana 2024.jpg"
+  outline: {osm: way/23870838}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://www.ecured.cu/Plaza_del_Cristo"
+  - "https://www.ecured.cu/Iglesia_del_Santo_Cristo_del_Buen_Viaje_(La_Habana)"
+  - "https://www.ecured.cu/Plaza_Vieja_(Habana_Vieja)"
+  - "https://oncubanews.com/cuba/la-plaza-del-cristo-en-el-corazon-de-la-habana/"
+  - "https://habanacultural.ohc.cu/storage/2026/05/cartelera-junio.pdf"
+unmodelled: []
+notes: |
+  A square of the old town where the people of the quarter still meet, with trees, bars and restaurants round it; OnCuba
+  called it in January 2022 perhaps the most Havanan of the squares, and not the most touristic.
+  It grew before the hermitage where the Way of the Cross from the church of San Francisco ended. Later it was named
+  after the washerwomen, many of them African, who met here before Mass.
+  On it stands the church of the Santo Cristo del Buen Viaje, where sailors came to ask for a safe voyage or give thanks.
+  A hermitage of 1640, it was rebuilt in 1693 and has a front of the 18th century with two plain towers; the side aisles
+  were added in 1932. The monument to the poet Plácido is by Teodoro Ramos Blanco; no page read gives its year.
+  No Wikidata item, and no page read gives a point.

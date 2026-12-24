@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: estatua-del-caballero-de-paris
+ids: {wikidata: Q66125177}
+statements:
+  name: Estatua del Caballero de París
+  alias: [El Caballero de París]
+  shape: point
+  location: {lat: 23.13719, lon: -82.34875}
+  placed_in: Cuba > Havana
+  within: {value: plaza-de-san-francisco, source: "https://www.excelenciascuba.com/habana-500-culturales/las-esculturas-andantes-de-la-habana-vieja", note: "on the pavement before the Basílica Menor"}
+  maker: {value: José Villa Soberón, role: artist, source: "https://bohemia.cu/entre-lo-real-y-lo-mitico-la-historia-del-caballero-de-paris/", note: "the idea and the first sketch were Eusebio Leal's"}
+  stood: true
+  commemorates: {value: Q6293269, source: "https://www.cibercuba.com/lecturas/2019-03-21-u199370-e199370-s27315-caballero-paris-hidalgo-leal-habana", note: "José María López Lledín, called the Caballero de París"}
+  access: {value: open, source: "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/", note: "on the pavement of a public square, which OnCuba pictured on 27 September 2026; no page of 2025 or 2026 read tells of the statue itself"}
+  visible: something
+  picture: "Caballero de Paris Statue, Havana, Cuba.jpg"
+kinds:
+  public-art: {type: sculpture}
+  monuments-and-memorials: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q66125177"
+  - "https://bohemia.cu/entre-lo-real-y-lo-mitico-la-historia-del-caballero-de-paris/"
+  - "https://www.excelenciascuba.com/habana-500-culturales/las-esculturas-andantes-de-la-habana-vieja"
+  - "https://www.cibercuba.com/lecturas/2019-03-21-u199370-e199370-s27315-caballero-paris-hidalgo-leal-habana"
+  - "https://www.cubahora.cu/sociedad/las-cuerdas-locuras-del-caballero-de-paris"
+  - "https://www.ecured.cu/El_Caballero_de_París"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/"
+unmodelled: []
+notes: |
+  A life-size bronze of a man walking, papers under his arm. Some say that touching his finger or his beard brings luck.
+  No page read says when it was put up. It was there by 8 March 2002, when Bohemia printed a photograph of it; Wikidata
+  has 2001 and names no source.
+  José María López Lledín came from Spain in 1913, worked in Havana's hotels, and was jailed for something that every version
+  of the story holds he had not done. He then walked the streets for decades in a black cape, telling people that he
+  was a musketeer and a knight, and never begged. In December 1977 he was taken into the psychiatric hospital of
+  Mazorra, where he died in July 1985. Eusebio Leal had his remains moved
+  to the convent behind the statue.

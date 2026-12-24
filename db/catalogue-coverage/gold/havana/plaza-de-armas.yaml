@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-de-armas
+ids: {wikidata: Q11942010}
+statements:
+  name: Plaza de Armas
+  alias: [Parque Céspedes, Plaza de la Iglesia]
+  shape: area
+  location: {lat: 23.14016, lon: -82.34952}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/Plaza_de_Armas_(La_Habana)"}
+  stood: {from: "152X", source: "https://en.wikipedia.org/wiki/Plaza_de_Armas_(Havana)", note: "laid out in the early 1520s; the Spanish and the German article take it back to the founding of the town in 1519"}
+  commemorates: {value: Q452070, source: "https://es.wikipedia.org/wiki/Plaza_de_Armas_(La_Habana)", note: "Carlos Manuel de Céspedes, by the monument in its middle"}
+  access: {value: open, source: "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/", note: "a public square; OnCuba pictured it on 27 September 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Plaza_de_Armas_(Havana)"
+  picture: "Plaza de Armas - panoramio (1).jpg"
+  outline: {osm: way/291229411}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://es.wikipedia.org/wiki/Plaza_de_Armas_(La_Habana)"
+  - "https://en.wikipedia.org/wiki/Plaza_de_Armas_(Havana)"
+  - "https://de.wikipedia.org/wiki/Plaza_de_Armas_(Havanna)"
+  - "https://es.wikivoyage.org/wiki/La_Habana"
+  - "https://oncubanews.com/cultura/plaza-de-armas-tomada-por-los-libros"
+  - "https://www.cibercuba.com/lecturas/la-plaza-de-armas"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/"
+unmodelled: []
+notes: |
+  The oldest square of Havana, a garden with paths by the harbour. Round it stand the seats of the colony's power: the
+  Castillo de la Real Fuerza and the Palacio del Segundo Cabo on the north, the Palacio de los Capitanes Generales on
+  the west, El Templete at the north-east corner, and the Hotel Santa Isabel, once the house of the Counts of
+  Santovenia, on the east.
+  It was the square of the church until troops took it for their drill, by the 1580s in the English article and at the
+  end of the 16th century in the Spanish one. The church was destroyed in 1741 by the explosion of the ship Invencible,
+  says the German article, or by a naval bombardment, says the Spanish one; the English one has it pulled down in 1777
+  to make way for the governor's palace.
+  The monument to Carlos Manuel de Céspedes, by Sergio López Mesa, has stood in the middle since 27 February 1955 by
+  CiberCuba, and since 1935 by OnCuba. A statue of Ferdinand VII of Spain stood there before.
+  Second-hand books were sold from shelves round the garden until 2017; plaza-de-armas-book-market says where they are.

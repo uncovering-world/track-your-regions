@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-del-chocolate
+ids: {}
+statements:
+  name: Museo del Chocolate
+  alias: [Casa del Chocolate, Casa de la Cruz Verde]
+  shape: point
+  location: {value: {lat: 23.13751, lon: -82.34954}, source: "https://www.openstreetmap.org/node/343277613", note: "the shop on the map"}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://www.ecured.cu/Museo_del_Chocolate"}
+  founded: {from: "2003-11", source: "https://www.ecured.cu/Museo_del_Chocolate"}
+  stood:
+    - {from: "17XX", until: "", source: "https://www.ecured.cu/Museo_del_Chocolate", reason: demolished, note: "pulled down for the decay of its upper floor, some time after the 1970s; the page gives no year"}
+    - {from: "2003~", source: "https://www.ecured.cu/Museo_del_Chocolate", note: "built again for the museum, which opened in November 2003; the page gives no year for the building"}
+  use:
+    - {value: residence, from: "17XX", until: "", source: "https://www.ecured.cu/Museo_del_Chocolate", note: "owned by the Counts of Lagunillas until 1843"}
+    - {value: grocery, until: "197X", source: "https://www.ecured.cu/Museo_del_Chocolate"}
+    - {value: museum of chocolate and chocolate house, from: "2003-11", source: "https://www.ecured.cu/Museo_del_Chocolate"}
+  access: {value: open, source: "https://habanacultural.ohc.cu/directorio/museo-del-chocolate/", note: "daily 9:00-21:00 (the Office's directory page, last changed on 25 November 2025). The Office's programme for December 2026 lists it among its houses; no other page of 2025 or 2026 read says whether it is open"}
+  visible: something
+  address: "Mercaderes, esquina a Amargura"
+  website: "https://habanacultural.ohc.cu/directorio/museo-del-chocolate/"
+  picture: "«Museo del Chocolate» - Mmmm... - panoramio.jpg"
+kinds:
+  historic-hotels-and-restaurants: {}
+  specialty-museums: {}
+sources:
+  - "https://www.openstreetmap.org/node/343277613"
+  - "https://www.ecured.cu/Museo_del_Chocolate"
+  - "https://habanacultural.ohc.cu/directorio/museo-del-chocolate/"
+  - "https://habanacultural.ohc.cu/storage/2026/12/Agenda-Cultural-Diciembre.pdf"
+unmodelled: []
+notes: |
+  Chocolate drunk among cups, moulds and posters that tell its history. By EcuRed it is made in the old way or as the
+  Aztecs had it, with nutmeg and allspice, and sweets were made before visitors on Tuesdays and Fridays at eleven.
+  The museum was opened with the help of the chocolate museum in Brussels and its director Jo Draps.
+  The house is the Casa de la Cruz Verde. The green cross of cedar on its corner, put up in 1740, marked a station of the
+  Way of the Cross that went up the Calle Amargura, and is the last of those crosses left in Havana.
+  No Wikidata item, and no page read gives a point.

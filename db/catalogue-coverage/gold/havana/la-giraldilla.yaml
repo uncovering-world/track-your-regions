@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: la-giraldilla
+ids: {wikidata: Q3107570}
+statements:
+  name: La Giraldilla
+  made: {from: "1630", until: "1634", source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana", note: "set on the tower in 1633, by https://diariodecuba.com/cultura/1668946554_43578.html"}
+  maker: {value: Jerónimo Martínez Pinzón, role: artist, source: "https://oncubanews.com/cuba/la-fuerza-de-la-habana", note: "a sculptor and bronze caster; by EcuRed he was of Havana, and his name is on the medallion on her chest. EcuRed and Diario de Cuba call him Martín Pinzón"}
+  held_at:
+    - {value: castillo-de-la-real-fuerza, from: "2008", source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana", note: "in the museum inside; seen there in January 2022 by OnCuba and in November 2022 by Diario de Cuba"}
+    - {value: palacio-de-los-capitanes-generales, until: "2008", source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana", note: "in the Museo de la Ciudad; the year it came is not given"}
+    - {value: museo-nacional-de-bellas-artes, from: "1960~", until: "", source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana", note: "before the Museo de la Ciudad; no years are given"}
+    - {value: castillo-de-la-real-fuerza, from: "1633", until: "1960~", source: "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana", note: "on the tower; the hurricane of 20 October 1926 threw it down, and it was put back"}
+  iconic: true
+  work_type: sculpture
+  picture: "Giradilla (cropped).jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza_de_La_Habana"
+  - "https://en.wikipedia.org/wiki/Castillo_de_la_Real_Fuerza"
+  - "https://www.ecured.cu/La_Giraldilla"
+  - "https://oncubanews.com/cuba/la-fuerza-de-la-habana"
+  - "https://diariodecuba.com/cultura/1668946554_43578.html"
+unmodelled: []
+notes: |
+  The bronze weathervane of a crowned woman, 1.1 metres high, that has become the sign of Havana. She held a palm, of
+  which the stem is left, and a staff with the cross of Calatrava, the order of the governor Juan de Bitrián y Viamonte,
+  who had her made. She is named after the figure on the Giralda in Seville.
+  Two are to be seen in one place. What turns on the tower of the Castillo de la Real Fuerza is a copy by the
+  sculptor Hipólito Nodarse, there since about 1960. The first one, which this file is about and the picture shows, stands
+  in the museum inside the castle. The English article and EcuRed each say so in one place, and in another still have it
+  in the Museo de la Ciudad.
+  Legend makes her Isabel de Bobadilla, looking out for her husband Hernando de Soto; the Spanish article finds no proof
+  of it, since tower and statue are of long after. Diario de Cuba reads her as the triumph over pirates who beset
+  Havana in 1631, and calls her the first bronze sculpture made in Cuba.
+  She is on the label of the rum Havana Club and the emblem of the baseball team Industriales.

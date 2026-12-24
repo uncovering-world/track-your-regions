@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: calle-obispo
+ids: {wikidata: Q27970704}
+statements:
+  name: Calle Obispo
+  alias: [Obispo, Obispo Street, Bishop Street]
+  shape: line
+  location: {lat: 23.1387, lon: -82.353}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/Calle_Obispo_(La_Habana)"}
+  stood: {from: "15XX", source: "https://www.ecured.cu/Calle_Obispo", note: "laid out soon after the town was founded, about 1519"}
+  access: {value: open, source: "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/", note: "a public street, most of it for walkers; on 27 September 2026 OnCuba showed it almost without visitors"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Obispo_Street_(Havana)"
+  picture: "Calle Obispo vista desde la calle Cuba, enero de 2017.jpg"
+  line: [{osm: way/23870914}, {osm: way/415391132}]
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://es.wikipedia.org/wiki/Calle_Obispo_(La_Habana)"
+  - "https://en.wikipedia.org/wiki/Obispo_Street_(Havana)"
+  - "https://www.ecured.cu/Calle_Obispo"
+  - "https://diariodecuba.com/cultura/1741521755_60234.html"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/"
+unmodelled: []
+notes: |
+  The shopping street of the old town, eleven blocks from the Calle Monserrate, where El Floridita stands, to the
+  harbour, past the Plaza de Armas. It was laid out narrow to keep off the sun.
+  It is counted to have had 47 names, San Juan, Weyler and Pi y Margall among them. Obispo, bishop, came back for good in
+  1936; the Spanish article derives it from the bishop's palace close by, EcuRed from two bishops who lived in the street.
+  Its bookshops came to ten in the first half of the 20th century, La Moderna Poesía among them. A photographer's studio
+  of January 1841 is said to have been the first in Latin America. Julio Antonio Mella, the student leader and communist,
+  was born in the street in 1903.
+  Along it are the Hotel Ambos Mundos, the Farmacia Taquechel and the Museo de la Orfebrería.

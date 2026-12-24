@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-la-orfebreria
+ids: {}
+statements:
+  name: Museo de la Orfebrería
+  alias: [Casa de la Orfebrería, "Goldsmith's Museum", Silverwork Museum]
+  shape: point
+  location: {value: {lat: 23.13957, lon: -82.35013}, source: "https://www.openstreetmap.org/node/3582167593", note: "the museum on the map"}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://www.ecured.cu/Museo_de_la_Orfebrería"}
+  founded: {from: "1996", source: "https://www.ecured.cu/Museo_de_la_Orfebrería"}
+  stood: {from: "19XX", source: "https://www.ecured.cu/Museo_de_la_Orfebrería", note: "the present building is of the first quarter of the 20th century; https://cubadecentel.com/havanaENG/museo_de_la_orfebreria/museo_de_la_orfebreriaENG1.htm says it was built in 1707"}
+  use:
+    - {value: home and workshop of the silversmith Gregorio Tabares, from: "1707", until: "", source: "https://www.ecured.cu/Museo_de_la_Orfebrería", note: "in the house that stood here before"}
+    - {value: minting workshop, from: "1959", until: "", source: "https://cubadecentel.com/havanaENG/museo_de_la_orfebreria/museo_de_la_orfebreriaENG1.htm", note: "after 1959, by EcuRed"}
+    - {value: museum of gold and silver work, from: "1996", source: "https://www.ecured.cu/Museo_de_la_Orfebrería"}
+  access: {value: open, source: "https://habanacultural.ohc.cu/directorio/museo-de-la-orfebreria/", note: "Tuesday to Saturday 9:00-15:00 (the Office's directory page, last changed on 25 November 2025). The Office announced a visit here for 10 July and a workshop on clocks for 9 July and 6 August 2026, and lists the museum in its programme for December 2026"}
+  visible: something
+  address: "Obispo 113, entre Mercaderes y Oficios"
+  website: "https://habanacultural.ohc.cu/directorio/museo-de-la-orfebreria/"
+  picture: {rule: "The front of the museum at Obispo 113, or its silver", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://www.openstreetmap.org/node/3582167593"
+  - "https://www.ecured.cu/Museo_de_la_Orfebrería"
+  - "https://cubadecentel.com/havanaENG/museo_de_la_orfebreria/museo_de_la_orfebreriaENG1.htm"
+  - "https://habanacultural.ohc.cu/directorio/museo-de-la-orfebreria/"
+  - "https://habanacultural.ohc.cu/cartelera/rutas-y-andares-2026/"
+  - "https://habanacultural.ohc.cu/storage/2026/12/Agenda-Cultural-Diciembre.pdf"
+unmodelled: []
+notes: |
+  Gold and silver work on two floors: jewels, clocks, ashtrays, writing sets, coins, table silver, church pieces, canes and
+  arms, most of the 19th century and the first quarter of the 20th. Much of it was made in Havana, by the brothers
+  Misa Besada among others. EcuRed counts the wall paintings among the chief values of the house.
+  The town's silversmiths had their guild from 1665. Founded anew in 1997, the Congregación de Plateros San Eloy has its
+  seat here. No Wikidata item, and no page read gives a point.

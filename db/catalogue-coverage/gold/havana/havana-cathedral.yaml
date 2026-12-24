@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: havana-cathedral
+ids: {wikidata: Q15043487}
+statements:
+  name: Havana Cathedral
+  alias: [Catedral de San Cristóbal de La Habana, Catedral de La Habana]
+  shape: point
+  location: {lat: 23.14138, lon: -82.35192}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/Catedral_de_La_Habana", note: "on the Plaza de la Catedral"}
+  construction:
+    - {from: "1748", until: "1767", source: "https://es.wikipedia.org/wiki/Catedral_de_La_Habana", note: "the church of the Jesuits, from the first stone to their expulsion: the main walls and part of the front and the towers"}
+    - {until: "1777", source: "https://es.wikipedia.org/wiki/Catedral_de_La_Habana", note: "the front made over, the roofs and the towers finished. The year the work was taken up again is not given; the move of the parish church here was decided in 1772"}
+    - {from: "1946", until: "1950", source: "https://es.wikipedia.org/wiki/Catedral_de_La_Habana", note: "new roofs of stone, the dome raised, the inside laid out anew"}
+  maker:
+    - {value: Pedro de Medina, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_de_La_Habana", note: "of Cádiz; the changes of the front, before 1777"}
+    - {value: Cristóbal Martínez Márquez, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_de_La_Habana", note: "the rebuilding of 1946-1950"}
+    - {value: Giuseppe Perovani, role: artist, source: "https://es.wikipedia.org/wiki/Catedral_de_La_Habana", note: "the three wall paintings of the sanctuary, begun under Bishop Espada (1802-1832)"}
+    - {value: Jean-Baptiste Vermay, role: artist, source: "https://es.wikipedia.org/wiki/Catedral_de_La_Habana", note: "finished them"}
+  use:
+    - {value: parish church, from: "1777", until: "1787", source: "https://es.wikipedia.org/wiki/Catedral_de_La_Habana", note: "the chief one of the city"}
+    - {value: cathedral, from: "1787", source: "https://es.wikipedia.org/wiki/Catedral_de_La_Habana", note: "the year the pope confirmed the diocese; the seat of an archbishop since January 1925. The German article has the first bishop named in 1789"}
+  stood: {from: "1777", source: "https://es.wikipedia.org/wiki/Catedral_de_La_Habana", note: "consecrated in 1782 by the English and the German article"}
+  dedicated_to: {value: Q185606, source: "https://es.wikipedia.org/wiki/Catedral_de_La_Habana", note: "the Immaculate Conception; the name of Saint Christopher is the diocese's"}
+  access: {value: open, source: "https://habanacultural.ohc.cu/storage/2026/12/Agenda-Cultural-Diciembre.pdf", note: "a church in use; the Office of the City Historian's programme for December 2026 announced in it, on the 11th, the 30th anniversary of the Misa Cubana. No page read gives hours, a price or a rule of dress, or says whether people of other faiths may enter"}
+  visible: something
+  address: "Empedrado 156"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Havana_Cathedral"
+  picture: "La Havane cathedrale face.JPG"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://es.wikipedia.org/wiki/Catedral_de_La_Habana"
+  - "https://en.wikipedia.org/wiki/Havana_Cathedral"
+  - "https://de.wikipedia.org/wiki/Kathedrale_von_Havanna"
+  - "https://habanacultural.ohc.cu/directorio/13716/"
+  - "https://www.14ymedio.com/cartelera/catedral-habana-celebra-restauracion-arte_1_1131648.html"
+  - "https://habanacultural.ohc.cu/storage/2026/12/Agenda-Cultural-Diciembre.pdf"
+unmodelled:
+  - fact: "The first design of Havana Cathedral is by an unknown hand; the Jesuit José Javier Alaña has been suggested"
+    class: attributed-maker
+    missing: "a maker held as possible, apart from one known for certain"
+  - fact: "The great round window of Havana Cathedral is to be out for four or five months while it is restored, with an artwork by Aluan Argüelles in its place, by 14ymedio of 7 October 2026; it is to be ready by April 2027"
+    class: part-state
+    missing: "a part of a place under repair while the rest is open"
+notes: |
+  The Baroque church that closes the Plaza de la Catedral, with a front of curves and two bell towers of unequal
+  height. The fossils of sea animals and plants show in the stone of its walls. The Jesuits began it, the order
+  was driven out of Spain's lands before it was done, and it was finished as the parish church.
+  The nave is sober beside the front: Bishop Espada had the Baroque altars replaced by Neoclassical ones in the early
+  19th century. The remains held to be those of Christopher Columbus lay here from January 1796 to December 1898, when
+  they went to Seville. The chapel of Our Lady of Loreto, blessed in 1755, has a door of its own on San Ignacio.
+  The Spanish article's infobox has the building begin in 1689, which nothing in its text bears out. The Office of the
+  City Historian's directory names Francesco Borromini as the architect; no other page read does.
+  A carved Saint Christopher, the city's patron, is of 1632, by Martín de Andújar Cantos of Seville. The inside was
+  set in order again for the pope's visit of 1998 under the architect Carlos Morel.
+  The church has been a National Monument since 1934. John Paul II came on 25 January 1998 and Francis on 20 September 2015.
+  The work on the round window, whose glass lacks several panes, was told of on 7 October 2026. The Cuba Foundation
+  pays for it, for the 250th year of the church in 2027.

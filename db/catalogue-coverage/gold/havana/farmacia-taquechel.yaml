@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: farmacia-taquechel
+ids: {}
+statements:
+  name: Farmacia Taquechel
+  alias: [Museo Farmacia Taquechel, Farmacia y Droguería Taquechel]
+  shape: point
+  location: {value: {lat: 23.13939, lon: -82.35079}, source: "https://www.openstreetmap.org/node/4182390246", note: "the museum on the map"}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://www.ecured.cu/Museo_Farmacia_Taquechel"}
+  founded: {from: "1898", source: "https://www.ecured.cu/Museo_Farmacia_Taquechel", note: "the pharmacy, by Dr Francisco Taquechel Mirabal; the museum opened in 1996"}
+  stood: true
+  use:
+    - {value: residence, until: "1898", source: "https://www.ecured.cu/Museo_Farmacia_Taquechel", note: "another page has a Santo Domingo pharmacy here in the 1870s: https://cubadecentel.com/havanaENG/farmacia_taquechel/farmacia_taquechelENG1.htm"}
+    - {value: pharmacy, from: "1898", source: "https://www.ecured.cu/Museo_Farmacia_Taquechel", note: "restored in 1996; it sells homeopathic and natural medicines"}
+    - {value: museum of pharmacy, from: "1996", source: "https://www.ecured.cu/Museo_Farmacia_Taquechel"}
+  access: {value: open, source: "https://habanacultural.ohc.cu/directorio/farmacia-taquechel/", note: "Monday to Friday 9:00-17:00, Saturday 10:00-13:00 (the Office's directory page, last changed on 24 November 2025). The Office's programme for December 2026 lists it among its houses"}
+  visible: something
+  address: "Obispo 155, entre Mercaderes y San Ignacio"
+  website: "https://habanacultural.ohc.cu/directorio/farmacia-taquechel/"
+  picture: "Farmàcia Taquechel.JPG"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://www.openstreetmap.org/node/4182390246"
+  - "https://www.ecured.cu/Museo_Farmacia_Taquechel"
+  - "https://cubadecentel.com/havanaENG/farmacia_taquechel/farmacia_taquechelENG1.htm"
+  - "https://habanacultural.ohc.cu/directorio/farmacia-taquechel/"
+  - "https://habanacultural.ohc.cu/storage/2026/12/Agenda-Cultural-Diciembre.pdf"
+unmodelled: []
+notes: |
+  A chemist's shop that is a museum and still sells medicines. Cedar and mahogany shelves up to the ceiling hold a large
+  set of French porcelain jars of the 19th century, with tools of the pharmacy and its laboratory; some of what is shown
+  was dug up in the old town.
+  It is in a colonial house, and no page read says when that was built. The Office of the City Historian (Oficina del
+  Historiador) restored it. No Wikidata item, and no page read gives a point.

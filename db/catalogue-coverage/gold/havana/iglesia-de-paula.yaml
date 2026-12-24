@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: iglesia-de-paula
+ids: {wikidata: Q5910227}
+statements:
+  name: Iglesia de San Francisco de Paula
+  alias: [Iglesia de Paula, Church of Paula]
+  shape: point
+  location: {lat: 23.13103, lon: -82.34878}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://en.wikipedia.org/wiki/Church_of_San_Francisco_de_Paula,_Havana"}
+  construction:
+    - {from: "1668", until: "", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_de_Paula_(La_Habana)", note: "the first church, destroyed by a hurricane in 1730; the year it was finished is not known"}
+    - {until: "1745", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_de_Paula_(La_Habana)", note: "the present one"}
+  stood:
+    - {from: "16XX", until: "1730", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_de_Paula_(La_Habana)", reason: destroyed, note: "the first church, destroyed by a hurricane"}
+    - {from: "1745", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_de_Paula_(La_Habana)", note: "the present one"}
+  use:
+    - {value: "church of a women's hospital", from: "1745", until: "1907", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_de_Paula_(La_Habana)"}
+    - {value: warehouse, until: "", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_de_Paula_(La_Habana)", note: "between the sale of 1907 and the repair of 1946; no years are given"}
+    - {value: institute of folklore research, until: "", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_de_Paula_(La_Habana)", note: "after the repair of 1946"}
+    - {value: music centre, until: "", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_de_Paula_(La_Habana)", note: "the Centro de la Música, after the institute"}
+    - {value: concert hall, from: "2000", source: "https://habanacultural.ohc.cu/directorio/iglesia-de-paula/", note: "for early music"}
+  not_in_worship: {from: "1907", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_de_Paula_(La_Habana)"}
+  dedicated_to: {value: Q315640, source: "https://en.wikipedia.org/wiki/Church_of_San_Francisco_de_Paula,_Havana", note: "Saint Francis of Paola"}
+  access: {value: open, source: "https://habanacultural.ohc.cu/directorio/iglesia-de-paula/", note: "when something is on; the price on the page is in convertible pesos, which are no longer used, 5 of them for foreigners and 5 Cuban pesos for Cubans (the Office's directory page, last changed on 25 November 2025). The Office's programme for December 2026 lists the hall among its houses and announces no concert in it"}
+  visible: something
+  address: "Avenida del Puerto, esquina a San Ignacio"
+  website: "https://habanacultural.ohc.cu/directorio/iglesia-de-paula/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Church_of_San_Francisco_de_Paula,_Havana"
+  picture: "San Francisco de Paula - Havanna 001.jpg"
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+  places-of-worship: {type: church}
+sources:
+  - "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_de_Paula_(La_Habana)"
+  - "https://en.wikipedia.org/wiki/Church_of_San_Francisco_de_Paula,_Havana"
+  - "https://habanacultural.ohc.cu/directorio/iglesia-de-paula/"
+  - "https://habanacultural.ohc.cu/storage/2026/12/Agenda-Cultural-Diciembre.pdf"
+unmodelled: []
+notes: |
+  A baroque church on the Alameda de Paula that is a hall for medieval, Renaissance and baroque music
+  now, and shows Cuban art of today on religious themes.
+  It stood beside a women's hospital, both founded with the legacy of the priest Nicolás Estévez Borges. A railway
+  company wanted the ground in 1907. The hospital was pulled down; the historian Emilio Roig and others saved the church,
+  and it became a National Monument in 1944.
+  The architect Félix Cabarrocas restored it in 1946 and the Office of the City Historian (Oficina del Historiador) from
+  1998 to 2000. Its organ, built in France by Daublaine-Ducroquet between 1845 and 1855, is one of the few of Cuba still
+  in its first place. The ashes of the violinist Claudio Brindis de Salas are kept here.

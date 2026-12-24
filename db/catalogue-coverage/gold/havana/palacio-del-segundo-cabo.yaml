@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palacio-del-segundo-cabo
+ids: {wikidata: Q18005326}
+statements:
+  name: Palacio del Segundo Cabo
+  alias: [Palacio de la Intendencia, Real Casa de Correos]
+  shape: point
+  location: {lat: 23.1405, lon: -82.3499}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/Palacio_del_Segundo_Cabo", note: "on the Plaza de Armas"}
+  construction: {from: "1770", until: "1772", source: "https://es.wikipedia.org/wiki/Palacio_del_Segundo_Cabo", note: "EcuRed has the building begin in 1772"}
+  maker: {value: Antonio Fernández de Trebejos, role: architect, source: "https://es.wikipedia.org/wiki/Palacio_del_Segundo_Cabo", note: "a military engineer"}
+  stood: {from: "1772", source: "https://es.wikipedia.org/wiki/Palacio_del_Segundo_Cabo"}
+  founded: {from: "2017-05-09", source: "https://habanacultural.ohc.cu/directorio/centro-para-la-interpretacion-de-las-relaciones-culturales-cuba-europa-palacio-del-segundo-cabo/", note: "the centre in it, opened on Europe Day"}
+  use:
+    - {value: post office and treasury of the army, until: "", source: "https://es.wikipedia.org/wiki/Palacio_del_Segundo_Cabo", note: "what it was built for"}
+    - {value: seat of the intendant of the Royal Treasury, until: "1853", source: "https://www.ecured.cu/Palacio_del_Segundo_Cabo", note: "by EcuRed the first in it, from whom the name Palacio de la Intendencia"}
+    - {value: office of the segundo cabo, from: "1853", until: "", source: "https://www.ecured.cu/Palacio_del_Segundo_Cabo", note: "the deputy of the captain general, from the end of that year"}
+    - {value: Senate of Cuba, from: "1902", until: "1929", source: "https://www.ecured.cu/Palacio_del_Segundo_Cabo"}
+    - {value: academies of History and of Arts and Letters, from: "1929~", until: "", source: "https://www.ecured.cu/Palacio_del_Segundo_Cabo", note: "handed to them after the Senate moved to the Capitolio"}
+    - {value: Consejo Nacional de Cultura, from: "1959", until: "", source: "https://www.ecured.cu/Palacio_del_Segundo_Cabo", note: "the state's council of culture"}
+    - {value: Instituto Cubano del Libro, until: "2009~", source: "https://www.ecured.cu/Palacio_del_Segundo_Cabo", note: "for several years, with publishing houses; it moved to the Calle Obispo when the restoration began, by https://oncubanews.com/cultura/plaza-de-armas-tomada-por-los-libros"}
+    - {value: museum and cultural centre, from: "2017-05-09", source: "https://habanacultural.ohc.cu/directorio/centro-para-la-interpretacion-de-las-relaciones-culturales-cuba-europa-palacio-del-segundo-cabo/", note: "the Centro para la Interpretación de las Relaciones Culturales Cuba-Europa"}
+  access: {value: open, source: "https://habanacultural.ohc.cu/storage/2026/12/Agenda-Cultural-Diciembre.pdf", note: "a colloquium was announced in it for 3 December 2026. No page read gives hours or a price"}
+  visible: something
+  address: "O'Reilly 4, entre Tacón y Avenida del Puerto"
+  website: "https://habanacultural.ohc.cu/directorio/centro-para-la-interpretacion-de-las-relaciones-culturales-cuba-europa-palacio-del-segundo-cabo/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Palacio_del_Segundo_Cabo"
+  picture: "Palacio del Segundo Cabo.JPG"
+kinds:
+  palaces-and-residences: {}
+  history-museums: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Palacio_del_Segundo_Cabo"
+  - "https://www.ecured.cu/Palacio_del_Segundo_Cabo"
+  - "https://habanacultural.ohc.cu/directorio/centro-para-la-interpretacion-de-las-relaciones-culturales-cuba-europa-palacio-del-segundo-cabo/"
+  - "https://habanacultural.ohc.cu/storage/2026/12/Agenda-Cultural-Diciembre.pdf"
+  - "https://oncubanews.com/cultura/plaza-de-armas-tomada-por-los-libros"
+  - "https://en.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales"
+unmodelled: []
+notes: |
+  The older of the two Baroque palaces on the Plaza de Armas, built as the colony's post office. It has an arcade on
+  the square and a green courtyard in the Andalusian manner, and gave the pattern for the governors' palace beside it.
+  Its limestone is full of holes and traces of sea life.
+  The segundo cabo was the second in command of the island. Today more than ten rooms tell of what
+  binds Cuba and Europe. The Office of the City Historian (Oficina del Historiador) restored the house from 2009 to 2014
+  with the support of the European Union.

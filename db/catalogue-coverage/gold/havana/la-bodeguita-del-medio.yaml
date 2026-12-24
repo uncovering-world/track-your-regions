@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-bodeguita-del-medio
+ids: {wikidata: Q2425162}
+statements:
+  name: La Bodeguita del Medio
+  alias: [Casa Martínez]
+  shape: point
+  location: {lat: 23.14077, lon: -82.35222}
+  placed_in: Cuba > Havana
+  within: {value: old-havana, source: "https://es.wikipedia.org/wiki/La_Bodeguita_del_Medio"}
+  part_of: {value: hemingway-trail, role: member, source: "https://www.civitatis.com/en/havana/hemingway-cuba-guided-tour/"}
+  founded: {from: "1942", source: "https://es.wikipedia.org/wiki/La_Bodeguita_del_Medio", note: "when Ángel Martínez bought the grocery La Complaciente; on 26 April by https://en.cibercuba.com/noticias/2026-04-26-u1-e2-s27061-nid327219-dia-hoy-inaugura-habana-vieja-restaurante-bodeguita-medio"}
+  stood: true
+  use:
+    - {value: grocery, until: "", source: "https://es.wikipedia.org/wiki/La_Bodeguita_del_Medio", note: "La Complaciente, then Casa Martínez from 1942"}
+    - {value: bar and restaurant, from: "1948", source: "https://es.wikipedia.org/wiki/La_Bodeguita_del_Medio", note: "under its present name since the formal opening of 26 April 1950"}
+  closure: {until: "", source: "https://es.wikipedia.org/wiki/La_Bodeguita_del_Medio", note: "shut some time after 1959, its walls painted over, and opened again thanks to Salvador Allende; no year is given"}
+  access: {value: open, source: "https://www.prensa-latina.cu/2026/11/23/la-habana-vieja-el-corazon-patrimonial-de-cuba/", note: "the last word is Prensa Latina's of 23 November 2026, in an article on the whole quarter: the house goes on as one of the busiest stops of visitors. It tells of no visit to it, while OnCuba published a photograph of it \"cerrada y sin turistas\", shut and without tourists, on 27 September 2026; no page says it shut for good, so ask before going. Daily 12:00-24:00 by the guide A la Mesa, undated. A mojito cost about 5 US dollars in April 2026, by CiberCuba"}
+  visible: something
+  address: "Empedrado 207, entre Cuba y San Ignacio"
+  wikipedia_url: "https://es.wikipedia.org/wiki/La_Bodeguita_del_Medio"
+  picture: "2012-01-01-Havano (Foto Dietrich Michael Weidmann) 062.JPG"
+kinds:
+  historic-hotels-and-restaurants: {}
+sources:
+  - "https://es.wikipedia.org/wiki/La_Bodeguita_del_Medio"
+  - "https://en.wikipedia.org/wiki/Bodeguita_del_medio"
+  - "https://en.cibercuba.com/noticias/2026-04-26-u1-e2-s27061-nid327219-dia-hoy-inaugura-habana-vieja-restaurante-bodeguita-medio"
+  - "https://www.excelenciascuba.com/generales/la-bodeguita-del-medio-sigue-siendo-un-icono-cultural-de-la-habana"
+  - "https://oncubanews.com/canaldigital/galerias/enfoco/la-habana-huerfana-de-turistas/"
+  - "https://www.prensa-latina.cu/2026/11/23/la-habana-vieja-el-corazon-patrimonial-de-cuba/"
+  - "https://www.alamesacuba.com/en/la-habana/restaurant/la-bodeguita-del-medio"
+  - "https://www.civitatis.com/en/havana/hemingway-cuba-guided-tour/"
+unmodelled: []
+notes: |
+  The bar and Creole restaurant a few steps from the cathedral that made its name with the mojito. Its walls are
+  covered with the signatures, notes and photographs of guests. Groceries stood at street corners and this one in the
+  middle of the block, hence the name.
+  Félix Ayón, a publisher who moved in next door, brought his clients and friends to eat here, and from 1949 Silvia Torres, "la china", cooked:
+  rice, beans, roast pork, yuca. Pablo Neruda, Gabriela Mistral and Nicolás Guillén are among the guests of those years.
+  A framed line has Ernest Hemingway take his mojito here and his daiquirí at El Floridita. The Spanish article and
+  CiberCuba call it apocryphal, since he was no regular; so said the founder Ángel Martínez, by the English article.
+  Excelencias has him make the house part of his routine, and repeats that the mojito is said to have been invented here,
+  which the English article calls disputed.
+  By CiberCuba the state took the house over after 1959.
+  The first signatures were lost when the walls were painted over, and were drawn again from photographs. A bomb
+  went off here in September 1997 and hurt several dozen people, by the Spanish article.
+  No page read says when the house itself was built. The state's firm Palmares runs it, and there are houses of the same name in other Cuban towns and abroad.
