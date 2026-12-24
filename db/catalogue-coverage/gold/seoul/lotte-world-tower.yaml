@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lotte-world-tower
+ids: {wikidata: Q494895}
+statements:
+  name: Lotte World Tower
+  alias: [Lotte Tower, 롯데월드타워, 롯데타워, 제2롯데월드]
+  shape: point
+  location: {lat: 37.5125, lon: 127.1025}
+  placed_in: South Korea > Seoul
+  stood: {from: "2016-12-22", source: "https://ko.wikipedia.org/wiki/롯데월드타워", note: "the day it was finished; it opened on 3 April 2017"}
+  construction:
+    - {from: "2010-11-11", until: "2016-12-22", source: "https://ko.wikipedia.org/wiki/롯데월드타워", note: "the frame reached the 123rd floor in December 2015"}
+    - {until: "2014-10", source: "https://ko.wikipedia.org/wiki/롯데월드타워", note: "Lotte World Mall, the lower houses at its foot"}
+    - {from: "2014", until: "2016", source: "https://ko.wikipedia.org/wiki/롯데월드타워", note: "Arena Square, the open ground at its foot"}
+    - {until: "2020-07-24", source: "https://ko.wikipedia.org/wiki/롯데월드타워", note: "the Sky Bridge on the roof, 541 m up; the day it opened"}
+  maker:
+    - {value: Kohn Pedersen Fox, role: architect, source: "https://en.wikipedia.org/wiki/Lotte_World_Tower"}
+    - {value: James von Klemperer, role: architect, source: "https://ko.wikipedia.org/wiki/롯데월드타워", note: "of Kohn Pedersen Fox"}
+    - {value: Lotte Engineering & Construction, role: builder, source: "https://ko.wikipedia.org/wiki/롯데월드타워"}
+  use: {value: mixed use, from: "2017-04-03", source: "https://en.wikipedia.org/wiki/Lotte_World_Tower", note: "a hotel and flats on floors 42 to 101, offices, and the viewing floors Seoul Sky on the top seven"}
+  access: {value: open, source: "https://english.visitseoul.net/attractions/SeoulSky/ENPowtoyc", note: "Seoul Sky, floors 117 to 123: Sunday-Thursday 10:30-22:00, Friday and Saturday to 23:00, all year; 33,000 won, children of 3 to 12 29,000, the fast pass 62,000. Page of October 2026"}
+  visible: something
+  address: "300 Olympic-ro, Songpa-gu, Seoul"
+  website: {value: "http://www.lwt.co.kr", source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=72115", note: "not opened: its terms could not be read"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Lotte_World_Tower
+  picture: "Lotte World morning view 8.jpg"
+kinds:
+  skyscrapers: {type: skyscraper}
+  viewpoints: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/롯데월드타워"
+  - "https://en.wikipedia.org/wiki/Lotte_World_Tower"
+  - "https://english.visitseoul.net/attractions/SeoulSky/ENPowtoyc"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=72115"
+  - "https://de.wikipedia.org/wiki/Lotte_World_Tower"
+  - "https://www.skyscrapercenter.com/building/lotte-world-tower/88"
+unmodelled: []
+notes: |
+  South Korea's tallest building, 555 m (554.5 m to the top by the Skyscraper Center) with 123 floors, a pale glass shaft that narrows to a split top;
+  its shape is said to come from Korean pottery and the writing brush. It was fifth in the world when it was finished and is sixth now.
+  Lotte first told of a tower of 108 floors here in 1987. The military airfield at Seongnam stood against it for years, until one runway was to be turned by some three degrees.
+  Three workers died on the site in 2013 and 2014. The mall below opened before the tower, and its cinema and aquarium were shut by the city from
+  December 2014 to May 2015 over shaking and a leak.
+  At the foot stands Possibilities, a figure of letters by Jaume Plensa, 8.5 m high.
+  Lotte World with its indoor park is another house, across the road.

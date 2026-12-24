@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seonyudo-park
+ids: {wikidata: Q12601738}
+statements:
+  name: Seonyudo Park
+  alias: [Seonyudo, 선유도공원, 선유도, 仙遊島公園]
+  shape: area
+  location: {lat: 37.54369, lon: 126.89981}
+  placed_in: South Korea > Seoul
+  part_of: {value: hangang-park, role: component, source: "https://en.wikipedia.org/wiki/Hangang_Park", note: "as the twelfth of its parks; the city's own list has eleven, without it"}
+  stood: {from: "2002-04-26", source: "https://ko.wikipedia.org/wiki/선유도공원"}
+  maker:
+    - {value: Jung Youngsun, role: designer, source: "https://mediahub.seoul.go.kr/archives/2018093", note: "the landscape"}
+    - {value: Joh Sungyong, role: architect, source: "https://mediahub.seoul.go.kr/archives/2018093"}
+  use:
+    - {value: waterworks, from: "1978", until: "2000-12", source: "https://ko.wikipedia.org/wiki/선유도공원"}
+    - {value: public park, from: "2002-04-26", source: "https://ko.wikipedia.org/wiki/선유도공원"}
+  access: {value: open, source: "https://english.visitseoul.net/nature/SeonyudoPark/ENP000378", note: "daily 6:00-24:00, free; the exhibition hall 9:00-18:00, in winter to 17:00, closed on Mondays. Page of November 2026"}
+  visible: something
+  address: "343 Seonyu-ro, Yeongdeungpo-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Seonyudo,_Seoul
+  picture: "Korea Seonyudo Summer 20140805 10 (14862140773).jpg"
+  outline: {osm: way/270316591}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Hangang_Park"
+  - "https://ko.wikipedia.org/wiki/선유도공원"
+  - "https://mediahub.seoul.go.kr/archives/2018093"
+  - "https://english.visitseoul.net/nature/SeonyudoPark/ENP000378"
+  - "https://hangang.seoul.go.kr/www/contents/775.do?mid=510"
+  - "https://mediahub.seoul.go.kr/archives/2008441"
+  - "https://mediahub.seoul.go.kr/archives/2008055"
+  - "https://en.wikipedia.org/wiki/Seonyudo,_Seoul"
+unmodelled: []
+notes: |
+  An island of 0.11 km² in the Han that was a waterworks and is a garden made of its ruins: ivy climbs the pillars that held a tank, water plants grow in the settling basins, and the round sludge tanks are an open-air theatre of some 200 seats.
+  It was once a peak, Seonyubong. Its rock was quarried under Japanese rule against floods and for roads, and the last of it went when Yanghwa Bridge was built from 1962 to 1965, by the articles; the city's paper has the cutting go on to 1968.
+  One comes on foot from that bridge or over Seonyu Bridge, a footbridge of 2002, from the south bank.
+  By the water garden hangs Shadow Archive, a work of blue cloths by Kim Ah-yeon.

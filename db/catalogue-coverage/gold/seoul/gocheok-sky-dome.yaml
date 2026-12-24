@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gocheok-sky-dome
+ids: {wikidata: Q10855359}
+statements:
+  name: Gocheok Sky Dome
+  alias: [Gocheok Dome, 고척스카이돔, 고척돔]
+  shape: point
+  location: {lat: 37.49833, lon: 126.86667}
+  placed_in: South Korea > Seoul
+  stood: {from: "2015-08", source: "https://ko.wikipedia.org/wiki/고척스카이돔", note: "the month the building work was done; the official opening was on 4 November 2015"}
+  construction: {from: "2009-02", until: "2015-08", source: "https://ko.wikipedia.org/wiki/고척스카이돔"}
+  maker:
+    - {value: Ilgeon Architects, role: architect, source: "https://en.wikipedia.org/wiki/Gocheok_Sky_Dome"}
+    - {value: ATEC Architects, role: architect, source: "https://en.wikipedia.org/wiki/Gocheok_Sky_Dome"}
+    - {value: Hyundai Development Company, role: builder, source: "https://en.wikipedia.org/wiki/Gocheok_Sky_Dome"}
+    - {value: Hanjin Heavy Industries, role: builder, source: "https://en.wikipedia.org/wiki/Gocheok_Sky_Dome"}
+    - {value: Sungjee Construction, role: builder, source: "https://en.wikipedia.org/wiki/Gocheok_Sky_Dome"}
+  use:
+    - {value: baseball stadium, from: "2015-09-15", source: "https://en.wikipedia.org/wiki/Gocheok_Sky_Dome", note: "home of the Kiwoom Heroes, whose first league game here was on 1 April 2016"}
+    - {value: concert hall, source: "https://en.wikipedia.org/wiki/Gocheok_Sky_Dome"}
+  access: {value: restricted, source: "https://english.visitseoul.net/entertainment/Gocheok-Skydome/ENP015402", note: "the stands with a ticket to a game or a concert; the pool and the gym of the house are for everybody. Page of October 2026"}
+  visible: something
+  address: "430 Gyeongin-ro, Guro-gu, Seoul"
+  website: {value: "https://www.sisul.or.kr/open_content/skydome/", source: "https://www.wikidata.org/wiki/Q10855359", note: "not opened: the address was not found"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Gocheok_Sky_Dome
+  picture: "Gocheok Sky Dome interior.jpg"
+kinds:
+  sports-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Gocheok_Sky_Dome"
+  - "https://ko.wikipedia.org/wiki/고척스카이돔"
+  - "https://english.visitseoul.net/entertainment/Gocheok-Skydome/ENP015402"
+  - "https://www.wikidata.org/wiki/Q10855359"
+unmodelled: []
+notes: |
+  Korea's first baseball ground with a roof, 67.59 m high at the most over the field, with a skin of Teflon that lets daylight in. Games are played here in the rain and the cold.
+  It took the place of the Dongdaemun ground. It seats 16,744 at baseball by the English article, 18,000 by the city's guide; at a concert it holds some 25,000 people by the first and 20,200 by the second.
+  The first league games of the American majors in South Korea were played here in March 2024, Los Angeles against San Diego. A swimming pool and a gym are in the house.

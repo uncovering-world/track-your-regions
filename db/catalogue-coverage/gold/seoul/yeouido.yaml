@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yeouido
+ids: {wikidata: Q22982}
+statements:
+  name: Yeouido
+  alias: [Yoido, 여의도, 汝矣島]
+  shape: area
+  location: {lat: 37.52658, lon: 126.92299}
+  placed_in: South Korea > Seoul
+  construction: {from: "1968", source: "https://ko.wikipedia.org/wiki/여의도", note: "the dyke round the island, with stone from the islet of Bamseom, which was blown up for it; houses and offices followed"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Yeouido", note: "a quarter of the city, at any hour"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Yeouido
+  picture: "Yeouido2025.jpg"
+  outline: {osm: relation/18367968}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/여의도"
+  - "https://en.wikipedia.org/wiki/Yeouido"
+  - "https://english.visitseoul.net/nature/HangangRiver/ENP015060"
+unmodelled: []
+notes: |
+  A flat island in the Han, 2.9 km² within its dyke and 4.5 with the banks: the quarter of banks, of the exchange and of parliament, with some of the highest towers of the country. The narrow arm Saetgang parts it from the south bank.
+  Under the Joseon kings it was a sandy pasture for the animals of the state, and was flooded often. An airfield was laid out in 1916, by the Korean article, or in 1924, by the English one;
+  it was Seoul's airport until Gimpo took its flights in 1958, and the air force left in 1971.
+  From 1968 the city built it up as a model of new Seoul, all flats and offices. Parliament came in 1975, the 63 Building in 1985, the International Finance Center in 2012 and Parc1 in 2020.
+  The runway was kept as the 5.16 Square for parades and great meetings, and was made into Yeouido Park in 1999.

@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seonjeongneung
+ids: {wikidata: Q625330}
+statements:
+  name: Seonjeongneung
+  alias: [Seolleung and Jeongneung Royal Tombs, Seolleung, 선정릉, 선릉과 정릉, 宣靖陵]
+  shape: area
+  location: {lat: 37.50889, lon: 127.04917}
+  placed_in: South Korea > Seoul
+  within: {value: gangnam, source: "https://visitgangnam.net/en/places/seolleung-and-jeongneung-royal-tombs-unesco-world-heritage-site-in-gangnam"}
+  part_of: {value: royal-tombs-of-the-joseon-dynasty, role: component, source: "https://en.wikipedia.org/wiki/Royal_Tombs_of_the_Joseon_Dynasty"}
+  stood: {from: "1495", source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026055423169188"}
+  construction:
+    - {until: "1495", source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026055423169188", note: "Seolleung, the king's mound; the ground had been the grave of Grand Prince Gwangpyeong, which was moved to Suseo-dong"}
+    - {until: "1530", source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026055423169188", note: "Seolleung, the queen's mound, on the hill to the east"}
+    - {until: "1562", source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026055341966092", note: "Jeongneung, on the ground of Bongeunsa; the king had lain since 1545 at Goyang, beside Queen Janggyeong"}
+    - {until: "1593", source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026055423169188", note: "all three graves made again, after they were dug up and burnt in the Japanese invasion of 1592"}
+    - {until: "1755", source: "https://encykorea.aks.ac.kr/Article/E0050146", note: "the stele of Jeongneung and its house; the stele of Seolleung is of 1754 (https://encykorea.aks.ac.kr/Article/E0028672)"}
+  use: {value: royal tomb, from: "1495", source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026055423169188"}
+  commemorates:
+    - {value: Q484006, source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026055423169188", note: "King Seongjong, the ninth king; Seolleung, the western mound, 1495"}
+    - {value: Q489646, source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026055423169188", note: "Queen Jeonghyeon, his wife; Seolleung, the eastern mound, 1530"}
+    - {value: Q483008, source: "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026055341966092", note: "King Jungjong, their son, the eleventh king; Jeongneung, moved here in 1562"}
+  access: {value: open, source: "https://royal.khs.go.kr/ROYAL/contents/R703000000.do", note: "as of December 2026: 1,000 won, in groups of ten 800; free for Koreans to 24, foreigners to 18, all from 65, anyone in hanbok, and everybody on Wednesdays. March-October 6:00-21:00, November-January 6:30-17:30, February 6:00-18:00, last entry an hour before (https://royal.khs.go.kr/ROYAL/contents/R702000000.do). The mounds of Seolleung are seen from a path beside them, all year"}
+  season_rule: {value: "Closed on Mondays; when a public holiday falls on one, on the next day that is none", source: "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"}
+  visible: something
+  address: "1 Seolleung-ro 100-gil, Gangnam-gu, Seoul"
+  website: https://royal.khs.go.kr/
+  wikipedia_url: https://en.wikipedia.org/wiki/Seonjeongneung
+  picture: "Korea-Seoul-Royal Tombs 0403-07 King Jungjong.JPG"
+  outline: {osm: relation/5493161}
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://visitgangnam.net/en/places/seolleung-and-jeongneung-royal-tombs-unesco-world-heritage-site-in-gangnam"
+  - "https://en.wikipedia.org/wiki/Royal_Tombs_of_the_Joseon_Dynasty"
+  - "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026055423169188"
+  - "https://royal.khs.go.kr/user/board/R106020000_view_storyBoard.ajax?siteCode=ROYAL&id=20231026055341966092"
+  - "https://royal.khs.go.kr/ROYAL/contents/R703000000.do"
+  - "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+  - "https://encykorea.aks.ac.kr/Article/E0028672"
+  - "https://encykorea.aks.ac.kr/Article/E0028673"
+  - "https://encykorea.aks.ac.kr/Article/E0050146"
+  - "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?VdkVgwKey=13%2C01990000%2C11&pageNo=1_1_1_0"
+  - "https://english.visitseoul.net/attractions/Seonjeongneung-Tomb/ENP001414"
+  - "https://en.wikipedia.org/wiki/Seonjeongneung"
+unmodelled: []
+notes: |
+  Three royal mounds in a wood between the office towers of Gangnam: Seongjong and his queen on two hills with one shrine before them,
+  and their son Jungjong alone, farther east. The ground is 240,589 m² and a Historic Site since 26 May 1970.
+  Jungjong was brought here by his widow, Queen Munjeong, with the monk Bou of Bongeunsa. The ground was low: the river came up to the shrine
+  at every summer flood, and she was buried at Taereung instead, so he lies with none of his wives.
+  Japanese soldiers dug up all three graves in 1592 and burnt the coffins.
+  The tourist office tells of guided walks on Saturdays from March to December at 10:00 and 14:00, and on Sundays in spring and autumn at 14:00 (page of September 2026); it does not say in which language.

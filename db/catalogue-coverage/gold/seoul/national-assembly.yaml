@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-assembly
+ids: {wikidata: Q488748}
+statements:
+  name: National Assembly Building
+  alias: [National Assembly, 국회의사당, 國會議事堂]
+  shape: point
+  location: {lat: 37.53194, lon: 126.91417}
+  placed_in: South Korea > Seoul
+  within: {value: yeouido, source: "https://en.wikipedia.org/wiki/National_Assembly_Building_(South_Korea)"}
+  stood: {from: "1975-08-15", source: "https://encykorea.aks.ac.kr/Article/E0006572", note: "the day it was finished by the encyclopedia; 1 or 2 September 1975 by the Korean article"}
+  construction: {from: "1969-07-17", until: "1975-08-15", source: "https://encykorea.aks.ac.kr/Article/E0006572"}
+  maker:
+    - {value: An Young-bae, role: architect, source: "https://ko.wikipedia.org/wiki/국회의사당_(대한민국)", note: "with Jo Chang-han the winner of the competition of 1968"}
+    - {value: Jo Chang-han, role: architect, source: "https://ko.wikipedia.org/wiki/국회의사당_(대한민국)"}
+    - {value: Kim Chung-up, role: architect, source: "https://ko.wikipedia.org/wiki/국회의사당_(대한민국)", note: "of the group that drew the final plan"}
+    - {value: Lee Kwang-no, role: architect, source: "https://ko.wikipedia.org/wiki/국회의사당_(대한민국)"}
+    - {value: Kim Jeong-su, role: architect, source: "https://ko.wikipedia.org/wiki/국회의사당_(대한민국)"}
+    - {value: Hyundai Engineering & Construction, role: builder, source: "https://ko.wikipedia.org/wiki/국회의사당_(대한민국)", note: "together with DL E&C"}
+    - {value: DL E&C, role: builder, source: "https://ko.wikipedia.org/wiki/국회의사당_(대한민국)", note: "by the name the firm has today"}
+  use: {value: parliament, from: "1975-09", source: "https://encykorea.aks.ac.kr/Article/E0006572"}
+  access: {value: restricted, source: "https://english.visitseoul.net/attractions/National-Assembly-Building/ENP005763", note: "free tours, booked on the owner's site from 90 days ahead to the day before, with an identity paper: Monday-Friday at 10:00, 11:00, 14:00, 15:00, 16:00 and 17:00, Saturdays at 10:00, 11:00 and 12:00, 150 people each; page of September 2026"}
+  season_rule: {value: "No tours on Sundays, public holidays, 31 May and the fourth and fifth Saturday of the month", source: "https://english.visitseoul.net/attractions/National-Assembly-Building/ENP005763"}
+  visible: something
+  address: "1 Uisadang-daero, Yeongdeungpo-gu, Seoul"
+  website: {value: "http://www.assembly.go.kr", source: "https://ko.wikipedia.org/wiki/국회의사당_(대한민국)", note: "not opened: the site refuses programs"}
+  wikipedia_url: https://en.wikipedia.org/wiki/National_Assembly_Building_(South_Korea)
+  picture: "Republic of Korea capitol.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Assembly_Building_(South_Korea)"
+  - "https://encykorea.aks.ac.kr/Article/E0006572"
+  - "https://ko.wikipedia.org/wiki/국회의사당_(대한민국)"
+  - "https://english.visitseoul.net/attractions/National-Assembly-Building/ENP005763"
+  - "https://mediahub.seoul.go.kr/archives/2013067"
+  - "https://mediahub.seoul.go.kr/archives/2009992"
+unmodelled: []
+notes: |
+  The house of South Korea's parliament at the western end of Yeouido, 122 m by 81 m, granite, with 24 pillars round it and a green dome 64 m across at its foot.
+  It was drawn without a dome. The committee that built it ordered one against the architects, and President Park Chung Hee a floor more; four of them left the house out of the lists of their works, by the Korean article.
+  The hall of the parliament has seats for 400, more than there are members, for a day when Korea is one again.
+  On the night of 3 December 2024 President Yoon Suk-yeol declared martial law and sent soldiers here; members got in and voted it down.
+  Cherry trees line the road behind it, Yeouiseo-ro.

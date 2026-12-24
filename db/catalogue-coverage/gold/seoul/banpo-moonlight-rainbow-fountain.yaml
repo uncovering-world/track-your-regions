@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: banpo-moonlight-rainbow-fountain
+ids: {wikidata: Q124657979}
+statements:
+  name: Banpo Moonlight Rainbow Fountain
+  alias: [Moonlight Rainbow Fountain, Banpo Bridge Moonlight Rainbow Fountain, 달빛무지개분수, 반포 달빛무지개분수]
+  shape: line
+  location: {lat: 37.51547, lon: 126.99597}
+  placed_in: South Korea > Seoul
+  within: {value: hangang-park, source: "https://ko.wikipedia.org/wiki/반포대교", note: "in Banpo Hangang Park, one of the parks along the river"}
+  stood: {from: "2008-10", source: "https://hangang.seoul.go.kr/www/contents/775.do?mid=510", note: "the month it was finished; it was opened with a ceremony in April 2009 (https://ko.wikipedia.org/wiki/반포대교)"}
+  construction: {from: "2007-06", until: "2008-10", source: "https://hangang.seoul.go.kr/www/contents/856.do?mid=849", note: "the end by the owner's list of its fountains (https://hangang.seoul.go.kr/www/contents/775.do?mid=510)"}
+  access: {value: open, source: "https://hangang.seoul.go.kr/www/contents/856.do?mid=849", note: "free, from the bank or the lower bridge. Shows of 20 minutes at 12:00, 19:30, 20:00, 20:30 and 21:00, from June to September at 21:30 too; none in a wind of 7 m/s or more, when rain is forecast, or when the river is muddy. Page of September 2026"}
+  season: {value: "open:03-15/10", source: "https://hangang.seoul.go.kr/www/contents/856.do?mid=849"}
+  season_rule: {value: "Runs from 15 March to the end of October and is off in winter; the city's tourist page and the English article begin it in April", source: "https://hangang.seoul.go.kr/www/contents/856.do?mid=849"}
+  visible: something
+  address: "Banpodaegyo Bridge (Jamsugyo), 647 Banpo-dong, Seocho-gu, Seoul"
+  website: https://hangang.seoul.go.kr/www/contents/856.do?mid=849
+  wikipedia_url: https://en.wikipedia.org/wiki/Banpo_Bridge
+  picture: "Banpo Moonlight Rainbow Fountain.jpg"
+  line: {osm: way/1091571409}
+kinds:
+  public-art: {type: fountain}
+sources:
+  - "https://ko.wikipedia.org/wiki/반포대교"
+  - "https://hangang.seoul.go.kr/www/contents/856.do?mid=849"
+  - "https://english.visitseoul.net/attractions/Banpodaegyo-Bridge-Moonlight-Rainbow-Fountain/ENP002220"
+  - "https://english.visitseoul.net/nature/Banpo-Hangang-Park/ENP003968"
+  - "https://hangang.seoul.go.kr/www/contents/775.do?mid=510"
+  - "https://en.wikipedia.org/wiki/Banpo_Bridge"
+unmodelled: []
+notes: |
+  Water thrown down into the Han from both sides of the upper deck of Banpo Bridge, over 1,140 m in all, in time with music and lit in colours after dark. It has 38 pumps and 380 nozzles.
+  Guinness listed it on 7 November 2008 as the longest fountain on a bridge. It is seen from the bank in Banpo Hangang Park and from Jamsu Bridge, the low bridge under it. That one has been shut to cars since 26 October 2026, to be made
+  a bridge for walkers by the second half of 2027; people on foot and on bicycles may cross for most of the works, by the Korean article.

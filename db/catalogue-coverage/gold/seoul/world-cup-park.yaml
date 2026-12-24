@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: world-cup-park
+ids: {wikidata: Q11263863}
+statements:
+  name: World Cup Park
+  alias: [월드컵공원]
+  shape: area
+  location: {lat: 37.56519, lon: 126.8895}
+  placed_in: South Korea > Seoul
+  stood: {from: "2002-05-01", source: "https://ko.wikipedia.org/wiki/월드컵공원"}
+  construction: {from: "2001-01-29", until: "2002-05-01", source: "https://ko.wikipedia.org/wiki/월드컵공원"}
+  use:
+    - {value: rubbish tip, from: "1978-03", until: "1993-03-19", source: "https://ko.wikipedia.org/wiki/월드컵공원", note: "of the whole city, on the island Nanjido"}
+    - {value: public park, from: "2002-05-01", source: "https://ko.wikipedia.org/wiki/월드컵공원"}
+  access: {value: open, source: "https://english.visitseoul.net/entertainment/World-Cup-Park/ENP002116", note: "April-September 6:00-22:00, October-March to 21:00, all year, free; page of October 2026"}
+  visible: something
+  address: "243-48 World Cup-ro, Mapo-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/World_Cup_Park
+  picture: "World-Cup-Park.jpg"
+  outline: [{osm: way/474196879}, {osm: relation/180886}, {osm: relation/180889}, {osm: way/38170879}]
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://ko.wikipedia.org/wiki/월드컵공원"
+  - "https://english.visitseoul.net/entertainment/World-Cup-Park/ENP002116"
+  - "https://en.wikipedia.org/wiki/World_Cup_Park"
+unmodelled: []
+notes: |
+  Two flat green hills by the Han that are heaps of rubbish more than 90 m high, with parks round their feet. All that Seoul threw away from 1978 to 1993 was tipped on Nanjido, an island until it was joined to the bank in 1977; the heaps were sealed and planted, and the park opened a month before the World Cup of 2002.
+  It has five parts by the articles, four by the city's guide, which leaves out the last: Pyeonghwa Park with a lake, across from the stadium; Haneul Park on the second heap; Noeul Park on the first, which was a golf course from 2005 to 2008; Nanjicheon Park along a stream; and Nanji Hangang Park on the river, with a camping ground.

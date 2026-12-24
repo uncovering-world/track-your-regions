@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bongeunsa
+ids: {wikidata: Q135709}
+statements:
+  name: Bongeunsa
+  alias:
+    - Bongeunsa Temple
+    - 봉은사
+    - 奉恩寺
+    - {value: Gyeonseongsa, until: "1499", source: "https://encykorea.aks.ac.kr/Article/E0023980", note: "見性寺, at first the hermitage Gyeonseongam; the name Bongeunsa was given when it became the temple of the tomb Seolleung"}
+  shape: area
+  location: {lat: 37.51566, lon: 127.05729}
+  placed_in: South Korea > Seoul
+  within: {value: gangnam, source: "https://visitgangnam.net/en/places/bongeunsa-temple-millennium-temple-in-the-city"}
+  founded: {from: "145X~", source: "https://encykorea.aks.ac.kr/Article/E0023980", note: "the middle of the 15th century, by the widow of Grand Prince Gwangpyeong (1425-1444) near his grave. The usual year is 794, under Silla, as Gyeonseongsa (https://en.wikipedia.org/wiki/Bongeunsa); the encyclopedia knows no such beginning, calls this a temple of Joseon and says it is often taken for the temples of the same name at the capitals of Silla and Goryeo"}
+  stood:
+    - {from: "1562", until: "1665", reason: destroyed, source: "https://encykorea.aks.ac.kr/Article/E0023980", note: "on this hill; before, on the ground where the tomb Jeongneung now lies. Burnt in the wars with Japan and the Manchus, up again in 1637, and burnt once more in 1665"}
+    - {from: "1702", source: "https://encykorea.aks.ac.kr/Article/E0023980", note: "the year the rebuilding was done; three statues, a gift of the king's house, had been set up in it in 1692"}
+  construction:
+    - {until: "1562", source: "https://encykorea.aks.ac.kr/Article/E0023980", note: "moved here from the ground of Jeongneung, with the help of Queen Munjeong"}
+    - {until: "1637", source: "https://encykorea.aks.ac.kr/Article/E0023980", note: "rebuilt; it had burnt in the wars with Japan and the Manchus"}
+    - {from: "1692", until: "1702", source: "https://encykorea.aks.ac.kr/Article/E0023980", note: "rebuilt after the fire of 1665"}
+    - {until: "1856", source: "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?pageNo=1_1_1_1&ccbaCpno=2111104250000", note: "Panjeon, the hall of the printing blocks, the oldest building left; repaired in 1878"}
+    - {from: "1941", until: "1942", source: "https://encykorea.aks.ac.kr/Article/E0023980", note: "the main hall and others, after the fire of 1939"}
+    - {until: "1975", source: "https://encykorea.aks.ac.kr/Article/E0023980", note: "the stone pagoda of three storeys, which holds a relic, and a stone lantern"}
+    - {until: "1982", source: "https://encykorea.aks.ac.kr/Article/E0023980", note: "the main hall Daeungjeon and the gate Jinyeomun, new again"}
+    - {until: "1996", source: "https://encykorea.aks.ac.kr/Article/E0023980", note: "the great Maitreya, a standing figure, 23 m high by https://ko.wikipedia.org/wiki/봉은사"}
+    - {until: "1997", source: "https://encykorea.aks.ac.kr/Article/E0023980", note: "the gate Cheonwangmun and the hall Beopwangnu, pulled down and built new"}
+  use: {value: Buddhist temple, from: "1562", source: "https://encykorea.aks.ac.kr/Article/E0023980", note: "today under the Jogye Order directly"}
+  access: {value: open, source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=104722", note: "5:00-22:00 every day, free; the district's site has the same hours in December 2026, and says that the doors are open to all, whatever their religion (https://visitgangnam.net/en/places/bongeunsa-temple-millennium-temple-in-the-city). Overnight stays in the temple are offered (https://en.wikipedia.org/wiki/Bongeunsa)"}
+  visible: something
+  address: "531 Bongeunsa-ro, Gangnam-gu, Seoul"
+  website: {value: "http://www.bongeunsa.org", source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=104722", note: "not opened: it did not answer"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Bongeunsa
+  picture: "Bongeunsa Seoul 8.jpg"
+  outline: {osm: way/74010857}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://encykorea.aks.ac.kr/Article/E0023980"
+  - "https://visitgangnam.net/en/places/bongeunsa-temple-millennium-temple-in-the-city"
+  - "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?pageNo=1_1_1_1&ccbaCpno=2111104250000"
+  - "https://ko.wikipedia.org/wiki/봉은사"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=104722"
+  - "https://en.wikipedia.org/wiki/Bongeunsa"
+unmodelled:
+  - fact: "The calligrapher Kim Jeong-hui stayed at Bongeunsa in his last years, helped with the cutting of its printing blocks of the Flower Garland Sutra, and wrote the sign of its hall Panjeon three days before he died"
+    class: person-tie
+    missing: "a person's stay and work at a place, with its years"
+notes: |
+  The temple on the slope of Sudosan, across the road from COEX, among the towers of Samseong-dong. From 1551, with the monk Bou at its head,
+  it was the first temple of the Seon school, and monks were examined on its field, where the World Trade Center now stands.
+  Panjeon keeps the blocks of the Flower Garland Sutra. The sign over its door was written by the calligrapher Kim Jeong-hui three days before he died.
+  Its three wooden Buddhas of 1651 are a Treasure of the state; so is a bronze incense burner of 1344 inlaid with silver, which is kept in the museum of Dongguk University.
+  A fire of 1939 took the main hall and most others; the English article adds losses in the Korean War. On the ninth day of the eighth month of the moon the monks walk in procession with the scriptures on their heads.
+  No page read says how a visitor should dress or which halls are kept for prayer.

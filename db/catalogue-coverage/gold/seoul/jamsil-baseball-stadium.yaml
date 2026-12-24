@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jamsil-baseball-stadium
+ids: {wikidata: Q490616}
+statements:
+  name: Jamsil Baseball Stadium
+  alias: [Seoul Sports Complex Baseball Stadium, 잠실야구장, 잠실 야구장, 서울종합운동장 야구장, 蠶室野球場]
+  shape: point
+  location: {lat: 37.51239, lon: 127.07197}
+  placed_in: South Korea > Seoul
+  stood: {from: "1982-07-15", source: "https://mediahub.seoul.go.kr/archives/2020312", note: "the day it opened"}
+  construction: {from: "1980-04-17", until: "1982-07", source: "https://ko.wikipedia.org/wiki/서울종합운동장_야구장", note: "the end by the English article (https://en.wikipedia.org/wiki/Jamsil_Baseball_Stadium)"}
+  closure: {from: "2026-11", source: "https://mediahub.seoul.go.kr/archives/2020312", note: "shut after the farewell game of 14 November 2026, to be pulled down from the end of the year; a hall with a roof is to open in its place in 2032"}
+  maker:
+    - {value: Kim In-ho, role: architect, source: "https://en.wikipedia.org/wiki/Jamsil_Baseball_Stadium"}
+    - {value: Hyundai Engineering & Construction, role: builder, source: "https://en.wikipedia.org/wiki/Jamsil_Baseball_Stadium"}
+  use: {value: baseball stadium, from: "1982-07-15", until: "2026-11-14", source: "https://mediahub.seoul.go.kr/archives/2020312", note: "home of the MBC Blue Dragons, now LG Twins, from 1982, and of the OB, now Doosan, Bears from 1986"}
+  access: {value: none, source: "https://mediahub.seoul.go.kr/archives/2020312", note: "no more games; the teams play in the Olympic Stadium beside it for five seasons from 2027. Page of 14 December 2026"}
+  visible: something
+  address: "19-2 Olympic-ro, Songpa-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Jamsil_Baseball_Stadium
+  picture: "Jamsil Baseball Stadium Seoul.jpg"
+kinds:
+  sports-venues: {}
+sources:
+  - "https://mediahub.seoul.go.kr/archives/2020312"
+  - "https://ko.wikipedia.org/wiki/서울종합운동장_야구장"
+  - "https://en.wikipedia.org/wiki/Jamsil_Baseball_Stadium"
+  - "https://english.visitseoul.net/entertainment/Jamsil-Baseball-Stadium/ENP002642"
+  - "https://mediahub.seoul.go.kr/archives/2019653"
+  - "https://www.koreatimes.co.kr/southkorea/20260311/aging-baseball-stadium-in-jamsil-to-be-replaced-with-30000-seat-dome-by-2032"
+  - "https://www.koreatimes.co.kr/sports/20261021/ugly-loss-by-kbo-champions-closes-book-on-iconic-stadium"
+  - "https://de.wikipedia.org/wiki/Baseballstadion_Jamsil"
+  - "https://www.koreajoongangdaily.com/sports/goodbye-to-jamsil-seouls-imperfect-beloved-baseball-cathedral/12911251"
+unmodelled: []
+notes: |
+  The ballpark of Seoul's two great teams for 40 years, in the sports park of the Olympic Games of 1988, with 23,750 seats at the end and an outfield so deep, 125 m to the middle, that home runs were rare.
+  It was built for the baseball world championship of 1982, which Korea won here on 14 September, and held the baseball of the Olympic Games.
+  The last game of the league was on 20 October 2026, a farewell game, "Jamsil The Last Inning", on 14 November. A plaque outside, where a home run of 4 May 2000 came down 150 m away, is to be kept.
+  By the city's pages of October and December 2026 the wreckers begin at the end of the year, and a dome of 30,000 seats opens in 2032. The Korean article says it has already been pulled down, with no source; no page read shows that.

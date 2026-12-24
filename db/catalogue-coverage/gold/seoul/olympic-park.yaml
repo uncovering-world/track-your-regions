@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: olympic-park
+ids: {wikidata: Q486694}
+statements:
+  name: Olympic Park
+  alias: [Seoul Olympic Park, Olpark, 올림픽공원]
+  shape: area
+  location: {lat: 37.52028, lon: 127.1225}
+  placed_in: South Korea > Seoul
+  stood: {from: "1986-05-28", source: "https://en.wikipedia.org/wiki/Olympic_Park,_Seoul"}
+  construction:
+    - {from: "1984-08-31", until: "1986-04-30", source: "https://de.wikipedia.org/wiki/Olympic_Park_Seoul", note: "the halls for weightlifting and gymnastics; the cycling track from 4 September 1984 and the fencing hall from the 5th to the same day"}
+    - {from: "1985-07-22", until: "1986-08-15", source: "https://de.wikipedia.org/wiki/Olympic_Park_Seoul", note: "the tennis courts"}
+    - {from: "1986-07", until: "1988-05", source: "https://de.wikipedia.org/wiki/Olympic_Park_Seoul", note: "the swimming hall"}
+    - {from: "1986-12-31", until: "1988-08-31", source: "https://en.wikipedia.org/wiki/Olympic_Park,_Seoul", note: "the World Peace Gate"}
+    - {until: "2010-06", source: "https://www.ksponco.or.kr/olympicpark", note: "the rose garden"}
+  maker: {value: Kim Chung-up, role: architect, source: "https://en.wikipedia.org/wiki/Olympic_Park,_Seoul", note: "of the World Peace Gate"}
+  use:
+    - {value: Olympic venue, from: "1986", until: "1988", source: "https://en.wikipedia.org/wiki/Olympic_Park,_Seoul", note: "the Asian Games of 1986 and the summer Olympics of 1988"}
+    - {value: public park, from: "1986-05-28", source: "https://en.wikipedia.org/wiki/Olympic_Park,_Seoul"}
+  access: {value: open, source: "https://english.visitseoul.net/nature/Olympic-Park/ENP002139", note: "5:00-22:00 on foot or by bicycle, to 24:00 on the square; cars from 6:00. Free; page of October 2026. Halls, museums and concerts have their own hours and tickets"}
+  visible: something
+  address: "424 Olympic-ro, Songpa-gu, Seoul"
+  website: https://www.ksponco.or.kr/olympicpark
+  wikipedia_url: https://en.wikipedia.org/wiki/Olympic_Park,_Seoul
+  picture: "Seoul-Olympic.Park-04.jpg"
+  outline: {osm: relation/6185423}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Olympic_Park,_Seoul"
+  - "https://de.wikipedia.org/wiki/Olympic_Park_Seoul"
+  - "https://english.visitseoul.net/nature/Olympic-Park/ENP002139"
+  - "https://www.ksponco.or.kr/olympicpark"
+  - "https://ko.wikipedia.org/wiki/올림픽공원_(서울)"
+  - "https://www.ksponco.or.kr/menu.es?mid=a10402000000"
+unmodelled:
+  - fact: "In December 2026 some parts of Olympic Park are shut for works on the swimming hall, the KSPO Dome and others (https://www.ksponco.or.kr/olympicpark)"
+    class: part-state
+    missing: "a closure of a part of a place, with its dates"
+notes: |
+  The park of the Games of 1988, 1,477,000 m² of lawns, water and sports halls, which are concert halls today: the former gymnastics hall, now KSPO Dome, seats 15,000.
+  More than 200 sculptures by artists of many countries stand in the grass, among them the Thumb of César Baldaccini and the Dialogue of Mohamed Amara; the SOMA Museum of Art and the Hanseong Baekje Museum are in the park too.
+  Its hills are Mongchontoseong, an earthen wall of the early Baekje kingdom of about the 3rd century, some 2 km round, found again when the park was laid out and a Historic Site.
+  Under the World Peace Gate a flame burns.

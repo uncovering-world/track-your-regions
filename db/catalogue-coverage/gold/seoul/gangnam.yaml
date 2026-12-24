@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gangnam
+ids: {wikidata: Q489941}
+statements:
+  name: Gangnam
+  alias: [Yeongdong, 강남, 江南]
+  shape: area
+  placed_in: South Korea > Seoul
+  access: {value: open, source: "https://visitgangnam.net/en/about", note: "a part of the city, at any hour"}
+  visible: something
+  website: https://visitgangnam.net/en
+  wikipedia_url: https://en.wikipedia.org/wiki/Gangnam
+  picture: "Gangnam-daero.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://visitgangnam.net/en/about"
+  - "https://en.wikipedia.org/wiki/Gangnam"
+  - "https://ko.wikipedia.org/wiki/강남_(서울)"
+  - "https://visitgangnam.net/en/places/gangnam-station-underground-shopping-mall"
+unmodelled: []
+notes: |
+  "South of the river": the rich side of Seoul, of company towers, sought-after schools, crammers, plastic surgeons and dear shops. The name is used of the district Gangnam-gu, of it with Seocho and Songpa, or of the whole south bank; the files that name this one as the place they lie in stand in Gangnam-gu.
+  Until the 1960s this was land of rice fields that flooded, called Yeongdong, "east of Yeongdeungpo". It came to Seoul in 1963. The Hannam Bridge and the motorway to Busan, finished in 1970, opened it up, and from the late 1960s
+  the government of Park Chung Hee moved people, schools and offices here and held building north of the river back. By the Korean article the name became official in 1975, with a district called Gangnam-gu; Seocho was made a district of its own in 1988.
+  Teheran Boulevard is the street of the firms; round Gangnam station people eat and shop, with an arcade of over 200 shops below ground. The song "Gangnam Style" of 2012 made fun of the ways of its newly rich.
+  The district counts 39.55 km² and some 530,000 people, by its own figures of 2025.

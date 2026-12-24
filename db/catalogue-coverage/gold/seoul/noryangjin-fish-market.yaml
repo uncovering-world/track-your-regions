@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: noryangjin-fish-market
+ids: {wikidata: Q491006}
+statements:
+  name: Noryangjin Fish Market
+  alias: [Noryangjin Fisheries Wholesale Market, 노량진수산시장, 노량진 수산시장, 鷺梁津水産市場]
+  shape: point
+  location: {lat: 37.51523, lon: 126.94106}
+  placed_in: South Korea > Seoul
+  founded: {from: "1927", source: "https://ko.wikipedia.org/wiki/노량진수산시장", note: "as Gyeongseong Susan on Uiju-ro by Seoul Station; it moved here in 1971"}
+  stood: {from: "2015-10", source: "https://www.koreajoongangdaily.com/korea/noryangjin-merchants-reject-new-fish-market/10842558", note: "the present hall, when it was finished; it opened on 16 March 2016 with the first auction (https://www.koreatimes.co.kr/economy/others/20160316/first-auction)"}
+  construction: {from: "2012", until: "2015-10", source: "https://www.koreajoongangdaily.com/korea/noryangjin-merchants-reject-new-fish-market/10842558", note: "the present hall"}
+  use: {value: fish market, from: "1971", source: "https://en.wikipedia.org/wiki/Noryangjin_Fisheries_Wholesale_Market"}
+  access: {value: open, source: "https://english.visitseoul.net/shopping/Noryangjin-Fisheries-Wholesale-Market-Noryangjin-Fish-Market/ENP009505", note: "day and night for wholesale and retail, auctions from 1:00 to 4:00, with a place to watch them on the second floor (https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=91565). Page of November 2026"}
+  season_rule: {value: "No auctions on Sundays; closed on 1 January, at the Lunar New Year and at Chuseok", source: "https://english.visitseoul.net/shopping/Noryangjin-Fisheries-Wholesale-Market-Noryangjin-Fish-Market/ENP009505"}
+  visible: something
+  address: "674 Nodeul-ro, Dongjak-gu, Seoul"
+  website: {value: "http://www.susansijang.co.kr", source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=91565", note: "not opened: it answered no program"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Noryangjin_Fisheries_Wholesale_Market
+  picture: {rule: "The stalls or the front of the hall in use since 2016, a closed building of several floors", note: "all the pictures found on Commons in December 2026 show the old hall, which was pulled down"}
+kinds:
+  markets: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/노량진수산시장"
+  - "https://www.koreatimes.co.kr/www/nation/2020/11/177_289731.html"
+  - "https://en.wikipedia.org/wiki/Noryangjin_Fisheries_Wholesale_Market"
+  - "https://english.visitseoul.net/shopping/Noryangjin-Fisheries-Wholesale-Market-Noryangjin-Fish-Market/ENP009505"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=91565"
+  - "https://encykorea.aks.ac.kr/Article/E0012714"
+  - "https://mediahub.seoul.go.kr/archives/2004974"
+  - "https://www.koreajoongangdaily.com/korea/noryangjin-merchants-reject-new-fish-market/10842558"
+  - "https://www.koreatimes.co.kr/economy/others/20160316/first-auction"
+unmodelled: []
+notes: |
+  Seoul's great fish market: stalls and an auction floor on the ground floor, and restaurants above that cut and cook what was bought below. Some 250 to 300 tons pass through it in a day, by the national tourist guide.
+  The old hall, half open to the air, was built in 1971. Beside it the fishermen's cooperative Suhyup, which took the market over in 2002, put up the new one, finished in October 2015 and opened on 16 March 2016.
+  From then on it wanted trade in the new hall alone, but many merchants would not move: on the first day some 20 of 681 stalls were ready. The new stalls were small, they said, and the rent higher. For three years there were two markets side by side.
+  In August 2018 the Supreme Court found for Suhyup; four attempts to clear the hall failed, and on 5 November 2018 power and water were cut off. After the tenth, on 9 August 2019, the old hall was
+  shut, by the Korean article; the ward gave leave to pull it down on 13 November 2019. In February 2020 it stood behind the fences of the wreckers, and hired men broke into the camp that the last 70 to 80 merchants held before the station.
+  No page read gives the day it was gone. The city planned in 2022 to have its ground built over.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: techno-mart
+ids: {wikidata: Q11278620}
+statements:
+  name: Techno Mart
+  alias: [Technomart, Gangbyeon Techno Mart, 테크노마트, 강변테크노마트]
+  shape: point
+  location: {value: {lat: 37.53568, lon: 127.09563}, source: "https://www.openstreetmap.org/way/175320352", note: "the middle of the house on the map"}
+  placed_in: South Korea > Seoul
+  stood: {from: "1998-04-04", source: "https://ko.wikipedia.org/wiki/테크노마트", note: "the house at Gangbyeon, the first of the two; the day it opened"}
+  use: {value: shopping mall, from: "1998-04-04", source: "https://ko.wikipedia.org/wiki/테크노마트", note: "electronics above all, with a cinema and restaurants; offices from the 11th floor to the 39th"}
+  access: {value: open, source: "https://english.visitseoul.net/shopping/Techno-Mart-EN/ENP002231", note: "Gangbyeon 10:00-20:00; Sindorim Monday-Thursday 10:30-21:00, Friday-Sunday and holidays to 21:30. Page of November 2026"}
+  visible: something
+  address: "85 Gwangnaru-ro 56-gil, Gwangjin-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Techno_Mart
+  picture: {rule: "The tower or a sales floor of the house at Gangbyeon station", note: "no picture of it was found on Commons in December 2026, only one of its car park"}
+kinds:
+  markets: {}
+sources:
+  - "https://www.openstreetmap.org/way/175320352"
+  - "https://ko.wikipedia.org/wiki/테크노마트"
+  - "https://english.visitseoul.net/shopping/Techno-Mart-EN/ENP002231"
+  - "https://en.wikipedia.org/wiki/Techno_Mart"
+unmodelled:
+  - fact: "A second Techno Mart, at Sindorim (97 Saemal-ro, Guro-gu), opened on 1 December 2007 (https://ko.wikipedia.org/wiki/테크노마트)"
+    class: one-of-many-places
+    missing: "a second house of the same name, with its own address, day and hours"
+notes: |
+  A mall of electronics joined to Gangbyeon station by a passage below ground; the city's tourist guide calls it the biggest of its trade in Korea. Computers and household machines are sold on the floors up to the eighth, by some 2,000 shops as the English article has it.
+  It still trades by the guide's page of November 2026, with a twin at Sindorim station in the west of the city.
+  On 5 July 2011 the upper floors shook for ten minutes and the house was cleared until the 7th; the cause found was a class of 17 people exercising in step on the 12th floor.

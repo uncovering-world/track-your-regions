@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: starfield-library
+ids: {wikidata: Q71829204}
+statements:
+  name: Starfield Library
+  alias: [Byeolmadang Library, 별마당 도서관, 별마당도서관, 별마당圖書館]
+  shape: point
+  location: {value: {lat: 37.51182, lon: 127.05916}, source: "https://english.visitseoul.net/attractions/Starfield-Library/ENP026558"}
+  placed_in: South Korea > Seoul
+  within: {value: coex-mall, source: "https://english.visitseoul.net/attractions/Starfield-Library/ENP026558", note: "in its centre, the Central Plaza"}
+  founded: {from: "2017-05-31", source: "https://ko.wikipedia.org/wiki/별마당도서관", note: "the day it opened"}
+  stood: {from: "2017-05-31", source: "https://ko.wikipedia.org/wiki/별마당도서관"}
+  use: {value: library, from: "2017-05-31", source: "https://ko.wikipedia.org/wiki/별마당도서관", note: "to read in"}
+  access: {value: open, source: "https://english.visitseoul.net/attractions/Starfield-Library/ENP026558", note: "daily 10:30-22:00, all year, free; page of September 2026"}
+  visible: something
+  address: "513 Yeongdong-daero, Gangnam-gu, Seoul"
+  wikipedia_url: https://ko.wikipedia.org/wiki/별마당도서관
+  picture: "Seoul, Gangnam District, COEX Mall, Starfield Library.jpg"
+kinds:
+  universities-and-libraries: {}
+sources:
+  - "https://english.visitseoul.net/attractions/Starfield-Library/ENP026558"
+  - "https://ko.wikipedia.org/wiki/별마당도서관"
+  - "https://visitgangnam.net/en/places/starfield-library"
+  - "https://en.wikipedia.org/wiki/Starfield_COEX_Mall"
+  - "https://ko.wikipedia.org/wiki/스타필드_코엑스몰"
+  - "https://www.koreatimes.co.kr/amp/lifestyle/people-events/20261116/starfield-library-decorates-christmas-with-goblin-santa-palace-inspired-tree"
+  - "https://www.koreajoongangdaily.com/business/coex-opens-free-library-space/10257088"
+unmodelled: []
+notes: |
+  An open reading hall on two floors in the middle of the mall, 2,800 m², with bookcases 13 m high that people come to photograph. The guide of the
+  district counts some 70,000 books and over 600 magazines; those on the upper shelves are for show, by the English article on the mall. They are read there and not lent, by a paper of the days it opened. Writers' talks and concerts are held in it.
+  Water got in during the great rain of 2022.
+  In the winter of 2026-2027 a tree after a royal painting and a goblin as Santa Claus stand in it, to 31 January 2027.

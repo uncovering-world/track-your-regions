@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gyeongui-line-forest-park
+ids: {wikidata: Q24861751}
+statements:
+  name: Gyeongui Line Forest Park
+  alias: [Yeontral Park, Gyeongui Line Forest Trail, 경의선숲길, 경의선숲길공원, 연트럴파크]
+  shape: area
+  location: {lat: 37.5594, lon: 126.92487}
+  length_km: {value: 6.3, source: "https://ko.wikipedia.org/wiki/경의선숲길", note: "of which 4.4 km are park and 1.9 km stations"}
+  placed_in: South Korea > Seoul
+  within:
+    - {value: yeonnam-dong, source: "https://en.wikipedia.org/wiki/Yeonnam-dong", note: "its best known part; the rest runs on through other quarters to Hyochang"}
+    - {value: hongdae, source: "https://en.wikipedia.org/wiki/Gyeongui_Line_Forest_Park"}
+  stood: {from: "2012-02-28", source: "https://ko.wikipedia.org/wiki/경의선숲길", note: "when the first part, at Daeheung-dong, was finished"}
+  construction:
+    - {until: "2012-02-28", source: "https://ko.wikipedia.org/wiki/경의선숲길", note: "the first part, at Daeheung-dong"}
+    - {from: "2013-10-08", until: "2015-06", source: "https://ko.wikipedia.org/wiki/경의선숲길", note: "the second, at Saechang Gogae and Yeonnam-dong"}
+    - {from: "2015-09", until: "2016-05-21", source: "https://ko.wikipedia.org/wiki/경의선숲길", note: "the third, at Sinsu-dong and Donggyo-dong; June 2016 by the article's own table"}
+  use: {value: public park, from: "2012-02-28", source: "https://ko.wikipedia.org/wiki/경의선숲길"}
+  access: {value: open, source: "https://english.visitseoul.net/nature/Gyeongui-Line-Forest-Park/ENP037160", note: "an open strip between streets; the page of October 2026 gives no hours and no price"}
+  visible: something
+  wikipedia_url: https://en.wikipedia.org/wiki/Gyeongui_Line_Forest_Park
+  picture: "Gyeonguiseon Forest Trail Park and Ttaeng-ttaeng Street in Seoul (near Hongdae, 1).jpg"
+  outline: {osm: relation/8616724}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://ko.wikipedia.org/wiki/경의선숲길"
+  - "https://en.wikipedia.org/wiki/Yeonnam-dong"
+  - "https://english.visitseoul.net/nature/Gyeongui-Line-Forest-Park/ENP037160"
+  - "https://english.visitseoul.net/entertainment/Gyeongui-Line-Book-Street/ENP037162"
+  - "https://en.wikipedia.org/wiki/Gyeongui_Line_Forest_Park"
+unmodelled: []
+notes: |
+  A park 10 to 60 m wide and 6.3 km long where the trains of the old Yongsan Line ran, from Gajwa station to Wonhyo-ro. The line was put below ground from 2005 on, with the airport railway beneath it.
+  Rails, a level crossing and old carriages have been kept or set up again. The stretch at Yeonnam-dong, called Yeontral Park after Central Park, is the one people crowd to; by Hongik University station stands Gyeongui Line Book Street, with bookshops and meetings with writers.

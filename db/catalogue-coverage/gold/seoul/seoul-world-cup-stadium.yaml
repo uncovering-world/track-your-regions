@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seoul-world-cup-stadium
+ids: {wikidata: Q175477}
+statements:
+  name: Seoul World Cup Stadium
+  alias: [Sangam Stadium, 서울월드컵경기장, 상암월드컵경기장]
+  shape: point
+  location: {lat: 37.56823, lon: 126.89724}
+  placed_in: South Korea > Seoul
+  stood: {from: "2001-11-10", source: "https://ko.wikipedia.org/wiki/서울월드컵경기장"}
+  construction: {from: "1998-10-20", until: "2001-11-10", source: "https://ko.wikipedia.org/wiki/서울월드컵경기장", note: "the ceremony of the first stone was on 6 November 1998"}
+  maker:
+    - {value: Ryu Choon-soo, role: architect, source: "https://en.wikipedia.org/wiki/Seoul_World_Cup_Stadium"}
+    - {value: Samsung Engineering, role: builder, source: "https://ko.wikipedia.org/wiki/서울월드컵경기장", note: "at the head of a group of firms"}
+  use: {value: football stadium, from: "2001-11-10", source: "https://ko.wikipedia.org/wiki/서울월드컵경기장", note: "of the national team, and of FC Seoul since 2004"}
+  access: {value: open, source: "https://english.visitseoul.net/entertainment/Seoul-World-Cup-Stadium/ENP002101", note: "9:00-17:00 on days without a game, 1,000 won, children 500; four guided tours a day, paid, 9:00-16:00. Games with a ticket. The mall below has its own hours. Page of October 2026"}
+  visible: something
+  address: "240 World Cup-ro, Mapo-gu, Seoul"
+  wikipedia_url: https://en.wikipedia.org/wiki/Seoul_World_Cup_Stadium
+  picture: "서울월드컵경기장.jpg"
+kinds:
+  sports-venues: {}
+sources:
+  - "https://ko.wikipedia.org/wiki/서울월드컵경기장"
+  - "https://en.wikipedia.org/wiki/Seoul_World_Cup_Stadium"
+  - "https://english.visitseoul.net/entertainment/Seoul-World-Cup-Stadium/ENP002101"
+unmodelled: []
+notes: |
+  The stadium of the opening game of the World Cup of 2002 and of the semi-final between Korea and Germany. It has 66,704 seats, the most of any ground in Asia built for football alone by the Korean article; the English one calls it the second largest.
+  Its roof is made like a Korean kite of paper, 50 m high on 16 masts, and glows at night like an old Korean lamp.
+  A cinema, a big supermarket and shops lie under the stands, and the World Cup Park begins across the road.

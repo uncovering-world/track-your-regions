@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coex-mall
+ids: {wikidata: Q490387}
+statements:
+  name: Starfield COEX Mall
+  alias: [COEX Mall, Coex Mall, 스타필드 코엑스몰, 코엑스몰]
+  shape: area
+  location: {lat: 37.51194, lon: 127.05889}
+  placed_in: South Korea > Seoul
+  within: {value: gangnam, source: "https://visitgangnam.net/en/places/coex-tourists-favorite-one-stop-attraction"}
+  stood: {from: "2000-04", source: "https://en.wikipedia.org/wiki/Starfield_COEX_Mall", note: "the month the building work was done; it opened on 3 May 2000 (https://ko.wikipedia.org/wiki/스타필드_코엑스몰)"}
+  construction:
+    - {from: "1997-05", until: "2000-04", source: "https://en.wikipedia.org/wiki/Starfield_COEX_Mall"}
+    - {from: "2013-03", until: "2014-11", source: "https://ko.wikipedia.org/wiki/스타필드_코엑스몰", note: "the whole mall made over; done on 27 November 2014 by the English article"}
+  maker:
+    - {value: RTKL, role: designer, source: "https://en.wikipedia.org/wiki/Starfield_COEX_Mall"}
+    - {value: Gensler, role: designer, source: "https://en.wikipedia.org/wiki/Starfield_COEX_Mall", note: "under the theme Unfolding Sky; the page does not say of which of the two works"}
+  use: {value: shopping mall, from: "2000-05-03", source: "https://ko.wikipedia.org/wiki/스타필드_코엑스몰", note: "run by the Shinsegae group since December 2016, on a lease of ten years that can be renewed for ten more (https://www.koreatimes.co.kr/business/companies/20161028/shinsegae-to-run-starfield-coex)"}
+  access: {value: open, source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=73375", note: "10:30-22:00 every day of the year, free; single shops keep their own days. The page has no date; the district's, of December 2026, gives the same hours (https://visitgangnam.net/en/places/coex-tourists-favorite-one-stop-attraction)"}
+  visible: something
+  address: "513 Yeongdong-daero, Gangnam-gu, Seoul"
+  website: {value: "https://www.starfield.co.kr/coexmall", source: "https://en.wikipedia.org/wiki/Starfield_COEX_Mall", note: "not opened: its terms could not be read"}
+  wikipedia_url: https://en.wikipedia.org/wiki/Starfield_COEX_Mall
+  picture: "COEX Mall Megabox Cinema Lobby 2016.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://visitgangnam.net/en/places/coex-tourists-favorite-one-stop-attraction"
+  - "https://ko.wikipedia.org/wiki/스타필드_코엑스몰"
+  - "https://en.wikipedia.org/wiki/Starfield_COEX_Mall"
+  - "https://www.koreatimes.co.kr/business/companies/20161028/shinsegae-to-run-starfield-coex"
+  - "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=73375"
+  - "https://de.wikipedia.org/wiki/COEX_Mall"
+  - "https://english.visitseoul.net/attractions/Coex-convention-center-en/ENP024663"
+  - "https://www.koreatimes.co.kr/amp/lifestyle/people-events/20261116/starfield-library-decorates-christmas-with-goblin-santa-palace-inspired-tree"
+unmodelled: []
+notes: |
+  A shopping mall under the trade centre at Samseong station, nearly all of it on one floor below the ground: 154,000 m² by the English article,
+  which calls it the largest underground mall in the world. It holds some hundreds of shops, a cinema, an aquarium and the Starfield Library, and passages lead to two underground stations.
+  It trades today: in November 2026 Shinsegae Property, which runs it, opened a winter show in the library that lasts to 31 January 2027.
+  The ten years of the lease end this December; no page read tells whether it was renewed.
+  The exhibition centre COEX over it is a house of its own. The owner of the mall is the Korea International Trade Association, by the English article.
