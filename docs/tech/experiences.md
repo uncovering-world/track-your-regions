@@ -3355,14 +3355,18 @@ retypes of places a reader sees (Arc de Triomphe `monument` → `arch`, Nelson's
 `sculpture` → `column`), none a change the source made; migration 146 cleared the inherited
 types a curator had not claimed, so each kind's next run files its places in its own words. A
 source declares its kind's words on the record it writes (`typeVocabulary`, from
-`KindRule.types`; the five kinds of the landmark pass do, Places of worship and Archaeology do not); the diff marks the rewrite in `textDifferences`, and the upsert's membership
+`KindRule.types`; the five kinds of the landmark pass do, Places of worship does with *no type* among
+its answers, since an ashram has no word of its own
+([ADR-0318](../decisions/0318-a-place-of-worships-type-follows-its-rule-without-a-curator.md)), and
+Archaeology does not); the diff marks the rewrite in `textDifferences`, and the upsert's membership
 `type` arm writes it by the same rule, and a type moved inside the vocabulary, `memorial` →
 `monument`, is written the same way (`type-within-vocabulary`, ADR-0193). A row a curator put back against the rule's refusal is filed by the held row's rule, on every
 source: a person kept it against the rule, not its type, so only a curator's claim on the type
 stands. The run writes nothing else of a refusal, so the rule reads the type of every admitted
 row it refuses (`FilteredEntity.type`), and `filePutBackTypes` writes it on the ones a pin keeps
 admitted, recorded as an update past the gate under the class `typePass` gives it
-(`recordPutBackTypes`). The Victory Arch and the Warsaw
+(`recordPutBackTypes`). A place of worship below its line is refused with no type, so one put back
+keeps the type it had (ADR-0318). The Victory Arch and the Warsaw
 Uprising Monument, put back into Monuments & memorials, held no type once migration 146 had run.
 An eighth, `unseen`, is every rewrite of a field no reader is shown, and a ninth, `typography`,
 a text rewritten in its typesetting alone ([ADR-0139](../decisions/0139-a-field-no-reader-sees-and-a-typographic-rewrite-pass-the-gate.md),
@@ -6492,7 +6496,10 @@ the best-rank `P31` statements with no end time, as a location is read). The Lal
 Mosque, a *cathedral* until 1571 and a *mosque* since 1571, is a Mosque, and Agios Nikolaos in
 Chania, a *mosque* until 1918 and an Orthodox church since 1919, a Church; a traveller who reads
 "Cathedral" for a working mosque goes dressed and timed for a service that is not held there.
-Westminster Abbey, a cathedral from 1540 until 1550, is a Church. Where no class that holds names a
+Westminster Abbey, a cathedral from 1540 until 1550, is a Church. A church whose name holds the word
+*cathedral* is a Cathedral, whatever Wikidata states: St Basil's in Moscow, never a bishop's seat,
+the Peter and Paul Cathedral in St Petersburg, none since 1858, Frankfurt Cathedral (ADR-0318).
+Where no class that holds names a
 type, the type every class gives stands: the Garden Museum in London, the church of
 St Mary-at-Lambeth until it became a museum, stays a Church in a kind that admits a building of
 worship whether or not it is used for worship (ADR-0273). Only an end ends a class: a later dated
@@ -6500,7 +6507,7 @@ class beside one that holds is not read as its end. Measured on the 8,457 places
 catalogue offered on 2026-12-20, reading it so would make 152 places whose cathedral is a *minor
 basilica* since a later year (Notre-Dame de Paris, Chartres) Churches, and even across faiths
 alone it turns the synagogues of El Tránsito and Santa María la Blanca in Toledo into churches,
-while the end alone changes 20 types and makes none of them wrong.
+while the end alone changed 20 types, five of them of churches called cathedrals, which the name keeps so.
 
 **The line is on the source row, and an admin moves it.** `api_config.enterSitelinks` and
 `api_config.staySitelinks` on `experience_sources` (22 and 18 for this source, seeded by
@@ -6597,12 +6604,10 @@ the row of its name are proposed as one place like any near pair (§ near places
   `castle` (Q23413) by Takht-e Soleyman, Ananuri and Loarre Castle. Killing either class would take
   the Potala, the Yonghe, Takht-e Soleyman and Ananuri with it, and Loarre carries the same two
   classes Ananuri does. So Pena Palace, Lambeth Palace and Loarre Castle are a curator's hand.
-- **A type is Wikidata's claim read faithfully**, which three rows make plain: Westminster Abbey
-  comes out a `cathedral` (Wikidata gives it `Anglican or Episcopal cathedral`, though it is a Royal
-  Peculiar and London's cathedral is St Paul's), St Basil's Cathedral comes out a `church` (its only
-  class is `Eastern Orthodox church building`), and the Shrine of Bahá'u'lláh comes out a `church`
-  (`sanctuary` sits under `church building`). `TYPE_OVERRIDES` is for a vocabulary that got a word
-  wrong, not for one row, so all three are a curator's hand.
+- **A type is Wikidata's claim read faithfully**, but for the name of a cathedral (ADR-0318). So the
+  Shrine of Bahá'u'lláh comes out a `church` (`sanctuary` sits under `church building`).
+  `TYPE_OVERRIDES` is for a vocabulary that got a word wrong, not for one row, so it is a curator's
+  hand.
 
 **What the runs measured** (five dry runs on the development stack, 2026-09-08 and 2026-09-09,
 `mode = 'preview'`, the catalogue untouched). Log 100 ran 27 m 55 s cold and admitted 1089 of 5347 fetched

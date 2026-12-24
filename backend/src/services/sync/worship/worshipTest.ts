@@ -216,13 +216,18 @@ export function typeOf(
  * *desecrated synagogue* since 1490 and a *secularized church* since 1964, and
  * is still the synagogue a traveller goes to Toledo to see; the Co-Cathedral
  * of Gerace, a *minor basilica* since 2018, is still a cathedral.
+ *
+ * A church its name calls a cathedral is one (ADR-0318), whether it never was
+ * a bishop's seat, as St Basil's in Moscow, or no longer is, as the Peter and
+ * Paul Cathedral in St Petersburg. Westminster Abbey, a cathedral for ten
+ * years, is a church, and the Moscow Cathedral Mosque a mosque.
  */
 export function typeToday(
   classes: readonly string[], type: WorshipType | null, facts: Pick<StandingFacts, 'classes' | 'standingClasses'> | undefined,
-  trees: Pick<WorshipTrees, 'types'>, religions: readonly string[] = [],
+  trees: Pick<WorshipTrees, 'types'>, religions: readonly string[] = [], name = '',
 ): WorshipType | null {
-  if (!facts) return type;
-  const ended = new Set(facts.classes.filter((cls) => !facts.standingClasses.includes(cls)));
-  if (!classes.some((cls) => ended.has(cls))) return type;
-  return typeOf(classes.filter((cls) => !ended.has(cls)), trees, religions) ?? type;
+  const ended = new Set(facts?.classes.filter((cls) => !facts.standingClasses.includes(cls)));
+  const today = classes.some((cls) => ended.has(cls))
+    ? typeOf(classes.filter((cls) => !ended.has(cls)), trees, religions) ?? type : type;
+  return today === 'church' && /\bcathedral\b/i.test(name) ? 'cathedral' : today;
 }

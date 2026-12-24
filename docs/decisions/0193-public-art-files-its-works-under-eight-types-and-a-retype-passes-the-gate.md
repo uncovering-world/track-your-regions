@@ -1,7 +1,7 @@
 # ADR-0193: Public art files its works under eight types, and a retype passes the gate
 
 **Date:** 2026-11-10
-**Status:** Accepted
+**Status:** Accepted — decision 4 narrowed by [ADR-0318](0318-a-place-of-worships-type-follows-its-rule-without-a-curator.md)
 **Issue:** [#2279](https://github.com/uncovering-world/track-your-regions/issues/2279)
 **Narrows:** [ADR-0135](0135-a-type-its-kind-has-no-word-for-passes-the-gate.md) decision 2
 

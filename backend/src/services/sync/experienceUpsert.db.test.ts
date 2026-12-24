@@ -604,7 +604,7 @@ describe('a rewrite a visitor would not notice passes the gate (#1353)', () => {
     const held = (await pool.query<{ metadata: Record<string, unknown> }>(
       'SELECT metadata FROM experiences WHERE id = $1', [created.experienceId],
     )).rows[0].metadata;
-    const record = (type: string | null) => ({ ...site(held), type, typeVocabulary: ['site', 'museum'] });
+    const record = (type: string | null, typeVocabulary: (string | null)[] = ['site', 'museum']) => ({ ...site(held), type, typeVocabulary });
     await pool.query(
       `UPDATE source_records SET curation_state = 'verified', published_at = NOW(), type = 'sculpture'
         WHERE experience_id = $1 AND source_id = $2`,
@@ -635,6 +635,10 @@ describe('a rewrite a visitor would not notice passes the gate (#1353)', () => {
       expect(retyped.changeSet.heldFields).toEqual([]);
       expect(retyped.changeSet.changedFields.map(f => [f.field, f.passedTheGate])).toEqual([['type', 'type-within-vocabulary']]);
       expect(await state()).toEqual({ type: 'museum', pointer: null, state: 'verified' });
+
+      // Where none is an answer of the kind's rule, it is written as a word is (ADR-0318).
+      await upsertExperienceRecord(record(null, ['site', 'museum', null]), { syncLogId: log });
+      expect(await state()).toEqual({ type: null, pointer: null, state: 'verified' });
     } finally {
       await pool.query('UPDATE source_records SET pending_change_sync_log_id = NULL WHERE experience_id = $1', [created.experienceId]);
       await pool.query('DELETE FROM experience_sync_changes WHERE sync_log_id = $1', [log]);

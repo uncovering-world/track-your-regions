@@ -42,10 +42,10 @@ vi.mock('./worship/pipeline.js', () => ({ collectPlacesOfWorship: vi.fn() }));
 vi.mock('./places/heldInMuseum.js', () => ({
   readAdmittedMuseums: vi.fn(async () => new Map()), refuseHeldInMuseums: vi.fn(async () => 0), statementsThrough: vi.fn(),
 }));
-// The places come from the pass's gather, which the mocked pipeline never asks; its trees type a cathedral, a mosque and a temple,
+// The places come from the pass's gather, which the mocked pipeline never asks; its trees type a cathedral, a mosque, a church and a temple,
 // and the one place it read, a fixture's own, is a *templo* of the Catholic faith.
 vi.mock('./places/gather.js', () => ({
-  shareOf: vi.fn(() => ({ trees: { types: new Map([['cathedral', new Set(['Q2977'])], ['mosque', new Set(['Q32815'])], ['temple', new Set(['Q44539'])]]) },
+  shareOf: vi.fn(() => ({ trees: { types: new Map([['cathedral', new Set(['Q2977'])], ['mosque', new Set(['Q32815'])], ['church', new Set(['Q16970'])], ['temple', new Set(['Q44539'])]]) },
     facts: new Map([['Q9450501', { religions: ['Q1841'] }]]),
   })),
 }));
@@ -364,6 +364,26 @@ describe('what the worship run fetches', () => {
 
     expect(result.items.map((p) => p.type)).toEqual(['church']);
   });
+
+  it('reads the place\'s name, which makes a church a cathedral (ADR-0318)', async () => {
+    // Two bishop's seats of the past that are churches today, one of them still called a cathedral.
+    const { fetchStandingFacts } = await import('./places/gone.js');
+    const former = () => standingFactsOf({ P31: [
+      { id: 'a', value: 'Q2977', qualifiers: { P582: [{ time: '+1858-00-00T00:00:00Z', precision: 9 }] } },
+      { id: 'b', value: 'Q16970' },
+    ] } as unknown as Record<string, CompactStatement[]>);
+    vi.mocked(fetchStandingFacts).mockResolvedValueOnce(new Map([['Q9450502', former()], ['Q9450503', former()]]));
+    mockedQuery.mockResolvedValueOnce(lineRow()).mockResolvedValueOnce({ rows: [] });
+    const seat = (qid: string, label: string) => place({ qid, label, type: 'cathedral', classes: ['Q2977', 'Q16970'], artworks: [] });
+    collected([seat('Q9450502', 'Peter and Paul Cathedral'), seat('Q9450503', 'Westminster Abbey')]);
+
+    const result = await (await configOf()).fetchItems(progress(), []);
+
+    expect(result.items.map((p) => p.type)).toEqual(['cathedral', 'church']);
+    // What files a put-back place's type (`filePutBackTypes`): the kind's words, and never none.
+    expect(result.typeVocabulary).toContain('cathedral');
+    expect(result.typeVocabulary).not.toContain(null);
+  });
 });
 
 describe('what the worship run writes', () => {
@@ -449,6 +469,8 @@ describe('what the worship run writes', () => {
     const params = mockedUpsert.mock.calls[0][0];
     expect(params.type).toBeNull();
     expect(params.tags).toEqual(['worship']);
+    // Its type passes the gate, and so does none (ADR-0318).
+    expect(params.typeVocabulary).toEqual(expect.arrayContaining(['church', 'mosque', null]));
     // A place through door one is admitted for its own fame, and no work names it.
     expect(params.admittedFor).toBeNull();
   });
