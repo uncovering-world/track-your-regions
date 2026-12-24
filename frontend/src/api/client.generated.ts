@@ -1928,6 +1928,15 @@ export interface RegionVisitState {
   region_id: number;
   /** counted: a visit counts in the region, by a tick on a region of the view's counting layer (its leaves) or a place ticked in one, here or in a region under it: Toscana, Italy and Europe after the Uffizi. somewhere: the reader was in it and has not said where on the layer, by a tick above the layer (France), a tick in another view that this view holds only above the layer, or a place in two counted regions whose side is not said (the Øresund Bridge paints the region holding Hovedstaden and Skåne, and neither of them). */
   how: RegionVisitStateHow;
+  name: string;
+  /** The region it stands under in the view, or null at the top. */
+  parent_region_id: number | null;
+  /**
+     * How many regions of today stand directly under it: 20 for Italy, 0 for a leaf.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  parts: number;
   /** The reader's own tick on this region, or null where it is painted by other visits alone. */
   tick: RegionVisitStateTick;
 }

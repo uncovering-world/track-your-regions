@@ -42,8 +42,8 @@ beforeEach(() => {
 describe("reading how a view's regions read visited", () => {
   it("asks the caller's own visits, and answers a tick only on a region the caller ticked", async () => {
     mockedQuery.mockResolvedValueOnce({ rows: [
-      { region_id: 1, how: 'counted', marked_at: null, notes: null, ticked: false },
-      { region_id: 2, how: 'somewhere', marked_at: AT, notes: 'around 2015', ticked: true },
+      { region_id: 1, how: 'counted', name: 'Italy', parent_region_id: 9, parts: 20, marked_at: null, notes: null, ticked: false },
+      { region_id: 2, how: 'somewhere', name: 'Europe', parent_region_id: null, parts: 48, marked_at: AT, notes: 'around 2015', ticked: true },
     ] });
     const res = makeRes();
 
@@ -51,8 +51,8 @@ describe("reading how a view's regions read visited", () => {
 
     expect(mockedQuery.mock.calls[0][1]).toEqual([READER.id, 5]);
     expect(res.json).toHaveBeenCalledWith([
-      { region_id: 1, how: 'counted', tick: null },
-      { region_id: 2, how: 'somewhere', tick: { marked_at: AT.toISOString(), notes: 'around 2015' } },
+      { region_id: 1, how: 'counted', name: 'Italy', parent_region_id: 9, parts: 20, tick: null },
+      { region_id: 2, how: 'somewhere', name: 'Europe', parent_region_id: null, parts: 48, tick: { marked_at: AT.toISOString(), notes: 'around 2015' } },
     ]);
   });
 

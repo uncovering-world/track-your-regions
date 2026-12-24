@@ -594,7 +594,9 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
     expect(await states()).toContain(SITE);
     expect(await counts()).toEqual({ [SITE]: { visited: 1, total: 3 } });
     expect(await getRegionVisitStates({ params: { worldViewId: worldView }, caller: traveller() }))
-      .toEqual([{ region_id: regions[0], how: 'counted', tick: null }]);
+      .toEqual([{
+        region_id: regions[0], how: 'counted', name: 'Finland (visits fixture)', parent_region_id: null, parts: 0, tick: null,
+      }]);
   });
 
   it('reads a work seen from a tick on one cast, on that cast alone, which its untick takes back (ADR-0232 decision 4)', async () => {
