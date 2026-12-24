@@ -1,3 +1,4 @@
+import { expect } from 'vitest';
 import { pool } from '../index.js';
 import { inRegionTransaction, saveDrawnOutline } from '../regionWriter.js';
 import { assignExperienceToRegion, unassignExperienceFromRegion } from '../../controllers/experience/curationRegionController.js';
@@ -108,6 +109,25 @@ export async function seed(): Promise<void> {
     "INSERT INTO experiences (id, name) VALUES ($1, 'Thieboudienne'), ($2, 'A kora maker'), ($3, 'A Chianti cellar'), ($4, 'Ceebu jen')",
     [THIEBOUDIENNE, KORA, CHIANTI_WINE, CEEBU_JEN],
   );
+}
+
+/**
+ * Whatever a spec wrote, its commits left every hand placement listing what
+ * the trees as they stand give it, and every place where its placements list it.
+ */
+export async function expectListedAsRuled(): Promise<void> {
+  const placed = await pool.query<{ id: number }>(
+    "SELECT DISTINCT experience_id AS id FROM experience_regions WHERE assignment_type = 'manual' AND experience_id = ANY($1::int[])", [PLACES],
+  );
+  const ruled = await pool.query(`
+    SELECT l.placement_id, l.region_ids, er.listed_region_ids AS held
+      FROM hand_placement_listings($1::int[]) l JOIN experience_regions er ON er.id = l.placement_id`,
+  [placed.rows.map((row) => row.id)]);
+  for (const row of ruled.rows) expect(row.held).toEqual(row.region_ids);
+  const pairs = `SELECT er.experience_id, r.id FROM experience_regions er JOIN regions r ON r.id = ANY(er.listed_region_ids) AND NOT r.ended
+                  WHERE er.experience_id = ANY($1::int[])`;
+  const named = "SELECT experience_id, region_id FROM experience_shape_regions WHERE basis = 'named' AND experience_id = ANY($1::int[])";
+  expect((await pool.query(`(${pairs} EXCEPT ${named}) UNION ALL (${named} EXCEPT ${pairs})`, [PLACES])).rows).toEqual([]);
 }
 
 /** The cards an admin is shown: every asked row. */

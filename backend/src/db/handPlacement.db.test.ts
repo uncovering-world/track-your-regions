@@ -1,4 +1,4 @@
-import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
 import { deleteRegions, inRegionTransaction, retireRegions } from './regionWriter.js';
 import { answerHandPlacement, queryHandPlacements } from '../controllers/experience/handPlacements.js';
@@ -8,7 +8,7 @@ import { mergeChildIntoParent, removeRegionFromImport } from '../controllers/adm
 import { smartFlatten } from '../controllers/admin/wvImportFlattenController.js';
 import {
   ADMIN, VOYAGE, D, A, V, THIEBOUDIENNE, KORA, CHIANTI_WINE, REGIONAL, caller, box, clear, regions, seed,
-  everyRow, place, redrawChianti, reparent, shares, covering, rowsIn, regionIds, lastChange,
+  expectListedAsRuled, everyRow, place, redrawChianti, reparent, shares, covering, rowsIn, regionIds, lastChange,
 } from './seed/handPlacement.fixtures.js';
 
 /**
@@ -22,6 +22,7 @@ import {
  */
 
 beforeEach(seed);
+afterEach(expectListedAsRuled);
 afterAll(async () => {
   await clear();
   await pool.end();
@@ -468,7 +469,7 @@ describe('what a region edit reads again around a hand placement (#2652, review 
     await inRegionTransaction(async (tx) => {
       await tx.query('INSERT INTO region_members (region_id, division_id) VALUES ($1, $2)', [V.TUSCANY, D.SIENA]);
       const retiring = await retireRegions(tx, [V.CHIANTI], {
-        act: 'flattened', landHanded: true, gainedDivisions: [D.SIENA], decidedBy: caller.id,
+        act: 'flattened', landHanded: true, decidedBy: caller.id,
       });
       await deleteRegions(tx, retiring);
     });

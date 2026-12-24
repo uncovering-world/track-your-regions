@@ -10,7 +10,7 @@ import type { RegionsRow } from '../../db/schema.generated.js';
 import { notFound } from '../../middleware/errorHandler.js';
 import {
   deleteRegions, inRegionTransaction, insertDrawnRegion, insertRegion, invalidateRegionGeometry,
-  lockRegion, lockSubtree, moveChildRegions, relistAfterReparent, retireRegions, setRegionPeriod, type RegionTx,
+  lockRegion, lockSubtree, moveChildRegions, retireRegions, setRegionPeriod, type RegionTx,
   updateRegionFields,
 } from '../../db/regionWriter.js';
 import { moveMembersToRegion } from './helpers.js';
@@ -167,16 +167,15 @@ type UpdateRegionBody = z.output<typeof updateRegionBodySchema>;
 /**
  * Move the parent's memberships of the division the region is named after
  * (a region created with "Also create as subregion") to the new parent, in two
- * set-based statements on the caller's transaction, and answer the divisions
- * that left the old parent.
+ * set-based statements on the caller's transaction.
  */
 async function moveDivisionMembershipsForParentChange(
   tx: RegionTx,
   oldParentId: number | null,
   newParentId: number | null,
   regionName: string,
-): Promise<number[]> {
-  if (oldParentId === null) return [];
+): Promise<void> {
+  if (oldParentId === null) return;
 
   const moved = await tx.query<{ division_id: number }>(
     `DELETE FROM region_members rm
@@ -195,7 +194,6 @@ async function moveDivisionMembershipsForParentChange(
       [newParentId, moved.rows.map(r => r.division_id)],
     );
   }
-  return moved.rows.map(r => r.division_id);
 }
 
 /**
@@ -233,10 +231,7 @@ export async function updateRegion(
     // it. Same reason deleteRegion names its parent: a DELETE fires no trigger on
     // geom either.
     if (newParentId !== undefined && oldParentId !== newParentId) {
-      const moved = await moveDivisionMembershipsForParentChange(tx, oldParentId, newParentId, current.name);
-      // Once the members have moved too: a hand placement's listing in
-      // another view follows the bricks both parents hold now (ADR-0219 decision 7).
-      await relistAfterReparent(tx, regionId, [oldParentId, newParentId], moved);
+      await moveDivisionMembershipsForParentChange(tx, oldParentId, newParentId, current.name);
       await invalidateRegionGeometry(tx, regionId);
       if (oldParentId) await invalidateRegionGeometry(tx, oldParentId);
       if (newParentId) await invalidateRegionGeometry(tx, newParentId);

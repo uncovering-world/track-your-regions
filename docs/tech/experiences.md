@@ -9849,8 +9849,8 @@ reader's set composes a record in a kind (ADR-0100 decision 2, ADR-0198). The ca
 **A hand placement moves with its region** ([ADR-0219](../decisions/0219-a-visit-is-one-row-on-what-the-traveller-met-and-a-tick-on-a-region-moves-or-asks-when-the-region-goes.md)
 decisions 4, 6 and 7, #2652). A curator's `manual` row names a region of one world view; every
 other view lists the place in that region's **covering region** there, written as basis `named`
-rows by `refresh_place_named_regions()` (`db/init/11-hand-placement.sql`) whenever a manual row is
-written, withdrawn, moved or answered, and by a placement of every place. Whether one region holds
+rows by `refresh_place_named_regions()` (`db/init/11-hand-placement.sql`). It runs at the commit of
+any write that changes what a placement lists (below), and in a placement of every place. Whether one region holds
 another is a comparison of their **bricks**, the divisions of the base layer each is assembled
 from (`region_bricks()`: its own members and those of every region under it), weighed by
 `administrative_divisions.geom_area_km2`: a region holds another when it holds each of its bricks
@@ -9907,37 +9907,42 @@ before the place's keys, the order
 an edit takes them in, so an edit deleting it either moves the new row or finds none. A place merge
 that moves a manual row, or its undo, lists both places again: the row takes its list with it, asked
 about or not, so each place is listed where the rows it holds put it (#2836); a removal from the region keeps out the automatic row the refresh would give back.
-An edit that lists places again and a hand placement in another view are ordered on the view's tree
-(`VIEW_TREE_LOCK`, `db/locks.ts`, #2833), the outermost lock on both sides: an edit holds its own
-view's tree alone before it locks a region of it (`lockRegion`, `lockSubtree`, `setRegionParent`,
-`retireRegions`), and every writer of a hand placement, the placement run included, shares every view's
-tree before any lock of its own (`shareViewTrees`). A placement committed first is read by the edit, and one made while the edit is
-open waits and lists by the tree the edit commits; neither waits for the other in a cycle.
-An import's undo of a dismissal, a prune or a smart flatten lists those places again in its own
-transaction, from the regions and members it gives back (`relistAfterRestore`, #2836), so a record
-placed in the Administrative Toscana is listed again where the Wikivoyage regions back put it. The
-undo holds its view's tree first, as every edit does, so a placement made while it is open lists by
-the tree the undo commits.
-The places another view's hand placement listed in a region deleted are listed again in the same
-transaction, so a Wikivoyage Senegal deleted with its land stops listing a record placed in the
-Administrative Senegal; where the land goes with it, so are the places placed by hand in the
-regions above it and the places other views' hand placements put on that land
-(`hand_placed_over()`), since those regions hold less, and the places other views' hand placements
-put on the divisions an import's smart flatten gives the region kept whole, one it matched to a
-region going or one a region going held a cut of (`RegionChange.gainedDivisions`), since those
-regions hold more. A region moved under another parent lists
-again, once the edit has also moved the division it is named after, the places other views' hand
-placements list in its branch and in the regions above it on one side only, before or after (on
-both sides too where divisions moved, since a cut of the old parent arrives whole on the new), the
-places placed by hand in those regions, and the places other views' hand placements put on the
-ground that moved, so a region that comes to hold all of a placement's ground starts listing it.
-An edit that moves members without
-deleting or moving a region is read at the next placement of every place. A redrawn outline of a region that holds no division asks about
+
+**What a hand placement lists is written once, at the commit** (`settle_place_ground()`,
+`db/init/19-derived-at-commit.sql`, #3351, #2836). No writer asks for it. A manual row made, moved to
+another region or place, asked about, answered or withdrawn marks its place in
+`hand_placement_marks`. A write of a world view's tree marks what moved: the region made, moved,
+closed, opened again, deleted or brought back by an undo; the one it left and the one it went to; and
+a member gained, lost or given another cut, with its region. That holds for the editor, an import,
+its undo and an accepted match alike. The commit then reads which placements the edit may
+list elsewhere (`places_listed_around()`), and lists those alone:
+
+- the ones placed in a region that gained or lost ground, or in one above it: a record placed in the
+  Wikivoyage West Africa, once The Gambia has left Senegambia;
+- the ones whose own region shares a division with the ground that moved, listed there before or not:
+  a record placed in the Administrative Toscana, once the Wikivoyage Tuscany is brought back by an
+  undo;
+- of those asked about, which follow no edit, the ones that list a region that closed, opened or came
+  back, since a region gone or closed gives no row meanwhile.
+
+A world view deleted takes its manual rows with it, and the other views stop listing what they gave.
+A writer that reads where the place stands before its commit asks for the settling itself (a
+placement withdrawn, a place removed from a region, a question answered with "leave out").
+
+An edit of a tree and a hand placement in another view are ordered on the view's tree
+(`VIEW_TREE_LOCK`, `db/locks.ts`, #2833), the outermost lock on both sides. Every write of a region's
+place in the tree, or of a member, holds its own view's tree alone: an edit before it locks a region
+(`lockRegion`, `lockSubtree`, `setRegionParent`, `retireRegions`), and a region made or a member
+written by a trigger before the row is touched (`hold_region_tree()`, `hold_member_tree()`). Every writer of a hand placement, the placement run
+included, shares every view's tree before any lock of its own (`shareViewTrees`). A placement committed
+first is read by the edit, and one made while the edit is open waits and lists by the tree the edit
+commits; neither waits for the other in a cycle.
+
+A redrawn outline of a region that holds no division asks about
 the placements on it the same way (`saveDrawnOutline`), since no brick says whether the new
 outline is the same ground. A placement with nowhere to go, on a root no edit hands its land to,
 refuses the edit with the region named. Undoing an import's removal (`restoreRegions`) brings the
-regions back without the manual rows moved off them, and the deletion of a whole world view is
-not covered yet (#2653).
+regions back without the manual rows moved off them.
 
 Measured on the development catalogue on 2026-11-11 (a read of the expected rows against the rows
 held, 0.3 s for every place): 72,083 expected rows, 15,778 of them new, and 194 held rows no

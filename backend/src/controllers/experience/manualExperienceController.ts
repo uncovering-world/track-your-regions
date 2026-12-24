@@ -126,8 +126,6 @@ async function insertManualExperience(
     INSERT INTO experience_regions (experience_id, region_id, assignment_type, assigned_by)
     VALUES ($1, $2, 'manual', $3)
   `, [experienceId, body.regionId, userId]);
-  // Every other world view lists the place where this region's ground is (ADR-0219 decision 7).
-  await client.query('SELECT refresh_place_named_regions(ARRAY[$1::int])', [experienceId]);
 
   // The kind the place was created in is its membership's, which the writer names.
   await logCurationAct(client, {

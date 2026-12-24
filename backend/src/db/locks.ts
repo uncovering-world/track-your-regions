@@ -86,9 +86,10 @@
  *   largest world view. Its reach into `experiences` is a key share,
  *   compatible with the mode below.
  * - `settle_place_ground()` runs the same two statements at the commit of any
- *   write that moved a place (#3351, `db/init/19-derived-at-commit.sql`), over
- *   the places it moved, after that writer's object locks. So it and the
- *   rebuild wait for each other in one direction only.
+ *   write that moved a place, wrote a hand placement or changed a world view's
+ *   tree (#3351, `db/init/19-derived-at-commit.sql`), over the places it
+ *   moved and the hand placements around it, after that writer's object
+ *   locks. So it and the rebuild wait for each other in one direction only.
  * - `refresh_place_regions()` writes a place's rows of `experience_regions`,
  *   and those of the wholes it is a part of, from inside the writers above: placement
  *   calls it last, and the triggers that follow a record's gate and a part
@@ -242,7 +243,13 @@ export const PART_WORDS_LOCK = 2118;
  * - **an edit holds its own view's key alone** (`holdViewTree`,
  *   `db/regionWriter.ts`) before it locks a region row of the view:
  *   `lockRegion`, `lockSubtree`, `setRegionParent`, `retireRegions`, and
- *   `holdWorldViewTree` where a handler locks rows itself;
+ *   `holdWorldViewTree` where a handler locks rows itself. A region made and
+ *   a member written (an import's match, a review's accept) take it by a
+ *   trigger before the row is touched (`hold_region_tree()`, `hold_member_tree()`): each lists
+ *   places again at its commit, and would come to their keys with the
+ *   region's row locked. Two such writes of one member row wait on the row
+ *   itself first, so of two admins changing one member at once PostgreSQL may
+ *   refuse the one;
  * - **a writer of a hand placement shares every view's key**, in id order
  *   (`shareViewTrees`), before any lock of its own: its regions, its places
  *   and a place's region keys. So does the full rebuild

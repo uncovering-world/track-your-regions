@@ -633,11 +633,15 @@
     },
     {
       "id": "listings-kept-beside-the-placement",
-      "what": "the regions a hand placement gives in other world views, copied by a merge and noted on its record, and read for one region at a time; each placement holds its own list (experience_regions.listed_region_ids, hand_placement_listings())",
+      "what": "the regions a hand placement gives in other world views, copied by a merge and noted on its record, read for one region at a time, and listed again by each writer that remembered to; each placement holds its own list (experience_regions.listed_region_ids, hand_placement_listings()), written at the commit (settle_place_ground(), places_listed_around())",
       "names": [
         "namedAdded",
         "place_named_regions",
-        "covering_region"
+        "covering_region",
+        "hand_placed_over",
+        "relistAfterRestore",
+        "relistAfterReparent",
+        "gainedDivisions"
       ],
       "issue": 3351
     }
@@ -695,6 +699,12 @@
       "entry": "listings-kept-beside-the-placement",
       "path": "db/init/11-hand-placement.sql",
       "text": "DROP FUNCTION IF EXISTS place_named_regions(integer[]);",
+      "why": "the file is applied again to a database that holds the function, and drops it there"
+    },
+    {
+      "entry": "listings-kept-beside-the-placement",
+      "path": "db/init/11-hand-placement.sql",
+      "text": "DROP FUNCTION IF EXISTS hand_placed_over(integer[], integer);",
       "why": "the file is applied again to a database that holds the function, and drops it there"
     },
     {

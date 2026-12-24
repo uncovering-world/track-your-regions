@@ -60,6 +60,9 @@ CREATE INDEX IF NOT EXISTS idx_experience_regions_experience ON experience_regio
 -- none of them from the table (#2283).
 CREATE INDEX IF NOT EXISTS idx_experience_regions_region_listing
     ON experience_regions USING btree (region_id) INCLUDE (experience_id, listing);
+-- The hand placements, a handful among the automatic rows: a region edit reads those around it.
+CREATE INDEX IF NOT EXISTS idx_experience_regions_manual
+    ON experience_regions USING btree (region_id) WHERE (assignment_type = 'manual');
 CREATE INDEX IF NOT EXISTS idx_experience_regions_asking
     ON experience_regions USING btree (region_id) WHERE (offered_region_ids IS NOT NULL);
 

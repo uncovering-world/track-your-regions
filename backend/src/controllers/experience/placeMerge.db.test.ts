@@ -258,7 +258,6 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
        VALUES ($1, $2, 'manual', $3, 'Senegal', '{}', ARRAY[$4::int])`,
       [SITE, asked, curatorId, listed],
     );
-    await pool.query(`INSERT INTO experience_shape_regions (experience_id, region_id, basis) VALUES ($1, $2, 'named')`, [SITE, listed]);
     const named = async (id: number) => (await pool.query<{ region_id: number }>(
       `SELECT region_id FROM experience_shape_regions WHERE experience_id = $1 AND basis = 'named' ORDER BY 1`, [id],
     )).rows.map(row => row.region_id);
@@ -276,7 +275,6 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
        VALUES ($1, $2, 'manual', $3, 'Dakar', '{}', ARRAY[$4::int])`,
       [WORSHIP, ownAsked, curatorId, own],
     );
-    await pool.query(`INSERT INTO experience_shape_regions (experience_id, region_id, basis) VALUES ($1, $2, 'named')`, [WORSHIP, own]);
 
     try {
       const merged = await mergePlaces({ survivorId: WORSHIP, foldedId: SITE, mergedBy: null, reason: 'equal_wikidata_item' });
@@ -289,7 +287,6 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
         await pool.query(
           "DELETE FROM experience_regions WHERE experience_id = $1 AND region_id = $2 AND assignment_type = 'manual'", [WORSHIP, asked],
         );
-        await pool.query('SELECT refresh_place_named_regions(ARRAY[$1::int])', [WORSHIP]);
         expect(await named(WORSHIP)).toEqual([own]);
       }
       // Undone, each takes back its own listings and nothing of the other's;

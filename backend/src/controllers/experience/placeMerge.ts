@@ -321,8 +321,9 @@ async function moveRejections(client: PoolClient, from: number, to: number, only
  * with the place's other row (`deleteRegions`) is gone, and nothing moves back
  * for it. The row carries what it lists in every other
  * world view (`listed_region_ids`, ADR-0219 decision 7), asked about or not,
- * and both places are listed again from the rows each then holds, which also
- * gives the place that gave one up the automatic row its own ground gives there.
+ * and the commit lists both places again from the rows each then holds, which
+ * also gives the place that gave one up the automatic row its own ground gives
+ * there (`settle_place_ground()`).
  */
 async function moveManualAssignments(client: PoolClient, from: number, to: number, only?: number[]): Promise<number[]> {
   await client.query(
@@ -340,7 +341,6 @@ async function moveManualAssignments(client: PoolClient, from: number, to: numbe
       RETURNING f.id`,
     [from, to, only ?? null],
   );
-  if (result.rows.length > 0) await client.query('SELECT refresh_place_named_regions(ARRAY[$1::int, $2::int])', [from, to]);
   return result.rows.map(row => row.id);
 }
 

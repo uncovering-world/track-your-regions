@@ -627,6 +627,9 @@ a kind that refuses the record or takes it back. The first deferred trigger of t
 where the ground of every place marked lies, in every world view with geometry, and from there the
 regions each is listed in. However often a transaction moves a place before that, it is placed once.
 
+- The same settling lists again the hand placements the transaction wrote, and those around the
+  regions whose tree it edited (`hand_placement_marks`, `experiences.md` § A hand placement moves with
+  its region), so each place's regions are written once from both.
 - No writer calls it. One that reads the regions before its commit may ask for it early, and the commit
   then places only what moved after that.
 - A placement that fails fails the commit, so an outline and the regions it gives are written together
@@ -635,7 +638,7 @@ regions each is listed in. However often a transaction moves a place before that
   functions that take those keys, so a writer and a region edit never wait for each other in a cycle
   (`backend/src/db/locks.ts`). The key of the crowding recount comes after the region keys:
   `recount_crowding()` places what the transaction moved before it takes its own.
-- A change of a region's own geometry marks no place: Region Assignment places every place of the view.
+- A change of a region's own outline marks no place: Region Assignment places every place of the view.
 
 ## Tile cache busting
 

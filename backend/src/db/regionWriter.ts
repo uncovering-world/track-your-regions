@@ -260,42 +260,6 @@ export async function restoreRegions(
 }
 
 /**
- * List again, once an undo has given `regionId` back its regions or its
- * members, the places whose listing in another view it changes (ADR-0219
- * decision 7, #2836): those placed by hand in it, in a region under it or one
- * above it, those another view's hand placement lists there, and those another
- * view's hand placement puts on its bricks or on `divisions` (the members it
- * held before the undo). A placement a curator is asked about keeps its own list
- * (`listed_region_ids`) until the answer, as after the edit (`hand_placement_listings()`).
- */
-export async function relistAfterRestore(tx: RegionTx, regionId: number, divisions: readonly number[] = []): Promise<void> {
-  const listed = await tx.query<{ places: number[] }>(`
-    WITH RECURSIVE around (id) AS (
-      SELECT $1::int
-      UNION
-      SELECT r.parent_region_id FROM regions r JOIN around a ON r.id = a.id WHERE r.parent_region_id IS NOT NULL),
-    branch (id) AS (
-      SELECT $1::int
-      UNION
-      SELECT r.id FROM regions r JOIN branch b ON r.parent_region_id = b.id),
-    touched (id) AS (SELECT id FROM around UNION SELECT id FROM branch)
-    SELECT ARRAY(
-      SELECT er.experience_id FROM experience_regions er
-       WHERE er.assignment_type = 'manual' AND er.region_id IN (SELECT id FROM touched)
-      UNION
-      SELECT esr.experience_id FROM experience_shape_regions esr
-       WHERE esr.basis = 'named' AND esr.region_id IN (SELECT id FROM touched)
-      UNION
-      SELECT unnest(hand_placed_over(
-        ARRAY(SELECT b.division_id FROM region_bricks(ARRAY[$1::int]) b) || $2::int[],
-        (SELECT r.world_view_id FROM regions r WHERE r.id = $1)))
-      ORDER BY 1) AS places
-  `, [regionId, divisions]);
-  const places = listed.rows[0]?.places ?? [];
-  if (places.length > 0) await tx.query('SELECT refresh_place_named_regions($1::int[])', [places]);
-}
-
-/**
  * The rows in an order where each one's parent, when it is among them, comes
  * first. A parent outside the set is taken to exist already.
  */
@@ -334,7 +298,8 @@ const FIELD_COLUMNS: ReadonlyArray<[keyof RegionFields, string]> = [
  * Write the fields the form sent, and nothing else. False where the region is
  * gone; true, with no statement, where nothing was sent. A new parent is
  * written here and nothing follows it: the editor moves the members that go
- * with the region first, then lists the places again (`relistAfterReparent`).
+ * with the region, and the commit lists again the places placed by hand on
+ * the ground that moved (`settle_place_ground()`).
  */
 export async function updateRegionFields(tx: RegionTx, regionId: number, fields: RegionFields): Promise<boolean> {
   await refuseClosedParent(tx, fields.parentRegionId);
@@ -361,64 +326,11 @@ export async function setRegionName(tx: RegionTx, regionId: number, name: string
   await tx.query('UPDATE regions SET name = $1 WHERE id = $2', [name, regionId]);
 }
 
-/**
- * Move a region under another parent. The region is read locked, so a second
- * move of it waits and lists the places again from the parent this one wrote.
- */
+/** Move a region under another parent, its view's tree held before the region is locked. */
 export async function setRegionParent(tx: RegionTx, regionId: number, parentRegionId: number | null): Promise<void> {
   await holdViewTree(tx, 'SELECT world_view_id FROM regions WHERE id = $1', [regionId]);
-  const before = await tx.query<{ parent_region_id: number | null }>(
-    'SELECT parent_region_id FROM regions WHERE id = $1 FOR UPDATE', [regionId],
-  );
   await refuseClosedParent(tx, parentRegionId);
   await tx.query('UPDATE regions SET parent_region_id = $1 WHERE id = $2', [parentRegionId, regionId]);
-  await relistAfterReparent(tx, regionId, [before.rows[0]?.parent_region_id ?? null, parentRegionId]);
-}
-
-/**
- * A region moved under another parent, with the divisions `movedDivisions`
- * that went from one parent to the other beside it: the regions above it on
- * one side only, before or after, now hold other bricks (those above both
- * keep theirs, unless divisions moved: a cut on the old parent arrives whole
- * on the new one, so those above both are read again too), so every place
- * another view's hand placement lists in them
- * or in the region's branch, every place placed by hand in them, and every
- * place another view's hand placement puts on the ground that moved, listed
- * there or not yet, is listed again (ADR-0219 decision 7). Called once the
- * edit has moved everything, in its transaction.
- */
-export async function relistAfterReparent(
-  tx: RegionTx, regionId: number, parents: Array<number | null>, movedDivisions: readonly number[] = [],
-): Promise<void> {
-  if (parents[0] === parents[1]) return;
-  // Held already where the edit locked the region; taken here for an edit that moved it unlocked.
-  await holdViewTree(tx, 'SELECT world_view_id FROM regions WHERE id = $1', [regionId]);
-  const listed = await tx.query<{ places: number[] }>(`
-    WITH RECURSIVE chain (side, id) AS (
-      SELECT s.side, s.id FROM unnest($1::int[]) WITH ORDINALITY AS s(id, side) WHERE s.id IS NOT NULL
-      UNION
-      SELECT c.side, r.parent_region_id FROM regions r JOIN chain c ON r.id = c.id WHERE r.parent_region_id IS NOT NULL),
-    changed (id) AS (
-      SELECT id FROM chain GROUP BY id HAVING count(DISTINCT side) = 1 OR cardinality($3::int[]) > 0),
-    branch (id) AS (
-      SELECT $2::int
-      UNION
-      SELECT r.id FROM regions r JOIN branch b ON r.parent_region_id = b.id)
-    SELECT ARRAY(
-      SELECT esr.experience_id FROM experience_shape_regions esr
-       WHERE esr.basis = 'named'
-         AND (esr.region_id IN (SELECT id FROM changed) OR esr.region_id IN (SELECT id FROM branch))
-      UNION
-      SELECT er.experience_id FROM experience_regions er
-       WHERE er.assignment_type = 'manual' AND er.region_id IN (SELECT id FROM changed)
-      UNION
-      SELECT unnest(hand_placed_over(
-        ARRAY(SELECT b.division_id FROM region_bricks(ARRAY[$2::int]) b) || $3::int[],
-        (SELECT r.world_view_id FROM regions r WHERE r.id = $2)))
-      ORDER BY 1) AS places
-  `, [parents, regionId, movedDivisions]);
-  const places = listed.rows[0]?.places ?? [];
-  if (places.length > 0) await tx.query('SELECT refresh_place_named_regions($1::int[])', [places]);
 }
 
 /**
@@ -538,12 +450,12 @@ export async function setRegionPeriod(
  * question, its name and change, and offers the closing's regions in place
  * of the closed one, which can hold it no more), kept on it meanwhile with the listings it
  * had in the other views, which follow nothing until the answer
- * (`refresh_place_named_regions()`), with the open region of the view that
+ * (`hand_placement_listings()`), with the open region of the view that
  * holds all of its divisions offered (`covering_regions()`, Azerbaijan for
  * Artsakh), or, where none holds them, the regions above it
- * (`region_offers()`); and each place it held by its ground, or listed
- * through another view's hand placement, placed again, now that placement
- * and covers leave it out.
+ * (`region_offers()`); and each place it held by its ground placed again, now
+ * that placement leaves it out. What another view's hand placement listed in
+ * it, the commit lists again.
  */
 async function closeRegionPlacements(
   tx: RegionTx, regionId: number, region: { name: string; world_view_id: number }, decidedBy: number | null,
@@ -584,16 +496,15 @@ async function closeRegionPlacements(
   }
   await tx.query('SELECT refresh_place_shape_regions($1::int[], $2)', [places, region.world_view_id]);
   await tx.query('SELECT refresh_place_regions($1::int[], $2)', [places, region.world_view_id]);
-  await tx.query('SELECT refresh_place_named_regions($1::int[])', [places]);
 }
 
 /**
  * The places of the region `regionId`, opened again, placed again as they
  * would have been had it never closed: each place put in it by hand, whose
  * question its closing asked is withdrawn, so that its listings in the other
- * views follow its placement again; each place whose point, outline or line, or whose kind record's
- * point, meets its outline; and each place another view's hand placement puts
- * on its divisions (`hand_placed_over()`), which the closing placed again too.
+ * views follow its placement again; and each place whose point, outline or line, or whose kind record's
+ * point, meets its outline. What another view's hand placement puts on its
+ * divisions, the commit lists again.
  */
 async function placeAgainOnGround(tx: RegionTx, regionId: number, worldViewId: number): Promise<void> {
   const { rows: [held] } = await tx.query<{ places: number[] }>(`
@@ -607,10 +518,8 @@ async function placeAgainOnGround(tx: RegionTx, regionId: number, worldViewId: n
       SELECT m.experience_id FROM source_records m JOIN regions r ON r.id = $1
        WHERE r.geom IS NOT NULL AND m.kind_id IS NOT NULL AND m.admission <> 'refused'
          AND ST_Intersects(r.geom, m.reported_location)
-      UNION
-      SELECT unnest(hand_placed_over(ARRAY(SELECT DISTINCT b.division_id FROM region_bricks(ARRAY[$1::int]) b), $2))
       ORDER BY 1) AS places
-  `, [regionId, worldViewId]);
+  `, [regionId]);
   if (held.places.length === 0) return;
   await tx.query('SELECT lock_place_regions($1::int[])', [held.places]);
   // Only the question a closing of this region asked: one an earlier edit
@@ -623,7 +532,6 @@ async function placeAgainOnGround(tx: RegionTx, regionId: number, worldViewId: n
   `, [regionId]);
   await tx.query('SELECT refresh_place_shape_regions($1::int[], $2)', [held.places, worldViewId]);
   await tx.query('SELECT refresh_place_regions($1::int[], $2)', [held.places, worldViewId]);
-  await tx.query('SELECT refresh_place_named_regions($1::int[])', [held.places]);
 }
 
 /**
@@ -683,7 +591,6 @@ export interface RetiringRegions {
   readonly ids: readonly number[];
   readonly moves: readonly PlacementMove[];
   readonly ticks: readonly TickedRetiring[];
-  readonly places: readonly number[];
   readonly [retiringRegions]: true;
 }
 
@@ -697,14 +604,6 @@ export interface RegionChange {
    * (a branch deleted): a placement there then never moves plainly.
    */
   landHanded: boolean;
-  /**
-   * Divisions the edit gives the region kept whole that the regions going did
-   * not hold whole (a flatten that matches a division to a descendant that
-   * had none, or absorbs a descendant's cut as the whole division): the
-   * regions above them hold more. Naming one they held as well only reads
-   * its places again.
-   */
-  gainedDivisions?: readonly number[];
   decidedBy: number | null;
 }
 
@@ -824,46 +723,27 @@ export async function retireRegions(
   // there, the first moved: the plain move first, so whether it is asked
   // about never hangs on the order the regions were read in (by id, above).
   moves.sort((a, b) => Number(b.plain) - Number(a.plain) || a.regionId - b.regionId);
-  // The places moved, and those another view's hand placement lists in a
-  // region deleted: the cascade takes that row, and the covering region of
-  // this view is read again once the edit is done. Where the land goes with
-  // the regions, the regions above them hold less: the places placed by hand
-  // in those, and those another view's hand placement puts on the land that
-  // goes, wherever this view lists them, are read again too; so where the
-  // edit gives the regions kept divisions the regions going never held.
-  const gained = change.gainedDivisions ?? [];
-  const shrunk = change.landHanded && gained.length === 0 ? [] : (await tx.query<{ places: number[] }>(`
-    WITH RECURSIVE up (id) AS (
-      SELECT r.parent_region_id FROM regions r WHERE r.id = ANY($1) AND r.parent_region_id IS NOT NULL
-      UNION
-      SELECT r.parent_region_id FROM regions r JOIN up ON r.id = up.id WHERE r.parent_region_id IS NOT NULL)
-    SELECT ARRAY(
-      SELECT er.experience_id FROM experience_regions er
-       WHERE er.assignment_type = 'manual' AND er.region_id IN (SELECT id FROM up) AND NOT er.region_id = ANY($1)
-      UNION
-      SELECT unnest(hand_placed_over(ARRAY(SELECT b.division_id FROM region_bricks($1::int[]) b) || $2::int[],
-                                     (SELECT r.world_view_id FROM regions r WHERE r.id = ($1::int[])[1])))
-      ORDER BY 1) AS places
-  `, [ids, gained])).rows[0]?.places ?? [];
-  const places = [...new Set([...gone.rows.flatMap((row) => [...row.placed, ...row.listed]), ...shrunk])].sort((a, b) => a - b);
+  // The keys of the places moved, and of those another view's hand placement
+  // lists in a region deleted, whose row there the cascade takes: before the
+  // first of their rows is written, as every writer of them does (db/locks.ts).
+  const places = [...new Set(gone.rows.flatMap((row) => [...row.placed, ...row.listed]))].sort((a, b) => a - b);
   if (places.length > 0) await tx.query('SELECT lock_place_regions($1::int[])', [places]);
-  return { ids, moves, ticks, places } as unknown as RetiringRegions;
+  return { ids, moves, ticks } as unknown as RetiringRegions;
 }
 
 /**
  * Delete the regions `retireRegions` read. Each hand placement on them moves
  * to its S first, in this transaction, so the cascade never takes it: a
  * place already placed by hand in S keeps that one row, which lists what both
- * did while it is asked about, and a row that is not
- * a plain move keeps the name of the region it was made on, the change that
- * moved it, and the regions
+ * did while it is asked about, and a row that is not a plain move keeps the
+ * name of the region it was made on, the change that moved it, and the regions
  * now offered in its place (`region_offers()`), read once the regions are
  * deleted, so a region above that held ground only through them is not
  * offered. A row already asked about stays asked on a plain move too, with
  * its offers read again from S, so S is never offered as a move into itself.
  * Their children, if any are left, become roots (ON DELETE SET NULL). The
- * places moved, and those another view's hand placement listed in a region
- * deleted, are listed again (`refresh_place_named_regions()`); a placement a
+ * commit lists again the places moved and those another view's hand placement
+ * puts on the ground of a region deleted (`settle_place_ground()`); a placement a
  * curator is asked about keeps its own list (`listed_region_ids`) until the answer.
  */
 export async function deleteRegions(tx: RegionTx, retiring: RetiringRegions): Promise<void> {
@@ -915,9 +795,6 @@ export async function deleteRegions(tx: RegionTx, retiring: RetiringRegions): Pr
     await tx.query(
       "UPDATE experience_regions SET offered_region_ids = region_offers(region_id, '{}') WHERE id = ANY($1::int[])", [asked],
     );
-  }
-  if (retiring.places.length > 0) {
-    await tx.query('SELECT refresh_place_named_regions($1::int[])', [[...retiring.places]]);
   }
 }
 

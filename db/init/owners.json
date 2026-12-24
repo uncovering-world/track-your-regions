@@ -729,6 +729,76 @@
    "function": "place_ground_settles",
    "kind": "adr-held derivation",
    "adr": "ADR-0283 d2"
+  },
+  {
+   "trigger": "trg_hand_placement_settles",
+   "table": "hand_placement_marks",
+   "function": "place_ground_settles",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0283 d2"
+  },
+  {
+   "trigger": "trg_hand_placement_marks_new",
+   "table": "experience_regions",
+   "function": "mark_hand_placement",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0283 d2"
+  },
+  {
+   "trigger": "trg_hand_placement_marks",
+   "table": "experience_regions",
+   "function": "mark_hand_placement",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0283 d2"
+  },
+  {
+   "trigger": "trg_hand_placement_marks_gone",
+   "table": "experience_regions",
+   "function": "mark_hand_placement",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0283 d2"
+  },
+  {
+   "trigger": "trg_region_tree_held",
+   "table": "regions",
+   "function": "hold_region_tree",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0283 d2"
+  },
+  {
+   "trigger": "trg_region_member_tree_held",
+   "table": "region_members",
+   "function": "hold_member_tree",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0283 d2"
+  },
+  {
+   "trigger": "trg_region_tree_marks",
+   "table": "regions",
+   "function": "mark_region_tree",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0283 d2"
+  },
+  {
+   "trigger": "trg_region_tree_marks_moved",
+   "table": "regions",
+   "function": "mark_region_tree",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0283 d2"
+  },
+  {
+   "trigger": "trg_region_member_marks",
+   "table": "region_members",
+   "function": "mark_region_member",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0283 d2"
+  },
+  {
+   "trigger": "trg_region_member_marks_moved",
+   "table": "region_members",
+   "function": "mark_region_member",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0283 d2"
   }
  ],
  "entry_points": [
@@ -768,18 +838,15 @@
    "function": "refresh_place_named_regions",
    "does": "rewrites the basis named rows of the places given, the regions of every other world view their hand placements list them in, from what each placement lists, which it writes on the placement's row first, and then their experience_regions rows; a placement a curator is asked about keeps its list until the answer",
    "called_by": [
-    "backend/src/controllers/experience/curationRegionController.ts (a curator placing a place by hand, withdrawing that placement, or removing it)",
-    "backend/src/controllers/experience/manualExperienceController.ts (a place a curator creates in a region)",
-    "backend/src/controllers/experience/handPlacements.ts (the curator's answer about a moved placement)",
-    "backend/src/db/regionWriter.ts (deleteRegions, after a region edit moved hand placements, and relistAfterReparent, after a region moved under another parent)",
+    "db/init/19-derived-at-commit.sql (settle_place_ground: the hand placements a transaction wrote, and those around the regions it edited, at its commit)",
     "backend/src/services/sync/regionAssignmentService.ts (a placement of every place)"
    ]
   },
   {
-   "function": "hand_placed_over",
-   "does": "answers the places a hand placement in another world view puts on ground sharing a division with those given, and writes nothing",
+   "function": "places_listed_around",
+   "does": "answers the places whose hand placements an edit of region trees may list elsewhere, those placed in or above a region that gained or lost ground or on ground that moved, and writes nothing",
    "called_by": [
-    "backend/src/db/regionWriter.ts (retireRegions and relistAfterReparent: the places a region edit may list elsewhere)"
+    "db/init/19-derived-at-commit.sql (settle_place_ground: which hand placements a transaction's edits of the trees reach)"
    ]
   },
   {
@@ -1093,7 +1160,7 @@
    "table": "experience_shape_regions",
    "writer": "refresh_place_shape_regions",
    "reader": "refresh_place_regions",
-   "when": "at the commit of a write that moved a place, for every place it marked (settle_place_ground), and in a placement of every place of a world view; the named rows by refresh_place_named_regions, when a hand placement is written, moved or answered, and by a placement of every place"
+   "when": "at the commit of a write that moved a place, for every place it marked (settle_place_ground), and in a placement of every place of a world view; the named rows by refresh_place_named_regions, at the commit of a write of a hand placement or of a world view's tree, and by a placement of every place"
   },
   {
    "table": "experience_border_leaves",
@@ -1259,6 +1326,12 @@
    "writer": "mark_place_ground and mark_place_of_record",
    "reader": "settle_place_ground",
    "when": "a write moves a place (its coordinate, outline, line, pin or shape), folds it into another, or changes a point a kind's record reports for a place without a pin; the same transaction's commit places every place marked and takes its rows out, so no reader ever finds one"
+  },
+  {
+   "table": "hand_placement_marks",
+   "writer": "mark_hand_placement, mark_region_tree and mark_region_member",
+   "reader": "settle_place_ground",
+   "when": "a hand placement is made, moved, asked about, answered or taken away, or a world view's tree changes (a region made, moved, closed, opened or deleted, a member gained, lost or cut); the same transaction's commit lists the placements around it again and takes its rows out, so no reader ever finds one"
   },
   {
    "table": "subject_line_checks",

@@ -1,6 +1,7 @@
 -- What is derived across tables is derived once, at commit, for the places a write marked (#3351,
--- ADR-0283 decision 2.3): where a place's ground lies in every world view, and from there the
--- regions it is listed in (db/init/09-placement.sql). A write marks and derives nothing. The commit
+-- ADR-0283 decision 2.3): where a place's ground lies in every world view, what a curator's hand
+-- placement lists it in (db/init/11-hand-placement.sql), and from there the regions it is in
+-- (db/init/09-placement.sql). A write marks and derives nothing. The commit
 -- derives for every place marked, so an outline and the regions it gives are written together or not
 -- at all: a part of a serial site whose outline went is never left in the regions of that outline.
 -- What is derived from the row itself (shape, coordinate, standing) stays immediate.
@@ -44,30 +45,131 @@ BEGIN
 END;
 $$;
 
--- Class (b): places every place the transaction marked, in every world view with geometry, and
--- writes the regions each is listed in from there. Returns how many places it settled. The
--- transaction's first deferred mark settles them all, and the marks after it find none. A writer
--- that reads the regions before its commit calls it itself; the commit then places only what moved
--- after that.
+-- What a transaction's writes changed of what hand placements list (ADR-0219 decision 7), until its
+-- commit reads them again. A placement lists its place by the tree of every world view, so a write of
+-- a placement names its place, and an edit of a tree names what moved, from which the commit finds the
+-- placements around it (places_listed_around()). It lives inside its transaction, as the marks above.
+CREATE TABLE IF NOT EXISTS hand_placement_marks (
+    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    marked_in xid8 NOT NULL DEFAULT pg_current_xact_id(),
+    -- A place a hand placement was written on.
+    place_id integer,
+    -- A region that gained or lost a member or a child: it and those above hold other ground.
+    holder_id integer,
+    -- A division a region gained or lost, whole or a cut of it.
+    division_id integer,
+    -- A region that moved, closed, opened or came to be, with all the ground of its branch.
+    branch_id integer,
+    CONSTRAINT hand_placement_marks_names_one CHECK (num_nonnulls(place_id, holder_id, division_id, branch_id) > 0)
+);
+CREATE INDEX IF NOT EXISTS idx_hand_placement_marks_marked_in ON hand_placement_marks (marked_in);
+COMMENT ON TABLE hand_placement_marks IS 'What a transaction''s writes changed of what hand placements list in the other world views, until its commit lists them again (#3351, ADR-0219 decision 7). Written by mark_hand_placement, mark_region_tree and mark_region_member, emptied by settle_place_ground(); empty to every reader.';
+
+-- Class (b): a hand placement made, moved to another region or place, asked about, answered or taken
+-- away marks its place, and both places where a merge moved it. A place deleted with its rows is gone.
+CREATE OR REPLACE FUNCTION mark_hand_placement() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  INSERT INTO hand_placement_marks (place_id)
+  SELECT e.id FROM experiences e WHERE e.id IN (OLD.experience_id, NEW.experience_id);
+  RETURN NULL;
+END;
+$$;
+
+-- Class (b): a region made, brought back by an undo, moved, closed, opened again or deleted: what
+-- moved is its branch, and its old parent and its new one hold other ground.
+CREATE OR REPLACE FUNCTION mark_region_tree() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  INSERT INTO hand_placement_marks (holder_id, branch_id)
+  SELECT m.holder, m.branch FROM (VALUES (OLD.parent_region_id, NEW.id), (NEW.parent_region_id, NEW.id)) AS m(holder, branch)
+   WHERE num_nonnulls(m.holder, m.branch) > 0;
+  RETURN NULL;
+END;
+$$;
+
+-- Class (b): a member a region gained, lost, or holds another cut of: its region, and the ground.
+CREATE OR REPLACE FUNCTION mark_region_member() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  INSERT INTO hand_placement_marks (holder_id, division_id)
+  SELECT m.holder, m.division FROM (VALUES (OLD.region_id, OLD.division_id), (NEW.region_id, NEW.division_id)) AS m(holder, division)
+   WHERE m.holder IS NOT NULL;
+  RETURN NULL;
+END;
+$$;
+
+-- Class (b): a region made, and a write of a member (hold_member_tree()), hold their world view's tree
+-- alone, from before they touch a region to the commit, as the edits that lock a region first do
+-- (VIEW_TREE_LOCK, backend/src/db/locks.ts). It is no mark: the commit lists places again, which takes
+-- their keys and shares every tree first, and a write that came to that with a region's row locked
+-- would wait for an editor who holds the tree and waits for the row. Here, so that an import's match or
+-- a review's accept, which write one member, need not remember it.
+CREATE OR REPLACE FUNCTION hold_region_tree() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  PERFORM pg_advisory_xact_lock(2833, NEW.world_view_id);
+  RETURN NEW;
+END;
+$$;
+
+-- Class (b): the same for a write of a member, by its region: both regions' trees where it moves.
+CREATE OR REPLACE FUNCTION hold_member_tree() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  PERFORM pg_advisory_xact_lock(2833, v.world_view_id)
+     FROM (SELECT DISTINCT r.world_view_id FROM regions r
+            WHERE r.id IN (OLD.region_id, NEW.region_id) ORDER BY r.world_view_id) v;
+  RETURN COALESCE(NEW, OLD);
+END;
+$$;
+
+-- Class (b): places every place the transaction marked, in every world view with geometry, lists again
+-- the hand placements it wrote or whose regions it moved, and writes the regions each place is in from
+-- there. Returns how many places it settled. The transaction's first deferred mark settles them all,
+-- and the marks after it find none. A writer that reads the regions before its commit calls it itself;
+-- the commit then settles only what changed after that. The keys of all its places are taken in one
+-- pass, before the first is written.
 CREATE OR REPLACE FUNCTION settle_place_ground() RETURNS integer
 LANGUAGE plpgsql AS $$
 DECLARE
-  places integer[];
+  moved integer[];
+  listed integer[];
+  holders integer[];
+  divisions integer[];
+  branches integer[];
   world_view integer;
 BEGIN
   WITH taken AS (DELETE FROM place_ground_marks WHERE marked_in = pg_current_xact_id() RETURNING place_id)
-  SELECT array_agg(DISTINCT t.place_id ORDER BY t.place_id) INTO places FROM taken t;
-  IF places IS NULL THEN
+  SELECT COALESCE(array_agg(DISTINCT t.place_id), '{}') INTO moved FROM taken t;
+  WITH taken AS (DELETE FROM hand_placement_marks WHERE marked_in = pg_current_xact_id()
+                 RETURNING place_id, holder_id, division_id, branch_id)
+  SELECT array_agg(DISTINCT t.place_id) FILTER (WHERE t.place_id IS NOT NULL),
+         array_agg(DISTINCT t.holder_id) FILTER (WHERE t.holder_id IS NOT NULL),
+         array_agg(DISTINCT t.division_id) FILTER (WHERE t.division_id IS NOT NULL),
+         array_agg(DISTINCT t.branch_id) FILTER (WHERE t.branch_id IS NOT NULL)
+    INTO listed, holders, divisions, branches FROM taken t;
+  IF holders IS NOT NULL OR divisions IS NOT NULL OR branches IS NOT NULL THEN
+    listed := listed || places_listed_around(holders, divisions, branches);
+  END IF;
+  listed := ARRAY(SELECT DISTINCT p FROM unnest(listed) AS p);
+  IF cardinality(moved) + cardinality(listed) = 0 THEN
     RETURN 0;
   END IF;
-  FOR world_view IN SELECT DISTINCT r.world_view_id FROM regions r WHERE r.geom IS NOT NULL ORDER BY 1 LOOP
-    PERFORM refresh_place_shape_regions(places, world_view);
-  END LOOP;
-  PERFORM refresh_place_regions(places);
-  RETURN cardinality(places);
+  PERFORM lock_place_regions(moved || listed);
+  IF cardinality(moved) > 0 THEN
+    FOR world_view IN SELECT DISTINCT r.world_view_id FROM regions r WHERE r.geom IS NOT NULL ORDER BY 1 LOOP
+      PERFORM refresh_place_shape_regions(moved, world_view);
+    END LOOP;
+    PERFORM refresh_place_regions(ARRAY(SELECT unnest(moved) EXCEPT SELECT unnest(listed)));
+  END IF;
+  IF cardinality(listed) > 0 THEN
+    PERFORM refresh_place_named_regions(listed);
+  END IF;
+  RETURN (SELECT count(DISTINCT p)::integer FROM unnest(moved || listed) AS p);
 END;
 $$;
-COMMENT ON FUNCTION settle_place_ground() IS 'Places every place the transaction marked, once (#3351). Called at commit by the deferred trigger on place_ground_marks, and by a writer that reads the regions before its commit.';
+COMMENT ON FUNCTION settle_place_ground() IS 'Places every place the transaction marked and lists again the hand placements it wrote or moved ground under, once (#3351). Called at commit by the deferred triggers on place_ground_marks and hand_placement_marks, and by a writer that reads the regions before its commit.';
 
 -- Class (b): the commit's settling, as a trigger: its first deferred mark calls it.
 CREATE OR REPLACE FUNCTION place_ground_settles() RETURNS trigger
@@ -81,6 +183,11 @@ $$;
 DROP TRIGGER IF EXISTS trg_place_ground_settles ON place_ground_marks;
 CREATE CONSTRAINT TRIGGER trg_place_ground_settles
     AFTER INSERT ON place_ground_marks
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION place_ground_settles();
+DROP TRIGGER IF EXISTS trg_hand_placement_settles ON hand_placement_marks;
+CREATE CONSTRAINT TRIGGER trg_hand_placement_settles
+    AFTER INSERT ON hand_placement_marks
     DEFERRABLE INITIALLY DEFERRED
     FOR EACH ROW EXECUTE FUNCTION place_ground_settles();
 
@@ -125,3 +232,61 @@ CREATE TRIGGER trg_record_marks_ground_gone
     AFTER DELETE ON source_records
     FOR EACH ROW WHEN (OLD.kind_id IS NOT NULL AND OLD.admission <> 'refused' AND OLD.reported_location IS NOT NULL)
     EXECUTE FUNCTION mark_place_of_record();
+
+-- An automatic row marks nothing: the settling itself writes tens of thousands of them. What it writes on
+-- a manual row, the list, is not among what these compare.
+DROP TRIGGER IF EXISTS trg_hand_placement_marks_new ON experience_regions;
+CREATE TRIGGER trg_hand_placement_marks_new
+    AFTER INSERT ON experience_regions
+    FOR EACH ROW WHEN (NEW.assignment_type = 'manual')
+    EXECUTE FUNCTION mark_hand_placement();
+DROP TRIGGER IF EXISTS trg_hand_placement_marks ON experience_regions;
+CREATE TRIGGER trg_hand_placement_marks
+    AFTER UPDATE ON experience_regions
+    FOR EACH ROW WHEN ((OLD.assignment_type = 'manual' OR NEW.assignment_type = 'manual') AND (
+      OLD.assignment_type IS DISTINCT FROM NEW.assignment_type
+      OR OLD.experience_id <> NEW.experience_id
+      OR OLD.region_id <> NEW.region_id
+      OR (OLD.offered_region_ids IS NULL) <> (NEW.offered_region_ids IS NULL)))
+    EXECUTE FUNCTION mark_hand_placement();
+DROP TRIGGER IF EXISTS trg_hand_placement_marks_gone ON experience_regions;
+CREATE TRIGGER trg_hand_placement_marks_gone
+    AFTER DELETE ON experience_regions
+    FOR EACH ROW WHEN (OLD.assignment_type = 'manual')
+    EXECUTE FUNCTION mark_hand_placement();
+
+-- A region's outline, name or colour changes no tree, so the geometry computations, which write tens of
+-- thousands of outlines, mark nothing. A region moved, closed or deleted is locked first, with its tree
+-- (lockRegion(), retireRegions(), backend/src/db/regionWriter.ts), so only a new one holds it here. A
+-- parent is set by the statement or by the deletion of the one above it, and an end by the statement,
+-- so both column lists name what is written.
+DROP TRIGGER IF EXISTS trg_region_tree_held ON regions;
+CREATE TRIGGER trg_region_tree_held
+    BEFORE INSERT ON regions
+    FOR EACH ROW EXECUTE FUNCTION hold_region_tree();
+DROP TRIGGER IF EXISTS trg_region_member_tree_held ON region_members;
+CREATE TRIGGER trg_region_member_tree_held
+    BEFORE INSERT OR DELETE OR UPDATE OF region_id, division_id, custom_geom ON region_members
+    FOR EACH ROW EXECUTE FUNCTION hold_member_tree();
+
+DROP TRIGGER IF EXISTS trg_region_tree_marks ON regions;
+CREATE TRIGGER trg_region_tree_marks
+    AFTER INSERT OR DELETE ON regions
+    FOR EACH ROW EXECUTE FUNCTION mark_region_tree();
+DROP TRIGGER IF EXISTS trg_region_tree_marks_moved ON regions;
+CREATE TRIGGER trg_region_tree_marks_moved
+    AFTER UPDATE OF parent_region_id, ended ON regions
+    FOR EACH ROW WHEN (OLD.parent_region_id IS DISTINCT FROM NEW.parent_region_id OR OLD.ended <> NEW.ended)
+    EXECUTE FUNCTION mark_region_tree();
+DROP TRIGGER IF EXISTS trg_region_member_marks ON region_members;
+CREATE TRIGGER trg_region_member_marks
+    AFTER INSERT OR DELETE ON region_members
+    FOR EACH ROW EXECUTE FUNCTION mark_region_member();
+DROP TRIGGER IF EXISTS trg_region_member_marks_moved ON region_members;
+CREATE TRIGGER trg_region_member_marks_moved
+    AFTER UPDATE OF region_id, division_id, custom_geom ON region_members
+    FOR EACH ROW WHEN (
+      OLD.region_id <> NEW.region_id OR OLD.division_id <> NEW.division_id
+      OR (OLD.custom_geom IS NULL) <> (NEW.custom_geom IS NULL)
+      OR NOT public.ST_OrderingEquals(OLD.custom_geom, NEW.custom_geom))
+    EXECUTE FUNCTION mark_region_member();
