@@ -1,0 +1,152 @@
+/**
+ * A region's places as the rows of its list (ADR-0314): the ones with a photograph as a wall,
+ * the best known first, then the ones without as plain rows, then what is folded away.
+ *
+ * Pure: which places these are is `useShownPlaces`', and a virtualiser draws the rows.
+ */
+
+import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
+import type { Experience } from '../../api/experiences';
+import { groupByPerson, showsMapAddress, type ListedPlace, type PersonGroup } from '../../utils/personRows';
+import { byFame, inNameOrder, shownInKind } from '../../utils/placeKinds';
+import { cardImageUrl } from '../../utils/imagePreload';
+
+/** Places kept out of the list until asked for: a crowded city's lesser-known, what no longer stands, what a curator refused. */
+export interface Fold {
+  key: string;
+  label: string;
+  /** What they are, in a sentence. */
+  note?: string;
+  /** What the list says above it, where it has nothing else to show. */
+  lead?: string | null;
+  open: boolean;
+  onToggle: () => void;
+  /** Undefined while they load. */
+  places: ListedPlace[] | undefined;
+  failed?: boolean;
+}
+
+export type ListRow =
+  | { kind: 'tiles'; key: string; places: ListedPlace[]; columns: number }
+  | { kind: 'place'; key: string; place: ListedPlace }
+  | { kind: 'heading'; key: string; text: string }
+  | { kind: 'person'; key: string; person: PersonGroup }
+  /** The map's credit, once over the rows that show the addresses it gave (ADR-0312, ADR-0059). */
+  | { kind: 'map-credit'; key: string }
+  | { kind: 'fold'; key: string; fold: Fold };
+
+const hasPhoto = (place: Experience): boolean => cardImageUrl(place.image_url) !== '';
+
+/** Every kind a place is offered in, as that kind shows it. */
+const inEachKind = (place: Experience): Experience[] =>
+  (place.kinds?.length ?? 0) > 1 ? place.kinds.map(kind => shownInKind(place, kind.kind_id)!) : [place];
+
+/**
+ * How a kind that measures no fame opens: on what stands here whole, before a site spread over
+ * many places, and on the museum that holds the most known works. By name after that.
+ */
+const withoutFame = (a: Experience, b: Experience): number =>
+  Number(a.has_parts ?? false) - Number(b.has_parts ?? false) || (b.treasure_count ?? 0) - (a.treasure_count ?? 0);
+
+const inKindOrder = (rows: Experience[]): Experience[] => inNameOrder(rows).sort(withoutFame).sort(byFame);
+
+/**
+ * The best known first. In one kind that is by its fame (`byFame`), and by what `withoutFame`
+ * says where the kind measures none. Fame is measured within a kind, so over several the first of each kind comes
+ * first, then the second of each: Vienna opens on Schönbrunn, the Kunsthistorisches Museum,
+ * St. Stephen's Cathedral and the Ring, not on its eighteen squares. Famous people's places are
+ * most of a city's list and few of its sights, so they follow the rest.
+ */
+export function bestFirst(places: readonly Experience[], kindId: number | null): Experience[] {
+  if (kindId !== null) return inKindOrder(places.map(place => shownInKind(place, kindId) ?? place));
+  const byKind = new Map<number, Experience[]>();
+  for (const row of places.flatMap(inEachKind)) byKind.set(row.kind_id, [...(byKind.get(row.kind_id) ?? []), row]);
+  const standing = new Map<number, { rank: number; priority: number }>();
+  for (const rows of byKind.values()) {
+    inKindOrder(rows).forEach((row, index) => {
+      const at = { rank: row.kind_id === FAMOUS_PEOPLES_PLACES_KIND_ID ? places.length + index : index, priority: row.kind_priority };
+      const held = standing.get(row.id);
+      if (!held || at.rank < held.rank) standing.set(row.id, at);
+    });
+  }
+  const at = (place: Experience) => standing.get(place.id)!;
+  return [...places].sort((a, b) => at(a).rank - at(b).rank || at(a).priority - at(b).priority);
+}
+
+/** Two large photographs to open on, then rows of `columns`. */
+function tileRows(places: readonly ListedPlace[], columns: number, group: string, opensLarge: boolean): ListRow[] {
+  const rows: ListRow[] = [];
+  let from = 0;
+  while (from < places.length) {
+    const inRow = opensLarge && from === 0 ? 2 : columns;
+    const row = places.slice(from, from + inRow);
+    rows.push({ kind: 'tiles', key: `${group}:${row[0].id}:${inRow}`, places: row, columns: inRow });
+    from += inRow;
+  }
+  return rows;
+}
+
+const placeRow = (group: string) => (place: ListedPlace): ListRow =>
+  ({ kind: 'place', key: `${group}:${place.id}:${place.under_person ?? ''}`, place });
+
+/** A set of places: a wall of the photographed, then the others by name. */
+function wall(places: readonly ListedPlace[], columns: number, group: string, opensLarge = false): ListRow[] {
+  const photographed = places.filter(hasPhoto);
+  const plain = places.filter(place => !hasPhoto(place));
+  return [
+    ...tileRows(photographed, columns, group, opensLarge),
+    ...(photographed.length > 0 && plain.length > 0 ? [{ kind: 'heading' as const, key: `${group}:plain`, text: 'Without a photo' }] : []),
+    ...plain.map(placeRow(group)),
+  ];
+}
+
+/** Famous people's places by the person: each once, over the places of theirs. */
+function byPerson(places: readonly Experience[], foldedPeople: ReadonlySet<string>): ListRow[] {
+  const grouped = groupByPerson(places);
+  const { people, unnamed } = grouped;
+  return [
+    ...(showsMapAddress(grouped) ? [{ kind: 'map-credit', key: 'map-credit' } as const] : []),
+    ...people.flatMap((person): ListRow[] => [
+      { kind: 'person', key: `w:${person.qid}`, person },
+      ...(foldedPeople.has(person.qid) ? [] : person.places.map(placeRow(person.qid))),
+    ]),
+    ...unnamed.map(placeRow('unnamed')),
+  ];
+}
+
+export function listRows({ places, kindId, columns, folds, foldedPeople }: {
+  places: readonly Experience[];
+  /** The one kind on screen, or null for all of them. */
+  kindId: number | null;
+  /** How many photographs stand side by side. */
+  columns: number;
+  folds: readonly Fold[];
+  foldedPeople: ReadonlySet<string>;
+}): ListRow[] {
+  const ordered = bestFirst(places, kindId);
+  const main = kindId === FAMOUS_PEOPLES_PLACES_KIND_ID ? byPerson(ordered, foldedPeople) : wall(ordered, columns, 'main', columns > 2);
+  return [
+    ...main,
+    ...folds.flatMap((fold): ListRow[] => [
+      { kind: 'fold', key: fold.key, fold }, ...(fold.open ? wall(fold.places ?? [], columns, fold.key) : []),
+    ]),
+  ];
+}
+
+/** The places a row draws: what a reader who has it on screen has seen. */
+export function placesOf(row: ListRow | undefined): readonly ListedPlace[] {
+  if (row?.kind === 'tiles') return row.places;
+  return row?.kind === 'place' ? [row.place] : [];
+}
+
+/** A row's height before it is measured, from the list's width: a photograph is three high to four wide, over two or three lines. */
+export function rowHeight(row: ListRow | undefined, width: number): number {
+  switch (row?.kind) {
+    case 'tiles': return (width / row.columns) * 0.75 + 66;
+    case 'person': return 57;
+    case 'fold': return 56;
+    case 'heading': return 52;
+    case 'map-credit': return 28;
+    default: return 64;
+  }
+}

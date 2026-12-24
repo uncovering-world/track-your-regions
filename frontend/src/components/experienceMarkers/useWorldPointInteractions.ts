@@ -53,7 +53,7 @@ import type { HoverPreview } from '../../hooks/useHoverContext';
 
 /**
  * How long the pointer stays on a pin before its picture is asked for: the
- * list's hover intent (`ExperienceListItem`), so a pointer crossing pins on its
+ * list's hover intent (`usePlaceHover`), so a pointer crossing pins on its
  * way elsewhere asks for none of them.
  */
 export const PICTURE_REST_MS = 140;

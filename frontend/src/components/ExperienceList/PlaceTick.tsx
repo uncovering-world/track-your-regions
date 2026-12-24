@@ -1,0 +1,67 @@
+import { Box, ButtonBase, Tooltip } from '@mui/material';
+import CheckIcon from '@mui/icons-material/Check';
+import type { ListedPlace } from '../../utils/personRows';
+import { useAuth } from '../../hooks/useAuth';
+import { useVisitedExperiences, useVisitWritePending } from '../../hooks/useVisitedExperiences';
+import { VisitStatusMark } from '../shared/VisitStatusMark';
+import { endingOf } from './PlaceMarks';
+
+interface PlaceTickProps {
+  place: ListedPlace;
+  /** The place's name as its row reads it out. */
+  name: string;
+  /** Told that a tick was given here, so the list can offer a date for it. */
+  onTicked: (experienceId: number) => void;
+  /** It stands on a photograph, whose colours are anything. */
+  onPhoto?: boolean;
+}
+
+/**
+ * The traveller's tick on a place of the list: a ring, or a green circle once they have been.
+ * A place made of parts is ticked by them, on its page (#2120), so it shows a circle and no ring;
+ * one gone before visits can be recorded shows neither.
+ */
+export function PlaceTick({ place, name, onTicked, onPhoto = false }: PlaceTickProps) {
+  const { isAuthenticated } = useAuth();
+  const { visitedStatusOf, markVisited, unmarkVisited } = useVisitedExperiences();
+  const pending = useVisitWritePending();
+  const visited = visitedStatusOf(place.id) === 'visited';
+  if (!isAuthenticated || endingOf(place)?.tickable === false) return null;
+  if (place.has_parts) return visited ? <VisitStatusMark status="visited" size={26} /> : null;
+
+  const toggle = () => {
+    if (visited) { unmarkVisited(place.id); return; }
+    onTicked(place.id);
+    markVisited(place.id);
+  };
+  return (
+    <Tooltip title={visited ? 'Been here' : 'I was here'}>
+      <ButtonBase
+        aria-label={`I was here: ${name}`}
+        aria-pressed={visited}
+        disabled={pending}
+        onClick={toggle}
+        sx={{ width: 44, height: 44, borderRadius: '50%', '&:hover > span': { transform: 'scale(1.08)' } }}
+      >
+        <TickCircle visited={visited} onPhoto={onPhoto} />
+      </ButtonBase>
+    </Tooltip>
+  );
+}
+
+function TickCircle({ visited, onPhoto }: { visited: boolean; onPhoto: boolean }) {
+  const { bgcolor, borderColor } = visited
+    ? { bgcolor: 'success.main', borderColor: onPhoto ? 'common.white' : 'success.main' }
+    : { bgcolor: onPhoto ? 'rgba(20, 30, 34, 0.34)' : 'transparent', borderColor: onPhoto ? 'common.white' : 'text.disabled' };
+  return (
+    <Box
+      component="span"
+      sx={{
+        display: 'grid', placeItems: 'center', boxSizing: 'border-box', width: 26, height: 26, borderRadius: '50%', border: '2px solid', bgcolor, borderColor, color: 'success.contrastText',
+        transition: 'transform 120ms', '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+      }}
+    >
+      {visited && <CheckIcon sx={{ fontSize: 18 }} />}
+    </Box>
+  );
+}

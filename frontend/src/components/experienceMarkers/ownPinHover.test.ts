@@ -42,7 +42,7 @@ const SLIM: RegionExperienceLocation[] = [
 ];
 
 function hoverOf(pins: Record<number, ExperienceLocation[]>) {
-  return buildExperienceMarkers([CATHEDRAL], pins, new Set()).map(marker => ({
+  return buildExperienceMarkers([CATHEDRAL], pins).map(marker => ({
     id: marker.id,
     locationName: marker.locationName,
     picture: pointPicture(marker.experience, marker.location),

@@ -37,7 +37,7 @@ describe('the outlines Discover draws', () => {
 
   it('reaches the map as the tail card\'s outline, from its zoom', () => {
     const drawn = groundedRows([pantheon], {}, navona, NAVONA_GROUND);
-    const outlines = buildGroundFeatures(buildGroundedPlaces(drawn.rows, drawn.grounds, {}, new Set(), 9))
+    const outlines = buildGroundFeatures(buildGroundedPlaces(drawn.rows, drawn.grounds, {}, 9))
       .features.filter(feature => feature.geometry.type === 'MultiPolygon');
     expect(outlines).toHaveLength(1);
     expect(outlines[0].geometry).toEqual(NAVONA_GROUND.geometry);
@@ -48,7 +48,7 @@ describe('the outlines Discover draws', () => {
     const home = row(5, 'Woolsthorpe Manor', {
       kind_id: 11, kinds: [{ kind_id: 11, kind_name: "Famous people's places", place_name: 'Isaac Newton: born here (Woolsthorpe Manor)' }],
     } as unknown as Partial<Experience>);
-    const named = (kindId: number | null) => buildGroundedPlaces([home], { 5: NAVONA_GROUND }, {}, new Set(), kindId).map(drawn => drawn.name);
+    const named = (kindId: number | null) => buildGroundedPlaces([home], { 5: NAVONA_GROUND }, {}, kindId).map(drawn => drawn.name);
     expect(named(11)).toEqual(['Isaac Newton: born here (Woolsthorpe Manor)']);
     expect(named(null)).toEqual(['Woolsthorpe Manor']);
   });
@@ -109,7 +109,7 @@ describe('the open card\'s dots', () => {
 
   it('marks the open card on its outline once its outline is drawn (#2763)', () => {
     const drawn = groundedRows([pantheon], {}, navona, NAVONA_GROUND);
-    const features = buildGroundFeatures(buildGroundedPlaces(drawn.rows, drawn.grounds, {}, new Set(), 9), navona.id).features;
+    const features = buildGroundFeatures(buildGroundedPlaces(drawn.rows, drawn.grounds, {}, 9), navona.id).features;
     expect(features.map(feature => [feature.geometry.type, feature.properties?.selected]))
       .toEqual([['MultiPolygon', true]]);
   });
@@ -170,7 +170,7 @@ describe("the open serial site's parts, from its own read (ADR-0242)", () => {
       { id: 38552, longitude: 13.257, latitude: 52.449, in_region: false, name: null, external_ref: '1239-005' },
     ] as ExperienceLocation[] };
     const placesDrawn = (wholly: number | null) =>
-      buildGroundedPlaces([site], grounds, batch, new Set(), null, undefined, wholly).map(place => place.placeId);
+      buildGroundedPlaces([site], grounds, batch, null, undefined, wholly).map(place => place.placeId);
     expect(placesDrawn(null)).toEqual([38553]);
     expect(placesDrawn(site.id)).toEqual([38553, 38552]);
     // Its dot goes at the zoom its outline is drawn from.

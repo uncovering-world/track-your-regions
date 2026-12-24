@@ -17,18 +17,24 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, useLocation, useNavigate } from 'react-router';
 import type { Region } from '../types';
 
-const { navState, mockFetchByRegion } = vi.hoisted(() => ({
+const { navState, reader, mockFetchByRegion } = vi.hoisted(() => ({
   navState: {
     selectedRegion: null as Region | null,
     selectedDivision: null as { id: number; name: string } | null,
     worldViews: [{ id: 5, name: 'Administrative', isDefault: false }],
     isLoading: false,
   },
+  reader: { isAuthenticated: false },
   mockFetchByRegion: vi.fn(),
 }));
 
 vi.mock('../hooks/useNavigation', () => ({ useNavigation: () => navState }));
-vi.mock('../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: false }) }));
+vi.mock('../hooks/useAuth', () => ({ useAuth: () => reader }));
+vi.mock('../hooks/useVisitedExperiences', async (importOriginal) => ({
+  ...await importOriginal<object>(),
+  useVisitedExperiences: () => ({ visitedStatusOf: (id: number) => (id === 1 ? 'visited' : 'not_visited') }),
+}));
+vi.mock('./RegionVisitButton', () => ({ RegionVisitButton: () => null }));
 // The leaves happy-dom cannot run, and what the panel holds, which has its own tests.
 vi.mock('./RegionMapVT', () => ({ RegionMapVT: () => <div data-testid="map" /> }));
 vi.mock('./RegionList', () => ({ RegionList: () => <div data-testid="regions" /> }));
@@ -83,6 +89,7 @@ describe("the panel's two lists", () => {
     navState.selectedRegion = null;
     navState.selectedDivision = null;
     navState.isLoading = false;
+    reader.isAuthenticated = false;
   });
 
   it('lists the regions of a region with no card in its address, and the places when asked', async () => {
@@ -147,6 +154,19 @@ describe("the panel's two lists", () => {
     navState.selectedRegion = ELSEWHERE;
     show();
     expect(listed()).toBe('regions');
+  });
+
+  it.each([
+    ['counts what the traveller saw of the whole list', 3, 'You saw 1 of 3 places'],
+    ["claims no count over a list that was cut, as Europe's is", 8625, null],
+  ])('%s', async (_what, total, words) => {
+    reader.isAuthenticated = true;
+    navState.selectedRegion = TESTLAND;
+    const places = [1, 2, 3].map(id => ({ id, name: `Place ${id}`, kind_id: 1, kind_name: 'World Heritage Sites', kinds: [], is_rejected: false }));
+    mockFetchByRegion.mockResolvedValue({ experiences: places, total, noLonger: [] });
+    openAt('/wv/5/r/9001-testland');
+    expect(await screen.findByRole('tab', { name: `Places (${total.toLocaleString()})` })).toBeInTheDocument();
+    expect(screen.queryByText(/^You saw/)?.textContent ?? null).toBe(words);
   });
 
   it("ends the panel with the site's own pages, which every page shows (#1177)", () => {

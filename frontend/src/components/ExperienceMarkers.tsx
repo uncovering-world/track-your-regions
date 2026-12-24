@@ -56,6 +56,7 @@ import {
 import { addSplitPinImages, buildHighlightData, buildMarkerFeatures, groundPinPlace } from './experienceMarkers/scene';
 import { useMarkerInteractions } from './experienceMarkers/useMarkerInteractions';
 import { useExtentLayer } from './experienceMarkers/useExtentLayer';
+import { usePassesFilter, useShownPlaces } from '../hooks/useShownPlaces';
 import { useExperienceContext } from '../hooks/useExperienceContext';
 import { tailPins } from '../hooks/useRegionTail';
 import { subscribeToHoverTarget, useHoverActions, type HoverPreview } from '../hooks/useHoverContext';
@@ -130,7 +131,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     flyToExperienceId,
     clearFlyTo,
     getExperienceById,
-    foldedKindNames,
+    placeFilter,
     kindNarrowings,
     noLonger,
     tail,
@@ -216,13 +217,16 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
   //
   // And an open section's places (ADR-0217 decision 7), from the region batch,
   // which holds them: opening "No longer there" is what shows them on the map.
+  const shownPlaces = useShownPlaces(experiences);
+  const passes = usePassesFilter();
   const drawnPlaces = useMemo(() => {
-    const listed = [...experiences, ...tailPins(experiences, tail.places)];
-    return [...listed, ...tailPins(listed, new Map([[0, [...noLonger.shown]]]))];
-  }, [experiences, tail.places, noLonger.shown]);
+    const listed = [...shownPlaces, ...tailPins(experiences, tail.places)];
+    // The folded places pass the reader's choice as the listed ones did (`useShownPlaces`).
+    return [...listed, ...tailPins(listed, new Map([[0, [...noLonger.shown]]]))].filter(passes);
+  }, [experiences, shownPlaces, tail.places, noLonger.shown, passes]);
   const markers = useMemo(
-    () => buildExperienceMarkers(drawnPlaces, locationsByExperience, foldedKindNames, null, kindNarrowings, groundsByExperience),
-    [drawnPlaces, locationsByExperience, foldedKindNames, kindNarrowings, groundsByExperience],
+    () => buildExperienceMarkers(drawnPlaces, locationsByExperience, placeFilter.kindId, kindNarrowings, groundsByExperience),
+    [drawnPlaces, locationsByExperience, placeFilter.kindId, kindNarrowings, groundsByExperience],
   );
 
   // An area or a line standing on its own outline or line, drawn as it from
@@ -230,10 +234,10 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
   // stays drawn, stronger: its outline is what the reader selected (#2763).
   const groundGeoJson = useMemo(
     () => buildGroundFeatures(
-      buildGroundedPlaces(drawnPlaces, groundsByExperience, locationsByExperience, foldedKindNames, null, kindNarrowings),
+      buildGroundedPlaces(drawnPlaces, groundsByExperience, locationsByExperience, placeFilter.kindId, kindNarrowings),
       selectedExperienceId,
     ),
-    [drawnPlaces, groundsByExperience, locationsByExperience, foldedKindNames, kindNarrowings, selectedExperienceId],
+    [drawnPlaces, groundsByExperience, locationsByExperience, placeFilter.kindId, kindNarrowings, selectedExperienceId],
   );
 
   // The outline of whichever place the reader is looking at, written straight

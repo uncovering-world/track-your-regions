@@ -33,6 +33,7 @@ vi.mock('react-map-gl/maplibre', () => ({
   Layer: ({ id }: { id: string }) => <div data-layer={id} />,
 }));
 
+vi.mock('../hooks/useVisitedExperiences', () => ({ useVisitedExperiences: () => ({ visitedStatusOf: () => 'not_visited' }) }));
 vi.mock('../hooks/useExperienceContext', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../hooks/useExperienceContext')>()),
   useExperienceContext: () => ({
@@ -43,7 +44,8 @@ vi.mock('../hooks/useExperienceContext', async (importOriginal) => ({
     flyToExperienceId: null,
     clearFlyTo: () => {},
     getExperienceById: () => undefined,
-    foldedKindNames: new Set<string>(),
+    placeFilter: { kindId: null, notSeen: false, onlyNew: false, name: '' },
+    kindNarrowings: new Map(),
     noLonger: { shown: [] },
     tail: { places: new Map() },
     tailPoints: {},

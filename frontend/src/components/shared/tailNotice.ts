@@ -1,6 +1,6 @@
 /**
  * The words of a crowded city's tail (ADR-0172, #2201), in both places that
- * show it: the folded row that ends a kind's group in Map mode's region list,
+ * show it: the folded rows that end a list,
  * and the mark on a search answer the list leaves out.
  *
  * A place is in the tail when ten better-known places of its kind and type
@@ -47,7 +47,7 @@ export function typeCount(kindId: number, type: string | null, count: number): s
 }
 
 /**
- * The folded row that ends a kind's group: "37 shadowed churches", or, where
+ * A kind's folded row: "37 shadowed churches", or, where
  * the tail holds several types, "40 shadowed places of worship: 37 churches,
  * 2 chapels, 1 temple", the most numerous first. Null where the counts leave
  * nothing out. The row explains the word on hover (`TAIL_ROW_REASON`).

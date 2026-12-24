@@ -8,7 +8,6 @@
 export const SCREEN_TEXT_ALLOWANCE = {
   // #2443: the visitor's screens
   'src/components/ExperienceList/ArtworksList.tsx': { breaches: 2, slice: '#2443' },
-  'src/components/ExperienceList/utils.ts': { breaches: 1, slice: '#2443' },
   'src/components/RegionMapVT.tsx': { breaches: 1, slice: '#2443' },
   'src/components/auth/MapsAppSetting.tsx': { breaches: 2, slice: '#2443' },
   'src/components/discover/ContentTile.tsx': { breaches: 2, slice: '#2443' },

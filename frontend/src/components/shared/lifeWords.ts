@@ -98,9 +98,6 @@ function yearsLine(said: LifeSaid): string | null {
   return null;
 }
 
-/** Whose life a marker marks, as a list's row carries it (ADR-0280). */
-export type MarkedLife = NonNullable<Experience['marked_lives']>[number];
-
 /** The line under a place's name, and whether it says who a person was, which takes two lines where another is cut to one. */
 export interface PlaceLine {
   subtitle: string | null;

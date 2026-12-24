@@ -2,12 +2,15 @@ import { useId, type ReactNode } from 'react';
 import { Box, Skeleton, Typography } from '@mui/material';
 import { useNavigation } from '../hooks/useNavigation';
 import { useAppAddress } from '../hooks/useAppAddress';
+import { useAuth } from '../hooks/useAuth';
+import { useVisitedExperiences } from '../hooks/useVisitedExperiences';
 import { useExperienceContext } from '../hooks/useExperienceContext';
 import { BreadcrumbNavigation } from './BreadcrumbNavigation';
 import { HierarchySwitcher } from './HierarchySwitcher';
 import { ListTabs } from './ListTabs';
 import { PlacesTab } from './PlacesTab';
 import { PlaceView } from './place/PlaceView';
+import { RegionVisitButton } from './RegionVisitButton';
 import { RegionList } from './RegionList';
 import { Search } from './Search';
 import { SiteFooter } from './shared/SiteFooter';
@@ -74,14 +77,18 @@ export function MapPanel({ tab, onTab }: MapPanelProps) {
 /** A column that takes the height its parent leaves and lets a child of it scroll. */
 const FILL = { flex: '1 1 0', minHeight: 0, minWidth: 0, display: 'flex', flexDirection: 'column' } as const;
 
-/** Where the traveller is: the region, what its author says of it and whose work it is. */
+/** Where the traveller is, whether they have been, and what its author says of it and whose work it is. */
 function PanelTitle() {
   const { selectedRegion, selectedDivision, selectedWorldView } = useNavigation();
   return (
     <Box sx={{ pb: 1 }}>
-      <Typography variant="h5" component="h2" sx={{ overflowWrap: 'anywhere' }}>
-        {selectedRegion?.name ?? selectedDivision?.name ?? 'Select a region'}
-      </Typography>
+      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
+        <Typography variant="h4" component="h2" sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>
+          {selectedRegion?.name ?? selectedDivision?.name ?? 'Select a region'}
+        </Typography>
+        {selectedRegion && <RegionVisitButton region={selectedRegion} />}
+      </Box>
+      {selectedRegion && <SeenHere />}
       {selectedRegion?.description && (
         // A long one scrolls, so on a phone it leaves the tabs and the list their room.
         <Typography variant="body2" color="text.secondary" sx={{ maxHeight: '6em', overflowY: 'auto' }}>{selectedRegion.description}</Typography>
@@ -89,6 +96,23 @@ function PanelTitle() {
       {/* Whose work the region is, its own article where it has one (#2086, ADR-0248). */}
       {selectedRegion && <RegionCreditLine credit={selectedWorldView?.credit} sourceUrl={selectedRegion.sourceUrl} />}
     </Box>
+  );
+}
+
+/**
+ * How much of the region the traveller has seen: "You saw 3 of 130 places". Counted over the list,
+ * so a region whose list is cut (`WHOLE_REGION_LIMIT`), as Europe's is, says nothing rather than too little.
+ */
+function SeenHere() {
+  const { isAuthenticated } = useAuth();
+  const { experiences, totalExperiences } = useExperienceContext();
+  const { visitedStatusOf } = useVisitedExperiences();
+  if (!isAuthenticated || totalExperiences === 0 || experiences.length < totalExperiences) return null;
+  const seen = experiences.filter(place => visitedStatusOf(place.id) === 'visited').length;
+  return (
+    <Typography color="text.secondary">
+      {`You saw ${seen.toLocaleString()} of ${totalExperiences.toLocaleString()} ${totalExperiences === 1 ? 'place' : 'places'}`}
+    </Typography>
   );
 }
 

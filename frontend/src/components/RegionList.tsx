@@ -426,7 +426,7 @@ export function RegionList() {
       {/* What the traveller has been to of the level on screen (ADR-0219
           decision 3): "Visited 2 of 48 · 1 not yet placed" in Europe. */}
       {isCustomWorldView && canToggle && (
-        <Typography variant="body2" color="text.secondary" sx={{ px: 1, py: 0.5 }}>
+        <Typography variant="body2" color="text.secondary" sx={{ px: 2, py: 0.5 }}>
           {regionVisitCount(regions.filter(region => !region.closed).map(region => howOf(region.id)))}
         </Typography>
       )}

@@ -393,19 +393,24 @@ Components live in `frontend/src/components/`, organized by feature:
 components/
 ├── MainDisplay.tsx           ← shell: map + navigation
 ├── RegionMapVT.tsx           ← map rendering (uses extracted hooks)
-├── ExperienceList.tsx        ← assembles the list: groups, filtering, curator actions
-├── ExperienceList/           ← what came out of it: rows, headers, notices, and the open card's lists
-│   ├── ExperienceListItem.tsx
-│   ├── ExperienceListItem.styles.ts ← the row's chrome as classes made once
-│   ├── ArtworksList.tsx
-│   ├── CardLocationList.tsx  ← the open card's lists of places, and their caps
-│   ├── GroupHeader.tsx
-│   ├── LocationRow.tsx       ← one place inside an open card
-│   ├── RejectedSection.tsx
-│   ├── VisitedStatusButton.tsx
-│   ├── useInViewFilter.ts    ← which rows the map's view leaves
-│   ├── useWayBack.ts         ← the keyboard back on the row a place was opened from
+├── ExperienceList.tsx        ← a region's places: one windowed list
+├── ExperienceList/           ← its rows, what narrows it, and the open card's lists
+│   ├── wallRows.ts           ← which rows the list has, and in what order
+│   ├── PlaceTile.tsx         ← a place as a photograph, or as a row without one
+│   ├── PlaceMarks.tsx        ← what is said of a place before it is opened
+│   ├── PlaceTick.tsx         ← "I was here", on the photograph or the row
+│   ├── PlaceFilters.tsx      ← what to list
+│   ├── PersonHeader.tsx
+│   ├── FoldRow.tsx
+│   ├── useFolds.ts           ← what the list keeps folded at its end
+│   ├── useListInView.ts      ← the list and its folds as the map's view leaves them
+│   ├── useInViewFilter.ts
 │   ├── inView.ts
+│   ├── CardLocationList.tsx  ← the open card's lists of places, and their caps
+│   ├── LocationRow.tsx       ← one place inside an open card
+│   ├── ArtworksList.tsx
+│   ├── VisitedStatusButton.tsx
+│   ├── TailRow.tsx           ← Discover's row for a crowded city's tail
 │   └── utils.ts
 ├── place/                    ← the open place, over the region in Map mode's panel
 │   ├── PlaceView.tsx         ← the way back, the scroller, a part's card in place of the page
@@ -513,7 +518,8 @@ Hooks in `frontend/src/hooks/` are app-wide concerns shared across many componen
 | `useDocumentTitle` | The tab names the place the page is showing |
 | `useNavigation` | World views, divisions, breadcrumbs, tile version |
 | `useAuth` | Authentication state, login/logout |
-| `useExperienceContext` | Experiences, selection (read from the address), what the map is showing |
+| `useExperienceContext` | Experiences, selection (read from the address), what the map is showing, what the reader chose to list |
+| `useShownPlaces` | The places the reader asked to see of a region, the same for Map mode's list and its map |
 | `useHoverContext` | What the pointer is over — a store, not state, and read where it is drawn. Map mode's provider is mounted by `ExperienceProvider`, Discover's by `DiscoverPage` |
 | `useRegionHover` | Which region the pointer is over — the same store shape, mounted by `NavigationProvider`. As context state it re-rendered every `useNavigation` consumer per mouse move |
 | `useSeenWindowIds` | Which rows a windowed list's viewport has held, accumulated and flushed on a timer — what New-badge impressions may honestly report |

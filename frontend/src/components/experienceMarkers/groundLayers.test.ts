@@ -61,7 +61,7 @@ const ownPin = { id: square.id, longitude: 51.6773, latitude: 32.6582, own_pin: 
 
 describe('a place standing on its own outline or line', () => {
   it('is one pin, at the pin the database put on its ground, not at the point a source gave', () => {
-    const markers = buildExperienceMarkers([square], { [square.id]: [ownPin] }, new Set(), null, undefined, grounds);
+    const markers = buildExperienceMarkers([square], { [square.id]: [ownPin] }, null, undefined, grounds);
     expect(markers).toHaveLength(1);
     expect(markers[0]).toMatchObject({
       experienceId: square.id, longitude: 51.6773, latitude: 32.6575, locationId: square.id, ground: SQUARE_GROUND,
@@ -69,25 +69,25 @@ describe('a place standing on its own outline or line', () => {
   });
 
   it('hands its pin over to its ground at one zoom: the pin until 11, the outline from it', () => {
-    const [pin] = buildMarkerFeatures(buildExperienceMarkers([square], {}, new Set(), null, undefined, grounds)).features;
+    const [pin] = buildMarkerFeatures(buildExperienceMarkers([square], {}, null, undefined, grounds)).features;
     expect(pin.properties).toMatchObject({ untilZoom: 11 });
-    const [outline] = buildGroundFeatures(buildGroundedPlaces([square], grounds, {}, new Set())).features;
+    const [outline] = buildGroundFeatures(buildGroundedPlaces([square], grounds, {})).features;
     expect(outline.properties).toMatchObject({ fromZoom: 11, shape: 'area' });
   });
 
   it('stays its pin at every zoom, and draws no ground, until its outline is read for the view (ADR-0241)', () => {
     const standing = { ...SQUARE_GROUND, geometry: undefined };
     const waiting = { [square.id]: standing };
-    const [pin] = buildMarkerFeatures(buildExperienceMarkers([square], {}, new Set(), null, undefined, waiting)).features;
+    const [pin] = buildMarkerFeatures(buildExperienceMarkers([square], {}, null, undefined, waiting)).features;
     expect(pin.geometry.coordinates).toEqual(SQUARE_GROUND.pin);
     expect(pin.properties).not.toHaveProperty('untilZoom');
-    expect(buildGroundedPlaces([square], waiting, {}, new Set())).toEqual([]);
+    expect(buildGroundedPlaces([square], waiting, {})).toEqual([]);
     expect(groundPinPlace(standing)).not.toHaveProperty('untilZoom');
     expect(groundPinPlace(SQUARE_GROUND)).toMatchObject({ untilZoom: 11 });
   });
 
   it('leaves a pin of a place with no ground drawn at every zoom', () => {
-    const [pin] = buildMarkerFeatures(buildExperienceMarkers([mosque], {}, new Set(), null, undefined, grounds)).features;
+    const [pin] = buildMarkerFeatures(buildExperienceMarkers([mosque], {}, null, undefined, grounds)).features;
     expect(pin.properties).not.toHaveProperty('untilZoom');
   });
 
@@ -97,10 +97,10 @@ describe('a place standing on its own outline or line', () => {
       { id: 911, longitude: 51.677, latitude: 32.656, in_region: true },
       { id: 912, longitude: 51.678, latitude: 32.659, in_region: true },
     ] as ExperienceLocation[];
-    const markers = buildExperienceMarkers([whole], { [whole.id]: parts }, new Set(), null, undefined, grounds);
+    const markers = buildExperienceMarkers([whole], { [whole.id]: parts }, null, undefined, grounds);
     expect(markers.map(m => m.locationId)).toEqual([911, 912]);
     expect(markers.every(m => m.ground === undefined)).toBe(true);
-    expect(buildGroundedPlaces([whole], grounds, { [whole.id]: parts }, new Set())).toHaveLength(1);
+    expect(buildGroundedPlaces([whole], grounds, { [whole.id]: parts })).toHaveLength(1);
   });
 });
 
@@ -125,7 +125,7 @@ describe("a serial object's places, each drawn as its own ground (ADR-0242)", ()
   const estateGrounds = { [britz.id]: BRITZ_GROUND };
 
   it('draws Britz as its own outline, keyed by the estate, and nothing for the site itself', () => {
-    const drawn = buildGroundedPlaces([estates], estateGrounds, locations, new Set());
+    const drawn = buildGroundedPlaces([estates], estateGrounds, locations);
     expect(drawn).toEqual([{
       placeId: britz.id, experienceId: estates.id, locationId: britz.id, name: 'Großsiedlung Britz',
       kindName: 'World Heritage Sites', color: experienceColor(1, 'cultural'), ground: BRITZ_GROUND,
@@ -139,7 +139,7 @@ describe("a serial object's places, each drawn as its own ground (ADR-0242)", ()
     // Britz listed on its own too, after the site that lists it: its own row owns its outline.
     const ownRow = place(britz.id, 'Großsiedlung Britz', 6, 'Monuments & memorials', 'memorial');
     for (const rows of [[estates, ownRow], [ownRow, estates]]) {
-      const drawn = buildGroundedPlaces(rows, estateGrounds, locations, new Set());
+      const drawn = buildGroundedPlaces(rows, estateGrounds, locations);
       expect(drawn.map(g => [g.placeId, g.experienceId, g.locationId, g.alsoOf])).toEqual([[britz.id, britz.id, null, [estates.id]]]);
       // Selecting the estates still marks Britz's outline, which its own row opens.
       const [feature] = buildGroundFeatures(drawn, estates.id).features;
@@ -149,13 +149,13 @@ describe("a serial object's places, each drawn as its own ground (ADR-0242)", ()
 
   it('names an unnamed part by its reference, never by its site', () => {
     const unnamed = { ...britz, name: null, external_ref: '1239-005' } as unknown as ExperienceLocation;
-    const [drawn] = buildGroundedPlaces([estates], estateGrounds, { [estates.id]: [unnamed] }, new Set());
+    const [drawn] = buildGroundedPlaces([estates], estateGrounds, { [estates.id]: [unnamed] });
     expect(drawn.name).not.toBe(estates.name);
     expect(drawn.name).toContain('1239-005');
   });
 
   it("hands Britz's pin over to its outline at its zoom, and keeps Zehlendorf's pin at every zoom", () => {
-    const markers = buildExperienceMarkers([estates], locations, new Set(), null, undefined, estateGrounds);
+    const markers = buildExperienceMarkers([estates], locations, null, undefined, estateGrounds);
     expect(markers.map(m => [m.locationId, m.longitude, m.latitude])).toEqual([
       [britz.id, BRITZ_GROUND.pin[0], BRITZ_GROUND.pin[1]], [zehlendorf.id, 13.257, 52.449],
     ]);
@@ -172,7 +172,7 @@ describe("a serial object's places, each drawn as its own ground (ADR-0242)", ()
       { id: 37816, name: 'Pompeii', longitude: 14.485, latitude: 40.749, in_region: true },
       { id: 37821, name: 'Villa dei Misteri', longitude: 14.478, latitude: 40.7535, in_region: true },
     ] as ExperienceLocation[];
-    const features = buildGroundFeatures(buildGroundedPlaces([site], { 37816: pompeii, 37821: villa }, { [site.id]: parts }, new Set())).features;
+    const features = buildGroundFeatures(buildGroundedPlaces([site], { 37816: pompeii, 37821: villa }, { [site.id]: parts })).features;
     const key = (f: GeoJSON.Feature, layer: Drawn, name: string) => valueOf(layer, name, f.properties ?? {}, 16) as number;
     const [outer, inner] = features;
     expect(key(inner, groundFillLayer, 'fill-sort-key')).toBeGreaterThan(key(outer, groundFillLayer, 'fill-sort-key'));
@@ -189,7 +189,7 @@ describe('a ground carries no name of its own (#2776)', () => {
   });
 
   it('puts no point beside an area to hang a name on', () => {
-    const features = buildGroundFeatures(buildGroundedPlaces([square], grounds, {}, new Set())).features;
+    const features = buildGroundFeatures(buildGroundedPlaces([square], grounds, {})).features;
     expect(features.map(f => f.geometry.type)).toEqual(['MultiPolygon']);
   });
 });
@@ -204,7 +204,7 @@ describe('a place standing on its ground that a whole lists as its part', () => 
 
   it("folds the whole's pin of the bridge into the bridge's pin, whichever is drawn first", () => {
     for (const order of [[bridge, whole], [whole, bridge]]) {
-      const markers = buildExperienceMarkers(order, locations, new Set(), null, undefined, grounds);
+      const markers = buildExperienceMarkers(order, locations, null, undefined, grounds);
       expect(markers).toHaveLength(1);
       expect(markers[0]).toMatchObject({ experienceId: bridge.id, longitude: BRIDGE_GROUND.pin[0], latitude: BRIDGE_GROUND.pin[1] });
       expect(markers[0].experienceIds).toEqual(expect.arrayContaining([bridge.id, whole.id]));
@@ -215,7 +215,7 @@ describe('a place standing on its ground that a whole lists as its part', () => 
 
 describe('the grounds drawn', () => {
   it('are drawn in the colour their pin takes, under the same kind rule', () => {
-    const drawn = buildGroundedPlaces([square, bridge, mosque], grounds, {}, new Set());
+    const drawn = buildGroundedPlaces([square, bridge, mosque], grounds, {});
     expect(drawn).toEqual([
       {
         placeId: square.id, experienceId: square.id, locationId: null, name: square.name, kindName: 'Squares & streets',
@@ -226,13 +226,13 @@ describe('the grounds drawn', () => {
         kindName: 'Bridges & engineering marvels', color: experienceColor(BRIDGES, 'bridge'), ground: BRIDGE_GROUND,
       },
     ]);
-    // With one kind folded in the list, its outlines go with its pins.
-    expect(buildGroundedPlaces([square, bridge], grounds, {}, new Set(['Squares & streets'])))
+    // With one kind chosen, the other's outlines go with its pins.
+    expect(buildGroundedPlaces([square, bridge], grounds, {}, BRIDGES))
       .toEqual([expect.objectContaining({ experienceId: bridge.id })]);
   });
 
   it('carry the geometry as it came, the area as an area and the line as a line', () => {
-    const features = buildGroundFeatures(buildGroundedPlaces([square, bridge], grounds, {}, new Set())).features;
+    const features = buildGroundFeatures(buildGroundedPlaces([square, bridge], grounds, {})).features;
     expect(features.map(f => [f.geometry.type, f.properties?.shape, f.properties?.fromZoom]))
       .toEqual([['MultiPolygon', 'area', 11], ['MultiLineString', 'line', 7]]);
   });
@@ -307,14 +307,14 @@ describe('the selected place on its own outline or line (#2763)', () => {
   });
 
   it('marks only the selected place\'s feature', () => {
-    const places = buildGroundedPlaces([square, bridge], grounds, {}, new Set());
+    const places = buildGroundedPlaces([square, bridge], grounds, {});
     expect(buildGroundFeatures(places, square.id).features.map(f => f.properties?.selected)).toEqual([true, false]);
     expect(buildGroundFeatures(places, bridge.id).features.map(f => f.properties?.selected)).toEqual([false, true]);
     expect(buildGroundFeatures(places).features.map(f => f.properties?.selected)).toEqual([false, false]);
   });
 
   it('draws a selected outline with a stronger edge and wash, over its neighbours', () => {
-    const places = buildGroundedPlaces([square], grounds, {}, new Set());
+    const places = buildGroundedPlaces([square], grounds, {});
     const [selected] = buildGroundFeatures(places, square.id).features;
     const [plain] = buildGroundFeatures(places).features;
     const props = (f: GeoJSON.Feature) => f.properties ?? {};
@@ -328,7 +328,7 @@ describe('the selected place on its own outline or line (#2763)', () => {
   });
 
   it('draws a selected line with a stronger stroke, over its neighbours', () => {
-    const places = buildGroundedPlaces([bridge], grounds, {}, new Set());
+    const places = buildGroundedPlaces([bridge], grounds, {});
     const [selected] = buildGroundFeatures(places, bridge.id).features;
     const [plain] = buildGroundFeatures(places).features;
     const props = (f: GeoJSON.Feature) => f.properties ?? {};
@@ -394,7 +394,7 @@ describe('a hovered place on its own outline or line (#2772, #2776)', () => {
   const props = (f: GeoJSON.Feature) => f.properties ?? {};
 
   it('draws a hovered outline with the selected one\'s wash and edge, and no other', () => {
-    const [outline] = buildGroundFeatures(buildGroundedPlaces([square], grounds, {}, new Set())).features;
+    const [outline] = buildGroundFeatures(buildGroundedPlaces([square], grounds, {})).features;
     expect(valueOf(groundFillLayer, 'fill-opacity', props(outline), 16, HOVERED))
       .toBe(valueOf(groundFillLayer, 'fill-opacity', props(outline), 16) as number * 2);
     expect(valueOf(groundEdgeLayer, 'line-width', props(outline), 16, HOVERED))
@@ -403,14 +403,14 @@ describe('a hovered place on its own outline or line (#2772, #2776)', () => {
   });
 
   it('draws a hovered line as wide as a selected one', () => {
-    const [line] = buildGroundFeatures(buildGroundedPlaces([bridge], grounds, {}, new Set())).features;
+    const [line] = buildGroundFeatures(buildGroundedPlaces([bridge], grounds, {})).features;
     expect(valueOf(groundLineLayer, 'line-width', props(line), 9, HOVERED))
       .toBe(valueOf(groundSelectedLineLayer, 'line-width', props(line), 9));
     expect(valueOf(groundLineLayer, 'line-width', props(line), 9)).toBe(5);
   });
 
   it('keys each ground by its place, the id its hover is written under', () => {
-    const features = buildGroundFeatures(buildGroundedPlaces([square, bridge], grounds, {}, new Set())).features;
+    const features = buildGroundFeatures(buildGroundedPlaces([square, bridge], grounds, {})).features;
     expect(features.map(f => f.properties?.[GROUND_PROMOTE_ID])).toEqual([square.id, bridge.id]);
   });
 

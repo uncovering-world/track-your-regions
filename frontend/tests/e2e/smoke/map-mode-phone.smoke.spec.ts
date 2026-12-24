@@ -34,7 +34,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 360, height: 740 }
       expect(await sidewaysScrollers(page), 'with the regions listed').toEqual([]);
 
       await page.getByRole('tab', { name: /Places/ }).click();
-      await expect(page.getByText(/World Heritage Sites \(\d+\)/)).toBeVisible();
+      await expect(page.getByRole('button', { name: 'All kinds' })).toBeVisible();
       expect(await sidewaysScrollers(page), 'with the places listed').toEqual([]);
 
       const map = await page.locator('.maplibregl-map').boundingBox();

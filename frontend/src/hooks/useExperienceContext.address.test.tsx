@@ -253,3 +253,28 @@ describe('the list as of a past year', () => {
     expect(result.current.ctx.noLonger.rows).toEqual([]);
   });
 });
+
+// Vienna's places of worship (#589): a type is chosen within the one kind on screen.
+describe('a type chosen within a kind', () => {
+  const worship = (id: number, name: string, type: string) => ({
+    id, name, kind_id: 4, kind_name: 'Places of Worship', type, is_rejected: false,
+    kinds: [{ kind_id: 4, kind_name: 'Places of Worship', kind_priority: 4, type }],
+  }) as unknown as Experience;
+
+  it('goes with the kind, so nothing narrows every kind unseen', async () => {
+    mockFetchByRegion.mockReset().mockResolvedValue({
+      experiences: [worship(1, 'Karlskirche', 'church'), worship(2, "St. Stephen's Cathedral", 'cathedral')], total: 2, noLonger: [],
+    });
+    const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/6737') });
+    await waitFor(() => expect(result.current.ctx.experiences).toHaveLength(2));
+    const typeNow = () => result.current.ctx.kindNarrowings.get('Places of Worship')?.type ?? null;
+
+    act(() => { result.current.ctx.setPlaceFilter({ kindId: 4 }); });
+    act(() => { result.current.ctx.narrowKind('Places of Worship', { type: 'cathedral', worldwide: false }); });
+    act(() => { result.current.ctx.setPlaceFilter({ notSeen: true }); });
+    expect(typeNow()).toBe('cathedral');
+
+    act(() => { result.current.ctx.setPlaceFilter({ kindId: null }); });
+    expect(typeNow()).toBeNull();
+  });
+});
