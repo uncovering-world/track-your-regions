@@ -39,7 +39,7 @@ function works(n: number): ExperienceTreasure[] {
     external_id: `Q${i + 1}`,
     name: `Work ${i + 1}`,
     treasure_type: 'painting',
-    artists: [],
+    artists: [], attributed_artists: [],
     artists_curated: false,
     made: null,
     image_url: null,

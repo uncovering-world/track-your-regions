@@ -211,7 +211,7 @@ export const REFUSED_PARTS = {
   refused_works: [{
     id: 14341,
     name: 'The Oreads',
-    artists: ['William-Adolphe Bouguereau'],
+    artists: ['William-Adolphe Bouguereau'], attributedArtists: [],
     artistsCurated: false,
     year: 1902,
     externalId: 'Q16372213',

@@ -84,6 +84,7 @@ export function PartPreviewDialog({ part, onClose, object, onDone }: {
           // as the seed, beside a chip saying it was corrected.
           name: part.storedName ?? part.item.name ?? part.item.ref,
           artists: part.artists ?? [],
+          attributedArtists: part.attributedArtists ?? [],
           artistsCurated: part.artistsCurated ?? false,
           made: part.made ?? null,
           imageUrl: part.imageUrl ?? null,

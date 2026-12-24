@@ -47,7 +47,7 @@ const SECTIONS: GatedGroup[] = [
     contents: item({
       kind: 'contents', kind_id: 2, kind_name: 'Art Museums', kind_type: null, membership_id: 20, pending_treasures: 1,
       pending_works: [{
-        id: 3120, name: 'Boy with Thorn', artists: [], artistsCurated: false,
+        id: 3120, name: 'Boy with Thorn', artists: [], attributedArtists: [], artistsCurated: false,
         made: null, imageUrl: null, iconic: false, externalId: 'Q1138826',
       }],
     }),

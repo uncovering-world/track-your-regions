@@ -139,8 +139,9 @@ function ArtworkRow({
           {content.name}
         </Typography>
         <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 0.5, minWidth: 0 }}>
-          <Typography variant="caption" color="text.secondary" noWrap sx={{ minWidth: 0 }}>
-            {[creatorsBrief(content.artists, content.artists_curated),
+          {/* One line, but where a maker is held by attribution: cut short, "Jan van Eyck and Hubert van Eyck (…" loses the word (ADR-0320). */}
+          <Typography variant="caption" color="text.secondary" noWrap={content.attributed_artists.length === 0} sx={{ minWidth: 0 }}>
+            {[creatorsBrief(content.artists, content.attributed_artists, content.artists_curated),
               // When it was made as precisely as its source states it: the
               // Borghese Gladiator "about 100 BC", the Mona Lisa "1503" (`madeWords`).
               madeWords(content.made), content.treasure_type]

@@ -300,7 +300,7 @@ function RefusedWorkRow({ item, work, answer }: {
   const articleWords = wikipediaWords(null, article);
 
   const about = [
-    creatorsBrief(work.artists, work.artistsCurated),
+    creatorsBrief(work.artists, work.attributedArtists, work.artistsCurated),
     madeWords(work.made),
     workClaimLabel(work.curatedFields),
   ].filter(Boolean).join(', ');

@@ -13,6 +13,8 @@ import {
 import { useQuery } from '@tanstack/react-query';
 import { getSyncLogChanges, type ChangedField, type SyncChange } from '../../api/admin';
 import { LoadingSpinner } from '../shared/LoadingSpinner';
+import { creators } from '../../utils/creatorList';
+import { makersSentence } from '../../utils/makerList';
 import { queryKeys } from '../../api/queryKeys';
 
 const PAGE_SIZE = 25;
@@ -83,7 +85,9 @@ function rewriteSummary(
   let held = 0;
   for (const row of changed) {
     for (const field of row.fields) {
-      const verb = verbs[field.field] ?? `changed ${field.field}`;
+      // The same makers, one of them now in doubt or no longer: not another maker (ADR-0320).
+      const verb = field.passedTheGate === 'maker-attribution'
+        ? 'changed in how sure the maker is' : verbs[field.field] ?? `changed ${field.field}`;
       counts.set(verb, (counts.get(verb) ?? 0) + 1);
       if (field.curatedConflict) claimed += 1;
       // The other refusal (ADR-0037): the gate kept the stored value of a part
@@ -124,15 +128,18 @@ export function contentsLines(
   });
 }
 
-function describeValue(value: unknown): string {
+function describeValue(field: ChangedField, side: 'old' | 'new'): string {
+  const value = field[side];
   if (value === null || value === undefined) return '—';
   if (typeof value === 'string') return value;
+  if (field.field === 'makers') return makersSentence(value) ?? '—';
+  if (field.field === 'artists' && Array.isArray(value)) return creators(value.map(String), field.attributed?.[side]) ?? '—';
   return JSON.stringify(value);
 }
 
 function FieldRow({ change }: { change: ChangedField }) {
-  const oldText = describeValue(change.old);
-  const newText = describeValue(change.new);
+  const oldText = describeValue(change, 'old');
+  const newText = describeValue(change, 'new');
   const isLong = oldText.length > INLINE_VALUE_LIMIT || newText.length > INLINE_VALUE_LIMIT;
 
   return (

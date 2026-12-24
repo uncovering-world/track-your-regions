@@ -22,7 +22,7 @@ import { changedKeys } from './objectDiff';
 import { keyMeaningOf, meaningOf, type ChangeContext, type FieldMeaning, type ProposedField } from './fieldMeaning';
 import type { FieldProvenance } from './ProvenanceTrail';
 import type { HeldPart } from '../../api/reviewQueue';
-import { creatorsBrief } from '../../utils/creatorList';
+import { allAttributed, creatorsBrief } from '../../utils/creatorList';
 import { madeWords } from '../shared/periodWords';
 import { claimLabel } from '../../utils/placeClaims';
 import { claimLabel as workClaimLabel } from '../../utils/workClaims';
@@ -269,8 +269,8 @@ function partDetail(part: HeldPart, offeredLocations: number | undefined): strin
   // is against. Nothing where the row is gone: a detail about a work nobody can
   // open would describe a row the card cannot show.
   if (part.treasureId == null) return null;
-  const makers = creatorsBrief(part.artists, part.artistsCurated ?? false);
-  const who = makers ? `by ${makers}` : null;
+  const makers = creatorsBrief(part.artists, part.attributedArtists, part.artistsCurated ?? false, 'inside');
+  const who = makers && !allAttributed(part.artists, part.attributedArtists) ? `by ${makers}` : makers;
   const when = madeWords(part.made);
   return [who, when].filter(Boolean).join(', ') || null;
 }

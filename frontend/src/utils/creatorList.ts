@@ -12,6 +12,12 @@
  * it. So who *leads* a collaboration is a judgement, and it is a curator's — the
  * short form below leads with a name only where one has been made.
  *
+ * **A maker held by attribution is said to be one** (ADR-0320). Where every name
+ * is, the words open the list: "Attributed to Francisco Goya", lowercase
+ * `inside` a line. Where some are, each says so: "Jan van Eyck and Hubert van
+ * Eyck (attributed)". So both forms take the marks, and no caller may leave
+ * them out.
+ *
  * Its own module for the reason `plural.ts` is one: the sentence is the thing
  * that gets written differently in each of the places it appears, and a work
  * reading "Shishkin, Savitsky" on a tile and "Shishkin and Savitsky" on the card
@@ -20,10 +26,38 @@
 
 import { plural } from './plural.js';
 
+type Names = readonly string[] | null | undefined;
+
+/** Where the words stand: opening a line, or after others on it. */
+type Place = 'start' | 'inside';
+
+/** What follows a name held by attribution, where others beside it are certain. */
+export const ATTRIBUTED = '(attributed)';
+
 /** The names, trimmed and with the empties dropped — what both forms count. */
-function usable(names: readonly string[] | null | undefined): string[] {
+function usable(names: Names): string[] {
   return (names ?? []).map(name => name.trim()).filter(Boolean);
 }
+
+/** Whether every maker named is held by attribution, so that "by" does not lead them. */
+export function allAttributed(names: Names, attributed: Names): boolean {
+  const [list, doubted] = [usable(names), new Set(usable(attributed))];
+  return list.length > 0 && list.every(name => doubted.has(name));
+}
+
+/** A name, with the word after it where it is held by attribution beside others that are certain. */
+const marked = (name: string, doubted: ReadonlySet<string>) => (doubted.has(name) ? `${name} ${ATTRIBUTED}` : name);
+
+/** How many makers a row counts, and how many of them are held by attribution: "2 others (1 attributed)". */
+function counted(names: readonly string[], noun: string, doubted: ReadonlySet<string>): string {
+  const count = plural(names.length, noun);
+  const inDoubt = names.filter(name => doubted.has(name)).length;
+  if (inDoubt === 0) return count;
+  return inDoubt === names.length ? `${count} ${ATTRIBUTED}` : `${count} (${inDoubt} attributed)`;
+}
+
+/** The words over a list every one of whose makers is held by attribution. */
+const attributedTo = (whom: string, at: Place) => `${at === 'start' ? 'Attributed' : 'attributed'} to ${whom}`;
 
 /**
  * Every maker, joined.
@@ -33,11 +67,14 @@ function usable(names: readonly string[] | null | undefined): string[] {
  * curator sees and edits — no serial comma, which is the rest of the product's
  * prose.
  */
-export function creators(names: readonly string[] | null | undefined): string | null {
+export function creators(names: Names, attributed: Names, at: Place = 'start'): string | null {
   const list = usable(names);
   if (list.length === 0) return null;
-  if (list.length === 1) return list[0];
-  return `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`;
+  const all = allAttributed(names, attributed);
+  const doubted = new Set(all ? [] : usable(attributed));
+  const said = list.map(name => marked(name, doubted));
+  const joined = said.length === 1 ? said[0] : `${said.slice(0, -1).join(', ')} and ${said[said.length - 1]}`;
+  return all ? attributedTo(joined, at) : joined;
 }
 
 /**
@@ -55,15 +92,20 @@ export function creators(names: readonly string[] | null | undefined): string | 
  * the column, the first name *is* somebody's answer, and the row leads with it:
  * "Andy Warhol and 5 others", which says the thing is a collaboration where a
  * bare count does not.
+ *
+ * A count says how many of the counted are held by attribution, where not all
+ * the makers are: the *Visitation* in the Prado, Raphael's for certain, is
+ * "3 artists (2 attributed)", and "Raphael and 2 others (attributed)" once its
+ * order is confirmed.
  */
-export function creatorsBrief(
-  names: readonly string[] | null | undefined,
-  confirmed = false,
-  noun = 'artist',
-): string | null {
+export function creatorsBrief(names: Names, attributed: Names, confirmed = false, at: Place = 'start'): string | null {
   const list = usable(names);
-  if (list.length <= 2) return creators(list);
-  return confirmed
-    ? `${list[0]} and ${plural(list.length - 1, 'other')}`
-    : plural(list.length, noun);
+  if (list.length <= 2) return creators(names, attributed, at);
+  const all = allAttributed(names, attributed);
+  const doubted = new Set(all ? [] : usable(attributed));
+  const [lead, ...others] = list;
+  const said = confirmed
+    ? `${marked(lead, doubted)} and ${counted(others, 'other', doubted)}`
+    : counted(list, 'artist', doubted);
+  return all ? attributedTo(said, at) : said;
 }

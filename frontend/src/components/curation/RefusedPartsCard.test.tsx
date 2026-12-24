@@ -33,7 +33,7 @@ const POINT: RefusedPoint = {
 };
 
 const WORK: RefusedWork = {
-  id: 880, name: 'Portrait of a lady', artists: [], artistsCurated: false, made: null,
+  id: 880, name: 'Portrait of a lady', artists: [], attributedArtists: [], artistsCurated: false, made: null,
   refusedAt: '2026-08-15T09:12:00.000Z', refusedBy: null, note: null, missingSince: null, membershipId: 41,
 };
 

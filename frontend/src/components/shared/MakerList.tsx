@@ -17,6 +17,9 @@
  * takes focus and then answers no key is worse than no handle, and the arrows
  * beside it already answer every key.
  *
+ * Each row says whether its maker is held by attribution (ADR-0320), a mark the
+ * row keeps wherever it moves and loses with its maker.
+ *
  * An empty list is a state with something to say rather than a blank frame.
  * "Nobody knows who made this" is an answer — the right one for the *Salvator
  * Mundi*, whose stored maker, "Leonardeschi", names no person at all — and the
@@ -37,6 +40,7 @@ import {
   SortableContext, useSortable, verticalListSortingStrategy, arrayMove,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import { AttributedBox } from './AttributedBox';
 import { sameLabel } from '@tyr/shared/labels';
 
 /**
@@ -48,9 +52,12 @@ import { sameLabel } from '@tyr/shared/labels';
  */
 export const MAX_MAKERS = 20;
 
-export function MakerList({ makers, onChange, overCap = false }: {
+export function MakerList({ makers, attributed, onChange, onAttributed, overCap = false }: {
   makers: string[];
+  /** Those of them held by attribution. */
+  attributed: string[];
   onChange: (makers: string[]) => void;
+  onAttributed: (attributed: string[]) => void;
   /** The stored list is already longer than the endpoint stores — say what to do about it. */
   overCap?: boolean;
 }) {
@@ -62,7 +69,12 @@ export function MakerList({ makers, onChange, overCap = false }: {
   );
 
   const move = (from: number, to: number) => onChange(arrayMove(makers, from, to));
-  const remove = (at: number) => onChange(makers.filter((_, i) => i !== at));
+  const mark = (name: string, doubted: boolean) =>
+    onAttributed(doubted ? [...attributed, name] : attributed.filter(held => held !== name));
+  const remove = (at: number) => {
+    onChange(makers.filter((_, i) => i !== at));
+    if (attributed.includes(makers[at])) mark(makers[at], false);
+  };
 
   const add = () => {
     const name = typed.trim();
@@ -121,6 +133,8 @@ export function MakerList({ makers, onChange, overCap = false }: {
                   name={name}
                   index={index}
                   count={makers.length}
+                  attributed={attributed.includes(name)}
+                  onAttributed={doubted => mark(name, doubted)}
                   onUp={() => move(index, index - 1)}
                   onDown={() => move(index, index + 1)}
                   onRemove={() => remove(index)}
@@ -175,10 +189,12 @@ export function MakerList({ makers, onChange, overCap = false }: {
  * gives it a transform and a dragging flag — and because the row's actions are
  * revealed by *its* hover, which a shared parent cannot express.
  */
-function MakerRow({ name, index, count, onUp, onDown, onRemove }: {
+function MakerRow({ name, index, count, attributed, onAttributed, onUp, onDown, onRemove }: {
   name: string;
   index: number;
   count: number;
+  attributed: boolean;
+  onAttributed: (attributed: boolean) => void;
   onUp: () => void;
   onDown: () => void;
   onRemove: () => void;
@@ -222,6 +238,7 @@ function MakerRow({ name, index, count, onUp, onDown, onRemove }: {
         </Typography>
       )}
       <Typography variant="body2" sx={{ flex: 1, minWidth: 0 }}>{name}</Typography>
+      <AttributedBox checked={attributed} onChange={onAttributed} whom={name} />
       <Stack
         direction="row"
         className="maker-actions"

@@ -108,6 +108,24 @@ describe('SyncChangeList', () => {
     expect(screen.queryByText('y'.repeat(512))).not.toBeInTheDocument();
   });
 
+  it("names a place's makers as its card does, not as the record holds them (#2651, ADR-0320)", async () => {
+    mockedGet.mockResolvedValue({
+      changes: [{
+        ...MAJOR_CHANGE,
+        significance: 'minor' as const,
+        changed_fields: [{
+          field: 'makers', significance: 'minor' as const, curatedConflict: false, passedTheGate: 'maker-attribution' as const,
+          old: [{ item: 'Q2746002', label: 'Sōami', role: 'architect' }],
+          new: [{ item: 'Q2746002', label: 'Sōami', role: 'architect', attributed: true }],
+        }],
+      }],
+      total: 1, limit: 50, offset: 0,
+    });
+    renderList();
+
+    expect(await screen.findByText(/Architect: Sōami → Architect: Sōami \(attributed\)/)).toBeInTheDocument();
+  });
+
   it('marks a change the curator guard refused to apply', async () => {
     mockedGet.mockResolvedValue({
       changes: [{
@@ -379,6 +397,19 @@ describe('SyncChangeList', () => {
     });
 
     expect(lines).toEqual(['works: 2 re-attributed (1 held for a curator)']);
+  });
+
+  it('tells a maker now in doubt from another maker (ADR-0320)', () => {
+    const colossus = ['Francisco Goya'];
+    expect(contentsLines({
+      treasures: {
+        added: [], withdrawn: [], returned: [],
+        changed: [{
+          item: { name: 'The Colossus', ref: 'Q2413468' },
+          fields: [{ field: 'artists', old: colossus, new: colossus, attributed: { old: [], new: colossus }, held: false, passedTheGate: 'maker-attribution' as const }],
+        }],
+      },
+    })).toEqual(['works: 1 changed in how sure the maker is']);
   });
 
   it('names each kind of contents and gives a return its own word', () => {

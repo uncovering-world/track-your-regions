@@ -15,6 +15,8 @@ export interface WorkToCorrect {
   museumName: string;
   name: string;
   artists: string[];
+  /** Those of them held by attribution alone (ADR-0320). */
+  attributedArtists: string[];
   /** Whether anyone has vouched for the stored order yet (`'artists' = ANY(curated_fields)`). */
   artistsCurated: boolean;
   /** When it was made, as precisely as it is stored: 1503, the 16th century, about 100 BC. */
@@ -52,6 +54,7 @@ export function workToCorrect(
     museumName: museum.name,
     name: work.name,
     artists: work.artists,
+    attributedArtists: work.attributed_artists,
     artistsCurated: work.artists_curated,
     made: work.made,
     imageUrl: work.image_url,

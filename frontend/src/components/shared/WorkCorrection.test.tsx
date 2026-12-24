@@ -38,7 +38,7 @@ const VISITATION: WorkToCorrect = {
   experienceId: 6185,
   museumName: 'Museo del Prado',
   name: 'Visitation',
-  artists: ['Gianfrancesco Penni', 'Giulio Romano', 'Raphael'],
+  artists: ['Gianfrancesco Penni', 'Giulio Romano', 'Raphael'], attributedArtists: [],
   artistsCurated: false,
   made: { year: 1517, month: null, day: null, span: null, circa: false },
   imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Visitation.jpg',
@@ -146,6 +146,15 @@ describe('WorkCorrection', () => {
     expect(mockedEdit).toHaveBeenCalledWith(6185, 2562, {
       artists: ['Raphael', 'Gianfrancesco Penni', 'Giulio Romano'],
     });
+  });
+
+  it('claims the makers for a mark alone, and sends the marks with the list (ADR-0320)', async () => {
+    show(VISITATION);
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Giulio Romano: attributed' }));
+    fireEvent.click(save());
+
+    await waitFor(() => expect(mockedEdit).toHaveBeenCalled());
+    expect(mockedEdit).toHaveBeenCalledWith(6185, 2562, { artists: VISITATION.artists, attributedArtists: ['Giulio Romano'] });
   });
 
   it('sends an empty list when a curator says nobody is known', async () => {
@@ -518,6 +527,13 @@ describe('correctionOutcome', () => {
       { success: true, treasureId: 2562, claimed: ['artists'] },
     );
     expect(line).toContain('confirmed as');
+  });
+
+  it('says who a work is now attributed to, and calls no change of a mark a confirmation (ADR-0320)', () => {
+    const outcome = (artists: string[], attributedArtists: string[]) =>
+      correctionOutcome({ ...VISITATION, artists }, { artists, attributedArtists }, { success: true, treasureId: 2562, claimed: ['artists'] });
+    expect(outcome(['Raphael'], ['Raphael'])).toContain(': attributed to Raphael.');
+    expect(outcome(['Raphael', 'Giulio Romano'], ['Giulio Romano'])).toContain('made by Raphael and Giulio Romano (attributed)');
   });
 
   it('names every museum the correction reaches', () => {

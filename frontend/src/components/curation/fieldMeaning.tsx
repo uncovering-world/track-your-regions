@@ -56,7 +56,7 @@ import { heritagePage } from './HeritageArrival';
 import { TEXT_CREDITS } from '@tyr/shared/textCredits';
 
 /** One field of a proposal, as the queue carries it: the part of its `ChangedField` a rendering reads. */
-export type ProposedField = Pick<ChangedField, 'field' | 'old' | 'new' | 'regionCrossings'>;
+export type ProposedField = Pick<ChangedField, 'field' | 'old' | 'new' | 'regionCrossings' | 'attributed'>;
 
 /**
  * What a rendering or a change sentence may look at beyond its own two values.
@@ -682,7 +682,7 @@ const MEANINGS: Record<string, FieldMeaning> = {
   makers: {
     label: 'makers',
     what: 'Who made the place and the part each played: made by, architect, engineer, cast by. Read from Wikidata’s “creator” and “architect”. The Arc de Triomphe has four architects; the Lincoln Memorial was made by Daniel Chester French to Henry Bacon’s design.',
-    whenItChanges: 'A maker added or dropped on Wikidata, or given another role. Check that a foundry is not named as the maker: Rodin made The Thinker, and the foundry only cast this copy.',
+    whenItChanges: 'A maker added or dropped on Wikidata, or given another role. Check that a foundry is not named as the maker: Rodin made The Thinker, and the foundry only cast this copy. “(attributed)” marks a maker Wikidata is not sure of.',
     render: value => makersSentence(value) ?? 'nobody recorded',
   },
   // A curator's choice of what the place is on the map, from the curate dialog (#2652).
@@ -701,9 +701,13 @@ const MEANINGS: Record<string, FieldMeaning> = {
   // A work inside a museum, and a place inside a serial site (contentsChangeSet.ts)
   artists: {
     label: 'attribution',
-    what: 'Everyone Wikidata records as having made the work. Most have one maker and a minority have several: Morning in a Pine Forest is Shishkin’s forest and Savitsky’s bears.',
+    what: 'Everyone Wikidata records as having made the work. Most have one maker and a minority have several: Morning in a Pine Forest is Shishkin’s forest and Savitsky’s bears. “Attributed” marks a maker Wikidata is not sure of.',
     whenItChanges: 'An attribution changed on Wikidata: research, or a fix. A name added or dropped, since restating the same people in another order is not reported. Check the work’s page if a name is unfamiliar.',
-    render: value => (Array.isArray(value) ? creators(value.map(String)) ?? 'nobody recorded' : 'nobody recorded'),
+    render: (value, context, side) => {
+      const marks = context.proposed.find(change => change.field === 'artists')?.attributed;
+      const attributed = side === 'before' ? marks?.old : marks?.new;
+      return (Array.isArray(value) ? creators(value.map(String), attributed) : null) ?? 'nobody recorded';
+    },
   },
   made: {
     label: 'made',

@@ -13,6 +13,7 @@
 import { Typography } from '@mui/material';
 import { makersByRole } from '@tyr/shared/makers';
 import type { ExperienceDetail } from '../../api/experiences';
+import { creators } from '../../utils/creatorList';
 import { standsInWords } from './visitWords';
 
 interface CastGroupLineProps {
@@ -28,7 +29,8 @@ interface CastGroupLineProps {
  */
 export function CastGroupLine({ details, places }: CastGroupLineProps) {
   if (places == null) return null;
-  const maker = makersByRole(details?.makers ?? [])[0]?.makers[0]?.label;
+  const first = makersByRole(details?.makers ?? [])[0]?.makers[0];
+  const maker = first && creators([first.label], first.attributed ? [first.label] : []);
   const stands = standsInWords(places);
   return (
     <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>

@@ -35,7 +35,7 @@ function subtitle(work: CountedWork): string {
   if (work.type) parts.push(work.type);
   // The brief form: these rows sit in a tooltip, and the Moon Museum's six
   // names would push the type and the era off the end of it.
-  const makers = creatorsBrief(work.artists, work.artistsCurated);
+  const makers = creatorsBrief(work.artists, work.attributedArtists, work.artistsCurated, parts.length > 0 ? 'inside' : 'start');
   if (makers) parts.push(makers);
   const when = madeWords(work.made);
   if (when) parts.push(when);

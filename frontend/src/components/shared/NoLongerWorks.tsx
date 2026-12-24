@@ -51,7 +51,7 @@ function LeftWork({ work, isAuthenticated, isViewed, onToggle, toggleDisabled }:
     else if (!work.left.tickable) box = 'floor';
     else box = work.tickable ? 'tick' : 'none';
   }
-  const line = [creatorsBrief(work.artists, work.artists_curated), madeWords(work.made), work.treasure_type].filter(Boolean).join(' · ');
+  const line = [creatorsBrief(work.artists, work.attributed_artists, work.artists_curated), madeWords(work.made), work.treasure_type].filter(Boolean).join(' · ');
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, px: 1.5, py: 0.75, borderTop: '1px solid', borderColor: 'divider' }}>
       {box === 'tick' && (
@@ -75,7 +75,10 @@ function LeftWork({ work, isAuthenticated, isViewed, onToggle, toggleDisabled }:
       {box === 'none' && <Box sx={{ width: 24, flexShrink: 0 }} />}
       <Box sx={{ minWidth: 0, flex: 1 }}>
         <Typography variant="body2" noWrap sx={{ lineHeight: 1.3, color: 'text.secondary' }}>{work.name}</Typography>
-        {line && <Typography variant="caption" color="text.secondary" noWrap sx={{ display: 'block' }}>{line}</Typography>}
+        {/* One line, but where a maker is held by attribution, a word the cut would lose (ADR-0320). */}
+        {line && (
+          <Typography variant="caption" color="text.secondary" noWrap={work.attributed_artists.length === 0} sx={{ display: 'block' }}>{line}</Typography>
+        )}
       </Box>
       <Tooltip title={title}>
         <Chip

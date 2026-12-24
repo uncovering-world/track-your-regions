@@ -57,10 +57,10 @@ export function ContentTile({ content, placeKinds, isViewed, isAuthenticated, on
     // reader moves through blind.
   } as const;
 
+  const makers = creatorsBrief(content.artists, content.attributed_artists, content.artists_curated, 'inside');
   const tip = [
     content.name,
-    creatorsBrief(content.artists, content.artists_curated)
-      ? ` - ${creatorsBrief(content.artists, content.artists_curated)}` : '',
+    makers ? ` - ${makers}` : '',
     // Through the shared rule, like every other surface that prints a work's
     // year: the raw column hovered the Borghese Gladiator as "(-100)" beside a
     // dialog that reads "100 BC" (#731).

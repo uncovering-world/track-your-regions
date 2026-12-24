@@ -68,7 +68,7 @@ function work(overrides: Partial<ExperienceTreasure> = {}): ExperienceTreasure {
     kind_ids: [2],
     name: 'Mesha Stele',
     treasure_type: 'stele',
-    artists: [],
+    artists: [], attributed_artists: [],
     artists_curated: false,
     made: null,
     image_url: 'http://commons.wikimedia.org/wiki/Special:FilePath/Mesha%20stele.jpg',
@@ -89,6 +89,17 @@ function work(overrides: Partial<ExperienceTreasure> = {}): ExperienceTreasure {
 function renderList(contents = [work()]) {
   return render(<ArtworksList contents={contents} total={contents.length} experienceId={7} />);
 }
+
+describe('who made a work', () => {
+  it('says a maker is held by attribution, on a line that is not cut short of the word (ADR-0320)', () => {
+    renderList([
+      work({ id: 1, name: 'Ghent Altarpiece', artists: ['Jan van Eyck', 'Hubert van Eyck'], attributed_artists: ['Hubert van Eyck'] }),
+      work({ id: 2, name: 'Mona Lisa', artists: ['Leonardo da Vinci'] }),
+    ]);
+    expect(screen.getByText(/^Jan van Eyck and Hubert van Eyck \(attributed\)/)).not.toHaveClass('MuiTypography-noWrap');
+    expect(screen.getByText(/^Leonardo da Vinci/)).toHaveClass('MuiTypography-noWrap');
+  });
+});
 
 describe('when a work was made', () => {
   beforeEach(() => setArtworkPreview.mockReset());
@@ -146,7 +157,7 @@ describe('a work with more than one maker', () => {
       artists: [
         'Andy Warhol', 'Claes Oldenburg', 'Robert Rauschenberg',
         'John Chamberlain', 'Forrest Myers', 'David Novros',
-      ],
+      ], attributed_artists: [],
       artists_curated: true,
     })]);
 

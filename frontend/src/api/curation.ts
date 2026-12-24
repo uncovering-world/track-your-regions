@@ -205,7 +205,9 @@ export async function getPictureClasses(experienceId: number): Promise<PictureCl
  * list is a value: "the source names somebody and nobody knows who made this"
  * is an answer, and the endpoint keeps it apart from leaving the field alone.
  * Sending the list unchanged is also a request — it claims the column, which is
- * how a curator vouches for an order that was already right.
+ * how a curator vouches for an order that was already right. `attributedArtists`
+ * goes with it, the names of the list held by attribution (ADR-0320): absent,
+ * every one is certain.
  *
  * `imageUrl` is a Commons file or an `/images/` path we host, and `''` takes
  * the picture off. The credit is not sent: it belongs to the file, and the

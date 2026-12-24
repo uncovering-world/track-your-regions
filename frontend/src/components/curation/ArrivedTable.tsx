@@ -213,7 +213,8 @@ export function ArrivedTable({ group, item, contents, works, points, busy, onPub
                           sx={{ fontWeight: 600, textAlign: 'left' }}
                           onClick={() => setOpenWork({
                             treasureId: work.id, experienceId: group.id, museumName: item.name, name,
-                            artists: work.artists, artistsCurated: work.artistsCurated, made: work.made,
+                            artists: work.artists, attributedArtists: work.attributedArtists,
+                            artistsCurated: work.artistsCurated, made: work.made,
                             imageUrl: work.imageUrl, imageCredit: work.imageCredit, venueCount: work.venueCount,
                             venues: work.venues, treasureType: work.treasureType, externalId: work.externalId,
                             wikipediaUrl: work.wikipediaUrl,
@@ -221,7 +222,7 @@ export function ArrivedTable({ group, item, contents, works, points, busy, onPub
                           {name}
                         </Link>
                         <Typography variant="caption" color="text.secondary" display="block">
-                          {[creatorsBrief(work.artists, work.artistsCurated), madeWords(work.made), work.treasureType,
+                          {[creatorsBrief(work.artists, work.attributedArtists, work.artistsCurated), madeWords(work.made), work.treasureType,
                             workClaimLabel(work.curatedFields)].filter(Boolean).join(' · ')}
                         </Typography>
                         {elsewhere && (
