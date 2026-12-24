@@ -207,12 +207,12 @@ describe('cancelling and erasing at once', () => {
 describe('the access tokens from before a request, once the server has restarted', () => {
   /** The server's modules loaded anew, with a memory and a pool of their own. */
   async function restarted<T>(look: (server: {
-    auth: typeof import('./authService.js'); deletion: typeof import('./accountDeletion.js');
+    auth: typeof import('./authService.js'); cuts: typeof import('./accessTokenCuts.js');
   }) => Promise<T>): Promise<T> {
     vi.resetModules();
     const { pool: ownPool } = await import('../db/index.js');
     try {
-      return await look({ auth: await import('./authService.js'), deletion: await import('./accountDeletion.js') });
+      return await look({ auth: await import('./authService.js'), cuts: await import('./accessTokenCuts.js') });
     } finally {
       await ownPool.end();
     }
@@ -222,9 +222,9 @@ describe('the access tokens from before a request, once the server has restarted
     const access = generateAccessToken((await findUserById(traveller))!);
     const asked = await requestDeletion(traveller);
     await eraseAccount(traveller, asked!.requestedAt);
-    await restarted(async ({ auth, deletion }) => {
+    await restarted(async ({ auth, cuts }) => {
       expect(auth.verifyAccessToken(access)).not.toBeNull();
-      await deletion.restoreTokenCuts();
+      await cuts.restoreTokenCuts();
       expect(auth.verifyAccessToken(access)).toBeNull();
     });
     await pool.query('DELETE FROM access_token_cuts WHERE user_id = $1', [traveller]);
@@ -238,8 +238,8 @@ describe('the access tokens from before a request, once the server has restarted
     const cancelledAt = Date.now();
     await vi.waitUntil(() => Date.now() > cancelledAt, { interval: 1 });
     const since = generateAccessToken((await findUserById(traveller))!);
-    await restarted(async ({ auth, deletion }) => {
-      await deletion.restoreTokenCuts();
+    await restarted(async ({ auth, cuts }) => {
+      await cuts.restoreTokenCuts();
       expect(auth.verifyAccessToken(access)).toBeNull();
       expect(auth.verifyAccessToken(since)).not.toBeNull();
     });

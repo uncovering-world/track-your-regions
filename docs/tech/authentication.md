@@ -423,8 +423,9 @@ cancel that or to erase it now
 
 ### Asking, cancelling, erasing
 
-`backend/src/services/accountDeletion.ts` is the one writer of `users.deletion_requested_at` and of
-`access_token_cuts`, and the handlers are in `backend/src/controllers/auth/accountDeletionController.ts`.
+`backend/src/services/accountDeletion.ts` is the one writer of `users.deletion_requested_at`,
+`accessTokenCuts.ts` beside it is the one of `access_token_cuts`, and the handlers are in
+`backend/src/controllers/auth/accountDeletionController.ts`.
 
 - **`POST /api/auth/delete-account`**, body `{ password }`, answers `{ erasedAfter }`. An account with
   a password sends it (400 without one, 401 for a wrong one). An account with none needs a sign-in at
