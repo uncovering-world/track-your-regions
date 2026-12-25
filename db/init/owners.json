@@ -860,6 +860,25 @@
    "function": "regions_changed_mark",
    "kind": "adr-held derivation",
    "adr": "ADR-0323"
+  },
+  {
+   "trigger": "trg_regions_geom_fine",
+   "table": "regions",
+   "function": "regions_fine_outline",
+   "kind": "local derivation"
+  },
+  {
+   "trigger": "trg_regions_tile_version_fine",
+   "table": "regions",
+   "function": "bump_region_tile_version",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0075"
+  },
+  {
+   "trigger": "trg_admin_div_geom_fine",
+   "table": "administrative_divisions",
+   "function": "divisions_fine_outline",
+   "kind": "local derivation"
   }
  ],
  "entry_points": [

@@ -24,11 +24,13 @@ The tile functions are optimized for fast response times (~0.7s per tile):
 
 1. **Pre-computed SRID 3857 geometries** - No `ST_Transform` at query time
 2. **Pre-simplified geometries** for different zoom levels:
-   - `geom_overview` / `geom_overview_3857` - Zoom 0 (50km tolerance, parts
-     under 2,500km² dropped)
-   - `geom_simplified_coarse` / `geom_simplified_coarse_3857` - Zoom 1-3 (10km
+   - `geom_overview` / `geom_overview_3857` - Zoom 0-1 (25km tolerance, parts
+     under 625km² dropped)
+   - `geom_simplified_coarse` / `geom_simplified_coarse_3857` - Zoom 2-3 (10km
      tolerance, parts under 100km² dropped)
-   - `geom_simplified_medium` - Zoom 5-8 (1km tolerance)
+   - `geom_simplified_medium` - Zoom 5-6 (1km tolerance)
+   - `geom_simplified_fine` / `geom_simplified_fine_3857` - Zoom 7-8 (250 m
+     tolerance)
    - `geom_simplified_low` - Zoom 4 (5km tolerance). Also the input the two cheap
      rungs are derived from, and the arm the ladder falls through to when one of
      them is NULL
@@ -39,11 +41,13 @@ The tile functions are optimized for fast response times (~0.7s per tile):
    are not load-bearing for tiles
 4. **Automatic triggers** keep derived columns in sync
 
-The columns, indexes and triggers behind them are all defined in
-`db/init/01-schema.sql`, which Postgres applies automatically when the database
-is created empty. To re-apply it to a database that already holds data:
+The columns, indexes and triggers behind them are defined in
+`db/init/01-schema.sql`, and those of the 250 m outline in
+`db/init/23-tiles.sql`. Postgres applies both when the database is created empty.
+A database that already holds data gets them from its migrations and from the
+domain files, which one command applies:
 ```bash
-npm run db:run-sql -- -v ON_ERROR_STOP=1 < db/init/01-schema.sql
+npm run db:migrate
 ```
 
 ## Running Martin
@@ -269,12 +273,13 @@ The tile functions do not simplify. Each zoom reads an outline simplified once, 
 write time, by the geometry triggers. Which one is `tile_outline_tolerance()`'s answer: at most two pixels off
 just before the next tile zoom replaces it (ADR-0325):
 
-- Zoom 0: `geom_overview` (50km, floored at 2,500km², coverage-simplified)
-- Zoom 1-3: `geom_simplified_coarse` (10km, floored at 100km², coverage-simplified)
+- Zoom 0-1: `geom_overview` (25km, floored at 625km², coverage-simplified)
+- Zoom 2-3: `geom_simplified_coarse` (10km, floored at 100km², coverage-simplified)
 - Zoom 4: `geom_simplified_low` (5km)
-- Zoom 5-8: `geom_simplified_medium` (1km)
+- Zoom 5-6: `geom_simplified_medium` (1km)
+- Zoom 7-8: `geom_simplified_fine` (250 m, coverage-simplified)
 - Zoom 9+: `geom_3857`, full resolution — unless the row's stored geometry
-  exceeds the 10 MB display budget, which reads the 1km rung instead
+  exceeds the 10 MB display budget, which reads the 250 m rung instead
 
 Coverage-simplified means *within a sibling set of `regions`*. Borders across two
 sets, a world view's root regions, and every rendered rung of

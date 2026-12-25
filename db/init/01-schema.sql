@@ -1431,7 +1431,7 @@ ALTER TABLE regions ADD COLUMN IF NOT EXISTS geom_simplified_medium geometry(Mul
 
 -- Coarse rung: 10 km of tolerance and a 100 km^2 floor under the
 -- parts, which is one screen pixel at zoom 3. The rung the ladder was missing:
--- geom_overview is eight times coarser than zoom 3 can show, while the 5 km rung
+-- geom_overview is too coarse for zoom 3, while the 5 km rung
 -- that used to serve these zooms carried three quarters of a million vertices
 -- across the administrative mirror and made a zoom-3 tile cost 483 ms (#551).
 -- Same NULL contract as geom_overview: not computed, fall through to the 5 km rung.
@@ -1439,7 +1439,7 @@ ALTER TABLE regions ADD COLUMN IF NOT EXISTS geom_simplified_coarse geometry(Mul
 
 -- Overview rung, for the world on one tile, where a screen pixel is 78 km wide
 -- and `geom_simplified_low` carries far more detail than that scale can
--- represent. 50 km of tolerance, with the 2,500 km^2 floor that follows from it.
+-- represent. 25 km of tolerance, with the 625 km^2 floor that follows from it.
 -- NULL means "not computed": callers fall through to the low rung, so an
 -- un-backfilled database renders as it always did. See simplify_for_overview()
 -- and drop_small_parts().
@@ -1677,104 +1677,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Coverage-aware simplification for sibling regions.
--- Uses ST_CoverageSimplify (requires GEOS 3.12+) for gap-free borders.
--- Call after computing region geometry to fix slivers between siblings.
--- Only affects non-hull regions (hull regions derive simplified from hull).
--- Tolerances are in SRID 3857 units (meters): 5000m low, 1000m medium.
-CREATE OR REPLACE FUNCTION simplify_coverage_regions(
-    p_parent_region_id integer,
-    tolerance_low double precision DEFAULT 5000,
-    tolerance_medium double precision DEFAULT 1000
-) RETURNS integer AS $$
-DECLARE
-    sibling_count integer;
-    -- Not parameters: the signature is what every caller passes today (the
-    -- parent id alone), and widening it would leave an overload behind on every
-    -- database that already holds the three-argument version — with both
-    -- reachable, a one-argument call stops resolving at all.
-    tolerance_overview constant double precision := 50000;
-    tolerance_coarse constant double precision := 10000;
-BEGIN
-    -- Coverage needs ≥2 non-hull siblings with geometry
-    SELECT COUNT(*) INTO sibling_count
-    FROM regions
-    WHERE parent_region_id = p_parent_region_id
-      AND geom_3857 IS NOT NULL
-      AND NOT COALESCE(uses_hull, false);
-
-    IF sibling_count < 2 THEN
-        RETURN 0;
-    END IF;
-
-    -- Low detail coverage simplification (gap-free)
-    UPDATE regions r
-    SET geom_simplified_low = sub.simplified
-    FROM (
-        SELECT id, validate_multipolygon(
-            ST_CoverageSimplify(geom_3857, tolerance_low) OVER ()
-        ) as simplified
-        FROM regions
-        WHERE parent_region_id = p_parent_region_id
-          AND geom_3857 IS NOT NULL
-          AND NOT COALESCE(uses_hull, false)
-    ) sub
-    WHERE r.id = sub.id;
-
-    -- Medium detail coverage simplification (gap-free)
-    UPDATE regions r
-    SET geom_simplified_medium = sub.simplified
-    FROM (
-        SELECT id, validate_multipolygon(
-            ST_CoverageSimplify(geom_3857, tolerance_medium) OVER ()
-        ) as simplified
-        FROM regions
-        WHERE parent_region_id = p_parent_region_id
-          AND geom_3857 IS NOT NULL
-          AND NOT COALESCE(uses_hull, false)
-    ) sub
-    WHERE r.id = sub.id;
-
-    -- The two cheap rungs, gap-free, from the low rung the two statements above
-    -- have just made coverage-clean. They run last, because the low write fires
-    -- the trigger that recomputes both per row, and these are the values that
-    -- have to survive: at these tolerances a per-row border and its neighbour
-    -- diverge by up to twice the tolerance, which is a white sliver wide enough
-    -- to see — measured around the Alps at zoom 5, and across all of Scandinavia
-    -- at zoom 2 before this pass existed.
-    --
-    -- The floor goes on before the coverage pass, not after: dropping a piece
-    -- cannot open a gap along a shared border (a speck has no neighbour to share
-    -- one with), while simplifying first would pay for every speck it is about
-    -- to throw away.
-    UPDATE regions r
-    SET geom_overview = sub.overview,
-        geom_simplified_coarse = sub.coarse
-    FROM (
-        SELECT id,
-            validate_multipolygon(
-                ST_CoverageSimplify(
-                    drop_small_parts(geom_simplified_low, tolerance_overview * tolerance_overview),
-                    tolerance_overview
-                ) OVER ()
-            ) AS overview,
-            validate_multipolygon(
-                ST_CoverageSimplify(
-                    drop_small_parts(geom_simplified_low, tolerance_coarse * tolerance_coarse),
-                    tolerance_coarse
-                ) OVER ()
-            ) AS coarse
-        FROM regions
-        WHERE parent_region_id = p_parent_region_id
-          AND geom_simplified_low IS NOT NULL
-          AND NOT COALESCE(uses_hull, false)
-    ) sub
-    WHERE r.id = sub.id;
-
-    RETURN sibling_count;
-END;
-$$ LANGUAGE plpgsql;
-
 -- Create spatial indexes on the new columns
 CREATE INDEX IF NOT EXISTS idx_regions_geom_3857 ON regions USING GIST(geom_3857);
 CREATE INDEX IF NOT EXISTS idx_regions_hull_geom_3857 ON regions USING GIST(hull_geom_3857);
@@ -1866,7 +1768,7 @@ BEGIN
             -- input the tile functions simplified before, so the overview keeps
             -- the same hull-aware shape, and starting from 5 km of detail is
             -- cheaper than starting from full.
-            NEW.geom_overview := simplify_for_overview(NEW.geom_simplified_low, 50000);
+            NEW.geom_overview := simplify_for_overview(NEW.geom_simplified_low, 25000);
             NEW.geom_simplified_coarse := simplify_for_overview(NEW.geom_simplified_low, 10000);
         END IF;
     END IF;
@@ -1875,7 +1777,7 @@ BEGIN
     -- cleared low rung has to leave behind. Skipping the write instead would
     -- keep the previous shape and go on serving it at zoom 0-4.
     IF low_changed THEN
-        NEW.geom_overview := simplify_for_overview(NEW.geom_simplified_low, 50000);
+        NEW.geom_overview := simplify_for_overview(NEW.geom_simplified_low, 25000);
         NEW.geom_simplified_coarse := simplify_for_overview(NEW.geom_simplified_low, 10000);
     END IF;
 
@@ -1913,7 +1815,7 @@ BEGIN
 
     IF (geom_changed OR low_changed) AND NEW.geom_3857 IS NOT NULL THEN
         NEW.geom_simplified_low_3857 := simplify_for_zoom(NEW.geom_3857, 5000, 0, 0);
-        NEW.geom_overview_3857 := simplify_for_overview(NEW.geom_simplified_low_3857, 50000);
+        NEW.geom_overview_3857 := simplify_for_overview(NEW.geom_simplified_low_3857, 25000);
         NEW.geom_simplified_coarse_3857 := simplify_for_overview(NEW.geom_simplified_low_3857, 10000);
     END IF;
     IF (geom_changed OR medium_changed) AND NEW.geom_3857 IS NOT NULL THEN

@@ -693,7 +693,7 @@ class GADMProcessor:
         self.pg_cursor.execute("""
             UPDATE administrative_divisions
             SET geom_overview_3857 =
-                    simplify_for_overview(geom_simplified_low_3857, 50000),
+                    simplify_for_overview(geom_simplified_low_3857, 25000),
                 geom_simplified_coarse_3857 =
                     simplify_for_overview(geom_simplified_low_3857, 10000)
             WHERE geom_simplified_low_3857 IS NOT NULL

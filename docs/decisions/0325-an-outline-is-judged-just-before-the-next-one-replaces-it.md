@@ -1,7 +1,7 @@
 # ADR-0325: An outline is judged just before the next one replaces it
 
 **Date:** 2026-12-25
-**Status:** Accepted
+**Status:** Accepted — decision 2 narrowed by [ADR-0326](0326-the-coarsest-outline-is-made-at-25-km.md)
 
 ---
 

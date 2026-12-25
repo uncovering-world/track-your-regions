@@ -84,6 +84,13 @@ describe('a write that changes what a tile draws bumps tile_version', () => {
     expect(await tileVersion()).toBe(3);
   });
 
+  it('bumps on a write of the 250 m outline alone, of a region and of its coasts', async () => {
+    await pool.query('UPDATE regions SET geom_simplified_fine = geom_3857 WHERE id = $1', [IBERIA]);
+    expect(await tileVersion()).toBe(1);
+    await pool.query('UPDATE regions SET geom_simplified_fine_real = geom_3857 WHERE id = $1', [IBERIA]);
+    expect(await tileVersion()).toBe(2);
+  });
+
   it('bumps on an insert and on a delete', async () => {
     await pool.query("INSERT INTO regions (world_view_id, name, parent_region_id) VALUES ($1, 'Italy', $2)", [WORLD_VIEW_ID, EUROPE]);
     expect(await tileVersion()).toBe(1);
