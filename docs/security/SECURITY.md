@@ -583,10 +583,9 @@ The Python service has a smaller surface than the Node backend but introduces ne
   ```
 
   The scope requirement above has the same property for the same reason, one layer down. A
-  function definition lives in the database, not in the image, and `db/init/01-schema.sql`, which
-  holds the tile functions, is never re-applied to a database in use. So a new body reaches one by a
-  migration that holds the same `CREATE OR REPLACE`, which `db:migrate-on-rows` asks for
-  (`db/migrations/README.md` § Re-applying the schema files). And a running Martin holds an
+  function definition lives in the database, not in the image: a new body in `db/init/23-tiles.sql`,
+  which holds the tile functions, reaches a database in use when `npm run db:migrate` re-applies the
+  domain files (`db/migrations/README.md` § Re-applying the schema files). And a running Martin holds an
   in-process tile cache — 512 MB for tiles, stated in `martin/config.yaml` (`cache`), with no
   expiry — which is keyed on the request URL: measured on the development stack, an unscoped tile
   already served kept answering `HTTP 200` with the old bytes after the functions were replaced,

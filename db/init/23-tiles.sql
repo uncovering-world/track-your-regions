@@ -1,0 +1,560 @@
+-- The map's vector tiles (#3630, ADR-0325): the functions Martin publishes, one per layer the map draws,
+-- and the one rule for which of a region's outlines a tile zoom is drawn from. The outlines themselves are
+-- columns of regions and administrative_divisions, made in 01-schema.sql by their triggers.
+
+-- Class (d): the coarsest outline a tile of this zoom may be drawn from, in metres of tolerance. A tile of zoom z is
+-- drawn until the map reaches zoom z + 1, twice its size, and that is where a simplified coast is furthest
+-- from the real one on the screen: 50 km is 2.6 pixels just before zoom 2 and 5.1 just before zoom 3.
+-- An outline is served only while its tolerance stays within 2.05 pixels there (ADR-0325). The tolerance is
+-- what the outline was made at: most of a coast is nearer than that, the tip of a narrow inlet can be further.
+-- The limit is two pixels, and the five hundredths keep the 10 km outline at zoom 3 and the 5 km one at
+-- zoom 4 (2.04 each); without them a zoom-3 tile of the continents costs 69 ms for 5, and a zoom-4 one 198
+-- for 73. 78 271.517 m is a pixel of the map at zoom 0, where the world is one tile of 512 pixels.
+--
+-- Zoom 7 and 8 do not keep it yet: no stored outline between 1 km and the real one is there to take, so the
+-- functions below go on serving the 1 km one until zoom 9, 3.3 and 6.5 pixels off at the end (#3630).
+CREATE OR REPLACE FUNCTION tile_outline_tolerance(z integer)
+RETURNS double precision
+LANGUAGE sql
+IMMUTABLE
+PARALLEL SAFE
+AS $$
+    SELECT 2.05 * 78271.517 / power(2, z + 1)
+$$;
+
+COMMENT ON FUNCTION tile_outline_tolerance IS 'The largest tolerance, in SRID 3857 metres, an outline drawn in a tile of this zoom may have: 2.05 screen pixels just before the next tile zoom replaces it (ADR-0325)';
+
+-- -----------------------------------------------------------------------------
+-- Function: query_param_int
+-- Class (d): a tile source's id parameter, or NULL when the request sent none that reads
+-- as one
+-- -----------------------------------------------------------------------------
+-- Martin publishes these sources on an unauthenticated port, and a bare
+-- `(query_params->>'x')::integer` raised on a value that is not an integer:
+-- Martin answered HTTP 500 with the database's error text (#664). Read through
+-- this instead, a missing, empty or malformed value is no scope at all, and the
+-- source's own early return answers an empty tile (HTTP 204), as it does for a
+-- request that named nothing. A guarded cast rather than an exception block,
+-- which would open a subtransaction on every tile request; plpgsql, so the
+-- digit check runs before the cast even when the planner is handed a constant.
+-- It is never published itself: Martin serves only functions shaped
+-- (z, x, y, query_params) returning bytea.
+CREATE OR REPLACE FUNCTION query_param_int(query_params json, name text)
+RETURNS integer
+LANGUAGE plpgsql
+IMMUTABLE
+PARALLEL SAFE
+AS $$
+DECLARE
+    raw text := query_params->>name;
+BEGIN
+    IF raw ~ '^[0-9]{1,10}$' THEN
+        -- Ten digits reach past integer's range; the bigint compare keeps
+        -- 9999999999 from raising where 'abc' does not.
+        IF raw::bigint <= 2147483647 THEN
+            RETURN raw::integer;
+        END IF;
+    END IF;
+    RETURN NULL;
+END;
+$$;
+
+COMMENT ON FUNCTION query_param_int IS 'A tile source''s integer parameter, or NULL for a missing, empty or malformed one (#664)';
+
+-- Class (d): whether a request sent a parameter at all: present and not empty. The island
+-- source asks it of its optional parent_id, so that one sent malformed narrows
+-- to nothing where one left out means the whole world view. A source reads
+-- query_params only through these two helpers (tileScopeGuards.test.ts).
+CREATE OR REPLACE FUNCTION query_param_sent(query_params json, name text)
+RETURNS boolean
+LANGUAGE sql
+IMMUTABLE
+PARALLEL SAFE
+AS $$
+    SELECT COALESCE(query_params->>name, '') <> ''
+$$;
+
+COMMENT ON FUNCTION query_param_sent IS 'Whether a tile request sent a parameter: present and not empty (#664)';
+
+-- -----------------------------------------------------------------------------
+-- Function: tile_world_view_root_regions
+-- Class (d): a tile source Martin publishes. Returns root-level regions for a world view as MVT
+-- -----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION tile_world_view_root_regions(
+    z integer,
+    x integer,
+    y integer,
+    query_params json DEFAULT '{}'::json
+)
+RETURNS bytea
+LANGUAGE plpgsql
+STABLE
+PARALLEL SAFE
+AS $$
+DECLARE
+    result bytea;
+    bounds geometry;
+    -- See tile_outline_tolerance(): an outline is served where its own is no larger.
+    tolerance constant double precision := tile_outline_tolerance(z);
+    p_world_view_id integer;
+BEGIN
+    p_world_view_id := query_param_int(query_params, 'world_view_id');
+
+    -- Required, the way parent_id is on the two subdivision sources and
+    -- world_view_id is on the island one: a tile parameter whose answer is
+    -- meaningless without it is refused rather than defaulted. Otherwise the
+    -- only other filter here is parent_region_id IS NULL, which every world
+    -- view's roots satisfy, so a request that named none answered with all of
+    -- them at once (#662). Nothing draws that way -- useTileUrls names the
+    -- world view on both URLs it builds from this function -- but Martin is
+    -- published unauthenticated, so what this answers to a request the
+    -- application never makes is reachable all the same.
+    IF p_world_view_id IS NULL THEN
+        RETURN ''::bytea;
+    END IF;
+
+    bounds := ST_TileEnvelope(z, x, y);
+
+    SELECT ST_AsMVT(tile, 'regions', 4096, 'geom', 'id') INTO result
+    FROM (
+        SELECT
+            r.id,
+            r.id as region_id,
+            r.name,
+            r.world_view_id,
+            r.parent_region_id,
+            r.color,
+            r.uses_hull,
+            EXISTS(SELECT 1 FROM regions c WHERE c.parent_region_id = r.id LIMIT 1) as has_subregions,
+            (r.uses_hull AND r.hull_geom IS NOT NULL) as using_hull,
+            ST_AsMVTGeom(
+                CASE
+                    -- Precomputed; see simplify_for_overview(). A NULL here
+                    -- means "not computed yet" and falls through to the low rung
+                    -- so an un-backfilled database renders as it always did.
+                    WHEN tolerance >= 50000 AND r.geom_overview IS NOT NULL
+                        THEN r.geom_overview
+                    WHEN tolerance >= 10000 AND r.geom_simplified_coarse IS NOT NULL
+                        THEN r.geom_simplified_coarse
+                    WHEN tolerance >= 5000 AND r.geom_simplified_low IS NOT NULL THEN r.geom_simplified_low
+                    WHEN z <= 8 AND r.geom_simplified_medium IS NOT NULL THEN r.geom_simplified_medium
+                    -- Display budget. What a tile costs is dominated by what it
+                    -- has to read: the eight root divisions weigh 386 MB and take
+                    -- 1.9 s to detoast, which is the floor under every tile that
+                    -- touches them, at any zoom, even one answering 62 bytes.
+                    -- pg_column_size() reads the TOAST header rather than the
+                    -- geometry (0.4 ms for those same 386 MB), so a feature too
+                    -- heavy to serve at full resolution is served one rung down.
+                    WHEN pg_column_size(r.geom_3857) > 10485760
+                         AND r.geom_simplified_medium IS NOT NULL
+                        THEN r.geom_simplified_medium
+                    ELSE r.geom_3857
+                END,
+                bounds, 4096, 64, true
+            ) AS geom
+        FROM regions r
+        WHERE r.parent_region_id IS NULL
+          AND r.world_view_id = p_world_view_id
+          AND NOT r.ended
+          AND r.geom_3857 IS NOT NULL
+          AND r.geom_3857 && bounds
+    ) AS tile
+    WHERE tile.geom IS NOT NULL;
+
+    RETURN COALESCE(result, '');
+END;
+$$;
+
+COMMENT ON FUNCTION tile_world_view_root_regions IS 'MVT tiles for root regions of a world view. Query params: world_view_id (required)';
+
+-- -----------------------------------------------------------------------------
+-- Function: tile_region_subregions
+-- Class (d): a tile source Martin publishes. Returns subregions of a parent region as MVT
+-- -----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION tile_region_subregions(
+    z integer,
+    x integer,
+    y integer,
+    query_params json DEFAULT '{}'::json
+)
+RETURNS bytea
+LANGUAGE plpgsql
+STABLE
+PARALLEL SAFE
+AS $$
+DECLARE
+    result bytea;
+    bounds geometry;
+    -- See tile_outline_tolerance(): an outline is served where its own is no larger.
+    tolerance constant double precision := tile_outline_tolerance(z);
+    p_parent_id integer;
+BEGIN
+    p_parent_id := query_param_int(query_params, 'parent_id');
+
+    IF p_parent_id IS NULL THEN
+        RETURN ''::bytea;
+    END IF;
+
+    bounds := ST_TileEnvelope(z, x, y);
+
+    SELECT ST_AsMVT(tile, 'regions', 4096, 'geom', 'id') INTO result
+    FROM (
+        SELECT
+            r.id,
+            r.id as region_id,
+            r.name,
+            r.world_view_id,
+            r.parent_region_id,
+            r.color,
+            r.uses_hull,
+            EXISTS(SELECT 1 FROM regions c WHERE c.parent_region_id = r.id LIMIT 1) as has_subregions,
+            (r.uses_hull AND r.hull_geom IS NOT NULL) as using_hull,
+            ST_AsMVTGeom(
+                CASE
+                    -- Precomputed; see simplify_for_overview(). A NULL here
+                    -- means "not computed yet" and falls through to the low rung
+                    -- so an un-backfilled database renders as it always did.
+                    WHEN tolerance >= 50000 AND r.geom_overview IS NOT NULL
+                        THEN r.geom_overview
+                    WHEN tolerance >= 10000 AND r.geom_simplified_coarse IS NOT NULL
+                        THEN r.geom_simplified_coarse
+                    WHEN tolerance >= 5000 AND r.geom_simplified_low IS NOT NULL THEN r.geom_simplified_low
+                    WHEN z <= 8 AND r.geom_simplified_medium IS NOT NULL THEN r.geom_simplified_medium
+                    -- Display budget. What a tile costs is dominated by what it
+                    -- has to read: the eight root divisions weigh 386 MB and take
+                    -- 1.9 s to detoast, which is the floor under every tile that
+                    -- touches them, at any zoom, even one answering 62 bytes.
+                    -- pg_column_size() reads the TOAST header rather than the
+                    -- geometry (0.4 ms for those same 386 MB), so a feature too
+                    -- heavy to serve at full resolution is served one rung down.
+                    WHEN pg_column_size(r.geom_3857) > 10485760
+                         AND r.geom_simplified_medium IS NOT NULL
+                        THEN r.geom_simplified_medium
+                    ELSE r.geom_3857
+                END,
+                bounds, 4096, 64, true
+            ) AS geom
+        FROM regions r
+        WHERE r.parent_region_id = p_parent_id
+          AND NOT r.ended
+          AND r.geom_3857 IS NOT NULL
+          AND r.geom_3857 && bounds
+    ) AS tile
+    WHERE tile.geom IS NOT NULL;
+
+    RETURN COALESCE(result, '');
+END;
+$$;
+
+COMMENT ON FUNCTION tile_region_subregions IS 'MVT tiles for subregions of a parent region. Query params: parent_id (required)';
+
+-- -----------------------------------------------------------------------------
+-- Function: tile_root_divisions
+-- Class (d): a tile source Martin publishes. Returns the base layer's root divisions (continents) as MVT. The name says
+-- no provider: the base layer is whichever dataset administrative_divisions
+-- holds (ADR-0018), and this name is the public tile URL
+-- -----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION tile_root_divisions(
+    z integer,
+    x integer,
+    y integer,
+    query_params json DEFAULT '{}'::json
+)
+RETURNS bytea
+LANGUAGE sql
+STABLE
+PARALLEL SAFE
+AS $$
+    SELECT COALESCE((
+        SELECT ST_AsMVT(tile, 'divisions', 4096, 'geom', 'id')
+        FROM (
+            SELECT
+                d.id,
+                d.id as division_id,
+                d.name,
+                d.parent_id,
+                d.has_children,
+                ST_AsMVTGeom(
+                    CASE
+                        -- Precomputed; see simplify_for_overview(). NULL here means
+                        -- "not computed yet" and falls through to the low rung.
+                        WHEN tolerance >= 50000 AND d.geom_overview_3857 IS NOT NULL THEN d.geom_overview_3857
+                        WHEN tolerance >= 10000 AND d.geom_simplified_coarse_3857 IS NOT NULL
+                            THEN d.geom_simplified_coarse_3857
+                        WHEN tolerance >= 5000 AND d.geom_simplified_low_3857 IS NOT NULL THEN d.geom_simplified_low_3857
+                        WHEN z <= 8 AND d.geom_simplified_medium_3857 IS NOT NULL THEN d.geom_simplified_medium_3857
+                        -- Display budget, as in tile_world_view_root_regions: North
+                        -- America's division weighs 86 MB, and a zoom-9 tile over
+                        -- Lisbon spent 2,746 ms reading rows like it to answer 62
+                        -- bytes. One rung down answers the same tile in 83 ms.
+                        WHEN pg_column_size(d.geom_3857) > 10485760
+                             AND d.geom_simplified_medium_3857 IS NOT NULL
+                            THEN d.geom_simplified_medium_3857
+                        ELSE d.geom_3857
+                    END,
+                    ST_TileEnvelope(z, x, y), 4096, 64, true
+                ) AS geom
+            FROM administrative_divisions d, tile_outline_tolerance(z) AS tolerance
+            WHERE d.parent_id IS NULL
+              AND d.geom_3857 IS NOT NULL
+              AND d.geom_3857 && ST_TileEnvelope(z, x, y)
+        ) AS tile
+        WHERE tile.geom IS NOT NULL
+    ), ''::bytea)
+$$;
+
+COMMENT ON FUNCTION tile_root_divisions IS 'MVT tiles for the root divisions of the administrative base layer (continents)';
+
+-- -----------------------------------------------------------------------------
+-- Function: tile_division_subdivisions
+-- Class (d): a tile source Martin publishes. Returns the subdivisions of a parent division as MVT
+-- -----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION tile_division_subdivisions(
+    z integer,
+    x integer,
+    y integer,
+    query_params json DEFAULT '{}'::json
+)
+RETURNS bytea
+LANGUAGE plpgsql
+STABLE
+PARALLEL SAFE
+AS $$
+DECLARE
+    result bytea;
+    bounds geometry;
+    -- See tile_outline_tolerance(): an outline is served where its own is no larger.
+    tolerance constant double precision := tile_outline_tolerance(z);
+    p_parent_id integer;
+BEGIN
+    p_parent_id := query_param_int(query_params, 'parent_id');
+
+    IF p_parent_id IS NULL THEN
+        RETURN ''::bytea;
+    END IF;
+
+    bounds := ST_TileEnvelope(z, x, y);
+
+    SELECT ST_AsMVT(tile, 'divisions', 4096, 'geom', 'id') INTO result
+    FROM (
+        SELECT
+            d.id,
+            d.id as division_id,
+            d.name,
+            d.parent_id,
+            d.has_children,
+            ST_AsMVTGeom(
+                CASE
+                    -- Precomputed; see simplify_for_overview(). NULL here means
+                    -- "not computed yet" and falls through to the low rung.
+                    WHEN tolerance >= 50000 AND d.geom_overview_3857 IS NOT NULL THEN d.geom_overview_3857
+                    WHEN tolerance >= 10000 AND d.geom_simplified_coarse_3857 IS NOT NULL
+                        THEN d.geom_simplified_coarse_3857
+                    WHEN tolerance >= 5000 AND d.geom_simplified_low_3857 IS NOT NULL THEN d.geom_simplified_low_3857
+                    WHEN z <= 8 AND d.geom_simplified_medium_3857 IS NOT NULL THEN d.geom_simplified_medium_3857
+                    -- Display budget, as in tile_world_view_root_regions: North
+                    -- America's division weighs 86 MB, and a zoom-9 tile over
+                    -- Lisbon spent 2,746 ms reading rows like it to answer 62
+                    -- bytes. One rung down answers the same tile in 83 ms.
+                    WHEN pg_column_size(d.geom_3857) > 10485760
+                         AND d.geom_simplified_medium_3857 IS NOT NULL
+                        THEN d.geom_simplified_medium_3857
+                    ELSE d.geom_3857
+                END,
+                bounds, 4096, 64, true
+            ) AS geom
+        FROM administrative_divisions d
+        WHERE d.parent_id = p_parent_id
+          AND d.geom_3857 IS NOT NULL
+          AND d.geom_3857 && bounds
+    ) AS tile
+    WHERE tile.geom IS NOT NULL;
+
+    RETURN COALESCE(result, '');
+END;
+$$;
+
+COMMENT ON FUNCTION tile_division_subdivisions IS 'MVT tiles for the subdivisions of a parent division. Query params: parent_id (required)';
+
+-- -----------------------------------------------------------------------------
+-- Function: tile_region_islands
+-- Class (d): a tile source Martin publishes. Returns real island boundaries for regions using hull display
+-- -----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION tile_region_islands(
+    z integer,
+    x integer,
+    y integer,
+    query_params json DEFAULT '{}'::json
+)
+RETURNS bytea
+LANGUAGE plpgsql
+STABLE
+PARALLEL SAFE
+AS $$
+DECLARE
+    result bytea;
+    bounds geometry;
+    -- See tile_outline_tolerance(): an outline is served where its own is no larger.
+    tolerance constant double precision := tile_outline_tolerance(z);
+    p_world_view_id integer;
+    p_parent_id integer;
+BEGIN
+    p_world_view_id := query_param_int(query_params, 'world_view_id');
+    p_parent_id := query_param_int(query_params, 'parent_id');
+
+    -- Optional, so NULL means the whole world view; a parent_id that was sent
+    -- and does not read as an id narrows to nothing rather than widening to
+    -- that (#664). An empty one is what a URL built from an unset variable
+    -- carries, and reads as absent.
+    IF p_parent_id IS NULL AND query_param_sent(query_params, 'parent_id') THEN
+        RETURN ''::bytea;
+    END IF;
+
+    -- Required, the way parent_id is on the two subdivision sources: a tile
+    -- parameter whose answer is meaningless without it is refused rather than
+    -- defaulted. This one filters on uses_hull alone otherwise, so a request
+    -- that named no scope answered with the islands of every hull region in the
+    -- database: drawn over whichever world view was open, above the main source,
+    -- and clickable there (#660). A parent id belongs to one world view already;
+    -- what the root of a world view asks for is the whole of it, and that is
+    -- the request that carried nothing. The two other world-view sources
+    -- require theirs the same way (#662).
+    IF p_world_view_id IS NULL THEN
+        RETURN ''::bytea;
+    END IF;
+
+    bounds := ST_TileEnvelope(z, x, y);
+
+    SELECT ST_AsMVT(tile, 'islands', 4096, 'geom', 'id') INTO result
+    FROM (
+        SELECT
+            r.id,
+            r.id as region_id,
+            r.name,
+            r.color,
+            ST_AsMVTGeom(
+                CASE
+                    -- No cheap rung here on purpose: this layer exists to draw
+                    -- the small parts drop_small_parts() throws away.
+                    WHEN tolerance >= 5000 AND r.geom_simplified_low_real IS NOT NULL THEN r.geom_simplified_low_real
+                    WHEN z <= 8 AND r.geom_simplified_medium_real IS NOT NULL THEN r.geom_simplified_medium_real
+                    -- The display budget is orthogonal to that, and applies as
+                    -- it does in the other five functions: the rows this layer
+                    -- serves are hull regions, whose real geometry is every
+                    -- island they are made of.
+                    WHEN pg_column_size(r.geom_3857) > 10485760
+                         AND r.geom_simplified_medium_real IS NOT NULL
+                        THEN r.geom_simplified_medium_real
+                    ELSE r.geom_3857
+                END,
+                bounds, 4096, 64, true
+            ) AS geom
+        FROM regions r
+        WHERE r.world_view_id = p_world_view_id
+          AND r.uses_hull = true
+          AND NOT r.ended
+          AND r.hull_geom IS NOT NULL
+          AND r.geom_3857 IS NOT NULL
+          AND (p_parent_id IS NULL OR r.parent_region_id = p_parent_id)
+          AND r.geom_3857 && bounds
+    ) AS tile
+    WHERE tile.geom IS NOT NULL;
+
+    RETURN COALESCE(result, '');
+END;
+$$;
+
+COMMENT ON FUNCTION tile_region_islands IS 'MVT tiles for real island boundaries of hull regions. Query params: world_view_id (required), parent_id (optional)';
+
+-- -----------------------------------------------------------------------------
+-- Function: tile_world_view_all_leaf_regions
+-- Class (d): a tile source Martin publishes. Returns ALL leaf regions (regions without subregions) for a world view
+-- -----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION tile_world_view_all_leaf_regions(
+    z integer,
+    x integer,
+    y integer,
+    query_params json DEFAULT '{}'::json
+)
+RETURNS bytea
+LANGUAGE plpgsql
+STABLE
+PARALLEL SAFE
+AS $$
+DECLARE
+    result bytea;
+    bounds geometry;
+    -- See tile_outline_tolerance(): an outline is served where its own is no larger.
+    tolerance constant double precision := tile_outline_tolerance(z);
+    p_world_view_id integer;
+BEGIN
+    p_world_view_id := query_param_int(query_params, 'world_view_id');
+
+    -- Required, as on the root-region source above and for the same reason.
+    -- This one is the broader leak of the two: is_leaf is a property of a row
+    -- rather than a scope, so an unscoped request answered with every leaf
+    -- region in the database -- the whole of every world view, at the zoom a
+    -- world view's own map opens on (#662).
+    IF p_world_view_id IS NULL THEN
+        RETURN ''::bytea;
+    END IF;
+
+    bounds := ST_TileEnvelope(z, x, y);
+
+    SELECT ST_AsMVT(tile, 'regions', 4096, 'geom', 'id') INTO result
+    FROM (
+        SELECT
+            r.id,
+            r.id as region_id,
+            r.name,
+            r.world_view_id,
+            r.parent_region_id,
+            r.color,
+            r.uses_hull,
+            false as has_subregions,
+            (r.uses_hull AND r.hull_geom IS NOT NULL) as using_hull,
+            ST_AsMVTGeom(
+                CASE
+                    -- Precomputed; see simplify_for_overview(). A NULL here
+                    -- means "not computed yet" and falls through to the low rung
+                    -- so an un-backfilled database renders as it always did.
+                    WHEN tolerance >= 50000 AND r.geom_overview IS NOT NULL
+                        THEN r.geom_overview
+                    WHEN tolerance >= 10000 AND r.geom_simplified_coarse IS NOT NULL
+                        THEN r.geom_simplified_coarse
+                    WHEN tolerance >= 5000 AND r.geom_simplified_low IS NOT NULL THEN r.geom_simplified_low
+                    WHEN z <= 8 AND r.geom_simplified_medium IS NOT NULL THEN r.geom_simplified_medium
+                    -- Display budget. What a tile costs is dominated by what it
+                    -- has to read: the eight root divisions weigh 386 MB and take
+                    -- 1.9 s to detoast, which is the floor under every tile that
+                    -- touches them, at any zoom, even one answering 62 bytes.
+                    -- pg_column_size() reads the TOAST header rather than the
+                    -- geometry (0.4 ms for those same 386 MB), so a feature too
+                    -- heavy to serve at full resolution is served one rung down.
+                    WHEN pg_column_size(r.geom_3857) > 10485760
+                         AND r.geom_simplified_medium IS NOT NULL
+                        THEN r.geom_simplified_medium
+                    ELSE r.geom_3857
+                END,
+                bounds, 4096, 64, true
+            ) AS geom
+        FROM regions r
+        WHERE r.world_view_id = p_world_view_id
+          AND r.geom_3857 IS NOT NULL
+          AND r.geom_3857 && bounds
+          AND r.is_leaf = true
+    ) AS tile
+    WHERE tile.geom IS NOT NULL;
+
+    RETURN COALESCE(result, '');
+END;
+$$;
+
+COMMENT ON FUNCTION tile_world_view_all_leaf_regions IS 'MVT tiles for all leaf regions (no subregions) of a world view. Query params: world_view_id (required)';
+
+GRANT EXECUTE ON FUNCTION tile_world_view_root_regions TO PUBLIC;
+GRANT EXECUTE ON FUNCTION tile_region_subregions TO PUBLIC;
+GRANT EXECUTE ON FUNCTION tile_root_divisions TO PUBLIC;
+GRANT EXECUTE ON FUNCTION tile_division_subdivisions TO PUBLIC;
+GRANT EXECUTE ON FUNCTION tile_region_islands TO PUBLIC;
+GRANT EXECUTE ON FUNCTION tile_world_view_all_leaf_regions TO PUBLIC;

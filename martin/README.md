@@ -24,13 +24,14 @@ The tile functions are optimized for fast response times (~0.7s per tile):
 
 1. **Pre-computed SRID 3857 geometries** - No `ST_Transform` at query time
 2. **Pre-simplified geometries** for different zoom levels:
-   - `geom_overview` / `geom_overview_3857` - Zoom 0-2 (50km tolerance, parts
+   - `geom_overview` / `geom_overview_3857` - Zoom 0 (50km tolerance, parts
      under 2,500km² dropped)
-   - `geom_simplified_coarse` / `geom_simplified_coarse_3857` - Zoom 3-4 (10km
+   - `geom_simplified_coarse` / `geom_simplified_coarse_3857` - Zoom 1-3 (10km
      tolerance, parts under 100km² dropped)
    - `geom_simplified_medium` - Zoom 5-8 (1km tolerance)
-   - `geom_simplified_low` (5km) is the input the two cheap rungs are derived
-     from, and the arm the ladder falls through to when one of them is NULL
+   - `geom_simplified_low` - Zoom 4 (5km tolerance). Also the input the two cheap
+     rungs are derived from, and the arm the ladder falls through to when one of
+     them is NULL
 3. **Spatial indexes** on the geometry columns, with two exceptions: neither
    cheap rung has one. Tile functions filter on `geom_3857 && bounds` and read every
    LOD rung only inside `ST_AsMVTGeom`, so none of the simplified columns is a
@@ -194,15 +195,11 @@ const tileUrl = `${MARTIN_URL}/tile_world_view_root_regions/{z}/{x}/{y}?world_vi
 ## Database Functions
 
 The SQL functions for Martin are defined in:
-- `db/init/01-schema.sql`
+- `db/init/23-tiles.sql`
 
 These are automatically created when the database is initialized.
 
-To manually add them to an existing database:
-
-```bash
-npm run db:run-sql -- -v ON_ERROR_STOP=1 < db/init/01-schema.sql
-```
+`npm run db:migrate` applies the file again on an existing database.
 
 ## Debugging
 
@@ -253,7 +250,7 @@ be read.
 
 #### 2. Restart Martin (nuclear option)
 
-Replacing a tile function (`CREATE OR REPLACE`, when `db/init/01-schema.sql` is
+Replacing a tile function (`CREATE OR REPLACE`, when `db/init/23-tiles.sql` is
 re-applied) does not empty the cache: measured on Martin 1.16.1, a tile already served
 kept its old bytes after its function was replaced and the discovery had run again,
 while a tile not yet served came from the new definition. A restart empties it.
@@ -268,11 +265,13 @@ docker compose restart martin
 
 ### Simplification
 
-The tile functions do not simplify. Each zoom band reads a column simplified
-once, at write time, by the geometry triggers:
+The tile functions do not simplify. Each zoom reads an outline simplified once, at
+write time, by the geometry triggers. Which one is `tile_outline_tolerance()`'s answer: at most two pixels off
+just before the next tile zoom replaces it (ADR-0325):
 
-- Zoom 0-2: `geom_overview` (50km, floored at 2,500km², coverage-simplified)
-- Zoom 3-4: `geom_simplified_coarse` (10km, floored at 100km², coverage-simplified)
+- Zoom 0: `geom_overview` (50km, floored at 2,500km², coverage-simplified)
+- Zoom 1-3: `geom_simplified_coarse` (10km, floored at 100km², coverage-simplified)
+- Zoom 4: `geom_simplified_low` (5km)
 - Zoom 5-8: `geom_simplified_medium` (1km)
 - Zoom 9+: `geom_3857`, full resolution — unless the row's stored geometry
   exceeds the 10 MB display budget, which reads the 1km rung instead
@@ -288,6 +287,6 @@ nothing PostGIS offers deletes a ring, so dropping parts is the only thing that
 makes an overview rung cheap, and doing it per row rather than by coverage is
 what used to pull neighbouring borders apart.
 
-Adjust in `db/init/01-schema.sql`, which defines both the tile functions and the
-triggers that fill those columns. See `docs/tech/geometry-columns.md` for why
+Adjust in `db/init/23-tiles.sql`, which defines the tile functions, and in
+`db/init/01-schema.sql`, whose triggers fill those columns. See `docs/tech/geometry-columns.md` for why
 there are two cheap rungs and why the ladder is capped by what a row weighs.

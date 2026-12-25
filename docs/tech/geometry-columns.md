@@ -98,26 +98,35 @@ Auto-maintained by the `trg_regions_geom_3857` trigger whenever source geometrie
 |--------|------|-------------|-------------|
 | `geom_3857` | MultiPolygon | `geom` | Full-resolution in Web Mercator for MVT generation. |
 | `hull_geom_3857` | MultiPolygon | `hull_geom` | Full-resolution hull in Web Mercator. |
-| `geom_overview` | MultiPolygon | `geom_simplified_low` | **Zoom 0-2**. 50km tolerance, coverage-aware, parts under 2,500km² dropped (ADR-0031). |
-| `geom_simplified_coarse` | MultiPolygon | `geom_simplified_low` | **Zoom 3-4**. 10km tolerance, coverage-aware, parts under 100km² dropped — one screen pixel at zoom 3 (ADR-0031). |
-| `geom_simplified_low` | MultiPolygon | `COALESCE(hull_geom_3857, geom_3857)` when `uses_hull`, else `geom_3857` | 5km tolerance. **No longer the rung a tile function reaches for** — the coarse rung covers the zooms it used to serve — but still the arm the ladder falls through to at zoom 0-4 when a cheap rung is NULL, and still the input both cheap rungs derive from. |
+| `geom_overview` | MultiPolygon | `geom_simplified_low` | **Zoom 0**. 50km tolerance, coverage-aware, parts under 2,500km² dropped (ADR-0031). |
+| `geom_simplified_coarse` | MultiPolygon | `geom_simplified_low` | **Zoom 1-3**. 10km tolerance, coverage-aware, parts under 100km² dropped (ADR-0031). |
+| `geom_simplified_low` | MultiPolygon | `COALESCE(hull_geom_3857, geom_3857)` when `uses_hull`, else `geom_3857` | **Zoom 4**. 5km tolerance. Also the arm the ladder falls through to at zoom 0-3 when a cheap rung is NULL, and the input both cheap rungs derive from. |
 | `geom_simplified_medium` | MultiPolygon | Same logic | **Zoom 5-8**. Simplified with 1km tolerance. |
 | `geom_simplified_low_real` | MultiPolygon | `geom_3857` (always real, never hull) | **Island tile source zoom 0-4**. Real coastlines simplified. |
 | `geom_simplified_medium_real` | MultiPolygon | `geom_3857` (always real, never hull) | **Island tile source zoom 5-8**, and what an over-budget row draws from at zoom 9+ (ADR-0031, decision 5). Real coastlines simplified. |
 
 > Note: Despite lacking `_3857` in the name, all simplified columns are stored in SRID 3857.
 
-### Render geometry selection
+### Which outline a zoom is drawn from
+
+**An outline is served only while it is at most two pixels off just before the next tile zoom replaces it**
+(ADR-0325). A tile of zoom z is drawn until the map reaches zoom z + 1, so that is where the error is counted,
+and where a change of the map is looked at: just below map zoom 1, 2, 3 and so on, never at the zoom itself.
+`tile_outline_tolerance(z)` in `db/init/23-tiles.sql` is the rule, and every tile function asks it which
+outline is fine enough; `backend/src/db/tileOutline.db.test.ts` holds them to it.
 
 ```
-Zoom 0-2:  geom_overview (main tile source)
-Zoom 3-4:  geom_simplified_coarse (main tile source)
-Zoom 5-8:  geom_simplified_medium (main tile source)
-Zoom 9+:   geom_3857 (real geometry) — unless the row exceeds the display budget
-           of 10 MB, which serves geom_simplified_medium instead (ADR-0031,
-           decision 5). No region of any world view reaches that today; the two
-           top levels of GADM do.
+Zoom 0:    geom_overview           (50 km)
+Zoom 1-3:  geom_simplified_coarse  (10 km)
+Zoom 4:    geom_simplified_low     (5 km)
+Zoom 5-8:  geom_simplified_medium  (1 km)
+Zoom 9+:   geom_3857, unless the row exceeds the display budget of 10 MB, which
+           serves geom_simplified_medium instead (ADR-0031, decision 5)
 ```
+
+Two places are over the limit until one more outline is stored between 1 km and the real one (#3630): zoom 7
+and 8, 3.3 and 6.5 pixels off at the end, and from zoom 9 a row over the display budget, which is the
+continents and the heaviest countries and provinces, such as the United Kingdom, Canada and Chile.
 
 #### Why the two cheap rungs exist, and why there are two of them
 
@@ -140,24 +149,19 @@ tile of that layer cost 483 ms to answer 103 kB (#551).
 
 A cheap rung therefore has to drop parts, which is what ADR-0031 permits and rule
 12 now says: below the rung's own scale, and never the largest one. Both rungs
-take a single tolerance and floor their parts at its square. Only the coarse one
-is sized by the pixel rule — 10 km is one pixel at zoom 3, and its floor is 1.05
-square pixels there. The overview rung keeps the 50 km it has always had, which
-is 2.5 pixels at zoom 2 and a floor of 6.5 square pixels: sizing it by the rule
-instead costs 898 ms for the world tile against 626 ms, and at these zooms the
-extra coarseness is not what a reader is looking at.
+take a single tolerance and floor their parts at its square, and each is served
+only where that tolerance is within the limit (§ Which outline a zoom is drawn from).
 
 | rung | tolerance | floor | zooms | mirror's leaves |
 |------|-----------|-------|-------|-----------------|
-| `geom_overview` | 50 km | 2,500 km² | 0-2 | 86,496 vertices, 3,992 parts |
-| `geom_simplified_coarse` | 10 km | 100 km² | 3-4 | 183,052 vertices, 6,047 parts |
-| `geom_simplified_low` | 5 km | — | (input only) | 773,264 vertices, 117,100 parts |
+| `geom_overview` | 50 km | 2,500 km² | 0 | 86,496 vertices, 3,992 parts |
+| `geom_simplified_coarse` | 10 km | 100 km² | 1-3 | 183,052 vertices, 6,047 parts |
+| `geom_simplified_low` | 5 km | — | 4 | 773,264 vertices, 117,100 parts |
 
 Two rungs rather than one, because a single rung cannot serve both ends. Sized
 for zoom 3 it makes the world tile 1,494 ms and 428 kB, against 217 ms and 158 kB
-— eight times finer than zoom 0 can draw. Sized for zoom 2 it is four times
-coarser than zoom 3 shows, which is a visibly angular map at the zoom where a
-reader starts recognising countries.
+— eight times finer than zoom 0 can draw. Sized for zoom 0 it is five pixels off
+just before zoom 3, a visibly angular map where a reader recognises countries.
 
 Both are coverage-simplified (rule 15). Before ADR-0031 the overview rung was
 per-row Douglas-Peucker, and it drew the world map with the borders of
@@ -229,20 +233,14 @@ its children's.
 | Column | Type | Derived from | Description |
 |--------|------|-------------|-------------|
 | `geom_3857` | MultiPolygon | `geom` | Full-resolution in Web Mercator. |
-| `geom_overview_3857` | MultiPolygon | `geom_simplified_low_3857` | **Zoom 0-2**. 50km tolerance, parts under 2,500km² dropped (ADR-0031). |
-| `geom_simplified_coarse_3857` | MultiPolygon | `geom_simplified_low_3857` | **Zoom 3-4**. 10km tolerance, parts under 100km² dropped (ADR-0031). |
-| `geom_simplified_low_3857` | MultiPolygon | `geom_3857` | 5km tolerance. Input to the two rungs above, and the arm the ladder falls through to at zoom 0-4 when one of them is NULL. |
+| `geom_overview_3857` | MultiPolygon | `geom_simplified_low_3857` | **Zoom 0**. 50km tolerance, parts under 2,500km² dropped (ADR-0031). |
+| `geom_simplified_coarse_3857` | MultiPolygon | `geom_simplified_low_3857` | **Zoom 1-3**. 10km tolerance, parts under 100km² dropped (ADR-0031). |
+| `geom_simplified_low_3857` | MultiPolygon | `geom_3857` | **Zoom 4**. 5km tolerance. Input to the two rungs above, and the arm the ladder falls through to at zoom 0-3 when one of them is NULL. |
 | `geom_simplified_medium_3857` | MultiPolygon | `geom_3857` | **Zoom 5-8**. 1km tolerance. |
 
 ### Render geometry selection
 
-```
-Zoom 0-2:  geom_overview_3857
-Zoom 3-4:  geom_simplified_coarse_3857
-Zoom 5-8:  geom_simplified_medium_3857
-Zoom 9+:   geom_3857 — unless the row exceeds the 10 MB display budget, which
-           serves geom_simplified_medium_3857 instead (ADR-0031, decision 5)
-```
+The zooms are those of § Which outline a zoom is drawn from, over the `_3857` twins of the same columns.
 
 Same contract as `regions`: a NULL rung means "not computed" and falls through to
 `geom_simplified_low_3857`, so a database that has not run the backfill renders
@@ -437,12 +435,8 @@ one knob sets a rung's scale for both outlines and pieces. The two are different
 kinds of number, deliberately: `ST_SimplifyPreserveTopology` takes a distance,
 and the part floor takes the area a piece of that size covers on the screen.
 One of the two
-callers passes one screen pixel at the finest zoom its rung serves: the coarse
-rung's 10 km against zoom 3's 9,784 m. The overview rung passes the 50 km it has
-always had, which is 2.5 pixels at zoom 2 with a floor of 6.5 square pixels —
-sizing it by the pixel rule instead costs 898 ms for the world tile of the
-administrative mirror against 626 ms. A third rung wanting a tolerance should
-start from the pixel rule and depart from it only with a measurement like that.
+callers choose the tolerance; the zooms a rung is served at follow from it
+(§ Which outline a zoom is drawn from).
 
 Per-row, so it cannot keep a border shared with anything:
 `simplify_coverage_regions()` runs the same reduction over a whole sibling set

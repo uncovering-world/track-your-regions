@@ -1,7 +1,7 @@
 # Database Migrations
 
 The schema is the files of `db/init/`. `01-schema.sql` is the legacy schema —
-tables, indexes, triggers, tile functions and the auth system — and each new
+tables, indexes, triggers and the auth system — and each new
 area of the catalogue goes into a domain file beside it
 (`10-world-heritage.sql`), gated by the SQL gates (ADR-0227,
 `docs/tech/gates.md` § The SQL gates).
