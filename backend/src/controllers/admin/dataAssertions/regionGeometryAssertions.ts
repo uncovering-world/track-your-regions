@@ -375,7 +375,7 @@ const publicViewRegionWithoutGeometry: CatalogueAssertion = {
  * It is the only rule here that reads a full-resolution column for *every* row —
  * `framedAsTheWorld` above reads one too, but only for the rows whose stored box
  * is already global — and that is the whole of its cost: one PostGIS call over `regions.geom_3857` detoasts
- * 11.7 M points and takes 2.6 s, against 0.35 s for all six rungs together, and
+ * 11.7 M points and takes 2.6 s, against 0.35 s for the six rungs of 1 km and up together, and
  * there is no stored ring count to read instead the way
  * `parentShortOfItsChildren` reads `geom_area_km2`. Two things were tried and
  * only one paid. `MATERIALIZED` is load-bearing: without it the planner inlines
@@ -408,6 +408,12 @@ const rungUnlikeItsSource: CatalogueAssertion = {
                  ST_NumGeometries(eff.g)                                AS own_parts,
                  ST_NRings(r.geom_3857) - ST_NumGeometries(r.geom_3857) AS real_rings,
                  ST_NumGeometries(r.geom_3857)                          AS real_parts,
+                 ST_NRings(r.geom_simplified_fine)
+                   - ST_NumGeometries(r.geom_simplified_fine)           AS fine_rings,
+                 ST_NumGeometries(r.geom_simplified_fine)               AS fine_parts,
+                 ST_NRings(r.geom_simplified_fine_real)
+                   - ST_NumGeometries(r.geom_simplified_fine_real)      AS fine_real_rings,
+                 ST_NumGeometries(r.geom_simplified_fine_real)          AS fine_real_parts,
                  ST_NRings(r.geom_simplified_medium)
                    - ST_NumGeometries(r.geom_simplified_medium)         AS medium_rings,
                  ST_NumGeometries(r.geom_simplified_medium)             AS medium_parts,
@@ -436,14 +442,18 @@ const rungUnlikeItsSource: CatalogueAssertion = {
           SELECT s.id, s.name, s.world_view_id, v.label, v.counted, v.drawn, v.held
             FROM shape s
             CROSS JOIN LATERAL (VALUES
+              ('250 m rung',       'holes',  s.fine_rings,        s.own_rings),
+              ('250 m island rung', 'holes', s.fine_real_rings,   s.real_rings),
               ('1 km rung',        'holes',  s.medium_rings,      s.own_rings),
               ('5 km rung',        'holes',  s.low_rings,         s.own_rings),
               ('10 km rung',       'holes',  s.coarse_rings,      s.own_rings),
-              ('50 km rung',       'holes',  s.overview_rings,    s.own_rings),
+              ('25 km rung',       'holes',  s.overview_rings,    s.own_rings),
               ('1 km island rung', 'holes',  s.medium_real_rings, s.real_rings),
               ('5 km island rung', 'holes',  s.low_real_rings,    s.real_rings),
               -- The two cheap rungs are absent here on purpose: dropping a piece
               -- below their own scale is ADR-0031 decision 1, not a defect.
+              ('250 m rung',       'pieces', s.fine_parts,        s.own_parts),
+              ('250 m island rung', 'pieces', s.fine_real_parts,  s.real_parts),
               ('1 km rung',        'pieces', s.medium_parts,      s.own_parts),
               ('5 km rung',        'pieces', s.low_parts,         s.own_parts),
               ('1 km island rung', 'pieces', s.medium_real_parts, s.real_parts),

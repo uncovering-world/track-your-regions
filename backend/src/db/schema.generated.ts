@@ -47,6 +47,7 @@ export interface AdministrativeDivisionsRow {
   geom_overview_3857: string | null;
   geom_simplified_coarse_3857: string | null;
   geom_simplified_medium_3857: string | null;
+  geom_simplified_fine_3857: string | null;
 }
 
 /** The table `ai_learned_rules`. */
@@ -1848,6 +1849,8 @@ export interface RegionsRow {
   until_year: number | null;
   from_first: number | null;
   until_last: number | null;
+  geom_simplified_fine: string | null;
+  geom_simplified_fine_real: string | null;
 }
 
 /** The table `review_queue_admin_keys`. */

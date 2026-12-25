@@ -526,7 +526,8 @@ and a second view with 2,757 of 3,234.
 **A rung unlike its source** asks something exact rather than a proportion —
 as `region-without-geometry` does, where the nine tenths is a scope and the
 violation is `geom IS NULL` — and it can: simplification makes an outline coarser,
-it does not add rings to it, and the rungs at 5 km and finer keep every part
+it does not add rings to it, and the rungs at 5 km and finer, the 250 m one
+included, keep every part
 (rule 12). The pass that #685 removed failed the same shape both ways — it
 carried 1,933 interior rings across the eight root regions of the Administrative
 world view where they hold 610, and it dropped 436 of Asia's 26,151 pieces at the

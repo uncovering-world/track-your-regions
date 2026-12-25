@@ -35,14 +35,14 @@ This document describes the geometry pipeline: columns, rules, functions, trigge
 12. **Never drop small islands entirely** — minimum vertex floor (>=4 vertices per polygon); if simplified polygon degenerates, keep unsimplified. **Narrowed by ADR-0031 for the two cheap rungs**: `geom_overview` and `geom_simplified_coarse` drop the parts below their own scale (the tolerance squared) and keep the largest part unconditionally, so a region that *is* an archipelago never simplifies to nothing. The rungs at 5 km and finer, and everything at zoom 5 and beyond, keep every part. This is the rule that made the ladder expensive: no simplification deletes a ring, so preserving every ring put a floor of half a million vertices under the mirror's leaves that no tolerance could get under.
 13. **Use Visvalingam-Whyatt for coastlines** — area-based elimination preserves coastal shape character better than Douglas-Peucker's distance-based one. **Narrowed by ADR-0036 to its topology-preserving form**: the call is `ST_CoverageSimplify`, which GEOS implements with `TPVWSimplifier`, and never `ST_SimplifyVW`. Plain VW moves each ring on its own, so the simplified outline crosses itself and two parts that were disjoint come to overlap — and rule 2's `ST_MakeValid` then resolves each overlap the only way it can, by carving it out as an interior ring. That is why the rung the map serves drew 66 holes over north-eastern Thailand where the data has 8, and why it dropped 436 of Asia's 26,151 pieces against rule 12 (#685). A row's parts are disjoint polygons — a coverage by construction — so the pass applies to one row the way rule 15 applies it to a sibling set.
 14. **Coverage-aware simplification for GADM siblings** — `ST_CoverageSimplify` for GADM import ensures gap-free borders between adjacent divisions (`simplify_coverage_siblings()`).
-15. **Coverage-aware simplification for region siblings** — `simplify_coverage_regions()` runs `ST_CoverageSimplify` on sibling regions (same parent) to eliminate slivers between adjacent regions at simplified zoom levels. Called automatically after geometry computation. **All four derived rungs go through it**, the two cheap ones included (ADR-0031): they were per-row Douglas-Peucker until then, which is why the world map drew Scandinavia as shards and put white cracks between neighbours. What it makes gap-free is a border *inside* one sibling set. Three kinds of border are outside it, and ADR-0031 decision 3 measures what each costs: **across two sibling sets** (`tile_world_view_all_leaf_regions` draws every set of a world view on one layer, so a border between leaves with different parents spans two runs — about 1.4 km apart on the Grand Est / Rheinland-Pfalz border, 0.15 of a pixel at zoom 3), **a world view's root regions** (the pass is keyed on a parent id and they have none), and **every rendered rung of `administrative_divisions`** (its own pass runs on the 4326 columns instead). All three predate this change and belong to #560. Per-row simplification is what a row outside a sibling set falls back to.
+15. **Coverage-aware simplification for region siblings** — `simplify_coverage_regions()` runs `ST_CoverageSimplify` on sibling regions (same parent) to eliminate slivers between adjacent regions at simplified zoom levels. Called automatically after geometry computation. **All five derived rungs go through it**, the two cheap ones included (ADR-0031): they were per-row Douglas-Peucker until then, which is why the world map drew Scandinavia as shards and put white cracks between neighbours. What it makes gap-free is a border *inside* one sibling set. Three kinds of border are outside it, and ADR-0031 decision 3 measures what each costs: **across two sibling sets** (`tile_world_view_all_leaf_regions` draws every set of a world view on one layer, so a border between leaves with different parents spans two runs — about 1.4 km apart on the Grand Est / Rheinland-Pfalz border, 0.15 of a pixel at zoom 3), **a world view's root regions** (the pass is keyed on a parent id and they have none), and **every rendered rung of `administrative_divisions`** (its own pass runs on the 4326 columns instead). All three predate this change and belong to #560. Per-row simplification is what a row outside a sibling set falls back to.
 16. **Area-proportional tolerance** — small islands got gentler simplification scaled to their bounding box. **Retired by ADR-0036.** Its only implementation was `simplify_for_zoom()`'s second stage, which retried at a tenth of the largest part's envelope width when the first stage came back empty — and it existed because plain `ST_SimplifyVW` could annihilate a part below its tolerance. Coverage simplification does not, so there is nothing left to retry at a gentler tolerance; `renderedRungTopology.test.ts` fails if the stage comes back. What still protects a small island is rule 12's vertex floor and, at the two cheap rungs, `drop_small_parts()` keeping the largest part unconditionally.
 
 ### Hull Rules
 
 17. **Single flag: `uses_hull`** — controls hull display in tile functions, simplified column derivation, and island tile source filtering. Auto-detected on INSERT only, preserved across geometry recomputation (invalidate→recompute cycles don't reset it). Manually editable.
 18. **Hull is for overview, real geometry for detail** — hull provides territorial extent at z0-8; real coastlines at z9+.
-19. **Simplified columns derive from hull when `uses_hull = true`** — `COALESCE(hull_geom_3857, geom_3857)` for z0-8 overview. Because the flag *chooses* the input, changing it alone rebuilds the four derived rungs: `trg_regions_geom_3857` tests `uses_hull` for a change beside `geom` and `hull_geom`. The invalidation is the database's rather than a caller's, for ADR-0035's reason — `updateRegion` writes the flag by itself, and a writer that has to remember is a writer that will forget.
+19. **Simplified columns derive from hull when `uses_hull = true`** — `COALESCE(hull_geom_3857, geom_3857)` for z0-8 overview. Because the flag *chooses* the input, changing it alone rebuilds the derived rungs: `trg_regions_geom_3857` and `trg_regions_geom_fine` test `uses_hull` for a change beside `geom` and `hull_geom`. The invalidation is the database's rather than a caller's, for ADR-0035's reason — `updateRegion` writes the flag by itself, and a writer that has to remember is a writer that will forget.
 20. **Real geometry must be accessible at all zoom levels** — the island tile source serves real coastlines with zoom-appropriate simplification (pre-computed `geom_simplified_*_real` columns).
 21. **Auto-detection with three criteria** — see `should_use_hull()` function.
 22. **Post-batch refresh** — `refresh_uses_hull_flags()` re-checks after all siblings are computed.
@@ -98,12 +98,14 @@ Auto-maintained by the `trg_regions_geom_3857` trigger whenever source geometrie
 |--------|------|-------------|-------------|
 | `geom_3857` | MultiPolygon | `geom` | Full-resolution in Web Mercator for MVT generation. |
 | `hull_geom_3857` | MultiPolygon | `hull_geom` | Full-resolution hull in Web Mercator. |
-| `geom_overview` | MultiPolygon | `geom_simplified_low` | **Zoom 0**. 50km tolerance, coverage-aware, parts under 2,500km² dropped (ADR-0031). |
-| `geom_simplified_coarse` | MultiPolygon | `geom_simplified_low` | **Zoom 1-3**. 10km tolerance, coverage-aware, parts under 100km² dropped (ADR-0031). |
+| `geom_overview` | MultiPolygon | `geom_simplified_low` | **Zoom 0-1**. 25km tolerance, coverage-aware, parts under 625km² dropped (ADR-0031, ADR-0326). |
+| `geom_simplified_coarse` | MultiPolygon | `geom_simplified_low` | **Zoom 2-3**. 10km tolerance, coverage-aware, parts under 100km² dropped (ADR-0031). |
 | `geom_simplified_low` | MultiPolygon | `COALESCE(hull_geom_3857, geom_3857)` when `uses_hull`, else `geom_3857` | **Zoom 4**. 5km tolerance. Also the arm the ladder falls through to at zoom 0-3 when a cheap rung is NULL, and the input both cheap rungs derive from. |
-| `geom_simplified_medium` | MultiPolygon | Same logic | **Zoom 5-8**. Simplified with 1km tolerance. |
+| `geom_simplified_medium` | MultiPolygon | Same logic | **Zoom 5-6**. Simplified with 1km tolerance. |
+| `geom_simplified_fine` | MultiPolygon | Same logic | **Zoom 7-8**, and what an over-budget row draws from at zoom 9+. 250 m tolerance, coverage-aware. Made by `trg_regions_geom_fine` (`db/init/23-tiles.sql`), not by the trigger that makes the others. |
 | `geom_simplified_low_real` | MultiPolygon | `geom_3857` (always real, never hull) | **Island tile source zoom 0-4**. Real coastlines simplified. |
-| `geom_simplified_medium_real` | MultiPolygon | `geom_3857` (always real, never hull) | **Island tile source zoom 5-8**, and what an over-budget row draws from at zoom 9+ (ADR-0031, decision 5). Real coastlines simplified. |
+| `geom_simplified_medium_real` | MultiPolygon | `geom_3857` (always real, never hull) | **Island tile source zoom 5-6**. Real coastlines simplified. |
+| `geom_simplified_fine_real` | MultiPolygon | `geom_3857`, on a hull region only | **Island tile source zoom 7-8**, and what an over-budget row draws from at zoom 9+. NULL on every other region, whose `geom_simplified_fine` is its coasts already. |
 
 > Note: Despite lacking `_3857` in the name, all simplified columns are stored in SRID 3857.
 
@@ -116,17 +118,18 @@ and where a change of the map is looked at: just below map zoom 1, 2, 3 and so o
 outline is fine enough; `backend/src/db/tileOutline.db.test.ts` holds them to it.
 
 ```
-Zoom 0:    geom_overview           (50 km)
-Zoom 1-3:  geom_simplified_coarse  (10 km)
+Zoom 0-1:  geom_overview           (25 km)
+Zoom 2-3:  geom_simplified_coarse  (10 km)
 Zoom 4:    geom_simplified_low     (5 km)
-Zoom 5-8:  geom_simplified_medium  (1 km)
+Zoom 5-6:  geom_simplified_medium  (1 km)
+Zoom 7-8:  geom_simplified_fine    (250 m)
 Zoom 9+:   geom_3857, unless the row exceeds the display budget of 10 MB, which
-           serves geom_simplified_medium instead (ADR-0031, decision 5)
+           serves geom_simplified_fine instead (ADR-0031, decision 5)
 ```
 
-Two places are over the limit until one more outline is stored between 1 km and the real one (#3630): zoom 7
-and 8, 3.3 and 6.5 pixels off at the end, and from zoom 9 a row over the display budget, which is the
-continents and the heaviest countries and provinces, such as the United Kingdom, Canada and Chile.
+A row whose 250 m outline is not computed is drawn from the 1 km one. One place is over the limit: from zoom 9
+on, a row over the display budget, which is the continents and the heaviest countries and provinces, such as
+the United Kingdom, Canada and Chile. 250 m is 3.3 pixels just before zoom 10, and twice that a zoom later.
 
 #### Why the two cheap rungs exist, and why there are two of them
 
@@ -154,14 +157,14 @@ only where that tolerance is within the limit (§ Which outline a zoom is drawn 
 
 | rung | tolerance | floor | zooms | mirror's leaves |
 |------|-----------|-------|-------|-----------------|
-| `geom_overview` | 50 km | 2,500 km² | 0 | 86,496 vertices, 3,992 parts |
-| `geom_simplified_coarse` | 10 km | 100 km² | 1-3 | 183,052 vertices, 6,047 parts |
+| `geom_overview` | 25 km | 625 km² | 0-1 | 61,371 vertices, 4,500 parts |
+| `geom_simplified_coarse` | 10 km | 100 km² | 2-3 | 183,052 vertices, 6,047 parts |
 | `geom_simplified_low` | 5 km | — | 4 | 773,264 vertices, 117,100 parts |
 
 Two rungs rather than one, because a single rung cannot serve both ends. Sized
 for zoom 3 it makes the world tile 1,494 ms and 428 kB, against 217 ms and 158 kB
-— eight times finer than zoom 0 can draw. Sized for zoom 0 it is five pixels off
-just before zoom 3, a visibly angular map where a reader recognises countries.
+— eight times finer than zoom 0 can draw. Sized for zoom 1, where a world view
+opens, it is five pixels off just before zoom 4 (ADR-0326 has the weights).
 
 Both are coverage-simplified (rule 15). Before ADR-0031 the overview rung was
 per-row Douglas-Peucker, and it drew the world map with the borders of
@@ -193,9 +196,10 @@ For `uses_hull` regions at z0-8, the simplified columns already derive from hull
 The island tile source separately serves real coastlines for hull regions:
 ```
 Zoom 0-4:  geom_simplified_low_real
-Zoom 5-8:  geom_simplified_medium_real
+Zoom 5-6:  geom_simplified_medium_real
+Zoom 7-8:  geom_simplified_fine_real
 Zoom 9+:   geom_3857 — unless the row exceeds the 10 MB display budget, which
-           serves geom_simplified_medium_real instead
+           serves geom_simplified_fine_real instead
 ```
 
 No cheap rung here, deliberately: this layer exists to draw the small parts
@@ -233,10 +237,11 @@ its children's.
 | Column | Type | Derived from | Description |
 |--------|------|-------------|-------------|
 | `geom_3857` | MultiPolygon | `geom` | Full-resolution in Web Mercator. |
-| `geom_overview_3857` | MultiPolygon | `geom_simplified_low_3857` | **Zoom 0**. 50km tolerance, parts under 2,500km² dropped (ADR-0031). |
-| `geom_simplified_coarse_3857` | MultiPolygon | `geom_simplified_low_3857` | **Zoom 1-3**. 10km tolerance, parts under 100km² dropped (ADR-0031). |
+| `geom_overview_3857` | MultiPolygon | `geom_simplified_low_3857` | **Zoom 0-1**. 25km tolerance, parts under 625km² dropped (ADR-0031, ADR-0326). |
+| `geom_simplified_coarse_3857` | MultiPolygon | `geom_simplified_low_3857` | **Zoom 2-3**. 10km tolerance, parts under 100km² dropped (ADR-0031). |
 | `geom_simplified_low_3857` | MultiPolygon | `geom_3857` | **Zoom 4**. 5km tolerance. Input to the two rungs above, and the arm the ladder falls through to at zoom 0-3 when one of them is NULL. |
-| `geom_simplified_medium_3857` | MultiPolygon | `geom_3857` | **Zoom 5-8**. 1km tolerance. |
+| `geom_simplified_medium_3857` | MultiPolygon | `geom_3857` | **Zoom 5-6**. 1km tolerance. |
+| `geom_simplified_fine_3857` | MultiPolygon | `geom_3857` | **Zoom 7-8**, and what an over-budget row draws from at zoom 9+. 250 m tolerance. Made by `trg_admin_div_geom_fine` (`db/init/23-tiles.sql`). |
 
 ### Render geometry selection
 
@@ -365,9 +370,9 @@ Re-checks all children of a parent region. Called after batch geometry computati
 
 ### `simplify_for_zoom(geom, tolerance, min_area, smooth_iterations)`
 
-Fills the four rungs derived from full resolution: `geom_simplified_low` /
-`geom_simplified_medium` and the `_real` pair on `regions`, and
-`geom_simplified_low_3857` / `geom_simplified_medium_3857` on
+Fills the rungs derived from full resolution, at 5 km, 1 km and 250 m:
+`geom_simplified_low`, `_medium` and `_fine` on `regions`, each with its `_real`
+twin, and `geom_simplified_low_3857`, `_medium_3857` and `_fine_3857` on
 `administrative_divisions`.
 
 `ST_CoverageSimplify` at the tolerance, wrapped in `validate_multipolygon()`.
@@ -417,7 +422,7 @@ fixture's single 56 × 87 km region.
 
 ### `simplify_for_overview(geom, tolerance)`
 
-Fills both cheap rungs: `geom_overview` / `geom_overview_3857` at 50 km, and
+Fills both cheap rungs: `geom_overview` / `geom_overview_3857` at 25 km, and
 `geom_simplified_coarse` / `geom_simplified_coarse_3857` at 10 km. Two steps, in
 this order:
 
@@ -450,7 +455,7 @@ Coverage-aware simplification using `ST_CoverageSimplify` (PostGIS 3.4+, GEOS 3.
 
 ### `simplify_coverage_regions(parent_region_id, tolerance_low, tolerance_medium)`
 
-Coverage-aware simplification for **sibling regions** (same parent). Uses `ST_CoverageSimplify` on `geom_3857` columns to produce gap-free `geom_simplified_low` and `geom_simplified_medium`, then the two cheap rungs from the low rung it has just written. Default tolerances: 5000m (low), 1000m (medium); the cheap rungs' 50000m and 10000m are constants inside the function rather than parameters, so the signature every caller passes today (the parent id alone) keeps resolving — widening it would leave an overload behind on databases that hold the three-argument version.
+Coverage-aware simplification for **sibling regions** (same parent). Uses `ST_CoverageSimplify` on `geom_3857` columns to produce gap-free `geom_simplified_low`, `geom_simplified_medium` and `geom_simplified_fine`, then the two cheap rungs from the low rung it has just written. Default tolerances: 5000m (low), 1000m (medium); 250m (fine) and the cheap rungs' 25000m and 10000m are constants inside the function rather than parameters, so the signature every caller passes today (the parent id alone) keeps resolving — widening it would leave an overload behind on databases that hold the three-argument version.
 
 - Only affects non-hull regions (hull regions derive simplified from hull geometry)
 - Requires >=2 siblings with geometry; returns 0 if skipped
@@ -471,9 +476,10 @@ Coverage-aware simplification for **sibling regions** (same parent). Uses `ST_Co
 | `update_region_focus_data` | `regions` | `geom` or `hull_geom` change | Stores `anchor_point` and `focus_bbox` from `geometry_focus()`, taking a near-global parent's box from its children instead. See [How a crossing region is told from a global one](#how-a-crossing-region-is-told-from-a-global-one). |
 | `update_division_focus_data` | `administrative_divisions` | `geom` change | Stores `anchor_point` and `focus_bbox` from `geometry_focus()`. No children aggregation. Disabled during the bulk GADM load, which computes the columns in one pass (step 1b). |
 | `trg_regions_geom_3857` | `regions` | `geom`, `hull_geom`, `uses_hull`, or `geom_simplified_low` change | Transforms to 3857, computes all simplified columns (hull-based and real-geom-based), including both cheap rungs. `uses_hull` is there because it *chooses* the input the rungs are made of (rule 19) and is manually editable (rule 17): `updateRegion` writes the flag on its own, and without this arm a region toggled to hull display kept rungs traced from its real outline while the island tile source switched to the hull at once. `geom_simplified_low` is there for `simplify_coverage_regions()`, which writes that column directly — without it `geom_overview` and `geom_simplified_coarse` would keep the pre-coverage shape and serve it at zoom 0-4. |
+| `trg_regions_geom_fine`, `trg_admin_div_geom_fine` | `regions`, `administrative_divisions` | the outline the row is drawn by, or `uses_hull`, is written | Computes the 250 m outline (`db/init/23-tiles.sql`). Runs after the trigger that makes `geom_3857`, by name. It names its columns, so a write of anything else never reads an outline. |
 | `trg_region_members_insert_invalidates_region` / `…_delete_…` / `…_update_…` | `region_members` | `INSERT`, `DELETE`, or an `UPDATE` of `region_id`, `division_id` or `custom_geom` (statement-level, transition tables) | Clears the stored geometry of each region whose union the statement changed, the hand-drawn ones excepted; that clearing is a `geom` write, so `invalidate_parent_region_geometry` takes it to the ancestors (ADR-0068, #718). A renamed part clears nothing. |
 | `trg_regions_geom_pieces` / `trg_regions_geom_insert_pieces` | `regions` | `geom` change, or `INSERT` with a geometry | Replaces the region's rows in `region_geom_pieces` with the cut of its current geometry when it is a leaf (`cut_region_geom_pieces()`); a cut that fails leaves none and warns. Not on `is_leaf`, deliberately — see [the table](#region_geom_pieces-table). |
-| `trg_regions_tile_version_rows` / `…_geometry` / `…_attributes` | `regions` | `INSERT` or `DELETE`; an `UPDATE` that sets a geometry column; an `UPDATE` of a drawn attribute whose value differs (deferred to the commit) | Bumps the world view's `tile_version` once per transaction (`bump_region_tile_version()`, ADR-0075). See [Tile cache busting](#tile-cache-busting). |
+| `trg_regions_tile_version_rows` / `…_geometry` / `…_fine` / `…_attributes` | `regions` | `INSERT` or `DELETE`; an `UPDATE` that sets a geometry column; an `UPDATE` of a drawn attribute whose value differs (deferred to the commit) | Bumps the world view's `tile_version` once per transaction (`bump_region_tile_version()`, ADR-0075). See [Tile cache busting](#tile-cache-busting). |
 | `trg_regions_made_mark` / `trg_regions_changed_mark` / `trg_regions_gone_mark` | `regions` | `INSERT`; an `UPDATE` in which an outline, a `parent_region_id` or a `world_view_id` is another than before; `DELETE` (statement-level, transition tables) | Adds one row for each world view to `region_change_marks`: its places are placed again once its outlines stand (ADR-0323). A write of derived columns alone, a name or a colour adds none. An outline the statement did not write is told by its stored value (`pg_column_toast_chunk_id`) and not read. |
 
 **What a geometry change is.** `trg_regions_geom_invalidates_parent`, `trg_regions_geom_pieces` and
@@ -657,7 +663,7 @@ trigger of the commit derives for everything marked, once, however often the tra
 
 Martin caches tile responses in memory. When geometry changes, stale tiles must be invalidated.
 
-- **`world_views.tile_version`** — integer column, bumped by the table (ADR-0075, #688). Three deferred constraint triggers on `regions` call `bump_region_tile_version()`: `trg_regions_tile_version_rows` on INSERT and DELETE; `trg_regions_tile_version_geometry` on an UPDATE that sets any geometry column (a set is taken as a change, since comparing would detoast both values); and `trg_regions_tile_version_attributes` on an UPDATE of `name`, `color`, `parent_region_id`, `world_view_id`, `uses_hull` or `is_leaf` whose value actually differs, so a form saved unchanged busts no URL. Those are the columns the tile functions read, with a region's children for `has_subregions`. The bump runs at commit, once per transaction per world view (the ids already bumped sit in the transaction-local setting `tyr.tile_version_bumped`), so the `world_views` row is locked last and two transactions writing one world view's regions cannot deadlock over it. No writer bumps by hand. A statement that sets a geometry column to its own value still bumps — the focus refresh's `hull_geom = hull_geom`, an invalidation of an outline already cleared — and a batch compute that commits region by region bumps once per region. `backend/src/db/regionTileVersion.db.test.ts` pins each arm against PostgreSQL. A migration that recomputes the rungs of `administrative_divisions`, which the GADM tiles draw and no trigger watches, bumps every world view itself, unqualified.
+- **`world_views.tile_version`** — integer column, bumped by the table (ADR-0075, #688). Four deferred constraint triggers on `regions` call `bump_region_tile_version()`: `trg_regions_tile_version_rows` on INSERT and DELETE; `trg_regions_tile_version_geometry` on an UPDATE that sets any geometry column (a set is taken as a change, since comparing would detoast both values); `trg_regions_tile_version_fine` (`db/init/23-tiles.sql`) on one that sets the 250 m outline; and `trg_regions_tile_version_attributes` on an UPDATE of `name`, `color`, `parent_region_id`, `world_view_id`, `uses_hull` or `is_leaf` whose value actually differs, so a form saved unchanged busts no URL. Those are the columns the tile functions read, with a region's children for `has_subregions`. The bump runs at commit, once per transaction per world view (the ids already bumped sit in the transaction-local setting `tyr.tile_version_bumped`), so the `world_views` row is locked last and two transactions writing one world view's regions cannot deadlock over it. No writer bumps by hand. A statement that sets a geometry column to its own value still bumps — the focus refresh's `hull_geom = hull_geom`, an invalidation of an outline already cleared — and a batch compute that commits region by region bumps once per region. `backend/src/db/regionTileVersion.db.test.ts` pins each arm against PostgreSQL. A migration that recomputes the rungs of `administrative_divisions`, which the GADM tiles draw and no trigger watches, bumps every world view itself, unqualified.
 - **Frontend initialization** — `useNavigation` reads `tileVersion` from the world view API response and initializes the in-memory `tileVersion` state from it. This ensures fresh page loads use the correct version.
 - **Frontend refresh** — `invalidateTileCache()` (called when the WorldView Editor closes) re-reads the world view list and takes the selected world view's `tileVersion` from it, so the `_v` on Martin tile URLs is the version the database gave the last edit. A local `+1` on the version read at load could name one the database had already given to an earlier write, whose tiles Martin may hold for another reader. Only where the list cannot be read does it step the version locally.
 - **Why not timestamps?** — Using `Date.now()` would break caching entirely. The version must be a stable integer that only changes when geometry actually changes.
@@ -886,7 +892,8 @@ the rule keeps having exactly one implementation.
       trigger_division_focus_data) and re-enabled after step 1b, so none
       fires per row
 1b. init-db.py batch-computes the derived columns itself, in one pass:
-   -> geom_simplified_low/medium (4326), then geom_3857,
+   -> geom_simplified_low/medium (4326), then geom_3857
+      (trg_admin_div_geom_fine is on, and fills geom_simplified_fine_3857 here),
       then geom_simplified_low_3857/medium_3857,
       then geom_overview_3857 and geom_simplified_coarse_3857 from the low rung,
       then focus_bbox and anchor_point from geometry_focus() (step 4/4)
@@ -912,7 +919,7 @@ the rule keeps having exactly one implementation.
 A new digest can bring a new GEOS, so what the pass does about pieces and holes
 is watched by a catalogue check rather than asserted from a version. What needs
 the floor:
-- `ST_CoverageSimplify` — the four rungs `simplify_for_zoom()` fills (ADR-0036):
+- `ST_CoverageSimplify` — the rungs `simplify_for_zoom()` fills (ADR-0036):
   topology-preserving Visvalingam-Whyatt within one row. It is also what
   `simplify_coverage_regions()` runs over a sibling set, which is where a border
   is made gap-free and where the two cheap rungs get it too; outside such a set —

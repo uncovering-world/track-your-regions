@@ -206,7 +206,7 @@ describe('rung-unlike-its-source', () => {
       ['1 km rung', 'geom_simplified_medium', 'medium_rings', 'own_rings'],
       ['5 km rung', 'geom_simplified_low', 'low_rings', 'own_rings'],
       ['10 km rung', 'geom_simplified_coarse', 'coarse_rings', 'own_rings'],
-      ['50 km rung', 'geom_overview', 'overview_rings', 'own_rings'],
+      ['25 km rung', 'geom_overview', 'overview_rings', 'own_rings'],
       ['1 km island rung', 'geom_simplified_medium_real', 'medium_real_rings', 'real_rings'],
       ['5 km island rung', 'geom_simplified_low_real', 'low_real_rings', 'real_rings'],
     ]) {
@@ -222,7 +222,7 @@ describe('rung-unlike-its-source', () => {
     for (const rung of ['1 km rung', '5 km rung', '1 km island rung', '5 km island rung']) {
       expect(sql, `${rung} is not asked for its pieces`).toContain(`('${rung}', 'pieces'`);
     }
-    for (const rung of ['10 km rung', '50 km rung']) {
+    for (const rung of ['10 km rung', '25 km rung']) {
       expect(sql, `${rung} must not be asked for its pieces`).not.toContain(`('${rung}', 'pieces'`);
     }
   });

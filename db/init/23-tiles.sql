@@ -1,18 +1,168 @@
 -- The map's vector tiles (#3630, ADR-0325): the functions Martin publishes, one per layer the map draws,
 -- and the one rule for which of a region's outlines a tile zoom is drawn from. The outlines themselves are
--- columns of regions and administrative_divisions, made in 01-schema.sql by their triggers.
+-- columns of regions and administrative_divisions, made by their triggers: the 250 m one here, the others in
+-- 01-schema.sql.
+
+-- The 250 m outline (ADR-0325 decision 3), between the 1 km one and the real one: what zoom 7 and 8 are drawn
+-- from, and from zoom 9 on a region too heavy to be read whole. Chile's real outline is 45 MB and takes seconds
+-- to draw at zoom 7; this one is 3. NULL means "not computed": the tile functions below then draw from the
+-- 1 km one, so a database whose backfill (migration 367) was cut short draws a map all the same. In SRID 3857,
+-- like every simplified column of regions.
+ALTER TABLE regions ADD COLUMN IF NOT EXISTS geom_simplified_fine geometry(MultiPolygon, 3857);
+-- The same of a hull region's coasts, for tile_region_islands. NULL on every other region, whose
+-- geom_simplified_fine is its coasts already.
+ALTER TABLE regions ADD COLUMN IF NOT EXISTS geom_simplified_fine_real geometry(MultiPolygon, 3857);
+ALTER TABLE administrative_divisions ADD COLUMN IF NOT EXISTS geom_simplified_fine_3857 geometry(MultiPolygon, 3857);
+
+-- Class (b): a region's 250 m outlines, made from the outline it is drawn by when that is written. The trigger
+-- names the columns that choose it, so a write of a region's name never reads its outline, and it runs after
+-- trg_regions_geom_3857, by name, which makes geom_3857.
+CREATE OR REPLACE FUNCTION regions_fine_outline()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    IF TG_OP = 'INSERT'
+       OR NEW.geom_3857 IS DISTINCT FROM OLD.geom_3857
+       OR NEW.hull_geom_3857 IS DISTINCT FROM OLD.hull_geom_3857
+       OR NEW.uses_hull IS DISTINCT FROM OLD.uses_hull THEN
+        NEW.geom_simplified_fine := simplify_for_zoom(
+            CASE WHEN NEW.uses_hull THEN COALESCE(NEW.hull_geom_3857, NEW.geom_3857) ELSE NEW.geom_3857 END,
+            250, 0, 0);
+        NEW.geom_simplified_fine_real := simplify_for_zoom(
+            CASE WHEN NEW.uses_hull THEN NEW.geom_3857 END, 250, 0, 0);
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_regions_geom_fine ON regions;
+CREATE TRIGGER trg_regions_geom_fine
+    BEFORE INSERT OR UPDATE OF geom, geom_3857, hull_geom, hull_geom_3857, uses_hull ON regions
+    FOR EACH ROW EXECUTE FUNCTION regions_fine_outline();
+
+-- A write of the 250 m outline changes what a tile draws, as a write of the others does
+-- (trg_regions_tile_version_geometry in 01-schema.sql, ADR-0075).
+DROP TRIGGER IF EXISTS trg_regions_tile_version_fine ON regions;
+CREATE CONSTRAINT TRIGGER trg_regions_tile_version_fine
+    AFTER UPDATE OF geom_simplified_fine, geom_simplified_fine_real ON regions
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION bump_region_tile_version();
+
+-- Class (b): a division's 250 m outline, as regions_fine_outline() makes a region's.
+CREATE OR REPLACE FUNCTION divisions_fine_outline()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    IF TG_OP = 'INSERT' OR NEW.geom_3857 IS DISTINCT FROM OLD.geom_3857 THEN
+        NEW.geom_simplified_fine_3857 := simplify_for_zoom(NEW.geom_3857, 250, 0, 0);
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_admin_div_geom_fine ON administrative_divisions;
+CREATE TRIGGER trg_admin_div_geom_fine
+    BEFORE INSERT OR UPDATE OF geom, geom_3857 ON administrative_divisions
+    FOR EACH ROW EXECUTE FUNCTION divisions_fine_outline();
+
+-- Class (c): coverage-aware simplification for sibling regions.
+-- Uses ST_CoverageSimplify (requires GEOS 3.12+) for gap-free borders.
+-- Call after computing region geometry to fix slivers between siblings.
+-- Only affects non-hull regions (hull regions derive simplified from hull).
+-- Tolerances are in SRID 3857 units (meters): 5000m low, 1000m medium.
+CREATE OR REPLACE FUNCTION simplify_coverage_regions(
+    p_parent_region_id integer,
+    tolerance_low double precision DEFAULT 5000,
+    tolerance_medium double precision DEFAULT 1000
+) RETURNS integer AS $$
+DECLARE
+    sibling_count integer;
+    -- Not parameters: the signature is what every caller passes today (the
+    -- parent id alone), and widening it would leave an overload behind on every
+    -- database that already holds the three-argument version — with both
+    -- reachable, a one-argument call stops resolving at all.
+    tolerance_overview constant double precision := 25000::double precision;
+    tolerance_coarse constant double precision := 10000::double precision;
+    tolerance_fine constant double precision := 250::double precision;
+BEGIN
+    -- Coverage needs ≥2 non-hull siblings with geometry
+    SELECT count(*)::integer INTO sibling_count
+    FROM regions
+    WHERE parent_region_id = p_parent_region_id
+      AND geom_3857 IS NOT NULL
+      AND NOT COALESCE(uses_hull, false);
+
+    IF sibling_count < 2 THEN
+        RETURN 0;
+    END IF;
+
+    -- Gap-free: a border two siblings share is simplified once for both
+    UPDATE regions r
+    SET geom_simplified_low = sub.low,
+        geom_simplified_medium = sub.medium,
+        geom_simplified_fine = sub.fine
+    FROM (
+        SELECT id,
+            validate_multipolygon(ST_CoverageSimplify(geom_3857, tolerance_low) OVER ()) AS low,
+            validate_multipolygon(ST_CoverageSimplify(geom_3857, tolerance_medium) OVER ()) AS medium,
+            validate_multipolygon(ST_CoverageSimplify(geom_3857, tolerance_fine) OVER ()) AS fine
+        FROM regions
+        WHERE parent_region_id = p_parent_region_id
+          AND geom_3857 IS NOT NULL
+          AND NOT COALESCE(uses_hull, false)
+    ) sub
+    WHERE r.id = sub.id;
+
+    -- The two cheap rungs, gap-free, from the low rung the statement above
+    -- has just made coverage-clean. They run last, because the low write fires
+    -- the trigger that recomputes both per row, and these are the values that
+    -- have to survive: at these tolerances a per-row border and its neighbour
+    -- diverge by up to twice the tolerance, which is a white sliver wide enough
+    -- to see — measured around the Alps at zoom 5, and across all of Scandinavia
+    -- at zoom 2 before this pass existed.
+    --
+    -- The floor goes on before the coverage pass, not after: dropping a piece
+    -- cannot open a gap along a shared border (a speck has no neighbour to share
+    -- one with), while simplifying first would pay for every speck it is about
+    -- to throw away.
+    UPDATE regions r
+    SET geom_overview = sub.overview,
+        geom_simplified_coarse = sub.coarse
+    FROM (
+        SELECT id,
+            validate_multipolygon(
+                ST_CoverageSimplify(
+                    drop_small_parts(geom_simplified_low, tolerance_overview * tolerance_overview),
+                    tolerance_overview
+                ) OVER ()
+            ) AS overview,
+            validate_multipolygon(
+                ST_CoverageSimplify(
+                    drop_small_parts(geom_simplified_low, tolerance_coarse * tolerance_coarse),
+                    tolerance_coarse
+                ) OVER ()
+            ) AS coarse
+        FROM regions
+        WHERE parent_region_id = p_parent_region_id
+          AND geom_simplified_low IS NOT NULL
+          AND NOT COALESCE(uses_hull, false)
+    ) sub
+    WHERE r.id = sub.id;
+
+    RETURN sibling_count;
+END;
+$$ LANGUAGE plpgsql;
 
 -- Class (d): the coarsest outline a tile of this zoom may be drawn from, in metres of tolerance. A tile of zoom z is
 -- drawn until the map reaches zoom z + 1, twice its size, and that is where a simplified coast is furthest
--- from the real one on the screen: 50 km is 2.6 pixels just before zoom 2 and 5.1 just before zoom 3.
+-- from the real one on the screen: 25 km is 1.3 pixels just before zoom 2 and 2.6 just before zoom 3.
 -- An outline is served only while its tolerance stays within 2.05 pixels there (ADR-0325). The tolerance is
 -- what the outline was made at: most of a coast is nearer than that, the tip of a narrow inlet can be further.
 -- The limit is two pixels, and the five hundredths keep the 10 km outline at zoom 3 and the 5 km one at
 -- zoom 4 (2.04 each); without them a zoom-3 tile of the continents costs 69 ms for 5, and a zoom-4 one 198
 -- for 73. 78 271.517 m is a pixel of the map at zoom 0, where the world is one tile of 512 pixels.
---
--- Zoom 7 and 8 do not keep it yet: no stored outline between 1 km and the real one is there to take, so the
--- functions below go on serving the 1 km one until zoom 9, 3.3 and 6.5 pixels off at the end (#3630).
 CREATE OR REPLACE FUNCTION tile_outline_tolerance(z integer)
 RETURNS double precision
 LANGUAGE sql
@@ -132,22 +282,21 @@ BEGIN
                     -- Precomputed; see simplify_for_overview(). A NULL here
                     -- means "not computed yet" and falls through to the low rung
                     -- so an un-backfilled database renders as it always did.
-                    WHEN tolerance >= 50000 AND r.geom_overview IS NOT NULL
+                    WHEN tolerance >= 25000 AND r.geom_overview IS NOT NULL
                         THEN r.geom_overview
                     WHEN tolerance >= 10000 AND r.geom_simplified_coarse IS NOT NULL
                         THEN r.geom_simplified_coarse
                     WHEN tolerance >= 5000 AND r.geom_simplified_low IS NOT NULL THEN r.geom_simplified_low
-                    WHEN z <= 8 AND r.geom_simplified_medium IS NOT NULL THEN r.geom_simplified_medium
+                    WHEN tolerance >= 1000 AND r.geom_simplified_medium IS NOT NULL THEN r.geom_simplified_medium
                     -- Display budget. What a tile costs is dominated by what it
                     -- has to read: the eight root divisions weigh 386 MB and take
                     -- 1.9 s to detoast, which is the floor under every tile that
                     -- touches them, at any zoom, even one answering 62 bytes.
                     -- pg_column_size() reads the TOAST header rather than the
                     -- geometry (0.4 ms for those same 386 MB), so a feature too
-                    -- heavy to serve at full resolution is served one rung down.
-                    WHEN pg_column_size(r.geom_3857) > 10485760
-                         AND r.geom_simplified_medium IS NOT NULL
-                        THEN r.geom_simplified_medium
+                    -- heavy to serve at full resolution is served one outline down.
+                    WHEN tolerance >= 250 OR pg_column_size(r.geom_3857) > 10485760
+                        THEN COALESCE(r.geom_simplified_fine, r.geom_simplified_medium, r.geom_3857)
                     ELSE r.geom_3857
                 END,
                 bounds, 4096, 64, true
@@ -214,22 +363,21 @@ BEGIN
                     -- Precomputed; see simplify_for_overview(). A NULL here
                     -- means "not computed yet" and falls through to the low rung
                     -- so an un-backfilled database renders as it always did.
-                    WHEN tolerance >= 50000 AND r.geom_overview IS NOT NULL
+                    WHEN tolerance >= 25000 AND r.geom_overview IS NOT NULL
                         THEN r.geom_overview
                     WHEN tolerance >= 10000 AND r.geom_simplified_coarse IS NOT NULL
                         THEN r.geom_simplified_coarse
                     WHEN tolerance >= 5000 AND r.geom_simplified_low IS NOT NULL THEN r.geom_simplified_low
-                    WHEN z <= 8 AND r.geom_simplified_medium IS NOT NULL THEN r.geom_simplified_medium
+                    WHEN tolerance >= 1000 AND r.geom_simplified_medium IS NOT NULL THEN r.geom_simplified_medium
                     -- Display budget. What a tile costs is dominated by what it
                     -- has to read: the eight root divisions weigh 386 MB and take
                     -- 1.9 s to detoast, which is the floor under every tile that
                     -- touches them, at any zoom, even one answering 62 bytes.
                     -- pg_column_size() reads the TOAST header rather than the
                     -- geometry (0.4 ms for those same 386 MB), so a feature too
-                    -- heavy to serve at full resolution is served one rung down.
-                    WHEN pg_column_size(r.geom_3857) > 10485760
-                         AND r.geom_simplified_medium IS NOT NULL
-                        THEN r.geom_simplified_medium
+                    -- heavy to serve at full resolution is served one outline down.
+                    WHEN tolerance >= 250 OR pg_column_size(r.geom_3857) > 10485760
+                        THEN COALESCE(r.geom_simplified_fine, r.geom_simplified_medium, r.geom_3857)
                     ELSE r.geom_3857
                 END,
                 bounds, 4096, 64, true
@@ -278,18 +426,17 @@ AS $$
                     CASE
                         -- Precomputed; see simplify_for_overview(). NULL here means
                         -- "not computed yet" and falls through to the low rung.
-                        WHEN tolerance >= 50000 AND d.geom_overview_3857 IS NOT NULL THEN d.geom_overview_3857
+                        WHEN tolerance >= 25000 AND d.geom_overview_3857 IS NOT NULL THEN d.geom_overview_3857
                         WHEN tolerance >= 10000 AND d.geom_simplified_coarse_3857 IS NOT NULL
                             THEN d.geom_simplified_coarse_3857
                         WHEN tolerance >= 5000 AND d.geom_simplified_low_3857 IS NOT NULL THEN d.geom_simplified_low_3857
-                        WHEN z <= 8 AND d.geom_simplified_medium_3857 IS NOT NULL THEN d.geom_simplified_medium_3857
+                        WHEN tolerance >= 1000 AND d.geom_simplified_medium_3857 IS NOT NULL THEN d.geom_simplified_medium_3857
                         -- Display budget, as in tile_world_view_root_regions: North
                         -- America's division weighs 86 MB, and a zoom-9 tile over
                         -- Lisbon spent 2,746 ms reading rows like it to answer 62
                         -- bytes. One rung down answers the same tile in 83 ms.
-                        WHEN pg_column_size(d.geom_3857) > 10485760
-                             AND d.geom_simplified_medium_3857 IS NOT NULL
-                            THEN d.geom_simplified_medium_3857
+                        WHEN tolerance >= 250 OR pg_column_size(d.geom_3857) > 10485760
+                            THEN COALESCE(d.geom_simplified_fine_3857, d.geom_simplified_medium_3857, d.geom_3857)
                         ELSE d.geom_3857
                     END,
                     ST_TileEnvelope(z, x, y), 4096, 64, true
@@ -347,18 +494,17 @@ BEGIN
                 CASE
                     -- Precomputed; see simplify_for_overview(). NULL here means
                     -- "not computed yet" and falls through to the low rung.
-                    WHEN tolerance >= 50000 AND d.geom_overview_3857 IS NOT NULL THEN d.geom_overview_3857
+                    WHEN tolerance >= 25000 AND d.geom_overview_3857 IS NOT NULL THEN d.geom_overview_3857
                     WHEN tolerance >= 10000 AND d.geom_simplified_coarse_3857 IS NOT NULL
                         THEN d.geom_simplified_coarse_3857
                     WHEN tolerance >= 5000 AND d.geom_simplified_low_3857 IS NOT NULL THEN d.geom_simplified_low_3857
-                    WHEN z <= 8 AND d.geom_simplified_medium_3857 IS NOT NULL THEN d.geom_simplified_medium_3857
+                    WHEN tolerance >= 1000 AND d.geom_simplified_medium_3857 IS NOT NULL THEN d.geom_simplified_medium_3857
                     -- Display budget, as in tile_world_view_root_regions: North
                     -- America's division weighs 86 MB, and a zoom-9 tile over
                     -- Lisbon spent 2,746 ms reading rows like it to answer 62
                     -- bytes. One rung down answers the same tile in 83 ms.
-                    WHEN pg_column_size(d.geom_3857) > 10485760
-                         AND d.geom_simplified_medium_3857 IS NOT NULL
-                        THEN d.geom_simplified_medium_3857
+                    WHEN tolerance >= 250 OR pg_column_size(d.geom_3857) > 10485760
+                        THEN COALESCE(d.geom_simplified_fine_3857, d.geom_simplified_medium_3857, d.geom_3857)
                     ELSE d.geom_3857
                 END,
                 bounds, 4096, 64, true
@@ -437,14 +583,13 @@ BEGIN
                     -- No cheap rung here on purpose: this layer exists to draw
                     -- the small parts drop_small_parts() throws away.
                     WHEN tolerance >= 5000 AND r.geom_simplified_low_real IS NOT NULL THEN r.geom_simplified_low_real
-                    WHEN z <= 8 AND r.geom_simplified_medium_real IS NOT NULL THEN r.geom_simplified_medium_real
+                    WHEN tolerance >= 1000 AND r.geom_simplified_medium_real IS NOT NULL THEN r.geom_simplified_medium_real
                     -- The display budget is orthogonal to that, and applies as
                     -- it does in the other five functions: the rows this layer
                     -- serves are hull regions, whose real geometry is every
                     -- island they are made of.
-                    WHEN pg_column_size(r.geom_3857) > 10485760
-                         AND r.geom_simplified_medium_real IS NOT NULL
-                        THEN r.geom_simplified_medium_real
+                    WHEN tolerance >= 250 OR pg_column_size(r.geom_3857) > 10485760
+                        THEN COALESCE(r.geom_simplified_fine_real, r.geom_simplified_medium_real, r.geom_3857)
                     ELSE r.geom_3857
                 END,
                 bounds, 4096, 64, true
@@ -518,22 +663,21 @@ BEGIN
                     -- Precomputed; see simplify_for_overview(). A NULL here
                     -- means "not computed yet" and falls through to the low rung
                     -- so an un-backfilled database renders as it always did.
-                    WHEN tolerance >= 50000 AND r.geom_overview IS NOT NULL
+                    WHEN tolerance >= 25000 AND r.geom_overview IS NOT NULL
                         THEN r.geom_overview
                     WHEN tolerance >= 10000 AND r.geom_simplified_coarse IS NOT NULL
                         THEN r.geom_simplified_coarse
                     WHEN tolerance >= 5000 AND r.geom_simplified_low IS NOT NULL THEN r.geom_simplified_low
-                    WHEN z <= 8 AND r.geom_simplified_medium IS NOT NULL THEN r.geom_simplified_medium
+                    WHEN tolerance >= 1000 AND r.geom_simplified_medium IS NOT NULL THEN r.geom_simplified_medium
                     -- Display budget. What a tile costs is dominated by what it
                     -- has to read: the eight root divisions weigh 386 MB and take
                     -- 1.9 s to detoast, which is the floor under every tile that
                     -- touches them, at any zoom, even one answering 62 bytes.
                     -- pg_column_size() reads the TOAST header rather than the
                     -- geometry (0.4 ms for those same 386 MB), so a feature too
-                    -- heavy to serve at full resolution is served one rung down.
-                    WHEN pg_column_size(r.geom_3857) > 10485760
-                         AND r.geom_simplified_medium IS NOT NULL
-                        THEN r.geom_simplified_medium
+                    -- heavy to serve at full resolution is served one outline down.
+                    WHEN tolerance >= 250 OR pg_column_size(r.geom_3857) > 10485760
+                        THEN COALESCE(r.geom_simplified_fine, r.geom_simplified_medium, r.geom_3857)
                     ELSE r.geom_3857
                 END,
                 bounds, 4096, 64, true
