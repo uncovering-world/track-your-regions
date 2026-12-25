@@ -34,7 +34,7 @@ postgres:
   # database and publishes a tile source for it — this is not a curated
   # list. Today that resolves to the six `tile_*` functions the map draws
   # from (see martin/README.md § Function Sources for the current list, and
-  # db/init/01-schema.sql for their definitions); a new compatible function
+  # db/init/23-tiles.sql for their definitions); a new compatible function
   # added later is published the same way, with no edit to this config.
   #
   # Table auto-publication served 27 sources nobody reads — every column of

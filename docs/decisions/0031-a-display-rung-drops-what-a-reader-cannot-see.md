@@ -1,7 +1,7 @@
 # ADR-0031: A display rung drops what a reader cannot see
 
 **Date:** 2026-08-23
-**Status:** Accepted
+**Status:** Accepted — decisions 2 and 4 narrowed by [ADR-0325](0325-an-outline-is-judged-just-before-the-next-one-replaces-it.md)
 
 ---
 

@@ -111,7 +111,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0028](0028-a-reader-is-positioned-by-places-they-can-go-to.md) | A reader is positioned by places they can go to, never by a point that names the whole | Accepted — decision 2 narrowed by [0095](0095-a-place-of-several-points-has-no-coordinate-of-its-own.md) and [0205](0205-a-whole-has-no-coordinate-in-a-readers-answer-and-is-framed-by-its-places.md) | 2026-08-17 |
 | [0029](0029-what-an-object-is-made-of-can-be-curated.md) | What an object is made of can be curated, and a correction outlives the run | Accepted — decisions 1, 3 and 5 narrowed by [0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md) | 2026-08-20 |
 | [0030](0030-answers-from-a-source-are-kept-with-an-expiry.md) | What a source answers is kept, with an expiry a person can change | Accepted — decision 1 narrowed by [0047](0047-a-cached-answer-belongs-to-the-source-that-asked.md); decision 4 narrowed by [0119](0119-a-source-that-reads-the-subset-keeps-only-what-it-still-asks-live.md) | 2026-08-21 |
-| [0031](0031-a-display-rung-drops-what-a-reader-cannot-see.md) | A display rung drops what a reader cannot see | Accepted | 2026-08-23 |
+| [0031](0031-a-display-rung-drops-what-a-reader-cannot-see.md) | A display rung drops what a reader cannot see | Accepted — decisions 2 and 4 narrowed by [0325](0325-an-outline-is-judged-just-before-the-next-one-replaces-it.md) | 2026-08-23 |
 | [0032](0032-a-rule-stays-absolute-and-the-debt-is-recorded.md) | A rule about the catalogue stays absolute, and the debt is recorded beside it | Accepted | 2026-08-24 |
 | [0033](0033-lighthouse-through-its-node-api-with-lighthouse-ci-budgets.md) | Lighthouse is driven through its Node API, and the budgets keep Lighthouse CI's syntax | Accepted — decision 2 narrowed by [0118](0118-a-budget-may-leave-out-a-host-the-repository-does-not-serve.md) | 2026-08-24 |
 | [0034](0034-a-place-has-an-address.md) | A place has an address, and ids decide it | Accepted | 2026-08-25 |
@@ -398,6 +398,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0320](0320-a-maker-held-by-attribution-is-marked-and-the-mark-asks-no-curator.md) | A maker held by attribution is marked, and the mark asks no curator | Accepted | 2026-12-24 |
 | [0322](0322-when-a-part-of-an-extended-site-joined-is-worked-out-by-the-run.md) | When a part of an extended World Heritage site joined is worked out by the run | Accepted | 2026-12-24 |
 | [0323](0323-a-world-view-whose-regions-changed-is-placed-again-once-its-outlines-stand.md) | A world view whose regions changed is placed again once its outlines stand | Accepted | 2026-12-24 |
+| [0325](0325-an-outline-is-judged-just-before-the-next-one-replaces-it.md) | An outline is judged just before the next one replaces it | Accepted | 2026-12-25 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR

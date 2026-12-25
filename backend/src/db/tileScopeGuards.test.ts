@@ -19,7 +19,7 @@ import { repoFile } from '../testSupport/repoFile.js';
  * tests pin the URL builder, which is the layer that was never wrong. This
  * guard is the missing half, and it lives in the backend suite for the reason
  * `martinTileExposure.test.ts` gives — that suite is the one the pre-commit
- * gate runs, and `db/init/01-schema.sql` has no test runner of its own, so
+ * gate runs, and `db/init/23-tiles.sql` has no test runner of its own, so
  * it asserts over the text of that file.
  *
  * What it holds is the contract below, not a pattern found in the file: every
@@ -35,7 +35,7 @@ import { repoFile } from '../testSupport/repoFile.js';
  * enumeration of what Martin publishes.
  */
 
-const SCHEMA_PATH = repoFile('db', 'init', '01-schema.sql');
+const SCHEMA_PATH = repoFile('db', 'init', '23-tiles.sql');
 // eslint-disable-next-line security/detect-non-literal-fs-filename -- path is built from the repository root and literals
 const schema = readFileSync(SCHEMA_PATH, 'utf8');
 
@@ -102,7 +102,7 @@ const TILE_SOURCES: Record<string, TileSource> = {
 function functionBody(name: string): string {
   const header = `CREATE OR REPLACE FUNCTION ${name}(`;
   const start = schema.indexOf(header);
-  if (start === -1) throw new Error(`db/init/01-schema.sql declares no function ${name}`);
+  if (start === -1) throw new Error(`db/init/23-tiles.sql declares no function ${name}`);
   const open = schema.indexOf('AS $$', start);
   const end = schema.indexOf('\n$$;', open);
   if (open === -1 || end === -1) throw new Error(`unterminated body for ${name}`);
@@ -137,7 +137,8 @@ function parametersRead(name: string, body: string): Map<string, string> {
 
 /** Every `tile_*` function the schema declares, discovered rather than listed. */
 function declaredTileFunctions(): string[] {
-  const names = schema.matchAll(/CREATE OR REPLACE FUNCTION (tile_\w+)\(/g);
+  // Martin publishes what is shaped (z, x, y, query_params); tile_outline_tolerance(z) is not.
+  const names = schema.matchAll(/CREATE OR REPLACE FUNCTION (tile_\w+)\(\s*z integer,/g);
   return [...new Set([...names].map((m) => m[1]))].sort();
 }
 
@@ -164,7 +165,7 @@ function readmeParameterCells(): Map<string, string> {
 function functionComment(name: string): string {
   const header = `COMMENT ON FUNCTION ${name} IS '`;
   const start = schema.indexOf(header);
-  if (start === -1) throw new Error(`db/init/01-schema.sql comments no function ${name}`);
+  if (start === -1) throw new Error(`db/init/23-tiles.sql comments no function ${name}`);
   const body = schema.slice(start + header.length);
   return body.slice(0, body.indexOf("'"));
 }
@@ -269,7 +270,7 @@ describe('tile function scope guards', () => {
         const guard = body.indexOf(`IF ${variable} IS NULL THEN`);
         expect(guard, `${name} does not refuse a request without ${param}`).toBeGreaterThan(-1);
         expect(guard, `${name} checks ${param} after building the tile`).toBeLessThan(answer);
-        expect(body.slice(guard, answer)).toContain("RETURN '';");
+        expect(body.slice(guard, answer)).toContain("RETURN ''::bytea;");
 
         // The #662 shape: a guard can be added and the predicate left
         // admitting NULL, which reads as scoped and is not. Both halves have
