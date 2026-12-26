@@ -23,7 +23,7 @@ import type { NamesByLanguage } from './statements.js';
 import { plain, wordsOf } from './words.js';
 
 /** As many people as one article is asked about. */
-export const PEOPLE_AN_ARTICLE = 15;
+export const PEOPLE_AN_ARTICLE = 40;
 
 /** Scripts written with no space between words, where a name is looked for whole. */
 const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Khmer}\p{Script=Lao}\p{Script=Myanmar}]/u;
@@ -155,20 +155,22 @@ export const titlesNamed = (text: string, titles: readonly string[]): string[] =
 /**
  * Whether a text writes a name of one word only inside the longer names of
  * others: "Muhammad" in "the birthplace of Muhammad Iqbal" is not the prophet.
+ * The small words of a longer name are no part of it: Jesus stands in "the
+ * birthplace of Jesus" by himself, though "Mary, mother of Jesus" is named too.
  */
 function onlyInside(text: ReadText, name: string, others: readonly string[]): boolean {
   const words = wordsOf(name);
   if (words.length !== 1) return false;
   const [word] = words;
-  const longer = others.map(wordsOf).filter(other => other.length > 1 && other.includes(word))
+  const longer = others.map(other => tellingWords(other.split(/\s+/))).filter(other => other.length > 1 && other.includes(word))
     .map(other => other.filter(one => one !== word).map(stemOf));
   const places = text.words.flatMap((one, at) => (isWord(stemOf(word), one) ? [at] : []));
   return longer.length > 0 && places.length > 0 && places.every(at =>
     longer.some(rest => rest.some(one => isWord(one, text.words[at - 1]) || isWord(one, text.words[at + 1]))));
 }
 
-/** Somebody a text links: who they are, and the title it links them by, in the language of the text. */
-export interface LinkedByTitle { wikidata: string; name: string; title: string }
+/** Somebody a text links: who they are, the title it links them by, in the language of the text, and whether they are on a list. */
+export interface LinkedByTitle { wikidata: string; name: string; title: string; onList?: boolean }
 
 /** A title as a name is written: without its bracket, and "Толстой, Алексей Николаевич" the first name first. */
 function nameOfTitle(title: string): string {
@@ -194,15 +196,20 @@ function withoutRelatives(text: ReadText, listed: readonly ListedPerson[], linke
   return linked.filter(person => named.includes(person) || !surnamesOf(person).some(surname => taken.has(surname)));
 }
 
-/** Whom an article is asked about, the listed first, each in the order the text names them. */
+/**
+ * Whom an article is asked about, the listed first, each in the order the text
+ * names them. A listed person it only links is one of the listed: the article of
+ * Sizergh Castle writes "Katherine Parr". Whoever is not `askable` takes nobody's place.
+ */
 export function askedAbout(
   text: string, listed: readonly ListedPerson[], linked: readonly LinkedByTitle[],
+  askable: (person: { wikidata: string; name: string }) => boolean = () => true,
 ): Array<{ wikidata: string; name: string }> {
   const read = readText(text);
   const byItem = new Map<string, { wikidata: string; name: string }>();
-  for (const { wikidata, name } of [...listed, ...withoutRelatives(read, listed, linked)]) {
+  for (const { wikidata, name } of [...listed, ...linked.filter(({ onList }) => onList), ...withoutRelatives(read, listed, linked)]) {
     if (!byItem.has(wikidata)) byItem.set(wikidata, { wikidata, name });
   }
   const people = [...byItem.values()];
-  return people.filter(({ name }) => !onlyInside(read, name, people.map(person => person.name))).slice(0, PEOPLE_AN_ARTICLE);
+  return people.filter(person => askable(person) && !onlyInside(read, person.name, people.map(({ name }) => name))).slice(0, PEOPLE_AN_ARTICLE);
 }

@@ -101,11 +101,11 @@ class Whose {
     return texts.map(({ place, article, text, wiki, titles }) => {
       const people = titles.flatMap((title) => {
         const person = linked.get(wiki)?.get(title);
-        return person ? [{ ...person, title }] : [];
+        return person ? [{ ...person, title, onList: this.options.listed.has(person.wikidata) }] : [];
       });
       return {
         place, article: { place: article.title, text },
-        people: askedAbout(text, this.listedIn(wiki, text), people).filter(person => askable(place, person)),
+        people: askedAbout(text, this.listedIn(wiki, text), people, person => askable(place, person)),
       };
     });
   }
