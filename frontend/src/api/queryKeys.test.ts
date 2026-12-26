@@ -32,6 +32,8 @@ describe('queryKeys', () => {
       [discover.regionCounts(1, 2), discover.regionCountsAll],
       [curation.reviewQueue({ q: 'x' }, 0, 0, 0), curation.reviewQueueAll],
       [visited.experiences(3, 1), visited.experiencesAll],
+      [admin.curatorActivity(7, {}), admin.curatorActivityAll],
+      [admin.curationActivity({}), admin.curationActivityAll],
       [admin.syncLogs(0, 25), admin.syncLogsAll],
       [admin.wvImport.rematchStatus(9), admin.wvImport.rematchStatusAll],
     ];

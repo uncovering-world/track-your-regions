@@ -282,7 +282,10 @@ export const queryKeys = {
     dataAssertions: ['admin', 'data-assertions'] as const,
     dumps: ['admin', 'dumps'] as const,
     curators: ['admin', 'curators'] as const,
+    /** Every read of one curator's trail, and of the feed across curators: what a take-back invalidates, being an act of its own. */
+    curatorActivityAll: ['admin', 'curatorActivity'] as const,
     curatorActivity: (userId: Id, filters: object = {}) => ['admin', 'curatorActivity', userId, filters] as const,
+    curationActivityAll: ['admin', 'curationActivity'] as const,
     curationActivity: (filters: object) => ['admin', 'curationActivity', filters] as const,
     userSearch: (query: string) => ['admin', 'userSearch', query] as const,
     regionSearch: (worldViewId: Id, query: string) => ['admin', 'regionSearch', worldViewId, query] as const,

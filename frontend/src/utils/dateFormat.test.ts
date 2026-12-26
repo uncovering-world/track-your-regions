@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calendarDay, formatApproximateDate, formatDateTime, formatDayMonth, formatRelativeTime, formatTimeLeft } from './dateFormat';
+import { calendarDay, formatApproximateDate, formatDateTime, formatDayMonth, formatLongDay, formatRelativeTime, formatTimeLeft } from './dateFormat';
 
 /** A time left said the way a person says it (#1467). */
 describe('formatTimeLeft', () => {
@@ -27,6 +27,8 @@ describe('a date on screen', () => {
   });
 
   it('names the year only where it is not this one', () => {
+    expect(formatLongDay(`${lastYear}-11-12T12:00:00Z`)).toContain(String(lastYear));
+    expect(formatLongDay(`${lastYear + 1}-11-12T12:00:00Z`)).not.toContain(String(lastYear + 1));
     expect(formatDateTime(`${lastYear}-11-02T12:00:00Z`)).toContain(String(lastYear));
     const thisYear = new Date(Date.UTC(new Date().getFullYear(), 0, 2, 12)).toISOString();
     expect(formatDateTime(thisYear)).not.toContain(String(new Date().getFullYear()));
