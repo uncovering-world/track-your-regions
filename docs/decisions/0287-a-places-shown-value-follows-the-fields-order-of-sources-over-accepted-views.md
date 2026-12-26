@@ -1,7 +1,7 @@
 # ADR-0287: A place's shown value follows the field's order of sources, over views that are accepted
 
 **Date:** 2026-12-22
-**Status:** Accepted — decision 3 is read with [ADR-0037](0037-a-part-field-readers-see-is-held-like-the-objects.md) decision 1: on a place no reader is shown yet, a record that waits for a curator counts. Extended with a sixth field, the address, by [ADR-0312](0312-a-places-address-is-one-line-shown-as-the-order-of-its-sources-gives-it.md)
+**Status:** Accepted — decision 3 is read with [ADR-0037](0037-a-part-field-readers-see-is-held-like-the-objects.md) decision 1: on a place no reader is shown yet, a record that waits for a curator counts. Extended with a sixth field, the address, by [ADR-0312](0312-a-places-address-is-one-line-shown-as-the-order-of-its-sources-gives-it.md), and with the website and the makers by [ADR-0329](0329-the-website-and-the-makers-follow-the-order-of-the-sources-and-ask-nobody-which-is-right.md)
 **Issue:** [#3350](https://github.com/uncovering-world/track-your-regions/issues/3350)
 **Built on:** [ADR-0283](0283-the-target-models-ideas-are-taken-where-one-thing-has-several-writers-and-its-storage-is-not.md) decision 2.2
 **Narrows:** [ADR-0084](0084-a-place-belongs-to-no-source-and-no-kind.md) decision 4
