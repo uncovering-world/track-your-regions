@@ -10,6 +10,11 @@
  * - **A house that loses a namesake goes to whoever else it was read for,** by
  *   the rules of `chooseHomes`, and they are asked the same in their turn. Where
  *   nobody is left it is no home, and a held one leaves by the ordinary sweep.
+ * - **Nor is it the house of whoever has only a post there (ADR-0327).** The article of a museum
+ *   names its director, and that of a governor's mansion the governor. Of somebody
+ *   on no list who only worked there and is not said to have died, or who holds an
+ *   office now, it tells nothing a traveller comes for, unless the house bears
+ *   their name.
  * - **Somebody whose own statement names the house is no namesake,** whatever
  *   the article is read as.
  * - **An answer that did not come is neither yes nor no.** Until it does, a held
@@ -24,6 +29,7 @@ import type { WhoTheyWere } from '../places/whoTheyWere.js';
 import { chooseHomes, type ArticleLives, type ChosenHome, type HeldHomes, type HomeChoice, type HomeLife, type HomePlace } from './choice.js';
 import { homeKey, keyOfHome } from './homeText.js';
 import { readHomeActs, type AdmittedPair, type HomeReadOptions } from './reading.js';
+import { wordsOf } from './words.js';
 
 /** What the articles were read as, and whom the houses are held for. */
 export interface ReadHomes {
@@ -47,6 +53,8 @@ export interface CheckedHomes extends HomeChoice {
   who: ReadonlyMap<string, WhoTheyWere>;
   /** How many times a person was refused a house as a namesake. */
   namesakes: number;
+  /** How many times somebody on no list was refused a house, as there for a post alone. */
+  posts: number;
   /** People of the chosen houses, there by their own statement, whose article was not read for what they did. */
   actsUnread: number;
   /** Why any answer did not come, of either question: the latest cause, so the limit that ended the asking and not a call that failed before it. */
@@ -81,15 +89,45 @@ class Asking {
   }
 }
 
-/** Takes the namesakes among the chosen out of `read`, and answers how many there were. */
-function dropNamesakes(chosen: readonly ChosenHome[], acts: ReadonlyMap<string, HomeActsReading>, read: Map<string, ArticleLives>): number {
-  let dropped = 0;
+/** Words of Wikidata's that say a person's life is over: "(1865–1931)", "died 1900", "16th century"; of the 20th many are alive. */
+const DIED = [/\d{3,4} ?[-–—] ?(?:ca?\. ?)?\d{2}/u, /\bdied\b/iu, /\bd\. ?\d/u, /\b1?\d(?:st|nd|rd|th)[- ]century/iu];
+/** Words that say an office is held now: "Governor of Texas since 2015", and not "painter active since 1960". */
+const OFFICE = /\b(?:king|queen|emperor|emir|sultan|pope|president|governor|leader|minister|chancellor|mayor|ambassador|director|head)\b/iu;
+const SINCE = /\bsince \d{4}\b/iu;
+
+/** Whether one of the place's titles has a word that begins with a word of the name, or with its last two as one: "Ann" is not in Hannover, and Jacques Le Ber is in LeBer-LeMoyne House. */
+function bearsNameOf(name: string, titles: readonly string[]): boolean {
+  const inTitles = wordsOf(titles.join(' '));
+  const words = wordsOf(name);
+  return [...words, words.slice(-2).join('')].some(word => [...word].length > 2 && inTitles.some(one => one.startsWith(word)));
+}
+
+/** Whether the person is there for a post they hold or held, and nobody's life is told by the house. */
+export function byTheirPost(
+  { name, list }: Pick<HomeLife, 'name' | 'list'>, { acts, likely }: Pick<HomeActsReading, 'acts' | 'likely'>, description: string | null, titles: readonly string[],
+): boolean {
+  if (list !== null || bearsNameOf(name, titles)) return false;
+  const words = description ?? '';
+  return (OFFICE.test(words) && SINCE.test(words)) || (!likely && acts.length === 1 && acts[0] === 'worked' && !DIED.some(said => said.test(words)));
+}
+
+/** Takes the namesakes among the chosen out of `read`, and those there by their post, and answers how many there were of each. */
+function dropStrangers(chosen: readonly ChosenHome[], { acts, who }: Asking, read: Map<string, ArticleLives>): { namesakes: number; posts: number } {
+  const dropped = { namesakes: 0, posts: 0 };
   for (const { place, lives } of chosen) {
-    const namesakes = new Set(lives.filter(life => byArticleAlone(life) && readingOf(life, acts)?.namesake).map(({ person }) => person));
     const said = read.get(place.item);
-    if (namesakes.size === 0 || said === undefined || typeof said === 'string') continue;
-    read.set(place.item, said.filter(({ person }) => !namesakes.has(person)));
-    dropped += namesakes.size;
+    if (said === undefined || typeof said === 'string') continue;
+    const titles = Object.values(place.titles);
+    const out = new Set<string>();
+    for (const life of lives.filter(byArticleAlone)) {
+      const reading = readingOf(life, acts);
+      if (!reading) continue;
+      if (reading.namesake) dropped.namesakes += 1;
+      else if (byTheirPost(life, reading, who.get(life.person)?.description ?? null, titles)) dropped.posts += 1;
+      else continue;
+      out.add(life.person);
+    }
+    if (out.size > 0) read.set(place.item, said.filter(({ person }) => !out.has(person)));
   }
   return dropped;
 }
@@ -120,15 +158,16 @@ export async function chooseCheckedHomes(places: readonly HomePlace[], homes: Re
   const read = new Map(homes.read);
   const asking = new Asking(options, homes.why);
   let choice: HomeChoice;
-  let dropped: number;
-  let namesakes = 0;
+  let dropped: { namesakes: number; posts: number };
+  let [namesakes, posts] = [0, 0];
   // Every turn but the last takes somebody out of what was read, so the turns end.
   do {
     choice = chooseHomes(places, read, listed, held, unknown);
     await asking.about(choice.chosen);
-    dropped = dropNamesakes(choice.chosen, asking.acts, read);
-    namesakes += dropped;
-  } while (dropped > 0);
+    dropped = dropStrangers(choice.chosen, asking, read);
+    namesakes += dropped.namesakes;
+    posts += dropped.posts;
+  } while (dropped.namesakes + dropped.posts > 0);
   const { acts, who, why } = asking;
-  return { ...withoutUnchecked(choice, held, acts), acts, who, namesakes, why };
+  return { ...withoutUnchecked(choice, held, acts), acts, who, namesakes, posts, why };
 }

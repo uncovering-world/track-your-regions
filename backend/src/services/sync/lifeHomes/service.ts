@@ -191,7 +191,7 @@ async function fetchHomes(state: RunState, progress: SyncProgress): Promise<Fetc
   // What the subset does not hold it says nothing about: such a house stands.
   for (const { externalId } of gone) held.delete(externalId);
   const places = await candidateHomes(listed, held, run);
-  const { chosen, standing, waiting, articles, noArticle, unknown, namesakes, acts, who, actsUnread, why: unreadWhy } = await readAndChoose(places, listed, held, run);
+  const { chosen, standing, waiting, articles, noArticle, unknown, namesakes, posts, acts, who, actsUnread, why: unreadWhy } = await readAndChoose(places, listed, held, run);
   if (progress.cancel) throw new Error('Sync cancelled');
   state.acts = acts;
   state.who = who;
@@ -201,7 +201,7 @@ async function fetchHomes(state: RunState, progress: SyncProgress): Promise<Fetc
   state.stored = await readStoredCredits(LIFE_HOMES_SOURCE_ID);
   state.credits = await creditsForRun(items.map(({ facts }) => facts.imageUrl), progress);
   progress.lifeHomes = {
-    articles, standing: standing.length, waiting, noArticle, unknown: unknown.size, why: unreadWhy, actsUnread, namesakes,
+    articles, standing: standing.length, waiting, noArticle, unknown: unknown.size, why: unreadWhy, actsUnread, namesakes, posts,
     studied: homes.length - items.length,
     calls: run.spend.calls, usd: usdOfTokens(run.spend.inputTokens), limitUsd: run.spend.mostUsd,
   };
