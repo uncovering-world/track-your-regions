@@ -372,7 +372,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0290](0290-a-famous-persons-place-says-who-they-were-in-wikidatas-words.md) | A famous person's place says who they were, in Wikidata's words | Accepted | 2026-12-22 |
 | [0291](0291-the-catalogue-answers-two-places-to-a-near-pair-jev-is-sure-of-standing-apart.md) | The catalogue answers *two places* to a near pair Jev is sure of, standing apart | Accepted | 2026-12-22 |
 | [0292](0292-the-land-is-divided-three-ways-and-each-division-has-one-name.md) | The land is divided three ways, and each division has one name | Accepted | 2026-12-22 |
-| [0293](0293-a-famous-persons-place-is-found-by-their-life-or-by-the-house-that-keeps-it.md) | A famous person's place is found by their life, or by the house that keeps it | Accepted — decisions 3 and 6 narrowed by [0299](0299-an-article-about-a-house-is-read-once-for-everybody-it-names.md), decision 4 by [0300](0300-an-article-about-a-house-is-read-from-wikimedias-weekly-search-index.md), decisions 2 and 3 by [0317](0317-a-house-is-given-to-a-person-only-where-its-article-means-them-and-no-namesake.md) | 2026-12-22 |
+| [0293](0293-a-famous-persons-place-is-found-by-their-life-or-by-the-house-that-keeps-it.md) | A famous person's place is found by their life, or by the house that keeps it | Accepted — decisions 3 and 6 narrowed by [0299](0299-an-article-about-a-house-is-read-once-for-everybody-it-names.md), decision 4 by [0300](0300-an-article-about-a-house-is-read-from-wikimedias-weekly-search-index.md), decisions 2 and 3 by [0317](0317-a-house-is-given-to-a-person-only-where-its-article-means-them-and-no-namesake.md), decision 3 by [0327](0327-a-house-tells-of-a-life-and-not-of-a-post.md) | 2026-12-22 |
 | [0294](0294-a-photo-says-what-a-marker-without-words-marks-and-a-place-of-study-alone-is-out.md) | A photo says what a marker without words marks, and a place of study alone is out | Accepted — decision 5 narrowed by [0300](0300-an-article-about-a-house-is-read-from-wikimedias-weekly-search-index.md) | 2026-12-23 |
 | [0295](0295-a-monuments-line-is-checked-against-its-article-and-one-refusal-drops-the-models-own-pick.md) | A monument's line is checked against its article, and one refusal drops the models' own pick | Accepted | 2026-12-22 |
 | [0296](0296-a-route-reads-its-own-body-and-a-requests-reads-have-a-time-limit.md) | A route reads its own body, and a request's reads have a time limit | Accepted | 2026-12-22 |
@@ -400,6 +400,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0323](0323-a-world-view-whose-regions-changed-is-placed-again-once-its-outlines-stand.md) | A world view whose regions changed is placed again once its outlines stand | Accepted | 2026-12-24 |
 | [0325](0325-an-outline-is-judged-just-before-the-next-one-replaces-it.md) | An outline is judged just before the next one replaces it | Accepted — decision 2 narrowed by [0326](0326-the-coarsest-outline-is-made-at-25-km.md) | 2026-12-25 |
 | [0326](0326-the-coarsest-outline-is-made-at-25-km.md) | The coarsest outline is made at 25 km | Accepted | 2026-12-25 |
+| [0327](0327-a-house-tells-of-a-life-and-not-of-a-post.md) | A house tells of a life, and not of a post | Accepted | 2026-12-26 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR

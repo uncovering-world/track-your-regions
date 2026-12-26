@@ -4,13 +4,14 @@
  * the preview of 2026-12-24; the openings are cut short.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { LifeAct } from '@tyr/shared/commemorates';
 import type { ListedPerson } from '../../famousPeople/people.js';
 import { askJevChoices, JEV_MODEL, jevConfigured, type JevChoiceAsked } from '../../jev/jevClient.js';
 import { runSpend, type RunSpend } from '../../jev/jevSpend.js';
 import type { UnreadWhy } from '../../jev/askPairs.js';
 import type { WhoTheyWere } from '../places/whoTheyWere.js';
 import type { ArticleLives, HomePlace } from './choice.js';
-import { chooseCheckedHomes } from './namesakes.js';
+import { byTheirPost, chooseCheckedHomes } from './namesakes.js';
 import type { AskedHomeActs, HomeReadingStore } from './readingStore.js';
 
 vi.mock('../../jev/jevClient.js', async importOriginal => ({
@@ -139,6 +140,49 @@ describe('a namesake at a house (ADR-0317)', () => {
   it('believes no answer less sure than the bar', async () => {
     vi.mocked(askJevChoices).mockImplementation(answering(0.59));
     expect((await choose([place('Kensington')], [says('Kensington', [PRINCE, 'Prince'])])).whose).toEqual({ Kensington: ['Prince'] });
+  });
+});
+
+describe('somebody there for a post alone', () => {
+  const at = (name: string, acts: LifeAct[], description: string | null, title: string, more: { list?: 'local'; likely?: boolean } = {}) =>
+    byTheirPost({ name, list: more.list ?? null }, { acts, likely: more.likely ?? false }, description, [title]);
+
+  it('is a museum\'s director, and a governor in the mansion', () => {
+    expect(at('Bill Lacy', ['worked'], 'American political consultant', 'Robert J. Dole Institute of Politics')).toBe(true);
+    expect(at('Monika Sommer-Sieghart', ['worked'], null, 'Haus der Geschichte Österreich')).toBe(true);
+    expect(at('Kay Ivey', ['lived'], 'Governor of Alabama since 2017', 'Alabama Governor\'s Mansion')).toBe(true);
+  });
+
+  it('is nobody for a name inside another word, an art practised since a year, or a century they may still live in', () => {
+    expect(at('Ann Demeester', ['worked'], 'Belgian museum director', 'Historisches Museum Hannover')).toBe(true);
+    expect(at('A Painter', ['lived'], 'painter active since 1960', 'Some House')).toBe(false);
+    expect(at('A Curator', ['worked'], '21st-century British curator', 'Some Museum')).toBe(true);
+  });
+
+  it('is nobody whose life is over, who lived there, whose name the house bears, or who is on a list', () => {
+    expect(at('Giovanni Battista Tiepolo', ['worked'], 'Italian painter (1696–1770)', 'Würzburg Residence')).toBe(false);
+    expect(at('Juan Pablos', ['worked'], '16th century Italian printer active in Mexico City', 'House of the First Print Shop')).toBe(false);
+    expect(at('Donald Dewar', ['lived'], 'Scottish politician', 'Bute House')).toBe(false);
+    expect(at('John Palmer Parker', ['worked'], 'American rancher', 'Parker Ranch')).toBe(false);
+    expect(at('Jacques Le Ber', ['worked'], 'French merchant', 'LeBer-LeMoyne House')).toBe(false);
+    expect(at('Ann Demeester', ['worked'], null, 'De Appel', { list: 'local' })).toBe(false);
+  });
+
+  it('is not known by an act that is only the likeliest', () => {
+    expect(at('Kamma Rahbek', ['worked'], 'Danish salon holder', 'Bakkehuset', { likely: true })).toBe(false);
+  });
+
+  it('leaves the house to the others, and no home where there are none', async () => {
+    vi.mocked(askJevChoices).mockImplementation(async (state, questions) => {
+      const { answers, ...rest } = await answering()(state, questions);
+      const did = (choice: string) => ({ choice, confidence: 0.9, probabilities: {} });
+      return { answers: state.person === 'A Director' ? { ...answers, lived: did('no'), worked: did('yes') } : answers, ...rest };
+    });
+    const director: [string, string] = ['Q1', 'A Director'];
+    const { whose, posts, namesakes } = await choose([place('Sanssouci'), place('Clarence')],
+      [says('Sanssouci', director, [FREDERICK_WILLIAM_IV, 'Frederick William IV']), says('Clarence', director)]);
+    expect(whose).toEqual({ Sanssouci: ['Frederick William IV'] });
+    expect({ posts, namesakes }).toEqual({ posts: 2, namesakes: 0 });
   });
 });
 

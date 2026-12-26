@@ -217,6 +217,8 @@ export interface LifeHomesTally {
   waiting: number;
   /** How many times a person was refused a house whose article means somebody else of their name (ADR-0317). */
   namesakes: number;
+  /** How many times somebody on no list was refused a house, as there for a post alone: a museum's director (ADR-0327). */
+  posts: number;
   /** Houses left out because the person only studied there (ADR-0294). */
   studied: number;
   /** New places whose article the copy does not hold, left for a build of it that does. */

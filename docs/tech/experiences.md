@@ -7092,9 +7092,12 @@ held for such a person stands.
 text and a yes/no question for each person it names (`services/jev/homeQuestion.ts`): were they born here, or did
 they live, study, work or die in this very building? The text and the names go in as data. The people
 asked about are the listed ones the text names (`named.ts`), and, at a place of three or more Wikipedias,
-those the article links besides: fifteen at most, the listed first, each in the order the text names them.
+those the article links besides: forty at most (`PEOPLE_AN_ARTICLE`), the listed first, each in the order the text
+names them. A listed person counts as one where the text names them only by the link: Sizergh Castle's article writes
+"Katherine Parr". Whoever may not be asked about takes nobody's place among the forty.
 A name of one word that only stands inside another's is not asked about: Iqbal Manzil is Muhammad Iqbal's
-birthplace and not Muhammad's. Nor is a relative (`withoutRelatives`): somebody the article links and the text
+birthplace and not Muhammad's. The small words of a longer name do not count, so "Mary, mother of Jesus" does not
+take "the birthplace of Jesus" from him. Nor is a relative (`withoutRelatives`): somebody the article links and the text
 holds by a surname alone, where it names another person of that surname. Finca Vigía's article links a dozen
 Hemingways, and Ernest is asked about. A listed person is found by their name in the article's
 language, so "Юрия Алексеевича Гагарина" is Yuri Gagarin, and by a surname alone never: a street named
@@ -7139,9 +7142,18 @@ over the kept answer, so moving it asks nothing again.
 
 The closing line says how many times an article meant somebody else.
 
+**Nobody is there for a post alone** (`byTheirPost` in `namesakes.ts`,
+[ADR-0327](../decisions/0327-a-house-tells-of-a-life-and-not-of-a-post.md)). An article about a museum names its director, and
+one about a governor's mansion the governor. Somebody on no list, whom only the article brings, is left out where
+Wikidata's words say they hold an office now ("Governor of Alabama since 2017"), or where all they did was work there and
+the words do not say that they have died. A house that bears their name stays theirs: Parker Ranch. The house then goes
+to the others as it does after a namesake, and the closing line says how many times somebody was left out so.
+
 **What they did there** (`readHomeActs`, `services/jev/homeActsQuestion.ts`) is the markers' question asked
 in the same call: the five acts, and the first and last year among those the text
-writes. It asks of nothing near, since the place is the house. An act a person's statement names counts
+writes. An act counts at 0.6 or more. Where none is that sure, the likeliest counts from a probability of 0.4 on
+(`LIKELY_ACT_AT`), since the article is read already as part of their life: "built for businessman Darwin D. Martin"
+is a likely *lived*. The bar is laid over the kept answers, so moving it asks nothing again. It asks of nothing near, since the place is the house. An act a person's statement names counts
 too. The answers are rows of `workbench.life_home_act_readings`. A house where the people only studied is left
 out as a marker is (`withoutStudies`, ADR-0294 decision 6), unless it is the museum of one of them
 (`isTheirMuseum`): a museum by its class with a word of their name in an article's title. The closing line counts those left out.

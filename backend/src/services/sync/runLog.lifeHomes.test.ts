@@ -3,7 +3,7 @@ import { lifeHomesSentence } from './runLog.js';
 import type { LifeHomesTally } from './types.js';
 
 const READ: LifeHomesTally = {
-  articles: 11000, standing: 0, waiting: 0, namesakes: 0, studied: 0, noArticle: 0, unknown: 0, why: null, actsUnread: 0, calls: 0, usd: 0, limitUsd: 0.5,
+  articles: 11000, standing: 0, waiting: 0, namesakes: 0, posts: 0, studied: 0, noArticle: 0, unknown: 0, why: null, actsUnread: 0, calls: 0, usd: 0, limitUsd: 0.5,
 };
 const NOTHING_ASKED = '. Jev was asked nothing';
 
@@ -31,6 +31,11 @@ describe('the closing line on the houses of famous people (ADR-0293)', () => {
   it('says how often an article meant a namesake (ADR-0317)', () => {
     expect(lifeHomesSentence({ ...READ, namesakes: 85 })).toContain(". Times an article meant somebody else of a person's name: 85");
     expect(lifeHomesSentence(READ)).not.toContain('somebody else');
+  });
+
+  it('says how often somebody was left out as there for a post alone (ADR-0327)', () => {
+    expect(lifeHomesSentence({ ...READ, posts: 22 })).toContain('. Times somebody on no list was left out, as there for a post alone: 22');
+    expect(lifeHomesSentence(READ)).not.toContain('post');
   });
 
   it('says how many calls the run made, what they cost, and that it stopped at its own limit', () => {
