@@ -15,6 +15,7 @@
 
 import type { LayerProps } from 'react-map-gl/maplibre';
 import type { ExpressionSpecification } from 'maplibre-gl';
+import { MAP } from '../../theme/tokens';
 import {
   SCENE_SOURCES, EMPTY_FC,
   sceneMarkerLayer, sceneSplitMarkerLayer,
@@ -40,6 +41,8 @@ type SymbolLayerProps = Extract<LayerProps, { type: 'symbol' }>;
 
 export const SOURCE_MARKERS = SCENE_SOURCES.markers;
 const LAYER_HEAT = 'exp-heatmap';
+/** The heat's own points: every place of the region, also one the list has no row for (`heatFeatures`). */
+export const SOURCE_HEAT = 'exp-heat';
 /**
  * Below this, density; from it, individual markers.
  *
@@ -100,80 +103,78 @@ export function buildExtentData(
 
 // ── Layer style definitions ──
 
-/** The heat's ramp from the density's edge to its thickest, one stop at 0, 0.15, 0.35, 0.55, 0.75 and 1. */
-const heat = (...stops: string[]) => ['interpolate', ['linear'], ['heatmap-density'],
-  ...stops.flatMap((colour, i) => [[0, 0.15, 0.35, 0.55, 0.75, 1][i], colour])] as unknown as ExpressionSpecification;
+/**
+ * The density's steps, in places standing on one spot: a colour starts where
+ * the heat is as strong as this many would make it. Each step is twice the one
+ * before, so a lone chapel, a town and Rome stand on different steps, which an
+ * even ramp cannot do: it gives most of its colours to the densest city.
+ */
+const HEAT_STEPS = [0.8, 2, 4, 8, 16, 32] as const;
+const HEAT_FULL = HEAT_STEPS[HEAT_STEPS.length - 1];
+
+/** The most one point of weight 1 adds to the heat at intensity 1: the top of MapLibre's kernel. */
+const KERNEL_TOP = 0.3989422804014327;
+
+const steps = (colours: readonly string[]) => ['step', ['heatmap-density'], 'rgba(0, 0, 0, 0)',
+  // A little under its own density, so that a rounding of the texture does not take the last step away.
+  ...colours.flatMap((colour, i) => [(HEAT_STEPS[i] / HEAT_FULL) * 0.97, colour])] as unknown as ExpressionSpecification;
+
+const HEAT = { light: steps(MAP.light.heat), dark: steps(MAP.dark.heat) };
+
+/** As many places as may be counted in full on the map of the whole world, before their heats run together. */
+const FULL_FROM_AFAR = 1250;
 
 /**
- * One blue, faint to strong (ADR-0314): its lightness runs the whole way, so the
- * ramp says "much more here than there" and the green of a visited region still
- * reads beside it. On the dark ground it runs the other way, since there the
- * strong end is the light one. Zero stays fully transparent; lifting it would
- * tint the ocean.
+ * How strongly a place counts. From zoom 3.6 a step means what `HEAT_STEPS`
+ * says. Farther out a pixel holds four times the ground a level, so a place is
+ * thinned, or a whole continent stands on the last step. How far it is thinned
+ * goes by how many places the heat holds: counted as every kind at once is,
+ * the world's art museums left an empty map.
  */
-const HEAT = {
-  light: heat('rgba(143, 176, 192, 0)', 'rgba(143, 176, 192, 0.55)', 'rgba(111, 152, 173, 0.72)',
-    'rgba(79, 127, 153, 0.82)', 'rgba(49, 97, 125, 0.88)', 'rgba(31, 74, 99, 0.94)'),
-  dark: heat('rgba(51, 80, 95, 0)', 'rgba(51, 80, 95, 0.55)', 'rgba(74, 112, 132, 0.72)',
-    'rgba(108, 156, 181, 0.8)', 'rgba(156, 197, 216, 0.86)', 'rgba(230, 243, 248, 0.92)'),
-};
+const heatIntensity = (places: number) => ['interpolate', ['exponential', 2], ['zoom'],
+  0, Math.min(1, FULL_FROM_AFAR / Math.max(places, 1)) / (HEAT_FULL * KERNEL_TOP),
+  3.6, 1 / (HEAT_FULL * KERNEL_TOP)] as unknown as ExpressionSpecification;
 
-/** A layer as the theme draws it: the heat takes its ramp for the ground, and every other layer reads on both. */
-export function onGround<T extends LayerProps>(layer: T, mode: keyof typeof HEAT): T {
-  return layer.type === 'heatmap' ? { ...layer, paint: { ...layer.paint, 'heatmap-color': HEAT[mode] } } : layer;
+/** A heat's points, counted in places: `w` is a point's share of one, or as many as its cell stands for. */
+export const placesInHeat = ({ features }: GeoJSON.FeatureCollection) =>
+  Math.round(features.reduce((sum, { properties }) => sum + ((properties?.w as number | undefined) ?? 1), 0));
+
+/** A layer as the theme draws it: the heat takes its steps for the ground and its strength from the places it holds, and every other layer reads on both. */
+export function onGround<T extends LayerProps>(layer: T, mode: keyof typeof HEAT, places: number): T {
+  return layer.type === 'heatmap'
+    ? { ...layer, paint: { ...layer.paint, 'heatmap-color': HEAT[mode], 'heatmap-intensity': heatIntensity(places) } }
+    : layer;
 }
 
 /**
- * Density instead of counts at overview zoom.
+ * Where places are dense, at overview zoom, in steps with an edge between them,
+ * as an atlas prints how many people live where: Paris, Vienna and Rome are
+ * seen for themselves, and so is the empty land between them. A smooth blur
+ * over the same points was one stain from Spain to Poland (#3658).
  *
  * Replaces clustering rather than sitting beside it: a clustered source cannot
  * drive a heatmap, because MapLibre substitutes aggregates for the points and
- * the heat would be computed from cluster centroids. With `cluster` off, the
- * one source serves both this and the individual markers above the threshold.
+ * the heat would be computed from cluster centroids.
  */
 export const heatmapLayer: HeatmapLayerProps = {
   id: LAYER_HEAT,
   type: 'heatmap',
-  source: SOURCE_MARKERS,
+  source: SOURCE_HEAT,
   maxzoom: HEATMAP_MAX_ZOOM,
   paint: {
-    'heatmap-weight': 1,
-    // The radius stays flat on purpose. It is in screen pixels, so zooming in
-    // spreads the points across more of the screen while the blur stays the same
-    // size — which is what makes a blob resolve into the finer structure inside
-    // it. Growing the radius with zoom cancels exactly that, and the map then
-    // shows the same clumps at every level.
-    'heatmap-radius': 16,
-    // Intensity is the one that has to move, and it is the ruler that can: it
-    // scales density before the colour ramp reads it, so it changes what the
-    // ramp sees without touching the spatial scale the radius sets.
-    //
-    // It runs WELL below one on the overview on purpose, and the number is set
-    // by a specific question: what should a single lone point look like?
-    //
-    // At one, the answer was "the same as Rome". A lone marker peaks near the
-    // top of the ramp all by itself, so Kazan with one site and Rome with twenty
-    // both came out the hottest colour — the ramp was saturated before points
-    // ever began to accumulate, and no palette can separate "dense" from
-    // "denser" when every one of those pixels asks it for the same value. That
-    // is also what made Europe read as one blob. Held down here, a lone point
-    // lands in the lower third — visible, clearly cold — and the hot end is left
-    // to places where points genuinely pile up.
-    //
-    // The climb is late for the opposite reason. Each zoom level doubles the
-    // on-screen distance between points, so a fixed radius covers roughly a
-    // quarter as many and density falls about fourfold per level, which would
-    // fade the layer out on the way in. The gain arrives where that
-    // loss does, past zoom 3, rather than on the overview where it only floods.
-    'heatmap-intensity': ['interpolate', ['linear'], ['zoom'],
-      0, 0.22, 3, 0.4, HEATMAP_MAX_ZOOM, 3],
+    // A part of a place weighs its share of it (`heatFeatures`), an overview
+    // point as many places as its cell stands for (#3100), a pin one.
+    'heatmap-weight': ['coalesce', ['get', 'w'], 1],
+    // In screen pixels. It grows slower than the ground does, so a spot splits
+    // into what it is made of on the way in.
+    'heatmap-radius': ['interpolate', ['exponential', 1.35], ['zoom'], 1, 10, 3.6, 21, HEATMAP_MAX_ZOOM, 33],
+    'heatmap-intensity': heatIntensity(1),
     'heatmap-color': HEAT.light,
     // Fades out across the same band the markers fade in over, so the two cross
-    // rather than hand over at a line. Held at full strength until that band
-    // starts: spread across a whole level, the fade itself read as the layer
-    // dying before anything replaced it.
+    // rather than hand over at a line. Never quite solid: the street tiles'
+    // names are under it.
     'heatmap-opacity': ['interpolate', ['linear'], ['zoom'],
-      0, 0.85, MARKER_FADE_START, 0.85, HEATMAP_MAX_ZOOM, 0],
+      0, 0.78, MARKER_FADE_START, 0.78, HEATMAP_MAX_ZOOM, 0],
   },
 };
 

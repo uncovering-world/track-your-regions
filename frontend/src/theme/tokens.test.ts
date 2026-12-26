@@ -46,4 +46,9 @@ describe.each(['light', 'dark'] as const)('on the %s map', (mode) => {
       expect([mark, getContrastRatio(mark, MAP[mode].land) >= 3]).toEqual([mark, true]);
     }
   });
+
+  it('each step of the heat stands farther from the ground than the one before', () => {
+    const ratios = MAP[mode].heat.map(step => getContrastRatio(step, MAP[mode].land));
+    expect([...ratios].sort((a, b) => a - b)).toEqual(ratios);
+  });
 });

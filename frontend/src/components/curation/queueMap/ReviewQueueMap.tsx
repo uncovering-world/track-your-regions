@@ -43,6 +43,7 @@ import { frameGeoJson, smartFitBounds } from '../../../utils/mapUtils';
 import { pointInView } from '../../../utils/viewBounds';
 import { plural } from '../../../utils/plural';
 import { GuardedMap } from '../../shared/GuardedMap';
+import { onGround } from '../../experienceMarkers/layers';
 import {
   legendKinds, placeOfRow, queueMarkers, questionColor, questionCount, questionRow, questionWord, selectedMarker,
   spreadOf, stepLine, type MapStep,
@@ -249,7 +250,7 @@ export function ReviewQueueMap({
               full one does (`maplibre-patterns.md` § A layer in the style costs what the viewport costs). */}
           {markers.features.length > 0 && (
             <Source id={SOURCE_QUESTIONS} type="geojson" data={markers}>
-              <Layer {...questionHeatLayer} />
+              <Layer {...onGround(questionHeatLayer, 'light', markers.features.length)} />
               <Layer {...questionPinLayer} />
               <Layer {...questionBadgeBgLayer} />
               <Layer {...questionBadgeTextLayer} />

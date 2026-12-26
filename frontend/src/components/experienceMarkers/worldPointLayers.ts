@@ -7,20 +7,17 @@
  * radius and its cross-fade with the heat.
  * Two point layers on one map that disagreed about any of those would read as
  * two different things being shown. What this file changes is only what has to
- * change when the features come from the catalogue's own endpoint:
- *
- * - the **colour**, which the region layer is handed as a property per marker
- *   and this one derives from the kind and the type (`kindColorExpression`,
- *   generated from the one palette — #814);
- * - the **intensity** of the heat, which is the one number a world of points
- *   cannot share with a region's.
+ * change when the features come from the catalogue's own endpoint: the
+ * **colour** of a pin, which the region layer is handed as a property per marker
+ * and this one derives from the kind and the type (`kindColorExpression`,
+ * generated from the one palette — #814).
  */
 
 import type { LayerProps } from 'react-map-gl/maplibre';
 import type { CircleLayerSpecification } from 'maplibre-gl';
 import type { WorldPointKinds, WorldPointsResponse } from '../../api/worldPoints';
 import {
-  HEATMAP_MAX_ZOOM, heatmapLayer, hoverGlowLayer, hoverRingLayer, markerLayer, markerSplitLayer,
+  heatmapLayer, hoverGlowLayer, hoverRingLayer, markerLayer, markerSplitLayer,
 } from './layers';
 import { splitPinIconFor } from './scene';
 import { experienceColor, kindColorExpression } from '../../utils/kindColors';
@@ -74,41 +71,8 @@ export const WORLD_MARKER_LAYERS = [LAYER_WORLD_MARKERS, LAYER_WORLD_SPLIT, LAYE
 /** What a layer of this source needs beyond the region layer's own definition. */
 const onSource = { source: SOURCE_WORLD_POINTS };
 
-/**
- * The heat, with one number of its own: how hard the ramp is driven.
- *
- * The radius, the palette and the cross-fade are the region layer's, and every
- * reason written beside them there holds here. The **intensity** cannot be,
- * because the two layers are looking at different amounts of world. A region's
- * map is zoomed to that region; this one holds the whole catalogue on one
- * screen — tens of thousands of places (21 081 on 2026-12-17) — and at the region
- * layer's overview value Europe came out as a single flat amber mass from
- * Ireland to the Caucasus, which is the exact failure the note on
- * `heatmap-intensity` next door describes: saturated density cannot be
- * separated by any palette, because every such pixel asks the ramp for the same
- * value.
- *
- * So the overview is driven softer by the factor the density is over by: the
- * values below zoom 5 are set for 21 081 places read as weighted cells (the
- * development catalogue on 2026-12-17, #3100), 2.5 times softer than for the
- * 8 842 places of September 2026, the growth of the catalogue between the two.
- * Looked at on the development catalogue: Italy, the Rhine and eastern Spain
- * each stand apart at zoom 1 and 3. The climb back arrives where the markers do — by the time the heat is fading out at zoom 5 the two
- * layers are drawing the same thing again, and the numbers there have to agree
- * for the fade to look like one handover.
- */
-export const worldHeatmapLayer: LayerProps = {
-  ...heatmapLayer,
-  id: LAYER_WORLD_HEAT,
-  ...onSource,
-  paint: {
-    ...heatmapLayer.paint,
-    // An overview point is a cell of places, weighed by how many (#3100); a pin is one.
-    'heatmap-weight': ['coalesce', ['get', 'w'], 1],
-    'heatmap-intensity': ['interpolate', ['linear'], ['zoom'],
-      0, 0.005, 2, 0.02, 3, 0.06, 4, 0.24, HEATMAP_MAX_ZOOM, 3],
-  },
-};
+/** The heat of the whole catalogue, the region layer's own: a step means as many places on either map. */
+export const worldHeatmapLayer: LayerProps = { ...heatmapLayer, id: LAYER_WORLD_HEAT, ...onSource };
 
 /**
  * A pin's colours, read off its kind rather than off a `color` property: a disc,

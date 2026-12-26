@@ -7,6 +7,7 @@
  * the first screen cannot use is work the map's budgets pay for.
  */
 
+import { MAP } from '../../theme/tokens';
 import { describe, it, expect } from 'vitest';
 import {
   SOURCE_WORLD_POINTS, WORLD_MARKER_LAYERS,
@@ -16,7 +17,7 @@ import {
 } from './worldPointLayers';
 import {
   MARKER_FADE_START,
-  heatmapLayer, markerLayer, markerSplitLayer, onGround,
+  heatmapLayer, markerLayer, markerSplitLayer, onGround, placesInHeat,
 } from './layers';
 import { splitPinIcon } from './scene';
 import { experienceColor } from '../../utils/kindColors';
@@ -31,18 +32,8 @@ import { experienceColor } from '../../utils/kindColors';
 const asRecord = (layer: unknown) => layer as Record<string, unknown>;
 
 describe('the world layer borrows the region layer\'s paint', () => {
-  it('keeps the heat\'s radius and palette, changing only how hard the ramp is driven and what a point weighs', () => {
-    // The two layers hold different amounts of world, so the intensity cannot
-    // be shared, and an overview point is a cell of places (#3100); everything
-    // else must be, or the handover at the fade band reads as two different
-    // things being shown.
-    const shared = asRecord(asRecord(heatmapLayer).paint);
-    const world = asRecord(asRecord(worldHeatmapLayer).paint);
-    for (const property of Object.keys(shared)) {
-      if (property === 'heatmap-intensity' || property === 'heatmap-weight') continue;
-      expect(world[property]).toEqual(shared[property]);
-    }
-    expect(world['heatmap-intensity']).not.toEqual(shared['heatmap-intensity']);
+  it('draws the region layer\'s heat, so a step means as many places on either map', () => {
+    expect(asRecord(worldHeatmapLayer).paint).toEqual(asRecord(heatmapLayer).paint);
   });
 
   it('keeps the marker\'s radius and fade, changing only the colours it has to derive', () => {
@@ -58,15 +49,32 @@ describe('the world layer borrows the region layer\'s paint', () => {
     expect(JSON.stringify(world['circle-stroke-color'])).toContain('"approximate"');
   });
 
-  it('turns the heat over on the dark ground, where its strong end is the light one', () => {
-    const strongest = (mode: 'light' | 'dark') => {
-      const ramp = asRecord(asRecord(onGround(worldHeatmapLayer, mode)).paint)['heatmap-color'] as string[];
-      return Number(/rgba\((\d+)/.exec(ramp[ramp.length - 1])![1]);
-    };
-    expect(strongest('dark')).toBeGreaterThan(200);
-    expect(strongest('light')).toBeLessThan(60);
+  it('takes the heat\'s steps from the ground it is drawn on', () => {
+    for (const mode of ['light', 'dark'] as const) {
+      const ramp = asRecord(asRecord(onGround(worldHeatmapLayer, mode, 1)).paint)['heatmap-color'] as unknown[];
+      // ['step', density, nothing, then a bound and its colour for each step]
+      expect(ramp.filter((_, at) => at > 3 && at % 2 === 0)).toEqual(MAP[mode].heat);
+      const bounds = ramp.filter((_, at) => at >= 3 && at % 2 === 1) as number[];
+      expect([...bounds].sort((a, b) => a - b)).toEqual(bounds);
+      expect(bounds[0]).toBeGreaterThan(0);
+      expect(bounds.at(-1)).toBeLessThan(1);
+    }
     // Every other layer reads on both grounds, and is handed back as it is.
-    expect(onGround(worldMarkerLayer, 'dark')).toBe(worldMarkerLayer);
+    expect(onGround(worldMarkerLayer, 'dark', 1)).toBe(worldMarkerLayer);
+  });
+
+  it('counts each of a few places in full from afar, and thins them where there are many', () => {
+    const intensity = (places: number) => asRecord(asRecord(onGround(worldHeatmapLayer, 'light', places)).paint)['heatmap-intensity'] as number[];
+    const [artMuseums, everyKind] = [intensity(98), intensity(21_081)];
+    // [interpolate, curve, zoom, 0, on the whole world, 3.6, from there in]
+    expect(artMuseums[4]).toBe(artMuseums[6]);
+    expect(everyKind[4]).toBeLessThan(everyKind[6] / 10);
+    expect(everyKind[6]).toBe(artMuseums[6]);
+  });
+
+  it('counts a heat in places: a part its share, a cell as many as it holds, a pin one', () => {
+    const point = (w?: number) => ({ type: 'Feature', properties: w === undefined ? {} : { w }, geometry: { type: 'Point', coordinates: [0, 0] } }) as GeoJSON.Feature;
+    expect(placesInHeat({ type: 'FeatureCollection', features: [point(0.5), point(0.5), point(12), point()] })).toBe(14);
   });
 
   it('keeps the cross-fade zooms, so the heat and the pins hand over together', () => {
@@ -173,7 +181,7 @@ describe('worldLayersFor', () => {
     expect(ids({ detail: 'overview', truncated: true })).toEqual([heat]);
   });
 
-  it('weighs a point by the places its cell holds, and a pin as one (#3100)', () => {
+  it('weighs a point by the places its cell stands for, and a pin as one (#3100)', () => {
     expect(asRecord(worldHeatmapLayer).paint).toMatchObject({ 'heatmap-weight': ['coalesce', ['get', 'w'], 1] });
   });
 

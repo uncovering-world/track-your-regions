@@ -126,12 +126,16 @@ export interface MapTokens {
   ink: string;
   /** Every other region's edge and faint fill. */
   border: string;
+  /** Where places are dense, from few to many: madder, which neither a visit nor the sea is drawn in. */
+  heat: readonly [string, string, string, string, string, string];
 }
 
 /** The colours of the region layers, over the street tiles as `CALM_MAP_STYLES` draws them in each theme. */
 export const MAP: Record<'light' | 'dark', MapTokens> = {
-  light: { land: '#f2f0e9', been: '#2b8550', ink: '#20241f', border: '#8a887c' },
-  dark: { land: '#16242e', been: '#7cc48a', ink: '#f0ede2', border: '#7b8890' },
+  light: { land: '#f2f0e9', been: '#2b8550', ink: '#20241f', border: '#8a887c',
+    heat: ['#eadbb9', '#e5c8a3', '#dbaf8b', '#cb9274', '#b6715c', '#964c44'] },
+  dark: { land: '#16242e', been: '#7cc48a', ink: '#f0ede2', border: '#7b8890',
+    heat: ['#3f4239', '#544a3b', '#6f563f', '#8f6846', '#b48152', '#dba567'] },
 };
 
 /**
