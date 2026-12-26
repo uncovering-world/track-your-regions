@@ -1396,10 +1396,11 @@ not on the code. Two pictures side by side for a curator passed every spec while
 heights: nobody had looked at a panorama beside an upright photograph (#3653).
 
 1. **Before the code, where a look is still to be chosen** (a new screen, a new kind of element): start from
-   what the project has, and only then from the skill `frontend-design`. The look is decided: ADR-0314 and
-   ADR-0324, the tokens in `frontend/src/theme/tokens.ts`, and the shared components
-   (`docs/tech/shared-frontend-patterns.md`). Give them to the skill as its brief, since without one it
-   invents a palette and typefaces. A change to a screen that keeps its look skips this step.
+   what the project has, and only then from the skill `frontend-design`. The look is decided:
+   [design-system.md](design-system.md) says how a screen is built, from its colours and spaces to when a
+   thing is a card and when a dialog, and names the component for each. Give that page to the skill as its
+   brief, since without one it invents a palette and typefaces. A change to a screen that keeps its look
+   skips this step.
 2. **Take pictures on awkward real data**, from the branch's server, and look at each one. This is the step
    that finds the most. Find in the development database the cases the change can meet: the longest name, a
    panorama beside an upright photograph, an empty field, no picture, one row and a hundred. Add a narrow
