@@ -1189,7 +1189,7 @@ each card.
 
 A list written onto the place is filed on the run's change set beside its other fields, the list
 the place held and the list written, so an object whose only write is a period reads as updated;
-a preview files the same without writing.
+a trial run files the same and takes the write back.
 
 **A place's past positions** (#2893, ADR-0217 decision 11, ADR-0225 decision 19). A place that
 was moved holds each site it stood at before as a period that says `sited`, with its point in
@@ -3169,7 +3169,7 @@ Common sync logic lives in shared utility files:
 - **`commonsCredits.ts`** — Who took a run's pictures (`creditsForRun()`), answered from `workbench.commons_credits` and asked of Commons only where nobody has asked yet or the answer is old (§ Picture credits)
 - **`places/articleOpenings.ts`** — The openings of articles a run reads to say what a place commemorates (`openingsOfRun()`), and to check it in plain words (`plainOpeningsOfRun()`), answered from `workbench.article_openings` and `workbench.article_plain_openings` and asked of Wikipedia only where nobody has asked yet or the answer is old
 - **`wikidataUtils.ts`** — SPARQL query execution with retry/backoff (`sparqlQuery()`), QID extraction, WKT point parsing, delay helper, and constants (endpoint URL, user agent, timeouts). Used by museum and landmark services.
-- **`experienceUpsert.ts`** — The object upsert with curated_fields-aware conflict handling (`upsertExperienceRecord()`): one transaction per object that locks the place first (`lockSourcedExperience`, in a statement of its own), decides the hold and the `before` snapshot in the statement after it — a statement's snapshot predates the lock it waits for, `db/locks.ts` — writes the place and — in the same statement — its membership in the kind the run's source fills (#822), then the decay and the pointer on the same connection. Its preview (`dryRun`) asks the hold rule of the same memberships with one unlocked `SELECT`. Also the run's picture rule (`withShowablePicture`, ADR-0043). Re-exported from `syncUtils.ts`, so every sync service keeps one import.
+- **`experienceUpsert.ts`** — The object upsert with curated_fields-aware conflict handling (`upsertExperienceRecord()`): one transaction per object that locks the place first (`lockSourcedExperience`, in a statement of its own), decides the hold and the `before` snapshot in the statement after it — a statement's snapshot predates the lock it waits for, `db/locks.ts` — writes the place and — in the same statement — its membership in the kind the run's source fills (#822), then the decay and the pointer on the same connection. A trial run (`dryRun`) makes the same write and takes it back (`runTransaction.ts`). Also the run's picture rule (`withShowablePicture`, ADR-0043). Re-exported from `syncUtils.ts`, so every sync service keeps one import.
 - **`syncUtils.ts`** — Sync log CRUD (`createSyncLog()`, `updateSyncLog()`), plus the progress a running run writes (`writeSyncLogProgress()`, which touches only a `running` row, so a write in flight at the close changes nothing), the startup sweep (`closeOrphanedSyncLogs()`) and the status endpoint's read of a source's newest run (`readLatestSyncLog()`, `lastLiveRunSql()` for its last live, closed one). Used by every sync service — `unescoSyncService`, `museumSyncService`, `landmarkSyncService`, `worshipSyncService` and Archaeology's `writer.ts`. It deletes nothing: the FK-ordered per-source cleanup that force sync used lived here and is gone with it. `recordComponentItemsReport()` writes a World Heritage run's account of its components (`component_items`).
 - **`componentLineWriter.ts`** — A World Heritage site's list lines as its records in World Heritage components, and the parts they make (`writeComponentLines()`, ADR-0198, ADR-0200): each line paired with the record it already has, the list's view written on the record, a new line a new part, a line the list no longer gives marked (§ A site's list lines). Returns what the write did, named as the list names it, the places whose coordinate it gave or moved, which the run then places, and the parts it created (`partsCreated`), which the run counts in its `created` and its closing line words beside the count: "174 created (parts of 85 sites)" (`recordItemOutcome`, `completionMessage`, #2652). The site's own row lists them among its added lines, so a part has no changeset row of its own. A line is paired with a record before a part is made, by its reference within the site first, so a part a kind offers, the Hildesheim Cathedral on its site's line 187bis-002, is the one the line finds again, and no second place is made beside it. `writeLineItems()` records each line's Wikidata item on its record (#1269). Lines read from Wikidata where the List gives a site none arrive unread whatever the source's gate (`LineArrival`, #3078), but for a line whose item a place readers are offered already claims.
 - **`partYears/`** — When each part of an extended World Heritage site joined (`datePartsOfExtendedSites()`, ADR-0322, § A site's list lines), over UNESCO's years (`decisionYears.ts`)
@@ -3607,7 +3607,7 @@ means the gate refused it. Whether the source holds the place's changes is read 
 which an `ON CONFLICT DO UPDATE` cannot read under the row lock — a subselect there reads the
 statement's snapshot — so the upsert locks the place first, in a statement of its own, answers
 `was_held` in the next statement beside the `before` snapshot, asks the gate with it, and binds it into the write
-(`(SELECT held FROM hold)`) for the membership's pointer; the preview asks the same expression in its own `SELECT`. `PLACE_HELD`
+(`(SELECT held FROM hold)`) for the membership's pointer. `PLACE_HELD`
 in `experienceUpsert.ts` is the rule's only home, and the diff takes the answer as a boolean
 rather than re-deriving anything. A row whose only differences were held is
 therefore `unchanged` (nothing about it changed) and its changeset row is `change_type = 'held'`.
@@ -3853,9 +3853,22 @@ refused the sweep is what a person has to look at (`computeFinalStatus`). The th
 (`runLog.ts`), so the row a failed run leaves keeps every one that was decided before the failure.
 
 **Dry runs** (`POST /sync/sources/:id/start` with `{"dryRun": true}`) walk the same path and
-write the log and changeset with `mode = 'preview'` (`'live'` otherwise), but touch no experiences, locations,
-treasures or images. Preview logs are excluded from every "latest run" query (`mode = 'live'`), so a preview
+write the log and changeset with `mode = 'preview'` (`'live'` otherwise), but leave no experiences, locations,
+treasures or images changed. Preview logs are excluded from every "latest run" query (`mode = 'live'`), so a preview
 cannot disturb provenance.
+
+A dry run **writes each place as the run does and takes the write back** (ADR-0020 decision 4, #3659):
+`inRunTransaction` (`services/sync/runTransaction.ts`) runs the same `writeUnderLock`, asks the constraints
+and triggers that wait for the commit (`SET CONSTRAINTS ALL IMMEDIATE`) and rolls back. A place the database
+refuses is therefore an error of the dry run with the reason the run would give.
+`upsertExperienceRecord` and `writeHeldHistory` both go through it, so every import of places does.
+
+- It takes the run's locks, one place at a time: a curator's write to that place and a pairing batch wait for it.
+- A place that is not there yet is answered with the id 0, and no place's ground is reported moved.
+- A sequence is not rolled back, so a dry run leaves gaps in the ids.
+- Each place is tried alone, on the catalogue as it stands: two new records of one run that would collide with
+  each other are met by the run only. What a run writes after a place is not tried: its works, a World Heritage
+  site's list lines and parts, a work's casts, a marker's address.
 
 **Filtered is not failed.** The museum query matches artworks on `wdt:P195`, so Wikidata
 answers with collections as entities — the Royal Collection, Collection Crozat — alongside

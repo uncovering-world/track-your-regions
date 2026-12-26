@@ -109,8 +109,8 @@ function withIds<Line extends { subjects: Array<{ item: string; statement?: stri
  * The statements the subjects were read from, in the one shape
  * `experience_subjects` holds: an early statement's id begins with a lower-case
  * `q`, as `q9036$74CD6F98…`, by which Nikola Tesla died at the New Yorker Hotel.
- * An id of no such shape fails the record here, so a preview, which writes no row
- * the table could refuse, counts it as the error the run would.
+ * An id of no such shape fails the record here: the table refuses it only on a line
+ * that is written, and one held for a curator is filed as a proposal, which no CHECK reads.
  */
 function withStatementIds(params: ExperienceUpsertParams): ExperienceUpsertParams {
   if (!params.subjects) return params;

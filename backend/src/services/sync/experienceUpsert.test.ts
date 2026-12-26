@@ -5,7 +5,7 @@
  * and what it looks like now. Since #822 it answers them under a lock it takes
  * first, in one transaction per object, and writes the place's membership in
  * the run's kind beside the place. These tests pin the shape of that answer,
- * the order of the statements, and the promise that a dry run writes nothing.
+ * the order of the statements, and the promise that a dry run keeps nothing.
  *
  * A mocked pool only pins the SQL's text; it never runs the query, so it cannot
  * prove the metadata merge actually behaves as claimed. That proof is at the
@@ -235,9 +235,6 @@ function membershipCteOf(sql: string): string {
 
 beforeEach(() => {
   mockedQuery.mockReset();
-  // What a preview reads after its row: what the place would show, and no other source of it.
-  mockedQuery.mockImplementation(async (sql: string, args: unknown[] = []) =>
-    ({ rows: ASKS_WHAT_WOULD_SHOW.test(sql) ? [shownAsBrought(args)] : [] }));
   mockedConnect.mockReset();
   mockedRollback.mockReset();
   client.query.mockReset();
@@ -387,163 +384,42 @@ describe('upsertExperienceRecord', () => {
 });
 
 describe('a dry run', () => {
-  it('reads without writing', async () => {
-    mockedQuery.mockResolvedValueOnce({
-      rows: [{
-        id: 501,
-        curated_fields: [],
-        name: 'Serengeti National Park',
-        name_local: PARAMS.nameLocal,
-        subtitle: null,
-        description: 'An older summary.',
-        type: 'natural',
-        tags: ['natural'],
-        lon: PARAMS.lon,
-        lat: PARAMS.lat,
-        image_url: PARAMS.imageUrl,
-        metadata: PARAMS.metadata,
-      }],
+  it('sends what the run sends, asks what waits for the commit, and rolls back', async () => {
+    given(storedRow({ description: 'An older summary.' }));
+    const run = await upsertExperienceRecord(PARAMS, { syncLogId: 9 });
+    const ofTheRun = sentSql();
+    client.query.mockClear();
+
+    const trial = await upsertExperienceRecord(PARAMS, { syncLogId: 9, dryRun: true });
+
+    expect(ofTheRun.at(-1)).toBe('COMMIT');
+    // The constraints are asked last, of everything written, and nothing is ever committed.
+    expect(sentSql()).toEqual([...ofTheRun.slice(0, -1), 'SET CONSTRAINTS ALL IMMEDIATE', 'ROLLBACK']);
+    expect(trial).toEqual({ ...run, groundMoved: false });
+    expect(trial.changeSet.changedFields.map(f => f.field)).toEqual(['description']);
+    expect(client.release).toHaveBeenLastCalledWith(undefined);
+  });
+
+  it('answers no id for a place that is not there yet, and no ground moved', async () => {
+    given(null, writtenRow({ inserted: true }));
+
+    expect((await upsertExperienceRecord(PARAMS)).groundMoved).toBe(true);
+    const trial = await upsertExperienceRecord(PARAMS, { dryRun: true });
+
+    // The id the insert took went with the rollback: a caller that kept it would name no place.
+    expect(trial).toMatchObject({ experienceId: 0, groundMoved: false, changeSet: { changeType: 'created' } });
+  });
+
+  it('fails as the run would where a constraint that waits for the commit refuses', async () => {
+    const answers = client.query.getMockImplementation()!;
+    client.query.mockImplementation(async (sql: string, args?: unknown[]) => {
+      if (sql === 'SET CONSTRAINTS ALL IMMEDIATE') throw new Error('periods 1 and 2 of one list overlap');
+      return answers(sql, args);
     });
 
-    const result = await upsertExperienceRecord(PARAMS, { dryRun: true });
-
-    const sql = String(mockedQuery.mock.calls[0][0]);
-    expect(sql).toContain('SELECT');
-    expect(sql).not.toContain('INSERT');
-    // No connection is even taken: a preview holds no lock and opens no
-    // transaction, because it writes nothing to protect.
-    expect(mockedConnect).not.toHaveBeenCalled();
-    expect(result.changeSet.changeType).toBe('updated');
-    expect(result.changeSet.changedFields.map(f => f.field)).toEqual(['description']);
-  });
-
-  it('reports created when no row exists yet', async () => {
-    mockedQuery.mockResolvedValueOnce({ rows: [] });
-
-    const result = await upsertExperienceRecord(PARAMS, { dryRun: true });
-
-    expect(result.changeSet.changeType).toBe('created');
-    expect(result.experienceId).toBe(0);
-  });
-
-  it('labels a held row with the name the run would keep', async () => {
-    mockedQuery.mockResolvedValueOnce({
-      rows: [{
-        id: 501,
-        curated_fields: [],
-        was_held: true,
-        name: 'The name a reader sees',
-        name_local: PARAMS.nameLocal,
-        subtitle: null,
-        description: PARAMS.description,
-        type: 'natural',
-        tags: ['natural'],
-        lon: PARAMS.lon,
-        lat: PARAMS.lat,
-        image_url: PARAMS.imageUrl,
-        metadata: PARAMS.metadata,
-      }],
-    });
-
-    const result = await upsertExperienceRecord(PARAMS, { dryRun: true });
-
-    // A preview exists to say what the run it stands in for would do. Under a
-    // gated source that run would hold the stored name, so labelling the row
-    // with the proposed one would mislabel it in the one direction that matters.
-    expect(result.nameSnapshot).toBe('The name a reader sees');
-    // The proposal is still reported: under a gate it is exactly what the
-    // curator is being asked about, so a preview that said "nothing would
-    // change" would hide the question. In the bucket that says it was refused,
-    // though — a preview claiming the run would apply it is the same wrong
-    // screen one step earlier (#519).
-    expect(result.changeSet.changedFields).toEqual([]);
-    expect(result.changeSet.heldFields.map(f => f.field)).toEqual(['name']);
-  });
-
-  it('asks the hold rule of the memberships, rather than assuming an answer', async () => {
-    mockedQuery.mockResolvedValueOnce({ rows: [] });
-
-    await upsertExperienceRecord(PARAMS, { dryRun: true });
-
-    // A mocked pool hands back whatever the fixture holds, whether the query
-    // asked for it or not — so the test above would pass on a preview that
-    // selected `FALSE AS was_held` and called nothing held, for ever. This is the
-    // assertion that the preview actually asks, and asks the same rule the write
-    // path is guarded by: the gate flag, and either a reader seeing the place —
-    // some one membership admitted and passed — or the run's own membership
-    // refusing it (#2391).
-    const sql = String(mockedQuery.mock.calls[0][0]);
-    expect(sql).toContain(HOLD_SELECT);
-    expect(sql).not.toMatch(/experiences\.curation_state/);
-    // And it finds the place the way the run does: through the source's own
-    // membership and the id the source knows it by (ADR-0084), and else the
-    // place the run's item identifies (ADR-0143 decision 3).
-    expect(sql).toContain('WHERE own_m.source_id = $1 AND own_m.external_id = $2');
-    expect(collapse(sql)).toContain("pi.scheme = 'wikidata' AND pi.value = ANY($3::text[]) AND pi.identifies");
-  });
-
-  it('previews a rename with the name the real run would store', async () => {
-    mockedQuery.mockResolvedValueOnce({
-      rows: [{
-        id: 501,
-        curated_fields: [],
-        missing_since: null,
-        name: 'Serengeti National Park (old name)',
-        name_local: PARAMS.nameLocal,
-        subtitle: null,
-        description: PARAMS.description,
-        type: 'natural',
-        tags: ['natural'],
-        lon: PARAMS.lon,
-        lat: PARAMS.lat,
-        image_url: PARAMS.imageUrl,
-        metadata: PARAMS.metadata,
-      }],
-    });
-
-    const result = await upsertExperienceRecord(PARAMS, { dryRun: true });
-
-    // The live path reads the post-update name out of RETURNING; a preview that
-    // reported the old one would stop standing in for the run it previews
-    expect(result.nameSnapshot).toBe(PARAMS.name);
-  });
-
-  it('previews a curated name as the curator wrote it', async () => {
-    mockedQuery.mockResolvedValueOnce({
-      rows: [{
-        id: 501,
-        curated_fields: ['name'],
-        missing_since: null,
-        name: 'Curator wording',
-        name_local: PARAMS.nameLocal,
-        subtitle: null,
-        description: PARAMS.description,
-        type: 'natural',
-        tags: ['natural'],
-        lon: PARAMS.lon,
-        lat: PARAMS.lat,
-        image_url: PARAMS.imageUrl,
-        metadata: PARAMS.metadata,
-      }],
-    });
-
-    const result = await upsertExperienceRecord(PARAMS, { dryRun: true });
-
-    expect(result.nameSnapshot).toBe('Curator wording');
-  });
-
-  it('lets a preview see the return it is previewing', async () => {
-    // A dry run answers from its own SELECT, so a column it reads but never
-    // asks for comes back undefined — and here that column decides the one
-    // case this behaviour exists for
-    mockedQuery.mockResolvedValueOnce({
-      rows: [{ id: 5, curated_fields: [], missing_since: null, source_membership: 'former', name: PARAMS.name }],
-    });
-
-    const result = await upsertExperienceRecord(PARAMS, { dryRun: true });
-
-    expect(String(mockedQuery.mock.calls[0][0])).toContain('source_membership');
-    expect(result.returnedFromMissing).toBe(true);
+    await expect(upsertExperienceRecord(PARAMS, { dryRun: true })).rejects.toThrow('periods 1 and 2 of one list overlap');
+    expect(mockedRollback).toHaveBeenCalledWith(client);
+    expect(sentSql()).not.toContain('COMMIT');
   });
 });
 
@@ -1131,7 +1007,7 @@ describe('a picture a run may not store', () => {
   });
 
   it('is refused in a dry run too, so a preview says what the run would do', async () => {
-    mockedQuery.mockResolvedValueOnce({ rows: [storedRow({ image_url: null })] });
+    given(storedRow({ image_url: null }), writtenRow({ image_url: null }));
 
     const result = await upsertExperienceRecord(
       { ...PARAMS, imageUrl: UNSHOWABLE }, { dryRun: true },

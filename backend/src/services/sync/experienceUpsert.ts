@@ -61,8 +61,7 @@
  * and not silent either: the diff compares the source's own outline by a hash
  * of the geometry (`BoundarySnapshot`, the incoming WKT measured by the
  * writer's own expression), so a re-traced polygon is a `boundary` change
- * record on a published row, filed as written because it was, and a dry run
- * shows it.
+ * record on a published row, filed as written because it was.
  *
  * **Three follow-ups, on the same connection, before the commit**: a trusted
  * source's change retires the curator's pass on the membership, a gated
@@ -71,25 +70,21 @@
  * statement because the upsert cannot tell a content change from a pass that
  * touched nothing — its CASE arms fire either way.
  *
- * A preview (`dryRun`) asks the hold rule of the same memberships with one
- * unlocked SELECT and writes nothing.
+ * A trial run (`dryRun`) does all of this and takes it back
+ * (`runTransaction.ts`, ADR-0020 decision 4): what the database refuses is the
+ * trial's error too, and nothing is left written.
  */
 
 import type { AdmissionWhy } from '@tyr/shared/admission';
 import { LIFE_SOURCE_IDS } from '@tyr/shared/commemorates';
-import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import type { PoolClient } from 'pg';
-import { pool, rollbackQuietly } from '../../db/index.js';
 import {
-  MEMBERSHIPS, kindRecordSql, membershipAdmittedSql, membershipVisibleSql, placeOfferedSql, placeVisibleSql, sourcePlacesSql,
-  withTypeClaim,
+  MEMBERSHIPS, kindRecordSql, membershipAdmittedSql, membershipVisibleSql, placeOfferedSql, placeVisibleSql, withTypeClaim,
 } from '../../db/membership.js';
 import { pointHeldProposalAt } from './heldProposalPointer.js';
-import {
-  nobodyStandsBehind, previewSubjects, writeSubjects, type SubjectDecision, type SubjectReading,
-} from './subjectWrites.js';
+import { nobodyStandsBehind, writeSubjects, type SubjectDecision, type SubjectReading } from './subjectWrites.js';
 import { withFiled } from './gate.js';
-import { decideRunMakers, reportedMakers, writeRunMakers } from './makerWrites.js';
+import { reportedMakers, writeRunMakers } from './makerWrites.js';
 import type { Maker } from '@tyr/shared/makers';
 import {
   computeChangeSet, keptByTheGate, nothingProposed, passesAsUnseen,
@@ -102,16 +97,14 @@ import {
   holdPairingShared, lockExperience, lockIdentifiedPlace, lockSourcedExperience, type LockedExperience,
 } from '../../db/experienceWriter.js';
 import {
-  decideLifetime, newPlaceGate, placeStandingsOf, storedPlaceGate, withLifetimeChanges, writeLifetime,
-  type LifetimeDecision, type LifetimeGate, type LifetimeView,
+  storedPlaceGate, withLifetimeChanges, writeLifetime, type LifetimeDecision, type LifetimeView,
 } from './lifetimeWrites.js';
 import { entersGone, logEnteredGone } from './goneArrival.js';
-import { decideSpot, openTheSpot } from './spotStanding.js';
+import { openTheSpot } from './spotStanding.js';
 import { keptForFamilies, otherFamiliesFields, type StoredFamilyFields } from './fieldFamilies.js';
 import { writeRuleReads, type AdmittedFor, type RuleReads } from './ruleReads.js';
-import { heritageOf } from '../../db/heritageWriter.js';
 import { reopenDropped } from '../../db/listingWriter.js';
-import { decideHeritage, writeHeritage, type HeritageDecision, type HeritageReading } from './heritageWrites.js';
+import { writeHeritage, type HeritageDecision, type HeritageReading } from './heritageWrites.js';
 import { reportedArticle, reportedCreditOf, reportedWebsite } from './sourceView.js';
 import { catalogueName, type NamedRecord } from './nameTwins.js';
 import { withChosenCoordinate } from './itemCoordinate.js';
@@ -120,6 +113,7 @@ import { viewGeometrySql, writeRecordViews } from '../../db/recordGeometryWriter
 import { isOsmObject } from '@tyr/shared/identifiers';
 import { withReadings, type WikidataReading } from './fieldEvidence.js';
 import { UnplaceableRecord } from './itemOutcome.js';
+import { inRunTransaction } from './runTransaction.js';
 
 export interface ExperienceUpsertParams {
   sourceId: number;
@@ -237,6 +231,7 @@ export interface ExperienceUpsertParams {
 }
 
 export interface UpsertOutcome {
+  /** The place written; 0 on a trial run for a place that is not there yet, whose id went with the rollback. */
   experienceId: number;
   changeSet: ChangeSetResult;
   nameSnapshot: string;
@@ -250,7 +245,7 @@ export interface UpsertOutcome {
    * Whether the place's ground may have moved: the place is new, its coordinate
    * changed, or the coordinate the run's record reports did, which places a
    * record of shape none (ADR-0232 decision 5). The run names such a place for
-   * the read of its outline (`onLocationsChanged`); false on a preview, which writes nothing.
+   * the read of its outline (`onLocationsChanged`); false on a trial run, which moved nothing that stays.
    */
   groundMoved: boolean;
 }
@@ -264,9 +259,8 @@ export interface UpsertOutcome {
  * membership a curator passed and the kind refuses shows the place to nobody,
  * so it holds nothing for another kind's run (#2391).
  *
- * Read off the place as `e` and the run's own membership as `sm`: under the
- * lock by the read after it, and unlocked by the preview, so the rule exists
- * exactly once.
+ * Read off the place as `e` and the run's own membership as `sm`, under the
+ * lock, by the read after it.
  */
 export const GATE = '(SELECT requires_curation FROM experience_sources WHERE id = $1)';
 /** The run's own membership refuses the place; a run that has none yet refuses nothing. */
@@ -556,12 +550,6 @@ function snapshotFromParams(
 }
 
 /**
- * Read the stored row and diff it against the incoming record without writing.
- *
- * Backs dry runs: a preview has to be able to say what would change without
- * spending the change.
- */
-/**
  * Whether a write moved what a place is placed by (`UpsertOutcome.groundMoved`):
  * a new place, or one joined by its identifier, whose run's record held no
  * coordinate yet; a coordinate the place took; or the coordinate the record
@@ -587,6 +575,7 @@ const namedRecord = (params: ExperienceUpsertParams): NamedRecord => ({ sourceId
 
 /** What an upsert reads beside the record: the place's periods, a site's inscription, and an arrival a curator must see first. */
 export interface UpsertOptions {
+  /** A trial run: the write is made, asked of every constraint and taken back. */
   dryRun?: boolean;
   syncLogId?: number | null;
   lifetimes?: ReadonlyMap<string, LifetimeView>;
@@ -606,120 +595,6 @@ async function ownRecord(client: Pick<PoolClient, 'query'>, params: ExperienceUp
       WHERE m.source_id = $1 AND m.external_id = $2 AND m.kind_id IS NOT NULL`,
     [params.sourceId, params.externalId],
   )).rows[0] ?? null;
-}
-
-/** The change set with what the run would write and hold of a site's inscription, unwritten: a preview's. */
-async function previewHeritage(
-  changeSet: ChangeSetResult, params: ExperienceUpsertParams, reading: HeritageReading | undefined, held: boolean,
-): Promise<ChangeSetResult> {
-  if (!reading) return changeSet;
-  const record = await ownRecord(pool, params);
-  const stored = record ? await heritageOf(pool, record.id) : { inscription: null, stays: [], listings: [] };
-  const gated = record?.gated ?? await sourceIsGated(params.sourceId);
-  return withFiled(changeSet, decideHeritage(stored, reading, { gated, held, claimed: record?.curated_fields ?? [] }));
-}
-
-async function previewUpsert(
-  sent: ExperienceUpsertParams, lifetime: LifetimeView | undefined, { heritage, arrivesHeld = false }: UpsertOptions,
-): Promise<UpsertOutcome> {
-  // The place the run would write: its own membership's, or else the one an
-  // item identifies, as the run finds it (unlocked, since nothing is written).
-  const result = await pool.query(
-    storedPlaceSql(`(SELECT own_m.experience_id FROM ${sourcePlacesSql('own_e', 'own_m')}
-                      WHERE own_m.source_id = $1 AND own_m.external_id = $2
-                     UNION ALL
-                     (SELECT pi.experience_id FROM place_identifiers pi
-                       WHERE pi.scheme = 'wikidata' AND pi.value = ANY($3::text[]) AND pi.identifies
-                         AND NOT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} kin
-                                          WHERE kin.experience_id = pi.experience_id
-                                            AND kin.kind_id = (SELECT kind_id FROM experience_sources WHERE id = $1))
-                       ORDER BY pi.experience_id LIMIT 1)
-                     LIMIT 1)`, '$2'),
-    [sent.sourceId, sent.externalId, identifyingItems(sent)],
-  );
-  // Named as the run would name it (#1967), at the coordinate it would choose (ADR-0204).
-  const { record: read } = await withChosenCoordinate(
-    pool, result.rows[0]?.id ?? null,
-    { ...sent, name: await catalogueName(pool, namedRecord(sent), result.rows[0]?.id ?? null) }, choosesItsCoordinate(sent),
-  );
-
-  const params = asItsSourceReads(read, result.rows[0] ?? null);
-
-  if (result.rows.length === 0) {
-    const incoming = snapshotFromParams(params, await incomingOutline(pool, params, null));
-    const dates = lifetime && decideLifetime({}, lifetime, newPlaceGate(params.sourceId, await sourceIsGated(params.sourceId)));
-    return {
-      experienceId: 0,
-      // No stored row, so nothing to hold: the insert writes every column, and
-      // `pending` is what the gate does about a new membership.
-      changeSet: withFiled(await previewSubjects(
-        pool, null, await previewHeritage(withDates(computeChangeSet(null, incoming, [], false), dates), params, heritage, false),
-        params.subjects, { sourceId: params.sourceId, held: false, claimed: [] },
-      ), decideRunMakers(null, { reading: params.makers, would: params.makers }, { sourceId: params.sourceId, held: false })),
-      nameSnapshot: params.name,
-      returnedFromMissing: false,
-      groundMoved: false,
-    };
-  }
-
-  const row = result.rows[0];
-  const curatedFields = claimsOnOwnOutline(withTypeClaim(row.curated_fields, row.type_claimed), row);
-  // The run's record as the place would show it, asked of the same derivation the run's write goes through.
-  const goneSince = await entersGone(pool, { id: row.id as number }, storedPlaceGate(params.sourceId, row), lifetime);
-  const { written, onNamedObject } = await writtenOver(
-    pool, params, row, arrivesHeld || (Boolean(row.gated) && goneSince === null),
-  );
-  const incoming = snapshotFromParams(
-    written, await incomingOutline(pool, params, row),
-    !onNamedObject && await shortMovePasses(pool, row.id, row, written, Boolean(row.was_held)), onNamedObject,
-  );
-
-  // What the run this preview stands in for would refuse to write, asked of the
-  // same expression that run's own guards are built from. Asked at all because
-  // the whole point of a preview is to say what that run would do, and a preview
-  // reporting a rename the run would refuse would mislabel it in the one
-  // direction that matters.
-  const heldFromView = Boolean(row.was_held);
-
-  return {
-    experienceId: row.id,
-    // The change set still reports what the source proposes, held or not: under
-    // a gate the proposal is what a curator is being asked about, so a preview
-    // that reported "nothing would change" would hide the question. The hold
-    // rides along so it lands in the bucket that says it was refused.
-    changeSet: await previewHeritage(proposedBy(row, withDates(
-      withFiled(await previewSubjects(
-        pool, row.id, computeChangeSet(snapshotFromRow(row), incoming, curatedFields, heldFromView),
-        params.subjects, { sourceId: params.sourceId, held: heldFromView, claimed: row.curated_fields ?? [] },
-      ), decideRunMakers(row, { reading: params.makers, would: written.makers }, { sourceId: params.sourceId, held: heldFromView })),
-      await previewLifetime(row.id as number, lifetime, storedPlaceGate(params.sourceId, row)),
-    )), params, heritage, heldFromView),
-    nameSnapshot: curatedFields.includes('name') || heldFromView
-      ? (row.name as string)
-      : written.name,
-    returnedFromMissing: row.missing_since !== null || row.source_membership === 'former',
-    groundMoved: false,
-  };
-}
-
-/** Whether a source holds what it finds for a curator (ADR-0025). */
-async function sourceIsGated(sourceId: number): Promise<boolean> {
-  const result = await pool.query<{ requires_curation: boolean }>(
-    'SELECT requires_curation FROM experience_sources WHERE id = $1', [sourceId],
-  );
-  return result.rows[0]?.requires_curation ?? false;
-}
-
-/**
- * The gate over a stored place as the run would decide it, weighed by its memberships' standings (#3093). A source
- * that offers the spot reads no dates, and opens again what another kind's end closed (`spotStanding.ts`).
- */
-async function previewLifetime(placeId: number, lifetime: LifetimeView | undefined, gate: LifetimeGate): Promise<LifetimeDecision | undefined> {
-  if (LIFE_SOURCE_IDS.includes(gate.sourceId)) return decideSpot(await placeStandingsOf(pool, placeId, FAMOUS_PEOPLES_PLACES_KIND_ID));
-  if (!lifetime) return undefined;
-  const kind = (await pool.query<{ kind_id: number | null }>('SELECT kind_id FROM experience_sources WHERE id = $1', [gate.sourceId])).rows[0]?.kind_id ?? null;
-  const { stored, storedMembership, roles } = await placeStandingsOf(pool, placeId, kind);
-  return decideLifetime(stored, lifetime, gate, undefined, storedMembership, roles);
 }
 
 /** The change set with what the run wrote of the place's periods, where it read any. */
@@ -819,8 +694,6 @@ export async function upsertExperienceRecord(
   rawParams: ExperienceUpsertParams,
   options: UpsertOptions = {},
 ): Promise<UpsertOutcome> {
-  // Before the dry-run branch, so a preview says what the run would do rather
-  // than what the source proposed.
   const params = tidiedParams(rawParams);
   // A record at 0°, 0° holds a coordinate read from nothing, a Wikidata item's
   // `Point(0 0)` among them: no place stands there, and the record is filtered as
@@ -828,24 +701,14 @@ export async function upsertExperienceRecord(
   // anyway (#2766).
   if (params.lon === 0 && params.lat === 0) throw new UnplaceableRecord('The source puts this record at 0°, 0°');
   const lifetime = options.lifetimes?.get(params.externalId);
+  const outcome = await inRunTransaction(options.dryRun ?? false, client => writeUnderLock(client, params, options, lifetime));
   // Every field the outcome proposes carries what the run read it from (`fieldEvidence.ts`).
-  if (options.dryRun) return withReadings(await previewUpsert(params, lifetime, options), params, options.readAt);
+  return withReadings(options.dryRun ? takenBack(outcome) : outcome, params, options.readAt);
+}
 
-  const client = await pool.connect();
-  let unusable: Error | undefined;
-  try {
-    await client.query('BEGIN');
-    const outcome = await writeUnderLock(client, params, options, lifetime);
-    await client.query('COMMIT');
-    return withReadings(outcome, params, options.readAt);
-  } catch (error) {
-    // A client whose ROLLBACK also failed must be destroyed, not pooled: it
-    // would otherwise carry an open transaction into the next request.
-    unusable = await rollbackQuietly(client);
-    throw error;
-  } finally {
-    client.release(unusable);
-  }
+/** A trial run's outcome: the run's, but for what the rollback took: a new place's id and any ground moved. */
+function takenBack(outcome: UpsertOutcome): UpsertOutcome {
+  return { ...outcome, experienceId: outcome.changeSet.changeType === 'created' ? 0 : outcome.experienceId, groundMoved: false };
 }
 
 /**

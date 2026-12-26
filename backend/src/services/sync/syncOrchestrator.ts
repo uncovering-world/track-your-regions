@@ -252,8 +252,10 @@ function withdrawalSkipOf(own: string | null, scoped: string | null): string | n
  * error handling, and delayed runningSyncs cleanup.
  *
  * A dry run walks the same path — same fetch, same diff, same changeset — and
- * writes everything except the experiences themselves. That makes a real source
- * delta reviewable without spending it.
+ * takes each place's write back once the database has judged it
+ * (`runTransaction.ts`), so its log and changeset are all it keeps and a place
+ * the database refuses is its error as it would be the run's. That makes a real
+ * source delta reviewable without spending it.
  */
 export function orchestrateSync<T>(
   config: SyncServiceConfig<T>,

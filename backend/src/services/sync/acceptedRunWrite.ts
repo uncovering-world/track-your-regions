@@ -44,7 +44,7 @@ export function asItsSourceReads(params: ExperienceUpsertParams, stored: Row | n
  * The run's record as the stored place would show it with the reading accepted,
  * and whether its coordinate is then on the part's own outline, which passes
  * the gate (`named-object`, `part_stands_at()`): the record the diff, the gate
- * and the claims see. The run and its preview both ask this.
+ * and the claims see.
  */
 export async function asShown(
   query: Pick<PoolClient, 'query'>, params: ExperienceUpsertParams, stored: Row, arrivesPending: boolean,

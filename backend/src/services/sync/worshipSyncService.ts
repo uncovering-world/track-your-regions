@@ -447,8 +447,8 @@ async function processPlace(
 
   return {
     outcome: changeSet.changeType,
-    // 0 is previewUpsert's stand-in for a row that does not exist yet and would
-    // violate the FK; a real id is worth keeping even in a preview.
+    // 0 is a trial run's answer for a place that is not there yet and would
+    // violate the FK; a real id is worth keeping even in a trial run.
     experienceId: experienceId || null,
     nameSnapshot,
     changeSet,

@@ -76,9 +76,9 @@ import { CHANGE_FIELDS } from '../../db/changeFields.js';
 import { CURATOR_SOURCE_ID, MEMBERSHIPS, membershipAdmittedSql } from '../../db/membership.js';
 import { viewStandsSql } from '../../db/sourceViews.js';
 import { placeSubjectLines, writeSubjectLines, type HeldLines, type LineWrite } from '../../db/subjectWriter.js';
-import type { ChangeSetResult, GatePass } from './changeSet.js';
+import type { GatePass } from './changeSet.js';
 import { answerHolds, lineAnswerOf, type LineAnswer } from './curatorLines.js';
-import { fileChange, gateVerdict, nothingFiled, withFiled, writes, type FiledChanges } from './gate.js';
+import { fileChange, gateVerdict, nothingFiled, writes, type FiledChanges } from './gate.js';
 
 /** A run's reading of one place's two lines (`places/commemorates.ts`): null where no step names anyone. */
 export interface SubjectReading {
@@ -403,23 +403,6 @@ export async function writeSubjects(
   const decision = decideSubjects(stored, read ?? readingOfNobody(stored, gate.claimed), await withAnswer(client, lock.id, read, gate), open);
   await writeSubjectLines(client, lock, decision.write);
   return decision;
-}
-
-/**
- * The change set with what the run would write and hold of a place's lines,
- * unwritten: a preview's. `placeId` is null for a place the run would create,
- * which holds no line.
- */
-export async function previewSubjects(
-  query: Pick<PoolClient, 'query'>, placeId: number | null, changeSet: ChangeSetResult, reading: SubjectReading | undefined, gate: SubjectGate,
-): Promise<ChangeSetResult> {
-  if (placeId === null) return reading ? withFiled(changeSet, decideSubjects({}, reading, gate)) : changeSet;
-  if (!reading && !(await nobodyStandsBehind(query, placeId, gate.sourceId))) return changeSet;
-  const stored = await placeSubjectLines(query, placeId);
-  const read = reading && await withLifeStanding(query, placeId, stored, reading, gate.sourceId);
-  const open = await openHeldLines(query, placeId, gate.sourceId, read?.unread);
-  const answered = await withAnswer(query, placeId, read, gate);
-  return withFiled(changeSet, decideSubjects(stored, read ?? readingOfNobody(stored, gate.claimed), answered, open));
 }
 
 /** Whether a change record's field is one of the subject lines (`SUBJECT_LINE_FIELDS`). */

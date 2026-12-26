@@ -174,10 +174,10 @@ export interface MakersRead {
 
 /**
  * The gate over the makers a run read, against the place as the run found it
- * (`storedPlaceSql`), or none where it is new: what the run and its preview
- * file. Nothing where the run reads no makers.
+ * (`storedPlaceSql`), or none where it is new: what the run
+ * files. Nothing where the run reads no makers.
  */
-export function decideRunMakers(
+function decideRunMakers(
   stored: Record<string, unknown> | null, { reading, would }: MakersRead, gate: Pick<MakerGate, 'sourceId' | 'held'>,
 ): MakerDecision | undefined {
   if (reading === undefined || would === undefined) return undefined;
