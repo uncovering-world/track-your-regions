@@ -163,7 +163,7 @@ describe("a place's country, read under a point of view from where it is placed 
   it("is what the point of view reads: Aksai Chin China's under GADM, India's under India's", async () => {
     expect(await countriesOf(PLACES.aksaiChinLake)).toEqual([{ key: 'CN', basis: null }]);
     expect(await countriesOf(PLACES.aksaiChinLake, PARTY)).toEqual([{ key: 'IN', basis: null }]);
-    // The default every reader passes is GADM's until the canon brings its own.
+    // The default every reader passes is GADM's until there is a neutral view.
     expect(await namesOf(PLACES.aksaiChinLake)).toEqual(['China']);
     expect((await pool.query(`SELECT key FROM points_of_view WHERE id = ${neutralPovSql}`)).rows).toEqual([{ key: 'gadm' }]);
   });
@@ -218,7 +218,7 @@ describe('the registry, the points of view and the attributions refuse what the 
     expect(await ids()).toEqual(before);
   });
 
-  it("name a party's country and only a party's, and hold one canon", async () => {
+  it("name a party's country and only a party's, and hold one neutral view", async () => {
     await expect(pool.query(`INSERT INTO points_of_view (key, kind, source) VALUES ('spec-party', 'party', 'spec')`))
       .rejects.toThrow(/points_of_view_party_names_its_country/);
     await expect(pool.query(
@@ -227,9 +227,9 @@ describe('the registry, the points of view and the attributions refuse what the 
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
-      await client.query(`INSERT INTO points_of_view (key, kind, source) VALUES ('spec-canon-1', 'canon', 'spec')`);
-      await expect(client.query(`INSERT INTO points_of_view (key, kind, source) VALUES ('spec-canon-2', 'canon', 'spec')`))
-        .rejects.toThrow(/points_of_view_one_canon/);
+      await client.query(`INSERT INTO points_of_view (key, kind, source) VALUES ('spec-neutral-1', 'neutral', 'spec')`);
+      await expect(client.query(`INSERT INTO points_of_view (key, kind, source) VALUES ('spec-neutral-2', 'neutral', 'spec')`))
+        .rejects.toThrow(/points_of_view_one_neutral/);
     } finally {
       await client.query('ROLLBACK');
       client.release();

@@ -1289,7 +1289,7 @@
   {
    "table": "points_of_view",
    "writer": "db/init/13-countries.sql",
-   "when": "reference rows: GADM's provider reading, re-applied with the domain files; the canon's and a party's come with the canon"
+   "when": "reference rows: GADM's provider reading, re-applied with the domain files; a party's come with the political territory set"
   },
   {
    "table": "attributions",

@@ -8,11 +8,11 @@
 
 /**
  * The point of view a reader names when its use case names none, as an SQL
- * expression for its id: the canon's, else GADM's. Until the canon brings
- * points of view, the base-layer view (GADM) is the one reading (ADR-0232
- * decision 5), and the registry holds no canon row.
+ * expression for its id: the neutral view's, else GADM's. Until there is a
+ * neutral view, the base-layer view (GADM) is the one reading (ADR-0232
+ * decision 5), and the registry holds no neutral row.
  */
-export const neutralPovSql = `coalesce((SELECT id FROM points_of_view WHERE kind = 'canon'),
+export const neutralPovSql = `coalesce((SELECT id FROM points_of_view WHERE kind = 'neutral'),
                                       (SELECT id FROM points_of_view WHERE key = 'gadm'))`;
 
 /**
