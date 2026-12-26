@@ -3941,7 +3941,7 @@ article Wikipedia did not give, a spent share of requests (ADR-0303), a refused 
 parts only the articles tell of as they are, and the run's closing line says how many and why (`partYearsSentence`): "Parts of extended
 sites: 921 of 996 with the year they joined the List, 75 not known". What an arrival or a
 number tells is written all the same, after a Cancel too: it stops the reading, which takes minutes, and not
-the writes after it. A reading that fails as a whole leaves the numbers' years written, and one site's failed write leaves the others'; the line names both.
+the writes after it. A reading that fails as a whole leaves the numbers' years written, and one site's failed write leaves the others'; the line names both. Where there was no such part the line says so. UNESCO's list always names extended sites, so either its copy lacks the years of the decisions or the catalogue does not hold the parts.
 
 `db/world-heritage-extensions/extensions.jsonl` is the reference this is measured against, and no run
 reads it. It holds one line for each of the serial sites extended by December 2026, with its original

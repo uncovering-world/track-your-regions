@@ -7,8 +7,8 @@
  * the pipeline's own code under the host's rules, with the sha256 of its bytes
  * recorded on the fetch, since UNESCO publishes none (`heldCopies.ts`). A copy
  * in place stands for a week (`UNESCO_FRESH_DAYS`) and is read from disk,
- * held to its recorded sha256, asking the portal nothing; an older one, or
- * none, is fetched first. A deployment with no dumps directory reads the export
+ * held to its recorded sha256, asking the portal nothing; an older one, one
+ * taken before the run read a field it now reads, or none, is fetched first. A deployment with no dumps directory reads the export
  * straight from the portal, as every dump is read there, and keeps nothing.
  *
  * `data.unesco.org` runs Opendatasoft's Explore API v2.1, and its rules are
@@ -47,6 +47,7 @@ import {
 } from './sourceRetry.js';
 import { waitMessage } from './wikidataUtils.js';
 import type { SyncProgress, UnescoApiRecord } from './types.js';
+import { UNESCO_EXPORT_FIELDS } from './unescoFields.js';
 import { feedParagraphs, feedText, withComponentMarks } from './unescoText.js';
 
 const LOG_PREFIX = '[UNESCO Sync]';
@@ -134,10 +135,31 @@ async function readLive(progress: SyncProgress, signal: AbortSignal): Promise<Un
   return records;
 }
 
-/** The list read from its copy: the one in place where it stands, else one fetched now, named on the run's row. */
+/** The fields the run reads and no record carries: the portal sends a field it was asked for on every record, `null` where it is empty. */
+const fieldsLacking = (records: readonly UnescoApiRecord[]): string[] =>
+  UNESCO_EXPORT_FIELDS.filter((field) => !records.some((record) => field in record));
+
+/**
+ * The list read from its copy, the one in place where it stands, else one
+ * fetched now. A copy lacks a field where it was taken before the run read it,
+ * and it does not stand then, however young: the field would read as empty on
+ * every site. One taken today is kept, since a day has one file.
+ */
 async function readHeld(progress: SyncProgress, signal: AbortSignal): Promise<UnescoApiRecord[]> {
+  const { records, takenOn } = await readCopy(progress, signal, UNESCO_FRESH_DAYS);
+  const lacking = fieldsLacking(records);
+  if (lacking.length === 0) return records;
+  const ofToday = takenOn === new Date().toISOString().slice(0, 10);
+  console.warn(`${LOG_PREFIX} The copy of ${takenOn} does not hold ${lacking.join(', ')}, ${ofToday ? 'and a day has one' : 'so today\'s is taken'}`);
+  return ofToday ? records : (await readCopy(progress, signal, 0)).records;
+}
+
+/** The records of the copy younger than `freshForDays`, or of today's fetched now, named on the run's row. */
+async function readCopy(
+  progress: SyncProgress, signal: AbortSignal, freshForDays: number,
+): Promise<{ records: UnescoApiRecord[]; takenOn: string }> {
   const held = await holdCopy('unesco-whc001', {
-    runner: 'sync:unesco', signal, isCancelled: () => progress.cancel, freshForDays: UNESCO_FRESH_DAYS,
+    runner: 'sync:unesco', signal, isCancelled: () => progress.cancel, freshForDays,
   });
   console.log(`${LOG_PREFIX} ${held.fetched ? 'Took' : 'Reading'} ${held.file.fileName}`);
   const text = await readFile(held.path, 'utf8').catch((error: NodeJS.ErrnoException) => {
@@ -146,7 +168,7 @@ async function readHeld(progress: SyncProgress, signal: AbortSignal): Promise<Un
   });
   const records = parseRecords(text);
   if (progress.logId !== null) await recordCopyRead(progress.logId, held.file.key, held.file.date);
-  return records;
+  return { records, takenOn: held.file.date };
 }
 
 /** One attempt, under the request's timeout and the run's cancel: the copy where a dumps directory is kept, else the portal's stream. */

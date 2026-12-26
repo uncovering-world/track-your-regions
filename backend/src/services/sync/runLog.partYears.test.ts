@@ -26,8 +26,8 @@ describe('the years the parts joined', () => {
     expect(partYearsSentence({ parts: 0, known: 0, unread: 0, unwritten: 0, why: null, failed: true })).toMatch(/were not worked out\. The step failed.* the next run does it$/);
   });
 
-  it('are not spoken of by a run that dated none', () => {
+  it('are named where the list told of none, and not spoken of by a run that dates no parts', () => {
     expect(partYearsSentence(undefined)).toBe('');
-    expect(partYearsSentence({ parts: 0, known: 0, unread: 0, unwritten: 0, why: null })).toBe('');
+    expect(partYearsSentence({ parts: 0, known: 0, unread: 0, unwritten: 0, why: null })).toBe('. Parts of extended sites: none, by the list this run read and the parts the catalogue holds');
   });
 });

@@ -314,8 +314,9 @@ from the zip's directory at its end (`zipEntries.ts`): a sha256 recorded of an
 error page would refuse every true download after it, for good. A copy stands for a
 week (`UNESCO_FRESH_DAYS` in `services/sync/unescoApi.ts`, the other copies'
 weekly interval): the run reads one younger in place, held to its recorded
-sha256, and takes a new one when it is older or missing, which removes the
-older copy once verified (`olderCopies`). The run's records and writes are
+sha256, and takes a new one when it is older, missing or taken before the run
+read one of its fields (`fieldsLacking`), which removes the older copy once
+verified (`olderCopies`). A copy taken the same day is read all the same. The run's records and writes are
 the ones it made from the portal's answer before: the copy holds the same
 export. A deployment with no `DUMPS_DIR` reads the export from the portal on
 each run, keeping nothing, as every dump is read there (`readFromHost`).

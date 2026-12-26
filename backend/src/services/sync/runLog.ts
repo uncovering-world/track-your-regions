@@ -348,7 +348,8 @@ const PARTS_UNREAD_AS: Readonly<Record<NonNullable<PartYearsTally['why']>, strin
  */
 export function partYearsSentence(tally: PartYearsTally | undefined): string {
   if (tally?.failed) return '. Parts of extended sites: the years they joined the List were not worked out. The step failed, which the backend log explains, and the next run does it';
-  if (!tally || tally.parts === 0) return '';
+  if (!tally) return '';
+  if (tally.parts === 0) return '. Parts of extended sites: none, by the list this run read and the parts the catalogue holds';
   const unwritten = tally.unwritten === 0 ? ''
     : `. Years worked out and not written: ${tally.unwritten}. The backend log says why, and the next run writes them`;
   const unknown = tally.parts - tally.known;
