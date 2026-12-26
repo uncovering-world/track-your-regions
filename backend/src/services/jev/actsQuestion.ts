@@ -142,14 +142,14 @@ export interface ActsReading {
  * marker in Saint Petersburg names his birth in Votkinsk too. Two that run
  * backwards are none.
  */
-function yearsOf(acts: readonly LifeAct[], from: number | null, until: number | null): Pick<ActsReading, 'fromYear' | 'untilYear'> {
+export function yearsOf(acts: readonly LifeAct[], from: number | null, until: number | null): Pick<ActsReading, 'fromYear' | 'untilYear'> {
   const only = acts.length === 1 ? acts[0] : null;
   if (from !== null && until !== null && from > until) return { fromYear: null, untilYear: null };
   return { fromYear: only === 'died' ? null : from, untilYear: only === 'born' ? null : until };
 }
 
-/** The reading of the answers to `questions`, or null where any is missing or was refused: an act not answered is not a no. */
-export function actsOf(questions: ActsAsk['questions'], answers: Readonly<Record<string, JevChoiceOutcome>>): ActsReading | null {
+/** The reading of the answers to `questions`, known by their keys, or null where any is missing or was refused: an act not answered is not a no. */
+export function actsOf(questions: Readonly<Record<string, unknown>>, answers: Readonly<Record<string, JevChoiceOutcome>>): ActsReading | null {
   const sure = new Map<string, string>();
   for (const key of Object.keys(questions)) {
     const answer = answers[key];

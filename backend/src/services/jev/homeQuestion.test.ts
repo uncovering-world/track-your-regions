@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { homeActsOf, homeActsQuestion, namesakeOf, NAMESAKE_AT } from './homeActsQuestion.js';
+import { LIFE_ACTS } from '@tyr/shared/commemorates';
+import { homeActsOf, homeActsQuestion, LIKELY_ACT_AT, namesakeOf, NAMESAKE_AT } from './homeActsQuestion.js';
 import { articleKey, FURTHER_CHARS, homeQuestions, homeReadingOf, OPENING_CHARS, sentText } from './homeQuestion.js';
 
 const ARTICLE = { place: 'Frida Kahlo Museum', text: 'The museum is the house where Frida Kahlo was born in 1907 and died in 1954.' };
@@ -56,7 +57,21 @@ describe('what Jev is asked of a house\'s article (ADR-0293)', () => {
     const { questions } = homeActsQuestion('Frida Kahlo', 'Mexican painter', { place: 'A', text: 'She lived here.' });
     const choices: Record<string, string> = { whom: 'them', lived: 'yes' };
     const answers = Object.fromEntries(Object.keys(questions).map(key => [key, { choice: choices[key] ?? 'no', confidence: 0.9, probabilities: {} }]));
-    expect(homeActsOf(questions, answers)).toEqual({ acts: ['lived'], near: false, fromYear: null, untilYear: null, namesake: false });
+    expect(homeActsOf(questions, answers)).toEqual({ acts: ['lived'], near: false, fromYear: null, untilYear: null, namesake: false, likely: false });
     expect(homeActsOf(questions, { ...answers, whom: { refused: true } })).toBeNull();
+  });
+
+  it('takes the likeliest act where none is said surely enough, and none where all are unlikely (ADR-0327)', () => {
+    const read = (yes: Record<string, number>) => homeActsOf(yes, Object.fromEntries([...LIFE_ACTS, 'from', 'until'].map((key) => {
+      if (key === 'from' || key === 'until') return [key, { choice: '1890', confidence: 0.9, probabilities: {} }];
+      const likely = yes[key] ?? 0;
+      return [key, { choice: likely > 0.5 ? 'yes' : 'no', confidence: Math.abs(2 * likely - 1), probabilities: { yes: likely, no: 1 - likely } }];
+    })));
+    // Darwin D. Martin's own house in Buffalo, "built for businessman Darwin D. Martin".
+    expect(read({ lived: 0.75, worked: 0.1 })).toMatchObject({ acts: ['lived'], likely: true });
+    expect(read({ lived: LIKELY_ACT_AT, worked: 0.3 })).toMatchObject({ acts: ['lived'] });
+    expect(read({ lived: LIKELY_ACT_AT - 0.01 })).toMatchObject({ acts: [], likely: false });
+    // A sure act stands alone: a likely one beside it is not added.
+    expect(read({ born: 0.95, lived: 0.7 })).toMatchObject({ acts: ['born'], likely: false });
   });
 });
