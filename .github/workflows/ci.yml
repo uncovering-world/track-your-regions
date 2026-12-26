@@ -6,6 +6,10 @@ on:
   # The merge queue tests a pull request rebased onto main, with every pull
   # request queued ahead of it, before it merges (#3190).
   merge_group: {}
+  # What the queue passed on the pushed commit is not run again (#3640): the
+  # Changes job reads the queue's own runs, and this run answers for the rest,
+  # which is a lane that was red there and stopped no merge, a commit that
+  # reached main past the queue, and the caches pull requests read from main.
   push:
     branches: [main]
   workflow_dispatch: {}
@@ -57,6 +61,10 @@ jobs:
   changes:
     name: Changes
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # The merge queue's runs and their jobs, which a push to main asks for.
+      actions: read
     outputs:
       base: ${{ steps.gates.outputs.base }}
       job_check: ${{ steps.gates.outputs.job_check }}
@@ -67,6 +75,7 @@ jobs:
       job_test_backend: ${{ steps.gates.outputs.job_test_backend }}
       job_test_frontend: ${{ steps.gates.outputs.job_test_frontend }}
       job_python_tests: ${{ steps.gates.outputs.job_python_tests }}
+      job_python_caches: ${{ steps.gates.outputs.job_python_caches }}
       job_build: ${{ steps.gates.outputs.job_build }}
       job_security: ${{ steps.gates.outputs.job_security }}
       job_security_node: ${{ steps.gates.outputs.job_security_node }}
@@ -91,6 +100,18 @@ jobs:
         with:
           node-version: '26'
 
+      # Empty where nothing is proven, and then every lane the map asks for runs.
+      - name: Read what the merge queue passed on this commit
+        id: queue
+        if: ${{ github.event_name == 'push' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          PASSED="$(node scripts/queue-passed.mjs "$GITHUB_SHA" "$PUSH_BEFORE")"
+          echo "passed=$PASSED" | tee -a "$GITHUB_OUTPUT"
+
       - name: Decide which gates this change asks for
         id: gates
         env:
@@ -100,6 +121,7 @@ jobs:
           PULL_REQUEST_BASE: ${{ github.event.pull_request.base.sha }}
           MERGE_GROUP_BASE: ${{ github.event.merge_group.base_sha }}
           PUSH_BEFORE: ${{ github.event.before }}
+          GATES_PASSED_IN_QUEUE: ${{ steps.queue.outputs.passed }}
         run: |
           set -euo pipefail
           case "$GITHUB_EVENT_NAME" in
@@ -139,6 +161,7 @@ jobs:
           # The same sentinel as above wherever the value could arrive empty,
           # so this print can never disagree with the outputs it explains.
           GATES_BASE: ${{ steps.gates.outputs.base || '0000000000000000000000000000000000000000' }}
+          GATES_PASSED_IN_QUEUE: ${{ steps.queue.outputs.passed }}
         run: |
           set -euo pipefail
           {
@@ -327,6 +350,42 @@ jobs:
       - name: pytest (GADM loader)
         run: pytest
         working-directory: db
+
+  python-caches:
+    # GitHub lets a pull request read main's caches and not the merge queue's,
+    # so where the queue has passed the Python lane, main keeps the lane's two
+    # caches without running it (#3640). The steps and the keys are that job's
+    # own; where both caches are there already, nothing is installed.
+    name: Python Caches
+    runs-on: ubuntu-latest
+    needs: [changes]
+    if: ${{ !cancelled() && needs.changes.outputs.job_python_caches == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        id: python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: |
+            cv-python/requirements.txt
+            cv-python/requirements-dev.txt
+
+      - name: Cache EasyOCR models
+        id: models
+        uses: actions/cache@v4
+        with:
+          path: ~/.EasyOCR
+          key: easyocr-models-${{ hashFiles('cv-python/requirements.in') }}
+
+      - name: Fill what is missing
+        if: ${{ steps.python.outputs.cache-hit != 'true' || steps.models.outputs.cache-hit != 'true' }}
+        run: |
+          pip install --require-hashes --only-binary :all: -r requirements.txt -r requirements-dev.txt
+          python -c 'from app.cv.text_detection import _get_reader; _get_reader()'
+        working-directory: cv-python
 
   build:
     name: Build
@@ -656,9 +715,9 @@ jobs:
     #
     # Not a required check: a skipped matrix reports under its unexpanded
     # name, so a required part would hold every pull request that skips the
-    # lane. The merge rule asks for every check that ran to be green, and the
-    # push run on main reads the merged tree (docs/tech/gates.md § Before
-    # merging).
+    # lane. The merge rule asks for every check that ran to be green, and a
+    # part that was red in the queue runs again on main, where whoever watches
+    # main sees it (docs/tech/gates.md § Before merging).
     name: API Contract (${{ matrix.part }})
     runs-on: ubuntu-latest
     needs: [changes]

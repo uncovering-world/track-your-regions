@@ -35,7 +35,7 @@ import { READ_EXTENSIONS } from './lint-line-pointers.mjs';
  */
 const TOOL_SCRIPTS = [
   'adr-issues.sh', 'affected-specs.mjs', 'audit-npm.mjs', 'audit-python.sh', 'board.sh', 'catalogue-coverage.sh', 'check-commit-message.mjs', 'check-screen-allowance.mjs', 'check-shrunk-files.mjs', 'ci-graph-measure.mjs', 'db-cli.sh', 'db-migrate.sh',
-  'db-types.sh', 'deps-age.mjs', 'gate-cache.mjs', 'gates.mjs', 'gates-base.mjs', 'gates-run.mjs', 'help.txt', 'lib/db-env.sh', 'lint-line-pointers.mjs', 'lint-retired-model.mjs', 'lint-workflow-expressions.mjs', 'lock-python.sh', 'kind-issues.mjs',
+  'db-types.sh', 'deps-age.mjs', 'gate-cache.mjs', 'gates.mjs', 'gates-base.mjs', 'gates-run.mjs', 'queue-passed.mjs', 'help.txt', 'lib/db-env.sh', 'lint-line-pointers.mjs', 'lint-retired-model.mjs', 'lint-workflow-expressions.mjs', 'lock-python.sh', 'kind-issues.mjs',
   'match-snapshot.sh', 'migrate-on-rows.mjs', 'openapi-breaking.mjs', 'pr-description.mjs', 'require-node-tools.sh', 'require-py-tools.sh',
   'require-python-312.sh', 'retired-model.json', 'review-surface.mjs', 'scan-image.sh', 'scan-secrets.sh', 'setup.sh',
   'setup-integrations.sh', 'test-db-migrate.sh', 'test-migrate-on-rows.sh',
@@ -560,7 +560,7 @@ const TIERS = ['check', 'test', 'scan', 'stack'];
  * readers alone — the map's and the workflow's specs, actionlint — and CI
  * answers for the rest before anything merges.
  */
-export const CI_GLOBAL = ['.github/workflows/ci.yml', 'scripts/gates.mjs', 'scripts/gates-base.mjs', 'scripts/gates-run.mjs'];
+export const CI_GLOBAL = ['.github/workflows/ci.yml', 'scripts/gates.mjs', 'scripts/gates-base.mjs', 'scripts/gates-run.mjs', 'scripts/queue-passed.mjs'];
 
 /**
  * The files every gate's cache key covers (ADR-0091) without their change
@@ -718,6 +718,21 @@ export function decide({ paths, reason, scripts = {}, ci = false, ciScripts = ne
 }
 
 /**
+ * The decision without the gates of the jobs the merge queue has just passed on
+ * the commit this push brings to main (`scripts/queue-passed.mjs`, #3640). Such
+ * a gate keeps the mark, since the Python lane's caches are main's to fill.
+ */
+export function withoutPassed(decision, jobs) {
+  const passed = new Set(jobs);
+  return {
+    ...decision,
+    gates: decision.gates.map((gate) => (gate.applies && passed.has(gate.job)
+      ? { ...gate, applies: false, passedInQueue: true, why: 'passed on this commit in the merge queue' }
+      : gate)),
+  };
+}
+
+/**
  * The lines CI reads: one key per job, three that say which toolchain the check
  * job must install first — there is no `job_check_docker` because every runner
  * already has Docker, so a Docker-only check needs no setup step — and two that
@@ -745,6 +760,9 @@ export function githubOutputs(decision) {
     job_test_backend: hasGate('test:backend'),
     job_test_frontend: hasGate('test:frontend'),
     job_python_tests: hasJob('python-tests'),
+    // The Python lane passed in the queue, whose caches no pull request can
+    // read: main fills its own without the lane.
+    job_python_caches: decision.gates.some((gate) => gate.job === 'python-tests' && Boolean(gate.passedInQueue)),
     job_build: hasJob('build'),
     job_security: hasJob('security'),
     // The Python scan reads cv-python and nothing else, so a change in
@@ -933,13 +951,13 @@ function main(argv) {
   }
 
   const changed = changedPaths({ base: args.base, rev: args.rev });
-  const decision = decide({
+  const decision = withoutPassed(decide({
     paths: changed.paths,
     reason: changed.reason,
     scripts: rootScripts(),
     ci: Boolean(process.env.CI),
     ciScripts: workflowScripts(rootFile('.github/workflows/ci.yml')),
-  });
+  }), process.env.CI ? (process.env.GATES_PASSED_IN_QUEUE ?? '').split(',') : []);
 
   if (args.mode === 'json') {
     // A Set does not survive JSON.stringify, and the ids are what a reader wants.

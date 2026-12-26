@@ -119,6 +119,13 @@ const workflow = parse(source);
 const jobs = workflow.jobs ?? {};
 const downstream = Object.entries(jobs).filter(([id]) => id !== DETECTION);
 
+/**
+ * The one job that runs no gate: it keeps the Python lane's caches on main where
+ * the merge queue has passed that lane (#3640). Its spec below says what it is.
+ */
+const CACHES_JOB = 'python-caches';
+const gateJobs = downstream.filter(([id]) => id !== CACHES_JOB);
+
 /** `needs:` is a bare string when a job waits on one job and a list when on several. */
 const needsOf = (job) => {
   if (job.needs === undefined) return [];
@@ -175,8 +182,8 @@ describe('the CI fail-safe clause', () => {
       `${WORKFLOW} has no "${DETECTION}" job, so nothing decides which gates this change runs`,
     ).toBeDefined();
     expect(
-      downstream.length,
-      `${WORKFLOW} carries ${downstream.length} jobs beside ${DETECTION} and the map names `
+      gateJobs.length,
+      `${WORKFLOW} carries ${gateJobs.length} jobs beside ${DETECTION} and the map names `
       + `${mapJobs.length}. A job the workflow lost takes its gates out of CI while the map goes `
       + 'on listing them; a job it gained runs gates the map does not know it has, on a change '
       + 'set decided for something else. Either way the loops below walk only the jobs that are '
@@ -185,7 +192,7 @@ describe('the CI fail-safe clause', () => {
   });
 
   it('pairs each job the map names with exactly one job of the workflow', () => {
-    const paired = downstream.map(([id]) => [id, mapJobFor(id)]);
+    const paired = gateJobs.map(([id]) => [id, mapJobFor(id)]);
     for (const mapJob of mapJobs) {
       const ids = paired.filter(([, job]) => job === mapJob).map(([id]) => id);
       expect(
@@ -209,7 +216,7 @@ describe('the CI fail-safe clause', () => {
   });
 
   it('is, for every job, the whole expression and not a bag of clauses', () => {
-    for (const [id, job] of downstream) {
+    for (const [id, job] of gateJobs) {
       const key = keyOf(mapJobFor(id));
       expect(
         normalise(job.if),
@@ -222,6 +229,18 @@ describe('the CI fail-safe clause', () => {
         + 'reporting Success with nothing run on it — and the diff below says which it was',
       ).toBe(normalise(jobCondition(key)));
     }
+  });
+
+  it('fills the Python lane’s caches by that lane’s own keys, and only where the lane is left out', () => {
+    // No escape here: a failed decision runs the lane itself, which fills them.
+    expect(normalise(jobs[CACHES_JOB]?.if))
+      .toBe(`\${{ ${FAIL_SAFE} && needs.${DETECTION}.outputs.job_python_caches == 'true' }}`);
+    // Another key or path would fill a cache nobody reads.
+    const cachesOf = (id) => jobs[id].steps
+      .filter((step) => /^actions\/(setup-python|cache)@/.test(step.uses ?? ''))
+      .map((step) => ({ uses: step.uses, with: step.with }));
+    expect(cachesOf(CACHES_JOB)).toHaveLength(2);
+    expect(cachesOf(CACHES_JOB)).toEqual(cachesOf('python-tests'));
   });
 
   it('reads no output the map does not emit', () => {
