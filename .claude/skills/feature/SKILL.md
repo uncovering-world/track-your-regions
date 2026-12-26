@@ -139,6 +139,7 @@ Where it waits, say in the chat what will be built, the way that section's *How 
 ### 5. Implement
 
 - **If a screen that exists will change, take its *before* picture first** (`docs/tech/development-guide.md` § Screenshots in a pull request) and keep it in a scratch directory of your own, outside the checkout, where `/pr-create` finds it
+- **If the look of a screen is still to be chosen**, choose it first, as step 1 of § The screen is checked before the pull request there says
 - Implement the feature following the plan
 - Follow the code organization conventions in `docs/tech/development-guide.md`:
   - **Reuse first** — use existing utilities, hooks, and shared components
@@ -149,6 +150,8 @@ Where it waits, say in the chat what will be built, the way that section's *How 
 - Add auth middleware where needed
 
 ### 6. Verify
+
+**If a screen changes, check it on its own pictures** (`docs/tech/development-guide.md` § The screen is checked before the pull request): awkward real data, looked at with your own eyes, then the design skills that section names, and fix what they find.
 
 Run the gates this change asks for — `npm run check` is the fast tier, and it
 reads `scripts/gates.mjs` to decide which of them the diff touched (ADR-0062):

@@ -1333,6 +1333,56 @@ association and not a proof), and the commonest fault was a change described and
 A pull request that changes what a person sees in the web app shows it in its description. The maintainer
 judges a screen from there, without checking the branch out.
 
+#### The screen is checked before the pull request
+
+Whoever changes how a screen looks or works checks it before the pull request opens, on its own pictures and
+not on the code. Two pictures side by side for a curator passed every spec while they stood at different
+heights: nobody had looked at a panorama beside an upright photograph (#3653).
+
+1. **Before the code, where a look is still to be chosen** (a new screen, a new kind of element): start from
+   what the project has, and only then from the skill `frontend-design`. The look is decided: ADR-0314 and
+   ADR-0324, the tokens in `frontend/src/theme/tokens.ts`, and the shared components
+   (`docs/tech/shared-frontend-patterns.md`). Give them to the skill as its brief, since without one it
+   invents a palette and typefaces. A change to a screen that keeps its look skips this step.
+2. **Take pictures on awkward real data**, from the branch's server, and look at each one. This is the step
+   that finds the most. Find in the development database the cases the change can meet: the longest name, a
+   panorama beside an upright photograph, an empty field, no picture, one row and a hundred. Add a narrow
+   window, about 900 wide. Look for what stands out of line, is cut, jumps, repeats or says nothing, and read
+   every line as the person who will use it. These pictures are for the check: the description carries only
+   those § The pictures in the description asks for.
+3. **Give the same pictures to the skill `design:design-critique`**, with who uses the screen and what for.
+4. **Run `design:accessibility-review`** on the running screen: the keyboard alone, 200 % zoom, and a scan
+   with axe-core (`frontend/node_modules/axe-core/axe.min.js`, the copy Lighthouse brings, added to the page
+   by a Playwright script). The bar is WCAG 2.2 AA. Its smallest press target is
+   [24 by 24 pixels](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html); the 44 the skill
+   names is level AAA.
+5. **Fix what the check found and take the picture again.** A finding that is not fixed gets its reason, and
+   one the branch did not bring is handled as a review's is (`/pr-create` § 8, *Dispositions*).
+
+*Looked at in the running app* in the description says in one line what was checked: the cases, the skills
+and what they changed.
+
+**How much of it a change owes:**
+
+| The branch changes on screen | Owed |
+|---|---|
+| Layout, a new or changed element, colour, size, pictures | steps 2 to 5; step 1 where a look is chosen |
+| How a control behaves, with the same look | steps 2, 4 and 5 |
+| Words only | step 2 with the longest text, and `docs/tech/interface-writing.md` |
+| Nothing | none |
+
+- **A skill advises, and the project decides.** Where one contradicts an ADR, a token or
+  `docs/tech/interface-writing.md`, the project's rule holds.
+- **Without the skills.** `frontend-design` and `design:*` are plugins of the person's own Claude, not part
+  of the repository. Where they are missing (Codex, another machine), do steps 2 and 5, the keyboard, the
+  zoom and axe-core all the same, and answer from the pictures: what draws the eye first and should it, is
+  the next action plain, do equal things look equal, does it match the screens beside it. Say in the
+  description that the skills were not there.
+- **The dark theme and a phone** are not checked for their own sake: both wait for the redesign.
+  A picture of either that § The pictures in the description asks for is still taken and looked at.
+
+#### The pictures in the description
+
 **When they are owed** is read from `git diff --name-only main...HEAD`:
 
 | The branch changes | The description has |
