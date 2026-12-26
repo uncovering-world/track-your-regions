@@ -1,7 +1,7 @@
 # ADR-0289: A famous person's place is titled by the person, then what they did there
 
 **Date:** 2026-12-22
-**Status:** Accepted
+**Status:** Accepted — decisions 1 and 4 narrowed by [ADR-0331](0331-a-place-with-a-name-of-its-own-is-shown-by-it-and-only-a-list-is-by-the-person.md): a place with a name of its own is shown by it
 **Narrows:** [ADR-0281](0281-famous-peoples-places-are-a-kind-named-by-what-happened-there.md) decisions 3 and 6
 
 ---

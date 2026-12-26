@@ -76,17 +76,17 @@ describe("a famous person's marker on a Discover card (ADR-0277)", () => {
   });
 });
 
-describe("a place with a name of its own in Famous people's places (ADR-0281)", () => {
+describe("what a card in Famous people's places calls its place (ADR-0331)", () => {
   it('is called what happened there on that kind\'s card, and its own name on another\'s', () => {
     const manor = {
-      ...arc, id: 91, name: 'Woolsthorpe Manor', kind_id: 11, type: 'birthplace', has_parts: false, location_count: 1,
-      kinds: [{ kind_id: 6 }, { kind_id: 11, place_name: 'Isaac Newton: born here (Woolsthorpe Manor)' }],
+      ...arc, id: 91, name: 'Where Isaac Newton was born', kind_id: 11, type: 'birthplace', has_parts: false, location_count: 1,
+      kinds: [{ kind_id: 6 }, { kind_id: 11, place_name: 'Isaac Newton: born here' }],
     } as unknown as Experience;
     const { unmount } = render(<ExperienceCard experience={manor} isVisited={false} onClick={() => {}} showCheckbox />);
     // jsdom draws a `strong` as a block, which puts a space after it in the name it computes.
-    expect(screen.getByRole('button', { name: /^Isaac Newton ?: born here \(Woolsthorpe Manor\)$/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Isaac Newton ?: born here$/ })).toBeTruthy();
     unmount();
     render(<ExperienceCard experience={{ ...manor, kind_id: 6 }} isVisited={false} onClick={() => {}} showCheckbox />);
-    expect(screen.getByRole('button', { name: 'Woolsthorpe Manor' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Where Isaac Newton was born' })).toBeTruthy();
   });
 });

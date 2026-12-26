@@ -88,18 +88,18 @@ describe('the row of a place', () => {
   });
 });
 
-describe("the name of a row in Famous people's places (ADR-0281)", () => {
-  /** The house museum Newton was born in, on its row in that kind. */
+describe("the name of a row in Famous people's places (ADR-0331)", () => {
+  /** A place stored under an earlier form of what happened there, on its row in that kind. */
   const manor = {
-    ...groeningemuseum, id: 91, name: 'Woolsthorpe Manor', kind_id: 11, type: 'birthplace',
-    kinds: [{ kind_id: 6 }, { kind_id: 11, place_name: 'Isaac Newton: born here (Woolsthorpe Manor)' }],
+    ...groeningemuseum, id: 91, name: 'Where Isaac Newton was born', kind_id: 11, type: 'birthplace',
+    kinds: [{ kind_id: 6 }, { kind_id: 11, place_name: 'Isaac Newton: born here' }],
   } as unknown as Experience;
 
-  it('is what happened there, with its own name in brackets', () => {
+  it('is what the kind calls it', () => {
     renderRow({ experience: manor });
     // The person in bold, and the whole title as it reads (`PlaceTitle`).
-    expect(screen.getByText('Isaac Newton', { selector: 'strong' }).parentElement).toHaveTextContent('Isaac Newton: born here (Woolsthorpe Manor)');
-    expect(screen.getByRole('button', { name: 'Open Isaac Newton: born here (Woolsthorpe Manor)' })).toBeTruthy();
+    expect(screen.getByText('Isaac Newton', { selector: 'strong' }).parentElement).toHaveTextContent('Isaac Newton: born here');
+    expect(screen.getByRole('button', { name: 'Open Isaac Newton: born here' })).toBeTruthy();
   });
 
   it.each([
@@ -107,6 +107,6 @@ describe("the name of a row in Famous people's places (ADR-0281)", () => {
     ["among a curator's rejected places", { experience: manor, isRejected: true }],
   ])('is its own name %s', (_where, more) => {
     renderRow(more);
-    expect(screen.getByText('Woolsthorpe Manor')).toBeTruthy();
+    expect(screen.getByText('Where Isaac Newton was born')).toBeTruthy();
   });
 });

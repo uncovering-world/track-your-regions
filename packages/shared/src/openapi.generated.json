@@ -39794,7 +39794,7 @@
             ]
           },
           "place_name": {
-            "description": "What the place is called in this kind, only where that is not its own name: in Famous people's places a house museum is \"Isaac Newton: born here (Woolsthorpe Manor)\" (ADR-0281).",
+            "description": "What the place is called in this kind, only where that is not its own name: in Famous people's places a place with no name but what happened there is called by it, \"Ada Lovelace: lived here\" (ADR-0331).",
             "type": "string"
           }
         },
@@ -46543,7 +46543,7 @@
             ]
           },
           "place_name": {
-            "description": "What the place is called in this kind, only where that is not its own name: in Famous people's places a house museum is \"Isaac Newton: born here (Woolsthorpe Manor)\" (ADR-0281).",
+            "description": "What the place is called in this kind, only where that is not its own name: in Famous people's places a place with no name but what happened there is called by it, \"Ada Lovelace: lived here\" (ADR-0331).",
             "type": "string"
           }
         },

@@ -10,6 +10,8 @@
  */
 
 import { foldLabel } from '@tyr/shared/labels';
+import { lifePlaceName, type LifeAct } from '@tyr/shared/commemorates';
+import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import { hasExtent } from './experienceTypes';
 
 interface PlaceKind {
@@ -71,9 +73,9 @@ interface KindNamed {
 }
 
 /**
- * What the row's kind calls the place (ADR-0281): in Famous people's places a
- * house museum is "Isaac Newton: born here (Woolsthorpe Manor)", and
- * everywhere else it is its own name, `row.name`. Asked by every surface that
+ * What the row's kind calls the place: its own name, `row.name`, save that Famous
+ * people's places makes afresh a name that says only what happened there, "Ada
+ * Lovelace: lived here" (ADR-0331). Asked by every surface that
  * shows a place under one kind. A surface over all of a place's kinds (Map
  * mode's pins, the search) and a curator's screen read `row.name`, and a row
  * that may stand for either says so with `ownName`. The server makes the name;
@@ -84,16 +86,22 @@ export function nameInKind(row: KindNamed, ownName = false): string {
   return row.kinds?.find(kind => kind.kind_id === row.kind_id)?.place_name ?? row.name;
 }
 
+/** A row that may name the people whose lives its place was part of. */
+interface NamedForLives extends KindNamed {
+  marked_lives?: ReadonlyArray<{ label: string; acts?: LifeAct[]; near?: boolean }>;
+}
+
 /**
  * Whether the name the row shows holds what a reader typed, both sides folded,
- * so a search finds what the screen shows whatever the row holds (#835). A name
- * a kind makes holds the place's own, so either finds it. A colon counts for
- * nothing: "ada lovelace lived" finds "Ada Lovelace: lived here". Nothing typed
- * finds every row.
+ * so a search finds what the screen shows whatever the row holds (#835). In
+ * Famous people's places the people are searched too: "newton" finds
+ * Woolsthorpe Manor. A colon counts for nothing: "ada lovelace lived" finds
+ * "Ada Lovelace: lived here". Nothing typed finds every row.
  */
-export function nameHolds(row: KindNamed, typed: string): boolean {
+export function nameHolds(row: NamedForLives, typed: string): boolean {
   const searched = (text: string) => foldLabel(text.replaceAll(':', ''));
-  return searched(nameInKind(row)).includes(searched(typed));
+  const people = row.kind_id === FAMOUS_PEOPLES_PLACES_KIND_ID ? lifePlaceName(row.marked_lives ?? []) : null;
+  return [nameInKind(row), people ?? ''].some(text => searched(text).includes(searched(typed)));
 }
 
 /**

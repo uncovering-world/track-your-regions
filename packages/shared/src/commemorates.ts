@@ -199,14 +199,14 @@ const DEEDS_PATTERN = `(${ANY_ACT}(, ${ANY_ACT})*( and ${ANY_ACT})?|${SPENT_TIME
  * What a name made of lives looks like (`lifePlaceName`), as one regular
  * expression JavaScript and Postgres both read, asked without regard to case.
  * Built from the words `lifePlaceName` writes, so a title it makes is always
- * one this finds, its place's own name in brackets or not.
+ * one this finds.
  *
  * It finds the form ADR-0281 gave these names too, "Where Elin Pelin lived",
  * "Birthplace of Franz Schubert" and "A place in the life of Karl Marx": a
  * place keeps the name it is stored under until its source's next run.
  */
 export const LIVES_NAME_PATTERN = [
-  `^.+: ${DEEDS_PATTERN}( \\(.+\\))?$`,
+  `^.+: ${DEEDS_PATTERN}$`,
   '^(near the )?birthplace of .',
   '^a place in the life of .',
   '^(near )?where .+ (was born|were born|lived|studied|worked|died)( |,|$)',
@@ -218,16 +218,14 @@ const LIVES_NAME = new RegExp(LIVES_NAME_PATTERN, 'i');
 export const isMadeOfLives = (name: string): boolean => LIVES_NAME.test(name);
 
 /**
- * What a place is called in Famous people's places (ADR-0281 decision 7): what
- * happened there, and its own name after it in brackets, "Isaac Newton: born
- * here (Woolsthorpe Manor)". An own name that is itself made of lives, "Where
- * Isaac Newton was born", would say the same twice and is left out. The own
- * name is the whole of it where nobody's life is named.
+ * What a place is called in Famous people's places (ADR-0331): its own name
+ * where it has one, "Woolsthorpe Manor", however many people lived there. A
+ * place known only for its people is called by what happened there, "Ada
+ * Lovelace: lived here", made afresh of the lives it holds, since its stored
+ * name may be an earlier run's.
  */
 export function nameInLives(ownName: string, lives: readonly NamedLife[]): string {
-  const made = lifePlaceName(lives);
-  if (made === null) return ownName;
-  return isMadeOfLives(ownName) ? made : `${made} (${ownName})`;
+  return isMadeOfLives(ownName) ? lifePlaceName(lives) ?? ownName : ownName;
 }
 
 /** One piece of a title: a person's name, which a screen sets in bold, or the words round it. */
@@ -236,7 +234,7 @@ export interface TitlePart {
   person: boolean;
 }
 
-const TITLE = new RegExp(`^(.+: ${DEEDS_PATTERN})( \\(.+\\))?$`, 'i');
+const TITLE = new RegExp(`^.+: ${DEEDS_PATTERN}$`, 'i');
 const DEEDS = new RegExp(`(.+?)(: ${DEEDS_PATTERN}(?:; |$))`, 'gi');
 
 /**
@@ -249,17 +247,14 @@ const DEEDS = new RegExp(`(.+?)(: ${DEEDS_PATTERN}(?:; |$))`, 'gi');
  * Duke of Wellington" holds one, so the first two of three people are one part.
  */
 export function titleParts(name: string): TitlePart[] | null {
-  const title = TITLE.exec(name);
-  if (!title) return null;
-  const parts = [...title[1].matchAll(DEEDS)].flatMap(([, people, deeds]) => {
+  if (!TITLE.test(name)) return null;
+  return [...name.matchAll(DEEDS)].flatMap(([, people, deeds]) => {
     const and = people.lastIndexOf(' and ');
     const named = and < 0
       ? [{ text: people, person: true }]
       : [{ text: people.slice(0, and), person: true }, { text: ' and ', person: false }, { text: people.slice(and + 5), person: true }];
     return [...named, { text: deeds, person: false }];
   });
-  const own = name.slice(title[1].length);
-  return own ? [...parts, { text: own, person: false }] : parts;
 }
 
 /** One group of a title, "Ada Lovelace: lived near here", as a clause: "Ada Lovelace lived", near the place. */
@@ -273,19 +268,15 @@ function clauseOf(people: string, deeds: string): { said: string; near: boolean 
 /**
  * A place's name as a sentence takes it (ADR-0289): a title made of lives has a
  * colon of its own, so "the same place as Franz Kafka: lived here" becomes
- * "the same place as the place where Franz Kafka lived". A place with a name of its own in
- * the title's brackets is that name, "Woolsthorpe Manor", and any other name is
+ * "the same place as the place where Franz Kafka lived". Any other name is
  * itself. `start` opens the sentence, and gives the phrase its capital.
  *
  * Read off the title, as `titleParts` is, so a caller holds the name alone. A
  * title standing as a title keeps its form: a heading, a list's row.
  */
 export function placeInSentence(name: string, at: 'start' | 'within' = 'within'): string {
-  const title = TITLE.exec(name);
-  if (!title) return name;
-  const own = name.slice(title[1].length);
-  if (own) return own.slice(' ('.length, -')'.length);
-  const clauses = [...title[1].matchAll(DEEDS)].map(([, people, deeds]) => clauseOf(people, deeds));
+  if (!TITLE.test(name)) return name;
+  const clauses = [...name.matchAll(DEEDS)].map(([, people, deeds]) => clauseOf(people, deeds));
   // Each clause says "where" again only where one stands at the place and the one before it near it, or the reverse.
   const said = clauses.map(({ said: clause, near }, index) => {
     if (index > 0 && clauses[index - 1].near === near) return clause;

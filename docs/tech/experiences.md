@@ -6957,23 +6957,22 @@ link with the old words in it opens the same place and takes the new ones.
 and the review page. `titleParts` (`@tyr/shared/commemorates`) reads the people off the name itself, since
 most answers carry the name alone; any other name has no such part. Search results, the
 page's title, a picture's alternative text and a control's label hold the same words as plain text. Where a
-row cuts a name to one line, this title takes two (`PlaceTitleLine`). Since a name starts with the person, a
-list ordered by name is ordered by the person.
+row cuts a name to one line, this title takes two (`PlaceTitleLine`). Since such a title starts with the person, a
+list ordered by name orders these places by the person, and a place with a name of its own by that name.
 
 **A sentence takes the title as a phrase**, since the title has a colon of its own: "Is the place where Ada
 Lovelace lived in Westminster, or in Camden?". `placeInSentence` (`@tyr/shared/commemorates`) reads the phrase off the title, and the
 curator's questions, the lines after an answer, the history, the links from one
-place's card to another (`PlaceLink`) and the backend's refusals call it. A place with a
-name of its own in the title's brackets is that name (`docs/tech/interface-writing.md` § 14).
+place's card to another (`PlaceLink`) and the backend's refusals call it (`docs/tech/interface-writing.md` § 14).
 
-**A place with a name of its own** is called in this kind by what happened there, with its own name in
-brackets: "Isaac Newton: born here (Woolsthorpe Manor)" (ADR-0281 decision 7). In every other kind it
-is Woolsthorpe Manor. The name is made whenever it is answered and is stored nowhere. `nameInLives`
-(`@tyr/shared/commemorates`) words it with `lifePlaceName`, and leaves out an own name that is
-itself made of lives (`isMadeOfLives`, over `LIVES_NAME_PATTERN`, which finds the form before ADR-0289 too, "Where Elin
-Pelin lived"): this kind shows such a place by its new title before a run has written it. `namingLivesSql` (`backend/src/db/lifePlaceNames.ts`) reads the lives: the
-people of the line `commemorates` whose acts were read. It answers none where a curator named a marker, a
-place only Famous people's markers' own record holds, so the curator's words stand there without brackets.
+**A place with a name of its own** is called by it here as in every other kind, however many people lived there:
+"Kensington Palace" ([ADR-0331](../decisions/0331-a-place-with-a-name-of-its-own-is-shown-by-it-and-only-a-list-is-by-the-person.md)).
+A place whose stored name is itself made of lives (`isMadeOfLives`, over `LIVES_NAME_PATTERN`, which finds the
+form before ADR-0289 too, "Where Elin Pelin lived") is named afresh whenever it is answered, so this kind shows
+its new title before a run has written it (`nameInLives`, `@tyr/shared/commemorates`). `namingLivesSql`
+(`backend/src/db/lifePlaceNames.ts`) reads the lives: the people of the line `commemorates` whose acts were
+read. It answers none where a curator named a marker, a place only Famous people's markers' own record holds,
+so the curator's words stand.
 
 - **The answer.** The kind's entry in `kinds` carries the name as `place_name`, only where it differs from
   the place's own `name`, on a region list's row, its tail's and its sections' rows and the place's own
@@ -6981,7 +6980,7 @@ place only Famous people's markers' own record holds, so the curator's words sta
 - **A surface under one kind** shows it (`nameInKind`, `utils/placeKinds.ts`): the row in the kind's group
   of Map mode's list, the open card of a place in this kind alone, Discover's card, panel, hover card and page title, and the world map
   of this kind. The kind's rows are ordered by it (`inNameOrder`), and *Filter by name* finds the place by
-  it and so by its own name too (`nameHolds`).
+  it and by its people (`nameHolds`).
 - **A surface where no kind is chosen** shows the place's own name: Map mode's open card where
   the place is in several kinds, its pins and hover card, the world map of every kind, the search, a visit and the traveller's export. So do
   an address's words, a link to a maps site and every curator's screen, the rejected rows among them.
@@ -7000,7 +6999,9 @@ run admits it again.
 The address stands on a line of its own under the picture (`AddressLine`, ADR-0312). `PlaceMapCredit` lower on the
 page carries the map's credit, once.
 
-**What a list says** (ADR-0280, narrowed by ADR-0281 and ADR-0290). The name says whose place it is and what happened, so
+**What a list says** (ADR-0280, narrowed by ADR-0281, ADR-0290 and ADR-0331). Under a name of the place's own the line says whose
+place it is: "Isaac Newton: born here" of one or two people, and of more the first two and a count, "Anne, Queen of Great
+Britain; William III of England and 4 others". Where the name says whose place it is and what happened,
 the line under it says who they were and when: "Austrian dramatist and poet, here 1812–1813". The years in
 brackets at the end of the description are left out there (`withoutLastYears`), since two pairs of years
 would be read as one another. Of several people it says each in the name's order, parted by semicolons, by name
@@ -7009,7 +7010,8 @@ only where one of them has no description. The line takes two lines and is cut a
 "1828" under "Franz Schubert: died here", "From 1945", "Until 1903". A year of one of several acts says
 which: "Died in 1929". A place with no year read has no line. It
 stands where a place's subtitle does, on Discover's card, both hover cards and a row of Map mode's list that is under no person (`subtitleOf`
-in `lifeWords.ts`), and gives way to a subtitle of the place's own. The row carries the people, each by their Wikidata item (`qid`) and name, who they were (`who`), their acts and
+in `lifeWords.ts`), and there gives way to a subtitle of the place's own. The open card, which has a line for each
+person, says under a name of the place's own what the place is and no more (`cardSubtitleOf`). The row carries the people, each by their Wikidata item (`qid`) and name, who they were (`who`), their acts and
 their years as `marked_lives` (`markedLivesSql`), whichever of its kinds the row is under. A row says them in this kind alone: Casa Azul's
 among the art museums is of a museum (#3498). The words are made from them, so a curator's correction moves the row and the card alike. Two people whose years differ are named, each with theirs.
 

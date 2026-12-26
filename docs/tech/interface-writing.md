@@ -352,12 +352,12 @@ meaning of its own, and the sentence still reads the same aloud. The words do no
 lives (below). The name is a React element (`<strong>{name}</strong>`), never spliced into a string, so a name holding
 `<` or `&` renders as text. A name a person wrote, such as a curator's note, stays as written.
 A place shown by its title rather than in a sentence keeps the title's own weight, with one exception:
-in Famous people's places the title starts with the person, and only the person is bold,
+in Famous people's places a place with no name of its own is titled by the person, and only the person is bold,
 "**Ada Lovelace**: lived here" (`PlaceTitle`, ADR-0289).
 
 **Inside a sentence such a title is worded as a phrase**, since its colon would cut the sentence in two.
 The phrase says what happened there, "the place where Ada Lovelace lived", and is bold whole, as any
-name is. A place whose title ends in a name of its own is that name: "Woolsthorpe Manor". The rule is
+name is. The rule is
 `placeInSentence` in `@tyr/shared/commemorates`, which both sides call and which leaves any other name
 as it is. `NamedPlace` draws it in bold, and `SentenceWithPlaces` does so in a question that is also its
 buttons' label. A name that is a link inside a sentence is worded alike and marked by the link, not by

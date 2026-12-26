@@ -9,7 +9,6 @@ describe("a place's title (ADR-0289)", () => {
     ['Ada Lovelace: lived here', ['Ada Lovelace']],
     ['Paul Cézanne and Paul Signac: lived and worked here', ['Paul Cézanne', 'Paul Signac']],
     ['A: born here; B: lived near here', ['A', 'B']],
-    ['Isaac Newton: born here (Woolsthorpe Manor)', ['Isaac Newton']],
     // A name of the place's own, one a curator wrote, and one stored before the next run.
     ['Woolsthorpe Manor', []],
     ['The house at the Minute', []],
