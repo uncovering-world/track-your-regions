@@ -423,7 +423,8 @@ by `services/sync/unescoApi.ts`, #2075).
   the run reads, `unescoFields.ts`) is a dump of the catalog, kept as a local copy in `DUMPS_DIR`
   dated by the day it was taken. The run reads the copy in place and asks the portal nothing
   until the seventh UTC midnight after the day its name carries (`UNESCO_FRESH_DAYS`, counted
-  from that day, not from the hour it was fetched); an older copy, or none, is fetched once,
+  from that day, not from the hour it was fetched); an older copy, one of an earlier day that lacks a
+  field the run reads, or none, is fetched once,
   whole, over one connection, with no `HEAD`
   first, since every request counts against the daily allowance and the export names no size
   (read on 2026-12-08: a `HEAD` answers 200 with no `Content-Length`, no `Last-Modified` and no

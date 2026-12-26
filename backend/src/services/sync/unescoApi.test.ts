@@ -21,6 +21,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { userAgent } from '../../config/userAgent.js';
 import { WaitBudget } from './sourceRetry.js';
 import type { SyncProgress } from './types.js';
+import { UNESCO_EXPORT_FIELDS } from './unescoFields.js';
 
 /** The ledger's rows of the export, as the first fetch of each file records them. */
 const ledger = vi.hoisted(() => ({
@@ -70,8 +71,10 @@ vi.mock('../dumps/runInputs.js', () => ({
 
 const { readUnescoRecords, recordAsText } = await import('./unescoApi.js');
 
+/** Every field the run reads, as the portal sends one that is empty. */
+const EVERY_FIELD = Object.fromEntries(UNESCO_EXPORT_FIELDS.map((field) => [field, null]));
 const RECORDS = JSON.stringify([
-  { id_no: '208', name_en: 'Bamiyan Valley', criteria_txt: '(i)(ii)(iii)(iv)' },
+  { ...EVERY_FIELD, id_no: '208', name_en: 'Bamiyan Valley', criteria_txt: '(i)(ii)(iii)(iv)' },
 ]);
 const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
 const day = (date: Date) => date.toISOString().slice(0, 10).replaceAll('-', '');
@@ -231,6 +234,39 @@ describe('the World Heritage list read from its local copy (#2075)', () => {
     expect(records).toHaveLength(1);
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(readdirSync(dir)).toEqual([`unesco-${today()}-whc001.json`]);
+  });
+
+  describe('where the copy was taken before the run read one of its fields', () => {
+    // A field set to undefined is left out of the JSON.
+    const BEFORE = JSON.stringify([{ ...EVERY_FIELD, secondary_dates: undefined, id_no: '320', name_en: 'Works of Antoni Gaudí' }]);
+    const hold = (name: string) => {
+      writeFileSync(join(dir, name), BEFORE);
+      ledger.recorded.set(name, sha256(BEFORE));
+    };
+    beforeEach(() => { vi.spyOn(console, 'warn').mockImplementation(() => undefined); });
+
+    it('takes a new one, however young it is, and names that one on the run\'s row', async () => {
+      hold(`unesco-${daysAgo(2)}-whc001.json`);
+      fetchMock.mockResolvedValue(ok(RECORDS));
+
+      const records = await readUnescoRecords(makeProgress());
+
+      expect(records.map(r => r.name_en)).toEqual(['Bamiyan Valley']);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(readdirSync(dir)).toEqual([`unesco-${today()}-whc001.json`]);
+      expect(ledger.copiesRead.at(-1)).toEqual([77, 'unesco-whc001', iso(today())]);
+    });
+
+    it('reads it all the same where it was taken today', async () => {
+      hold(`unesco-${today()}-whc001.json`);
+
+      const records = await readUnescoRecords(makeProgress());
+
+      expect(records.map(r => r.name_en)).toEqual(['Works of Antoni Gaudí']);
+      expect(fetchMock).not.toHaveBeenCalled();
+      // No fetch is opened for it, which a build of the same dump under way would refuse.
+      expect(ledger.closed).toEqual([]);
+    });
   });
 
   it('refuses a copy whose bytes are not the sha256 recorded when it was fetched, and takes it again', async () => {
