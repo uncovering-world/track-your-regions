@@ -15,7 +15,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useQueries } from '@tanstack/react-query';
 import { useAuth } from '../../hooks/useAuth';
-import { regionListQuery, useExperienceContext } from '../../hooks/useExperienceContext';
+import { useExperienceContext } from '../../hooks/useExperienceContext';
+import { regionListQuery } from '../../hooks/useRegionList';
 import { showYear, usePastYear } from '../shared/pastYear';
 
 export interface SeeInYear {

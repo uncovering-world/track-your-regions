@@ -1514,7 +1514,7 @@ each build sends. The body is sized as `respond()` sends it (brotli quality 4):
 
 The grids were also measured over 19 653 of those places, the ones a capped read of points returns: 9 678 cells at 0.1°, 11 222 at 0.05° and 14 672 at 0.01°.
 A tenth of a degree is 1.6 screen pixels at zoom 4.5, where the heat hands over to the pins,
-against the heat's 16 px kernel. Rounding each pin before grouping cost a third of the time
+well inside the heat's kernel (`heatmapLayer`). Rounding each pin before grouping cost a third of the time
 (135 against 85 ms through `psql`), so only a cell's mean is rounded. The mean is rounded to
 two decimals, as the overview always was. One decimal would save another 11.6 kB, and it was
 refused for the reason recorded on `DECIMALS`.
@@ -1617,7 +1617,8 @@ and 1 220 000 B and 1 930 000 B until 2026-12-26, when `main` measured
 and what each person did there takes 42 kB of Europe's list and their
 portraits 35 kB. The wall of photographs (#878) measured 1 240 438 B and
 1 964 025 B the same day, with Discover's code out of the entry chunk, and both
-lines are 3 % over it),
+lines are 3 % over it, the 68 kB of coordinates in the list's rows, which
+Discover reads, included),
 and every timing at `warn` set wide for a laptop (LCP 2.5 s,
 TBT 1.2 s, CLS 0.02, TTI 3.5 s, score 0.5): the local run's bytes gate, its
 timings inform. Every one of these lines was set on the database the dev stack

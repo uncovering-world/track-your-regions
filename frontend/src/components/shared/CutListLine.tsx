@@ -6,12 +6,17 @@ import { Box, Typography } from '@mui/material';
  * ends early without a word reads as the catalogue lacking the rest. Draws
  * nothing under a whole list.
  */
-export function CutListLine({ shown, total }: { shown: number; total: number }) {
+export function CutListLine({ shown, total, zoomReads = false }: {
+  shown: number;
+  total: number;
+  /** The map reads the rest as it comes nearer (#3658). */
+  zoomReads?: boolean;
+}) {
   if (shown === 0 || total <= shown) return null;
   return (
-    <Box sx={{ px: 1.5, py: 0.5, borderBottom: '1px solid', borderColor: 'divider', flexShrink: 0 }}>
-      <Typography variant="caption" color="text.secondary">
-        {`These are the best known ${shown.toLocaleString()} of ${total.toLocaleString()} places. Choose a smaller region to see the rest.`}
+    <Box sx={{ px: { xs: 2, sm: 3 }, pt: 1.5, flexShrink: 0 }}>
+      <Typography variant="body2" color="text.secondary">
+        {`These are the best known ${shown.toLocaleString()} of ${total.toLocaleString()} places. ${zoomReads ? 'Zoom in or choose a smaller region' : 'Choose a smaller region'} to see the rest.`}
       </Typography>
     </Box>
   );

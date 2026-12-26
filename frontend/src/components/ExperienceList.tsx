@@ -37,7 +37,7 @@ const THREE_ABREAST = 480;
 export function ExperienceList() {
   const {
     experiences, experiencesLoading, retryExperiences, curatesRegion, noLonger, regionId, viewBounds, selectedExperienceId, setSelectedExperienceId,
-    triggerFlyTo, placeFilter, setPlaceFilter, kindNarrowings, tail, tailPoints, tailGrounds, portraits, getExperienceById, showView,
+    triggerFlyTo, placeFilter, setPlaceFilter, kindNarrowings, tail, tailPoints, tailGrounds, portraits, getExperienceById, showView, regionCut,
   } = useExperienceContext();
   const { isAuthenticated, isCurator, user } = useAuth();
   const { selectedRegion } = useNavigation();
@@ -132,7 +132,7 @@ export function ExperienceList() {
     <>
       <PlaceFilters onAdd={curates ? () => setAdding(true) : undefined}>
         <ListScope
-          listed={inView.listedExperiences.length} total={shown.length} followsMap={inView.followsMap} hidesFolded={inView.hidesFolded}
+          listed={inView.listedExperiences.length} total={shown.length} isCut={regionCut} followsMap={inView.followsMap} hidesFolded={inView.hidesFolded}
           onToggle={isNamed ? undefined : inView.toggleFollowsMap}
           waiting={waiting && {
             onMap: waiting.onMap,
