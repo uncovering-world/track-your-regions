@@ -392,7 +392,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0310](0310-an-account-exists-only-once-its-address-is-proven.md) | An account exists only once its address is proven | Accepted | 2026-12-24 |
 | [0312](0312-a-places-address-is-one-line-shown-as-the-order-of-its-sources-gives-it.md) | A place's address is one line, shown as the order of its sources gives it | Accepted | 2026-12-24 |
 | [0313](0313-a-famous-persons-portrait-is-their-picture-in-wikidata-held-once-for-all-their-places.md) | A famous person's portrait is their picture in Wikidata, held once for all their places | Accepted — decision 5, and what decision 3 says of taking a portrait away, narrowed by [0316](0316-a-curator-chooses-a-persons-portrait-for-all-their-places-and-no-run-changes-it.md) | 2026-12-24 |
-| [0314](0314-a-travellers-screen-is-the-map-and-one-still-panel-and-green-says-only-i-was-here.md) | A traveller's screen is the map and one still panel, and green says only "I was here" | Accepted — decision 7 replaced by [0324](0324-the-interface-is-set-in-alegreya-sans-and-titles-in-charis.md) | 2026-12-24 |
+| [0314](0314-a-travellers-screen-is-the-map-and-one-still-panel-and-green-says-only-i-was-here.md) | A traveller's screen is the map and one still panel, and green says only "I was here" | Accepted — decision 7 replaced by [0324](0324-the-interface-is-set-in-alegreya-sans-and-titles-in-charis.md), the heat's colour in decision 4 by [0333](0333-the-heat-is-stepped-and-madder.md) | 2026-12-24 |
 | [0316](0316-a-curator-chooses-a-persons-portrait-for-all-their-places-and-no-run-changes-it.md) | A curator chooses a person's portrait for all their places, and no run changes it | Accepted | 2026-12-24 |
 | [0317](0317-a-house-is-given-to-a-person-only-where-its-article-means-them-and-no-namesake.md) | A house is given to a person only where its article means them and no namesake | Accepted | 2026-12-24 |
 | [0318](0318-a-place-of-worships-type-follows-its-rule-without-a-curator.md) | A place of worship's type follows its rule without a curator | Accepted | 2026-12-24 |
@@ -409,6 +409,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0329](0329-the-website-and-the-makers-follow-the-order-of-the-sources-and-ask-nobody-which-is-right.md) | The website and the makers follow the order of the sources, and nobody is asked which source is right | Accepted | 2026-12-26 |
 | [0331](0331-a-place-with-a-name-of-its-own-is-shown-by-it-and-only-a-list-is-by-the-person.md) | A place with a name of its own is shown by it, and only a list is by the person | Accepted | 2026-12-26 |
 | [0332](0332-wikimedia-commons-is-read-whole-from-its-weekly-search-index.md) | Wikimedia Commons is read whole from its weekly search index | Accepted | 2026-12-27 |
+| [0333](0333-the-heat-is-stepped-and-madder.md) | The heat is drawn in steps, in madder | Accepted | 2026-12-26 |
 | [0334](0334-a-run-does-not-start-without-the-copies-it-reads.md) | A run does not start without the copies it reads | Accepted | 2026-12-27 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
