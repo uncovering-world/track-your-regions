@@ -109,7 +109,7 @@ async function shortDisk(needs: readonly Need[]): Promise<{ dir: string; need: n
  * Throws where the database's disk cannot hold `bytes` more and the headroom:
  * what a re-derive writes (#1526), a copy of each derived table beside the
  * live one, which it measures on the live tables rather than estimates, or what
- * a build of the articles about houses does. `what` names it in the refusal.
+ * a build from a search index does (`searchIndex/`). `what` names it in the refusal.
  * What it writes outside the database (`files`) is held to that directory's own
  * disk, and added up where the two are one.
  */

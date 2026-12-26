@@ -92,7 +92,7 @@ vi.mock('../../sync/lifeHomes/pool.js', () => ({
 
 const { pool } = await import('../../../db/index.js');
 const { buildArticles } = await import('./articleBuild.js');
-const { dropFile, latestArticles, recordFile } = await import('./articleTables.js');
+const { latestArticles, recordFile, staged: stagedFiles } = await import('./articleTables.js');
 const { HOUSE_EDITIONS } = await import('./editions.js');
 
 const TABLES = ['house_articles', 'house_article_links', 'house_article_editions', 'house_article_parts', 'house_article_staging', 'house_title_staging'];
@@ -212,7 +212,7 @@ describe('buildArticles (ADR-0300)', () => {
 
   it('forgets that a file was read with what was staged of it', async () => {
     await recordFile('enwiki_content-20261220-00000.json.bz2', [FINCA]);
-    await dropFile('enwiki_content-20261220-00000.json.bz2');
+    await stagedFiles.drop('enwiki_content-20261220-00000.json.bz2');
     expect(await staged()).toEqual([0, 0, 0]);
   });
 
