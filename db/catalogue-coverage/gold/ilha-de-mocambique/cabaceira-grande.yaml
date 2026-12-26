@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cabaceira-grande
+statements:
+  name: Cabaceira Grande
+  shape: area
+  placed_in: {value: Mozambique > Nampula Province > Mossuril District > Cabaceira Grande, source: "https://www.mossuriloficial.com/pt/poi/igreja-de-nossa-senhora-dos-remedios/"}
+  access: {value: open, source: "https://www.mossuriloficial.com/pt/poi/igreja-de-nossa-senhora-dos-remedios/", note: "a village where people live. By an unpaved road from Mossuril or Chocas Mar, over sand that can be flooded at high tide, or by boat. The British travel advice, read on 24 December 2026, names two other districts of Nampula Province to keep away from, Memba and Eráti"}
+  visible: something
+  picture: {rule: "The village or its shore, with the houses of the fishermen", note: "Commons has pictures of its church alone, which stands in the church's file"}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.mossuriloficial.com/pt/poi/igreja-de-nossa-senhora-dos-remedios/"
+  - "https://www.mossuriloficial.com/pt/o-que-fazer-o-que-ver/"
+  - "https://fr.wikipedia.org/wiki/Église_Nossa_Senhora_dos_Remédios"
+  - "https://pt.wikipedia.org/wiki/Mossuril_(distrito)"
+  - "https://mocambiqueeporai.blogspot.com/2016/03/e-finalmente-ilha-de-mocambique.html"
+  - "https://visao.pt/viagens/2009-08-07-ilha-de-mocambiquef524861/"
+  - "https://mozindico.blogspot.com/2025/12/mocambique-ilha-de-mocambique-memorias.html"
+  - "https://www.gov.uk/foreign-travel-advice/mozambique/regional-risks"
+unmodelled: []
+notes: |
+  A village on the mainland about 3 km across the water from the Island of Mozambique, known for its church of 1579, Nossa Senhora dos Remédios,
+  which stands apart on the shore and has a file of its own.
+  Near the church is the governor's Summer Palace of 1765, a ruin by a blog of 2016.
+  The Portuguese had farms here that fed the island. Rich families of the island kept country houses in the village and came for long stays with the people they held as slaves.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: missangas
+ids: {}
+statements:
+  name: Shipwreck beads and old coins
+  alias: [missangas, missangas do mar]
+  shape: none
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://theworld.org/stories/2017/03/10/beads-tell-mozambican-islands-history"}
+  picture: {rule: "Strings of old glass beads from the shore, as they are sold on the island", note: "no picture of them was found on Commons in December 2026"}
+kinds: {}
+sources:
+  - "https://theworld.org/stories/2017/03/10/beads-tell-mozambican-islands-history"
+  - "https://www.portalsaofrancisco.com.br/turismo/ilha-de-mocambique"
+  - "https://www.oclarim.com.mo/todas/memorias-e-fortalezas-no-leste-de-africa-parte-5/"
+  - "https://pt.wikivoyage.org/wiki/Ilha_de_Moçambique"
+  - "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"
+  - "https://mocambiqueeporai.blogspot.com/2018/01/ilha-de-mocambique-ilha-onde-todos-os.html"
+  - "https://www.iol.co.za/news/africa/sunken-treasure-brings-tidal-wave-of-trouble-214643"
+  - "https://ciaud-upt.upt.pt/wp-content/uploads/2026/05/Booklet_Ilha-de-Mocambique_Patrimonio-Mundial-da-UNESCO_PT.pdf"
+unmodelled:
+  - fact: "The beads are picked up on several beaches of the Island of Mozambique and sold in its streets by young men and boys"
+    class: one-of-many-places
+    missing: "an open set of beaches and street sellers; held_at would have to name them whole"
+notes: |
+  Little glass and ceramic beads that the sea washes out of the wrecks round the island. Boys have gathered them at low tide and
+  strung them into necklaces and bracelets, which are sold in the streets with old Portuguese coins and shells. The Portuguese
+  Wikivoyage has silver from old coins made into jewellery too.
+  Beads were once the money of this trade, given for gold, ivory and enslaved people; often a small string of them bought a person, by The World,
+  whose page bears both 2010 and 2017. It has little blue and white ones coming from Holland. Another story has it that they come from an Arab
+  ship which the Portuguese sank off the fort.
+  Think before you buy. The beads may no longer be gathered, as they are held to be the heritage of all, by a travel blog of January 2018;
+  the pages that tell of boys gathering them are older or have no sure date. By the law on heritage of 1988, Lei n.º 10/88, all archaeological objects are the property of the state, which cannot
+  be made over to anybody else, and what is classed as heritage may not leave the country save for a public purpose, as a newspaper
+  of June 2004 sets out in its report on the porcelain and gold of a wreck off the fort. The government held that the pieces it let go to auction were not classed. No page read says
+  whether anybody is punished for the beads, or stopped with them at the border.
+  No kind of the register holds them: they are found, not made in the region, so they are no regional craft.
+  The Portuguese Wikivoyage warns to look closely at the coins offered and to haggle.

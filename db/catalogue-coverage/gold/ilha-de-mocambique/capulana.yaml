@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: capulana
+ids: {wikidata: Q5037128}
+statements:
+  name: Capulana
+  alias: [Kapulana]
+  shape: none
+  is_class: true
+  placed_in: {value: Mozambique, source: "https://pt.wikipedia.org/wiki/Capulana"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Capulana"
+  picture: {value: "Vending capulanas in the market (1001014151).jpg", note: "a seller with his cloths at a market, in July 2007"}
+kinds:
+  regional-crafts: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Capulana"
+  - "https://pt.wikipedia.org/wiki/Capulana"
+  - "https://en.wikipedia.org/wiki/Tufo_(dance)"
+  - "https://uniquemozambique.com/en/visit-ilha-de-mocambique/"
+unmodelled:
+  - fact: "Capulanas are worn and sold all over Mozambique, and a traveller on the Island of Mozambique expects to buy one there"
+    class: belongs-elsewhere
+    missing: "a craft of a whole country that a city's travellers expect: placed in it it is not listed on the island"
+  - fact: "Capulanas are sold by street sellers and in shops of their own"
+    class: one-of-many-places
+    missing: "goods sold at an open set of places, none of which a page names"
+notes: |
+  A brightly printed cloth of about 2 m by 1 m that women wrap round the body as a skirt or a dress, tie on the head, or use to carry a child on
+  the back. It also serves as a towel, a curtain or a tablecloth, and is often given to a woman as a present.
+  It came by the trade of Arab and Indian merchants, by the Portuguese article as early as the 9th or 10th century, and was first worn by
+  rulers alone. The first ones were red, white and black. Old patterns are sought after and cost more.
+  A dancer of tufo wears a new one for each dance.
+  A page of March 2025 recalls a woman in one before a house of the island. No page read names a shop there that sells them.

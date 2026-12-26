@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: matapa-de-siri-siri
+ids: {}
+statements:
+  name: Matapa de siri-siri
+  alias: [Matapa de siri siri]
+  shape: none
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://www.fondazioneslowfood.com/en/ark-of-taste-slow-food/siri-siri/"}
+  picture: {rule: "A plate of the small green leaves stewed in coconut milk, with rice", note: "no picture of the dish was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.fondazioneslowfood.com/en/ark-of-taste-slow-food/siri-siri/"
+  - "https://mocambiqueeporai.blogspot.com/2018/01/ilha-de-mocambique-ilha-onde-todos-os.html"
+  - "https://eco.sapo.pt/opiniao/ca-na-ilha/"
+unmodelled:
+  - fact: "Matapa de siri-siri was served at the Bar da Sara on the Island of Mozambique, by pages of 2017 and 2018"
+    class: one-of-many-places
+    missing: "a dish served in an open set of places, none of which has a file"
+notes: |
+  The matapa of the island, one of its most important traditional dishes by Slow Food, made not with cassava but with siri-siri, a succulent
+  herb of the beaches, Sesuvium portulacastrum.
+  Macua women pick the leaves when the high tide has just left the mangroves and they taste best, and wash them long in
+  fresh water to take out the salt. They are chopped, boiled for half an hour, then cooked for 30 to 40 minutes more with garlic, onion and
+  coconut milk; the cashews go in last. A travel blog of 2018 has peanuts in it. It is served with rice or xima.
+  The picking is done in groups and is an occasion to meet. The plant also stops bleeding and is laid on the stings of poisonous
+  fish, and it holds the sand against the sea.
+  In January 2018 the Bar da Sara, in Rua da Saúde opposite the old hospital, cooked it over charcoal. Whether it is open in December 2026 is not known.
+  No Wikidata item.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fort-sao-lourenco
+ids: {wikidata: Q10284252}
+statements:
+  name: Fort of São Lourenço
+  alias: [Fortim de São Lourenço, Fort São Lourenço]
+  shape: point
+  location: {lat: -15.050382, lon: 40.726391}
+  placed_in: Mozambique > Nampula Province > Island of Mozambique
+  stood: {from: "170X", source: "https://pt.wikipedia.org/wiki/Fortim_de_São_Lourenço_da_Ilha_de_Moçambique", note: "the English article's infobox has 1714, the German article on the great fort 1707"}
+  construction:
+    - {from: "1695", until: "170X", source: "https://pt.wikipedia.org/wiki/Fortim_de_São_Lourenço_da_Ilha_de_Moçambique", note: "on the foundations of a fort of 1587-1589, pulled down in 1595"}
+  ruined: {source: "https://www.traveladventures.org/continents/africa/ilha-de-mocambique.html", note: "a ruin with its walls and cannon, seen in 2015; since when, no page says"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fort_São_Lourenço_(Mozambique)"
+  picture: {value: "Fort São Lourenço - Mozambique Island.jpg", note: "in January 2011"}
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q10284252"
+  - "https://pt.wikipedia.org/wiki/Fortim_de_São_Lourenço_da_Ilha_de_Moçambique"
+  - "https://en.wikipedia.org/wiki/Fort_São_Lourenço_(Mozambique)"
+  - "https://uk.wikipedia.org/wiki/Форт_де_Сан-Лоренсу"
+  - "https://de.wikipedia.org/wiki/Fortaleza_de_São_Sebastião_(Mosambik)"
+  - "https://www.traveladventures.org/continents/africa/ilha-de-mocambique.html"
+unmodelled: []
+notes: |
+  A small three-cornered fort with two bastions that fills almost the whole of an islet off the southern tip of the island. With the great fort in the north and that of
+  Santo António it covered the entrance of the harbour, and had 22 guns. Vaulted rooms stand in its yard, and ramps lead up to the bastions.
+  A traveller of 2015 waited for low tide, waded over among sea urchins and starfish, and climbed in over the rocks at the back. Cannon lay about on
+  the ground. No page read tells of a boat, a guard or a charge, and whether the way is still open in December 2026 is not known.

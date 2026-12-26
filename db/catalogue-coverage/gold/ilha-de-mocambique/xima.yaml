@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: xima
+ids: {wikidata: Q7067562}
+statements:
+  name: Xima
+  alias: [Chima, Nshima, Nsima]
+  shape: none
+  placed_in:
+    - {value: Mozambique, source: "https://pt.wikipedia.org/wiki/Xima", note: "as xima"}
+    - {value: Malawi, source: "https://pt.wikipedia.org/wiki/Xima", note: "as nsima"}
+    - {value: Zambia, source: "https://pt.wikipedia.org/wiki/Xima", note: "as nshima; the article has the dish come from here"}
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Xima"
+  picture: {value: "Rice and Chima served with prawn and well prepared cassava leaves..JPG", note: "xima and rice with prawns and cassava leaves, in October 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Xima"
+  - "https://fr.wikipedia.org/wiki/Nshima"
+  - "https://en.wikipedia.org/wiki/Ugali"
+  - "https://en.wikipedia.org/wiki/Cuisine_of_Mozambique"
+  - "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"
+  - "https://tangyocean.com/ilha-de-mocambique-mozambique/"
+unmodelled:
+  - fact: "Xima is a staple of whole countries that a traveller on the Island of Mozambique expects to eat there too"
+    class: belongs-elsewhere
+    missing: "a dish of whole countries that a city's travellers expect: placed in them it is not listed on the island"
+  - fact: "Local eating places of the Island of Mozambique serve xima with fish"
+    class: one-of-many-places
+    missing: "a dish served in an open set of places, none of which has a file"
+notes: |
+  A stiff white porridge of maize flour and water, the staple food of many Mozambicans, eaten with a sauce of vegetables, meat, beans or fish.
+  You take a lump with the right hand, roll it into a ball and dip it. On the island it comes with
+  fish; a guide changed in May 2026 points to a stall near the lighthouse for grilled fish with xima, eaten with the hands.
+  Much of Africa eats the same porridge under other names, ugali in Kenya and Tanzania and sadza in Zimbabwe among them. Maize came to Africa
+  from the Americas in the 16th and 17th centuries; before it, sorghum and millet were the common grains.
+  The tradition of nsima in Malawi has been on UNESCO's list of intangible heritage since 2017.

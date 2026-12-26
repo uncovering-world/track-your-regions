@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mussiro
+ids: {}
+statements:
+  name: Mussiro face mask
+  alias: [Mussiro, Musiro, Musiiro]
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/"}
+    - {value: Mozambique > Nampula Province, source: "https://www.fondazioneslowfood.com/en/ark-of-taste-slow-food/siri-siri/"}
+  picture: {value: "Beauty Masks (33565033415).jpg", note: "women on the island in December 2016; the caption on Commons has the paste made of coral and sandalwood, which no other page says"}
+kinds:
+  intangible-heritage: {}
+sources:
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://www.fondazioneslowfood.com/en/ark-of-taste-slow-food/siri-siri/"
+  - "https://thisisafrica.me/?p=10301"
+  - "https://www.mossuriloficial.com/pt/"
+  - "https://www.mossuriloficial.com/pt/poi/ilha-de-mocambique/"
+  - "https://pt.wikipedia.org/wiki/Olax_dissitiflora"
+  - "https://www.got2globe.com/editorial/ilha-de-mocambique-ali-musa-bin-bique/"
+unmodelled:
+  - fact: "Women with faces painted with mussiro are seen in the streets of Macuti Town and at Chocas Mar"
+    class: one-of-many-places
+    missing: "a custom seen wherever people live; held_at would have to name its places whole"
+notes: |
+  A white paste that Makua women spread over the face, plain or in patterns, for a smooth skin and against the sun. It is rubbed with
+  water on a stone from the shrub Olax dissitiflora, n'tunkuti to the Makua: from its roots by Slow Food and the visitors' site of Mossuril, from its
+  bark or stems by Wikipedia.
+  Girls learn it in the rites that lead to womanhood, and the patterns can tell of a woman's standing and whether she is free to marry, by the visitors' site of Mossuril. Once it showed that a girl was a virgin, and she left it off when she
+  married; now it is worn for beauty and as medicine. The women who wear it are called muthiana orera, "beautiful women".
+  It is a living tradition of daily life and no show, one a visitor sees and does not join: ask before you take a picture. A travel magazine did so here, and the woman first went home to mend her mask.
+  The plant has a Wikidata item, Q15384365; the custom has none.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: igreja-de-santo-antonio
+ids: {wikidata: Q592923}
+statements:
+  name: Church of Santo António
+  alias: [Igreja de Santo António, Capela de Santo António]
+  shape: point
+  location: {lat: -15.04347, lon: 40.731974}
+  placed_in: Mozambique > Nampula Province > Island of Mozambique
+  within: {value: island-of-mozambique, source: "https://pt.wikipedia.org/wiki/Fortim_de_Santo_António_na_Ilha_de_Moçambique", note: "inside the small fort of Santo António, about 750 m from the island's southern end"}
+  stood: {from: "15XX", source: "https://pt.wikipedia.org/wiki/Igreja_de_Santo_António_(Ilha_de_Moçambique)", note: "of the first church; the present one is of 1969. No page tells of the church being destroyed between them"}
+  construction:
+    - {until: "1820", source: "https://pt.wikipedia.org/wiki/Igreja_de_Santo_António_(Ilha_de_Moçambique)", note: "found abandoned, it was put in order and its chancel made anew"}
+    - {until: "1969", source: "https://pt.wikipedia.org/wiki/Igreja_de_Santo_António_(Ilha_de_Moçambique)", note: "wholly rebuilt"}
+  dedicated_to: {value: Q167477, source: "https://pt.wikipedia.org/wiki/Fortim_de_Santo_António_na_Ilha_de_Moçambique", note: "Saint Anthony"}
+  visible: something
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Igreja_de_Santo_António_(Ilha_de_Moçambique)"
+  picture: "Mozambique n2.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://www.wikidata.org/wiki/Q592923"
+  - "https://pt.wikipedia.org/wiki/Igreja_de_Santo_António_(Ilha_de_Moçambique)"
+  - "https://es.wikipedia.org/wiki/Iglesia_de_San_Antonio_(Isla_de_Mozambique)"
+  - "https://pt.wikipedia.org/wiki/Fortim_de_Santo_António_na_Ilha_de_Moçambique"
+  - "https://www.madbookings.com/mozambique/holiday/ilha-de-mocambique.htm"
+  - "https://dobrarfronteiras.com/ilha-de-mocambique/"
+unmodelled: []
+notes: |
+  A plain white church with one nave in the Mannerist style, inside a small square fort by the sea on the island's ocean side. Its front has a doorway between pilasters, and it is lit by only three windows.
+  The first fort here is of 1597, or of 1587 by a guide of about 2000; it was destroyed in 1689, and another was probably built between 1758 and 1763. The present one is of 1820, by an inscription over its gate, and
+  served as the harbour master's office. Works of the 20th century changed it.
+  The church was still abandoned in 1822.
+  The ground in front is a landing of the fishermen, and boats go out from the beach round it.
+  Whether one can go in, in December 2026, is not known: no page read tells the hours, or whether mass is held.

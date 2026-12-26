@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ilha-de-sena
+ids: {wikidata: Q49641990}
+statements:
+  name: Sena Island
+  alias: [Ilha de Sena, Ilha das Cobras]
+  shape: area
+  location: {lat: -15.08361, lon: 40.76194}
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://www.voaportugues.com/a/mozambique-07-07-2011-voanews-125167954/1260671.html", note: "the town council of the Island of Mozambique speaks for it"}
+  part_of: {value: dhow-trips, role: member, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/", note: "under the name Ilha das Cobras"}
+  closure: {from: "2011-07", until: "", source: "https://www.voaportugues.com/a/mozambique-07-07-2011-voanews-125167954/1260671.html", note: "outings, tours and parties on Goa and Sena were stopped for an indefinite time after a boat sank and eight people died. No page read tells of the day they were allowed again; a blog of March 2016 has boat trips there for hire, and a guide checked on 30 November 2026 has dhow trips running to Sena"}
+  access: {value: open, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/", note: "by boat only; this guide, checked on 30 November 2026, has dhow trips running to it. The British travel advice, read on 24 December 2026, names two other districts of Nampula Province to keep away from, Memba and Eráti"}
+  visible: something
+  picture: {rule: "The rocky islet of Sena seen from the sea or from its shore", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q49641990"
+  - "https://pt.wikipedia.org/wiki/Ilha_de_Moçambique"
+  - "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"
+  - "https://ciaud-upt.upt.pt/wp-content/uploads/2026/05/Booklet_Ilha-de-Mocambique_Patrimonio-Mundial-da-UNESCO_PT.pdf"
+  - "https://eve.fcsh.unl.pt/en/places/mozambique-island"
+  - "https://www.voaportugues.com/a/mozambique-07-07-2011-voanews-125167954/1260671.html"
+  - "https://mocambiqueeporai.blogspot.com/2016/03/e-finalmente-ilha-de-mocambique.html"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://johnnyafrica.com/ilha-de-mozambique/"
+  - "https://www.gov.uk/foreign-travel-advice/mozambique/regional-risks"
+unmodelled: []
+notes: |
+  A small, uninhabited islet of coral, like the island and Goa Island. Its point lies 5 to 6 km south-east of the Island of
+  Mozambique; an encyclopedia of Portuguese expansion has it to the south-west. Its other name means
+  the island of snakes; no page read says whether there are any.
+  A blog of 2016 calls it rocky and less sought after than Goa Island, and Wikivoyage finds not much to see on it.

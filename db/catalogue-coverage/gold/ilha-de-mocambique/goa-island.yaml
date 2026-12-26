@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: goa-island
+ids: {wikidata: Q49641979}
+statements:
+  name: Goa Island
+  alias: [Ilha de Goa, Watólofu, Saint George Island, Ilha São Jorge]
+  shape: area
+  location: {lat: -15.05278, lon: 40.78444}
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://www.voaportugues.com/a/mozambique-07-07-2011-voanews-125167954/1260671.html", note: "the town council of the Island of Mozambique speaks for it"}
+  part_of: {value: dhow-trips, role: member, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/"}
+  closure: {from: "2011-07", until: "", source: "https://www.voaportugues.com/a/mozambique-07-07-2011-voanews-125167954/1260671.html", note: "outings, tours and parties on Goa and Sena were stopped for an indefinite time after a boat sank and eight people died. No page read tells of the day they were allowed again; a blog of March 2016 has boat trips there for hire, and the writer of a page of 2 April 2026 landed on Goa"}
+  access: {value: open, source: "https://www.goworldtravel.com/ilha-mozambique/", note: "by boat only. The writer of this page of 2 April 2026 was taken over in a wooden boat to walk, climb the lighthouse and swim. A guide checked on 30 November 2026 has half a day by dhow, with snorkelling, from about 25-50 US dollars a person. The British travel advice, read on 24 December 2026, names two other districts of Nampula Province to keep away from, Memba and Eráti"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Goa_Island"
+  picture: "Ilha de Goa, perto da Ilha de Moçambique.jpg"
+  outline: {osm: way/4120171}
+kinds:
+  natural-landmarks: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q49641979"
+  - "https://en.wikipedia.org/wiki/Goa_Island"
+  - "https://fr.wikipedia.org/wiki/Goa_(Mozambique)"
+  - "https://pt.wikipedia.org/wiki/Ilha_de_Moçambique"
+  - "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"
+  - "https://www.voaportugues.com/a/mozambique-07-07-2011-voanews-125167954/1260671.html"
+  - "https://mocambiqueeporai.blogspot.com/2016/03/e-finalmente-ilha-de-mocambique.html"
+  - "https://www.got2globe.com/editorial/ilha-de-goa-farol-mocambique/"
+  - "https://www.goworldtravel.com/ilha-mozambique/"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://www.awaygowe.com/mozambique-island-visitor-guide/"
+  - "https://www.gov.uk/foreign-travel-advice/mozambique/regional-risks"
+unmodelled: []
+notes: |
+  A flat, uninhabited coral island about 5 km east of the Island of Mozambique, with thick bushes, a small beach of
+  white sand and the striped lighthouse. It is called after Goa in India, since it lay on the sea route there.
+  Sharp coral rock rings it. The writer of 2026 swam off its one sandy point, over a bed of worn sea shells. A
+  Portuguese magazine that landed in August 2022 found a cove on the south side, two paths through the bushes that
+  cross in the middle, and a covered well with drinking water. From the lighthouse its reporters saw whales, which by
+  the magazine pass from June to September.
+  The crossing takes about 25 minutes by Wikivoyage, 20-40 minutes by the guide of November 2026. A reader of a travel
+  site advises bringing one's own food and drink.
+  The eight who died in the boat of July 2011 were six students and two Spanish missionary sisters. The
+  sea institute was then to study whether the islets could take visitors again.
+  The English and French articles say the island was a base of the Portuguese government between 1509 and 1662; no other
+  page read has it.

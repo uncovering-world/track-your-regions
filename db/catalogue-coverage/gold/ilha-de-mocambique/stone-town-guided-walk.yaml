@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: stone-town-guided-walk
+statements:
+  name: Guided historical walk through Stone Town
+  alias: [visita guiada]
+  shape: none
+  is_class: true
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/"}
+  held_at: {value: stone-town, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/"}
+  access: {value: open, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/", note: "with a local guide, found through the guesthouses, from about 500-1,000 meticais (MZN) for a group, 2 to 3 hours, by this guide checked on 30 November 2026"}
+  picture: {rule: "A guide with visitors in a street of Stone Town", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://tangyocean.com/ilha-de-mocambique-mozambique/"
+  - "https://uniquemozambique.com/en/visit-ilha-de-mocambique/"
+  - "https://www.privatetourscapetown.com/blog/ilha-de-mocambique"
+unmodelled: []
+notes: |
+  On foot past the palaces, churches and mosques of the old town. A guide is not compulsory. The guide of November 2026 recommends one all the
+  same, for Macuti Town too.
+  Another page, changed in May 2026, has 1,000 meticais (MZN) for a guided historical tour. A tour firm of Cape Town
+  counts half a day to a whole day for the fort and Stone Town together, by its page of 28 July 2026.
+  One of the firms of the island that lead such walks also has bicycle and dhow tours, by a page of March 2025.

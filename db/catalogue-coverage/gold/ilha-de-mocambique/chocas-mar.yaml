@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chocas-mar
+ids: {wikidata: Q5103500}
+statements:
+  name: Chocas Mar
+  alias: [Chocas-Mar, Praia das Chocas]
+  shape: area
+  location: {lat: -14.9361, lon: 40.73825}
+  placed_in: {value: Mozambique > Nampula Province > Mossuril District > Chocas Mar, source: "https://pt.wikipedia.org/wiki/Mossuril_(distrito)"}
+  part_of: {value: dhow-trips, role: member, source: "https://tangyocean.com/ilha-de-mocambique-mozambique/", note: "a dhow hired on the Island of Mozambique for a swim here; the guide of November 2026 also has passenger dhows to it, as tide and weather allow"}
+  access: {value: open, source: "https://opais.co.mz/governador-de-nampula-desmente-venda-de-praia-em-mossuril-e-garante-acesso-livre/", note: "by dhow across the bay or by an unpaved road. The British travel advice, read on 24 December 2026, names two other districts of Nampula Province to keep away from, Memba and Eráti"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chocas_Mar"
+  picture: "Chocas-Mar (2749614775).jpg"
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q5103500"
+  - "https://en.wikipedia.org/wiki/Chocas_Mar"
+  - "https://pt.wikipedia.org/wiki/Mossuril_(distrito)"
+  - "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"
+  - "https://www.mossuriloficial.com/pt/"
+  - "https://www.mossuriloficial.com/pt/o-que-fazer-o-que-ver/"
+  - "https://www.mossuriloficial.com/pt/onde-comer/"
+  - "https://opais.co.mz/governador-de-nampula-desmente-venda-de-praia-em-mossuril-e-garante-acesso-livre/"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://tangyocean.com/ilha-de-mocambique-mozambique/"
+  - "https://dobrarfronteiras.com/ilha-de-mocambique/"
+  - "https://mocambiqueeporai.blogspot.com/2016/03/e-finalmente-ilha-de-mocambique.html"
+  - "https://www.gov.uk/foreign-travel-advice/mozambique/regional-risks"
+unmodelled: []
+notes: |
+  A long beach of fine white sand on the mainland opposite the Island of Mozambique, with coconut palms and corals. At low tide the sea
+  draws back so far that you can walk out hundreds of metres among pools. It was a seaside resort in colonial times, and
+  Wikivoyage finds it often rather deserted. It has places to stay and restaurants that serve seafood.
+  By land it is some 50 km from the island, by a Portuguese travel blog; the English article has about 40.
+  In January 2026 the newspaper O País wrote that private persons had illegally shut the public ways to one of its beaches, the Praia da
+  Carrusca. The governor of the province denied that any beach had been sold, had the ways opened again and promised to improve them.

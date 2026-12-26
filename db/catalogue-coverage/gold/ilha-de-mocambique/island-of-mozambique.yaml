@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: island-of-mozambique
+ids: {wikidata: Q331099, whc: "599"}
+statements:
+  name: Island of Mozambique
+  alias: [Ilha de Moçambique, Mozambique Island, Ilha, Muipiti]
+  shape: area
+  location: {lat: -15.036667, lon: 40.732778}
+  placed_in: Mozambique > Nampula Province > Island of Mozambique
+  founded: {from: "10XX?", source: "https://eve.fcsh.unl.pt/en/places/mozambique-island", note: "a Swahili town, probably of the 11th century. The English article says that pottery found on the island puts it no later than the 14th. The Portuguese came to stay in 1507"}
+  use:
+    - {value: Swahili trading town, until: "1507", source: "https://eve.fcsh.unl.pt/en/places/mozambique-island"}
+    - {value: capital of Portuguese East Africa, from: "1570", until: "1898", source: "https://pt.wikipedia.org/wiki/Fortaleza_de_São_Sebastião", note: "the English article has the start in the 16th century without a year; then the capital moved to Lourenço Marques, today Maputo"}
+  access: {value: open, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/", note: "a town where people live. Over the bridge from Lumbo, about 180 km and 3 to 3.5 hours by road from Nampula, by this guide checked on 30 November 2026; the streets are free, the fort and the museums charge. The British travel advice, read on 24 December 2026, does not name the island's district; the parts of Nampula Province to keep away from are Memba and Eráti"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Island_of_Mozambique"
+  picture: {value: "Ilha de Moçambique.jpg", note: "the shore with the fort, in January 2005"}
+  outline: {osm: way/4120337}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1991", source: "https://en.wikipedia.org/wiki/Island_of_Mozambique"}
+    criterion: [iv, vi]
+    area_ha: {value: 95.7, source: "https://de.wikipedia.org/wiki/Ilha_de_Moçambique", note: "the infobox"}
+    buffer_ha: {value: 6026.02, source: "https://de.wikipedia.org/wiki/Ilha_de_Moçambique", note: "the infobox"}
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q331099"
+  - "https://en.wikipedia.org/wiki/Island_of_Mozambique"
+  - "https://pt.wikipedia.org/wiki/Ilha_de_Moçambique"
+  - "https://de.wikipedia.org/wiki/Ilha_de_Moçambique"
+  - "https://es.wikipedia.org/wiki/Isla_de_Mozambique"
+  - "https://fr.wikipedia.org/wiki/Île_de_Mozambique"
+  - "https://id.wikipedia.org/wiki/Pulau_Mozambik"
+  - "https://pt.wikipedia.org/wiki/Fortaleza_de_São_Sebastião"
+  - "https://eve.fcsh.unl.pt/en/places/mozambique-island"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://www.goworldtravel.com/ilha-mozambique/"
+  - "https://clubofmozambique.com/news/island-of-mozambique-calls-for-special-care-as-its-heritage-bears-the-brunt-of-climate-change-and-coastal-erosion/"
+  - "https://clubofmozambique.com/news/mozambique-hosts-ii-camoes-half-millennium-international-congress-281878/"
+  - "https://ciaud-upt.upt.pt/wp-content/uploads/2026/05/Booklet_Ilha-de-Mocambique_Patrimonio-Mundial-da-UNESCO_PT.pdf"
+  - "https://www.wamphulafax.co.mz/2022/04/05/ilha-de-mocambique-gombe-passou-e-deixou-sequelas-ao-patrimonio-mundial/"
+  - "https://visao.pt/viagens/2009-08-07-ilha-de-mocambiquef524861/"
+  - "https://www.gov.uk/foreign-travel-advice/mozambique/regional-risks"
+unmodelled:
+  - fact: "Luís de Camões lived on the Island of Mozambique for about two years, from 1567 to 1569"
+    class: person-tie
+    missing: "a person's stay at a place"
+  - fact: "The poet Campos Oliveira was born on the island in 1847, the writers Orlando Mendes in 1916 and Lília Momplé in 1935, and the politicians Esperança Bias in 1958 and Ossufo Momade in 1961"
+    class: person-tie
+    missing: "who was born in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A coral island about 3 km long and 200 to 500 m wide at the mouth of Mossuril Bay. The stone town of the Portuguese fills its north, and the
+  low houses of Macuti Town its south, where most people live. About 14,000 people live on the island itself, by the writer of April 2026; the 92,000 of a
+  report of November 2026 are given for the whole Island of Mozambique, whose district has a mainland part.
+  The country is named after the island, and the island after the sheikh whom Vasco da Gama met here in 1498. It was a port of call of
+  the Portuguese ships to India, withstood two Dutch attacks in 1607 and 1608, in which the town was burnt, became a town in 1763 and a city in 1818.
+  It was a port of the slave trade. After trade was freed in 1757 its growth rested on slaves carried to the settlements of the Indian Ocean and to the Americas. In 1819
+  the island and the mainland opposite had about 2,450 free people and five or six thousand slaves. The Jardim da Memória, a garden made in 2007, recalls them.
+  The Suez Canal, the loss of the capital in 1898 and the port of Nacala took its trade away.
+  Cyclone Gombe struck on 11 March 2022. In the district six people died, 3,604 precarious and 1,938 conventional houses were destroyed, by a newspaper of
+  April 2022. Chido, Dikeledi and Jude followed between December 2024 and March 2025. Of the buildings looked at for a booklet of July 2025 a quarter were in good
+  state, 64 in 100 fair or bad, and 11 in 100 ruins. In November 2026 the conservation office called the state "reasonable", said that the sea was eating the wall
+  round the island, and had 392,000 US dollars of the World Monuments Fund for the hospital's roof and 15 macuti houses. At
+  least 15 hotels, restaurants and guesthouses had closed.
+  People go there for the town and not to bathe: a Portuguese magazine warned in April 2005 that the island's own beaches were dirty.
+  The German article has an area of 1.5 km² beside the 95.70 hectares of its infobox.

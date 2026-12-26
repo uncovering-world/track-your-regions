@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: escola-de-artes-e-oficios
+statements:
+  name: School of Arts and Crafts
+  alias: [Escola de Artes e Ofícios, IMPIM, Instituto Médio Politécnico da Ilha de Moçambique]
+  shape: point
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://oikos.pt/mocambique/3b02/"}
+  within: {value: island-of-mozambique, source: "https://oikos.pt/mocambique/3b02/"}
+  founded: {from: "1877", source: "https://www.salesian.online/wp-content/uploads/2021/05/15-Os-salesianos-em-Mo%C3%A7ambique-primeira-fase-1907-1913-Escola-e-miss%C3%A3o-A.-Anjos.pdf", note: "by the governor-general Francisco Maria da Cunha; a page of 2019 has 1879"}
+  use:
+    - {value: school, from: "1877", until: "1976", source: "https://oikos.pt/mocambique/3b02/", note: "of crafts; the year of the founding is from the history of the Salesians"}
+    - {value: school, from: "2003", source: "https://oikos.pt/mocambique/3b02/", note: "of crafts and trades again, today the polytechnic institute IMPIM"}
+  visible: something
+  picture: {value: "AFDCM-07-021.jpg", note: "a page of an old album; the school is the picture on the right"}
+kinds:
+  architecture: {}
+sources:
+  - "https://www.salesian.online/wp-content/uploads/2021/05/15-Os-salesianos-em-Mo%C3%A7ambique-primeira-fase-1907-1913-Escola-e-miss%C3%A3o-A.-Anjos.pdf"
+  - "https://oikos.pt/mocambique/3b02/"
+  - "https://sermaisvalia.org/visitailhamocambique/"
+  - "https://isdb.ac.mz/inicio/historia/"
+  - "https://cova-do-urso.blogspot.com/2009/06/escola-de-artes-e-oficios-o-meu-pai-foi.html"
+  - "https://instituto-camoes.pt/sobre/comunicacao/noticias/ilha-de-mocambique-cluster-da-cooperacao-portuguesa-e-reabilitacao-no-ambito-do-gombe"
+unmodelled: []
+notes: |
+  The island's trade school, in a building of more than 3,000 m², founded to teach African boys a craft. In 1949 it had boarders and taught carpentry, locksmith's work, printing, tailoring and
+  electricity, and the best men's suits were made there.
+  The Salesian fathers ran it from 1907 until 25 September 1913, when the town council took it over. A page of 2019 has them there until 1975. In 1910 a cyclone
+  threw down a new building of two floors that was going up in its grounds.
+  It stopped soon after independence, fell into decay, and was repaired by the aid group Oikos; lessons began again in 2003. After cyclone Gombe
+  of March 2022 Portugal promised it money for repairs.
+  When the building was put up was not found. It is a working school, and no page read speaks of visits.

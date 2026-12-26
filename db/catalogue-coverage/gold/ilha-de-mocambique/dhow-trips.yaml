@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dhow-trips
+statements:
+  name: Dhow trips to the islets and the mainland shore
+  alias: [passeio de dhow, passeio de dau]
+  shape: none
+  is_class: true
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/"}
+  season_rule: {value: "All year, as wind and tide allow; best in the dry season, from May to October", source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/", note: "the visitors' site of Mossuril has May to November"}
+  access: {value: open, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/", note: "with a local firm or a fisherman. By this guide, checked on 30 November 2026, half a day to Goa Island and the sandbanks costs from about 25-50 US dollars a person, a sunset sail of 1.5 to 2 hours from about 20-35. The British travel advice, read on 24 December 2026, names neither the island nor Mossuril District among the parts of Nampula Province to keep away from: these are Memba and Eráti"}
+  picture: "Boat Mozambique Island.jpg"
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://mad-traveller.com/locations/island-of-mozambique/"
+  - "https://tangyocean.com/ilha-de-mocambique-mozambique/"
+  - "https://uniquemozambique.com/en/visit-ilha-de-mocambique/"
+  - "https://www.privatetourscapetown.com/blog/ilha-de-mocambique"
+  - "https://www.goworldtravel.com/ilha-mozambique/"
+  - "https://www.got2globe.com/editorial/ilha-de-goa-farol-mocambique/"
+  - "https://johnnyafrica.com/ilha-de-mozambique/"
+  - "https://www.mossuriloficial.com/pt/como-mover-se/"
+  - "https://www.mossuriloficial.com/pt/quando-ir-em-mossuril/"
+  - "https://www.voaportugues.com/a/mozambique-07-07-2011-voanews-125167954/1260671.html"
+  - "https://www.gov.uk/foreign-travel-advice/mozambique/regional-risks"
+unmodelled:
+  - fact: "Dhow trips from the Island of Mozambique also go to sandbanks that come up at low tide and to the shore of the Cabaceira peninsula, with several firms and boatmen"
+    class: one-of-many-places
+    missing: "a trip offered by an open set of boatmen to stops without a file; part_of names only the stops that have one"
+notes: |
+  A sail in a wooden boat with one three-cornered sail, the craft that still fishes and carries people here. The
+  usual aims are Goa Island with its lighthouse, Sena Island, the sandbanks and the beaches of Chocas Mar; many trips
+  stop to snorkel. The magazine that went in August 2022 boarded off the pier by the statue of Vasco da Gama, saw Goa Island and
+  then waded ashore on the Cabaceira peninsula through the mangroves; it does not name the village.
+  Prices differ by page. One of 24 June 2026 has 300-500 meticais (MZN) a person for a common round of the bay and says to agree the price before
+  boarding; one changed in May 2026 has 2,000-3,000 meticais (MZN) for the boat with a small group.
+  The guide of November 2026 says to see that there are life jackets on board and to set the hour by the tide. In July 2011
+  eight people died when a boat sank, and the town council stopped the outings to Goa and Sena; no page read tells when they were allowed again.
+  In the afternoon the wind grows stronger, as the magazine's captain told it.
+  Humpback whales pass between June and November; the pages differ on the months. A writer of April 2026 met a group that had seen about 20.
+  Dhows also carry passengers between Mossuril and the island in 30 to 45 minutes, usually in the morning and late in the
+  afternoon, by the visitors' site of Mossuril.

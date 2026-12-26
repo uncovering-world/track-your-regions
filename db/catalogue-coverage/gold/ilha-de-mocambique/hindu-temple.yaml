@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hindu-temple
+ids: {wikidata: Q91684250}
+statements:
+  name: Hindu temple of the Island of Mozambique
+  alias: [Templo Hindu]
+  shape: point
+  location: {lat: -15.035654, lon: 40.734196}
+  placed_in: Mozambique > Nampula Province > Island of Mozambique
+  within: {value: stone-town, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/"}
+  stood: true
+  dedicated_to: {value: Q11378, source: "https://www.goworldtravel.com/ilha-mozambique/"}
+  visible: something
+  picture: {rule: "The temple with its open court, or its entrance on the street", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://www.wikidata.org/wiki/Q91684250"
+  - "https://www.goworldtravel.com/ilha-mozambique/"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://www.mozambiquetravel.com/blog/travel-guide-to-ilha-de-mozambique-2"
+  - "https://www.madbookings.com/mozambique/holiday/ilha-de-mocambique.htm"
+  - "https://cova-do-urso.blogspot.com/2011/01/tradicao-hindu-do-crematorio.html"
+unmodelled: []
+notes: |
+  A temple to Shiva, built by the Indian traders of the island. It lies in a side street by the market, round a court without a roof, and has a garden.
+  The Indian families have left for the port of Nacala. In April 2026 one priest, sent from Gujarat, looked after the temple alone, and Indians from
+  Nacala came for prayers on holidays.
+  Whether it lets visitors in, in December 2026, is not known. A guide of about 2000 says that one may come outside the hours of prayer
+  and is shown round by the staff. A man who grew up beside it had to wash before he could enter the room for prayer.
+  No page read dates it surely: a page of April 2026 calls it 400 years old, another of 2026 a temple of the 19th century.

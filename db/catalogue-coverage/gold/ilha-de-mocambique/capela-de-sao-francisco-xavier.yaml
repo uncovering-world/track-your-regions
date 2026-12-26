@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: capela-de-sao-francisco-xavier
+statements:
+  name: Chapel of São Francisco Xavier
+  alias: [Capela de São Francisco Xavier]
+  shape: point
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://dobrarfronteiras.com/ilha-de-mocambique/"}
+  within: {value: island-of-mozambique, source: "https://dobrarfronteiras.com/ilha-de-mocambique/", note: "where the bridge to the mainland leaves it"}
+  stood: true
+  dedicated_to: {value: Q163900, source: "https://mocambiqueeporai.blogspot.com/2016/03/e-finalmente-ilha-de-mocambique.html", note: "Francis Xavier"}
+  visible: something
+  picture: {value: "AFDCM-07-031.jpg", note: "a page of an old album; the chapel is the picture at the upper right"}
+kinds:
+  places-of-worship: {type: chapel}
+sources:
+  - "https://dobrarfronteiras.com/ilha-de-mocambique/"
+  - "https://mocambiqueeporai.blogspot.com/2016/03/e-finalmente-ilha-de-mocambique.html"
+  - "https://visao.pt/viagens/2009-08-07-ilha-de-mocambiquef524861/"
+  - "https://pontosj.pt/especial/um-olhar-historico-descritivo-sobre-o-percurso-da-companhia-de-jesus-em-mocambique/"
+unmodelled:
+  - fact: "Francis Xavier stayed on the Island of Mozambique from August 1541 to 7 February 1542, preached there and nursed the sick in the hospital"
+    class: person-tie
+    missing: "a person's stay at a place"
+notes: |
+  A small chapel by the island end of the bridge. It stands where the missionary Francis Xavier is said to have prayed before he sailed on to India.
+  When it was built was not found, nor whether services are still held in it.
+  Whether one can go in, in December 2026, is not known; the last pages that name it as a sight are of 2009 to 2018.

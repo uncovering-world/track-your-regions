@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: old-hospital
+ids: {wikidata: Q55264677}
+statements:
+  name: Old hospital of the island
+  alias: [Antigo Hospital, Hospital de Moçambique]
+  shape: point
+  location: {lat: -15.037063, lon: 40.731379}
+  placed_in: Mozambique > Nampula Province > Island of Mozambique
+  within: {value: stone-town, source: "https://mozindico.blogspot.com/2025/12/mocambique-ilha-de-mocambique-memorias.html", note: "at its southern edge, against Macuti Town"}
+  stood: {from: "1877", source: "https://anaisihmt.com/index.php/ihmt/article/download/571/472/"}
+  construction:
+    - {until: "1877", source: "https://anaisihmt.com/index.php/ihmt/article/download/571/472/", note: "by a team of public works sent from Portugal"}
+    - {from: "1880", until: "1880", source: "https://anaisihmt.com/index.php/ihmt/article/download/571/472/", note: "changed into pavilions set far apart, against infection"}
+  use: {value: hospital, from: "1877", source: "https://anaisihmt.com/index.php/ihmt/article/download/571/472/", note: "today a health centre with beds, in a small part of it"}
+  visible: something
+  picture: {value: "Portuguese Hospital (33858197101).jpg", note: "the portico and the gate"}
+kinds:
+  architecture: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q55264677"
+  - "https://anaisihmt.com/index.php/ihmt/article/download/571/472/"
+  - "https://en.wikipedia.org/wiki/Island_of_Mozambique"
+  - "https://eve.fcsh.unl.pt/en/places/mozambique-island"
+  - "https://mozindico.blogspot.com/2025/12/mocambique-ilha-de-mocambique-memorias.html"
+  - "https://clubofmozambique.com/news/island-of-mozambique-calls-for-special-care-as-its-heritage-bears-the-brunt-of-climate-change-and-coastal-erosion/"
+  - "https://www.goworldtravel.com/ilha-mozambique/"
+  - "https://opais.co.mz/plataforma-makobo-investe-na-reconstrucao-da-ilha-de-mocambique/"
+  - "https://mocambiqueeporai.blogspot.com/2018/01/ilha-de-mocambique-ilha-onde-todos-os.html"
+unmodelled:
+  - fact: "A health centre with beds works in a small part of the hospital, while almost all the rest is decayed or empty"
+    class: part-state
+    missing: "the state of a part of a place: closure and access speak of the whole"
+notes: |
+  A large symmetrical hospital in the neoclassical style, with a portico and separate wards, on the line between Stone Town and Macuti Town. At the end of
+  the 19th century it was the largest and most esteemed hospital of East Africa. Its garden had ponds and fountains.
+  It stands where the hospital of the convent of São João de Deus, of 1681, was. The island had had a hospital for sick sailors since the 16th century.
+  It was repaired in 1994 and 1995. A visitor's page of April 2026 speaks of ruins; a blog of 2018 has people of the island living in it. In November 2026 there was money of the World
+  Monuments Fund to repair the roof of the main building.
+  After cyclone Gombe, in March 2022, a relief group served meals to patients who were lying in the hospital.
+  Whether visitors may enter, in December 2026, is not known.

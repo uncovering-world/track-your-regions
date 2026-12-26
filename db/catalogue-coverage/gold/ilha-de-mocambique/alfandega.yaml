@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: alfandega
+statements:
+  name: Old customs house
+  alias: [Alfândega]
+  shape: point
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://eve.fcsh.unl.pt/en/places/mozambique-island"}
+  within: {value: stone-town, source: "https://mozindico.blogspot.com/2025/12/mocambique-ilha-de-mocambique-memorias.html"}
+  stood: {from: "17XX", source: "https://eve.fcsh.unl.pt/en/places/mozambique-island", note: "in place of a customs house of the 1740s"}
+  use: {value: customs house, until: '', source: "https://eve.fcsh.unl.pt/en/places/mozambique-island"}
+  visible: something
+  picture: {rule: "The old customs building on the square beside the Palace of São Paulo", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  architecture: {}
+sources:
+  - "https://eve.fcsh.unl.pt/en/places/mozambique-island"
+  - "https://mozindico.blogspot.com/2025/12/mocambique-ilha-de-mocambique-memorias.html"
+  - "https://www.madbookings.com/mozambique/holiday/ilha-de-mocambique.htm"
+  - "https://www.goworldtravel.com/ilha-mozambique/"
+  - "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"
+unmodelled: []
+notes: |
+  The customs house of the colony's capital, on the square to the right of the governor's palace. It belongs to the years when the town grew with its trade, that of slaves among it; a wharf was built with it.
+  A guesthouse, the Terraço das Quitandas, stands between it and the palace.
+  What the building is used for today, and whether one can go in, was not found.
+  A visitor's page of April 2026 speaks of an "old customs house with giant anchors" at its door. Pictures show such anchors at the gate of the harbour master's house, so that is
+  most likely the building he saw.
+  A guide of about 2000 says that the first Portuguese fort of 1507 stood where the customs house is; other pages have it under the palace.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: macuti-town
+statements:
+  name: Macuti Town
+  alias: [Makuti Town, Cidade de Macuti]
+  shape: area
+  location: {value: {lat: -15.04112, lon: 40.72946}, source: "https://www.openstreetmap.org/node/2278707342"}
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://pt.wikipedia.org/wiki/Ilha_de_Moçambique"}
+  within: {value: island-of-mozambique, source: "https://en.wikipedia.org/wiki/Island_of_Mozambique", note: "its southern part"}
+  access: {value: open, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/", note: "a quarter where people live, free to walk; best in the morning, with respect and if possible with a local guide, by this guide checked on 30 November 2026. Another page of 2026 asks visitors not to photograph people without asking"}
+  visible: something
+  picture: {value: "Makuti Town (33816893941).jpg", note: "in December 2016"}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Island_of_Mozambique"
+  - "https://pt.wikipedia.org/wiki/Ilha_de_Moçambique"
+  - "https://eve.fcsh.unl.pt/en/places/mozambique-island"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://mad-traveller.com/locations/island-of-mozambique/"
+  - "https://ciaud-upt.upt.pt/wp-content/uploads/2026/05/Booklet_Ilha-de-Mocambique_Patrimonio-Mundial-da-UNESCO_PT.pdf"
+  - "https://clubofmozambique.com/news/island-of-mozambique-calls-for-special-care-as-its-heritage-bears-the-brunt-of-climate-change-and-coastal-erosion/"
+  - "https://mocambiqueeporai.blogspot.com/2016/03/e-finalmente-ilha-de-mocambique.html"
+  - "https://dobrarfronteiras.com/ilha-de-mocambique/"
+  - "https://www.openstreetmap.org/node/2278707342"
+unmodelled: []
+notes: |
+  The southern half of the island, where most islanders live, in about 1,200 houses. It is named after macuti, the plaited leaves
+  of the coconut palm that cover the roofs; by a blog of 2016 many roofs were already of zinc sheet.
+  The houses stand lower than the streets, because the coral stone of the northern town was quarried here. So the quarter floods.
+  Ditches with pumps carry the water off in its middle; in a cyclone that the booklet of 2025 calls the last one the pumps stopped with the electricity.
+  That booklet names the quarters Mararibe, Litine, Areal, Esteu and Quarhi.
+  A Swahili settlement was still in the south of the island about 1600. Later poor people, slave and free, lived in houses of leaves and adobe, and
+  in the 19th century the line between the two towns became sharp.
+  In November 2026 fifteen of the old houses, of wattle and daub, were to be repaired with money of the World Monuments Fund. A man of 61 whose house had been repaired
+  said he had always refused to build a modern one, because he was born in this one.

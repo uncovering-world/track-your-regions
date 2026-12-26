@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pontao
+statements:
+  name: The old pier
+  alias: [Pontão]
+  shape: point
+  location: {value: {lat: -15.03004, lon: 40.73616}, source: "https://www.openstreetmap.org/node/3347768783", note: "the bar O Pontão, which has the name of the pier"}
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://mocambiqueeporai.blogspot.com/2018/01/ilha-de-mocambique-ilha-onde-todos-os.html"}
+  within: {value: stone-town, source: "https://dobrarfronteiras.com/ilha-de-mocambique/", note: "the page says it of the Ponte da Alfândega, taken to be this pier"}
+  stood: true
+  use: {value: landing pier, source: "https://mocambiqueeporai.blogspot.com/2018/01/ilha-de-mocambique-ilha-onde-todos-os.html"}
+  access: {value: open, source: "https://www.mozambiquetravel.com/blog/travel-guide-to-ilha-de-mozambique-2", note: "people swim from it, by this page changed in September 2026"}
+  visible: something
+  picture: {value: "Mozambique Island Wharf (32679313634).jpg", note: "in December 2016"}
+kinds:
+  viewpoints: {}
+sources:
+  - "https://mocambiqueeporai.blogspot.com/2018/01/ilha-de-mocambique-ilha-onde-todos-os.html"
+  - "https://dobrarfronteiras.com/ilha-de-mocambique/"
+  - "https://www.mozambiquetravel.com/blog/travel-guide-to-ilha-de-mozambique-2"
+  - "https://www.traveladventures.org/continents/africa/ilha-de-mocambique.html"
+  - "https://idi.mne.gov.pt/images/Revista_Negocios_Estrangeiros/n%C2%BA26_25_de_Abril/RevistaNegociosEstrangeiros_n%C2%BA26_09_AMussaASantos.pdf"
+  - "https://www.openstreetmap.org/node/3347768783"
+unmodelled: []
+notes: |
+  A pier on the western shore. A page has the Ponte da Alfândega, the customs pier, run out from the garden in front of the governor's palace; this is most likely
+  the same pier, though no page says so. People come for the sunset over the bay, for a swim in warm water and for the boats
+  to the islands; children of the town wait there for the visitors.
+  When it was built was not found. A pier of the island that had lost its deck was made good between 2011 and 2015 with Portuguese aid, most likely this one: the
+  report does not name it.

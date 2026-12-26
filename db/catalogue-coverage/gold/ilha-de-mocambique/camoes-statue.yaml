@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: camoes-statue
+statements:
+  name: Statue of Luís de Camões
+  alias: [Estátua de Luís de Camões]
+  shape: point
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://clubofmozambique.com/news/mozambique-hosts-ii-camoes-half-millennium-international-congress-281878/"}
+  within: {value: stone-town, source: "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique", note: "by the guesthouse Casa Branca, which is in Stone Town"}
+  address: Rua da Contra Costa
+  stood: {from: "1970", source: "https://clubofmozambique.com/news/mozambique-hosts-ii-camoes-half-millennium-international-congress-281878/", note: "inaugurated by the governor-general, Baltazar Rebelo de Souza"}
+  depicts: {value: Q590, source: "https://www.oclarim.com.mo/todas/memorias-e-fortalezas-no-leste-de-africa-parte-5/"}
+  commemorates: {value: Q590, source: "https://clubofmozambique.com/news/mozambique-hosts-ii-camoes-half-millennium-international-congress-281878/"}
+  access: {value: open, source: judgement, note: "in a street, seen at any time"}
+  visible: something
+  picture: {rule: "The statue on Rua da Contra Costa, with the sea it faces", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  monuments-and-memorials: {type: monument}
+  public-art: {type: sculpture}
+sources:
+  - "https://clubofmozambique.com/news/mozambique-hosts-ii-camoes-half-millennium-international-congress-281878/"
+  - "https://www.madbookings.com/mozambique/holiday/ilha-de-mocambique.htm"
+  - "https://www.oclarim.com.mo/todas/memorias-e-fortalezas-no-leste-de-africa-parte-5/"
+  - "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"
+  - "https://mocambiqueeporai.blogspot.com/2018/01/ilha-de-mocambique-ilha-onde-todos-os.html"
+unmodelled: []
+notes: |
+  A statue of the Portuguese poet, who lived on the island from 1567 to 1569. It stands on the ocean side, in front of the guesthouse Casa Branca, and looks out over the sea.
+  In "The Lusiads" he sang of the "small island". A traveller found no plaque on it that says who it is.
+  The sculptor was not found. A guide of about 2000 has it put up a couple of years before, and a blog of 2018 has the poet on the island in 1541 and 1542.
+  The house called his is another place, a former slave trading post partly in ruins, which only oral tradition gives to him.

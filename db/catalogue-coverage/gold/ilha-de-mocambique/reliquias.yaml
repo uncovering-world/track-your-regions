@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: reliquias
+ids: {osm: node/3347769163}
+statements:
+  name: Relíquias
+  alias: [Restaurante Relíquias]
+  shape: point
+  location: {value: {lat: -15.03226, lon: 40.73643}, source: "https://www.openstreetmap.org/node/3347769163"}
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"}
+  within: {value: stone-town, source: "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"}
+  stood: {source: "https://openafrica.org/?p=14381", note: "a house with a garden on the shore; no page read dates it"}
+  use: {value: restaurant, source: "https://tangyocean.com/ilha-de-mocambique-mozambique/", note: "no page read says since when; it was one by April 2005, the date of the magazine text that Visão put on its site in 2009"}
+  visible: something
+  picture: {rule: "The garden of the restaurant on the shore at sunset", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://www.openstreetmap.org/node/3347769163"
+  - "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"
+  - "https://openafrica.org/?p=14381"
+  - "https://visao.pt/viagens/2009-08-07-ilha-de-mocambiquef524861/"
+  - "https://mocambiqueeporai.blogspot.com/2016/03/e-finalmente-ilha-de-mocambique.html"
+  - "https://www.awaygowe.com/mozambique-island-visitor-guide/"
+  - "https://tangyocean.com/ilha-de-mocambique-mozambique/"
+unmodelled: []
+notes: |
+  A restaurant opposite the Palace of São Paulo, with a garden on the shore where you can watch the sun set and the boats come home.
+  Old photographs of the island and crockery once used there hang inside.
+  It is known for seafood and grills: a matapa with coconut rice, a curry of lobster in 2016, and grilled calamari with rice at 850 meticais
+  (MZN) by a guide changed in May 2026.
+  Whether it is open in December 2026 is not known. The guide of May 2026 sends its readers there but puts it inside a hotel, which no other page does;
+  before it, a travel site recommended the place in October 2023.

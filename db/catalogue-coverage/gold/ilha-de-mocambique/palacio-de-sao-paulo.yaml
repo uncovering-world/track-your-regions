@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palacio-de-sao-paulo
+ids: {wikidata: Q9054638}
+statements:
+  name: Palace of São Paulo and the Museum of the Island of Mozambique
+  alias: [Palácio de São Paulo, Palácio dos Capitães-Generais, Palace of São Paulo, Museu da Ilha de Moçambique]
+  shape: point
+  location: {lat: -15.031525, lon: 40.737389}
+  placed_in: Mozambique > Nampula Province > Island of Mozambique
+  within: {value: stone-town, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/"}
+  stood:
+    - {from: "1610", until: "1670", reason: destroyed, source: "https://pt.wikipedia.org/wiki/Palácio_dos_Capitães-Generais_(Ilha_de_Moçambique)", note: "the Jesuits' college, burnt down. An essay has it built in 1618-1620; a guide of about 2000 lays its end on Omani Arabs"}
+    - {from: "1674", source: "https://pt.wikipedia.org/wiki/Palácio_dos_Capitães-Generais_(Ilha_de_Moçambique)", note: "rebuilt"}
+  construction:
+    - {until: "1610", source: "https://pt.wikipedia.org/wiki/Palácio_dos_Capitães-Generais_(Ilha_de_Moçambique)", note: "the college"}
+    - {until: "1674", source: "https://pt.wikipedia.org/wiki/Palácio_dos_Capitães-Generais_(Ilha_de_Moçambique)", note: "the rebuilding after the fire"}
+    - {from: "1765", until: "1779", source: "https://mozindico.blogspot.com/2025/12/mocambique-ilha-de-mocambique-memorias.html", note: "the enlargement in the time of the governor Pereira do Lago, which almost doubled the front; houses of the Jesuits beside it were pulled down for it"}
+    - {from: "1969", until: "1969", source: "https://pt.wikipedia.org/wiki/Palácio_dos_Capitães-Generais_(Ilha_de_Moçambique)", note: "remodelled for the opening of the bridge"}
+  use:
+    - {value: Jesuit college, from: "1610", until: "1759", source: "https://pt.wikipedia.org/wiki/Palácio_dos_Capitães-Generais_(Ilha_de_Moçambique)"}
+    - {value: residence of the governor-general, from: "1759", until: "1898", source: "https://pt.wikipedia.org/wiki/Palácio_dos_Capitães-Generais_(Ilha_de_Moçambique)", note: "other pages have the college turned into the palace about 1766"}
+    - {value: residence of the district governor, from: "1898", until: "1935", source: "https://pt.wikipedia.org/wiki/Palácio_dos_Capitães-Generais_(Ilha_de_Moçambique)"}
+    - {value: residence for visiting presidents and ministers of Portugal, from: "1956", until: '', source: "https://pt.wikipedia.org/wiki/Palácio_dos_Capitães-Generais_(Ilha_de_Moçambique)"}
+    - {value: museum, source: "https://pt.wikipedia.org/wiki/Palácio_dos_Capitães-Generais_(Ilha_de_Moçambique)", note: "Samora Machel ordered it after a night in the palace in 1975"}
+  access: {value: open, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/", note: "with a museum guide; about 200 meticais (MZN) for the palace and the other museums together, and it usually closes at midday, by this guide checked on 30 November 2026"}
+  visible: something
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Palácio_dos_Capitães-Generais_(Ilha_de_Moçambique)"
+  picture: {value: "Museu da Ilha de Moçambique.png", note: "in October 2026"}
+kinds:
+  palaces-and-residences: {}
+  history-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q9054638"
+  - "https://pt.wikipedia.org/wiki/Palácio_dos_Capitães-Generais_(Ilha_de_Moçambique)"
+  - "https://es.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales_(Mozambique)"
+  - "https://en.wikipedia.org/wiki/Island_of_Mozambique"
+  - "https://eve.fcsh.unl.pt/en/places/mozambique-island"
+  - "https://mozindico.blogspot.com/2025/12/mocambique-ilha-de-mocambique-memorias.html"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://www.madbookings.com/mozambique/holiday/ilha-de-mocambique.htm"
+  - "https://mocambiqueeporai.blogspot.com/2016/03/e-finalmente-ilha-de-mocambique.html"
+  - "https://dobrarfronteiras.com/ilha-de-mocambique/"
+  - "https://idi.mne.gov.pt/images/Revista_Negocios_Estrangeiros/n%C2%BA26_25_de_Abril/RevistaNegociosEstrangeiros_n%C2%BA26_09_AMussaASantos.pdf"
+  - "https://instituto-camoes.pt/sobre/comunicacao/noticias/ilha-de-mocambique-cluster-da-cooperacao-portuguesa-e-reabilitacao-no-ambito-do-gombe"
+unmodelled: []
+notes: |
+  The big red building on the main square of the old town, on two floors round a courtyard. It was built as the Jesuits' college of São Francisco Xavier,
+  over the first Portuguese tower of 1507, and became the governor's palace after the Jesuits were driven out.
+  The rooms upstairs keep one of the largest collections of Indo-Portuguese furniture in the world, with carpets and Chinese porcelain; the
+  Maritime Museum is on the ground floor. The church of São Paulo is joined to the palace, small and baroque, with a gilded altarpiece and a painted
+  pulpit made in Portuguese India in the 17th century. The bells and the clock of its tower have worked again since 3 December 2022.
+  When the palace was enlarged under Pereira do Lago, the residents put their slaves and master craftsmen to the work.
+  It stood empty from 1935 to 1956. Samora Machel, later the first president, spent a night in it in 1975, on his journey from the Rovuma to Maputo, and
+  made it a museum after one of his guards had broken a valuable chair.
+  A visitor of 2014 was asked to take off his shoes, to spare the old carpets. A bronze statue of Vasco da Gama stands in front.
+  Money to mend what cyclone Gombe had damaged was agreed with the museum in late 2022; no page read says what was done.
+  The pages differ on the college: 1610 in the Portuguese and Spanish articles, 1618-1620 in an essay, 1640 in the English article on the island.

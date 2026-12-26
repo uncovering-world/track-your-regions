@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: diving-and-snorkelling
+statements:
+  name: Diving and snorkelling off the Island of Mozambique
+  alias: [mergulho]
+  shape: none
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://mad-traveller.com/locations/island-of-mozambique/"}
+  held_at: {value: goa-island, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/", note: "snorkelling, on the dhow trips"}
+  season_rule: {value: "The water is clearest in the dry season, from May to October", source: "https://mad-traveller.com/locations/island-of-mozambique/", note: "from November to April the sea can be rough"}
+  access: {value: open, source: "https://mad-traveller.com/locations/island-of-mozambique/", note: "by this page of 24 June 2026 a small number of dive firms work from the island, and the hire of gear and guided dives come to about 50-80 US dollars each time"}
+  picture: {rule: "A diver or a snorkeller over the reef off the island", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://mad-traveller.com/locations/island-of-mozambique/"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://www.privatetourscapetown.com/blog/ilha-de-mocambique"
+  - "https://www.awaygowe.com/mozambique-island-visitor-guide/"
+  - "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"
+  - "https://pt.wikivoyage.org/wiki/Ilha_de_Moçambique"
+  - "https://www.mozambiquetravel.com/blog/travel-guide-to-ilha-de-mozambique-2"
+  - "https://rokaroundtheworld.com/mozambique/"
+unmodelled:
+  - fact: "One snorkels off the Island of Mozambique at the sandbanks and reefs round it as well as at Goa Island"
+    class: one-of-many-places
+    missing: "points in the sea where an activity is held, beside the islet that has a file"
+notes: |
+  Reefs and sandbanks round the island, reached by dhow: coloured fish, starfish and, with luck, turtles, by the guide
+  of November 2026. The page of June 2026 calls the diving good rather than exceptional for East Africa.
+  A travel firm's page, changed in September 2026, has more places to snorkel: a sunken barge, the wreck of the Kathiawar and the
+  islet of Sete Paus. A travel site of October 2023 adds the islet of the fort of São Lourenço.
+  Off the island's own beaches it is another matter. Both Wikivoyages advise against swimming there, as the water is
+  very dirty, and a visitor who wrote in 2025 stayed out of the water because of broken glass and
+  sharp rubbish on the beach. A travel site changed in October 2023 says that the town's waste ends up on its shores, and to go out by dhow or kayak instead.
+  Wikivoyage has a dive centre at the northern end, just down from the fort, and warns those without practice to think
+  twice; that entry is of 2015, and whether this house still works is not known.

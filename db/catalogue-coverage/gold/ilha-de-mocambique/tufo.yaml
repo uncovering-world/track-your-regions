@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tufo
+ids: {wikidata: Q7851509}
+statements:
+  name: Tufo
+  alias: [Tufo dance]
+  shape: none
+  placed_in:
+    - {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://www.mossuriloficial.com/pt/", note: "its centre, by the visitors' site of Mossuril"}
+    - {value: Mozambique > Nampula Province, source: "https://en.wikipedia.org/wiki/Tufo_(dance)"}
+    - {value: Mozambique > Cabo Delgado Province, source: "https://en.wikipedia.org/wiki/Tufo_(dance)"}
+    - {value: Mozambique > Maputo, source: "https://en.wikipedia.org/wiki/Tufo_(dance)"}
+  season_rule: {value: "At Islamic feasts and on holidays; shown too on 25 June, Independence Day", source: "https://en.wikipedia.org/wiki/Tufo_(dance)", note: "25 June is by the visitors' site of Mossuril (https://www.mossuriloficial.com/pt/quando-ir-em-mossuril/)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tufo_(dance)"
+  picture: {value: "Tofo Danse - 2.jpg", note: "a group of women in matching dress, in July 2017"}
+kinds:
+  intangible-heritage: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tufo_(dance)"
+  - "https://pt.wikipedia.org/wiki/Tufo_(dança)"
+  - "https://www.buala.org/pt/palcos/tufo-dance-cultural-heritage-of-mozambique"
+  - "https://www.mossuriloficial.com/pt/"
+  - "https://www.mossuriloficial.com/pt/quando-ir-em-mossuril/"
+unmodelled:
+  - fact: "Tufo probably came to Mozambique in the 1930s"
+    class: first-date
+    missing: "when a dance first came to a country; construction is a building's period, and a dance has no field for its beginning"
+  - fact: "Tufo is danced at Islamic feasts, which go round the whole year"
+    class: moving-season
+    missing: "a season by the Islamic calendar; season_rule tells it in words"
+  - fact: "Tufo is danced in squares and at festivals of many places in northern Mozambique"
+    class: one-of-many-places
+    missing: "a dance performed at an open set of places, none of which a page names"
+notes: |
+  Fifteen to twenty women in matching capulanas and head scarves sing and move the upper part of the body, once on their knees and now often
+  standing, to four flat drums like tambourines. Many whiten their faces with mussiro. The songs, mostly in Emakhuwa, are handed on by mouth and tell of
+  love, betrayal, motherhood and morals. It was once danced by men too.
+  The pages differ on its age. Wikipedia has it brought in the 1930s, probably, by a trader from Kilwa named Yussuf, and the Portuguese article says 1932 or 1933; the archive
+  of ARPAC has Arab and Swahili merchants bringing it several centuries ago. A legend of the island ties it to the songs that met the prophet Muhammad at Medina.
+  In 2012 the minister of culture said that Mozambique would propose tufo for UNESCO's list of intangible heritage. By February 2019 this had not been done.
+  No page read gives a fixed day or place to see it on the island.

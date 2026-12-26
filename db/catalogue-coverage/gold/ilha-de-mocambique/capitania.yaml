@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: capitania
+statements:
+  name: Old harbour master's house
+  alias: [Antiga Capitania, Capitania]
+  shape: point
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://www.madbookings.com/mozambique/holiday/ilha-de-mocambique.htm"}
+  within: {value: island-of-mozambique, source: "https://mocambiqueeporai.blogspot.com/2018/01/ilha-de-mocambique-ilha-onde-todos-os.html"}
+  stood: true
+  use: {value: port authority, until: '', source: "https://www.madbookings.com/mozambique/holiday/ilha-de-mocambique.htm", note: "still at work about 2000; the old one by 2018"}
+  visible: something
+  picture: {value: "Antiga Capitania, Ilha de Moçambique.jpg", note: "the gate with its anchors, in August 2017"}
+kinds:
+  architecture: {}
+sources:
+  - "https://www.madbookings.com/mozambique/holiday/ilha-de-mocambique.htm"
+  - "https://mocambiqueeporai.blogspot.com/2018/01/ilha-de-mocambique-ilha-onde-todos-os.html"
+  - "https://dobrarfronteiras.com/ilha-de-mocambique/"
+  - "https://pt.wikipedia.org/wiki/Fortim_de_Santo_António_na_Ilha_de_Moçambique"
+unmodelled: []
+notes: |
+  The yard and workshops of the port authority, behind a gate with cannon of the 19th century and an anchor three metres high. The authority
+  watched over the coast from Matibane to Qinga.
+  About 2000 the wrecks of steel barges lay in the yard, which had unloaded the ships at anchor and were in use until shortly before independence. The bronze statue of Vasco da Gama, which came down at independence in 1975, lay in a workshop; it
+  stands again before the palace. In 2018 a boatman was having a boat built in the yard.
+  When it was built was not found. In 1820 the harbour master sat in the small fort of Santo António.
+  What is in it now, and whether one can go in, in December 2026, is not known.

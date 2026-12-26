@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-luis
+ids: {}
+statements:
+  name: Casa Luís
+  alias: [Casa Luis]
+  shape: point
+  location: {value: {lat: -15.038946, lon: 40.730162}, source: "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique", note: "the guide's own point, which no other page confirms"}
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"}
+  within: {value: macuti-town, source: "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"}
+  stood: {source: "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique", note: "no page read dates the house"}
+  use: {value: guesthouse, source: "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique", note: "no page read says since when"}
+  visible: something
+  address: "Travessa dos Fornos"
+  picture: {rule: "The house in its lane of Macuti Town", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"
+  - "https://pt.wikivoyage.org/wiki/Ilha_de_Moçambique"
+unmodelled: []
+notes: |
+  A cheap guesthouse in Macuti Town, a minute from the green mosque, with a dormitory and private rooms, a small breakfast and a friendly
+  owner. By Wikivoyage, which dates neither price, it cost from 12 US dollars, or 203 meticais (MZN).
+  It is hard to find, so ask when you arrive: most people know it. The Portuguese Wikivoyage warns that a cousin of the owner sometimes
+  takes the money, and that Luís then wants to be paid again.
+  Whether it is open in December 2026 is not known; no page of 2025 or 2026 on it was found.

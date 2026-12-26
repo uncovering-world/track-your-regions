@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fishing-harbour
+ids: {}
+statements:
+  name: Fishing harbour by the Grand Mosque
+  alias: [Porto de pesca]
+  shape: area
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://pt.wikivoyage.org/wiki/Ilha_de_Moçambique"}
+  within: {value: island-of-mozambique, source: "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"}
+  use: {value: fishing harbour, source: "https://pt.wikivoyage.org/wiki/Ilha_de_Moçambique", note: "no page read says since when"}
+  access: {value: open, source: judgement, note: "a working shore by the street that passes the mosque; no page read tells of a fence or a charge"}
+  visible: something
+  picture: {value: "Island of Mozambique boats.jpg", note: "fishing boats at anchor off the island, in November 2007"}
+kinds:
+  harbours-and-marinas: {}
+sources:
+  - "https://pt.wikivoyage.org/wiki/Ilha_de_Moçambique"
+  - "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"
+  - "https://visao.pt/viagens/2009-08-07-ilha-de-mocambiquef524861/"
+  - "https://www.got2globe.com/editorial/ilha-de-mocambique-ali-musa-bin-bique/"
+  - "https://www.madbookings.com/mozambique/holiday/ilha-de-mocambique.htm"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://www.goworldtravel.com/ilha-mozambique/"
+unmodelled: []
+notes: |
+  The shore by the great green and white mosque where the island's fishermen keep their boats. Fishing is the staple trade of the island, by a
+  writer of April 2026.
+  A travel magazine of 2017 walked past it on Rua da Solidariedade, just before the mosque, and saw deep-sea fishermen at their work; a little further on it
+  found loud and dramatic haggling at the fish market.
+  Farmers and fishermen sell fruit and seafood at the market in front of the mosque. A guide of about 2000 says to go early in the
+  morning, when the dhows bring the goods from the mainland. One checked on 30 November 2026 also has the market and the fishing of Macuti Town at their
+  best in the morning, without naming the harbour.
+  Fishermen use the shore before the church of Santo António as a port too; that is another place.
+  No page read gives a point for the harbour.
