@@ -628,3 +628,150 @@ describe('findComponentItems', () => {
     ]);
   });
 });
+
+/** An item goes to the part of its site it stands nearest to (#3232), on the parts and items of the real cases. */
+describe('findComponentItems, the nearest part', () => {
+  const TIBISCUM_ITEM = 'Q98460';
+  const SALVADOR_ITEM = 'Q98461';
+  const STRAUBING_ITEM = 'Q98462';
+  const SAO_PEDRO_ITEM = 'Q98463';
+  const CHURCH_ITEM = 'Q98468';
+  const LABELS: Record<string, string[]> = {
+    [TIBISCUM_ITEM]: ['Castrum Tibiscum', 'Tibiscum'],
+    [SALVADOR_ITEM]: ['Tower of Iglesia de San Salvador', 'Torre de la iglesia del Salvador'],
+    [STRAUBING_ITEM]: ['Cultural heritage D-2-7141-0052 in Straubing', 'Bodendenkmal in Straubing, #D-2-7141-0052'],
+    [SAO_PEDRO_ITEM]: ['Fortlet of São Pedro'],
+    [CHURCH_ITEM]: ['Component item fixture (church)'],
+  };
+  const partsOf = (...items: CandidateItem[]) => vi.mocked(queries.partsOfSites).mockImplementation(async () => new Map([[SITE_ITEM, items]]));
+  const tibiscum: CandidateItem = { item: TIBISCUM_ITEM, labels: [], coords: [[45.4663, 22.1895]] };
+
+  beforeEach(() => {
+    vi.mocked(queries.itemsInBoxes).mockImplementation(inEveryBox([]));
+    vi.mocked(queries.labelsOf).mockImplementation(async (items: readonly string[]) => new Map(items.map(item => {
+      const all = LABELS[item] ?? [];
+      return [item, { all, everyName: all, english: all[0] ?? null }];
+    })));
+    partsOf(tibiscum);
+  });
+  afterAll(() => {
+    vi.mocked(queries.partsOfSites).mockImplementation(async () => new Map([[SITE_ITEM, parts.map(c => ({ ...c, labels: [] }))]]));
+  });
+
+  const open = async (recordId: number, item: string, answer: string | null = null) => {
+    await pool.query(
+      `INSERT INTO experience_component_item_proposals
+              (record_id, wikidata_item, item_label, distance_m, name_similarity, exact, basis, answer, answered_at)
+       VALUES ($1, $2, 'From an earlier pass', 300, 0.4, false, 'part_of', $3::varchar, CASE WHEN $3::varchar IS NULL THEN NULL ELSE NOW() END)`,
+      [recordId, item, answer],
+    );
+  };
+  const held = async (...records: number[]) => (await pool.query<{ record_id: number; wikidata_item: string; basis: string; answer: string | null }>(
+    `SELECT record_id, wikidata_item, basis, answer FROM experience_component_item_proposals
+      WHERE record_id = ANY($1) ORDER BY record_id, wikidata_item`, [records],
+  )).rows;
+
+  it('takes Castrum Tibiscum off Dâmb and asks it of the nearest Tibiscum part, a refusal passing it on', async () => {
+    const damb = await point('9840-013', 'Iaz Tibiscum Dâmb', 45.45, 22.2, null);
+    const traianu = await point('9840-012', 'Iaz – Tibiscum / Traianu', 45.4666666667, 22.1833333333, null);
+    const satuBatran = await point('9840-014', 'Iaz Tibiscum / Satu Bătrân', 45.4666666667, 22.2, null);
+    await open(damb, TIBISCUM_ITEM);
+
+    await run();
+    expect(await held(damb, traianu, satuBatran)).toEqual([
+      { record_id: traianu, wikidata_item: TIBISCUM_ITEM, basis: 'part_of', answer: null },
+    ]);
+
+    await pool.query(`UPDATE experience_component_item_proposals SET answer = 'refused', answered_at = NOW() WHERE record_id = $1`, [traianu]);
+    await run();
+    expect(await held(damb, traianu, satuBatran)).toEqual([
+      { record_id: traianu, wikidata_item: TIBISCUM_ITEM, basis: 'part_of', answer: 'refused' },
+      { record_id: satuBatran, wikidata_item: TIBISCUM_ITEM, basis: 'part_of', answer: null },
+    ]);
+  });
+
+  it('reads the parts the pass does not search: narrowed to Dâmb alone, it still offers Dâmb nothing', async () => {
+    const damb = await point('9840-013', 'Iaz Tibiscum Dâmb', 45.45, 22.2, null);
+    const narrowed = () => findComponentItems({ write: false, recordIds: [damb], hooks: { budget: new WaitBudget(1000) } });
+    expect((await narrowed()).matches.map(m => m.item)).toEqual([TIBISCUM_ITEM]);
+
+    await point('9840-012', 'Iaz – Tibiscum / Traianu', 45.4666666667, 22.1833333333, null);
+    expect((await narrowed()).matches).toEqual([]);
+  });
+
+  it('leaves out of the comparison a component that stands for the whole site, however near and alike', async () => {
+    partsOf({ item: CHURCH_ITEM, labels: [], coords: [[45.4663, 22.1895]] });
+    const church = await point('9840-016', 'Component item fixture, church', 45.4683, 22.1895, null);
+    await point('9840-015', 'Component item fixture', 45.4663, 22.1895, null);
+
+    await run();
+    expect(await held(church)).toMatchObject([{ wikidata_item: CHURCH_ITEM, answer: null }]);
+  });
+
+  it('leaves out of the comparison a line the list withdrew', async () => {
+    const damb = await point('9840-013', 'Iaz Tibiscum Dâmb', 45.45, 22.2, null);
+    const gone = await point('9840-012', 'Iaz – Tibiscum / Traianu', 45.4666666667, 22.1833333333, null);
+    await pool.query('UPDATE source_records SET missing_since = NOW() WHERE id = $1', [gone]);
+
+    await run();
+    expect(await held(damb)).toMatchObject([{ wikidata_item: TIBISCUM_ITEM, answer: null }]);
+  });
+
+  it("offers an item to neither where the nearer part has its own: Straubing's monument beside the Ostkastell", async () => {
+    vi.mocked(queries.itemsInBoxes).mockImplementation(inEveryBox([
+      { item: STRAUBING_ITEM, labels: [], coords: [[48.8870763362, 12.5921697648]], classes: [CASTRUM] },
+    ]));
+    const stPeter = await point('9840-020', 'Straubing – Kastell St. Peter', 48.8863583333, 12.5882194444, null);
+    await run();
+    expect(await held(stPeter)).toMatchObject([{ wikidata_item: STRAUBING_ITEM, basis: 'toponym' }]);
+
+    const ostkastell = await point('9840-019', 'Straubing – Ostkastell', 48.8880805555, 12.5955, 'Q98464');
+    await run();
+    expect(await held(stPeter, ostkastell)).toEqual([]);
+  });
+
+  it("moves an item numbered as San Pedro's tower to the Salvador part it stands at, by the near rule and its kind", async () => {
+    vi.mocked(queries.componentNumbers).mockImplementation(async () => [
+      { item: SALVADOR_ITEM, labels: [], coords: [[40.3420956371, -1.1080907679]], references: ['9840-022'] },
+    ]);
+    const kinds = (tower: string[]) => {
+      const known = new Map([[RESOLVED_ITEM, [CASTRUM]], [SALVADOR_ITEM, tower]]);
+      vi.mocked(queries.classesOfItems).mockImplementation(async (items: readonly string[]) =>
+        new Map(items.map(item => [item, known.get(item) ?? []])));
+    };
+    const sanPedro = await point('9840ter-022', 'Torre e iglesia de San Pedro', 40.3425555556, -1.1063333333, null);
+    const salvador = await point('9840ter-024', 'Torre de la iglesia del Salvador', 40.3419722222, -1.108, null);
+    await open(sanPedro, SALVADOR_ITEM);
+
+    kinds([CASTRUM]);
+    await run();
+    expect(await held(sanPedro, salvador)).toEqual([{ record_id: salvador, wikidata_item: SALVADOR_ITEM, basis: 'near', answer: null }]);
+
+    // Of a kind the site's parts are not of, it is offered to neither, nor counted as a settlement set aside.
+    kinds(['Q571']);
+    expect((await run()).report.settlements).toBe(0);
+    expect(await held(sanPedro, salvador)).toEqual([]);
+  });
+
+  it('never touches an answer: an accepted and a refused proposal a nearer part would now take stay as they are', async () => {
+    const damb = await point('9840-013', 'Iaz Tibiscum Dâmb', 45.45, 22.2, null);
+    await point('9840-012', 'Iaz – Tibiscum / Traianu', 45.4666666667, 22.1833333333, 'Q98465');
+    await open(damb, TIBISCUM_ITEM, 'accepted');
+    await open(damb, 'Q98466', 'refused');
+
+    await run();
+    expect(await held(damb)).toEqual([
+      { record_id: damb, wikidata_item: TIBISCUM_ITEM, basis: 'part_of', answer: 'accepted' },
+      { record_id: damb, wikidata_item: 'Q98466', basis: 'part_of', answer: 'refused' },
+    ]);
+  });
+
+  it('still offers the Fortlet of São Pedro, whose name ties it past the nearer São Domingos', async () => {
+    partsOf({ item: SAO_PEDRO_ITEM, labels: [], coords: [[38.87183, -7.17698]] });
+    const saoPedro = await point('9840-006', 'Fortlet of São Pedro', 38.8718305556, -7.1651638889, null);
+    await point('9840-007', 'Fortlet of São Domingos', 38.8776638889, -7.1769805556, 'Q98467');
+
+    await run();
+    expect(await held(saoPedro)).toEqual([{ record_id: saoPedro, wikidata_item: SAO_PEDRO_ITEM, basis: 'part_of', answer: null }]);
+  });
+});

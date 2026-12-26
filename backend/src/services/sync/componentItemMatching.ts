@@ -32,6 +32,18 @@
  *   nothing, a candidate of the site's kind whose label holds one of the
  *   places the component's name is made of (#1340): "Castrul roman de la
  *   Gresia" for "Gresia - La Biserică".
+ *
+ * Over all four stands the nearest part (#3232, `isNearerPartsItem`): an item
+ * another part of the same site stands nearer to is that part's to be asked
+ * about, unless its name ties it to the farther one. Measured on 2026-12-26
+ * over the 3 581 resolved components the part rule finds, 128 have a part
+ * nearer to their item, and the exception keeps 117 of those.
+ *
+ * No radius is bounded by how close a site's parts stand. Over the 3 994
+ * components resolved within 2 km of their item, the item's distance is 0.01
+ * of the way to the nearest sibling at the median, 0.10 at the 75th percentile
+ * and 1.25 at the 90th: a bound of half that way would lose 555 of them, one
+ * of the whole way 434.
  */
 
 import type { ItemEvidence, ReferenceCarrier } from './componentItemEvidence.js';
@@ -50,6 +62,14 @@ export interface ComponentPoint {
    * measurement, and is not counted (`COPIED_COORDINATE_M`).
    */
   approximate?: boolean;
+  /** Every part of the component's site, itself among them, for the nearest-part rule (`isNearerPartsItem`). */
+  siteParts?: readonly SitePart[];
+}
+
+/** A part of a site as the nearest-part rule reads it, whether or not it has an item of its own. */
+export interface SitePart extends ComponentPoint {
+  /** The items refused for it: none of them is this part's, however near it stands. */
+  refused?: ReadonlySet<string>;
 }
 
 /**
@@ -135,6 +155,16 @@ export const MIN_SIMILARITY = 0.3;
  */
 export const PART_SAME_SPOT_M = 25;
 /**
+ * How much more alike an item's name must be to a farther part's than to a
+ * nearer one's to be tied to the farther. Any smaller lead is the length of
+ * the names, not what they say: Castrum Tibiscum scores 0.42 against "Iaz
+ * Tibiscum Dâmb" and 0.36 against "Iaz – Tibiscum / Traianu", both by the one
+ * word they share. The middle of a gap: Jambulinga temple leads by 0.105 for
+ * the Jaina Temple, which it is not, and Okama-ike Pond by 0.152 for "Oshino
+ * Hakkai (Okamaike Pond)", which it is.
+ */
+export const NAME_TIE_MARGIN = 0.13;
+/**
  * A name as the comparison reads it: accents, case and punctuation dropped, so
  * "Château de Chambord" and "chateau de chambord" are one name. Looser than
  * `foldLabel`, which keeps accents because it decides what a stored label is.
@@ -188,6 +218,9 @@ export function toponymsOf(name: string): string[] {
   return pieces.map(matchKey).filter(piece => piece.replace(/[^\p{L}]/gu, '').length >= TOPONYM_MIN_LETTERS);
 }
 
+/** Whether a text holds a folded place name as whole words. */
+const holdsPlace = (text: string, place: string) => ` ${matchKey(text)} `.includes(` ${place} `);
+
 /**
  * Whether a label holds one of the component's place names as whole words:
  * "Castrul roman Potaissa" holds "Potaissa", which the trigram similarity
@@ -195,8 +228,7 @@ export function toponymsOf(name: string): string[] {
  * "Castrul roman" diluting the one word the two share (#1340).
  */
 export function holdsToponym(name: string, label: string): boolean {
-  const words = ` ${matchKey(label)} `;
-  return toponymsOf(name).some(place => words.includes(` ${place} `));
+  return toponymsOf(name).some(place => holdsPlace(label, place));
 }
 
 /**
@@ -283,10 +315,48 @@ function passes(basis: MatchBasis, m: ReturnType<typeof measure>): boolean {
   return m.distance <= NEAR_RADIUS_M && m.similarity >= MIN_SIMILARITY;
 }
 
-/** One candidate as a match for one point under one rule, or null where the rule does not admit it. */
+/**
+ * Whether a candidate's name ties it to the point rather than to a part that
+ * stands nearer to it, by the readings the rules above use:
+ * - it is the point's very name and not the nearer part's: the Fortlet of São
+ *   Pedro, whose coordinate stands nearer the Fortlet of São Domingos;
+ * - or it is more alike the point's name by `NAME_TIE_MARGIN`: "Kastell
+ *   Wallsee" for "Wallsee – Kastell" beside "Wallsee – Kleinkastell";
+ * - or it holds a place name of the point's past its town that the nearer
+ *   part's name does not: Castra Arcidava for "Vărădia - Arcidava / Pustă"
+ *   beside "Vărădia - Chilii".
+ * A name that fits both alike ties to neither.
+ */
+function tiedPast(nearer: SitePart, point: ComponentPoint, candidate: CandidateItem, m: ReturnType<typeof measure>): boolean {
+  const other = measure(nearer, candidate);
+  if (m.exactName && !other.exactName) return true;
+  if (m.similarity - other.similarity >= NAME_TIE_MARGIN) return true;
+  return ownToponymsOf(point.name ?? '').some(place => !holdsPlace(nearer.name ?? '', place)
+    && candidate.labels.some(label => holdsPlace(withoutQualifier(label), place)));
+}
+
+/**
+ * Whether the candidate is to be asked of another part of the site: one that
+ * stands nearer to it, unless its name ties it to the point (`tiedPast`).
+ * Asked under every rule, since each reads where the item stands: a part of
+ * the site within 2 km, a near one, one holding a place name, and one numbered
+ * under another inscription, whose numbers an extension moves.
+ *
+ * A nearer part that has an item of its own counts too. The candidate is then
+ * offered to neither: Straubing's listed monument stands beside the
+ * Ostkastell, which has its castrum, and that is no reason to take it for the
+ * fort at St. Peter. A nearer part the candidate was refused for does not: a
+ * refusal passes the question on to the next nearest.
+ */
+function isNearerPartsItem(point: ComponentPoint, candidate: CandidateItem, m: ReturnType<typeof measure>): boolean {
+  return (point.siteParts ?? []).some(part => part.recordId !== point.recordId && !part.refused?.has(candidate.item)
+    && nearestM(part, candidate) < m.distance && !tiedPast(part, point, candidate, m));
+}
+
+/** One candidate as a match for one point under one rule, or null where the rule does not admit it or it is a nearer part's. */
 function matchOf(point: ComponentPoint, candidate: CandidateItem, basis: MatchBasis): ComponentMatch | null {
   const m = measure(point, candidate);
-  if (!passes(basis, m)) return null;
+  if (!passes(basis, m) || isNearerPartsItem(point, candidate, m)) return null;
   return {
     recordId: point.recordId,
     item: candidate.item,
