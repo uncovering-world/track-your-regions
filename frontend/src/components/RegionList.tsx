@@ -119,6 +119,7 @@ function DivisionRow({ division, placement, onClick, onHoverChange }: DivisionRo
         height: `${placement.size}px`,
         transform: `translateY(${placement.start}px)`,
         backgroundColor: isHovered ? 'action.hover' : 'transparent',
+        transition: 'none',
       }}
     >
       <ListItemIcon sx={{ minWidth: 28 }}>
@@ -203,6 +204,7 @@ function RegionRow({
         sx={{
           height: `${ROW_HEIGHT}px`,
           backgroundColor: regionRowBackground(how, isHovered),
+          transition: 'none', // In step with the region on the map, which lights up at once.
           // A line at the row's start, as the open place's row has: the ground is the visit's.
           boxShadow: current ? theme => `inset 3px 0 0 ${theme.palette.text.primary}` : 'none',
         }}
