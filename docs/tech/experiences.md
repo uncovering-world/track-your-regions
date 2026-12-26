@@ -11893,7 +11893,7 @@ Every endpoint `frontend/src/api/curation.ts` calls answers through a schema in 
 | GET | `/api/admin/sync/logs/:logId` |
 | GET | `/api/admin/sync/logs/:logId/changes` |
 | POST | `/api/admin/experiences/assign-regions` — answers `AssignmentStarted` |
-| GET | `/api/admin/experiences/assign-regions/status` — answers `AssignmentStatus`: `running`, with `waiting` (`PlacementWait`) where a change of the regions waits to be placed, while no run is known since the server started, and otherwise the run's figures with `operation` (`OperationProgressAnswer`, § `operationProgress.ts`) |
+| GET | `/api/admin/experiences/assign-regions/status` — answers `AssignmentStatus`: `running`, with `waiting` (`PlacementWait`) where a change of the regions waits to be placed and no run is under way, and with the figures and `operation` of the run under way, or of the last one, where the server has known one since it started (`OperationProgressAnswer`, § `operationProgress.ts`) |
 | POST | `/api/admin/experiences/assign-regions/cancel` — answers `AssignmentCancelled` |
 | GET | `/api/admin/experiences/counts-by-region` — answers `PlacementCounts`, the regions holding at least one experience, most first |
 | GET | `/api/admin/curators` — answers `Curators` (`authentication.md` § Administrators in the curator directory) |
