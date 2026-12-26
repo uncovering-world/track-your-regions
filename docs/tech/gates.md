@@ -151,8 +151,9 @@ machine and finds nothing CI would not. So:
   a lane the map skips reports as skipped, which counts as passed. The
   `API Contract` parts are the one lane it cannot wait on: a skipped matrix
   reports under its unexpanded name, so a required context of each part would
-  hold every pull request that skips it, and the push run on `main` is what
-  reads them on the merged tree. One check is exempt, and only on one kind of
+  hold every pull request that skips it. A part that was red or unfinished in the
+  queue runs again on `main` (§ What a push to main runs), where the keeper
+  sees it. One check is exempt, and only on one kind of
   pull request: on a PR that changes `.github/workflows/claude-review.yml`,
   the `review` check fails by design with "reported success without running"
   — the review action refuses a workflow that differs from `main`'s copy — and
@@ -475,7 +476,8 @@ and asks for every gate.
 
 **The map and the workflow are global in CI only.** A change to
 `scripts/gates.mjs`, to the two modules it reads the change and runs its tiers
-through (`scripts/gates-base.mjs`, `scripts/gates-run.mjs`) or to
+through (`scripts/gates-base.mjs`, `scripts/gates-run.mjs`), to the reader of
+the merge queue's runs (`scripts/queue-passed.mjs`) or to
 `.github/workflows/ci.yml` runs every gate in CI (`CI_GLOBAL`), and so
 does a change to a root npm script the workflow runs by name (`npm run check`,
 `npm run perf`, `npm run setup:py:dev`, read from the workflow by
@@ -519,7 +521,7 @@ by hand. The first spec is what makes sure the file is placed at all.
 | `database` | `/^db\/(?!catalogue-coverage\/.*\.jsonl$\|catalogue-coverage\/missing-kinds\.md$\|catalogue-coverage\/(?:gold\|quality)\/)/` | The schema, the migrations and the loaders: what a database is built from. The backend unit lane reads db/ through repoFile() — the schema specs, the migration ledger, the trigger guards — and the stack lanes stand on it. No lint, typecheck or web gate reads it. |
 | `tiles` | `martin/` | Martin's configuration. The backend unit lane asserts on the tile sources it publishes, and the smoke and Lighthouse lanes draw them. |
 | `scripts` | `scripts/` | The repository's own scripts and their specs, whole: the tooling specs run in the backend unit lane, and two of its specs scan the tree for anything that switches the geometry triggers off. |
-| `runners` | `/^scripts\/(?!.*\.test\.mjs$)(?!(?:adr-issues\.sh\|affected-specs\.mjs\|audit-npm\.mjs\|audit-python\.sh\|board\.sh\|catalogue-coverage\.sh\|check-commit-message\.mjs\|check-screen-allowance\.mjs\|check-shrunk-files\.mjs\|ci-graph-measure\.mjs\|db-cli\.sh\|db-migrate\.sh\|db-types\.sh\|deps-age\.mjs\|gate-cache\.mjs\|gates\.mjs\|gates-base\.mjs\|gates-run\.mjs\|help\.txt\|lib\/db-env\.sh\|lint-line-pointers\.mjs\|lint-retired-model\.mjs\|lint-workflow-expressions\.mjs\|lock-python\.sh\|kind-issues\.mjs\|match-snapshot\.sh\|migrate-on-rows\.mjs\|openapi-breaking\.mjs\|pr-description\.mjs\|require-node-tools\.sh\|require-py-tools\.sh\|require-python-312\.sh\|retired-model\.json\|review-surface\.mjs\|scan-image\.sh\|scan-secrets\.sh\|setup\.sh\|setup-integrations\.sh\|test-db-migrate\.sh\|test-migrate-on-rows\.sh\|git-hooks\/.*\|install-git-hooks\.sh\|check-owners\.mjs\|sql-db-check\.mjs\|sql-gate\.mjs\|sql-gate\/.*)$)/` | The scripts the unit and stack lanes run through: test-report.mjs, test-stack.sh, the report parsers the web's specs import, the API contract and performance runners. Everything under scripts/ but the specs and the tools no lane executes, so a new script counts as a runner until it is named a tool. |
+| `runners` | `/^scripts\/(?!.*\.test\.mjs$)(?!(?:adr-issues\.sh\|affected-specs\.mjs\|audit-npm\.mjs\|audit-python\.sh\|board\.sh\|catalogue-coverage\.sh\|check-commit-message\.mjs\|check-screen-allowance\.mjs\|check-shrunk-files\.mjs\|ci-graph-measure\.mjs\|db-cli\.sh\|db-migrate\.sh\|db-types\.sh\|deps-age\.mjs\|gate-cache\.mjs\|gates\.mjs\|gates-base\.mjs\|gates-run\.mjs\|queue-passed\.mjs\|help\.txt\|lib\/db-env\.sh\|lint-line-pointers\.mjs\|lint-retired-model\.mjs\|lint-workflow-expressions\.mjs\|lock-python\.sh\|kind-issues\.mjs\|match-snapshot\.sh\|migrate-on-rows\.mjs\|openapi-breaking\.mjs\|pr-description\.mjs\|require-node-tools\.sh\|require-py-tools\.sh\|require-python-312\.sh\|retired-model\.json\|review-surface\.mjs\|scan-image\.sh\|scan-secrets\.sh\|setup\.sh\|setup-integrations\.sh\|test-db-migrate\.sh\|test-migrate-on-rows\.sh\|git-hooks\/.*\|install-git-hooks\.sh\|check-owners\.mjs\|sql-db-check\.mjs\|sql-gate\.mjs\|sql-gate\/.*)$)/` | The scripts the unit and stack lanes run through: test-report.mjs, test-stack.sh, the report parsers the web's specs import, the API contract and performance runners. Everything under scripts/ but the specs and the tools no lane executes, so a new script counts as a runner until it is named a tool. |
 | `compose` | `docker-compose.yml`, `docker-compose.test.yml`, `.env.example` | What the containers are: the dev and test stacks, the unit lanes' container shape and the variables they read. Every lane that runs in a container reads it; no lint or typecheck does. |
 | `python` | `cv-python/` | The computer-vision service is its own interpreter, its own dependency set and its own image; no Node gate reads it except the Semgrep scan pointed at the whole checkout. |
 | `db-python` | `/^db\/.*\.py$/`, `db/pyproject.toml`, `db/requirements.txt` | The GADM loaders live in db/: the Python test lane runs their tests, check:py and Bandit read them with db/’s own configuration (#1736), and pip-audit reads the versions their image carries (#1782, db/requirements.txt). |
@@ -798,6 +800,33 @@ Success with nothing run on it — because that is the part a reader of the diff
 cannot see. The spec runs in the backend's vitest lane, on the host and in the
 container, which mounts that one workflow file read-only beside the repository
 files the suite already reads.
+
+### What a push to main runs
+
+The queue moves `main` to the commit it has just tested, so the run a merge
+starts on `main` answers only for what the queue did not (#3640). In a push, the
+`Changes` job first runs `scripts/queue-passed.mjs`, which reads the queue's own
+runs through `gh api`. A queue branch names the commit it was tested from, so the
+runs are followed from the pushed commit back to `main` as it was: one run for a
+pull request merged alone, several for a few merged at once. A job that each of
+them passed, or skipped where the map asked nothing of it, goes to `gates.mjs` as
+`GATES_PASSED_IN_QUEUE`, and its gates do not apply. The run's summary says so
+beside each. Everything else runs as the map says:
+
+- a lane that was red or unfinished in the queue and stopped no merge, which is
+  an `API Contract` part;
+- every lane the change asks for, where a commit reached `main` past the queue or
+  the queue's runs could not be read.
+
+So a green run on `main` still means that every lane the change asks for has
+passed on that commit, and `scripts/syncer-look.mjs` reads it as before.
+
+`Python Caches` runs where the queue passed the Python lane. A pull request reads
+the caches of `main` and not the queue's, so this job keeps the pip packages and
+the EasyOCR models there, and installs nothing where both are held already.
+
+The weekly run and a run by hand have no pushed range, ask the queue nothing and
+run every gate.
 
 ### The job graph
 
@@ -1283,7 +1312,7 @@ The cases are in `backend/src/services/sync/sourceQuestions.live.test.ts`, and `
 - by hand, before or after a change to how a run asks;
 - weekly, Tuesdays at 05:41 UTC, from `.github/workflows/live-questions.yml`, which also runs from the Actions tab.
 
-That workflow is its own file and not a job of `ci.yml`, whose every job is a job of the map (`scripts/ci-failsafe.test.mjs`). It holds `contents: read` and writes nothing to GitHub.
+That workflow is its own file and not a job of `ci.yml`, whose every job but `Python Caches` (§ What a push to main runs) is a job of the map (`scripts/ci-failsafe.test.mjs`). It holds `contents: read` and writes nothing to GitHub.
 
 A run's step summary lists each question with its service and one of four results:
 - **asked**: the reader read what the case expects;

@@ -87,7 +87,7 @@ items:
     desc: "A job reaches only the secrets, permissions and machines it uses"
     token:
       status: pass
-      notes: "The default token reads (R/actions/permissions/workflow: read, cannot approve a pull request). Every workflow states its permissions: ci.yml and live-questions.yml hold contents: read; the one job that writes, claude-review.yml's subscribe, runs no model and no code of the branch."
+      notes: "The default token reads (R/actions/permissions/workflow: read, cannot approve a pull request). Every workflow states its permissions: ci.yml and live-questions.yml hold contents: read, and ci.yml's Changes job also actions: read, to see on a push which jobs the merge queue has passed; the one job that writes, claude-review.yml's subscribe, runs no model and no code of the branch."
     secrets_per_job:
       status: pass
       notes: "CI reads two secrets, DOCKERHUB_USER and DOCKERHUB_TOKEN (read-only), each in the login step alone; a job's environment holds only whether they are set. CLAUDE_CODE_OAUTH_TOKEN is read by the two review workflows."

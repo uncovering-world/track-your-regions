@@ -559,6 +559,7 @@ describe('the CI outputs', () => {
     'job_test_backend',
     'job_test_frontend',
     'job_python_tests',
+    'job_python_caches',
     'job_build',
     'job_security',
     'job_security_node',
@@ -572,7 +573,7 @@ describe('the CI outputs', () => {
     'reason',
   ];
 
-  it('prints the same nineteen lines in the same order, whatever changed', () => {
+  it('prints the same twenty lines in the same order, whatever changed', () => {
     // CI reads these by name from a job-level `if:`. A key that appears only
     // sometimes is an `if:` that silently reads the empty string as false.
     const keysOf = (paths) =>
