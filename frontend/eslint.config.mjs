@@ -51,6 +51,8 @@ const ANSWER_SURFACES = [
   'src/components/curation/**/*.{ts,tsx}',
   'src/components/shared/CurationDialog.tsx',
   'src/components/shared/CurationHistory.tsx',
+  // A take-back, from the History and from the admin's trail (#958).
+  'src/components/shared/useTakeBack.ts',
   // Drawn on a review card (`FindSitesCard`) as well as in the dialog.
   'src/components/shared/SiteFindQuestions.tsx',
 ];

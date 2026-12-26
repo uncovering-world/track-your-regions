@@ -1,0 +1,87 @@
+/**
+ * Sending a take-back of the curation log's, from a place's History and from
+ * the admin's trail alike (#958): which endpoint each act goes to and what is
+ * read afresh after it. Which acts are left to take back is `takeBacks.ts`'s.
+ *
+ * Every take-back is an answer of the curate dialog's (#2718): it re-reads the
+ * place, its list and the queue, where a pair or a candidate is asked about
+ * again, and each names what else it touched. Every history and every trail is
+ * read afresh after each, since the take-back wrote a row of its own.
+ */
+
+import { useQueryClient } from '@tanstack/react-query';
+import {
+  takeBackCatalogueRefusal, takeBackKeepOut, takeBackMergeProposal, takeBackPointItem, takeBackSeriesAnswer, undoPlaceMerge,
+  undoSeparation,
+} from '../../api/curation';
+import { queryKeys } from '../../api/queryKeys';
+import { useReviewAnswer, type ReviewAnswer } from '../../hooks/useReviewAnswer';
+import { invalidateExperiences } from '../../utils/queryInvalidation';
+import type { TakeBack } from './takeBacks';
+
+/** What a take-back answers, as far as the caches need it: the other place a merge or a separation gave back or folded in. */
+interface Sent { otherId?: number }
+
+/** The endpoint of each act, on the place its row is about. */
+async function sendTakeBack(placeId: number, act: TakeBack): Promise<Sent> {
+  switch (act.of) {
+    case 'merge': return { otherId: (await undoPlaceMerge(act.mergeId)).foldedId };
+    case 'separation': return { otherId: (await undoSeparation(act.separationId)).separatedId };
+    case 'pair': await takeBackMergeProposal(placeId, act.proposalId); return {};
+    case 'series': await takeBackSeriesAnswer(placeId, act.answerLogId); return {};
+    case 'keep-out': await takeBackKeepOut(placeId, act.membershipId, act.keptOutLogId); return {};
+    case 'item': {
+      // The item the row showed goes with the component's record: a history read before another
+      // curator changed it is refused rather than taking the newer item off. A refusal the
+      // catalogue made on Jev's reading opens its candidate again the same way (#3139).
+      const { recordId, item, refusal } = act.item;
+      await (refusal ? takeBackCatalogueRefusal(placeId, recordId, item) : takeBackPointItem(placeId, recordId, item));
+      return {};
+    }
+  }
+}
+
+export interface TakeBackSender extends Pick<ReviewAnswer, 'busy' | 'refusal'> {
+  /**
+   * Take one act back on a place. `find` answers which: the act as the row
+   * offered it, or a check made first, whose error is shown as a refusal.
+   */
+  take: (placeId: number, find: TakeBack | (() => Promise<TakeBack>), onSaved?: () => void) => void;
+}
+
+/**
+ * `placeId` is the one place whose rows the screen shows, a History's; the
+ * trail shows many places' and leaves it out.
+ */
+export function useTakeBack({ placeId: shown, regionId = null }: { placeId?: number; regionId?: number | null } = {}): TakeBackSender {
+  const queryClient = useQueryClient();
+  const answer = useReviewAnswer({ placeId: shown, regionId, scope: 'history', waitsForQueue: false });
+
+  const reread = (placeId: number, of: TakeBack['of'], otherId: number | undefined) => {
+    queryClient.invalidateQueries({ queryKey: queryKeys.experience.curationLogAll });
+    queryClient.invalidateQueries({ queryKey: queryKeys.admin.curatorActivityAll });
+    queryClient.invalidateQueries({ queryKey: queryKeys.admin.curationActivityAll });
+    // The folded place is a place again, back in every list and on the map with the kinds it
+    // brought; this one holds less. Its own card, and any address that was led from it to this
+    // place, are read afresh. Undoing a separation folds the place it made back into this one,
+    // which holds its kind again; the other's card and address answer with this.
+    if (otherId !== undefined) {
+      queryClient.invalidateQueries({ queryKey: queryKeys.experience.one(otherId) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.experience.survivor(otherId) });
+    }
+    // A series answer's parts are gone from the place, and a place kept out is back in its kind,
+    // on its lists and its map. A place the answer above does not know of is read for every act.
+    if (of === 'series' || of === 'keep-out' || shown === undefined) invalidateExperiences(queryClient, { experienceId: placeId });
+  };
+
+  const take: TakeBackSender['take'] = (placeId, find, onSaved) => {
+    answer.press({
+      send: async () => {
+        const act = typeof find === 'function' ? await find() : find;
+        return { of: act.of, ...await sendTakeBack(placeId, act) };
+      },
+      onSaved: ({ of, otherId }) => { reread(placeId, of, otherId); onSaved?.(); },
+    });
+  };
+  return { take, busy: answer.busy, refusal: answer.refusal };
+}

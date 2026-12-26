@@ -81,6 +81,12 @@ export function formatDay(dateStr: string): string {
   return new Date(dateStr).toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
 }
 
+/** An ISO date as the day it falls on, "16 November", with the year only where it is not this one, "16 November 2025". */
+export function formatLongDay(dateStr: string): string {
+  const date = new Date(dateStr);
+  return date.toLocaleDateString(undefined, { ...dayOf(date), month: 'long' });
+}
+
 /**
  * Format an ISO date string as a relative time (e.g., "5m ago", "2d ago").
  * Falls back to the day, "2 Nov", after the given threshold (default 30 days).
