@@ -1,6 +1,7 @@
 ---
 name: security-audit
 description: "Security Audit (OWASP): Audit the product and its delivery against every OWASP standard the project adopted (ASVS 5.0, the LLM and agentic Top 10s and the others in the standards register), or against one checklist named by its argument."
+effort: high
 ---
 
 # Security Audit (OWASP)

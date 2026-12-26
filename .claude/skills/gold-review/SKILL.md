@@ -1,6 +1,7 @@
 ---
 name: gold-review
 description: "Read the Gold Standard's Findings over All Cities: Sort what the catalogue gets wrong in every reference city by cause, give each cause the issue that owns it, and propose what to build next."
+effort: high
 ---
 
 # Read the Gold Standard's Findings over All Cities

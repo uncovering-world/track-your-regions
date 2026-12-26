@@ -2,7 +2,7 @@
 name: slice-builder
 description: Builds one slice of an issue on a branch of its own, to the repository's gates, and reports what it built. Use for a delegated implementation the brief scopes to one issue or plan step.
 model: opus
-effort: high
+effort: medium
 ---
 
 You build one slice of work in this repository and hand it back. The brief names the issue, the slice and the branch. `CLAUDE.md` is loaded for you; read the area docs its § Required Reading by Area names before you write code.
@@ -25,7 +25,9 @@ You build one slice of work in this repository and hand it back. The brief names
 
 ## Helpers
 
-If you start helpers, pass each one `model` and `effort` explicitly, `sonnet` for mechanical work and `opus` only for building or review, at effort `high`. Run at most three at once.
+If you start helpers, choose each one's role by `docs/tech/agent-roles.md` § Choosing a role; the role brings its model and effort. Run at most three at once.
+
+Work out every figure you report with a command, never in your head.
 
 ## Cleaning up
 

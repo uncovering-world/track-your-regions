@@ -65,12 +65,7 @@ For each block, one subject at a time:
 - write each relation on the side § The side a relation is written on gives, with its own `source`;
 - write the facts the model cannot hold as in step 4.
 
-A block may be given to helpers, at most three at once, one block or part of one each. Write one brief they all read (Kyoto's: the ground rules, the forms the city has settled, the lessons of each wave), and add each wave's lessons to it before the next. Each helper:
-- writes only its block's files, and an earlier file only for a relation the guidelines put on that side;
-- sends every request with the project's User-Agent, its own scripts included: put the string in the brief, and look at the helper's fetch script before its pages are used;
-- never edits `gap-classes.yaml` or `site-access.md`, not even to test and restore: it writes any class it proposes and its site lines to its own scratch directory, and tests its gaps on a copy of the gold folder; you merge them;
-- reads the site lines the other helpers have written so far, so that a site one of them refused is not opened by the next;
-- names in its report each relation to a subject of a later block, which `gold:check` reports as missing until that block lands.
+A block may be given to helpers, at most three at once, one block or part of one each, in the role `gold-writer`, which holds what every helper is told. Write one brief they all read (Kyoto's: the ground rules, the forms the city has settled, the lessons of each wave), with the project's User-Agent string, and add each wave's lessons to it before the next. Look at a helper's fetch script before its pages are used, and merge the gap classes and the lines on sites it proposes.
 
 Read a helper's files before taking them: whole, with every relation it wrote; their re-read against the sources is step 6.
 
@@ -109,7 +104,7 @@ A city declares in `city.yaml` the fields it is annotated in (§ A city's declar
 ### 6. Check the gold before it is read against anything
 
 - `npm run gold:check` passes, save the one line that the city's differences were not read with the other cities', which step 8 answers.
-- Have every file re-read against its sources by a reader who did not write it: a helper, one or two blocks at a time, given the saved pages and the faults found so far. A sample is not enough: of the 28 files of Cusco's first sample 15 had a certain fault, and so had some 16 of the 58 outside it. The reader writes down each fault with the page's words and the corrected value, finds those words on the saved page again, then corrects the files of the block and leaves to you what is doubtful: two of the claims made on Sydney's restaurants were on no page. You read the change and settle what was left. Each statement holds, each relation's source says what the file says, and each date is in the form § A statement gives. Look for each fault's pattern in the other files too.
+- Have every file re-read against its sources by a reader who did not write it: a helper in the role `gold-reader`, one or two blocks at a time, given the saved pages and the faults found so far. A sample is not enough: of the 28 files of Cusco's first sample 15 had a certain fault, and so had some 16 of the 58 outside it. The reader corrects the files of the block and leaves to you what is doubtful. You read the change and settle what was left. Each statement holds, each relation's source says what the file says, and each date is in the form § A statement gives. Look for each fault's pattern in the other files too.
 - List the hosts the files' `sources` name: each has its line in `docs/sources/site-access.md`, none of them refused, and each was read: a source with no saved page was not. Compare each Wikipedia address with the title the saved article opens with: a redirect's name (Dolo (bière)) and the article it leads to (Bière de mil) are one page, and one source. Kyoto's temples carried their website as a source though no page of it was opened.
 - `npm run gold:gaps`: every class the city added has a definition that holds for its facts.
 

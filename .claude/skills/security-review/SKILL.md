@@ -1,6 +1,7 @@
 ---
 name: security-review
 description: "Deep Security Review: Perform an in-depth security review of the specified file or module against every OWASP checklist it reaches."
+effort: high
 ---
 
 # Deep Security Review
