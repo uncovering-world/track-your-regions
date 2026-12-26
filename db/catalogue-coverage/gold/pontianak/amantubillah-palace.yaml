@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: amantubillah-palace
+ids: {wikidata: Q19745521, osm: node/3006383825}
+statements:
+  name: Amantubillah Palace, Mempawah
+  alias: [Istana Amantubillah, Amantubillah]
+  shape: point
+  location: {lat: 0.3711, lon: 108.95895}
+  placed_in: {value: Indonesia > West Kalimantan > Mempawah Regency > Mempawah Timur, source: "https://www.detik.com/kalimantan/wisata/d-8503106/istana-amantubillah-mempawah-sejarah-arsitektur-dan-peninggalannya"}
+  construction:
+    - {from: "1761", until: "1787", source: "https://id.wikipedia.org/wiki/Amantubillah", note: "the first palace; the years are the reign of Gusti Jamiril, under whom it was built"}
+    - {until: "1922-11-02", source: "https://www.detik.com/kalimantan/wisata/d-8503106/istana-amantubillah-mempawah-sejarah-arsitektur-dan-peninggalannya", note: "built anew after the fire of 1880; the day it stood again"}
+  stood:
+    - {from: "1774~", until: "1880", reason: destroyed, source: "https://id.wikipedia.org/wiki/Amantubillah", note: "about the middle of the reign of Gusti Jamiril, 1761-1787; burnt"}
+    - {from: "1922-11-02", source: "https://www.detik.com/kalimantan/wisata/d-8503106/istana-amantubillah-mempawah-sejarah-arsitektur-dan-peninggalannya"}
+  use:
+    - {value: museum of the kingdom of Mempawah, source: "https://www.detik.com/kalimantan/wisata/d-8503106/istana-amantubillah-mempawah-sejarah-arsitektur-dan-peninggalannya", note: "the main house"}
+    - {value: home of the royal family, source: "https://id.wikipedia.org/wiki/Amantubillah", note: "the left wing"}
+    - {value: palace of the rulers of Mempawah, until: "", source: "https://id.wikipedia.org/wiki/Amantubillah", note: "no page read says when they ceased to rule from it"}
+  access: {value: open, source: "https://www.detik.com/kalimantan/wisata/d-8503106/istana-amantubillah-mempawah-sejarah-arsitektur-dan-peninggalannya", note: "09:00-16:00; one signs the guest book and may give something (May 2026)"}
+  visible: something
+  address: "Desa Pulau Pedalaman, Mempawah Timur"
+  wikipedia_url: "https://id.wikipedia.org/wiki/Amantubillah"
+  picture: "Istana Amantubillah 3.jpg"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://www.detik.com/kalimantan/wisata/d-8503106/istana-amantubillah-mempawah-sejarah-arsitektur-dan-peninggalannya"
+  - "https://id.wikipedia.org/wiki/Amantubillah"
+  - "https://www.openstreetmap.org/node/3006383825"
+unmodelled: []
+notes: |
+  The palace of the rulers of Mempawah, some 76 km from Pontianak: a wooden house on posts painted light green, whose name is Arabic for "I believe in God". Over the white and yellow gate stand a crown and two fighting cocks.
+  Inside are a throne of cushions in place of a chair, the king's bed, a large mirror given by the Dutch, krises and lances. Three cannon are told of as a family: Sigonda the man, Raden Mas the woman and Maryam the child.
+  The royal mosque, Jamiatul Khair, stands near by on the bank of the Mempawah. The heirlooms are washed at robo-robo.
+  The point is Wikidata's; the map has the palace some 250 m to the east.

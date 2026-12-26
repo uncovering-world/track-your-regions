@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taman-alun-kapuas
+ids: {wikidata: Q20427605, osm: way/219979428}
+statements:
+  name: Taman Alun Kapuas
+  alias: [Alun-Alun Kapuas, Taman Alun-Alun Kapuas, Alun-Alun Kota Pontianak]
+  shape: area
+  outline: {osm: way/219979428}
+  location: {value: {lat: -0.02135, lon: 109.33949}, source: "https://www.openstreetmap.org/way/219979428", note: "Wikidata has no point"}
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak > Pontianak Kota, source: "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa"}
+  construction:
+    - {from: "1999~", until: "1999~", source: "https://id.wikipedia.org/wiki/Taman_Alun_Kapuas", note: "the first rebuilding the article tells of; it only names a second, of 2011"}
+    - {from: "2012", until: "", source: "https://id.wikipedia.org/wiki/Taman_Alun_Kapuas", note: "made twice as large, to about three hectares, on the ground of a former soldiers' hall; the article, written as it went on, hoped for its end that winter"}
+  stood: {source: "https://id.wikipedia.org/wiki/Taman_Alun_Kapuas", note: "the article has the park there for tens of years and gives no first year"}
+  use: {value: public park, source: "https://www.detik.com/kalimantan/wisata/d-8214067/wisata-ke-taman-alun-alun-kapuas-pontianak-bisa-ngapain-aja"}
+  access: {value: open, source: "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa", note: "free, 24 hours a day"}
+  visible: something
+  address: "Jl. Rahadi Usman, Pontianak Kota"
+  wikipedia_url: "https://id.wikipedia.org/wiki/Taman_Alun_Kapuas"
+  picture: {value: "Taman kota.jpg", note: "in the evening, March 2013"}
+kinds:
+  parks-and-gardens: {}
+sources:
+  - "https://www.openstreetmap.org/way/219979428"
+  - "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa"
+  - "https://id.wikipedia.org/wiki/Taman_Alun_Kapuas"
+  - "https://www.detik.com/kalimantan/wisata/d-8214067/wisata-ke-taman-alun-alun-kapuas-pontianak-bisa-ngapain-aja"
+  - "https://rri.co.id/pontianak/sudut-pandang/2860543/tips-seru-menikmati-suasana-waterfront-alun-alun-kapuas-pontianak"
+  - "https://disporapar.pontianak.go.id/pariwisata/8"
+unmodelled: []
+notes: |
+  The park on the bank of the Kapuas before the mayor's office, where the city sits in the evening. There is a large fountain ringed by steps, a copy of the Equator Monument, a playground and a running track, with food stalls and boats that sell food near by.
+  The boats for the trip on the river lie at its quay: kapuas-river-boat-trip. RRI advises coming from half past four, for the sunset.

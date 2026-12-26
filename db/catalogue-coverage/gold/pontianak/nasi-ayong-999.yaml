@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nasi-ayong-999
+statements:
+  name: Nasi Ayong 999
+  alias: [Nasi Telor Ayong 999]
+  shape: point
+  location: {value: {lat: -0.03407, lon: 109.3418}, source: "https://www.openstreetmap.org/way/283884934", note: "the middle of the lane that the map calls Gang Gajah Mada 15; that the house is in it is judged from its address, No. 15, and from pages that put it a little way into a lane. No page read gives its own point"}
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak > Pontianak Selatan, source: "https://www.goodnewsfromindonesia.id/2024/11/12/nasi-telor-pontianak-olahan-sederhana-yang-viral-di-media-sosial"}
+  founded: {from: "1994", source: "https://food.detik.com/info-kuliner/d-7844532/mampir-ke-pontianak-jangan-lupa-cicip-5-kuliner-legendaris-ini"}
+  use: {value: eating house, source: "https://food.detik.com/info-kuliner/d-7844532/mampir-ke-pontianak-jangan-lupa-cicip-5-kuliner-legendaris-ini"}
+  stood: {source: "https://food.detik.com/info-kuliner/d-7844532/mampir-ke-pontianak-jangan-lupa-cicip-5-kuliner-legendaris-ini", note: "no page read dates the house"}
+  access: {value: open, source: "https://food.detik.com/info-kuliner/d-8075357/gibran-ke-pontianak-jajan-nasi-telor-ayong-999-dan-kopi-asiang", note: "in the evening by that page of 23 August 2025, which gives no hours; for breakfast or lunch by Liputan6 of September 2025, and full all day by Good News From Indonesia of November 2024"}
+  visible: something
+  address: "Jl. Gajah Mada No. 15, Benua Melayu Darat, Pontianak Selatan"
+  picture: {value: "Nasi telur Pontianak.jpg", note: "the dish, in 2023; the house is not named"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://www.goodnewsfromindonesia.id/2024/11/12/nasi-telor-pontianak-olahan-sederhana-yang-viral-di-media-sosial"
+  - "https://food.detik.com/info-kuliner/d-8075357/gibran-ke-pontianak-jajan-nasi-telor-ayong-999-dan-kopi-asiang"
+  - "https://food.detik.com/info-kuliner/d-7844532/mampir-ke-pontianak-jangan-lupa-cicip-5-kuliner-legendaris-ini"
+  - "https://www.liputan6.com/lifestyle/read/6151672/15-makanan-khas-pontianak-halal-yang-populer-di-2025-legendaris-dan-kekinian"
+  - "https://www.openstreetmap.org/way/283884934"
+unmodelled:
+  - fact: "Nasi Ayong 999 has a second house, opened in 2023 in Jl. Putri Dara Nante"
+    class: one-of-many-places
+    missing: "the branches of one business; the file's point is the first house's"
+notes: |
+  A small, full eating house in a narrow lane off Jalan Gajah Mada. White rice comes with a fried egg whose yolk still runs, soy sauce, garlic and dried shrimp; fried bean sprouts can be had with it. A plate cost 12,500 rupiah in August 2025. No page read says whether the house is halal, and Liputan6 tells its readers to ask.
+  It is held to have started the city's egg rice, and became known over the country in 2019, when the food vlogger Nex Carlos showed it.

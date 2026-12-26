@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mujahidin-grand-mosque
+ids: {wikidata: Q137827224}
+statements:
+  name: Mujahidin Grand Mosque
+  alias: [Masjid Raya Mujahidin]
+  shape: area
+  location: {lat: -0.04155, lon: 109.33657}
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak > Pontianak Selatan, source: "https://www.detik.com/kalimantan/wisata/d-8366688/8-masjid-wisata-religi-ramadhan-di-pontianak-dan-sekitarnya"}
+  construction:
+    - {from: "1974", until: "1978-10-23", source: "https://id.wikipedia.org/wiki/Masjid_Raya_Mujahidin", note: "the foundation that built it is of 2 October 1953"}
+    - {from: "2011", until: "2015", source: "https://id.wikipedia.org/wiki/Masjid_Raya_Mujahidin", note: "made over throughout, with the great dome kept; opened by President Joko Widodo on 20 January 2015"}
+  stood: {from: "1978-10-23", source: "https://id.wikipedia.org/wiki/Masjid_Raya_Mujahidin", note: "opened by President Soeharto; what one sees is of 2015"}
+  use: {value: mosque, from: "1978-10-23", source: "https://id.wikipedia.org/wiki/Masjid_Raya_Mujahidin"}
+  access: {value: open, source: "https://www.detik.com/kalimantan/wisata/d-8366688/8-masjid-wisata-religi-ramadhan-di-pontianak-dan-sekitarnya", note: "named among the mosques to visit in the fasting month of 2026; no page read gives hours or says how to dress"}
+  visible: something
+  address: "Jl. Jenderal Ahmad Yani, Akcaya, Pontianak Selatan"
+  website: {value: "https://mujahidinpontianak.com/", source: "https://id.wikipedia.org/wiki/Masjid_Raya_Mujahidin", note: "not opened"}
+  wikipedia_url: "https://id.wikipedia.org/wiki/Masjid_Raya_Mujahidin"
+  picture: "Mujahidin Grand Mosque, Pontianak.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://id.wikipedia.org/wiki/Masjid_Raya_Mujahidin"
+  - "https://www.detik.com/kalimantan/wisata/d-8366688/8-masjid-wisata-religi-ramadhan-di-pontianak-dan-sekitarnya"
+  - "https://www.detik.com/kalimantan/berita/d-8359065/1-langit-2-perayaan-di-pontianak-pawai-obor-ramadan-pesta-kembang-api-imlek"
+  - "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa"
+unmodelled: []
+notes: |
+  The great mosque of the modern city, with one large dome, four minarets at the corners and a taller one in the square before it. It is two floors high, about 60 by 60 m, and holds some 9,000 people, on ground of about four hectares with a park, shops and a school.
+  The article finds in it the mosques of Ottoman Turkey and the open halls on posts of the Malays; detik calls the roof an umbrella rather than a round dome.
+  In 2026 the mayor spoke in its yard after the torch procession that opens the fasting month.
+  No page read names an architect.

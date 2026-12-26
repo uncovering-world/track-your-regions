@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tugu-digulis
+ids: {wikidata: Q12522486, osm: node/5665381421}
+statements:
+  name: Tugu Digulis
+  alias: [Monumen Sebelas Digulis Kalimantan Barat, Tugu Bambu Runcing, Tugu Bundaran Untan, Monumen Perintis Kemerdekaan, Tugu Perintis, Taman Digulis, Digulis Park]
+  shape: point
+  location: {lat: -0.05529, lon: 109.3495}
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak > Pontianak Tenggara, source: "https://id.wikipedia.org/wiki/Tugu_Digulis"}
+  construction: {from: "1986", until: "1987-11-10", source: "https://pontianakpost.jawapos.com/amp/metropolis/2608070104/tugu-digulis-pontianak-berusia-puluhan-tahun-begini-perjalanan-pembangunan-hingga-renovasinya"}
+  stood: {from: "1987-11-10", source: "https://pontianakpost.jawapos.com/amp/metropolis/2608070104/tugu-digulis-pontianak-berusia-puluhan-tahun-begini-perjalanan-pembangunan-hingga-renovasinya", note: "the day Governor Soedjiman opened it; repainted in red and white in 1995, and given its present look in 2006"}
+  use: {value: monument in a park, from: "1987-11-10", source: "https://pontianakpost.jawapos.com/amp/metropolis/2608070104/tugu-digulis-pontianak-berusia-puluhan-tahun-begini-perjalanan-pembangunan-hingga-renovasinya"}
+  access: {value: open, source: "https://pontianakpost.jawapos.com/amp/metropolis/2608070104/tugu-digulis-pontianak-berusia-puluhan-tahun-begini-perjalanan-pembangunan-hingga-renovasinya", note: "a public space, much visited, in August 2026"}
+  visible: something
+  address: "Bundaran Untan, Jl. Jenderal Ahmad Yani, Bansir Laut, Pontianak Tenggara"
+  wikipedia_url: "https://id.wikipedia.org/wiki/Tugu_Digulis"
+  picture: "Monumen Sebelas Digulis Kalimantan Barat 01.jpg"
+kinds:
+  monuments-and-memorials: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Tugu_Digulis"
+  - "https://pontianakpost.jawapos.com/amp/metropolis/2608070104/tugu-digulis-pontianak-berusia-puluhan-tahun-begini-perjalanan-pembangunan-hingga-renovasinya"
+  - "https://pontianakpost.jawapos.com/ragam/2611300056/11-bambu-runcing-di-tugu-digulis-bukan-sekadar-hiasan-ini-makna-di-balik-pembangunannya"
+  - "https://www.detik.com/kalimantan/berita/d-8262233/tugu-digulis-refleksi-perjuangan-kalimantan-barat-melawan-penjajah"
+  - "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa"
+  - "https://www.openstreetmap.org/node/5665381421"
+unmodelled: []
+notes: |
+  Eleven spears of sharpened bamboo in the middle of the roundabout by Tanjungpura University, one for each of eleven men of West Kalimantan active in the Sarekat Islam and, by detik, the Sarekat Rakyat. The colonial government banished them to Boven Digoel in Papua, for fear of a rising. Three of them died there, and five were killed at Mandor; streets of the city bear their names.
+  The spears were plain yellow at first. When they were painted red and white in 1995, some said they looked more like lipsticks. Since 2006 they are yellow again and nearer to real bamboo.
+  No Wikidata item was found for the eleven together, so none is named as commemorated.
+  Taman Digulis is the park around them, with a running track, a tennis court, a playground and a fountain, where people meet in the evening; the round has an area of 1,779 square metres.

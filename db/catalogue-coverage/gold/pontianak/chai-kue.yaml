@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chai-kue
+ids: {wikidata: Q65214056}
+statements:
+  name: Chai kue
+  alias: [Choi pan, Chai kwe, 菜粿, 菜粄]
+  shape: none
+  placed_in:
+    - {value: Indonesia > West Kalimantan, source: "https://id.wikipedia.org/wiki/Choi_pan"}
+    - {value: Indonesia > Bangka Belitung Islands, source: "https://id.wikipedia.org/wiki/Choi_pan"}
+    - {value: Indonesia > North Sumatra > Medan, source: "https://id.wikipedia.org/wiki/Choi_pan", note: "fried, under the name chai pao"}
+  wikipedia_url: "https://id.wikipedia.org/wiki/Choi_pan"
+  picture: "Choi pan or chai kue.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Choi_pan"
+  - "https://www.liputan6.com/lifestyle/read/6151672/15-makanan-khas-pontianak-halal-yang-populer-di-2025-legendaris-dan-kekinian"
+  - "https://rri.co.id/sintang/kuliner/2746270/makanan-khas-kalimantan-barat-yang-kaya-rasa-dan-tradisi"
+  - "https://www.orami.co.id/magazine/makanan-khas-pontianak"
+unmodelled:
+  - fact: "Chai kue is sold hot in Jalan Siam in Pontianak, and at many other houses"
+    class: one-of-many-places
+    missing: "a snack sold at many places, none of which has a file"
+notes: |
+  Small dumplings in a thin skin of rice flour, filled with yam bean, garlic chives or taro, steamed and strewn with fried garlic; one eats them hot. Some houses fry them instead. Chai kue is the Teochew name and choi pan the Hakka one, and both mean a cake with vegetables in it.
+  Shrimp, chicken curry and pieces of meat are fillings too, so who keeps halal asks which. Liputan6 has a house in Jalan Siam on its list of the city's halal food (September 2025).
+  The Teochew are said to have brought it to Indonesia, by the Indonesian article.

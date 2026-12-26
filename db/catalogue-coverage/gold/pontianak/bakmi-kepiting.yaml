@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bakmi-kepiting
+statements:
+  name: Bakmi kepiting
+  alias: [Crab noodles]
+  shape: none
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak, source: "https://food.detik.com/info-kuliner/d-7145668/gurih-mantap-5-bakmi-kepiting-pontianak-pakai-topping-komplet"}
+  picture: {rule: "a bowl of noodles with crab meat in Pontianak", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://food.detik.com/info-kuliner/d-7145668/gurih-mantap-5-bakmi-kepiting-pontianak-pakai-topping-komplet"
+  - "https://www.idntimes.com/food/dining-guide/5-bakmi-kepiting-legendaris-di-pontianak-enaknya-no-debat-c1c2-01-534cy-s11trg"
+  - "https://www.liputan6.com/lifestyle/read/6149802/15-rekomendasi-tempat-makan-enak-di-pontianak-yang-wajib-dicoba-wisata-kuliner-menarik-2025"
+  - "https://kaltim.idntimes.com/food/dining-guide/liburan-ke-pontianak-jangan-lewatkan-12-kuliner-khas-yang-bikin-ketagihan-01-112kc-4trl38"
+unmodelled:
+  - fact: "Bakmi kepiting is eaten at Oukie in Jalan Nusa Indah 1 and at several other noodle houses of Pontianak"
+    class: one-of-many-places
+    missing: "a dish served at many houses, none of which has a file"
+notes: |
+  Thin, springy noodles with crab meat, fish balls, fish cake, a fried dumpling and vegetables. The five houses that detik names for it in January 2024 are in Jakarta, and it is there that a crab's claw comes on top.
+  It often has pork in it: at Atie, Dju Hui and Achai by IDN Times of September 2025, and at Oukie by its page of November 2026, which calls the house non-halal. A Muslim guest asks first.
+  No Wikidata item.

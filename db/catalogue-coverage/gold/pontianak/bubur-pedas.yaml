@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bubur-pedas
+ids: {wikidata: Q16847884}
+statements:
+  name: Bubur pedas
+  alias: [Bubbor paddas, Bubur Sambas, 辣糜]
+  shape: none
+  placed_in:
+    - {value: Indonesia > West Kalimantan > Sambas Regency, source: "https://en.wikipedia.org/wiki/Bubur_pedas"}
+    - {value: Indonesia > East Kalimantan, source: "https://id.wikipedia.org/wiki/Bubur_pedas", note: "a way of its own, of the Berau people"}
+    - {value: Indonesia > North Sumatra, source: "https://id.wikipedia.org/wiki/Bubur_pedas", note: "of the Malays of Langkat and Deli"}
+    - {value: Indonesia > Riau Islands, source: "https://id.wikipedia.org/wiki/Bubur_pedas", note: "with the Malays of Tambelan"}
+    - {value: Malaysia > Sarawak, source: "https://en.wikipedia.org/wiki/Bubur_pedas"}
+  season_rule: {value: "Eaten above all in Ramadan, to break the fast", source: "https://en.wikipedia.org/wiki/Bubur_pedas"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bubur_pedas"
+  picture: {value: "Bubur 100618-4100 sbs.jpg", note: "with fried bananas and coffee, in Sambas"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bubur_pedas"
+  - "https://id.wikipedia.org/wiki/Bubur_pedas"
+  - "https://ms.wikipedia.org/wiki/Bubur_pedas"
+  - "https://www.liputan6.com/regional/read/5138239/jajanan-tradisional-pontianak-yang-siap-menggoyang-lidah-wisatawan"
+  - "https://rri.co.id/sintang/kuliner/2746270/makanan-khas-kalimantan-barat-yang-kaya-rasa-dan-tradisi"
+unmodelled:
+  - fact: "Bubur pedas of Sambas is sold in Pontianak, from handcarts and at a house in Jalan HOS Cokroaminoto (Liputan6, November 2022)"
+    class: belongs-elsewhere
+    missing: "a dish of a wider region that a city's travellers expect"
+notes: |
+  A porridge of rice that is roasted and pounded with coconut, cooked in a broth of bony meat or chicken with fern tips, water spinach, long beans, bamboo shoots and the fragrant kesum leaf, and served with fried anchovies and peanuts. The name says "hot", but it tastes of spices rather than of chilli.
+  It is the dish of the Malays of Sambas, by the English article once cooked for royalty; the Malay article gives it to the Dayak of Sambas. In Medan people have broken the fast with it at the al-Osmani mosque since the 1870s, by the Indonesian one.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vihara-bodhisatva-karaniya-metta
+ids: {wikidata: Q139987772, osm: node/7057476686}
+statements:
+  name: Vihara Bodhisatva Karaniya Metta
+  alias: [Kelenteng Tiga, Thian Hou Keng, Kelenteng Tri Darma Bhakti]
+  shape: point
+  location: {lat: -0.02366, lon: 109.34218}
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak, source: "https://pontianakpost.jawapos.com/metropolis/2602120019/persiapan-imlek-di-vihara-tertua-pontianak-lampion-dan-lilin-simbol-harapan-tahun-baru"}
+  founded: {from: "1829?", source: "https://pontianakpost.jawapos.com/features/2501300013/ke-bodhisatva-karaniya-metta-wihara-tertua-di-tepian-kapuas-warga-berbagai-negara-berdatangan-saat-imlek", note: "as it is said, and at least since then by the city's culture office, whom the Indonesian article quotes; the city's tourism office has it from the time of the emperor Kangxi, whom it dates 1645-1772"}
+  construction: {until: "1906", source: "https://id.wikipedia.org/wiki/Vihara_Bodhisatva_Karaniya_Metta", note: "the house of the three temples joined; of wood, given walls of cement and a tiled floor in 1990"}
+  stood: {from: "1906", source: "https://id.wikipedia.org/wiki/Vihara_Bodhisatva_Karaniya_Metta", note: "when three temples were joined here; the temple is said to go back to 1829"}
+  use: {value: Chinese temple, from: "1906", source: "https://id.wikipedia.org/wiki/Vihara_Bodhisatva_Karaniya_Metta"}
+  access: {value: open, source: "https://pontianakpost.jawapos.com/metropolis/2602120019/persiapan-imlek-di-vihara-tertua-pontianak-lampion-dan-lilin-simbol-harapan-tahun-baru", note: "to worshippers from the city and from abroad; no page read gives hours or says how to dress"}
+  visible: something
+  address: "Jl. Sultan Muhammad, Pontianak"
+  wikipedia_url: "https://id.wikipedia.org/wiki/Vihara_Bodhisatva_Karaniya_Metta"
+  picture: "Kelenteng Tri Darma Bhakti di Pontianak (2026) 01.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://id.wikipedia.org/wiki/Vihara_Bodhisatva_Karaniya_Metta"
+  - "https://pontianakpost.jawapos.com/metropolis/2602120019/persiapan-imlek-di-vihara-tertua-pontianak-lampion-dan-lilin-simbol-harapan-tahun-baru"
+  - "https://pontianakpost.jawapos.com/features/2501300013/ke-bodhisatva-karaniya-metta-wihara-tertua-di-tepian-kapuas-warga-berbagai-negara-berdatangan-saat-imlek"
+  - "https://disporapar.pontianak.go.id/pariwisata/5"
+  - "https://www.openstreetmap.org/node/7057476686"
+unmodelled: []
+notes: |
+  The oldest Chinese temple of the city, facing the Kapuas near the market of Kapuas Indah, with nine pillars at its front. Three temples were joined in it in 1906: the goddess of the sea, Ma Cou, has the middle altar, and beside her stand Na Ca, son of the dragon king, and Kam Thian Tai Ti, also called Tua Pek Kong. Na Ca's temple stood by the harbour of Senghie before, and the other at Parit Besar, also called Parit Pekong.
+  The posts and the roof frame are held by wooden pegs and rattan, with no iron nail. It was mended in 1990, 1992 and 2012.
+  It is a protected monument. At the New Year thousands come, from Malaysia, Singapore and Taiwan too, and the keepers may work through the night: imlek. The birthday of Ma Cou, on the 23rd day of the third month, is its other great feast.

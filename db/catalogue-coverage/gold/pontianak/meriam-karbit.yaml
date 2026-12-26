@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: meriam-karbit
+ids: {wikidata: Q12482933}
+statements:
+  name: Meriam karbit
+  alias: [Festival Meriam Karbit, Carbide cannons of Pontianak, Permainan Tradisional Meriam Karbit]
+  shape: none
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak, source: "https://www.detik.com/kalimantan/berita/d-8391688/dentuman-229-meriam-karbit-siap-menyambut-lebaran-di-pontianak"}
+  held_at: {value: kapuas-river, source: "https://rri.co.id/voice-of-indonesia/art-and-culture/2281161/pontianaks-cannon-tradition-echoes-along-the-kapuas", note: "on both banks: Pontianak Timur on the one, Pontianak Selatan and Tenggara on the other"}
+  season_rule: {value: "The last night of the fasting month of Ramadan, the eve of Eid al-Fitr, and the nights about it", source: "https://rri.co.id/voice-of-indonesia/art-and-culture/2281161/pontianaks-cannon-tradition-echoes-along-the-kapuas", note: "the article lets them be fired from three days before the feast to three days after"}
+  occurrence: {from: "2026-03-19", until: "2026-03-19", source: "https://rri.co.id/voice-of-indonesia/art-and-culture/2281161/pontianaks-cannon-tradition-echoes-along-the-kapuas", note: "the night the mayor opened it, in Gang Darsyad"}
+  access: {value: open, source: "https://rri.co.id/voice-of-indonesia/art-and-culture/2281161/pontianaks-cannon-tradition-echoes-along-the-kapuas", note: "on the river bank"}
+  wikipedia_url: "https://id.wikipedia.org/wiki/Festival_Meriam_Karbit"
+  picture: {rule: "a row of painted log cannon on the bank of the Kapuas as one is fired at night", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.detik.com/kalimantan/berita/d-8391688/dentuman-229-meriam-karbit-siap-menyambut-lebaran-di-pontianak"
+  - "https://rri.co.id/voice-of-indonesia/art-and-culture/2281161/pontianaks-cannon-tradition-echoes-along-the-kapuas"
+  - "https://pontianakpost.jawapos.com/metropolis/1467289573/sebanyak-229-meriam-karbit-siap-berdentum-di-pontianak-sambut-malam-takbiran-idulfitri"
+  - "https://pontianak.go.id/pontianak-hari-ini/berita/Tradisi-Permainan-Meriam-Karbit-Jadi-Magnet-Wisatawan"
+  - "https://id.wikipedia.org/wiki/Festival_Meriam_Karbit"
+unmodelled:
+  - fact: "The cannon are fired on the eve of Eid al-Fitr, which comes some eleven days earlier each year"
+    class: moving-season
+    missing: "a feast of the Islamic calendar, which wanders through the solar year; no months of a season hold it"
+notes: |
+  Groups of neighbours line up painted cannon along the Kapuas and fire them across the river with the gas of calcium carbide. The old sort is a hollowed log, 4 to 7 m long and 40 to 100 cm thick, which lies under water for months to keep it whole. In 2026 there were 229 cannon, 108 of them logs and the rest plastic or iron pipe, at 37 places by the city's count and at 42 by RRI's.
+  They are fired each year. The festival proper, with traditional dress and ornament, was last held in 2023, and the groups hope for the next in 2027.
+  Legend has it that Syarif Abdurrahman Alkadrie, the first sultan, drove off the ghosts that troubled his men with cannon fire when he came to clear the land.
+  Under the New Order it was forbidden. The state listed it as intangible heritage in 2016.

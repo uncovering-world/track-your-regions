@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cap-go-meh
+statements:
+  name: Cap Go Meh, with the dragon parade
+  alias: [Festival Cap Go Meh, Parade Naga, Parade Naga Bersinar]
+  shape: none
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak, source: "https://www.detik.com/kalimantan/budaya/d-8382901/49-naga-bersinar-meliuk-di-tengah-lautan-penonton-cap-go-meh-pontianak"}
+  season: {value: "held:02-04/03-07", source: "judgement", note: "the reach of the day: the fifteenth of a year that begins between 21 January and 21 February"}
+  season_rule: {value: "The fifteenth day of the first month of the Chinese calendar", source: "https://en.wikipedia.org/wiki/Chinese_New_Year"}
+  occurrence: {from: "2026-02-25", until: "2026-03-04", source: "https://pontianakpost.jawapos.com/metropolis/1467272330/penutup-cap-go-meh-pontianak-2026-mengantar-naga-kembali-ke-langit", note: "the parade was on 3 March and the burning of the dragons on the 4th; the fair of food stalls opened on 25 February, by the city"}
+  access: {value: open, source: "https://www.detik.com/kalimantan/budaya/d-8382901/49-naga-bersinar-meliuk-di-tengah-lautan-penonton-cap-go-meh-pontianak", note: "in the street, among thousands of people"}
+  picture: {value: "Naga Terpanjang di Pontianak.jpg", note: "in March 2020"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.detik.com/kalimantan/budaya/d-8382901/49-naga-bersinar-meliuk-di-tengah-lautan-penonton-cap-go-meh-pontianak"
+  - "https://en.wikipedia.org/wiki/Chinese_New_Year"
+  - "https://pontianakpost.jawapos.com/metropolis/1467272330/penutup-cap-go-meh-pontianak-2026-mengantar-naga-kembali-ke-langit"
+  - "https://www.detik.com/kalimantan/budaya/d-8360318/cap-go-meh-bareng-momen-ramadan-parade-naga-di-pontianak-mulai-usai-tarawih"
+  - "https://pontianak.go.id/pontianak-hari-ini/berita/Menanti-Naga-Bersinar,-Ikon-Cap-Go-Meh-Pontianak"
+unmodelled: []
+notes: |
+  On the fifteenth day of the Chinese New Year the dragons come out: long figures covered with coloured lamps, each carried by a team to the beat of drums along Jalan Gajah Mada. On 3 March 2026 there were 49 of them, from some 20 to 118 m long. It was the fasting month, so they set out after the evening prayer.
+  Before the parade a rite opens the dragons' eyes, in 2026 at the temple Kwang Tie Bio; after it they are burnt at the ground of the Bhakti Suci foundation in Sungai Raya, outside the city, so that their spirits go back to heaven.

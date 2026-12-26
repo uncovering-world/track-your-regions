@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gawai-dayak
+ids: {wikidata: Q4262216}
+statements:
+  name: Gawai Dayak
+  alias: [Pekan Gawai Dayak]
+  shape: none
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak, source: "https://rri.co.id/pontianak/nasional/2428876/pekan-gawai-dayak-ke-40-resmi-dibuka-gubernur-kalbar-tekankan-pelestarian-budaya"}
+  held_at: {value: rumah-radakng, source: "https://rri.co.id/pontianak/nasional/2428876/pekan-gawai-dayak-ke-40-resmi-dibuka-gubernur-kalbar-tekankan-pelestarian-budaya"}
+  season: {value: "held:05/05", source: "https://pontianakpost.jawapos.com/metropolis/2605220074/amankan-pekan-gawai-dayak-ke-40-polresta-pontianak-turunkan-personel-di-sejumlah-titik", note: "in 2026 from 20 to 25 May; in 2013 it was opened on 2 July, with the longhouse"}
+  occurrence: {from: "2026-05-20", until: "2026-05-25", source: "https://www.detik.com/kalimantan/budaya/d-8512843/mengenal-gawai-dayak-perayaan-budaya-pascapanen-di-kalimantan-barat", note: "the fortieth, held until the 25th by this page of June 2026; opened on the 20th, by RRI, with its closing night on the 24th"}
+  access: {value: open, source: "https://kaltim.idntimes.com/news/kalimantan-timur/gawai-dayak-2026-bebas-miras-panitia-hanya-izinkan-penjualan-tuak-00-stls6-s9dlj8", note: "to visitors, with a ticket for the two chief nights, 23 and 24 May in 2026; the only alcohol allowed is rice wine, tuak, and beer from the official stalls"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Gawai_Dayak"
+  picture: {value: "Gawai Dayak Pontianak.jpg", note: "the procession of 20 May 2016"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://rri.co.id/pontianak/nasional/2428876/pekan-gawai-dayak-ke-40-resmi-dibuka-gubernur-kalbar-tekankan-pelestarian-budaya"
+  - "https://pontianakpost.jawapos.com/metropolis/2605220074/amankan-pekan-gawai-dayak-ke-40-polresta-pontianak-turunkan-personel-di-sejumlah-titik"
+  - "https://rri.co.id/pontianak/regional/2441223/meriah-penutupan-pgd-ke-40-dipadati-pengunjung-di-rumah-radakng"
+  - "https://www.detik.com/kalimantan/budaya/d-8111172/penasaran-dengan-rumah-radakng-pontianak-ini-ulasannya"
+  - "https://kaltim.idntimes.com/news/kalimantan-timur/gawai-dayak-2026-bebas-miras-panitia-hanya-izinkan-penjualan-tuak-00-stls6-s9dlj8"
+  - "https://www.detik.com/kalimantan/budaya/d-8512843/mengenal-gawai-dayak-perayaan-budaya-pascapanen-di-kalimantan-barat"
+  - "https://id.wikipedia.org/wiki/Gawai_Dayak"
+  - "https://en.wikipedia.org/wiki/Gawai_Dayak"
+unmodelled: []
+notes: |
+  The Dayak give thanks for the harvest and ask for the next. In Pontianak it is a week of dances, music, contests, crafts and food at the great longhouse, opened by the governor, who strikes the kangkuang, a traditional instrument. Before it comes the rite of ngampar bide, the rolling out of the mats, which asks that all may go well.
+  In Sarawak in Malaysia the same feast falls on 1 and 2 June. The item and the article are of the feast in both lands.

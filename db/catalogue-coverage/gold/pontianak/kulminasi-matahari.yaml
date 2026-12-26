@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kulminasi-matahari
+statements:
+  name: Sun culmination at the Equator
+  alias: [Kulminasi Matahari, Hari Tanpa Bayangan]
+  shape: none
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak > Pontianak Utara, source: "https://disporapar.pontianak.go.id/pariwisata/6"}
+  held_at: {value: equator-monument, source: "https://rri.co.id/pontianak/budaya/2280406/konten-kreator-asal-swiss-terpukau-tak-ada-bayangan-di-tugu-khatulistiwa"}
+  season:
+    - {value: "held:03-21/03-23", source: "https://rri.co.id/pontianak/budaya/2280406/konten-kreator-asal-swiss-terpukau-tak-ada-bayangan-di-tugu-khatulistiwa"}
+    - {value: "held:09-21/09-23", source: "https://rri.co.id/pontianak/budaya/2280406/konten-kreator-asal-swiss-terpukau-tak-ada-bayangan-di-tugu-khatulistiwa"}
+  season_rule: {value: "The days about the two equinoxes, near noon, when the sun stands overhead at the equator", source: "https://rri.co.id/pontianak/budaya/2280406/konten-kreator-asal-swiss-terpukau-tak-ada-bayangan-di-tugu-khatulistiwa"}
+  occurrence: {from: "2026-09-21", until: "2026-09-23", source: "https://rri.co.id/pontianak/info-pemda/2752750/kulminasi-peduli-pemkot-pontianak-bagikan-1000-paket-sembako-dan-air-bersih"}
+  access: {value: open, source: "https://rri.co.id/pontianak/budaya/2280406/konten-kreator-asal-swiss-terpukau-tak-ada-bayangan-di-tugu-khatulistiwa", note: "in the grounds of the monument"}
+  picture: {rule: "people about a post without a shadow at the Equator Monument", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  seasonal-phenomena: {}
+  festivals-and-events: {}
+sources:
+  - "https://disporapar.pontianak.go.id/pariwisata/6"
+  - "https://rri.co.id/pontianak/budaya/2280406/konten-kreator-asal-swiss-terpukau-tak-ada-bayangan-di-tugu-khatulistiwa"
+  - "https://rri.co.id/pontianak/info-pemda/2752750/kulminasi-peduli-pemkot-pontianak-bagikan-1000-paket-sembako-dan-air-bersih"
+  - "https://news.detik.com/berita/d-8356863/ada-hari-tanpa-bayangan-pekan-depan-ini-tanggal-dan-lokasinya"
+  - "https://pontianakpost.jawapos.com/metropolis/1467328548/polresta-pontianak-hadiri-event-kulminasi-matahari-2026-di-tugu-khatulistiwa"
+  - "https://www.pontianak.go.id/pontianak-hari-ini/berita/Robby-3-Wheels-Terkesan-Tiada-Bayangan-di-Tugu-Khatulistiwa"
+unmodelled: []
+notes: |
+  Twice a year the noon sun stands straight above the city and things lose their shadows for some moments. People gather at the Equator Monument to see it, and try to stand an egg on its end.
+  By the state's weather service the sun was overhead in 2026 on 20 March at 11:50 and on 23 September at 11:35; the city keeps the days from the 21st to the 23rd of both months.
+  In March 2026 schoolchildren stood eggs with the mayor. In September, in drought and smoke from the fires, the city marked them by giving out 1,000 parcels of food and clean water.

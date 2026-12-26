@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sotong-pangkong
+ids: {wikidata: Q12516012}
+statements:
+  name: Sotong pangkong
+  alias: [Sopang, Tui Jiu He]
+  shape: none
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak, source: "https://id.wikipedia.org/wiki/Sotong_pangkong"}
+  season_rule: {value: "Every night of Ramadan, from after the sunset prayer to about 23:00; at few stalls in the rest of the year", source: "https://www.detik.com/kalimantan/kuliner/d-7829578/icip-icip-sopang-khas-ramadan-di-pontianak-bisa-bakar-sendiri", note: "the hours in March 2025, till midnight when many come; the few stalls by the Pontianak Post of October 2024"}
+  wikipedia_url: "https://id.wikipedia.org/wiki/Sotong_pangkong"
+  picture: {rule: "dried squid grilled and hammered flat at a stall in Jalan Merdeka", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Sotong_pangkong"
+  - "https://www.detik.com/kalimantan/kuliner/d-7829578/icip-icip-sopang-khas-ramadan-di-pontianak-bisa-bakar-sendiri"
+  - "https://pontianakpost.jawapos.com/metropolis/1465202615/sotong-pangkong-kuliner-khas-pontianak-yang-ramai-diburu-saat-ramadan"
+  - "https://www.pontianak.go.id/pontianak-hari-ini/berita/Sotong-Pangkong-Pikat-Wisatawan-Penikmat-Kuliner"
+  - "https://www.liputan6.com/regional/read/5138239/jajanan-tradisional-pontianak-yang-siap-menggoyang-lidah-wisatawan"
+  - "https://en.wikivoyage.org/wiki/Pontianak"
+unmodelled:
+  - fact: "Sotong pangkong is above all a snack of Ramadan in Pontianak, which comes some eleven days earlier each year"
+    class: moving-season
+    missing: "a month of the Islamic calendar, which wanders through the solar year; no months of a season hold it"
+  - fact: "Sotong pangkong is sold from stalls along Jalan Merdeka and Jalan HOS Cokroaminoto in Pontianak"
+    class: one-of-many-places
+    missing: "a snack sold at many stalls, none of which has a file"
+notes: |
+  Dried squid grilled over charcoal and beaten soft with a hammer: pangkong is "to hit" in the Malay of Pontianak. Today it is often put through a mill instead, by the Indonesian article. One dips it in a sauce of peanuts or of dried shrimp and chilli. A squid costs from 10,000 to 100,000 rupiah by its size (detik, March 2025).
+  It is the snack of Ramadan nights, when the sellers line Jalan Merdeka; at one stall, Fariz, a guest may grill and hammer his own. In October 2024 one woman was the only seller there every day of the year, by the Pontianak Post, while Liputan6 had the street's sellers open daily from 17:00 to 22:00 in November 2022.

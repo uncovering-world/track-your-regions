@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kampung-tenun-khatulistiwa
+statements:
+  name: Kampung Tenun Khatulistiwa
+  alias: [Kampung Wisata Tenun Khatulistiwa, Kampung Tenun]
+  shape: point
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak > Pontianak Utara, source: "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa"}
+  founded: {from: "1999", source: "https://pontianakpost.jawapos.com/features/1463452814/kisah-kurniati-rintis-kampung-tenun-di-pengungsian", note: "when Kurniati began to weave here; the city made it a tourist village at the end of 2018"}
+  use: {value: weavers' lane where visitors are shown the work, source: "https://disporapar.pontianak.go.id/pariwisata/11"}
+  access: {value: open, source: "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa", note: "free. Lessons cost from 50,000 to 250,000 rupiah and weaving 150,000, by detik in May 2025"}
+  visible: something
+  address: "Gang Sambas Jaya, Jl. Khatulistiwa, Batu Layang, Pontianak Utara"
+  picture: {rule: "a weaver at the loom in Gang Sambas Jaya", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  farms-and-workshops: {}
+sources:
+  - "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa"
+  - "https://pontianakpost.jawapos.com/features/1463452814/kisah-kurniati-rintis-kampung-tenun-di-pengungsian"
+  - "https://disporapar.pontianak.go.id/pariwisata/11"
+  - "https://www.detik.com/kalimantan/wisata/d-7935667/kampung-tenun-khatulistiwa-pontianak-wisata-belanja-dan-edukasi"
+  - "https://pontianakpost.jawapos.com/features/2305260035/kampung-tenun-khatulistiwa-miliki-puluhan-perempuan-penenun-mandiri"
+unmodelled: []
+notes: |
+  A lane of houses with looms, where women weave songket of Sambas with gold thread, and a pattern called corak insang, after the ripples of a river and the gills of a fish. A woman driven out of Sambas by the violence of 1999 began it: with tens of thousands of others she was brought to Pontianak, and taught the women round her to weave.
+  A visitor may watch, buy, and learn to weave, crochet, dance or cook. Detik counts some 50 weavers, Pontianak Post 20 two years before.
+  It lies between the Equator Monument and the royal tombs, half an hour from the centre. Neither Wikidata nor the map has it.

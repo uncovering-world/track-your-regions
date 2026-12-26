@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: robo-robo
+ids: {wikidata: Q17279778}
+statements:
+  name: Robo-robo
+  alias: [Festival Budaya Robo-Robo]
+  shape: none
+  placed_in: {value: Indonesia > West Kalimantan > Mempawah Regency, source: "https://id.wikipedia.org/wiki/Robo-robo"}
+  held_at: {value: amantubillah-palace, source: "https://www.detik.com/kalimantan/wisata/d-8503106/istana-amantubillah-mempawah-sejarah-arsitektur-dan-peninggalannya", note: "where the heirlooms are washed; the opening and the rite on the water are at the river's mouth, Kuala Mempawah"}
+  season_rule: {value: "The last Wednesday of Safar, the second month of the Islamic calendar", source: "https://id.wikipedia.org/wiki/Robo-robo", note: "with some days of events about it"}
+  occurrence: {from: "2026-08-12", until: "2026-08-12", source: "https://pontianakpost.jawapos.com/amp/metropolis/2608130051/festival-robo-robo-mempawah-2026-menjaga-tradisi-dan-memperkuat-kebersamaan", note: "the day the governor opened it at Kuala Mempawah, a Wednesday"}
+  access: {value: open, source: "https://www.detik.com/kalimantan/budaya/d-8490676/acara-robo-robo-akhir-safar-di-kalbar-yang-diisi-serunya-makan-saprahan", note: "people of any people and faith take part"}
+  wikipedia_url: "https://id.wikipedia.org/wiki/Robo-robo"
+  picture: {rule: "the boats of the royal family at Kuala Mempawah", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Robo-robo"
+  - "https://www.detik.com/kalimantan/wisata/d-8503106/istana-amantubillah-mempawah-sejarah-arsitektur-dan-peninggalannya"
+  - "https://pontianakpost.jawapos.com/amp/metropolis/2608130051/festival-robo-robo-mempawah-2026-menjaga-tradisi-dan-memperkuat-kebersamaan"
+  - "https://www.detik.com/kalimantan/budaya/d-8490676/acara-robo-robo-akhir-safar-di-kalbar-yang-diisi-serunya-makan-saprahan"
+unmodelled:
+  - fact: "Robo-robo comes on the last Wednesday of Safar, some eleven days earlier each year"
+    class: moving-season
+    missing: "a feast of the Islamic calendar, which wanders through the solar year; no months of a season hold it"
+notes: |
+  Mempawah remembers how Opu Daeng Menambon sailed in with some 40 boats in 1737, was welcomed with coloured cloth on the houses by the river, and shared his food with the people. The royal family sails that way again to the river's mouth, prays that harm may stay away and casts ill luck into the sea, the buang-buang. The day also remembers his death.
+  Then people sit down on the ground in rows and eat together outdoors, makan saprahan, in fields, by the road and in the yards of mosques.
+  The state listed it as intangible heritage on 27 October 2016.

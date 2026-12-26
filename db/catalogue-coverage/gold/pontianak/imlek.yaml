@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: imlek
+statements:
+  name: Chinese New Year (Imlek) in Pontianak
+  alias: [Imlek, Tahun Baru Imlek]
+  shape: none
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak, source: "https://pontianakpost.jawapos.com/metropolis/1467210067/polresta-pontianak-sukses-amankan-malam-perayaan-imlek-2577-tahun-2026"}
+  held_at: {value: vihara-bodhisatva-karaniya-metta, source: "https://pontianakpost.jawapos.com/features/2501300013/ke-bodhisatva-karaniya-metta-wihara-tertua-di-tepian-kapuas-warga-berbagai-negara-berdatangan-saat-imlek", note: "full of worshippers through the night"}
+  season: {value: "held:01-21/02-21", source: "https://de.wikipedia.org/wiki/Chinesisches_Neujahrsfest", note: "the reach of the day"}
+  season_rule: {value: "A new moon between 21 January and 21 February, mostly the second after the winter solstice", source: "https://de.wikipedia.org/wiki/Chinesisches_Neujahrsfest"}
+  occurrence: {from: "2026-02-16", until: "2026-02-17", source: "https://infopublik.id/kategori/nusantara/959314/imlek-2577-di-pontianak-gubernur-dan-wagub-tegaskan-harmoni-lintas-etnis-kalbar", note: "the eve and New Year's Day"}
+  access: {value: open, source: "https://pontianakpost.jawapos.com/metropolis/1467210067/polresta-pontianak-sukses-amankan-malam-perayaan-imlek-2577-tahun-2026", note: "in the street"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chinese_New_Year"
+  picture: {value: "Atraksi Barongsai.jpg", note: "a lion dance in the city in March 2020"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://pontianakpost.jawapos.com/metropolis/1467210067/polresta-pontianak-sukses-amankan-malam-perayaan-imlek-2577-tahun-2026"
+  - "https://pontianakpost.jawapos.com/features/2501300013/ke-bodhisatva-karaniya-metta-wihara-tertua-di-tepian-kapuas-warga-berbagai-negara-berdatangan-saat-imlek"
+  - "https://de.wikipedia.org/wiki/Chinesisches_Neujahrsfest"
+  - "https://infopublik.id/kategori/nusantara/959314/imlek-2577-di-pontianak-gubernur-dan-wagub-tegaskan-harmoni-lintas-etnis-kalbar"
+  - "https://en.wikipedia.org/wiki/Chinese_New_Year"
+  - "https://id.wikipedia.org/wiki/Tahun_Baru_Imlek"
+  - "https://www.detik.com/kalimantan/berita/d-8359065/1-langit-2-perayaan-di-pontianak-pawai-obor-ramadan-pesta-kembang-api-imlek"
+  - "https://pontianakpost.jawapos.com/metropolis/2602120019/persiapan-imlek-di-vihara-tertua-pontianak-lampion-dan-lilin-simbol-harapan-tahun-baru"
+unmodelled:
+  - fact: "Chinese New Year is kept at the temples and in the houses all over Pontianak"
+    class: one-of-many-places
+    missing: "a feast kept in many places, of which held_at names only those with a file that a visitor is sent to"
+notes: |
+  On New Year's Eve Jalan Gajah Mada, hung with red lanterns, fills with thousands of people for lion dances and fireworks that go on into the small hours. The temples prepare for days, with great candles that carry the names of those who gave them.
+  In 2026 the eve fell on the same evening as the torch procession that opens the fasting month.
+  The season ends on the fifteenth day with cap-go-meh. From 1968 to 1999 the feast could not be kept in public in Indonesia. The article is of the feast everywhere.

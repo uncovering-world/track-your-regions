@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kadriah-palace
+ids: {wikidata: Q25459921, osm: node/6727362485}
+statements:
+  name: Kadriah Palace
+  alias: [Istana Kadriah, Keraton Kadriah, Keraton Kadariah, Kraton Kadriyah]
+  shape: point
+  location: {value: {lat: -0.02888, lon: 109.34987}, source: "https://www.openstreetmap.org/node/6727362485", note: "Wikivoyage has nearly the same point; Wikidata's lies some 270 m to the north"}
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak > Pontianak Timur, source: "https://www.detik.com/kalimantan/wisata/d-7942234/istana-kadriah-kesultanan-pontianak-sejarah-daya-tarik-harga-tiket"}
+  construction:
+    - {from: "1771", until: "1778", source: "https://id.wikipedia.org/wiki/Keraton_Kadriah", note: "the first palace"}
+    - {from: "1923", until: "1923", source: "https://www.detik.com/kalimantan/budaya/d-8182305/3-peninggalan-sejarah-kesultanan-pontianak-yang-masih-terjaga-hingga-kini", note: "built anew by Sultan Syarif Muhammad, about 60 by 25 m; detik's other page has it smaller than the first"}
+  stood: {from: "1778", source: "https://id.wikipedia.org/wiki/Keraton_Kadriah", note: "the first palace; the house of today is of 1923, and no page read says when the first went"}
+  use:
+    - {value: palace shown to visitors, source: "https://kaltim.idntimes.com/travel/destination/dari-malaysia-hingga-amerika-istana-kadriah-pontianak-jadi-magnet-wisata-00-stls6-k0gh3z"}
+    - {value: palace of the sultans of Pontianak, from: "1778", until: "1950", source: "https://www.detik.com/kalimantan/wisata/d-7942234/istana-kadriah-kesultanan-pontianak-sejarah-daya-tarik-harga-tiket", note: "the start is the Indonesian article's"}
+  access: {value: open, source: "https://kaltim.idntimes.com/travel/destination/dari-malaysia-hingga-amerika-istana-kadriah-pontianak-jadi-magnet-wisata-00-stls6-k0gh3z", note: "to visitors, in November 2026; free, with a gift, by detik in June 2025, and free in March 2026. The family's own rooms are shut by detik; by the Indonesian article some may be seen. Hours are given by older guides alone: 10:00-17:00 by Wikivoyage in 2022, shut at 17:00 by IDN Times"}
+  visible: something
+  address: "Jl. Tanjung Raya 1, Dalam Bugis, Pontianak Timur"
+  wikipedia_url: "https://id.wikipedia.org/wiki/Keraton_Kadriah"
+  picture: {value: "Keraton Kadariah 01.jpg", note: "of December 2019, in the yellow and green it wore until the end of 2025"}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://www.openstreetmap.org/node/6727362485"
+  - "https://www.detik.com/kalimantan/wisata/d-7942234/istana-kadriah-kesultanan-pontianak-sejarah-daya-tarik-harga-tiket"
+  - "https://id.wikipedia.org/wiki/Keraton_Kadriah"
+  - "https://www.detik.com/kalimantan/budaya/d-8182305/3-peninggalan-sejarah-kesultanan-pontianak-yang-masih-terjaga-hingga-kini"
+  - "https://kaltim.idntimes.com/travel/destination/dari-malaysia-hingga-amerika-istana-kadriah-pontianak-jadi-magnet-wisata-00-stls6-k0gh3z"
+  - "https://pontianakpost.jawapos.com/metropolis/2610080087/menyusuri-jejak-sejarah-lewat-warna-baru-istana-kadriah-bangkitkan-marwah-kesultanan-pontianak"
+  - "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa"
+  - "https://www.idntimes.com/travel/destination/destinasi-wisata-di-pontianak-c1c2-01-k9yrz-m49bt5"
+  - "https://disporapar.pontianak.go.id/pariwisata/1"
+  - "https://en.wikivoyage.org/wiki/Pontianak"
+unmodelled:
+  - fact: "Eight sultans of the Alkadrie family reigned from the palace, the last of them Hamid II, who designed Indonesia's coat of arms"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  The palace of the sultanate that founded the city: a wooden house on posts with a roof in three tiers, behind a gate with a balcony on twelve posts of ironwood. The sultan's family still lives in part of it.
+  Inside are the golden yellow thrones, a large mirror from France known as Kaca Seribu, the thousand mirrors, robes, krises and a Quran written out by the first sultan; outside, 13 old cannon made by the Portuguese and the French and a flagpole with the date 19 January 1845.
+  From the end of 2025 the house was painted ivory white and maroon, inside and out, the colours old photographs show; the yellow and green of most pictures came with repairs of about 2011 or 2012 and is left on the gate alone. The repairs were not finished in November 2026, and no more money from the state had come.

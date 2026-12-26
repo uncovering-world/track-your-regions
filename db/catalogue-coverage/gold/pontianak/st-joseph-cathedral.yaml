@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-joseph-cathedral
+ids: {wikidata: Q19745992, osm: way/821358457}
+statements:
+  name: "St Joseph's Cathedral, Pontianak"
+  alias: [Katedral Santo Yosef, Katedral Pontianak, Pontianak Cathedral]
+  shape: point
+  location: {lat: -0.02712, lon: 109.33836}
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak > Pontianak Kota, source: "https://id.wikipedia.org/wiki/Katedral_Pontianak"}
+  construction:
+    - {from: "1908", until: "1909-12-09", source: "https://id.wikipedia.org/wiki/Katedral_Pontianak", note: "the first church, begun in 1908 by this article and finished in that year by the English one"}
+    - {from: "2011", until: "2014-12-19", source: "https://id.wikipedia.org/wiki/Katedral_Pontianak", note: "the church of today; its outside was not quite finished when it opened"}
+  stood:
+    - {from: "1909-12-09", until: "2011", reason: demolished, source: "https://id.wikipedia.org/wiki/Katedral_Pontianak", note: "the first church, from the day it was blessed and the parish made"}
+    - {from: "2014-12-19", source: "https://id.wikipedia.org/wiki/Katedral_Pontianak", note: "the day it was opened; blessed on 19 March 2015"}
+  maker: {value: Ricky, role: architect, source: "https://id.wikipedia.org/wiki/Katedral_Pontianak", note: "of the outside of the church of today; the article gives this one name, and the great mosque of Singkawang as his too"}
+  use:
+    - {value: Catholic cathedral, from: "2014-12-19", source: "https://id.wikipedia.org/wiki/Katedral_Pontianak"}
+    - {value: Catholic cathedral, from: "1918-11-17", until: "2011", source: "https://id.wikipedia.org/wiki/Katedral_Pontianak", note: "in the first church, since its priest was made a bishop; the English article dates the rank to 3 January 1961, when Pontianak became an archdiocese"}
+    - {value: parish church, from: "1909-12-09", until: "1918-11-17", source: "https://id.wikipedia.org/wiki/Katedral_Pontianak"}
+  access: {value: open, source: "https://kaltim.idntimes.com/news/kalimantan-timur/unik-dekorasi-natal-gereja-katedral-pontianak-singgung-soal-karhutla-00-stls6-8k1v2c", note: "at services: eight masses for Christmas of 2026. By the Indonesian article daily at 05:30, on Saturday at 18:00 and on Sunday four times. No page read says when a visitor may look round, or how to dress"}
+  visible: something
+  address: "Jl. Patimura No. 195, Darat Sekip, Pontianak Kota"
+  website: {value: "https://www.katedralpontianak.com/", source: "https://id.wikipedia.org/wiki/Katedral_Pontianak", note: "not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/St._Joseph's_Cathedral,_Pontianak"
+  picture: "Eksterior Katedral Santo Yosef Pontianak (2026) 02.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://id.wikipedia.org/wiki/Katedral_Pontianak"
+  - "https://kaltim.idntimes.com/news/kalimantan-timur/unik-dekorasi-natal-gereja-katedral-pontianak-singgung-soal-karhutla-00-stls6-8k1v2c"
+  - "https://en.wikipedia.org/wiki/St._Joseph's_Cathedral,_Pontianak"
+  - "https://rri.co.id/pontianak/nataru/2992044/sambut-natal-2026-gereja-katedral-santo-yosef-pontianak-usung-pesan-lingkungan"
+  - "https://www.openstreetmap.org/way/821358457"
+unmodelled: []
+notes: |
+  A large church with a round dome, built in place of the first one, which had grown too small. It holds some 3,000 people, and 5,000 with the hall and the basement; the governor who opened it called it the largest Catholic church of Southeast Asia. Forms after the Corinthian order and after Byzantine churches meet Dayak carving round the outer walls and touches of Chinese taste inside. The twelve apostles stand in the coloured windows.
+  The altar and the main door are made of the ironwood pillars of the old church.

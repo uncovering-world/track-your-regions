@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pacri-nanas
+ids: {wikidata: Q56232059}
+statements:
+  name: Pacri nanas
+  alias: [Pacri nenas, Fajri nanas]
+  shape: none
+  placed_in:
+    - {value: Indonesia > West Kalimantan > Pontianak, source: "https://id.wikipedia.org/wiki/Pacri_nenas_pontianak"}
+    - {value: Indonesia > North Sumatra > Medan, source: "https://id.wikipedia.org/wiki/Pacri_nenas_pontianak"}
+    - {value: Indonesia > South Sumatra > Palembang, source: "https://id.wikipedia.org/wiki/Pacri_nenas_pontianak"}
+    - {value: Indonesia > Riau, source: "https://id.wikipedia.org/wiki/Pacri_nenas_pontianak"}
+    - {value: Indonesia > South Kalimantan > Banjarmasin, source: "https://id.wikipedia.org/wiki/Pacri_nenas_pontianak"}
+    - {value: Indonesia > Aceh, source: "https://www.detik.com/kalimantan/kuliner/d-8196425/pacri-nenas-khas-pontianak-sajian-lezat-buah-berkuah-gulai"}
+  wikipedia_url: "https://id.wikipedia.org/wiki/Pacri_nenas_pontianak"
+  picture: {rule: "pineapple in a spiced sauce", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Pacri_nenas_pontianak"
+  - "https://www.detik.com/kalimantan/kuliner/d-8196425/pacri-nenas-khas-pontianak-sajian-lezat-buah-berkuah-gulai"
+  - "https://kumparan.com/hipontianak/5-makanan-khas-pontianak-yang-bisa-dibuat-di-rumah-1xWoBbpyfSy"
+unmodelled:
+  - fact: "Pacri nanas is traced in Pontianak to 1771, when it was sold at Simpang Tiga on the Kapuas"
+    class: first-date
+    missing: "the year from which a dish is told of"
+notes: |
+  Pineapple cut up and cooked with spices, eaten with rice as a vegetable: sour, sweet and savoury at once, and good against fat dishes. It has no meat in it. In the Malay kitchen it is mostly cooked in coconut milk.
+  In Pontianak it belongs to the saprahan, the Malay meal at which six people sit on the floor round one cloth, which detik has on the first day of Eid al-Fitr. Indonesia put Pontianak's way of making it on its list of intangible heritage in 2018.

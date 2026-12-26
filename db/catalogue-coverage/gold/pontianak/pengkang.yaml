@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pengkang
+ids: {wikidata: Q138807063}
+statements:
+  name: Pengkang
+  alias: [Pengkang Peniti, Pulut bakar, Lempar, 焩粳]
+  shape: none
+  placed_in:
+    - {value: Indonesia > West Kalimantan > Mempawah Regency, source: "https://rri.co.id/sintang/kuliner/2746270/makanan-khas-kalimantan-barat-yang-kaya-rasa-dan-tradisi"}
+    - {value: Indonesia > West Kalimantan > Pontianak, source: "https://id.wikipedia.org/wiki/Pengkang"}
+  wikipedia_url: "https://id.wikipedia.org/wiki/Pengkang"
+  picture: {value: "Kudapan Pengkang.jpg", note: "in its leaves at a stall that sells it with other fillings too"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Pengkang"
+  - "https://www.detik.com/kalimantan/kuliner/d-8738926/pengkang-khas-kalimantan-barat-kenyal-di-luar-gurih-di-dalam"
+  - "https://www.detik.com/kalimantan/kuliner/d-8209777/pengkang-kudapan-khas-kalimantan-barat-yang-gurih-dan-wangi"
+  - "https://rri.co.id/sintang/kuliner/2746270/makanan-khas-kalimantan-barat-yang-kaya-rasa-dan-tradisi"
+  - "https://www.liputan6.com/regional/read/5138239/jajanan-tradisional-pontianak-yang-siap-menggoyang-lidah-wisatawan"
+  - "https://www.liputan6.com/lifestyle/read/6151672/15-makanan-khas-pontianak-halal-yang-populer-di-2025-legendaris-dan-kekinian"
+unmodelled:
+  - fact: "Pengkang is eaten at the Pondok Pengkang of Peniti in Mempawah Regency, which has sold it since 1934, at a Pondok Pengkang in Jalan Veteran in Pontianak, and at roadside houses all over the province"
+    class: one-of-many-places
+    missing: "a snack sold at many places, none of which has a file"
+notes: |
+  A cone of sticky rice cooked in coconut milk, with dried shrimp inside, wrapped in banana leaf, clamped between two slats of bamboo and grilled over the fire. A sambal of clams from the river mouths, sambal kepah, goes with it. People used to take it with them to the fields.
+  It comes from the coast. The best-known place for it is the village of Peniti in Mempawah Regency, on the Jalan Raya Peniti, where Abdurrahman Ismail and his wife began to sell it in Dutch days, in 1934 (detik). In the city Liputan6 names a Pondok Pengkang at Jalan Veteran 1 (September 2025).
+  The name is explained as Chinese, a grilled cake of sticky rice.

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mie-tiaw
+statements:
+  name: Mie tiaw
+  alias: [Mie tiau, Mi tiaw, Kwetiau Pontianak, Kwetiau sapi]
+  shape: none
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak, source: "https://www.liputan6.com/lifestyle/read/6151672/15-makanan-khas-pontianak-halal-yang-populer-di-2025-legendaris-dan-kekinian"}
+  picture: {rule: "flat rice noodles with beef on a plate in Pontianak", note: "no picture of it from there was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.liputan6.com/lifestyle/read/6151672/15-makanan-khas-pontianak-halal-yang-populer-di-2025-legendaris-dan-kekinian"
+  - "https://www.orami.co.id/magazine/makanan-khas-pontianak"
+  - "https://food.detik.com/info-kuliner/d-5111387/mie-tiau-apollo-dan-polo-kuliner-legendaris-yang-berseteru-puluhan-tahun"
+  - "https://kumparan.com/hipontianak/5-makanan-khas-pontianak-yang-bisa-dibuat-di-rumah-1xWoBbpyfSy"
+  - "https://id.wikipedia.org/wiki/Kwetiau"
+unmodelled:
+  - fact: "Mie tiaw is eaten at Apollo and at Polo, side by side in Jalan Pattimura, and at other houses of the city"
+    class: one-of-many-places
+    missing: "a dish served at many houses, none of which has a file"
+notes: |
+  Broad flat noodles of rice with beef. Beef kwetiau is the way of the Teochew Chinese of Kalimantan, by the Indonesian article. One has them fried or in broth, with egg and tripe if one likes. Pontianak's way tastes of the beef first, where other cities' is dominated by soy sauce (Liputan6, September 2025).
+  Two houses stand side by side in Jalan Pattimura. Apollo's signboard says "since 1968, never moved"; Polo's says "moved from next door". By detik the second was opened by a man who had worked at the first. Apollo vouches that all its food is halal (detik, July 2020).
+  No Wikidata item of the Pontianak dish.
