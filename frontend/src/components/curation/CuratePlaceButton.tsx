@@ -64,7 +64,8 @@ export function CuratePlaceButton({ placeId, name }: {
         }}
         disabled={opening}
         startIcon={opening ? <CircularProgress size={12} /> : undefined}
-        sx={{ minWidth: 0, py: 0 }}
+        // 24 px, the least a target may be tall where another button stands right under it.
+        sx={{ minWidth: 0, minHeight: 24, py: 0 }}
       >
         {open && place.isError ? 'Could not open it — try again' : 'Curate'}
       </Button>

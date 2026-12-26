@@ -6,8 +6,10 @@
 import UndoIcon from '@mui/icons-material/Undo';
 import { AnswerButton } from './AnswerButton';
 
-export function TakeBackButton({ label, busy, onClick, ownLine = false }: {
+export function TakeBackButton({ label, placeName, busy, onClick, ownLine = false }: {
   label: string;
+  /** The place of the row, where a screen lists many: said after the label to who does not see the row. */
+  placeName?: string;
   /** A take-back of the screen's is in flight: the pressed one works, the rest wait (#2718). */
   busy: boolean;
   onClick: () => void;
@@ -17,10 +19,11 @@ export function TakeBackButton({ label, busy, onClick, ownLine = false }: {
   return (
     <AnswerButton
       size="small"
+      aria-label={placeName ? `${label}: ${placeName}` : undefined}
       startIcon={<UndoIcon fontSize="small" />}
       busy={busy}
       onClick={onClick}
-      sx={{ py: 0, textTransform: 'none', fontSize: '0.7rem', ...(ownLine ? { display: 'flex' } : {}) }}
+      sx={{ py: 0, minHeight: 24, textTransform: 'none', fontSize: '0.7rem', ...(ownLine ? { display: 'flex' } : {}) }}
     >
       {label}
     </AnswerButton>

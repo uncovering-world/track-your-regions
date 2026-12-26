@@ -5,10 +5,12 @@
  *
  * One table for both of the admin's reads of the log — a curator's activity
  * dialog and the feed across every curator (#611) — and the same rows a place's
- * History shows, so an act reads the same on every screen (#691).
+ * History shows, so an act reads the same on every screen (#691). A row takes
+ * its act back as the History does (`useTrailTakeBack`, #958), and an act its
+ * row cannot take back says, once opened, where it can be (`takeBackNotes.ts`).
  */
 
-import { Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import { getCurationActivity, type CurationActivityFilters, type CuratorActivityEntry } from '../../api/admin';
 import { queryKeys } from '../../api/queryKeys';
@@ -16,6 +18,8 @@ import { leadingNameOf } from '../../utils/displayName';
 import { CuratePlaceButton } from '../curation/CuratePlaceButton';
 import { CurationActTable, type ActEntry } from '../shared/CurationActTable';
 import { LoadingSpinner } from '../shared/LoadingSpinner';
+import { takeBackNote } from './takeBackNotes';
+import { useTrailTakeBack } from './useTrailTakeBack';
 
 /** How many of a batch's own acts open under it; the rest are counted. */
 const BATCH_PAGE = 200;
@@ -82,13 +86,22 @@ export function CurationActivityTable({ activity, showCurator = false, narrowedB
   /** The trail's filters, which a batch's places are read under when its row opens. */
   narrowedBy?: TrailNarrowing;
 }) {
+  const takeBack = useTrailTakeBack();
   return (
     <CurationActTable
       entries={activity.map(actEntryOf)}
       variant="trail"
       showCurator={showCurator}
-      // A batch is many places: its row opens none, and its places are listed under it.
-      rowActions={(entry) => !entry.batch && entry.place && <CuratePlaceButton placeId={entry.place.id} name={entry.place.name} />}
+      // A batch is many places: its row opens none and takes nothing back, and its places are listed under it.
+      rowActions={(entry) => !entry.batch && entry.place && (
+        <>
+          <CuratePlaceButton placeId={entry.place.id} name={entry.place.name} />
+          {/* On a line of its own: beside *Curate* it pushes the column off the panel. */}
+          <Box>{takeBack.button(entry)}</Box>
+        </>
+      )}
+      rowUnder={takeBack.under}
+      rowNote={({ id, action, details, batch, place }) => (batch || !place ? null : takeBackNote({ id, action, details, placeId: place.id }))}
       batchActs={(batch, entry) => <BatchActs batchId={batch.id} action={entry.action} narrowedBy={narrowedBy} />}
     />
   );
