@@ -787,6 +787,9 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     N Seoul Tower, to be shut from January to March 2027.
     A closing whose end is only announced goes on: its `closure` has no `until` before a page written after that day tells
     of the reopening, and the note says what was announced. Havana's botanical garden was to open again on 22 December 2026.
+    A closing that nobody is seen to have lifted, while a page of this year or the last shows people let in, has ended on an unknown
+    day: its `until` is `''` beside an open `access`, and the note names both pages. Outings to Goa Island in Mozambique were stopped in July 2011, and
+    a traveller landed there in April 2026.
   - `access` rests on a page of this year or the last that shows people let in. Where only an undated or an older page
     speaks of a house, a tour or a ride, `access` is left out, and the notes say that its state is not known and give the
     last dated word: Havana's La Guarida. A street, a beach or a village one walks into needs no such page.
