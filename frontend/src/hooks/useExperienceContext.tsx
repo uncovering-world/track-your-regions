@@ -72,6 +72,9 @@ interface ExperienceContextType {
    */
   viewBounds: MapView | null;
   setViewBounds: (bounds: MapView | null) => void;
+  /** A view the list asks the map to go back to, until the map has taken it (#3637). */
+  viewToShow: MapView | null;
+  showView: (view: MapView | null) => void;
 
   // The open card: read from the address, written into it. Opening and closing
   // are steps the visitor took, so Back undoes them.
@@ -196,6 +199,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   const onAddressedRegion = address !== null && address.regionId === regionId;
   const selectedExperienceId = onAddressedRegion ? address.experienceId : null;
   const selectedPointId = selectedExperienceId !== null ? (address?.pointId ?? null) : null;
+  const [viewToShow, showView] = useState<MapView | null>(null);
   const [flyToExperienceId, setFlyToExperienceId] = useState<number | null>(null);
   // Held for the region it was set in, as the narrowings under it are.
   const [filterFor, setFilterFor] = useState<{ regionId: number | null; filter: PlaceFilter } | null>(null);
@@ -402,6 +406,8 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     isExploring,
     viewBounds,
     setViewBounds,
+    viewToShow,
+    showView,
     selectedExperienceId,
     setSelectedExperienceId,
     toggleSelectedExperience,
@@ -424,7 +430,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     portraits: data?.portraits ?? NO_PORTRAITS,
     artworkPreview,
     setArtworkPreview,
-  }), [data, isLoading, retryExperiences, experiences, noLonger, regionId, isExploring, viewBounds, setViewBounds, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, flyToExperienceId, triggerFlyTo, clearFlyTo, getExperienceById, placeFilter, setPlaceFilter, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, artworkPreview]);
+  }), [data, isLoading, retryExperiences, experiences, noLonger, regionId, isExploring, viewBounds, setViewBounds, viewToShow, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, flyToExperienceId, triggerFlyTo, clearFlyTo, getExperienceById, placeFilter, setPlaceFilter, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, artworkPreview]);
 
   return (
     <ExperienceContext.Provider value={value}>

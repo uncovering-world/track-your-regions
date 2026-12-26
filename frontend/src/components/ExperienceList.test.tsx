@@ -42,7 +42,8 @@ const VIENNA = [
 ];
 
 const reader = vi.hoisted(() => ({
-  signedIn: true, curates: false, ticked: new Set<number>(), opensOn: null as number | null, seen: [] as number[], retry: null as (() => void) | null, mark: vi.fn(), open: vi.fn(), close: (() => {}) as () => void,
+  signedIn: true, curates: false, ticked: new Set<number>(), opensOn: null as number | null, seen: [] as number[], retry: null as (() => void) | null, mark: vi.fn(), open: vi.fn(), showView: vi.fn(),
+  close: (() => {}) as () => void, moveMap: (() => {}) as (view: MapView) => void,
 }));
 let context: Record<string, unknown> = {};
 vi.mock('../hooks/useExperienceContext', () => ({ useExperienceContext: () => context }));
@@ -104,9 +105,11 @@ function Vienna({ experiences, viewBounds }: { experiences: Experience[]; viewBo
   const [chosen, setChosen] = useState<ReadonlyMap<string, Narrowing>>(new Map());
   const index = useMemo(() => kindTypeIndex(experiences, chosen), [experiences, chosen]);
   const narrowings = useMemo(() => effectiveNarrowings(index), [index]);
+  const [view, setView] = useState(viewBounds);
   reader.close = () => setSelected(null);
+  reader.moveMap = setView;
   context = {
-    ...STILL, retryExperiences: reader.retry, experiences, viewBounds, selectedExperienceId: selected, kindTypeIndex: index, kindNarrowings: narrowings, placeFilter: filter,
+    ...STILL, retryExperiences: reader.retry, experiences, viewBounds: view, showView: reader.showView, selectedExperienceId: selected, kindTypeIndex: index, kindNarrowings: narrowings, placeFilter: filter,
     setSelectedExperienceId: (id: number) => { reader.open(id); setSelected(id); },
     setPlaceFilter: (to: Partial<PlaceFilter>) => setFilter(held => ({ ...held, ...to })),
     narrowKind: (name: string, to: Narrowing) => setChosen(held => new Map(held).set(name, to)),
@@ -283,6 +286,134 @@ describe('choosing what to list', () => {
     fireEvent.change(screen.getByRole('textbox', { name: 'Find by name' }), { target: { value: 'karls' } });
     expect(listed()).toEqual([3]);
     expect(screen.getByText('1 place found')).toBeVisible();
+  });
+
+  describe('while it is being read (#3637)', () => {
+    const showAt = (places: Experience[], view: MapView | null) => show(places, view);
+    const at = (west: number): MapView => ({ west, south: 40, east: west + 1, north: 41, zoom: 12, center: [west + 0.5, 40.5] });
+    // The museum and the cathedral stand in one view, the rest of the places in another.
+    const TWO_TOWNS = VIENNA.map(each => ({ ...each, latitude: 40.5, longitude: each.id <= 2 ? 10.5 : 20.5 }));
+    const scrollTo = (top: number) => {
+      const list = document.querySelector('[data-place]')!.closest('[tabindex="-1"]')!;
+      list.scrollTop = top;
+      fireEvent.scroll(list);
+    };
+
+    it('follows the map from its top, and holds still once scrolled', () => {
+      showAt(TWO_TOWNS, at(10));
+      act(() => reader.moveMap(at(20)));
+      expect(listed()).toEqual([3, 4, 5]);
+      scrollTo(300);
+      act(() => reader.moveMap(at(10)));
+      expect(listed()).toEqual([3, 4, 5]);
+    });
+
+    it('holds still for a pointer resting on it or a press in it, and not for one passing over', () => {
+      vi.useFakeTimers();
+      try {
+        showAt(TWO_TOWNS, at(20));
+        const list = document.querySelector('[data-place]')!.closest('[tabindex="-1"]')!;
+        fireEvent.pointerEnter(list);
+        act(() => { vi.advanceTimersByTime(200); });
+        fireEvent.pointerLeave(list);
+        act(() => { vi.advanceTimersByTime(2000); });
+        act(() => reader.moveMap(at(10)));
+        expect(listed()).toEqual([1, 2]);
+
+        fireEvent.pointerEnter(list);
+        act(() => { vi.advanceTimersByTime(700); });
+        fireEvent.pointerLeave(list);
+        act(() => reader.moveMap(at(20)));
+        expect(listed()).toEqual([1, 2]);
+
+        fireEvent.click(screen.getByRole('button', { name: 'List the 3 on it' }));
+        expect(listed()).toEqual([3, 4, 5]);
+        act(() => reader.moveMap(at(10)));
+        expect(listed()).toEqual([1, 2]);
+        fireEvent.pointerDown(list);
+        act(() => reader.moveMap(at(20)));
+        expect(listed()).toEqual([1, 2]);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("keeps a person's places together while the map is zoomed out, zoomed in on one of them and moved aside", () => {
+      // Berlin: his two addresses, and a square that only the wider view holds.
+      const einstein = [{ qid: 'Q937', label: 'Albert Einstein', who: 'theoretical physicist', acts: ['lived'], near: false, from_year: null, until_year: null }];
+      const his = { image_url: null, marked_lives: einstein };
+      const BERLIN = [
+        place(11, 'Ehrenbergstraße 33', famous, { ...his, longitude: 13.28, latitude: 52.46 }),
+        place(12, 'Haberlandstraße', famous, { ...his, longitude: 13.34, latitude: 52.49 }),
+        place(13, 'Alexanderplatz', worship, { longitude: 13.41, latitude: 52.52 }),
+      ];
+      const BOTH = { west: 13.25, south: 52.44, east: 13.37, north: 52.51, zoom: 12 };
+      showAt(BERLIN, BOTH);
+      expect(listed()).toEqual([11, 12]);
+      fireEvent.pointerDown(document.querySelector('[data-place="11"]')!);
+      const line = () => screen.getByRole('status').textContent;
+
+      act(() => reader.moveMap({ west: 13, south: 52.3, east: 13.7, north: 52.7, zoom: 10 }));
+      expect(listed()).toEqual([11, 12]);
+      expect(line()).toBe('The map has moved');
+      act(() => reader.moveMap({ west: 13.33, south: 52.48, east: 13.35, north: 52.5, zoom: 15 }));
+      expect(listed()).toEqual([11, 12]);
+      expect(line()).toBe('The map has moved');
+      act(() => reader.moveMap({ west: 13.4, south: 52.5, east: 13.5, north: 52.55, zoom: 13 }));
+      expect(listed()).toEqual([11, 12]);
+      expect(line()).toBe('These places are off the map');
+    });
+
+    it('says its places are off the map, and offers the way back to them and what the map shows', () => {
+      reader.showView.mockClear();
+      showAt(TWO_TOWNS, at(20));
+      scrollTo(300);
+      act(() => reader.moveMap(at(10)));
+      expect(screen.getByRole('status')).toHaveTextContent('These places are off the map');
+      fireEvent.click(screen.getByRole('button', { name: 'Go back to them' }));
+      expect(reader.showView).toHaveBeenCalledWith(at(20));
+      fireEvent.click(screen.getByRole('button', { name: 'List the 2 on it' }));
+      expect(listed()).toEqual([1, 2]);
+      expect(screen.getByRole('status')).toHaveTextContent('2 of 5 places on the map');
+    });
+
+    it('says only that the map has moved where some of them are still on it, and nothing where all are', () => {
+      showAt(TWO_TOWNS, { ...at(10), east: 21 });
+      scrollTo(41);
+      act(() => reader.moveMap(at(10)));
+      expect(screen.getByRole('status')).toHaveTextContent('The map has moved');
+      expect(screen.queryByRole('button', { name: 'Go back to them' })).toBeNull();
+      act(() => reader.moveMap({ ...at(9), east: 22 }));
+      expect(screen.getByRole('status')).toHaveTextContent('All 5 places on the map');
+    });
+
+    it('takes the map’s view again when the reader is back at its top', () => {
+      showAt(TWO_TOWNS, at(20));
+      scrollTo(300);
+      act(() => reader.moveMap(at(10)));
+      scrollTo(0);
+      expect(listed()).toEqual([1, 2]);
+    });
+
+    it('is of what the map shows once a place opened by a link is closed, since nobody had seen another', () => {
+      reader.opensOn = 1;
+      showAt(TWO_TOWNS, null);
+      act(() => reader.moveMap({ ...at(9), east: 22 }));
+      act(() => reader.moveMap(at(10)));
+      act(() => reader.close());
+      expect(listed()).toEqual([1, 2]);
+      expect(screen.getByRole('status')).toHaveTextContent('2 of 5 places on the map');
+    });
+
+    it('is where it was left when an open place is closed, wherever the map went meanwhile', () => {
+      showAt(TWO_TOWNS, at(20));
+      fireEvent.click(screen.getByRole('button', { name: /^Karlskirche/ }));
+      act(() => reader.moveMap(at(10)));
+      act(() => reader.close());
+      expect(listed()).toEqual([3, 4, 5]);
+      act(() => reader.moveMap({ ...at(10), zoom: 13 }));
+      expect(listed()).toEqual([1, 2]);
+    });
   });
 
   it('leaves out what the traveller has seen', () => {

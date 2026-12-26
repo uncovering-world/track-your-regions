@@ -17,7 +17,7 @@
  * - useMapInteractions.ts — click/hover handlers, fly-to, navigation
  */
 
-import { useRef, useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Map, { Source, Layer, NavigationControl, type MapRef } from 'react-map-gl/maplibre';
 import { Box, CircularProgress, Typography, IconButton, Tooltip, useTheme } from '@mui/material';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
@@ -118,7 +118,7 @@ export function RegionMapVT() {
   );
 
   // Check if in exploration mode (right panel open with experiences)
-  const { artworkPreview, isExploring, setViewBounds } = useExperienceContext();
+  const { artworkPreview, isExploring, setViewBounds, viewToShow, showView } = useExperienceContext();
 
   const viewingParentId = divisionLevel(selectedDivision);
   const viewingRegionId = regionLevel(selectedRegion);
@@ -186,8 +186,16 @@ export function RegionMapVT() {
     const map = mapRef.current;
     if (!map) return;
     const b = map.getBounds();
-    setViewBounds({ west: b.getWest(), south: b.getSouth(), east: b.getEast(), north: b.getNorth(), zoom: map.getZoom() });
+    const { lng, lat } = map.getCenter();
+    setViewBounds({ west: b.getWest(), south: b.getSouth(), east: b.getEast(), north: b.getNorth(), zoom: map.getZoom(), center: [lng, lat] });
   }, [setViewBounds]);
+
+  // Back to the places the list has kept while the map went on.
+  useEffect(() => {
+    if (!viewToShow?.center) return;
+    mapRef.current?.flyTo({ center: viewToShow.center, zoom: viewToShow.zoom, duration: 800 });
+    showView(null);
+  }, [viewToShow, showView, mapRef]);
 
   const handleMapLoad = useCallback(() => {
     setMapLoaded(true);

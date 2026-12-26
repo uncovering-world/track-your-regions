@@ -13,6 +13,29 @@ import { questionForView } from '../experienceMarkers/groundsView';
 
 const NO_GROUNDS: Readonly<Record<number, PlaceGround>> = {};
 
+/** The places the view shows, or null where there is no view to ask. */
+export function useIdsInView(
+  places: Experience[],
+  locationsByExperience: Record<number, ExperienceLocation[]>,
+  view: MapView | null,
+  regionId: number | null,
+  groundsByExperience: Readonly<Record<number, PlaceGround>>,
+): ReadonlySet<number> | null {
+  // Asked as the map asks it (`useGroundsInView`): once the view has settled,
+  // and held while it covers the view, so the two ask one question and a
+  // fling's several views ask nothing of either in between.
+  const [groundsQuery, setGroundsQuery] = useState<GroundsQuery | null>(null);
+  useEffect(() => {
+    const timer = setTimeout(() => setGroundsQuery(held => (view ? questionForView(held, view.zoom, view) : null)), GROUNDS_SETTLE_MS);
+    return () => clearTimeout(timer);
+  }, [view]);
+  const shapes = useGroundShapes(regionId, false, groundsQuery);
+  const grounds = useMemo(() => withShapes(groundsByExperience, shapes), [groundsByExperience, shapes]);
+  return useMemo(
+    () => (view === null ? null : experienceIdsInView(places, locationsByExperience, view, grounds)), [view, places, locationsByExperience, grounds],
+  );
+}
+
 export interface InViewFilter {
   /** The rows to list: those on the map, or the region's. */
   listedExperiences: Experience[];
@@ -40,25 +63,11 @@ export function useInViewFilter(
   const [wholeIn, setWholeIn] = useState<number | null>(null);
   const followsMap = !isNamed && (wholeIn === null || wholeIn !== regionId);
 
-  // Asked as the map asks it (`useGroundsInView`): once the view has settled,
-  // and held while it covers the view, so the two ask one question and a
-  // fling's several views ask nothing of either in between.
-  const [groundsQuery, setGroundsQuery] = useState<GroundsQuery | null>(null);
-  useEffect(() => {
-    const timer = setTimeout(
-      () => setGroundsQuery(held => (viewBounds && followsMap ? questionForView(held, viewBounds.zoom, viewBounds) : null)),
-      GROUNDS_SETTLE_MS,
-    );
-    return () => clearTimeout(timer);
-  }, [viewBounds, followsMap]);
-  const shapes = useGroundShapes(regionId, false, groundsQuery);
-  const grounds = useMemo(() => withShapes(groundsByExperience, shapes), [groundsByExperience, shapes]);
-
-  const listedExperiences = useMemo(() => {
-    if (!followsMap || !viewBounds) return activeExperiences;
-    const inView = experienceIdsInView(activeExperiences, locationsByExperience, viewBounds, grounds);
-    return activeExperiences.filter(exp => inView.has(exp.id) || exp.id === selectedExperienceId);
-  }, [followsMap, viewBounds, activeExperiences, locationsByExperience, grounds, selectedExperienceId]);
+  const inView = useIdsInView(activeExperiences, locationsByExperience, followsMap ? viewBounds : null, regionId, groundsByExperience);
+  const listedExperiences = useMemo(
+    () => (inView === null ? activeExperiences : activeExperiences.filter(exp => inView.has(exp.id) || exp.id === selectedExperienceId)),
+    [inView, activeExperiences, selectedExperienceId],
+  );
 
   return { listedExperiences, followsMap, toggleFollowsMap: () => setWholeIn(followsMap ? regionId : null) };
 }
