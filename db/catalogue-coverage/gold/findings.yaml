@@ -175,7 +175,7 @@
 - cause: maker-by-tradition
   finding: The catalogue names a maker the gold leaves out, such as Leochares for the Apollo Belvedere
   verdict: asked
-  issues: [3377]
+  issues: [3645]
   match:
     - {field: maker, outcome: [only in the catalogue]}
 
@@ -189,7 +189,7 @@
       subjects: [dakar/african-renaissance-monument, delhi/kalkaji-mandir]
 
 - cause: another-acceptable-value
-  finding: The catalogue shows another picture, article, site, outline or line than the ones the gold names, or one where the gold names none
+  finding: The catalogue shows another picture, article, site, outline, line or dedication than the ones the gold names, or one where the gold names none
   verdict: accepted
   reason: The gold names the values its author met, not every value that is right. Those shown were read and are no error.
   match:
@@ -199,6 +199,7 @@
     - {field: outline, outcome: [review]}
     - {field: line, outcome: [review]}
     - {field: founded, outcome: [review]}
+    - {field: commemorates, outcome: [review]}
 
 - cause: another-date-of-a-work
   finding: The catalogue dates a work to one year of the range its museum gives, or to a year beside it, such as 1508 for the Sistine Chapel ceiling of 1508 to 1512

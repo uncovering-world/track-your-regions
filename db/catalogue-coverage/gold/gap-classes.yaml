@@ -15,7 +15,7 @@
     alone, under works, or gone so lately that guides still send people to it. A part with a file states it there.
 - class: attributed-maker
   verdict: asked
-  issues: [3377]
+  issues: [3645]
   definition: >-
     A maker held by attribution, or two rival ones, apart from a maker known for certain.
 - class: work-date
