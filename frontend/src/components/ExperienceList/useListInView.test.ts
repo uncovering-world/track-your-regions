@@ -34,11 +34,11 @@ const TAIL: RegionTail = {
   card: null, find: () => undefined,
 };
 
-const base = { isNamed: false, experiences: MAIN, tail: TAIL, noLonger: GONE, locations: {}, grounds: {}, regionId: 7 };
+const base = { isNamed: false, isReading: false, experiences: MAIN, tail: TAIL, noLonger: GONE, locations: {}, grounds: {}, regionId: 7 };
 
-const renderIn = (over: Partial<Parameters<typeof useListInView>[0]> = {}) => renderHook(
+const renderIn = (over: Partial<Parameters<typeof useListInView>[0]> = {}, first: MapView | null = PRAGUE) => renderHook(
   (view: { viewBounds: MapView | null }) => useListInView({ ...base, selectedExperienceId: null, ...over, ...view }),
-  { initialProps: { viewBounds: PRAGUE as MapView | null } },
+  { initialProps: { viewBounds: first } },
 );
 
 const ids = (rows: readonly Experience[]) => rows.map(row => row.id);
@@ -90,6 +90,24 @@ describe('the map view across the list and its folded sections', () => {
     expect(ids(result.current.tail.places.get(4)!)).toEqual([4]);
     expect(ids(result.current.noLongerRows)).toEqual([6]);
     expect(ids(TAIL.places.get(4)!)).toEqual([3, 4]);
+  });
+
+  it('keeps nothing before the first view of a region, and waits from then on', () => {
+    const { result, rerender } = renderIn({ isReading: true }, null);
+    expect(ids(result.current.listedExperiences)).toEqual([1, 2]);
+    rerender({ viewBounds: PRAGUE });
+    expect(ids(result.current.listedExperiences)).toEqual([1]);
+    expect(result.current.waiting).toBeNull();
+    rerender({ viewBounds: PARIS });
+    expect(ids(result.current.listedExperiences)).toEqual([1]);
+    expect(result.current.waiting).toMatchObject({ onMap: 1, listedView: PRAGUE });
+  });
+
+  it('knows which of the folded places left the map too, and counts only the list’s own', () => {
+    const { result, rerender } = renderIn({ isReading: true });
+    rerender({ viewBounds: PARIS });
+    expect(result.current.waiting?.onMap).toBe(1);
+    expect(result.current.waiting?.offMap).toEqual(new Set([1, 3, 5]));
   });
 
   it.each([4, 6])('keeps the open place %s even outside the view', selected => {

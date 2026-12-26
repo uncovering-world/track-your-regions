@@ -19,6 +19,7 @@ import { PlaceFilters } from './ExperienceList/PlaceFilters';
 import { PlaceRow, PlaceTile, type PlaceProps } from './ExperienceList/PlaceTile';
 import { useFolds } from './ExperienceList/useFolds';
 import { useListInView } from './ExperienceList/useListInView';
+import { useReading } from './ExperienceList/useReading';
 import { listRows, placesOf, rowHeight, type ListRow } from './ExperienceList/wallRows';
 import { LazyAddExperienceDialog } from './shared/lazyCurationDialogs';
 import { LazyVisitDateLine, LazyVisitRemovedLine } from './shared/lazyVisitTrips';
@@ -36,13 +37,15 @@ const THREE_ABREAST = 480;
 export function ExperienceList() {
   const {
     experiences, experiencesLoading, retryExperiences, curatesRegion, noLonger, regionId, viewBounds, selectedExperienceId, setSelectedExperienceId,
-    triggerFlyTo, placeFilter, setPlaceFilter, kindNarrowings, tail, tailPoints, tailGrounds, portraits, getExperienceById,
+    triggerFlyTo, placeFilter, setPlaceFilter, kindNarrowings, tail, tailPoints, tailGrounds, portraits, getExperienceById, showView,
   } = useExperienceContext();
   const { isAuthenticated, isCurator, user } = useAuth();
   const { selectedRegion } = useNavigation();
   const { locationsByExperience, groundsByExperience } = useRegionLocations(regionId);
   const { kindId } = placeFilter;
   const isNamed = placeFilter.name.trim() !== '';
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const { isReading, stop, scroll, on } = useReading(scrollRef);
 
   const active = useMemo(() => experiences.filter(place => !place.is_rejected), [experiences]);
   const rejected = useMemo(() => experiences.filter(place => place.is_rejected), [experiences]);
@@ -52,15 +55,17 @@ export function ExperienceList() {
     () => ({ ...tailPoints, ...listedPinsBy(locationsByExperience, getExperienceById) }), [tailPoints, locationsByExperience, getExperienceById],
   );
   const grounds = useMemo(() => ({ ...tailGrounds, ...groundsByExperience }), [tailGrounds, groundsByExperience]);
+  const hasBeenSeen = useHasBeenSeen(regionId, selectedExperienceId === null);
   const inView = useListInView({
     experiences: shown, tail, noLonger: noLonger.rows, locations, grounds, viewBounds, regionId, selectedExperienceId, isNamed,
+    // An open place lies over the list, which is kept for whoever comes back to it, if they have seen it.
+    isReading: isReading || (selectedExperienceId !== null && hasBeenSeen),
   });
   const curates = !!isCurator && curatesRegion && regionId !== null;
   const folds = useFolds({
     tail: inView.tail, tailCountState: inView.tailCountState, gone: inView.noLongerRows, rejected: curates ? rejected : NO_PLACES,
   });
 
-  const scrollRef = useRef<HTMLDivElement>(null);
   const width = useWidth(scrollRef, experiencesLoading);
   const [foldedPeople, setFoldedPeople] = useState<ReadonlySet<string>>(new Set());
   const togglePerson = useCallback((qid: string) => setFoldedPeople((folded) => {
@@ -69,7 +74,7 @@ export function ExperienceList() {
     return next;
   }), []);
   const columns = width !== null && width >= THREE_ABREAST ? 3 : 2;
-  const isDrawn = useHasBeenSeen(regionId, selectedExperienceId === null) && width !== null;
+  const isDrawn = hasBeenSeen && width !== null;
   const rows = useMemo(
     () => (isDrawn ? listRows({ places: inView.listedExperiences, kindId, columns, folds, foldedPeople }) : []),
     [isDrawn, inView.listedExperiences, kindId, columns, folds, foldedPeople],
@@ -82,8 +87,14 @@ export function ExperienceList() {
     getItemKey: index => rows[index]?.key ?? index,
     overscan: 3,
   });
+  const { waiting, catchUp } = inView;
+  const startOver = useCallback(() => {
+    stop();
+    catchUp();
+    scrollRef.current?.scrollTo({ top: 0 });
+  }, [stop, catchUp]);
   // Another kind is another list, read from its top.
-  useEffect(() => { scrollRef.current?.scrollTo({ top: 0 }); }, [kindId, regionId]);
+  useEffect(() => { startOver(); }, [kindId, regionId, startOver]);
   useFocusBack(scrollRef, selectedExperienceId);
 
   // What the reader has had on screen, which is when a place stops being new to them.
@@ -120,10 +131,20 @@ export function ExperienceList() {
   return (
     <>
       <PlaceFilters onAdd={curates ? () => setAdding(true) : undefined}>
-        <ListScope listed={inView.listedExperiences.length} total={shown.length} followsMap={inView.followsMap} hidesFolded={inView.hidesFolded} onToggle={isNamed ? undefined : inView.toggleFollowsMap} />
+        <ListScope
+          listed={inView.listedExperiences.length} total={shown.length} followsMap={inView.followsMap} hidesFolded={inView.hidesFolded}
+          onToggle={isNamed ? undefined : inView.toggleFollowsMap}
+          waiting={waiting && {
+            onMap: waiting.onMap,
+            isAway: onScreen.length > 0 && onScreen.every(id => waiting.offMap.has(id)),
+            // The button pressed is gone with the wait, so the keyboard goes to the list.
+            onCatchUp: () => { startOver(); scrollRef.current?.focus({ preventScroll: true }); },
+            onGoBack: waiting.listedView ? () => { showView(waiting.listedView); scrollRef.current?.focus({ preventScroll: true }); } : undefined,
+          }}
+        />
       </PlaceFilters>
       {/* Positioned, since the rows are placed against it. */}
-      <Box ref={scrollRef} tabIndex={-1} sx={{ flex: 1, minHeight: 0, overflowY: 'auto', outline: 'none', position: 'relative', px: { xs: 2, sm: 3 }, pt: 0.5, pb: 2 }}>
+      <Box ref={scrollRef} tabIndex={-1} onScroll={() => { if (scroll()) catchUp(); }} {...on} sx={{ flex: 1, minHeight: 0, overflowY: 'auto', outline: 'none', position: 'relative', px: { xs: 2, sm: 3 }, pt: 0.5, pb: 2 }}>
         {inView.listedExperiences.length === 0 && (
           <NothingListed
             why={nothingWords(active.length, inView.followsMap)}

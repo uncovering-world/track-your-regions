@@ -5,9 +5,14 @@ import { describe, expect, it, vi } from 'vitest';
 import { ListScope } from './ListScope';
 
 const at = (over: Partial<Parameters<typeof ListScope>[0]>) =>
-  render(<ListScope listed={12} total={12} followsMap hidesFolded={false} onToggle={vi.fn()} {...over} />);
+  render(<ListScope listed={12} total={12} followsMap hidesFolded={false} waiting={null} onToggle={vi.fn()} {...over} />);
 
 describe('ListScope', () => {
+  it('offers a single place on the moved map in words', () => {
+    at({ waiting: { onMap: 1, isAway: false, onCatchUp: vi.fn() } });
+    expect(screen.getByRole('button', { name: 'List the one on it' })).toBeInTheDocument();
+  });
+
   it('offers nothing while the map shows all of it', () => {
     at({});
     expect(screen.queryByRole('button')).not.toBeInTheDocument();

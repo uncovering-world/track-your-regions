@@ -33,6 +33,8 @@ export interface ViewBounds {
  */
 export interface MapView extends ViewBounds {
   zoom: number;
+  /** Where its middle stands, for a way back to exactly this view. */
+  center?: [lng: number, lat: number];
 }
 
 /** An exact view in the API's longitude frame, including world copies and views wider than a world. */
