@@ -4,7 +4,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Link, Routes, Route, useLocation } from 'react-router';
 import { Header } from './components/Header';
 import { MainDisplay } from './components/MainDisplay';
-import { DiscoverPage } from './components/discover/DiscoverPage';
 import { AuthCallbackHandler } from './components/auth';
 import { useSignedInAgain } from './components/auth/useSignedInAgain';
 import { LoadingSpinner } from './components/shared/LoadingSpinner';
@@ -21,11 +20,13 @@ import { AppAddressProvider } from './hooks/useAppAddress';
 
 // The admin panel and the review queue are a signed-in admin's and curator's
 // screens, and the account page one a visitor opens rarely: route-level
-// chunks, so the visitor who opens the map or Discover downloads none of them
-// (#643). A new admin or curator screen goes under one of these routes, or is
-// lazy where it mounts, and lands in a chunk of its own.
+// chunks, so the visitor who opens the map downloads none of them (#643), nor
+// Discover, which is a chunk of its own for whoever opens it. A new admin or
+// curator screen goes under one of these routes, or is lazy where it mounts,
+// and lands in a chunk of its own.
 const AdminDashboard = lazyChunk(() => import('./components/admin/AdminDashboard').then(m => ({ default: m.AdminDashboard })));
 const ReviewPage = lazyChunk(() => import('./components/curation/ReviewPage').then(m => ({ default: m.ReviewPage })));
+const DiscoverPage = lazyChunk(() => import('./components/discover/DiscoverPage').then(m => ({ default: m.DiscoverPage })));
 const AccountPage = lazyChunk(() => import('./components/auth/AccountPage').then(m => ({ default: m.AccountPage })));
 // A letter's link opens these two, and nothing else on the site does.
 const FinishSignUpPage = lazyChunk(() => import('./components/auth/FinishSignUpPage').then(m => ({ default: m.FinishSignUpPage })));
@@ -121,7 +122,7 @@ function DiscoverContent() {
       }}
     >
       <Header />
-      <DiscoverPage />
+      <ChunkBoundary isPage fallback={<LoadingSpinner />}><DiscoverPage /></ChunkBoundary>
       <SiteFooter />
     </Box>
   );

@@ -40,6 +40,14 @@ describe('ChunkBoundary', () => {
     await waitFor(() => expect(screen.queryByText(/could not be loaded/)).not.toBeInTheDocument());
   });
 
+  it('stands in place of a page that did not load, with the reload and no way to close it', async () => {
+    const Missing = lazyChunk<() => null>(() => Promise.reject(new TypeError('Failed to fetch')));
+    render(<ChunkBoundary isPage><Missing /></ChunkBoundary>);
+
+    expect(await screen.findByRole('button', { name: 'Reload' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Close' })).not.toBeInTheDocument();
+  });
+
   it('renders the chunk once it arrives', async () => {
     const Loaded = lazyChunk(() => Promise.resolve({ default: () => <p>the dialog</p> }));
     render(<ChunkBoundary fallback={<p>loading</p>}><Loaded /></ChunkBoundary>);
