@@ -1007,7 +1007,7 @@
   },
   {
    "function": "shown_reading",
-   "does": "answers what a place in a kind shows of its five view fields, and with a record a run brings, what it would show with that reading accepted; it writes nothing",
+   "does": "answers what a place in a kind shows of the fields its sources' order decides, and with a record a run brings, what it would show with that reading accepted; it writes nothing",
    "called_by": [
     "backend/src/db/shownReading.ts (a run's upsert and its preview)",
     "backend/src/services/sync/componentContentWriter.ts (what a part's item gives it)",
@@ -1092,7 +1092,7 @@
    "table": "experience_makers",
    "writer": "db/makerWriter.ts",
    "reader": "controllers/experience/experienceQueryController.ts",
-   "when": "a run of the seven place kinds, a curator's edit and the publish of a held list, under the place's lock"
+   "when": "a curator's edit, the publish of a held list, the accept of a run's and the articles of a claimed list, under the place's lock; the list a place's sources give is settle_shown_values()'s"
   },
   {
    "table": "record_heritage_inscriptions",
