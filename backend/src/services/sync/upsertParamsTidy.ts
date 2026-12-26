@@ -1,18 +1,20 @@
 /**
  * What a run offers, made into what it may write, before the diff as well as
  * the write that `experienceUpsert.ts` makes: a place's own website, a picture
- * the product may show, and names as a person would type them. Each is asked
- * of every source here, so no collector can be the one that forgot it.
+ * the product may show, names as a person would type them, and the ids of the
+ * statements its subjects were read from. Each is asked of every source here, so
+ * no collector can be the one that forgot it.
  */
 
 import { capitalizedName, tidyLabel } from '@tyr/shared/labels';
 import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
 import { isCommonsPictureUrl } from '../../types/urlSafety.js';
+import { statementId } from './statedDate.js';
 import type { ExperienceUpsertParams } from './experienceUpsert.js';
 
 /** The params a run sends, with every rule below applied. */
 export function tidiedParams(params: ExperienceUpsertParams): ExperienceUpsertParams {
-  return withOwnWebsite(withShowablePicture(withTidyNames(params)));
+  return withOwnWebsite(withShowablePicture(withStatementIds(withTidyNames(params))));
 }
 
 /**
@@ -89,4 +91,29 @@ function withTidyNames(params: ExperienceUpsertParams): ExperienceUpsertParams {
   );
   const makers = params.makers?.map(maker => ({ ...maker, label: tidyLabel(maker.label) }));
   return { ...params, name: capitalizedName(tidyLabel(params.name)), nameLocal, ...(makers ? { makers } : {}) };
+}
+
+/** A line with each subject's statement as the table holds it. */
+function withIds<Line extends { subjects: Array<{ item: string; statement?: string }> } | null>(line: Line): Line {
+  if (line === null) return line;
+  const subjects = line.subjects.map((subject) => {
+    if (subject.statement === undefined) return subject;
+    const statement = statementId(subject.statement);
+    if (statement === null) throw new Error(`The statement ${subject.item} was read from has no Wikidata statement's id: ${subject.statement}`);
+    return { ...subject, statement };
+  });
+  return { ...line, subjects };
+}
+
+/**
+ * The statements the subjects were read from, in the one shape
+ * `experience_subjects` holds: an early statement's id begins with a lower-case
+ * `q`, as `q9036$74CD6F98…`, by which Nikola Tesla died at the New Yorker Hotel.
+ * An id of no such shape fails the record here, so a preview, which writes no row
+ * the table could refuse, counts it as the error the run would.
+ */
+function withStatementIds(params: ExperienceUpsertParams): ExperienceUpsertParams {
+  if (!params.subjects) return params;
+  const { commemorates, depicts } = params.subjects;
+  return { ...params, subjects: { ...params.subjects, commemorates: withIds(commemorates), depicts: withIds(depicts) } };
 }
