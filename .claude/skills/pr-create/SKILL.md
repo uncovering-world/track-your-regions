@@ -185,7 +185,11 @@ Write it first, for somebody who knows the product and has never opened this rep
 
 #### Screenshots
 
-`docs/tech/development-guide.md` § Screenshots in a pull request says when the section is owed, what the pictures show, how they are taken and what must not be in them. Decide it from its table and the branch's file list, never by asking. Take the pictures that are missing, open each one and compare it with the line above it. A *before* that was not kept is taken from the stack's own frontend, which serves `main`. Where no picture can be taken now (the stack is down, or held for a measurement), open the PR without them, say so under *Screenshots*, and add them before the merge.
+`docs/tech/development-guide.md` § Screenshots in a pull request says when the section is owed, what the pictures show, how they are taken and what must not be in them. Decide it from its table and the branch's file list, never by asking. Take the pictures that are missing, open each one and compare it with the line above it. A *before* that was not kept is taken from the stack's own frontend, which serves `main`.
+
+Where the branch changes a screen, § The screen is checked before the pull request there is owed before this step. If it was not done, do it now, fix what it finds, and only then take the pictures.
+
+Where no picture can be taken now (the stack is down, or held for a measurement), open the PR without them, say so under *Screenshots*, and add them before the merge.
 
 #### The folded part
 

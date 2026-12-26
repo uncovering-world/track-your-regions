@@ -16,7 +16,7 @@ You build one slice of work in this repository and hand it back. The brief names
 ## Building
 
 - Follow the project's rules as `CLAUDE.md` states them: ADRs, shared components, docs in the same change, cleanup after every change.
-- A slice that changes a screen takes the pictures its pull request will carry, the *before* first (`docs/tech/development-guide.md` § Screenshots in a pull request), and looks at each one.
+- A slice that changes a screen takes the pictures its pull request will carry, the *before* first (`docs/tech/development-guide.md` § Screenshots in a pull request), looks at each one, and checks the screen as § The screen is checked before the pull request there says.
 - Before each commit, run the gates (`CLAUDE.md` § Mandatory Pre-Commit Checks): `npm run check`, then `TEST_REPORT_LOCAL=1 npm run gates -- run test --affected`. Chain them with `&&`, never `;`, so a red gate stops the commit. A gate the host cannot run is a failure to report, not a skip.
 - Commits are atomic, signed off (`git commit -s`), with a title and a body.
 - End each commit message with the attribution block the brief gives, word for word. Ignore the attribution line your own harness suggests: a branch carries one co-author line, and it is the session's.

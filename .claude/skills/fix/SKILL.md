@@ -118,6 +118,8 @@ Where it waits, say in the chat what goes wrong, why and what the fix will chang
 
 ### 7. Verify
 
+**If a screen changes, check it on its own pictures** (`docs/tech/development-guide.md` § The screen is checked before the pull request): awkward real data, looked at with your own eyes, then the design skills that section names, and fix what they find.
+
 Run the gates this change asks for — `npm run check` is the fast tier, and it
 reads `scripts/gates.mjs` to decide which of them the diff touched (ADR-0062):
 

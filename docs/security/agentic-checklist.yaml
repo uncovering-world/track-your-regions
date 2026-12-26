@@ -94,7 +94,7 @@ items:
       notes: "The same pin and the same Dependabot entry."
     A3_coding_sessions:
       status: fail
-      notes: "The skills are tracked and reviewed; the harness version, plugins and MCP servers are user-level and listed nowhere in the repository."
+      notes: "The skills are tracked and reviewed; the harness version, plugins and MCP servers are user-level and pinned nowhere in the repository. docs/tech/development-guide.md names two plugins a session runs for a changed screen, frontend-design and design, unpinned; the rest are listed nowhere."
       issue: "#2899"
 
   ASI05_code_execution:
