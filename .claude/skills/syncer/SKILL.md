@@ -110,7 +110,10 @@ Then go through this list, and act on what you find:
 6. **Little memory or disk, or a process killed for memory** (the kernel's log says whose). Find whose it is, tell them, and agree who
    waits. Stop only what you started.
 7. **The limits** (*The account's limits*, below).
-8. **The next thing you owe** (`state.md`). Do it now if the stack is free for it, sooner than
+8. **A `levels:` line.** A session uses a model the roles' levels were not checked for, or they were
+   checked long ago. Tell the maintainer once, note it in `state.md`, and propose who does
+   `docs/tech/agent-roles.md` § When a model changes.
+9. **The next thing you owe** (`state.md`). Do it now if the stack is free for it, sooner than
    planned when finished work waits for it.
 
 When everything moves, one short sentence to the maintainer is enough.

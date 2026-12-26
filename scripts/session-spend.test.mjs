@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { limitLine, readTranscript, spendIn, spendLine, weightOf } from './session-spend.mjs';
+import { levelsLine, limitLine, readTranscript, spendIn, spendLine, weightOf } from './session-spend.mjs';
 
 const now = Date.parse('2026-12-26T12:00:00Z');
 const answer = (over = {}) => JSON.stringify({
@@ -40,6 +40,26 @@ describe('session-spend', () => {
   it('says when a model has no price rather than counting it as nothing', async () => {
     const spend = spendIn([await read([answer({ message: { model: 'claude-new-9', usage: {} } })])], 5, now);
     expect(spendLine(5, spend)).toMatch(/nothing; 1 answers of a model with no price/);
+  });
+
+  describe('the levels of the roles', () => {
+    const checked = { on: '2026-12-20', models: ['claude-opus-5-6'] };
+    const using = (model, over = {}) => read([answer({ message: { model, usage: {} }, ...over })]);
+
+    it('asks for a check when a session uses a model they were not checked for', async () => {
+      const known = [await using('claude-opus-5-6'), await using('claude-opus-5-6-20261221'), await using('claude-opus-5-6[1m]'), await using('<synthetic>')];
+      expect(levelsLine(known, now, checked)).toBeNull();
+      expect(levelsLine([...known, await using('claude-opus-5-65'), await using('claude-opus-6')], now, checked)).toMatch(/not checked for claude-opus-5-65, claude-opus-6, see/);
+    });
+
+    it('passes over a new model nobody used in the last day', async () => {
+      expect(levelsLine([await using('claude-opus-6', { timestamp: '2026-12-24T11:30:00Z' })], now, checked)).toBeNull();
+    });
+
+    it('asks for one after three months all the same', () => {
+      expect(levelsLine([], Date.parse('2027-03-22T00:00:00Z'), checked)).toBeNull();
+      expect(levelsLine([], Date.parse('2027-03-23T00:00:00Z'), checked)).toMatch(/last checked 93 days ago/);
+    });
   });
 
   it('says how old a limit\'s figure is, and never shows one from before a reset', () => {
