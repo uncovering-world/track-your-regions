@@ -13547,6 +13547,17 @@
           },
           {
             "in": "query",
+            "name": "bbox",
+            "schema": {
+              "description": "The places with a pin in this view, `west,south,east,north`, and their count; the whole region's where absent.",
+              "type": "string",
+              "maxLength": 100,
+              "pattern": "^-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?,-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?,-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?,-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?$"
+            },
+            "description": "The places with a pin in this view, `west,south,east,north`, and their count; the whole region's where absent."
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 100,

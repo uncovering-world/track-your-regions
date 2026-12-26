@@ -6,7 +6,9 @@
 
 import { z } from 'zod/v4';
 import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
+import { parseBbox } from '../db/bboxEnvelopes.js';
 import { booleanStringSchema } from './booleanString.js';
+import { BBOX_PATTERN } from './queryPatterns.js';
 import { rowIdSchema } from './rowId.js';
 
 export const experiencesByRegionQuerySchema = z.object({
@@ -14,6 +16,11 @@ export const experiencesByRegionQuerySchema = z.object({
   // One kind's places, its count and its section, or every kind's where absent.
   kindId: rowIdSchema.optional()
     .describe('One kind\'s places, their count and its section; every kind\'s where absent.'),
+  bbox: z.string().max(100)
+    .refine(value => parseBbox(value) !== null, { message: 'bbox must be four numbers: west,south,east,north' })
+    .meta({ pattern: BBOX_PATTERN.source })
+    .optional()
+    .describe('The places with a pin in this view, `west,south,east,north`, and their count; the whole region\'s where absent.'),
   // The whole region, at most: neither surface that reads a region paginates,
   // so a ceiling below the largest region truncated the list instead of paging
   // it. The best known are taken first, so what a lower limit leaves out is

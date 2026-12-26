@@ -255,3 +255,27 @@ describe('one kind\'s list (#3410)', () => {
     expect(query + countQuery).not.toMatch(/km\.kind_id = \$/);
   });
 });
+
+describe('the places in one view (#3658)', () => {
+  const view = { regionId: 7, includeChildren: false, showRejected: false, limit: 5000, offset: 0, bbox: { west: 26, south: 45, east: 31, north: 49 } };
+
+  it('asks the box in the list, before its limit, and in its count, bound last in each', () => {
+    const { query, countQuery, params, countParams } = buildRegionQueries({ ...view, userId: 3, year: 1980, kindId: 1 });
+    expect(params).toEqual([7, 5000, 0, 3, 1980, 1, 26, 45, 31, 49]);
+    expect(countParams).toEqual([7, 1980, 1, 26, 45, 31, 49]);
+    expect(query).toContain('ST_Intersects(vp.pin, ST_MakeEnvelope($7, $8, $9, $10, 4326))');
+    expect(query.indexOf('$7, $8, $9, $10')).toBeLessThan(query.indexOf('LIMIT $2'));
+    expect(countQuery).toContain('ST_Intersects(vp.pin, ST_MakeEnvelope($4, $5, $6, $7, 4326))');
+  });
+
+  it('cuts a view over the antimeridian in two', () => {
+    const { query } = buildRegionQueries({ ...view, bbox: { west: 170, south: -20, east: -170, north: 0 } });
+    expect(query).toContain('ST_MakeEnvelope($4, $5, 180, $7, 4326)');
+    expect(query).toContain('ST_MakeEnvelope(-180, $5, $6, $7, 4326)');
+  });
+
+  it('asks no box of a whole region', () => {
+    const { query, countQuery } = buildRegionQueries({ ...view, bbox: undefined });
+    expect(query + countQuery).not.toContain('ST_MakeEnvelope');
+  });
+});

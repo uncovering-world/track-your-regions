@@ -72,12 +72,17 @@ The standard and its edition are named in the file's header comment or its `meta
   - REST API. `GET /api/experiences/by-region/:regionId/grounds` (#2786, ADR-0241) answers the
     outlines and lines of a region's places in a box at a zoom: `optional` access, the region's
     world view as its declared `scope` (404 for a hidden one, as the points read), and a
-    limiter of its own (`groundsInViewLimiter`, 120 a minute per IP), so a map's views spend none
+    limiter of its own (`groundsInViewLimiter`, 120 a minute per IP), so these views spend none
     of the public reads a region's list and cards share. It answers over the places the region's points read answers for, through
     the same composed predicates (`controllers/experience/regionPlaces.ts`), so it names nothing the
     points read does not. `bbox` and `zoom` are required and validated (four finite numbers, a whole
     zoom from 0 to 24): a missing or malformed one is a 400, never a read of every ground of the
     region, and no ground is sent with more than 800 vertices. Again deliberately not a Martin source.
+  - REST API. `GET /api/experiences/by-region/:regionId` takes an optional `bbox` (#3658), the places of
+    the region's list with a pin in that view: four finite numbers, a malformed one a 400, bound as
+    parameters. It narrows the list and never widens it: the same gates, scope and limit apply. It spends
+    the public reads (`publicReadLimiter`, 60 a minute per IP) the list does, so the map asks it only in a
+    region whose list is cut, for a view snapped outward, and again only once the map has left that view.
   - REST API. `GET /api/experiences/by-region/:regionId/locations` answers no reader the points of a place
     a curator rejected from the region. A curator whose scope covers the region, and an admin, get them,
     as their list shows the place marked (`seesRejectedIn`).

@@ -30,6 +30,7 @@ import { isNewSql, type NewBadgeReaderParam } from './experienceNewBadge.js';
 import { dangerSelectSql } from './experienceDanger.js';
 import { findsOnViewCountSql } from './siteFinds.js';
 import { shownAddressSql } from './shownAddress.js';
+import { bboxIntersectsSql, type Bbox } from '../../db/bboxEnvelopes.js';
 import { pinsShownSql, readerPositionSql } from '../../db/placePins.js';
 import { castGroupSql, leafCountSql, showsPartsSql } from '../../db/visits.js';
 import { namingLivesSql } from '../../db/lifePlaceNames.js';
@@ -172,14 +173,15 @@ export function rowColumnsSql(
  * The parameters of a region read's two statements, and the days each is read
  * as of, today's or a past year's. Identical in both branches: `regionId, limit, offset`, the
  * reader's id fourth when there is one (what `isNewSql`'s `$4` is written
- * against), then a past read's year, and the kind last where the read names
- * one; the count binds the region, and the same two after it.
+ * against), then a past read's year, the kind where the read names one, and the
+ * view last; the count binds the region, and the same three after it.
  */
-function regionQueryParams({ regionId, limit, offset, userId, year, kindId }: {
-  regionId: number; limit: number; offset: number; userId?: number; year?: number; kindId?: number;
+function regionQueryParams({ regionId, limit, offset, userId, year, kindId, bbox }: {
+  regionId: number; limit: number; offset: number; userId?: number; year?: number; kindId?: number; bbox?: Bbox;
 }): {
   params: (number | string)[]; countParams: (number | string)[];
   listDays: ReadDays; countDays: ReadDays; listKind?: string; countKind?: string;
+  listView: string; countView: string;
 } {
   const params: (number | string)[] = userId ? [regionId, limit, offset, userId] : [regionId, limit, offset];
   const countParams: (number | string)[] = [regionId];
@@ -187,11 +189,21 @@ function regionQueryParams({ regionId, limit, offset, userId, year, kindId }: {
   const bind = (value: number): [string, string] => [`$${params.push(value)}`, `$${countParams.push(value)}`];
   const [listYear, countYear] = year === undefined ? [] : bind(year);
   const [listKind, countKind] = kindId === undefined ? [] : bind(kindId);
+  const [listView, countView] = bbox === undefined ? ['', ''] : bindView(bbox, params, countParams);
   return {
-    params, countParams, listKind, countKind,
+    params, countParams, listKind, countKind, listView, countView,
     listDays: listYear === undefined ? TODAY : yearDaysSql(listYear),
     countDays: countYear === undefined ? TODAY : yearDaysSql(countYear),
   };
+}
+
+/** The places a map looking at `box` draws a pin of, asked of `e` in each statement, whose four numbers it binds. */
+function bindView(box: Bbox, ...statements: (number | string)[][]): string[] {
+  return statements.map(params => {
+    const at = params.push(box.west, box.south, box.east, box.north) - 3;
+    return ` AND EXISTS (SELECT 1 FROM ${pinsShownSql('e.id', 'vp')}
+                      WHERE ${bboxIntersectsSql('vp.pin', box, { west: at, south: at + 1, east: at + 2, north: at + 3 })})`;
+  });
 }
 
 /**
@@ -279,8 +291,10 @@ export function buildRegionQueries(opts: {
   year?: number;
   /** The one kind whose places are read, as Discover's list opens one (#3410); every kind's where absent. */
   kindId?: number;
+  /** The view whose places are read, as a map zoomed into a region too large for one list asks (#3658); the whole region's where absent. */
+  bbox?: Bbox;
 }): { query: string; countQuery: string; params: (number | string)[]; countParams: (number | string)[] } {
-  const { regionId, includeChildren, showRejected, limit, offset, userId, curateAs, year, kindId } = opts;
+  const { regionId, includeChildren, showRejected, limit, offset, userId, curateAs, year, kindId, bbox } = opts;
   // Per row, whether the caller may curate the place itself (#613): the rule
   // the server's own check applies on every write, computed here only so the
   // UI offers nothing a write would refuse. The caller is `$4` in both branches.
@@ -313,8 +327,8 @@ export function buildRegionQueries(opts: {
   // that kind alone, and all of Europe's World Heritage Sites are in their list
   // rather than those among 5,000 places of every kind (#3410).
   const {
-    params, countParams, listDays, countDays, listKind, countKind,
-  } = regionQueryParams({ regionId, limit, offset, userId, year, kindId });
+    params, countParams, listDays, countDays, listKind, countKind, listView, countView,
+  } = regionQueryParams({ regionId, limit, offset, userId, year, kindId, bbox });
   const lifecycleFilter = ` AND ${shownPlaceSql(listDays, listKind)}`;
   const countedPredicate = shownPlaceSql(countDays, countKind);
   // What puts an object in this region: a point a reader may see, as its row
@@ -350,7 +364,7 @@ export function buildRegionQueries(opts: {
         WHERE er.region_id IN (${regions})
         ${showRejected ? '' : 'AND rej.id IS NULL'}
         ${membershipFilter}
-        ${lifecycleFilter}
+        ${lifecycleFilter}${listView}
         GROUP BY e.id
       ),
       ${standingSql(listDays, showRejected, listKind)}
@@ -377,7 +391,7 @@ export function buildRegionQueries(opts: {
         ${countedPlacesSql('e')} FILTER (WHERE ${countedPredicate})::int AS total
       FROM experiences e
       WHERE ${countDays === TODAY ? placedInReaderRegionsSql(regions) : placedOnDaysInReaderRegionsSql(regions, REGION_WORLD_VIEW, countDays)}
-      ${showRejected ? '' : `AND ${notRejectedInSql(regions)}`}
+      ${showRejected ? '' : `AND ${notRejectedInSql(regions)}`}${countView}
     `;
 
   return { query, countQuery, params, countParams };
