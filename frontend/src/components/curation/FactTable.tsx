@@ -250,12 +250,14 @@ export function FactSideValue({ row, side }: { row: FactRow; side: FactSide }) {
 
 /** The two value cells of a row, each named by its column where the row stacks. */
 function ValueCells({ row, labels }: { row: FactRow; labels: FactLabels }) {
+  // An enlarged picture stands under the words of the columns it was pressed in.
+  const named = { ...row, context: { ...row.context, columns: labels } };
   return (
     <>
       {(['before', 'after'] as const).map(side => (
         <TableCell key={side} sx={{ verticalAlign: 'top', [STACKED]: STACKED_VALUE }}>
           <StackLabel>{labels[side]}</StackLabel>
-          <Box sx={{ minWidth: 0, flex: 1 }}><FactSideValue row={row} side={side} /></Box>
+          <Box sx={{ minWidth: 0, flex: 1 }}><FactSideValue row={named} side={side} /></Box>
         </TableCell>
       ))}
     </>
