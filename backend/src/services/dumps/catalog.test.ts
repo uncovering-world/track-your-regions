@@ -153,7 +153,7 @@ describe('the dump catalog', () => {
     }), 'lbwiki', '20261220');
 
     it('knows the wiki and the run of a part by its name, and lists the runs newest first', async () => {
-      expect(searchIndexPartOf(part(1, 'lbwiki'))).toEqual({ wiki: 'lbwiki', dir: '20261220' });
+      expect(searchIndexPartOf(part(1, 'lbwiki'))).toEqual({ wiki: 'lbwiki', index: 'content', dir: '20261220' });
       expect(searchIndexPartOf('enwiki-20261220-page.sql.gz')).toBeNull();
       expect(await searchIndexRuns(pages({ [`${base}/`]: '<a href="20261213/">a</a><a href="20261220/">b</a>' }))).toEqual(['20261220', '20261213']);
     });
@@ -166,6 +166,28 @@ describe('the dump catalog', () => {
       await expect(parts()).rejects.toThrow('lists no part');
       await expect(searchIndexParts(pages({}), '../enwiki', '20261220')).rejects.toThrow('Refusing');
     });
+  });
+
+  it('takes the first file of the newest run that has finished the files of Wikimedia Commons (ADR-0332)', async () => {
+    const base = 'https://dumps.wikimedia.org/other/cirrus_search_index';
+    const part = (n: string, dir = '20261220') => `commonswiki_file-${dir}-${n}.json.bz2`;
+    const row = (name: string, size: number) => `<a href="${name}">${name}</a>      20-Dec-2026 09:05   ${size}`;
+    // The run of 27 December is still being written.
+    const read = pages({
+      [`${base}/`]: '<a href="20261220/">a</a><a href="20261227/">b</a>',
+      [`${base}/20261227/index_name=commonswiki_file/`]: row(part('00000', '20261227'), 5),
+      [`${base}/20261220/index_name=commonswiki_file/`]: [row('_SUCCESS', 0), row(part('00000'), 1144533246), row(part('00001'), 9)].join('\n'),
+    });
+    const files = dumpNamed('commons-files')!;
+    expect(await files.resolve(read, noSize)).toEqual({
+      key: 'commons-files', fileName: part('00000'), url: `${base}/20261220/index_name=commonswiki_file/${part('00000')}`, date: '2026-12-20',
+      checksum: null, expectedBytes: 1144533246, compression: 'bzip2',
+    });
+    expect(files.isFileName(part('00000'))).toBe(true);
+    expect(files.isFileName(part('00132'))).toBe(false);
+    expect(files.readsAlso!(part('00132'))).toBe(true);
+    expect(files.readsAlso!('enwiki_content-20261220-00001.json.bz2')).toBe(false);
+    expect(searchIndexPartOf(part('00132'))).toEqual({ wiki: 'commonswiki', index: 'file', dir: '20261220' });
   });
 
   it("refuses an export the host split into parts rather than read one of them", async () => {

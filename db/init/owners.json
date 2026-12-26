@@ -1418,6 +1418,40 @@
    "when": "a build of the wikipedia-articles copy, as each file is read: every article's and redirect's title with its item; emptied as the edition is kept"
   },
   {
+   "table": "commons_files",
+   "writer": "services/dumps/commonsFiles/fileTables.ts",
+   "when": "a build of the commons-files copy, once every file of the index is read: one row per picture that may show a place held or a plaque, all replaced together"
+  },
+  {
+   "table": "commons_files_sought",
+   "writer": "services/dumps/commonsFiles/fileTables.ts",
+   "when": "with commons_files: one row per category, item and point the copy was looked through for"
+  },
+  {
+   "table": "commons_files_builds",
+   "writer": "services/dumps/commonsFiles/fileTables.ts",
+   "reader": "services/dumps/commonsFiles/fileTables.ts",
+   "when": "with commons_files: one row per build kept"
+  },
+  {
+   "table": "commons_files_parts",
+   "writer": "services/dumps/commonsFiles/fileTables.ts",
+   "reader": "services/dumps/commonsFiles/fileTables.ts",
+   "when": "a build of the commons-files copy: one row per file of the index, once the file is verified; emptied as the copy is kept"
+  },
+  {
+   "table": "commons_sought_staging",
+   "writer": "services/dumps/commonsFiles/fileTables.ts",
+   "reader": "services/dumps/commonsFiles/fileTables.ts",
+   "when": "a build of the commons-files copy, as it begins: what it looks for in every file; emptied as the copy is kept"
+  },
+  {
+   "table": "commons_files_staging",
+   "writer": "services/dumps/commonsFiles/fileTables.ts",
+   "reader": "services/dumps/commonsFiles/fileTables.ts",
+   "when": "a build of the commons-files copy, as each file is read: the pictures it keeps; emptied as the copy is kept"
+  },
+  {
    "table": "place_ground_marks",
    "writer": "mark_place_ground, mark_place_of_record and mark_region_ground",
    "reader": "settle_place_ground",

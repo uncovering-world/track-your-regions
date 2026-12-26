@@ -11,7 +11,8 @@
  * once, when that copy moves (`followerStale`): readership when the redirects
  * are updated, and its line says so. The OpenStreetMap layer takes the daily
  * changes past it, so it updates every that many days. A copy only an admin
- * updates, the articles about houses, has no interval to choose (ADR-0300).
+ * updates, the articles about houses or the pictures of Wikimedia Commons, has
+ * no interval to choose (ADR-0300, ADR-0332).
  */
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
