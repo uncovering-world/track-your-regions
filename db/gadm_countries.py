@@ -3,7 +3,7 @@
 No division stores a country. A country is a row of the registry (`countries`),
 and a base-layer leaf's country is an attribution under a point of view
 (`attributions`, `db/init/13-countries.sql`); this module is GADM's reading,
-the one point of view until the canon brings its own (ADR-0232 decision 5).
+the one point of view until there is a neutral one (ADR-0232 decision 5).
 
 A GADM row names its country by code: `GID_0`, the ISO 3166-1 alpha-3 code of
 every country ISO lists, and GADM's own for the rest. A leaf of a base-layer

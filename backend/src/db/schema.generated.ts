@@ -3212,7 +3212,7 @@ export const CHECK_VALUES = {
     until_span: ["decade", "century", "millennium"],
   },
   points_of_view: {
-    kind: ["canon", "party", "provider"],
+    kind: ["neutral", "party", "provider"],
   },
   record_addresses: {
     origin: ["wikidata", "osm"],
