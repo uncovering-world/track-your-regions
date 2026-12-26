@@ -1,7 +1,7 @@
 # ADR-0293: A famous person's place is found by their life, or by the house that keeps it
 
 **Date:** 2026-12-22
-**Status:** Accepted — decisions 3 and 6 narrowed by [ADR-0299](0299-an-article-about-a-house-is-read-once-for-everybody-it-names.md), decision 4 by [ADR-0300](0300-an-article-about-a-house-is-read-from-wikimedias-weekly-search-index.md), decisions 2 and 3 by [ADR-0317](0317-a-house-is-given-to-a-person-only-where-its-article-means-them-and-no-namesake.md), decision 3 by [ADR-0327](0327-a-house-tells-of-a-life-and-not-of-a-post.md)
+**Status:** Accepted — decisions 3 and 6 narrowed by [ADR-0299](0299-an-article-about-a-house-is-read-once-for-everybody-it-names.md), decision 4 by [ADR-0300](0300-an-article-about-a-house-is-read-from-wikimedias-weekly-search-index.md), decisions 2 and 3 by [ADR-0317](0317-a-house-is-given-to-a-person-only-where-its-article-means-them-and-no-namesake.md), decision 3 by [ADR-0327](0327-a-house-tells-of-a-life-and-not-of-a-post.md) and [ADR-0328](0328-a-house-of-somebody-on-no-list-has-to-draw-a-traveller-for-them.md)
 
 ---
 

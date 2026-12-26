@@ -219,6 +219,8 @@ export interface LifeHomesTally {
   namesakes: number;
   /** How many times somebody on no list was refused a house, as there for a post alone: a museum's director (ADR-0327). */
   posts: number;
+  /** Houses left out, as no list names anybody there and none of them draws a traveller (ADR-0328). */
+  undrawn: number;
   /** Houses left out because the person only studied there (ADR-0294). */
   studied: number;
   /** New places whose article the copy does not hold, left for a build of it that does. */

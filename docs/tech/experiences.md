@@ -7116,8 +7116,8 @@ calls and 0.33 US dollars. At 0.6 a surveyed place is lost, and at 0.7 a home. O
 house's own name would be cheaper to ask about and loses 4 of the 28 homes, William Morris's Kelmscott Manor among them.
 
 **Which places enter** (`chooseHomes` in `choice.ts`). A listed person, by their statement or by the
-article, is enough. Anybody else is only at a house three or more Wikipedias write about, as Bulgakov's
-flat in Moscow. Where a listed person is among them, the house is named for the listed alone: Sabarmati
+article, is enough. Anybody else is only at a house three or more Wikipedias write about and that
+draws a traveller for one of them (below), as Bulgakov's flat in Moscow. Where a listed person is among them, the house is named for the listed alone: Sabarmati
 Ashram is Gandhi's, though his family lived there too. A tomb is no such place. The membership keeps the
 code `famous-life` with the people and their list, `none` where nobody is on one, and only `world` gives the
 badge. A held house whose article went unread is left as it is, and a new one waits for the next run, as a
@@ -7148,6 +7148,15 @@ one about a governor's mansion the governor. Somebody on no list, whom only the 
 Wikidata's words say they hold an office now ("Governor of Alabama since 2017"), or where all they did was work there and
 the words do not say that they have died. A house that bears their name stays theirs: Parker Ranch. The house then goes
 to the others as it does after a namesake, and the closing line says how many times somebody was left out so.
+
+**A house where nobody is on a list has to draw a traveller for one of its people** (`withoutUndrawn` in `namesakes.ts`,
+[ADR-0328](../decisions/0328-a-house-of-somebody-on-no-list-has-to-draw-a-traveller-for-them.md)). Of somebody on no list the call about
+the acts asks two questions more: what they are known for, their own deeds or their station, wealth or family, and why a
+traveller would come, for them or for something else. The house stays, for everybody it was read for, where one person has
+both at a probability of 0.5 or more (`DRAWS_AT`, laid over the kept answers). Kelmscott Manor stays for William Morris; Woburn
+Abbey does not for the present Duke of Bedford. Where an answer that could keep the house did not come, a new one waits and a
+held one stands. A person a list named when their answer was kept, and none names now, is asked again. The closing line says
+how many houses were left out so.
 
 **What they did there** (`readHomeActs`, `services/jev/homeActsQuestion.ts`) is the markers' question asked
 in the same call: the five acts, and the first and last year among those the text
