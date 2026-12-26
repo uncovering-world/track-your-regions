@@ -194,7 +194,7 @@ export interface JudgedSite { verdict: SiteVerdict; objects: OsmObject[] }
  * the world bars are quantiles of, 12,603 sites the rule passes with a point
  * on 2026-11-02 (ADR-0179).
  *
- * The narrow classes are what carry the canon. Troy is `city-state, polis,
+ * The narrow classes are what carry the famous sites. Troy is `city-state, polis,
  * Bronze Age settlement, settlement site` and Athens is `big city, largest
  * city, metropolis, free city` — neither carries the root, and both are
  * candidates because a class of theirs is under it.

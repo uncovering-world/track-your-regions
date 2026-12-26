@@ -474,7 +474,7 @@ function checkCalibrationSources(rows: Row<CalibrationSource>[], problems: strin
  * One kind's calibration list (#1864): the file is named by a kind of place or of work
  * (#1988: a work's fame line admits the venue that shows it), each entry is one item
  * once, and each entry names reference lists the register has. The kind may be only
- * proposed: its canon is written before its first run, so that the dry run of its
+ * proposed: its calibration list is written before its first run, so that the dry run of its
  * declaration is read against it (#2254), and the report reads a live kind's list alone.
  */
 function checkCalibrationList(

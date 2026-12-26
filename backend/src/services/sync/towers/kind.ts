@@ -9,7 +9,7 @@
  * Hoằng Phúc pagoda has 37 editions a bot wrote and 2,700 readers a year — and
  * the readers' bars are what keeps it out; the third bar lets in the Asinelli
  * Tower and the Torrazzo of Cremona, read in few languages and visited by
- * everyone who comes to their towns. The kind's canon is
+ * everyone who comes to their towns. The kind's calibration list is
  * `db/catalogue-coverage/calibration/towers.jsonl`.
  *
  * The verdict, in the order `places/declaredKind.ts` reads it: what is no

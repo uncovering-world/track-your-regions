@@ -262,7 +262,7 @@ describe('the calibration lists (#1864)', () => {
     ]);
   });
 
-  it('takes a proposed kind\'s list: its canon is written before its first run, so the dry run is read against it (#2254)', () => {
+  it('takes a proposed kind\'s list: its calibration list is written before its first run, so the dry run is read against it (#2254)', () => {
     expect(problemsOf(calibrated({ markets: [top()] }))).toEqual([]);
   });
 

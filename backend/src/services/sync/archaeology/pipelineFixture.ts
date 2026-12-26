@@ -234,7 +234,7 @@ const WORLD: World = {
       articleUrl: 'https://en.wikipedia.org/wiki/Louvre',
       categories: ['Art museums and galleries in Paris'],
     },
-    // The canon the class misses: `art museum, national museum` on Wikidata,
+    // A famous museum the class misses: `art museum, national museum` on Wikidata,
     // and `Archaeological museums in London` on its article.
     Q6373: {
       label: 'British Museum', classes: [ART_MUSEUM, NATIONAL_MUSEUM, MUSEUM], sitelinks: 109,
@@ -243,7 +243,7 @@ const WORLD: World = {
       categories: ['Archaeological museums in London', 'Art museums and galleries in London'],
       inNatureCategories: true,
     },
-    // The canon the class misses *and* no find carries: `museum` on Wikidata
+    // A famous museum the class misses *and* no find carries: `museum` on Wikidata
     // at 35 sitelinks, `Archaeological museums in Tunisia` on its article, and
     // not one of its mosaics is famous enough to be a find. Nothing but the
     // walk down the categories brings it into this run at all.
@@ -291,8 +291,8 @@ const WORLD: World = {
       ],
       inNatureCategories: true,
     },
-    // The third of the canon the class misses, here for the oddity rather than
-    // for the canon: the walk finds its article and Wikidata answers about the
+    // The third famous museum the class misses, here for the oddity rather than
+    // for its fame: the walk finds its article and Wikidata answers about the
     // item without the English sitelink (this fixture's own). With no article
     // there are no categories to read, and its bare `museum` class would have
     // it refused by name for a fact nobody stated — so it is not judged at all.

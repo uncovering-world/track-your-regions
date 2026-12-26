@@ -3,7 +3,7 @@
  *
  * Wikidata types the Louvre `archaeological museum` and says nothing of the
  * kind about the British Museum, the Pergamon, the Bardo or the Museo del Oro
- * — the class tree is silent about half the canon. The category on the article
+ * — the class tree is silent about half of the famous museums. The category on the article
  * is not: `Archaeological museums in London` sits on the British Museum,
  * `Egyptological collections in Russia` on the Hermitage. That editorial line
  * is the second signal ADR-0058 decision 2 reads a museum's nature off, and

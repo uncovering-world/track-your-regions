@@ -419,7 +419,7 @@ describe('collectArchaeology', () => {
   });
 
   it('keeps a fold onto a survivor whose only signal is the category', async () => {
-    // The canon the class misses is admitted by the editorial category alone —
+    // The famous museums the class misses are admitted by the editorial category alone —
     // the British Museum, the Pergamon, the Bardo, Naples — and such a museum is
     // as good a survivor as any other. The Vatican Museums stand in for it here:
     // no archaeological class, one nature category, and the fold holds.

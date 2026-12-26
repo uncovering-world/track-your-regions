@@ -5,7 +5,7 @@
  * That file asks what a museum the run already holds is filed under, which
  * tests a candidate. It cannot produce one: a museum Wikidata types bare
  * `museum` is in no pool of archaeology classes and, holding no find the world
- * has heard of, is named by nothing at all — and half the canon is exactly
+ * has heard of, is named by nothing at all — and half of the famous museums are exactly
  * that. The Bardo (`museum`, 35 sitelinks), the Museo del Oro (`museum`, 28)
  * and the National Museum of Iraq (`national museum`, 36 — its Warka Vase is
  * typed `container` and never reaches the finds pool) are in the catalogue only

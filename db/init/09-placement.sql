@@ -188,7 +188,7 @@ COMMENT ON FUNCTION past_position_regions(integer, integer, integer) IS 'The reg
 -- square degrees or degrees, measured between pieces of the outline and of the leaf, since the Great
 -- Barrier Reef's 30,000 vertices read again for each of 2,000 pieces are most of the time a whole
 -- catalogue's outlines take; and no country a source names holds a share back (ADR-0252): Preah
--- Vihear's outline is in Si Sa Ket by the 14.8 % of it GADM's line puts there, until the canon's line
+-- Vihear's outline is in Si Sa Ket by the 14.8 % of it GADM's line puts there, until the territory set's line
 -- says otherwise.
 CREATE OR REPLACE FUNCTION place_drawn_regions(places integer[], world_view integer)
 RETURNS TABLE (experience_id integer, region_id integer, basis text)
@@ -976,7 +976,7 @@ CREATE TRIGGER trg_place_regions_record_delete
 -- base-layer world view may stand on the wrong side of a line, because its point or the provider's
 -- line is off, and a curator is asked which side it is on. Its answers store no region and no
 -- country: the place stays where its point lies, its point is corrected, or the line is reported to
--- the canon. The Darresham chapel on the Iranian bank of the Aras lies 262 m inside GADM's
+-- the political territory set's build. The Darresham chapel on the Iranian bank of the Aras lies 262 m inside GADM's
 -- Nakhchivan, and Drobeta's castrum, given by the list on a whole minute shared with Trajan's
 -- Bridge, 258 m inside Serbia; Castel Sant'Angelo, 657 m from the Vatican's wall, is not asked.
 -- Nor is a place its own line or outline places (ADR-0252 decision 1): the ask is for a place whose
@@ -987,7 +987,7 @@ CREATE TRIGGER trg_place_regions_record_delete
 -- deepest GADM's line has been found to misfile a place (the Darresham church, 375 m inside its
 -- Nakhchivan), plus 1,000 m where the point is approximate, a whole-minute cell of about 1.8 by 1.5 km
 -- or one point given for several places (pinRoughSql, backend/src/db/placePins.ts, gives why). The
--- reference model's near_border_m(). A line known to be off is the canon's to fix, never a wider
+-- reference model's near_border_m(). A line known to be off is the political territory set's to fix, never a wider
 -- reach. Declared here alone: placement keeps the leaves within the widest reach, and the ask reads
 -- the reach of each point.
 CREATE OR REPLACE FUNCTION near_border_m(approximate varchar DEFAULT NULL) RETURNS double precision
@@ -1025,7 +1025,8 @@ CREATE TABLE IF NOT EXISTS experience_border_leaves (
 COMMENT ON TABLE experience_border_leaves IS 'The leaves of the world view the border ask reads (border_ask_world_view()) near a point place its own line or outline does not place: the one its coordinate lies in (holds) and each other within near_border_m(''approximate''), with the distance in whole metres (#2999). Written by refresh_place_border_leaves(), which placement calls; read by the border ask (backend/src/controllers/experience/borderAsks.ts).';
 CREATE INDEX IF NOT EXISTS idx_experience_border_leaves_region ON experience_border_leaves USING btree (region_id);
 
--- A curator's answer to the border ask (#2999), one row per place, and the line report the canon reads:
+-- A curator's answer to the border ask (#2999), one row per place, and the line
+-- report the builds of the political territory set and the travel canon read (#3045):
 -- stands, the place is where its point lies; moved, the curator corrected its point, which the row
 -- holds; line, the provider's line is drawn off here, and the place is in side_region_id while its
 -- point lies in region_id, the leaf whose line is off. The row stores no region a place is placed in:
@@ -1051,7 +1052,7 @@ CREATE TABLE IF NOT EXISTS experience_border_answers (
         CHECK ((answer = 'line') = (side_region_id IS NOT NULL) AND (answer <> 'line' OR region_id IS NOT NULL)),
     CONSTRAINT experience_border_answers_side_check CHECK (side_region_id IS DISTINCT FROM region_id)
 );
-COMMENT ON TABLE experience_border_answers IS 'A curator''s answer to the border ask, and the line report the canon reads (#2999): stands, moved (its point corrected) or line (the line is drawn off: the place is in side_region_id, its point lies in region_id). Stores no placement. Closes the ask while the place stands on location and its experience_border_leaves rows equal leaves. Written by backend/src/db/borderAnswerWriter.ts; read by backend/src/controllers/experience/borderAsks.ts and the canon queue.';
+COMMENT ON TABLE experience_border_answers IS 'A curator''s answer to the border ask, and the line report the builds of the political territory set and the travel canon read (#2999, #3045): stands, moved (its point corrected) or line (the line is drawn off: the place is in side_region_id, its point lies in region_id). Stores no placement. Closes the ask while the place stands on location and its experience_border_leaves rows equal leaves. Written by backend/src/db/borderAnswerWriter.ts; read by backend/src/controllers/experience/borderAsks.ts and those two builds.';
 CREATE INDEX IF NOT EXISTS idx_experience_border_answers_line ON experience_border_answers USING btree (region_id) WHERE answer = 'line';
 
 -- Class (c): the leaves near the point places `places` (NULL: every place) in the world view

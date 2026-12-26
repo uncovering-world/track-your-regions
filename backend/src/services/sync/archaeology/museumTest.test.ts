@@ -60,7 +60,7 @@ describe('museumNature', () => {
   });
   it('a natural history museum the category alone calls archaeological is not vetoed either', () => {
     // The class is one signal of the nature and the category is the other, and
-    // either answers the veto: the class misses the canon, so a row Wikipedia
+    // either answers the veto: the class misses the famous museums, so a row Wikipedia
     // files under `Archaeological museums in …` is a museum of both on that
     // signal alone.
     expect(museumNature({ qid: 'Q688704', classes: [NAT_HIST], categories: ['Archaeological museums in Austria'], ...at(48.2, 16.36) }, trees)).toEqual({ nature: 'archaeological', why: 'category: Archaeological museums in Austria' });

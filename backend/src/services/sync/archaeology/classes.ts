@@ -85,7 +85,7 @@ export type ArchaeologyType = PlaceTypeOf<'archaeology'>;
  * never the whole door. It is right about the Louvre, which Wikidata types `art museum, national museum,
  * archaeological museum` (169 sitelinks) — a museum can be two kinds at once,
  * and what Art Museums makes of the same row is not this kind's business. It
- * is silent about the canon, though: the British Museum is `art museum,
+ * is silent about the famous museums, though: the British Museum is `art museum,
  * national museum` (109) with no archaeological class at all, the Pergamon
  * Museum `art museum, museum` (61), the Neues Museum `museum, museum building`
  * (47), the National Museum of Iraq `national museum` (36), the Bardo `museum`
@@ -280,7 +280,7 @@ export const KEPT_IN_ITS_MUSEUM_BEFORE_YEAR = 1500;
  * Wikidata files `mummy` (Q43616) under both (checked 2026-09-15), and live
  * run 128, which walked all eight, withdrew the Gebelein predynastic mummies
  * from the British Museum and Clonycavan Man from the National Museum of
- * Ireland — the canon of what a traveller enters those rooms to see. Sue is
+ * Ireland — the best known of what a traveller enters those rooms to see. Sue is
  * typed `skeleton` and `individual animal` directly, and Lucy `individual
  * animal`, so the flat match is what the veto was measured on.
  */

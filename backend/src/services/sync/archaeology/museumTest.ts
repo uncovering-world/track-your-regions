@@ -12,7 +12,7 @@
  * museum that already passed that door across the line.
  *
  * Two signals rather than one because neither is whole on its own. The class
- * misses the canon (the British Museum is `art museum, national museum`, the
+ * misses the famous museums (the British Museum is `art museum, national museum`, the
  * Pergamon `art museum, museum`, the Bardo just `museum`); the category is
  * editorial and sits on rows Wikidata never typed. Read together they name
  * every museum the survey of 2026-09-13 expected, and one it did not: Museum
@@ -124,8 +124,8 @@ function artMuseumBy(facts: MuseumFacts, mapped: readonly string[]): string | un
  * both and enters — held or not, that is the verdict's question, not this one.
  * So the natural-history mark is set *after* the signals of the nature — the
  * category, the class and the map — have been read, and only when none
- * answered: any one is enough, because the class misses the canon, the
- * category is where half of it is named, and the map names some of the rest.
+ * answered: any one is enough, because the class misses the famous museums, the
+ * category is where half of them are named, and the map names some of the rest.
  *
  * The park veto reads the whole park tree, not the one root class.
  * `buildArchaeologyTrees` already took that tree out of the museum set, which

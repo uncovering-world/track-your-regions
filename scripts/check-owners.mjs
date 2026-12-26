@@ -42,7 +42,7 @@ const IDENTIFIER = /^[a-z_][a-z0-9_]*$/;
  * a row of a local register (DEC-, FUT-, NOW-, PRD-), a review's or a ruling's id (letters and a
  * number, a hyphen, more: S9-01, R5-2c1), a case or requirement label (a letter or two and a number:
  * X13, M05), a decision cited by its local row (choice 1), and a local working document. A text
- * cites ADRs (ADR-0nnn), issues (#nnn), the canon's decisions, rules and checks (D0nn, R0nn, V0nn),
+ * cites ADRs (ADR-0nnn), issues (#nnn), the extraction project's decisions, rules and checks (D0nn, R0nn, V0nn),
  * Wikidata's properties and items (P17, Q217), GADM's codes of disputed areas (Z01) and a few
  * names that look like labels (PG18, MD5).
  */

@@ -7,7 +7,7 @@
  * (`places/worldBars.ts`). The third bar — readers where a guide marks the
  * place — matters most here: guides often name the monument on a square
  * rather than the square, and an expressway can be read as much as a street a
- * traveller crosses a city for. The kind's canon is
+ * traveller crosses a city for. The kind's calibration list is
  * `db/catalogue-coverage/calibration/squares-and-streets.jsonl`.
  *
  * Its surroundings tier reads one test no other kind reads: the cafés,

@@ -117,7 +117,7 @@ data/matching-dumps/
 data/sync-fixtures/
 data/dumps/
 
-# Canon sync cache and CV model artifacts, both downloaded/written at runtime.
+# The sync cache and CV model artifacts, both downloaded/written at runtime.
 # Also catches the cache landing here when the backend runs with cwd=backend/.
 backend/data/
 

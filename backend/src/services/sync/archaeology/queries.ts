@@ -254,7 +254,7 @@ export async function fetchFindFacts(
  * classes are asked in batches, each taken whole.
  *
  * The class is only one of the signals this kind's door reads (the category
- * and the map are the others), and it is silent about most of the canon — the
+ * and the map are the others), and it is silent about most of the famous museums — the
  * British Museum carries no archaeological class at all. What the other
  * signals admit is the pipeline's business: the
  * museums the finds name are looked up beside this pool, and the categories are

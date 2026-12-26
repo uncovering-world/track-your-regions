@@ -329,7 +329,7 @@ describe('the three answers', () => {
     expect(answered).toMatchObject({ experienceId: PLACE.darresham, answer: 'line' });
     expect(await placedIn(PLACE.darresham)).toEqual(['Nakhchivan']);
     expect(await card(PLACE.darresham)).toBeUndefined();
-    // The line report the canon reads: the leaf it is in and the leaf whose line is off.
+    // The line report the builds of the political territory set and the travel canon read: the leaf it is in and the leaf whose line is off.
     const report = await pool.query(
       'SELECT answer, region_id, side_region_id FROM experience_border_answers WHERE experience_id = $1', [PLACE.darresham],
     );

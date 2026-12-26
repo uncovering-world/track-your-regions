@@ -242,7 +242,7 @@ export const SITE_CLASSES: Record<string, string> = {
  * which no subclass chain on Wikidata puts under it (#2146). Thailand's Fine
  * Arts Department designates its restored ancient cities *historical parks*,
  * and Wikidata files that class under `protected area`: Ayutthaya and
- * Sukhothai, which the travel canon names, carry it and no site class. Read off
+ * Sukhothai, which the calibration list names, carry it and no site class. Read off
  * the local subset on 2026-11-08, the class has ten instances with a point,
  * eight of them carried by no site class: Ayutthaya, Sukhothai, Si Satchanalai,
  * Kamphaeng Phet, Si Thep, Phu Phra Bat, Mueang Sing and Phra Nakhon Khiri. The
@@ -307,7 +307,7 @@ export const SITE_KILL_UNLESS_SITE: Record<string, string> = {
  * Valley of the Kings by its ruin object, M'zab by World Heritage 188, Timna by
  * neither) — a `valley` kill would cost a site and buy nothing. `island`,
  * `cave`, `hill` and `oasis` are not on this list at all: a cave with
- * prehistoric art is this kind's canon.
+ * prehistoric art is what this kind is for.
  *
  * The direct site class is deliberately *not* a rescue here, where it is one
  * for `lost city`: Lake Bled carries it, and the whole point is that the item

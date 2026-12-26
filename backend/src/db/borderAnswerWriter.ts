@@ -4,8 +4,8 @@
  * region the place is placed in (ADR-0252): it records which answer was given,
  * on which point, with the leaves near that point as placement found them
  * (`borderLeavesNowSql`), so the ask comes back when the point or the line
- * moves. A `line` row is the line report the canon reads: the leaf the place
- * is in (`sideRegionId`) and the leaf whose line is off (`regionId`), where its
+ * moves. A `line` row is the line report the builds of the political territory set and the travel canon read:
+ * the leaf the place is in (`sideRegionId`) and the leaf whose line is off (`regionId`), where its
  * point lies.
  */
 
