@@ -139,6 +139,9 @@ export const queryKeys = {
     byRegion: (regionId: Id, year: number | null = null) =>
       (year === null ? ['experiences', 'by-region', regionId, 'list'] as const
         : ['experiences', 'by-region', regionId, 'list', year] as const),
+    /** One kind's list in a region alone, read for a card the region's own list ends before. */
+    byRegionInKind: (regionId: Id, kindId: Id, year: number | null = null) =>
+      ['experiences', 'by-region', regionId, 'list-in-kind', kindId, year] as const,
     /** What a crowded city leaves out of a region's list, one kind's or every kind's (`null`), under the list's prefix so a write that refetches the list refetches it (#2201). */
     tail: (regionId: Id, kindId: Id, includeChildren = false) =>
       ['experiences', 'by-region', regionId, 'tail', kindId, includeChildren ? 'with-children' : 'alone'] as const,
