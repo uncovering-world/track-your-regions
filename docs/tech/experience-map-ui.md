@@ -305,9 +305,11 @@ Overview zoom shows a heatmap rather than clustered counts. It replaces clusteri
 
 Three paint properties carry the design, and each is set against a specific failure:
 
-- `heatmap-radius` is **flat** (16px). It is in screen pixels, so zooming in spreads the points across more of the screen while the blur stays the same size — which is what makes a blob resolve into the structure inside it. Growing it with zoom cancels exactly that.
-- `heatmap-intensity` **rises with zoom, from well below 1**. Because the radius is fixed, each zoom level covers roughly a quarter as many points and density falls about fourfold per level — flat intensity made the layer fade out on the way in. The overview value is held low for the opposite reason: at 1 a single lone point peaked near the top of the ramp on its own, so a one-site town read the same as Rome and the continent came out a single blob. Saturated density cannot be separated by any palette, because every such pixel asks the ramp for the same value.
-- `heatmap-color` is **one blue** whose lightness runs the whole way ([ADR-0314](../decisions/0314-a-travellers-screen-is-the-map-and-one-still-panel-and-green-says-only-i-was-here.md) decision 4), so it says "much more here than there" and not only "something is here", and the green of a visited region reads beside it. On the dark ground the ramp is turned over, since there the light end is the strong one: `onGround(layer, mode)` in `layers.ts` gives a heat layer the ramp of its theme and hands every other layer back as it is.
+- `heatmap-color` is **six steps with an edge between them** (`HEAT_STEPS`), as an atlas prints how many people live where, in madder, from sand to a deep red on the light ground and from a dim olive to amber on the dark one ([ADR-0333](../decisions/0333-the-heat-is-stepped-and-madder.md)). A step starts at 0.8, 2, 4, 8, 16 and 32 places standing on one spot, each about twice the one before, so a lone chapel, a town and Rome stand on different steps. `onGround(layer, mode)` in `layers.ts` gives a heat layer the steps of its theme and hands every other layer back as it is.
+- `heatmap-intensity` makes a step mean what it says from zoom 3.6 on: at that value 32 places on one spot fill the last step. Farther out it is thinned by the ground a pixel holds, four times as much a level, or a whole continent stands on the last step. How far goes by how many places the heat holds (`placesInHeat`): up to 1,250 of them each counts in full at every zoom, or the world's art museums, a hundred of them, would leave an empty map.
+- `heatmap-radius` grows with zoom, but slower than the ground does (10 px at zoom 1, 21 at 3.6, 33 at 5), so a spot still splits into what it is made of on the way in.
+
+**What the heat counts** is a source of its own (`SOURCE_HEAT`, `heatFeatures`). Every place weighs one, and each of its pins its share: counted by its towers, the Roman frontier on the Rhine was the densest spot of Europe. A place of a region too large for one list has its points and no row (§ The region's list), and it counts too while the reader has narrowed nothing; once they have, nobody knows whether it passes, and only the places with a row are counted. A part of a listed site that is such a place past the cut counts as itself and not in the site's share, as it does once its row is here. In a region whose list is whole, a place without a row is one the list leaves out on purpose, and it does not count.
 
 The handover is a cross-fade, not a threshold. `minzoom` cannot express one — MapLibre applies no fade to circle or symbol layers at a zoom bound, so markers bound to `HEATMAP_MAX_ZOOM` appeared at exactly z5 while the heat had already ramped to nothing just below it, leaving a band around z4.9 with faint heat and no markers. Both now span `MARKER_FADE_START` → `HEATMAP_MAX_ZOOM` and ramp opacity across it in opposite directions.
 
@@ -397,15 +399,9 @@ heatmap's radius and palette, the marker's size, and the
 cross-fade between them at `MARKER_FADE_START` → `HEATMAP_MAX_ZOOM`. Two point layers on one
 map that disagreed about any of those would read as two different things being shown.
 
-**One number is not shared, and could not be.** `heatmap-intensity` scales density before
-the colour ramp reads it, and the two layers look at different amounts of world: a region's
-map is zoomed to that region, and this one holds the whole catalogue on one screen. At the
-region layer's overview value Europe came out a single flat amber mass from Ireland to the
-Caucasus — the saturation the note beside that property warns of, arrived at from the other
-direction. The world layer's overview is driven softer by the factor the density is over by,
-and climbs back to meet the region layer's value where the markers fade in. That factor grows
-with the catalogue: twenty at 8 842 places in September 2026, and fifty at 21 081 in December,
-when the same values drew western Europe as one mass again (#3100).
+The heat's intensity is shared with the rest. It is thinned with the zoom, and the farther
+out the more by how many places the heat holds, so a whole catalogue at zoom 2 and a region
+at zoom 4 stand on the same steps, and a kind of a hundred places is still seen.
 
 **An answer is drawn through the layers its own shape supports**, not through the
 ones the current question would ask for, and that is the component's central
@@ -453,7 +449,7 @@ cells that hold a place, not the number of places, and where the cells of a tent
 of a degree would pass 20 000 it takes the next coarser grid (a quarter, a half,
 one degree), so it stays a picture of the whole world. A tenth of a degree is 1.6
 screen pixels at zoom 4.5, where the heat hands over to the pins, against the
-heat's 16 px kernel, and a place alone in its cell keeps its own coordinate. Its
+heat's kernel of some 28 px, and a place alone in its cell keeps its own coordinate. Its
 work stays bounded too: past 250 000 pins read it says `truncated`, and the map
 still draws it as heat, which is its only drawing.
 
