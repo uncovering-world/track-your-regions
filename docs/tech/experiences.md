@@ -7189,7 +7189,9 @@ cost, or that Jev was asked nothing. The first preview, over the whole copy, mad
 reading takes two runs or three.
 
 **What is written** (`service.ts`). *Commemorates* names the people, `via` `life-house`, each `read_from`
-`article` or `statement`. The name, the point, the picture and the article come from the subset, as any
+`article` or `statement`. The id of an early Wikidata statement begins with a small `q`; every source's is
+written with the capital the table holds (`withStatementIds` in `upsertParamsTidy.ts`), and one of no such shape fails the
+place in a preview as in the run. The name, the point, the picture and the article come from the subset, as any
 Wikidata place's do; a house with no English label is called by its article's title. A house another kind
 holds already is the same place with one more membership: it keeps its name, its facts and its visits, and
 in this kind it is shown by what happened there. Each person, on a list or not, has who they were and their

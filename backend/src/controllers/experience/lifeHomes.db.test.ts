@@ -320,6 +320,13 @@ describe("a run of famous people's houses (ADR-0293)", () => {
     expect((await card(await placeOf(SCHOOL_MUSEUM))).commemorates).toMatchObject([{ qid: GAGARIN, acts: ['studied'] }]);
   });
 
+  it('counts in a dry run the house the run could not write', async () => {
+    vi.mocked(buildingsOfLives).mockResolvedValue(new Map([[STATION, [{ person: GAGARIN, act: 'worked', statement: 'no id' }]]]));
+    expect(await runHomes({ dryRun: true }, 'partial')).toContain(', 1 errors');
+    expect(await runHomes({}, 'partial')).toContain(', 1 errors');
+    expect(Object.keys(await kindHolds())).not.toContain(STATION);
+  });
+
   it('asks nothing it has asked and changes nothing the second time', async () => {
     await runHomes();
     const asked = [askJevChoice, askJevChoices].map(ask => vi.mocked(ask).mock.calls.length);
@@ -336,8 +343,8 @@ describe("a run of famous people's houses (ADR-0293)", () => {
     expect((await pool.query('SELECT count(*)::int AS kept FROM life_home_readings')).rows[0].kept).toBe(5);
   });
 
-  it('admits a house by the person\'s own statement where its article says nothing', async () => {
-    vi.mocked(buildingsOfLives).mockResolvedValue(new Map([[STATION, [{ person: GAGARIN, act: 'worked', statement: 'Q7327$1' }]]]));
+  it('admits a house by the person\'s own statement where its article says nothing, an early statement too', async () => {
+    vi.mocked(buildingsOfLives).mockResolvedValue(new Map([[STATION, [{ person: GAGARIN, act: 'worked', statement: 'q7327$1' }]]]));
     await runHomes();
     const { commemorates } = await card(await placeOf(STATION));
     expect(commemorates).toMatchObject([{ qid: GAGARIN, acts: ['worked'] }]);
