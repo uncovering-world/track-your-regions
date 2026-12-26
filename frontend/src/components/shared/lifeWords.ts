@@ -6,7 +6,7 @@
  * `before` it and `after` it. Where a place is shown by itself and has a name of
  * its own, the line under the name says whose life it was part of; where its name
  * already says so, the line says who they were and when (`subtitleOf`).
- * In a list by the person a row opens with the address and says neither the name nor who they were (`wordsUnderPerson`).
+ * In a list by the person a row opens with the house's name, or else its address, and says neither the person's name nor who they were (`wordsUnderPerson`).
  */
 
 import { actWords, isMadeOfLives, LIFE_ACTS, lifePlaceName, SPENT_TIME, subjectLineParts, type LifeAct, type SubjectLinePart } from '@tyr/shared/commemorates';
@@ -160,12 +160,11 @@ interface WordsUnderPerson {
 
 /**
  * What a place's row says under the person whose list of places it is in
- * (#3462). It opens with the address, which tells one of their places from
- * another, and the second line says what they did there and when, "Lived here,
- * 1893–1894", and with no act read "Spent time here". A place with no address
- * opens with that. The person is named above it and never again. The second line
- * holds the place's own name and its subtitle too, where it has them: "Smolny
- * Institute · Lived here, 1917–1918". A name the address says already is not repeated.
+ * (#3462). It opens with the house's own name, or else with its address: either
+ * tells one of their places from another. The second line says what they did
+ * there and when, "Lived here, 1893–1894", and with no act read "Spent time
+ * here", then the address of a named house and the subtitle. A place with
+ * neither opens with what they did. The person is named above it and never again.
  */
 export function wordsUnderPerson(qid: string, place: Pick<Experience, 'name' | 'subtitle' | 'marked_lives' | 'address'>): WordsUnderPerson {
   const life = place.marked_lives?.find(person => person.qid === qid);
@@ -176,9 +175,21 @@ export function wordsUnderPerson(qid: string, place: Pick<Experience, 'name' | '
   const ownName = isMadeOfLives(place.name) ? null : place.name;
   const subtitle = place.subtitle?.trim();
   const address = addressText(place.address);
-  if (address === null) return { title: deed, line: [ownName, subtitle].filter(Boolean).join(', ') || null, name };
-  const repeated = ownName !== null && address.toLowerCase().includes(ownName.toLowerCase());
-  return { title: address, line: [repeated ? null : ownName, deed, subtitle].filter(Boolean).join(' · '), name: `${name}, ${address}` };
+  if (ownName !== null) {
+    return { title: ownName, line: [deed, addressBeside(ownName, address), subtitle].filter(Boolean).join(' · '), name: `${name}, ${ownName}` };
+  }
+  if (address === null) return { title: deed, line: subtitle || null, name };
+  return { title: address, line: [deed, subtitle].filter(Boolean).join(' · '), name: `${name}, ${address}` };
+}
+
+/** The address beside the house's own name, without what the name says already: "Moyka Embankment 12" of "Volkonsky House, Moyka Embankment 12". */
+function addressBeside(ownName: string, address: string | null): string | null {
+  if (address === null) return null;
+  // Between commas, so that a name with number 90 does not say number 9.
+  if (`, ${ownName}, `.toLowerCase().includes(`, ${address}, `.toLowerCase())) return null;
+  // Lower case may be longer than what it is made of, "İ" for one, so the start is cut off first.
+  const start = address.slice(0, ownName.length + 2);
+  return start.toLowerCase() === `${ownName}, `.toLowerCase() ? address.slice(start.length) : address;
 }
 
 interface ListedLife {
