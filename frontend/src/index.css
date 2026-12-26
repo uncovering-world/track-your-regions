@@ -9,7 +9,9 @@ html, body, #root {
 }
 
 body {
-  font-family: 'Overpass', 'Helvetica', 'Arial', sans-serif;
+  font-family: 'Alegreya Sans', 'Helvetica', 'Arial', sans-serif;
+  /* No weight or slant is drawn that has no file: the browser's own is a smear. */
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

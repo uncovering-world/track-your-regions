@@ -380,7 +380,7 @@ export function changesetNote(log: SyncLog) {
 function Tile({ value, label, bg }: { value: number; label: string; bg: string }) {
   return (
     <Box sx={{ p: 2, bgcolor: bg, borderRadius: 1 }}>
-      <Typography variant="h4">{value.toLocaleString()}</Typography>
+      <Typography variant="h6" component="div" sx={{ fontSize: '2rem', lineHeight: 1.2 }}>{value.toLocaleString()}</Typography>
       <Typography variant="body2" color="text.secondary">{label}</Typography>
     </Box>
   );

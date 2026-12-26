@@ -390,7 +390,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0310](0310-an-account-exists-only-once-its-address-is-proven.md) | An account exists only once its address is proven | Accepted | 2026-12-24 |
 | [0312](0312-a-places-address-is-one-line-shown-as-the-order-of-its-sources-gives-it.md) | A place's address is one line, shown as the order of its sources gives it | Accepted | 2026-12-24 |
 | [0313](0313-a-famous-persons-portrait-is-their-picture-in-wikidata-held-once-for-all-their-places.md) | A famous person's portrait is their picture in Wikidata, held once for all their places | Accepted — decision 5, and what decision 3 says of taking a portrait away, narrowed by [0316](0316-a-curator-chooses-a-persons-portrait-for-all-their-places-and-no-run-changes-it.md) | 2026-12-24 |
-| [0314](0314-a-travellers-screen-is-the-map-and-one-still-panel-and-green-says-only-i-was-here.md) | A traveller's screen is the map and one still panel, and green says only "I was here" | Accepted | 2026-12-24 |
+| [0314](0314-a-travellers-screen-is-the-map-and-one-still-panel-and-green-says-only-i-was-here.md) | A traveller's screen is the map and one still panel, and green says only "I was here" | Accepted — decision 7 replaced by [0324](0324-the-interface-is-set-in-alegreya-sans-and-titles-in-charis.md) | 2026-12-24 |
 | [0316](0316-a-curator-chooses-a-persons-portrait-for-all-their-places-and-no-run-changes-it.md) | A curator chooses a person's portrait for all their places, and no run changes it | Accepted | 2026-12-24 |
 | [0317](0317-a-house-is-given-to-a-person-only-where-its-article-means-them-and-no-namesake.md) | A house is given to a person only where its article means them and no namesake | Accepted | 2026-12-24 |
 | [0318](0318-a-place-of-worships-type-follows-its-rule-without-a-curator.md) | A place of worship's type follows its rule without a curator | Accepted | 2026-12-24 |
@@ -398,6 +398,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0320](0320-a-maker-held-by-attribution-is-marked-and-the-mark-asks-no-curator.md) | A maker held by attribution is marked, and the mark asks no curator | Accepted | 2026-12-24 |
 | [0322](0322-when-a-part-of-an-extended-site-joined-is-worked-out-by-the-run.md) | When a part of an extended World Heritage site joined is worked out by the run | Accepted | 2026-12-24 |
 | [0323](0323-a-world-view-whose-regions-changed-is-placed-again-once-its-outlines-stand.md) | A world view whose regions changed is placed again once its outlines stand | Accepted | 2026-12-24 |
+| [0324](0324-the-interface-is-set-in-alegreya-sans-and-titles-in-charis.md) | The interface is set in Alegreya Sans, and titles in Charis | Accepted | 2026-12-24 |
 | [0325](0325-an-outline-is-judged-just-before-the-next-one-replaces-it.md) | An outline is judged just before the next one replaces it | Accepted — decision 2 narrowed by [0326](0326-the-coarsest-outline-is-made-at-25-km.md) | 2026-12-25 |
 | [0326](0326-the-coarsest-outline-is-made-at-25-km.md) | The coarsest outline is made at 25 km | Accepted | 2026-12-25 |
 | [0327](0327-a-house-tells-of-a-life-and-not-of-a-post.md) | A house tells of a life, and not of a post | Accepted | 2026-12-26 |

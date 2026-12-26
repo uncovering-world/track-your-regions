@@ -571,7 +571,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
           color: rgba(0,0,0,0.87);
           padding: 6px 10px;
           font-size: 12px;
-          font-family: "Overpass", sans-serif;
+          font-family: "Alegreya Sans", sans-serif;
           border-radius: 6px;
           box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         }
