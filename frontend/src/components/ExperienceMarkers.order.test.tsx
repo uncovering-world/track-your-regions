@@ -78,7 +78,7 @@ describe('the order Map mode mounts its sources in', () => {
   it('puts the extent first, so every pin and badge paints over it', () => {
     const { sources } = draw();
     expect(sources[0]).toBe('exp-extent');
-    expect(sources).toEqual(['exp-extent', 'exp-ground', 'exp-markers', 'exp-highlight', 'exp-hover']);
+    expect(sources).toEqual(['exp-extent', 'exp-ground', 'exp-heat', 'exp-markers', 'exp-highlight', 'exp-hover']);
   });
 
   it('puts an area\'s outline and a line under every pin, so a place on a square\'s edge keeps its pin (#2652)', () => {

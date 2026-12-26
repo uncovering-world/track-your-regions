@@ -41,7 +41,7 @@ import {
   worldLayersFor, worldSplitIconFor,
   worldHoverGlowLayer, worldHoverRingLayer,
 } from './experienceMarkers/worldPointLayers';
-import { EMPTY_FC, onGround } from './experienceMarkers/layers';
+import { EMPTY_FC, onGround, placesInHeat } from './experienceMarkers/layers';
 import { addSplitPinImages } from './experienceMarkers/scene';
 import {
   queryForView, sameQuestion, type ViewportBounds,
@@ -214,6 +214,8 @@ export function WorldExperiencePoints({ kindId, kindNameOf }: WorldExperiencePoi
     }
   }, [queryClient, go, isCustomWorldView, selectedWorldView?.id]);
 
+  const places = useMemo(() => placesInHeat(collection), [collection]);
+
   useWorldPointInteractions({
     mapRef, queryClient, kindNameOf, setHoverPreview, setHoverData, openPoint,
   });
@@ -245,7 +247,7 @@ export function WorldExperiencePoints({ kindId, kindNameOf }: WorldExperiencePoi
   return (
     <>
       <Source id={SOURCE_WORLD_POINTS} type="geojson" data={collection}>
-        {worldLayersFor(answer).map(layer => <Layer key={layer.id} {...onGround(layer, mode)} />)}
+        {worldLayersFor(answer).map(layer => <Layer key={layer.id} {...onGround(layer, mode, places)} />)}
       </Source>
 
       <Source id={SOURCE_WORLD_HOVER} type="geojson" data={hoverDataRef.current}>

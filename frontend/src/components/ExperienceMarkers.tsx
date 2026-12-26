@@ -3,7 +3,7 @@
  *
  * Uses react-map-gl's declarative <Source> and <Layer> components.
  *
- * 5 GeoJSON sources:
+ * 6 GeoJSON sources:
  *   exp-extent    — the outline of the place the reader is hovering or has
  *                   selected, where the catalogue holds one (an archaeology
  *                   site's, from OpenStreetMap); painted under the markers
@@ -14,8 +14,9 @@
  *   exp-markers   — a marker per in-region place, one for a point two listed
  *                   objects show, or one at a place's own coordinate while the
  *                   batch holds none of its points (never for an object made of
- *                   parts); drives the heatmap below HEATMAP_MAX_ZOOM and
- *                   individual markers from it
+ *                   parts); drawn from HEATMAP_MAX_ZOOM
+ *   exp-heat      — the same places and those a cut list has no row for, each
+ *                   weighing one; the heat below HEATMAP_MAX_ZOOM (`heatFeatures`)
  *   exp-highlight  — what the selected experience *shows* (`shownPlacesFor()`):
  *                   its in-region places, all of them when none is in region, or
  *                   its own point when none has loaded (red dots)
@@ -49,10 +50,11 @@ import { ownPoint } from '../utils/placePosition';
 import {
   SOURCE_MARKERS, SOURCE_HIGHLIGHT, SOURCE_HOVER, SOURCE_EXTENT,
   EMPTY_FC, buildPointHoverData, buildPointsHoverData,
-  heatmapLayer, markerLayer, markerSplitLayer,
+  heatmapLayer, markerLayer, markerSplitLayer, SOURCE_HEAT,
   hoverGlowLayer, hoverRingLayer, highlightRingLayer, highlightPointLayer,
-  extentFillLayer, extentLineLayer, onGround,
+  extentFillLayer, extentLineLayer, onGround, placesInHeat,
 } from './experienceMarkers/layers';
+import { heatFeatures } from './experienceMarkers/heatFeatures';
 import { addSplitPinImages, buildHighlightData, buildMarkerFeatures, groundPinPlace } from './experienceMarkers/scene';
 import { useMarkerInteractions } from './experienceMarkers/useMarkerInteractions';
 import { useExtentLayer } from './experienceMarkers/useExtentLayer';
@@ -228,6 +230,17 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     () => buildExperienceMarkers(drawnPlaces, locationsByExperience, placeFilter.kindId, kindNarrowings, groundsByExperience),
     [drawnPlaces, locationsByExperience, placeFilter.kindId, kindNarrowings, groundsByExperience],
   );
+
+  // Famous people kept to those known worldwide, as the list opens, is no narrowing here: of the 4,887
+  // places Europe's list had no row for, 702 were people's (2026-12-26), too few to move a step of the heat.
+  const narrowed = placeFilter.kindId !== null || [...kindNarrowings.values()].some(({ type }) => type !== null)
+    || placeFilter.notSeen || placeFilter.onlyNew || placeFilter.name.trim() !== '';
+  const heatGeoJson = useMemo(
+    () => heatFeatures({ markers, points: regionPoints, hasRow: id => getExperienceById(id) !== undefined, restCounts: !narrowed }),
+    [markers, regionPoints, getExperienceById, narrowed],
+  );
+
+  const heatPlaces = useMemo(() => placesInHeat(heatGeoJson), [heatGeoJson]);
 
   // An area or a line standing on its own outline or line, drawn as it from
   // its zoom, under the rule its pin is drawn by (#2652). The selected place
@@ -548,13 +561,17 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
           the outline answers for itself. */}
       <GroundChooser map={mapRef?.getMap()} open={openGround} choose={chooseGround} />
 
-      {/* Main markers source — heatmap below the threshold, markers above it */}
+      {/* The heat below the threshold, the markers above it. Points of its own:
+          it counts a place once and also those the list has no row for. */}
+      <Source id={SOURCE_HEAT} type="geojson" data={heatGeoJson}>
+        <Layer {...onGround(heatmapLayer, mode, heatPlaces)} />
+      </Source>
+
       <Source
         id={SOURCE_MARKERS}
         type="geojson"
         data={markersGeoJson}
       >
-        <Layer {...onGround(heatmapLayer, mode)} />
         <Layer {...markerLayer} />
         <Layer {...markerSplitLayer} />
       </Source>
