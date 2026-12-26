@@ -22,7 +22,7 @@ Whoever reads your message in the chat has not followed the work. They come to i
 - **Let each message stand on its own.** Do not lean on a word or a list from an earlier one.
 - **Keep it short**: the result first, then what you need from them, which is one question with your own answer to it. Say so when you need nothing.
 
-This is about the chat with a person. Messages between sessions, issues, commits and documents are exact and carry their numbers. How a decision is put to the maintainer: `docs/tech/work-tracking.md` § How it is explained.
+This is about the chat with a person. A new issue and a pull request open with a part written the same way, and hold everything exact in a folded part below it (`docs/tech/work-tracking.md` § How an issue is written, `docs/tech/development-guide.md` § The description of a pull request). Messages between sessions, commits and documents are exact and carry their numbers. How a decision is put to the maintainer: `docs/tech/work-tracking.md` § How it is explained.
 
 ## Commands
 
@@ -67,7 +67,7 @@ Every open issue is on the org project board (https://github.com/orgs/uncovering
 - **Picking work**: `/issues`. Never an Epic (`/feature <number>` decomposes it first) and never a blocked issue. Move the issue to 🏗 In progress when starting, 👀 In review when the PR opens, ⏳ Waiting when what is left waits on something that is not ours.
 - **Queues** (ADR-0114, `/queue`): a session works one queue, starting with `/queue resume <n>`, and takes its next item from it, never from `/issues`. It works autonomously: it builds each item, opens and babysits the pull request and merges it itself once `/pr-create` § 8 *Done* holds, with at most two of the queue's pull requests open (ADR-0223); the maintainer has sanctioned those merges. The dev stack's keeper is a session that holds no queue (Syncer, started with `/syncer`): a pull, a migration, a panel run, a perf lane and the order of merges are asked of it. The maintainer is asked only what is the maintainer's: product questions, the goal, the priorities, dropping an item.
 - **What waits for the maintainer**: a session merges its own pull request in a queue and outside one, and resolves a review bot's thread once it is answered (`/pr-create` § 8); the maintainer has sanctioned both. What carries the label `maintainer-check`, a *Human-led* issue, and outside a queue a change to the agents' own instructions wait for the maintainer's word. The maintainer is told in the chat, in the session's language and in plain words, about ten lines, never handed a plan or a file to read (`docs/tech/work-tracking.md` § What the maintainer looks at).
-- **New issues** follow `.github/ISSUE_TEMPLATE/`: English, neutral voice, claims grounded in real data, area labels only (`/issue-create`).
+- **New issues** open in plain words of the product, with the technical part folded below (`docs/tech/work-tracking.md` § How an issue is written), and follow `.github/ISSUE_TEMPLATE/`: English, neutral voice, claims grounded in real data, area labels only (`/issue-create`).
 
 ## Architecture
 

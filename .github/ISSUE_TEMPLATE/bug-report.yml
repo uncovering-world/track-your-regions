@@ -6,7 +6,7 @@ body:
     id: description
     attributes:
       label: Description
-      description: A clear and concise description of what the bug is. Name the real object (a site, a museum, a region) it shows on.
+      description: What is wrong, in plain words, for somebody who has never opened this repository. Name the real place or screen (a site, a museum, a region) it shows on.
     validations:
       required: true
   - type: textarea
@@ -30,7 +30,7 @@ body:
     id: actual
     attributes:
       label: Actual Behavior
-      description: What happens instead. Include error messages and stack traces if available — redacted first, with no tokens, credentials, secrets or personal data.
+      description: What happens instead, as a person sees it. Logs and stack traces go under Additional Context.
     validations:
       required: true
   - type: input

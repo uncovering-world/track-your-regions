@@ -7,8 +7,8 @@
 # they disagree to decide with the maintainer which of the two changes. It is
 # never a reason to rewrite either to match the other.
 #
-# The link is one line, in the issue: an issue built to an ADR has, at the top
-# of its Description, `**Built to:** ADR-NNNN decisions …`. The ADR keeps no
+# The link is one line, in the issue: an issue built to an ADR has the line
+# `**Built to:** ADR-NNNN decisions …`, wherever in its body. The ADR keeps no
 # list of its issues: `show` reads it from those lines, so two pull requests
 # built to one ADR never edit the same line of it (#3230).
 #
