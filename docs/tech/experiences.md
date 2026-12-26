@@ -14192,6 +14192,20 @@ question the scope was read for, so a no given meanwhile is not taken back under
 undone from the `merged` row, which opens the pair with it. A pair taken back and then forgotten by
 the pass, its point moved out of reach, loses the mark with the row.
 
+**An admin takes an act back from the trail too** (#958). Which act a row can still take back
+(`takeBacks.ts`) and how it is sent (`useTakeBack`) are one mechanism for a place's History and the
+admin's trail, for the six families the History takes back: a merge, a separation, a component's
+item, a pair, a series question and a keep-out. The trail's entries do not carry the place's later
+acts, so its row offers the button on what the act alone says (`offeredLabels`) and
+`useTrailTakeBack` reads `GET /api/experiences/:id/curation-log` afresh when it is pressed. The act
+is sent only while that history leaves it standing. Otherwise nothing is sent and the row names the
+later act, who took it and the day (`whySettled`); where no later act settled it, as for a place kept
+out of a kind it no longer holds, the row says it can no longer be taken back here. The history answers its newest 50 acts, so an
+older one is not sent, and says it is too old to check. An act that answered several components
+opens the ones still to take back. A batch's row takes nothing back; each place under it does. A row
+with no button says, once opened, which screen takes the act back or that none does
+(`takeBackNotes.ts`, keyed by the whole vocabulary).
+
 **Jev's judgement on the near-places card** (#1249, ADR-0087). Where `JEV_API_KEY` is set, the
 card asks `POST /api/experiences/:id/merge-proposal-suggestions`
 (`mergeProposalSuggestionController.ts`) when it opens: for each open pair, the newest stored

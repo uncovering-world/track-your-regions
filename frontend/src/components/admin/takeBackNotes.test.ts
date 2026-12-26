@@ -1,0 +1,43 @@
+/**
+ * No act of the trail offers nothing silently (#958): one its row cannot take
+ * back says where it can be, or that nothing takes it back.
+ */
+
+import { describe, expect, it } from 'vitest';
+import { CURATION_LOG_ACTIONS, type CurationLogAction } from '@tyr/shared/curationLog';
+import { takeBackNote } from './takeBackNotes';
+
+const note = (action: CurationLogAction, details: Record<string, unknown> | null = null) =>
+  takeBackNote({ id: 1, action, details, placeId: 202 });
+
+describe('how an act of the trail is taken back', () => {
+  it('says something of every act but the one with a button and the run’s own', () => {
+    const silent = CURATION_LOG_ACTIONS.filter(action => note(action) === null);
+    // A sent series answer with no details still has its button.
+    expect(silent).toEqual(['kept_out', 'admission_changed', 'series_question_answered']);
+  });
+
+  it('is silent where the row has the button', () => {
+    expect(note('merged', { mergeId: 12, survivorId: 202, foldedId: 9701 })).toBeNull();
+    expect(note('merge_proposal_answered', { proposalId: 51, answer: 'two' })).toBeNull();
+  });
+
+  it('sends a merge read on the folded place, and an answer that merged, to the merge', () => {
+    expect(note('merged', { mergeId: 12, survivorId: 9700, foldedId: 202 })).toBe('Undo this merge in the history of the place that stayed.');
+    expect(note('merge_proposal_answered', { proposalId: 51, answer: 'one' })).toMatch(/^Undo the merge it made/);
+    expect(note('series_question_answered', { answer: 'same_place' })).toMatch(/^Undo the merge it made/);
+  });
+
+  it('says that nothing takes back a publication', () => {
+    expect(note('published', { fields: ['name'] })).toBe('No button takes this back.');
+  });
+
+  it('tells apart acts one name covers', () => {
+    // A listing said to stand again has no way back; a standing has its dates.
+    expect(note('state_restored', { membership: { old: 'former', new: 'present' } })).toBe('No button takes this back.');
+    expect(note('state_restored', { gone: { old: true, new: false } })).toMatch(/under Dates/);
+    expect(note('visit_question_answered', { answer: 'refused' })).toMatch(/what you have kept out/);
+    expect(note('visit_question_answered', { answer: 'kept' })).toBe('No button takes this back.');
+    expect(note('merge_proposal_taken_back', { foundBy: 'within' })).toBe('No button takes this back.');
+  });
+});

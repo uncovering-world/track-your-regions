@@ -23,7 +23,9 @@
 
 import { Fragment, useState, type ReactNode } from 'react';
 import { Box, Button, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
+import type { Theme } from '@mui/material/styles';
 import type { ImageCredit } from '../../api/client.generated';
+import { formatLongDay } from '../../utils/dateFormat';
 import { DenseThumbnail } from './DenseThumbnail';
 import { PlaceTitle } from './PlaceTitle';
 import { actionLabel } from './curationLog';
@@ -60,10 +62,7 @@ function batchNames({ count, names }: { count: number; names: string[] }): strin
 
 /** The day an act happened, "16 November", with its year where it is not this one. */
 function dayOf(iso: string | null): string {
-  if (!iso) return 'Date not recorded';
-  const date = new Date(iso);
-  const year = date.getFullYear() === new Date().getFullYear() ? undefined : 'numeric';
-  return date.toLocaleDateString(undefined, { day: 'numeric', month: 'long', year });
+  return iso ? formatLongDay(iso) : 'Date not recorded';
 }
 
 /** The local calendar day an act happened, as a key: two years' 10 Novembers are two days. */
@@ -94,7 +93,14 @@ function byDay(entries: readonly ActEntry[]): Array<{ key: string; day: string; 
   return days;
 }
 
-export function CurationActTable({ entries, variant, showCurator = false, rowActions, batchActs }: {
+/** The trail's column of buttons: held at the panel's right edge where the table is wider than it (#958). */
+const TRAIL_BUTTONS = {
+  whiteSpace: 'nowrap', position: 'sticky', right: 0, bgcolor: 'background.paper',
+  // A shadow and not a border: the table's borders are collapsed, and one does not move with a held cell.
+  boxShadow: ({ palette }: Theme) => ({ xs: `inset 1px 0 0 ${palette.divider}`, lg: 'none' }),
+} as const;
+
+export function CurationActTable({ entries, variant, showCurator = false, rowActions, rowUnder, rowNote, batchActs }: {
   entries: readonly ActEntry[];
   variant: 'trail' | 'history';
   /** The feed across curators names who acted; one curator's own trail does not need to. */
@@ -105,6 +111,10 @@ export function CurationActTable({ entries, variant, showCurator = false, rowAct
    * Curate dialog, which a History sits inside.
    */
   rowActions?: (entry: ActEntry) => ReactNode;
+  /** What a row's own action answered, drawn across the table under the row; null for none (#958). */
+  rowUnder?: (entry: ActEntry) => ReactNode;
+  /** One more line of an opened row, the last of them: the trail's, on how the act is taken back (#958). */
+  rowNote?: (entry: ActEntry) => string | null;
   /** A batch's own acts, under its row once opened: the trail's, which reads them (#957). */
   batchActs?: (batch: NonNullable<ActEntry['batch']>, entry: ActEntry) => ReactNode;
 }) {
@@ -113,8 +123,9 @@ export function CurationActTable({ entries, variant, showCurator = false, rowAct
   const columns = 7 + (trail && showCurator ? 1 : 0);
   return (
     <Box sx={{ overflowX: 'auto' }}>
-      {/* The trail's columns are wide on a wide panel; a History sits in the Curate dialog and wraps to its width. */}
-      <Table size="small" sx={{ minWidth: trail ? 760 : undefined }}>
+      {/* The trail's columns are wide on a wide panel and close up on a narrow one, where its buttons stay in sight
+          over the columns that scroll (`TRAIL_BUTTONS`); a History sits in the Curate dialog and wraps to its width. */}
+      <Table size="small" sx={trail ? { minWidth: 740, '& th, & td': { px: { xs: 1, lg: 2 } } } : undefined}>
         <TableHead>
           <TableRow>
             <TableCell>{trail ? 'Time' : 'When'}</TableCell>
@@ -148,6 +159,8 @@ export function CurationActTable({ entries, variant, showCurator = false, rowAct
                   open={open === entry.id}
                   onToggle={() => setOpen(open === entry.id ? null : entry.id)}
                   actions={rowActions?.(entry)}
+                  under={rowUnder?.(entry)}
+                  lastLine={rowNote?.(entry) ?? null}
                   batchActs={batchActs}
                 />
               ))}
@@ -169,7 +182,7 @@ function batchRows(entry: ActEntry): ActRow[] {
     : actRows(entry);
 }
 
-function ActRows({ entry, trail, showCurator, columns, open, onToggle, actions, batchActs }: {
+function ActRows({ entry, trail, showCurator, columns, open, onToggle, actions, under, lastLine, batchActs }: {
   entry: ActEntry;
   trail: boolean;
   showCurator: boolean;
@@ -177,6 +190,8 @@ function ActRows({ entry, trail, showCurator, columns, open, onToggle, actions, 
   open: boolean;
   onToggle: () => void;
   actions?: ReactNode;
+  under?: ReactNode;
+  lastLine: string | null;
   batchActs?: (batch: NonNullable<ActEntry['batch']>, entry: ActEntry) => ReactNode;
 }) {
   // A batch is one row, its places under *Show places*: their own acts where the
@@ -189,7 +204,7 @@ function ActRows({ entry, trail, showCurator, columns, open, onToggle, actions, 
   const note = actNote(entry);
   const record = batch ? batchNames(batch) : actRecord(entry);
   const many = batch?.count ?? entry.batchOf;
-  const more = Boolean(why || note || record);
+  const more = Boolean(why || note || record || lastLine);
   let opens = 'More';
   if (batch) opens = 'Show places';
   else if (why) opens = 'Why';
@@ -254,9 +269,9 @@ function ActRows({ entry, trail, showCurator, columns, open, onToggle, actions, 
             </>
           )}
           {i === 0 && (
-            <TableCell rowSpan={span} align="right" sx={{ whiteSpace: 'nowrap' }}>
+            <TableCell rowSpan={span} align="right" sx={trail ? TRAIL_BUTTONS : { whiteSpace: 'nowrap' }}>
               {more && (
-                <Button size="small" onClick={onToggle} aria-expanded={open} sx={{ textTransform: 'none', minWidth: 0 }}>
+                <Button size="small" onClick={onToggle} aria-expanded={open} sx={{ textTransform: 'none', minWidth: 0, minHeight: 24, py: 0 }}>
                   {open ? 'Hide' : opens}
                 </Button>
               )}
@@ -265,6 +280,11 @@ function ActRows({ entry, trail, showCurator, columns, open, onToggle, actions, 
           )}
         </TableRow>
       ))}
+      {under && (
+        <TableRow>
+          <TableCell colSpan={columns}>{under}</TableCell>
+        </TableRow>
+      )}
       {open && more && (
         <TableRow>
           <TableCell colSpan={columns} sx={{ bgcolor: 'action.hover' }}>
@@ -273,6 +293,7 @@ function ActRows({ entry, trail, showCurator, columns, open, onToggle, actions, 
             {batch && batchActs ? batchActs(batch, entry) : record && (
               <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: 'pre-line', mt: 0.5 }}>{record}</Typography>
             )}
+            {lastLine && <Typography variant="body2" color="text.secondary">{lastLine}</Typography>}
           </TableCell>
         </TableRow>
       )}
