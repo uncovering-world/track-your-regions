@@ -54,6 +54,7 @@ import {
   hoverGlowLayer, hoverRingLayer, highlightRingLayer, highlightPointLayer,
   extentFillLayer, extentLineLayer, onGround, placesInHeat,
 } from './experienceMarkers/layers';
+import { usePastYear } from './shared/pastYear';
 import { heatFeatures } from './experienceMarkers/heatFeatures';
 import { addSplitPinImages, buildHighlightData, buildMarkerFeatures, groundPinPlace } from './experienceMarkers/scene';
 import { useMarkerInteractions } from './experienceMarkers/useMarkerInteractions';
@@ -133,6 +134,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     flyToExperienceId,
     clearFlyTo,
     getExperienceById,
+    regionCut,
     placeFilter,
     kindNarrowings,
     noLonger,
@@ -233,11 +235,13 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
 
   // Famous people kept to those known worldwide, as the list opens, is no narrowing here: of the 4,887
   // places Europe's list had no row for, 702 were people's (2026-12-26), too few to move a step of the heat.
+  // The points are today's, so of a past year they say nothing of a place without a row.
+  const year = usePastYear();
   const narrowed = placeFilter.kindId !== null || [...kindNarrowings.values()].some(({ type }) => type !== null)
     || placeFilter.notSeen || placeFilter.onlyNew || placeFilter.name.trim() !== '';
   const heatGeoJson = useMemo(
-    () => heatFeatures({ markers, points: regionPoints, hasRow: id => getExperienceById(id) !== undefined, restCounts: !narrowed }),
-    [markers, regionPoints, getExperienceById, narrowed],
+    () => heatFeatures({ markers, points: regionPoints, hasRow: id => getExperienceById(id) !== undefined, restCounts: regionCut && year === null && !narrowed }),
+    [markers, regionPoints, getExperienceById, regionCut, year, narrowed],
   );
 
   const heatPlaces = useMemo(() => placesInHeat(heatGeoJson), [heatGeoJson]);

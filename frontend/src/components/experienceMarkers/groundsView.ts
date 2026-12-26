@@ -54,14 +54,18 @@ export function questionForView(held: GroundsQuery | null, zoom: number, bounds:
 
 /**
  * Whether the question held answers a view: the same whole zoom, and a box
- * holding the whole viewport, across the antimeridian too.
+ * holding the whole viewport.
  */
 export function heldQuestionCovers(held: GroundsQuery, zoom: number, bounds: ViewportBounds): boolean {
-  if (held.zoom !== groundsQueryForView(zoom, bounds).zoom) return false;
-  if (bounds.south < held.box.south - SLACK || bounds.north > held.box.north + SLACK) return false;
+  return held.zoom === groundsQueryForView(zoom, bounds).zoom && boxCovers(held.box, bounds);
+}
+
+/** Whether a box holds the whole viewport, across the antimeridian too. */
+export function boxCovers(box: GroundsQuery['box'], bounds: ViewportBounds): boolean {
+  if (bounds.south < box.south - SLACK || bounds.north > box.north + SLACK) return false;
   const viewWidth = bounds.east - bounds.west;
-  const heldWidth = widthOf(held.box);
+  const heldWidth = widthOf(box);
   if (viewWidth >= 360) return heldWidth >= 360;
-  const offset = eastOf(held.box.west, bounds.west);
+  const offset = eastOf(box.west, bounds.west);
   return (offset <= SLACK || offset >= 360 - SLACK ? 0 : offset) + viewWidth <= heldWidth + SLACK;
 }

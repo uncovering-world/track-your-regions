@@ -169,6 +169,8 @@ export async function fetchExperiencesByRegion(
     offset?: number;
     /** One kind's places, their count and its section; every kind's where absent. */
     kindId?: number;
+    /** The places with a pin in this view, `west > east` across the antimeridian, and their count; the region's where absent. */
+    box?: GroundsQuery['box'];
   }
 ): Promise<ExperiencesByRegionResponse> {
   // Each is sent only when it moves off the route's default.
@@ -177,6 +179,7 @@ export async function fetchExperiencesByRegion(
     limit: options?.limit || undefined,
     offset: options?.offset || undefined,
     kindId: options?.kindId,
+    bbox: options?.box && bboxOf(options.box),
   });
   return {
     ...list, experiences: list.experiences.map(withFilePage), noLonger: list.noLonger.map(withFilePage), ...heldPortraits(list),
@@ -227,7 +230,7 @@ export async function fetchRegionTail(
 export async function fetchRegionTailCounts(regionId: number, { box, zoom }: GroundsQuery) {
   return getExperiencesByRegionByRegionIdTailCounts(regionId, {
     includeChildren: 'false', zoom,
-    bbox: `${box.west},${box.south},${box.east},${box.north}`,
+    bbox: bboxOf(box),
   });
 }
 
@@ -301,6 +304,9 @@ export async function fetchRegionExperienceLocations(
   return { ...batch, locationsByExperience } as RegionExperienceLocationsResponse;
 }
 
+/** A box as the API spells it. */
+const bboxOf = ({ west, south, east, north }: GroundsQuery['box']) => `${west},${south},${east},${north}`;
+
 /** What the map asks of a region's outlines and lines: a box, `west > east` across the antimeridian, and the whole zoom it draws at. */
 export interface GroundsQuery {
   box: { west: number; south: number; east: number; north: number };
@@ -319,7 +325,7 @@ export async function fetchRegionGrounds(
 ): Promise<RegionGroundsResponse> {
   return getExperiencesByRegionByRegionIdGrounds(regionId, {
     includeChildren: options?.includeChildren === false ? 'false' : undefined,
-    bbox: `${box.west},${box.south},${box.east},${box.north}`,
+    bbox: bboxOf(box),
     zoom,
   });
 }

@@ -17,15 +17,14 @@
  */
 
 import { createContext, useContext, useState, useMemo, useCallback, useEffect, useRef, type ReactNode } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
 import {
-  fetchExperiencesByRegion, fetchPastRegionList, type Experience, type DrawnGround, type ImageCredit, type ExperienceLocation, type PersonPortrait,
+  type Experience, type DrawnGround, type ImageCredit, type ExperienceLocation, type PersonPortrait,
 } from '../api/experiences';
 import { sectionRows } from '../components/shared/sectionMarks';
 import { usePastYear } from '../components/shared/pastYear';
 import { useAppAddress } from './useAppAddress';
 import { useCardPastTheCut } from './useCardPastTheCut';
+import { useRegionList } from './useRegionList';
 import { useFoldedCard } from './useFoldedCard';
 import { HoverProvider } from './useHoverContext';
 import { useRegionTail, type RegionTail } from './useRegionTail';
@@ -34,7 +33,6 @@ import { useTailLocations } from './useTailLocations';
 import type { MapView } from '../utils/viewBounds';
 import { effectiveNarrowings, kindTypeIndex, type KindTypeEntry } from '../utils/kindTypeIndex';
 import type { Narrowing } from '../utils/typeChoices';
-import { queryKeys } from '../api/queryKeys';
 
 // Re-export image utilities from their canonical location for backward compatibility
 export { toThumbnailUrl, extractImageUrl } from '../utils/imageUrl';
@@ -49,6 +47,10 @@ interface ExperienceContextType {
   /** Whether the caller may curate the region itself — add to it, see what it rejected (#613). */
   curatesRegion: boolean;
   totalExperiences: number;
+  /** Where the list ends before the region does and the map shows more than it holds: how much of the region is here. */
+  listCut: { shown: number; total: number; zoomReads: boolean } | null;
+  /** The region has more places than its list holds. */
+  regionCut: boolean;
   /**
    * Each kind's section (ADR-0217 decision 7): the places that no longer stand
    * here or are no longer listed, the kinds whose section is open, and the
@@ -147,9 +149,6 @@ export interface ArtworkPreview {
   credit?: ImageCredit | null;
 }
 
-/** Nobody's portrait: one shared instance, as for the narrowings below. */
-const NO_PORTRAITS: Readonly<Record<string, PersonPortrait>> = {};
-
 /** Which of a region's places are shown: one kind or every one, and what is left out of them. */
 export interface PlaceFilter {
   kindId: number | null;
@@ -173,21 +172,6 @@ interface ExperienceProviderProps {
   regionId: number | null;
   isExploring: boolean;
   children: ReactNode;
-}
-
-/**
- * The region's list, today's or as of `year`: the one query the list reads and
- * a card asks ahead of a year it offers (`useSeeInYear`), so the two share it.
- */
-export function regionListQuery(regionId: number | null, year: number | null) {
-  return {
-    queryKey: queryKeys.experiences.byRegion(regionId, year),
-    queryFn: () => (year === null
-      ? fetchExperiencesByRegion(regionId!, { includeChildren: false, limit: WHOLE_REGION_LIMIT })
-      : fetchPastRegionList(regionId!, { includeChildren: false, limit: WHOLE_REGION_LIMIT }, year)),
-    enabled: !!regionId,
-    staleTime: 300000, // 5 minutes
-  };
 }
 
 export function ExperienceProvider({ regionId, isExploring, children }: ExperienceProviderProps) {
@@ -240,12 +224,9 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   // today's, or as of the year the traveller set (#2653), whose sections add
   // what was not yet listed.
   const listYear = usePastYear();
-  const { data, isLoading, isError, refetch } = useQuery(regionListQuery(regionId, listYear));
-  const listFailed = isError && data === undefined;
-  const retryExperiences = useMemo(() => (listFailed ? () => { void refetch(); } : null), [listFailed, refetch]);
+  const { data, isLoading, retry: retryExperiences, listed, portraits, regionCut, listCut } = useRegionList(regionId, viewBounds);
   const sections = useMemo(() => (data ? sectionRows(data) : undefined), [data]);
 
-  const listed = useMemo(() => data?.experiences || [], [data?.experiences]);
 
   // A card this list does not hold — hidden, rejected, in another region, or
   // not there at all — is dropped from the address once the list has answered,
@@ -281,7 +262,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   const { points: tailPoints, grounds: tailGrounds } = useTailLocations(regionId, tail.card?.id ?? null);
   const past = useCardPastTheCut({
     regionId, year: listYear, id: selectedExperienceId,
-    asked: listed.length >= WHOLE_REGION_LIMIT && !listHoldsSelected && sectionCard === undefined
+    asked: regionCut && !listHoldsSelected && sectionCard === undefined
       && tail.settled && tail.card === null,
   });
   const pastCard = past.card;
@@ -401,6 +382,8 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     retryExperiences,
     curatesRegion: data?.curatesRegion ?? false,
     totalExperiences: data?.total || 0,
+    listCut,
+    regionCut,
     noLonger,
     regionId,
     isExploring,
@@ -427,10 +410,10 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     tail,
     tailPoints,
     tailGrounds,
-    portraits: data?.portraits ?? NO_PORTRAITS,
+    portraits,
     artworkPreview,
     setArtworkPreview,
-  }), [data, isLoading, retryExperiences, experiences, noLonger, regionId, isExploring, viewBounds, setViewBounds, viewToShow, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, flyToExperienceId, triggerFlyTo, clearFlyTo, getExperienceById, placeFilter, setPlaceFilter, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, artworkPreview]);
+  }), [data, isLoading, retryExperiences, experiences, noLonger, regionId, isExploring, viewBounds, setViewBounds, viewToShow, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, flyToExperienceId, triggerFlyTo, clearFlyTo, getExperienceById, placeFilter, setPlaceFilter, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, portraits, listCut, regionCut, artworkPreview]);
 
   return (
     <ExperienceContext.Provider value={value}>

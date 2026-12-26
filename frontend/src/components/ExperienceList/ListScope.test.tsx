@@ -1,11 +1,11 @@
 /** The way to the whole region stands while the map hides any of it, what is folded too. */
 
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { ListScope } from './ListScope';
 
 const at = (over: Partial<Parameters<typeof ListScope>[0]>) =>
-  render(<ListScope listed={12} total={12} followsMap hidesFolded={false} waiting={null} onToggle={vi.fn()} {...over} />);
+  render(<ListScope listed={12} total={12} followsMap hidesFolded={false} isCut={false} waiting={null} onToggle={vi.fn()} {...over} />);
 
 describe('ListScope', () => {
   it('offers a single place on the moved map in words', () => {
@@ -33,5 +33,20 @@ describe('ListScope', () => {
   ])('offers the other answer when %s', (_, over, name) => {
     at(over);
     expect(screen.getByRole('button', { name })).toBeInTheDocument();
+  });
+});
+
+describe('ListScope, of a region with more places than one list holds', () => {
+  it('counts what is on the map, and never names the places read so far as the whole', () => {
+    const onToggle = vi.fn();
+    const props = { listed: 48, total: 4681, isCut: true, hidesFolded: false, onToggle, waiting: null };
+    const { rerender } = render(<ListScope {...props} followsMap />);
+    expect(screen.getByRole('status')).toHaveTextContent(/^48 places on the map$/);
+    fireEvent.click(screen.getByRole('button', { name: 'List the best known' }));
+    expect(onToggle).toHaveBeenCalledOnce();
+
+    rerender(<ListScope {...props} listed={4681} followsMap={false} />);
+    expect(screen.getByRole('status')).toHaveTextContent(/^The best known places$/);
+    expect(screen.getByRole('button', { name: 'Only those on the map' })).toBeVisible();
   });
 });

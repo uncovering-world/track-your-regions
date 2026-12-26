@@ -4,6 +4,11 @@ export interface ListScopeProps {
   /** How many of the places chosen above are listed, and how many of them the region holds. */
   listed: number;
   total: number;
+  /**
+   * The region has more places than one list holds, so `total` is only of those read so far and is not said:
+   * the rest are read as the map comes nearer.
+   */
+  isCut: boolean;
   /** The list is of what the map shows; of the whole region otherwise. */
   followsMap: boolean;
   /** Some of what the list keeps folded lies outside the map, which `total` does not count. */
@@ -24,9 +29,10 @@ export interface ListScopeProps {
 
 const places = (count: number) => `${count.toLocaleString()} ${count === 1 ? 'place' : 'places'}`;
 
-function scopeWords({ listed, total, followsMap, onToggle, waiting }: ListScopeProps): string {
+function scopeWords({ listed, total, isCut, followsMap, onToggle, waiting }: ListScopeProps): string {
   if (!onToggle) return `${places(total)} found`;
   if (waiting) return waiting.isAway ? 'These places are off the map' : 'The map has moved';
+  if (isCut) return followsMap ? `${places(listed)} on the map` : 'The best known places';
   if (!followsMap) return total === 1 ? '1 place' : `All ${places(total)}`;
   if (listed < total) return `${listed.toLocaleString()} of ${places(total)} on the map`;
   return total === 1 ? '1 place, on the map' : `All ${places(total)} on the map`;
@@ -38,10 +44,11 @@ function scopeWords({ listed, total, followsMap, onToggle, waiting }: ListScopeP
  * stands whatever it says, so nothing under it moves.
  */
 export function ListScope(props: ListScopeProps) {
-  const { listed, total, followsMap, hidesFolded, onToggle, waiting } = props;
-  const listAll = listed < total ? `List all ${total.toLocaleString()}` : 'List the whole region';
-  const canSwitch = onToggle !== undefined && (listed < total || hidesFolded || !followsMap);
+  const { listed, total, isCut, followsMap, hidesFolded, onToggle, waiting } = props;
+  const canSwitch = onToggle !== undefined && ((isCut && total > 0) || listed < total || hidesFolded || !followsMap);
   if (total === 0 && !canSwitch) return null;
+  let all = listed < total ? `List all ${total.toLocaleString()}` : 'List the whole region';
+  if (isCut) all = 'List the best known';
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', columnGap: 1, minHeight: 32, mt: 1, mb: -0.5, whiteSpace: 'nowrap' }}>
       {/* With nothing to list, the list says why; folded places may still lie off the map. */}
@@ -53,7 +60,7 @@ export function ListScope(props: ListScopeProps) {
         </>
       )}
       {!waiting && canSwitch && (
-        <Button size="small" onClick={onToggle}>{followsMap ? listAll : 'Only those on the map'}</Button>
+        <Button size="small" onClick={onToggle}>{followsMap ? all : 'Only those on the map'}</Button>
       )}
     </Box>
   );

@@ -77,7 +77,7 @@ describe("a card past the end of the region's list", () => {
   it.each([
     ['the place', () => mockFetchOne.mockRejectedValue(new ApiError('down', 500, 'down', undefined))],
     ["its kind's list", () => mockFetchByRegion.mockImplementation((_region: number, { kindId }: { kindId?: number }) => (
-      kindId === undefined ? Promise.resolve(answer(LISTED)) : Promise.reject(new ApiError('down', 500, 'down', undefined))))],
+      kindId === undefined ? Promise.resolve(answer(LISTED, WHOLE_REGION_LIMIT + 600)) : Promise.reject(new ApiError('down', 500, 'down', undefined))))],
   ])('keeps its address when the read of %s fails', async (_what, fail) => {
     fail();
     const { result } = open(BORGUND.id);
