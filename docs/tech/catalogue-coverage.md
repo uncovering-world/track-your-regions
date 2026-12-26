@@ -231,14 +231,14 @@ kept under `docs/local/`, since a guide's selection is its publisher's
 | `slug` | Unique within the kind's list |
 | `name` | For a person. Never used to match anything |
 | `wikidata` | Its Wikidata id; every entry has one |
-| `sources` | The register's slugs: `travel-canon` for an entry the calibration list admitted — two independent sources named it, the compiler's own list counting as one, and which guides they were is kept under `docs/local/` — and beside it the slug of every named list the register holds that also names it (a federation's members, an engineers' wonders list). One or more; the two-source rule is checked against the local record, not read off this field |
+| `sources` | The register's slugs: `calibration-list` for an entry the calibration list admitted — two independent sources named it, the compiler's own list counting as one, and which guides they were is kept under `docs/local/` — and beside it the slug of every named list the register holds that also names it (a federation's members, an engineers' wonders list). One or more; the two-source rule is checked against the local record, not read off this field |
 | `sitelinks` | Its Wikipedia editions when the list was compiled, counted by the runs' own counter, `fetchWikipediaEditions` (`wikidataQueries.ts`; the subset's `subsetWikipediaEditions` where the subset keeps the item), or `null`. Recorded after the entry is chosen, never to choose it: the report reads it to tell an absent top under the kind's editions line from a candidate over it |
 | `note` | Anything a later reader needs: why Wikidata's typing keeps the kind from reaching it, and, for a top no kind's classes reach, which way in it has: a class a kind should ask by, a proposed kind, or a door other than a class (#2146) |
 
 A line, in full:
 
 ```json
-{"slug": "cn-tower", "name": "CN Tower", "wikidata": "Q134883", "sources": ["travel-canon", "asce-seven-wonders-modern-world"], "sitelinks": 79, "note": ""}
+{"slug": "cn-tower", "name": "CN Tower", "wikidata": "Q134883", "sources": ["calibration-list", "asce-seven-wonders-modern-world"], "sitelinks": 79, "note": ""}
 ```
 
 The reading a kind's line was chosen on is in its record in `docs/sources/global/`; the calibration list
