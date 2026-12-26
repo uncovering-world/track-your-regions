@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: west-kalimantan-museum
+ids: {wikidata: Q6940672, osm: way/187017313}
+statements:
+  name: West Kalimantan Provincial Museum
+  alias: [Museum Provinsi Kalimantan Barat, Museum Kalimantan Barat, Museum Negeri Provinsi Kalimantan Barat, Pontianak State Museum, Museum Provinsi Kalbar]
+  shape: point
+  location: {lat: -0.04836, lon: 109.34308}
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak > Pontianak Selatan, source: "https://id.wikipedia.org/wiki/Museum_Provinsi_Kalimantan_Barat"}
+  founded: {from: "1983-10-04", source: "https://www.detik.com/kalimantan/wisata/d-8151680/wisata-museum-kalimantan-barat-koleksi-sejarah-3-budaya-htm-rute", note: "the day it was opened to the public; the work towards it began in 1974"}
+  stood: {from: "1983", source: "https://www.detik.com/kalimantan/wisata/d-8151680/wisata-museum-kalimantan-barat-koleksi-sejarah-3-budaya-htm-rute", note: "the year it opened"}
+  use: {value: museum of the province, from: "1983-10-04", source: "https://www.detik.com/kalimantan/wisata/d-8151680/wisata-museum-kalimantan-barat-koleksi-sejarah-3-budaya-htm-rute"}
+  access: {value: open, source: "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa", note: "Tuesday to Sunday 08:00-14:00, 2,000 rupiah, in March 2026. The Indonesian article adds a pause on Friday from 11:00 to 12:30 and closing on public holidays"}
+  visible: something
+  address: "Jl. Jenderal Ahmad Yani, Parit Tokaya, Pontianak Selatan"
+  website: {value: "https://museum.kalbarprov.go.id/", source: "https://id.wikipedia.org/wiki/Museum_Provinsi_Kalimantan_Barat", note: "not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/West_Kalimantan_Provincial_Museum"
+  picture: "Tampak samping Museum Nasional Kalimantan Barat.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://www.detik.com/kalimantan/wisata/d-8151680/wisata-museum-kalimantan-barat-koleksi-sejarah-3-budaya-htm-rute"
+  - "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa"
+  - "https://id.wikipedia.org/wiki/Museum_Provinsi_Kalimantan_Barat"
+  - "https://en.wikipedia.org/wiki/West_Kalimantan_Provincial_Museum"
+  - "https://en.wikivoyage.org/wiki/Pontianak"
+  - "https://disporapar.pontianak.go.id/pariwisata/7"
+  - "https://www.openstreetmap.org/way/187017313"
+unmodelled: []
+notes: |
+  The museum of the province's three largest peoples, the Dayak, the Malay and the Chinese, in a long building shaped like a Dayak longhouse. It keeps more than 23,000 objects: Dayak and Malay dress and instruments, Malay manuscripts in Arabic script, Chinese, Japanese, Vietnamese and European jars and plates, the clothes of a sultan of Pontianak.
+  In the grounds stand small copies of a rice store, a house on a raft and a dragon kiln, a press for rubber and a copy of an inscribed stone.
+  Detik quotes the ministry's page, by which entry is free, and says that another source has 2,000 rupiah. No page read dates the building works or names an architect.
+  Wikidata's Q115794914 was a second item of the museum and now leads to this one; the map still names it.

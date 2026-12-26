@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: batu-layang-royal-tombs
+ids: {osm: way/579272198}
+statements:
+  name: Royal tombs of the Pontianak sultanate, Batu Layang
+  alias: [Makam Kesultanan Pontianak, Kompleks Makam Batu Layang, Makam Batu Layang]
+  shape: point
+  location: {value: {lat: 0.00563, lon: 109.30062}, source: "https://www.openstreetmap.org/way/579272198"}
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak > Pontianak Utara, source: "https://www.detik.com/kalimantan/budaya/d-8182305/3-peninggalan-sejarah-kesultanan-pontianak-yang-masih-terjaga-hingga-kini"}
+  construction: {from: "1771", until: "1808", source: "https://news.detik.com/foto-news/d-8320306/jejak-sejarah-kesultanan-pontianak-di-makam-raja-raja-batu-layang", note: "the years of Sultan Syarif Abdurrahman, under whom the page has the tombs built"}
+  stood: {from: "1790~", source: "https://news.detik.com/foto-news/d-8320306/jejak-sejarah-kesultanan-pontianak-di-makam-raja-raja-batu-layang", note: "about the middle of that reign; the oldest tomb is his own, of 1808, mended several times since"}
+  use:
+    - {value: burial place of the sultans of Pontianak and their family, source: "https://www.detik.com/kalimantan/budaya/d-8182305/3-peninggalan-sejarah-kesultanan-pontianak-yang-masih-terjaga-hingga-kini"}
+    - {value: place of pilgrimage, source: "https://www.detik.com/kalimantan/budaya/d-8182305/3-peninggalan-sejarah-kesultanan-pontianak-yang-masih-terjaga-hingga-kini"}
+  access: {value: open, source: "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa", note: "free, in March 2026, and to all; busiest at weekends and on holidays. No page read gives hours"}
+  visible: something
+  address: "Jl. Khatulistiwa, Batu Layang, Pontianak Utara"
+  picture: {rule: "the tombs of the sultans under their roof", note: "no picture of them was found on Commons in December 2026"}
+kinds:
+  tombs-and-mausoleums: {}
+sources:
+  - "https://www.openstreetmap.org/way/579272198"
+  - "https://www.detik.com/kalimantan/budaya/d-8182305/3-peninggalan-sejarah-kesultanan-pontianak-yang-masih-terjaga-hingga-kini"
+  - "https://news.detik.com/foto-news/d-8320306/jejak-sejarah-kesultanan-pontianak-di-makam-raja-raja-batu-layang"
+  - "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa"
+  - "https://pontianak.go.id/pontianak-hari-ini/berita/Revitalisasi-Makam-Kesultanan-Rampung,-Edi-Ajak-Warga-Rawat-Bersama"
+  - "https://kaltim.idntimes.com/news/kalimantan-barat/ada-tempat-wisata-baru-di-pontianak-rekreasi-bisa-sekalian-ziarah-00-stls6-3kf9j3"
+  - "https://pontianakpost.jawapos.com/metropolis/1466737435/ziarah-batu-layang-tradisi-tahunan-yang-tumbuhkan-rasa-cinta-dan-bangga-terhadap-kota-pontianak"
+  - "https://pontianak.go.id/pontianak-hari-ini/berita/Ziarah-ke-Makam-Batu-Layang,-Kenang-Pendiri-Kota-Pontianak"
+  - "https://disporapar.pontianak.go.id/pariwisata/14"
+unmodelled: []
+notes: |
+  Eight sultans of Pontianak lie here with their families, on the bank of the Kapuas some 200 m from the main road: from Syarif Abdurrahman Alkadrie, who founded the city, to Hamid II, who died in Jakarta in 1978 and had designed the arms of Indonesia.
+  The markers are of ironwood, porcelain or marble, shaped like a club for a man and flat for a woman; a crown in golden yellow marks a king, a queen or one of noble birth.
+  The ground was laid out anew with a promenade, a landing stage, a park and stalls, and handed to the city in April 2025. Each October, about the city's birthday, its officials come on pilgrimage.
+  Between the tombs and the Equator Monument lies kampung-tenun-khatulistiwa.

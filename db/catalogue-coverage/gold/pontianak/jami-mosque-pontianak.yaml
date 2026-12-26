@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jami-mosque-pontianak
+ids: {wikidata: Q14917384, osm: way/573209286}
+statements:
+  name: Sultan Syarif Abdurrahman Mosque
+  alias: [Jami Mosque of Pontianak, "Masjid Jami' Pontianak", Masjid Jami Sultan Syarif Abdurrahman, Masjid Sultan Syarif Abdurrahman]
+  shape: point
+  location: {lat: -0.02674, lon: 109.34768}
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak > Pontianak Timur, source: "https://disporapar.pontianak.go.id/pariwisata/2"}
+  construction:
+    - {from: "1771", until: "1771", source: "https://pontianakpost.jawapos.com/amp/ragam/2408100003/masjid-jami-pontianak-warisan-budaya-dan-agama-di-kalimantan-barat", note: "a small mosque of wood with a thatched roof, by the English article; about 1778 by IDN Times"}
+    - {from: "1821~", until: "", source: "https://www.detik.com/kalimantan/budaya/d-8182305/3-peninggalan-sejarah-kesultanan-pontianak-yang-masih-terjaga-hingga-kini", note: "the mosque of today, founded by Sultan Syarif Usman on a Tuesday in Muharram of 1237 of the Islamic calendar, about 1821. The English article has it built anew and finished in Muharram of 1827, which looks like the same 1237 misread; the Indonesian article has Usman reign from 1822 only"}
+  stood: {from: "1771", source: "https://pontianakpost.jawapos.com/amp/ragam/2408100003/masjid-jami-pontianak-warisan-budaya-dan-agama-di-kalimantan-barat", note: "the first mosque; the house of today was begun about 1821"}
+  use: {value: mosque, from: "1771", source: "https://www.detik.com/kalimantan/wisata/d-8366688/8-masjid-wisata-religi-ramadhan-di-pontianak-dan-sekitarnya"}
+  access: {value: open, source: "https://kaltim.idntimes.com/news/kalimantan-timur/berdiri-sejak-1778-masjid-jami-pontianak-jadi-saksi-perkembangan-kota-01-tv3l4-zskq1q", note: "to those who pray and to visitors who want to know its history, by IDN Times in October 2026; no page read gives hours for a visitor or says how to dress"}
+  visible: something
+  address: "Dalam Bugis, Pontianak Timur"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jami_Mosque_of_Pontianak"
+  picture: "Masjid Kesultanan Syarif Abdurrahman.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://disporapar.pontianak.go.id/pariwisata/2"
+  - "https://pontianakpost.jawapos.com/amp/ragam/2408100003/masjid-jami-pontianak-warisan-budaya-dan-agama-di-kalimantan-barat"
+  - "https://www.detik.com/kalimantan/wisata/d-7942234/istana-kadriah-kesultanan-pontianak-sejarah-daya-tarik-harga-tiket"
+  - "https://www.detik.com/kalimantan/budaya/d-8182305/3-peninggalan-sejarah-kesultanan-pontianak-yang-masih-terjaga-hingga-kini"
+  - "https://www.detik.com/kalimantan/wisata/d-8366688/8-masjid-wisata-religi-ramadhan-di-pontianak-dan-sekitarnya"
+  - "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa"
+  - "https://id.wikipedia.org/wiki/Masjid_Jami_Pontianak"
+  - "https://en.wikipedia.org/wiki/Jami_Mosque_of_Pontianak"
+  - "https://kaltim.idntimes.com/news/kalimantan-timur/berdiri-sejak-1778-masjid-jami-pontianak-jadi-saksi-perkembangan-kota-01-tv3l4-zskq1q"
+  - "https://en.wikivoyage.org/wiki/Pontianak"
+  - "https://www.openstreetmap.org/way/573209286"
+unmodelled: []
+notes: |
+  The oldest mosque of the city, of ironwood on posts at the meeting of the Kapuas and the Landak, some 300 m from the palace, kadriah-palace. With the palace it is where Pontianak began: Syarif Abdurrahman Alkadrie landed near by on 23 October 1771.
+  The roof rises in tiers and ends in a shape like a bell; detik counts four, and the English article three with the bell above them. Six round pillars of belian, each 50 or 60 cm thick, stand inside, and the pulpit looks like the deck of a ship. About 1,500 people find room.
+  It faces west, to the river. To the left of the way in is a fish market, and behind it the houses of Kampung Beting. One comes by sampan from Senghie or by road over the Kapuas bridge.
+  The state counts its architecture as intangible heritage.

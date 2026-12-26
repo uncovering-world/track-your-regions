@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rumah-adat-melayu
+ids: {wikidata: Q139989694}
+statements:
+  name: Rumah Adat Melayu Pontianak
+  alias: [Rumah Adat Melayu Kalimantan Barat, Rumah Melayu Kalbar, Malay traditional house]
+  shape: point
+  location: {lat: -0.04585, lon: 109.32101}
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak > Pontianak Kota, source: "https://www.detik.com/kalimantan/budaya/d-8111172/penasaran-dengan-rumah-radakng-pontianak-ini-ulasannya", note: "next to rumah-radakng, which the page puts in this district"}
+  construction: {from: "2003-05-17", until: "2005", source: "https://disporapar.pontianak.go.id/pariwisata/4"}
+  stood: {from: "2005", source: "https://disporapar.pontianak.go.id/pariwisata/4", note: "finished in that year and opened on 9 November"}
+  use: {value: hall of the council of Malay custom, from: "2005-11-09", source: "https://rri.co.id/daerah/1457784/gubernur-kalbar-lanjutkan-pembangunan-hotel-rumah-adat-melayu", note: "the day is that of its opening, by the city's tourism office"}
+  access: {value: open, source: "https://rri.co.id/pontianak/budaya/2920616/read-aloud-dan-mabm-kalbar-gelar-final-bace-pontianak-2026", note: "at events, such as the Malay festival of November 2026; no page read gives hours for a visitor"}
+  visible: something
+  address: "Kompleks Perkampungan Budaya, Jl. Sutan Syahrir, Pontianak Kota"
+  picture: "Rumah Melayu di Pontianak (2026) 01.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://disporapar.pontianak.go.id/pariwisata/4"
+  - "https://www.detik.com/kalimantan/budaya/d-8111172/penasaran-dengan-rumah-radakng-pontianak-ini-ulasannya"
+  - "https://rri.co.id/daerah/1457784/gubernur-kalbar-lanjutkan-pembangunan-hotel-rumah-adat-melayu"
+  - "https://rri.co.id/pontianak/budaya/2920616/read-aloud-dan-mabm-kalbar-gelar-final-bace-pontianak-2026"
+unmodelled: []
+notes: |
+  A copy of a traditional house of the Malays of West Kalimantan. Their council of custom, MABM, keeps its feasts and contests in the hall, the Balairung Sari.
+  A hotel of the same name in the same street was left unfinished some years ago; in April 2025 the governor said he would go on with it.

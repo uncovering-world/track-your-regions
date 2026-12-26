@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: es-krim-angi
+ids: {osm: node/4391907989}
+statements:
+  name: Es Krim Angi
+  alias: [Es Krim Petrus, Es Krim A Ngi]
+  shape: point
+  location: {value: {lat: -0.03785, lon: 109.33133}, source: "https://www.openstreetmap.org/node/4391907989"}
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak > Pontianak Selatan, source: "https://food.detik.com/rumah-makan/d-4645325/es-krim-angi-creamy-alami-es-krim-legendaris-pontianak"}
+  founded: {from: "195X", source: "https://food.detik.com/info-kuliner/d-7844532/mampir-ke-pontianak-jangan-lupa-cicip-5-kuliner-legendaris-ini", note: "in the 1950s; 1950 by IDN Times and by Liputan6 of September 2025"}
+  use: {value: ice-cream parlour, source: "https://food.detik.com/info-kuliner/d-7844532/mampir-ke-pontianak-jangan-lupa-cicip-5-kuliner-legendaris-ini", note: "no page read says since when in this house"}
+  stood: {source: "https://food.detik.com/info-kuliner/d-7844532/mampir-ke-pontianak-jangan-lupa-cicip-5-kuliner-legendaris-ini", note: "a house opposite the school; no page read dates it"}
+  access: {value: open, source: "https://www.liputan6.com/lifestyle/read/6151672/15-makanan-khas-pontianak-halal-yang-populer-di-2025-legendaris-dan-kekinian", note: "named among the city's places to eat in 2025. In 2019 detik gave 08:00-17:00; no page of this or last year read gives the hours"}
+  visible: something
+  address: "Jl. Karel Satsuit Tubun No. 8, Akcaya, Pontianak Selatan"
+  picture: {rule: "ice cream in a young coconut at the house", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://food.detik.com/rumah-makan/d-4645325/es-krim-angi-creamy-alami-es-krim-legendaris-pontianak"
+  - "https://food.detik.com/info-kuliner/d-7844532/mampir-ke-pontianak-jangan-lupa-cicip-5-kuliner-legendaris-ini"
+  - "https://www.liputan6.com/lifestyle/read/6151672/15-makanan-khas-pontianak-halal-yang-populer-di-2025-legendaris-dan-kekinian"
+  - "https://www.idntimes.com/food/diet/5-keunikan-es-krim-angi-c1c2-01-5mzl8-jfqchn"
+  - "https://www.openstreetmap.org/node/4391907989"
+unmodelled: []
+notes: |
+  Ice cream made by hand with coconut milk and served in a split young coconut, over grass jelly, seaweed and red beans, so that one eats the flesh of the coconut with it. Black rice, durian, jackfruit and cempedak are among the flavours. A coconut costs from some 20,000 rupiah (detik, March 2025), and a small glass is cheaper.
+  It is just opposite the Catholic school of Santo Petrus, so people call it Es Krim Petrus. Liputan6 has it on its list of the city's halal food (September 2025).
+  No Wikidata item.

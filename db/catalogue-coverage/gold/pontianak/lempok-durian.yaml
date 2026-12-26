@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lempok-durian
+ids: {wikidata: Q119540021}
+statements:
+  name: Lempok durian
+  alias: [Lempuk durian]
+  shape: none
+  placed_in:
+    - {value: Indonesia > South Sumatra > Palembang, source: "https://food.detik.com/info-kuliner/d-4880644/5-olahan-durian-tradisional-yang-lezat-lempok-sampai-sambal-tempoyak"}
+    - {value: Indonesia > Bengkulu, source: "https://food.detik.com/info-kuliner/d-4880644/5-olahan-durian-tradisional-yang-lezat-lempok-sampai-sambal-tempoyak"}
+    - {value: Indonesia > West Kalimantan > Pontianak, source: "https://food.detik.com/info-kuliner/d-4880644/5-olahan-durian-tradisional-yang-lezat-lempok-sampai-sambal-tempoyak"}
+    - {value: Malaysia > Kelantan, source: "https://ms.wikipedia.org/wiki/Lempuk"}
+  wikipedia_url: "https://ms.wikipedia.org/wiki/Lempuk"
+  picture: {value: "Lempok Durian.jpg", note: "Palembang's, in packets"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://food.detik.com/info-kuliner/d-4880644/5-olahan-durian-tradisional-yang-lezat-lempok-sampai-sambal-tempoyak"
+  - "https://www.detik.com/kalimantan/wisata/d-7863614/10-oleh-oleh-khas-pontianak-lengkap-dengan-harganya-wajib-dibawa-pulang"
+  - "https://kumparan.com/hipontianak/5-rekomendasi-oleh-oleh-khas-pontianak-yang-wajib-kamu-beli-1y0wNNdkn2v"
+  - "https://kumparan.com/hipontianak/5-kuliner-khas-pontianak-yang-wajib-kamu-coba-ada-bingke-hingga-sotong-pangkong-23eJs01TAVt"
+  - "https://ms.wikipedia.org/wiki/Lempuk"
+  - "https://id.wikipedia.org/wiki/Lempok"
+unmodelled:
+  - fact: "Lempok durian is sold along Jalan Patimura and at the souvenir shops of Pasar Flamboyan in Pontianak"
+    class: one-of-many-places
+    missing: "a sweet sold at many shops, none of which has a file"
+  - fact: "Lempok durian is a sweet that a traveller to Pontianak expects, and is made in Sumatra and in Malaysia too"
+    class: belongs-elsewhere
+    missing: "a dish of a wider region that a city's travellers expect"
+notes: |
+  The flesh of durian boiled down with sugar and a little salt, stirred for up to four hours until it is brown, chewy and sticky. It has no flour, unlike the toffee called dodol. Sugar alone preserves it, so travellers take it home, and it is much served at Eid al-Fitr.
+  A packet cost from 35,000 rupiah in April 2025, and how much there is follows the local durian harvest (detik).

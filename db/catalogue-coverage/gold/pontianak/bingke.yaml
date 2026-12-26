@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bingke
+ids: {wikidata: Q10964995}
+statements:
+  name: Bingke
+  alias: [Bingka, Kue bingka]
+  shape: none
+  placed_in:
+    - {value: Indonesia > South Kalimantan, source: "https://en.wikipedia.org/wiki/Kue_bingka", note: "the Banjar people's cake"}
+    - {value: Indonesia > West Kalimantan > Pontianak, source: "https://www.detik.com/kalimantan/wisata/d-7863614/10-oleh-oleh-khas-pontianak-lengkap-dengan-harganya-wajib-dibawa-pulang", note: "in the shape of a flower"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kue_bingka"
+  picture: {value: "Bingka Barandam.jpg", note: "bingka barandam, a Banjar kind of Ramadan, unlike the usual cake; no picture of Pontianak's was found"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kue_bingka"
+  - "https://id.wikipedia.org/wiki/Bingka"
+  - "https://www.detik.com/kalimantan/wisata/d-7863614/10-oleh-oleh-khas-pontianak-lengkap-dengan-harganya-wajib-dibawa-pulang"
+  - "https://kumparan.com/hipontianak/5-rekomendasi-oleh-oleh-khas-pontianak-yang-wajib-kamu-beli-1y0wNNdkn2v"
+  - "https://kumparan.com/hipontianak/5-kuliner-khas-pontianak-yang-wajib-kamu-coba-ada-bingke-hingga-sotong-pangkong-23eJs01TAVt"
+  - "https://rri.co.id/sintang/kuliner/2746270/makanan-khas-kalimantan-barat-yang-kaya-rasa-dan-tradisi"
+unmodelled:
+  - fact: "Bingke is sold in Jalan Paris II and at the cake shops about Jalan Veteran in Pontianak"
+    class: one-of-many-places
+    missing: "a cake sold at many shops, none of which has a file"
+notes: |
+  A soft, sweet cake of eggs, coconut milk and flour, baked in a mould like a flower, which travellers take home from Pontianak. A small one cost 25,000 to 35,000 rupiah in April 2025 (detik). The city's Malays once made it only in Ramadan; now it is there every day, with cheese, chocolate or pandan too.
+  Bingke berendam, "bathing", lies in a little liquid of its own batter and is much bought in Ramadan to break the fast.
+  The item is the Banjar cake of the south of the island; the Indonesian article says that Pontianak's is like it.

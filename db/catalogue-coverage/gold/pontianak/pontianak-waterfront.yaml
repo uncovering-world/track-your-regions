@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pontianak-waterfront
+ids: {osm: node/8528816450}
+statements:
+  name: Pontianak Waterfront
+  alias: [Waterfront Tepian Kapuas, Waterfront Kapuas]
+  shape: line
+  location: {value: {lat: -0.02961, lon: 109.34599}, source: "https://www.openstreetmap.org/node/8528816450"}
+  length_km: {value: 1.8, source: "https://pontianakpost.jawapos.com/metropolis/2612130023/waterfront-kapuas-pontianak-diperpanjang-penataan-segmen-martapura-kamboja-dimulai", note: "1,785 m joined up from Bardan Nadi to Parit Tokaya at the end of 2022"}
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak, source: "https://pontianakpost.jawapos.com/metropolis/2612130023/waterfront-kapuas-pontianak-diperpanjang-penataan-segmen-martapura-kamboja-dimulai"}
+  construction:
+    - {from: "2020", until: "2022-12-31", source: "https://pontianakpost.jawapos.com/metropolis/2612130023/waterfront-kapuas-pontianak-diperpanjang-penataan-segmen-martapura-kamboja-dimulai", note: "from Bardan Nadi, by Kapuas Indah, to Senghie; opened on that day. 909 m by the city; the same page also has about 990 m from Kapuas Indah to Senghie, which looks like the same stretch"}
+    - {from: "2026", until: "", source: "https://pontianakpost.jawapos.com/metropolis/2612130023/waterfront-kapuas-pontianak-diperpanjang-penataan-segmen-martapura-kamboja-dimulai", note: "from Martapura to Kamboja, under way in December 2026"}
+  stood: {source: "https://infopublik.id/kategori/nusantara/964226/pemkot-pontianak-lanjutkan-pembangunan-waterfront-segmen-gang-kamboja-h-mursyid", note: "the city began the scheme in 2014; no page read dates the opening of the first stretch, and that of 2022 was a later one"}
+  use: {value: promenade on the river, source: "https://pontianak.go.id/pontianak-hari-ini/berita/Diresmikan-Malam-Tahun-Baru,-Edi-Pastikan-Waterfront-Kapuas-Indah~Senghie-Keren"}
+  access: {value: open, source: "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa", note: "a path for people on foot, named among the places to visit in March 2026"}
+  visible: something
+  address: "Jl. Sultan Muhammad, Benua Melayu Laut, Pontianak Selatan"
+  picture: {value: "Morning Situation at Waterfront Pontianak.jpg", note: "in December 2019"}
+kinds:
+  squares-and-streets: {type: promenade}
+sources:
+  - "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa"
+  - "https://www.openstreetmap.org/node/8528816450"
+  - "https://pontianakpost.jawapos.com/metropolis/2612130023/waterfront-kapuas-pontianak-diperpanjang-penataan-segmen-martapura-kamboja-dimulai"
+  - "https://pontianak.go.id/pontianak-hari-ini/berita/Diresmikan-Malam-Tahun-Baru,-Edi-Pastikan-Waterfront-Kapuas-Indah~Senghie-Keren"
+  - "https://infopublik.id/kategori/nusantara/964226/pemkot-pontianak-lanjutkan-pembangunan-waterfront-segmen-gang-kamboja-h-mursyid"
+unmodelled: []
+notes: |
+  Walks along the bank of the Kapuas, with trees, lamps and a view of the Jami mosque. The city builds them stretch by stretch, so that a run-down bank becomes its face.
+  In December 2026 work had begun on the next stretch, from Martapura to Kamboja, under the second Kapuas I bridge; the mayor aims to finish it in 2029.
+  The mayor said in 2022 that traders and electric scooters would be kept off the stretch from Kapuas Indah to Senghie.

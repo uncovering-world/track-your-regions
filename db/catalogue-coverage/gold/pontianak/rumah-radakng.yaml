@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rumah-radakng
+ids: {wikidata: Q139989223, osm: way/368736268}
+statements:
+  name: Rumah Radakng
+  alias: [Radakng House, Rumah Adat Radakng]
+  shape: point
+  location: {value: {lat: -0.04687, lon: 109.31914}, source: "https://www.openstreetmap.org/way/368736268", note: "the middle of the building; Wikidata's point lies 100 m to the east"}
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak > Pontianak Kota, source: "https://www.detik.com/kalimantan/budaya/d-8111172/penasaran-dengan-rumah-radakng-pontianak-ini-ulasannya"}
+  stood: {from: "2013-07-02", source: "https://www.detik.com/kalimantan/budaya/d-8111172/penasaran-dengan-rumah-radakng-pontianak-ini-ulasannya", note: "the day Governor Cornelis opened it; no page read says when it was begun"}
+  use: {value: hall for Dayak culture and its feasts, from: "2013-07-02", source: "https://www.detik.com/kalimantan/budaya/d-8111172/penasaran-dengan-rumah-radakng-pontianak-ini-ulasannya"}
+  access: {value: open, source: "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa", note: "named among the places to visit in the holidays of March 2026, with no hours or price; 07:00-17:00 by Wikivoyage in December 2025"}
+  visible: something
+  address: "Kompleks Perkampungan Budaya, Jl. Sutan Syahrir, Pontianak Kota"
+  picture: "Rumah Radakng di Pontianak (2026) 01.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://www.openstreetmap.org/way/368736268"
+  - "https://www.detik.com/kalimantan/budaya/d-8111172/penasaran-dengan-rumah-radakng-pontianak-ini-ulasannya"
+  - "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa"
+  - "https://disporapar.pontianak.go.id/pariwisata/3"
+  - "https://en.wikivoyage.org/wiki/Pontianak"
+unmodelled: []
+notes: |
+  A longhouse of the Dayak Kanayatn built anew in the city, 138 m long and 7 m high, the largest traditional house of the country by the Indonesian museum of records. It has some 50 rooms, and more than 600 people find room in it. Six pillars at the top carry figures of the hornbill.
+  It is modelled on the old ones; one at Saham in Landak, some 140 years old, is still the home of about 200 people.
+  By the city's tourism office it is of concrete, with carved walls; detik has it of ironwood.
+  Pekan Gawai Dayak, the harvest feast of May, is kept here: gawai-dayak. The Malay house, rumah-adat-melayu, stands next to it.

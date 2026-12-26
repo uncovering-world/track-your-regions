@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kapuas-river-boat-trip
+statements:
+  name: Boat trip on the Kapuas
+  alias: [Susur Sungai Kapuas, Kapuas River Cruise]
+  shape: none
+  is_class: true
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak, source: "https://rri.co.id/pontianak/sudut-pandang/2860543/tips-seru-menikmati-suasana-waterfront-alun-alun-kapuas-pontianak"}
+  held_at: {value: taman-alun-kapuas, source: "https://rri.co.id/pontianak/sudut-pandang/2860543/tips-seru-menikmati-suasana-waterfront-alun-alun-kapuas-pontianak", note: "the boats lie at its quay"}
+  access: {value: open, source: "https://rri.co.id/pontianak/sudut-pandang/2860543/tips-seru-menikmati-suasana-waterfront-alun-alun-kapuas-pontianak", note: "boats and sampans at the quay in October 2026. From 14,000 to 30,000 rupiah by detik in November 2025"}
+  picture: {value: "Menikmati senja di sungai.jpg", note: "from aboard, at dusk"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://rri.co.id/pontianak/sudut-pandang/2860543/tips-seru-menikmati-suasana-waterfront-alun-alun-kapuas-pontianak"
+  - "https://www.detik.com/kalimantan/wisata/d-8214067/wisata-ke-taman-alun-alun-kapuas-pontianak-bisa-ngapain-aja"
+  - "https://kumparan.com/hipontianak/pria-di-pontianak-sulap-kapal-barang-jadi-kapal-wisata-untuk-susur-sungai-kapuas-2018eSJvldP"
+  - "https://kumparan.com/fahruddin-fitriya/memburu-senja-di-garis-khatulistiwa-pontianak-26MV8k2KoIF"
+  - "https://travel.detik.com/domestic-destination/d-3897921/susur-sungai-kapuas-cara-terbaik-habiskan-malam-di-pontianak"
+  - "https://travel.detik.com/fototravel/d-6130001/seru-menyusuri-sungai-kapuas-naik-kapal-wisata"
+  - "https://en.wikivoyage.org/wiki/Pontianak"
+unmodelled:
+  - fact: "Several owners run boats from more than one quay, such as Taman Alun Kapuas and the harbour of Senghie"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Half an hour to an hour on the longest river of the country, best at sunset: the houses on posts along the banks, the Kapuas bridge, the mosque and the palace of the sultans. Boats have been seen to sell food and drink aboard and to leave when they are full.
+  One of them, KM Tepian Senghie, was an ironwood freighter; it has carried up to 150 guests since 14 March 2023, from the harbour of Senghie.
+  By detik in 2018 the boats stop at 21:00; no newer page read says how late they go.

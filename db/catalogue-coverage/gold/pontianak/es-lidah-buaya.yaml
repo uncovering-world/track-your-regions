@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: es-lidah-buaya
+statements:
+  name: Es lidah buaya
+  alias: [Aloe vera drink, Minuman lidah buaya]
+  shape: none
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak, source: "https://travel.detik.com/domestic-destination/d-3263717/aneka-minuman-khas-pontianak-yang-menggoyang-lidah"}
+  picture: {value: "Es Lidah Buaya.JPG", note: "a glass in a restaurant in Jakarta, 2011"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://travel.detik.com/domestic-destination/d-3263717/aneka-minuman-khas-pontianak-yang-menggoyang-lidah"
+  - "https://pontianakpost.jawapos.com/pro-bisnis/2310230032/melihat-sentra-lidah-buaya-di-siantan-pontianak"
+  - "https://id.wikipedia.org/wiki/Kota_Pontianak"
+unmodelled:
+  - fact: "Es lidah buaya is sold at many food stalls of Pontianak"
+    class: one-of-many-places
+    missing: "a drink sold at many places, none of which has a file"
+notes: |
+  Pieces of aloe vera, soft as jelly, with ice and a flavouring such as lychee or a fruit syrup. The plant is not native to Borneo, but it grows large, dense leaves on the peat of Siantan Hulu in the north of the city.
+  The fields there shrink. They were some 200 hectares and were down to between ten and twenty in October 2023, since a kilogram of leaves brings the grower only 1,500 to 2,000 rupiah (Pontianak Post).
+  No Wikidata item of the drink.

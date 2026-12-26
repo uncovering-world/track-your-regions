@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: warung-kopi-asiang
+ids: {osm: node/12207995082}
+statements:
+  name: Warung Kopi Asiang
+  alias: [Kopi Asiang, Kopi Telanjang]
+  shape: point
+  location: {value: {lat: -0.03603, lon: 109.33385}, source: "https://www.openstreetmap.org/node/12207995082"}
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak > Pontianak Selatan, source: "https://food.detik.com/info-kuliner/d-7844532/mampir-ke-pontianak-jangan-lupa-cicip-5-kuliner-legendaris-ini"}
+  founded: {from: "1958", source: "https://www.liputan6.com/lifestyle/read/8268930/meracik-kopi-bertelanjang-dada-tradisi-ikonik-kopi-asiang-sejak-1958"}
+  use: {value: coffee house, source: "https://food.detik.com/info-kuliner/d-7844532/mampir-ke-pontianak-jangan-lupa-cicip-5-kuliner-legendaris-ini", note: "in a shophouse, by CNN Indonesia after years as a street stall; no page read says since when"}
+  stood: {source: "https://www.cnnindonesia.com/gaya-hidup/20170822121023-262-236411/geliat-kehidupan-pontianak-setelah-kopi-telanjang-asiang", note: "a shophouse; no page read dates it"}
+  access: {value: open, source: "https://food.detik.com/tempat-makan/d-8635344/5-kopitiam-legendaris-di-indonesia-ada-yang-eksis-sejak-1921", note: "at work by that page of 26 August 2026. CNN Indonesia gave some 03:00-18:00 in August 2017; no newer page read gives the hours"}
+  visible: something
+  address: "Jl. Merapi, Benua Melayu Darat, Pontianak Selatan"
+  picture: {rule: "the owner pouring coffee bare-chested at the counter", note: "no picture of the house was found on Commons in December 2026"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://www.liputan6.com/lifestyle/read/8268930/meracik-kopi-bertelanjang-dada-tradisi-ikonik-kopi-asiang-sejak-1958"
+  - "https://food.detik.com/tempat-makan/d-8635344/5-kopitiam-legendaris-di-indonesia-ada-yang-eksis-sejak-1921"
+  - "https://food.detik.com/info-kuliner/d-7844532/mampir-ke-pontianak-jangan-lupa-cicip-5-kuliner-legendaris-ini"
+  - "https://www.liputan6.com/lifestyle/read/5216038/sambangi-warung-kopi-legendaris-di-pontianak-anies-baswedan-pemiliknya-hampir-selalu-telanjang-dada-saat-meracik"
+  - "https://www.cnnindonesia.com/gaya-hidup/20170822121023-262-236411/geliat-kehidupan-pontianak-setelah-kopi-telanjang-asiang"
+  - "https://www.liputan6.com/lifestyle/read/6151672/15-makanan-khas-pontianak-halal-yang-populer-di-2025-legendaris-dan-kekinian"
+  - "https://www.openstreetmap.org/node/12207995082"
+unmodelled: []
+notes: |
+  A coffee house known all over Indonesia for its owner, whom everybody calls Asiang: he brews and pours the coffee by hand, bare to the waist, hence "naked coffee". It is robusta from Kalimantan, black or with milk. Fried bananas, bread with srikaya and half-boiled eggs go with it. A cup cost from 7,000 rupiah in March 2025. Liputan6 has it on its list of the city's halal food (September 2025).
+  In August 2017 it was busiest from six to eleven in the morning (CNN Indonesia). In August 2026 the house also opened a stall at Kampung Legendaris in the mall Ciputra in Jakarta.
+  No Wikidata item.

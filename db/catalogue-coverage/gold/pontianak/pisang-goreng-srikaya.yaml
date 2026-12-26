@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pisang-goreng-srikaya
+statements:
+  name: Pisang goreng srikaya
+  alias: [Pisang goreng srikaye]
+  shape: none
+  placed_in: {value: Indonesia > West Kalimantan, source: "https://rri.co.id/kuliner/1510633/pisang-goreng-srikaya-camilan-ikonik-dari-kalbar", note: "in Pontianak and round it above all"}
+  held_at: {value: warung-kopi-asiang, source: "https://rri.co.id/kuliner/1510633/pisang-goreng-srikaya-camilan-ikonik-dari-kalbar"}
+  picture: {rule: "fried bananas with srikaya spread on them", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://rri.co.id/kuliner/1510633/pisang-goreng-srikaya-camilan-ikonik-dari-kalbar"
+  - "https://kumparan.com/hipontianak/5-rekomendasi-oleh-oleh-khas-pontianak-yang-wajib-kamu-beli-1y0wNNdkn2v"
+  - "https://www.liputan6.com/lifestyle/read/6149802/15-rekomendasi-tempat-makan-enak-di-pontianak-yang-wajib-dicoba-wisata-kuliner-menarik-2025"
+  - "https://www.liputan6.com/regional/read/5138239/jajanan-tradisional-pontianak-yang-siap-menggoyang-lidah-wisatawan"
+unmodelled:
+  - fact: "Fried bananas with srikaya are served at Aming, in Jalan Gajah Mada and at many other coffee houses of Pontianak"
+    class: one-of-many-places
+    missing: "a snack sold at many places; held_at names only the one with a file"
+notes: |
+  Bananas of the kepok or nipah sort, fried in batter until golden and spread with srikaya, a thick jam of eggs, coconut milk, sugar and pandan leaf. One has it with coffee, in the morning or late in the afternoon, and shops sell the jam to take home. A piece cost 2,500 to 3,000 rupiah in November 2022 (Liputan6).
+  The jam came with the Chinese and Malay kitchens and is known in Malaysia and Singapore too.
+  No Wikidata item of the Pontianak way.

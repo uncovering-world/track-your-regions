@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kapuas-river
+ids: {wikidata: Q841359}
+statements:
+  name: Kapuas River
+  alias: [Sungai Kapuas, Kapuas Buhang, Batang Lawai]
+  shape: line
+  length_km: {value: 1143, source: "https://id.wikipedia.org/wiki/Sungai_Kapuas"}
+  location: {value: {lat: -0.0245, lon: 109.3445}, source: "judgement", note: "the river in the middle of the city, between Taman Alun Kapuas and the mosque; Wikidata's point is some 65 km upstream"}
+  placed_in: {value: Indonesia > West Kalimantan, source: "https://id.wikipedia.org/wiki/Sungai_Kapuas"}
+  access: {value: open, source: "https://rri.co.id/pontianak/sudut-pandang/2860543/tips-seru-menikmati-suasana-waterfront-alun-alun-kapuas-pontianak", note: "from the promenades and on boats; in the city from the quay of Taman Alun Kapuas"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kapuas_River"
+  picture: {value: "Kapuas River.jpg", note: "taken in March 1998"}
+  line: {osm: relation/317445}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://id.wikipedia.org/wiki/Sungai_Kapuas"
+  - "https://rri.co.id/pontianak/sudut-pandang/2860543/tips-seru-menikmati-suasana-waterfront-alun-alun-kapuas-pontianak"
+  - "https://en.wikipedia.org/wiki/Kapuas_River"
+  - "https://de.wikipedia.org/wiki/Kapuas_(Fluss)"
+  - "https://www.openstreetmap.org/relation/317445"
+unmodelled: []
+notes: |
+  The longest river of Indonesia, 1,143 km from the Müller mountains to the sea, and the road into the interior of West Kalimantan. More than 33 rivers run into it, and more than 700 kinds of fish live in it.
+  Pontianak grew where the Landak joins it; the delta spreads to the west and southwest of the city, and its northernmost arm is the widest. In the city one sees the river from pontianak-waterfront and Taman Alun Kapuas or on a boat; on the last night of the fasting month the cannon of meriam-karbit are fired from both its banks.

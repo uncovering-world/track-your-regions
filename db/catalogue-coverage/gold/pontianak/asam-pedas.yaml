@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: asam-pedas
+ids: {wikidata: Q4803469}
+statements:
+  name: Asam pedas
+  alias: [Ikan asam pedas, Asam padeh]
+  shape: none
+  placed_in:
+    - {value: Indonesia > West Kalimantan > Pontianak, source: "https://pontianakpost.jawapos.com/for-her/2410240029/asam-pedas-penggugah-selera-ala-chef-hotel-aston", note: "with sour aubergine and pineapple; it tastes unlike that of other regions, says a woman of the city"}
+    - {value: Indonesia, source: "https://ms.wikipedia.org/wiki/Asam_pedas", note: "in Sumatra and West Kalimantan"}
+    - {value: Malaysia, source: "https://ms.wikipedia.org/wiki/Asam_pedas"}
+    - {value: Singapore, source: "https://ms.wikipedia.org/wiki/Asam_pedas"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Asam_pedas"
+  picture: {value: "Ikan Asam Pedas Mempawah.jpg", note: "from Mempawah, outside the city"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Asam_pedas"
+  - "https://id.wikipedia.org/wiki/Asam_pedas"
+  - "https://ms.wikipedia.org/wiki/Asam_pedas"
+  - "https://pontianakpost.jawapos.com/for-her/2410240029/asam-pedas-penggugah-selera-ala-chef-hotel-aston"
+  - "https://pontianakpost.jawapos.com/metropolis/2609220090/sah-jadi-kekayaan-intelektual-komunal-kuliner-ikan-asam-pedas-pontianak-resmi-dicatatkan-kemenkum"
+  - "https://kumparan.com/hipontianak/5-rekomendasi-tempat-makan-seafood-di-pontianak-harga-mulai-rp-18-ribu-1yCnpO6cNSV"
+  - "https://kumparan.com/hipontianak/5-makanan-khas-pontianak-yang-bisa-dibuat-di-rumah-1xWoBbpyfSy"
+unmodelled:
+  - fact: "Asam pedas is a dish that a traveller to Pontianak expects, and a form of a dish of three countries"
+    class: belongs-elsewhere
+    missing: "a dish of a wider region that a city's travellers expect"
+  - fact: "Ikan asam pedas of Pontianak was entered in Indonesia's register of communal intellectual property, as traditional knowledge, by September 2026"
+    class: product-label
+    missing: "the protected name of a dish and when it was granted"
+  - fact: "Asam pedas is served at Pondok 18 Seafood in Jalan Teuku Umar and at other seafood houses of Pontianak"
+    class: one-of-many-places
+    missing: "a dish served at many houses, none of which has a file"
+notes: |
+  Fish in a sour, hot, red broth without coconut milk. Pontianak's cooks take catfish of the river, such as patin and baung, or fish of the sea, such as mackerel and red snapper. They make it sour with sour aubergine, pineapple and lime, and scent it with turmeric leaf and lemongrass.
+  The Malays and the Minangkabau both cook it, so the English and the Indonesian article call its origin unclear; the Malay one believes that it comes from Malacca. In September 2026 the ministry of law handed the city the certificate that registers Pontianak's as traditional knowledge (Pontianak Post).

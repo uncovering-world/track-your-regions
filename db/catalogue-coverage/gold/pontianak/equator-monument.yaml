@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: equator-monument
+ids: {wikidata: Q3268195, osm: node/2291073124}
+statements:
+  name: Equator Monument
+  alias: [Tugu Khatulistiwa]
+  shape: point
+  location: {lat: 0.00106, lon: 109.32222}
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak > Pontianak Utara, source: "https://disporapar.pontianak.go.id/pariwisata/6"}
+  construction:
+    - {from: "1928", until: "1928", source: "https://www.detik.com/kalimantan/wisata/d-7925401/mengenal-tugu-khatulistiwa-dan-sederet-daya-tariknya", note: "a post with an arrow"}
+    - {from: "1930", until: "1930", source: "https://id.wikipedia.org/wiki/Tugu_Khatulistiwa", note: "the post was given a circle beside its arrow; detik has the circle in the arrow's place"}
+    - {from: "1938", until: "1938", source: "https://www.detik.com/kalimantan/wisata/d-7925401/mengenal-tugu-khatulistiwa-dan-sederet-daya-tariknya", note: "built anew, with four posts of ironwood"}
+    - {from: "1990", until: "1991-09-21", source: "https://www.detik.com/kalimantan/wisata/d-7925401/mengenal-tugu-khatulistiwa-dan-sederet-daya-tariknya", note: "a dome over it, with a copy five times as large on the top"}
+  stood: {from: "1928", source: "https://www.detik.com/kalimantan/wisata/d-7925401/mengenal-tugu-khatulistiwa-dan-sederet-daya-tariknya", note: "the first post; the posts inside are of 1938, and the dome and the large copy one sees from the road of 1991"}
+  maker: {value: Friedrich Silaban, role: architect, source: "https://id.wikipedia.org/wiki/Tugu_Khatulistiwa", note: "of the monument of 1938, which stands inside"}
+  use:
+    - {value: mark of the equator, from: "1928", source: "https://www.detik.com/kalimantan/wisata/d-7925401/mengenal-tugu-khatulistiwa-dan-sederet-daya-tariknya"}
+    - {value: museum, source: "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa", note: "of the monument and of the stars, in the building under the dome; no page read says since when"}
+  access: {value: open, source: "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa", note: "daily 08:00-16:00, 10,000 rupiah, in March 2026, as in May 2025; foreigners 20,000 by Wikivoyage in December 2025. An older guide by IDN Times, last changed in 2023, has 07:30-21:00 and no charge"}
+  visible: something
+  address: "Jl. Khatulistiwa, Batu Layang, Pontianak Utara"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Equator_Monument"
+  picture: "Tugu Khatulistiwa Pontianak 2024 03.jpg"
+kinds:
+  monuments-and-memorials: {type: monument}
+sources:
+  - "https://disporapar.pontianak.go.id/pariwisata/6"
+  - "https://www.detik.com/kalimantan/wisata/d-7925401/mengenal-tugu-khatulistiwa-dan-sederet-daya-tariknya"
+  - "https://id.wikipedia.org/wiki/Tugu_Khatulistiwa"
+  - "https://www.idntimes.com/travel/destination/destinasi-wisata-di-pontianak-c1c2-01-k9yrz-m49bt5"
+  - "https://www.detik.com/kalimantan/wisata/d-8410234/11-tempat-wisata-lebaran-di-kota-pontianak-nggak-cuma-tugu-khatulistiwa"
+  - "https://en.wikipedia.org/wiki/Equator_Monument"
+  - "https://pontianak.go.id/pontianak-hari-ini/berita/Renovasi-Monumen-Tugu-Khatulistiwa,-Jadikan-Ikon-Kebanggaan-Pontianak"
+  - "https://en.wikivoyage.org/wiki/Pontianak"
+  - "https://www.openstreetmap.org/node/2291073124"
+unmodelled: []
+notes: |
+  The mark of the line that parts the northern half of the earth from the southern, and the emblem of the city. The monument of 1938 stands inside, under the dome: four posts of belian, the ironwood of Borneo, two of them 3.05 m high and two 4.40 m, which carry an arrow and a circle with the word EVENAAR, Dutch for equator.
+  It is not on the line. In March 2005 a team of the state's technology agency measured the equator about 117 m from the monument, towards the Kapuas; a post of plastic pipe and a string marked the spot.
+  In September 2022 the city was repairing the building and the museum under the monument, to be done by the end of that year. A smaller copy stands in Taman Alun Kapuas.
+  Around 21-23 March and 21-23 September the sun stands right overhead at noon and shadows vanish: kulminasi-matahari.
+  The articles put it 3 km from the centre, Wikivoyage 11 km by road, the city's tourism office half an hour's drive.

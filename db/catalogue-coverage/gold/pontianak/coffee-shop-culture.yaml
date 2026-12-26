@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coffee-shop-culture
+statements:
+  name: Coffee-house life of Pontianak
+  alias: [Warung kopi, Ngopi]
+  shape: none
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak, source: "https://kumparan.com/hipontianak/5-warkop-legendaris-di-pontianak-ada-yang-berusia-87-tahun-1xjwZcujoKN"}
+  held_at: {value: warung-kopi-asiang, source: "https://kumparan.com/hipontianak/5-warkop-legendaris-di-pontianak-ada-yang-berusia-87-tahun-1xjwZcujoKN"}
+  picture: {rule: "guests at a coffee house in Pontianak", note: "no picture of one was found on Commons in December 2026"}
+kinds:
+  local-customs: {}
+sources:
+  - "https://kumparan.com/hipontianak/5-warkop-legendaris-di-pontianak-ada-yang-berusia-87-tahun-1xjwZcujoKN"
+  - "https://food.detik.com/info-kuliner/d-7137310/5-warung-kopi-legendaris-di-pontianak-ada-yang-berusia-88-tahun"
+  - "https://kumparan.com/hipontianak/gals-wajah-baru-coffee-street-gajah-mada-pontianak-25XzHZpcTok"
+  - "https://www.cnnindonesia.com/gaya-hidup/20170822121023-262-236411/geliat-kehidupan-pontianak-setelah-kopi-telanjang-asiang"
+unmodelled:
+  - fact: "People sit over coffee at Djaja, Winny, Suka Hati, Aming and many other houses of Pontianak"
+    class: one-of-many-places
+    missing: "a custom kept at many places; held_at names only the one with a file"
+notes: |
+  Pontianak is called the city of a thousand coffee houses, and there is one at almost every corner, plain or modern. Chinese settlers on the island made the habit their own, by detik, and their houses live on. People come before the sun is high, at the time of CNN Indonesia's visit in 2017 mostly men, for a black coffee or one with milk and fried bananas, and leave for work about eight.
+  The oldest is held to be Djaja in Jalan Tanjungpura, of 1935. Winny in Jalan Gajah Mada dates from 1940, Asiang from 1958 and Aming from 1970; Suka Hati from 1942 by one page and 1972 by another. Along Jalan Gajah Mada people also drink by the roadside; one place there, Gals Coffee, opened in July 2025 and never shuts.

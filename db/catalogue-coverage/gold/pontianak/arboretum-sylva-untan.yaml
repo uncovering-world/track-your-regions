@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: arboretum-sylva-untan
+ids: {osm: way/288595076}
+statements:
+  name: Arboretum Sylva Untan
+  alias: [Hutan Arboretum Sylva Universitas Tanjungpura, Hutan Sylva UNTAN, Hutan Kota Pontianak]
+  shape: area
+  outline: {osm: way/288595076}
+  location: {value: {lat: -0.05676, lon: 109.34958}, source: "https://www.openstreetmap.org/way/288595076"}
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak, source: "https://disporapar.pontianak.go.id/pariwisata/16"}
+  founded: {from: "1989-10", source: "https://kumparan.com/hipontianak/arboretum-sylva-hutan-tropis-di-tengah-kota-pontianak-1uKEXFJih3y", note: "when students of forestry began to clear the grass"}
+  stood: {from: "1989~", source: "https://kumparan.com/hipontianak/arboretum-sylva-hutan-tropis-di-tengah-kota-pontianak-1uKEXFJih3y", note: "planted from October 1989; work stopped for want of money and went on in 1990, and the page names no year of an end"}
+  use: {value: arboretum of the university and city wood, source: "https://disporapar.pontianak.go.id/pariwisata/16"}
+  access: {value: open, source: "https://pontianakpost.jawapos.com/metropolis/2610300023/sulur-manifestasi-hutan-adat-dalam-kriya-kalbar-pamerkan-puluhan-karya-seni-rupa-seniman-kalbar", note: "an exhibition was held in it from 28 to 31 October 2026"}
+  visible: something
+  address: "Jl. Jenderal Ahmad Yani, Pontianak"
+  picture: {value: "Nature Near UNTAN.jpg", note: "by the arboretum, September 2023"}
+kinds:
+  parks-and-gardens: {}
+sources:
+  - "https://www.openstreetmap.org/way/288595076"
+  - "https://disporapar.pontianak.go.id/pariwisata/16"
+  - "https://kumparan.com/hipontianak/arboretum-sylva-hutan-tropis-di-tengah-kota-pontianak-1uKEXFJih3y"
+  - "https://pontianakpost.jawapos.com/metropolis/2610300023/sulur-manifestasi-hutan-adat-dalam-kriya-kalbar-pamerkan-puluhan-karya-seni-rupa-seniman-kalbar"
+  - "https://pontianakpost.jawapos.com/metropolis/2410310059/hutan-arboretum-sylva-kota-pontianak-oase-hijau-di-tengah-kota-khatulistiwa"
+unmodelled: []
+notes: |
+  A wood in the middle of the hot city, on the ground of Tanjungpura University. Students of its forestry faculty planted it on a former trial field for cassava and maize that had gone to tall grass. By a page of 2020 it holds nearly 1,000 species of plants on 3.48 hectares.
+  People come to run in the morning, to ride a bicycle, to take photographs or to play with their children.
+  The map has a second object, Taman Arboretum Sylva Untan, for the small park at its edge on the main road.

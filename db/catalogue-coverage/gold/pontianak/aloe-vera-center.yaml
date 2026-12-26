@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aloe-vera-center
+statements:
+  name: Aloe Vera Center (UPTD Agribisnis)
+  shape: point
+  placed_in: {value: Indonesia > West Kalimantan > Pontianak > Pontianak Utara, source: "https://dppp.pontianak.go.id/artikel/61-inside-uptd-agribisnis.html"}
+  stood: {source: "https://dppp.pontianak.go.id/artikel/61-inside-uptd-agribisnis.html", note: "there by August 2019; no page read says when it was opened"}
+  use: {value: city's farm for teaching about aloe vera, source: "https://kaltim.idntimes.com/travel/destination/wisata-lidah-buaya-pontianak-ada-800-pot-hingga-ikan-hias-00-stls6-crmjd2"}
+  access: {value: open, source: "https://kaltim.idntimes.com/travel/destination/wisata-lidah-buaya-pontianak-ada-800-pot-hingga-ikan-hias-00-stls6-crmjd2", note: "about 1,000 visitors a month in November 2026, most of them school groups; back to its normal running, by the same page. An older guide by IDN Times, last changed in 2023, has 07:00-17:00 and 5,000 rupiah; no page of this or last year read gives the hours"}
+  visible: something
+  address: "Jl. Budi Utomo No. 29, Siantan Hilir, Pontianak Utara"
+  picture: {rule: "rows of large aloe plants in pots at the centre", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  farms-and-workshops: {}
+sources:
+  - "https://dppp.pontianak.go.id/artikel/61-inside-uptd-agribisnis.html"
+  - "https://kaltim.idntimes.com/travel/destination/wisata-lidah-buaya-pontianak-ada-800-pot-hingga-ikan-hias-00-stls6-crmjd2"
+  - "https://disporapar.pontianak.go.id/pariwisata/9"
+  - "https://pontianakpost.jawapos.com/pro-bisnis/2310230032/melihat-sentra-lidah-buaya-di-siantan-pontianak"
+  - "https://www.idntimes.com/travel/destination/destinasi-wisata-di-pontianak-c1c2-01-k9yrz-m49bt5"
+unmodelled: []
+notes: |
+  Pontianak stands on peat, and aloe vera grows large on it. The city keeps this place to show the plant and what is made of it: jelly, dodol, chocolate, tea and the drink, es-lidah-buaya. Visitors may taste them and buy some. There are nearly 800 pots of aloe, an orchid house and ornamental fish.
+  It is there to teach and not to produce. The aloe fields of Siantan Hulu shrank from some 200 hectares to between ten and twenty by 2023.
+  IDN Times puts it in Siantan Hulu, the city's farm office in Siantan Hilir. No page read says when it was founded, and neither Wikidata nor the map has it.
