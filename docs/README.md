@@ -54,6 +54,7 @@ decided. § Where things live says what goes where.
 | [review-surface.md](tech/review-surface.md) | How much review a branch asks for — the baseline over merged PRs, the budget it sets and the rule for moving it |
 | [work-tracking.md](tech/work-tracking.md) | How work is tracked — the board and the metadata an issue carries, picking work, the queues, triage and how an issue is written |
 | [shared-frontend-patterns.md](tech/shared-frontend-patterns.md) | Shared UI components and utilities — full inventory with "use this, not that" reference |
+| [design-system.md](tech/design-system.md) | How a screen is built: the meaning of each colour, text sizes, spaces, corners, when a tile, a row, a card, the panel or a dialog, pictures, and what not to do |
 | [interface-writing.md](tech/interface-writing.md) | How the text on screen is written: sentence length, figures, dates, the source named, what a card asks first, each role's words |
 | [maplibre-patterns.md](tech/maplibre-patterns.md) | MapLibre + react-map-gl patterns and pitfalls — overlapping layers, MVT properties, feature IDs, fonts, paint priority |
 | [world-view-import.md](tech/world-view-import.md) | WorldView Import — matching algorithm, API endpoints, admin UI |

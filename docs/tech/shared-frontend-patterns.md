@@ -390,6 +390,8 @@ carry one are counted in its allowance until #2446 and #2447 rewrite them.
 
 ## Colours
 
+How these colours, the type, the spaces and the components make a screen is [design-system.md](design-system.md).
+
 Every colour of the interface is a token in `frontend/src/theme/tokens.ts`, named for what it means and given in both themes ([ADR-0314](../decisions/0314-a-travellers-screen-is-the-map-and-one-still-panel-and-green-says-only-i-was-here.md)). `theme.ts` hands them to MUI, so a component asks the theme and spells no hex of its own.
 
 | For | Use |
