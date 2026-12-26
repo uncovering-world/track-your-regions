@@ -4,7 +4,8 @@
  * (`db/acceptedReadings.ts`) beside what it reports.
  *
  * A run the gate does not hold has every reading accepted, but for a coordinate
- * its source does not report, which says nothing of the place (#3068). A held run, whose
+ * its source does not report, which says nothing of the place (#3068), and makers it
+ * does not read. A held run, whose
  * source is gated on a place readers see, has every reading accepted but these:
  * - one that would change what the place shows and that the gate held
  *   (`computeChangeSet`, over `asThePlaceWouldShow`), whose card publishes it;
@@ -22,8 +23,9 @@ import { jsonEquals } from '@tyr/shared/equality';
 import { LOCATION_UNCHANGED_METERS } from '@tyr/shared/moves';
 import { acceptedFieldsOf, type AcceptedField } from '../../db/acceptedReadings.js';
 import type { Reading } from '../../db/shownReading.js';
-import { VIEW_FIELDS, type ViewField } from '../../db/sourceViews.js';
+import { SHOWN_FIELDS, type ShownField } from '../../db/sourceViews.js';
 import type { ChangeSetResult, RefusedValues } from './changeSet.js';
+import { refusedMakers } from './makerWrites.js';
 import { CLAIM_OF, metresApart, sameValue, type Spot } from './sourceView.js';
 
 export interface RunReading {
@@ -46,13 +48,15 @@ export interface RunReading {
 }
 
 /** Whether a curator said no to the field's value in `reading`, or to its picture's credit. */
-function isRefused(field: ViewField, reading: Reading, refused: RefusedValues | null | undefined): boolean {
+function isRefused(field: ShownField, reading: Reading, refused: RefusedValues | null | undefined): boolean {
   if (!refused) return false;
   const again = (changed: string, value: unknown) => Object.hasOwn(refused, changed) && jsonEquals(refused[changed], value);
   switch (field) {
     case 'location': return again('location', { lon: reading.lon, lat: reading.lat });
     case 'imageUrl': return again('imageUrl', reading.imageUrl) || again('metadata.imageCredit', reading.imageCredit);
-    case 'wikipediaUrl': return again('metadata.wikipediaUrl', reading.wikipediaUrl);
+    case 'makers': return refusedMakers(refused, reading.makers ?? []);
+    case 'wikipediaUrl':
+    case 'website': return again(`metadata.${field}`, reading[field]);
     default: return again(field, reading[field]);
   }
 }
@@ -63,9 +67,10 @@ function isNewSpot({ reported, accepted }: RunReading): boolean {
   return moved === null || moved === 0 || moved >= LOCATION_UNCHANGED_METERS;
 }
 
-/** The view fields of the run's reading that are accepted as it writes them. */
+/** The fields of the run's reading that are accepted as it writes them. */
 export function acceptedOnRun(run: RunReading): readonly AcceptedField[] {
-  const brought = VIEW_FIELDS.filter(field => field !== 'location' || run.reported.lon !== null);
+  const brought = SHOWN_FIELDS.filter(field => (
+    field === 'location' ? run.reported.lon !== null : field !== 'makers' || run.reported.makers !== null));
   if (!run.held) return brought;
   // A picture is accepted with its credit, so a credit that waits keeps both waiting.
   const held = new Set(acceptedFieldsOf(run.heldFields.map(change => change.field))

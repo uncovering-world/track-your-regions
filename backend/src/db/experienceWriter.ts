@@ -623,7 +623,7 @@ const LISTED_PART = `EXISTS (SELECT 1 FROM experience_parts listed WHERE listed.
  * that kind's record has left: the names in other languages, the tags, and the
  * keys `metadata` its source's runs write (`metadataOfSource`). Nothing but a
  * kind writes them, so nobody would correct them on a part in none: the
- * Danish Trelleborg would keep the website of the museum at the Swedish one.
+ * Danish Trelleborg would go on lying in ruins, as the Swedish one does.
  * A field a curator claimed stays. Answers whether the part is in no kind now,
  * so what else the kind wrote goes too (`kindContent.ts`).
  *
@@ -634,7 +634,8 @@ const LISTED_PART = `EXISTS (SELECT 1 FROM experience_parts listed WHERE listed.
  * The name, the subtitle, the picture, the coordinate and the article are not
  * this function's: a part in a kind shows them by an order of its sources
  * (`shown_reading()`, ADR-0287), and on one in none its site's own writers set
- * them (`partFieldsWriter.ts`). Nor is the description, which UNESCO's source
+ * them (`partFieldsWriter.ts`). The website is shown by the same order, and goes
+ * with the last kind by it (`settle_shown_values()`). Nor is the description, which UNESCO's source
  * alone writes (`releaseUnescoText`).
  */
 export async function clearKindFields(client: PoolClient, part: LockedExperience, metadata: readonly string[]): Promise<boolean> {
@@ -721,10 +722,11 @@ export async function insertSeparatedExperience(
            CASE WHEN m.source_id = $3 AND NOT (${claimedSql('e', 'description')} AND e.metadata->>'descriptionAdaptedFrom' IS NULL) THEN e.description END, e.tags, stands.point,
            CASE WHEN m.reported_name IS NULL THEN e.image_url ELSE m.reported_image_url END,
            -- What OpenStreetMap said goes only with the outline it is about;
-           -- the picture's credit and the article are the view's (#1975). The
-           -- article is read on its own column: a view can hold one without
-           -- having recorded a name.
-           (COALESCE(e.metadata, '{}'::jsonb) - 'imageCredit' - 'wikipediaUrl'
+           -- the picture's credit and the article are the view's (#1975), the
+           -- article read on its own column: a view can hold one without having
+           -- recorded a name. The website is left out: the place shows what is
+           -- accepted of it once the record is on it (ADR-0329).
+           (COALESCE(e.metadata, '{}'::jsonb) - 'imageCredit' - 'wikipediaUrl' - 'website'
               - CASE WHEN ${DRAWS_AN_OUTLINE} THEN '' ELSE 'osm' END
               - CASE WHEN m.source_id = $3 THEN '{}'::text[] ELSE ARRAY['unesco', 'descriptionAdaptedFrom'] END)
              || jsonb_strip_nulls(jsonb_build_object(

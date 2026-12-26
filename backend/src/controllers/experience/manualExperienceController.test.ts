@@ -137,6 +137,12 @@ describe('createManualExperience curation state', () => {
 
     const insert = mockClientQuery.mock.calls.find(([sql]) => typeof sql === 'string' && sql.includes('INSERT INTO experiences'));
     expect(insert?.[1]?.at(-1)).toEqual(['name', 'location', 'description']);
+
+    mockClientQuery.mockClear();
+    queueQueries();
+    await answerRoute(postRoot, { body: { ...BODY, websiteUrl: 'https://overlook.example/' }, user: ADMIN } as never, makeRes() as never);
+    const linked = mockClientQuery.mock.calls.find(([sql]) => typeof sql === 'string' && sql.includes('INSERT INTO experiences'));
+    expect(linked?.[1]?.at(-1)).toEqual(['name', 'location', 'description', 'metadata.website']);
   });
 
   it('records the region it was created in, why, and the curator\'s words (#863)', async () => {

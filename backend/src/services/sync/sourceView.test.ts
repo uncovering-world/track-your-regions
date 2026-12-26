@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { Maker } from '@tyr/shared/makers';
 import type { Reading, ShownReading } from '../../db/shownReading.js';
 import { asThePlaceWouldShow, reportedArticle, withItsAcceptedPicture, type ViewRecord } from './sourceView.js';
 
@@ -12,24 +13,26 @@ import { asThePlaceWouldShow, reportedArticle, withItsAcceptedPicture, type View
 const COMMONS = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
 const ARTICLE = 'https://en.wikipedia.org/wiki/Dome_of_the_Rock';
 
+const WEBSITE = 'https://www.domeoftherock.example/';
+
 const RECORD: ViewRecord = {
   name: 'Dome of the Rock',
   subtitle: 'Shrine built by the Umayyads in 691-692',
   imageUrl: `${COMMONS}Archaeology.jpg`,
   lon: 35.2433,
   lat: 31.7781,
-  metadata: { wikidataQid: 'Q9480', imageCredit: { artist: 'Archaeology photographer' }, wikipediaUrl: ARTICLE },
+  metadata: { wikidataQid: 'Q9480', imageCredit: { artist: 'Archaeology photographer' }, wikipediaUrl: ARTICLE, website: WEBSITE },
 };
 
 const HOLDS: Reading = {
   name: 'Dome of the Rock', subtitle: 'Islamic shrine on the Temple Mount', imageUrl: `${COMMONS}Worship.jpg`,
-  imageCredit: { artist: 'Worship photographer' }, wikipediaUrl: null, lon: 35.2353, lat: 31.7781,
+  imageCredit: { artist: 'Worship photographer' }, wikipediaUrl: null, website: null, makers: [], lon: 35.2353, lat: 31.7781,
 };
 
 /** What the place would show with the run's own reading first in every field. */
 const OWN: ShownReading = {
   name: RECORD.name, subtitle: RECORD.subtitle, imageUrl: RECORD.imageUrl, imageCredit: RECORD.metadata.imageCredit,
-  wikipediaUrl: ARTICLE, lon: RECORD.lon, lat: RECORD.lat, onOutline: false,
+  wikipediaUrl: ARTICLE, website: WEBSITE, makers: [], lon: RECORD.lon, lat: RECORD.lat, onOutline: false,
 };
 
 describe('asThePlaceWouldShow', () => {
@@ -38,15 +41,26 @@ describe('asThePlaceWouldShow', () => {
   });
 
   it('is what another source gives where it comes first, a picture with its credit', () => {
-    const written = asThePlaceWouldShow(RECORD, HOLDS, { ...OWN, ...HOLDS, wikipediaUrl: ARTICLE }, []);
+    const written = asThePlaceWouldShow(RECORD, HOLDS, { ...OWN, ...HOLDS, wikipediaUrl: ARTICLE, website: WEBSITE }, []);
     expect(written).toEqual({
       ...RECORD, subtitle: HOLDS.subtitle, imageUrl: HOLDS.imageUrl, lon: HOLDS.lon,
       metadata: { ...RECORD.metadata, imageCredit: HOLDS.imageCredit },
     });
   });
 
-  it('empties what no source gives any more, the credit and the article as keys', () => {
-    const written = asThePlaceWouldShow(RECORD, HOLDS, { ...OWN, subtitle: null, imageUrl: null, imageCredit: null, wikipediaUrl: null }, []);
+  it("names the makers the place would show, a claimed list's only from the source shown, and none for a run that reads none (#3549)", () => {
+    const [HIS, OTHERS] = ['Q9450301', 'Q9450302'].map((item): Maker[] => [{ item, label: item, role: 'architect' }]);
+    const read = { ...RECORD, makers: HIS };
+    const makersOf = (record: ViewRecord, given: Maker[], claims: string[] = []) =>
+      asThePlaceWouldShow(record, { ...HOLDS, makers: [] }, { ...OWN, makers: given }, claims).makers;
+    expect(makersOf(read, OTHERS)).toEqual(OTHERS);
+    expect(makersOf(read, HIS, ['makers'])).toEqual(HIS);
+    expect(makersOf(read, OTHERS, ['makers'])).toEqual([]);
+    expect(makersOf(RECORD, OTHERS)).toBeUndefined();
+  });
+
+  it('empties what no source gives any more, the credit, the article and the website as keys', () => {
+    const written = asThePlaceWouldShow(RECORD, HOLDS, { ...OWN, subtitle: null, imageUrl: null, imageCredit: null, wikipediaUrl: null, website: null }, []);
     expect(written).toMatchObject({ subtitle: null, imageUrl: null });
     expect(written.metadata).toEqual({ wikidataQid: 'Q9480' });
   });

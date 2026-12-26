@@ -18,6 +18,9 @@ import { acceptSourceUnderLock } from './acceptSourceController.js';
 
 const PLACE = 9612;
 const USER_UUID = '00000000-0000-4000-8000-000000009612';
+const MAKERS = [
+  { item: 'Q9612101', label: 'Fixture Agrippa', role: 'creator', attributed: true }, { item: 'Q9612102', label: 'Fixture Mason', role: 'engineer' },
+];
 const TREVI = { lon: 12.4841, lat: 41.9004 };
 const SALONE = { lon: 12.62688889, lat: 41.91022222 };
 
@@ -49,6 +52,7 @@ async function conflictRun(): Promise<number> {
     fields: [
       conflict('location', TREVI, SALONE),
       conflict('metadata.website', 'https://curator.example/aqua-virgo', 'https://source.example/aqua-virgo'),
+      conflict('makers', null, MAKERS),
     ],
     contents: { locations: { added: [], returned: [], withdrawn: [], changed: [{
       item: { ref: 'Q9612001', name: 'Vicus Caprarius, by the Trevi Fountain' },
@@ -84,13 +88,13 @@ beforeEach(async () => {
   await pool.query(
     `INSERT INTO experiences (id, name, location, curated_fields, metadata)
      VALUES ($1, 'Aqua Virgo', ST_SetSRID(ST_MakePoint($2, $3), 4326),
-             '{location,metadata.website}', $4)`,
+             '{location,metadata.website,makers}', $4)`,
     [PLACE, TREVI.lon, TREVI.lat, JSON.stringify({ website: 'https://curator.example/aqua-virgo' })],
   );
   await pool.query(
-    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curation_state)
-     VALUES ($1, $2, $3, 'Q9612001', 'admitted', 'verified')`,
-    [PLACE, source.rows[0].kind_id, sourceId],
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curation_state, reported_website, reported_makers)
+     VALUES ($1, $2, $3, 'Q9612001', 'admitted', 'verified', 'https://source.example/aqua-virgo', $4)`,
+    [PLACE, source.rows[0].kind_id, sourceId, JSON.stringify(MAKERS)],
   );
 });
 
@@ -107,13 +111,16 @@ describe('taking the source\'s value', () => {
 
     expect(refusal).toBeUndefined();
     expect(result).toMatchObject({
-      applied: ['location', 'metadata.website'], released: [],
+      applied: ['location', 'metadata.website', 'makers'], released: [],
     });
     // The place and its pin move together, 12 km east, and nothing claims the coordinate.
     expect(await place()).toEqual({
       lon: SALONE.lon, lat: SALONE.lat, curated_fields: [], website: 'https://source.example/aqua-virgo',
     });
     expect(await pin()).toEqual({ lon: SALONE.lon, lat: SALONE.lat });
+    // The makers with their marks, accepted of the record too.
+    expect((await pool.query('SELECT makers_of_place($1) AS shown, accepted_makers AS accepted FROM source_records WHERE experience_id = $1', [PLACE])).rows)
+      .toEqual([{ shown: MAKERS, accepted: MAKERS }]);
   });
 
   it('writes nothing where a newer run proposes something else', async () => {

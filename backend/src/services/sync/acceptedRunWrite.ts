@@ -6,13 +6,14 @@
  */
 
 import type { PoolClient } from 'pg';
+import { makersOf } from '@tyr/shared/makers';
 import { acceptReadings, takeAcceptedOfItem } from '../../db/acceptedReadings.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import { shownIfAccepted, type Reading } from '../../db/shownReading.js';
 import { acceptedOnRun } from './acceptedOnRun.js';
 import type { ChangeSetResult, RefusedValues } from './changeSet.js';
 import type { ExperienceUpsertParams } from './experienceUpsert.js';
-import { asThePlaceWouldShow, reportedArticle, reportedReading, withItsAcceptedPicture } from './sourceView.js';
+import { asThePlaceWouldShow, reportedArticle, reportedReading, reportedWebsite, withItsAcceptedPicture } from './sourceView.js';
 
 type Row = Record<string, unknown>;
 
@@ -25,6 +26,7 @@ function heldBy(stored: Row): Reading {
   return {
     name: textOf(stored, 'name'), subtitle: textOf(stored, 'subtitle'), imageUrl: textOf(stored, 'image_url'),
     imageCredit: metadata.imageCredit ?? null, wikipediaUrl: reportedArticle({ metadata }),
+    website: reportedWebsite({ metadata }), makers: makersOf(stored.makers) ?? [],
     lon: degreesOf(stored, 'lon'), lat: degreesOf(stored, 'lat'),
   };
 }

@@ -3,7 +3,7 @@
  *
  * A place in a kind shows what the database derives from the accepted readings
  * of its sources (`shown_reading()`, `db/shownReading.ts`), and no run writes a
- * name, a subtitle, a picture, a coordinate or an article over it. A run asks
+ * name, a subtitle, a picture, a coordinate, an article, a website or a maker over it. A run asks
  * instead what the place would show if what it brings were accepted, and that
  * record is what the diff, the gate and the claims see: a reading a source
  * before it in the order outranks is no difference at all, so it is neither
@@ -12,9 +12,11 @@
  * membership whatever becomes of the place (ADR-0084).
  */
 
+import { MAKERS_FIELD, type Maker } from '@tyr/shared/makers';
 import { LOCATION_UNCHANGED_METERS, distanceMeters } from '@tyr/shared/moves';
 import type { Reading, ShownReading } from '../../db/shownReading.js';
-import { VIEW_FIELDS, type ViewField } from '../../db/sourceViews.js';
+import { SHOWN_FIELDS, type ShownField } from '../../db/sourceViews.js';
+import { sameMakers } from './makerWrites.js';
 
 /**
  * The part of a run's record a view is read from, as `ExperienceUpsertParams`
@@ -29,20 +31,29 @@ export interface ViewRecord {
   lon: number | null;
   lat: number | null;
   metadata: Record<string, unknown>;
+  /** Absent from a source that reads no makers. */
+  makers?: Maker[];
   /** Every picture the item carries at its best rank, as `commonsPictureUrl` writes them (#1778). */
   itemPictures?: readonly string[];
 }
 
-/** The claim that holds each view field on the place. */
-export const CLAIM_OF: Readonly<Record<ViewField, string>> = {
+/** The claim that holds each shown field on the place. */
+export const CLAIM_OF: Readonly<Record<ShownField, string>> = {
   name: 'name', subtitle: 'subtitle', imageUrl: 'image_url', location: 'location', wikipediaUrl: 'metadata.wikipediaUrl',
+  website: 'metadata.website', makers: MAKERS_FIELD,
 };
 
-/** The Wikipedia article the run's record reports, as `reported_wikipedia_url` stores it (#1975). */
-export function reportedArticle(params: Pick<ViewRecord, 'metadata'>): string | null {
-  const article = params.metadata.wikipediaUrl;
-  return typeof article === 'string' && article !== '' ? article : null;
+/** The text a run's record holds under a metadata key, or null where it holds none. */
+function textUnder({ metadata }: Pick<ViewRecord, 'metadata'>, key: 'wikipediaUrl' | 'website'): string | null {
+  const value = metadata[key];
+  return typeof value === 'string' && value !== '' ? value : null;
 }
+
+/** The Wikipedia article the run's record reports, as `reported_wikipedia_url` stores it (#1975). */
+export const reportedArticle = (params: Pick<ViewRecord, 'metadata'>): string | null => textUnder(params, 'wikipediaUrl');
+
+/** The place's own website the run's record reports, as `reported_website` stores it (#3549). */
+export const reportedWebsite = (params: Pick<ViewRecord, 'metadata'>): string | null => textUnder(params, 'website');
 
 /**
  * The credit of the picture a run reports, as its view records it: the run's
@@ -57,12 +68,12 @@ export function reportedCreditOf(params: Pick<ViewRecord, 'imageUrl' | 'metadata
   return JSON.stringify(params.metadata.imageCredit);
 }
 
-/** What the run reports of the view fields, as its record takes it. */
+/** What the run reports of the shown fields, as its record takes it. */
 export function reportedReading(params: ViewRecord, curatedFields: unknown): Reading {
   return {
     name: params.name, subtitle: params.subtitle, imageUrl: params.imageUrl,
     imageCredit: reportedCreditOf(params, curatedFields) === null ? null : params.metadata.imageCredit,
-    wikipediaUrl: reportedArticle(params), lon: params.lon, lat: params.lat,
+    wikipediaUrl: reportedArticle(params), website: reportedWebsite(params), makers: params.makers ?? null, lon: params.lon, lat: params.lat,
   };
 }
 
@@ -106,26 +117,29 @@ export function metresApart(a: Spot, b: Spot): number | null {
 }
 
 /** Whether two readings give one value of the field; a coordinate read again within ten metres is one. */
-export function sameValue(field: ViewField, a: Reading, b: Reading): boolean {
+export function sameValue(field: ShownField, a: Reading, b: Reading): boolean {
+  if (field === 'makers') return sameMakers(a.makers ?? [], b.makers ?? []);
   if (field !== 'location') return (a[field] || null) === (b[field] || null);
   const apart = metresApart(a, b);
   return apart !== null && apart < LOCATION_UNCHANGED_METERS;
 }
 
-/** The run's record with one field of the reading `from` in it. A picture comes with its credit; a missing coordinate leaves the record's own. */
-function taking<T extends ViewRecord>(record: T, field: ViewField, from: Reading): T {
+/** The run's record with one field of the reading `from` in it. A picture comes with its credit; a missing coordinate leaves the record's own, and a source that reads no makers brings none. */
+function taking<T extends ViewRecord>(record: T, field: ShownField, from: Reading): T {
   switch (field) {
     case 'name': return { ...record, name: from.name ?? record.name };
     case 'subtitle': return { ...record, subtitle: from.subtitle };
     case 'location': return from.lon === null ? record : { ...record, lon: from.lon, lat: from.lat };
     case 'imageUrl':
       return { ...record, imageUrl: from.imageUrl, metadata: withKey(record.metadata, 'imageCredit', from.imageCredit) };
-    case 'wikipediaUrl': return { ...record, metadata: withKey(record.metadata, 'wikipediaUrl', from.wikipediaUrl) };
+    case 'makers': return record.makers === undefined ? record : { ...record, makers: from.makers ?? [] };
+    case 'wikipediaUrl':
+    case 'website': return { ...record, metadata: withKey(record.metadata, field, from[field]) };
   }
 }
 
 /**
- * The run's record as the place would show it: each view field as `shown`, the
+ * The run's record as the place would show it: each shown field as `shown`, the
  * derivation with the run's reading accepted, has it, and as the place `holds`
  * it where no source would stand behind the place. A field a curator claimed is
  * the run's own value where the run's source is the one the order would show,
@@ -136,7 +150,7 @@ export function asThePlaceWouldShow<T extends ViewRecord>(
   params: T, holds: Reading, shown: ShownReading | null, curatedFields: readonly string[],
 ): T {
   const reported = reportedReading(params, []);
-  return VIEW_FIELDS.reduce((record, field) => {
+  return SHOWN_FIELDS.reduce((record, field) => {
     const claimed = curatedFields.includes(CLAIM_OF[field]);
     if (shown !== null && !claimed) return taking(record, field, shown);
     if (shown === null || !sameValue(field, shown, reported)) return taking(record, field, holds);

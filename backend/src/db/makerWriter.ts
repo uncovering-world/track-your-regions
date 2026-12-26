@@ -3,12 +3,14 @@
  * made it and in what role (`experience_makers`, `db/init/07-makers.sql`), a
  * list in its order.
  *
- * The table's writer is this module alone, which the backend lint holds
+ * What a place shows of its sources' lists is derived, and written by the
+ * database (`settle_shown_values()`, `db/init/17-shown-values.sql`, #3549).
+ * Every other write of the table is this module's, which the backend lint holds
  * (`MAKER_WRITE_RULES`, ADR-0069). Every write is made under the place's lock
  * and requires its `LockedExperience`, so a run writing a place and a curator
- * editing it never interleave. Whether to write (the gate, a curator's claim,
- * another source's view) is the caller's: `services/sync/makerWrites.ts` for a
- * run, the publish of a held list and a curator's accept of the source's,
+ * editing it never interleave. Whether to write is the caller's:
+ * `services/sync/makerWrites.ts` for the articles of a claimed list, the publish
+ * of a held list and a curator's accept of the source's,
  * `curationEditController.ts` for a curator's edit.
  *
  * A list is written whole: the place's rows are taken off and the list then

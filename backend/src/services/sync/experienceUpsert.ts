@@ -38,8 +38,8 @@
  * source of one kind meeting the first's membership is #628's design, not
  * this statement's.
  *
- * **No run writes the name, subtitle, picture, coordinate or Wikipedia
- * article of a place that is there** (ADR-0287). The membership records the
+ * **No run writes the name, subtitle, picture, coordinate, Wikipedia
+ * article, website or makers of a place that is there** (ADR-0287). The membership records the
  * run's view of them as the source reported it, what of that nobody has to be
  * asked about is accepted (`acceptedRunWrite.ts`), and the database derives
  * what the place shows from what is accepted of all its sources
@@ -89,7 +89,7 @@ import {
   nobodyStandsBehind, previewSubjects, writeSubjects, type SubjectDecision, type SubjectReading,
 } from './subjectWrites.js';
 import { withFiled } from './gate.js';
-import { previewMakers, reportedMakers, writeUpsertMakers, type UpsertedPlace } from './makerWrites.js';
+import { decideRunMakers, reportedMakers, writeRunMakers } from './makerWrites.js';
 import type { Maker } from '@tyr/shared/makers';
 import {
   computeChangeSet, keptByTheGate, nothingProposed, passesAsUnseen,
@@ -112,7 +112,7 @@ import { writeRuleReads, type AdmittedFor, type RuleReads } from './ruleReads.js
 import { heritageOf } from '../../db/heritageWriter.js';
 import { reopenDropped } from '../../db/listingWriter.js';
 import { decideHeritage, writeHeritage, type HeritageDecision, type HeritageReading } from './heritageWrites.js';
-import { reportedArticle, reportedCreditOf } from './sourceView.js';
+import { reportedArticle, reportedCreditOf, reportedWebsite } from './sourceView.js';
 import { catalogueName, type NamedRecord } from './nameTwins.js';
 import { withChosenCoordinate } from './itemCoordinate.js';
 import { claimedSql } from '../../db/claims.js';
@@ -171,8 +171,8 @@ export interface ExperienceUpsertParams {
   subjects?: SubjectReading;
   /**
    * Who made the place and in what role, as the run read them (`makerWrites.ts`,
-   * #2651): its view, written on its membership every pass, and through the gate
-   * the place's list. Absent from a run that reads none (Art Museums, UNESCO),
+   * #2651): its view, written on its membership every pass, from which the
+   * place's list is derived once accepted. Absent from a run that reads none (Art Museums, UNESCO),
    * which leaves the list alone.
    */
   makers?: Maker[];
@@ -308,10 +308,13 @@ const ENTERED_GONE = '(xmax = 0 AND $25::boolean AND (SELECT requires_curation F
 /** Whether the place keeps its own value of a column: `$26`, the columns `keptByTheGate` (`changeSet.ts`) answers. */
 const KEPT = (column: string): string => `('${column}' = ANY($26::text[]))`;
 
-/** The metadata keys of the shown picture's credit and the shown article, as the place holds them: the derivation writes them. */
+/** The metadata keys the derivation writes (`settle_shown_values()`). */
+const SHOWN_KEYS = "ARRAY['imageCredit', 'wikipediaUrl', 'website']";
+
+/** The metadata keys of the shown picture's credit, the shown article and the shown website, as the place holds them: the derivation writes them. */
 const SHOWN_SLICE = `COALESCE((
                  SELECT jsonb_object_agg(shown.k, experiences.metadata -> shown.k)
-                 FROM unnest(ARRAY['imageCredit', 'wikipediaUrl']) AS shown(k)
+                 FROM unnest(${SHOWN_KEYS}) AS shown(k)
                  WHERE experiences.metadata ? shown.k
                ), '{}'::jsonb)`;
 
@@ -358,7 +361,7 @@ function storedPlaceSql(place: string, externalId: string): string {
          pictured.accepted_image_url, pictured.accepted_image_credit,
          ST_X(sm.accepted_location) AS accepted_lon, ST_Y(sm.accepted_location) AS accepted_lat,
          ${PLACE_HELD} AS was_held, ${PLACE_SEEN} AS seen, ${REFUSED_WRITER} AS refused_writer,
-         ${REFUSED_VALUES} AS refused
+         ${REFUSED_VALUES} AS refused, makers_of_place(e.id) AS makers
     FROM experiences e
     LEFT JOIN ${MEMBERSHIPS} sm ON sm.experience_id = e.id AND sm.source_id = $1 AND sm.external_id = ${externalId}
     -- The picture accepted of the run's item, on its own record or, before it has one, on another reading that item.
@@ -649,10 +652,10 @@ async function previewUpsert(
       experienceId: 0,
       // No stored row, so nothing to hold: the insert writes every column, and
       // `pending` is what the gate does about a new membership.
-      changeSet: await previewMakers(pool, null, await previewSubjects(
+      changeSet: withFiled(await previewSubjects(
         pool, null, await previewHeritage(withDates(computeChangeSet(null, incoming, [], false), dates), params, heritage, false),
         params.subjects, { sourceId: params.sourceId, held: false, claimed: [] },
-      ), params.makers, { sourceId: params.sourceId, held: false, claimed: [] }),
+      ), decideRunMakers(null, { reading: params.makers, would: params.makers }, { sourceId: params.sourceId, held: false })),
       nameSnapshot: params.name,
       returnedFromMissing: false,
       groundMoved: false,
@@ -685,10 +688,10 @@ async function previewUpsert(
     // that reported "nothing would change" would hide the question. The hold
     // rides along so it lands in the bucket that says it was refused.
     changeSet: await previewHeritage(proposedBy(row, withDates(
-      await previewMakers(pool, row.id, await previewSubjects(
+      withFiled(await previewSubjects(
         pool, row.id, computeChangeSet(snapshotFromRow(row), incoming, curatedFields, heldFromView),
         params.subjects, { sourceId: params.sourceId, held: heldFromView, claimed: row.curated_fields ?? [] },
-      ), params.makers, { sourceId: params.sourceId, held: heldFromView, claimed: row.curated_fields ?? [] }),
+      ), decideRunMakers(row, { reading: params.makers, would: written.makers }, { sourceId: params.sourceId, held: heldFromView })),
       await previewLifetime(row.id as number, lifetime, storedPlaceGate(params.sourceId, row)),
     )), params, heritage, heldFromView),
     nameSnapshot: curatedFields.includes('name') || heldFromView
@@ -1001,13 +1004,13 @@ async function writeUnderLock(
         -- keys a run computes about its own pass are no difference the gate is
         -- asked about, so they are written whatever it says (#571).
         --
-        -- The credit of the shown picture and the shown article are the
-        -- derivation's, as the columns above are, and stay as the place has them.
+        -- The credit of the shown picture, the shown article and the shown website
+        -- are the derivation's, as the columns above are, and stay as the place has them.
         metadata = (((COALESCE(EXCLUDED.metadata, '{}'::jsonb) - $27::text[]) || COALESCE((
                  SELECT jsonb_object_agg(kept.k, experiences.metadata -> kept.k)
                    FROM unnest($27::text[]) AS kept(k)
                   WHERE experiences.metadata ? kept.k
-               ), '{}'::jsonb)) - ARRAY['imageCredit', 'wikipediaUrl']) || ${SHOWN_SLICE},
+               ), '{}'::jsonb)) - ${SHOWN_KEYS}) || ${SHOWN_SLICE},
         updated_at = NOW()
       RETURNING id, (xmax = 0) AS inserted, curated_fields,
                 ${snapshotSelect()},
@@ -1037,7 +1040,8 @@ async function writeUnderLock(
         experience_id, kind_id, source_id, external_id, type, tier, curation_state, published_at,
         first_seen_sync_log_id, last_seen_sync_log_id, last_seen_at,
         reported_name, reported_subtitle, reported_image_url, reported_location, reported_image_credit,
-        reported_wikipedia_url, wikidata_items, reported_label, reported_makers, admission_code, admission_evidence
+        reported_wikipedia_url, wikidata_items, reported_label, reported_makers, admission_code, admission_evidence,
+        reported_website
       )
       SELECT ins.id,
              (SELECT kind_id FROM experience_sources WHERE id = $1),
@@ -1049,7 +1053,7 @@ async function writeUnderLock(
              CASE WHEN ${ARRIVES_HELD} THEN NULL ELSE NOW() END,
              $13, $13, NOW(),
              $18, $19, $20, ST_SetSRID(ST_MakePoint($21, $22), 4326), $23::jsonb, $30::text, $24::text[], $31::text,
-             $32::jsonb, $28::text, $29::jsonb
+             $32::jsonb, $28::text, $29::jsonb, $33::text
         FROM ins
       ON CONFLICT (source_id, external_id) WHERE kind_id IS NOT NULL DO UPDATE SET
         tier = EXCLUDED.tier,
@@ -1069,6 +1073,7 @@ async function writeUnderLock(
         reported_location = EXCLUDED.reported_location,
         reported_image_credit = EXCLUDED.reported_image_credit,
         reported_wikipedia_url = EXCLUDED.reported_wikipedia_url,
+        reported_website = EXCLUDED.reported_website,
         reported_label = EXCLUDED.reported_label,
         reported_makers = EXCLUDED.reported_makers,
         -- Why the run admits it (#2650): the door that alone let it in, or none
@@ -1121,13 +1126,14 @@ async function writeUnderLock(
       kept.metadataKeys,
       admittedWhy?.code ?? null,
       admittedWhy ? JSON.stringify(admittedWhy.evidence) : null,
-      // The article the run reported, the last field of its view (#1975).
+      // The article the run reported (#1975).
       reportedArticle(params),
       // The label before a twin's suffix, which the next record's twin check
       // compares (#1967).
       sent.name,
       // The run's view of the place's makers, as it read them (#2651); none from a run that reads none.
       reportedMakers(params.makers),
+      reportedWebsite(params),
     ]
   );
 
@@ -1137,11 +1143,11 @@ async function writeUnderLock(
   const dates = await writeOwnLifetime(client, locked, row, params, lifetime, Boolean(stored?.seen));
   const heritage = await writeOwnHeritage(client, locked, row, params, options.heritage, held);
   const subjects = await writeOwnSubjects(client, locked, row, params, held);
-  const makers = await writeUpsertMakers(client, locked, row as UpsertedPlace, params.makers, { sourceId: params.sourceId, held });
+  const makers = await writeRunMakers(client, locked, stored, { reading: params.makers, would: written.makers }, { sourceId: params.sourceId, held });
   await relistOwnMembership(client, locked, row);
   await writeRuleReads(client, row.membership_id as number, params.ruleReads, params.admittedFor);
   // A refusing run proposes none of its subject lines, makers or held periods either (#2391): they are the place's fields.
-  await acceptRunReadings(client, locked, row, params, { stored, held, heldFields: own.heldFields, would: written });
+  await acceptRunReadings(client, locked, row, params, { stored, held, heldFields: [...own.heldFields, ...makers?.held ?? []], would: written });
   // What the place shows of it now, derived as the readings were accepted.
   const shows = (await client.query<{ name: string; lon: number | null; lat: number | null }>(
     'SELECT name, ST_X(location) AS lon, ST_Y(location) AS lat FROM experiences WHERE id = $1', [row.id],

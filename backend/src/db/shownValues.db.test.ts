@@ -1,9 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import type { Maker } from '@tyr/shared/makers';
 import { writeComponentContents } from '../services/sync/componentContentWriter.js';
 import { writeComponentLines, type ComponentLine } from '../services/sync/componentLineWriter.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from '../services/sync/experienceUpsert.js';
 import { repoFile } from '../testSupport/repoFile.js';
+import { acceptReadings } from './acceptedReadings.js';
 import { lockExperience } from './experienceWriter.js';
 import { inTransaction, pool } from './index.js';
 import { writePlacePeriods, type SourcedDate, type SourcedPeriod } from './placePeriodsWriter.js';
@@ -32,16 +34,16 @@ const MIGRATION = readFileSync(repoFile('db', 'migrations', '346-shown-values.sq
 
 let sources: Record<string, number> = {};
 
-type Fields = Partial<Omit<ExperienceUpsertParams, 'metadata'>> & { author?: string; article?: string | null };
+type Fields = Partial<Omit<ExperienceUpsertParams, 'metadata'>> & { author?: string; article?: string | null; website?: string | null };
 
 /** One run of `source` over the place it knows as `externalId`. */
 async function run(
-  source: string, externalId: string, { author = source, article: linked = null, ...fields }: Fields, dryRun = false, stood?: readonly SourcedPeriod[],
+  source: string, externalId: string, { author = source, article: linked = null, website = null, ...fields }: Fields, dryRun = false, stood?: readonly SourcedPeriod[],
 ) {
   const { changeSet, experienceId } = await upsertExperienceRecord({
     sourceId: sources[source], externalId, name: 'Unnamed', nameLocal: {}, subtitle: null, description: null, type: null, tags: [],
     lon: 6.9583, lat: 50.9413, imageUrl: null,
-    metadata: { ...(fields.imageUrl ? { imageCredit: creditOf(author) } : {}), ...(linked ? { wikipediaUrl: linked } : {}) },
+    metadata: { ...(fields.imageUrl ? { imageCredit: creditOf(author) } : {}), ...(linked ? { wikipediaUrl: linked } : {}), website },
     ...fields,
   }, { syncLogId: null, dryRun, lifetimes: stood && new Map([[externalId, { place: { stood, used: [] } }]]) });
   const named = (changes: typeof changeSet.heldFields) => changes.map(change => change.field).sort();
@@ -288,7 +290,7 @@ describe('what a place in a kind shows (ADR-0287)', () => {
       const wouldShow = async (arrivesPending: boolean) => {
         const reading = {
           name: 'Kölner Dom', subtitle: 'Roman Catholic cathedral', imageUrl: file('worship'), imageCredit: creditOf(WORSHIP),
-          wikipediaUrl: null, lon: 6.9613, lat: 50.9413,
+          wikipediaUrl: null, website: null, makers: null, lon: 6.9613, lat: 50.9413,
         };
         const answer = await shownIfAccepted(pool, COLOGNE, { sourceId: sources[WORSHIP], externalId: itemOf(COLOGNE), reading, arrivesPending });
         return { image: answer?.imageUrl, lon: answer?.lon };
@@ -334,6 +336,185 @@ describe('what a place in a kind shows (ADR-0287)', () => {
     });
   });
 
+  describe('as its website and its makers, by the same order and with no question of which source is right (#3549)', () => {
+    const [LIST_SITE, WORSHIP_SITE, DIG_SITE] = ['https://list.example/', 'https://dom.example/', 'https://dig.example/'];
+    const DIG_ITEM = `${itemOf(COLOGNE)}9`;
+    const dig = (website: string | null = DIG_SITE) => run(ARCHAEOLOGY, DIG_ITEM, { name: 'Cologne Cathedral', website });
+    const website = async () => (await pool.query<{ website: string | null }>(
+      "SELECT metadata ->> 'website' AS website FROM experiences WHERE id = $1", [COLOGNE],
+    )).rows[0].website;
+    const put = (source: string, assignment: string) => pool.query(
+      `UPDATE source_records SET ${assignment} WHERE experience_id = $1 AND source_id = $2`, [COLOGNE, sources[source]],
+    );
+    /** The cathedral with an accepted record of Places of worship and, under an item of its own, of Archaeology. */
+    const bothRead = async (order: readonly (() => Promise<unknown>)[], arrived: readonly string[] = [HERITAGE, WORSHIP, ARCHAEOLOGY]) => {
+      await clear();
+      await place(COLOGNE, 'Cologne Cathedral');
+      await pool.query('DELETE FROM source_records WHERE experience_id = $1', [COLOGNE]);
+      const known: Record<string, string> = { [HERITAGE]: String(COLOGNE), [WORSHIP]: itemOf(COLOGNE), [ARCHAEOLOGY]: DIG_ITEM };
+      for (const source of arrived) await recordOf(COLOGNE, source, known[source], source === HERITAGE ? 'auto' : 'pending');
+      for (const read of order) await read();
+      for (const source of [WORSHIP, ARCHAEOLOGY]) await publish(COLOGNE, source);
+    };
+    const first = () => worship({ website: WORSHIP_SITE });
+
+    it('is one whichever run came first: the World Heritage list, then the sources by their priority', async () => {
+      const ranks = (await pool.query<{ name: string }>(
+        'SELECT name FROM experience_sources WHERE name = ANY($1) ORDER BY display_priority', [[WORSHIP, ARCHAEOLOGY]],
+      )).rows.map(row => row.name);
+      const ahead = ranks[0] === WORSHIP ? WORSHIP_SITE : DIG_SITE;
+      const runs: Record<string, () => Promise<unknown>> = { [HERITAGE]: list, [WORSHIP]: first, [ARCHAEOLOGY]: dig };
+      for (const arrived of [[HERITAGE, WORSHIP, ARCHAEOLOGY], [ARCHAEOLOGY, WORSHIP, HERITAGE], [WORSHIP, ARCHAEOLOGY, HERITAGE]]) {
+        await bothRead(arrived.map(source => runs[source]), arrived);
+        expect(await website()).toBe(ahead);
+        await list({ website: LIST_SITE });
+        expect(await website()).toBe(LIST_SITE);
+      }
+    });
+
+    const [GERHARD, ARNOLD, VOIGTEL] = ['Gerhard', 'Arnold', 'Voigtel']
+      .map((label, i): Maker => ({ item: `Q9347010${i}`, label: `Fixture ${label}`, role: 'architect' }));
+    const doubted: Maker = { ...GERHARD, attributed: true };
+    const makers = async () => (await pool.query<{ makers: Maker[] }>('SELECT makers_of_place($1) AS makers', [COLOGNE])).rows[0].makers;
+
+    it('names the makers of one source whole, its marks with them, whichever run came first (ADR-0320)', async () => {
+      const ranks = (await pool.query<{ name: string }>(
+        'SELECT name FROM experience_sources WHERE name = ANY($1) ORDER BY display_priority', [[WORSHIP, ARCHAEOLOGY]],
+      )).rows.map(row => row.name);
+      const said: Record<string, Maker[]> = { [ranks[0]]: [ARNOLD, doubted], [ranks[1]]: [GERHARD, ARNOLD] };
+      const runs: Record<string, () => Promise<unknown>> = {
+        [HERITAGE]: list, [WORSHIP]: () => worship({ makers: said[WORSHIP] }),
+        [ARCHAEOLOGY]: () => run(ARCHAEOLOGY, DIG_ITEM, { name: 'Cologne Cathedral', makers: said[ARCHAEOLOGY] }),
+      };
+      for (const arrived of [[HERITAGE, WORSHIP, ARCHAEOLOGY], [ARCHAEOLOGY, WORSHIP, HERITAGE], [WORSHIP, ARCHAEOLOGY, HERITAGE]]) {
+        await bothRead(arrived.map(source => runs[source]), arrived);
+        expect(await makers()).toEqual([ARNOLD, doubted]);
+        // The second source's own marks move nothing, and nobody is told of them.
+        expect((await runs[ranks[1]]()) as object).toMatchObject({ held: [], changed: [], refused: [] });
+        expect(await makers()).toEqual([ARNOLD, doubted]);
+        // A list that names nobody gives way to the next source's.
+        await put(ranks[0], "accepted_makers = '[]'");
+        expect(await makers()).toEqual([GERHARD, ARNOLD]);
+        await list({ makers: [VOIGTEL] });
+        expect(await makers()).toEqual([VOIGTEL]);
+      }
+    });
+
+    it('names them in the order first read, whatever order the same makers are read in again', async () => {
+      await bothRead([list, () => worship({ makers: [GERHARD, ARNOLD] })]);
+      const linked: Maker = { ...ARNOLD, label: 'Fixture Arnold of Cologne', article: 'https://en.wikipedia.org/wiki/Fixture_Arnold' };
+      expect(await worship({ makers: [linked, GERHARD] })).toMatchObject({ held: [], changed: [], refused: [] });
+      expect(await makers()).toEqual([GERHARD, linked]);
+    });
+
+    it("keeps a curator's makers, one they emptied included, and asks about the ones the order would show alone", async () => {
+      await bothRead([() => list({ makers: [VOIGTEL] }), () => worship({ makers: [GERHARD] })]);
+      await pool.query('DELETE FROM experience_makers WHERE experience_id = $1', [COLOGNE]);
+      await pool.query(`UPDATE experiences SET curated_fields = '{makers}' WHERE id = $1`, [COLOGNE]);
+      expect((await worship({ makers: [ARNOLD] })).refused).toEqual([]);
+      expect((await list({ makers: [GERHARD, VOIGTEL] })).refused).toEqual(['makers']);
+      expect(await makers()).toEqual([]);
+      await pool.query(`UPDATE experiences SET curated_fields = '{}' WHERE id = $1`, [COLOGNE]);
+      expect(await makers()).toEqual([GERHARD, VOIGTEL]);
+
+      // Given back while what the sources report waits for a curator, it stays until one is accepted.
+      await pool.query(`UPDATE experiences SET curated_fields = '{makers}' WHERE id = $1`, [COLOGNE]);
+      for (const source of [HERITAGE, WORSHIP]) await put(source, 'accepted_makers = NULL');
+      await pool.query(`UPDATE experiences SET curated_fields = '{}' WHERE id = $1`, [COLOGNE]);
+      expect(await makers()).toEqual([GERHARD, VOIGTEL]);
+    });
+
+    it('gives the makers of the next source when a record goes, and none once no kind is left', async () => {
+      await bothRead([() => list({ makers: [VOIGTEL] }), () => worship({ makers: [GERHARD] })]);
+      await put(HERITAGE, 'missing_since = NOW()');
+      expect(await makers()).toEqual([GERHARD]);
+      await put(HERITAGE, 'missing_since = NULL');
+      expect(await makers()).toEqual([VOIGTEL]);
+      await pool.query('DELETE FROM source_records WHERE experience_id = $1', [COLOGNE]);
+      expect(await makers()).toEqual([VOIGTEL]);
+      await place(TARRACO, 'A site');
+      await pool.query(
+        `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, reported_name) VALUES ($1, $2, 10, '93506-009', 'A part')`, [COLOGNE, TARRACO],
+      );
+      expect(await makers()).toEqual([]);
+    });
+
+    it('shows of a record that waits for a curator no more than the subtitle and the article do, and all of it once published', async () => {
+      await place(COLOGNE, 'Cologne Cathedral');
+      await list({ subtitle: null, article: null });
+      await recordOf(COLOGNE, WORSHIP, itemOf(COLOGNE), 'pending');
+      expect(await first()).toMatchObject({ held: [] });
+      await worship({ website: WORSHIP_SITE, makers: [GERHARD] });
+      const all = async () => { const { subtitle, article: linked } = await shown(COLOGNE); return [subtitle, linked, await website(), await makers()]; };
+      expect(await all()).toEqual([null, null, null, []]);
+      await publish(COLOGNE, WORSHIP);
+      expect(await all()).toEqual([WORSHIPPED.subtitle, WORSHIPPED.article, WORSHIP_SITE, [GERHARD]]);
+    });
+
+    it('waits for a curator where a gated run changes, empties or first gives it, and is asked of nobody where another source comes before', async () => {
+      await bothRead([list, () => worship()]);
+      expect((await first()).held).toEqual(['metadata.website']);
+      expect(await website()).toBeNull();
+      await put(WORSHIP, 'accepted_website = reported_website');
+      expect(await website()).toBe(WORSHIP_SITE);
+      expect((await worship({ website: 'https://moved.example/' })).held).toEqual(['metadata.website']);
+      expect((await worship()).held).toEqual(['metadata.website']);
+      expect(await website()).toBe(WORSHIP_SITE);
+
+      await list({ website: LIST_SITE });
+      expect(await worship({ website: 'https://moved.example/' })).toMatchObject({ held: [], changed: [], refused: [] });
+      expect(await website()).toBe(LIST_SITE);
+      await list();
+      expect(await website()).toBe('https://moved.example/');
+    });
+
+    it("is a curator's own while they hold it, one they emptied included, and the order's again once given back", async () => {
+      await bothRead([list, first]);
+      const claimed = (value: string | null, claims: string[]) => pool.query(
+        `UPDATE experiences SET metadata = metadata || jsonb_build_object('website', $2::text), curated_fields = $3 WHERE id = $1`, [COLOGNE, value, claims],
+      );
+      for (const held of ['https://curator.example/', null]) {
+        await claimed(held, ['metadata.website']);
+        expect((await worship({ website: 'https://moved.example/' })).refused).toEqual(['metadata.website']);
+        await dig();
+        expect(await website()).toBe(held);
+        expect((await pool.query("SELECT metadata ? 'website' AS kept FROM experiences WHERE id = $1", [COLOGNE])).rows).toEqual([{ kept: true }]);
+      }
+      await pool.query(`UPDATE experiences SET curated_fields = '{}' WHERE id = $1`, [COLOGNE]);
+      expect(await website()).toBe(WORSHIP_SITE);
+
+      // Given back while what the sources report waits for a curator, it stays until one is accepted.
+      await claimed('https://curator.example/', ['metadata.website']);
+      for (const source of [WORSHIP, ARCHAEOLOGY]) await put(source, 'accepted_website = NULL');
+      await pool.query(`UPDATE experiences SET curated_fields = '{}' WHERE id = $1`, [COLOGNE]);
+      expect(await website()).toBe('https://curator.example/');
+    });
+
+    it('gives way to the next source when a record goes, and comes back with it', async () => {
+      await bothRead([() => list({ website: LIST_SITE }), first]);
+      for (const [gone, back] of [
+        ['missing_since = NOW()', 'missing_since = NULL'],
+        ["admission = 'refused', admission_code = 'curator'", "admission = 'admitted', admission_code = NULL"],
+      ]) {
+        await put(HERITAGE, gone);
+        expect(await website()).toBe(WORSHIP_SITE);
+        await put(HERITAGE, back);
+        expect(await website()).toBe(LIST_SITE);
+      }
+    });
+
+    it('goes with the last record in a kind, and stays on a place that holds no record at all', async () => {
+      await bothRead([first]);
+      await pool.query('DELETE FROM source_records WHERE experience_id = $1', [COLOGNE]);
+      expect(await website()).toBe(WORSHIP_SITE);
+      await place(TARRACO, 'A site');
+      await pool.query(
+        `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, reported_name) VALUES ($1, $2, 10, '93506-009', 'A part')`, [COLOGNE, TARRACO],
+      );
+      expect(await website()).toBeNull();
+    });
+  });
+
   it('is the newer reading of two sources that read one item, which nobody is asked about while the place waits', async () => {
     await place(COLOGNE, 'Cologne Cathedral', WORSHIP);
     await pool.query('DELETE FROM source_records WHERE experience_id = $1 AND source_id = $2', [COLOGNE, sources[HERITAGE]]);
@@ -369,6 +550,50 @@ describe('what a place in a kind shows (ADR-0287)', () => {
       await pool.query(`UPDATE experiences SET name = 'Angkor (Siem Reap)' WHERE id = $1`, [angkor]);
       await pool.query('SELECT settle_shown_values(ARRAY[$1::int])', [angkor]);
       expect((await shown(angkor)).name).toBe('Angkor (Siem Reap)');
+    });
+
+    it("shows the website its line holds of an item until the kind that reads the item is published, and that kind's from then on (#3549)", async () => {
+      const [OLD, NEW] = ['http://old.example/', 'https://new.example/'];
+      // Skyscrapers come after the World Heritage components in the order of the sources.
+      const KIND = 'Skyscrapers';
+      const item = itemOf(TARRACO);
+      const reads = (site: string | null) => run(KIND, item, { name: 'A tower', lon: 1.36, lat: 41.13, website: site });
+      const accept = async (id: number) => inTransaction(async (client) => {
+        const locked = await lockExperience(client, id);
+        const { rows: [own] } = await client.query<{ id: number }>('SELECT id FROM source_records WHERE experience_id = $1 AND source_id = $2', [id, sources[KIND]]);
+        await acceptReadings(client, locked!.lock, own.id, ['website']);
+      });
+      const website = async (id: number) => (await pool.query<{ website: string | null }>("SELECT metadata ->> 'website' AS website FROM experiences WHERE id = $1", [id])).rows[0].website;
+      const hold = (sql: string, id: number) => pool.query(`UPDATE source_records SET ${sql} WHERE experience_id = $1 AND source_id = 10`, [id]);
+      for (const [read, shows] of [[NEW, NEW], [null, null]]) {
+        await clear();
+        await place(TARRACO, 'Tárraco');
+        await run(HERITAGE, String(TARRACO), { name: 'Archaeological Ensemble of Tárraco', lon: 1.25, lat: 41.13 });
+        await lines(TARRACO, [line(TARRACO, 1, 'A tower', 1.36), line(TARRACO, 2, 'Amphitheatre', 1.26)]);
+        const part = await partOf(TARRACO, `${TARRACO}-001`, item);
+        await recordOf(part, KIND, item, 'pending');
+        await hold(`reported_website = '${OLD}', accepted_website = '${OLD}'`, part);
+        await reads(read);
+        expect(await website(part)).toBe(OLD);
+        // Another item is another thing, whose website is not this one's.
+        await hold(`wikidata_items = '{Q93506999}', accepted_subtitle = 'another'`, part);
+        expect(await website(part)).toBeNull();
+        await hold(`wikidata_items = ARRAY['${item}'], accepted_subtitle = NULL`, part);
+        expect(await website(part)).toBe(OLD);
+
+        await publish(part, KIND);
+        await accept(part);
+        expect(await website(part)).toBe(shows);
+        // One the item no longer gives is asked about too: the line would lose it with the kind.
+        if (shows) expect((await run(KIND, item, { name: 'A tower', lon: 1.36, lat: 41.13, website: null }, true)).held).toEqual(['metadata.website']);
+        // The kind's gate holds its next one, and the preview says the same.
+        const next = 'https://next.example/';
+        const previewed = await run(KIND, item, { name: 'A tower', lon: 1.36, lat: 41.13, website: next }, true);
+        const { held } = await reads(next);
+        expect(held).toEqual(['metadata.website']);
+        expect(previewed.held).toEqual(held);
+        expect(await website(part)).toBe(shows);
+      }
     });
 
     it("keeps the subtitle its item gives over two runs of its own site's record, which has none, until the list drops the line", async () => {

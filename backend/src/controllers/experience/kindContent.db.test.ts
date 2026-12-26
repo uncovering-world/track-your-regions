@@ -53,10 +53,11 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM users WHERE uuid = $1', [CURATOR]);
 }
 
-const kindRecord = async (sourceId: number, item: string) => (await pool.query<{ id: number }>(
-  `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, reported_name, reported_location)
-   SELECT $1, s.kind_id, s.id, $2, 'auto', NOW(), $3, ST_SetSRID(ST_MakePoint(13.1475, 55.3764), 4326) FROM experience_sources s WHERE s.id = $4 RETURNING id`,
-  [part, item, NAME, sourceId],
+const kindRecord = async (sourceId: number, item: string, website: string | null = null, makers: string | null = null) => (await pool.query<{ id: number }>(
+  `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, reported_name, reported_location,
+                               reported_website, accepted_website, reported_makers, accepted_makers)
+   SELECT $1, s.kind_id, s.id, $2, 'auto', NOW(), $3, ST_SetSRID(ST_MakePoint(13.1475, 55.3764), 4326), $5, $5, $6::jsonb, $6::jsonb FROM experience_sources s WHERE s.id = $4 RETURNING id`,
+  [part, item, NAME, sourceId, website, makers],
 )).rows[0].id;
 
 beforeEach(async () => {
@@ -78,12 +79,11 @@ beforeEach(async () => {
     `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, reported_name, reported_location, curation_state, published_at)
      VALUES ($1, $2, 10, '9720-004', $3, ST_SetSRID(ST_MakePoint(11.2653, 55.3941), 4326), 'auto', NOW())`, [part, SITE, NAME],
   );
-  record = await kindRecord(ARCHAEOLOGY, FORT);
+  record = await kindRecord(ARCHAEOLOGY, FORT, WRITTEN.website, JSON.stringify([{ label: 'Harald', role: 'architect' }]));
   await pool.query(
     `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
      VALUES ($1, $2, 'outline', ST_Multi(ST_Buffer(ST_SetSRID(ST_MakePoint(13.1475, 55.3764), 4326)::geography, 60)::geometry), ARRAY[$3], 'local', NOW())`, [record, part, WAY],
   );
-  await pool.query("INSERT INTO experience_makers (experience_id, ordinal, maker_label, role) VALUES ($1, 0, 'Harald', 'architect')", [part]);
   await pool.query("INSERT INTO experience_subject_lines (experience_id, line, via) VALUES ($1, 'commemorates', 'commemorates')", [part]);
   await pool.query(
     `INSERT INTO experience_subjects (experience_id, line, ordinal, item, label, source_id, read_from) VALUES ($1, 'commemorates', 0, 'Q99720002', 'Sweyn', $2, 'category')`,
@@ -137,7 +137,7 @@ describe("a part of a World Heritage site that a kind leaves", () => {
     await pool.query("INSERT INTO place_periods (experience_id, says, ordinal, from_year, source_id) VALUES ($1, 'founded', 1, 981, 1)", [part]);
     const { separatedId } = await separate();
     expect(await written(part)).toEqual({ ...WRITTEN, item: null, sitelinks: null, osm: null, periods: ['founded', 'ruined'] });
-    expect(await written(separatedId)).toMatchObject({ makers: null, lines: null, periods: ['stood'] });
+    expect(await written(separatedId)).toMatchObject({ makers: WRITTEN.makers, lines: null, periods: ['stood'] });
   });
 
   it('has it all back at once when the separation is taken back, and loses it again when that is undone', async () => {
@@ -165,6 +165,6 @@ describe("a part of a World Heritage site that a kind leaves", () => {
     const { separationId, separatedId } = await separate();
     await pool.query("UPDATE experiences SET tags = '[\"mine\"]', curated_fields = '{tags,metadata.website,makers}' WHERE id = $1", [separatedId]);
     await undoSeparation(separationId, curatorId);
-    expect(await written(part)).toEqual({ ...WRITTEN, tags: null, website: null, makers: null });
+    expect(await written(part)).toEqual({ ...WRITTEN, tags: null });
   });
 });
