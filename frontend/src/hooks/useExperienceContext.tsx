@@ -25,6 +25,7 @@ import {
 import { sectionRows } from '../components/shared/sectionMarks';
 import { usePastYear } from '../components/shared/pastYear';
 import { useAppAddress } from './useAppAddress';
+import { useCardPastTheCut } from './useCardPastTheCut';
 import { useFoldedCard } from './useFoldedCard';
 import { HoverProvider } from './useHoverContext';
 import { useRegionTail, type RegionTail } from './useRegionTail';
@@ -212,15 +213,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   const { data, isLoading } = useQuery(regionListQuery(regionId, listYear));
   const sections = useMemo(() => (data ? sectionRows(data) : undefined), [data]);
 
-  const experiences = useMemo(() => data?.experiences || [], [data?.experiences]);
-  // What each kind offers to narrow by, off the region's whole list, and the choices
-  // that still hold against it: the list and the map read the one answer (#589).
-  // The rows the list groups: a curator's answer also carries rejected places, which
-  // no group lists, so they offer no chip and count toward none.
-  const typeIndex = useMemo(
-    () => kindTypeIndex(experiences.filter(exp => !exp.is_rejected), chosenNarrowings), [experiences, chosenNarrowings],
-  );
-  const kindNarrowings = useMemo(() => effectiveNarrowings(typeIndex), [typeIndex]);
+  const listed = useMemo(() => data?.experiences || [], [data?.experiences]);
 
   // A card this list does not hold — hidden, rejected, in another region, or
   // not there at all — is dropped from the address once the list has answered,
@@ -243,16 +236,35 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   //
   // And except a card a kind's section holds (ADR-0217 decision 7): Nelson's
   // Pillar, found by search, opens in Dublin's Monuments & memorials section.
-  const listHoldsSelected = selectedExperienceId !== null && experiences.some(e => e.id === selectedExperienceId);
+  //
+  // And except a card past the end of a list the limit cuts: it is one of the
+  // region's places, so its row joins the list while its card is open
+  // (`useCardPastTheCut`).
+  const listHoldsSelected = selectedExperienceId !== null && listed.some(e => e.id === selectedExperienceId);
   const tail = useRegionTail({
     regionId, counts: data?.crowdedOut, selectedExperienceId, listHoldsSelected,
   });
   const noLonger = useNoLonger({ regionId, rows: sections, selectedExperienceId, listHoldsSelected });
   const sectionCard = selectedExperienceId === null || listHoldsSelected ? undefined : noLonger.find(selectedExperienceId);
   const { points: tailPoints, grounds: tailGrounds } = useTailLocations(regionId, tail.card?.id ?? null);
+  const past = useCardPastTheCut({
+    regionId, year: listYear, id: selectedExperienceId,
+    asked: listed.length >= WHOLE_REGION_LIMIT && !listHoldsSelected && sectionCard === undefined
+      && tail.settled && tail.card === null,
+  });
+  const pastCard = past.card;
+  const experiences = useMemo(() => (pastCard === null ? listed : [...listed, pastCard]), [listed, pastCard]);
+  // What each kind offers to narrow by, off the region's whole list, and the choices
+  // that still hold against it: the list and the map read the one answer (#589).
+  // The rows the list groups: a curator's answer also carries rejected places, which
+  // no group lists, so they offer no chip and count toward none.
+  const typeIndex = useMemo(
+    () => kindTypeIndex(experiences.filter(exp => !exp.is_rejected), chosenNarrowings), [experiences, chosenNarrowings],
+  );
+  const kindNarrowings = useMemo(() => effectiveNarrowings(typeIndex), [typeIndex]);
   const cardMissing = address !== null && onAddressedRegion && data !== undefined
     && selectedExperienceId !== null && !listHoldsSelected && sectionCard === undefined
-    && tail.settled && tail.card === null;
+    && tail.settled && tail.card === null && past.settled && past.card === null;
   const foldedInto = useFoldedCard(selectedExperienceId, cardMissing);
   useEffect(() => {
     if (address === null || !cardMissing || foldedInto === undefined) return;
