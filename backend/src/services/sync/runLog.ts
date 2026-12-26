@@ -327,8 +327,9 @@ export function lifeHomesSentence(tally: LifeHomesTally | undefined): string {
   const acts = tally.actsUnread === 0 ? '' : `. What the people did at the houses left unread${why}: ${tally.actsUnread}, which the next run reads`;
   const namesakes = tally.namesakes === 0 ? '' : `. Times an article meant somebody else of a person's name: ${tally.namesakes}`;
   const posts = tally.posts === 0 ? '' : `. Times somebody on no list was left out, as there for a post alone: ${tally.posts}`;
+  const undrawn = tally.undrawn === 0 ? '' : `. Houses left out, as nobody there is on a list or draws a traveller by what they did: ${tally.undrawn}`;
   const unknown = tally.unknown === 0 ? '' : `. Linked articles not asked about, as the Wikidata copy does not hold them: ${tally.unknown}`;
-  return `${read}${unknown}${namesakes}${posts}${studiedSentence(tally.studied)}${standing}${alone}${waiting}${noArticle}${acts}${jevCostSentence(tally)}`;
+  return `${read}${unknown}${namesakes}${posts}${undrawn}${studiedSentence(tally.studied)}${standing}${alone}${waiting}${noArticle}${acts}${jevCostSentence(tally)}`;
 }
 
 export async function recordSyncFailure(

@@ -15,9 +15,13 @@
  * Wikidata says nothing of there is nothing to tell a namesake by, and the
  * question is left out.
  *
+ * Of somebody on no list two questions more are asked (ADR-0328): what they are
+ * known for, and why a traveller would come. That many Wikipedias write about
+ * the house says little of the person.
+ *
  * Any change of a question, of the years offered, of how the text is sent or of
  * `ACT_COUNTS_AT` moves `HOME_ACTS_QUESTION_VERSION`, and every pair is asked
- * again. `NAMESAKE_AT` and `LIKELY_ACT_AT` are laid over the kept answer, so moving one asks nothing.
+ * again. `NAMESAKE_AT`, `LIKELY_ACT_AT` and `DRAWS_AT` are laid over the kept answer, so moving one asks nothing.
  * Of the article only the years it writes are offered as options.
  */
 
@@ -40,6 +44,13 @@ export const NAMESAKE_AT = 0.6;
  * trial run of 2026-12-25 whom no act was said of.
  */
 export const LIKELY_ACT_AT = 0.4;
+
+/**
+ * How likely both answers of `DRAWS` have to be for a house to be told of for
+ * somebody on no list. Read against 100 of the 606 such houses, judged by hand
+ * before Jev was asked (2026-12-26, ADR-0328).
+ */
+export const DRAWS_AT = 0.5;
 
 const INTRO = 'This is the text of an encyclopedia article about a house, a museum or a site. The place is that very building or site. Read it in its own language. ';
 
@@ -87,6 +98,28 @@ const WHOM_ASKED: JevChoiceAsked = {
   },
 };
 
+/** The keys of the two questions about somebody on no list, each with the answer that speaks for the house. */
+export const DRAWS = { knownFor: 'deeds', comesFor: 'person' } as const;
+
+const ABOUT_THEM = 'This is about a person and a building or site they were part of the history of, described by the start of an encyclopedia article. Read it in its own language. ';
+
+const DRAWS_ASKED: Readonly<Record<keyof typeof DRAWS, JevChoiceAsked>> = {
+  knownFor: {
+    instructions: `${ABOUT_THEM}What is the person under person known for, by who they were and by the text?`,
+    criteria: {
+      deeds: 'For what they themselves made, wrote, discovered, led, fought for or did: an artist, a writer, a scientist, a musician, an explorer, an inventor, a head of state, a leader, a notorious criminal.',
+      station: 'For their station or means more than for anything they did: an heir or a holder of a title, a rich owner or merchant, a landowner, a local settler or official, a collector, a relative or spouse of somebody, a member of the staff.',
+    },
+  },
+  comesFor: {
+    instructions: `${ABOUT_THEM}Why would a traveller who comes to this place come?`,
+    criteria: {
+      person: 'Because of the person under person: the place is kept, named or shown as their home, their birthplace, their workplace or a museum of their life and work, or it is where they did what they are known for.',
+      place: 'Because of something else: the architecture, the garden, a collection of other things, the history of the place or of other people. The person is one of its owners, builders, residents or staff.',
+    },
+  },
+};
+
 const NO_SUCH_YEAR = 'It gives no such year. The years of the person’s birth and death, of the building, of the museum, of its owners before and after them, or of an event in some other place are not such years.';
 
 /** The two questions of years, over the ones the text writes; none where it writes none. */
@@ -105,11 +138,14 @@ function yearQuestions(years: readonly string[]): Record<string, JevChoiceAsked>
   };
 }
 
-/** What the article says `name` did at the place, and when, as Jev is asked it, and, where it is known who they were, whether it means them. */
-export function homeActsQuestion(name: string, who: string | null, { place, text }: ReadArticle): ActsAsk {
+/** Somebody an article is asked about: their name, who they were where that is known, and whether a list names them. */
+export interface AskedPerson { name: string; who: string | null; onList: boolean }
+
+/** What the article says a person did at the place, and when, as Jev is asked it, whether it means them, and whether they draw anybody there. */
+export function homeActsQuestion({ name, who, onList }: AskedPerson, { place, text }: ReadArticle): ActsAsk {
   return {
     state: { person: name, ...(who === null ? {} : { who }), place, text },
-    questions: { ...(who === null ? {} : { [WHOM]: WHOM_ASKED }), ...QUESTIONS, ...yearQuestions(yearsWritten(text)) },
+    questions: { ...(who === null ? {} : { [WHOM]: WHOM_ASKED }), ...QUESTIONS, ...yearQuestions(yearsWritten(text)), ...(onList ? {} : DRAWS_ASKED) },
   };
 }
 
@@ -118,11 +154,22 @@ export interface HomeActsReading extends ActsReading {
   namesake: boolean | null;
   /** Whether the act is only the likeliest (`LIKELY_ACT_AT`), none being said surely enough. */
   likely: boolean;
+  /** Whether they are known for what they did and a traveller would come for them: null where that was not asked, a list naming them. */
+  draws: boolean | null;
 }
 
 /** Whether the answer to `WHOM` says the text means somebody else, surely enough. */
 export const namesakeOf = (answer: JevChoiceOutcome | null | undefined): boolean | null =>
   (!answer || 'refused' in answer ? null : answer.choice === 'another' && answer.confidence >= NAMESAKE_AT);
+
+/** Whether both answers of `DRAWS` speak for the house, likely enough; null where they were not asked. */
+function drawsOf(answers: Readonly<Record<string, JevChoiceOutcome>>): boolean | null {
+  const likely = Object.entries(DRAWS).map(([key, speaksFor]) => {
+    const answer = answers[key];
+    return !answer || 'refused' in answer ? null : answer.probabilities[speaksFor] ?? 0;
+  });
+  return likely.includes(null) ? null : likely.every(one => one !== null && one >= DRAWS_AT);
+}
 
 /** The likeliest of the acts by their answers, where it is likely enough; none where it is not. */
 function likelyAct(answers: Readonly<Record<string, JevChoiceOutcome>>): LifeAct[] {
@@ -143,5 +190,5 @@ export function homeActsOf(questions: Readonly<Record<string, unknown>>, answers
   if (!sure) return null;
   const likely = sure.acts.length === 0 ? likelyAct(answers) : [];
   const acts = [...sure.acts, ...likely];
-  return { ...sure, acts, likely: likely.length > 0, ...yearsOf(acts, sure.fromYear, sure.untilYear), namesake: namesakeOf(answers[WHOM]) };
+  return { ...sure, acts, likely: likely.length > 0, ...yearsOf(acts, sure.fromYear, sure.untilYear), namesake: namesakeOf(answers[WHOM]), draws: drawsOf(answers) };
 }
