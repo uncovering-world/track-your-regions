@@ -4,11 +4,12 @@ const { client, write } = vi.hoisted(() => ({
   client: { query: vi.fn(), release: vi.fn() },
   write: vi.fn(),
 }));
-vi.mock('../../db/index.js', () => ({ pool: { connect: async () => client, query: vi.fn() } }));
+vi.mock('../../db/index.js', () => ({ pool: { connect: async () => client, query: vi.fn() }, rollbackQuietly: vi.fn() }));
 vi.mock('./heritageWrites.js', async (actual) => ({ ...(await actual<typeof import('./heritageWrites.js')>()), writeHeritage: write }));
 
 import { writeHeldHistory } from './heldHistory.js';
-import type { HeritageReading } from './heritageWrites.js';
+import { decideHeritage, type HeritageReading, type writeHeritage } from './heritageWrites.js';
+import { heritageOf } from '../../db/heritageWriter.js';
 
 const day = (year: number, month: number | null = null, dayOf: number | null = null) => ({
   year, month, day: dayOf, span: null, circa: false, property: null, statement: null,
@@ -35,7 +36,9 @@ function answers(listings: Array<Record<string, unknown>> = []) {
 describe('the history of a site held as former', () => {
   beforeEach(() => {
     client.query.mockReset();
-    write.mockReset().mockResolvedValue({ written: [], held: [], claimed: [] });
+    // The writer's own decision, its three tables' writes left out.
+    write.mockReset().mockImplementation(async (...[db, , id, reading, gate]: Parameters<typeof writeHeritage>) =>
+      decideHeritage(await heritageOf(db, id), reading, gate));
   });
 
   it('writes its history under the place\'s lock, through the gate the upsert reads', async () => {
@@ -57,8 +60,10 @@ describe('the history of a site held as former', () => {
     expect(stays?.new).toEqual([expect.objectContaining({ from: day(2012), ended: true, until: day(2021, 7, 21) })]);
     expect(changeSet.heldFields).toEqual([]);
     expect(changeSet.changeType).toBe('updated');
-    expect(client.query).toHaveBeenCalledWith('ROLLBACK');
-    expect(write).not.toHaveBeenCalled();
+    // Written as the run writes it, asked of every constraint, and taken back.
+    expect(write).toHaveBeenCalledOnce();
+    expect(client.query.mock.calls.slice(-2)).toEqual([['SET CONSTRAINTS ALL IMMEDIATE'], ['ROLLBACK']]);
+    expect(client.query).not.toHaveBeenCalledWith('COMMIT');
   });
 
   it('never proposes again a listing end a curator decided', async () => {
