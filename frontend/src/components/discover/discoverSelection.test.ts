@@ -44,13 +44,13 @@ describe('the outlines Discover draws', () => {
     expect(outlines[0].properties).toMatchObject({ experienceId: navona.id, fromZoom: 12, shape: 'area' });
   });
 
-  it("is called what the open kind calls the place, and by its own name on a map of every kind (ADR-0281)", () => {
-    const home = row(5, 'Woolsthorpe Manor', {
-      kind_id: 11, kinds: [{ kind_id: 11, kind_name: "Famous people's places", place_name: 'Isaac Newton: born here (Woolsthorpe Manor)' }],
+  it("is called what the open kind calls the place, and by its own name on a map of every kind (ADR-0331)", () => {
+    const home = row(5, 'Where Isaac Newton was born', {
+      kind_id: 11, kinds: [{ kind_id: 11, kind_name: "Famous people's places", place_name: 'Isaac Newton: born here' }],
     } as unknown as Partial<Experience>);
     const named = (kindId: number | null) => buildGroundedPlaces([home], { 5: NAVONA_GROUND }, {}, new Set(), kindId).map(drawn => drawn.name);
-    expect(named(11)).toEqual(['Isaac Newton: born here (Woolsthorpe Manor)']);
-    expect(named(null)).toEqual(['Woolsthorpe Manor']);
+    expect(named(11)).toEqual(['Isaac Newton: born here']);
+    expect(named(null)).toEqual(['Where Isaac Newton was born']);
   });
 
   it('draws a listed place once, from the batch', () => {

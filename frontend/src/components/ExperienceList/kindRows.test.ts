@@ -28,21 +28,21 @@ describe('a place in the group of every kind it is offered in', () => {
     expect(rowsByKindName([CAPITOLINE, DORIA])).toEqual(new Map([['Art Museums', 2], ['Archaeology', 1]]));
   });
 
-  it("lists a kind's group by the names the kind calls its places (ADR-0281)", () => {
+  it("lists a kind's group by the names the kind calls its places (ADR-0331)", () => {
     const famous = { kind_id: 11, kind_name: "Famous people's places", kind_priority: 11, type: 'birthplace', source_id: 14 };
     const marx = { id: 1, name: 'Karl Marx: lived here', ...famous, kinds: [famous] } as unknown as Experience;
     const manor = {
-      id: 2, name: 'Woolsthorpe Manor', kind_id: 6, kind_name: 'Monuments & memorials', kind_priority: 6, type: null,
+      id: 2, name: 'Where Isaac Newton was born', kind_id: 6, kind_name: 'Monuments & memorials', kind_priority: 6, type: null,
       kinds: [
         { kind_id: 6, kind_name: 'Monuments & memorials', kind_priority: 6, type: null, source_id: 6 },
-        { ...famous, place_name: 'Isaac Newton: born here (Woolsthorpe Manor)' },
+        { ...famous, place_name: 'Isaac Newton: born here' },
       ],
     } as unknown as Experience;
 
     const [monuments, places] = groupByEveryKind([marx, manor]);
-    expect(monuments.experiences.map(row => nameInKind(row))).toEqual(['Woolsthorpe Manor']);
+    expect(monuments.experiences.map(row => nameInKind(row))).toEqual(['Where Isaac Newton was born']);
     expect(places.experiences.map(row => nameInKind(row))).toEqual([
-      'Isaac Newton: born here (Woolsthorpe Manor)', 'Karl Marx: lived here',
+      'Isaac Newton: born here', 'Karl Marx: lived here',
     ]);
   });
 

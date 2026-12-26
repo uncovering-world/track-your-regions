@@ -1,8 +1,8 @@
 /**
- * What a place is called in Famous people's places (ADR-0281 decision 7): what
- * happened there, and its own name after it in brackets, "Isaac Newton: born
- * here (Woolsthorpe Manor)". Made of the lives the place holds whenever it is
- * answered, and stored nowhere; the words are `nameInLives`'s. In every other
+ * What a place is called in Famous people's places (ADR-0331): its own name, or
+ * where it has none what happened there, "Ada Lovelace: lived here". That is made
+ * of the lives the place holds whenever it is answered; the words are
+ * `nameInLives`'s. In every other
  * kind, and where no kind is chosen, a place has its own name.
  */
 
@@ -24,8 +24,7 @@ export interface NamingLife {
  * JSON array in their order, or NULL where its own name stands alone there: no
  * life is held, or a curator named a marker. A marker is a place no admitted
  * record holds but Famous people's markers' own, and it has no name but the one
- * made for it, so the curator's words replace that name and are not a name to
- * put in brackets.
+ * made for it, so the curator's words replace that name.
  */
 export function namingLivesSql(experience = 'e'): string {
   return `(SELECT jsonb_agg(jsonb_build_object('label', nl.label, 'acts', nl.acts, 'near', nl.near) ORDER BY nl.ordinal)

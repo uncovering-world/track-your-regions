@@ -71,10 +71,10 @@ afterAll(async () => {
 
 /** What Famous people's places calls each fixture place. */
 const EXPECTED = {
-  [P.manor]: 'Isaac Newton: born and lived here (Woolsthorpe Manor)',
+  [P.manor]: 'Woolsthorpe Manor',
   [P.marker]: 'Franz Kafka: lived here',
   [P.renamed]: 'The house at the Minute',
-  [P.added]: 'Wolfgang Amadeus Mozart: lived here; Leopold Mozart: died here (Mozart Residence)',
+  [P.added]: 'Mozart Residence',
   [P.monument]: 'Kafka Memorial',
 };
 

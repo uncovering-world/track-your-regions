@@ -170,20 +170,21 @@ describe('getWorldPoints', () => {
     });
   });
 
-  describe("what the pins of Famous people's places are called (ADR-0281)", () => {
+  describe("what the pins of Famous people's places are called (ADR-0331)", () => {
     const manor = {
-      lng: -0.63, lat: 52.81, place_id: 91, arm: 0, experience_id: 91, experience_name: 'Woolsthorpe Manor', kind_id: 11,
+      lng: -0.63, lat: 52.81, place_id: 91, arm: 0, experience_id: 91, experience_name: 'Where Isaac Newton was born', kind_id: 11,
       naming_lives: [{ label: 'Isaac Newton', acts: ['born'], near: false }],
     };
 
     it("is that kind's name for the place on its own map", async () => {
-      expect((await answer([manor], { detail: 'markers', kindId: 11 })).experienceName).toEqual(['Isaac Newton: born here (Woolsthorpe Manor)']);
+      expect((await answer([manor], { detail: 'markers', kindId: 11 })).experienceName).toEqual(['Isaac Newton: born here']);
+      expect((await answer([{ ...manor, experience_name: 'Woolsthorpe Manor' }], { detail: 'markers', kindId: 11 })).experienceName).toEqual(['Woolsthorpe Manor']);
       expect((await ask({ detail: 'markers', kindId: 11 })).sql).toContain(`${namingLivesSql('e')} AS naming_lives`);
     });
 
     it("is the place's own name on the map of every kind and of another, which read no life", async () => {
       for (const query of [{ detail: 'markers' }, { detail: 'markers', kindId: 6 }]) {
-        expect((await answer([manor], query)).experienceName).toEqual(['Woolsthorpe Manor']);
+        expect((await answer([manor], query)).experienceName).toEqual(['Where Isaac Newton was born']);
         expect((await ask(query)).sql).not.toContain('naming_lives');
       }
     });

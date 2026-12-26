@@ -177,18 +177,17 @@ describe("the title of a famous person's place (ADR-0289)", () => {
     for (const act of LIFE_ACTS) expect(lifePlaceName([life('A', [act])])).not.toMatch(/plaque|house|home/i);
   });
 
-  it('is found, and parted into its people, whatever the acts, however many people, near or at, with an own name or none', () => {
+  it('is found, and parted into its people, whatever the acts, however many people, near or at', () => {
     const acts = Array.from({ length: 2 ** LIFE_ACTS.length }, (_, bits) => LIFE_ACTS.filter((_act, i) => bits & (1 << i)));
     for (const done of acts) {
       for (const near of [false, true]) {
         const one = life('Zoë Akins', done, near);
         for (const lives of [[one], [one, life('B', done, near)], [one, life('B', ['died'])]]) {
-          for (const name of [lifePlaceName(lives)!, nameInLives('Casa (Vecchia)', lives)]) {
-            expect(isMadeOfLives(name)).toBe(true);
-            const parts = titleParts(name)!;
-            expect(parts.map(({ text }) => text).join('')).toBe(name);
-            expect(parts.filter(({ person }) => person).map(({ text }) => text)).toEqual(lives.map(({ label }) => label));
-          }
+          const name = lifePlaceName(lives)!;
+          expect(isMadeOfLives(name)).toBe(true);
+          const parts = titleParts(name)!;
+          expect(parts.map(({ text }) => text).join('')).toBe(name);
+          expect(parts.filter(({ person }) => person).map(({ text }) => text)).toEqual(lives.map(({ label }) => label));
         }
       }
     }
@@ -205,28 +204,26 @@ describe("the title of a famous person's place (ADR-0289)", () => {
   it.each([
     'Woolsthorpe Manor', "Wesley's Chapel", 'Mozart Residence', "Goethe's Birthplace", 'Where the Wild Things Are Playground',
     'The Birthplace of Aviation Museum', 'Einstein Lived Here', 'Birthplace of ', 'Wat Pho: temple', 'Hiroshima: a city died here once',
-    ': lived here', 'Franz Kafka: lived here for a year',
+    ': lived here', 'Franz Kafka: lived here for a year', 'Isaac Newton: born here (Woolsthorpe Manor)',
   ])('does not take "%s" for one', name => {
     expect(isMadeOfLives(name)).toBe(false);
     expect(titleParts(name)).toBeNull();
   });
 
   it('is parted at the last "and" and at no comma, which a person\'s name may hold', () => {
-    expect(titleParts('Arthur Wellesley, 1st Duke of Wellington and B: lived here; C: died near here (Apsley House)')).toEqual([
+    expect(titleParts('Arthur Wellesley, 1st Duke of Wellington and B: lived here; C: died near here')).toEqual([
       { text: 'Arthur Wellesley, 1st Duke of Wellington', person: true }, { text: ' and ', person: false }, { text: 'B', person: true },
       { text: ': lived here; ', person: false }, { text: 'C', person: true }, { text: ': died near here', person: false },
-      { text: ' (Apsley House)', person: false },
     ]);
     expect(titleParts('A, B and C: born here')!.filter(({ person }) => person).map(({ text }) => text)).toEqual(['A, B', 'C']);
   });
 
-  it('puts the own name of a place in brackets after what happened there', () => {
-    expect(nameInLives('Woolsthorpe Manor', [life('Isaac Newton', ['born'])])).toBe('Isaac Newton: born here (Woolsthorpe Manor)');
-    expect(nameInLives('Mozart Residence', [life('Wolfgang Amadeus Mozart', ['lived', 'worked']), life('Leopold Mozart', ['died'])]))
-      .toBe('Wolfgang Amadeus Mozart: lived and worked here; Leopold Mozart: died here (Mozart Residence)');
+  it('is the own name of a place that has one, however many people lived there (ADR-0331)', () => {
+    const people = ['Queen Victoria', 'Mary of Teck', 'Diana, Princess of Wales'].map(name => life(name, ['lived']));
+    for (const lives of [people.slice(0, 1), people]) expect(nameInLives('Kensington Palace', lives)).toBe('Kensington Palace');
   });
 
-  it('leaves out an own name that is itself made of lives, in either form', () => {
+  it('is made afresh where the stored name is itself made of lives, in either form', () => {
     for (const name of ['Elin Pelin: lived here', 'Where Elin Pelin lived', 'Birthplace of Charles de Gaulle']) {
       expect(nameInLives(name, [life('Elin Pelin', ['lived', 'died'])])).toBe('Elin Pelin: lived and died here');
     }
@@ -252,14 +249,12 @@ describe("a famous person's place inside a sentence (ADR-0289)", () => {
     ['A: born near here; B: lived near here', 'the place near where A was born and B lived'],
     ['A: born here; B: lived near here', 'the place where A was born and near where B lived'],
     ['Rigas Feraios: spent time here', 'the place where Rigas Feraios spent time'],
-    ['Isaac Newton: born here (Woolsthorpe Manor)', 'Woolsthorpe Manor'],
   ])('words "%s" as "%s"', (title, phrase) => {
     expect(placeInSentence(title)).toBe(phrase);
   });
 
   it('opens a sentence with a capital', () => {
     expect(placeInSentence('Ada Lovelace: lived here', 'start')).toBe('The place where Ada Lovelace lived');
-    expect(placeInSentence('Isaac Newton: born here (Woolsthorpe Manor)', 'start')).toBe('Woolsthorpe Manor');
   });
 
   it.each(['Pergamon Museum', 'Where Ada Lovelace lived', 'Miniatur Wunderland: a model railway here', 'de Young Museum'])('leaves "%s" as it is', (name) => {

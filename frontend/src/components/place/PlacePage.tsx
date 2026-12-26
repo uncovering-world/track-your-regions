@@ -47,7 +47,7 @@ import { LiesWithinLines } from '../shared/LiesWithinLines';
 import { PlaceLinks } from '../shared/PlaceLinks';
 import { descriptionBeyondSubtitle } from '../shared/PlaceSubtitle';
 import { PlaceTitle } from '../shared/PlaceTitle';
-import { subtitleOf } from '../shared/lifeWords';
+import { cardSubtitleOf } from '../shared/lifeWords';
 import { NewChip } from '../shared/NewChip';
 import { NoLongerChip } from '../shared/NoLongerChip';
 import { OpeningMarks } from '../shared/OpeningMarks';
@@ -232,7 +232,7 @@ export function PlacePage({
   const kindWords = kindWordsOf(experience);
   // A place of several kinds stands under none of them here, and a curator's rejected one under none at all.
   const shownName = nameInKind(experience, isRejected || (experience.kinds?.length ?? 0) > 1);
-  const { subtitle } = subtitleOf(experience);
+  const subtitle = cardSubtitleOf(experience);
   const canTick = isAuthenticated && showCheckbox && (!mark || mark.tickable);
   const partsHere = locationsResolved && !experience.cast_group ? partsHereWords(inRegionCount, totalLocations) : null;
 

@@ -3,12 +3,13 @@
  * words (ADR-0279, ADR-0280): "was born here in 1883", "lived, worked and died
  * here", or "lived near here" where the inscription speaks of a house near the
  * marker. On a card it is written round the name, so the name can be a link:
- * `before` it and `after` it. In a list the place's name says what happened
- * (`lifePlaceName`), and the line under it says who they were and when (`subtitleOf`).
+ * `before` it and `after` it. Where a place is shown by itself and has a name of
+ * its own, the line under the name says whose life it was part of; where its name
+ * already says so, the line says who they were and when (`subtitleOf`).
  * In a list by the person a row opens with the address and says neither the name nor who they were (`wordsUnderPerson`).
  */
 
-import { actWords, isMadeOfLives, LIFE_ACTS, SPENT_TIME, subjectLineParts, type LifeAct, type SubjectLinePart } from '@tyr/shared/commemorates';
+import { actWords, isMadeOfLives, LIFE_ACTS, lifePlaceName, SPENT_TIME, subjectLineParts, type LifeAct, type SubjectLinePart } from '@tyr/shared/commemorates';
 import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import type { Experience } from '../../api/experiences';
 import { addressText } from '../../utils/placeAddress';
@@ -107,21 +108,46 @@ export interface PlaceLine {
   saysWho: boolean;
 }
 
+/** How many people a line under a place's name tells of by what they did; of more it gives the first names and a count. */
+const TOLD_IN_FULL = 2;
+
+/** Whose life a place was part of, in one line: "Isaac Newton: born here", or "Anne, Queen of Great Britain; William III of England and 4 others". */
+function peopleOf(lives: readonly MarkedLife[]): string | null {
+  if (lives.length <= TOLD_IN_FULL) return lifePlaceName(lives);
+  const others = lives.length - TOLD_IN_FULL;
+  // A semicolon, since a name may hold a comma of its own.
+  return `${lives.slice(0, TOLD_IN_FULL).map(({ label }) => label).join('; ')} and ${others} ${others === 1 ? 'other' : 'others'}`;
+}
+
 /**
  * The line under a place's name in a list and on a hover card: its subtitle, or
  * on a famous person's place who they were and when they were there, "Austrian
  * dramatist and poet, here 1812–1813" (#3363). The years tell apart two places
  * where Kurt Gödel lived. Only in Famous people's places: Casa Azul's row among
- * the art museums is of a museum. The name says whose place it is and what happened
- * (`lifePlaceName`), so the line names a person only where two people are there
- * and who they were is not known of each, or of none and their years differ.
+ * the art museums is of a museum.
+ *
+ * There a place with a name of its own is called by it (ADR-0331), so the line says
+ * whose place it is before anything else: Kensington Palace's says "Anne, Queen of
+ * Great Britain; William III of England and 4 others". Where the name is made of
+ * lives it says that already, so the line names a person only where two people
+ * are there and who they were is not known of each, or of none and their years differ.
  */
-export function subtitleOf(place: Pick<Experience, 'kind_id' | 'subtitle' | 'marked_lives'>): PlaceLine {
-  if (place.subtitle?.trim()) return { subtitle: place.subtitle, saysWho: false };
+export function subtitleOf(place: Pick<Experience, 'kind_id' | 'name' | 'subtitle' | 'marked_lives'>): PlaceLine {
   const marked = place.kind_id === FAMOUS_PEOPLES_PLACES_KIND_ID ? place.marked_lives ?? [] : [];
+  if (marked.length > 0 && !isMadeOfLives(place.name)) return { subtitle: peopleOf(marked), saysWho: true };
+  if (place.subtitle?.trim()) return { subtitle: place.subtitle, saysWho: false };
   const lives = marked.map(({ label, who, acts, near, from_year: from, until_year: until }) =>
     ({ label, who, said: { acts, near, from, until } }));
   return lives.some(({ who }) => who) ? { subtitle: whoAndWhen(lives), saysWho: true } : { subtitle: whenAlone(lives), saysWho: false };
+}
+
+/**
+ * The line under a place's name on its open card, where a line for each person
+ * follows (`MarkedLives`): what the place is, "royal residence in London", so a
+ * place with a name of its own has its people named once.
+ */
+export function cardSubtitleOf(place: Parameters<typeof subtitleOf>[0]): string | null {
+  return isMadeOfLives(place.name) ? subtitleOf(place).subtitle : place.subtitle?.trim() || null;
 }
 
 /** A place's row under a person: what it opens with, and a second line where there is more to say. */

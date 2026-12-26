@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { LifeAct } from '@tyr/shared/commemorates';
-import { lifeLine, markedLineParts, subtitleOf, wordsUnderPerson } from './lifeWords';
+import { cardSubtitleOf, lifeLine, markedLineParts, subtitleOf, wordsUnderPerson } from './lifeWords';
 
 const said = (name: string, acts: LifeAct[], near?: boolean) => lifeLine(name, { acts, near });
 
@@ -47,7 +47,7 @@ describe('the years of a life at a marker (ADR-0280)', () => {
 
 describe('subtitleOf', () => {
   /** The line in Famous people's places. */
-  const line = (place: Omit<Parameters<typeof subtitleOf>[0], 'kind_id'>) => subtitleOf({ kind_id: 11, ...place }).subtitle;
+  const line = (place: Omit<Parameters<typeof subtitleOf>[0], 'kind_id' | 'name'>) => subtitleOf({ kind_id: 11, name: 'Somebody: lived here', ...place }).subtitle;
   const life = (label: string, acts: LifeAct[], from_year?: number, until_year?: number) => ({ qid: 'Q7312', label, acts, near: false, from_year, until_year });
 
   it.each<[string | null, LifeAct[], number | undefined, number | undefined]>([
@@ -94,11 +94,11 @@ describe('subtitleOf', () => {
     ['Austrian dramatist and poet', { from_year: undefined, until_year: undefined }],
     ['Leader of the resistance of Tirol, here 1812–1813', { who: 'leader of the resistance of Tirol' }],
   ])('says who they were and when: "%s" (#3363)', (says, over) => {
-    expect(subtitleOf({ kind_id: 11, subtitle: null, marked_lives: [{ ...grillparzer, ...over }] })).toEqual({ subtitle: says, saysWho: true });
+    expect(subtitleOf({ kind_id: 11, name: 'Somebody: lived here', subtitle: null, marked_lives: [{ ...grillparzer, ...over }] })).toEqual({ subtitle: says, saysWho: true });
   });
 
   it('says nothing of the person on the row of the place\'s other kind', () => {
-    expect(subtitleOf({ kind_id: 1, subtitle: null, marked_lives: [grillparzer] })).toEqual({ subtitle: null, saysWho: false });
+    expect(subtitleOf({ kind_id: 1, name: 'Casa Azul', subtitle: null, marked_lives: [grillparzer] })).toEqual({ subtitle: null, saysWho: false });
   });
 
   it('says it of each of several people in the title’s order, by name only where one is not described', () => {
@@ -107,6 +107,26 @@ describe('subtitleOf', () => {
     expect(line({ subtitle: null, marked_lives: [grillparzer, { ...eichendorff, who: undefined }] }))
       .toBe('Franz Grillparzer: Austrian dramatist and poet, here 1812–1813; Joseph Freiherr von Eichendorff: here 1810–1812');
     expect(line({ subtitle: null, marked_lives: [grillparzer, life('Somebody', [])] })).toBe('Franz Grillparzer: Austrian dramatist and poet, here 1812–1813');
+  });
+
+  it('says whose place it is under a name of its own, and gives a count of more than two people (ADR-0331)', () => {
+    const palace = { kind_id: 11, name: 'Kensington Palace', subtitle: 'royal residence in London' };
+    const lives = ['Anne, Queen of Great Britain', 'William III of England', 'Queen Victoria', 'Mary of Teck'].map(name => life(name, ['lived']));
+    const says = (count: number) => subtitleOf({ ...palace, marked_lives: lives.slice(0, count) });
+    expect(says(1)).toEqual({ subtitle: 'Anne, Queen of Great Britain: lived here', saysWho: true });
+    expect(says(2).subtitle).toBe('Anne, Queen of Great Britain and William III of England: lived here');
+    expect(says(3).subtitle).toBe('Anne, Queen of Great Britain; William III of England and 1 other');
+    expect(says(4).subtitle).toBe('Anne, Queen of Great Britain; William III of England and 2 others');
+    expect(says(0)).toEqual({ subtitle: 'royal residence in London', saysWho: false });
+    expect(subtitleOf({ ...palace, kind_id: 2, marked_lives: lives }).subtitle).toBe('royal residence in London');
+  });
+
+  it('says on the open card what the place is, whose people have lines of their own there', () => {
+    const lives = [life('Queen Victoria', ['born'], 1819)];
+    const palace = { kind_id: 11, name: 'Kensington Palace', subtitle: 'royal residence in London', marked_lives: lives };
+    expect(cardSubtitleOf(palace)).toBe('royal residence in London');
+    expect(cardSubtitleOf({ ...palace, subtitle: ' ' })).toBeNull();
+    expect(cardSubtitleOf({ ...palace, name: 'Queen Victoria: born here', subtitle: null })).toBe('1819');
   });
 });
 
