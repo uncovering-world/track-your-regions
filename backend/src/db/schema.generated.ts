@@ -1983,6 +1983,9 @@ export interface SourceRecordsRow {
   admission_question_evidence: unknown | null;
   gone: boolean;
   reported_makers: unknown | null;
+  accepted_makers: unknown | null;
+  reported_website: string | null;
+  accepted_website: string | null;
 }
 
 /** The table `subject_line_checks`. */

@@ -11,9 +11,10 @@
 -- and cast_by also from a creator statement naming a bell founder. A maker read from Wikidata
 -- carries its item; one a curator typed carries none. No row: the place names no maker, or the
 -- list was never read. A curator's word that it names none is their claim on the list (makers in
--- experiences.curated_fields), which every run keeps. Writer: db/makerWriter.ts, for a run's
--- step (services/sync/makerWrites.ts), a curator's edit and the publish of a held list, under the
--- place's lock. Reader: controllers/experience/experienceQueryController.ts (the place's answer).
+-- experiences.curated_fields), which every run keeps. The list of a place whose sources name its
+-- makers is derived from what is accepted of them (settle_shown_values(), 17-shown-values.sql).
+-- Other writer: db/makerWriter.ts, for a curator's edit, an answer about a run's list and a claimed
+-- list's articles, under the place's lock. Reader: controllers/experience/experienceQueryController.ts (the place's answer).
 CREATE TABLE IF NOT EXISTS experience_makers (
     experience_id integer NOT NULL
         CONSTRAINT experience_makers_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
@@ -54,11 +55,48 @@ CREATE UNIQUE INDEX IF NOT EXISTS experience_makers_once
 -- A source's view of the place's makers, as its run last read them: a list of {item, label,
 -- role, article, attributed}, the article where the item has an English one and attributed: true
 -- where the maker is held by attribution alone, written whole by the run's
--- upsert (services/sync/experienceUpsert.ts) every pass and compared as a set with another
--- source's view (services/sync/makerWrites.ts), never filtered in SQL. Where two standing
--- sources' views differ, the place keeps the list it holds (#1246). NULL: the source reads no
+-- upsert (services/sync/experienceUpsert.ts) every pass. NULL: the source reads no
 -- makers (Art Museums, UNESCO); an empty list: it read none.
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_makers jsonb;
 ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_reported_makers_check;
 ALTER TABLE source_records ADD CONSTRAINT source_records_reported_makers_check
     CHECK (reported_makers IS NULL OR jsonb_typeof(reported_makers) = 'array');
+-- What of that view is accepted (ADR-0287, #3549), beside reported_makers as accepted_name is beside
+-- reported_name, its marks with it. The list the place shows is one source's whole: shown_reading()
+-- in 17-shown-values.sql. NULL: nothing of it is accepted.
+ALTER TABLE source_records ADD COLUMN IF NOT EXISTS accepted_makers jsonb;
+ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_accepted_makers_check;
+ALTER TABLE source_records ADD CONSTRAINT source_records_accepted_makers_check
+    CHECK (accepted_makers IS NULL OR jsonb_typeof(accepted_makers) = 'array');
+
+-- Class (b): a list's makers as two lists are compared, sorted: the role with the item, or with the
+-- name where a curator typed one. The live service answers in no fixed order, a name re-worded for one
+-- item is the same maker, and so is one marked as attributed (ADR-0320). sameMakers()
+-- (backend/src/services/sync/makerWrites.ts) folds a typed name's spaces, dashes and Unicode forms as well, so
+-- two spellings that differ in those alone are one maker there and two here.
+CREATE OR REPLACE FUNCTION maker_keys(makers jsonb) RETURNS text[]
+LANGUAGE sql IMMUTABLE AS $$
+  SELECT array_agg(key ORDER BY key)
+    FROM jsonb_array_elements(CASE WHEN jsonb_typeof(makers) = 'array' THEN makers ELSE '[]'::jsonb END) maker
+   CROSS JOIN LATERAL (SELECT (maker ->> 'role') || ':' || coalesce(maker ->> 'item', 'name:' || lower(maker ->> 'label')) AS key) named
+$$;
+
+-- Class (b): the list a source read, in the order of the one accepted before where both name the same
+-- makers: the Arc de Triomphe's architects stay in the order they worked in.
+CREATE OR REPLACE FUNCTION makers_in_kept_order(read jsonb, kept jsonb) RETURNS jsonb
+LANGUAGE sql IMMUTABLE AS $$
+  SELECT CASE WHEN maker_keys(read) IS DISTINCT FROM maker_keys(kept) OR read = '[]' THEN read
+              ELSE (SELECT jsonb_agg(now.maker ORDER BY was.place, now.place)
+                      FROM jsonb_array_elements(read) WITH ORDINALITY now(maker, place)
+                      JOIN jsonb_array_elements(kept) WITH ORDINALITY was(maker, place)
+                        ON maker_keys(jsonb_build_array(was.maker)) = maker_keys(jsonb_build_array(now.maker))) END
+$$;
+
+-- Class (b): the makers a place holds, as a source's view writes a list; an empty list for none.
+CREATE OR REPLACE FUNCTION makers_of_place(place integer) RETURNS jsonb
+LANGUAGE sql STABLE AS $$
+  SELECT coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_build_object(
+           'item', m.maker_item, 'label', m.maker_label, 'role', m.role, 'article', m.maker_article_url,
+           'attributed', CASE WHEN m.attributed THEN true END)) ORDER BY m.ordinal), '[]')
+    FROM experience_makers m WHERE m.experience_id = place
+$$;
