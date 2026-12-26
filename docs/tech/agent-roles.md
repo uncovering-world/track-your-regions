@@ -26,3 +26,13 @@ A helper started with no role (`general-purpose`) runs at whatever level the ses
 - **Everywhere else the session's level holds**, and a session runs at `medium`, the default of the current models. A person raises it for one hard task with `/effort high`, and lowers it after. A wake-up, a message from another session and a helper's report need no level of their own.
 
 Why `medium`: on Opus 5.6 a level means more thinking than the same word on Opus 5.5, and Anthropic says to start at `medium` and go up only where a measurement shows a gain ([effort](https://platform.claude.com/docs/en/build-with-claude/effort)). Sonnet is no cheaper way to do ordinary work: in the test nearest to the gold standard's (many entities, each fact with its source) it costs as much as Opus at `high` and scores lower ([system card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) § 8.11.2). At `medium` Opus sometimes miscalculates in its head, so the roles work figures out with a command.
+
+## When a model changes
+
+A new model moves what a level means, what it costs and which instructions help. `LEVELS_CHECKED` in `scripts/session-spend.mjs` names the models these levels were checked for and the day. Syncer's `look` prints a `levels:` line when a session uses a model it does not name, or when three months have passed. Then:
+
+1. Read the new model's *What's new*, migration guide and prompting guide on platform.claude.com, whole, and the Claude Code page on [model configuration](https://code.claude.com/docs/en/model-config).
+2. Compare two levels on our own work, one role at a time: like tasks in pairs, one level each, judged by somebody who is not told which is which. Count the faults, and take the cost of the finished task and not of a token.
+3. Change the role, or leave it, and say in the pull request what was measured. Change an instruction only where a fault was seen that the guide describes.
+4. Look at the places that name a model of their own, a workflow being tried on pull requests already merged before it moves: `--model` and `--effort` in `.github/workflows/claude-review.yml` and `claude-dependabot.yml` (their move to Opus 5.6 is #3357), and the prices in `scripts/session-spend.mjs`.
+5. Set `LEVELS_CHECKED`.

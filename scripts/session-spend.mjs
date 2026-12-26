@@ -13,6 +13,9 @@
  * its status line (`rate_limits`), so they are known only where a status line
  * saves them as `<folder>/<limit>/<session>`, one JSON object each with
  * `used_percentage` and `resets_at`.
+ *
+ * It also says when the models and effort of the agents' roles are to be
+ * checked again, since the transcripts are where a new model is seen first.
  */
 import { createReadStream, readdirSync, readFileSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -29,6 +32,14 @@ const SHOWN = 8;
 // USD for a million tokens: input, output, cache read. A cache write is priced
 // from the input: 1.25 of it for five minutes, twice for an hour.
 const PRICES = { fable: [8, 40, 0.2], opus: [4, 20, 0.2], sonnet: [2, 10, 0.1], haiku: [0.1, 0.5, 0.01] };
+
+// The models the levels of the roles were checked for, and the day. The older ones are here so that an old
+// session, resumed, asks for nothing. docs/tech/agent-roles.md § When a model changes says when to edit it.
+export const LEVELS_CHECKED = {
+  on: '2026-12-26',
+  models: ['claude-opus-5-6', 'claude-sonnet-5-6', 'claude-haiku-5-5', 'claude-opus-5-5', 'claude-sonnet-5-5'],
+};
+const LEVELS_LAST_DAYS = 92;
 
 /** What one answer weighs in USD at list price, or null for a model with no price here. */
 export function weightOf(model, usage) {
@@ -88,6 +99,17 @@ export function spendIn(transcripts, hours, now) {
   return { rows, total: rows.reduce((sum, s) => sum + s.weight, 0), unpriced };
 }
 
+/** Says that the roles' levels are to be checked again: for a model they were not checked for, or by age. */
+export function levelsLine(transcripts, now, { on, models } = LEVELS_CHECKED) {
+  const used = transcripts.flatMap(({ answers }) => answers).filter(({ at }) => at > now - Math.max(...WINDOWS) * HOUR);
+  const known = (model) => models.some((m) => model === m || model.startsWith(`${m}-20`) || model.startsWith(`${m}[`));
+  const fresh = [...new Set(used.map(({ model }) => model))].filter((m) => m && m !== '<synthetic>' && !known(m));
+  const days = Math.floor((now - Date.parse(on)) / (24 * HOUR));
+  const where = 'docs/tech/agent-roles.md § When a model changes';
+  if (fresh.length) return `levels: not checked for ${fresh.join(', ')}, see ${where}`;
+  return days > LEVELS_LAST_DAYS ? `levels: last checked ${days} days ago, see ${where}` : null;
+}
+
 const percent = (part, whole) => Math.round((100 * part) / whole);
 
 function shareLine({ name, weight, helpers }, total) {
@@ -138,7 +160,7 @@ export async function limitsReport(folder, now = Date.now()) {
   const read = await transcripts(now);
   const spend = WINDOWS.map((hours) => spendLine(hours, spendIn(read, hours, now)));
   const limits = folder ? limitLines(folder, now) : ['the account\'s figure: unknown, setup.json names no "limits" folder'];
-  return [...limits, ...spend].join('\n');
+  return [...limits, ...spend, levelsLine(read, now)].filter(Boolean).join('\n');
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) console.log(await limitsReport(process.argv[2]));
