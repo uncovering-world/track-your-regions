@@ -1,7 +1,7 @@
 # ADR-0300: An article about a house is read from Wikimedia's weekly search index
 
 **Date:** 2026-12-23
-**Status:** Accepted
+**Status:** Accepted — decision 6 narrowed by [ADR-0332](0332-wikimedia-commons-is-read-whole-from-its-weekly-search-index.md)
 **Narrows:** [ADR-0293](0293-a-famous-persons-place-is-found-by-their-life-or-by-the-house-that-keeps-it.md) decision 4, [ADR-0294](0294-a-photo-says-what-a-marker-without-words-marks-and-a-place-of-study-alone-is-out.md) decision 5
 
 ---
