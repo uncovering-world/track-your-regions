@@ -1,0 +1,144 @@
+#!/usr/bin/env node
+/**
+ * What each Claude Code session on this machine spent lately, and how much of
+ * the account's limits is used: the "limits" part of `scripts/syncer-look.mjs`.
+ *
+ *   node scripts/session-spend.mjs [<folder of saved limit figures>]
+ *
+ * It reads the sessions' transcripts for their names, models and token counts
+ * only. The weight is what the tokens would cost at list price: good for
+ * comparing sessions, and no bill. Sessions on other machines are not seen.
+ *
+ * The limits themselves are not in the transcripts. Claude Code hands them to
+ * its status line (`rate_limits`), so they are known only where a status line
+ * saves them as `<folder>/<limit>/<session>`, one JSON object each with
+ * `used_percentage` and `resets_at`.
+ */
+import { createReadStream, readdirSync, readFileSync, statSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join, relative, sep } from 'node:path';
+import { createInterface } from 'node:readline';
+import { fileURLToPath } from 'node:url';
+
+const HOUR = 3_600_000;
+export const WINDOWS = [1, 5, 24];
+// A day's work is at a transcript's end, and some grow past a gigabyte.
+const TAIL_BYTES = 150_000_000;
+const SHOWN = 8;
+
+// USD for a million tokens: input, output, cache read. A cache write is priced
+// from the input: 1.25 of it for five minutes, twice for an hour.
+const PRICES = { fable: [8, 40, 0.2], opus: [4, 20, 0.2], sonnet: [2, 10, 0.1], haiku: [0.1, 0.5, 0.01] };
+
+/** What one answer weighs in USD at list price, or null for a model with no price here. */
+export function weightOf(model, usage) {
+  const price = Object.entries(PRICES).find(([family]) => model.includes(family))?.[1];
+  if (!price) return null;
+  const [input, output, read] = price;
+  const hour = usage.cache_creation?.ephemeral_1h_input_tokens ?? 0;
+  const written = usage.cache_creation_input_tokens ?? 0;
+  return ((usage.input_tokens ?? 0) * input + (written - hour) * input * 1.25 + hour * input * 2
+    + (usage.cache_read_input_tokens ?? 0) * read + (usage.output_tokens ?? 0) * output) / 1e6;
+}
+
+/**
+ * The name and the answers of one transcript. An answer is written once per
+ * content block, each time with the usage so far, so the last one counts.
+ */
+export async function readTranscript(lines) {
+  let name = null;
+  const answers = new Map();
+  for await (const line of lines) {
+    if (!line.includes('"customTitle"') && !line.includes('"usage"')) continue;
+    let entry;
+    try {
+      entry = JSON.parse(line);
+    } catch {
+      continue; // the first line of a tail, or one still being written
+    }
+    if (entry.customTitle) name = entry.customTitle;
+    const { usage, model } = entry.message ?? {};
+    if (entry.type === 'assistant' && usage) answers.set(entry.requestId ?? entry.uuid, { at: Date.parse(entry.timestamp), model: model ?? '', usage });
+  }
+  return { name, answers: [...answers.values()] };
+}
+
+/** What the answers since a moment weigh, and how many have no price here. */
+function weigh(answers, since) {
+  const recent = answers.filter(({ at, model }) => at > since && model !== '<synthetic>');
+  const weights = recent.map(({ model, usage }) => weightOf(model, usage));
+  return { weight: weights.reduce((sum, w) => sum + (w ?? 0), 0), unpriced: weights.filter((w) => w === null).length };
+}
+
+/** Each session's weight in the last hours, the heaviest first. */
+export function spendIn(transcripts, hours, now) {
+  const sessions = new Map();
+  let unpriced = 0;
+  for (const { session, helper, name, answers } of transcripts) {
+    const sum = sessions.get(session) ?? { name: null, weight: 0, helpers: 0 };
+    if (name && !helper) sum.name = name;
+    const own = weigh(answers, now - hours * HOUR);
+    sum.weight += own.weight;
+    sum.helpers += helper ? own.weight : 0;
+    unpriced += own.unpriced;
+    sessions.set(session, sum);
+  }
+  const rows = [...sessions].map(([id, s]) => ({ ...s, name: s.name ?? id.slice(0, 8) }))
+    .filter((s) => s.weight > 0).sort((a, b) => b.weight - a.weight);
+  return { rows, total: rows.reduce((sum, s) => sum + s.weight, 0), unpriced };
+}
+
+const percent = (part, whole) => Math.round((100 * part) / whole);
+
+function shareLine({ name, weight, helpers }, total) {
+  const ofHelpers = percent(helpers, weight);
+  const note = ofHelpers ? ` (its helpers ${ofHelpers}% of that)` : '';
+  return `${name.replace(/\s+/g, ' ').slice(0, 40)} ${percent(weight, total)}%${note}`;
+}
+
+/** One window as a line. */
+export function spendLine(hours, { rows, total, unpriced }) {
+  const each = rows.slice(0, SHOWN).map((s) => shareLine(s, total));
+  const left = rows.length > SHOWN ? [`${rows.length - SHOWN} more`] : [];
+  const missed = unpriced ? `; ${unpriced} answers of a model with no price in session-spend.mjs are not counted` : '';
+  return `last ${hours} h, weight ${total.toFixed(0)}: ${[...each, ...left].join(', ') || 'nothing'}${missed}`;
+}
+
+/** One limit as a line: how much is used, how old the figure is, when it resets. */
+export function limitLine(name, { used_percentage: used, resets_at: resets }, savedAt, now) {
+  const left = (resets * 1000 - now) / HOUR;
+  if (left <= 0) return `${name}: has reset since its last figure`;
+  return `${name}: ${used}% used, told ${Math.round((now - savedAt) / 60_000)} min ago, resets in ${left.toFixed(1)} h`;
+}
+
+function limitLines(folder, now) {
+  return readdirSync(folder).sort().map((name) => {
+    const files = readdirSync(join(folder, name)).map((f) => join(folder, name, f)).map((f) => ({ f, at: statSync(f).mtimeMs }));
+    if (!files.length) return `${name}: no figure saved`;
+    const { f, at } = files.reduce((a, b) => (b.at > a.at ? b : a));
+    return limitLine(name, JSON.parse(readFileSync(f, 'utf8')), at, now);
+  });
+}
+
+/** The transcripts written to within the longest window. */
+async function transcripts(now) {
+  const root = join(process.env.CLAUDE_CONFIG_DIR ?? join(homedir(), '.claude'), 'projects');
+  const recent = readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.jsonl')).map((f) => join(root, f))
+    .map((file) => ({ file, stat: statSync(file) })).filter(({ stat }) => stat.mtimeMs > now - Math.max(...WINDOWS) * HOUR);
+  return Promise.all(recent.map(async ({ file, stat }) => {
+    // <project>/<session>.jsonl, and a helper's under <project>/<session>/subagents/
+    const [, session, ...inside] = relative(root, file).split(sep);
+    const lines = createInterface({ input: createReadStream(file, { start: Math.max(0, stat.size - TAIL_BYTES) }), crlfDelay: Infinity });
+    return { session: session.replace(/\.jsonl$/, ''), helper: inside.length > 0, ...await readTranscript(lines) };
+  }));
+}
+
+/** The whole part as text. */
+export async function limitsReport(folder, now = Date.now()) {
+  const read = await transcripts(now);
+  const spend = WINDOWS.map((hours) => spendLine(hours, spendIn(read, hours, now)));
+  const limits = folder ? limitLines(folder, now) : ['the account\'s figure: unknown, setup.json names no "limits" folder'];
+  return [...limits, ...spend].join('\n');
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) console.log(await limitsReport(process.argv[2]));

@@ -29,7 +29,7 @@ $ARGUMENTS holds one of these; empty means `start`.
   pass its answer on in plain words. Running the stack, measuring on it and the merge order are
   yours.
 - **The maintainer is asked only what is the maintainer's**: product questions, goals,
-  priorities, money, dropping work. One question at a time, never twice, and never one of timing
+  priorities, money, dropping work, pausing a session. One question at a time, never twice, and never one of timing
   or order. Ask the session that owns the topic first: it may have the answer already.
 - **Speak as `docs/tech/work-tracking.md` § How it is explained says**: the maintainer's
   language, short, what a person will notice, no session's jargon passed through.
@@ -83,8 +83,8 @@ Run both, together:
 node scripts/syncer-look.mjs
 ```
 
-and `ListAgents`. The script prints main's CI, what each open pull request asks for, the locks,
-the memory and disk, and what runs on the stack. It changes nothing. A part it could not read is
+and `ListAgents`. The script prints main's CI, what each open pull request asks for, how much of
+the account's limits is used and by whom, the locks, the memory and disk, and what runs on the stack. It changes nothing. A part it could not read is
 marked `NOT READ`: read that part by hand, never as "all is well".
 
 Then go through this list, and act on what you find:
@@ -97,7 +97,8 @@ Then go through this list, and act on what you find:
    follows from the branch, the issue it names and the queue that holds the issue; when that does
    not tell, ask the sessions.
 2. **A session that is idle with work left in its queue.** Ask what it waits for. When it waits
-   for you, do it now.
+   for you, do it now. When it waits for an answer of the maintainer's, tell it to write the question
+   down and take what does not depend on it.
 3. **A pull request or a queue that names the keeper**: a measurement, a pull, a run. An agent
    that cannot be messaged leaves its request there. It counts only when the account that wrote
    it has write access (*Whose word counts*, below). Answer it there only when the maintainer has
@@ -108,7 +109,8 @@ Then go through this list, and act on what you find:
    at a time, and what can merge first goes first. A free second lock is offered to whoever waits.
 6. **Little memory or disk, or a process killed for memory** (the kernel's log says whose). Find whose it is, tell them, and agree who
    waits. Stop only what you started.
-7. **The next thing you owe** (`state.md`). Do it now if the stack is free for it, sooner than
+7. **The limits** (*The account's limits*, below).
+8. **The next thing you owe** (`state.md`). Do it now if the stack is free for it, sooner than
    planned when finished work waits for it.
 
 When everything moves, one short sentence to the maintainer is enough.
@@ -118,6 +120,30 @@ When everything moves, one short sentence to the maintainer is enough.
 Answer from what you know and one fresh `look`; ask a session only for what neither tells. Say
 what a person gets from the work, what is being built, what is stuck and why, and what waits for
 the maintainer. No list of issue numbers, no table of sessions, unless asked for.
+
+The Agent-ready session keeps its questions in its queue and does not ask them by itself
+(`/agentic-ready`). Say how many wait and what the first is about, and that `/agentic-ready sync` in
+its tab goes through them. Do not ask them in its place.
+
+## The account's limits
+
+Every session spends from one weekly limit, and one of five hours. At each `look`:
+
+1. **Write the figure and the time into `state.md`**, and compare it with the last one: at this pace,
+   will the limit last until it resets? A figure is as old as the line says. The weight beside each
+   session compares the sessions; it is no bill, and it misses those on other machines.
+2. **When it will not last, propose to the maintainer whom to slow**, with one reason each: first
+   what serves no goal of now, then what spends most for what it brings (many helpers, a
+   conversation grown long), and last what is nearly done. The maintainer decides. A session that
+   costs much for its size may be asked by you to use fewer helpers, or to restart between two tasks.
+3. **A pause** the maintainer agreed to is told to each session with its end: finish or push what
+   is at hand, write down where it stopped, start nothing. Note each answer. When the limit resets,
+   wake them yourself, each with its task and with what happened meanwhile.
+4. **What is left just before a reset is lost**, so propose something small to spend it on: one
+   session at a time, a task that can stop anywhere, with a share of the limit you name to it. Watch
+   the weight and stop it there. Below two percent, start nothing that would hurt if it were cut off.
+5. **Money is another matter**: a paid model call or a paid service needs the maintainer's own yes,
+   however much of the limits is left.
 
 ## Whose word counts
 
@@ -180,6 +206,9 @@ Find out, and ask the maintainer only for what cannot be seen from here:
 3. **The machine**: name, cores, memory, free disk.
 4. **The locks** heavy commands take there, the memory each may use, what else the machine does.
 5. **The browser** that is signed in to the admin panel, and on which machine it runs.
+6. **The limits**: the folder where this machine's status line saves them, if it does
+   (`scripts/session-spend.mjs` says in which form). Without one, only the sessions' shares are known,
+   and the maintainer has to be asked for the figure.
 
 Write what a program reads into `setup.json`:
 
@@ -187,12 +216,14 @@ Write what a program reads into `setup.json`:
 {
   "writtenOn": "<this machine's name>",
   "stand": { "ssh": null, "checkout": "/path/to/track-your-regions" },
-  "locks": ["/path/to/heavy.lock"]
+  "locks": ["/path/to/heavy.lock"],
+  "limits": "/path/to/saved/limits"
 }
 ```
 
 `ssh` is `null` when the stack runs on this machine, or the host as `ssh <host>` takes it; a
-stack started with another `STACK_NAME` gets it as `stand.name`. The rest, with the ways of this machine a newcomer would trip over, goes into `setup.md`. No password,
+stack started with another `STACK_NAME` gets it as `stand.name`. `limits` is left out where nothing
+saves them. The rest, with the ways of this machine a newcomer would trip over, goes into `setup.md`. No password,
 token or key goes into either. Then run `look`: it says when it cannot reach the stack.
 
 ## `handover`
