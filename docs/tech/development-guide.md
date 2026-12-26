@@ -1563,7 +1563,8 @@ The project's workflows are skills, one `SKILL.md` each in `.claude/skills/<name
 | `/review-pr` | Review PR comments — analyzes, categorizes, creates action plan |
 | `/pr-comments-analyze` | Deep analysis of PR review comments with draft replies |
 | `/pr-comments-reply` | Post replies to addressed PR comments |
-| `/syncer` | Start or continue the session that watches over the others: what each does, pull requests whose notice was missed, the locks, the shared dev stack; it answers the maintainer's questions about progress |
+| `/syncer` | Start or continue the session that watches over the others: what each does, pull requests whose notice was missed, the locks, the account's limits, the shared dev stack; it answers the maintainer's questions about progress |
+| `/agentic-ready` | Start or continue the background session that closes Agent-ready issues one after another: checks that each is ready, builds and merges it, and keeps its questions on a list the maintainer goes through with `/agentic-ready sync` |
 | `/split-work` | Turn a pile of changes built in one checkout into separate branches and pull requests, with nothing lost; not for work that starts from an issue |
 | `/pr-changes-amend` | Fold review fixes into original commits for clean history |
 | `/security-check` | Quick pre-commit security scan of changed files |

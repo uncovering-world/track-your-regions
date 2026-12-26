@@ -26,9 +26,18 @@ A session builds, answers the review and merges its own pull request (one it ope
 | A *Human-led* issue | Before the merge, for the maintainer's manual test |
 | Outside a queue, a change to the agents' own instructions: `CLAUDE.md`, `AGENTS.md`, `REVIEW.md`, `.claude/`, `.agents/`, `.github/workflows/` and this file (#2901 is to extend this to the queues) | Before the merge |
 | A feature or a fix a person started by hand, outside a queue | Before the code, for that person's yes |
-| A question that is the maintainer's: the product, the goal, the priorities, a disagreement between an issue and an ADR | At once |
+| A question that is the maintainer's: the product, the goal, the priorities, a disagreement between an issue and an ADR | At once; in the standing Agent-ready session, on its list (below) |
 
 **The label is the maintainer's flag.** The maintainer puts it on an issue or a pull request, or asks for it in the chat in any words ("show me this one first"), and the session then puts it on (`gh issue edit <n> --add-label maintainer-check`, `gh pr edit` for a pull request). `/pr-create` copies it from the issue to the pull request. On an Epic it covers every slice. A session never takes it off: only the maintainer's word, given in the chat after the explanation, lets the work go on. Read the labels again right before the merge, since the label may have come meanwhile.
+
+### The Agent-ready session does not stop to ask
+
+Queue #1595 is worked by a session that runs in the background (`/agentic-ready`). It checks every Agent-ready issue before it builds it, and a question stops the issue, never the session:
+
+- **one or two answers would make the issue ready**: the question goes into the queue's section *Waiting on the maintainer*, with the answer the session would give, and the session takes the next issue;
+- **the issue needs the maintainer all along**: the session sets its *AI fit* to Pair, with the reason in a comment, and drops it.
+
+The maintainer goes through the list whenever it suits (`/agentic-ready sync`). For each line the answer is yes, another answer, or Pair.
 
 ### How it is explained
 
