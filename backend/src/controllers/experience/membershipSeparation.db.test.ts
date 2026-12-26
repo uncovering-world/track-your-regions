@@ -443,17 +443,20 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
     expect(copy).toEqual({ subtitle: "A curator's line", claimed: true });
   });
 
-  it("gives the new place its view's article, even on a view that recorded no name (#1975)", async () => {
-    await pool.query(`UPDATE experiences SET metadata = '{"wikipediaUrl": "https://en.wikipedia.org/wiki/Pantheon,_Rome"}'::jsonb WHERE id = $1`, [PANTHEON]);
+  it.each([
+    ['none of a first one', null, null], ['the one before of another', 'https://before.example/', 'https://before.example/'],
+    ['it once accepted', 'https://worship.example/', 'https://worship.example/'],
+  ])("gives the new place its view's article, and of a website its source reports %s, even on a view that recorded no name (#1975, #3549)", async (_what, accepted, shows) => {
+    await pool.query(`UPDATE experiences SET metadata = '{"wikipediaUrl": "https://en.wikipedia.org/wiki/Pantheon,_Rome", "website": "https://dig.example/"}'::jsonb WHERE id = $1`, [PANTHEON]);
     await pool.query(
-      'UPDATE source_records SET reported_name = NULL, reported_wikipedia_url = $2 WHERE id = $1',
-      [worshipMembership, 'https://en.wikipedia.org/wiki/Santa_Maria_ad_Martyres'],
+      'UPDATE source_records SET reported_name = NULL, reported_wikipedia_url = $2, reported_website = $3, accepted_website = $4 WHERE id = $1',
+      [worshipMembership, 'https://en.wikipedia.org/wiki/Santa_Maria_ad_Martyres', 'https://worship.example/', accepted],
     );
     const { result } = await separateMembership({ placeId: PANTHEON, membershipId: worshipMembership, separatedBy: curatorId });
-    const article = (await pool.query<{ article: string | null }>(
-      "SELECT metadata ->> 'wikipediaUrl' AS article FROM experiences WHERE id = $1", [result!.separatedId],
-    )).rows[0].article;
-    expect(article).toBe('https://en.wikipedia.org/wiki/Santa_Maria_ad_Martyres');
+    const links = (await pool.query<{ article: string | null; website: string | null }>(
+      "SELECT metadata ->> 'wikipediaUrl' AS article, metadata ->> 'website' AS website FROM experiences WHERE id = $1", [result!.separatedId],
+    )).rows[0];
+    expect(links).toEqual({ article: 'https://en.wikipedia.org/wiki/Santa_Maria_ad_Martyres', website: shows });
   });
 
   /**

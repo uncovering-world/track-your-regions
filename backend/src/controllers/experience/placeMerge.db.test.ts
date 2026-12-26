@@ -153,6 +153,39 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
     ]);
   });
 
+  it.each([[], ['Q9481101']])('shows the makers its sources\' order gives at once, over its own %s, and each its own again on the undo (#3549)', async (...own) => {
+    const listOf = (items: string[]) => JSON.stringify(items.map(item => ({ item, label: `Fixture ${item}`, role: 'architect' })));
+    const makers = async () => (await pool.query<{ items: string[] }>(
+      `SELECT ARRAY(SELECT maker_item::text FROM experience_makers m WHERE m.experience_id = e.id ORDER BY ordinal) AS items
+         FROM experiences e WHERE id = ANY($1) ORDER BY id`, [[WORSHIP, SITE]],
+    )).rows.map(row => row.items);
+    const read = (id: number, items: string[]) => pool.query(
+      "UPDATE source_records SET accepted_name = 'Pantheon', reported_makers = $2, accepted_makers = $2 WHERE experience_id = $1", [id, listOf(items)],
+    );
+    await read(WORSHIP, own);
+    await read(SITE, ['Q9481102']);
+    const merged = await mergePlaces({ survivorId: WORSHIP, foldedId: SITE, mergedBy: null, reason: 'equal_wikidata_item' });
+    expect(await makers()).toEqual([own.length > 0 ? own : ['Q9481102'], ['Q9481102']]);
+    expect((await undoMerge(merged.result!.mergeId, curatorId)).refusal).toBeUndefined();
+    expect(await makers()).toEqual([own, ['Q9481102']]);
+  });
+
+  it.each([null, 'https://worship.example/'])('shows the website its sources\' order gives at once, over its own %s, and each its own again on the undo (#3549)', async (own) => {
+    const websites = async () => (await pool.query<{ website: string | null }>(
+      "SELECT metadata ->> 'website' AS website FROM experiences WHERE id = ANY($1) ORDER BY id", [[WORSHIP, SITE]],
+    )).rows.map(row => row.website);
+    const read = (id: number, website: string | null) => pool.query(
+      "UPDATE source_records SET accepted_name = 'Pantheon', reported_website = $2, accepted_website = $2 WHERE experience_id = $1", [id, website],
+    );
+    const folded = 'https://dig.example/';
+    await read(WORSHIP, own);
+    await read(SITE, folded);
+    const merged = await mergePlaces({ survivorId: WORSHIP, foldedId: SITE, mergedBy: null, reason: 'equal_wikidata_item' });
+    expect(await websites()).toEqual([own ?? folded, folded]);
+    expect((await undoMerge(merged.result!.mergeId, curatorId)).refusal).toBeUndefined();
+    expect(await websites()).toEqual([own, folded]);
+  });
+
   it("keeps a refusal answered by a batch answered once its record moves to the survivor (#2650)", async () => {
     // The archaeological record is refused and a batch confirmed it: the answer is only in the log, under the folded place.
     const record = await pool.query<{ id: number; kind_id: number }>(

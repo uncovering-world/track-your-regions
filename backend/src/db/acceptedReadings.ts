@@ -29,28 +29,32 @@
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from './experienceWriter.js';
 import { MEMBERSHIPS, kindRecordSql, membershipAdmittedSql, membershipVisibleSql, partRecordSql } from './membership.js';
-import { VIEW_FIELDS, type ViewField } from './sourceViews.js';
+import { SHOWN_FIELDS, type ShownField } from './sourceViews.js';
 
-/** A field with an accepted reading: a view's, or the credit of its picture alone, read again for the same file. */
-export type AcceptedField = ViewField | 'imageCredit';
+/** A field with an accepted reading: one the sources' order shows, or the credit of its picture alone, read again for the same file. */
+export type AcceptedField = ShownField | 'imageCredit';
 
-/** The accepted reading behind each field of a change set that a view holds. */
+/** The metadata key a shown field is kept under, whose change is filed as `metadata.<key>`. */
+const IN_METADATA: readonly ShownField[] = ['wikipediaUrl', 'website'];
+
+/** The accepted reading behind each field of a change set that a record holds one of. */
 const CHANGED_AS: ReadonlyMap<string, AcceptedField> = new Map<string, AcceptedField>([
-  ...VIEW_FIELDS.map((field): [string, AcceptedField] => [field === 'wikipediaUrl' ? 'metadata.wikipediaUrl' : field, field]),
+  ...SHOWN_FIELDS.map((field): [string, AcceptedField] => [IN_METADATA.includes(field) ? `metadata.${field}` : field, field]),
   ['metadata.imageCredit', 'imageCredit'],
 ]);
 
-/** The accepted readings a change set's fields are about; a field no view holds is about none. */
+/** The accepted readings a change set's fields are about; a field no record holds is about none. */
 export function acceptedFieldsOf(changeFields: readonly string[]): AcceptedField[] {
   return changeFields.flatMap(field => CHANGED_AS.get(field) ?? []);
 }
 
 const ACCEPTED_COLUMNS = [
   'accepted_name', 'accepted_subtitle', 'accepted_image_url', 'accepted_image_credit', 'accepted_location', 'accepted_wikipedia_url',
+  'accepted_website', 'accepted_makers',
 ] as const;
 
 /** The accepted columns a part's Wikidata item gives, which a component's record holds beside the list's name and coordinate. */
-const ITEM_COLUMNS = ['accepted_subtitle', 'accepted_image_url', 'accepted_image_credit', 'accepted_wikipedia_url'] as const;
+const ITEM_COLUMNS = ['accepted_subtitle', 'accepted_image_url', 'accepted_image_credit', 'accepted_wikipedia_url', 'accepted_website'] as const;
 
 const itemColumnsOf = (alias: string): string => ITEM_COLUMNS.map(column => `${alias}.${column}`).join(', ');
 
@@ -71,8 +75,9 @@ export function kindReadingOfItemSql(component: string, alias: string): string {
             ORDER BY same.id LIMIT 1) ${alias}`;
 }
 
-/** The accepted readings of `alias`, in the order `ACCEPTED_COLUMNS` names them. */
-const acceptedOf = (alias: string): string => ACCEPTED_COLUMNS.map(column => `${alias}.${column}`).join(', ');
+/** The accepted readings of `alias`, in the order `ACCEPTED_COLUMNS` names them, a column of `instead` as it spells it. */
+const acceptedOf = (alias: string, instead: Partial<Record<(typeof ACCEPTED_COLUMNS)[number], string>> = {}): string =>
+  ACCEPTED_COLUMNS.map(column => instead[column] ?? `${alias}.${column}`).join(', ');
 
 /** `rec` is `own`, or another record in a kind that reads the same item of the place. */
 const sameReading = (rec: string, own: string): string =>
@@ -84,7 +89,8 @@ const sameReading = (rec: string, own: string): string =>
  * its credit, and a credit alone only beside the picture already accepted.
  * `fallback` is the credit the caller read from Commons for the picture its
  * `url` names, taken where the view recorded none. A part's component records
- * of the same item follow. Nothing is written where nothing differs, the common
+ * of the same item follow. A source that reads no makers accepts none, and the same
+ * makers stay in the order accepted before (`makers_in_kept_order()`). Nothing is written where nothing differs, the common
  * pass of a run.
  */
 export async function acceptReadings(
@@ -108,7 +114,10 @@ export async function acceptReadings(
                    ELSE rec.accepted_image_credit END AS accepted_image_credit,
               CASE WHEN ${takes('location')} THEN own.reported_location ELSE rec.accepted_location END AS accepted_location,
               CASE WHEN ${takes('wikipediaUrl')} THEN own.reported_wikipedia_url ELSE rec.accepted_wikipedia_url END
-                AS accepted_wikipedia_url
+                AS accepted_wikipedia_url,
+              CASE WHEN ${takes('website')} THEN own.reported_website ELSE rec.accepted_website END AS accepted_website,
+              CASE WHEN ${takes('makers')} AND own.reported_makers IS NOT NULL
+                   THEN makers_in_kept_order(own.reported_makers, rec.accepted_makers) ELSE rec.accepted_makers END AS accepted_makers
          FROM ${MEMBERSHIPS} own
          JOIN ${MEMBERSHIPS} rec ON ${sameReading('rec', 'own')}
         WHERE own.id = $2 AND own.experience_id = $1 AND ${kindRecordSql('own')}
@@ -145,14 +154,15 @@ export async function acceptMadeName(
 
 /**
  * Take what is accepted already of the record's item, where another published
- * record of the place reads it. Answers whether one does.
+ * record of the place reads it, but for the makers where that record's source
+ * read none: the record's own then stand. Answers whether one does.
  */
 export async function takeAcceptedOfItem(
   client: Pick<PoolClient, 'query'>, lock: LockedExperience, recordId: number,
 ): Promise<boolean> {
   const taken = await client.query(
     `WITH read_before AS (
-       SELECT own.id, ${acceptedOf('twin')}
+       SELECT own.id, ${acceptedOf('twin', { accepted_makers: 'CASE WHEN twin.reported_makers IS NULL THEN COALESCE(twin.accepted_makers, own.reported_makers, own.accepted_makers) ELSE twin.accepted_makers END AS accepted_makers' })}
          FROM ${MEMBERSHIPS} own
          JOIN ${MEMBERSHIPS} twin ON ${sameReading('twin', 'own')} AND twin.id <> own.id
                                  AND ${readAndPublished('twin')}
@@ -179,5 +189,5 @@ export async function takeAcceptedOfItem(
 export async function acceptPublishedRecord(
   client: Pick<PoolClient, 'query'>, lock: LockedExperience, recordId: number,
 ): Promise<void> {
-  if (!await takeAcceptedOfItem(client, lock, recordId)) await acceptReadings(client, lock, recordId, VIEW_FIELDS);
+  if (!await takeAcceptedOfItem(client, lock, recordId)) await acceptReadings(client, lock, recordId, SHOWN_FIELDS);
 }

@@ -3,24 +3,28 @@
  * of the database's own derivation (`shown_reading()`, `db/init/17-shown-values.sql`),
  * so the question a run asks a curator and the value the place takes afterwards
  * are one rule. The derivation also settles what a place in a kind shows of the
- * five view fields, so a run writes no answer of its own. Two acts write the
+ * fields its sources' order decides, so a run writes no answer of its own. Two acts write the
  * place's column beside it: a curator's choice of a source (`applyChoice`,
  * `viewChoiceController.ts`), which the place keeps while that record waits,
  * and a picture repair (`writeFoundPicture`, `pictureRepair.ts`).
  */
 
 import type { PoolClient } from 'pg';
+import { makersOf, type Maker } from '@tyr/shared/makers';
 import { claimedSql } from './claims.js';
 import { MEMBERSHIPS, kindRecordSql } from './membership.js';
 import { droppedLastSql } from './listingWriter.js';
 
-/** One reading of the view fields: a source's, what is accepted of it, or what the place shows. */
+/** One reading of the fields the sources' order decides (`SHOWN_FIELDS`): a source's, what is accepted of it, or what the place shows. */
 export interface Reading {
   name: string | null;
   subtitle: string | null;
   imageUrl: string | null;
   imageCredit: unknown;
   wikipediaUrl: string | null;
+  website: string | null;
+  /** Who made the place, in one source's words; null from a source that reads no makers. */
+  makers: Maker[] | null;
   lon: number | null;
   lat: number | null;
 }
@@ -63,7 +67,8 @@ function at(column: string, { lon, lat }: Reading): Record<string, unknown> {
 
 /**
  * The columns of a record that reports `reading` and has it accepted: a value it reports no more is
- * emptied, not one that waits. A source that reports no coordinate leaves the accepted one (#3068).
+ * emptied, not one that waits. A source that reports no coordinate leaves the accepted one (#3068), and so does one that
+ * reads no makers.
  */
 function readColumns(reading: Reading): Record<string, unknown> {
   return {
@@ -71,12 +76,15 @@ function readColumns(reading: Reading): Record<string, unknown> {
     reported_subtitle: reading.subtitle,
     reported_image_url: reading.imageUrl,
     reported_wikipedia_url: reading.wikipediaUrl,
+    reported_website: reading.website,
     ...at('reported_location', reading),
+    ...(reading.makers === null ? {} : { reported_makers: reading.makers, accepted_makers: reading.makers }),
     accepted_name: reading.name,
     accepted_subtitle: reading.subtitle,
     accepted_image_url: reading.imageUrl,
     accepted_image_credit: reading.imageCredit ?? null,
     accepted_wikipedia_url: reading.wikipediaUrl,
+    accepted_website: reading.website,
     ...at('accepted_location', reading),
   };
 }
@@ -91,9 +99,9 @@ export async function shownIfAccepted(
 ): Promise<ShownReading | null> {
   const { rows } = await query.query<{
     name: string; subtitle: string | null; image_url: string | null; image_credit: unknown; wikipedia_url: string | null;
-    lon: number | null; lat: number | null; on_outline: boolean;
+    website: string | null; makers: unknown; lon: number | null; lat: number | null; on_outline: boolean;
   }>(
-    `SELECT shown.name, shown.subtitle, shown.image_url, shown.image_credit, shown.wikipedia_url, shown.on_outline,
+    `SELECT shown.name, shown.subtitle, shown.image_url, shown.image_credit, shown.wikipedia_url, shown.website, shown.makers, shown.on_outline,
             ST_X(shown.location) AS lon, ST_Y(shown.location) AS lat
        FROM experience_sources source
        LEFT JOIN LATERAL (
@@ -109,6 +117,6 @@ export async function shownIfAccepted(
   if (!shown) return null;
   return {
     name: shown.name, subtitle: shown.subtitle, imageUrl: shown.image_url, imageCredit: shown.image_credit,
-    wikipediaUrl: shown.wikipedia_url, lon: shown.lon, lat: shown.lat, onOutline: shown.on_outline,
+    wikipediaUrl: shown.wikipedia_url, website: shown.website, makers: makersOf(shown.makers), lon: shown.lon, lat: shown.lat, onOutline: shown.on_outline,
   };
 }

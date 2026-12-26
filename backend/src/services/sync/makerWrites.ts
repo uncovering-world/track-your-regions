@@ -1,64 +1,60 @@
 /**
- * What a run writes of a place's makers (#2651, ADR-0225 decisions 7 and 11):
+ * What a run makes of a place's makers (#2651, ADR-0225 decisions 7 and 11):
  * who made it and in what role, read by the seven place kinds' runs from
- * Wikidata's `P170` and `P84` (`places/makers.ts`) and written as rows through
- * `db/makerWriter.ts`. Art Museums and UNESCO read none, and leave the list
- * alone.
+ * Wikidata's `P170` and `P84` (`places/makers.ts`). Art Museums and UNESCO
+ * read none, and leave the list alone.
  *
  * The run's view is written on its own membership every pass
- * (`source_records.reported_makers`, by the upsert), whatever the place keeps.
- * The place's list is decided as one field, `makers`:
+ * (`source_records.reported_makers`, by the upsert). The list the place shows
+ * is derived from what is accepted of its sources, by the order that decides
+ * its name and picture (`shown_reading()`, ADR-0287, #3549): one source's list
+ * whole, with its articles and its marks. So the run writes no list of its own,
+ * and the gate is asked about the list the place would show with the reading
+ * accepted (`asShown`), as one field, `makers`:
  *
- * - **A curator's claimed list is theirs**: the run writes nothing over it but
- *   an article, and a reading naming other makers is filed as a conflict for
- *   the curator to take or leave (`accept-source`). The Thinker with Fonderie
- *   Hébrard as its founder rather than its maker is one.
- * - **Two sources that read the list differently leave it as it stands**
- *   (#1246): while another admitted source's standing view names other makers,
- *   the place keeps what it holds, and nothing is proposed.
- * - **An article is the item's**, in both cases too: each stored maker the
- *   reading names by its item takes the reading's English article (#2712),
- *   under the stored wording and role (`withReadArticles`).
- * - **Under the gate**, on a place a reader sees, a reading naming other
- *   makers than the place shows is held for a curator and not written;
- *   anywhere else it is written. The first list on a place that shows none
- *   only fills in a blank, so it is written past the gate and filed as passed
- *   (`first-makers`), as a first subtitle and a first date are (ADR-0133,
- *   ADR-0217 decision 3): the Arc de Triomphe's four architects arrive on a
- *   card that named nobody. A change to a shown list, or its removal, stays
- *   held, and so does a first list a curator has already said no to (their
- *   standing refusal of that very list): the queue keeps not asking it. The second of a place's kinds then finds the list written and asks
- *   nothing: the Statue of Liberty is in Public art and Monuments & memorials.
+ * - **A curator's claimed list is theirs**: a reading that would show other
+ *   makers is filed as a conflict for the curator to take or leave
+ *   (`accept-source`). The Thinker with Fonderie Hébrard as its founder rather
+ *   than its maker is one. An article is the item's, and is the one thing the
+ *   run writes over it: each maker the reading names by its item takes the
+ *   reading's English article (#2712), under the curator's wording, role and
+ *   mark (`withReadArticles`).
+ * - **Under the gate**, on a place a reader sees, a reading that would show
+ *   other makers is held for a curator and not accepted; anywhere else it is
+ *   accepted. The first list on a place that shows none only fills in a blank,
+ *   so it passes the gate and is filed as passed (`first-makers`), as a first
+ *   subtitle and a first date do (ADR-0133, ADR-0217 decision 3): the Arc de
+ *   Triomphe's four architects arrive on a card that named nobody. A change to
+ *   a shown list, or its removal, stays held, and so does a first list a
+ *   curator has already said no to (their standing refusal of that very list):
+ *   the queue keeps not asking it. The second of a place's kinds then finds the
+ *   list shown and asks nothing: the Statue of Liberty is in Public art and
+ *   Monuments & memorials.
  * - **A building's creator whose part Wikidata does not state** leaves the
  *   list, or takes the role their trade gives, past the gate too
  *   (`unstated-maker`, #3376): nobody is asked whether Suzuki Shōnen, a painter
  *   of the Meiji period, made the 14th-century Tenryū-ji. Nothing else of the
  *   list may move with it.
  * - **An unchanged set is no change**: a reading naming the same makers in
- *   the same roles (`sameMakers`) asks nothing and leaves the list in its
- *   stored order, since the live service answers in no fixed one. A name
- *   Wikidata re-worded for the same item is written in its row, held or not,
- *   so a label fixed there does not keep its typo on the card, and so is an
- *   item's English article that arrived, moved or went (#2712): it is the
- *   item's, not a claim about the place. A reading in another order with the
- *   same names writes nothing.
+ *   the same roles (`sameMakers`) asks nothing and is accepted in the order
+ *   accepted before (`makers_in_kept_order()`), since the live service answers
+ *   in no fixed one. A name Wikidata re-worded for the same item, and an
+ *   item's English article that arrived, moved or went (#2712), so reach the
+ *   card unasked.
  * - **How sure a name is asks no curator** (ADR-0320): where the same makers
- *   are read and no curator claimed the list, the run marks the ones Wikidata
- *   holds by attribution, and takes the mark off the ones it does not. The
- *   card then says something else, so the change is filed, as passed
- *   (`maker-attribution`). A claimed list keeps the curator's marks, and a list
- *   of other makers carries its own marks to the curator who is asked about it.
+ *   would be shown under other marks, the change is accepted and filed, as
+ *   passed (`maker-attribution`), since the card then says something else. A
+ *   claimed list keeps the curator's marks, and a list of other makers carries
+ *   its own marks to the curator who is asked about it.
  */
 
 import type { PoolClient } from 'pg';
 import { foldLabel } from '@tyr/shared/labels';
 import { MAKERS_FIELD, makersOf, type Maker } from '@tyr/shared/makers';
-import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
-import { placeMakers, writeMakers } from '../../db/makerWriter.js';
-import { MEMBERSHIPS, membershipAdmittedSql } from '../../db/membership.js';
-import { viewStandsSql } from '../../db/sourceViews.js';
-import type { ChangeSetResult } from './changeSet.js';
-import { fileChange, gateVerdict, nothingFiled, withFiled, writes, type FiledChanges } from './gate.js';
+import type { LockedExperience } from '../../db/experienceWriter.js';
+import { writeMakers } from '../../db/makerWriter.js';
+import type { RefusedValues } from './changeSet.js';
+import { fileChange, gateVerdict, nothingFiled, type FiledChanges } from './gate.js';
 import { PUBLIC_ART_SOURCES } from './passes.js';
 
 /** What the gate needs to know of the run and the place. */
@@ -68,15 +64,13 @@ export interface MakerGate {
   held: boolean;
   /** The place's claims (`experiences.curated_fields`). */
   claimed: readonly string[];
-  /** Another admitted source's standing view names other makers than this run read. */
-  contradicted: boolean;
-  /** A curator's standing answer refused this very list (`experience_held_decisions`), matched as a set. */
-  refused: boolean;
+  /** The values a curator said no to, by the change set's field. */
+  refused?: RefusedValues | null;
 }
 
-/** What the gate filed of the list, and what of it the run writes. */
+/** What the gate filed of the list, and what the run writes over a claimed one. */
 export interface MakerDecision extends FiledChanges {
-  /** The list the run writes, or null where it writes none. */
+  /** The claimed list with the reading's articles, or null where the run writes none. */
   write: Maker[] | null;
 }
 
@@ -94,6 +88,10 @@ export function sameMakers(a: readonly Maker[], b: readonly Maker[]): boolean {
   return left.size === right.size && [...left].every((key) => right.has(key));
 }
 
+/** Whether a curator said no to this very list, as a set. */
+export const refusedMakers = (refused: RefusedValues | null | undefined, makers: readonly Maker[]): boolean =>
+  refused != null && Object.hasOwn(refused, MAKERS_FIELD) && sameMakers(makersOf(refused[MAKERS_FIELD]) ?? [], makers);
+
 /**
  * Whether a building's reading differs from the stored list only in its
  * creators (#3376): each is gone, or stands under the role their trade gives.
@@ -108,29 +106,16 @@ function onlyCreatorsMoved(stored: readonly Maker[], reading: readonly Maker[]):
 
 const shown = (makers: readonly Maker[]): Maker[] | null => (makers.length > 0 ? [...makers] : null);
 
-/**
- * The stored list, each maker the reading names by its item under the label,
- * the article and the mark the reading gives it, in the stored order: a name
- * Wikidata corrected arrives in the row it was in, and so does Bernini's
- * article.
- */
-function withReadLabels(stored: readonly Maker[], reading: readonly Maker[]): Maker[] {
-  return stored.map((maker) => {
-    const read = maker.item ? reading.find((other) => other.item === maker.item && other.role === maker.role) : undefined;
-    if (!read) return maker;
-    return {
-      item: read.item, label: read.label, role: maker.role,
-      ...(read.article ? { article: read.article } : {}), ...(read.attributed ? { attributed: true } : {}),
-    };
-  });
-}
+/** The list `would`, of the same makers as `stored`, in the stored order. */
+const inStoredOrder = (stored: readonly Maker[], would: readonly Maker[]): Maker[] =>
+  stored.map((maker) => would.find((other) => makerKey(other) === makerKey(maker)) ?? maker);
 
 /**
  * The stored list as it stands, wording, roles and marks included, with each maker
  * the reading names by its item carrying the article the reading gives it. An
  * article is the item's and no claim about the place, so it reaches a list a
- * curator claimed, or one another source contradicts, as well, and a maker a
- * curator gave another role (Eiffel as the Statue of Liberty's engineer).
+ * curator claimed as well, and a maker a curator gave another role (Eiffel as
+ * the Statue of Liberty's engineer).
  */
 function withReadArticles(stored: readonly Maker[], reading: readonly Maker[]): Maker[] {
   return stored.map((maker) => {
@@ -145,9 +130,9 @@ function withReadArticles(stored: readonly Maker[], reading: readonly Maker[]): 
 const marksMoved = (next: readonly Maker[], stored: readonly Maker[]): boolean =>
   next.some((maker, i) => maker.attributed !== stored[i].attributed);
 
-/** The list to write where it differs from the stored one in any row, or null. */
-const changedRows = (next: Maker[], stored: readonly Maker[]): Maker[] | null =>
-  (next.some((maker, i) => maker.label !== stored[i].label || maker.article !== stored[i].article) || marksMoved(next, stored) ? next : null);
+/** The list to write where an article of it moved, or null. */
+const movedArticles = (next: Maker[], stored: readonly Maker[]): Maker[] | null =>
+  (next.some((maker, i) => maker.article !== stored[i].article) ? next : null);
 
 /**
  * Why a list passes the gate, or null where a curator is asked: a first list
@@ -160,106 +145,56 @@ function passOfList(stored: readonly Maker[], reading: readonly Maker[], sourceI
 }
 
 /**
- * The gate over one place's makers: what the run writes, holds and files as a
- * conflict. `stored` is what the place holds, read under its lock. Pure.
+ * The gate over one place's makers: what the run files of the list the place
+ * `would` show with its `reading` accepted, over the `stored` one, read under
+ * the place's lock. A list held stays off the place, since the run does not
+ * accept it (`acceptedOnRun`). Pure.
  */
-export function decideMakers(stored: readonly Maker[], reading: readonly Maker[], gate: MakerGate): MakerDecision {
-  const decision: MakerDecision = { write: null, ...nothingFiled() };
+export function decideMakers(stored: readonly Maker[], would: readonly Maker[], reading: readonly Maker[], gate: MakerGate): MakerDecision {
   const claimed = gate.claimed.includes(MAKERS_FIELD);
-  const same = sameMakers(stored, reading);
-  // An unchanged set is no change: the order stored stays put, and only a re-worded name, a moved article or a mark is written.
-  const refreshed = same && !claimed && !gate.contradicted ? withReadLabels(stored, reading) : withReadArticles(stored, reading);
-  if (same || claimed || gate.contradicted) decision.write = changedRows(refreshed, stored);
-  if (same && marksMoved(refreshed, stored)) {
-    fileChange(decision, 'passed', { field: MAKERS_FIELD, old: shown(stored), new: shown(refreshed), significance: 'minor' }, 'maker-attribution');
+  const decision: MakerDecision = { write: claimed ? movedArticles(withReadArticles(stored, reading), stored) : null, ...nothingFiled() };
+  if (sameMakers(stored, would)) {
+    const next = inStoredOrder(stored, would);
+    if (!claimed && marksMoved(next, stored)) {
+      fileChange(decision, 'passed', { field: MAKERS_FIELD, old: shown(stored), new: shown(next), significance: 'minor' }, 'maker-attribution');
+    }
+    return decision;
   }
-  if (same || (gate.contradicted && !claimed)) return decision;
-  const pass = gate.held && !gate.refused ? passOfList(stored, reading, gate.sourceId) : null;
-  const verdict = gateVerdict({ claimed, held: gate.held, pass });
-  fileChange(decision, verdict, { field: MAKERS_FIELD, old: shown(stored), new: shown(reading), significance: 'minor' }, pass);
-  if (writes(verdict)) decision.write = [...reading];
+  const pass = gate.held && !refusedMakers(gate.refused, would) ? passOfList(stored, would, gate.sourceId) : null;
+  fileChange(decision, gateVerdict({ claimed, held: gate.held, pass }),
+    { field: MAKERS_FIELD, old: shown(stored), new: shown(would), significance: 'minor' }, pass);
   return decision;
 }
 
-/**
- * Whether another admitted source's standing view of the place names other
- * makers than `reading` (#1246). A view of a source that reads none is null and
- * says nothing; a refused membership is no source of the place (#2212).
- */
-async function otherViewDiffers(
-  query: Pick<PoolClient, 'query'>, placeId: number, sourceId: number, reading: readonly Maker[],
-): Promise<boolean> {
-  const { rows } = await query.query<{ reported_makers: unknown }>(
-    `SELECT m.reported_makers FROM ${MEMBERSHIPS} m
-      WHERE m.experience_id = $1 AND m.source_id <> $2 AND m.kind_id IS NOT NULL AND m.reported_makers IS NOT NULL
-        AND ${viewStandsSql('m')} AND ${membershipAdmittedSql('m')}`,
-    [placeId, sourceId],
-  );
-  return rows.some((row) => !sameMakers(makersOf(row.reported_makers) ?? [], reading));
+/** The list a run read, and the one the place would show with it accepted; both absent from a run that reads none. */
+export interface MakersRead {
+  reading: readonly Maker[] | undefined;
+  would: readonly Maker[] | undefined;
 }
 
 /**
- * Whether a curator's standing answer to the place's held makers refused this
- * very list, by the set (`answeredValueSql`). Asked only of a list that would
- * otherwise pass the gate (`passOfList`), which a refusal still stops.
+ * The gate over the makers a run read, against the place as the run found it
+ * (`storedPlaceSql`), or none where it is new: what the run and its preview
+ * file. Nothing where the run reads no makers.
  */
-async function refusedBefore(query: Pick<PoolClient, 'query'>, placeId: number, reading: readonly Maker[]): Promise<boolean> {
-  const { rows } = await query.query(
-    `SELECT 1 FROM experience_held_decisions d
-      WHERE d.experience_id = $1 AND d.record_id IS NULL AND d.treasure_id IS NULL
-        AND d.field = $2 AND d.answer = 'refused' AND ${answeredValueSql('d.field', 'd.value', '$3::jsonb')}
-      LIMIT 1`,
-    [placeId, MAKERS_FIELD, JSON.stringify(reading)],
-  );
-  return rows.length > 0;
+export function decideRunMakers(
+  stored: Record<string, unknown> | null, { reading, would }: MakersRead, gate: Pick<MakerGate, 'sourceId' | 'held'>,
+): MakerDecision | undefined {
+  if (reading === undefined || would === undefined) return undefined;
+  return decideMakers(makersOf(stored?.makers) ?? [], would, reading, {
+    ...gate, claimed: (stored?.curated_fields as string[] | null | undefined) ?? [],
+    refused: stored?.refused as RefusedValues | null | undefined,
+  });
 }
 
-/** The run's gate over a place's makers, its contradiction asked of the views stored beside its own. */
-async function gateOf(
-  query: Pick<PoolClient, 'query'>, placeId: number, stored: readonly Maker[], reading: readonly Maker[],
-  gate: Omit<MakerGate, 'contradicted' | 'refused'>,
-): Promise<MakerGate> {
-  const wouldPass = gate.held && !sameMakers(stored, reading) && passOfList(stored, reading, gate.sourceId) !== null;
-  return {
-    ...gate,
-    contradicted: await otherViewDiffers(query, placeId, gate.sourceId, reading),
-    refused: wouldPass && await refusedBefore(query, placeId, reading),
-  };
-}
-
-/**
- * Write what the gate lets through of a place's makers, under the place's
- * lock. Answers the decision, whose changes the caller files on the run's
- * change set.
- */
-async function writeRunMakers(
-  client: PoolClient, lock: LockedExperience, reading: readonly Maker[], gate: Omit<MakerGate, 'contradicted' | 'refused'>,
-): Promise<MakerDecision> {
-  const stored = await placeMakers(client, lock.id);
-  const decision = decideMakers(stored, reading, await gateOf(client, lock.id, stored, reading, gate));
-  if (decision.write) await writeMakers(client, lock, decision.write);
-  return decision;
-}
-
-/** The place an upsert wrote, as its statement answers it. */
-export interface UpsertedPlace {
-  id: number;
-  curated_fields: string[] | null;
-}
-
-/**
- * The place's makers through the gate where the run read them, under the lock
- * the upsert holds (taken here where it holds none), after its own view is
- * written. Nothing where the run reads no makers.
- */
-export async function writeUpsertMakers(
-  client: PoolClient, locked: LockedExperience | null, place: UpsertedPlace, reading: readonly Maker[] | undefined,
+/** What the run files of the makers it read (`decideRunMakers`), a claimed list's articles written under the lock. */
+export async function writeRunMakers(
+  client: PoolClient, lock: LockedExperience | null, stored: Record<string, unknown> | null, read: MakersRead,
   gate: Pick<MakerGate, 'sourceId' | 'held'>,
 ): Promise<MakerDecision | undefined> {
-  if (reading === undefined) return undefined;
-  const lock = locked ?? (await lockExperience(client, place.id))?.lock;
-  if (!lock) throw new Error(`Place ${place.id} is not where its upsert wrote it`);
-  return writeRunMakers(client, lock, reading, { ...gate, claimed: place.curated_fields ?? [] });
+  const decision = decideRunMakers(stored, read, gate);
+  if (lock && decision?.write) await writeMakers(client, lock, decision.write);
+  return decision;
 }
 
 /** The run's view of the makers as its membership stores it: none from a run that reads none. */
@@ -267,44 +202,18 @@ export const reportedMakers = (reading: readonly Maker[] | undefined): string | 
   (reading === undefined ? null : JSON.stringify(reading));
 
 /**
- * The change set with what the run would write and hold of a place's makers,
- * unwritten: a preview's. `placeId` is null for a place the run would create,
- * which holds none.
- */
-export async function previewMakers(
-  query: Pick<PoolClient, 'query'>, placeId: number | null, changeSet: ChangeSetResult,
-  reading: readonly Maker[] | undefined, gate: Omit<MakerGate, 'contradicted' | 'refused'>,
-): Promise<ChangeSetResult> {
-  if (!reading) return changeSet;
-  if (placeId === null) return withFiled(changeSet, decideMakers([], reading, { ...gate, contradicted: false, refused: false }));
-  const stored = await placeMakers(query, placeId);
-  return withFiled(changeSet, decideMakers(stored, reading, await gateOf(query, placeId, stored, reading, gate)));
-}
-
-/**
- * A list of makers as the queue compares it, an SQL expression: the sorted
- * keys `role:item`, or `role:name:<label>` for a maker with no item, so two
- * lists naming the same makers in the same roles in another order are one.
- * A run's reading always names items (`places/makers.ts` keeps none
- * without), so the label stands in only for a list a curator typed.
- */
-const makerKeysSql = (value: string): string => `(SELECT array_agg(k ORDER BY k) FROM (
-    SELECT (x->>'role') || ':' || COALESCE(x->>'item', 'name:' || lower(x->>'label')) AS k
-      FROM jsonb_array_elements(CASE WHEN jsonb_typeof(${value}) = 'array' THEN ${value} ELSE '[]'::jsonb END) x) keys)`;
-
-/**
  * Whether a curator's standing answer (`answered`, a jsonb value) is about
  * the value a field row proposes (`proposed`, possibly SQL NULL), an SQL
  * expression. By value, as every answer is matched, and the makers as a set
- * (`sameMakers`): the live service answers a list in no fixed order, and a
- * curator who kept The Thinker's foundry as *Cast by* against the run's
+ * (`maker_keys()`, `sameMakers`): the live service answers a list in no fixed
+ * order, and a curator who kept The Thinker's foundry as *Cast by* against the run's
  * reading is not asked again when the same reading comes in another order.
  * COALESCE because a proposal can carry no value at all, which the answer
  * stores as a jsonb null.
  */
 export function answeredValueSql(field: string, answered: string, proposed: string): string {
   const value = `COALESCE(${proposed}, 'null'::jsonb)`;
-  return `(CASE WHEN ${field} = '${MAKERS_FIELD}' THEN ${makerKeysSql(answered)} IS NOT DISTINCT FROM ${makerKeysSql(value)}
+  return `(CASE WHEN ${field} = '${MAKERS_FIELD}' THEN maker_keys(${answered}) IS NOT DISTINCT FROM maker_keys(${value})
                ELSE ${answered} = ${value} END)`;
 }
 
@@ -319,8 +228,9 @@ export async function publishMakers(client: PoolClient, lock: LockedExperience, 
 /**
  * Write the makers a curator took from a run (the publish of a held list and
  * the accept of the source's against a claim), under the place's lock: the
- * list the proposal names, or none where it names none. Answers the list
- * written.
+ * list the proposal names with its marks, or none where it names none. The
+ * caller then accepts it of the record (`acceptReadings`), as it does a column.
+ * Answers the list written.
  */
 export async function writeTakenMakers(client: PoolClient, lock: LockedExperience, proposed: unknown): Promise<Maker[]> {
   const makers = makersOf(proposed) ?? [];

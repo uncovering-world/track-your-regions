@@ -10,7 +10,7 @@
  * family writes it as the place holds it, so it proposes nothing about it,
  * while that family has a standing membership on the place, and UNESCO's page
  * about a site whatever memberships stand (ADR-0138). A field listed for no family follows the gate and
- * the claims as before, and the fields of a source's view (`VIEW_FIELDS`)
+ * the claims as before, and the fields the sources' order decides (`SHOWN_FIELDS`)
  * follow what the place would show (`sourceView.ts`, ADR-0287).
  *
  * A kind's own field needs none of this: UNESCO's facts about an inscription
@@ -42,14 +42,15 @@ export interface FamilyFields {
 /**
  * The fields each family brings and no other does, read off the places one
  * source holds alone on 2026-10-15. UNESCO's official names in its six
- * languages and its own text. Wikidata's item, the place's own website, its fame and what
+ * languages and its own text. Wikidata's item, its fame and what
  * OpenStreetMap said about its outline. UNESCO's page about a site is its own key
  * (`unescoUrl`, #1538), and so is the run's mark of what it took from UNESCO's
  * dataset (`unesco`, ADR-0149). Famous people's markers bring what a
  * marker says (`inscription`, ADR-0277) and the object it was read from
  * (`markerObject`), which stands beside what the map said of the outline of a
- * place Wikidata names too. The Wikipedia article is no family's:
- * each source's view of the place holds its own (`VIEW_FIELDS`, #1975).
+ * place Wikidata names too. The Wikipedia article and the place's
+ * own website are no family's: each source's record holds its own
+ * (`SHOWN_FIELDS`, #1975, #3549).
  */
 export const FAMILY_FIELDS: Readonly<Record<SourceFamily, FamilyFields>> = {
   unesco: {
@@ -58,7 +59,7 @@ export const FAMILY_FIELDS: Readonly<Record<SourceFamily, FamilyFields>> = {
   },
   wikidata: {
     columns: [],
-    metadata: ['website', 'wikidataQid', 'sitelinksCount', 'osm'],
+    metadata: ['wikidataQid', 'sitelinksCount', 'osm'],
   },
   markers: {
     columns: [],

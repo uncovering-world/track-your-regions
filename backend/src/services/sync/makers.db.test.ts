@@ -7,8 +7,9 @@ import { placeMakers as heldMakers, withHeldArticles, writeMakers } from '../../
 
 /**
  * A place's makers through a run's upsert (#2651), executed against
- * PostgreSQL: the rows, the run's view on its membership, a curator's claim
- * and another source's standing view decide what the statements write. The
+ * PostgreSQL: the rows, the run's view on its membership and what a curator's
+ * claim or answer makes of both. Which source's list is shown is
+ * `shownValues.db.test.ts`'s, and a publication `publishMakers.db.test.ts`'s. The
  * fixture is one place held by Art Museums and Archaeology, both published;
  * its ids and items are the fixture's own, deleted before and after.
  */
@@ -119,19 +120,6 @@ describe("a place's makers (#2651)", () => {
     });
   });
 
-  it('leaves the list as it stands while another standing source reads it otherwise (#1246)', async () => {
-    await pool.query(
-      'UPDATE source_records SET reported_makers = $3::jsonb WHERE experience_id = $1 AND source_id = $2',
-      [PLACE, archaeology, JSON.stringify([SCULPTOR])],
-    );
-    await ungated(async () => {
-      const result = await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [BUILDER] });
-      expect(await placeMakers()).toEqual([]);
-      expect(await viewOf(artMuseums)).toEqual([BUILDER]);
-      expect([...result.changeSet.changedFields, ...result.changeSet.heldFields].map(f => f.field)).not.toContain('makers');
-    });
-  });
-
   // The fixture place is published under both gated sources, as a verified place is.
   const heldOf = (result: Awaited<ReturnType<typeof upsertExperienceRecord>>) => result.changeSet.heldFields.map(f => f.field);
 
@@ -159,6 +147,28 @@ describe("a place's makers (#2651)", () => {
     const other = await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [BUILDER] });
     expect(heldOf(other)).not.toContain('makers');
     expect(await placeMakers()).toEqual([{ maker_item: BUILDER.item, maker_label: BUILDER.label, role: 'architect' }]);
+  });
+
+  it('holds a list a curator refused whichever of two gated sources of one item reads it first, and shows the next one asked of nobody', async () => {
+    for (const order of [[artMuseums, archaeology], [archaeology, artMuseums]]) {
+      await pool.query('DELETE FROM experience_makers WHERE experience_id = $1', [PLACE]);
+      await pool.query('UPDATE source_records SET reported_makers = NULL, accepted_makers = NULL WHERE experience_id = $1', [PLACE]);
+      await pool.query('DELETE FROM experience_held_decisions WHERE experience_id = $1', [PLACE]);
+      await pool.query(
+        `INSERT INTO experience_held_decisions (experience_id, field, answer, value) VALUES ($1, 'makers', 'refused', $2::jsonb)`,
+        [PLACE, JSON.stringify([BUILDER, SCULPTOR])],
+      );
+      for (const makers of [[BUILDER, SCULPTOR], [SCULPTOR, BUILDER]]) {
+        for (const source of order) {
+          expect(heldOf(await upsertExperienceRecord({ ...params(source, PLACE_QID, 'Fixture Memorial'), makers }))).toContain('makers');
+          expect(await placeMakers()).toEqual([]);
+        }
+      }
+      expect(heldOf(await upsertExperienceRecord({ ...params(order[0], PLACE_QID, 'Fixture Memorial'), makers: [BUILDER] }))).not.toContain('makers');
+      // The other source still reads the refused list, which would now replace one a reader sees.
+      expect(heldOf(await upsertExperienceRecord({ ...params(order[1], PLACE_QID, 'Fixture Memorial'), makers: [SCULPTOR, BUILDER] }))).toContain('makers');
+      expect(await placeMakers()).toEqual([{ maker_item: BUILDER.item, maker_label: BUILDER.label, role: 'architect' }]);
+    }
   });
 
   it('asks once of a place in two gated kinds: the second run finds the list written (the Statue of Liberty)', async () => {

@@ -423,15 +423,17 @@ async function applyProposedFields(
     const reconciled = otherLinesWritten(lineWrites, linesTaken);
     // Taken back to the run's list, a famous person's place is named by it (ADR-0281).
     const followed = await followLives(client, locked.lock, lineWrites.commemorates !== undefined);
+    // The run's makers, as it proposed them (#2651).
+    const makersTaken = await acceptMakers(client, locked.lock, open);
     const written = [
       ...writes.written, ...heritageWritten, ...Object.keys(followed), ...open.filter(p => isSubjectLineField(p.field)).map(p => p.field),
-      // The run's makers, as it proposed them (#2651).
-      ...await acceptMakers(client, locked.lock, open),
+      ...makersTaken,
     ];
     // What the curator took is accepted of the proposing source (ADR-0287); a source whose record left the place holds none.
+    // A name made of the lives taken back is accepted where it is made (`followLives`).
     if (proposal.rows[0].membership_id != null) {
       await acceptReadings(
-        client, locked.lock, proposal.rows[0].membership_id as number, acceptedFieldsOf([...writes.written, ...writes.released]),
+        client, locked.lock, proposal.rows[0].membership_id as number, acceptedFieldsOf([...writes.written, ...makersTaken, ...writes.released]),
         pictureCredit,
       );
     }

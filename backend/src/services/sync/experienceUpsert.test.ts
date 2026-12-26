@@ -110,7 +110,7 @@ function shownAsBrought(args: unknown[]): Record<string, unknown> {
   const at = /POINT\((\S+) (\S+)\)/.exec(brought.accepted_location ?? '');
   return {
     name: brought.accepted_name, subtitle: brought.accepted_subtitle, image_url: brought.accepted_image_url,
-    image_credit: brought.accepted_image_credit, wikipedia_url: brought.accepted_wikipedia_url, on_outline: false,
+    image_credit: brought.accepted_image_credit, wikipedia_url: brought.accepted_wikipedia_url, website: brought.accepted_website, on_outline: false,
     lon: at ? Number(at[1]) : null, lat: at ? Number(at[2]) : null,
   };
 }
@@ -688,11 +688,11 @@ describe('the keys a run computes about its own pass go past both guards', () =>
     // whether the place arrives gone at a dated end (#2682): neither here. Then
     // what the gate has the place keep ($26, $27), the door that alone admitted
     // it (#2650), the article the run reports (#1975), the label it sent, before
-    // a twin's suffix (#1967), and its view of the makers (#2651).
-    expect(params).toHaveLength(32);
+    // a twin's suffix (#1967), its view of the makers (#2651) and the website it reports (#3549).
+    expect(params).toHaveLength(33);
     expect(params[13]).toBe(false);
     expect(params[24]).toBe(false);
-    expect(params.slice(25)).toEqual([[], [], null, null, null, PARAMS.name, null]);
+    expect(params.slice(25)).toEqual([[], [], null, null, null, PARAMS.name, null, null]);
     expect(sql).not.toContain("'sitelinksCount'");
   });
 
@@ -1158,12 +1158,12 @@ describe('a picture a run may not store', () => {
   });
 });
 
-describe('the credit of the shown picture and the shown article', () => {
+describe('the credit of the shown picture, the shown article and the shown website', () => {
   it('stay as the place has them, since the derivation writes them', async () => {
     await upsertExperienceRecord(PARAMS, { syncLogId: 42 });
 
     const metadata = collapse(assignmentsOf(upsert()[0]).get('metadata') ?? '');
-    expect(metadata).toMatch(/'\{\}'::jsonb\)\) - ARRAY\['imageCredit', 'wikipediaUrl'\]\) \|\| COALESCE\(\( SELECT jsonb_object_agg\(shown\.k, experiences\.metadata -> shown\.k\)/);
+    expect(metadata).toMatch(/'\{\}'::jsonb\)\) - ARRAY\['imageCredit', 'wikipediaUrl', 'website'\]\) \|\| COALESCE\(\( SELECT jsonb_object_agg\(shown\.k, experiences\.metadata -> shown\.k\)/);
   });
 });
 

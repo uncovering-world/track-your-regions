@@ -63,6 +63,7 @@ function writtenFields(body: CreateManualBody): string[] {
     ...(body.description ? ['description'] : []),
     ...(body.imageUrl ? ['image_url'] : []),
     ...(body.wikipediaUrl ? ['metadata.wikipediaUrl'] : []),
+    ...(body.websiteUrl ? ['metadata.website'] : []),
   ];
 }
 

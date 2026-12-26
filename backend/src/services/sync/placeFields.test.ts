@@ -27,12 +27,12 @@ const OTHER_VALUES: ExperienceSnapshot = {
 /**
  * The metadata keys the runs write: each family's own on the place
  * (`FAMILY_FIELDS`), the keys a run computes about
- * its pass, and the two both families write and neither owns, the Wikipedia
- * article and the picture's credit.
+ * its pass, and the three the order of the sources shows and no family owns,
+ * the Wikipedia article, the website and the picture's credit.
  */
 const METADATA_KEYS = [...new Set([
   ...FAMILY_FIELDS.unesco.metadata, ...FAMILY_FIELDS.wikidata.metadata, ...FAMILY_FIELDS.markers.metadata,
-  ...SYNC_OWNED_METADATA_KEYS, 'wikipediaUrl', 'imageCredit',
+  ...SYNC_OWNED_METADATA_KEYS, 'wikipediaUrl', 'website', 'imageCredit',
 ])];
 
 describe('the reader mark of every field a run writes', () => {

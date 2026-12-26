@@ -24,6 +24,15 @@ import { MEMBERSHIPS, componentRecordSql, membershipAdmittedSql, kindRecordSql, 
 export const VIEW_FIELDS = ['name', 'subtitle', 'imageUrl', 'location', 'wikipediaUrl'] as const;
 export type ViewField = (typeof VIEW_FIELDS)[number];
 
+/**
+ * The fields a place shows by the order of its sources (`shown_reading()`,
+ * ADR-0287): a view's, and the place's own website and makers (#3549), whose
+ * sources that differ ask no curator, so neither is on a sources card or a
+ * curator's choice.
+ */
+export const SHOWN_FIELDS = [...VIEW_FIELDS, 'website', 'makers'] as const;
+export type ShownField = (typeof SHOWN_FIELDS)[number];
+
 /** One side of the comparison: an SQL expression per field. */
 export interface ViewSql {
   name: string;
