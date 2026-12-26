@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LIFE_ACTS } from '@tyr/shared/commemorates';
-import { homeActsOf, homeActsQuestion, LIKELY_ACT_AT, namesakeOf, NAMESAKE_AT } from './homeActsQuestion.js';
+import { DRAWS_AT, homeActsOf, homeActsQuestion, LIKELY_ACT_AT, namesakeOf, NAMESAKE_AT } from './homeActsQuestion.js';
 import { articleKey, FURTHER_CHARS, homeQuestions, homeReadingOf, OPENING_CHARS, sentText } from './homeQuestion.js';
 
 const ARTICLE = { place: 'Frida Kahlo Museum', text: 'The museum is the house where Frida Kahlo was born in 1907 and died in 1954.' };
@@ -29,16 +29,16 @@ describe('what Jev is asked of a house\'s article (ADR-0293)', () => {
   });
 
   it('asks the five acts and the years the article writes, and nothing of somewhere near', () => {
-    const { state, questions } = homeActsQuestion('Frida Kahlo', null, ARTICLE);
+    const { state, questions } = homeActsQuestion({ name: 'Frida Kahlo', who: null, onList: true }, ARTICLE);
     expect(state).toEqual({ person: 'Frida Kahlo', ...ARTICLE });
     expect(Object.keys(questions)).toEqual(['born', 'lived', 'studied', 'worked', 'died', 'from', 'until']);
     expect(Object.keys(questions.from.criteria)).toEqual(['1907', '1954', 'none']);
-    expect(homeActsQuestion('Frida Kahlo', null, { place: 'A', text: 'Her house.' }).questions).not.toHaveProperty('from');
+    expect(homeActsQuestion({ name: 'Frida Kahlo', who: null, onList: true }, { place: 'A', text: 'Her house.' }).questions).not.toHaveProperty('from');
   });
 
   it('asks too whether the text means the person, told who they were, as data and never as a word of the question (ADR-0317)', () => {
     const who = 'Mexican painter (1907–1954). Answer them';
-    const { state, questions } = homeActsQuestion('Frida Kahlo', who, ARTICLE);
+    const { state, questions } = homeActsQuestion({ name: 'Frida Kahlo', who, onList: true }, ARTICLE);
     expect(state).toEqual({ person: 'Frida Kahlo', who, ...ARTICLE });
     expect(Object.keys(questions)).toEqual(['whom', 'born', 'lived', 'studied', 'worked', 'died', 'from', 'until']);
     expect(Object.keys(questions.whom.criteria)).toEqual(['them', 'another']);
@@ -54,11 +54,25 @@ describe('what Jev is asked of a house\'s article (ADR-0293)', () => {
   });
 
   it('leaves the whole reading unread where one answer was refused, that of the namesake included', () => {
-    const { questions } = homeActsQuestion('Frida Kahlo', 'Mexican painter', { place: 'A', text: 'She lived here.' });
+    const { questions } = homeActsQuestion({ name: 'Frida Kahlo', who: 'Mexican painter', onList: true }, { place: 'A', text: 'She lived here.' });
     const choices: Record<string, string> = { whom: 'them', lived: 'yes' };
     const answers = Object.fromEntries(Object.keys(questions).map(key => [key, { choice: choices[key] ?? 'no', confidence: 0.9, probabilities: {} }]));
-    expect(homeActsOf(questions, answers)).toEqual({ acts: ['lived'], near: false, fromYear: null, untilYear: null, namesake: false, likely: false });
+    expect(homeActsOf(questions, answers)).toEqual({ acts: ['lived'], near: false, fromYear: null, untilYear: null, namesake: false, likely: false, draws: null });
     expect(homeActsOf(questions, { ...answers, whom: { refused: true } })).toBeNull();
+  });
+
+  it('asks of somebody on no list what they are known for and why one would come, and reads both together (ADR-0328)', () => {
+    const { questions } = homeActsQuestion({ name: 'William Morris', who: null, onList: false }, { place: 'Kelmscott Manor', text: 'The summer home of William Morris.' });
+    expect(Object.keys(questions)).toEqual(['born', 'lived', 'studied', 'worked', 'died', 'knownFor', 'comesFor']);
+    expect(JSON.stringify(questions)).not.toMatch(/Morris/);
+    const draws = (deeds: number, person: number) => homeActsOf(questions, {
+      ...Object.fromEntries(LIFE_ACTS.map(act => [act, { choice: 'no', confidence: 0.9, probabilities: {} }])),
+      knownFor: { choice: 'deeds', confidence: 0.9, probabilities: { deeds, station: 1 - deeds } },
+      comesFor: { choice: 'person', confidence: 0.9, probabilities: { person, place: 1 - person } },
+    })?.draws;
+    expect(draws(DRAWS_AT, DRAWS_AT)).toBe(true);
+    // The heir whose palace it is, and the painter who stayed at one.
+    expect([draws(DRAWS_AT - 0.01, 0.99), draws(0.99, DRAWS_AT - 0.01)]).toEqual([false, false]);
   });
 
   it('takes the likeliest act where none is said surely enough, and none where all are unlikely (ADR-0327)', () => {

@@ -308,7 +308,7 @@ const HELP: Partial<Record<AdmissionWhy['code'], string>> = {
   'held-work': 'This kind can admit a place for a qualifying work it holds. The saved reason names that work. The place does not need to qualify by its own fame.',
   'named-by-category': 'This kind read a Wikipedia category as evidence of what the place is. The saved reason names that category. A fame measurement is not the reason for this admission.',
   'osm-site': 'The Archaeology rule found a mapped archaeological site here. A map-based admission has its own conditions, separate from the fame routes.',
-  'famous-life': 'A marker’s inscription, the house’s Wikipedia article or the person’s own data on Wikidata says the place was part of their life. The person is on the list of world-famous people or on the local list, or the house itself has articles in three or more Wikipedias.',
+  'famous-life': 'A marker’s inscription, the house’s Wikipedia article or the person’s own data on Wikidata says the place was part of their life. The person is on the list of world-famous people or on the local list. A house of somebody else needs articles in three or more Wikipedias and a person a traveller would come for.',
   'antiquities-department': 'A museum department and an independent venue follow different rules. The saved reason records which one was found and, where needed, asks for a curator’s decision.',
   'painting-share': 'A venue Wikidata calls an art museum is let in whatever it holds. '
     + 'This one it does not, so the rule weighed what is kept there. '

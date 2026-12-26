@@ -15,6 +15,9 @@
  *   on no list who only worked there and is not said to have died, or who holds an
  *   office now, it tells nothing a traveller comes for, unless the house bears
  *   their name.
+ * - **A house nobody of a list is at has to draw a traveller by one of its people (ADR-0328):** somebody
+ *   known for what they did, for whom one would come. Kelmscott Manor is William Morris's; Woburn Abbey is not
+ *   visited for the present duke. One such person keeps the house for everybody it was read for.
  * - **Somebody whose own statement names the house is no namesake,** whatever
  *   the article is read as.
  * - **An answer that did not come is neither yes nor no.** Until it does, a held
@@ -55,6 +58,8 @@ export interface CheckedHomes extends HomeChoice {
   namesakes: number;
   /** How many times somebody on no list was refused a house, as there for a post alone. */
   posts: number;
+  /** Houses left out, as no list names anybody there and none of them draws a traveller. */
+  undrawn: number;
   /** People of the chosen houses, there by their own statement, whose article was not read for what they did. */
   actsUnread: number;
   /** Why any answer did not come, of either question: the latest cause, so the limit that ended the asking and not a call that failed before it. */
@@ -79,8 +84,8 @@ class Asking {
     const lives = chosen.flatMap(home => home.lives);
     const strangers = lives.map(({ person }) => person).filter(person => !this.who.has(person));
     for (const [person, who] of await this.options.whoTheyWere(strangers)) this.who.set(person, who);
-    const pairs = lives.flatMap(({ person, name, article }): AdmittedPair[] =>
-      (article ? [{ person, name, article, who: this.who.get(person)?.description ?? null }] : []))
+    const pairs = lives.flatMap(({ person, name, article, list }): AdmittedPair[] =>
+      (article ? [{ person, name, article, onList: list !== null, who: this.who.get(person)?.description ?? null }] : []))
       .filter(pair => !this.asked.has(keyOfHome(pair)));
     const { byPair, why } = await readHomeActs(pairs, this.options);
     for (const pair of pairs) this.asked.add(keyOfHome(pair));
@@ -133,6 +138,24 @@ function dropStrangers(chosen: readonly ChosenHome[], { acts, who }: Asking, rea
 }
 
 /**
+ * The choice without the houses no traveller would come to for anybody of them (ADR-0328). A listed person's
+ * house is asked nothing, and somebody there by their own statement alone has no article to be asked by. Where
+ * an answer that could keep the house did not come, a held one stands and a new one waits.
+ */
+function withoutUndrawn({ chosen, ...choice }: HomeChoice, held: HeldHomes, acts: ReadonlyMap<string, HomeActsReading>): HomeChoice & { undrawn: number } {
+  const left: HomeChoice = { ...choice, chosen: [], standing: [...choice.standing] };
+  let undrawn = 0;
+  for (const home of chosen) {
+    const draws = home.lives.map(life => life.list !== null || life.article === null || (readingOf(life, acts)?.draws ?? undefined));
+    if (draws.includes(true)) left.chosen.push(home);
+    else if (!draws.includes(undefined)) undrawn += 1;
+    else if (held.has(home.place.item)) left.standing.push(home.place);
+    else left.waiting += 1;
+  }
+  return { ...left, undrawn };
+}
+
+/**
  * The choice without the people nobody could check: a new house is given to the others, and waits where there are
  * none; a held one stands as it is. Somebody there by their own statement needs no check.
  */
@@ -169,5 +192,6 @@ export async function chooseCheckedHomes(places: readonly HomePlace[], homes: Re
     posts += dropped.posts;
   } while (dropped.namesakes + dropped.posts > 0);
   const { acts, who, why } = asking;
-  return { ...withoutUnchecked(choice, held, acts), acts, who, namesakes, posts, why };
+  const { undrawn, ...drawing } = withoutUndrawn(choice, held, acts);
+  return { ...withoutUnchecked(drawing, held, acts), acts, who, namesakes, posts, undrawn, why };
 }

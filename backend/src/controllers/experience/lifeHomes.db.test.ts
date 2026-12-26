@@ -87,7 +87,7 @@ const namesakes = new Set<string>();
 /** What a call about whose home an article says it was costs, in tokens. */
 let openingTokens = 600;
 
-/** A yes to each act the text holds the word of, no year, and a namesake where one is set. */
+/** A yes to each act the text holds the word of, no year, a namesake where one is set, and that a traveller would come for whoever is on no list. */
 async function actsByWord(state: Record<string, unknown>, questions: Record<string, JevChoiceAsked>) {
   // An article's own question: of each person it names, whether the place was part of their life.
   if (state.people) {
@@ -98,7 +98,7 @@ async function actsByWord(state: Record<string, unknown>, questions: Record<stri
     // By the whole word: "studied" holds "died".
     const said = textOf(state).split(/\W+/).includes(key) ? 'yes' : 'no';
     const whom = namesakes.has(`${state.person} at ${state.place}`) ? 'another' : 'them';
-    const choice = { from: 'none', until: 'none', whom }[key] ?? said;
+    const choice = { from: 'none', until: 'none', whom, knownFor: 'deeds', comesFor: 'person' }[key] ?? said;
     return [key, { choice, confidence: 0.9, probabilities: { [choice]: 0.9 } }];
   }));
   return { answers, model: JEV_MODEL, inputTokens: 1180 };
