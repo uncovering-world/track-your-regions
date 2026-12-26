@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
  * One look over everything the coordinating session watches (`/syncer look`):
- * main's CI, what each open pull request asks for, the heavy locks, the
- * machine and what runs on the dev stack. It reads and prints; it changes
- * nothing.
+ * main's CI, what each open pull request asks for, what the sessions spent of
+ * the account's limits, the heavy locks, the machine and what runs on the dev
+ * stack. It reads and prints; it changes nothing.
  *
  *   node scripts/syncer-look.mjs [--setup <file>]
  *
  * Where the stack runs is not known here: it is read from
  * `docs/local/syncer/setup.json` of the main checkout, which git ignores and
- * `/syncer setup` writes. Without it the GitHub part is printed alone.
+ * `/syncer setup` writes. Without it the dev stack is not read.
  *
  * What a pull request asks for is `assess()` of `pr-watch.mjs`, the rule its
  * author's own watcher wakes on, so a line here that has stood for a while is
@@ -24,6 +24,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { assess, readArgs, waitingFor } from './pr-watch.mjs';
+import { limitsReport } from './session-spend.mjs';
 
 const run = promisify(execFile);
 const LIMITS = { encoding: 'utf8', timeout: 40_000, maxBuffer: 8 * 1024 * 1024 };
@@ -39,7 +40,7 @@ export function parseSetup(text) {
   } catch (error) {
     throw new Error(`setup.json is not JSON: ${error.message}`);
   }
-  const { stand, locks = [] } = setup ?? {};
+  const { stand, locks = [], limits = null } = setup ?? {};
   if (typeof stand?.checkout !== 'string' || !stand.checkout.startsWith('/')) {
     throw new Error('setup.json: stand.checkout must be an absolute path');
   }
@@ -48,9 +49,10 @@ export function parseSetup(text) {
   if (!Array.isArray(locks) || locks.some((l) => typeof l !== 'string' || !l.startsWith('/'))) {
     throw new Error('setup.json: locks must be a list of absolute paths');
   }
+  if (limits !== null && (typeof limits !== 'string' || !limits.startsWith('/'))) throw new Error('setup.json: limits must be an absolute path or absent');
   const name = stand.name ?? 'tyr-ng';
   if (!/^[a-z0-9][a-z0-9_-]*$/.test(name)) throw new Error('setup.json: stand.name must be the STACK_NAME of its compose project');
-  return { ssh: stand.ssh ?? null, checkout: stand.checkout, name, locks };
+  return { ssh: stand.ssh ?? null, checkout: stand.checkout, name, locks, limits };
 }
 
 // A single quote inside single quotes: close, an escaped one, open again.
@@ -132,7 +134,7 @@ async function mainCheckout() {
   return dirname(stdout.trim());
 }
 
-async function stand(setupFile) {
+async function readSetup(setupFile) {
   const file = setupFile ?? join(await mainCheckout(), 'docs/local/syncer/setup.json');
   let text;
   try {
@@ -140,7 +142,10 @@ async function stand(setupFile) {
   } catch {
     throw new Error(`no setup at ${file}: describe it with /syncer setup`);
   }
-  const setup = parseSetup(text);
+  return parseSetup(text);
+}
+
+async function stand(setup) {
   const script = standScript(setup);
   const [command, args] = setup.ssh
     ? ['ssh', ['-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10', setup.ssh, `bash -c ${quoted(script)}`]]
@@ -151,10 +156,13 @@ async function stand(setupFile) {
 
 async function main(args) {
   const at = args.indexOf('--setup');
+  const setup = readSetup(at === -1 ? undefined : args[at + 1]);
   const parts = [
     ['main', mainChecks()],
     ['pull requests', pullRequests()],
-    ['dev stack', stand(at === -1 ? undefined : args[at + 1])],
+    // Said without a setup too: only the account's own figure needs one.
+    ['limits', setup.then((s) => s.limits, () => null).then((folder) => limitsReport(folder))],
+    ['dev stack', setup.then(stand)],
   ];
   const results = await Promise.allSettled(parts.map(([, promise]) => promise));
   let code = 0;
