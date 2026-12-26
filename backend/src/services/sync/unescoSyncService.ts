@@ -586,8 +586,8 @@ async function upsertExperience(
     wikidataItems,
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt, ...site });
 
-  // A preview writes nothing downstream either: lines would belong to a row
-  // that was never touched.
+  // A trial run writes nothing downstream: the lines would belong to a row its
+  // rollback took back.
   let contents: ContentsByKind | undefined;
   let partsCreated = 0;
   const offered = linesToWrite(siteLines, exp.locations);
@@ -616,8 +616,8 @@ async function upsertExperience(
 
   return {
     outcome: changeSet.changeType,
-    // 0 is previewUpsert's stand-in for a row that does not exist yet and would
-    // violate the FK; a real id is worth keeping even in a preview.
+    // 0 is a trial run's answer for a place that is not there yet and would
+    // violate the FK; a real id is worth keeping even in a trial run.
     experienceId: experienceId || null,
     nameSnapshot,
     changeSet,

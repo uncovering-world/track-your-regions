@@ -18,7 +18,7 @@ describe("a run's makers, tidied before the diff and the write (#2651)", () => {
   });
 });
 
-describe('the statements a run read its subjects from, before the preview as before the write', () => {
+describe('the statements a run read its subjects from', () => {
   const [TESLA, CHARLES] = ['q9036$74CD6F98-571E-4795-8495-4B28FE4B2E30', 'Q9682$0A1B2C3D-0000-4000-8000-000000000001'];
   const read = (...statements: Array<string | undefined>) => tidiedParams({ ...PARAMS, subjects: {
     depicts: null,

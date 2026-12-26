@@ -137,9 +137,6 @@ export interface LifetimeGate {
   held: boolean;
 }
 
-/** The lifetime gate over a place the run creates: no reader sees it. */
-export const newPlaceGate = (sourceId: number, gated: boolean): LifetimeGate => ({ sourceId, gated, held: false });
-
 /** The lifetime gate over a stored place, as the upsert's read (`storedPlaceSql`) answers it; none for a place the run creates. */
 export const storedPlaceGate = (sourceId: number, stored: Record<string, unknown> | null): LifetimeGate => ({
   sourceId,
