@@ -130,6 +130,67 @@ export interface CommonsCreditsRow {
   read_at: Date;
 }
 
+/** The table `commons_files`. */
+export interface CommonsFilesRow {
+  title: string;
+  categories: string[];
+  point: string | null;
+  depicts: string[];
+  mime: string;
+  width: number;
+  height: number;
+  bytes: string;
+  licences: string[];
+  copyright_status: string | null;
+  kept_for: string[];
+}
+
+/** The table `commons_files_builds`. */
+export interface CommonsFilesBuildsRow {
+  build_id: number;
+  dump_date: Date;
+  files: number;
+  kept_at: Date;
+}
+
+/** The table `commons_files_parts`. */
+export interface CommonsFilesPartsRow {
+  file_name: string;
+  read_at: Date;
+}
+
+/** The table `commons_files_sought`. */
+export interface CommonsFilesSoughtRow {
+  what: string;
+  name: string;
+  lon: number | null;
+  lat: number | null;
+}
+
+/** The table `commons_files_staging`. */
+export interface CommonsFilesStagingRow {
+  file_name: string;
+  title: string;
+  categories: string[];
+  point: string | null;
+  depicts: string[];
+  mime: string;
+  width: number;
+  height: number;
+  bytes: string;
+  licences: string[];
+  copyright_status: string | null;
+  kept_for: string[];
+}
+
+/** The table `commons_sought_staging`. */
+export interface CommonsSoughtStagingRow {
+  what: string;
+  name: string;
+  lon: number | null;
+  lat: number | null;
+}
+
 /** The table `countries`. */
 export interface CountriesRow {
   id: number;
@@ -2309,6 +2370,12 @@ export const RELATION_SCHEMAS = {
   article_texts: "workbench",
   attributions: "public",
   commons_credits: "workbench",
+  commons_files: "workbench",
+  commons_files_builds: "workbench",
+  commons_files_parts: "workbench",
+  commons_files_sought: "workbench",
+  commons_files_staging: "workbench",
+  commons_sought_staging: "workbench",
   countries: "public",
   coverage_calibration_entries: "workbench",
   coverage_calibration_entry_sources: "workbench",
@@ -3012,6 +3079,12 @@ export const COLUMN_WIDTHS = {
 export const CHECK_VALUES = {
   attributions: {
     no_country_basis: ["unclaimed", "own_regime", "several_holders"],
+  },
+  commons_files_sought: {
+    what: ["category", "item", "point"],
+  },
+  commons_sought_staging: {
+    what: ["category", "item", "point"],
   },
   countries: {
     kind: ["iso_entry", "de_facto_state", "historical_state"],

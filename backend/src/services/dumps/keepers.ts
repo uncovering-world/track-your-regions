@@ -6,11 +6,14 @@
  * readership folds from the redirect and page tables of every edition a door
  * counts (#1650), the Wikidata items every Wikivoyage edition uses, the
  * travel-guide witness of a place a visitor goes to (#1768), English
- * Wikivoyage's articles the world-view extraction reads (#2089), and the
- * OpenStreetMap layer cut from the planet (#1437, ADR-0134).
+ * Wikivoyage's articles the world-view extraction reads (#2089), what Wikimedia
+ * Commons says of its pictures (#3463, ADR-0332), and the OpenStreetMap layer
+ * cut from the planet (#1437, ADR-0134).
  */
 
 import type { DumpFile, DumpKey } from './catalog.js';
+import { buildFiles } from './commonsFiles/fileBuild.js';
+import { latestFiles } from './commonsFiles/fileTables.js';
 import { buildArticles } from './houseArticles/articleBuild.js';
 import { latestArticles } from './houseArticles/articleTables.js';
 import { buildLayer, hasCurrentPlanet, readOutlinesAgain, updateLayer } from './osm/layerBuild.js';
@@ -47,7 +50,7 @@ export interface Kept {
   /** The dump date of the build now in place, and when it was swapped in. */
   dumpDate: string;
   swappedAt: Date;
-  /** For a copy not read again from every newer dump: the last dump date it still serves for (the articles about houses). */
+  /** For a copy not read again from every newer dump: the last dump date it still serves for (the articles about houses, the pictures of Commons). */
   servesUntil?: string;
   /** What it needs to match the code's rules (#1583): nothing, a re-derive, or a build from the dump. */
   needs: CopyNeeds;
@@ -157,8 +160,8 @@ export interface Keeper {
   followsInputs?: true;
   /**
    * False for a copy no sync run reads: English Wikivoyage's articles, which
-   * the world-view extraction reads. Its swap waits for no run, and a run's
-   * row does not name it (#2415).
+   * the world-view extraction reads, and the pictures of Commons, which nothing
+   * does yet. A run's row does not name it (#2415).
    */
   readByRuns?: false;
 }
@@ -169,7 +172,8 @@ export interface Keeper {
  * most of a day, so its copy follows it monthly; every other copy's dump is
  * published monthly, and a week's interval brings it in soon after. The articles
  * about houses are cut from some 170 GB, and what one says of who lived there
- * seldom changes, so an admin starts their build (ADR-0300).
+ * seldom changes, so an admin starts their build (ADR-0300); the files of
+ * Wikimedia Commons, some 150 GB, are the same (ADR-0332).
  */
 const scheduled = (dump: DumpKey, defaultEveryDays: number | null): Keeper['schedule'] => ({
   defaultEveryDays,
@@ -221,6 +225,11 @@ const KEEPERS: Partial<Record<DumpKey, Keeper>> = {
     title: 'Articles about houses', feeds: 'Famous people\'s houses finds in them whose home a house was.', build: buildArticles, latest: latestArticles,
     samples: false, fromCopy: false, keepsAsItGoes: true,
     schedule: scheduled('wikipedia-articles', BY_HAND),
+  },
+  'commons-files': {
+    title: 'Pictures on Wikimedia Commons', feeds: 'No sync reads it yet. It holds what Commons says of pictures for places that have none, and of plaques.',
+    build: buildFiles, latest: latestFiles, samples: false, fromCopy: false, readByRuns: false,
+    schedule: scheduled('commons-files', BY_HAND),
   },
   // A build from the newest brings the kept current planet forward; a build
   // from a weekly copy on disk starts the current planet again from it, and

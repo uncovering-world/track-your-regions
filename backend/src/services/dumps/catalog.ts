@@ -39,7 +39,7 @@ export const UNESCO_DATA = 'https://data.unesco.org';
 export const DUMP_KEYS = [
   'wikidata-entities', 'enwiki-page', 'enwiki-page-props', 'enwiki-linktarget', 'enwiki-categorylinks',
   'pageviews-user', 'wikipedia-redirects', 'wikidata-redirects', 'wikivoyage-usage', 'wikivoyage-pages',
-  'wikipedia-articles', 'osm-planet', 'gadm', 'unesco-whc001',
+  'wikipedia-articles', 'commons-files', 'osm-planet', 'gadm', 'unesco-whc001',
 ] as const;
 export type DumpKey = typeof DUMP_KEYS[number];
 
@@ -456,13 +456,17 @@ async function newestPageviews(years: readonly string[], read: TextReader, size:
 }
 
 const SEARCH_INDEX = `${WIKIMEDIA_DUMPS}/other/cirrus_search_index`;
-/** A part of a wiki's search index: `enwiki_content-20261220-00000.json.bz2`. */
-const INDEX_PART = /^([a-z_]+wiki)_content-(\d{8})-(\d{5})\.json\.bz2$/;
+/** A part of a wiki's search index: `enwiki_content-20261220-00000.json.bz2`, `commonswiki_file-20261220-00132.json.bz2`. */
+const INDEX_PART = /^([a-z_]+wiki)_(content|file)-(\d{8})-(\d{5})\.json\.bz2$/;
 
-/** The wiki and the run's directory a part's name tells, or null where it is no part of a search index. */
-export function searchIndexPartOf(fileName: string): { wiki: string; dir: string } | null {
-  const [, wiki, dir] = INDEX_PART.exec(fileName) ?? [];
-  return wiki ? { wiki, dir } : null;
+/** The two indexes the builds read: a Wikipedia's articles and the files of Wikimedia Commons. */
+const INDEX_OF = { content: 'wikipedia-articles', file: 'commons-files' } as const;
+export type SearchIndex = keyof typeof INDEX_OF;
+
+/** The wiki, the index and the run's directory a part's name tells, or null where it is no part of a search index. */
+export function searchIndexPartOf(fileName: string): { wiki: string; index: SearchIndex; dir: string } | null {
+  const [, wiki, index, dir] = INDEX_PART.exec(fileName) ?? [];
+  return wiki ? { wiki, index: index as SearchIndex, dir } : null;
 }
 
 /** The directories of the runs the host lists, newest first, finished or not. */
@@ -471,14 +475,14 @@ export async function searchIndexRuns(read: TextReader): Promise<string[]> {
 }
 
 /**
- * The parts of one wiki's search index in the run of `dir`, in order, or null
+ * The parts of one of a wiki's search indexes in the run of `dir`, in order, or null
  * where the run has not finished them: the host writes `_SUCCESS` beside the
  * parts once all are there. It publishes no checksum, and its listing gives each
  * part's size to the byte.
  */
-export async function searchIndexParts(read: TextReader, wiki: string, dir: string): Promise<DumpFile[] | null> {
+export async function searchIndexParts(read: TextReader, wiki: string, dir: string, index: SearchIndex = 'content'): Promise<DumpFile[] | null> {
   if (!/^[a-z_]+wiki$/.test(wiki) || !DIGITS.test(dir)) throw new Error(`Refusing a search index directory that is not one: ${wiki}/${dir}`);
-  const base = `${SEARCH_INDEX}/${dir}/index_name=${wiki}_content`;
+  const base = `${SEARCH_INDEX}/${dir}/index_name=${wiki}_${index}`;
   const listing = await read(`${base}/`).catch((error: unknown) => {
     if (error instanceof NotOnHost) return '';
     throw error;
@@ -487,19 +491,29 @@ export async function searchIndexParts(read: TextReader, wiki: string, dir: stri
   const parts = listing.split('\n').flatMap((line): DumpFile[] => {
     const fileName = /href="([^"]+)"/.exec(line)?.[1] ?? '';
     const bytes = /\s(\d+)\s*$/.exec(line)?.[1];
-    if (!INDEX_PART.test(fileName) || !fileName.startsWith(`${wiki}_content-${dir}-`)) return [];
+    if (!INDEX_PART.test(fileName) || !fileName.startsWith(`${wiki}_${index}-${dir}-`)) return [];
     if (bytes === undefined) throw new Error(`${base}/ gives no size for ${fileName}`);
     return [{
-      key: 'wikipedia-articles', fileName: safeFileName(fileName), url: `${base}/${fileName}`, date: isoDate(dir),
+      key: INDEX_OF[index], fileName: safeFileName(fileName), url: `${base}/${fileName}`, date: isoDate(dir),
       checksum: null, expectedBytes: Number(bytes), compression: 'bzip2',
     }];
   }).sort((a, b) => a.fileName.localeCompare(b.fileName));
   if (parts.length === 0) throw new Error(`${base}/ lists no part of the index it calls finished`);
   parts.forEach(({ fileName }, i) => {
-    if (Number(INDEX_PART.exec(fileName)![3]) !== i) throw new Error(`${base}/ lists ${fileName} where part ${i} is due`);
+    if (Number(INDEX_PART.exec(fileName)![4]) !== i) throw new Error(`${base}/ lists ${fileName} where part ${i} is due`);
   });
   return parts;
 }
+
+/** The first part of a wiki's index in the newest run that has finished it. */
+const firstIndexPart = (wiki: string, index: SearchIndex): DumpSource['resolve'] => async (read, _size, only) => {
+  for (const dir of await searchIndexRuns(read)) {
+    if (only && !only(`${wiki}_${index}-${dir}-00000.json.bz2`)) continue;
+    const parts = await searchIndexParts(read, wiki, dir, index);
+    if (parts) return parts[0];
+  }
+  return null;
+};
 
 /**
  * The search index of the Wikipedias, which holds each article's text (ADR-0300).
@@ -512,15 +526,25 @@ const wikipediaArticles: DumpSource = {
   title: 'Article texts',
   datedBy: 'day',
   isFileName: datedName('enwiki_content-', 8, '-00000.json.bz2'),
-  readsAlso: name => INDEX_PART.test(name),
-  async resolve(read, _size, only) {
-    for (const dir of await searchIndexRuns(read)) {
-      if (only && !only(`enwiki_content-${dir}-00000.json.bz2`)) continue;
-      const parts = await searchIndexParts(read, 'enwiki', dir);
-      if (parts) return parts[0];
-    }
-    return null;
-  },
+  readsAlso: name => searchIndexPartOf(name)?.index === 'content',
+  resolve: firstIndexPart('enwiki', 'content'),
+};
+
+/** The wiki whose files the catalogue's pictures are. */
+export const COMMONS_WIKI = 'commonswiki';
+
+/**
+ * The search index of Wikimedia Commons' files (ADR-0332). The build's own file
+ * is the first part, and it reads the rest of the same run.
+ */
+const commonsFiles: DumpSource = {
+  key: 'commons-files',
+  source: 'Wikimedia Commons',
+  title: 'Files',
+  datedBy: 'day',
+  isFileName: datedName('commonswiki_file-', 8, '-00000.json.bz2'),
+  readsAlso: name => searchIndexPartOf(name)?.index === 'file',
+  resolve: firstIndexPart(COMMONS_WIKI, 'file'),
 };
 
 /** How many weeks before this one the planet's resolver looks: the host keeps its weekly files far longer. */
@@ -707,6 +731,10 @@ const DUMP_WORDS: Record<DumpKey, Pick<DumpDescriptor, 'about' | 'how' | 'inputO
     about: 'The text of every Wikipedia article. Of the houses that may have been a famous person\'s, the first of each article is kept, with the people it links.',
     how: 'The weekly search index of 30 Wikipedias, about 170 GB, three files at a time. Each file is deleted once it is read. No checksum is published: the host\'s size and a clean end of the bzip2 stream verify each one.',
   },
+  'commons-files': {
+    about: 'Every file of Wikimedia Commons, with what it is filed under. Of the pictures that may show a place of the catalogue or a plaque, the copy keeps what Commons says of them.',
+    how: 'The weekly search index of the files, about 150 GB, three files at a time. Each file is deleted once it is read. No checksum is published: the host\'s size and a clean end of the bzip2 stream verify each one.',
+  },
   'osm-planet': {
     about: 'The whole OpenStreetMap map, released weekly. The OpenStreetMap layer is cut from it.',
     how: 'One file read whole by the layer\'s tools, verified by its md5 and kept on disk, then brought forward with the daily diffs.',
@@ -735,6 +763,7 @@ const DESCRIPTORS: readonly DumpSource[] = [
   wikivoyageUsage,
   wikivoyagePages,
   wikipediaArticles,
+  commonsFiles,
   planet,
   gadm,
   whc001,

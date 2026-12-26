@@ -180,7 +180,8 @@ and is switched off in June 2027, and its hostname does not move over.
     one file, once and briefly, where no answer is kept, ADR-0316), `sync/visit/commonsPhotos.ts`
     (one category a place, each answer kept two years, what a run's fifty requests leave out read by the next),
     `pictureClass/pictureClasses.ts`, `sync/commonsNearby.ts`, `worldViewImport/geoshapeCache.ts`
-    (a Commons `.map` file) and `services/pictureFetch.ts`.
+    (a Commons `.map` file) and `services/pictureFetch.ts`. What Commons says of its files in bulk
+    comes from its weekly search index (dumps.wikimedia.org below, ADR-0332)
   - Wikivoyage: `wikivoyageExtract/fetcher.ts` (the AI *suggest children* review),
     `worldViewImport/pointMatcher.ts` `fetchWikitextForPage`, `wvImportMapshapeController.ts`,
     `wvImportMatchMarkers.ts` and the coverage `lookup`. The bulk extraction reads the dump (#2089).
@@ -261,7 +262,8 @@ reader's browser, `frontend/src/utils/imageUrl.ts` `toThumbnailUrl`).
     announced separately. The catalogue does not read it: English Wikivoyage's articles come from
     the monthly content export (`wikivoyage-pages`);
   - the search indexes (`other/cirrus_search_index`, one run a week, four kept) are not named there.
-    Their text is Wikipedia's, CC BY-SA 4.0; the catalogue shows none of it (ADR-0300);
+    Their text is Wikipedia's, CC BY-SA 4.0; the catalogue shows none of it (ADR-0300). The index of
+    Commons' files gives titles, categories and statements; the statements are CC0 (ADR-0332);
   - the SQL table dumps, the Wikidata JSON dumps and the pageview files have no end date; the
     sunset page says SQL, RDF and JSON dumps do not change.
 - *Code:* `services/dumps/fetch.ts` (`downloadTo` with ranged parts, bot UA with the purpose
@@ -270,7 +272,7 @@ reader's browser, `frontend/src/utils/imageUrl.ts` `toThumbnailUrl`).
   (`dumps/scheduledCopies.ts`, `copySchedule.ts`, ADR-0195): a keeping build of a copy an admin
   built before, once the host has a newer dump than the copy and the copy is older than its
   interval (7 days by default, 30 for the Wikidata subset, never for the articles about houses, some
-  170 GB that only an admin's press downloads). That is about one download of each
+  170 GB, and the pictures of Wikimedia Commons, some 150 GB, which only an admin's press downloads). That is about one download of each
   copy's files a month, as each dump is published. Readership is also refolded whenever the
   redirects copy moves (`followsInputs`). Where the server keeps local copies (`DUMPS_DIR`), the
   refold reads the twelve monthly files it keeps on disk (`retiredCopies`) and downloads nothing

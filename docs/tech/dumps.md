@@ -45,6 +45,7 @@ indexes onto its copy.
 | `wikivoyage-usage` | `enwikivoyage/<date>/enwikivoyage-<date>-wbc_entity_usage.sql.gz`, and its build reads `<wiki>/<date>/<wiki>-<date>-{wbc_entity_usage,page}.sql.gz` of every Wikivoyage edition, English Wikivoyage's page table included | the sha1 and size each edition's `dumpstatus.json` gives its `wbcentityusagetable` job (`wikiRunFile`) |
 | `wikivoyage-pages` | `other/mediawiki_content_current/enwikivoyage/<YYYY-MM-DD>/xml/bzip2/enwikivoyage-<YYYY-MM-DD>-p<first>p<last>.xml.bz2`, the month's MediaWiki Content File Export in one part (#2355), and its build reads `enwikivoyage/<YYYYMMDD>/enwikivoyage-<YYYYMMDD>-page_props.sql.gz` of the wiki's run of the same date | the sha256 the export's `SHA256SUMS` gives, which is written only once the whole export is, and the host's `Content-Length`; the page properties by the sha1 and size the run's `dumpstatus.json` gives its `pagepropstable` job (`wikiRunFile`) |
 | `wikipedia-articles` | `other/cirrus_search_index/<yyyymmdd>/index_name=enwiki_content/enwiki_content-<yyyymmdd>-00000.json.bz2`, and its build reads every part of `index_name=<wiki>_content/` of thirty editions of the same run | the size the host's listing gives and a clean end of the bzip2 stream: no checksum is published. `_SUCCESS` beside an edition's parts says all of them are there (`searchIndexParts`) |
+| `commons-files` | `other/cirrus_search_index/<yyyymmdd>/index_name=commonswiki_file/commonswiki_file-<yyyymmdd>-00000.json.bz2`, and its build reads every part of the same directory, 133 on 2026-12-20 | as `wikipedia-articles` |
 | `osm-planet` | `planet.openstreetmap.org/pbf/planet-<yymmdd>.osm.pbf`, the weekly planet named by its Monday | the md5 in `planet-<yymmdd>.osm.pbf.md5` beside it, and the host's `Content-Length` |
 | `gadm` | `geodata.ucdavis.edu/gadm/gadm4.1/gadm_410-gpkg.zip`, GADM 4.1's world GeoPackage, kept as `gadm-20220716-gadm_410-gpkg.zip` (the version's release day, then GADM's own name) | no checksum is published: the sha256 recorded on its first verified download, and the host's `Content-Length` while it downloads (§ GADM and UNESCO's list) |
 | `unesco-whc001` | `data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json?select=…`, UNESCO's export of the World Heritage List with the fields the run reads, kept as `unesco-<yyyymmdd>-whc001.json` by the day it was taken | no checksum and no size are published: the sha256 recorded when it is downloaded, after a check that it holds the list's array of records (§ GADM and UNESCO's list) |
@@ -554,8 +555,9 @@ schedule before it queued, and a schedule turned off between the two would leave
 
 Each copy's interval defaults to 7 days, and the Wikidata subset's to 30 (`scheduled` in
 `keepers.ts`). The subset's dump is weekly and its build takes the worker most of a day, while
-the others' dumps are published monthly. The articles about houses take no
-interval (§ The articles about houses). An admin sets 1 to 30 days, or off, on the copy's row
+the others' dumps are published monthly. The articles about houses and the pictures of
+Wikimedia Commons take no interval (§ The articles about houses, § The pictures of
+Wikimedia Commons). An admin sets 1 to 30 days, or off, on the copy's row
 (`PUT /api/admin/dumps/:dump/schedule`, a row of `dump_schedules`; no row means the default).
 The card words it as what it is, "Updates itself within 7 days of a newer dump"
 (`DumpScheduleLine`, #2716): a copy built from a dump alone is never built again before a
@@ -577,7 +579,8 @@ main against a branch would not stand on the same inputs.
   Wikivoyage uses and the OpenStreetMap layer's build and update. Readership
   keeps each month in its own step, so each month waits in the same way. English
   Wikivoyage's articles are read by the world-view extraction, not by a run, and
-  their swap waits for nothing.
+  their swap waits for nothing. The pictures of Wikimedia Commons wait, though no
+  run reads them yet.
 - **One lock, `SWAP_LOCK`**, a session advisory lock that four parties take:
   - **A swap** takes it alone (`pg_try_advisory_lock`) and swaps only where no run is
     alive besides. Otherwise it lets the lock go and asks again every 30 seconds.
@@ -601,8 +604,8 @@ main against a branch would not stand on the same inputs.
   ends the wait with its own reason.
 - **Each run's log row names the copies it read** (`copies_read`, migration 226): the dump
   date of every copy in place when it started, written under the same lock
-  (`copiesInPlace`). English Wikivoyage's articles are left out, since no run reads them
-  (`readByRuns: false` on their keeper). Readership's dump date stays the same through a refold,
+  (`copiesInPlace`). English Wikivoyage's articles and the pictures of Wikimedia Commons are
+  left out, since no run reads them (`readByRuns: false` on their keepers). Readership's dump date stays the same through a refold,
   so its entry also carries which redirects builds folded its twelve months, after a `#`
   (`Kept.revision`, `59@2026-10-01×8,64@2026-11-01×4` halfway through a refold), answered as
   `revision`. The run history shows them on each row, readership with the dates of the redirects
@@ -1433,6 +1436,60 @@ No schedule starts this build, and it takes none: an admin starts it from the pa
 Famous people's houses reads the copy and does not start without a whole one (`latestArticles`,
 [experiences.md](experiences.md#famous-peoples-houses-lifehomests)).
 
+## The pictures of Wikimedia Commons
+
+Code: `backend/src/services/dumps/commonsFiles/`, over `searchIndex/`. A keeping build of
+`commons-files` (`buildFiles`, `fileBuild.ts`,
+[ADR-0332](../decisions/0332-wikimedia-commons-is-read-whole-from-its-weekly-search-index.md))
+keeps what Commons says of the pictures that may show a place of the catalogue or a plaque, from the
+weekly search index of its files. No picture is copied. The index names a file's author
+only in the free text of its page, so the credit of a picture is asked of Commons live. Nothing
+reads the copy yet.
+
+- **What it looks for** (`whatIsSought`, `sought.ts`): the Wikidata items of the places some kind
+  admits, the Commons categories the local Wikidata copy links to those items, and points: the pin of
+  each such place without a picture, and each marker of a famous person the map gives no words of. A
+  part of a World Heritage site in no kind of its own is not among them. Without the Wikidata copy or
+  the OpenStreetMap layer the build stops before it reads anything.
+- **What it keeps** (`keeperOfFiles`, `keeping.ts`): a picture file for one or more of four reasons,
+  named in `kept_for`. `category`: it is filed in the category of a place. `depicts`: it says it
+  depicts a place. `near`: it was taken within 60 m of one of the points. `plaque`: its title or a
+  category says "plaque" in one of the languages of `PLAQUE`, and it has a point. A reason is no word
+  on whether the picture is good: France files its street signs as plaques.
+- **Of each picture** (`commons_files`, `db/init/24-commons-files.sql`): the title, the categories, the
+  point, the items it depicts, the type, the width, height and size, the items of its licences and
+  of its copyright status. A file whose licence stands only in its page's text has none here.
+
+What is looked for is written down as the build begins (`commons_sought_staging`) and is one list for
+all the files, so a place added meanwhile waits for the next build. It is kept beside the copy
+(`commons_files_sought`): a marker with no row there was not looked for, which is never "no
+photo". A build the network cut goes on after the files it had read (`commons_files_parts`), for the
+places it began with and with the run it began with, as long as the host lists it. The new copy
+replaces the old one in one transaction with the last file. An index of which one of the four reasons
+kept nothing at all has changed its form, and the copy in place stands (`keptWords`).
+
+The panel says which file of the run a build is at, "file 4 of 133". No schedule starts the build. A
+copy serves for ninety days (`COPY_SERVES_DAYS`), and until then the card says that it is still recent
+enough: a build every three months is what ADR-0332 proposes.
+
+**What it takes** is not measured yet over a whole run. One file of the 133, the first of the run of
+2026-12-20, was read through the build's own rules on a laptop on 2026-12-27:
+
+| | |
+|---|---|
+| Read | 1.14 GB, 1,164,870 pages, 1,046,598 of them pictures, in 154 seconds on one core |
+| Kept | 14,869 pictures, some of them for more than one reason |
+| In the category of a place | 7,715 |
+| Depicting a place | 6,727 |
+| Taken near a point | 275, about half of them beside a place and half beside a marker |
+| A plaque with a point | 2,227 |
+| On the disk | `commons_files` 10.0 MB with its key, its staging 9.1 MB |
+
+Were the other files like it, the copy would hold some two million pictures in 1.3 GB. Before the
+swap the staging, the new copy and the write-ahead log of it stand together, which is the 4 GB a build
+asks of the database's disk (`TABLE_BYTES`). At the pace the articles about houses came in, about 7 MB a
+second, the 152 GB take some six hours.
+
 ## The OpenStreetMap layer
 
 Code: `backend/src/services/dumps/osm/`. A keeping build of `osm-planet`
@@ -2017,6 +2074,7 @@ the planet is taken as it is kept (`asKept`).
 | Readership (`buildReadership`) | Wikimedia's user page views of November 2026: the lines of the English and German articles of the Wikidata cut's four places, and of six redirects to them; the eleven months before stand recorded as kept | Cologne Cathedral, 46,614 English views that month, 51 of them through *Kölner Dom* and 58 through *Cologne cathedral*; the German articles of Arles and Aleppo, under the daily floor, keep their month and no daily series |
 | Wikidata's item redirects (`buildWikidataRedirects`) | Wikidata's `redirect` and `page` of 2026-12-01: the redirects to the four places of the Wikidata cut, and their pages | five items merged into the four: two into the Roman Baths, one each into Cologne Cathedral, the Ancient City of Aleppo and the Arles Amphitheatre, each kept with the item it now points to |
 | The articles about houses (`buildArticles`) | Luxembourgish Wikipedia's search index of 2026-12-20: two castles, a person each links, and a redirect; an empty file for every other edition | the castle of La Celle Saint-Cloud with Jean-Pierre Pescatore, and that of Kockelscheuer with Bonaventure Dutreux-Boch |
+| The pictures of Wikimedia Commons (`buildFiles`) | The first file of the search index of Commons' files of 2026-12-20: eight pages, a redirect and a map in PDF among them | the cathedral of Larnaca by its category, the New Synagogue in Berlin by what the picture depicts, the Grand Mosque of Mecca near the Station of Ibrahim, and as plaques Ernst Moro's in Heidelberg and a street sign in Nantes; a house in Maastricht is not kept |
 | The OpenStreetMap layer (`updateLayer`, kept as it stands) | The current planet as kept on 2026-12-13, cut with `osmium getid -r` to five objects and every node and member they are drawn from | the four places named by the catalogue's links: Cologne Cathedral a polygon of 7,969 m², with the nodes on its outline the selection keeps: its two portals, a plaque and three unnamed nodes, the Arles Amphitheatre a polygon, the Roman Baths a point and the King's and Queen's Baths a polygon, and the Ancient City of Aleppo a point |
 
 A cut checks the builder's code on the format as it was cut. Whether a source
@@ -2152,12 +2210,13 @@ card gives:
 | `rebuild` of a copy that follows another, its input moved and every part held (`inputsMoved`): readership after the redirects moved | The redirects were updated, so the copy is counted again with them; its schedule starts this (or, with the schedule off, it waits for *Update*), and the runs read the copy as it stood meanwhile | *Update* |
 | `rebuild` of a copy that follows another, a part missing: a month a stopped build never kept | Part of the copy is missing, so the runs cannot read it; its schedule starts the build (or, with the schedule off, it waits for *Update*), which reads what is missing and counts again any month the redirects moved under | *Update* |
 | `rebuild` of a copy that follows no other, a part missing (`partMissing`): the articles about houses after a stopped build | Part of the copy is missing: a build stopped before the end; the next build reads only what is missing | *Update* |
-| `nothing`, a newer dump being out that the copy still serves for: the articles about houses, for four weeks | "Up to date: a dump of … is out, and this copy is still recent enough." | none |
+| `nothing`, a newer dump being out that the copy still serves for: the articles about houses, for four weeks, and the pictures of Wikimedia Commons, for ninety days | "Up to date: a dump of … is out, and this copy is still recent enough." | none |
 | `nothing` otherwise | "Up to date: no newer finished dump is out.", with when the host was last asked, and a newer run it is still writing | none |
 
 While a build runs, the card shows its progress and *Stop*. What the copy needs
 is `whatTheKeptNeeds` (`keepers.ts`). It reads two things, and
-for the articles about houses the last dump date the copy serves for (`servesUntil`):
+for the articles about houses and the pictures of Wikimedia Commons the last dump date the copy
+serves for (`servesUntil`):
 - The rules the build in place was made under. Each swap records them in
   `wikidata_subset_builds.rules` (migration 112, `buildRules.ts`): the first
   pass's version and rules, `WRITE_VERSION`, and `DERIVE_VERSION`, which is

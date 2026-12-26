@@ -24,7 +24,7 @@ import { entitiesAreHeld } from './wikidata/subsetTables.js';
  * Each kept copy a run reads, by its dump date, and after a `#` its revision
  * where its dump date alone does not tell two states of it apart (readership's
  * folds, `Kept.revision`); a copy not built yet is left out, and so is one no
- * run reads (`readByRuns: false`), whose swap waits for nothing. Beside them,
+ * run reads (`readByRuns: false`). Beside them,
  * the newest verified copy of each file a reader takes whole: GADM's, by its
  * version's day, and UNESCO's list, by the day it was taken.
  */
