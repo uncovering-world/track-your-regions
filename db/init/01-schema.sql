@@ -4076,14 +4076,15 @@ CREATE TRIGGER trg_parts_follow_records_update
   EXECUTE FUNCTION parts_follow_records();
 
 -- Whether an outline is the place's own: it holds the place's point or lies
--- within a kilometre of it. One farther away is another object of the same
--- name (the Pergamon Altar's outline lies in Izmir, the altar in Berlin), and
--- it places nothing (ADR-0207; check outline-away-from-its-place).
+-- within a kilometre of it. With one farther away either the point is wrong
+-- (Ayla's stands at a border crossing) or the outline is not the place's (the
+-- Pergamon Altar's lies in Izmir, the altar in Berlin). It places nothing
+-- either way (ADR-0207; check outline-away-from-its-place).
 CREATE OR REPLACE FUNCTION outline_reaches_place(outline GEOMETRY, point GEOMETRY) RETURNS BOOLEAN
 LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
   SELECT ST_DWithin(outline::geography, point::geography, 1000)
 $$;
-COMMENT ON FUNCTION outline_reaches_place(GEOMETRY, GEOMETRY) IS 'Whether an outline holds the place''s point or lies within 1 km of it: one farther is another object, and places nothing (ADR-0207).';
+COMMENT ON FUNCTION outline_reaches_place(GEOMETRY, GEOMETRY) IS 'Whether an outline holds the place''s point or lies within 1 km of it: with one farther either of the two is wrong, and it places nothing (ADR-0207).';
 
 -- A place that takes its first part, or loses its last, may become a serial
 -- object or stop being one, and then claims its Wikidata items differently

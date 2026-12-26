@@ -157,8 +157,8 @@ LANGUAGE sql STABLE AS $$
 $$;
 
 -- Class (c): geometry. Whether an outline covers more than three times the area its property was
--- inscribed with: then it is most likely the buffer zone or a park around the property, which is
--- never the place's outline (ADR-0218 decision 6). Lumbini's outline holds 761 ha of a 2 ha
+-- inscribed with: then it is most likely a protected area, an island or the grounds around the property,
+-- which is never the place's outline (ADR-0218 decision 6). Lumbini's outline holds 761 ha of a 2 ha
 -- property. False where no area was inscribed. The one statement of the test: the check
 -- outline-over-the-inscribed-area and the area rule (outline_over_its_property()) both ask it.
 CREATE OR REPLACE FUNCTION outline_over_the_property(outline geometry, inscribed_ha numeric) RETURNS boolean
