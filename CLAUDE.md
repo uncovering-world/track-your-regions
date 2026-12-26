@@ -197,6 +197,7 @@ Before working in a specific area, read the relevant docs. Start from the area g
 | **Auth flows** | `docs/tech/authentication.md` | JWT, OAuth, tokens, signing up by email |
 | **Anything that changes what a catalogue record is** (a place's geometry or shape, its time, a visit, how a record or a visit belongs to a region) | `docs/decisions/README.md`, the ADRs of the clean model | ADR-0217 (time is held as periods, and the catalogue is read as of a date), ADR-0218 (a record states its shape; arrival points), ADR-0219 (one visit model; a tick on a region moves or asks when the region changes). Where an issue's body and one of these say different things, neither wins by default: it is put to the maintainer before any code (§ Architecture Decision Records) |
 | **Picking, filing or triaging an issue; working a queue** | `docs/tech/work-tracking.md` | The board's README (on the board), `/queue`, `/issues`, `/issue-create` |
+| **Starting a helper; the model or effort of a role, a skill or a session** | `docs/tech/agent-roles.md` | Choose the role by what happens when the helper is wrong: mechanical work is `task-runner`'s, code `slice-builder`'s, a last check `change-reviewer`'s. The role brings its model and effort |
 | **Architecture decisions** | `docs/decisions/README.md` | ADR index, when/how to create, template |
 | **Product vision** (user-facing changes) | `docs/vision/vision.md` | Role-specific capabilities, design principles |
 
@@ -207,7 +208,7 @@ The repository's workflows are skills, one `SKILL.md` each in `.claude/skills/<n
 - **Arguments.** `$ARGUMENTS` in a skill is the text the user gave after the skill's name; an agent that does not substitute it reads it that way. A skill's text never holds `$` followed by a digit, which Claude Code would replace with an argument.
 - **Claude Code tools.** Where a skill names one, another agent does the equivalent:
   - the Skill tool: run the named skill;
-  - the Agent tool, a subagent or one of the helpers defined in `.claude/agents/` (`slice-builder`, `change-reviewer`, `task-runner`): do the step in-line, keeping the rules the definition's body states. `plain-reader` is the exception: it is of use only as somebody who has not read this file, so give its text to a new session outside the checkout, or say that nobody read it;
+  - the Agent tool, a subagent or one of the helpers defined in `.claude/agents/` (`slice-builder`, `change-reviewer`, `task-runner`, `gold-writer`, `gold-reader`): do the step in-line, keeping the rules the definition's body states. `plain-reader` is the exception: it is of use only as somebody who has not read this file, so give its text to a new session outside the checkout, or say that nobody read it;
   - `AskUserQuestion`: ask in chat;
   - `ListAgents`: nothing to call, so every other session reads as unknown;
   - `SendMessage`: ask the maintainer to pass the message on.
