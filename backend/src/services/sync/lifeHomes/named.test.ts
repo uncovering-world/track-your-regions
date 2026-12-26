@@ -57,8 +57,11 @@ describe('the linked titles a text names', () => {
 });
 
 describe('whom one article is asked about', () => {
-  it('asks of the listed first, of nobody twice, and of no more than fifteen', () => {
-    const linked = Array.from({ length: 20 }, (_, i) => ({ wikidata: `Q${i + 100}`, name: `Person ${i}`, title: `Person ${i}` }));
+  const linkedAs = (wikidata: string, name: string, title = name) => ({ wikidata, name, title });
+  const namesAsked = (...given: Parameters<typeof askedAbout>) => askedAbout(...given).map(({ name }) => name);
+
+  it('asks of the listed first, of nobody twice, and of no more than the most an article is asked about', () => {
+    const linked = Array.from({ length: PEOPLE_AN_ARTICLE + 5 }, (_, i) => ({ wikidata: `Q${i + 100}`, name: `Person ${i}`, title: `Person ${i}` }));
     const asked = askedAbout('Gagarin was born here', [PEOPLE[0]], [{ wikidata: 'Q7327', name: 'Gagarin', title: 'Gagarin' }, ...linked]);
     expect(asked).toHaveLength(PEOPLE_AN_ARTICLE);
     expect(asked.slice(0, 2)).toEqual([{ wikidata: 'Q7327', name: 'Yuri Gagarin' }, { wikidata: 'Q100', name: 'Person 0' }]);
@@ -72,8 +75,28 @@ describe('whom one article is asked about', () => {
     expect(asked('A house of the poet Muhammad Iqbal, with a verse on the life of Muhammad in its hall')).toEqual(['Q9458', 'Q484141']);
   });
 
-  const linkedAs = (wikidata: string, name: string, title = name) => ({ wikidata, name, title });
-  const namesAsked = (...given: Parameters<typeof askedAbout>) => askedAbout(...given).map(({ name }) => name);
+  it('asks of Jesus beside his mother, whose longer name holds his', () => {
+    const [jesus, mary] = [person('Q302', 'Jesus'), { wikidata: 'Q345', name: 'Mary, mother of Jesus', title: 'Mary, mother of Jesus' }];
+    expect(askedAbout('The grotto is the birthplace of Jesus. The icon is of Mary, his mother', [jesus], [mary]).map(({ name }) => name)).toContain('Jesus');
+  });
+
+  it('asks of a listed person the text only links before anybody on no list, and of no relative for it', () => {
+    const parr = { ...linkedAs('Q192943', 'Catherine Parr', 'Katherine Parr'), onList: true };
+    const painters = Array.from({ length: PEOPLE_AN_ARTICLE }, (_, i) => linkedAs(`Q${i + 100}`, `Painter ${i}`));
+    const text = 'Sizergh Castle. Katherine Parr, the sixth wife of Henry VIII, is thought to have lived here.';
+    expect(namesAsked(text, [], [...painters, parr])[0]).toBe('Catherine Parr');
+    // Louis X, Duke of Bavaria, named in full, is no reason to leave out a listed Ludwig of the same last word.
+    const [louis, ludwig] = [linkedAs('Q61496', 'Louis X, Duke of Bavaria'), linkedAs('Q44361', 'Ludwig I of Bavaria')];
+    const landshut = 'Built for Louis X, Duke of Bavaria, after he had seen the Palazzo Te. Crown Prince Ludwig lived here.';
+    expect(namesAsked(landshut, [], [louis, ludwig])).toEqual(['Louis X, Duke of Bavaria']);
+    expect(namesAsked(landshut, [], [louis, { ...ludwig, onList: true }])).toEqual(['Ludwig I of Bavaria', 'Louis X, Duke of Bavaria']);
+  });
+
+  it('gives no place to somebody who may not be asked about', () => {
+    const many = Array.from({ length: PEOPLE_AN_ARTICLE }, (_, i) => linkedAs(`Q${i + 100}`, `Painter ${i}`));
+    const last = linkedAs('Q7726', 'Joseph Bonaparte');
+    expect(askedAbout('The palace', [], [...many, last], ({ wikidata }) => wikidata === 'Q7726')).toEqual([{ wikidata: 'Q7726', name: 'Joseph Bonaparte' }]);
+  });
 
   it('asks nothing of a relative the text holds by the surname alone', () => {
     const mary = linkedAs('Q1', 'Mary Welsh Hemingway');
