@@ -19,9 +19,10 @@ and accepted by it.
 ## An ADR names the issues built to it
 
 Every issue whose work is built to an ADR's decisions (the issue that asked for it, its slices,
-and every issue it hands an interface to) has, at the top of its Description, `**Built to:**
-ADR-NNNN decisions …`: one line that names every ADR it is built to (the scripts read the first
-such line anywhere in the body). An issue the ADR only mentions has no such line.
+and every issue it hands an interface to) carries `**Built to:** ADR-NNNN decisions …`: one
+line that names every ADR it is built to. It opens the issue's folded part, or its Description in an
+issue that has no folded part (the scripts read the first such line anywhere in the body). An issue
+the ADR only mentions has no such line.
 
 The ADR keeps no list of its issues: `scripts/adr-issues.sh show ADR-NNNN` reads it from those
 lines, open and closed issues alike. A list held in the ADR was edited by every pull request built

@@ -25,74 +25,58 @@ Determine the GitHub issue type:
 
 ### 2. Draft the issue
 
-Create a well-structured GitHub issue from the description. The canonical structures are the issue forms in `.github/ISSUE_TEMPLATE/` — `bug-report.yml`, `feature-request.yml`, `task.yml` — and each form sets the type; follow their sections, not an ad-hoc shape. A refactoring is a Task and uses the Task form's sections. An **Epic** has no form of its own: it uses the Feature form's sections, its Requirements list the intended slices as checkbox items phrased as slice titles — each becomes a sub-issue when the Epic is decomposed, so an item is a piece of work with a name, not an acceptance criterion a single PR could tick — and it is created with `--type Epic`.
+Create a well-structured GitHub issue from the description. The canonical structures are the issue forms in `.github/ISSUE_TEMPLATE/` — `bug-report.yml`, `feature-request.yml`, `task.yml` — and each form sets the type; follow the shape below, not an ad-hoc one. A refactoring is a Task and uses the Task form's sections. An **Epic** has no form of its own: it uses the Feature form's sections, its Requirements list the intended slices as checkbox items phrased as slice titles — each becomes a sub-issue when the Epic is decomposed, so an item is a piece of work with a name, not an acceptance criterion a single PR could tick — and it is created with `--type Epic`.
 
 **Voice**: issues are read by any developer who may join the project. English only, neutral tone — never mention people by name, never quote chat messages (especially not untranslated ones); attribute decisions as "the product review" or "the maintainer". Ground claims in real data: name actual sites, museums, regions, files, and measured numbers from the live database — never `Foo`/`X` placeholders.
 
-**Title**: one sentence stating the rule or the defect ("A refused museum does not keep the Iconic badge", "A parent region's geometry is never recomputed when a child's arrives"); the named real example opens the Description, never the title.
+**Two parts.** `docs/tech/work-tracking.md` § How an issue is written is the rule: read it before the first draft. The title, the Description and the Requirements are for a person who has never opened this repository, and everything technical goes into the folded part.
 
-**Body**: Structure the body based on type:
+**Title**: one sentence stating the rule or the defect ("A refused museum does not keep the Iconic badge"), in words that person knows; the named real example opens the Description, never the title.
 
-For **bugs** (the sections of `.github/ISSUE_TEMPLATE/bug-report.yml` — use all of them):
+**Body** of a feature, a task or an epic:
+
 ```markdown
 ## Description
-{Clear description of the bug, expanded from the user's text}
 
+{One real place or screen, what is wrong or missing there, what will be different.
+Checked on the live data. Work nobody will see says so, and what it is good for.}
+
+## Requirements
+
+- [ ] {A result somebody can check, in plain words}
+- [ ] {For an epic: the title of one slice}
+
+<details>
+<summary>For whoever builds it</summary>
+
+**Built to:** ADR-NNNN decisions …
+
+- {Where it is in the code: files, symbols, tables}
+- {The measured numbers, with the command or the query behind them}
+- {The exact condition behind a requirement, where plain words leave it open}
+- {What comes first and why, related issues, source documents, open product decisions,
+  licence or security notes}
+
+</details>
+```
+
+A **bug** has the same Description, then these sections in place of the Requirements, and in its folded part also the commit where it reproduces, the environment, the logs and a possible solution. Redact the logs first: no tokens, secrets, credentials or personal data; leave out what cannot be safely redacted.
+
+```markdown
 ## Steps to Reproduce
-{If the user mentioned steps, list them. Otherwise write "To be determined."}
+
+{The screen and the clicks. When unknown, "To be determined."}
 
 ## Expected Behavior
+
 {What should happen}
 
 ## Actual Behavior
-{What happens instead}
 
-## Commit Version
-{Commit or branch where the bug reproduces}
-
-## Environment
-{OS / browser, when relevant — or "any"}
-
-## Additional Context
-{Logs, screenshots, patterns — redacted first: no tokens, secrets,
-credentials, or personal data; omit material that cannot be safely redacted}
-
-## Possible Solution
-{If a fix shape is already known}
+{What happens instead, as a person sees it}
 ```
 
-For **features** (the sections of `.github/ISSUE_TEMPLATE/feature-request.yml`):
-```markdown
-## Description
-{The product-first story: who hits this and why it matters, then the current state
-in the code with real anchors — files, symbols, PRs, ADRs, measured numbers.}
-
-## Requirements
-{Specific, verifiable checkboxes — each one checkable from a Pull Request.}
-
-- [ ] Requirement 1
-- [ ] Requirement 2
-
-## Additional Information
-{Dependencies and sequencing (which issues first and why), related issues,
-source docs, open product decisions, licence or security notes.}
-```
-
-For **tasks** — refactoring, process, CI, docs, a decision to take (the sections of `.github/ISSUE_TEMPLATE/task.yml`):
-```markdown
-## Description
-{What should be restructured, measured or decided, and why — with real anchors:
-files, symbols, PRs, ADRs, measured numbers}
-
-## Requirements
-{Specific, verifiable items — each checkable from a Pull Request or a written decision.}
-
-- [ ] Item 1
-- [ ] Item 2
-
-## Additional Information
-{Dependencies, related issues, source docs.}
-```
+**Read by somebody who knows nothing.** Give the title and the text above `<details>` to a new `plain-reader`, with no word about the work. Rewrite until its account of the work is right and its lists of words and contradictions are empty, each time with a new reader. Then read the folded part once against the first: they ask for the same work.
 
 **Labels**: area labels only — `front`, `back`, `deploy`, `python`, `security`, `documentation`, `process`, `refactoring`. `maintainer-check` is the maintainer's own flag, put on only when the maintainer asks to see the work (`docs/tech/work-tracking.md` § What the maintainer looks at). The type carries what `bug` / `enhancement` used to; sub-issues carry what `eipc` did; the `Epic` type carries what `roadmap` did.
 
@@ -101,8 +85,8 @@ files, symbols, PRs, ADRs, measured numbers}
 **Hierarchy**: say whether the issue is a slice of an open epic (then it is created as that epic's sub-issue), whether it cannot start before another issue closes (a blocked-by dependency), and whether it belongs to the open milestone. For a slice, read the Epic's body first — `gh issue view <epic#> --json body -q .body` — and say which of its listed slices the new issue covers, or that it covers none: then it is either a new slice of the Epic's own work (a checkbox item is appended to the Epic's list and marked) or a spin-off the umbrella produced (a bug, a decision — the list is left alone and no mark is written), and the user decides which at confirmation.
 
 **ADRs**: before the draft is shown, find the ADRs the issue would be built to. For a slice, ask for its parent (`scripts/adr-issues.sh for <parent>`), then search its own area as for any issue, since a slice can touch a decision its parent does not; for every issue, read the index (`docs/decisions/README.md`) and search the directory for the area's own words (`grep -l -i "<table, column or term>" docs/decisions/*.md`). Read each one's Status first: a Superseded ADR is followed to its replacement, one narrowed by another is read with it, and an ADR that only mentions the area is not its design. Read the related issues whole, every comment included: a later comment can carry a decision the body never took in. Then compare the draft with the decisions in force:
-- **they agree** — the body carries `**Built to:** ADR-NNNN decisions …` at the top of its Description, one line naming every such ADR;
-- **the draft asks for what an ADR decided differently** — neither outranks the other (`docs/decisions/README.md` § An ADR names the issues built to it). Do not reshape the draft to the ADR and do not file it as if the ADR were not there: show the user both sentences in § 3, with the analysis and verdict its four steps ask for, and file what the user decides. An issue filed to change a decision says so in its Description and names the ADR; it carries no `**Built to:**` line for the decision it disputes;
+- **they agree** — the folded part opens with `**Built to:** ADR-NNNN decisions …`, one line naming every such ADR;
+- **the draft asks for what an ADR decided differently** — neither outranks the other (`docs/decisions/README.md` § An ADR names the issues built to it). Do not reshape the draft to the ADR and do not file it as if the ADR were not there: show the user both sentences in § 3, with the analysis and verdict its four steps ask for, and file what the user decides. An issue filed to change a decision says so in its Description in plain words and names the ADR in its folded part; it carries no `**Built to:**` line for the decision it disputes;
 - **no ADR governs it** — no line.
 
 ### 3. Show the draft to the user

@@ -6,20 +6,28 @@ body:
     id: description
     attributes:
       label: Description
-      description: What should be restructured, measured or decided, and why — with real anchors (files, symbols, PRs, ADRs, measured numbers).
+      description: In plain words, for somebody who has never opened this repository - what is wrong now, on one real example, and what the work is good for. No file names or bare issue numbers.
     validations:
       required: true
   - type: textarea
     id: requirements
     attributes:
       label: Requirements
-      description: Specific, verifiable items, each checkable from a pull request or a written decision.
+      description: Results somebody can check, in plain words.
       value: |
         - [ ] Item 1
         - [ ] Item 2
     validations:
       required: true
   - type: textarea
-    id: additional
+    id: builder
     attributes:
-      label: Additional Information
+      label: For whoever builds it
+      description: Everything technical, written between the two tags so that it stays folded - files, symbols, decision records, measured numbers, exact conditions, what comes first and why, related issues, source docs, licence or security notes.
+      value: |
+        <details>
+        <summary>For whoever builds it</summary>
+
+
+
+        </details>

@@ -13,7 +13,38 @@ Every open issue belongs on the org project board — https://github.com/orgs/un
 
   Every change of order goes into the journal with its reason. A session that would touch another queue's claim asks its owner first (`/queue status` lists the conflicts). A session works its queue autonomously (#1596): it takes each item, builds it, opens and babysits the pull request, and merges it itself once `/pr-create` § 8 *Done* holds, keeping at most two of the queue's pull requests open (ADR-0223). The maintainer has sanctioned those merges; what waits for the maintainer all the same is § What the maintainer looks at. The session asks the maintainer only what is the maintainer's: product questions and the calls the queue rules reserve (the goal, the priorities, dropping an item).
 - **Sequencing frame**: make the product fillable first (catalogue completeness, curation loop), then user-facing (design, account area, performance), production last. The next goal is the open milestone; vision epics carry the Epic type — a map of intent, not the next sprint.
-- **New issues** follow the `.github/ISSUE_TEMPLATE/` forms (which set the type; features and tasks: Description / Requirements / Additional Information; bugs: the full bug template; an Epic has no form — it uses the Feature sections, lists its intended slices under Requirements, and is created with `--type Epic`), are written for any developer — English, neutral voice, no personal names or quoted chat — ground claims in real data (named sites, measured numbers), carry area labels only (`front`, `back`, `security`, `process`, …) beside the maintainer's own `maintainer-check`, and get Priority, Size, Theme and AI fit set — best-effort; a slice of an epic is filed as its sub-issue, a "depends on" as a blocked-by. `/issue-upload` keeps a file ledger of what each created or adopted issue still owes — its board placement, for an adopted issue the hierarchy, labels, type and `**Built to:**` line the batch confirmed, and, for a slice of an epic, its `→ #N` mark on the Epic's list — and cleans a line up only once all of them have landed (a create whose file mark then failed is the one case the ledger cannot see, and the command's lookup of recently created issues, shown for adoption before the batch is confirmed, covers it); a missed placement surfaces through `/issues`, which reconciles the board against open issues; a missed mark on a slice the Epic already lists through `/feature`'s reconcile pass; a missed append of a *new* slice only through that file ledger, which is why `/issue-create`, having none, writes the mark before it reports. Triage of 🆕 New items: verify the premise against the codebase first, then set the type, Priority, Size, Theme and AI fit and move to 📋 Backlog.
+- **New issues** follow the `.github/ISSUE_TEMPLATE/` forms (which set the type; an Epic has no form, uses the Feature sections and is created with `--type Epic`) and are written as § How an issue is written says. They carry area labels only (`front`, `back`, `security`, `process`, …) beside the maintainer's own `maintainer-check`, and get Priority, Size, Theme and AI fit set — best-effort; a slice of an epic is filed as its sub-issue, a "depends on" as a blocked-by. `/issue-upload` keeps a file ledger of what each created or adopted issue still owes — its board placement, for an adopted issue the hierarchy, labels, type and `**Built to:**` line the batch confirmed, and, for a slice of an epic, its `→ #N` mark on the Epic's list — and cleans a line up only once all of them have landed (a create whose file mark then failed is the one case the ledger cannot see, and the command's lookup of recently created issues, shown for adoption before the batch is confirmed, covers it); a missed placement surfaces through `/issues`, which reconciles the board against open issues; a missed mark on a slice the Epic already lists through `/feature`'s reconcile pass; a missed append of a *new* slice only through that file ledger, which is why `/issue-create`, having none, writes the mark before it reports. Triage of 🆕 New items: verify the premise against the codebase first, then set the type, Priority, Size, Theme and AI fit and move to 📋 Backlog.
+
+## How an issue is written
+
+Somebody who opens an issue wants to know what is wrong and what will be different. The issue answers that first, in a part a product person or any programmer understands at one reading. What a builder needs besides stands below it, folded. A pull request's description has the same form (`docs/tech/development-guide.md` § The description of a pull request).
+
+**The part for a person** is the title and these sections:
+
+| Section | Says |
+|---|---|
+| *Description* | One real place or screen as the example, what is wrong or missing there, and what will be different. Work nobody will see on the site says so, and what it is good for. |
+| *Steps to Reproduce*, *Expected Behavior*, *Actual Behavior* | A bug only: the screen and the clicks, what should be there, what is there instead. |
+| *Requirements* | A feature, a task or an epic: checkboxes, each a result somebody can check. An epic lists its slices here by their titles, and the ledger marks (`→ #N`) stand on those lines. |
+
+- It keeps the rules the first part of a pull request keeps: no file, function, table or commit, no bare number of an issue or a decision record, no word of our own that is not explained at once. Simple is not vague: a detail stays, in plain words, where a reader without it would picture another piece of work.
+- The title says the rule or the defect in one sentence, in the same words.
+- A requirement that only a technical word can state exactly stands twice: the result above, the exact condition below.
+
+**The folded part** is `<details>` with the summary "For whoever builds it", and loses nothing a builder needs:
+
+- first, where a decision record governs the work, the `**Built to:**` line (`docs/decisions/README.md` § An ADR names the issues built to it), on a line of its own, with a blank line after `</summary>` and after itself;
+- where it is in the code, the measured numbers with the command or the query behind them, and the exact conditions behind the requirements;
+- what comes first and why, related issues, source documents, open product decisions, licence or security notes;
+- for a bug, the commit, the environment, the logs (redacted) and a possible solution. GitHub's bug form asks for these in fields of their own, which stay unfolded, since a form cannot fold a field and people outside the project fill it in.
+
+Whoever builds, triages or reviews from an issue reads both parts. Where they say different things, that is a disagreement to settle, and neither part wins by default.
+
+Both parts are in English and a neutral voice, name no person, quote no chat, and rest on real data: named sites, measured numbers.
+
+**A reader who knows nothing checks it.** Before an issue is filed, `plain-reader` gets the title and the part for a person, and the text is rewritten until its account of the work is right and it lists no word it did not understand. No script checks the form.
+
+**New issues only.** An issue filed before this rule keeps its shape, and is not rewritten for the form alone. A `queue` issue is a working list with sections of its own (`/queue`), and keeps them.
 
 ## What the maintainer looks at
 

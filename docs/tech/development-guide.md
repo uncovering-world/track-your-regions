@@ -907,7 +907,7 @@ An issue's body is what a session builds from, and an ADR is what was decided. W
 
 **Neither side wins by default.** An ADR carries a decision and its reason. An issue may carry an argument, a measurement or a named case the ADR's author did not have, and either may have forgotten something. So the rule has two parts: an issue names the ADRs it is built to, and a disagreement is decided aloud.
 
-- **The link.** Each issue built to an ADR carries at the top of its Description `**Built to:** ADR-NNNN decisions …` (`docs/decisions/README.md` § An ADR names the issues built to it). The ADR keeps no list: `scripts/adr-issues.sh show ADR-NNNN` reads its issues from those lines, so no pull request edits an ADR to add an issue. Adding a line where the two already agree needs no discussion.
+- **The link.** Each issue built to an ADR carries the line `**Built to:** ADR-NNNN decisions …` (`docs/decisions/README.md` § An ADR names the issues built to it). The ADR keeps no list: `scripts/adr-issues.sh show ADR-NNNN` reads its issues from those lines, so no pull request edits an ADR to add an issue. Adding a line where the two already agree needs no discussion.
 - **A disagreement.** Whoever finds one stops and puts it to the maintainer at once, in the chat and in a comment on the issue. Two quotes are not enough: the finder analyses the mismatch first and brings a judgement. The same holds for any mismatch between two records of intent (two issues, an ADR and the vision, an audit's finding):
   1. walk it on a real named case, and say what each side would show the person;
   2. look for what decides it: the code, the linked issues, the ADR's alternatives, the vision, a read-only measurement where a number settles it;
