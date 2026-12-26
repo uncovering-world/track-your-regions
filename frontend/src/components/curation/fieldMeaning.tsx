@@ -82,6 +82,8 @@ export interface ChangeContext {
   experienceId?: number;
   /** The place's name and the id its source knows it by, which a World Heritage value names its page with (#2648). */
   place?: { name: string; externalId: string };
+  /** What the table the value stands in calls its two columns; absent on a place's own rows, *Now* and *Proposed*. */
+  columns?: Record<FactSide, string>;
 }
 
 /** Which column of the table a value is rendered in: what readers see, or what is proposed. */
@@ -268,6 +270,14 @@ function creditFor(context: ChangeContext, side: FactSide): ImageCredit | null {
   return side === 'before' ? context.imageCredit ?? null : null;
 }
 
+/** The picture on the other side of the row this one stands in, or null where the row only brings or removes one. */
+function otherPicture(value: string, context: ChangeContext, side: FactSide): string | null {
+  const row = context.proposed.find(({ field, ...sides }) =>
+    (field === 'imageUrl' || field === 'image_url') && (side === 'before' ? sides.old : sides.new) === value);
+  const beside = side === 'before' ? row?.new : row?.old;
+  return typeof beside === 'string' && beside ? beside : null;
+}
+
 /**
  * A picture as readers would see it, credited to that side's photographer, named by its
  * file — and the address as text where it is not one, or where a caller renders the
@@ -275,7 +285,18 @@ function creditFor(context: ChangeContext, side: FactSide): ImageCredit | null {
  */
 function pictureFact(value: unknown, context: ChangeContext, side?: FactSide): ReactNode {
   if (typeof value !== 'string' || !side) return urlLabel(value);
-  return <PictureFact url={value} credit={creditFor(context, side)} side={side} experienceId={context.experienceId} />;
+  const across: FactSide = side === 'before' ? 'after' : 'before';
+  const beside = otherPicture(value, context, side);
+  return (
+    <PictureFact
+      url={value}
+      credit={creditFor(context, side)}
+      side={side}
+      other={beside === null ? null : { url: beside, credit: creditFor(context, across) }}
+      experienceId={context.experienceId}
+      columns={context.columns}
+    />
+  );
 }
 
 function creditText(value: unknown): ReactNode {

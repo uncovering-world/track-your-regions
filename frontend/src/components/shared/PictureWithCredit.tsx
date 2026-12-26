@@ -25,7 +25,7 @@
  */
 
 import { useState } from 'react';
-import { Box } from '@mui/material';
+import { Box, ButtonBase } from '@mui/material';
 import type { ImageCredit } from '../../api/experiences';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
 import { ImageCreditLine } from './ImageCreditLine';
@@ -43,9 +43,11 @@ interface PictureWithCreditProps {
   alt: string;
   /** One of the widths Wikimedia's own CDN holds (120, 250, 330, 500, 960, 1280). */
   width?: number;
+  /** Given, a press on the picture calls it: the caller opens the picture enlarged. */
+  onEnlarge?: () => void;
 }
 
-export function PictureWithCredit({ url, credit, alt, width = 250 }: PictureWithCreditProps) {
+export function PictureWithCredit({ url, credit, alt, width = 250, onEnlarge }: PictureWithCreditProps) {
   const [failedFor, setFailedFor] = useState<string | null>(null);
   // Normalised before it is sized, as every other read of a stored picture is
   // (`CardHead`, the search rows): `extractImageUrl` reads the legacy
@@ -55,19 +57,34 @@ export function PictureWithCredit({ url, credit, alt, width = 250 }: PictureWith
   // as no picture, the same photoless card the queue draws for such a row.
   const src = toThumbnailUrl(extractImageUrl(url) ?? '', width);
   if (!src || failedFor === src) return null;
+  const picture = (
+    <Box
+      component="img"
+      // Keyed on the address: another object mounts a fresh <img>, which shows
+      // nothing until its own picture decodes, where a reused one keeps drawing
+      // the last object's photograph meanwhile (#844).
+      key={src}
+      src={src}
+      alt={alt}
+      sx={{ display: 'block', maxWidth: 200, maxHeight: 120, borderRadius: 1, objectFit: 'cover' }}
+      onError={() => setFailedFor(src)}
+    />
+  );
   return (
     <Box sx={{ mt: 1 }}>
-      <Box
-        component="img"
-        // Keyed on the address: another object mounts a fresh <img>, which shows
-        // nothing until its own picture decodes, where a reused one keeps drawing
-        // the last object's photograph meanwhile (#844).
-        key={src}
-        src={src}
-        alt={alt}
-        sx={{ display: 'block', maxWidth: 200, maxHeight: 120, borderRadius: 1, objectFit: 'cover' }}
-        onError={() => setFailedFor(src)}
-      />
+      {onEnlarge ? (
+        <ButtonBase
+          aria-label={`Enlarge: ${alt}`}
+          onClick={(event) => {
+            // The row it stands in may answer a click of its own.
+            event.stopPropagation();
+            onEnlarge();
+          }}
+          sx={{ display: 'block', borderRadius: 1, cursor: 'zoom-in' }}
+        >
+          {picture}
+        </ButtonBase>
+      ) : picture}
       {/* Under the picture that is on screen and under nothing else: the early
           return above is what keeps this line off a frame that did not arrive. */}
       <ImageCreditLine credit={credit} surface="line" />

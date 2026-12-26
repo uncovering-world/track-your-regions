@@ -9,7 +9,7 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 // The label a stacked row names its values by, marked so a case can tell it from any other text.
@@ -171,6 +171,10 @@ describe('FactTable', () => {
     expect(within(after).getByText('CC BY-SA 3.0')).toBeInTheDocument();
     expect(within(before).queryByText('CC BY-SA 3.0')).not.toBeInTheDocument();
     expect(within(after).getByRole('link', { name: 'Dona i Ocell.JPG' })).toHaveAttribute('href', proposedPicture);
+    // Enlarged, each stands under the word this table heads its column with.
+    fireEvent.click(within(after).getByRole('button', { name: 'Enlarge: Proposed picture' }));
+    expect(within(screen.getByRole('dialog')).getAllByRole('region').map(part => part.getAttribute('aria-label')))
+      .toEqual([HELD_LABELS.before, HELD_LABELS.after]);
   });
 
   it('heads a part of the object with its name and a way to open it', () => {

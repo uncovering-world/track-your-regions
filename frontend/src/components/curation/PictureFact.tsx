@@ -4,9 +4,10 @@
  *
  * A picture row that is two Commons URLs, one per column, leaves the curator to
  * open each in a tab to learn what the card is asking (#801) — on the 86 cards
- * run 93 filed about a public-art row's picture, that is the whole question. The
- * card's own context draws the *current* picture at 96 × 72 with a way to
- * enlarge it, and not the proposed one; this draws whichever side it is handed,
+ * run 93 filed about a public-art row's picture, that is the whole question. A
+ * press opens both sides large, side by side (`PictureChoiceLightbox`, #1776):
+ * whether a detail of the temple's front may stand for all of Uruk is seen only
+ * with the view it would replace beside it. This draws whichever side it is handed,
  * through the same component the
  * curator dialogs preview with, so a picture that cannot be drawn — an address the
  * product may not draw from, a file that fails to load — shows no frame and no
@@ -19,8 +20,10 @@
  * link component imported back from it would close a cycle `lint:circular` refuses.
  */
 
+import { useState } from 'react';
 import { Box, Link, Typography } from '@mui/material';
 import type { ImageCredit } from '../../api/experiences';
+import { PictureChoiceLightbox, type ChoicePicture } from '../shared/PictureLightbox';
 import { PictureWithCredit } from '../shared/PictureWithCredit';
 import { safeHref } from '../../utils/safeHref';
 import { PictureClassMark } from './PictureClassMark';
@@ -39,30 +42,63 @@ export function fileNameOf(url: string): string {
   }
 }
 
-export function PictureFact({ url, credit, side, experienceId }: {
-  url: string;
-  /** Whose photograph this side's picture is — the vocabulary reads it off the card. */
-  credit: ImageCredit | null;
-  side: 'before' | 'after';
+/** The file's name as the way to its page; the address as text where it is no link. */
+function FileLink({ url }: { url: string }) {
+  const href = safeHref(url);
+  return (
+    <Typography variant="caption" component="div" sx={{ mt: 0.5, overflowWrap: 'anywhere' }}>
+      {href
+        ? <Link href={href} target="_blank" rel="noopener noreferrer nofollow" underline="hover">{fileNameOf(url)}</Link>
+        : url}
+    </Typography>
+  );
+}
+
+type Side = 'before' | 'after';
+
+/** One side's picture, and whose photograph it is. */
+interface SidePicture { url: string; credit: ImageCredit | null }
+
+const ALT: Record<Side, string> = { before: 'Current picture', after: 'Proposed picture' };
+
+/** The columns of a place's own rows (`FieldRows`). */
+const COLUMNS: Record<Side, string> = { before: 'Now', after: 'Proposed' };
+
+export function PictureFact({ url, credit, side, other = null, experienceId, columns = COLUMNS }: SidePicture & {
+  side: Side;
+  /** The row's other picture, which the enlargement shows beside this one; null where a picture only arrives or leaves. */
+  other?: SidePicture | null;
   /** The place the card is about, which the class of each side's picture is asked for (#2192). */
   experienceId?: number;
+  /** What the card calls its two columns, which the enlarged pictures stand under. */
+  columns?: Record<Side, string>;
 }) {
-  const href = safeHref(url);
+  const [open, setOpen] = useState(false);
+  const choice = (of: Side, picture: SidePicture): ChoicePicture => ({
+    label: columns[of], alt: ALT[of], imageUrl: picture.url, credit: picture.credit, file: <FileLink url={picture.url} />,
+  });
+  const mine = choice(side, { url, credit });
+  const pictures = [mine];
+  // In the order of the card's columns, whichever of the two was pressed.
+  if (other && side === 'before') pictures.push(choice('after', other));
+  if (other && side === 'after') pictures.unshift(choice('before', other));
   return (
     <Box>
       {/* No wider than the picture itself: the credit is one line, and a long one would widen
           the column until the row's answers stood past the table's edge. */}
       <Box sx={{ maxWidth: 200 }}>
-        <PictureWithCredit url={url} credit={credit} alt={side === 'after' ? 'Proposed picture' : 'Current picture'} />
+        <PictureWithCredit url={url} credit={credit} alt={ALT[side]} onEnlarge={() => setOpen(true)} />
       </Box>
       {/* On both sides: a curator choosing between two pictures reads which is a map or a drawing (#2192).
           A row drawn with no place to ask about (a dialog's preview) carries no mark. */}
       {experienceId !== undefined && <PictureClassMark experienceId={experienceId} url={url} />}
-      <Typography variant="caption" component="div" sx={{ mt: 0.5, overflowWrap: 'anywhere' }}>
-        {href
-          ? <Link href={href} target="_blank" rel="noopener noreferrer nofollow" underline="hover">{fileNameOf(url)}</Link>
-          : url}
-      </Typography>
+      <FileLink url={url} />
+      <PictureChoiceLightbox
+        open={open}
+        onClose={() => setOpen(false)}
+        title={other ? 'Current and proposed picture' : ALT[side]}
+        pictures={pictures}
+      />
     </Box>
   );
 }
