@@ -16,7 +16,7 @@
  * finds' own line. Nothing else, so the long tail of everything that owns an
  * ancient statue produces no named refusals. The class and the category are
  * signals of the nature (the map is the third, read of whoever is named) and
- * both are doors, because the class misses half the canon and a museum it
+ * both are doors, because the class misses half of the famous museums and a museum it
  * misses reaches no pool at all — the Bardo is `museum` at 35 sitelinks. A find
  * carries a museum that already passed the nature door below the place line
  * (Delphi at 15 sitelinks for the Charioteer); it never carries one that failed

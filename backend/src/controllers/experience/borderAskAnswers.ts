@@ -10,8 +10,8 @@
  *   recorded with the leaves near the new point, so it is not asked again for
  *   the point just placed: Drobeta, moved onto the castrum, is in Mehedinți.
  * - **line**: the line is drawn off here. The place stays where its point
- *   lies, and the answer is the line report the canon reads: the leaf it is
- *   in and the leaf whose line is off. The Darresham chapel stays in
+ *   lies, and the answer is the line report the builds of the political territory set and the travel canon read:
+ *   the leaf it is in and the leaf whose line is off. The Darresham chapel stays in
  *   Nakhchivan until a release redraws the Aras.
  *
  * Each answer is one history row (`border_answered`); a moved point also

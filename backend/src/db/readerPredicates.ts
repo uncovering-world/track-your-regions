@@ -337,9 +337,9 @@ export function placedInReaderRegionsSql(regionsSql: string, experienceAlias = '
 /**
  * Whether the region `r` is on its world view's counting layer (ADR-0219
  * decision 3, #2653): the one layer a traveller's visits to regions are
- * counted on. Until a canon marks its own (#587), that layer is the leaves of
+ * counted on. Until the travel canon marks its own (#587), that layer is the leaves of
  * the view on screen, so a tick on Toscana counts and a tick on France, which
- * has regions under it, is "somewhere in France". The canon changes this one
+ * has regions under it, is "somewhere in France". The travel canon changes this one
  * body when it brings its mark. `r` is the `regions` alias.
  */
 export function countedRegionSql(r = 'r'): string {

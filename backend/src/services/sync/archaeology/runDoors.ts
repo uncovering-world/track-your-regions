@@ -87,7 +87,7 @@ function collectingSparql(
  * **A batch that cannot be read ends the run.** Nothing is caught here: the
  * error travels out of the collection, the orchestrator marks the run failed
  * and not a row is written. Swallowed, it would be up to fifty museums read as
- * category-less — which for half the canon is fifty museums this kind refuses,
+ * category-less — which for half of the famous museums is fifty museums this kind refuses,
  * the British Museum among them — on a run whose log said success.
  *
  * **A wait says so, on the run's own patience** (#886). The waits go through

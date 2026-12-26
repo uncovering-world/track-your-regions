@@ -6227,7 +6227,7 @@ CREATE TABLE IF NOT EXISTS experience_relations (
     to_id              integer CONSTRAINT experience_relations_to_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
     -- The region an event is held across, where no one record holds it: Holy Week in Seville (its
     -- processions cross the city; held_at Seville Cathedral would be false), the Notting Hill Carnival. 'held_at'
-    -- only, and an open region of the canon (the writer checks the view). Exactly one of
+    -- only, and an open region of the travel canon (the writer checks the view). Exactly one of
     -- to_id and to_region_id. NO ACTION: regionWriter moves it with the region's placements.
     to_region_id       integer CONSTRAINT experience_relations_to_region_id_fkey REFERENCES regions(id),
     -- met_at: a type, dish or activity is met at a place (ADR-0218 d9); held_at: an event takes place

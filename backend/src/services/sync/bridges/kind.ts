@@ -7,7 +7,7 @@
  * (`places/worldBars.ts`). A guide's mark is what tells the Khaju Bridge in
  * Isfahan from an expressway viaduct as well read, and a canal's lock or boat
  * lift — the Caen Hill flight has 3 editions and 20,000 readers — is read in
- * the same pool as every other work, whatever its editions. The kind's canon
+ * the same pool as every other work, whatever its editions. The kind's calibration list
  * is `db/catalogue-coverage/calibration/bridges-and-engineering.jsonl`.
   *
  * The verdict, in the order `places/declaredKind.ts` reads it: what is no

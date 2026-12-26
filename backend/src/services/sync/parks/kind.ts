@@ -8,7 +8,7 @@
  * no kind of its own yet, and no pass reads it: a dry run calls it. The world
  * tier admits by the three bars of ADR-0175 over the kind's own pool
  * (`places/worldBars.ts`), the surroundings tier by ADR-0171's cut
- * (`places/surroundingsTier.ts`). The kind's canon is
+ * (`places/surroundingsTier.ts`). The kind's calibration list is
  * `db/catalogue-coverage/calibration/parks-and-gardens.jsonl`.
   *
  * The verdict, in the order `places/declaredKind.ts` reads it: what is no

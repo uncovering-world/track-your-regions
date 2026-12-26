@@ -5,7 +5,7 @@
  *
  * The world tier admits by the three bars of ADR-0175 over the kind's own pool
  * (`places/worldBars.ts`), at the shared levels of the register and no line of
- * its own; the kind's canon is `db/catalogue-coverage/calibration/skyscrapers.jsonl`,
+ * its own; the kind's calibration list is `db/catalogue-coverage/calibration/skyscrapers.jsonl`,
  * read before its first run (ADR-0175 decision 4).
  *
  * The verdict, in the order `places/declaredKind.ts` reads it: what is no

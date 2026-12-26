@@ -3,7 +3,7 @@
 # is ~282 MB of the ~299 MB build context.
 node_modules
 
-# Runtime artifacts written by the running backend: canon sync cache and the CV
+# Runtime artifacts written by the running backend: the sync cache and the CV
 # model files downloaded on demand. Both are gitignored; neither belongs in a layer.
 data
 
