@@ -7,7 +7,11 @@ interface ChunkBoundaryProps {
   children: ReactNode;
   /** Shown while the chunk is on its way. */
   fallback?: ReactNode;
+  /** The chunk is the whole page: with nothing to go on with, the prompt stands in its place and cannot be closed. */
+  isPage?: boolean;
 }
+
+const MISSING = 'This part of the page could not be loaded — a new version may have been published. Reload to get it.';
 
 interface ChunkBoundaryState {
   error: Error | null;
@@ -40,6 +44,8 @@ export class ChunkBoundary extends Component<ChunkBoundaryProps, ChunkBoundarySt
     const { error, dismissed } = this.state;
     if (error && !(error instanceof ChunkLoadError)) throw error;
     if (error) {
+      const reload = <Button color="inherit" size="small" onClick={() => window.location.reload()}>Reload</Button>;
+      if (this.props.isPage) return <Alert severity="error" action={reload} sx={{ m: 2 }}>{MISSING}</Alert>;
       const dismiss = () => this.setState({ dismissed: true });
       return (
         <Snackbar open={!dismissed} anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}>
@@ -47,14 +53,14 @@ export class ChunkBoundary extends Component<ChunkBoundaryProps, ChunkBoundarySt
             severity="error"
             action={(
               <>
-                <Button color="inherit" size="small" onClick={() => window.location.reload()}>Reload</Button>
+                {reload}
                 <IconButton color="inherit" size="small" aria-label="Close" onClick={dismiss}>
                   <CloseIcon fontSize="small" />
                 </IconButton>
               </>
             )}
           >
-            This part of the page could not be loaded — a new version may have been published. Reload to get it.
+            {MISSING}
           </Alert>
         </Snackbar>
       );
