@@ -8,6 +8,7 @@
 
 import type { PoolClient } from 'pg';
 import { inTransaction, pool } from '../../../db/index.js';
+import { lastRunServed, StagedFiles } from '../searchIndex/stagedFiles.js';
 import type { CopyNeeds } from '../wikidata/buildRules.js';
 import { HOUSE_EDITIONS, type HouseEdition } from './editions.js';
 
@@ -17,13 +18,12 @@ import { HOUSE_EDITIONS, type HouseEdition } from './editions.js';
  * newer run than it began with, and an article seldom changes in a month.
  */
 export const SAME_BUILD_DAYS = 28;
-const DAY_MS = 24 * 60 * 60 * 1000;
 
-const lastRunServed = (kept: string): string => new Date(Date.parse(kept) + SAME_BUILD_DAYS * DAY_MS).toISOString().slice(0, 10);
 /** Whether an edition kept from the run of `kept` serves for that of `dumpDate` too. */
-export const servesRunOf = (kept: string, dumpDate: string): boolean => dumpDate <= lastRunServed(kept);
+export const servesRunOf = (kept: string, dumpDate: string): boolean => dumpDate <= lastRunServed(kept, SAME_BUILD_DAYS);
 
-const STAGING = ['house_article_parts', 'house_article_staging', 'house_title_staging'] as const;
+/** What is read of the edition a build is at. */
+export const staged = new StagedFiles({ parts: 'house_article_parts', rows: ['house_article_staging', 'house_title_staging'] });
 
 /** A house's article as a file of the index gave it. */
 export interface StagedArticle {
@@ -61,13 +61,6 @@ export async function stageTitles(fileName: string, rows: readonly StagedTitle[]
   );
 }
 
-/** Drop what was staged of a file that was not read to its end, its record included: that may stand where only its answer was lost. */
-export async function dropFile(fileName: string): Promise<void> {
-  await inTransaction(async (client: PoolClient) => {
-    for (const table of STAGING) await client.query(`DELETE FROM ${table} WHERE file_name = $1`, [fileName]);
-  });
-}
-
 /** The file is read and verified, with everything it held of `lookedFor` staged. */
 export async function recordFile(fileName: string, lookedFor: readonly string[]): Promise<void> {
   await pool.query('INSERT INTO house_article_parts (file_name, looked_for) VALUES ($1, $2::text[])', [fileName, lookedFor]);
@@ -94,17 +87,8 @@ export async function filesRead(fileNames: readonly string[], lookedFor: readonl
     'SELECT file_name FROM house_article_parts WHERE file_name = ANY($1::text[]) AND looked_for @> $2::text[]', [fileNames, lookedFor],
   );
   const read = rows.map(({ file_name }) => file_name);
-  if (read.length === 0) await pool.query(`TRUNCATE ${STAGING.join(', ')}`);
-  else for (const table of STAGING) await pool.query(`DELETE FROM ${table} WHERE file_name <> ALL($1::text[])`, [read]);
+  await staged.leaveOnly(read);
   return new Set(read);
-}
-
-/** What the staging tables take of the disk. */
-export async function stagedBytes(): Promise<number> {
-  const { rows: [{ bytes }] } = await pool.query<{ bytes: string }>(
-    'SELECT sum(pg_total_relation_size(name::regclass)) AS bytes FROM unnest($1::text[]) AS name', [STAGING],
-  );
-  return Number(bytes);
 }
 
 /** An edition read whole. */
@@ -150,7 +134,7 @@ export async function keepEdition({ wiki, dumpDate, buildId, lookedFor }: ReadEd
              looked_for = EXCLUDED.looked_for, found = EXCLUDED.found, kept_at = now()`,
       [wiki, dumpDate, buildId, lookedFor, articles.rowCount ?? 0],
     );
-    await client.query(`TRUNCATE ${STAGING.join(', ')}`);
+    await staged.empty(client);
     return { articles: articles.rowCount ?? 0, links: links.rowCount ?? 0 };
   });
 }
@@ -181,7 +165,7 @@ export async function latestArticles(): Promise<{ dumpDate: string; servesUntil:
   const whole = kept.length === HOUSE_EDITIONS.length;
   const oldest = kept.map(({ dumpDate }) => dumpDate).sort()[0];
   return {
-    dumpDate: oldest, servesUntil: lastRunServed(oldest),
+    dumpDate: oldest, servesUntil: lastRunServed(oldest, SAME_BUILD_DAYS),
     swappedAt: new Date(Math.max(...kept.map(({ keptAt }) => keptAt.getTime()))),
     needs: whole ? 'nothing' : 'rebuild', readable: whole,
   };

@@ -1377,8 +1377,9 @@ build.
 
 ## The articles about houses
 
-Code: `backend/src/services/dumps/houseArticles/`. A keeping build of `wikipedia-articles`
-(`buildArticles`, `articleBuild.ts`,
+Code: `backend/src/services/dumps/houseArticles/`, over what every search index's build shares
+(`searchIndex/`: the lines, the files read three at a time, the record of them). A keeping build of
+`wikipedia-articles` (`buildArticles`, `articleBuild.ts`,
 [ADR-0300](../decisions/0300-an-article-about-a-house-is-read-from-wikimedias-weekly-search-index.md))
 cuts the articles of the places that may have been a famous person's home from the search
 indexes Wikimedia publishes each week. An index holds two lines a page: which page it is, and the

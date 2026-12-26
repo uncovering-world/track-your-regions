@@ -1,11 +1,11 @@
 /**
- * One line of a wiki's search index (Wikimedia's CirrusSearch dumps, ADR-0300)
- * as the build of the houses' articles reads it. The index writes two lines a
- * page: which page it is (`{"index":{"_id":…}}`), and the page as JSON. A
- * redirect with a line of its own is no article, and neither is a page of
- * another namespace, which a wiki may count as content.
+ * One line of a Wikipedia's search index (`searchIndex/pages.ts`, ADR-0300) as
+ * the build of the houses' articles reads it. A redirect with a line of its own
+ * is no article, and neither is a page of another namespace, which a wiki may
+ * count as content.
  */
 
+import { isRedirect, ofPages, pageOf, type Page } from '../searchIndex/pages.js';
 import type { DumpShape } from '../shapeCheck.js';
 
 /** An article of the index, with everything the build asks of it. */
@@ -23,19 +23,10 @@ export interface IndexedArticle {
   links: string[];
 }
 
-type Page = Record<string, unknown>;
-
-const isPageId = (line: string): boolean => line.startsWith('{"index":');
 const isItem = (value: unknown): value is string => typeof value === 'string' && /^Q[1-9]\d*$/.test(value);
 const textOf = (value: unknown): string => (typeof value === 'string' ? value : '');
 
-/** The page a line holds, or null for a line that holds none. */
-function pageOf(line: string): Page | null {
-  if (line === '' || isPageId(line)) return null;
-  return JSON.parse(line) as Page;
-}
-
-const isArticle = (page: Page): boolean => page.namespace === 0 && page.redirect_target === undefined;
+const isArticle = (page: Page): boolean => page.namespace === 0 && !isRedirect(page);
 
 /** The titles of the redirects from the articles' own namespace. */
 function redirectsOf(value: unknown): string[] {
@@ -54,17 +45,6 @@ export function articleOfLine(line: string): IndexedArticle | null {
   };
 }
 
-/** A rule on the pages that are articles; a line that is no JSON holds nothing. */
-const ofArticles = (holds: (page: Page) => boolean) => (line: string): boolean | null => {
-  let page: Page | null;
-  try {
-    page = pageOf(line);
-  } catch {
-    return false;
-  }
-  return page === null || page.redirect_target !== undefined ? null : holds(page);
-};
-
 /**
  * What the build leans on, checked on the file's first pages before anything
  * is kept (`shapeChecked`). An index that renamed a field would otherwise read as one
@@ -77,11 +57,11 @@ export const INDEX_SHAPE: DumpShape = {
   rules: [
     {
       missing: "a page's title, namespace or revision is not where the build reads it",
-      holds: ofArticles(({ title, namespace, version }) => typeof title === 'string' && typeof namespace === 'number' && Number.isInteger(version)),
+      holds: ofPages(({ title, namespace, version }) => typeof title === 'string' && typeof namespace === 'number' && Number.isInteger(version)),
     },
     {
       missing: "a page's text, links or redirects are not where the build reads them",
-      holds: ofArticles(({ text, outgoing_link: links, redirect }) => typeof text === 'string' && Array.isArray(links) && Array.isArray(redirect)),
+      holds: ofPages(({ text, outgoing_link: links, redirect }) => typeof text === 'string' && Array.isArray(links) && Array.isArray(redirect)),
     },
   ],
 };

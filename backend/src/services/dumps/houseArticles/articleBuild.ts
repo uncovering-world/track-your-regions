@@ -13,30 +13,25 @@
  * Kept as it goes, on two levels. A file read and verified is not read again
  * by a build that goes on after a cut, and an edition kept stays kept, so only
  * the files being read are lost. Such a build goes on with the run it began with,
- * as long as the host lists it, though a newer one is out by then. A file's local copy goes once the file is read:
- * the whole of a run is more than the disk should hold, and nothing reads it twice.
+ * as long as the host lists it, though a newer one is out by then. How the files are read,
+ * and the record of them, is every search index's (`searchIndex/`).
  */
 
-import { join } from 'node:path';
 import { readFamousPeople } from '../../famousPeople/people.js';
 import { FURTHER_CHARS, OPENING_CHARS, sentText } from '../../jev/homeQuestion.js';
 import { editionsOf } from '../../sync/lifeHomes/articleStore.js';
 import { titlesNamed } from '../../sync/lifeHomes/named.js';
 import { candidateHomes, heldHomes } from '../../sync/lifeHomes/pool.js';
 import { delay, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, WaitBudget, wikidataDoor } from '../../sync/wikidataUtils.js';
-import { isoDate, searchIndexPartOf, searchIndexParts, searchIndexRuns, type DumpFile } from '../catalog.js';
+import { isoDate, searchIndexPartOf, searchIndexParts, type DumpFile } from '../catalog.js';
 import { fetchText } from '../fetch.js';
-import { removeCopies } from '../localCopies.js';
-import { bytesHeld } from '../rangedDownload.js';
-import { readDump, type DumpConsumer, type ReadOptions, type ReadResult } from '../read.js';
-import { shapeChecked } from '../shapeCheck.js';
+import type { DumpConsumer } from '../read.js';
 import type { KeptResult } from '../keepers.js';
-import { inLanes } from '../lanes.js';
+import { checkRoom, readFiles, runsToTry, Totals } from '../searchIndex/readFiles.js';
 import { swapWhenNoRunReads } from '../swapGuard.js';
-import { assertRoomFor } from '../wikidata/diskRoom.js';
 import { Batches, type TableBuildOptions } from '../wikipedia/tableRead.js';
 import {
-  articlesFound, dropFile, fileLeft, filesRead, keepEdition, keptEditions, recordFile, servesRunOf, stageArticles, stagedBytes, stageTitles,
+  articlesFound, fileLeft, filesRead, keepEdition, keptEditions, recordFile, servesRunOf, stageArticles, staged, stageTitles,
   type FileRead, type KeptEdition, type StagedArticle, type StagedTitle,
 } from './articleTables.js';
 import { HOUSE_EDITIONS, type HouseEdition } from './editions.js';
@@ -56,13 +51,6 @@ function serves(then: readonly string[], now: readonly string[]): boolean {
   const had = new Set(then);
   return lacksFew(now.filter(item => !had.has(item)).length, now.length);
 }
-
-/**
- * How many files of an edition are read at once. They share the host's
- * connections (`fetch.ts`), so more would wait for one another; one at a time
- * leaves the connections idle while bzip2, a core a file, unpacks it.
- */
-const FILES_AT_ONCE = 3;
 
 /**
  * What a build takes of the database's disk at most: every title of English
@@ -104,13 +92,6 @@ export function editionStands(kept: KeptEdition | undefined, dumpDate: string, l
 /** An edition to read: its files, and the places looked for in it. */
 interface Edition { wiki: HouseEdition; files: DumpFile[]; lookedFor: readonly string[] }
 
-/** The runs to try, best first: the one a build cut short was reading, then from `own`'s back to the oldest the host lists. */
-async function runsToTry(own: DumpFile, left: FileRead | null, signal: AbortSignal): Promise<string[]> {
-  const newest = searchIndexPartOf(own.fileName)!.dir;
-  const listed = (await searchIndexRuns(url => fetchText(url, signal))).filter(dir => dir <= newest);
-  const begun = left && searchIndexPartOf(left.fileName)?.dir;
-  return begun && listed.includes(begun) ? [begun, ...listed.filter(dir => dir !== begun)] : listed;
-}
 /** What decides which editions are read: the places looked for now, what is kept, and what a build cut short had read. */
 interface Standing { places: Map<string, string[]>; kept: Map<string, KeptEdition>; left: FileRead | null }
 
@@ -143,7 +124,7 @@ async function editionsToRead(own: DumpFile, options: TableBuildOptions): Promis
   const standing: Standing = { places: await placesByEdition(options), kept: await keptEditions(), left: await fileLeft() };
   options.onPhase(`Finding the files of ${HOUSE_EDITIONS.length} Wikipedias...`);
   const lacks: string[] = [];
-  for (const dir of await runsToTry(own, standing.left, options.signal)) {
+  for (const dir of await runsToTry(own, standing.left?.fileName ?? null, options.signal)) {
     const editions = await editionsOfRun(dir, standing, options.signal);
     if (typeof editions !== 'string') return editions;
     lacks.push(`${editions} in that of ${isoDate(dir)}`);
@@ -176,24 +157,8 @@ function fileConsumer(fileName: string, lookedFor: readonly string[]): DumpConsu
       await titles.flush();
       await recordFile(fileName, lookedFor);
     },
-    abort: () => dropFile(fileName),
+    abort: () => staged.drop(fileName),
   };
-}
-
-/** What the files a build read came to. */
-class Totals {
-  files = 0;
-  bytes = 0;
-  lines = 0;
-  /** The read of the build's own file, where this build read it. */
-  own: ReadResult | null = null;
-
-  add(read: ReadResult, isOwn: boolean): void {
-    this.files += 1;
-    this.bytes += read.bytes;
-    this.lines += read.lines;
-    if (isOwn) this.own = read;
-  }
 }
 
 /** Refuse an edition whose files held far fewer of the places than were looked for: a field moved, not the houses. */
@@ -202,46 +167,12 @@ export function refuseThinEdition(wiki: string, found: number, lookedFor: number
   throw new Error(`The search index of ${wiki} held ${found} of the ${lookedFor} articles looked for, so what is kept of it stays`);
 }
 
-/**
- * How far the files read at once have come together, each by the bytes of it that
- * have arrived. The build's own file is told apart besides, for its row.
- */
-function measured(files: readonly DumpFile[], own: DumpFile, { onMeasure, onOwnFile }: TableBuildOptions) {
-  const total = files.reduce((sum, { expectedBytes }) => sum + (expectedBytes ?? 0), 0);
-  const come = new Map<string, number>();
-  return ({ fileName }: DumpFile): ReadOptions['onProgress'] => ({ downloaded, read, lines }) => {
-    if (fileName === own.fileName) onOwnFile?.(read, lines);
-    come.set(fileName, Math.max(downloaded, read));
-    onMeasure?.([...come.values()].reduce((sum, bytes) => sum + bytes, 0), total);
-  };
-}
-
-/** What the copies of the files read at once take in `dir` besides what a build cut short left there of its first edition. */
-async function copiesToCome({ files }: Edition, dir: string): Promise<number> {
-  const largest = Math.max(...files.map(({ expectedBytes }) => expectedBytes ?? 0));
-  const held = await Promise.all(files.map(({ fileName, expectedBytes }) => bytesHeld(join(dir, fileName), expectedBytes ?? 0)));
-  return Math.max(0, FILES_AT_ONCE * largest - held.reduce((sum, bytes) => sum + bytes, 0));
-}
-
-/** Refuse to start where a disk is too short for what is still to be written: the staging tables on the database's, the copies on their own. */
-async function checkRoom(first: Edition, { dumpsDir, onNote }: TableBuildOptions): Promise<void> {
-  const copies = dumpsDir ? [{ dir: dumpsDir, bytes: await copiesToCome(first, dumpsDir) }] : [];
-  const staging = Math.max(0, STAGING_BYTES - await stagedBytes());
-  for (const note of await assertRoomFor('Keeping the articles', staging, undefined, copies)) onNote?.(note);
-}
-
 /** Read one edition and keep it; `place` says which it is of those this build reads, since the time left on the panel is this edition's alone. */
 async function readEdition({ wiki, files, lookedFor }: Edition, place: string, own: DumpFile, totals: Totals, options: TableBuildOptions): Promise<string> {
   const had = await filesRead(files.map(({ fileName }) => fileName), lookedFor);
   const toRead = files.filter(({ fileName }) => !had.has(fileName));
   options.onPhase(`Reading the search index of ${wiki}, Wikipedia ${place}: ${toRead.length} of its ${files.length} files...`);
-  const measure = measured(toRead, own, options);
-  await inLanes(toRead, FILES_AT_ONCE, options.signal, async (file, signal) => {
-    const consumer = shapeChecked(fileConsumer(file.fileName, lookedFor), file, INDEX_SHAPE, { writesAsItReads: true });
-    const read = await readDump(file, consumer, { ...options, signal, onProgress: measure(file) });
-    totals.add(read, file.fileName === own.fileName);
-    if (options.dumpsDir) await removeCopies(options.dumpsDir, [file.fileName]);
-  });
+  await readFiles(toRead, { own, shape: INDEX_SHAPE, consumerOf: ({ fileName }) => fileConsumer(fileName, lookedFor), totals }, options);
   refuseThinEdition(wiki, await articlesFound(), lookedFor.length);
   options.onPhase(`Keeping the articles of ${wiki}...`);
   const { articles } = await swapWhenNoRunReads(options, () => keepEdition({ wiki, dumpDate: files[0].date, buildId: options.buildId, lookedFor }));
@@ -254,12 +185,10 @@ export async function buildArticles(own: DumpFile, options: TableBuildOptions): 
   const totals = new Totals();
   const said: string[] = [];
   const editions = await editionsToRead(own, options);
-  if (editions.length > 0) await checkRoom(editions[0], options);
+  if (editions.length > 0) await checkRoom('Keeping the articles', STAGING_BYTES - await staged.sizeOnDisk(), editions[0].files, options);
   for (const [at, edition] of editions.entries()) said.push(await readEdition(edition, `${at + 1} of ${editions.length}`, own, totals, options));
   return {
-    // The build's row records its own file, which a build before this one may have read, or no build had to.
-    ...(totals.own ?? { bytes: 0, lines: 0, checksumActual: null, ownUnread: true }),
-    summary: said.length === 0 ? 'nothing to read: every edition kept is recent enough' : `kept the articles found in ${said.join(', ')}, `
-      + `from ${totals.files} files, ${totals.lines.toLocaleString('en')} lines and ${totals.bytes.toLocaleString('en')} bytes`,
+    ...totals.ofOwnFile(),
+    summary: said.length === 0 ? 'nothing to read: every edition kept is recent enough' : `kept the articles found in ${said.join(', ')}, from ${totals.words()}`,
   };
 }
