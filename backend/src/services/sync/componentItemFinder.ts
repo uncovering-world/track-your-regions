@@ -29,7 +29,7 @@ import { listRef, parseWhcRef } from './unescoWikidata.js';
 import {
   admittedClasses, bestMatch, namesMoreThanTheTown, nearestM, numberedMatches, ofTheSitesKind, placeAsCandidate, standsAtTheComponent,
   BY_THE_TOWN_ALONE, NEAR_SAME_NAME_RADIUS_M, NEVER_BY_THE_CATALOGUE, NOT_BY_PLACE_NAME_ALONE, SAME_NAME_RADIUS_M,
-  type CandidateItem, type ComponentMatch, type ComponentPoint,
+  type CandidateItem, type ComponentMatch, type ComponentPoint, type SitePart,
 } from './componentItemMatching.js';
 import { labelsOf, type ItemLabels, type QueryHooks } from './componentItemQueries.js';
 import {
@@ -63,6 +63,7 @@ interface PointRow extends ComponentPoint {
   siteItems: string[];
   /** The component's World Heritage reference, whose property number says which site a part's own reference must name. */
   externalRef: string;
+  siteParts: readonly SiteComponent[];
 }
 
 export interface ComponentItemReport {
@@ -124,11 +125,13 @@ const STEP = {
 export const FINDER_STEPS = Object.keys(STEP).length;
 
 /**
- * The components no item records and no curator has claimed one for: the
- * records of World Heritage components (a part's in its site, or a site's of
- * its own list line, ADR-0200) that carry the list's reference and are asked
- * about (`componentRecordAskedSql`), each with the site's own World Heritage
- * membership (`$1` is its source), whose items the site's parts name. A
+ * The records of the World Heritage components the list still holds (a part's
+ * in its site, or a site's of its own list line, ADR-0200), each with the
+ * site's own World Heritage membership (`$1` is its source), whose items the
+ * site's parts name. `searched` marks the ones the pass asks about: they carry
+ * the list's reference, are asked about (`componentRecordAskedSql`), and have
+ * no item and no curator's claim on one. The rest are read for where they
+ * stand, which the nearest-part rule asks (#3232). A
  * component is matched by the list's name for it and placed where its place
  * stands, a site's own line where the list put it. Each says whether it stands
  * for its whole site (`stands_for_whole_site` in the schema): a site of one
@@ -144,7 +147,9 @@ const COMPONENT_RECORDS = `
          rec.external_id AS external_ref, m.wikidata_items,
          stands_for_whole_site(COALESCE(rec.reported_name, pl.name), rec.external_id, site.name, m.external_id,
            (SELECT count(*)::int FROM ${MEMBERSHIPS} s
-             WHERE s.whole_id = rec.whole_id AND ${componentRecordSql('s')} AND s.missing_since IS NULL)) AS whole_site
+             WHERE s.whole_id = rec.whole_id AND ${componentRecordSql('s')} AND s.missing_since IS NULL)) AS whole_site,
+         (${componentRecordAskedSql('rec', 'pl')} AND rec.external_id IS NOT NULL
+           AND rec.wikidata_items[1] IS NULL AND NOT ${claimedSql('rec', 'wikidata_items')}) AS searched
     FROM ${MEMBERSHIPS} rec
     JOIN experiences pl ON pl.id = rec.experience_id
     JOIN experiences site ON site.id = rec.whole_id
@@ -152,31 +157,49 @@ const COMPONENT_RECORDS = `
    CROSS JOIN LATERAL (SELECT CASE WHEN rec.whole_id = rec.experience_id
                                    THEN COALESCE(rec.reported_location, pl.location)
                                    ELSE COALESCE(pl.location, rec.reported_location) END AS location) at
-   WHERE ${componentRecordSql('rec')} AND ${componentRecordAskedSql('rec', 'pl')}
-     AND rec.external_id IS NOT NULL
-     AND rec.wikidata_items[1] IS NULL AND NOT ${claimedSql('rec', 'wikidata_items')}
-     AND m.source_id = $1`;
+   WHERE ${componentRecordSql('rec')} AND rec.missing_since IS NULL AND m.source_id = $1`;
+
+/** One component of a site as the pass reads it: where it stands, and the number an item may carry of it. */
+interface SiteComponent extends SitePart {
+  externalRef: string | null;
+}
 
 /**
- * The components to search, less the ones that stand for their whole site.
+ * The components to search, less the ones that stand for their whole site,
+ * each with every part of its site (`siteParts`), whatever the pass is
+ * narrowed to. A component that stands for the whole site is no part of it
+ * there: the pass offers it nothing, so an item near it is not its to take.
  * `clearedIds` are the records the pass answers for without searching them,
  * the whole-site ones, whose open proposals from an earlier pass are cleared
  * as `writeProposals` clears them, a candidate a curator took back kept.
  * A site's pass reads the components in it and the ones it answers for.
  */
-async function readRecords(siteId?: number, recordIds?: readonly number[]): Promise<{ points: PointRow[]; wholeSites: number; clearedIds: number[] }> {
+async function readRecords(
+  refused: ReadonlyMap<number, ReadonlySet<string>>, siteId?: number, recordIds?: readonly number[],
+): Promise<{ points: PointRow[]; wholeSites: number; clearedIds: number[] }> {
   const result = await pool.query<{
     id: number; name: string | null; lat: number | null; lon: number | null; approximate: boolean; experience_id: number;
-    answerer_id: number; external_ref: string; wikidata_items: string[] | null; whole_site: boolean;
+    answerer_id: number; external_ref: string | null; wikidata_items: string[] | null; whole_site: boolean; searched: boolean;
   }>(COMPONENT_RECORDS, [UNESCO_SOURCE_ID]);
-  const only = recordIds === undefined ? null : new Set(recordIds);
-  const rows = result.rows.filter(row =>
-    (siteId === undefined || row.experience_id === siteId || row.answerer_id === siteId) && (only === null || only.has(row.id)));
-  // A component with no coordinate at all has nowhere to be searched near.
-  const placed = rows.filter((row): row is typeof row & { lat: number; lon: number } => row.lat !== null && row.lon !== null);
-  const points: PointRow[] = placed.filter(row => !row.whole_site).map(row => ({
+  type Placed = (typeof result.rows)[number] & { lat: number; lon: number };
+  const isPart = (row: (typeof result.rows)[number]): row is Placed => !row.whole_site && row.lat !== null && row.lon !== null;
+  const partOf = (row: Placed): SiteComponent => ({
     recordId: row.id, name: row.name, lat: row.lat, lon: row.lon, approximate: row.approximate,
-    experienceId: row.experience_id, siteItems: row.wikidata_items ?? [], externalRef: row.external_ref,
+    externalRef: row.external_ref, refused: refused.get(row.id),
+  });
+  const partsOf = new Map<number, SiteComponent[]>();
+  for (const row of result.rows.filter(isPart)) {
+    const parts = partsOf.get(row.experience_id);
+    if (parts) parts.push(partOf(row)); else partsOf.set(row.experience_id, [partOf(row)]);
+  }
+  const only = recordIds === undefined ? null : new Set(recordIds);
+  const rows = result.rows.filter(row => row.searched
+    && (siteId === undefined || row.experience_id === siteId || row.answerer_id === siteId) && (only === null || only.has(row.id)));
+  // A component with no coordinate at all has nowhere to be searched near.
+  const points: PointRow[] = rows.filter(isPart).map(row => ({
+    recordId: row.id, name: row.name, lat: row.lat, lon: row.lon, approximate: row.approximate,
+    experienceId: row.experience_id, siteItems: row.wikidata_items ?? [], externalRef: row.external_ref!,
+    siteParts: partsOf.get(row.experience_id)!,
   }));
   const wholeSiteIds = rows.filter(row => row.whole_site).map(row => row.id);
   return { points, wholeSites: wholeSiteIds.length, clearedIds: wholeSiteIds };
@@ -320,6 +343,29 @@ function onePerItem(matches: ComponentMatch[]): ComponentMatch[] {
       || (match.similarity === held.similarity && match.distanceM < held.distanceM)) best.set(match.item, match);
   }
   return [...best.values()];
+}
+
+/**
+ * What the near query leaves out for its World Heritage number and may still
+ * be a point's: the items numbered as another part of its site under another
+ * inscription (#3232), less the point's own, which the numbered door offers.
+ * An extension moves the numbers, so the tower of San Salvador in Teruel is
+ * `378-002`, San Pedro's number on the list today, and stands 16 m from the
+ * Salvador part. `keep` leaves the ones free and close enough to a point.
+ */
+function numberedForSiblings(
+  points: readonly PointRow[], byKey: ReadonlyMap<string, CandidateItem[]>, keep: (point: PointRow, items: CandidateItem[]) => CandidateItem[],
+): Map<number, CandidateItem[]> {
+  const bySite = new Map<number, CandidateItem[]>();
+  for (const { experienceId, siteParts } of points) {
+    if (bySite.has(experienceId)) continue;
+    const items = siteParts.flatMap(part => (part.externalRef === null ? [] : numberedFor({ externalRef: part.externalRef }, byKey)));
+    bySite.set(experienceId, [...new Set(items)]);
+  }
+  return new Map(points.map(point => {
+    const own = new Set(numberedFor(point, byKey));
+    return [point.recordId, keep(point, bySite.get(point.experienceId)!.filter(c => !own.has(c)))];
+  }));
 }
 
 /**
@@ -552,7 +598,8 @@ export async function findComponentItems(options: FinderOptions): Promise<{ repo
   let queries = 0;
   const counted: QueryHooks = { ...hooks, onQuery: () => { queries += 1; hooks.onQuery?.(); } };
 
-  const [{ points, wholeSites, clearedIds }, resolved, refused] = await Promise.all([readRecords(options.siteId, options.recordIds), readResolved(), readRefused()]);
+  const [resolved, refused] = await Promise.all([readResolved(), readRefused()]);
+  const { points, wholeSites, clearedIds } = await readRecords(refused, options.siteId, options.recordIds);
   const taken = new Set([...resolved.values()].flat());
   const labels = new Map<string, ItemLabels>();
   /** The candidates of one point that are free and close enough to be read. */
@@ -586,8 +633,13 @@ export async function findComponentItems(options: FinderOptions): Promise<{ repo
     if (match) matches.push(match); else unmatched.push(point);
   }
 
-  onStep?.(STEP.classes, `Reading the classes of ${taken.size} resolved components`, taken.size);
-  const { bySite, catalogue } = learnClasses(resolved, await classesOfItems([...taken], counted));
+  const byKey = byComponentKey(numbers);
+  const siblingsOf = numberedForSiblings(unmatched, byKey, (point, items) =>
+    reachable(point, items.filter(c => !aloneStatesTheNumber(c, point, carriers)), NEAR_SAME_NAME_RADIUS_M));
+  const classed = [...new Set([...taken, ...[...siblingsOf.values()].flat().map(c => c.item)])];
+  onStep?.(STEP.classes, `Reading the classes of ${classed.length} resolved components and items numbered as another part`, classed.length);
+  const classes = await classesOfItems(classed, counted);
+  const { bySite, catalogue } = learnClasses(resolved, classes);
   // Two questions of the same classes, so the step counts both.
   onStep?.(STEP.catalogueKinds,
     `Telling the settlement kinds, hotels and stations among the ${catalogue.size} classes of the resolved components`, 2 * catalogue.size);
@@ -600,6 +652,10 @@ export async function findComponentItems(options: FinderOptions): Promise<{ repo
     [p.recordId, admittedClasses(bySite.get(p.experienceId) ?? new Set(), catalogue, catalogueKinds, neverByTheCatalogue)]));
   const nearOf = await searchNear(unmatched, admitted, counted, onStep, (point, items) =>
     reachable(point, items.filter(c => (c.classes ?? []).some(k => admitted.get(point.recordId)!.has(k))), NEAR_SAME_NAME_RADIUS_M));
+  for (const [recordId, items] of siblingsOf) {
+    nearOf.get(recordId)!.push(...items.map(c => ({ ...c, classes: classes.get(c.item) ?? [] }))
+      .filter(c => c.classes.some(k => admitted.get(recordId)!.has(k))));
+  }
   const { settled, settlementKinds, museums, byTownAlone } = await settlementsNear(nearOf, admitted, counted, onStep);
   await readLabels(STEP.nearNames, nearOf.values());
   let settlements = 0;
@@ -620,7 +676,6 @@ export async function findComponentItems(options: FinderOptions): Promise<{ repo
 
   // The third door, beside the others' answers rather than instead of them (#1394):
   // the items that carry a component's number under another inscription.
-  const byKey = byComponentKey(numbers);
   const numberedOf = new Map(points.map(p => [p.recordId, reachable(p, numberedFor(p, byKey), SAME_NAME_RADIUS_M)]));
   await readLabels(STEP.numberedNames, numberedOf.values());
   for (const point of points) {

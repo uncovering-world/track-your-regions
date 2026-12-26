@@ -4414,8 +4414,8 @@ path needs.
     their Wedding Tower 78 m off). Never the one item that states the component's own number
     (`aloneStatesTheNumber`): the run gives a component that item, and one left without it does not
     believe the number (ADR-0298) or had the item refused (ADR-0301), so neither the exact rule nor Jev's reading can bring it back.
-    No other rule offers it either: *near* leaves out every item with a World Heritage reference,
-    and *numbered* every item that states this very number.
+    No other rule offers it either: *near* leaves out every item with a World Heritage reference
+    but one numbered as another part of the site, and *numbered* every item that states this very number.
     Where several items state the number the run chooses none, and each stays a candidate;
   - **near, of the site's kind** (`near`) — an item within 500 m with a similar name, of a class
     (P31) the site's resolved components are of, or for a site with none resolved, of a class the
@@ -4531,6 +4531,48 @@ path needs.
       Porta Praetoria in Regensburg.
     - **Kept:** Castra Batava for Passau's fort, and the castra of Gresia, Potaissa and
       Cumidava.
+
+  **An item is asked of the part of the site it stands nearest to** (#3232, `isNearerPartsItem`),
+  under each of the four rules, unless its name ties it to a farther part. Castrum Tibiscum was
+  offered to *Iaz Tibiscum Dâmb*, 1,989 m off and the farthest of four Tibiscum parts, because the
+  shortest name scored highest. The nearer parts are read from the whole site, whatever the pass is
+  narrowed to: every component the list still gives and that stands somewhere, with an item or
+  without, less one that stands for its whole site. A name ties an item to the farther part
+  (`tiedPast`), over every nearer one:
+  - where it is that part's very name and not the nearer one's: the Fortlet of São Pedro, nearer to
+    São Domingos, or Nonaka Kofun, nearer to Hazamiyama;
+  - where it is more alike by `NAME_TIE_MARGIN` (0.13): "Kastell Wallsee" for *Wallsee – Kastell*
+    beside *Wallsee – Kleinkastell*, the salt mine of Wieliczka beside its castle;
+  - where it holds a place name of the farther part's, past its town, that the nearer one's name
+    does not: Castra Arcidava for *Vărădia - Arcidava / Pustă* beside *Vărădia - Chilii*.
+
+  A name that fits both alike goes to the nearer, and an item as near to two parts stays with both,
+  as parts sharing one point do. The margin is needed because a smaller lead is the length of the
+  names: 0.42 against 0.36 for Tibiscum, whose parts share its one word with the item. It is the
+  middle of a gap, between Jambulinga temple's lead of 0.105 for the Jaina Temple, which it is not,
+  and Okama-ike Pond's of 0.152 for *Oshino Hakkai (Okamaike Pond)*, which it is. A nearer part that
+  has an item of its own still counts, and the candidate is then offered to neither: Straubing's
+  listed monument beside the Ostkastell is not thereby the fort at St. Peter. A nearer part the
+  item was refused for does not count, so a refusal passes the question to the next nearest.
+  An item that carries another part's number under another inscription is a near candidate too,
+  where it is of the site's kind (`numberedForSiblings`), though *near* leaves out every other item
+  with a World Heritage reference: an extension moves the numbers, and the tower of San Salvador in
+  Teruel carries San Pedro's (`378-002`) and stands 16 m from *Torre de la iglesia del Salvador*
+  (`378ter-004`).
+
+  Measured on 2026-12-26 over the 3,581 resolved components the part rule finds, 128 have a part
+  nearer to their item and the exception keeps 117 of them. Of the 176 open proposals with a
+  coordinate, 9 had a nearer part: 5 moved to it, 2 went, and 2 stayed by their names, Trajan's Arch in Mérida and,
+  wrongly, the Roman thermae of Lugo for its walls, on the word "Roman" (0.34 against 0.11 for the
+  cathedral). Asking a similarity of 0.35 of a tie would drop the thermae and four more of the true
+  pairs. All 449 accepted answers are still offered.
+
+  The search radius is not bounded by how close a site's parts stand. Over the 3,994 components
+  resolved within 2 km of their item, the distance to the item, as a share of the distance to the
+  nearest other part, is 0.009 at the median, 0.10 at the 75th percentile and 1.25 at the 90th. Of
+  the 3,570 true pairs the part rule finds and this rule keeps, a bound at half that distance would lose 348 and one
+  at the whole of it 259, while it would drop 16 or 10 open proposals, right ones such as Kåfjord
+  among them.
 
   **A candidate's national register code** (#1340, `componentItemRegisters.ts`) is read off the
   proposed items only, from the subset (`registerCodesOf`), for the
