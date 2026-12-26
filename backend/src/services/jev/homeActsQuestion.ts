@@ -17,12 +17,12 @@
  *
  * Any change of a question, of the years offered, of how the text is sent or of
  * `ACT_COUNTS_AT` moves `HOME_ACTS_QUESTION_VERSION`, and every pair is asked
- * again. `NAMESAKE_AT` is laid over the kept answer, so moving it asks nothing.
+ * again. `NAMESAKE_AT` and `LIKELY_ACT_AT` are laid over the kept answer, so moving one asks nothing.
  * Of the article only the years it writes are offered as options.
  */
 
-import type { LifeAct } from '@tyr/shared/commemorates';
-import { actsOf, NO_YEAR, yearsWritten, yesOrNo, type ActsAsk, type ActsReading } from './actsQuestion.js';
+import { LIFE_ACTS, type LifeAct } from '@tyr/shared/commemorates';
+import { actsOf, NO_YEAR, yearsOf, yearsWritten, yesOrNo, type ActsAsk, type ActsReading } from './actsQuestion.js';
 import type { ReadArticle } from './homeQuestion.js';
 import type { JevChoiceAsked, JevChoiceOutcome } from './jevClient.js';
 
@@ -31,6 +31,15 @@ export const HOME_ACTS_QUESTION_VERSION = 2;
 
 /** How sure the answer has to be that the text speaks of somebody else to take the place from the person. */
 export const NAMESAKE_AT = 0.6;
+
+/**
+ * How likely an act has to be to stand where the text says none of them surely
+ * enough: an article already read as saying that the place was part of the
+ * person's life has them doing something there, and "the former residence of"
+ * is a likely `lived` that is not a sure one. Read against 264 people of the
+ * trial run of 2026-12-25 whom no act was said of.
+ */
+export const LIKELY_ACT_AT = 0.4;
 
 const INTRO = 'This is the text of an encyclopedia article about a house, a museum or a site. The place is that very building or site. Read it in its own language. ';
 
@@ -107,14 +116,32 @@ export function homeActsQuestion(name: string, who: string | null, { place, text
 /** What an article says a person did at the house, and whether it means somebody else of their name: null where that was not asked. */
 export interface HomeActsReading extends ActsReading {
   namesake: boolean | null;
+  /** Whether the act is only the likeliest (`LIKELY_ACT_AT`), none being said surely enough. */
+  likely: boolean;
 }
 
 /** Whether the answer to `WHOM` says the text means somebody else, surely enough. */
 export const namesakeOf = (answer: JevChoiceOutcome | null | undefined): boolean | null =>
   (!answer || 'refused' in answer ? null : answer.choice === 'another' && answer.confidence >= NAMESAKE_AT);
 
-/** The reading of the answers to `questions`, or null where any is missing or was refused: none of them is a no. */
-export function homeActsOf(questions: ActsAsk['questions'], answers: Readonly<Record<string, JevChoiceOutcome>>): HomeActsReading | null {
-  const acts = actsOf(questions, answers);
-  return acts && { ...acts, namesake: namesakeOf(answers[WHOM]) };
+/** The likeliest of the acts by their answers, where it is likely enough; none where it is not. */
+function likelyAct(answers: Readonly<Record<string, JevChoiceOutcome>>): LifeAct[] {
+  const said = LIFE_ACTS.map((act) => {
+    const answer = answers[act];
+    return { act, yes: !answer || 'refused' in answer ? 0 : answer.probabilities.yes ?? 0 };
+  });
+  const best = said.reduce((one, other) => (other.yes > one.yes ? other : one));
+  return best.yes >= LIKELY_ACT_AT ? [best.act] : [];
+}
+
+/**
+ * The reading of the answers to `questions`, known by their keys, or null where any is missing
+ * or was refused: none of them is a no. A kept row's answers are read by it again.
+ */
+export function homeActsOf(questions: Readonly<Record<string, unknown>>, answers: Readonly<Record<string, JevChoiceOutcome>>): HomeActsReading | null {
+  const sure = actsOf(questions, answers);
+  if (!sure) return null;
+  const likely = sure.acts.length === 0 ? likelyAct(answers) : [];
+  const acts = [...sure.acts, ...likely];
+  return { ...sure, acts, likely: likely.length > 0, ...yearsOf(acts, sure.fromYear, sure.untilYear), namesake: namesakeOf(answers[WHOM]) };
 }

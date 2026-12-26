@@ -266,8 +266,10 @@ CREATE TABLE IF NOT EXISTS workbench.life_home_act_readings (
     -- the version of the questions asked (HOME_ACTS_QUESTION_VERSION in services/jev/homeActsQuestion.ts)
     question      smallint NOT NULL CONSTRAINT life_home_act_readings_question_check CHECK (question > 0),
     model         varchar(40) NOT NULL,
-    -- the acts answered yes surely enough, in the order of a life, and empty where none was; NULL for
-    -- an ask with an answer the client refused
+    -- the acts as the answers were read when they came: those answered yes surely enough, in the order of
+    -- a life, else the likeliest (LIKELY_ACT_AT), and empty where that was not likely either; NULL for an
+    -- ask with an answer the client refused. A run reads the acts from the answers, and of this only
+    -- whether it is NULL
     acts          varchar(8)[]
         CONSTRAINT life_home_act_readings_acts_check CHECK (acts <@ ARRAY['born', 'lived', 'studied', 'worked', 'died']::varchar[]),
     -- the years they were first and last there, each NULL where none was picked surely enough
