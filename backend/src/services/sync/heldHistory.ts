@@ -14,27 +14,24 @@
  * membership former (`listing_derives_membership()`).
  */
 
-import { pool } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
-import { heritageOf } from '../../db/heritageWriter.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
 import type { ChangeSetResult } from './changeSet.js';
 import { GATE, PLACE_HELD } from './experienceUpsert.js';
 import { withFiled } from './gate.js';
-import { decideHeritage, UNESCO_SOURCE_ID, writeHeritage, type HeritageReading } from './heritageWrites.js';
+import { UNESCO_SOURCE_ID, writeHeritage, type HeritageReading } from './heritageWrites.js';
+import { inRunTransaction } from './runTransaction.js';
 
 /** The held record a history is written onto. */
 export interface HeldRecord { recordId: number; experienceId: number }
 
 const NOTHING_ELSE: ChangeSetResult = { changeType: 'unchanged', changedFields: [], significance: null, curatedConflicts: [], heldFields: [] };
 
-/** Write a held former site's history, or in a preview only decide it, and answer the change set it files. */
+/** Write a held former site's history, or on a dry run write it and take it back (`inRunTransaction`), and answer the change set it files. */
 export async function writeHeldHistory(
   record: HeldRecord, reading: HeritageReading, options: { dryRun?: boolean } = {},
 ): Promise<{ experienceId: number; name: string; changeSet: ChangeSetResult }> {
-  const client = await pool.connect();
-  try {
-    await client.query('BEGIN');
+  return inRunTransaction(options.dryRun ?? false, async (client) => {
     const locked = await lockExperience<{ id: number; name: string }>(client, record.experienceId, 'id, name');
     // The hold as the upsert reads it, off the place as `e` and the run's own membership as `sm`.
     const gate = (await client.query<{ gated: boolean; held: boolean; claimed: string[] | null }>(
@@ -44,16 +41,9 @@ export async function writeHeldHistory(
       [UNESCO_SOURCE_ID, record.experienceId, record.recordId],
     )).rows[0];
     if (!locked || !gate) throw new Error(`The held record ${record.recordId} is not on place ${record.experienceId}`);
-    const asked = { gated: gate.gated, held: gate.held, claimed: gate.claimed ?? [] };
-    const decision = options.dryRun
-      ? decideHeritage(await heritageOf(client, record.recordId), reading, asked)
-      : await writeHeritage(client, locked.lock, record.recordId, reading, asked);
-    await client.query(options.dryRun ? 'ROLLBACK' : 'COMMIT');
+    const decision = await writeHeritage(client, locked.lock, record.recordId, reading, {
+      gated: gate.gated, held: gate.held, claimed: gate.claimed ?? [],
+    });
     return { experienceId: record.experienceId, name: locked.row.name, changeSet: withFiled(NOTHING_ELSE, decision) };
-  } catch (error) {
-    await client.query('ROLLBACK');
-    throw error;
-  } finally {
-    client.release();
-  }
+  });
 }
