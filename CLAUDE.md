@@ -12,6 +12,18 @@ Judge every change — triage, design, review, data checks — from three chairs
 
 The first two are habits of any good repo; the third is this project's own: the data has real-world semantics, and technical correctness that misdescribes the world is still a bug.
 
+## Writing to a Person
+
+Whoever reads your message in the chat has not followed the work. They come to it from something else, often hours later, and may never have seen the issue you are on. So in every message, not only in reports:
+
+- **Start from the product**: what a visitor, a curator or an admin will see or be able to do, on one real place or screen. How it works inside comes only where a decision hangs on it, or when they ask.
+- **Use ordinary words.** Not a name made up during the work, a table, a function, a gate, a status code or a skill's own term. Where such a word cannot be avoided, say in the same sentence what it is.
+- **A number is not a name.** Say "the fix for the angular coastlines (#3630)", never "#3630" alone; the same goes for an ADR, a pull request, a commit or a run.
+- **Let each message stand on its own.** Do not lean on a word or a list from an earlier one.
+- **Keep it short**: the result first, then what you need from them, which is one question with your own answer to it. Say so when you need nothing.
+
+This is about the chat with a person. Messages between sessions, issues, commits and documents are exact and carry their numbers. How a decision is put to the maintainer: `docs/tech/work-tracking.md` § How it is explained.
+
 ## Commands
 
 ```bash

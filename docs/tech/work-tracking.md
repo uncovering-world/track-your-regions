@@ -41,10 +41,9 @@ The maintainer goes through the list whenever it suits (`/agentic-ready sync`). 
 
 ### How it is explained
 
-The maintainer reads a message, not a document. Whatever the case, the session writes it in the chat:
+The maintainer reads a message, not a document. Whatever the case, the session writes it in the chat, in the words `CLAUDE.md` § Writing to a Person asks for:
 
 - **In the session's language**: the one the agent is set to (`language` in Claude Code's settings), or, with none set, the one the maintainer writes in. Everything that goes into the repository or onto GitHub stays English.
-- **In the ordinary words of people who make software**, as one would tell a colleague at the next desk. An issue, an ADR, a rule or a commit is named by what it says, with its number as a link after it at most. No internal names, no gate names, no abbreviations the project made up.
 - **About ten lines**, in this order:
   1. what changes for the person who uses it, on one real case;
   2. how to look at it: the screen to open, what to click and what should be there, or a picture; for a change with no screen, what will go differently from now on;
