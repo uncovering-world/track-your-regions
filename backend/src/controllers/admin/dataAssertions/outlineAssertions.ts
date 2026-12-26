@@ -46,11 +46,11 @@ const latLonSql = (point: string) =>
 /**
  * A source's outline of a place lying more than a kilometre from its point.
  *
- * Such an outline is another object of the same name, which the source matched
- * by its item: the Pergamon Altar stands in Berlin and Archaeology's outline
- * was the ancient city's in Izmir, 1,827 km away; Trelleborg's was the Swedish
- * town's, 119 km from the Danish fortress. It places nothing and does not
- * take the place's coordinate (`outline_reaches_place()`, ADR-0207, ADR-0218
+ * One of the two is wrong, and a row does not say which. Most often it is the
+ * point: Ayla's stands at a border crossing, 4.4 km from the ruins. Else the
+ * outline is one piece of a serial or long place, or another object the source
+ * matched by the item, as the ancient city in Izmir was for the Pergamon Altar
+ * in Berlin. The outline places nothing and does not take the place's coordinate (`outline_reaches_place()`, ADR-0207, ADR-0218
  * decision 6), but the place still draws it while it is the one shown. The
  * point is the place's coordinate, else the one it would take back
  * (`place_reference_point()`).
@@ -61,9 +61,9 @@ const outlineAwayFromItsPlace: CatalogueAssertion = {
   title: 'A place whose outline lies away from its point',
   kind: 'invariant',
   meaning:
-    'An outline a source gives this place lies more than 1 km from its point, most likely around another place '
-    + 'of the same name. It does not decide where the place is listed, but the map draws it while the place '
-    + 'shows it. A developer looks at how the source matched it.',
+    'An outline a source gives this place lies more than 1 km from its point, and most often the point is the '
+    + 'wrong one. The map draws the outline while the place shows it, though it does not decide where the place is '
+    + 'listed. A developer looks at which of the two is wrong.',
   sql: `SELECT e.id AS experience_id,
                e.name AS experience_name,
                s.name AS source_name,
@@ -146,8 +146,8 @@ const lineAwayFromItsPlace: CatalogueAssertion = {
  * the area the property was inscribed with (`record_heritage_inscriptions.area_ha`),
  * the one the site shows or not.
  *
- * The outline is then most likely the buffer zone, or a park the property lies
- * in: on the development catalogue Archaeology's outline of Mount Carmel held
+ * The outline is then most likely a protected area, an island or the grounds the
+ * property lies in: on the development catalogue Archaeology's outline of Mount Carmel held
  * 36.6 times its inscribed caves, Bet She'arim's 6.2 times, while the area
  * OpenStreetMap tags with Mount Carmel's number is the caves' 1.6 ha. A buffer
  * zone is never a place's outline (ADR-0218 decision 6), and no source gives
@@ -162,8 +162,8 @@ const outlineOverTheInscribedArea: CatalogueAssertion = {
   title: 'A World Heritage site with an outline far larger than the property',
   kind: 'invariant',
   meaning:
-    'An outline a source gives this site covers over three times its inscribed area: most likely the buffer zone '
-    + 'or a park around it. The site stays a pin under it, and its open card draws it far larger than it is. A '
+    'An outline a source gives this site covers over three times its inscribed area: likely a protected area, '
+    + 'an island or its grounds. The site stays a pin under it, and its open card draws it far larger than it is. A '
     + 'developer looks at the object it was read from.',
   sql: `SELECT e.id AS experience_id,
                e.name AS experience_name,

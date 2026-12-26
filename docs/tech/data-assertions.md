@@ -250,11 +250,20 @@ outline of a place that lies more than 1 km from its point, the one the place
 shows or not (`record_geometries`, ADR-0232 decision 2; `outline_reaches_place()`,
 the test placement asks before an outline places anything). The point is the
 place's coordinate, else the one it would take back (`place_reference_point()`).
-Such an outline is another object of the same name, which the source matched by
-its item: the Pergamon Altar's Archaeology outline was the ancient city's in
-Izmir, Trelleborg's the Swedish town's. It places nothing, but it is drawn
-around a place it is not while it is the one shown. 100 on the development
-catalogue on 2026-11-15, before the outlines moved onto their records.
+It places nothing, but it is drawn while it is the one shown. A row says that
+one of the two is wrong, not which. Read by cause on the development catalogue
+on 2026-12-26 (#2765), 85 rows on 83 places:
+
+| What is wrong | Rows | For example |
+|---|---:|---|
+| The point, wrong or rounded at its source; the object is the whole site | 46 | Ayla's stands at the border crossing, 4.4 km from the ruins; UNESCO's of Lalibela is 24 km off |
+| The point; the monument was moved since | 1 | Gerf Hussein's temple, carried away from Lake Nasser |
+| The outline: one piece of a serial or long place | 31 | a tower of the Limes Tripolitanus; Sossusvlei for the Namib Sand Sea |
+| The outline: another object under the place's item | 3 | a temple of Metaponto for the Tavole Palatine |
+| Not settled | 4 | Tigranocerta, whose site is disputed |
+
+The first two lines are a defect of their own, 45 places pinned beside where
+they stand (#3666).
 
 `line-away-from-its-place` (`outlineAssertions.ts`) is its sibling for lines,
 and a number to watch. It lists every source's line of a place, shown or not,
@@ -289,7 +298,7 @@ Cedar Covered Bridge's 38 m line 122 m away. The statement takes under a second.
 source's outline of a World Heritage site, shown or not, that covers more than
 three times the area the property was inscribed with
 (`record_heritage_inscriptions.area_ha`, `outline_over_the_property()`): the outline
-is then most likely the buffer zone or a park around the property, which is
+is then most likely a protected area, an island or the grounds around the property, which is
 never a place's outline (ADR-0218 decision 6), and the same function keeps it
 from making the site an area (ADR-0239). On the development catalogue
 Archaeology's outline of Mount Carmel held 36.6 times its inscribed caves,
@@ -297,6 +306,14 @@ Bet She'arim's 6.2 times and Copan's 4.1 times: 3 of the 94 sites with an
 outline then; the area OpenStreetMap tags with Mount Carmel's number is the
 caves' 1.6 ha, which the site shows once the layer is read. A developer looks at
 the object the outline was read from; no source gives a buffer zone apart yet.
+
+Read by cause on 2026-12-26 (#2765), 21 rows, and none is the check's own fault:
+14 are a protected area or an island larger than what was inscribed (Nahanni,
+Simien, Anticosti), 4 the grounds or the town around a small property (Lumbini,
+the Fagus Factory), 3 Archaeology's match of the park around the site (Mount
+Carmel, Bet She'arim, Copan). OpenStreetMap maps no smaller object for the
+property, or tags the larger one with its number, so a row leaves only as the
+map there changes.
 
 `outline-under-the-inscribed-area` (`outlineAssertions.ts`) is its mirror and a
 number to watch. It lists every source's outline of a World Heritage site, shown
