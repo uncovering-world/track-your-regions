@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: goa-island-lighthouse
+ids: {wikidata: Q5848453}
+statements:
+  name: Goa Island Lighthouse
+  alias: [Farol da Ilha de Goa]
+  shape: point
+  location: {lat: -15.05264, lon: 40.78642}
+  placed_in: Mozambique > Nampula Province > Island of Mozambique
+  within: {value: goa-island, source: "https://www.got2globe.com/editorial/ilha-de-goa-farol-mocambique/", note: "by the island's eastern shore"}
+  stood: {from: "1876", source: "https://www.ibiblio.org/lighthouse/resources/moz/Goa.htm"}
+  construction:
+    - {until: "1876", source: "https://www.ibiblio.org/lighthouse/resources/moz/Goa.htm", note: "the square tower as first built"}
+    - {from: "1923", until: "1923", source: "https://www.ibiblio.org/lighthouse/resources/moz/Goa.htm", note: "raised by 12 m to 31 m, with a new lantern and lens"}
+  use: {value: lighthouse, from: "1876", source: "https://es.wikipedia.org/wiki/Faro_de_Isla_de_Goa"}
+  access: {value: open, source: "https://www.goworldtravel.com/ilha-mozambique/", note: "by boat to the island, then up the stairs; the writer of this page of 2 April 2026 climbed it. No page read gives hours or a charge"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Faro_de_Isla_de_Goa"
+  picture: {value: "Farol Ilha de Goa 2010.jpg", note: "in December 2010"}
+kinds:
+  lighthouses: {}
+  viewpoints: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q5848453"
+  - "https://es.wikipedia.org/wiki/Faro_de_Isla_de_Goa"
+  - "https://fr.wikipedia.org/wiki/Phare_de_l'île_de_Goa"
+  - "https://en.wikipedia.org/wiki/Goa_Island"
+  - "https://fr.wikipedia.org/wiki/Goa_(Mozambique)"
+  - "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"
+  - "https://www.ibiblio.org/lighthouse/mozn.htm"
+  - "https://www.ibiblio.org/lighthouse/resources/moz/Goa.htm"
+  - "https://www.got2globe.com/editorial/ilha-de-goa-farol-mocambique/"
+  - "https://www.goworldtravel.com/ilha-mozambique/"
+  - "https://mocambiqueeporai.blogspot.com/2016/03/e-finalmente-ilha-de-mocambique.html"
+  - "https://theworld.org/stories/2017/03/10/beads-tell-mozambican-islands-history"
+unmodelled: []
+notes: |
+  A square brick tower with red and white bands that rises from the middle of the keeper's one-storey house, at the
+  mouth of Mossuril Bay. It was put up to guide ships to the Island of Mozambique, then the capital of the colony. The
+  lighthouse directory calls it the oldest that survives in the country and the oldest example of a square form later
+  common in Zanzibar and on the coast of German East Africa. The French article calls it a national monument.
+  The old lantern is out of use and the light is shown from a short mast on top: two white flashes every 12 seconds, by the directory.
+  At first it was a fixed white light; in 1923 it became four flashes every 10 seconds. The tower was mended in 1994, when the bands were painted, by the Spanish
+  and French articles.
+  From the top one sees miles of the coast and many islands, by the writer of 2026. In 2022 the windows of the stairs
+  had lost their glass. A reporter, whose page bears both 2010 and 2017, found weather charts of the 1800s lying on the old desk, one of 9 September 1824, before the tower was built.
+  The pages differ. Wikivoyage and a blog of 2016 have it built in 1870. The height is 30 m in the Spanish and French
+  articles, 31 m in the directory and the English article on the island. The articles on the island and the
+  magazine of 2022 say the tower was 12 m high before 1923; the directory and the articles on the lighthouse say that 12 m were added then.
+  A second light, a white open framework of 14 m on the beach in the north, makes a pair with it to guide departing ships.

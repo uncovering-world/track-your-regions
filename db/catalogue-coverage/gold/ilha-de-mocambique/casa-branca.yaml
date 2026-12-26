@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-branca
+ids: {osm: node/4457524292}
+statements:
+  name: Casa Branca
+  shape: point
+  location: {value: {lat: -15.03349, lon: 40.73713}, source: "https://www.openstreetmap.org/node/4457524292"}
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"}
+  within: {value: stone-town, source: "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"}
+  stood: {source: "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique", note: "a house 300 years old, by the guide; no page read gives a year"}
+  use: {value: guesthouse, source: "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique", note: "no page read says since when; it was one by April 2005, the date of the magazine text that Visão put on its site in 2009"}
+  visible: something
+  address: "Rua dos Combatentes, Stone Town"
+  picture: {rule: "The house, with the statue of Camões in front of it", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://www.openstreetmap.org/node/4457524292"
+  - "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"
+  - "https://pt.wikivoyage.org/wiki/Ilha_de_Moçambique"
+  - "https://visao.pt/viagens/2009-08-07-ilha-de-mocambiquef524861/"
+  - "https://descendencias.pt/uma-ilha-com-nome-de-pais/"
+  - "https://www.madbookings.com/mozambique/holiday/ilha-de-mocambique.htm"
+unmodelled: []
+notes: |
+  A guesthouse on the eastern shore, opposite the statue of Camões, with three rooms, each with a bathroom. Some have
+  a fine view, by Wikivoyage, which says to book ahead; it gives 508 to 634 meticais (MZN) with breakfast, a price with no date.
+  From here a paved way along the shore leads north to the fort.
+  Whether it is open in December 2026 is not known; no page of 2025 or 2026 on it was found.

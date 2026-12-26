@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: escondidinho
+ids: {osm: node/3343958684}
+statements:
+  name: O Escondidinho
+  alias: [Hotel Escondidinho, Restaurante Íris]
+  shape: point
+  location: {value: {lat: -15.03459, lon: 40.73498}, source: "https://www.openstreetmap.org/node/3343958684"}
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"}
+  within: {value: stone-town, source: "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"}
+  stood: {from: "18XX", source: "https://portfoliocollection.com/accommodation/mozambique/ilha-de-mozambique/o-escondidinho/"}
+  use:
+    - {value: guesthouse, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/", note: "no page read says since when; it was one by April 2005, the date of the magazine text that Visão put on its site in 2009"}
+    - {value: restaurant, source: "https://tangyocean.com/ilha-de-mocambique-mozambique/"}
+  access: {value: open, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/", note: "among the guesthouses named by this guide, checked on 30 November 2026, at about 60-130 US dollars a night"}
+  visible: something
+  address: "Praça das Amoreiras, Stone Town"
+  picture: {rule: "The courtyard of the house with its swimming pool", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://www.openstreetmap.org/node/3343958684"
+  - "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"
+  - "https://pt.wikivoyage.org/wiki/Ilha_de_Moçambique"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://tangyocean.com/ilha-de-mocambique-mozambique/"
+  - "https://portfoliocollection.com/accommodation/mozambique/ilha-de-mozambique/o-escondidinho/"
+  - "https://mocambiqueeporai.blogspot.com/2016/03/e-finalmente-ilha-de-mocambique.html"
+  - "https://mocambiqueeporai.blogspot.com/2018/01/ilha-de-mocambique-ilha-onde-todos-os.html"
+  - "https://visao.pt/viagens/2009-08-07-ilha-de-mocambiquef524861/"
+  - "https://johnnyafrica.com/ilha-de-mozambique/"
+  - "https://www.gov.uk/foreign-travel-advice/mozambique/regional-risks"
+unmodelled: []
+notes: |
+  A small hotel in a restored house of two storeys near the naval office, with high ceilings and wooden
+  furniture, and a pool in the courtyard behind. The pages count nine double rooms and a family room, or ten rooms in all; some share a bathroom, so
+  ask when you book.
+  Its restaurant serves lobster, prawns or mixed seafood on a skewer, and a matapa at 700 meticais (MZN) by a guide changed in May 2026.
+  A blog of 2018 finds it worth going to for dinner even if you stay elsewhere.
+  In March 2016 a double room with breakfast cost from 2,050 to 4,500 meticais.

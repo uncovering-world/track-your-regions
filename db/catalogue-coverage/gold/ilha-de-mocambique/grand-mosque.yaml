@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grand-mosque
+ids: {wikidata: Q91684251}
+statements:
+  name: Grand Mosque of the Island of Mozambique
+  alias: [Mesquita Grande]
+  shape: point
+  location: {lat: -15.03794, lon: 40.729854}
+  placed_in: Mozambique > Nampula Province > Island of Mozambique
+  within: {value: island-of-mozambique, source: "https://www.got2globe.com/editorial/ilha-de-mocambique-ali-musa-bin-bique/"}
+  address: Rua da Solidariedade
+  stood: true
+  visible: something
+  picture: {value: "Mosque Mozambique Island.jpg", note: "in October 2007"}
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://www.wikidata.org/wiki/Q91684251"
+  - "https://www.got2globe.com/editorial/ilha-de-mocambique-ali-musa-bin-bique/"
+  - "https://www.madbookings.com/mozambique/holiday/ilha-de-mocambique.htm"
+  - "https://mocambiqueeporai.blogspot.com/2016/03/e-finalmente-ilha-de-mocambique.html"
+  - "https://mad-traveller.com/locations/island-of-mozambique/"
+  - "https://www.mozambiquetravel.com/blog/travel-guide-to-ilha-de-mozambique-2"
+  - "https://www.oclarim.com.mo/todas/memorias-e-fortalezas-no-leste-de-africa-parte-5/"
+unmodelled: []
+notes: |
+  The largest mosque of an island most of whose people are Muslims: green and white, with a minaret, by the market on the western shore road.
+  No page read dates it surely: a guide of about 2000 says "a century ago", and a travel firm's page, changed in September 2026, tells of a mosque of the 19th century without its name.
+  Whether visitors may enter, in December 2026, is not known. By that guide one could, except at the hours of prayer, and the view from the minaret goes over the roofs of the old town. A
+  page of June 2026 asks for modest dress in the island's mosques.
+  Another mosque, smaller, is the one whose plaque says "first mosque built in our country, in the 13th century".

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museu-de-arte-sacra
+statements:
+  name: Museum of Sacred Art
+  alias: [Museu de Arte Sacra]
+  shape: point
+  location: {value: {lat: -15.0318, lon: 40.73727}, source: "https://www.openstreetmap.org/way/327958080"}
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/"}
+  within: {value: stone-town, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/"}
+  stood: {from: "1772~", source: "https://anaisihmt.com/index.php/ihmt/article/download/571/472/", note: "the hospital built under the governor Baltazar Pereira do Lago, 1765-1779; no page read gives the year"}
+  construction:
+    - {from: "1765", until: "1779", source: "https://anaisihmt.com/index.php/ihmt/article/download/571/472/", note: "the years of the governor"}
+  use:
+    - {value: hospital, until: "1789", source: "https://anaisihmt.com/index.php/ihmt/article/download/571/472/", note: "of the Misericórdia, with twelve beds for poor sick people"}
+    - {value: museum, source: "https://anaisihmt.com/index.php/ihmt/article/download/571/472/"}
+  access: {value: open, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/", note: "usually on the joint ticket of the museums, about 200 meticais (MZN), best in the morning, by this guide checked on 30 November 2026"}
+  visible: something
+  picture: {rule: "The old hospital of the Misericórdia beside the church, or a room of the museum", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  art-museums: {}
+sources:
+  - "https://anaisihmt.com/index.php/ihmt/article/download/571/472/"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://mocambiqueeporai.blogspot.com/2016/03/e-finalmente-ilha-de-mocambique.html"
+  - "https://www.madbookings.com/mozambique/holiday/ilha-de-mocambique.htm"
+  - "https://www.mozambiquetravel.com/blog/travel-guide-to-ilha-de-mozambique-2"
+  - "https://pt.wikipedia.org/wiki/Palácio_dos_Capitães-Generais_(Ilha_de_Moçambique)"
+  - "https://www.openstreetmap.org/way/327958080"
+unmodelled: []
+notes: |
+  A small museum in the former hospital of the Misericórdia, joined to the church of that brotherhood. It shows carvings, statues,
+  processional crosses, vestments and an ivory Christ of Indo-Portuguese work. Among the statues is Isabel, the queen of Portugal who became a saint, of the 17th century.
+  The hospital closed in 1789, and the royal hospital then took in civilians and slaves too. When the museum opened no page read says.
+  A visitor of 2016 found the museum neglected, and had to ask the guide of the palace to open it.
+  The Portuguese article on the palace, among others, puts the museum in the church itself.

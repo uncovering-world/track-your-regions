@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../schema.generated.json
+notes: |
+  Every line of the survey has a file, and none is skipped. The church of Cabaceira Grande has a file without a line.
+  The outlines are read from OpenStreetMap's planet data of December 2026, and the point of a place whose
+  pages give none too. Without a point stand the old customs house, the harbour master's house, the School of Arts and Crafts, the chapel of São Francisco Xavier, the statue
+  of Camões, Rua dos Arcos, the fishing harbour and the two Cabaceiras: no page read gives one, and the map does not name them. The bridge has no line.
+  The market stands where the map draws it, by the Hindu temple; a guide of about 2000 has it by the great mosque.
+  Few houses of the island have a page of their own. What is open rests on guides of 2025 and 2026 and on a visitor's page of April 2026.
+  Where no such page speaks of a house, its file says that it is not known: the great mosque, the Hindu temple, three churches, the chapel of Baluarte and four guesthouses and cafés among them.
+  The cyclones of 2022 to 2025 damaged the island, and no page read says which of its buildings were mended since, nor that the
+  repair of the chapel of Baluarte is finished.
+  Outings to the islets of Goa and Sena were stopped in July 2011 after a boat sank. No page tells of the day they were allowed again, and visitors land there in 2026.
+  The British travel advice keeps people away from two districts of the province, Memba and Eráti, and names neither the island nor Mossuril.
+  The files of the island as a whole, the islets and the mainland say so.
+  The villages across the bay and the islets are not said to be part of the World Heritage property, and their files claim no such thing.
+  An official address of old, ilhademocambique.co.mz, belongs to a betting site now and stands in no file.
+complete: true
+# The fields the Island of Mozambique's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
+# every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
+# description, subtitle, stops, arrival points, buffer outline and classifications.
+fields:
+  name: 1
+  stood: 1
+  founded: 1
+  alias: 1
+  picture: 1
+  wikipedia_url: 1
+  website: 1
+  address: 1
+  shape: 1
+  location: 1
+  outline: 1
+  line: 1
+  length_km: 1
+  placed_in: 1
+  hidden_in: 1
+  held_in: 1
+  claimed_by: 1
+  closure: 1
+  season: 1
+  season_rule: 1
+  occurrence: 1
+  construction: 1
+  use: 1
+  access: 1
+  visible: 1
+  replaced_by: 1
+  replica_of: 1
+  is_class: 1
+  part_of: 1
+  within: 1
+  commemorates: 1
+  depicts: 1
+  dedicated_to: 1
+  listed: 1
+  danger: 1
+  criterion: 1
+  area_ha: 1
+  buffer_ha: 1
+  type: 1
+  held_at: 1
+  maker: 1
+  made: 1
+  work_type: 1
+  copy_of: 1
+  iconic: 1
+  found_at: 1
+  found_at_item: 1
+  ruined: 1
+  not_in_worship: 1

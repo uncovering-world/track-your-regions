@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mozambique-island-bridge
+ids: {wikidata: Q12270178}
+statements:
+  name: Mozambique Island Bridge
+  alias: [Ponte da Ilha de Moçambique]
+  shape: line
+  location: {lat: -15.044444, lon: 40.709167}
+  length_km: {value: 3.39, source: "https://en.wikipedia.org/wiki/Mozambique_Island_Bridge", note: "3,390 m; other pages have 3.8 km"}
+  placed_in: Mozambique > Nampula Province > Island of Mozambique
+  stood: {from: "196X", source: "https://pt.wikipedia.org/wiki/Ilha_de_Moçambique", note: "the pages name 1966, 1967 and 1969"}
+  maker:
+    - {value: Edgar Cardoso, role: designer, source: "https://www.uccla.pt/membro/membro-efetivo/ilha-de-mocambique", note: "engineer"}
+  access: {value: open, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/", note: "by road, one lane on which the traffic takes turns, 10 to 15 minutes, no regular toll, by this guide checked on 30 November 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mozambique_Island_Bridge"
+  picture: {value: "Mozambique Island Bridge.jpg", note: "at sunset, in January 2008"}
+kinds:
+  bridges-and-engineering: {type: bridge}
+sources:
+  - "https://www.wikidata.org/wiki/Q12270178"
+  - "https://en.wikipedia.org/wiki/Mozambique_Island_Bridge"
+  - "https://ca.wikipedia.org/wiki/Pont_Illa_de_Moçambic"
+  - "https://sw.wikipedia.org/wiki/Daraja_la_Kisiwa_cha_Msumbiji"
+  - "https://pt.wikipedia.org/wiki/Ilha_de_Moçambique"
+  - "https://pt.wikipedia.org/wiki/Palácio_dos_Capitães-Generais_(Ilha_de_Moçambique)"
+  - "https://es.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales_(Mozambique)"
+  - "https://idi.mne.gov.pt/images/Revista_Negocios_Estrangeiros/n%C2%BA26_25_de_Abril/RevistaNegociosEstrangeiros_n%C2%BA26_09_AMussaASantos.pdf"
+  - "https://eve.fcsh.unl.pt/en/places/mozambique-island"
+  - "https://mad-traveller.com/locations/island-of-mozambique/"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://www.uccla.pt/membro/membro-efetivo/ilha-de-mocambique"
+  - "https://de.wikipedia.org/wiki/Ilha_de_Moçambique"
+  - "https://observador.pt/especiais/a-minha-aventura-com-luis-vaz/"
+unmodelled: []
+notes: |
+  A concrete bridge of one lane that joins the island to Lumbo on the mainland, the only road to it. Cars that meet let each other pass at widened
+  places. By the German article cars may cross it, but not buses or lorries; at the bridge the passengers of the minibuses from Nampula change to a shuttle, by a page of June 2026.
+  The government called for tenders in 1962. A repair with a budget of nine million US dollars began in July 2004, and lamps were put up in 2013.
+  The bridge had a thorough repair between 2011 and 2015 too, by the journal of Portugal's foreign ministry.
+  The year of the opening is given as 1966 by an encyclopedia of Portuguese expansion, as 1967 by two travel guides, and as 1969 by the English article's infobox and
+  by the Portuguese and Spanish articles on the palace, which was remodelled for the day. None names the day, so only the decade is written.

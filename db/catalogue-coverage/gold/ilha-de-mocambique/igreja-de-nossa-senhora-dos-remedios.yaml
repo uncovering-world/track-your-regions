@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q34012485}
+statements:
+  name: Church of Nossa Senhora dos Remédios
+  alias: [Igreja de Nossa Senhora dos Remédios, Igreja da Cabaceira Grande]
+  shape: point
+  location: {lat: -14.98048, lon: 40.73384}
+  placed_in: {value: Mozambique > Nampula Province > Mossuril District > Cabaceira Grande, source: "https://www.mossuriloficial.com/pt/poi/igreja-de-nossa-senhora-dos-remedios/"}
+  within: {value: cabaceira-grande, source: "https://www.mossuriloficial.com/pt/poi/igreja-de-nossa-senhora-dos-remedios/", note: "apart from the houses, on the shore"}
+  stood: {from: "1579", source: "https://fr.wikipedia.org/wiki/Église_Nossa_Senhora_dos_Remédios"}
+  construction:
+    - {until: "1579", source: "https://fr.wikipedia.org/wiki/Église_Nossa_Senhora_dos_Remédios", note: "for the Dominicans, by order of the governor Pedro de Castro"}
+  use: {value: Catholic church, source: "https://www.mossuriloficial.com/pt/poi/igreja-de-nossa-senhora-dos-remedios/", note: "services are still held in it"}
+  access: {value: open, source: "https://www.mossuriloficial.com/pt/poi/igreja-de-nossa-senhora-dos-remedios/", note: "inside when it is open, usually by day and not during a service, in modest dress, by this page of November 2025. By an unpaved road from Mossuril or Chocas Mar, over sand that can be flooded at high tide, or by boat. The British travel advice, read on 24 December 2026, names two other districts of Nampula Province to keep away from, Memba and Eráti"}
+  visible: something
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Église_Nossa_Senhora_dos_Remédios"
+  picture: "Igreja de Cabeceira Grande.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://www.wikidata.org/wiki/Q34012485"
+  - "https://fr.wikipedia.org/wiki/Église_Nossa_Senhora_dos_Remédios"
+  - "https://www.mossuriloficial.com/pt/poi/igreja-de-nossa-senhora-dos-remedios/"
+  - "https://www.gov.uk/foreign-travel-advice/mozambique/regional-risks"
+unmodelled:
+  - fact: "By oral tradition the poet Tomás António Gonzaga, who died in 1810, is buried in this church"
+    class: person-tie
+    missing: "who is buried in a place, and that only a tradition says so"
+notes: |
+  A small white church among mangroves, about 3 km across the water from the Island of Mozambique. The visitors' site of Mossuril and the French
+  article call it the oldest church of sub-Saharan Africa still in use. It is not the first of the country, as is sometimes said: the chapel of
+  Baluarte on the island is of 1522.
+  It has one nave behind a covered porch, and the bell tower stands over the porch, with one of its two bells left. Inside are a gilded high altar of the
+  Portuguese baroque and a font of the 17th century.
+  It was built as Our Lady of the Rosary and has its present name since 1885. The governor Baltazar Manuel Pereira do Lago had it restored in 1765 or 1767, it was mended
+  after a storm in 1854, listed in 1943 and restored again in 2013.
+  Tomás António Gonzaga, banished here from Brazil, reached Mozambique in 1792.

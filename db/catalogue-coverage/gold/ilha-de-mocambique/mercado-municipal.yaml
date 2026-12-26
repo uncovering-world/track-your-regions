@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mercado-municipal
+statements:
+  name: Municipal market
+  alias: [Mercado Municipal]
+  shape: point
+  location: {value: {lat: -15.03591, lon: 40.73383}, source: "https://www.openstreetmap.org/way/327575262", note: "the market drawn beside the Hindu temple, most likely the building of 1887; the map has a fish market of its own near the great mosque"}
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://visao.pt/viagens/2009-08-07-ilha-de-mocambiquef524861/"}
+  within: {value: island-of-mozambique, source: "https://www.madbookings.com/mozambique/holiday/ilha-de-mocambique.htm"}
+  stood: {from: "1887", source: "https://www.mozambiquetravel.com/blog/travel-guide-to-ilha-de-mozambique-2", note: "'the perfectly proportioned rectangular town market (1887)'"}
+  use: {value: market, source: "https://www.madbookings.com/mozambique/holiday/ilha-de-mocambique.htm"}
+  access: {value: open, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/", note: "busiest in the morning, by this guide checked on 30 November 2026, which speaks of the market of Macuti Town without its name"}
+  visible: something
+  picture: {rule: "The market building or its stalls, with the traders", note: "no picture that surely shows it was found on Commons in December 2026"}
+kinds:
+  markets: {}
+sources:
+  - "https://www.madbookings.com/mozambique/holiday/ilha-de-mocambique.htm"
+  - "https://visao.pt/viagens/2009-08-07-ilha-de-mocambiquef524861/"
+  - "https://cova-do-urso.blogspot.com/2011/01/tradicao-hindu-do-crematorio.html"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://mad-traveller.com/locations/island-of-mozambique/"
+  - "https://www.mozambiquetravel.com/blog/travel-guide-to-ilha-de-mozambique-2"
+  - "https://www.openstreetmap.org/way/327575262"
+unmodelled: []
+notes: |
+  The island's market for fruit and fish. The boats from the mainland bring the goods in the early morning, which is the best time to go.
+  Where it stands is not sure. A guide of about 2000 has it in front of the great mosque. A man who grew up in the town has it round the corner from the Hindu
+  temple, which is about half a kilometre from that mosque. The point is of the market the map
+  draws beside that temple. Two pages of 2026 speak of a market in Macuti Town, where a plate of rice and fish
+  costs well under 100 meticais (MZN), and none of them says that it is this one.

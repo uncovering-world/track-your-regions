@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chapel-nossa-senhora-do-baluarte
+ids: {wikidata: Q4992162}
+statements:
+  name: Chapel of Nossa Senhora do Baluarte
+  alias: [Capela de Nossa Senhora do Baluarte, Chapel of Nossa Senhora de Baluarte]
+  shape: point
+  location: {lat: -15.028901, lon: 40.744581}
+  placed_in: Mozambique > Nampula Province > Island of Mozambique
+  part_of: {value: fort-sao-sebastiao, role: feature, source: "https://pt.wikipedia.org/wiki/Capela_de_Nossa_Senhora_do_Baluarte", note: "within the bounds of the fort. The English and French articles have it outside the wall, reached from the fort through a gate"}
+  stood: {from: "1522", source: "https://pt.wikipedia.org/wiki/Capela_de_Nossa_Senhora_do_Baluarte"}
+  construction:
+    - {until: "1522", source: "https://fr.wikipedia.org/wiki/Chapelle_Nossa_Senhora_de_Baluarte"}
+    - {until: "16XX?", source: "https://pt.wikipedia.org/wiki/Capela_de_Nossa_Senhora_do_Baluarte", note: "the porch, like those of the Portuguese churches of India"}
+  dedicated_to: {value: Q345, source: "https://pt.wikipedia.org/wiki/Capela_de_Nossa_Senhora_do_Baluarte", note: "Our Lady of the Bastion, by its name"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chapel_of_Nossa_Senhora_de_Baluarte"
+  picture: {value: "Nossa Senhora do Baluarte.jpg", note: "in June 2007"}
+kinds:
+  places-of-worship: {type: chapel}
+sources:
+  - "https://www.wikidata.org/wiki/Q4992162"
+  - "https://pt.wikipedia.org/wiki/Capela_de_Nossa_Senhora_do_Baluarte"
+  - "https://en.wikipedia.org/wiki/Chapel_of_Nossa_Senhora_de_Baluarte"
+  - "https://fr.wikipedia.org/wiki/Chapelle_Nossa_Senhora_de_Baluarte"
+  - "https://de.wikipedia.org/wiki/Capela_de_Nossa_Senhora_do_Baluarte"
+  - "https://es.wikipedia.org/wiki/Capilla_de_Nuestra_Señora_del_Baluarte"
+  - "https://www.dnoticias.pt/2023/4/8/355334-portugal-ergueu-a-mais-antiga-capela-do-indico-e-agora-apoia-reabilitacao/"
+  - "https://visao.pt/atualidade/mundo/2024-04-01-reabilitacao-de-capela-do-baluarte-e-luz-verde-para-retoma-de-turistas-a-ilha-de-mocambique/"
+  - "https://ikweli.co.mz/2023/12/19/capela-mais-antiga-do-oceano-indico-vai-ser-reabilitada-com-apoio-portugues/"
+  - "https://clubofmozambique.com/news/mozambique-state-portugal-mota-engil-to-restore-500-year-old-chapel-in-mozambique-island-233868"
+  - "https://anemoialuxurytravel.com/attractions/ilha-de-mocambique/fortress-of-sao-sebastiao/"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+unmodelled:
+  - fact: "In April 2024 part of the roof had fallen and the pulpit was destroyed, while the rest of the chapel stood"
+    class: part-state
+    missing: "the state of a part of a place: closure and access speak of the whole"
+notes: |
+  A small white chapel on the coral at the very tip of the island, older than the fort beside it. It is called the oldest European building of the southern
+  hemisphere, and it is the only one in the country in the Manueline style, the late Gothic of Portugal. The men of the fleet of Pedro de Castro, on their way
+  to India, built it on an older gun platform, with cut stone brought from Portugal. The roof of the porch had long since fallen by April 2023.
+  Important people lie in it, among them a bishop buried in 1588; one report counts 12 tombs, another 13.
+  The sea had dug holes up to three metres deep under the walls, and cyclone Kenneth in 2019 left it badly damaged. In 2023 Portugal and the builder Mota-Engil promised
+  one million euros for a repair to be finished by 2026. No page read says that it is finished.
+  Whether one can go in, in December 2026, is not known. In April 2023 it could be visited every day from 8.30 to 16.30. A page checked in
+  November 2026 tells visitors to ask; a guide of the same month counts it in the visit to the fort. The guide of 2023 could not say when
+  the last mass was held in it.
+  An earlier repair is of 1996 in the Portuguese article and of 1997 in the news of 2023.

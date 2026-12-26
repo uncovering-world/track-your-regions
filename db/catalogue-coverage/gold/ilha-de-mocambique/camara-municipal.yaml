@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: camara-municipal
+statements:
+  name: Town hall
+  alias: [Câmara Municipal]
+  shape: point
+  location: {value: {lat: -15.03466, lon: 40.73427}, source: "https://www.openstreetmap.org/node/4457485096"}
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://eve.fcsh.unl.pt/en/places/mozambique-island"}
+  within: {value: stone-town, source: "https://www.goworldtravel.com/ilha-mozambique/"}
+  stood: {from: "1783", source: "https://eve.fcsh.unl.pt/en/places/mozambique-island"}
+  construction:
+    - {until: "1783", source: "https://eve.fcsh.unl.pt/en/places/mozambique-island"}
+  use: {value: town hall, from: "1783", source: "https://eve.fcsh.unl.pt/en/places/mozambique-island"}
+  visible: something
+  picture: {value: "Câmara Municipal Ilha de Moçambique, Moçambique.jpg", note: "in August 2017"}
+kinds:
+  architecture: {}
+sources:
+  - "https://eve.fcsh.unl.pt/en/places/mozambique-island"
+  - "https://www.goworldtravel.com/ilha-mozambique/"
+  - "https://cova-do-urso.blogspot.com/2011/01/tradicao-hindu-do-crematorio.html"
+  - "https://www.openstreetmap.org/node/4457485096"
+unmodelled: []
+notes: |
+  The seat of the town council, in the quarter of São João, which was laid out in straight streets in the 18th century. The island had a council from 1763; until then the
+  brotherhood of the Misericórdia had a hand in the town's affairs. It lies near the market and the Hindu temple.
+  The writer of a page of April 2026 saw it fading behind an overgrown garden of bougainvillea and palms, and called it a building of the 17th century.
+  Whether today's town hall is the building of 1783, no page says in so many words. Whether visitors may enter is not known.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: matapa
+ids: {wikidata: Q96742694}
+statements:
+  name: Matapa
+  alias: [Matata]
+  shape: none
+  placed_in: {value: Mozambique, source: "https://pt.wikipedia.org/wiki/Matapa"}
+  held_at:
+    - {value: escondidinho, source: "https://tangyocean.com/ilha-de-mocambique-mozambique/", note: "700 meticais (MZN), by the page as changed in May 2026"}
+    - {value: reliquias, source: "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique", note: "with coconut rice, by an entry of April 2015"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Matapa"
+  picture: {value: "Matapa.jpg", note: "in July 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Matapa"
+  - "https://pt.wikipedia.org/wiki/Matapa"
+  - "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"
+  - "https://tangyocean.com/ilha-de-mocambique-mozambique/"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://mad-traveller.com/locations/island-of-mozambique/"
+  - "https://www.mossuriloficial.com/pt/onde-comer/"
+unmodelled:
+  - fact: "Matapa is a dish of all Mozambique that a traveller on the Island of Mozambique expects to find there too"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in it it is not listed on the island"
+  - fact: "Matapa is also served in other restaurants of the island and at Chocas Mar"
+    class: one-of-many-places
+    missing: "a dish served in an open set of places: held_at can name only those with a file"
+notes: |
+  Young cassava leaves pounded with garlic and piri-piri, then simmered with ground peanuts, coconut milk, tomato and onion, and with prawns or crab.
+  It comes with white rice or with xima. Pumpkin or spinach leaves may stand in for the cassava, and many cooks add cashews.
+  Whoever does not eat peanuts, cashews or shellfish should ask what is in it.
+  A guide checked on 30 November 2026 has matapa and other dishes of the Stone Town's restaurants at 5-12 US dollars a person.
+  By one of 24 June 2026 a full meal at Casa Kila-Kila, which cooks it, is typically under 500 meticais (MZN).
+  The visitors' site of Mossuril has a matapa of crab with peanut paste, cooked at the suppers of fishing villages.
+  The island's own matapa is made with a plant of the shore, siri-siri, instead of cassava.

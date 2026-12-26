@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: stone-town
+ids: {wikidata: Q48969795}
+statements:
+  name: Stone Town
+  alias: [Cidade de Pedra, Cidade de Pedra e Cal]
+  shape: area
+  location: {lat: -15.0325, lon: 40.736389}
+  placed_in: Mozambique > Nampula Province > Island of Mozambique
+  within: {value: island-of-mozambique, source: "https://en.wikipedia.org/wiki/Cidade_de_Pedra,_Mozambique", note: "its northern part"}
+  founded: {from: "1507", source: "https://en.wikipedia.org/wiki/Cidade_de_Pedra,_Mozambique", note: "the Portuguese trading fort, from which the settlement later called Stone Town grew. An older Swahili town stood on the island"}
+  access: {value: open, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/", note: "a quarter where people live, free to walk; seen in half a day on foot, by this guide checked on 30 November 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cidade_de_Pedra,_Mozambique"
+  picture: {value: "Avenida Amílcar Cabral, Ilha de Moçambique.jpg", note: "one of its main streets"}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q48969795"
+  - "https://en.wikipedia.org/wiki/Cidade_de_Pedra,_Mozambique"
+  - "https://pt.wikipedia.org/wiki/Ilha_de_Moçambique"
+  - "https://eve.fcsh.unl.pt/en/places/mozambique-island"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://www.goworldtravel.com/ilha-mozambique/"
+  - "https://www.madbookings.com/mozambique/holiday/ilha-de-mocambique.htm"
+  - "https://www.oclarim.com.mo/todas/memorias-e-fortalezas-no-leste-de-africa-parte-5/"
+  - "https://mozindico.blogspot.com/2025/12/mocambique-ilha-de-mocambique-memorias.html"
+unmodelled: []
+notes: |
+  The northern half of the island, with about 400 stone buildings, the chief monuments among them. The houses are of coral stone and lime, with flat roofs
+  that gather rainwater, inner courtyards and sash windows, and show Portuguese, Swahili and Indian hands. Many had
+  a door on the sea and a door on the street, and belonged to merchants from India. From some of them slaves were led straight to the ships.
+  A clear line between the town of stone and the town of macuti was drawn only in the 19th century, when stone houses
+  multiplied; before that huts of leaves and adobe stood among them, where poor people lived, slave and free.
+  The quarter of São João in the south, with straight streets round a wide square, was laid out in the 18th century.
+  Between 2010 and 2015 there were works on its infrastructure and buildings, by the English article. A few buildings have been restored: small hotels and restaurants, two banks, the governor's palace and a church, by a visitor's page of
+  April 2026. Families have taken over others, and most stand empty with ruined fronts and insides. An older account saw bullet holes in the walls.

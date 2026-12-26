@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grilled-lobster
+ids: {}
+statements:
+  name: Grilled lobster
+  alias: [Lagosta grelhada]
+  shape: none
+  placed_in: {value: Mozambique > Nampula Province > Mossuril District, source: "https://www.mossuriloficial.com/pt/onde-comer/", note: "on the peninsula of Cabaceira, with a piri-piri sauce"}
+  picture: {rule: "A lobster split and grilled, with piri-piri sauce", note: "no picture of the dish from this coast was found on Commons in December 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.mossuriloficial.com/pt/onde-comer/"
+  - "https://www.mossuriloficial.com/pt/"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://portfoliocollection.com/accommodation/mozambique/ilha-de-mozambique/o-escondidinho/"
+  - "https://uniquemozambique.com/en/visit-ilha-de-mocambique/"
+  - "https://mocambiqueeporai.blogspot.com/2016/03/e-finalmente-ilha-de-mocambique.html"
+unmodelled:
+  - fact: "Grilled lobster is a dish that a traveller on the Island of Mozambique expects to find there too"
+    class: belongs-elsewhere
+    missing: "a dish of the mainland shore that the island's travellers expect: placed there it is not listed on the island"
+  - fact: "Lobster is cooked on several terraces of the Island of Mozambique and to order at the morning fish markets round Lumbo"
+    class: one-of-many-places
+    missing: "a dish served in an open set of places: held_at can name only those with a file"
+notes: |
+  Lobster from the deep water off this coast, with giant prawns the most prized food of the local table by the visitors' site of Mossuril.
+  At the morning fish markets round Lumbo you choose one fresh from the sea and have it cooked on the spot, by the same site.
+  On the island seafood, lobster among it, costs about 8-20 US dollars a person, with garlic or coconut, by a guide checked on 30 November 2026.
+  The Escondidinho has it on a skewer, espetada de lagosta, by an undated page of a travel firm. No page read has lobster on the island called grilled.
+  A page of March 2025 names the local speciality cava cava, "a type of lobster". In 2016 Relíquias was known for a curry of lobster.

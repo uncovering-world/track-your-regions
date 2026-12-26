@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fort-sao-sebastiao
+ids: {wikidata: Q1814572}
+statements:
+  name: Fort of São Sebastião
+  alias: [Fortaleza de São Sebastião, Fort São Sebastião, Fortress of São Sebastião]
+  shape: area
+  location: {lat: -15.028925, lon: 40.743803}
+  placed_in: Mozambique > Nampula Province > Island of Mozambique
+  within: {value: stone-town, source: "https://en.wikipedia.org/wiki/Fort_São_Sebastião_(Mozambique)", note: "at its northern end"}
+  stood: {from: "1620", source: "https://pt.wikipedia.org/wiki/Ilha_de_Moçambique", note: "finished; it had held a garrison, unfinished, since 1583"}
+  construction:
+    - {from: "1558", until: "1620", source: "https://pt.wikipedia.org/wiki/Ilha_de_Moçambique", note: "the Portuguese article on the fort has the works begin in 1554 or 1555, the English one has them last about fifty years"}
+    - {from: "17XX", until: "17XX", source: "https://pt.wikipedia.org/wiki/Fortaleza_de_São_Sebastião", note: "the enlargement that gave it its present look and size"}
+  use:
+    - {value: fortress, from: "1583", source: "https://pt.wikipedia.org/wiki/Fortaleza_de_São_Sebastião", until: ''}
+    - {value: university faculty, from: "2017", source: "https://pt.wikipedia.org/wiki/Fortaleza_de_São_Sebastião", note: "social sciences and humanities of Lúrio University"}
+  access: {value: open, source: "https://anemoialuxurytravel.com/attractions/ilha-de-mocambique/fortress-of-sao-sebastiao/", note: "by day, for a small fee at the gate; no hours are published, by this page checked in November 2026. Another guide, checked on 30 November 2026, has about 200-300 meticais (MZN), sometimes with a guide"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fort_São_Sebastião_(Mozambique)"
+  picture: {value: "Fort of Sao Sebastiao-2.jpg", note: "the gate"}
+  outline: {osm: way/206235094}
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1814572"
+  - "https://pt.wikipedia.org/wiki/Fortaleza_de_São_Sebastião"
+  - "https://pt.wikipedia.org/wiki/Ilha_de_Moçambique"
+  - "https://en.wikipedia.org/wiki/Fort_São_Sebastião_(Mozambique)"
+  - "https://es.wikipedia.org/wiki/Fortaleza_de_San_Sebastián_(Mozambique)"
+  - "https://fr.wikipedia.org/wiki/Forteresse_de_Saint-Sébastien_(Mozambique)"
+  - "https://de.wikipedia.org/wiki/Fortaleza_de_São_Sebastião_(Mosambik)"
+  - "https://mozindico.blogspot.com/2025/12/mocambique-ilha-de-mocambique-memorias.html"
+  - "https://anemoialuxurytravel.com/attractions/ilha-de-mocambique/fortress-of-sao-sebastiao/"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://www.goworldtravel.com/ilha-mozambique/"
+  - "https://clubofmozambique.com/news/mozambique-hosts-ii-camoes-half-millennium-international-congress-281878/"
+  - "https://clubofmozambique.com/news/island-of-mozambique-calls-for-special-care-as-its-heritage-bears-the-brunt-of-climate-change-and-coastal-erosion/"
+  - "https://www.madbookings.com/mozambique/holiday/ilha-de-mocambique.htm"
+  - "https://ciaud-upt.upt.pt/wp-content/uploads/2026/05/Booklet_Ilha-de-Mocambique_Patrimonio-Mundial-da-UNESCO_PT.pdf"
+unmodelled:
+  - fact: "The fort's plan is given to Miguel de Arruda, after a drawing by João de Castro, to Francisco Pires, or to a nephew of the archbishop Bartolomeu dos Mártires"
+    class: attributed-maker
+    missing: "a maker who is only one of several named: maker states who made it"
+notes: |
+  A long rectangle of coral stone on the northern tip of the island, with long sides of 110 m, a bastion at each corner and the sea on three
+  sides. It is called the oldest complete fort south of the Sahara. It guarded the harbour where the ships to India called.
+  João de Castro, on his way to India as viceroy, sent the king a plan in 1545, and the king charged the architect Miguel de Arruda with the
+  drawing the year after. Masons came mostly from India and many died of the climate. The heavy work was done by slaves of the people of the fort.
+  Dutch ships besieged it in 1607 and 1608 and broke its walls without taking it, troops from Muscat failed in 1669 and 1704, and the French in the 1790s.
+  After the Dutch sieges the old gate towards the town was walled up and the present one opened between the bastions of São Gabriel and São João.
+  Inside are a parade ground, cannon, a church and a great cistern of the 1580s, which was long the island's public source of drinking water. The chapel of
+  Nossa Senhora do Baluarte lies at its northern end.
+  After independence it was left to the weeds, by the Spanish and French articles. A plan with UNESCO of 2003 brought a repair, for which 1.5 million US dollars were set aside in 2007. A visitor's page of April 2026 calls the
+  fort completely restored. In November 2026 the conservation office said that the sea was wearing away the wall below it. In a cyclone the islanders take shelter in it.
+  A centre for archaeology of Eduardo Mondlane University is in the fort too, by a report of May 2025.

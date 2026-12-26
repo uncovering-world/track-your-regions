@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: igreja-da-misericordia
+ids: {wikidata: Q34013714}
+statements:
+  name: Church of the Misericórdia
+  alias: [Igreja da Misericórdia]
+  shape: point
+  location: {lat: -15.0318423, lon: 40.7369365}
+  placed_in: Mozambique > Nampula Province > Island of Mozambique
+  within: {value: stone-town, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/"}
+  stood: {from: "1635?", source: "https://mad-traveller.com/locations/island-of-mozambique/", note: "the year of two pages of 2026. It agrees with an encyclopedia of Portuguese expansion, which has the church built after the Dutch sieges of 1607 and 1608, making use of the chapel of Espírito Santo. Its front carries the year 1700"}
+  access: {value: open, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/", note: "usually on the joint ticket of the museums, about 200 meticais (MZN), best in the morning, by this guide checked on 30 November 2026. Another page of 2026 asks for modest dress in the island's churches"}
+  visible: something
+  picture: {value: "Misericórdia Church - Mozambique Island.jpg", note: "in January 2011"}
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://www.wikidata.org/wiki/Q34013714"
+  - "https://eve.fcsh.unl.pt/en/places/mozambique-island"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://www.madbookings.com/mozambique/holiday/ilha-de-mocambique.htm"
+  - "https://www.mozambiquetravel.com/blog/travel-guide-to-ilha-de-mozambique-2"
+  - "https://mad-traveller.com/locations/island-of-mozambique/"
+  - "https://www.oclarim.com.mo/todas/memorias-e-fortalezas-no-leste-de-africa-parte-5/"
+  - "https://www.got2globe.com/editorial/ilha-de-mocambique-ali-musa-bin-bique/"
+  - "https://en.wikipedia.org/wiki/Island_of_Mozambique"
+unmodelled: []
+notes: |
+  A white church on the corner of a small square behind the palace. It belonged to the Misericórdia, the brotherhood that cared for
+  the poor and the sick and had a part in running the town until there was a council in 1763. The Museum of Sacred Art is next to it.
+  It is still a church: a travel firm's page, changed in September 2026, has mass on Sundays, and a visitor of 2017 wrote of masses too. In it hangs a crucifix carved in the style of
+  the Makonde.
+  The pages do not agree on its age. A guide of about 2000 has 1535, and the travel firm's page has 1535 in one place and 1635 in another. The
+  encyclopedia puts an older Misericórdia inside the first Portuguese fort, and this church, behind that of the Jesuits, among the houses built when the town
+  was made again after the Dutch had laid it waste. So 1535 may be the year of the older one.

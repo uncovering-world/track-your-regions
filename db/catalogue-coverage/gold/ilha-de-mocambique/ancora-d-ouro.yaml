@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ancora-d-ouro
+ids: {osm: node/919671435}
+statements:
+  name: Âncora d'Ouro
+  alias: ["Café-Restaurante Âncora d'Ouro", "Café Âncora d'Ouro"]
+  shape: point
+  location: {value: {lat: -15.03209, lon: 40.7371}, source: "https://www.openstreetmap.org/node/919671435"}
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"}
+  within: {value: stone-town, source: "https://descendencias.pt/uma-ilha-com-nome-de-pais/", note: "opposite the Museum of Sacred Art"}
+  stood: {source: "https://descendencias.pt/uma-ilha-com-nome-de-pais/", note: "a restored house; no page read dates it"}
+  use: {value: café and restaurant, source: "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique", note: "no page read says since when; it was one by April 2005, the date of the magazine text that Visão put on its site in 2009"}
+  visible: something
+  picture: {rule: "The bar with its mural of porcelain shards", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://www.openstreetmap.org/node/919671435"
+  - "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"
+  - "https://descendencias.pt/uma-ilha-com-nome-de-pais/"
+  - "https://www.oclarim.com.mo/todas/memorias-e-fortalezas-no-leste-de-africa-parte-5/"
+  - "https://mocambiqueeporai.blogspot.com/2016/03/e-finalmente-ilha-de-mocambique.html"
+  - "https://theworld.org/stories/2017/03/10/beads-tell-mozambican-islands-history"
+  - "https://visao.pt/viagens/2009-08-07-ilha-de-mocambiquef524861/"
+  - "https://tangyocean.com/ilha-de-mocambique-mozambique/"
+unmodelled: []
+notes: |
+  A café opposite the Museum of Sacred Art, in one of the houses of Stone Town that have been restored; in July 2015 it was owned by Portuguese.
+  The main bar has a large mural of porcelain shards. By a reporter whose page bears both 2010 and 2017, and who calls the house the Anchor restaurant, the thousands of pieces were gathered on the beaches in a day.
+  A travel blog of March 2016 tells of its fame for pizza, with lobster or with green mango among them. In 2015 a writer found the prices European.
+  The map has a second object of this name, about 350 m to the south, node/6986697285. The pages mean the one by the church: they have it opposite the museum or near it.
+  Whether it is open in December 2026 is not known. A guide changed in May 2026 sends its readers there for coffee and a pastel de nata, but no
+  other page of 2025 or 2026 names it.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: igreja-de-nossa-senhora-da-saude
+ids: {wikidata: Q34001575}
+statements:
+  name: Church of Nossa Senhora da Saúde
+  alias: [Igreja de Nossa Senhora da Saúde, Church of Our Lady of Health]
+  shape: point
+  location: {lat: -15.0379567, lon: 40.7316018}
+  placed_in: Mozambique > Nampula Province > Island of Mozambique
+  within: {value: stone-town, source: "https://www.goworldtravel.com/ilha-mozambique/", note: "at its southern edge, across from the old hospital"}
+  stood: {from: "1633", source: "https://anaisihmt.com/index.php/ihmt/article/download/571/472/", note: "founded by Capuchin friars; rebuilt in 1801"}
+  construction:
+    - {until: "1633", source: "https://anaisihmt.com/index.php/ihmt/article/download/571/472/", note: "the first church"}
+    - {until: "1801", source: "https://anaisihmt.com/index.php/ihmt/article/download/571/472/", note: "the rebuilding, which gave it its neoclassical front"}
+  use:
+    - {value: hospital, until: "", source: "https://anaisihmt.com/index.php/ihmt/article/download/571/472/", note: "for maimed soldiers, in the First World War"}
+  dedicated_to: {value: Q429437, source: "https://www.goworldtravel.com/ilha-mozambique/", note: "Our Lady of Health"}
+  visible: something
+  picture: {value: "Mozambique Island - Church.jpg", note: "in October 2007"}
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://www.wikidata.org/wiki/Q34001575"
+  - "https://anaisihmt.com/index.php/ihmt/article/download/571/472/"
+  - "https://eve.fcsh.unl.pt/en/places/mozambique-island"
+  - "https://www.goworldtravel.com/ilha-mozambique/"
+  - "https://www.madbookings.com/mozambique/holiday/ilha-de-mocambique.htm"
+  - "https://visao.pt/viagens/2009-08-07-ilha-de-mocambiquef524861/"
+unmodelled: []
+notes: |
+  A white church diagonally across from the old hospital, still in use by a visitor's page of April 2026. In the First World War it was a hospital for maimed soldiers.
+  It was restored in 1996. The history of the island's hospitals, which is followed here, has it founded in 1633, and an encyclopedia of Portuguese expansion puts it in the
+  same years. A guide of about 2000 has the middle of the 16th century, and the page of April 2026 only the rebuilding of 1801.
+  Whether visitors may enter outside the services, in December 2026, is not known, and no page read gives the hours of mass.

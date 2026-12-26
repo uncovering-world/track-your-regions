@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museu-da-marinha
+statements:
+  name: Maritime Museum
+  alias: [Museu da Marinha]
+  shape: point
+  location: {value: {lat: -15.03159, lon: 40.73724}, source: "https://www.openstreetmap.org/relation/9445009", note: "the palace that holds it"}
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://pt.wikipedia.org/wiki/Palácio_dos_Capitães-Generais_(Ilha_de_Moçambique)"}
+  part_of: {value: palacio-de-sao-paulo, role: feature, source: "https://pt.wikipedia.org/wiki/Palácio_dos_Capitães-Generais_(Ilha_de_Moçambique)", note: "on the ground floor, entered through the palace museum by a travel firm's page of September 2026"}
+  use: {value: museum, source: "https://www.mozambiquetravel.com/blog/travel-guide-to-ilha-de-mozambique-2"}
+  closure: {until: "2009", source: "https://www.mozambiquetravel.com/blog/travel-guide-to-ilha-de-mozambique-2", note: "reopened then; since when it had been shut, the page does not say"}
+  access: {value: open, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/", note: "with the palace and the Museum of Sacred Art on one ticket of about 200 meticais (MZN), by this guide checked on 30 November 2026"}
+  visible: something
+  picture: {rule: "Porcelain and finds from the wrecks in the museum's rooms", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  science-and-nature-museums: {}
+  history-museums: {}
+sources:
+  - "https://pt.wikipedia.org/wiki/Palácio_dos_Capitães-Generais_(Ilha_de_Moçambique)"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://www.mozambiquetravel.com/blog/travel-guide-to-ilha-de-mozambique-2"
+  - "https://www.madbookings.com/mozambique/holiday/ilha-de-mocambique.htm"
+  - "https://www.openstreetmap.org/relation/9445009"
+unmodelled: []
+notes: |
+  A museum of ships and of wrecks on the ground floor of the governor's palace. It shows what was raised from two ships that sank by the fort in 1558 and 1608: Chinese
+  porcelain of the Ming, gold and silver coins and ships' compasses. In an earlier show, about 2000, there were things from the boats that called at the island.
+  The house is of 1674, and the file of the palace has its years. The year the museum was founded was not found; it was the naval museum before 2009.

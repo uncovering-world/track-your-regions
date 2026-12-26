@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rua-dos-arcos
+statements:
+  name: Rua dos Arcos
+  alias: [Corredor]
+  shape: line
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://mocambiqueeporai.blogspot.com/2018/01/ilha-de-mocambique-ilha-onde-todos-os.html"}
+  within: {value: stone-town, source: "https://mocambiqueeporai.blogspot.com/2016/03/e-finalmente-ilha-de-mocambique.html"}
+  stood: true
+  access: {value: open, source: judgement, note: "a street, open at any time"}
+  visible: something
+  picture: {rule: "The street with its arches and its old trading houses", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://mocambiqueeporai.blogspot.com/2016/03/e-finalmente-ilha-de-mocambique.html"
+  - "https://mocambiqueeporai.blogspot.com/2018/01/ilha-de-mocambique-ilha-onde-todos-os.html"
+  - "https://mocambiqueeporai.blogspot.com/2023/05/1-mocambicanos-ussene-muze-ilha-de.html"
+  - "https://visao.pt/viagens/2009-08-07-ilha-de-mocambiquef524861/"
+unmodelled: []
+notes: |
+  The noble street of the old town, where the chief trading houses were. As a rule they had two doors, one on the street and one on the sea.
+  People of the island call it the "corredor", the corridor.
+  In 2018 a house for the island's children, where they could paint, read and get help with school, opened on it, and a restaurant stood at its end. A silversmith told in 2023 that he had
+  moved his workshop away from it because the rent was high.
+  When the street was laid out was not found.

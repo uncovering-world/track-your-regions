@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lumbo
+ids: {wikidata: Q488030}
+statements:
+  name: Lumbo
+  shape: area
+  location: {value: {lat: -15.01931, lon: 40.66762}, source: "https://www.openstreetmap.org/node/3525001724", note: "Wikidata's point lies some 3 km to the east, by the salt pans"}
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique > Lumbo, source: "https://aimnews.org/2025/01/30/nampula-governo-perspectiva-revitalizar-aerodromo-da-vila-do-lumbo/", note: "the mainland part of the island's district. The visitors' site of Mossuril counts it to Mossuril District"}
+  access: {value: open, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/", note: "a town where people live, at the mainland end of the bridge to the Island of Mozambique: one lane, 3.8 km, no regular toll, 10 to 15 minutes, by this guide checked on 30 November 2026. The British travel advice, read on 24 December 2026, does not name the island's district; the parts of Nampula Province to keep away from are Memba and Eráti"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lumbo"
+  picture: {value: "Lumbo Airport.jpg", note: "the airfield and the town from the air"}
+  outline: {osm: way/218643234}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q488030"
+  - "https://en.wikipedia.org/wiki/Lumbo"
+  - "https://pt.wikipedia.org/wiki/Lumbo"
+  - "https://de.wikipedia.org/wiki/Lumbo"
+  - "https://es.wikipedia.org/wiki/Lumbo"
+  - "https://fr.wikipedia.org/wiki/Lumbo"
+  - "https://aimnews.org/2025/01/30/nampula-governo-perspectiva-revitalizar-aerodromo-da-vila-do-lumbo/"
+  - "https://www.mossuriloficial.com/pt/poi/aerodromo-de-lumbo/"
+  - "https://www.mossuriloficial.com/pt/onde-comer/"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://www.gov.uk/foreign-travel-advice/mozambique/regional-risks"
+  - "https://www.openstreetmap.org/node/3525001724"
+unmodelled:
+  - fact: "The politician and writer Marcelino dos Santos was born in Lumbo in 1929"
+    class: person-tie
+    missing: "who was born in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A small port and fishing town at the mainland end of the bridge, where the minibuses for Nampula leave. About 60,000 of the 76,000 people of the
+  island's district live on this side, by the state news agency in January 2025.
+  A railway begun in 1915 was to join the interior of Mozambique and Malawi to the sea at Lumbo. For want of
+  money the line was finished to Nacala instead, and Lumbo was left with a branch. No train has come since the civil war, by the German and Spanish articles.
+  The airfield, 85 years old in January 2025, used to have regular flights; its terminal is whole, the hangar is not, and 1,200 of the 1,500 m
+  of its runway can be used. The governor said then that he wanted it back in use, for tourism and for the training of pilots.
+  In the markets hawkers fry samosas and grill fish on skewers, by the visitors' site of Mossuril.

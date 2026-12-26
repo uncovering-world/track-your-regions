@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mossuril
+ids: {wikidata: Q22305549}
+statements:
+  name: Mossuril
+  shape: area
+  location: {value: {lat: -14.96653, lon: 40.66118}, source: "https://www.openstreetmap.org/node/899428261"}
+  placed_in: {value: Mozambique > Nampula Province > Mossuril District > Mossuril, source: "https://pt.wikipedia.org/wiki/Mossuril", note: "the seat of the district of the same name"}
+  access: {value: open, source: "https://www.mossuriloficial.com/pt/como-mover-se/", note: "a town where people live. Dhows sail between it and the Island of Mozambique, usually in the morning and late in the afternoon, in 30 to 45 minutes, by this visitors' site read in December 2026; by land one goes round over the bridge. The British travel advice, read on 24 December 2026, names two other districts of Nampula Province to keep away from, Memba and Eráti"}
+  visible: something
+  wikipedia_url: "https://pt.wikipedia.org/wiki/Mossuril"
+  picture: {value: "Henry Salt - View of the Government House at Mesuril.jpg", note: "a print of 1814; no picture of the town as it is now was found on Commons in December 2026"}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q22305549"
+  - "https://pt.wikipedia.org/wiki/Mossuril"
+  - "https://en.wikipedia.org/wiki/Mossuril_District"
+  - "https://www.mossuriloficial.com/pt/"
+  - "https://www.mossuriloficial.com/pt/o-que-fazer-o-que-ver/"
+  - "https://www.mossuriloficial.com/pt/como-mover-se/"
+  - "https://www.mossuriloficial.com/pt/onde-comer/"
+  - "https://www.mossuriloficial.com/pt/poi/ilha-de-mocambique/"
+  - "https://www.mossuriloficial.com/pt/poi/as-mesquitas-do-distrito-de-mossuril/"
+  - "https://mozindico.blogspot.com/2025/12/mocambique-ilha-de-mocambique-memorias.html"
+  - "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"
+  - "https://www.gov.uk/foreign-travel-advice/mozambique/regional-risks"
+  - "https://www.openstreetmap.org/node/899428261"
+unmodelled: []
+notes: |
+  The chief town of the mainland district across the bay from the Island of Mozambique; the file is of the town, not of the district.
+  The Rampa dos Escravos, an old harbour ramp beside the government buildings, is where enslaved Africans were put on ships
+  for the Americas: thousands of them, over centuries, by the visitors' site. Many white families of the
+  island had farms at Mossuril and stayed there for long spells with the people they held as slaves, by a text on a blog of memories of Mozambique, of December 2025.
+  The fort of São José was rebuilt in 1718 under the captain-general Cavalcanti and again in 1758 by order of Pedro de Saldanha Albuquerque.
+  At the roundabout on the main road through the town stands a statue of Eduardo Mondlane.
+  Each August the End of the Road festival, Festival Fim do Caminho, shows films in the open air on the main square.
+  The mosques of the district let in people of other faiths outside the hours of prayer, by the same site: ask first, take off
+  the shoes, cover arms and legs, and women their heads.
+  About 1,600 houses of the district were destroyed by the cyclone Gombe, by the English article.

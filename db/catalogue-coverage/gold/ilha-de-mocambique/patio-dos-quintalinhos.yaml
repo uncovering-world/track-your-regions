@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: patio-dos-quintalinhos
+ids: {osm: node/3391268993}
+statements:
+  name: Pátio dos Quintalinhos
+  alias: [Casa de Gabriel, Casa Gabriel, Páteo dos Quintalinhos]
+  shape: point
+  location: {value: {lat: -15.03793, lon: 40.73045}, source: "https://www.openstreetmap.org/node/3391268993"}
+  placed_in: {value: Mozambique > Nampula Province > Island of Mozambique, source: "https://uniquemozambique.com/en/visit-ilha-de-mocambique/"}
+  within: {value: stone-town, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/", note: "the guide has it in the old town"}
+  stood: {source: "https://uniquemozambique.com/en/visit-ilha-de-mocambique/", note: "one of the old buildings, restored; no page read dates it"}
+  use: {value: guesthouse, source: "https://uniquemozambique.com/en/visit-ilha-de-mocambique/", note: "no page read says since when"}
+  access: {value: open, source: "https://viajacongus.com/en/mozambique/isla-de-mozambique/", note: "named as Casa de Gabriel among the guesthouses of this guide, checked on 30 November 2026, at about 60-130 US dollars a night"}
+  visible: something
+  picture: {rule: "The courtyard of the house", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://www.openstreetmap.org/node/3391268993"
+  - "https://viajacongus.com/en/mozambique/isla-de-mozambique/"
+  - "https://uniquemozambique.com/en/visit-ilha-de-mocambique/"
+  - "https://mocambiqueeporai.blogspot.com/2018/01/ilha-de-mocambique-ilha-onde-todos-os.html"
+  - "https://en.wikivoyage.org/wiki/Ilha_de_Mozambique"
+  - "https://pt.wikivoyage.org/wiki/Ilha_de_Moçambique"
+  - "https://www.gov.uk/foreign-travel-advice/mozambique/regional-risks"
+unmodelled: []
+notes: |
+  A small guesthouse in one of the island's old houses, restored by its Italian host, Gabriel, whose name it goes by too.
+  A visitor who wrote in March 2025 found it charming, cosy and very reasonably priced.
+  The map's point is about 60 m from the Grand Mosque, at the edge of Macuti Town, though the guide of November 2026 has the house in the old town.
+  He has hired out bicycles by the day, by both Wikivoyages; the island takes about 20 minutes to walk from end to end.

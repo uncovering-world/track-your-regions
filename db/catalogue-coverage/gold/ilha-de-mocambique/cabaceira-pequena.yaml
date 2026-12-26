@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cabaceira-pequena
+statements:
+  name: Cabaceira Pequena
+  shape: area
+  placed_in: {value: Mozambique > Nampula Province > Mossuril District > Cabaceira Pequena, source: "https://www.mossuriloficial.com/pt/poi/poco-de-vasco-da-gama/"}
+  access: {value: open, source: "https://www.mossuriloficial.com/pt/poi/poco-de-vasco-da-gama/", note: "a village where people live. By boat from the Island of Mozambique, or by an unpaved road whose last stretch of sand can be flooded at high tide; the well is free and has no hours. The British travel advice, read on 24 December 2026, names two other districts of Nampula Province to keep away from, Memba and Eráti"}
+  visible: something
+  picture: {rule: "The Well of Vasco da Gama, or the shore of the village with its boats", note: "the one file on Commons named after the well has the coordinates of the church of Cabaceira Grande, so it may show another well"}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.mossuriloficial.com/pt/poi/poco-de-vasco-da-gama/"
+  - "https://www.mossuriloficial.com/pt/poi/as-mesquitas-do-distrito-de-mossuril/"
+  - "https://clubofmozambique.com/news/ambassador-vrooman-officially-launches-the-sea-sound-project-to-preserve-and-promote-cultural-heritage-on-mozambique-island-244422/"
+  - "https://mocambiqueeporai.blogspot.com/2016/03/e-finalmente-ilha-de-mocambique.html"
+  - "https://www.gov.uk/foreign-travel-advice/mozambique/regional-risks"
+unmodelled:
+  - fact: "The tomb of Mussa Bin Bique, the sheikh whose name Mozambique bears, is near the Well of Vasco da Gama in Cabaceira Pequena"
+    class: person-tie
+    missing: "who is buried in a place"
+notes: |
+  A fishing village among mangroves and coconut palms across the bay from the Island of Mozambique. A travel blog of 2016 calls it Arab in origin.
+  Visitors come for the Well of Vasco da Gama, Cotta-cottha to the villagers, who still draw water from it. By the
+  visitors' site of Mossuril the men of his fleet came for water here in March 1498 and three of his sailors were killed in the fight over it; the Portuguese
+  strengthened or widened the well about 1500, by some sources. It has been a listed relic since 9 May 1964.
+  Near by is the tomb of Mussa Bin Bique, the sheikh whose name the country bears. The blog of 2016 saw the ruins of a mosque too.
+  The first converts of the Qadiriyya, one of the Sufi orders that reached this coast from the 19th century, were from this village.
+  The mosques may be visited outside the hours of prayer, with leave, without shoes and in modest dress.
+  Boats are still built here by hand. A dhow of 8.5 m, made for a project on the songs and stories of the fishing people,
+  carried residents between the village and the island by September 2023 (Club of Mozambique).
