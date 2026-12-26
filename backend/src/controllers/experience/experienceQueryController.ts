@@ -26,6 +26,7 @@ import {
   descriptionAdaptedSql, descriptionSourceSql, KINDS, MEMBERSHIPS, noLongerSql, placeKindsSql, placeListedTodaySql,
   placeNoLongerSql, placeOfferedSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
 } from '../../db/membership.js';
+import { parseBbox, type Bbox } from '../../db/bboxEnvelopes.js';
 import { TODAY } from '../../db/readDays.js';
 import { namingLivesSql } from '../../db/lifePlaceNames.js';
 import { shownNameSql, wholeOfSql } from '../../db/placeWholes.js';
@@ -312,6 +313,7 @@ export async function getExperiencesByRegion(
   // name after today is not known.
   const { list } = await readRegionList({
     regionId, includeChildren: q.includeChildren !== 'false', limit, offset, caller, kindId: q.kindId,
+    bbox: parseBbox(q.bbox) ?? undefined,
   });
   return list;
 }
@@ -326,8 +328,11 @@ export async function getExperiencesByRegion(
  * With `kindId`, one kind's: its places, their count and its sections. A place's
  * row is the same either way. The tail's counts stay every kind's, a few rows
  * the caller picks its kind from.
+ *
+ * With `bbox`, the places a map drawing that view shows, and their count; the
+ * sections and the tail's counts stay the region's.
  */
-export async function readRegionList({ regionId, includeChildren, limit, offset, caller, year, kindId }: {
+export async function readRegionList({ regionId, includeChildren, limit, offset, caller, year, kindId, bbox }: {
   regionId: number;
   includeChildren: boolean;
   limit: number;
@@ -335,6 +340,7 @@ export async function readRegionList({ regionId, includeChildren, limit, offset,
   caller: Express.User | undefined;
   year?: number;
   kindId?: number;
+  bbox?: Bbox;
 }): Promise<{ list: ExperiencesByRegionResponse; notYet: NotYetExperience[] }> {
 
   const userRole = caller?.role;
@@ -343,7 +349,7 @@ export async function readRegionList({ regionId, includeChildren, limit, offset,
 
   const curateAs = userRole === 'admin' || userRole === 'curator' ? userRole : undefined;
   const { query, countQuery, params, countParams } = buildRegionQueries({
-    regionId, includeChildren, showRejected, limit, offset, userId, curateAs, year, kindId,
+    regionId, includeChildren, showRejected, limit, offset, userId, curateAs, year, kindId, bbox,
   });
   const section = noLongerQuery({ regionId, includeChildren, userId, curateAs, read: { section: 'no-longer', year }, kindId });
   const notYetSection = year === undefined

@@ -15428,6 +15428,12 @@ export type GetExperiencesByRegionByRegionIdParams = {
    */
   kindId?: number;
   /**
+   * The places with a pin in this view, `west,south,east,north`, and their count; the whole region's where absent.
+   * @maxLength 100
+   * @pattern ^-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?$
+   */
+  bbox?: string;
+  /**
    * @minimum 1
    * @maximum 5000
    */
