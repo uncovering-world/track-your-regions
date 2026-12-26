@@ -7032,11 +7032,11 @@ nothing, so another list can take it. Discover's list is by the place, and so is
   Körner both lived in Vienna. They stand in the order the places had, the best known first where the kind
   measures fame (`byFame`), then by name. A person's places go by the first year they were there, those with
   no year last, then by name.
-- **A row opens with the address** (`wordsUnderPerson` in `lifeWords.ts`, `address` of the row), in English where there is
-  an English line and with a capital first letter, and under it says what they did there and when: "Dreimarksteingasse 8" over "Worked here, 1821",
-  "Spent time here" where no act was read. The place's own name comes before what they did, unless the address says it,
-  and its subtitle after, parted by a middle dot. The person's name is not repeated. A row of a place with no address
-  opens with what they did, and a second line holds its own name and its subtitle, where it has them.
+- **A row opens with the house's own name, or else its address** (`wordsUnderPerson` in `lifeWords.ts`), and under it says
+  what they did there and when: "Smolny Institute" or "Dreimarksteingasse 8" over "Worked here, 1821", "Spent time here"
+  where no act was read. The address of a named house comes after that, without what the name says already, and the subtitle
+  last, parted by middle dots. An address is in English where there is an English line, with a capital first letter. The
+  person's name is not repeated. A row of a place with neither opens with what they did.
 - **The map is credited once** above the people, "© OpenStreetMap contributors", where a row under a person has an
   address of the map's (`showsMapAddress`, ADR-0059).
 - **The head** (`PersonHeader`) shows the person's portrait (below). A line parts one person from the next and none parts them
