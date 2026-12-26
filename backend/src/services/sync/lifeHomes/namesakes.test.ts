@@ -67,16 +67,18 @@ async function choose(
   return { ...rest, whose: Object.fromEntries(chosen.map(home => [home.place.item, home.lives.map(({ name }) => name)])), standing: standing.map(({ item }) => item) };
 }
 
-/** Answers as the articles above read: a namesake where one stands, and that they lived there. */
-const answering = (confidence = 0.9) => async (state: Record<string, unknown>, questions: Record<string, JevChoiceAsked>) => {
+/** Answers as the articles above read: a namesake where one stands, that they lived there, and, of all but `dull`, that one would come for them. */
+const answering = (confidence = 0.9, dull: readonly string[] = []) => async (state: Record<string, unknown>, questions: Record<string, JevChoiceAsked>) => {
   const another = NAMESAKES.some(([name, title]) => name === state.person && title === state.place);
   const choiceOf = (key: string) => {
     if (key === 'whom') return another ? 'another' : 'them';
+    if (key === 'knownFor') return dull.includes(String(state.person)) ? 'station' : 'deeds';
+    if (key === 'comesFor') return 'person';
     if (['from', 'until'].includes(key)) return 'none';
     return key === 'lived' ? 'yes' : 'no';
   };
   return {
-    answers: Object.fromEntries(Object.keys(questions).map(key => [key, { choice: choiceOf(key), confidence, probabilities: {} }])),
+    answers: Object.fromEntries(Object.keys(questions).map(key => [key, { choice: choiceOf(key), confidence, probabilities: { [choiceOf(key)]: confidence } }])),
     model: JEV_MODEL, inputTokens: 1200,
   };
 };
@@ -183,6 +185,46 @@ describe('somebody there for a post alone', () => {
       [says('Sanssouci', director, [FREDERICK_WILLIAM_IV, 'Frederick William IV']), says('Clarence', director)]);
     expect(whose).toEqual({ Sanssouci: ['Frederick William IV'] });
     expect({ posts, namesakes }).toEqual({ posts: 2, namesakes: 0 });
+  });
+});
+
+describe('a house nobody of a list is at (ADR-0328)', () => {
+  const [DUKE, MORRIS]: Array<[string, string]> = [['Q1', 'A Duke'], ['Q2', 'William Morris']];
+  const houses = [place('Sanssouci'), place('Clarence')];
+
+  it('is told of where one of its people draws a traveller, for everybody there, and is no place where none does', async () => {
+    vi.mocked(askJevChoices).mockImplementation(answering(0.9, ['A Duke']));
+    expect(await choose(houses, [says('Sanssouci', DUKE, MORRIS), says('Clarence', DUKE)]))
+      .toMatchObject({ whose: { Sanssouci: ['A Duke', 'William Morris'] }, undrawn: 1, standing: [], waiting: 0 });
+  });
+
+  it('leaves the kind where it is held and nobody there draws a traveller', async () => {
+    vi.mocked(askJevChoices).mockImplementation(answering(0.9, ['A Duke']));
+    expect(await choose([houses[1]], [says('Clarence', DUKE)], { held: ['Clarence'] })).toMatchObject({ whose: {}, undrawn: 1, standing: [] });
+  });
+
+  it('asks nothing of the kind of a listed person', async () => {
+    expect(await choose([place('Paisley')], [says('Paisley', [PRINCE, 'Prince'])])).toMatchObject({ whose: { Paisley: ['Prince'] }, undrawn: 0 });
+    expect(vi.mocked(askJevChoices).mock.calls[0][1]).not.toHaveProperty('knownFor');
+  });
+
+  it('waits where it is new and stands where it is held, while the one who might draw is unread', async () => {
+    vi.mocked(askJevChoices).mockImplementation(async (state, questions) => {
+      if (state.person === 'William Morris') throw new Error('Jev answered 500');
+      return answering(0.9, ['A Duke'])(state, questions);
+    });
+    expect(await choose(houses, [says('Sanssouci', DUKE, MORRIS), says('Clarence', DUKE, MORRIS)], { held: ['Clarence'] }))
+      .toMatchObject({ whose: {}, undrawn: 0, standing: ['Clarence'], waiting: 1, why: 'failed' });
+  });
+
+  it('asks again of somebody a list named when their answer was kept', async () => {
+    LISTED.set(MORRIS[0], { wikidata: MORRIS[0], name: MORRIS[1], list: 'local' });
+    await choose([houses[1]], [says('Clarence', MORRIS)]);
+    LISTED.delete(MORRIS[0]);
+    expect(await choose([houses[1]], [says('Clarence', MORRIS)])).toMatchObject({ whose: { Clarence: ['William Morris'] } });
+    expect(askJevChoices).toHaveBeenCalledTimes(2);
+    await choose([houses[1]], [says('Clarence', MORRIS)]);
+    expect(askJevChoices).toHaveBeenCalledTimes(2);
   });
 });
 

@@ -84,11 +84,13 @@ export function readHomes(pairs: readonly HomePair[], { store, onCalls, ...optio
 /** Somebody a house's article admits, with who they were as Wikidata says it; null where it says nothing. */
 export interface AdmittedPair extends HomePair {
   who: string | null;
+  /** Whether a list names them; of nobody else is it asked whether they draw a traveller there (ADR-0328). */
+  onList: boolean;
 }
 
 /** One pair asked its questions; an answer outside its options leaves the pair unread, and is kept for its cost. */
-async function askHomeActs({ person, name, who, article }: AdmittedPair, store: HomeReadingStore): Promise<Answered<HomeActsReading>> {
-  const { state, questions } = homeActsQuestion(name, who, article);
+async function askHomeActs({ person, article, ...asked }: AdmittedPair, store: HomeReadingStore): Promise<Answered<HomeActsReading>> {
+  const { state, questions } = homeActsQuestion(asked, article);
   const { answers, model, inputTokens } = await askJevChoices(state, questions);
   const reading = homeActsOf(questions, answers);
   return {
@@ -102,14 +104,16 @@ async function askHomeActs({ person, name, who, article }: AdmittedPair, store: 
 
 /**
  * Whether each admitted person is the one their house's article means, and what they did there. Somebody
- * asked about while nothing said who they were is asked again once something does.
+ * asked about while nothing said who they were is asked again once something does, and so is somebody whom
+ * a list named then and none does now.
  */
 export function readHomeActs(pairs: readonly AdmittedPair[], { store, ...options }: HomeReadOptions): Promise<Readings<HomeActsReading>> {
   const known = new Set(pairs.filter(({ who }) => who !== null).map(({ person }) => person));
+  const onNoList = new Set(pairs.filter(({ onList }) => !onList).map(({ person }) => person));
   return askPairs(pairs, {
     keyOf: keyOfHome,
     kept: async people => new Map((await store.keptActs(people, HOME_ACTS_QUESTION_VERSION, JEV_MODEL))
-      .filter(({ person, reading }) => reading.namesake !== null || !known.has(person))
+      .filter(({ person, reading }) => (reading.namesake !== null || !known.has(person)) && (reading.draws !== null || !onNoList.has(person)))
       .map(({ person, key, reading }) => [`${person}\n${key}`, reading])),
     ask: ([pair]) => askHomeActs(pair, store),
   }, options);
