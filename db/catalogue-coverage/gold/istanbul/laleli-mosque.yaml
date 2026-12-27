@@ -14,7 +14,9 @@ statements:
     - {from: "1763", until: "1763", source: "https://kvmgm.ktb.gov.tr/tr-44099/istanbul-turbeler-muze-mudurlugu.html", note: "the tomb of Mustafa III"}
     - {from: "1783", until: "1783", source: "https://en.wikipedia.org/wiki/Laleli_Mosque", note: "restored after a fire, in its first look; the infobox's year of completion"}
     - {from: "1956", until: "1957", source: "https://tr.wikipedia.org/wiki/Laleli_Külliyesi", note: "the market beneath cleared of the earth that had filled it since the earthquake of 1766, and a row of vaulted shops built in place of the terrace wall"}
-  maker: {value: Mehmed Tahir Ağa, role: architect, source: "https://kvmgm.ktb.gov.tr/tr-44099/istanbul-turbeler-muze-mudurlugu.html", note: "the tomb of Mustafa III, built in 1763; the mosque is his by attribution only"}
+  maker:
+    - {value: Mehmed Tahir Ağa, role: architect, source: "https://kvmgm.ktb.gov.tr/tr-44099/istanbul-turbeler-muze-mudurlugu.html", note: "the tomb of Mustafa III, built in 1763"}
+    - {value: Mehmed Tahir Ağa, role: architect, attributed: true, source: "https://en.wikipedia.org/wiki/Laleli_Mosque", note: "the mosque, which no document of its time gives him"}
   use:
     - {value: mosque, from: "1764", source: "https://en.wikipedia.org/wiki/Laleli_Mosque"}
     - {value: market, until: "", source: "https://de.wikipedia.org/wiki/Laleli-Moschee", note: "in the vaults beneath, until they were filled with earth after the earthquake of 1766"}
@@ -37,9 +39,6 @@ sources:
   - "https://kvmgm.ktb.gov.tr/tr-44099/istanbul-turbeler-muze-mudurlugu.html"
   - "https://dosim.ktb.gov.tr/Eklenti/151542,muze-ziyaret-saatleri-listesi-2026--2027-kispdf.pdf?0"
 unmodelled:
-  - fact: "Mehmed Tahir Ağa is the architect of the Laleli Mosque by attribution: no document of its time confirms it"
-    class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
   - fact: "The tomb of Mustafa III at the Laleli Mosque keeps its own hours, 08:30-17:00 and shut on Mondays by the table for 1 October 2026 to 1 April 2027"
     class: part-state
     missing: "the hours and closing days of one building of a complex that has no file of its own"

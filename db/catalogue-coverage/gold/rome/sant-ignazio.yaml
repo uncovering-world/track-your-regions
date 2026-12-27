@@ -10,7 +10,9 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   construction: {from: "1626-08-02", until: "1650"}
-  maker: {value: Orazio Grassi, role: architect, source: "https://en.wikipedia.org/wiki/Sant%27Ignazio,_Rome"}
+  maker:
+    - {value: Orazio Grassi, role: architect, source: "https://en.wikipedia.org/wiki/Sant%27Ignazio,_Rome"}
+    - {value: Alessandro Algardi, role: architect, attributed: true, source: "https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Ignazio_di_Loyola_in_Campo_Marzio", note: "the façade"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Sant%27Ignazio,_Rome
   picture: "Church of Sant'Ignazio di Loyola.jpg"
@@ -27,6 +29,5 @@ notes: |
   The church of the Roman College. Its foundation stone was laid on 2 August 1626 and it was opened for worship
   for the Jubilee of 1650; it was consecrated only in 1722. Andrea Pozzo painted the nave ceiling and the
   false dome around 1685. Cardinal Ludovisi chose the plans of the Jesuit Orazio Grassi, professor at the Roman
-  College; the Italian page adds that the façade is attributed to Alessandro Algardi, an attribution not written
-  as maker.
+  College; the Italian page adds that the façade is attributed to Alessandro Algardi.
   The website is where the Jesuits' address Wikidata names (santignazio.gesuiti.it) now leads.

@@ -18,6 +18,7 @@ statements:
     - {value: Pedro Pinto, role: artist, source: "https://pt.wikipedia.org/wiki/Mercado_do_Livramento", note: "tiles, with José António Jorge Pinto"}
     - {value: José António Jorge Pinto, role: artist, source: "https://pt.wikipedia.org/wiki/Mercado_do_Livramento", note: "tiles"}
     - {value: Augusto Cid, role: artist, source: "https://www.mun-setubal.pt/mercado-livramento-150-anos/", note: "four sculptures of people of the market"}
+    - {value: Rosa Rodrigues, role: artist, attributed: true, source: "https://www.mun-setubal.pt/mercado-livramento-150-anos/", note: "the two tile panels of 1944, made at the Battistini factory; the Portuguese article gives them to her without a doubt"}
   use: {value: food market, from: "1876-07-31", source: "https://www.mun-setubal.pt/mercado-livramento-150-anos/"}
   access: {value: open, source: "https://www.mun-setubal.pt/mercado-livramento-150-anos/", note: "free, every morning from Tuesday to Sunday (page of 2026)"}
   visible: something
@@ -31,10 +32,7 @@ sources:
   - "https://www.mun-setubal.pt/mercado-livramento-150-anos/"
   - "https://pt.wikipedia.org/wiki/Mercado_do_Livramento"
   - "https://en.wikivoyage.org/wiki/Setúbal"
-unmodelled:
-  - fact: "Two tile panels of 1944 are attributed to Rosa Rodrigues, of the Battistini factory"
-    class: attributed-maker
-    missing: "a maker held by attribution only"
+unmodelled: []
 notes: |
   The fish market of Setúbal, a hall of three naves lit from the roof, with fruit, vegetables, cheese and bread beside the slabs of fish. Some 5,700 tiles show the trades and landscapes of the town, its river and its fields.
   Go in the morning, and not on a Monday. The pages read give no hours.

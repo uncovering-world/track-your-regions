@@ -35,7 +35,7 @@ sources:
 unmodelled:
   - fact: "Kayserili Mehmed Ağa's part in the Yeni Valide Mosque of Üsküdar is unclear: it was built under him as chief architect"
     class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+    missing: "an unclear part in the work, of the chief architect it was built under"
 notes: |
   The mosque by the station and the ferry square of Üsküdar, on the Asian side, not the New Mosque of Eminönü, which
   was also called Yeni Valide and has its own file. Gülnuş Sultan is its founder by the Turkish article and by the

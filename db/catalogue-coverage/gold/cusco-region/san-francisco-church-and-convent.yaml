@@ -31,7 +31,7 @@ sources:
 unmodelled:
   - fact: "Francisco Domínguez Chávez is named as the architect of San Francisco by some and as its chief mason by others, who hold the architect unknown"
     class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+    missing: "a man named as architect by some and as mason by others, who is a maker here already"
   - fact: "The Franciscans of Cusco were in San Blas from 1534 and in the Inca palace of Qasana on the main square from 1538, before they came to their present ground in 1549"
     class: history
     missing: "an institution's earlier homes at other addresses"

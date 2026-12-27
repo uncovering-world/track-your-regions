@@ -19,6 +19,7 @@ statements:
   maker:
     - {value: John Watts, role: architect, source: "https://en.wikipedia.org/wiki/Old_Government_House,_Parramatta", note: "the enlargement of 1815"}
     - {value: Walter Liberty Vernon, role: architect, source: "https://www.nationaltrust.org.au/places/old-government-house/", note: "Government Architect, the restoration for the school"}
+    - {value: Francis Greenway, role: architect, attributed: true, source: "https://en.wikipedia.org/wiki/Old_Government_House,_Parramatta", note: "the central portico"}
   use:
     - {value: historic house museum, from: "1970", source: "https://www.nationaltrust.org.au/places/old-government-house/"}
     - {value: "boarding house of The King's School", from: "1910", until: "196X", source: "https://www.nationaltrust.org.au/places/old-government-house/", note: "for the next 55 years, by the page; the state's register has it to 1970"}
@@ -43,9 +44,6 @@ unmodelled:
   - fact: "Old Government House was put on the New South Wales State Heritage Register on 2 April 1999 and on the Australian National Heritage List on 1 August 2007"
     class: designation
     missing: "a state's and a nation's own listing, besides the World Heritage one that listed holds"
-  - fact: "The central portico of Old Government House is attributed to Francis Greenway"
-    class: attributed-maker
-    missing: "a maker of a part held as probable, apart from one known for certain"
   - fact: "Arthur Phillip's cottage at Parramatta stood on the site of Old Government House until Governor Hunter had its remains cleared in 1799"
     class: history
     missing: "an earlier cottage of another governor on the same site"

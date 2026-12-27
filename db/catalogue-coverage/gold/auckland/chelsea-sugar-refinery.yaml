@@ -21,7 +21,9 @@ statements:
     - {until: "1963", source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "a new store for bulk sugar; the main chimney had come down in 1961"}
     - {until: "1972", source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "the big warehouse"}
     - {until: "1982", source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "a large rebuilding, with a silo"}
-  maker: {value: Boylan and Lundon, role: designer, source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "the earthworks and other works of 1883 and 1884"}
+  maker:
+    - {value: Boylan and Lundon, role: designer, source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "the earthworks and other works of 1883 and 1884"}
+    - {value: James Muir, role: designer, attributed: true, source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "the refinery; an engineer of the Colonial Sugar Refining Company"}
   use:
     - {value: sugar refinery, from: "1884", source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "still working"}
     - {value: public park, from: "2008", source: "https://www.heritage.org.nz/list-details/7792/Listing", note: "the land round the works; people had been let in before"}
@@ -47,9 +49,6 @@ unmodelled:
   - fact: "James K. Baxter, a poet, cleaned at the refinery for three weeks in 1969 and wrote a ballad against it"
     class: person-tie
     missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
-  - fact: "The refinery was probably designed by James Muir, an engineer of the Colonial Sugar Refining Company, by the national heritage list"
-    class: attributed-maker
-    missing: "a maker held by attribution, apart from a maker known for certain"
 notes: |
   The big works on the harbour that has made New Zealand's sugar since 1884, day and night. It is the only sugar refinery ever built in the country, and ships still bring raw sugar to its own wharf.
   A park with old trees and the ponds of the works lies around it, public since 2008, and a path leads through it. At the water is a café with a playground, known for its cakes and high tea.

@@ -40,7 +40,7 @@ sources:
 unmodelled:
   - fact: "The first design of Havana Cathedral is by an unknown hand; the Jesuit José Javier Alaña has been suggested"
     class: attributed-maker
-    missing: "a maker held as possible, apart from one known for certain"
+    missing: "one of several possible makers whom a historian has suggested, where the page calls the maker unknown"
   - fact: "The great round window of Havana Cathedral is to be out for four or five months while it is restored, with an artwork by Aluan Argüelles in its place, by 14ymedio of 7 October 2026; it is to be ready by April 2027"
     class: part-state
     missing: "a part of a place under repair while the rest is open"

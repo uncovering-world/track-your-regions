@@ -19,6 +19,7 @@ statements:
     - {until: "1963", source: "https://en.wikipedia.org/wiki/Parnell_Rose_Gardens", note: "the Netherlands War Memorial"}
     - {until: "1925", source: "https://en.wikipedia.org/wiki/Parnell_Rose_Gardens", note: "the stone entrance"}
     - {until: "1905~", source: "https://en.wikipedia.org/wiki/Parnell_Rose_Gardens", note: "Kohanga, the house that is now the café"}
+  maker: {value: Charles Le Neve Arnold, role: architect, attributed: true, source: "https://en.wikipedia.org/wiki/Parnell_Rose_Gardens", note: "Kohanga, the house of about 1905"}
   use:
     - {value: public park, from: "1915", source: "https://en.wikipedia.org/wiki/Parnell_Rose_Gardens", note: "the year a court settled the price the city paid; no page read gives the opening of the park, and the article on Parnell has it made in 1913"}
     - {value: tea house and café, from: "1925", source: "https://en.wikipedia.org/wiki/Parnell_Rose_Gardens", note: "in the house"}
@@ -38,10 +39,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Parnell_Rose_Gardens"
   - "https://en.wikipedia.org/wiki/Parnell,_New_Zealand"
   - "https://www.wikidata.org/wiki/Q7139321"
-unmodelled:
-  - fact: "The house in the Parnell Rose Garden, now a café, was built around 1905 and is likely to be by Charles Le Neve Arnold, by the English article"
-    class: attributed-maker
-    missing: "a maker held by attribution, or two rival ones, apart from a maker known for certain"
+unmodelled: []
 notes: |
   More than 5,000 roses above the harbour, at their best between October and April, among them a garden of old kinds and a white garden where couples marry. Every November the Parnell Festival of Roses fills it with stalls and music.
   The café, Luxerose, is in the wooden house of Emily Gillies, whose land this was, a tea house since 1925. In 1914 the ratepayers voted for a loan to buy the ground.

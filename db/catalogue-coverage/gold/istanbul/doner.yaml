@@ -47,7 +47,7 @@ unmodelled:
     missing: "a food sold in an open set of places, of which held_at names only those with a file"
   - fact: "The upright spit of döner is credited to İskender Efendi of Bursa in the 1850s, or to Hamdi Usta of Kastamonu around 1830"
     class: attributed-maker
-    missing: "two rival makers of a dish; maker holds one known for certain"
+    missing: "two rival makers of a dish"
   - fact: "Döner in bread has been sold in Istanbul since the middle of the 1960s at the latest"
     class: first-date
     missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"

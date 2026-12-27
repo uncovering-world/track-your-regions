@@ -22,6 +22,7 @@ statements:
   maker:
     - {value: Baldassare Fontana, role: artist, source: "https://en.wikipedia.org/wiki/St._Andrew's_Church,_Kraków", note: "the stucco"}
     - {value: Karl Dankwart, role: artist, source: "https://en.wikipedia.org/wiki/St._Andrew's_Church,_Kraków", note: "the paintings; the Polish article gives them to Fontana too"}
+    - {value: Francesco Placidi, role: artist, attributed: true, source: "https://en.wikipedia.org/wiki/St._Andrew's_Church,_Kraków", note: "the high altar, of the 18th century"}
   use:
     - {value: church, from: "1098", source: "https://pl.wikipedia.org/wiki/Kościół_św._Andrzeja_w_Krakowie", note: "of the settlement of Okół, below Wawel, and since 1320 of the Poor Clares"}
     - {value: monastery, from: "1320", source: "https://pl.wikipedia.org/wiki/Kościół_św._Andrzeja_w_Krakowie", note: "of the Poor Clares, who still live beside it"}
@@ -37,10 +38,7 @@ sources:
   - "https://pl.wikipedia.org/wiki/Kościół_św._Andrzeja_w_Krakowie"
   - "https://de.wikipedia.org/wiki/Andreaskirche_(Krakau)"
   - "https://krakow.travel/en/17711-krakow-st-andrews-church"
-unmodelled:
-  - fact: "The high altar of St Andrew's Church in Kraków, of the 18th century, is attributed to Francesco Placidi"
-    class: attributed-maker
-    missing: "a maker held as probable"
+unmodelled: []
 notes: |
   The best kept Romanesque church of Kraków, and the only one, it is told, that held out when the Mongols burnt the town in 1241: the slits low in the front were for
   archers, and the people of the settlement had fled inside. Its walls are of limestone and sandstone in turn; two eight-sided towers with paired windows carry

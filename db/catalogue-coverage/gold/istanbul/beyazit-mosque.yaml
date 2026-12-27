@@ -42,7 +42,7 @@ sources:
 unmodelled:
   - fact: "The architect of the Beyazıt Mosque is not known for certain: Yakubşah, Hayreddin and Kemaleddin have each been named"
     class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+    missing: "rival makers, none likelier than the others"
   - fact: "The Museum of Turkish Calligraphy Art in the madrasa of the Beyazıt Mosque has been closed to the public for more than ten years"
     class: part-state
     missing: "the closure of one building of a complex that has no file of its own"

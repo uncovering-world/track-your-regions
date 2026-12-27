@@ -14,6 +14,7 @@ statements:
   maker:
     - {value: Paul Sorensen, role: designer, source: "https://www.nationaltrust.org.au/places/everglades/", note: "the garden"}
     - {value: Ted Cohen, role: builder, source: "https://en.wikipedia.org/wiki/Everglades,_Leura"}
+    - {value: Paul Sorensen, role: designer, attributed: true, source: "https://en.wikipedia.org/wiki/Everglades,_Leura", note: "the house"}
   stood: {from: "1938", source: "https://en.wikipedia.org/wiki/Everglades,_Leura"}
   use:
     - {value: "house and garden shown by the National Trust", from: "1962", source: "https://en.wikipedia.org/wiki/Everglades,_Leura", note: "bought by the trust in that year"}
@@ -38,9 +39,9 @@ unmodelled:
   - fact: "The backdrop of the garden theatre at Everglades in Leura is the sandstone porch of the London Chartered Bank of Australia, built in George Street, Sydney, in 1866"
     class: reused-part
     missing: "a part older than the place it stands in, brought from another building"
-  - fact: "The house at Everglades in Leura is attributed to Paul Sorensen, and Henri Van de Velde may have had a hand in the garden"
+  - fact: "Henri Van de Velde, the owner, may have had a hand in the garden of Everglades in Leura"
     class: attributed-maker
-    missing: "a maker held as attributed, apart from one known for certain"
+    missing: "an owner who only may have helped the maker known for certain"
   - fact: "A large house of Mrs Stonier, built in 1915-16, stood at Everglades in Leura where the Van de Veldes put theirs twenty years later"
     class: history
     missing: "what stood on the ground before the present house"

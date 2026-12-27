@@ -41,7 +41,7 @@ sources:
 unmodelled:
   - fact: "The bell turret of the Old Town House in Cape Town was probably put up by the master builder Hermann Schutte"
     class: attributed-maker
-    missing: "a maker held by attribution"
+    missing: "a maker held as probable of a part of which the file states no phase"
 notes: |
   The first city hall of Cape Town, a small Rococo building with a three-arched portico on Greenmarket Square. It holds the
   Michaelis Collection, 17th-century Dutch and Flemish paintings with works by Frans Hals, Jan Steen, Jacob van Ruisdael

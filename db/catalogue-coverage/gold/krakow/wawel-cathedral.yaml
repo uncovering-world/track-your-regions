@@ -57,6 +57,7 @@ statements:
     - {value: Antoni Madeyski, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the tombs of Queen Jadwiga, 1902, and of Władysław III of Varna, 1906"}
     - {value: Józef Mehoffer, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "paintings of the treasury, 1900-1902, and of the Szafraniec Chapel with its window, 1908"}
     - {value: Włodzimierz Tetmajer, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "paintings of the chapel of the Holy Trinity, early 20th century"}
+    - {value: Giovanni Trevano, role: architect, attributed: true, source: "https://pl.wikipedia.org/wiki/Bazylika_Archikatedralna_św._Stanisława_i_św._Wacława_w_Krakowie", note: "the wall of 1619 with its three gates"}
   use:
     - {value: cathedral, source: "https://en.wikipedia.org/wiki/Wawel_Cathedral", note: "seat of the archbishop of Kraków"}
     - {value: coronation church, from: "1320-01-20", until: "1734-01-17", source: "https://pl.wikipedia.org/wiki/Dzwon_Zygmunt", note: "the first was that of Władysław I Łokietek, in the ruined second cathedral; the last that of Augustus III"}
@@ -84,9 +85,6 @@ unmodelled:
   - fact: "Kings of Poland were crowned in Wawel Cathedral in Kraków from 1320 to 1734, and nearly all from Władysław I Łokietek on are buried in it, Casimir IV Jagiellon in the Holy Cross Chapel and the last Jagiellons in the Sigismund Chapel, with Tadeusz Kościuszko, Józef Piłsudski and the poets Adam Mickiewicz and Juliusz Słowacki; Karol Wojtyła, later Pope John Paul II, said his first mass there on 2 November 1946 and was ordained a bishop there on 28 September 1958"
     class: person-tie
     missing: "persons crowned, buried or ordained in a church, with the dates"
-  - fact: "The wall round Wawel Cathedral in Kraków with its three gates, of 1619, was designed probably by Giovanni Trevano"
-    class: attributed-maker
-    missing: "a maker who is only probable"
   - fact: "The Cathedral Museum of Wawel Cathedral in Kraków is shut on Sundays and holidays, when the cathedral is open"
     class: part-state
     missing: "the weekly closing of one part of a place"

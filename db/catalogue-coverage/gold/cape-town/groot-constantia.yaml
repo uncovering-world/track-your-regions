@@ -19,6 +19,8 @@ statements:
     - {from: "1926", until: "1927", source: "https://grootconstantia.co.za/our-history/", note: "the manor house built up again after the fire of December 1925; it opened as a museum in 1927"}
   maker:
     - {value: Franklin Kendall, role: architect, source: "https://grootconstantia.co.za/our-history/", note: "of the rebuilding after the fire"}
+    - {value: Anton Anreith, role: artist, source: "https://nl.wikipedia.org/wiki/Groot_Constantia", note: "the pediment of the Cloete Cellar"}
+    - {value: Louis Michel Thibault, role: architect, attributed: true, source: "https://nl.wikipedia.org/wiki/Groot_Constantia", note: "the Cloete Cellar, for its neoclassical forms; the article says that nothing proves it"}
   stood: {from: "1685", source: "https://grootconstantia.co.za/our-history/", note: "the estate on this ground; the fire of 1925 took the manor house, not the farm"}
   use:
     - {value: wine farm, from: "1685", source: "https://grootconstantia.co.za/about-us/"}
@@ -44,9 +46,6 @@ sources:
   - "https://www.iziko.org.za/museums/groot-constantia/"
   - "https://constantiawineroute.com/our-winefarms/"
 unmodelled:
-  - fact: "Louis Michel Thibault and Anton Anreith are regarded as the architect and the sculptor of the Cloete Cellar and of Hendrik Cloete's work on the manor house at Groot Constantia; the Dutch article says that nothing proves it of Thibault"
-    class: attributed-maker
-    missing: "a maker held by attribution"
   - fact: "Simon van der Stel, governor of the Cape, lived at Groot Constantia after he left office in 1699 and died there on 24 June 1712"
     class: person-tie
     missing: "a person's tie to a place, and its years"

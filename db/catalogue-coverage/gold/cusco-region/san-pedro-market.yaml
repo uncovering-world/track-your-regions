@@ -27,7 +27,7 @@ sources:
 unmodelled:
   - fact: "The older part of San Pedro Market is credited to Gustave Eiffel, who died in 1923, before it was built"
     class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+    missing: "a credit its own dates make impossible"
 notes: |
   Cusco's oldest covered market, an iron hall of 1,180 stalls by San Pedro station: fruit, bread, cheese, juices,
   cooked lunches, herbs for offerings and, more and more, things for tourists. Mayor Manuel Silvestre Frisancho

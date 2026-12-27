@@ -27,7 +27,7 @@ sources:
 unmodelled:
   - fact: "The Kadıköy Bull Statue is given to Isidore Bonheur by Wikivoyage, to Rouillard by the English article, and to both by the Turkish one"
     class: attributed-maker
-    missing: "a maker told as one of several, apart from one known for certain"
+    missing: "two rival makers, or both, by different pages"
 notes: |
   A bronze bull with its head down, the mark of Kadıköy and the place where people meet, at the crossing of six streets.
   How it came to Istanbul is not known for sure. By one story Sultan Abdülaziz ordered it with some two dozen animals after

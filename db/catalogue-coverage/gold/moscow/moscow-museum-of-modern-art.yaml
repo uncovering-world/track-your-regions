@@ -16,6 +16,7 @@ statements:
   maker:
     - {value: Matvey Kazakov, role: architect, source: "https://ru.wikipedia.org/wiki/Особняк_Губина"}
     - {value: Vladimir Adamovich, role: architect, source: "https://ru.wikipedia.org/wiki/Особняк_Губина", note: "the refitting of about 1922, and the repair of the front in the 1930s"}
+    - {value: Joseph Bové, role: architect, attributed: true, source: "https://ru.wikipedia.org/wiki/Особняк_Губина", note: "the rebuilding of 1823-1828; Osip Bove on the page"}
   use:
     - {value: art museum, from: "1999-12-15", source: "https://ru.wikipedia.org/wiki/Московский_музей_современного_искусства"}
     - {value: medical institute, from: "1922~", until: "1995", source: "https://ru.wikipedia.org/wiki/Особняк_Губина", note: "for tuberculosis and orthopaedics; later a physiotherapists' society and the research institute of rheumatology. The article on the museum has an institute here from 1920, and gives the end (https://ru.wikipedia.org/wiki/Московский_музей_современного_искусства)"}
@@ -39,10 +40,7 @@ sources:
   - "https://mmoma.ru/know/building"
   - "https://rah.ru/"
   - "https://mmoma.ru/know/building/petrovka"
-unmodelled:
-  - fact: "The rebuilding of the Gubin mansion in 1823-1828 is ascribed, not surely, to the architect Osip Bove"
-    class: attributed-maker
-    missing: "a maker who is only supposed"
+unmodelled: []
 notes: |
   Shows of the art of the 20th and 21st centuries in a merchant's mansion across the street from the Vysokopetrovsky Monastery.
   Tsereteli bought the house in 1995 and founded the museum. It keeps no display that stays; the shows change.

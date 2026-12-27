@@ -10,6 +10,7 @@ statements:
   placed_in: Turkey > Istanbul > Fatih
   within: {value: sultanahmet, source: "https://www.cemberlitashamami.com/en/", note: "in Sultanahmet, by its own page; the English article has the neighbourhood of Çemberlitaş"}
   construction: {until: "1584", source: "https://www.cemberlitashamami.com/en/history/", note: "finished in 992 AH by its inscription"}
+  maker: {value: Mimar Sinan, role: architect, attributed: true, source: "https://en.wikipedia.org/wiki/Çemberlitaş_Hamam", note: "often attributed to him; of the lists of his works only one, written after his death, names it"}
   use:
     - {value: bathhouse, from: "1584", source: "https://en.wikipedia.org/wiki/Çemberlitaş_Hamam"}
     - {value: restaurant, until: "2003-12", source: "https://en.wikipedia.org/wiki/Çemberlitaş_Hamam", note: "the women's cooling room alone; no page read gives the year it began"}
@@ -28,10 +29,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Çemberlitaş_Hamam"
   - "https://tr.wikipedia.org/wiki/Çemberlitaş_Hamamı"
   - "https://www.cemberlitashamami.com/en/"
-unmodelled:
-  - fact: "Çemberlitaş Hamamı is attributed to Mimar Sinan: one list of his works names it, written after his death, and it was likely built by the architects who worked under him"
-    class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+unmodelled: []
 notes: |
   A double bath beside the Column of Constantine, given by Nurbanu Sultan, mother of Murad III, so that its takings would keep the
   Valide-i Atik complex in Üsküdar. Almost everyone who bathes in it now is a visitor from abroad.

@@ -23,7 +23,7 @@ sources:
 unmodelled:
   - fact: "The Chōjū-jinbutsu-giga is traditionally attributed to Toba Sōjō Kakuyū; other painters have been named, and none is proven"
     class: attributed-maker
-    missing: "a value held as attributed or probable, apart from one known for certain"
+    missing: "a tradition, with rival names, none proven"
   - fact: "Kōzan-ji owns the Chōjū-jinbutsu-giga, which is kept in the Tokyo and Kyoto National Museums, while the temple shows reproductions"
     class: owner
     missing: "a work's owner apart from the place that holds it: held_at names the holder, and an owner that has deposited the work elsewhere has no field"

@@ -825,9 +825,15 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - A use is one a page tells of, not one the name suggests. An Inca royal estate is a use, as historians give
     it to Machu Picchu; the purpose in a modern name is not: the Temple of the Condor states no use.
   - A church shown by ticket is a church. It has the use `museum` only where a page says it is one.
-  - Every architect or builder a source credits with a phase is a maker. One held by attribution alone, or one
-    of two rivals, is not written: `maker` is strict, and a guess in it would count as a fact. The name goes to
-    `unmodelled`, class `attributed-maker`.
+  - Every architect or builder a source credits with a phase is a maker.
+  - A maker a source holds as probable is a `maker` with `attributed: true`: one person, or several who worked together, whom
+    the page calls the probable, presumed or supposed maker, or to whom it attributes the thing the file is of. Apollodorus of
+    Damascus has the mark on Trajan's Column. A person certain for one phase and probable for another has two statements, and
+    each `note` names its phase: Galdzak at Geghard. The mark comes from the page, never from what the catalogue holds.
+  - These are no probable maker, and the name goes to `unmodelled`, class `attributed-maker`, whose `missing` says which it is:
+    a rival, beside another or beside a maker who is certain; a name other pages contest or leave out; a legend or a story alone; a workshop, a school or a person
+    without a name; one scholar's own view; a maker held as probable of a part of which the file states no phase. In doubt the
+    name stays there.
   - A maker and a phase go together, both ways. An architect named in a phase's note is a maker, and a maker's
     building is a phase: Richard Paulick and the Berlin State Opera's rebuilding of 1951–1955. The article on
     the building often names them where the article on the institution in it does not.
@@ -944,7 +950,7 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - Each gap names its `class` from `gap-classes.yaml`, whose definitions say what the model lacks in
     words that hold across cities. A gap's `missing` says it for this fact; its class says which recurring
     lack it is, so that one lack met in several cities, and written in other words, is counted as one.
-    The bronze St Peter attributed to Arnolfo di Cambio and a Kyoto statue ascribed to a workshop are both
+    The two architects named for Auckland's Highwic and the Kraków altar ascribed to a workshop are both
     `attributed-maker`.
   - Each class carries a `verdict`, which the review of the first eight cities settled (#3373,
     `docs/research/2026-12-22-what-the-gold-cannot-say.md`). `asked`: the model is asked to hold it, in the

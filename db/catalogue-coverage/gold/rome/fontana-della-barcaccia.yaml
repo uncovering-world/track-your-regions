@@ -10,7 +10,9 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: piazza-di-spagna, source: https://en.wikipedia.org/wiki/Piazza_di_Spagna, note: "it stands in the middle of the square, in its open ground, so it is within the square and no part of it"}
   construction: {from: "1627", until: "1629"}
-  maker: {value: Pietro Bernini, role: artist}
+  maker:
+    - {value: Pietro Bernini, role: artist}
+    - {value: Gian Lorenzo Bernini, role: artist, attributed: true, source: "https://it.wikipedia.org/wiki/Fontana_della_Barcaccia", note: "probably finished it after his father died in August 1629"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Fontana_della_Barcaccia
   picture: "Barcaccia e scalinata.jpg"
@@ -22,14 +24,11 @@ sources:
   - https://en.wikipedia.org/wiki/Fontana_della_Barcaccia
   - https://it.wikipedia.org/wiki/Fontana_della_Barcaccia
   - https://en.wikipedia.org/wiki/Spanish_Steps
-unmodelled:
-  - fact: "The Barcaccia is Pietro Bernini's, and his son Gian Lorenzo Bernini possibly helped him and probably finished it after his death in August 1629"
-    class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+unmodelled: []
 notes: |
   A half-sunken boat fountain, set below street level for the Acqua Vergine's low pressure, at the foot of the
   Spanish Steps. Urban VIII commissioned it from Pietro Bernini (1623 on the English page, 1626 on the Italian);
-  it was made in 1627-1629. Gian Lorenzo's share is "possibly" and "probably" on the pages read, so only Pietro
-  is written as its maker.
+  it was made in 1627-1629. Gian Lorenzo's share is "possibly" and "probably" on the pages read, so he
+  is written as a maker by attribution, beside Pietro.
   A half-sunken boat (Q35872). The English page tells the flood of 1598 that stranded a boat here as legend, so
   no commemorates is written.

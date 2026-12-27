@@ -25,7 +25,7 @@ unmodelled:
     missing: "when a drink was first made; construction is a building's period, and a drink has no field for its beginning"
   - fact: "The three Zhao brothers of the distillery Yuanshenghao outside Qianmen are held to have found it"
     class: attributed-maker
-    missing: "the makers of a drink, known by tradition"
+    missing: "the makers of a drink, by legend alone"
   - fact: "Shops and eating houses all over Beijing sell erguotou"
     class: one-of-many-places
     missing: "a drink sold at an open set of places"

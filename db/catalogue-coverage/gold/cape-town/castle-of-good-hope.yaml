@@ -19,6 +19,7 @@ statements:
   maker:
     - {value: Pieter Dombaer, role: builder, source: "https://af.wikipedia.org/wiki/Kasteel_die_Goeie_Hoop", note: "the engineer who prepared the works with other craftsmen; named on the plaque at the entrance"}
     - {value: Douwe Gerbrandt Steyn, role: builder, source: "https://af.wikipedia.org/wiki/Kasteel_die_Goeie_Hoop", note: "master mason, with a key part in the building from 1672; named on the same plaque"}
+    - {value: Anton Anreith, role: artist, attributed: true, source: "https://af.wikipedia.org/wiki/Kasteel_die_Goeie_Hoop", note: "the ornament of the Kat Balcony of 1786-1790"}
   stood: {from: "1679", source: "https://en.wikipedia.org/wiki/Castle_of_Good_Hope"}
   use:
     - {value: seat of government of the Dutch Cape Colony, until: "", source: "https://af.wikipedia.org/wiki/Kasteel_die_Goeie_Hoop", note: "the governor lived here, and the Council of Policy and the court sat here, until the offices moved into the town"}
@@ -49,12 +50,12 @@ sources:
   - "https://castleofgoodhope.co.za/index.php/history-heritage/dungeons-historic-rooms/historic-rooms"
   - "https://www.iziko.org.za/museums/the-castle-of-good-hope/"
 unmodelled:
-  - fact: "The Kat Balcony of the Castle of Good Hope in Cape Town, rebuilt from 1786 to 1790, is given to the architect Louis Michel Thibault and the sculptor Anton Anreith by the English article; the Afrikaans one finds the ornament probably Anreith's and the design against all that Thibault stood for"
+  - fact: "The design of the Kat Balcony of the Castle of Good Hope in Cape Town, rebuilt from 1786 to 1790, is given to the architect Louis Michel Thibault by the English article, while the Afrikaans one finds it against all that he stood for"
     class: attributed-maker
-    missing: "a maker held by attribution"
+    missing: "a maker one page names and another argues against"
   - fact: "The two heraldic lions at the entrance of the Castle of Good Hope in Cape Town are attributed to Anton Anreith"
     class: attributed-maker
-    missing: "a maker held by attribution"
+    missing: "a maker held as probable of a part of which the file states no phase"
   - fact: "Cetshwayo, king of the Zulu, was banished to Cape Town in 1879 and held in the Castle of Good Hope"
     class: person-tie
     missing: "a person's tie to a place, and its years"

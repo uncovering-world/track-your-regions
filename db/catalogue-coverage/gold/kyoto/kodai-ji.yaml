@@ -28,7 +28,7 @@ sources:
 unmodelled:
   - fact: "Kodai-ji's garden is said to be the work of Kobori Enshū"
     class: attributed-maker
-    missing: a maker held as an attribution, apart from a maker known for certain
+    missing: "a tradition alone, of a garden of which the file states no phase"
   - fact: "Kōdai-ji's teahouses Kasa-tei and Shigure-tei and its moon-viewing platform were built at Fushimi Castle and moved to the temple in the Keichō era (1596-1615), and its front gate, built at the castle in that era, was moved later, at a date the page does not give"
     class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"

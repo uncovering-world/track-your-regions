@@ -41,7 +41,7 @@ unmodelled:
     missing: "a food sold in an open set of places, of which held_at names only those with a file"
   - fact: "Hacı Bekir, a confectioner of Istanbul, is often credited with the invention of Turkish delight, and historians of sweets doubt it"
     class: attributed-maker
-    missing: "a maker by a doubted tradition; maker holds one known for certain"
+    missing: "a legend of a dish, which historians doubt"
   - fact: "The loukoumi of Yeroskipou in Cyprus has a protected geographical indication, and the lokum of Afyon and Osmaneli is registered in Turkey; no page read gives the years"
     class: product-label
     missing: "a protected name of a food and when it was granted"

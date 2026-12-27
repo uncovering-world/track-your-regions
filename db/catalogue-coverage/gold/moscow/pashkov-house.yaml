@@ -20,6 +20,8 @@ statements:
     - {value: I. I. Sviyazev, role: architect, source: "https://ru.wikipedia.org/wiki/Дом_Пашкова"}
     - {value: N. L. Shevyakov, role: architect, source: "https://ru.wikipedia.org/wiki/Дом_Пашкова", note: "the Ivanov Hall of 1914"}
     - {value: V. I. Dolganov, role: architect, source: "https://ru.wikipedia.org/wiki/Дом_Пашкова", note: "the stair of 1934"}
+    - {value: Vasily Bazhenov, role: architect, attributed: true, source: "https://ru.wikipedia.org/wiki/Дом_Пашкова", note: "the house of 1784-1786, by tradition and by its manner; no paper names him"}
+    - {value: Joseph Bové, role: architect, attributed: true, source: "https://ru.wikipedia.org/wiki/Дом_Пашкова", note: "the belvedere put back in 1815-1818; Osip Bove on the page"}
   use:
     - {value: town house, from: "1786", until: "1839", source: "https://ru.wikipedia.org/wiki/Дом_Пашкова", note: "of the Pashkov family"}
     - {value: "school for sons of the nobility, then a grammar school", from: "1843", until: "1861", source: "https://ru.wikipedia.org/wiki/Дом_Пашкова", note: "the house had been bought for the university in 1839; the grammar school was there from 1852"}
@@ -36,13 +38,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Pashkov_House"
   - "https://ru.wikipedia.org/wiki/Дом_Пашкова"
   - "https://travelbelka.ru/ekskursii/mesta/dom-pashkova/"
-unmodelled:
-  - fact: "the design of the Pashkov House in Moscow is given to Vasily Bazhenov by tradition and by its manner; no paper names him"
-    class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
-  - fact: "the belvedere of the Pashkov House in Moscow was put back in 1815-1818 apparently by Joseph Bové"
-    class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+unmodelled: []
 notes: |
   A white palace on a hill across from the Kremlin, built for Pyotr Pashkov, a retired officer of the Guards whose father had been
   batman to Peter the Great. It was the first secular building in the city from whose windows one looked at the Kremlin's towers and not up at them, by the

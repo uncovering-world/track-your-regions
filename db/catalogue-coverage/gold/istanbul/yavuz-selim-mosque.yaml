@@ -35,10 +35,10 @@ sources:
 unmodelled:
   - fact: "The architect of the Yavuz Selim Mosque is disputed: Alaüddin, called Acem Ali, is thought to have built it, and it has been given to Sinan without a document"
     class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+    missing: "two rival makers, by different pages"
   - fact: "The tomb of the princes beside the Yavuz Selim Mosque is attributed to Mimar Sinan by one page and given to Acem Ali by another"
     class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+    missing: "two rival makers of one part, by different pages"
   - fact: "The tombs behind the Yavuz Selim Mosque keep their own hours by the table for 1 October 2026 to 1 April 2027: Selim I's every day 08:30-18:00, Hafsa Sultan's 08:30-17:00, the princes' shut on Mondays"
     class: part-state
     missing: "the hours and closing days of one building of a complex that has no file of its own"

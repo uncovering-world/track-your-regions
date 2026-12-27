@@ -5,6 +5,7 @@ ids: {wikidata: Q775562}
 statements:
   name: Bronze statue of Saint Peter
   made: {from: "12XX", source: "https://it.wikipedia.org/wiki/Statua_bronzea_di_san_Pietro", note: "late in the century, if it is Arnolfo di Cambio's; some put it at the beginning of the 5th century"}
+  maker: {value: Arnolfo di Cambio, role: artist, attributed: true, source: "https://it.wikipedia.org/wiki/Statua_bronzea_di_san_Pietro"}
   held_at: {value: st-peter-s-basilica, source: https://en.wikipedia.org/wiki/St._Peter%27s_Basilica}
   iconic: true
   wikipedia_url: https://it.wikipedia.org/wiki/Statua_bronzea_di_san_Pietro
@@ -16,10 +17,7 @@ kinds:
 sources:
   - https://en.wikipedia.org/wiki/St._Peter%27s_Basilica
   - https://it.wikipedia.org/wiki/Statua_bronzea_di_san_Pietro
-unmodelled:
-  - fact: "The bronze St Peter is attributed to Arnolfo di Cambio, and some date it to the 5th century"
-    class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+unmodelled: []
 notes: |
   The seated bronze against the north-east pier of the crossing, its foot worn by pilgrims. It is attributed
-  to Arnolfo di Cambio, late 13th century; some date it to the 5th. An attribution is not held (unmodelled).
+  to Arnolfo di Cambio, late 13th century; some date it to the 5th, with no other maker named.

@@ -17,7 +17,9 @@ statements:
     - {until: "18XX", source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie", note: "the main door moved from the south side to the west"}
     - {until: "1924", source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie", note: "the double stairs with an arcaded porch before the front, for the women; the same article has 1992 further on"}
     - {from: "1994", until: "1995", source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie", note: "the ark for the Torah scrolls made again"}
-  maker: {value: Zygmunt Prokesza, role: architect, source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie", note: "the stairs and the porch"}
+  maker:
+    - {value: Zygmunt Prokesza, role: architect, source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie", note: "the stairs and the porch"}
+    - {value: Giovanni Battista Falconi, role: artist, attributed: true, source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie", note: "the stucco of the vault; the page writes Jan Baptysta Falconi"}
   use:
     - {value: synagogue, from: "1644", until: "", source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie", note: "until the German occupation"}
     - {value: workshop, until: "", source: "https://pl.wikipedia.org/wiki/Synagoga_Izaaka_Jakubowicza_w_Krakowie", note: "a theatre's workshop, set up some months after December 1939"}
@@ -42,10 +44,7 @@ sources:
 unmodelled:
   - fact: "The Isaac Synagogue in Kraków is given to Giovanni Trevano, to Jan Laitnern or to Francesco Olivieri"
     class: attributed-maker
-    missing: "three rival makers of one building"
-  - fact: "The stucco of the vault of the Isaac Synagogue in Kraków is held to be probably by Jan Baptysta Falconi"
-    class: attributed-maker
-    missing: "a maker held as probable"
+    missing: "three rival makers, none likelier than the others"
   - fact: "Tadeusz Kantor worked as a scene painter in the theatre workshop set up in the Isaac Synagogue in Kraków, in 1943-1944"
     class: person-tie
     missing: "a person's work in a place, with the years"

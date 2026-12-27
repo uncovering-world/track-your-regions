@@ -32,7 +32,7 @@ sources:
 unmodelled:
   - fact: "The sculpture La Familia on the Plaza Hidalgo in Coyoacán is by Josué Morales by the Spanish article, by Antonio Álvarez Portugal and Josué by the city's page"
     class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+    missing: "two rival accounts of who made it, by different pages"
 notes: |
   The main square of Coyoacán, with the parish church on its south and the Casa Municipal on its north, an
   18th-century building called the Casa de Cortés though Cortés never lived in it. The kiosk with a stained-glass

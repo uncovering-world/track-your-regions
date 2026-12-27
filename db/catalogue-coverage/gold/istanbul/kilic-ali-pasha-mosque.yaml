@@ -37,7 +37,7 @@ sources:
 unmodelled:
   - fact: "Whether Sinan designed the madrasa of the Kılıç Ali Pasha Mosque is in doubt: it is missing from the official list of his works"
     class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+    missing: "a doubt about one part, beside the maker known for certain"
 notes: |
   The grand admiral's mosque at Tophane, a small Hagia Sophia in plan, by Sinan, who was then in his 90s by the
   English article. It was raised on ground won from the sea, because an admiral, the story goes, should build there;

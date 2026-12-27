@@ -37,6 +37,7 @@ statements:
     - {value: Tommaso Dolabella, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "pictures of the life of St Hyacinth and others"}
     - {value: Andrea Castello, role: builder, source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the Zbaraski chapel; the article spells him Catello"}
     - {value: Antonio Castello, role: builder, source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the same, his brother"}
+    - {value: Constante Tencalla, role: designer, attributed: true, source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "the Zbaraski chapel"}
   use:
     - {value: church, from: "1222", source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "of the Dominicans; the parish it had been went to St Mary's. A minor basilica since 1957"}
     - {value: monastery, from: "1222", source: "https://pl.wikipedia.org/wiki/Kościół_Świętej_Trójcy_w_Krakowie_(ul._Stolarska)", note: "of the Dominicans"}
@@ -60,9 +61,6 @@ unmodelled:
   - fact: "Duke Leszek the Black of Kraków, who died in 1288, and St Hyacinth, who brought the Dominicans to Poland, and Teofila Sobieska, the mother of King John III, are buried in the Dominican Church in Kraków"
     class: person-tie
     missing: "a person's burial in a church"
-  - fact: "Constante Tencalla is held to be probably the designer of the Zbaraski chapel of the Dominican Church in Kraków, built in 1628-1633"
-    class: attributed-maker
-    missing: "a maker held as probable"
   - fact: "The Museum of the Dominicans, in the cloisters of the Dominican Church in Kraków, is open Thursday and Saturday 10:00-16:00 and Friday 10:00-18:00, free with a ticket booked for a day and an hour"
     class: part-state
     missing: "the hours of one part of a place"

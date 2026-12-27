@@ -49,7 +49,7 @@ sources:
 unmodelled:
   - fact: "The altar of marble and alabaster in the chapel of Pena is attributed to Nicolau Chanterene"
     class: attributed-maker
-    missing: "a maker held by attribution only"
+    missing: "a maker held as probable of a part of which the file states no phase"
   - fact: "Queen Amélia was surprised at Pena by the revolution of 4 and 5 October 1910 and left from here for Mafra and exile"
     class: person-tie
     missing: "a person's tie to a place, with its days"

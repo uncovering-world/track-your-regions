@@ -22,7 +22,7 @@ unmodelled:
     missing: "the time a dish was first made, known by tradition"
   - fact: "Bua loi is laid to Maria Guyomar de Pinha, Thao Thong Kip Ma, wife of Constantine Phaulkon, and elsewhere in the same article to the Chinese tangyuan"
     class: attributed-maker
-    missing: "a maker of a dish held by tradition, apart from one known for certain"
+    missing: "a legend of a dish, beside another origin the same article gives"
   - fact: "Bua loi is eaten all over Thailand, and a traveller in Bangkok expects it"
     class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Thailand it is not listed in Bangkok"

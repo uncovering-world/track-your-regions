@@ -69,7 +69,7 @@ sources:
 unmodelled:
   - fact: "Who designed the Forbidden City in Beijing: the infobox of the English article names Kuai Xiang, the Chinese article a monk of the Tanzhe Temple without a name"
     class: attributed-maker
-    missing: "two rival makers of a place"
+    missing: "two rival makers, one of them unnamed"
   - fact: "In the Forbidden City the Gate of Supreme Harmony has been closed for restoration since 3 August 2026"
     class: part-state
     missing: "the closing of one gate of a palace, where it has no file of its own"

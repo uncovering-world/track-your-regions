@@ -32,6 +32,7 @@ statements:
     - {value: Ivan Yevgotov, role: architect, source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the Church of the Archangel Michael of 1809"}
     - {value: N. N. Stepanov, role: architect, source: "https://donskoi.org/about-monastery/restoration", note: "the house of the theological school, in 1873"}
     - {value: Alfons Vincent, role: architect, source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the Church of St John Chrysostom"}
+    - {value: Fyodor Kon, role: architect, attributed: true, source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "the Old Cathedral"}
   use:
     - {value: monastery, from: "1591", until: "1929", source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "closed on paper in 1918; the community went on until the authorities broke it up in 1929"}
     - {value: theological school, from: "1834", until: "", source: "https://ru.wikipedia.org/wiki/Донской_монастырь", note: "it made pupils ready for the seminary"}
@@ -65,18 +66,15 @@ unmodelled:
   - fact: "In August 2026 the Great Cathedral of the Donskoy Monastery is full of scaffolding up to its dome, which hides the paintings of 1782-1785; services in it go on"
     class: part-state
     missing: "works in one building of a place while the rest is open"
-  - fact: "The Old Cathedral of the Donskoy Monastery is thought to be by Fyodor Kon, the builder of the walls of Smolensk"
-    class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
   - fact: "The Tikhvin gate church of the Donskoy Monastery is given to Ivan Zarudny by the historian Igor Grabar"
     class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+    missing: "one historian's opinion alone"
   - fact: "Patriarch Tikhon was held in the Donskoy Monastery from May 1922, stayed there after his release and was buried there in 1925"
     class: person-tie
     missing: "a person's tie to a place, and its years"
   - fact: "The bell tower of the Donskoy Monastery is sometimes attributed to Pietro Antonio Trezzini; by the Russian article he watched over its building from 1730 to 1733, and Dmitry Ukhtomsky in 1749"
     class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+    missing: "a design only sometimes attributed to him, where another page has him watch over the building"
   - fact: "Archbishop Ambrose of Moscow hid in the Donskoy Monastery from the crowd of the Plague Riot in 1771 and was killed there"
     class: person-tie
     missing: "a person's tie to a place, and its years"

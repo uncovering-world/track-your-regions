@@ -16,6 +16,8 @@ statements:
   maker:
     - {value: Giuliano da Sangallo, role: architect, source: https://en.wikipedia.org/wiki/Santa_Maria_sopra_Minerva, note: "made changes in the choir in the 16th century"}
     - {value: Carlo Maderno, role: architect, source: https://en.wikipedia.org/wiki/Santa_Maria_sopra_Minerva, note: "in 1600 enlarged the apse and made the present tripartite façade"}
+    - {value: Fra Sisto Fiorentino, role: architect, attributed: true, source: https://en.wikipedia.org/wiki/Santa_Maria_sopra_Minerva, note: "the plans of the Gothic church, with Fra Ristoro da Campi"}
+    - {value: Fra Ristoro da Campi, role: architect, attributed: true, source: https://en.wikipedia.org/wiki/Santa_Maria_sopra_Minerva, note: "the plans of the Gothic church, with Fra Sisto Fiorentino"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Santa_Maria_sopra_Minerva
   picture: "Santa Maria sopra Minerva.jpg"
@@ -30,7 +32,7 @@ sources:
 notes: |
   Rome's only original Gothic church, on Piazza della Minerva a block from the Pantheon. The Dominicans began
   it in 1280; the nave was vaulted in 1453, and the façade, begun the same year, was finished only in 1725,
-  after Carlo Maderno's alterations of 1600. Its plans are only probably by two Dominican friars, so neither is
-  written as a maker. Its building is written as its phases: the church of 1280-1453, the façade of 1453-1725, Sangallo's
+  after Carlo Maderno's alterations of 1600. Its plans are only probably by two Dominican friars, so both are
+  makers by attribution. Its building is written as its phases: the church of 1280-1453, the façade of 1453-1725, Sangallo's
   choir and Maderno's work of 1600; the Neo-Gothic restoration of 1848-1855 did not rebuild it. Bernini's elephant
   stands in the square in front of it.

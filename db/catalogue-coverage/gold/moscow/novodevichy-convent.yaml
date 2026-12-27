@@ -18,6 +18,7 @@ statements:
   maker:
     - {value: Sergey Rodionov, role: architect, source: "https://ru.wikipedia.org/wiki/Новодевичий_монастырь", note: "the works of 1898-1903"}
     - {value: Ivan Mashkov, role: architect, source: "https://ru.wikipedia.org/wiki/Новодевичий_монастырь", note: "the cathedral in the works of 1898-1903"}
+    - {value: Pyotr Potapov, role: architect, attributed: true, source: "https://ru.wikipedia.org/wiki/Новодевичий_монастырь", note: "the ensemble of the late 17th century, by a document of the second half of the 18th"}
   use:
     - {value: convent, from: "1524", until: "1922", source: "https://en.wikipedia.org/wiki/Novodevichy_Convent", note: "in its first two centuries women of the ruling families were shut away in it, by the Russian article"}
     - {value: military hospital, from: "1724", until: "", source: "https://en.wikipedia.org/wiki/Novodevichy_Convent"}
@@ -59,9 +60,6 @@ unmodelled:
   - fact: "The Smolensky Cathedral of the Novodevichy Convent is open at services alone and is not shown to tourists; the small church of St Ambrose is the one most often open"
     class: part-state
     missing: "the rule of access of one part of a place"
-  - fact: "The ensemble of the Novodevichy Convent and most of its buildings are given to the architect Pyotr Potapov by a document of the late 18th century"
-    class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
   - fact: "The regent Sophia Alekseyevna, half-sister of Peter the Great, was shut up in the Novodevichy Convent from 1689 until her death in 1704"
     class: person-tie
     missing: "a person's tie to a place, and its years"

@@ -41,10 +41,10 @@ sources:
 unmodelled:
   - fact: "Who designed the palace is not known; Manuel da Costa Negreiros, Mateus Vicente de Oliveira and João Frederico Ludovice or his school have been named"
     class: attributed-maker
-    missing: "a maker that is only a guess, with the names put forward"
+    missing: "rival makers, none likelier than the others"
   - fact: "The tile panels of 1744 to 1746, from the workshop of Bartolomeu Antunes, are by Valentim de Almeida or by Nicolau de Freitas"
     class: attributed-maker
-    missing: "a maker who is one of two, with neither certain"
+    missing: "two rival makers, neither likelier than the other"
 notes: |
   The main house of the Museum of Lisbon, which tells the city's story from prehistory on, in an 18th-century country house at Campo Grande. Its large model shows Lisbon as it was before the earthquake of 1755.
   The museum has other houses in the city, the Roman theatre among them, each with a door of its own.

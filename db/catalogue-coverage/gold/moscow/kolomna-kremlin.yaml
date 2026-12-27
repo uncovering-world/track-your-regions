@@ -35,7 +35,7 @@ sources:
 unmodelled:
   - fact: "By one version the Italian Aleviz Fryazin the Old led the building of the Kolomna Kremlin"
     class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+    missing: "one of several versions of who led the building"
   - fact: "The walls and towers of the Kolomna Kremlin are climbed only with a guided tour, while the quarter inside them is open and free"
     class: part-state
     missing: "the rule of access of one part of a place that is otherwise open and free"

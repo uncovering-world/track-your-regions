@@ -25,7 +25,7 @@ unmodelled:
     missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
   - fact: "Jajangmyeon is often laid to the restaurant Gonghwachun of Incheon, though dockers ate it before; the sweet black paste of today is laid to Wang Songsan of the firm Yeonghwa Jangyu"
     class: attributed-maker
-    missing: "makers of a dish, by a story"
+    missing: "a story of a dish, of a restaurant and of the maker of its paste"
   - fact: "Jajangmyeon comes from the Chinese of Incheon and is eaten all over South Korea, and a traveller in Seoul expects it"
     class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"

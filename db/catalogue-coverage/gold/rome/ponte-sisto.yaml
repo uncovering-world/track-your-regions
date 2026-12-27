@@ -22,7 +22,7 @@ sources:
 unmodelled:
   - fact: "Vasari gives the design of Ponte Sisto to Baccio Pontelli, an attribution scholars now doubt for want of documents"
     class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+    missing: "an old attribution that scholars doubt"
 notes: |
   Sixtus IV's bridge of 1473-1479 on the foundations of the Roman Pons Aurelius, opened for the Jubilee of 1475,
   joining Via dei Pettinari in Regola to Piazza Trilussa in Trastevere; the oculus in its central spandrel eases

@@ -37,7 +37,7 @@ unmodelled:
     missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
   - fact: "Beef Stroganoff is ascribed to André Dupont, the French cook of Count Alexander Stroganov"
     class: attributed-maker
-    missing: "a maker held as probable: maker states him as known"
+    missing: "one of several stories of who made a dish"
 notes: |
   Pieces of beef in a sauce of mustard and sour cream; thin potato straws are held in Russia for its traditional side dish.
   It is named after the counts Stroganov, but after which is disputed. The Russian article names Alexander Grigoryevich Stroganov (1795-1891): by its main version his cook Dupont made the dish, and by another it was thought out for the open table that the count kept in Odessa; the English article names Pavel or Alexander Stroganov, and scholars who see in it a refined older Russian dish.

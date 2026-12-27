@@ -54,7 +54,7 @@ sources:
 unmodelled:
   - fact: "Some scholars hold that Catholicos Komitas Aghtsetsi, who had Saint Hripsime Church built, was its architect too"
     class: attributed-maker
-    missing: "a maker held by attribution, or two rival ones: maker says one known for certain"
+    missing: "some scholars' view that the patron was the architect too"
   - fact: "Catholicos Pilipos is buried in the north apse of Saint Hripsime Church, and Catholicos Komitas Aghtsetsi is held to lie before its altar; two more, Astvatsatur and Karapet II, lay before the west door"
     class: person-tie
     missing: "a person's tie to a place he lived in and to the place of burial, and when it ended"

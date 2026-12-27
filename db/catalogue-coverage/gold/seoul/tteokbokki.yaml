@@ -35,7 +35,7 @@ unmodelled:
     missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
   - fact: "The red tteokbokki is laid to Ma Bok-rim of Sindang-dong in Seoul, who is said to have dropped rice cake into black bean noodles in 1953"
     class: attributed-maker
-    missing: "the maker of a dish, by a story"
+    missing: "a story of one form of the dish"
   - fact: "Snack bars and street stalls all over Seoul sell tteokbokki, and a street of restaurants in Sindang-dong lives by it"
     class: one-of-many-places
     missing: "a dish served at an open set of places, of which held_at names only those with a file"

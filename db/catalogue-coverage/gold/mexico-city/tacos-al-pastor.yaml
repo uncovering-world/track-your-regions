@@ -32,7 +32,7 @@ sources:
 unmodelled:
   - fact: "Guillermo Buendía and Amelia González of El Huequito, open since 1959, and Concepción Cervantes y Eguiluz of El Tizoncito, which says it made the first in 1966, both claim to have invented the taco al pastor in Mexico City"
     class: attributed-maker
-    missing: "two rival makers of a dish; maker holds one known for certain"
+    missing: "two rival claims to a dish"
   - fact: "Tacos al pastor took their present form in Mexico City in the late 1950s or early 1960s"
     class: first-date
     missing: "a dish's first date; construction is a building's period, and a dish has no field for when it was first made"

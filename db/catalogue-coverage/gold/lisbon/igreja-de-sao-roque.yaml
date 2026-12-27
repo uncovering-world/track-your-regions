@@ -51,7 +51,7 @@ sources:
 unmodelled:
   - fact: "The paintings of the life of Ignatius of Loyola in the nave are attributed to Domingos da Cunha"
     class: attributed-maker
-    missing: "a maker that a page only attributes"
+    missing: "a maker held as probable of a part of which the file states no phase"
   - fact: "Francis Tregian, an English Catholic, died in 1608, was buried here and reburied under the west pulpit in 1626; Tomás de Almeida, the first Patriarch of Lisbon, died in 1754, lies in front of the chancel"
     class: person-tie
     missing: "a person's tie to the place of burial"

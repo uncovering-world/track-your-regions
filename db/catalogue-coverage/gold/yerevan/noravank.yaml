@@ -22,6 +22,7 @@ statements:
   maker:
     - {value: Siranes, role: architect, source: "https://hy.wikipedia.org/wiki/Նորավանք", note: "the gavit of 1261 and the chapel of 1275"}
     - {value: Momik, role: architect, source: "https://en.wikipedia.org/wiki/Noravank", note: "Burtelashen, his last work"}
+    - {value: Momik, role: architect, attributed: true, source: "https://hy.wikipedia.org/wiki/Նորավանք", note: "the gavit rebuilt after the earthquake of 1321"}
   use: {value: monastery, source: "https://en.wikipedia.org/wiki/Noravank"}
   access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/noravank-monastery", note: "every day 09:00-18:00 and free, by Hyur Service's page read on 24 December 2026; until 20:00 by Absolute Armenia in October 2025, which asks for covered knees and no open top, and usually a covered head of women and a bare one of men"}
   visible: something
@@ -37,9 +38,6 @@ sources:
   - "https://hyurservice.com/en/attractions-activities-armenia/noravank-monastery"
   - "https://absolutearmenia.com/noravank-monastery/"
 unmodelled:
-  - fact: "Momik probably rebuilt the gavit of Noravank after the earthquake of 1321"
-    class: attributed-maker
-    missing: "a maker held by attribution, apart from one a source gives as known"
   - fact: "Momik worked at Noravank to his last work, and his tomb khachkar of 1339 stands beside it"
     class: person-tie
     missing: "a person's tie to the place of his work and his grave"

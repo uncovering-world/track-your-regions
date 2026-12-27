@@ -42,7 +42,7 @@ sources:
 unmodelled:
   - fact: "The German article gives the house of the Military Museum in Beijing to the architect Zhang Kaiji, a Beijing newspaper to Ouyang Can"
     class: attributed-maker
-    missing: "a maker one page names against another"
+    missing: "two rival makers, each on one page"
 notes: |
   The army's own museum, in one of the Ten Great Buildings put up for the tenth birthday of the People's Republic: 95 m high, with the emblem of the army on top. In the hall of weapons stand rockets, tanks and aircraft, Chinese, Soviet, and American and Japanese ones taken in war.
   In 2017 it had over 340,000 things by the Chinese article, in 2024 210,000 sets of things by the newspaper, which counts 43 halls. Outside stand a missile boat, a rocket and ten iron guns of the Qing. It was shown to a chosen public in October 1959. Free since 1 March 2008.

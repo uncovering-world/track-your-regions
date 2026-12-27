@@ -5,6 +5,7 @@ statements:
   name: Pulpit of San Blas
   alias: [Púlpito de San Blas]
   made: {from: "16XX", source: "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=899"}
+  maker: {value: Juan Tomás Tuyro Túpac, role: artist, attributed: true, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Blas_(Cusco)", note: "an Indian architect and sculptor; the state inventory says only that an unknown Indian artist made it"}
   held_at: {value: san-blas-church, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Blas_(Cusco)"}
   work_type: pulpit
   iconic: true
@@ -16,10 +17,7 @@ sources:
   - https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=899
   - "https://museos.cultura.pe/sites/default/files/publicaciones/pdf/Gu%C3%ADa%20de%20Museos%202023%20(preliminar)_0.pdf"
   - "https://es.wikipedia.org/wiki/Iglesia_de_San_Blas_(Cusco)"
-unmodelled:
-  - fact: "The pulpit of San Blas is attributed to the Indian architect and sculptor Juan Tomás Tuyro Túpac, and the state inventory gives it to an unknown Indian artist"
-    class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+unmodelled: []
 notes: |
   A cedar pulpit in the Churrigueresque manner, held among the finest wood carving of the Americas, and the reason
   most travellers go into the church. The state inventory says that it was cut from one piece of cedar. Paid for by

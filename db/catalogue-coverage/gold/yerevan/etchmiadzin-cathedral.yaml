@@ -33,6 +33,7 @@ statements:
     - {value: Stepanos Lehatsi, role: artist, source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "the bell tower's paintings, 1664"}
     - {value: Naghash Hovnatan, role: artist, source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "the paintings of 1712-1721"}
     - {value: Rafael Israelyan, role: architect, source: "https://en.wikipedia.org/wiki/Rafayel_Israyelian", note: "the two altars; the article writes Israyelian"}
+    - {value: Zakare, role: artist, attributed: true, source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "the reliefs of the great bell tower, tentatively"}
   use:
     - {value: seat of the Catholicos, from: "1441", source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "a church council of that year brought the seat back"}
     - {value: seat of the Catholicos, from: "0303", until: "0484~", source: "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral", note: "the seat went to Dvin some time in the 460s or 470s, or in 484"}
@@ -66,9 +67,6 @@ sources:
   - "https://www.armenianchurch.org/hy/Ալեք-և-Մարի-Մանուկյան-Գանձատուն/"
   - "https://barevarmenia.com/faq/clothing-rules-in-armenia/"
 unmodelled:
-  - fact: "The reliefs of the great bell tower of Etchmiadzin Cathedral are given to a carver Zakare only tentatively"
-    class: attributed-maker
-    missing: "a maker held by attribution, or two rival ones: maker says one known for certain"
   - fact: "The catholicoi of the Armenian Church have lived beside Etchmiadzin Cathedral since 1441; Khoren I was murdered by the secret police in April 1938"
     class: person-tie
     missing: "a person's tie to a place he lived in and to the place of burial, and when it ended"

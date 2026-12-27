@@ -36,7 +36,7 @@ sources:
 unmodelled:
   - fact: "The Iranian architect Zahir al-Din al-Jayush is named as the designer of the Begumpur Mosque only in one of two theories of who built it"
     class: attributed-maker
-    missing: "a maker held by attribution"
+    missing: "a maker in one of two rival theories only"
 notes: |
   The great mosque of the city of Jahanpanah, 94 by 90 m, round a wide paved court, with a tall arch between two tapering
   towers in front of the prayer hall. By the German article it was the largest mosque of Delhi until Shah Jahan's Jama Masjid was finished.

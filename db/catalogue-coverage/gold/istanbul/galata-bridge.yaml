@@ -50,10 +50,10 @@ sources:
 unmodelled:
   - fact: "Who designed the Galata Bridge of 1994 the articles tell in two ways: GAMB (Göncer Ayalp) by the English and the Turkish one, Fritz Leonhardt's firm by the German one"
     class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+    missing: "two rival makers, by different pages"
   - fact: "Who built the Galata Bridge of 1912 the articles tell in two ways: Hüttenwerk Oberhausen by the English one, MAN by the Turkish and the German one"
     class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+    missing: "two rival makers, by different pages"
 notes: |
   The bridge between Eminönü and Karaköy, over the mouth of the Golden Horn. Anglers stand along the rail of the upper deck at almost any
   hour, trams run down its middle, and fish restaurants and tea houses line the lower deck, nearly level with the water
