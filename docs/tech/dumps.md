@@ -45,6 +45,7 @@ indexes onto its copy.
 | `wikivoyage-usage` | `enwikivoyage/<date>/enwikivoyage-<date>-wbc_entity_usage.sql.gz`, and its build reads `<wiki>/<date>/<wiki>-<date>-{wbc_entity_usage,page}.sql.gz` of every Wikivoyage edition, English Wikivoyage's page table included | the sha1 and size each edition's `dumpstatus.json` gives its `wbcentityusagetable` job (`wikiRunFile`) |
 | `wikivoyage-pages` | `other/mediawiki_content_current/enwikivoyage/<YYYY-MM-DD>/xml/bzip2/enwikivoyage-<YYYY-MM-DD>-p<first>p<last>.xml.bz2`, the month's MediaWiki Content File Export in one part (#2355), and its build reads `enwikivoyage/<YYYYMMDD>/enwikivoyage-<YYYYMMDD>-page_props.sql.gz` of the wiki's run of the same date | the sha256 the export's `SHA256SUMS` gives, which is written only once the whole export is, and the host's `Content-Length`; the page properties by the sha1 and size the run's `dumpstatus.json` gives its `pagepropstable` job (`wikiRunFile`) |
 | `wikipedia-articles` | `other/cirrus_search_index/<yyyymmdd>/index_name=enwiki_content/enwiki_content-<yyyymmdd>-00000.json.bz2`, and its build reads every part of `index_name=<wiki>_content/` of thirty editions of the same run | the size the host's listing gives and a clean end of the bzip2 stream: no checksum is published. `_SUCCESS` beside an edition's parts says all of them are there (`searchIndexParts`) |
+| `person-articles` | `enwiki/<date>/enwiki-<date>-pages-articles-multistream-index.txt.bz2`, and its build reads the index of nine more editions of the same run, and byte ranges of each edition's `<wiki>-<date>-pages-articles-multistream.xml.bz2` | an index by the sha1 and size its edition's `dumpstatus.json` gives its `articlesmultistreamdumprecombine` job (`multistreamFiles`); a range by its bytes, a clean end of its bzip2 stream and the pages it must hold (§ The articles about famous people) |
 | `commons-files` | `other/cirrus_search_index/<yyyymmdd>/index_name=commonswiki_file/commonswiki_file-<yyyymmdd>-00000.json.bz2`, and its build reads every part of the same directory, 133 on 2026-12-20 | as `wikipedia-articles` |
 | `osm-planet` | `planet.openstreetmap.org/pbf/planet-<yymmdd>.osm.pbf`, the weekly planet named by its Monday | the md5 in `planet-<yymmdd>.osm.pbf.md5` beside it, and the host's `Content-Length` |
 | `gadm` | `geodata.ucdavis.edu/gadm/gadm4.1/gadm_410-gpkg.zip`, GADM 4.1's world GeoPackage, kept as `gadm-20220716-gadm_410-gpkg.zip` (the version's release day, then GADM's own name) | no checksum is published: the sha256 recorded on its first verified download, and the host's `Content-Length` while it downloads (§ GADM and UNESCO's list) |
@@ -129,6 +130,12 @@ copy that does not verify is deleted, as `readDump` deletes one. It needs
 `DUMPS_DIR`, since a tool cannot read the host's stream. A verify build of
 such a dump holds the copy and reports it as kept, with no line count.
 
+**A part of a file is read from the host alone.** `readStreams(file, from, to)` reads the whole bzip2
+streams that stand between two bytes of a file and answers their text. It keeps no local copy. The
+file's checksum says nothing of a part, so it checks what it can: the host answered `206`, every byte
+asked for came, and the decoder reached a clean end. The caller checks that the text holds what it
+looked for (§ The articles about famous people).
+
 ## Stream or local copy
 
 `DUMPS_DIR` (environment; `.env.example` has the note) decides:
@@ -158,7 +165,7 @@ such a dump holds the copy and reports it as kept, with no line count.
   decoder refuses — is deleted, and the next build downloads it afresh; a
   failure of the network, the consumer or a cancel keeps it. `data/dumps/` is
   gitignored.
-- **Every file a build reads** goes through the local copy, not only the
+- **Every file a build reads whole** goes through the local copy, not only the
   dump's own: every counted edition's redirect and page tables (the
   redirects), Wikidata's page table (the item redirects), every Wikivoyage
   edition's usage and page tables (the items Wikivoyage uses), English
@@ -466,7 +473,8 @@ by hand.
   `terminated`), a range the host ended early, and a host's 502, 503 or 504.
   A damaged file (a checksum or size mismatch, a stream the decoder refuses),
   a host's refusal (any other 4xx, a 429 among them), a cancel and the worker
-  stopping are never retried. Nor is the planet (`retriesACut: false` in the
+  stopping are never retried, save the wait the host asks of a build of the articles about
+  famous people (§ The articles about famous people). Nor is the planet (`retriesACut: false` in the
   catalog): a failed update of the OpenStreetMap layer waits for the next one
   (ADR-0134 decision 1, ADR-0136 decision 3). Only a failure of a request
   to the host counts (`hostFailure`): a database connection a build's own
@@ -555,9 +563,9 @@ schedule before it queued, and a schedule turned off between the two would leave
 
 Each copy's interval defaults to 7 days, and the Wikidata subset's to 30 (`scheduled` in
 `keepers.ts`). The subset's dump is weekly and its build takes the worker most of a day, while
-the others' dumps are published monthly. The articles about houses and the pictures of
-Wikimedia Commons take no interval (§ The articles about houses, § The pictures of
-Wikimedia Commons). An admin sets 1 to 30 days, or off, on the copy's row
+the others' dumps are published monthly. The articles about houses, the articles
+about famous people and the pictures of Wikimedia Commons take no interval (§ The articles about
+houses, § The articles about famous people, § The pictures of Wikimedia Commons). An admin sets 1 to 30 days, or off, on the copy's row
 (`PUT /api/admin/dumps/:dump/schedule`, a row of `dump_schedules`; no row means the default).
 The card words it as what it is, "Updates itself within 7 days of a newer dump"
 (`DumpScheduleLine`, #2716): a copy built from a dump alone is never built again before a
@@ -579,7 +587,8 @@ main against a branch would not stand on the same inputs.
   Wikivoyage uses and the OpenStreetMap layer's build and update. Readership
   keeps each month in its own step, so each month waits in the same way. English
   Wikivoyage's articles are read by the world-view extraction, not by a run, and
-  their swap waits for nothing.
+  their swap waits for nothing. The articles about famous people wait, though no run
+  reads them.
 - **One lock, `SWAP_LOCK`**, a session advisory lock that four parties take:
   - **A swap** takes it alone (`pg_try_advisory_lock`) and swaps only where no run is
     alive besides. Otherwise it lets the lock go and asks again every 30 seconds.
@@ -603,8 +612,8 @@ main against a branch would not stand on the same inputs.
   ends the wait with its own reason.
 - **Each run's log row names the copies it read** (`copies_read`, migration 226): the dump
   date of every copy in place when it started, written under the same lock
-  (`copiesInPlace`). English Wikivoyage's articles are
-  left out, since no run reads them (`readByRuns: false` on their keeper). Readership's dump date stays the same through a refold,
+  (`copiesInPlace`). English Wikivoyage's articles and the articles about famous people are
+  left out, since no run reads them (`readByRuns: false` on their keepers). Readership's dump date stays the same through a refold,
   so its entry also carries which redirects builds folded its twelve months, after a `#`
   (`Kept.revision`, `59@2026-10-01×8,64@2026-11-01×4` halfway through a refold), answered as
   `revision`. The run history shows them on each row, readership with the dates of the redirects
@@ -1351,7 +1360,7 @@ through the local copy, about 1.6 MB on 2026-10-01: each page's
 finished it fails the build and the pages in place stay. Then it reads the
 build's own file, the month's MediaWiki Content File Export of the wiki's
 current revisions, about 193 MB of bzip2 on 2026-10-01, a line at a time
-(`PageReader`, `pageLine.ts`). The export is a monthly snapshot of every
+(`PageReader`, `xmlPages.ts`). The export is a monthly snapshot of every
 namespace as of 00:00 UTC on the 1st, published about a week later in the
 legacy dumps' own `export-0.11` schema. `resolve()` refuses an export the host
 splits into more than one part rather than read one of them. Compared on
@@ -1440,6 +1449,55 @@ part of the copy is missing (`partMissing`).
 No schedule starts this build, and it takes none: an admin starts it from the panel. A run of
 Famous people's houses reads the copy and does not start without a whole one (`latestArticles`,
 [experiences.md](experiences.md#famous-peoples-houses-lifehomests)).
+
+## The articles about famous people
+
+Code: `backend/src/services/dumps/personArticles/`. A keeping build of `person-articles`
+(`buildPersonArticles`, `personBuild.ts`,
+[ADR-0336](../decisions/0336-where-a-famous-person-lived-and-worked-is-read-in-their-biographies.md))
+keeps the wikitext of the two longest articles about each of the 500 people of the world list. No
+code reads the copy.
+
+- **Whose articles** (`articlesLookedFor`, `lookedFor.ts`): the people of `db/famous-people/people.jsonl`
+  on the `world` list, by the title the local Wikidata copy gives each one's article in an edition.
+  Where it gives none in one of the ten editions (`PERSON_EDITIONS`), as when that copy is missing or
+  emptied, the build stops before it asks for a file. On 2026-12-27 every one of the 500 had an article in each.
+- **Where an article stands** (`BlockFinder`, `multistream.ts`). Wikimedia writes a wiki's articles as one
+  file of many bzip2 streams end to end, a hundred pages in each, and an index of it. A line of the
+  index is `<byte>:<page id>:<title>`: where the page's stream starts. The stream ends where the next one starts, and the
+  last one where the file ends. The index is read whole through `readDump`, verified by its sha1.
+- **What is fetched of the articles**: only the streams that hold somebody, one after another over one
+  connection. That is about five thousand requests of some hundreds of kilobytes, about 3 GB by ADR-0336's estimate.
+  English Wikipedia's file alone is 27.1 GB (2026-12-01).
+  Where the host answers that it is asked too much (429), or that it cannot serve for now and until when (503
+  with `Retry-After`), the build waits as long as it says and asks for the same part again, for an hour in all
+  (`askedToWait`). A 503 that asks for longer is a cut, and the build is started again (§ A build the network cut).
+- **How a stream is verified.** The file's published sha1 is of the whole file, so it cannot be checked
+  from ranges of it. A stream counts as read once every byte asked for came, bzip2 reached a clean end,
+  and it held every page id the index puts there (`readStreams`, `pagesOfBlock`). A host that answers a
+  range with the whole file (200, not 206) fails the build.
+- **Kept of a person** (`person_articles`, `db/init/25-person-articles.sql`): the two longest articles of the ten
+  (`longestOfEach`, `length.ts`), each with its title, page id, revision, the time of the revision, and its wikitext.
+  Length is counted in letters, `\p{L}`, of the text without references, templates, tables and comments
+  (`lettersOf`). Bytes would favour Russian and Ukrainian, whose letters take two each. A title that
+  leads to another article, or that the index does not name, is counted in the build's closing line and
+  not followed.
+
+Every edition is of the run of the build's own file, the newest one English Wikipedia has finished.
+Where another edition has not finished its articles in that run, the build stops before it reads
+anything and names it. The files are those of the job `articlesmultistreamdumprecombine`, which joins the
+parts that `articlesmultistreamdump` writes.
+
+Every article found waits in a staging table (`person_article_staging`), and an edition read whole is
+recorded (`person_article_parts`). A build that goes on after a cut does not read it again, as long as it
+is of the same run and the same articles are looked for in it. The edition it was at is read again from
+its first stream. With the last edition the new copy replaces the old one in one transaction, once no run is alive.
+The copy in place stays where an edition gave no article, or where fewer than nine in ten of the people
+have one (`refuseThinCopy`).
+
+The copy is logged and its staging is not, as with the pictures of Commons: only an admin starts the build, so a copy a
+crash had emptied would stay empty. A build asks for 2 GB on the database's disk (`TABLE_BYTES`) and
+for room for the indexes where local copies are kept; both are estimates. What a whole build takes is not measured.
 
 ## The pictures of Wikimedia Commons
 
