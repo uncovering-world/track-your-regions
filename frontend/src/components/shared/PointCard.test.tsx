@@ -6,7 +6,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 vi.mock('../../api/experiences', () => ({ fetchExperienceLocations: vi.fn() }));
@@ -172,6 +172,19 @@ describe('PointCard', () => {
     renderCard(8188);
     expect(await screen.findByRole('heading', { name: 'See' })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Wikipedia' })).not.toBeInTheDocument();
+  });
+
+  it("links the part's own website before the whole site's, and the site's where the part has none (#3650)", async () => {
+    details.metadata = { website: 'https://palafittes.example/' };
+    const own = point({ id: 8197, name: 'Unteruhldingen', website: 'https://www.pfahlbauten.de/' });
+    mockedLocations.mockResolvedValue({
+      experienceId: 418, experienceName: SITE.name, totalLocations: 2, regionId: null, locations: [RIESI, own],
+    });
+    renderCard(8197);
+    expect(await screen.findByRole('link', { name: 'Official website' })).toHaveAttribute('href', 'https://www.pfahlbauten.de/');
+    cleanup();
+    renderCard(8189);
+    expect(await screen.findByRole('link', { name: 'Official website' })).toHaveAttribute('href', 'https://palafittes.example/');
   });
 
   it('offers no official website that is a World Heritage Centre page under another scheme (#1851)', async () => {

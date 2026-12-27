@@ -167,9 +167,11 @@ export function PointCard({
   // wherever the item has no English article (#1964).
   const article = safeHref(edition?.url ?? point.wikipedia_url ?? null);
   const unescoPage = safeHref(unescoUrl);
+  // The part's own website, tickets and hours, before the whole site's (#3650).
+  const website = point.website ?? officialUrl;
   // Some items give UNESCO's page as their official website, under any scheme
   // or page of it: never a second link to it (`isWorldHeritageCentreUrl`, #1851).
-  const official = safeHref(officialUrl && !isWorldHeritageCentreUrl(officialUrl) ? officialUrl : null);
+  const official = safeHref(website && !isWorldHeritageCentreUrl(website) ? website : null);
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column' }}>

@@ -26,6 +26,7 @@ const SHOWN = {
   imageCredit: { author: 'A photographer', license: 'CC BY-SA 4.0', needsCredit: true } as never,
   subtitle: 'Roman colony, today Cologne in Germany',
   wikipediaUrl: 'https://en.wikipedia.org/wiki/Colonia_Claudia_Ara_Agrippinensium',
+  website: 'https://colony.example/',
 };
 const record = (over = {}) => ({
   recordId: RECORD, siteId: 1631, siteName: 'Frontiers of the Roman Empire – The Lower German Limes', ref: '1631-076',
@@ -78,9 +79,9 @@ describe('PartItemEditor', () => {
       item: 'Q111511952', label: 'Praetorium', description: null,
       imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Praetorium%20K%C3%B6ln-7138.jpg',
       imageCredit: { author: 'Another photographer', license: 'CC BY-SA 4.0', needsCredit: true } as never,
-      articleUrl: null, metres: 85, heldBy: null,
+      articleUrl: null, websiteUrl: 'https://praetorium.example/', metres: 85, heldBy: null,
     });
-    vi.mocked(setPartItem).mockResolvedValue({ recordId: RECORD, item: 'Q111511952', was: 'Q23048', fields: ['image_url', 'subtitle', 'metadata.wikipediaUrl'] });
+    vi.mocked(setPartItem).mockResolvedValue({ recordId: RECORD, item: 'Q111511952', was: 'Q23048', fields: ['image_url', 'subtitle', 'metadata.wikipediaUrl', 'metadata.website'] });
     renderEditor();
 
     fireEvent.click(await screen.findByText('Give this part another item'));
@@ -96,6 +97,8 @@ describe('PartItemEditor', () => {
     expect(within(table).getByText('none in English')).toBeInTheDocument();
     const articleRow = within(table).getByText('Wikipedia').closest('tr') as HTMLElement;
     expect(within(articleRow).getAllByRole('cell')[2]).toHaveTextContent(/^none$/);
+    const siteRow = within(table).getByText('Official website').closest('tr') as HTMLElement;
+    expect(within(siteRow).getAllByRole('cell').slice(1).map(cell => cell.textContent)).toEqual(['https://colony.example/', 'https://praetorium.example/']);
     expect(screen.getByText('Kept as your choice: the next run does not put Q23048 back.')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Save: this part is Q111511952' }));
@@ -105,7 +108,7 @@ describe('PartItemEditor', () => {
   it('refuses an item another place already is, naming it', async () => {
     vi.mocked(previewPartItem).mockResolvedValue({
       item: 'Q4176', label: 'Cologne Cathedral', description: 'cathedral in Cologne, Germany',
-      imageUrl: null, imageCredit: null, articleUrl: null, metres: 120, heldBy: { id: 501, name: 'Cologne Cathedral' },
+      imageUrl: null, imageCredit: null, articleUrl: null, websiteUrl: null, metres: 120, heldBy: { id: 501, name: 'Cologne Cathedral' },
     });
     renderEditor();
 
@@ -118,15 +121,15 @@ describe('PartItemEditor', () => {
   it('keeps a field a curator edited or the part’s own kind filled, and says which in the after column', async () => {
     vi.mocked(fetchPartItems).mockResolvedValue({
       experienceId: PRAETORIUM,
-      keeps: [{ field: 'subtitle', because: 'curator' }, { field: 'image_url', because: 'kind' }],
+      keeps: [{ field: 'subtitle', because: 'curator' }, { field: 'image_url', because: 'kind' }, { field: 'metadata.website', because: 'curator' }],
       records: [record()],
     });
     renderEditor();
 
     fireEvent.click(await screen.findByText('Take it off this part'));
     const table = screen.getByRole('table');
-    expect(within(table).getAllByText('stays')).toHaveLength(2);
-    expect(within(table).getByText('Edited by a curator')).toBeInTheDocument();
+    expect(within(table).getAllByText('stays')).toHaveLength(3);
+    expect(within(table).getAllByText('Edited by a curator')).toHaveLength(2);
     expect(within(table).getByText('Kept: this place has a kind of its own')).toBeInTheDocument();
   });
 
@@ -170,7 +173,7 @@ describe('PartItemEditor', () => {
     renderEditor();
     fireEvent.click(await screen.findByText('Let the run decide again'));
     const table = screen.getByRole('table');
-    expect(within(table).getAllByText('Q2001’s, chosen in Frontiers of the Roman Empire – The Danube Limes')).toHaveLength(3);
+    expect(within(table).getAllByText('Q2001’s, chosen in Frontiers of the Roman Empire – The Danube Limes')).toHaveLength(4);
     expect(screen.getByText(/The part shows what a curator chose for it in Frontiers of the Roman Empire – The Danube Limes/)).toBeInTheDocument();
   });
 });

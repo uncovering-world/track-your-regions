@@ -56,7 +56,7 @@ const PINS = [pin(101, 'Zürich-Enge Alpenquai', true), pin(102, 'Lagozza di Bes
 
 /** The same part as the object's own read writes it, asked about Switzerland. */
 const written = (location: ExperienceLocation, regionPath: string): ExperienceLocationDetail => ({
-  ...location, curated_fields: [], wikipedia_url: null, region_path: regionPath, description: null,
+  ...location, curated_fields: [], wikipedia_url: null, website: null, region_path: regionPath, description: null,
   wikidata_item: null, is_part: true, unread: false, refused: false, joined_list: null,
 });
 

@@ -49,7 +49,7 @@ function place(over: Partial<ExperienceLocationDetail> = {}): ExperienceLocation
   return {
     id: 6205, experience_id: 6205, name: null, external_ref: null,
     latitude: 51.5194, longitude: -0.127, approximate: null, curated_fields: [], in_region: true, own_pin: true,
-    image_url: null, image_credit: null, description: null, wikidata_item: null, wikipedia_url: null, region_path: null,
+    image_url: null, image_credit: null, description: null, wikidata_item: null, wikipedia_url: null, website: null, region_path: null,
     is_part: false, unread: false, refused: false, joined_list: null,
     ...over,
   };
