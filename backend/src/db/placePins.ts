@@ -172,6 +172,16 @@ export function pinOfPartSql(pin: string): string {
 }
 
 /**
+ * The wholes a reader is shown the place `place` in, by id: those whose arm of
+ * `PLACE_PIN_ARMS` draws its pin, so what a list says is a part of what is what
+ * the map draws. NULL on a place in none.
+ */
+export function wholesOfPinSql(place: string): string {
+  return `(SELECT array_agg(wp.whole_id ORDER BY wp.whole_id) FROM whole_leaves wp
+            WHERE wp.leaf_id = ${place}.id AND wp.offered AND ${hasPinSql(place)})`;
+}
+
+/**
  * What a reader calls the pin of `pin`, shown for the place `e`: the place's
  * name, but null where it is a component of `e` that the list named nothing
  * and the part is named for its site with its reference

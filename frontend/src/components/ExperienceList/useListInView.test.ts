@@ -103,6 +103,14 @@ describe('the map view across the list and its folded sections', () => {
     expect(result.current.waiting).toMatchObject({ onMap: 1, listedView: PRAGUE });
   });
 
+  it('counts no points once the map is under the heat, though the list keeps its nearer view', () => {
+    const { result, rerender } = renderIn({ isReading: true });
+    expect(result.current.points).toBe(1);
+    rerender({ viewBounds: { west: 5, south: 45, east: 25, north: 55, zoom: 4 } });
+    expect(ids(result.current.listedExperiences)).toEqual([1]);
+    expect(result.current.points).toBeNull();
+  });
+
   it('knows which of the folded places left the map too, and counts only the list’s own', () => {
     const { result, rerender } = renderIn({ isReading: true });
     rerender({ viewBounds: PARIS });

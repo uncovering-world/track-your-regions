@@ -376,6 +376,10 @@ export const Experience = z.strictObject({
     + ' so its row shows the state and ticks nothing (#2120).',
   ),
   leaf_count: LeafCount,
+  part_of: z.array(z.number().int()).optional().describe(
+    'The places it is a part of, whose pins include its own (#3268): the Kotelnicheskaya Embankment Building is in Seven Sisters.'
+    + ' A list that holds both reads it under the whole. Absent on a place in none.',
+  ),
   treasure_count: z.number().int().describe('Offered and published links to works.'),
   finds_count: z.number().int()
     .describe('Finds dug up at this place, or taken from it by a confirmed link (#2242), and on view in a museum a reader may be sent to — the length of GET /:id/finds. Zero on a row with neither.'),

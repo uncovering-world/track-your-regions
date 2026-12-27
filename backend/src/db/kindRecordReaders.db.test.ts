@@ -187,6 +187,8 @@ const READERS: Reader[] = [
     read: async placeId => (await getExperiencesByRegion({
       params: { regionId: LEAF }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
     })).experiences.find(row => row.id === placeId) ?? null,
+    // Its row names the site it is read under (#3268), as its card does.
+    kindsOf: answer => answer && without(answer, 'part_of'),
   },
   {
     // The fixture's world view holds the fixture's places only, so the counts are theirs.

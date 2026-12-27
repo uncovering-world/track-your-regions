@@ -6,7 +6,7 @@
  */
 
 import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
-import type { Experience } from '../../api/experiences';
+import type { Experience, ExperienceLocation } from '../../api/experiences';
 import { groupByPerson, showsMapAddress, type ListedPlace, type PersonGroup } from '../../utils/personRows';
 import { byFame, inNameOrder, shownInKind } from '../../utils/placeKinds';
 import { cardImageUrl } from '../../utils/imagePreload';
@@ -33,7 +33,22 @@ export type ListRow =
   | { kind: 'person'; key: string; person: PersonGroup }
   /** The map's credit, once over the rows that show the addresses it gave (ADR-0312, ADR-0059). */
   | { kind: 'map-credit'; key: string }
-  | { kind: 'fold'; key: string; fold: Fold };
+  | { kind: 'fold'; key: string; fold: Fold }
+  /** Over the parts of an unfolded whole, how many of them are here. */
+  | { kind: 'parts'; key: string; whole: ListedPlace; here: number }
+  | { kind: 'part'; key: string; whole: ListedPlace; part: ExperienceLocation }
+  | { kind: 'more-parts'; key: string; whole: ListedPlace; here: number; all: boolean };
+
+/** The wholes whose parts the list shows (#3268), and what they are. */
+export interface UnfoldedWholes {
+  partsOf: (place: ListedPlace) => readonly ExperienceLocation[];
+  open: ReadonlySet<number>;
+  /** Those of them all of whose parts are asked for, not the first `PARTS_INITIAL`. */
+  all: ReadonlySet<number>;
+}
+
+/** The parts of a whole the list shows before being asked for all: the Frontiers of the Roman Empire has hundreds. */
+export const PARTS_INITIAL = 10;
 
 /** Whether each place has a photograph to show, kept with its object: reading the address of every place of Europe takes longer than ordering them. */
 const photographed = new WeakMap<Experience, boolean>();
@@ -145,7 +160,22 @@ function byPerson(places: readonly Experience[], foldedPeople: ReadonlySet<strin
   ];
 }
 
-export function listRows({ places, kindId, columns, folds, foldedPeople }: {
+/** Each row, and after it the parts of the wholes it holds that are unfolded. */
+function withParts(rows: ListRow[], { partsOf, open, all }: UnfoldedWholes): ListRow[] {
+  if (open.size === 0) return rows;
+  return rows.flatMap((row): ListRow[] => [row, ...placesOf(row).filter(place => open.has(place.id)).flatMap((whole): ListRow[] => {
+    const parts = partsOf(whole);
+    const key = `${row.key}:${whole.id}`;
+    const shown = all.has(whole.id) ? parts : parts.slice(0, PARTS_INITIAL);
+    return parts.length === 0 ? [] : [
+      { kind: 'parts', key: `${key}:parts`, whole, here: parts.length },
+      ...shown.map((part): ListRow => ({ kind: 'part', key: `${key}:part:${part.id}`, whole, part })),
+      ...(parts.length > PARTS_INITIAL ? [{ kind: 'more-parts' as const, key: `${key}:more`, whole, here: parts.length, all: all.has(whole.id) }] : []),
+    ];
+  })]);
+}
+
+export function listRows({ places, kindId, columns, folds, foldedPeople, wholes }: {
   places: readonly Experience[];
   /** The one kind on screen, or null for all of them. */
   kindId: number | null;
@@ -153,15 +183,16 @@ export function listRows({ places, kindId, columns, folds, foldedPeople }: {
   columns: number;
   folds: readonly Fold[];
   foldedPeople: ReadonlySet<string>;
+  wholes: UnfoldedWholes;
 }): ListRow[] {
   const ordered = bestFirst(places, kindId);
   const main = kindId === FAMOUS_PEOPLES_PLACES_KIND_ID ? byPerson(ordered, foldedPeople) : wall(ordered, columns, 'main', columns > 2);
-  return [
+  return withParts([
     ...main,
     ...folds.flatMap((fold): ListRow[] => [
       { kind: 'fold', key: fold.key, fold }, ...(fold.open ? wall(fold.places ?? [], columns, fold.key) : []),
     ]),
-  ];
+  ], wholes);
 }
 
 /** The places a row draws: what a reader who has it on screen has seen. */
@@ -178,6 +209,8 @@ export function rowHeight(row: ListRow | undefined, width: number): number {
     case 'fold': return 56;
     case 'heading': return 52;
     case 'map-credit': return 28;
+    case 'parts': return 32;
+    case 'part': case 'more-parts': return 45;
     default: return 64;
   }
 }
